@@ -1105,3 +1105,116 @@ def test_q16b_a_date_inside_the_headings_parenthesis_is_read():
 
 def test_q16c_the_git_reader_dates_a_real_heading_and_not_a_missing_one():
     assert HC.git_landed(610) == "2026-10-06" and HC.git_landed(10 ** 7) == ""
+
+
+# ---------------------------------------------------- Q17: whose commit (CL-350, R5)
+# R-F91-2 as REDESIGNED (R5), RATIFIED by Hussain (ledger addendum 829): the
+# nightly asks WHOSE commit it is before counting it. The owner's commit that
+# names the cluster by full key, own CL id, or a subject that LEADS with its
+# F-number is PROGRESS; the owner's passing mention, or a legacy commit's
+# short-form mention, is WEAK; another session's commit never counts; a stall
+# with a WEAK commit in its window reads SECOND_LOOK. The plants are
+# research/f91_progress_rule/r5_proto.py's, run through the shipped code.
+
+_Q17_HANDED, _Q17_RUN = "2026-11-01", "2026-11-05"
+
+
+def _q17_commit(sha, subject, body="", session=None, day="2026-11-03"):
+    return {"sha": sha, "day": day, "subject": subject, "body": subject + "\n" + body,
+            "session": session}
+
+
+def _q17(commits, owner="prod-aa"):
+    prog, weak = AH.progress_signals(KEY, ["901"], owner, commits)
+    state = {KEY: [AS.Assignment(cluster=KEY, session=owner, handed_on=_Q17_HANDED,
+                                 handed_by="a", rows=["CL-901"], number=1,
+                                 events=[{"event": "handed", "on": _Q17_HANDED}])]}
+    res = AH.assess(_Q17_RUN, state=state, clusters=_cluster(), open_rows={"901"},
+                    verify_f=lambda c: {"passed": True},
+                    progress_f=lambda c, rows, s, u: sorted(d for d in prog if s <= d <= u),
+                    weak_f=lambda c, rows, s, u: {d: v for d, v in weak.items() if s <= d <= u},
+                    claims=[])
+    kinds = [f["kind"] for f in res["findings"]]
+    return kinds, res
+
+
+def test_q17_p1_another_sessions_full_key_commit_hides_no_stall():
+    """PLANT: the shipped rule read this as progress (a hidden stall)."""
+    kinds, _ = _q17([_q17_commit("p1", "F91 fix", "touches F99-PLANTED's verifier", "prod-bb")])
+    assert kinds == ["STALL"], kinds
+
+
+def test_q17_p2_the_owners_short_form_commit_is_progress():
+    """PLANT: the shipped rule missed this (a real progress day)."""
+    kinds, _ = _q17([_q17_commit("p2", "F99 fold: the bookkeeping", "", "prod-aa")])
+    assert kinds == [], kinds
+
+
+def test_q17_p3_a_legacy_body_mention_reads_second_look_with_its_commit():
+    kinds, res = _q17([_q17_commit("p3", "F74 notes", "see F99 for the verifier", None)])
+    assert kinds == ["SECOND_LOOK"] and "p3" in res["findings"][0]["detail"], res
+
+
+def test_q17_p4_the_owners_passing_mention_is_a_second_look_not_progress():
+    kinds, _ = _q17([_q17_commit("p4", "F12 build", "as F99 also does", "prod-aa")])
+    assert kinds == ["SECOND_LOOK"], kinds
+
+
+def test_q17_p5_gaming_the_owners_empty_commit_naming_the_key_counts():
+    """STATED: the stall rule asks whether the owner is alive, not whether the
+    work is good; the DONE verifier judges the work."""
+    kinds, _ = _q17([_q17_commit("p5", "F99-PLANTED keepalive", "", "prod-aa")])
+    assert kinds == [], kinds
+
+
+def test_q17_twin_the_same_empty_commit_by_another_session_is_a_stall():
+    kinds, _ = _q17([_q17_commit("p5b", "F99-PLANTED keepalive", "", "prod-bb")])
+    assert kinds == ["STALL"], kinds
+
+
+def test_q17_twin_no_commits_is_a_stall():
+    assert _q17([])[0] == ["STALL"]
+
+
+def test_q17_twin_the_owners_own_cl_id_and_a_legacy_full_key_are_progress():
+    assert _q17([_q17_commit("t3", "fix CL-901", "", "prod-aa")])[0] == []
+    assert _q17([_q17_commit("t4", "F99-PLANTED fold", "", None)])[0] == []
+
+
+def test_q17_second_look_is_not_half_finished_and_never_adds_a_condition():
+    """A SECOND_LOOK only REPLACES a stall that would be raised: never more
+    conditions than the stall rule, and not counted half-finished."""
+    _, res = _q17([_q17_commit("p3", "F74 notes", "see F99 here", None)])
+    assert res["half_finished"] == [] and len(res["findings"]) == 1
+
+
+def test_q17b_the_route_stamps_the_session_beside_the_route_label():
+    from adaptive_apex.governance import safe_commit as SC
+    out = SC.with_route_trailer(SC.with_session_trailer("subject\n\nbody", "prod-aa"))
+    assert out.endswith(f"\n\n{SC.ROUTE_TRAILER}\nCommit-Session: prod-aa\n"), out
+    assert SC.with_session_trailer(out, "prod-aa") == out                 # idempotent
+    assert SC.with_session_trailer("subject", None) == "subject"          # nothing to stamp
+
+
+def test_q17b_the_session_is_read_back_from_the_trailer_only():
+    """A session NAMED in prose is not a session: only the trailer counts."""
+    assert AH.commit_session("subject (session prod-zz)\n\nCommit-Route: safe_commit\n"
+                             "Commit-Session: prod-aa\n") == "prod-aa"
+    assert AH.commit_session("F91 fold (session prod-zz)\n\nCommit-Route: safe_commit\n") is None
+
+
+def test_q17c_a_legacy_vault_commit_naming_only_a_row_id_is_not_progress():
+    """PLANT, found by running R5 on the live estate: vault 93c1d0c ('Register:
+    CL-48 recorded as RULED ... by prod-07') has no session trailer and names
+    F07's row, and read as progress it hid F07's real stall. A legacy VAULT
+    commit counts only when its subject LEADS with the cluster; one naming a
+    row id is a second look. Legacy REPO commits read as before (ruled)."""
+    v = _q17_commit("v1", "Register: CL-901 recorded as RULED from ledger addendum 9", "", None)
+    v["vault"] = True
+    assert _q17([v])[0] == ["SECOND_LOOK"]
+
+
+def test_q17c_twin_a_legacy_vault_fold_that_leads_with_the_cluster_is_progress():
+    v = _q17_commit("v2", "Register: F99 fold (session prod-aa) - CL-901 FIXED", "", None)
+    v["vault"] = True
+    assert _q17([v])[0] == []

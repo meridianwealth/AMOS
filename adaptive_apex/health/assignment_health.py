@@ -82,7 +82,8 @@ STALL_DAYS = 3            # R-F91-1, derived (see the docstring)
 #: accepted as stated. A ruling and a hand-out on the same date read silent.
 RULED_UNHELD_DAYS = 1
 RECORD = os.path.join("data", "health", "assignments_health.json")
-KINDS = ("STALL", "ORPHAN", "RELEASED_OPEN", "REOPENED", "RULED_UNHELD", "EXCUSE_STALE")
+KINDS = ("STALL", "SECOND_LOOK", "ORPHAN", "RELEASED_OPEN", "REOPENED", "RULED_UNHELD",
+         "EXCUSE_STALE")
 UNASSIGNED = "UNASSIGNED"
 REPO = Path(__file__).resolve().parents[2]
 
@@ -110,6 +111,101 @@ def git_progress_days(cluster: str, rows: Iterable[str], since: str, until: str,
     return out
 
 
+# ---------------------------------------------------- R5 (CL-350, addendum 829)
+#: A subject that LEADS with an F-number, after an optional record prefix -
+#: the CL-339 subject rule applied to commits. "First F-number anywhere in the
+#: subject" was measured and rejected: it counted mentions such as
+#: "Addendum 816 ...: R-F97-3 RULED ... F10 ..." (research/f91_progress_rule).
+_LEADS = re.compile(r"^(?:(?:Dated note under addendum \d+|Addendum \d+|Presentation list|Register)"
+                    r"(?: \([^)]*\))?: )?(F\d+)(?![0-9A-Za-z])")
+_SESSION_PREFIX = "adaptive-apex-oneclick-"
+
+
+def _norm_session(s: Optional[str]) -> Optional[str]:
+    return s[len(_SESSION_PREFIX):] if s and s.startswith(_SESSION_PREFIX) else s
+
+
+def commit_session(message: str) -> Optional[str]:
+    """The `Commit-Session` trailer safe_commit stamps (CL-350), or None for a
+    LEGACY commit. Only the trailer block is read: a session named in prose is
+    not a session."""
+    from adaptive_apex.governance.safe_commit import SESSION_TRAILER_KEY
+    paras = (message or "").replace("\r\n", "\n").rstrip("\n").split("\n\n")
+    for ln in (paras[-1].splitlines() if len(paras) > 1 else []):
+        if ln.startswith(f"{SESSION_TRAILER_KEY}:"):
+            return ln.split(":", 1)[1].strip() or None
+    return None
+
+
+def commit_kind(c: dict, cluster: str, rows: Iterable[str], owner: str) -> str:
+    """R-F91-2 as REDESIGNED (R5), RATIFIED by Hussain in addendum 829:
+    PROGRESS when the commit is the owner's (or LEGACY) and names the cluster
+    by full key, own CL id, or a subject that leads with its F-number; WEAK
+    when the owner's (or a legacy) commit names it only by the short F-number
+    elsewhere; '' for another session's commit, in any form."""
+    sess = _norm_session(c.get("session"))
+    if sess is not None and sess != _norm_session(owner):
+        return ""
+    num = re.match(r"(F\d+)-", cluster)
+    num = num.group(1) if num else ""
+    pats = [re.escape(cluster)] + [rf"\bCL-{re.escape(str(r).replace('CL-', ''))}\b" for r in rows]
+    body = c.get("body") or ""
+    lead = _LEADS.match(c.get("subject") or "")
+    leads = bool(num and lead and lead.group(1) == num)
+    if sess is None and c.get("vault"):
+        # a LEGACY VAULT commit (no trailer): the old rule never read the
+        # vault, so it is read strictly - its fold LEADS with the cluster; one
+        # naming a row id may be another session's act (vault 93c1d0c, a
+        # ruling recorded on F07's row, hid F07's real stall when it counted)
+        if leads:
+            return "PROGRESS"
+        return "WEAK" if re.search("|".join(pats), body) or (
+            num and re.search(rf"(?<![A-Za-z0-9-]){num}(?![0-9A-Za-z])", body)) else ""
+    if re.search("|".join(pats), body) or leads:
+        return "PROGRESS"
+    if num and re.search(rf"(?<![A-Za-z0-9-]){num}(?![0-9A-Za-z])", body):
+        return "WEAK"
+    return ""
+
+
+def progress_signals(cluster: str, rows: Iterable[str], owner: str,
+                     commits: Iterable[dict]) -> tuple:
+    """(progress days, {day: [weak commit ids]}) for one cluster's owner."""
+    rows = list(rows)
+    prog, weak = set(), {}
+    for c in commits:
+        k = commit_kind(c, cluster, rows, owner)
+        if k == "PROGRESS":
+            prog.add(c["day"])
+        elif k == "WEAK":
+            weak.setdefault(c["day"], []).append(c["sha"])
+    return prog, weak
+
+
+def git_commits(since: str, until: str, repos: Iterable[Path],
+                vault: Optional[Path] = None) -> List[dict]:
+    """Every commit in `repos` from `since` to `until`: sha (prefixed by the
+    repo's folder name when more than one is read), day, subject, body and its
+    `Commit-Session`. The vault is read too: its fold rows are commits."""
+    repos = [Path(r) for r in repos]
+    out: List[dict] = []
+    for repo in repos:
+        if not (repo / ".git").exists():
+            continue
+        r = subprocess.run(["git", "log", f"--since={since} 00:00", f"--until={until} 23:59:59",
+                            "--format=%h%x1f%ad%x1f%B%x1e", "--date=short"], cwd=str(repo),
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        tag = (repo.name + ":") if len(repos) > 1 else ""
+        for rec in r.stdout.split("\x1e"):
+            if "\x1f" not in rec:
+                continue
+            h, d, body = rec.strip().split("\x1f", 2)
+            out.append({"sha": tag + h.strip(), "day": d.strip(), "subject": body.split("\n", 1)[0],
+                        "body": body, "session": commit_session(body),
+                        "vault": vault is not None and repo.resolve() == Path(vault).resolve()})
+    return out
+
+
 def claims_rows(repo: Path = REPO) -> List[dict]:
     from adaptive_apex.governance.fold_claims import LEDGER_REL, load
     p = repo / LEDGER_REL
@@ -123,6 +219,7 @@ def assess(run_on: str, *, state: Dict[str, List[AS.Assignment]],
            claims: Sequence[dict], ruling_rows: set = frozenset(),
            reopen_f: Optional[Callable[[str, dict], None]] = None,
            ruled: Optional[Dict[str, dict]] = None,
+           weak_f: Optional[Callable[[str, Sequence[str], str, str], Dict[str, List[str]]]] = None,
            red_f: Optional[Callable[[List[str]], set]] = None) -> dict:
     """Pure over its inputs (except `reopen_f`, the ruled act). Returns
     {findings, half_finished, waiting_on_ruling, checked}."""
@@ -176,9 +273,25 @@ def assess(run_on: str, *, state: Dict[str, List[AS.Assignment]],
             last = max(d for d in days if d and d <= run_on)
             gap = _days(last, run_on)
             if gap >= STALL_DAYS:
-                findings.append({"kind": "STALL", "cluster": cluster, "session": a.session,
-                                 "detail": f"{cluster} OPEN to {a.session} since {a.handed_on}: "
-                                           f"no progress for {gap} day(s) (last {last}; N = {STALL_DAYS})"})
+                # R5 (CL-350): a WEAK commit in the silent window - a mention
+                # that may be work under another name - reads SECOND_LOOK in
+                # place of the stall, its commits attached; it never adds one
+                weak = []
+                if weak_f is not None:
+                    for d, shas in sorted((weak_f(cluster, open_now or rows_all, a.handed_on,
+                                                  run_on) or {}).items()):
+                        if last < d <= run_on:
+                            weak += list(shas)
+                if weak:
+                    findings.append({"kind": "SECOND_LOOK", "cluster": cluster, "session": a.session,
+                                     "detail": f"{cluster} OPEN to {a.session} since {a.handed_on}: "
+                                               f"no progress for {gap} day(s) (last {last}; N = "
+                                               f"{STALL_DAYS}), but {len(weak)} commit(s) name it "
+                                               f"in passing - look at: {', '.join(weak[:8])}"})
+                else:
+                    findings.append({"kind": "STALL", "cluster": cluster, "session": a.session,
+                                     "detail": f"{cluster} OPEN to {a.session} since {a.handed_on}: "
+                                               f"no progress for {gap} day(s) (last {last}; N = {STALL_DAYS})"})
         rel = [r for r in claims if r.get("cluster") == cluster and r.get("session") == a.session
                and str(r.get("on", "")) >= a.handed_on]
         if rel and rel[-1].get("verb") == "release" and open_now:
@@ -319,13 +432,24 @@ def assignments_receipts(run_on: str, repo: str = ".", shadow: bool = True,
         except Exception:
             ruling = set()
 
+        # R5 (CL-350): whose commit it is, read from both repositories
+        from adaptive_apex.governance.id_registry import DEFAULT_VAULT
+        _cache: Dict[tuple, List[dict]] = {}
+
+        def _signals(c, rows, s, u):
+            if (s, u) not in _cache:
+                _cache[(s, u)] = git_commits(s, u, [root, DEFAULT_VAULT], vault=DEFAULT_VAULT)
+            owner = (state.get(c) or [None])[-1]
+            return progress_signals(c, rows, owner.session if owner else "", _cache[(s, u)])
+
         def reopen(cluster, v):
             AS.reopen(cluster, by=f"nightly {QUESTION}", on=run_on, verdict=v)
 
         result = assess(run_on, state=state, clusters=clusters, open_rows=open_now,
                         verify_f=lambda c: HC.verify(c, state=state, clusters=clusters,
                                                      open_rows=open_now, run_tests=run_tests),
-                        progress_f=lambda c, rows, s, u: git_progress_days(c, rows, s, u, root),
+                        progress_f=lambda c, rows, s, u: sorted(_signals(c, rows, s, u)[0]),
+                        weak_f=lambda c, rows, s, u: _signals(c, rows, s, u)[1],
                         claims=claims_rows(root), ruling_rows=ruling,
                         reopen_f=reopen if live else None, ruled=ruled,
                         red_f=(lambda ns: set(HC.run_pytest(ns, root)[2]) if ns else set())

@@ -209,7 +209,7 @@ def main(argv=None, repo: str = None) -> int:
         message = (message.rstrip("\n") + "\n\nAcknowledged revert(s), named with "
                    "--allow-revert: " + ", ".join(a.allow_revert) + "\n")
     try:
-        new = SC.land(repo, p, message)
+        new = SC.land(repo, p, message, session=a.session)
     except SC.Refused as exc:
         print(f"REFUSED: {exc}")
         print("Nothing committed.")

@@ -109,6 +109,32 @@ def with_route_trailer(message: str) -> str:
     return (text + "\n\n" if text else "") + ROUTE_TRAILER + "\n"
 
 
+#: CL-350 (R-F91-2 as redesigned, R5, RULED addendum 829): the session that
+#: landed the commit, from the route's required --session. The nightly reads
+#: progress as the OWNER's by this trailer alone - a session named in prose is
+#: not read. Like the route label it is typed, so it is DETECTED, not proved.
+SESSION_TRAILER_KEY = "Commit-Session"
+
+
+def with_session_trailer(message: str, session: Optional[str]) -> str:
+    """`message` carrying `Commit-Session: <session>` once, as the last line of
+    its trailer block (a new block when it has none); unchanged without a
+    session, and when a session trailer is already there. Applied BEFORE
+    `with_route_trailer`, which then puts the route label at the block's head."""
+    if not session:
+        return message
+    text = (message or "").replace("\r\n", "\n").rstrip("\n")
+    if any(ln.startswith(f"{SESSION_TRAILER_KEY}:") for ln in text.splitlines()):
+        return text + "\n"
+    line = f"{SESSION_TRAILER_KEY}: {session}"
+    paras = text.split("\n\n")
+    last = paras[-1].splitlines() if paras else []
+    if len(paras) > 1 and last and all(_TRAILER_LINE.match(ln) for ln in last):
+        paras[-1] = "\n".join(last + [line])
+        return "\n\n".join(paras) + "\n"
+    return (text + "\n\n" if text else "") + line + "\n"
+
+
 class Refused(Exception):
     """Nothing was committed; the message says why."""
 
@@ -337,8 +363,9 @@ def plan(repo: str, paths: List[str], *, blobs: Optional[Dict[str, str]] = None,
     return Plan(branch, expected, out, reasons)
 
 
-def land(repo: str, p: Plan, message: str) -> str:
-    """Commit the plan and CAS the branch. Returns the new commit sha."""
+def land(repo: str, p: Plan, message: str, session: Optional[str] = None) -> str:
+    """Commit the plan and CAS the branch. Returns the new commit sha. With
+    `session`, the commit carries `Commit-Session` (CL-350)."""
     if p.reasons:
         raise Refused("; ".join(p.reasons))
     hooks = hooks_present(repo)
@@ -354,7 +381,7 @@ def land(repo: str, p: Plan, message: str) -> str:
                     f"{pp.mode},{pp.blob},{pp.path}", env=env)
         msg = os.path.join(tmp, "MSG")
         with open(msg, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(with_route_trailer(message))
+            fh.write(with_route_trailer(with_session_trailer(message, session)))
         # `git hook run` executes a hook the way `git commit` would (on
         # Windows, through git's own shell), with the PRIVATE index in env.
         if "pre-commit" in hooks:

@@ -1167,7 +1167,7 @@ CLUSTERS = (
     Cluster(
         key="F91-SESSION-ACCOUNTABILITY",
         mechanism="`adaptive_apex/governance/assignments.py` (to be built) - cluster OWNERSHIP and its hand-off: nothing records which session owns a cluster, verifies the hand-off's DONE conditions mechanically, or notices a row logged into a finished cluster with no owner",
-        rows=("305", "314", "315", "323", "324", "325", "335", "337", "338", "339", "340", "343", "344", "347"),
+        rows=("305", "314", "315", "323", "324", "325", "335", "337", "338", "339", "340", "343", "344", "347", "350"),
         files=("adaptive_apex/governance/assignments.py", "adaptive_apex/governance/handoff_check.py", "tools/handoff_check.py", "tools/log_fault.py", "adaptive_apex/health/assignment_health.py"),
         tier=1,
         note="Addendum 773, Hussain's ruling: a build handed to a session is FINISHED by that session, and a ruled row goes back to it in the same turn. Built by prod-18, handed by amos-assistant on 2026-10-17. The verifier is session-closable; the nightly re-verifies and reopens (addendum 665 ruling 2's shape). DECLINED PROPOSALS at intake — F27-FAULT-INTAKE: F27's mechanism is the door's own refusals and id issuance for a row's CONTENT; this is cluster OWNERSHIP and the hand-off's DONE, which the door will consult (inherit or refuse) but does not own, and whose verifier and nightly question sit outside the door.",

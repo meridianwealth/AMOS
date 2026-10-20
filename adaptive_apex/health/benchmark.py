@@ -905,6 +905,8 @@ FAULT_CLASS: Dict[str, str] = {
     # a date reader accepts one spelling and the estate writes several, and an
     # undated record is read as current
     "CL-347": "K05",
+    # a liveness rule reads WHAT a commit names and never WHOSE commit it is
+    "CL-350": "K05",
     # paper's fx class figure sums the full spread where the registry charges
     # half per side (F95, addendum of 2026-10-20)
     "CL-345": "K05",
