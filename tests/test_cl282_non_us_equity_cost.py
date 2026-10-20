@@ -48,9 +48,17 @@ def test_the_table_carries_twelve_exchanges_and_LSE_is_the_measured_tier():
     assert t["LSE"].rate_bps == cr.ISUS_MEASURED_BPS
     assert t["LSE"].min_local == cr.ISUS_MEASURED_MIN
     assert t["LSE"].verify is False
-    assert all(f.verify for k, f in t.items() if k != "LSE"), \
-        "every grade-secondary figure says VERIFY"
+    # R-CL282-1 RATIFIED (addendum 821): every figure was read from IBKR's own
+    # page on 2026-10-20; until then each said VERIFY, grade-secondary.
+    assert all(f.verify is False for f in t.values()), \
+        "every figure is primary-read since addendum 821"
     assert all(f.source for f in t.values())
+    assert all("addendum 821" in f.source for k, f in t.items() if k != "LSE")
+    evidence = (REPO / "artifacts" / "f82_non_us_equity_cost_2026-10-19"
+                / "ibkr_pricing_2026-10-20")
+    assert (evidence / "SHA256SUMS.txt").is_file(), "the cited pages are on record"
+    for k in ("AS", "PA", "XETRA", "SW"):
+        assert "STATED GAP" in t[k].source and "maximum" in t[k].source
 
 
 def test_HK_floor_and_charge_by_hand(tmp_path):
@@ -62,7 +70,7 @@ def test_HK_floor_and_charge_by_hand(tmp_path):
     # charge: the floor + stamp duty 10 bps on BOTH legs (no conversion charged)
     assert d.round_trip * 1e4 == pytest.approx(31.7, abs=1e-9)
     assert "HK stamp duty" in d.basis and "exempt" in d.basis
-    assert "VERIFY" in d.basis
+    assert "VERIFY" not in d.basis and "READ FROM IBKR'S OWN PAGE" in d.basis
 
 
 def test_the_conversion_is_printed_and_charged_only_on_the_switch(tmp_path, monkeypatch):

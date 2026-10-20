@@ -2467,11 +2467,15 @@ _XAUUSD_STATED_GAPS = (
 # these figures instead of re-typing them (R-002).
 #
 # R1, PROVENANCE, per row in `source`, with the grade:
-#   * every IBKR page returned HTTP 403 to this session (2026-10-19), so each
-#     commission figure is a SECONDARY quotation of IBKR's own regional pricing
-#     page, grade-secondary, and carries `verify=True` - it is to be read
-#     against IBKR's page (or the broker's what-if preview,
-#     `scripts/ibkr_cost_preview.py`) before any schedule is registered on it;
+#   * every commission figure was READ FROM IBKR'S OWN PAGE on 2026-10-20
+#     (R-CL282-1, RATIFIED by Hussain, ledger addendum 821): the European and
+#     Asia-Pacific stock commission pages, the Tiered column at the lowest
+#     volume tier, saved with their sha256 under
+#     `artifacts/f82_non_us_equity_cost_2026-10-19/ibkr_pricing_2026-10-20/`,
+#     so each row is grade-A primary and carries `verify=False`. (Until that
+#     date each was a SECONDARY quotation, grade-secondary, `verify=True`,
+#     because the IBKR host returned HTTP 403 to the fetch tool on 2026-10-19;
+#     curl with a browser User-Agent reads it. Every figure matched.);
 #   * LSE is the exception: its commission IS the registry's own MEASURED ISUS
 #     v3 figure (IBKR's what-if at eight sizes, `G37`, ratified 2026-10-05),
 #     read from the constants, not re-typed;
@@ -2488,6 +2492,14 @@ _XAUUSD_STATED_GAPS = (
 # Omitted, all NON-NEGATIVE, so the floor stays a lower bound: exchange and
 # clearing fees IBKR passes through on its tiered plan, settlement fees, and the
 # tick (no per-exchange tick table is held). Each is a stated gap.
+#
+# Also omitted, in the OVER-charging direction: the page's FIXED per-order
+# MAXIMUM on the tiered plan - "Maximum per order (shares) EUR 29.00" for
+# Amsterdam, Paris and Xetra, "CHF 49.00" for Switzerland. `max_frac` holds a
+# fraction of trade value only, so it cannot carry a fixed cap. At 5 bps the
+# caps bind only above about EUR 58,000 and CHF 98,000 an order, never at the
+# creation notional; a schedule registered at such a size must carry them.
+# A stated gap (R-CL282-1, addendum 821).
 
 
 @dataclass(frozen=True)
@@ -2504,10 +2516,18 @@ class NonUsEquityFees:
     verify: bool = True
 
 
-_IBKR_TIERED_SECONDARY = (
-    "IBKR tiered commission as quoted from IBKR's regional pricing page by a "
-    "secondary source (the IBKR host returned 403, 2026-10-19); grade-"
-    "secondary, VERIFY before registering")
+_IBKR_TIERED_PRIMARY = (
+    "IBKR tiered commission READ FROM IBKR'S OWN PAGE (www.interactivebrokers"
+    ".com/en/pricing/commissions-stocks-europe.php and -asia-pacific.php, "
+    "2026-10-20T09:17Z, the Tiered column at the lowest volume tier; saved "
+    "with sha256 under artifacts/f82_non_us_equity_cost_2026-10-19/"
+    "ibkr_pricing_2026-10-20/); grade-A primary, R-CL282-1 ratified "
+    "(addendum 821)")
+
+_FIXED_CAP_GAP = (
+    "; STATED GAP: the page's fixed tiered per-order maximum ({cap}) is not "
+    "carried - max_frac holds a fraction only - so an order above about "
+    "{bind} is over-charged, never at the creation notional")
 
 NON_US_EQUITY_TIERED = {
     "HK": NonUsEquityFees(
@@ -2517,26 +2537,31 @@ NON_US_EQUITY_TIERED = {
         0.565 + 0.27 + 0.015,
         (("HK stamp duty", 10.0, "BOTH",
           "a share; exchange-traded funds are exempt"),),
-        _IBKR_TIERED_SECONDARY + "; levies and stamp duty: HKEX, SFC and IRD "
-        "schedules (research note section 2)"),
+        _IBKR_TIERED_PRIMARY + "; levies and stamp duty: HKEX, SFC and IRD "
+        "schedules (research note section 2)",
+        verify=False),
     "TO": NonUsEquityFees(
         "TO", "CAD", 0.0, 1.00, 0.008, 0.005, 0.0, (),
-        _IBKR_TIERED_SECONDARY + "; CAD 0.008 a share, minimum CAD 1.00, "
-        "maximum 0.5% of trade value"),
+        _IBKR_TIERED_PRIMARY + "; CAD 0.008 a share, minimum CAD 1.00, "
+        "maximum 0.5% of trade value",
+        verify=False),
     "TSE": NonUsEquityFees(
-        "TSE", "JPY", 5.0, 80.0, 0.0, 0.0, 0.0, (), _IBKR_TIERED_SECONDARY),
+        "TSE", "JPY", 5.0, 80.0, 0.0, 0.0, 0.0, (), _IBKR_TIERED_PRIMARY,
+        verify=False),
     "KO": NonUsEquityFees(
         "KO", "KRW", 6.0, 4000.0, 0.0, 0.0, 0.0,
         (("Korea securities transaction tax (STT 0.05% + rural special tax "
           "0.15%, 2026)", 20.0, "SELL",
           "a listed share; exchange-traded funds are exempt"),),
-        _IBKR_TIERED_SECONDARY + "; STT: the 2026 KOSPI rate as reported "
-        "(KOSDAQ reads the same 0.20%)"),
+        _IBKR_TIERED_PRIMARY + "; STT: the 2026 KOSPI rate as reported "
+        "(KOSDAQ reads the same 0.20%)",
+        verify=False),
     "AU": NonUsEquityFees(
-        "AU", "AUD", 8.0, 5.00, 0.0, 0.0, 0.0, (), _IBKR_TIERED_SECONDARY),
+        "AU", "AUD", 8.0, 5.00, 0.0, 0.0, 0.0, (), _IBKR_TIERED_PRIMARY,
+        verify=False),
     "SG": NonUsEquityFees(
-        "SG", "SGD", 8.0, 2.50, 0.0, 0.0, 0.0, (),
-        _IBKR_TIERED_SECONDARY + "; read from third-party pages only"),
+        "SG", "SGD", 8.0, 2.50, 0.0, 0.0, 0.0, (), _IBKR_TIERED_PRIMARY,
+        verify=False),
     "LSE": NonUsEquityFees(
         "LSE", "GBP", ISUS_MEASURED_BPS, ISUS_MEASURED_MIN, 0.0, 0.0, 0.0,
         (("UK stamp duty reserve tax", 50.0, "BUY",
@@ -2545,24 +2570,36 @@ NON_US_EQUITY_TIERED = {
         "sizes, G37, ratified 2026-10-05) - the same LSE tier; SDRT: HMRC",
         verify=False),
     "AS": NonUsEquityFees(
-        "AS", "EUR", 5.0, 1.25, 0.0, 0.0, 0.0, (), _IBKR_TIERED_SECONDARY),
+        "AS", "EUR", 5.0, 1.25, 0.0, 0.0, 0.0, (),
+        _IBKR_TIERED_PRIMARY + _FIXED_CAP_GAP.format(
+            cap="EUR 29.00", bind="EUR 58,000"),
+        verify=False),
     "PA": NonUsEquityFees(
         "PA", "EUR", 5.0, 1.25, 0.0, 0.0, 0.0,
         (("French financial transaction tax", 40.0, "BUY",
           "a French issuer above EUR 1bn market capitalisation"),),
-        _IBKR_TIERED_SECONDARY + "; FTT: 0.4% from 2025-04-01 (Loi de "
-        "finances 2025)"),
+        _IBKR_TIERED_PRIMARY + "; FTT: 0.4% from 2025-04-01 (Loi de "
+        "finances 2025)" + _FIXED_CAP_GAP.format(
+            cap="EUR 29.00", bind="EUR 58,000"),
+        verify=False),
     "XETRA": NonUsEquityFees(
-        "XETRA", "EUR", 5.0, 1.25, 0.0, 0.0, 0.0, (), _IBKR_TIERED_SECONDARY),
+        "XETRA", "EUR", 5.0, 1.25, 0.0, 0.0, 0.0, (),
+        _IBKR_TIERED_PRIMARY + _FIXED_CAP_GAP.format(
+            cap="EUR 29.00", bind="EUR 58,000"),
+        verify=False),
     "CO": NonUsEquityFees(
-        "CO", "DKK", 5.0, 10.0, 0.0, 0.0, 0.0, (), _IBKR_TIERED_SECONDARY),
-    #: SIX: the rate as for Europe; the CHF minimum was NOT found - CHF 1.50 is
-    #: CHOSEN A PRIORI and binds only below about CHF 3,000 a side at 5 bps,
-    #: under the creation notional. Swiss transfer stamp duty is a declared gap
-    #: (whether it falls on this account's route was not established).
+        "CO", "DKK", 5.0, 10.0, 0.0, 0.0, 0.0, (), _IBKR_TIERED_PRIMARY,
+        verify=False),
+    #: SIX: the rate as for Europe. The CHF 1.50 minimum was CHOSEN A PRIORI
+    #: on 2026-10-19 (not found then) and READ on IBKR's page on 2026-10-20 as
+    #: "Minimum per order (shares) CHF 1.50": the a-priori figure was the
+    #: published one. Swiss transfer stamp duty is a declared gap (whether it
+    #: falls on this account's route was not established).
     "SW": NonUsEquityFees(
         "SW", "CHF", 5.0, 1.50, 0.0, 0.0, 0.0, (),
-        _IBKR_TIERED_SECONDARY + "; the CHF minimum is a priori (not found)"),
+        _IBKR_TIERED_PRIMARY + _FIXED_CAP_GAP.format(
+            cap="CHF 49.00", bind="CHF 98,000"),
+        verify=False),
 }
 
 

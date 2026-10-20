@@ -178,6 +178,17 @@ by reading them.**
   until each is read from IBKR's page or the broker's what-if preview. The
   cluster note asks for "a primary-sourced, dated read". The 403 made that
   impossible here, and the preview needs the gateway login.
+  *Dated note, 2026-10-20: RATIFIED by Hussain, "yes", option (a) (ledger
+  addendum 821), after the gap was closed. IBKR's European and Asia-Pacific
+  stock commission pages answer curl with a browser User-Agent (HTTP 200,
+  rendered on the server; the fetch tool's 403 was the tool's, not the
+  host's). Every Tiered lowest-tier rate and minimum for the eleven rows
+  matched the table, including SW's a-priori CHF 1.50, and LSE agrees with its
+  measured tier. The eleven rows now carry `verify=False` and cite the pages,
+  saved with sha256 under
+  `artifacts/f82_non_us_equity_cost_2026-10-19/ibkr_pricing_2026-10-20/`. The
+  pages' fixed tiered per-order maximums (EUR 29.00 for AS, PA and XETRA; CHF
+  49.00 for SW) are not carried, and this is now a stated gap in §7.*
 - **R-CL282-2.** Do NOT charge one currency conversion a leg
   (`CHARGE_FX_CONVERSION = False`). The registry charges conversion on no
   row, so charging it here alone would make creation and the registry
@@ -194,3 +205,10 @@ by reading them.**
   cap. The two Irish UCITS ETFs on LSE fall in the first group.
 - **No tick floor.** No non-US tick table is held.
 - **No quote record.** The account samples no non-US quote.
+- **Fixed per-order maximum** *(added 2026-10-20, addendum 821)*. IBKR's
+  tiered plan caps an order at EUR 29.00 (AS, PA, XETRA) and CHF 49.00 (SW).
+  `max_frac` holds only a fraction of trade value, so the table carries no
+  fixed cap. At 5 bps the cap binds only above about EUR 58,000 and CHF 98,000
+  an order, never at the creation notional of USD 5,000. Omitting it
+  over-charges, the conservative direction. A schedule registered at such a
+  size must carry the cap.
