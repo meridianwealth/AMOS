@@ -43,7 +43,7 @@ FIRST_MEASURED = date(2026, 9, 26)
 PRE_LADDER = date(2026, 6, 15)
 
 
-def _newest_measured(instrument: str = "BTC-USD") -> date:
+def _newest_measured(instrument: str = "BTC-USD", root=None) -> date:
     """The newest date the LIVE ledger carries for a pair.
 
     **DERIVED, never hard-coded, and that is not fussiness.** The fee daemon
@@ -52,13 +52,33 @@ def _newest_measured(instrument: str = "BTC-USD") -> date:
     2026-09-28 row while this build was in progress, staleness went 1 to 0, and both
     flipped into the same-day branch and failed. A test keyed to "today" against an
     append-only ledger a daemon writes is a test that will flake.
+
+    `root` reads a planted ledger instead of the live one (F83 / CL-283's
+    plants and twins); None is the live ledger, exactly as before.
     """
-    return max(r.measured_on for r in afs.rungs("kraken", instrument))
+    kwargs = {} if root is None else {"root": root}
+    return max(r.measured_on for r in afs.rungs("kraken", instrument, **kwargs))
 
 
 def _one_day_stale(instrument: str = "BTC-USD") -> date:
     import datetime as _dt
     return _newest_measured(instrument) + _dt.timedelta(days=1)
+
+
+def _past_the_window(instrument: str = "BTC-USD", root=None) -> date:
+    """The first date the newest measurement no longer constrains: the newest
+    `measured_on` plus the ladder's own window plus one day.
+
+    F83 / CL-283: this test first hard-coded 2026-11-15, which was past the
+    window only while the newest measurement was older than 2026-10-16, so the
+    daemon's ordinary appends turned it red on that day with no code change.
+    Derived here as `_one_day_stale` derives its date, from the same ledger and
+    the ladder's own `max_staleness_days`, so it is past the window on any
+    calendar.
+    """
+    import datetime as _dt
+    return (_newest_measured(instrument, root=root)
+            + _dt.timedelta(days=LADDER.max_staleness_days + 1))
 
 
 # ───────────────────────────────────────── the ladder's own shape is a fact
@@ -232,10 +252,74 @@ def test_past_the_window_it_falls_back_and_NAMES_the_fallback():
     basis says `declared` so it can never be read as a measurement.
     """
     r = fl.resolve_rung(LADDER, venue="kraken", instrument="BTC-USD",
-                        known_by=date(2026, 11, 15), declared_taker_bps=80.0)
+                        known_by=_past_the_window(), declared_taker_bps=80.0)
     assert r.basis == fl.BASIS_DECLARED
     assert r.measured_on is None and r.staleness_days is None
     assert "30-day fee window" in r.note and "share no days" in r.note
+
+
+# ─────────────── F83 / CL-283: the past-the-window date is derived, not fixed
+def _planted_ledger(tmp_path, newest: date):
+    """A ledger root holding the live newest BTC-USD fee row, re-dated to
+    `newest`: the same row the resolver reads, with only its date moved."""
+    import json
+    import os
+    from adaptive_apex.execution.venue_fee_measure import (
+        HEALTH_DATA_DIR, LEDGER_BASENAME)
+    rows = [json.loads(l) for l in open(os.path.join(HEALTH_DATA_DIR,
+                                                     LEDGER_BASENAME),
+                                        encoding="utf-8") if l.strip()]
+    live = [r for r in rows if r.get("source") == afs.FEE_SOURCE
+            and r.get("measured") and r.get("venue") == "kraken"
+            and r.get("instrument") == "BTC-USD"
+            and r.get("fee_bps") is not None]
+    row = dict(live[-1], run_on=newest.isoformat())
+    (tmp_path / LEDGER_BASENAME).write_text(json.dumps(row) + "\n",
+                                            encoding="utf-8")
+    return str(tmp_path)
+
+
+def _resolve(known_by, root):
+    return fl.resolve_rung(LADDER, venue="kraken", instrument="BTC-USD",
+                           known_by=known_by, declared_taker_bps=80.0,
+                           root=root)
+
+
+def test_the_past_the_window_date_is_one_day_past_the_newest_measurements_window(
+        tmp_path):
+    """The pin: the derived date is the FIRST unconstrained day, and the day
+    before it is still inside the window - so the derivation is exact, not
+    merely far enough."""
+    import datetime as _dt
+    root = _planted_ledger(tmp_path, date(2026, 10, 20))
+    edge = _past_the_window(root=root)
+    assert edge == date(2026, 10, 20) + _dt.timedelta(
+        days=LADDER.max_staleness_days + 1)
+    assert _resolve(edge, root).basis == fl.BASIS_DECLARED
+    inside = _resolve(edge - _dt.timedelta(days=1), root)
+    assert inside.basis == fl.BASIS_MEASURED
+    assert inside.staleness_days == LADDER.max_staleness_days
+
+
+def test_a_calendar_a_year_ahead_still_reads_the_fallback(tmp_path):
+    """Twin: the daemon keeps appending for a year; the derived date moves with
+    it and the test's claim holds unchanged."""
+    import datetime as _dt
+    root = _planted_ledger(tmp_path, date(2026, 10, 20) + _dt.timedelta(days=365))
+    r = _resolve(_past_the_window(root=root), root)
+    assert r.basis == fl.BASIS_DECLARED and r.measured_on is None
+
+
+def test_the_fixed_date_the_test_first_used_goes_red_once_the_ledger_catches_up(
+        tmp_path):
+    """Plant: the original hard-coded 2026-11-15, against a ledger whose newest
+    measurement is 2026-10-20 (the live ledger's own newest on the day CL-283
+    was fixed), resolves MEASURED - the red CL-283 logged, reproduced on the
+    resolver's code as it stands."""
+    root = _planted_ledger(tmp_path, date(2026, 10, 20))
+    r = _resolve(date(2026, 11, 15), root)
+    assert r.basis == fl.BASIS_MEASURED, (
+        "the fixed date is inside the window of a 2026-10-20 measurement")
 
 
 def test_a_declared_fallback_is_a_POINT_and_never_widens_toward_the_ceiling():
