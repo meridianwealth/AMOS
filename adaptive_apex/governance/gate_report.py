@@ -1086,6 +1086,18 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # prod-49's F100 / CL-342 break test (2026-10-20). Read before declaring:
+    # both sites write a PLANTED register into a private clone of the vault
+    # under a tempfile.mkdtemp scratch root the script removes; nothing lands
+    # under artifacts/ and the script writes no record.
+    'research/cl342_vault_readers/replay.py': {
+        'p.write_text(t2, encoding="utf-8")':
+            "_plant's S3 state: the re-rendered register written into the private clone "
+            "under the temp root, removed per run",
+        'p.write_text("\\n".join(lines), encoding="utf-8")':
+            "_plant's S1 and S2 states: the planted row or cell written into the private "
+            "clone under the temp root, removed per run",
+    },
     # prod-e0's F82 NON-US-EQUITY-COST gate (2026-10-19). Read before declaring:
     # one writer, a planted 15-minute series (and the copied exchange rates)
     # inside a tempfile.TemporaryDirectory scratch root, removed per run.
