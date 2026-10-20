@@ -925,6 +925,9 @@ FAULT_CLASS: Dict[str, str] = {
     # two owners disagree: the class authority now says commodity for spot
     # metals, the secType map assumes every commodity is an ETC stock
     "CL-352": "K05",
+    # ruling 4's once-a-week cadence is stated and the probe implements a
+    # sleep, not the cadence across restarts
+    "CL-353": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

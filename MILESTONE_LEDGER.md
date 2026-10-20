@@ -88192,3 +88192,40 @@ SUITE: the dated note under this addendum, with the addendum appended.
 
 RULINGS: R-F90-1 RULED by Hussain, *"yes"* (CL-301, addendum 831), built here; none self-resolved; none raised.
 FILES: `scripts/ibkr_cost_preview.py`, `tests/test_ibkr_cost_measurement.py`, `tests/test_ibkr_conid_resolution.py`, `tests/test_f90_metal_contract.py`, `research/R-F90-metal-contract.md` (0265d3b); `adaptive_apex/testing/asset_access.py`, `tests/test_f90_metal_paper_cost.py` (8ea08f3); `research/R-F90-metal-contract.md` §5, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `MILESTONE_LEDGER.md` (this commit); vault `05-build/open-items.md` (434cde7: CL-352's row, CL-301 and CL-352 Status cells).
+
+## Addendum 835 — CL-244: the cutover's after-read (all twelve loops on the release); ruling 1's owed simulation-gate clause BUILT (R-CL244-7 sent back); CL-353 logged and FIXED, so the weekly probe sends live at most once a week by its own record; release r20261020-2cda514 built and NOT adopted (session adaptive-apex-oneclick-prod-c5, on amos-assistant's relay of Hussain's cutover, 2026-10-20)
+
+**The cutover's after-read.** Hussain re-pointed the scheduled task "AMOS Loop Manager" onto `releases\current` at 12:25 (amos-assistant's note). The 12:30 tick wrote RESTART_RELEASE then START for all twelve loops (11:30 to 11:32 UTC in `data/daemon/deploy_decisions.jsonl`). The 12:35 tick wrote nothing, correctly. `scripts/daemon_manager.py status`, read inside the release at 12:37, shows all twelve RUNNING on 556c49d7. The release state names r20261017-556c49d. The window restarts file is empty: the replay read NONE at the adopt. The tester's newest progress row carries release r20261017-556c49d. The loops now run code that predates addenda 805 onward.
+
+**The arm is HELD, and that is CL-353.** The probe loop ran a cycle the moment it restarted: one UNARMED, validate-only row on 2026-10-20 in `data/tester/probe_runs.jsonl` (evidence@c5ff36d6d8cc). Its `main` read `row = run_once(on)` before `time.sleep(a.interval_seconds)`, and nothing read the last live send. Armed, every restart would have sent a live GBP 10 round trip. That covers an adopt, a crash and a relaunch, against ruling 4's "once a week". The fault was logged through the door as CL-353 (K09, F75, owned by this session). It is FIXED in 0f2d6e1: `scripts/weekly_probe.py` `cadence_decision` documents itself as "ruling 4's ONCE A WEEK", with `CADENCE_DAYS = 7`. A `LIVE_ATTEMPT` row is written before the send, so a "process that dies mid-send is still counted at the next start". The arm file is NOT written. Per amos-assistant, it waits until this guard is in an ADOPTED release.
+
+**R-CL244-7's owed clause, built** (`adaptive_apex/governance/release_gates.py`, wired into `tools/release.py` `gate`). Each changed module's `scripts/mc_*.py` gate is selected by TRANSITIVE static imports. Measured on 556c49d..2cda514: 131 gates against 80 for direct imports; ten changed modules reached by no gate, all named. The module gives the reason in its own words: "Transitive, because file-dependency regression test selection is SAFE only" over every dependency, citing Gligoric et al. (ISSTA 2015) and Google's TAP (ICSE-SEIP 2017). RED, TIMEOUT or ERROR reads the gate FAIL. NO_SIGNAL (46 of 275 gates), NEEDS_ARGS and ungated modules are listed and never passed. Two defects were found and fixed before landing, each by running rather than reading:
+- **Gates must not run inside the candidate.** Inside the candidate `artifacts/` is a junction onto the live tree, and 143 gates still rewrite their record in place. So `tools/release.py` now says "Run the gates in a HERMETIC export of the same commit over a copy of" the estate. The copy includes `artifacts/`; three files over 64 MB are skipped and named.
+- **A gate whose child keeps its output pipe hangs `subprocess.run(timeout=...)`.** This session's own release-model gate run had hung for three days that way. It was stopped by PID. The runner now writes output to a file and kills the tree, per the code: "Output to a FILE, never a pipe".
+
+**Release r20261020-2cda514** was built from HEAD 2cda514 with the suite and the replay, before the clause landed. The replay read RUN, changed NONE, 15 unchanged, 0 unmeasured. The suite gate read FAIL on 11 new failures. Every one was re-run and read by reason, and none comes from the release's code. Eight are CL-341's cost-block floor at 48 blocks, which fails the same way in the live tree. The other three are:
+- the newest addendum citing an uncommitted file;
+- vault fault rows ahead of committed classes;
+- live tickets and pending data, and the F91 git reader inside a release that has no `.git`.
+
+It was NOT adopted, by amos-assistant's agreement. The next release is built from 0f2d6e1, with the full gate, and comes to Hussain through amos-assistant with its replay verdict.
+
+**Suite.** In a worktree of 2cda514 plus this build, against plain 2cda514:
+
+| Worktree | Collected | Passed | Failed | Skipped |
+|---|---|---|---|---|
+| plain 2cda514 | 9,826 | 9,676 | 79 | 71 |
+| with this build | 9,850 | 9,700 | 79 | 71 |
+
+The 79 failures are identical, with identical reasons; a worktree has no live data. The delta is the 24 new tests. At 0f2d6e1, my two test files, the release model, the record census and the commit guard: 131 passed. Thirteen mutants of the two modules, plus the old pipe runner as a fourteenth, were each killed.
+
+**R-F12-1..3 re-presented** with prod-7a's quote samples (amos-assistant's relay). EURUSD's median touch was 0.089 bps full width against the registered 1.40. The round trip at USD 10,000 would move from 5.40 to about 4.09 bps, because IBKR's USD 2.00 minimum dominates. That is one London window, and the odd-lot route below IDEALPRO's minimum is unverified. SPY and gold were not measured: the delayed feed (CL-286), and CL-352's contract mapping. No registry value moves.
+
+LEFTOVERS:
+- CL-353's disposition onto a register row is owed; the row reads FIXED with no row — `FAULT CL-353`
+- CL-353's class line and its F75 membership are uncommitted in the live tree, because prod-7a holds `FAULT_CLASS` and `CLUSTERS` for F90; asked to carry them — `FAULT CL-353`
+- the arm file for R-CL244-9 waits on an adopted release carrying 0f2d6e1 — `RULING CL-244`
+- ten changed modules no gate reaches, among them `adaptive_apex/execution/live_kraken_adapter.py`; they are named on every stamp, and making a gate reach them is their owners' work — `LIMIT — measured: named per release, not a fault of the clause`
+
+RULINGS: none asked; one self-resolved, PROVISIONAL, IN FORCE AWAITING PRESENTATION: R-CL244-11 (the harness `adaptive_apex/governance/gate_report.py` is excluded as a trigger, from its measured fan-out of 82 gates; a NO_SIGNAL gate is named and neither passes nor fails; date flags take the build's date; plant-seen words in an unplanted run are not read as RED). R-CL244-7 now stands as built in full, re-presented through amos-assistant. Adopting any release needs Hussain's word; `--interim` is his by name only.
+FILES: `adaptive_apex/governance/release_gates.py` (new); `tools/release.py`; `scripts/weekly_probe.py`; `adaptive_apex/governance/gate_report.py` (one NON_RECORD_SITES entry); `tests/test_release_gates.py` (new); `tests/test_weekly_probe.py`; `research/R-CL244-release-gates-and-probe-cadence.md` (new); vault `05-build/open-items.md` (CL-353, vault 6a0975d). Code commit 0f2d6e1.

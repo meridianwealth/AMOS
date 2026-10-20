@@ -804,9 +804,11 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_BASELINE = 37~~   # 2026-10-20 by the F83 fold (prod-e0; -1: CL-283 folded onto G25 CP-TIER-LADDER; +1: CL-347, prod-49's door row at vault 06b1674, not yet folded at HEA - struck 2026-10-20 by the F98 fold below
 #: ~~UNFOLDED_CL_VAULT = "1bdb7fb7f3471196b8cb12b41fcdb5f2f8be124b"~~   # its pin, struck 2026-10-20 by the F98 fold below
 #: ~~UNFOLDED_CL_BASELINE = 39~~   # 2026-10-20 by the F98 fold (prod-8a, addendum 832; -1: CL-336 folded FOLDED_DONE; +1: CL-351 logged OPEN through the door into F98; +2: CL-350 and CL-354, peers' door rows not yet folded at HEAD) MEASURED with tools/ratchet_pin.py at vault 71f12b7 in a throwaway worktree of repo HEAD a2de8e6 plus exactly the "336" disposition: left CL-336, arrived CL-350, CL-351, CL-354
-UNFOLDED_CL_BASELINE = 39   # 2026-10-20 by the F90 fold (prod-7a, addendum 834; -1: CL-301 FOLDED_DONE; CL-352 logged and folded in the same act, net 0; +1: CL-355, a peer's door row, at the pin) MEASURED with tools/ratchet_pin.py at vault 434cde7
+#: ~~UNFOLDED_CL_BASELINE = 39~~   # 2026-10-20 by the F90 fold (prod-7a, addendum 834; -1: CL-301 FOLDED_DONE; CL-352 logged and folded in the same act, net 0; +1: CL-355, a peer's door row, at the pin) MEASURED with tools/ratchet_pin.py at vault 434cde7 - struck 2026-10-20 by the F75 door row below
+UNFOLDED_CL_BASELINE = 40   # 2026-10-20 by prod-c5's CL-353 (addendum 835; +1: CL-353 logged through the door into F75 and FIXED in 0f2d6e1, its disposition onto a register row owed) MEASURED with tools/ratchet_pin.py at vault 6a0975d in a throwaway worktree of repo HEAD a8569bd: 39 at 434cde7, 40 at 6a0975d, arrived CL-353, left none
 #: ~~UNFOLDED_CL_VAULT = "71f12b72b5059e2a63d488878082c29e4fb8248a"~~
-UNFOLDED_CL_VAULT = "434cde748f3d57079a8f6c8e5bfaf6aabd827b8e"
+#: ~~UNFOLDED_CL_VAULT = "434cde748f3d57079a8f6c8e5bfaf6aabd827b8e"~~   # struck 2026-10-20 by the F75 door row above
+UNFOLDED_CL_VAULT = "6a0975d7118264977736deed8ebbdc6e315187b0"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.

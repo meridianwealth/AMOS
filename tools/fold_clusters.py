@@ -1047,7 +1047,7 @@ CLUSTERS = (
     Cluster(
         key="F75-WEEKLY-JOB-RERUNS-ON-RESTART",
         mechanism="a standing loop with a boundary cadence runs its job on process start and then sleeps its interval, keeping no record of the last run, so every restart of the daemon re-runs a weekly job",
-        rows=("245",),
+        rows=("245", "353"),
         files=("scripts/cost_sensitivity_weekly.py", "scripts/daemon_manager.py"),
         tier=3,
         note="Read the last summary's date (it is already written) and sleep the remainder. The restart churn that triggers it is F22's (the uncommitted-restart row); fixing either one alone reduces the waste but does not remove it. DECLINED PROPOSALS at intake — F08-HUNT-BY-SHAPE: F08 is the creation loop's hunt allocator; this is a weekly health job's cadence; F22-HARNESS-HYGIENE: F22 holds harness and daemon-manager behaviour (what a restart picks up, CL-244); this fault is the weekly job's own schedule: it keys its run on process start and keeps no record of its last run, so it re-runs on ANY start, whatever caused it - the fix is in the job, not the manager; F28-LIVE-PATH-RESIDUE: F28 is the live order path's residue (locks, partial fills); this is no order path; F32-REGIME-LOOPS-NOT-RUNNING: F32 was two loops never registered; this loop is registered and runs too often.",
