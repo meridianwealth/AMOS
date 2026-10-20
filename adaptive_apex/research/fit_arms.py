@@ -20,7 +20,12 @@ found *"No record of E1 anywhere"*.
 
 WHAT THIS MODULE DOES THAT THE ROWS' REMEDY DOES NOT REQUIRE
 =============================================================
-* **The ensemble arm calls the SHIPPED station.** `spec_ensemble.ensemble` is
+* **The ensemble arm calls the SHIPPED station.** *(Dated note 2026-10-20,
+  F12 build, CL-326 ruled in addendum 814: the station now trades the
+  averaged POSITION; the arm calls it on the cell's member positions, and the
+  caller hands the arm the station's stream (`GridStreams.station`), built at
+  the cost of every other stream; without it the arm is the old average of net
+  streams, `spec_ensemble.average_streams`, labelled as such.)* `spec_ensemble.ensemble` is
   the estate's one implementation of *"consumed as ensemble, never a pick"*
   (R-CL-06) and had zero callers outside tests (CL-51). This arm calls it, so
   the arm's number is the station's own arithmetic rather than a second
@@ -91,7 +96,7 @@ from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 from .holdout import HOLDOUT_FRACTION, boundary_for_dated
 from .pbo import sharpe as _per_bar_sharpe
-from .spec_ensemble import EnsembleMisuse, ensemble
+from .spec_ensemble import EnsembleMisuse, average_streams
 
 PERIODS_PER_YEAR = 252
 
@@ -119,6 +124,14 @@ class GridStreams:
     family: str
     candidate_key: str
     variants: Mapping[str, Sequence[Tuple[str, float]]]
+    #: CL-326 (ruled, addendum 814): the STATION's own dated net stream —
+    #: `spec_ensemble.ensemble` over the members' positions, built by the
+    #: caller at the same cost as `variants`, exactly as the caller builds
+    #: every other stream (this module applies no cost). With it the ensemble
+    #: arm IS the station; without it the arm is the average of `variants`,
+    #: which equals the station gross and overcharges it net, and the arm's
+    #: `chosen_key` says which of the two it is.
+    station: Optional[Sequence[Tuple[str, float]]] = None
 
     def __post_init__(self) -> None:
         if self.candidate_key not in self.variants:
@@ -287,6 +300,18 @@ def _median(xs: Sequence[float]) -> float:
     return 0.5 * (ordered[mid - 1] + ordered[mid])
 
 
+def _ensemble_dated(cell: GridStreams) -> Tuple[List[Tuple[str, float]], str]:
+    """The ensemble arm's dated stream and its label: the station where the
+    caller supplied it, else the average of the cell's streams (CL-326: the
+    station gross, an overcharge net). Reads no cost."""
+    n = len(cell.variants)
+    if cell.station is not None:
+        return list(cell.station), f"<{n} members, station>"
+    result = average_streams({v: {d: r for d, r in cell.variants[v]}
+                              for v in sorted(cell.variants)})
+    return sorted(result.returns.items()), f"<{n} members>"
+
+
 def arm_table(cells: Sequence[GridStreams], *, cost: float,
               fraction: float = HOLDOUT_FRACTION,
               periods: int = PERIODS_PER_YEAR,
@@ -294,7 +319,7 @@ def arm_table(cells: Sequence[GridStreams], *, cost: float,
     """The five arms over every cell, scored on the reserved holdout.
 
     `cost` is RECORDED only — the caller builds the return streams and states
-    what cost went into them. `select_on` is "dev" and exists so a gate can
+    what cost went into them, the station's included (CL-326). `select_on` is "dev" and exists so a gate can
     plant "full" (choosing on the whole series, holdout included) against the
     identical path; any value but "dev" and "full" is refused rather than
     silently treated as one of them.
@@ -410,18 +435,16 @@ def arm_table(cells: Sequence[GridStreams], *, cost: float,
                 add("shrunk", skey, per_variant[skey])
 
         try:
-            result = ensemble({v: {d: r for d, r in cell.variants[v]}
-                               for v in sorted(cell.variants)})
+            dated, ens_label = _ensemble_dated(cell)
         except EnsembleMisuse as exc:
             refused.append((f"{family}|{instrument}|ensemble", str(exc)))
         else:
-            dated = sorted(result.returns.items())
             try:
                 es = split_variant(dated, fraction, periods)
             except Exception as exc:                        # noqa: BLE001
                 refused.append((f"{family}|{instrument}|ensemble", str(exc)))
             else:
-                add("ensemble", f"<{result.variant_count} members>", es)
+                add("ensemble", ens_label, es)
 
     summaries: List[ArmSummary] = []
     for arm in ARMS:

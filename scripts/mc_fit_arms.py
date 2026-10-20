@@ -422,13 +422,19 @@ def _cached_series(stem: str, cache_dir: str):
 
 
 def real_cells(cost, cache_dir: str = "data/cache",
-               labels=None) -> tuple:
+               labels=None, station: bool = False) -> tuple:
     """Every grid member of the 16 EFFECTS families on each cached series.
 
     `cost` is a float applied to every instrument, or a {label: cost} mapping
     so each instrument carries its OWN registered charge. A label absent from
     a mapping is SKIPPED by name, never defaulted to zero - the registry's
     no-silent-zero rule applied to a measurement.
+
+    `station` (F12, CL-326 ruled in addendum 814): also build each cell's
+    STATION stream - `spec_ensemble.ensemble` over the members' positions at
+    the same cost - so the ensemble arm is the averaged position and not the
+    average of net streams. Off by default so the 2026-10-08/16 records
+    reproduce.
     """
     import scripts.run_specifications as rs
     from scripts.loop_background import EFFECTS
@@ -468,24 +474,39 @@ def real_cells(cost, cache_dir: str = "data/cache",
             if candidate_key is None or len(variants) < 2:
                 skipped.append((f"{rule}|{label}", "no candidate or <2 members"))
                 continue
+            st_dated = None
+            if station:
+                from adaptive_apex.research import spec_ensemble as _se
+                from adaptive_apex.research import station_doors as _sd
+                fn = rs.SINGLE[rule]
+                pos = {"-".join(f"{k}{v}" for k, v in sorted(p.items())):
+                       _sd.member_positions(series, fn, p, rs.WARMUP)
+                       for p in grid}
+                pos = {k: v for k, v in pos.items() if k in variants}
+                dates = [series[i][0] for i in range(rs.WARMUP, len(series))]
+                st = _se.ensemble(pos, dates=dates,
+                                  logret=_sd.bar_logrets(series, rs.WARMUP),
+                                  cost=cost_here)
+                st_dated = list(zip(st.dates, st.net))
             cells.append(fa.GridStreams(instrument=label, family=rule,
                                         candidate_key=candidate_key,
-                                        variants=variants))
+                                        variants=variants, station=st_dated))
     return cells, skipped
 
 
-def real_measurement(run_on: str, cache_dir: str = "data/cache") -> dict:
+def real_measurement(run_on: str, cache_dir: str = "data/cache",
+                     station: bool = False) -> dict:
     registered = registered_round_trip(run_on)
     per_label = {k: v["round_trip"] for k, v in registered.items()
                  if v["state"] == "REGISTERED"}
-    out = {"run_on": run_on, "cache_dir": cache_dir,
+    out = {"run_on": run_on, "cache_dir": cache_dir, "station": station,
            "registered_costs": registered, "by_cost": {}}
     reservations = []
     levels = [("gross", 0.0),
               ("registered-per-instrument", per_label),
               ("uniform-worst-case", ROUND_TRIP_COST)]
     for level_name, cost in levels:
-        cells, skipped = real_cells(cost, cache_dir)
+        cells, skipped = real_cells(cost, cache_dir, station=station)
         if not cells:
             out["by_cost"][level_name] = {"state": "NO CELLS",
                                           "cost": str(cost),
@@ -593,6 +614,8 @@ def main() -> int:
     ap.add_argument("--worlds", type=int, default=WORLDS)
     ap.add_argument("--run-on", default="2026-10-08")
     ap.add_argument("--real", action="store_true")
+    ap.add_argument("--station", action="store_true",
+                    help="F12: the ensemble arm is the station (CL-326)")
     ap.add_argument("--twice", action="store_true")
     ap.add_argument("--artifact", default="artifacts/mc_fit_arms.json")
     ap.add_argument("--plant-select-on-holdout", action="store_true")
@@ -641,7 +664,8 @@ def main() -> int:
         again = (run_invariants(a.seed, a.worlds, select_on) if a.twice
                  else None)
         res = reservation_check(a.run_on)
-        real = real_measurement(a.run_on) if a.real else None
+        real = (real_measurement(a.run_on, station=a.station)
+                if a.real else None)
     finally:
         fa.split_variant = _ORIG_SPLIT
         ho.reserve_dated = _ORIG_RESERVE

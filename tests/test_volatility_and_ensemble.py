@@ -8,7 +8,7 @@ import random
 import pytest
 
 from adaptive_apex.research.spec_ensemble import (
-    EnsembleMisuse, ensemble, triple_barrier_exit)
+    EnsembleMisuse, average_streams, triple_barrier_exit)
 from adaptive_apex.stats.volatility import (
     VolatilityMisuse, rogers_satchell, yang_zhang)
 
@@ -90,10 +90,10 @@ def _dated(values):
 
 
 def test_the_ensemble_averages_and_has_no_way_to_weight():
-    result = ensemble({"v1": _dated([0.02] * 10), "v2": _dated([0.00] * 10)})
+    result = average_streams({"v1": _dated([0.02] * 10), "v2": _dated([0.00] * 10)})
     assert all(v == pytest.approx(0.01) for v in result.returns.values())
     import inspect
-    params = set(inspect.signature(ensemble).parameters)
+    params = set(inspect.signature(average_streams).parameters)
     assert params == {"variant_returns", "omitted"}, (
         "no weights, ranks or scores: any performance-aware parameter is the "
         "pick re-entering through arithmetic")
@@ -101,11 +101,11 @@ def test_the_ensemble_averages_and_has_no_way_to_weight():
 
 def test_one_variant_with_no_stated_omissions_is_refused_as_a_pick():
     with pytest.raises(EnsembleMisuse, match="pre-picked"):
-        ensemble({"best": _dated([0.05] * 10)})
+        average_streams({"best": _dated([0.05] * 10)})
 
 
 def test_one_variant_with_omission_reasons_is_an_honest_gap():
-    result = ensemble({"v1": _dated([0.01] * 10)},
+    result = average_streams({"v1": _dated([0.01] * 10)},
                       omitted={"v2": "produced no trades on this instrument"})
     assert result.variant_count == 1
     assert result.omitted == (("v2", "produced no trades on this instrument"),)
@@ -114,7 +114,7 @@ def test_one_variant_with_omission_reasons_is_an_honest_gap():
 def test_partial_dates_are_averaged_over_the_present_and_counted():
     a = _dated([0.02] * 10)
     b = {k: 0.0 for k in list(a)[:5]}          # b stops half way
-    result = ensemble({"a": a, "b": b})
+    result = average_streams({"a": a, "b": b})
     assert result.partial_dates == 5
     assert result.returns["d0007"] == pytest.approx(0.02), (
         "where only `a` exists the average is over `a` alone")
@@ -122,7 +122,7 @@ def test_partial_dates_are_averaged_over_the_present_and_counted():
 
 def test_an_empty_ensemble_is_refused():
     with pytest.raises(EnsembleMisuse, match="ensemble of nothing"):
-        ensemble({})
+        average_streams({})
 
 
 # ----------------------------------------------------------- the triple barrier

@@ -1,0 +1,247 @@
+"""What the creation judge's doors read when the judged object is the STATION.
+
+F12 `ENSEMBLE-STATION` (CL-51, CL-326, CL-45; ruled by Hussain in ledger
+addendum 814, "yes, recommendation taken"). The pre-registration is
+`research/R-F12-station-build.md` §0, committed before any measurement.
+
+**THE GAP, NAMED BEFORE THE BUILD (R3).** The spec's edges
+`[pilot_test, spec_ensemble, pass]` and `[spec_ensemble, regime_weight_test,
+"strategy with averaged rule"]` put the station between the pilot and the
+judge. Before this module the judge (`scripts/loop_background.judge_survivor`)
+saw the cited grid point alone: `spec_ensemble.ensemble` had no caller in the
+loop, and every door of gate 1 was written for ONE parameter point and a 0/1
+position. **What this does that no check requires:** it gives every door a
+reading for an averaged rule from the door's OWN owner — no door is re-defined
+and no threshold moves — and it says, per door, which reading it took.
+
+THE READINGS (R-F12-B3, self-resolved, provisional, routed to Hussain)
+=======================================================================
+* Returns-shaped doors read the station's net stream; nothing to choose.
+* PARAMETER PLATEAU — R-CL-15's door 2 is *"fail if score turns negative one
+  step away"*. An average over a registered set has one kind of step: leave
+  one merged member out (`leave_one_bet_out`). The door's own score (the mean
+  development return over at least 60 bars) and its own sign rule are kept;
+  no unregistered parameter point is ever evaluated, which is the door's own
+  first principle. Fewer than two bets: CANNOT_EVALUATE, with the reason.
+* KC1-KC3 — `kill_criteria.evaluate_kill_criteria_exposure`, the ratified
+  comparisons over the averaged position's curve, which reproduces the ledger
+  curve exactly on a 0/1 path.
+* COST SPEED LIMIT — turnover Σ|Δp̄|/2 per development bar, the station's own
+  gross development Sharpe for the ceiling.
+* REGIME LAG — the holding period is the member-weighted median of the
+  members' holding episodes on the development window.
+* MASTERS' TIMING (shadow) — positions p̄.
+
+DETERMINISM. Pure over its inputs: no clock, no randomness, no I/O.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
+
+from . import spec_ensemble as se
+from .holdout import boundary_for_dated
+
+#: The plateau door's own minimum, `loop_background.judge_survivor`'s
+#: `if n >= 60` — read from there, restated here only so a station call and a
+#: point call apply one figure; a test pins the two equal.
+PLATEAU_MIN_BARS = 60
+
+
+def member_key(params: Mapping) -> str:
+    """The judge's own key for a grid member (`k=v,...`, sorted)."""
+    return ",".join(f"{k}={v}" for k, v in sorted(params.items()))
+
+
+def member_positions(series: Sequence, fn: Callable, params: Mapping,
+                     warmup: int) -> List:
+    """The position DECIDED at each bar from `warmup`, by the family's own
+    rule — the walk `run_specifications.single_returns` makes."""
+    pos, out = 0, []
+    for i in range(warmup, len(series)):
+        pos = fn(series, i, params, pos)
+        out.append(pos)
+    return out
+
+
+def bar_logrets(series: Sequence, warmup: int) -> List[float]:
+    """The bar log return ON each bar from `warmup` (0.0 where a price is not
+    positive, which `single_returns` never reaches while flat)."""
+    out = []
+    for i in range(warmup, len(series)):
+        a, b = series[i - 1][1], series[i][1]
+        out.append(math.log(b / a) if a > 0 and b > 0 and i >= 1 else 0.0)
+    return out
+
+
+@dataclass(frozen=True)
+class StationBuild:
+    """The station on one cell, cut exactly as the judge cuts the candidate."""
+    station: se.Station
+    #: label-filtered (date, net) and (date, gross), the judge's `dated`
+    dated: Tuple[Tuple[str, float], ...]
+    dated_gross: Tuple[Tuple[str, float], ...]
+    dev_n: int
+    #: member key -> the position path (raw bars from warmup)
+    positions: Mapping[str, Tuple]
+    #: member key -> label-filtered (date, gross) on the full span
+    member_gross: Mapping[str, Tuple[Tuple[str, float], ...]]
+    warmup: int
+    weighting: str
+    #: the bar log returns the station was built on, one per date
+    logret: Tuple[float, ...]
+    #: single-linkage merge on the same span, REPORTED only (B1)
+    single_linkage_bets: tuple
+
+
+def build(series: Sequence, fn: Callable, grid: Sequence[Mapping], *,
+          cost: float, labels: Mapping, warmup: int,
+          weighting: str = se.WEIGHTING, line: float = se.MERGE_LINE,
+          merge_span: str = "development") -> StationBuild:
+    """Build the station over the family's whole pre-registered grid.
+
+    The merge reads the members' GROSS label-filtered returns on the
+    DEVELOPMENT span (ruled); `merge_span="full"` exists only for the gate's
+    planted leak and is refused anywhere else by `scripts/mc_f12_station.py`'s
+    plant guard."""
+    if merge_span not in ("development", "full"):
+        raise se.EnsembleMisuse(f"merge_span {merge_span!r}")
+    dates = [series[i][0] for i in range(warmup, len(series))]
+    logret = bar_logrets(series, warmup)
+    positions = {member_key(p): member_positions(series, fn, p, warmup)
+                 for p in grid}
+    # gross per member, label-filtered, on the judge's dates
+    keep = [i for i, d in enumerate(dates) if d in labels]
+    member_gross = {}
+    for k, pos in positions.items():
+        g, prev = [], 0
+        for i in range(len(dates)):
+            g.append(logret[i] if prev else 0.0)
+            prev = pos[i]
+        member_gross[k] = tuple((dates[i], g[i]) for i in keep)
+    filtered_dates = [dates[i] for i in keep]
+    dev_n = boundary_for_dated([(d, 0.0) for d in filtered_dates]).index
+    span = dev_n if merge_span == "development" else len(filtered_dates)
+    gross_span = {k: [r for _, r in v[:span]] for k, v in member_gross.items()}
+    bets = se.merge_members(gross_span, line=line, linkage="complete")
+    single = se.merge_members(gross_span, line=line, linkage="single")
+    station = se.ensemble(positions, dates=dates, logret=logret, cost=cost,
+                          bets=bets, weighting=weighting)
+    dated = tuple((dates[i], station.net[i]) for i in keep)
+    dated_gross = tuple((dates[i], station.gross[i]) for i in keep)
+    return StationBuild(station=station, dated=dated, dated_gross=dated_gross,
+                        dev_n=dev_n,
+                        positions={k: tuple(v) for k, v in positions.items()},
+                        member_gross=member_gross, warmup=warmup,
+                        weighting=weighting, logret=tuple(logret),
+                        single_linkage_bets=single)
+
+
+# --------------------------------------------------------------- the doors
+
+@dataclass(frozen=True)
+class PlateauReading:
+    passed: Optional[bool]
+    reason: str
+    neighbours: Tuple[Tuple[Tuple[str, ...], Optional[float]], ...]
+
+
+def leave_one_bet_out(b: StationBuild, *, labels: Mapping,
+                      min_bars: int = PLATEAU_MIN_BARS) -> PlateauReading:
+    """R-CL-15 door 2 for an averaged rule: each neighbour is the station
+    without ONE merged member, weighted by the same rule; the door fails if
+    any neighbour's mean development return is negative."""
+    st = b.station
+    if len(st.bets) < 2:
+        return PlateauReading(None, "the station has fewer than two merged "
+                              "members, so it has no neighbour to step to", ())
+    keep = [i for i, d in enumerate(st.dates) if d in labels]
+    out, failed = [], []
+    for bet in st.bets:
+        rest = [x for x in st.bets if x != bet]
+        members = {k: b.positions[k] for x in rest for k in x}
+        nb = se.ensemble(members, dates=st.dates,
+                         logret=list(b.logret), cost=st.cost,
+                         bets=rest, weighting=st.weighting,
+                         omitted={"/".join(bet): "left out: plateau neighbour"})
+        dev = [nb.net[i] for i in keep][:b.dev_n]
+        if len(dev) < min_bars:
+            out.append((bet, None))
+            continue
+        score = sum(dev) / len(dev)
+        out.append((bet, score))
+        if score < 0:
+            failed.append(bet)
+    scored = [s for _, s in out if s is not None]
+    if not scored:
+        return PlateauReading(None, f"no neighbour has {min_bars} development "
+                              "bars", tuple(out))
+    if failed:
+        return PlateauReading(False, "score turns negative one merged member "
+                              "away: without " + "; ".join("/".join(x) for x in failed),
+                              tuple(out))
+    return PlateauReading(True, f"evaluated: {len(scored)} leave-one-bet-out "
+                          "neighbours, none negative", tuple(out))
+
+
+def round_trips_per_bar(b: StationBuild, dev_end_raw: int) -> float:
+    """Turnover / 2 per raw development bar (`dev_end_raw` raw bars from
+    warmup): the station's `trips`."""
+    return b.station.round_trips_per_bar(dev_end_raw)
+
+
+def median_hold(b: StationBuild, dev_end_raw: int) -> Optional[float]:
+    """The member-weighted median of the members' holding episodes on the
+    first `dev_end_raw` raw bars — the station's holding period for the
+    regime-lag door."""
+    pairs = []
+    for k, pos in b.positions.items():
+        w = b.station.weights[k]
+        run = 0
+        for p in pos[:dev_end_raw]:
+            if p:
+                run += 1
+            elif run:
+                pairs.append((run, w))
+                run = 0
+        if run:
+            pairs.append((run, w))
+    if not pairs:
+        return None
+    pairs.sort()
+    total = sum(w for _, w in pairs)
+    acc = 0.0
+    for length, w in pairs:
+        acc += w
+        if acc >= total / 2.0 - 1e-15:
+            return float(length)
+    return float(pairs[-1][0])
+
+
+def exposure_for_kc(b: StationBuild, n_bars: int) -> List[float]:
+    """The averaged position on bar indices 0..n_bars-1 of the series (zero
+    before warmup), for `kill_criteria.evaluate_kill_criteria_exposure`."""
+    out = [0.0] * n_bars
+    for j, p in enumerate(b.station.positions):
+        i = b.warmup + j
+        if i < n_bars:
+            out[i] = min(1.0, max(0.0, p))
+    return out
+
+
+def timing_tuples(series: Sequence, b: StationBuild, dev_end: str,
+                  labels: Mapping) -> List[Tuple[str, float, float]]:
+    """(date, position held into the bar, the bar's log return) on the
+    development window, label-filtered — the loop's `_tim` for the station."""
+    out = []
+    prev = 0.0
+    for j, d in enumerate(b.station.dates):
+        if d > dev_end:
+            break
+        i = b.warmup + j
+        if i >= 1 and series[i - 1][1] > 0 and series[i][1] > 0 and d in labels:
+            out.append((d, float(prev), math.log(series[i][1] / series[i - 1][1])))
+        prev = b.station.positions[j]
+    return out

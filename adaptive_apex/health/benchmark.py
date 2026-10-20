@@ -931,6 +931,11 @@ FAULT_CLASS: Dict[str, str] = {
     # ruling 4's once-a-week cadence is stated and the probe implements a
     # sleep, not the cadence across restarts
     "CL-353": "K09",
+    # CL-51's carried-forward averaged rule, ruled (814), has no forward-stage
+    # implementation
+    "CL-348": "K09",
+    # Q28.C1 grades file presence, not a station the loop reaches
+    "CL-349": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

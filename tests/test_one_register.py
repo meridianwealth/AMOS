@@ -813,8 +813,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "5aa3f4124930a93eb0ee0d43418b5bf6100ab65c"~~   # its pin, struck 2026-10-20 by the F101 fold below
 #: ~~UNFOLDED_CL_BASELINE = 35   # 2026-10-20 by the F101 fold (prod-07, addendum 840; -1: CL-346 FOLDED_DONE, the evidence sizer nets the deployed fixed fee as ruled in addendum 837) MEASURED with tools/ratchet_pin.py at vault 186fce2 (the commit carrying this fold's row) on repo 8b5af84 plus exactly the "346" disposition: left CL-346, arrived none~~   # struck 2026-10-20 by the F35 / CL-354 fold below
 #: ~~UNFOLDED_CL_VAULT = "186fce275f36616d76b51d1988088f9d65fd8535"~~   # its pin, struck 2026-10-20 by the F35 / CL-354 fold below
-UNFOLDED_CL_BASELINE = 34   # 2026-10-20 by the F35 / CL-354 fold (prod-07, addendum 842; -1: CL-354 FOLDED_DONE, the sitting test reads the watch block alone) MEASURED with tools/ratchet_pin.py at vault 4bd62ff (the commit carrying this fold's row) on repo 707dded plus exactly the "354" disposition: left CL-354, arrived none
-UNFOLDED_CL_VAULT = "4bd62ff2d0fb2d8669d7fc98a5c815d356ff1046"
+#: ~~UNFOLDED_CL_BASELINE = 34   # 2026-10-20 by the F35 / CL-354 fold (prod-07, addendum 842; -1: CL-354 FOLDED_DONE, the sitting test reads the watch block alone) MEASURED with tools/ratchet_pin.py at vault 4bd62ff (the commit carrying this fold's row) on repo 707dded plus exactly the "354" disposition: left CL-354, arrived none~~   # struck 2026-10-20 by the F12 fold below
+#: ~~UNFOLDED_CL_VAULT = "4bd62ff2d0fb2d8669d7fc98a5c815d356ff1046"~~   # its pin, struck 2026-10-20 by the F12 fold below
+UNFOLDED_CL_BASELINE = 33   # 2026-10-20 by the F12 ENSEMBLE-STATION fold (prod-2f, addendum 843; -3: CL-45, CL-51 and CL-326 folded onto L80 CR-ENSEMBLE-STATION; +2: CL-348 and CL-349 logged OPEN through the door by this fold) MEASURED with tools/ratchet_pin.py at vault ce28af0 (the commit carrying this fold's rows, after fa5709f's pipe correction) in a throwaway worktree of repo 73dd934 plus exactly the three dispositions: left CL-45, CL-51, CL-326, arrived CL-348, CL-349
+UNFOLDED_CL_VAULT = "ce28af0a8e700cfed9584da9844782b68ae9f9d2"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1262,6 +1264,9 @@ UNFOLDED_CL_VAULT = "4bd62ff2d0fb2d8669d7fc98a5c815d356ff1046"
 #: concurrent engineering write. If one is ever required, it is its own dated
 #: ruling and not a line edit here.
 FOLDED_CL_IDS = frozenset({
+    "45",     # L80 CR-ENSEMBLE-STATION - the ensemble arm is the station at registered costs, +0.177 -> +0.205 (F12, addendum 843)
+    "51",     # L80 CR-ENSEMBLE-STATION - the creation judge judges the station, merge at 0.95 on the development span (F12, addendum 843)
+    "326",    # L80 CR-ENSEMBLE-STATION - one averaged position, c/2 x |change in p-bar| (F12, addendum 843)
     # F14 (prod-49, 2026-10-19, row L75 CR-VENDOR-FETCH-AND-TIME)
     "10", "16", "66", "72", "214",
     # F14 #2 (prod-49, 2026-10-19, row L77 CR-FX-ALIGNED-CANDLE)

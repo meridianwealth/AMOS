@@ -182,6 +182,8 @@ nodes:
     grade: A
     rule: run the family's fixed variant set on this instrument/bar size; average them into the single entry/hold/exit carried forward; never pick the best
     exits: triple-barrier — k × recent volatility (Yang-Zhang on OHLC; Rogers-Satchell for 24/7 markets) + time barrier
+    cost: "one averaged position carried forward; fees c/2 × |change in the averaged position|, never the mean member turnover — CL-326, RULED by Hussain 2026-10-19 (ledger addendum 814); built 2026-10-20 in research/spec_ensemble.py"
+    merge: "members whose GROSS development-span returns correlate at or above 0.95 are one merged member (complete linkage, R-F12-B1 provisional); a merged member's trial count is the clusters its members occupy under R-CL-23 — CL-51, RULED 2026-10-19 (ledger addendum 814)"
     keywords: [forecast combination, specification ensemble, triple-barrier, ATR-scaled exits, timing luck]
 
   - id: regime_weight_test

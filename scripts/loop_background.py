@@ -285,6 +285,11 @@ from adaptive_apex.runtime.regime_estimator import (          # noqa: E402
     filtered_labels, smoothed_labels)
 from adaptive_apex.strategy_testing.kill_criteria import (    # noqa: E402
     evaluate_kill_criteria)
+# F12 (CL-51, CL-326; addendum 814): the station and its door readings
+from adaptive_apex.strategy_testing.kill_criteria import (    # noqa: E402
+    evaluate_kill_criteria_exposure)
+from adaptive_apex.research import spec_ensemble as _se       # noqa: E402
+from adaptive_apex.research import station_doors as _sd       # noqa: E402
 from adaptive_apex.research.holdout import boundary_for_dated
 
 POOL = REPO / "data" / "trials" / "kc4_pool.jsonl"
@@ -1501,14 +1506,35 @@ def holdout_note_for(sel_record) -> str:
             "(CL-140 (a), addendum 642)")
 
 
+#: F12 (CL-51, CL-326; RULED by Hussain, ledger addendum 814, "yes,
+#: recommendation taken"): the object the creation judge's doors judge — the
+#: spec's averaged rule over the family's whole pre-registered grid, R-F12-4
+#: option (A). A pass carrying it WAITS ON AVERAGED TRADING at the forward
+#: intake (`testing/forward_holds.py`) until the forward stage can trade an
+#: averaged position (R-F12-B4 (a), self-resolved, provisional). "candidate"
+#: restores the cited grid point.
+JUDGED_OBJECT = "station"
+
+
 @_lr.journaled_judge(lambda: _record())
 def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                    candidate, run_on, pool_ids, screening_note,
                    interval="1d", bars_per_year=252,
                    capture_per_trip_bps=None, cost_basis=None,
                    prior_judgements=None, discipline=None, cross_rule=None,
-                   prior_rows=None):
+                   prior_rows=None, judged_object="candidate"):
     """One-candidate held-out batch: sweeps, eight doors, SPA, g2.
+
+    `judged_object` (F12, CL-51 / CL-326, RULED by Hussain in ledger addendum
+    814) names WHICH object the doors judge: "candidate", the cited grid point
+    the loop judged until 2026-10-20, or "station", the spec's averaged rule —
+    `spec_ensemble.ensemble` over the family's whole grid, one averaged
+    position carried forward and charged c/2 * |delta p-bar|, its members
+    merged at 0.95 on the development span. Every door reads the station from
+    its own owner (`research/station_doors.py` says which reading each takes);
+    the trial registrations, the clustering, the cross-rule pool and the
+    composition below are ONE path for both objects. The loop passes
+    `JUDGED_OBJECT`; a direct caller gets "candidate", as before.
 
     `prior_rows` (F29, CL-120) are this cell's earlier judged rows in store
     order — the same list the holdout discipline reads — so the row's `data`
@@ -1660,6 +1686,20 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
               if len(dev_sh) > 1 else 0.0)
 
     _, dated, dev_n = next(v for v in variants if v[0] == candidate)
+    # F12 (CL-51): the station, built over the same grid on the same dates.
+    _sb = None
+    if judged_object == "station":
+        _sb = _sd.build(series, rs.SINGLE[family], grid, cost=cost,
+                        labels=labels, warmup=rs.WARMUP)
+        if ([d for d, _ in _sb.dated] != [d for d, _ in dated]
+                or _sb.dev_n != dev_n):
+            raise RuntimeError(
+                f"{sid}: the station's scored dates differ from the grid's — "
+                "the two objects would not face the same holdout")
+        dated, dev_n = list(_sb.dated), _sb.dev_n
+    elif judged_object != "candidate":
+        raise ValueError(f"judged_object={judged_object!r}: 'candidate' or "
+                         "'station'")
     dev = [r for _, r in dated[:dev_n]]
     held = [r for _, r in dated[dev_n:]]
     held_map = dict(dated[dev_n:])
@@ -1676,13 +1716,18 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
             mintrl, why = None, str(exc)
 
     plateau_ok, plateau_why = None, ""
-    try:
-        scores = [(p, sum(r for _, r in d[:n]) / n)
-                  for p, d, n in variants if n >= 60]
-        pv = plateau_eval(grid, candidate, scores)
-        plateau_ok, plateau_why = pv.passed, pv.reason or "evaluated"
-    except ParameterPlateauMisuse as exc:
-        plateau_why = str(exc)
+    if _sb is not None:
+        # F12 (R-F12-B3): an average's "one step" is one merged member out
+        _pr = _sd.leave_one_bet_out(_sb, labels=labels)
+        plateau_ok, plateau_why = _pr.passed, _pr.reason
+    else:
+        try:
+            scores = [(p, sum(r for _, r in d[:n]) / n)
+                      for p, d, n in variants if n >= 60]
+            pv = plateau_eval(grid, candidate, scores)
+            plateau_ok, plateau_why = pv.passed, pv.reason or "evaluated"
+        except ParameterPlateauMisuse as exc:
+            plateau_why = str(exc)
 
     fn = rs.SINGLE[family]
     pos, episodes, run = 0, [], 0
@@ -1710,6 +1755,21 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         pos = nxt
     if run:
         episodes.append(run)
+    _dev_raw = None
+    if _sb is not None:
+        # F12: the station's own walk — p-bar held into each bar, and its
+        # holding runs (the shadow block's embargo reads their maximum)
+        _dev_raw = sum(1 for d in _sb.station.dates if d <= dev_end)
+        _timing = _sd.timing_tuples(series, _sb, dev_end, labels)
+        episodes, run = [], 0
+        for _p in _sb.station.positions[:_dev_raw]:
+            if _p > 0:
+                run += 1
+            elif run:
+                episodes.append(run)
+                run = 0
+        if run:
+            episodes.append(run)
     # The label filter is the judge's own: `dated` is filtered to the dates in
     # `labels`, so the permutation must be too or its p-value would refer to
     # bars no score was taken on.
@@ -1763,6 +1823,11 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     gdated = [(series[i][0], gross[i - rs.WARMUP])
               for i in range(rs.WARMUP, len(series))]
     gdev = [r for d, r in gdated if d in labels][:dev_n]
+    if _sb is not None:
+        # F12: the station's own gross stream and its own turnover — its
+        # trips are the averaged position's, never the pilot's point
+        gdev = [r for _, r in _sb.dated_gross][:dev_n]
+        trips = _sd.round_trips_per_bar(_sb, _dev_raw)
     sr_g = sharpe(gdev) * math.sqrt(bars_per_year)
     cost_sr = (trips * bars_per_year * cost) / vol_ann if vol_ann > 0 else None
     ceiling = sr_g / 3.0 if sr_g > 0 else 0.0
@@ -1773,6 +1838,12 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                                    inst_key, family, candidate, cost)
     kc = evaluate_kill_criteria(candidate=sid, validator_asset=inst_key,
                                 trades=trades, closes=closes)
+    if _sb is not None:
+        # F12 (R-F12-B3): the ratified comparisons over the averaged position
+        kc = evaluate_kill_criteria_exposure(
+            candidate=sid, validator_asset=inst_key,
+            exposure=_sd.exposure_for_kc(_sb, len(closes)), closes=closes,
+            cost=cost)
 
     cls = "24-7" if inst_key.endswith(".CC") else \
           "24-5" if inst_key.endswith(".FOREX") else "session"
@@ -1785,7 +1856,8 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         observations=len(held), min_track_record=mintrl,
         mintrl_reason=why, plateau_passed=plateau_ok,
         plateau_reason=plateau_why, median_lag_bars=dial,
-        median_hold_bars=median(episodes), lag_reason="",
+        median_hold_bars=(_sd.median_hold(_sb, _dev_raw) if _sb is not None
+                          else median(episodes)), lag_reason="",
         resampled_p95_drawdown=p95, drawdown_limit=dd_lim,
         drawdown_reason=dd_why, cost_sr_per_year=cost_sr,
         family_cost_ceiling=ceiling,
@@ -1814,7 +1886,8 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
 
     pool_rets = {",".join(f"{k}={v}" for k, v in sorted(p.items())):
                  [r for _, r in d[:n]]
-                 for p, d, n in variants if p != candidate}
+                 for p, d, n in variants
+                 if _sb is not None or p != candidate}
     spa = rs.spa_test(candidate=sid, candidate_returns=dev,
                       pool_returns=pool_rets,
                       block_length=rs.KC4_BLOCK_LENGTH,
@@ -1888,6 +1961,8 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     # it; PBO measures the SELECTION, so a call over the losers alone would
     # answer a different question and look right doing it.
     _trial_rets = [[r for _, r in d[:n]] for _, d, n in variants]
+    if _sb is not None:
+        _trial_rets.append(list(dev))     # F12: the judged object is a trial row too
     try:
         _sel = so.assemble(
             trial_returns=_trial_rets,
@@ -1973,6 +2048,10 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         _hv = _pp.trades_in_window(_all_trades, _dates,
                                    first=dated[dev_n][0] if len(dated) > dev_n
                                    else "~", last=dated[-1][0])
+        if _sb is not None:
+            # F12: an averaged position has no whole-trade ledger; the
+            # profile omits trade statistics rather than report the point's
+            _dv = _hv = (None, None)
         _performance = _pp.record(
             development=_pp.profile(dev, bars_per_year=bars_per_year,
                                     interval=interval, trade_returns=_dv[0],
@@ -2032,6 +2111,16 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         # cluster, the judge's "F21 final cluster id" (v21 line 59).
         "clustering_method": _tr.cluster_method(clustered),
         "cluster_id": cluster_of.get(cand_key),
+        # F12 (CL-51, CL-326; addendum 814): WHICH object the doors judged.
+        # `cluster_id` above stays the SPAWNED convention's cluster under
+        # either object — it is the batch trial's, and moving it would move
+        # the pool's trial accounting; the station's own clusters are below.
+        # The station carries its merged members (the bets), each bet's
+        # trial count — the clusters its members occupy (ruled) — and how
+        # many bets single linkage would have formed instead (B1, reported).
+        "judged_object": (_station_record(_sb, cluster_of)
+                          if _sb is not None else
+                          {"kind": "candidate", "params": dict(candidate)}),
         # CL-140 (a), addendum 642: the REAL read count, never "once"
         "holdout_note": holdout_note_for(_sel_rec),
         # CL-140, addenda 642 and 643: why this read was ALLOWED to happen,
@@ -2090,9 +2179,21 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
             result_summary=(f"{state}; SPA p={spa.p_consistent:.4f} "
                             f"({'p' if kc4 else 'f'}); "
                             f"g2={row['g2_creation_score']}; "
-                            f"final {'PASS' if final else 'no'}")[:600],
+                            f"final {'PASS' if final else 'no'}"
+                            + ("; object station" if _sb is not None else ""))[:600],
             cluster_id=cluster_of.get(cand_key))
     return final, row
+
+
+def _station_record(sb, cluster_of) -> dict:
+    """The judged row's `judged_object` block for a station (F12)."""
+    rec = sb.station.record()
+    counts = _se.bet_trial_counts(sb.station.bets, cluster_of)
+    rec["bet_trial_counts"] = [{"bet": list(b), "clusters": list(c),
+                                "count": n} for b, c, n in counts]
+    rec["single_linkage_bets"] = len(sb.single_linkage_bets)
+    rec["complete_linkage_bets"] = len(sb.station.bets)
+    return rec
 
 
 def opening_split_str(tier_record) -> str:
@@ -3177,7 +3278,9 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             # CL-140: the gate's own decision, read above. It reaches
             # `final` in one direction (642's floor) and `effective_trials`
             # for an allowed retry (643 (3)); nothing else.
-            discipline=_hd)
+            discipline=_hd,
+            # F12 (CL-51): the averaged rule is the judged object (814)
+            judged_object=JUDGED_OBJECT)
         # F10 (CL-06, and the health estate's ask item 1, *"the charged cost
         # per judged cell, bps and basis, as the judge used them"*): the cost
         # the doors were judged at, its source, and whether the ORDER EDGE can

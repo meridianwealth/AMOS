@@ -710,6 +710,14 @@ CPB_DISPOSITION: dict = {
 #: FOLDED_DONE here means built and verified with no register row owed —
 #: CL-89's alerts layer, closed from the outbox's first delivered digest.
 CL_DISPOSITION: dict = {
+    # F12 ENSEMBLE-STATION (2026-10-20, session prod-2f, addendum 843; RULED
+    # by Hussain in addendum 814): the station trades one averaged position
+    # (CL-326), the creation judge judges it with the merge at 0.95 on the
+    # development span (CL-51), and the ensemble arm reads it at registered
+    # costs (CL-45)
+    "45": "CR-ENSEMBLE-STATION",
+    "51": "CR-ENSEMBLE-STATION",
+    "326": "CR-ENSEMBLE-STATION",
     # F14 VENDOR-FETCH-AND-TIME (prod-49, 2026-10-19): the fetch memory (CL-66),
     # the session-aware floor (CL-16), origin time and the ruled calendars
     # (CL-72), the aux producers (CL-10, CL-214) - row L75.

@@ -15,14 +15,50 @@ price — R-CL-06 rules the sweep *"consumed as ensemble, never a pick"* — and
 the estate's own within-family measurement (addendum 99) put median
 within-family correlation at 0.729: variants are mostly one bet, so their
 average keeps the family's signal while the SPREAD between them (timing luck)
-partially cancels. The average is taken over the variant RETURN streams,
+partially cancels. ~~The average is taken over the variant RETURN streams,
 which for the estate's long-only single-instrument rules is identical to
-averaging their positions.
+averaging their positions.~~ *(Struck 2026-10-20, fault CL-326, RULED by
+Hussain in ledger addendum 814: true GROSS and false NET of cost. Averaging
+net streams averages every member's charge, which is the mean member
+turnover; the spec's station carries ONE averaged position forward and pays
+c/2 · |Δp̄| on its changes, never more — two members turning in opposite
+directions on one bar net out and pay nothing. 803 measured the difference
+at +0.027 Sharpe at registered costs, +0.113 on BTC.)*
+
+THE STATION, AS RULED (addendum 814) — `ensemble`
+==================================================
+`ensemble` takes every member's POSITION path (0/1 for the estate's long/flat
+families), averages it into p̄, and returns the station's net stream with
+`run_specifications.single_returns`' own alignment: the bar's log return is
+earned on the position held the bar before, and a change costs c/2 per unit
+of change. On a one-member station the stream IS `single_returns` (the
+gate's S0); gross it IS the average of the members' gross streams (S1); net
+it is never charged more than the average of net streams (S2).
+
+The merge (`merge_members`): members whose GROSS development-span returns
+correlate at or above `MERGE_LINE` are one bet. Ruled: the line 0.95, read on
+the development span (addendum 814; 803 §6 measured the holdout's merge set a
+quarter of the development span's, Jaccard 0.24, with the Fisher standard
+error of ρ at the line 0.001–0.002, so the instability is non-stationarity and
+the holdout must not be read). Linkage is COMPLETE (R-F12-B1, provisional):
+every pair inside a merged member is at or above the line, so no merged member
+holds a pair the line would not merge. A merged member's trial count is the
+number of distinct `trial_clustering` clusters its members occupy
+(`bet_trial_counts`, ruled 814). The average weights each MEMBER equally — the
+object 803 measured and Hussain ruled — unless the build's pre-registered
+challenger (one weight per merged member) earned adoption; `WEIGHTING` says
+which, and `research/R-F12-station-build.md` §0 fixed the rule before the
+measurement.
+
+`average_streams` keeps the old arithmetic — the mean of member return
+streams — because 803 and the 772 table measured it and their records must
+reproduce. It is not the station: net of cost it overcharges (CL-326).
 
 WHAT "NEVER PICK THE BEST" MEANS MECHANICALLY
 ==============================================
-`ensemble()` takes every variant's dated returns and has NO parameter for
-weights, ranks or scores. Equal weight is not a modelling choice here — it is
+`ensemble()` takes every variant's position path and has NO parameter for
+weights, ranks or scores (its `weighting` chooses between two STRUCTURAL
+rules — per member or per merged member — neither of which reads a return). Equal weight is not a modelling choice here — it is
 the absence of the selection the rule forbids, and any performance-aware
 weighting would be the pick re-entering through arithmetic.
 
@@ -89,9 +125,15 @@ class BarrierExit:
     ambiguous: bool
 
 
-def ensemble(variant_returns: Mapping, *,
-             omitted: Mapping = ()) -> EnsembleResult:
-    """Average the pre-registered variant set into one stream.
+def average_streams(variant_returns: Mapping, *,
+                    omitted: Mapping = ()) -> EnsembleResult:
+    """The mean of the variants' dated return streams — NOT the station.
+
+    This was `ensemble` until 2026-10-20 (CL-326). Gross it equals the
+    station; net of cost it charges the MEAN member turnover, which overstates
+    the station's cost wherever members turn in opposite directions on one bar.
+    Kept because the 772 table and the 803 measurement read this arithmetic and
+    their records must reproduce; a new net figure comes from `ensemble`.
 
     `variant_returns` maps variant id -> {date: return}. `omitted` maps
     variant id -> reason, for grid points that produced nothing; supplying
@@ -125,6 +167,226 @@ def ensemble(variant_returns: Mapping, *,
         returns=averaged, variant_count=n,
         omitted=tuple(sorted((k, v) for k, v in dict(omitted).items())),
         partial_dates=partial)
+
+
+#: CL-51's merge line. RULED 2026-10-19 (ledger addendum 814, "yes,
+#: recommendation taken"): 0.95, Carver's figure (*Systematic Trading*, 2015:
+#: avoid any two variations correlated above 95%; grade B, chosen a priori),
+#: read on the DEVELOPMENT span of GROSS returns. Break-tested against its
+#: neighbours in `research/R-F12-registered-costs.md` §6.
+MERGE_LINE = 0.95
+
+#: The linkages `merge_members` knows. COMPLETE is the station's (R-F12-B1,
+#: provisional): every pair inside a merged member is at or above the line.
+#: SINGLE (803's union-find) is kept to MEASURE how often it would chain a
+#: pair below the line — never to merge.
+LINKAGES = ("complete", "single")
+
+#: How the average weights its members. "members": each grid member equally —
+#: the object 803 measured (A*) and Hussain ruled (R-F12-4, option A).
+#: "bets": each merged member equally, its members sharing that weight — the
+#: pre-registered challenger (R-F12-B2), adopted only by the rule fixed in
+#: `research/R-F12-station-build.md` §0.1 before the measurement.
+WEIGHTINGS = ("members", "bets")
+WEIGHTING = "members"
+
+
+@dataclass(frozen=True)
+class Station:
+    """The averaged rule the station carries forward, on its scored dates.
+
+    `positions[i]` is p̄ DECIDED on `dates[i]`; `net[i]` and `gross[i]` are
+    what the station EARNS on `dates[i]`: the bar's log return times
+    `positions[i-1]` (flat before the first date), less c/2 · |Δp̄| — exactly
+    `run_specifications.single_returns`' alignment."""
+
+    dates: tuple
+    positions: tuple
+    net: tuple
+    gross: tuple
+    cost: float
+    members: tuple
+    bets: tuple
+    weights: Mapping
+    weighting: str
+    omitted: tuple
+
+    def turnover(self, upto: Optional[int] = None) -> float:
+        """Σ|Δp̄| over the first `upto` dates (all by default), from flat."""
+        end = len(self.positions) if upto is None else upto
+        prev, total = 0.0, 0.0
+        for p in self.positions[:end]:
+            total += abs(p - prev)
+            prev = p
+        return total
+
+    def round_trips_per_bar(self, upto: Optional[int] = None) -> float:
+        """Turnover / 2 per bar: for a one-member station, completed round
+        trips per bar — the unit the pilot's `trips` and the cost door use."""
+        end = len(self.positions) if upto is None else upto
+        return self.turnover(end) / 2.0 / end if end else 0.0
+
+    def record(self) -> dict:
+        """What the judged row carries about the object it judged."""
+        return {
+            "kind": "station",
+            "members": list(self.members),
+            "bets": [list(b) for b in self.bets],
+            "merged_bets": sum(1 for b in self.bets if len(b) > 1),
+            "weighting": self.weighting,
+            "merge_line": MERGE_LINE,
+            "merge_window": "development",
+            "linkage": "complete",
+            "cost": self.cost,
+            "omitted": [list(o) for o in self.omitted],
+        }
+
+
+def _corr(x: Sequence[float], y: Sequence[float]) -> Optional[float]:
+    """Pearson ρ, or None where it is undefined (a constant series, or fewer
+    than three points) — an undefined ρ never merges anything."""
+    n = len(x)
+    if n != len(y) or n < 3:
+        return None
+    mx, my = sum(x) / n, sum(y) / n
+    sxy = sum((a - mx) * (b - my) for a, b in zip(x, y))
+    sx = sum((a - mx) ** 2 for a in x)
+    sy = sum((b - my) ** 2 for b in y)
+    if sx <= 0 or sy <= 0:
+        return None
+    return sxy / math.sqrt(sx * sy)
+
+
+def merge_members(gross_dev: Mapping[str, Sequence[float]], *,
+                  line: float = MERGE_LINE,
+                  linkage: str = "complete") -> tuple:
+    """The merged members (bets): a tuple of sorted key tuples, sorted.
+
+    `gross_dev` maps member key -> its GROSS returns on the development span
+    (the caller cuts the span; this reads nothing else, which is what keeps
+    the holdout unread). Agglomerative and deterministic: at each step the
+    two groups with the strongest link at or above `line` merge, ties going to
+    the first pair in sorted order. COMPLETE linkage's link is the weakest
+    pair across the two groups; SINGLE's is the strongest."""
+    if linkage not in LINKAGES:
+        raise EnsembleMisuse(f"linkage {linkage!r} is not one of {LINKAGES}")
+    keys = sorted(gross_dev)
+    lengths = {len(gross_dev[k]) for k in keys}
+    if len(lengths) > 1:
+        raise EnsembleMisuse(
+            "the members' development spans differ in length; a correlation "
+            "across different bars is not a correlation")
+    rho = {}
+    for i, a in enumerate(keys):
+        for b in keys[i + 1:]:
+            rho[(a, b)] = _corr(gross_dev[a], gross_dev[b])
+
+    def link(g1, g2):
+        vals = [rho[(a, b) if a < b else (b, a)] for a in g1 for b in g2]
+        if linkage == "complete":
+            return None if any(v is None for v in vals) else min(vals)
+        vals = [v for v in vals if v is not None]
+        return max(vals) if vals else None
+
+    groups = [(k,) for k in keys]
+    while True:
+        best = None
+        for i in range(len(groups)):
+            for j in range(i + 1, len(groups)):
+                v = link(groups[i], groups[j])
+                if v is not None and v >= line and (best is None or v > best[0]):
+                    best = (v, i, j)
+        if best is None:
+            break
+        _, i, j = best
+        merged = tuple(sorted(groups[i] + groups[j]))
+        groups = sorted([g for k, g in enumerate(groups) if k not in (i, j)]
+                        + [merged])
+    return tuple(groups)
+
+
+def ensemble(member_positions: Mapping[str, Sequence], *,
+             dates: Sequence, logret: Sequence[float], cost: float,
+             bets: Optional[Sequence[Sequence[str]]] = None,
+             weighting: str = WEIGHTING,
+             omitted: Mapping = ()) -> Station:
+    """THE STATION: one averaged position carried forward (CL-326, ruled).
+
+    `member_positions` maps member key -> its position on each of `dates`
+    (truthy = long, as `single_returns` reads `held`); `logret[i]` is the bar
+    log return ON `dates[i]`. `bets` is the merged partition of the members
+    (`merge_members`); without it every member is its own bet. `omitted` maps
+    a grid point that produced nothing to its reason, as before — a quiet drop
+    is a pick."""
+    if not member_positions:
+        raise EnsembleMisuse(
+            "an ensemble of nothing is not a strategy; if every variant "
+            "failed, the family cannot run here and the data gate's remedy "
+            "routes apply")
+    if len(member_positions) == 1 and not omitted:
+        raise EnsembleMisuse(
+            "one variant with nothing omitted is not an ensemble — either "
+            "the family's sweep has one point (state that via `omitted` "
+            "reasons upstream) or the caller pre-picked, which is the "
+            "selection this rule exists to forbid")
+    if weighting not in WEIGHTINGS:
+        raise EnsembleMisuse(f"weighting {weighting!r} is not one of {WEIGHTINGS}")
+    if cost < 0:
+        raise EnsembleMisuse("a negative cost is a rebate nobody registered")
+    n = len(dates)
+    if len(logret) != n:
+        raise EnsembleMisuse("logret and dates differ in length")
+    members = tuple(sorted(member_positions))
+    for k in members:
+        if len(member_positions[k]) != n:
+            raise EnsembleMisuse(f"member {k!r}: {len(member_positions[k])} "
+                                 f"positions for {n} dates")
+    if bets is None:
+        bets = tuple((k,) for k in members)
+    bets = tuple(sorted(tuple(sorted(b)) for b in bets))
+    flat = [k for b in bets for k in b]
+    if sorted(flat) != list(members):
+        raise EnsembleMisuse(
+            "the bets are not a partition of the members: every member must "
+            "sit in exactly one merged member")
+    if weighting == "members":
+        weights = {k: 1.0 / len(members) for k in members}
+    else:
+        weights = {k: 1.0 / (len(bets) * len(b)) for b in bets for k in b}
+    half = cost / 2.0
+    pbar, net, gross = [], [], []
+    prev = 0.0
+    for i in range(n):
+        p = sum(weights[k] for k in members if member_positions[k][i])
+        g = prev * logret[i]
+        gross.append(g)
+        net.append(g - half * abs(p - prev))
+        pbar.append(p)
+        prev = p
+    return Station(
+        dates=tuple(dates), positions=tuple(pbar), net=tuple(net),
+        gross=tuple(gross), cost=cost, members=members, bets=bets,
+        weights=dict(weights), weighting=weighting,
+        omitted=tuple(sorted((k, v) for k, v in dict(omitted).items())))
+
+
+def bet_trial_counts(bets: Sequence[Sequence[str]],
+                     cluster_of: Mapping[str, object]) -> tuple:
+    """Each merged member's trial count: the number of distinct clusters its
+    members occupy under the ruled clustering (R-CL-23, `trial_clustering`;
+    ruled for merged members in addendum 814). Returns (bet, clusters, count)
+    per bet. A member with no cluster is refused by name — a count taken over
+    a member the clustering never saw would be a guess."""
+    out = []
+    for b in bets:
+        missing = [k for k in b if k not in cluster_of]
+        if missing:
+            raise EnsembleMisuse(
+                f"members {missing} have no cluster; the merged member's trial "
+                "count is the clusters its members occupy, which needs every one")
+        clusters = tuple(sorted({str(cluster_of[k]) for k in b}))
+        out.append((tuple(b), clusters, len(clusters)))
+    return tuple(out)
 
 
 def triple_barrier_exit(bars: Sequence, *, entry_index: int,

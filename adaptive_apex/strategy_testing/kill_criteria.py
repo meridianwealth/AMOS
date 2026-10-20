@@ -519,7 +519,13 @@ def _largest_drawdown_avoidance_episode(
     occupied: set[int] = set()
     for trade in trades:
         occupied.update(range(int(trade["entry_bar_index"]), int(trade["exit_bar_index"]) + 1))
+    return _largest_flat_episode(occupied, closes)
 
+
+def _largest_flat_episode(occupied: set, closes: Sequence[float]) -> dict[str, Any] | None:
+    """The largest-decline contiguous stretch of bars NOT in `occupied` — the
+    one rule both the ledger path and the exposure path read (extracted
+    2026-10-20, F12, unchanged in behaviour; pinned by the twin test)."""
     episodes: list[dict[str, Any]] = []
     bar = 1
     while bar < len(closes):
@@ -560,6 +566,23 @@ def evaluate_kill_criteria(
     not-evaluated unless a caller supplies their own determination — this
     function will not silently treat an unevaluated criterion as passed."""
     strategy_curve, n_in_market = build_strategy_curve(trades, closes)
+    episode = _largest_drawdown_avoidance_episode(trades, closes)
+    return _result_from_curves(
+        candidate=candidate, validator_asset=validator_asset,
+        strategy_curve=strategy_curve, n_in_market=n_in_market,
+        closes=closes, episode=episode,
+        kc3_curve=lambda forced: build_strategy_curve(
+            trades, closes, force_long_bars=forced),
+        kc4_note=kc4_note, kc5_note=kc5_note)
+
+
+def _result_from_curves(*, candidate, validator_asset, strategy_curve,
+                        n_in_market, closes, episode, kc3_curve,
+                        kc4_note, kc5_note) -> KillCriteriaResult:
+    """KC1-KC3 from a strategy curve, whichever path built it — the ledger
+    (`evaluate_kill_criteria`) or the averaged position
+    (`evaluate_kill_criteria_exposure`). ONE composition of the ratified
+    comparisons; extracted 2026-10-20 (F12) unchanged in behaviour."""
     bh_curve = build_buy_and_hold_curve(closes)
 
     strategy = _curve_stats(strategy_curve, n_in_market)
@@ -605,15 +628,14 @@ def evaluate_kill_criteria(
                  else strategy.total_return / bh.total_return)
 
     # KC3 — remove the single largest drawdown-avoidance episode.
-    episode = _largest_drawdown_avoidance_episode(trades, closes)
     if episode is None:
         kc3_evaluated = False
         kc3_pass = None
         kc3_stats = None
     else:
         forced = set(range(episode["start_bar"], episode["end_bar"] + 1))
-        kc3_curve, kc3_in_market = build_strategy_curve(trades, closes, force_long_bars=forced)
-        kc3_stats = _curve_stats(kc3_curve, kc3_in_market)
+        kc3_curve_, kc3_in_market = kc3_curve(forced)
+        kc3_stats = _curve_stats(kc3_curve_, kc3_in_market)
         kc3_evaluated = True
     # The pair KC3 compares has always existed on this result and was recorded
     # as None/None, which left 2,169 of 2,192 door records uncomputable by
@@ -648,6 +670,83 @@ def evaluate_kill_criteria(
         strategy_curve=strategy_curve,
         bh_curve=bh_curve,
     )
+
+
+def build_exposure_curve(
+    exposure: Sequence[float],
+    closes: Sequence[float],
+    cost: float,
+    force_long_bars: set[int] | None = None,
+) -> tuple[list[float], int]:
+    """Daily equity curve of an AVERAGED position (F12, CL-326 ruled in
+    addendum 814): `exposure[b]` is the fraction long DECIDED at bar b's
+    close, in [0, 1].
+
+    Marked in the ledger's own form, so a 0/1 path gives the ledger's curve
+    exactly (the twin test): bar b earns `exposure[b-1]` of the asset's move;
+    an increase of d at bar b pays the entry leg as the ledger's fill does,
+    a factor 1 / (1 + d·c/2); a decrease pays the exit leg, (1 − d·c/2); and,
+    as `trades_for` closes an open trade at the last bar, whatever is held at
+    the last bar pays its exit leg there. A bar counts as in the market where
+    the position held into it or decided on it is non-zero — the ledger's
+    entry-bar-to-exit-bar occupancy.
+    """
+    if len(exposure) != len(closes):
+        raise ValueError("one exposure per close")
+    for x in exposure:
+        if not 0.0 <= float(x) <= 1.0:
+            raise ValueError(f"exposure {x} is outside [0, 1]; the families are long/flat")
+    force_long_bars = force_long_bars or set()
+    half = cost / 2.0
+    equity, curve, n_in_market = 1.0, [1.0], 0
+    last = len(closes) - 1
+    for bar in range(1, len(closes)):
+        held, new = float(exposure[bar - 1]), float(exposure[bar])
+        prev = closes[bar - 1]
+        move = (closes[bar] / prev - 1.0) if prev else 0.0
+        if bar in force_long_bars and held == 0.0 and new == 0.0:
+            equity *= 1.0 + move
+            n_in_market += 1
+            curve.append(equity)
+            continue
+        equity *= 1.0 + held * move
+        if new > held:
+            equity /= 1.0 + half * (new - held)
+        elif new < held:
+            equity *= 1.0 - half * (held - new)
+        if bar == last and new > 0.0:
+            equity *= 1.0 - half * new
+        if held > 0.0 or new > 0.0:
+            n_in_market += 1
+        curve.append(equity)
+    return curve, n_in_market
+
+
+def evaluate_kill_criteria_exposure(
+    *,
+    candidate: str,
+    validator_asset: str,
+    exposure: Sequence[float],
+    closes: Sequence[float],
+    cost: float,
+    kc4_note: str = "",
+    kc5_note: str = "",
+) -> KillCriteriaResult:
+    """KC1-KC3 for an averaged position, through the SAME comparisons as the
+    ledger path (`_result_from_curves`). KC3's drawdown-avoidance episode is
+    the largest-decline stretch with no exposure at all — the stretch the
+    station sat wholly out — held at full exposure."""
+    strategy_curve, n_in_market = build_exposure_curve(exposure, closes, cost)
+    occupied = {b for b in range(1, len(closes))
+                if float(exposure[b - 1]) > 0.0 or float(exposure[b]) > 0.0}
+    episode = _largest_flat_episode(occupied, closes)
+    return _result_from_curves(
+        candidate=candidate, validator_asset=validator_asset,
+        strategy_curve=strategy_curve, n_in_market=n_in_market,
+        closes=closes, episode=episode,
+        kc3_curve=lambda forced: build_exposure_curve(
+            exposure, closes, cost, force_long_bars=forced),
+        kc4_note=kc4_note, kc5_note=kc5_note)
 
 
 def format_report(result: KillCriteriaResult) -> str:

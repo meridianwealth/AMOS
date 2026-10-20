@@ -69,7 +69,7 @@ def test_the_ensemble_arm_is_the_shipped_station_and_not_a_second_average():
     streams = {v: {d: r for d, r in cells[0].variants[v]}
                for v in cells[0].variants}
     expected = fa.split_variant(
-        sorted(spec_ensemble.ensemble(streams).returns.items())).holdout
+        sorted(spec_ensemble.average_streams(streams).returns.items())).holdout
     assert row.holdout == pytest.approx(expected)
     assert row.chosen_key == "<5 members>"
 

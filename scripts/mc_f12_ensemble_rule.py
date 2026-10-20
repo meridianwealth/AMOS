@@ -210,9 +210,16 @@ class Cell:
 
 
 def _ensemble_stream(cell: Cell, cost: float) -> List[float]:
-    """THE SHIPPED STATION: `spec_ensemble.ensemble` over every member's net
-    stream at `cost`. The plants rebind this name."""
-    result = se.ensemble({k: dict(zip(m.dates, m.net(cost)))
+    """THE SHIPPED STATION AS MEASURED ON 2026-10-19: the average of every
+    member's net stream at `cost`. The plants rebind this name.
+
+    *Dated note 2026-10-20 (prod-2f, F12 build):* that arithmetic was
+    `spec_ensemble.ensemble` when this gate ran; CL-326 (ruled, addendum
+    814) moved the station onto the averaged POSITION and kept the old
+    arithmetic as `average_streams`, which this gate now calls by that name
+    so its 2026-10-19 records reproduce byte for byte. A is the old
+    station; A* (`_true_ensemble_stream`) is what the station now is."""
+    result = se.average_streams({k: dict(zip(m.dates, m.net(cost)))
                           for k, m in sorted(cell.members.items())})
     dates = cell.dates
     return [result.returns[d] for d in dates]
@@ -365,7 +372,7 @@ def policy_scores(cells: Sequence[Cell], *, select_cost, eval_cost,
         if len(kept) == 1:
             c2_stream = c.members[kept[0]].net(ce)
         else:
-            res = se.ensemble({k: dict(zip(c.members[k].dates, c.members[k].net(ce))) for k in kept},
+            res = se.average_streams({k: dict(zip(c.members[k].dates, c.members[k].net(ce))) for k in kept},
                               omitted={k: "speed limit" for k in dropped})
             c2_stream = [res.returns[d] for d in c.dates]
         c2 = _sharpe(_sl(c2_stream, ev))

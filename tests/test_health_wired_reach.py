@@ -58,9 +58,15 @@ def test_the_two_stations_nothing_calls_no_longer_grade_wired(tmp_path):
     grades = {r["req_id"]: r["grade"] for r in json.loads(
         (tmp_path / "sr.json").read_text(encoding="utf-8"))["requirements"]}
     assert grades["creation.station.regime_weight_test"] == "TESTED"
-    assert grades["creation.station.spec_ensemble"] == "TESTED"
+    # F12 (CL-51, ruled in ledger addendum 814; dated 2026-10-20): the creation
+    # judge now judges the station, so the grader reads it reached — by a
+    # REFERENCE, never a sentence. Re-scored under R3, the grader unchanged;
+    # it read TESTED and unreached before the build. WIRED or MEASURED: both
+    # are "reached"; MEASURED adds that the creation ledger has rows, which a
+    # checkout with no live stores (a throwaway worktree) does not.
+    assert grades["creation.station.spec_ensemble"] in ("WIRED", "MEASURED")
     assert "TESTED" in meta["grade_basis"]
-    assert "creation.station.spec_ensemble" in meta["unreached"]
+    assert "creation.station.spec_ensemble" not in meta["unreached"]
     # CL-312 (2026-10-19): the grade stands on a SITE, never on a sentence.
     # A property, not a count: every reached node or station rests on a
     # reference, or on a citation of a name NOTHING declares; a declared name
@@ -77,6 +83,7 @@ def test_the_two_stations_nothing_calls_no_longer_grade_wired(tmp_path):
     assert isinstance(meta["declared_prose_only_in_closure"], list)
     assert set(meta["reach_basis_counts"]) <= {"node", "station", "ruling"}
     assert set(meta["reach_basis_counts"].get("ruling", {})) <= {"citation"}
-    for sid in ("creation.station.regime_weight_test", "creation.station.spec_ensemble"):
-        row = next(r for r in rows if r["req_id"] == sid)
-        assert row["declared"] is True and row["reach_basis"] == "none"
+    row = next(r for r in rows if r["req_id"] == "creation.station.regime_weight_test")
+    assert row["declared"] is True and row["reach_basis"] == "none"
+    row = next(r for r in rows if r["req_id"] == "creation.station.spec_ensemble")
+    assert row["declared"] is True and row["reach_basis"] == "reference"

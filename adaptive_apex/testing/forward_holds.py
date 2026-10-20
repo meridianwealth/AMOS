@@ -35,6 +35,21 @@ import json
 import os
 from typing import Dict, Optional, Set
 
+#: 3. **WAITS ON AVERAGED TRADING** (F12, CL-51 / CL-326, ruled in ledger
+#: addendum 814; R-F12-B4 (a), self-resolved and provisional). A creation pass
+#: whose judged object is the STATION — the family's averaged rule, a
+#: fractional position — cannot be traded by the forward stage as built:
+#: `scripts/t0_parity_run.py` hands every strategy `rs.GRIDS[family][1]` and
+#: `t0_parity._rule_signals` reduces a position to `int(bool(pos))`. Admitting
+#: it would forward-test a different object from the one creation passed. So
+#: it is held — not admitted, not settled, re-asked every sweep — until the
+#: forward stage trades an averaged position, which is its own fault row:
+#: CL-348 (cluster F102-FORWARD-AVERAGED-TRADING).
+AVERAGED_HOLD = "WAITS ON AVERAGED TRADING"
+AVERAGED_HOLD_WHY = ("the pass judged the family's averaged rule (the "
+                     "station); the forward stage trades one grid point as a "
+                     "0/1 signal, so admitting it would test another object")
+
 VOID_CONFIG = os.path.join("config", "void_evidence.yaml")
 SCREENING_REQUESTS = os.path.join("data", "tester", "screening_requests.jsonl")
 
@@ -124,6 +139,9 @@ def hold_reason(row: dict, *, root: str = ".", void: Optional[Set[str]] = None) 
     sid = str(row.get("strategy_id") or "")
     if sid in (void if void is not None else voided(root)):
         return f"{sid}: VOID by ruling ({VOID_CONFIG}) — never admitted"
+    obj = row.get("judged_object")
+    if isinstance(obj, dict) and obj.get("kind") == "station":
+        return f"{sid}: {AVERAGED_HOLD} — {AVERAGED_HOLD_WHY}"
     scr = screening_of(str(row.get("instrument") or ""), root)
     if scr.testing_held:
         return f"{sid}: WAITING ON SCREENING ({scr.status}, {scr.source})"

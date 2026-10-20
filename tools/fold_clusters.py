@@ -435,7 +435,7 @@ CLUSTERS = (
                   "nothing, the cost-sensitivity pool check cannot tell its "
                   "own writes from the loop's, and the checker reads "
                   "architecture-to-code gaps and never the reverse",
-        rows=("20", "84", "88", "90", "91", "92", "163", "170", "312"),
+        rows=("20", "84", "88", "90", "91", "92", "163", "170", "312", "349"),
         files=("adaptive_apex/health/monitors.py",
                "adaptive_apex/health/plant_weekly.py",
                "adaptive_apex/health/spec_requirements.py",
@@ -1243,6 +1243,14 @@ CLUSTERS = (
         files=("adaptive_apex/testing/evidence_sizing.py", "scripts/t2_live_run.py"),
         tier=3,
         note="Found by F95 / CL-332 (prod-07, 2026-10-20). Needs a ruling first (the needs_ruling cell). Sequence beside G10 CP-PAPER-SIG: under G10's condition 2 the twin charges the registry RATE, which widens the omission to the whole minimum, so G10's build should not land without this ruled. DECLINED PROPOSALS at intake — F16-PAPER-AND-FORWARD-EVIDENCE: F16 is the forward series' oversampling and quiet-versus-stuck reading, both folded; this is which cost the sizer's returns carry; F20-HEALTH-ESTATE: F20 is the health checker's own reach and grading; this is a testing-engine cost basis; F50-PASS-CANNOT-BE-REVOKED: F50 is whether a T2 pass can be revoked; this is the cost basis of the sizing input.",
+    ),
+    Cluster(
+        key="F102-FORWARD-AVERAGED-TRADING",
+        mechanism="the forward stage (T0 parity, T1 paper, sizing) trades one grid point as a 0/1 signal and cannot carry the creation station's averaged position forward",
+        rows=("348",),
+        files=("adaptive_apex/testing/t0_parity.py", "scripts/t0_parity_run.py"),
+        tier=2,
+        note="found by the F12 build (prod-2f); creation's station passes wait at intake until this lands DECLINED PROPOSALS at intake — F47-HELD-BOOK-SERIES-KEY: its mechanism is WHICH cached series file a held-book reader keys on; this is how a position is represented and traded forward, not which series is read; F57-ISUS-RESEARCH-PROXY: its mechanism is a research proxy series standing in for the traded instrument; this is the forward stage's 0/1 position on one grid point, whatever series it reads.",
     ),
 )
 
