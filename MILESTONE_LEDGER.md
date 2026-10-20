@@ -88328,3 +88328,17 @@ LEFTOVERS: five REFUSED strategies' sizes are assumed at GBP 1,000 — `LIMIT �
 
 RULINGS: CL-330 ruling 1 RULED by Hussain, *"yes"* (F93, option a); none self-resolved. Open on his queue: CL-330 rulings 2 and 3, CL-342 (prod-49's combined fix), R-F74-5 and R-F74-4b (prod-f7 sending), CL-351 (a fresh session), R-F86-8, R-F98-1 and R-F98-2, R-F12-1 to 3, CL-286, R-CL244-2 to 8, the FX single-series decision, the recurrence marker, CL-308.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 839 — CL-330 ruling 2 (F93, R-CL282-2) RULED by Hussain: proceeds of a non-GBP close are held in that currency and converted back only to rebalance (session amos-assistant presenting prod-e0's solved proposal; 2026-10-20)
+
+**What was presented.** CL-330 ruling 2, prod-e0 (F93), complete v2 at research/R-F93-fx-conversion-uncharged.md (committed 63b86a8). On the cash GBP account a non-GBP buy needs an explicit FX order, and each swap costs max(USD 2.00, 0.20 bps). When the position is sold the proceeds come back in the listing currency and can be converted straight back to GBP (option b) or held and reused for the next entry (option a). Simulation (4,000 worlds a strategy, seed 20261020): at GBP 1,000 the median round-trip cost is 29.8 bps converting back every time and 14.9 bps holding; the held cost falls toward nothing as a balance is reused and the settlement wait of about a business day disappears on later entries. Options (a) hold, converting back only to rebalance; (b) convert back after every close. Recommendation (a). Price: idle-cash currency exposure, long only (a cash account cannot go negative). Break test: RED plants for a buy charged while a held balance covers it and for a close charged a return leg under (a); twin (b) charges every close. Known gaps: the conversion's own FX spread is not charged; the settlement lag rests on one IBKR staff reply; neither conversion route is on the order journal today.
+
+**His ruling, verbatim:** *"a"* (to *"Do you approve (a), holding the proceeds and converting back only to rebalance, yes or no?"*).
+
+**Reading.** CL-330 ruling 2 RULED, option (a): hold, convert back only to rebalance. It is built together with ruling 1 by prod-e0 in F93 once he names that session, with the break-test plants above. Ruling 3 (AutoFX on in the portal, his act alone) remains open.
+
+LEFTOVERS: idle-cash currency exposure while proceeds are held, long only — `LIMIT — the price of option (a), stated in the note`
+LEFTOVERS: neither conversion route is on the order journal — `CL-330`
+
+RULINGS: CL-330 ruling 2 RULED by Hussain, *"a"* (F93, option a); none self-resolved. Open on his queue: CL-330 ruling 3, naming prod-e0 for the F93 build, CL-342 (prod-49's combined fix), R-F74-5 and R-F74-4b (proposals received from prod-f7), CL-351 (a fresh session), R-F86-8, R-F98-1 and R-F98-2, R-F12-1 to 3, CL-286, R-CL244-2 to 8, the FX single-series decision, the recurrence marker, CL-308.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).

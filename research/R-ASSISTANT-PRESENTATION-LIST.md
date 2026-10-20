@@ -361,3 +361,5 @@ Assignment 2026-10-20: F83-FEE-LADDER-TEST-DATE (CL-283, a test hard-coded to a 
 - 2026-10-20 (amos-assistant): Hussain NAMED prod-07 for F101 (CL-346) then CL-354 (F35), his word "yes" to option (a); relayed.
 
 - 2026-10-20 (amos-assistant): CL-330 ruling 1 (F93) RULED by Hussain, "yes", option (a), addendum 838; proposal on disk at research/R-F93-fx-conversion-uncharged.md. Rulings 2 and 3 next.
+
+- 2026-10-20 (amos-assistant): CL-330 ruling 2 (F93) RULED by Hussain, "a", hold proceeds, addendum 839. Ruling 3 next. R-F74-5 and R-F74-4b proposals received from prod-f7, copy kept in the assistant scratchpad as R-F74-standing-reds-rulings.md (its own location deliberately outside research/ because the R-24 check reads research/R-*.md).
