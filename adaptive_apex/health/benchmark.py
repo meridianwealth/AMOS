@@ -1467,12 +1467,48 @@ def plant_k05(root: Path, rng: random.Random, run_on: str, now: float,
                          "describes", (rel,), ((token,), (field_name,)))
         return make
 
+    def fixed_fee_parity(rel: str) -> Optional[Plant]:
+        """F101 / CL-346 (2026-10-20): one fixed fee, two readers. On a NON-FX
+        T2 row (a US equity's USD 0.35 per-order minimum, never the fx case the
+        fault was found on, so the benchmark cannot be fitted to it) the
+        restatement per fill is moved below the registry flat the same row
+        carries; the twin re-writes the same row at the value it has."""
+        path = root / rel
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return None
+        rows = []
+        for sid, row in sorted((doc.get("status") or {}).items()):
+            cost = (row or {}).get("cost") or {}
+            dial = (cost.get("deployed") or {}).get("dial_at_deployed") or {}
+            inst = str((cost.get("dial") or {}).get("instrument") or "")
+            if (dial.get("flat_round_trip_bps") or 0) > 0 and "FOREX" not in inst \
+                    and dial.get("per_fill_restatement_bps") is not None:
+                rows.append((sid, inst))
+        if not rows:
+            return None
+        sid, inst = rows[rng.randrange(len(rows))]
+        dial = doc["status"][sid]["cost"]["deployed"]["dial_at_deployed"]
+        if benign:
+            _write_keeping_time(path, json.dumps(doc, indent=1, sort_keys=True).encode("utf-8"))
+            return Plant("K05", f"{rel}: {sid} ({inst}) re-written with the restatement "
+                         "it has, still equal to its registry flat", (rel,),
+                         (("fixed_fee_parity", sid),), True)
+        was = float(dial["per_fill_restatement_bps"])
+        dial["per_fill_restatement_bps"] = round(float(dial["flat_round_trip_bps"]) / 4.0, 4)
+        _write_keeping_time(path, json.dumps(doc, indent=1, sort_keys=True).encode("utf-8"))
+        return Plant("K05", f"{rel}: {sid} ({inst}) restated {dial['per_fill_restatement_bps']} "
+                     f"bps a fill (was {was}), half the registry flat the row carries",
+                     (rel,), (("fixed_fee_parity", sid),))
+
     return _pick(rng, root, "K05", [
         ("data/tester/t0_frozen.jsonl", frozen_family),
         ("data/prospecting/bucket_odds_v1.json",
          scalar("cut_version", "bucket_odds")),
         ("data/prospecting/targeting_table.json",
          scalar("row_count", "targeting_table")),
+        ("data/tester/t2_status.json", fixed_fee_parity),
     ])
 
 

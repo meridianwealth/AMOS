@@ -219,8 +219,12 @@ def estimate_budget(*, strategy_id: str, venue: str,
                     kelly_cap: Optional[float] = None,
                     framework_notional_gbp: Optional[float] = None,
                     book_multiplier: Optional[float] = None,
-                    floor: Optional[dict] = None
+                    floor: Optional[dict] = None,
+                    fixed_fees: Optional[Sequence[float]] = None
                     ) -> BudgetEstimate:
+    # `fixed_fees` (F101 / CL-346, RULED addendum 837): the deployed size's
+    # per-fill fixed fee per return step, netted by `evidence_sizing` before
+    # sizing; None keeps the record exactly as it was.
     # `exposure_now` (L12, 2026-10-07, CL-63): passed to `evidence_sizing`
     # so the evidence block says whether evidence is accruing at all.
     if capital_gbp <= 0:
@@ -248,7 +252,8 @@ def estimate_budget(*, strategy_id: str, venue: str,
     # Item 11: the evidence is computed FIRST and rides on every branch,
     # so a NOT VIABLE or below-floor row still shows what has been
     # measured — evidence accumulates on the record before a size exists.
-    es = evidence_sizing(list(forward_returns), exposure_now=exposure_now)
+    es = evidence_sizing(list(forward_returns), exposure_now=exposure_now,
+                         fixed_fees=fixed_fees)
     ev, bound = es.as_record(), es.bound_statement
 
     if floor > ceiling:

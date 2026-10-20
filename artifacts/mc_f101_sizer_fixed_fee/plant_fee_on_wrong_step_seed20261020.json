@@ -1,0 +1,62 @@
+{
+ "detail": {
+  "S1": true,
+  "S123_detail": {
+   "s1_pass": 200,
+   "s2_pass": 200,
+   "s3_pass": 200,
+   "sample": [
+    {
+     "f_star_bps": 5.2642822265625,
+     "gross_mean_bps": 0.701904296875,
+     "on": "NON_POSITIVE",
+     "over": "NON_POSITIVE",
+     "plant_s1_status": "NON_POSITIVE",
+     "under": "SIZED"
+    },
+    {
+     "f_star_bps": 19.931793212890625,
+     "gross_mean_bps": 2.657572428385417,
+     "on": "NON_POSITIVE",
+     "over": "NON_POSITIVE",
+     "plant_s1_status": "NON_POSITIVE",
+     "under": "SIZED"
+    },
+    {
+     "f_star_bps": 7.82012939453125,
+     "gross_mean_bps": 1.0426839192708333,
+     "on": "NON_POSITIVE",
+     "over": "NON_POSITIVE",
+     "plant_s1_status": "NON_POSITIVE",
+     "under": "SIZED"
+    }
+   ],
+   "worlds": 200
+  },
+  "S2": true,
+  "S3": true,
+  "S4": true,
+  "S4_detail": {
+   "identical": 2000,
+   "worlds": 2000
+  },
+  "S5": false,
+  "S5_detail": {
+   "pass": 55,
+   "worlds": 300
+  },
+  "seed": 20261020
+ },
+ "gate": "mc_f101_sizer_fixed_fee",
+ "head": "df8813630e9c2076cf6506db7dad1cb6c86ef591",
+ "plant": "fee_on_wrong_step",
+ "prereg_sha1": "c13194def1bcd010e42f7254cdb9666a5766011b",
+ "seed": 20261020,
+ "verdicts": {
+  "S1": "GREEN",
+  "S2": "GREEN",
+  "S3": "GREEN",
+  "S4": "GREEN",
+  "S5": "RED"
+ }
+}

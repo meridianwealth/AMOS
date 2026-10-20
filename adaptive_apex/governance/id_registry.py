@@ -1852,6 +1852,10 @@ CL_DISPOSITION: dict = {
     # searched as a stock; both FOLDED_DONE, no register row
     "301": FOLDED_DONE,
     "352": FOLDED_DONE,
+    # F101 SIZER-OMITS-DEPLOYED-FLAT (2026-10-20, prod-07, addendum 840): CL-346
+    # BUILT as ruled (addendum 837, "yees") - the evidence sizer nets the deployed
+    # size's per-fill fixed fee before sizing, the flat T2 restates; no register row
+    "346": FOLDED_DONE,
 }
 
 

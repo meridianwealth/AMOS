@@ -51,7 +51,7 @@ REPO = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
 from adaptive_apex.testing.asset_access import (        # noqa: E402
-    asset_class_of, legs_of)
+    asset_class_of, leg_key, legs_of)
 from adaptive_apex.testing.budget_estimator import (    # noqa: E402
     estimate_budget)
 from adaptive_apex.testing.shortfall_pool import (      # noqa: E402
@@ -327,7 +327,8 @@ def _price_of(instrument: str, on) -> "float | None":
 
 def _budget_for(s: dict, cls: str, dial_bps: float,
                 framework: "dict | None" = None,
-                as_of: "str | None" = None) -> dict:
+                as_of: "str | None" = None,
+                deployment: "dict | None" = None) -> dict:
     """The per-strategy recommended budget range, from what is measured
     today: forward returns from the T1 equity path, ADV from the OHLCV
     cache, sizing via the ruled machinery. Every gap declared."""
@@ -356,6 +357,35 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
     path = bar_path(state_rows, sid)
     eq = [e for _, e in path]
     rets = [b / a - 1 for a, b in zip(eq, eq[1:]) if a > 0]
+    # F101 / CL-346 (RULED by Hussain, addendum 837, "yees"): the sizer nets
+    # the deployed size's per-fill FIXED fee from the returns before sizing -
+    # the flat part of what `framework_deployment.restate` adds to each paper
+    # fill, on the step each fill is on. Passed only where T2 restates (the
+    # framework in force and a deployed dial), so the two readers of one fill
+    # carry the same fixed fee or neither does. Built over the SAME steps as
+    # `rets` (the a > 0 filter), so a dropped step cannot shift a fee.
+    fixed_fees, fee_basis = None, None
+    _dial = (deployment or {}).get("dial_at_deployed") or {}
+    if _dial.get("flat_round_trip_bps") is not None:
+        from adaptive_apex.testing.evidence_sizing import fixed_fee_series
+        _legs = legs_of(s)
+        _keys = {leg_key(sid, inst, _legs) for inst in _legs}
+        _fills = []
+        if TELEMETRY.exists():
+            for _line in TELEMETRY.read_text(encoding="utf-8").splitlines():
+                if '"trade"' not in _line:
+                    continue
+                _r = json.loads(_line)
+                if (_r.get("shape") == "trade" and _r.get("stage") == "T1"
+                        and _r.get("strategy_id") in _keys and _r.get("fills")):
+                    _fills.append(str(_r.get("decided_on") or "")[:10])
+        _flat = float(_dial["flat_round_trip_bps"]) / 2.0 / 1e4
+        _dates = [d for d, _ in path]
+        _all = fixed_fee_series(_dates, _fills, flat_per_side=_flat,
+                                n_legs=len(_legs))
+        fixed_fees = [f for (a, _b), f in zip(zip(eq, eq[1:]), _all) if a > 0]
+        fee_basis = (f"flat {_flat * 1e4:.4f} bps a side at the deployed USD "
+                     f"{_dial.get('notional_usd')} on {len(_fills)} paper fill(s)")
     peak = max(eq) if eq else 1.0
     dd = (peak - eq[-1]) / peak if eq else 0.0
     tel_rows = []
@@ -399,6 +429,7 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
         capital_gbp=(framework or {}).get("capital_gbp") or 1000.0,
         forward_returns=rets, current_drawdown=dd,
         exposure_now=exposure_now,
+        fixed_fees=fixed_fees,
         # R-CL-16's calculated limit needs forward history this book
         # does not have yet; path_risk's stated 30% ruin floor stands
         # in, declared provisional. This is addendum 151's LAYER-2 melt,
@@ -410,6 +441,15 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
         framework_notional_gbp=(framework or {}).get("deployed_gbp"),
         book_multiplier=(framework or {}).get("book_multiplier"))
     rec = asdict(est)
+    #: the flat per side the sizer netted, bps, as a NUMBER beside the words:
+    #: `health.cost_parity` compares it with this row's own restatement
+    #: (None where nothing was netted, never 0.0, which would read "no fee").
+    rec["fixed_fee_per_side_bps"] = (
+        float(_dial["flat_round_trip_bps"]) / 2.0 if fee_basis is not None else None)
+    rec["fixed_fee"] = (fee_basis if fee_basis is not None else
+                        "not netted: T2 restates no deployed fixed fee for "
+                        "this row (framework not in force, or no deployed "
+                        "dial), so the sizer nets none either")
     if framework is None:
         rec["framework"] = ("BLANK or unsized: capital fell back to the "
                             "pre-framework GBP 1,000 and no framework bound "
@@ -609,7 +649,8 @@ def main() -> int:
                 _live_costs_by_sid.get(sid, []),
                 [w for s2, w in _live_cost_gaps if s2 == sid], dial_rec),
         }
-        budget = _budget_for(s, cls, dial, framework, as_of=args.as_of)
+        budget = _budget_for(s, cls, dial, framework, as_of=args.as_of,
+                             deployment=dep if _in_force else None)
         if allin is None:
             status[sid] = {
                 "state": "HOLDING_AT_T1",

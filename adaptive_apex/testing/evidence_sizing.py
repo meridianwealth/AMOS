@@ -139,6 +139,15 @@ class EvidenceSizing:
     #: an engine fault — a shortfall below the floor is then a stopped
     #: engine, not evidence on its way.
     accrual: str = "UNRECORDED"
+    #: F101 / CL-346 (RULED by Hussain, addendum 837, "yees"): the deployed
+    #: size's per-fill FIXED fee netted from the returns before any statistic,
+    #: so the sizer reads the cost T2's restatement charges each paper fill.
+    #: `fixed_fee_total` is the sum netted (a fraction of equity), and
+    #: `fixed_fee_steps` the steps it landed on. With no series both are 0
+    #: and the basis says none was supplied, never that the fee is nil.
+    fixed_fee_total: float = 0.0
+    fixed_fee_steps: int = 0
+    fixed_fee_basis: str = "no fixed-fee series supplied"
 
     def as_record(self) -> dict:
         return asdict(self)
@@ -175,9 +184,61 @@ def shrink_factor(t_squared: float) -> float:
     return t_squared / (1.0 + t_squared)
 
 
+def net_of_fixed_fees(returns: Sequence[float],
+                      fixed_fees: Sequence[float]) -> list:
+    """`returns` with each step's fixed fee subtracted (F101 / CL-346).
+
+    Each fee is a non-negative fraction of equity charged on that step (the
+    deployed size's flat per side, times the fills on the step's bar). Refuses
+    a series of another length, or a negative or non-finite fee: a fee that
+    pays the strategy is not a fee, and a fee that cannot be placed on a step
+    cannot be netted honestly."""
+    rets, fees = list(returns), list(fixed_fees)
+    if len(fees) != len(rets):
+        raise EnvelopeMisuse(
+            f"fixed_fees has {len(fees)} steps against {len(rets)} returns: "
+            "each fee must sit on the step its fill is on")
+    out = []
+    for r, f in zip(rets, fees):
+        f = float(f)
+        if not math.isfinite(f) or f < 0.0:
+            raise EnvelopeMisuse(f"a fixed fee must be a finite non-negative "
+                                 f"fraction, got {f!r}")
+        out.append(float(r) - f)
+    return out
+
+
+def fixed_fee_series(bar_dates: Sequence[str], fill_dates: Sequence[str], *,
+                     flat_per_side: float, n_legs: int = 1) -> list:
+    """One fee per RETURN step of a bar path (F101 / CL-346).
+
+    `bar_dates` are the path's bars (the returns are bar i -> i+1, so step i
+    is dated `bar_dates[i + 1]`); `fill_dates` are the paper fills' bar dates
+    over EVERY leg of the strategy, one entry per fill. Step i carries
+    `flat_per_side` (a fraction) for each fill on its date, divided by
+    `n_legs`: the strategy's path is the equal-weight mean of its legs
+    (R-CL-26), so a leg's fee moves the aggregate by 1/n of it. A fill whose
+    date is not a bar of the path (before the window, or on a bar the path
+    lacks) is not placed — the path did not see it, and neither may the fee.
+    `flat_per_side` is the flat part of what `framework_deployment.restate`
+    adds to each fill: `dial_at_deployed.flat_round_trip_bps / 2 / 1e4`."""
+    if n_legs < 1:
+        raise EnvelopeMisuse("a strategy has at least one leg")
+    if not math.isfinite(flat_per_side) or flat_per_side < 0.0:
+        raise EnvelopeMisuse(f"flat_per_side must be finite and >= 0, got "
+                             f"{flat_per_side!r}")
+    count: dict = {}
+    for d in fill_dates:
+        count[str(d)[:10]] = count.get(str(d)[:10], 0) + 1
+    dates = [str(d)[:10] for d in bar_dates]
+    return [flat_per_side * count.get(d, 0) / n_legs for d in dates[1:]]
+
+
 def evidence_sizing(returns: Sequence[float], *,
                     floor: int = MIN_FORWARD_OBS,
-                    exposure_now: Optional[str] = None) -> EvidenceSizing:
+                    exposure_now: Optional[str] = None,
+                    fixed_fees: Optional[Sequence[float]] = None
+                    ) -> EvidenceSizing:
     """The sizing record for one forward series. Never raises on data
     (a partial or flat series is a STATUS, not a crash); raises only on
     a caller's misuse of the floor.
@@ -188,11 +249,30 @@ def evidence_sizing(returns: Sequence[float], *,
     stopped — the count reads the same either way. With it the record
     says whether evidence is accruing, and under a fault says so in the
     basis. It never changes a size: sizing is the evidence's, not the
-    engine's."""
-    out = _evidence_sizing(returns, floor=floor)
+    engine's.
+
+    `fixed_fees` (F101 / CL-346, RULED addendum 837): one non-negative fee
+    per return step, the deployed size's per-fill FIXED fee times the fills
+    on that step. Every statistic — mean, variance, t^2, the shrink, the
+    status — is computed on the returns NET of it, so an edge that is
+    positive before the fee and negative after is NON_POSITIVE and sized
+    zero, exactly as T2's restatement charges the same fee to each paper
+    fill (`framework_deployment.restate`). Omitted, the record is what it
+    was before the ruling, field for field."""
+    from dataclasses import replace
+    if fixed_fees is None:
+        out = _evidence_sizing(returns, floor=floor)
+    else:
+        fees = [float(f) for f in fixed_fees]
+        out = _evidence_sizing(net_of_fixed_fees(returns, fees), floor=floor)
+        total, steps = sum(fees), sum(1 for f in fees if f > 0.0)
+        note = (f"NET of the deployed size's fixed fee: {total * 1e4:.4f} bps "
+                f"netted over {steps} fill step(s) before sizing (F101 / "
+                "CL-346, RULED addendum 837)")
+        out = replace(out, fixed_fee_total=total, fixed_fee_steps=steps,
+                      fixed_fee_basis=note, basis=note + "; " + out.basis)
     if exposure_now is None:
         return out
-    from dataclasses import replace
     from adaptive_apex.testing.forward_exposure import (
         FAULTS, VOCABULARY)
     if exposure_now not in VOCABULARY:

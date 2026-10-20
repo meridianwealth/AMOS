@@ -603,6 +603,14 @@ def main() -> int:
         run_on, ".", live=_LS77.is_live_tree("."),
         shadow="HC.breadth.record" in in_shadow)[0])
 
+    # 6zf. F101 / CL-346 (RULED addendum 837): do the readers of a per-order
+    # fixed fee - the evidence sizer, T2's restatement, creation - carry the
+    # SAME flat at each one's size? Paper's share is T2's by ruling 737
+    # condition 2. Reads the T2 status store; born in shadow (H68).
+    from adaptive_apex.health.cost_parity import fixed_fee_parity_receipt
+    receipts.append(fixed_fee_parity_receipt(
+        run_on, ".", shadow="HC.cost.fixed_fee_parity" in in_shadow)[0])
+
     # 6za. F91 / CL-305 (2026-10-17, addendum 773): is every handed build being
     # FINISHED by its session? STALL (no progress for N run days), ORPHAN (an
     # open row in a closed cluster), RELEASED_OPEN (the claim let go with rows

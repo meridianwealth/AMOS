@@ -975,6 +975,36 @@ CHANGES: Tuple[Registered, ...] = (
                                    "DONE-with-no-date case, planted after the design was "
                                    "fixed: neither retires (planted)"),
         can_shadow=True),
+    Registered(
+        _c("F101", "fixed-fee parity: the per-order fixed fee (fx USD 2.00, US equity "
+           "USD 0.35, ISUS GBP 1.00 minimums) read by the evidence sizer, T2's "
+           "restatement and creation must be the same component at each reader's "
+           "size; paper's share is carried by T2 (ruling 737 condition 2)",
+           "CL-346 (addendum 837, RULED): the evidence sizer read paper returns with "
+           "no fixed fee while T2 restated every fill with the deployed size's flat; "
+           "two readers of one fee disagreed and nothing asked (found by F95's "
+           "reading, research/R-F95-paper-fx-notional.md)",
+           "HC.cost.fixed_fee_parity (AMBER when any two readers of a row's deployed "
+           "flat disagree beyond twice the restatement's rounding; a row written "
+           "before F101 reads the sizer UNMEASURED, never a finding)"),
+        ("HC.cost.fixed_fee_parity",), ("K05",), 25,
+        (True, "scripts/mc_f101_sizer_fixed_fee.py with tests/test_f101_sizer_fixed_fee.py: "
+               "a sizer that nets nothing while T2 restates a flat, a sizer netting a "
+               "different flat, and a T2 restatement below its own registry flat each "
+               "read FINDING on planted status rows"),
+        (True, "the live reading of 2026-10-20: 7 rows carry a deployed flat (5 US "
+               "equities, 2 fx crosses), creation and T2 agree on all 7, the sizer "
+               "UNMEASURED on all 7 until T2 runs on F101's code - GREEN, no alarm"),
+        (True, "one receipt a night; AMBER names at most eight rows; the readers' "
+               "tally rides in the detail"),
+        adjacent_by_hand=(True, "the K05 planter's new target (a non-fx row's T2 "
+                                "restatement moved below its flat, with a twin "
+                                "re-written at its own value) through the real "
+                                "receipt: plant FINDING, twin GREEN"),
+        prospective_by_hand=(False, "no disagreement born after the build has yet "
+                                    "been read live - shadow until the first real "
+                                    "one is named on its night"),
+        can_shadow=True),
 )
 
 
