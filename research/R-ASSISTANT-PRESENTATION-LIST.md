@@ -321,3 +321,15 @@ Received 2026-10-19: prod-18 F91-SESSION-ACCOUNTABILITY HAND-OFF (e33040a R-F91-
 *2026-10-20 (amos-assistant), correction to this queue:* R-ADOPT-1..5 are NOT pending. prod-e0 shows addendum 796 ratified the section 51 text of research/R-ADOPT-UNDER-COOLDOWN.md section 8 "as written", and all five choices sit inside it (keep criterion and cooldown and power: clause 2; alpha spending and the family across instruments: clause 3). Removed from the queue per R2; the four gaps carried with the ratified text (alpha-investing unmeasured, no cooldown other than 0 and W tried, power 0.72 at the worst instrument, cross-instrument family not simulated) go to prod-2f F87 build as build notes. Open from prod-e0: R-CL282-1 (sent back to try a primary read of IBKR pages by curl) and R-CL282-2 (settled by the CL-330 answer: margin or cash).
 
 *2026-10-20 (amos-assistant):* R-CL282-1 RATIFIED by Hussain, "yes" (addendum 821); prod-e0 builds the VERIFY flip. R-ADOPT-1..5 correction recorded above.
+
+*2026-10-20 (amos-assistant):* Hussain fixed the IBKR gateway log-off issue and asked a session to test; read-only test handed to prod-7a (auth, account type and base currency, what-if previews, 60-minute persistence poll, IBKR fill capture). Result also answers margin-or-cash for F93 and R-CL282-2.
+
+Received 2026-10-20: prod-49 F91-SESSION-ACCOUNTABILITY HAND-OFF (CL-335 built to R-CL335-1 option E, 2f9ca52/2e89c1a, vault 42d37a3, addendum 820; CL-343 withdrawn event). Provisionals: R-F91-8 (ready), R-F91-5 (solved, F58 had closed its gap), R-F91-1,2,3,4,6 and close-only hand to follow. CL-342 (22 vault readers) held until replay run. Receipt RECORDED.
+
+*2026-10-20 (amos-assistant):* a fresh prod-2f session, started by Hussain, holds F12-ENSEMBLE-STATION (the ruled build, addendum 814); F12 re-recorded prod-c5 -> prod-2f. It holds no provisionals and is not touching F87 or F96, which stay recorded to the old prod-2f session and need an owner (build orders).
+
+*2026-10-20 (amos-assistant):* F98-IN-PLACE-STORE-WRITES re-recorded prod-f7 -> prod-8a on Hussain direct word in 8a session. 8a checked the recurrence-marker note: no contradiction with R-F86-5/6/8 but two under-count gaps (close date must come from closed_on_of with the fix-loop chain; count a return whenever reraised_from is set, even on an undated close). Neither touches n.
+
+*2026-10-20 (amos-assistant):* IBKR READ-ONLY test by prod-7a with Hussain logged in: auth PASS; the account (last 3 characters 019) is a CASH account (tradingType STKCASH, GBP base, 4,987.67 GBP, buying power equals cash, no margin loans, no foreign currency held): answers the margin-or-cash question for CL-330/F93 and R-CL282-2. Conversion therefore needs an explicit FX order each way plus T+1 settlement. Fill capture IBKR OK (not UNREACHABLE). Previews: AMD ok, SGLN hit the known G38 pence defect, 0700.HK returned HTTP 500 (untested). 60-minute persistence poll running to about 11:33Z. prod-e0 asked for a solved proposal on charging conversion.
+
+*2026-10-20 (amos-assistant):* R-F91-8 (CL-343) RATIFIED by Hussain, "yes" (addendum 822). Next: R-F91-5, R-F86-8, R-F74-5, R-F74-4b.
