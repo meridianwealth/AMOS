@@ -162,10 +162,26 @@ Twin: under (b) every close pays the explicit leg.
 
 ## §5 Ruling 3 — turn AutoFX on (his account act alone)
 
-**In plain terms.** The portal has a switch (Account Settings, Trading
+**In plain terms.** ~~The portal has a switch (Account Settings, Trading
 Configuration, Currency Conversion) that makes IBKR convert at the moment of a
 buy, for about 0.03% and with no minimum, instead of a separate order and a
-day's wait. Should it be on?
+day's wait. Should it be on?~~
+
+*Dated correction, 2026-10-21 (prod-e0).* The portal path above is struck. It
+had no source: it came from a relayed message and appears in none of the four
+pages under `artifacts/f93_fx_conversion_2026-10-20/`, and Hussain's portal
+has no such entry. Hussain, after speaking to IBKR, in session: *"iv spoken
+with ibkr and autofx is turned on automatically for cash accounts. ours is a
+cash account so it is on"*. That agrees with the Campus page and the IBUK
+release (§1), and it CONTRADICTS prod-7a's read of `acctProps.autoFx` =
+false (§0). Under R4(a) the contradiction is the finding: neither owner is
+assumed right. **This ruling is therefore moot as a choice.** There is no
+switch to turn on. What remains open is which route the account actually
+takes, and a real fill settles it: a small buy of a US name with no USD
+balance, then the statement read for a GBP to USD conversion at the fill. If
+AutoFX is live, ruling 1's "actual route" is the AutoFX figure on the buy and
+the explicit order on any return leg. Ruling 2 stands either way. The text
+below is kept as written on 2026-10-20.
 
 **For:**
 - no settlement wait on any entry, so a daily signal enters the same day and a
