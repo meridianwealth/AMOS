@@ -1,0 +1,56 @@
+{
+ "live": {
+  "Q24.C1": {
+   "cause": null,
+   "counts": {
+    "ABSENT": 0,
+    "BYPASSED": 0,
+    "DECLINED": 0,
+    "RAN": 11
+   },
+   "detail": "edge map: footprint `regime_weights_in_sample` RAN on 11 and DECLINED on 0 of 11 judged rows (run bg-20261020T113019Z-48400, newest judged 2026-10-21; bg_failures.jsonl 5000 rows read; bg_passes.jsonl 23 rows read); not answered here: whether the fit is in-sample only (a planted held-out feed)",
+   "inputs_note": "module=adaptive_apex/research/edge_map.py; key=regime_weights_in_sample",
+   "outcome": "GREEN",
+   "qid": "Q24.C1",
+   "run": "bg-20261020T113019Z-48400"
+  },
+  "Q25.C1": {
+   "cause": null,
+   "counts": {
+    "ABSENT": 0,
+    "BYPASSED": 0,
+    "DECLINED": 0,
+    "RAN": 11
+   },
+   "detail": "family conventions: footprint `mechanism` RAN on 11 and DECLINED on 0 of 11 judged rows (run bg-20261020T113019Z-48400, newest judged 2026-10-21; bg_failures.jsonl 5000 rows read; bg_passes.jsonl 23 rows read); not answered here: plateau recognition and pooling within a bucket version",
+   "inputs_note": "module=adaptive_apex/research/family_mechanism.py; key=mechanism",
+   "outcome": "GREEN",
+   "qid": "Q25.C1",
+   "run": "bg-20261020T113019Z-48400"
+  },
+  "Q28.C1": {
+   "cause": "DEPLOY_LAG",
+   "counts": {
+    "ABSENT": 11,
+    "BYPASSED": 0,
+    "DECLINED": 0,
+    "RAN": 0
+   },
+   "detail": "spec ensemble: footprint `judged_object` ABSENT on 11 and BYPASSED on 0 of 11 judged rows (run bg-20261020T113019Z-48400, newest judged 2026-10-21; bg_failures.jsonl 5000 rows read; bg_passes.jsonl 23 rows read) \u2014 the station did not run on them. Cause DEPLOY_LAG: the running code (r20261017-556c49d at 556c49d) does not write this key \u2014 the station is not running in production until a release carrying its writer is adopted",
+   "inputs_note": "module=adaptive_apex/research/spec_ensemble.py; key=judged_object",
+   "outcome": "RED",
+   "qid": "Q28.C1",
+   "run": "bg-20261020T113019Z-48400"
+  },
+  "Q29.C1": {
+   "cause": "NOT_WIRED",
+   "counts": {},
+   "detail": "nested regime test: NOT WIRED \u2014 no judged row carries this station's output (controls used, w cases run, net-of-cost results per case); no caller: `run_station` is unwired (CL-52, register row L21); the running code does not reference it",
+   "inputs_note": "module=adaptive_apex/research/regime_weight_test.py; key=None",
+   "outcome": "RED",
+   "qid": "Q29.C1",
+   "run": null
+  }
+ },
+ "read_only": true
+}

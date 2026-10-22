@@ -1337,22 +1337,24 @@ def c23(ctx):  # trial registry: N registrations = N unique ids; every
 
 
 def _batch_station(ctx, qid, module, station):
-    """Creation-loop batch stations (third sweep): the module exists and
-    batches HAVE run — their records live inside the batch/post_test rows
-    rather than a dedicated store. That evaluates the station's existence
-    and activity; whether a dedicated store is owed is a spec-vs-code
-    question that belongs to the ARCHITECTURE reflexion pass, named here."""
-    if not ctx.exists(module):
-        return _c(RED, f"{module} ABSENT — the spec names a station that "
-                  "is not built", "")
-    batches = ctx.jsonl("data/batches/batch_001.jsonl")
-    if batches is None:
-        return _c(SKIPPED, f"UNMEASURED — waiting on: batch records for "
-                  f"{station}", f"module={module}")
-    return _c(GREEN, f"{station}: module present and batches on record; "
-              "its outputs live inside batch/post_test rows — dedicated "
-              f"store is a reflexion (spec-vs-code) question for "
-              "ARCHITECTURE, not an absence", f"module={module}")
+    """Creation-loop batch stations, graded by the FOOTPRINT the station's
+    own output leaves on the newest run's judged rows
+    (`station_footprint.read_station`).
+
+    CHANGED 2026-10-22 (CL-349 / CL-119, F20). This read GREEN on two file
+    existences - the module, and `data/batches/batch_001.jsonl` (last
+    written 2026-08-28) - under the claim that the station's outputs *"live
+    inside batch/post_test rows"*. Neither input depended on the station
+    being called: Q28 read GREEN the whole time the ensemble station had no
+    caller (CL-51), and Q29 read GREEN on a station with no caller at all
+    (CL-52). The claim is now READ rather than asserted: the station's key
+    on the judged rows is the evidence, its absence is RED with the cause
+    named, and an empty window is UNMEASURED, never GREEN. `module` and
+    `station` are kept for the signature; the declaration in `STATIONS` is
+    the one that is read, and a test holds the two equal."""
+    from .station_footprint import STATIONS, read_station
+    r = read_station(ctx, STATIONS[qid])
+    return _c(r.outcome, r.detail, r.inputs_note)
 
 
 def c24(ctx):

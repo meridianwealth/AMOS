@@ -936,13 +936,25 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-348": "K09",
     # Q28.C1 grades file presence, not a station the loop reaches
     "CL-349": "K01",
+    # a learned-ledger test pins an empty list over the live estate; a
+    # 2026-10-21 lesson with a receipt id turned it red
+    "CL-357": "K05",
+    # the benchmark's estate copy shares the live .git; a nightly git write
+    # inside the copy lands in the live repo
+    "CL-358": "K05",
+    # done_index compares a cited 7-char hash with git's automatic
+    # abbreviation; the repo grew to 8 chars and the same commit stopped matching
+    "CL-360": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
 #: these: catching the original again is hindsight, and hindsight is the
 #: figure the first design was fitted to.
 LOGGED: Dict[str, Tuple[str, ...]] = {
-    "K01": ("drawdown_envelope", "regime_lag", "edge_screen", "bg_data_gate"),
+    # CL-349 (2026-10-22): the ensemble station's footprint key is the logged
+    # instance, so the station-skip target plants other stations' keys only.
+    "K01": ("drawdown_envelope", "regime_lag", "edge_screen", "bg_data_gate",
+            "judged_object"),
     "K02": ("w_form", "origin_reference", "stamp", "tier"),
     "K03": ("regime_exit", "regime_forecast", "pbo", "signal_permutation",
             "spec_ensemble", "run_nested_test", "aux_trend", "aux_extreme",
@@ -1242,11 +1254,60 @@ def plant_k01(root: Path, rng: random.Random, run_on: str, now: float,
                          tuple(wrote), ((name,),), benign)
         return make
 
+    def station_skip(rel: str) -> Optional[Plant]:
+        """CL-349: a creation station SKIPPED for a whole run - its output
+        key is missing from every judged row of the newest run, the shape a
+        station with no caller leaves. The twin keeps the key on the same
+        rows and rewrites a text field inside it, so the station still ran.
+        Never `judged_object` (the logged instance, CL-349 itself)."""
+        path = root / rel
+        rows = [o for _r, o in _rows(path) if o]
+        runs = {}
+        for o in rows:
+            rec = o.get("record") if isinstance(o.get("record"), dict) else {}
+            if rec.get("run_id"):
+                t = str(rec.get("t_end") or rec.get("t_start") or "")
+                runs[rec["run_id"]] = max(runs.get(rec["run_id"], ""), t)
+        if not runs:
+            return None
+        newest = max(runs, key=lambda k: (runs[k], k))
+        mine = [o for o in rows
+                if (o.get("record") or {}).get("run_id") == newest]
+        keys = [k for k, text in (("mechanism", "note"),
+                                  ("regime_weights_in_sample", "basis"))
+                if all(isinstance(o.get(k), dict) for o in mine)]
+        if not mine or not keys:
+            return None
+        key = rng.choice(keys)
+        text = dict((("mechanism", "note"),
+                     ("regime_weights_in_sample", "basis")))[key]
+
+        def fn(i, o):
+            if (o.get("record") or {}).get("run_id") != newest or key not in o:
+                return None
+            o = json.loads(json.dumps(o))
+            if benign:
+                o[key][text] = str(o[key].get(text) or "") + " (re-read)"
+            else:
+                del o[key]
+            return o
+        n = _rewrite(path, fn)
+        _rebase_tamper_snapshot(root, rel)
+        if not n:
+            return None
+        return Plant("K01", f"{rel}: `{key}` "
+                     + (f"rewritten on {n} rows of run {newest}, still carried"
+                        if benign else
+                        f"missing from all {n} judged rows of run {newest} - "
+                        "the station did not run"),
+                     (rel,), ((key,),), benign)
+
     return _pick(rng, root, "K01", [
         ("data/compliance/screening_register.jsonl",
          all_one("verdict", "screening_register", ("screening", "register"))),
         ("data/tester/t0_parity.jsonl", all_one("verdict", "t0_parity")),
         ("data/loop_state/bg_failures.jsonl", door("cost_speed_limit")),
+        ("data/loop_state/bg_failures.jsonl", station_skip),
     ])
 
 

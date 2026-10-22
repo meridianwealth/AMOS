@@ -815,8 +815,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "186fce275f36616d76b51d1988088f9d65fd8535"~~   # its pin, struck 2026-10-20 by the F35 / CL-354 fold below
 #: ~~UNFOLDED_CL_BASELINE = 34   # 2026-10-20 by the F35 / CL-354 fold (prod-07, addendum 842; -1: CL-354 FOLDED_DONE, the sitting test reads the watch block alone) MEASURED with tools/ratchet_pin.py at vault 4bd62ff (the commit carrying this fold's row) on repo 707dded plus exactly the "354" disposition: left CL-354, arrived none~~   # struck 2026-10-20 by the F12 fold below
 #: ~~UNFOLDED_CL_VAULT = "4bd62ff2d0fb2d8669d7fc98a5c815d356ff1046"~~   # its pin, struck 2026-10-20 by the F12 fold below
-UNFOLDED_CL_BASELINE = 33   # 2026-10-20 by the F12 ENSEMBLE-STATION fold (prod-2f, addendum 843; -3: CL-45, CL-51 and CL-326 folded onto L80 CR-ENSEMBLE-STATION; +2: CL-348 and CL-349 logged OPEN through the door by this fold) MEASURED with tools/ratchet_pin.py at vault ce28af0 (the commit carrying this fold's rows, after fa5709f's pipe correction) in a throwaway worktree of repo 73dd934 plus exactly the three dispositions: left CL-45, CL-51, CL-326, arrived CL-348, CL-349
-UNFOLDED_CL_VAULT = "ce28af0a8e700cfed9584da9844782b68ae9f9d2"
+#: ~~UNFOLDED_CL_BASELINE = 33   # 2026-10-20 by the F12 ENSEMBLE-STATION fold (prod-2f, addendum 843; -3: CL-45, CL-51 and CL-326 folded onto L80 CR-ENSEMBLE-STATION; +2: CL-348 and CL-349 logged OPEN through the door by this fold) MEASURED with tools/ratchet_pin.py at vault ce28af0 (the commit carrying this fold's rows, after fa5709f's pipe correction) in a throwaway worktree of repo 73dd934 plus exactly the three dispositions: left CL-45, CL-51, CL-326, arrived CL-348, CL-349~~   # struck 2026-10-22 by the F20 / CL-349 fold below
+#: ~~UNFOLDED_CL_VAULT = "ce28af0a8e700cfed9584da9844782b68ae9f9d2"~~   # its pin, struck 2026-10-22 by the F20 / CL-349 fold below
+UNFOLDED_CL_BASELINE = 36   # 2026-10-22 by the F20 / CL-349 fold (prod-07, addendum 846 and its dated note; -1: CL-349 folded onto L14 CR-CHECK-CAN-ANSWER; +4: CL-357, CL-358 and CL-360 logged OPEN through the door by this fold, CL-359 by prod-49's F98 fold in vault e9ff9c9) MEASURED with tools/ratchet_pin.py at vault 3b7979e in a throwaway worktree of repo dd25f05 plus exactly the "349" disposition: left CL-349, arrived CL-357, CL-358, CL-359, CL-360
+UNFOLDED_CL_VAULT = "3b7979e4a44cd30fe587ef915e3775d796fe12b4"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1650,6 +1652,7 @@ FOLDED_CL_IDS = frozenset({
     "352",    # F90 DONE (no register row) - a spot metal resolves to its CMDTY contract, never searched as a stock; every search row proves its contract (F90, prod-7a, addendum 834)
     "346",    # F101 DONE (no register row) - the evidence sizer nets the deployed per-fill fixed fee before sizing (F101, prod-07, addendum 840)
     "354",    # F35 DONE (no register row) - the sitting test reads the watch block alone, ids at word boundaries (CL-354, prod-07, addendum 842)
+    "349",    # L14 CR-CHECK-CAN-ANSWER - the batch-station monitors read the station's footprint on the newest run, never a file's existence; CL-119's defect, L14 item (d) (F20, prod-07, 2026-10-22)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

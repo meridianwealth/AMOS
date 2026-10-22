@@ -1868,6 +1868,10 @@ CL_DISPOSITION: dict = {
     # the sitting test's conditional-watch assertion bounded to the watch block and
     # read at word boundaries; a plant proves it still catches a watched CL-34
     "354": FOLDED_DONE,
+    # F20 HEALTH-ESTATE (2026-10-22, prod-07): CL-349 FIXED - the four batch-station
+    # monitors read the station's own footprint on the newest run's judged rows
+    # (`adaptive_apex/health/station_footprint.py`); CL-119's defect, item (d) of L14
+    "349": "CR-CHECK-CAN-ANSWER",
 }
 
 

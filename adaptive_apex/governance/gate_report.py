@@ -1086,6 +1086,22 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # prod-07's F20 / CL-349 gate (2026-10-22). Read before declaring: every
+    # site builds one seeded world (judged rows, a pid record, the running
+    # code's text, a batch file for F9) inside a temporary directory the
+    # gate removes; none writes a record.
+    'scripts/mc_cl349_station_footprint.py': {
+        'p.write_text("# station\\n", encoding="utf-8")':
+            'a synthetic judged-row world written into a tempfile.TemporaryDirectory the gate deletes when it returns; never the shared tree, never under artifacts/ (the record goes through write_record)',
+        '(ls / name).write_text("".join(json.dumps(r) + "\\n" for r in mine), encoding="utf-8")':
+            'a synthetic judged-row world written into a tempfile.TemporaryDirectory the gate deletes when it returns; never the shared tree, never under artifacts/ (the record goes through write_record)',
+        '(rel / "loop_background.py").write_text(writer, encoding="utf-8")':
+            'a synthetic judged-row world written into a tempfile.TemporaryDirectory the gate deletes when it returns; never the shared tree, never under artifacts/ (the record goes through write_record)',
+        '(d / "creation.pid.json").write_text(json.dumps(':
+            'a synthetic judged-row world written into a tempfile.TemporaryDirectory the gate deletes when it returns; never the shared tree, never under artifacts/ (the record goes through write_record)',
+        '(root / "data" / "batches" / "batch_001.jsonl").write_text(\'{"b": 1}\\n\', encoding="utf-8")':
+            'a synthetic judged-row world written into a tempfile.TemporaryDirectory the gate deletes when it returns; never the shared tree, never under artifacts/ (the record goes through write_record)',
+    },
     # prod-49's F100 / CL-342 combined-fix research (2026-10-20). Read before
     # declaring: every site writes into a throwaway worktree or a private vault
     # clone under a temp root; none writes a record.
