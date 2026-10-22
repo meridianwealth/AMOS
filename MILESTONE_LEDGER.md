@@ -88520,8 +88520,8 @@ FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LI
 **Tests**: `tests/test_station_footprint.py`, 22 collected, 22 passed. In a throwaway worktree of 9141f0d plus exactly this build, against a worktree of plain 9141f0d (39 test files touching the changed modules plus the censuses): 3 failures were this build's — the ratchet literal (now pinned below) and the two in-place censuses, which read the gate's five temporary-world write sites; declared in `gate_report.NON_RECORD_SITES` under prod-49's claim, with its agreement. Every other failure was identical at plain HEAD.
 
 LEFTOVERS:
-- the benchmark's own grade of the `station_skip` target was never produced; the planter-and-monitor test stands in, weaker — CL-358
-- an emitter test reads the live lessons store and was red in the baseline — CL-357
+- the benchmark's own grade of the `station_skip` target was never produced; the planter-and-monitor test stands in, weaker — ~~CL-358~~ `CL-358`
+- an emitter test reads the live lessons store and was red in the baseline — ~~CL-357~~ `CL-357`
 - the nested regime test has no caller, so Q29 reads RED NOT_WIRED — `LIMIT — the wire is register row L21's, open and unchanged by this build`
 - Q28 reads RED until a release carrying the ensemble station's writer is adopted — `LIMIT — release adoption is Hussain's GO (R-CL244-10); the RED states a true fact and files on its condition`
 - the correctness clauses that need a mutated station (Q24's held-out feed, Q28's selection on planted worlds) are not answered — `LIMIT — named in every GREEN detail; a footprint proves the station ran, not that it ran correctly`
@@ -88542,9 +88542,17 @@ FILES: `adaptive_apex/health/station_footprint.py` (new), `adaptive_apex/health/
 **Ratchet.** `UNFOLDED_CL_BASELINE` is 36, not the 34 the block above names: MEASURED with `tools/ratchet_pin.py` at vault 3b7979e in a throwaway worktree of repo dd25f05 carrying exactly this build's `id_registry.py` — left CL-349; arrived CL-357, CL-358, CL-359 (prod-49's, committed in vault e9ff9c9 before mine) and CL-360. prod-49's CL-351 fold lands after this commit and moves it again.
 
 LEFTOVERS:
-- the done index misreads cited 7-character hashes once git abbreviates to 8 — CL-360
+- the done index misreads cited 7-character hashes once git abbreviates to 8 — ~~CL-360~~ `CL-360`
 
 RULINGS: none new. FILES: `tests/test_one_register.py`, `adaptive_apex/health/benchmark.py` (CL-360's class), `tools/fold_clusters.py` (CL-360 into F21), `MILESTONE_LEDGER.md`; vault `05-build/open-items.md` (f96ac32, 3b7979e).
+
+*Dated note, 2026-10-22, same session (prod-07), after the landing — three LEFTOVERS tags corrected in place.* `tools/handoff_check.py` read the three tags above as UNTAGGED: a trailing tag counts only in backticks. Each bare tag is struck and left, the backticked one added beside it; the items are unchanged. **Not run: the hand-off check's test step (T).** Its selection for F20 includes `tests/test_health_nightly_smoke.py`, one of the three CL-358 runners that set GIT_DIR to the live repository and that amos-assistant asked every session to deselect; the checker has no deselect, so the close waits on CL-358 or on a named exception.
+
+LEFTOVERS:
+- the hand-off check's test step was not run, because its selection includes a CL-358 runner — `CL-358`
+
+RULINGS: none new. FILES: `MILESTONE_LEDGER.md`.
+
 
 ## Addendum 847 — F98 `IN-PLACE-STORE-WRITES` DONE: CL-351 folded (FOLDED_DONE, no register row; session adaptive-apex-oneclick-prod-49, handed by Hussain in session, "Take cluster F98-IN-PLACE-STORE-WRITES") — **the series cache pair is never written in place again: a publish a reader blocks is DEFERRED through a small redo journal that the next reader or publish finishes, a pair cut by a kill reads OLD or NEW at every point, a pair found mixed is refetched, and the 24 plain cache reads in standing-loop code now share delete so the publish lands at all** (2026-10-22)
 
