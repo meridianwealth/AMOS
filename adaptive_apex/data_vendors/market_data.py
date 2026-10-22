@@ -41,6 +41,7 @@ declaration travels beside the data and the consumer's own rule decides.
 from __future__ import annotations
 
 import csv
+import io
 import json
 import pathlib
 from datetime import date, datetime, timezone
@@ -140,12 +141,124 @@ def _read_cached(path, parse):
     fails 99%+ of writes with `PermissionError [WinError 5]`, because a Windows
     reader's open handle denies the delete a replace needs. See
     `research/R-CL61-cache-pair-write.md` §4 and §5.
+
+    *(Dated note 2026-10-22, CL-351.)* The door also FINISHES a publish a
+    kill or a busy outside reader left pending, and serves the newest
+    COMMITTED pair: a pending file still refused is read in place of the
+    live one. And it checks the pair is one pair: where the CSV is newer
+    than its sidecar — which a whole publish never leaves (the CSV is staged
+    first; measured 0 of 4,991 live pairs on 2026-10-22) — the digest of the
+    very text parsed is compared with the sidecar's `content_digest`, and a
+    disagreement raises `CachePairMismatch`, which every caller here reads as
+    a MISS and refetches (the disposable-cache ruling, addendum 132). The
+    journal is therefore never the only guard (SQLite's lesson: a lost
+    journal must be detected, not trusted).
     """
+    side = path.with_suffix(".provenance.json")
     with pair_lock(path):
-        with path.open(encoding="utf-8") as fh:
-            rows = list(csv.DictReader(fh))
+        rec = _recover_pair(path)
+        csv_p = _served(path)
+        side_p = _served(side)
+        from adaptive_apex.runtime.durable_replace import open_shared
+        with open_shared(str(csv_p), encoding="utf-8") as fh:
+            text = fh.read()
+        _check_pair(path, csv_p, side_p, text, recovered=bool(rec))
+        rows = list(csv.DictReader(io.StringIO(text)))
     _TOUCHED[str(path)] = "read"          # F29: the file this process served from
     return parse(rows)
+
+
+class CachePairMismatch(Exception):
+    """A cache CSV whose sidecar describes a DIFFERENT series (CL-351): a
+    publish cut between its two renames with its journal lost, or a pair
+    mixed by hand. A miss, never data: the caller refetches."""
+
+
+#: Where a cache publish's deferrals, recoveries and mismatches are recorded,
+#: one JSON row each (CL-351). Beside the pairs, so a test's temporary cache
+#: records into its own folder and never into the live one.
+PUBLISH_EVENTS = "publish_events.jsonl"
+
+
+def _events_path(path) -> pathlib.Path:
+    p = pathlib.Path(path)
+    try:
+        p.resolve().relative_to(CACHE.resolve())
+        return CACHE / PUBLISH_EVENTS
+    except (ValueError, OSError):
+        return p.parent / PUBLISH_EVENTS
+
+
+def _record_event(path, kind: str, **fields) -> None:
+    """Append one publish event. Never raises: the record of a deferral must
+    not turn a deferral into a failure. `observed_at` is this process's
+    clock at the I/O boundary, labelled as such (as `_observed_now`)."""
+    try:
+        from adaptive_apex.governance.locked_append import append_line
+        row = {"observed_at": _observed_now(), "kind": kind,
+               "file": pathlib.Path(path).name, **fields}
+        append_line(_events_path(path), json.dumps(row, ensure_ascii=False))
+    except Exception:                                  # noqa: BLE001
+        pass
+
+
+def _pair_paths(path) -> list:
+    path = pathlib.Path(path)
+    return [path, path.with_suffix(".provenance.json")]
+
+
+def _served(p: pathlib.Path) -> pathlib.Path:
+    """The file a reader is served for `p`: its committed pending where a
+    recovery could not yet apply it, else `p` itself."""
+    from adaptive_apex.runtime.durable_replace import pending_path
+    pend = pathlib.Path(pending_path(p))
+    return pend if pend.exists() else p
+
+
+def _recover_pair(path) -> Optional[dict]:
+    """Under the pair lock: finish or discard what a cut publish left
+    pending (`durable_replace.recover_set`), recording what it did. None
+    where nothing was pending."""
+    from adaptive_apex.runtime import durable_replace as _dr
+    paths = _pair_paths(path)
+    if _dr.pending_state(paths) == "CLEAN":
+        return None
+    out = _dr.recover_set(paths)
+    ev = {"state": out["state"],
+          "applied": [pathlib.Path(p).name for p in out["applied"]],
+          "discarded": [pathlib.Path(p).name for p in out["discarded"]]}
+    if out["refused"]:
+        ev["refused"] = out["refused"]["error"]
+        ev["holders"] = _dr.holders(out["refused"]["path"])
+    _record_event(path, "recovered" if not out["refused"] else "recovery_refused", **ev)
+    return out
+
+
+def _check_pair(path, csv_p: pathlib.Path, side_p: pathlib.Path, text: str,
+                *, recovered: bool) -> None:
+    """Raise `CachePairMismatch` where the sidecar served does not describe
+    the text served. Hashes only when it can matter: the CSV newer than its
+    sidecar, or a recovery just ran. A sidecar without a digest (written
+    before F29) cannot be checked and passes, as before."""
+    try:
+        csv_t = csv_p.stat().st_mtime_ns
+        side_t = side_p.stat().st_mtime_ns
+    except OSError:
+        return
+    if not recovered and csv_t <= side_t:
+        return
+    sc = read_sidecar(path)
+    from adaptive_apex.series import fingerprint as _fp
+    want = (sc or {}).get(_fp.SIDECAR_DIGEST)
+    if not want:
+        return
+    got = _fp.fingerprint_text(text).digest
+    if got != want:
+        _record_event(path, "mismatch", csv_digest=got, sidecar_digest=want,
+                      csv_newer=csv_t > side_t)
+        raise CachePairMismatch(
+            f"{pathlib.Path(path).name}: the sidecar describes {want}, the CSV "
+            f"is {got}; read as a miss and refetched")
 
 
 #: F03 (CL-39; the discarded Binance OHLCV fields, RULED KEEP, Hussain "yes",
@@ -244,8 +357,21 @@ def read_sidecar(path) -> Optional[dict]:
     JSON object. Never raises: a reader asking for a series' identity must
     get 'none recorded', not a crash, when the record is not there."""
     try:
-        raw = json.loads(pathlib.Path(path).with_suffix(".provenance.json")
-                         .read_text(encoding="utf-8"))
+        side = pathlib.Path(path).with_suffix(".provenance.json")
+        # CL-351: a sidecar pending a deferred publish is the COMMITTED one
+        # (it is staged last, so it exists only once the whole pair is
+        # staged); it describes the CSV the door serves, so it is the
+        # identity a reader asking here is owed.
+        from adaptive_apex.runtime.durable_replace import open_shared, pending_path
+        for cand in (pathlib.Path(pending_path(side)), side):
+            try:
+                with open_shared(str(cand), encoding="utf-8") as fh:
+                    raw = json.loads(fh.read())
+                break
+            except FileNotFoundError:
+                continue
+        else:
+            return None
         return raw if isinstance(raw, dict) else None
     except (OSError, ValueError):
         return None
@@ -340,9 +466,21 @@ def _publish(path, text: str, sidecar: dict, *, indent: int = 2) -> None:
     under the same lock (`durable_replace.write_texts`): neither file can
     tear; a kill BETWEEN the two renames leaves a new CSV beside the old
     sidecar, whose `content_digest` then disagrees with the CSV (a stated
-    limit, the window being the time between two renames). A rename a
+    limit, the window being the time between two renames). ~~A rename a
     reader blocks past the retry budget falls back to the old in-place
-    write (R-F98-2), so a publish is never refused where it used to land.
+    write (R-F98-2), so a publish is never refused where it used to land.~~
+
+    *(Struck 2026-10-22, CL-351.)* That fallback was the in-place write F98
+    removed, reached whenever a reader outside the lock held the CSV past
+    ~311 ms — and one plain read of the largest cache file holds it 443 ms,
+    measured. The pair is now published with `if_refused="defer"`: staged
+    whole under `.pending` names, renamed in order, and a refused rename
+    leaves the rest COMMITTED and pending (recorded with the process that
+    held the file) for the next door read or the next publish's
+    `recover_pending` to apply. No cache file is written in place. The
+    stated limit above stays, now detected: the door reader compares the
+    sidecar's digest with the CSV it parses whenever the CSV is the newer
+    file, and reads a disagreement as a miss.
 
     F29 (CL-120): the sidecar carries the IDENTITY of the text it describes —
     `content_digest` (sha256, 16 hex, over the CSV body with line endings
@@ -361,12 +499,66 @@ def _publish(path, text: str, sidecar: dict, *, indent: int = 2) -> None:
     sidecar[_fp.SIDECAR_BLOCKS] = fp.blocks
     from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
     with pair_lock(path):
-        _dr.write_texts(((path, text),
-                         (path.with_suffix(".provenance.json"),
-                          json.dumps(sidecar, indent=indent))),
-                        encoding="utf-8", if_refused="in_place")
+        # CL-351 (R-CL351-1, self-resolved, PROVISIONAL): "defer", never
+        # "in_place" — a rename a reader still holds past the budget leaves
+        # the pair committed and pending for the next recovery, so no cache
+        # file is ever written in place, and so none can be torn by a kill.
+        r = _dr.write_texts(((path, text),
+                             (path.with_suffix(".provenance.json"),
+                              json.dumps(sidecar, indent=indent))),
+                            encoding="utf-8", if_refused="defer")
+        if r == _dr.DEFERRED:
+            held = [str(p) for p in _pair_paths(path)
+                    if pathlib.Path(_dr.pending_path(p)).exists()]
+            _record_event(path, "deferred",
+                          pending=[pathlib.Path(p).name for p in held],
+                          holders=_dr.holders(held[0]) if held else [])
     _TOUCHED[str(path)] = "publish"       # F29: the file this process served from
     _record_vintage(path, text, sidecar)
+    recover_pending()
+
+
+def recover_pending(cache=None) -> dict:
+    """Finish every pair a deferred or cut publish left pending under the
+    cache — the root and its pair folders — each under ITS OWN pair lock, so
+    an outside reader's staleness is bounded by the next publish of ANY
+    series, not only the next read of its own. Run after every publish (a
+    listing costs milliseconds against a fetch of seconds). Never raises:
+    {"found", "applied", "still_pending"}."""
+    out = {"found": 0, "applied": 0, "still_pending": 0}
+    try:
+        from adaptive_apex.runtime import durable_replace as _dr
+        root = pathlib.Path(cache) if cache is not None else CACHE
+        dirs = [root] + [d for d in (root / "binance_ohlcv", root / "splits") if d.is_dir()]
+        seen = set()
+        for d in dirs:
+            if not d.is_dir():
+                continue
+            for e in d.iterdir():
+                n = e.name
+                if not n.endswith(_dr.PENDING_SUFFIX):
+                    continue
+                base = n[:-len(_dr.PENDING_SUFFIX)]
+                if base.endswith(".provenance.json"):
+                    csv_name = base[:-len(".provenance.json")] + ".csv"
+                elif base.endswith(".csv"):
+                    csv_name = base
+                else:
+                    continue
+                key = d / csv_name
+                if key in seen:
+                    continue
+                seen.add(key)
+                out["found"] += 1
+                with pair_lock(key):
+                    rec = _recover_pair(key)
+                if rec and not rec["refused"] and rec["state"] == "COMMITTED":
+                    out["applied"] += 1
+                elif rec and rec["refused"]:
+                    out["still_pending"] += 1
+    except Exception:                                  # noqa: BLE001
+        pass
+    return out
 
 
 def eod_rows(symbol: str, start: str, end: str) -> list:
@@ -519,8 +711,11 @@ def get_daily(spec: dict, *, fetched_on: str, end: Optional[date] = None,
     safe = symbol.replace("/", "-").replace(".", "_")
     path = CACHE / f"{safe}_daily.csv"
     if path.exists() and not refresh:
-        return _split_adjusted(symbol, _read_cached(
-            path, lambda rows: [(r["date"], float(r["value"])) for r in rows]))
+        try:
+            return _split_adjusted(symbol, _read_cached(
+                path, lambda rows: [(r["date"], float(r["value"])) for r in rows]))
+        except CachePairMismatch:          # CL-351: a mixed pair is a MISS
+            pass
 
     from adaptive_apex.data_vendors.eodhd_adapter import EodhdAdapter
     adapter = EodhdAdapter(api_key=_api_key(),
@@ -578,11 +773,14 @@ def get_daily_ohlcv(spec: dict, *, fetched_on: str, end: Optional[date] = None,
     safe = symbol.replace("/", "-").replace(".", "_")
     path = CACHE / f"{safe}_ohlcv.csv"
     if path.exists() and not refresh:
-        return _read_cached(path, lambda rows: [
-            (r["date"], float(r["open"]), float(r["high"]),
-             float(r["low"]), float(r["close"]),
-             float(r["adjusted_close"]), float(r["volume"]))
-            for r in rows])
+        try:
+            return _read_cached(path, lambda rows: [
+                (r["date"], float(r["open"]), float(r["high"]),
+                 float(r["low"]), float(r["close"]),
+                 float(r["adjusted_close"]), float(r["volume"]))
+                for r in rows])
+        except CachePairMismatch:          # CL-351: a mixed pair is a MISS
+            pass
 
     from adaptive_apex.data_vendors.eodhd_adapter import EodhdAdapter
     adapter = EodhdAdapter(api_key=_api_key(),
@@ -658,8 +856,11 @@ def _eodhd_intraday(symbol: str, interval: str, *, fetched_on: str,
     if path.exists() and not refresh:
         # F70 (CL-213): the vendor's intraday bars are UNADJUSTED; 98 of 107
         # recorded splits sat in the cached US 1h series as raw jumps.
-        return _split_adjusted(symbol, _read_cached(
-            path, lambda rows: [(r["date"], float(r["value"])) for r in rows]))
+        try:
+            return _split_adjusted(symbol, _read_cached(
+                path, lambda rows: [(r["date"], float(r["value"])) for r in rows]))
+        except CachePairMismatch:          # CL-351: a mixed pair is a MISS
+            pass
     import time as _time
     import urllib.error
     import urllib.request
@@ -809,8 +1010,11 @@ def get_bars(spec: dict, *, interval: str, fetched_on: str,
     safe = symbol.replace("/", "-").replace(".", "_")
     path = CACHE / f"{safe}_{interval}.csv"
     if path.exists() and not refresh:
-        return _read_cached(
-            path, lambda rows: [(r["date"], float(r["value"])) for r in rows])
+        try:
+            return _read_cached(
+                path, lambda rows: [(r["date"], float(r["value"])) for r in rows])
+        except CachePairMismatch:          # CL-351: a mixed pair is a MISS
+            pass
 
     import time as _time
     import urllib.request

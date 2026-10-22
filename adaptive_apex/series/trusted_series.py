@@ -356,7 +356,8 @@ def _sidecar_bars(path) -> Optional[int]:
 
     try:
         sidecar, _spelling = pv.resolve_sidecar(path)
-        raw = json.loads(sidecar.read_text(encoding="utf-8-sig"))
+        from adaptive_apex.runtime.durable_replace import read_shared_text  # CL-351: shares delete
+        raw = json.loads(read_shared_text(sidecar, encoding="utf-8-sig"))
     except Exception:                                      # noqa: BLE001
         return None
     value = raw.get("bars")
@@ -376,7 +377,8 @@ def _basis_of(path) -> Optional[str]:
 
     try:
         sidecar, _spelling = pv.resolve_sidecar(path)
-        raw = json.loads(sidecar.read_text(encoding="utf-8-sig"))
+        from adaptive_apex.runtime.durable_replace import read_shared_text  # CL-351: shares delete
+        raw = json.loads(read_shared_text(sidecar, encoding="utf-8-sig"))
     except Exception:                                      # noqa: BLE001
         return None
     value = raw.get("completeness_basis")

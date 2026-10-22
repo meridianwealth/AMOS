@@ -204,7 +204,8 @@ def cache_only_series_provider(cache_dir) -> SeriesProvider:
         path = cache / f"{safe}_daily.csv"
         if not path.exists():
             return None
-        rows = list(csv.DictReader(path.open(encoding="utf-8")))
+        from adaptive_apex.runtime.durable_replace import read_shared_text  # CL-351: shares delete
+        rows = list(csv.DictReader(read_shared_text(path, encoding="utf-8").splitlines()))
         return [(r["date"], float(r["value"])) for r in rows]
 
     return provide
@@ -351,7 +352,8 @@ def cache_only_dollar_volume_provider(cache_dir):
         path = cache / f"{safe}_ohlcv.csv"
         if not path.exists():
             return None
-        rows = list(csv.DictReader(path.open(encoding="utf-8")))
+        from adaptive_apex.runtime.durable_replace import read_shared_text  # CL-351: shares delete
+        rows = list(csv.DictReader(read_shared_text(path, encoding="utf-8").splitlines()))
         return [float(r["close"]) * float(r["volume"]) for r in rows]
 
     return provide

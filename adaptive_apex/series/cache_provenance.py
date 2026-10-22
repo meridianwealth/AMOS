@@ -391,7 +391,8 @@ def rows_in(path) -> Optional[int]:
     lying.
     """
     try:
-        with open(path, encoding="utf-8") as fh:
+        from adaptive_apex.runtime.durable_replace import open_shared  # CL-351: shares delete
+        with open_shared(path, "utf-8") as fh:
             first = fh.readline()
             if not first:
                 return 0

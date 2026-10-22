@@ -190,7 +190,8 @@ def scan(cache_dir: str = "data/cache", calendar=None) -> List[Freshness]:
         return out
     for path in sorted(root.rglob("*.provenance.json")):
         try:
-            sidecar = json.loads(path.read_text(encoding="utf-8"))
+            from adaptive_apex.runtime.durable_replace import read_shared_text  # CL-351: shares delete
+            sidecar = json.loads(read_shared_text(path, encoding="utf-8"))
         except Exception:
             continue
         if "fetched_on" in sidecar and "last" in sidecar:

@@ -1154,7 +1154,8 @@ def _reference_prices():
         if p.exists():
             try:
                 import json as _json
-                raw = _json.loads(p.read_text(encoding="utf-8"))
+                from adaptive_apex.runtime.durable_replace import read_shared_text  # CL-351: shares delete
+                raw = _json.loads(read_shared_text(p, encoding="utf-8"))
                 # Keys stay full instruments ("AUSD-USD") — the gate
                 # looks up sym with its vendor suffix stripped.
                 _REF_CACHE["prices"] = dict(raw.get("prices") or {})

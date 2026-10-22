@@ -107,7 +107,8 @@ def read_closes(path: str) -> List[Tuple[str, float]]:
     out = []
     if not os.path.exists(path):
         return out
-    with open(path, encoding="utf-8") as fh:
+    from adaptive_apex.runtime.durable_replace import open_shared  # CL-351: shares delete
+    with open_shared(path, "utf-8") as fh:
         for row in csv.reader(fh):
             if len(row) < 2:
                 continue
@@ -124,7 +125,8 @@ def read_volume(path: str) -> Dict[str, float]:
     out: Dict[str, float] = {}
     if not os.path.exists(path):
         return out
-    with open(path, encoding="utf-8") as fh:
+    from adaptive_apex.runtime.durable_replace import open_shared  # CL-351: shares delete
+    with open_shared(path, "utf-8") as fh:
         rd = csv.DictReader(fh)
         for row in rd:
             try:

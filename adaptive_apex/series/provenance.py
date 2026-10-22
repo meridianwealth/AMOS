@@ -272,8 +272,9 @@ def resolve_sidecar(data_path) -> Tuple[Path, str]:
             "rather than a default (ARCH-06 §35). Write the sidecar, or do "
             "not load the file.")
     if len(have) == 2:
-        first = have[0][0].read_bytes()
-        second = have[1][0].read_bytes()
+        from adaptive_apex.runtime.durable_replace import read_shared_bytes  # CL-351: shares delete
+        first = read_shared_bytes(have[0][0])
+        second = read_shared_bytes(have[1][0])
         if first != second:
             raise ProvenanceAmbiguous(
                 f"two sidecars travel with {Path(data_path).name} and they "
@@ -366,7 +367,8 @@ def load_provenance(data_path) -> SeriesProvenance:
     path, _spelling = resolve_sidecar(data_path)
 
     try:
-        raw = json.loads(path.read_text(encoding="utf-8-sig"))
+        from adaptive_apex.runtime.durable_replace import read_shared_text  # CL-351: shares delete
+        raw = json.loads(read_shared_text(path, encoding="utf-8-sig"))
     except json.JSONDecodeError as exc:
         raise ProvenanceMalformed(f"{path} is not readable JSON: {exc}") from exc
 
@@ -613,7 +615,8 @@ def _iter_rows(data_path):
 
     path = Path(data_path)
     if path.suffix.lower() in (".jsonl", ".ndjson"):
-        with path.open("r", encoding="utf-8-sig") as f:
+        from adaptive_apex.runtime.durable_replace import open_shared  # CL-351: shares delete
+        with open_shared(str(path), "utf-8-sig") as f:
             for number, line in enumerate(f, start=1):
                 line = line.strip()
                 if not line:
@@ -630,7 +633,8 @@ def _iter_rows(data_path):
                     ) from None
         return
 
-    with path.open("r", encoding="utf-8-sig", newline="") as f:
+    from adaptive_apex.runtime.durable_replace import open_shared  # CL-351: shares delete
+    with open_shared(str(path), "utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
             yield {str(k).strip(): v for k, v in row.items()}
 

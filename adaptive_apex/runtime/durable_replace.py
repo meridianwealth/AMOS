@@ -49,6 +49,12 @@ It does not make a reader that opens with Python's plain `open()` stop
 blocking the POSIX rename (WinError 32): only a reader-side opener with
 FILE_SHARE_DELETE does that (B, CPython #90161, eryksun), and the readers
 are not this module's. The retry covers them.
+*(Dated note 2026-10-22, CL-351: the retry does NOT cover them for a large
+file — measured here, one plain read of an 8.6 MB cache CSV holds it 443 ms
+against the 311 ms budget. A set whose caller cannot afford to raise and
+must not write in place is published with `write_texts(...,
+if_refused="defer")`, a redo journal that leaves the set pending until a
+later recovery applies it; `holders` names the process a refusal waited on.)*
 """
 from __future__ import annotations
 
@@ -200,7 +206,8 @@ def replace(src: str, dst: str, *,
     raise ReplaceRefused(src, dst, last, len(delays))
 
 
-def open_shared(path: str, encoding: str = "utf-8"):
+def open_shared(path: str, encoding: str = "utf-8", *, newline=None,
+                binary: bool = False, errors=None):
     """Open `path` for READING with FILE_SHARE_DELETE, so a writer's POSIX
     rename can replace it mid-read (the reader keeps the old content; B,
     CPython #90161, eryksun's recipe: CreateFileW + msvcrt.open_osfhandle;
@@ -209,9 +216,16 @@ def open_shared(path: str, encoding: str = "utf-8"):
     plain-open reader looping at full duty lost 35 of 42 writes even with
     the retry (gate arm C, first run) — retry cannot outwait a reader that
     never lets go; sharing delete removes the conflict instead. Raises
-    FileNotFoundError / OSError like `open`."""
+    FileNotFoundError / OSError like `open`.
+
+    `newline`, `errors` and `binary` (CL-351, 2026-10-22) carry `open`'s own meaning,
+    so a reader moved here reads exactly the text or bytes it read before:
+    `newline=""` for a `csv` reader that asked for it, `binary=True` for
+    `read_bytes`."""
     if os.name != "nt":                  # pragma: no cover - platform branch
-        return open(path, encoding=encoding)
+        if binary:
+            return open(path, "rb")
+        return open(path, encoding=encoding, newline=newline, errors=errors)
     import msvcrt
     h = _k32.CreateFileW(os.path.abspath(path), 0x80000000, _SHARE_ALL, None,
                          _OPEN_EXISTING, 0, None)
@@ -221,11 +235,27 @@ def open_shared(path: str, encoding: str = "utf-8"):
             raise FileNotFoundError(errno.ENOENT, "No such file", path)
         raise OSError(None, ctypes.FormatError(err).strip(), path, err)
     try:
-        fd = msvcrt.open_osfhandle(h, os.O_RDONLY)
+        fd = msvcrt.open_osfhandle(h, os.O_RDONLY | (os.O_BINARY if binary else 0))
     except Exception:
         _k32.CloseHandle(h)
         raise
-    return open(fd, encoding=encoding)
+    if binary:
+        return open(fd, "rb")
+    return open(fd, encoding=encoding, newline=newline, errors=errors)
+
+
+
+def read_shared_text(path, encoding: str = "utf-8", *, newline=None) -> str:
+    """`Path(path).read_text(encoding=...)` through `open_shared` — the same
+    text, without blocking a writer's rename while it reads (CL-351)."""
+    with open_shared(os.fspath(path), encoding, newline=newline) as fh:
+        return fh.read()
+
+
+def read_shared_bytes(path) -> bytes:
+    """`Path(path).read_bytes()` through `open_shared` (CL-351)."""
+    with open_shared(os.fspath(path), binary=True) as fh:
+        return fh.read()
 
 
 # ---------------------------------------------------- whole-file writes
@@ -372,7 +402,15 @@ def write_texts(items, *, encoding: str = "utf-8", newline=None,
     by the F98 gate's pause arm); a caller that must detect a mixed set
     carries a digest of the first file in the last (the cache sidecar's
     `content_digest` does). On any failure before the first rename every
-    temp is removed and nothing is published."""
+    temp is removed and nothing is published.
+
+    `if_refused="defer"` (CL-351, R-CL351-1, self-resolved, PROVISIONAL) never
+    writes in place: the set goes through a redo journal and a refused rename
+    leaves it COMMITTED and pending, returning `DEFERRED` — see the block
+    above `_write_texts_deferred`. The caller must hold the set's lock."""
+    if if_refused == "defer":
+        return _write_texts_deferred(items, encoding=encoding, newline=newline,
+                                     fsync=fsync, **kw)
     if if_refused not in ("raise", "in_place"):
         raise ValueError(f"if_refused={if_refused!r}")
     do_sync = FSYNC_BEFORE_RENAME if fsync is None else fsync
@@ -445,3 +483,181 @@ def write_json(path: str, obj, *, indent=None, ensure_ascii=True,
                         lambda fh: json.dump(obj, fh, indent=indent,
                                              ensure_ascii=ensure_ascii),
                         binary=False, fsync=fsync, **kw)
+
+
+# ------------------------------------------------- a deferred set (CL-351)
+# F98's second row, CL-351 (2026-10-22). `write_texts` with
+# `if_refused="in_place"` (R-F98-2) wrote the cache pair IN PLACE whenever a
+# reader held the CSV past the retry budget — and MEASURED here a single plain
+# read of the largest cache file holds it 443 ms against a 311 ms budget, so
+# the fallback is reached in normal running, not only under the gate's stress
+# arm, and an in-place write is exactly what a restart's kill tears.
+#
+# `if_refused="defer"` never writes in place. It is a small REDO JOURNAL:
+#   1. every earlier pending of the set is removed (it is superseded);
+#   2. each file is staged WHOLE under `<file>.pending`, in the order given,
+#      by the kill-safe writer above (temp, flush, rename) — so a pending
+#      file is never torn: it exists whole or not at all;
+#   3. the pendings are renamed over their files in the same order. A rename
+#      still refused after the budget STOPS there: that pending and every
+#      later one stay, and the call returns `DEFERRED`.
+# THE COMMIT RECORD IS THE LAST FILE'S PENDING. Staging runs in order and
+# applying runs in order, so the pendings present after any kill are a
+# PREFIX of the set (staging was cut: uncommitted, nothing live has moved)
+# or a SUFFIX ending at the last file (applying was cut: committed). The two
+# overlap only when all are present, which is committed. `recover_set`
+# reads that and applies or discards (A: Prabhakaran et al., SOSP 2005, and
+# Chidambaram et al., SOSP 2013 — a transaction is replayed only once its
+# commit record is whole; SQLite's own corruption guide, A, is why the
+# journal is never the ONLY guard: the cache's caller checks the sidecar's
+# digest against the CSV as well, so a deleted journal is detected, not
+# trusted).
+#
+# The caller MUST hold a lock that serialises every writer and every
+# recovering reader of the set (the cache's `pair_lock`): the pending names
+# are deterministic, which is safe only under that lock.
+DEFERRED = -2
+PENDING_SUFFIX = ".pending"
+
+
+def pending_path(path) -> str:
+    """Where a deferred set stages `path`."""
+    return os.fspath(path) + PENDING_SUFFIX
+
+
+def _remove_quiet(p: str) -> bool:
+    try:
+        os.remove(p)
+        return True
+    except FileNotFoundError:
+        return False
+
+
+def pending_state(paths) -> str:
+    """CLEAN (no pending), COMMITTED (the last file's pending exists) or
+    UNCOMMITTED (some earlier pending exists without it)."""
+    paths = [os.fspath(p) for p in paths]
+    have = [os.path.exists(pending_path(p)) for p in paths]
+    if not any(have):
+        return "CLEAN"
+    return "COMMITTED" if have[-1] else "UNCOMMITTED"
+
+
+def recover_set(paths, **kw) -> dict:
+    """Finish or discard a set a kill or a refusal left pending. Returns
+    {"state", "applied", "discarded", "refused"}: an UNCOMMITTED set's
+    pendings are removed (nothing live had moved); a COMMITTED set's are
+    renamed over their files in order, stopping at a rename still refused
+    (`refused` names it; the pendings stay, for the next recovery)."""
+    paths = [os.fspath(p) for p in paths]
+    state = pending_state(paths)
+    out = {"state": state, "applied": [], "discarded": [], "refused": None}
+    if state == "UNCOMMITTED":
+        for p in paths:
+            if _remove_quiet(pending_path(p)):
+                out["discarded"].append(p)
+    elif state == "COMMITTED":
+        for p in paths:
+            pp = pending_path(p)
+            if not os.path.exists(pp):
+                continue
+            try:
+                replace(pp, p, **kw)
+            except ReplaceRefused as exc:
+                out["refused"] = {"path": p, "error": describe(exc)}
+                break
+            out["applied"].append(p)
+        if out["applied"]:
+            for d in sorted({os.path.dirname(os.path.abspath(p)) for p in out["applied"]}):
+                _flush_dir(d)
+    return out
+
+
+def _write_texts_deferred(items, *, encoding, newline, fsync, **kw) -> int:
+    """`write_texts(..., if_refused="defer")` — see the block comment above."""
+    items = [(os.fspath(p), t) for p, t in items]
+    paths = [p for p, _ in items]
+    # 1. a set left pending by an earlier call is finished where it can be
+    # (so the live files are never left mixed by THIS call's clean-up), then
+    # whatever is left of it is removed LAST FILE FIRST: removing the commit
+    # record first makes the rest UNCOMMITTED, so a kill mid-clean-up can
+    # never leave a stale commit record that a recovery would apply.
+    recover_set(paths, **kw)
+    for p in reversed(paths):
+        _remove_quiet(pending_path(p))
+    # 2. stage, in order; each pending whole or absent
+    try:
+        for p, text in items:
+            _write_whole(pending_path(p), lambda fh, t=text: fh.write(t),
+                         binary=False, encoding=encoding, newline=newline,
+                         fsync=fsync)
+    except BaseException:
+        for p in reversed(paths):
+            _remove_quiet(pending_path(p))
+        raise
+    # 3. apply, in order; a refusal leaves the committed suffix pending
+    total = 0
+    applied = []
+    for p in paths:
+        try:
+            total += replace(pending_path(p), p, **kw)
+        except ReplaceRefused:
+            for d in sorted({os.path.dirname(os.path.abspath(a)) for a in applied}):
+                _flush_dir(d)
+            return DEFERRED
+        applied.append(p)
+    do_sync = FSYNC_BEFORE_RENAME if fsync is None else fsync
+    if do_sync:
+        for d in sorted({os.path.dirname(os.path.abspath(p)) for p in paths}):
+            _flush_dir(d)
+    return total
+
+
+def holders(path) -> list:
+    """Which processes hold `path` open, by the Windows Restart Manager
+    (`RmStartSession`, `RmRegisterResources`, `RmGetList`, `RmEndSession`;
+    A, Microsoft documentation — the API built to answer exactly "who has
+    this file open"). One {"pid", "app"} per holder. BEST-EFFORT: [] where
+    the API is unavailable or refuses, never raises — it names a refusal's
+    cause for the record and decides nothing."""
+    if os.name != "nt":                      # pragma: no cover - platform branch
+        return []
+    try:
+        rm = ctypes.WinDLL("rstrtmgr", use_last_error=True)
+
+        class _FT(ctypes.Structure):
+            _fields_ = [("lo", _w.DWORD), ("hi", _w.DWORD)]
+
+        class _UP(ctypes.Structure):
+            _fields_ = [("dwProcessId", _w.DWORD), ("ProcessStartTime", _FT)]
+
+        class _PI(ctypes.Structure):
+            _fields_ = [("Process", _UP), ("strAppName", ctypes.c_wchar * 256),
+                        ("strServiceShortName", ctypes.c_wchar * 64),
+                        ("ApplicationType", ctypes.c_int), ("AppStatus", _w.ULONG),
+                        ("TSSessionId", _w.DWORD), ("bRestartable", _w.BOOL)]
+
+        sess = _w.DWORD()
+        key = ctypes.create_unicode_buffer(64)
+        if rm.RmStartSession(ctypes.byref(sess), 0, key):
+            return []
+        try:
+            files = (ctypes.c_wchar_p * 1)(os.path.abspath(os.fspath(path)))
+            if rm.RmRegisterResources(sess, 1, files, 0, None, 0, None):
+                return []
+            need, have, reasons = _w.UINT(0), _w.UINT(0), _w.DWORD()
+            rc = rm.RmGetList(sess, ctypes.byref(need), ctypes.byref(have), None,
+                              ctypes.byref(reasons))
+            if rc not in (0, 234) or not need.value:     # 234: ERROR_MORE_DATA
+                return []
+            buf = (_PI * need.value)()
+            have.value = need.value
+            if rm.RmGetList(sess, ctypes.byref(need), ctypes.byref(have), buf,
+                            ctypes.byref(reasons)):
+                return []
+            return [{"pid": int(buf[i].Process.dwProcessId), "app": buf[i].strAppName}
+                    for i in range(have.value)]
+        finally:
+            rm.RmEndSession(sess)
+    except Exception:                        # noqa: BLE001 - best-effort record
+        return []

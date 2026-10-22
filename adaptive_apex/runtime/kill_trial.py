@@ -70,6 +70,13 @@ builtins.open = io.open = hooked
 from adaptive_apex.runtime import durable_replace as D
 _ren = D._rename_once
 def ren(src, dst):
+    if shape == "journal_pair":
+        # CL-351: the journal renames each file twice — temp to `.pending`
+        # (stage) and `.pending` over the file (apply); "2" is the sidecar.
+        kind = "stage" if dst.endswith(".pending") else "apply"
+        tag = kind + ("2" if ".side" in os.path.basename(dst) else "")
+        pause("pre_" + tag); _ren(src, dst); pause("post_" + tag)
+        return
     tag = "2" if dst.endswith(".side") else ""
     pause("pre_rename" + tag); _ren(src, dst); pause("post_rename" + tag)
 D._rename_once = ren
@@ -86,6 +93,8 @@ elif shape == "durable":
     D.write_text(store, TEXT)
 elif shape == "durable_pair":
     D.write_texts(((store, TEXT), (store + ".side", json.dumps({"v": "new"}))))
+elif shape == "journal_pair":
+    D.write_texts(((store, TEXT), (store + ".side", json.dumps({"v": "new"}))), if_refused="defer")
 elif shape == "one_write":
     fd = os.open(store, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_BINARY)
     data = b"x" * (rows * 1024)
@@ -123,7 +132,7 @@ def _settle(path, budget_s=30.0) -> float:
 
 
 def _seed(shape, store):
-    for p in (store, store + ".side"):
+    for p in (store, store + ".side", store + ".pending", store + ".side.pending"):
         if os.path.exists(p):
             _settle(p)
             os.remove(p)
@@ -147,7 +156,7 @@ def _read(path):
 
 def _classify(shape, store):
     a = _read(store)
-    if shape != "durable_pair":
+    if shape not in ("durable_pair", "journal_pair"):
         return a
     b = _read(store + ".side")
     if a in ("OLD", "NEW") and b in ("OLD", "NEW"):
@@ -184,6 +193,35 @@ def _one(d, shape, point, rows, delay=0.0):
         n = os.path.getsize(store)
         return "WHOLE" if n == rows * 1024 else "EMPTY" if n == 0 else f"PARTIAL:{n}"
     return _classify(shape, store)
+
+
+def _one_journal(d, point, rows=30000):
+    """CL-351: kill the journal publish at `point`, read the pair RAW (what an
+    outside reader sees) and again after `recover_set` (what the next door
+    reader or publish leaves). Returns (raw, recovered)."""
+    from adaptive_apex.runtime import durable_replace as D
+    store = os.path.join(d, "store.json")
+    raw = _one(d, "journal_pair", point, rows)
+    for f in os.listdir(d):
+        if f.endswith(".pending"):
+            _settle(os.path.join(d, f))
+    D.recover_set([store, store + ".side"])
+    left = sorted(f for f in os.listdir(d) if f.endswith(".pending"))
+    rec = _classify("journal_pair", store)
+    return raw, rec + ("+PENDING" if left else "")
+
+
+JOURNAL_POINTS = ("after_open", "pre_stage", "post_stage", "pre_stage2", "post_stage2",
+                  "pre_apply", "post_apply", "pre_apply2", "post_apply2")
+
+
+def arm_journal(d):
+    """Every named point of the journal publish, killed; raw and recovered."""
+    out = {}
+    for pt in JOURNAL_POINTS:
+        raw, rec = _one_journal(d, pt)
+        out[pt] = {"raw": raw, "recovered": rec}
+    return out
 
 
 def _window(d, shape, rows):
@@ -310,3 +348,120 @@ def arm_cost(d, n=200):
     return out
 
 
+
+
+def arm_contend_journal(d, seconds=20.0, mode="defer", readers=3):
+    """CL-351: the cache pair published under the pair lock while `readers`
+    plain-`open` readers OUTSIDE the lock read the CSV at full duty and two
+    door readers inside it recover and read what the door serves.
+
+    `mode="defer"` is the build; `mode="in_place"` is the plant (R-F98-2's
+    fallback, the harm CL-351 names). Every generation k is tagged in the CSV
+    body and its sidecar, so a door read is checked against the newest
+    COMMITTED generation, not only for a torn pair: `door_behind` counts a
+    door read older than the newest publish that had returned before it."""
+    from adaptive_apex.governance.locked_append import pair_lock
+    from adaptive_apex.runtime import durable_replace as D
+    import hashlib
+    p = Path(d) / f"J_{mode}_daily.csv"
+    side = p.with_suffix(".provenance.json")
+
+    def body(k):
+        rows = "\n".join(f"2020-01-{1 + i % 28:02d},{k}.{i}" for i in range(120000))
+        return f"date,close\n#gen,{k}\n" + rows + "\n"
+
+    def digest(t):
+        return hashlib.sha256(t.encode()).hexdigest()[:16]
+    t0 = body(0)
+    with pair_lock(p):
+        D.write_texts(((p, t0), (side, json.dumps({"d": digest(t0), "k": 0}))))
+    stop = threading.Event()
+    committed = [0]
+    stats = {"publishes": 0, "fell_back": 0, "deferred": 0, "refused": 0,
+             "door_reads": 0, "door_torn": 0, "door_behind": 0,
+             "outside_reads": 0, "outside_lag_total": 0, "outside_errors": 0}
+
+    def served(x):
+        pp = Path(D.pending_path(x))
+        return pp if pp.exists() else x
+
+    def writer():
+        k = 0
+        while not stop.is_set():
+            k += 1
+            t = body(k)
+            try:
+                with pair_lock(p):
+                    r = D.write_texts(((p, t), (side, json.dumps({"d": digest(t), "k": k}))),
+                                      if_refused=mode)
+                    committed[0] = k
+                stats["publishes"] += 1
+                stats["fell_back"] += r == D.FELL_BACK_IN_PLACE
+                stats["deferred"] += r == D.DEFERRED
+            except D.ReplaceRefused:
+                stats["refused"] += 1
+
+    def door():
+        while not stop.is_set():
+            with pair_lock(p):
+                want = committed[0]
+                if mode == "defer":
+                    D.recover_set([str(p), str(side)])
+                with D.open_shared(str(served(p))) as fh:
+                    t = fh.read()
+                with D.open_shared(str(served(side))) as fh:
+                    s = json.loads(fh.read())
+            stats["door_reads"] += 1
+            stats["door_torn"] += digest(t) != s["d"]
+            got = int(t.split("\n", 2)[1].split(",")[1]) if t.startswith("date") else -1
+            stats["door_behind"] += got < want
+
+    def outside():
+        while not stop.is_set():
+            try:
+                with open(p, encoding="utf-8") as fh:
+                    t = fh.read()
+                stats["outside_reads"] += 1
+                got = int(t.split("\n", 2)[1].split(",")[1])
+                stats["outside_lag_total"] += max(0, committed[0] - got)
+            except (OSError, ValueError, IndexError):
+                stats["outside_errors"] += 1
+
+    th = [threading.Thread(target=f) for f in [writer, door, door] + [outside] * readers]
+    for t in th:
+        t.start()
+    time.sleep(seconds)
+    stop.set()
+    for t in th:
+        t.join()
+    if mode == "defer":
+        with pair_lock(p):
+            stats["final_recovery"] = D.recover_set([str(p), str(side)])["state"]
+    stats["mode"] = mode
+    return stats
+
+
+def arm_door(d):
+    """CL-351: `market_data`'s door on a temporary cache: a pair whose CSV
+    was replaced with its journal lost must read as a MISS; its twin, a whole
+    pair whose CSV is newer and agrees, must read as data."""
+    from adaptive_apex.data_vendors import market_data as M
+    old = (M.CACHE, M.VINTAGES)
+    M.CACHE, M.VINTAGES = Path(d), Path(d) / "vintages"
+    out = {}
+    try:
+        p = Path(d) / "DOOR_US_daily.csv"
+        M._publish(p, "date,value\n2020-01-01,1.0", {"symbol": "DOOR.US"})
+        t = time.time() + 5
+        os.utime(p, (t, t))
+        out["twin_newer_agreeing"] = M._read_cached(p, lambda r: r)[0]["value"]
+        p.write_text("date,value\n2020-01-01,9.0", encoding="utf-8")
+        os.utime(p, (t + 5, t + 5))
+        try:
+            M._read_cached(p, lambda r: r)
+            out["plant_mixed"] = "READ AS DATA"
+        except M.CachePairMismatch:
+            out["plant_mixed"] = "MISS"
+    finally:
+        M.CACHE, M.VINTAGES = old
+    return out

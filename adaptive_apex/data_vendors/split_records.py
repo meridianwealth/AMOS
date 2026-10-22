@@ -117,7 +117,8 @@ def records_for(symbol: str) -> Tuple[str, List[Record]]:
     recorded_at = ""
     if side.exists():
         try:
-            recorded_at = json.loads(side.read_text(encoding="utf-8")).get(
+            from adaptive_apex.runtime.durable_replace import read_shared_text  # CL-351: shares delete
+            recorded_at = json.loads(read_shared_text(side, encoding="utf-8")).get(
                 "fetched_on", "")
         except (OSError, ValueError):
             recorded_at = ""

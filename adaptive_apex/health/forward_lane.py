@@ -46,7 +46,8 @@ def _series_dates(root: str, instrument: str) -> Tuple[Optional[str], List[str]]
     p = os.path.join(root, rel)
     if not os.path.exists(p):
         return rel, []
-    with open(p, encoding="utf-8", errors="replace") as fh:
+    from adaptive_apex.runtime.durable_replace import open_shared  # CL-351: shares delete
+    with open_shared(p, "utf-8", errors="replace") as fh:
         tail = [ln for ln in fh.read().splitlines()[-3:] if ln.strip()]
     dates = [ln.split(",")[0][:10] for ln in tail if ln[:4].isdigit()]
     return rel, dates[-2:]

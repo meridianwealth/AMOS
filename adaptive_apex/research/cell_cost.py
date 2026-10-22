@@ -482,7 +482,8 @@ def _read_window(path: str, day: date, column: str) -> List[float]:
     lo = (day - timedelta(days=DERIVE_WINDOW_DAYS)).isoformat()
     hi = day.isoformat()
     out = []
-    with open(path, encoding="utf-8") as fh:
+    from adaptive_apex.runtime.durable_replace import open_shared  # CL-351: shares delete
+    with open_shared(path, "utf-8") as fh:
         for r in csv.DictReader(fh):
             d = str(r.get("date") or "")[:10]
             # [as_of - 365 days, as_of): the registry's own window form

@@ -494,7 +494,8 @@ def series_from_path(p: pathlib.Path, as_of: str) -> dict:
     if not p.exists():
         return {}
     raw = []
-    with p.open(encoding="utf-8") as fh:
+    from adaptive_apex.runtime.durable_replace import open_shared  # CL-351: shares delete
+    with open_shared(str(p), "utf-8") as fh:
         for row in csv.reader(fh):
             if not row or row[0] == "date":
                 continue

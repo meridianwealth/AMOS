@@ -120,8 +120,9 @@ def _load_reference_prices() -> dict:
     if not p.exists():
         return {}
     try:
+        from adaptive_apex.runtime.durable_replace import read_shared_text  # CL-351: shares delete
         return dict(_json.loads(
-            p.read_text(encoding="utf-8")).get("prices") or {})
+            read_shared_text(p, encoding="utf-8")).get("prices") or {})
     except (OSError, ValueError):
         return {}
 

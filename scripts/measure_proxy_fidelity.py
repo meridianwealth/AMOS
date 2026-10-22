@@ -67,7 +67,8 @@ def _route_series(route, *, fetched_on: str, fetch: bool, cache=CACHE):
     fresh = False
     if side.exists():
         try:
-            fresh = json.loads(side.read_text(encoding="utf-8")).get(
+            from adaptive_apex.runtime.durable_replace import read_shared_text  # CL-351: shares delete
+            fresh = json.loads(read_shared_text(side, encoding="utf-8")).get(
                 "fetched_on", "") >= fetched_on
         except (OSError, ValueError):
             fresh = False

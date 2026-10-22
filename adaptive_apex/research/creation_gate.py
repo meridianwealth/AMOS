@@ -129,7 +129,8 @@ def _sidecar(root: str, data_file: Optional[str]) -> Optional[dict]:
         from adaptive_apex.series import provenance as pv
         import pathlib
         sc, _sp = pv.resolve_sidecar(pathlib.Path(root) / "data" / "cache" / data_file)
-        return json.loads(sc.read_text(encoding="utf-8-sig"))
+        from adaptive_apex.runtime.durable_replace import read_shared_text  # CL-351: shares delete
+        return json.loads(read_shared_text(sc, encoding="utf-8-sig"))
     except Exception:
         return None
 
@@ -179,7 +180,8 @@ def fields_held(root: str, symbol: str, interval: str) -> Tuple[str, ...]:
         if not os.path.exists(p):
             continue
         try:
-            with open(p, encoding="utf-8") as fh:
+            from adaptive_apex.runtime.durable_replace import open_shared  # CL-351: shares delete
+            with open_shared(p, "utf-8") as fh:
                 head = [h.strip().lower() for h in fh.readline().split(",")]
                 nonzero: Dict[str, bool] = {h: False for h in head}
                 for k, line in enumerate(fh):
