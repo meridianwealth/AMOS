@@ -928,6 +928,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the station stream's return (p-bar x log return) and the executable
     # book's disagree by a volatility term
     "CL-362": "K05",
+    # a COST defect (repeated whole-register parses); no K class names cost,
+    # so K00:design until the taxonomy has one
+    "CL-363": "K00:design",
     # a reader that does not share delete defeats the writer's rename, and the
     # pair's digest is written but never checked
     "CL-351": "K05",

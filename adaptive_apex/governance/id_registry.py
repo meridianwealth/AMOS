@@ -1880,6 +1880,12 @@ CL_DISPOSITION: dict = {
     # monitors read the station's own footprint on the newest run's judged rows
     # (`adaptive_apex/health/station_footprint.py`); CL-119's defect, item (d) of L14
     "349": "CR-CHECK-CAN-ANSWER",
+    # F100 VAULT-READERS-UNPINNED (2026-10-22, prod-8a; RULED addendum 845, option a):
+    # CL-342 FIXED - one vault resolver (`governance/vault_path.py`) with a census,
+    # gate mode (a committed vault copy) for the close's HEAD rerun and the release
+    # gate, the benchmark class check and the door tests read at the ratchet pin;
+    # the CL-335 class, so onto CL-335's row
+    "342": "CR-SESSION-ACCOUNTABILITY",
 }
 
 

@@ -1086,6 +1086,14 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # prod-8a's F100 / CL-342 gate (2026-10-22). Read before declaring: `_put`
+    # is the gate's one write, and its three callers (`_clone`'s copied
+    # .gitconfig, `_plant`'s planted register, `_probes`' two probe files) all
+    # write under the tempfile.mkdtemp root `run` removes; none writes a record.
+    'scripts/mc_f100_vault_readers.py': {
+        'p.write_bytes(data)':
+            'a private vault clone, a temp home\'s copied .gitconfig, or a probe test, all under the tempfile.mkdtemp root the gate removes in its finally; never the shared tree or the live vault, never under artifacts/ (the record goes through write_record)',
+    },
     # prod-07's F20 / CL-349 gate (2026-10-22). Read before declaring: every
     # site builds one seeded world (judged rows, a pid record, the running
     # code's text, a batch file for F9) inside a temporary directory the

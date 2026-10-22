@@ -821,8 +821,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "3b7979e4a44cd30fe587ef915e3775d796fe12b4"~~   # its pin, struck 2026-10-22 by the F98 / CL-351 fold below
 #: ~~UNFOLDED_CL_BASELINE = 35~~   # 2026-10-22 by the F98 / CL-351 fold (prod-49, addendum 847; -1: CL-351 FOLDED_DONE, the cache pair publishes through a redo journal and loop readers share delete; CL-359, logged OPEN through the door by this fold, was already counted at the old pin) MEASURED with tools/ratchet_pin.py at vault 3b7979e with HEAD d1eb798's dispositions plus exactly "351": left CL-351
 #: ~~UNFOLDED_CL_VAULT = "3b7979e4a44cd30fe587ef915e3775d796fe12b4"~~   # its pin, struck 2026-10-22 by the F102 / CL-348 fold below
-UNFOLDED_CL_BASELINE = 36   # 2026-10-22 by the F102 / CL-348 fold (prod-2f, addendum 848; -1 +2: CL-348 folded onto L81 CR-FORWARD-AVERAGED-TRADING, and CL-361 and CL-362 logged OPEN through the door by this fold into F12-ENSEMBLE-STATION) MEASURED with tools/ratchet_pin.py at vault a665f21 with HEAD 1f02712's dispositions plus exactly "348": left CL-348, arrived CL-361, CL-362
-UNFOLDED_CL_VAULT = "a665f212506b8e005aed955c55878b0f9b46a02c"
+#: ~~UNFOLDED_CL_BASELINE = 36   # 2026-10-22 by the F102 / CL-348 fold (prod-2f, addendum 848; -1 +2: CL-348 folded onto L81 CR-FORWARD-AVERAGED-TRADING, and CL-361 and CL-362 logged OPEN through the door by this fold into F12-ENSEMBLE-STATION) MEASURED with tools/ratchet_pin.py at vault a665f21 with HEAD 1f02712's dispositions plus exactly "348": left CL-348, arrived CL-361, CL-362~~   # struck 2026-10-22 by the F100 / CL-342 fold below
+#: ~~UNFOLDED_CL_VAULT = "a665f212506b8e005aed955c55878b0f9b46a02c"~~   # its pin, struck 2026-10-22 by the F100 / CL-342 fold below
+UNFOLDED_CL_BASELINE = 36   # 2026-10-22 by the F100 / CL-342 fold (prod-8a, RULED addendum 845; -1 +1: CL-342 folded onto L72 CR-SESSION-ACCOUNTABILITY, and CL-363 logged OPEN through the door by this build into F27-FAULT-INTAKE) MEASURED with tools/ratchet_pin.py at vault 474069d with HEAD dbb40bf's dispositions plus exactly "342": left CL-342, arrived CL-363
+UNFOLDED_CL_VAULT = "474069d8d28f4c56ecf58b29f67d065f0b45231e"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1569,6 +1571,7 @@ FOLDED_CL_IDS = frozenset({
     "350",    # L72 CR-SESSION-ACCOUNTABILITY - progress is the owner's commit, R5 (F91, R-F91-2 RULED addendum 829, FIXED fb163d5)
     "355",    # L72 CR-SESSION-ACCOUNTABILITY - --close on an already-closed assignment reports and writes nothing (F91, FIXED 1b431e3)
     "356",    # L72 CR-SESSION-ACCOUNTABILITY - a released claim waiting on a ruling is not RELEASED_OPEN (F91, FIXED 1b431e3)
+    "342",    # L72 CR-SESSION-ACCOUNTABILITY - one vault resolver with a census; the close's HEAD rerun and the release gate read a committed vault copy (F100, RULED addendum 845)
     "292",    # L68 CR-RESTATED-CACHES - the source identity is asked of the data layer, never re-derived beside the live cache (F29 follow-up, FIXED, 8020622)
     "285",    # L58 CR-DATA-ACTS - the pre-sample block records the series it was cut against and the seam is re-read against the series now (CL-285, F70 close)
     "216",    # L61 CR-COST-NOTIONAL-BASIS — a measured block says where its figure is true, reads the row's map, declares a touch figure a lower bound; the carry starts from the figure's size (F10)
