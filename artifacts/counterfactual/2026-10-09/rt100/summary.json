@@ -1,0 +1,32 @@
+{
+ "tag": "2026-10-09/rt100",
+ "cost_rt_bps": 100.0,
+ "run_on": "2026-10-09",
+ "workers": 8,
+ "tally": {
+  "cells": 20,
+  "no_data": 0,
+  "short": 0,
+  "infeasible": 0,
+  "toll": 6,
+  "screen_absent": 0,
+  "pilot_refused": 0,
+  "pilot_killed": 1,
+  "judged_fail": 13,
+  "final_pass": 0,
+  "errors": 0,
+  "judged": 13
+ },
+ "passes": [],
+ "elapsed_s": 1558.1,
+ "candidate_population": 1029,
+ "limit": 20,
+ "sample_seed": 20260916,
+ "sampling": "seeded random sample",
+ "isolation": {
+  "workers": 8,
+  "proven": true,
+  "refused_writes": 0,
+  "failed": []
+ }
+}

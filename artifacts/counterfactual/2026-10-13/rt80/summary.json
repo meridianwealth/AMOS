@@ -1,0 +1,32 @@
+{
+ "tag": "2026-10-13/rt80",
+ "cost_rt_bps": 80.0,
+ "run_on": "2026-10-13",
+ "workers": 8,
+ "tally": {
+  "cells": 20,
+  "no_data": 0,
+  "short": 0,
+  "infeasible": 0,
+  "toll": 4,
+  "screen_absent": 1,
+  "pilot_refused": 1,
+  "pilot_killed": 5,
+  "judged_fail": 9,
+  "final_pass": 0,
+  "errors": 0,
+  "judged": 9
+ },
+ "passes": [],
+ "elapsed_s": 426.8,
+ "candidate_population": 1239,
+ "limit": 20,
+ "sample_seed": 20260916,
+ "sampling": "seeded random sample",
+ "isolation": {
+  "workers": 8,
+  "proven": true,
+  "refused_writes": 0,
+  "failed": []
+ }
+}

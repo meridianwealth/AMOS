@@ -1,0 +1,246 @@
+"""The averaged position, carried forward — what the forward stage trades for a
+creation pass judged on the STATION (F102, fault CL-348).
+
+**THE GAP, NAMED BEFORE THE BUILD (R3).** Since F12 (CL-51 / CL-326, RULED by
+Hussain in ledger addendum 814) the creation judge judges the family's averaged
+rule: every pre-registered grid member, one averaged position p̄ in [0, 1].
+The forward stage knew one grid point and two states, so a station pass was
+HELD at intake (`forward_holds.AVERAGED_HOLD`) — admitting it would have
+forward-tested another object. This module is the one owner of three things the
+forward stage needs to carry the object itself:
+
+1. **The spec** (`station_spec`): the judged row's `judged_object` block names
+   its members by key; the members' PARAMETERS are re-derived from the family's
+   pre-registered grid and refused by name (`StationUnreproducible`) where the
+   grid no longer reproduces exactly the set creation judged. A spec is a
+   plain dict under one key, `STATION_KEY`, so it freezes and compares like any
+   other T0 params block.
+2. **The path** (`position_path`): date -> position. A point strategy's is its
+   rule's 0/1 signal as `t0_parity._rule_signals` gives it, as a float; a
+   station's is p̄ computed by `station_doors.member_positions` and
+   `spec_ensemble.ensemble` — the SHIPPED station arithmetic, so the forward
+   object is the judged object bar for bar (not a second implementation).
+3. **The execution step** (`rebalance`): how a fractional target is traded.
+
+THE EXECUTION SCHEME (D1, `research/R-F102-forward-averaged-trading.md`)
+=======================================================================
+Units are HELD between changes of p̄; at a change the book trades to p̄ times
+equity, at the close, paying the full side cost on the traded value — buy value
+v costs v·(1 + c) of cash, sell value v yields v·(1 − c). Solving for the trade
+that lands exactly on the target after its own cost:
+
+    buy   v = (p·E − H) / (1 + p·c)        sell   v = (H − p·E) / (1 − p·c)
+
+where E is equity and H the holding's value, both marked at the close. At
+p ∈ {0, 1} from a flat or full book this is the 0/1 engine's own arithmetic
+(entry E/(1 + c), exit E·(1 − c)), so a 0/1 path trades as it always did (the
+gate's I1). Between changes nothing is traded and nothing is charged: drift
+moves the weight and is folded into the next order that goes out anyway. A
+scheme that re-weights the drift every bar WITHOUT paying for it is the
+backtest's idealisation (`kill_criteria.build_exposure_curve`, correct for
+judging) and is an optimistic fill here, which T-R1 makes unrepresentable.
+
+**The order's size** is recorded as `qty` = |p − w|, w = H/E before the trade:
+the fraction of the strategy's deployed unit the order moves. A full entry or
+exit is exactly 1.0, as the 0/1 engine has always written.
+
+DETERMINISM. Pure: no clock, no randomness, no I/O.
+"""
+
+from __future__ import annotations
+
+from typing import Dict, Mapping, Optional, Sequence, Tuple
+
+#: The one key a station spec lives under inside a T0 params block. No family
+#: in `run_specifications.GRIDS` has a parameter by this name (pinned by test),
+#: so a point spec can never be mistaken for one.
+STATION_KEY = "station"
+
+#: The judged row's kind for a station (`spec_ensemble.Station.record`).
+STATION_KIND = "station"
+
+
+class StationUnreproducible(Exception):
+    """The judged object names a member set the family grid cannot reproduce."""
+
+
+class ExecutionMisuse(Exception):
+    """The execution step was offered an impossible book."""
+
+
+def is_station(params: Optional[Mapping]) -> bool:
+    return isinstance(params, Mapping) and STATION_KEY in params
+
+
+def is_station_object(judged_object: Optional[Mapping]) -> bool:
+    return (isinstance(judged_object, Mapping)
+            and judged_object.get("kind") == STATION_KIND)
+
+
+def station_spec(family: str, judged_object: Mapping) -> dict:
+    """The frozen params block for a station pass: `{STATION_KEY: {...}}`.
+
+    Re-derives every member's parameters from the family's pre-registered grid
+    and refuses — never repairs — a record whose member keys, bets or
+    weighting the grid and the ensemble's own rules cannot reproduce."""
+    if not is_station_object(judged_object):
+        raise StationUnreproducible(
+            f"{family}: the judged object is not a station "
+            f"(kind={dict(judged_object or {}).get('kind')!r})")
+    import scripts.run_specifications as rs
+    from adaptive_apex.research import spec_ensemble as se
+    from adaptive_apex.research.station_doors import member_key
+    if family not in rs.GRIDS:
+        raise StationUnreproducible(f"{family}: no pre-registered grid")
+    grid = rs.GRIDS[family][0]
+    by_key = {member_key(p): dict(p) for p in grid}
+    members = [str(m) for m in judged_object.get("members") or []]
+    if sorted(members) != sorted(by_key):
+        raise StationUnreproducible(
+            f"{family}: the station creation judged has members {sorted(members)} "
+            f"and the grid now reproduces {sorted(by_key)} — the object would "
+            "not be the one that passed")
+    omitted = judged_object.get("omitted") or []
+    if omitted:
+        raise StationUnreproducible(
+            f"{family}: the judged station omitted {omitted}; an omission is a "
+            "fact about the judged series, which the forward series cannot "
+            "be assumed to repeat")
+    weighting = str(judged_object.get("weighting") or "")
+    if weighting not in se.WEIGHTINGS:
+        raise StationUnreproducible(f"{family}: weighting {weighting!r}")
+    bets = [sorted(str(k) for k in b) for b in judged_object.get("bets") or []]
+    if sorted(k for b in bets for k in b) != sorted(members):
+        raise StationUnreproducible(
+            f"{family}: the recorded bets are not a partition of the members")
+    keys = sorted(members)
+    return {STATION_KEY: {
+        "members": keys,
+        "member_params": [by_key[k] for k in keys],
+        "bets": sorted(bets),
+        "weighting": weighting,
+    }}
+
+
+def forward_params(strategy: Mapping) -> dict:
+    """The params block an ADMITTED strategy is run with — the one answer both
+    daily runners (`scripts/t0_parity_run.py`, `scripts/t1_paper_run.py`) and
+    the metrics replay read.
+
+    A station pass (its registry row carries the judged object) runs its
+    station spec; every other strategy runs exactly what it always ran — the
+    family's cited grid point, or nothing for buy-and-hold."""
+    family = str(strategy.get("family") or "")
+    obj = strategy.get("judged_object")
+    if is_station_object(obj):
+        return station_spec(family, obj)
+    if family == "buy_and_hold":
+        return {}
+    import scripts.run_specifications as rs
+    return rs.GRIDS[family][1]
+
+
+def station_positions(family: str, spec: Mapping,
+                      series: Sequence) -> Dict[str, float]:
+    """date -> p̄, by the shipped station arithmetic, from `WARMUP` on."""
+    import scripts.run_specifications as rs
+    from adaptive_apex.research import spec_ensemble as se
+    from adaptive_apex.research import station_doors as sd
+    st = spec[STATION_KEY]
+    fn = rs.SINGLE[family]
+    series = list(series)
+    if len(series) <= rs.WARMUP:
+        return {}
+    pos = {k: sd.member_positions(series, fn, p, rs.WARMUP)
+           for k, p in zip(st["members"], st["member_params"])}
+    dates = [series[i][0] for i in range(rs.WARMUP, len(series))]
+    station = se.ensemble(pos, dates=dates,
+                          logret=sd.bar_logrets(series, rs.WARMUP), cost=0.0,
+                          bets=st["bets"], weighting=st["weighting"],
+                          omitted=({} if len(pos) > 1
+                                   else {"_": "a one-member grid"}))
+    return dict(zip(dates, station.positions))
+
+
+def position_path(family: str, params: Mapping,
+                  series: Sequence) -> Dict[str, float]:
+    """date -> the position the rule DECIDES at that bar's close, as a float
+    in [0, 1]: p̄ for a station, the 0/1 signal for a point."""
+    if is_station(params):
+        return station_positions(family, params, series)
+    from adaptive_apex.testing.t0_parity import _rule_signals
+    return {d: float(s) for d, s in _rule_signals(family, params, series).items()}
+
+
+def rebalance(equity: float, holding: float, target: float,
+              cost_side: float) -> Tuple[float, float, Optional[str], float, float]:
+    """One order at the close: (equity', holding', side, value, qty).
+
+    `equity` and `holding` are marked at this close; `target` is the weight to
+    land on. side is "buy", "sell" or None (no order); value is the traded
+    market value; qty is |target − holding/equity|."""
+    if cost_side <= 0:
+        raise ExecutionMisuse("cost_side must be positive (T-R1)")
+    if not 0.0 <= target <= 1.0:
+        raise ExecutionMisuse(f"target {target} outside [0, 1]: the families "
+                              "are long/flat")
+    if equity <= 0:
+        raise ExecutionMisuse(f"equity {equity}: a book with nothing in it")
+    if holding < 0 or holding > equity * (1 + 1e-12):
+        raise ExecutionMisuse(f"holding {holding} against equity {equity}: "
+                              "no borrowing and no short")
+    w = holding / equity
+    # Rounded to 12 places: a full entry or exit is EXACTLY 1.0, as the 0/1
+    # engine writes it, and the restatement leaves a q = 1 order unchanged.
+    qty = round(abs(target - w), 12)
+    gap = target * equity - holding
+    if gap > 0:
+        v = gap / (1.0 + target * cost_side)
+        eq = equity - cost_side * v
+        # fully in is fully in: no residual cash of one ulp either way
+        return eq, (eq if target == 1.0 else holding + v), "buy", v, qty
+    if gap < 0:
+        v = -gap / (1.0 - target * cost_side)
+        v = min(v, holding)            # a sell of everything is the holding
+        if target == 0.0:
+            v = holding
+        return equity - cost_side * v, holding - v, "sell", v, qty
+    return equity, holding, None, 0.0, 0.0
+
+
+def replay_equity(targets: Mapping[str, float], series: Sequence,
+                  cost_side: float, *, delay: int = 0) -> Tuple[Dict[str, float], float]:
+    """{date: net daily return}, final equity — a fractional path traded by
+    the forward scheme over a whole series, for the REPLAYS of admitted
+    strategies (`research/held_book.py`, `research/forward_edge_check.py`,
+    `scripts/measure_strategy_metrics.py`).
+
+    `delay=0` is the replays' own convention (a decision at d's close is
+    executed at d's close); `delay=1` is T1's. Decisions are acted on only
+    where the target CHANGES, as T1 acts on them."""
+    equity, holding, last_target = 1.0, 0.0, 0.0
+    pend: list = []
+    rets: Dict[str, float] = {}
+    prev_px = None
+    prev_eq = None
+    for d, px in series:
+        if prev_px is not None and holding > 0:
+            cash = equity - holding
+            holding *= px / prev_px
+            equity = cash + holding
+        ready = [t for when, t in pend if when <= 0]
+        pend = [(when - 1, t) for when, t in pend if when > 0]
+        if ready:
+            equity, holding, *_ = rebalance(equity, holding, ready[-1], cost_side)
+        tgt = targets.get(d)
+        if tgt is not None and tgt != last_target:
+            last_target = tgt
+            if delay == 0:
+                equity, holding, *_ = rebalance(equity, holding, tgt, cost_side)
+            else:
+                pend.append((delay - 1, tgt))
+        if prev_eq is not None:
+            rets[d] = equity / prev_eq - 1.0
+        prev_eq = equity
+        prev_px = px
+    return rets, equity

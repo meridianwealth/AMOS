@@ -1,5 +1,0 @@
-RED
-  J1_null_no_false_works: GREEN  {"rates": {"E1@860": 0.0, "E1@5000": 0.0, "E1@20000": 0.0, "E2@860": 0.0, "E2@5000": 0.0, "E2@20000": 0.0}, "bound": 0.05975}
-  J2_interference_does_not_fool_E2: GREEN  {"rates_where_true_gain_le_0": {"uu_2x_g0.5@860": 0.0, "uu_2x_g0.5@5000": 0.0, "uu_2x_g0.5@20000": 0.0, "uu_2x_g1.0@860": 0.0, "uu_2x_g1.0@5000": 0.0, "uu_2x_g1.0@20000": 0.0}, "E1_rates_same_cells (reported)": {"uu_2x_g0.5@860": 0.0, "uu_2x_g0.5@5000": 0.0, "uu_2x_g0.5@20000": 0.0, "uu_2x_g1.0@860": 0.0, "uu_2x_g1.0@5000": 0.0, "uu_2x_g1.0@20000": 0.0}, "bound": 0.05975}
-  J3_power: RED  {"uu_4x@20000": {"E1": 0.0, "E2": 0.0}}
-written: artifacts\mc_cl48_tier_rerule\assess_plant_never_works_seed20261016_reps2000.json

@@ -1,1 +1,0 @@
-written: artifacts\mc_cl48_tier_rerule\real_record.json

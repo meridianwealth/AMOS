@@ -1,9 +1,0 @@
-  I1: OK
-  I2: OK
-  I3: OK
-  I4: OK
-  I5: OK
-  I6: OK
-  I7: OK
-  I8: OK
-VERDICT GREEN (8 of 8 invariants; plant=None; seed=20261013; digest b370a7737a40)

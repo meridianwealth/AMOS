@@ -1,6 +1,0 @@
-UU NONE PATH — per world, 30 reps, K=199  [PLANT drop-trend]
-world        sweep  batt  sw|bt  NONE A  ok A  NONE B  ok B
-AR1            27%   90%    93%     96%    0%     89%    0%
-
-PLANT drop-trend: AR1 detections filed NONE by rule A 96% (bar 80%) -> RED
-artifact: artifacts/mc_uu_none_path_plant_drop_trend.json

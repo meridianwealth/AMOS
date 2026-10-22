@@ -1,6 +1,0 @@
-RED
-  I0_floor_held: GREEN  {"floor_breaches_all_options": 0}
-  I1_null_no_false_rerule: RED  {"worst_false_move_rate": 1.0, "bound": 0.05975}
-  I2_power: GREEN  {"by_cell (moved_by4, near_target_ph8)": {"uu_0x@5000": [1.0, 0.879], "uu_0x@20000": [1.0, 0.999], "uu_4x@5000": [1.0, 0.985], "uu_4x@20000": [1.0, 1.0]}}
-  I3_cooldown: GREEN  {"reps_with_consecutive_changes": 0}
-written: artifacts\mc_cl48_tier_rerule\plant_no_test_seed20261016_reps2000.json

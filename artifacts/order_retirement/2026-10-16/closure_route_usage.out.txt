@@ -1,3 +1,0 @@
-closure acts filed ever: 16 [(None, 16)]
-acts citing a CL or register row: 3
-closure-chain orders: 804 [('DIAGNOSED', 801), ('REMEDIATION_DETERMINED', 2), ('CLOSED', 1)]

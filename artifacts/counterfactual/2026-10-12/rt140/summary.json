@@ -1,0 +1,32 @@
+{
+ "tag": "2026-10-12/rt140",
+ "cost_rt_bps": 140.0,
+ "run_on": "2026-10-12",
+ "workers": 8,
+ "tally": {
+  "cells": 20,
+  "no_data": 0,
+  "short": 0,
+  "infeasible": 0,
+  "toll": 3,
+  "screen_absent": 0,
+  "pilot_refused": 1,
+  "pilot_killed": 4,
+  "judged_fail": 12,
+  "final_pass": 0,
+  "errors": 0,
+  "judged": 12
+ },
+ "passes": [],
+ "elapsed_s": 136.3,
+ "candidate_population": 730,
+ "limit": 20,
+ "sample_seed": 20260916,
+ "sampling": "seeded random sample",
+ "isolation": {
+  "workers": 8,
+  "proven": true,
+  "refused_writes": 0,
+  "failed": []
+ }
+}

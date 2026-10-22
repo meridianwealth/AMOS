@@ -1,9 +1,0 @@
-{
- "raw_rows": 8640,
- "raw_held": 1088,
- "raw_applied": 6150,
- "raw_read_adjusted": 0,
- "raw_other": 1402,
- "adj_wrong": 0,
- "adj_held": 798
-}

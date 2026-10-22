@@ -1,8 +1,0 @@
-  panel refresh raised FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\info\\AppData\\Local\\Temp\\amos-release-inventory-4a4d68lz\\releases\\r20261017-2b96bbe\\artifacts\\breadth_pit_cache\\_wikitext\\List_of_SandP_500_companies.wikitext'
-  panel 3960 rows, fitted to 2020-05-13, emitting from 2020-05-14; estimator CROSS-2
-  fragility recorder: fitted to 2023-07-28, recording from 2023-07-31
-  restart guard: 1309 sweep bar(s) already on the log, 0 appended
-  PANEL STALLED — panel ends 2026-10-15, newest emittable call 2026-10-14, nothing new to emit; recorded as phase=panel-stalled
-  historical sweep: 1309 calls (0 newly written), last ('2026-10-14', 'RISK_OFF_TREND')
-  now polling every 900s for new panel bars
-

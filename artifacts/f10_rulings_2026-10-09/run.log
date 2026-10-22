@@ -1,3 +1,0 @@
-run 1 sha1 c74ed696e624
-run 2 sha1 c74ed696e624
-seed 20261009 reps 400 worlds per (config,truth,span); py -3.14 scripts/mc_f10_rulings.py

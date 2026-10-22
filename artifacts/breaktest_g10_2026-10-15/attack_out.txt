@@ -1,9 +1,0 @@
-ATTACK 1: G10 built, T2 restatement unchanged (twin charges all-in/2, T2 adds flat+impact again)
-  S-BG-0238 AMD.US sample 20.24 limit 15.4 contained 0.0
-  S-BG-0239 AMD.US sample 20.24 limit 15.4 contained 0.0
-  S-BG-10696 AIQUY.US sample 13.58 limit 17.2 contained 1.0
-  S-BG-10924 ATEYY.US sample 42.35 limit 53.05 contained 1.0
-  S-BG-11265 CHRW.US sample 8.01 limit 6.7 contained 0.0
-  S-BG-7669 CHFSGD.FOREX sample 17.54 limit 13.66 contained 0.0
-  S-BG-7685 CHFZAR.FOREX sample 20.91 limit 16.33 contained 0.0
-ATTACK 2: is Z01's fraction shift larger than its own sampling noise? (bootstrap of the informative returns)

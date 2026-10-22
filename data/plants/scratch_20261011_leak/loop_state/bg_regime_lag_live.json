@@ -1,0 +1,10 @@
+{
+ "session": {
+  "class": "session",
+  "dial_bars": 0.0,
+  "live_lag_bars": {
+   "not_applicable": "no live regime-lag telemetry: the dial channels activate with the live twin at T2"
+  },
+  "delta_bars": null
+ }
+}

@@ -1,0 +1,169 @@
+**CL-01** L542 disp=CR-GATES-CAN-FAIL reg=— status=~~OPEN — eng: stamp g2 as a ranking score on every judgement
+**CL-02** L543 disp=CR-GATES-CAN-FAIL reg=I50 status=~~OPEN — eng: remove the door from gate 1; register the re-r
+**CL-03** L544 disp=CR-GATES-CAN-FAIL reg=I50 status=~~OPEN — eng: persist stale share on every judged row, door 
+**CL-04** L545 disp=CR-REGIME-REACH reg=L18 status=OPEN — the recorder half BUILT 2026-10-07 (addendum 616): `s
+**CL-05** L546 disp=CR-REGIME-REACH reg=L18 status=FIXED 2026-10-07 (addendum 616)
+**CL-06** L547 disp=None reg=— status=OPEN
+**CL-07** L548 disp=None reg=— status=OPEN
+**CL-08** L549 disp=CR-FORWARD-EXPOSURE reg=L12 status=FIXED 2026-10-07 (addendum 613)
+**CL-09** L550 disp=None reg=— status=OPEN
+**CL-10** L551 disp=None reg=— status=OPEN
+**CL-11** L552 disp=None reg=— status=OPEN
+**CL-12** L553 disp=CR-GOV-READINGS reg=L10 status=FIXED 2026-10-06 (addendum 612)
+**CL-13** L554 disp=CR-GATES-CAN-FAIL reg=I50 status=~~OPEN~~ FOLDED 2026-10-08 as `CR-GATES-CAN-FAIL` (addendum 
+**CL-14** L555 disp=None reg=— status=OPEN
+**CL-15** L556 disp=CR-STAT-POLICY reg=— status=OPEN
+**CL-16** L557 disp=None reg=— status=OPEN
+**CL-17** L558 disp=None reg=check **G09 CP-FABRIC-COST** / **G20 CP-FX-JUDGE** first status=OPEN
+**CL-18** L559 disp=None reg=X07 GOV-Q1 status=OPEN
+**CL-19** L560 disp=CR-SWEEP-STAGES reg=— status=OPEN
+**CL-20** L561 disp=CR-CHECK-CAN-ANSWER reg=I50 (close proposed 2026-10-05: I23 dead-door tally names regime_lag nightly; K0 status=OPEN ~~OPEN~~ BUILT 2026-10-07 (addendum 617), in shadow
+**CL-21** L562 disp=CR-HUNT-BY-SHAPE reg=L22 — — *(dated cross-reference 2026-09-29: depends on **CL-53**: the tier budge status=OPEN
+**CL-22** L563 disp=CR-SCREEN-CORE reg=— status=OPEN
+**CL-23** L564 disp=None reg=— status=OPEN
+**CL-24** L565 disp=None reg=— status=OPEN
+**CL-25** L566 disp=CR-SELECTION-SHADOW reg=— status=~~OPEN~~ FOLDED 2026-10-08 as `CR-SELECTION-SHADOW` (addendu
+**CL-26** L567 disp=CR-SELECTION-SHADOW reg=— status=~~OPEN — eng: carry per-fold signs on every judged row (adde
+**CL-27** L568 disp=CR-SELECTION-SHADOW reg=— status=~~OPEN~~ FOLDED 2026-10-08 as `CR-SELECTION-SHADOW` (addendu
+**CL-28** L569 disp=CR-SELECTION-SHADOW reg=— status=~~OPEN~~ FOLDED 2026-10-08 as `CR-SELECTION-SHADOW` (addendu
+**CL-29** L570 disp=CR-SELECTION-SHADOW reg=— status=~~OPEN~~ **NOT CLOSED** — the row's absence claim is FALSE (
+**CL-30** L571 disp=None reg=— status=OPEN
+**CL-31** L572 disp=None reg=X07 GOV-Q1 status=OPEN
+**CL-32** L573 disp=None reg=— status=OPEN
+**CL-33** L574 disp=None reg=— status=OPEN
+**CL-34** L575 disp=CR-HUNT-BY-SHAPE reg=L22 status=OPEN
+**CL-35** L576 disp=None reg=— status=OPEN
+**CL-36** L577 disp=CR-DOOR-SELF-STATING reg=L05 `CR-DOOR-SELF-STATING` (2026-10-05) status=OPEN
+**CL-37** L578 disp=CR-PILOT-TRADE-UNIT reg=— → L01 `CR-PILOT-TRADE-UNIT` (2026-10-05) status=OPEN
+**CL-38** L579 disp=CR-PILOT-TRADE-UNIT reg=— → L01 `CR-PILOT-TRADE-UNIT` (2026-10-05) status=OPEN
+**CL-39** L580 disp=None reg=— status=OPEN
+**CL-40** L581 disp=None reg=*Dated note 2026-10-09 (addendum 665): the MXNZAR.FOREX passes S-BG-7900/7903 (r status=OPEN
+**CL-41** L582 disp=None reg=— status=OPEN
+**CL-42** L583 disp=None reg=— *(dated cross-reference 2026-09-29: the four aux families' specific gap is **C status=OPEN
+**CL-43** L584 disp=None reg=— status=OPEN
+**CL-44** L585 disp=None reg=— status=OPEN
+**CL-45** L586 disp=None reg=— status=OPEN
+**CL-46** L587 disp=None reg=— status=OPEN
+**CL-47** L588 disp=None reg=— status=OPEN
+**CL-48** L589 disp=None reg=— status=OPEN
+**CL-49** L590 disp=None reg=— status=OPEN
+**CL-50** L591 disp=None reg=— status=OPEN
+**CL-51** L592 disp=None reg=— status=OPEN
+**CL-52** L593 disp=CR-REGIME-REACH reg=L18, L21 status=OPEN — the station half BUILT 2026-10-07 (addendum 616): `re
+**CL-53** L594 disp=None reg=— status=OPEN
+**CL-54** L595 disp=None reg=— *(dated cross-reference 2026-09-29: no trigger while **CL-39** keeps station 1 status=OPEN
+**CL-55** L596 disp=None reg=— status=OPEN
+**CL-56** L597 disp=None reg=— status=OPEN
+**CL-57** L598 disp=CR-PIT-REPLAY reg=**F04 CP-SURV-1, F05 CP-SURV-2** (the survivorship-free universe it needs: 0 dep status=OPEN
+**CL-58** L599 disp=CR-PIT-REPLAY reg=CL-28, CL-29, F04/F05 → L02 `CR-PIT-REPLAY` (2026-10-05) status=OPEN
+**CL-59** L600 disp=CR-PIT-REPLAY reg=CL-25, CL-27, CL-07, CP-RELOOK (register G23) → L02 `CR-PIT-REPLAY` (2026-10-05) status=OPEN
+**CL-60** L601 disp=CR-EVIDENCE-IN-TREE reg=CL-18, CL-45, CL-51, CL-57 —> L29 `CR-EVIDENCE-IN-TREE` (2026-10-08) status=OPEN
+**CL-61** L602 disp=CR-CACHE-PAIR-WRITE reg=L06 `CR-CACHE-PAIR-WRITE` (2026-10-05) status=OPEN
+**CL-62** L603 disp=CR-BARCLOSE-OWNER reg=CL-57, CL-58 → L04 `CR-BARCLOSE-OWNER` (2026-10-05) status=OPEN
+**CL-63** L604 disp=CR-FORWARD-EXPOSURE reg=L12 status=FIXED 2026-10-07 (addendum 613)
+**CL-64** L605 disp=CR-LIVE-ORDER-PATH reg=L19 status=CLOSED 2026-10-07 (addendum 615)
+**CL-65** L606 disp=None reg=CL-07, CL-13, CL-14, CL-18, CL-20, CL-45, CL-51, CL-57, I50 status=OPEN · *2026-10-08 (addendum 661):* figures DERIVED under th
+**CL-66** L607 disp=None reg=— status=OPEN
+**CL-67** L608 disp=CR-LIVE-ORDER-PATH reg=L19 status=FIXED 2026-10-07 (addendum 615)
+**CL-68** L609 disp=CR-LIVE-ORDER-PATH reg=L19 status=FIXED 2026-10-07 (addendum 615)
+**CL-69** L610 disp=None reg=— status=OPEN
+**CL-70** L611 disp=CR-LIVE-ORDER-PATH reg=L19 status=FIXED 2026-10-07 (addendum 615)
+**CL-71** L612 disp=CR-LIVE-ORDER-PATH reg=L19 status=FIXED 2026-10-07 (addendum 615)
+**CL-72** L613 disp=None reg=CL-62, CL-61, CL-69, addenda 448, 452; R-TB-3 status=OPEN
+**CL-73** L614 disp=CR-LIVE-ORDER-PATH reg=L19 status=FIXED 2026-10-07 (addendum 615)
+**CL-74** L615 disp=None reg=CL-23, CL-42, CL-75; addenda 130, 454, 459 status=OPEN
+**CL-75** L616 disp=None reg=CL-35, CL-45, CL-46, CL-74; addenda 459, 461 status=OPEN
+**CL-76** L617 disp=CR-SCREEN-CORE reg=CL-22, CL-45, CL-46, CL-74, CL-75; addenda 464, 469; P-R33, P-R35 status=OPEN
+**CL-77** L618 disp=CR-HUNT-BY-SHAPE reg=CL-21, CL-22, CL-24, CL-42, CL-48, CL-76; addenda 481, 486, 489, 492; R-CL-14, R status=OPEN
+**CL-78** L619 disp=None reg=I18 HC-BLANK-FIELD status=OPEN
+**CL-79** L620 disp=CR-DOOR-SELF-STATING reg=I17 HC-VERDICT-REPLAY → L05 `CR-DOOR-SELF-STATING` (2026-10-05) status=OPEN
+**CL-80** L621 disp=CR-SPAWN-PROVENANCE reg=L07 `CR-SPAWN-PROVENANCE` (2026-10-06) status=OPEN
+**CL-81** L622 disp=CR-SPAWN-PROVENANCE reg=L07 `CR-SPAWN-PROVENANCE` (2026-10-06) status=OPEN
+**CL-82** L623 disp=None reg=— status=OPEN
+**CL-83** L624 disp=CR-BARCLOSE-OWNER reg=I22 HC-FRESHNESS-WIRE → L04 `CR-BARCLOSE-OWNER` (2026-10-05) status=OPEN
+**CL-84** L625 disp=HC-STALE-INPUT reg=I03 HC-STALE-INPUT status=OPEN ~~OPEN~~ FIXED (addendum 501; folded 2026-10-07, addend
+**CL-85** L626 disp=None reg=I06 HC-PLANT-LEAK status=OPEN
+**CL-86** L627 disp=None reg=I05 HC-CLOSURE-SCRIPTS status=OPEN
+**CL-87** L628 disp=None reg=— status=OPEN
+**CL-88** L629 disp=CR-CHECK-CAN-ANSWER reg=I07 (surfaced); the fix is the cost-sensitivity script's own → L14 status=OPEN ~~OPEN~~ FIXED 2026-10-07 (addendum 617)
+**CL-89** L630 disp=DONE reg=CL-20, CL-63, CL-64, CL-72, CL-73, CL-86; addendum 536; the register row for the status=CLOSED 2026-10-05 (addendum 580)
+**CL-90** L631 disp=HC-HARNESS-REPAIR reg=I49; I23 amendment status=checker half FIXED 2026-10-05 (addendum 567: `HC.plants.harn
+**CL-91** L632 disp=HC-HARNESS-REPAIR reg=I49 status=FIXED 2026-10-05 (addendum 592: TREND against the first door
+**CL-92** L633 disp=HC-ARCH-DRIFT reg=I51 HC-ARCH-DRIFT status=OPEN ~~OPEN~~ PARTLY BUILT (addendum 594; folded 2026-10-07,
+**CL-93** L634 disp=HC-GOV-INTERVAL reg=I52 (~~X24~~ BUILT 2026-10-06, addendum 602) status=OPEN (on I52; ruling side CLOSED 2026-10-07, note under adde
+**CL-94** L635 disp=CR-INDEPENDENT-READER reg=L11 status=OPEN — `R-F21-1` self-resolved provisionally (addendum 612),
+**CL-95** L636 disp=CR-BOUNDARY-OWNER reg=I46 (the record exists: `research/holdout_reservation.py`; the loops' two-line w status=record BUILT 2026-10-05 (addendum 571); wiring OPEN
+**CL-96** L637 disp=CR-BOUNDARY-OWNER reg=I45, I46 → L03 `CR-BOUNDARY-OWNER` (2026-10-05) status=OPEN (two lines per caller)
+**CL-97** L638 disp=CR-STAT-POLICY reg=— status=OPEN
+**CL-98** L639 disp=None reg=— status=OPEN
+**CL-99** L640 disp=CR-EVIDENCE-IN-TREE reg=— (CL-34's row) —> L29 `CR-EVIDENCE-IN-TREE` (2026-10-08) status=OPEN
+**CL-100** L641 disp=HC-APPEND-ATOMIC reg=— status=OPEN
+**CL-101** L642 disp=CR-GOV-READINGS reg=L10 status=FIXED 2026-10-06 (addendum 612)
+**CL-102** L643 disp=None reg=— status=OPEN
+**CL-103** L644 disp=CR-GOV-READINGS reg=L10 (CL-100's row `I53` is the atomicity half) status=FIXED 2026-10-06 (addendum 612)
+**CL-104** L645 disp=HC-COMPONENT-VET reg=I56 status=FIXED 2026-10-05 (addendum 590: vetted by reach; the line no
+**CL-105** L646 disp=GOV-DELEGATION-INTERVAL reg=I52, X24 status=OPEN
+**CL-106** L647 disp=HC-ARCH-DRIFT reg=I51 status=OPEN
+**CL-108** L648 disp=HC-DETECTOR-REPAIR reg=I58 status=FIXED 2026-10-06 (addendum 605: rows read from their own rec
+**CL-109** L649 disp=HC-DETECTOR-REPAIR reg=I58 status=FIXED 2026-10-06 (addendum 606: the whole question, a later 
+**CL-110** L650 disp=HC-DETECTOR-REPAIR reg=I58 status=FIXED 2026-10-06 (addendum 607: lost history told from struc
+**CL-107** L651 disp=CR-ROW-SHAPE reg=L08 `CR-ROW-SHAPE` (2026-10-06) status=OPEN
+**CL-111** L652 disp=CR-GOV-READINGS reg=L10 status=FIXED 2026-10-06 (addendum 612)
+**CL-112** L653 disp=None reg=— status=OPEN
+**CL-113** L654 disp=CR-HUNT-BY-SHAPE reg=L22 status=OPEN
+**CL-114** L655 disp=HC-ZERO-TOLERANCE-RAISE reg=— status=OPEN
+**CL-115** L656 disp=CR-GOV-CITED-RULINGS reg=L26 status=FIXED 2026-10-07 (addendum 629)
+**CL-116** L657 disp=CR-FORWARD-EXPOSURE reg=L12 status=FIXED 2026-10-07 (addendum 625)
+**CL-117** L658 disp=CR-FAULT-INTAKE reg=L25 status=~~OPEN~~ FOLDED 2026-10-07 as `CR-FAULT-INTAKE` (addendum 63
+**CL-128** L659 disp=CR-GATES-CAN-FAIL reg=— status=~~OPEN~~ FOLDED 2026-10-08 as `CR-GATES-CAN-FAIL` (addendum 
+**CL-129** L660 disp=CR-STAT-POLICY reg=L17 status=FIXED 2026-10-07 (addendum 631)
+**CL-120** L661 disp=None reg=— status=OPEN (logged 2026-10-07, addendum 615, CL-64's triangle)
+**CL-121** L662 disp=CR-LIVE-PATH-RESIDUE reg=L23 status=~~OPEN (logged 2026-10-07, addendum 615, CL-64's triangle)~~
+**CL-122** L663 disp=CR-LIVE-PATH-RESIDUE reg=L23 status=~~OPEN (logged 2026-10-07, addendum 615, CL-64's triangle)~~
+**CL-123** L664 disp=CR-REGIME-LIFECYCLE reg=L24 status=~~OPEN~~ FOLDED 2026-10-07 as `CR-REGIME-LIFECYCLE` (addendu
+**CL-118** L665 disp=CR-CHECK-CAN-ANSWER reg=L14 status=FIXED 2026-10-07 (addendum 632)
+**CL-119** L666 disp=CR-CHECK-CAN-ANSWER reg=L14 status=OPEN
+**CL-130** L667 disp=CR-CROSS-ASSET-PANEL reg=L27 status=~~OPEN~~ FOLDED 2026-10-08 as `CR-CROSS-ASSET-PANEL` (addend
+**CL-131** L668 disp=CR-REGIME-LIFECYCLE reg=L24 status=~~OPEN~~ **BUILT 2026-10-07 (addendum 634)** — both live cal
+**CL-132** L669 disp=DONE reg=— status=FIXED 2026-10-08 (addendum 635)
+**CL-133** L670 disp=CR-GOV-READINGS reg=— status=FIXED 2026-10-08 (addendum 637) — attached to L10 CR-GOV-REA
+**CL-134** L671 disp=CR-CHECK-CAN-ANSWER reg=L14 status=FIXED 2026-10-08 (addendum 636)
+**CL-135** L672 disp=None reg=— status=OPEN
+**CL-136** L673 disp=CR-CHECK-CAN-ANSWER reg=L14 status=FIXED 2026-10-08 (addendum 646)
+**CL-137** L674 disp=CR-CROSS-ASSET-SCALES reg=L30 status=~~OPEN~~ FOLDED 2026-10-08 as `CR-CROSS-ASSET-SCALES` (adden
+**CL-138** L675 disp=CR-GOV-READINGS reg=— status=FIXED 2026-10-08 (addendum 641) — attached to L10 CR-GOV-REA
+**CL-139** L676 disp=CR-EVIDENCE-IN-TREE reg=— status=FIXED 2026-10-08 (addendum 644) — attached to L29 CR-EVIDENC
+**CL-140** L677 disp=CR-HOLDOUT-DISCIPLINE reg=— status=~~OPEN — eng: build addenda 642 and 643 in judge_survivor~~ 
+**CL-141** L678 disp=CR-HOLDOUT-DISCIPLINE reg=— status=~~OPEN~~ FOLDED 2026-10-08 as `CR-HOLDOUT-DISCIPLINE` (adden
+**CL-142** L679 disp=CR-TRUSTED-PREFIX reg=— —> L31 `CR-TRUSTED-PREFIX` (2026-10-08) status=OPEN
+**CL-143** L680 disp=None reg=— status=OPEN
+**CL-144** L681 disp=CR-GOV-READINGS reg=— status=FIXED 2026-10-08 (addendum 650) — attached to L10 CR-GOV-REA
+**CL-145** L682 disp=CR-GOV-READINGS reg=— status=FIXED 2026-10-08 (addendum 645) — attached to L10 CR-GOV-REA
+**CL-146** L683 disp=CR-REGISTER-SHAPE reg=— status=~~OPEN~~ FOLDED 2026-10-09 as `CR-REGISTER-SHAPE` (addendum 
+**CL-147** L684 disp=CR-HELD-BOOK-SERIES reg=— status=FIXED 2026-10-08 (addendum 653) - folded as L33 CR-HELD-BOOK
+**CL-148** L685 disp=CR-GOV-READINGS reg=— status=FIXED 2026-10-08 (addendum 658) — attached to L10 CR-GOV-REA
+**CL-149** L686 disp=CR-CROSS-ASSET-COMOVEMENT reg=L38 status=~~OPEN~~ FOLDED 2026-10-08 as `CR-CROSS-ASSET-COMOVEMENT` (a
+**CL-150** L687 disp=CR-FORWARD-JUDGE reg=— status=~~OPEN — eng: wire the dial-based demote (T-R7) and the T-R1
+**CL-151** L688 disp=CR-GOV-READINGS reg=— status=FIXED 2026-10-08 (addendum 652) — attached to L10 CR-GOV-REA
+**CL-152** L689 disp=None reg=— status=OPEN
+**CL-153** L690 disp=CR-EXECUTOR-WRITES reg=L35 status=~~OPEN~~ FOLDED 2026-10-08 as `CR-EXECUTOR-WRITES` (addendum
+**CL-154** L691 disp=CR-MILESTONE-SCORE reg=— status=~~OPEN~~ FOLDED 2026-10-08 as `CR-MILESTONE-SCORE` (addendum
+**CL-155** L692 disp=None reg=— status=OPEN
+**CL-156** L693 disp=None reg=— status=OPEN
+**CL-157** L694 disp=CR-OPPORTUNITY-STAGE reg=— status=~~OPEN~~ FOLDED 2026-10-08 as `CR-OPPORTUNITY-STAGE` (addend
+**CL-158** L695 disp=HC-DUPLICATE-ORDERS reg=— status=FIXED 2026-10-08 (addendum 655) — attached to I25 HC-DUPLICA
+**CL-159** L696 disp=CR-CLUSTER-STATUS reg=— —> L34 `CR-CLUSTER-STATUS` (2026-10-08) status=OPEN
+**CL-160** L697 disp=CR-DONE-CREDIT reg=— status=~~OPEN~~ FOLDED 2026-10-09 as `CR-DONE-CREDIT` (addendum 668
+**CL-161** L698 disp=CR-REGISTER-SHAPE reg=— status=~~OPEN~~ FOLDED 2026-10-09 as `CR-REGISTER-SHAPE` (addendum 
+**CL-162** L699 disp=CR-FORWARD-JUDGE reg=— status=~~OPEN~~ FOLDED 2026-10-08 as `CR-FORWARD-JUDGE` (L40, adden
+**CL-163** L700 disp=CR-CHECK-CAN-ANSWER reg=— status=~~OPEN~~ FOLDED 2026-10-09 onto `CR-CHECK-CAN-ANSWER` (L14, 
+**CL-164** L701 disp=CR-ISUS-PROXY-FIDELITY reg=— status=FOLDED 2026-10-09 (addendum 664) - folded as L41 CR-ISUS-PRO
+**CL-165** L702 disp=CR-GATES-CAN-FAIL reg=— status=~~OPEN~~ FIXED 2026-10-08 (addendum 661), folded with `CR-GA
+**CL-166** L703 disp=CR-CLUSTER-STATUS reg=—> L34 `CR-CLUSTER-STATUS` (2026-10-08) status=FIXED 2026-10-08 (addendum 659) — attached to L34 CR-CLUSTER
+**CL-167** L704 disp=None reg=— status=OPEN
+**CL-168** L705 disp=CR-REGIME-PROPOSALS reg=— status=~~OPEN~~ FOLDED 2026-10-09 as `CR-REGIME-PROPOSALS` (addendu
+**CL-169** L706 disp=CR-FORWARD-JUDGE reg=— status=~~OPEN~~ FOLDED 2026-10-09 into `CR-FORWARD-JUDGE` (L40, add
+**CL-170** L707 disp=HC-READ-ATTEST reg=— status=~~OPEN~~ FIXED 2026-10-09 by the logging F20 session and att
+**CL-171** L708 disp=None reg=— status=OPEN
+**CL-172** L709 disp=None reg=— status=OPEN
+**CL-173** L710 disp=None reg=— status=OPEN

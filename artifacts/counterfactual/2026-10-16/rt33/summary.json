@@ -1,0 +1,39 @@
+{
+ "tag": "2026-10-16/rt33",
+ "cost_rt_bps": 33.0,
+ "run_on": "2026-10-16",
+ "workers": 8,
+ "tally": {
+  "cells": 20,
+  "no_data": 0,
+  "short": 0,
+  "infeasible": 0,
+  "toll": 2,
+  "screen_absent": 0,
+  "pilot_refused": 1,
+  "pilot_killed": 8,
+  "judged_fail": 9,
+  "final_pass": 0,
+  "errors": 0,
+  "judged": 9
+ },
+ "passes": [],
+ "elapsed_s": 207.9,
+ "candidate_population": 2128,
+ "limit": 20,
+ "sample_seed": 20260916,
+ "sampling": "seeded random sample",
+ "isolation": {
+  "workers": 8,
+  "proven": true,
+  "refused_writes": 0,
+  "failed": []
+ },
+ "scratch": {
+  "scratch_run": "counterfactual/2026-10-16/rt33",
+  "pool_lines": 217,
+  "pool_lines_sorted_sha256": "cf12db8c98cef5eb3eada7eeaaccda48634040339cf37376020a9f99b13ea0ba",
+  "proofs": 8,
+  "rows_sha256": "51f26a8cb98536ff978ee225fc24f80115c73c33c7531ff2ba665fd9f362d0fb"
+ }
+}
