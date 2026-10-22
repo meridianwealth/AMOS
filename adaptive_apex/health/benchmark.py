@@ -942,6 +942,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the benchmark's estate copy shares the live .git; a nightly git write
     # inside the copy lands in the live repo
     "CL-358": "K05",
+    # a cache CSV and its sidecar read at two moments outside the pair lock
+    # and joined without a digest check
+    "CL-359": "K10",
     # done_index compares a cited 7-char hash with git's automatic
     # abbreviation; the repo grew to 8 chars and the same commit stopped matching
     "CL-360": "K05",

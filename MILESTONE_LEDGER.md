@@ -88545,3 +88545,77 @@ LEFTOVERS:
 - the done index misreads cited 7-character hashes once git abbreviates to 8 — CL-360
 
 RULINGS: none new. FILES: `tests/test_one_register.py`, `adaptive_apex/health/benchmark.py` (CL-360's class), `tools/fold_clusters.py` (CL-360 into F21), `MILESTONE_LEDGER.md`; vault `05-build/open-items.md` (f96ac32, 3b7979e).
+
+## Addendum 847 — F98 `IN-PLACE-STORE-WRITES` DONE: CL-351 folded (FOLDED_DONE, no register row; session adaptive-apex-oneclick-prod-49, handed by Hussain in session, "Take cluster F98-IN-PLACE-STORE-WRITES") — **the series cache pair is never written in place again: a publish a reader blocks is DEFERRED through a small redo journal that the next reader or publish finishes, a pair cut by a kill reads OLD or NEW at every point, a pair found mixed is refetched, and the 24 plain cache reads in standing-loop code now share delete so the publish lands at all** (2026-10-22)
+
+**The gap (R3).** F98 (addendum 832) published the cache CSV and its sidecar by rename. Two defects remained:
+- a reader outside the lock that opens a file plainly refuses the rename, and past 311 ms the publish fell back to the old in-place write (R-F98-2), which a restart's kill tears;
+- a kill between the pair's two renames left a new CSV beside the old sidecar, and nothing read for it.
+
+**Station 1 moved the row.** The row's own figures were measured under three full-duty readers. A real reader is enough: one plain read of the largest cache file holds it **443 ms**, against the 311 ms budget. The live cache at rest is clean (4,016 of 4,016 digested pairs agree; 0 of 4,991 have a CSV newer than its sidecar), so the harm is what a deferred or killed publish leaves, not stored damage.
+
+**What was built.**
+- `adaptive_apex/runtime/durable_replace.py`:
+  - `write_texts(..., if_refused="defer")`, a redo journal: each file staged whole under `<file>.pending`, applied in order. The LAST file's pending is the commit record (A: Prabhakaran et al., SOSP 2005; Chidambaram et al., SOSP 2013). A refused apply leaves the committed rest and returns `DEFERRED`.
+  - `pending_state` and `recover_set`; superseded pendings are removed last file first.
+  - `holders`: who holds a file, by the Windows Restart Manager.
+  - `open_shared` gains `newline`, `errors` and binary reads; `read_shared_text` and `read_shared_bytes` are new.
+- `adaptive_apex/data_vendors/market_data.py`:
+  - `_publish` defers instead of writing in place and records each deferral with its holders.
+  - `recover_pending` runs after every publish and finishes every deferred pair.
+  - The door (`_read_cached`) recovers, serves the committed pair, and hashes the text it parses whenever the CSV is newer than its sidecar or a recovery ran. A disagreement raises `CachePairMismatch`, which all four callers read as a MISS and refetch. `read_sidecar` prefers the committed pending.
+  - Every event is one row of the cache's publish-events file.
+- 24 plain cache reads in 15 standing-loop files moved to the share-delete opener, each byte-identical in what it returns (pinned). Two more, in `scripts/t2_live_run.py` (prod-2f's F102 claim), are applied in prod-2f's working copy to land with F102. Until then they are declared OWED in the census.
+- `adaptive_apex/governance/cache_reader_census.py`: every cache READ in each loop's reach (F98's own `loop_reach`), PLAIN or SHARED. It has a reader-function list for paths a caller hands in, and declarations with checked reasons.
+- `adaptive_apex/runtime/kill_trial.py`: the journal publish killed at nine named points (`arm_journal`), and the contention arm, build against plant (`arm_contend_journal`).
+
+**Measured** (`scripts/mc_cl351_cache_pair_journal.py`, GREEN 7 of 7, fixed seeds 20261022 and 7 and fresh seed 4242, three plants each RED; the record is under the gate's folder in `artifacts/`):
+- **Journal:** every kill point recovers to OLD (through `pre_stage2`) or NEW (from `post_stage2`), never mixed, torn or left pending.
+- **Contention, three plain readers outside the lock:**
+  - the plant (R-F98-2) wrote 29 to 30 of 30 publishes in place, and outside readers met 66 torn or unreadable files with no kill at all;
+  - the build wrote 0 in place, and door reads were never torn or behind the newest commit.
+- **Shared readers:** 177 to 185 publishes landed, 0 deferred.
+- **Census:** 24 plain readers at the pre-fold commit, 0 now.
+- **Mutation proof of the pin** in a throwaway worktree: five mutations, each turning red exactly the test written for it.
+
+**The contrary source, measured, and what it moved.** Go's TOCTOU objection and Alagappan (OSDI 2016) predicted that share-delete readers create a mixed read with no crash. E2 measured it: readers that read the CSV and then the sidecar outside the lock saw 52 mixed pairs in 12,683 reads. No migrated reader holds the CSV while opening the sidecar. The joint consumers that read the two at different moments are a pre-existing gap, logged as CL-359 (new cluster F103), not folded here.
+
+**The pin.** `tests/test_cl351_cache_pair_journal.py`, 28 tests:
+- the journal states and their real kills;
+- the door's served pair, the miss and its refetch, `recover_pending`;
+- `holders` names a real holder;
+- shared and plain readers against the rename;
+- byte-identical shared reads;
+- the census on the live tree, eight plant and twin sources, and the reader-function rule.
+
+`tests/test_cache_pair_write.py`'s one-write-pair pin and five-call door count hold unchanged.
+
+**A settled choice narrowed, with its premise.** R-F98-2 (addendum 832, IN FORCE AWAITING PRESENTATION) gave the cache pair the in-place fallback "so a publish is never refused where it used to land". The journal never refuses and never writes in place, so R-CL351-1 narrows R-F98-2 to the two kill-switch writers. Addendum 132's disposable-cache ruling is applied (a mixed pair is a miss) and not changed.
+
+LEFTOVERS:
+- CL-359 — joint consumers of a cache CSV and its sidecar (`trusted_series.trusted_reading`, `cache_provenance.census`) read the two at different moments with no digest check; logged OPEN through the door into F103-CACHE-PAIR-JOINT-READ, owned by amos-assistant for routing — LOGGED CL-359
+- the two `scripts/t2_live_run.py` reads under prod-2f's F102 claim — `LIMIT — applied in prod-2f's working copy, to land in F102's commit; declared OWED in the census until then, and the declaration is removed by a dated edit once the lines are at HEAD`
+- a reader the static census cannot see (a path through an attribute or a callable; Excel; antivirus) still defers a publish — `LIMIT — the deferral record names its holder by the Restart Manager the first time it blocks`
+- readers outside the door read the old pair while a publish is deferred, until the next door read or publish — `LIMIT — measured lag in the gate record; the alternative was a torn file`
+- no nightly question reads the publish-events file — `LIMIT — the record exists from the first deferral; a health question is the health estate's act`
+- the fb81af0 test-fixture commit untracked 1,730 files mid-build (found by this session, repaired by amos-assistant as dd25f05 on Hussain's yes) — CL-358
+
+RULINGS: none ruled by Hussain in this act. Two self-resolved PROVISIONALS, break-tested, IN FORCE AWAITING PRESENTATION, sent to amos-assistant: R-CL351-1 (the cache pair publishes with `defer`, never `in_place`; narrows R-F98-2 to the kill-switch writers); R-CL351-2 (a pair the door finds mixed is a MISS that refetches, by addendum 132's meaning of a missing cache).
+FILES: MILESTONE_LEDGER.md (this addendum); `adaptive_apex/runtime/durable_replace.py`; `adaptive_apex/data_vendors/market_data.py`; `adaptive_apex/runtime/kill_trial.py`; `adaptive_apex/governance/cache_reader_census.py` (new); `scripts/mc_cl351_cache_pair_journal.py` (new); `tests/test_cl351_cache_pair_journal.py` (new); `research/R-CL351-cache-pair-journal.md` (new); the gate record under `artifacts/`; the 15 reader files (`adaptive_apex/data_vendors/freshness.py`, `adaptive_apex/data_vendors/split_records.py`, `adaptive_apex/health/data_need.py`, `adaptive_apex/health/forward_lane.py`, `adaptive_apex/prospecting/emission.py`, `adaptive_apex/research/cell_cost.py`, `adaptive_apex/research/creation_gate.py`, `adaptive_apex/research/family_scope.py`, `adaptive_apex/series/provenance.py`, `adaptive_apex/series/trusted_series.py`, `adaptive_apex/series/cache_provenance.py`, `adaptive_apex/testing/capital_framework.py`, `scripts/loop_background.py`, `scripts/measure_proxy_fidelity.py`, `scripts/run_prospecting.py`); `adaptive_apex/health/benchmark.py` (CL-359's class); `tools/fold_clusters.py` (F103); `adaptive_apex/governance/id_registry.py` ("351"); `tests/test_one_register.py`; vault `05-build/open-items.md` (CL-351's Status, CL-359's row).
+
+*Dated note 2026-10-22 (adaptive-apex-oneclick-prod-49), under addendum 847 — the landing checks.*
+- **Suite.**
+  - Before, at 3248613: 9,966 collected, 9,947 passed, 11 failed, 8 skipped.
+  - After, on the working tree with this fold: 10,043 collected, 10,012 passed, 23 failed, 8 skipped (16 workers).
+  - All 28 of this fold's tests pass. **No failure is this fold's**, read by reason, not by name:
+    - nine baseline reds are unchanged;
+    - the F98 census finding was in prod-8a's uncommitted F100 vault-resolver module (since fixed by prod-8a);
+    - six `tests/test_fault_intake.py` tests met CL-360, a peer's door row logged mid-run;
+    - two `tests/test_done_index.py` tests read git's short hash growing to eight characters (CL-360);
+    - `tests/test_f58_live_stores.py` and `tests/test_commit_guard.py` pass alone, F98's recorded 16-worker flake.
+  - The suite included `tests/test_health_nightly_smoke.py` before amos-assistant's CL-358 deselect notice. Afterwards git's local config was checked clean (no `core.worktree`, no `t@t`), and the reflog showed no stray commit.
+- **The fb81af0 incident, found by this session mid-build.** A plain `git commit` "base" (author `t <t@t>`) untracked 1,730 files and swept in 688 peers' files. It was reported to amos-assistant at once and repaired by it as dd25f05 on Hussain's yes. The cause is CL-358 (prod-07's benchmark run sharing the live `.git`). It also left the shared index with stale stat data, so `git diff` under-reported this fold's edits until the repair. Every diff in this fold was audited against HEAD's blobs, never `git diff` alone.
+- **Commits.**
+  - Repo: 7e001a9 (the code, the census, the gate and its record, the tests, the research note); then the shared files as HEAD-plus-mine blobs on a644c9c (FAULT_CLASS, F103, "351", the ratchet, CLAUDE.md, this ledger).
+  - Vault: e9ff9c9 (CL-351's Status, CL-359's row).
+- **The ratchet.** `UNFOLDED_CL_BASELINE` is MEASURED as 35 with `tools/ratchet_pin.py` at vault 3b7979e, with HEAD d1eb798's dispositions plus exactly "351". CL-351 left. CL-359 was already counted at prod-07's pin. The gate's mixed-pair arm moved into `adaptive_apex/runtime/kill_trial.py` (`arm_door`) before the commit, so the gate writes nothing but its record. The record was written by the gate before that move; the move cut the same text, so the record stands.

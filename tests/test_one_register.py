@@ -817,7 +817,9 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "4bd62ff2d0fb2d8669d7fc98a5c815d356ff1046"~~   # its pin, struck 2026-10-20 by the F12 fold below
 #: ~~UNFOLDED_CL_BASELINE = 33   # 2026-10-20 by the F12 ENSEMBLE-STATION fold (prod-2f, addendum 843; -3: CL-45, CL-51 and CL-326 folded onto L80 CR-ENSEMBLE-STATION; +2: CL-348 and CL-349 logged OPEN through the door by this fold) MEASURED with tools/ratchet_pin.py at vault ce28af0 (the commit carrying this fold's rows, after fa5709f's pipe correction) in a throwaway worktree of repo 73dd934 plus exactly the three dispositions: left CL-45, CL-51, CL-326, arrived CL-348, CL-349~~   # struck 2026-10-22 by the F20 / CL-349 fold below
 #: ~~UNFOLDED_CL_VAULT = "ce28af0a8e700cfed9584da9844782b68ae9f9d2"~~   # its pin, struck 2026-10-22 by the F20 / CL-349 fold below
-UNFOLDED_CL_BASELINE = 36   # 2026-10-22 by the F20 / CL-349 fold (prod-07, addendum 846 and its dated note; -1: CL-349 folded onto L14 CR-CHECK-CAN-ANSWER; +4: CL-357, CL-358 and CL-360 logged OPEN through the door by this fold, CL-359 by prod-49's F98 fold in vault e9ff9c9) MEASURED with tools/ratchet_pin.py at vault 3b7979e in a throwaway worktree of repo dd25f05 plus exactly the "349" disposition: left CL-349, arrived CL-357, CL-358, CL-359, CL-360
+#: ~~UNFOLDED_CL_BASELINE = 36~~   # 2026-10-22 by the F20 / CL-349 fold (prod-07, addendum 846 and its dated note; -1: CL-349 folded onto L14 CR-CHECK-CAN-ANSWER; +4: CL-357, CL-358 and CL-360 logged OPEN through the door by this fold, CL-359 by prod-49's F98 fold in vault e9ff9c9) MEASURED with tools/ratchet_pin.py at vault 3b7979e in a throwaway worktree of repo dd25f05 plus exactly the "349" disposition: left CL-349, arrived CL-357, CL-358, CL-359, CL-360
+#: ~~UNFOLDED_CL_VAULT = "3b7979e4a44cd30fe587ef915e3775d796fe12b4"~~   # its pin, struck 2026-10-22 by the F98 / CL-351 fold below
+UNFOLDED_CL_BASELINE = 35   # 2026-10-22 by the F98 / CL-351 fold (prod-49, addendum 847; -1: CL-351 FOLDED_DONE, the cache pair publishes through a redo journal and loop readers share delete; CL-359, logged OPEN through the door by this fold, was already counted at the old pin) MEASURED with tools/ratchet_pin.py at vault 3b7979e with HEAD d1eb798's dispositions plus exactly "351": left CL-351
 UNFOLDED_CL_VAULT = "3b7979e4a44cd30fe587ef915e3775d796fe12b4"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -1648,6 +1650,7 @@ FOLDED_CL_IDS = frozenset({
     "345",    # G10 CP-PAPER-SIG - the class figure's full spread a side, logged and folded in one act (F95, prod-07, 2026-10-20)
     "283",    # G25 CP-TIER-LADDER - the fee-ladder test derives its past-the-window date from the newest measured row, never a fixed date (F83, FIXED 9e88469)
     "336",    # FOLDED_DONE - every in-place store write under the standing loops is written whole through durable_replace, pinned by the census (F98, addendum 832)
+    "351",    # FOLDED_DONE - the cache pair publishes through a redo journal, never in place; a mixed pair is a miss; loop readers share delete (F98, addendum 847)
     "301",    # F90 DONE (no register row) - paper charges a spot metal its own registered schedule; one without stays blocked (R-F90-1, RULED addendum 831; F90, prod-7a, addendum 834)
     "352",    # F90 DONE (no register row) - a spot metal resolves to its CMDTY contract, never searched as a stock; every search row proves its contract (F90, prod-7a, addendum 834)
     "346",    # F101 DONE (no register row) - the evidence sizer nets the deployed per-fill fixed fee before sizing (F101, prod-07, addendum 840)
