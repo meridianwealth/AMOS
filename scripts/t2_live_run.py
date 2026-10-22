@@ -303,6 +303,29 @@ def _paper_fills_bps(sid: str, since: "str | None" = None) -> list:
     return out
 
 
+def _paper_fill_qtys(sid: str, since: "str | None" = None) -> list:
+    """Each paper order's size as a fraction of the deployed unit, in the
+    order and under the filter `_paper_fills_bps` uses, one per entry it
+    returns (F102, fault CL-348). A 0/1 strategy's orders are all 1.0; an
+    averaged strategy's carry `qty` on their fill (`t1_paper.
+    step_paper_averaged`). A row without one is a full order, as every row
+    before F102 was."""
+    if not TELEMETRY.exists():
+        return []
+    out = []
+    for line in TELEMETRY.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        if row.get("strategy_id") != sid or row.get("shape") != "trade":
+            continue
+        if since and str(row.get("decided_on") or "")[:10] < since:
+            continue
+        if row.get("fills"):
+            out.append(float(sum(float(f.get("qty", 1.0)) for f in row["fills"])))
+    return out
+
+
 def _price_of(instrument: str, on) -> "float | None":
     """2026-09-22: the share price a per-share cost schedule needs — the
     last cached daily close on or before the cycle day (data/cache/
@@ -315,7 +338,8 @@ def _price_of(instrument: str, on) -> "float | None":
         return None
     day = str(on)[:10]
     last = None
-    for line in path.read_text(encoding="utf-8").splitlines()[1:]:
+    from adaptive_apex.runtime.durable_replace import read_shared_text  # CL-351: shares delete
+    for line in read_shared_text(path, encoding="utf-8").splitlines()[1:]:
         d, _, v = line.partition(",")
         if d[:10] <= day:
             try:
@@ -400,8 +424,9 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
     ohlcv = REPO / "data" / "cache" / f"{safe}_ohlcv.csv"
     if ohlcv.exists():
         import csv as _csv
+        from adaptive_apex.runtime.durable_replace import read_shared_text  # CL-351: shares delete
         dvs = sorted(float(r["close"]) * float(r["volume"]) for r in
-                     _csv.DictReader(ohlcv.open(encoding="utf-8")))
+                     _csv.DictReader(read_shared_text(ohlcv, encoding="utf-8").splitlines()))
         if dvs:
             adv = dvs[len(dvs) // 2]
     # F68 / CL-209 (2026-10-13): the floor from the REGISTRY at each size, as
@@ -495,6 +520,10 @@ def main() -> int:
         s["strategy_id"],
         since=getattr(stages.get(s["strategy_id"]), "evidence_since", None))
         for s in strategies}
+    qtys_by_sid = {s["strategy_id"]: _paper_fill_qtys(
+        s["strategy_id"],
+        since=getattr(stages.get(s["strategy_id"]), "evidence_since", None))
+        for s in strategies}
     # R-B (line 11): the dial per strategy from the registry, as of the
     # cycle day, BEFORE pooling — a member the registry cannot price has
     # no budget to be contained within, so it is refused here and keyed
@@ -577,7 +606,10 @@ def main() -> int:
                            previous_multiplier=((_prev_book.get(venue) or {})
                                                 .get("tier") or {}).get("multiplier"))}
     deployed_by_sid = deployment["strategies"]
-    restated_by_sid = {sid: restate(fills_by_sid[sid], deployed_by_sid.get(sid))
+    # F102 (CL-348): each order restated at its own size — the flat fee is
+    # per order, so a partial order of an averaged strategy pays it in full.
+    restated_by_sid = {sid: restate(fills_by_sid[sid], deployed_by_sid.get(sid),
+                                    qtys_by_sid.get(sid))
                        for sid in fills_by_sid}
     # The pools the GATE reads are built from the restated fills (decision
     # 3); T-R8's exchange rates above keep the rate pools, which decision 3
@@ -621,6 +653,11 @@ def main() -> int:
             # The evidence the T2 gate PLANS: its 30-fill floor, one fill a
             # side, is 15 round trips at the family's measured N. The block is
             # judged by a gate fixed in code before it began: pre-registered.
+            # F102 (CL-348, 2026-10-22): true of a 0/1 rule only. An averaged
+            # (station) strategy's 30 orders are partial steps — measured in
+            # zero-edge worlds, a median 28 orders a year against 3.5 round-trip
+            # equivalents (scripts/mc_f102_averaged_trading.py E4) — so this
+            # plan overstates a station's planned years; stated, not re-planned.
             yrs = 15.0 / float(sesoi["N"])
             pw = power_at(float(sesoi["sesoi_annual_sharpe"]), yrs, _k)
             sesoi.update({"planned_years": round(yrs, 3),

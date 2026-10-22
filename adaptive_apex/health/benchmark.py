@@ -922,6 +922,12 @@ FAULT_CLASS: Dict[str, str] = {
     # two branches of one nightly read the same state and only one honours the
     # ruling
     "CL-356": "K05",
+    # the station's cost (spec_ensemble, linear) and the registry's per-order
+    # minimum disagree on every partial step
+    "CL-361": "K05",
+    # the station stream's return (p-bar x log return) and the executable
+    # book's disagree by a volatility term
+    "CL-362": "K05",
     # a reader that does not share delete defeats the writer's rename, and the
     # pair's digest is written but never checked
     "CL-351": "K05",

@@ -140,7 +140,20 @@ class ParityDefect(Exception):
 def _rule_signals(family: str, params: Mapping,
                   series: Sequence) -> dict:
     """date -> position signal, via the SAME registered family rules the
-    spec was judged with (wired, not duplicated — R-002)."""
+    spec was judged with (wired, not duplicated — R-002).
+
+    `F102` (fault CL-348, 2026-10-22): a STATION spec is REFUSED here, never
+    rounded. This function's answer is a bit, and three replays read it as one
+    (`held_book`'s *"if sig and not pos"*); handed p̄ they would have traded a
+    0.3 position as fully in. A station's path is
+    `averaged_position.position_path`, which a caller asks for by name."""
+    from adaptive_apex.testing.averaged_position import STATION_KEY, is_station
+    if is_station(params):
+        raise ParityDefect(
+            f"{family}: a station spec (params[{STATION_KEY!r}]) has a "
+            "fractional position; _rule_signals returns a 0/1 signal and "
+            "refuses rather than round it — use "
+            "averaged_position.position_path")
     if family == "buy_and_hold":
         return {d: 1 for d, _ in series}
     import scripts.run_specifications as rs
@@ -200,7 +213,18 @@ def run_parity(parity_path, frozen_path, *, strategy_id: str,
     """One strategy's parity run on one series snapshot."""
     frozen = freeze_params(frozen_path, strategy_id, family, instrument,
                            params, spec_hash)
-    signals = _rule_signals(frozen["family"], frozen["params"], series)
+    # F102 (CL-348): a station's signal is p̄, the judged object's own
+    # averaged position, bar for bar (`averaged_position.station_positions`
+    # calls the shipped station arithmetic). The flip compare below is exact:
+    # the same members on the same bars give the same float, and JSON
+    # round-trips a float exactly, so a recorded p̄ that differs on
+    # recomputation is a restatement as surely as a flipped bit is.
+    from adaptive_apex.testing.averaged_position import (
+        is_station, station_positions)
+    if is_station(frozen["params"]):
+        signals = station_positions(frozen["family"], frozen["params"], series)
+    else:
+        signals = _rule_signals(frozen["family"], frozen["params"], series)
     if not signals:
         raise ParityDefect(f"{strategy_id}: the rule produced no "
                            "signals — nothing to be in parity with")

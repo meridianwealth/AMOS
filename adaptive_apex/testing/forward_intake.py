@@ -88,6 +88,40 @@ def max_drawdown(equity: Sequence[float]) -> Optional[float]:
     return worst
 
 
+def _partial_excess(trades: Sequence[Mapping], flat_side: float) -> float:
+    """Mean over the costed orders of what a fixed per-order fee costs each
+    ABOVE its full-size share, in bps of the order (F102, CL-348). The same
+    orders `_cost_and_delay` averages: rows with fills and a numeric cost."""
+    from adaptive_apex.testing.framework_deployment import partial_flat_excess_bps
+    xs: List[float] = []
+    for t in trades:
+        if not t.get("fills"):
+            continue
+        sf = t.get("shortfall") or {}
+        if not any(_num(sf.get(k)) is not None for k in ("explicit", "implicit")):
+            continue
+        q = float(sum(float(f.get("qty", 1.0)) for f in t["fills"]))
+        xs.append(partial_flat_excess_bps(float(flat_side), q))
+    return sum(xs) / len(xs) if xs else 0.0
+
+
+def _deployed_flat_side(repo) -> Dict[str, float]:
+    """sid -> the deployed size's flat per-order term, per side, in bps of the
+    deployed unit (`dial_at_deployed.flat_round_trip_bps` / 2) — the term
+    `_partial_excess` scales by order size (F102, CL-348)."""
+    p = Path(repo) / "data" / "tester" / "t2_status.json"
+    try:
+        st = json.loads(p.read_text(encoding="utf-8")).get("status") or {}
+    except (OSError, ValueError):
+        return {}
+    out: Dict[str, float] = {}
+    for sid, row in st.items():
+        d = ((row or {}).get("deployment") or {}).get("dial_at_deployed") or {}
+        if d.get("flat_round_trip_bps") is not None:
+            out[sid] = float(d["flat_round_trip_bps"]) / 2.0
+    return out
+
+
 def _cost_and_delay(trades: Sequence[Mapping]) -> Tuple[Optional[float],
                                                          Optional[float], int]:
     costs: List[float] = []
@@ -118,7 +152,8 @@ def derive_intake_rows(*, period_rows: Sequence[Mapping],
                        state_rows: Sequence[Mapping],
                        existing_ids: set,
                        restatement_bps: Optional[Mapping[str, float]] = None,
-                       framework_from: Optional[str] = None
+                       framework_from: Optional[str] = None,
+                       restatement_flat_side: Optional[Mapping[str, float]] = None
                        ) -> Tuple[List[dict], dict]:
     """The rows to append, and the report of what was not emitted and why."""
     trends = member_trends(period_rows)
@@ -170,6 +205,17 @@ def derive_intake_rows(*, period_rows: Sequence[Mapping],
                 restated_basis = (f"paper rate + {float(add):.4f}bps per fill, "
                                   "the deployed size's flat and impact share "
                                   "(addendum 665, decision 3)")
+                # F102 (CL-348): a partial order of an averaged strategy pays
+                # the flat fee in full, so in bps of its own size it pays
+                # flat/q (`framework_deployment.partial_flat_excess_bps`). The
+                # mean of the per-order excess is added; every 0/1 order's
+                # excess is exactly zero, so nothing moves for them.
+                flat = (restatement_flat_side or {}).get(sid)
+                excess = _partial_excess(trades, flat) if flat is not None else 0.0
+                if excess:
+                    cost = cost + excess
+                    restated_basis += (f"; + {excess:.4f}bps mean partial-order "
+                                       "flat excess (F102, CL-348)")
         eq = [r["equity"] for r in state_rows
               if (r.get("strategy_id") == sid
                   or str(r.get("strategy_id", "")).startswith(sid + "|"))
@@ -259,7 +305,8 @@ def sync(repo, *, intake_path=None) -> dict:
     rows, report = derive_intake_rows(period_rows=periods, trade_rows=trades,
                                       state_rows=state, existing_ids=existing,
                                       restatement_bps=restate,
-                                      framework_from=framework_from)
+                                      framework_from=framework_from,
+                                      restatement_flat_side=_deployed_flat_side(repo))
     if rows:
         intake.parent.mkdir(parents=True, exist_ok=True)
         with intake.open("a", encoding="utf-8") as fh:

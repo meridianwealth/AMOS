@@ -125,3 +125,135 @@ comparison isolates the execution scheme from T-R1's deliberate delay.
 * **I8 determinism** — the gate run twice reads identically.
 
 Seeds: fixed 20261022; fresh, the run day.
+
+## 1. Route (R4) and what exists
+
+1. *Our own data.* `data/loop_state/bg_passes.jsonl`: 23 passes, newest
+   2026-10-02, none carrying a station — the hold has withheld nothing yet.
+2. *The failing thing's docstring.* `forward_holds.AVERAGED_HOLD`'s own note
+   names CL-348 as the condition that lifts it.
+3. *Provenance and scope.* `t0_parity._rule_signals` is the 0/1 choke point:
+   T1, `held_book` and `forward_edge_check` all read it.
+   `kill_criteria.build_exposure_curve` already computes a FRACTIONAL curve —
+   the existing module checked for duplication — and is a JUDGING curve: it
+   re-weights drift for free, which T-R1 forbids in a paper engine. It is used
+   here as the reference, not copied.
+4. *Who consumes.* A read-only sweep of every reader of `t1_state`, the trade
+   telemetry, the T0 signal and the registry: nothing raises except one; the
+   silent errors are T2's restatement in deployed-notional bps on a partial
+   order, the maturity count in `prospecting/boundary_learning.py`, the
+   planned-years text in `scripts/t2_live_run.py`, the position display in
+   `reporting/l_emitter.py`; `scripts/t0_rebase.py`'s int-only argument is the
+   one reader that would raise.
+5. *The store of what happened.* `data/tester/registry.jsonl` rows are written
+   by `intake.admit` from `asdict`; nothing constructs a strategy from a row.
+6. *The ledger.* Addendum 814 (the rulings); 843 (F12, CL-348 logged).
+
+## 2. The literature, graded
+
+| Grade | Source | What it says | Shapes |
+|---|---|---|---|
+| A | Perold & Sharpe, "Dynamic Strategies for Asset Allocation", *FAJ* 1988 (abstract read) | constant-mix and buy-and-hold have different payoff shapes | a fractional position held as units is not the constant-mix stream creation scores; E2 measures the gap |
+| A | Guasoni & Muhle-Karbe, "Portfolio Choice with Transaction Costs: a User's Guide" (2013), summarising Constantinides 1986 and Davis & Norman 1990 | under proportional costs the optimal policy has a no-trade region | AGAINST scheme (a), which trades every bar |
+| A | Garleanu & Pedersen, *J. Finance* 68(6) 2013 | proportional or fixed costs give "periods of no trading" | FOR trading only at changes, (b) or (c) |
+| A | Novy-Marx & Velikov, *RFS* 29(1) 2016 | a buy/hold spread is the most effective cost reduction; turnover is the cost unit | FOR holding units between changes; half the summed change in p-bar as the cost unit |
+| A | Christensen, Irle & Ludwig 2017 (read in full); Morton & Pliska 1995 and Korn 1998 (abstracts) | with a fixed cost per order, trade only when the weight leaves a band, then to a point inside it | the flat-fee finding (section 3, E1 and E3) is theirs; buffering is Hussain's, not a build default |
+| A | Bailey & Lopez de Prado 2012 (MinTRL); Lo 2002 | the track-record unit is the return observation, with a serial-correlation correction | D3: the sizer's unit (returns) stands |
+| A | DeMiguel et al., *RFS* 2020 | netting cancels trades across strategies | E5 measures it here: 0.16%, negligible for variants of one rule |
+| B | Carver, *Systematic Trading* (2015) and his blog (he sells the book) | a 10% buffer; a minimum economic order; with one or two contracts a binary position beats a fractional one | AGAINST fractional sizing at small notional — E3's break-even is that point, measured |
+| A | Yang 2004; Levine & Pedersen, *FAJ* 2016 (the argument against) | combining can degrade; one MA variant had significant negative alpha | the object is RULED (814); not re-opened, recorded as the argument against |
+
+Davis & Norman, Constantinides and Leland in full text, Timmermann's
+forecast-combination chapter and Baltas & Kosowski were CITED AND NOT QUOTED
+and shape nothing. Every quote the graded report relied on was read from
+extracted text.
+
+## 3. Measured on this tree — `scripts/mc_f102_averaged_trading.py --run-on 2026-10-22`
+
+110 real cells, none skipped; record `artifacts/mc_f102_averaged_trading_2026-10-22.json`.
+
+* **I1 to I7 hold on every cell.** I1's worst relative gap is 7.7e-14 (bound
+  1e-12); I2 against the independent scheme (b) is exactly 0.0. `--twice` is
+  identical (I8), record `artifacts/mc_f102_averaged_trading_2026-10-22_twice.json`.
+* **E1, by its pre-registered rule: nothing is adopted.** Cells passing:
+  (a) 29, (b) 46, (c) 46 of 110; median TE (b) 0.25%, (c) 0.28%, (a) 0.29%;
+  median shortfall (b) -0.73% a year, (c) -0.76%, (a) -2.72%; orders a year
+  (b) 27, (c) 27, (a) 93. (b) is best on every statistic and still fails the rule.
+* **Why — a post-hoc diagnostic, not a decision input**
+  (`artifacts/mc_f102_averaged_trading_2026-10-22_e1_diagnostic.json`): with
+  the per-order flat fee removed, (a) 108, (b) 104 and (c) 103 of 110 pass and
+  every median shortfall is about zero. The rule fails ENTIRELY on the USD
+  2.00 minimum per order that creation's stream never charges — a fault in the
+  stream, logged (section 7), not in the scheme.
+* **E2:** the stream is biased by the rule on 61 of 110 cells (median +10.5 bp
+  a year; BTC +201, AMD +132, SPY +10, XAUUSD +7, EURUSD +3) — the
+  half p-bar (1 - p-bar) sigma squared term, where volatility is. Logged.
+* **E3:** of 88 flat-fee cells, 47 show no net advantage for the station over
+  the cited point; the 40 that do break even at a median USD 4,675 of notional
+  (IQR 1,184 to 18,723) against the USD 5,000 creation notional.
+* **E4:** one year of zero-edge paths: a median 28 orders against 3.5
+  round-trip equivalents and 3.5 episodes; 30 orders are reached in 49.1% of
+  worlds, 30 round-trip equivalents in 7.3%.
+* **E5:** netting saves a median 0.16% of member turnover; 8,584 bars carry
+  opposite-direction member turns.
+
+## 4. Plants (seven, each run on the 110 cells)
+
+| Plant | RED on |
+|---|---|
+| `--plant-entry-charge-form` | I1 (98 cells), I2 (99) |
+| `--plant-optimistic-fill` | I1 (98), I2 (99) |
+| `--plant-t0-rounds` | I3 (94), I2 (94) |
+| `--plant-freeze-family-only` | I4 |
+| `--plant-restate-deployed-bps` | I5 |
+| `--plant-forward-params-point` | I6 |
+| `--plant-held-book-point` | I7 (99) |
+
+The clean twin is GREEN on the same cells and seed. Records
+`artifacts/mc_f102_averaged_trading_2026-10-22.planted-*.json`.
+
+## 5. Rulings the build self-resolved — PROVISIONAL, routed to amos-assistant
+
+* **R-F102-1** — the execution scheme is (b): units held between changes of
+  p-bar, the book traded to p-bar times equity at a change. Pre-registered
+  D1's rule adopted NOTHING; (b) is built because the forward stage must trade
+  the object, (b) is best on every E1 statistic, and the diagnostic puts the
+  rule's failure on the flat fee the creation stream omits. Alternatives:
+  (a) re-weight every bar (3.4 times the orders, worst under flat fees);
+  (c) the increment only (ties (b) on passes, higher TE). Break test: I1, I2,
+  E1 and the diagnostic.
+* **R-F102-2** — a partial order is restated at its own size: the flat
+  per-order term divided by qty, the impact term at full size. Break test: I5
+  and its plant; a q = 1 order is unchanged.
+* **R-F102-3** — the replays' trade statistics for a station are EPISODES
+  (p-bar leaves zero and returns), and the edge check's trade rate is
+  round-trip equivalents, half the summed change in p-bar — both exactly the
+  existing figures on a 0/1 rule. Break test: I7 and its plant; the existing
+  suites of `held_book`, `forward_edge_check` and `measure_strategy_metrics`
+  unchanged.
+* **R-F102-4** — `boundary_learning`'s maturity floor counts FULL-UNIT fills,
+  the sum of qty, identical on a 0/1 rule. Break test: E4 (orders reach 30 in
+  49% of zero-edge worlds against 7% for round-trip equivalents); its 54
+  existing tests pass.
+
+## 6. Agreement
+
+**Agreement:** the three legs agree on the object and the scheme, and
+disagree about the creation stream. The vault (814) rules ONE averaged
+position with fees on its changes; the code now carries exactly that object
+from intake to T2 (I3, I6); the literature (A) says trade only at changes and
+hold units between them, which is (b). Where they DISAGREE is the creation
+judge's stream: the literature's fixed-cost and constant-mix results (A) say
+the ruled stream omits the per-order minimum and misstates the return of a
+fraction, and this gate measured both (E1 with its diagnostic, E2, E3). That
+is an assumption of the ruled formula written for a 0/1 world, where both
+terms vanish — not a defect of the forward build — and it is logged for
+Hussain rather than resolved here.
+
+## 7. Leftovers (every line tagged)
+
+- the station's linear cost undercharges partial steps on flat-fee venues — logged through the door into F12-ENSEMBLE-STATION, Needs a ruling YES `LIMIT — new fault, a ruling`
+- the station's log-return stream misstates a fractional position's return — logged through the door into F12-ENSEMBLE-STATION, Needs a ruling YES `LIMIT — new fault, a ruling`
+- `reporting/l_emitter.py` `_positions` shows any held fraction as "1 paper unit"; the file is held whole by prod-8a (F100) `LIMIT — a peer's held file, display only`
+- T2's planned-years text holds for a 0/1 rule only; marked in place, not re-planned `LIMIT — a power plan, no gate reads it`
+- `health/monitors.py`'s held share counts any p-bar above zero as held, which is correct for a share of time in the market `LIMIT — no change owed`

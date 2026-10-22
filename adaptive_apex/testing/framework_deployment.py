@@ -200,12 +200,38 @@ def deploy(strategies: Sequence[Mapping], *, as_of: str,
     return out
 
 
-def restate(fills_bps: Sequence[float], deployment: Optional[Mapping]) -> Optional[list]:
+def restate(fills_bps: Sequence[float], deployment: Optional[Mapping],
+            qtys: Optional[Sequence[float]] = None) -> Optional[list]:
     """Each paper fill's shortfall with the deployed size's per-side fixed and
     impact terms added. None where the deployment has no dial — never the
-    unrestated fills under the restated name."""
+    unrestated fills under the restated name.
+
+    `qtys` (F102, fault CL-348, 2026-10-22): each order's size as a fraction
+    of the deployed unit, where the strategy's position is averaged and an
+    order can move part of it. The flat per-order term is a fixed currency
+    fee, so in bps of an order of qty q it is the deployed-size figure / q;
+    the impact term is left at its full-size bps, which a concave impact model
+    can only overstate for a smaller order. A q = 1 order — every 0/1 fill —
+    is restated exactly as before."""
     d = (deployment or {}).get("dial_at_deployed")
     if not d:
         return None
     add = float(d["per_fill_restatement_bps"])
-    return [float(x) + add for x in fills_bps]
+    if qtys is None:
+        return [float(x) + add for x in fills_bps]
+    flat_side = float(d["flat_round_trip_bps"]) / 2.0
+    return [float(x) + add + partial_flat_excess_bps(flat_side, q)
+            for x, q in zip(fills_bps, qtys)]
+
+
+def partial_flat_excess_bps(flat_side_bps: float, qty: float) -> float:
+    """What a fixed per-order fee costs an order of `qty` of the deployed unit
+    ABOVE its share at full size, in bps of the order: flat · (1/q − 1).
+    Zero at q = 1. A q outside (0, 1] is refused — an order of nothing has no
+    bps, and the families never trade more than the unit."""
+    q = float(qty)
+    if not 0.0 < q <= 1.0:
+        raise ValueError(f"order qty {qty} outside (0, 1]")
+    if q == 1.0:
+        return 0.0
+    return float(flat_side_bps) * (1.0 / q - 1.0)

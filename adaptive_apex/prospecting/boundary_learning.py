@@ -135,7 +135,14 @@ def matured_outcomes(*, telemetry: Sequence[Mapping], state: Sequence[Mapping],
     for r in telemetry:
         sid = str(r.get("strategy_id"))
         if r.get("shape") == "trade" and r.get("fills"):
-            fills[sid] = fills.get(sid, 0) + len(r["fills"])
+            # F102 (CL-348, 2026-10-22): FULL-UNIT fills — each fill's `qty`
+            # of the deployed unit, 1.0 on every 0/1 fill, so a 0/1 count is
+            # the count it always was. An averaged strategy's partial orders
+            # are steps of one position; counted one each they reach 30 in
+            # 49% of zero-edge worlds a year against 7% for the same paths'
+            # round-trip equivalents (scripts/mc_f102_averaged_trading.py E4).
+            fills[sid] = fills.get(sid, 0) + sum(
+                float(f.get("qty", 1.0)) for f in r["fills"])
         elif r.get("shape") == "period":
             ends.setdefault(sid, set()).add(str(r.get("period_end")))
     out: List[MaturedOutcome] = []
@@ -147,7 +154,7 @@ def matured_outcomes(*, telemetry: Sequence[Mapping], state: Sequence[Mapping],
             rep["immature"] += 1
             if len(rep["immature_sample"]) < 5:
                 rep["immature_sample"][sid] = (
-                    f"{n_periods} periods, {n_fills} fills, {len(rets)} "
+                    f"{n_periods} periods, {n_fills:g} fills, {len(rets)} "
                     f"returns vs {HORIZON_PERIODS}/{MATURED_FILLS}")
             continue
         window = rets[:HORIZON_PERIODS]

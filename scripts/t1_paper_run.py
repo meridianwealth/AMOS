@@ -27,7 +27,10 @@ from adaptive_apex.testing.asset_access import (              # noqa: E402
     resolve_access)
 from adaptive_apex.testing.t0_parity import series_spec       # noqa: E402
 from adaptive_apex.testing.t1_paper import (                  # noqa: E402
-    running_score_field, running_score_record, step_paper)
+    running_score_field, running_score_record, step_paper,
+    step_paper_averaged)
+from adaptive_apex.testing.averaged_position import (         # noqa: E402
+    StationUnreproducible, forward_params, is_station)
 from adaptive_apex.testing.telemetry_store import (            # noqa: E402
     write_exposure, write_period)
 from adaptive_apex.testing.forward_exposure import (           # noqa: E402
@@ -95,8 +98,19 @@ def main() -> None:
         sid, family = s["strategy_id"], s["family"]
         interval = s.get("interval") or "1d"
         legs = legs_of(s)
-        params = ({} if family == "buy_and_hold"
-                  else rs.GRIDS[family][1])
+        # F102 (CL-348): a station pass trades its judged object — the
+        # averaged position, by `t1_paper.step_paper_averaged` — and every
+        # other strategy the cited grid point on `step_paper`, exactly as
+        # before (`averaged_position.forward_params` is the one answer). A
+        # member set the grid no longer reproduces is refused by name; T0
+        # records the same refusal as a defect.
+        try:
+            params = forward_params(s)
+        except StationUnreproducible as exc:
+            blocked[f"{sid}|*|{interval}"] = f"station unreproducible: {exc}"[:300]
+            print(f"{sid:<14} BLOCKED: station unreproducible: {str(exc)[:90]}")
+            continue
+        _step = step_paper_averaged if is_station(params) else step_paper
         leg_results = []
         #: `L12 CR-FORWARD-EXPOSURE` (2026-10-07, CL-63): per leg, whether
         #: the engine saw the market this run — so "no trades" downstream can
@@ -139,7 +153,7 @@ def main() -> None:
             # the backtest, already judged; replaying it here would write
             # reconstructed trades into a decision-time store (addendum
             # 146).
-            r = step_paper(STATE, TELEMETRY, strategy_id=key,
+            r = _step(STATE, TELEMETRY, strategy_id=key,
                            family=family, instrument=inst, params=params,
                            series=series, cost_side=cost_side,
                            start_after=s["verified_on"])

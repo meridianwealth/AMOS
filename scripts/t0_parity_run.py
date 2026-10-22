@@ -8,7 +8,8 @@ on the same data are harmless: a bar already recorded is not
 re-appended, and the streak counts PARITY_OK days once each.
 
 Params provenance at first freeze: the family convention candidate the
-daemon spawned with (rs.GRIDS[family][1]); buy-and-hold has none. The
+daemon spawned with (rs.GRIDS[family][1]); buy-and-hold has none; a station
+pass, its judged object (F102, CL-348 — `averaged_position.forward_params`). The
 freeze is what the strategy IS from then on — a later convention edit
 becomes a refusal here, not a silent re-parameterisation.
 
@@ -32,6 +33,8 @@ from adaptive_apex.testing.asset_access import (              # noqa: E402
     Blocked, leg_key, legs_of, resolve_access)
 from adaptive_apex.testing.t0_parity import (                 # noqa: E402
     ParityDefect, run_parity, series_spec)
+from adaptive_apex.testing.averaged_position import (         # noqa: E402
+    StationUnreproducible, forward_params)
 
 REG = REPO / "data" / "tester" / "registry.jsonl"
 PARITY = REPO / "data" / "tester" / "t0_parity.jsonl"
@@ -58,8 +61,15 @@ def main() -> None:
     for s in strategies:
         sid, family = s["strategy_id"], s["family"]
         interval = s.get("interval") or "1d"
-        params = ({} if family == "buy_and_hold"
-                  else rs.GRIDS[family][1])
+        # F102 (CL-348): a station pass runs its judged object — the member
+        # set, bets and weighting creation judged — and every other strategy
+        # the cited grid point it always ran (`averaged_position.forward_params`).
+        # A member set the grid no longer reproduces is refused by name.
+        try:
+            params = forward_params(s)
+        except StationUnreproducible as exc:
+            print(f"{sid:<14} DEFECT: {str(exc)[:120]}")
+            continue
         for inst in legs_of(s):
             # SERIES_SPEC carries per-instrument field overrides for the
             # daily path — kept for 1d so the running book's series is

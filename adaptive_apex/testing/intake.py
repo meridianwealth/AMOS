@@ -110,6 +110,13 @@ class VerifiedStrategy:
     #: rows admitted before the P-R33 cut existed.
     bucket_of_origin: str = "unbucketed"
     membership_version: str = "none"
+    #: F102 (fault CL-348, 2026-10-22): the object creation JUDGED, where it
+    #: is the family's averaged rule — the judged row's `judged_object` block
+    #: (`spec_ensemble.Station.record`: members, bets, weighting). The forward
+    #: stage trades THAT object (`averaged_position.forward_params`). None for
+    #: a point strategy, and then the key is not written at all (`admit`), so
+    #: every point row is the row it always was.
+    judged_object: Optional[dict] = None
 
 
 def spec_hash_from_pool(pool_path, strategy_id: str) -> str:
@@ -318,6 +325,16 @@ def verify(feed_row: dict, *, pool_path, passes_path, verified_on: str,
                   f"id says {led_v!r}. The ledger is the authority; a feed row that disagrees with "
                   "it about WHAT the strategy is does not enter, and the defect is reported.")
 
+    # F102 (CL-348): the judged object comes from the LEDGER row, the
+    # authority; a feed row that names another object is a mismatch like any
+    # other, and halts.
+    from adaptive_apex.testing.averaged_position import is_station_object
+    led_obj = ledger_row.get("judged_object")
+    feed_obj = feed_row.get("judged_object")
+    if feed_obj is not None and feed_obj != led_obj:
+        _halt("the feed row's judged_object differs from the ledger row that "
+              "passed this id. The ledger is the authority; a feed row that "
+              "disagrees about WHAT was judged does not enter.")
     spec_hash = spec_hash_from_pool(pool_path, sid)
     return VerifiedStrategy(
         strategy_id=sid, family=str(feed_row.get("family") or ""),
@@ -326,7 +343,8 @@ def verify(feed_row: dict, *, pool_path, passes_path, verified_on: str,
         verified_on=verified_on,
         source_batch=str(feed_row.get("batch_id") or ""),
         interval=str(feed_row.get("interval") or "1d"),
-        instruments=tuple(feed_row.get("instruments") or ()))
+        instruments=tuple(feed_row.get("instruments") or ()),
+        judged_object=(dict(led_obj) if is_station_object(led_obj) else None))
 
 
 def admit(registry_path, strategy: VerifiedStrategy) -> bool:
@@ -341,6 +359,9 @@ def admit(registry_path, strategy: VerifiedStrategy) -> bool:
     if strategy.strategy_id in existing:
         return False
     p.parent.mkdir(parents=True, exist_ok=True)
+    row = asdict(strategy)
+    if row.get("judged_object") is None:
+        row.pop("judged_object")      # F102: a point row is unchanged
     with p.open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps(asdict(strategy), ensure_ascii=False) + "\n")
+        fh.write(json.dumps(row, ensure_ascii=False) + "\n")
     return True

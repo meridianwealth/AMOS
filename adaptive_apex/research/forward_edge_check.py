@@ -145,7 +145,9 @@ def positions(signals: Mapping[str, Optional[bool]],
         out[d] = pos
         sig = signals.get(d)
         if sig is not None:
-            pos = 1 if sig else 0
+            # F102 (CL-348): an averaged rule's position is its fraction;
+            # a 0/1 rule's signal is an int and is read exactly as before.
+            pos = sig if isinstance(sig, float) else (1 if sig else 0)
     return out
 
 
@@ -304,7 +306,16 @@ def check(*, family: str, params: Mapping, series: Sequence[Tuple[str, float]],
     if not series:
         return {"state": UNDECIDED, "basis": "no series to replay"}
     dates = [d for d, _ in series]
-    signals = _rule_signals(family, dict(params), series)
+    # F102 (CL-348): a station strategy's path is its averaged position, and
+    # its trade count for the break-even is its ROUND-TRIP EQUIVALENTS on the
+    # development bars, sum |change in p-bar| / 2 — the unit the creation cost
+    # door reads for the station (`station_doors`), and exactly the completed
+    # round trips of a 0/1 rule. Its holding runs are its episodes in the
+    # market (p-bar above zero), as a 0/1 rule's are.
+    from adaptive_apex.testing.averaged_position import is_station, position_path
+    station = is_station(params)
+    signals = (position_path(family, params, series) if station
+               else _rule_signals(family, dict(params), series))
     rets, _ = replay_daily_returns(family, params, series, 0.0)
     held = positions(signals, series)
     dev = [d for d in dates if d <= verdict_on]
@@ -316,8 +327,16 @@ def check(*, family: str, params: Mapping, series: Sequence[Tuple[str, float]],
     block = max(1, BLOCK_MULT * int(round(statistics.median(runs))))
     fresh, win = fresh_window(rets, held, dates, verdict_on=verdict_on)
     dev_rho = lag1(block_means([rets[d] for d in dev if d in rets], block))
+    trades = len(runs)
+    if station:
+        prev, turn = 0.0, 0.0
+        for d in dev:
+            p = float(signals.get(d, prev))
+            turn += abs(p - prev)
+            prev = p
+        trades = turn / 2.0
     reading = edge_state(fresh, block=block, breakeven=breakeven_per_bar(
-        round_trip_bps, len(runs), len(dev)), alpha=alpha, dev_rho=dev_rho)
+        round_trip_bps, trades, len(dev)), alpha=alpha, dev_rho=dev_rho)
     out = reading.as_record()
     out.update(win)
     out.update({"verdict_on": verdict_on, "dev_trades": len(runs),

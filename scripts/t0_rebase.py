@@ -56,9 +56,9 @@ def rebase(path: str, *, strategy_id: str, date: str, recomputed: int,
     if not flips:
         raise SystemExit(f"{strategy_id} {date}: no DEFECT row names this date as a flip — "
                          "a re-base without a recorded flip is a rewrite, refused")
-    row = {"strategy_id": strategy_id, "data_date": date, "signal": int(recomputed),
+    row = {"strategy_id": strategy_id, "data_date": date, "signal": _signal(recomputed),
            "spec_hash": prior[-1].get("spec_hash"), "verdict": "PARITY_OK", "flips": [],
-           "rebased": {"from_recorded": recorded, "to": int(recomputed), "reason": reason,
+           "rebased": {"from_recorded": recorded, "to": _signal(recomputed), "reason": reason,
                        "by": by, "on": on, "defect_rows_seen": len(flips),
                        "route": "owner_page_D (H38a)"}}
     with open(path, "a", encoding="utf-8") as fh:
@@ -66,11 +66,18 @@ def rebase(path: str, *, strategy_id: str, date: str, recomputed: int,
     return row
 
 
+def _signal(v):
+    """A recorded signal: an int for a 0/1 rule, as before; a float for an
+    averaged rule's p̄ (F102, fault CL-348), never truncated to a bit."""
+    f = float(v)
+    return int(f) if f.is_integer() else f
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--strategy", required=True)
     ap.add_argument("--date", required=True)
-    ap.add_argument("--recomputed", type=int, required=True)
+    ap.add_argument("--recomputed", type=_signal, required=True)
     ap.add_argument("--reason", required=True)
     ap.add_argument("--by", required=True)
     ap.add_argument("--on", required=True)

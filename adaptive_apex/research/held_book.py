@@ -142,7 +142,21 @@ def replay_daily_returns(family: str, params: Mapping,
                          series: Sequence[Tuple[str, float]],
                          cost_side: float) -> Tuple[Dict[str, float], float]:
     """{date: net daily return} and the final net equity, by the SAME
-    accumulation as measure_strategy_metrics.measure (pinned by test)."""
+    accumulation as measure_strategy_metrics.measure (pinned by test).
+
+    F102 (fault CL-348, 2026-10-22): a STATION strategy (its frozen params
+    carry the judged averaged rule) is replayed as the averaged position it
+    is, by the forward scheme (`averaged_position.replay_equity`, decided and
+    executed at the same close as this replay's convention), never as a bit:
+    `_rule_signals` refuses a station spec rather than round it. The
+    station's charge is the exact form, an entry costing 1/(1 + c) of the
+    traded value where this loop charges (1 - c); the two differ by c squared
+    per full entry."""
+    from adaptive_apex.testing.averaged_position import (
+        is_station, position_path, replay_equity)
+    if is_station(params):
+        return replay_equity(position_path(family, params, list(series)),
+                             list(series), cost_side)
     signals = _rule_signals(family, dict(params), list(series))
     equity, pos = 1.0, 0
     curve: List[float] = []

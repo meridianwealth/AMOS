@@ -248,6 +248,48 @@ def _corr(xs, ys):
     return sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / (sx * sy)
 
 
+def _station_walk(family: str, params: dict, series, cost_side: float):
+    """`measure`'s walk for an AVERAGED position (F102, fault CL-348): the
+    equity path by the forward scheme at this replay's own convention
+    (`averaged_position.replay_equity`, a decision acted on at its own
+    close), and the trade statistics over EPISODES — the position leaving
+    zero until it returns to zero — which is what a 0/1 rule's closed trades
+    already are. An episode open at the last bar is not closed, as a 0/1
+    trade open at the last bar is not."""
+    from adaptive_apex.testing.averaged_position import (
+        position_path, replay_equity)
+    targets = position_path(family, params, series)
+    rets, _final = replay_equity(targets, series, cost_side)
+    equity, peak, maxdd = 1.0, 1.0, 0.0
+    closed, wins, gross_w, gross_l = [], 0, 0.0, 0.0
+    curve, strat_rets, under_rets = [], [], []
+    prev_px, pos, entry_eq = None, 0.0, 1.0
+    for d, px in series:
+        if prev_px is not None:
+            under_rets.append(px / prev_px - 1)
+            equity *= 1.0 + rets.get(d, 0.0)
+            strat_rets.append(equity / curve[-1] - 1 if curve else 0.0)
+        tgt = targets.get(d)
+        if tgt is not None:
+            if tgt > 0 and pos == 0:
+                entry_eq = equity
+            elif tgt == 0 and pos > 0:
+                tr = equity / entry_eq - 1
+                closed.append(tr)
+                if tr > 0:
+                    wins += 1
+                    gross_w += tr
+                else:
+                    gross_l += -tr
+            pos = tgt
+        curve.append(equity)
+        peak = max(peak, equity)
+        maxdd = max(maxdd, (peak - equity) / peak)
+        prev_px = px
+    return (equity, maxdd, closed, wins, gross_w, gross_l, curve, strat_rets,
+            under_rets)
+
+
 def measure(family: str, params: dict, series, cost_side: float,
             bars_per_year: int) -> dict:
     # R-A1: measure on the plausibility-cleaned series; splits are already
@@ -256,46 +298,54 @@ def measure(family: str, params: dict, series, cost_side: float,
     raw_n = len(series)
     disp = _dispersion(series)
     series, dropped = _clean_series(series)
-    signals = _rule_signals(family, params, series)
-    equity, peak, maxdd = 1.0, 1.0, 0.0
-    pos, entry_eq = 0, 1.0
-    closed, wins, gross_w, gross_l = [], 0, 0.0, 0.0
-    curve, strat_rets, under_rets = [], [], []
-    prev_px = None
-    for d, px in series:
-        sig = signals.get(d)
-        ret = 0.0
-        if prev_px is not None:
-            under = px / prev_px - 1
-            under_rets.append(under)
-            if pos:
-                ret = under
-        if sig is not None:
-            if sig and not pos:
+    # F102 (fault CL-348, 2026-10-22): a STATION strategy is measured as the
+    # averaged position it trades (`_station_walk`), never as a bit; every
+    # other strategy by the loop below, unchanged.
+    from adaptive_apex.testing.averaged_position import is_station
+    if is_station(params):
+        (equity, maxdd, closed, wins, gross_w, gross_l, curve, strat_rets,
+         under_rets) = _station_walk(family, params, series, cost_side)
+    else:
+        signals = _rule_signals(family, params, series)
+        equity, peak, maxdd = 1.0, 1.0, 0.0
+        pos, entry_eq = 0, 1.0
+        closed, wins, gross_w, gross_l = [], 0, 0.0, 0.0
+        curve, strat_rets, under_rets = [], [], []
+        prev_px = None
+        for d, px in series:
+            sig = signals.get(d)
+            ret = 0.0
+            if prev_px is not None:
+                under = px / prev_px - 1
+                under_rets.append(under)
+                if pos:
+                    ret = under
+            if sig is not None:
+                if sig and not pos:
+                    equity *= (1 + ret)
+                    equity *= (1 - cost_side)
+                    pos, entry_eq = 1, equity
+                    ret = None
+                elif not sig and pos:
+                    equity *= (1 + ret)
+                    equity *= (1 - cost_side)
+                    tr = equity / entry_eq - 1
+                    closed.append(tr)
+                    if tr > 0:
+                        wins += 1
+                        gross_w += tr
+                    else:
+                        gross_l += -tr
+                    pos = 0
+                    ret = None
+            if ret is not None:
                 equity *= (1 + ret)
-                equity *= (1 - cost_side)
-                pos, entry_eq = 1, equity
-                ret = None
-            elif not sig and pos:
-                equity *= (1 + ret)
-                equity *= (1 - cost_side)
-                tr = equity / entry_eq - 1
-                closed.append(tr)
-                if tr > 0:
-                    wins += 1
-                    gross_w += tr
-                else:
-                    gross_l += -tr
-                pos = 0
-                ret = None
-        if ret is not None:
-            equity *= (1 + ret)
-        if prev_px is not None:
-            strat_rets.append(equity / curve[-1] - 1 if curve else 0.0)
-        curve.append(equity)
-        peak = max(peak, equity)
-        maxdd = max(maxdd, (peak - equity) / peak)
-        prev_px = px
+            if prev_px is not None:
+                strat_rets.append(equity / curve[-1] - 1 if curve else 0.0)
+            curve.append(equity)
+            peak = max(peak, equity)
+            maxdd = max(maxdd, (peak - equity) / peak)
+            prev_px = px
     net = (equity - 1) * 100
     years = max(len(series) / bars_per_year, 1e-9)
     cagr = ((equity ** (1 / years)) - 1) * 100 if equity > 0 else -100.0
@@ -387,7 +437,14 @@ def main() -> None:
         # "equity", so the declaration was never consulted here
         cls = asset_class_of(inst) or "equity"
         cost = SIDE_COST_BY_CLASS.get(cls, SIDE_COST_BY_CLASS["equity"])
-        params = {} if family == "buy_and_hold" else rs.GRIDS[family][1]
+        # F102 (CL-348): a station pass is measured as its judged object.
+        from adaptive_apex.testing.averaged_position import (
+            StationUnreproducible, forward_params)
+        try:
+            params = forward_params(s)
+        except StationUnreproducible as exc:
+            print(f"{sid:<14} station unreproducible - skipped: {str(exc)[:80]}")
+            continue
         try:
             series = _series(inst)
         except OSError:

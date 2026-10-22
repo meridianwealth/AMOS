@@ -45,6 +45,15 @@ from typing import Dict, Optional, Set
 #: it is held — not admitted, not settled, re-asked every sweep — until the
 #: forward stage trades an averaged position, which is its own fault row:
 #: CL-348 (cluster F102-FORWARD-AVERAGED-TRADING).
+#:
+#: **Dated note, 2026-10-22 (F102, CL-348 built):** the forward stage now
+#: trades the averaged position (`averaged_position`, `t1_paper.
+#: step_paper_averaged`), so the blanket hold is RETIRED as this note said it
+#: would be - a station pass is admitted carrying its judged object. What
+#: remains of the hold is narrower and named: a station whose recorded member
+#: set, bets or weighting the family grid can no longer reproduce
+#: (`averaged_position.StationUnreproducible`) is still held under this name,
+#: with the reason, because admitting it would trade another object.
 AVERAGED_HOLD = "WAITS ON AVERAGED TRADING"
 AVERAGED_HOLD_WHY = ("the pass judged the family's averaged rule (the "
                      "station); the forward stage trades one grid point as a "
@@ -141,7 +150,14 @@ def hold_reason(row: dict, *, root: str = ".", void: Optional[Set[str]] = None) 
         return f"{sid}: VOID by ruling ({VOID_CONFIG}) — never admitted"
     obj = row.get("judged_object")
     if isinstance(obj, dict) and obj.get("kind") == "station":
-        return f"{sid}: {AVERAGED_HOLD} — {AVERAGED_HOLD_WHY}"
+        # F102 (CL-348): held only where the object cannot be reproduced.
+        from adaptive_apex.testing.averaged_position import (
+            StationUnreproducible, station_spec)
+        try:
+            station_spec(str(row.get("family") or ""), obj)
+        except StationUnreproducible as exc:
+            return (f"{sid}: {AVERAGED_HOLD} — the judged station cannot be "
+                    f"reproduced: {exc}")
     scr = screening_of(str(row.get("instrument") or ""), root)
     if scr.testing_held:
         return f"{sid}: WAITING ON SCREENING ({scr.status}, {scr.source})"

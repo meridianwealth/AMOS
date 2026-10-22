@@ -101,6 +101,15 @@ def _append(path, row) -> None:
         fh.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
+def _carried_is_stale(last, closes, prev_in_series) -> bool:
+    """`G14 CP-PENDING-EXPIRY`'s test for a decision CARRIED IN from a previous
+    call: stale unless the bar about to be processed is the immediately next
+    bar of the series. Extracted unchanged (F102, 2026-10-22) so the 0/1 and
+    the averaged engine apply one rule; what it can and cannot catch is
+    stated at its call site in `step_paper`."""
+    return last is None or last not in closes or prev_in_series != last
+
+
 def step_paper(state_path, telemetry_path, *, strategy_id: str,
                family: str, instrument: str, params: Mapping,
                series: Sequence, cost_side: float,
@@ -177,7 +186,7 @@ def step_paper(state_path, telemetry_path, *, strategy_id: str,
             #: LAST BAR against the venue's own calendar. Named rather than
             #: papered over with a wall-clock rule, which would wrongly drop
             #: every Monday fill of every daily equity strategy.
-            if last is None or last not in closes or prev_in_series != last:
+            if _carried_is_stale(last, closes, prev_in_series):
                 expired = {
                     "pending": carried, "decided_after": last,
                     "would_execute_on": d,
@@ -269,6 +278,145 @@ def step_paper(state_path, telemetry_path, *, strategy_id: str,
     if expired is not None:
         # Recorded, never silent: a dropped order is a decision the engine
         # declined to act on, and a reader of the state must be able to see it.
+        snapshot["pending_expired"] = expired
+    _append(state_path, snapshot)
+    return {**snapshot, "trades": trades, "equity_points": rets}
+
+
+def step_paper_averaged(state_path, telemetry_path, *, strategy_id: str,
+                        family: str, instrument: str, params: Mapping,
+                        series: Sequence, cost_side: float,
+                        start_after: str) -> dict:
+    """Advance one strategy's paper life when its position is FRACTIONAL.
+
+    `F102` (fault CL-348, 2026-10-22). A creation pass judged on the station
+    (CL-51 / CL-326, RULED in ledger addendum 814) holds p̄ in [0, 1], the
+    average of its members' positions; `step_paper` knows held and flat. This
+    engine carries the same three pessimisms and nothing else is different:
+
+    1. one bar of delay — a target decided at bar t's close is traded at bar
+       t+1's close, and a target carried in from a previous call is dropped
+       when it is stale by `G14`'s rule (`_carried_is_stale`, shared);
+    2. every order pays the full declared side cost on its value, a buy above
+       the close and a sell below it (`averaged_position.rebalance`);
+    3. depth stays the declared seam.
+
+    How a fractional target is executed is `averaged_position`'s docstring:
+    units are held between changes of p̄ and the book trades to p̄ times
+    equity at a change, so drift is never re-weighted for free. A target is
+    re-issued each bar until the book holds it, exactly as `step_paper`
+    re-signals an entry until it fills. On a 0/1 path this engine trades as
+    `step_paper` does (the F102 gate's I1).
+
+    Every order is written to the telemetry store with its SIZE, `qty` =
+    |p̄ − w| of the deployed unit, so a 0.2 step can never be read as a full
+    fill (`framework_deployment.restate` charges the flat fee by it). The
+    state row carries `position` (the weight after this bar's order),
+    `holding`, the booked `target`, and `held` = any position at all.
+    """
+    from adaptive_apex.testing.averaged_position import position_path, rebalance
+    if not (start_after or "").strip():
+        raise PaperMisuse(
+            "start_after (the admission date) is mandatory: without it "
+            "the engine would replay history as forward evidence")
+    if cost_side <= 0:
+        raise PaperMisuse(
+            "cost_side must be positive: a zero or negative side cost is "
+            "an optimistic fill, and T-R1 makes those unrepresentable")
+    targets = position_path(family, params, series)
+    dates = [d for d, _ in series]
+    closes = dict(series)
+    prior = _read_state(state_path, strategy_id)
+    equity = float(prior["equity"]) if prior else 1.0
+    if prior and prior.get("holding") is not None:
+        holding = float(prior["holding"])
+    else:
+        holding = equity if (prior and prior.get("held")) else 0.0
+    booked = (float(prior["target"]) if prior and prior.get("target") is not None
+              else (1.0 if holding > 0 else 0.0))
+    last = prior["last_date"] if prior else None
+    pending = prior.get("pending") if prior else None
+    if isinstance(pending, str):
+        pending = {"enter": 1.0, "exit": 0.0}.get(pending)
+    carried = pending
+    expired: Optional[dict] = None
+
+    trades, rets = [], []
+    for i, d in enumerate(dates):
+        if d <= start_after:
+            continue
+        if last is not None and d <= last:
+            continue
+        if carried is not None:
+            prev_in_series = dates[i - 1] if i > 0 else None
+            if _carried_is_stale(last, closes, prev_in_series):
+                expired = {
+                    "pending": carried, "decided_after": last,
+                    "would_execute_on": d,
+                    "previous_bar_in_series": prev_in_series,
+                    "last_in_series": last in closes,
+                    "reason": ("a decision one bar old is a decision; this one "
+                               "is older. The bar after the decision is "
+                               f"{prev_in_series!r} and the bar being processed "
+                               f"is {d!r}, so the order is stale and is DROPPED "
+                               "rather than filled at whatever price arrived "
+                               "next")}
+                pending = None
+            carried = None
+        px = closes[d]
+        prev_px = closes.get(dates[i - 1], px) if i > 0 else px
+        # 1) mark the units held into today's close
+        if holding > 0 and i > 0:
+            cash = equity - holding
+            holding *= px / prev_px
+            equity = cash + holding
+        # 2) execute yesterday's target at TODAY's close, worsened
+        if pending is not None:
+            equity, holding, side, _value, qty = rebalance(
+                equity, holding, float(pending), cost_side)
+            if side is not None:
+                buy = side == "buy"
+                fill = px * (1.0 + cost_side) if buy else px * (1.0 - cost_side)
+                write_trade(
+                    telemetry_path, strategy_id=strategy_id, decided_on=d,
+                    stage="T1", decision_price=prev_px,
+                    order_route="paper-pessimistic-averaged-v1",
+                    fills=[{"px": fill, "qty": qty, "date": d}],
+                    shortfall={
+                        "delay": (px / prev_px - 1) * 1e4,
+                        "explicit": cost_side * 1e4,
+                        "implicit": {"not_applicable":
+                                     "paper: no impact simulated; the "
+                                     "pessimistic charge stands in"},
+                        "opportunity": {"not_applicable":
+                                        "no depth book on this class yet "
+                                        "(declared seam); the whole order "
+                                        "fills at the worsened price"}},
+                    execution_delay_bars=1.0,
+                    regime_at_decision="unlabelled-T1",
+                    regime_realised="unlabelled-T1",
+                    venue_fees_bps=cost_side * 1e4)
+                trades.append({"date": d, "side": side, "fill": fill,
+                               "qty": qty})
+            booked = float(pending)
+        pending = None
+        # 3) today's decision, for TOMORROW's execution
+        tgt = targets.get(d)
+        if tgt is not None and tgt != booked:
+            pending = float(tgt)
+        rets.append({"date": d, "equity": equity})
+        last = d
+
+    snapshot = {"strategy_id": strategy_id, "held": holding > 0,
+                "hold_px": None, "equity": equity,
+                "last_date": last, "pending": pending,
+                "trades_this_step": len(trades),
+                "bars_this_step": len(rets),
+                "bar_equity": [[p["date"], p["equity"]] for p in rets],
+                "position": (holding / equity) if equity > 0 else 0.0,
+                "holding": holding, "target": booked,
+                "object": "station"}
+    if expired is not None:
         snapshot["pending_expired"] = expired
     _append(state_path, snapshot)
     return {**snapshot, "trades": trades, "equity_points": rets}

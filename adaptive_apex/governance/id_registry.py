@@ -718,6 +718,9 @@ CL_DISPOSITION: dict = {
     "45": "CR-ENSEMBLE-STATION",
     "51": "CR-ENSEMBLE-STATION",
     "326": "CR-ENSEMBLE-STATION",
+    # F102 FORWARD-AVERAGED-TRADING (prod-2f, 2026-10-22): the forward stage
+    # trades the station's averaged position (CL-348) - row L81, addendum 848.
+    "348": "CR-FORWARD-AVERAGED-TRADING",
     # F14 VENDOR-FETCH-AND-TIME (prod-49, 2026-10-19): the fetch memory (CL-66),
     # the session-aware floor (CL-16), origin time and the ruled calendars
     # (CL-72), the aux producers (CL-10, CL-214) - row L75.

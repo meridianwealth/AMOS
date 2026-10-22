@@ -819,8 +819,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "ce28af0a8e700cfed9584da9844782b68ae9f9d2"~~   # its pin, struck 2026-10-22 by the F20 / CL-349 fold below
 #: ~~UNFOLDED_CL_BASELINE = 36~~   # 2026-10-22 by the F20 / CL-349 fold (prod-07, addendum 846 and its dated note; -1: CL-349 folded onto L14 CR-CHECK-CAN-ANSWER; +4: CL-357, CL-358 and CL-360 logged OPEN through the door by this fold, CL-359 by prod-49's F98 fold in vault e9ff9c9) MEASURED with tools/ratchet_pin.py at vault 3b7979e in a throwaway worktree of repo dd25f05 plus exactly the "349" disposition: left CL-349, arrived CL-357, CL-358, CL-359, CL-360
 #: ~~UNFOLDED_CL_VAULT = "3b7979e4a44cd30fe587ef915e3775d796fe12b4"~~   # its pin, struck 2026-10-22 by the F98 / CL-351 fold below
-UNFOLDED_CL_BASELINE = 35   # 2026-10-22 by the F98 / CL-351 fold (prod-49, addendum 847; -1: CL-351 FOLDED_DONE, the cache pair publishes through a redo journal and loop readers share delete; CL-359, logged OPEN through the door by this fold, was already counted at the old pin) MEASURED with tools/ratchet_pin.py at vault 3b7979e with HEAD d1eb798's dispositions plus exactly "351": left CL-351
-UNFOLDED_CL_VAULT = "3b7979e4a44cd30fe587ef915e3775d796fe12b4"
+#: ~~UNFOLDED_CL_BASELINE = 35~~   # 2026-10-22 by the F98 / CL-351 fold (prod-49, addendum 847; -1: CL-351 FOLDED_DONE, the cache pair publishes through a redo journal and loop readers share delete; CL-359, logged OPEN through the door by this fold, was already counted at the old pin) MEASURED with tools/ratchet_pin.py at vault 3b7979e with HEAD d1eb798's dispositions plus exactly "351": left CL-351
+#: ~~UNFOLDED_CL_VAULT = "3b7979e4a44cd30fe587ef915e3775d796fe12b4"~~   # its pin, struck 2026-10-22 by the F102 / CL-348 fold below
+UNFOLDED_CL_BASELINE = 36   # 2026-10-22 by the F102 / CL-348 fold (prod-2f, addendum 848; -1 +2: CL-348 folded onto L81 CR-FORWARD-AVERAGED-TRADING, and CL-361 and CL-362 logged OPEN through the door by this fold into F12-ENSEMBLE-STATION) MEASURED with tools/ratchet_pin.py at vault a665f21 with HEAD 1f02712's dispositions plus exactly "348": left CL-348, arrived CL-361, CL-362
+UNFOLDED_CL_VAULT = "a665f212506b8e005aed955c55878b0f9b46a02c"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1271,6 +1273,7 @@ FOLDED_CL_IDS = frozenset({
     "45",     # L80 CR-ENSEMBLE-STATION - the ensemble arm is the station at registered costs, +0.177 -> +0.205 (F12, addendum 843)
     "51",     # L80 CR-ENSEMBLE-STATION - the creation judge judges the station, merge at 0.95 on the development span (F12, addendum 843)
     "326",    # L80 CR-ENSEMBLE-STATION - one averaged position, c/2 x |change in p-bar| (F12, addendum 843)
+    "348",    # L81 CR-FORWARD-AVERAGED-TRADING - the forward stage trades the averaged position (F102, addendum 848)
     # F14 (prod-49, 2026-10-19, row L75 CR-VENDOR-FETCH-AND-TIME)
     "10", "16", "66", "72", "214",
     # F14 #2 (prod-49, 2026-10-19, row L77 CR-FX-ALIGNED-CANDLE)
