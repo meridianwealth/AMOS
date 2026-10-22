@@ -116,12 +116,34 @@ def gate(live: Path, release_root: Path, *, python: str, run_tests: bool,
     """Ruling 1's gate: no new test failure since the last release AND each
     changed module's simulation gate passing (`adaptive_apex/governance/
     release_gates.py`, the clause owed by R-CL244-7 and built 2026-10-20)."""
-    from adaptive_apex.governance import release_gates as RG
     prev_id = LR.release_state(live).get("current")
     prev = LR.stamp(LR.releases_dir(live) / prev_id) if prev_id else None
-    prev_failed = set(((prev or {}).get("gate") or {}).get("suite", {}).get("failed_names") or [])
     if not run_tests:
         return {"status": "UNRUN", "baseline": prev_id, "note": "--no-suite: not eligible for a plain adopt"}
+    # F100 / CL-342 item 2 (addendum 845): the suite and the simulation gates
+    # read a SAVED vault - a committed copy - so a release's verdict is a
+    # function of the repo commit and the vault commit, never of another
+    # session's unsaved row. A vault that exists but cannot be copied FAILS
+    # the gate rather than falling back to the live working copy.
+    from adaptive_apex.governance import vault_path as VP
+    try:
+        with VP.gate_environment() as genv:
+            if genv is None:
+                return _gate_body(live, release_root, prev, prev_id, python=python, on=on,
+                                  run_mc=run_mc, vault=None)
+            with VP.pointed_at(Path(genv[VP.ENV])):
+                return _gate_body(live, release_root, prev, prev_id, python=python, on=on,
+                                  run_mc=run_mc, vault=VP.vault_mode(Path(genv[VP.ENV])))
+    except VP.VaultCopyFailed as exc:
+        return {"status": "FAIL", "baseline": prev_id or "self (first release)",
+                "new_failures": [], "note": f"a committed copy of the vault could not be made: {exc}"}
+
+
+def _gate_body(live: Path, release_root: Path, prev, prev_id, *, python: str, on,
+               run_mc: bool, vault) -> dict:
+    """The gate's suite and simulation gates, run inside the vault mode `gate` set."""
+    from adaptive_apex.governance import release_gates as RG
+    prev_failed = set(((prev or {}).get("gate") or {}).get("suite", {}).get("failed_names") or [])
     suite = run_suite(release_root, python=python)
     new = sorted(set(suite["failed_names"]) - prev_failed) if prev else []
     if run_mc:
@@ -142,7 +164,7 @@ def gate(live: Path, release_root: Path, *, python: str, run_tests: bool,
     status = "FAIL" if (new or suite["exit"] not in (0, 1) or mc["status"] == "FAIL") else (
         "UNRUN" if mc["status"] == "UNRUN" else "PASS")
     return {"status": status, "baseline": prev_id or "self (first release)",
-            "new_failures": new, "suite": suite, "mc_gates": mc}
+            "new_failures": new, "suite": suite, "mc_gates": mc, "vault": vault}
 
 
 # ------------------------------------------------------------ the replay (ruling 3)

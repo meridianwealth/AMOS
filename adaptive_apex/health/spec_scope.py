@@ -41,6 +41,8 @@ import re
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Sequence, Tuple
 
+from adaptive_apex.governance.vault_path import vault_root as _vault_root
+
 from .capability import capability_finding, capability_receipt
 from .finding import Finding
 from .ledger import CheckReceipt
@@ -73,8 +75,7 @@ REGISTER_RELPATH = os.path.join("config", "governance_register.yaml")
 #: cited as canon while DRAFT/superseded, or stale against what it pins,
 #: is a GROUNDED-class finding; orphaned vault content surfaces through
 #: the same bidirectional check.
-VAULT_DEFAULT = os.path.join(os.path.expanduser("~"), "Documents",
-                             "AMOS-vault")
+VAULT_DEFAULT = str(_vault_root())     # F100: the one resolver
 _VAULT_SCAN_DIRS = ("01-architecture", "03-decisions", "04-findings",
                     "05-build")
 #: Sync-lag threshold in ledger addenda before a vault sync note is a

@@ -18,8 +18,9 @@ which this programme has hit three times, and unlike the step 6 checks this one
 is not self-enforcing — nothing else would notice its absence. Blocking makes
 the missing vault a visible failure rather than a silent one.
 
-Set `AMOS_VAULT_PATH` to point at the vault, or have it at its default
-location. The vault is granted to a session via `--add-dir`.
+Set `AMOS_VAULT` to point at the vault, or have it at its default
+location (F100 / CL-342 retired `AMOS_VAULT_PATH` - one setting,
+`adaptive_apex/governance/vault_path.py`, which REFUSES the old name). The vault is granted to a session via `--add-dir`.
 
 **Its real limitation, stated rather than counted as a control**: the
 reconciliation arm below is only as good as the sidecars that exist. Where
@@ -52,15 +53,14 @@ def _vault() -> Path:
 
     Deliberately NOT `pytest.skip`. See the module docstring.
     """
-    env = os.environ.get("AMOS_VAULT_PATH")
-    candidates = [Path(env)] if env else []
-    candidates.append(Path.home() / "Documents" / "AMOS-vault")
+    from adaptive_apex.governance.vault_path import vault_root
+    candidates = [vault_root()]
     for path in candidates:
         if (path / "05-build" / "open-items.md").is_file():
             return path
     pytest.fail(
         "the vault is not available, so register reconciliation cannot run. "
-        "Set AMOS_VAULT_PATH to the vault root, or grant it to the session "
+        "Set AMOS_VAULT to the vault root, or grant it to the session "
         "with --add-dir.\n"
         "This BLOCKS rather than skips deliberately: a reconciliation check "
         "that passes because a path is unset reports coverage it does not "

@@ -25,7 +25,9 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
-VAULT = Path.home() / "Documents" / "AMOS-vault"
+from adaptive_apex.governance.vault_path import vault_root  # noqa: E402
+
+VAULT = vault_root()                    # F100: the one resolver
 ARCH = VAULT / "01-architecture"
 
 sys.path.insert(0, str(REPO / "tools"))

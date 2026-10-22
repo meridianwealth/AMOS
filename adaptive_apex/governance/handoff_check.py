@@ -170,15 +170,17 @@ def _own_head_copy(repo: Path, tf: str, text: str) -> Path:
 
 
 def run_pytest(tests: Sequence[str], repo: Path = REPO,
-               rename: Optional[Dict[str, str]] = None) -> Tuple[bool, str, List[str]]:
+               rename: Optional[Dict[str, str]] = None,
+               env: Optional[Dict[str, str]] = None) -> Tuple[bool, str, List[str]]:
     """(passed, the summary line, the FAILED/ERROR node ids). `rename` maps a
     HEAD-copy path back to the file it stands for, so a node id names the real
-    test."""
+    test. `env`, when given, is the run's whole environment (gate mode passes
+    one naming a committed vault copy)."""
     # CL-340: -v prints each test's id BEFORE it runs, so a run that dies names
     # the test it died in; -rfE's summary lines are unchanged
     r = subprocess.run([sys.executable, "-m", "pytest", "-v", "-rfE", "-p", "no:cacheprovider",
                         *tests], cwd=str(repo), capture_output=True, text=True,
-                       encoding="utf-8", errors="replace")
+                       encoding="utf-8", errors="replace", env=env)
 
     def real(nid: str) -> str:
         for tmp, to in (rename or {}).items():
@@ -324,24 +326,45 @@ class HeadWorktree:
         shutil.rmtree(self._td, ignore_errors=True)
 
 
+def _gate_vault():
+    """F100 / CL-342 item 2 (addendum 845): a reading AT HEAD reads a SAVED
+    vault - a committed copy (`vault_path.committed_copy`), never the working
+    copy another session's door writes. None when no vault is on the machine."""
+    from adaptive_apex.governance import vault_path as VP
+    return VP.gate_environment()
+
+
 def run_at_head(tests: Sequence[str], repo: Path = REPO) -> Tuple[bool, str, List[str]]:
-    """The whole selection in a worktree of HEAD that reaches the live stores."""
+    """The whole selection in a worktree of HEAD that reaches the live stores,
+    over a committed copy of the vault (gate mode)."""
+    from adaptive_apex.governance.vault_path import VaultCopyFailed
     with HeadWorktree(repo) as wt:
         if wt is None:
             return False, "a worktree of HEAD could not be made", []
-        return run_pytest(list(tests), wt)
+        try:
+            with _gate_vault() as env:
+                return run_pytest(list(tests), wt, env=env)
+        except VaultCopyFailed as exc:
+            return False, f"a committed copy of the vault could not be made: {exc}", []
 
 
 def rerun_at_head(node_ids: Sequence[str], repo: Path = REPO) -> List[str]:
     """CL-325: the node ids that still FAIL in a worktree of HEAD, where no other
     session's uncommitted CODE exists and the live stores are reached as a
-    release reaches them (addendum 6)."""
+    release reaches them (addendum 6) - and, since F100 (addendum 845 item 2),
+    over a committed copy of the vault, so no session's uncommitted VAULT row
+    can keep a red red or clear it."""
     if not node_ids:
         return []
+    from adaptive_apex.governance.vault_path import VaultCopyFailed
     with HeadWorktree(repo) as wt:
         if wt is None:
             return list(node_ids)                   # cannot read HEAD: nothing is cleared
-        _ok, _tail, failed = run_pytest(list(node_ids), wt)
+        try:
+            with _gate_vault() as env:              # F100 item 2: a saved vault, never a peer's
+                _ok, _tail, failed = run_pytest(list(node_ids), wt, env=env)
+        except VaultCopyFailed:
+            return list(node_ids)                   # no saved vault: nothing is cleared
         if not _ok and not failed:
             return list(node_ids)                   # a run that names nothing clears nothing
         return [n for n in node_ids if any(n == f or f == n.split("::")[0] for f in failed)]
@@ -351,7 +374,8 @@ def open_fault_rows(vault: Optional[Path] = None) -> Dict[str, str]:
     """CL id -> the row's text, for every fault-log row with NO disposition."""
     from adaptive_apex.governance.id_registry import (CL_DISPOSITION, FAULT_LOG_HEADER,
                                                       _cells)
-    v = vault or Path(os.environ.get("AMOS_VAULT") or os.path.expanduser("~/Documents/AMOS-vault"))
+    from adaptive_apex.governance.vault_path import vault_root
+    v = vault or vault_root()
     text = (v / FAULT_LOG_REL).read_text(encoding="utf-8")
     out: Dict[str, str] = {}
     for line in text.splitlines():

@@ -53,6 +53,8 @@ import threading
 from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
+from adaptive_apex.governance.vault_path import vault_root as _vault_root
+
 ASKS_REL = os.path.join("data", "alerts", "asks.jsonl")
 DRAFTS_REL = os.path.join("data", "alerts", "drafts.jsonl")
 PLANTS_REL = os.path.join("data", "alerts", "ask_plants.jsonl")
@@ -69,7 +71,7 @@ RUN_TIMEOUT_S = 15 * 60
 PRERUN_TIMEOUT_S = 120
 PRERUN_CAP = 6000
 REPLY_SOFT_CAP = 1500
-VAULT_DIR = os.path.join(os.path.expanduser("~"), "Documents", "AMOS-vault")
+VAULT_DIR = str(_vault_root())   # F100: the one resolver (AMOS_VAULT, else the home default)
 API_KEY_NAME = "ANTHROPIC_API_KEY"
 
 DRAFT_OPEN = re.compile(r"<<DRAFT kind=(fault_row|register_row|closure_act)>>", re.I)

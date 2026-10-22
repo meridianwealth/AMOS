@@ -152,7 +152,10 @@ def census() -> dict:
             return ""
     ledger = read(REPO / "MILESTONE_LEDGER.md")
     claude = read(REPO / "CLAUDE.md")
-    vault = read(Path.home() / "Documents/AMOS-vault/05-build/open-items.md")
+    if str(REPO) not in sys.path:
+        sys.path.insert(0, str(REPO))
+    from adaptive_apex.governance.vault_path import vault_file
+    vault = read(vault_file("05-build", "open-items.md"))
     tests = "\n".join(read(f) for f in (REPO / "tests").glob("*.py"))
     health = "\n".join(read(f) for f in (REPO / "adaptive_apex/health").rglob("*.py"))
     code = {str(f.relative_to(REPO)).replace("\\", "/"): read(f)

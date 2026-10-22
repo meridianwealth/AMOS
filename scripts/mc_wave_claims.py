@@ -186,7 +186,8 @@ def derive_world() -> dict:
     sys.path.insert(0, str(REPO / "tools"))
     import fold_clusters as FC                      # noqa: E402
     from adaptive_apex.alerts import rulings as RL  # noqa: E402
-    vault = os.environ.get("AMOS_VAULT") or os.path.expanduser("~/Documents/AMOS-vault")
+    from adaptive_apex.governance.vault_path import vault_root
+    vault = str(vault_root())
     q = RL.queue(str(REPO), vault)
     qids = {str(getattr(i, "item_id", None) or getattr(i, "id", "?")) for i in q}
     live, done = FC.open_rows(), FC.done_keys()

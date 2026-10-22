@@ -103,8 +103,8 @@ from tools.register import (                                    # noqa: E402
     SETTLED_STATUS, _is_startable,
 )
 
-DEFAULT_REGISTER = pathlib.Path(os.path.expanduser(
-    "~/Documents/AMOS-vault/05-build/open-items.md"))
+from adaptive_apex.governance.vault_path import vault_file  # noqa: E402
+DEFAULT_REGISTER = vault_file("05-build", "open-items.md")   # F100: the one resolver
 
 ORDER_COL = "Order"
 DONE = "DONE"

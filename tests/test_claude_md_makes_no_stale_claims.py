@@ -49,6 +49,8 @@ import re
 import sys
 from pathlib import Path
 
+from adaptive_apex.governance.vault_path import vault_root as _vault_root
+
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -80,7 +82,7 @@ REPO_ROOTS = [
 #: able to check" must not produce the same green tick.
 EXTERNAL_ROOTS = {
     "vault": (
-        Path.home() / "Documents" / "AMOS-vault",
+        _vault_root(),
         ("~/Documents/AMOS-vault", "00-", "01-", "02-", "03-", "04-", "05-",
          "06-"),
     ),

@@ -65,7 +65,9 @@ R24 = {
 }
 
 OUT = REPO / "artifacts" / "mc_cl313_ruling_anchor"
-VAULT = Path(os.environ.get("AMOS_VAULT") or os.path.expanduser("~/Documents/AMOS-vault"))
+from adaptive_apex.governance import vault_path as _VP  # noqa: E402
+from adaptive_apex.governance.vault_path import vault_root  # noqa: E402
+VAULT = vault_root()                    # F100: the one resolver
 SYNTH = 99101
 CN = {16: "F16-PAPER-AND-FORWARD-EVIDENCE", 66: "F66-X", 22: "F22-HARNESS-HYGIENE"}
 
@@ -188,8 +190,8 @@ def board(repo_dir: Path, vault: Path) -> str:
     fc = importlib.util.module_from_spec(spec)
     sys.modules["_fc_gate313"] = fc
     spec.loader.exec_module(fc)
-    old_env, old_repo = os.environ.get("AMOS_VAULT"), fc.REPO
-    os.environ["AMOS_VAULT"] = str(vault)
+    old_env, old_repo = os.environ.get(_VP.ENV), fc.REPO
+    os.environ[_VP.ENV] = str(vault)
     fc.REPO = repo_dir
     raw = io.BytesIO()
     buf = io.TextIOWrapper(raw, encoding="utf-8", write_through=True)
@@ -203,9 +205,9 @@ def board(repo_dir: Path, vault: Path) -> str:
     finally:
         fc.REPO = old_repo
         if old_env is None:
-            os.environ.pop("AMOS_VAULT", None)
+            os.environ.pop(_VP.ENV, None)
         else:
-            os.environ["AMOS_VAULT"] = old_env
+            os.environ[_VP.ENV] = old_env
     return raw.getvalue().decode("utf-8", "replace")
 
 

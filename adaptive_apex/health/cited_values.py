@@ -63,10 +63,12 @@ import re
 from dataclasses import dataclass
 from typing import Dict, Iterable, List, Optional, Tuple
 
+from adaptive_apex.governance.vault_path import vault_root as _vault_root
+
 from .ledger import CheckReceipt
 
 QUESTION = "HC.arch.cited_values"
-DEFAULT_VAULT = os.path.join(os.path.expanduser("~"), "Documents", "AMOS-vault")
+DEFAULT_VAULT = str(_vault_root())     # F100: the one resolver
 ARCH_DIR = "01-architecture"
 MASTER = "amos_health_checker_v10.yaml"
 SCAN_ROOTS = ("adaptive_apex", "scripts")

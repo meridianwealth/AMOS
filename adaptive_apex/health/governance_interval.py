@@ -52,6 +52,8 @@ import re
 from dataclasses import dataclass
 from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
+from adaptive_apex.governance.vault_path import vault_root as _vault_root
+
 from .ledger import CheckReceipt
 
 QUESTION = "HC.governance.interval"
@@ -62,7 +64,7 @@ def _receipt(run_on: str, outcome: str, note: str, detail: str) -> CheckReceipt:
     return CheckReceipt(run_on=run_on, checker="CAPABILITY", component_no=COMPONENT[0],
                         component_label=COMPONENT[1], question_id=QUESTION, outcome=outcome,
                         seed=None, inputs_note=note, detail=detail)
-DEFAULT_VAULT = os.path.join(os.path.expanduser("~"), "Documents", "AMOS-vault")
+DEFAULT_VAULT = str(_vault_root())     # F100: the one resolver
 BUILD_ORDER_REL = os.path.join("05-build", "health-checker-closure-build-order.md")
 LEDGER_FROM = 500        # the delegation chain began at 498/501 (2026-10-02); the sitting reads from the same
 

@@ -19,7 +19,9 @@ import pytest
 from adaptive_apex.health import benchmark as bm
 
 REPO = Path(__file__).resolve().parents[1]
-VAULT_LOG = Path.home() / "Documents" / "AMOS-vault" / "05-build" / "open-items.md"
+from adaptive_apex.governance.vault_path import vault_file  # noqa: E402
+
+VAULT_LOG = vault_file("05-build", "open-items.md")   # F100: the one resolver
 HISTORY = REPO / "artifacts" / "health_benchmark" / "history.jsonl"
 
 
@@ -28,13 +30,22 @@ HISTORY = REPO / "artifacts" / "health_benchmark" / "history.jsonl"
 def test_every_logged_fault_has_a_class_and_no_class_is_invented():
     if not VAULT_LOG.exists():
         pytest.skip("the vault is not on this machine")
-    logged = set(re.findall(r"(?m)^\| \*{0,2}(CL-\d+)\*{0,2} \|",
-                            VAULT_LOG.read_text(encoding="utf-8")))
-    assert logged, "no fault rows found — the fault log moved or changed shape"
+    # F100 / CL-342 item 3 (addendum 845): the rows are read AT THE RATCHET
+    # PIN, so a peer's unsaved door row cannot move this verdict; a class may
+    # name a row at the pin or on the vault this run reads (a row the door
+    # logged since the pin carries its class in the same act).
+    from adaptive_apex.governance.vault_path import committed_bytes
+    from tests.test_one_register import UNFOLDED_CL_VAULT as pin
+    rx = r"(?m)^\| \*{0,2}(CL-\d+)\*{0,2} \|"
+    pinned = set(re.findall(rx, committed_bytes("05-build/open-items.md", pin,
+                                                VAULT_LOG.parents[1]).decode("utf-8")))
+    live = set(re.findall(rx, VAULT_LOG.read_text(encoding="utf-8")))
+    logged = pinned
+    assert logged, "no fault rows at the ratchet pin — the pin or the fault log moved"
     assert logged - set(bm.FAULT_CLASS) == set(), (
         "fault-log rows with no class — give each one a class in "
         "adaptive_apex/health/benchmark.py FAULT_CLASS, or K00 with a reason")
-    assert set(bm.FAULT_CLASS) - logged == set(), "classes for rows not in the log"
+    assert set(bm.FAULT_CLASS) - (pinned | live) == set(), "classes for rows not in the log"
 
 
 def test_every_class_is_well_formed():

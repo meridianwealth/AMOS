@@ -46,8 +46,8 @@ sys.path.insert(0, str(REPO / "tools"))
 from adaptive_apex.governance import fault_intake as FI          # noqa: E402
 
 ARTIFACT = REPO / "artifacts" / "mc_fault_intake.json"
-VAULT_LOG = Path(os.environ.get("AMOS_VAULT")
-                 or Path.home() / "Documents" / "AMOS-vault") / FI.VAULT_LOG_REL
+from adaptive_apex.governance.vault_path import vault_root  # noqa: E402
+VAULT_LOG = vault_root() / FI.VAULT_LOG_REL   # F100: the one resolver
 
 R24 = {
     "red": [

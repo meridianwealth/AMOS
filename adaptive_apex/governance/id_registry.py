@@ -2173,7 +2173,10 @@ def _parse_heading_site(text: str, site: Site) -> list:
     return out
 
 
-DEFAULT_VAULT = Path.home() / "Documents" / "AMOS-vault"
+# F100 / CL-342 (addendum 845, item 1): the one resolver - AMOS_VAULT, else the
+# home default. Evaluated at import, as before; vault_path says why.
+from .vault_path import vault_root as _vault_root  # noqa: E402
+DEFAULT_VAULT = _vault_root()
 BUILD_DIR = ("05-build",)
 
 

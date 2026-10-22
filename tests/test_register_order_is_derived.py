@@ -42,8 +42,9 @@ from tools.register_order import (
     ready,
 )
 
-REGISTER = pathlib.Path(os.path.expanduser(
-    "~/Documents/AMOS-vault/05-build/open-items.md"))
+from adaptive_apex.governance.vault_path import vault_file  # noqa: E402
+
+REGISTER = vault_file("05-build", "open-items.md")   # F100: the one resolver
 
 pytestmark = pytest.mark.skipif(
     not REGISTER.exists(),

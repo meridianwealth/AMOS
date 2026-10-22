@@ -65,8 +65,8 @@ LOCK = FI.DOOR_LOCK
 
 
 def vault_log() -> Path:
-    v = os.environ.get("AMOS_VAULT") or os.path.expanduser("~/Documents/AMOS-vault")
-    return Path(v) / FI.VAULT_LOG_REL
+    from adaptive_apex.governance.vault_path import vault_root
+    return vault_root() / FI.VAULT_LOG_REL
 
 
 def _print_proposals(where: str) -> None:

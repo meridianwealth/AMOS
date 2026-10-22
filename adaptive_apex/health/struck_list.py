@@ -50,7 +50,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-DEFAULT_VAULT = Path.home() / "Documents" / "AMOS-vault"
+from adaptive_apex.governance.vault_path import vault_root as _vault_root  # noqa: E402
+DEFAULT_VAULT = _vault_root()          # F100: the one resolver
 
 #: The one file and the one table, declared exactly. Same discipline as
 #: `governance/id_registry.py`: a header that no longer matches RAISES

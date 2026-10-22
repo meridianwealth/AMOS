@@ -58,7 +58,9 @@ R24 = {
 }
 
 OUT = REPO / "artifacts" / "mc_cl307_ruling_record"
-VAULT = Path(os.environ.get("AMOS_VAULT") or os.path.expanduser("~/Documents/AMOS-vault"))
+from adaptive_apex.governance import vault_path as _VP  # noqa: E402
+from adaptive_apex.governance.vault_path import vault_root  # noqa: E402
+VAULT = vault_root()                    # F100: the one resolver
 SYNTH = 99001
 REAL_FIVE = [(751, "CL-279", ""), (765, "CL-284", ""), (759, "CL-143", ""), (768, "CL-72", ""),
              (764, "CL-48", "links 2 and 4 still open; link 3 pends addendum 763/769")]
@@ -145,8 +147,8 @@ def board(vault: Path, assign_root: Path) -> str:
     sys.modules["_fc_gate"] = fc
     spec.loader.exec_module(fc)
     from adaptive_apex.governance import assignments as A    # F91's (prod-18): imported when used
-    old_env, old_repo = os.environ.get("AMOS_VAULT"), A.REPO
-    os.environ["AMOS_VAULT"] = str(vault)
+    old_env, old_repo = os.environ.get(_VP.ENV), A.REPO
+    os.environ[_VP.ENV] = str(vault)
     A.REPO = assign_root
     raw = io.BytesIO()
     buf = io.TextIOWrapper(raw, encoding="utf-8", write_through=True)   # the board reconfigures stdout
@@ -161,9 +163,9 @@ def board(vault: Path, assign_root: Path) -> str:
     finally:
         A.REPO = old_repo
         if old_env is None:
-            os.environ.pop("AMOS_VAULT", None)
+            os.environ.pop(_VP.ENV, None)
         else:
-            os.environ["AMOS_VAULT"] = old_env
+            os.environ[_VP.ENV] = old_env
     return raw.getvalue().decode("utf-8", "replace")
 
 

@@ -70,8 +70,8 @@ def test_a_write_changes_the_bytes_of_ONLY_the_moved_cell_and_keeps_every_ending
 def test_the_live_register_shape_survives_a_windows_write_byte_for_byte(
         tmp_path, lock):
     """The row's own proof, on a copy of the real register in BOTH endings."""
-    live = pathlib.Path(os.path.expanduser(
-        "~/Documents/AMOS-vault/05-build/open-items.md"))
+    from adaptive_apex.governance.vault_path import vault_file
+    live = vault_file("05-build", "open-items.md")
     if not live.exists():
         pytest.skip("no vault on this machine")
     text = live.read_bytes().decode("utf-8")
@@ -167,8 +167,8 @@ def test_the_mc_gate_is_green_with_every_plant_red(tmp_path):
     import importlib.util
     path = pathlib.Path(__file__).resolve().parents[1] / "scripts" / \
         "mc_f51_register_order_eol.py"
-    if not pathlib.Path(os.path.expanduser(
-            "~/Documents/AMOS-vault/05-build/open-items.md")).exists():
+    from adaptive_apex.governance.vault_path import vault_file
+    if not vault_file("05-build", "open-items.md").exists():
         pytest.skip("no vault on this machine")
     spec = importlib.util.spec_from_file_location("mc_f51", path)
     mod = importlib.util.module_from_spec(spec)

@@ -97,7 +97,8 @@ def candidates(health: Path, vault: Path, run_on: str | None = None,
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--health", default=str(REPO_ROOT / "data" / "health"))
-    ap.add_argument("--vault", default=os.path.expanduser("~/Documents/AMOS-vault"))
+    from adaptive_apex.governance.vault_path import vault_root
+    ap.add_argument("--vault", default=str(vault_root()))
     ap.add_argument("--condition", help="one condition key")
     ap.add_argument("--unkeyed-only", action="store_true")
     ap.add_argument("--json", action="store_true")

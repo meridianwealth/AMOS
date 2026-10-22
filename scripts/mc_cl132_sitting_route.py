@@ -264,7 +264,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-on", required=True)
     ap.add_argument("--n", type=int, default=4000)
-    ap.add_argument("--vault", default=os.environ.get("AMOS_VAULT") or RL.DEFAULT_VAULT)
+    ap.add_argument("--vault", default=RL.DEFAULT_VAULT)   # F100: the one resolver, via RL
     ap.add_argument("--artifact", default=str(OUT))
     a = ap.parse_args(argv)
     fresh = _dt.date.fromisoformat(a.run_on).toordinal()

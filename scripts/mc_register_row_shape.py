@@ -86,7 +86,8 @@ R24 = {
 }
 
 SEED = 20261006
-VAULT = os.path.join(os.path.expanduser("~"), "Documents", "AMOS-vault")
+from adaptive_apex.governance.vault_path import vault_root  # noqa: E402
+VAULT = str(vault_root())               # F100: the one resolver
 
 
 @contextlib.contextmanager

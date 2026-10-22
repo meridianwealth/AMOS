@@ -22,7 +22,9 @@ from adaptive_apex.alerts import rulings as RL
 from adaptive_apex.governance import ruling_record as RR
 
 REPO = Path(__file__).resolve().parents[1]
-VAULT = Path(os.environ.get("AMOS_VAULT") or os.path.expanduser("~/Documents/AMOS-vault"))
+from adaptive_apex.governance.vault_path import vault_root
+
+VAULT = vault_root()                    # F100: the one resolver
 
 BLOCK = (
     "## Addendum 99001 — fixture\n\n**Ruled (Hussain, verbatim):** *\"yes, do it\"*\n\n"

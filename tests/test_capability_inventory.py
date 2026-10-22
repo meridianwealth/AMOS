@@ -54,7 +54,8 @@ def test_claude_md_carries_the_standing_rule_with_its_reason():
 
 
 def test_the_run_order_note_exists_where_claude_md_says():
-    vault = pathlib.Path.home() / "Documents" / "AMOS-vault"
+    from adaptive_apex.governance.vault_path import vault_root
+    vault = vault_root()
     if not vault.is_dir():
         pytest.skip("vault not attached to this session")
     # **NOT `01-architecture/`.** That directory holds ARCH-06 sections and

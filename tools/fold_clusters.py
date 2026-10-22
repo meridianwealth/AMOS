@@ -1598,10 +1598,9 @@ def units_overlap(a: set, b: set) -> bool:
 def ruling_queue_ids() -> set:
     """The ids the rulings sitting holds, read exactly as `--blockers` reads
     them. Raises if the sitting is unreadable — the caller says so."""
-    import os
     from adaptive_apex.alerts import rulings as RL
-    vault = os.environ.get("AMOS_VAULT") or os.path.expanduser(
-        "~/Documents/AMOS-vault")
+    from adaptive_apex.governance.vault_path import vault_root
+    vault = str(vault_root())
     return {str(getattr(i, "item_id", None) or getattr(i, "id", "?"))
             for i in RL.queue(str(REPO), vault)}
 
@@ -1901,8 +1900,8 @@ def main(argv=None) -> int:
         except Exception as exc:                       # pragma: no cover
             print(f"the sitting is unreadable: {exc}")
             return 1
-        vault = os.environ.get("AMOS_VAULT") or os.path.expanduser(
-            "~/Documents/AMOS-vault")
+        from adaptive_apex.governance.vault_path import vault_root
+        vault = str(vault_root())
         q = RL.queue(str(REPO), vault)
         qids = {str(getattr(i, "item_id", None) or getattr(i, "id", "?"))
                 for i in q}
@@ -1975,8 +1974,8 @@ def main(argv=None) -> int:
         try:
             import os
             from adaptive_apex.alerts import rulings as RL
-            vault = os.environ.get("AMOS_VAULT") or os.path.expanduser(
-                "~/Documents/AMOS-vault")
+            from adaptive_apex.governance.vault_path import vault_root
+            vault = str(vault_root())
             qids = {str(getattr(i, "item_id", None) or getattr(i, "id", "?"))
                     for i in RL.queue(str(REPO), vault)}
         except Exception as exc:                       # pragma: no cover

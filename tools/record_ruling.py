@@ -64,7 +64,8 @@ def main(argv=None) -> int:
     ap.add_argument("--by", help="who records it (the assistant session)")
     ap.add_argument("--on", help="the ruling's date, YYYY-MM-DD (never read from a clock)")
     ap.add_argument("--still-open", default="")
-    ap.add_argument("--vault", default=os.environ.get("AMOS_VAULT") or os.path.expanduser("~/Documents/AMOS-vault"))
+    from adaptive_apex.governance.vault_path import vault_root
+    ap.add_argument("--vault", default=str(vault_root()))
     ap.add_argument("--repo", default=REPO)
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--anchors", action="store_true", help="list every ruling that names no owner (CL-313)")

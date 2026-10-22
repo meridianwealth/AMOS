@@ -215,7 +215,8 @@ def test_the_raw_rows_really_do_say_yes():
     cannot read it.
     """
     site = next(s for s in SITE_BY_KEY.values() if "the fault log" in s.what)
-    path = Path.home() / "Documents" / "AMOS-vault" / "05-build" / site.register
+    from adaptive_apex.governance.vault_path import vault_file
+    path = vault_file("05-build", site.register)
     if not path.is_file():                      # pragma: no cover
         pytest.skip("the vault is not mounted in this environment")
     text = path.read_text(encoding="utf-8")

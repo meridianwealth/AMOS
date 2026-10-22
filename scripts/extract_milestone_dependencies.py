@@ -30,7 +30,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
 OUT_PATH = REPO_ROOT / "artifacts" / "gate" / "milestone_scenario_dependencies.json"
-DEFAULT_PLAN = Path.home() / "Documents" / "AMOS-vault" / "05-build" / "milestone-plan.md"
+from adaptive_apex.governance.vault_path import vault_file  # noqa: E402
+DEFAULT_PLAN = vault_file("05-build", "milestone-plan.md")   # F100: the one resolver
 
 MILESTONE_HEADING = re.compile(r"^##\s+Milestone\s+(\d+)\s*[—-]\s*(.*)$")
 SCENARIO_ID = re.compile(r"\b([A-K][0-9])-([0-9])\b")

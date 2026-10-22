@@ -11,7 +11,9 @@ import pytest
 from adaptive_apex.scenarios.section_references import (
     EXCLUDED, QUOTE_MARKER, report, scan_repo, scan_text, scan_vault)
 
-VAULT = pathlib.Path.home() / "Documents" / "AMOS-vault"
+from adaptive_apex.governance.vault_path import vault_root  # noqa: E402
+
+VAULT = vault_root()                    # F100: the one resolver
 
 
 def test_no_compound_section_reference_in_the_repository():

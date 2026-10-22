@@ -338,7 +338,8 @@ def test_the_three_senses_of_mechanism_are_stated_once_on_the_spec_literals():
 
 
 def test_the_vault_glossary_carries_the_creation_terms():
-    vault = pathlib.Path(os.environ.get("AMOS_VAULT") or os.path.expanduser("~/Documents/AMOS-vault"))
+    from adaptive_apex.governance.vault_path import vault_root
+    vault = vault_root()
     g = vault / "06-reference" / "glossary.md"
     if not g.exists():
         pytest.skip("vault not granted to this run")

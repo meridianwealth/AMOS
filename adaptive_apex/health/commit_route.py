@@ -143,7 +143,8 @@ def _receipt(run_on: str, outcome: str, note: str, detail: str) -> CheckReceipt:
 def default_vault() -> Optional[str]:
     """The vault the register and fault log live in, when it is a git repository
     on this machine (`AMOS_VAULT`, else the default path); None otherwise."""
-    v = os.environ.get("AMOS_VAULT") or os.path.expanduser("~/Documents/AMOS-vault")
+    from adaptive_apex.governance.vault_path import vault_root
+    v = str(vault_root())
     return v if os.path.exists(os.path.join(v, ".git")) else None
 
 

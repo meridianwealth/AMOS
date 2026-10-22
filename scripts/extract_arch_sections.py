@@ -30,7 +30,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
 OUT_PATH = REPO_ROOT / "artifacts" / "gate" / "arch_sections.json"
-DEFAULT_VAULT = Path.home() / "Documents" / "AMOS-vault"
+from adaptive_apex.governance.vault_path import vault_root  # noqa: E402
+DEFAULT_VAULT = vault_root()            # F100: the one resolver
 
 FILE_SECTION = re.compile(r"^S(\d{1,2})[-_]")
 BODY_SECTION = re.compile(r"^(\d{1,2}(?:\.\d{1,2})+)\s+[A-Z]")

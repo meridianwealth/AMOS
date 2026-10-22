@@ -20,8 +20,9 @@ from adaptive_apex.governance import fault_intake as FI
 from adaptive_apex.governance.id_registry import FAULT_LOG_HEADER, _cells
 
 REPO = Path(__file__).resolve().parents[1]
-VAULT_LOG = Path(os.environ.get("AMOS_VAULT")
-                 or Path.home() / "Documents" / "AMOS-vault") / FI.VAULT_LOG_REL
+from adaptive_apex.governance.vault_path import vault_root  # noqa: E402
+
+VAULT_LOG = vault_root() / FI.VAULT_LOG_REL       # F100: the one resolver
 BENCH = REPO / "adaptive_apex" / "health" / "benchmark.py"
 CLUSTERS = REPO / "tools" / "fold_clusters.py"
 sys.path.insert(0, str(REPO / "tools"))
@@ -50,7 +51,11 @@ def estate(tmp_path):
     if not VAULT_LOG.exists():
         pytest.skip("the vault is not on this machine")
     v, b, c = tmp_path / "open-items.md", tmp_path / "benchmark.py", tmp_path / "fold_clusters.py"
-    v.write_bytes(VAULT_LOG.read_bytes())
+    # F100 / CL-342 item 4 (addendum 845): the register AT THE RATCHET PIN,
+    # never the live file, so a peer's unsaved row cannot move a door test
+    from adaptive_apex.governance.vault_path import committed_bytes
+    from tests.test_one_register import UNFOLDED_CL_VAULT as pin
+    v.write_bytes(committed_bytes(Path(FI.VAULT_LOG_REL).as_posix(), pin, VAULT_LOG.parents[1]))
     b.write_bytes(BENCH.read_bytes())
     c.write_bytes(CLUSTERS.read_bytes())
     # F91 / CL-305: every row has an owner, so the planted estate carries its

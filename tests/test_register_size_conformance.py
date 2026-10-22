@@ -73,7 +73,9 @@ import pytest
 from adaptive_apex.scenarios.apex_harness import BUILDERS as BUILDERS_M9
 from adaptive_apex.scenarios.apex_harness_m11 import ORACLES as ORACLES_M11
 
-_VAULT = pathlib.Path.home() / "Documents" / "AMOS-vault"
+from adaptive_apex.governance.vault_path import vault_root  # noqa: E402
+
+_VAULT = vault_root()                   # F100: the one resolver
 _SECTION = _VAULT / "01-architecture" / "S46-probability-and-stress-assessment.md"
 
 #: The register as it stands BEFORE the ceremony. Not a second source of truth

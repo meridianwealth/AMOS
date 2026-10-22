@@ -32,6 +32,7 @@ import re
 import time
 from typing import Optional
 
+from adaptive_apex.governance.vault_path import vault_root as _vault_root
 from adaptive_apex.reporting import receipts
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -134,9 +135,9 @@ SLICE = ("heartbeats", "alive", "checkers", "joints", "harmony", "wip",
 #: the vault is reference, this repo is code and evidence — nothing is ever
 #: written into it. Granted to sessions via --add-dir; env override for
 #: test worlds.
-VAULT_ROOT = os.environ.get(
-    "APEX_VAULT_ROOT",
-    os.path.join(os.path.expanduser("~"), "Documents", "AMOS-vault"))
+# F100 / CL-342: the one resolver. The charter bridge's APEX_VAULT_ROOT is
+# honoured there only when it names the same folder (vault_path.AGREEING_ENVS).
+VAULT_ROOT = str(_vault_root())
 
 #: H28's ruled WIP cap (a priori, ruled — not measured here).
 WIP_CAP = 8

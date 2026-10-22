@@ -207,7 +207,9 @@ HEADER = ("| Id | Fault | Where | Today | Evidence | Why | Owner | Needs a rulin
           "|---|---|---|---|---|---|---|---|---|---|\n")
 
 
-VAULT = RR.os.environ.get("AMOS_VAULT") or RR.os.path.expanduser("~/Documents/AMOS-vault")
+from adaptive_apex.governance.vault_path import vault_root  # noqa: E402
+
+VAULT = str(vault_root())               # F100: the one resolver
 
 
 def _real_register() -> str:

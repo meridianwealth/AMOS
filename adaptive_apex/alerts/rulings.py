@@ -57,13 +57,15 @@ import re
 from dataclasses import dataclass, field, asdict
 from typing import Dict, List, Optional, Sequence, Tuple
 
+from adaptive_apex.governance.vault_path import vault_root as _vault_root
+
 RULINGS_REL = os.path.join("data", "alerts", "rulings.jsonl")
 SITTING_REL = os.path.join("data", "alerts", "sitting.json")
 #: X24's file (ratified 2026-10-06, addendum 602). The CODE root's copy — the
 #: file is the operator's and lives beside this code, not under a data root.
 DELEGATION_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
                                "config", "delegation_interval.yaml")
-DEFAULT_VAULT = os.path.join(os.path.expanduser("~"), "Documents", "AMOS-vault")
+DEFAULT_VAULT = str(_vault_root())     # F100: the one resolver (AMOS_VAULT, else the home default)
 OPEN_ITEMS_REL = os.path.join("05-build", "open-items.md")
 LEDGER_FROM = 500                      # addenda before this are history; their rulings were taken in session
 ABANDON_S = 30 * 60

@@ -80,8 +80,8 @@ def cells_escape_aware(line: str) -> list:
 
 
 def _register_path(root: str, register: str):
-    for base in (os.path.join(os.path.expanduser("~"), "Documents",
-                              "AMOS-vault", "05-build"), root):
+    from adaptive_apex.governance.vault_path import vault_file
+    for base in (str(vault_file("05-build")), root):
         p = os.path.join(base, register)
         if os.path.isfile(p):
             return p

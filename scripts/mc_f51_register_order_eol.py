@@ -66,8 +66,8 @@ R24 = {
     "seeds": {"fixed": [7, 11], "fresh": "--seed N"},
 }
 
-REGISTER = pathlib.Path(os.path.expanduser(
-    "~/Documents/AMOS-vault/05-build/open-items.md"))
+from adaptive_apex.governance.vault_path import vault_file  # noqa: E402
+REGISTER = vault_file("05-build", "open-items.md")   # F100: the one resolver
 FIX_PARENT = "8b758ef"   # HEAD when this fix was written (2026-10-08)
 SHAPES = ("lf", "crlf", "mixed", "no_final_eol", "unicode_sep",
           "formatter_pad", "absent_column", "race")

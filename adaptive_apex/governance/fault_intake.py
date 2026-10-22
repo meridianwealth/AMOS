@@ -440,8 +440,8 @@ def next_cluster_number(keys) -> int:
 
 
 def _resolves(p: str, repo: Path) -> bool:
-    vault = Path(os.environ.get("AMOS_VAULT")
-                 or os.path.expanduser("~/Documents/AMOS-vault"))
+    from .vault_path import vault_root
+    vault = vault_root()
     p = p.strip().lstrip("./")
     if (repo / p).exists() or (vault / p).exists():
         return True
