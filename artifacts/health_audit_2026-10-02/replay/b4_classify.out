@@ -1,0 +1,71 @@
+==============================================================================================================
+A: seven listed stores, each mined separately (passes and failures as two stores)
+ flags: 199  by kind: {'EQUAL(value,threshold)': 1, 'VERDICT-CONSTANT': 18, 'CONSTANT': 62, 'VERDICT-NEVER-REJECTS': 2, 'EQUAL(pair)': 92, 'DOMINANT': 24}
+ by label: {'CLAIMED': 21, 'DESIGN': 160, 'NEW': 1, 'UNDETERMINED': 7, 'DECLARED-GAP': 8, 'LOGGED': 2}
+ flags on a claimed fault: 21  | any real fault (claimed+logged+new): 24 | not-a-fault (DESIGN+DECLARED-GAP): 168 | undetermined: 7
+ false-alarm ratio (DESIGN+DECLARED-GAP)/all = 0.844; precision on real faults = 0.121
+   CLAIMED:CL-02    flags=4 best_rank=1 ranks=[1, 8, 10, 58]
+   CLAIMED:CL-03    flags=5 best_rank=2 ranks=[2, 7, 15, 93, 108]
+   CLAIMED:CL-24    flags=4 best_rank=165 ranks=[165, 166, 167, 168]
+   CLAIMED:CL-36    flags=2 best_rank=18 ranks=[18, 19]
+   CLAIMED:CL-39    flags=5 best_rank=102 ranks=[102, 104, 105, 106, 107]
+   CLAIMED:CL-55    flags=1 best_rank=4 ranks=[4]
+   LOGGED:CL-15     flags=2 best_rank=75 ranks=[75, 96]
+   NEW              flags=1 best_rank=5 ranks=[5]
+   kind EQUAL(value,threshold)   {'CLAIMED': 1}
+   kind VERDICT-CONSTANT         {'CLAIMED': 2, 'DESIGN': 15, 'UNDETERMINED': 1}
+   kind CONSTANT                 {'CLAIMED': 7, 'NEW': 1, 'UNDETERMINED': 3, 'DECLARED-GAP': 8, 'DESIGN': 43}
+   kind VERDICT-NEVER-REJECTS    {'CLAIMED': 2}
+   kind EQUAL(pair)              {'DESIGN': 91, 'CLAIMED': 1}
+   kind DOMINANT                 {'DESIGN': 11, 'LOGGED': 2, 'UNDETERMINED': 3, 'CLAIMED': 8}
+==============================================================================================================
+B: union view (passes+failures merged into one JUDGED store)
+ flags: 110  by kind: {'EQUAL(value,threshold)': 1, 'VERDICT-CONSTANT': 3, 'CONSTANT': 40, 'VERDICT-NEVER-REJECTS': 2, 'EQUAL(pair)': 38, 'DOMINANT': 26}
+ by label: {'CLAIMED': 21, 'NEW': 1, 'UNDETERMINED': 7, 'DECLARED-GAP': 8, 'DESIGN': 71, 'LOGGED': 2}
+ flags on a claimed fault: 21  | any real fault (claimed+logged+new): 24 | not-a-fault (DESIGN+DECLARED-GAP): 79 | undetermined: 7
+ false-alarm ratio (DESIGN+DECLARED-GAP)/all = 0.718; precision on real faults = 0.218
+   CLAIMED:CL-02    flags=4 best_rank=1 ranks=[1, 6, 8, 56]
+   CLAIMED:CL-03    flags=5 best_rank=2 ranks=[2, 5, 13, 81, 95]
+   CLAIMED:CL-24    flags=4 best_rank=105 ranks=[105, 106, 107, 108]
+   CLAIMED:CL-36    flags=2 best_rank=16 ranks=[16, 17]
+   CLAIMED:CL-39    flags=5 best_rank=89 ranks=[89, 91, 92, 93, 94]
+   CLAIMED:CL-55    flags=1 best_rank=3 ranks=[3]
+   LOGGED:CL-15     flags=2 best_rank=62 ranks=[62, 84]
+   NEW              flags=1 best_rank=4 ranks=[4]
+   kind EQUAL(value,threshold)   {'CLAIMED': 1}
+   kind VERDICT-CONSTANT         {'CLAIMED': 2, 'UNDETERMINED': 1}
+   kind CONSTANT                 {'CLAIMED': 7, 'NEW': 1, 'UNDETERMINED': 3, 'DECLARED-GAP': 8, 'DESIGN': 21}
+   kind VERDICT-NEVER-REJECTS    {'CLAIMED': 2}
+   kind EQUAL(pair)              {'DESIGN': 37, 'CLAIMED': 1}
+   kind DOMINANT                 {'DESIGN': 13, 'LOGGED': 2, 'UNDETERMINED': 3, 'CLAIMED': 8}
+ TOP 30 (union view):
+   1 12.021 EQUAL(value,threshold) JUDGED(passes+failures)  g1_door_values.drawdown_envelope.threshold == g1_door_values.drawdown_envelope 927/1012 top=None               [CLAIMED:CL-02]
+   2 11.134 VERDICT-CONSTANT       JUDGED(passes+failures)  g1_doors.regime_lag                                                            5145/5145 top='PASSED'           [CLAIMED:CL-03]
+   3   10.4 CONSTANT               kc4_pool.jsonl           regime_label                                                                   158455/158455 top=None               [CLAIMED:CL-55]
+   4   10.4 CONSTANT               kc4_pool.jsonl           cluster_id                                                                     158455/158455 top=None               [NEW]
+   5  9.899 VERDICT-CONSTANT       JUDGED(passes+failures)  g1_door_values.regime_lag.state                                                1994/1994 top='PASSED'           [CLAIMED:CL-03]
+   6  9.278 VERDICT-NEVER-REJECTS  JUDGED(passes+failures)  g1_doors.drawdown_envelope                                                     2894/5145 top='CANNOT_EVALUATE'  [CLAIMED:CL-02]
+   7  8.517 CONSTANT               bg_progress.jsonl        refusal.retry_after                                                            18136/18136 top=None               [UNDETERMINED]
+   8  8.249 VERDICT-NEVER-REJECTS  JUDGED(passes+failures)  g1_door_values.drawdown_envelope.state                                         1012/1994 top='PASSED'           [CLAIMED:CL-02]
+   9  6.718 CONSTANT               JUDGED(passes+failures)  f28.delay_dial_bars                                                            2285/2285 top=None               [DECLARED-GAP]
+  10  6.718 CONSTANT               JUDGED(passes+failures)  f28.parameter_dial_steps                                                       2285/2285 top=None               [DECLARED-GAP]
+  11  6.599 CONSTANT               JUDGED(passes+failures)  g1_door_values.parameter_plateau.value                                         1994/1994 top=None               [DECLARED-GAP]
+  12  6.599 CONSTANT               JUDGED(passes+failures)  g1_door_values.parameter_plateau.threshold                                     1994/1994 top=None               [DECLARED-GAP]
+  13  6.599 CONSTANT               JUDGED(passes+failures)  g1_door_values.regime_lag.value                                                1994/1994 top=0.0                [CLAIMED:CL-03]
+  14  6.599 CONSTANT               JUDGED(passes+failures)  g1_door_values.kc1_risk_gate.threshold                                         1994/1994 top=1.0                [DESIGN]
+  15  6.599 CONSTANT               JUDGED(passes+failures)  g1_door_values.kc2_return_floor.threshold                                      1994/1994 top=0.5                [DESIGN]
+  16  6.599 CONSTANT               JUDGED(passes+failures)  g1_door_values.kc3_fragility.value                                             1994/1994 top=None               [CLAIMED:CL-36]
+  17  6.599 CONSTANT               JUDGED(passes+failures)  g1_door_values.kc3_fragility.threshold                                         1994/1994 top=None               [CLAIMED:CL-36]
+  18  6.238 VERDICT-CONSTANT       targeting_table.json:row pinned                                                                         120/120 top=False              [UNDETERMINED]
+  19  6.072 EQUAL(pair)            kc4_pool.jsonl           held_out_batch_id == trial_id                                                  11176/11176 top=None               [DESIGN]
+  20  5.567 EQUAL(pair)            JUDGED(passes+failures)  g1_doors.sample_sufficiency == g1_state                                        4854/5145 top=None               [DESIGN]
+  21  5.567 EQUAL(pair)            JUDGED(passes+failures)  g1_state == judgement                                                          5145/5145 top=None               [DESIGN]
+  22  5.567 EQUAL(pair)            JUDGED(passes+failures)  g1_doors.sample_sufficiency == judgement                                       4854/5145 top=None               [DESIGN]
+  23  5.567 EQUAL(pair)            JUDGED(passes+failures)  g1_doors.kc1_risk_gate == g1_doors.kc2_return_floor                            4719/5145 top=None               [DESIGN]
+  24  5.195 DOMINANT               kc4_pool.jsonl           retrospective                                                                  158317/158455 top=False              [DESIGN]
+  25  5.038 EQUAL(pair)            JUDGED(passes+failures)  g3_reason == regime_weights_in_sample.cells.LOW_VOLATILITY_RANGE.reason        2278/2285 top=None               [DESIGN]
+  26  5.038 EQUAL(pair)            JUDGED(passes+failures)  g3_reason == regime_weights_in_sample.cells.VOLATILE_ADVANCE.reason            2271/2285 top=None               [DESIGN]
+  27  5.038 EQUAL(pair)            JUDGED(passes+failures)  g3_reason == regime_weights_in_sample.cells.VOLATILE_DRAWDOWN.reason           2240/2285 top=None               [DESIGN]
+  28  5.038 EQUAL(pair)            JUDGED(passes+failures)  regime_weights_in_sample.cells.LOW_VOLATILITY_RANGE.edge_probability == regime 2285/2285 top=None               [DESIGN]
+  29  5.038 EQUAL(pair)            JUDGED(passes+failures)  regime_weights_in_sample.cells.LOW_VOLATILITY_RANGE.reason == regime_weights_i 2278/2285 top=None               [DESIGN]
+  30  5.038 EQUAL(pair)            JUDGED(passes+failures)  regime_weights_in_sample.cells.LOW_VOLATILITY_RANGE.reason == regime_weights_i 2247/2285 top=None               [DESIGN]

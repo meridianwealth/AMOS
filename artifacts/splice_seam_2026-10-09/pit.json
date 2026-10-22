@@ -1,0 +1,23 @@
+{
+ "corporate_actions_known_by_2023": 0,
+ "googl_daily_jump_at_split_after_pit": 2.9708,
+ "googl_daily_jump_at_split_before": -0.0249,
+ "googl_daily_seams_after_pit": 0,
+ "googl_daily_seams_before": 0,
+ "googl_raw_seams_after_pit": 0,
+ "googl_raw_seams_before": 1,
+ "matched_rule_on_adjusted_daily": "record NOT applied: [('record_disagrees_with_data', 4508, 0.05)]",
+ "matched_rule_on_raw_close": "applied, no seam left",
+ "pit_reads_recorded_at": false,
+ "scale_invariance_of_verdict": "32/32",
+ "usdmxn_matched_rule": "record NOT applied (no 1000x jump within 3 bars of 1993-01-01)",
+ "usdmxn_seams_after_naive_1993_record": [
+  "1990-01-02",
+  "1990-05-30",
+  "1993-01-01"
+ ],
+ "usdmxn_seams_before": [
+  "1990-01-02",
+  "1990-05-30"
+ ]
+}

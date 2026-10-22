@@ -1,0 +1,19 @@
+fix loop first run day: 2026-10-06
+WO-2026-09-04-0001 ['SYS.P7'] days since loop start: Counter({'GREEN': 11}) fired on: [] last fired ever: None
+WO-2026-09-13-0007 ['Q34.P1'] days since loop start: Counter({'GREEN': 7, 'UNMEASURED': 4}) fired on: [] last fired ever: 2026-10-01
+WO-2026-09-13-0012 ['Q39.P1', 'Q41.P1'] days since loop start: Counter({'GREEN': 7, 'UNMEASURED': 4}) fired on: [] last fired ever: 2026-10-01
+WO-2026-09-14-0008 ['Q11.P1', 'Q13.P1'] days since loop start: Counter({'GREEN': 11}) fired on: [] last fired ever: 2026-09-21
+WO-2026-09-16-0005 ['creation.loop.A1'] days since loop start: Counter({'GREEN': 11}) fired on: [] last fired ever: 2026-09-27
+WO-2026-09-19-0053 ['Q7.P1', 'Q8.P1'] days since loop start: Counter({'GREEN': 7, 'UNMEASURED': 4}) fired on: [] last fired ever: 2026-10-01
+WO-2026-09-21-0053 ['Q20.A1'] days since loop start: Counter({'GREEN': 11}) fired on: [] last fired ever: 2026-09-29
+WO-2026-09-21-0054 ['Q23.A1'] days since loop start: Counter({'GREEN': 11}) fired on: [] last fired ever: 2026-09-29
+WO-2026-10-02-0005 ['Q18.P1'] days since loop start: Counter({'GREEN': 7, 'UNMEASURED': 4}) fired on: [] last fired ever: None
+WO-2026-10-02-0006 ['Q10.P1'] days since loop start: Counter({'GREEN': 7, 'UNMEASURED': 4}) fired on: [] last fired ever: None
+WO-2026-10-02-0008 ['Q7.P1', 'Q8.P1'] days since loop start: Counter({'GREEN': 7, 'UNMEASURED': 4}) fired on: [] last fired ever: 2026-10-01
+WO-2026-10-02-0010 ['Q20.P1', 'Q23.P1'] days since loop start: Counter({'GREEN': 7, 'UNMEASURED': 4}) fired on: [] last fired ever: None
+WO-2026-10-02-0011 ['Q21.P1'] days since loop start: Counter({'GREEN': 7, 'UNMEASURED': 4}) fired on: [] last fired ever: None
+WO-2026-10-02-0012 ['Q1.P1', 'Q12.P1'] days since loop start: Counter({'GREEN': 7, 'UNMEASURED': 4}) fired on: [] last fired ever: None
+WO-2026-10-02-0013 ['Q34.P1'] days since loop start: Counter({'GREEN': 7, 'UNMEASURED': 4}) fired on: [] last fired ever: 2026-10-01
+WO-2026-10-02-0014 ['Q27.P1'] days since loop start: Counter({'GREEN': 7, 'UNMEASURED': 4}) fired on: [] last fired ever: None
+WO-2026-10-02-0018 ['Q39.P1', 'Q41.P1'] days since loop start: Counter({'GREEN': 7, 'UNMEASURED': 4}) fired on: [] last fired ever: 2026-10-01
+quiet, OPEN, no row: 17

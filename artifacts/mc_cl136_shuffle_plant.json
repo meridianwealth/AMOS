@@ -1,0 +1,308 @@
+{
+  "I7_reading": {
+    "control": "RED",
+    "true_auc_pvalues": {
+      "draws": 2000,
+      "null_q95_of_max": 2.677593855726617,
+      "predictors": {
+        "dev_best": {
+          "auc": 0.5952194357366771,
+          "p_max_t": 0.6746626686656672,
+          "p_raw": 0.1904047976011994,
+          "statistic": 1.3271900380490333
+        },
+        "drop_top": {
+          "auc": 0.6112852664576802,
+          "p_max_t": 0.5377311344327836,
+          "p_raw": 0.18840579710144928,
+          "statistic": 1.5300693684100581
+        },
+        "log_span": {
+          "auc": 0.6340125391849529,
+          "p_max_t": 0.3453273363318341,
+          "p_raw": 0.06696651674162919,
+          "statistic": 1.842548323930422
+        },
+        "sr_is": {
+          "auc": 0.4090909090909091,
+          "p_max_t": 0.7166416791604198,
+          "p_raw": 0.3103448275862069,
+          "statistic": 1.249915822081456
+        },
+        "subset_std": {
+          "auc": 0.518025078369906,
+          "p_max_t": 1.0,
+          "p_raw": 0.8335832083958021,
+          "statistic": 0.2478281371368406
+        },
+        "t_is": {
+          "auc": 0.4090909090909091,
+          "p_max_t": 0.7166416791604198,
+          "p_raw": 0.3103448275862069,
+          "statistic": 1.249915822081456
+        },
+        "trades": {
+          "auc": 0.518025078369906,
+          "p_max_t": 1.0,
+          "p_raw": 0.5997001499250375,
+          "statistic": 0.24787753162737822
+        }
+      },
+      "standardised": true,
+      "symbols": {
+        "A": 19,
+        "B": 23
+      },
+      "unit": "symbol, within plant level, among symbols with a good cell"
+    }
+  },
+  "invariants": {
+    "I0_fast_equals_harness": {
+      "max_abs_diff": 1.1102230246251565e-16,
+      "perms": 20,
+      "verdict": "GREEN"
+    },
+    "I1_defect_reproduces": {
+      "legacy_false_green": 0.3028,
+      "median_largest_dev": 0.100383631713555,
+      "shuffles": 10000,
+      "verdict": "GREEN"
+    },
+    "I2_calibration": {
+      "bound_seeds_binomial_q999": 8,
+      "design_alpha": 0.001,
+      "false_green": 0.0025,
+      "false_green_seeds": 5,
+      "seeds": 2000,
+      "shuffles": 2000,
+      "verdict": "GREEN"
+    },
+    "I3_faults_caught": {
+      "plants": {
+        "half_sample": {
+          "11": {
+            "caught_by": [
+              "sr_is = t_is",
+              "log_span",
+              "dev_best",
+              "subset_std"
+            ],
+            "control": "GREEN"
+          },
+          "7": {
+            "caught_by": [
+              "sr_is = t_is",
+              "log_span",
+              "dev_best",
+              "subset_std"
+            ],
+            "control": "GREEN"
+          },
+          "739897": {
+            "caught_by": [
+              "sr_is = t_is",
+              "log_span",
+              "dev_best",
+              "subset_std"
+            ],
+            "control": "GREEN"
+          }
+        },
+        "leak_10pct": {
+          "11": {
+            "caught_by": [
+              "log_span",
+              "count mismatch on 832 shuffles"
+            ],
+            "control": "GREEN"
+          },
+          "7": {
+            "caught_by": [
+              "log_span",
+              "dev_best",
+              "count mismatch on 815 shuffles"
+            ],
+            "control": "GREEN"
+          },
+          "739897": {
+            "caught_by": [
+              "sr_is = t_is",
+              "log_span",
+              "drop_top",
+              "count mismatch on 819 shuffles"
+            ],
+            "control": "GREEN"
+          }
+        },
+        "misaligned": {
+          "11": {
+            "caught_by": [
+              "sr_is ~ log_span",
+              "sr_is ~ dev_best",
+              "sr_is ~ subset_std",
+              "sr_is ~ drop_top"
+            ],
+            "control": "GREEN"
+          },
+          "7": {
+            "caught_by": [
+              "sr_is ~ log_span",
+              "sr_is ~ dev_best",
+              "sr_is ~ subset_std",
+              "sr_is ~ drop_top"
+            ],
+            "control": "GREEN"
+          },
+          "739897": {
+            "caught_by": [
+              "sr_is ~ log_span",
+              "sr_is ~ dev_best",
+              "sr_is ~ subset_std",
+              "sr_is ~ drop_top"
+            ],
+            "control": "GREEN"
+          }
+        },
+        "own_shuffle": {
+          "11": {
+            "caught_by": [
+              "count mismatch on 924 shuffles"
+            ],
+            "control": "GREEN"
+          },
+          "7": {
+            "caught_by": [
+              "count mismatch on 905 shuffles"
+            ],
+            "control": "GREEN"
+          },
+          "739897": {
+            "caught_by": [
+              "count mismatch on 926 shuffles"
+            ],
+            "control": "GREEN"
+          }
+        },
+        "skipped_shuffle": {
+          "11": {
+            "caught_by": [
+              "sr_is = t_is",
+              "log_span",
+              "dev_best",
+              "subset_std"
+            ],
+            "control": "GREEN"
+          },
+          "7": {
+            "caught_by": [
+              "sr_is = t_is",
+              "log_span",
+              "dev_best",
+              "subset_std"
+            ],
+            "control": "GREEN"
+          },
+          "739897": {
+            "caught_by": [
+              "sr_is = t_is",
+              "log_span",
+              "dev_best",
+              "subset_std"
+            ],
+            "control": "GREEN"
+          }
+        },
+        "stale_permutation": {
+          "11": {
+            "caught_by": [
+              "sr_is = t_is",
+              "log_span",
+              "dev_best",
+              "subset_std"
+            ],
+            "control": "GREEN"
+          },
+          "7": {
+            "caught_by": [
+              "sr_is = t_is",
+              "log_span",
+              "dev_best",
+              "subset_std"
+            ],
+            "control": "GREEN"
+          },
+          "739897": {
+            "caught_by": [
+              "sr_is = t_is",
+              "log_span",
+              "dev_best",
+              "subset_std"
+            ],
+            "control": "GREEN"
+          }
+        },
+        "tie_bug": {
+          "11": {
+            "caught_by": [
+              "dev_best"
+            ],
+            "control": "GREEN"
+          },
+          "7": {
+            "caught_by": [
+              "dev_best"
+            ],
+            "control": "GREEN"
+          },
+          "739897": {
+            "caught_by": [
+              "dev_best"
+            ],
+            "control": "GREEN"
+          }
+        }
+      },
+      "plants_ran": 21,
+      "seeds": [
+        7,
+        11,
+        739897
+      ],
+      "shuffles": 1000,
+      "twin": {
+        "11": "RED",
+        "7": "RED",
+        "739897": "RED"
+      },
+      "verdict": "GREEN"
+    },
+    "I4_row_remedy_blind": {
+      "calibrated_bar_q99": 0.20476442307692314,
+      "skipped_shuffle_largest_dev": 0.13401253918495293,
+      "verdict": "GREEN"
+    },
+    "I5_determinism": {
+      "identical": true,
+      "shuffles": 500,
+      "verdict": "GREEN"
+    },
+    "I6_cluster_null": {
+      "cells": 80,
+      "draws": 500,
+      "reject_at_5pct_cell": 0.1725,
+      "reject_at_5pct_symbol": 0.0675,
+      "symbols": 42,
+      "verdict": "GREEN",
+      "worlds": 400
+    }
+  },
+  "plants_ran": 23,
+  "run_on": "2026-10-08",
+  "seeds": [
+    7,
+    11,
+    739897
+  ],
+  "store": "data/plants/decay_predictors_cl134_20261008.jsonl",
+  "verdict": "GREEN: 7 of 7 invariants GREEN, 23 plants ran"
+}

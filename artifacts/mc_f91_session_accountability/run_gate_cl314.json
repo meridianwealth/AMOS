@@ -1,0 +1,71 @@
+{
+ "prereg_addendum2_sha1": "5ee559d8061ec51aa789ec32458e85985b33f2a4",
+ "plants": {
+  "U1_ruled_left_unheld_a_run_day": {
+   "expect": [
+    "RULED_UNHELD"
+   ],
+   "got": [
+    "RULED_UNHELD"
+   ],
+   "ok": true
+  },
+  "U2_the_ruling_day_itself": {
+   "expect": [],
+   "got": [],
+   "ok": true
+  },
+  "U3_settled_row": {
+   "expect": [],
+   "got": [],
+   "ok": true
+  },
+  "U1_twin_handed_the_same_day": {
+   "expect": [],
+   "got": [],
+   "ok": true
+  },
+  "U4_held_by_another_open_cluster": {
+   "expect": [],
+   "got": [],
+   "ok": true
+  },
+  "U5_closed_before_the_ruling": {
+   "expect": [
+    "ORPHAN",
+    "RULED_UNHELD"
+   ],
+   "got": [
+    "ORPHAN",
+    "RULED_UNHELD"
+   ],
+   "ok": true
+  },
+  "U5_twin_closed_on_the_ruling_day": {
+   "expect": [
+    "ORPHAN"
+   ],
+   "got": [
+    "ORPHAN"
+   ],
+   "ok": true
+  }
+ },
+ "mutant_U": [
+  "U1_ruled_left_unheld_a_run_day",
+  "U5_closed_before_the_ruling"
+ ],
+ "live_break_test": {
+  "readings": {
+   "live_copy_f91_open": [],
+   "live_copy_f91_closed_before": [
+    [
+     "RULED_UNHELD",
+     "F91-SESSION-ACCOUNTABILITY"
+    ]
+   ]
+  },
+  "ok": true
+ },
+ "verdict": "GREEN"
+}

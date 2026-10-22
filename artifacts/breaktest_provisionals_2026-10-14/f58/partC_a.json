@@ -1,0 +1,121 @@
+{
+ "baseline": {
+  "what": "verdict",
+  "T": 30.0,
+  "per_loop": [
+   {
+    "loop": "creation",
+    "ok": true,
+    "reason": "",
+    "note": ""
+   },
+   {
+    "loop": "tester",
+    "ok": true,
+    "reason": "",
+    "note": ""
+   },
+   {
+    "loop": "fabric",
+    "ok": true,
+    "reason": "",
+    "note": ""
+   }
+  ],
+  "total_s": 0.11
+ },
+ "planted_unwedged": {
+  "what": "verdict",
+  "T": 30.0,
+  "per_loop": [
+   {
+    "loop": "creation",
+    "ok": false,
+    "reason": "data/loop_state/bg_passes.jsonl SHRUNK (786972 byte(s) below its floor)",
+    "note": ""
+   }
+  ],
+  "total_s": 0.04
+ },
+ "guard_T5_ensure": {
+  "what": "guard",
+  "T": 5.0,
+  "per_loop": [
+   {
+    "loop": "creation",
+    "blocked_s": 5.04,
+    "would_start": true,
+    "refusal": null,
+    "printed": ""
+   },
+   {
+    "loop": "tester",
+    "blocked_s": 5.04,
+    "would_start": true,
+    "refusal": null,
+    "printed": ""
+   },
+   {
+    "loop": "fabric",
+    "blocked_s": 5.04,
+    "would_start": true,
+    "refusal": null,
+    "printed": ""
+   }
+  ],
+  "total_s": 15.11
+ },
+ "guard_T30_ensure": {
+  "what": "guard",
+  "T": 30.0,
+  "per_loop": [
+   {
+    "loop": "creation",
+    "blocked_s": 30.04,
+    "would_start": true,
+    "refusal": null,
+    "printed": ""
+   },
+   {
+    "loop": "tester",
+    "blocked_s": 30.04,
+    "would_start": true,
+    "refusal": null,
+    "printed": ""
+   },
+   {
+    "loop": "fabric",
+    "blocked_s": 30.04,
+    "would_start": true,
+    "refusal": null,
+    "printed": ""
+   }
+  ],
+  "total_s": 90.12
+ },
+ "accept_T30": {
+  "what": "accept",
+  "T": 30.0,
+  "per_loop": [
+   {
+    "blocked_s": 30.04,
+    "result": "AppendLockTimeout: no pair lock on C:\\Users\\info\\AppData\\Local\\Temp\\claude\\C--dev-AdaptiveApex-Adaptive-Apex-OneClick-Prod\\02858aaf-f90c-4b"
+   }
+  ],
+  "total_s": 30.04
+ },
+ "release_after_kill_s": 0.0008,
+ "after_release": {
+  "what": "verdict",
+  "T": 30.0,
+  "per_loop": [
+   {
+    "loop": "creation",
+    "ok": false,
+    "reason": "data/loop_state/bg_passes.jsonl SHRUNK (786972 byte(s) below its floor)",
+    "note": ""
+   }
+  ],
+  "total_s": 0.04
+ }
+}

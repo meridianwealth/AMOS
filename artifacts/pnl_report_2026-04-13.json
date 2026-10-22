@@ -1,0 +1,27 @@
+{
+  "ts": "2026-04-17T15:11:58Z",
+  "day_utc": "2026-04-13",
+  "inputs": {
+    "paper_trades_path": "data\\paper_trades_2026-04-13.jsonl",
+    "trades_found": 0
+  },
+  "summary": {
+    "count": 0,
+    "pnl_currency": "UNKNOWN",
+    "total_gross_pnl": 0.0,
+    "total_net_pnl": 0.0,
+    "gross_wins": 0.0,
+    "gross_losses_abs": 0.0,
+    "net_wins": 0.0,
+    "net_losses_abs": 0.0,
+    "win_rate": null,
+    "avg_gross_pnl": null,
+    "avg_net_pnl": null,
+    "median_gross_pnl": null,
+    "median_net_pnl": null,
+    "best_net_pnl": null,
+    "worst_net_pnl": null,
+    "profit_factor": null,
+    "by_symbol": {}
+  }
+}

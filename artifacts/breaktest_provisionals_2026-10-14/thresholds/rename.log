@@ -1,0 +1,64 @@
+none 1.0 loops None
+  0 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0018, 'p99_wait_s': 0.0033, 'max_wait_s': 0.0041}
+  0.5 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0018, 'p99_wait_s': 0.0034, 'max_wait_s': 0.0046}
+  1 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0018, 'p99_wait_s': 0.0038, 'max_wait_s': 0.0041}
+  2 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0018, 'p99_wait_s': 0.0036, 'max_wait_s': 0.0046}
+  5.1 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0018, 'p99_wait_s': 0.0033, 'max_wait_s': 0.0054}
+  10 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0018, 'p99_wait_s': 0.0034, 'max_wait_s': 0.004}
+  30 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0019, 'p99_wait_s': 0.0039, 'max_wait_s': 0.005}
+read 1.0 loops 45081
+  0 {'n': 300, 'unpublished': 19, 'first_attempt_refused': 19, 'max_fails': 1, 'mean_wait_s': 0.0027, 'p99_wait_s': 0.004, 'max_wait_s': 0.0045}
+  0.5 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 27, 'max_fails': 2, 'mean_wait_s': 0.0033, 'p99_wait_s': 0.0085, 'max_wait_s': 0.021}
+  1 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 27, 'max_fails': 3, 'mean_wait_s': 0.0035, 'p99_wait_s': 0.0199, 'max_wait_s': 0.0441}
+  2 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 21, 'max_fails': 2, 'mean_wait_s': 0.003, 'p99_wait_s': 0.0075, 'max_wait_s': 0.019}
+  5.1 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 26, 'max_fails': 2, 'mean_wait_s': 0.0032, 'p99_wait_s': 0.0088, 'max_wait_s': 0.0216}
+  10 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 17, 'max_fails': 2, 'mean_wait_s': 0.0031, 'p99_wait_s': 0.0184, 'max_wait_s': 0.0204}
+  30 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 23, 'max_fails': 2, 'mean_wait_s': 0.0031, 'p99_wait_s': 0.008, 'max_wait_s': 0.0194}
+walk 1.0 loops 451601
+  0 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0026, 'p99_wait_s': 0.0042, 'max_wait_s': 0.0044}
+  0.5 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0026, 'p99_wait_s': 0.0037, 'max_wait_s': 0.0041}
+  1 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0027, 'p99_wait_s': 0.0042, 'max_wait_s': 0.0047}
+  2 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0026, 'p99_wait_s': 0.0037, 'max_wait_s': 0.0048}
+  5.1 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0027, 'p99_wait_s': 0.0042, 'max_wait_s': 0.0048}
+  10 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0026, 'p99_wait_s': 0.004, 'max_wait_s': 0.0047}
+  30 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0026, 'p99_wait_s': 0.0041, 'max_wait_s': 0.0067}
+gitstatus 1.0 loops 538
+  0 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0022, 'p99_wait_s': 0.0034, 'max_wait_s': 0.0044}
+  0.5 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0022, 'p99_wait_s': 0.0034, 'max_wait_s': 0.004}
+  1 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0022, 'p99_wait_s': 0.0037, 'max_wait_s': 0.0042}
+  2 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0022, 'p99_wait_s': 0.0038, 'max_wait_s': 0.004}
+  5.1 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0022, 'p99_wait_s': 0.0036, 'max_wait_s': 0.0038}
+  10 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0022, 'p99_wait_s': 0.0037, 'max_wait_s': 0.0054}
+  30 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0022, 'p99_wait_s': 0.0039, 'max_wait_s': 0.0041}
+hashobj 1.0 loops 630
+  0 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0017, 'p99_wait_s': 0.0031, 'max_wait_s': 0.0033}
+  0.5 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0017, 'p99_wait_s': 0.0032, 'max_wait_s': 0.0036}
+  1 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0017, 'p99_wait_s': 0.0032, 'max_wait_s': 0.0043}
+  2 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0017, 'p99_wait_s': 0.0033, 'max_wait_s': 0.0038}
+  5.1 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0018, 'p99_wait_s': 0.0035, 'max_wait_s': 0.004}
+  10 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0018, 'p99_wait_s': 0.0036, 'max_wait_s': 0.0044}
+  30 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0017, 'p99_wait_s': 0.0033, 'max_wait_s': 0.0035}
+grep 1.0 loops 1304
+  0 {'n': 300, 'unpublished': 10, 'first_attempt_refused': 10, 'max_fails': 1, 'mean_wait_s': 0.0012, 'p99_wait_s': 0.0019, 'max_wait_s': 0.0023}
+  0.5 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 10, 'max_fails': 1, 'mean_wait_s': 0.0013, 'p99_wait_s': 0.0042, 'max_wait_s': 0.0048}
+  1 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 22, 'max_fails': 1, 'mean_wait_s': 0.0014, 'p99_wait_s': 0.0044, 'max_wait_s': 0.0051}
+  2 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 10, 'max_fails': 1, 'mean_wait_s': 0.0013, 'p99_wait_s': 0.0038, 'max_wait_s': 0.0044}
+  5.1 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 14, 'max_fails': 1, 'mean_wait_s': 0.0013, 'p99_wait_s': 0.0038, 'max_wait_s': 0.0045}
+  10 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 20, 'max_fails': 1, 'mean_wait_s': 0.0014, 'p99_wait_s': 0.0042, 'max_wait_s': 0.0052}
+  30 {'n': 300, 'unpublished': 0, 'first_attempt_refused': 9, 'max_fails': 1, 'mean_wait_s': 0.0013, 'p99_wait_s': 0.0038, 'max_wait_s': 0.0043}
+none 20.0 loops None
+  0 {'n': 100, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0012, 'p99_wait_s': 0.0018, 'max_wait_s': 0.002}
+  0.5 {'n': 100, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0012, 'p99_wait_s': 0.0018, 'max_wait_s': 0.0023}
+  1 {'n': 100, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0012, 'p99_wait_s': 0.0019, 'max_wait_s': 0.002}
+  2 {'n': 100, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0013, 'p99_wait_s': 0.0019, 'max_wait_s': 0.0022}
+  5.1 {'n': 100, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0012, 'p99_wait_s': 0.002, 'max_wait_s': 0.0021}
+  10 {'n': 100, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0013, 'p99_wait_s': 0.0018, 'max_wait_s': 0.0018}
+  30 {'n': 100, 'unpublished': 0, 'first_attempt_refused': 0, 'max_fails': 0, 'mean_wait_s': 0.0013, 'p99_wait_s': 0.002, 'max_wait_s': 0.0023}
+read 20.0 loops 28261
+  0 {'n': 100, 'unpublished': 8, 'first_attempt_refused': 8, 'max_fails': 1, 'mean_wait_s': 0.0013, 'p99_wait_s': 0.002, 'max_wait_s': 0.0022}
+  0.5 {'n': 100, 'unpublished': 0, 'first_attempt_refused': 5, 'max_fails': 2, 'mean_wait_s': 0.0019, 'p99_wait_s': 0.016, 'max_wait_s': 0.0162}
+  1 {'n': 100, 'unpublished': 0, 'first_attempt_refused': 8, 'max_fails': 2, 'mean_wait_s': 0.0025, 'p99_wait_s': 0.0161, 'max_wait_s': 0.0164}
+  2 {'n': 100, 'unpublished': 0, 'first_attempt_refused': 3, 'max_fails': 2, 'mean_wait_s': 0.0017, 'p99_wait_s': 0.0155, 'max_wait_s': 0.0163}
+  5.1 {'n': 100, 'unpublished': 0, 'first_attempt_refused': 5, 'max_fails': 2, 'mean_wait_s': 0.0017, 'p99_wait_s': 0.0144, 'max_wait_s': 0.0156}
+  10 {'n': 100, 'unpublished': 0, 'first_attempt_refused': 6, 'max_fails': 2, 'mean_wait_s': 0.002, 'p99_wait_s': 0.0154, 'max_wait_s': 0.0167}
+  30 {'n': 100, 'unpublished': 0, 'first_attempt_refused': 4, 'max_fails': 2, 'mean_wait_s': 0.0018, 'p99_wait_s': 0.0151, 'max_wait_s': 0.0162}

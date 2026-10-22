@@ -1,0 +1,211 @@
+{
+ "green": {
+  "L1_limit_false_items": 736,
+  "L1_limit_worlds": 736,
+  "L1_misroutes": 0,
+  "L1_worlds": 6000,
+  "L2_dev": {
+   "decisions": 87,
+   "found": 71,
+   "items": 64,
+   "items_with_no_labelled_decision": 5,
+   "row_claim_678_second_raise_is_its_own_item": null
+  },
+  "L2_eset": {
+   "decisions": 21,
+   "found": 19,
+   "items": 14,
+   "items_with_no_labelled_decision": 1,
+   "row_claim_678_second_raise_is_its_own_item": true
+  },
+  "L2_heldout": {
+   "decisions": 61,
+   "found": 30,
+   "items": 27,
+   "items_with_no_labelled_decision": 4,
+   "row_claim_678_second_raise_is_its_own_item": null
+  }
+ },
+ "l2_truth": {
+  "dev": "artifacts\\cl196_ledger_raises\\truth_parse.json",
+  "eset": "artifacts\\cl231_series_scope\\truth_eset.json",
+  "heldout": "artifacts\\cl196_ledger_raises\\truth_parse.json"
+ },
+ "n_per_seed": 2000,
+ "plants": {
+  "bracketed_semicolon_splits": {
+   "L1_limit_false_items": 736,
+   "L1_limit_worlds": 736,
+   "L1_misroutes": 774,
+   "L1_worlds": 6000,
+   "L2_dev": {
+    "decisions": 87,
+    "found": 71,
+    "items": 65,
+    "items_with_no_labelled_decision": 6,
+    "row_claim_678_second_raise_is_its_own_item": null
+   },
+   "L2_eset": {
+    "decisions": 21,
+    "found": 19,
+    "items": 14,
+    "items_with_no_labelled_decision": 1,
+    "row_claim_678_second_raise_is_its_own_item": true
+   },
+   "L2_heldout": {
+    "decisions": 61,
+    "found": 30,
+    "items": 27,
+    "items_with_no_labelled_decision": 4,
+    "row_claim_678_second_raise_is_its_own_item": null
+   },
+   "result": "RED"
+  },
+  "dash_opens_series": {
+   "L1_limit_false_items": 736,
+   "L1_limit_worlds": 736,
+   "L1_misroutes": 741,
+   "L1_worlds": 6000,
+   "L2_dev": {
+    "decisions": 87,
+    "found": 73,
+    "items": 68,
+    "items_with_no_labelled_decision": 5,
+    "row_claim_678_second_raise_is_its_own_item": null
+   },
+   "L2_eset": {
+    "decisions": 21,
+    "found": 19,
+    "items": 14,
+    "items_with_no_labelled_decision": 1,
+    "row_claim_678_second_raise_is_its_own_item": true
+   },
+   "L2_heldout": {
+    "decisions": 61,
+    "found": 31,
+    "items": 29,
+    "items_with_no_labelled_decision": 4,
+    "row_claim_678_second_raise_is_its_own_item": null
+   },
+   "result": "RED"
+  },
+  "engineering_clause_owed": {
+   "L1_limit_false_items": 736,
+   "L1_limit_worlds": 736,
+   "L1_misroutes": 748,
+   "L1_worlds": 6000,
+   "L2_dev": {
+    "decisions": 87,
+    "found": 71,
+    "items": 64,
+    "items_with_no_labelled_decision": 5,
+    "row_claim_678_second_raise_is_its_own_item": null
+   },
+   "L2_eset": {
+    "decisions": 21,
+    "found": 19,
+    "items": 14,
+    "items_with_no_labelled_decision": 1,
+    "row_claim_678_second_raise_is_its_own_item": true
+   },
+   "L2_heldout": {
+    "decisions": 61,
+    "found": 30,
+    "items": 27,
+    "items_with_no_labelled_decision": 4,
+    "row_claim_678_second_raise_is_its_own_item": null
+   },
+   "result": "RED"
+  },
+  "enumeration_marker_unseen": {
+   "L1_limit_false_items": 736,
+   "L1_limit_worlds": 736,
+   "L1_misroutes": 732,
+   "L1_worlds": 6000,
+   "L2_dev": {
+    "decisions": 87,
+    "found": 71,
+    "items": 64,
+    "items_with_no_labelled_decision": 5,
+    "row_claim_678_second_raise_is_its_own_item": null
+   },
+   "L2_eset": {
+    "decisions": 21,
+    "found": 19,
+    "items": 14,
+    "items_with_no_labelled_decision": 1,
+    "row_claim_678_second_raise_is_its_own_item": true
+   },
+   "L2_heldout": {
+    "decisions": 61,
+    "found": 30,
+    "items": 27,
+    "items_with_no_labelled_decision": 4,
+    "row_claim_678_second_raise_is_its_own_item": null
+   },
+   "result": "RED"
+  },
+  "pre_cl231_no_series": {
+   "L1_limit_false_items": 0,
+   "L1_limit_worlds": 736,
+   "L1_misroutes": 3376,
+   "L1_worlds": 6000,
+   "L2_dev": {
+    "decisions": 87,
+    "found": 67,
+    "items": 60,
+    "items_with_no_labelled_decision": 5,
+    "row_claim_678_second_raise_is_its_own_item": null
+   },
+   "L2_eset": {
+    "decisions": 21,
+    "found": 18,
+    "items": 13,
+    "items_with_no_labelled_decision": 1,
+    "row_claim_678_second_raise_is_its_own_item": false
+   },
+   "L2_heldout": {
+    "decisions": 61,
+    "found": 30,
+    "items": 27,
+    "items_with_no_labelled_decision": 4,
+    "row_claim_678_second_raise_is_its_own_item": null
+   },
+   "result": "RED"
+  }
+ },
+ "pre_cl231_reader": {
+  "L1_limit_false_items": 0,
+  "L1_limit_worlds": 736,
+  "L1_misroutes": 3376,
+  "L1_worlds": 6000,
+  "L2_dev": {
+   "decisions": 87,
+   "found": 67,
+   "items": 60,
+   "items_with_no_labelled_decision": 5,
+   "row_claim_678_second_raise_is_its_own_item": null
+  },
+  "L2_eset": {
+   "decisions": 21,
+   "found": 18,
+   "items": 13,
+   "items_with_no_labelled_decision": 1,
+   "row_claim_678_second_raise_is_its_own_item": false
+  },
+  "L2_heldout": {
+   "decisions": 61,
+   "found": 30,
+   "items": 27,
+   "items_with_no_labelled_decision": 4,
+   "row_claim_678_second_raise_is_its_own_item": null
+  }
+ },
+ "run_on": "2026-10-15",
+ "seeds": [
+  231,
+  678,
+  739904
+ ],
+ "verdict": "GREEN - 5 of 5 plants RED; shipped reader misroutes 0 of 6000 generated paragraphs; the known limit reads a false item on 736 of 736 limit worlds (reported, not gated); row claim HOLDS"
+}

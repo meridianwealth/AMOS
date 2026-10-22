@@ -1,0 +1,230 @@
+[
+ {
+  "strategy_id": "S-BG-13075",
+  "instrument": "FUJIY.US",
+  "family": "rsi_reversion",
+  "near_miss": true,
+  "block": {
+   "symbol": "FUJIY.US",
+   "boundary": "1990-01-02",
+   "first": "1980-03-17",
+   "last": "1989-12-29",
+   "bars": 2446,
+   "years": 9.785,
+   "state": "ELIGIBLE",
+   "field": "adjusted_close",
+   "fetched_on": "2026-10-13",
+   "basis_check": 0.0
+  },
+  "result": "FAIL",
+  "rejudged_as": "S-BG-13075-PRE",
+  "doors": {
+   "sample_sufficiency": "FAILED",
+   "parameter_plateau": "PASSED",
+   "regime_lag": "PASSED",
+   "cost_speed_limit": "PASSED",
+   "kc1_risk_gate": "FAILED",
+   "kc2_return_floor": "FAILED",
+   "kc3_fragility": "FAILED"
+  },
+  "kc4_pass": true,
+  "cost_bps": 11.02,
+  "cost_source": "class_interim"
+ },
+ {
+  "strategy_id": "S-BG-11967",
+  "instrument": "COHR.US",
+  "family": "stoch_rsi",
+  "near_miss": true,
+  "block": {
+   "symbol": "COHR.US",
+   "boundary": "1990-01-02",
+   "first": "1987-10-02",
+   "last": "1989-12-29",
+   "bars": 568,
+   "years": 2.242,
+   "state": "SHORT_BLOCK",
+   "field": "adjusted_close",
+   "fetched_on": "2026-10-13",
+   "basis_check": 0.0
+  },
+  "result": "SKIPPED",
+  "why": "block SHORT_BLOCK (2.24 years)"
+ },
+ {
+  "strategy_id": "S-BG-18758",
+  "instrument": "CHFSGD.FOREX",
+  "family": "stretch_reversion",
+  "near_miss": true,
+  "block": {
+   "symbol": "CHFSGD.FOREX",
+   "boundary": "1999-12-31",
+   "first": null,
+   "last": null,
+   "bars": 0,
+   "years": 0.0,
+   "state": "EXHAUSTED",
+   "field": "close",
+   "fetched_on": "2026-10-13",
+   "basis_check": 0.0
+  },
+  "result": "SKIPPED",
+  "why": "block EXHAUSTED (0.00 years)"
+ },
+ {
+  "strategy_id": "S-BG-15616",
+  "instrument": "SKFRY.US",
+  "family": "stoch_rsi",
+  "near_miss": true,
+  "block": {
+   "symbol": "SKFRY.US",
+   "boundary": "1990-01-02",
+   "first": "1985-10-25",
+   "last": "1989-12-29",
+   "bars": 937,
+   "years": 4.178,
+   "state": "ELIGIBLE",
+   "field": "adjusted_close",
+   "fetched_on": "2026-10-13",
+   "basis_check": 0.0
+  },
+  "result": "FAIL",
+  "rejudged_as": "S-BG-15616-PRE",
+  "doors": {
+   "sample_sufficiency": "FAILED",
+   "parameter_plateau": "PASSED",
+   "regime_lag": "PASSED",
+   "cost_speed_limit": "FAILED",
+   "kc1_risk_gate": "FAILED",
+   "kc2_return_floor": "FAILED",
+   "kc3_fragility": "FAILED"
+  },
+  "kc4_pass": false,
+  "cost_bps": 11.02,
+  "cost_source": "class_interim"
+ },
+ {
+  "strategy_id": "S-BG-13077",
+  "instrument": "FUJIY.US",
+  "family": "stoch_rsi",
+  "near_miss": true,
+  "block": {
+   "symbol": "FUJIY.US",
+   "boundary": "1990-01-02",
+   "first": "1980-03-17",
+   "last": "1989-12-29",
+   "bars": 2446,
+   "years": 9.785,
+   "state": "ELIGIBLE",
+   "field": "adjusted_close",
+   "fetched_on": "2026-10-13",
+   "basis_check": 0.0
+  },
+  "result": "FAIL",
+  "rejudged_as": "S-BG-13077-PRE",
+  "doors": {
+   "sample_sufficiency": "FAILED",
+   "parameter_plateau": "PASSED",
+   "regime_lag": "PASSED",
+   "cost_speed_limit": "PASSED",
+   "kc1_risk_gate": "FAILED",
+   "kc2_return_floor": "FAILED",
+   "kc3_fragility": "FAILED"
+  },
+  "kc4_pass": true,
+  "cost_bps": 11.02,
+  "cost_source": "class_interim"
+ },
+ {
+  "strategy_id": "S-BG-16438",
+  "instrument": "TRI.TO",
+  "family": "rsi_reversion",
+  "near_miss": true,
+  "block": {
+   "symbol": "TRI.TO",
+   "boundary": "1990-01-02",
+   "first": "1989-12-18",
+   "last": "1989-12-29",
+   "bars": 9,
+   "years": 0.03,
+   "state": "BASIS_MISMATCH",
+   "field": "close",
+   "fetched_on": "2026-10-13",
+   "basis_check": 1.9613399678141357
+  },
+  "result": "SKIPPED",
+  "why": "block BASIS_MISMATCH (0.03 years)"
+ },
+ {
+  "strategy_id": "S-BG-16435",
+  "instrument": "TRI.TO",
+  "family": "stretch_reversion",
+  "near_miss": true,
+  "block": {
+   "symbol": "TRI.TO",
+   "boundary": "1990-01-02",
+   "first": "1989-12-18",
+   "last": "1989-12-29",
+   "bars": 9,
+   "years": 0.03,
+   "state": "BASIS_MISMATCH",
+   "field": "close",
+   "fetched_on": "2026-10-13",
+   "basis_check": 1.9613399678141357
+  },
+  "result": "SKIPPED",
+  "why": "block BASIS_MISMATCH (0.03 years)"
+ },
+ {
+  "strategy_id": "S-BG-12075",
+  "instrument": "CTAS.US",
+  "family": "stoch_rsi",
+  "near_miss": true,
+  "block": {
+   "symbol": "CTAS.US",
+   "boundary": "1990-01-02",
+   "first": "1983-08-19",
+   "last": "1989-12-29",
+   "bars": 1609,
+   "years": 6.363,
+   "state": "ELIGIBLE",
+   "field": "adjusted_close",
+   "fetched_on": "2026-10-13",
+   "basis_check": 0.0
+  },
+  "result": "FAIL",
+  "rejudged_as": "S-BG-12075-PRE",
+  "doors": {
+   "sample_sufficiency": "FAILED",
+   "parameter_plateau": "PASSED",
+   "regime_lag": "PASSED",
+   "cost_speed_limit": "FAILED",
+   "kc1_risk_gate": "FAILED",
+   "kc2_return_floor": "FAILED",
+   "kc3_fragility": "FAILED"
+  },
+  "kc4_pass": false,
+  "cost_bps": 11.02,
+  "cost_source": "class_interim"
+ },
+ {
+  "strategy_id": "S-BG-12733",
+  "instrument": "EQIX.US",
+  "family": "stoch_rsi",
+  "near_miss": true,
+  "block": {
+   "symbol": "EQIX.US",
+   "boundary": "2000-08-11",
+   "first": null,
+   "last": null,
+   "bars": 0,
+   "years": 0.0,
+   "state": "EXHAUSTED",
+   "field": "adjusted_close",
+   "fetched_on": "2026-10-13",
+   "basis_check": 0.0
+  },
+  "result": "SKIPPED",
+  "why": "block EXHAUSTED (0.00 years)"
+ }
+]

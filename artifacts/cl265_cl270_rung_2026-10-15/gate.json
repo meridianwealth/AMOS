@@ -1,0 +1,155 @@
+{
+ "green": "6 of 6",
+ "invariants": {
+  "G1": true,
+  "G2": true,
+  "G3": true,
+  "G4": true,
+  "G5": true,
+  "G6": true
+ },
+ "p2_fixed_history": {
+  "candidate": [
+   [
+    "ASK",
+    "ASK",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "ASK",
+    "ASK",
+    "ASK"
+   ],
+   [
+    "ASK",
+    "ASK",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS"
+   ],
+   [
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS"
+   ]
+  ],
+  "head": [
+   [
+    "ASK",
+    "ASK",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS"
+   ],
+   [
+    "ASK",
+    "ASK",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS"
+   ],
+   [
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS",
+    "COMMANDS"
+   ]
+  ]
+ },
+ "seeds": [
+  728,
+  1351644326
+ ],
+ "summary": {
+  "candidate": {
+   "all_deleted": {
+    "oracle_closed": 9,
+    "worlds": 20,
+    "wrongly_closed": 11,
+    "wrongly_open": 0
+   },
+   "del_rung": {
+    "oracle_closed": 7,
+    "worlds": 20,
+    "wrongly_closed": 0,
+    "wrongly_open": 0
+   },
+   "lifts": 24,
+   "rating_stand_downs": 0,
+   "rewind": {
+    "oracle_closed": 7,
+    "worlds": 20,
+    "wrongly_closed": 13,
+    "wrongly_open": 0
+   },
+   "torn_rung": {
+    "oracle_closed": 6,
+    "worlds": 20,
+    "wrongly_closed": 0,
+    "wrongly_open": 0
+   }
+  },
+  "head": {
+   "all_deleted": {
+    "oracle_closed": 12,
+    "worlds": 20,
+    "wrongly_closed": 0,
+    "wrongly_open": 12
+   },
+   "del_rung": {
+    "oracle_closed": 11,
+    "worlds": 20,
+    "wrongly_closed": 0,
+    "wrongly_open": 11
+   },
+   "lifts": 0,
+   "rating_stand_downs": 0,
+   "rewind": {
+    "oracle_closed": 11,
+    "worlds": 20,
+    "wrongly_closed": 0,
+    "wrongly_open": 11
+   },
+   "torn_rung": {
+    "oracle_closed": 12,
+    "worlds": 20,
+    "wrongly_closed": 0,
+    "wrongly_open": 12
+   }
+  }
+ },
+ "verdict": "GREEN",
+ "worlds_per_seed": 40
+}

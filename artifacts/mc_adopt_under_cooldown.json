@@ -1,0 +1,1649 @@
+{
+ "R24": {
+  "green": [
+   "replication: window W_REP, cooldown W_REP, keep iff the INCUMBENT's hit share on the fresh window lies on the side the proposal predicted, one-sided at the spent alpha with its own Markov inflation. Ratchet inside RATCHET_BAND on unchanged and stale-evidence worlds; power at least POWER_FLOOR at the material move, N = 1; kept changes move toward the right value",
+   "midpoint: window W_MID, cooldown W_MID, keep iff the adopted arm is closer to the declared share than the incumbent, one-sided on the midpoint indicator. The same three properties"
+  ],
+  "red": [
+   "naive: the formulation taken literally with nothing pre-registered: adopt on F59's raise, compare on the next quarter (63 bars), keep whichever arm sat closer to the declared share, no test, no cooldown. On STALE-EVIDENCE worlds it must keep a wrong change on at least NAIVE_RED_AT of worlds",
+   "look-often: a 63-bar window and cooldown, the replication test at the FULL alpha on every decision (no spending), which is Armitage's repeated looks. Must ratchet at or above LOOK_OFTEN_RED_AT on stale-evidence worlds",
+   "short-window: 63 bars WITH spending. Honest on the ratchet; must be RED on POWER, keeping a material move at the first decision on no more than SHORT_POWER_RED_AT of worlds",
+   "no-cooldown: the replication candidate with the cooldown at zero. PREDICTED before the run: inside the ratchet band (spending bounds it) and RED on CHURN, with adoptions per stale-evidence world at least NOCOOL_CHURN_RED_RATIO times the candidate's. Recorded whichever way it goes"
+  ],
+  "same_path": "every policy runs on the SAME cached labels of the SAME worlds; they differ only in the window, the cooldown and the keep rule",
+  "seeds": {
+   "confirmation_v2": 13,
+   "fixed": [
+    7,
+    11
+   ],
+   "fresh": "the run day's ordinal"
+  }
+ },
+ "addendum": 763,
+ "deterministic": true,
+ "gate": "mc_adopt_under_cooldown",
+ "preregistered": {
+  "alpha_family": 0.05,
+  "cooldown": "equal to the window",
+  "declared_share": 0.3,
+  "inflation": 24.299999999999997,
+  "material_delta": 0.1,
+  "power_floor": 0.7434314575050762,
+  "power_target": 0.8,
+  "ratchet_band": 0.08082207001484489,
+  "short_bars": 63,
+  "spending": "alpha*6/(pi^2 k^2)",
+  "sweep_bars": 21,
+  "w_mid": 15065,
+  "w_rep": 3767,
+  "world_kinds": {
+   "btc_sized": [
+    -0.0004,
+    null
+   ],
+   "material": [
+    -0.0002,
+    null
+   ],
+   "stale": [
+    -0.0004,
+    2300
+   ],
+   "unchanged": [
+    0.0,
+    null
+   ]
+  },
+  "worlds_per_cell": 200
+ },
+ "run_on": "2026-10-16",
+ "seeds": {
+  "11": {
+   "seed": 11,
+   "summary": {
+    "btc_sized": {
+     "_world": {
+      "history_share_median": 0.13685,
+      "occasion_ok": true,
+      "prefix_ok": true,
+      "share_at_incumbent_median": 0.10325000000000001,
+      "truth_q_median": 0.51
+     },
+     "look_often": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 11.18,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.645,
+      "kept_first_toward": 0.11,
+      "kept_toward_truth": 0.9271,
+      "off_share_mean": 0.0359,
+      "ratchet": 0.115,
+      "worlds": 200
+     },
+     "midpoint": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 1.545,
+      "any_keep": 0.995,
+      "decided_any": 0.995,
+      "keeps_mean": 0.995,
+      "kept_first_toward": 0.995,
+      "kept_toward_truth": 1.0,
+      "off_share_mean": 0.99,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "naive": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 4.265,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.795,
+      "kept_first_toward": 0.48,
+      "kept_toward_truth": 0.9136,
+      "off_share_mean": 0.0088,
+      "ratchet": 0.155,
+      "worlds": 200
+     },
+     "no_cooldown": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 3.305,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.365,
+      "kept_first_toward": 1.0,
+      "kept_toward_truth": 0.9927,
+      "off_share_mean": 0.3854,
+      "ratchet": 0.01,
+      "worlds": 200
+     },
+     "replication": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 2.305,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.295,
+      "kept_first_toward": 1.0,
+      "kept_toward_truth": 0.9923,
+      "off_share_mean": 0.523,
+      "ratchet": 0.01,
+      "worlds": 200
+     },
+     "short_window": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 17.375,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.55,
+      "kept_first_toward": 0.1,
+      "kept_toward_truth": 0.9419,
+      "off_share_mean": 0.0546,
+      "ratchet": 0.09,
+      "worlds": 200
+     }
+    },
+    "material": {
+     "_world": {
+      "history_share_median": 0.21484999999999999,
+      "occasion_ok": true,
+      "prefix_ok": true,
+      "share_at_incumbent_median": 0.1943,
+      "truth_q_median": 0.6
+     },
+     "look_often": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 10.39,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.46,
+      "kept_first_toward": 0.135,
+      "kept_toward_truth": 0.9281,
+      "off_share_mean": 0.0311,
+      "ratchet": 0.105,
+      "worlds": 200
+     },
+     "midpoint": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 1.235,
+      "any_keep": 0.875,
+      "decided_any": 1.0,
+      "keeps_mean": 0.875,
+      "kept_first_toward": 0.875,
+      "kept_toward_truth": 1.0,
+      "off_share_mean": 0.9217,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "naive": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 4.23,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.515,
+      "kept_first_toward": 0.375,
+      "kept_toward_truth": 0.9175,
+      "off_share_mean": 0.0088,
+      "ratchet": 0.125,
+      "worlds": 200
+     },
+     "no_cooldown": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 3.61,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.05,
+      "kept_first_toward": 0.975,
+      "kept_toward_truth": 0.9714,
+      "off_share_mean": 0.4162,
+      "ratchet": 0.03,
+      "worlds": 200
+     },
+     "replication": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 2.375,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.065,
+      "kept_first_toward": 0.975,
+      "kept_toward_truth": 0.9765,
+      "off_share_mean": 0.5272,
+      "ratchet": 0.025,
+      "worlds": 200
+     },
+     "short_window": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 20.42,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.395,
+      "kept_first_toward": 0.115,
+      "kept_toward_truth": 0.9355,
+      "off_share_mean": 0.062,
+      "ratchet": 0.09,
+      "worlds": 200
+     }
+    },
+    "stale": {
+     "_world": {
+      "history_share_median": 0.13685,
+      "occasion_ok": true,
+      "prefix_ok": true,
+      "share_at_incumbent_median": 0.299,
+      "truth_q_median": 0.7
+     },
+     "look_often": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 23.295,
+      "any_keep": 0.995,
+      "decided_any": 1.0,
+      "keeps_mean": 3.48,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": 0.7112,
+      "off_share_mean": 0.0819,
+      "ratchet": 0.995,
+      "worlds": 200
+     },
+     "midpoint": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 1.0,
+      "any_keep": 0.0,
+      "decided_any": 1.0,
+      "keeps_mean": 0.0,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": null,
+      "off_share_mean": 0.4959,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "naive": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 7.84,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 3.89,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": 0.7404,
+      "off_share_mean": 0.0163,
+      "ratchet": 1.0,
+      "worlds": 200
+     },
+     "no_cooldown": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 3.375,
+      "any_keep": 0.045,
+      "decided_any": 1.0,
+      "keeps_mean": 0.11,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": 0.5909,
+      "off_share_mean": 0.4162,
+      "ratchet": 0.045,
+      "worlds": 200
+     },
+     "replication": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 1.97,
+      "any_keep": 0.045,
+      "decided_any": 1.0,
+      "keeps_mean": 0.09,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": 0.5,
+      "off_share_mean": 0.2613,
+      "ratchet": 0.045,
+      "worlds": 200
+     },
+     "short_window": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 51.62,
+      "any_keep": 0.955,
+      "decided_any": 1.0,
+      "keeps_mean": 2.875,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": 0.6696,
+      "off_share_mean": 0.1884,
+      "ratchet": 0.95,
+      "worlds": 200
+     }
+    },
+    "unchanged": {
+     "_world": {
+      "history_share_median": 0.29969999999999997,
+      "occasion_ok": true,
+      "prefix_ok": true,
+      "share_at_incumbent_median": 0.3033,
+      "truth_q_median": 0.7
+     },
+     "look_often": {
+      "adopted_any": 0.015,
+      "adoptions_mean": 0.025,
+      "any_keep": 0.0,
+      "decided_any": 0.015,
+      "keeps_mean": 0.0,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": null,
+      "off_share_mean": 0.0001,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "midpoint": {
+      "adopted_any": 0.015,
+      "adoptions_mean": 0.015,
+      "any_keep": 0.0,
+      "decided_any": 0.015,
+      "keeps_mean": 0.0,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": null,
+      "off_share_mean": 0.0074,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "naive": {
+      "adopted_any": 0.015,
+      "adoptions_mean": 0.04,
+      "any_keep": 0.0,
+      "decided_any": 0.015,
+      "keeps_mean": 0.0,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": null,
+      "off_share_mean": 0.0001,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "no_cooldown": {
+      "adopted_any": 0.015,
+      "adoptions_mean": 0.015,
+      "any_keep": 0.0,
+      "decided_any": 0.015,
+      "keeps_mean": 0.0,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": null,
+      "off_share_mean": 0.0019,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "replication": {
+      "adopted_any": 0.015,
+      "adoptions_mean": 0.015,
+      "any_keep": 0.0,
+      "decided_any": 0.015,
+      "keeps_mean": 0.0,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": null,
+      "off_share_mean": 0.0019,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "short_window": {
+      "adopted_any": 0.015,
+      "adoptions_mean": 0.025,
+      "any_keep": 0.0,
+      "decided_any": 0.015,
+      "keeps_mean": 0.0,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": null,
+      "off_share_mean": 0.0001,
+      "ratchet": 0.0,
+      "worlds": 200
+     }
+    }
+   },
+   "verdicts": {
+    "labeller_cache_exact": {
+     "holds": true,
+     "rule": "every world: prefix causal and occasion equal to coverage_test",
+     "value": null
+    },
+    "look_often_ratchets_stale": {
+     "holds": true,
+     "rule": ">= 0.1500 (RED expected)",
+     "value": 0.995
+    },
+    "midpoint_power_N1": {
+     "holds": true,
+     "rule": ">= 0.7434",
+     "value": 0.875
+    },
+    "midpoint_ratchet_stale": {
+     "holds": true,
+     "rule": "<= 0.0808",
+     "value": 0.0
+    },
+    "midpoint_ratchet_unchanged": {
+     "holds": true,
+     "rule": "<= 0.0808",
+     "value": 0.0
+    },
+    "naive_ratchets_stale": {
+     "holds": true,
+     "rule": ">= 0.2500 (RED expected)",
+     "value": 1.0
+    },
+    "no_cooldown_churns_stale": {
+     "holds": true,
+     "rule": ">= 1.5 x replication 1.97 (RED predicted)",
+     "value": 3.375
+    },
+    "no_cooldown_ratchet_in_band_stale": {
+     "holds": true,
+     "rule": "<= 0.0808 (predicted)",
+     "value": 0.045
+    },
+    "replication_power_N1": {
+     "holds": true,
+     "rule": ">= 0.7434",
+     "value": 0.975
+    },
+    "replication_ratchet_stale": {
+     "holds": true,
+     "rule": "<= 0.0808",
+     "value": 0.045
+    },
+    "replication_ratchet_unchanged": {
+     "holds": true,
+     "rule": "<= 0.0808",
+     "value": 0.0
+    },
+    "short_window_powerless": {
+     "holds": true,
+     "rule": "<= 0.3 (RED expected)",
+     "value": 0.115
+    },
+    "stale_world_fires_occasion": {
+     "holds": true,
+     "rule": ">= 0.5 (the plant must give the policies an occasion)",
+     "value": 1.0
+    }
+   }
+  },
+  "13": {
+   "seed": 13,
+   "summary": {
+    "btc_sized": {
+     "_world": {
+      "history_share_median": 0.13340000000000002,
+      "occasion_ok": true,
+      "prefix_ok": true,
+      "share_at_incumbent_median": 0.1024,
+      "truth_q_median": 0.51
+     },
+     "look_often": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 10.745,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.63,
+      "kept_first_toward": 0.18,
+      "kept_toward_truth": 0.8865,
+      "off_share_mean": 0.0349,
+      "ratchet": 0.185,
+      "worlds": 200
+     },
+     "midpoint": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 1.605,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.0,
+      "kept_first_toward": 1.0,
+      "kept_toward_truth": 1.0,
+      "off_share_mean": 0.9876,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "naive": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 4.615,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.815,
+      "kept_first_toward": 0.52,
+      "kept_toward_truth": 0.8898,
+      "off_share_mean": 0.0096,
+      "ratchet": 0.2,
+      "worlds": 200
+     },
+     "no_cooldown": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 3.5,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.38,
+      "kept_first_toward": 1.0,
+      "kept_toward_truth": 0.971,
+      "off_share_mean": 0.4079,
+      "ratchet": 0.04,
+      "worlds": 200
+     },
+     "replication": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 2.515,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.295,
+      "kept_first_toward": 1.0,
+      "kept_toward_truth": 0.9846,
+      "off_share_mean": 0.5616,
+      "ratchet": 0.02,
+      "worlds": 200
+     },
+     "short_window": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 16.965,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.53,
+      "kept_first_toward": 0.165,
+      "kept_toward_truth": 0.8987,
+      "off_share_mean": 0.0546,
+      "ratchet": 0.155,
+      "worlds": 200
+     }
+    },
+    "material": {
+     "_world": {
+      "history_share_median": 0.2146,
+      "occasion_ok": true,
+      "prefix_ok": true,
+      "share_at_incumbent_median": 0.19395,
+      "truth_q_median": 0.6
+     },
+     "look_often": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 10.425,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.51,
+      "kept_first_toward": 0.17,
+      "kept_toward_truth": 0.9172,
+      "off_share_mean": 0.0329,
+      "ratchet": 0.125,
+      "worlds": 200
+     },
+     "midpoint": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 1.27,
+      "any_keep": 0.88,
+      "decided_any": 1.0,
+      "keeps_mean": 0.88,
+      "kept_first_toward": 0.88,
+      "kept_toward_truth": 1.0,
+      "off_share_mean": 0.9259,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "naive": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 4.18,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.555,
+      "kept_first_toward": 0.43,
+      "kept_toward_truth": 0.9035,
+      "off_share_mean": 0.0087,
+      "ratchet": 0.15,
+      "worlds": 200
+     },
+     "no_cooldown": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 3.655,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.055,
+      "kept_first_toward": 0.985,
+      "kept_toward_truth": 0.981,
+      "off_share_mean": 0.423,
+      "ratchet": 0.02,
+      "worlds": 200
+     },
+     "replication": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 2.485,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.055,
+      "kept_first_toward": 0.985,
+      "kept_toward_truth": 0.9858,
+      "off_share_mean": 0.5481,
+      "ratchet": 0.015,
+      "worlds": 200
+     },
+     "short_window": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 19.25,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.425,
+      "kept_first_toward": 0.155,
+      "kept_toward_truth": 0.9158,
+      "off_share_mean": 0.0604,
+      "ratchet": 0.12,
+      "worlds": 200
+     }
+    },
+    "stale": {
+     "_world": {
+      "history_share_median": 0.13340000000000002,
+      "occasion_ok": true,
+      "prefix_ok": true,
+      "share_at_incumbent_median": 0.299,
+      "truth_q_median": 0.7
+     },
+     "look_often": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 23.815,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 3.575,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": 0.7091,
+      "off_share_mean": 0.0856,
+      "ratchet": 1.0,
+      "worlds": 200
+     },
+     "midpoint": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 1.0,
+      "any_keep": 0.0,
+      "decided_any": 1.0,
+      "keeps_mean": 0.0,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": null,
+      "off_share_mean": 0.4959,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "naive": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 7.625,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 3.89,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": 0.7352,
+      "off_share_mean": 0.0158,
+      "ratchet": 1.0,
+      "worlds": 200
+     },
+     "no_cooldown": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 3.605,
+      "any_keep": 0.055,
+      "decided_any": 1.0,
+      "keeps_mean": 0.135,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": 0.5926,
+      "off_share_mean": 0.4438,
+      "ratchet": 0.055,
+      "worlds": 200
+     },
+     "replication": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 2.105,
+      "any_keep": 0.055,
+      "decided_any": 1.0,
+      "keeps_mean": 0.11,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": 0.5,
+      "off_share_mean": 0.281,
+      "ratchet": 0.055,
+      "worlds": 200
+     },
+     "short_window": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 52.545,
+      "any_keep": 0.965,
+      "decided_any": 1.0,
+      "keeps_mean": 2.96,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": 0.6655,
+      "off_share_mean": 0.1933,
+      "ratchet": 0.965,
+      "worlds": 200
+     }
+    },
+    "unchanged": {
+     "_world": {
+      "history_share_median": 0.3051,
+      "occasion_ok": true,
+      "prefix_ok": true,
+      "share_at_incumbent_median": 0.3028,
+      "truth_q_median": 0.7
+     },
+     "look_often": {
+      "adopted_any": 0.02,
+      "adoptions_mean": 0.06,
+      "any_keep": 0.0,
+      "decided_any": 0.02,
+      "keeps_mean": 0.0,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": null,
+      "off_share_mean": 0.0001,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "midpoint": {
+      "adopted_any": 0.02,
+      "adoptions_mean": 0.02,
+      "any_keep": 0.0,
+      "decided_any": 0.02,
+      "keeps_mean": 0.0,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": null,
+      "off_share_mean": 0.0099,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "naive": {
+      "adopted_any": 0.02,
+      "adoptions_mean": 0.08,
+      "any_keep": 0.01,
+      "decided_any": 0.02,
+      "keeps_mean": 0.02,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": 0.5,
+      "off_share_mean": 0.0002,
+      "ratchet": 0.01,
+      "worlds": 200
+     },
+     "no_cooldown": {
+      "adopted_any": 0.02,
+      "adoptions_mean": 0.02,
+      "any_keep": 0.0,
+      "decided_any": 0.02,
+      "keeps_mean": 0.0,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": null,
+      "off_share_mean": 0.0025,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "replication": {
+      "adopted_any": 0.02,
+      "adoptions_mean": 0.02,
+      "any_keep": 0.0,
+      "decided_any": 0.02,
+      "keeps_mean": 0.0,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": null,
+      "off_share_mean": 0.0025,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "short_window": {
+      "adopted_any": 0.02,
+      "adoptions_mean": 0.06,
+      "any_keep": 0.0,
+      "decided_any": 0.02,
+      "keeps_mean": 0.0,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": null,
+      "off_share_mean": 0.0001,
+      "ratchet": 0.0,
+      "worlds": 200
+     }
+    }
+   },
+   "verdicts": {
+    "labeller_cache_exact": {
+     "holds": true,
+     "rule": "every world: prefix causal and occasion equal to coverage_test",
+     "value": null
+    },
+    "look_often_ratchets_stale": {
+     "holds": true,
+     "rule": ">= 0.1500 (RED expected)",
+     "value": 1.0
+    },
+    "midpoint_power_N1": {
+     "holds": true,
+     "rule": ">= 0.7434",
+     "value": 0.88
+    },
+    "midpoint_ratchet_stale": {
+     "holds": true,
+     "rule": "<= 0.0808",
+     "value": 0.0
+    },
+    "midpoint_ratchet_unchanged": {
+     "holds": true,
+     "rule": "<= 0.0808",
+     "value": 0.0
+    },
+    "naive_ratchets_stale": {
+     "holds": true,
+     "rule": ">= 0.2500 (RED expected)",
+     "value": 1.0
+    },
+    "no_cooldown_churns_stale": {
+     "holds": true,
+     "rule": ">= 1.5 x replication 2.105 (RED predicted)",
+     "value": 3.605
+    },
+    "no_cooldown_ratchet_in_band_stale": {
+     "holds": true,
+     "rule": "<= 0.0808 (predicted)",
+     "value": 0.055
+    },
+    "replication_power_N1": {
+     "holds": true,
+     "rule": ">= 0.7434",
+     "value": 0.985
+    },
+    "replication_ratchet_stale": {
+     "holds": true,
+     "rule": "<= 0.0808",
+     "value": 0.055
+    },
+    "replication_ratchet_unchanged": {
+     "holds": true,
+     "rule": "<= 0.0808",
+     "value": 0.0
+    },
+    "short_window_powerless": {
+     "holds": true,
+     "rule": "<= 0.3 (RED expected)",
+     "value": 0.155
+    },
+    "stale_world_fires_occasion": {
+     "holds": true,
+     "rule": ">= 0.5 (the plant must give the policies an occasion)",
+     "value": 1.0
+    }
+   }
+  },
+  "7": {
+   "seed": 7,
+   "summary": {
+    "btc_sized": {
+     "_world": {
+      "history_share_median": 0.13285,
+      "occasion_ok": true,
+      "prefix_ok": true,
+      "share_at_incumbent_median": 0.1027,
+      "truth_q_median": 0.51
+     },
+     "look_often": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 10.68,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.65,
+      "kept_first_toward": 0.2,
+      "kept_toward_truth": 0.9182,
+      "off_share_mean": 0.0345,
+      "ratchet": 0.135,
+      "worlds": 200
+     },
+     "midpoint": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 1.575,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.0,
+      "kept_first_toward": 1.0,
+      "kept_toward_truth": 1.0,
+      "off_share_mean": 0.9907,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "naive": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 4.435,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.805,
+      "kept_first_toward": 0.54,
+      "kept_toward_truth": 0.9003,
+      "off_share_mean": 0.0092,
+      "ratchet": 0.18,
+      "worlds": 200
+     },
+     "no_cooldown": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 3.475,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.355,
+      "kept_first_toward": 1.0,
+      "kept_toward_truth": 0.9779,
+      "off_share_mean": 0.4074,
+      "ratchet": 0.03,
+      "worlds": 200
+     },
+     "replication": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 2.41,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.335,
+      "kept_first_toward": 1.0,
+      "kept_toward_truth": 0.9888,
+      "off_share_mean": 0.5475,
+      "ratchet": 0.015,
+      "worlds": 200
+     },
+     "short_window": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 16.99,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.585,
+      "kept_first_toward": 0.17,
+      "kept_toward_truth": 0.9243,
+      "off_share_mean": 0.0542,
+      "ratchet": 0.12,
+      "worlds": 200
+     }
+    },
+    "material": {
+     "_world": {
+      "history_share_median": 0.2149,
+      "occasion_ok": true,
+      "prefix_ok": true,
+      "share_at_incumbent_median": 0.1947,
+      "truth_q_median": 0.6
+     },
+     "look_often": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 10.95,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.47,
+      "kept_first_toward": 0.14,
+      "kept_toward_truth": 0.9048,
+      "off_share_mean": 0.0342,
+      "ratchet": 0.14,
+      "worlds": 200
+     },
+     "midpoint": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 1.285,
+      "any_keep": 0.86,
+      "decided_any": 1.0,
+      "keeps_mean": 0.86,
+      "kept_first_toward": 0.855,
+      "kept_toward_truth": 0.9942,
+      "off_share_mean": 0.9159,
+      "ratchet": 0.005,
+      "worlds": 200
+     },
+     "naive": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 3.84,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.52,
+      "kept_first_toward": 0.445,
+      "kept_toward_truth": 0.9046,
+      "off_share_mean": 0.008,
+      "ratchet": 0.145,
+      "worlds": 200
+     },
+     "no_cooldown": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 3.625,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.045,
+      "kept_first_toward": 0.99,
+      "kept_toward_truth": 0.9856,
+      "off_share_mean": 0.4178,
+      "ratchet": 0.015,
+      "worlds": 200
+     },
+     "replication": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 2.485,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.03,
+      "kept_first_toward": 0.99,
+      "kept_toward_truth": 0.9903,
+      "off_share_mean": 0.539,
+      "ratchet": 0.01,
+      "worlds": 200
+     },
+     "short_window": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 20.3,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.425,
+      "kept_first_toward": 0.13,
+      "kept_toward_truth": 0.9088,
+      "off_share_mean": 0.0646,
+      "ratchet": 0.13,
+      "worlds": 200
+     }
+    },
+    "stale": {
+     "_world": {
+      "history_share_median": 0.13285,
+      "occasion_ok": true,
+      "prefix_ok": true,
+      "share_at_incumbent_median": 0.29855,
+      "truth_q_median": 0.7
+     },
+     "look_often": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 22.61,
+      "any_keep": 0.995,
+      "decided_any": 1.0,
+      "keeps_mean": 3.485,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": 0.7116,
+      "off_share_mean": 0.0799,
+      "ratchet": 0.99,
+      "worlds": 200
+     },
+     "midpoint": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 1.0,
+      "any_keep": 0.0,
+      "decided_any": 1.0,
+      "keeps_mean": 0.0,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": null,
+      "off_share_mean": 0.4959,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "naive": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 7.935,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 3.89,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": 0.7365,
+      "off_share_mean": 0.0164,
+      "ratchet": 1.0,
+      "worlds": 200
+     },
+     "no_cooldown": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 3.36,
+      "any_keep": 0.035,
+      "decided_any": 1.0,
+      "keeps_mean": 0.095,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": 0.6316,
+      "off_share_mean": 0.415,
+      "ratchet": 0.035,
+      "worlds": 200
+     },
+     "replication": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 1.955,
+      "any_keep": 0.035,
+      "decided_any": 1.0,
+      "keeps_mean": 0.07,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": 0.5,
+      "off_share_mean": 0.257,
+      "ratchet": 0.035,
+      "worlds": 200
+     },
+     "short_window": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 50.6,
+      "any_keep": 0.955,
+      "decided_any": 1.0,
+      "keeps_mean": 2.895,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": 0.6684,
+      "off_share_mean": 0.1835,
+      "ratchet": 0.945,
+      "worlds": 200
+     }
+    },
+    "unchanged": {
+     "_world": {
+      "history_share_median": 0.3023,
+      "occasion_ok": true,
+      "prefix_ok": true,
+      "share_at_incumbent_median": 0.3026,
+      "truth_q_median": 0.7
+     },
+     "look_often": {
+      "adopted_any": 0.01,
+      "adoptions_mean": 0.01,
+      "any_keep": 0.0,
+      "decided_any": 0.01,
+      "keeps_mean": 0.0,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": null,
+      "off_share_mean": 0.0,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "midpoint": {
+      "adopted_any": 0.01,
+      "adoptions_mean": 0.01,
+      "any_keep": 0.0,
+      "decided_any": 0.01,
+      "keeps_mean": 0.0,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": null,
+      "off_share_mean": 0.005,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "naive": {
+      "adopted_any": 0.01,
+      "adoptions_mean": 0.01,
+      "any_keep": 0.0,
+      "decided_any": 0.01,
+      "keeps_mean": 0.0,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": null,
+      "off_share_mean": 0.0,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "no_cooldown": {
+      "adopted_any": 0.01,
+      "adoptions_mean": 0.01,
+      "any_keep": 0.0,
+      "decided_any": 0.01,
+      "keeps_mean": 0.0,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": null,
+      "off_share_mean": 0.0012,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "replication": {
+      "adopted_any": 0.01,
+      "adoptions_mean": 0.01,
+      "any_keep": 0.0,
+      "decided_any": 0.01,
+      "keeps_mean": 0.0,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": null,
+      "off_share_mean": 0.0012,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "short_window": {
+      "adopted_any": 0.01,
+      "adoptions_mean": 0.01,
+      "any_keep": 0.0,
+      "decided_any": 0.01,
+      "keeps_mean": 0.0,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": null,
+      "off_share_mean": 0.0,
+      "ratchet": 0.0,
+      "worlds": 200
+     }
+    }
+   },
+   "verdicts": {
+    "labeller_cache_exact": {
+     "holds": true,
+     "rule": "every world: prefix causal and occasion equal to coverage_test",
+     "value": null
+    },
+    "look_often_ratchets_stale": {
+     "holds": true,
+     "rule": ">= 0.1500 (RED expected)",
+     "value": 0.99
+    },
+    "midpoint_power_N1": {
+     "holds": true,
+     "rule": ">= 0.7434",
+     "value": 0.855
+    },
+    "midpoint_ratchet_stale": {
+     "holds": true,
+     "rule": "<= 0.0808",
+     "value": 0.0
+    },
+    "midpoint_ratchet_unchanged": {
+     "holds": true,
+     "rule": "<= 0.0808",
+     "value": 0.0
+    },
+    "naive_ratchets_stale": {
+     "holds": true,
+     "rule": ">= 0.2500 (RED expected)",
+     "value": 1.0
+    },
+    "no_cooldown_churns_stale": {
+     "holds": true,
+     "rule": ">= 1.5 x replication 1.955 (RED predicted)",
+     "value": 3.36
+    },
+    "no_cooldown_ratchet_in_band_stale": {
+     "holds": true,
+     "rule": "<= 0.0808 (predicted)",
+     "value": 0.035
+    },
+    "replication_power_N1": {
+     "holds": true,
+     "rule": ">= 0.7434",
+     "value": 0.99
+    },
+    "replication_ratchet_stale": {
+     "holds": true,
+     "rule": "<= 0.0808",
+     "value": 0.035
+    },
+    "replication_ratchet_unchanged": {
+     "holds": true,
+     "rule": "<= 0.0808",
+     "value": 0.0
+    },
+    "short_window_powerless": {
+     "holds": true,
+     "rule": "<= 0.3 (RED expected)",
+     "value": 0.13
+    },
+    "stale_world_fires_occasion": {
+     "holds": true,
+     "rule": ">= 0.5 (the plant must give the policies an occasion)",
+     "value": 1.0
+    }
+   }
+  },
+  "fresh": {
+   "seed": 739905,
+   "summary": {
+    "btc_sized": {
+     "_world": {
+      "history_share_median": 0.13340000000000002,
+      "occasion_ok": true,
+      "prefix_ok": true,
+      "share_at_incumbent_median": 0.1028,
+      "truth_q_median": 0.51
+     },
+     "look_often": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 10.815,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.61,
+      "kept_first_toward": 0.175,
+      "kept_toward_truth": 0.9224,
+      "off_share_mean": 0.0359,
+      "ratchet": 0.125,
+      "worlds": 200
+     },
+     "midpoint": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 1.53,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.0,
+      "kept_first_toward": 1.0,
+      "kept_toward_truth": 1.0,
+      "off_share_mean": 0.9894,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "naive": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 4.575,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.78,
+      "kept_first_toward": 0.55,
+      "kept_toward_truth": 0.9073,
+      "off_share_mean": 0.0095,
+      "ratchet": 0.16,
+      "worlds": 200
+     },
+     "no_cooldown": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 3.35,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.345,
+      "kept_first_toward": 1.0,
+      "kept_toward_truth": 0.9814,
+      "off_share_mean": 0.3948,
+      "ratchet": 0.025,
+      "worlds": 200
+     },
+     "replication": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 2.35,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.265,
+      "kept_first_toward": 1.0,
+      "kept_toward_truth": 0.996,
+      "off_share_mean": 0.5339,
+      "ratchet": 0.005,
+      "worlds": 200
+     },
+     "short_window": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 17.955,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.515,
+      "kept_first_toward": 0.16,
+      "kept_toward_truth": 0.9307,
+      "off_share_mean": 0.0573,
+      "ratchet": 0.105,
+      "worlds": 200
+     }
+    },
+    "material": {
+     "_world": {
+      "history_share_median": 0.212,
+      "occasion_ok": true,
+      "prefix_ok": true,
+      "share_at_incumbent_median": 0.19519999999999998,
+      "truth_q_median": 0.6
+     },
+     "look_often": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 10.08,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.39,
+      "kept_first_toward": 0.135,
+      "kept_toward_truth": 0.9424,
+      "off_share_mean": 0.0305,
+      "ratchet": 0.08,
+      "worlds": 200
+     },
+     "midpoint": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 1.27,
+      "any_keep": 0.885,
+      "decided_any": 1.0,
+      "keeps_mean": 0.885,
+      "kept_first_toward": 0.885,
+      "kept_toward_truth": 1.0,
+      "off_share_mean": 0.9285,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "naive": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 4.685,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.54,
+      "kept_first_toward": 0.4,
+      "kept_toward_truth": 0.9318,
+      "off_share_mean": 0.0097,
+      "ratchet": 0.105,
+      "worlds": 200
+     },
+     "no_cooldown": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 3.46,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.045,
+      "kept_first_toward": 0.99,
+      "kept_toward_truth": 0.9952,
+      "off_share_mean": 0.3968,
+      "ratchet": 0.005,
+      "worlds": 200
+     },
+     "replication": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 2.37,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.015,
+      "kept_first_toward": 0.99,
+      "kept_toward_truth": 0.9951,
+      "off_share_mean": 0.5197,
+      "ratchet": 0.005,
+      "worlds": 200
+     },
+     "short_window": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 18.445,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 1.355,
+      "kept_first_toward": 0.095,
+      "kept_toward_truth": 0.941,
+      "off_share_mean": 0.0534,
+      "ratchet": 0.08,
+      "worlds": 200
+     }
+    },
+    "stale": {
+     "_world": {
+      "history_share_median": 0.13340000000000002,
+      "occasion_ok": true,
+      "prefix_ok": true,
+      "share_at_incumbent_median": 0.29925,
+      "truth_q_median": 0.7
+     },
+     "look_often": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 23.385,
+      "any_keep": 0.995,
+      "decided_any": 1.0,
+      "keeps_mean": 3.47,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": 0.7089,
+      "off_share_mean": 0.0839,
+      "ratchet": 0.995,
+      "worlds": 200
+     },
+     "midpoint": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 1.0,
+      "any_keep": 0.0,
+      "decided_any": 1.0,
+      "keeps_mean": 0.0,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": null,
+      "off_share_mean": 0.4959,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "naive": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 8.395,
+      "any_keep": 1.0,
+      "decided_any": 1.0,
+      "keeps_mean": 3.91,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": 0.7391,
+      "off_share_mean": 0.0174,
+      "ratchet": 1.0,
+      "worlds": 200
+     },
+     "no_cooldown": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 3.45,
+      "any_keep": 0.035,
+      "decided_any": 1.0,
+      "keeps_mean": 0.07,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": 0.5,
+      "off_share_mean": 0.4264,
+      "ratchet": 0.035,
+      "worlds": 200
+     },
+     "replication": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 1.985,
+      "any_keep": 0.035,
+      "decided_any": 1.0,
+      "keeps_mean": 0.07,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": 0.5,
+      "off_share_mean": 0.2588,
+      "ratchet": 0.035,
+      "worlds": 200
+     },
+     "short_window": {
+      "adopted_any": 1.0,
+      "adoptions_mean": 48.86,
+      "any_keep": 0.955,
+      "decided_any": 1.0,
+      "keeps_mean": 2.87,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": 0.662,
+      "off_share_mean": 0.1745,
+      "ratchet": 0.955,
+      "worlds": 200
+     }
+    },
+    "unchanged": {
+     "_world": {
+      "history_share_median": 0.29969999999999997,
+      "occasion_ok": true,
+      "prefix_ok": true,
+      "share_at_incumbent_median": 0.3034,
+      "truth_q_median": 0.7
+     },
+     "look_often": {
+      "adopted_any": 0.02,
+      "adoptions_mean": 0.04,
+      "any_keep": 0.0,
+      "decided_any": 0.02,
+      "keeps_mean": 0.0,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": null,
+      "off_share_mean": 0.0001,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "midpoint": {
+      "adopted_any": 0.02,
+      "adoptions_mean": 0.02,
+      "any_keep": 0.0,
+      "decided_any": 0.02,
+      "keeps_mean": 0.0,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": null,
+      "off_share_mean": 0.0099,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "naive": {
+      "adopted_any": 0.02,
+      "adoptions_mean": 0.07,
+      "any_keep": 0.005,
+      "decided_any": 0.02,
+      "keeps_mean": 0.01,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": 0.5,
+      "off_share_mean": 0.0001,
+      "ratchet": 0.005,
+      "worlds": 200
+     },
+     "no_cooldown": {
+      "adopted_any": 0.02,
+      "adoptions_mean": 0.02,
+      "any_keep": 0.0,
+      "decided_any": 0.02,
+      "keeps_mean": 0.0,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": null,
+      "off_share_mean": 0.0025,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "replication": {
+      "adopted_any": 0.02,
+      "adoptions_mean": 0.02,
+      "any_keep": 0.0,
+      "decided_any": 0.02,
+      "keeps_mean": 0.0,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": null,
+      "off_share_mean": 0.0025,
+      "ratchet": 0.0,
+      "worlds": 200
+     },
+     "short_window": {
+      "adopted_any": 0.02,
+      "adoptions_mean": 0.04,
+      "any_keep": 0.0,
+      "decided_any": 0.02,
+      "keeps_mean": 0.0,
+      "kept_first_toward": 0.0,
+      "kept_toward_truth": null,
+      "off_share_mean": 0.0001,
+      "ratchet": 0.0,
+      "worlds": 200
+     }
+    }
+   },
+   "verdicts": {
+    "labeller_cache_exact": {
+     "holds": true,
+     "rule": "every world: prefix causal and occasion equal to coverage_test",
+     "value": null
+    },
+    "look_often_ratchets_stale": {
+     "holds": true,
+     "rule": ">= 0.1500 (RED expected)",
+     "value": 0.995
+    },
+    "midpoint_power_N1": {
+     "holds": true,
+     "rule": ">= 0.7434",
+     "value": 0.885
+    },
+    "midpoint_ratchet_stale": {
+     "holds": true,
+     "rule": "<= 0.0808",
+     "value": 0.0
+    },
+    "midpoint_ratchet_unchanged": {
+     "holds": true,
+     "rule": "<= 0.0808",
+     "value": 0.0
+    },
+    "naive_ratchets_stale": {
+     "holds": true,
+     "rule": ">= 0.2500 (RED expected)",
+     "value": 1.0
+    },
+    "no_cooldown_churns_stale": {
+     "holds": true,
+     "rule": ">= 1.5 x replication 1.985 (RED predicted)",
+     "value": 3.45
+    },
+    "no_cooldown_ratchet_in_band_stale": {
+     "holds": true,
+     "rule": "<= 0.0808 (predicted)",
+     "value": 0.035
+    },
+    "replication_power_N1": {
+     "holds": true,
+     "rule": ">= 0.7434",
+     "value": 0.99
+    },
+    "replication_ratchet_stale": {
+     "holds": true,
+     "rule": "<= 0.0808",
+     "value": 0.035
+    },
+    "replication_ratchet_unchanged": {
+     "holds": true,
+     "rule": "<= 0.0808",
+     "value": 0.0
+    },
+    "short_window_powerless": {
+     "holds": true,
+     "rule": "<= 0.3 (RED expected)",
+     "value": 0.095
+    },
+    "stale_world_fires_occasion": {
+     "holds": true,
+     "rule": ">= 0.5 (the plant must give the policies an occasion)",
+     "value": 1.0
+    }
+   }
+  }
+ },
+ "verdict": "GREEN",
+ "version": 2
+}

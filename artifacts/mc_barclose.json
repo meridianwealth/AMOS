@@ -1,0 +1,159 @@
+{
+  "measured_on": "2026-10-05",
+  "worlds_per_seed": 4000,
+  "seeds": [
+    20261005,
+    20261006,
+    20261007
+  ],
+  "break_tests_run_first": [
+    {
+      "attack": "I3 shortened to 'a bar dated the observation day is open'",
+      "world": "AMD.US observed two hours AFTER the NYSE close",
+      "would_the_short_form_fire": true,
+      "does_the_real_invariant_fire": false,
+      "verdict": "the short form is FALSE here; the real I3 passes"
+    },
+    {
+      "attack": "a bar closing EXACTLY at the observation moment",
+      "world": "AMD.US observed at the NYSE close to the second",
+      "rule": "R-TB-3 clause 2 \u2014 at t is admissible, after t is not",
+      "trusted": 10,
+      "present": 10,
+      "verdict": "admissible, as ratified"
+    },
+    {
+      "attack": "I4 against a seven-year-old fx series",
+      "world": "EURUSD.FOREX, last bar 2019-01-19, observed 2026-10-05",
+      "trusted": 9,
+      "present": 10,
+      "verdict": "still withheld \u2014 the gap is evidence, not time; this is the COST of the conservative default and is stated, not hidden"
+    },
+    {
+      "attack": "the module's own known-good world",
+      "world": "BTC-USD.CC, last bar 2026-09-30, observed 2026-10-05",
+      "trusted": 30,
+      "present": 30,
+      "basis": "UTC_GRID",
+      "verdict": "nothing withheld, as it must be"
+    }
+  ],
+  "invariants": {
+    "I1 a fully-closed series is trusted whole": {
+      "pass": true,
+      "failures": []
+    },
+    "I2 a stated vendor close decides, over the grid": {
+      "pass": true,
+      "failures": []
+    },
+    "I3 the session calendar opens and closes the equity day": {
+      "pass": true,
+      "failures": []
+    },
+    "I4 UNDETERMINED withholds the final bar, always": {
+      "pass": true,
+      "failures": []
+    },
+    "I5 0 <= trusted <= present, empty and all-open included": {
+      "pass": true,
+      "failures": []
+    },
+    "I6 the declaration round-trips to a visible exclusion": {
+      "pass": true,
+      "failures": []
+    },
+    "I7 a legacy sidecar reads UNDECLARED, never trusted-all": {
+      "pass": true,
+      "failures": []
+    }
+  },
+  "plants": {
+    "P1 UNDETERMINED made permissive (every symbol gets a venue)": {
+      "invariants": {
+        "I4": false
+      },
+      "RED": true
+    },
+    "P2 the vendor's stated close time is discarded": {
+      "invariants": {
+        "I2": false
+      },
+      "RED": true
+    },
+    "P3 origin time := observed time (the defect itself)": {
+      "invariants": {
+        "I2": false,
+        "I3": false,
+        "I4": false
+      },
+      "RED": true
+    },
+    "P4 a legacy sidecar reads as fully trusted": {
+      "invariants": {
+        "I7": false
+      },
+      "RED": true
+    },
+    "P5 a bar closing AT the moment is withheld (R-TB-3 cl.2)": {
+      "invariants": {
+        "clause2_holds": false
+      },
+      "RED": true
+    }
+  },
+  "policy_arm_no_edge_sharpe": {
+    "20261005": {
+      "today": {
+        "sharpe_annualised": 19.109,
+        "mean_bp": 87.752,
+        "n": 4000
+      },
+      "drop": {
+        "sharpe_annualised": 0.359,
+        "mean_bp": 3.573,
+        "n": 4000
+      },
+      "declare": {
+        "sharpe_annualised": 0.292,
+        "mean_bp": 1.988,
+        "n": 4000
+      }
+    },
+    "20261006": {
+      "today": {
+        "sharpe_annualised": 19.112,
+        "mean_bp": 88.59,
+        "n": 4000
+      },
+      "drop": {
+        "sharpe_annualised": 0.154,
+        "mean_bp": 1.508,
+        "n": 4000
+      },
+      "declare": {
+        "sharpe_annualised": -0.183,
+        "mean_bp": -1.209,
+        "n": 4000
+      }
+    },
+    "20261007": {
+      "today": {
+        "sharpe_annualised": 18.871,
+        "mean_bp": 89.313,
+        "n": 4000
+      },
+      "drop": {
+        "sharpe_annualised": 0.227,
+        "mean_bp": 2.247,
+        "n": 4000
+      },
+      "declare": {
+        "sharpe_annualised": -0.267,
+        "mean_bp": -1.78,
+        "n": 4000
+      }
+    }
+  },
+  "verdict": "GREEN"
+}

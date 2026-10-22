@@ -1,0 +1,439 @@
+{
+ "alpha": 0.05,
+ "critical_value": 3.8414588206941236,
+ "declared_share": 0.30000000000000004,
+ "fixed": {
+  "all_green_quiet": true,
+  "all_plants_red": true,
+  "discriminates": true,
+  "discrimination": [
+   {
+    "detail": "size 3.5% inside (0.01, 0.1); power 65% / 99% / 100% \u2014 rising in drift",
+    "discriminates": true,
+    "monotone_in_drift": true,
+    "power": {
+     "-0.00010": 0.65,
+     "-0.00020": 0.99,
+     "-0.00040": 1.0
+    },
+    "seed": 7,
+    "size": 0.035,
+    "size_band": [
+     0.01,
+     0.1
+    ]
+   },
+   {
+    "detail": "size 4.5% inside (0.01, 0.1); power 58% / 98% / 100% \u2014 rising in drift",
+    "discriminates": true,
+    "monotone_in_drift": true,
+    "power": {
+     "-0.00010": 0.585,
+     "-0.00020": 0.985,
+     "-0.00040": 1.0
+    },
+    "seed": 11,
+    "size": 0.045,
+    "size_band": [
+     0.01,
+     0.1
+    ]
+   }
+  ],
+  "green": [
+   {
+    "corrected_rate": 0.035,
+    "declared_share": 0.3,
+    "detail": "GREEN: occasion rate 3.5% inside (0.01, 0.1), mean realised share 0.3013 against a declared 0.3000",
+    "mean_share": 0.30132881499999997,
+    "mean_share_matches_declared": true,
+    "quiet": true,
+    "raw_rate": 0.635,
+    "seed": 7,
+    "seed_world_raised": 0,
+    "size_band": [
+     0.01,
+     0.1
+    ],
+    "testable": 200,
+    "untestable": 0,
+    "world": "stationary/healthy",
+    "worlds": 200
+   },
+   {
+    "corrected_rate": 0.045,
+    "declared_share": 0.3,
+    "detail": "GREEN: occasion rate 4.5% inside (0.01, 0.1), mean realised share 0.3075 against a declared 0.3000",
+    "mean_share": 0.30745602,
+    "mean_share_matches_declared": true,
+    "quiet": true,
+    "raw_rate": 0.685,
+    "seed": 11,
+    "seed_world_raised": 1,
+    "size_band": [
+     0.01,
+     0.1
+    ],
+    "testable": 200,
+    "untestable": 0,
+    "world": "stationary/healthy",
+    "worlds": 200
+   }
+  ],
+  "green_quiet": 2,
+  "plants": {
+   "bound-removed": [
+    {
+     "detail": "RED: lifting the floor turns a recorded contradiction into a proposal",
+     "floor_lifted": "RAISE",
+     "plant_red": true,
+     "restoring_value": 0.351655,
+     "seed": 7,
+     "with_floor": "DECLINE",
+     "world": "drifted"
+    },
+    {
+     "detail": "RED: lifting the floor turns a recorded contradiction into a proposal",
+     "floor_lifted": "RAISE",
+     "plant_red": true,
+     "restoring_value": 0.299792,
+     "seed": 11,
+     "with_floor": "DECLINE",
+     "world": "drifted"
+    }
+   ],
+   "degenerate-horizon": [
+    {
+     "detail": "RED: the rule does not clear, the LONGEST usable horizon is taken and the basis says so",
+     "horizon": 252,
+     "peaks": [
+      0.945716,
+      0.885596,
+      0.834422,
+      0.772709
+     ],
+     "plant_red": true,
+     "rule_cleared": false,
+     "seed": 7,
+     "shortest": 21,
+     "world": "near-absorbing"
+    },
+    {
+     "detail": "RED: the rule does not clear, the LONGEST usable horizon is taken and the basis says so",
+     "horizon": 252,
+     "peaks": [
+      0.991507,
+      0.975619,
+      0.950826,
+      0.897457
+     ],
+     "plant_red": true,
+     "rule_cleared": false,
+     "seed": 11,
+     "shortest": 21,
+     "world": "near-absorbing"
+    }
+   ],
+   "hindsight": [
+    {
+     "bars_after_proposal": 0,
+     "detail": "RED: the fitted window yields a scorable verdict and the seam refuses it, reporting INCONCLUSIVE",
+     "hindsight_brier": 1.120188985824,
+     "hindsight_bucket": "THIN",
+     "honest_class": "INCONCLUSIVE",
+     "horizon": 63,
+     "plant_red": true,
+     "seed": 7,
+     "world": "mild-drift"
+    },
+    {
+     "bars_after_proposal": 0,
+     "detail": "RED: the fitted window yields a scorable verdict and the seam refuses it, reporting INCONCLUSIVE",
+     "hindsight_brier": 1.0249926827900002,
+     "hindsight_bucket": "ZERO",
+     "honest_class": "INCONCLUSIVE",
+     "horizon": 63,
+     "plant_red": true,
+     "seed": 11,
+     "world": "mild-drift"
+    }
+   ],
+   "silence-as-a-pass": [
+    {
+     "detail": "RED: the two records are distinguishable \u2014 a sweep that ran carries its reason and a stripped one carries none",
+     "plant_red": true,
+     "ran_considered": 1,
+     "ran_reason": "no occasion: Kupiec LR 18.0 / inflation 17.8 = 1.01 against chi2(1) at alpha 0.05 = 3.8415",
+     "seed": 7,
+     "stripped_considered": 0,
+     "world": "healthy"
+    },
+    {
+     "detail": "RED: the two records are distinguishable \u2014 a sweep that ran carries its reason and a stripped one carries none",
+     "plant_red": true,
+     "ran_considered": 1,
+     "ran_reason": "every instrument is labelled at min_history=252; thinnest HEALTHY at 2728 labelled bar(s)",
+     "seed": 11,
+     "stripped_considered": 0,
+     "world": "healthy"
+    }
+   ],
+   "uncorrected": [
+    {
+     "corrected_rate": 0.035,
+     "declared_share": 0.3,
+     "detail": "RED: the uncorrected statistic proposes on 63.5% of healthy worlds and the corrected one on 3.5%",
+     "mean_share": 0.30132881499999997,
+     "plant_red": true,
+     "raw_rate": 0.635,
+     "seed": 7,
+     "size_band": [
+      0.01,
+      0.1
+     ],
+     "testable": 200,
+     "untestable": 0,
+     "world": "stationary/healthy",
+     "worlds": 200
+    },
+    {
+     "corrected_rate": 0.045,
+     "declared_share": 0.3,
+     "detail": "RED: the uncorrected statistic proposes on 68.5% of healthy worlds and the corrected one on 4.5%",
+     "mean_share": 0.30745602,
+     "plant_red": true,
+     "raw_rate": 0.685,
+     "seed": 11,
+     "size_band": [
+      0.01,
+      0.1
+     ],
+     "testable": 200,
+     "untestable": 0,
+     "world": "stationary/healthy",
+     "worlds": 200
+    }
+   ],
+   "untestable-as-no-occasion": [
+    {
+     "detail": "RED: an all-calm world reads UNTESTABLE and says the correction is unmeasurable, never NO_OCCASION",
+     "drift_per_bar": -0.008,
+     "plant_red": true,
+     "precondition_met": true,
+     "realised_share": 0.0,
+     "seed": 7,
+     "status": "UNTESTABLE",
+     "volatile_bars": 0,
+     "world": "all-calm (strong downward drift)"
+    },
+    {
+     "detail": "RED: an all-calm world reads UNTESTABLE and says the correction is unmeasurable, never NO_OCCASION",
+     "drift_per_bar": -0.008,
+     "plant_red": true,
+     "precondition_met": true,
+     "realised_share": 0.0,
+     "seed": 11,
+     "status": "UNTESTABLE",
+     "volatile_bars": 0,
+     "world": "all-calm (strong downward drift)"
+    }
+   ]
+  },
+  "plants_red": {
+   "bound-removed": 2,
+   "degenerate-horizon": 2,
+   "hindsight": 2,
+   "silence-as-a-pass": 2,
+   "uncorrected": 2,
+   "untestable-as-no-occasion": 2
+  },
+  "plants_run": {
+   "bound-removed": 2,
+   "degenerate-horizon": 2,
+   "hindsight": 2,
+   "silence-as-a-pass": 2,
+   "uncorrected": 2,
+   "untestable-as-no-occasion": 2
+  },
+  "seeds": [
+   7,
+   11
+  ]
+ },
+ "fresh": {
+  "all_green_quiet": true,
+  "all_plants_red": true,
+  "discriminates": true,
+  "discrimination": [
+   {
+    "detail": "size 6.0% inside (0.01, 0.1); power 62% / 98% / 100% \u2014 rising in drift",
+    "discriminates": true,
+    "monotone_in_drift": true,
+    "power": {
+     "-0.00010": 0.62,
+     "-0.00020": 0.98,
+     "-0.00040": 1.0
+    },
+    "seed": 39898,
+    "size": 0.06,
+    "size_band": [
+     0.01,
+     0.1
+    ]
+   }
+  ],
+  "green": [
+   {
+    "corrected_rate": 0.06,
+    "declared_share": 0.3,
+    "detail": "GREEN: occasion rate 6.0% inside (0.01, 0.1), mean realised share 0.3057 against a declared 0.3000",
+    "mean_share": 0.30565796,
+    "mean_share_matches_declared": true,
+    "quiet": true,
+    "raw_rate": 0.66,
+    "seed": 39898,
+    "seed_world_raised": 0,
+    "size_band": [
+     0.01,
+     0.1
+    ],
+    "testable": 200,
+    "untestable": 0,
+    "world": "stationary/healthy",
+    "worlds": 200
+   }
+  ],
+  "green_quiet": 1,
+  "plants": {
+   "bound-removed": [
+    {
+     "detail": "RED: lifting the floor turns a recorded contradiction into a proposal",
+     "floor_lifted": "RAISE",
+     "plant_red": true,
+     "restoring_value": 0.326378,
+     "seed": 39898,
+     "with_floor": "DECLINE",
+     "world": "drifted"
+    }
+   ],
+   "degenerate-horizon": [
+    {
+     "detail": "RED: the rule does not clear, the LONGEST usable horizon is taken and the basis says so",
+     "horizon": 252,
+     "peaks": [
+      0.930576,
+      0.87847,
+      0.82136,
+      0.781187
+     ],
+     "plant_red": true,
+     "rule_cleared": false,
+     "seed": 39898,
+     "shortest": 21,
+     "world": "near-absorbing"
+    }
+   ],
+   "hindsight": [
+    {
+     "bars_after_proposal": 0,
+     "detail": "RED: the fitted window yields a scorable verdict and the seam refuses it, reporting INCONCLUSIVE",
+     "hindsight_brier": 0.43894949717099996,
+     "hindsight_bucket": "OVER",
+     "honest_class": "INCONCLUSIVE",
+     "horizon": 63,
+     "plant_red": true,
+     "seed": 39898,
+     "world": "mild-drift"
+    }
+   ],
+   "silence-as-a-pass": [
+    {
+     "detail": "RED: the two records are distinguishable \u2014 a sweep that ran carries its reason and a stripped one carries none",
+     "plant_red": true,
+     "ran_considered": 1,
+     "ran_reason": "no occasion: Kupiec LR 22.3 / inflation 23.4 = 0.95 against chi2(1) at alpha 0.05 = 3.8415",
+     "seed": 39898,
+     "stripped_considered": 0,
+     "world": "healthy"
+    }
+   ],
+   "uncorrected": [
+    {
+     "corrected_rate": 0.06,
+     "declared_share": 0.3,
+     "detail": "RED: the uncorrected statistic proposes on 66.0% of healthy worlds and the corrected one on 6.0%",
+     "mean_share": 0.30565796,
+     "plant_red": true,
+     "raw_rate": 0.66,
+     "seed": 39898,
+     "size_band": [
+      0.01,
+      0.1
+     ],
+     "testable": 200,
+     "untestable": 0,
+     "world": "stationary/healthy",
+     "worlds": 200
+    }
+   ],
+   "untestable-as-no-occasion": [
+    {
+     "detail": "RED: an all-calm world reads UNTESTABLE and says the correction is unmeasurable, never NO_OCCASION",
+     "drift_per_bar": -0.008,
+     "plant_red": true,
+     "precondition_met": true,
+     "realised_share": 0.0,
+     "seed": 39898,
+     "status": "UNTESTABLE",
+     "volatile_bars": 0,
+     "world": "all-calm (strong downward drift)"
+    }
+   ]
+  },
+  "plants_red": {
+   "bound-removed": 1,
+   "degenerate-horizon": 1,
+   "hindsight": 1,
+   "silence-as-a-pass": 1,
+   "uncorrected": 1,
+   "untestable-as-no-occasion": 1
+  },
+  "plants_run": {
+   "bound-removed": 1,
+   "degenerate-horizon": 1,
+   "hindsight": 1,
+   "silence-as-a-pass": 1,
+   "uncorrected": 1,
+   "untestable-as-no-occasion": 1
+  },
+  "seeds": [
+   39898
+  ]
+ },
+ "fresh_seed": 39898,
+ "live_value": 0.7,
+ "median_floor": 0.5,
+ "r24": {
+  "green": [
+   "the stationary switching world, healthy on the same path: its occasion rate over WORLDS_PER_CELL worlds per cell must sit inside the declared size band, measured as a RATE and never on a single seed \u2014 a 5% rule tested on two worlds says nothing, which is what this gate's own first version did"
+  ],
+  "red": [
+   "uncorrected: over WORLDS_PER_CELL stationary worlds with correct coverage at the measured persistence, the raw Kupiec statistic fires on a large majority \u2014 a generator without the serial-dependence correction proposes on healthy worlds",
+   "bound-removed: a world whose restoring quantile is below the median \u2014 with the floor lifted the seam RAISES instead of recording the contradiction",
+   "hindsight: the if-applied head scored on bars the forecast was fitted on, rather than strictly after the proposal",
+   "degenerate-horizon: a world no candidate horizon fits the concentration rule on \u2014 a selector that falls back to the SHORTEST instead of the longest, and says nothing",
+   "silence-as-a-pass: the `considered` row removed, so a sweep that never ran reads as one that ran and raised nothing",
+   "untestable-as-no-occasion: an all-calm world, where one state never occurs and the correction is unmeasurable \u2014 reporting NO_OCCASION there tells a reader the parameter looks fine when the truth is the test cannot run"
+  ],
+  "same_path": "the healthy twin is the same two-state switching generator, the same bar count and the same expanding-window causal labeller as every plant; it differs only in that its volatility level does not drift, so its realised tail share matches the declared one",
+  "seeds": {
+   "fixed": [
+    7,
+    11
+   ],
+   "fresh": "the run day's ordinal"
+  }
+ },
+ "two_runs_identical": true,
+ "verdict": "GREEN"
+}

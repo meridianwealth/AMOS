@@ -1,0 +1,676 @@
+{
+ "seed": 20261009,
+ "known_by": "2026-10-09",
+ "roll15m_by_year": {
+  "CHFZAR.FOREX": {
+   "2021": 6.97,
+   "2022": 7.82,
+   "2023": 6.74,
+   "2024": 4.85,
+   "2025": 4.82,
+   "2026": 3.57
+  },
+  "CHFSGD.FOREX": {
+   "2021": 2.11,
+   "2022": 3.03,
+   "2023": 3.56,
+   "2024": 2.79,
+   "2025": 3.33,
+   "2026": 1.72
+  },
+  "MXNZAR.FOREX": {
+   "2021": 6.39,
+   "2022": 5.96,
+   "2023": 4.78,
+   "2024": 5.37,
+   "2025": 6.22,
+   "2026": 5.99
+  }
+ },
+ "P1_rules": {
+  "a": {
+   "rule1_2018_absent": true,
+   "audit_belief_on_0920": 10.185,
+   "edge_best_known_0920": 10.185,
+   "audit_is_20.37": false,
+   "edge_is_1.309": false,
+   "chfsgd_edge_0915": 5.755,
+   "kraken_june_known_today": 80.0,
+   "kraken_aug_known_today": 80.0,
+   "kraken_unaffected": false,
+   "undeclared_overlap_refused": true,
+   "gaps_name_measured_figure": false,
+   "deterministic": true,
+   "estimated_rows_added": 0
+  },
+  "b": {
+   "rule1_2018_absent": true,
+   "audit_belief_on_0920": 10.185,
+   "edge_best_known_0920": 0.6545,
+   "audit_is_20.37": false,
+   "edge_is_1.309": false,
+   "chfsgd_edge_0915": 0.2761,
+   "kraken_june_known_today": 80.0,
+   "kraken_aug_known_today": 80.0,
+   "kraken_unaffected": false,
+   "undeclared_overlap_refused": true,
+   "gaps_name_measured_figure": true,
+   "deterministic": true,
+   "estimated_rows_added": 0
+  },
+  "c": {
+   "rule1_2018_absent": true,
+   "audit_belief_on_0920": 0.6545,
+   "edge_best_known_0920": 0.6545,
+   "audit_is_20.37": false,
+   "edge_is_1.309": false,
+   "chfsgd_edge_0915": 0.2761,
+   "kraken_june_known_today": 80.0,
+   "kraken_aug_known_today": 80.0,
+   "kraken_unaffected": false,
+   "undeclared_overlap_refused": true,
+   "gaps_name_measured_figure": true,
+   "deterministic": true,
+   "estimated_rows_added": 0
+  },
+  "d": {
+   "rule1_2018_absent": true,
+   "audit_belief_on_0920": 10.185,
+   "edge_best_known_0920": 0.6545,
+   "audit_is_20.37": false,
+   "edge_is_1.309": false,
+   "chfsgd_edge_0915": 0.2761,
+   "kraken_june_known_today": 80.0,
+   "kraken_aug_known_today": 80.0,
+   "kraken_unaffected": false,
+   "undeclared_overlap_refused": true,
+   "gaps_name_measured_figure": true,
+   "deterministic": true,
+   "estimated_rows_added": 18
+  }
+ },
+ "P2_pass_cells": [
+  {
+   "cell": "009150.KO breakout",
+   "void": false,
+   "run_on": [
+    "2026-09-18"
+   ],
+   "a": [
+    "ABSENT"
+   ],
+   "b": [
+    "ABSENT"
+   ],
+   "c": [
+    "ABSENT"
+   ],
+   "d": [
+    "ABSENT"
+   ],
+   "differs": false
+  },
+  {
+   "cell": "ABBN.SW ma_cross",
+   "void": false,
+   "run_on": [
+    "2026-09-01",
+    "2026-09-30"
+   ],
+   "a": [
+    "ABSENT",
+    "ABSENT"
+   ],
+   "b": [
+    "ABSENT",
+    "ABSENT"
+   ],
+   "c": [
+    "ABSENT",
+    "ABSENT"
+   ],
+   "d": [
+    "ABSENT",
+    "ABSENT"
+   ],
+   "differs": false
+  },
+  {
+   "cell": "AIQUY.US divergence",
+   "void": false,
+   "run_on": [
+    "2026-09-17"
+   ],
+   "a": [
+    "ABSENT"
+   ],
+   "b": [
+    "ABSENT"
+   ],
+   "c": [
+    "ABSENT"
+   ],
+   "d": [
+    "ABSENT"
+   ],
+   "differs": false
+  },
+  {
+   "cell": "AMD.US breakout",
+   "void": false,
+   "run_on": [
+    "2026-08-28",
+    "2026-08-30",
+    "2026-08-31"
+   ],
+   "a": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT"
+   ],
+   "b": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT"
+   ],
+   "c": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT"
+   ],
+   "d": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT"
+   ],
+   "differs": false
+  },
+  {
+   "cell": "AMD.US ma_cross",
+   "void": false,
+   "run_on": [
+    "2026-08-28",
+    "2026-08-30",
+    "2026-08-31",
+    "2026-09-01"
+   ],
+   "a": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT",
+    "ABSENT"
+   ],
+   "b": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT",
+    "ABSENT"
+   ],
+   "c": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT",
+    "ABSENT"
+   ],
+   "d": [
+    "ABSENT",
+    "ABSENT",
+    "ABSENT",
+    "ABSENT"
+   ],
+   "differs": false
+  },
+  {
+   "cell": "ATEYY.US macd",
+   "void": false,
+   "run_on": [
+    "2026-09-17"
+   ],
+   "a": [
+    "ABSENT"
+   ],
+   "b": [
+    "ABSENT"
+   ],
+   "c": [
+    "ABSENT"
+   ],
+   "d": [
+    "ABSENT"
+   ],
+   "differs": false
+  },
+  {
+   "cell": "CHFSGD.FOREX stretch_reversion",
+   "void": false,
+   "run_on": [
+    "2026-09-09"
+   ],
+   "a": [
+    "ABSENT"
+   ],
+   "b": [
+    "ABSENT"
+   ],
+   "c": [
+    "ABSENT"
+   ],
+   "d": [
+    "ABSENT"
+   ],
+   "differs": false
+  },
+  {
+   "cell": "CHFZAR.FOREX stretch_reversion",
+   "void": false,
+   "run_on": [
+    "2026-09-09",
+    "2026-10-02"
+   ],
+   "a": [
+    "ABSENT",
+    0.6545
+   ],
+   "b": [
+    "ABSENT",
+    0.6545
+   ],
+   "c": [
+    "ABSENT",
+    0.6545
+   ],
+   "d": [
+    "ABSENT",
+    0.6545
+   ],
+   "differs": false
+  },
+  {
+   "cell": "CHRW.US rsi_reversion",
+   "void": false,
+   "run_on": [
+    "2026-09-18"
+   ],
+   "a": [
+    "ABSENT"
+   ],
+   "b": [
+    "ABSENT"
+   ],
+   "c": [
+    "ABSENT"
+   ],
+   "d": [
+    "ABSENT"
+   ],
+   "differs": false
+  },
+  {
+   "cell": "DPLM.LSE ma_crossover",
+   "void": false,
+   "run_on": [
+    "2026-09-18"
+   ],
+   "a": [
+    "ABSENT"
+   ],
+   "b": [
+    "ABSENT"
+   ],
+   "c": [
+    "ABSENT"
+   ],
+   "d": [
+    "ABSENT"
+   ],
+   "differs": false
+  },
+  {
+   "cell": "MCK.US stoch_rsi",
+   "void": false,
+   "run_on": [
+    "2026-09-22"
+   ],
+   "a": [
+    "ABSENT"
+   ],
+   "b": [
+    "ABSENT"
+   ],
+   "c": [
+    "ABSENT"
+   ],
+   "d": [
+    "ABSENT"
+   ],
+   "differs": false
+  },
+  {
+   "cell": "MXNZAR.FOREX stoch_rsi",
+   "void": true,
+   "run_on": [
+    "2026-09-09",
+    "2026-10-01"
+   ],
+   "a": [
+    "ABSENT",
+    3.0
+   ],
+   "b": [
+    "ABSENT",
+    3.0
+   ],
+   "c": [
+    "ABSENT",
+    3.0
+   ],
+   "d": [
+    "ABSENT",
+    3.0
+   ],
+   "differs": false
+  },
+  {
+   "cell": "MXNZAR.FOREX stretch_reversion",
+   "void": true,
+   "run_on": [
+    "2026-09-09",
+    "2026-10-01"
+   ],
+   "a": [
+    "ABSENT",
+    3.0
+   ],
+   "b": [
+    "ABSENT",
+    3.0
+   ],
+   "c": [
+    "ABSENT",
+    3.0
+   ],
+   "d": [
+    "ABSENT",
+    3.0
+   ],
+   "differs": false
+  },
+  {
+   "cell": "PSO.US stretch_reversion",
+   "void": false,
+   "run_on": [
+    "2026-09-24"
+   ],
+   "a": [
+    "ABSENT"
+   ],
+   "b": [
+    "ABSENT"
+   ],
+   "c": [
+    "ABSENT"
+   ],
+   "d": [
+    "ABSENT"
+   ],
+   "differs": false
+  }
+ ],
+ "P2_replay": {
+  "a": {
+   "cells": {
+    "AMD.US breakout": {
+     "net_sr": 1.033,
+     "cost_rt_bps": 9.183
+    },
+    "AMD.US ma_cross": {
+     "net_sr": 0.929,
+     "cost_rt_bps": 9.183
+    },
+    "CHRW.US rsi_reversion": {
+     "net_sr": 0.922,
+     "cost_rt_bps": 4.72
+    },
+    "AIQUY.US divergence": {
+     "net_sr": 0.835,
+     "cost_rt_bps": 19.469
+    },
+    "CHFZAR.FOREX stretch_reversion": {
+     "net_sr": 0.677,
+     "cost_rt_bps": 27.908
+    },
+    "CHFSGD.FOREX stretch_reversion": {
+     "net_sr": -0.437,
+     "cost_rt_bps": 42.479
+    },
+    "ATEYY.US macd": {
+     "net_sr": 1.201,
+     "cost_rt_bps": 62.484
+    },
+    "CHFZAR.FOREX stretch_reversion SHIFTED 1 bar": {
+     "net_sr": 0.679,
+     "cost_rt_bps": 27.908
+    }
+   },
+   "weights_L30": {
+    "AMD.US breakout": 674.0,
+    "AMD.US ma_cross": 674.0,
+    "CHRW.US rsi_reversion": 1695.0,
+    "AIQUY.US divergence": 2148.0,
+    "CHFZAR.FOREX stretch_reversion": 4280.0,
+    "CHFSGD.FOREX stretch_reversion": 0.0,
+    "ATEYY.US macd": 0.0
+   }
+  },
+  "b": {
+   "cells": {
+    "AMD.US breakout": {
+     "net_sr": 1.033,
+     "cost_rt_bps": 9.183
+    },
+    "AMD.US ma_cross": {
+     "net_sr": 0.929,
+     "cost_rt_bps": 9.183
+    },
+    "CHRW.US rsi_reversion": {
+     "net_sr": 0.922,
+     "cost_rt_bps": 4.72
+    },
+    "AIQUY.US divergence": {
+     "net_sr": 0.835,
+     "cost_rt_bps": 19.469
+    },
+    "CHFZAR.FOREX stretch_reversion": {
+     "net_sr": 0.892,
+     "cost_rt_bps": 8.847
+    },
+    "CHFSGD.FOREX stretch_reversion": {
+     "net_sr": -0.807,
+     "cost_rt_bps": 62.49
+    },
+    "ATEYY.US macd": {
+     "net_sr": 1.201,
+     "cost_rt_bps": 62.484
+    },
+    "CHFZAR.FOREX stretch_reversion SHIFTED 1 bar": {
+     "net_sr": 0.894,
+     "cost_rt_bps": 8.847
+    }
+   },
+   "weights_L30": {
+    "AMD.US breakout": 674.0,
+    "AMD.US ma_cross": 674.0,
+    "CHRW.US rsi_reversion": 1695.0,
+    "AIQUY.US divergence": 2148.0,
+    "CHFZAR.FOREX stretch_reversion": 4280.0,
+    "CHFSGD.FOREX stretch_reversion": 0.0,
+    "ATEYY.US macd": 0.0
+   }
+  },
+  "c": {
+   "cells": {
+    "AMD.US breakout": {
+     "net_sr": 1.033,
+     "cost_rt_bps": 9.183
+    },
+    "AMD.US ma_cross": {
+     "net_sr": 0.929,
+     "cost_rt_bps": 9.183
+    },
+    "CHRW.US rsi_reversion": {
+     "net_sr": 0.922,
+     "cost_rt_bps": 4.72
+    },
+    "AIQUY.US divergence": {
+     "net_sr": 0.835,
+     "cost_rt_bps": 19.469
+    },
+    "CHFZAR.FOREX stretch_reversion": {
+     "net_sr": 0.892,
+     "cost_rt_bps": 8.847
+    },
+    "CHFSGD.FOREX stretch_reversion": {
+     "net_sr": -0.807,
+     "cost_rt_bps": 62.49
+    },
+    "ATEYY.US macd": {
+     "net_sr": 1.201,
+     "cost_rt_bps": 62.484
+    },
+    "CHFZAR.FOREX stretch_reversion SHIFTED 1 bar": {
+     "net_sr": 0.894,
+     "cost_rt_bps": 8.847
+    }
+   },
+   "weights_L30": {
+    "AMD.US breakout": 674.0,
+    "AMD.US ma_cross": 674.0,
+    "CHRW.US rsi_reversion": 1695.0,
+    "AIQUY.US divergence": 2148.0,
+    "CHFZAR.FOREX stretch_reversion": 4280.0,
+    "CHFSGD.FOREX stretch_reversion": 0.0,
+    "ATEYY.US macd": 0.0
+   }
+  },
+  "d_approx": {
+   "cells": {
+    "AMD.US breakout": {
+     "net_sr": 1.033,
+     "cost_rt_bps": 9.183
+    },
+    "AMD.US ma_cross": {
+     "net_sr": 0.929,
+     "cost_rt_bps": 9.183
+    },
+    "CHRW.US rsi_reversion": {
+     "net_sr": 0.922,
+     "cost_rt_bps": 4.72
+    },
+    "AIQUY.US divergence": {
+     "net_sr": 0.835,
+     "cost_rt_bps": 19.469
+    },
+    "CHFZAR.FOREX stretch_reversion": {
+     "net_sr": 0.883,
+     "cost_rt_bps": 9.663
+    },
+    "CHFSGD.FOREX stretch_reversion": {
+     "net_sr": -0.813,
+     "cost_rt_bps": 62.823
+    },
+    "ATEYY.US macd": {
+     "net_sr": 1.201,
+     "cost_rt_bps": 62.484
+    },
+    "CHFZAR.FOREX stretch_reversion SHIFTED 1 bar": {
+     "net_sr": 0.885,
+     "cost_rt_bps": 9.663
+    }
+   },
+   "weights_L30": {
+    "AMD.US breakout": 674.0,
+    "AMD.US ma_cross": 674.0,
+    "CHRW.US rsi_reversion": 1695.0,
+    "AIQUY.US divergence": 2148.0,
+    "CHFZAR.FOREX stretch_reversion": 4280.0,
+    "CHFSGD.FOREX stretch_reversion": 0.0,
+    "ATEYY.US macd": 0.0
+   }
+  },
+  "d_scale": {
+   "CHFZAR.FOREX": 1.623,
+   "CHFSGD.FOREX": 1.603
+  }
+ },
+ "P3_sigma_year_derived": 0.177,
+ "P3_corrections": {
+  "sigma_est=0.1": {
+   "a_pit_artefact": {
+    "false_kill": 4893,
+    "false_pass": 0,
+    "agree": 0.87767,
+    "mean_abs_cost_err_bps": 82.476
+   },
+   "b_c_measured_flat": {
+    "false_kill": 182,
+    "false_pass": 206,
+    "agree": 0.9903,
+    "mean_abs_cost_err_bps": 1.445
+   },
+   "d_year_index": {
+    "false_kill": 148,
+    "false_pass": 120,
+    "agree": 0.9933,
+    "mean_abs_cost_err_bps": 1.014
+   },
+   "truth_passes": 5569
+  },
+  "sigma_est=0.3": {
+   "a_pit_artefact": {
+    "false_kill": 4930,
+    "false_pass": 0,
+    "agree": 0.87675,
+    "mean_abs_cost_err_bps": 83.009
+   },
+   "b_c_measured_flat": {
+    "false_kill": 172,
+    "false_pass": 202,
+    "agree": 0.99065,
+    "mean_abs_cost_err_bps": 1.459
+   },
+   "d_year_index": {
+    "false_kill": 313,
+    "false_pass": 173,
+    "agree": 0.98785,
+    "mean_abs_cost_err_bps": 2.209
+   },
+   "truth_passes": 5568
+  },
+  "sigma_est=0.5": {
+   "a_pit_artefact": {
+    "false_kill": 4999,
+    "false_pass": 0,
+    "agree": 0.87503,
+    "mean_abs_cost_err_bps": 83.498
+   },
+   "b_c_measured_flat": {
+    "false_kill": 179,
+    "false_pass": 210,
+    "agree": 0.99028,
+    "mean_abs_cost_err_bps": 1.467
+   },
+   "d_year_index": {
+    "false_kill": 549,
+    "false_pass": 267,
+    "agree": 0.9796,
+    "mean_abs_cost_err_bps": 3.89
+   },
+   "truth_passes": 5645
+  }
+ },
+ "P3_genuine_change": {
+  "truth_passes": 17487,
+  "false_kill_if_back_applied": 10146,
+  "false_pass_if_back_applied": 0
+ }
+}

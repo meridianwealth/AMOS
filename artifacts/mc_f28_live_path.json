@@ -1,0 +1,195 @@
+{
+ "L4_entry_points": {
+  "adaptive_apex/run_live_bot.py": true,
+  "adaptive_apex/run_live_loop.py": true
+ },
+ "S4_plain": {
+  "ADOPT": {
+   "BLOCKED_FOREVER": 1880,
+   "CLEAN": 12476,
+   "DIVERGED": 406
+  },
+  "ERROR": {
+   "BLOCKED_FOREVER": 1880,
+   "CLEAN": 12476,
+   "DIVERGED": 406
+  },
+  "n": 14762
+ },
+ "S_dust": {
+  "adoption": {
+   "adoptions": 632,
+   "wrong_qty": 0,
+   "wrong_qty_final_diverged": 0,
+   "wrong_qty_not_k2_limit": 0
+  },
+  "classes": {
+   "CLEAN": 14746,
+   "DUST": 5596,
+   "WORKING:DIVERGED": 2678
+  },
+  "first": {
+   "CLEAN": "LOST_SUBMIT PARTIAL",
+   "DUST": "TICK CLOSE_SHORT",
+   "WORKING:DIVERGED": "TICK PARTIAL"
+  },
+  "n": 23020
+ },
+ "S_exhaustive": {
+  "adoption": {
+   "adoptions": 6228,
+   "wrong_qty": 51,
+   "wrong_qty_final_diverged": 0,
+   "wrong_qty_not_k2_limit": 0
+  },
+  "classes": {
+   "CLEAN": 20342,
+   "WORKING:DIVERGED": 2678
+  },
+  "first": {
+   "CLEAN": "TICK CLOSE_SHORT",
+   "WORKING:DIVERGED": "TICK PARTIAL"
+  },
+  "n": 23020
+ },
+ "S_sampled": {
+  "adoption": {
+   "adoptions": 780,
+   "wrong_qty": 83,
+   "wrong_qty_final_diverged": 0,
+   "wrong_qty_not_k2_limit": 0
+  },
+  "classes": {
+   "CLEAN": 2289,
+   "WORKING:DIVERGED": 108
+  },
+  "first": {
+   "CLEAN": "LOST_SUBMIT LOST_SUBMIT POLL PARTIAL PARTIAL STALE_POLL PARTIAL STALE_POLL LOST_SUBMIT",
+   "WORKING:DIVERGED": "LOST_SUBMIT CLOSE_SHORT FILL LOST_SUBMIT RECONCILE RECONCILE CLOSE_SHORT LAG_POLL TICK RESTART POLL LAG_POLL RESTART PARTIAL"
+  },
+  "n": 2397
+ },
+ "invariants": {
+  "L1_refused": true,
+  "L2_retaken": true,
+  "L3_stale_record": true,
+  "L4_wired": true,
+  "S1_no_latch": true,
+  "S2_ended_clean": true,
+  "S3_dust": true,
+  "S4_unreached": true,
+  "S5_adopted_true": true
+ },
+ "lock": {
+  "restart_after_kill_refused": 0,
+  "second_refused_naming_pid": 3,
+  "second_started": 0,
+  "stale_record_refused": 0,
+  "trials": 3
+ },
+ "max_len": 5,
+ "plants": {
+  "no_confirm": {
+   "adoption": {
+    "adoptions": 6411,
+    "wrong_qty": 899,
+    "wrong_qty_final_diverged": 0,
+    "wrong_qty_not_k2_limit": 853
+   },
+   "classes": {
+    "CLEAN": 20342,
+    "WORKING:DIVERGED": 2678
+   },
+   "first": {
+    "CLEAN": "TICK CLOSE_SHORT",
+    "WORKING:DIVERGED": "TICK PARTIAL",
+    "WRONG_QTY_NOT_K2_LIMIT": "TICK CLOSE_SHORT STALE_POLL"
+   },
+   "n": 23020
+  },
+  "no_dust": {
+   "adoption": {
+    "adoptions": 6228,
+    "wrong_qty": 51,
+    "wrong_qty_final_diverged": 0,
+    "wrong_qty_not_k2_limit": 0
+   },
+   "classes": {
+    "CLEAN": 14754,
+    "OPEN_BELOW_FLOOR": 5588,
+    "WORKING:DIVERGED": 2678
+   },
+   "first": {
+    "CLEAN": "LOST_SUBMIT PARTIAL",
+    "OPEN_BELOW_FLOOR": "TICK CLOSE_SHORT",
+    "WORKING:DIVERGED": "TICK PARTIAL"
+   },
+   "n": 23020
+  },
+  "no_lock": {
+   "restart_after_kill_refused": 0,
+   "second_refused_naming_pid": 0,
+   "second_started": 1,
+   "stale_record_refused": 0,
+   "trials": 1
+  },
+  "no_reread": {
+   "adoption": {
+    "adoptions": 6228,
+    "wrong_qty": 51,
+    "wrong_qty_final_diverged": 51,
+    "wrong_qty_not_k2_limit": 0
+   },
+   "classes": {
+    "CLEAN": 14107,
+    "LATCHED": 6235,
+    "WORKING:DIVERGED": 2678
+   },
+   "first": {
+    "CLEAN": "LOST_SUBMIT PARTIAL",
+    "LATCHED": "TICK CLOSE_SHORT",
+    "WORKING:DIVERGED": "TICK PARTIAL"
+   },
+   "n": 23020
+  },
+  "pidfile": {
+   "restart_after_kill_refused": 1,
+   "second_refused_naming_pid": 0,
+   "second_started": 0,
+   "stale_record_refused": 0,
+   "trials": 1
+  },
+  "policy_error": {
+   "adoption": {
+    "adoptions": 0,
+    "wrong_qty": 0,
+    "wrong_qty_final_diverged": 0,
+    "wrong_qty_not_k2_limit": 0
+   },
+   "classes": {
+    "CLEAN": 13931,
+    "LATCHED": 6411,
+    "WORKING:DIVERGED": 2678
+   },
+   "first": {
+    "CLEAN": "LOST_SUBMIT PARTIAL",
+    "LATCHED": "TICK CLOSE_SHORT",
+    "WORKING:DIVERGED": "TICK PARTIAL"
+   },
+   "n": 23020
+  }
+ },
+ "plants_red": {
+  "no_confirm": true,
+  "no_dust": true,
+  "no_lock": true,
+  "no_reread": true,
+  "pidfile": true,
+  "policy_error": true
+ },
+ "sampled_short_worlds": 2397,
+ "seed": 20261007,
+ "short_orderings": 23020,
+ "verdict": "GREEN: 9 of 9 invariants, 6 of 6 plants RED (6 plants ran)",
+ "worlds": 3000
+}

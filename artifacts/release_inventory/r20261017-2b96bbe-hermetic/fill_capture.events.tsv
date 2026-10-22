@@ -1,0 +1,230 @@
+LIST	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\scripts	
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\pkgutil.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__pycache__\__init__.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\keyword.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\operator.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\reprlib.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\functools.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\weakref.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\_weakrefset.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\scripts\capture_venue_telemetry.py	r
+READ	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\scripts\capture_venue_telemetry.py	r
+READ	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\scripts\capture_venue_telemetry.py	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\__future__.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\argparse.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\re\__pycache__\__init__.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\enum.cpython-314.pyc	r
+LIST	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\re	
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\re\__pycache__\_compiler.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\re\__pycache__\_parser.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\re\__pycache__\_constants.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\re\__pycache__\_casefix.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\copyreg.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\gettext.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\datetime.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__pycache__\__init__.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\glob.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\contextlib.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\fnmatch.cpython-314.pyc	r
+LIST	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib	
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__pycache__\_os.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\adaptive_apex\__pycache__\__init__.cpython-314.pyc	r
+LIST	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\adaptive_apex	
+READ	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\adaptive_apex\__pycache__\secret_env.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\typing.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\adaptive_apex\connectors\__pycache__\__init__.cpython-314.pyc	r
+LIST	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\adaptive_apex\connectors	
+READ	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\adaptive_apex\connectors\__pycache__\fill_capture.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\json\__pycache__\__init__.cpython-314.pyc	r
+LIST	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\json	
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\json\__pycache__\decoder.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\json\__pycache__\scanner.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\json\__pycache__\encoder.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\dataclasses.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\copy.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\inspect.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\annotationlib.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\ast.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\dis.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\opcode.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\_opcode_metadata.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\tokenize.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\token.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\adaptive_apex\connectors\__pycache__\venue_telemetry.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\adaptive_apex\connectors\venue_telemetry.py	r
+WRITE	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\adaptive_apex\connectors\__pycache__\venue_telemetry.cpython-314.pyc.1786064432976	1409
+RENAME	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\adaptive_apex\connectors\__pycache__\venue_telemetry.cpython-314.pyc.1786064432976	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\adaptive_apex\connectors\__pycache__\venue_telemetry.cpython-314.pyc
+WRITE	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\adaptive_apex\connectors\__pycache__\venue_telemetry.cpython-314.pyc	rename-target
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\base64.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\struct.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\hashlib.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\hmac.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\urllib\__pycache__\__init__.cpython-314.pyc	r
+LIST	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\urllib	
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\urllib\__pycache__\parse.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\warnings.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\_py_warnings.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\ipaddress.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\locale.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\shutil.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\bz2.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\compression\__pycache__\__init__.cpython-314.pyc	r
+LIST	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\compression	
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\compression\_common\__pycache__\__init__.cpython-314.pyc	r
+LIST	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\compression\_common	
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\compression\_common\__pycache__\_streams.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\lzma.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\compression\zstd\__pycache__\__init__.cpython-314.pyc	r
+LIST	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\compression\zstd	
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\compression\zstd\__pycache__\_zstdfile.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\_colorize.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\data\forward\fills_unattributed.jsonl	r
+READ	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\adaptive_apex\connectors\__pycache__\ibkr_state_provider.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\adaptive_apex\connectors\ibkr_state_provider.py	r
+WRITE	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\adaptive_apex\connectors\__pycache__\ibkr_state_provider.cpython-314.pyc.1786091913680	1409
+RENAME	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\adaptive_apex\connectors\__pycache__\ibkr_state_provider.cpython-314.pyc.1786091913680	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\adaptive_apex\connectors\__pycache__\ibkr_state_provider.cpython-314.pyc
+WRITE	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\adaptive_apex\connectors\__pycache__\ibkr_state_provider.cpython-314.pyc	rename-target
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\requests\__pycache__\__init__.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\__pycache__\__init__.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\logging\__pycache__\__init__.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\traceback.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\textwrap.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\codeop.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\string\__pycache__\__init__.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\threading.cpython-314.pyc	r
+LIST	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3	
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\__pycache__\exceptions.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\socket.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\email\__pycache__\__init__.cpython-314.pyc	r
+LIST	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\email	
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\email\__pycache__\errors.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\http\__pycache__\__init__.cpython-314.pyc	r
+LIST	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\http	
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\http\__pycache__\client.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\email\__pycache__\parser.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\email\__pycache__\feedparser.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\email\__pycache__\_policybase.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\email\__pycache__\header.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\email\__pycache__\quoprimime.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\email\__pycache__\base64mime.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\email\__pycache__\charset.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\email\__pycache__\encoders.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\quopri.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\email\__pycache__\utils.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\email\__pycache__\_parseaddr.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\email\__pycache__\message.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\email\__pycache__\_encoded_words.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\email\__pycache__\iterators.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\ssl.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\__pycache__\_base_connection.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\util\__pycache__\__init__.cpython-314.pyc	r
+LIST	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\util	
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\util\__pycache__\connection.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\util\__pycache__\timeout.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\util\__pycache__\request.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\util\__pycache__\util.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\util\__pycache__\response.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\util\__pycache__\retry.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\random.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\bisect.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\util\__pycache__\ssl_.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\util\__pycache__\url.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\util\__pycache__\ssltransport.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\util\__pycache__\wait.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\__pycache__\_collections.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\__pycache__\_version.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\__pycache__\connectionpool.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\queue.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\heapq.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\__pycache__\_request_methods.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\__pycache__\filepost.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\__pycache__\fields.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\mimetypes.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\__pycache__\response.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\__pycache__\connection.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\http2\__pycache__\__init__.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\metadata\__pycache__\__init__.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\zipfile\__pycache__\__init__.cpython-314.pyc	r
+LIST	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\zipfile	
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\zipfile\_path\__pycache__\__init__.cpython-314.pyc	r
+LIST	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\zipfile\_path	
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\zipfile\_path\__pycache__\glob.cpython-314.pyc	r
+LIST	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\metadata	
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\metadata\__pycache__\_meta.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\metadata\__pycache__\_collections.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\metadata\__pycache__\_functools.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\metadata\__pycache__\_itertools.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__pycache__\abc.cpython-314.pyc	r
+LIST	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\http2	
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\http2\__pycache__\probe.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\util\__pycache__\ssl_match_hostname.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\util\__pycache__\proxy.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\__pycache__\poolmanager.cpython-314.pyc	r
+LIST	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\requests	
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\requests\__pycache__\exceptions.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\requests\__pycache__\compat.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\charset_normalizer\__pycache__\__init__.cpython-314.pyc	r
+LIST	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\charset_normalizer	
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\charset_normalizer\__pycache__\api.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\charset_normalizer\__pycache__\cd.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\charset_normalizer\__pycache__\constant.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\charset_normalizer\__pycache__\utils.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\charset_normalizer\__pycache__\models.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\charset_normalizer\__pycache__\legacy.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\charset_normalizer\__pycache__\version.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\http\__pycache__\cookiejar.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\urllib\__pycache__\request.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\tempfile.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\urllib\__pycache__\error.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\urllib\__pycache__\response.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\calendar.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\http\__pycache__\cookies.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\requests\__pycache__\packages.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\idna\__pycache__\__init__.cpython-314.pyc	r
+LIST	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\idna	
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\idna\__pycache__\core.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\idna\__pycache__\idnadata.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\idna\__pycache__\intranges.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\idna\__pycache__\package_data.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\requests\__pycache__\utils.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\requests\__pycache__\certs.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\certifi\__pycache__\__init__.cpython-314.pyc	r
+LIST	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\certifi	
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\certifi\__pycache__\core.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\resources\__pycache__\__init__.cpython-314.pyc	r
+LIST	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\resources	
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\resources\__pycache__\_common.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\resources\__pycache__\abc.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\resources\__pycache__\_functional.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\requests\__pycache__\__version__.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\requests\__pycache__\_internal_utils.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\requests\__pycache__\cookies.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\requests\__pycache__\structures.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\resources\__pycache__\_adapters.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__pycache__\readers.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\resources\__pycache__\readers.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\resources\__pycache__\_itertools.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\requests\__pycache__\api.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\requests\__pycache__\sessions.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\requests\__pycache__\adapters.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\requests\__pycache__\auth.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\requests\__pycache__\models.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\encodings\__pycache__\idna.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\stringprep.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\requests\__pycache__\hooks.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\requests\__pycache__\status_codes.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\contrib\__pycache__\__init__.cpython-314.pyc	r
+LIST	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\contrib	
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\urllib3\contrib\__pycache__\socks.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\adaptive_apex\runtime\__pycache__\__init__.cpython-314.pyc	r
+LIST	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\adaptive_apex\runtime	
+READ	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\adaptive_apex\runtime\__pycache__\reconcile.cpython-314.pyc	r
+READ	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\adaptive_apex\runtime\reconcile.py	r
+WRITE	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\adaptive_apex\runtime\__pycache__\reconcile.cpython-314.pyc.1786094779440	1409
+RENAME	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\adaptive_apex\runtime\__pycache__\reconcile.cpython-314.pyc.1786094779440	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\adaptive_apex\runtime\__pycache__\reconcile.cpython-314.pyc
+WRITE	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\adaptive_apex\runtime\__pycache__\reconcile.cpython-314.pyc	rename-target
+READ	C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\__pycache__\netrc.cpython-314.pyc	r
+MKDIR	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\data\forward	
+WRITE	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\data\forward\fill_capture_runs.jsonl	a
+MKDIR	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\data\forward	
+WRITE	C:\Users\info\AppData\Local\Temp\amos-release-inventory-4a4d68lz\releases\r20261017-2b96bbe\data\forward\fill_capture_runs.jsonl	a

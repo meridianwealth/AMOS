@@ -1,0 +1,71 @@
+[
+ {
+  "seed": 20261006,
+  "lives": 60,
+  "nights": 40,
+  "plants": {
+   "only_appends_and_silent": false,
+   "lose_previous_copy": false
+  },
+  "results": {
+   "RAW": {
+    "APPEND": 0.0,
+    "EOL": 1.0,
+    "STRUCK": 1.0,
+    "SILENT": 1.0
+   },
+   "NEW": {
+    "APPEND": 0.0,
+    "EOL": 0.0,
+    "STRUCK": 0.0,
+    "SILENT": 1.0
+   }
+  }
+ },
+ {
+  "seed": 20261006,
+  "lives": 60,
+  "nights": 40,
+  "plants": {
+   "only_appends_and_silent": true,
+   "lose_previous_copy": false
+  },
+  "results": {
+   "RAW": {
+    "APPEND": 0.0,
+    "EOL": null,
+    "STRUCK": null,
+    "SILENT": 1.0
+   },
+   "NEW": {
+    "APPEND": 0.0,
+    "EOL": null,
+    "STRUCK": null,
+    "SILENT": 1.0
+   }
+  }
+ },
+ {
+  "seed": 20261006,
+  "lives": 60,
+  "nights": 40,
+  "plants": {
+   "only_appends_and_silent": false,
+   "lose_previous_copy": true
+  },
+  "results": {
+   "RAW": {
+    "APPEND": 0.0,
+    "EOL": 1.0,
+    "STRUCK": 1.0,
+    "SILENT": 1.0
+   },
+   "NEW": {
+    "APPEND": 0.0,
+    "EOL": 0.0,
+    "STRUCK": 1.0,
+    "SILENT": 1.0
+   }
+  }
+ }
+]

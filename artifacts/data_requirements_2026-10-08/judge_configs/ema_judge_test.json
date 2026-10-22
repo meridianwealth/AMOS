@@ -1,0 +1,427 @@
+{
+ "cells": 30,
+ "judged": 19,
+ "checked_values": 2841360,
+ "stale": 84520,
+ "collision_calls": 84522,
+ "examples": [
+  {
+   "cell": "GLD.US|macd|1d",
+   "i": 252,
+   "n": 12,
+   "got": 13.288133556450838,
+   "want": 46.927122586157154
+  },
+  {
+   "cell": "GLD.US|macd|1d",
+   "i": 252,
+   "n": 26,
+   "got": 17.23995457954522,
+   "want": 46.647959110096586
+  },
+  {
+   "cell": "GLD.US|macd|1d",
+   "i": 244,
+   "n": 12,
+   "got": 13.016302339715685,
+   "want": 46.231898772047415
+  },
+  {
+   "cell": "GLD.US|macd|1d",
+   "i": 244,
+   "n": 26,
+   "got": 20.447320237204067,
+   "want": 46.32167735052103
+  },
+  {
+   "cell": "GLD.US|macd|1d",
+   "i": 245,
+   "n": 12,
+   "got": 13.165409672067117,
+   "want": 46.18237588404012
+  },
+  {
+   "cell": "GLD.US|macd|1d",
+   "i": 245,
+   "n": 26,
+   "got": 19.968666886300063,
+   "want": 46.291182731963914
+  },
+  {
+   "cell": "GLD.US|macd|1d",
+   "i": 246,
+   "n": 12,
+   "got": 13.184885107133715,
+   "want": 46.2404719018801
+  },
+  {
+   "cell": "GLD.US|macd|1d",
+   "i": 246,
+   "n": 26,
+   "got": 19.474098968796355,
+   "want": 46.31109512218881
+  }
+ ],
+ "per_cell": [
+  {
+   "cell": [
+    "EGLD-USD.CC",
+    "macd",
+    "1d"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": false,
+   "A": "SCREENED:toll",
+   "error": null
+  },
+  {
+   "cell": [
+    "DOGE-USD.CC",
+    "macd",
+    "4h"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": false,
+   "A": "SCREENED:toll",
+   "error": null
+  },
+  {
+   "cell": [
+    "EURUSD.FOREX",
+    "ma_crossover",
+    "4h"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": false,
+   "A": "SCREENED:toll",
+   "error": null
+  },
+  {
+   "cell": [
+    "CEF.US",
+    "macd",
+    "8h"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": true,
+   "A": "FAILED",
+   "error": null
+  },
+  {
+   "cell": [
+    "ATEYY.US",
+    "macd",
+    "1d"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": true,
+   "A": "PASSED",
+   "error": null
+  },
+  {
+   "cell": [
+    "DPLM.LSE",
+    "ma_crossover",
+    "1d"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": true,
+   "A": "PASSED",
+   "error": null
+  },
+  {
+   "cell": [
+    "APE-USD.CC",
+    "macd",
+    "1d"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": false,
+   "A": "SCREENED:pilot_killed",
+   "error": null
+  },
+  {
+   "cell": [
+    "SEKZAR.FOREX",
+    "macd",
+    "1d"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": true,
+   "A": "FAILED",
+   "error": null
+  },
+  {
+   "cell": [
+    "OSMO-USD.CC",
+    "ma_crossover",
+    "4h"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": true,
+   "A": "FAILED",
+   "error": null
+  },
+  {
+   "cell": [
+    "AXS-USD.CC",
+    "ma_crossover",
+    "4h"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": true,
+   "A": "FAILED",
+   "error": null
+  },
+  {
+   "cell": [
+    "USDEUR.FOREX",
+    "ma_crossover",
+    "1d"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": true,
+   "A": "FAILED",
+   "error": null
+  },
+  {
+   "cell": [
+    "RO.SW",
+    "macd",
+    "1d"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": true,
+   "A": "FAILED",
+   "error": null
+  },
+  {
+   "cell": [
+    "JASMY-USD.CC",
+    "ma_crossover",
+    "4h"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": false,
+   "A": "SCREENED:pilot_killed",
+   "error": null
+  },
+  {
+   "cell": [
+    "USDAUD.FOREX",
+    "ma_crossover",
+    "1d"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": true,
+   "A": "FAILED",
+   "error": null
+  },
+  {
+   "cell": [
+    "RVTY.US",
+    "ma_crossover",
+    "1d"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": false,
+   "A": "SCREENED:screen_absent",
+   "error": null
+  },
+  {
+   "cell": [
+    "USO.US",
+    "macd",
+    "1d"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": true,
+   "A": "FAILED",
+   "error": null
+  },
+  {
+   "cell": [
+    "LRC-USD.CC",
+    "ma_crossover",
+    "4h"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": true,
+   "A": "FAILED",
+   "error": null
+  },
+  {
+   "cell": [
+    "SIVR.US",
+    "macd",
+    "1d"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": false,
+   "A": "SCREENED:pilot_killed",
+   "error": null
+  },
+  {
+   "cell": [
+    "ZRX-USD.CC",
+    "ma_crossover",
+    "4h"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": true,
+   "A": "FAILED",
+   "error": null
+  },
+  {
+   "cell": [
+    "DENT-USD.CC",
+    "ma_crossover",
+    "4h"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": true,
+   "A": "FAILED",
+   "error": null
+  },
+  {
+   "cell": [
+    "XPDUSD.FOREX",
+    "macd",
+    "1d"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": false,
+   "A": "ERROR",
+   "error": "IntradayUnavailable: XPDUSD.FOREX: EODHD served no 5m bars since 2020-10-01"
+  },
+  {
+   "cell": [
+    "KAS-USD.CC",
+    "macd",
+    "1d"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": false,
+   "A": "ERROR",
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "cell": [
+    "ABBN.SW",
+    "ma_crossover",
+    "1d"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": true,
+   "A": "FAILED",
+   "error": null
+  },
+  {
+   "cell": [
+    "ALGN.US",
+    "macd",
+    "1d"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": true,
+   "A": "FAILED",
+   "error": null
+  },
+  {
+   "cell": [
+    "GMG.AU",
+    "macd",
+    "1d"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": true,
+   "A": "FAILED",
+   "error": null
+  },
+  {
+   "cell": [
+    "FERG.US",
+    "macd",
+    "1d"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": false,
+   "A": "SCREENED:screen_absent",
+   "error": null
+  },
+  {
+   "cell": [
+    "GLD.US",
+    "macd",
+    "1d"
+   ],
+   "stale": 84520,
+   "collisions": 84522,
+   "reached_judge": false,
+   "A": "SCREENED:pilot_killed",
+   "error": null
+  },
+  {
+   "cell": [
+    "AUDUSD.FOREX",
+    "ma_crossover",
+    "1d"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": true,
+   "A": "FAILED",
+   "error": null
+  },
+  {
+   "cell": [
+    "NCLTY.US",
+    "macd",
+    "1d"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": true,
+   "A": "FAILED",
+   "error": null
+  },
+  {
+   "cell": [
+    "ONE-USD.CC",
+    "ma_crossover",
+    "4h"
+   ],
+   "stale": 0,
+   "collisions": 0,
+   "reached_judge": true,
+   "A": "FAILED",
+   "error": null
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+rows with door values: 1994
+sample_sufficiency {'replays': 1237, 'not replayable (null)': 757}
+regime_lag {'replays': 1994}
+drawdown_envelope {'replays': 1012, 'not replayable (null)': 982}
+cost_speed_limit {'replays': 1994}
+kc1_risk_gate {'replays': 1678, 'REPLAY DISAGREES': 316, '   disagree with kc1_benchmark_met=None': 316, '   disagree in bg_passes.jsonl': 2, '   disagree in bg_failures.jsonl': 314}
+    e.g. ('S-BG-17971', 'bg_passes.jsonl', {'state': 'PASSED', 'value': -810.3045964317694, 'threshold': 1.0, 'reason': ''})
+kc2_return_floor {'replays': 1689, 'REPLAY DISAGREES': 305, '   disagree with kc1_benchmark_met=None': 305, '   disagree in bg_passes.jsonl': 2, '   disagree in bg_failures.jsonl': 303}
+    e.g. ('S-BG-17971', 'bg_passes.jsonl', {'state': 'PASSED', 'value': -482.8640805025642, 'threshold': 0.5, 'reason': ''})
+kc1_benchmark_met x kc1 state: {"(True, 'PASSED')": 347, "(None, 'PASSED')": 315, "(False, 'PASSED')": 89, "(False, 'FAILED')": 1242, "(None, 'FAILED')": 1}

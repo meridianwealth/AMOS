@@ -1,0 +1,195 @@
+{
+ "detail": {
+  "W1": true,
+  "W1_detail": {
+   "CHFSGD.FOREX@1000": [
+    40.0,
+    40.0
+   ],
+   "CHFSGD.FOREX@10000": [
+    4.0,
+    4.0
+   ],
+   "CHFSGD.FOREX@1000000": [
+    0.4,
+    0.4
+   ],
+   "CHFSGD.FOREX@20000": [
+    2.0,
+    2.0
+   ],
+   "CHFSGD.FOREX@5000": [
+    8.0,
+    8.0
+   ],
+   "CHFZAR.FOREX@1000": [
+    40.0,
+    40.0
+   ],
+   "CHFZAR.FOREX@10000": [
+    4.0,
+    4.0
+   ],
+   "CHFZAR.FOREX@1000000": [
+    0.4,
+    0.4
+   ],
+   "CHFZAR.FOREX@20000": [
+    2.0,
+    2.0
+   ],
+   "CHFZAR.FOREX@5000": [
+    8.0,
+    8.0
+   ],
+   "EURUSD.FOREX@1000": [
+    40.0,
+    40.0
+   ],
+   "EURUSD.FOREX@10000": [
+    4.0,
+    4.0
+   ],
+   "EURUSD.FOREX@1000000": [
+    0.4,
+    0.4
+   ],
+   "EURUSD.FOREX@20000": [
+    2.0,
+    2.0
+   ],
+   "EURUSD.FOREX@5000": [
+    8.0,
+    8.0
+   ],
+   "NOKSGD.FOREX@1000": [
+    40.0,
+    40.0
+   ],
+   "NOKSGD.FOREX@10000": [
+    4.0,
+    4.0
+   ],
+   "NOKSGD.FOREX@1000000": [
+    0.4,
+    0.4
+   ],
+   "NOKSGD.FOREX@20000": [
+    2.0,
+    2.0
+   ],
+   "NOKSGD.FOREX@5000": [
+    8.0,
+    8.0
+   ],
+   "USDJPY.FOREX@1000": [
+    40.0,
+    40.0
+   ],
+   "USDJPY.FOREX@10000": [
+    4.0,
+    4.0
+   ],
+   "USDJPY.FOREX@1000000": [
+    0.4,
+    0.4
+   ],
+   "USDJPY.FOREX@20000": [
+    2.0,
+    2.0
+   ],
+   "USDJPY.FOREX@5000": [
+    8.0,
+    8.0
+   ]
+  },
+  "W2": true,
+  "W2_detail": {
+   "CHFSGD.FOREX@1000": [
+    40.0,
+    80.5522
+   ],
+   "CHFSGD.FOREX@10000": [
+    4.0,
+    8.5522
+   ],
+   "CHFSGD.FOREX@1000000": [
+    0.4,
+    1.3522
+   ],
+   "CHFSGD.FOREX@20000": [
+    2.0,
+    4.5522
+   ],
+   "CHFSGD.FOREX@5000": [
+    8.0,
+    16.5522
+   ],
+   "CHFZAR.FOREX@1000": [
+    40.0,
+    41.309
+   ],
+   "CHFZAR.FOREX@10000": [
+    4.0,
+    5.309
+   ],
+   "CHFZAR.FOREX@1000000": [
+    0.4,
+    1.709
+   ],
+   "CHFZAR.FOREX@20000": [
+    2.0,
+    3.309
+   ],
+   "CHFZAR.FOREX@5000": [
+    8.0,
+    9.309
+   ],
+   "MXNZAR.FOREX@1000": [
+    40.0,
+    46.0
+   ],
+   "MXNZAR.FOREX@10000": [
+    4.0,
+    10.0
+   ],
+   "MXNZAR.FOREX@1000000": [
+    0.4,
+    6.4
+   ],
+   "MXNZAR.FOREX@20000": [
+    2.0,
+    8.0
+   ],
+   "MXNZAR.FOREX@5000": [
+    8.0,
+    14.0
+   ]
+  },
+  "W3": true,
+  "W3_detail": {
+   "binding_after": 0,
+   "binding_before": 0,
+   "moved": [],
+   "rows": 2
+  },
+  "W4": false,
+  "W4_detail": {
+   "literals": 1
+  },
+  "plant": "retyped_literal",
+  "seed": 7
+ },
+ "gate": "mc_cl329_fx_floor_form",
+ "head": "3bd9f1395893de9d2e451af132afff3c975bd15c",
+ "plant": "retyped_literal",
+ "prereg_sha1": "c51192bf6ce29e0408ca8c3c7e3a1a07e818ad2e",
+ "seed": 7,
+ "tag": null,
+ "verdicts": {
+  "W1": "GREEN",
+  "W2": "GREEN",
+  "W3": "GREEN",
+  "W4": "RED"
+ }
+}

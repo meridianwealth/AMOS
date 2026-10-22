@@ -1,0 +1,73 @@
+{
+ "baseline": {
+  "what": "verdict",
+  "T": 30.0,
+  "per_loop": [
+   {
+    "loop": "creation",
+    "ok": true,
+    "reason": "",
+    "note": ""
+   },
+   {
+    "loop": "tester",
+    "ok": true,
+    "reason": "",
+    "note": ""
+   },
+   {
+    "loop": "fabric",
+    "ok": true,
+    "reason": "",
+    "note": ""
+   }
+  ],
+  "total_s": 0.11
+ },
+ "planted_unwedged": {
+  "what": "verdict",
+  "T": 30.0,
+  "per_loop": [
+   {
+    "loop": "creation",
+    "ok": false,
+    "reason": "data/loop_state/bg_passes.jsonl SHRUNK (786972 byte(s) below its floor)",
+    "note": ""
+   }
+  ],
+  "total_s": 0.04
+ },
+ "guard_T120": {
+  "what": "guard",
+  "T": 120.0,
+  "per_loop": [
+   {
+    "loop": "creation",
+    "blocked_s": 120.04,
+    "would_start": true,
+    "refusal": null,
+    "printed": ""
+   }
+  ],
+  "total_s": 120.04
+ },
+ "guard_Tinf": {
+  "what": "guard",
+  "T": "inf",
+  "result": "STILL BLOCKED at the 200s cap; killed"
+ },
+ "release_after_kill_s": 0.001,
+ "after_release": {
+  "what": "verdict",
+  "T": 30.0,
+  "per_loop": [
+   {
+    "loop": "creation",
+    "ok": false,
+    "reason": "data/loop_state/bg_passes.jsonl SHRUNK (786972 byte(s) below its floor)",
+    "note": ""
+   }
+  ],
+  "total_s": 0.04
+ }
+}

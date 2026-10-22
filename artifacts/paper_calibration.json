@@ -1,0 +1,32 @@
+{
+  "ts": "2026-03-01T19:54:24Z",
+  "status": "PASS",
+  "metrics": {
+    "slippage_bps": {
+      "n": 2000,
+      "mean": 0.23089654116617675,
+      "p50": 0.024994001447398162,
+      "p90": 0.5829883985297712,
+      "p99": 1.1653653420329313
+    },
+    "latency_ms": {
+      "n": 2000,
+      "p50": 0.04870002157986164,
+      "p90": 0.08061991538852456,
+      "p99": 0.2787521434947848
+    },
+    "fill_fail_rate": 0.0,
+    "partial_fill_rate": 0.104
+  },
+  "gate": {
+    "min_paper_days": 3,
+    "max_fill_fail_rate": 0.08,
+    "max_p99_slippage_bps": 30.0,
+    "max_p99_latency_ms": 2000
+  },
+  "next": [
+    "If INSUFFICIENT_DATA: run paper for min_paper_days and populate data/paper_samples.json",
+    "If FAIL: tighten EQS, enforce limit-only, raise PwC thresholds, or improve infra latency",
+    "If PASS: allow micro-notional live (still fail-closed)"
+  ]
+}

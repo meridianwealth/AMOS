@@ -1,0 +1,61 @@
+{
+  "plant": null,
+  "plants": {
+    "auc_spurious_or_decay_vs_genuine": {
+      "dev_best": 0.5952194357366771,
+      "drop_top": 0.6112852664576802,
+      "log_span": 0.6340125391849529,
+      "sr_is": 0.4090909090909091,
+      "subset_std": 0.5626959247648903,
+      "t_is": 0.4090909090909091,
+      "trades": 0.518025078369906
+    },
+    "by_label_all": {
+      "decay": {
+        "mean_dev_sr": 0.6494051911176901,
+        "mean_hold_sr": 0.04393344489792101,
+        "n": 12
+      },
+      "genuine": {
+        "mean_dev_sr": 0.3488632540987764,
+        "mean_hold_sr": 0.4339674097423573,
+        "n": 118
+      },
+      "spurious": {
+        "mean_dev_sr": -0.022058176522183927,
+        "mean_hold_sr": -0.07776712156205512,
+        "n": 74
+      }
+    },
+    "by_label_good": {
+      "decay": {
+        "mean_hold_sr": 0.055194742466006995,
+        "mean_shortfall": 0.6888032753663718,
+        "n": 10
+      },
+      "genuine": {
+        "mean_hold_sr": 0.520349279301564,
+        "mean_shortfall": 0.1817718398677084,
+        "n": 58
+      },
+      "spurious": {
+        "mean_hold_sr": -0.07843246730933115,
+        "mean_shortfall": 0.5802053695554908,
+        "n": 12
+      }
+    },
+    "n_cells": 204,
+    "n_dev_sharpe_over_0_3": 80,
+    "ols_r2_shortfall_on_predictors": 0.2529311304963845,
+    "spearman_vs_shortfall": {
+      "dev_best": -0.1952421755783472,
+      "drop_top": -0.05182841068917018,
+      "log_span": -0.25862634786685423,
+      "sr_is": 0.38525550867323016,
+      "subset_std": -0.01690107829348336,
+      "t_is": 0.38525550867323016,
+      "trades": -0.13153113281840828
+    }
+  },
+  "seed": 20261002
+}

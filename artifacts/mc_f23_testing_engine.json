@@ -1,0 +1,223 @@
+{
+ "seed": 20261007,
+ "r24": {
+  "red": [
+   "--plant-retry-same-id: an AMBIGUOUS submit resent at once under the same cl_ord_id (449's arm) \u2014 Kraken dedupes OPEN orders only, so a filled first order is doubled",
+   "--plant-consulted-is-agreed: the gate cleared on any completed reconcile (447 F3) \u2014 a second order goes out over the one the venue kept",
+   "--plant-no-deadman: the venue's dead-man timer never armed \u2014 resting entries fill while the link is dark",
+   "--plant-stop-at-95: the precision gate stopped at z=1.96 \u2014 the certified claim is premature in most worlds",
+   "--plant-no-journal: the in-memory journal (DecisionJournal) \u2014 a crash between intent and reply loses the decision"
+  ],
+  "green": [
+   "races on KrakenVenue with K=2 settle: 0 strict double sends, 0 STUCK, 0 REWOUND",
+   "faults arena: 0 orphaned venue quantity, 0 double sends, permanent refusals latch nothing",
+   "dark arena with the dead-man armed: unattended fills only inside the 60 s window",
+   "precision at z=2.576: certified claim holds >= 0.95 on normal, t3 and skewed shortfalls",
+   "journal: all five questions answerable for every incident; crash between intent and reply recovered"
+  ],
+  "same_path": "the real LiveBot (live_bot.py) and the real order book, lifecycle, reconciler and journal on the same seeded worlds; plants change one guard each",
+  "seeds": {
+   "fixed": [
+    20261007,
+    20260930
+   ],
+   "fresh": "the run day"
+  }
+ },
+ "races": {
+  "scripted/harness_K1": {
+   "counts": {
+    "CLEAN": 109518,
+    "BLOCKED_FOREVER": 17841,
+    "DIVERGED": 5422,
+    "DOUBLE_SEND": 79
+   },
+   "strict_double_send": 0,
+   "first": {
+    "CLEAN": "TICK",
+    "BLOCKED_FOREVER": "LOST_SUBMIT TICK",
+    "DIVERGED": "LOST_SUBMIT TICK FILL",
+    "DOUBLE_SEND": "TICK VENUE_CANCEL POLL POLL TICK"
+   }
+  },
+  "scripted/production_K2": {
+   "counts": {
+    "CLEAN": 114940,
+    "BLOCKED_FOREVER": 17841,
+    "DOUBLE_SEND": 79
+   },
+   "strict_double_send": 0,
+   "first": {
+    "CLEAN": "TICK",
+    "BLOCKED_FOREVER": "LOST_SUBMIT TICK",
+    "DOUBLE_SEND": "TICK VENUE_CANCEL POLL POLL TICK"
+   }
+  },
+  "kraken/harness_K1": {
+   "counts": {
+    "CLEAN": 132187,
+    "DOUBLE_SEND": 673
+   },
+   "strict_double_send": 0,
+   "first": {
+    "CLEAN": "TICK",
+    "DOUBLE_SEND": "LOST_SUBMIT TICK VENUE_CANCEL TICK"
+   }
+  },
+  "kraken/production_K2": {
+   "counts": {
+    "CLEAN": 132187,
+    "DOUBLE_SEND": 673
+   },
+   "strict_double_send": 0,
+   "first": {
+    "CLEAN": "TICK",
+    "DOUBLE_SEND": "LOST_SUBMIT TICK VENUE_CANCEL TICK"
+   }
+  }
+ },
+ "faults": {
+  "worlds": 300,
+  "ticks": 200,
+  "stall_share": 0.036,
+  "worlds_with_orphaned_venue_qty": 0,
+  "worlds_with_double_exposure": 0,
+  "blocked_at_end": 0,
+  "adopted": 1921,
+  "refusals": 3068,
+  "refusals_that_latched": 0
+ },
+ "faults_plant_retry_same_id": {
+  "worlds": 300,
+  "ticks": 200,
+  "stall_share": 0.1419,
+  "worlds_with_orphaned_venue_qty": 0,
+  "worlds_with_double_exposure": 37,
+  "blocked_at_end": 0,
+  "adopted": 2794,
+  "refusals": 2743,
+  "refusals_that_latched": 0
+ },
+ "dark": {
+  "worlds": 300,
+  "unattended_fills_per_world": 1.5967,
+  "unattended_inside_60s_window": 479,
+  "unattended_after_window": 0,
+  "mode_ticks": 16090,
+  "latches_in_mode": 0
+ },
+ "dark_plant_no_deadman": {
+  "worlds": 300,
+  "unattended_fills_per_world": 2.7267,
+  "unattended_inside_60s_window": 514,
+  "unattended_after_window": 304,
+  "mode_ticks": 16298,
+  "latches_in_mode": 0
+ },
+ "journal": {
+  "incidents": 2,
+  "all_five_answered": 2,
+  "answers": {
+   "lost_submit": {
+    "WHAT": true,
+    "WHEN": true,
+    "WHICH": true,
+    "WHY": true,
+    "BEFORE": true
+   },
+   "crash_mid_decision": {
+    "WHAT": true,
+    "WHEN": true,
+    "WHICH": true,
+    "WHY": true,
+    "BEFORE": true
+   }
+  },
+  "crash_recovered": true,
+  "second_order_after_crash": false,
+  "torn_tail_read": true,
+  "restart": "RESTORED",
+  "after_restart_status": "BLOCKED_BY_LIFECYCLE"
+ },
+ "journal_plant_no_journal": {
+  "incidents": 0,
+  "all_five_answered": 0,
+  "answers": {},
+  "crash_recovered": false,
+  "second_order_after_crash": true,
+  "torn_tail_read": null,
+  "restart": null,
+  "after_restart_status": "ORDER_SUBMITTED"
+ },
+ "precision_stop_z": {
+  "normal": {
+   "premature": 0.0,
+   "claim_holds": 0.9895,
+   "median_n_over_nstar": 1.72
+  },
+  "t3": {
+   "premature": 0.0935,
+   "claim_holds": 0.9895,
+   "median_n_over_nstar": 1.44
+  },
+  "skew": {
+   "premature": 0.0425,
+   "claim_holds": 0.977,
+   "median_n_over_nstar": 1.687
+  }
+ },
+ "precision_plant_stop_at_95": {
+  "normal": {
+   "premature": 0.52,
+   "claim_holds": 0.9435,
+   "median_n_over_nstar": 0.993
+  },
+  "t3": {
+   "premature": 0.7575,
+   "claim_holds": 0.95,
+   "median_n_over_nstar": 0.787
+  },
+  "skew": {
+   "premature": 0.5785,
+   "claim_holds": 0.9115,
+   "median_n_over_nstar": 0.947
+  }
+ },
+ "plants": {
+  "consulted_is_agreed": {
+   "red": true,
+   "twin_quiet": true
+  },
+  "retry_same_id": {
+   "red": true,
+   "twin_quiet": true
+  },
+  "no_deadman": {
+   "red": true,
+   "twin_quiet": true
+  },
+  "no_journal": {
+   "red": true,
+   "twin_quiet": true
+  },
+  "stop_at_95": {
+   "red": true,
+   "twin_quiet": true
+  }
+ },
+ "invariants": {
+  "I1 kraken K2: no strict double send": true,
+  "I2 kraken K2: no STUCK, REWOUND, CRASHED, BLOCKED_FOREVER": true,
+  "I3 faults: no orphaned venue quantity": true,
+  "I4 faults: no double exposure": true,
+  "I5 faults: a refusal latches nothing": true,
+  "I5b faults: no world ends blocked": true,
+  "I6 dark: no unattended fill after the dead-man window": true,
+  "I7 dark: a venue mode never latches": true,
+  "I8 journal: every incident answers all five": true,
+  "I9 journal: crash between intent and reply recovered, no second order": true,
+  "I10 journal: a torn tail is read, not fatal": true,
+  "I11 precision: claim holds >= 0.95 at STOP_Z": true
+ },
+ "verdict": "GREEN \u2014 12/12 invariants; 5 of 5 plants ran RED; 5 of 5 twins quiet"
+}

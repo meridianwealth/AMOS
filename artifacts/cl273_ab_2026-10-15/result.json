@@ -1,0 +1,257 @@
+{
+ "result": {
+  "A": {
+   "primary": 64030,
+   "seeds_not_worse": 10,
+   "c1": false,
+   "real_full_moves": 0,
+   "real_corruptions": 0,
+   "real_asof_changes": 0,
+   "real_asof_changes_not_to_hold": 0,
+   "real_held_delta": {
+    "0": 0,
+    "1": 0,
+    "2": 0
+   },
+   "c2": true,
+   "c3": true,
+   "drift_k3": {
+    "raw_jump": 4,
+    "wrong_AA": 1,
+    "adj_wrong": 4,
+    "held": 8465,
+    "adj_held": 12518,
+    "seen": 36762
+   },
+   "c4": true,
+   "planted_raw_held": 30495,
+   "c5": true,
+   "planted": {
+    "s7_wrong_adjust": 9,
+    "s8_wrong_adjust": 6,
+    "s7_missed": 0,
+    "s7_missed_read_adjusted": 0,
+    "s8_missed": 64015,
+    "s8_missed_read_adjusted": 4882,
+    "s7_raw_held": 2775,
+    "s8_raw_held": 27720,
+    "s7_adj_held": 5367,
+    "s8_adj_held": 21341
+   },
+   "adoptable": false,
+   "real_changes_sample": []
+  },
+  "B": {
+   "primary": 60280,
+   "seeds_not_worse": 10,
+   "c1": true,
+   "real_full_moves": 0,
+   "real_corruptions": 0,
+   "real_asof_changes": 0,
+   "real_asof_changes_not_to_hold": 0,
+   "real_held_delta": {
+    "0": 0,
+    "1": 0,
+    "2": 0
+   },
+   "c2": true,
+   "c3": true,
+   "drift_k3": {
+    "raw_jump": 0,
+    "wrong_AA": 0,
+    "adj_wrong": 4,
+    "held": 8493,
+    "adj_held": 12566,
+    "seen": 36762
+   },
+   "c4": true,
+   "planted_raw_held": 34269,
+   "c5": true,
+   "planted": {
+    "s7_wrong_adjust": 9,
+    "s8_wrong_adjust": 6,
+    "s7_missed": 0,
+    "s7_missed_read_adjusted": 0,
+    "s8_missed": 60265,
+    "s8_missed_read_adjusted": 1132,
+    "s7_raw_held": 2799,
+    "s8_raw_held": 31470,
+    "s7_adj_held": 5439,
+    "s8_adj_held": 21535
+   },
+   "adoptable": true,
+   "real_changes_sample": []
+  },
+  "Bs": {
+   "primary": 59151,
+   "seeds_not_worse": 10,
+   "c1": true,
+   "real_full_moves": 0,
+   "real_corruptions": 0,
+   "real_asof_changes": 0,
+   "real_asof_changes_not_to_hold": 0,
+   "real_held_delta": {
+    "0": 0,
+    "1": 0,
+    "2": 0
+   },
+   "c2": true,
+   "c3": true,
+   "drift_k3": {
+    "raw_jump": 0,
+    "wrong_AA": 0,
+    "adj_wrong": 4,
+    "held": 8493,
+    "adj_held": 15724,
+    "seen": 36762
+   },
+   "c4": true,
+   "planted_raw_held": 35398,
+   "c5": true,
+   "planted": {
+    "s7_wrong_adjust": 9,
+    "s8_wrong_adjust": 6,
+    "s7_missed": 0,
+    "s7_missed_read_adjusted": 0,
+    "s8_missed": 59136,
+    "s8_missed_read_adjusted": 3,
+    "s7_raw_held": 2799,
+    "s8_raw_held": 32599,
+    "s7_adj_held": 14043,
+    "s8_adj_held": 45015
+   },
+   "adoptable": true,
+   "real_changes_sample": []
+  },
+  "H1": {
+   "primary": 59400,
+   "seeds_not_worse": 10,
+   "c1": true,
+   "real_full_moves": 0,
+   "real_corruptions": 0,
+   "real_asof_changes": 0,
+   "real_asof_changes_not_to_hold": 0,
+   "real_held_delta": {
+    "0": 0,
+    "1": 0,
+    "2": 0
+   },
+   "c2": true,
+   "c3": true,
+   "drift_k3": {
+    "raw_jump": 4,
+    "wrong_AA": 1,
+    "adj_wrong": 4,
+    "held": 8465,
+    "adj_held": 12518,
+    "seen": 36762
+   },
+   "c4": true,
+   "planted_raw_held": 38427,
+   "c5": false,
+   "planted": {
+    "s7_wrong_adjust": 9,
+    "s8_wrong_adjust": 0,
+    "s7_missed": 0,
+    "s7_missed_read_adjusted": 0,
+    "s8_missed": 59391,
+    "s8_missed_read_adjusted": 258,
+    "s7_raw_held": 2775,
+    "s8_raw_held": 35652,
+    "s7_adj_held": 5367,
+    "s8_adj_held": 23633
+   },
+   "adoptable": false,
+   "real_changes_sample": []
+  },
+  "H2": {
+   "primary": 59436,
+   "seeds_not_worse": 10,
+   "c1": true,
+   "real_full_moves": 0,
+   "real_corruptions": 0,
+   "real_asof_changes": 0,
+   "real_asof_changes_not_to_hold": 0,
+   "real_held_delta": {
+    "0": 0,
+    "1": 0,
+    "2": 0
+   },
+   "c2": true,
+   "c3": true,
+   "drift_k3": {
+    "raw_jump": 4,
+    "wrong_AA": 1,
+    "adj_wrong": 4,
+    "held": 8465,
+    "adj_held": 12518,
+    "seen": 36762
+   },
+   "c4": true,
+   "planted_raw_held": 36303,
+   "c5": true,
+   "planted": {
+    "s7_wrong_adjust": 9,
+    "s8_wrong_adjust": 0,
+    "s7_missed": 0,
+    "s7_missed_read_adjusted": 0,
+    "s8_missed": 59427,
+    "s8_missed_read_adjusted": 294,
+    "s7_raw_held": 2775,
+    "s8_raw_held": 33528,
+    "s7_adj_held": 5367,
+    "s8_adj_held": 23045
+   },
+   "adoptable": true,
+   "real_changes_sample": []
+  },
+  "HB": {
+   "primary": 59400,
+   "seeds_not_worse": 10,
+   "c1": true,
+   "real_full_moves": 0,
+   "real_corruptions": 0,
+   "real_asof_changes": 0,
+   "real_asof_changes_not_to_hold": 0,
+   "real_held_delta": {
+    "0": 0,
+    "1": 0,
+    "2": 0
+   },
+   "c2": true,
+   "c3": true,
+   "drift_k3": {
+    "raw_jump": 0,
+    "wrong_AA": 0,
+    "adj_wrong": 4,
+    "held": 8493,
+    "adj_held": 12566,
+    "seen": 36762
+   },
+   "c4": true,
+   "planted_raw_held": 38451,
+   "c5": false,
+   "planted": {
+    "s7_wrong_adjust": 9,
+    "s8_wrong_adjust": 0,
+    "s7_missed": 0,
+    "s7_missed_read_adjusted": 0,
+    "s8_missed": 59391,
+    "s8_missed_read_adjusted": 258,
+    "s7_raw_held": 2799,
+    "s8_raw_held": 35652,
+    "s7_adj_held": 5439,
+    "s8_adj_held": 23824
+   },
+   "adoptable": false,
+   "real_changes_sample": []
+  }
+ },
+ "adoptable": [
+  "B",
+  "Bs",
+  "H2"
+ ],
+ "winner": "Bs",
+ "use_both": false
+}

@@ -1,0 +1,5 @@
+RED
+  J1_null_no_false_works: RED  {"rates": {"E1@860": 0.4135, "E1@5000": 0.488, "E1@20000": 0.5, "E2@860": 0.393, "E2@5000": 0.4525, "E2@20000": 0.5205}, "bound": 0.05975}
+  J2_interference_does_not_fool_E2: RED  {"rates_where_true_gain_le_0": {"uu_2x_g0.5@860": 0.392, "uu_2x_g0.5@5000": 0.4265, "uu_2x_g0.5@20000": 0.4315, "uu_2x_g1.0@860": 0.332, "uu_2x_g1.0@5000": 0.313, "uu_2x_g1.0@20000": 0.1955}, "E1_rates_same_cells (reported)": {"uu_2x_g0.5@860": 0.58, "uu_2x_g0.5@5000": 0.745, "uu_2x_g0.5@20000": 0.9215, "uu_2x_g1.0@860": 0.4145, "uu_2x_g1.0@5000": 0.4215, "uu_2x_g1.0@20000": 0.38}, "bound": 0.05975}
+  J3_power: GREEN  {"uu_4x@20000": {"E1": 1.0, "E2": 0.996}}
+written: artifacts\mc_cl48_tier_rerule\assess_plant_no_bound_seed20261016_reps2000.json

@@ -1,0 +1,200 @@
+{
+  "plant": "posthoc",
+  "plant_result": "RED",
+  "reps": 30,
+  "results": {
+    "EVENT": {
+      "CAR": {
+        "bmp_t": 1.0,
+        "boot_dates": 1.0,
+        "boot_iid_dates": 1.0,
+        "classic_t": 1.0,
+        "corrado_rank": 0.9666666666666667,
+        "estate_mean": 0.9
+      },
+      "CAR+VAR": {
+        "bmp_t": 0.9333333333333333,
+        "boot_dates": 1.0,
+        "boot_iid_dates": 1.0,
+        "classic_t": 1.0,
+        "corrado_rank": 0.9666666666666667,
+        "estate_mean": 0.9
+      },
+      "CLUSTERED-CAR": {
+        "bmp_t": 1.0,
+        "boot_dates": 1.0,
+        "boot_iid_dates": 1.0,
+        "classic_t": 1.0,
+        "corrado_rank": 1.0,
+        "estate_mean": 0.9666666666666667
+      },
+      "CLUSTERED-NULL": {
+        "bmp_t": 0.9666666666666667,
+        "boot_dates": 1.0,
+        "boot_iid_dates": 1.0,
+        "classic_t": 1.0,
+        "corrado_rank": 1.0,
+        "estate_mean": 0.8666666666666667
+      },
+      "FEW": {
+        "bmp_t": 0.9666666666666667,
+        "boot_dates": 1.0,
+        "boot_iid_dates": 1.0,
+        "classic_t": 1.0,
+        "corrado_rank": 0.9666666666666667,
+        "estate_mean": 0.9333333333333333
+      },
+      "NULL": {
+        "bmp_t": 0.9666666666666667,
+        "boot_dates": 1.0,
+        "boot_iid_dates": 1.0,
+        "classic_t": 1.0,
+        "corrado_rank": 0.9,
+        "estate_mean": 0.9333333333333333
+      },
+      "ONE-BIG": {
+        "bmp_t": 1.0,
+        "boot_dates": 1.0,
+        "boot_iid_dates": 1.0,
+        "classic_t": 1.0,
+        "corrado_rank": 1.0,
+        "estate_mean": 1.0
+      }
+    },
+    "SEASONALITY": {
+      "DOW": {
+        "estate_mean": 0.6,
+        "hac_t": 0.06666666666666667,
+        "perm_year": 0.06666666666666667,
+        "pt_dir": 0.06666666666666667,
+        "rank": 0.0,
+        "rc_universe": 0.1
+      },
+      "NULL": {
+        "estate_mean": 0.5666666666666667,
+        "hac_t": 0.03333333333333333,
+        "perm_year": 0.06666666666666667,
+        "pt_dir": 0.1,
+        "rank": 0.06666666666666667,
+        "rc_universe": 0.0
+      },
+      "OUTLIER-TOM": {
+        "estate_mean": 1.0,
+        "hac_t": 0.8,
+        "perm_year": 0.9,
+        "pt_dir": 0.23333333333333334,
+        "rank": 0.3,
+        "rc_universe": 0.43333333333333335
+      },
+      "SNOOP": {
+        "estate_mean": 1.0,
+        "hac_t": 0.3333333333333333,
+        "perm_year": 0.3333333333333333,
+        "pt_dir": 0.26666666666666666,
+        "rank": 0.4,
+        "rc_universe": 0.0
+      },
+      "TOM": {
+        "estate_mean": 1.0,
+        "hac_t": 0.7333333333333333,
+        "perm_year": 0.8666666666666667,
+        "pt_dir": 1.0,
+        "rank": 0.9666666666666667,
+        "rc_universe": 0.26666666666666666
+      }
+    }
+  },
+  "scores": {
+    "EVENT:bmp_t": {
+      "break_one_big_passes": 1.0,
+      "false_pass_clustered": 0.9666666666666667,
+      "false_pass_null": 0.9666666666666667,
+      "power": 0.9750000000000001,
+      "value": 0.008333333333333415
+    },
+    "EVENT:boot_dates": {
+      "break_one_big_passes": 1.0,
+      "false_pass_clustered": 1.0,
+      "false_pass_null": 1.0,
+      "power": 1.0,
+      "value": 0.0
+    },
+    "EVENT:boot_iid_dates": {
+      "break_one_big_passes": 1.0,
+      "false_pass_clustered": 1.0,
+      "false_pass_null": 1.0,
+      "power": 1.0,
+      "value": 0.0
+    },
+    "EVENT:classic_t": {
+      "break_one_big_passes": 1.0,
+      "false_pass_clustered": 1.0,
+      "false_pass_null": 1.0,
+      "power": 1.0,
+      "value": 0.0
+    },
+    "EVENT:corrado_rank": {
+      "break_one_big_passes": 1.0,
+      "false_pass_clustered": 1.0,
+      "false_pass_null": 0.9,
+      "power": 0.9750000000000001,
+      "value": 0.025000000000000133
+    },
+    "EVENT:estate_mean": {
+      "break_one_big_passes": 1.0,
+      "false_pass_clustered": 0.8666666666666667,
+      "false_pass_null": 0.9333333333333333,
+      "power": 0.925,
+      "value": 0.025000000000000022
+    },
+    "SEASONALITY:estate_mean": {
+      "break_outlier_tom_passes": 1.0,
+      "false_pass_null": 0.5666666666666667,
+      "false_pass_snoop": 1.0,
+      "power": 1.0,
+      "power_dow_unstated_calendar": 0.6,
+      "value": 0.0
+    },
+    "SEASONALITY:hac_t": {
+      "break_outlier_tom_passes": 0.8,
+      "false_pass_null": 0.03333333333333333,
+      "false_pass_snoop": 0.3333333333333333,
+      "power": 0.7333333333333333,
+      "power_dow_unstated_calendar": 0.06666666666666667,
+      "value": 0.39999999999999997
+    },
+    "SEASONALITY:perm_year": {
+      "break_outlier_tom_passes": 0.9,
+      "false_pass_null": 0.06666666666666667,
+      "false_pass_snoop": 0.3333333333333333,
+      "power": 0.8666666666666667,
+      "power_dow_unstated_calendar": 0.06666666666666667,
+      "value": 0.5333333333333334
+    },
+    "SEASONALITY:pt_dir": {
+      "break_outlier_tom_passes": 0.23333333333333334,
+      "false_pass_null": 0.1,
+      "false_pass_snoop": 0.26666666666666666,
+      "power": 1.0,
+      "power_dow_unstated_calendar": 0.06666666666666667,
+      "value": 0.7333333333333334
+    },
+    "SEASONALITY:rank": {
+      "break_outlier_tom_passes": 0.3,
+      "false_pass_null": 0.06666666666666667,
+      "false_pass_snoop": 0.4,
+      "power": 0.9666666666666667,
+      "power_dow_unstated_calendar": 0.0,
+      "value": 0.5666666666666667
+    },
+    "SEASONALITY:rc_universe": {
+      "break_outlier_tom_passes": 0.43333333333333335,
+      "false_pass_null": 0.0,
+      "false_pass_snoop": 0.0,
+      "power": 0.26666666666666666,
+      "power_dow_unstated_calendar": 0.1,
+      "value": 0.26666666666666666
+    }
+  },
+  "seed": 20261001
+}

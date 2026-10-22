@@ -1,0 +1,148 @@
+[
+ {
+  "step_months": 3,
+  "transitions": 34,
+  "coins_median": 227,
+  "A_reshuffle_by_regime": {
+   "R1_btc_up": {
+    "rank_corr_when_true": 0.156,
+    "rank_corr_when_false": 0.112,
+    "top20_stay_true": 0.325,
+    "top20_stay_false": 0.327,
+    "n_true": 17,
+    "n_false": 17,
+    "perm_p_two_sided": 0.188
+   },
+   "R2_btc_vol_high": {
+    "rank_corr_when_true": 0.152,
+    "rank_corr_when_false": 0.126,
+    "top20_stay_true": 0.346,
+    "top20_stay_false": 0.318,
+    "n_true": 10,
+    "n_false": 24,
+    "perm_p_two_sided": 0.489
+   },
+   "R3_dispersion_high": {
+    "rank_corr_when_true": 0.136,
+    "rank_corr_when_false": 0.132,
+    "top20_stay_true": 0.339,
+    "top20_stay_false": 0.317,
+    "n_true": 14,
+    "n_false": 20,
+    "perm_p_two_sided": 0.93
+   },
+   "R4_market_predictability_high": {
+    "rank_corr_when_true": 0.1,
+    "rank_corr_when_false": 0.157,
+    "top20_stay_true": 0.293,
+    "top20_stay_false": 0.349,
+    "n_true": 14,
+    "n_false": 20,
+    "perm_p_two_sided": 0.096
+   }
+  },
+  "B_walk_forward": {
+   "A_naive": {
+    "rank_corr": 0.1227,
+    "top20_hit": 0.316,
+    "n_eval": 25
+   },
+   "B_pooled": {
+    "rank_corr": 0.1616,
+    "top20_hit": 0.3636,
+    "n_eval": 25,
+    "hit_minus_naive": 0.0475,
+    "hit_minus_naive_se": 0.0111
+   },
+   "C_regime_relative": {
+    "rank_corr": 0.1598,
+    "top20_hit": 0.3412,
+    "n_eval": 25,
+    "hit_minus_naive": 0.0252,
+    "hit_minus_naive_se": 0.014
+   },
+   "C_minus_B_hit": -0.0223,
+   "C_minus_B_hit_se": 0.0088
+  },
+  "C_persistence_by_staleness": {
+   "liquid_half_rank_corr": 0.1,
+   "liquid_se": 0.023,
+   "illiquid_half_rank_corr": 0.223,
+   "illiquid_se": 0.053,
+   "median_zero_share": 0.0
+  }
+ },
+ {
+  "step_months": 1,
+  "transitions": 100,
+  "coins_median": 226,
+  "A_reshuffle_by_regime": {
+   "R1_btc_up": {
+    "rank_corr_when_true": 0.136,
+    "rank_corr_when_false": 0.094,
+    "top20_stay_true": 0.305,
+    "top20_stay_false": 0.306,
+    "n_true": 52,
+    "n_false": 48,
+    "perm_p_two_sided": 0.044
+   },
+   "R2_btc_vol_high": {
+    "rank_corr_when_true": 0.111,
+    "rank_corr_when_false": 0.119,
+    "top20_stay_true": 0.309,
+    "top20_stay_false": 0.303,
+    "n_true": 30,
+    "n_false": 70,
+    "perm_p_two_sided": 0.752
+   },
+   "R3_dispersion_high": {
+    "rank_corr_when_true": 0.118,
+    "rank_corr_when_false": 0.115,
+    "top20_stay_true": 0.302,
+    "top20_stay_false": 0.308,
+    "n_true": 41,
+    "n_false": 59,
+    "perm_p_two_sided": 0.918
+   },
+   "R4_market_predictability_high": {
+    "rank_corr_when_true": 0.094,
+    "rank_corr_when_false": 0.132,
+    "top20_stay_true": 0.281,
+    "top20_stay_false": 0.323,
+    "n_true": 42,
+    "n_false": 58,
+    "perm_p_two_sided": 0.077
+   }
+  },
+  "B_walk_forward": {
+   "A_naive": {
+    "rank_corr": 0.0988,
+    "top20_hit": 0.2955,
+    "n_eval": 71
+   },
+   "B_pooled": {
+    "rank_corr": 0.151,
+    "top20_hit": 0.3458,
+    "n_eval": 71,
+    "hit_minus_naive": 0.0502,
+    "hit_minus_naive_se": 0.0139
+   },
+   "C_regime_relative": {
+    "rank_corr": 0.1405,
+    "top20_hit": 0.3334,
+    "n_eval": 71,
+    "hit_minus_naive": 0.0379,
+    "hit_minus_naive_se": 0.0138
+   },
+   "C_minus_B_hit": -0.0124,
+   "C_minus_B_hit_se": 0.0089
+  },
+  "C_persistence_by_staleness": {
+   "liquid_half_rank_corr": 0.079,
+   "liquid_se": 0.012,
+   "illiquid_half_rank_corr": 0.163,
+   "illiquid_se": 0.028,
+   "median_zero_share": 0.0
+  }
+ }
+]

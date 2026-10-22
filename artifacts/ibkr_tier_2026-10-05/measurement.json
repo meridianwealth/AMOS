@@ -1,0 +1,19 @@
+{
+ "recorded_on": "2026-10-05",
+ "account": "U24529019 (Meridian Wealth Limited, GBP)",
+ "instrument": "ISUS conid 59731455 ISHARES MSCI USA ISLAMIC [LSEETF], currency GBP",
+ "method": "IBKR Client Portal /iserver/account/{acct}/orders/whatif - PREVIEW ONLY. No order was placed and the live orders endpoint was never called.",
+ "share_price_gbp": 83.08,
+ "share_price_provenance": "DERIVED FROM THE BROKER'S OWN RESPONSE: amount reads '830.80 GBP (10 Shares)'. Not taken from the market-data snapshot, whose field 31 reads 'C8308.00' - that is PENCE and the 'C' prefix means PREVIOUS CLOSE.",
+ "settled_cash_gbp": 4987.67,
+ "settled_cash_provenance": "the whatif error returned on qty 100: 'Available settled cash converted to base: 4987.67 GBP Cash needed for this order and other pending orders: 8745.69 GBP'",
+ "commission_measured": {
+  "qty 1, notional GBP 83.08": "1.00 ... 1.06 GBP",
+  "qty 10, notional GBP 830.80": "1.00 ... 1.06 GBP"
+ },
+ "commission_reading": "At both sizes the GBP 1.00 per-order MINIMUM binds: 5 bps of 830.80 is 0.42, well under 1.00. IBKR returns a RANGE, not a point - '1.00 ... 1.06' - which the registry's single scalar cannot express.",
+ "what_is_still_missing": "a commission ABOVE the minimum, which is what fixes the RATE. 5 bps overtakes GBP 1.00 at notional 2000, i.e. qty >= 25 at 83.08. That is inside the 4987.67 cash limit (qty 59 = 4901.72). Attempted at qty 6..59 and LOST TO SESSION EXPIRY - every body came back empty and auth/status then read 401. isus_ladder.json holds those empty rows deliberately, as the record of the attempt.",
+ "sell_side": "every SELL preview returns an em-dash commission. No ISUS position is held, so a SELL is a SHORT - the preview reports position -1 and initial margin 166 but no commission. A sell-side figure needs a position first.",
+ "refusal_cause": "qty 100+ was refused for CASH, never for size - so the measurable range is bounded by the account balance, not by the venue.",
+ "defect_found": "scripts/ibkr_cost_preview.py cannot size any LSE instrument. Its last_price() reads snapshot field 31 through _num(), which returns None on 'C8308.00' because of the 'C' prefix, so it raises 'no last price in the snapshot; cannot size'. AND if the prefix were merely stripped the price would be read as 8308 POUNDS rather than 83.08, making every sized quantity 100x too small - and at 100x too small the per-order minimum dominates, which is precisely the term being measured. Filed rather than patched mid-session."
+}

@@ -1,0 +1,21 @@
+UU NONE PATH — per world, 30 reps, K=199
+world        sweep  batt  sw|bt  NONE A  ok A  NONE B  ok B
+NULL           17%    3%    20%      0%    —       0%    — 
+GARCH          10%    7%    17%      0%    —      50%    — 
+BOUNCE          0%   33%    33%     20%    —      10%    — 
+REAL           13%   47%    50%      7%    —      43%    — 
+TREND          23%    0%    23%      —     —       —     — 
+REVERT-OU      23%   77%    83%     13%   78%      9%   74%
+TOM           100%   13%   100%     25%   75%      0%  100%
+BREAKOUT      100%  100%   100%     47%   47%      3%   80%
+DOW            23%    7%    30%     50%    0%    100%    0%
+AR1            27%   90%    93%     22%   63%      7%   81%
+CYCLE-11       10%  100%   100%     97%   97%     23%   23%
+VOL-COND      100%  100%   100%     13%   13%    100%  100%
+TWO-LAG         7%   30%    37%     56%   56%    100%  100%
+VOLUME-REV      0%   67%    67%     65%   65%     30%   30%
+SKEW-COND      97%   97%    97%     17%   17%     17%   17%
+LEADLAG         3%   73%    73%     18%   18%     86%   86%
+
+SUMMARY {"outside_none_A": 0.496, "outside_none_B": 0.541, "invocab_false_none_A": 0.314, "invocab_false_none_B": 0.239, "null_any_lead": 0.144, "recall_sweep_all_structured": 0.428, "recall_sweep_or_battery": 0.753, "recall_sweep_outside": 0.427, "recall_sweep_or_battery_outside": 0.8}
+artifact: artifacts/mc_uu_none_path.json

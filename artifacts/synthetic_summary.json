@@ -1,0 +1,62 @@
+{
+  "market_manifest_items": 8,
+  "stats": {
+    "days": 30,
+    "trades": 4500,
+    "fill_fail": 331,
+    "partials": 852,
+    "net_mean_bps": -8.671842797117128,
+    "stress_end": 1.043,
+    "fill_fail_rate": 0.07355555555555555,
+    "partial_rate": 0.18933333333333333
+  },
+  "splits": [
+    [
+      642,
+      1284
+    ],
+    [
+      1284,
+      1926
+    ],
+    [
+      1926,
+      2568
+    ],
+    [
+      2568,
+      3210
+    ],
+    [
+      3210,
+      3852
+    ],
+    [
+      3852,
+      4494
+    ]
+  ],
+  "shadow": [
+    {
+      "variant": "Shadow_2_ExecTight",
+      "delta_pwc_total": 0.01,
+      "delta_dd": -0.002,
+      "discipline": 95,
+      "eligible": false
+    },
+    {
+      "variant": "Shadow_3_NoTradeAlpha",
+      "delta_pwc_total": 0.01,
+      "delta_dd": -0.002,
+      "discipline": 95,
+      "eligible": false
+    },
+    {
+      "variant": "Shadow_4_BurstSelective",
+      "delta_pwc_total": 0.01,
+      "delta_dd": -0.002,
+      "discipline": 95,
+      "eligible": false
+    }
+  ]
+}

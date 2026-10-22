@@ -1,0 +1,6 @@
+SR after -0.5 k= 1: P(ABSENT by 5y) 0.011  by 10y 0.067  median infy
+SR after -0.5 k= 3: P(ABSENT by 5y) 0.022  by 10y 0.188  median infy
+SR after -0.5 k=10: P(ABSENT by 5y) 0.045  by 10y 0.435  median infy
+SR after -1.0 k= 1: P(ABSENT by 5y) 0.057  by 10y 0.392  median infy
+SR after -1.0 k= 3: P(ABSENT by 5y) 0.194  by 10y 0.876  median 6.9y
+SR after -1.0 k=10: P(ABSENT by 5y) 0.504  by 10y 0.998  median 5.0y

@@ -1,0 +1,804 @@
+{
+ "2026-10-13/real5/k=3": {
+  "AMD": {
+   "dER": -0.0001,
+   "dREP": 0.0002,
+   "stale_through": "2026-10-09",
+   "fresh_through": "2026-10-12"
+  },
+  "BTC": {
+   "dER": -0.0019,
+   "dREP": -0.0003,
+   "stale_through": "2026-10-09",
+   "fresh_through": "2026-10-12"
+  },
+  "EURUSD": {
+   "dER": 0.0002,
+   "dREP": 0.0001,
+   "stale_through": "2026-10-09",
+   "fresh_through": "2026-10-12"
+  },
+  "SPY": {
+   "dER": -0.0007,
+   "dREP": -0.0002,
+   "stale_through": "2026-10-09",
+   "fresh_through": "2026-10-12"
+  },
+  "XAUUSD": {
+   "dER": 0.0005,
+   "dREP": 0.0,
+   "stale_through": "2026-10-09",
+   "fresh_through": "2026-10-12"
+  }
+ },
+ "2026-10-13/real5/k=5": {
+  "AMD": {
+   "dER": -0.0001,
+   "dREP": -0.0,
+   "stale_through": "2026-10-07",
+   "fresh_through": "2026-10-12"
+  },
+  "BTC": {
+   "dER": -0.0031,
+   "dREP": -0.0005,
+   "stale_through": "2026-10-07",
+   "fresh_through": "2026-10-12"
+  },
+  "EURUSD": {
+   "dER": 0.0003,
+   "dREP": 0.0002,
+   "stale_through": "2026-10-07",
+   "fresh_through": "2026-10-12"
+  },
+  "SPY": {
+   "dER": -0.0007,
+   "dREP": -0.0001,
+   "stale_through": "2026-10-07",
+   "fresh_through": "2026-10-12"
+  },
+  "XAUUSD": {
+   "dER": 0.0015,
+   "dREP": -0.0003,
+   "stale_through": "2026-10-07",
+   "fresh_through": "2026-10-12"
+  }
+ },
+ "2026-10-13/real5/k=7": {
+  "AMD": {
+   "dER": 0.0002,
+   "dREP": 0.0002,
+   "stale_through": "2026-10-05",
+   "fresh_through": "2026-10-12"
+  },
+  "BTC": {
+   "dER": -0.0041,
+   "dREP": -0.0007,
+   "stale_through": "2026-10-05",
+   "fresh_through": "2026-10-12"
+  },
+  "EURUSD": {
+   "dER": 0.0005,
+   "dREP": -0.0,
+   "stale_through": "2026-10-05",
+   "fresh_through": "2026-10-12"
+  },
+  "SPY": {
+   "dER": -0.0007,
+   "dREP": -0.0,
+   "stale_through": "2026-10-05",
+   "fresh_through": "2026-10-12"
+  },
+  "XAUUSD": {
+   "dER": 0.0026,
+   "dREP": -0.0006,
+   "stale_through": "2026-10-05",
+   "fresh_through": "2026-10-12"
+  }
+ },
+ "2026-10-13/real5/k=10": {
+  "AMD": {
+   "dER": 0.0002,
+   "dREP": 0.0002,
+   "stale_through": "2026-10-02",
+   "fresh_through": "2026-10-12"
+  },
+  "BTC": {
+   "dER": -0.0059,
+   "dREP": -0.0009,
+   "stale_through": "2026-10-02",
+   "fresh_through": "2026-10-12"
+  },
+  "EURUSD": {
+   "dER": 0.0003,
+   "dREP": -0.0005,
+   "stale_through": "2026-10-02",
+   "fresh_through": "2026-10-12"
+  },
+  "SPY": {
+   "dER": -0.0004,
+   "dREP": 0.0002,
+   "stale_through": "2026-10-02",
+   "fresh_through": "2026-10-12"
+  },
+  "XAUUSD": {
+   "dER": 0.0028,
+   "dREP": -0.0006,
+   "stale_through": "2026-10-02",
+   "fresh_through": "2026-10-12"
+  }
+ },
+ "2026-10-13/real5/k=14": {
+  "AMD": {
+   "dER": 0.0003,
+   "dREP": 0.0006,
+   "stale_through": "2026-09-28",
+   "fresh_through": "2026-10-12"
+  },
+  "BTC": {
+   "dER": -0.0111,
+   "dREP": -0.0018,
+   "stale_through": "2026-09-28",
+   "fresh_through": "2026-10-12"
+  },
+  "EURUSD": {
+   "dER": 0.0007,
+   "dREP": -0.0008,
+   "stale_through": "2026-09-28",
+   "fresh_through": "2026-10-12"
+  },
+  "SPY": {
+   "dER": -0.0003,
+   "dREP": 0.0001,
+   "stale_through": "2026-09-28",
+   "fresh_through": "2026-10-12"
+  },
+  "XAUUSD": {
+   "dER": 0.0036,
+   "dREP": -0.0007,
+   "stale_through": "2026-09-28",
+   "fresh_through": "2026-10-12"
+  }
+ },
+ "2026-10-13/real5/k=30": {
+  "AMD": {
+   "dER": 0.0009,
+   "dREP": -0.0005,
+   "stale_through": "2026-09-11",
+   "fresh_through": "2026-10-12"
+  },
+  "BTC": {
+   "dER": -0.0009,
+   "dREP": -0.0072,
+   "stale_through": "2026-09-12",
+   "fresh_through": "2026-10-12"
+  },
+  "EURUSD": {
+   "dER": -0.0003,
+   "dREP": -0.0016,
+   "stale_through": "2026-09-12",
+   "fresh_through": "2026-10-12"
+  },
+  "SPY": {
+   "dER": -0.0021,
+   "dREP": -0.0003,
+   "stale_through": "2026-09-11",
+   "fresh_through": "2026-10-12"
+  },
+  "XAUUSD": {
+   "dER": -0.0018,
+   "dREP": -0.0014,
+   "stale_through": "2026-09-12",
+   "fresh_through": "2026-10-12"
+  }
+ },
+ "2026-10-13/real5/k=42": {
+  "AMD": {
+   "dER": 0.0054,
+   "dREP": 0.0005,
+   "stale_through": "2026-08-31",
+   "fresh_through": "2026-10-12"
+  },
+  "BTC": {
+   "dER": -0.0023,
+   "dREP": -0.0073,
+   "stale_through": "2026-08-31",
+   "fresh_through": "2026-10-12"
+  },
+  "EURUSD": {
+   "dER": -0.0011,
+   "dREP": -0.0019,
+   "stale_through": "2026-08-31",
+   "fresh_through": "2026-10-12"
+  },
+  "SPY": {
+   "dER": -0.003,
+   "dREP": -0.0009,
+   "stale_through": "2026-08-31",
+   "fresh_through": "2026-10-12"
+  },
+  "XAUUSD": {
+   "dER": -0.0088,
+   "dREP": -0.0021,
+   "stale_through": "2026-08-31",
+   "fresh_through": "2026-10-12"
+  }
+ },
+ "2026-10-13/full/k=3": {
+  "AMD": {
+   "dER": 0.0011,
+   "dREP": 0.0003,
+   "stale_through": "2026-10-09",
+   "fresh_through": "2026-10-12"
+  },
+  "BTC": {
+   "dER": 0.0001,
+   "dREP": 0.0002,
+   "stale_through": "2026-10-09",
+   "fresh_through": "2026-10-12"
+  },
+  "EURUSD": {
+   "dER": 0.0008,
+   "dREP": -0.0001,
+   "stale_through": "2026-10-09",
+   "fresh_through": "2026-10-12"
+  },
+  "SPY": {
+   "dER": -0.0019,
+   "dREP": -0.0003,
+   "stale_through": "2026-10-09",
+   "fresh_through": "2026-10-12"
+  },
+  "XAUUSD": {
+   "dER": 0.0008,
+   "dREP": 0.0,
+   "stale_through": "2026-10-09",
+   "fresh_through": "2026-10-12"
+  }
+ },
+ "2026-10-13/full/k=5": {
+  "AMD": {
+   "dER": 0.0016,
+   "dREP": -0.0003,
+   "stale_through": "2026-10-07",
+   "fresh_through": "2026-10-12"
+  },
+  "BTC": {
+   "dER": -0.0001,
+   "dREP": 0.0003,
+   "stale_through": "2026-10-07",
+   "fresh_through": "2026-10-12"
+  },
+  "EURUSD": {
+   "dER": 0.0014,
+   "dREP": -0.0001,
+   "stale_through": "2026-10-07",
+   "fresh_through": "2026-10-12"
+  },
+  "SPY": {
+   "dER": -0.002,
+   "dREP": -0.0005,
+   "stale_through": "2026-10-07",
+   "fresh_through": "2026-10-12"
+  },
+  "XAUUSD": {
+   "dER": 0.0035,
+   "dREP": 0.0001,
+   "stale_through": "2026-10-07",
+   "fresh_through": "2026-10-12"
+  }
+ },
+ "2026-10-13/full/k=7": {
+  "AMD": {
+   "dER": 0.0015,
+   "dREP": -0.0004,
+   "stale_through": "2026-10-05",
+   "fresh_through": "2026-10-12"
+  },
+  "BTC": {
+   "dER": -0.0009,
+   "dREP": 0.0002,
+   "stale_through": "2026-10-05",
+   "fresh_through": "2026-10-12"
+  },
+  "EURUSD": {
+   "dER": 0.0017,
+   "dREP": -0.0003,
+   "stale_through": "2026-10-05",
+   "fresh_through": "2026-10-12"
+  },
+  "SPY": {
+   "dER": -0.0025,
+   "dREP": -0.0006,
+   "stale_through": "2026-10-05",
+   "fresh_through": "2026-10-12"
+  },
+  "XAUUSD": {
+   "dER": 0.0068,
+   "dREP": 0.0001,
+   "stale_through": "2026-10-05",
+   "fresh_through": "2026-10-12"
+  }
+ },
+ "2026-10-13/full/k=10": {
+  "AMD": {
+   "dER": 0.0016,
+   "dREP": -0.0004,
+   "stale_through": "2026-10-02",
+   "fresh_through": "2026-10-12"
+  },
+  "BTC": {
+   "dER": -0.004,
+   "dREP": 0.0002,
+   "stale_through": "2026-10-02",
+   "fresh_through": "2026-10-12"
+  },
+  "EURUSD": {
+   "dER": 0.0017,
+   "dREP": -0.0013,
+   "stale_through": "2026-10-02",
+   "fresh_through": "2026-10-12"
+  },
+  "SPY": {
+   "dER": -0.0027,
+   "dREP": -0.0006,
+   "stale_through": "2026-10-02",
+   "fresh_through": "2026-10-12"
+  },
+  "XAUUSD": {
+   "dER": 0.0069,
+   "dREP": 0.0,
+   "stale_through": "2026-10-02",
+   "fresh_through": "2026-10-12"
+  }
+ },
+ "2026-10-13/full/k=14": {
+  "AMD": {
+   "dER": 0.0033,
+   "dREP": -0.0004,
+   "stale_through": "2026-09-28",
+   "fresh_through": "2026-10-12"
+  },
+  "BTC": {
+   "dER": -0.006,
+   "dREP": -0.0032,
+   "stale_through": "2026-09-28",
+   "fresh_through": "2026-10-12"
+  },
+  "EURUSD": {
+   "dER": 0.0025,
+   "dREP": -0.0017,
+   "stale_through": "2026-09-28",
+   "fresh_through": "2026-10-12"
+  },
+  "SPY": {
+   "dER": -0.0038,
+   "dREP": -0.0004,
+   "stale_through": "2026-09-28",
+   "fresh_through": "2026-10-12"
+  },
+  "XAUUSD": {
+   "dER": 0.012,
+   "dREP": 0.0005,
+   "stale_through": "2026-09-28",
+   "fresh_through": "2026-10-12"
+  }
+ },
+ "2026-10-13/full/k=30": {
+  "AMD": {
+   "dER": 0.0077,
+   "dREP": -0.0054,
+   "stale_through": "2026-09-11",
+   "fresh_through": "2026-10-12"
+  },
+  "BTC": {
+   "dER": -0.0337,
+   "dREP": -0.0352,
+   "stale_through": "2026-09-12",
+   "fresh_through": "2026-10-12"
+  },
+  "EURUSD": {
+   "dER": 0.0022,
+   "dREP": -0.0021,
+   "stale_through": "2026-09-12",
+   "fresh_through": "2026-10-12"
+  },
+  "SPY": {
+   "dER": -0.005,
+   "dREP": -0.0004,
+   "stale_through": "2026-09-11",
+   "fresh_through": "2026-10-12"
+  },
+  "XAUUSD": {
+   "dER": 0.001,
+   "dREP": -0.4539,
+   "stale_through": "2026-09-12",
+   "fresh_through": "2026-10-12"
+  }
+ },
+ "2026-10-13/full/k=42": {
+  "AMD": {
+   "dER": 0.0027,
+   "dREP": -0.0052,
+   "stale_through": "2026-08-31",
+   "fresh_through": "2026-10-12"
+  },
+  "BTC": {
+   "dER": -0.0394,
+   "dREP": -0.0365,
+   "stale_through": "2026-08-31",
+   "fresh_through": "2026-10-12"
+  },
+  "EURUSD": {
+   "dER": 0.0004,
+   "dREP": -0.0022,
+   "stale_through": "2026-08-31",
+   "fresh_through": "2026-10-12"
+  },
+  "SPY": {
+   "dER": -0.0051,
+   "dREP": 0.0002,
+   "stale_through": "2026-08-31",
+   "fresh_through": "2026-10-12"
+  },
+  "XAUUSD": {
+   "dER": -0.0258,
+   "dREP": -0.4528,
+   "stale_through": "2026-08-31",
+   "fresh_through": "2026-10-12"
+  }
+ },
+ "2025-10-13/real5/k=7": {
+  "AMD": {
+   "dER": 0.0209,
+   "dREP": 0.0108,
+   "stale_through": "2025-10-03",
+   "fresh_through": "2025-10-10"
+  },
+  "BTC": {
+   "dER": 0.0001,
+   "dREP": -0.0005,
+   "stale_through": "2025-10-05",
+   "fresh_through": "2025-10-12"
+  },
+  "EURUSD": {
+   "dER": -0.0007,
+   "dREP": 0.0007,
+   "stale_through": "2025-10-04",
+   "fresh_through": "2025-10-11"
+  },
+  "SPY": {
+   "dER": 0.0007,
+   "dREP": 0.0011,
+   "stale_through": "2025-10-03",
+   "fresh_through": "2025-10-10"
+  },
+  "XAUUSD": {
+   "dER": 0.0027,
+   "dREP": -0.0011,
+   "stale_through": "2025-10-05",
+   "fresh_through": "2025-10-12"
+  }
+ },
+ "2025-10-13/real5/k=14": {
+  "AMD": {
+   "dER": 0.0216,
+   "dREP": 0.0112,
+   "stale_through": "2025-09-26",
+   "fresh_through": "2025-10-10"
+  },
+  "BTC": {
+   "dER": -0.0,
+   "dREP": -0.0002,
+   "stale_through": "2025-09-28",
+   "fresh_through": "2025-10-12"
+  },
+  "EURUSD": {
+   "dER": -0.0012,
+   "dREP": 0.0016,
+   "stale_through": "2025-09-27",
+   "fresh_through": "2025-10-11"
+  },
+  "SPY": {
+   "dER": 0.0007,
+   "dREP": 0.001,
+   "stale_through": "2025-09-26",
+   "fresh_through": "2025-10-10"
+  },
+  "XAUUSD": {
+   "dER": 0.0046,
+   "dREP": -0.0013,
+   "stale_through": "2025-09-28",
+   "fresh_through": "2025-10-12"
+  }
+ },
+ "2025-10-13/real5/k=42": {
+  "AMD": {
+   "dER": 0.0211,
+   "dREP": 0.0148,
+   "stale_through": "2025-08-29",
+   "fresh_through": "2025-10-10"
+  },
+  "BTC": {
+   "dER": -0.0001,
+   "dREP": -0.0004,
+   "stale_through": "2025-08-31",
+   "fresh_through": "2025-10-12"
+  },
+  "EURUSD": {
+   "dER": -0.0022,
+   "dREP": -0.0,
+   "stale_through": "2025-08-30",
+   "fresh_through": "2025-10-11"
+  },
+  "SPY": {
+   "dER": -0.0007,
+   "dREP": -0.004,
+   "stale_through": "2025-08-29",
+   "fresh_through": "2025-10-10"
+  },
+  "XAUUSD": {
+   "dER": 0.0136,
+   "dREP": -0.0019,
+   "stale_through": "2025-08-31",
+   "fresh_through": "2025-10-12"
+  }
+ },
+ "2025-10-13/full/k=7": {
+  "AMD": {
+   "dER": 0.0957,
+   "dREP": 0.0908,
+   "stale_through": "2025-10-03",
+   "fresh_through": "2025-10-10"
+  },
+  "BTC": {
+   "dER": 0.0007,
+   "dREP": -0.0023,
+   "stale_through": "2025-10-05",
+   "fresh_through": "2025-10-12"
+  },
+  "EURUSD": {
+   "dER": -0.0028,
+   "dREP": 0.499,
+   "stale_through": "2025-10-04",
+   "fresh_through": "2025-10-11"
+  },
+  "SPY": {
+   "dER": 0.0119,
+   "dREP": 0.0052,
+   "stale_through": "2025-10-03",
+   "fresh_through": "2025-10-10"
+  },
+  "XAUUSD": {
+   "dER": 0.0031,
+   "dREP": 0.0021,
+   "stale_through": "2025-10-05",
+   "fresh_through": "2025-10-12"
+  }
+ },
+ "2025-10-13/full/k=14": {
+  "AMD": {
+   "dER": 0.0979,
+   "dREP": 0.0936,
+   "stale_through": "2025-09-26",
+   "fresh_through": "2025-10-10"
+  },
+  "BTC": {
+   "dER": 0.0022,
+   "dREP": -0.0018,
+   "stale_through": "2025-09-28",
+   "fresh_through": "2025-10-12"
+  },
+  "EURUSD": {
+   "dER": -0.0089,
+   "dREP": 0.5017,
+   "stale_through": "2025-09-27",
+   "fresh_through": "2025-10-11"
+  },
+  "SPY": {
+   "dER": 0.0117,
+   "dREP": 0.0049,
+   "stale_through": "2025-09-26",
+   "fresh_through": "2025-10-10"
+  },
+  "XAUUSD": {
+   "dER": 0.0105,
+   "dREP": 0.0039,
+   "stale_through": "2025-09-28",
+   "fresh_through": "2025-10-12"
+  }
+ },
+ "2025-10-13/full/k=42": {
+  "AMD": {
+   "dER": 0.0951,
+   "dREP": 0.0981,
+   "stale_through": "2025-08-29",
+   "fresh_through": "2025-10-10"
+  },
+  "BTC": {
+   "dER": 0.0021,
+   "dREP": -0.0006,
+   "stale_through": "2025-08-31",
+   "fresh_through": "2025-10-12"
+  },
+  "EURUSD": {
+   "dER": -0.0245,
+   "dREP": 0.4898,
+   "stale_through": "2025-08-30",
+   "fresh_through": "2025-10-11"
+  },
+  "SPY": {
+   "dER": -0.0067,
+   "dREP": -0.013,
+   "stale_through": "2025-08-29",
+   "fresh_through": "2025-10-10"
+  },
+  "XAUUSD": {
+   "dER": 0.0384,
+   "dREP": 0.0016,
+   "stale_through": "2025-08-31",
+   "fresh_through": "2025-10-12"
+  }
+ },
+ "2024-10-13/real5/k=7": {
+  "AMD": {
+   "dER": 0.0012,
+   "dREP": -0.0003,
+   "stale_through": "2024-10-04",
+   "fresh_through": "2024-10-11"
+  },
+  "BTC": {
+   "dER": -0.0002,
+   "dREP": -0.0,
+   "stale_through": "2024-10-05",
+   "fresh_through": "2024-10-12"
+  },
+  "EURUSD": {
+   "dER": 0.0004,
+   "dREP": 0.0007,
+   "stale_through": "2024-10-04",
+   "fresh_through": "2024-10-11"
+  },
+  "SPY": {
+   "dER": -0.0041,
+   "dREP": -0.0013,
+   "stale_through": "2024-10-04",
+   "fresh_through": "2024-10-11"
+  },
+  "XAUUSD": {
+   "dER": 0.0001,
+   "dREP": -0.0002,
+   "stale_through": "2024-10-04",
+   "fresh_through": "2024-10-11"
+  }
+ },
+ "2024-10-13/full/k=7": {
+  "AMD": {
+   "dER": 0.0032,
+   "dREP": 0.0006,
+   "stale_through": "2024-10-04",
+   "fresh_through": "2024-10-11"
+  },
+  "BTC": {
+   "dER": -0.0005,
+   "dREP": 0.0002,
+   "stale_through": "2024-10-05",
+   "fresh_through": "2024-10-12"
+  },
+  "EURUSD": {
+   "dER": 0.0032,
+   "dREP": 0.0014,
+   "stale_through": "2024-10-04",
+   "fresh_through": "2024-10-11"
+  },
+  "SPY": {
+   "dER": 0.0046,
+   "dREP": 0.0001,
+   "stale_through": "2024-10-04",
+   "fresh_through": "2024-10-11"
+  },
+  "XAUUSD": {
+   "dER": -0.0002,
+   "dREP": 0.0002,
+   "stale_through": "2024-10-04",
+   "fresh_through": "2024-10-11"
+  }
+ },
+ "CL259/real5": {
+  "AMD": {
+   "dER": 0.0048,
+   "dREP": 0.0004,
+   "reader_through": "2026-09-01"
+  },
+  "BTC": {
+   "dER": -0.0022,
+   "dREP": -0.0074,
+   "reader_through": "2026-09-02"
+  },
+  "EURUSD": {
+   "dER": 0.0,
+   "dREP": 0.0,
+   "reader_through": "2026-10-12"
+  },
+  "SPY": {
+   "dER": 0.0,
+   "dREP": 0.0,
+   "reader_through": "2026-10-12"
+  },
+  "XAUUSD": {
+   "dER": 0.0,
+   "dREP": 0.0,
+   "reader_through": "2026-10-12"
+  }
+ },
+ "year/real5": {
+  "AMD": {
+   "dER": 0.0841,
+   "dREP": 0.0274
+  },
+  "BTC": {
+   "dER": -0.0421,
+   "dREP": -0.0079
+  },
+  "EURUSD": {
+   "dER": -0.017,
+   "dREP": -0.0189
+  },
+  "SPY": {
+   "dER": -0.0061,
+   "dREP": 0.0001
+  },
+  "XAUUSD": {
+   "dER": 0.0979,
+   "dREP": -0.0116
+  }
+ },
+ "CL259/full": {
+  "AMD": {
+   "dER": 0.0039,
+   "dREP": -0.0052,
+   "reader_through": "2026-09-01"
+  },
+  "BTC": {
+   "dER": -0.0387,
+   "dREP": -0.0363,
+   "reader_through": "2026-09-02"
+  },
+  "EURUSD": {
+   "dER": 0.0003,
+   "dREP": 0.0,
+   "reader_through": "2026-10-12"
+  },
+  "SPY": {
+   "dER": 0.0,
+   "dREP": 0.0,
+   "reader_through": "2026-10-12"
+  },
+  "XAUUSD": {
+   "dER": 0.0,
+   "dREP": 0.0,
+   "reader_through": "2026-10-12"
+  }
+ },
+ "year/full": {
+  "AMD": {
+   "dER": 0.0787,
+   "dREP": -0.1533
+  },
+  "BTC": {
+   "dER": -0.1244,
+   "dREP": 0.5946
+  },
+  "EURUSD": {
+   "dER": -0.0525,
+   "dREP": -0.5482
+  },
+  "SPY": {
+   "dER": -0.0322,
+   "dREP": -0.0377
+  },
+  "XAUUSD": {
+   "dER": 0.2163,
+   "dREP": 0.1215
+  }
+ }
+}

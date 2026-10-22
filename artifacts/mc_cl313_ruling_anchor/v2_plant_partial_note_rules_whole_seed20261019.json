@@ -1,0 +1,137 @@
+{
+ "detail": {
+  "A1": true,
+  "A1_detail": {
+   "expect": {
+    "ADD-99101": "RULING_ID_ROW",
+    "ADD-99102": "REGISTER",
+    "ADD-99103": "ITEM",
+    "ADD-99104": "UNANCHORED",
+    "ADD-99105": "ROW",
+    "ADD-99106": "UNRESOLVED",
+    "ADD-99107": "RULING_ID_CLUSTER"
+   },
+   "got": {
+    "ADD-99101": "RULING_ID_ROW",
+    "ADD-99102": "REGISTER",
+    "ADD-99103": "ITEM",
+    "ADD-99104": "UNANCHORED",
+    "ADD-99105": "ROW",
+    "ADD-99106": "UNRESOLVED",
+    "ADD-99107": "RULING_ID_CLUSTER"
+   },
+   "unanchored": [
+    "ADD-99104",
+    "ADD-99106"
+   ]
+  },
+  "A2": true,
+  "A2_detail": {
+   "after_other": [
+    "ADD-99104",
+    "ADD-99106"
+   ],
+   "after_own": [
+    "ADD-99106"
+   ]
+  },
+  "D1": true,
+  "D1_detail": {
+   "codes": [
+    "CLUSTER_UNKNOWN",
+    "OWNER_UNNAMED",
+    "WHERE_NO_PATH"
+   ],
+   "conforms_filled": true,
+   "filled_codes": [],
+   "refused_as_composed": true,
+   "tail": ""
+  },
+  "L1": true,
+  "L1_detail": {
+   "board_has_section": true,
+   "board_lists": [
+    "ADD-99104",
+    "ADD-99106"
+   ],
+   "tickets_lists": [
+    "ADD-99104",
+    "ADD-99106"
+   ]
+  },
+  "N1": false,
+  "N1_detail": [
+   "CL-246",
+   "CL-298"
+  ],
+  "N2": true,
+  "N3": false,
+  "N3_detail": {
+   "false_positive": [
+    "665.n10",
+    "665.n11",
+    "665.n13",
+    "665.n25",
+    "665.n29",
+    "665.n34",
+    "665.n35",
+    "665.n5",
+    "665.n6",
+    "665.n7",
+    "665.n8",
+    "665.n9"
+   ],
+   "labelled_whole": 14,
+   "missed": [],
+   "precision": 0.538,
+   "read": 26,
+   "recall": 1.0,
+   "unlabelled_read": [],
+   "wrong_rows": []
+  },
+  "W6": true,
+  "W6_detail": {
+   "changed": [
+    "CL-97"
+   ],
+   "head_has_note": true,
+   "trailer": true,
+   "wc_unchanged": true
+  },
+  "W7": true,
+  "W7_detail": {
+   "changed": [
+    "CL-48"
+   ],
+   "dated": "2026-10-14",
+   "left_queue": true
+  },
+  "plant": "partial_note_rules_whole",
+  "rows": [
+   "CL-97",
+   "CL-48",
+   "CL-246",
+   "CL-298",
+   "CL-308",
+   "CL-314"
+  ],
+  "seed": 20261019
+ },
+ "gate": "mc_cl313_ruling_anchor",
+ "labels_sha1": "307e02b1dc9c6d6e19318f2470d5fb382b1c1df3",
+ "plant": "partial_note_rules_whole",
+ "prereg_sha1": "f739de44c480ba25bc9164a081ba85864e5914c9",
+ "seed": 20261019,
+ "vault_head": "9e067404d4a45f25be9f8a860017904a5d306012",
+ "verdicts": {
+  "A1": "GREEN",
+  "A2": "GREEN",
+  "D1": "GREEN",
+  "L1": "GREEN",
+  "N1": "RED",
+  "N2": "GREEN",
+  "N3": "RED",
+  "W6": "GREEN",
+  "W7": "GREEN"
+ }
+}

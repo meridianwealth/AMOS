@@ -1,0 +1,26 @@
+{
+  "K": 199,
+  "plant": "drop-trend",
+  "plant_result": "RED",
+  "reps": 30,
+  "results": {
+    "AR1": {
+      "battery": 0.9,
+      "correct_A": 0.0,
+      "correct_B": 0.0,
+      "n": 30,
+      "none_A": 0.9629629629629629,
+      "none_B": 0.8888888888888888,
+      "sweep": 0.26666666666666666,
+      "sweep_or_battery": 0.9333333333333333
+    }
+  },
+  "seed": 20261007,
+  "vocab": [
+    "TREND",
+    "MA",
+    "OSC",
+    "BRK",
+    "CAL"
+  ]
+}

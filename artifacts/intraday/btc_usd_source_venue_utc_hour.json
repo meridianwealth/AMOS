@@ -1,0 +1,194 @@
+{
+  "basis": "UTC_HOUR",
+  "buckets": {
+    "00": {
+      "max_bps": 0.7733185656237481,
+      "mean_bps": 0.011424221125720982,
+      "median_bps": 0.0013447330845572005,
+      "n": 2976,
+      "p99_bps": 0.2925401622675035
+    },
+    "01": {
+      "max_bps": 3.2519163379835208,
+      "mean_bps": 0.011544106757559364,
+      "median_bps": 0.001405076639520536,
+      "n": 1626,
+      "p99_bps": 0.23445784886583879
+    },
+    "02": {
+      "max_bps": 0.7600694627627418,
+      "mean_bps": 0.012608214806762252,
+      "median_bps": 0.0014057077914686462,
+      "n": 1536,
+      "p99_bps": 0.27381862184238365
+    },
+    "03": {
+      "max_bps": 0.8237533285451186,
+      "mean_bps": 0.007747973481362272,
+      "median_bps": 0.0014074247701216262,
+      "n": 1534,
+      "p99_bps": 0.23787996309655926
+    },
+    "04": {
+      "max_bps": 0.42039577520393046,
+      "mean_bps": 0.005551668211478399,
+      "median_bps": 0.0014082665379268795,
+      "n": 1533,
+      "p99_bps": 0.17333617927067216
+    },
+    "05": {
+      "max_bps": 0.7747534248448237,
+      "mean_bps": 0.011175529530971014,
+      "median_bps": 0.0014112092199888627,
+      "n": 1534,
+      "p99_bps": 0.27662122974880715
+    },
+    "06": {
+      "max_bps": 0.3896733742308541,
+      "mean_bps": 0.003574428483682384,
+      "median_bps": 0.0014072823618140277,
+      "n": 1535,
+      "p99_bps": 0.0732170693212277
+    },
+    "07": {
+      "max_bps": 0.6474350193646324,
+      "mean_bps": 0.011661106019005376,
+      "median_bps": 0.0014116197899158693,
+      "n": 1535,
+      "p99_bps": 0.2522912541498431
+    },
+    "08": {
+      "max_bps": 1.388437416584266,
+      "mean_bps": 0.01120807600544439,
+      "median_bps": 0.0014132472846765923,
+      "n": 1533,
+      "p99_bps": 0.270231800020645
+    },
+    "09": {
+      "max_bps": 1.211763748916246,
+      "mean_bps": 0.004574623126068916,
+      "median_bps": 0.0014123231543335631,
+      "n": 1533,
+      "p99_bps": 0.13837682013321698
+    },
+    "10": {
+      "max_bps": 0.44649802135016375,
+      "mean_bps": 0.0038610903549478742,
+      "median_bps": 0.0014124512249607851,
+      "n": 1524,
+      "p99_bps": 0.06921774553574667
+    },
+    "11": {
+      "max_bps": 0.646290597647176,
+      "mean_bps": 0.00490227105082602,
+      "median_bps": 0.0014105926198752104,
+      "n": 1534,
+      "p99_bps": 0.10218301919827488
+    },
+    "12": {
+      "max_bps": 0.8710162596274188,
+      "mean_bps": 0.008793417365482245,
+      "median_bps": 0.0014096740424470206,
+      "n": 1502,
+      "p99_bps": 0.19352008586575814
+    },
+    "13": {
+      "max_bps": 1.030038497688156,
+      "mean_bps": 0.027218493432799203,
+      "median_bps": 0.001405074467859492,
+      "n": 1531,
+      "p99_bps": 0.4661831381561374
+    },
+    "14": {
+      "max_bps": 1.5920623977291917,
+      "mean_bps": 0.04788210402727163,
+      "median_bps": 0.0013947976987948635,
+      "n": 1535,
+      "p99_bps": 0.5593546161138884
+    },
+    "15": {
+      "max_bps": 1.7438717440445757,
+      "mean_bps": 0.029654653814308252,
+      "median_bps": 0.0013359463546414297,
+      "n": 2107,
+      "p99_bps": 0.49153897123898777
+    },
+    "16": {
+      "max_bps": 4.177299289195396,
+      "mean_bps": 0.019343996328498727,
+      "median_bps": 0.0013824015857715872,
+      "n": 2936,
+      "p99_bps": 0.38908462265106125
+    },
+    "17": {
+      "max_bps": 2.6098695838114354,
+      "mean_bps": 0.01855649373494832,
+      "median_bps": 0.001381330039150528,
+      "n": 3073,
+      "p99_bps": 0.3594970411705099
+    },
+    "18": {
+      "max_bps": 1.2093591463613418,
+      "mean_bps": 0.016616851705967415,
+      "median_bps": 0.0013840146586580173,
+      "n": 3074,
+      "p99_bps": 0.36066732763073
+    },
+    "19": {
+      "max_bps": 2.592720411892884,
+      "mean_bps": 0.009681790908833324,
+      "median_bps": 0.0013671066076983499,
+      "n": 3072,
+      "p99_bps": 0.26647519112623347
+    },
+    "20": {
+      "max_bps": 0.947548965853047,
+      "mean_bps": 0.013191292858735845,
+      "median_bps": 0.001365118291904106,
+      "n": 3069,
+      "p99_bps": 0.2830612651931917
+    },
+    "21": {
+      "max_bps": 0.9556210831918984,
+      "mean_bps": 0.01944868258676006,
+      "median_bps": 0.001365052046188549,
+      "n": 3070,
+      "p99_bps": 0.47651636266009084
+    },
+    "22": {
+      "max_bps": 2.162340458671778,
+      "mean_bps": 0.030437047549946868,
+      "median_bps": 0.001349637038030047,
+      "n": 3071,
+      "p99_bps": 0.6221114419826759
+    },
+    "23": {
+      "max_bps": 1.7997818867606123,
+      "mean_bps": 0.011377595109517835,
+      "median_bps": 0.0013477088033567262,
+      "n": 3071,
+      "p99_bps": 0.2664115720070901
+    }
+  },
+  "instrument_id": "BTC-USD",
+  "non_pricing_reasons": [
+    "the source venue below was DE-REGISTERED by Apex on 2026-07-29 because it 'was never costed under M4' (execution/fees.py, open item #31). Apex executes BTC-USD at kraken, so these observations describe a book Apex does not trade against",
+    "kraken's registered schedules model spread_bps = 0.0 \u2014 'not zero because they were measured at zero, zero because they were not measured' (cost_registry.py) \u2014 so there is no spread component at the execution venue for an observation to condition even if the venues matched"
+  ],
+  "observation_count": 51044,
+  "observed_from": "2026-04-12",
+  "observed_to": "2026-04-18",
+  "pricing_eligible": false,
+  "skipped": 0,
+  "source_files": [
+    "market_events_2026-04-12.jsonl",
+    "market_events_2026-04-13.jsonl",
+    "market_events_2026-04-17.jsonl"
+  ],
+  "source_venue": "coinbase",
+  "stated_gaps": [
+    "three capture runs only, spanning six UTC dates. No single UTC date is fully covered and hour coverage is uneven",
+    "basis is UTC_HOUR and not SESSION, because a 24-hour venue has no open, mid or close. E2-3 asks for session phases, so this profile cannot satisfy it whatever its provenance",
+    "the overwhelming majority of quotes sit at the venue's minimum tick, so the median is near-flat across every hour and only the tail carries the intraday signal"
+  ]
+}

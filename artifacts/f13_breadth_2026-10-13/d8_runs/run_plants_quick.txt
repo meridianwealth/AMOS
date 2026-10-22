@@ -1,0 +1,5 @@
+OK  clean                  GREEN — 5 of 5 asserted invariants hold (I1, I3 and I7 reported only)
+BAD raw_never_fall         GREEN — 5 of 5 asserted invariants hold (I1, I3 and I7 reported only), plant raw_never_fall
+OK  max_aggregate          RED — 4 of 5 asserted invariants hold (I1, I3 and I7 reported only), plant max_aggregate
+OK  zero_as_independent    RED — 4 of 5 asserted invariants hold (I1, I3 and I7 reported only), plant zero_as_independent
+OK  sharia_unlockable      RED — 4 of 5 asserted invariants hold (I1, I3 and I7 reported only), plant sharia_unlockable

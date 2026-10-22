@@ -1,0 +1,72 @@
+[
+ {
+  "qty": 6,
+  "notional": 498.48,
+  "response": {
+   "raw": ""
+  }
+ },
+ {
+  "qty": 12,
+  "notional": 996.96,
+  "response": {
+   "raw": ""
+  }
+ },
+ {
+  "qty": 18,
+  "notional": 1495.44,
+  "response": {
+   "raw": ""
+  }
+ },
+ {
+  "qty": 25,
+  "notional": 2077.0,
+  "response": {
+   "raw": ""
+  }
+ },
+ {
+  "qty": 30,
+  "notional": 2492.4,
+  "response": {
+   "raw": ""
+  }
+ },
+ {
+  "qty": 36,
+  "notional": 2990.88,
+  "response": {
+   "raw": ""
+  }
+ },
+ {
+  "qty": 42,
+  "notional": 3489.36,
+  "response": {
+   "raw": ""
+  }
+ },
+ {
+  "qty": 48,
+  "notional": 3987.84,
+  "response": {
+   "raw": ""
+  }
+ },
+ {
+  "qty": 54,
+  "notional": 4486.32,
+  "response": {
+   "raw": ""
+  }
+ },
+ {
+  "qty": 59,
+  "notional": 4901.72,
+  "response": {
+   "raw": ""
+  }
+ }
+]

@@ -1,0 +1,269 @@
+{
+ "R24": {
+  "red": [
+   "--plant-ratio-pair: KC1's sign-crossed branch records the RATIO against 1.0 (HEAD's behaviour) instead of the pair it was judged by; I2 RED on every sign-crossed world.",
+   "--plant-sign-marker: the branch read off the SIGN of the recorded value instead of the comparator's own leg; I5 RED on a both-legs-negative world, where the ratio is positive and the naive marker says ratio branch. It changes the recorded threshold, not a word.",
+   "--plant-blank-pass-reason: the SERIALISED reason blanked on every PASS (HEAD's record as it appeared on disk); I4 RED. Planted at the serializer, because at `_door` the fix's own fallback swallowed it.",
+   "--plant-trust-label: the threshold moved by six orders of magnitude so the record genuinely stops replaying, and `replays: true` asserted over the top; I3 RED (and I2). Forcing the label alone changed nothing, because on the fixed path every record already replays.",
+   "--plant-consumer-computes: `l_emitter.DOOR_SCALE` emptied, so the publisher takes its +-1 step on a record whose arm is on another scale; I7 RED.",
+   "--plant-kc3-null: KC3's pair dropped to None/None (HEAD's behaviour); I8 RED.",
+   "--plant-drop-comparison: the comparison stripped from a KC record that HAS a pair, leaving two numbers and no way to read them; I9 RED. An invariant with no plant that can trip it is unproven, which is why this plant exists at all.",
+   "--plant-regrade-verdict: KC1's ratio arm re-graded, the bar moved from 1.0 to 0.9; I6 RED. This plant exists to prove the no-op invariant is not vacuous, and its first version did not, which is why I6 was rewritten against HEAD's own expressions."
+  ],
+  "green": [
+   "the same gate, the same worlds, the same seed, no flag: I1-I9 OK and exit 0."
+  ],
+  "same_path": "`kill_criteria.evaluate_kill_criteria`, `kill_criteria.kc1_comparison` / `kc2_comparison` / `kc3_comparison`, `robustness_gate.assemble` and `robustness_gate.door_records` are the shipped functions; a plant swaps one at the module attribute and restores it in a finally block, so plant and twin consume the identical world stream from one seed.",
+  "seeds": {
+   "fixed": [
+    20261005
+   ],
+   "fresh": "--seed"
+  }
+ },
+ "runs": {
+  "clean": {
+   "planted": null,
+   "notes": {
+    "replayable": 2519,
+    "sign_crossed": 183,
+    "sign_crossed_positive_ratio": 172,
+    "kc3_evaluated": 303,
+    "worlds": 400,
+    "shapes": {
+     "chop": 84,
+     "crash": 82,
+     "bear": 61,
+     "flat": 92,
+     "bull": 81
+    },
+    "foreign_kc1_risk_gate": 183,
+    "foreign_kc2_return_floor": 183
+   },
+   "breaches": {}
+  },
+  "ratio-pair": {
+   "planted": "ratio-pair",
+   "notes": {
+    "replayable": 2519,
+    "sign_crossed": 183,
+    "sign_crossed_positive_ratio": 172,
+    "kc3_evaluated": 303,
+    "worlds": 400,
+    "shapes": {
+     "chop": 84,
+     "crash": 82,
+     "bear": 61,
+     "flat": 92,
+     "bull": 81
+    },
+    "foreign_kc1_risk_gate": 0,
+    "foreign_kc2_return_floor": 183
+   },
+   "breaches": {
+    "I2": {
+     "n": 178,
+     "first": "kc1_risk_gate: state PASSED but the record replays FAILED (0.8520134661296611 > 1.0)"
+    }
+   }
+  },
+  "sign-marker": {
+   "planted": "sign-marker",
+   "notes": {
+    "replayable": 2519,
+    "sign_crossed": 183,
+    "sign_crossed_positive_ratio": 172,
+    "kc3_evaluated": 303,
+    "worlds": 400,
+    "shapes": {
+     "chop": 84,
+     "crash": 82,
+     "bear": 61,
+     "flat": 92,
+     "bull": 81
+    },
+    "foreign_kc1_risk_gate": 172,
+    "foreign_kc2_return_floor": 183
+   },
+   "breaches": {
+    "I2": {
+     "n": 11,
+     "first": "kc1_risk_gate: state PASSED but the record replays FAILED (-0.16528933643608748 > 1.0)"
+    },
+    "I5": {
+     "n": 11,
+     "first": "kc1: comparator rmdd -0.7351 <= 0 is the sign-crossed branch; the record declares 'ratio'"
+    },
+    "I6": {
+     "n": 11,
+     "first": "a verdict moved: kc1_benchmark_met was None under HEAD's own expression, reads False now (chop)"
+    }
+   }
+  },
+  "blank-pass-reason": {
+   "planted": "blank-pass-reason",
+   "notes": {
+    "replayable": 2519,
+    "sign_crossed": 183,
+    "sign_crossed_positive_ratio": 172,
+    "kc3_evaluated": 303,
+    "worlds": 400,
+    "shapes": {
+     "chop": 84,
+     "crash": 82,
+     "bear": 61,
+     "flat": 92,
+     "bull": 81
+    },
+    "foreign_kc1_risk_gate": 183,
+    "foreign_kc2_return_floor": 183
+   },
+   "breaches": {
+    "I4": {
+     "n": 2230,
+     "first": "sample_sufficiency: blank reason on PASSED"
+    }
+   }
+  },
+  "trust-label": {
+   "planted": "trust-label",
+   "notes": {
+    "replayable": 2519,
+    "sign_crossed": 183,
+    "sign_crossed_positive_ratio": 172,
+    "kc3_evaluated": 303,
+    "worlds": 400,
+    "shapes": {
+     "chop": 84,
+     "crash": 82,
+     "bear": 61,
+     "flat": 92,
+     "bull": 81
+    },
+    "foreign_kc1_risk_gate": 183,
+    "foreign_kc2_return_floor": 183
+   },
+   "breaches": {
+    "I2": {
+     "n": 25,
+     "first": "kc1_risk_gate: state PASSED but the record replays FAILED (6.495015947658191 > 1000001.0)"
+    },
+    "I3": {
+     "n": 25,
+     "first": "kc1_risk_gate: declares replays=True, recomputes False"
+    }
+   }
+  },
+  "consumer-computes": {
+   "planted": "consumer-computes",
+   "notes": {
+    "replayable": 2519,
+    "sign_crossed": 183,
+    "sign_crossed_positive_ratio": 172,
+    "kc3_evaluated": 303,
+    "worlds": 400,
+    "shapes": {
+     "chop": 84,
+     "crash": 82,
+     "bear": 61,
+     "flat": 92,
+     "bull": 81
+    },
+    "foreign_kc1_risk_gate": 308,
+    "foreign_kc2_return_floor": 308
+   },
+   "breaches": {
+    "I7": {
+     "n": 2,
+     "first": "kc1_risk_gate: 308 records are on a foreign scale, the publisher withheld 0"
+    }
+   }
+  },
+  "kc3-null": {
+   "planted": "kc3-null",
+   "notes": {
+    "replayable": 2216,
+    "sign_crossed": 183,
+    "sign_crossed_positive_ratio": 172,
+    "kc3_evaluated": 303,
+    "worlds": 400,
+    "shapes": {
+     "chop": 84,
+     "crash": 82,
+     "bear": 61,
+     "flat": 92,
+     "bull": 81
+    },
+    "foreign_kc1_risk_gate": 183,
+    "foreign_kc2_return_floor": 183
+   },
+   "breaches": {
+    "I8": {
+     "n": 303,
+     "first": "kc3 was evaluated and the record carries no pair"
+    }
+   }
+  },
+  "regrade-verdict": {
+   "planted": "regrade-verdict",
+   "notes": {
+    "replayable": 2519,
+    "sign_crossed": 183,
+    "sign_crossed_positive_ratio": 172,
+    "kc3_evaluated": 303,
+    "worlds": 400,
+    "shapes": {
+     "chop": 84,
+     "crash": 82,
+     "bear": 61,
+     "flat": 92,
+     "bull": 81
+    },
+    "foreign_kc1_risk_gate": 183,
+    "foreign_kc2_return_floor": 183
+   },
+   "breaches": {
+    "I6": {
+     "n": 2,
+     "first": "a verdict moved: kc1_pass was False under HEAD's own expression, reads True now (chop)"
+    }
+   }
+  },
+  "drop-comparison": {
+   "planted": "drop-comparison",
+   "notes": {
+    "replayable": 1600,
+    "sign_crossed": 183,
+    "sign_crossed_positive_ratio": 172,
+    "kc3_evaluated": 303,
+    "worlds": 400,
+    "shapes": {
+     "chop": 84,
+     "crash": 82,
+     "bear": 61,
+     "flat": 92,
+     "bull": 81
+    },
+    "foreign_kc1_risk_gate": 0,
+    "foreign_kc2_return_floor": 0
+   },
+   "breaches": {
+    "I7": {
+     "n": 2,
+     "first": "kc1_risk_gate: 0 records are on a foreign scale, the publisher withheld 308"
+    },
+    "I8": {
+     "n": 303,
+     "first": "kc3 does not replay: {'state': 'PASSED', 'value': -0.877407491287077, 'threshold': -0.9337369704535534, 'reason': \"with the largest avoided drawdown restored, return-per-maxDD -0.8774 against the comparator's -0.9337\", 'comparison': None, 'branch': 'restored', 'scale': 'return_over_maxdd', 'replays': None}"
+    },
+    "I9": {
+     "n": 919,
+     "first": "kc1_risk_gate: a numeric pair with no declared comparison on a KC door"
+    }
+   }
+  }
+ },
+ "verdict": "GREEN with every plant RED",
+ "seed": 20261005,
+ "worlds": 400
+}

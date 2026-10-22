@@ -1,0 +1,135 @@
+{
+ "seed": 7,
+ "reps": 3,
+ "plant": null,
+ "results": {
+  "I1": {
+   "ok": true,
+   "detail": {
+    "cells": 64,
+    "disagree": [],
+    "pre_cl249_disagree": []
+   }
+  },
+  "I2": {
+   "ok": true,
+   "detail": {
+    "PARTNER": {
+     "on": "PUBLISHED",
+     "before": "NONE-WEAK",
+     "citations_on": [
+      "Lo & MacKinlay (1990), Review of Financial Studies 3(2) 175-205, published 1990-04-30"
+     ]
+    },
+    "VOLUME": {
+     "on": "PUBLISHED",
+     "before": "NONE-WEAK",
+     "citations_on": [
+      "Llorente, Michaely, Saar & Wang (2002), Review of Financial Studies 15(4) 1005-1047, published 2002-11-30"
+     ]
+    },
+    "late_citations": [
+     "Lo & MacKinlay (1990), Review of Financial Studies 3(2) 175-205, published 1990-04-30",
+     "Hou (2007), Review of Financial Studies 20(4) 1113-1138, published 2007-07-31"
+    ]
+   }
+  },
+  "I3": {
+   "ok": true,
+   "detail": {
+    "vol_lanes": {
+     "1950-01-01": "NONE-WEAK",
+     "2026-09-30": "NONE-WEAK"
+    }
+   }
+  },
+  "I4": {
+   "ok": true,
+   "detail": {
+    "bad": []
+   }
+  },
+  "I5": {
+   "ok": true,
+   "detail": {
+    "rows": [
+     {
+      "world": "LEADLAG",
+      "rep": 0,
+      "fired": false,
+      "lane": "NO LEAD",
+      "top": null,
+      "p_resid": null,
+      "stripped": []
+     },
+     {
+      "world": "LEADLAG",
+      "rep": 1,
+      "fired": false,
+      "lane": "NO LEAD",
+      "top": null,
+      "p_resid": null,
+      "stripped": []
+     },
+     {
+      "world": "LEADLAG",
+      "rep": 2,
+      "fired": true,
+      "lane": "PUBLISHED",
+      "top": "PARTNER",
+      "p_resid": 0.76,
+      "stripped": [
+       "PARTNER",
+       "VOLUME"
+      ]
+     },
+     {
+      "world": "CYCLE-11",
+      "rep": 0,
+      "fired": true,
+      "lane": "NONE-WEAK",
+      "top": "TREND",
+      "p_resid": 0.005,
+      "stripped": [
+       "PARTNER",
+       "VOLUME"
+      ]
+     },
+     {
+      "world": "CYCLE-11",
+      "rep": 1,
+      "fired": true,
+      "lane": "NONE-WEAK",
+      "top": "TREND",
+      "p_resid": 0.005,
+      "stripped": [
+       "PARTNER",
+       "VOLUME"
+      ]
+     },
+     {
+      "world": "CYCLE-11",
+      "rep": 2,
+      "fired": true,
+      "lane": "NONE-WEAK",
+      "top": "MA",
+      "p_resid": 0.005,
+      "stripped": [
+       "PARTNER",
+       "VOLUME"
+      ]
+     }
+    ],
+    "bad": [],
+    "leadlag_fired": 1
+   }
+  },
+  "I6": {
+   "ok": true,
+   "detail": {
+    "digest": "38649b2fdc850a4f75f97d51eaabb8a5ab5247ef7e9ec3a830ae2b7cbbce994a",
+    "rerun": "38649b2fdc850a4f75f97d51eaabb8a5ab5247ef7e9ec3a830ae2b7cbbce994a"
+   }
+  }
+ }
+}

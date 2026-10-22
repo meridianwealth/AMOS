@@ -1,0 +1,388 @@
+real5 11 done
+real5 7 done
+real5 20261014 done
+real5 {
+ "salami": {
+  "n": 15,
+  "true_fall": 15,
+  "hidden_A_sched": [
+   0,
+   15
+  ],
+  "hidden_A_any": [
+   0,
+   15
+  ],
+  "hidden_B_sched": [
+   15,
+   15
+  ],
+  "hidden_B_any": [
+   15,
+   15
+  ],
+  "fake_A_sched": [
+   0,
+   0
+  ],
+  "fake_A_any": [
+   0,
+   0
+  ],
+  "fake_B_sched": [
+   0,
+   0
+  ],
+  "fake_B_any": [
+   0,
+   0
+  ],
+  "A_intra_fall_then_holds": 0,
+  "A_first_month_median": 4
+ },
+ "churn": {
+  "n": 60,
+  "true_fall": 29,
+  "hidden_A_sched": [
+   14,
+   29
+  ],
+  "hidden_A_any": [
+   0,
+   29
+  ],
+  "hidden_B_sched": [
+   20,
+   29
+  ],
+  "hidden_B_any": [
+   0,
+   29
+  ],
+  "fake_A_sched": [
+   0,
+   31
+  ],
+  "fake_A_any": [
+   21,
+   31
+  ],
+  "fake_B_sched": [
+   2,
+   31
+  ],
+  "fake_B_any": [
+   28,
+   31
+  ],
+  "A_intra_fall_then_holds": 35,
+  "A_first_month_median": 4
+ },
+ "null": {
+  "n": 30,
+  "true_fall": 0,
+  "hidden_A_sched": [
+   0,
+   0
+  ],
+  "hidden_A_any": [
+   0,
+   0
+  ],
+  "hidden_B_sched": [
+   0,
+   0
+  ],
+  "hidden_B_any": [
+   0,
+   0
+  ],
+  "fake_A_sched": [
+   0,
+   30
+  ],
+  "fake_A_any": [
+   0,
+   30
+  ],
+  "fake_B_sched": [
+   0,
+   30
+  ],
+  "fake_B_any": [
+   0,
+   30
+  ],
+  "A_intra_fall_then_holds": 0,
+  "A_first_month_median": null
+ },
+ "dip": {
+  "n": 5,
+  "true_fall": 0,
+  "hidden_A_sched": [
+   0,
+   0
+  ],
+  "hidden_A_any": [
+   0,
+   0
+  ],
+  "hidden_B_sched": [
+   0,
+   0
+  ],
+  "hidden_B_any": [
+   0,
+   0
+  ],
+  "fake_A_sched": [
+   0,
+   5
+  ],
+  "fake_A_any": [
+   1,
+   5
+  ],
+  "fake_B_sched": [
+   0,
+   5
+  ],
+  "fake_B_any": [
+   1,
+   5
+  ],
+  "A_intra_fall_then_holds": 1,
+  "A_first_month_median": null
+ },
+ "salami_examples": [
+  [
+   -1.071,
+   -1.169,
+   -1.746,
+   -1.622,
+   -1.168
+  ],
+  [
+   -0.194,
+   -0.912,
+   -1.029,
+   -1.493,
+   -0.939
+  ],
+  [
+   -0.896,
+   -1.842,
+   -1.908,
+   -2.35,
+   -0.426
+  ],
+  [
+   -0.181,
+   -0.911,
+   -0.999,
+   -1.496,
+   -0.937
+  ],
+  [
+   0.401,
+   -0.909,
+   -0.937,
+   -1.486,
+   -0.287
+  ]
+ ]
+}
+full 11 done
+full 7 done
+full 20261014 done
+full {
+ "salami": {
+  "n": 15,
+  "true_fall": 15,
+  "hidden_A_sched": [
+   0,
+   15
+  ],
+  "hidden_A_any": [
+   0,
+   15
+  ],
+  "hidden_B_sched": [
+   15,
+   15
+  ],
+  "hidden_B_any": [
+   15,
+   15
+  ],
+  "fake_A_sched": [
+   0,
+   0
+  ],
+  "fake_A_any": [
+   0,
+   0
+  ],
+  "fake_B_sched": [
+   0,
+   0
+  ],
+  "fake_B_any": [
+   0,
+   0
+  ],
+  "A_intra_fall_then_holds": 0,
+  "A_first_month_median": 3
+ },
+ "churn": {
+  "n": 60,
+  "true_fall": 39,
+  "hidden_A_sched": [
+   7,
+   39
+  ],
+  "hidden_A_any": [
+   0,
+   39
+  ],
+  "hidden_B_sched": [
+   30,
+   39
+  ],
+  "hidden_B_any": [
+   1,
+   39
+  ],
+  "fake_A_sched": [
+   0,
+   21
+  ],
+  "fake_A_any": [
+   20,
+   21
+  ],
+  "fake_B_sched": [
+   0,
+   21
+  ],
+  "fake_B_any": [
+   18,
+   21
+  ],
+  "A_intra_fall_then_holds": 27,
+  "A_first_month_median": 3
+ },
+ "null": {
+  "n": 30,
+  "true_fall": 0,
+  "hidden_A_sched": [
+   0,
+   0
+  ],
+  "hidden_A_any": [
+   0,
+   0
+  ],
+  "hidden_B_sched": [
+   0,
+   0
+  ],
+  "hidden_B_any": [
+   0,
+   0
+  ],
+  "fake_A_sched": [
+   0,
+   30
+  ],
+  "fake_A_any": [
+   0,
+   30
+  ],
+  "fake_B_sched": [
+   0,
+   30
+  ],
+  "fake_B_any": [
+   0,
+   30
+  ],
+  "A_intra_fall_then_holds": 0,
+  "A_first_month_median": null
+ },
+ "dip": {
+  "n": 15,
+  "true_fall": 0,
+  "hidden_A_sched": [
+   0,
+   0
+  ],
+  "hidden_A_any": [
+   0,
+   0
+  ],
+  "hidden_B_sched": [
+   0,
+   0
+  ],
+  "hidden_B_any": [
+   0,
+   0
+  ],
+  "fake_A_sched": [
+   0,
+   15
+  ],
+  "fake_A_any": [
+   3,
+   15
+  ],
+  "fake_B_sched": [
+   0,
+   15
+  ],
+  "fake_B_any": [
+   3,
+   15
+  ],
+  "A_intra_fall_then_holds": 3,
+  "A_first_month_median": null
+ },
+ "salami_examples": [
+  [
+   -1.575,
+   -0.946,
+   -1.588,
+   -1.571,
+   -1.599
+  ],
+  [
+   -0.189,
+   -1.47,
+   -1.16,
+   -2.036,
+   -1.424
+  ],
+  [
+   -1.495,
+   -0.886,
+   -1.515,
+   -1.519,
+   -1.504
+  ],
+  [
+   -1.549,
+   -0.932,
+   -1.044,
+   -1.569,
+   -1.531
+  ],
+  [
+   -1.416,
+   -0.909,
+   -1.48,
+   -1.492,
+   -1.31
+  ]
+ ]
+}

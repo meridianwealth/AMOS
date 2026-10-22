@@ -1,0 +1,20 @@
+{
+ "grammar": "f41",
+ "planted_leg": {
+  "errors": {
+   "malformed": 0,
+   "new_duplicates": 0,
+   "numbers": 0
+  },
+  "total": 0,
+  "worlds": 3000
+ },
+ "real_leg": {
+  "commits": 611,
+  "commits_where_liberal_differs": 357,
+  "commits_where_old_differs": 357,
+  "malformed_lines_ever_under_f41": {}
+ },
+ "seed": 20261008,
+ "verdict": "GREEN"
+}

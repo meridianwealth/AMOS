@@ -1,0 +1,53 @@
+{
+ "detail": {
+  "L3": true,
+  "W1": true,
+  "W2": true,
+  "W2_changed": [
+   3,
+   3
+  ],
+  "W3": false,
+  "W3_left_queue": false,
+  "W3_written": true,
+  "W4": false,
+  "W4_detail": {
+   "CL-143": "written",
+   "CL-279": "written",
+   "CL-284": "written",
+   "CL-48": "written",
+   "CL-72": "written"
+  },
+  "W5": false,
+  "W5_detail": {
+   "CL-284_blocking": false,
+   "assigned": "HANDED",
+   "cluster": "F47-HELD-BOOK-SERIES-KEY",
+   "held_refused": true,
+   "owner_shown": true,
+   "row": "CL-279",
+   "still_blocking": true
+  },
+  "plant": "no_requeue_check",
+  "rows": [
+   "CL-246",
+   "CL-143",
+   "CL-247"
+  ],
+  "seed": 7
+ },
+ "gate": "mc_cl307_ruling_record",
+ "plant": "no_requeue_check",
+ "prereg_addendum1_sha1": "31adc461d8a807b83f8c8b79ffbc1455ef88618f",
+ "prereg_sha1": "07fd6b1574edc2d82fb5123b5c50709d3ab8e921",
+ "seed": 7,
+ "vault_head": "8d2ca9f4225098b26bfd215ba875929322ec61fa",
+ "verdicts": {
+  "L3": "GREEN",
+  "W1": "GREEN",
+  "W2": "GREEN",
+  "W3": "RED",
+  "W4": "RED",
+  "W5": "RED"
+ }
+}

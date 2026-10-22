@@ -1,0 +1,74 @@
+{
+  "batches": {
+    "10": {
+      "dec_per_sitting": 9.57272727272727,
+      "rev_per_100": 9.88425925925926,
+      "sittings": 11.3
+    },
+    "3": {
+      "dec_per_sitting": 2.707102103621841,
+      "rev_per_100": 5.0908411564149265,
+      "sittings": 40.025
+    },
+    "ratchet": {
+      "dec_per_sitting": 6.253723131643563,
+      "rev_per_100": 7.657407407407407,
+      "sittings": 17.615
+    }
+  },
+  "orderings": {
+    "fifo": {
+      "after_1": 6.845,
+      "after_3": 21.125,
+      "rev_per_100": 7.638888888888889,
+      "sittings": 17.015
+    },
+    "frees": {
+      "after_1": 28.065,
+      "after_3": 77.56,
+      "rev_per_100": 7.583333333333333,
+      "sittings": 17.575
+    },
+    "random": {
+      "after_1": 6.385,
+      "after_3": 20.56,
+      "rev_per_100": 7.7407407407407405,
+      "sittings": 17.07
+    },
+    "tier": {
+      "after_1": 7.445,
+      "after_3": 22.655,
+      "rev_per_100": 7.75,
+      "sittings": 16.875
+    }
+  },
+  "plants": {
+    "agreement": {
+      "result": "RED"
+    },
+    "already_ruled": {
+      "result": "RED"
+    },
+    "cycle": {
+      "items": [],
+      "result": "RED"
+    },
+    "fifo_vs_frees": {
+      "fifo": 6.845,
+      "frees": 28.065,
+      "result": "RED"
+    },
+    "never_down": {
+      "fixed10": 9.88425925925926,
+      "ratchet": 7.657407407407407,
+      "result": "RED"
+    },
+    "never_up": {
+      "fixed3": 40.025,
+      "ratchet": 17.615,
+      "result": "RED"
+    }
+  },
+  "reps": 200,
+  "seed": 20261005
+}

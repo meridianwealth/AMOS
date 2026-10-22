@@ -1,0 +1,9 @@
+I1: RED (reported)
+I2: GREEN
+I4: GREEN
+I5: GREEN
+I6: GREEN
+I7: RED (reported)
+I8: GREEN
+digest 09f322072b16
+GREEN — 5 of 5 asserted invariants hold (I1, I3 and I7 reported only)

@@ -1,0 +1,54 @@
+{
+ "detail": {
+  "L3": true,
+  "W1": true,
+  "W2": true,
+  "W2_changed": [
+   3,
+   3
+  ],
+  "W3": false,
+  "W3_left_queue": false,
+  "W3_refused": "CL-48: the cell would read UNREADABLE, not RULED: RULED 2026-10-17 by Hussain (\"yes\", ledger addendum 99001) - was: YES \u2014 link 1: R-CL48-1 RULED 2026-10-16 (add",
+  "W3_written": false,
+  "W4": false,
+  "W4_detail": {
+   "CL-143": "written",
+   "CL-279": "REFUSED: CL-279: the cell would read UNREADABLE, not RULED: RULED 2026-10-16 by Hussain (\"switch to option a\", ledger addendum 75",
+   "CL-284": "REFUSED: CL-284: the cell would read UNREADABLE, not RULED: RULED 2026-10-16 by Hussain (ledger addendum 765, option a\u2032: creation",
+   "CL-48": "REFUSED: CL-48: the cell would read RULED, not OWED: 2026-10-16 (Hussain, via mc): RULED (ledger addendum 764): \"yes\".",
+   "CL-72": "written"
+  },
+  "W5": false,
+  "W5_detail": {
+   "CL-284_blocking": false,
+   "assigned": "HANDED",
+   "cluster": "F47-HELD-BOOK-SERIES-KEY",
+   "held_refused": true,
+   "owner_shown": true,
+   "row": "CL-279",
+   "still_blocking": true
+  },
+  "plant": "keep_lead",
+  "rows": [
+   "CL-221",
+   "CL-105",
+   "CL-286"
+  ],
+  "seed": 20261017
+ },
+ "gate": "mc_cl307_ruling_record",
+ "plant": "keep_lead",
+ "prereg_addendum1_sha1": "31adc461d8a807b83f8c8b79ffbc1455ef88618f",
+ "prereg_sha1": "07fd6b1574edc2d82fb5123b5c50709d3ab8e921",
+ "seed": 20261017,
+ "vault_head": "8d2ca9f4225098b26bfd215ba875929322ec61fa",
+ "verdicts": {
+  "L3": "GREEN",
+  "W1": "GREEN",
+  "W2": "GREEN",
+  "W3": "RED",
+  "W4": "RED",
+  "W5": "RED"
+ }
+}

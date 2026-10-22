@@ -1,0 +1,65 @@
+== t1
+T1 rows 9600 70d4a05a6cb4737973c9b392e9105b89ea762acf
+== census
+CENSUS rows 17808 15ea32e3746afaed5abb02c9a39f23e0933f780e
+== t2t3
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\process.py", line 254, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\process.py", line 203, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ~~^^^^^^^
+  File "C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\scripts\mc_data_thresholds.py", line 270, in _single_rep_ext
+    p = np.r_[0.0, np.cumsum(e)] + np.r_[0.0, dev]
+                                   ~~~~~^^^^^^^^^^
+  File "C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\numpy\lib\_index_tricks_impl.py", line 435, in __getitem__
+    res = self.concatenate(tuple(objs), axis=axis)
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 24.1 MiB for an array with shape (3153601,) and data type float64
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\scripts\mc_data_thresholds.py", line 941, in <module>
+    main()
+    ~~~~^^
+  File "C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\scripts\mc_data_thresholds.py", line 922, in main
+    rows = part_t2t3(a.workers, a.reps, a.reps_hl)
+  File "C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\scripts\mc_data_thresholds.py", line 335, in part_t2t3
+    rows = list(ex.map(_single_rep_ext, single, chunksize=1))
+  File "C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\process.py", line 617, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 639, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 311, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 450, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\concurrent\futures\_base.py", line 395, in __get_result
+    raise self._exception
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 24.1 MiB for an array with shape (3153601,) and data type float64
+FAIL t2t3
+== analyse
+Traceback (most recent call last):
+  File "C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\scripts\mc_data_thresholds.py", line 941, in <module>
+    main()
+    ~~~~^^
+  File "C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod\scripts\mc_data_thresholds.py", line 930, in main
+    t23 = json.loads((OUT / f"t2t3_rows{a.tag}.json").read_text(encoding="utf-8"))["rows"]
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\info\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\\artifacts\\data_thresholds_2026-10-09\\t2t3_rows_run2.json'
+FAIL analyse
+== t2t3 (workers 16)
+T2T3 rows 2280 047a74769b59cdd0fd8a4a0cb43b1eb5f025b95a

@@ -1,0 +1,83 @@
+{
+ "citations_by_kind": {
+  "committed": 200,
+  "ignored": 115,
+  "missing": 122,
+  "orphan": 101,
+  "outside": 74,
+  "passed": 205,
+  "staged": 217,
+  "untracked_bare": 34,
+  "untracked_code": 97,
+  "untracked_evidence": 37,
+  "untracked_note": 31,
+  "untracked_py_evidence": 32
+ },
+ "plants_red": 5,
+ "plants_run": 5,
+ "real": {
+  "head_debt_by_addendum": {
+   "530": [
+    "artifacts/mc_live_edge_monitor_f42.json"
+   ],
+   "644": [
+    "adaptive_apex/research/sim_calibration.py",
+    "artifacts/mc_live_edge_monitor_f42.json",
+    "research/R-F42-sim-calibration.md",
+    "tests/test_f42_sim_calibration.py"
+   ],
+   "647": [
+    "artifacts/mc_f40_cross_asset_scales.json",
+    "research/R-F40-cross-asset-scales.md",
+    "scripts/mc_f40_cross_asset_scales.py",
+    "tests/test_f40_cross_asset_scales.py"
+   ],
+   "648": [
+    "adaptive_apex/series/trusted_series.py",
+    "research/R-CL142-trusted-prefix-at-the-sweep.md",
+    "scripts/mc_f43_trusted_prefix.py",
+    "tests/test_f43_trusted_prefix.py"
+   ]
+  },
+  "head_debt_files": 12,
+  "judged": true,
+  "would_refuse_unnamed_now": [
+   657,
+   658,
+   659,
+   660,
+   662,
+   663
+  ]
+ },
+ "rules": {
+  "f48": {
+   "false_passes": 0,
+   "false_refusals": 0
+  },
+  "head-tree": {
+   "false_passes": 0,
+   "false_refusals": 57
+  },
+  "mine-only": {
+   "false_passes": 29,
+   "false_refusals": 0
+  },
+  "no-orphan-exemption": {
+   "false_passes": 0,
+   "false_refusals": 14
+  },
+  "path-states": {
+   "false_passes": 99,
+   "false_refusals": 0
+  },
+  "pre-f48": {
+   "false_passes": 120,
+   "false_refusals": 0
+  }
+ },
+ "seed": 20261008,
+ "should_refuse": 120,
+ "verdict": "GREEN: f48 0 errors in 200 worlds; 5 of 5 plants RED",
+ "worlds": 200
+}

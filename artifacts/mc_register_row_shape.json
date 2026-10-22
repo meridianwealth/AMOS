@@ -1,0 +1,164 @@
+{
+ "R24": {
+  "red": [
+   "--plant-tolerate: `_cells` reverts to splitting on every `|` AND the shape check is removed, which is HEAD in full; I1, I2, I3 and I5 RED -- the escaped row mis-reads and a shifted value is served for the bare-pipe row. Its first version swapped only `_cells`, left the shape check standing, and fired neither I2 nor I3 while claiming both.",
+   "--plant-guess: the parser REPAIRS a bare-pipe row by rejoining the extra cells into the longest one; I3 RED. This is RFC 9413 4.1's feedback cycle as code, and it is the trap the research note names.",
+   "--plant-eat-the-row: a mis-shaped row is dropped from the index entirely instead of declared; I4 RED -- the id disappears, which is worse than a wrong cell because nothing reports it.",
+   "--plant-stale-ratchet: a row is excused in the declared set that the register does not contain; I5 RED. An excuse list that outlives its rows is how a real new fault gets absorbed.",
+   "--plant-break-good: an extra `|` added to a WELL-FORMED row AND a fix that trusts only the DECLARED eight; I2 and I3 RED -- the check must be a CHECK, not a hardcoded list. Its first version broke the row and expected RED, but the real fix saw it correctly, so it was a positive control wearing a plant's name.",
+   "--plant-shift-good: a WELL-FORMED row's cells rotated, so values move without the count changing; I6 RED. Without this, I6 had no plant that could trip it and was unproven."
+  ],
+  "green": [
+   "the same registers, no flag: I1-I6 OK and exit 0."
+  ],
+  "same_path": "`id_registry._cells`, `_parse_table_site` and `Issuance.cell` are the shipped functions; a plant swaps one at the module attribute and restores it in a finally block, and every arm parses the same temporary copy of the live registers.",
+  "seeds": {
+   "fixed": [
+    20261006
+   ],
+   "fresh": "--seed"
+  }
+ },
+ "runs": {
+  "clean": {
+   "planted": null,
+   "notes": {
+    "misshaped_seen": 9,
+    "ids_misshaped": [
+     "CL-15",
+     "CL-76",
+     "CL-77",
+     "CL-900",
+     "CP-G1",
+     "CP-G2",
+     "CP-Q3",
+     "CP-Q4",
+     "REG-42"
+    ],
+    "CL-901_shape_ok": true,
+    "CL-900_shape_ok": false,
+    "CL-900_status_read": null,
+    "ratchet_declared": 8,
+    "ratchet_live": 8
+   },
+   "breaches": {}
+  },
+  "tolerate": {
+   "planted": "tolerate",
+   "notes": {
+    "misshaped_seen": 0,
+    "ids_misshaped": [],
+    "CL-901_shape_ok": true,
+    "CL-900_shape_ok": true,
+    "CL-900_status_read": "no",
+    "ratchet_declared": 8,
+    "ratchet_live": 0
+   },
+   "breaches": {
+    "I1": "escaped row columns wrong: Owner='planted evidence twenty chars' Status='no'",
+    "I2": "the bare-pipe row reads as well shaped; its width differs from the header's",
+    "I3": "a value was SERVED for a row whose columns cannot be located: Status='no' (a naive split lands on this; the right answer is not recoverable)",
+    "I5": "excused but not present: ['CL-15', 'CL-76', 'CL-77', 'CP-G1', 'CP-G2', 'CP-Q3']"
+   }
+  },
+  "guess": {
+   "planted": "guess",
+   "notes": {
+    "misshaped_seen": 0,
+    "ids_misshaped": [],
+    "CL-901_shape_ok": true,
+    "CL-900_shape_ok": true,
+    "CL-900_status_read": "OPEN",
+    "ratchet_declared": 8,
+    "ratchet_live": 0
+   },
+   "breaches": {
+    "I2": "the bare-pipe row reads as well shaped; its width differs from the header's",
+    "I3": "a value was SERVED for a row whose columns cannot be located: Status='OPEN' (a naive split lands on this; the right answer is not recoverable)",
+    "I5": "excused but not present: ['CL-15', 'CL-76', 'CL-77', 'CP-G1', 'CP-G2', 'CP-Q3']"
+   }
+  },
+  "eat-the-row": {
+   "planted": "eat-the-row",
+   "notes": {
+    "misshaped_seen": 0,
+    "ids_misshaped": [],
+    "CL-901_shape_ok": true,
+    "ratchet_declared": 8,
+    "ratchet_live": 0
+   },
+   "breaches": {
+    "I4": "CL-900 (bare pipe) is not in the index at all \u2014 the row was eaten, not declared",
+    "I5": "excused but not present: ['CL-15', 'CL-76', 'CL-77', 'CP-G1', 'CP-G2', 'CP-Q3']"
+   }
+  },
+  "stale-ratchet": {
+   "planted": "stale-ratchet",
+   "notes": {
+    "misshaped_seen": 9,
+    "ids_misshaped": [
+     "CL-15",
+     "CL-76",
+     "CL-77",
+     "CL-900",
+     "CP-G1",
+     "CP-G2",
+     "CP-Q3",
+     "CP-Q4",
+     "REG-42"
+    ],
+    "CL-901_shape_ok": true,
+    "CL-900_shape_ok": false,
+    "CL-900_status_read": null,
+    "ratchet_declared": 9,
+    "ratchet_live": 8
+   },
+   "breaches": {
+    "I5": "excused but not present: ['CL-999-NEVER-EXISTED']"
+   }
+  },
+  "break-good": {
+   "planted": "break-good",
+   "notes": {
+    "misshaped_seen": 1,
+    "ids_misshaped": [
+     "CL-01"
+    ],
+    "CL-901_shape_ok": true,
+    "CL-900_shape_ok": true,
+    "CL-900_status_read": "no"
+   },
+   "breaches": {
+    "I2": "the bare-pipe row reads as well shaped; its width differs from the header's",
+    "I3": "a value was SERVED for a row whose columns cannot be located: Status='no' (a naive split lands on this; the right answer is not recoverable)"
+   }
+  },
+  "shift-good": {
+   "planted": "shift-good",
+   "notes": {
+    "misshaped_seen": 9,
+    "ids_misshaped": [
+     "CL-15",
+     "CL-76",
+     "CL-77",
+     "CL-900",
+     "CP-G1",
+     "CP-G2",
+     "CP-Q3",
+     "CP-Q4",
+     "REG-42"
+    ],
+    "CL-901_shape_ok": true,
+    "CL-900_shape_ok": false,
+    "CL-900_status_read": null,
+    "ratchet_declared": 8,
+    "ratchet_live": 8
+   },
+   "breaches": {
+    "I6": "a well-formed row's values moved: {'Owner': ('Hussain', '**YES** \u2014 was g2 meant to ga'), 'Needs a ruling': ('**YES** \u2014 was g2 meant to ga', '\u2014'), 'Status': ('OPEN', '**CL-01**')}"
+   }
+  }
+ },
+ "verdict": "GREEN with every plant RED (6 of 6)",
+ "seed": 20261006
+}

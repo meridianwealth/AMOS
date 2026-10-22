@@ -1,0 +1,40 @@
+AMD.US        breakout           cand {'N': 20, 'M': 10}  first read 2026-08-28 holdout from 2017-09-29  split repro {'recorded_dev_n': 6720, 'ours': 6720, 'recorded_bars': 9233, 'ours_bars': 9233, 'match': True}
+AMD.US        ma_cross           cand {'N': 200}  first read 2026-08-28 holdout from 2017-09-29  split repro {'recorded_dev_n': 6721, 'ours': 6721, 'recorded_bars': 9234, 'ours_bars': 9234, 'match': True}
+CHRW.US       rsi_reversion      cand {'n': 14, 'lower': 30, 'upper': 70}  first read 2026-09-18 holdout from 2019-10-01  split repro {'recorded_dev_n': 5253, 'ours': 5253, 'recorded_bars': 7276, 'ours_bars': 7276, 'match': True}
+AIQUY.US      divergence         cand {'N': 20, 'vol_window': 21}  first read 2026-09-17 holdout from 2020-09-03  split repro {'recorded_dev_n': 4545, 'ours': 4545, 'recorded_bars': 6332, 'ours_bars': 6332, 'match': True}
+CHFZAR.FOREX  stretch_reversion  cand {'N': 20, 'k': 2.0}  first read 2026-09-09 holdout from 2021-03-26  split repro {'recorded_dev_n': 4539, 'ours': 4539, 'recorded_bars': 6325, 'ours_bars': 6325, 'match': True}
+CHFSGD.FOREX  stretch_reversion  cand {'N': 20, 'k': 2.0}  first read 2026-09-09 holdout from 2020-04-03  split repro {'recorded_dev_n': 5287, 'ours': 5287, 'recorded_bars': 7322, 'ours_bars': 7322, 'match': True}
+ATEYY.US      macd               cand {'fast': 12, 'slow': 26, 'signal': 9}  first read 2026-09-17 holdout from 2020-09-21  split repro {'recorded_dev_n': 4513, 'ours': 4513, 'recorded_bars': 6290, 'ours_bars': 6290, 'match': True}
+FX dating check (daily close vs last 15m close): {'CHFZAR.FOREX': {'compared_days': 1612, 'match_same_date': 220, 'match_previous_date': 907}, 'CHFSGD.FOREX': {'compared_days': 1615, 'match_same_date': 436, 'match_previous_date': 1511}}
+cost grid AIQUY.US: schedule as of 2026-09-22 versions [('2026-09-22', 'None')]
+cost grid AMD.US: schedule as of 2026-09-22 versions [('2026-09-22', 'None')]
+cost grid ATEYY.US: schedule as of 2026-09-22 versions [('2026-09-22', 'None')]
+cost grid CHFSGD.FOREX: schedule as of 2026-09-11 versions [('2026-09-11', '2026-10-01'), ('2026-10-01', 'None')]
+cost grid CHFZAR.FOREX: schedule as of 2026-09-11 versions [('2026-09-11', '2026-09-29'), ('2026-09-29', 'None')]
+cost grid CHRW.US: schedule as of 2026-09-22 versions [('2026-09-22', 'None')]
+L=10%: gross-if-all-open 31.6% binding=vol budget kelly_capped=[] funded=5 AMD/breako=£225 AMD/ma_cro=£225 CHRW/rsi_re=£565 AIQUY/diverg=£716 CHFZAR/stretc=£1,427 CHFSGD/stretc=£0 ATEYY/macd=£0
+L=15%: gross-if-all-open 47.4% binding=vol budget kelly_capped=[] funded=5 AMD/breako=£337 AMD/ma_cro=£337 CHRW/rsi_re=£847 AIQUY/diverg=£1,074 CHFZAR/stretc=£2,140 CHFSGD/stretc=£0 ATEYY/macd=£0
+L=20%: gross-if-all-open 63.1% binding=vol budget kelly_capped=[] funded=5 AMD/breako=£449 AMD/ma_cro=£449 CHRW/rsi_re=£1,130 AIQUY/diverg=£1,432 CHFZAR/stretc=£2,853 CHFSGD/stretc=£0 ATEYY/macd=£0
+L=25%: gross-if-all-open 78.9% binding=vol budget kelly_capped=[] funded=5 AMD/breako=£562 AMD/ma_cro=£562 CHRW/rsi_re=£1,412 AIQUY/diverg=£1,790 CHFZAR/stretc=£3,566 CHFSGD/stretc=£0 ATEYY/macd=£0
+L=30%: gross-if-all-open 94.7% binding=vol budget kelly_capped=[] funded=5 AMD/breako=£674 AMD/ma_cro=£674 CHRW/rsi_re=£1,695 AIQUY/diverg=£2,148 CHFZAR/stretc=£4,280 CHFSGD/stretc=£0 ATEYY/macd=£0
+L=40%: gross-if-all-open 100.0% binding=gross <= 1 (no leverage) kelly_capped=[] funded=5 AMD/breako=£712 AMD/ma_cro=£712 CHRW/rsi_re=£1,790 AIQUY/diverg=£2,268 CHFZAR/stretc=£4,519 CHFSGD/stretc=£0 ATEYY/macd=£0
+L=50%: gross-if-all-open 100.0% binding=gross <= 1 (no leverage) kelly_capped=[] funded=5 AMD/breako=£712 AMD/ma_cro=£712 CHRW/rsi_re=£1,790 AIQUY/diverg=£2,268 CHFZAR/stretc=£4,519 CHFSGD/stretc=£0 ATEYY/macd=£0
+common holdout window: 2021-03-26..2026-10-08
+joint holdout days 1536 (277.5/yr); full-history days 6078 from 2004-10-11
+AMD.US        breakout           HOLDOUT 2017-09-29..: trades 45 win 0.58 avgW 20.24% avgL -8.0% netSR 1.03 inMkt 44% B&H +53.8%/yr | FULL netSR 0.7
+AMD.US        ma_cross           HOLDOUT 2017-09-29..: trades 31 win 0.29 avgW 41.86% avgL -4.2% netSR 0.93 inMkt 72% B&H +53.8%/yr | FULL netSR 0.6
+CHRW.US       rsi_reversion      HOLDOUT 2019-10-01..: trades 22 win 0.86 avgW 7.62% avgL -6.79% netSR 0.92 inMkt 44% B&H +10.0%/yr | FULL netSR 0.86
+AIQUY.US      divergence         HOLDOUT 2020-09-03..: trades 25 win 0.72 avgW 3.12% avgL -1.74% netSR 0.83 inMkt 16% B&H +7.0%/yr | FULL netSR 0.52
+CHFZAR.FOREX  stretch_reversion  HOLDOUT 2021-03-26..: trades 37 win 0.68 avgW 1.57% avgL -1.22% netSR 0.68 inMkt 29% B&H +4.1%/yr | FULL netSR 0.62
+CHFSGD.FOREX  stretch_reversion  HOLDOUT 2020-04-03..: trades 42 win 0.38 avgW 0.77% avgL -0.76% netSR -0.44 inMkt 30% B&H +0.5%/yr | FULL netSR 0.02
+ATEYY.US      macd               HOLDOUT 2020-09-21..: trades 60 win 0.57 avgW 12.83% avgL -6.86% netSR 1.2 inMkt 52% B&H +66.4%/yr | FULL netSR 0.54
+CHFZAR shifted: holdout from 2021-03-26 trades 37 netSR 0.6791750105382351
+Politis-White block length: book(L=30 replay daily P&L) 2.77 {'mhat': 1, 'M': 2, 'bmax': 118}; per strategy {"AMD.US breakout": 1.47, "AMD.US ma_cross": 1.0, "CHRW.US rsi_reversion": 1.91, "AIQUY.US divergence": 2.51, "CHFZAR.FOREX stretch_reversion": 1.0, "CHFSGD.FOREX stretch_reversion": 1.46, "ATEYY.US macd": 2.12}
+L=10% replay(holdout) end £12,399 maxDD 2.9% | 3y med £/yr 370 p05 end £10,464 P(<10k) 0.001 p95DD £349 stop 0.000 | 5y med £/yr 401 p05 £11,059 | HAIRCUT 3y med £/yr 233
+L=15% replay(holdout) end £13,882 maxDD 4.3% | 3y med £/yr 583 p05 end £10,745 P(<10k) 0.001 p95DD £527 stop 0.000 | 5y med £/yr 645 p05 £11,700 | HAIRCUT 3y med £/yr 368
+L=20% replay(holdout) end £15,516 maxDD 5.6% | 3y med £/yr 804 p05 end £11,024 P(<10k) 0.001 p95DD £718 stop 0.000 | 5y med £/yr 909 p05 £12,368 | HAIRCUT 3y med £/yr 506
+L=25% replay(holdout) end £17,316 maxDD 6.9% | 3y med £/yr 1,035 p05 end £11,318 P(<10k) 0.000 p95DD £918 stop 0.000 | 5y med £/yr 1,195 p05 £13,069 | HAIRCUT 3y med £/yr 647
+L=30% replay(holdout) end £19,295 maxDD 8.2% | 3y med £/yr 1,276 p05 end £11,609 P(<10k) 0.000 p95DD £1,130 stop 0.000 | 5y med £/yr 1,507 p05 £13,795 | HAIRCUT 3y med £/yr 791
+L=40% replay(holdout) end £20,001 maxDD 8.6% | 3y med £/yr 1,359 p05 end £11,707 P(<10k) 0.000 p95DD £1,207 stop 0.000 | 5y med £/yr 1,616 p05 £14,047 | HAIRCUT 3y med £/yr 841
+L=50% replay(holdout) end £20,001 maxDD 8.6% | 3y med £/yr 1,359 p05 end £11,707 P(<10k) 0.000 p95DD £1,207 stop 0.000 | 5y med £/yr 1,616 p05 £14,047 | HAIRCUT 3y med £/yr 841
+break tests done; cost grid max abs err 0.2329787591100967

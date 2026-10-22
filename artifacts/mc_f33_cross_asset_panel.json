@@ -1,0 +1,324 @@
+{
+ "fixed_seed_rows": [
+  {
+   "detail": "",
+   "plant": "P1 retired CSV read as a panel",
+   "red": true,
+   "seed": 7,
+   "twin_green": true
+  },
+  {
+   "detail": "2016-04-13",
+   "plant": "P2 VIX in decimals",
+   "red": true,
+   "seed": 7,
+   "twin_green": true
+  },
+  {
+   "detail": "2016-04-13",
+   "plant": "P3 negated dispersion as rho",
+   "red": true,
+   "seed": 7,
+   "twin_green": true
+  },
+  {
+   "detail": "",
+   "plant": "P4 another definition id",
+   "red": true,
+   "seed": 7,
+   "twin_green": true
+  },
+  {
+   "detail": "59 days appended",
+   "plant": "P5 fit on 60% of a growing panel",
+   "red": true,
+   "seed": 7,
+   "twin_green": true
+  },
+  {
+   "detail": "legacy rows read as the new definition's when keyed on the bar",
+   "plant": "P6 bar-only restart guard",
+   "red": true,
+   "seed": 7,
+   "twin_green": true
+  },
+  {
+   "detail": "",
+   "plant": "P7 scorer pooling two definitions",
+   "red": true,
+   "seed": 7,
+   "twin_green": true
+  },
+  {
+   "detail": "",
+   "plant": "P8 non-reproducing seam",
+   "red": true,
+   "seed": 7,
+   "twin_green": true
+  },
+  {
+   "detail": "the plant is that a bar dated the fetch day EXISTS in the series",
+   "plant": "P9 fetch-day bar emitted",
+   "red": true,
+   "seed": 7,
+   "twin_green": true
+  },
+  {
+   "detail": "",
+   "plant": "P10 thin cross-section ends silently",
+   "red": true,
+   "seed": 7,
+   "twin_green": true
+  },
+  {
+   "detail": "",
+   "plant": "P1 retired CSV read as a panel",
+   "red": true,
+   "seed": 11,
+   "twin_green": true
+  },
+  {
+   "detail": "2018-05-15",
+   "plant": "P2 VIX in decimals",
+   "red": true,
+   "seed": 11,
+   "twin_green": true
+  },
+  {
+   "detail": "2018-05-15",
+   "plant": "P3 negated dispersion as rho",
+   "red": true,
+   "seed": 11,
+   "twin_green": true
+  },
+  {
+   "detail": "",
+   "plant": "P4 another definition id",
+   "red": true,
+   "seed": 11,
+   "twin_green": true
+  },
+  {
+   "detail": "111 days appended",
+   "plant": "P5 fit on 60% of a growing panel",
+   "red": true,
+   "seed": 11,
+   "twin_green": true
+  },
+  {
+   "detail": "legacy rows read as the new definition's when keyed on the bar",
+   "plant": "P6 bar-only restart guard",
+   "red": true,
+   "seed": 11,
+   "twin_green": true
+  },
+  {
+   "detail": "",
+   "plant": "P7 scorer pooling two definitions",
+   "red": true,
+   "seed": 11,
+   "twin_green": true
+  },
+  {
+   "detail": "",
+   "plant": "P8 non-reproducing seam",
+   "red": true,
+   "seed": 11,
+   "twin_green": true
+  },
+  {
+   "detail": "the plant is that a bar dated the fetch day EXISTS in the series",
+   "plant": "P9 fetch-day bar emitted",
+   "red": true,
+   "seed": 11,
+   "twin_green": true
+  },
+  {
+   "detail": "",
+   "plant": "P10 thin cross-section ends silently",
+   "red": true,
+   "seed": 11,
+   "twin_green": true
+  }
+ ],
+ "fresh_seed_rows": [
+  {
+   "detail": "",
+   "plant": "P1 retired CSV read as a panel",
+   "red": true,
+   "seed": 3233728240,
+   "twin_green": true
+  },
+  {
+   "detail": "2022-03-07",
+   "plant": "P2 VIX in decimals",
+   "red": true,
+   "seed": 3233728240,
+   "twin_green": true
+  },
+  {
+   "detail": "2022-03-07",
+   "plant": "P3 negated dispersion as rho",
+   "red": true,
+   "seed": 3233728240,
+   "twin_green": true
+  },
+  {
+   "detail": "",
+   "plant": "P4 another definition id",
+   "red": true,
+   "seed": 3233728240,
+   "twin_green": true
+  },
+  {
+   "detail": "47 days appended",
+   "plant": "P5 fit on 60% of a growing panel",
+   "red": true,
+   "seed": 3233728240,
+   "twin_green": true
+  },
+  {
+   "detail": "legacy rows read as the new definition's when keyed on the bar",
+   "plant": "P6 bar-only restart guard",
+   "red": true,
+   "seed": 3233728240,
+   "twin_green": true
+  },
+  {
+   "detail": "",
+   "plant": "P7 scorer pooling two definitions",
+   "red": true,
+   "seed": 3233728240,
+   "twin_green": true
+  },
+  {
+   "detail": "",
+   "plant": "P8 non-reproducing seam",
+   "red": true,
+   "seed": 3233728240,
+   "twin_green": true
+  },
+  {
+   "detail": "the plant is that a bar dated the fetch day EXISTS in the series",
+   "plant": "P9 fetch-day bar emitted",
+   "red": true,
+   "seed": 3233728240,
+   "twin_green": true
+  },
+  {
+   "detail": "",
+   "plant": "P10 thin cross-section ends silently",
+   "red": true,
+   "seed": 3233728240,
+   "twin_green": true
+  }
+ ],
+ "real_data": {
+  "PANEL-I1": {
+   "dislocation_mass_on_named_days": {
+    "2022 CPI shock": 0.409,
+    "COVID crash": 0.819,
+    "China devaluation": 0.871,
+    "Dec-2018 selloff": 0.818,
+    "US downgrade": 0.873,
+    "Volmageddon": 0.998,
+    "yen carry unwind": 0.923
+   },
+   "fit_span_end": "2020-05-13",
+   "held_out_top_share": {
+    "HIGH_VOLATILITY_DISLOCATION": 0.0102,
+    "RISK_OFF_TREND": 0.4494,
+    "RISK_ON_TREND": 0.5404
+   },
+   "rows": 3926,
+   "together_p5_p95": [
+    0.226,
+    0.668
+   ]
+  },
+  "retired_csv": {
+   "dislocation_mass_on_named_days": {
+    "2022 CPI shock": 0.547,
+    "COVID crash": 0.814,
+    "China devaluation": 0.514,
+    "Dec-2018 selloff": 0.492,
+    "US downgrade": 0.593,
+    "Volmageddon": 0.502,
+    "yen carry unwind": 0.507
+   },
+   "fit_span_end": "2018-09-10",
+   "held_out_top_share": {
+    "HIGH_VOLATILITY_DISLOCATION": 0.3312,
+    "RISK_OFF_TREND": 0.2134,
+    "RISK_ON_TREND": 0.4554
+   },
+   "rows": 4989,
+   "together_p5_p95": [
+    0.487,
+    0.501
+   ]
+  }
+ },
+ "seeds": [
+  7,
+  11,
+  3233728240
+ ],
+ "simulation": [
+  {
+   "idio_stress": 1.5,
+   "negated_dispersion_auc_max": 0.0,
+   "negated_dispersion_auc_median": 0.0,
+   "seed": 7,
+   "variance_ratio_auc_median": 0.6999635435654393,
+   "variance_ratio_auc_min": 0.5202173913043479,
+   "worlds": 40
+  },
+  {
+   "idio_stress": 1.0,
+   "negated_dispersion_auc_max": 0.3971238938053097,
+   "negated_dispersion_auc_median": 0.2626728110599078,
+   "seed": 7,
+   "variance_ratio_auc_median": 0.7969800786702195,
+   "variance_ratio_auc_min": 0.6317391304347826,
+   "worlds": 40
+  },
+  {
+   "idio_stress": 1.5,
+   "negated_dispersion_auc_max": 0.0,
+   "negated_dispersion_auc_median": 0.0,
+   "seed": 11,
+   "variance_ratio_auc_median": 0.7141628440366973,
+   "variance_ratio_auc_min": 0.5957207207207207,
+   "worlds": 40
+  },
+  {
+   "idio_stress": 1.0,
+   "negated_dispersion_auc_max": 0.4444980694980695,
+   "negated_dispersion_auc_median": 0.27150229357798167,
+   "seed": 11,
+   "variance_ratio_auc_median": 0.7954415137614679,
+   "variance_ratio_auc_min": 0.712998712998713,
+   "worlds": 40
+  },
+  {
+   "idio_stress": 1.5,
+   "negated_dispersion_auc_max": 0.0,
+   "negated_dispersion_auc_median": 0.0,
+   "seed": 3233728240,
+   "variance_ratio_auc_median": 0.681127719042411,
+   "variance_ratio_auc_min": 0.5564566437928883,
+   "worlds": 40
+  },
+  {
+   "idio_stress": 1.0,
+   "negated_dispersion_auc_max": 0.4269078810563527,
+   "negated_dispersion_auc_median": 0.26785714285714285,
+   "seed": 3233728240,
+   "variance_ratio_auc_median": 0.7690648394873747,
+   "variance_ratio_auc_min": 0.6704096485755875,
+   "worlds": 40
+  }
+ ],
+ "verdict": "GREEN \u2014 30 of 30 plant runs RED, 30 of 30 twins GREEN, over 3 seeds; simulation confirms the variance ratio separates stress and negated dispersion anti-separates"
+}

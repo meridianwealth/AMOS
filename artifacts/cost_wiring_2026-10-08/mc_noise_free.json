@@ -1,0 +1,188 @@
+{
+ "seed": 20261008,
+ "n_worlds": 20000,
+ "noise": 0.0,
+ "SESOI_placeholder": 0.3,
+ "summary": {
+  "A_1000": {
+   "false_kill_of_economic": 0.0033,
+   "false_pass_of_uneconomic": 0.1713,
+   "n_econ": 4846,
+   "n_unecon": 15154
+  },
+  "A_10000": {
+   "false_kill_of_economic": 0.0182,
+   "false_pass_of_uneconomic": 0.1303,
+   "n_econ": 5660,
+   "n_unecon": 14340
+  },
+  "A_50000": {
+   "false_kill_of_economic": 0.0187,
+   "false_pass_of_uneconomic": 0.1274,
+   "n_econ": 5712,
+   "n_unecon": 14288
+  },
+  "B_1000": {
+   "false_kill_of_economic": 0.9695,
+   "false_pass_of_uneconomic": 0.0,
+   "n_econ": 4846,
+   "n_unecon": 15154
+  },
+  "B_10000": {
+   "false_kill_of_economic": 0.0182,
+   "false_pass_of_uneconomic": 0.1303,
+   "n_econ": 5660,
+   "n_unecon": 14340
+  },
+  "B_50000": {
+   "false_kill_of_economic": 0.0187,
+   "false_pass_of_uneconomic": 0.1274,
+   "n_econ": 5712,
+   "n_unecon": 14288
+  },
+  "C_1000": {
+   "false_kill_of_economic": 0.0,
+   "false_pass_of_uneconomic": 0.0,
+   "n_econ": 4846,
+   "n_unecon": 15154
+  },
+  "C_10000": {
+   "false_kill_of_economic": 0.0,
+   "false_pass_of_uneconomic": 0.0,
+   "n_econ": 5660,
+   "n_unecon": 14340
+  },
+  "C_50000": {
+   "false_kill_of_economic": 0.0,
+   "false_pass_of_uneconomic": 0.0,
+   "n_econ": 5712,
+   "n_unecon": 14288
+  },
+  "D_1000": {
+   "false_kill_of_economic": 0.0,
+   "false_pass_of_uneconomic": 0.0,
+   "n_econ": 4846,
+   "n_unecon": 15154
+  },
+  "D_10000": {
+   "false_kill_of_economic": 0.0,
+   "false_pass_of_uneconomic": 0.0,
+   "n_econ": 5660,
+   "n_unecon": 14340
+  },
+  "D_50000": {
+   "false_kill_of_economic": 0.0,
+   "false_pass_of_uneconomic": 0.0,
+   "n_econ": 5712,
+   "n_unecon": 14288
+  },
+  "D_gate1_false_kill_of_real": 0.0,
+  "D_gate1_pass_of_not_real": 0.0,
+  "D_real_not_economic_at_1k_share": 0.2217,
+  "by_venue_at_1k": {
+   "kraken": {
+    "A": {
+     "fp": 0.0,
+     "fk": 0.0
+    },
+    "B": {
+     "fp": 0.0,
+     "fk": 0.0
+    },
+    "C": {
+     "fp": 0.0,
+     "fk": 0.0
+    },
+    "D": {
+     "fp": 0.0,
+     "fk": 0.0
+    }
+   },
+   "ibkr_fx": {
+    "A": {
+     "fp": 0.2799,
+     "fk": 0.0
+    },
+    "B": {
+     "fp": 0.0,
+     "fk": 1.0
+    },
+    "C": {
+     "fp": 0.0,
+     "fk": 0.0
+    },
+    "D": {
+     "fp": 0.0,
+     "fk": 0.0
+    }
+   },
+   "ibkr_us": {
+    "A": {
+     "fp": 0.0098,
+     "fk": 0.0068
+    },
+    "B": {
+     "fp": 0.0,
+     "fk": 1.0
+    },
+    "C": {
+     "fp": 0.0,
+     "fk": 0.0
+    },
+    "D": {
+     "fp": 0.0,
+     "fk": 0.0
+    }
+   },
+   "ibkr_uk": {
+    "A": {
+     "fp": 0.3771,
+     "fk": 0.0
+    },
+    "B": {
+     "fp": 0.0,
+     "fk": 1.0
+    },
+    "C": {
+     "fp": 0.0,
+     "fk": 0.0
+    },
+    "D": {
+     "fp": 0.0,
+     "fk": 0.0
+    }
+   }
+  }
+ },
+ "plants": {
+  "P-FX": {
+   "registry_rt_bps_at_1k": 62.890661538461536,
+   "edge_bps": 30.0,
+   "today_rule_passes": true,
+   "p1_passes": false,
+   "today_rule_colour": "RED",
+   "p1_colour": "GREEN"
+  },
+  "P-TIER": {
+   "resolve_params": [
+    "account_class",
+    "as_of_timestamp",
+    "instrument_id",
+    "known_by",
+    "purification_required",
+    "share_price_usd",
+    "side",
+    "size_usd",
+    "venue_id"
+   ],
+   "no_volume_argument": true,
+   "registry_rt_bps_btc_10k": 160.0,
+   "projected_monthly_usd": 112666.66666666666,
+   "circular_cost_bps": 120.0,
+   "edge_bps": 140.0,
+   "circular_rule_passes": true,
+   "p4_passes": false,
+   "p4_colour": "GREEN"
+  }
+ }
+}

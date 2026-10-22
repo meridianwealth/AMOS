@@ -1,0 +1,151 @@
+{
+ "seed": 20260916,
+ "pairs_in_cross_section": 469,
+ "filters": {
+  "min_dollar_volume": 50000.0,
+  "min_trades": 100
+ },
+ "A_data_integrity": {
+  "ok": false,
+  "checks": [
+   {
+    "pair": "XXBTZUSD",
+    "ticker_ask_usd": 86154.0,
+    "book_ask_usd": 23261.58,
+    "ratio_ticker_over_book": 3.7037037037037033,
+    "ticker_spread_bps": 0.011607128867082794,
+    "book_spread_bps": 0.011607128867082794
+   },
+   {
+    "pair": "XETHZUSD",
+    "ticker_ask_usd": 2739.53,
+    "book_ask_usd": 2520.3676000000005,
+    "ratio_ticker_over_book": 1.0869565217391304,
+    "ticker_spread_bps": 0.0365026783848232,
+    "book_spread_bps": 0.0365026783848232
+   },
+   {
+    "pair": "XXRPZUSD",
+    "ticker_ask_usd": 5000.1044,
+    "book_ask_usd": 579.87244975,
+    "ratio_ticker_over_book": 8.622765924050524,
+    "ticker_spread_bps": 0.38039929245699255,
+    "book_spread_bps": 1.1403519886461928
+   }
+  ],
+  "reading": "the cheap cross-section's touch size must be the same quantity the real book shows, or every fit below is on a mis-measured target. Both move second to second, so the bar is an order of magnitude, not equality"
+ },
+ "B_spread_exponents": {
+  "fitted_sigma_exponent": 0.6452644010514914,
+  "predicted": 0.6666666666666666,
+  "fitted_dollar_volume_exponent": -0.40292757830441644,
+  "predicted_pv": -0.3333333333333333,
+  "r2": 0.5340854217880509,
+  "ok": 1.0
+ },
+ "C_depth_exponent": {
+  "fitted_W_exponent": 0.04547550070911069,
+  "predicted": 0.3333333333333333,
+  "r2": 0.001531457855360352,
+  "ok": 0.0
+ },
+ "D_out_of_sample": {
+  "depth_invariance": {
+   "beta": [
+    5.044328445352371,
+    0.021581722630449007
+   ],
+   "r2": 0.00035853577655897695,
+   "median_error_x": 4.562071837652533,
+   "p90_error_x": 23.781373016839193,
+   "n_train": 234,
+   "n_test": 235
+  },
+  "spread_invariance": {
+   "beta": [
+    10.601533710721442,
+    0.6976850962563714,
+    -0.4580220324774013
+   ],
+   "r2": 0.5658990397006232,
+   "median_error_x": 1.8720987080820328,
+   "p90_error_x": 4.828634437716223,
+   "n_train": 234,
+   "n_test": 235
+  }
+ },
+ "E_transfer_across_tick_boundary": {
+  "fine_tick_median_bps": 0.36024422806721257,
+  "coarse_tick_median_bps": 4.996252810392206,
+  "fit_fine_predict_coarse": {
+   "beta": [
+    5.811050205518946,
+    0.004730303070877099
+   ],
+   "r2": 1.797757877808337e-05,
+   "median_error_x": 4.944600924500187,
+   "p90_error_x": 31.80327550836619,
+   "n_train": 234,
+   "n_test": 235
+  },
+  "fit_coarse_predict_fine": {
+   "beta": [
+    5.356909412511659,
+    -0.08202264005315292
+   ],
+   "r2": 0.004678253932746124,
+   "median_error_x": 5.353115458282948,
+   "p90_error_x": 125.1079306520891,
+   "n_train": 235,
+   "n_test": 234
+  },
+  "within_fine_baseline": {
+   "beta": [
+    4.3172215289048514,
+    0.16475013961575583
+   ],
+   "r2": 0.017986585534627286,
+   "median_error_x": 4.271003100272319,
+   "p90_error_x": 51.10206832824338,
+   "n_train": 117,
+   "n_test": 117
+  },
+  "within_coarse_baseline": {
+   "beta": [
+    6.672931742546057,
+    -0.2152624552507486
+   ],
+   "r2": 0.02387654999956923,
+   "median_error_x": 3.3032767219711605,
+   "p90_error_x": 12.029319650691997,
+   "n_train": 118,
+   "n_test": 117
+  }
+ },
+ "F_tick_adds": {
+  "invariance_only": {
+   "beta": [
+    5.044328445352371,
+    0.021581722630449007
+   ],
+   "r2": 0.00035853577655897695,
+   "median_error_x": 4.562071837652533,
+   "p90_error_x": 23.781373016839193,
+   "n_train": 234,
+   "n_test": 235
+  },
+  "invariance_plus_tick": {
+   "beta": [
+    6.17094505448775,
+    -0.08150427540742962,
+    -0.46866348912337125
+   ],
+   "r2": 0.16011589478091104,
+   "median_error_x": 4.065282908372944,
+   "p90_error_x": 36.86116696282185,
+   "n_train": 234,
+   "n_test": 235
+  },
+  "improves": true
+ }
+}

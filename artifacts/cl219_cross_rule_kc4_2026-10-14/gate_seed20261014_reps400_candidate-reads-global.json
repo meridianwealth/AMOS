@@ -1,0 +1,102 @@
+{
+ "seed": 20261014,
+ "reps": 400,
+ "plant": "candidate-reads-global",
+ "sim_resamples": 199,
+ "results": {
+  "I1": {
+   "ok": false,
+   "detail": {
+    "cases": [
+     {
+      "world": "W4",
+      "rule": 0,
+      "design": 0.020100502512562814,
+      "shipped": 0.005025125628140704,
+      "equal": false
+     },
+     {
+      "world": "W4",
+      "rule": 1,
+      "design": 0.8040201005025126,
+      "shipped": 0.020100502512562814,
+      "equal": false
+     },
+     {
+      "world": "W6",
+      "rule": 0,
+      "design": 0.2964824120603015,
+      "shipped": 0.2964824120603015,
+      "equal": true
+     },
+     {
+      "world": "W6",
+      "rule": 1,
+      "design": 0.914572864321608,
+      "shipped": 0.3065326633165829,
+      "equal": false
+     },
+     {
+      "world": "W9",
+      "rule": 0,
+      "design": 1.0,
+      "shipped": 0.39195979899497485,
+      "equal": false
+     },
+     {
+      "world": "W9",
+      "rule": 1,
+      "design": 0.7386934673366834,
+      "shipped": 0.3969849246231156,
+      "equal": false
+     }
+    ],
+    "interior": 5
+   }
+  },
+  "I2": {
+   "ok": false,
+   "detail": {
+    "W3": {
+     "kc4_fwer": 0.14,
+     "se": 0.0173,
+     "holds": false,
+     "power": null
+    },
+    "W6": {
+     "kc4_fwer": 0.245,
+     "se": 0.0215,
+     "holds": false,
+     "power": 0.3575
+    },
+    "W9": {
+     "kc4_fwer": 0.13,
+     "se": 0.0168,
+     "holds": false,
+     "power": null
+    },
+    "W22": {
+     "kc4_fwer": 0.2275,
+     "se": 0.021,
+     "holds": false,
+     "power": 0.3325
+    }
+   }
+  },
+  "I3": {
+   "ok": true,
+   "detail": {
+    "nothing_across": "NOT_CONSULTED",
+    "moves_final": false,
+    "prior_only_state": "FAILED",
+    "prior_only_level": 0.0125
+   }
+  },
+  "I4": {
+   "ok": true,
+   "detail": {
+    "bad": []
+   }
+  }
+ }
+}

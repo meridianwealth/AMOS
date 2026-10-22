@@ -1,0 +1,395 @@
+{
+ "per_world": 3,
+ "plant": null,
+ "planted": {
+  "body_tie_refused": true,
+  "f56_errors": 0,
+  "per_world": {
+   "CLEAN_LINKED": {
+    "f56_basis": {
+     "LINKED": 3
+    },
+    "f56_states": {
+     "BUILT-AND-VERIFIED": 3
+    },
+    "f56_wrong": 0,
+    "n": 3,
+    "pre_wrong": 0,
+    "property_held": 0,
+    "residual": false
+   },
+   "CLEAN_UNTIED": {
+    "f56_basis": {
+     "TOUCH": 3
+    },
+    "f56_states": {
+     "BUILT-AND-VERIFIED": 3
+    },
+    "f56_wrong": 0,
+    "n": 3,
+    "pre_wrong": 0,
+    "property_held": 0,
+    "residual": false
+   },
+   "NEW_FILE_NEXT_DAY": {
+    "f56_basis": {
+     "LINKED": 3
+    },
+    "f56_states": {
+     "BUILT-AND-VERIFIED": 3
+    },
+    "f56_wrong": 0,
+    "n": 3,
+    "pre_wrong": 3,
+    "property_held": 0,
+    "residual": false
+   },
+   "PEER_BODY_ADDENDUM": {
+    "f56_basis": {
+     "TOUCH": 3
+    },
+    "f56_states": {
+     "BUILT-AND-VERIFIED": 3
+    },
+    "f56_wrong": 3,
+    "n": 3,
+    "pre_wrong": 3,
+    "property_held": 3,
+    "residual": true
+   },
+   "PEER_FIRST_SAME_DAY": {
+    "f56_basis": {
+     "LINKED": 3
+    },
+    "f56_states": {
+     "BUILT-AND-VERIFIED": 3
+    },
+    "f56_wrong": 0,
+    "n": 3,
+    "pre_wrong": 3,
+    "property_held": 0,
+    "residual": false
+   },
+   "PEER_SHARED_NEW_UNTRACKED": {
+    "f56_basis": {
+     "-": 3
+    },
+    "f56_states": {
+     "CLAIMED-UNCOMMITTED": 3
+    },
+    "f56_wrong": 0,
+    "n": 3,
+    "pre_wrong": 3,
+    "property_held": 0,
+    "residual": false
+   },
+   "PEER_UNTRACKED_CITED": {
+    "f56_basis": {
+     "-": 3
+    },
+    "f56_states": {
+     "CLAIMED-UNCOMMITTED": 3
+    },
+    "f56_wrong": 3,
+    "n": 3,
+    "pre_wrong": 0,
+    "property_held": 3,
+    "residual": true
+   },
+   "REVERTED": {
+    "f56_basis": {
+     "-": 3
+    },
+    "f56_states": {
+     "CLAIMED-NOT-VERIFIED": 3
+    },
+    "f56_wrong": 0,
+    "n": 3,
+    "pre_wrong": 0,
+    "property_held": 0,
+    "residual": false
+   },
+   "SHARED_DIRTY_COMMITTED": {
+    "f56_basis": {
+     "LINKED": 3
+    },
+    "f56_states": {
+     "BUILT-AND-VERIFIED": 3
+    },
+    "f56_wrong": 0,
+    "n": 3,
+    "pre_wrong": 0,
+    "property_held": 0,
+    "residual": false
+   },
+   "SHARED_ONLY_UNCOMMITTED": {
+    "f56_basis": {
+     "TOUCH": 3
+    },
+    "f56_states": {
+     "BUILT-AND-VERIFIED": 3
+    },
+    "f56_wrong": 3,
+    "n": 3,
+    "pre_wrong": 3,
+    "property_held": 3,
+    "residual": true
+   },
+   "SNAPSHOT_BEFORE_BUILD": {
+    "f56_basis": {
+     "-": 3
+    },
+    "f56_states": {
+     "CLAIMED-UNCOMMITTED": 3
+    },
+    "f56_wrong": 0,
+    "n": 3,
+    "pre_wrong": 3,
+    "property_held": 0,
+    "residual": false
+   },
+   "SNAPSHOT_CONTAINS": {
+    "f56_basis": {
+     "TOUCH": 3
+    },
+    "f56_states": {
+     "BUILT-AND-VERIFIED": 3
+    },
+    "f56_wrong": 0,
+    "n": 3,
+    "pre_wrong": 0,
+    "property_held": 0,
+    "residual": false
+   }
+  },
+  "pre_f56_errors": 12,
+  "residuals_hold": true
+ },
+ "plants": {
+  "body-link": "RED",
+  "dirty-refusal": "RED",
+  "pre-f56": "RED"
+ },
+ "real": {
+  "moved": [
+   {
+    "after": [
+     "BUILT-AND-VERIFIED",
+     "c980b6c",
+     "LINKED"
+    ],
+    "before": [
+     "BUILT-AND-VERIFIED",
+     "61928a6"
+    ],
+    "item": "HC-OUTCOME",
+    "line": 195,
+    "reason": "credit moved to a first-day commit naming the claim"
+   },
+   {
+    "after": [
+     "BUILT-AND-VERIFIED",
+     "b16fe86",
+     "LINKED"
+    ],
+    "before": [
+     "BUILT-AND-VERIFIED",
+     "61928a6"
+    ],
+    "item": "HC-BENCHMARK-TWINS",
+    "line": 230,
+    "reason": "credit moved to a first-day commit naming the claim"
+   },
+   {
+    "after": [
+     "BUILT-AND-VERIFIED",
+     "5378daa",
+     "LINKED"
+    ],
+    "before": [
+     "BUILT-AND-VERIFIED",
+     "5fe08e8"
+    ],
+    "item": "HC-TRIANGULATED-RESCORE",
+    "line": 232,
+    "reason": "credit moved to a first-day commit naming the claim"
+   },
+   {
+    "after": [
+     "BUILT-AND-VERIFIED",
+     "e4fc624",
+     "LINKED"
+    ],
+    "before": [
+     "BUILT-AND-VERIFIED",
+     "382b157"
+    ],
+    "item": "HC-PROPOSAL-LEGS",
+    "line": 233,
+    "reason": "credit moved to a first-day commit naming the claim"
+   },
+   {
+    "after": [
+     "BUILT-AND-VERIFIED",
+     "30bf0e9",
+     "LINKED"
+    ],
+    "before": [
+     "BUILT-AND-VERIFIED",
+     "e9eec58"
+    ],
+    "item": "HC-APPEND-ATOMIC",
+    "line": 243,
+    "reason": "credit moved to a first-day commit naming the claim"
+   },
+   {
+    "after": [
+     "BUILT-AND-VERIFIED",
+     "93ee7a4",
+     "LINKED"
+    ],
+    "before": [
+     "BUILT-AND-VERIFIED",
+     "f665e19"
+    ],
+    "item": "CP-RANGE-BIAS",
+    "line": 254,
+    "reason": "credit moved to a first-day commit naming the claim"
+   },
+   {
+    "after": [
+     "BUILT-AND-VERIFIED",
+     "0375c23",
+     "LINKED"
+    ],
+    "before": [
+     "BUILT-AND-VERIFIED",
+     "30bf0e9"
+    ],
+    "item": "CR-CACHE-PAIR-WRITE",
+    "line": 267,
+    "reason": "credit moved to a first-day commit naming the claim"
+   },
+   {
+    "after": [
+     "BUILT-AND-VERIFIED",
+     "8b6cf39",
+     "LINKED"
+    ],
+    "before": [
+     "BUILT-AND-VERIFIED",
+     "db23ff2"
+    ],
+    "item": "CR-GOV-READINGS",
+    "line": 271,
+    "reason": "credit moved to a first-day commit naming the claim"
+   },
+   {
+    "after": [
+     "CLAIMED-UNCOMMITTED",
+     null,
+     ""
+    ],
+    "before": [
+     "BUILT-AND-VERIFIED",
+     "346b10c"
+    ],
+    "item": "CR-CROSS-ASSET-SCALES",
+    "line": 288,
+    "reason": "never-held named file"
+   },
+   {
+    "after": [
+     "CLAIMED-UNCOMMITTED",
+     null,
+     ""
+    ],
+    "before": [
+     "BUILT-AND-VERIFIED",
+     "346b10c"
+    ],
+    "item": "CR-TRUSTED-PREFIX",
+    "line": 289,
+    "reason": "never-held named file"
+   },
+   {
+    "after": [
+     "BUILT-AND-VERIFIED",
+     "421e5d5",
+     "LINKED"
+    ],
+    "before": [
+     "BUILT-AND-VERIFIED",
+     "faa0392"
+    ],
+    "item": "CR-CLUSTER-STATUS",
+    "line": 292,
+    "reason": "credit moved to a first-day commit naming the claim"
+   },
+   {
+    "after": [
+     "CLAIMED-UNCOMMITTED",
+     null,
+     ""
+    ],
+    "before": [
+     "BUILT-AND-VERIFIED",
+     "af3bcbb"
+    ],
+    "item": "CR-EXECUTOR-WRITES",
+    "line": 293,
+    "reason": "never-held named file"
+   },
+   {
+    "after": [
+     "CLAIMED-UNCOMMITTED",
+     null,
+     ""
+    ],
+    "before": [
+     "BUILT-AND-VERIFIED",
+     "346b10c"
+    ],
+    "item": "CR-MILESTONE-SCORE",
+    "line": 294,
+    "reason": "never-held named file"
+   },
+   {
+    "after": [
+     "CLAIMED-UNCOMMITTED",
+     null,
+     ""
+    ],
+    "before": [
+     "BUILT-AND-VERIFIED",
+     "346b10c"
+    ],
+    "item": "CR-CROSS-ASSET-COMOVEMENT",
+    "line": 296,
+    "reason": "never-held named file"
+   },
+   {
+    "after": [
+     "BUILT-AND-VERIFIED",
+     "3586486",
+     "LINKED"
+    ],
+    "before": [
+     "BUILT-AND-VERIFIED",
+     "c580ff6"
+    ],
+    "item": "CL-131",
+    "line": 666,
+    "reason": "credit moved to a first-day commit naming the claim"
+   }
+  ],
+  "rows": 474,
+  "unexplained": [],
+  "verified_by_basis": {
+   "LINKED": 104,
+   "TOUCH": 51
+  }
+ },
+ "seed": 20261009,
+ "verdict": "GREEN"
+}

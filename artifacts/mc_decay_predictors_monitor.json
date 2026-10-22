@@ -1,0 +1,35 @@
+{
+  "monitor": {
+    "sr1.0_intact": {
+      "flag_rate_500": 0.02,
+      "median_days_to_flag": 14.5,
+      "p75_days_to_flag": 23.25
+    },
+    "sr1.0_dies_at_once": {
+      "flag_rate_500": 0.07,
+      "median_days_to_flag": 47.0,
+      "p75_days_to_flag": 152.0
+    },
+    "sr1.0_half_life_100": {
+      "flag_rate_500": 0.03,
+      "median_days_to_flag": 30.0,
+      "p75_days_to_flag": 61.0
+    },
+    "sr0.5_intact": {
+      "flag_rate_500": 0.016666666666666666,
+      "median_days_to_flag": 32.0,
+      "p75_days_to_flag": 107.0
+    },
+    "sr0.5_dies_at_once": {
+      "flag_rate_500": 0.04666666666666667,
+      "median_days_to_flag": 47.0,
+      "p75_days_to_flag": 87.25
+    },
+    "sr0.5_half_life_100": {
+      "flag_rate_500": 0.02666666666666667,
+      "median_days_to_flag": 38.0,
+      "p75_days_to_flag": 113.5
+    }
+  },
+  "reps": 300
+}

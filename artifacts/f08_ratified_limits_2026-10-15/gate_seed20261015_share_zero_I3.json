@@ -1,0 +1,24 @@
+{
+ "seed": 20261015,
+ "plant": "share_zero",
+ "only": [
+  "I3"
+ ],
+ "results": {
+  "I3": {
+   "ok": false,
+   "detail": {
+    "explains_share": {
+     "drift_only": 0.9835,
+     "drift_only_drawn": 3095,
+     "timing_flat": 0.4925,
+     "timing_flat_drawn": 2011,
+     "timing_drifting": 0.846,
+     "timing_drifting_drawn": 2000
+    },
+    "rule": "drift_only >= 0.80 and timing_flat <= 0.10"
+   }
+  }
+ },
+ "C1_CL254": null
+}

@@ -1,0 +1,292 @@
+{
+  "by_family": {
+    "breakout": {
+      "DECAY": [
+        0,
+        3
+      ],
+      "DRIFT": [
+        0,
+        9
+      ],
+      "NULL": [
+        0,
+        6
+      ],
+      "TREND": [
+        0,
+        6
+      ]
+    },
+    "rsi_reversion": {
+      "DECAY": [
+        0,
+        3
+      ],
+      "DRIFT": [
+        0,
+        9
+      ],
+      "NULL": [
+        0,
+        6
+      ],
+      "TREND": [
+        0,
+        6
+      ]
+    },
+    "stretch_reversion": {
+      "DECAY": [
+        0,
+        3
+      ],
+      "DRIFT": [
+        0,
+        9
+      ],
+      "NULL": [
+        0,
+        6
+      ],
+      "TREND": [
+        0,
+        6
+      ]
+    },
+    "ts_momentum": {
+      "DECAY": [
+        0,
+        3
+      ],
+      "DRIFT": [
+        0,
+        9
+      ],
+      "NULL": [
+        0,
+        6
+      ],
+      "TREND": [
+        0,
+        6
+      ]
+    }
+  },
+  "forward_phase": "NOT MEASURED \u2014 paper replay of admitted plants needs CL-57",
+  "mc_discrimination_T_arm_for_reference": {
+    "0.0": 0.0,
+    "0.25": 0.033,
+    "0.5": 0.2,
+    "0.75": 0.45,
+    "1.0": 0.8
+  },
+  "seed": 20260930,
+  "table": {
+    "leak:DECAY": {
+      "cells": 6,
+      "door_pass_rates": {
+        "cost_speed_limit": 1.0,
+        "drawdown_envelope": 1.0,
+        "kc1_risk_gate": 0.16666666666666666,
+        "kc2_return_floor": 0.5,
+        "kc3_fragility": 0.0,
+        "parameter_plateau": 1.0,
+        "regime_lag": 1.0,
+        "sample_sufficiency": 0.3333333333333333
+      },
+      "final_pass": 0,
+      "final_pass_rate": 0.0,
+      "g1_pass_rate": 0.0,
+      "kc4_pass_rate": 0.8333333333333334
+    },
+    "leak:DRIFT_0.25": {
+      "cells": 6,
+      "door_pass_rates": {
+        "cost_speed_limit": 0.5,
+        "drawdown_envelope": 0.6666666666666666,
+        "kc1_risk_gate": 0.3333333333333333,
+        "kc2_return_floor": 0.3333333333333333,
+        "kc3_fragility": 0.0,
+        "parameter_plateau": 0.5,
+        "regime_lag": 1.0,
+        "sample_sufficiency": 0.16666666666666666
+      },
+      "final_pass": 0,
+      "final_pass_rate": 0.0,
+      "g1_pass_rate": 0.0,
+      "kc4_pass_rate": 0.16666666666666666
+    },
+    "leak:DRIFT_0.5": {
+      "cells": 6,
+      "door_pass_rates": {
+        "cost_speed_limit": 0.8333333333333334,
+        "drawdown_envelope": 0.6666666666666666,
+        "kc1_risk_gate": 0.16666666666666666,
+        "kc2_return_floor": 0.16666666666666666,
+        "kc3_fragility": 0.0,
+        "parameter_plateau": 1.0,
+        "regime_lag": 1.0,
+        "sample_sufficiency": 0.16666666666666666
+      },
+      "final_pass": 0,
+      "final_pass_rate": 0.0,
+      "g1_pass_rate": 0.0,
+      "kc4_pass_rate": 0.3333333333333333
+    },
+    "leak:DRIFT_1.0": {
+      "cells": 6,
+      "door_pass_rates": {
+        "cost_speed_limit": 1.0,
+        "drawdown_envelope": 1.0,
+        "kc1_risk_gate": 0.3333333333333333,
+        "kc2_return_floor": 0.5,
+        "kc3_fragility": 0.16666666666666666,
+        "parameter_plateau": 1.0,
+        "regime_lag": 1.0,
+        "sample_sufficiency": 0.5
+      },
+      "final_pass": 1,
+      "final_pass_rate": 0.16666666666666666,
+      "g1_pass_rate": 0.16666666666666666,
+      "kc4_pass_rate": 1.0
+    },
+    "leak:NULL": {
+      "cells": 12,
+      "door_pass_rates": {
+        "cost_speed_limit": 0.3333333333333333,
+        "drawdown_envelope": 0.16666666666666666,
+        "kc1_risk_gate": 0.3333333333333333,
+        "kc2_return_floor": 0.16666666666666666,
+        "kc3_fragility": 0.16666666666666666,
+        "parameter_plateau": 0.16666666666666666,
+        "regime_lag": 1.0,
+        "sample_sufficiency": 0.0
+      },
+      "final_pass": 0,
+      "final_pass_rate": 0.0,
+      "g1_pass_rate": 0.0,
+      "kc4_pass_rate": 0.0
+    },
+    "leak:TREND": {
+      "cells": 12,
+      "door_pass_rates": {
+        "cost_speed_limit": 1.0,
+        "drawdown_envelope": 0.8333333333333334,
+        "kc1_risk_gate": 0.9166666666666666,
+        "kc2_return_floor": 0.8333333333333334,
+        "kc3_fragility": 0.5833333333333334,
+        "parameter_plateau": 0.75,
+        "regime_lag": 1.0,
+        "sample_sufficiency": 0.3333333333333333
+      },
+      "final_pass": 1,
+      "final_pass_rate": 0.08333333333333333,
+      "g1_pass_rate": 0.16666666666666666,
+      "kc4_pass_rate": 0.3333333333333333
+    },
+    "none:DECAY": {
+      "cells": 12,
+      "door_pass_rates": {
+        "cost_speed_limit": 0.9166666666666666,
+        "drawdown_envelope": 0.9166666666666666,
+        "kc1_risk_gate": 0.0,
+        "kc2_return_floor": 0.08333333333333333,
+        "kc3_fragility": 0.0,
+        "parameter_plateau": 0.9166666666666666,
+        "regime_lag": 1.0,
+        "sample_sufficiency": 0.08333333333333333
+      },
+      "final_pass": 0,
+      "final_pass_rate": 0.0,
+      "g1_pass_rate": 0.0,
+      "kc4_pass_rate": 0.75
+    },
+    "none:DRIFT_0.25": {
+      "cells": 12,
+      "door_pass_rates": {
+        "cost_speed_limit": 0.5,
+        "drawdown_envelope": 0.5833333333333334,
+        "kc1_risk_gate": 0.25,
+        "kc2_return_floor": 0.4166666666666667,
+        "kc3_fragility": 0.16666666666666666,
+        "parameter_plateau": 0.6666666666666666,
+        "regime_lag": 1.0,
+        "sample_sufficiency": 0.16666666666666666
+      },
+      "final_pass": 0,
+      "final_pass_rate": 0.0,
+      "g1_pass_rate": 0.0,
+      "kc4_pass_rate": 0.25
+    },
+    "none:DRIFT_0.5": {
+      "cells": 12,
+      "door_pass_rates": {
+        "cost_speed_limit": 0.8333333333333334,
+        "drawdown_envelope": 0.8333333333333334,
+        "kc1_risk_gate": 0.08333333333333333,
+        "kc2_return_floor": 0.08333333333333333,
+        "kc3_fragility": 0.0,
+        "parameter_plateau": 0.8333333333333334,
+        "regime_lag": 1.0,
+        "sample_sufficiency": 0.25
+      },
+      "final_pass": 0,
+      "final_pass_rate": 0.0,
+      "g1_pass_rate": 0.0,
+      "kc4_pass_rate": 0.5
+    },
+    "none:DRIFT_1.0": {
+      "cells": 12,
+      "door_pass_rates": {
+        "cost_speed_limit": 0.75,
+        "drawdown_envelope": 0.75,
+        "kc1_risk_gate": 0.0,
+        "kc2_return_floor": 0.08333333333333333,
+        "kc3_fragility": 0.0,
+        "parameter_plateau": 0.8333333333333334,
+        "regime_lag": 1.0,
+        "sample_sufficiency": 0.3333333333333333
+      },
+      "final_pass": 0,
+      "final_pass_rate": 0.0,
+      "g1_pass_rate": 0.0,
+      "kc4_pass_rate": 0.6666666666666666
+    },
+    "none:NULL": {
+      "cells": 24,
+      "door_pass_rates": {
+        "cost_speed_limit": 0.2916666666666667,
+        "drawdown_envelope": 0.25,
+        "kc1_risk_gate": 0.3333333333333333,
+        "kc2_return_floor": 0.2916666666666667,
+        "kc3_fragility": 0.2916666666666667,
+        "parameter_plateau": 0.4166666666666667,
+        "regime_lag": 1.0,
+        "sample_sufficiency": 0.0
+      },
+      "final_pass": 0,
+      "final_pass_rate": 0.0,
+      "g1_pass_rate": 0.0,
+      "kc4_pass_rate": 0.08333333333333333
+    },
+    "none:TREND": {
+      "cells": 24,
+      "door_pass_rates": {
+        "cost_speed_limit": 0.5416666666666666,
+        "drawdown_envelope": 0.4166666666666667,
+        "kc1_risk_gate": 0.5,
+        "kc2_return_floor": 0.4166666666666667,
+        "kc3_fragility": 0.2916666666666667,
+        "parameter_plateau": 0.4583333333333333,
+        "regime_lag": 1.0,
+        "sample_sufficiency": 0.16666666666666666
+      },
+      "final_pass": 0,
+      "final_pass_rate": 0.0,
+      "g1_pass_rate": 0.041666666666666664,
+      "kc4_pass_rate": 0.16666666666666666
+    }
+  },
+  "truth_sha256": "dc84c5553f5711fef390155edbb64a4459dc36eea4255368b97daa5ac2b51943"
+}

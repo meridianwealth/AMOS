@@ -1,0 +1,11 @@
+# sha256 manifest - G10 sequencing break-test, prod-7a, 2026-10-15 (read-only; repo HEAD a710d38)
+# input snapshot of data/tester taken 2026-10-15 14:47 (not copied: live stores), hashed here:
+cca8754145050a11ee4eb443f020e6041d6e965e39d40738f989ab9df8ccd1b5  snapshot:data/tester/t2_status.json
+67e64a5eec8b9774681c8af27c73e3240aaa4dc87606e2b7f2cfd04a8a203a39  PREREG.md
+6d2c8e930e3ad0fb2b82484e278f94a14891bd6957485cd5e759e9e4008a025a  RESULT.md
+70a7e2cfb35fb1b8fba3cb2481bd68c432ef2d9ac71c13d63962c3b36faac175  measure.py
+6ab5ec038e79f1c912f01a170e2149663b3b6e5137f023d241af85217117859d  measure_out.json
+5f23ea64e27d52c169b94183ec5f6414a4a6e137b824b7c51a4b6ef872cb19be  z01_timing.json
+bd88a274d62f74c2258379d457dcf48c42144c84dc261295438166d6a25568dd  plants_out.txt
+0f2e573995a92f4409390cf04953ea76ffc0353b3c259283a932f758717f8fdc  attack_out.txt
+ab0f7cc4bc6a0c86da488db5d58faef52d2bd0f5727ad11d38d751a483e7c511  attack2_out.txt

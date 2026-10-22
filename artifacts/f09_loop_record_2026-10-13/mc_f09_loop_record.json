@@ -1,0 +1,85 @@
+{
+ "invariants": {
+  "I1": {
+   "ok": true,
+   "series": 200,
+   "worst_abs_diff": 0.0
+  },
+  "I2": {
+   "bad": [],
+   "cases": 4,
+   "ok": true
+  },
+  "I3": {
+   "T": 1000,
+   "expected": 0.39050225914890296,
+   "mean": 0.3928320355525348,
+   "ok": true,
+   "paths": 2000,
+   "z": 0.6266394735972576
+  },
+  "I4": {
+   "claimed": [
+    "BG-A"
+   ],
+   "lower_bound_is_last_row": true,
+   "ok": true,
+   "second_pass": 0
+  },
+  "I5": {
+   "answered": 15,
+   "by_incident": {
+    "judge_raised": {
+     "BEFORE": true,
+     "WHAT": true,
+     "WHEN": true,
+     "WHICH": true,
+     "WHY": true
+    },
+    "judged_cell": {
+     "BEFORE": true,
+     "WHAT": true,
+     "WHEN": true,
+     "WHICH": true,
+     "WHY": true
+    },
+    "killed_mid_judge": {
+     "BEFORE": true,
+     "WHAT": true,
+     "WHEN": true,
+     "WHICH": true,
+     "WHY": true
+    }
+   },
+   "child_errors": [],
+   "child_exit_codes": [
+    0,
+    9,
+    0,
+    0
+   ],
+   "incident_fired_on_try": {
+    "kill": 2,
+    "normal": 1,
+    "raise": 1
+   },
+   "loop": "C:\\Users\\info\\AppData\\Local\\Temp/claude/C--dev-AdaptiveApex-Adaptive-Apex-OneClick-Prod/7757a300-6f3c-4a30-b175-41ab4efe56ae/scratchpad/lb_mine.py",
+   "of": 15,
+   "ok": true,
+   "open_batches": 2
+  },
+  "I6": {
+   "T": 500,
+   "any_of_four_null_pass_rate": 0.063,
+   "final_reads_profile_at": [],
+   "gates": false,
+   "ok": true,
+   "single_bar": 0.05,
+   "worlds": 4000
+  }
+ },
+ "plant": null,
+ "red": [],
+ "seed": 20261013,
+ "verdict": "GREEN"
+}

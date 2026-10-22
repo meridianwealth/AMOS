@@ -1,0 +1,543 @@
+{
+ "options": {
+  "NOTHING": {
+   "option": "NOTHING",
+   "REAL": {
+    "n": 3212,
+    "acted_by_3y": 0.0,
+    "acted_by_5y": 0.0
+   },
+   "NULL": {
+    "n": 397,
+    "acted_by_3y": 0.0,
+    "acted_by_5y": 0.0
+   },
+   "BROKEN": {
+    "n": 412,
+    "acted_by_3y": 0.0,
+    "acted_by_5y": 0.0,
+    "acted_before_death": 0.0,
+    "median_delay_days_among_acted": null,
+    "median_delay_days_all": "never (fewer than half acted)",
+    "gbp_lost_after_death_mean": 264.53405196355965
+   },
+   "DEAD0": {
+    "n": 379,
+    "acted_by_3y": 0.0,
+    "acted_by_5y": 0.0,
+    "acted_before_death": 0.0,
+    "median_delay_days_among_acted": null,
+    "median_delay_days_all": "never (fewer than half acted)",
+    "gbp_lost_after_death_mean": 11.551441607284218
+   },
+   "book": {
+    "p_dd_gt_L": 0.0,
+    "p95_dd": 0.17780021327064857,
+    "median_annual_return": 0.06489210538555348,
+    "growth_cost_vs_NONE_pts": -0.05096449610056397,
+    "growth_cost_vs_NOTHING_pts": 0.0
+   }
+  },
+  "NONE": {
+   "option": "NONE",
+   "REAL": {
+    "n": 3212,
+    "acted_by_3y": 0.0,
+    "acted_by_5y": 0.0
+   },
+   "NULL": {
+    "n": 397,
+    "acted_by_3y": 0.0,
+    "acted_by_5y": 0.0
+   },
+   "BROKEN": {
+    "n": 412,
+    "acted_by_3y": 0.0,
+    "acted_by_5y": 0.0,
+    "acted_before_death": 0.0,
+    "median_delay_days_among_acted": null,
+    "median_delay_days_all": "never (fewer than half acted)",
+    "gbp_lost_after_death_mean": 261.0432601262283
+   },
+   "DEAD0": {
+    "n": 379,
+    "acted_by_3y": 0.0,
+    "acted_by_5y": 0.0,
+    "acted_before_death": 0.0,
+    "median_delay_days_among_acted": null,
+    "median_delay_days_all": "never (fewer than half acted)",
+    "gbp_lost_after_death_mean": 13.427658915825512
+   },
+   "book": {
+    "p_dd_gt_L": 0.0,
+    "p95_dd": 0.1712099190353901,
+    "median_annual_return": 0.06438246042454784,
+    "growth_cost_vs_NONE_pts": 0.0,
+    "growth_cost_vs_NOTHING_pts": 0.05096449610056397
+   }
+  },
+  "A_R0": {
+   "option": "A_R0",
+   "REAL": {
+    "n": 3212,
+    "acted_by_3y": 0.0062266500622665,
+    "acted_by_5y": 0.015877957658779578
+   },
+   "NULL": {
+    "n": 397,
+    "acted_by_3y": 0.015113350125944584,
+    "acted_by_5y": 0.07304785894206549
+   },
+   "BROKEN": {
+    "n": 412,
+    "acted_by_3y": 0.03155339805825243,
+    "acted_by_5y": 0.2111650485436893,
+    "acted_before_death": 0.0024271844660194173,
+    "median_delay_days_among_acted": 752.5,
+    "median_delay_days_all": "never (fewer than half acted)",
+    "gbp_lost_after_death_mean": 148.16034735000798
+   },
+   "DEAD0": {
+    "n": 379,
+    "acted_by_3y": 0.026385224274406333,
+    "acted_by_5y": 0.079155672823219,
+    "acted_before_death": 0.0,
+    "median_delay_days_among_acted": 659.0,
+    "median_delay_days_all": "never (fewer than half acted)",
+    "gbp_lost_after_death_mean": 4.414547821734179
+   },
+   "book": {
+    "p_dd_gt_L": 0.0,
+    "p95_dd": 0.14877167354797202,
+    "median_annual_return": 0.06013511227015225,
+    "growth_cost_vs_NONE_pts": 0.42473481543955915,
+    "growth_cost_vs_NOTHING_pts": 0.4756993115401231
+   }
+  },
+  "B_R1": {
+   "option": "B_R1",
+   "REAL": {
+    "n": 3212,
+    "acted_by_3y": 0.049813200498132,
+    "acted_by_5y": 0.10429638854296389
+   },
+   "NULL": {
+    "n": 397,
+    "acted_by_3y": 0.10327455919395466,
+    "acted_by_5y": 0.2947103274559194
+   },
+   "BROKEN": {
+    "n": 412,
+    "acted_by_3y": 0.16990291262135923,
+    "acted_by_5y": 0.5388349514563107,
+    "acted_before_death": 0.007281553398058253,
+    "median_delay_days_among_acted": 656.0,
+    "median_delay_days_all": 965.0,
+    "gbp_lost_after_death_mean": 114.48153333733165
+   },
+   "DEAD0": {
+    "n": 379,
+    "acted_by_3y": 0.12137203166226913,
+    "acted_by_5y": 0.3087071240105541,
+    "acted_before_death": 0.010554089709762533,
+    "median_delay_days_among_acted": 604.0,
+    "median_delay_days_all": "never (fewer than half acted)",
+    "gbp_lost_after_death_mean": 23.816666881484263
+   },
+   "book": {
+    "p_dd_gt_L": 0.0,
+    "p95_dd": 0.11375961957433824,
+    "median_annual_return": 0.046256395623045635,
+    "growth_cost_vs_NONE_pts": 1.8126064801502209,
+    "growth_cost_vs_NOTHING_pts": 1.8635709762507848
+   }
+  },
+  "B_R2": {
+   "option": "B_R2",
+   "REAL": {
+    "n": 3212,
+    "acted_by_3y": 0.0,
+    "acted_by_5y": 0.0
+   },
+   "NULL": {
+    "n": 397,
+    "acted_by_3y": 0.0,
+    "acted_by_5y": 0.0
+   },
+   "BROKEN": {
+    "n": 412,
+    "acted_by_3y": 0.0,
+    "acted_by_5y": 0.0,
+    "acted_before_death": 0.0,
+    "median_delay_days_among_acted": null,
+    "median_delay_days_all": "never (fewer than half acted)",
+    "gbp_lost_after_death_mean": 238.25328434061535
+   },
+   "DEAD0": {
+    "n": 379,
+    "acted_by_3y": 0.0,
+    "acted_by_5y": 0.0,
+    "acted_before_death": 0.0,
+    "median_delay_days_among_acted": null,
+    "median_delay_days_all": "never (fewer than half acted)",
+    "gbp_lost_after_death_mean": 18.090383325615832
+   },
+   "book": {
+    "p_dd_gt_L": 0.0,
+    "p95_dd": 0.16740683934542808,
+    "median_annual_return": 0.06316891887441048,
+    "growth_cost_vs_NONE_pts": 0.12135415501373648,
+    "growth_cost_vs_NOTHING_pts": 0.17231865111430045
+   }
+  },
+  "B_R3": {
+   "option": "B_R3",
+   "REAL": {
+    "n": 3212,
+    "acted_by_3y": 0.0,
+    "acted_by_5y": 0.0018679950186799503
+   },
+   "NULL": {
+    "n": 397,
+    "acted_by_3y": 0.0025188916876574307,
+    "acted_by_5y": 0.012594458438287154
+   },
+   "BROKEN": {
+    "n": 412,
+    "acted_by_3y": 0.0048543689320388345,
+    "acted_by_5y": 0.03640776699029126,
+    "acted_before_death": 0.0,
+    "median_delay_days_among_acted": 835.0,
+    "median_delay_days_all": "never (fewer than half acted)",
+    "gbp_lost_after_death_mean": 211.84799520932089
+   },
+   "DEAD0": {
+    "n": 379,
+    "acted_by_3y": 0.0,
+    "acted_by_5y": 0.0,
+    "acted_before_death": 0.0,
+    "median_delay_days_among_acted": null,
+    "median_delay_days_all": "never (fewer than half acted)",
+    "gbp_lost_after_death_mean": 24.77074495116714
+   },
+   "book": {
+    "p_dd_gt_L": 0.0,
+    "p95_dd": 0.15670660030157652,
+    "median_annual_return": 0.05884410036119024,
+    "growth_cost_vs_NONE_pts": 0.5538360063357604,
+    "growth_cost_vs_NOTHING_pts": 0.6048005024363243
+   }
+  },
+  "E_FROZEN": {
+   "option": "E_FROZEN",
+   "REAL": {
+    "n": 3212,
+    "acted_by_3y": 0.0660024906600249,
+    "acted_by_5y": 0.1229763387297634
+   },
+   "NULL": {
+    "n": 397,
+    "acted_by_3y": 0.14105793450881612,
+    "acted_by_5y": 0.3198992443324937
+   },
+   "BROKEN": {
+    "n": 412,
+    "acted_by_3y": 0.27184466019417475,
+    "acted_by_5y": 0.5849514563106796,
+    "acted_before_death": 0.01699029126213592,
+    "median_delay_days_among_acted": 555.5,
+    "median_delay_days_all": 824.0,
+    "gbp_lost_after_death_mean": 168.88061887795428
+   },
+   "DEAD0": {
+    "n": 379,
+    "acted_by_3y": 0.1424802110817942,
+    "acted_by_5y": 0.31926121372031663,
+    "acted_before_death": 0.013192612137203167,
+    "median_delay_days_among_acted": 544.5,
+    "median_delay_days_all": "never (fewer than half acted)",
+    "gbp_lost_after_death_mean": 4.1945739940423
+   },
+   "book": {
+    "p_dd_gt_L": 0.0,
+    "p95_dd": 0.16188565934542198,
+    "median_annual_return": 0.06180543567993542,
+    "growth_cost_vs_NONE_pts": 0.25770247446124245,
+    "growth_cost_vs_NOTHING_pts": 0.3086669705618064
+   }
+  },
+  "C": {
+   "option": "C",
+   "REAL": {
+    "n": 3212,
+    "acted_by_3y": 0.0012453300124533001,
+    "acted_by_5y": 0.001556662515566625
+   },
+   "NULL": {
+    "n": 397,
+    "acted_by_3y": 0.015113350125944584,
+    "acted_by_5y": 0.017632241813602016
+   },
+   "BROKEN": {
+    "n": 412,
+    "acted_by_3y": 0.007281553398058253,
+    "acted_by_5y": 0.03155339805825243,
+    "acted_before_death": 0.0,
+    "median_delay_days_among_acted": 797.0,
+    "median_delay_days_all": "never (fewer than half acted)",
+    "gbp_lost_after_death_mean": 261.35478044585346
+   },
+   "DEAD0": {
+    "n": 379,
+    "acted_by_3y": 0.0,
+    "acted_by_5y": 0.002638522427440633,
+    "acted_before_death": 0.0,
+    "median_delay_days_among_acted": 917.0,
+    "median_delay_days_all": "never (fewer than half acted)",
+    "gbp_lost_after_death_mean": 11.69330941194128
+   },
+   "book": {
+    "p_dd_gt_L": 0.0,
+    "p95_dd": 0.17780021327064857,
+    "median_annual_return": 0.06486598387791717,
+    "growth_cost_vs_NONE_pts": -0.04835234533693278,
+    "growth_cost_vs_NOTHING_pts": 0.0026121507636311936
+   }
+  },
+  "D": {
+   "option": "D",
+   "REAL": {
+    "n": 3212,
+    "acted_by_3y": 0.0012453300124533001,
+    "acted_by_5y": 0.001556662515566625
+   },
+   "NULL": {
+    "n": 397,
+    "acted_by_3y": 0.015113350125944584,
+    "acted_by_5y": 0.017632241813602016
+   },
+   "BROKEN": {
+    "n": 412,
+    "acted_by_3y": 0.007281553398058253,
+    "acted_by_5y": 0.03155339805825243,
+    "acted_before_death": 0.0,
+    "median_delay_days_among_acted": 797.0,
+    "median_delay_days_all": "never (fewer than half acted)",
+    "gbp_lost_after_death_mean": 257.86398860852216
+   },
+   "DEAD0": {
+    "n": 379,
+    "acted_by_3y": 0.0,
+    "acted_by_5y": 0.002638522427440633,
+    "acted_before_death": 0.0,
+    "median_delay_days_among_acted": 917.0,
+    "median_delay_days_all": "never (fewer than half acted)",
+    "gbp_lost_after_death_mean": 13.569526720482576
+   },
+   "book": {
+    "p_dd_gt_L": 0.0,
+    "p95_dd": 0.1712099190353901,
+    "median_annual_return": 0.06438246042454784,
+    "growth_cost_vs_NONE_pts": 0.0,
+    "growth_cost_vs_NOTHING_pts": 0.05096449610056397
+   }
+  },
+  "D_PRICED": {
+   "option": "D_PRICED",
+   "REAL": {
+    "n": 3212,
+    "acted_by_3y": 0.001556662515566625,
+    "acted_by_5y": 0.0018679950186799503
+   },
+   "NULL": {
+    "n": 397,
+    "acted_by_3y": 0.015113350125944584,
+    "acted_by_5y": 0.017632241813602016
+   },
+   "BROKEN": {
+    "n": 412,
+    "acted_by_3y": 0.007281553398058253,
+    "acted_by_5y": 0.03398058252427184,
+    "acted_before_death": 0.0,
+    "median_delay_days_among_acted": 828.5,
+    "median_delay_days_all": "never (fewer than half acted)",
+    "gbp_lost_after_death_mean": 257.7875606758115
+   },
+   "DEAD0": {
+    "n": 379,
+    "acted_by_3y": 0.0,
+    "acted_by_5y": 0.002638522427440633,
+    "acted_before_death": 0.0,
+    "median_delay_days_among_acted": 917.0,
+    "median_delay_days_all": "never (fewer than half acted)",
+    "gbp_lost_after_death_mean": 13.569526720482576
+   },
+   "book": {
+    "p_dd_gt_L": 0.0,
+    "p95_dd": 0.1712099190353901,
+    "median_annual_return": 0.06438246042454784,
+    "growth_cost_vs_NONE_pts": 0.0,
+    "growth_cost_vs_NOTHING_pts": 0.05096449610056397
+   }
+  },
+  "ORACLE_D": {
+   "option": "ORACLE_D",
+   "REAL": {
+    "n": 3212,
+    "acted_by_3y": 0.0009339975093399751,
+    "acted_by_5y": 0.0012453300124533001
+   },
+   "NULL": {
+    "n": 397,
+    "acted_by_3y": 0.0,
+    "acted_by_5y": 0.010075566750629723
+   },
+   "BROKEN": {
+    "n": 412,
+    "acted_by_3y": 0.03398058252427184,
+    "acted_by_5y": 0.0970873786407767,
+    "acted_before_death": 0.0,
+    "median_delay_days_among_acted": 620.0,
+    "median_delay_days_all": "never (fewer than half acted)",
+    "gbp_lost_after_death_mean": 244.74779957777542
+   },
+   "DEAD0": {
+    "n": 379,
+    "acted_by_3y": 0.010554089709762533,
+    "acted_by_5y": 0.029023746701846966,
+    "acted_before_death": 0.0,
+    "median_delay_days_among_acted": 608.0,
+    "median_delay_days_all": "never (fewer than half acted)",
+    "gbp_lost_after_death_mean": 11.679403628984767
+   },
+   "book": {
+    "p_dd_gt_L": 0.0,
+    "p95_dd": 0.169621737450304,
+    "median_annual_return": 0.064151081507026,
+    "growth_cost_vs_NONE_pts": 0.02313789175218406,
+    "growth_cost_vs_NOTHING_pts": 0.07410238785274803
+   }
+  }
+ },
+ "channels": {
+  "REAL": {
+   "stopout_by_5y": 0.0006226650062266501,
+   "tr14_by_5y": 0.0009339975093399751,
+   "tr14_priced_by_5y": 0.0012453300124533001,
+   "oracle_by_5y": 0.0006226650062266501,
+   "stopout_by_5y_priced_cells": 0.0005777007510109763
+  },
+  "BROKEN": {
+   "stopout_by_5y": 0.0,
+   "tr14_by_5y": 0.03155339805825243,
+   "tr14_priced_by_5y": 0.03398058252427184,
+   "oracle_by_5y": 0.0970873786407767,
+   "stopout_by_5y_priced_cells": 0.0
+  },
+  "DEAD0": {
+   "stopout_by_5y": 0.0,
+   "tr14_by_5y": 0.002638522427440633,
+   "tr14_priced_by_5y": 0.002638522427440633,
+   "oracle_by_5y": 0.029023746701846966,
+   "stopout_by_5y_priced_cells": 0.0
+  },
+  "NULL": {
+   "stopout_by_5y": 0.0,
+   "tr14_by_5y": 0.017632241813602016,
+   "tr14_priced_by_5y": 0.017632241813602016,
+   "oracle_by_5y": 0.010075566750629723,
+   "stopout_by_5y_priced_cells": 0.0
+  }
+ },
+ "stopout_stats": {
+  "checks": 474973,
+  "refused_mean": 114425,
+  "closed_form_exceeded": 29302,
+  "boot_screened": 29297,
+  "ruled_calls": 5,
+  "breaches": 2,
+  "screen_audit_n": 25,
+  "screen_audit_max": 25,
+  "screen_audit_disagree": 0
+ },
+ "tr14_clock": {
+  "009150.KO|breakout": {
+   "bars_per_block": 45,
+   "years_to_10_blocks": 1.7857142857142858,
+   "priced": false,
+   "tr14_dead_caught_5y": 0.0,
+   "tr14_priced_dead_caught_5y": 0.0
+  },
+  "ABBN.SW|ma_cross": {
+   "bars_per_block": 24,
+   "years_to_10_blocks": 0.9523809523809523,
+   "priced": false,
+   "tr14_dead_caught_5y": 0.0,
+   "tr14_priced_dead_caught_5y": 0.0
+  },
+  "AIQUY.US|divergence": {
+   "bars_per_block": 18,
+   "years_to_10_blocks": 0.7142857142857143,
+   "priced": true,
+   "tr14_dead_caught_5y": 0.043478260869565216,
+   "tr14_priced_dead_caught_5y": 0.043478260869565216
+  },
+  "AMD.US|ma_cross": {
+   "bars_per_block": 51,
+   "years_to_10_blocks": 2.0238095238095237,
+   "priced": true,
+   "tr14_dead_caught_5y": 0.0,
+   "tr14_priced_dead_caught_5y": 0.0
+  },
+  "ATEYY.US|macd": {
+   "bars_per_block": 30,
+   "years_to_10_blocks": 1.1904761904761905,
+   "priced": true,
+   "tr14_dead_caught_5y": 0.0,
+   "tr14_priced_dead_caught_5y": 0.0
+  },
+  "CHFSGD.FOREX|stretch_reversion": {
+   "bars_per_block": 30,
+   "years_to_10_blocks": 1.1904761904761905,
+   "priced": true,
+   "tr14_dead_caught_5y": 0.16,
+   "tr14_priced_dead_caught_5y": 0.16
+  },
+  "CHFZAR.FOREX|stretch_reversion": {
+   "bars_per_block": 21,
+   "years_to_10_blocks": 0.8333333333333334,
+   "priced": true,
+   "tr14_dead_caught_5y": 0.0375,
+   "tr14_priced_dead_caught_5y": 0.0375
+  },
+  "CHRW.US|rsi_reversion": {
+   "bars_per_block": 66,
+   "years_to_10_blocks": 2.619047619047619,
+   "priced": true,
+   "tr14_dead_caught_5y": 0.0,
+   "tr14_priced_dead_caught_5y": 0.0
+  },
+  "DPLM.LSE|ma_crossover": {
+   "bars_per_block": 591,
+   "years_to_10_blocks": 23.452380952380953,
+   "priced": false,
+   "tr14_dead_caught_5y": 0.0,
+   "tr14_priced_dead_caught_5y": 0.0
+  },
+  "MCK.US|stoch_rsi": {
+   "bars_per_block": 36,
+   "years_to_10_blocks": 1.4285714285714286,
+   "priced": false,
+   "tr14_dead_caught_5y": 0.0,
+   "tr14_priced_dead_caught_5y": 0.0
+  },
+  "PSO.US|stretch_reversion": {
+   "bars_per_block": 27,
+   "years_to_10_blocks": 1.0714285714285714,
+   "priced": false,
+   "tr14_dead_caught_5y": 0.0,
+   "tr14_priced_dead_caught_5y": 0.0136986301369863
+  }
+ },
+ "O_plant_red": true
+}

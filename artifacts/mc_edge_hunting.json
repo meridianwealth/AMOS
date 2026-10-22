@@ -1,0 +1,74 @@
+{
+  "result": {
+    "estate": {
+      "admitted_per_world": 7.675,
+      "adverse_bps_per_world": 6333.9,
+      "book_sharpe_mean": 2.0318756527432917,
+      "book_sharpe_median": 1.9718820804966295,
+      "decay_lag_bars": 1386.6923076923076,
+      "eff_bets": 5.371810073716833,
+      "false_per_world": 2.775,
+      "found_rate": {
+        "E1": 0.825,
+        "E2": 0.55,
+        "E3": 0.6
+      },
+      "fwd_sharpe_mean": 0.7951375971592404,
+      "fwd_sharpe_median": 0.756156150477981,
+      "worlds": 40
+    },
+    "estate_plus_gates": {
+      "admitted_per_world": 6.175,
+      "adverse_bps_per_world": 5126.7,
+      "book_sharpe_mean": 1.9175754774092724,
+      "book_sharpe_median": 1.8877071821834257,
+      "decay_lag_bars": 701.05,
+      "eff_bets": 4.406976225572343,
+      "false_per_world": 2.025,
+      "found_rate": {
+        "E1": 0.8,
+        "E2": 0.65,
+        "E3": 0.3
+      },
+      "fwd_sharpe_mean": 0.6904707692176807,
+      "fwd_sharpe_median": 0.7038951568563385,
+      "worlds": 40
+    },
+    "proposed": {
+      "admitted_per_world": 1.925,
+      "adverse_bps_per_world": 601.8,
+      "book_sharpe_mean": 1.0644147014028111,
+      "book_sharpe_median": 1.2222414216902209,
+      "decay_lag_bars": 1031.8484848484848,
+      "eff_bets": 1.9228732728605742,
+      "false_per_world": 0.775,
+      "found_rate": {
+        "E1": 0.4,
+        "E2": 0.325,
+        "E3": 0.2
+      },
+      "fwd_sharpe_mean": 0.014168750593812696,
+      "fwd_sharpe_median": 0.0,
+      "worlds": 40
+    },
+    "proposed_deflated": {
+      "admitted_per_world": 0.75,
+      "adverse_bps_per_world": 216.0,
+      "book_sharpe_mean": 0.6153993607829323,
+      "book_sharpe_median": 0.0,
+      "decay_lag_bars": 890.2222222222222,
+      "eff_bets": 0.7488202993425441,
+      "false_per_world": 0.275,
+      "found_rate": {
+        "E1": 0.225,
+        "E2": 0.1,
+        "E3": 0.05
+      },
+      "fwd_sharpe_mean": 0.07761515893782764,
+      "fwd_sharpe_median": 0.0,
+      "worlds": 40
+    }
+  },
+  "seed": 20260930,
+  "worlds": 40
+}

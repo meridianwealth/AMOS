@@ -1,0 +1,147 @@
+[
+ {
+  "seed": 20261005,
+  "worlds": 150,
+  "bars": 3300,
+  "plant": {
+   "ignore_mintrl": true,
+   "length_blind": false
+  },
+  "table": {
+   "c1.0_sr0.0": 0.5066666666666667,
+   "c1.0_sr0.25": 0.82,
+   "c1.0_sr0.5": 0.9866666666666667,
+   "c1.0_sr1.0": 1.0,
+   "c1.0_sr1.5": 1.0,
+   "c1.0_sr2.0": 1.0,
+   "c0.5_sr0.0": 0.5333333333333333,
+   "c0.5_sr0.25": 0.7066666666666667,
+   "c0.5_sr0.5": 0.8866666666666667,
+   "c0.5_sr1.0": 0.9933333333333333,
+   "c0.5_sr1.5": 1.0,
+   "c0.5_sr2.0": 1.0
+  },
+  "ceiling_sharpe_for_power_0_80": {
+   "1.0": 0.25,
+   "0.5": 0.5
+  },
+  "null_tolerance": 0.09626733909213568,
+  "basis": "MinTRL (Bailey & Lopez de Prado), 95% against 0, observed skew/kurt; sigma 1%/day a priori (scale-free); capture halves bars in market"
+ },
+ {
+  "seed": 20261005,
+  "worlds": 300,
+  "bars": 3300,
+  "plant": {
+   "ignore_mintrl": false,
+   "length_blind": false
+  },
+  "table": {
+   "c1.0_sr0.0": 0.05,
+   "c1.0_sr0.25": 0.23,
+   "c1.0_sr0.5": 0.57,
+   "c1.0_sr1.0": 0.9833333333333333,
+   "c1.0_sr1.5": 1.0,
+   "c1.0_sr2.0": 1.0,
+   "c0.5_sr0.0": 0.03,
+   "c0.5_sr0.25": 0.16333333333333333,
+   "c0.5_sr0.5": 0.32666666666666666,
+   "c0.5_sr1.0": 0.82,
+   "c0.5_sr1.5": 0.9833333333333333,
+   "c0.5_sr2.0": 1.0
+  },
+  "ceiling_sharpe_for_power_0_80": {
+   "1.0": 1.0,
+   "0.5": 1.0
+  },
+  "null_tolerance": 0.08271594921950659,
+  "basis": "MinTRL (Bailey & Lopez de Prado), 95% against 0, observed skew/kurt; sigma 1%/day a priori (scale-free); capture halves bars in market"
+ },
+ {
+  "seed": 20261005,
+  "worlds": 150,
+  "bars": 3300,
+  "plant": {
+   "ignore_mintrl": true,
+   "length_blind": false
+  },
+  "table": {
+   "c1.0_sr0.0": 0.5066666666666667,
+   "c1.0_sr0.25": 0.82,
+   "c1.0_sr0.5": 0.9866666666666667,
+   "c1.0_sr1.0": 1.0,
+   "c1.0_sr1.5": 1.0,
+   "c1.0_sr2.0": 1.0,
+   "c0.5_sr0.0": 0.5333333333333333,
+   "c0.5_sr0.25": 0.7066666666666667,
+   "c0.5_sr0.5": 0.8866666666666667,
+   "c0.5_sr1.0": 0.9933333333333333,
+   "c0.5_sr1.5": 1.0,
+   "c0.5_sr2.0": 1.0
+  },
+  "ceiling_sharpe_for_power_0_80": {
+   "1.0": 0.25,
+   "0.5": 0.5
+  },
+  "null_tolerance": 0.09626733909213568,
+  "basis": "MinTRL (Bailey & Lopez de Prado), 95% against 0, observed skew/kurt; sigma 1%/day a priori (scale-free); capture halves bars in market"
+ },
+ {
+  "seed": 20261005,
+  "worlds": 150,
+  "bars": 3300,
+  "plant": {
+   "ignore_mintrl": false,
+   "length_blind": true
+  },
+  "table": {
+   "c1.0_sr0.0": 0.5066666666666667,
+   "c1.0_sr0.25": 0.82,
+   "c1.0_sr0.5": 0.9866666666666667,
+   "c1.0_sr1.0": 1.0,
+   "c1.0_sr1.5": 1.0,
+   "c1.0_sr2.0": 1.0,
+   "c0.5_sr0.0": 0.5333333333333333,
+   "c0.5_sr0.25": 0.7066666666666667,
+   "c0.5_sr0.5": 0.8866666666666667,
+   "c0.5_sr1.0": 0.9933333333333333,
+   "c0.5_sr1.5": 1.0,
+   "c0.5_sr2.0": 1.0
+  },
+  "ceiling_sharpe_for_power_0_80": {
+   "1.0": 0.25,
+   "0.5": 0.5
+  },
+  "null_tolerance": 0.09626733909213568,
+  "basis": "MinTRL (Bailey & Lopez de Prado), 95% against 0, observed skew/kurt; sigma 1%/day a priori (scale-free); capture halves bars in market"
+ },
+ {
+  "seed": 20261005,
+  "worlds": 400,
+  "bars": 3300,
+  "plant": {
+   "ignore_mintrl": false,
+   "length_blind": false
+  },
+  "table": {
+   "c1.0_sr0.0": 0.0575,
+   "c1.0_sr0.25": 0.2075,
+   "c1.0_sr0.5": 0.55,
+   "c1.0_sr1.0": 0.95,
+   "c1.0_sr1.5": 1.0,
+   "c1.0_sr2.0": 1.0,
+   "c0.5_sr0.0": 0.035,
+   "c0.5_sr0.25": 0.1575,
+   "c0.5_sr0.5": 0.355,
+   "c0.5_sr1.0": 0.8025,
+   "c0.5_sr1.5": 0.99,
+   "c0.5_sr2.0": 1.0
+  },
+  "ceiling_sharpe_for_power_0_80": {
+   "1.0": 1.0,
+   "0.5": 1.0
+  },
+  "null_tolerance": 0.07833284313301438,
+  "basis": "MinTRL (Bailey & Lopez de Prado), 95% against 0, observed skew/kurt; sigma 1%/day a priori (scale-free); capture halves bars in market"
+ }
+]
