@@ -55,3 +55,24 @@ def test_a_runner_function_returning_the_helper_counts_as_scrubbed():
            "def _env():\n    return git_env.scrubbed(X='1')\n"
            "subprocess.run(['git', 'init'], env=_env())\n")
     assert git_env.census_source("scripts/x.py", src) == []
+
+
+def test_a_declared_plant_is_exempt_and_a_new_setter_beside_it_is_not(monkeypatch):
+    """A declaration covers its exact line, never its file (2026-10-23)."""
+    line = "env = dict(GIT_DIR='x')   # planted"
+    monkeypatch.setattr(git_env, "PLANTED_SETTERS", {"scripts/p.py": {line: "a test plant"}})
+    assert git_env.census_source("scripts/p.py", line + "\n") == []
+    beside = line + "\nenv2 = dict(GIT_WORK_TREE='y')\n"
+    assert [f["line"] for f in git_env.census_source("scripts/p.py", beside)] == [2]
+    assert [f["kind"] for f in git_env.census_source("scripts/q.py", line + "\n")] == ["SETS_GIT_DIR"]
+
+
+def test_no_planted_setter_declaration_is_stale():
+    assert git_env.stale_plants(REPO) == []
+
+
+def test_a_stale_declaration_is_named(monkeypatch, tmp_path):
+    (tmp_path / "scripts").mkdir()
+    (tmp_path / "scripts" / "p.py").write_text("x = 1\n", encoding="utf-8")
+    monkeypatch.setattr(git_env, "PLANTED_SETTERS", {"scripts/p.py": {"env = dict(GIT_DIR='x')": "gone"}})
+    assert git_env.stale_plants(tmp_path) == ["scripts/p.py: env = dict(GIT_DIR='x')"]

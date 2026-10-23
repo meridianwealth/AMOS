@@ -70,6 +70,28 @@ SETTER_VARS = ("GIT_DIR", "GIT_WORK_TREE")
 #: The repository-building verbs that make a file a scratch-repo builder.
 SCRATCH_VERBS = ("init", "clone")
 _SELF = "adaptive_apex/governance/git_env.py"
+#: SETTERS PLANTED ON PURPOSE, each READ and declared by its exact source line
+#: (stripped) under its repo-relative path — never a whole file, so a new
+#: setter beside a declared one is still a finding. Added 2026-10-23: the
+#: fold's own gate and test reproduce the incident by setting GIT_DIR, and
+#: the census first saw them when they became tracked (a clean worktree of
+#: 6fea98b read RED). `stale_plants` refuses a declaration no line matches.
+PLANTED_SETTERS = {
+    "scripts/mc_cl358_git_isolation.py": {
+        'env = git_env.scrubbed(GIT_DIR=str(L / ".git"), GIT_WORK_TREE=str(C))   # the old launcher':
+            "the LAUNCH arm's plant: the pre-fold launcher's environment, pointed at the gate's own "
+            "fake live repository under its mkdtemp root, never the real one",
+        'env = git_env.scrubbed(GIT_DIR=str(L / ".git"))          # the parent\'s own GIT_DIR':
+            "the INHERIT arm's plant: a parent's GIT_DIR reaching a child, pointed at the gate's own "
+            "fake live repository under its mkdtemp root",
+        'fx = {"GIT_DIR": "a", "GIT_WORK_TREE": "b", "GIT_INDEX_FILE": "c", "GIT_CONFIG_GLOBAL": "d",':
+            "the SCRUB arm's input dict: dummy values the scrub must remove; nothing runs git with it",
+    },
+    "tests/test_git_env.py": {
+        'env = {"GIT_DIR": "a", "GIT_WORK_TREE": "b", "GIT_INDEX_FILE": "c", "GIT_CONFIG_GLOBAL": "d",':
+            "the scrub test's input dict: dummy values the scrub must remove; nothing runs git with it",
+    },
+}
 
 
 class LiveRepoRefused(RuntimeError):
@@ -120,7 +142,17 @@ def is_live_git_dir(git_dir, live=None) -> bool:
     """Does `git_dir` name the live repository's git directory?"""
     live = live if live is not None else live_repo()
     common = git_common_dir(live)
-    return common is not None and _norm(git_dir) == common
+    if common is None:
+        return False
+    # Compare COMMON dirs, resolved by git itself (2026-10-23, found running
+    # the fold's own tests in a worktree): a worktree's `.git` is a gitfile and
+    # a worktree's own git dir shares the live config and refs, so a raw path
+    # comparison passed both while they reach the live repository. A path git
+    # cannot open (a scratch repository not yet made) is compared as written.
+    r = subprocess.run(["git", f"--git-dir={os.fspath(git_dir)}", "rev-parse", "--path-format=absolute",
+                        "--git-common-dir"], capture_output=True, text=True, env=scrubbed())
+    target = _norm(r.stdout.strip()) if r.returncode == 0 and r.stdout.strip() else _norm(git_dir)
+    return target == common
 
 
 def pointed(git_dir, work_tree, base: Optional[Mapping[str, str]] = None, *, live=None,
@@ -239,7 +271,10 @@ def census_source(rel: str, src: str) -> List[dict]:
         return []
     out = []
     if rel != _SELF:
+        lines, planted = src.splitlines(), PLANTED_SETTERS.get(rel, {})
         for ln in _sets_git_dir(tree):
+            if ln <= len(lines) and lines[ln - 1].strip() in planted:
+                continue
             out.append({"path": rel, "line": ln, "kind": "SETS_GIT_DIR",
                         "why": "GIT_DIR / GIT_WORK_TREE set outside git_env.pointed"})
     consts = _const_strs(tree)
@@ -276,4 +311,20 @@ def census(root, paths: Optional[Iterable[str]] = None) -> List[dict]:
         p = root / rel
         if p.is_file():
             out.extend(census_source(rel, p.read_text(encoding="utf-8", errors="replace")))
+    return out
+
+
+def stale_plants(root) -> List[str]:
+    """`PLANTED_SETTERS` declarations that no setter line in the tree at
+    `root` matches: a declaration outliving its line would exempt whatever
+    line is written to match it next."""
+    root, out = Path(root), []
+    for rel, declared in PLANTED_SETTERS.items():
+        p = root / rel
+        src = p.read_text(encoding="utf-8", errors="replace") if p.is_file() else ""
+        try:
+            hits = {src.splitlines()[ln - 1].strip() for ln in _sets_git_dir(ast.parse(src))}
+        except SyntaxError:
+            hits = set()
+        out.extend(f"{rel}: {line}" for line in declared if line not in hits)
     return out

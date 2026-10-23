@@ -108,3 +108,23 @@ def test_a_private_clone_is_never_the_live_tree(live, tmp_path):
 def test_a_private_clone_refuses_a_copy_inside_the_source(live):
     with pytest.raises(git_env.LiveRepoRefused):
         git_env.private_clone(live, live / "inner")
+
+
+def test_pointed_refuses_a_worktree_of_the_live_repository(live, tmp_path):
+    """Plant (2026-10-23, found running this fold's tests in a worktree): a
+    worktree's `.git` is a GITFILE and its own git dir sits under the live
+    common dir; both reach the live config and refs, and a raw path compare
+    passed both. The twin, a separate repository, still passes."""
+    wt = tmp_path / "wt"
+    _g(live, "worktree", "add", "-q", "--detach", str(wt))
+    with pytest.raises(git_env.LiveRepoRefused):
+        git_env.pointed(wt / ".git", wt, live=live)                  # the gitfile
+    own = _g(wt, "rev-parse", "--absolute-git-dir")
+    with pytest.raises(git_env.LiveRepoRefused):
+        git_env.pointed(own, wt, live=live)                          # the worktree's own git dir
+    with pytest.raises(git_env.LiveRepoRefused):
+        git_env.pointed(live / ".git", live, live=wt)                # asked from the worktree side
+    other = tmp_path / "other"
+    other.mkdir()
+    _g(other, "init", "-q")
+    assert git_env.pointed(other / ".git", other, live=live)["GIT_DIR"] == str(other / ".git")
