@@ -26,7 +26,8 @@ import os
 from typing import Dict, List, Optional
 
 from adaptive_apex.health import CHECKERS
-from adaptive_apex.health.ledger import CheckReceipt, component_score
+from adaptive_apex.health.ledger import (CheckReceipt, LedgerMisuse, component_score,
+                                         receipt_from_row)
 from adaptive_apex.health.question_bank import COMPONENTS
 
 #: Crew -> the spec's loop label (question_bank.components[n].loop). The
@@ -125,11 +126,15 @@ def _read_json(path: str) -> Optional[dict]:
 # --------------------------------------------------------------------------
 
 def _receipts(rows: list) -> List[CheckReceipt]:
+    # F107 / CL-372: through the ledger's one reader. `CheckReceipt(**r)`
+    # raised on any key a newer writer added, and this loop swallowed it, so
+    # every such row vanished from the crew page in silence. A row carrying
+    # every required field is now read whatever else it carries.
     out = []
     for r in rows:
         try:
-            out.append(CheckReceipt(**r))
-        except Exception:      # a malformed row is skipped, never invented
+            out.append(receipt_from_row(r)[0])
+        except (LedgerMisuse, TypeError, ValueError):  # malformed: skipped, never invented
             continue
     return out
 

@@ -749,6 +749,19 @@ def main() -> int:
           f"{mon_cov['wired']} evaluated, "
           f"{mon_cov['measuring_or_waiting']} measuring/waiting "
           f"({mon_cov['unnamed_skips']} unnamed); crew page {page}")
+    # F107 / CL-376: name the CODE that graded tonight. The nightly runs the
+    # working copy's bytes, uncommitted edits included, which HEAD alone does
+    # not name; every receipt it appended is claimed in the run-identity
+    # record beside the ledger, and this line reads that record back. A
+    # failure here costs the line, never the run.
+    try:
+        from adaptive_apex.health.receipt_identity import code_line, day_report
+        print(code_line(day_report(run_on, root=ledger.root)))
+        if ledger.unknown_keys:
+            print(f"ledger rows carried keys this reader does not know (read, counted, "
+                  f"CL-372): {dict(sorted(ledger.unknown_keys.items()))}")
+    except Exception as exc:                        # pragma: no cover
+        print(f"CODE: not read ({type(exc).__name__}: {exc})")
     return 0
 
 

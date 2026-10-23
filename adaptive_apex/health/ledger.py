@@ -32,10 +32,12 @@ page shows the word and the failing checker, never the number.
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import os
+import sys
 from dataclasses import dataclass, field, asdict
-from typing import Dict, Iterable, List, Optional
+from typing import Dict, Iterable, List, Optional, Tuple
 
 from . import CHECKERS, HEALTH_DATA_DIR
 
@@ -47,8 +49,20 @@ OUTCOMES = ("GREEN", "AMBER", "RED", "SKIPPED", "ERROR")
 LEDGER_BASENAME = "harness_ledger.jsonl"
 
 
+#: The run-identity record beside the ledger (F107, CL-376/CL-377): one
+#: identity row per writing process and one claim per receipt, joined by the
+#: byte offset. `governance/run_identity.py` owns the format.
+RUNS_BASENAME = "harness_runs.jsonl"
+
+
 class LedgerMisuse(Exception):
     """A receipt was malformed or an append was attempted incorrectly."""
+
+
+class RowMalformed(LedgerMisuse, TypeError):
+    """A stored row lacks a field every receipt must carry. A TypeError too,
+    because that is what `CheckReceipt(**row)` raised before F107 and callers
+    may still catch it."""
 
 
 @dataclass(frozen=True)
@@ -91,6 +105,37 @@ class CheckReceipt:
                 "proposing).")
 
 
+#: The fields a stored row must carry: every CheckReceipt field without a
+#: default. Derived from the dataclass, never listed, so it cannot drift.
+_FIELDS = tuple(CheckReceipt.__dataclass_fields__)
+_REQUIRED = tuple(n for n, f in CheckReceipt.__dataclass_fields__.items()
+                  if f.default is dataclasses.MISSING
+                  and f.default_factory is dataclasses.MISSING)
+
+
+def receipt_from_row(row: dict) -> Tuple[CheckReceipt, Dict[str, object]]:
+    """A stored row as a receipt, plus the keys this code does not know.
+
+    F107 / CL-372. Every reader rebuilt rows with ``CheckReceipt(**row)``, so
+    ONE writer adding ONE key — `code_identity` was the measured case —
+    raised in every reader, including the released copies, and append-only
+    rows cannot be un-stamped. Avro's schema resolution and protobuf's
+    unknown-field rule are the established answer for a record read by older
+    and newer code (research/R-F107-code-identity.md): a field the reader does
+    not know is NOT an error; a field it requires and cannot find IS. So
+    unknown keys are returned, never dropped silently and never fatal, and a
+    missing required field raises `RowMalformed`, naming it.
+    """
+    if not isinstance(row, dict):
+        raise RowMalformed(f"a ledger row is a JSON object, found {type(row).__name__}")
+    missing = [k for k in _REQUIRED if k not in row]
+    if missing:
+        raise RowMalformed(f"ledger row lacks required field(s) {missing}")
+    known = {k: row[k] for k in _FIELDS if k in row}
+    extras = {k: v for k, v in row.items() if k not in known}
+    return CheckReceipt(**known), extras
+
+
 class HarnessLedger:
     """Append-only JSONL ledger. The only mutation is append.
 
@@ -98,20 +143,45 @@ class HarnessLedger:
     ``data/health``. The file is opened in append mode per write — no handle
     is held, so two checkers appending interleave at line granularity and a
     crashed checker loses only its unwritten receipt.
+
+    F107 (CL-376, CL-377): every append also CLAIMS its row in
+    ``harness_runs.jsonl`` beside the ledger — the writing process's code
+    identity once, then the row's byte offset and digest — so any receipt can
+    be tied to the code and the writer that produced it, with no key on the
+    row (ruled, addendum 859). ``record_identity=False`` turns that off for a
+    caller that must write nothing beside the ledger.
     """
 
-    def __init__(self, root: str = HEALTH_DATA_DIR) -> None:
+    def __init__(self, root: str = HEALTH_DATA_DIR, *,
+                 record_identity: bool = True) -> None:
         self.root = root
         self.path = os.path.join(root, LEDGER_BASENAME)
+        self.runs_path = os.path.join(root, RUNS_BASENAME)
+        self.record_identity = record_identity
+        #: keys the last `receipts()` read that this code does not know,
+        #: with how many rows carried each — named, never fatal (CL-372)
+        self.unknown_keys: Dict[str, int] = {}
 
     def append(self, receipt: CheckReceipt) -> None:
         os.makedirs(self.root, exist_ok=True)
         # I53 (2026-10-05): one locked row per call — the nightly and the
         # manual CMD runs both append here (CL-100)
         from adaptive_apex.governance.locked_append import append_line
-        append_line(self.path, json.dumps(asdict(receipt), sort_keys=True))
+        text = json.dumps(asdict(receipt), sort_keys=True)
+        offset = append_line(self.path, text)
+        if not self.record_identity:
+            return
+        try:
+            from adaptive_apex.governance.run_identity import RunRecorder
+            RunRecorder(self.runs_path).claim(self.path, offset,
+                                              (text + "\n").encode("utf-8"))
+        except Exception as exc:  # the receipt is written; it reads UNATTRIBUTED
+            print(f"harness ledger: receipt at offset {offset} not claimed "
+                  f"({type(exc).__name__}: {exc}); it reads UNATTRIBUTED",
+                  file=sys.stderr)
 
     def receipts(self) -> List[CheckReceipt]:
+        self.unknown_keys = {}
         if not os.path.exists(self.path):
             return []
         out: List[CheckReceipt] = []
@@ -119,7 +189,10 @@ class HarnessLedger:
             for line in fh:
                 line = line.strip()
                 if line:
-                    out.append(CheckReceipt(**json.loads(line)))
+                    rec, extras = receipt_from_row(json.loads(line))
+                    for k in extras:
+                        self.unknown_keys[k] = self.unknown_keys.get(k, 0) + 1
+                    out.append(rec)
         return out
 
     def receipts_for(self, component_no: int) -> List[CheckReceipt]:

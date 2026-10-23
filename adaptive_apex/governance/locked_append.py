@@ -61,8 +61,15 @@ class AppendLockTimeout(TimeoutError):
     """The lock was not obtained in time; nothing was written."""
 
 
-def append_line(path, text: str, *, timeout: float = 30.0, poll: float = 0.002) -> None:
-    """Append ``text`` plus a newline to ``path`` as one whole row.
+def append_line(path, text: str, *, timeout: float = 30.0, poll: float = 0.002) -> int:
+    """Append ``text`` plus a newline to ``path`` as one whole row, and return
+    the BYTE OFFSET the row starts at.
+
+    The offset is read under the lock, after opening in append mode, so it is
+    exact even with other writers interleaving: F107 (CL-377) attributes a row
+    to the run that wrote it by this offset, never by a key on the row
+    (`governance/run_identity.py`). Before 2026-10-23 this returned None and no
+    caller read it.
 
     Raises ValueError on an embedded newline and AppendLockTimeout when the
     lock is not obtained within ``timeout`` seconds."""
@@ -83,10 +90,13 @@ def append_line(path, text: str, *, timeout: float = 30.0, poll: float = 0.002) 
                 time.sleep(poll)
         try:
             with open(path, "ab") as fh:
+                fh.seek(0, os.SEEK_END)
+                start = fh.tell()
                 fh.write(data)
                 fh.flush()
         finally:
             _unlock(lk)
+    return start
 
 
 # --------------------------------------------------------------- the PAIR lock
