@@ -1003,6 +1003,7 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-383": "K00:design",
     # design gap: isolation of the release interpreter; no instance to plant
     "CL-385": "K00:design",
+    "CL-388": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
