@@ -1678,6 +1678,7 @@ FOLDED_CL_IDS = frozenset({
     "365",    # L48 CR-HARNESS-HYGIENE - a change no gate ran on reads UNGATED, never PASS (F22 fourth fold, prod-2f, 2026-10-23)
     "366",    # L48 CR-HARNESS-HYGIENE - a selected gate without a known verdict reads INCOMPLETE (F22 fourth fold, prod-2f, 2026-10-23)
     "371",    # L48 CR-HARNESS-HYGIENE - the provenance test keys its write time on content, never an export's mtime (F22 fifth fold, prod-2f, 2026-10-23)
+    "383",    # L48 CR-HARNESS-HYGIENE - the done-index tests compare a commit by identity, never by its abbreviation (F22 sixth fold, prod-2f, 2026-10-23)
     "369",    # L23 CR-LIVE-PATH-RESIDUE - the lock, switch, journal and state resolve under the code's own live root; orders only from the registered live root (F105, prod-8a, addendum 865)
     "373",    # L23 CR-LIVE-PATH-RESIDUE - paper: no credential, no order method, its own switch and lock (F105, prod-8a, addendum 865)
     "374",    # L23 CR-LIVE-PATH-RESIDUE - the probe's live leg refuses off the registered root and holds the account lock (F105, prod-8a, addendum 865)

@@ -89077,3 +89077,40 @@ LEFTOVERS:
 - R-F107-1, R-F107-2 and R-F107-3 `PROVISIONAL R-F107-1`
 
 FILES: `adaptive_apex/governance/run_identity.py`, `adaptive_apex/governance/locked_append.py`, `adaptive_apex/health/ledger.py`, `adaptive_apex/health/receipt_identity.py`, `adaptive_apex/reporting/crew_projection.py`, `scripts/run_health_checker.py`, `tools/receipt_code.py`, `tests/test_run_identity.py`, `research/R-F107-code-identity.md`, `scripts/mc_f107_code_identity.py`, `adaptive_apex/governance/gate_report.py` (its two write sites declared), `tools/fold_pending/F107_code_identity_vault.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `.gitignore` (the two new evidence stores spliced into the generated block), `CLAUDE.md` (one pointer); vault `05-build/open-items.md`.
+
+## Addendum 867 — F22 `HARNESS-HYGIENE`, sixth fold: CL-383 FIXED and folded onto `L48 CR-HARNESS-HYGIENE` — **three done-index tests compared a commit by its ABBREVIATION and read red on repository SIZE alone; they now compare by identity, resolved by git**; and R-CL244-12 solved for presentation, CL-370 prepared (session adaptive-apex-oneclick-prod-2f, handed by Hussain in session, "let 2f solve f22 fully"; 2026-10-23)
+
+**How it was found.** F22's hand-off close (`tools/handoff_check.py`, check T, the cluster's 65 test files at HEAD) read three failures, all in `tests/test_done_index.py`, red at HEAD and in the live tree, and not in `tools/known_failures.py`:
+- `assert '9b0f0a23' == '9b0f0a2'`;
+- `'a01186de' == 'a01186d'`;
+- `'346b10c3' == '346b10c'`.
+
+Each verdict's state read BUILT-AND-VERIFIED; only the hash's length differed. The file is in F22's selection because the fourth fold converted it to the git scrub.
+
+**Routed (R4).** Step 2, the module's own text: `adaptive_apex/governance/done_index.py` reports `--format=%h`, git's automatic abbreviation, and passes cited hashes to git, which resolves prefixes. So its verdicts are right. Step 5, the store that records what happened: `git rev-parse 9b0f0a2` still resolves uniquely, so this is not ambiguity. `git count-objects -v` reads 21,940 packed plus 1,069 loose objects, past 2^14, the point at which git's automatic length goes from 7 to 8. The tests pinned the 7-character literal: a check that reads red on the size of the repository, for every session at once.
+
+**Built (the leftovers rule: inside this fold's own diff, no criterion changed, outside every HALT class).** `tests/test_done_index.py`:
+- `_same_commit` resolves both references through git and compares full hashes;
+- the three assertions use it, each old literal struck in place;
+- `test_a_commit_is_compared_by_identity_never_by_its_abbreviation` pins a 7- and an 8-character abbreviation of one commit as equal (the twin), and two different commits, or an unresolvable reference, as unequal (the plants).
+
+Collected 48 -> 49; the four pass. Logged through the door as CL-383 (vault 2c9d381, code 312dd58), with F21, F41 and F56 declined in the row's own words.
+
+**R-CL244-12 and CL-370 (not built here).** `research/R-CL244-12-regression-gate.md` (commit 159a30c) carries:
+- prod-c5's seven sealed runs, re-verified, with pskip's void retry re-run;
+- a twin flip traced to HTTP 429 from a public page, with the cost of denying the network measured at two tests across the full suite;
+- the scoring: HEAD's reading wrong on 7 of 12 clauses and the old rule on 6, the revised rule right on every clause a rule can see.
+
+The proposal went to amos-assistant in ruling form. CL-370's build is prepared, unlanded, and adversarially fixed four times (§3.2 of the note); it lands only on Hussain's ruling.
+
+**Fold.** CL-383: Status ~~OPEN~~ FOLDED 2026-10-23 as `CR-HARNESS-HYGIENE` (row L48, this addendum); `CL_DISPOSITION["383"]`; `FOLDED_CL_IDS` gains "383"; L48 gains this addendum. The ratchet is the dated line at `UNFOLDED_CL_BASELINE`, measured at this fold's vault commit. `adaptive_apex/governance/gate_report.py` `NON_RECORD_SITES` declares the sixth-fold script's write sites, read.
+
+**R3 re-score:** no scenario module reads `tests/test_done_index.py`; nothing to re-score.
+
+RULINGS: none asked for CL-383 — a test repair that keeps its assertion; none self-resolved. R-CL244-12 is RAISED for Hussain through amos-assistant (option A recommended; one question: who may add a test to the quarantine list).
+
+LEFTOVERS:
+- the regression-only gate's comparison `CL-370`
+- the R-CL244-12 ruling itself `LIMIT — Hussain's; raised through amos-assistant with its break test`
+
+FILES: `tests/test_done_index.py`, `tools/fold_pending/F22_sixth_fold_vault.py`, `adaptive_apex/governance/id_registry.py`, `adaptive_apex/governance/gate_report.py`, `tests/test_one_register.py`, `research/R-CL244-12-regression-gate.md`; vault `05-build/open-items.md`.

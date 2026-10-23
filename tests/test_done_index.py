@@ -97,7 +97,8 @@ def test_the_32a_row_reads_built_and_verified_against_9b0f0a2(verdicts):
     assert row, "32a is not in the index at all"
     verdict = row[0]
     assert verdict.state == BUILT_AND_VERIFIED, verdict.why
-    assert verdict.commit == "9b0f0a2", verdict.why
+    # ~~assert verdict.commit == "9b0f0a2"~~ (2026-10-23, F22: compared by identity, see _same_commit)
+    assert _same_commit(verdict.commit, "9b0f0a2"), (verdict.commit, verdict.why)
     assert "scripts/loop_background.py" in verdict.files
 
 
@@ -492,7 +493,7 @@ def test_the_same_claim_before_the_revert_is_verified(ledger):
     v = verify_item(_plant("BUILT 2026-10-03", _CL101_FILE, "994"),
                     ledger, rev="a01186d")
     assert v.state == BUILT_AND_VERIFIED, v.why
-    assert v.commit == "a01186d"
+    assert _same_commit(v.commit, "a01186d"), v.commit   # ~~== "a01186d"~~ (2026-10-23, F22)
 
 
 def test_a_NAMED_commit_that_was_reverted_names_nothing(ledger):
@@ -554,7 +555,7 @@ def test_its_twin_naming_only_the_shared_file_still_verifies_by_TOUCH(ledger):
     v = verify_item(_plant("BUILT 2026-10-08", _SHARED, "989"), ledger,
                     rev=_F56_REV)
     assert v.state == BUILT_AND_VERIFIED, v.why
-    assert v.commit == "346b10c", v.why
+    assert _same_commit(v.commit, "346b10c"), (v.commit, v.why)   # ~~== "346b10c"~~ (2026-10-23, F22)
     assert v.basis == BASIS_TOUCH
     assert "NOTHING ties" in v.why and "Name the commit" in v.why
 
@@ -698,3 +699,28 @@ def test_no_live_verification_rests_on_a_file_no_commit_holds(verdicts):
     bad = [(v.item, f) for v in verdicts if v.state == BUILT_AND_VERIFIED
            for f in v.files if _never_held(f, "HEAD")]
     assert not bad, bad
+
+
+def _same_commit(a: str, b: str) -> bool:
+    """Do two commit references name the SAME commit? Resolved by git, never
+    compared as text (2026-10-23, F22): `done_index` reports `%h`, git's
+    automatic abbreviation, which grew from 7 to 8 characters once this
+    repository passed 2^14 objects, so `9b0f0a23` failed `== "9b0f0a2"` though
+    both name one commit, and three tests read red at HEAD on repository SIZE
+    alone. The module was right; it resolves cited hashes through git."""
+    import subprocess
+    def full(r):
+        out = subprocess.run(["git", "rev-parse", "--verify", f"{r}^{{commit}}"], capture_output=True,
+                             text=True, env=git_env.scrubbed())
+        return out.stdout.strip() if out.returncode == 0 else None
+    fa, fb = full(a), full(b)
+    return fa is not None and fa == fb
+
+
+def test_a_commit_is_compared_by_identity_never_by_its_abbreviation():
+    """Twin: a 7- and an 8-character abbreviation of one commit are the same
+    commit. Plant: two different commits are not, and a reference git cannot
+    resolve never matches."""
+    assert _same_commit("9b0f0a2", "9b0f0a23")
+    assert not _same_commit("9b0f0a2", "a01186d")
+    assert not _same_commit("0000000", "0000000")
