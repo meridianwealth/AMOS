@@ -389,3 +389,5 @@ Assignment 2026-10-20: F83-FEE-LADDER-TEST-DATE (CL-283, a test hard-coded to a 
 - 2026-10-23 (amos-assistant): R-SP-3 and R-F74-5 (A prime and S1) RULED, addendum 851. R-F74-4b break-tested by prod-f7 at f9a6deb0, ready.
 
 - 2026-10-23 (amos-assistant): R-F74-4b RULED, addendum 852. Next: R-F102-1.
+
+- 2026-10-23 (amos-assistant): R-SP-4 (d) and R-SP-5 (strict class) RULED, addendum 853. All five stop-and-promote rulings given. Next: CL-364.
