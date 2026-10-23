@@ -89374,7 +89374,7 @@ LEFTOVERS:
 - the D: copy shares the machine, and the stores never go off-site `LIMIT — by design of option A`
 - G4's recall against an unseen secret format is unmeasured `LIMIT — research note §12`
 - the credentials in 8e81ea73 stay exposed `LIMIT — Hussain, "leave it" (863)`
-- if the task is never registered, the watcher grades nothing `R-CL368-3`
+- if the task is never registered, the watcher grades nothing ~~R-CL368-3~~ *(tag corrected 2026-10-23 by prod-07: the verifier reads no PROVISIONAL tag)* `LIMIT — R-CL368-3, provisional, IN FORCE, awaiting presentation`
 
 FILES: `adaptive_apex/governance/backup.py`, `scripts/run_backup.py`, `scripts/run_backup_nightly.cmd`, `scripts/register_backup_task.ps1`, `scripts/mc_cl368_nightly_backup.py`, `tests/test_backup.py`, `research/R-CL368-nightly-backup.md`, `artifacts/mc_cl368_nightly_backup/run_2026-10-23.json`, `adaptive_apex/health/watcher.py`, `.gitignore`, `adaptive_apex/governance/id_registry.py`, `adaptive_apex/governance/gate_report.py`, `tests/test_one_register.py`, `CLAUDE.md`, MILESTONE_LEDGER.md (this addendum); vault `05-build/open-items.md` (CL-368's cells, L52's note).
 
