@@ -469,12 +469,19 @@ def _clusters_module():
 # ----------------------------------------------------------------- proposer
 
 def propose_clusters(where: str, clusters=None, *, k: int = 3,
-                     row_modules=None) -> List[Tuple[str, int, List[str]]]:
+                     row_modules=None, index=None) -> List[Tuple[str, int, List[str]]]:
     """Up to `k` clusters whose surface shares modules with `where`.
 
     Raw overlap of basenames, the new row being in NO cluster — the setting
     `PROPOSER_MEASURED` was measured in. Ties sort by key. A zero score is not
     a proposal: the list may be empty, which means no cluster shares a module.
+
+    **CL-363: ONE register read per proposal.** Every cluster's surface is read
+    from one index — `index` if the caller holds one, else one read here — so
+    the cost no longer grows with the cluster count (it was one full parse per
+    cluster: 101 parses, ~45 s, and past 120 s on a re-rendered register), and
+    every cluster is scored against the SAME snapshot. The proposal is advice
+    read before the door's lock; the id is still read fresh inside it.
     """
     fc = _clusters_module()
     clusters = clusters if clusters is not None else fc.CLUSTERS
@@ -484,13 +491,16 @@ def propose_clusters(where: str, clusters=None, *, k: int = 3,
         if name in fc.NOT_CONTENTION or m in fc.NOT_CONTENTION:
             continue
         mine.add(name)
+    if not mine:
+        return []                  # nothing can score: read no register at all
     scored = []
-    for c in clusters:
-        surf = ({f.split("/")[-1] for f in c.files}
-                | (row_modules(c) if row_modules else fc.row_modules(c)))
-        hit = sorted(mine & surf)
-        if hit:
-            scored.append((c.key, len(hit), hit))
+    with fc.one_read(index):       # CL-363: every cluster from ONE read
+        for c in clusters:
+            surf = ({f.split("/")[-1] for f in c.files}
+                    | (row_modules(c) if row_modules else fc.row_modules(c)))
+            hit = sorted(mine & surf)
+            if hit:
+                scored.append((c.key, len(hit), hit))
     scored.sort(key=lambda t: (-t[1], t[0]))
     return scored[:k]
 

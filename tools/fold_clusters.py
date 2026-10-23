@@ -49,6 +49,8 @@ the waves put it where they do.
 from __future__ import annotations
 
 import argparse
+import contextlib
+import contextvars
 import json
 import sys
 from dataclasses import dataclass, field
@@ -598,7 +600,7 @@ CLUSTERS = (
                   "conforms to `FAULT_LOG_HEADER` before it lands, and "
                   "assigning it to a cluster is unaided manual judgement — so "
                   "the path from a found fault to buildable work has no owner",
-        rows=("117", "159", "166", "363"),
+        rows=("117", "159", "166", "363", "380"),
         files=("tools/fold_pending/L02_apply_fold.py",
                "tools/fold_pending/CL111_log_fault.py",
                "tools/fold_pending/CL112_log_fault.py",
@@ -1320,10 +1322,56 @@ CLUSTERS = (
 # Everything below is COMPUTED. Nothing here restates the register.
 # --------------------------------------------------------------------------
 
-def open_rows() -> set:
-    from adaptive_apex.governance.id_registry import (
-        build_index, CL_DISPOSITION)
-    idx = build_index()
+#: CL-363: the register index held for ONE view, or None outside a view
+_ONE_READ = contextvars.ContextVar("fold_clusters_one_read", default=None)
+
+
+@contextlib.contextmanager
+def one_read(index=None):
+    """Read the register at most ONCE for everything inside the block.
+
+    **CL-363.** Every helper here called `build_index()` itself, so a view
+    that walks the cluster map parsed the whole live register once per
+    cluster (twice for an open-only surface: `row_modules` and then
+    `open_in` -> `open_rows`). One door proposal made 101 parses, ~45 s on a
+    sound register and past `tests/test_fault_intake.py`'s 120 s on a
+    re-rendered one. Inside this block the first read is kept and every
+    later one returns it, so a view's cost no longer grows with the map —
+    and every cluster in one answer is read from ONE snapshot, where before
+    a write landing mid-walk could mix two (read skew, Berenson et al. 1995,
+    A5A; `research/R-CL363-door-index.md`).
+
+    LAZY: nothing is read until something asks, so a view whose seams are
+    stubbed reads nothing. SCOPED: the index lives for the block and no
+    longer — `build_index` itself still caches nothing, as its docstring
+    promises. A nested block reuses the outer one unless handed its own.
+    """
+    if index is None and _ONE_READ.get() is not None:
+        yield
+        return
+    token = _ONE_READ.set([index])
+    try:
+        yield
+    finally:
+        _ONE_READ.reset(token)
+
+
+def _index(index=None):
+    """The index to read: the one handed, else the view's, else one now."""
+    if index is not None:
+        return index
+    held = _ONE_READ.get()
+    from adaptive_apex.governance.id_registry import build_index
+    if held is None:
+        return build_index()
+    if held[0] is None:
+        held[0] = build_index()
+    return held[0]
+
+
+def open_rows(index=None) -> set:
+    from adaptive_apex.governance.id_registry import CL_DISPOSITION
+    idx = _index(index)
     return {i.local for i in idx.issuances
             if i.prefix == "CL" and i.is_active
             and i.local not in CL_DISPOSITION}
@@ -1370,7 +1418,7 @@ NOT_CONTENTION = (
 #: simulation measured as the largest reducer of escaped defects.
 
 
-def row_modules(c: "Cluster", open_only: bool = False) -> set:
+def row_modules(c: "Cluster", open_only: bool = False, index=None) -> set:
     """The modules the cluster's OWN ROWS name, read from the live register.
 
     `open_only` reads only the rows still OPEN (CL-159): a folded row's
@@ -1394,11 +1442,11 @@ def row_modules(c: "Cluster", open_only: bool = False) -> set:
     fault row drags its modules in automatically; nobody has to remember.
     """
     import re
-    from adaptive_apex.governance.id_registry import build_index
-    idx = build_index()
+    idx = _index(index)            # CL-363: handed, else the view's one read
     by_local = {i.local: i for i in idx.issuances if i.prefix == "CL"}
     mods = set()
-    rows = open_in(c) if open_only else c.rows
+    rows = ((open_in(c) if index is None else open_in(c, open_rows(index)))
+            if open_only else c.rows)
     for r in rows:
         i = by_local.get(r)
         if i is None:
@@ -1417,10 +1465,11 @@ def row_modules(c: "Cluster", open_only: bool = False) -> set:
     return mods
 
 
-def surfaces(c: "Cluster", open_only: bool = False) -> set:
+def surfaces(c: "Cluster", open_only: bool = False, index=None) -> set:
     """A cluster's full contention surface: declared claim + what its rows name."""
-    return ({f.split("/")[-1] for f in c.files}
-            | row_modules(c, open_only=open_only))
+    rm = (row_modules(c, open_only=open_only) if index is None
+          else row_modules(c, open_only=open_only, index=index))
+    return {f.split("/")[-1] for f in c.files} | rm
 
 
 def conflicts(derived: bool = True) -> dict:
@@ -1432,11 +1481,12 @@ def conflicts(derived: bool = True) -> dict:
     """
     # CL-159: a DONE cluster will never run again, so it can conflict with
     # nothing, and a folded row's modules are no part of what a window edits.
-    finished = done_keys()
-    todo = [c for c in CLUSTERS if c.key not in finished]
-    surf = {c.key: (surfaces(c, open_only=True) if derived
-                    else {f.split("/")[-1] for f in c.files})
-            for c in todo}
+    with one_read():               # CL-363: one register read for the view
+        finished = done_keys()
+        todo = [c for c in CLUSTERS if c.key not in finished]
+        surf = {c.key: (surfaces(c, open_only=True) if derived
+                        else {f.split("/")[-1] for f in c.files})
+                for c in todo}
     out = {}
     for a in todo:
         for b in todo:
@@ -1521,9 +1571,10 @@ def waves(gate_tiers: bool = True) -> list:
     # CL-159: a DONE cluster will never run, so it frees nothing and blocks
     # nothing — it used to sit in `blocked_by` and steer the order — and a
     # folded row's modules are no part of what a window edits.
-    finished = done_keys()
-    todo = [c for c in CLUSTERS if c.key not in finished]
-    surf = {c.key: surfaces(c, open_only=True) for c in todo}
+    with one_read():               # CL-363: one register read for the view
+        finished = done_keys()
+        todo = [c for c in CLUSTERS if c.key not in finished]
+        surf = {c.key: surfaces(c, open_only=True) for c in todo}
     blocked_by = {c.key: set() for c in todo}
     for a in todo:
         for b in todo:
@@ -1661,8 +1712,9 @@ def ruling_queue_ids() -> set:
 def ruling_blocked(qids: set, live: set = None) -> dict:
     """cluster key -> its OPEN rows the sitting holds. A cluster in here is
     NOT READY: it holds no build claim and is researched to station 3 only."""
-    live = open_rows() if live is None else live
-    finished = done_keys()
+    with one_read():               # CL-363: one register read for the view
+        live = open_rows() if live is None else live
+        finished = done_keys()
     out = {}
     for c in CLUSTERS:
         if c.key in finished:
@@ -1683,10 +1735,11 @@ def build_waves(blocked: set, gate_tiers: bool = True) -> list:
     The tier gate gates BUILDS only (provisional reading of Hussain's
     2026-10-06 ruling; gating research too costs ~2h, on F38 alone).
     """
-    finished = done_keys()
-    todo = [c for c in CLUSTERS
-            if c.key not in finished and c.key not in blocked]
-    unit = {c.key: claim_units(c) for c in todo}
+    with one_read():               # CL-363: one register read for the view
+        finished = done_keys()
+        todo = [c for c in CLUSTERS
+                if c.key not in finished and c.key not in blocked]
+        unit = {c.key: claim_units(c) for c in todo}
     frees = {c.key: sum(1 for b in todo if b.key != c.key
                         and units_overlap(unit[c.key], unit[b.key]))
              for c in todo}
@@ -2210,9 +2263,10 @@ def main(argv=None) -> int:
     if args.hot:
         from collections import Counter
         hot = Counter()
-        for c in CLUSTERS:
-            for m in surfaces(c):
-                hot[m] += 1
+        with one_read():           # CL-363: one register read for the view
+            for c in CLUSTERS:
+                for m in surfaces(c):
+                    hot[m] += 1
         print("THE CONTENTION SURFACE — how many clusters touch each module")
         print()
         for m, n in hot.most_common(14):

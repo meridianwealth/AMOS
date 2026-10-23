@@ -407,3 +407,95 @@ def test_the_door_writes_keys_in_the_files_own_double_quotes():
                           "files": ["scripts/x.py"], "tier": 3, "note": "n"}, "9999")
     assert 'key="F99-PLANTED"' in out and "key='F99" not in out
     assert FI._cluster_rows(out)["F99-PLANTED"] == ("9999",)
+
+
+# ------------------------------------------------------------ CL-363: one register read
+
+def _counted_index(monkeypatch, index=None):
+    """Route `build_index()` to an empty index and count the reads. Each read
+    returns a NEW object unless one is given, so `is` proves one read."""
+    import adaptive_apex.governance.id_registry as IR
+    calls = []
+
+    def fake(*a, **k):
+        calls.append(1)
+        return IR.Index(()) if index is None else index
+    monkeypatch.setattr(IR, "build_index", fake)
+    return calls
+
+
+def test_one_proposal_reads_the_register_once_whatever_the_cluster_count(monkeypatch):
+    """CL-363: the proposal parsed the whole register once PER CLUSTER (101 on
+    2026-10-23), so its cost grew with the map. One read now, however many
+    clusters; none when the Where cell names nothing that can score; none when
+    the caller hands its own index."""
+    import adaptive_apex.governance.id_registry as IR
+    calls = _counted_index(monkeypatch)
+    fc = FI._clusters_module()
+    where = "`tools/fold_clusters.py` `adaptive_apex/governance/fault_intake.py`"
+    FI.propose_clusters(where)
+    assert len(calls) == 1
+    FI.propose_clusters(where, clusters=tuple(fc.CLUSTERS) * 3)
+    assert len(calls) == 2
+    FI.propose_clusters(where, index=IR.Index(()))
+    FI.propose_clusters("no path at all")
+    assert len(calls) == 2
+
+
+def test_every_cluster_in_one_proposal_is_scored_from_the_same_index(monkeypatch):
+    """CL-363: one snapshot per answer. Before, a write landing mid-proposal
+    could score early clusters on the old register and late ones on the new
+    (read skew, Berenson et al. 1995, A5A); the gate plants exactly that."""
+    _counted_index(monkeypatch)
+    fc = FI._clusters_module()
+    seen = []
+    real = fc.row_modules
+
+    def spy(c, open_only=False):      # the seam's call shape, as at HEAD
+        seen.append(fc._index())       # the index this cluster would read
+        return real(c, open_only=open_only)
+    monkeypatch.setattr(fc, "row_modules", spy)
+    FI.propose_clusters("`tools/fold_clusters.py`")
+    assert len(seen) == len(fc.CLUSTERS)
+    assert all(i is seen[0] for i in seen)
+    # outside the proposal no index is held: each read is a fresh one
+    assert fc._index() is not fc._index()
+
+
+def test_the_cluster_views_read_the_register_once_per_view(monkeypatch):
+    """CL-363's class beyond the door: `conflicts`, `waves` and `build_waves`
+    walk every cluster and read one index for the walk; a surface or a claim
+    handed an index reads none (an open-only surface used to read two)."""
+    import adaptive_apex.governance.id_registry as IR
+    calls = _counted_index(monkeypatch)
+    fc = FI._clusters_module()
+    for view in (fc.conflicts, fc.waves, lambda: fc.build_waves(set())):
+        before = len(calls)
+        view()
+        assert len(calls) - before == 1, view
+    idx, before = IR.Index(()), len(calls)
+    for c in fc.CLUSTERS:
+        fc.surfaces(c, open_only=True, index=idx)
+    with fc.one_read(idx):
+        for c in fc.CLUSTERS:
+            fc.claim_units(c)
+    assert len(calls) == before
+
+
+def test_the_door_proposes_once_per_call_and_prints_that_answer(estate, monkeypatch, capsys):
+    """CL-363: `log_fault.run` computed the proposals twice (once to validate,
+    again to print), doubling the cost of every door call."""
+    import log_fault
+    real, n = FI.propose_clusters, []
+
+    def counted(*a, **k):
+        n.append(1)
+        return real(*a, **k)
+    monkeypatch.setattr(FI, "propose_clusters", counted)
+    p = estate["dir"] / "cl363_draft.json"
+    p.write_text(json.dumps(healthy()), encoding="utf-8")
+    rc = log_fault.run(p, False, vault=estate["vault"], benchmark=estate["benchmark"],
+                       clusters=estate["clusters"], lock=estate["lock"], quiet=False,
+                       on="2026-10-23", assign_root=estate["assign"])
+    assert rc == 0 and len(n) == 1
+    assert "CLUSTER PROPOSALS" in capsys.readouterr().out

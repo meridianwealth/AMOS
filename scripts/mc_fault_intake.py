@@ -318,12 +318,508 @@ def replay(first: int = 100) -> dict:
     return out
 
 
+
+# ======================================================================
+# CL-363 legs (--cl363): one register read per door call
+# ======================================================================
+# They live HERE, in the door's own gate, because `tests/test_fault_intake.py`
+# `test_nothing_unattended_can_call_the_door` (HC-39d) admits the door's gate
+# by this file's name and its docstring permits "its own gate on tmp copies";
+# a second gate file would have needed the check widened, and R3 forbids
+# changing a check to accommodate a build. Default mode is unchanged.
+#
+# MC gate for CL-363 (F27 FAULT-INTAKE): does ONE register index per door
+# call give the same answers as one per cluster, at a cost that no longer grows
+# with the cluster count, read from ONE snapshot — and does the id the door
+# issues still come from its own fresh read inside the lock?
+#
+# Every leg runs on a PRIVATE COPY of the vault's registers in a temp directory,
+# selected the way the door selects it (`build_index(vault=...)` in process,
+# `AMOS_VAULT` for the subprocess doors). The live vault is only read.
+#
+#   S0  the registers as they are on disk now
+#   S3  the same with the fault-log table re-rendered by Obsidian Live Preview
+#       (`scripts/mc_f46_register_shape.py` `obsidian`), the state CL-363 was
+#       measured in (~4.5x slower to parse)
+#
+# Legs and invariants (pre-registered 2026-10-23, before the first run):
+#
+#   I1  EQUIVALENCE. On S0 and S3, every cluster's surface (open_only False
+#       and True) and the proposal for EVERY live fault row's Where cell are
+#       identical between the pre-fold `fold_clusters.row_modules` (pinned at
+#       BASE, one index per call) and the built one (one index per view).
+#   I2  COST. One proposal reads the register ONCE; with the cluster list
+#       doubled it still reads once (the old route read once per cluster); a
+#       door dry run reads it at most once.
+#   I3  RE-RENDER. Six concurrent door processes on S3 all succeed inside the
+#       unchanged 120 s of `tests/test_fault_intake.py`, with six contiguous
+#       new ids and every earlier line kept.
+#   I4  ISSUANCE STAYS FRESH. A row another door writes between this door's
+#       proposal and its lock is seen: the door issues the id after it.
+#   I5  ONE SNAPSHOT. A register that changes part-way through a proposal:
+#       the old route can mix the two (read skew, Berenson et al. 1995, A5A);
+#       the built route answers from one snapshot.
+#
+# Plants, each must turn its invariant RED:
+#   P1  `row_modules` ignores the index it is handed       -> I2 RED
+#   P2  the built route reads a DIFFERENT register         -> I1 RED
+#   P3  issuance from the number read before the lock      -> I4 RED
+#   P4  P1's patch under the changing register             -> I5 RED
+#
+#     py -3.14 scripts/mc_fault_intake.py --cl363      # record under artifacts/mc_cl363_door_index/
+
+import contextlib                                                 # noqa: E402
+import importlib.util                                             # noqa: E402
+import shutil                                                     # noqa: E402
+
+import adaptive_apex.governance.id_registry as IR                 # noqa: E402
+from adaptive_apex.governance import register_shape as RS         # noqa: E402
+
+#: the commit before this fold: the OLD route is read from here, never retyped
+CL363_BASE = "2bc3a442"
+CL363_RECORD_DIR = REPO / "artifacts" / "mc_cl363_door_index"
+CL363_PROBE = "zz_cl363_skew_probe.py"
+CL363_DOOR_TIMEOUT_S = 120     # tests/test_fault_intake.py's own wait, unchanged
+
+CL363_R24 = {
+    "red": [
+        "P1: fold_clusters._index ignores the view's one-read scope - the "
+        "proposal must read the register once per cluster again (I2 RED)",
+        "P2: the built route is handed an index of a DIFFERENT register - the "
+        "equivalence leg must see the difference (I1 RED)",
+        "P3: the door issues the id read BEFORE its lock - a row written "
+        "between proposal and lock is duplicated (I4 RED)",
+        "P4: P1's patch while the register changes part-way through a "
+        "proposal - the built route mixes two snapshots (I5 RED)",
+    ],
+    "green": [
+        "the built route on S0 and S3: identical surfaces and proposals to the "
+        "pre-fold route, one register read per proposal and per door call, "
+        "six concurrent doors inside 120 s on the re-rendered register, the "
+        "fresh id after an interleaved write, one snapshot per proposal",
+    ],
+    "same_path": "fault_intake.propose_clusters and tools/log_fault.run over "
+                 "private copies of the same registers; plant and twin differ "
+                 "only by the planted patch",
+    "seeds": {"fixed": ["none drawn: the registers, the planted render and "
+                        "the planted rows are fixed text"],
+              "fresh": "the run day's live registers, copied"},
+}
+
+
+def cl363_put(p: Path, data: bytes) -> None:
+    p.write_bytes(data)
+
+
+def cl363_load(name: str, path: Path = None, text: str = None):
+    spec = importlib.util.spec_from_file_location(name, str(path) if path else name + ".py")
+    m = importlib.util.module_from_spec(spec)
+    sys.modules[name] = m          # a dataclass reads its own module back
+    if text is None:
+        spec.loader.exec_module(m)
+    else:
+        exec(compile(text, f"{CL363_BASE}:{name}", "exec"), m.__dict__)
+    return m
+
+
+def cl363_git(*a) -> str:
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    return subprocess.run(["git", *a], cwd=str(REPO), capture_output=True, text=True,
+                          env=env, encoding="utf-8", check=True).stdout
+
+
+def cl363_vault_copy(dst: Path, state: str, live: Path) -> Path:
+    b = dst.joinpath(*IR.BUILD_DIR)
+    b.mkdir(parents=True)
+    for reg in sorted({s.register for s in IR.ISSUANCE_SITES}):
+        shutil.copyfile(live.joinpath(*IR.BUILD_DIR, reg), b / reg)
+    if state == "S3":
+        p = b / "open-items.md"
+        t = p.read_text(encoding="utf-8")
+        f46 = cl363_load("mc_f46_register_shape", REPO / "scripts" / "mc_f46_register_shape.py")
+        cl363_put(p, f46.obsidian(t, cl363_fault_table_no(t)).encode("utf-8"))
+    return dst
+
+
+def cl363_fault_table_no(text: str) -> int:
+    site = [s for s in IR.ISSUANCE_SITES if s.header and "Needs a ruling" in s.header][0]
+    for k, t in enumerate(RS.tables(text)):
+        if tuple(IR._cells(text.split("\n")[t.first])) == site.header:
+            return k
+    raise RuntimeError("fault-log table not found")
+
+
+@contextlib.contextmanager
+def cl363_reads(supplier):
+    """Route every `build_index()` to `supplier(call_no)` and count the calls."""
+    orig, n = IR.build_index, [0]
+
+    def counted(*a, **k):
+        n[0] += 1
+        return supplier(n[0])
+    IR.build_index = counted
+    try:
+        yield n
+    finally:
+        IR.build_index = orig
+
+
+def cl363_wheres(idx):
+    out = {}
+    for i in idx.issuances:
+        if i.prefix != "CL":
+            continue
+        try:
+            w = i.cell("Where") or ""
+        except Exception:
+            continue
+        out[i.local] = w
+    return out
+
+
+# --------------------------------------------------------------- I1 and I2
+
+def cl363_equivalence(fc_new, fc_old, vault: Path, other_index=None) -> dict:
+    """Old (CL363_BASE, one index per call) against new (one per view) on `vault`.
+    `other_index` is P2: the new route handed another register's index."""
+    idx = IR.build_index(vault=vault)
+    with cl363_reads(lambda _n: IR.__dict__["_cl363_orig"](vault=vault)) as calls:
+        t0 = time.perf_counter()
+        old_rm = {c.key: fc_old.row_modules(c) for c in fc_new.CLUSTERS}
+        old_open = {c.key: fc_old.row_modules(c, open_only=True) for c in fc_new.CLUSTERS}
+        old_s = time.perf_counter() - t0
+        old_calls = calls[0]
+    new_idx = other_index if other_index is not None else idx
+    new_rm = {c.key: fc_new.row_modules(c, index=new_idx) for c in fc_new.CLUSTERS}
+    new_open = {c.key: fc_new.row_modules(c, open_only=True, index=new_idx)
+                for c in fc_new.CLUSTERS}
+    diff_surface = sorted(k for k in old_rm if old_rm[k] != new_rm[k])
+    diff_open = sorted(k for k in old_open if old_open[k] != new_open[k])
+    wheres = cl363_wheres(idx)
+    diff_prop = []
+    for local, w in wheres.items():
+        a = FI.propose_clusters(w, row_modules=lambda c: old_rm[c.key])
+        b = FI.propose_clusters(w, index=new_idx)
+        if a != b:
+            diff_prop.append(local)
+    return {"clusters": len(fc_new.CLUSTERS), "rows_replayed": len(wheres),
+            "surface_differences": diff_surface, "open_surface_differences": diff_open,
+            "proposal_differences": diff_prop,
+            "old_reads_for_all_surfaces": old_calls, "old_seconds": round(old_s, 2)}
+
+
+def cl363_cost(fc_new, vault: Path) -> dict:
+    where = "`adaptive_apex/governance/fault_intake.py` `tools/fold_clusters.py`"
+    one = IR.__dict__["_cl363_orig"](vault=vault)
+    with cl363_reads(lambda _n: one) as n:
+        FI.propose_clusters(where)
+        single = n[0]
+    with cl363_reads(lambda _n: one) as n:
+        FI.propose_clusters(where, clusters=tuple(fc_new.CLUSTERS) * 2)
+        doubled = n[0]
+    t0 = time.perf_counter()
+    IR.__dict__["_cl363_orig"](vault=vault)
+    t_index = time.perf_counter() - t0
+    return {"reads_per_proposal": single, "reads_with_clusters_doubled": doubled,
+            "seconds_per_index": round(t_index, 3)}
+
+
+# --------------------------------------------------------------- the door
+
+#: the door's healthy draft as `tests/test_fault_intake.py` `healthy` states it
+#: today. NOT this file's own HEALTHY (above): that one predates the
+#: owner-module rule and the door now refuses it (found by this gate's first run)
+CL363_HEALTHY = dict(
+    fault="**[HEALTH]** a planted fault with a |rho| in it",
+    where="`adaptive_apex/governance/fault_intake.py` `validate`",
+    today="nothing checks it",
+    evidence="measured 2026-10-23: one planted instance",
+    why="a row nobody can read is work nobody can pick up",
+    owner="eng", needs_ruling="no", fault_class="K00:design",
+    class_comment="planted by mc_fault_intake --cl363", cluster="F27-FAULT-INTAKE",
+    owner_module="adaptive_apex/governance/fault_intake.py")
+
+
+def cl363_healthy(**over) -> dict:
+    d = dict(CL363_HEALTHY)
+    d.update(over)
+    return d
+
+
+def cl363_estate(tmp: Path, vault: Path) -> dict:
+    """The door's WRITE target is always the CLEAN log (S0's), as the test's
+    pinned copy is; `vault` only says which register the PROPOSAL reads. A
+    door writing into a re-rendered log refuses by F46's design (found by
+    this gate's third run, which pointed both at S3)."""
+    from adaptive_apex.governance import assignments as AS
+    clean = vault.parent.parent / "S0" / "vault"
+    tmp.mkdir(parents=True, exist_ok=True)
+    e = {"vault": tmp / "open-items.md", "benchmark": tmp / "benchmark.py",
+         "clusters": tmp / "fold_clusters.py", "lock": tmp / "door.md.lock",
+         "assign": tmp / "assignments", "dir": tmp}
+    shutil.copyfile(clean.joinpath(*IR.BUILD_DIR, "open-items.md"), e["vault"])
+    shutil.copyfile(REPO / "adaptive_apex" / "health" / "benchmark.py", e["benchmark"])
+    shutil.copyfile(REPO / "tools" / "fold_clusters.py", e["clusters"])
+    # A peer's door call can land its FAULT_CLASS lines before its vault rows
+    # (repo side first, by protocol), so a live benchmark copy may carry classes
+    # for ids this log copy has not issued, and every planted door then refuses
+    # ("CL-367 already has a FAULT_CLASS entry" - this gate's fourth run). The
+    # COPY drops them; the live file is never touched.
+    start = FI.next_id(e["vault"].read_text(encoding="utf-8"))
+    bench = e["benchmark"].read_text(encoding="utf-8")
+    ahead = sorted(int(n) for n in re.findall(r'(?m)^\s*"CL-(\d+)":', bench) if int(n) >= start)
+    if ahead:
+        bench = re.sub(r'(?m)^\s*"CL-(\d+)":[^\n]*\n',
+                       lambda m: "" if int(m.group(1)) >= start else m.group(0), bench)
+        cl363_put(e["benchmark"], bench.encode("utf-8"))
+    e["classes_ahead_dropped"] = ahead
+    AS.hand("F27-FAULT-INTAKE", "planted-owner", by="planted", on="2026-10-23",
+            rows=[], root=e["assign"])
+    return e
+
+
+def cl363_draft(e: dict, k: int) -> Path:
+    p = e["dir"] / f"draft{k}.json"
+    cl363_put(p, json.dumps(cl363_healthy(fault=f"**[HEALTH]** cl363 planted {k}")).encode("utf-8"))
+    return p
+
+
+def cl363_door_reads(vault: Path) -> dict:
+    import log_fault
+    e = cl363_estate(Path(tempfile.mkdtemp(dir=vault.parent)), vault)
+    one = IR.__dict__["_cl363_orig"](vault=vault)
+    with cl363_reads(lambda _n: one) as n:
+        rc = log_fault.run(cl363_draft(e, 0), False, vault=e["vault"], benchmark=e["benchmark"],
+                           clusters=e["clusters"], lock=e["lock"], quiet=True,
+                           on="2026-10-23", assign_root=e["assign"])
+    return {"dry_run_rc": rc, "reads_per_door_dry_run": n[0]}
+
+
+def cl363_concurrent(vault: Path, n: int = 6) -> dict:
+    e = cl363_estate(Path(tempfile.mkdtemp(dir=vault.parent)), vault)
+    before = e["vault"].read_text(encoding="utf-8")
+    start = FI.next_id(before)
+    env = dict(os.environ, AMOS_VAULT=str(vault), PYTHONIOENCODING="utf-8")
+    procs = []
+    for k in range(n):
+        code = ("import sys; from pathlib import Path; "
+                f"sys.path.insert(0, {str(REPO)!r}); sys.path.insert(0, {str(REPO / 'tools')!r}); "
+                "import log_fault; "
+                f"sys.exit(log_fault.run(Path({str(cl363_draft(e, k))!r}), True, vault=Path({str(e['vault'])!r}), "
+                f"benchmark=Path({str(e['benchmark'])!r}), clusters=Path({str(e['clusters'])!r}), "
+                f"lock=Path({str(e['lock'])!r}), quiet=True, on='2026-10-23', "
+                f"assign_root=Path({str(e['assign'])!r})))")
+        procs.append(subprocess.Popen([sys.executable, "-c", code], cwd=str(REPO), env=env))
+    t0 = time.perf_counter()
+    rcs = []
+    for pr in procs:
+        left = max(0.1, CL363_DOOR_TIMEOUT_S - (time.perf_counter() - t0))
+        try:
+            rcs.append(pr.wait(timeout=left))
+        except subprocess.TimeoutExpired:
+            pr.kill()
+            pr.wait()
+            rcs.append("timeout")
+    wall = time.perf_counter() - t0
+    after = e["vault"].read_text(encoding="utf-8")
+    new = sorted(set(FI.issued_ids(after)) - set(FI.issued_ids(before)))
+    kept = [l for l in after.split("\n")
+            if not re.match(r"^\| \*\*CL-(\d+)\*\* \|", l)
+            or int(re.match(r"^\| \*\*CL-(\d+)\*\*", l).group(1)) < start]
+    return {"exit_codes": rcs, "wall_seconds": round(wall, 1),
+            "classes_ahead_dropped_from_the_copy": e["classes_ahead_dropped"],
+            "ids_contiguous": new == list(range(start, start + n)),
+            "earlier_lines_kept": kept == before.split("\n")}
+
+
+def cl363_fresh_issuance(vault: Path, stale: bool = False) -> dict:
+    """I4: another door writes a row between this door's proposal and its lock."""
+    import log_fault
+    e = cl363_estate(Path(tempfile.mkdtemp(dir=vault.parent)), vault)
+    start = FI.next_id(e["vault"].read_text(encoding="utf-8"))
+    orig_prop, orig_next = FI.propose_clusters, FI.next_id
+    one = IR.__dict__["_cl363_orig"](vault=vault)
+    seen = {}
+
+    def interleaved(where, *a, **k):
+        out = orig_prop(where, *a, **k)
+        t = e["vault"].read_text(encoding="utf-8")
+        if f"| **CL-{start}** |" not in t:                 # the peer's row, once
+            d = FI.FaultDraft.from_dict(cl363_healthy(fault="**[HEALTH]** cl363 peer row"))
+            body, _at = FI.insert_row(t, FI.compose_row(start, d))
+            cl363_put(e["vault"], body.encode("utf-8"))
+        return out
+
+    def first_read(text, *a, **k):     # P3: the number read before the peer's row
+        return seen["n"]
+    FI.propose_clusters = interleaved
+    if stale:
+        seen["n"] = start
+        FI.next_id = first_read
+    try:
+        with cl363_reads(lambda _n: one):
+            p = cl363_draft(e, 1)
+            try:
+                rc, err = log_fault.run(p, True, vault=e["vault"], benchmark=e["benchmark"],
+                                        clusters=e["clusters"], lock=e["lock"], quiet=True,
+                                        on="2026-10-23", assign_root=e["assign"]), ""
+            except Exception as exc:          # a refusal INSIDE the lock, e.g. a taken id
+                rc, err = "raised", f"{type(exc).__name__}: {exc}"
+    finally:
+        FI.propose_clusters, FI.next_id = orig_prop, orig_next
+    ids = FI.issued_ids(e["vault"].read_text(encoding="utf-8"))
+    return {"rc": rc, "error": err, "peer_id": start,
+            "ids_from_start": sorted(i for i in ids if i >= start),
+            "duplicate": len(ids) != len(set(ids))}
+
+
+# --------------------------------------------------------------- I5
+
+def cl363_scope_blind(index=None):
+    """P1 / P4: `_index` as it would be without the one-read scope."""
+    return index if index is not None else IR.build_index()
+
+
+def cl363_skew(fc_new, fc_old, vault: Path, ignore_index: bool = False) -> dict:
+    """Two registers, A then B; B adds CL363_PROBE to one row of an early cluster and
+    one of a late cluster. A read that switches part-way mixes them."""
+    a_idx = IR.__dict__["_cl363_orig"](vault=vault)
+    wheres = cl363_wheres(a_idx)
+    order = [c for c in fc_new.CLUSTERS if any(r in wheres for r in c.rows)]
+    early, late = order[0], order[-1]
+    vb = Path(tempfile.mkdtemp(dir=vault.parent)) / "vault_b"
+    shutil.copytree(vault, vb)
+    p = vb.joinpath(*IR.BUILD_DIR, "open-items.md")
+    lines = p.read_text(encoding="utf-8").split("\n")
+    for c in (early, late):
+        r = next(r for r in c.rows if r in wheres)
+        k = next(k for k, l in enumerate(lines) if l.startswith(f"| **CL-{r}** |"))
+        w = wheres[r]
+        assert lines[k].count(w) >= 1, (r, "Where text not found verbatim")
+        lines[k] = lines[k].replace(w, w + f" `{CL363_PROBE}`", 1)
+    cl363_put(p, "\n".join(lines).encode("utf-8"))
+    b_idx = IR.__dict__["_cl363_orig"](vault=vb)
+    half = len(fc_new.CLUSTERS) // 2
+    where = f"`{CL363_PROBE}`"
+
+    def switching(n):
+        return a_idx if n <= half else b_idx
+    pure_a = FI.propose_clusters(where, index=a_idx)
+    pure_b = FI.propose_clusters(where, index=b_idx)
+    with cl363_reads(switching):
+        old = FI.propose_clusters(where, row_modules=fc_old.row_modules)
+    orig_ix = fc_new._index
+    if ignore_index:                                       # P4: P1's patch
+        fc_new._index = cl363_scope_blind
+    try:
+        with cl363_reads(switching):
+            new = FI.propose_clusters(where)
+    finally:
+        fc_new._index = orig_ix
+    keys = lambda ps: sorted(k for k, *_ in ps)            # noqa: E731
+    return {"early": early.key, "late": late.key, "pure_a": keys(pure_a),
+            "pure_b": keys(pure_b), "old_route": keys(old), "built_route": keys(new),
+            "old_mixed": keys(old) not in (keys(pure_a), keys(pure_b)),
+            "built_one_snapshot": keys(new) in (keys(pure_a), keys(pure_b))}
+
+
+# --------------------------------------------------------------- cl363_run
+
+def cl363_run(record: bool = True) -> dict:
+    IR._cl363_orig = IR.build_index
+    live = vault_root()
+    root = Path(tempfile.mkdtemp(prefix="mc_cl363_"))
+    fc_new = FI._clusters_module()
+    old_src = cl363_git("show", f"{CL363_BASE}:tools/fold_clusters.py")
+    fc_old = cl363_load("fold_clusters_base", REPO / "tools" / "fold_clusters.py", text=old_src)
+    out = {"base": CL363_BASE, "states": {}}
+    try:
+        for state in ("S0", "S3"):
+            v = cl363_vault_copy(root / state / "vault", state, live)
+            st = {"equivalence": cl363_equivalence(fc_new, fc_old, v), "cost": cl363_cost(fc_new, v),
+                  "door": cl363_door_reads(v), "concurrent": cl363_concurrent(v)}
+            out["states"][state] = st
+        v0 = root / "S0" / "vault"
+        out["fresh"] = cl363_fresh_issuance(v0)
+        out["skew"] = cl363_skew(fc_new, fc_old, v0)
+        # plants
+        b_vault = Path(tempfile.mkdtemp(dir=root)) / "vault_p2"
+        shutil.copytree(v0, b_vault)
+        p = b_vault.joinpath(*IR.BUILD_DIR, "open-items.md")
+        t = p.read_text(encoding="utf-8")
+        wheres = cl363_wheres(IR._cl363_orig(vault=v0))
+        r = next(r for c in fc_new.CLUSTERS for r in c.rows if r in wheres)
+        line = next(l for l in t.split("\n") if l.startswith(f"| **CL-{r}** |"))
+        cl363_put(p, t.replace(line, line.replace(wheres[r], wheres[r] + f" `{CL363_PROBE}`", 1), 1)
+             .encode("utf-8"))
+        p2 = cl363_equivalence(fc_new, fc_old, v0, other_index=IR._cl363_orig(vault=b_vault))
+        orig_ix = fc_new._index
+        fc_new._index = cl363_scope_blind                  # P1
+        try:
+            p1 = cl363_cost(fc_new, v0)
+        finally:
+            fc_new._index = orig_ix
+        p3 = cl363_fresh_issuance(v0, stale=True)
+        p4 = cl363_skew(fc_new, fc_old, v0, ignore_index=True)
+    finally:
+        del IR._cl363_orig
+        shutil.rmtree(root, ignore_errors=True)
+
+    s0, s3 = out["states"]["S0"], out["states"]["S3"]
+    eq_ok = lambda e: not (e["surface_differences"] or e["open_surface_differences"]  # noqa: E731
+                           or e["proposal_differences"])
+    inv = {
+        "I1": eq_ok(s0["equivalence"]) and eq_ok(s3["equivalence"]),
+        "I2": all(s["cost"]["reads_per_proposal"] == 1
+                  and s["cost"]["reads_with_clusters_doubled"] == 1
+                  and s["door"]["reads_per_door_dry_run"] <= 1
+                  and s["door"]["dry_run_rc"] == 0 for s in (s0, s3)),
+        "I3": all(s["concurrent"]["exit_codes"] == [0] * 6 and s["concurrent"]["ids_contiguous"]
+                  and s["concurrent"]["earlier_lines_kept"] for s in (s0, s3)),
+        "I4": (out["fresh"]["rc"] == 0 and not out["fresh"]["duplicate"]
+               and out["fresh"]["ids_from_start"] == [out["fresh"]["peer_id"],
+                                                      out["fresh"]["peer_id"] + 1]),
+        "I5": out["skew"]["old_mixed"] and out["skew"]["built_one_snapshot"],
+    }
+    plants = {
+        "P1": {"red": p1["reads_per_proposal"] > 1, "detail": p1},
+        "P2": {"red": not eq_ok(p2), "detail": {k: p2[k] for k in (
+            "surface_differences", "open_surface_differences", "proposal_differences")}},
+        # RED only on the defect itself - a duplicate id, or the door's own
+        # refusal of a TAKEN id - never on a refusal of the draft (the first
+        # run's P3 read RED that way while every door refused the draft)
+        "P3": {"red": p3["duplicate"] or f"CL-{p3['peer_id']}" in p3["error"],
+               "detail": p3},
+        "P4": {"red": not p4["built_one_snapshot"], "detail": p4},
+    }
+    ok = all(inv.values()) and all(p["red"] for p in plants.values())
+    out.update({"invariants": inv, "plants": plants, "plants_run": len(plants),
+                "verdict": ("GREEN" if ok else "RED") + f": {sum(inv.values())} of "
+                f"{len(inv)} invariants, {sum(p['red'] for p in plants.values())} of "
+                f"{len(plants)} plants RED", "R24": CL363_R24})
+    if record:
+        from adaptive_apex.governance import gate_report
+        day = time.strftime("%Y-%m-%d")
+        gate_report.write_record(json.dumps(out, indent=1, sort_keys=True, default=str),
+                                 CL363_RECORD_DIR / f"run_{day}.json")
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int)
     ap.add_argument("--no-write", action="store_true")
+    ap.add_argument("--cl363", action="store_true",
+                    help="the CL-363 legs only (one register read per door call)")
     args = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
+    if args.cl363:
+        out = cl363_run(record=not args.no_write)
+        for k, v in out["invariants"].items():
+            print(f"  {k}: {v}")
+        print("  plants RED:", {k: v["red"] for k, v in out["plants"].items()})
+        print(out["verdict"])
+        return 0 if out["verdict"].startswith("GREEN") else 1
     if not VAULT_LOG.exists():
         print("SKIPPED: the vault is not on this machine")
         return 0

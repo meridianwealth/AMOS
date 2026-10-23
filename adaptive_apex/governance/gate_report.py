@@ -1499,6 +1499,27 @@ NON_RECORD_SITES = {
             'a copied estate and drafts inside a tempfile.TemporaryDirectory (_estate takes tmp)',
         'e["vault"].write_bytes(e["vault"].read_bytes() + b"\\r\\n")':
             'a copied estate and drafts inside a tempfile.TemporaryDirectory (_estate takes tmp)',
+        # prod-49's --cl363 legs (CL-363, 2026-10-23). Read before declaring:
+        # `cl363_put` is the legs' one write; its callers write the S3 render,
+        # the planted B registers and the door drafts, every one under the
+        # tempfile.mkdtemp root `cl363_run` removes in its finally.
+        'p.write_bytes(data)':
+            'private register copies and door drafts under the tempfile.mkdtemp root cl363_run removes; never the shared tree or the live vault, never under artifacts/ (the record goes through write_record)',
+        # the six copies below build the legs' private registers and estates;
+        # every destination is under that same mkdtemp root (b, e[...], vb and
+        # b_vault are all built from it), and every source is only READ
+        'shutil.copyfile(live.joinpath(*IR.BUILD_DIR, reg), b / reg)':
+            'a private copy of one vault register into the S0/S3 vault under the tempfile.mkdtemp root cl363_run removes; the live vault is only read',
+        'shutil.copyfile(clean.joinpath(*IR.BUILD_DIR, "open-items.md"), e["vault"])':
+            'the planted estate\'s fault log, copied from the private S0 vault into a mkdtemp directory under the same root',
+        'shutil.copyfile(REPO / "adaptive_apex" / "health" / "benchmark.py", e["benchmark"])':
+            'the planted estate\'s benchmark.py copy under the same mkdtemp root; the repo file is only read',
+        'shutil.copyfile(REPO / "tools" / "fold_clusters.py", e["clusters"])':
+            'the planted estate\'s fold_clusters.py copy under the same mkdtemp root; the repo file is only read',
+        'shutil.copytree(vault, vb)':
+            'register B for the read-skew leg, a copy of a private vault into a mkdtemp directory under the same root',
+        'shutil.copytree(v0, b_vault)':
+            'plant P2\'s other register, a copy of the private S0 vault into a mkdtemp directory under the same root',
     },
     'mc_loop_stage_noop.py': {
         'path.write_text(source, encoding="utf-8")':

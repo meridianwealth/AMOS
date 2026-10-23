@@ -990,6 +990,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-378": "K01",
     # no environment pin or record
     "CL-379": "K00:design",
+    # the door's healthy draft held in the gate and in the test, no longer the
+    # same; plant: a door rule the gate's draft does not satisfy
+    "CL-380": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -69,9 +69,9 @@ def vault_log() -> Path:
     return vault_root() / FI.VAULT_LOG_REL
 
 
-def _print_proposals(where: str) -> None:
+def _print_proposals(where: str, props=None) -> None:
     m = FI.PROPOSER_MEASURED
-    props = FI.propose_clusters(where)
+    props = FI.propose_clusters(where) if props is None else props
     print(f"CLUSTER PROPOSALS (module overlap; measured leave-one-out: the right "
           f"cluster is first {m['top1']:.0%} and in the top three {m['top3']:.0%} "
           f"of the time over {m['n']} rows — a NARROWING, never the choice):")
@@ -107,14 +107,15 @@ def run(draft_path: Path, write: bool, *, vault: Path = None,
         say(f"REFUSED: the draft is unreadable: {exc}")
         return 2
     keys = FI._cluster_rows(clusters.read_text(encoding="utf-8"))
-    probs = FI.validate(d, cluster_keys=list(keys),
-                        proposals=FI.propose_clusters(d.where))
+    # CL-363: proposed ONCE - validated and printed from the same answer
+    props = FI.propose_clusters(d.where)
+    probs = FI.validate(d, cluster_keys=list(keys), proposals=props)
     probs += owner_problems(d, assign_root=assign_root)
     for p in probs:
         say(f"  {p}")
     fatal = [p for p in probs if p.fatal]
     if not quiet:
-        _print_proposals(d.where)
+        _print_proposals(d.where, props)
     preview = FI.compose_row(FI.next_id(vault.read_text(encoding="utf-8")), d)
     say(f"ROW (id is provisional until --write takes the lock):\n  {preview}")
     if fatal:
