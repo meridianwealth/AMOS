@@ -1653,6 +1653,14 @@ NON_RECORD_SITES = {
         'with open(tmp, "wb") as fh:':
             'the vault register copy named on the command line (the working copy or a HEAD copy for a blob), written whole through a temp file and os.replace after a refusing five-line proof; never under artifacts/, and the tool writes no record',
     },
+    # prod-2f's F22 fifth-fold vault cells (2026-10-23). Read before declaring: its one write is the
+    # register copy it is handed, after its own proof; none writes a record.
+    'tools/fold_pending/F22_fifth_fold_vault.py': {
+        'os.replace(tmp, path)':
+            'the vault register copy named on the command line (the working copy or a HEAD copy for a blob), written whole through a temp file and os.replace after a refusing three-line proof; never under artifacts/, and the tool writes no record',
+        'with open(tmp, "wb") as fh:':
+            'the vault register copy named on the command line (the working copy or a HEAD copy for a blob), written whole through a temp file and os.replace after a refusing three-line proof; never under artifacts/, and the tool writes no record',
+    },
 }
 
 

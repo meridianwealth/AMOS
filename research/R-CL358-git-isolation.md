@@ -238,6 +238,41 @@ a signed contract and another track's build — Hussain's. So:
   above: its break test is owed with the build it would authorise. *(Logged through the door 2026-10-23 as
   CL-381, cluster F110-LEARNED-GATE-CR007, vault 3a2951d, code 243610d.)*
 
+### 4a. R-CL357-A / CL-381, break-tested (2026-10-23, on the live estate, before presentation)
+
+- **B1, replay of the live chain.** The receipt chain holds 16 rows (11 fill, 2 run, 2 lesson, 1 drill)
+  and verifies VALID. The current gate publishes 2 of 2 lessons. Under (a) it publishes 0 of 2: both are
+  a decay monitor's "none crossed, score fell", whose own required response says no retirement, so no
+  parameter or label changed.
+- **B2, the counter-case: is (a) a dead door?** No, and this is the finding the break test adds.
+  `adaptive_apex/reporting/failure_learning.py` `lines`, read on the same day from each mechanism's own
+  record, reads `learned` with a measured effect for:
+  - the judge's family fade, 1 named;
+  - the allocator's redirected budget, 23 finds in 18,470 focus looks against 0 in 364,317 shadow looks;
+  - the fabric's shadow promotions, 74 challenges with a 78% incumbent win share.
+
+  These ARE parameter and label changes, and NONE reaches the learned ledger under either reading, because
+  `_learned` chains lesson receipts only. So (b) publishes observations and misses the changes, while (a)
+  publishes nothing until a change is receipted.
+- **B3, what (a) costs the moment it lands.** The learning ring goes from 2 rows to 0 at once. CR-018
+  calls that state honest ("an empty learning ledger is honest; unreceipted entries are not"); the page
+  shows a still ring where it showed motion.
+- **The proposal as amended by the break test:** (a), CR-007's text, AND, as its build, the change
+  events `failure_learning` already reads as learned are offered to the gate as receipted CHANGE rows,
+  each naming:
+  - the component;
+  - the parameter or label;
+  - the old and new values;
+  - the ledger row that reproduces it.
+
+  The ledger then fills with real learning instead of observations, and stays [] only for mechanisms that
+  have not changed anything.
+- **Known gap:** which of the three producers records the old value today is not measured here; the
+  build owes that per producer, and a producer that cannot name its old value cannot qualify.
+- **Separate issue, not this ruling:** `failure_learning` calls a lesson closed by its resolution rule
+  "learned" (633 closed). That is a third reading of the same word, and the build should name it rather
+  than reconcile it silently.
+
 **Agreement:** the three legs agree on CL-358's mechanism — the git manual says an inherited `GIT_DIR`
 overrides discovery, the census measured 102 sites exposed to it on our tree, and the sealed simulation
 reproduced fb81af0 under the old route and nothing under the new. On CL-365 / CL-366 the legs agree on the

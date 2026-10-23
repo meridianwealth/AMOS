@@ -168,18 +168,42 @@ def test_the_in_progress_final_bar_is_recorded_in_the_sidecar(path):
     assert "MUST BE DROPPED" in notes
 
 
+#: CL-371 (F22 fifth fold, 2026-10-23): each file's write time, MEASURED once
+#: from its mtime in the live working copy (which predates the files' first
+#: commit, 8e81ea73 of 2026-07-28, so it is the fetch's own), keyed to the
+#: sha256 of its bytes with line endings normalised. The mtime itself is not
+#: a property of the bytes: a clone, a `git archive` export or a release sets
+#: it to the extraction time, so the old reading failed in every sealed copy
+#: and flipped between two of them (prod-18, SPLIT-breaktest §4 N11).
+RECORDED_WRITES = {
+    "data/markets/real/BTCUSDT_BINANCE_1d.jsonl":
+        ("90fb467edf568d35517aa3f3e840a08f637a2888b73bf39dea2cc6b4460ec9e2", 1779468370.889686),
+    "data/markets/real/BTCUSDT_BINANCE_4h.jsonl":
+        ("7097bc1fcd66c4bb4fb1fc8e580f29ba24fff7bb2e0aeccab2a3d42fef41800a", 1779468376.8014262),
+    "data/markets/regime/ETH_USD_BINANCE_1d.jsonl":
+        ("e7267fa9739b32dec78f92f6a5334274b697e878b1054e13d0e74328b8b20442", 1781121001.2782724),
+}
+
+
 @pytest.mark.parametrize("path,interval", [(BTC_1D, DAY), (BTC_4H, H4),
                                            (ETH_1D, DAY)])
 def test_the_final_bar_had_not_closed_when_the_file_was_written(path, interval):
     """The evidence for the note above, re-derived rather than trusted.
 
-    The file's mtime falls INSIDE the final bar's own window. This test would
-    begin to fail if the files were ever refetched to completion — which is
-    the right behaviour: the note would then be wrong and must be removed
-    deliberately rather than left standing.
+    The file's ~~mtime~~ RECORDED write time falls INSIDE the final bar's own
+    window. This test would begin to fail if the files were ever refetched to
+    completion — which is the right behaviour: the note would then be wrong
+    and must be removed deliberately rather than left standing. *(2026-10-23,
+    CL-371: a refetch is now detected by the CONTENT digest, not the mtime,
+    which a clone or an export rewrites without any refetch.)*
     """
+    import hashlib
+    digest, written = RECORDED_WRITES[path.relative_to(REPO).as_posix()]
+    assert hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest() == digest, (
+        "the series' bytes changed since the write time was recorded: it was "
+        "refetched, so the sidecar's IN-PROGRESS note may be false and must be "
+        "struck with a dated correction, and this record re-measured")
     last_open = _ts(_bars(path)[-1]).timestamp()
-    written = path.stat().st_mtime
     assert last_open < written < last_open + interval, (
         "the final bar no longer looks in-progress; if the series was "
         "refetched, the sidecar's IN-PROGRESS note is now false and must be "

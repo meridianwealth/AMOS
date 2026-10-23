@@ -76,22 +76,24 @@ _SELF = "adaptive_apex/governance/git_env.py"
 #: fold's own gate and test reproduce the incident by setting GIT_DIR, and
 #: the census first saw them when they became tracked (a clean worktree of
 #: 6fea98b read RED). `stale_plants` refuses a declaration no line matches.
-PLANTED_SETTERS = {
-    "scripts/mc_cl358_git_isolation.py": {
-        'env = git_env.scrubbed(GIT_DIR=str(L / ".git"), GIT_WORK_TREE=str(C))   # the old launcher':
-            "the LAUNCH arm's plant: the pre-fold launcher's environment, pointed at the gate's own "
-            "fake live repository under its mkdtemp root, never the real one",
-        'env = git_env.scrubbed(GIT_DIR=str(L / ".git"))          # the parent\'s own GIT_DIR':
-            "the INHERIT arm's plant: a parent's GIT_DIR reaching a child, pointed at the gate's own "
-            "fake live repository under its mkdtemp root",
-        'fx = {"GIT_DIR": "a", "GIT_WORK_TREE": "b", "GIT_INDEX_FILE": "c", "GIT_CONFIG_GLOBAL": "d",':
-            "the SCRUB arm's input dict: dummy values the scrub must remove; nothing runs git with it",
-    },
-    "tests/test_git_env.py": {
-        'env = {"GIT_DIR": "a", "GIT_WORK_TREE": "b", "GIT_INDEX_FILE": "c", "GIT_CONFIG_GLOBAL": "d",':
-            "the scrub test's input dict: dummy values the scrub must remove; nothing runs git with it",
-    },
-}
+#: The declarations are DATA, in the JSON file beside this module, never a
+#: dict here: `import_closure` follows any string constant ending in the
+#: Python suffix as a RUN edge, so a declaration naming the gate's path here
+#: pulled the gate and its imports into every standing loop's closure (the
+#: tester's went from 200 files to 849, and loop_stages read an ambiguous
+#: store) — measured 2026-10-23, F22 fifth fold.
+PLANTED_SETTERS_FILE = Path(__file__).with_name("git_env_planted_setters.json")
+
+
+def _planted_setters() -> Dict[str, Dict[str, str]]:
+    try:
+        with open(PLANTED_SETTERS_FILE, encoding="utf-8") as fh:
+            return json.load(fh)
+    except FileNotFoundError:
+        return {}
+
+
+PLANTED_SETTERS = _planted_setters()
 
 
 class LiveRepoRefused(RuntimeError):

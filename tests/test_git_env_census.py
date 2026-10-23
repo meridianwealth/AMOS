@@ -76,3 +76,27 @@ def test_a_stale_declaration_is_named(monkeypatch, tmp_path):
     (tmp_path / "scripts" / "p.py").write_text("x = 1\n", encoding="utf-8")
     monkeypatch.setattr(git_env, "PLANTED_SETTERS", {"scripts/p.py": {"env = dict(GIT_DIR='x')": "gone"}})
     assert git_env.stale_plants(tmp_path) == ["scripts/p.py: env = dict(GIT_DIR='x')"]
+
+
+def test_git_env_pulls_no_script_into_the_loops_it_serves(tmp_path):
+    """git_env is imported by code the standing loops run, so whatever its
+    closure reaches is code those loops "run" for the deploy gate and the
+    loop-stage census. A string constant ending in the Python suffix is a
+    RUN edge to `import_closure` (2026-10-23: a declaration dict naming the
+    gate's path took the tester's closure from 200 files to 849). Plant: the
+    same module with one such constant reaches the script."""
+    import pathlib
+    from adaptive_apex.governance.import_closure import closure
+    src = REPO / "adaptive_apex" / "governance" / "git_env.py"
+    files, _ = closure([src], REPO.resolve())
+    rels = {pathlib.Path(f).resolve().relative_to(REPO.resolve()).as_posix() for f in files}
+    gates = sorted(r for r in rels if r.startswith("scripts/mc_"))
+    assert gates == [], gates                                   # no gate runs inside a loop
+    assert not rels & set(git_env.PLANTED_SETTERS), rels & set(git_env.PLANTED_SETTERS)
+    gov = tmp_path / "adaptive_apex" / "governance"
+    gov.mkdir(parents=True)
+    (tmp_path / "scripts").mkdir()
+    (tmp_path / "scripts" / "mc_x.py").write_text("x = 1\n", encoding="utf-8")
+    (gov / "m.py").write_text('DECL = {"scripts/mc_x.py": {"line": "why"}}\n', encoding="utf-8")
+    planted, _ = closure([gov / "m.py"], tmp_path.resolve())
+    assert any(pathlib.Path(f).name == "mc_x.py" for f in planted)

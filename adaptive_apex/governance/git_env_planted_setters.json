@@ -1,0 +1,10 @@
+{
+ "scripts/mc_cl358_git_isolation.py": {
+  "env = git_env.scrubbed(GIT_DIR=str(L / \".git\"), GIT_WORK_TREE=str(C))   # the old launcher": "the LAUNCH arm's plant: the pre-fold launcher's environment, pointed at the gate's own fake live repository under its mkdtemp root, never the real one",
+  "env = git_env.scrubbed(GIT_DIR=str(L / \".git\"))          # the parent's own GIT_DIR": "the INHERIT arm's plant: a parent's GIT_DIR reaching a child, pointed at the gate's own fake live repository under its mkdtemp root",
+  "fx = {\"GIT_DIR\": \"a\", \"GIT_WORK_TREE\": \"b\", \"GIT_INDEX_FILE\": \"c\", \"GIT_CONFIG_GLOBAL\": \"d\",": "the SCRUB arm's input dict: dummy values the scrub must remove; nothing runs git with it"
+ },
+ "tests/test_git_env.py": {
+  "env = {\"GIT_DIR\": \"a\", \"GIT_WORK_TREE\": \"b\", \"GIT_INDEX_FILE\": \"c\", \"GIT_CONFIG_GLOBAL\": \"d\",": "the scrub test's input dict: dummy values the scrub must remove; nothing runs git with it"
+ }
+}

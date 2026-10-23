@@ -1902,6 +1902,10 @@ CL_DISPOSITION: dict = {
     "358": "CR-HARNESS-HYGIENE",
     "365": "CR-HARNESS-HYGIENE",
     "366": "CR-HARNESS-HYGIENE",
+    # F22 fifth fold (2026-10-23, prod-2f): CL-371 FIXED - the provenance test
+    # reads a recorded write time keyed to the content digest, never an mtime
+    # a clone or export rewrites; CL-370 stays OPEN on R-CL244-12
+    "371": "CR-HARNESS-HYGIENE",
 }
 
 
