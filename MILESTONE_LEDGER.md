@@ -89212,3 +89212,17 @@ LEFTOVERS: rows a release writes read unattributed until a release carrying the 
 
 RULINGS: R-F105-1, R-F105-2, R-F105-3, R-F105-4, R-F105-5, R-F107-1, R-F107-2 and R-F107-3 RATIFIED by Hussain, one blanket approval; none self-resolved. Open on his queue: who takes F106 and F108 is recorded as his own hand, CL-381, the benchmark hold, who builds CL-380 (he hands tasks himself), RS-2 to RS-4 of the regime simulation, CL-384, F93 and F74 to be named.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 873 — CL-384 may be moved out of F35 into its own cluster so the ruled CL-382 fix can close (session amos-assistant presenting prod-07's block; 2026-10-23)
+
+**What was presented.** prod-07's report on F35 / CL-382: the narrow writer fix landed as ruled in addendum 870 (a77951a; addenda 863 and 864 now bind his answer, 851 binds its own, the sitting retires the same 56 rows). While fixing it, prod-07 found that a quote-less ruling segment is refused only when the RULINGS segments carry two or more distinct quotes, not when the other quotes sit in the prose; 20 of 25 past quote-less pairs have their other quotes in the prose, and in 5 of them the fallback binds a non-answer. Refusing those would re-queue up to 20 rows on his sitting, so it logged CL-384 (F35, K05, Needs a ruling YES) with three options: widen the refusal, keep the fallback, or refuse only from a dated cut. Logging a YES row into F35 made F35 ruling-blocked, so the fold claim refuses prod-07 the two shared fold symbols it needs to close CL-382, and CL-382's Status cell must stay OPEN. Options put to him: (a) move CL-384 to a cluster of its own so a ruled, built fix is not held by a separate decision of his (prod-07's recommendation); (b) lift the block for CL-382 only. I did not decide it, because moving a ruling-blocked row to clear a refusal is routing around the control, and prod-07 was told to wait.
+
+**His ruling, verbatim:** *"yes"* (to *do you want CL-384 moved to its own cluster so CL-382 can close?*, option a).
+
+**Reading.** Option (a) RULED: CL-384 moves to a cluster of its own, through the fault door's route and the assignments ledger, as prod-07 described (F35's rows tuple plus a new cluster entry). CL-384 itself is NOT ruled: its three options (widen the refusal, keep the fallback, refuse from a dated cut) remain his, to be put to him researched and break-tested. After the move prod-07 lands CL-382's disposition and folded id under its own claim once prod-2f releases the shared symbols, and closes CL-382.
+
+LEFTOVERS: CL-384's own ruling is open — `RULING CL-384`
+LEFTOVERS: the shared fold symbols are still held by prod-2f for F22 until it releases them — `LIMIT — a claim held by a peer, released at its close`
+
+RULINGS: moving CL-384 to its own cluster RULED by Hussain, *"yes"* (option a); CL-384 itself not ruled; none self-resolved. Open on his queue: CL-384, CL-381, the benchmark hold, who builds CL-380 (he hands tasks himself), RS-2 to RS-4 of the regime simulation, F109 (the second account), F93 and F74 to be named.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
