@@ -427,3 +427,11 @@ Assignment 2026-10-20: F83-FEE-LADDER-TEST-DATE (CL-283, a test hard-coded to a 
 - 2026-10-23 (amos-assistant): R-CL244-12 (F22 regression gate) option (A) with the quarantine rule RULED by Hussain, "yes", addendum 869; prod-2f may land CL-370.
 
 - 2026-10-23 (amos-assistant): CL-368 / CL-382 option (2) RULED by Hussain, "prod 07's" (narrow writer fix built by prod-07 under F35, then the writer records CL-368), addendum 870.
+
+- 2026-10-23 (amos-assistant): R-CL358-1 (F22, watcher in report mode only) RATIFIED by Hussain, "yes"; to be recorded with R-CL365-1, R-CL365-2 and R-CL357-1.
+
+- 2026-10-23 (amos-assistant): R-CL365-1 (F22, UNGATED and INCOMPLETE refuse a plain adopt) RATIFIED by Hussain, "yes"; to be recorded with R-CL358-1, R-CL365-2 and R-CL357-1.
+
+- 2026-10-23 (amos-assistant): R-CL365-2 (F22, scripts and package init files count as changed code) RATIFIED by Hussain, "yes"; to be recorded with R-CL358-1, R-CL365-1 and R-CL357-1.
+
+- 2026-10-23 (amos-assistant): R-CL357-1 RATIFIED by Hussain, "yes"; R-CL358-1, R-CL365-1, R-CL365-2 and R-CL357-1 recorded as addendum 871. F22 provisionals all ruled.

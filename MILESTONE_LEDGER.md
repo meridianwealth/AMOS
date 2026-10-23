@@ -89181,3 +89181,18 @@ LEFTOVERS: F104 waits on CL-382 landing — `RULING CL-382`
 
 RULINGS: option (2) for CL-368 / CL-382 RULED by Hussain, *"prod 07's"* (the narrow fix, built by prod-07); none self-resolved. Open on his queue: who builds CL-380 (F27), RS-2 to RS-4 of the regime simulation, CL-381, the F105 and F107 and F22 provisionals, the benchmark hold, F93 and F74 to be named.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 871 — F22 (addendum 861): R-CL358-1, R-CL365-1, R-CL365-2 and R-CL357-1 RATIFIED by Hussain (session amos-assistant presenting prod-2f's break-tested provisionals; 2026-10-23)
+
+**What was presented.** prod-2f's four provisionals from the F22 fourth fold, researched and break-tested (research note on git isolation, section 4), presented one at a time. R-CL358-1: the new repo watcher runs in report mode only; promotion to a refusal waits for its record (gate G6, 8 acts across 3 seeds, 12 test cases; on the real benchmark run of 4,060 seconds the live config hash was unchanged and eight real commits by other sessions read routed and expected). R-CL365-1: UNGATED and INCOMPLETE are carried up to the release gate so a plain adopt refuses them and the interim flag names the act (basis: his own earlier words and R-SP-5 criterion 3 in addendum 853; over 28 windows the old reading gave 28 PASS, the new gives 24 PASS, 3 NONE and 1 UNGATED, four old passes having been vacuous; 48 of 48 lost-result trials read INCOMPLETE). R-CL365-2: changed non-gate scripts and package initialiser files count as changed code, raising the ungated names listed from 143 to 292 across the 28 windows and blocking nothing by itself. R-CL357-1: the CL-357 test plants its own empty receipt root and keeps its meaning, deciding nothing about what qualifies (that is CL-381, his).
+
+**His rulings, verbatim:** *"yes"* to R-CL358-1; *"yes"* to R-CL365-1; *"yes"* to R-CL365-2; *"yes"* to R-CL357-1.
+
+**Reading.** All four RATIFIED as built; each stands as it was in force. Known gaps stand as stated: the watcher names what changed and not which process; 201 of 674 modules are reached by no simulation gate so many changes read UNGATED until a gate reaches them; the repaired test decides nothing about what qualifies. CL-381 and the benchmark hold remain his.
+
+LEFTOVERS: the watcher names what changed, not which process — `LIMIT — stated in the research note`
+LEFTOVERS: 201 of 674 modules are reached by no simulation gate — `LIMIT — writing gates for them is separate work`
+LEFTOVERS: CL-381 awaits his ruling — `RULING CL-381`
+
+RULINGS: R-CL358-1, R-CL365-1, R-CL365-2 and R-CL357-1 RATIFIED by Hussain, *"yes"* each; none self-resolved. Open on his queue: CL-381, the benchmark hold, who builds CL-380 (he hands tasks himself), RS-2 to RS-4 of the regime simulation, the F105 and F107 provisionals, F93 and F74 to be named.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated lines).
