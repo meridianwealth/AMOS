@@ -1,0 +1,279 @@
+r"""THE ONE GIT ENVIRONMENT for anything that runs git on behalf of a harness —
+CL-358 (F22), 2026-10-23. Research note `research/R-CL358-git-isolation.md`.
+
+THE GAP, NAMED (R3). Three launchers (`scripts/run_health_benchmark.py`,
+`scripts/fix_blast.py`, `tests/test_health_nightly_smoke.py`) ran the real
+nightly in an estate COPY with `GIT_DIR` set to the LIVE `.git`. git's own
+manual: `GIT_DIR` *"turns off the repository discovery"*, so every git call a
+child made — including a harness's "scratch" `git init` / `git config` /
+`git commit -m base` (`scripts/mc_f21_commit_route.py`'s `World`) — landed in
+the live repository: commit fb81af0 "base" (author t) and a live
+`.git/config` rewritten to `core.worktree` = the copy, 2026-10-22. Before this
+module nothing stopped a harness EXPORTING the live `GIT_DIR`, and nothing
+stopped a scratch-repo builder INHERITING one: the only scrub was F100's
+`vault_path._GIT_ENV_SCRUB`, local to the vault copy.
+
+WHAT THIS DOES, and what the check does not require.
+  `scrubbed`        every `GIT_*` variable removed except git's own harness
+                    keep-list (trace, debug, test), then the caller's extras.
+                    This is git's test suite's rule (`t/test-lib.sh` unsets
+                    every `GIT_` variable but those), stricter than
+                    `git rev-parse --local-env-vars` (which would keep
+                    `GIT_CONFIG_GLOBAL`, `GIT_SSH` and the like).
+  `scratch_env`     `scrubbed` plus `GIT_CEILING_DIRECTORIES` at the scratch
+                    directory's parent, as git's harness pins it at
+                    `$TRASH_DIRECTORY/..`: a scratch directory that is not yet
+                    a repository can never discover one above it.
+  `private_clone`   a copy's OWN repository at `<copy>/.git`: a bare `--local`
+                    clone of the live repo (objects HARDLINKED, never shared
+                    through alternates — git-clone's own warning: alternates
+                    make the clone *"corrupt"* when the source prunes), turned
+                    non-bare, its `origin` removed, its index read from HEAD.
+                    Measured 2026-10-23: about 0.8 s and no object bytes
+                    copied. Discovery finds it, so the copy's nightly needs no
+                    `GIT_DIR` at all and every git write lands in the copy.
+  `pointed`         the one way to set `GIT_DIR` / `GIT_WORK_TREE` for a
+                    child, refusing (`LiveRepoRefused`) when the directory is
+                    the live repository's git dir.
+  `census`          the tree-wide reading `tests/test_git_env_census.py`
+                    holds at zero: a `GIT_DIR` / `GIT_WORK_TREE` set anywhere
+                    but here, and, in a file that builds scratch repositories,
+                    a git subprocess whose environment is not taken from here.
+
+LIMITS, stated. The census reads git argv written as a list literal starting
+"git"; an argv built elsewhere and passed by name is not seen. A process
+started from OUTSIDE the estate with `GIT_DIR` set (a user's shell, a git
+hook) still passes it to any reader that does not scrub; the suite's
+`conftest.py` scrubs its own process for that reason. The repo watcher
+(`repo_watch.py`) is the detector behind both.
+"""
+from __future__ import annotations
+
+import ast
+import json
+import os
+import subprocess
+from pathlib import Path
+from typing import Dict, Iterable, List, Mapping, Optional
+
+#: git's own harness keep-list (t/test-lib.sh, 2026-10-23): variables that
+#: change what git REPORTS, never which repository it acts on.
+KEEP_PREFIXES = ("GIT_TRACE", "GIT_DEBUG", "GIT_TEST", "GIT_PROVE", "GIT_VALGRIND",
+                 "GIT_PERF_", "GIT_CURL_VERBOSE", "GIT_BUILD_DIR")
+#: Written inside a private clone's git dir, which no reader opens.
+CLONE_MARK = "amos_private_clone.json"
+#: Where the census looks: the code a harness, a gate, a tool or a test runs.
+CENSUS_ROOTS = ("adaptive_apex", "scripts", "tools", "tests")
+CENSUS_FILES = ("conftest.py",)
+#: The setters the census refuses outside this module.
+SETTER_VARS = ("GIT_DIR", "GIT_WORK_TREE")
+#: The repository-building verbs that make a file a scratch-repo builder.
+SCRATCH_VERBS = ("init", "clone")
+_SELF = "adaptive_apex/governance/git_env.py"
+
+
+class LiveRepoRefused(RuntimeError):
+    """A harness asked to point a child's git at the live repository."""
+
+
+def _kept(name: str) -> bool:
+    return name.startswith(KEEP_PREFIXES) or (name.startswith("GIT_") and name.endswith("_TEST"))
+
+
+def scrubbed(base: Optional[Mapping[str, str]] = None, **extra: str) -> Dict[str, str]:
+    """A copy of `base` (default `os.environ`) with every GIT_* variable
+    removed but git's harness keep-list, then `extra` applied."""
+    env = dict(os.environ if base is None else base)
+    for k in [k for k in env if k.upper().startswith("GIT_") and not _kept(k.upper())]:
+        del env[k]
+    env.update(extra)
+    return env
+
+
+def scratch_env(directory, base: Optional[Mapping[str, str]] = None, **extra: str) -> Dict[str, str]:
+    """`scrubbed`, with discovery ceilinged at the scratch directory's parent."""
+    parent = os.path.dirname(os.path.abspath(os.fspath(directory)))
+    return scrubbed(base, GIT_CEILING_DIRECTORIES=parent, **extra)
+
+
+def _norm(p) -> str:
+    return os.path.normcase(os.path.realpath(os.path.abspath(os.fspath(p))))
+
+
+def live_repo() -> Path:
+    """The live working tree (a release answers for the tree its stamp names)."""
+    from adaptive_apex.governance import live_root as LR
+    return Path(LR.live_root())
+
+
+def git_common_dir(repo) -> Optional[str]:
+    """The common git dir of `repo`, asked with a scrubbed environment, or None."""
+    r = subprocess.run(["git", "rev-parse", "--git-common-dir"], cwd=os.fspath(repo),
+                       capture_output=True, text=True, env=scrubbed())
+    if r.returncode != 0:
+        return None
+    d = r.stdout.strip()
+    return _norm(d if os.path.isabs(d) else os.path.join(os.fspath(repo), d))
+
+
+def is_live_git_dir(git_dir, live=None) -> bool:
+    """Does `git_dir` name the live repository's git directory?"""
+    live = live if live is not None else live_repo()
+    common = git_common_dir(live)
+    return common is not None and _norm(git_dir) == common
+
+
+def pointed(git_dir, work_tree, base: Optional[Mapping[str, str]] = None, *, live=None,
+            **extra: str) -> Dict[str, str]:
+    """The ONE way a child gets an explicit GIT_DIR / GIT_WORK_TREE. Refuses
+    the live repository's git dir."""
+    if is_live_git_dir(git_dir, live):
+        raise LiveRepoRefused(f"{git_dir} is the live repository's git dir (CL-358)")
+    return scrubbed(base, GIT_DIR=os.fspath(git_dir), GIT_WORK_TREE=os.fspath(work_tree), **extra)
+
+
+def _git(args: List[str], cwd, env) -> str:
+    r = subprocess.run(["git", *args], cwd=os.fspath(cwd), capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", env=env)
+    if r.returncode != 0:
+        raise RuntimeError(f"git {' '.join(args)}: {r.stderr.strip()[-400:]}")
+    return r.stdout
+
+
+def private_clone(source, work) -> Path:
+    """Give the copy at `work` its OWN repository at `work/.git`, cloned from
+    `source` (a working tree). Returns the git dir. Refuses a `work` inside the
+    source tree, and a `work` that already holds a `.git`."""
+    work, source = Path(work), Path(source)
+    if _norm(work) == _norm(source) or _norm(work).startswith(_norm(source) + os.sep):
+        raise LiveRepoRefused(f"{work} is inside the source tree {source}")
+    gd = work / ".git"
+    if gd.exists():
+        raise FileExistsError(gd)
+    common = git_common_dir(source)
+    if common is None:
+        raise RuntimeError(f"{source} is not a git working tree")
+    work.mkdir(parents=True, exist_ok=True)
+    env = scratch_env(work)
+    _git(["clone", "-q", "--bare", "--local", common, str(gd)], work.parent, env)
+    for args in (["config", "core.bare", "false"], ["remote", "remove", "origin"]):
+        _git(["--git-dir", str(gd), *args], work, env)
+    _git(["read-tree", "HEAD"], work, env)
+    from adaptive_apex.runtime import durable_replace      # F98: kill-safe, never in place
+    durable_replace.write_text(gd / CLONE_MARK, json.dumps({"source": str(source), "cl": "CL-358"}))
+    return gd
+
+
+# ------------------------------------------------------------------ census
+def _const_strs(tree: ast.AST) -> set:
+    return {n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str)}
+
+
+def _refs_helper(node: ast.AST, clean: set) -> bool:
+    for n in ast.walk(node):
+        if isinstance(n, ast.Name) and (n.id == "git_env" or n.id in clean):
+            return True
+        if isinstance(n, ast.Attribute) and (n.attr == "git_env" or n.attr in clean):
+            return True
+    return False
+
+
+def _helper_names(tree: ast.AST) -> set:
+    """Names imported from git_env, names assigned from an expression that
+    uses the helper, and functions or methods that RETURN one (fixed point
+    over the file)."""
+    clean = set()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.ImportFrom) and n.module and n.module.endswith("git_env"):
+            clean.update(a.asname or a.name for a in n.names)
+    # EVERY binding of a name must use the helper: one clean assignment must
+    # not launder an unscrubbed one of the same name elsewhere in the file
+    values: Dict[str, list] = {}
+    for n in ast.walk(tree):
+        if isinstance(n, (ast.Assign, ast.AnnAssign)) and n.value is not None:
+            for t in (n.targets if isinstance(n, ast.Assign) else [n.target]):
+                if isinstance(t, ast.Name):
+                    values.setdefault(t.id, []).append(n.value)
+        elif isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            rets = [r.value for r in ast.walk(n) if isinstance(r, ast.Return) and r.value is not None]
+            values.setdefault(n.name, []).extend(rets or [ast.Constant(None)])
+    changed = True
+    while changed:
+        changed = False
+        for name, vals in values.items():
+            if name not in clean and vals and all(_refs_helper(v, clean) for v in vals):
+                clean.add(name)
+                changed = True
+    return clean
+
+
+def _git_argv(call: ast.Call) -> bool:
+    if not call.args or not isinstance(call.args[0], (ast.List, ast.Tuple)):
+        return False
+    elts = call.args[0].elts
+    return bool(elts) and isinstance(elts[0], ast.Constant) and elts[0].value == "git"
+
+
+def _sets_git_dir(tree: ast.AST) -> List[int]:
+    lines = []
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Call):
+            if any(k.arg in SETTER_VARS for k in n.keywords):
+                lines.append(n.lineno)
+        elif isinstance(n, ast.Dict):
+            if any(isinstance(k, ast.Constant) and k.value in SETTER_VARS for k in n.keys):
+                lines.append(n.lineno)
+        elif isinstance(n, ast.Assign):
+            for t in n.targets:
+                if (isinstance(t, ast.Subscript) and isinstance(t.slice, ast.Constant)
+                        and t.slice.value in SETTER_VARS):
+                    lines.append(n.lineno)
+    return sorted(set(lines))
+
+
+def census_source(rel: str, src: str) -> List[dict]:
+    """The findings in one file's source."""
+    try:
+        tree = ast.parse(src)
+    except SyntaxError:
+        return []
+    out = []
+    if rel != _SELF:
+        for ln in _sets_git_dir(tree):
+            out.append({"path": rel, "line": ln, "kind": "SETS_GIT_DIR",
+                        "why": "GIT_DIR / GIT_WORK_TREE set outside git_env.pointed"})
+    consts = _const_strs(tree)
+    if "git" in consts and consts & set(SCRATCH_VERBS) and rel != _SELF:
+        clean = _helper_names(tree)
+        for n in ast.walk(tree):
+            if isinstance(n, ast.Call) and _git_argv(n):
+                env = next((k.value for k in n.keywords if k.arg == "env"), None)
+                if env is None or not _refs_helper(env, clean):
+                    out.append({"path": rel, "line": n.lineno, "kind": "SCRATCH_UNSCRUBBED",
+                                "why": "a git call in a scratch-repo builder whose env is not from git_env"})
+    return out
+
+
+def tracked_sources(root) -> List[str]:
+    """The census population: tracked .py files under CENSUS_ROOTS, plus
+    CENSUS_FILES. A root with no git (a release export) is walked instead."""
+    root = Path(root)
+    r = subprocess.run(["git", "ls-files", "-z", "--", *CENSUS_ROOTS, *CENSUS_FILES], cwd=str(root),
+                       capture_output=True, text=True, env=scrubbed())
+    if r.returncode == 0 and r.stdout:
+        names = [n for n in r.stdout.split("\0") if n.endswith(".py")]
+    else:
+        names = [p.relative_to(root).as_posix() for d in CENSUS_ROOTS for p in (root / d).rglob("*.py")]
+        names += [f for f in CENSUS_FILES if (root / f).is_file()]
+    return sorted(n for n in names if not n.startswith("legend/"))
+
+
+def census(root, paths: Optional[Iterable[str]] = None) -> List[dict]:
+    """Every finding in the tree at `root` (or in `paths` under it)."""
+    root = Path(root)
+    out = []
+    for rel in (paths if paths is not None else tracked_sources(root)):
+        p = root / rel
+        if p.is_file():
+            out.extend(census_source(rel, p.read_text(encoding="utf-8", errors="replace")))
+    return out

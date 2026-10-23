@@ -15,6 +15,7 @@ from pathlib import Path
 
 import pytest
 
+from adaptive_apex.governance import git_env
 from adaptive_apex.governance.ledger_stage import (evidence_not_in_commit,
                                                    prove_stageable)
 
@@ -24,7 +25,7 @@ SEAMS = "\nRULINGS: none.\nFILES: as cited.\n"
 
 def _git(root: Path, *args: str) -> str:
     return subprocess.run(["git", "-C", str(root), *args], check=True,
-                          capture_output=True).stdout.decode("utf-8")
+                          capture_output=True, env=git_env.scrubbed()).stdout.decode("utf-8")
 
 
 def _put(root: Path, rel: str, body: str = "x = 1\n") -> None:

@@ -20,8 +20,12 @@ It reads the live estate and writes only a temporary directory and, unless
 `--no-record` is given, one appended row in
 `artifacts/health_benchmark/history.jsonl`. The live health store is never
 written: the nightly runs with the copy as its working directory. Git is
-asked read-only questions against the live object store (`GIT_OPTIONAL_LOCKS`
-off), so the sections that need a history are not dark in the copy.
+~~asked read-only questions against the live object store (`GIT_OPTIONAL_LOCKS`
+off)~~ *(struck 2026-10-23, CL-358: it was not read-only — GIT_DIR named the live
+`.git` and a harness inside the nightly committed "base" to the live branch)*.
+Each copy now carries its OWN repository (`git_env.private_clone`: objects
+hardlinked, origin removed), so the sections that need a history are not dark
+and every git write lands in the copy.
 
 The wall clock is read once, here at the edge.
 """
@@ -42,6 +46,7 @@ import time
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 
+from adaptive_apex.governance import git_env, repo_watch  # noqa: E402
 from adaptive_apex.health import benchmark as bm            # noqa: E402
 
 HISTORY = os.path.join(REPO, "artifacts", "health_benchmark", "history.jsonl")
@@ -65,11 +70,12 @@ def _remove(path: str) -> None:
 
 
 def _env(work: str) -> dict:
-    env = dict(os.environ)
-    env.update(GIT_DIR=os.path.join(REPO, ".git"), GIT_WORK_TREE=work,
-               GIT_OPTIONAL_LOCKS="0", PYTHONIOENCODING="utf-8",
-               PYTHONDONTWRITEBYTECODE="1")
-    return env
+    """CL-358 (2026-10-23): the copy carries its OWN repository
+    (`git_env.private_clone`, made before the nightly runs), so the child
+    gets NO GIT_DIR. Before this, GIT_DIR named the LIVE .git and a harness's
+    scratch commit landed on the live branch (fb81af0)."""
+    return git_env.scrubbed(GIT_OPTIONAL_LOCKS="0", PYTHONIOENCODING="utf-8",
+                            PYTHONDONTWRITEBYTECODE="1")
 
 
 def run_one(base: str, scratch: str, label: str, run_on: str, now: float,
@@ -77,6 +83,7 @@ def run_one(base: str, scratch: str, label: str, run_on: str, now: float,
     """Clone, plant (or not), run the nightly, observe, discard."""
     work = os.path.join(scratch, label)
     bm.clone(base, work)
+    git_env.private_clone(REPO, work)            # CL-358: the copy's own history
     out = {"label": label, "klass": klass, "seed": seed, "benign": benign}
     try:
         if klass is not None:
@@ -244,4 +251,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    with repo_watch.watched("health_benchmark", REPO):   # CL-358: report mode
+        rc = main()
+    sys.exit(rc)

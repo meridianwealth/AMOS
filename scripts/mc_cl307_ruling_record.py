@@ -34,6 +34,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
+from adaptive_apex.governance import git_env  # noqa: E402
 from adaptive_apex.alerts import rulings as RL  # noqa: E402
 from adaptive_apex.governance import gate_report  # noqa: E402
 from adaptive_apex.governance import ruling_record as RR  # noqa: E402
@@ -69,9 +70,9 @@ PLANT_SKIP = {"no_rulings_check": {"rulings_check"}, "whole_file": {"whole_file"
 
 
 def clone(dst: Path) -> Path:
-    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(VAULT), str(dst)], check=True)
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(VAULT), str(dst)], check=True, env=git_env.scrubbed())
     for k, v in (("user.name", "mc_cl307"), ("user.email", "mc@local")):
-        subprocess.run(["git", "-C", str(dst), "config", k, v], check=True)
+        subprocess.run(["git", "-C", str(dst), "config", k, v], check=True, env=git_env.scrubbed())
     return dst
 
 
@@ -88,7 +89,7 @@ def register(vault: Path) -> str:
 
 def head_blob(vault: Path) -> str:
     return subprocess.run(["git", "-C", str(vault), "show", f"HEAD:{RR.OPEN_ITEMS_GIT}"],
-                          capture_output=True, check=True).stdout.decode("utf-8")
+                          capture_output=True, check=True, env=git_env.scrubbed()).stdout.decode("utf-8")
 
 
 def changed_rows(a: str, b: str):
@@ -136,7 +137,7 @@ def replace_lead(vault: Path, row: str) -> None:
     c[RR.NEEDS_COL] = f"RULED 2026-10-17 by Hussain (\"yes\", ledger addendum {SYNTH}) - was: " + c[RR.NEEDS_COL]
     lines = t.split("\n"); lines[i] = " | ".join(c)
     fixture_write(vault / RR.OPEN_ITEMS_REL, "\n".join(lines))
-    subprocess.run(["git", "-C", str(vault), "commit", "-q", "-am", "fixture: replaced lead"], check=True)
+    subprocess.run(["git", "-C", str(vault), "commit", "-q", "-am", "fixture: replaced lead"], check=True, env=git_env.scrubbed())
 
 
 def board(vault: Path, assign_root: Path) -> str:
@@ -288,7 +289,7 @@ def main(argv=None) -> int:
     g = grade(res)
     body = {"gate": "mc_cl307_ruling_record", "seed": a.seed, "plant": a.plant or None,
             "vault_head": subprocess.run(["git", "-C", str(VAULT), "rev-parse", "HEAD"],
-                                         capture_output=True, text=True).stdout.strip(),
+                                         capture_output=True, text=True, env=git_env.scrubbed()).stdout.strip(),
             "prereg_sha1": (OUT / "prereg_sha1.txt").read_text().strip(),
             "prereg_addendum1_sha1": (OUT / "prereg_addendum1_sha1.txt").read_text().strip(),
             "verdicts": g, "detail": res}

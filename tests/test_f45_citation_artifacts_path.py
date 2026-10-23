@@ -27,6 +27,7 @@ from pathlib import Path
 
 import pytest
 
+from adaptive_apex.governance import git_env
 from adaptive_apex.governance import citation_check as cc
 from adaptive_apex.governance.citation_check import (
     AMBIGUOUS, CODE, EVIDENCE, IGNORED, MISSING, UNJUDGED, UNTRACKED,
@@ -37,7 +38,7 @@ from adaptive_apex.governance.citation_check import (
 
 def _git(root: Path, *args: str) -> None:
     subprocess.run(["git", "-C", str(root), *args], check=True,
-                   capture_output=True)
+                   capture_output=True, env=git_env.scrubbed())
 
 
 def _write(root: Path, rel: str, body: str = "x = 1\n") -> None:

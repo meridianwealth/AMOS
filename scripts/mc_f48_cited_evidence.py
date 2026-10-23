@@ -47,6 +47,7 @@ REPO = Path(__file__).resolve().parents[1]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
+from adaptive_apex.governance import git_env  # noqa: E402
 from adaptive_apex.governance import citation_check as cc  # noqa: E402
 from adaptive_apex.governance import ledger_stage as ls  # noqa: E402
 
@@ -79,7 +80,7 @@ SEAMS = "\nRULINGS: none.\nFILES: as cited.\n"
 
 def _git(root: Path, *args: str) -> None:
     subprocess.run(["git", "-C", str(root), *args], check=True,
-                   capture_output=True)
+                   capture_output=True, env=git_env.scrubbed())
 
 
 def _put(root: Path, rel: str) -> None:
@@ -268,7 +269,7 @@ def real_leg() -> dict:
     """The live tree, judged as the stager judges it: HEAD's own debt (the
     orphans), and what a stage with no names would refuse right now."""
     head = subprocess.run(["git", "-C", str(REPO), "show", "HEAD:MILESTONE_LEDGER.md"],
-                          capture_output=True).stdout.decode("utf-8", "replace")
+                          capture_output=True, env=git_env.scrubbed()).stdout.decode("utf-8", "replace")
     wt = (REPO / "MILESTONE_LEDGER.md").read_text(encoding="utf-8", errors="replace")
     v = ls.evidence_not_in_commit(head, wt, REPO)
     debt = {}

@@ -23,6 +23,7 @@ from pathlib import Path
 
 import pytest
 
+from adaptive_apex.governance import git_env
 from adaptive_apex.governance import commit_guard as CG
 from adaptive_apex.governance import safe_commit as SC
 from tools import safe_commit as TSC
@@ -31,8 +32,7 @@ REPO = Path(__file__).resolve().parents[1]
 
 
 def git(d, *a, env=None):
-    e = dict(os.environ)
-    e.pop("GIT_INDEX_FILE", None)
+    e = git_env.scrubbed()
     e.update(env or {})
     return subprocess.run(["git", *a], cwd=d, capture_output=True, text=True,
                           encoding="utf-8", env=e, check=True).stdout.strip()
@@ -297,7 +297,7 @@ def test_the_census_replays_the_two_landings_that_turned_it_red():
              "81d65f1": "tools/fold_pending/F12_apply_registration.py"}
     for c, name in cases.items():
         r = subprocess.run(["git", "rev-parse", "--verify", c + "^{commit}"], cwd=REPO,
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, env=git_env.scrubbed())
         if r.returncode:
             pytest.skip("history not present in this clone")
         lines = git(REPO, "diff-tree", "--no-commit-id", "-r", "--name-status", c).splitlines()

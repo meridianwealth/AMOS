@@ -20,6 +20,7 @@ import types
 
 import pytest
 
+from adaptive_apex.governance import git_env
 from adaptive_apex.governance import gate_report
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
@@ -363,8 +364,8 @@ def _census_repo(tmp_path, gates):
     (r / "scripts").mkdir(parents=True)
     for n, s in gates.items():
         (r / "scripts" / n).write_text(s, encoding="utf-8")
-    subprocess.run(["git", "init", "-q"], cwd=r)
-    subprocess.run(["git", "add", "-A"], cwd=r)
+    subprocess.run(["git", "init", "-q"], cwd=r, env=git_env.scrubbed())
+    subprocess.run(["git", "add", "-A"], cwd=r, env=git_env.scrubbed())
     return r
 
 

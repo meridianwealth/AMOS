@@ -43,6 +43,7 @@ REPO = Path(__file__).resolve().parents[1]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
+from adaptive_apex.governance import git_env  # noqa: E402
 from adaptive_apex.governance import citation_check as cc  # noqa: E402
 
 R24 = {
@@ -60,7 +61,7 @@ KINDS = ("code", "bare_code", "evidence", "untracked", "ignored",
 
 def _git(root: Path, *args: str) -> None:
     subprocess.run(["git", "-C", str(root), *args], check=True,
-                   capture_output=True)
+                   capture_output=True, env=git_env.scrubbed())
 
 
 def _put(root: Path, rel: str) -> None:

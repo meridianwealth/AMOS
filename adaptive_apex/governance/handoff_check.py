@@ -62,6 +62,7 @@ import sys
 from pathlib import Path
 from typing import Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 
+from adaptive_apex.governance import git_env
 from adaptive_apex.governance import assignments as AS
 
 REPO = Path(__file__).resolve().parents[2]
@@ -180,7 +181,9 @@ def run_pytest(tests: Sequence[str], repo: Path = REPO,
     # the test it died in; -rfE's summary lines are unchanged
     r = subprocess.run([sys.executable, "-m", "pytest", "-v", "-rfE", "-p", "no:cacheprovider",
                         *tests], cwd=str(repo), capture_output=True, text=True,
-                       encoding="utf-8", errors="replace", env=env)
+                       # CL-358: never a repository-locating git variable,
+                       # inherited or given (the run is in a live worktree)
+                       encoding="utf-8", errors="replace", env=git_env.scrubbed(env))
 
     def real(nid: str) -> str:
         for tmp, to in (rename or {}).items():

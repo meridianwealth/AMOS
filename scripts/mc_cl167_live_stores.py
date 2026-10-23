@@ -50,13 +50,16 @@ import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
+from adaptive_apex.governance import git_env  # noqa: E402
 OUT = REPO / "artifacts" / "cl167_2026-10-09"
 TODAY = dt.date(2026, 10, 9)          # threaded, never the wall clock in a decision
 
 
 def git(*args, cwd=REPO, check=True, inp=None) -> str:
     r = subprocess.run(["git", *args], cwd=cwd, capture_output=True,
-                       input=inp, text=True, encoding="utf-8", errors="replace")
+                       input=inp, text=True, encoding="utf-8", errors="replace", env=git_env.scrubbed())
     if check and r.returncode != 0:
         raise RuntimeError(f"git {args}: {r.stderr.strip()}")
     return r.stdout
@@ -74,7 +77,7 @@ def blob_texts(specs):
     if not specs:
         return {}
     p = subprocess.Popen(["git", "cat-file", "--batch"], cwd=REPO,
-                         stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, env=git_env.scrubbed())
     out = {}
     data_in = ("\n".join(specs) + "\n").encode()
     res, _ = p.communicate(data_in)
@@ -263,7 +266,7 @@ class Daemon(threading.Thread):
 
 
 def sh(cwd, *args):
-    return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
+    return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, env=git_env.scrubbed())
 
 
 def make_repo(root: Path, layout: str):

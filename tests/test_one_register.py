@@ -825,8 +825,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "a665f212506b8e005aed955c55878b0f9b46a02c"~~   # its pin, struck 2026-10-22 by the F100 / CL-342 fold below
 #: ~~UNFOLDED_CL_BASELINE = 36   # 2026-10-22 by the F100 / CL-342 fold (prod-8a, RULED addendum 845; -1 +1: CL-342 folded onto L72 CR-SESSION-ACCOUNTABILITY, and CL-363 logged OPEN through the door by this build into F27-FAULT-INTAKE) MEASURED with tools/ratchet_pin.py at vault 474069d with HEAD dbb40bf's dispositions plus exactly "342": left CL-342, arrived CL-363~~   # struck 2026-10-23 by the F27 / CL-363 fold below
 #: ~~UNFOLDED_CL_VAULT = "474069d8d28f4c56ecf58b29f67d065f0b45231e"~~   # its pin, struck 2026-10-23 by the F27 / CL-363 fold below
-UNFOLDED_CL_BASELINE = 52   # 2026-10-23 by the F27 / CL-363 fold (prod-49, handed by Hussain in session; -1 +17: CL-363 folded onto L25 CR-FAULT-INTAKE; CL-364 to CL-379 logged OPEN through the door by other sessions since the pin, and CL-380 by this fold into F27-FAULT-INTAKE) MEASURED with tools/ratchet_pin.py at vault a44bacf with HEAD 95e251d's dispositions plus exactly "363": left CL-363, arrived CL-364..CL-380
-UNFOLDED_CL_VAULT = "a44bacf89dbce4e7134f455087214b5df4046b84"
+#: ~~UNFOLDED_CL_BASELINE = 52~~   # 2026-10-23 by the F27 / CL-363 fold (prod-49, handed by Hussain in session; -1 +17: CL-363 folded onto L25 CR-FAULT-INTAKE; CL-364 to CL-379 logged OPEN through the door by other sessions since the pin, and CL-380 by this fold into F27-FAULT-INTAKE) MEASURED with tools/ratchet_pin.py at vault a44bacf with HEAD 95e251d's dispositions plus exactly "363": left CL-363, arrived CL-364..CL-380
+#: ~~UNFOLDED_CL_VAULT = "a44bacf89dbce4e7134f455087214b5df4046b84"~~   # its pin, struck 2026-10-23 by the F22 fourth fold below
+UNFOLDED_CL_BASELINE = 49   # 2026-10-23 by the F22 fourth fold (prod-2f, handed by Hussain in session, addendum 861; -4 +1: CL-357, CL-358, CL-365 and CL-366 folded onto L48 CR-HARNESS-HYGIENE; CL-381 logged OPEN through the door by this fold into F110-LEARNED-GATE-CR007) MEASURED with tools/ratchet_pin.py at vault 3a0f400: left CL-357, CL-358, CL-365, CL-366, arrived CL-381
+UNFOLDED_CL_VAULT = "3a0f40038137e62b4b8e5bf04de85c821d457c5b"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1665,6 +1667,10 @@ FOLDED_CL_IDS = frozenset({
     "346",    # F101 DONE (no register row) - the evidence sizer nets the deployed per-fill fixed fee before sizing (F101, prod-07, addendum 840)
     "354",    # F35 DONE (no register row) - the sitting test reads the watch block alone, ids at word boundaries (CL-354, prod-07, addendum 842)
     "349",    # L14 CR-CHECK-CAN-ANSWER - the batch-station monitors read the station's footprint on the newest run, never a file's existence; CL-119's defect, L14 item (d) (F20, prod-07, 2026-10-22)
+    "357",    # L48 CR-HARNESS-HYGIENE - the emitter test plants its own chain; what qualifies as learning is CL-381 (F22 fourth fold, prod-2f, 2026-10-23)
+    "358",    # L48 CR-HARNESS-HYGIENE - a copy carries its own repository; no harness hands a child the live GIT_DIR; census at zero (F22 fourth fold, prod-2f, 2026-10-23)
+    "365",    # L48 CR-HARNESS-HYGIENE - a change no gate ran on reads UNGATED, never PASS (F22 fourth fold, prod-2f, 2026-10-23)
+    "366",    # L48 CR-HARNESS-HYGIENE - a selected gate without a known verdict reads INCOMPLETE (F22 fourth fold, prod-2f, 2026-10-23)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

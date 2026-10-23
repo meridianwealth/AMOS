@@ -13,6 +13,7 @@ import subprocess
 
 import pytest
 
+from adaptive_apex.governance import git_env
 from adaptive_apex.governance import safe_commit as SC
 from adaptive_apex.health import commit_route as CR
 
@@ -24,15 +25,14 @@ def _repo(d):
     for a in (("init", "-q", "-b", "main"), ("config", "user.email", "t@t"),
               ("config", "user.name", "t"), ("config", "core.autocrlf", "false"),
               ("config", "commit.gpgsign", "false")):
-        subprocess.run(["git", *a], cwd=d, check=True, capture_output=True)
+        subprocess.run(["git", *a], cwd=d, check=True, capture_output=True, env=git_env.scrubbed())
     return d
 
 
 def _commit(d, name, routed):
     with open(os.path.join(d, name), "w", encoding="utf-8") as fh:
         fh.write(name + "\n")
-    env = dict(os.environ, GIT_COMMITTER_DATE=f"{DAY}T12:00:00", GIT_AUTHOR_DATE=f"{DAY}T12:00:00")
-    env.pop("GIT_INDEX_FILE", None)
+    env = git_env.scrubbed(GIT_COMMITTER_DATE=f"{DAY}T12:00:00", GIT_AUTHOR_DATE=f"{DAY}T12:00:00")
     subprocess.run(["git", "add", name], cwd=d, check=True, env=env)
     msg = SC.with_route_trailer(name) if routed else name
     subprocess.run(["git", "commit", "-q", "-m", msg], cwd=d, check=True, env=env)

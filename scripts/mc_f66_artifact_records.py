@@ -51,6 +51,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
+from adaptive_apex.governance import git_env  # noqa: E402
 from adaptive_apex.governance import gate_report                    # noqa: E402
 from adaptive_apex.health import artifact_records as AR             # noqa: E402
 from adaptive_apex.health.checkers.architecture import (            # noqa: E402
@@ -83,8 +84,8 @@ LOSS_OPS = {"jsonl": ("rewrite", "delete"), "list": ("edit", "delete"),
 
 #: Commit dates pinned so a world's shas, and so every detail naming one, are
 #: the same on every run (the first two runs differed only there).
-_GIT_ENV = {**os.environ, "GIT_AUTHOR_DATE": "2026-10-12T00:00:00+00:00",
-            "GIT_COMMITTER_DATE": "2026-10-12T00:00:00+00:00"}
+_GIT_ENV = git_env.scrubbed(GIT_AUTHOR_DATE="2026-10-12T00:00:00+00:00",
+                            GIT_COMMITTER_DATE="2026-10-12T00:00:00+00:00")
 
 
 def git(repo, *a):
@@ -173,7 +174,7 @@ class World:
 
     def commit(self, msg="c"):
         git(self.repo, "add", "-A")
-        if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=self.repo).returncode:
+        if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=self.repo, env=git_env.scrubbed()).returncode:
             git(self.repo, "commit", "-q", "-m", msg)
         self.lost |= self.pending
         self.last_lost = set(self.pending)
@@ -224,7 +225,7 @@ class World:
             if c.verdict == "DELETED":
                 return True
             new = (subprocess.run(["git", "show", f"{c.where}:{c.path}"], cwd=self.repo,
-                                  capture_output=True).stdout if c.where != "WORKING"
+                                  capture_output=True, env=git_env.scrubbed()).stdout if c.where != "WORKING"
                    else (self.repo / c.path).read_bytes())
             return not new.startswith(old)
         d0 = {c.path for c in committed + working if raw(c)}
@@ -300,7 +301,7 @@ def plant_world(root: Path, steps):
     for s in steps:
         if s == "commit":
             git(repo, "add", "-A")
-            if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=repo).returncode:
+            if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=repo, env=git_env.scrubbed()).returncode:
                 git(repo, "commit", "-q", "-m", "c")
             continue
         target, op = s
@@ -365,7 +366,7 @@ def arm_replay():
     # prefix + list growth (no record_change), deletions counted by status
     log = subprocess.run(["git", "log", "--no-merges", "--no-renames", "--diff-filter=MD",
                           "--name-status", "--format=@%H", "HEAD", "--", "artifacts"],
-                         cwd=REPO, capture_output=True, text=True).stdout
+                         cwd=REPO, capture_output=True, text=True, env=git_env.scrubbed()).stdout
     n_changes, n_lost, sha = 0, 0, None
     for line in log.splitlines():
         if line.startswith("@"):
@@ -375,8 +376,8 @@ def arm_replay():
         st, p = line.split("\t", 1); n_changes += 1
         if st == "D":
             n_lost += 1; continue
-        o = subprocess.run(["git", "show", f"{sha}^:{p}"], cwd=REPO, capture_output=True).stdout.replace(b"\r\n", b"\n")
-        n = subprocess.run(["git", "show", f"{sha}:{p}"], cwd=REPO, capture_output=True).stdout.replace(b"\r\n", b"\n")
+        o = subprocess.run(["git", "show", f"{sha}^:{p}"], cwd=REPO, capture_output=True, env=git_env.scrubbed()).stdout.replace(b"\r\n", b"\n")
+        n = subprocess.run(["git", "show", f"{sha}:{p}"], cwd=REPO, capture_output=True, env=git_env.scrubbed()).stdout.replace(b"\r\n", b"\n")
         if n.startswith(o):
             continue
         try:

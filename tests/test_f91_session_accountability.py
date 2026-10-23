@@ -8,6 +8,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from adaptive_apex.governance import git_env
 from adaptive_apex.governance import assignments as AS
 from adaptive_apex.governance import handoff_check as HC
 from adaptive_apex.health import assignment_health as AH
@@ -266,7 +267,7 @@ def test_q2_a_test_file_off_head_is_read_at_heads_version(tmp_path):
     (repo / "tests" / "test_q.py").write_text("def test_ok():\n    assert True\n", encoding="utf-8")
     for cmd in (["init", "-q"], ["add", "-A"],
                 ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "x"]):
-        sp.run(["git", *cmd], cwd=repo, check=True)
+        sp.run(["git", *cmd], cwd=repo, check=True, env=git_env.scrubbed())
     (repo / "tests" / "test_q.py").write_text("def test_ok():\n    assert False\n", encoding="utf-8")
     AS.hand(KEY, "s1", by="a", on="2026-11-01", rows=["CL-901"], root=tmp_path / "led")
     clusters = {KEY: SimpleNamespace(key=KEY, rows=("901",), files=("pkg.py",))}
@@ -397,7 +398,7 @@ def _q4_repo(tmp_path, *, red_at_head: bool):
         "import peer\n\ndef test_ok():\n    assert peer.Y == 1\n", encoding="utf-8")
     for cmd in (["init", "-q"], ["add", "-A"],
                 ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "x"]):
-        sp.run(["git", *cmd], cwd=repo, check=True)
+        sp.run(["git", *cmd], cwd=repo, check=True, env=git_env.scrubbed())
     (repo / "peer.py").write_text("Y = 3\n", encoding="utf-8")   # a peer's uncommitted line
     AS.hand(KEY, "s1", by="a", on="2026-11-01", rows=["CL-901"], root=tmp_path / "led")
     v = HC.verify(KEY, state=AS.load(tmp_path / "led"),
@@ -413,7 +414,7 @@ def test_q4_a_red_only_a_peers_uncommitted_module_causes_is_not_this_clusters(tm
     import subprocess as sp
     repo, (ok, why) = _q4_repo(tmp_path, red_at_head=False)
     assert ok and "red only in the live tree" in why and "tests/test_q.py::test_ok" in why, why
-    wts = sp.run(["git", "worktree", "list"], cwd=repo, capture_output=True, text=True).stdout
+    wts = sp.run(["git", "worktree", "list"], cwd=repo, capture_output=True, text=True, env=git_env.scrubbed()).stdout
     assert len(wts.strip().splitlines()) == 1, wts                      # Q4b: removed
 
 
@@ -495,13 +496,13 @@ def test_q6_the_head_worktree_reaches_the_live_store_and_leaves_it_intact(tmp_pa
         encoding="utf-8")
     for cmd in (["init", "-q"], ["add", "-A"],
                 ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "x"]):
-        sp.run(["git", *cmd], cwd=repo, check=True)
+        sp.run(["git", *cmd], cwd=repo, check=True, env=git_env.scrubbed())
     (repo / "data" / "store.txt").write_text("live", encoding="utf-8")   # ignored, live only
     ok, _tail, failed = HC.run_at_head(["tests/test_s.py"], repo)
     assert ok and not failed
     assert (repo / "data" / "store.txt").read_text(encoding="utf-8") == "live"        # intact
     assert (repo / "data" / "fixture.txt").read_text(encoding="utf-8") == "tracked\n"
-    wts = sp.run(["git", "worktree", "list"], cwd=repo, capture_output=True, text=True).stdout
+    wts = sp.run(["git", "worktree", "list"], cwd=repo, capture_output=True, text=True, env=git_env.scrubbed()).stdout
     assert len(wts.strip().splitlines()) == 1, wts
 
 
@@ -669,7 +670,7 @@ def test_q9_another_closes_head_copy_is_never_overwritten_or_removed(tmp_path):
     (repo / "tests" / "test_q.py").write_text("def test_ok():\n    assert True\n", encoding="utf-8")
     for cmd in (["init", "-q"], ["add", "-A"],
                 ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "x"]):
-        sp.run(["git", *cmd], cwd=repo, check=True)
+        sp.run(["git", *cmd], cwd=repo, check=True, env=git_env.scrubbed())
     (repo / "tests" / "test_q.py").write_text("def test_ok():\n    assert False\n", encoding="utf-8")
     others = [repo / "tests" / (HC.HEAD_COPY_PREFIX + "test_q.py"),                 # the old fixed name
               repo / "tests" / f"{HC.HEAD_COPY_PREFIX}{os.getpid()}_0__test_q.py"]  # this pid's first
@@ -733,7 +734,7 @@ def _q11(tmp_path, body_b):
         + "\n\ndef test_c():\n    assert True\n", encoding="utf-8")
     for cmd in (["init", "-q"], ["add", "-A"],
                 ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "x"]):
-        sp.run(["git", *cmd], cwd=repo, check=True)
+        sp.run(["git", *cmd], cwd=repo, check=True, env=git_env.scrubbed())
     AS.hand(KEY, "s1", by="a", on="2026-11-01", rows=["CL-901"], root=tmp_path / "led")
     v = HC.verify(KEY, state=AS.load(tmp_path / "led"),
                   clusters={KEY: SimpleNamespace(key=KEY, rows=("901",), files=("pkg.py",))},
@@ -782,7 +783,7 @@ def _q12_text(ids):
 def _q12_git(v, *a):
     import subprocess as sp
     r = sp.run(["git", "-C", str(v), "-c", "user.name=t", "-c", "user.email=t@t",
-                "-c", "core.autocrlf=false", *a], capture_output=True, text=True)
+                "-c", "core.autocrlf=false", *a], capture_output=True, text=True, env=git_env.scrubbed())
     assert r.returncode == 0, r.stderr
     return r.stdout.strip()
 

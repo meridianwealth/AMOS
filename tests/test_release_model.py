@@ -38,6 +38,7 @@ import pytest
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
 
+from adaptive_apex.governance import git_env  # noqa: E402
 from adaptive_apex.governance import live_root as LR          # noqa: E402
 from adaptive_apex.governance import path_inventory as PI     # noqa: E402
 from adaptive_apex.governance import release as R             # noqa: E402
@@ -48,7 +49,7 @@ ON = dt.date(2026, 10, 17)
 
 def _git(repo: Path, *args: str) -> str:
     return subprocess.run(["git", "-C", str(repo), *args], capture_output=True,
-                          text=True, check=True).stdout
+                          text=True, check=True, env=git_env.scrubbed()).stdout
 
 
 @pytest.fixture

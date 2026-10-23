@@ -1617,6 +1617,42 @@ NON_RECORD_SITES = {
         'w["T_comment"] = (f"{top}/{_name(r)}.py", f\'# was: open("{rec}", "w") - struck\\nx = 1\\n\')':
             "a string literal: a planted source the gate's world() generates and the census reads, never executed",
     },
+    # prod-2f's F22 / CL-358 gate (2026-10-23). Read before declaring: every site builds a planted
+    # repository or its files inside the mkdtemp root the gate removes; none writes a record.
+    'scripts/mc_cl358_git_isolation.py': {
+        '(L / ".gitignore").write_text("data/\\n", encoding="utf-8")':
+            "a file of the gate's planted repositories (`fake_live`, the copied work tree, the child script, the pre-fold tar), all under the tempfile.mkdtemp root `run` removes in its finally; never the shared tree or the live repository, never under artifacts/ (the record goes through write_record)",
+        '(L / "a.py").write_text("x = 1\\n", encoding="utf-8")':
+            "a file of the gate's planted repositories (`fake_live`, the copied work tree, the child script, the pre-fold tar), all under the tempfile.mkdtemp root `run` removes in its finally; never the shared tree or the live repository, never under artifacts/ (the record goes through write_record)",
+        '(L / "a.py").write_text("x = 2\\n", encoding="utf-8")':
+            "a file of the gate's planted repositories (`fake_live`, the copied work tree, the child script, the pre-fold tar), all under the tempfile.mkdtemp root `run` removes in its finally; never the shared tree or the live repository, never under artifacts/ (the record goes through write_record)",
+        '(L / "a.py").write_text("x = 3\\n", encoding="utf-8")':
+            "a file of the gate's planted repositories (`fake_live`, the copied work tree, the child script, the pre-fold tar), all under the tempfile.mkdtemp root `run` removes in its finally; never the shared tree or the live repository, never under artifacts/ (the record goes through write_record)",
+        '(L / "data" / "store.jsonl").write_text("{}\\n", encoding="utf-8")':
+            "a file of the gate's planted repositories (`fake_live`, the copied work tree, the child script, the pre-fold tar), all under the tempfile.mkdtemp root `run` removes in its finally; never the shared tree or the live repository, never under artifacts/ (the record goes through write_record)",
+        '(L / "data" / "store.jsonl").write_text("{}\\n{}\\n", encoding="utf-8")':
+            "a file of the gate's planted repositories (`fake_live`, the copied work tree, the child script, the pre-fold tar), all under the tempfile.mkdtemp root `run` removes in its finally; never the shared tree or the live repository, never under artifacts/ (the record goes through write_record)",
+        'f.write_text(script, encoding="utf-8")':
+            "a file of the gate's planted repositories (`fake_live`, the copied work tree, the child script, the pre-fold tar), all under the tempfile.mkdtemp root `run` removes in its finally; never the shared tree or the live repository, never under artifacts/ (the record goes through write_record)",
+        'shutil.copytree(L, dest, ignore=shutil.ignore_patterns(".git"))':
+            "a file of the gate's planted repositories (`fake_live`, the copied work tree, the child script, the pre-fold tar), all under the tempfile.mkdtemp root `run` removes in its finally; never the shared tree or the live repository, never under artifacts/ (the record goes through write_record)",
+        'with open(tar, "wb") as fh:':
+            "a file of the gate's planted repositories (`fake_live`, the copied work tree, the child script, the pre-fold tar), all under the tempfile.mkdtemp root `run` removes in its finally; never the shared tree or the live repository, never under artifacts/ (the record goes through write_record)",
+    },
+    # prod-2f's F22 / CL-365, CL-366 gate (2026-10-23). Read before declaring: its one site writes the
+    # pre-fold module into a TemporaryDirectory; none writes a record.
+    'scripts/mc_cl365_366_release_reading.py': {
+        'f.write_text(src, encoding="utf-8")':
+            "the pre-fold release_gates source, written into the gate's TemporaryDirectory to be imported and compared; never the shared tree, never under artifacts/ (the record goes through write_record)",
+    },
+    # prod-2f's F22 fourth-fold vault cells (2026-10-23). Read before declaring: its one write is the
+    # register copy it is handed, after its own proof; none writes a record.
+    'tools/fold_pending/F22_fourth_fold_vault.py': {
+        'os.replace(tmp, path)':
+            'the vault register copy named on the command line (the working copy or a HEAD copy for a blob), written whole through a temp file and os.replace after a refusing five-line proof; never under artifacts/, and the tool writes no record',
+        'with open(tmp, "wb") as fh:':
+            'the vault register copy named on the command line (the working copy or a HEAD copy for a blob), written whole through a temp file and os.replace after a refusing five-line proof; never under artifacts/, and the tool writes no record',
+    },
 }
 
 

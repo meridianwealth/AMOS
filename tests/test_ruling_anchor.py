@@ -12,6 +12,7 @@ import subprocess
 
 import pytest
 
+from adaptive_apex.governance import git_env
 from adaptive_apex.governance import ruling_record as RR
 
 # ----------------------------------------------------------------- fixtures: notes in the live shapes
@@ -214,7 +215,7 @@ VAULT = str(vault_root())               # F100: the one resolver
 
 def _real_register() -> str:
     """The live register at vault HEAD: the shape check needs the whole file (a toy table reads UNPARSEABLE)."""
-    r = subprocess.run(["git", "-C", VAULT, "show", f"HEAD:{RR.OPEN_ITEMS_GIT}"], capture_output=True)
+    r = subprocess.run(["git", "-C", VAULT, "show", f"HEAD:{RR.OPEN_ITEMS_GIT}"], capture_output=True, env=git_env.scrubbed())
     if r.returncode != 0:
         pytest.skip("the vault is not mounted")
     return r.stdout.decode("utf-8")
@@ -236,7 +237,7 @@ def _vault(tmp_path):
     (v / RR.OPEN_ITEMS_REL).write_bytes(_real_register().encode("utf-8"))
     for args in (["init", "-q"], ["config", "user.name", "t"], ["config", "user.email", "t@t"],
                  ["config", "core.autocrlf", "false"], ["add", "-A"], ["commit", "-q", "-m", "fixture"]):
-        subprocess.run(["git", "-C", str(v), *args], check=True)
+        subprocess.run(["git", "-C", str(v), *args], check=True, env=git_env.scrubbed())
     return v
 
 
@@ -264,9 +265,9 @@ def test_a_cell_the_working_copy_carries_and_head_lacks_is_still_committed(tmp_p
     assert p.changed == [row], "HEAD lags, so the row counts as changed"
     sha = RR.commit(str(v), p, message="t\n", session="t")
     head = subprocess.run(["git", "-C", str(v), "show", f"{sha}:{RR.OPEN_ITEMS_GIT}"], capture_output=True,
-                          check=True).stdout.decode("utf-8")
+                          check=True, env=git_env.scrubbed()).stdout.decode("utf-8")
     assert "RULED (ledger addendum 9001)" in head
-    body = subprocess.run(["git", "-C", str(v), "log", "-1", "--format=%B"], capture_output=True, text=True).stdout
+    body = subprocess.run(["git", "-C", str(v), "log", "-1", "--format=%B"], capture_output=True, text=True, env=git_env.scrubbed()).stdout
     assert "Commit-Route: safe_commit" in body
     # the plant: `changed` from the working copy only reads nothing to commit
     p2 = RR.plan(str(r), str(v), 9001, [row], on="2026-10-17", by="t", _skip={"wc_only_changed"})

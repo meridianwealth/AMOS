@@ -70,6 +70,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if REPO not in sys.path:
     sys.path.insert(0, REPO)
 
+from adaptive_apex.governance import git_env  # noqa: E402
 from adaptive_apex.governance import evidence_snapshot as ES  # noqa: E402
 from adaptive_apex.governance import gate_report  # noqa: E402
 from adaptive_apex.governance import ledger_stage  # noqa: E402
@@ -102,7 +103,7 @@ RESIDUAL_OPS = ["stash --all", "clean -fdx", "checkout PRE", "switch old",
 
 def sh(repo, *args, check=False, env=None):
     return subprocess.run(["git", "-C", repo, *args], capture_output=True,
-                          env={**os.environ, **env} if env else None, check=check)
+                          env=git_env.scrubbed(**(env or {})), check=check)
 
 
 def rows(path):
@@ -438,8 +439,8 @@ def i8(seed, plant):
         os.makedirs(os.path.join(work, "data", "trials"))
         with open(os.path.join(work, STORE), "w", newline="\n") as fh:
             fh.write('{"planted": 1}\n' * 50)
-        os.environ["GIT_DIR"] = os.path.join(d, ".git")
-        os.environ["GIT_WORK_TREE"] = work
+        pt = git_env.pointed(os.path.join(d, ".git"), work)     # CL-358: never the live git dir
+        os.environ.update({k: pt[k] for k in git_env.SETTER_VARS})
         try:
             ES.take(work, "2026-10-13", paths=[STORE], reason="copy run")
             refused = False

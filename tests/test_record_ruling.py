@@ -18,6 +18,7 @@ from pathlib import Path
 
 import pytest
 
+from adaptive_apex.governance import git_env
 from adaptive_apex.alerts import rulings as RL
 from adaptive_apex.governance import ruling_record as RR
 
@@ -117,7 +118,7 @@ def test_a_quote_with_a_pipe_cannot_break_the_row():
 
 # ------------------------------------------------------------- end to end, on a throwaway vault
 def _real_register() -> str:
-    r = subprocess.run(["git", "-C", str(VAULT), "show", f"HEAD:{RR.OPEN_ITEMS_GIT}"], capture_output=True)
+    r = subprocess.run(["git", "-C", str(VAULT), "show", f"HEAD:{RR.OPEN_ITEMS_GIT}"], capture_output=True, env=git_env.scrubbed())
     if r.returncode != 0:
         pytest.skip("the vault is not mounted")
     return r.stdout.decode("utf-8")
@@ -142,7 +143,7 @@ def world(tmp_path_factory):
     (vault / RR.OPEN_ITEMS_REL).write_bytes(text.encode("utf-8"))
     for args in (["init", "-q"], ["config", "user.name", "t"], ["config", "user.email", "t@t"],
                  ["config", "core.autocrlf", "false"], ["add", "-A"], ["commit", "-q", "-m", "fixture"]):
-        subprocess.run(["git", "-C", str(vault), *args], check=True)
+        subprocess.run(["git", "-C", str(vault), *args], check=True, env=git_env.scrubbed())
     repo = root / "repo"
     repo.mkdir()
     led = (REPO / "MILESTONE_LEDGER.md").read_text(encoding="utf-8")
@@ -152,7 +153,7 @@ def world(tmp_path_factory):
 
 def _head(vault):
     return subprocess.run(["git", "-C", str(vault), "show", f"HEAD:{RR.OPEN_ITEMS_GIT}"],
-                          capture_output=True, check=True).stdout.decode("utf-8")
+                          capture_output=True, check=True, env=git_env.scrubbed()).stdout.decode("utf-8")
 
 
 def test_an_unruled_row_is_refused_and_nothing_is_written(world):

@@ -47,6 +47,7 @@ import tempfile
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 
+from adaptive_apex.governance import git_env  # noqa: E402
 from adaptive_apex.governance import done_index as di            # noqa: E402
 from adaptive_apex.governance.ledger_stage import prove_stageable  # noqa: E402
 
@@ -113,7 +114,7 @@ BODY = ["import json", "", "def build_{k}(x):", "    total = x * {k} + 7",
 
 
 def _g(repo, *args, date=None):
-    env = dict(os.environ)
+    env = git_env.scrubbed()
     if date:
         env["GIT_AUTHOR_DATE"] = env["GIT_COMMITTER_DATE"] = date
     return subprocess.run(["git", *args], cwd=repo, env=env, text=True,
@@ -293,13 +294,13 @@ def leg_staging(seed, worlds, plant, real_commits):
     # real leg: consecutive ledger commits
     shas = subprocess.run(["git", "log", f"-{real_commits}", "--format=%H",
                            "--", "MILESTONE_LEDGER.md"], cwd=REPO, text=True,
-                          capture_output=True).stdout.split()
+                          capture_output=True, env=git_env.scrubbed()).stdout.split()
     refused, travelled_any = [], 0
     for child, parent in zip(shas, shas[1:]):
         a = subprocess.run(["git", "show", f"{parent}:MILESTONE_LEDGER.md"],
-                           cwd=REPO, capture_output=True).stdout.decode("utf-8", "replace")
+                           cwd=REPO, capture_output=True, env=git_env.scrubbed()).stdout.decode("utf-8", "replace")
         b = subprocess.run(["git", "show", f"{child}:MILESTONE_LEDGER.md"],
-                           cwd=REPO, capture_output=True).stdout.decode("utf-8", "replace")
+                           cwd=REPO, capture_output=True, env=git_env.scrubbed()).stdout.decode("utf-8", "replace")
         v = prove_stageable(a, b)
         if v.lost or v.new_duplicates:
             refused.append({"commit": child[:7], "lost": len(v.lost),

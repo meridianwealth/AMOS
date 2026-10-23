@@ -1891,6 +1891,17 @@ CL_DISPOSITION: dict = {
     # view (`fold_clusters.one_read`), the door proposes once; the intake door's
     # own row, so onto CL-117's
     "363": "CR-FAULT-INTAKE",
+    # F22 HARNESS-HYGIENE, fourth fold (2026-10-23, prod-2f; handed by Hussain
+    # in session): CL-358 FIXED - a copy carries its own repository
+    # (`governance/git_env.private_clone`), no harness hands a child the live
+    # GIT_DIR (one scrub, a census held at zero), a report-mode repo watcher;
+    # CL-365 / CL-366 FIXED - the release gate reads UNGATED and INCOMPLETE,
+    # never a vacuous PASS (R-SP-5 criterion 3); CL-357 FIXED as a test repair,
+    # what qualifies as learning raised as CL-381. All onto L48's row
+    "357": "CR-HARNESS-HYGIENE",
+    "358": "CR-HARNESS-HYGIENE",
+    "365": "CR-HARNESS-HYGIENE",
+    "366": "CR-HARNESS-HYGIENE",
 }
 
 

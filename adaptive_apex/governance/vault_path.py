@@ -53,6 +53,8 @@ import tempfile
 from pathlib import Path
 from typing import Dict, Iterator, Mapping, Optional
 
+from adaptive_apex.governance import git_env
+
 #: The one setting. Its value is the vault ROOT (the folder holding 05-build/).
 ENV = "AMOS_VAULT"
 #: Variables that once named the vault and now refuse, naming ENV.
@@ -69,11 +71,11 @@ HOME_PARTS = ("Documents", "AMOS-vault")
 #: Written INSIDE a committed copy's .git folder, which no vault reader opens,
 #: so marking the copy changes no file a test reads.
 GATE_MARK = "amos_vault_gate.json"
-#: git variables that would point a git call at another repository or index.
 #: The 2026-10-22 incident (a benchmark copy left in core.worktree) is the
-#: reason a copy is made with a scrubbed environment.
-_GIT_ENV_SCRUB = ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY",
-                  "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_COMMON_DIR", "GIT_CEILING_DIRECTORIES")
+#: reason a copy is made with a scrubbed environment. Since CL-358
+#: (2026-10-23) the scrub is the estate's ONE helper, `git_env.scrubbed`,
+#: which removes every GIT_* variable but git's harness keep-list; the seven
+#: names this module listed are a subset of it.
 
 
 class VaultSettingInvalid(RuntimeError):
@@ -150,9 +152,7 @@ def vault_mode(root: Optional[Path] = None) -> Dict[str, Optional[str]]:
 
 
 def _git_env() -> Dict[str, str]:
-    env = {k: v for k, v in os.environ.items() if k not in _GIT_ENV_SCRUB}
-    env["GIT_TERMINAL_PROMPT"] = "0"
-    return env
+    return git_env.scrubbed(GIT_TERMINAL_PROMPT="0")
 
 
 def _git(*args: str, cwd: Optional[Path] = None) -> str:

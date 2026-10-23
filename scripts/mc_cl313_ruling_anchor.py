@@ -34,6 +34,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
+from adaptive_apex.governance import git_env  # noqa: E402
 from adaptive_apex.alerts import rulings as RL  # noqa: E402
 from adaptive_apex.governance import gate_report  # noqa: E402
 from adaptive_apex.governance import ruling_record as RR  # noqa: E402
@@ -154,9 +155,9 @@ SEG_KINDS = [
 
 
 def clone(dst: Path) -> Path:
-    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(VAULT), str(dst)], check=True)
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(VAULT), str(dst)], check=True, env=git_env.scrubbed())
     for k, v in (("user.name", "mc_cl313"), ("user.email", "mc@local"), ("core.autocrlf", "false")):
-        subprocess.run(["git", "-C", str(dst), "config", k, v], check=True)
+        subprocess.run(["git", "-C", str(dst), "config", k, v], check=True, env=git_env.scrubbed())
     return dst
 
 
@@ -170,7 +171,7 @@ def register(vault: Path) -> str:
 
 def head_blob(vault: Path) -> str:
     return subprocess.run(["git", "-C", str(vault), "show", f"HEAD:{RR.OPEN_ITEMS_GIT}"],
-                          capture_output=True, check=True).stdout.decode("utf-8")
+                          capture_output=True, check=True, env=git_env.scrubbed()).stdout.decode("utf-8")
 
 
 def owed_rows(text: str, rng: random.Random, k: int):
@@ -312,9 +313,9 @@ def world(seed: int, plant: str, tmp: Path) -> dict:
         if p.changed:
             sha = RR.commit(str(v), p, message="gate W6\n", session="gate")
             hb = subprocess.run(["git", "-C", str(v), "show", f"{sha}:{RR.OPEN_ITEMS_GIT}"], capture_output=True,
-                                check=True).stdout.decode("utf-8")
+                                check=True, env=git_env.scrubbed()).stdout.decode("utf-8")
             body = subprocess.run(["git", "-C", str(v), "log", "-1", "--format=%B"], capture_output=True,
-                                  text=True).stdout
+                                  text=True, env=git_env.scrubbed()).stdout
             res["W6_detail"].update({"head_has_note": f"addendum {SYNTH + 30}" in RR.find_row(hb, rows[0])[1],
                                      "trailer": "Commit-Route: safe_commit" in body})
             res["W6"] = res["W6_detail"]["head_has_note"] and res["W6_detail"]["trailer"]
@@ -407,7 +408,7 @@ def main(argv=None) -> int:
     g = grade(res)
     body = {"gate": "mc_cl313_ruling_anchor", "seed": a.seed, "plant": a.plant or None,
             "vault_head": subprocess.run(["git", "-C", str(VAULT), "rev-parse", "HEAD"],
-                                         capture_output=True, text=True).stdout.strip(),
+                                         capture_output=True, text=True, env=git_env.scrubbed()).stdout.strip(),
             "prereg_sha1": (OUT / "prereg_sha1.txt").read_text().strip(),
             "labels_sha1": (OUT / "note_labels_sha1.txt").read_text().strip(),
             "verdicts": g, "detail": res}

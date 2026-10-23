@@ -47,13 +47,16 @@ import time
 from contextlib import redirect_stdout
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from adaptive_apex.governance import git_env  # noqa: E402
 LOOPS = ("creation", "tester", "fabric")
 E_STORES = ("data/loop_state/bg_parked.jsonl", "data/alerts/ask_plants.jsonl",
             "data/alerts/asks.jsonl")
 
 
 def _git(repo, *a):
-    return subprocess.run(["git", "-C", repo, *a], capture_output=True, text=True)
+    return subprocess.run(["git", "-C", repo, *a], capture_output=True, text=True, env=git_env.scrubbed())
 
 
 def _mkrepo(base):

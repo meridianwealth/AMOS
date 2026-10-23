@@ -146,3 +146,43 @@ def _live_health_boundary(request):
             + "; ".join(f"{ev} {p}" for _t, ev, p in new[:5])
             + (f" (+{len(new) - 5} more)" if len(new) > 5 else ""),
             pytrace=False)
+
+
+# ============================================================================
+# CL-358 (F22, 2026-10-23) — THE SUITE NEVER INHERITS A REPOSITORY, AND IS
+# WATCHED. Research note `research/R-CL358-git-isolation.md`.
+#
+# THE GAP, NAMED (R3). A pytest process started with GIT_DIR in its
+# environment (a launcher, a hook, a user's shell) handed it to every test and
+# every child, and git's own manual says GIT_DIR "turns off the repository
+# discovery": each test's scratch `git init` / `git commit` would then write
+# whichever repository GIT_DIR named. On 2026-10-22 the launchers named the
+# LIVE one (fb81af0 "base").
+#
+# What this does that no single test requires: at import, the process drops
+# every GIT_* variable but git's harness keep-list (`git_env.scrubbed`, git's
+# own `t/test-lib.sh` rule), so no test or child can inherit one; and the
+# controller fingerprints the live repository before and after the session
+# (`repo_watch`, REPORT mode — a SUSPECT verdict is printed and recorded,
+# never raised). Limit: a test that SETS a git variable itself is the
+# census's business (`tests/test_git_env_census.py`), not this one's.
+from adaptive_apex.governance import git_env as _git_env  # noqa: E402
+
+for _k in [k for k in os.environ if k not in _git_env.scrubbed(os.environ)]:
+    os.environ.pop(_k, None)
+
+_REPO_WATCH: dict = {}
+
+
+def pytest_sessionstart(session):
+    if hasattr(session.config, "workerinput"):          # an xdist worker: the controller watches
+        return
+    from adaptive_apex.governance import repo_watch
+    _REPO_WATCH.update(repo_watch.start("pytest"))
+
+
+def pytest_sessionfinish(session, exitstatus):
+    if hasattr(session.config, "workerinput") or not _REPO_WATCH:
+        return
+    from adaptive_apex.governance import repo_watch
+    repo_watch.finish(_REPO_WATCH)

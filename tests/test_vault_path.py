@@ -23,14 +23,14 @@ from pathlib import Path
 
 import pytest
 
+from adaptive_apex.governance import git_env
 from adaptive_apex.governance import vault_path as VP
 
 REPO = Path(__file__).resolve().parents[1]
 
 
 def _git(*a, cwd):
-    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-    r = subprocess.run(["git", *a], cwd=str(cwd), capture_output=True, text=True, env=env)
+    r = subprocess.run(["git", *a], cwd=str(cwd), capture_output=True, text=True, env=git_env.scrubbed())
     assert r.returncode == 0, r.stderr
     return r.stdout.strip()
 

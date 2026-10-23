@@ -72,6 +72,7 @@ from pathlib import Path
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 
+from adaptive_apex.governance import git_env  # noqa: E402
 from adaptive_apex.governance import done_index as di            # noqa: E402
 
 #: R-24 (addendum 549)
@@ -112,7 +113,7 @@ class _Row:
 
 
 def _g(repo, *args, date=None, check=True):
-    env = dict(os.environ)
+    env = git_env.scrubbed()
     if date:
         env["GIT_AUTHOR_DATE"] = env["GIT_COMMITTER_DATE"] = date
     return subprocess.run(["git", *args], cwd=repo, env=env, text=True,

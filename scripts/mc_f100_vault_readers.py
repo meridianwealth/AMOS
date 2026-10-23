@@ -47,6 +47,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
+from adaptive_apex.governance import git_env  # noqa: E402
 from adaptive_apex.governance import gate_report                    # noqa: E402
 from adaptive_apex.governance import id_registry as IR              # noqa: E402
 from adaptive_apex.governance import register_shape as RS           # noqa: E402
@@ -103,8 +104,7 @@ R24 = {
 
 
 def _git(*a, cwd=None) -> str:
-    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-    return subprocess.run(["git", *a], cwd=cwd, capture_output=True, text=True, env=env,
+    return subprocess.run(["git", *a], cwd=cwd, capture_output=True, text=True, env=git_env.scrubbed(),
                           encoding="utf-8", errors="replace", check=True).stdout.strip()
 
 

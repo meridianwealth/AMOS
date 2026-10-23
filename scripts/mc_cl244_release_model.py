@@ -61,6 +61,7 @@ import tempfile
 REPO = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
+from adaptive_apex.governance import git_env  # noqa: E402
 from adaptive_apex.governance import gate_report            # noqa: E402
 from adaptive_apex.governance import live_root as LR        # noqa: E402
 from adaptive_apex.governance import path_inventory as PI   # noqa: E402
@@ -125,7 +126,7 @@ def _rm(path: pathlib.Path) -> None:
 
 
 def _git(repo, *args):
-    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, check=True).stdout
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, check=True, env=git_env.scrubbed()).stdout
 
 
 def _random_repo(rng: random.Random, base: pathlib.Path):
@@ -157,7 +158,7 @@ def _random_repo(rng: random.Random, base: pathlib.Path):
     committed = {}
     for name in files:
         committed[name] = subprocess.run(["git", "-C", str(live), "cat-file", "-p", f"{sha}:{name}"],
-                                         capture_output=True, check=True).stdout
+                                         capture_output=True, check=True, env=git_env.scrubbed()).stdout
     # dirty the working copy: edit some, add an untracked file, a live store, a secret
     dirty = rng.sample(sorted(files), k=min(len(files), rng.randrange(1, 4)))
     for name in dirty:
@@ -194,7 +195,7 @@ def _planted_exporter(kind):
         dest = pathlib.Path(dest)
         dest.mkdir(parents=True)
         tar = subprocess.run(["git", "-C", str(live), "archive", "--format=tar", commit],
-                             capture_output=True, check=True).stdout
+                             capture_output=True, check=True, env=git_env.scrubbed()).stdout
         import io
         import tarfile
         with tarfile.open(fileobj=io.BytesIO(tar), mode="r:") as tf:

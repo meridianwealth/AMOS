@@ -47,6 +47,7 @@ ROOT = str(Path(__file__).resolve().parents[1])
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
+from adaptive_apex.governance import git_env  # noqa: E402
 from adaptive_apex.governance import safe_commit as SC  # noqa: E402
 from adaptive_apex.health import commit_route as CR  # noqa: E402
 from tools import safe_commit as TSC  # noqa: E402
@@ -97,8 +98,7 @@ class Repo:
         self.next_add = 901
 
     def g(self, *a, env=None, check=True):
-        e = dict(os.environ)
-        e.pop("GIT_INDEX_FILE", None)
+        e = git_env.scrubbed()
         e.update(self.env)
         e.update(env or {})
         return subprocess.run(["git", *a], cwd=self.d, capture_output=True, text=True, env=e, check=check)
@@ -260,9 +260,9 @@ def plants() -> dict:
 
 def live_routes(repo: str = ROOT) -> dict:
     """The branch's reflog, by route and day (READ-ONLY; the reflog is local and expires)."""
-    br = subprocess.run(["git", "symbolic-ref", "-q", "HEAD"], cwd=repo, capture_output=True, text=True).stdout.strip()
+    br = subprocess.run(["git", "symbolic-ref", "-q", "HEAD"], cwd=repo, capture_output=True, text=True, env=git_env.scrubbed()).stdout.strip()
     r = subprocess.run(["git", "reflog", "--date=short", "--format=%gd|%gs", br], cwd=repo,
-                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", env=git_env.scrubbed())
     out: dict = {}
     for ln in r.stdout.splitlines():
         sel, _, msg = ln.partition("|")

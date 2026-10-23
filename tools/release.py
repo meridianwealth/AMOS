@@ -161,8 +161,11 @@ def _gate_body(live: Path, release_root: Path, prev, prev_id, *, python: str, on
         mc["ran_in"] = str(where)
     else:
         mc = {"status": "UNRUN", "note": "--no-mc-gates: not eligible for a plain adopt"}
+    # CL-365 / CL-366 (2026-10-23): an UNGATED or INCOMPLETE simulation-gate
+    # reading is carried up as itself - before, anything but FAIL or UNRUN
+    # read PASS here, so a change no gate checked adopted plainly
     status = "FAIL" if (new or suite["exit"] not in (0, 1) or mc["status"] == "FAIL") else (
-        "UNRUN" if mc["status"] == "UNRUN" else "PASS")
+        mc["status"] if mc["status"] in ("UNRUN", "UNGATED", "INCOMPLETE") else "PASS")
     return {"status": status, "baseline": prev_id or "self (first release)",
             "new_failures": new, "suite": suite, "mc_gates": mc, "vault": vault}
 

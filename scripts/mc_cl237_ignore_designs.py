@@ -41,6 +41,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if REPO not in sys.path:
     sys.path.insert(0, REPO)
 
+from adaptive_apex.governance import git_env  # noqa: E402
 from adaptive_apex.governance import live_stores as LS  # noqa: E402
 
 ALLC = frozenset({LS.F, LS.W, LS.R, LS.L, LS.K, LS.M, LS.D, LS.E, LS.S, LS.U})
@@ -49,7 +50,7 @@ GLOBS = ["/data/**/*.log", "/data/daemon/", "/data/**/*heartbeat*"]
 
 def births(repo):
     out = subprocess.run(["git", "-C", repo, "log", "--all", "--diff-filter=A", "--format=@%cs",
-                          "--name-only", "--", "data"], capture_output=True, text=True).stdout
+                          "--name-only", "--", "data"], capture_output=True, text=True, env=git_env.scrubbed()).stdout
     first, day = {}, None
     for ln in out.splitlines():
         if ln.startswith("@"):
@@ -61,7 +62,7 @@ def births(repo):
     # exactly the collateral a `*.log` glob causes (a new `data/plants/*.log`
     # is F by rule precedence) and read design G as zero-collateral.
     others = subprocess.run(["git", "-C", repo, "ls-files", "--others", "-z", "--", "data"],
-                            capture_output=True).stdout.decode("utf-8", errors="replace")
+                            capture_output=True, env=git_env.scrubbed()).stdout.decode("utf-8", errors="replace")
     for p in sorted(set(LS.on_disk(repo, ALLC)) | {x for x in others.split("\0") if x}):
         if p not in first and not p.endswith((".tmp", ".lock", ".rwlock")):
             ts = os.path.getmtime(os.path.join(repo, p))
@@ -72,11 +73,11 @@ def births(repo):
 def check_ignored(paths, patterns):
     tmp = tempfile.mkdtemp(prefix="mc_cl237_")
     try:
-        subprocess.run(["git", "init", "-q", tmp], check=True)
+        subprocess.run(["git", "init", "-q", tmp], check=True, env=git_env.scrubbed())
         with open(os.path.join(tmp, ".gitignore"), "w", newline="\n") as fh:
             fh.write("\n".join(patterns) + "\n")
         p = subprocess.run(["git", "-C", tmp, "check-ignore", "--no-index", "--stdin"],
-                           input=("\n".join(paths) + "\n").encode(), capture_output=True)
+                           input=("\n".join(paths) + "\n").encode(), capture_output=True, env=git_env.scrubbed())
         return set(p.stdout.decode().splitlines())
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -85,7 +86,7 @@ def check_ignored(paths, patterns):
 def planted_drift():
     tmp = tempfile.mkdtemp(prefix="mc_cl237_drift_")
     try:
-        g = lambda *a: subprocess.run(["git", "-C", tmp, *a], capture_output=True)
+        g = lambda *a: subprocess.run(["git", "-C", tmp, *a], capture_output=True, env=git_env.scrubbed())
         g("init", "-q")
         g("config", "user.email", "t@t")
         g("config", "user.name", "t")

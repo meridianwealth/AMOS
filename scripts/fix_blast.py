@@ -43,6 +43,7 @@ from typing import Dict, List, Optional
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 
+from adaptive_apex.governance import git_env, repo_watch  # noqa: E402
 from adaptive_apex.health import benchmark as bm              # noqa: E402
 
 NIGHTLY = os.path.join("scripts", "run_health_checker.py")
@@ -59,11 +60,12 @@ def _remove(path: str) -> None:
 
 
 def _env(work: str) -> dict:
-    env = dict(os.environ)
-    env.update(GIT_DIR=os.path.join(REPO, ".git"), GIT_WORK_TREE=work,
-               GIT_OPTIONAL_LOCKS="0", PYTHONIOENCODING="utf-8",
-               PYTHONDONTWRITEBYTECODE="1")
-    return env
+    """CL-358 (2026-10-23): the copy carries its OWN repository
+    (`git_env.private_clone`, made before the nightly runs), so the child
+    gets NO GIT_DIR. Before this, GIT_DIR named the LIVE .git and a harness's
+    scratch commit landed on the live branch (fb81af0)."""
+    return git_env.scrubbed(GIT_OPTIONAL_LOCKS="0", PYTHONIOENCODING="utf-8",
+                            PYTHONDONTWRITEBYTECODE="1")
 
 
 #: What the revision supplies: CODE. Everything else — the stores under
@@ -128,6 +130,8 @@ def changed_files(rev: str) -> List[str]:
 
 
 def run_nightly(work: str, run_on: str, seed: str) -> dict:
+    if not os.path.isdir(os.path.join(work, ".git")):
+        git_env.private_clone(REPO, work)        # CL-358: the copy's own history
     t0 = time.time()
     r = subprocess.run([sys.executable, NIGHTLY, "--run-on", run_on, "--seed", seed],
                        cwd=work, env=_env(work), capture_output=True, text=True,
@@ -243,4 +247,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    with repo_watch.watched("fix_blast", REPO):      # CL-358: report mode
+        rc = main()
+    raise SystemExit(rc)

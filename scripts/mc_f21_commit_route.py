@@ -61,6 +61,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from adaptive_apex.governance import git_env  # noqa: E402
 from adaptive_apex.governance import commit_guard as CG  # noqa: E402
 from adaptive_apex.governance import gate_report  # noqa: E402
 from adaptive_apex.governance import safe_commit as SC  # noqa: E402
@@ -112,9 +113,9 @@ class World:
         return {"GIT_COMMITTER_DATE": t, "GIT_AUTHOR_DATE": t}
 
     def g(self, *a):
-        e = dict(os.environ)
-        e.pop("GIT_INDEX_FILE", None)
-        e.update(self.env())
+        # CL-358: this World's init / config t / commit "base", run under an
+        # inherited live GIT_DIR, was the 2026-10-22 writer (fb81af0)
+        e = git_env.scrubbed(**self.env())
         return subprocess.run(["git", *a], cwd=self.d, capture_output=True, text=True,
                               encoding="utf-8", env=e, check=True).stdout
 

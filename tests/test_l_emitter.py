@@ -40,10 +40,24 @@ def test_emits_exactly_the_eleven_keys_plus_meta(charter):
     assert obj["meta"]["contract_version"] == "9.9.9-test"
 
 
-def test_learned_is_empty_until_receipts_exist(charter):
-    """CR-007's bar is evidence + effect + receipt; no receipt store exists
-    (MX-07 / CR-018), so a non-empty learned ledger would be fabricated."""
-    assert l_emitter.build_l(now=1.789e9)["learned"] == []
+def test_learned_is_empty_until_receipts_exist(charter, tmp_path):
+    """CR-007's bar is evidence + effect + receipt, so the learned ledger is
+    empty until a qualifying receipt exists.
+
+    ~~no receipt store exists (MX-07 / CR-018), so a non-empty learned ledger
+    would be fabricated~~ *(struck 2026-10-23, CL-357 (F22): the MX-07 chain
+    has existed since addendum 283 and verifies VALID, so the premise expired;
+    and the test read the LIVE estate (`build_l(now=...)`), so any later,
+    correct lesson receipt turned it red - it held REAL lessons by 2026-10-21.
+    It now plants its own root: no chain omits the key, a chain with no
+    qualifying receipt emits []. What qualifies is CR-007's question, not this
+    test's - logged separately through the fault door with this fold.)*"""
+    from adaptive_apex.reporting import receipts
+    root = str(tmp_path / "estate")
+    os.makedirs(root)
+    assert "learned" not in l_emitter.build_l(root=root, now=1.789e9)       # no chain: omitted
+    receipts.append(receipts.chain_path(root), t="2026-10-23", kind="fill", event={"fill_id": "F0"})
+    assert l_emitter.build_l(root=root, now=1.789e9)["learned"] == []       # a chain, nothing qualifies
 
 
 def test_joints_median_is_derived_not_invented(charter):

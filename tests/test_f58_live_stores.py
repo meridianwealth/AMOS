@@ -20,6 +20,7 @@ import pytest
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
+from adaptive_apex.governance import git_env  # noqa: E402
 from adaptive_apex.governance import evidence_snapshot as ES  # noqa: E402
 from adaptive_apex.governance import ledger_stage  # noqa: E402
 from adaptive_apex.governance import live_stores as LS  # noqa: E402
@@ -31,7 +32,7 @@ STORE = "data/trials/kc4_pool.jsonl"
 
 
 def git(d, *a):
-    return subprocess.run(["git", "-C", str(d), *a], capture_output=True, text=True)
+    return subprocess.run(["git", "-C", str(d), *a], capture_output=True, text=True, env=git_env.scrubbed())
 
 
 @pytest.fixture
@@ -153,7 +154,8 @@ def test_the_token_is_never_read_as_a_working_tree_path():
 def _copy_env(repo, work):
     """The smoke test's and the benchmark's shape: an estate copy run with
     GIT_DIR pointed at the REAL git dir."""
-    return {"GIT_DIR": str(repo / ".git"), "GIT_WORK_TREE": str(work)}
+    pt = git_env.pointed(repo / ".git", work)    # CL-358: refuses the live git dir
+    return {k: pt[k] for k in git_env.SETTER_VARS}
 
 
 def test_an_estate_copy_under_the_real_git_dir_is_not_the_live_tree(repo, tmp_path, monkeypatch):

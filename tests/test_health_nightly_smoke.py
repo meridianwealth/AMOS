@@ -30,6 +30,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from adaptive_apex.governance import git_env
 from adaptive_apex.health import benchmark as bm
 
 REPO = Path(__file__).resolve().parents[1]
@@ -52,10 +53,13 @@ def test_the_real_nightly_runs_clean_in_an_estate_copy():
     try:
         bm.make_estate_copy(str(REPO), work)
         assert not os.path.exists(os.path.join(work, "secrets"))
+        # CL-358 (2026-10-23): the copy gets its OWN repository and the child
+        # NO GIT_DIR. With GIT_DIR naming the live .git, a harness inside the
+        # nightly committed "base" to the live branch (fb81af0).
+        git_env.private_clone(REPO, work)
         run_on = "2026-10-03"
-        env = dict(os.environ)
-        env.update(GIT_DIR=str(REPO / ".git"), GIT_WORK_TREE=work, GIT_OPTIONAL_LOCKS="0",
-                   PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1")
+        env = git_env.scrubbed(GIT_OPTIONAL_LOCKS="0", PYTHONIOENCODING="utf-8",
+                               PYTHONDONTWRITEBYTECODE="1")
         r = subprocess.run([sys.executable, str(NIGHTLY), "--run-on", run_on, "--seed", "7"],
                            cwd=work, env=env, capture_output=True, text=True,
                            encoding="utf-8", errors="replace", timeout=840)

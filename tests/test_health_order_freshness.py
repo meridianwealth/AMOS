@@ -8,6 +8,7 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
+from adaptive_apex.governance import git_env
 from adaptive_apex.health.ledger import CheckReceipt
 from adaptive_apex.health.order_freshness import (files_changed_since, freshness_of,
                                                   head_commit, mechanical_receipt_keeps)
@@ -18,7 +19,7 @@ REPO = Path(__file__).resolve().parents[1]
 
 
 def _git(repo: Path, *args):
-    return subprocess.run(["git", *args], cwd=str(repo), capture_output=True, text=True, check=True).stdout.strip()
+    return subprocess.run(["git", *args], cwd=str(repo), capture_output=True, text=True, check=True, env=git_env.scrubbed()).stdout.strip()
 
 
 def _repo(tmp_path: Path) -> Path:

@@ -23,6 +23,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "scripts"))
 
+from adaptive_apex.governance import git_env  # noqa: E402
 from adaptive_apex.alerts import ask  # noqa: E402
 from adaptive_apex.governance import store_floor as SF  # noqa: E402
 
@@ -35,7 +36,7 @@ def root(tmp_path):
     d = tmp_path / "estate"
     d.mkdir()
     for a in (("init", "-q", "-b", "main"), ("config", "user.email", "t@t"), ("config", "user.name", "t")):
-        subprocess.run(["git", "-C", str(d), *a], check=True, capture_output=True)
+        subprocess.run(["git", "-C", str(d), *a], check=True, capture_output=True, env=git_env.scrubbed())
     return str(d)
 
 

@@ -540,6 +540,13 @@ def is_live_tree(repo: str) -> bool:
         common = os.path.join(repo, common)
     common = os.path.normcase(os.path.abspath(common))
     top = os.path.normcase(os.path.abspath(top.strip()))
+    # CL-358 (2026-10-23): an estate copy now carries its OWN repository, a
+    # private clone at `<copy>/.git` (`git_env.private_clone`), instead of
+    # the live GIT_DIR. Its toplevel holds its common dir, so the test below
+    # would read it as live; the clone's mark keeps it what it was — a copy.
+    from adaptive_apex.governance.git_env import CLONE_MARK
+    if os.path.exists(os.path.join(common, CLONE_MARK)):
+        return False
     return os.path.basename(common) == ".git" and os.path.dirname(common) == top
 
 

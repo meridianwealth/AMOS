@@ -24,6 +24,7 @@ REPO = Path(__file__).resolve().parents[1]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
+from adaptive_apex.governance import git_env  # noqa: E402
 from adaptive_apex.governance import safe_commit as SC  # noqa: E402
 from adaptive_apex.health import commit_route as CR  # noqa: E402
 from tools import safe_commit as TSC  # noqa: E402
@@ -44,7 +45,7 @@ def repo(monkeypatch):
     monkeypatch.delenv("GIT_INDEX_FILE", raising=False)
     try:
         def g(*a, env=None):
-            e = dict(os.environ)
+            e = git_env.scrubbed()
             e.update(env or {})
             return subprocess.run(["git", *a], cwd=d, capture_output=True, text=True,
                                   check=True, env=e).stdout.strip()

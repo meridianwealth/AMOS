@@ -86,6 +86,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
+from adaptive_apex.governance import git_env  # noqa: E402
 
 ART = REPO / "artifacts" / "wave_claims_2026-10-09"
 HUB = "loop_background.py"
@@ -687,12 +688,12 @@ def git_proof() -> dict:
     the hub file is read from the live repo with `git show HEAD:` and every
     write goes to a temporary repository that is deleted afterwards."""
     base = subprocess.run(["git", "show", "HEAD:scripts/loop_background.py"], cwd=REPO,
-                          capture_output=True, text=True, encoding="utf-8").stdout
+                          capture_output=True, text=True, encoding="utf-8", env=git_env.scrubbed()).stdout
     base = base.replace("\r\n", "\n")
     res = {}
 
     def g(d, *a, env=None, check=True):
-        e = dict(os.environ); e.update(env or {})
+        e = git_env.scrubbed(); e.update(env or {})
         r = subprocess.run(["git", *a], cwd=d, capture_output=True, text=True,
                            encoding="utf-8", env=e)
         if check and r.returncode != 0:

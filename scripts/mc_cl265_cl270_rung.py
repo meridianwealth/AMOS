@@ -37,6 +37,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
+from adaptive_apex.governance import git_env  # noqa: E402
 from adaptive_apex.alerts import ask as CAND  # noqa: E402
 from adaptive_apex.governance import store_floor as SF  # noqa: E402
 
@@ -48,7 +49,7 @@ OPEN = ("ASK", "ASK+FORWARD")
 
 def head_module():
     src = subprocess.run(["git", "-C", str(HERE), "show", "HEAD:adaptive_apex/alerts/ask.py"],
-                         capture_output=True, check=True).stdout
+                         capture_output=True, check=True, env=git_env.scrubbed()).stdout
     d = tempfile.mkdtemp(prefix="mc_rung_head_")
     p = os.path.join(d, "ask_head.py")
     open(p, "wb").write(src)
@@ -63,7 +64,7 @@ def mkrepo(base):
     d = os.path.join(base, "estate")
     os.makedirs(d)
     for a in (("init", "-q", "-b", "main"), ("config", "user.email", "g@g"), ("config", "user.name", "g")):
-        subprocess.run(["git", "-C", d, *a], check=True, capture_output=True)
+        subprocess.run(["git", "-C", d, *a], check=True, capture_output=True, env=git_env.scrubbed())
     return d
 
 

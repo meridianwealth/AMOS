@@ -45,11 +45,46 @@ WHAT A RUN READS.
               supply. `--run-on`, `--recorded-on`, `--on` and `--as-of` ARE
               supplied, with the build's date (the edge's one clock read).
 
-THE READING. FAIL when any selected gate reads RED, TIMEOUT or ERROR; PASS
+THE READING. ~~FAIL when any selected gate reads RED, TIMEOUT or ERROR; PASS
 otherwise, with every NO_SIGNAL, NEEDS_ARGS and UNGATED module (changed and
-imported by no gate) listed beside it — a name, not a pass. Gates run INSIDE
-the release (its own code, its junctioned `data/` and `artifacts/`), so a
-record a gate writes lands in the one record folder (R-CL244-2).
+imported by no gate) listed beside it — a name, not a pass.~~ *(struck
+2026-10-23, CL-365 and CL-366: "PASS otherwise" counted failures, never
+completions — 13 selected gates with no result read PASS, and a change no gate
+imports read PASS with nothing named.)* Read in this order, the first that
+holds:
+  FAIL        a selected gate reads RED, TIMEOUT or ERROR.
+  INCOMPLETE  a selected gate has NO result, or a verdict this module does not
+              know (a killed runner, a crash before writing, a lost map): the
+              selection is the plan, and a run short of its plan is not a
+              pass (TAP: *"a TAP stream lacking a plan"* is *"a failed
+              test"*). The missing gates are named.
+  NONE        nothing changed that a gate is owed for: no changed code but the
+              harness (R-CL244-11), docs, config or records.
+  UNGATED     code changed and NO gate ran to a verdict on it: the selection
+              is empty, or every selected gate is NO_SIGNAL or NEEDS_ARGS. An
+              empty selection is SAFE for regression-test selection (no test
+              reaches the change, Rothermel and Harrold 1997) and for exactly
+              that reason it says nothing about the change: a vacuous PASS is
+              indistinguishable from a real one. (R-SP-5 criterion 3, ruled
+              addendum 853: *"an empty selection reads UNGATED, missing
+              results INCOMPLETE"*.)
+  PASS        at least one selected gate ran GREEN, every selected gate has a
+              result, and none failed. Changed code no gate reaches is still
+              LISTED beside it (`ungated`, with `coverage`) — a name, not a
+              block: partial coverage is surfaced, never thresholded
+              (Ivankovic et al., FSE 2019: Google *"does not enforce any code
+              coverage thresholds"*).
+Gates run INSIDE the release (its own code, its junctioned `data/` and
+`artifacts/`), so a record a gate writes lands in the one record folder
+(R-CL244-2).
+
+CHANGED CODE (2026-10-23, CL-365). Besides the `adaptive_apex/` modules, a
+changed `scripts/*.py` that is not itself a gate is loop or tool code the
+release runs: it is counted, and listed UNGATED unless a gate reaches it (a
+gate that imports `scripts/x.py` by its top-level name, after putting
+`scripts/` on its path, reaches it). A changed package `__init__.py` is
+listed like any module (it was silently dropped before), and a gate that
+imports `a.b.c` reaches `a/b/__init__.py` too, because Python runs it.
 """
 from __future__ import annotations
 
@@ -62,6 +97,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Callable, Dict, Iterable, List, Optional, Sequence, Set
 
+from adaptive_apex.governance import git_env, repo_watch
+
 GATE_GLOB = "mc_*.py"
 HARNESS = frozenset({"adaptive_apex/governance/gate_report.py"})
 TIMEOUT_S = 900
@@ -71,6 +108,9 @@ DATE_FLAGS = ("--run-on", "--recorded-on", "--on", "--as-of")
 GREEN, RED, TIMEOUT, ERROR = "GREEN", "RED", "TIMEOUT", "ERROR"
 NO_SIGNAL, NEEDS_ARGS = "NO_SIGNAL", "NEEDS_ARGS"
 FAILING = frozenset({RED, TIMEOUT, ERROR})
+KNOWN = frozenset({GREEN, RED, TIMEOUT, ERROR, NO_SIGNAL, NEEDS_ARGS})
+#: The reading's words (CL-365 / CL-366). Only PASS and NONE adopt plainly.
+PASS, FAIL, INCOMPLETE, UNGATED, NONE = "PASS", "FAIL", "INCOMPLETE", "UNGATED", "NONE"
 
 _DOTTED = re.compile(r"^adaptive_apex(\.[A-Za-z_][A-Za-z0-9_]*)+$")
 _EXIT_MAIN = re.compile(r"(?:sys\.exit|SystemExit|exit)\(\s*main\(")
@@ -89,8 +129,19 @@ def module_file(root: Path, dotted: str) -> Optional[str]:
     return None
 
 
+def _parents(f: str) -> Set[str]:
+    """The package `__init__.py` files Python runs before module file `f`
+    (never the root `adaptive_apex/__init__.py`, as before)."""
+    parts = f.split("/")[:-1]
+    if f.endswith("/__init__.py"):
+        parts = parts[:-1]
+    return {"/".join(parts[:i]) + "/__init__.py" for i in range(2, len(parts) + 1)}
+
+
 def gate_modules(root: Path, src: str) -> Set[str]:
-    """The adaptive_apex module files a gate imports directly."""
+    """The adaptive_apex module files a gate imports directly, the package
+    `__init__.py` files those imports run, and (CL-365) any `scripts/x.py` it
+    imports by its top-level name."""
     try:
         tree = ast.parse(src)
     except SyntaxError:
@@ -107,6 +158,8 @@ def gate_modules(root: Path, src: str) -> Set[str]:
             for a in node.names:
                 if a.name == "adaptive_apex" or a.name.startswith("adaptive_apex."):
                     add(a.name)
+                elif "." not in a.name and (root / "scripts" / f"{a.name}.py").is_file():
+                    out.add(f"scripts/{a.name}.py")
         elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0 and (
                 node.module == "adaptive_apex" or node.module.startswith("adaptive_apex.")):
             for a in node.names:
@@ -114,15 +167,28 @@ def gate_modules(root: Path, src: str) -> Set[str]:
                     add(f"{node.module}.{a.name}")
                 else:
                     add(node.module)
+        elif (isinstance(node, ast.ImportFrom) and node.module and node.level == 0
+              and "." not in node.module and (root / "scripts" / f"{node.module}.py").is_file()):
+            out.add(f"scripts/{node.module}.py")
         elif isinstance(node, ast.Constant) and isinstance(node.value, str) and _DOTTED.match(node.value):
             add(node.value)
-    return {m for m in out if not m.endswith("adaptive_apex/__init__.py")}
+    out |= {p for m in list(out) if m.startswith("adaptive_apex/") for p in _parents(m)}
+    out = {m for m in out if (root / m).is_file()}
+    return {m for m in out if m != "adaptive_apex/__init__.py"}
+
+
+def _is_gate(path: str) -> bool:
+    return path.startswith("scripts/") and Path(path).match(GATE_GLOB)
 
 
 def module_graph(root: Path) -> Dict[str, Set[str]]:
-    """{adaptive_apex module file: {module files it imports directly}}."""
+    """{module file: {module files it imports directly}}, over adaptive_apex/
+    and the non-gate scripts/*.py (CL-365)."""
     graph = {}
-    for f in sorted((root / "adaptive_apex").rglob("*.py")):
+    files = list((root / "adaptive_apex").rglob("*.py"))
+    if (root / "scripts").is_dir():
+        files += [f for f in (root / "scripts").glob("*.py") if not f.match(GATE_GLOB)]
+    for f in sorted(files):
         graph[f.relative_to(root).as_posix()] = gate_modules(root, f.read_text(encoding="utf-8", errors="replace"))
     return graph
 
@@ -152,7 +218,8 @@ def select(changed: Iterable[str], index: Dict[str, Set[str]]) -> dict:
     """Which gates a change selects, and which changed modules no gate covers.
     Pure: the changed paths and the gate index."""
     changed = sorted(set(changed))
-    mods = [c for c in changed if c.startswith("adaptive_apex/") and c.endswith(".py")]
+    mods = [c for c in changed if c.endswith(".py") and (
+        c.startswith("adaptive_apex/") or (c.startswith("scripts/") and "/" not in c[8:] and not _is_gate(c)))]
     triggers = [m for m in mods if m not in HARNESS]
     gates: Dict[str, List[str]] = {}
     for g, imported in index.items():
@@ -165,7 +232,11 @@ def select(changed: Iterable[str], index: Dict[str, Set[str]]) -> dict:
     return {"changed_modules": mods,
             "harness_changed": sorted(set(mods) & HARNESS),
             "gates": dict(sorted(gates.items())),
-            "ungated": sorted(m for m in triggers if m not in covered and not m.endswith("__init__.py"))}
+            # CL-365: a changed __init__.py is listed like any module (it was
+            # dropped here, so a change to one was covered by nothing AND
+            # named by nothing)
+            "ungated": sorted(m for m in triggers if m not in covered),
+            "gated": sorted(m for m in triggers if m in covered)}
 
 
 # ------------------------------------------------------------ how a gate signals
@@ -236,7 +307,8 @@ def _default_runner(argv: Sequence[str], cwd: str, timeout: int) -> dict:
     output pipe hung `subprocess.run(timeout=...)` for three days, because the
     timeout kills only the direct child and then waits on the pipe."""
     import tempfile
-    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONIOENCODING="utf-8")
+    # CL-358: a gate never inherits a repository-locating git variable
+    env = git_env.scrubbed(PYTHONDONTWRITEBYTECODE="1", PYTHONIOENCODING="utf-8")
     t0 = time.monotonic()
     with tempfile.TemporaryFile() as out:
         try:
@@ -301,18 +373,39 @@ def run_gates(release_root: Path, selection: dict, *, python: str, on: str,
 
 
 def reading(selection: dict, results: Dict[str, dict]) -> dict:
-    failing = sorted(g for g, r in results.items() if r["verdict"] in FAILING)
-    by = lambda k: sorted(g for g, r in results.items() if r["verdict"] == k)  # noqa: E731
-    return {"status": "FAIL" if failing else "PASS",
-            "failing": failing, "green": by(GREEN), "no_signal": by(NO_SIGNAL),
+    """The verdict on one candidate: FAIL, INCOMPLETE, NONE, UNGATED or PASS,
+    in that order (the module docstring says why each). The SELECTION is the
+    plan: a result for a gate it did not select is named and never counted."""
+    planned = sorted(selection["gates"])
+    verdict = {g: (results.get(g) or {}).get("verdict") for g in planned}
+    failing = sorted(g for g, v in verdict.items() if v in FAILING)
+    missing = sorted(g for g, v in verdict.items() if v not in KNOWN)
+    by = lambda k: sorted(g for g, v in verdict.items() if v == k)  # noqa: E731
+    green = by(GREEN)
+    triggers = [m for m in selection["changed_modules"] if m not in HARNESS]
+    if failing:
+        status = FAIL
+    elif missing:
+        status = INCOMPLETE
+    elif not triggers and not planned:
+        status = NONE
+    elif not green:
+        status = UNGATED
+    else:
+        status = PASS
+    gated = selection.get("gated", [])
+    return {"status": status,
+            "failing": failing, "missing": missing, "green": green, "no_signal": by(NO_SIGNAL),
             "needs_args": by(NEEDS_ARGS), "ungated": selection["ungated"],
+            "coverage": {"gated": len(gated), "ungated": len(selection["ungated"])},
             "harness_changed": selection["harness_changed"],
-            "changed_modules": len(selection["changed_modules"]), "selected": len(selection["gates"])}
+            "unplanned": sorted(set(results) - set(planned)),
+            "changed_modules": len(selection["changed_modules"]), "selected": len(planned)}
 
 
 def changed_paths(live: Path, base: str, head: str) -> List[str]:
     out = subprocess.run(["git", "-C", str(live), "diff", "--name-only", f"{base}..{head}"],
-                         capture_output=True, text=True, check=True).stdout
+                         capture_output=True, text=True, check=True, env=git_env.scrubbed()).stdout
     return [l.strip() for l in out.splitlines() if l.strip()]
 
 
@@ -322,6 +415,7 @@ def gate_release(live: Path, release_root: Path, *, base_commit: Optional[str], 
     if not base_commit:
         return {"status": "NONE", "note": "first release: no previous release to diff against"}
     sel = select(changed_paths(live, base_commit, head_commit), gate_index(release_root))
-    res = run_gates(release_root, sel, python=python, on=on, runner=runner)
+    with repo_watch.watched("release_gates", live):      # CL-358: report mode
+        res = run_gates(release_root, sel, python=python, on=on, runner=runner)
     return {**reading(sel, res), "base": base_commit, "head": head_commit,
             "selection": sel, "results": res}

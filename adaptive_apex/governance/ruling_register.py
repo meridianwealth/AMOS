@@ -2758,6 +2758,39 @@ RULINGS: tuple = (
                "re-raise needs exists when the trigger fires."),
     ),
 
+    # Registered 2026-10-23 by F22's fourth fold (CL-365 / CL-366, session
+    # prod-2f), because `adaptive_apex/governance/release_gates.py` cites
+    # its criterion 3 and a cited ruling id must exist here (CL-115). Only
+    # this one is registered: the other four stop-and-promote rulings are
+    # ruled too (addenda 850, 851, 853) and no code cites them yet; whoever
+    # builds stop-and-promote registers the ids that build cites.
+    Ruling(
+        ruling_id="R-SP-5",
+        ratified_on="2026-10-23",
+        ratified_by="Hussain (\"yes\", addendum 853, presented by amos-assistant from prod-18's break test)",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=("R-SP-5, the strict standing adoption class: a release may be "
+              "adopted without Hussain's word only when (1) the money import "
+              "closure is untouched; (2) no decision-path commit unless the "
+              "decision replay reads UNCHANGED with its coverage stated; (3) "
+              "every criterion proves it ran (an empty selection reads "
+              "UNGATED, missing results INCOMPLETE); (4) previous is retained "
+              "and the adopt checkpoint taken; (5) a P1 page and the next "
+              "nightly grades it by identity."),
+        basis=("Addendum 853, 'R-SP-5, what was presented' (research/"
+               "SPLIT-stop-and-promote.md section 8): on 33 replayed "
+               "loop-code releases a class by path auto-adopts 9, 1 of them "
+               "carrying a hidden money-path change and 8 decision-path "
+               "commits; a change no gate imports read PASS and 13 selected "
+               "gates with no results read PASS (CL-365, CL-366). Known gap "
+               "as presented: on that history the strict class adopts 0 "
+               "loop-code releases. Criterion 3 is built by CL-365 / CL-366 "
+               "(`release_gates.reading`); criteria 1, 2, 4 and 5 are not "
+               "built by this registration - the adoption rule waits on its "
+               "own hand-out."),
+    ),
+
 )
 
 

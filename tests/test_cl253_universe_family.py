@@ -17,13 +17,14 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "tools"))
 
+from adaptive_apex.governance import git_env  # noqa: E402
 from adaptive_apex.governance import live_stores as LS  # noqa: E402
 
 FAM = "data/prospecting/universe_u-2026-10-20.json"
 
 
 def git(d, *a):
-    return subprocess.run(["git", "-C", str(d), *a], capture_output=True, text=True)
+    return subprocess.run(["git", "-C", str(d), *a], capture_output=True, text=True, env=git_env.scrubbed())
 
 
 @pytest.fixture

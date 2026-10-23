@@ -21,6 +21,7 @@ import re
 
 import pytest
 
+from adaptive_apex.governance import git_env
 from adaptive_apex.governance.citation_check import ledger_text, split_addenda
 from adaptive_apex.governance.done_index import (
     BUILT_AND_VERIFIED, CLAIMED_NOT_VERIFIED, CLAIMED_UNCOMMITTED,
@@ -566,8 +567,7 @@ def _f56_repo(tmp_path, monkeypatch):
     from adaptive_apex.governance import done_index as di
 
     def g(*args, date=None):
-        import os
-        env = dict(os.environ)
+        env = git_env.scrubbed()
         if date:
             env["GIT_AUTHOR_DATE"] = env["GIT_COMMITTER_DATE"] = date
         return subprocess.run(["git", *args], cwd=tmp_path, env=env,

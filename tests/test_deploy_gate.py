@@ -13,6 +13,7 @@ import subprocess
 
 import pytest
 
+from adaptive_apex.governance import git_env
 from adaptive_apex.governance import deploy_gate as dg
 
 GOOD = "import os\n\ndef main():\n    sym = 1\n    return os.sep, sym\n"
@@ -22,7 +23,7 @@ NAMEERROR = "import os\n\ndef main():\n    return os.sep, sym\n"
 
 
 def _git(root, *a):
-    subprocess.run(["git", "-C", str(root), *a], check=True, capture_output=True)
+    subprocess.run(["git", "-C", str(root), *a], check=True, capture_output=True, env=git_env.scrubbed())
 
 
 @pytest.fixture()
@@ -36,7 +37,7 @@ def repo(tmp_path):
     _git(tmp_path, "add", "-A")
     _git(tmp_path, "commit", "-q", "-m", "c1")
     head = subprocess.run(["git", "-C", str(tmp_path), "rev-parse", "HEAD"],
-                          capture_output=True, text=True).stdout.strip()
+                          capture_output=True, text=True, env=git_env.scrubbed()).stdout.strip()
     return tmp_path, head
 
 
@@ -89,7 +90,7 @@ def test_a_finding_the_running_code_already_has_does_not_refuse(repo):
     (root / "scripts" / "loop.py").write_text(NAMEERROR, encoding="utf-8")
     _git(root, "commit", "-qam", "old finding")
     launch = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"],
-                            capture_output=True, text=True).stdout.strip()
+                            capture_output=True, text=True, env=git_env.scrubbed()).stdout.strip()
     (root / "lib.py").write_text("X = 3\n", encoding="utf-8")
     _git(root, "commit", "-qam", "unrelated")
     assert dg.restart_decision(str(root), "creation", RELS, launch).action == dg.RESTART

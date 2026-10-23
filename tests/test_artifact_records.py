@@ -15,6 +15,7 @@ import subprocess
 
 import pytest
 
+from adaptive_apex.governance import git_env
 from adaptive_apex.governance import gate_report
 from adaptive_apex.health import artifact_records as AR
 from adaptive_apex.health.checkers.architecture import record_change
@@ -64,7 +65,7 @@ def test_a_deleted_record_is_deleted():
 # --------------------------------------------------------------------------
 
 def _git(repo, *a):
-    subprocess.run(["git", *a], cwd=repo, check=True, capture_output=True)
+    subprocess.run(["git", *a], cwd=repo, check=True, capture_output=True, env=git_env.scrubbed())
 
 
 @pytest.fixture()
@@ -88,7 +89,7 @@ def _commit(repo, files, msg="c"):
     _git(repo, "add", "-A")
     _git(repo, "commit", "-q", "-m", msg)
     return subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, capture_output=True,
-                          text=True).stdout.strip()
+                          text=True, env=git_env.scrubbed()).stdout.strip()
 
 
 def test_a_committed_rewrite_is_named_with_its_commit(repo):

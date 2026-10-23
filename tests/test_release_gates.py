@@ -63,9 +63,15 @@ def test_the_import_forms_a_gate_can_use_are_all_read(tmp_path):
            "from adaptive_apex.alpha.gamma import X\nimport importlib\n"
            "m = importlib.import_module('adaptive_apex.alpha.gamma')\n"
            "from adaptive_apex.governance import gate_report\n")
+    # 2026-10-23 (CL-365): the two package __init__.py files are added - Python
+    # RUNS adaptive_apex/alpha/__init__.py and governance/__init__.py for these
+    # imports, and the closure that omitted them read a changed __init__ as
+    # reached by no gate
     assert G.gate_modules(root, src) == {"adaptive_apex/delta.py", "adaptive_apex/alpha/beta.py",
                                          "adaptive_apex/alpha/gamma.py",
-                                         "adaptive_apex/governance/gate_report.py"}
+                                         "adaptive_apex/governance/gate_report.py",
+                                         "adaptive_apex/alpha/__init__.py",
+                                         "adaptive_apex/governance/__init__.py"}
 
 
 def test_plant_a_changed_module_whose_gate_is_red_fails_the_release(tmp_path):
@@ -128,7 +134,10 @@ def test_plant_a_gate_that_cannot_signal_is_named_and_never_a_pass(tmp_path):
     run = _runner({})
     sel, res, r = _gate(root, ["adaptive_apex/alpha/beta.py"], run)
     assert run.calls == [] and r["no_signal"] == ["scripts/mc_noexit.py", "scripts/mc_zero.py"]
-    assert r["green"] == [] and r["status"] == "PASS"
+    # 2026-10-23 (CL-365, R-SP-5 criterion 3 ruled in addendum 853): was
+    # `r["status"] == "PASS"` - the vacuous pass CL-365 names: two gates
+    # selected, neither able to signal, nothing checked the change
+    assert r["green"] == [] and r["status"] == "UNGATED"
 
 
 def test_date_arguments_are_supplied_and_other_required_ones_are_named(tmp_path):
@@ -249,3 +258,103 @@ def test_plant_a_date_flag_named_only_in_a_childs_argv_is_not_passed_to_the_gate
     run = _runner({})
     _gate(root, ["adaptive_apex/alpha/beta.py"], run)
     assert run.calls == [["py", "scripts/mc_child.py"]]
+
+
+# ---------------------------------------------------------------- CL-365 / CL-366
+# (F22, 2026-10-23). The reading counted FAILURES, never completions: a
+# selection with no results read PASS (CL-366), and a change no gate reaches
+# read PASS with nothing named (CL-365). Each plant below read PASS on the
+# pre-fold code; each twin is the same world with the one difference removed.
+
+def test_plant_cl366_selected_gates_with_no_result_read_incomplete_and_are_named(tmp_path):
+    root = _tree(tmp_path, {"mc_beta.py": GATE_OK, "mc_beta2.py": GATE_OK})
+    sel = G.select(["adaptive_apex/alpha/beta.py"], G.gate_index(root))
+    assert len(sel["gates"]) == 2
+    r = G.reading(sel, {})
+    assert r["status"] == "INCOMPLETE" and r["missing"] == ["scripts/mc_beta.py", "scripts/mc_beta2.py"]
+    one = G.reading(sel, {"scripts/mc_beta.py": {"verdict": "GREEN"}})
+    assert one["status"] == "INCOMPLETE" and one["missing"] == ["scripts/mc_beta2.py"]
+
+
+def test_twin_cl366_every_selected_gate_green_passes(tmp_path):
+    root = _tree(tmp_path, {"mc_beta.py": GATE_OK, "mc_beta2.py": GATE_OK})
+    sel, res, r = _gate(root, ["adaptive_apex/alpha/beta.py"], _runner({}))
+    assert r["status"] == "PASS" and r["missing"] == [] and len(r["green"]) == 2
+
+
+def test_plant_cl366_an_unknown_verdict_is_not_a_result(tmp_path):
+    root = _tree(tmp_path, {"mc_beta.py": GATE_OK})
+    sel = G.select(["adaptive_apex/alpha/beta.py"], G.gate_index(root))
+    r = G.reading(sel, {"scripts/mc_beta.py": {"verdict": "OK"}})
+    assert r["status"] == "INCOMPLETE" and r["missing"] == ["scripts/mc_beta.py"]
+
+
+def test_a_result_for_a_gate_the_selection_did_not_plan_is_named_never_counted(tmp_path):
+    root = _tree(tmp_path, {"mc_beta.py": GATE_OK})
+    sel = G.select(["adaptive_apex/delta.py"], G.gate_index(root))
+    r = G.reading(sel, {"scripts/mc_beta.py": {"verdict": "GREEN"}})
+    assert r["status"] == "UNGATED" and r["unplanned"] == ["scripts/mc_beta.py"] and r["green"] == []
+
+
+def test_plant_cl365_a_change_no_gate_reaches_reads_ungated_not_pass(tmp_path):
+    root = _tree(tmp_path, {"mc_beta.py": GATE_OK})
+    sel, res, r = _gate(root, ["adaptive_apex/delta.py"], _runner({}))
+    assert r["status"] == "UNGATED" and r["ungated"] == ["adaptive_apex/delta.py"]
+
+
+def test_plant_cl365_a_changed_package_init_is_named_when_no_gate_reaches_it(tmp_path):
+    """The row's own case: contracts/__init__.py changed, gates [] and
+    ungated [] - the __init__ was dropped from the list."""
+    root = _tree(tmp_path, {"mc_beta.py": GATE_OK})
+    (root / "adaptive_apex" / "contracts").mkdir()
+    (root / "adaptive_apex" / "contracts" / "__init__.py").write_text("X = 1\n", encoding="utf-8")
+    sel, res, r = _gate(root, ["adaptive_apex/contracts/__init__.py"], _runner({}))
+    assert r["status"] == "UNGATED" and r["ungated"] == ["adaptive_apex/contracts/__init__.py"]
+
+
+def test_twin_cl365_a_changed_package_init_a_gate_runs_is_gated(tmp_path):
+    root = _tree(tmp_path, {"mc_beta.py": GATE_OK})
+    sel, res, r = _gate(root, ["adaptive_apex/alpha/__init__.py"], _runner({}))
+    assert r["status"] == "PASS" and r["ungated"] == [] and r["green"] == ["scripts/mc_beta.py"]
+
+
+def test_cl365_changed_loop_code_under_scripts_is_counted_and_named(tmp_path):
+    root = _tree(tmp_path, {"mc_beta.py": GATE_OK})
+    (root / "scripts" / "loop_x.py").write_text("from adaptive_apex import delta\n", encoding="utf-8")
+    sel, res, r = _gate(root, ["scripts/loop_x.py"], _runner({}))
+    assert r["status"] == "UNGATED" and r["ungated"] == ["scripts/loop_x.py"]
+    # a gate that imports it by its top-level name reaches it
+    reaching = GATE_OK.replace("from adaptive_apex.alpha import beta", "import loop_x")
+    (root / "scripts" / "mc_loop.py").write_text(reaching, encoding="utf-8")
+    sel, res, r = _gate(root, ["scripts/loop_x.py"], _runner({}))
+    assert r["status"] == "PASS" and r["green"] == ["scripts/mc_loop.py"] and r["ungated"] == []
+
+
+def test_partial_coverage_passes_with_the_uncovered_change_named(tmp_path):
+    root = _tree(tmp_path, {"mc_beta.py": GATE_OK})
+    sel, res, r = _gate(root, ["adaptive_apex/alpha/beta.py", "adaptive_apex/delta.py"], _runner({}))
+    assert r["status"] == "PASS" and r["ungated"] == ["adaptive_apex/delta.py"]
+    assert r["coverage"] == {"gated": 1, "ungated": 1}
+
+
+def test_nothing_owed_a_gate_reads_none_not_pass(tmp_path):
+    root = _tree(tmp_path, {"mc_beta.py": GATE_OK})
+    for changed in (["README.md"], ["config/system.yaml"], ["adaptive_apex/governance/gate_report.py"]):
+        sel, res, r = _gate(root, changed, _runner({}))
+        assert r["status"] == "NONE", changed
+
+
+def test_the_build_gate_carries_ungated_and_incomplete_up_and_adopt_needs_interim(tmp_path, monkeypatch):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("release_tool3", HERE / "tools" / "release.py")
+    rt = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rt)
+    monkeypatch.setattr(rt, "run_suite", lambda root, python: {"failed_names": [], "exit": 0})
+    monkeypatch.setattr(rt.LR, "release_state", lambda live: {})
+    monkeypatch.setattr(rt.LR, "stamp", lambda p: {"commit": "abc"})
+    from adaptive_apex.governance import release_gates as RG
+    for word in ("UNGATED", "INCOMPLETE"):
+        monkeypatch.setattr(RG, "gate_release", lambda *a, word=word, **k: {"status": word})
+        assert rt.gate(tmp_path, tmp_path, python="py", run_tests=True)["status"] == word
+    monkeypatch.setattr(RG, "gate_release", lambda *a, **k: {"status": "NONE"})
+    assert rt.gate(tmp_path, tmp_path, python="py", run_tests=True)["status"] == "PASS"

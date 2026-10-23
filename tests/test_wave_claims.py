@@ -23,6 +23,7 @@ REPO = Path(__file__).resolve().parents[1]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
+from adaptive_apex.governance import git_env  # noqa: E402
 from adaptive_apex.governance import fold_claims as FCL  # noqa: E402
 from adaptive_apex.governance import safe_commit as SC  # noqa: E402
 from tools import fold_clusters as FC  # noqa: E402
@@ -267,7 +268,7 @@ def repo():
     try:
         def g(*a):
             return subprocess.run(["git", *a], cwd=d, capture_output=True,
-                                  text=True, check=True).stdout.strip()
+                                  text=True, check=True, env=git_env.scrubbed()).stdout.strip()
         g("init", "-q", "-b", "main")
         g("config", "user.email", "t@t")
         g("config", "user.name", "t")

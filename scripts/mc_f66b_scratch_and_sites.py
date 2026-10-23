@@ -86,6 +86,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "scripts"))
 
+from adaptive_apex.governance import git_env  # noqa: E402
 from adaptive_apex.governance import gate_report                    # noqa: E402
 from adaptive_apex.health.checkers.architecture import (            # noqa: E402
     RECORD_LOST, record_change)
@@ -140,7 +141,7 @@ class World:
 
     def git(self, *a) -> str:
         r = subprocess.run(["git", "-c", "core.autocrlf=false", *a], cwd=self.repo,
-                           capture_output=True, env={**os.environ, **GIT_ENV})
+                           capture_output=True, env=git_env.scrubbed(**GIT_ENV))
         return r.stdout.decode("utf-8", "replace")
 
     def sweep(self):
@@ -159,7 +160,7 @@ def committed_losses(w: World) -> list:
         for p in w.git("ls-tree", "-r", "--name-only", s, "--", "artifacts").split("\n"):
             if p:
                 files[p] = subprocess.run(["git", "show", f"{s}:{p}"], cwd=w.repo,
-                                          capture_output=True).stdout
+                                          capture_output=True, env=git_env.scrubbed()).stdout
         states.append(files)
     wt = {}
     art = w.repo / "artifacts"
@@ -256,7 +257,7 @@ PRE_FOLD = "6868339"
 
 def head_source() -> str:
     r = subprocess.run(["git", "show", f"{PRE_FOLD}:scripts/counterfactual_cost_rejudge.py"], cwd=REPO,
-                       capture_output=True, check=True)
+                       capture_output=True, check=True, env=git_env.scrubbed())
     return r.stdout.decode("utf-8")
 
 
@@ -610,8 +611,8 @@ def arm_census(base: Path) -> dict:
     (r / "scripts").mkdir(parents=True)
     for n, s in CENSUS_GATES.items():
         (r / "scripts" / n).write_text(s, encoding="utf-8")
-    subprocess.run(["git", "init", "-q"], cwd=r)
-    subprocess.run(["git", "add", "-A"], cwd=r)
+    subprocess.run(["git", "init", "-q"], cwd=r, env=git_env.scrubbed())
+    subprocess.run(["git", "add", "-A"], cwd=r, env=git_env.scrubbed())
     saved = gate_report.NON_RECORD_SITES
     gate_report.NON_RECORD_SITES = CENSUS_DECL
     try:
@@ -646,13 +647,13 @@ def arm_replay() -> dict:
     extra = sorted(now - gate_report.LEGACY_IN_PLACE)
     named = {}
     for n in extra:
-        blob = subprocess.run(["git", "show", f"HEAD:scripts/{n}"], cwd=REPO, capture_output=True
+        blob = subprocess.run(["git", "show", f"HEAD:scripts/{n}"], cwd=REPO, capture_output=True, env=git_env.scrubbed()
                               ).stdout.decode("utf-8", "replace")
         at_head = bool(blob) and "artifacts" in blob and any(
             t not in gate_report.NON_RECORD_SITES.get(n, {}) for _, t in gate_report.write_sites(blob))
         if at_head:
             sha = subprocess.run(["git", "log", "-1", "--format=%h", "--", f"scripts/{n}"], cwd=REPO,
-                                 capture_output=True, text=True).stdout.strip()
+                                 capture_output=True, text=True, env=git_env.scrubbed()).stdout.strip()
             named[n] = f"its COMMITTED blob counts: a joiner, last committed at {sha}"
         else:
             named[n] = "counted only in its working copy: another session's uncommitted edit"
