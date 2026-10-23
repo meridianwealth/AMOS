@@ -181,3 +181,119 @@ The plants and twins all ran on one input (the real 30 days), and each pair diff
 - **R-SP-3, the single-landing rule** for money/decision code (§4.1), enforced at commit.
 - **R-SP-4, the two lanes**: release-fix and urgent, and who may name an urgent lane.
 - **R-SP-5, a standing authorisation class** for adopting a release that passes all ten §2d criteria with no money-path commit in it, so promotion is not bounded by one person's availability.
+
+*Dated note, 2026-10-23 (append):* R-SP-1 (R6), R-SP-2 (N = 10, A = 72 h, replay owed) and R-SP-3 (single landing, enforced at commit) are RULED: ledger addendum 850, plus a noted yes, per amos-assistant. §7 and §8 below are the break-tests Hussain asked for before ruling R-SP-4's open part ("break test this", 2026-10-23) and R-SP-5. Session adaptive-apex-oneclick-prod-18; research only; same sealed-copy rules as `research/SPLIT-breaktest.md` §0. Scripts (scratchpad `bt/`): `u_latency.py`, `u_gates.py`, `u_replay.py`; outputs are under `runs/`.
+
+## 7. R-SP-4: who may open an URGENT lane (break-test)
+
+### 7.1 Inputs, measured
+
+- **Hussain's response latency** (MEASURED, `u_latency.py` over 30 days of repo and vault commit messages). 63 pairs ran from the first commit that RAISES or PRESENTS an id to the commit recording his ruling of it:
+  - p25 0.7 h, median 15.7 h, p75 47.9 h, p90 94.1 h, max 324 h;
+  - 20 within 1 h, 40 within 24 h.
+  - Of the 113 ruling acts, 103 fell between 09:00 and 19:59 local, most of them between 11:00 and 16:59. The other 10 came at 03 and 04 (one each), at 21 (five) and at 23 (three).
+  - From a random hour, the wait until his next ruling act is p50 17.3 h, p90 116 h, max 187 h: rulings cluster on some days, not on every day.
+  - Limits: a commit time is when a session RECORDED the word, minutes after he gave it. The first raising commit is a proxy for presentation, so queue time is inside the figure.
+- **The real urgent fixes of the 30 days** (8, chosen as the money-path safety faults fixed in the window; the choice is INFERRED, since nothing trades live yet):
+  - F73 CL-230/252 (the kill switch read ENABLED on a missing file), CL-251 (observers bypassed the switch), CL-267/268;
+  - F28 CL-226;
+  - F97 CL-334 (14 of 15 forward strategies stalled);
+  - F98 CL-336 and CL-351 (store tearing);
+  - F101 CL-346 (the sizer).
+  - "Ready" = the landing commit of the fix. "Logged" = the first commit naming the fault id.
+- **What option (b) and option (c) would read** (MEASURED, `adaptive_apex/health/benchmark.py` `FAULT_CLASS`, 355 rows). The fault door records **no money-path field and no severity**. Its classes K01 to K18 are mechanism kinds (TWO-OWNERS-DISAGREE, TORN-RECORD, ...). The 8 urgent faults are classed K00:design, K01, K05, K10, K14 and K00:venue. The only class near "money path" is K00:venue (14 rows), and it holds **one** of the 8 (CL-226).
+- **The money-path import closure** (MEASURED, `u_gates.py` over `release_gates.module_graph` of the sealed copy). The 19 money-path modules import 92 modules. **57 of those 92 the path classifier calls not money**: alpha signals, the compliance screen, `config.py`, contracts. 8 commits in 30 days touched them while classed non-money.
+
+### 7.2 Time to live for the 8 real fixes
+
+G_HOT is the hotfix gate on a one-commit diff, chosen a priori at 1 h (3 h shown in brackets). The fallback when no lane opens is the R6 cadence: the next 08:00 slot plus its gate.
+
+| Option | Median | Worst | How it behaves |
+|---|---|---|---|
+| (a) only Hussain, optimistic (he answers at his next ruling act) | 2.5 h (4.5) | 15.8 h (17.8) | 3 of 8 fixes landed 20:14 to 21:32 local and waited until the next morning |
+| (a) his measured queue latency | 16.7 h (18.7) | p90 95 h | the realistic case, since an urgent item may not jump his queue |
+| (b) as written: "a fault already logged as money-path" | 20.7 h (22.7) | 23.4 h | **never opens**: no such field exists, so all 8 fall to the cadence |
+| (b) with a money-path field added at logging | 1.0 h (3.0) for the 5 logged first | 23.4 h | **misses 3 of 8** (CL-251, CL-226, CL-351 were logged in the fix's own commit) |
+| (c) automatic by fault class | 20.7 h (22.7) | 23.4 h | **misses 8 of 8** (no class matches; K00:venue holds 1 of 8, which a mislabel can move either way) |
+| (d) proposed below | 1.2 h (3.2) | 1.2 h (3.2) | the same for all 8, nights included |
+
+Twin and plant for (a): a fix ready at 11:30 local waits 0.19 h for his next act. The same fix ready at 23:30 waits 19.25 h.
+
+### 7.3 Abuse, error and miss plants
+
+| Plant | Twin | (a) | (b) | (c) | (d) |
+|---|---|---|---|---|---|
+| A session marks a NON-urgent build urgent | a real urgent build | caught by his judgement (INFERRED; not measurable from the record) | **open**: 12 builds in 30 days touched the money closure with a CL id, 8 urgent, so 4 non-urgent could have claimed it (MEASURED) | open to any fault labelled into the class | **closed by the fails-before proof**: a non-defect build has no test that fails on the live release (INFERRED from the rule) |
+| A mislabelled fault class | a correct label | unaffected | unaffected if the field is separate | **decides the outcome**: a label opens or shuts the lane | unaffected: eligibility reads the DIFF's closure, not a label |
+| An urgent fix that is itself WRONG | a correct fix | the hotfix gate stays, so it is caught if a GREEN-at-base test catches it | same | same | same, plus fails-before/passes-after |
+| (MEASURED, `research/SPLIT-breaktest.md` §4) | | the regression-only gate caught the planted kill-switch revert (17 tests); **it missed the fee-ladder plant where its test already failed at base**. The lane must never skip the gate, and the gate's blind spot is the base's failing tests | | | |
+| **Two lanes at once** | one lane | serial behind his acts | race | race | one lane at a time; the next stacks on the hotfix release. Real history: F73's CL-230, CL-251 and F28's CL-226 became ready within 78 minutes (20:14, 20:27, 21:32). With serial lanes at G_HOT = 1 h they go live at 21:29, 22:29 and 23:29: a 2 h worst extra wait (computed by hand from the times) |
+| An urgent lane while a **release-fix** lane is open | no release-fix open | | | | the hotfix lands on the LIVE line and on trunk (trunk-first). The failing candidate is re-cut from trunk, so it includes the fix, and its base becomes the new hotfix release, **so its gate must re-run** (INFERRED) |
+| MISS: a genuinely urgent money-path fault that (c) does not classify | — | — | — | **8 of 8 missed** (MEASURED) | — |
+| MISS: a fault not yet logged when the fix is ready | logged first | — | **3 of 8 missed** (MEASURED) | — | the door logs the fault in the same act, seconds |
+
+### 7.4 Recommendation, perfected: (d), a session may open the lane under five conditions; Hussain is paged and may veto
+
+1. **Eligibility by the DIFF, not by a label.** Every non-test file the fix changes lies in the money-path import closure, which is GENERATED from `release_gates.module_graph`, never a path list (the path list misses 57 of 92). Anything else in the diff refuses the lane.
+2. **A fault id from the door, in the same act if need be** (`tools/log_fault.py`). This closes the 3-of-8 miss.
+3. **Fails-before / passes-after.** The fix carries a test that FAILS on the live release and PASSES with the fix, both run in the sealed hotfix gate. This is the abuse filter (a non-defect has no such test) and it also covers the gate's blind spot (the fix's own test cannot be failing-at-base-and-ignored).
+4. **The regression-only hotfix gate against the LIVE release**, in one sealed run (`research/SPLIT-breaktest.md` §4 conditions). It is never skipped.
+5. **One lane at a time.** A later lane stacks on the hotfix release. An open release-fix lane re-runs its gate against the new base.
+
+The control around it:
+- A P0 page to Hussain when the lane opens and when it goes live.
+- **He may veto at any time**, and a veto is a rollback: code is back within one 5-minute `ensure` after `rollback` (adopt plus rollback measured at 0.42 s in `tests/test_release_model.py`, run in the seal with 16 of 16 passing).
+- The nightly lists every use. A use he has not ratified within 72 h opens a fault against that use and blocks the opening session's further lanes until he does.
+
+Why not (a), my earlier draft's recommendation and amos-assistant's: (a) is the safest against abuse. But it makes a night-time money-path fix wait about 16 to 19 h, and his measured queue latency gives a median of 16.7 h and a p90 of 95 h. That is the "bad change sits live" exposure the lane exists to remove. (d) keeps his authority as a veto and moves it to after the fact, which is the SRE carve-out shape (`sre.google/workbook/error-budget-policy`), with a check no label can game.
+
+If he prefers (a), perfect it with: (a') **(a) during 09:00 to 21:59 local, else (d)'s conditions with a mandatory page and a veto.** That keeps his word for the hours he is measured to give it.
+
+### 7.5 Gaps left
+
+- G-U1. The fails-before proof is a rule on a test, and a session can write a weak test. Mitigation: the nightly re-runs the test against the live release; a check of the test's strength needs the blind-reader drill (`FIX_DRILL.md`).
+- G-U2. G_HOT is unmeasured (1 h and 3 h are bracketing assumptions). The import closure of a one-commit money-path diff selected 13 simulation gates for `kill_switch.py` (MEASURED, §8.2), so their runtime decides it.
+- G-U3. "Urgent" is still a session's judgement under (d). The proof filters out non-defects, not low-priority defects. The weekly use count, 8 real ones in 30 days, is the alarm baseline.
+- G-U4. The fault door needs no money-path field under (d). Under (b) it would, and that field does not exist.
+
+## 8. R-SP-5: a standing authorisation class for adoption (break-test)
+
+### 8.1 Replay
+
+R6 cuts were taken on the same 30 days (daily slot plus the size cap, merged within a 3 h gate): 33 releases carry loop code. "His word" is modelled OPTIMISTICALLY as his next ruling act; with his queue latency every row without the class is worse. (MEASURED, `u_replay.py`.)
+
+| Policy | Auto-adopted | Lag mean | Lag max | Oldest unreleased |
+|---|---|---|---|---|
+| His word on every adoption | 0 | 9.8 | 29 | 175 h |
+| Class as proposed: no money-path commit BY PATH | 9 | 8.2 | 28 | 108 h |
+| Class perfected: no commit in the money IMPORT CLOSURE | 8 | 8.2 | 28 | 108 h |
+| Class: no money closure AND no decision-path commit | **0** | 9.8 | 29 | 175 h |
+
+The class buys little lag: 24 of 33 releases carry money-closure code, and **all 8 that the closure class auto-adopts carry decision-path changes**. That is the plant below, on real history.
+
+### 8.2 Plants and twins
+
+| Plant | Twin | Result |
+|---|---|---|
+| A release auto-adopted that carries a hidden money-path change through a misclassified file | a release with no closure change | **1 of the 9 path-class adoptions carried a money-closure change** (MEASURED). The closure class refuses it |
+| A vacuous criterion: an empty gate selection | a change to `kill_switch.py` | **PLANT: a change that no gate imports selects 0 gates and lists 0 "ungated", and the simulation gate reads PASS.** TWIN: 13 gates selected. **And with 13 selected and no results at all, `reading()` also reads PASS**: it counts failures, not completions (MEASURED, `u_gates.py` over `release_gates.select`/`reading`) |
+| Passes the criteria but changes a strategy's decisions | no decision change | criterion 4 accepts "each CHANGED strategy named and its window restarted", so the class would adopt a decision change. All 8 class adoptions carried decision-path commits (MEASURED). The replay covers paper legs only (census: 30 bars, 15 legs), so an uncovered decision change reads NONE, not CHANGED |
+| A bad release adopted while he is away | the same release with his word | code undo: rollback is a state swap and a junction re-point (0.42 s with an adopt in the test) plus one `ensure` (5 min). **Detection is the long pole**: the watcher runs every 5 minutes on the alarms it has, and the nightly at 02:30, graded by working-copy code. The data undo is about 1 s to restore a copy, but attribution is per store (`research/SPLIT-breaktest.md` §7): single-writer stores truncate exactly, multi-writer stores only by release tag, and the trial pool has none. Rollback also needs `previous`, which is null today |
+
+### 8.3 Recommendation, perfected
+
+Adopt the class only with all of these:
+1. **Money import closure untouched** (generated, not by path).
+2. **No decision-path commit, OR a replay that reads UNCHANGED with coverage stated.** "CHANGED and named" is not enough without his word.
+3. **Every criterion must prove it ran.** A gate that selects 0 for a changed module reads UNGATED, never PASS. `reading()` must compare results against the selection and read INCOMPLETE on any missing result. These are two defects in `adaptive_apex/governance/release_gates.py` (MEASURED), to be logged through the door as faults.
+4. **`previous` retained and the adopt checkpoint taken** (§2d criteria 6 and 7), so a rollback can act at once.
+5. **A P1 page at every class adoption**, and the next nightly grades it by identity.
+
+On this history the strict class adopts 0 releases. It removes his bottleneck only for health, governance and research-only releases, which are not loop code. **Recommendation: rule the class in its strict form.** Its value is that it is safe and lets those releases flow; it does not shorten the money/decision lag, which stays bounded by his word. If he wants the lag shortened as well, the lever is R-SP-4 (d)'s veto model applied to decision-path releases, a broader delegation that should be raised and break-tested on its own.
+
+### 8.4 Gaps left
+
+- G-A1. The replay's coverage (paper legs, 30 bars) bounds what "UNCHANGED" means. Creation-loop decisions are not replayed.
+- G-A2. The two `release_gates` defects (vacuous PASS on an empty selection; PASS with missing results) are measured, not yet logged or fixed. They affect every release gate, not only the class.
+- G-A3. Bad-release detection between nightlies depends on the watcher's alarm set, which does not grade decisions.
+- G-A4. The lag figures model his word optimistically. With his queue latency, the case without the class is worse, and the class's relative value grows only for the non-loop-code releases it can adopt.
