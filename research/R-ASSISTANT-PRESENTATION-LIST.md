@@ -387,3 +387,5 @@ Assignment 2026-10-20: F83-FEE-LADDER-TEST-DATE (CL-283, a test hard-coded to a 
 - 2026-10-23 (amos-assistant): R-SP-3 RULED by Hussain, "yes" (single-landing rule, enforced at commit, option a); to be recorded with R-SP-4 and R-SP-5.
 
 - 2026-10-23 (amos-assistant): R-SP-3 and R-F74-5 (A prime and S1) RULED, addendum 851. R-F74-4b break-tested by prod-f7 at f9a6deb0, ready.
+
+- 2026-10-23 (amos-assistant): R-F74-4b RULED, addendum 852. Next: R-F102-1.
