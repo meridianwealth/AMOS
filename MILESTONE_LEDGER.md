@@ -89134,3 +89134,17 @@ LEFTOVERS:
 FILES: `tests/test_done_index.py`, `tools/fold_pending/F22_sixth_fold_vault.py`, `adaptive_apex/governance/id_registry.py`, `adaptive_apex/governance/gate_report.py`, `tests/test_one_register.py`, `research/R-CL244-12-regression-gate.md`; vault `05-build/open-items.md`.
 
 *Dated note under addendum 867, 2026-10-23, same day (prod-2f, at prod-07's request): the ratchet re-pinned.* `UNFOLDED_CL_BASELINE` goes from 41 to 42 at vault c2198c1, measured with `tools/ratchet_pin.py`: arrived CL-382, which prod-07 logged through the door into F35 (vault c2198c1, repo 4c142e6), and nothing left. CL-383 was logged and folded inside the window, so its net is 0. The old pin, b14ee16, predated CL-382, so the door tests in `tests/test_fault_intake.py` (which read the vault at the pin, but `adaptive_apex/health/benchmark.py` from the tree) refused with "CL-382 already has a FAULT_CLASS entry". They read 68 of 68 passing on this pin, together with `tests/test_one_register.py`. Both 41 lines are struck in place, not rewritten.
+
+## Addendum 868 — CL-380 (F27): option (a+) RULED by Hussain, a check repair for F27's fault-door gate (session amos-assistant presenting prod-49's break-test; 2026-10-23)
+
+**What was presented.** prod-49's solved proposal for CL-380 (F27, K05, Needs a ruling YES), saved from its scratchpad as CL380_proposal.md with CL380_proposed_patch.diff. The fault-door gate in default mode can never read GREEN: its healthy sample predates the door's owner-module rule (6cfdbd56, 2026-10-08), so the door refuses every healthy twin, and its only record is from 2026-10-07. Options: (a+) five parts, with no invariant, threshold or criterion changed: one shared healthy sample; hermetic estates, each with its own assignments ledger and every door call passing the assign root and the date; six plants with their twins for the newer rules; the replay taking the owner module from the Where cell's first path; the estate copy dropping fault-class entries ahead of its log copy (recommended); (a) fix only the sample; leave it. Break test: four variants on scratch copies of the real gate. As committed RED with 0 of 16 twins GREEN; option (a) alone GREEN but testing none of the seven door rules added since 2026-10-07 and leaving the replay vacuous (278 of 278 refused measured nothing; fixed it reads 6 of 278, each for a real reason); a first (a+) RED because 2 of 7 new plants were wrong, the door right on both; the corrected (a+) GREEN on both fixed seeds, 22 of 22 plants RED, 22 of 22 twins GREEN, race clean.
+
+**His ruling, verbatim:** *"f27 a+ yes"*.
+
+**Reading.** CL-380 RULED option (a+). It is a check repair, so his, on the CL-341 and CL-364 precedent, taken as its own act and never in the same act as a build. It still needs a session he names to build it; prod-49 holds F27 but the build is not started until he names the builder. A new GREEN record needs gate_report keep, because the 2026-10-07 record holds the name.
+
+LEFTOVERS: ROUND_TRIP and SHAPE stay unplanted — `LIMIT — not tried in the break test`
+LEFTOVERS: the builder is not yet named — `RULING CL-380`
+
+RULINGS: CL-380 RULED by Hussain, *"f27 a+ yes"* (option a+, a check repair); none self-resolved. Open on his queue: R-CL244-12 (prod-2f, F22), the CL-368 cell (prod-07, option 1 or 2), RS-2 to RS-4 of the regime simulation, CL-381, the F105 and F107 provisionals, the four F22 provisionals, the benchmark hold, F93 and F74 to be named.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
