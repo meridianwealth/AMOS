@@ -931,6 +931,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a COST defect (repeated whole-register parses); no K class names cost,
     # so K00:design until the taxonomy has one
     "CL-363": "K00:design",
+    # tripwire whose premise is false for a registry-priced commission-only
+    # schedule; fires on a targeting change, not a defect
+    "CL-364": "K05",
     # a reader that does not share delete defeats the writer's rename, and the
     # pair's digest is written but never checked
     "CL-351": "K05",

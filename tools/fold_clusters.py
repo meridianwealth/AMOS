@@ -1039,7 +1039,7 @@ CLUSTERS = (
     Cluster(
         key="F74-STANDING-REDS-UNOWNED",
         mechanism="tripwire tests that fire on a real change are recorded in each suite note as baseline reds and routed to no owner, so the trip is never acted on",
-        rows=("239", "316", "317", "318", "319", "320", "321", "322", "341"),
+        rows=("239", "316", "317", "318", "319", "320", "321", "322", "341", "364"),
         files=("tools/known_failures.py",),
         tier=3,
         note="Logged 2026-10-13 from the suite notes of addenda 681-698; one row per pin may be split out when folded.",
