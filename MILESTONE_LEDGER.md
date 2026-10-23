@@ -89283,3 +89283,95 @@ LEFTOVERS:
 - a test-time store guard on both sides is F106's (prod-18), to be added through the same plugin seam after this lands `LIMIT — agreed with prod-18 in session`
 
 FILES: `adaptive_apex/governance/suite_compare.py`, `adaptive_apex/governance/suite_net_guard.py`, `adaptive_apex/governance/suite_quarantine.json`, `adaptive_apex/governance/git_env.py`, `tools/release.py`, `tests/test_suite_compare.py`, `tests/test_release_gates.py`, `tests/test_git_env.py`, `tools/fold_pending/F22_seventh_fold_vault.py`, `adaptive_apex/governance/id_registry.py`, `adaptive_apex/governance/gate_report.py`, `tests/test_one_register.py`, `research/R-CL244-12-regression-gate.md`; vault `05-build/open-items.md`.
+
+## Addendum 876 — F35 `SITTING-RULING-ROUTE`: CL-382 FIXED — **the ruling writer binds each row to the quote on ITS OWN RULINGS segment, never the addendum's first quote, and refuses rather than guesses when the segments carry two or more answers; the sitting retires exactly the same rows; the positional fallback that remains is logged as CL-384 and moved to its own cluster F111 as ruled in 873** (session adaptive-apex-oneclick-prod-07, built as ruled in addendum 870; 2026-10-23)
+
+**The gap (R3, named before the build).** `adaptive_apex/governance/ruling_record.py` `ledger_rules` gave every RULINGS-line hit `q = verbatim_quote(block)`, the FIRST `*"..."*` anywhere in the addendum. MEASURED by a dry run on a clone of the vault: for CL-368 the writer would have written "leave it" from 863 (the credentials answer) and the italicised question from 864, and the sitting would have released the row both times. It did not refuse. What the system did in the gap's absence: an addendum carrying two rulings stamped the first answer on every row it named.
+
+**What was built.**
+- `ruling_record.segment_quote(seg, block)` is the one binding. A segment carrying its own quote binds THAT quote. A segment without one keeps the block-first fallback, unless the ruled segments carry two or more distinct quotes; then it is refused, never guessed.
+- `ledger_rules` uses it and records `LedgerRuling.quote_refused`; `plan` raises `RulingRefused`, naming CL-382, for a refused quote.
+- `ruled_rows`, the sitting's one pass, uses the same binding and skips a refused segment.
+- Tests: `tests/test_record_ruling.py`, collected 20 -> 26. The five plants (863, 864 and 851 shapes, the real ledger, the refusal) read RED on HEAD 93c9d82 before the fix; the twin (one quote in sight) passed throughout.
+- Gate: `scripts/mc_cl382_ruling_quote.py`.
+- Research: `research/R-CL382-ruling-quote-binding.md`.
+
+**Measured.** `scripts/mc_cl382_ruling_quote.py` GREEN, 4 of 4, on seeds 20261023, 382 and fresh 4242; record `artifacts/mc_cl382_ruling_quote/run_2026-10-23.json`.
+- **Q1:** OLD wrong and NEW right on the real 863, 864 and 851.
+- **Q2:** 2,000 synthetic addenda per seed. Every own quote is bound: 3,013 / 3,027 / 3,132, of which OLD got 2,572 / 2,612 / 2,710 wrong. Every ambiguous segment is refused, and every other fallback is unchanged.
+- **Q3:** 52 whole-row pairs on the ledger. 46 are unchanged; the 6 changed (810, 813, 834, 851, 863, 864) each now carry their own segment's quote.
+- **Q4:** the sitting retires the same 56 rows; only CL-301, CL-322 and CL-328's quotes change.
+- With the fix reverted, the gate reads RED, 2 of 4.
+
+**R4 — a correction of my own.** CL-382's second reported behaviour, `--still-open` refusing on a YES-led cell, is NOT a defect. MEASURED: "still OWED: x" reads OWED and is accepted; the refusal came from my phrasing, which said "the build is ruled". CL-382's evidence cell carries a dated strike.
+
+**R4 — the proposal's known-gap line was wider than the ruling.** It said a quote-less segment among two or more quotes "elsewhere" is refused. As ruled and built, it is refused only when the RULINGS segments carry two or more. MEASURED:
+- 20 of 25 past quote-less pairs sit in addenda whose other quotes are in the prose.
+- In 5 of them (621, 624, 633, 642, 643) the fallback binds a non-answer.
+- The wider refusal would re-queue up to 20 rows on the sitting, so it is Hussain's: **logged as CL-384** (F35, Needs a ruling YES).
+
+**R3 re-score:** no scenario module reaches `ruling_record` (searched under `adaptive_apex/scenarios/`); nothing to re-score.
+
+**Fold.** CL-382: Status ~~OPEN~~ FIXED 2026-10-23 (F35, addendum 876), and its Evidence cell's second behaviour struck by a dated note. `CL_DISPOSITION` "382" -> DONE; `FOLDED_CL_IDS` gains "382". The ratchet is re-pinned ONCE for this fold and F104's (addendum 877), in the same commit, MEASURED with `tools/ratchet_pin.py`.
+
+**CL-384's cluster (ruled in 873, option a).** CL-384 moved out of F35 into F111-RULING-QUOTE-FALLBACK: repo e612837, F35's rows tuple plus a new Cluster entry. It is a deliberate revert of my own a77951a line, named with `--allow-revert`. The assignments ledger carries a `handed` row for F111 to prod-07, its why citing 873. F35 was ruling-blocked by CL-384 until then. prod-2f declined to write F35's disposition under its own claim, rightly: that would have routed around the refusal. CL-384 stays unruled and Hussain's; its research and break-test are owed by prod-07.
+
+**The writer, run (ruled in 870).** After a77951a landed, `tools/record_ruling.py --addendum 864 --rows CL-368 --write` wrote CL-368's cell with *its own* quote, "yes" (vault 0123373). CL-368 left the queue and F104 became claimable.
+
+RULINGS: CL-382 RULED by Hussain, *"prod 07's"* (option 2, addendum 870), built here; none self-resolved. Raised: CL-384, Needs a ruling YES (widen the refusal, keep the fallback, or refuse from a dated cut), now F111 as ruled in 873.
+
+LEFTOVERS:
+- a quote-less RULINGS segment whose other quotes sit in the prose still binds by position; 5 old addenda carry a non-answer `CL-384`
+
+FILES: `adaptive_apex/governance/ruling_record.py`, `tests/test_record_ruling.py`, `scripts/mc_cl382_ruling_quote.py`, `research/R-CL382-ruling-quote-binding.md`, `artifacts/mc_cl382_ruling_quote/run_2026-10-23.json`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, MILESTONE_LEDGER.md (this addendum); vault `05-build/open-items.md` (CL-382's cells, CL-384's row).
+
+## Addendum 877 — F104 `NO-BACKUP`: CL-368 FIXED and folded onto `L52 CR-LIVE-STORES` — **the nightly backup is built as ruled (option A, addenda 863/864): a guarded push of the two declared refs, a dated, digested, restored copy on D:, keep-7 retention, a run record, and a watcher alarm on it; the guard refuses the real 2026-10-22 poisoning, which the proposal's net-tree rule passed; nothing was pushed, registered or copied to D:** (session adaptive-apex-oneclick-prod-07, handed by Hussain in session; 2026-10-23)
+
+**The gap (R3, named before the build).** Nothing copied the estate off its one disk.
+- The trunk and the vault reached GitLab only when a person remembered: MEASURED by `ls-remote` today, 31 and 270 commits waiting.
+- The evidence branch, every live store and all uncommitted work existed once, on C:.
+- No task, record or alarm existed.
+- What the system did in the gap's absence: nothing. A manual push on 2026-10-22 published the poisoned commit `fb81af0` (author `t <t@t>`), which is now on GitLab.
+
+**What was built.**
+- `adaptive_apex/governance/backup.py`:
+  - **`guard`**: G1 declared ref and remote URL, no force or delete; G2 fast-forward; G3 `fsck --connectivity-only`; G4 a secret ADDED in the outgoing range, run whatever G2 says; G5 net mass deletion, PER-COMMIT mass deletion, an identity the remote's history never carried, and `core.worktree`.
+  - **`push`**: one ref, then the remote re-read by `ls-remote`.
+  - **`copy_estate`**: built under `.partial`, re-hashed from the destination, then renamed into place. It holds self-contained bundles of every ref of both repositories (the evidence branch included), the stores under `data/` except the vendor cache, a consistent cut of each `.jsonl`, the repository's uncommitted and untracked files, the vault's working tree, and a manifest. Never `.env`, `secrets/` or lock files.
+  - **`restore_drill`**: clones each bundle, compares every head and the HEAD tree, re-hashes every file.
+  - **`keep_set` / `prune`**: keep 7 as ruled; never the newest verified copy, never a foreign directory.
+  - **`reading`**: OK, NEVER_RUN, STALE (26 h), REFUSED, FAILED, REMOTE_MISMATCH, DRILL_FAILED, DRILL_OVERDUE (a monthly drill, as ruled).
+- `scripts/run_backup.py`: one clock read; the copy first; the push only with `--push`; the record always.
+- `scripts/run_backup_nightly.cmd` and `scripts/register_backup_task.ps1`: written, NOT run.
+- `adaptive_apex/health/watcher.py`: `WATCH.backup`, graded once installed.
+- `.gitignore`: the record folder.
+- Tests: `tests/test_backup.py`, 29 tests (collected 0 -> 29).
+- Gate: `scripts/mc_cl368_nightly_backup.py`.
+- Research: `research/R-CL368-nightly-backup.md`.
+
+**Measured.** `scripts/mc_cl368_nightly_backup.py` GREEN, 7 of 7, on seeds 20261023 and 368 and fresh 4242; record `artifacts/mc_cl368_nightly_backup/run_2026-10-23.json`.
+- **GUARD:** 10 plants refused, 3 twins pass, push and match. OLD (prod-18's prototype) passes the poison-then-repair range, the stranger, the `.env` file, the missing object and the re-pointed URL.
+- **REPLAY:** all 68 nightly ranges of this repository. NEW refuses the 2026-10-22 poisoning, which OLD passes, plus the real `.env` leak (07-28) and one legitimate restructure (07-23).
+- **G4:** zero false alarms on 67 clean nights. OLD's one extra (08-05) was a test fixture's `FAKE_KEY`.
+- **COPY:** every plant caught; the healthy copy restores with zero problems. At real size (copied to C:, never D:): 1,597 files, 882 MB copied in 25.8 s; the drill took 8.9 s with zero problems (warm cache).
+- **RETAIN, on the estate's own detection lags** (0, 3, 5, 10 and 42 days; n = 5, grade E): keep-7 recovers 52-53%, grandfather-father-son 99.8%.
+- **READ:** every state.
+
+**Fold.**
+- CL-368: Status ~~OPEN~~ FOLDED 2026-10-23 as `CR-LIVE-STORES` (L52, this addendum). The stale *"597 commits ahead"* in its Evidence cell is struck with a dated note: 31 by `ls-remote` today.
+- L52 gains a dated note: named-not-done item (b), "the evidence branch is not pushed", is now answered by design. The branch is copied to D: inside the repository bundle and is never pushed (863: strings shaped like IBKR account numbers).
+- `CL_DISPOSITION` "368" -> "CR-LIVE-STORES"; `FOLDED_CL_IDS` gains "368"; the ratchet re-pinned ONCE for this fold and F35's (addendum 876), MEASURED with `tools/ratchet_pin.py`.
+
+**Reconciliation, R4(a).** 859 summarised the plan as pushing the evidence branch; 863 rules option (A), which pushes only the trunk and the vault master and carries the evidence branch to D:. Built to 863, the later and specific ruling, made on prod-18's account-number finding.
+
+RULINGS: none asked; CL-368's option (A) was ruled in addendum 863 and restated in 864, and is built here. Self-resolved, PROVISIONAL, researched and break-tested, IN FORCE, AWAITING PRESENTATION: R-CL368-3 (the watcher grades the backup only once it is installed). PROPOSED, built OFF: R-CL368-1 (grandfather-father-son retention, 7/4/6, in place of the ruled keep-7) and R-CL368-2 (a nightly drill in place of the ruled monthly one).
+
+LEFTOVERS:
+- the deploy key, the task registration and the first push and D: copy are Hussain's outward acts `LIMIT — addenda 859 and 863`
+- GitLab's server-side refusal of force and delete is unverified `LIMIT — measured only on a local bare remote`
+- the D: copy shares the machine, and the stores never go off-site `LIMIT — by design of option A`
+- G4's recall against an unseen secret format is unmeasured `LIMIT — research note §12`
+- the credentials in 8e81ea73 stay exposed `LIMIT — Hussain, "leave it" (863)`
+- if the task is never registered, the watcher grades nothing `R-CL368-3`
+
+FILES: `adaptive_apex/governance/backup.py`, `scripts/run_backup.py`, `scripts/run_backup_nightly.cmd`, `scripts/register_backup_task.ps1`, `scripts/mc_cl368_nightly_backup.py`, `tests/test_backup.py`, `research/R-CL368-nightly-backup.md`, `artifacts/mc_cl368_nightly_backup/run_2026-10-23.json`, `adaptive_apex/health/watcher.py`, `.gitignore`, `adaptive_apex/governance/id_registry.py`, `adaptive_apex/governance/gate_report.py`, `tests/test_one_register.py`, `CLAUDE.md`, MILESTONE_LEDGER.md (this addendum); vault `05-build/open-items.md` (CL-368's cells, L52's note).

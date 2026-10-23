@@ -1086,6 +1086,19 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # prod-07's F104 / CL-368 gate (2026-10-23, addendum 877). Read before
+    # declaring: every scratch write goes through `_put` (a file of a synthetic
+    # repository, live tree, vault or copy) and `_copytree` (a synthetic copy
+    # duplicated to plant a flipped byte or a deleted bundle), all under the
+    # tempfile.mkdtemp root `run` removes in its finally; the real-size arm
+    # writes its copy there too, never D: and never the shared tree. None writes
+    # a record: the record goes through write_record.
+    'scripts/mc_cl368_nightly_backup.py': {
+        'with open(path, "wb") as fh:':
+            'a file of a synthetic world under the tempfile.mkdtemp root the gate removes; never the shared tree, never D:, never under artifacts/ (the record goes through write_record)',
+        'shutil.copytree(src, dst)':
+            'a synthetic copy duplicated inside the same temp root to plant a fault; never the shared tree, never under artifacts/',
+    },
     # prod-8a's F100 / CL-342 gate (2026-10-22). Read before declaring: `_put`
     # is the gate's one write, and its three callers (`_clone`'s copied
     # .gitconfig, `_plant`'s planted register, `_probes`' two probe files) all

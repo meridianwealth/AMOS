@@ -1,0 +1,445 @@
+{
+ "gate": "mc_cl368_nightly_backup",
+ "seeds": [
+  20261023,
+  368,
+  4242
+ ],
+ "R24": {
+  "red": [
+   "a secret, a .env file, a diverged remote, a mass deletion, a poison-then-repair range, a stranger identity, core.worktree, a missing object, a re-pointed URL and an undeclared ref are refused (I1-I3)",
+   "the real fb81af0 night is refused by NEW and passed by OLD (I4)",
+   "a flipped byte, a deleted bundle, a killed copy, a full destination and a same-date re-run are caught (I5)",
+   "keep-7 loses corruptions the estate's measured lags produce (I6)",
+   "each failure record reads its failure state (I7)"
+  ],
+  "green": [
+   "an ordinary change, an ordinary one-file deletion and a known identity push and match (I1)",
+   "the real history's other nights pass NEW but at most two, each named (I4)",
+   "a healthy copy restores with zero problems (I5)",
+   "GFS recovers at least 95% (I6)",
+   "a healthy record reads OK (I7)"
+  ],
+  "same_path": "plant and twin run the same guard, push, copy, drill and reading on the same synthetic world; only the planted fault differs",
+  "seeds": {
+   "fixed": [
+    20261023,
+    368
+   ],
+   "fresh": "--seed N, any integer"
+  }
+ },
+ "invariants": {
+  "I1 plants refused, twins pass and match": true,
+  "I2 poison then repair: OLD passes, NEW refuses": true,
+  "I3 diverged and secret: G2 and G4 both": true,
+  "I4 the real poison night: NEW refuses, OLD passes; at most 2 other refusals": true,
+  "I5 copy plants caught, twin restores": true,
+  "I6 GFS >= 95% and keep-7 below it": true,
+  "I7 each record reads its state": true
+ },
+ "guard": {
+  "P secret assignment": {
+   "codes": [
+    "G4"
+   ],
+   "old": [
+    "G4"
+   ],
+   "ok": true
+  },
+  "P a .env file added": {
+   "codes": [
+    "G4"
+   ],
+   "old": [],
+   "ok": true
+  },
+  "T ordinary change": {
+   "codes": [],
+   "old": [],
+   "ok": true,
+   "pushed": true,
+   "matches": true
+  },
+  "P diverged remote carrying a secret": {
+   "codes": [
+    "G2",
+    "G4"
+   ],
+   "old": [
+    "G2"
+   ],
+   "ok": true
+  },
+  "P net mass deletion": {
+   "codes": [
+    "G5"
+   ],
+   "old": [
+    "G5"
+   ],
+   "ok": true
+  },
+  "P poison then repair": {
+   "codes": [
+    "G5"
+   ],
+   "old": [],
+   "ok": true
+  },
+  "T ordinary one-file deletion": {
+   "codes": [],
+   "old": [],
+   "ok": true,
+   "pushed": true,
+   "matches": true
+  },
+  "P stranger identity": {
+   "codes": [
+    "G5"
+   ],
+   "old": [],
+   "ok": true
+  },
+  "T known identity": {
+   "codes": [],
+   "old": [],
+   "ok": true,
+   "pushed": true,
+   "matches": true
+  },
+  "P core.worktree": {
+   "codes": [
+    "G5"
+   ],
+   "old": [
+    "G5"
+   ],
+   "ok": true
+  },
+  "P missing object": {
+   "codes": [
+    "G3"
+   ],
+   "old": [],
+   "ok": true
+  },
+  "P remote URL re-pointed": {
+   "codes": [
+    "G1"
+   ],
+   "old": [],
+   "ok": true
+  },
+  "P undeclared ref": {
+   "codes": [
+    "G1"
+   ],
+   "old": [],
+   "ok": true
+  }
+ },
+ "replay_refusals": [
+  {
+   "night": "2026-07-23",
+   "old": [],
+   "new": [
+    "G5"
+   ],
+   "new_why": [
+    "the range deletes 64 of 193 tracked files",
+    "commit 0c4d143acd deletes 64 of its parent's 193 files"
+   ]
+  },
+  {
+   "night": "2026-07-28",
+   "old": [
+    "G4"
+   ],
+   "new": [
+    "G4"
+   ],
+   "new_why": [
+    "secret pattern added in the outgoing range: ['assignment', 'env_file'] in ['.env']"
+   ]
+  },
+  {
+   "night": "2026-08-05",
+   "old": [
+    "G4"
+   ],
+   "new": [],
+   "new_why": []
+  },
+  {
+   "night": "2026-10-22",
+   "old": [],
+   "new": [
+    "G5"
+   ],
+   "new_why": [
+    "commit fb81af0c17 deletes 1735 of its parent's 6665 files",
+    "identities never seen on the remote: ['t@t'] in 2 commit(s)"
+   ]
+  }
+ ],
+ "replay_nights": 68,
+ "copy": {
+  "T healthy copy restores": {
+   "copy_ok": true,
+   "error": null,
+   "drill_ok": true,
+   "problems": [],
+   "files": 7,
+   "ok": true
+  },
+  "T no .env, cache or lock copied": {
+   "leaks": [],
+   "ok": true
+  },
+  "T torn row left out": {
+   "bytes": 16,
+   "ok": true
+  },
+  "T uncommitted and untracked files copied": {
+   "missing": [],
+   "ok": true
+  },
+  "P flipped byte": {
+   "problems": [
+    "digest differs stores/data/loop_state/state.json"
+   ],
+   "ok": true
+  },
+  "P deleted bundle": {
+   "problems": [
+    "missing repos/repo.bundle",
+    "repo: clone from bundle failed: \\dest\\2026-10-22\\repos/repo.bundle' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists."
+   ],
+   "ok": true
+  },
+  "P same-date re-run": {
+   "error": "a copy for this date already exists; never overwritten",
+   "ok": true
+  },
+  "P full destination": {
+   "error": "destination has 3621320019968 bytes free, needs 450 + 1000000000000000000 reserve",
+   "ok": true
+  },
+  "P killed copy": {
+   "error": "OSError: planted: the process was killed",
+   "listed": [
+    "2026-10-20"
+   ],
+   "partials_cleared": [
+    "2026-10-24.partial"
+   ],
+   "ok": true
+  }
+ },
+ "real_copy": {
+  "copy_ok": true,
+  "error": null,
+  "files": 1597,
+  "bytes": 882159430,
+  "torn": 0,
+  "skipped": [],
+  "copy_s": 25.8,
+  "drill_ok": true,
+  "drill_s": 8.85,
+  "problems": [],
+  "ok": true
+ },
+ "retain": {
+  "20261023": {
+   "keep7": {
+    "recovered": 0.5327,
+    "median_loss_days": 1,
+    "mean_copies_held": 7.0
+   },
+   "keep7_lags_x2": {
+    "recovered": 0.3333,
+    "median_loss_days": 1,
+    "mean_copies_held": 7.0
+   },
+   "keep30": {
+    "recovered": 0.8427,
+    "median_loss_days": 1,
+    "mean_copies_held": 30.0
+   },
+   "keep30_lags_x2": {
+    "recovered": 0.758,
+    "median_loss_days": 1,
+    "mean_copies_held": 30.0
+   },
+   "gfs_7_4_6": {
+    "recovered": 0.9987,
+    "median_loss_days": 1,
+    "mean_copies_held": 13.9
+   },
+   "gfs_7_4_6_lags_x2": {
+    "recovered": 0.9593,
+    "median_loss_days": 3,
+    "mean_copies_held": 13.8
+   },
+   "all": {
+    "recovered": 1.0,
+    "median_loss_days": 1,
+    "mean_copies_held": 298.6
+   },
+   "all_lags_x2": {
+    "recovered": 1.0,
+    "median_loss_days": 1,
+    "mean_copies_held": 314.2
+   }
+  },
+  "368": {
+   "keep7": {
+    "recovered": 0.5233,
+    "median_loss_days": 1,
+    "mean_copies_held": 7.0
+   },
+   "keep7_lags_x2": {
+    "recovered": 0.3167,
+    "median_loss_days": 1,
+    "mean_copies_held": 7.0
+   },
+   "keep30": {
+    "recovered": 0.8647,
+    "median_loss_days": 1,
+    "mean_copies_held": 30.0
+   },
+   "keep30_lags_x2": {
+    "recovered": 0.754,
+    "median_loss_days": 1,
+    "mean_copies_held": 30.0
+   },
+   "gfs_7_4_6": {
+    "recovered": 0.998,
+    "median_loss_days": 1,
+    "mean_copies_held": 13.9
+   },
+   "gfs_7_4_6_lags_x2": {
+    "recovered": 0.9627,
+    "median_loss_days": 3,
+    "mean_copies_held": 13.9
+   },
+   "all": {
+    "recovered": 1.0,
+    "median_loss_days": 1,
+    "mean_copies_held": 299.0
+   },
+   "all_lags_x2": {
+    "recovered": 1.0,
+    "median_loss_days": 1,
+    "mean_copies_held": 312.2
+   }
+  },
+  "4242": {
+   "keep7": {
+    "recovered": 0.5307,
+    "median_loss_days": 1,
+    "mean_copies_held": 7.0
+   },
+   "keep7_lags_x2": {
+    "recovered": 0.346,
+    "median_loss_days": 1,
+    "mean_copies_held": 7.0
+   },
+   "keep30": {
+    "recovered": 0.8473,
+    "median_loss_days": 1,
+    "mean_copies_held": 30.0
+   },
+   "keep30_lags_x2": {
+    "recovered": 0.752,
+    "median_loss_days": 1,
+    "mean_copies_held": 30.0
+   },
+   "gfs_7_4_6": {
+    "recovered": 0.9973,
+    "median_loss_days": 1,
+    "mean_copies_held": 13.8
+   },
+   "gfs_7_4_6_lags_x2": {
+    "recovered": 0.9627,
+    "median_loss_days": 3,
+    "mean_copies_held": 13.9
+   },
+   "all": {
+    "recovered": 1.0,
+    "median_loss_days": 1,
+    "mean_copies_held": 298.4
+   },
+   "all_lags_x2": {
+    "recovered": 1.0,
+    "median_loss_days": 1,
+    "mean_copies_held": 312.8
+   }
+  }
+ },
+ "read": {
+  "T healthy": {
+   "state": "OK",
+   "severity": null,
+   "ok": true
+  },
+  "T copy only, push not enabled": {
+   "state": "OK",
+   "severity": null,
+   "ok": true
+  },
+  "P never run": {
+   "state": "NEVER_RUN",
+   "severity": "AMBER",
+   "ok": true
+  },
+  "P stale": {
+   "state": "STALE",
+   "severity": "AMBER",
+   "ok": true
+  },
+  "P secret refused": {
+   "state": "REFUSED",
+   "severity": "RED",
+   "ok": true
+  },
+  "P guard refused": {
+   "state": "REFUSED",
+   "severity": "AMBER",
+   "ok": true
+  },
+  "P remote mismatch": {
+   "state": "REMOTE_MISMATCH",
+   "severity": "RED",
+   "ok": true
+  },
+  "P push failed": {
+   "state": "FAILED",
+   "severity": "AMBER",
+   "ok": true
+  },
+  "P copy failed": {
+   "state": "FAILED",
+   "severity": "AMBER",
+   "ok": true
+  },
+  "P drill failed": {
+   "state": "DRILL_FAILED",
+   "severity": "AMBER",
+   "ok": true
+  },
+  "P drill overdue": {
+   "state": "DRILL_OVERDUE",
+   "severity": "AMBER",
+   "ok": true
+  },
+  "T drill within the month": {
+   "state": "OK",
+   "severity": null,
+   "ok": true
+  }
+ },
+ "verdict": "GREEN (7 of 7 invariants)"
+}

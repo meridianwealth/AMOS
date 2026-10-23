@@ -469,6 +469,25 @@ def run_cycle(day: str, now: float, root: str = ".",
                       "— the dead-man's switch: the notifier is configured and "
                       "silent", "data/alerts/outbox.jsonl")
 
+    # 1c. The nightly backup (F104 / CL-368; option (A) ruled in ledger addendum
+    # 863). Graded only once INSTALLED — the folder holding its record exists
+    # (the registration script and any run create it); absent, nothing is
+    # graded, as for the notifier above (R-CL368-3, provisional). Installed: no
+    # run reads NEVER_RUN and a 26-hour gap STALE, AMBER; a secret refused or a
+    # remote that does not hold what was pushed reads RED. The verdict is the
+    # module's own `reading`, never re-derived here.
+    from adaptive_apex.governance import backup as _backup
+    if os.path.isdir(os.path.dirname(_backup.record_path(root))):
+        try:
+            bk = _backup.reading(_backup.read_records(_backup.record_path(root)), now)
+        except Exception as exc:              # an unreadable record is a finding
+            bk = {"state": "UNREADABLE", "severity": "AMBER",
+                  "why": f"{type(exc).__name__}: {str(exc)[:160]}"}
+        if bk.get("severity"):
+            alarm(f"backup.{bk['state']}", bk["severity"], 50, "Harness itself",
+                  "WATCH.backup", f"backup {bk['state']}: {bk['why']}",
+                  _backup.RECORD_REL.replace(os.sep, "/"))
+
     # 2. Promotion trigger: the moment anything moves past T1, the owed
     # stores are checked NOW, not at 02:30.
     t2 = _read_json(os.path.join(root, "data/tester/t2_status.json"))

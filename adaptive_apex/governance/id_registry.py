@@ -1928,6 +1928,15 @@ CL_DISPOSITION: dict = {
     "372": "CR-CODE-IDENTITY",
     "376": "CR-CODE-IDENTITY",
     "377": "CR-CODE-IDENTITY",
+    # F35 (2026-10-23, prod-07, addendum 876, ruled option 2 in 870): CL-382
+    # FIXED - the ruling writer binds each row to its own RULINGS segment's
+    # quote and refuses when the segments carry two or more; no register row
+    "382": FOLDED_DONE,
+    # F104 NO-BACKUP (2026-10-23, prod-07, addendum 877, option A ruled in 863):
+    # CL-368 FOLDED - the nightly backup (a guarded push of the two declared
+    # refs, a digested and restored copy on D:, a record and a watcher alarm).
+    # Onto L52's row: its named-not-done (b), the unpushed evidence branch
+    "368": "CR-LIVE-STORES",
 }
 
 

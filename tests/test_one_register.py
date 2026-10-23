@@ -837,8 +837,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "b14ee165208af822188f21f8bb4de8a85a34093a"~~   # its pin, struck 2026-10-23 by the re-pin below
 #: ~~UNFOLDED_CL_BASELINE = 42~~   # 2026-10-23 re-pinned by prod-2f after the F22 sixth fold (addendum 867), at prod-07's request: +1: CL-382 logged by prod-07 through the door (F35); CL-383 logged and folded within the window (net 0) MEASURED with tools/ratchet_pin.py at vault c2198c1: left none, arrived CL-382
 #: ~~UNFOLDED_CL_VAULT = "c2198c1c4da1a11102fa694946916d7c6fb77ce7"~~   # its pin, struck 2026-10-23 by the F22 seventh fold below
-UNFOLDED_CL_BASELINE = 42   # 2026-10-23 by the F22 seventh fold (prod-2f, addendum 875; -1 +1: CL-370 folded onto L48 CR-HARNESS-HYGIENE; CL-384 logged OPEN by prod-07 through the door, now F111) MEASURED with tools/ratchet_pin.py at vault 8ae7f9b: left CL-370, arrived CL-384
-UNFOLDED_CL_VAULT = "8ae7f9b1c331beac637df48fb52e88286adb65ca"
+#: ~~UNFOLDED_CL_BASELINE = 42~~   # 2026-10-23 by the F22 seventh fold (prod-2f, addendum 875; -1 +1: CL-370 folded onto L48 CR-HARNESS-HYGIENE; CL-384 logged OPEN by prod-07 through the door, now F111) MEASURED with tools/ratchet_pin.py at vault 8ae7f9b: left CL-370, arrived CL-384
+#: ~~UNFOLDED_CL_VAULT = "8ae7f9b1c331beac637df48fb52e88286adb65ca"~~   # its pin, struck 2026-10-23 by the F35 + F104 folds below
+UNFOLDED_CL_BASELINE = 41   # 2026-10-23 by the F35 and F104 folds (prod-07, addenda 876 and 877; -2 +1: CL-382 FIXED in F35 and CL-368 folded onto L52 CR-LIVE-STORES; CL-385 logged OPEN by prod-f7 through the door into F112) MEASURED with tools/ratchet_pin.py at vault f588b1b (43 against repo HEAD's dispositions, which do not yet carry the two) and by this file's equality test on the folds' own dispositions: 41
+UNFOLDED_CL_VAULT = "f588b1b406049be432598b6ef27a61ce8c3af489"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1691,6 +1693,8 @@ FOLDED_CL_IDS = frozenset({
     "372",    # L82 CR-CODE-IDENTITY - the ledger reader survives a key it does not know and counts it (F107, prod-c5, addendum 866)
     "376",    # L82 CR-CODE-IDENTITY - every nightly run records its code identity and keeps its uncommitted bytes (F107, prod-c5, addendum 866)
     "377",    # L82 CR-CODE-IDENTITY - every receipt is claimed by its writing process; the record names the writer (F107, prod-c5, addendum 866)
+    "382",    # F35 DONE (no register row) - the ruling writer binds the row's own quote and refuses when it cannot read one (prod-07, addendum 876)
+    "368",    # L52 CR-LIVE-STORES - the nightly backup: guarded push, digested and restored D: copy, record and alarm (F104, prod-07, addendum 877)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
