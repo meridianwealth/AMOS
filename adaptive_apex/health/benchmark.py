@@ -960,6 +960,10 @@ FAULT_CLASS: Dict[str, str] = {
     # done_index compares a cited 7-char hash with git's automatic
     # abbreviation; the repo grew to 8 chars and the same commit stopped matching
     "CL-360": "K05",
+    # gate reads PASS on an empty selection (vacuous)
+    "CL-365": "K01",
+    # gate reading ignores missing results
+    "CL-366": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
