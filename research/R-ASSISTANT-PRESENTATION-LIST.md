@@ -413,3 +413,5 @@ Assignment 2026-10-20: F83-FEE-LADDER-TEST-DATE (CL-283, a test hard-coded to a 
 - 2026-10-23 (amos-assistant): R-F102-3 RATIFIED by Hussain, "yes" (episodes and round-trip equivalents).
 
 - 2026-10-23 (amos-assistant): R-F102-2, 3, 4 RATIFIED, addendum 858; R-F102-1 held for CL-361.
+
+- 2026-10-23 (amos-assistant): the revised split plan RULED as build orders, backup first, addendum 859. prod-18 to log N1-N12 through the door.
