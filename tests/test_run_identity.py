@@ -114,8 +114,11 @@ def test_a_module_loaded_after_the_identity_is_recorded_as_a_delta(tmp_path, mon
     monkeypatch.setattr(RI, "loaded_sources", lambda root: real(root) + ["zz_loaded_later.py"])
     led.append(_r(1))
     rows = [json.loads(l) for l in open(led.runs_path, encoding="utf-8")]
-    deltas = [r for r in rows if r["kind_row"] == "identity_delta"]
-    assert len(deltas) == 1 and deltas[0]["files"][0]["path"] == "zz_loaded_later.py"
+    # order-safe: the identity is computed once per PROCESS, so in a long run
+    # the modules earlier tests loaded are rightly in a delta too, and sort
+    # before the planted one. Assert the planted file is recorded exactly once.
+    named = [f["path"] for r in rows if r["kind_row"] == "identity_delta" for f in r["files"]]
+    assert named.count("zz_loaded_later.py") == 1
     idents, _ = RI.read_runs(led.runs_path)
     assert any(f["path"] == "zz_loaded_later.py"
                for i in idents.values() for f in i.get("loaded_later", []))
