@@ -33,6 +33,8 @@ REPO = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
 from adaptive_apex.execution.live_kraken_adapter import LiveKrakenAdapter  # noqa: E402
+from adaptive_apex.runtime import account_lock, money_path  # noqa: E402
+from adaptive_apex.runtime.kill_switch import KillSwitch  # noqa: E402
 
 NOTIONAL_GBP = 10.0
 AUTHORISED_BOUND_GBP = 100.0
@@ -73,10 +75,34 @@ def main() -> int:
     ap.add_argument("--live", action="store_true")
     args = ap.parse_args()
 
+    # F105 (CL-374). A LIVE round trip is sent only by code anchored at the
+    # machine's REGISTERED live root, so an estate copy, a sandbox or a
+    # restored checkpoint carrying an arm never reaches the venue; and it
+    # holds the venue account's lock for the round trip like every other
+    # order sender (CL-122), so it never trades beside a live runner. Both
+    # come before the adapter exists. The validate-only run places nothing
+    # and is not gated: the weekly probe runs it in every root by design.
+    lock = None
+    if args.live:
+        print({"live_root": money_path.require_live_root("crypto_probe_run --live")})
+        lock = account_lock.AccountLock(
+            "kraken", lock_dir=str(money_path.paths("live").lock_dir))
+        print({"account_lock": lock.acquire(started=args.as_of,
+                                            entry_point="crypto_probe_run")})
+    try:
+        return _probe(args)
+    finally:
+        if lock is not None:
+            lock.release()
+
+
+def _probe(args) -> int:
     # -- preflight, every check loud -------------------------------------
-    ks = json.loads((REPO / "data" / "kill_switch.json"
-                     ).read_text(encoding="utf-8"))
-    assert ks.get("enabled") is True, "kill switch DISABLED — halt"
+    # F105 (CL-369): the switch is the anchored GLOBAL file, read by the
+    # switch's own reader (F73: nothing parses it by hand) — a missing,
+    # corrupted or non-boolean switch halts, as in the live loop.
+    ks = KillSwitch(str(money_path.paths("live").kill_switch)).check_settled()
+    assert ks["enabled"] is True and not ks["fail_closed"],         f"kill switch not enabled ({ks['status']}) — halt"
     signoff = json.loads((REPO / "data" / "compliance" /
                           "authority_signoff.json").read_text(encoding="utf-8"))
     assert "spot_crypto" in signoff.get("classes_covered", []), \

@@ -1101,6 +1101,11 @@ def make_estate_copy(live: str, dest: str) -> None:
         if (os.path.isfile(p) and n.lower().endswith(ROOT_SUFFIXES)
                 and not n.startswith(("~$", ".env"))):
             shutil.copy2(p, os.path.join(dest, n))
+    # F105 (CL-375): a copy never inherits authority — the arm files and the
+    # lock-holder records go (`runtime/money_path.py` `scrub_copy`); the copy
+    # cannot send an order anyway, because its root is not the registered one.
+    from adaptive_apex.runtime.money_path import scrub_copy
+    scrub_copy(dest)
 
 
 def clone(base: str, work: str) -> None:

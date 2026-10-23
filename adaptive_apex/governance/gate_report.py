@@ -1661,6 +1661,16 @@ NON_RECORD_SITES = {
         'with open(tmp, "wb") as fh:':
             'the vault register copy named on the command line (the working copy or a HEAD copy for a blob), written whole through a temp file and os.replace after a refusing three-line proof; never under artifacts/, and the tool writes no record',
     },
+    # prod-8a's F105 MONEY-PATH-ROOT-ANCHOR gate (2026-10-23). Read before declaring: every site
+    # builds a planted root or copy inside the mkdtemp root the gate removes; none writes a record.
+    'scripts/mc_f105_money_path_root.py': {
+        'with open(path, "w", encoding="utf-8") as fh:':
+            "a file of the gate's planted roots (built modules copied into them, a planted switch, arm, .env and holder record, the whole-tree and unscrubbed copies), all under the tempfile.mkdtemp root `run` removes in its finally; never the shared tree, never under artifacts/ (the record goes through write_record)",
+        'shutil.copytree(L, W)':
+            "a file of the gate's planted roots (built modules copied into them, a planted switch, arm, .env and holder record, the whole-tree and unscrubbed copies), all under the tempfile.mkdtemp root `run` removes in its finally; never the shared tree, never under artifacts/ (the record goes through write_record)",
+        'shutil.copytree(L / "data", U / "data")':
+            "a file of the gate's planted roots (built modules copied into them, a planted switch, arm, .env and holder record, the whole-tree and unscrubbed copies), all under the tempfile.mkdtemp root `run` removes in its finally; never the shared tree, never under artifacts/ (the record goes through write_record)",
+    },
 }
 
 

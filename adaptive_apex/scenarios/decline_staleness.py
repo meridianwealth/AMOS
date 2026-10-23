@@ -1103,7 +1103,24 @@ def surface() -> tuple:
 #: and classifies what the store holds — and no scenario module or
 #: `runtime/pipeline.py` imports it. No decline changes.
 #: ~~VERIFIED_ON = "2026-10-19"~~ (struck 2026-10-20 by the note above)
-VERIFIED_ON = "2026-10-20"
+#:
+#: **2026-10-23 — `runtime/money_path.py` and `execution/market_data_only.py`
+#: arrived (F105 / CL-369, CL-373, CL-374, CL-375, session prod-8a, addendum
+#: 865). HARVEST NIL, re-read:** all 37 live declines (36 NOT_INJECTABLE or
+#: NOT_REGISTRABLE in M11 and the Apex harness, one NOT_APPLICABLE; listed by
+#: `classify` over both harnesses, struck text excluded) were searched for a
+#: lock, a runner, an account, a credential, a key, paper, a copy, a root, a
+#: cwd, a kill switch, an arm, a probe, a sandbox, a journal and the live
+#: state. Every hit was read in context: "second" as an ordinal (A1-3, A5-3,
+#: C3-4, G2-4, H1-4, J2-3, K1-1), "copy" of an unblocker object (C1-3), "root"
+#: inside "square-root" (D1-4). None turns on which data root a singleton
+#: resolves under, who may send an order, or paper's feed; most are gated on
+#: an ORDER (#54), which neither module places. `money_path` resolves paths
+#: and gates order senders; `market_data_only` removes order methods from the
+#: paper feed; no scenario module or `runtime/pipeline.py` imports either.
+#: No decline changes.
+#: ~~VERIFIED_ON = "2026-10-20"~~ (struck 2026-10-23 by the note above)
+VERIFIED_ON = "2026-10-23"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -1235,6 +1252,7 @@ VERIFIED_SURFACE = (
     #: names the second.
     "execution/live_route.py",
     "execution/maker_fill_replay.py",
+    "execution/market_data_only.py",  # arrived 2026-10-23 (F105), harvest NIL: paper's feed without order methods; no decline turns on it
     #: ═══════ `execution/per_instrument_cost.py` ARRIVES, 2026-10-01 ═══════
     #: One module, from `G09 CP-FABRIC-COST` on Hussain's ruling. Declines
     #: re-read against it by ENUMERATING every absent symbol they name, which is
@@ -1312,6 +1330,7 @@ VERIFIED_SURFACE = (
     "runtime/live_reconcile.py",
     "runtime/live_risk.py",
     "runtime/live_state_store.py",
+    "runtime/money_path.py",  # arrived 2026-10-23 (F105), harvest NIL: where the money path's files live and who may send; no decline turns on it
     "runtime/numeric_integrity.py",
     "runtime/open_positions.py",
     "runtime/order_event_log.py",        # arrived 2026-10-07 (F23), harvest NIL

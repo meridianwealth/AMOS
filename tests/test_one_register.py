@@ -829,8 +829,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "a44bacf89dbce4e7134f455087214b5df4046b84"~~   # its pin, struck 2026-10-23 by the F22 fourth fold below
 #: ~~UNFOLDED_CL_BASELINE = 49~~   # 2026-10-23 by the F22 fourth fold (prod-2f, handed by Hussain in session, addendum 861; -4 +1: CL-357, CL-358, CL-365 and CL-366 folded onto L48 CR-HARNESS-HYGIENE; CL-381 logged OPEN through the door by this fold into F110-LEARNED-GATE-CR007) MEASURED with tools/ratchet_pin.py at vault 3a0f400: left CL-357, CL-358, CL-365, CL-366, arrived CL-381
 #: ~~UNFOLDED_CL_VAULT = "3a0f40038137e62b4b8e5bf04de85c821d457c5b"~~   # its pin, struck 2026-10-23 by the F22 fifth fold below
-UNFOLDED_CL_BASELINE = 48   # 2026-10-23 by the F22 fifth fold (prod-2f, addendum 862; -1 +0: CL-371 folded onto L48 CR-HARNESS-HYGIENE; CL-370 stays OPEN on R-CL244-12) MEASURED with tools/ratchet_pin.py at vault 9037c8d: left CL-371, arrived none
-UNFOLDED_CL_VAULT = "9037c8decdaff141cbaa4dcb86187f346906f437"
+#: ~~UNFOLDED_CL_BASELINE = 48~~   # 2026-10-23 by the F22 fifth fold (prod-2f, addendum 862; -1 +0: CL-371 folded onto L48 CR-HARNESS-HYGIENE; CL-370 stays OPEN on R-CL244-12) MEASURED with tools/ratchet_pin.py at vault 9037c8d: left CL-371, arrived none
+#: ~~UNFOLDED_CL_VAULT = "9037c8decdaff141cbaa4dcb86187f346906f437"~~   # its pin, struck 2026-10-23 by the F105 fold below
+UNFOLDED_CL_BASELINE = 44   # 2026-10-23 by the F105 fold (prod-8a, addendum 865; -4 +0: CL-369, CL-373, CL-374 and CL-375 folded onto L23 CR-LIVE-PATH-RESIDUE) MEASURED with tools/ratchet_pin.py at vault 291c77b (48 against repo HEAD's dispositions, which do not yet carry the four) and by this file's equality test on the fold's own dispositions: 44
+UNFOLDED_CL_VAULT = "291c77bf1c1f2e3d660d5c89f4a89c6dec632109"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1674,6 +1676,10 @@ FOLDED_CL_IDS = frozenset({
     "365",    # L48 CR-HARNESS-HYGIENE - a change no gate ran on reads UNGATED, never PASS (F22 fourth fold, prod-2f, 2026-10-23)
     "366",    # L48 CR-HARNESS-HYGIENE - a selected gate without a known verdict reads INCOMPLETE (F22 fourth fold, prod-2f, 2026-10-23)
     "371",    # L48 CR-HARNESS-HYGIENE - the provenance test keys its write time on content, never an export's mtime (F22 fifth fold, prod-2f, 2026-10-23)
+    "369",    # L23 CR-LIVE-PATH-RESIDUE - the lock, switch, journal and state resolve under the code's own live root; orders only from the registered live root (F105, prod-8a, addendum 865)
+    "373",    # L23 CR-LIVE-PATH-RESIDUE - paper: no credential, no order method, its own switch and lock (F105, prod-8a, addendum 865)
+    "374",    # L23 CR-LIVE-PATH-RESIDUE - the probe's live leg refuses off the registered root and holds the account lock (F105, prod-8a, addendum 865)
+    "375",    # L23 CR-LIVE-PATH-RESIDUE - estate copies are scrubbed of arms, .env and holder records (F105, prod-8a, addendum 865)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

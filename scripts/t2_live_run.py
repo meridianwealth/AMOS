@@ -164,10 +164,34 @@ def _live_order(instrument: str, cls: str, notional_gbp: float,
     and starts the twin-vs-live Perold comparison."""
     from adaptive_apex.execution.live_factory import build_live_adapter
     from adaptive_apex.execution.live_order_router import LiveOrderRouter
+    from adaptive_apex.runtime import account_lock, money_path
     venue = VENUE_BY_CLASS.get(cls)
     if venue is None:
         return {"state": "REFUSED", "why": f"no execution venue ruled "
                                            f"for class {cls!r}"}
+    # F105 (CL-369): an order goes out only from code anchored at the
+    # machine's REGISTERED live root, holding the venue account's lock in that
+    # root for the order and its fill wait — the lock every other order sender
+    # takes (CL-122), so a T2 order never lands beside a live runner's book.
+    gate = money_path.live_root_verdict()
+    if not gate["ok"]:
+        return {"state": "REFUSED", "why": f"F105: {gate['reason']}"}
+    lock = account_lock.AccountLock(
+        venue, lock_dir=str(money_path.paths("live").lock_dir))
+    try:
+        lock.acquire(started=as_of, entry_point="t2_live_run")
+    except account_lock.AccountLockHeld as exc:
+        return {"state": "REFUSED", "why": str(exc)}
+    try:
+        return _live_order_held(build_live_adapter, LiveOrderRouter, venue,
+                                instrument, notional_gbp, strategy_id, as_of)
+    finally:
+        lock.release()
+
+
+def _live_order_held(build_live_adapter, LiveOrderRouter, venue, instrument,
+                     notional_gbp, strategy_id, as_of) -> dict:
+    """`_live_order`'s body, run while the account lock is held."""
     try:
         adapter = build_live_adapter(venue, {})
         adapter.connect()

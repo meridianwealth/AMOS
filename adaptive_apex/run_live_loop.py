@@ -13,6 +13,7 @@ from adaptive_apex.runtime.kill_switch import KillSwitch
 from adaptive_apex.runtime import reconcile_ledger
 from adaptive_apex.runtime import order_event_log
 from adaptive_apex.runtime import account_lock
+from adaptive_apex.runtime import money_path
 from adaptive_apex.runtime import inflight_poll
 from adaptive_apex.execution import venue_call_counter
 from adaptive_apex.compliance.universe import InstrumentSpec
@@ -33,19 +34,29 @@ def main():
     # the journal — and held by the OS for the life of this process
     # (`runtime/account_lock.py`). A second runner, of this script or of
     # `run_live_bot.py`, is refused naming the holder.
+    #
+    # F105 (CL-369): before even the lock, this code must be anchored at the
+    # machine's REGISTERED live root (`runtime/money_path.py`), so a copy or a
+    # second root never reaches the venue; and the lock, the switch, the
+    # journal and the saved state are ABSOLUTE paths under that root, never
+    # the cwd's `data/` — two shells can no longer hold two locks or read two
+    # switches for one account.
+    print({"live_root": money_path.require_live_root("run_live_loop")})
+    mp = money_path.paths("live")
     lock = account_lock.AccountLock(
         cfg["broker"]["name"],
-        account=cfg[cfg["broker"]["name"]].get("account_label"))
+        account=cfg[cfg["broker"]["name"]].get("account_label"),
+        lock_dir=str(mp.lock_dir))
     print({"account_lock": lock.acquire(
         started=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         entry_point="run_live_loop")})
     try:
-        _run(cfg)
+        _run(cfg, mp)
     finally:
         lock.release()
 
 
-def _run(cfg):
+def _run(cfg, mp):
     adapter = build_live_adapter(
         cfg["broker"]["name"],
         config=cfg[cfg["broker"]["name"]],
@@ -86,7 +97,7 @@ def _run(cfg):
         # and an order's engine deadline. In validate-only mode no deadline
         # is sent and the dead-man's switch is never armed.
         event_log=order_event_log.OrderEventLog(
-            order_event_log.DEFAULT_PATH, clock=time.time,
+            str(mp.journal), clock=time.time,
             run_id=time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())),
         clock=time.time,
         # CL-226: every order of ours in flight is asked for BY ID each cycle
@@ -98,8 +109,8 @@ def _run(cfg):
                     if counter is not None else None),
     )
 
-    state_store = LiveStateStore("data/live_state.json")
-    kill_switch = KillSwitch("data/kill_switch.json")
+    state_store = LiveStateStore(str(mp.state))
+    kill_switch = KillSwitch(str(mp.kill_switch))
 
     loaded = state_store.load()
 

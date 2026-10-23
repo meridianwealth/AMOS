@@ -9,6 +9,7 @@ from adaptive_apex.runtime.reconciler import (
 from adaptive_apex.runtime.live_risk import LiveRiskManager
 from adaptive_apex.runtime import reconcile_ledger
 from adaptive_apex.runtime import account_lock
+from adaptive_apex.runtime import money_path
 from adaptive_apex.compliance.universe import InstrumentSpec
 
 
@@ -37,9 +38,14 @@ def main() -> None:
     # order-sending LiveBot on the same account as `run_live_loop.py` and
     # was not named by the fault row. One runner per venue account, taken
     # before the adapter exists (`runtime/account_lock.py`).
+    # F105 (CL-369): only code anchored at the machine's registered live root
+    # may build an order-sending bot, and its lock lives under that root,
+    # never the cwd's `data/` (`runtime/money_path.py`).
     import time as _time
+    print({"live_root": money_path.require_live_root("run_live_bot")})
     lock = account_lock.AccountLock(
-        broker_name, account=broker_cfg.get("account_label"))
+        broker_name, account=broker_cfg.get("account_label"),
+        lock_dir=str(money_path.paths("live").lock_dir))
     print({"account_lock": lock.acquire(
         started=_time.strftime("%Y-%m-%dT%H:%M:%SZ", _time.gmtime()),
         entry_point="run_live_bot")})

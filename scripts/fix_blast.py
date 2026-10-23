@@ -117,6 +117,10 @@ def make_before(live: str, dest: str, rev: str, include_config: bool = False) ->
         if (os.path.isfile(p) and n.lower().endswith((".xlsx", ".html", ".js"))
                 and not n.startswith(("~$", ".env"))):
             shutil.copy2(p, os.path.join(dest, n))
+    # F105 (CL-375): the before-copy carries tonight's stores but never their
+    # authority: arm files and lock-holder records are removed.
+    from adaptive_apex.runtime.money_path import scrub_copy
+    scrub_copy(dest)
 
 
 def changed_files(rev: str) -> List[str]:

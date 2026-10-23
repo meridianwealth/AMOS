@@ -1,0 +1,179 @@
+{
+ "census_now": {
+  "adaptive_apex/run_live_bot.py": {
+   "anchored_lock": true,
+   "gated": true
+  },
+  "adaptive_apex/run_live_loop.py": {
+   "anchored_lock": true,
+   "gated": true
+  },
+  "scripts/crypto_probe_run.py": {
+   "anchored_lock": true,
+   "gated": true
+  },
+  "scripts/t2_live_run.py": {
+   "anchored_lock": true,
+   "gated": true
+  }
+ },
+ "census_pre": {
+  "adaptive_apex/run_live_bot.py": {
+   "anchored_lock": false,
+   "gated": false
+  },
+  "adaptive_apex/run_live_loop.py": {
+   "anchored_lock": false,
+   "gated": false
+  },
+  "scripts/crypto_probe_run.py": {
+   "anchored_lock": false,
+   "gated": false
+  },
+  "scripts/t2_live_run.py": {
+   "anchored_lock": false,
+   "gated": false
+  }
+ },
+ "gate": "GREEN",
+ "identity": {
+  "estate_copy": {
+   "anchor": "C:\\Users\\info\\AppData\\Local\\Temp\\amos-f105-gate-0vefo02b\\E_id",
+   "journal": "C:\\Users\\info\\AppData\\Local\\Temp\\amos-f105-gate-0vefo02b\\E_id\\data\\live\\order_events.jsonl",
+   "ok": false
+  },
+  "hermetic": {
+   "anchor": "C:\\Users\\info\\AppData\\Local\\Temp\\amos-f105-gate-0vefo02b\\E_id",
+   "journal": "C:\\Users\\info\\AppData\\Local\\Temp\\amos-f105-gate-0vefo02b\\E_id\\data\\live\\order_events.jsonl",
+   "ok": false
+  },
+  "live": {
+   "anchor": "C:\\Users\\info\\AppData\\Local\\Temp\\amos-f105-gate-0vefo02b\\L_id",
+   "journal": "C:\\Users\\info\\AppData\\Local\\Temp\\amos-f105-gate-0vefo02b\\L_id\\data\\live\\order_events.jsonl",
+   "ok": true
+  },
+  "no_root": {
+   "anchor": null,
+   "journal": null,
+   "ok": false
+  },
+  "release": {
+   "anchor": "C:\\Users\\info\\AppData\\Local\\Temp\\amos-f105-gate-0vefo02b\\L_id",
+   "journal": "C:\\Users\\info\\AppData\\Local\\Temp\\amos-f105-gate-0vefo02b\\L_id\\data\\live\\order_events.jsonl",
+   "ok": true
+  },
+  "whole_copy": {
+   "anchor": "C:\\Users\\info\\AppData\\Local\\Temp\\amos-f105-gate-0vefo02b\\W_id",
+   "journal": "C:\\Users\\info\\AppData\\Local\\Temp\\amos-f105-gate-0vefo02b\\W_id\\data\\live\\order_events.jsonl",
+   "ok": false
+  }
+ },
+ "lock": {
+  "anchored": [
+   "ACQUIRED",
+   "HELD"
+  ],
+  "relative": [
+   "ACQUIRED",
+   "ACQUIRED"
+  ]
+ },
+ "paper": {
+  "alert_sees_paper": [],
+  "allowed": [
+   "connect",
+   "get_latest_market_event",
+   "get_ohlc_bars",
+   "system_status",
+   "server_time"
+  ],
+  "exposed_order_methods": [],
+  "key_empty": true,
+  "live_beside_paper": "ACQUIRED",
+  "lock_keys": [
+   "kraken-paper",
+   "kraken"
+  ],
+  "second_paper": "HELD",
+  "switch_differs": true
+ },
+ "paper_now": {
+  "builds_live_adapter": false,
+  "reads_live_switch": false,
+  "takes_lock": true
+ },
+ "paper_pre": {
+  "builds_live_adapter": true,
+  "reads_live_switch": true,
+  "takes_lock": false
+ },
+ "scrub": {
+  "scrubbed": {
+   "arm": false,
+   "env": false,
+   "holder": false,
+   "switch": true
+  },
+  "unscrubbed": {
+   "arm": true
+  }
+ },
+ "seeds": [
+  20261023,
+  7
+ ],
+ "sim": {
+  "A": {
+   "F1": 0,
+   "U1": 7993,
+   "U1_with_second": 3051,
+   "U2": 7994,
+   "U3": 3848,
+   "reregister": 0,
+   "worlds": 8000
+  },
+  "B": {
+   "F1": 0,
+   "U1": 7996,
+   "U1_with_second": 3052,
+   "U2": 7996,
+   "U3": 3855,
+   "reregister": 0,
+   "worlds": 8000
+  },
+  "C": {
+   "F1": 0,
+   "U1": 1927,
+   "U1_with_second": 1927,
+   "U2": 2483,
+   "U3": 1118,
+   "reregister": 0,
+   "worlds": 8000
+  },
+  "D": {
+   "F1": 0,
+   "U1": 0,
+   "U1_with_second": 0,
+   "U2": 0,
+   "U3": 0,
+   "reregister": 2220,
+   "worlds": 8000
+  }
+ },
+ "switch": {
+  "anchored": false,
+  "relative": true
+ },
+ "verdicts": {
+  "H1": true,
+  "H10": true,
+  "H2": true,
+  "H3": true,
+  "H4": true,
+  "H5": true,
+  "H6": true,
+  "H7": true,
+  "H8": true,
+  "H9": true
+ }
+}
