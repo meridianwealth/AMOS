@@ -1671,6 +1671,20 @@ NON_RECORD_SITES = {
         'shutil.copytree(L / "data", U / "data")':
             "a file of the gate's planted roots (built modules copied into them, a planted switch, arm, .env and holder record, the whole-tree and unscrubbed copies), all under the tempfile.mkdtemp root `run` removes in its finally; never the shared tree, never under artifacts/ (the record goes through write_record)",
     },
+    # prod-c5's F107 CODE-IDENTITY gate (2026-10-23). Read before declaring: every planted
+    # file goes through the gate's one helper `_put`; the copy reads the live ledger into temp.
+    'scripts/mc_f107_code_identity.py': {
+        'path.write_bytes(data)':
+            "a file of the gate's planted worlds (a scratch git repository, a planted release folder with its manifest, ledger copies it rewrites or truncates, the pre-fold reader's source), all under the tempfile.mkdtemp root `run` removes in its finally; never the shared tree or the live ledger, never under artifacts/ (the record goes through write_record)",
+        'shutil.copyfile(live, root / LG.LEDGER_BASENAME)':
+            "a READ of the live harness ledger into the gate's mkdtemp root for H5 (the live file is opened only to be copied, never written); the copy is removed with the root, never under artifacts/",
+    },
+    'tools/fold_pending/F107_code_identity_vault.py': {
+        'with open(tmp, "wb") as fh:':
+            'the vault register copy named on the command line (the working copy or a HEAD copy for a blob), written whole through a temp file and os.replace after a refusing proof (three cells, one inserted row, every other line identical); never under artifacts/, and the tool writes no record',
+        'os.replace(tmp, path)':
+            'the same register copy: the temp file above replaces it whole, after the proof; never under artifacts/, and the tool writes no record',
+    },
 }
 
 

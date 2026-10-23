@@ -89024,3 +89024,49 @@ FILES: `adaptive_apex/runtime/money_path.py`, `adaptive_apex/execution/market_da
 *Dated note, 2026-10-23, same session (prod-8a):* the two new modules arrived in the scenario surface, so `tests/test_decline_staleness.py` read them as unverified (flagged by prod-2f). All 37 live declines were re-read against them: HARVEST NIL, recorded with the reading in `adaptive_apex/scenarios/decline_staleness.py` (`VERIFIED_ON` 2026-10-23, the two entries in `VERIFIED_SURFACE`). FILES, added: `adaptive_apex/scenarios/decline_staleness.py`.
 
 *Dated note, 2026-10-23, same session (prod-8a):* the fourth LEFTOVERS line above (F107's `run_identity.py` putting `release.export` under six loops) is RESOLVED, not by this fold: prod-c5 changed `run_identity` to compute the blob id locally, pinned equal to `release.blob_id`; `tests/test_f98_store_writes.py` re-run in the shared tree, 35 passed. Not escalated.
+
+## Addendum 866 — F107 `CODE-IDENTITY`: CL-372, CL-376 and CL-377 FIXED and folded onto a new row `L82 CR-CODE-IDENTITY` — **every harness receipt can now be tied to the code and the writer that produced it, through a separate per-run record and never a key on the row; the ledger reader survives any key it does not know and counts it; the uncommitted bytes that graded a night are kept, so a run is reproducible and not only verifiable** (session adaptive-apex-oneclick-prod-c5, handed by Hussain in session; 2026-10-23)
+
+**Ruled order.** Addendum 859 put this as build-order step 2, *"code identity as a separate per-run record including a digest of uncommitted closure files, never a key on receipt rows (N2)"*, after the backup (F104), which addendum 863 has since ruled. Hussain handed this cluster directly.
+
+**The gaps (R3, named before the build).** The harness ledger's rows carried no commit, release, writer or digest, so a GREEN or a RED could not be tied to the code that produced it (CL-376), and the ledger's writers could not be told apart (CL-377). Every reader rebuilt rows with `CheckReceipt(**row)`, so the obvious repair, a key on the row, would have stopped every reader, the released ones included (CL-372). In the gaps' absence nothing noticed: every row read as the estate's, from no code in particular. **What the build does that the rows do not ask for:** it keeps the uncommitted bytes, names the writer and the loaded third-party versions, detects a store rewritten under its claims, and makes ANY future key on a ledger row survivable.
+
+**Station 1 restated two rows.**
+- CL-372 says "7 sites rebuild rows this way". MEASURED: two rebuild a STORED row (`adaptive_apex/health/ledger.py`, `adaptive_apex/reporting/crew_projection.py`). The second was worse than the row says: it caught the TypeError and SKIPPED the row, so a new key would have made every such row vanish from the crew page in silence (R4 clause (b)).
+- CL-377 says "two writers". MEASURED: at least five production entry points append — the nightly and the watcher from the working copy; the alerts loop and the run room's two commands (`scripts/run_component_check.py`, `scripts/run_learner_measurement.py`) from the release.
+- **Two owners disagree (R4 clause (a)):** addendum 717 ruling 1, *"Every record row carries the release id"*, against 859's *"never a key on receipt rows"*. Reconciled as R-F107-1 below; not decided by this fold.
+
+**What was built** (code commit 2bdbb8ec).
+- `adaptive_apex/governance/run_identity.py` (new): `identity` names the code a process runs. That is `live_root.code_identity`'s kind, release and commit; the first-party sources the process LOADED (`sys.modules`, at any import depth) and their git blob ids; and the files the named code does not carry — UNCOMMITTED (`deploy_gate.uncommitted`), EDITED_AFTER_EXPORT (against the release's own manifest, no git), and CHANGED_SINCE_START (mtime after the process's create time, which makes the identity NOT faithful). It also records the writer, pid, python and loaded distributions.
+- `RunRecorder` writes that identity once per process, write-ahead, plus a delta row for modules loaded later, and one claim per row: the byte OFFSET and the row's sha256. It keeps the bytes of every uncommitted or edited-after-export file once per blob. `attribute` reads every row back as ATTRIBUTED, UNATTRIBUTED, MISMATCH or CONFLICT, and lists orphan claims.
+- `adaptive_apex/governance/locked_append.py` `append_line` returns the offset, read under the lock. No caller read its return before.
+- `adaptive_apex/health/ledger.py`: `receipt_from_row`. Unknown keys are returned and counted; a missing required field is refused by name as `RowMalformed`, which is also a TypeError. Every append claims its row in `harness_runs.jsonl`, and a failed claim never loses the receipt.
+- `adaptive_apex/reporting/crew_projection.py`: the same reader, so no silent drop.
+- `adaptive_apex/health/receipt_identity.py` and `tools/receipt_code.py`: which runs wrote a day's receipts, on what code. The nightly prints it as its `CODE (...)` line.
+- **Not imported:** `release.blob_id`. Importing it put `release.export`'s whole-file writes into every loop's closure, which `tests/test_f98_store_writes.py` refused. prod-2f found this in the shared tree before the commit. The blob id is computed locally and pinned equal by a test.
+
+**Research.** `research/R-F107-code-identity.md`: graded sources (W3C PROV-DM, OPM, Avro, RFC 9413 as the counter-source, Sacred, noWorkflow, Sandve; MLflow and continuous delivery as B), reconciliation, own measurement, simulation and an Agreement line. **The break test against the sources changed the design.** Sacred stores the source BYTES with the run, and the first design kept blob ids only, which is verifiable but not reproducible. The bytes are now kept (gate H7, plant P5).
+
+**Measured.**
+- `scripts/mc_f107_code_identity.py` is GREEN: 7 of 7 invariants and 5 of 5 plants RED, on fixed seeds 20261023 and 7 and on fresh seeds. The record sits under the gate's own name in `artifacts/`.
+- On the same interleaved ledger (4 OS processes, 240 rows), the offset claim attributed 228 of 228 claimed rows correctly and left exactly the 12 planted crash rows UNATTRIBUTED. A per-run byte span was ambiguous on 235–238 rows; a content hash without the offset was ambiguous on 41–59.
+- The pre-fold reader (7a79b2c) raises on one unknown key, reproducing CL-372. On a copy of the live ledger (31,243 rows) the new reader returns exactly the old reader's receipts.
+- The nightly's loaded set tonight named 2 uncommitted files and 30,905 bytes, and identity took 0.56 s.
+
+**R3 re-score:** no scenario module reaches `run_identity`, `ledger.receipt_from_row`, `receipt_identity` or `locked_append`'s return value (searched 2026-10-23 under `adaptive_apex/scenarios/`). There is nothing to re-score.
+
+**Fold.** CL-372, CL-376 and CL-377: vault Status cells ~~OPEN~~ FOLDED 2026-10-23 as `CR-CODE-IDENTITY` (new row L82, this addendum). `CL_DISPOSITION` gains "372", "376" and "377" -> "CR-CODE-IDENTITY", and `FOLDED_CL_IDS` gains the three. The ratchet line at `UNFOLDED_CL_BASELINE` is MEASURED with `tools/ratchet_pin.py` at this fold's vault commit.
+
+RULINGS: none asked — engineering repairs that move no decision path and change no criterion; addendum 859's step 2 is built, not re-read. Self-resolved, PROVISIONAL, researched and break-tested, IN FORCE, AWAITING PRESENTATION (sent to amos-assistant):
+- **R-F107-1:** addendum 717 ruling 1 is met for the harness ledger THROUGH the claim join, not by a key. A row written by code without this fold reads UNATTRIBUTED and is never stamped.
+- **R-F107-2:** the uncommitted source bytes are kept in an evidence-class store beside the run record. Measured cost tonight: 30.9 KB, once per blob.
+- **R-F107-3:** the reader is tolerant on unknown keys (read, counted, printed nightly) and strict on required ones.
+
+LEFTOVERS:
+- rows a release writes read UNATTRIBUTED until a release carrying this fold is adopted `LIMIT — adoption is Hussain's (R-CL244)`
+- a crash between the ledger append and its claim leaves that row UNATTRIBUTED `LIMIT — named by the reader, never guessed`
+- the nightly still grades from the working copy; this fold names its bytes, it does not prevent them `LIMIT — R-CL244-10 cutover, Hussain's`
+- the trial pool and the creation progress rows still carry no code id `LIMIT — split step 5's writer census; RunRecorder serves them unchanged`
+- R-F107-1, R-F107-2 and R-F107-3 `PROVISIONAL R-F107-1`
+
+FILES: `adaptive_apex/governance/run_identity.py`, `adaptive_apex/governance/locked_append.py`, `adaptive_apex/health/ledger.py`, `adaptive_apex/health/receipt_identity.py`, `adaptive_apex/reporting/crew_projection.py`, `scripts/run_health_checker.py`, `tools/receipt_code.py`, `tests/test_run_identity.py`, `research/R-F107-code-identity.md`, `scripts/mc_f107_code_identity.py`, `adaptive_apex/governance/gate_report.py` (its two write sites declared), `tools/fold_pending/F107_code_identity_vault.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `.gitignore` (the two new evidence stores spliced into the generated block), `CLAUDE.md` (one pointer); vault `05-build/open-items.md`.

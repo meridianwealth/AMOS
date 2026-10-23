@@ -1,0 +1,128 @@
+{
+ "H1": {
+  "20261023": {
+   "alt_hash_ambiguous": 41,
+   "alt_span_ambiguous": 234,
+   "alt_span_wrong": 0,
+   "ok": true,
+   "orphans": 0,
+   "planted_crashes": 12,
+   "right": 228,
+   "rows": 240,
+   "unattributed": 12,
+   "wrong": 0
+  },
+  "7": {
+   "alt_hash_ambiguous": 59,
+   "alt_span_ambiguous": 236,
+   "alt_span_wrong": 0,
+   "ok": true,
+   "orphans": 0,
+   "planted_crashes": 12,
+   "right": 228,
+   "rows": 240,
+   "unattributed": 12,
+   "wrong": 0
+  }
+ },
+ "H1_rerun": [
+  {
+   "alt_hash_ambiguous": 51,
+   "alt_span_ambiguous": 237,
+   "alt_span_wrong": 0,
+   "ok": true,
+   "orphans": 0,
+   "planted_crashes": 12,
+   "right": 228,
+   "rows": 240,
+   "unattributed": 12,
+   "wrong": 0
+  },
+  {
+   "alt_hash_ambiguous": 51,
+   "alt_span_ambiguous": 238,
+   "alt_span_wrong": 0,
+   "ok": true,
+   "orphans": 0,
+   "planted_crashes": 12,
+   "right": 228,
+   "rows": 240,
+   "unattributed": 12,
+   "wrong": 0
+  }
+ ],
+ "H2": {
+  "checks": {
+   "changed_since_start": true,
+   "clean_names_nothing": true,
+   "edit_named_uncommitted": true,
+   "release_clean": true,
+   "release_edit_named": true,
+   "two_edits_two_digests": true
+  },
+  "commit_plus_dirty_flag_collapses": true,
+  "ok": true
+ },
+ "H3": {
+  "counted": 1,
+  "ok": true,
+  "read": 2,
+  "refused_missing": true
+ },
+ "H4": {
+  "mismatch": 1,
+  "ok": true,
+  "orphans_after_truncate": 1
+ },
+ "H5": {
+  "ok": true,
+  "rows": 31243
+ },
+ "H7": {
+  "kept_after_edit": 1,
+  "kept_on_clean": 0,
+  "ok": true,
+  "reproduced": true
+ },
+ "R24": {
+  "green": [
+   "4 interleaved writers: every claimed row attributed to its writer, crash rows UNATTRIBUTED (H1)",
+   "the new reader returns the old reader's receipts on the live ledger copy (H5)"
+  ],
+  "red": [
+   "a recorder claiming offset+1 attributes rows wrongly (P1 -> H1)",
+   "an identity that skips the not-named check names no edited file (P2 -> H2)",
+   "a reader that drops unknown keys silently counts none (P3 -> H3)",
+   "the pre-fold reader raises on a row with one unknown key, CL-372 (P4 -> H3)"
+  ],
+  "same_path": "plants and twins write through the same HarnessLedger, locked append and run-identity reader; only the planted function differs",
+  "seeds": {
+   "fixed": [
+    20261023,
+    7
+   ],
+   "fresh": "--seed N, any integer"
+  }
+ },
+ "invariants": {
+  "H1": true,
+  "H2": true,
+  "H3": true,
+  "H4": true,
+  "H5": true,
+  "H6": true,
+  "H7": true
+ },
+ "plants_red": {
+  "P1_offset_plus_one": true,
+  "P2_identity_skips_check": true,
+  "P3_silent_reader": true,
+  "P4_prefold_reader": true,
+  "P5_sources_not_kept": true
+ },
+ "seeds": [
+  20261023,
+  7
+ ],
+ "verdict": "GREEN (7 of 7 invariants; 5 of 5 plants RED, 5 planted)"
+}

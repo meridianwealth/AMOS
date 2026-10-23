@@ -207,8 +207,11 @@ def test_an_unreadable_check_is_never_read_as_clean(tmp_path):
 
 
 def test_identity_names_the_loaded_sources_of_this_process():
-    i = RI.identity()
-    rels = RI.loaded_sources(i["root"])
+    # the list is taken BEFORE identity(): identity itself imports deploy_gate
+    # lazily, and a module loaded after the snapshot belongs to the delta row
+    root = str(RI.LR.root_of(RI.__file__))
+    rels = RI.loaded_sources(root)
+    i = RI.identity(root)
     assert "adaptive_apex/governance/run_identity.py" in rels
     assert i["files"] == len(rels) and i["python"] == sys.version.split()[0]
 

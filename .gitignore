@@ -170,6 +170,8 @@ data/governance/assignments/
 /data/health/funnel_history.jsonl
 /data/health/harmony_joints.json
 /data/health/harness_ledger.jsonl
+/data/health/harness_runs.jsonl
+/data/health/harness_runs_sources.jsonl
 /data/health/ibkr_cost_previews.jsonl
 /data/health/ibkr_quote_spreads.jsonl
 /data/health/impact_measurements.jsonl

@@ -1914,6 +1914,13 @@ CL_DISPOSITION: dict = {
     "373": "CR-LIVE-PATH-RESIDUE",
     "374": "CR-LIVE-PATH-RESIDUE",
     "375": "CR-LIVE-PATH-RESIDUE",
+    # F107 CODE-IDENTITY (2026-10-23, prod-c5, addendum 866): every harness
+    # receipt is claimed by the run that wrote it in a separate run-identity
+    # record (never a key on the row), the reader survives any key it does not
+    # know, and the uncommitted bytes that graded a night are kept. New row L82
+    "372": "CR-CODE-IDENTITY",
+    "376": "CR-CODE-IDENTITY",
+    "377": "CR-CODE-IDENTITY",
 }
 
 
