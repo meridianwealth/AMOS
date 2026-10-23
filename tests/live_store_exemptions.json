@@ -1,0 +1,467 @@
+{
+ "measured": "CL-378, 2026-10-23, session adaptive-apex-oneclick-prod-18: the full suite at a77951a run in two sealed roots (tracked fixtures; a scrubbed copy of live data/ and artifacts/) under an audit hook recording every test-time write under data/ and artifacts/. Outside data/health (I02's), the .rwlock pair-lock sidecars and bytecode, 59 tests wrote a store, the same 59 on both roots, in three families, each a logged fault: CL-386 (41 tests, artifacts/paper_test/), CL-333 (14, data/cache/vintages/), CL-387 and CL-389 (data/loop_state/: 4 tests wrote the gate state on both roots; one more, order-dependent, the park store once in six runs, so these two entries name their FILES). An entry ALLOWS that test to write that store and nothing else; the list may only shrink (tests/test_suite_store_guard.py pins its size); an entry whose test no longer writes is stale and the sealed run names it. Research note research/R-CL378-sealed-suite.md.",
+ "tests": {
+  "tests/test_c3_1_anti_vacuity_probe.py::test_no_apex_evaluation_anywhere_carries_both_an_order_and_a_spread": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_c3_reclassification.py::test_c3_members_carry_the_disposition_their_rulings_gave_them": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_c3_reclassification.py::test_neither_operand_of_the_defective_limb_is_system_produced": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_c3_reclassification.py::test_the_book_feed_reaches_exactly_the_scenario_ruled_onto_it": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_c3_reclassification.py::test_the_order_book_check_FIRES_when_depth_appears": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_cache_pair_write.py::test_a_reader_under_the_lock_never_sees_a_half_pair": {
+   "faults": [
+    "CL-333"
+   ],
+   "stores": [
+    "data/cache/vintages/"
+   ]
+  },
+  "tests/test_cache_pair_write.py::test_the_csv_and_its_sidecar_are_published_inside_ONE_acquisition": {
+   "faults": [
+    "CL-333"
+   ],
+   "stores": [
+    "data/cache/vintages/"
+   ]
+  },
+  "tests/test_cell_cost.py": {
+   "faults": [
+    "CL-387",
+    "CL-389"
+   ],
+   "scope": "file: every test in it drives the creation loop with its STATE folder unredirected; WHICH test writes depends on order (CL-389: once in six full runs), so the entry names the file, not a test",
+   "stores": [
+    "data/loop_state/bg_data_gate.json",
+    "data/loop_state/bg_parked.jsonl"
+   ]
+  },
+  "tests/test_cl243_split_window.py::test_the_other_side_and_witness_parts_are_green_and_their_plants_red": {
+   "faults": [
+    "CL-333"
+   ],
+   "stores": [
+    "data/cache/vintages/"
+   ]
+  },
+  "tests/test_cl243_split_window.py::test_the_window_gate_is_green_and_its_twin_plant_red": {
+   "faults": [
+    "CL-333"
+   ],
+   "stores": [
+    "data/cache/vintages/"
+   ]
+  },
+  "tests/test_domain_c_rulings.py::test_the_coarse_bucket_did_not_move": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_f70_data_acts.py::test_a_block_is_cut_strictly_before_the_boundary_and_never_writes_the_loop_file": {
+   "faults": [
+    "CL-333"
+   ],
+   "stores": [
+    "data/cache/vintages/"
+   ]
+  },
+  "tests/test_f70_data_acts.py::test_a_short_an_empty_and_a_rebased_block_say_so": {
+   "faults": [
+    "CL-333"
+   ],
+   "stores": [
+    "data/cache/vintages/"
+   ]
+  },
+  "tests/test_f70_data_acts.py::test_a_us_daily_series_is_the_vendors_adjusted_close_and_is_never_touched": {
+   "faults": [
+    "CL-333"
+   ],
+   "stores": [
+    "data/cache/vintages/"
+   ]
+  },
+  "tests/test_f70_data_acts.py::test_the_data_layer_reads_records_from_the_cache_and_never_raises": {
+   "faults": [
+    "CL-333"
+   ],
+   "stores": [
+    "data/cache/vintages/"
+   ]
+  },
+  "tests/test_f70_data_acts.py::test_the_read_is_cache_only_and_absent_is_not_no_splits": {
+   "faults": [
+    "CL-333"
+   ],
+   "stores": [
+    "data/cache/vintages/"
+   ]
+  },
+  "tests/test_fx_candle.py::test_labelled_closes_label_the_vendor_before_the_build_and_never_fill_a_hole": {
+   "faults": [
+    "CL-333"
+   ],
+   "stores": [
+    "data/cache/vintages/"
+   ]
+  },
+  "tests/test_fx_candle.py::test_the_runner_builds_incrementally_within_its_budget_and_resumes": {
+   "faults": [
+    "CL-333"
+   ],
+   "stores": [
+    "data/cache/vintages/"
+   ]
+  },
+  "tests/test_fx_candle.py::test_the_store_round_trips_holes_and_clocks_and_reads_complete_by_default": {
+   "faults": [
+    "CL-333"
+   ],
+   "stores": [
+    "data/cache/vintages/"
+   ]
+  },
+  "tests/test_gate_review.py::test_the_real_suite_today_triggers_no_review": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_h1_anti_vacuity_probe.py::test_the_two_corpus_dead_fields_now_have_producers": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_impact_assessment.py::test_declined_scenarios_are_excluded_from_the_safety_rate": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_impact_assessment.py::test_determinism_is_taken_from_milestone_3_not_recomputed": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_impact_assessment.py::test_veto_measures_are_read_live_and_match_the_ledger": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_k2_anti_vacuity_probe.py::test_the_three_fields_are_off_the_corpus_dead_list": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_m11_negative_controls.py::test_a_mutation_that_changes_nothing_is_itself_a_defect": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_m11_negative_controls.py::test_the_oracle_limb_is_live[key101]": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_m11_negative_controls.py::test_the_oracle_limb_is_live[key102]": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_m11_negative_controls.py::test_the_oracle_limb_is_live[key103]": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_m11_negative_controls.py::test_the_oracle_limb_is_live[key104]": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_m11_negative_controls.py::test_the_oracle_limb_is_live[key105]": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_mapping_completeness.py::test_no_scored_oracle_discriminates_on_a_corpus_dead_field": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_mapping_completeness.py::test_the_guard_actually_catches_the_scenarios_it_was_written_for": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_market_data_eodhd_intraday.py::test_fifteen_minute_resamples_from_native_five_minute": {
+   "faults": [
+    "CL-333"
+   ],
+   "stores": [
+    "data/cache/vintages/"
+   ]
+  },
+  "tests/test_market_data_eodhd_intraday.py::test_non_crypto_intraday_now_fetches_from_eodhd_into_the_cache": {
+   "faults": [
+    "CL-333"
+   ],
+   "stores": [
+    "data/cache/vintages/"
+   ]
+  },
+  "tests/test_paper_live_runner.py::test_integration_entry_then_exit_via_real_paper_bot": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_restart_recovery.py::test_a_snapshot_taken_against_a_different_warm_up_threshold_is_refused": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_restart_recovery.py::test_the_continuity_window_travels_with_the_bar_count": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_restart_recovery.py::test_warm_up_progress_survives_a_restart": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_ruling_register_conformance.py::test_the_h2_stamp_question_is_registered_and_not_yet_triggered": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_scenario_determinism.py::test_every_scored_scenario_is_demonstrably_deterministic": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_scenario_determinism.py::test_the_demonstration_covers_every_scenario_the_gate_scores": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_scenario_determinism.py::test_the_gate_refuses_to_score_without_agreement": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_scenario_results_m11.py::test_every_limb_of_the_restart_oracles_is_live[key7]": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_scenario_results_m11.py::test_every_substantive_pass_is_swept_or_recorded_as_unswept": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_scenario_results_m11.py::test_exactly_one_scenario_places_an_order_and_it_is_the_legitimate_one": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_scenario_results_m11.py::test_no_decline_is_ever_recorded_as_a_pass": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_scenario_results_m11.py::test_not_registrable_entries_name_the_missing_specification": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_scenario_results_m11.py::test_only_seventeen_scenarios_could_be_injected_at_all": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_scenario_results_m11.py::test_the_c2_3_evidence_limb_is_structurally_unreachable": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_scenario_results_m11.py::test_the_suite_covers_all_136_remaining_scenarios": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_scenario_results_m11.py::test_the_three_declines_mean_different_things_and_are_counted_apart": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_sweep_stages.py": {
+   "faults": [
+    "CL-387",
+    "CL-389"
+   ],
+   "scope": "file: every test in it drives the creation loop with its STATE folder unredirected; WHICH test writes depends on order (CL-389: once in six full runs), so the entry names the file, not a test",
+   "stores": [
+    "data/loop_state/bg_data_gate.json",
+    "data/loop_state/bg_parked.jsonl"
+   ]
+  },
+  "tests/test_window_continuity.py::test_a_contiguous_run_is_untouched_by_the_check": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_window_continuity.py::test_the_runner_withholds_the_signal_across_a_gapped_window": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_x07_effective_n_reachability.py::test_the_criterion_is_reachable_only_by_coverage": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  },
+  "tests/test_x07_effective_n_reachability.py::test_the_sensitivity_scripts_printed_numbers_match_the_live_gate": {
+   "faults": [
+    "CL-386"
+   ],
+   "stores": [
+    "artifacts/paper_test/"
+   ]
+  }
+ }
+}

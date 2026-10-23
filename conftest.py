@@ -130,6 +130,14 @@ def pytest_configure(config):
         "markers",
         "expects_live_health_refusal: the test deliberately provokes the "
         "write-boundary refusal and checks it (I02 HC-BOUNDARY)")
+    config.addinivalue_line(
+        "markers",
+        "expects_live_store_refusal: the test deliberately provokes the "
+        "live-store refusal and checks it (CL-378)")
+    config.addinivalue_line(
+        "markers",
+        "live_state: declared in tests/live_state_tests.json - reads live store "
+        "content; runs in the live lane only (CL-378)")
 
 
 @pytest.fixture(autouse=True)
@@ -182,7 +190,115 @@ def pytest_sessionstart(session):
 
 
 def pytest_sessionfinish(session, exitstatus):
+    _cl378_record_exempted(session)       # CL-378, below: every process, workers included
     if hasattr(session.config, "workerinput") or not _REPO_WATCH:
         return
     from adaptive_apex.governance import repo_watch
     repo_watch.finish(_REPO_WATCH)
+
+
+# ============================================================================
+# CL-378 (F106, 2026-10-23) — THE LIVE STORE BOUNDARY AND THE TWO LANES.
+# Research note `research/R-CL378-sealed-suite.md`.
+#
+# THE GAP, NAMED (R3). I02 above guards `data/health/` only; every other live
+# store under `data/` and `artifacts/` could be written by a test, and the
+# release gate runs the suite in a release whose `data/` and `artifacts/` are
+# junctions onto the live tree. And nothing said which tests check CODE and
+# which check LIVE STATE: on tracked fixtures alone 121 tests fail or skip that
+# pass on live content (measured at a77951a, two sealed roots).
+#
+# What this does that no single test requires:
+#   - `suite_store_guard` refuses a test's write under the live `data/` and
+#     `artifacts/` (both spellings of a junction), records it, and fails the
+#     test that provoked it even when the code swallowed the refusal; I02 keeps
+#     `data/health/`;
+#   - `tests/live_state_tests.json` declares the live-state tests (each with
+#     the store it reads and why) and `suite_lanes` assigns every collected
+#     test to exactly one lane: AMOS_SUITE_LANE=hermetic deselects the declared
+#     ones BY NAME, =live runs only them, unset runs everything as before;
+#   - the collection before any deselection is recorded on the config (the
+#     manifest census reads it) and, when AMOS_SUITE_LANE_REPORT names a file,
+#     written there with what each lane kept, so a sealed run's record states
+#     what it did not run.
+# Limits: a child process is guarded only when it is armed through the
+# sealed runner's `sitecustomize`; the manifest is as complete as its last
+# two-root measurement (`scripts/mc_cl378_sealed_suite.py`).
+from adaptive_apex.governance import suite_lanes as _lanes  # noqa: E402
+from adaptive_apex.governance import suite_store_guard as _store_guard  # noqa: E402
+
+_ROOT = os.path.dirname(os.path.abspath(__file__))
+
+#: NAMED EXCEPTIONS to the live-store boundary, read from
+#: `tests/live_store_exemptions.json`: (test node id, store fragment), each
+#: entry citing the logged fault that will remove it. MEASURED 2026-10-23: 59
+#: tests in three families wrote a store on both sealed roots (CL-386 the
+#: paper-test decision log, CL-333 the vintage ledger, CL-387 the creation
+#: loop's data-gate state). An exempted write is ALLOWED and recorded; any
+#: other store write is refused. The list may only shrink
+#: (`tests/test_suite_store_guard.py`); a fix deletes its entries.
+def _load_exemptions() -> tuple:
+    import json as _json
+    p = os.path.join(_ROOT, "tests", "live_store_exemptions.json")
+    if not os.path.isfile(p):
+        return ()
+    with open(p, encoding="utf-8") as fh:
+        tests = _json.load(fh).get("tests") or {}
+    return tuple((node, frag) for node, e in sorted(tests.items()) for frag in e.get("stores") or ())
+
+
+LIVE_STORE_EXEMPT: tuple = _load_exemptions()
+
+_STORE_STATE = _store_guard.install(base=_ROOT, roots=_store_guard.default_roots(_ROOT),
+                                    exempt=LIVE_STORE_EXEMPT)
+_STORE_STATE["owner"] = "conftest"          # this file's fixture fails the test, once
+
+
+@pytest.fixture(autouse=True)
+def _live_store_boundary(request):
+    """Fail any test that provoked a live-store refusal, even where the code
+    under test swallowed the exception (CL-378)."""
+    before = _store_guard.refused_count()
+    yield
+    new = _store_guard.boundary_failures(before)
+    if new and request.node.get_closest_marker("expects_live_store_refusal") is None:
+        pytest.fail(
+            "this test wrote, or tried to write, a live store: "
+            + "; ".join(f"{ev} {p}" for _t, ev, p in new[:5])
+            + (f" (+{len(new) - 5} more)" if len(new) > 5 else ""),
+            pytrace=False)
+
+
+def pytest_collection_modifyitems(session, config, items):
+    lane = _lanes.requested_lane()
+    manifest = _lanes.load(_ROOT)
+    ids = [it.nodeid for it in items]
+    config._amos_collected_ids = list(ids)
+    for it in items:
+        if _lanes.lane_of(it.nodeid, manifest) == _lanes.LIVE:
+            it.add_marker(_lanes.MARKER)
+    kept, dropped = _lanes.partition(ids, manifest, lane)
+    if dropped:
+        drop = set(dropped)
+        config.hook.pytest_deselected(items=[it for it in items if it.nodeid in drop])
+        items[:] = [it for it in items if it.nodeid not in drop]
+    report = os.environ.get("AMOS_SUITE_LANE_REPORT")
+    if report and os.environ.get("PYTEST_XDIST_WORKER", "gw0") == "gw0":
+        _lanes.write_report(report, {"lane": lane, "collected_names": ids, "kept_names": kept,
+                                     "deselected_names": dropped,
+                                     "manifest_entries": len(manifest)})
+
+
+def _cl378_record_exempted(session) -> None:
+    """Every exempted write this process allowed, by test, beside the lane
+    report: the sealed run reads them back to name an exemption whose test no
+    longer writes (stale) — the list may only shrink, never go quietly dead."""
+    report = os.environ.get("AMOS_SUITE_LANE_REPORT")
+    if not report:
+        return
+    hits = sorted({t.split(" ")[0].replace("\\", "/") for t, _e, _p in _STORE_STATE.get("exempted", [])})
+    worker = os.environ.get("PYTEST_XDIST_WORKER", "main")
+    _lanes.write_report(f"{report}.exempted.{worker}.json",
+                        {"worker": worker, "hit": hits,
+                         "coordinated": _STORE_STATE.get("coordinated", 0),
+                         "bytecode": _STORE_STATE.get("bytecode", 0)})

@@ -1086,6 +1086,46 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # prod-18's F106 / CL-378 build (2026-10-23). Read before declaring: every site
+    # writes a scratch or planted file, or the one record its caller names; none
+    # writes under artifacts/ (the gate's record goes through write_record).
+    # suite_compare's key also covers prod-2f's CL-370 plugin site (same text).
+    'scripts/mc_cl378_sealed_suite.py': {
+        '"    (tmp_path / \'x.json\').write_text(\'ok\')\\n")':
+            'source TEXT of a planted test (a string literal the arena writes into its temporary tree), not a write by this gate',
+        '"    src = tmp_path / \'s.json\'; src.write_text(\'x\')\\n"':
+            'source TEXT of a planted test (a string literal the arena writes into its temporary tree), not a write by this gate',
+        '"    try: p.write_text(\'x\')\\n"':
+            'source TEXT of a planted test (a string literal the arena writes into its temporary tree), not a write by this gate',
+        '(r / "data" / store).write_text("live", encoding="utf-8")':
+            "the planted store of an arena 'copy' root, inside its tempfile.TemporaryDirectory; never the shared tree",
+        '(r / "tests" / "live_state_tests.json").write_text(json.dumps({"tests": man, "measured": "plant"}))':
+            'the planted manifest of an arena root, inside its tempfile.TemporaryDirectory; never the shared tree',
+        '(root / "tests" / "test_x.py").write_text(body, encoding="utf-8")':
+            "a planted test module inside the arena's tempfile.TemporaryDirectory; never the shared tree, never under artifacts/ (the record goes through write_record)",
+        'f"    try: os.replace(src, os.path.join(\'data\', \'r_{store}\'))\\n"':
+            'source TEXT of a planted test (a string literal the arena writes into its temporary tree), not a write by this gate',
+    },
+    'adaptive_apex/governance/sealed_suite.py': {
+        '"                json.dump({\'argv\': sys.argv[:4], \'refused\': rec[\'refused\'],\\n"':
+            "source TEXT of the guard sitecustomize the runner generates (each process's fence refusals land under the run's own work folder), not a write by this module",
+        '(g / "sitecustomize.py").write_text(guard_source(root, work), encoding="utf-8")':
+            "the generated guard sitecustomize, inside the run's work folder (a tempfile.mkdtemp or the caller's --work); never the live tree, never under artifacts/",
+    },
+    'tools/sealed_suite.py': {
+        'out.write_text(json.dumps(rec, indent=1, sort_keys=True), encoding="utf-8")':
+            "the sealed run's JSON record at --out, default inside the run's own temporary work folder; the tool writes nothing under the live tree",
+    },
+    'tools/fold_pending/F106_sealed_suite_vault.py': {
+        'os.replace(tmp, path)':
+            'the vault register copy named on the command line (the working copy or a HEAD copy for a blob), written whole through a temp file and os.replace after a refusing proof that every other line is byte-identical; never under artifacts/, and the tool writes no record',
+        'with open(tmp, "wb") as fh:':
+            'the vault register copy named on the command line (the working copy or a HEAD copy for a blob), written whole through a temp file and os.replace after a refusing proof that every other line is byte-identical; never under artifacts/, and the tool writes no record',
+    },
+    'adaptive_apex/governance/suite_compare.py': {
+        'path.write_text(src, encoding="utf-8")':
+            "a gate plugin (the network guard, CL-370; the store guard, CL-378) written from a module's own source into the comparison's tempfile.mkdtemp plugin folder, removed after the run; never the live tree, never under artifacts/",
+    },
     # prod-07's F104 / CL-368 gate (2026-10-23, addendum 877). Read before
     # declaring: every scratch write goes through `_put` (a file of a synthetic
     # repository, live tree, vault or copy) and `_copytree` (a synthetic copy

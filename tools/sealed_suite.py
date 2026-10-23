@@ -1,0 +1,73 @@
+"""Run the suite SEALED from one commit, in its two lanes — CL-378 (F106).
+
+    py -3.14 tools/sealed_suite.py [--commit HEAD] [--lanes hermetic,live]
+                                   [--workers 16] [--out record.json] [--keep]
+
+The hermetic lane runs every test NOT declared live-state, in an export of the
+commit whose `data/` is the commit's own fixtures, with every write outside the
+work folder refused. The live lane runs ONLY the declared live-state tests
+(`tests/live_state_tests.json`), in an export of the same commit whose `data/`
+and `artifacts/` are junctions onto the live tree, every store write refused.
+The record (`--out`, default inside the work folder) names the commit, the
+vault commit, each lane's counts with `collected`, every test that did not
+pass with its message, what each lane deselected, the partition check and every
+fence refusal. It writes nothing under the live tree.
+
+Library: `adaptive_apex/governance/sealed_suite.py`.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO))
+
+from adaptive_apex.governance import live_root as LR      # noqa: E402
+from adaptive_apex.governance import sealed_suite as SS    # noqa: E402
+from adaptive_apex.governance import suite_lanes as LN     # noqa: E402
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--commit", default="HEAD")
+    ap.add_argument("--lanes", default=f"{LN.HERMETIC},{LN.LIVE}")
+    ap.add_argument("--workers", type=int, default=16)
+    ap.add_argument("--work", default=None, help="the work folder (default: a new temp folder)")
+    ap.add_argument("--out", default=None, help="where the JSON record goes (default: <work>/sealed_suite.json)")
+    ap.add_argument("--keep", action="store_true", help="keep the exports after the run")
+    ap.add_argument("--no-vault", action="store_true", help="run with no vault copy")
+    ap.add_argument("--timeout", type=float, default=3600)
+    ap.add_argument("extra", nargs="*", help="further pytest arguments, after --")
+    a = ap.parse_args(argv)
+    lanes = [x.strip() for x in a.lanes.split(",") if x.strip()]
+    bad = [x for x in lanes if x not in (LN.HERMETIC, LN.LIVE)]
+    if bad:
+        ap.error(f"unknown lane(s): {bad}")
+    live = LR.live_root(REPO)
+    rec = SS.run(live, a.commit, work=a.work, lanes=lanes, workers=a.workers, extra=a.extra,
+                 timeout=a.timeout, use_vault=not a.no_vault, keep=a.keep)
+    out = Path(a.out) if a.out else Path(rec["work"]) / "sealed_suite.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(rec, indent=1, sort_keys=True), encoding="utf-8")
+    print(f"commit {rec['commit'][:12]}  vault {str(rec.get('vault_commit') or '-')[:12]}")
+    for lane, r in rec["lanes"].items():
+        c = r["counts"] or {}
+        rep = r["report"] or {}
+        print(f"  {lane:9s} {r['status']:10s} collected {c.get('collected', '-')}  passed {c.get('passed', '-')}"
+              f"  failed {c.get('failed', '-')}  errors {c.get('error', '-')}  skipped {c.get('skipped', '-')}"
+              f"  deselected by declaration {len(rep.get('deselected_names') or [])}")
+    if rec.get("partition") is not None:
+        p = rec["partition"]
+        print(f"  partition {'OK' if p['ok'] else 'BROKEN'}: {p}")
+    print(f"  fence refusals: {sum(len(f.get('refused', [])) for f in rec['fence'])}")
+    print(f"record: {out}")
+    incomplete = any(r["status"] != "RAN" for r in rec["lanes"].values())
+    return 2 if incomplete or (rec.get("partition") and not rec["partition"]["ok"]) else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

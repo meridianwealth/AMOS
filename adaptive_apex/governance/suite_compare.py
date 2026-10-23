@@ -164,7 +164,7 @@ def compare(base: Optional[Mapping[str, str]], cand: Optional[Mapping[str, str]]
 
 
 def fingerprint(root, python: str, *, vault: Optional[str] = None, data_root: Optional[str] = None,
-                network: str = "open") -> dict:
+                network: str = "open", stores: str = "open") -> dict:
     """What makes two sides comparable: the interpreter and its packages,
     the data root the side reads, and the vault commit. Never the code: the
     code is what differs."""
@@ -183,13 +183,14 @@ def fingerprint(root, python: str, *, vault: Optional[str] = None, data_root: Op
         data_real = None
     return {"python": _q(["-c", "import sys; print(sys.version)"]),
             "packages": hashlib.sha256(freeze.encode()).hexdigest()[:16] if freeze else None,
-            "data_root": data_real, "vault": vault, "network": network}
+            "data_root": data_real, "vault": vault, "network": network, "stores": stores}
 
 
 def run_compared(base_root, cand_root, python: str, argv: Sequence[str], *,
                  env: Optional[Mapping[str, str]] = None, vault: Optional[str] = None,
                  data_root: Optional[str] = None, retry_cap: int = 200,
-                 deny_network: bool = True, quarantine: Iterable[str] = ()) -> dict:
+                 deny_network: bool = True, quarantine: Iterable[str] = (),
+                 guard_stores: bool = True) -> dict:
     """Both sides in this one call, then one same-run retry of the suspects
     on each side. More than `retry_cap` suspects is not retried item by item
     (an environment-sized difference is not flakiness): they stand, named.
@@ -198,18 +199,27 @@ def run_compared(base_root, cand_root, python: str, argv: Sequence[str], *,
     side's own conftest: the base is an OLDER commit and may not carry the
     guard at all, so arming it through code under test would leave the base's
     network open while both fingerprints read "denied" (found checking the
-    ruled text, 2026-10-23). The network is an input no fingerprint can hold."""
+    ruled text, 2026-10-23). The network is an input no fingerprint can hold.
+    `guard_stores` (CL-378, F106) arms the live-store write guard the same
+    way, so neither side's tests can write the `data/` and `artifacts/` both
+    sides reach through junctions onto the live tree; the base's own conftest
+    predates the guard, so only the gate can arm it there."""
     env = dict(env if env is not None else os.environ)
     argv = list(argv)
     plugin_dir = None
-    if deny_network:
+    plugins = ([GUARD_PLUGIN] if deny_network else []) + ([STORE_GUARD_PLUGIN] if guard_stores else [])
+    if plugins:
         plugin_dir = tempfile.mkdtemp(prefix="suite_net_guard_")
-        _write_guard_plugin(plugin_dir)
+        if deny_network:
+            _write_guard_plugin(plugin_dir)
+        if guard_stores:
+            _write_store_guard_plugin(plugin_dir)
         env["PYTHONPATH"] = plugin_dir + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
-        argv = _with_plugin(argv)
+        argv = _with_plugin(argv, plugins)
     net = "denied" if deny_network else "open"
-    fp_b = fingerprint(base_root, python, vault=vault, data_root=data_root, network=net)
-    fp_c = fingerprint(cand_root, python, vault=vault, data_root=data_root, network=net)
+    stores = "guarded" if guard_stores else "open"
+    fp_b = fingerprint(base_root, python, vault=vault, data_root=data_root, network=net, stores=stores)
+    fp_c = fingerprint(cand_root, python, vault=vault, data_root=data_root, network=net, stores=stores)
     b = run_side(base_root, python, argv, env=env)
     c = run_side(cand_root, python, argv, env=env)
     br = cr = None
@@ -247,11 +257,28 @@ def _write_guard_plugin(directory: str) -> str:
     return str(path)
 
 
-def _with_plugin(argv: Sequence[str]) -> List[str]:
-    """`argv` with `-p <guard>` after `-m pytest` (or first, without it)."""
+def _with_plugin(argv: Sequence[str], plugins: Sequence[str] = (GUARD_PLUGIN,)) -> List[str]:
+    """`argv` with `-p <plugin>` for each plugin after `-m pytest` (or first, without it)."""
     a = list(argv)
     i = a.index("pytest") + 1 if "pytest" in a else 0
-    return a[:i] + ["-p", GUARD_PLUGIN] + a[i:]
+    flags = [x for p in plugins for x in ("-p", p)]
+    return a[:i] + flags + a[i:]
+
+
+#: CL-378 (F106): the live-store write guard, supplied by the gate to both sides.
+STORE_GUARD_PLUGIN = "amos_suite_store_guard"
+
+
+def _write_store_guard_plugin(directory: str) -> str:
+    """A self-contained copy of `suite_store_guard`, armed on import over the
+    side's own `data/` and `artifacts/` (its cwd), under BOTH spellings of the
+    junction. It imports nothing from the tree under test (pinned by
+    `tests/test_suite_store_guard.py`), so an older base cannot lack it."""
+    from adaptive_apex.governance import suite_store_guard as SG
+    src = Path(SG.__file__).read_text(encoding="utf-8") + "\n\ninstall()\n"
+    path = Path(directory) / f"{STORE_GUARD_PLUGIN}.py"
+    path.write_text(src, encoding="utf-8")
+    return str(path)
 
 
 def _retry_argv(argv: Sequence[str]) -> List[str]:

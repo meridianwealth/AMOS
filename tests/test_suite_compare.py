@@ -311,3 +311,50 @@ def test_the_quarantine_is_read_from_the_committed_file_and_needs_a_named_reason
 def test_the_shipped_quarantine_file_is_valid_and_starts_empty():
     q = SC.load_quarantine(Path(__file__).resolve().parents[1])
     assert q["file"] and q["refused"] == []
+
+
+# ---------------------------------------------------------------- CL-378 (F106)
+_STORE_WRITER = ("import os\n"
+                 "def test_writes_a_live_store():\n"
+                 "    os.makedirs('data', exist_ok=True)\n"
+                 "    try:\n"
+                 "        open(os.path.join('data', 'loop_state.jsonl'), 'a').write('planted')\n"
+                 "    except Exception:\n"
+                 "        pass                                   # the estate's own swallowing idiom\n"
+                 "def test_writes_its_own_tmp(tmp_path):\n"
+                 "    (tmp_path / 'x.jsonl').write_text('ok')\n")
+
+
+def test_plant_the_gate_guards_the_live_stores_on_both_sides_even_an_old_base(tmp_path):
+    """CL-378: neither tree carries the store guard (the base is an OLDER
+    commit, its conftest predates it); the GATE arms it on both sides as a
+    plugin of its own. The planted test writes a store and SWALLOWS the
+    refusal: the file is never created on either side and the test fails the
+    SAME way on both, a named blind spot, never a flip; the honest test passes."""
+    trees = [_tree(tmp_path / side, _STORE_WRITER) for side in ("b", "c")]
+    for t in trees:
+        (t / "data").mkdir()
+    r = SC.run_compared(*trees, sys.executable, ["-m", "pytest", "tests/", "-q", "-p", "no:cacheprovider"],
+                        data_root=str(tmp_path))
+    assert r["fingerprint"]["base"]["stores"] == "guarded" == r["fingerprint"]["candidate"]["stores"]
+    assert all(not (t / "data" / "loop_state.jsonl").exists() for t in trees)
+    assert r["blind_spot"] == ["tests/test_x.py::test_writes_a_live_store"]
+    assert r["candidate_outcomes"]["tests/test_x.py::test_writes_its_own_tmp"] == "passed"
+
+
+def test_twin_with_the_stores_open_the_write_lands(tmp_path):
+    """Twin: `guard_stores=False`, and the same write lands on both sides."""
+    trees = [_tree(tmp_path / side, _STORE_WRITER) for side in ("b", "c")]
+    for t in trees:
+        (t / "data").mkdir()
+    r = SC.run_compared(*trees, sys.executable, ["-m", "pytest", "tests/", "-q", "-p", "no:cacheprovider"],
+                        data_root=str(tmp_path), guard_stores=False)
+    assert r["fingerprint"]["base"]["stores"] == "open"
+    assert all((t / "data" / "loop_state.jsonl").read_text() == "planted" for t in trees)
+    assert r["blind_spot"] == []
+
+
+def test_with_plugin_inserts_every_plugin_after_pytest():
+    argv = SC._with_plugin(["-m", "pytest", "tests/"], [SC.GUARD_PLUGIN, SC.STORE_GUARD_PLUGIN])
+    assert argv == ["-m", "pytest", "-p", SC.GUARD_PLUGIN, "-p", SC.STORE_GUARD_PLUGIN, "tests/"]
+    assert SC._with_plugin(["-m", "pytest"]) == ["-m", "pytest", "-p", SC.GUARD_PLUGIN]
