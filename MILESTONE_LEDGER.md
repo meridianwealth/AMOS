@@ -88439,6 +88439,12 @@ LEFTOVERS:
 RULINGS: none asked; none self-resolved.
 FILES: `tests/test_cl132_sitting_ruling_route.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `MILESTONE_LEDGER.md`; vault `05-build/open-items.md`.
 
+*Dated note, 2026-10-23 (prod-07), for the hand-off verifier: this addendum never named its landing commit, so the F35 close read check A as "addendum 842 cites no commit of this repository".*
+
+**Landed.** Repo a873a145 (`tests/test_cl132_sitting_ruling_route.py`, this addendum, the id registry and the one-register test). Nothing else changes; the repair, its break test and its LEFTOVERS stand as written above.
+
+RULINGS: none new. FILES: `MILESTONE_LEDGER.md`.
+
 ## Addendum 843 — F12 `ENSEMBLE-STATION` DONE: CL-45, CL-51 and CL-326 BUILT as ruled in addendum 814 and folded onto the new register row `L80 CR-ENSEMBLE-STATION` — **the station trades ONE averaged position and pays c/2 · |Δp̄| on its changes; the creation judge now judges it, its members merged at 0.95 on the development span with complete linkage, each merged member counted as the clusters it occupies; at registered costs the ensemble arm reads +0.205 where the shipped arithmetic read +0.177 (803's A\* exactly), and replayed on 110 real cells the judge passes 4 with the station against 2 with the cited point, none flipping to fail. A station pass WAITS ON AVERAGED TRADING at the forward intake, because the forward stage trades one grid point as a 0/1 signal — fault CL-348, its own cluster** (session adaptive-apex-oneclick-prod-2f, handed by Hussain through amos-assistant; 2026-10-20)
 
 **The rulings built (addendum 814, verbatim "yes, recommendation taken"):** CL-326 — the station on the averaged POSITION; R-F12-4 — the object is (A) the ensemble; CL-51 — the merge on the development span at 0.95, a merged member counting as the clusters its members occupy (R-CL-23). Pre-registration `research/R-F12-station-build.md` §0, committed cf839b3 BEFORE any measurement; one dated strike on §0.2's D0 tolerance after the first run (absolute 1e-12 sits below double rounding on BTC's equity curve; the largest relative gap was 9.3e-15), before any reading was used.
