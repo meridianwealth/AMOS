@@ -255,3 +255,251 @@ Three things this shows:
 The sealed-copy harness, PREREG.md, and round 1, round 2 and real-data outputs are kept in
 this session's scratchpad (`harness/`). The scratchpad is not in the repo. The harness's design
 is fully specified in §4-§5, so a build re-derives it under its own gate.
+
+---
+
+# PART II — the pseudo market and the capture ratio (Hussain's reframing, 2026-10-23)
+
+*Appended 2026-10-23. Part I stands as written; where Part II supersedes it, it says so.
+RS-1 was RULED "yes" (shadow measurement, gates nothing). RS-2 to RS-4 were held for this part.
+The brief, as relayed by amos-assistant, was in two messages. Hussain's words, verbatim:*
+
+> *"it doesnt necessarily have to be specific to regime. what im saying is if the way we create
+> strategies is via edge hunting and the strategy helps with capturing edge. we should then
+> create a pseudo market with that edge availability to see how well our strategies capture that
+> edge"*
+
+> *"so it shouldnt just be a case of if it captures edge but also we should have risks in place
+> to see how well it manages against those risks while capturing edge. and also see if it adds
+> any value which our current backtesting systems dont"*
+
+**Method.** Same sealed copy (HEAD 371230b, no .git, GIT_* unset, copied cache only). The
+estate's own rules were imported unchanged from the copy's `scripts/run_specifications.py`:
+`r_stretch` at its pre-registered candidate N=20, k=2.0, and `r_ts_momentum` at N=252. There
+were two further pre-registered rounds. Round 3's PREREG hash is `8f478a28…2eb2`; round 4's is
+`0e1bf21a…1485`, written after round 3 was graded and run on fresh seeds. 300 paths of 2,520
+bars per cell.
+
+## II.1 The answer in one paragraph
+
+Yes, a pseudo market can carry the edge the hunt found, and a capture ratio on it measures the
+strategy rather than the generator. But that holds only under four conditions, and each was
+found by a failure:
+
+1. **The edge is planted as a market effect keyed to an observable trigger.** A trigger at close
+   t adds drift e to the next h moves. Under that construction the edge available on every path
+   is known exactly.
+2. **The real-data background is paired with an identical path carrying no plant** (common
+   random numbers). Real returns carry their own edge of the same kind, and pairing removes it.
+3. **Capture is adjusted for exposure.** A mostly-long rule otherwise "captures" the edge without
+   timing it.
+4. **The edge is planted at the size the hunt measured.** A rule whose exit depends on price
+   captures a different share of a bigger edge.
+
+Under those conditions the estate's stretch rule takes **0.65** of the planted stretch edge
+(κ, demeaned SPY background), loses about 0.045 of it to costs at SPY's registry figure, and
+loses about 0.66 at BTC's.
+
+Two of R-CL-12's five ruled stress dials are measured by this method and by nothing in the
+estate today: delay and parameter shift, which are null on 2,659 of 2,659 judged rows. That is
+its proven addition. It did **not** catch a strategy the existing systems pass, in either form
+pre-registered (§II.7). It sits **beside** the resample test of Part I, never instead of it,
+because a pseudo market assumes the edge exists.
+
+## II.2 (1) Can the pseudo market carry exactly the hunt's edge, so the ratio measures the strategy?
+
+**The construction.** At close t, if close < mean(prior N_e closes) − k_e·sd, every move in
+t+1..t+h carries drift +e. A re-trigger extends the window rather than stacking. The plant is
+coded as a market effect, independently of any rule. The background generators all have zero
+drift:
+
+- **G17:** stationary bootstrap, block 17, of demeaned SPY.US daily returns.
+- **GN:** Normal draws with SPY's sd.
+- **GB17:** the same bootstrap on demeaned BTC-USD.
+- **GBX:** BTC-USD drawn only from blocks that start in its top-decile volatility bars.
+
+**What failed first (round 3), and why it matters.** Realised P&L divided by the planted edge
+is NOT generator-invariant:
+
+- The oracle read 1.13-1.19 on the real-data backgrounds and 1.00 on Normal (spread up to 0.62).
+- **Real SPY returns carry their own stretch-reversion.** With nothing planted, the estate rule
+  earned +0.0002 to +0.0004 per held bar on the bootstrap backgrounds, against −0.00007 on Normal.
+- A generator built from real data therefore hands the strategy a second, unplanted edge of
+  exactly the kind under test.
+
+**What holds (round 4).**
+
+| Measure | Definition | Result |
+|---|---|---|
+| exact capture C | Σ held·d / Σ d: the share of the PLANTED drift the rule was positioned for | noise-free; ORACLE 1.000 |
+| timing capture κ | (C − x)/(1 − x_o); x = rule's exposure share, x_o = oracle's | ORACLE +1.000; BUY-AND-HOLD +0.000; TREND −0.07 (G17), −0.10 (GN): **A1 PASS** |
+| paired realised capture | (P&L on the planted path − P&L on the SAME background without the plant) / Σ d | within 0.05 of C for ORACLE and STRETCH on G17, GN and GB17: **A3 PASS** |
+| κ across backgrounds | spread over G17/GN/GB17 | HALF 0.031 PASS; **STRETCH 0.102, marginal FAIL** (0.647 / 0.717 / 0.750) |
+
+The STRETCH spread is not generator attenuation. STRETCH exits when price returns to its mean,
+and how fast that happens depends on the background's volatility and dependence. A
+fixed-horizon rule (HALF) shows no spread. **Read κ on the instrument's own background**: it is
+a property of the rule in that market.
+
+**The size condition.** In round 3, STRETCH captured 0.821 of a 30 bps/bar edge and 0.883 of a
+10 bps/bar one (G5), so size moves the rule's exit. Round 4 therefore plants at the hunt's
+measured size. e = 0.0015 a bar is the grid value at which the estate rule's paired gross capture
+on G17 is 119.4 bps per round trip, nearest the hunt's median of 126.3 bps (§II.5). The hold is
+h = 9 bars, the passes' median hold.
+
+**Answer to (1): yes, under the four conditions in §II.1. Without them, no.**
+
+## II.3 (2) Is Part I's 0.33-0.53 recovery generator attenuation, and can it be calibrated away?
+
+**Yes, it is generator attenuation. For a LATENT edge it cannot be calibrated away. For a
+PLANTED trigger-keyed edge there is nothing to calibrate.**
+
+- Part I's edge lived in within-regime autocorrelation. Every seam in a block bootstrap cuts it,
+  and re-labelling the synthetic path moves bars between regimes.
+- Round 4's A4 calibrated a slower rule (momentum one bar late) by an oracle on the same
+  generated path. The ratio swung from −0.07 to −0.16 across block lengths 5, 17 and 50 (limit
+  ±0.016): **NOT CALIBRATABLE**.
+- Worse, the "oracle" for a latent edge is not definable. Plain momentum earned 2.1× the
+  regime-gated oracle on the same paths, because the generator's labels are not the true states.
+- With the trigger-keyed plant, the available edge Σd is computed exactly on each path, and
+  paired realised capture matches it (A3). **The design therefore refuses latent and HMM
+  generation for capture questions**, as Part I already recommended for the edge test.
+
+## II.4 (3) What the capture ratio tells that the resample test does not, and replace or beside
+
+The resample test (Part I §4, unconditional now that RS-2 changes, §II.6) answers: **is there an
+edge in the real history, and how large, net of cost?** The capture ratio answers a different
+question: **given the edge the hunt found, at its measured size, how much of it does this rule
+take, and where does it lose the rest?**
+
+- Exit timing: STRETCH's κ is 0.65 against the oracle's 1.00, because exiting at the mean
+  leaves a third.
+- Delay and parameter mismatch: §II.6.
+- Cost: §II.6.
+
+**Beside, never instead.** A pseudo market assumes the edge exists, so it can never say the
+edge is real. The resample can never say how much was left on the table.
+
+## II.5 (4) What "the edge the hunt found" is, concretely, in the hunt's own records
+
+Per judged row (`data/loop_state/bg_passes.jsonl`, `bg_failures.jsonl`, written by
+`scripts/loop_background.py`):
+
+- `family`, `instrument`, `interval`;
+- the rule and its pre-registered candidate, `run_specifications.GRIDS[family][1]`;
+- the screen statistic on that rule's own positions: the on/off mean difference,
+  `adaptive_apex/research/screen_core.py` `on_off`;
+- `f28.cost_dial_bps`, *"gross capture per round trip on the dev window"*;
+- the turnover the loop measured, `trips_bar`;
+- the median holding period, the regime-lag door's threshold;
+- `g3_in_sample` / `g3_out_of_sample`.
+
+For stretch_reversion on daily bars: median 126.3 bps per round trip (n = 196, IQR 65.0-170.6),
+and the three passes hold 7, 9 and 11 bars.
+
+**No regime field is needed, and none exists.** `research/edge_screen.py`: *"detects edge
+unconditionally; regime label is NOT an input here"*. No `ScreenRecord` field can carry one.
+
+**A limit, stated.** The hunt records no market effect separate from the rule. "The edge" is
+always the rule's own measurement. The plant's TRIGGER therefore has to come from the family's
+mechanism at the candidate's parameters. That makes the capture of the rule's ENTRY circular by
+construction; its EXIT, timing, delay and cost behaviour are not (κ came out 0.65, not 1). Two
+consequences:
+
+- Whether the trigger itself is the right one is answered only partly, by the parameter surface
+  (§II.6).
+- A rule cannot be scored against an edge defined by a different rule without a ruling on which
+  effect each family stands for.
+
+## II.6 (5) target_regimes, and (6) the risks, from the estate's own records
+
+**(5) target_regimes is not needed. Withdraw it.** The hunt detects edges unconditionally, and
+the pseudo market plants them unconditionally. A regime enters only if a family's mechanism is
+itself regime-conditional, and then as part of the plant's trigger, not as a field declared on
+the strategy. Part I §4.1's field and §4.3(c)'s specificity test are superseded by this. RS-1's
+ruled shadow measurement becomes Part I's resample run unconditionally, with the per-regime
+table kept as `regime_performance`'s descriptive output.
+
+**(6) The risks put into the pseudo market.** Each is sourced from a record or a cited figure,
+not invented: R-CL-12's five ruled dials, the instrument's own volatility history, and the
+estate's cited decay figure.
+
+| Risk (source) | How planted | What the strategy did (estate STRETCH, G17 unless stated) |
+|---|---|---|
+| **Delay** (R-CL-12 dial; `f28.delay_dial_bars` null on 2,659/2,659 judged rows, basis *"never measured: no delay sweep exists"*) | execution 0-4 bars late | net capture 0.640 → 0.606 at 1 bar; κ falls about 0.03 a bar. The ORACLE loses about 0.08 a bar, because its edge is concentrated early in the window. The delay dial (net capture ≤ 0) is **beyond 4 bars** at SPY cost. With h=2, one bar of delay takes C from 0.96 to 0.70 |
+| **Parameter shift** (R-CL-12 dial; `f28.parameter_dial_steps` null on 2,659/2,659: *"plateau is pass/fail only; no step count"*) | effect N_e ∈ {20,30,50} × k_e ∈ {1.5,2.0,2.5}, rule fixed | κ peaks at the matched effect (0.647) and falls to 0.467 at N_e=50, k_e=1.5. The surface IS the parameter dial |
+| **Cost** (registry; R-CL-12 cost dial) | SPY round trip 8.1 bps, twice that, and BTC 160 bps | cost drag 0.045 → 0.089 at twice the cost; at BTC 160 bps it takes 0.661 of the edge, leaving +0.253 |
+| **Volatility shock** (the instrument's own top-decile volatility windows) | GBX against GB17 | κ 0.75 → 0.79. Capture holds; drawdowns are larger for every rule, the oracle included |
+| **Edge decay** (McLean & Pontiff's −58% post-publication, cited in `research/edge_decay.py`) | e(t) falls linearly to 0.42·e | `edge_decay.trend` flags MATERIAL on 162 of 300 paths; measured decline 0.32 against 0.34 planted |
+| **Bad luck** (R-CL-12 dial: the resampled drawdown) | every path | max drawdown p95 and worst 20-bar loss p05, per rule and per stress |
+
+**How risk management is scored while the strategy still captures the edge:** as a pair per
+stress, never one number. The pair is κ or net capture, beside drawdown p95 and the worst
+20-bar loss. That follows the estate's own rule against an overall number. The risk-management
+twin was STRETCH with a stop at entry·exp(−3·sd20), chosen a priori. What the pair showed:
+
+- **Where the pair discriminated:** at BTC's registry cost the stop's extra trades take its net
+  capture from +0.253 (no stop) to **−0.221**. The stop is net harmful at that cost, and the
+  pair shows it.
+- **Where it did not:** **A5 FAILED.** Drawdown p95 on the vol-shock set was 4.10 ± 0.17 with
+  the stop and 4.07 ± 0.12 without, indistinguishable. Over a 10-year zero-drift high-volatility
+  path, maximum drawdown is dominated by exposure to the background's own walk, not by the rule's
+  risk control.
+- **Not done:** a per-trade adverse-excursion measure (the loss while each position is held) is
+  the measure that would isolate a stop. It was **not built or tested here** and is listed as
+  open, not claimed.
+
+## II.7 (7) What this adds to the existing backtesting systems, and what it does not
+
+| Existing system | What it answers | The question it cannot answer |
+|---|---|---|
+| Library backtest and the judge (DSR, KC1-KC3 doors) | Did this rule, on this history, earn more than its deflated trial count allows? | How much of an edge known to be there does the rule take? It cannot tell "no edge" from "edge present, captured badly" |
+| KC4 / Hansen SPA | Is this candidate better than every configuration compared in the same act? | The same. It ranks rules on one history and never against an edge of known size |
+| `monte_carlo.path_risk` | The drawdown distribution of the REALISED returns | Anything that did not happen: a delay, a parameter shift or a decay cannot be resampled into returns that never contained it |
+| The forward stage | Real costs and real delay, eventually | It answers them slowly: the binding constraint recorded on 2026-09-23 was six trades in twenty-two days |
+| R-CL-12's five dials on F28 | Cost, regime lag and bad luck are filled | **Delay and parameter are null on every judged row**, so `forward_feedback`'s *"first dial crossed"* attribution can never name either |
+
+**What is proven to be added:**
+
+- The two unmeasured dials, delay and parameter. The pseudo market produces both, per rule, at
+  the hunt's size (§II.6).
+- The capture decomposition: entry or exit timing, delay, cost.
+
+**What was NOT proven**, in the form pre-registered:
+
+- **D1, the delay-fragile plant: FAIL.** The existing check (PSR ≥ 0.95 on the zero-delay net
+  series) passed on 99.7% of paths. But one bar of delay still left net capture at +0.678, so the
+  plant was not fragile enough to be "caught". The method measured the delay cost, about 0.29 of
+  the edge per bar at h=2, but no strategy flipped from pass to fail.
+- **D2, the exposure masquerade: existing systems already catch it.** The trend rule made money
+  on 86% of paths with κ −0.07, but trailed buy-and-hold on 95% of paths, which is KC1's
+  comparison. Nothing added there.
+
+**Answer to (7):** it adds the two dials and the capture decomposition, and it is the only tool
+in the estate that measures them. It has not been shown to overturn a pass the existing systems
+give. That is said plainly rather than argued.
+
+## II.8 Remaining gaps
+
+1. **Price-exit rules read κ per background** (STRETCH spread 0.10). Report κ on the
+   instrument's own history, never one κ for a family.
+2. **The trigger comes from the rule's own family at its candidate parameters**, so entry capture
+   is circular (§II.5). Scoring a rule against an edge defined by a different rule needs a
+   ruling on which effect each family stands for.
+3. **Latent edges cannot be planted** in a way a capture ratio can read (§II.3). Only families
+   whose mechanism can be written as a trigger qualify.
+4. **Drawdown over a long path does not isolate risk management** (A5). Per-trade adverse
+   excursion is untested.
+5. **Only stretch_reversion was planted.** Each family needs its own trigger form, written from
+   its mechanism (`family_mechanism.FAMILY_MECHANISM`) before it is run.
+6. **Single instrument, daily bars, three backgrounds.** Cross-instrument and intraday are
+   untested.
+
+## II.9 Evidence
+
+The harness files in this session's scratchpad: `regime_sim_r3.py`, `regime_sim_r4.py`,
+`r4_latent.py`, the analysers, `round3_results.txt`, `round4_results.txt`,
+`round4_costfix.txt`, `round4_latent.txt`, and PREREG.md with both hashes. Round 4's first
+"paired net" figures cancelled costs between the paired paths. The cost-drag figures above are
+recomputed from the same run (`round4_costfix.txt`), an analysis correction made after grading
+and labelled as such.
