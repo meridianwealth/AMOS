@@ -199,3 +199,64 @@ def test_assign_hands_an_unheld_cluster_adds_to_its_own_and_refuses_anothers(tmp
         RR.assign("CL-3", addendum=1, by="t", on="2026-10-17", session="prod-b", root=root, cluster="F-X")
     assert RR.assign("CL-4", addendum=1, by="t", on="2026-10-17", session=None, root=root,
                      cluster="F-Y").state == "UNASSIGNED"
+
+
+# ------------------------------------------------------------- CL-382: which quote is the row's
+#: Shapes of addenda 863, 864 and 851 (2026-10-23): two rulings on one RULINGS line, and a
+#: question italicised before the answer. Before CL-382 every RULINGS hit took the block's
+#: FIRST *"..."*, so each of these bound the wrong answer and the sitting released the row.
+TWO_ANSWERS = (
+    "## Addendum 99002 — fixture\n\n**Ruling 1.** His answer: *\"leave it\"*.\n\n"
+    "**Ruling 2.** His ruling: *\"yes\"*.\n\n"
+    "RULINGS: CL-368 RULED by Hussain, *\"yes\"* (option A); the rotation answered *\"leave it\"*; "
+    "none self-resolved.\nFILES: none.\n")
+QUESTION_FIRST = (
+    "## Addendum 99003 — fixture\n\nAsked *\"Do you rule (A)?\"*, Hussain answered *\"yes\"*.\n\n"
+    "RULINGS: CL-368 RULED by Hussain, *\"yes\"* (option A); none self-resolved.\nFILES: none.\n")
+TWO_RULED = (
+    "## Addendum 99004 — fixture\n\nprose\n\n"
+    "RULINGS: R-SP-3 RULED by Hussain, *\"yes\"* (CL-321, a); R-F74-5 RULED by Hussain, "
+    "*\"A' abd s1 approved\"* (CL-322, A' and S1); none self-resolved.\nFILES: none.\n")
+#: As RULED (addendum 870): a quote-less segment is refused when the RULINGS segments carry two
+#: or more distinct quotes. A second quote in the PROSE alone does not refuse: measured, that
+#: wider rule would refuse 20 of 25 past quote-less rulings and re-queue rows on the sitting.
+AMBIGUOUS = (
+    "## Addendum 99005 — fixture\n\nOn CL-401 he said *\"yes\"*.\n\n"
+    "RULINGS: CL-401 RULED by Hussain, verbatim above; CL-402 RULED by Hussain, *\"no, wait\"*; "
+    "CL-403 RULED by Hussain, *\"yes\"*; none self-resolved.\nFILES: none.\n")
+
+
+def test_a_ruled_segment_binds_its_own_quote_not_the_blocks_first():
+    assert RR.ledger_rules(TWO_ANSWERS, "CL-368")[0].quote == "yes"
+
+
+def test_an_italicised_question_before_the_answer_is_not_bound():
+    assert RR.ledger_rules(QUESTION_FIRST, "CL-368")[0].quote == "yes"
+
+
+def test_two_rulings_on_one_line_each_bind_their_own_quote():
+    assert RR.ledger_rules(TWO_RULED, "CL-321")[0].quote == "yes"
+    assert RR.ledger_rules(TWO_RULED, "CL-322")[0].quote == "A' abd s1 approved"
+    rows = RR.ruled_rows(TWO_RULED)
+    assert (rows["CL-321"].quote, rows["CL-322"].quote) == ("yes", "A' abd s1 approved")
+
+
+def test_a_segment_with_no_quote_keeps_the_blocks_one_quote():
+    """The twin: one quote in the block, none in the segment (the BLOCK fixture's shape) binds as before."""
+    assert RR.ledger_rules(BLOCK, "CL-279")[0].quote == "yes, do it"
+    assert RR.ruled_rows(BLOCK)["CL-279"].quote == "yes, do it"
+
+
+def test_a_segment_with_no_quote_among_two_distinct_quotes_is_refused_never_guessed():
+    hit = RR.ledger_rules(AMBIGUOUS, "CL-401")[0]
+    assert hit.quote == "" and hit.quote_refused
+    assert RR.ledger_rules(AMBIGUOUS, "CL-402")[0].quote == "no, wait"
+    rows = RR.ruled_rows(AMBIGUOUS)
+    assert "CL-401" not in rows and rows["CL-402"].quote == "no, wait"
+
+
+def test_the_real_ledger_binds_the_ruled_quotes_of_863_864_and_851():
+    led = (REPO / "MILESTONE_LEDGER.md").read_text(encoding="utf-8")
+    assert RR.ledger_rules(led, "CL-368", addendum=863)[0].quote == "yes"
+    assert RR.ledger_rules(led, "CL-368", addendum=864)[0].quote == "yes"
+    assert RR.ledger_rules(led, "CL-322", addendum=851)[0].quote == "A' abd s1 approved"

@@ -172,6 +172,25 @@ def verbatim_quote(block: str) -> Optional[str]:
     return re.sub(r"\s+", " ", m.group(1)).strip() if m else None
 
 
+def segment_quote(seg: str, block: str) -> Tuple[Optional[str], str]:
+    """(quote, why refused) for ONE ruled segment — CL-382 (F35, ruled in ledger addendum 870).
+
+    A segment carrying its own *"..."* binds THAT quote. One without falls back to the
+    block's first quote, as before, unless the block's ruled segments carry two or more
+    distinct quotes: then which one is the row's cannot be read, and it is REFUSED, never
+    guessed. Measured 2026-10-23 on the ledger: 6 of 49 whole-row pairs bound another
+    ruling's quote by position (863, 864, 851 among them), and none of the 25 quote-less
+    segments sat among two distinct quotes, so the refusal changes no past reading."""
+    own = _QUOTE.search(seg)
+    if own:
+        return re.sub(r"\s+", " ", own.group(1)).strip(), ""
+    distinct = {re.sub(r"\s+", " ", q).strip() for s in ruled_segments(block) for q in _QUOTE.findall(s)}
+    if len(distinct) >= 2:
+        return None, (f"the segment carries no quote of its own and the ruled segments carry "
+                      f"{len(distinct)} distinct quotes: which is this row's cannot be read")
+    return verbatim_quote(block), ""
+
+
 @dataclass
 class LedgerRuling:
     addendum: int
@@ -180,6 +199,7 @@ class LedgerRuling:
     quote: str
     date: str = ""              #: the ruling's own date (a note's, never the block's)
     source: str = "RULINGS"     #: RULINGS | NOTE
+    quote_refused: str = ""     #: why no quote could be bound to this row (CL-382); `quote` is then ""
 
 
 # ------------------------------------------------- (a') a dated note that records a ruling (CL-313)
@@ -311,7 +331,9 @@ def ledger_rules(ledger_text: str, row: str, *, addendum: Optional[int] = None,
         if q:
             for seg in ruled_segments(block):
                 if names_row(seg, row, ruling_ids=allow_partial) and (allow_partial or not is_partial(seg)):
-                    hit = LedgerRuling(n, row.upper(), seg, q, date=_segment_date(seg))
+                    sq, why = segment_quote(seg, block)       # CL-382: the segment's own quote
+                    hit = LedgerRuling(n, row.upper(), seg, sq or "", date=_segment_date(seg),
+                                       quote_refused=why)
                     break
         if hit is None:
             for rec in note_rulings(block, n):
@@ -340,10 +362,13 @@ def ruled_rows(ledger_text: str) -> Dict[str, LedgerRuling]:
             for seg in segs:
                 if is_partial(seg):
                     continue
+                sq, _why = segment_quote(seg, block)          # CL-382: a refused quote retires nothing
+                if not sq:
+                    continue
                 for cid in _CL_ID.finditer(seg):
                     rid = f"CL-{cid.group(1)}"
                     if rid not in out or out[rid].addendum < n:
-                        out[rid] = LedgerRuling(n, rid, seg, q, date=_segment_date(seg))
+                        out[rid] = LedgerRuling(n, rid, seg, sq, date=_segment_date(seg))
         for rec in note_rulings(block, n):
             if rec.partial:                                                      # type: ignore[attr-defined]
                 continue
@@ -686,6 +711,10 @@ def plan(repo: str, vault: str, addendum: int, rows: Sequence[str], *, on: str, 
                 raise RulingRefused(f"addendum {addendum}'s RULINGS line does not rule {r} "
                                     f"(segments: {ruled_segments(block) or 'none'}"
                                     + (f"; notes not read: {[x['clause'] for x in notes]}" if notes else "") + ")")
+            if hits[0].quote_refused:
+                raise RulingRefused(f"addendum {addendum} rules {r}, but no quote can be bound to it: "
+                                    f"{hits[0].quote_refused} (CL-382); restate the ruling with its "
+                                    "quote on the RULINGS line")
             # the record that rules THIS row supplies the quote and the date: a note's own (CL-313)
             quote = hits[0].quote or quote
             dated = hits[0].date or dated

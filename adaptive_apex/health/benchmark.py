@@ -997,6 +997,7 @@ FAULT_CLASS: Dict[str, str] = {
     # disagree about what is learning
     "CL-381": "K05",
     "CL-382": "K05",
+    "CL-384": "K05",
     # test identity compared as text, so an environment property (repository
     # size) flips it; no planter needed
     "CL-383": "K00:design",

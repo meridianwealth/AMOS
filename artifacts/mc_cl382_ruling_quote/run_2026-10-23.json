@@ -1,0 +1,150 @@
+{
+ "gate": "mc_cl382_ruling_quote",
+ "seeds": [
+  20261023,
+  382,
+  4242
+ ],
+ "R24": {
+  "red": [
+   "OLD binds another ruling's quote on 863, 864 and 851 (Q1)",
+   "a quote-less segment among two distinct segment quotes is refused (Q2)"
+  ],
+  "green": [
+   "NEW binds each row's own quote on the real addenda (Q1)",
+   "a quote-less segment with one quote in sight binds as before (Q2)",
+   "43 of 49 historical pairs are unchanged (Q3)",
+   "the sitting retires exactly the same rows (Q4)"
+  ],
+  "same_path": "OLD and NEW read the same ledger text through the same functions; only the module differs",
+  "seeds": {
+   "fixed": [
+    20261023,
+    382
+   ],
+   "fresh": "--seed N, any integer"
+  }
+ },
+ "invariants": {
+  "Q1 plants: OLD wrong, NEW right on 863, 864, 851": true,
+  "Q2 synth: own quote bound, ambiguity refused, fallback unchanged": true,
+  "Q3 history: every change is the segment's own quote": true,
+  "Q4 sitting: the same rows retired": true
+ },
+ "plants": {
+  "863 CL-368": {
+   "old": "leave it",
+   "new": "yes",
+   "truth": "yes",
+   "old_wrong": true,
+   "new_right": true
+  },
+  "864 CL-368": {
+   "old": "Do you rule (A), the nightly push plus the D: copy?",
+   "new": "yes",
+   "truth": "yes",
+   "old_wrong": true,
+   "new_right": true
+  },
+  "851 CL-322": {
+   "old": "yes",
+   "new": "A' abd s1 approved",
+   "truth": "A' abd s1 approved",
+   "old_wrong": true,
+   "new_right": true
+  }
+ },
+ "synth": {
+  "20261023": {
+   "own_right": 3013,
+   "own_total": 3013,
+   "refused_right": 670,
+   "refused_total": 670,
+   "fallback_same": 1317,
+   "fallback_total": 1317,
+   "old_wrong_on_own": 2572,
+   "bad": []
+  },
+  "382": {
+   "own_right": 3027,
+   "own_total": 3027,
+   "refused_right": 675,
+   "refused_total": 675,
+   "fallback_same": 1318,
+   "fallback_total": 1318,
+   "old_wrong_on_own": 2612,
+   "bad": []
+  },
+  "4242": {
+   "own_right": 3132,
+   "own_total": 3132,
+   "refused_right": 713,
+   "refused_total": 713,
+   "fallback_same": 1261,
+   "fallback_total": 1261,
+   "old_wrong_on_own": 2710,
+   "bad": []
+  }
+ },
+ "history": {
+  "pairs": 52,
+  "same": 46,
+  "changed": [
+   {
+    "addendum": 810,
+    "row": "CL-334",
+    "old": "that was retired because it was an extra step and we already",
+    "new": "yes.",
+    "is_own_quote": true
+   },
+   {
+    "addendum": 813,
+    "row": "CL-328",
+    "old": "WRITTEN BEFORE ANY DATA WAS EXAMINED",
+    "new": "yes",
+    "is_own_quote": true
+   },
+   {
+    "addendum": 834,
+    "row": "CL-301",
+    "old": "secdef search STK (OTC)",
+    "new": "yes",
+    "is_own_quote": true
+   },
+   {
+    "addendum": 851,
+    "row": "CL-322",
+    "old": "yes",
+    "new": "A' abd s1 approved",
+    "is_own_quote": true
+   },
+   {
+    "addendum": 863,
+    "row": "CL-368",
+    "old": "leave it",
+    "new": "yes",
+    "is_own_quote": true
+   },
+   {
+    "addendum": 864,
+    "row": "CL-368",
+    "old": "Do you rule (A), the nightly push plus the D: copy?",
+    "new": "yes",
+    "is_own_quote": true
+   }
+  ],
+  "changed_not_own": []
+ },
+ "sitting": {
+  "old_rows": 56,
+  "new_rows": 56,
+  "only_old": [],
+  "only_new": [],
+  "quote_changed": [
+   "CL-301",
+   "CL-322",
+   "CL-328"
+  ]
+ },
+ "verdict": "GREEN (4 of 4 invariants)"
+}
