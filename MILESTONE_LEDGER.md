@@ -89489,12 +89489,16 @@ RULINGS: none asked; four self-resolved, PROVISIONAL, break-tested, in force awa
 - R-CL378-4: a stale exemption is NAMED in the sealed record, not failed (the cl243 writers wrote in 2 of 4 runs of one code).
 
 LEFTOVERS:
-- the 57 exempted polluters — `FAULT CL-386` `FAULT CL-333` `FAULT CL-387` `FAULT CL-389`
-- a root-level source the record-writer census flags cannot be declared — `FAULT CL-390`
-- the write fence refuses a long-path-prefixed write inside its own root — `FAULT CL-391`
+- ~~the 57 exempted polluters — FAULT CL-386 FAULT CL-333 FAULT CL-387 FAULT CL-389~~ (retagged 2026-10-23 by prod-18: FAULT and PROVISIONAL are not hand-off tags) — `LIMIT — one line per fault below`
+- the 41 paper-test decision-log writers — `CL-386`
+- the 14 vintage-ledger writers — `CL-333`
+- the creation loop's data-gate state writers — `CL-387`
+- the order-dependent park-store writer — `CL-389`
+- a root-level source the record-writer census flags cannot be declared — ~~FAULT CL-390~~ (retagged 2026-10-23 by prod-18: FAULT and PROVISIONAL are not hand-off tags) — `CL-390`
+- the write fence refuses a long-path-prefixed write inside its own root — ~~FAULT CL-391~~ (retagged 2026-10-23 by prod-18: FAULT and PROVISIONAL are not hand-off tags) — `CL-391`
 - a test passing vacuously on both roots is invisible to a two-root diff — `LIMIT — measured by no leg`
 - a non-Python child's write is unmediated — `LIMIT — PEP 578`
 - the release gate reaches the guard only at the next adoption — `LIMIT — adoption is Hussain's`
-- R-CL378-1 to R-CL378-4 — `PROVISIONAL R-CL378-1` `PROVISIONAL R-CL378-2` `PROVISIONAL R-CL378-3` `PROVISIONAL R-CL378-4`
+- R-CL378-1 to R-CL378-4 — ~~PROVISIONAL R-CL378-1 PROVISIONAL R-CL378-2 PROVISIONAL R-CL378-3 PROVISIONAL R-CL378-4~~ (retagged 2026-10-23 by prod-18: FAULT and PROVISIONAL are not hand-off tags) — `LIMIT — provisional, in force awaiting presentation; see the RULINGS line`
 
 FILES: `conftest.py`, `adaptive_apex/governance/suite_store_guard.py`, `adaptive_apex/governance/suite_lanes.py`, `adaptive_apex/governance/sealed_suite.py`, `adaptive_apex/governance/suite_compare.py`, `adaptive_apex/governance/gate_report.py`, `tools/sealed_suite.py`, `tests/test_suite_store_guard.py`, `tests/test_suite_lanes.py`, `tests/test_suite_compare.py`, `tests/live_state_tests.json`, `tests/live_store_exemptions.json`, `scripts/mc_cl378_sealed_suite.py`, `research/R-CL378-sealed-suite.md`, `artifacts/mc_cl378_sealed_suite/run_2026-10-23.json`, `artifacts/mc_cl378_sealed_suite/run_2026-10-23_green.json`, `tools/fold_pending/F106_sealed_suite_vault.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `CLAUDE.md`; vault `05-build/open-items.md`.
