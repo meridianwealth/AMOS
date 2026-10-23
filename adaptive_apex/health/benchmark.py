@@ -996,6 +996,7 @@ FAULT_CLASS: Dict[str, str] = {
     # CR-007's signed conditions and l_emitter.learned_gate's key check
     # disagree about what is learning
     "CL-381": "K05",
+    "CL-382": "K05",
     # test identity compared as text, so an environment property (repository
     # size) flips it; no planter needed
     "CL-383": "K00:design",
