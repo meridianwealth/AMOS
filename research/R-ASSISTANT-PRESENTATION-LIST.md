@@ -401,3 +401,9 @@ Assignment 2026-10-20: F83-FEE-LADDER-TEST-DATE (CL-283, a test hard-coded to a 
 - 2026-10-23 (amos-assistant): R-F98-1 RATIFIED by Hussain, "a is approved" (flush before the rename); to be recorded with R-F98-2 and R-CL351-1/2.
 
 - 2026-10-23 (amos-assistant): R-F98-1, R-F98-2 with R-CL351-1, R-CL351-2 RATIFIED, addendum 856. Next: R-F12-B1.
+
+- 2026-10-23 (amos-assistant): R-F12-B1 RATIFIED by Hussain, "yes" (complete linkage); to be recorded with B3 and B4.
+
+- 2026-10-23 (amos-assistant): R-F12-B3 RATIFIED by Hussain, "yes" (the four readings); to be recorded with B4.
+
+- 2026-10-23 (amos-assistant): R-F12-B1, B3, B4 RATIFIED, addendum 857.
