@@ -841,8 +841,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "8ae7f9b1c331beac637df48fb52e88286adb65ca"~~   # its pin, struck 2026-10-23 by the F35 + F104 folds below
 #: ~~UNFOLDED_CL_BASELINE = 41~~   # 2026-10-23 by the F35 and F104 folds (prod-07, addenda 876 and 877; -2 +1: CL-382 FIXED in F35 and CL-368 folded onto L52 CR-LIVE-STORES; CL-385 logged OPEN by prod-f7 through the door into F112) MEASURED with tools/ratchet_pin.py at vault f588b1b (43 against repo HEAD's dispositions, which do not yet carry the two) and by this file's equality test on the folds' own dispositions: 41
 #: ~~UNFOLDED_CL_VAULT = "f588b1b406049be432598b6ef27a61ce8c3af489"~~   # its pin, struck 2026-10-23 by the F108 fold below
-UNFOLDED_CL_BASELINE = 40   # 2026-10-23 by the F108 fold (prod-f7, addendum 878; -1 +0: CL-379 folded onto L83 CR-ENVIRONMENT-PINS) MEASURED with tools/ratchet_pin.py at vault 56d63a5 on this fold's dispositions: 40
-UNFOLDED_CL_VAULT = "56d63a5ae5a55e3b2b88a9977aaab564d66f25b0"
+#: ~~UNFOLDED_CL_BASELINE = 40~~   # 2026-10-23 by the F108 fold (prod-f7, addendum 878; -1 +0: CL-379 folded onto L83 CR-ENVIRONMENT-PINS) MEASURED with tools/ratchet_pin.py at vault 56d63a5 on this fold's dispositions: 40
+#: ~~UNFOLDED_CL_VAULT = "56d63a5ae5a55e3b2b88a9977aaab564d66f25b0"~~   # its pin, struck 2026-10-23 by the CL-388 re-pin below
+UNFOLDED_CL_BASELINE = 41   # 2026-10-23 re-pinned by prod-07 (+1, no fold: CL-388 logged OPEN through the door into F91, found closing F35) MEASURED with tools/ratchet_pin.py at vault f384b36: left none, arrived CL-388
+UNFOLDED_CL_VAULT = "f384b36758337de8b4614335e27da3a98b674f5f"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
