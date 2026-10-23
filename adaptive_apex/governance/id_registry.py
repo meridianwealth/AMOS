@@ -1886,6 +1886,11 @@ CL_DISPOSITION: dict = {
     # gate, the benchmark class check and the door tests read at the ratchet pin;
     # the CL-335 class, so onto CL-335's row
     "342": "CR-SESSION-ACCOUNTABILITY",
+    # F27 FAULT-INTAKE (2026-10-23, prod-49; handed by Hussain in session):
+    # CL-363 FIXED in 95e251d - one register read per door call and per cluster
+    # view (`fold_clusters.one_read`), the door proposes once; the intake door's
+    # own row, so onto CL-117's
+    "363": "CR-FAULT-INTAKE",
 }
 
 

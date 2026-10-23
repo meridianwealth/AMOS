@@ -1,0 +1,176 @@
+{
+ "R24": {
+  "green": [
+   "the built route on S0 and S3: identical surfaces and proposals to the pre-fold route, one register read per proposal and per door call, six concurrent doors inside 120 s on the re-rendered register, the fresh id after an interleaved write, one snapshot per proposal"
+  ],
+  "red": [
+   "P1: fold_clusters.row_modules ignores the index it is handed - the proposal must read the register once per cluster again (I2 RED)",
+   "P2: the built route is handed an index of a DIFFERENT register - the equivalence leg must see the difference (I1 RED)",
+   "P3: the door issues the id read BEFORE its lock - a row written between proposal and lock is duplicated (I4 RED)",
+   "P4: P1's patch while the register changes part-way through a proposal - the built route mixes two snapshots (I5 RED)"
+  ],
+  "same_path": "fault_intake.propose_clusters and tools/log_fault.run over private copies of the same registers; plant and twin differ only by the planted patch",
+  "seeds": {
+   "fixed": [
+    "none drawn: the registers, the planted render and the planted rows are fixed text"
+   ],
+   "fresh": "the run day's live registers, copied"
+  }
+ },
+ "base": "2bc3a442",
+ "fresh": {
+  "duplicate": false,
+  "error": "",
+  "ids_from_start": [
+   367,
+   368
+  ],
+  "peer_id": 367,
+  "rc": 0
+ },
+ "invariants": {
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": true,
+  "I5": true
+ },
+ "plants": {
+  "P1": {
+   "detail": {
+    "reads_per_proposal": 102,
+    "reads_with_clusters_doubled": 203,
+    "seconds_per_index": 0.314
+   },
+   "red": true
+  },
+  "P2": {
+   "detail": {
+    "open_surface_differences": [],
+    "proposal_differences": [],
+    "surface_differences": [
+     "F01-JUDGE-VALIDATION-SET"
+    ]
+   },
+   "red": true
+  },
+  "P3": {
+   "detail": {
+    "duplicate": true,
+    "error": "",
+    "ids_from_start": [
+     367,
+     367
+    ],
+    "peer_id": 367,
+    "rc": 0
+   },
+   "red": true
+  },
+  "P4": {
+   "detail": {
+    "built_one_snapshot": false,
+    "built_route": [
+     "F103-CACHE-PAIR-JOINT-READ"
+    ],
+    "early": "F01-JUDGE-VALIDATION-SET",
+    "late": "F103-CACHE-PAIR-JOINT-READ",
+    "old_mixed": true,
+    "old_route": [
+     "F103-CACHE-PAIR-JOINT-READ"
+    ],
+    "pure_a": [],
+    "pure_b": [
+     "F01-JUDGE-VALIDATION-SET",
+     "F103-CACHE-PAIR-JOINT-READ"
+    ]
+   },
+   "red": true
+  }
+ },
+ "plants_run": 4,
+ "skew": {
+  "built_one_snapshot": true,
+  "built_route": [],
+  "early": "F01-JUDGE-VALIDATION-SET",
+  "late": "F103-CACHE-PAIR-JOINT-READ",
+  "old_mixed": true,
+  "old_route": [
+   "F103-CACHE-PAIR-JOINT-READ"
+  ],
+  "pure_a": [],
+  "pure_b": [
+   "F01-JUDGE-VALIDATION-SET",
+   "F103-CACHE-PAIR-JOINT-READ"
+  ]
+ },
+ "states": {
+  "S0": {
+   "concurrent": {
+    "earlier_lines_kept": true,
+    "exit_codes": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "ids_contiguous": true,
+    "wall_seconds": 0.9
+   },
+   "cost": {
+    "reads_per_proposal": 1,
+    "reads_with_clusters_doubled": 1,
+    "seconds_per_index": 0.329
+   },
+   "door": {
+    "dry_run_rc": 0,
+    "reads_per_door_dry_run": 1
+   },
+   "equivalence": {
+    "clusters": 101,
+    "old_reads_for_all_surfaces": 303,
+    "old_seconds": 97.37,
+    "open_surface_differences": [],
+    "proposal_differences": [],
+    "rows_replayed": 362,
+    "surface_differences": []
+   }
+  },
+  "S3": {
+   "concurrent": {
+    "earlier_lines_kept": true,
+    "exit_codes": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "ids_contiguous": true,
+    "wall_seconds": 2.0
+   },
+   "cost": {
+    "reads_per_proposal": 1,
+    "reads_with_clusters_doubled": 1,
+    "seconds_per_index": 1.413
+   },
+   "door": {
+    "dry_run_rc": 0,
+    "reads_per_door_dry_run": 1
+   },
+   "equivalence": {
+    "clusters": 101,
+    "old_reads_for_all_surfaces": 303,
+    "old_seconds": 517.41,
+    "open_surface_differences": [],
+    "proposal_differences": [],
+    "rows_replayed": 362,
+    "surface_differences": []
+   }
+  }
+ },
+ "verdict": "GREEN: 5 of 5 invariants, 4 of 4 plants RED"
+}
