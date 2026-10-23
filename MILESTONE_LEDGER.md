@@ -89074,7 +89074,7 @@ LEFTOVERS:
 - a crash between the ledger append and its claim leaves that row UNATTRIBUTED `LIMIT — named by the reader, never guessed`
 - the nightly still grades from the working copy; this fold names its bytes, it does not prevent them `LIMIT — R-CL244-10 cutover, Hussain's`
 - the trial pool and the creation progress rows still carry no code id `LIMIT — split step 5's writer census; RunRecorder serves them unchanged`
-- R-F107-1, R-F107-2 and R-F107-3 `PROVISIONAL R-F107-1`
+- ~~R-F107-1, R-F107-2 and R-F107-3 PROVISIONAL R-F107-1~~ `LIMIT — struck 2026-10-23 by prod-c5: PROVISIONAL is not a LEFTOVERS tag; the three provisionals are carried on this addendum's RULINGS line, sent to amos-assistant`
 
 FILES: `adaptive_apex/governance/run_identity.py`, `adaptive_apex/governance/locked_append.py`, `adaptive_apex/health/ledger.py`, `adaptive_apex/health/receipt_identity.py`, `adaptive_apex/reporting/crew_projection.py`, `scripts/run_health_checker.py`, `tools/receipt_code.py`, `tests/test_run_identity.py`, `research/R-F107-code-identity.md`, `scripts/mc_f107_code_identity.py`, `adaptive_apex/governance/gate_report.py` (its two write sites declared), `tools/fold_pending/F107_code_identity_vault.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `.gitignore` (the two new evidence stores spliced into the generated block), `CLAUDE.md` (one pointer); vault `05-build/open-items.md`.
 
@@ -89093,6 +89093,8 @@ FILES: `adaptive_apex/governance/run_identity.py`, `adaptive_apex/governance/loc
 
 RULINGS: none new; R-F107-1, R-F107-2 and R-F107-3 are as above, sent to amos-assistant with the hand-off.
 FILES: `adaptive_apex/governance/run_identity.py`, `tests/test_run_identity.py` (44ba4690); MILESTONE_LEDGER.md (this note).
+
+*Dated note under addendum 866, 2026-10-23 (prod-c5):* the hand-off check (L) read one LEFTOVERS bullet as untagged, `PROVISIONAL R-F107-1` not being one of its tags; the bullet is struck in place with a dated `LIMIT` tag saying why. The three provisionals stand on the RULINGS line above, unchanged, and were sent to amos-assistant with the hand-off.
 
 ## Addendum 867 — F22 `HARNESS-HYGIENE`, sixth fold: CL-383 FIXED and folded onto `L48 CR-HARNESS-HYGIENE` — **three done-index tests compared a commit by its ABBREVIATION and read red on repository SIZE alone; they now compare by identity, resolved by git**; and R-CL244-12 solved for presentation, CL-370 prepared (session adaptive-apex-oneclick-prod-2f, handed by Hussain in session, "let 2f solve f22 fully"; 2026-10-23)
 
