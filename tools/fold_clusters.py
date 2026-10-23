@@ -737,7 +737,7 @@ CLUSTERS = (
     Cluster(
         key="F35-SITTING-RULING-ROUTE",
         mechanism="`adaptive_apex/alerts/rulings.py` routes a fault row to the rulings sitting on `\"YES\" in needs.upper()`, a substring, so conditional rulings are mis-routed in both directions",
-        rows=("132", "196", "231", "307", "313", "354", "382", "384"),
+        rows=("132", "196", "231", "307", "313", "354", "382"),
         files=("adaptive_apex/alerts/rulings.py",),
         tier=2,
         note="Logged by the F27 fold, which found it while measuring what the intake door must enforce. The door refuses the ambiguous shapes on new rows; the two existing rows (CL-43, CL-128) and the reader are this cluster's. It is Hussain's queue: read the sitting's own tests before changing what it routes.",
@@ -1322,6 +1322,14 @@ CLUSTERS = (
         files=("adaptive_apex/reporting/l_emitter.py", "tests/test_l_emitter.py", "tests/test_receipts_chain.py"),
         tier=3,
         note="found by F22's CL-357 fold, 2026-10-23; a ruling first (Needs a ruling YES), then the gate and its two pins change together as one ruled act DECLINED PROPOSALS at intake — F22-HARNESS-HYGIENE: F22's mechanism is harnesses that contaminate what they measure; this is a published learning claim not held to its signed contract - CL-357's test repair shares only the file.",
+    ),
+    Cluster(
+        key="F111-RULING-QUOTE-FALLBACK",
+        mechanism="`adaptive_apex/governance/ruling_record.py` `segment_quote` falls back to the addendum's FIRST quote for a RULINGS segment with none of its own when the other quotes sit in the prose, so a non-answer can be bound as Hussain's ruling (5 old addenda measured)",
+        rows=("384",),
+        files=("adaptive_apex/governance/ruling_record.py", "tests/test_record_ruling.py", "scripts/mc_cl382_ruling_quote.py"),
+        tier=3,
+        note="moved out of F35 by Hussain's ruling (ledger addendum 873, option a) so the ruled CL-382 fix could close; logged by prod-07 at the CL-382 fold; a ruling first (Needs a ruling YES: widen the refusal, keep the fallback, or refuse from a dated cut), researched and break-tested before it is presented",
     ),
 )
 
