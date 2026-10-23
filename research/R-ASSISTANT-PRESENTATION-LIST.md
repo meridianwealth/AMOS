@@ -439,3 +439,5 @@ Assignment 2026-10-20: F83-FEE-LADDER-TEST-DATE (CL-283, a test hard-coded to a 
 - 2026-10-23 (amos-assistant): R-F105-1..5 and R-F107-1..3 RATIFIED by Hussain, "approving all provisionals for f105 and f107", addendum 872; CL-368 cell written by the fixed writer (vault 0123373). F106 and F108 handed by Hussain to sessions he has not named to me yet.
 
 - 2026-10-23 (amos-assistant): moving CL-384 to its own cluster RULED by Hussain, "yes" (option a), addendum 873; CL-384 itself not ruled. F106 recorded to prod-18, F108 to prod-f7 on his hands.
+
+- 2026-10-23 (amos-assistant): F109 / CL-367 (second Windows account) option (A) with compensations 1 to 3 RULED by Hussain, "recommendation taken", addendum 874; account split deferred; he hands the build.
