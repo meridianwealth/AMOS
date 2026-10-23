@@ -993,6 +993,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the door's healthy draft held in the gate and in the test, no longer the
     # same; plant: a door rule the gate's draft does not satisfy
     "CL-380": "K05",
+    # CR-007's signed conditions and l_emitter.learned_gate's key check
+    # disagree about what is learning
+    "CL-381": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

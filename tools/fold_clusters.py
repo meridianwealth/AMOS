@@ -1315,6 +1315,14 @@ CLUSTERS = (
         note="research/SPLIT-breaktest.md section 9 Q9; enforcement by a second Windows account is Hussain's.",
         after=("F22-HARNESS-HYGIENE — the regression gate (CL-365, CL-366, CL-370, CL-371) before adoption rules build on it (ruled order, addendum 859)", "F104-NO-BACKUP — backup first (ruled order, addendum 859)"),
     ),
+    Cluster(
+        key="F110-LEARNED-GATE-CR007",
+        mechanism="`adaptive_apex/reporting/l_emitter.py` `learned_gate` tests that five keys are non-empty where signed CR-007 requires five conditions (a parameter or label changed, citable window and n, a receipt, reproducible from the ledger)",
+        rows=("381",),
+        files=("adaptive_apex/reporting/l_emitter.py", "tests/test_l_emitter.py", "tests/test_receipts_chain.py"),
+        tier=3,
+        note="found by F22's CL-357 fold, 2026-10-23; a ruling first (Needs a ruling YES), then the gate and its two pins change together as one ruled act DECLINED PROPOSALS at intake — F22-HARNESS-HYGIENE: F22's mechanism is harnesses that contaminate what they measure; this is a published learning claim not held to its signed contract - CL-357's test repair shares only the file.",
+    ),
 )
 
 
