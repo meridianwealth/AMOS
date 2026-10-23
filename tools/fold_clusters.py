@@ -485,7 +485,7 @@ CLUSTERS = (
                   "through a YAML dumper and destroys every comment, and a "
                   "determinism test asserts exclusive ownership of a SHARED "
                   "global counter",
-        rows=("85", "86", "102", "112", "156", "201", "204", "215", "218", "233", "234", "236", "244", "288", "289", "290", "357", "358", "365", "366", "370", "371", "383"),
+        rows=("85", "86", "102", "112", "156", "201", "204", "215", "218", "233", "234", "236", "244", "288", "289", "290", "357", "358", "365", "366", "370", "371", "383", "391"),
         files=("adaptive_apex/governance/import_closure.py",
                "scripts/ibkr_probe_prepare.py",
                "adaptive_apex/reporting/l_emitter.py",
@@ -977,7 +977,7 @@ CLUSTERS = (
     Cluster(
         key="F66-ARTIFACT-RECORDS-UNGUARDED",
         mechanism="the standing rule that `artifacts/` is append-only is enforced by no writer and watched by no nightly question, so a gate run replaces the record an addendum cites",
-        rows=("205", "232", "235", "255", "262", "263", "303"),
+        rows=("205", "232", "235", "255", "262", "263", "303", "390"),
         files=("adaptive_apex/governance/gate_report.py", "scripts/run_health_checker.py", "adaptive_apex/health/checkers/architecture.py"),
         tier=2,
         note="Two halves: a DETECTOR (a committed `artifacts/` file whose committed prefix changed, by the AppendOnlyMonitor's own classifier) and MIGRATION of the gates to `gate_report.write_report`. Measure the detector's false alarms on the counterfactual and health-benchmark folders, which write by design (`benchmark.py` EXTRA_DIRS), before arming it.",
@@ -1209,7 +1209,7 @@ CLUSTERS = (
     Cluster(
         key="F96-SUITE-WRITES-REPO-CACHE",
         mechanism="suite tests write into the repo's own cache folder, and a test that keys its skip on that folder's existence turns red by order",
-        rows=("333",),
+        rows=("333", "386", "387", "389"),
         files=("tests/test_f43_trusted_prefix.py", "adaptive_apex/series/fingerprint.py"),
         tier=3,
         note="Found by F82 (prod-e0, 2026-10-19) comparing suites in two clean worktrees. Two halves: key the skip on the series files the test reads, and find the tests that publish vintages without redirecting the cache folder.",

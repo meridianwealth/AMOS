@@ -1004,6 +1004,21 @@ FAULT_CLASS: Dict[str, str] = {
     # design gap: isolation of the release interpreter; no instance to plant
     "CL-385": "K00:design",
     "CL-388": "K05",
+    # the paper-test decision log holds rows no paper run made: test rows and
+    # run rows in one record (CL-378 polluter census)
+    "CL-386": "K05",
+    # the creation loop's data-gate store holds a planted test sweep's
+    # verdicts until the loop's next write (CL-378 polluter census)
+    "CL-387": "K05",
+    # the park store holds a planted test cell beside the loop's real ones,
+    # written only in some test orders (CL-378 polluter census)
+    "CL-389": "K05",
+    # record_writers keys a root file by its repo-relative name;
+    # stale_site_declarations reads a slash-less key as scripts/<name>
+    "CL-390": "K05",
+    # the fence's path normaliser and its roots spell one folder two ways
+    # (Win32 long-path prefix), so a write inside a root reads outside
+    "CL-391": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

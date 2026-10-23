@@ -843,8 +843,11 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "f588b1b406049be432598b6ef27a61ce8c3af489"~~   # its pin, struck 2026-10-23 by the F108 fold below
 #: ~~UNFOLDED_CL_BASELINE = 40~~   # 2026-10-23 by the F108 fold (prod-f7, addendum 878; -1 +0: CL-379 folded onto L83 CR-ENVIRONMENT-PINS) MEASURED with tools/ratchet_pin.py at vault 56d63a5 on this fold's dispositions: 40
 #: ~~UNFOLDED_CL_VAULT = "56d63a5ae5a55e3b2b88a9977aaab564d66f25b0"~~   # its pin, struck 2026-10-23 by the CL-388 re-pin below
-UNFOLDED_CL_BASELINE = 41   # 2026-10-23 re-pinned by prod-07 (+1, no fold: CL-388 logged OPEN through the door into F91, found closing F35) MEASURED with tools/ratchet_pin.py at vault f384b36: left none, arrived CL-388
-UNFOLDED_CL_VAULT = "f384b36758337de8b4614335e27da3a98b674f5f"
+#: ~~UNFOLDED_CL_BASELINE = 41~~   # 2026-10-23 re-pinned by prod-07 (+1, no fold: CL-388 logged OPEN through the door into F91, found closing F35) MEASURED with tools/ratchet_pin.py at vault f384b36: left none, arrived CL-388
+#: (struck 2026-10-23 by the F106 fold below)
+#: ~~UNFOLDED_CL_VAULT = "f384b36758337de8b4614335e27da3a98b674f5f"~~   # its pin, struck 2026-10-23 by the F106 fold below
+UNFOLDED_CL_BASELINE = 45   # 2026-10-23 by the F106 fold (prod-18, addendum 879; -1 +5: CL-378 folded onto L84 CR-SEALED-SUITE; CL-386, CL-387, CL-389 logged OPEN into F96, CL-390 into F66, CL-391 into F22, all found building F106) MEASURED with tools/ratchet_pin.py at vault c348c4c, with the fold's own disposition present
+UNFOLDED_CL_VAULT = "c348c4c30014ede80479428eeb1cbac9e1a59eb8"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1700,6 +1703,7 @@ FOLDED_CL_IDS = frozenset({
     "382",    # F35 DONE (no register row) - the ruling writer binds the row's own quote and refuses when it cannot read one (prod-07, addendum 876)
     "368",    # L52 CR-LIVE-STORES - the nightly backup: guarded push, digested and restored D: copy, record and alarm (F104, prod-07, addendum 877)
     "379",    # L83 CR-ENVIRONMENT-PINS - the release records, pins and reads its interpreter and packages (F108, prod-f7, addendum 878)
+    "378",    # L84 CR-SEALED-SUITE - the live-store write boundary, the two declared lanes, the sealed run (F106, prod-18, addendum 879)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

@@ -117,19 +117,25 @@ def counts(oc: Mapping[str, dict]) -> Dict[str, int]:
 
 
 # ------------------------------------------------------------ environment
-def guard_source(seal_root, work) -> str:
+def guard_source(seal_root, work, extra_roots=(), lane: str = "") -> str:
     """The `sitecustomize` every Python process of a lane loads: the write
-    fence over the work folder (its record dumped per process at exit), and the
-    store guard for a child when `AMOS_SUITE_STORE_GUARD=1`."""
+    fence over the work folder and any `extra_roots` (a hermetic lane's
+    scrubbed COPY, which its junctions reach), with CL-233's coordination
+    allowance (lock sidecars, existing folders), its record dumped per process
+    at exit; and the store guard for a child when `AMOS_SUITE_STORE_GUARD=1`.
+    The live tree is never a root: a write that reaches it through a junction
+    is refused and named (measured 2026-10-23: the fence over the work folder
+    alone refused 277 writes into the copy, a runner defect, fixed here)."""
+    roots = [str(work), *map(str, extra_roots)]
     return (
         "import atexit, json, os, sys\n"
         f"sys.path.insert(0, {str(seal_root)!r})\n"
         "from adaptive_apex.research import write_fence as _wf\n"
-        f"_wf.arm([{str(work)!r}])\n"
+        f"_wf.arm({roots!r}, coordination=True)\n"
         "def _dump():\n"
         "    rec = _wf.disarm()\n"
         "    if rec['refused'] or rec['unmediated']:\n"
-        f"        d = os.path.join({str(work)!r}, {FENCE_DIR!r})\n"
+        f"        d = os.path.join({str(work)!r}, {FENCE_DIR!r}, {lane!r})\n"
         "        try:\n"
         "            os.makedirs(d, exist_ok=True)\n"
         "            with open(os.path.join(d, f'{os.getpid()}.json'), 'w', encoding='utf-8') as fh:\n"
@@ -189,10 +195,11 @@ def lane_argv(work: Path, lane: str, workers: int, extra: Sequence[str] = ()) ->
     return a + list(extra)
 
 
-def fence_record(work: Path) -> List[dict]:
-    d = work / FENCE_DIR
+def fence_record(work: Path, lane: str = "") -> List[dict]:
+    """Every process's fence refusals, for one lane (or every lane)."""
+    d = work / FENCE_DIR / lane if lane else work / FENCE_DIR
     out = []
-    for f in sorted(d.glob("*.json")) if d.is_dir() else []:
+    for f in sorted(d.rglob("*.json")) if d.is_dir() else []:
         try:
             out.append(json.loads(f.read_text(encoding="utf-8")))
         except (OSError, ValueError):
@@ -289,12 +296,19 @@ def run(live, commit: str = "HEAD", *, work=None, python: Optional[str] = None,
                     R.export(live, full, root, on=on, link_to=Path(str(hermetic_data)))
                 elif lane == LN.HERMETIC:
                     R.export(live, full, root, on=on, junctions=(), exclude=("legend",))
+                if lane == LN.HERMETIC:
+                    # the export's stamp names the LIVE tree as its live root, and
+                    # `live_root()` callers (the emitter, ledger readers) would READ
+                    # the live tree from inside the sealed lane: measured 2026-10-23,
+                    # 52 hermetic outcomes moved with it. A hermetic lane is its own root.
+                    R.update_stamp(root, live_root=str(root), sealed_lane=LN.HERMETIC)
                 else:
                     R.export(live, full, root, on=on, link_to=live)
                 roots[lane] = root
                 g = work / GUARD_DIR
                 g.mkdir(exist_ok=True)
-                (g / "sitecustomize.py").write_text(guard_source(root, work), encoding="utf-8")
+                fence_roots = (hermetic_data,) if (lane == LN.HERMETIC and hermetic_data is not None) else ()
+                (g / "sitecustomize.py").write_text(guard_source(root, work, fence_roots, lane), encoding="utf-8")
                 env = environment(work, root, vault, lane)
                 run_ = _pytest(root, python, lane_argv(work, lane, workers, extra), env, timeout)
                 oc = outcomes(work / f"junit_{lane}.xml")
@@ -303,6 +317,7 @@ def run(live, commit: str = "HEAD", *, work=None, python: Optional[str] = None,
                 rec["lanes"][lane] = {
                     "root": str(root), "run": run_, "report": rep,
                     "exemptions": exemption_check(root, rep_p, (rep or {}).get("kept_names") or []),
+                    "fence": fence_record(work, lane),
                     "counts": counts(oc) if oc is not None else None,
                     "status": "INCOMPLETE" if oc is None else "RAN",
                     "not_passed": {k: v for k, v in sorted((oc or {}).items())

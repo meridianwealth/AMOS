@@ -27,9 +27,9 @@ ARENA (seconds; every plant and twin is a real pytest run in a planted tree):
                 states what (d) MISSES (vacuous passes on both roots; non-Python children).
 REAL (minutes; `--real`): the sealed lanes at HEAD (`adaptive_apex/governance/sealed_suite.py`):
   R1 the two lanes partition the collection; R2 the hermetic lane's outcomes on the commit's
-  fixtures equal its outcomes over a scrubbed live COPY (`--copy`), except tests named as
-  time-dependent; R3 every declared live-state test RAN in the live lane; R4 no fence refusal
-  and no live-store refusal in either lane; R5 the manifest census is clean. STALE
+  fixtures equal its outcomes over a scrubbed live COPY (`--copy`); R3 every declared
+  live-state test RAN in the live lane; R4 the hermetic lanes refuse nothing, and the live
+  lane refuses only known polluters' writes (each would have landed in the live tree); R5 the manifest census is clean. STALE
   exemptions (an exempted test that ran and wrote nothing in both hermetic runs) are
   NAMED in the record, never a verdict: measured, the cl243 vintage writers wrote in 2
   of 4 full runs of one code, so a stale reading can be order, not a fix. The enforced
@@ -45,6 +45,19 @@ measures this build exists for: live checks reaching a verdict (a sealed run rea
 and data-caused entries in the hermetic blind spot (this build: none). L1's first run read
 its twin wrong because the arm passed `tests/` AND the kept ids, so pytest ran the folder:
 a harness defect, fixed; the real conftest's lane hook is exercised by --real (R1, R3).
+AMENDED AGAIN after the first --real run at ca4ac3a (RED, 13 of 15, recorded): R2 moved on
+90 tests because the RUNNER armed the write fence over its work folder only, so every write
+the hermetic lane made into the scrubbed copy through its junction was refused (277); the
+fence now admits the copy and CL-233's coordination shapes. R4 read "no refusal" in the live
+lane too, but a live-lane refusal is a write that would have landed in the LIVE tree (the
+vintage writers, I02's named cadence test): the invariant now requires that every such
+refusal come from a known polluter. Neither amendment changes what a hermetic test may do. The SECOND --real run (RED, 13 of 15,
+kept in scratch beside the first record) then showed R2 still moving on 52 tests: the RUNNER's
+hermetic export carried release.export's stamp, whose live_root is the LIVE tree, so every
+`live_root()` reader (the emitter, the ledger readers) READ the live tree from inside the
+"sealed" lane; a hermetic lane is now its own live root (`sealed_suite.run`). Its 3 hermetic
+refusals were one write_fence defect (CL-391: the Win32 long-path prefix makes a write inside
+the fence's own root read outside); such a refusal is now counted apart, by name.
 A PRIORI, stated (R1): the vacuous-pass share (3%), the store-write rate (0 to 1%), the
 swallow rate (50%) and the child share (5%) are chosen, not measured; the skip/fail split
 and the live share are measured at a77951a.
@@ -295,9 +308,35 @@ def run_real(copy: str, workers: int) -> dict:
     manifest = LN.load(REPO)
     lrep = live["report"] or {}
     census = LN.census(manifest, (a["lanes"][LN.HERMETIC]["report"] or {}).get("collected_names") or [])
-    refusals = sum(len(f.get("refused", [])) for f in a["fence"] + b["fence"])
-    store_refused = [k for lane in (a["lanes"][LN.HERMETIC], live, b["lanes"][LN.HERMETIC])
-                     for k, v in lane["not_passed"].items() if "live store" in v["message"]]
+    # R4, AMENDED after the first real run (recorded): the HERMETIC lanes refuse
+    # nothing (no write leaves the work folder or the copy); the LIVE lane's
+    # refusals are writes that would have LANDED IN THE LIVE TREE, and each must
+    # come from a known polluter (an exemption entry, or I02's one named test) -
+    # failing those tests in a sealed run is the guard working.
+    herm = (a["lanes"][LN.HERMETIC], b["lanes"][LN.HERMETIC])
+    # a refusal of a path INSIDE the sandbox (the Win32 long-path prefix the
+    # fence does not strip, CL-391) is a fence false positive, counted apart
+    sandbox = [os.path.normcase(str(p)) for p in (a["work"], b["work"], copy)]
+
+    def _inside_sandbox(path: str) -> bool:
+        q = path[4:] if path.startswith("\\\\?\\") else path
+        q = os.path.normcase(q)
+        return any(q.startswith(s.rstrip("\\/") + os.sep) for s in sandbox)
+    herm_ref = [p for lane in herm for f in lane["fence"] for _e, p in f.get("refused", [])]
+    fence_false_positive = [p for p in herm_ref if _inside_sandbox(p)]
+    refusals = len(herm_ref) - len(fence_false_positive)
+    store_refused = [k for lane in herm for k, v in lane["not_passed"].items()
+                     if "live store" in v["message"] or "write fence" in v["message"]]
+    import json as _json
+    ex = _json.loads((REPO / "tests" / "live_store_exemptions.json").read_text(encoding="utf-8"))["tests"]
+    known = set(ex) | {"tests/test_l_metamorphic.py::test_a_loop_writing_between_the_two_builds_cannot_move_a_key"}
+
+    def _known(node):
+        return any(node == k or node.split("[", 1)[0] == k or ("::" not in k and node.startswith(k + "::"))
+                   for k in known)
+    live_refused = sorted(k for k, v in live["not_passed"].items()
+                          if "live store" in v["message"] or "write fence" in v["message"])
+    unknown_live = [k for k in live_refused if not _known(k)]
     # an exemption is STALE only if its test ran and wrote nothing in EVERY run
     # (a writer whose write depends on order may skip one run: CL-389)
     ex_a, ex_b = a["lanes"][LN.HERMETIC]["exemptions"], b["lanes"][LN.HERMETIC]["exemptions"]
@@ -305,11 +344,14 @@ def run_real(copy: str, workers: int) -> dict:
     inv = {"R1_partition": bool(a["partition"] and a["partition"]["ok"]),
            "R2_hermetic_does_not_move_with_store_content": moved == [],
            "R3_every_declared_test_ran_live": len(lrep.get("kept_names") or []) == (live["counts"] or {}).get("collected"),
-           "R4_no_refusal": refusals == 0 and store_refused == [],
+           "R4_hermetic_refuses_nothing_live_refuses_only_known_polluters":
+               refusals == 0 and store_refused == [] and unknown_live == [],
            "R5_census_clean": census == []}
     return {"commit": head, "invariants": inv, "moved": moved, "store_refused": store_refused,
             "stale_exemptions": stale, "exemptions_hit": {"fixtures": ex_a["hit"], "copy": ex_b["hit"]},
-            "fence_refusals": refusals, "census": census,
+            "fence_refusals_hermetic": refusals, "fence_false_positive_inside_sandbox": fence_false_positive,
+            "census": census,
+            "live_lane_refused_writes": live_refused, "live_lane_refused_unknown": unknown_live,
             "lanes": {k: {"counts": v["counts"], "deselected": len((v["report"] or {}).get("deselected_names") or [])}
                       for k, v in a["lanes"].items()},
             "hermetic_over_copy": b["lanes"][LN.HERMETIC]["counts"],

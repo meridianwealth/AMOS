@@ -89413,3 +89413,88 @@ RULINGS: none given; four SELF-RESOLVED, break-tested, IN FORCE, AWAITING PRESEN
 FILES: adaptive_apex/governance/environment.py; adaptive_apex/governance/release.py; adaptive_apex/health/environment_pins.py; adaptive_apex/health/detector_changes.py; adaptive_apex/health/benchmark.py; adaptive_apex/governance/id_registry.py; tools/environment.py; tools/release.py; tools/fold_clusters.py; scripts/mc_f108_environment_pins.py; scripts/run_health_checker.py; tests/test_environment_pins.py; tests/test_one_register.py; requirements.txt; requirements-dev.txt; requirements.lock; amos_health_checker_v10.yaml; research/R-F108-environment-pins.md; artifacts/mc_f108_environment_pins/run_2026-10-23.json; CLAUDE.md; MILESTONE_LEDGER.md (this addendum); vault 05-build/open-items.md.
 
 *Dated note 2026-10-23 (prod-f7, F108) — where this addendum first landed: its text reached HEAD in prod-07's ledger-notes commit 64af2b6, which staged the whole ledger after this session had appended it under the lock; checked byte for byte against the appended block, nothing altered. The fold's code and register landed in 7fc21f94 (commit A), vault 9266aaf (CL-385) and 56d63a5 (L83 and CL-379), and the fold commit that carries this note. The ratchet re-pin: 40 at vault 56d63a5 (-1 +0, CL-379).*
+
+## Addendum 879 — F106 `SEALED-SUITE`: CL-378 FIXED and folded onto a new row `L84 CR-SEALED-SUITE` — **a test can no longer write a live store under `data/` or `artifacts/` (both spellings of a junction, swallowed refusals included, and on both sides of the release gate, whose older base cannot guard itself); the 120 tests that check LIVE STATE are declared with the store each reads and run in their own read-only lane; and the suite runs sealed from one commit in two lanes. Building it found 59 tests polluting three live stores, among them a 4 GB append-only file, logged as CL-386, CL-387 and CL-389 beside the existing CL-333** (session adaptive-apex-oneclick-prod-18, handed by Hussain in session; 2026-10-23)
+
+**The gap, named before the build (R3).** CL-378 (measured by this session 2026-10-22): the conftest guarded `data/health/` only, and the release gate runs the suite where `data/` and `artifacts/` are junctions onto the live tree. Since CL-370 (484c5a4) the gate also runs an OLDER base commit, which carries no guard at all. And nothing said which tests check code and which check the live estate: a sealed run read live-state checks as code failures or hid them as skips.
+
+**Graded research** (`research/R-CL378-sealed-suite.md` §2):
+- **Decided on A:** Gruber et al., ICST 2021 (the "brittle" and "polluter" taxonomy) and Gyori et al., ISSTA 2015 (PolDet).
+- **The contrary A source:** Breck et al., IEEE BigData 2017. Live-data checks are monitoring worth keeping, so they move to their own lane and are never deleted.
+- **Bounds and shape:** PEP 578, "not a sandbox"; Bell & Kaiser, ICSE 2014.
+- **B:** the Google SWE book and the estate's own I02 and write_fence precedents. Nothing rests on C.
+
+**Measured on our own stores** (MEASURED; sealed exports, an allow-list environment, an audit-hook guard; the live `core.worktree` read unset after every run):
+- **The live-state set.** Four suite runs at a77951a, two on tracked fixtures and two on a scrubbed copy of live `data/` and `artifacts/`, 10,167 collected each. 120 tests changed outcome in BOTH samples. That intersection is the manifest; one test that changed in one sample only is named as a flake.
+- **Each test's stores** were measured by a read hook: 108 measured, 12 read from the test's own code.
+- **Correction, mine: the first write census was void.** My runner spelt the store roots with a backslash-dollar, which bash leaves literal, and it read zero. The empty read log gave it away.
+- **The re-run census:** 59 tests write live stores, the same 59 on both roots, in three families:
+  - 41 write `artifacts/paper_test/` through `apex_harness_m11.py:1875`. The live decision log read 3,996,233,343 bytes, its newest row a planted scenario event. **CL-386.**
+  - 14 write the F29 vintage ledger. This is CL-333's second half, now measured.
+  - 4 write `data/loop_state/bg_data_gate.json` through `loop_background.py`'s `STATE`. **CL-387.**
+- **A fourth writer, order-dependent:** the park store, once in six full runs and never in its own file's two serial orders. **CL-389.**
+
+**Built** (commit ca4ac3a):
+- **`adaptive_apex/governance/suite_store_guard.py`.**
+  - Self-contained, standard library only.
+  - Refuses a test's write under `data/` and `artifacts/`, lexical and real spelling, and fails the test that provoked it even when the code swallowed the refusal.
+  - `data/health/` stays I02's.
+  - Lock sidecars, folder creation and bytecode are allowed and COUNTED. Refusing a missing folder's creation was measured to make outcomes depend on test order.
+- **`conftest.py`** arms it, reads `tests/live_store_exemptions.json` (57 entries naming the polluters by test, or by file where the write is order-dependent, each citing its fault; shrink-only), and applies `tests/live_state_tests.json` as `AMOS_SUITE_LANE=hermetic|live`. Unset, every test runs as before.
+- **`adaptive_apex/governance/suite_lanes.py`** (the partition, the manifest census, the lane report).
+- **`adaptive_apex/governance/sealed_suite.py` and `tools/sealed_suite.py`.**
+  - One commit exported twice by `release.export`.
+  - The hermetic lane runs on the commit's fixtures, or over a scrubbed copy, and is its own live root.
+  - The live lane runs on junctions onto live, with every write refused.
+  - Both lanes run with write_fence over the work folder (with CL-233's coordination) and a committed vault copy.
+  - One record: per-lane counts with `collected`, every non-pass by name, the partition check, stale exemptions and fence refusals.
+- **`adaptive_apex/governance/suite_compare.py`:** `run_compared(guard_stores=True)` arms the guard on BOTH sides as a plugin, and `stores` is recorded in the fingerprint (prod-2f's seam, handed over after 484c5a4).
+- **`gate_report.NON_RECORD_SITES`:** every new site read and declared, including CL-370's plugin site, whose text is the same.
+
+**Break test and simulation.** `scripts/mc_cl378_sealed_suite.py` is GREEN, 15 of 15. Record `artifacts/mc_cl378_sealed_suite/run_2026-10-23_green.json`; the first record, RED, is kept beside it.
+- **Arena, fixed seeds 20261023 and 7.** Four plant/twin pairs, each a real pytest run:
+  - a swallowed, a `resolve()`-past-a-junction and an `os.replace` store write are refused on both sides of the gate; the twin, with the guard off, lands every write;
+  - an undeclared live-reading test differs between roots; declared, it is deselected by name;
+  - the manifest census;
+  - the partition.
+- **The MC over 10,000 synthetic suites per seed.** It showed that SHOWING live dependencies is CL-370's, not this build's (0.97 both). This build adds writes refused (1.00 to 0.05, the non-Python-child share), live checks reaching a verdict (0 to 1.00), and data-caused blind-spot entries per suite (117 to 0).
+- **The real sealed lanes at ca4ac3a:**
+  - the two lanes partition the collection;
+  - the hermetic lane's outcomes on fixtures and over the scrubbed copy are IDENTICAL (10,027 / 113 / 21 of 10,161, 0 moved);
+  - all 120 live-state tests ran live, and the only refusal is I02's named cadence writer;
+  - the census is clean.
+- **Amended twice after running, each recorded in the gate's docstring:**
+  - the first MC criterion compared a sample to its own parameter;
+  - the first `--real` run failed R2 because my runner fenced its work folder but not the copy, and R4 because a live-lane refusal of a would-be LIVE write is the guard working;
+  - the second run showed the real leak: the hermetic export's release stamp named the LIVE tree as its live root, so `live_root()` readers read live from inside the sealed lane.
+
+**R3 re-score:** no scenario module reads the suite's lane or guard code; nothing to re-score.
+
+**Faults logged through the door, each into the cluster of its mechanism:**
+- CL-386, CL-387 and CL-389 into F96 (prod-2f's, which inherits them; prod-2f is raising F96's builder with amos-assistant);
+- CL-390 into F66: the record-writer census cannot declare a root-level file;
+- CL-391 into F22: write_fence's long-path-prefix false refusal.
+
+CL-390 and CL-391 are held by this session pending a builder.
+
+**Fold.**
+- CL-378: Status ~~OPEN~~ FOLDED 2026-10-23 as `CR-SEALED-SUITE` (row L84, this addendum).
+- `CL_DISPOSITION["378"]`; `FOLDED_CL_IDS` gains "378".
+- `UNFOLDED_CL_BASELINE` is re-pinned at this fold's vault commit, by measurement.
+
+RULINGS: none asked; four self-resolved, PROVISIONAL, break-tested, in force awaiting presentation through amos-assistant:
+- R-CL378-1: the 59 measured polluters ship EXEMPTED BY NAME, shrink-only, rather than refused (refusing them would fail 59 passing tests).
+- R-CL378-2: the release gate keeps ruling 869's data (live through the junctions), now write-guarded on both sides, rather than moving to the sealed root.
+- R-CL378-3: folder creation and the `.lock` sidecar are counted, not refused, widening write_fence's CL-233 rule by measurement.
+- R-CL378-4: a stale exemption is NAMED in the sealed record, not failed (the cl243 writers wrote in 2 of 4 runs of one code).
+
+LEFTOVERS:
+- the 57 exempted polluters — `FAULT CL-386` `FAULT CL-333` `FAULT CL-387` `FAULT CL-389`
+- a root-level source the record-writer census flags cannot be declared — `FAULT CL-390`
+- the write fence refuses a long-path-prefixed write inside its own root — `FAULT CL-391`
+- a test passing vacuously on both roots is invisible to a two-root diff — `LIMIT — measured by no leg`
+- a non-Python child's write is unmediated — `LIMIT — PEP 578`
+- the release gate reaches the guard only at the next adoption — `LIMIT — adoption is Hussain's`
+- R-CL378-1 to R-CL378-4 — `PROVISIONAL R-CL378-1` `PROVISIONAL R-CL378-2` `PROVISIONAL R-CL378-3` `PROVISIONAL R-CL378-4`
+
+FILES: `conftest.py`, `adaptive_apex/governance/suite_store_guard.py`, `adaptive_apex/governance/suite_lanes.py`, `adaptive_apex/governance/sealed_suite.py`, `adaptive_apex/governance/suite_compare.py`, `adaptive_apex/governance/gate_report.py`, `tools/sealed_suite.py`, `tests/test_suite_store_guard.py`, `tests/test_suite_lanes.py`, `tests/test_suite_compare.py`, `tests/live_state_tests.json`, `tests/live_store_exemptions.json`, `scripts/mc_cl378_sealed_suite.py`, `research/R-CL378-sealed-suite.md`, `artifacts/mc_cl378_sealed_suite/run_2026-10-23.json`, `artifacts/mc_cl378_sealed_suite/run_2026-10-23_green.json`, `tools/fold_pending/F106_sealed_suite_vault.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `CLAUDE.md`; vault `05-build/open-items.md`.

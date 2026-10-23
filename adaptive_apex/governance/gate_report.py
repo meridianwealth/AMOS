@@ -1109,7 +1109,7 @@ NON_RECORD_SITES = {
     'adaptive_apex/governance/sealed_suite.py': {
         '"                json.dump({\'argv\': sys.argv[:4], \'refused\': rec[\'refused\'],\\n"':
             "source TEXT of the guard sitecustomize the runner generates (each process's fence refusals land under the run's own work folder), not a write by this module",
-        '(g / "sitecustomize.py").write_text(guard_source(root, work), encoding="utf-8")':
+        '(g / "sitecustomize.py").write_text(guard_source(root, work, fence_roots, lane), encoding="utf-8")':
             "the generated guard sitecustomize, inside the run's work folder (a tempfile.mkdtemp or the caller's --work); never the live tree, never under artifacts/",
     },
     'tools/sealed_suite.py': {

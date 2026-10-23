@@ -1943,6 +1943,11 @@ CL_DISPOSITION: dict = {
     # plain adopt refuses a moved interpreter or locked package, and the
     # nightly asks HC.release.environment (shadow).
     "379": "CR-ENVIRONMENT-PINS",
+    # F106 SEALED-SUITE (prod-18, addendum 879): a test's write under data/ or
+    # artifacts/ is refused (both junction spellings, both sides of the release
+    # gate); 120 live-state tests declared and run in their own read-only lane;
+    # the suite runs sealed from one commit; the 57 polluter exemptions shrink.
+    "378": "CR-SEALED-SUITE",
 }
 
 

@@ -157,12 +157,31 @@ The gate is `scripts/mc_cl378_sealed_suite.py`.
 
 ## 7. Results at the build commit
 
-*(Filled from the sealed C/D/E runs and the gate's `--real` part; see §8 and the ledger addendum.)*
+**Pre-commit proof** (MEASURED, the build overlaid on an export of 64af2b6; runs C, D, E). It found two gaps in the guard before anything reached the live tree:
+
+1. **Refusing a missing folder's creation made outcomes depend on TEST ORDER.** In a fixtures-only root, whichever test ran first owned the creation: 67 refusals across 56 tests, none of them a content write. Folder creation is now counted, not refused.
+2. **The park store (`data/loop_state/bg_parked.jsonl`) was written by one test, in one of six full runs.** The cause was state another test left in the same worker; the write never appeared in either serial order of its own file. Logged as CL-389, and its family is exempted by FILE.
+
+After the fixes, C and E agree test for test, with zero live-store refusals.
+
+**The gate's real part at ca4ac3a** (`artifacts/mc_cl378_sealed_suite/`):
+
+| Run | Verdict | What it showed |
+|---|---|---|
+| 1 (record `run_2026-10-23.json`, kept) | RED, 13 of 15 | R2: 90 tests moved between fixtures and copy, because the runner fenced its work folder but not the copy (277 refusals). R4: the live lane's refusals were would-be LIVE writes, the guard working |
+| 2 (scratch, described in the gate's docstring) | RED, 13 of 15 | R2 still moved on 52 tests. **The runner's hermetic export carried the release stamp naming the LIVE tree as its live root, so every `live_root()` reader read the live tree from inside the "sealed" lane.** A hermetic lane is now its own live root. Three refusals were one write_fence defect (CL-391) |
+| 3 (record `run_2026-10-23_green.json`) | **GREEN, 15 of 15** | partition true; hermetic on fixtures = over the copy, 10,027 passed / 113 failed / 21 skipped of 10,161, **0 moved**; all 120 live-state tests ran live (117 passed; one refusal, I02's named cadence writer; two live findings); 55 exempted polluters wrote on both roots; census clean |
+
+The two cl243 vintage writers read STALE in run 3 but wrote in A2 and B2, which is why a stale exemption is named and not failed (R-CL378-4).
+
+**The 113 hermetic failures** are this commit's own environment. They fail on fixtures and on the copy alike: no `.git` in an export, the charter tree not beside it, CLAUDE.md's live paths, the vault at a pinned commit. They are the hermetic lane's blind spot, named in the record. They are not this build's to fix.
 
 ## 8. Provisional readings (self-resolved, break-tested, in force awaiting presentation)
 
 - **R-CL378-1:** the 59 polluters ship EXEMPTED BY NAME, not refused. Refusing them would fail 59 passing tests, which the standing rule forbids. Their fixes are CL-386, CL-333 and CL-387, outside this diff. The alternative, which I did not take, is to refuse now and accept 59 reds.
 - **R-CL378-2:** the release gate keeps ruling 869's data (live, through the junctions), now write-guarded on both sides, rather than moving to the sealed root. Moving it would change which tests the gate grades.
+- **R-CL378-3:** folder creation and `locked_append`'s `.lock` sidecar are counted, not refused. This widens write_fence's CL-233 rule by measurement: refusing them manufactured order dependence (§7).
+- **R-CL378-4:** a stale exemption is NAMED in the sealed record, not failed. The cl243 writers wrote in 2 of 4 runs of one code, so a stale reading can be order rather than a fix; the shrink-only count is what is enforced.
 
 **Agreement:** the three legs agree on the mechanism, and the measurement is what corrected me.
 - The graded sources (Gruber's brittle and polluter, Breck's separate monitor class) predict the two-lane split.
