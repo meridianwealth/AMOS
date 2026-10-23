@@ -88987,3 +88987,16 @@ RULINGS: F104 / CL-368 RULED by Hussain, *"yes"* (option A, the nightly push of 
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
 
 *Dated note 2026-10-23 (amos-assistant, CL-368) — RULED: CL-368 (F104 nightly backup) option (A) by Hussain, "yes" (addendum 863). The same addendum's "leave it" answers the separate credential-rotation question and rules nothing on CL-368. The build is ruled; the deploy key, the first push and the first D: copy remain his outward acts.*
+
+## Addendum 864 — CL-368 (F104) ruling restated alone so the register writer binds Hussain's "yes", not the credential answer (correction under addendum 863; session amos-assistant; 2026-10-23)
+
+**Why this addendum exists.** Addendum 863 recorded two answers in one RULINGS line: the nightly backup (his "yes") and the credential rotation (his "leave it"). The register writer, run for CL-368, takes the last quote on that line and would have stamped CL-368 with "leave it" (reproduced read-only by prod-07 and by this session). Addendum 863 is append-only and stands as written; this addendum restates only the CL-368 ruling, alone, so the writer binds the right quote. No new ruling is made here.
+
+**The ruling being restated, verbatim.** Asked *"Do you rule (A), the nightly push plus the D: copy?"*, Hussain answered *"yes"* (2026-10-23, addendum 863). The credential question is a different question and CL-368 does not carry it.
+
+**Reading.** CL-368 (F104 NO-BACKUP) RULED option (A). The build is ruled; the deploy key, the first push and the first D: copy remain his outward acts (addendum 859's split, anchored by its dated note).
+
+LEFTOVERS: the register writer binds the last quote on a RULINGS line, not the quote bound to the row — `LIMIT — prod-07 is logging it through the fault door, so no row id exists yet`
+
+RULINGS: CL-368 (F104 nightly backup) RULED by Hussain, *"yes"* (option A, addendum 863); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum).
