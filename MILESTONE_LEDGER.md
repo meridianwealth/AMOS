@@ -88825,3 +88825,17 @@ LEFTOVERS: no station has traded in paper yet — `LIMIT — no station pass sin
 
 RULINGS: R-F12-B1, R-F12-B3 and R-F12-B4 RATIFIED by Hussain, *"yes"* each (F12, option a each); none self-resolved. Open on his queue: R-F102-1 to 4 (R-F102-1 held for CL-361), CL-361 and CL-362 (with prod-2f, behind F22), R-CL244-12 (prod-c5 waits for his confirmation in its own session), the regime simulation (prod-7a's proposal committed as 90f30fb), R-F12-1 to 3, CL-286, R-F86-8, the FX single-series decision, the recurrence marker, CL-308; CL-359 and CL-363 need owners.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 858 — R-F102-2, R-F102-3 and R-F102-4 (F102, addendum 848) RATIFIED by Hussain; R-F102-1 held for CL-361 (session amos-assistant presenting prod-2f's break-tested provisionals; 2026-10-23)
+
+**What was presented.** prod-2f's F102 build (addendum 848; research/R-F102-forward-averaged-trading.md section 5; scripts/mc_f102_averaged_trading.py; artifacts/mc_f102_averaged_trading_2026-10-22*.json). **R-F102-2:** a partial order is restated at its own size: the flat per-order term over its quantity, impact at full size; a full order unchanged. Options (a) its own size, as built; (b) every order priced as a full unit, which would under-charge small orders. Recommendation (a). Break test: gate check I5 and its plant. Known gap: impact at full size over-charges a small order slightly, in the cautious direction. **R-F102-3:** the replays count a station's trades as EPISODES (the position leaves zero and returns), and the edge check's trade rate as round-trip equivalents, half the summed change in position; both equal the existing figures on a 0/1 rule. Options (a) as built; (b) every position change a trade. Recommendation (a). Break test: gate check I7 and its plant; the replays' existing tests unchanged. **R-F102-4:** boundary_learning's maturity floor counts full-unit fills (the sum of quantity), identical on a 0/1 rule. Options (a) full units, as built; (b) raw orders. Recommendation (a). Break test: E4, 30 orders reached in 49% of zero-edge worlds within a year against 7% for round-trip equivalents; the module's 54 tests pass. **R-F102-1** (the execution scheme, units held between changes of the average) is HELD at the assistant's suggestion so it can be ruled with CL-361 (the flat per-order fee in creation), because the pre-registered scheme rule adopted nothing and its post-hoc diagnostic puts that on the uncharged fee; prod-2f is re-testing CL-361 behind F22.
+
+**His rulings, verbatim:** *"yes"* (R-F102-2, option a); *"yes"* (R-F102-3, option a); *"yes"* (R-F102-4, option a).
+
+**Reading.** R-F102-2, R-F102-3 and R-F102-4 RATIFIED, option (a) each, as built. R-F102-1 stays IN FORCE, AWAITING PRESENTATION with CL-361.
+
+LEFTOVERS: impact at full size over-charges a small partial order slightly — `LIMIT — cautious direction`
+LEFTOVERS: R-F102-1 awaits CL-361's break-test — `RULING CL-361`
+
+RULINGS: R-F102-2, R-F102-3 and R-F102-4 RATIFIED by Hussain, *"yes"* each (F102, option a each); none self-resolved. Open on his queue: R-F102-1 with CL-361, CL-362 (with prod-2f, behind F22), R-CL244-12 (prod-c5 waits for his confirmation in its own session), the regime simulation (prod-7a, proposal 90f30fb), R-F12-1 to 3, CL-286, R-F86-8, the FX single-series decision, the recurrence marker, CL-308; CL-359 and CL-363 need owners.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).

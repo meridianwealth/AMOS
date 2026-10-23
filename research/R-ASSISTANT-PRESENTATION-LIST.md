@@ -407,3 +407,9 @@ Assignment 2026-10-20: F83-FEE-LADDER-TEST-DATE (CL-283, a test hard-coded to a 
 - 2026-10-23 (amos-assistant): R-F12-B3 RATIFIED by Hussain, "yes" (the four readings); to be recorded with B4.
 
 - 2026-10-23 (amos-assistant): R-F12-B1, B3, B4 RATIFIED, addendum 857.
+
+- 2026-10-23 (amos-assistant): R-F102-2 RATIFIED by Hussain, "yes" (a partial order at its own size); to be recorded with R-F102-3 and 4.
+
+- 2026-10-23 (amos-assistant): R-F102-3 RATIFIED by Hussain, "yes" (episodes and round-trip equivalents).
+
+- 2026-10-23 (amos-assistant): R-F102-2, 3, 4 RATIFIED, addendum 858; R-F102-1 held for CL-361.
