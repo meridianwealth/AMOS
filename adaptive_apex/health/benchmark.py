@@ -1001,6 +1001,8 @@ FAULT_CLASS: Dict[str, str] = {
     # test identity compared as text, so an environment property (repository
     # size) flips it; no planter needed
     "CL-383": "K00:design",
+    # design gap: isolation of the release interpreter; no instance to plant
+    "CL-385": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

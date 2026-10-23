@@ -1331,6 +1331,14 @@ CLUSTERS = (
         tier=3,
         note="moved out of F35 by Hussain's ruling (ledger addendum 873, option a) so the ruled CL-382 fix could close; logged by prod-07 at the CL-382 fold; a ruling first (Needs a ruling YES: widen the refusal, keep the fallback, or refuse from a dated cut), researched and break-tested before it is presented",
     ),
+    Cluster(
+        key="F112-RELEASE-INTERPRETER-ISOLATION",
+        mechanism="a release shares the one system interpreter with every session, so an install changes live behaviour; a per-release virtual environment would make the release's packages its own",
+        rows=("385",),
+        files=("adaptive_apex/governance/release.py", "tools/release.py", "scripts/daemon_manager.py"),
+        tier=3,
+        note="found by F108 (CL-379, research/R-F108-environment-pins.md section 7); F108 is the detection half DECLINED PROPOSALS at intake — F08-HUNT-BY-SHAPE: F08 is the creation loop's hunt allocation by shape; it shares only the manager file, not the interpreter-isolation mechanism; F105-MONEY-PATH-ROOT-ANCHOR: F105 anchors money-path singletons and arming files to the live root; this gap is the package environment the release imports from, shared with every session; F22-HARNESS-HYGIENE: F22 is harnesses and gates that contaminate or misread what they measure; this gap is the live release importing from a shared interpreter, which no harness causes.",
+    ),
 )
 
 

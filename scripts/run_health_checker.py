@@ -622,6 +622,16 @@ def main() -> int:
         run_on, ".", live=_LS77.is_live_tree("."),
         shadow="HC.governance.assignments" in in_shadow))
 
+    # 6zg. F108 / CL-379 (2026-10-23): is the CURRENT release still on the
+    # interpreter and packages it was gated on, and does that interpreter
+    # hold the committed requirements.lock? A `pip install -U` between two
+    # adoptions changes what the loops compute with no commit; the release
+    # tool sees it only at the next adopt. One probe of the recorded
+    # interpreter (under a second). Born in shadow (H68).
+    from adaptive_apex.health.environment_pins import environment_receipt
+    receipts.append(environment_receipt(
+        run_on, ".", shadow="HC.release.environment" in in_shadow))
+
     # 7. TIERS (fully-live wiring, 2026-09-07): ARCHITECTURE light every
     # night; H29 rotation attested; heavy-weekly on Sundays or --weekly.
     from adaptive_apex.health.scheduler import (

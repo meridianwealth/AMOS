@@ -221,6 +221,48 @@ def replay_against_current(live: Path, candidate: Path, *, python: str, on: dt.d
 
 
 # ------------------------------------------------------------ commands
+def _env_line(rec) -> str:
+    if not rec:
+        return "UNRECORDED (the interpreter could not be asked; see the stamp's environment_error)"
+    it = rec.get("interpreter") or {}
+    return (f"{it.get('implementation')} {it.get('version')} at {it.get('executable')}, "
+            f"{len(rec.get('distributions') or {})} distributions, "
+            f"digest {str(rec.get('distributions_digest'))[:12]}")
+
+
+def _env_refuses(reading) -> str:
+    """Why an environment reading stops a plain adopt, or '' when it does
+    not: no record, an unreadable interpreter, a changed interpreter, or a
+    changed package INSIDE the lock. Drift outside the lock is reported
+    only (the research note's numeric-closure rule: refusing on every
+    unrelated package would make `--interim` routine, and a routine
+    override is no refusal)."""
+    from adaptive_apex.governance import environment as E
+    if reading.status in (E.UNRECORDED, E.UNREADABLE):
+        return reading.reason or reading.status
+    if reading.status != E.DRIFT:
+        return ""
+    why = []
+    if reading.interpreter_changed:
+        why.append("interpreter " + ", ".join(sorted(reading.interpreter_changed)))
+    if reading.in_lock():
+        why.append("locked " + ", ".join(reading.in_lock()))
+    return "; ".join(why)
+
+
+def _env_during_gate(dest: Path, python: str, g: dict) -> dict:
+    """The environment re-read after the gate. A refusing drift turns a PASS
+    into INCOMPLETE: the suite and the gates ran on two environments."""
+    er = R.environment_reading(dest, python)
+    bad = _env_refuses(er)
+    out = {"status": er.status, "summary": er.summary(), "refuses": bad}
+    if bad and g.get("status") == "PASS":
+        g["status"] = "INCOMPLETE"
+        out["note"] = "the environment moved while the gate ran; its PASS is not of one environment"
+    print(f"  environment after the gate: {er.status} — {er.summary()}")
+    return out
+
+
 def cmd_build(a) -> int:
     live = _live()
     on = dt.date.fromisoformat(a.on) if a.on else dt.date.today()
@@ -231,10 +273,16 @@ def cmd_build(a) -> int:
     print(f"RELEASE {rid} from commit {full[:12]} -> {dest}")
     st = R.export(live, full, dest, on=on)
     print(f"  exported {st['files']} files; {st['tree_check']}; junctions {list(st['junctions'])}")
+    # F108 (CL-379): the environment the gate is about to measure, recorded
+    # BEFORE it runs, and read again after: a gate measured while the
+    # interpreter or a locked package moved is not a gate of either one
+    env_before = R.record_environment(dest, a.python)
+    print(f"  environment: {_env_line(env_before)}")
     g = gate(live, dest, python=a.python, run_tests=not a.no_suite, on=on,
              run_mc=not getattr(a, "no_mc_gates", False))
     g["replay"] = replay_against_current(live, dest, python=a.python, on=on,
                                          run=not getattr(a, "no_replay", False))
+    g["environment"] = _env_during_gate(dest, a.python, g)
     R.update_stamp(dest, gate=g)
     rp = g["replay"]
     print(f"  replay: {rp['status']} — changed {sorted(rp.get('changed', {}))} / "
@@ -417,8 +465,23 @@ def cmd_adopt(a) -> int:
     if g != "PASS" and not a.interim:
         raise SystemExit(f"{st.get('release_id')}: gate reads {g}; adopt it only with --interim, "
                          f"which names the act as one taken without ruling 1's gate")
+    # F108 (CL-379): the gate measured the environment the stamp records; an
+    # interpreter or a LOCKED package that has moved since makes the gate's
+    # verdict one about another environment — refused like a gate that did
+    # not pass (R-CL365-1's rule: a plain adopt refuses, `--interim` names
+    # the act). Drift outside the lock is printed and does not refuse.
+    er = R.environment_reading(rel)
+    env_bad = _env_refuses(er)
+    print(f"  environment: {er.status} — {er.summary()}")
+    if env_bad and not a.interim:
+        raise SystemExit(f"{st.get('release_id')}: environment reads {er.status} "
+                         f"({env_bad}); adopt it only with --interim, which names the act "
+                         f"as one taken on an environment the gate did not measure")
     on = dt.date.fromisoformat(a.on) if a.on else dt.date.today()
-    state = R.adopt(live, rel, on=on, by=a.by, why=(a.why or "") + (" [INTERIM: gate %s]" % g if g != "PASS" else ""))
+    why = (a.why or "") + (" [INTERIM: gate %s]" % g if g != "PASS" else "")
+    if env_bad:
+        why += f" [INTERIM: environment {er.status}: {env_bad}]"
+    state = R.adopt(live, rel, on=on, by=a.by, why=why)
     print(f"CURRENT: {state['current']} (previous {state['previous']}); "
           f"state {live / LR.STATE_REL}; link {LR.releases_dir(live) / LR.CURRENT_LINK}")
     # ruling 3: a strategy whose decisions this release changes has its
@@ -454,6 +517,11 @@ def cmd_list(a) -> int:
         g = (s.get("gate") or {}).get("status", "?")
         print(f"  {name:22s} commit {s['commit'][:8]} exported {s['exported_on']} files {s['files']:5d} gate {g}"
               + ("  <-- CURRENT" if name == state.get("current") else ""))
+    cur = state.get("current")
+    if cur:
+        # F108: only the current release is asked (one interpreter probe)
+        er = R.environment_reading(LR.releases_dir(live) / cur)
+        print(f"environment of {cur}: {er.status} — {er.summary()}")
     return 0
 
 

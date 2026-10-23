@@ -1005,6 +1005,34 @@ CHANGES: Tuple[Registered, ...] = (
                                     "been read live - shadow until the first real "
                                     "one is named on its night"),
         can_shadow=True),
+    Registered(
+        _c("F108", "the release's interpreter and packages",
+           "CL-379: requirements.txt pinned nothing and a release stamp "
+           "recorded no interpreter and no package set, so a pip upgrade "
+           "between two adoptions changed what the loops computed with no "
+           "commit and no release (research/SPLIT-breaktest.md section 9 Q2)",
+           "HC.release.environment (AMBER when the current release recorded no "
+           "environment, when its interpreter or a LOCKED distribution moved "
+           "since it was gated, or when requirements.lock is broken; drift "
+           "outside the lock is named on a GREEN)"),
+        ("HC.release.environment",), (), 25,
+        (True, "scripts/mc_f108_environment_pins.py with tests/test_environment_pins.py: "
+               "a planted locked upgrade, a planted interpreter change, a stamp "
+               "with no environment and a broken pin each read AMBER; each twin "
+               "GREEN"),
+        (True, "the live reading of 2026-10-23: one AMBER and it is true - the "
+               "current release r20261017-556c49d predates this fold, so it "
+               "recorded no environment and carries no lock; the working tree's "
+               "lock HELD on all 31 pins (tools/environment.py check)"),
+        (True, "one receipt a night and one interpreter probe (0.8 s measured)"),
+        adjacent_by_hand=(True, "scripts/mc_f108_environment_pins.py: drift drawn "
+                                "per world on fixed seeds and a fresh one, inside "
+                                "and outside the lock; only in-lock and "
+                                "interpreter drift read AMBER"),
+        prospective_by_hand=(False, "no real upgrade after a recorded release has "
+                                    "yet been read live - shadow until the first "
+                                    "is named on its night"),
+        can_shadow=True),
 )
 
 

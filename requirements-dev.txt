@@ -27,3 +27,8 @@ statsmodels
 
 # Imported by 94 test modules and previously undeclared.
 pytest
+
+# Runs the suite in parallel (`-n 16`, tools/release.py SUITE_ARGV and the
+# estate's own run); a pytest PLUGIN, so no `import` names it and the census
+# cannot see it. Declared 2026-10-23 (F108 / CL-379).
+pytest-xdist

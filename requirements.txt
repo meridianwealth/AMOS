@@ -1,9 +1,19 @@
+# ── Pins (F108 / CL-379; added 2026-10-23) ──────────────────────────────────
+# Every version comes from requirements.lock, GENERATED from the interpreter
+# the loops run (`py -3.14 tools/environment.py lock --write`). This file
+# declares NAMES only, so there is one source of versions and nothing here
+# can drift from it. `pip install -r requirements.txt` applies the lock.
+-c requirements.lock
+
 pyyaml
-streamlit
-pandas
 numpy
 requests
-reportlab
+
+# ~~streamlit~~ ~~pandas~~ ~~reportlab~~ — struck 2026-10-23 (F108): the
+# import census over adaptive_apex/, scripts/, tools/ and tests/ finds no
+# module importing any of them (streamlit and reportlab served the archived
+# console under legend/; pandas is imported by nothing live). They stay
+# installed; they are no longer DECLARED, so the lock does not pin them.
 
 # ── Regime estimation (R-EST-6, R-EST-8; added 2026-08-14) ───────────────────
 # hmmlearn FITS the multivariate Gaussian HMM. Apex owns the FILTER
@@ -26,3 +36,18 @@ hmmlearn
 # walker falls back to CIM, which gives no working directory, so a relative
 # script reads UNRESOLVED and is never killed — weaker, never unsafe.
 psutil
+
+
+# ── Imported and undeclared until 2026-10-23 (F108 / CL-379) ────────────────
+# Found by `tools/environment.py census`, which tests/test_environment_pins.py
+# now runs: an import of a third-party distribution no requirements file
+# declares fails the suite. Files counted at the census:
+#   scipy         23 files (adaptive_apex/ 1, scripts/ 22)
+#   scikit-learn   4 files (adaptive_apex/research/trial_clustering.py, uu_finder.py)
+#   matplotlib     1 file  (adaptive_apex/research/plot_regime.py) — the gap
+#                          requirements-dev.txt recorded on 2026-08-14
+#   openpyxl       7 files (adaptive_apex/research/strategy_library.py, tools, tests)
+scipy
+scikit-learn
+matplotlib
+openpyxl

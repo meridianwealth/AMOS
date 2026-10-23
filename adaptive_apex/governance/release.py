@@ -427,6 +427,52 @@ def _point_current(releases_dir: Path, target: Path) -> None:
     make_junction(link, target)
 
 
+# ------------------------------------------------------------ environment
+# F108 (CL-379): the stamp names the commit; from this fold it also names the
+# interpreter and every installed distribution the release was BUILT and GATED
+# on (`environment.py`). Kept on the stamp, outside the manifest, so it never
+# changes the release's identity: the same commit on a moved environment is
+# the same release on a different environment, and the reading says which.
+ENVIRONMENT_KEY = "environment"
+
+
+def record_environment(root, python: Optional[str] = None) -> Optional[dict]:
+    """Snapshot `python` (default this interpreter) and write it on the stamp.
+    An interpreter that cannot be asked records None with the reason — the
+    reading then says UNRECORDED, never SAME."""
+    from adaptive_apex.governance import environment as E
+    try:
+        rec = E.stamp_record(E.snapshot(python))
+        update_stamp(root, **{ENVIRONMENT_KEY: rec})
+        return rec
+    except E.EnvironmentUnreadable as exc:
+        update_stamp(root, **{ENVIRONMENT_KEY: None, "environment_error": str(exc)[:300]})
+        return None
+
+
+def environment_reading(root, python: Optional[str] = None, *, now: Optional[dict] = None):
+    """The environment the release recorded against the one its interpreter
+    has NOW. By default the RECORDED executable is asked, so the reading
+    compares an interpreter with itself; `python` names another, and a
+    different executable is itself part of the reading. `now` is injectable
+    (a stamp record or a snapshot) for tests."""
+    from adaptive_apex.governance import environment as E
+    st = LR.stamp(Path(root)) or {}
+    rec = st.get(ENVIRONMENT_KEY)
+    lock = E.read_lock(Path(root) / E.LOCK_NAME)
+    if now is None:
+        if not rec:
+            return E.compare(None, None, lock=lock)
+        exe = python or ((rec.get("interpreter") or {}).get("executable"))
+        try:
+            now = E.snapshot(exe)          # whole: the requirements find a name an upgrade pulled in
+        except E.EnvironmentUnreadable as exc:
+            r = E.compare(rec, None, lock=lock)
+            r.reason = f"the running environment could not be read: {str(exc)[:200]}"
+            return r
+    return E.compare(rec, now, lock=lock)
+
+
 def list_releases(live) -> List[Tuple[str, dict]]:
     rd = LR.releases_dir(live)
     if not rd.is_dir():
