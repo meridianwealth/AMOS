@@ -1937,6 +1937,12 @@ CL_DISPOSITION: dict = {
     # refs, a digested and restored copy on D:, a record and a watcher alarm).
     # Onto L52's row: its named-not-done (b), the unpushed evidence branch
     "368": "CR-LIVE-STORES",
+    # F108 ENVIRONMENT-PINS (2026-10-23, prod-f7, addendum 878): CL-379 FOLDED
+    # onto a new row L83 - the stamp records the interpreter and every
+    # distribution, the declared closure is pinned in requirements.lock, a
+    # plain adopt refuses a moved interpreter or locked package, and the
+    # nightly asks HC.release.environment (shadow).
+    "379": "CR-ENVIRONMENT-PINS",
 }
 
 
