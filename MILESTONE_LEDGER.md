@@ -88782,3 +88782,16 @@ LEFTOVERS: registry-priced blocks get no direction check from this test — `LIM
 
 RULINGS: CL-364 RULED by Hussain, *"yes"* (F74, option A1); none self-resolved. Open on his queue: R-F100-1 and R-F100-2, R-CL351-1 and R-CL351-2 with R-F98-2, R-F12-B1, B3 and B4, R-F102-1 to 4 (R-F102-1 held for CL-361), CL-361 and CL-362 (with prod-2f), R-CL244-12 (with prod-c5), the regime simulation (with prod-7a), R-F12-1 to 3, CL-286, R-F86-8, the FX single-series decision, the recurrence marker, CL-308; prod-c5's confirmation for CL-358 in its own session.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 855 — R-F100-1 and R-F100-2 (F100, CL-342) RATIFIED by Hussain: a wrong vault setting refuses, and a gate reads the vault commit in its committed bytes (session amos-assistant presenting prod-8a's break-tested provisionals; 2026-10-23)
+
+**What was presented.** prod-8a's F100 build (addendum 849; repo dbb40bf and 48f896f; research/R-F100-vault-readers.md sections 3 and 5). **R-F100-1:** with one vault resolver (adaptive_apex/governance/vault_path.py), a set-but-missing AMOS_VAULT refuses; the retired AMOS_VAULT_PATH refuses, naming AMOS_VAULT; the charter's APEX_VAULT_ROOT is honoured only when it names the same folder. Options (a) refuse, as built; (b) fall back to the home default. Recommendation (a): a fallback turns every vault check into a silent skip, the hazard tests/test_register_row_reconciliation.py's docstring names. Break test: tests/test_vault_path.py, a plant and a twin for each refusal; no live process sets any of the three variables (searched 2026-10-22); the gate's 11 states. Known gap: a wrong path gives an error instead of a working default, stricter than before by design. **R-F100-2:** the saved vault a gate reads is the vault's latest commit in its committed bytes, not a fresh checkout's line endings. Options (a) committed bytes, as built; (b) the machine's own checkout settings. Recommendation (a): the existing ratchet pin reads the same bytes through git show, so both readers agree. Break test: the gate's I6 and I7, a deleted register restored in gate mode and two history commits read the same in both modes; artifacts/mc_f100_vault_readers/run_2026-10-22.json.
+
+**His rulings, verbatim:** *"yes"* (to *"Do you approve (a), refuse on a wrong vault setting, yes or no?"*), and *"yes"* (to *"Do you approve (a), the gate reads the vault exactly as committed, yes or no?"*).
+
+**Reading.** R-F100-1 and R-F100-2 RATIFIED, option (a) each, as built. No rebuild.
+
+LEFTOVERS: a wrong vault path now errors instead of falling back — `LIMIT — by design, a silent fallback would skip every vault check`
+
+RULINGS: R-F100-1 and R-F100-2 RATIFIED by Hussain, *"yes"* and *"yes"* (F100, option a each); none self-resolved. Open on his queue: R-CL351-1 and R-CL351-2 with R-F98-2, R-F12-B1, B3 and B4, R-F102-1 to 4 (R-F102-1 held for CL-361), CL-361 and CL-362 (with prod-2f), R-CL244-12 (with prod-c5), the regime simulation (with prod-7a), R-F12-1 to 3, CL-286, R-F86-8, the FX single-series decision, the recurrence marker, CL-308; prod-c5's confirmation for CL-358 in its own session.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
