@@ -209,7 +209,7 @@ def test_an_unreadable_check_is_never_read_as_clean(tmp_path):
 def test_identity_names_the_loaded_sources_of_this_process():
     # the list is taken BEFORE identity(): identity itself imports deploy_gate
     # lazily, and a module loaded after the snapshot belongs to the delta row
-    root = str(RI.LR.root_of(RI.__file__))
+    root = RI.code_root()
     rels = RI.loaded_sources(root)
     i = RI.identity(root)
     assert "adaptive_apex/governance/run_identity.py" in rels
@@ -251,3 +251,15 @@ def test_the_local_blob_id_is_the_release_manifests_blob_id():
     from adaptive_apex.governance.release import blob_id as release_blob_id
     for data in (b"", b"X = 1\n", bytes(range(256)) * 3):
         assert RI.blob_id(data) == release_blob_id(data)
+
+
+def test_a_plain_export_with_no_git_and_no_stamp_reads_not_checked_never_clean(tmp_path, monkeypatch):
+    for k, v in git_env.scrubbed().items():
+        monkeypatch.setenv(k, v)
+    monkeypatch.setenv("GIT_CEILING_DIRECTORIES", str(tmp_path))
+    d = tmp_path / "export"
+    d.mkdir()
+    (d / "a.py").write_bytes(b"X = 1\n")
+    i = RI.identity(str(d), rels=["a.py"], started=time.time() + 60)
+    assert i["kind"] == "tree" and i["commit"] is None
+    assert i["not_named_checked"] is False and i["faithful"] is False

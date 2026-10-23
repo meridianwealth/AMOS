@@ -214,12 +214,23 @@ def _not_named(root: str, kind: str, rels: List[str], blobs: Dict[str, Optional[
     return got, "git status against HEAD"
 
 
+def code_root() -> str:
+    """The root of the code this module belongs to: a release (its stamp) or a
+    git tree, else -- a plain export with neither, as the sealed suite
+    harnesses run -- the package's own parent. There the commit reads None and
+    the not-named check reads NOT CHECKED, never clean."""
+    try:
+        return str(LR.root_of(__file__))
+    except LookupError:
+        return os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+
 def identity(root: Optional[str] = None, *, rels: Optional[List[str]] = None,
              started: Optional[float] = None) -> dict:
     """The identity of the code this process runs. `rels` and `started` are
     injectable for tests; production reads `loaded_sources` and
     `process_started`."""
-    root = os.path.abspath(root) if root else str(LR.root_of(__file__))
+    root = os.path.abspath(root) if root else code_root()
     ci = LR.code_identity(root)
     rels = sorted(rels) if rels is not None else loaded_sources(root)
     started = process_started() if started is None else started
@@ -272,7 +283,7 @@ class RunRecorder:
 
     def __init__(self, runs_path: str, *, root: Optional[str] = None) -> None:
         self.runs_path = runs_path
-        self.root = os.path.abspath(root) if root else str(LR.root_of(__file__))
+        self.root = os.path.abspath(root) if root else code_root()
 
     def _ident(self) -> dict:
         with _LOCK:
