@@ -89196,3 +89196,19 @@ LEFTOVERS: CL-381 awaits his ruling — `RULING CL-381`
 
 RULINGS: R-CL358-1, R-CL365-1, R-CL365-2 and R-CL357-1 RATIFIED by Hussain, *"yes"* each; none self-resolved. Open on his queue: CL-381, the benchmark hold, who builds CL-380 (he hands tasks himself), RS-2 to RS-4 of the regime simulation, the F105 and F107 provisionals, F93 and F74 to be named.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated lines).
+
+## Addendum 872 — F105 and F107: every provisional RATIFIED by Hussain (R-F105-1 to R-F105-5, R-F107-1 to R-F107-3); CL-368's register cell written (session amos-assistant; 2026-10-23)
+
+**What was presented.** The provisionals prod-8a (F105, addendum 865) and prod-c5 (F107, addendum 866) self-resolved, each researched and break-tested, in force and awaiting presentation. R-F105-1: an order goes out only from the machine's registered live root, registering a second root replaces the first. R-F105-2: prod-8a registered this working tree as the machine's live root so the live tree keeps today's capability; nothing armed and no live runner running; reversible by deleting one file in the program-data folder, after which every order runner refuses until a root is registered. R-F105-3: paper reads its own switch, a missing file reading never fired. R-F105-4: a copy keeps its kill switch and only arms, the secrets file and lock-holder records are scrubbed. R-F105-5: the validate-only send is not gated. R-F107-1: addendum 717 (every record row carries its release id) and addendum 859 (identity never a key on a harness receipt) conflict; meet 717 for the harness ledger through the claim join, with no key. R-F107-2: keep the bytes of the uncommitted source files that graded a run, once per blob (2 files, 30.9 KB tonight). R-F107-3: the ledger reader accepts unknown keys, counts them and prints the count nightly, strict only on required fields (matches the old reader row for row on a copy of the 31,243-row live ledger).
+
+**His ruling, verbatim:** *"approving all provisionals for f105 and f107"*.
+
+**Reading.** All eight RATIFIED as built and in force: R-F105-1 to R-F105-5 and R-F107-1 to R-F107-3. R-F105-2 is included, and the live-root registration it records stands; the known gaps stand as stated (a disk loss takes the registry and a restored tree refuses orders until re-registered, failing closed; the backup's scope does not yet include the registry file; rows a release writes read unattributed until a release carrying the identity fold is adopted, adoption being his).
+
+**CL-368.** After the narrow writer fix landed (a77951a, option 2 of addendum 870), the register writer recorded CL-368's ruling from addendum 864 and the cell reads RULED with his answer to the backup question; the vault commit is 0123373. F104 may now take its fold claim. The deploy key, the first push and the first copy to the backup folder remain his outward acts.
+
+LEFTOVERS: the backup's scope does not include the live-root registry file — `LIMIT — F104 is built to the ruled shape; adding it is a change to a ruled build`
+LEFTOVERS: rows a release writes read unattributed until a release carrying the identity fold is adopted — `LIMIT — adoption is his`
+
+RULINGS: R-F105-1, R-F105-2, R-F105-3, R-F105-4, R-F105-5, R-F107-1, R-F107-2 and R-F107-3 RATIFIED by Hussain, one blanket approval; none self-resolved. Open on his queue: who takes F106 and F108 is recorded as his own hand, CL-381, the benchmark hold, who builds CL-380 (he hands tasks himself), RS-2 to RS-4 of the regime simulation, CL-384, F93 and F74 to be named.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).

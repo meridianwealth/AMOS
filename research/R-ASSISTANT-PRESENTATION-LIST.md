@@ -435,3 +435,5 @@ Assignment 2026-10-20: F83-FEE-LADDER-TEST-DATE (CL-283, a test hard-coded to a 
 - 2026-10-23 (amos-assistant): R-CL365-2 (F22, scripts and package init files count as changed code) RATIFIED by Hussain, "yes"; to be recorded with R-CL358-1, R-CL365-1 and R-CL357-1.
 
 - 2026-10-23 (amos-assistant): R-CL357-1 RATIFIED by Hussain, "yes"; R-CL358-1, R-CL365-1, R-CL365-2 and R-CL357-1 recorded as addendum 871. F22 provisionals all ruled.
+
+- 2026-10-23 (amos-assistant): R-F105-1..5 and R-F107-1..3 RATIFIED by Hussain, "approving all provisionals for f105 and f107", addendum 872; CL-368 cell written by the fixed writer (vault 0123373). F106 and F108 handed by Hussain to sessions he has not named to me yet.
