@@ -89148,3 +89148,19 @@ LEFTOVERS: the builder is not yet named — `RULING CL-380`
 
 RULINGS: CL-380 RULED by Hussain, *"f27 a+ yes"* (option a+, a check repair); none self-resolved. Open on his queue: R-CL244-12 (prod-2f, F22), the CL-368 cell (prod-07, option 1 or 2), RS-2 to RS-4 of the regime simulation, CL-381, the F105 and F107 provisionals, the four F22 provisionals, the benchmark hold, F93 and F74 to be named.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 869 — R-CL244-12 (F22): option (A) RULED by Hussain with the quarantine rule; CL-370 may land (session amos-assistant presenting prod-2f's break-test; 2026-10-23)
+
+**What was presented.** prod-2f's solved proposal, the research note on the regression gate (commit 159a30c), built on prod-c5's seven sealed runs (re-verified by prod-2f: 7 of 7 completed, the write guard held, the seven independent base runs agree on all 939 tests) and scored adversarially against prod-2f's own prepared build, CL-370. Today's gate gets 7 of 12 checks wrong: it passes a money-path change that skipped 29 kill-switch tests, passes a release that deleted 4 kill-switch tests, and fails identical code on a data change. Option (A), recommended: run the previous release and the candidate in one gate run on the same data with the network blocked on both sides (a different environment reads INCOMPARABLE, never pass or fail); verdicts in order INCOMPARABLE, NONE, INCOMPLETE, FAIL, FLAKY, UNGATED, PASS, only PASS adopting without the interim flag; a regression is a test passing at base and failing, erroring, timing out, skipped or missing at the candidate, still so after one retry per side in the same run; a failure the retry clears is FLAKY, named and not counted, unless the test is on a named quarantine list; every test not passing at base is reported by count and by name (the blind spot), and tests collected are recorded on both sides. Option (B): the same without the network block (a rate-limited fetch flipped a test once). Option (C): the old reading, which misses skipped and missing tests. The second question: who may add a test to the quarantine list, recommended any session, with a named reason, in a committed file the gate reads.
+
+**His ruling, verbatim:** *"yes"* (to *adopt (A), and accept that quarantine rule*, both questions put together in the one presentation).
+
+**Reading.** R-CL244-12 RULED option (A), and the quarantine rule is the recommended one: any session may add a test to the quarantine list with a named reason, in a committed file the gate reads. CL-370 (F22), the build prepared against the provisional text, may now land: prod-2f checks the ruled text clause by clause, applies the patch onto HEAD and runs one real comparison against the current release to measure the noise, then folds, writes its addendum and closes F22. The release gate's adoption of the new verdicts reaches the loops only at the next release adoption, which is his.
+
+LEFTOVERS: rarely-failing regressions slip through any single-run gate — `LIMIT — a measured property of single-run gating`
+LEFTOVERS: the blind spot is 25 of 939 tests in the sealed runs and 115 to 173 across the full suite — `LIMIT — shrinking the base's own failures is separate work`
+LEFTOVERS: the fingerprint does not hash data content and above 200 suspects nothing is retried — `LIMIT — stated in the research note`
+LEFTOVERS: the quarantine list starts empty — `LIMIT — by design`
+
+RULINGS: R-CL244-12 RULED by Hussain, *"yes"* (option A, with the quarantine rule); none self-resolved. Open on his queue: the CL-368 cell (prod-07, option 1 or 2), who builds CL-380, RS-2 to RS-4 of the regime simulation, CL-381, the F105, F107 and F22 provisionals, the benchmark hold, F93 and F74 to be named.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).

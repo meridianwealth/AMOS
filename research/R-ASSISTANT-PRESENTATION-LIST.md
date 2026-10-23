@@ -423,3 +423,5 @@ Assignment 2026-10-20: F83-FEE-LADDER-TEST-DATE (CL-283, a test hard-coded to a 
 - 2026-10-23 (amos-assistant): F104 RULED, "yes" (option A, nightly push plus D: copy), addendum 863; credential rotation answered "leave it". No session named: he assigns build orders himself; deploy key, first push and first D: copy are his outward acts.
 
 - 2026-10-23 (amos-assistant): CL-380 (F27 fault-door gate) option (a+) RULED by Hussain, "f27 a+ yes", addendum 868; builder not yet named by him.
+
+- 2026-10-23 (amos-assistant): R-CL244-12 (F22 regression gate) option (A) with the quarantine rule RULED by Hussain, "yes", addendum 869; prod-2f may land CL-370.
