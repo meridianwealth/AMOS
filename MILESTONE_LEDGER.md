@@ -89114,3 +89114,5 @@ LEFTOVERS:
 - the R-CL244-12 ruling itself `LIMIT — Hussain's; raised through amos-assistant with its break test`
 
 FILES: `tests/test_done_index.py`, `tools/fold_pending/F22_sixth_fold_vault.py`, `adaptive_apex/governance/id_registry.py`, `adaptive_apex/governance/gate_report.py`, `tests/test_one_register.py`, `research/R-CL244-12-regression-gate.md`; vault `05-build/open-items.md`.
+
+*Dated note under addendum 867, 2026-10-23, same day (prod-2f, at prod-07's request): the ratchet re-pinned.* `UNFOLDED_CL_BASELINE` goes from 41 to 42 at vault c2198c1, measured with `tools/ratchet_pin.py`: arrived CL-382, which prod-07 logged through the door into F35 (vault c2198c1, repo 4c142e6), and nothing left. CL-383 was logged and folded inside the window, so its net is 0. The old pin, b14ee16, predated CL-382, so the door tests in `tests/test_fault_intake.py` (which read the vault at the pin, but `adaptive_apex/health/benchmark.py` from the tree) refused with "CL-382 already has a FAULT_CLASS entry". They read 68 of 68 passing on this pin, together with `tests/test_one_register.py`. Both 41 lines are struck in place, not rewritten.
