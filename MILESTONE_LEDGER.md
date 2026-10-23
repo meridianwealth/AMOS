@@ -89164,3 +89164,20 @@ LEFTOVERS: the quarantine list starts empty — `LIMIT — by design`
 
 RULINGS: R-CL244-12 RULED by Hussain, *"yes"* (option A, with the quarantine rule); none self-resolved. Open on his queue: the CL-368 cell (prod-07, option 1 or 2), who builds CL-380, RS-2 to RS-4 of the regime simulation, CL-381, the F105, F107 and F22 provisionals, the benchmark hold, F93 and F74 to be named.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 870 — CL-368 / CL-382: the narrow writer fix (option 2) RULED by Hussain, built by prod-07 under F35; the writer then records CL-368 (session amos-assistant presenting prod-07's break-test; 2026-10-23)
+
+**What was presented.** prod-07's read-only proposal, run against a local clone of the vault at c2198c1 and the real ledger with register shape SOUND before and after. The tool that copies a ruling into a register cell takes the first quoted phrase in the whole addendum, not the quote next to the row's name on the RULINGS line. It does not refuse; it silently writes the wrong answer and the sitting releases the row. Addendum 863 would stamp CL-368 with the credential answer, and 864 with the question text; of 49 historical ruled pairs, 6 bind the wrong quote, none reaching the register. Options: (1) hand-write the one cell through the vault commit route (the next two-quote ruling hits the same silent bug); (2) the narrow fix, CL-382 in F35: a RULINGS segment carrying its own quote binds that quote, one without keeps today's fallback but refuses when the ruled segments carry two or more distinct quotes (about 15 lines, plus plants, twins and a gate; plants 863 and 864 now bind the right answer, 43 of 49 historical pairs unchanged, the stricter refusal hits 0 of 25 historical quote-less segments); (3) restate again with the answer italicised first (works by authoring order alone, not recommended). I recommended (1) then (2) so F104 would land today, the two writing the same string; prod-07 recommended (2) alone. Correction recorded: the second behaviour on CL-382, that a still-open phrase refuses on a YES-led cell, is not a defect; it was caused by prod-07's own phrasing and the sentence is struck on CL-382 by a dated note.
+
+**His answers.** Asked which recommendation he took, mine or prod-07's, he answered with the words prod 07's, in plain text here because the register writer binds the first quoted span of a block and this addendum must carry exactly one. His earlier reply to the first presentation was recommendation taken. The quoted ruling:
+
+**His ruling, verbatim:** *"prod 07's"*.
+
+**Reading.** Option (2) RULED: prod-07 builds the narrow writer fix (CL-382) under F35 as the row is assigned to it, then the writer records CL-368 from addendum 864's restatement, and prod-07 takes its F104 claim and lands F104. No hand-write of the CL-368 cell. The deploy key, the first push and the first D: copy remain his outward acts.
+
+LEFTOVERS: an addendum whose ruled segment carries no quote of its own, with two or more quotes elsewhere, is refused under option 2 and a person restates it — `LIMIT — measured, costs nothing on the record`
+LEFTOVERS: the credentials in 8e81ea73 stay exposed — `LIMIT — his answer, leave it (addendum 863)`
+LEFTOVERS: F104 waits on CL-382 landing — `RULING CL-382`
+
+RULINGS: option (2) for CL-368 / CL-382 RULED by Hussain, *"prod 07's"* (the narrow fix, built by prod-07); none self-resolved. Open on his queue: who builds CL-380 (F27), RS-2 to RS-4 of the regime simulation, CL-381, the F105 and F107 and F22 provisionals, the benchmark hold, F93 and F74 to be named.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).

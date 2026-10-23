@@ -425,3 +425,5 @@ Assignment 2026-10-20: F83-FEE-LADDER-TEST-DATE (CL-283, a test hard-coded to a 
 - 2026-10-23 (amos-assistant): CL-380 (F27 fault-door gate) option (a+) RULED by Hussain, "f27 a+ yes", addendum 868; builder not yet named by him.
 
 - 2026-10-23 (amos-assistant): R-CL244-12 (F22 regression gate) option (A) with the quarantine rule RULED by Hussain, "yes", addendum 869; prod-2f may land CL-370.
+
+- 2026-10-23 (amos-assistant): CL-368 / CL-382 option (2) RULED by Hussain, "prod 07's" (narrow writer fix built by prod-07 under F35, then the writer records CL-368), addendum 870.
