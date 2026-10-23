@@ -192,6 +192,12 @@ def test_plant_the_gates_never_run_inside_the_candidate_whose_artifacts_are_live
     rt = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(rt)
     monkeypatch.setattr(rt, "run_suite", lambda root, python: {"failed_names": [], "exit": 0})
+    # CL-370 (2026-10-23): with a previous release the suite runs through the
+    # one-run comparison; stubbed like `run_suite`, this test is about where
+    # the GATES run, not the suite
+    monkeypatch.setattr(rt, "_compared_suite", lambda live, root, base, python, on: {
+        "status": "PASS", "regressions": [], "collected": {"base": 0, "candidate": 0},
+        "runs": {"candidate": {"exit": 0}}, "candidate_outcomes": {}})
     monkeypatch.setattr(rt.LR, "release_state", lambda live: {"current": "r-old"})
     monkeypatch.setattr(rt.LR, "stamp", lambda p: {"commit": "old" if "r-old" in str(p) else "new"})
     herm = tmp_path / "hermetic"

@@ -89241,3 +89241,45 @@ LEFTOVERS: the account split returns after F108, F107 and F106 — `LIMIT — a 
 
 RULINGS: F109 / CL-367 RULED by Hussain, *"recommendation taken"* (option A with compensations 1 to 3); none self-resolved. Open on his queue: CL-384, CL-381, the benchmark hold, who builds CL-380 and F109 (he hands tasks himself), RS-2 to RS-4 of the regime simulation, F93 and F74 to be named.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 875 — F22 `HARNESS-HYGIENE`, seventh fold: CL-370 FIXED on R-CL244-12 as RULED (addendum 869) and folded onto `L48 CR-HARNESS-HYGIENE` — **the release gate compares the previous release and the candidate in ONE run on ONE environment with the network denied by the gate itself; the first real comparison measured 0 noise and found one real regression, in this session's own fourth fold, fixed before landing** (session adaptive-apex-oneclick-prod-2f, handed by Hussain in session; 2026-10-23)
+
+**The gap (R3).** `tools/release.py` `_gate_body` read ruling 1's clause "no new test failure since the last release" as the candidate's failed names minus the names STAMPED on the previous release, recorded days earlier on other data. It could not see a GREEN test that SKIPPED or went MISSING, nor a regression inside a base failure, and `collected` was null on every stamp. Measured in `research/R-CL244-12-regression-gate.md`: HEAD's reading was wrong on 7 of 12 clauses of prod-c5's sealed runs.
+
+**The ruled text, checked clause by clause before landing (addendum 869), and the two places the prepared patch fell short of it:**
+1. **One run, one environment, the network denied.** The prepared patch armed the network guard through the root conftest, which is code under test. On the first comparison after landing, the base is the current release, whose conftest has no guard, so its network would have been OPEN while both fingerprints read "denied". Fixed: `suite_compare` writes the guard's source as a pytest plugin and loads it with `-p` on BOTH sides and the retries. The root conftest is untouched. Plant: `tests/test_suite_compare.py` `test_plant_the_network_is_denied_on_both_sides_and_loopback_is_not`, whose trees carry nothing. Twin: `test_twin_with_the_network_open_the_outside_test_is_not_refused`. Confirmed under xdist (`-n 2`).
+2. **"A committed file the gate reads", "a named reason".** The prepared patch read the quarantine from the live tree and needed no reason. Fixed: `suite_compare.load_quarantine` reads `adaptive_apex/governance/suite_quarantine.json` from the CANDIDATE's export, which is a commit. An entry without a non-empty `reason` is refused and named. Plant: `test_the_quarantine_is_read_from_the_committed_file_and_needs_a_named_reason`. The shipped file is empty: `test_the_shipped_quarantine_file_is_valid_and_starts_empty`.
+
+The order, the regression definition with its same-run retry, FLAKY and UNSTABLE named, the blind spot, and `collected` on both sides match the ruled text as built.
+
+**What was built.**
+- `adaptive_apex/governance/suite_compare.py`, new: JUnit outcomes, `compare` in the ruled order, `run_compared`, the guard plugin, `load_quarantine`.
+- `adaptive_apex/governance/suite_net_guard.py`, new: non-loopback connections refused.
+- `adaptive_apex/governance/suite_quarantine.json`, new, empty.
+- `tools/release.py`: `_gate_body` strikes the stamped reading in place, and `_compared_suite` and `_suite_summary` are added. INCOMPARABLE, NONE, INCOMPLETE, FLAKY and UNGATED carry up to the gate, and a plain adopt refuses them.
+- `tests/test_release_gates.py`: one test stubs the new seam beside its `run_suite` stub, its assertions unchanged.
+- `tests/test_suite_compare.py`: 22 tests.
+
+**The first real comparison** (base: the current release's commit 556c49d; candidate: HEAD d5f2c34; one estate copy, both exports proven against their commits). The fingerprints are identical. Collected 9,495 base and 10,161 candidate. **Noise: 0 flaky, 0 unstable.** Blind spot 182. **FAIL, 12 regressions.**
+- **Eleven are MISSING, all deliberate retirements on the record:**
+  - F97's commit 83185644 (addendum 817): TestReconciliation (3) and TestBoundary (5);
+  - F14's ruled calendars: three `tests/test_bar_completeness.py` parameters.
+
+  The ruled rule counts them on purpose; adopting such a release is a named `--interim` act.
+- **One is a real regression, in this session's own fourth fold.** `tests/test_health_nightly_smoke.py` failed on both tries: `git_env.private_clone` refused a release ("is not a git working tree"), so the nightly smoke test and the health benchmark could not run from a release, where the standing loops run. Fixed: a release's stamp names its `git_root` and `commit`, and the copy clones that repository and detaches HEAD at that commit. Plant: `tests/test_git_env.py` `test_a_private_clone_of_a_release_reads_its_commit_from_the_stamp`, RED before the fix with the same message. Proof: the nightly smoke test passes FROM the release export, 1 passed in 547 s, the live `.git/config` unchanged.
+
+The record is the research note's §7. The new verdicts reach the loops only at the next release adoption, which is Hussain's.
+
+**Fold.** CL-370: Status ~~OPEN (waits on R-CL244-12)~~ FOLDED 2026-10-23 as `CR-HARNESS-HYGIENE` (row L48, this addendum); `CL_DISPOSITION["370"]`; `FOLDED_CL_IDS` gains "370". The ratchet is the dated line at `UNFOLDED_CL_BASELINE`, measured at this fold's vault commit. `adaptive_apex/governance/gate_report.py` `NON_RECORD_SITES` declares the seventh-fold script's sites. **F22's every row is now folded.**
+
+**R3 re-score:** no scenario module reaches the release gate's suite comparison; nothing to re-score.
+
+RULINGS: R-CL244-12 RULED by Hussain, *"yes"* (addendum 869), built as ruled; none asked, none self-resolved.
+
+LEFTOVERS:
+- a deliberate test retirement reads as a regression until a person adopts with `--interim` and names it `LIMIT — the ruled rule, its first measured cost (11 of 12 on the first real run)`
+- rarely-failing regressions slip through any single-run gate `LIMIT — ruled with the rule (addendum 869)`
+- the blind spot was 182 on the first real run `LIMIT — shrinking the base's own failures is separate work`
+- a test-time store guard on both sides is F106's (prod-18), to be added through the same plugin seam after this lands `LIMIT — agreed with prod-18 in session`
+
+FILES: `adaptive_apex/governance/suite_compare.py`, `adaptive_apex/governance/suite_net_guard.py`, `adaptive_apex/governance/suite_quarantine.json`, `adaptive_apex/governance/git_env.py`, `tools/release.py`, `tests/test_suite_compare.py`, `tests/test_release_gates.py`, `tests/test_git_env.py`, `tools/fold_pending/F22_seventh_fold_vault.py`, `adaptive_apex/governance/id_registry.py`, `adaptive_apex/governance/gate_report.py`, `tests/test_one_register.py`, `research/R-CL244-12-regression-gate.md`; vault `05-build/open-items.md`.

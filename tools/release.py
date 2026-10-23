@@ -59,6 +59,7 @@ sys.path.insert(0, str(REPO))
 
 from adaptive_apex.governance import live_root as LR      # noqa: E402
 from adaptive_apex.governance import release as R          # noqa: E402
+from adaptive_apex.governance import git_env as _git_env  # noqa: E402
 
 #: The suite exactly as the estate runs it (CLAUDE.md, memory: xdist, one
 #: metamorphic test deselected because it is run serially).
@@ -143,9 +144,20 @@ def _gate_body(live: Path, release_root: Path, prev, prev_id, *, python: str, on
                run_mc: bool, vault) -> dict:
     """The gate's suite and simulation gates, run inside the vault mode `gate` set."""
     from adaptive_apex.governance import release_gates as RG
-    prev_failed = set(((prev or {}).get("gate") or {}).get("suite", {}).get("failed_names") or [])
-    suite = run_suite(release_root, python=python)
-    new = sorted(set(suite["failed_names"]) - prev_failed) if prev else []
+    # ~~prev_failed = the failed names STAMPED on the previous release~~ -
+    # struck 2026-10-23, CL-370 (R-CL244-12): a stamp recorded days earlier on
+    # other data read environment drift as regression (121 on identical code)
+    # and could not see GREEN->SKIP, a missing test, or a regression inside a
+    # base failure. The base is now the previous release's COMMIT, exported
+    # beside the candidate onto the SAME data, run in this same call.
+    compared = None
+    if prev and prev.get("commit"):
+        compared = _compared_suite(live, release_root, prev["commit"], python=python, on=on)
+        suite = _suite_summary(compared)
+        new = [x["item"] for x in compared["regressions"]]
+    else:
+        suite = run_suite(release_root, python=python)
+        new = []
     if run_mc:
         # Run the gates in a HERMETIC export of the same commit over a copy of
         # the estate, never in the candidate: inside the candidate `artifacts/`
@@ -164,10 +176,58 @@ def _gate_body(live: Path, release_root: Path, prev, prev_id, *, python: str, on
     # CL-365 / CL-366 (2026-10-23): an UNGATED or INCOMPLETE simulation-gate
     # reading is carried up as itself - before, anything but FAIL or UNRUN
     # read PASS here, so a change no gate checked adopted plainly
-    status = "FAIL" if (new or suite["exit"] not in (0, 1) or mc["status"] == "FAIL") else (
+    # CL-370: a comparison that could not be made (two environments, or a
+    # side with no result file) is carried up as itself, never PASS
+    cmp_status = (compared or {}).get("status")
+    status = "FAIL" if (new or suite["exit"] not in (0, 1, None) or mc["status"] == "FAIL") else (
+        cmp_status if cmp_status in ("INCOMPARABLE", "INCOMPLETE", "NONE", "FLAKY", "UNGATED") else
         mc["status"] if mc["status"] in ("UNRUN", "UNGATED", "INCOMPLETE") else "PASS")
     return {"status": status, "baseline": prev_id or "self (first release)",
-            "new_failures": new, "suite": suite, "mc_gates": mc, "vault": vault}
+            "new_failures": new, "suite": suite, "mc_gates": mc, "vault": vault,
+            "comparison": compared}
+
+
+def _compared_suite(live: Path, release_root: Path, base_commit: str, *, python: str, on) -> dict:
+    """CL-370: the previous release's commit exported beside the candidate,
+    its junctions onto the candidate's own data, and both suites run in this
+    one call (`adaptive_apex/governance/suite_compare.py`)."""
+    import tempfile
+    from adaptive_apex.governance import suite_compare as SC
+    link = (LR.stamp(release_root) or {}).get("live_root") or str(live)
+    on_d = on or dt.date.today()
+    base_dir = Path(tempfile.mkdtemp(prefix="amos-release-base-")) / "releases" / R.release_id_for(
+        subprocess.run(["git", "-C", str(live), "rev-parse", "--verify", f"{base_commit}^{{commit}}"],
+                       capture_output=True, text=True, check=True, env=_git_env.scrubbed()).stdout.strip(), on_d)
+    R.export(live, base_commit, base_dir, on=on_d, link_to=link)
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONIOENCODING="utf-8")
+    # the quarantine (R-CL244-12, ruled addendum 869) is read from the
+    # CANDIDATE's export, a commit, never a working tree; an entry without a
+    # named reason is refused and named
+    q = SC.load_quarantine(release_root)
+    out = SC.run_compared(base_dir, release_root, python, SUITE_ARGV, env=env,
+                          quarantine=q["accepted"])
+    out["quarantine"] = q
+    out["base_root"] = str(base_dir)
+    return out
+
+
+def _suite_summary(compared: dict) -> dict:
+    """The candidate side in the stamp's old shape, with `collected` read
+    from the result file (it was null on every stamp before CL-370)."""
+    from adaptive_apex.governance import suite_compare as SC
+    c = compared.get("candidate_outcomes") or {}
+    run = (compared.get("runs") or {}).get("candidate") or {}
+    return {"collected": compared["collected"]["candidate"],
+            "passed": sum(1 for v in c.values() if v == SC.PASSED),
+            "failed": sum(1 for v in c.values() if v == SC.FAILED),
+            "skipped": sum(1 for v in c.values() if v == SC.SKIPPED),
+            "errors": sum(1 for v in c.values() if v == SC.ERROR),
+            "failed_names": sorted(k for k, v in c.items() if v in (SC.FAILED, SC.ERROR)),
+            "seconds": run.get("seconds"), "exit": run.get("exit"),
+            "regressions": compared.get("regressions"), "flaky": compared.get("flaky"),
+            "unstable": compared.get("unstable"), "unlisted_flaky": compared.get("unlisted_flaky"),
+            "blind_spot": {"count": len(compared.get("blind_spot") or []),
+                           "names": compared.get("blind_spot")}}
 
 
 # ------------------------------------------------------------ the replay (ruling 3)

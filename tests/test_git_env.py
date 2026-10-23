@@ -128,3 +128,33 @@ def test_pointed_refuses_a_worktree_of_the_live_repository(live, tmp_path):
     other.mkdir()
     _g(other, "init", "-q")
     assert git_env.pointed(other / ".git", other, live=live)["GIT_DIR"] == str(other / ".git")
+
+
+def test_a_private_clone_of_a_release_reads_its_commit_from_the_stamp(live, tmp_path):
+    """Plant (2026-10-23, CL-370's real comparison): a RELEASE is a non-git
+    export, so `private_clone(<release>, copy)` refused ("not a git working
+    tree") and the nightly smoke test and the benchmark could not run from a
+    release, where the standing loops run. The stamp names the repository
+    (`git_root`) and the commit: the copy clones that repository and its HEAD
+    is THAT commit, never the live branch's. Twin: a non-git folder with no
+    stamp still refuses."""
+    import json
+    first = _g(live, "rev-parse", "HEAD")
+    (live / "a.py").write_text("x = 2\n", encoding="utf-8")
+    _g(live, "commit", "-q", "-am", "two")
+    rel = tmp_path / "releases" / "r1"
+    rel.mkdir(parents=True)
+    (rel / "a.py").write_text("x = 1\n", encoding="utf-8")
+    (rel / "RELEASE.json").write_text(json.dumps({"commit": first, "git_root": str(live)}), encoding="utf-8")
+    copy = tmp_path / "copy"
+    copy.mkdir()
+    (copy / "a.py").write_text("x = 1\n", encoding="utf-8")
+    git_env.private_clone(rel, copy)
+    assert _g(copy, "rev-parse", "HEAD") == first                  # the release's commit, not live HEAD
+    assert _g(copy, "status", "--porcelain", "--untracked-files=no") == ""
+    bare = tmp_path / "bare"
+    bare.mkdir()
+    other = tmp_path / "copy2"
+    other.mkdir()
+    with pytest.raises(RuntimeError):
+        git_env.private_clone(bare, other)

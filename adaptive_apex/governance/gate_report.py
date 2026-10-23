@@ -1669,6 +1669,14 @@ NON_RECORD_SITES = {
         'with open(tmp, "wb") as fh:':
             'the vault register copy named on the command line (the working copy or a HEAD copy for a blob), written whole through a temp file and os.replace after a refusing two-line proof; never under artifacts/, and the tool writes no record',
     },
+    # prod-2f's F22 seventh-fold vault cells (2026-10-23). Read before declaring: its one write is the
+    # register copy it is handed, after its own proof; none writes a record.
+    'tools/fold_pending/F22_seventh_fold_vault.py': {
+        'os.replace(tmp, path)':
+            'the vault register copy named on the command line (the working copy or a HEAD copy for a blob), written whole through a temp file and os.replace after a refusing two-line proof; never under artifacts/, and the tool writes no record',
+        'with open(tmp, "wb") as fh:':
+            'the vault register copy named on the command line (the working copy or a HEAD copy for a blob), written whole through a temp file and os.replace after a refusing two-line proof; never under artifacts/, and the tool writes no record',
+    },
     # prod-8a's F105 MONEY-PATH-ROOT-ANCHOR gate (2026-10-23). Read before declaring: every site
     # builds a planted root or copy inside the mkdtemp root the gate removes; none writes a record.
     'scripts/mc_f105_money_path_root.py': {

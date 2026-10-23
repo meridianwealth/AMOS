@@ -1909,6 +1909,10 @@ CL_DISPOSITION: dict = {
     # F22 sixth fold (2026-10-23, prod-2f): CL-383 FIXED - three done-index tests
     # compare a commit by identity, never by an abbreviation that grows
     "383": "CR-HARNESS-HYGIENE",
+    # F22 seventh fold (2026-10-23, prod-2f): CL-370 FIXED on R-CL244-12 (RULED,
+    # addendum 869) - the regression-only gate compares base and candidate in
+    # ONE run (`governance/suite_compare.py`), the network denied by the gate
+    "370": "CR-HARNESS-HYGIENE",
     # F105 MONEY-PATH-ROOT-ANCHOR (2026-10-23, prod-8a, addendum 865): the
     # money path's singletons resolve under the code's own live root, an order
     # goes out only from the machine's registered live root, paper is its own

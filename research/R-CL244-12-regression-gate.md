@@ -201,3 +201,33 @@ It was diffed by failing node id against the run at 7a79b2c an hour earlier.
 They DISAGREE in one place, and the disagreement is recorded rather than smoothed: the B sources treat a
 single retry as sufficient, and Lam et al. (A) shows it cannot catch a rarely-failing regression. The rule
 states that limit as a known gap instead of claiming detection it does not have.
+
+## 7. The first real comparison, run after the ruling (2026-10-23, before CL-370 landed)
+
+R-CL244-12 RULED option (A) with the quarantine rule (addendum 869). The setup:
+- base: the CURRENT release's commit, 556c49d (r20261017);
+- candidate: HEAD, d5f2c34;
+- both exported by the release exporter and proven against their commits, linked to ONE estate copy;
+- both suites run in one call by CL-370's code, with the network denied by the gate's own plugin.
+
+Runner and record: `real_compare.py` and `real_compare.json` in this session's scratchpad.
+
+| Measure | Result |
+|---|---|
+| Fingerprints | identical (`network: denied` on both sides) |
+| Collected | 9,495 base, 10,161 candidate (677 new items) |
+| Noise | **0 flaky, 0 unstable** |
+| Blind spot | 182 (142 failed, 40 skipped at base) |
+| Verdict | **FAIL, 12 regressions** |
+| Total time | 1,603 s (the estate copy and two exports 26 s, the two suites 519 s and 575 s) |
+| Live repository | `.git/config` unchanged |
+
+**The twelve, routed:**
+- **Eleven are MISSING at candidate, and every one is a deliberate retirement on the record:**
+  - F97's commit 83185644 (addendum 817) retired the scorecard workbook, and with it `reconcile_authorities` and the grey writer's boundary class: `tests/test_tester_intake.py`'s TestReconciliation (3) and `tests/test_grey_writer.py`'s TestBoundary (5);
+  - F14's ruled venue calendars (addenda 768 and 800) registered three venues that a `tests/test_bar_completeness.py` parameter listed as unregistered (3).
+
+  The ruled rule counts a vanished test as a regression on purpose, so a deliberate retirement reads FAIL until a person adopts with `--interim` and names it. That is the rule working, recorded here as its first measured cost.
+- **One is a real regression, in this session's own fourth fold.** `tests/test_health_nightly_smoke.py` failed on both tries at candidate: `git_env.private_clone` refused a release ("is not a git working tree"), because a release is a non-git export. The nightly smoke test and the health benchmark could not run from a release, which is where the standing loops run. The base passed only because its older code borrowed the live repository's git directory, the CL-358 incident itself. Fixed before the fold: a release's stamp names its repository and commit, and the copy clones that repository at THAT commit. Plant: `tests/test_git_env.py` `test_a_private_clone_of_a_release_reads_its_commit_from_the_stamp`, RED before the fix with the same message.
+
+**Agreement, as of this section:** the real run agrees with the sealed runs on the noise (0) and on the blind spot's order of magnitude. Its one real regression was a defect the gate exists to catch, found by the gate's first run.

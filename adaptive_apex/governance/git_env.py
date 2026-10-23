@@ -185,13 +185,27 @@ def private_clone(source, work) -> Path:
     if gd.exists():
         raise FileExistsError(gd)
     common = git_common_dir(source)
+    commit = None
     if common is None:
-        raise RuntimeError(f"{source} is not a git working tree")
+        # A RELEASE is a non-git export (CL-244): its stamp names the repository
+        # and the commit it was cut from, so the copy clones that repository and
+        # takes THAT commit as its HEAD, never the live branch's (found by
+        # CL-370's real comparison, 2026-10-23: the nightly smoke test and the
+        # benchmark refused to run from a release)
+        from adaptive_apex.governance import live_root as LR
+        st = LR.stamp(source) or {}
+        if st.get("git_root") and st.get("commit"):
+            common = git_common_dir(st["git_root"])
+            commit = st["commit"]
+        if common is None:
+            raise RuntimeError(f"{source} is not a git working tree")
     work.mkdir(parents=True, exist_ok=True)
     env = scratch_env(work)
     _git(["clone", "-q", "--bare", "--local", common, str(gd)], work.parent, env)
     for args in (["config", "core.bare", "false"], ["remote", "remove", "origin"]):
         _git(["--git-dir", str(gd), *args], work, env)
+    if commit:
+        _git(["--git-dir", str(gd), "update-ref", "--no-deref", "HEAD", commit], work, env)
     _git(["read-tree", "HEAD"], work, env)
     from adaptive_apex.runtime import durable_replace      # F98: kill-safe, never in place
     durable_replace.write_text(gd / CLONE_MARK, json.dumps({"source": str(source), "cl": "CL-358"}))
