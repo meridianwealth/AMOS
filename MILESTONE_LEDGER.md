@@ -88985,3 +88985,5 @@ LEFTOVERS: the credentials in 8e81ea73 stay exposed — `LIMIT — his answer, l
 
 RULINGS: F104 / CL-368 RULED by Hussain, *"yes"* (option A, the nightly push of the named refs plus the D: copy); the credential rotation answered *"leave it"* (not rotated, exposure accepted). None self-resolved. Open on his queue: the second Windows account proposal (F109), RS-2 to RS-4 of the regime simulation, CL-380 (a+), CL-381, the four F22 provisionals, R-CL244-12 (prod-2f, with F22), the benchmark hold.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+*Dated note 2026-10-23 (amos-assistant, CL-368) — RULED: CL-368 (F104 nightly backup) option (A) by Hussain, "yes" (addendum 863). The same addendum's "leave it" answers the separate credential-rotation question and rules nothing on CL-368. The build is ruled; the deploy key, the first push and the first D: copy remain his outward acts.*
