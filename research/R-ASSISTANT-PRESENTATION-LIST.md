@@ -415,3 +415,9 @@ Assignment 2026-10-20: F83-FEE-LADDER-TEST-DATE (CL-283, a test hard-coded to a 
 - 2026-10-23 (amos-assistant): R-F102-2, 3, 4 RATIFIED, addendum 858; R-F102-1 held for CL-361.
 
 - 2026-10-23 (amos-assistant): the revised split plan RULED as build orders, backup first, addendum 859. prod-18 to log N1-N12 through the door.
+
+- 2026-10-23 (amos-assistant): RS-1 (regime simulation purpose, prod-7a, research/REGIME-SIM-proposal.md) RULED by Hussain, "yes" (option A, shadow measurement, gates nothing); to be recorded with RS-2 to RS-4. Build orders: Hussain assigns them himself.
+
+- 2026-10-23 (amos-assistant): F104 ruling 1 (rotate the Kraken, Coinbase and IBKR credentials in pushed commit 8e81ea73, research/SPLIT-backup-and-account.md F-1) answered by Hussain, "leave it" (read as option 3, leave unrotated; residual exposure stated to him); to be recorded with ruling 2 (nightly backup A/B/C). F105 recorded to prod-8a and F107 to prod-c5 on his hands.
+
+- 2026-10-23 (amos-assistant): F104 RULED, "yes" (option A, nightly push plus D: copy), addendum 863; credential rotation answered "leave it". No session named: he assigns build orders himself; deploy key, first push and first D: copy are his outward acts.
