@@ -375,3 +375,11 @@ Assignment 2026-10-20: F83-FEE-LADDER-TEST-DATE (CL-283, a test hard-coded to a 
 - 2026-10-21 (amos-assistant): CL-330 ruling 3 corrected in addendum 844: the portal path was unsourced; Hussain reported to prod-e0 that IBKR says AutoFX is on automatically for cash accounts, which contradicts prod-7a autoFx=false; ruling 3 moot as a portal act; rulings 1 and 2 stand; proof is one small real US buy.
 
 - 2026-10-21 (amos-assistant): CL-342 (F100) RULED by Hussain, "yes", option (a) items 1 to 5, addendum 845; prod-49 not yet named to build.
+
+- 2026-10-22 (amos-assistant): prod-49 provisionals R-CL351-1 (defer a blocked cache publish through the journal; narrows R-F98-2 to the two kill-switch writers, present together) and R-CL351-2 (a mismatched cache pair is a miss that refetches), both IN FORCE AWAITING PRESENTATION, research/R-CL351-cache-pair-journal.md section 6. New cluster F103 (CL-359) needs an owner.
+
+- 2026-10-22 (amos-assistant): F102 hand-off (prod-2f, addendum 848). Rulings queued: CL-361 (charge the IBKR per-order flat minimum inside the station stream, rec a) and CL-362 (station return: units-held path, rec b), both in F12, untested as builds. Provisionals R-F102-1 to 4, IN FORCE AWAITING PRESENTATION, research/R-F102-forward-averaged-trading.md section 5.
+
+- 2026-10-22 (amos-assistant): F100 (CL-342) DONE by prod-8a, addendum 849. Provisionals R-F100-1 (wrong vault setting refuses) and R-F100-2 (gate reads the vault commit in committed bytes), IN FORCE AWAITING PRESENTATION. CL-363 (F27, door re-parses the register per cluster) needs an owner.
+
+- 2026-10-23 (amos-assistant): R-SP-1 RULED (R6) and R-SP-2 RULED (N=10, A=72h, sensitivity replay owed), addendum 850. R-SP-3 next.
