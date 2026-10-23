@@ -964,6 +964,32 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-365": "K01",
     # gate reading ignores missing results
     "CL-366": "K01",
+    # adopt checks a mutable stamp and a free-text name
+    "CL-367": "K01",
+    # no backup mechanism exists
+    "CL-368": "K00:design",
+    # cwd-relative money-path singletons split across roots
+    "CL-369": "K05",
+    # gate blind to skips, base failures and environment drift
+    "CL-370": "K01",
+    # tests read the wall clock
+    "CL-371": "K11",
+    # strict reader refuses any added key
+    "CL-372": "K06",
+    # paper and live share switch and adapter, no lock
+    "CL-373": "K05",
+    # managed loop armed for live orders by a data file
+    "CL-374": "K00:design",
+    # copies of data/ carry live control state
+    "CL-375": "K00:design",
+    # grader's code unnamed (uncommitted bytes)
+    "CL-376": "K06",
+    # two code versions write one ledger, unattributed
+    "CL-377": "K06",
+    # tests silently skip or read live stores; suite not isolated
+    "CL-378": "K01",
+    # no environment pin or record
+    "CL-379": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
