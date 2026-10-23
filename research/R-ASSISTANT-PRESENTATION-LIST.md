@@ -383,3 +383,7 @@ Assignment 2026-10-20: F83-FEE-LADDER-TEST-DATE (CL-283, a test hard-coded to a 
 - 2026-10-22 (amos-assistant): F100 (CL-342) DONE by prod-8a, addendum 849. Provisionals R-F100-1 (wrong vault setting refuses) and R-F100-2 (gate reads the vault commit in committed bytes), IN FORCE AWAITING PRESENTATION. CL-363 (F27, door re-parses the register per cluster) needs an owner.
 
 - 2026-10-23 (amos-assistant): R-SP-1 RULED (R6) and R-SP-2 RULED (N=10, A=72h, sensitivity replay owed), addendum 850. R-SP-3 next.
+
+- 2026-10-23 (amos-assistant): R-SP-3 RULED by Hussain, "yes" (single-landing rule, enforced at commit, option a); to be recorded with R-SP-4 and R-SP-5.
+
+- 2026-10-23 (amos-assistant): R-SP-3 and R-F74-5 (A prime and S1) RULED, addendum 851. R-F74-4b break-tested by prod-f7 at f9a6deb0, ready.
