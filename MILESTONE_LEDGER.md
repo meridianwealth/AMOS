@@ -90257,3 +90257,16 @@ LEFTOVERS: the estate's ruled-by reader reads a negated verb as a ruling — `CL
 
 RULINGS: R-F109-2 RATIFIED by Hussain, *"yes"* (the ruling must name the release or its commit); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 905 — F109 CL-367 R-F109-3 RATIFIED by Hussain: an adoption's authority resolves on the committed ledger only (session amos-assistant presenting prod-c5's provisional; 2026-10-26)
+
+**What was presented.** R-F109-3, IN FORCE since addendum 888: the ruling an adoption cites resolves on the COMMITTED ledger only, never on a working-copy line. Alternative: also read the working copy, which the simulation showed lets through working-copy rulings. Recommendation: as built. The one real adoption on record still resolves, through addendum 791.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-F109-3 RATIFIED as built; no code change. Known gap stands: a ruling given in a chat turn counts only after a session commits it, so a stalled commit delays an adoption and loses nothing. R-F109-4 and R-F109-5 remain in force, awaiting presentation.
+
+LEFTOVERS: a ruling counts only once committed, so a stalled commit delays an adoption — `LIMIT — deliberate, by the ruled consequence`
+
+RULINGS: R-F109-3 RATIFIED by Hussain, *"yes"* (committed ledger only); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).

@@ -465,3 +465,4 @@ Assignment 2026-10-20: F83-FEE-LADDER-TEST-DATE (CL-283, a test hard-coded to a 
 - 2026-10-26 (amos-assistant): R-F91-9 (row_moved semantics) RATIFIED by Hussain, "yes", addendum 902. Remaining awaiting presentation: R-F109-1..5, R-F93-1, R-F15-1..3; ruling needed CL-398.
 - 2026-10-26 (amos-assistant): R-F109-1 (rollback is break-glass, recorded and flagged, never refused) RATIFIED by Hussain, "yes", addendum 903. Remaining awaiting presentation: R-F109-2..5, R-F93-1, R-F15-1..3; ruling needed CL-398.
 - 2026-10-26 (amos-assistant): R-F109-2 (the ruling must name the release or its commit) RATIFIED by Hussain, "yes", addendum 904. Remaining awaiting presentation: R-F109-3..5, R-F93-1, R-F15-1..3; ruling needed CL-398.
+- 2026-10-26 (amos-assistant): R-F109-3 (adoption authority resolves on the committed ledger only) RATIFIED by Hussain, "yes", addendum 905. Remaining awaiting presentation: R-F109-4..5, R-F93-1, R-F15-1..3; ruling needed CL-398.
