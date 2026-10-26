@@ -90439,3 +90439,16 @@ LEFTOVERS: the distortion a mixed-class basket would cause is unmeasured — `LI
 
 RULINGS: R-F15-3 RATIFIED by Hussain, *"yes"* (buckets read per asset class); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 914 — F93 CL-403 RULED by Hussain: spot fx crosses and spot gold keep the explicit conversion order until a real fill shows otherwise; the AutoFX route of ruling 908 stays on equities (session amos-assistant presenting prod-7a's ruling; 2026-10-26)
+
+**What was presented.** CL-403, raised by prod-7a in addendum 909: does ruling 908's AutoFX route (3 bps) reach a buy of a spot fx cross (CHFSGD, CHFZAR, MXNZAR, EURUSD) or spot gold (XAUUSD), or do those convert by an explicit order (0.20 bps, USD 2.00 minimum)? Built: the explicit order, because `autofx_classes` is equity only. Basis: IBKR Campus says AutoFX engages "to open a position in a security", only for cash accounts and only for buy orders; whether a currency pair or spot metal is a security is stated nowhere read, and 908 names no asset class. At the creation notional of USD 5,000 the explicit order is the larger charge (4.00 bps against 3.00), so the choice does not under-charge there; the two cross at about USD 6,667, above which the explicit order is cheaper and would under-charge if AutoFX covers these instruments. Not measured: how large real orders in these instruments would be. Recommendation: keep the explicit order until a real fill shows which route was used.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** CL-403 RULED as recommended; no code change. The record's `autofx_classes` stays equity only; the one-word change to add fx crosses and gold is held for the first real fill of a cross or gold read against the mid. Known gap stands: above about USD 6,667 the explicit order under-charges if AutoFX turns out to cover these instruments.
+
+LEFTOVERS: above about USD 6,667 the charge under-charges if AutoFX covers fx crosses and gold — `LIMIT — the first real fill of a cross or gold against the mid settles it`
+
+RULINGS: CL-403 RULED by Hussain, *"yes"* (fx crosses and spot gold keep the explicit conversion order); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
