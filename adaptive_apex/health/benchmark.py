@@ -1076,6 +1076,9 @@ FAULT_CLASS: Dict[str, str] = {
     # AutoFX's coverage by asset class lives at the venue; no copy of the
     # stores can show it (F93 rebuild after ruling 908)
     "CL-403": "K00:venue",
+    # a test reads live store content and the live-state manifest does not
+    # declare it
+    "CL-411": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
