@@ -90205,3 +90205,16 @@ LEFTOVERS: a store made by folder creation alone is counted, not stopped — `LI
 
 RULINGS: R-CL378-3 RATIFIED by Hussain, *"yes"* (folder creation and .lock counted, not refused); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 901 — F106 CL-378 R-CL378-4 RATIFIED by Hussain: a stale exemption is named in the sealed record, not failed; all four CL-378 provisionals now ratified (session amos-assistant presenting prod-18's provisional; 2026-10-26)
+
+**What was presented.** R-CL378-4, IN FORCE since addendum 879: a stale exemption (a listed test that did not write a live store on a run) is NAMED in the sealed record, not failed, because the cl243 writers wrote in 2 of 4 runs of one code and failing on staleness would have turned the gate red at random on unchanged code. Alternative: fail the run on a stale exemption. Recommendation: name it, as built.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-CL378-4 RATIFIED as built; no code change. All four CL-378 provisionals (R-CL378-1 in 898, R-CL378-2 in 899, R-CL378-3 in 900, and this entry) are now ratified. Known gap stands: a truly dead exemption stays listed, named, until a person deletes it; nothing removes it automatically.
+
+LEFTOVERS: a dead exemption stays on the list until a person deletes it — `LIMIT — shrink-only by ruling, removal is a fix`
+
+RULINGS: R-CL378-4 RATIFIED by Hussain, *"yes"* (stale exemption named, not failed); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
