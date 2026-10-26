@@ -90166,3 +90166,16 @@ FILES: `scripts/mc_fault_intake.py`, `adaptive_apex/governance/fault_intake.py` 
 - The rest are the baseline's `tests/test_r24_proposal_legs.py` and `tests/test_pending_expiry.py`, and the nightly smoke's 840 s timeout.
 
 No failure is from this build. *After the CL-402 fix* (targeted; `tests/test_fault_intake.py` collection 49 to 50, the one new test): the door, census and claim/intake files pass 152 of 152; with this commit's dispositions and pin, `tests/test_one_register.py` and `tests/test_fault_intake.py` pass 69 of 69.
+
+## Addendum 898 — F106 CL-378 R-CL378-1 RATIFIED by Hussain: the 59 measured live-store polluters ship exempted by name, shrink-only, each citing its fault (session amos-assistant presenting prod-18's provisional; 2026-10-26)
+
+**What was presented.** R-CL378-1, IN FORCE since addendum 879: the sealed suite refuses a test's write under data/ or artifacts/, and the 59 tests measured writing live stores today are held by name in tests/live_store_exemptions.json, shrink-only, each entry citing its fault (CL-386, CL-333, CL-387, CL-389); a fix deletes its entries. Alternative: refuse all 59 now, which turns 59 passing tests red against the standing rule never to regress a passing test. Break test: the sealed lanes ran with zero unexpected refusals. Recommendation: exempt by name.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-CL378-1 RATIFIED as built; no code change. Known gap stands: the 59 tests still write live stores until each fault is fixed; the guard stops new ones and does not repair the old. R-CL378-2 to R-CL378-4 remain in force, awaiting presentation.
+
+LEFTOVERS: the 59 exempted tests still write live stores until their faults are fixed — `LIMIT — shrink-only by ruling, each entry cites its fault`
+
+RULINGS: R-CL378-1 RATIFIED by Hussain, *"yes"* (exempt by name, shrink-only); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
