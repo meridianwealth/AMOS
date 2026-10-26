@@ -90296,3 +90296,19 @@ LEFTOVERS: the current release cannot be re-adopted until rebuilt — `LIMIT —
 
 RULINGS: R-F109-5 RATIFIED by Hussain, *"yes"* (a release built before F109 needs a rebuild); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 908 — F93 CL-330 R-F93-1 RULED by Hussain, against the recommendation: the IBKR account's conversion route is AutoFX, so a non-GBP buy is charged AutoFX's 3 bps and the larger-of-two rule is replaced (session amos-assistant presenting prod-7a's provisional; 2026-10-26)
+
+**What was presented.** R-F93-1, IN FORCE since addendum 887: while the route was unsettled, a non-GBP equity buy is charged the LARGER of the explicit FX order (0.20 bps, USD 2.00 minimum) and AutoFX (about 3 bps), because the account's `autoFx` field reads false while IBKR told him AutoFX is on. Recommendation was (a), the larger of the two, break-tested on 4,000 worlds a strategy: 0.000 under-charge and p95 over-charge 12.01 bps, against 8.8 percent under-charge for the explicit order alone and 25.6 percent for AutoFX alone in worlds with the route drawn 50/50.
+
+**What he stated.** In plain words, in session: AutoFX is turned on automatically in cash accounts, and the IBKR account is a cash account. That fixes the route. It contradicts the account's `autoFx` field (R4 clause a: the contradiction is recorded, not resolved by the field); his word as the account owner settles the route and the first real non-GBP buy is the check against the mid. It was restated to him as: set the route to AutoFX, charge its 3 bps, drop the USD 2.00 minimum (no explicit order is placed), which takes a GBP 1,000 buy's leg from 15.03 bps to about 3 bps.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-F93-1 is superseded by a RULING: the account's route is AutoFX; a buy is charged AutoFX's 3 bps; the larger-of-two rule and its band are retired. This is a ruling against the recommendation as built, so a rebuild is raised to prod-7a (the route word in the IBKR record in `adaptive_apex/execution/account_conversion.py`, and what reads it). The 3 bps is IBKR's disclosure ("typically add or subtract, at its discretion, 0.03%"); the 0 percent under-charge reading with the route known is from the pre-registered table and has not been re-run. Stress stands: if AutoFX's real markup is near the SEC's BNY Mellon case (about 21 bps), 3 bps under-charges; the first real non-GBP fill reads it. CL-398 (Kraken's currency practice) is unchanged and still waits on him.
+
+LEFTOVERS: the charge rests on IBKR's disclosed 3 bps, not a measured fill — `LIMIT — the first real non-GBP buy is the experiment`
+LEFTOVERS: the account's autoFx field reads false against his statement that AutoFX is on — `LIMIT — recorded as a contradiction; the first fill settles it`
+
+RULINGS: R-F93-1 RULED by Hussain, *"yes"* (the IBKR route is AutoFX; AutoFX's 3 bps is charged on a buy; the larger-of-two rule is replaced); a rebuild is raised to prod-7a.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
