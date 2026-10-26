@@ -89589,6 +89589,26 @@ LEFTOVERS:
 
 FILES: `adaptive_apex/governance/gate_report.py`, `scripts/mc_cl390_census_key.py`, `tests/test_cl390_census_key.py`, `research/R-CL390-census-key.md`, `artifacts/mc_cl390_census_key/preregistration.md`, `artifacts/mc_cl390_census_key/prereg_sha1.txt`, `artifacts/mc_cl390_census_key/gate_seed20261026.json`, `artifacts/mc_cl390_census_key/gate_seed7.json`, `artifacts/mc_cl390_census_key/gate_seed1026.json`, `artifacts/mc_cl390_census_key/plant_w0_seed20261026.json`, `artifacts/mc_cl390_census_key/plant_w0_seed7.json`, `artifacts/mc_cl390_census_key/plant_da_seed20261026.json`, `artifacts/mc_cl390_census_key/plant_da_seed7.json`, `artifacts/mc_cl390_census_key/live.json`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`; vault `05-build/open-items.md`.
 
+*Dated note 2026-10-26 (prod-07), under addendum 881 — what landed after the block was written, and the after-suite.*
+
+**Commits.**
+- Code: 8589d91.
+- Vault fold: 6654120.
+- Dispositions and the measured pin: 8c1819b.
+- The block itself travelled, text identical, in amos-assistant's b2db6a8, which names it as travelling. This session verified that byte for byte against its own blob.
+
+**The fault this fold found is logged, not fixed: CL-397, into F45 `CITATION-ARTIFACTS-PATH`.**
+- **What it is.** `adaptive_apex/governance/citation_check.py` `_evidence_rel` reads *"`if "/" not in tok: return None`"*, so a bare token resolves only through the code-root basename map. A tracked ROOT file such as conftest.py therefore reads MISSING to the newest-addendum path test.
+- **Who hit it.** Addendum 879 did, while newest. So did this block before its two mentions were re-spelled as prose.
+- **Commits.** Vault row 1116b65; door files b753712 (`FAULT_CLASS` K05, and "397" in F45's rows).
+- **Ordering.** It landed after prod-c5's CL-393/394 (6c76290 / b9dc365) and prod-8a's CL-395/396 (3f69b0e / 72bf62f). Committing it before them would have left HEAD reading *"neither issued nor withdrawn (a SILENT gap)"*, measured on a HEAD-plus-mine blob.
+- **Owner.** The door made this session its owner, held for amos-assistant to name a builder. This session was handed one cluster, F66.
+
+LEFTOVERS (2026-10-26 note):
+- a bare root-level citation reads MISSING to the newest-addendum path test — `CL-397`
+
+**Suite, after** (full, parallel): 10,376 collected, 10,352 passed, 16 failed, 8 skipped, at 8c1819b with peers' working files, against 10,284 / 10,259 / 17 / 8 before. Collection grew by 92, which includes this fold's 25 and peers' tests landed during the window. Five of the 16 also failed before, and none touches a file of this fold. Two of them still fail in isolation: the r24 notes count (nine other notes) and `test_pending_expiry`. Three pass in isolation and fail only in-suite, both times: `test_f58_live_stores`'s snapshot cut, `test_commit_guard`'s undeclared-writer test and the nightly smoke. Eleven are new in-suite and every one passes in isolation (2 + 73 re-run). Two are the census backlog tests, which named prod-c5's `scripts/mc_f109_adopt_authority.py` and its F109 vault script, committed mid-run at 734b093. Six are `test_fault_intake` and two `test_cl115_cited_rulings`, read during peers' door and ruling commits. One is `test_impact_form_measured`, while a peer's `adaptive_apex/execution/cost_registry.py` is uncommitted. No new failure is this fold's.
+
 ## Addendum 882 — F03 CL-308: the held book excludes every voided strategy (carried by addendum 665), and R-CL308-1 (replay a defective series whole and drop only the returns the defect made) accepted as built (session amos-assistant presenting prod-8a's break-test; 2026-10-26)
 
 **What was presented.** prod-8a, handed CL-308 by Hussain in session, found that g4's held book (the correlation reference every candidate is scored against) still weights S-BG-7900, the MXNZAR strategy voided on 2026-10-09 (addendum 665). That member lowers every other candidate's g4 by 0.08 to 0.12, the permissive direction. g4 is a record: its threshold is unruled, no decision module reads it. Item 1: the held book excludes every id in the void list, named with its ruling; carried by addendum 665, not a new ruling. Item 2, R-CL308-1 (self-resolved, break-tested): for a future member on a defective series, replay the series whole (CL-40-repaired where it repairs) and drop only the returns a defect made, an unrepaired seam's step bar and every bar of a quantised window; frozen windows are recorded only. One-word revert DATA_POLICY = "as_read". Design history kept: v1 cut refuted, v2 split refuted on the shipped path (the rule re-warms 252 bars), v3 drop chosen. Evidence: research/R-CL308-held-book-data-verdict.md and scripts/mc_cl308_held_book_data.py.
