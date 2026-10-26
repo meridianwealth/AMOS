@@ -70,7 +70,7 @@ from adaptive_apex.research.edge_screen import (              # noqa: E402
     ScreenRecord, open_screen, screen_trial_id)
 from adaptive_apex.research.judge import (                    # noqa: E402
     G5Annotation, g3_persisted_fields, g3_predicted_retention,
-    g4_correlation_to_book, judge)
+    g4_correlation_to_book, g4_persisted_fields, judge)
 from adaptive_apex.research import selection_overfit as so    # noqa: E402
 # CL-140, addenda 642 and 643. NOT a sibling of `so` above despite the
 # adjacency: `selection_overfit` is SHADOW by R-CL-23 and its `gates` is the
@@ -2139,6 +2139,11 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                     {"role": None, "gates": False,
                      "reason": "no creation score computed for this cell"}),
         **g3_persisted_fields(g3), "judgement": state,
+        # F02 / CL-396 (2026-10-26): g4 was computed on every cell and
+        # persisted nowhere; the record now carries every member accounted,
+        # each unmeasured one named, and the weight the mean does not rest
+        # on. A RECORD: `final` above is already formed and reads none of it.
+        **g4_persisted_fields(g4),
         "final_pass": final, "effective_trials": eff_n,
         # F06 / CL-200: WHICH estimator produced `effective_trials` (R-CL-18
         # requires the choice logged) — `NOMINAL` where the clusterer fell

@@ -1028,6 +1028,15 @@ FAULT_CLASS: Dict[str, str] = {
     # a test whose near-miss fixture collides with its hit about one run in
     # sixteen
     "CL-407": "K00:design",
+    # a g4 writer read a field the record lost and the live writer persisted
+    # none (F02, fixed with CL-396)
+    "CL-408": "K15",
+    # g4 can only read UNMEASURED on intraday cells: a record that can never
+    # come out the other way (F02)
+    "CL-409": "K01",
+    # an instrument's daily and intraday files are stamped on clocks a day
+    # apart (F14)
+    "CL-410": "K11",
     # the paper-test decision log holds rows no paper run made: test rows and
     # run rows in one record (CL-378 polluter census)
     "CL-386": "K05",

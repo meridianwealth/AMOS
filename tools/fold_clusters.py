@@ -128,7 +128,7 @@ CLUSTERS = (
                   "doors whose own record shows they have never come out the "
                   "other way, and a creation score that is recorded and never "
                   "compared to anything",
-        rows=("01", "02", "03", "13", "65", "128", "165", "172", "396"),
+        rows=("01", "02", "03", "13", "65", "128", "165", "172", "396", "408", "409"),
         files=("adaptive_apex/research/robustness_gate.py",
                "adaptive_apex/research/drawdown_limit.py",
                "adaptive_apex/research/creation_score.py",
@@ -330,7 +330,7 @@ CLUSTERS = (
                   "in volume and have never reached a gate, and a timestamp "
                   "the estate minted itself is used where the DATA's own time "
                   "is owed (estate-wide, three loops)",
-        rows=("10", "16", "66", "72", "214", "327"),
+        rows=("10", "16", "66", "72", "214", "327", "410"),
         files=("adaptive_apex/data_vendors/market_data.py",
                "adaptive_apex/data_vendors/http_client.py",
                "adaptive_apex/data_vendors/response_taxonomy.py",

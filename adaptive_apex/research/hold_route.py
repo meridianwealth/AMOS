@@ -255,7 +255,8 @@ def judge_hold(dev: Sequence[float], held: Sequence[float], *,
     from adaptive_apex.research.deflated_sharpe import minimum_track_record_length
     from adaptive_apex.research.drawdown_limit import calculate
     from adaptive_apex.research.judge import (G5Annotation, g3_predicted_retention,
-                                              g4_correlation_to_book, judge)
+                                              g4_correlation_to_book,
+                                              g4_persisted_fields, judge)
     from adaptive_apex.research.monte_carlo import path_risk
     from adaptive_apex.research.robustness_gate import assemble
 
@@ -314,8 +315,10 @@ def judge_hold(dev: Sequence[float], held: Sequence[float], *,
         "g1_door_reasons": {d.name: d.reason for d in g1.doors if d.reason},
         "g2_creation_score": g2.deflated_sharpe, "g2_sharpe": g2.sharpe,
         "g3_predicted_retention": g3.predicted_retention,
-        "g4_correlation_to_book": g4.correlation_to_book,
-        "g4_book_size": g4.book_size,
+        # F02 / CL-396 (2026-10-26): the whole g4 record, in the one shape
+        # `judge.g4_persisted_fields` defines; this row carried two of its
+        # fields, so its unmeasured members were invisible here too.
+        **g4_persisted_fields(g4),
         "judgement": state, "judgement_reason": verdict.reason,
         "kc4_spa": "not run: the SPA needs the instrument's swept timing pool",
         "final_pass": state == "PASSED",

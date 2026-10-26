@@ -60,12 +60,13 @@ no I/O, no trials consumed.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from typing import Optional, Sequence
 
 from adaptive_apex.research.creation_score import CreationScore
 from adaptive_apex.research.robustness_gate import DoorState, GateVerdict
-from adaptive_apex.research.tail_correlation import tail_correlations
+from adaptive_apex.research.tail_correlation import (
+    MIN_ALIGNED_OBSERVATIONS, MIN_TAIL_OBSERVATIONS, tail_correlations)
 
 
 class JudgeMisuse(Exception):
@@ -101,6 +102,75 @@ class G4Record:
     #: the correlation rests on.
     unmeasured_pairs: int = 0
     reason: str = ""
+    #: F02 / CL-396 (2026-10-26): EVERY member is accounted exactly once,
+    #: measured or unmeasured — `book_size == measured_pairs +
+    #: unmeasured_pairs` is refused otherwise (see `__post_init__`). Before
+    #: this, a member sharing too few dates with the candidate, or flat on
+    #: the dates it shared, was skipped: in `book_size`, in neither count,
+    #: never named — which is how every INTRADAY candidate (keys
+    #: "YYYY-MM-DD HH:00", 0 dates shared with the daily book) read the
+    #: whole book as "thin tails" with zero pairs unmeasured.
+    measured_pairs: int = 0
+    #: Each unmeasured member NAMED, with its cause and its weight
+    #: (`G4Unmeasured`); one entry per counted unmeasured pair.
+    unmeasured_members: tuple = ()
+    #: The share of the book's running-score WEIGHT the mean does not rest
+    #: on. None on a cold start. A count cannot carry this: one heavy
+    #: unmeasured member and five light ones are different books.
+    unmeasured_weight_share: Optional[float] = None
+    #: The weighted mean over the WHOLE book, bounded with each unmeasured
+    #: member anywhere in [-1, 1] and each measured one at its estimate —
+    #: Horowitz and Manski's no-assumption bound, so no imputation is made
+    #: and R-CL-25's "never blended" holds. It bounds what the unmeasured
+    #: members could do; it is NOT a confidence interval and carries no
+    #: estimation error of the measured pairs. None on a cold start.
+    correlation_bounds: Optional[tuple] = None
+
+    def __post_init__(self):
+        if self.measured_pairs + self.unmeasured_pairs != self.book_size:
+            raise JudgeMisuse(
+                f"g4 accounts {self.measured_pairs} measured + "
+                f"{self.unmeasured_pairs} unmeasured of a book of "
+                f"{self.book_size}: a member in neither count is a member "
+                "the record silently dropped (CL-396)")
+        if len(self.unmeasured_members) != self.unmeasured_pairs:
+            raise JudgeMisuse(
+                f"{self.unmeasured_pairs} unmeasured pair(s) counted and "
+                f"{len(self.unmeasured_members)} named: every unmeasured "
+                "member is named with its cause (CL-396)")
+
+
+#: F02 / CL-396: why a held-book member is UNMEASURED against a candidate.
+#: A closed vocabulary, each read from the data, never inferred:
+#:   * `calendar` — fewer than `MIN_ALIGNED_OBSERVATIONS` shared DATE KEYS
+#:     while the two share at least that many calendar DAYS (the keys' first
+#:     ten characters): the series are on different clocks, intraday against
+#:     daily. Measured 2026-10-26: every intraday cell against the live book.
+#:   * `thin_overlap` — fewer than `MIN_ALIGNED_OBSERVATIONS` shared dates,
+#:     and fewer shared days too: the histories barely meet.
+#:   * `degenerate` — enough shared dates, and one leg has zero variance on
+#:     them, so no correlation exists (`alignment.pearson` returns None).
+#:   * `thin_tail` — R-CL-25's own case: fewer than `MIN_TAIL_OBSERVATIONS`
+#:     joint lower-tail observations.
+#:   * `degenerate_tail` — enough joint tail observations and zero variance
+#:     among them.
+#: R-CL-25's single-shock-type case needs regime labels, which g4 does not
+#: thread, so it cannot arise here and is refused loudly if it ever does.
+UNMEASURED_CAUSES = ("calendar", "thin_overlap", "degenerate", "thin_tail",
+                     "degenerate_tail")
+
+
+@dataclass(frozen=True)
+class G4Unmeasured:
+    """One held-book member g4 could not measure, and why (CL-396)."""
+
+    name: str
+    cause: str
+    #: Shared dated observations with the candidate.
+    shared_dates: int
+    #: Joint lower-tail observations, where a pair was formed at all.
+    joint_observations: Optional[int]
+    weight: float
 
 
 @dataclass(frozen=True)
@@ -202,36 +272,133 @@ def g4_correlation_to_book(candidate_returns: dict, *,
 
     total_w = 0.0
     acc = 0.0
-    unmeasured = 0
     measured = 0
+    missing = []
+    book_w = float(sum(weights))
+    candidate = dict(candidate_returns)
     for name, returns, weight in held_book:
-        pairs = tail_correlations({"candidate": dict(candidate_returns),
-                                   name: dict(returns)})
+        returns = dict(returns)
+        # CL-396: the candidate's key must differ from the member's, or a
+        # member literally named "candidate" collapses both series onto one
+        # key and leaves no pair to form.
+        ckey = "candidate" if name != "candidate" else "candidate'"
+        pairs = tail_correlations({ckey: candidate, name: returns})
         if not pairs:
+            # CL-396: no pair could be formed. Counted, named and weighed
+            # like any other unmeasured member — never skipped.
+            cause, shared = _no_pair_cause(candidate, returns)
+            missing.append(G4Unmeasured(name=name, cause=cause,
+                                        shared_dates=shared,
+                                        joint_observations=None,
+                                        weight=float(weight)))
             continue
         (pair,) = pairs
         if pair.unmeasured:
             # R-CL-25: gate 4 cannot pass on this pair — never averaged
             # in, never blended toward full-sample; counted and surfaced.
-            unmeasured += 1
+            if pair.joint_observations < MIN_TAIL_OBSERVATIONS:
+                cause = "thin_tail"
+            elif pair.tail_correlation is None:
+                cause = "degenerate_tail"
+            else:                                      # pragma: no cover
+                raise JudgeMisuse(
+                    f"{name}: unmeasured for a reason g4 does not know — "
+                    "R-CL-25's single-shock case needs regime labels, which "
+                    "g4 does not thread")
+            missing.append(G4Unmeasured(
+                name=name, cause=cause,
+                shared_dates=pair.aligned_observations,
+                joint_observations=pair.joint_observations,
+                weight=float(weight)))
             continue
         acc += weight * pair.correlation
         total_w += weight
         measured += 1
+    unmeasured = len(missing)
+    share, bounds = _share_and_bounds(acc, missing, book_w)
+    named = _name_unmeasured(missing, len(held_book), share)
     if measured == 0:
         return G4Record(
             correlation_to_book=None, book_size=len(held_book),
             trivially_passed=False, unmeasured_pairs=unmeasured,
+            measured_pairs=0, unmeasured_members=tuple(missing),
+            unmeasured_weight_share=share, correlation_bounds=bounds,
             reason=("no member of the held book yielded a MEASURED tail "
-                    "correlation (R-CL-25: thin tails are unmeasured, "
-                    "never shrunk) — unmeasured, which is not zero and "
-                    "on which gate 4 cannot pass"))
+                    "correlation — unmeasured, which is not zero and on "
+                    f"which gate 4 cannot pass: {named}"))
     return G4Record(
         correlation_to_book=acc / total_w, book_size=len(held_book),
         trivially_passed=False, unmeasured_pairs=unmeasured,
+        measured_pairs=measured, unmeasured_members=tuple(missing),
+        unmeasured_weight_share=share, correlation_bounds=bounds,
         reason=("" if unmeasured == 0 else
-                f"{unmeasured} pair(s) unmeasured (R-CL-25) — excluded "
-                "from the mean; gate 4 cannot pass on them"))
+                f"excluded from the mean; gate 4 cannot pass on them: "
+                f"{named}"))
+
+
+def _share_and_bounds(acc: float, missing: Sequence[G4Unmeasured],
+                      book_w: float) -> tuple:
+    """(unmeasured weight share, (lower, upper)) over the WHOLE book.
+
+    `acc` is the weighted sum over the MEASURED members. The bound puts each
+    unmeasured member anywhere in [-1, 1] (Horowitz and Manski 2000: no
+    assumption about why it is missing), so it is exact arithmetic, not an
+    estimate, and it can never be narrower than what the unmeasured weight
+    allows."""
+    w_u = sum(m.weight for m in missing)
+    return w_u / book_w, ((acc - w_u) / book_w, (acc + w_u) / book_w)
+
+
+def _no_pair_cause(candidate: dict, returns: dict) -> tuple:
+    """(cause, shared_dates) for a member `tail_correlations` formed no pair
+    with. It forms none below `MIN_ALIGNED_OBSERVATIONS` shared dates, or
+    where a leg has zero variance on them — the only two ways, read from its
+    own code, so anything else is `degenerate`'s complement and impossible."""
+    shared = len(set(candidate) & set(returns))
+    if shared >= MIN_ALIGNED_OBSERVATIONS:
+        return "degenerate", shared
+    days = ({str(k)[:10] for k in candidate}
+            & {str(k)[:10] for k in returns})
+    return ("calendar" if len(days) >= MIN_ALIGNED_OBSERVATIONS
+            else "thin_overlap"), shared
+
+
+def _name_unmeasured(missing: Sequence[G4Unmeasured], book_size: int,
+                     share: float) -> str:
+    """The reason's account of the unmeasured members: how many, how much of
+    the book's weight, and each by name and cause (the first ten)."""
+    if not missing:
+        return "none"
+    parts = []
+    for m in missing[:10]:
+        joint = ("" if m.joint_observations is None
+                 else f", {m.joint_observations} joint")
+        parts.append(f"{m.name} {m.cause} ({m.shared_dates} shared{joint})")
+    more = f", +{len(missing) - 10} more" if len(missing) > 10 else ""
+    return (f"{len(missing)} of {book_size} member(s) unmeasured (R-CL-25), "
+            f"{share:.1%} of the book's weight — " + "; ".join(parts) + more)
+
+
+def g4_persisted_fields(g4: G4Record) -> dict:
+    """What a judged row carries for g4 — ONE place defines the shape, as
+    `g3_persisted_fields` does for g3, so the writers cannot drift.
+
+    F02 / CL-396 (2026-10-26). Before this the creation loop computed g4 on
+    every cell and persisted NONE of it — 0 of 5,544 judged rows carried a
+    g4 field — so R-CL-25's "recorded unmeasured" was recorded nowhere a
+    reader could see, and `calibration_run` read a `shrunk_pairs` field the
+    record lost on 2026-09-03."""
+    return {"g4_correlation_to_book": g4.correlation_to_book,
+            "g4_book_size": g4.book_size,
+            "g4_measured_pairs": g4.measured_pairs,
+            "g4_unmeasured_pairs": g4.unmeasured_pairs,
+            "g4_unmeasured_weight_share": g4.unmeasured_weight_share,
+            "g4_correlation_bounds": (None if g4.correlation_bounds is None
+                                      else list(g4.correlation_bounds)),
+            "g4_unmeasured_members": [asdict(m) for m in g4.unmeasured_members],
+            "g4_trivially_passed": g4.trivially_passed,
+            "g4_line": g4.line,
+            "g4_reason": g4.reason}
 
 
 def _mechanism_for(g5: Optional[G5Annotation]):

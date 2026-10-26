@@ -77,7 +77,7 @@ from adaptive_apex.research.drawdown_limit import (        # noqa: E402
     DrawdownLimitMisuse, calculate)
 from adaptive_apex.research.judge import (                 # noqa: E402
     G5Annotation, g3_persisted_fields, g3_predicted_retention,
-    g4_correlation_to_book, judge)
+    g4_correlation_to_book, g4_persisted_fields, judge)
 from adaptive_apex.research.monte_carlo import path_risk   # noqa: E402
 from adaptive_apex.research.parameter_plateau import (     # noqa: E402
     ParameterPlateauMisuse)
@@ -330,8 +330,12 @@ def main() -> None:
                 "g3_predicted_retention": g3.predicted_retention,
                 "g3_in_sample": g3_persisted_fields(g3)["g3_in_sample"],
                 "g3_out_of_sample": g3_persisted_fields(g3)["g3_out_of_sample"],
-                "g4_correlation_to_book": g4.correlation_to_book,
-                "g4_shrunk_pairs": g4.shrunk_pairs,
+                # F02 / CL-396 (2026-10-26): ~~"g4_shrunk_pairs":
+                # g4.shrunk_pairs~~ named a field the record lost when
+                # R-CL-25 removed the shrink (2026-09-03), so this line
+                # raised AttributeError on the first judged cell. The one
+                # shape `judge.g4_persisted_fields` defines replaces it.
+                **g4_persisted_fields(g4),
                 "judgement": state,
                 "judgement_reason": verdict.reason if verdict else
                 record.get("g2_refusal", ""),
