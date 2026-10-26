@@ -30,6 +30,10 @@ WHAT IS RULED (Hussain, relayed by amos-assistant)
   placed, and the larger-of-two rule and its band are retired. The `autoFx`
   field still reads false: recorded as a contradiction, and the first real
   non-GBP fill read against the mid is the check.
+* **920** — CL-398 RULED (Hussain, *"yes"*, 2026-10-26): the Kraken account
+  holds GBP and no dollars, so each BUY of a USD-quoted Kraken pair is charged
+  Kraken's FX-pair rate, 0.20%, for the GBP-to-USD trade. Proceeds stay in
+  dollars, so a close adds nothing. The spread is unpublished, so it is a FLOOR.
 
 WHAT THIS DOES THAT THE CHECK DOES NOT REQUIRE
 ==============================================
@@ -53,8 +57,15 @@ WHAT THIS DOES THAT THE CHECK DOES NOT REQUIRE
    did not know. The leg applies to every valid-time date but only to a lookup
    whose `known_by` has reached `IBKR_ACCOUNT_RECORDED`, so "what did we believe
    then" stays answerable (`R-COST-CORRECTIONS`).
-5. **AN UNREAD ACCOUNT IS A STATED GAP, NEVER A BARE ZERO.** Kraken's currency
-   practice is on no record: its leg is 0 and carries the reason.
+5. **AN UNREAD ACCOUNT IS A STATED GAP, NEVER A BARE ZERO.** Built under
+   addendum 887 for Kraken, whose practice was then unread. Since ruling 920
+   Kraken is a READ account: an explicit GBP/USD order at the venue's own
+   flat rate (`explicit_rate_bps`), its unpublished spread carried as the
+   leg's stated gap (`explicit_gap`). The rule stands for any record that is
+   unread.
+6. **A HELD ROUTE** (`ROUTE_HELD`) is an account that holds the listing
+   currency: no buy converts. It is the one-word revert for Kraken if the
+   account later holds dollars.
 
 DETERMINISM: no clock; `known_by` is threaded by the caller; no randomness.
 """
@@ -72,7 +83,8 @@ CONVERSION_CHARGED = True
 ROUTE_EXPLICIT = "EXPLICIT"      # a separate FX order before the buy
 ROUTE_AUTOFX = "AUTOFX"          # IBKR converts at the buy, inside the rate
 ROUTE_UNSETTLED = "UNSETTLED"    # the owners disagree; a fill settles it
-ROUTES = (ROUTE_EXPLICIT, ROUTE_AUTOFX, ROUTE_UNSETTLED)
+ROUTE_HELD = "HELD"              # the account holds the listing currency
+ROUTES = (ROUTE_EXPLICIT, ROUTE_AUTOFX, ROUTE_UNSETTLED, ROUTE_HELD)
 
 PROCEEDS_HOLD = "HOLD"                   # ruling 839 (a)
 PROCEEDS_CONVERT_BACK = "CONVERT_BACK"   # 839 (b), kept as the twin
@@ -85,6 +97,10 @@ PROCEEDS = (PROCEEDS_HOLD, PROCEEDS_CONVERT_BACK)
 #: trades"*. A TYPICAL figure, not a bound: the first real AutoFX buy is to be
 #: measured against the mid (a stated gap on every AutoFX leg).
 AUTOFX_MARKUP_BPS = 3.0
+
+#: Kraken's FX-pair rate (ruling 920) is declared in the registry, the one
+#: place a cost rate lives; its R1 basis is beside it there.
+from adaptive_apex.execution.cost_registry import KRAKEN_FX_PAIR_TAKER_BPS  # noqa: E402
 
 #: The currencies that are the account's own at a fixed ratio: pence are GBP.
 _SAME = {("GBX", "GBP"), ("GBP", "GBX")}
@@ -105,6 +121,11 @@ class AccountCurrency:
     basis: str
     #: non-empty = the practice is unread; the leg is 0 and says why
     unread: str = ""
+    #: the explicit order's flat rate at THIS venue, in bps; None = IBKR's own
+    #: fx builder on its minimum form (`explicit_order_bps`)
+    explicit_rate_bps: Optional[float] = None
+    #: the stated gap an explicit leg carries at this venue ("" = none)
+    explicit_gap: str = ""
 
 
 #: The day this record entered the estate (2026-10-26, F93's build).
@@ -130,17 +151,19 @@ ACCOUNTS = {
                "RULED by Hussain (addendum 908: 'yes'), against the field; "
                "the first real non-GBP fill read against the mid is the check")),
     ("kraken", "retail_spot"): AccountCurrency(
-        venue="kraken", account_class="retail_spot", base_currency="",
+        venue="kraken", account_class="retail_spot", base_currency="GBP",
+        #: RULED (addendum 920). One-word revert if it holds dollars: ROUTE_HELD.
         route=ROUTE_EXPLICIT, proceeds=PROCEEDS_HOLD, autofx_classes=(),
         recorded_at=IBKR_ACCOUNT_RECORDED,
-        basis="Kraken is a separate account and outside CL-330's rulings",
-        unread=("CONVERSION NOT CHARGED, NOT MEASURED AT ZERO: the Kraken "
-                "account's currency practice is on no record (its own fills "
-                "trade both GBP and USD pairs: XXBTZGBP on 2026-10-15, XXBTZUSD "
-                "earlier, data/forward/fills_unattributed.jsonl), so whether a "
-                "USD-quoted pair is bought from a held USD balance, by a GBP/USD "
-                "trade or as the GBP pair is unknown; fault CL-398 (F93), "
-                "a ruling owed by Hussain")),
+        basis=("Kraken account: holds GBP and no dollars (Hussain, addendum "
+               "920: 'yes'), so a USD-quoted pair is bought after a GBP/USD "
+               "order book trade at Kraken's FX-pair taker rate; proceeds held "
+               "in dollars (a convert-back is a second order, charged only "
+               "under CONVERT_BACK). Balances not read; fault CL-398 (F93)"),
+        explicit_rate_bps=KRAKEN_FX_PAIR_TAKER_BPS,
+        explicit_gap=("CONVERSION CHARGED AT A FLOOR: Kraken's FX-pair taker "
+                      "fee (0.20%, its $0+ tier) only; the GBP/USD book's spread "
+                      "is unpublished and unmeasured (ruling 920)")),
 }
 
 
@@ -184,6 +207,13 @@ def explicit_rate_bps() -> float:
     return float(_explicit_schedule().commission_bps)
 
 
+def _explicit_bps(acct: AccountCurrency, order_usd: float, of_usd: float) -> float:
+    """An explicit conversion order at THIS account's venue, in bps of `of_usd`."""
+    if acct.explicit_rate_bps is not None:
+        return float(acct.explicit_rate_bps) * float(order_usd) / float(of_usd)
+    return explicit_order_bps(order_usd, of_usd=of_usd)
+
+
 def same_currency(a: str, b: str) -> bool:
     return a == b or (a, b) in _SAME
 
@@ -220,6 +250,8 @@ def leg(*, venue: str, account_class: str, listing_currency: str,
                      "conversion applies cannot be read")
     if same_currency(listing_currency, acct.base_currency):
         return _zero(f"listed in {listing_currency}, the account's own currency")
+    if acct.route == ROUTE_HELD:
+        return _zero(f"the account holds {listing_currency} (route HELD)")
     size = float(size_usd)
     if size <= 0:
         raise ValueError("size must be positive")
@@ -227,14 +259,15 @@ def leg(*, venue: str, account_class: str, listing_currency: str,
         if acct.proceeds == PROCEEDS_HOLD:
             return _zero(f"proceeds held in {listing_currency} (ruling 839 a)")
         # AutoFX is buy-only, so a return leg is always an explicit order
-        e = explicit_order_bps(size)
+        e = _explicit_bps(acct, size, size)
         return ConversionLeg(e, 0.0, ROUTE_EXPLICIT,
                              f"proceeds converted back {listing_currency}->"
-                             f"{acct.base_currency} by an explicit order")
+                             f"{acct.base_currency} by an explicit order",
+                             acct.explicit_gap)
     short = size if held_listing_usd is None else max(0.0, size - float(held_listing_usd))
     if short <= 0:
         return _zero(f"a held {listing_currency} balance covers the buy (ruling 839 a)")
-    e = explicit_order_bps(short, of_usd=size)
+    e = _explicit_bps(acct, short, size)
     a = AUTOFX_MARKUP_BPS * short / size
     autofx_can = asset_class in acct.autofx_classes
     whole = "" if held_listing_usd is None else f" (the {short:,.2f} USD not held)"
@@ -244,7 +277,8 @@ def leg(*, venue: str, account_class: str, listing_currency: str,
                "stated nowhere read, so the explicit order")
         return ConversionLeg(e, 0.0, ROUTE_EXPLICIT,
                              f"{acct.base_currency}->{listing_currency} by an "
-                             f"explicit order{whole}: {e:.4f} bps{why}")
+                             f"explicit order{whole}: {e:.4f} bps{why}",
+                             acct.explicit_gap)
     if acct.route == ROUTE_AUTOFX:
         return ConversionLeg(a, 0.0, ROUTE_AUTOFX,
                              f"{acct.base_currency}->{listing_currency} by AutoFX"

@@ -162,3 +162,31 @@ Stress expectation, stated before the run: in scenario B, D_AUTO under-charges
 nearly every equity buy, because a markup drawn above 3 bps is above the charge
 by construction. That is the price of charging the disclosed figure, which 908
 accepts. The first real fill is the measurement.
+
+## Amendment 5 (2026-10-26, after ruling 920, before any code changed for it)
+
+Hussain RULED CL-398 (ledger addendum 920, *"yes"*): the Kraken account
+holds GBP and no dollars, so each BUY of a USD-quoted Kraken pair is charged
+Kraken's FX-pair rate for the GBP-to-USD conversion, 0.20%. Proceeds stay in
+dollars, so a close adds nothing. The figure is a FLOOR, because the pair's
+spread is unpublished. Re-read by this session on 2026-10-26 from Kraken's
+live fee schedule (kraken.com/features/fee-schedule): "Stablecoin, Pegged
+Token & FX Pairs", $0+ tier, Maker 0.20%, Taker 0.20%; "trading stablecoin
+and FX pairs on our order books does not contribute to the fee schedule
+30-day volume".
+
+What changes in this gate, fixed before it is run:
+
+- **I10 is redefined.** It used to require Kraken to read 0 with an
+  "unread" gap. It now requires that a BTC-USD BUY resolved through the
+  registry, known by the record date, carries exactly 20 bps at four sizes
+  (USD 100, 5,000, 13,309 and 1,000,000: a flat rate, no minimum). A
+  BTC-USD close carries 0. The leg's stated gap names the unpublished spread
+  (the floor). Its plant still drops the gap and must turn it RED.
+- **No decision is run for Kraken.** The ruling fixes the route and the rate,
+  so there is no design to choose. The IBKR decision is unchanged.
+- **The one-word revert** is the Kraken record's `route` set to HELD (the
+  account holds the listing currency, so a buy converts nothing). It is
+  pinned by the pytest file, not by a gate plant.
+- I8 is unchanged: a lookup known before the record still charges nothing,
+  so every pre-fold Kraken lookup stays byte-identical.

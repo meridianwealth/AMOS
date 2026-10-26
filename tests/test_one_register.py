@@ -878,8 +878,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "fc70160fa85fe8e2c79138455719949335f5a1db"~~   # its pin, struck 2026-10-26 by the F02 / CL-396 + CL-408 fold below
 #: ~~UNFOLDED_CL_BASELINE = 46~~   # 2026-10-26 by the F02 / CL-396 + CL-408 fold (prod-49; -1 +4: CL-396 folded onto L39 CR-GATES-CAN-FAIL, CL-408 logged and folded in the same act; CL-406 and CL-407 logged OPEN by prod-8a, CL-409 and CL-410 logged OPEN by this fold: left CL-396, arrived CL-406, CL-407, CL-409, CL-410) MEASURED with tools/ratchet_pin.py at vault 021f6cd
 #: ~~UNFOLDED_CL_VAULT = "021f6cdb94c057a08213a39cb79fc9826c89e599"~~   # its pin, struck 2026-10-26 by the F35 / CL-394 fold below
-UNFOLDED_CL_BASELINE = 47   # 2026-10-26 by the F35 / CL-394 fold (prod-8a, addendum 919; CL-394 folded, no register row; CL-411 logged OPEN by prod-2f and CL-412 by prod-8a since the pin) MEASURED with tools/ratchet_pin.py at vault 67a79c1
-UNFOLDED_CL_VAULT = "67a79c1ba8eeb0c1001775730699e80da1552e65"
+#: ~~UNFOLDED_CL_BASELINE = 47~~   # 2026-10-26 by the F35 / CL-394 fold (prod-8a, addendum 919; CL-394 folded, no register row; CL-411 logged OPEN by prod-2f and CL-412 by prod-8a since the pin) MEASURED with tools/ratchet_pin.py at vault 67a79c1
+#: ~~UNFOLDED_CL_VAULT = "67a79c1ba8eeb0c1001775730699e80da1552e65"~~   # its pin, struck 2026-10-26 by the F93 / CL-398 fold below
+UNFOLDED_CL_BASELINE = 46   # 2026-10-26 by the F93 / CL-398 fold (prod-7a, addendum 921; -1: CL-398 folded onto L86 CR-FX-CONVERSION, RULED 920) MEASURED with tools/ratchet_pin.py at vault 2a07b06: left CL-398, arrived none
+UNFOLDED_CL_VAULT = "2a07b060330620ff8cecd6946316952d1f296738"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1747,6 +1749,7 @@ FOLDED_CL_IDS = frozenset({
     "367",    # L85 CR-ADOPT-AUTHORITY - adopt stands on a committed ruling naming the release and the stamp digest its build recorded (F109, prod-c5, addendum 888)
     "330",    # L86 CR-FX-CONVERSION - the registry and creation charge a non-GBP trade's currency conversion from one function, sized, on the account's route (F93, prod-7a, addendum 887)
     "403",    # L86 CR-FX-CONVERSION - spot fx crosses and spot gold keep the explicit conversion order; AutoFX covers equity buys only (F93, prod-7a, RULED 914, folded in addendum 915)
+    "398",    # L86 CR-FX-CONVERSION - the Kraken account holds GBP; a USD-quoted pair's buy pays Kraken's FX-pair taker rate, 20 bps, a floor (F93, prod-7a, RULED 920, folded in addendum 921)
     "395",    # L40 CR-FORWARD-JUDGE - the ruled void list reaches every reader that acts on the tester registry; T2 refuses a void id before pooling (F50 / CL-395, prod-18, 2026-10-26)
     "393",    # L85 CR-ADOPT-AUTHORITY - the receipt chain's append holds one lock from verify to fsync; append_once receipts an event once (F113 / CL-393, prod-2f, 2026-10-26)
     "46",     # L87 CR-PREMIUM-AND-BUCKET-ROUTE - the quota look goes to the least-looked undecided member (F15, addendum 892)

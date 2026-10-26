@@ -1985,6 +1985,10 @@ CL_DISPOSITION: dict = {
     # (AutoFX covers equity buys only) until a real fill shows otherwise; built
     # as such in edd65fb, pinned by test_f93_fx_conversion's I11.
     "403": "CR-FX-CONVERSION",
+    # F93 (2026-10-26, prod-7a, addendum 921; RULED in 920): CL-398 FOLDED onto
+    # L86 - the Kraken account holds GBP, so a USD-quoted pair's buy pays
+    # Kraken's FX-pair taker rate (20 bps, a floor) for the GBP/USD trade.
+    "398": "CR-FX-CONVERSION",
     # F113 (2026-10-26, prod-2f, addendum 916): CL-393 FIXED - the receipt
     # chain's append holds one lock from verify to fsync and the backfill
     # receipts each event once under it (34c5785)

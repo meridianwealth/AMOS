@@ -90742,3 +90742,53 @@ LEFTOVERS: the gate and the door tests share one helper, so a defect in it shows
 
 RULINGS: CL-402 RATIFIED by Hussain, *"yes"* (the 096c389 repair stands as built); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 921 — F93 CL-398 FIXED and folded onto L86 `CR-FX-CONVERSION`: the Kraken account holds GBP, so each buy of a USD-quoted Kraken pair pays Kraken's FX-pair taker rate, 20 bps, a FLOOR with its unpublished spread stated; a close pays none; `ROUTE_HELD` is the one-word revert — F93's last open row (session adaptive-apex-oneclick-prod-7a, RULED in 920 and relayed by amos-assistant; 2026-10-26)
+
+**The ruling, read on the record before building.** Addendum 920 (commit 8a3241ab): CL-398 RULED by Hussain, *"yes"*. The Kraken account holds GBP and no dollars, so each BUY of a USD-quoted Kraken pair is charged 20 bps for the GBP-to-USD conversion at Kraken's lowest FX-pair tier. Proceeds stay in dollars, so a sell adds none, and a convert-back is not charged unless it happens. The charge is a floor.
+
+**The rate, re-read here (R1).** Kraken's live fee schedule (kraken.com/features/fee-schedule, read 2026-10-26), "Stablecoin, Pegged Token & FX Pairs", $0+ tier: *"Maker 0.20%, Taker 0.20%"*; *"trading stablecoin and FX pairs on our order books does not contribute to the fee schedule 30-day volume"*. Taker, because the conversion is taken at once.
+
+**The live fee check 920 asked for.**
+- The same page's Tier 1 spot taker reads 0.80%, which is the registry's BTC-USD v2 80 bps.
+- Kraken's July 2026 post (tiers set from 2026-07-09 by the best of spot volume, futures volume and assets on platform) moves a tier, never the FX-pair section.
+- The daily venue-fee loop's own reading of this account's tier is `kraken: EQUAL=3` on the nightly's COST DRIFT line.
+- No drift is found and nothing is logged.
+
+**What the build does that the check does not require** (`adaptive_apex/execution/account_conversion.py`).
+- **A venue's own explicit price.** `AccountCurrency.explicit_rate_bps` prices an explicit conversion at THIS venue's flat rate, here `KRAKEN_FX_PAIR_TAKER_BPS = 20.0` with no minimum. The rate is DECLARED in `adaptive_apex/execution/cost_registry.py`, the one place a cost rate lives, with its R1 basis, and is imported by the account record. Found by running the suite: declared first in `account_conversion.py`, it turned `tests/test_cost_registry_conformance.py` `test_t1b_cost_rates_outside_the_registry_match_the_frozen_inventory` red, because that inventory may never grow. Moving the rate fixed it without changing the check. The registry's stale note that Kraken's account is unread is struck in place with a dated note. None keeps IBKR on the registry's fx builder, so no IBKR figure moved.
+- **The floor is stated on every leg it prices** (`explicit_gap`), never a bare number. The spread of the GBP/USD book is unpublished and unmeasured.
+- **The one-word revert is `ROUTE_HELD`**: an account that holds the listing currency converts nothing on a buy. Set the Kraken record's route to it if the account later holds dollars.
+- **A held balance still covers a buy in part or whole** (ruling 839's mechanism, unchanged), and the CONVERT_BACK twin charges a close the same rate.
+- **History is unchanged.** A lookup known before the record still charges nothing (I8 unchanged, GREEN).
+
+**What it charges.** 20 bps on every BUY of a USD-quoted Kraken pair at every size: BTC-USD, XRP-USD, and every `-USD.CC` creation cell. 0 on a close. 0 on a GBP-quoted pair. At the creation notional, a USD crypto cell's round trip rises by 20 bps over the registry's 160 bps fee round trip. Every IBKR figure is unchanged: 3.00 bps on equities, 4.00 on crosses and gold.
+
+**The gate** (`scripts/mc_f93_fx_conversion.py`). Pre-registration amendment 5 was written before any code changed. It redefines I10 to the ruled charge; its plant (the floor's gap dropped) still turns it RED.
+- Seeds 20261026, 7 and 715403: GREEN, 11 of 11 invariants and 11 plants RED, and the IBKR decision still adopts D_AUTO.
+- A re-run is byte-identical.
+- Records are `run_r920_seed<N>.json`; the 887 and 909 records are untouched.
+
+**Tests.** `tests/test_f93_fx_conversion.py`: 51 collected before, 58 after.
+- One function was RE-POINTED by identity, renamed from `test_I10_Kraken_is_charged_nothing_and_says_why` to `test_I10_Kraken_is_charged_its_FX_pair_rate_on_a_USD_buy_and_says_it_is_a_floor`, with the old name in its docstring.
+- Seven added: the record; GBP pairs pay nothing; a flat rate with no minimum; a held balance; the convert-back twin; the HELD revert; IBKR legs carry no Kraken gap.
+- `tests/test_one_register.py`: 19 before and after.
+
+**Suite** (parallel `-n 16`, `tests/test_l_metamorphic.py` deselected). After the build: 10,527 collected, 10,517 passed, 2 failed, 8 skipped. The 2 are the long-standing baseline pair, not this diff's: `tests/test_r24_proposal_legs.py` and `tests/test_pending_expiry.py`. The run before the rate moved read t1b red as above, and one transient f70 failure that passes on re-run. This file's own tests went from 51 to 58; the rest of the collected growth since addendum 909 is other sessions' tests.
+
+**The fold.**
+- CL-398's Status cell reads FOLDED onto L86 (vault 2a07b06).
+- `CL_DISPOSITION["398"] = "CR-FX-CONVERSION"` in `adaptive_apex/governance/id_registry.py`.
+- `FOLDED_CL_IDS` gains "398".
+- `UNFOLDED_CL_BASELINE` 47 to 46, MEASURED with `tools/ratchet_pin.py` at vault 2a07b06 (left CL-398, arrived none); prod-8a's 47 pair is struck.
+- Research: `research/R-F93-fx-conversion-build.md` §7.
+
+**F93 has no open row left.** CL-330, CL-403 and CL-398 are folded onto L86, and CL-399 is in F114. The hand-off close (`tools/handoff_check.py --close`, the serial test step included) runs after this lands.
+
+RULINGS: none asked in this act; 920 is the ruling built. None self-resolved.
+
+LEFTOVERS:
+- the GBP/USD book's spread on Kraken is unpublished and unmeasured, so the 20 bps is a floor — `LIMIT — ruled so in 920; stated on every leg as its gap`
+- the Kraken account's balances were not read; the charge rests on the owner's statement that it holds GBP and no dollars — `LIMIT — ruled in 920; ROUTE_HELD reverts it in one word`
+
+FILES: `adaptive_apex/execution/account_conversion.py`, `adaptive_apex/execution/cost_registry.py`, `tests/test_f93_fx_conversion.py`, `scripts/mc_f93_fx_conversion.py`, `research/R-F93-fx-conversion-build.md`, `artifacts/mc_f93_fx_conversion/preregistration.md`, `artifacts/mc_f93_fx_conversion/run_r920_seed20261026.json`, `artifacts/mc_f93_fx_conversion/run_r920_seed7.json`, `artifacts/mc_f93_fx_conversion/run_r920_seed715403.json`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`; vault `05-build/open-items.md` (2a07b06).

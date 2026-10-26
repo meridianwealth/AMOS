@@ -237,13 +237,19 @@ def test_I9_the_dial_and_flat_are_unchanged_and_the_conversion_sits_beside_them(
 
 # ── I10: an unread account is a stated gap ──────────────────────────────────
 
-def test_I10_Kraken_is_charged_nothing_and_says_why():
+def test_I10_Kraken_is_charged_its_FX_pair_rate_on_a_USD_buy_and_says_it_is_a_floor():
+    """RE-POINTED 2026-10-26 (ruling 920, CL-398) from
+    `test_I10_Kraken_is_charged_nothing_and_says_why`: the account holds GBP,
+    so a USD-quoted pair's buy pays Kraken's FX-pair taker rate, a floor."""
     reg = build_default_registry()
-    e = _resolve(reg, "BTC-USD", "BUY", 5000.0)
-    assert e.fx_conversion.bps == 0.0
-    assert any("CONVERSION NOT CHARGED, NOT MEASURED AT ZERO" in g for g in e.stated_gaps)
+    for usd in (100.0, 5000.0, 13309.0, 1e6):
+        e = _resolve(reg, "BTC-USD", "BUY", usd)
+        assert e.fx_conversion.bps == pytest.approx(ac.KRAKEN_FX_PAIR_TAKER_BPS, rel=1e-12)
+        assert any("CONVERSION CHARGED AT A FLOOR" in g for g in e.stated_gaps)
+    assert _resolve(reg, "BTC-USD", "SELL_TO_CLOSE", 5000.0).fx_conversion.bps == 0.0
     f, note = cl.conversion_for_cell("ACA-USD.CC", kind="crypto", as_of=KNOWN)
-    assert f == 0.0 and "NOT MEASURED AT ZERO" in note
+    assert f * 1e4 == pytest.approx(ac.KRAKEN_FX_PAIR_TAKER_BPS, rel=1e-12)
+    assert "NOT MEASURED AT ZERO" not in note
 
 
 def test_I10_plant_an_account_with_no_record_is_never_a_bare_zero():
@@ -307,3 +313,53 @@ def test_I11_an_fx_cross_or_metal_buy_still_converts_by_an_explicit_order():
 def test_I11_plant_the_one_word_revert_is_caught():
     reverted = _account(route=ac.ROUTE_UNSETTLED)
     assert _leg(size=1331.0, account=reverted).bps != pytest.approx(ac.AUTOFX_MARKUP_BPS)
+
+
+# ── I10 (ruling 920): the Kraken account holds GBP ──────────────────────────
+
+KRAKEN = ("kraken", "retail_spot")
+
+
+def _kleg(side="BUY", size=5000.0, ccy="USD", account=None, **kw):
+    return ac.leg(venue="kraken", account_class="retail_spot", listing_currency=ccy,
+                  asset_class="crypto", side=side, size_usd=size, known_by=KNOWN,
+                  account=account, **kw)
+
+
+def test_I10_the_Kraken_record_is_RULED_GBP_with_the_FX_pair_rate():
+    rec = ac.ACCOUNTS[KRAKEN]
+    assert rec.base_currency == "GBP" and rec.unread == ""
+    assert rec.route == ac.ROUTE_EXPLICIT and rec.proceeds == ac.PROCEEDS_HOLD
+    assert rec.explicit_rate_bps == ac.KRAKEN_FX_PAIR_TAKER_BPS == 20.0
+    assert "920" in rec.basis
+
+
+def test_I10_a_GBP_quoted_Kraken_pair_pays_no_conversion():
+    assert _kleg(ccy="GBP").bps == 0.0
+    assert cl.conversion_for_cell("BTC-GBP.CC", kind="crypto", as_of=KNOWN)[0] == 0.0
+
+
+def test_I10_Kraken_charges_a_flat_rate_with_no_minimum():
+    for usd in (10.0, 100.0, 5000.0, 1e7):
+        assert _kleg(size=usd).bps == pytest.approx(20.0, rel=1e-12)
+
+
+def test_I10_a_held_dollar_balance_covers_a_Kraken_buy():
+    assert _kleg(held_listing_usd=5000.0).bps == 0.0
+    assert _kleg(held_listing_usd=4000.0).bps == pytest.approx(4.0, rel=1e-12)
+
+
+def test_I10_a_Kraken_convert_back_twin_charges_the_same_rate():
+    back = dataclasses.replace(ac.ACCOUNTS[KRAKEN], proceeds=ac.PROCEEDS_CONVERT_BACK)
+    assert _kleg(side="SELL_TO_CLOSE", account=back).bps == pytest.approx(20.0, rel=1e-12)
+
+
+def test_I10_the_one_word_revert_HELD_charges_nothing():
+    held = dataclasses.replace(ac.ACCOUNTS[KRAKEN], route=ac.ROUTE_HELD)
+    g = _kleg(account=held)
+    assert g.bps == 0.0 and "route HELD" in g.note
+
+
+def test_I10_the_IBKR_legs_carry_no_Kraken_gap():
+    g = _leg(size=5000.0, cls="fx")
+    assert g.gap == "" and g.bps == pytest.approx(ac.explicit_order_bps(5000.0), rel=1e-12)

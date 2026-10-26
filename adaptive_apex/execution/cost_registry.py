@@ -636,8 +636,22 @@ PURIFICATION_UNRESOLVED = UnresolvedComponent(
 #:     (IBKR IDEALPRO's BASE.QUOTE convention, as `CHFZAR` conid 208558349 is
 #:     quoted): CHFSGD -> SGD, CHFZAR and MXNZAR -> ZAR, EURUSD -> USD;
 #:   * spot gold XAUUSD — USD, its quote currency;
-#:   * the two Kraken pairs — USD, their quote currency. Kraken's ACCOUNT is
-#:     unread (`account_conversion.ACCOUNTS`), so nothing is charged there yet.
+#:   * the two Kraken pairs — USD, their quote currency. ~~Kraken's ACCOUNT is
+#:     unread (`account_conversion.ACCOUNTS`), so nothing is charged there yet.~~
+#:     *(Struck 2026-10-26, F93 / CL-398, addendum 921: ruling 920 read the
+#:     account as holding GBP, so a USD pair's buy is charged
+#:     `KRAKEN_FX_PAIR_TAKER_BPS` below through `account_conversion.leg`.)*
+#: Kraken's FX-pair taker rate, the price of the GBP/USD trade a USD-quoted
+#: Kraken buy needs (F93 / CL-398, RULED in addendum 920). R1 - PRIMARY:
+#: Kraken's fee schedule (kraken.com/features/fee-schedule, read 2026-10-26),
+#: "Stablecoin, Pegged Token & FX Pairs", $0+ tier: "Maker 0.20%, Taker
+#: 0.20%"; "trading stablecoin and FX pairs on our order books does not
+#: contribute to the fee schedule 30-day volume", so the account pays the
+#: starting tier. Taker: the conversion is taken at once. A FLOOR: the
+#: GBP/USD book's spread is unpublished. Read by `account_conversion`, here
+#: because the registry is the one place a cost rate is declared.
+KRAKEN_FX_PAIR_TAKER_BPS = 20.0
+
 LISTING_CURRENCY = {
     "ISUS": "GBP",
     "AMD.US": "USD", "CHRW.US": "USD", "AIQUY.US": "USD", "ATEYY.US": "USD",

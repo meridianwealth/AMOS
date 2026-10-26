@@ -18,8 +18,9 @@ written before any code changed. Two parts:
 
     py -3.14 scripts/mc_f93_fx_conversion.py [--seed N] [--worlds N] [--out PATH]
 
-Records since ruling 908 are `run_r908_seed<N>.json`; the `run_seed<N>.json`
-records are addendum 887's (route UNSETTLED) and are never overwritten.
+Records since ruling 920 (Kraken charged) are `run_r920_seed<N>.json`; the
+`run_r908_seed<N>.json` records are addendum 909's and the `run_seed<N>.json`
+records addendum 887's (route UNSETTLED); none is ever overwritten.
 
 The record goes through `gate_report.write_record`. No clock is read; every
 draw is seeded.
@@ -337,9 +338,16 @@ def i9():
 
 
 def i10():
+    """Ruling 920 (amendment 5): a BTC-USD BUY pays Kraken's FX-pair taker rate
+    at every size, flat, with the floor gap stated; a close pays nothing."""
     reg = cr.build_default_registry()
-    e = _r(reg, "BTC-USD", "BUY", 5000.0)
-    return e.fx_conversion.bps == 0.0 and any("NOT MEASURED AT ZERO" in g for g in e.stated_gaps)
+    for u in (100.0, 5000.0, 13309.0, 1e6):
+        e = _r(reg, "BTC-USD", "BUY", u)
+        if abs(e.fx_conversion.bps - ac.KRAKEN_FX_PAIR_TAKER_BPS) > 1e-12:
+            return False
+        if not any("CONVERSION CHARGED AT A FLOOR" in g for g in e.stated_gaps):
+            return False
+    return _r(reg, "BTC-USD", "SELL_TO_CLOSE", 5000.0).fx_conversion.bps == 0.0
 
 
 def i11():
@@ -413,7 +421,7 @@ def _p9_split(est, schedule, share_price_usd=None):   # the conversion left IN t
     return round(r + est.fx_conversion.bps, 9), f, i
 
 
-def _p10(real, **kw):                      # the unread account's gap dropped
+def _p10(real, **kw):                      # the floor's stated gap dropped
     return dataclasses.replace(real(**kw), gap="")
 
 
@@ -475,7 +483,7 @@ def main(argv=None):
            ac.ACCOUNTS[IBKR].route, "built_design": built, "decision": dec,
            "decision_route_unknown": unknown, "invariants": inv}
     text = json.dumps(rec, indent=1, sort_keys=True, default=str) + "\n"
-    held = gate_report.write_record(text, Path(a.out) if a.out else OUT / f"run_r908_seed{a.seed}.json")
+    held = gate_report.write_record(text, Path(a.out) if a.out else OUT / f"run_r920_seed{a.seed}.json")
     print(verdict)
     print(f"record: {held}")
     return 0 if ok else 1

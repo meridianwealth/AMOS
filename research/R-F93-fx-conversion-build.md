@@ -109,3 +109,23 @@ They disagree on one point, which stays open as R4 (a) requires: the account fie
 
 - **Reading:** with the route known and the disclosure true, D_AUTO is exact. Under stress it under-charges every equity buy (9 of 13 strategies, so 0.692 exactly), because any markup drawn above 3 bps is above the charge by construction. The retired D_MAX would have under-charged 0.43 under the same stress, through the explicit minimum's headroom on small orders. That is the price 908 accepts, and it is relayed to Hussain as a figure, not as a re-opening. The route-unknown reading reproduces §3's figures on every seed.
 - **Agreement:** the owner's statement and the Campus text agree on the route; the account field disagrees (recorded). The simulation agrees with the ruling under the disclosure (A) and states its price under stress (B).
+
+## §7 Ruling 920 — CL-398, the Kraken account holds GBP (2026-10-26, same session)
+
+*Dated addition.*
+
+- **Ruled (addendum 920, Hussain, *"yes"*):** the Kraken account holds GBP and no dollars, so each BUY of a USD-quoted Kraken pair is charged Kraken's FX-pair rate for the GBP-to-USD trade. Proceeds stay in dollars, so a close adds nothing. A convert-back to pounds would be a second order, charged only under the CONVERT_BACK twin.
+- **Sources, graded.**
+  - **A**: Kraken's live fee schedule, kraken.com/features/fee-schedule, re-read by this session on 2026-10-26. "Stablecoin, Pegged Token & FX Pairs", $0+ tier: *"Maker 0.20%, Taker 0.20%"*; *"trading stablecoin and FX pairs on our order books does not contribute to the fee schedule 30-day volume"*. The same page's Tier 1 spot taker reads 0.80%, the registry's BTC-USD v2 figure.
+  - **B, read for contrary evidence**: Kraken's own blog, "Kraken Pro fee tiers now reward what you hold, not just what you trade" (blog.kraken.com/product/pro/new-kraken-pro-fee-tiers). From 2026-07-09 a tier is set by the best of spot volume, futures volume and assets on platform; this sells Kraken's product. It moves a tier, never the FX-pair section, and the live schedule read after it still shows 0.20% and 0.80% at the bottom tier.
+  - **D**: the daily venue-fee loop's own reading of this account's tier, `COST DRIFT (measured vs registry): ... kraken: EQUAL=3`, in the nightly report. So no fee drift is found, and nothing is logged for it.
+  - **Contrary, not adopted**: amos-assistant's research for 920 names Kraken's GBP-to-USD help page saying "no fees", against the fee schedule. The schedule is the priced document, and 920 rules on it.
+- **The build** (`adaptive_apex/execution/account_conversion.py`):
+  - the Kraken record reads base GBP, route EXPLICIT and proceeds HOLD, with a venue-specific `explicit_rate_bps` of 20 (flat, no minimum);
+  - every leg it prices carries `explicit_gap`, stating the unpublished spread, which is why the charge is a FLOOR;
+  - `ROUTE_HELD` is new: the account holds the listing currency, so no buy converts. It is the one-word revert if the account later holds dollars;
+  - a held balance still covers part or all of a buy (ruling 839's mechanism, unchanged);
+  - IBKR is untouched: its explicit order still prices through the registry's fx builder, with no gap.
+- **What it charges:** 20 bps on every BUY of a USD-quoted Kraken pair, at every size (BTC-USD, XRP-USD and every `-USD.CC` creation cell); 0 on a close; 0 on a GBP-quoted pair. At the creation notional a USD crypto cell's round trip rises by 20 bps, against the 160 bps registry fee round trip at Tier 1.
+- **Gate** (pre-registration amendment 5, written before any code changed): I10 is redefined to the ruled charge, and its plant (the floor's gap dropped) still turns it RED. GREEN on seeds 20261026, 7 and 715403, 11 of 11 invariants and 11 plants RED; a re-run is byte-identical. Records: `run_r920_seed<N>.json`; 887's and 909's records are untouched. I8 is unchanged: every lookup known before the record is byte-identical to the pre-fold registry, so Kraken's history is unchanged.
+- **Agreement:** the owner's statement (920) and Kraken's published schedule agree on the route and the rate. Neither measures the GBP/USD book's spread, so the figure is a floor and is labelled one on every leg. The account's balances were not read (read-only, and not needed for the ruled charge).
