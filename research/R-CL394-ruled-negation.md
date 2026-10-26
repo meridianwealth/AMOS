@@ -129,3 +129,11 @@ There are none on the record. A refusal leaves a row visibly blocked, and the wr
 
 **They disagree** on the remedy's reach. The literature's ML result beats any rule. The prose measurement shows the
 rule misreads narrative. Both are recorded, and neither is built.
+
+*Dated correction, 2026-10-26, same day (prod-8a):* the gate's N5 first read the LIVE ledger and went RED (6 of 7) at
+HEAD the moment addendum 919 quoted "None ruled by Hussain" twice. The reader was right (a quotation of a negation, the
+same class as 888), and the gate's oracle was wrong: the hand labels were written on the ledger AT 4ea05819 (345 verb
+hits), and a closed list cannot pin a growing record. N5 now reads that commit's ledger. Verbs the live ledger gains are
+reported under `since_pre_fold` and never asserted. The criterion is unchanged. Re-run: GREEN 7 of 7 on seeds
+20261026, 394 and 4242; `--plant-old` RED 3 of 7. The "348" in section 4 was the live count on the day; the labelled
+record holds 345.

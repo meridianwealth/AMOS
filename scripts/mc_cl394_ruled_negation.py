@@ -15,7 +15,10 @@ ARMS
              cut at its `;`), and 776 (an affirmed ruling after a negated sentence).
   SYNTH      the pre-registered classes and readers, on the tuning set T and the held-out set H
              (both written before the first run; H was read only at the final run).
-  LEDGER     every ruled-by verb in the ledger, any line: which ones NEW reads negated.
+  LEDGER     every ruled-by verb in the ledger AT THE PRE-FOLD COMMIT, any line, which is the record the hand
+             labels were written on; verbs the live ledger gained since are reported under `since_pre_fold`.
+             (Corrected 2026-10-26, same day: the first form read the live ledger and went RED at HEAD the moment
+             addendum 919 quoted "None ruled by Hussain" — the reader right, the gate's oracle wrong.)
   MONOTONE   per addendum, the ids NEW accepts on RULINGS lines are a subset of OLD's.
   SITTING    `ruled_rows` and `anchors` over the whole ledger, OLD against NEW.
 
@@ -239,7 +242,14 @@ def run(seeds, worlds, plant_old=False):
         R["NEW"] = R["OLD"]
     synth = {"T": arm_synth(R, T, seeds, worlds), "H": arm_synth(R, H, seeds, worlds)}
     plants = arm_plants(OLD, NEW, led)
-    ledger = arm_ledger(NEW, led)
+    # N5's labels were written on the ledger AT the pre-fold commit, so N5 reads THAT record; the live ledger
+    # grows and quotes the phrase (919 itself does, twice), so its later verbs are reported, never asserted
+    labelled_led = subprocess.run(["git", "show", f"{PRE_FOLD}:MILESTONE_LEDGER.md"], cwd=str(REPO),
+                                  capture_output=True, env=git_env.scrubbed(), check=True).stdout.decode("utf-8")
+    ledger = arm_ledger(NEW, labelled_led)
+    live = arm_ledger(NEW, led)
+    ledger["since_pre_fold"] = [x for x in live["negated"] if x["addendum"] > max(LABELLED_NEGATED)
+                                and x not in ledger["negated"]]
     mono = arm_monotone(OLD, NEW, led)
     sit = arm_sitting(OLD, NEW, led)
     new_h = synth["H"]["NEW"]
