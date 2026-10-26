@@ -90192,3 +90192,16 @@ LEFTOVERS: the release gate reaches the guard only at the next adoption — `LIM
 
 RULINGS: R-CL378-2 RATIFIED by Hussain, *"yes"* (the release gate keeps live data, guarded both sides); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 900 — F106 CL-378 R-CL378-3 RATIFIED by Hussain: folder creation and the .lock sidecar are counted, not refused, widening write_fence's CL-233 rule (session amos-assistant presenting prod-18's provisional; 2026-10-26)
+
+**What was presented.** R-CL378-3, IN FORCE since addendum 879: folder creation and the `.lock` sidecar are counted in the sealed record, not refused, widening write_fence's CL-233 rule by measurement. Alternative: refuse them, which would red tests that only take a lock or make a folder. Recommendation: count them, as built. Stated to him: no figure was re-measured for how many tests the stricter option would red.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-CL378-3 RATIFIED as built; no code change. Known gap stands: a store created only by making a folder is counted and not stopped; the guard still refuses any write of content. R-CL378-4 remains in force, awaiting presentation.
+
+LEFTOVERS: a store made by folder creation alone is counted, not stopped — `LIMIT — counted by ruling, content writes still refused`
+
+RULINGS: R-CL378-3 RATIFIED by Hussain, *"yes"* (folder creation and .lock counted, not refused); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
