@@ -106,7 +106,14 @@ def test_the_report_names_each_members_series_and_marks_a_declared_proxy():
 
 def test_no_member_already_in_the_book_moves():
     """The no-op proof on the real store: every member whose instrument is NOT
-    declared is replayed from the identical series it was before the fix."""
+    declared is replayed from the identical series it was before the fix.
+
+    *Dated note 2026-10-26 (CL-308, prod-8a):* since CL-308 the loader drops
+    the returns station 1's defects made (`held_book.member_data`). A CLEAN
+    member is still byte-identical to the full replay; a MASKED one must equal
+    that same full replay minus exactly the dates its verdict drops — no more,
+    no fewer, no value changed. The proof is unweakened for every bar the
+    verdict keeps."""
     book, report = hb.load_held_book(REPO)
     reg = {json.loads(l)["strategy_id"]: json.loads(l) for l in
            (REPO / "data/tester/registry.jsonl").read_text(encoding="utf-8").splitlines()
@@ -122,7 +129,16 @@ def test_no_member_already_in_the_book_moves():
         old = hb.load_adjusted_series(inst, CACHE)
         ref, _ = hb.replay_daily_returns(frozen[sid]["family"], frozen[sid].get("params", {}),
                                          old, SIDE_COST_BY_CLASS[asset_class_of(inst)])
-        assert rets == ref, sid
+        verdict = (report.get("data") or {}).get(sid, {}).get("verdict", hb.CLEAN)
+        if verdict == hb.CLEAN:
+            assert rets == ref, sid
+            continue
+        if verdict == hb.REPAIRED:      # CL-40 changed the series, by ruling
+            continue
+        from adaptive_apex.research import gate_authority
+        md = hb.member_data(inst, old, registry=gate_authority.load(str(REPO)))
+        assert md.verdict == verdict and len(md.segments) == 1, (sid, verdict)
+        assert rets == {d: v for d, v in ref.items() if d not in set(md.drop)}, sid
 
 
 # ---------------------------------------------------------------- the one reader

@@ -1,0 +1,78 @@
+{
+ "fails_total": {
+  "I1": 0,
+  "I2": 0,
+  "I3": 0,
+  "I4": 0,
+  "I5": 0
+ },
+ "gate": "mc_cl308_held_book_data",
+ "plant": null,
+ "preregistered": "the CL-308 folder in artifacts, v2",
+ "rule": [
+  "ma_cross",
+  {
+   "N": 40
+  }
+ ],
+ "runs": [
+  {
+   "fails": {},
+   "kinds": {
+    "clean": {
+     "fabricated": 0.0,
+     "mae_as_read": 0.0,
+     "mae_shipped": 0.0,
+     "paired": 38,
+     "twin_bad": 0,
+     "worlds": 60
+    },
+    "frozen": {
+     "fabricated": 0.0,
+     "mae_as_read": 0.0034,
+     "mae_shipped": 0.0034,
+     "paired": 36,
+     "twin_bad": 0,
+     "worlds": 60
+    },
+    "quant_seam": {
+     "fabricated": 0.0,
+     "mae_as_read": 0.13518,
+     "mae_shipped": 0.03257,
+     "paired": 23,
+     "twin_bad": 0,
+     "worlds": 60
+    },
+    "seam_down": {
+     "fabricated": 0.0,
+     "mae_as_read": 0.02142,
+     "mae_shipped": 0.00453,
+     "paired": 38,
+     "twin_bad": 0,
+     "worlds": 60
+    },
+    "seam_up": {
+     "fabricated": 0.0,
+     "mae_as_read": 0.00193,
+     "mae_shipped": 0.00193,
+     "paired": 35,
+     "twin_bad": 0,
+     "worlds": 60
+    }
+   },
+   "n_fails": {
+    "I1": 0,
+    "I2": 0,
+    "I3": 0,
+    "I4": 0,
+    "I5": 0
+   },
+   "seed": 20261026
+  }
+ ],
+ "seeds": [
+  20261026
+ ],
+ "verdict": "GREEN (1 seed(s), 300 worlds each)",
+ "worlds_per_seed": 300
+}

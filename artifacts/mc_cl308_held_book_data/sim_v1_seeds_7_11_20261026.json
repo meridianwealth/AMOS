@@ -1,0 +1,395 @@
+{
+ "7": {
+  "clean": {
+   "as_read": {
+    "measured": 0.64,
+    "mae": 0.0,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "exclude": {
+    "measured": 0.64,
+    "mae": 0.0,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "cut": {
+    "measured": 0.64,
+    "mae": 0.0,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "mask": {
+    "measured": 0.64,
+    "mae": 0.0,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "segments": {
+    "measured": 0.64,
+    "mae": 0.0,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   }
+  },
+  "frozen": {
+   "as_read": {
+    "measured": 0.6,
+    "mae": 0.0029,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "exclude": {
+    "measured": 0.0,
+    "mae": null,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "cut": {
+    "measured": 0.3,
+    "mae": 0.0568,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "mask": {
+    "measured": 0.52,
+    "mae": 0.0216,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "segments": {
+    "measured": 0.54,
+    "mae": 0.0224,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   }
+  },
+  "quant_seam": {
+   "as_read": {
+    "measured": 0.62,
+    "mae": 0.1738,
+    "fabricated": 0.06,
+    "twin_bad": 0
+   },
+   "exclude": {
+    "measured": 0.0,
+    "mae": null,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "cut": {
+    "measured": 0.23,
+    "mae": 0.0584,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "mask": {
+    "measured": 0.22,
+    "mae": 0.0529,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "segments": {
+    "measured": 0.23,
+    "mae": 0.0584,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   }
+  },
+  "seam": {
+   "as_read": {
+    "measured": 0.63,
+    "mae": 0.0037,
+    "fabricated": 0.01,
+    "twin_bad": 0
+   },
+   "exclude": {
+    "measured": 0.0,
+    "mae": null,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "cut": {
+    "measured": 0.33,
+    "mae": 0.0622,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "mask": {
+    "measured": 0.63,
+    "mae": 0.0083,
+    "fabricated": 0.01,
+    "twin_bad": 0
+   },
+   "segments": {
+    "measured": 0.63,
+    "mae": 0.008,
+    "fabricated": 0.01,
+    "twin_bad": 0
+   }
+  },
+  "cut_matches_member_data": "400 of 400"
+ },
+ "11": {
+  "clean": {
+   "as_read": {
+    "measured": 0.63,
+    "mae": 0.0,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "exclude": {
+    "measured": 0.63,
+    "mae": 0.0,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "cut": {
+    "measured": 0.63,
+    "mae": 0.0,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "mask": {
+    "measured": 0.63,
+    "mae": 0.0,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "segments": {
+    "measured": 0.63,
+    "mae": 0.0,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   }
+  },
+  "frozen": {
+   "as_read": {
+    "measured": 0.67,
+    "mae": 0.0036,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "exclude": {
+    "measured": 0.0,
+    "mae": null,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "cut": {
+    "measured": 0.3,
+    "mae": 0.038,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "mask": {
+    "measured": 0.57,
+    "mae": 0.0197,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "segments": {
+    "measured": 0.56,
+    "mae": 0.0206,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   }
+  },
+  "quant_seam": {
+   "as_read": {
+    "measured": 0.63,
+    "mae": 0.2097,
+    "fabricated": 0.04,
+    "twin_bad": 0
+   },
+   "exclude": {
+    "measured": 0.0,
+    "mae": null,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "cut": {
+    "measured": 0.41,
+    "mae": 0.07,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "mask": {
+    "measured": 0.41,
+    "mae": 0.0707,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "segments": {
+    "measured": 0.41,
+    "mae": 0.07,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   }
+  },
+  "seam": {
+   "as_read": {
+    "measured": 0.63,
+    "mae": 0.005,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "exclude": {
+    "measured": 0.0,
+    "mae": null,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "cut": {
+    "measured": 0.37,
+    "mae": 0.0563,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "mask": {
+    "measured": 0.65,
+    "mae": 0.0053,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "segments": {
+    "measured": 0.65,
+    "mae": 0.0051,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   }
+  },
+  "cut_matches_member_data": "400 of 400"
+ },
+ "20261026": {
+  "clean": {
+   "as_read": {
+    "measured": 0.65,
+    "mae": 0.0,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "exclude": {
+    "measured": 0.65,
+    "mae": 0.0,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "cut": {
+    "measured": 0.65,
+    "mae": 0.0,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "mask": {
+    "measured": 0.65,
+    "mae": 0.0,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "segments": {
+    "measured": 0.65,
+    "mae": 0.0,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   }
+  },
+  "frozen": {
+   "as_read": {
+    "measured": 0.66,
+    "mae": 0.0012,
+    "fabricated": 0.01,
+    "twin_bad": 0
+   },
+   "exclude": {
+    "measured": 0.0,
+    "mae": null,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "cut": {
+    "measured": 0.35,
+    "mae": 0.0397,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "mask": {
+    "measured": 0.54,
+    "mae": 0.0165,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "segments": {
+    "measured": 0.55,
+    "mae": 0.0164,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   }
+  },
+  "quant_seam": {
+   "as_read": {
+    "measured": 0.64,
+    "mae": 0.1864,
+    "fabricated": 0.05,
+    "twin_bad": 0
+   },
+   "exclude": {
+    "measured": 0.0,
+    "mae": null,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "cut": {
+    "measured": 0.34,
+    "mae": 0.037,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "mask": {
+    "measured": 0.34,
+    "mae": 0.0364,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "segments": {
+    "measured": 0.34,
+    "mae": 0.037,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   }
+  },
+  "seam": {
+   "as_read": {
+    "measured": 0.63,
+    "mae": 0.0014,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "exclude": {
+    "measured": 0.0,
+    "mae": null,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "cut": {
+    "measured": 0.37,
+    "mae": 0.0603,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "mask": {
+    "measured": 0.61,
+    "mae": 0.0033,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   },
+   "segments": {
+    "measured": 0.62,
+    "mae": 0.0033,
+    "fabricated": 0.0,
+    "twin_bad": 0
+   }
+  },
+  "cut_matches_member_data": "400 of 400"
+ }
+}

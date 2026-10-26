@@ -80,6 +80,49 @@ BEFORE this change, as the ruling requires:
 `artifacts/cl279_money_path_source_2026-10-17/before_after.json`. The gate
 is `scripts/mc_cl279_money_path_source.py`.
 
+WHICH BARS, AND WHICH MEMBERS — `F03`, fault CL-308 (2026-10-26, addendum
+of that date; `research/R-CL308-held-book-data-verdict.md`). THE GAP, NAMED
+(R3): the loader replayed every admitted member on its series as read. No
+defect reading reached it, though `research/data_defects.py` is the one
+implementation and station 1 and T2's dial both refuse MXNZAR.FOREX; and it
+never read `config/void_evidence.yaml`, though Hussain voided S-BG-7900 on
+2026-10-09 (*"void them"*, addendum 665 §1: *"out of the forward book"*), so a
+void member stayed the book's third-heaviest weight. Measured: the void member
+lowered every other member's g4 by 0.08 to 0.12, in the permissive direction.
+The damage was QUANTISATION (97% zero returns, its tenth percentile 0.0), not
+the seam, which its replay never held across.
+
+What the loader does now:
+  * a VOIDED strategy is excluded and named with its ruling (the act addendum
+    665 owed; `testing/forward_holds.voided`, the reader intake, T0 and T1
+    already use);
+  * every member's series passes station 1's own defect pipeline,
+    `member_data`: a seam goes through CL-40's repair; then station 1's
+    GATING quantised and frozen checks, at its own lines and window
+    (`data_gate.MIN_HISTORY_BARS`), are read on EVERY window the replay
+    reads (newest-anchored, never straddling a seam, so the newest window is
+    station 1's own);
+  * the series is replayed WHOLE (CL-40-repaired where CL-40 repairs it),
+    and the returns a defect made are DROPPED: an unrepaired seam's step bar,
+    and every bar of a quantised window (R-CL308-1, RULED by Hussain
+    2026-10-26, *"yes"*, ledger addendum 882; `DATA_POLICY`). A frozen window is RECORDED and drops nothing. What is
+    left too thin for a pair is g4's to read as unmeasured (R-CL-25), not the
+    loader's to drop. A member with nothing left is excluded and named.
+    `report["data"]` carries every member's verdict.
+
+WHY DROP, AND WHY ONLY THOSE BARS — measured, not argued, three times
+(`scripts/mc_cl308_held_book_data.py`; the pre-registration and every run
+under the CL-308 folder in `artifacts/`; the note's §4). v1 REFUTED cutting at
+the last defect: on a 22-bar frozen run and a unit step UP, the series read as
+is errs by 0.001 to 0.009 (neither reaches g4's LOWER tail) while a cut errs
+by 0.04 to 0.06, discarding clean history. v2 chose splitting the series and
+restarting the rule; the gate on THIS path refuted it for seams, because the
+estate's rule re-warms for `run_specifications.WARMUP` = 252 bars a segment
+(step up: 0.015 to 0.023 against 0.002 to 0.006 as read). v3, on fresh seeds:
+drop the step's return and the quantised window's returns. Quantisation 0.04
+to 0.06 against 0.20 to 0.22 as read (which fabricates measurements), a step
+DOWN 0.002 to 0.006 against 0.010 to 0.034, and nothing worse anywhere.
+
 DETERMINISM: pure over the rows and series given; no clock; no randomness.
 """
 
@@ -136,6 +179,137 @@ def load_research_series(instrument: str, cache_dir) -> ResearchSeries:
     symbol, declared = research_symbol(instrument)
     src = load_adjusted_source(symbol, cache_dir)
     return ResearchSeries(instrument, symbol, declared, src.rows, src.as_record())
+
+
+#: R-CL308-1 — RULED by Hussain 2026-10-26, *"yes"* (ledger addendum 882;
+#: presented by amos-assistant). "station1" drops the returns station 1's defects made
+#: (below); "as_read" restores the pre-CL-308 reading in one word. R1 — BASIS:
+#: the lines and the window are station 1's own, pre-registered in
+#: `config/data_gate_checks.yaml`; WHICH defects drop WHAT was chosen by the
+#: pre-registered simulation's v3 rule on fresh seeds, on this path
+#: (`scripts/mc_cl308_held_book_data.py`); cut (v1) and split (v2) refuted.
+DATA_POLICY = "station1"
+DATA_POLICIES = ("station1", "as_read")
+
+CLEAN, REPAIRED, MASKED, REFUSED = "CLEAN", "REPAIRED", "MASKED", "REFUSED"
+
+#: The station-1 window checks that MASK a held-book series, and those it
+#: only RECORDS. R1 — derived from the simulation above: a frozen run moved
+#: g4's pair by at most 0.0045 read as is, against 0.02 to 0.05 for any
+#: remedy that dropped it.
+MASKING_CHECKS = ("quantised",)
+RECORDED_CHECKS = ("frozen_feed",)
+
+#: What an unrepaired seam does to the replay, and what a quantised window
+#: does: "split" restarts the rule on each side (it re-warms for
+#: `run_specifications.WARMUP` bars); "drop_step" / "drop" replay the series
+#: whole and drop the step's return / the window's returns. Chosen by the gate
+#: on the shipped path (see the R1 note above).
+SEAM_ACTION = "drop_step"
+QUANT_ACTION = "drop"
+
+
+class MemberData(NamedTuple):
+    """One member series' defect verdict and the segments the replay reads."""
+    verdict: str                                   # CLEAN|REPAIRED|MASKED|REFUSED
+    segments: Tuple[List[Tuple[str, float]], ...]  # each replayed separately
+    drop: Tuple[str, ...]                          # dates whose return is dropped
+    dropped: Tuple[str, ...]                       # what masked it, dated
+    recorded: Tuple[str, ...]                      # findings that masked nothing
+    repair: Optional[dict] = None
+
+    @property
+    def rows(self) -> List[Tuple[str, float]]:
+        return [r for seg in self.segments for r in seg]
+
+    def as_record(self) -> dict:
+        return {"verdict": self.verdict, "segments": len(self.segments),
+                "bars_kept": sum(len(s) for s in self.segments),
+                "spans": [[s[0][0], s[-1][0]] for s in self.segments][:6],
+                "returns_dropped": len(self.drop),
+                "dropped": list(self.dropped)[:6],
+                "recorded": list(self.recorded)[:6], "repair": self.repair,
+                "basis": "station 1's GATING defect checks on every window the "
+                         "replay reads; CL-40 repair first; the returns of an "
+                         "unrepaired seam's step bar and of quantised windows "
+                         "dropped (CL-308, R-CL308-1)"}
+
+
+def _gating_breaches(registry, closes: Sequence[float]) -> List[Tuple[str, str]]:
+    """(check, measured) for every GATING breach of the window checks."""
+    from adaptive_apex.research import data_defects as dd
+    from adaptive_apex.research.data_gate import finding
+    out = []
+    for name, r in (("quantised", dd.quantised(closes, len(closes))),
+                    ("frozen_feed", dd.frozen(closes, len(closes)))):
+        fd = finding(registry, name, r.value, r.detail or r.why, "1d")
+        if fd.breach and fd.state == "GATING":
+            out.append((name, fd.measured))
+    return out
+
+
+def member_data(symbol: str, rows: Sequence[Tuple[str, float]], *,
+                registry, records: Sequence = (), usd_leg=None,
+                policy: Optional[Mapping] = None,
+                window_bars: Optional[int] = None) -> MemberData:
+    """Station 1's defect verdict on a held-book series over the WHOLE span
+    the replay reads (CL-308): CL-40's repair for a seam; then station 1's
+    window checks on every window, newest first, inside each seam-free piece;
+    the dates whose returns those defects made (`SEAM_ACTION`,
+    `QUANT_ACTION`)."""
+    from adaptive_apex.research import data_defects as dd
+    from adaptive_apex.research.data_gate import MIN_HISTORY_BARS
+    s = [(d, float(p)) for d, p in rows]
+    rr = None
+    if dd.seam_indices([p for _, p in s]):
+        from adaptive_apex.series.seam_repair import REPAIRED as _REP, repair
+        rr = repair(symbol, s, records=records, usd_leg=usd_leg,
+                    interval="1d", policy=policy)
+        if rr.verdict == _REP and rr.series:
+            s = list(rr.series)
+    px = [p for _, p in s]
+    w = int(window_bars or MIN_HISTORY_BARS)
+    seams = list(dd.seam_indices(px))
+    dropped: List[str] = [f"seam on {s[i][0]} unrepaired (CL-40 "
+                          f"{rr.verdict if rr else 'not run'})" for i in seams]
+    recorded: List[str] = []
+    cuts: List[Tuple[int, int]] = ([(i, i) for i in seams]      # (lo, hi): drop [lo, hi)
+                                   if SEAM_ACTION == "split" else [])
+    drop = set() if SEAM_ACTION == "split" else {s[i][0] for i in seams}
+    bounds = [0] + seams + [len(px)]
+    for s0, s1 in zip(bounds, bounds[1:]):
+        end = s1
+        while end > s0:
+            lo = max(s0, end - w)
+            hits = _gating_breaches(registry, px[lo:end]) if end - lo >= 3 else []
+            span = f"bars {s[lo][0]}..{s[end - 1][0]}"
+            for name, measured in hits:
+                if name in MASKING_CHECKS:
+                    dropped.append(f"{span}: {name}: {measured}")
+                    if QUANT_ACTION == "split":
+                        cuts.append((lo, end))
+                    else:
+                        drop.update(d for d, _ in s[lo:end])
+                elif name in RECORDED_CHECKS:
+                    recorded.append(f"{span}: {name}: {measured} (recorded, not split)")
+            end = lo
+    segs, cur = [], 0
+    for lo, hi in sorted(cuts):
+        if lo - cur >= 2:
+            segs.append(s[cur:lo])
+        cur = max(cur, hi)
+    if len(s) - cur >= 2:
+        segs.append(s[cur:])
+    rep = rr.as_dict() if rr is not None else None
+    drop_t = tuple(sorted(drop))
+    if not segs or sum(len(g) for g in segs) - len(drop) < 2:
+        return MemberData(REFUSED, (), (), tuple(dropped) or ("no bars",),
+                          tuple(recorded), rep)
+    if cuts or drop:
+        return MemberData(MASKED, tuple(segs), drop_t, tuple(dropped),
+                          tuple(recorded), rep)
+    return MemberData(REPAIRED if rr is not None else CLEAN, tuple(segs), (),
+                      tuple(dropped), tuple(recorded), rep)
 
 
 def replay_daily_returns(family: str, params: Mapping,
@@ -217,11 +391,21 @@ def held_book_members(registry_rows: Sequence[Mapping],
                       frozen_rows: Sequence[Mapping],
                       scores: Mapping[str, Tuple[Optional[float], str]],
                       series_of, cost_of,
-                      symbol_of: Optional[Callable[[str], tuple]] = None
+                      symbol_of: Optional[Callable[[str], tuple]] = None,
+                      voided: Mapping[str, str] = None,
+                      data_of: Optional[Callable[[str, list], MemberData]] = None,
+                      data_out: Optional[dict] = None
                       ) -> Tuple[list, dict]:
     """The book: [(strategy_id, {date: ret}, weight)] for every admitted
     strategy with a declared positive score, frozen params and a series;
     plus the excluded with reasons.
+
+    `voided` maps a voided strategy id to its ruling: excluded first, named
+    (CL-308). `data_of(instrument, rows)` is the member's defect verdict
+    (`member_data`); the replay reads its segments and drops its dates, and a
+    REFUSED verdict is an exclusion naming the defect. Every verdict lands in `data_out`. Omitted,
+    both behave as before.
+
 
     `symbol_of(instrument) -> (symbol, declared)` is used ONLY to word an
     exclusion: where the series looked up was a declared substitute, the
@@ -232,6 +416,9 @@ def held_book_members(registry_rows: Sequence[Mapping],
     book, excluded = [], {}
     for row in registry_rows:
         sid = row["strategy_id"]
+        if voided and sid in voided:
+            excluded[sid] = f"VOID by ruling: {voided[sid]}"
+            continue
         w, why = scores.get(sid, (None, "no period row"))
         if w is None:
             excluded[sid] = why
@@ -249,12 +436,27 @@ def held_book_members(registry_rows: Sequence[Mapping],
                              "its research series declared by "
                              "t0_parity.SERIES_SPEC)")
             continue
+        segments, drops = [series], ()
+        if data_of is not None:
+            md = data_of(inst, series)
+            if data_out is not None:
+                data_out[sid] = md.as_record()
+            if md.verdict == REFUSED:
+                excluded[sid] = ("data REFUSED by station 1's defect checks: "
+                                 + "; ".join(md.dropped)[:200])
+                continue
+            segments, drops = list(md.segments), md.drop
         cost = cost_of(inst)
         if cost is None:
             excluded[sid] = f"no side cost for class of {inst!r}"
             continue
-        rets, _ = replay_daily_returns(fz["family"], fz.get("params", {}),
-                                       series, cost)
+        rets: Dict[str, float] = {}
+        for seg in segments:        # CL-308: no signal reads across a defect
+            r_, _ = replay_daily_returns(fz["family"], fz.get("params", {}),
+                                         seg, cost)
+            rets.update(r_)
+        for d in drops:             # CL-308: a defective bar's return
+            rets.pop(d, None)
         if not rets:
             excluded[sid] = "replay produced no returns"
             continue
@@ -291,11 +493,43 @@ def load_held_book(repo) -> Tuple[list, dict]:
             loaded[inst] = load_research_series(inst, cache)
         return loaded[inst].rows
 
+    # CL-308: the void list is a ruling, read always; a broken list RAISES
+    # (forward_holds refuses an entry without its ruling) and the loop's
+    # own guard names it, never an empty void.
+    from adaptive_apex.testing.forward_holds import VOID_CONFIG, voided
+    void = {sid: f"listed in {VOID_CONFIG} (testing/forward_holds.voided)"
+            for sid in voided(str(repo))}
+    data_of, data, data_policy = None, {}, DATA_POLICY
+    if DATA_POLICY == "station1":
+        try:
+            from adaptive_apex.research import gate_authority
+            from adaptive_apex.research.outlier_policy import load_policy
+            from adaptive_apex.series.seam_repair import cache_usd_leg, load_records
+            reg = gate_authority.load(str(repo))
+            recs = load_records(str(repo))
+            pol = load_policy(str(repo))
+            leg = cache_usd_leg(str(cache))
+            verdicts: Dict[str, MemberData] = {}
+
+            def data_of(inst, rows):
+                if inst not in verdicts:
+                    sym = loaded[inst].symbol if inst in loaded else inst
+                    verdicts[inst] = member_data(sym, rows, registry=reg,
+                                                 records=recs.get(sym, ()),
+                                                 usd_leg=leg, policy=pol)
+                return verdicts[inst]
+        except Exception as exc:      # named, never silent (R4 (b))
+            data_of, data_policy = None, (f"NOT CHECKED: {type(exc).__name__}: "
+                                          f"{exc}"[:200])
+    elif DATA_POLICY not in DATA_POLICIES:
+        raise ValueError(f"DATA_POLICY {DATA_POLICY!r} not in {DATA_POLICIES}")
+
     book, excluded = held_book_members(
         registry, frozen, scores,
         series_of=series_of,
         cost_of=lambda inst: SIDE_COST_BY_CLASS.get(asset_class_of(inst) or ""),
-        symbol_of=research_symbol)
+        symbol_of=research_symbol, voided=void, data_of=data_of,
+        data_out=data)
     inst_of = {r["strategy_id"]: (r.get("instrument")
                                   or (r.get("instruments") or [None])[0])
                for r in registry}
@@ -309,7 +543,9 @@ def load_held_book(repo) -> Tuple[list, dict]:
     report = {"members": [(sid, len(r), w) for sid, r, w in book],
               "excluded": excluded, "admitted": len(registry),
               "series": series,
-              "basis": "full-history replay via t0_parity._rule_signals "
+              "data": data, "data_policy": data_policy,
+              "voided": sorted(void),
+              "basis":"full-history replay via t0_parity._rule_signals "
                        "over the newest ADJUSTED cached source "
                        "(adjusted_source.resolve, CL-279) of each instrument's "
                        "DECLARED research series (t0_parity.research_symbol, "

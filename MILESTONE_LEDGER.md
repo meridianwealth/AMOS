@@ -89748,3 +89748,43 @@ LEFTOVERS:
 - the guard is a tripwire on Python-level writes, never a security boundary `LIMIT — PEP 578`
 
 FILES: `adaptive_apex/governance/suite_store_guard.py`, `tests/test_suite_store_guard.py`, `scripts/mc_cl392_store_guard_spelling.py`, `artifacts/mc_cl392_store_guard_spelling/run_2026-10-26.json`, `research/R-CL392-store-guard-spelling.md`, `tools/fold_pending/F22_ninth_fold_vault.py`, `adaptive_apex/governance/gate_report.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`; vault `05-build/open-items.md`.
+
+## Addendum 884 — F03 `DATA-GATE-GATES-NOTHING`: CL-308 FIXED and folded onto `L53 CR-DATA-GATE` — **g4's held book now excludes every strategy the void list names (the act addendum 665 owed; S-BG-7900 was its third-heaviest member and lowered every other candidate's g4 by 0.08 to 0.12) and reads station 1's defect verdict on every window it replays, dropping only the returns a defect made (R-CL308-1, RULED in 882); the design was chosen by a pre-registered simulation in which the first two designs were refuted, the second by this build's own gate on the shipped path** (session adaptive-apex-oneclick-prod-8a, handed by Hussain in session; 2026-10-26)
+
+**The gap, named before the build (R3).** `adaptive_apex/research/held_book.py` replayed every admitted member on its cached series as read: no defect reading reached it, although `adaptive_apex/research/data_defects.py` is the one implementation and station 1 and T2's dial both refuse MXNZAR.FOREX, and it never read `config/void_evidence.yaml`, although Hussain voided S-BG-7900 on 2026-10-09 (addendum 665 §1, *"out of the forward book"*); the F03 build of 2026-10-12 wired the void into intake, T0 and T1 only.
+
+**Station 1 restated the row (R4, routed in `research/R-CL308-held-book-data-verdict.md` §1).**
+- The harm is QUANTISATION, not the seam: S-BG-7900's replayed returns are 97.2% exactly zero (tenth percentile 0.0; the pre-2025 series is quoted to one significant digit), and its replay never held a position across 2025-05-02. The 2026-10-12 reverse step is gone from the file; the vendor restated it.
+- The effect is not small: the void member lowered every OTHER member's g4 by 0.08 to 0.12 (BH-ISUS-001 0.315 to 0.423), the permissive direction; the row's −0.030 to −0.026 was S-BG-7900's own statistic.
+- The YES cell's premise does not hold: g4 RECORDS (`adaptive_apex/research/judge.py`: *"g3 and g4 record; their unruled thresholds cannot fail anything"*), `final` never reads it, and no testing, runtime or execution module does. Recorded for the case a g4 threshold is ever ruled.
+
+**Graded research** (note §6; sources read in their own text, the B rows unrefereed and selling nothing): A — Harris 1990 (discreteness biases the moments a correlation normalises by), Münnix, Schäfer & Guhr 2010 (tick size distorts correlation at a low price-to-tick ratio; MXNZAR's was about 9), Devlin, Gnanadesikan & Kettenring 1975 (one observation can dominate Pearson), Ince & Porter 2006, Schafer & Graham 2002, Shumway 1997 (against excluding what is hard to measure); arguing the other way, Simmons, Nelson & Simonsohn 2011 and Menkveld et al. 2024 (handling choices are researcher degrees of freedom: every design here was pre-registered and every refuted one kept). B — Rossi 2011 on Ince & Porter's rounding screen and Bartram's zero-return screen.
+
+**The simulation, pre-registered and hash-chained** (records under the CL-308 folder in `artifacts/`):
+- v1 (seeds 7, 11, 20261026): CUT at the last defect REFUTED — on a frozen run and a unit step up, read-as-is errs 0.001 to 0.005, a cut 0.04 to 0.06.
+- v2 (fresh seeds 101, 202, 20261027): SPLIT and restart the rule, chosen in simulation; then REFUTED by this build's gate on the SHIPPED path, because the estate's rule re-warms for 252 bars (`run_specifications.WARMUP`) where the simulation assumed 40 (step up 0.015 to 0.023 against 0.002 to 0.006).
+- v3 (fresh seeds 303, 404, written after and declared as such): replay WHOLE and DROP the returns a defect made — quantised 0.043 to 0.058 against 0.199 to 0.221 read as is (which fabricates up to 7% of measurements); step down 0.002 to 0.006 against 0.010 to 0.034; frozen and step up equal; fabricated at most 0.017. Chosen by the rule's tie-break over drop_step/split.
+
+**Built** (this addendum's commit):
+- `adaptive_apex/research/held_book.py`: `held_book_members` takes `voided` (excluded first, named with the ruling) and `data_of`; `member_data` runs CL-40's repair first, then station 1's GATING quantised and frozen checks at their own lines and 504-bar window on EVERY window the replay reads, newest-anchored, never across a seam; it drops an unrepaired seam's step return and every quantised window's returns, records frozen windows, and refuses a member with nothing left; `load_held_book` reads `forward_holds.voided` always and the verdict under `DATA_POLICY` ("as_read" reverts in one word), and reports `data`, `data_policy` and `voided`.
+- `tests/test_held_book_data_verdict.py` (13; 11 red on HEAD's module, the twelfth the as-read path's own failure); `tests/test_f47_held_book_series.py` `test_no_member_already_in_the_book_moves` amended by function identity with a dated note: a CLEAN member stays byte-identical, a MASKED one must equal the full replay minus exactly its dropped dates.
+- `scripts/mc_cl308_held_book_data.py`: GREEN at 101 and 202 with the real leg, and at the run day; `--plant-as-read` RED on I2, `--plant-split` RED on I3, `--plant-no-void` RED on I5 on the live stores; two runs of one seed diff empty.
+
+**Measured on the live stores, before and after:** the book holds six members (S-BG-7900 and S-BG-7903 out as VOID); g4 leave-one-out moves by the void 0.08 to 0.12 for every member, and by R-CL308-1 by at most 0.004 (the AMD members' first 199 bars, 1990, quantised at 1/8-dollar ticks; CHFZAR's 2008 to 2010 frozen run recorded only).
+
+**Faults logged through the door:** CL-395 (F50, K09): T2 and the other registry readers but four never read the void list; today only the cost floor and the seam keep T2 from sizing the void ids. CL-396 (F02, K15): g4 drops a member with fewer than 60 shared dates without counting it (a CHECK repair, so its own build under R3). Both held by this session pending a builder.
+
+**Fold.** CL-308: Status ~~OPEN~~ FOLDED 2026-10-26 as `CR-DATA-GATE` (row L53, this addendum); `CL_DISPOSITION["308"]`; `FOLDED_CL_IDS` gains "308"; `UNFOLDED_CL_BASELINE` re-measured at this fold's vault commit. F03's five rows are now all folded.
+
+**R3 re-score:** no scenario module reads the held book or g4's record; nothing to re-score.
+
+RULINGS: CL-308 RULED by Hussain, *"yes"* (addendum 882: the void carried by 665, and R-CL308-1 as built, v3); none self-resolved here; none open.
+
+LEFTOVERS:
+- T2 and the other registry readers do not read the void list — `CL-395`
+- g4 drops a thinly overlapping member without counting it — `CL-396`
+- the oldest window of a series can be shorter than 504 bars and its zero share noisier — `LIMIT — measured, AMD 1990, 199 bars, by design`
+- a frozen run is recorded and never acted on — `LIMIT — by design, measured harmless to the lower-tail statistic`
+- should a g4 threshold ever be ruled, R-CL308-1 becomes a decision-path number — `LIMIT — a ruled id, R-CL308-1, to re-present then`
+
+FILES: `adaptive_apex/research/held_book.py`, `tests/test_held_book_data_verdict.py`, `tests/test_f47_held_book_series.py`, `scripts/mc_cl308_held_book_data.py`, `research/R-CL308-held-book-data-verdict.md`, `artifacts/mc_cl308_held_book_data/preregistration.md`, `artifacts/mc_cl308_held_book_data/prereg_sha1_chain.txt`, `artifacts/mc_cl308_held_book_data/run_2026-10-26_green.json`, `artifacts/mc_cl308_held_book_data/run_2026-10-26_fresh.json`, `artifacts/mc_cl308_held_book_data/plant_as-read.json`, `artifacts/mc_cl308_held_book_data/plant_split.json`, `artifacts/mc_cl308_held_book_data/plant_no-void.json`, `artifacts/mc_cl308_held_book_data/sim_v1_seeds_7_11_20261026.json`, `artifacts/mc_cl308_held_book_data/sim_v2_seeds_101_202_20261027.json`, `artifacts/mc_cl308_held_book_data/sim_v3_shipped_path_seeds_303_404.json`, `artifacts/mc_cl308_held_book_data/sim_v1_v2_harness.py.txt`, `artifacts/mc_cl308_held_book_data/sim_v3_compare.py.txt`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`; vault `05-build/open-items.md`

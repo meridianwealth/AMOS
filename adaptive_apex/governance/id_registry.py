@@ -1962,6 +1962,10 @@ CL_DISPOSITION: dict = {
     # gate); 120 live-state tests declared and run in their own read-only lane;
     # the suite runs sealed from one commit; the 57 polluter exemptions shrink.
     "378": "CR-SEALED-SUITE",
+    # F03 DATA-GATE-GATES-NOTHING (2026-10-26, prod-8a, addendum 884; RULED in
+    # 882): CL-308 FOLDED onto L53 - the held book excludes every voided
+    # strategy and drops the returns station 1's defects made (R-CL308-1).
+    "308": "CR-DATA-GATE",
 }
 
 
