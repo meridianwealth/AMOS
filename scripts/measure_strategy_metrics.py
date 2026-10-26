@@ -428,10 +428,12 @@ def main() -> None:
                 g2[r.get("strategy_id")] = r.get("g2_creation_score")
     out = {}
     sources = {}
-    for line in REG.read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        s = json.loads(line)
+    # CL-395: through the registry's one reader. A ruled-void id is "not
+    # evidence" (addendum 665 section 1): no metric is published for it as a
+    # measurement; it is named under `voided`, beside the metrics.
+    from adaptive_apex.testing.forward_registry import read as _read_registry
+    _view = _read_registry(REPO, path=str(REG))
+    for s in _view.live:
         sid, family, inst = s["strategy_id"], s["family"], s["instrument"]
         # F47 / CL-186: both branches of the old membership test read
         # "equity", so the declaration was never consulted here
@@ -472,7 +474,9 @@ def main() -> None:
         "metrics": out,
         # CL-279: the file each strategy's series was read from, beside the
         # metrics rather than inside them, so no metric reader sees a new key
-        "series_sources": sources}, indent=1), encoding="utf-8")
+        "series_sources": sources,
+        # CL-395: the void ids the registry holds, never measured
+        "voided": _view.void_record()}, indent=1), encoding="utf-8")
     print(f"written: {OUT}")
 
 

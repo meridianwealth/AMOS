@@ -65,6 +65,9 @@ from adaptive_apex.testing.containment import (          # noqa: E402
     fidelity_block, venue_fidelity_absent)
 
 REG = REPO / "data" / "tester" / "registry.jsonl"
+#: CL-395: the root whose `config/void_evidence.yaml` T2 honours (a plant
+#: points it at its own root; live, the repository).
+VOID_ROOT = REPO
 LIVE_ORDERS = REPO / "data" / "tester" / "live_orders.jsonl"
 
 #: Execution venue per asset class — the registry's own rule: Kraken is
@@ -506,6 +509,42 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
     return rec
 
 
+def refuse_before_pooling(strategies: list, stages: dict, void_ids) -> dict:
+    """The refusals T2 makes before anything is pooled, sized or deployed;
+    REMOVES each refused row from `strategies` in place and returns
+    {strategy_id: status row}.
+
+    F50 (CL-150, R-F50-2) first: a strategy the stage record holds DEMOTED
+    to T0 or RETIRED. CL-395 second: a ruled-void id (addendum 665 section
+    1) reads VOID; a void id the stage record already refused keeps its
+    stage state, so promotion_judge_check X3 still agrees, and carries the
+    void beside it."""
+    from adaptive_apex.testing.forward_registry import void_reason
+    status = {}
+    for s in list(strategies):
+        st = stages.get(s["strategy_id"])
+        if st is not None and (st.retired or st.stage == "T0"):
+            status[s["strategy_id"]] = {
+                "state": "RETIRED" if st.retired else "DEMOTED",
+                "why": (f"forward judge: {st.stage} since {st.since} "
+                        f"({st.open_cause}); see data/tester/"
+                        "stage_events.jsonl"),
+                "stage": {"stage": st.stage, "since": st.since,
+                          "cause": st.open_cause}}
+            strategies.remove(s)
+    # CL-395: a VOID id is not evidence and is out of the forward book — no
+    # fills, no dial, no pool, no deployment. A stage-refused void id keeps
+    # its stage state and carries the void beside it.
+    for s in list(strategies):
+        if s["strategy_id"] in void_ids:
+            status[s["strategy_id"]] = {
+                "state": "VOID", "why": void_reason(s["strategy_id"])}
+            strategies.remove(s)
+    for sid in set(void_ids) & set(status):
+        status[sid].setdefault("void", void_reason(sid))
+    return status
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--as-of", required=True)
@@ -515,8 +554,13 @@ def main() -> int:
     args = ap.parse_args()
 
     envelope = json.loads(ENVELOPE.read_text(encoding="utf-8"))
-    strategies = [json.loads(l) for l in
-                  REG.read_text(encoding="utf-8").splitlines() if l.strip()]
+    # CL-395: the registry through its one reader, the ruled void list
+    # applied (addendum 665 section 1). Void rows are refused by name below,
+    # AFTER the stage record's refusal so the stage record still governs a
+    # demoted or retired id's state (promotion_judge_check X3).
+    from adaptive_apex.testing.forward_registry import read as read_registry
+    _view = read_registry(VOID_ROOT, path=str(REG))
+    strategies = _view.live + _view.void
     status = {}
     # T-R12: pool per (family, venue) BEFORE the gate — the assembly the
     # gate's own docstring asks its caller for and nobody did. Each pool
@@ -529,17 +573,7 @@ def main() -> int:
     # as an observation. Absent record = every strategy at T1 (T-R15).
     from adaptive_apex.testing.forward_judge import fold_stages, _jsonl
     stages = fold_stages(_jsonl(STAGE_EVENTS))
-    for s in list(strategies):
-        st = stages.get(s["strategy_id"])
-        if st is not None and (st.retired or st.stage == "T0"):
-            status[s["strategy_id"]] = {
-                "state": "RETIRED" if st.retired else "DEMOTED",
-                "why": (f"forward judge: {st.stage} since {st.since} "
-                        f"({st.open_cause}); see data/tester/"
-                        "stage_events.jsonl"),
-                "stage": {"stage": st.stage, "since": st.since,
-                          "cause": st.open_cause}}
-            strategies.remove(s)
+    status.update(refuse_before_pooling(strategies, stages, _view.void_ids))
     fills_by_sid = {s["strategy_id"]: _paper_fills_bps(
         s["strategy_id"],
         since=getattr(stages.get(s["strategy_id"]), "evidence_since", None))

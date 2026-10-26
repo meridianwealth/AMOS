@@ -1137,6 +1137,17 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # prod-18's F50 / CL-395 gate (2026-10-26). Read before declaring: each site
+    # writes a planted store inside a tempfile.TemporaryDirectory root the gate
+    # creates per plant (`_in_tmp`); the record goes through write_record.
+    'scripts/mc_cl395_void_reach.py': {
+        'path.write_text("".join(json.dumps(r) + "\\n" for r in rows), encoding="utf-8")':
+            "a planted jsonl store under the plant's tempfile.TemporaryDirectory root; never the shared tree",
+        '(tmp / "config" / "void_evidence.yaml").write_text(':
+            "the plant's own void list under its temporary root; never config/void_evidence.yaml",
+        '(tmp / "envelope.json").write_text(json.dumps({"pilot_notional_gbp": 25.0}),':
+            "T2's planted envelope under the temporary root, read through the patched ENVELOPE; never data/",
+    },
     # prod-18's F91 / CL-400 gate (2026-10-26). Read before declaring: each site
     # writes a planted file inside the gate's own tempfile.TemporaryDirectory
     # git repository; the record goes through write_record.

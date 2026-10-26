@@ -1,0 +1,109 @@
+{
+ "live": {
+  "as_predicted": true,
+  "census_classes": {
+   "DECLARED": 14,
+   "GATE": 12,
+   "MEDIATED": 3,
+   "VOID_AWARE": 6
+  },
+  "census_findings": [],
+  "pool_after": [
+   "S-BG-15164",
+   "S-BG-7669",
+   "S-BG-7685"
+  ],
+  "pool_before": [
+   "S-BG-15164",
+   "S-BG-7669",
+   "S-BG-7685",
+   "S-BG-7900"
+  ],
+  "void_named": [
+   "S-BG-7900",
+   "S-BG-7903"
+  ]
+ },
+ "mutant_m1": {
+  "P1_t2": true,
+  "P2_judge": true,
+  "P3_family_fade": true,
+  "P4_boundary": true,
+  "P5_metrics": true
+ },
+ "p6": {
+  "census": {
+   "adaptive_apex/planted/bypass.py": "FINDING",
+   "adaptive_apex/planted/mediated.py": "MEDIATED"
+  },
+  "ok": true
+ },
+ "plants": {
+  "P1_t2": {
+   "ok": true,
+   "plant": {
+    "live_states": [
+     "HOLDING_AT_T1"
+    ],
+    "pool_paper_n": 4,
+    "void_state": "VOID"
+   },
+   "twin": {
+    "live_states": [
+     "HOLDING_AT_T1"
+    ],
+    "pool_paper_n": 6,
+    "void_state": "HOLDING_AT_T1"
+   }
+  },
+  "P2_judge": {
+   "ok": true,
+   "plant": {
+    "events": [],
+    "named": true
+   },
+   "twin": {
+    "events": [
+     "demote|P-VOID|L-DIAL"
+    ],
+    "named": false
+   }
+  },
+  "P3_family_fade": {
+   "ok": true,
+   "plant": {
+    "family_present": false,
+    "scored": null
+   },
+   "twin": {
+    "family_present": true,
+    "scored": 1
+   }
+  },
+  "P4_boundary": {
+   "ok": true,
+   "plant": {
+    "flagged": false,
+    "named": true
+   },
+   "twin": {
+    "flagged": true,
+    "named": false
+   }
+  },
+  "P5_metrics": {
+   "ok": true,
+   "plant": {
+    "measured": false,
+    "named": true
+   },
+   "twin": {
+    "measured": true,
+    "named": false
+   }
+  }
+ },
+ "plants_ran": 6,
+ "prereg_sha1": "96ea3f69d853001f6beeeeaf6cc18c623584576e",
+ "verdict": "GREEN"
+}

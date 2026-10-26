@@ -612,7 +612,11 @@ def run_cycle(repo, *, on: str,
     repo = Path(repo)
     events_path = Path(events_path or repo / "data" / "tester" /
                        "stage_events.jsonl")
-    registry = _jsonl(repo / "data" / "tester" / "registry.jsonl")
+    # CL-395: the registry through its one reader; a ruled-void id is not
+    # evidence and is never judged (addendum 665 section 1), named below.
+    from adaptive_apex.testing.forward_registry import read as _read_registry
+    _view = _read_registry(repo)
+    registry = _view.live
     passes = _jsonl(repo / "data" / "loop_state" / "bg_passes.jsonl")
     profiles, _ = profiles_from_passes(passes)
     created = creation_limits(passes)
@@ -629,7 +633,8 @@ def run_cycle(repo, *, on: str,
     states = fold_stages(existing)
 
     out = {"on": on, "judge": JUDGE_VERSION, "strategies": {},
-           "events_written": [], "counts": {}}
+           "events_written": [], "counts": {},
+           "void": _view.void_record()}
     new_events: List[Mapping] = []
     for row in registry:
         sid = row["strategy_id"]

@@ -104,7 +104,9 @@ VERDICTS = frozenset({"promote", "hold", "demote", "retire"})
 #: literals and pinned by `tests/test_cl163_promotion_judge_check.py`, so a
 #: new state there fails a test before it reads as "unknown" here.
 T2_STATES = frozenset({"REFUSED", "LIVE_ORDER_SUBMITTED", "RETIRED",
-                       "DEMOTED", "HOLDING_AT_T1", "READY_AWAITING_LIVE_FLAG"})
+                       "DEMOTED", "HOLDING_AT_T1", "READY_AWAITING_LIVE_FLAG",
+                       # CL-395 (2026-10-26): a ruled-void id, refused by name
+                       "VOID"})
 
 #: The forward judge's own name on every row it writes
 #: (`forward_judge.JUDGE_VERSION`, carried as `thresholds_in_force.judge`).

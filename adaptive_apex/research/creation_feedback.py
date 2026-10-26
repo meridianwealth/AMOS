@@ -104,8 +104,11 @@ def family_fade_report(repo) -> dict:
     repo = Path(repo)
     periods = [r for r in _jsonl(repo / "data/tester/telemetry.jsonl")
                if r.get("shape") == "period"]
+    # CL-395: a ruled-void id is not evidence (addendum 665 section 1); its
+    # periods teach no family fade — `whole_family_fade` skips an unmapped id
+    from adaptive_apex.testing.forward_registry import live_rows
     family_of = {r["strategy_id"]: r.get("family", "?")
-                 for r in _jsonl(repo / "data/tester/registry.jsonl")}
+                 for r in live_rows(repo)}
     fades = whole_family_fade(periods, family_of)
     return {fam: {"whole_family_fade": f.whole_family_fade,
                   "scored": f.scored, "fell": f.fell,
@@ -170,7 +173,9 @@ def forward_regime_weights(repo, *, label_fn, series_fn) -> dict:
     repo = Path(repo)
     state = _jsonl(repo / "data/tester/t1_state.jsonl")
     out = {}
-    for s in _jsonl(repo / "data/tester/registry.jsonl"):
+    # CL-395: a ruled-void id's paper returns re-estimate no edge map
+    from adaptive_apex.testing.forward_registry import live_rows
+    for s in live_rows(repo):
         sid, inst = s["strategy_id"], s.get("instrument")
         rets = paper_daily_returns(state, sid)
         if not rets:

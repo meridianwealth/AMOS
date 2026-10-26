@@ -240,11 +240,15 @@ def run(repo, *, on: str, previous_on: Optional[str], ledger_path,
 
     # ---- every tick: decay flags + odds refold (P5)
     lessons = _jsonl(repo / "data" / "forward" / "lessons.jsonl")
-    registry = _jsonl(repo / "data" / "tester" / "registry.jsonl")
+    # CL-395: a ruled-void id is not evidence (addendum 665 section 1): its
+    # lessons flag no instrument and zero no odds; named in the flags file.
+    from adaptive_apex.testing.forward_registry import read as _read_registry
+    _view = _read_registry(repo)
+    registry = _view.live
     decayed = decayed_instruments(lessons, registry)
     from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
     _dr.write_text(out_dir / "decay_flags.json", json.dumps(
-        {"on": on, "flags": decayed,
+        {"on": on, "flags": decayed, "void_excluded": _view.void_record(),
          "basis": "R-CL-26: open lessons on the router's decay route, "
                   "joined to the instrument through the tester registry; "
                   "cleared when the lesson resolves"}, indent=1, sort_keys=True), encoding="utf-8")

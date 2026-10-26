@@ -103,7 +103,14 @@ def measure_registry(fetched_on: str, *, fetch: bool = True,
 
     tele = None
     summary: dict = {"measured": [], "unmeasured": [], "written": 0}
-    for s in _jsonl(registry):
+    # CL-395: through the registry's one reader; a ruled-void id is not
+    # evidence (addendum 665 section 1) and is not replayed. The void list
+    # is the one beside the registry (<root>/data/tester/registry.jsonl).
+    from adaptive_apex.testing.forward_registry import read as _read_registry
+    _view = _read_registry(pathlib.Path(registry).resolve().parents[2],
+                           path=str(registry))
+    summary["void"] = _view.void_record()
+    for s in _view.live:
         sid, family = s["strategy_id"], s["family"]
         legs = legs_of(s)
         routed = [i for i in legs if trade_route(i)]
