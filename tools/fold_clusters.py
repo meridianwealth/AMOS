@@ -1185,7 +1185,7 @@ CLUSTERS = (
     Cluster(
         key="F93-FX-CONVERSION-UNCHARGED",
         mechanism="no cost source charges the currency conversion a trade outside the account's base currency pays",
-        rows=("330",),
+        rows=("330", "398"),
         files=("adaptive_apex/execution/cost_registry.py", "adaptive_apex/research/cell_cost.py"),
         tier=2,
         note="Found by F82 / CL-282 (prod-e0, 2026-10-19); R-CL282-2 holds creation consistent with the registry until this is ruled. The ruling is the account's currency practice; the build is one registry leg plus the creation switch. DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: F10 is creation's cost route; this is a leg missing from the registry itself; F81-US-EQUITY-SPREAD-POINT: F81 is the US spread point; F82-NON-US-EQUITY-COST: F82 derives non-US commissions and taxes; the conversion gap is estate-wide, US names included.",
@@ -1346,6 +1346,14 @@ CLUSTERS = (
         files=("adaptive_apex/reporting/receipts.py",),
         tier=2,
         note="found by F109 (CL-367); the fix is pair_lock around verify-read-append, as adopt_authority.append_act does",
+    ),
+    Cluster(
+        key="F114-STATED-GAPS-SHAPE",
+        mechanism="a schedule's stated gaps declared as one string are split into characters by the estimate's tuple()",
+        rows=("399",),
+        files=("adaptive_apex/execution/cost_registry.py", "tests/test_cost_registry_isus_measured.py"),
+        tier=3,
+        note="Found by F93's build (prod-7a, 2026-10-26); the fix is one comma plus re-pointing one test's substring reading to the joined gaps, a check repair taken as its own act (R3). DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: F10 is creation's cost route; this is the registry's own row shape, read identically by every consumer; F74-STANDING-REDS-UNOWNED: F74 owns standing red tests with no owner; this test is green and pins the defect; F81-US-EQUITY-SPREAD-POINT: F81 is the US spread point; this is ISUS's gap declaration.",
     ),
     Cluster(
         key="F115-BASKET-PAPER-ROUTE",

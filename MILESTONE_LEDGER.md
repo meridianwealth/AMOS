@@ -89806,6 +89806,87 @@ LEFTOVERS: which producer records its old value is unmeasured — `LIMIT — the
 RULINGS: CL-381 RULED by Hussain, *"yes"* (option a); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
 
+## Addendum 887 — F93 `FX-CONVERSION-UNCHARGED`: CL-330 FIXED and folded onto a new row ~~`L85 CR-FX-CONVERSION`~~ `L86 CR-FX-CONVERSION` — **the currency conversion a non-GBP trade pays is now charged by the registry AND creation from one function, sized to the order, on the account's route with proceeds held (rulings 838, 839, 841/844); while the route is unsettled it is charged at the larger of its two prices (R-F93-1, provisional); T2's dial and every split term a reader takes are untouched** (session adaptive-apex-oneclick-prod-7a, handed by Hussain in session; 2026-10-26)
+
+**The gap, named before the build (R3).** CL-330: `adaptive_apex/execution/cost_registry.py` set *"`fx_conversion_bps=0.0`"* on every schedule, and `adaptive_apex/research/cell_cost.py` read *"`CHARGE_FX_CONVERSION = False`"* (R-CL282-2). The IBKR account is a CASH account in GBP; its own what-if says *"you are using a cash account"* and *"Available settled cash converted to base: 4987.67 GBP"* (`data/health/ibkr_cost_previews.jsonl`). So every buy of a name listed in another currency paid a conversion that no cost source charged: up to 29.8 bps a round trip at GBP 1,000 (prod-e0's simulation, `research/R-F93-fx-conversion-uncharged.md`). The three rulings were already given (838, 839, 841 with 844's correction), all presented from prod-e0's research. Hussain handed the build to this session today; prod-e0 confirmed it holds nothing; amos-assistant recorded the ruling on CL-330's cell (vault 405f1fd) and the hand in assignments. The claim was first taken with `--no-ruling-check` because that cell still read Needs a ruling, then re-taken without it once the cell was recorded.
+
+**What the build does that the check does not require.**
+- **One owner.** `adaptive_apex/execution/account_conversion.py` holds one declared record per (venue, account class): base currency, route, what happens to proceeds, and when the estate learned it. Its `leg` is the only function that prices a conversion. The registry calls it at lookup; creation calls it through `cell_cost.conversion_for_cell`. A schedule still setting the old `fx_conversion_bps` RAISES as a second owner.
+- **Size-aware.** The explicit order is the registry's own fx builder on the minimum form: max(USD 2.00, 0.20 bps). So it is 15.03 bps at USD 1,331 and 1.50 at USD 13,309, never a flat field.
+- **The listing currency is declared** per instrument (`cost_registry.LISTING_CURRENCY`, each row's R1 basis beside it; an fx pair's QUOTE currency), never parsed.
+- **A correction, not a change.** The leg applies at every valid-time date, but only to a lookup known by 2026-10-26. Every pre-fold lookup is byte-identical on every registered row (gate I8, against the registry at `63b86a8a`).
+- **Proceeds held (839).** A close pays nothing. A buy a held balance covers pays nothing, or only on the part not held (`resolve(held_listing_usd=...)`). The convert-back twin charges every close an explicit order. AutoFX is never charged on a sell.
+- **T2 is untouched.** The dial is *"the quantity the paper twin charges"* (`testing/cost_dial.py`), and paper charges no conversion. The leg therefore sits BESIDE the dial as `at_notional["conversion_round_trip_bps"]`: the dial and its flat and impact terms are exactly what they were, and `total_round_trip_bps` carries the leg.
+- **Creation charges it once.** The registry path already carries it through T2's own oracle. A fabric block or a class interim adds it once, at `scripts/loop_background.py` `prepare_instrument`. The fee derivations stay fees, so peer medians stay fees. `CHARGE_FX_CONVERSION` is RETIRED (a creation-only switch is the disagreement R-CL282-2 existed to prevent); the one switch for both is `account_conversion.CONVERSION_CHARGED`.
+- **An unread account is a stated gap, never a bare zero.** That is Kraken, now CL-398.
+
+**What it charges** (creation notional USD 5,000, round trip, proceeds held): **4.00 bps** on every non-GBP IBKR name (US names, fx crosses, gold, non-US equities); **0** on GBP names (ISUS, SGLN.LSE); **0 with a stated gap** on Kraken. At GBP 1,000 (USD 1,331) a US name's buy leg reads **15.03 bps** with a band of 12.03 (the gap between the routes).
+
+**R-F93-1, self-resolved and PROVISIONAL — break-tested, IN FORCE, AWAITING PRESENTATION.**
+- The account's `autoFx` field reads false; IBKR told Hussain AutoFX is on (844). Until a real non-GBP fill shows which, a buy is charged the LARGER of the explicit order and AutoFX's 3 bps (equity buys only: AutoFX's coverage of an FX cross or a metal is stated nowhere read). The band is the gap between the two routes.
+- Pre-registered decision (`artifacts/mc_f93_fx_conversion/preregistration.md`, sha1 88dae90f before any code changed; three dated amendments). 4,000 worlds a strategy over the 13 non-GBP T2 strategies, sizes from their own T2 ranges, true route 50/50. Rule: zero under-charge when AutoFX's disclosure holds, then the smallest p95 over-charge.
+- Results:
+  - **D_MAX** (built): 0.000 under-charge, p95 over-charge 12.01 bps, p95 drag error 0.67 %/yr;
+  - **D_EXPL** (841's text): under-charges 8.8% of worlds (large orders where AutoFX's 3 bps exceeds the 0.20-bps rate);
+  - **D_AUTO**: 25.6%;
+  - today: 100%.
+  - Seeds 20261026, 7 and fresh 715403 agree to the second decimal.
+- Stress (AutoFX's real markup up to 20.8 bps, Osler et al.'s mean non-negotiated custody margin): every design under-charges about 21%. So the first real non-GBP buy is the experiment (grade E): read the conversion against the mid.
+- One word reverts it: the IBKR record's `route`.
+
+**Graded research** (`research/R-F93-fx-conversion-build.md` §1–§2, three legs and an Agreement line):
+- **A:** IBKR's spot-currency commission page, saved and hashed by prod-e0: *"0.20 basis point * Trade Value"*, *"Minimum per order ... USD 2.00"*, AutoFX *"typically add or subtract (at its discretion) 0.03%"*. Chen & Velikov 2023, carried from R-F10, for the direction: an under-charge is the error a search selects.
+- **B:** the SEC's BNY Mellon order IC-32151, quoted from the PDF. Automatic FX represented as *"free of charge"* was priced *"at or near the worst interbank rates reported during that day"*. Osler, Savaser & Nguyen 2010 (slides, unrefereed): non-negotiated FX carries **+19.6 bps** margin, mean **20.8**.
+- **Contrary, B:** Frazzini, Israel & Moskowitz (SSRN abstract; AQR sells the strategies it argues are implementable): real costs are *"an order of magnitude smaller than previous studies suggest"*. That is why R-F93-1's over-charge is measured rather than assumed small.
+- **C:** broker blogs, leaned on for nothing.
+
+**Break test of the build, and four of my own checks refuted by running them.**
+- (1) The first design put the conversion's RATE in T2's dial (pre-registered as I9). Reading the dial's consumers refuted it: paper charges no conversion, T2's containment compares a paper shortfall to the dial, and four readers take the flat term as a commission minimum. Amendment 2 records it.
+- (2) I8 first read RED on the built code, because a leftover fix in the same diff changed ISUS's gaps (amendment 1).
+- (3) That leftover fix, one trailing comma making ISUS's measured gaps a tuple instead of ONE string split by `tuple()` into 1,025 characters, turned `tests/test_cost_registry_isus_measured.py` `test_the_row_DECLARES_that_the_sell_side_is_unmeasured` red. That test reads the gaps by substring, so the fix changes a check. Under addendum 700 it is WITHDRAWN and logged as CL-399 (amendment 3).
+- (4) The F82 gate read the retired flag (`scripts/mc_f82_non_us_equity_cost.py`); one line removed with a dated comment, re-run GREEN 8 of 8.
+- Method checks: no holdout, label, trial count or strategy selection is involved; four designs, all reported; no ruling re-opened (844 superseded 841's "until he confirms"; R-CL282-2 is retired by 838 itself); no module duplicated (`cell_cost._fx_conversion_round_trip_bps` now reads the one owner).
+
+**The gate** `scripts/mc_f93_fx_conversion.py`: GREEN on seeds 20261026, 7 and 715403 — 10 of 10 invariants, 10 plants RAN and 10 RED, D_MAX adopted. Re-runs are byte-identical. I8 compares every row against the pre-fold registry at four sizes and both sides.
+
+**Tests.**
+- `tests/test_f93_fx_conversion.py`: 43, new.
+- `tests/test_cl282_non_us_equity_cost.py`: 10 collected and 10 passed before and after. One function was RE-POINTED by identity from the retired switch to the derivation's fee-only contract, with a docstring saying so.
+- The cost neighbourhood (every test file naming the registry, the dial, cell_cost or the loop; 2,392 tests) shows no failure that is not in the baseline or this diff's own, both named above.
+
+**R3 re-score:** no scenario module reads the conversion leg or `account_conversion`; nothing to re-score.
+
+**Fold.**
+- CL-330: Status FOLDED 2026-10-26 as `CR-FX-CONVERSION` (new row ~~L85~~ L86, this addendum).
+- `CL_DISPOSITION["330"]`; `FOLDED_CL_IDS` gains "330".
+- CL-398 and CL-399 logged through the door. `UNFOLDED_CL_BASELINE` is re-pinned by measurement at this fold's vault commit (-1 +2).
+
+RULINGS: none asked of Hussain in this act (838, 839 and 841/844 were given). Self-resolved: **R-F93-1**, PROVISIONAL, IN FORCE, AWAITING PRESENTATION, sent to amos-assistant in ruling form. CL-398 (Kraken's currency practice) is logged with Needs a ruling YES.
+
+LEFTOVERS:
+- Kraken's account currency practice is unread, so a USD-quoted Kraken pair is charged no conversion (a stated gap on every lookup) — `CL-398`
+- ISUS's measured gaps are one string split into 1,025 characters, and a test pins the string — `CL-399`
+- the paper twin's class rate charges no conversion, so paper P&L omits it on non-GBP names — `G10`
+- AutoFX's real markup is unmeasured until a real non-GBP buy is read against the mid; above 3 bps every design under-charges — `LIMIT — grade E, the first fill is the experiment`
+- the conversion's own FX spread (IdealPro, sub-pip) is uncharged on every route — `LIMIT — measured gap carried from addendum 838`
+- rebalancing conversions under HOLD, and the idle-cash currency exposure, are uncharged — `LIMIT — the price of ruling 839, stated there`
+- no live caller passes a held balance yet; the registry takes one (`held_listing_usd`) — `LIMIT — the live order path is unwired for balances`
+- the settlement lag on the explicit route is not a cost — `LIMIT — F63's, carried from addendum 844`
+
+FILES: `adaptive_apex/execution/account_conversion.py`, `adaptive_apex/execution/cost_registry.py`, `adaptive_apex/research/cell_cost.py`, `adaptive_apex/testing/cost_dial.py`, `scripts/loop_background.py`, `scripts/mc_f93_fx_conversion.py`, `scripts/mc_f82_non_us_equity_cost.py`, `tests/test_f93_fx_conversion.py`, `tests/test_cl282_non_us_equity_cost.py`, `research/R-F93-fx-conversion-build.md`, `artifacts/mc_f93_fx_conversion/preregistration.md`, `artifacts/mc_f93_fx_conversion/prereg_sha1.txt`, `artifacts/mc_f93_fx_conversion/run_seed20261026.json`, `artifacts/mc_f93_fx_conversion/run_seed7.json`, `artifacts/mc_f93_fx_conversion/run_seed715403.json`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`; vault `05-build/open-items.md`.
+
+*Dated note 2026-10-26 (prod-7a), a correction struck in place:* the row number L85 above is struck. Session prod-c5 committed row L85 (`CR-ADOPT-AUTHORITY`, F109 / CL-367) to the vault at 32ddb53 before this fold's vault commit, so this fold's row is **L86**. Nothing else in this addendum changed. prod-c5 was told the same day that this addendum holds the number 887 its own vault commit message names.
+
+*Dated note 2026-10-26 (prod-7a), the suite and two further acts of this fold:*
+- **Suite.** Before (full, parallel, at b2db6a82, before any edit): 10,375 outcomes; 10,338 passed, 22 failed, 8 skipped, 7 errors. After (at 98b81884 with this fold in the tree): 10,438 outcomes; 10,402 passed, 21 failed, 8 skipped, 7 errors. The one serial-only test file `tests/test_l_metamorphic.py` was run alone: 3 passed. `tools/known_failures.py` declares no entries.
+- **Failures.** The after-run's only new failure was `tests/test_decline_staleness.py` `test_the_declines_have_been_verified_against_the_current_surface`: this fold's new module moved the decline fingerprint. All 39 live declines were re-read against it, the harvest is NIL, and the re-read is recorded in `adaptive_apex/scenarios/decline_staleness.py`'s own note form (VERIFIED_ON 2026-10-26). That file now passes 8 of 8. Two baseline failures (`tests/test_cl115_cited_rulings.py`) were fixed by peers between the runs. Every other failure is in both runs, and none names a file this fold touched.
+- **Claims.** The claim was taken with `--no-ruling-check`, twice. First, CL-330's cell still read Needs a ruling until amos-assistant recorded 838 on it. Second, the cluster's newly logged CL-398 (Kraken, Needs a ruling YES) blocks claims, while CL-330's own build is fully ruled.
+- **A peer's red, reported and not touched.** `tests/test_cost_registry_conformance.py` t1b failed at 98b81884 on `adaptive_apex/research/hold_route.py`. prod-f7 fixed it in its own commit.
+
+FILES: `adaptive_apex/scenarios/decline_staleness.py` (added to this addendum's files).
+
+*Dated note 2026-10-26 (prod-7a), evidence:* the account's what-if ledger cited above, `data/health/ibkr_cost_previews.jsonl`, is a live store out of git (CL-167). Its rows as read for this fold are held at evidence@11f66c7140cd:data/health/ibkr_cost_previews.jsonl (snapshot taken with `tools/evidence_snapshot.py`).
+
 ## Addendum 888 — F109 `ADOPT-AUTHORITY`: CL-367 FIXED on option (A) as RULED (addendum 874) and folded onto a new row `L85 CR-ADOPT-AUTHORITY` — **an adopt now stands on a ruling by Hussain, read on the COMMITTED ledger, that names the release; the gate verdict it reads is the one its build recorded, digested on a locked hash chain; `--interim` bypasses neither; every build, adopt and rollback is a chain row, and the nightly names every act with no matching ruling and every place the state, the chain, the junction and the stamps disagree. Detected, not prevented: one account runs everything, as ruled** (session adaptive-apex-oneclick-prod-c5, handed by Hussain in session; 2026-10-26)
 
 **The gap, named before the build (R3).** Measured at b155724: `tools/release.py` `cmd_adopt` took `--by` as free text (the one real adopt reads `"by": "Hussain"`), read the gate verdict from `RELEASE.json` in the release folder (outside the manifest, so `verify` never sees an edit), and `--interim` adopted a non-PASS release with no authority; nothing outside `data/governance/releases.json` recorded an act, and no nightly question read one.

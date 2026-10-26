@@ -1,0 +1,264 @@
+"""F93 / CL-330: the currency conversion a non-GBP trade pays is charged by the
+registry and by creation, from ONE function, on the account's route.
+
+Rulings: 838 (charge it, both places, sized per trade), 839 (proceeds held),
+841 corrected by 844 (the route is unsettled until a fill). R-F93-1 (provisional):
+an unsettled route is charged at the larger of its two prices. Evidence:
+`research/R-F93-fx-conversion-build.md`, gate `scripts/mc_f93_fx_conversion.py`.
+"""
+import dataclasses
+from datetime import date
+
+import pytest
+
+from adaptive_apex.execution import account_conversion as ac
+from adaptive_apex.execution.cost_registry import (
+    CostRegistry, CostRegistryMisuse, build_default_registry, isus_ibkr_measured,
+    listing_currency_of,
+)
+from adaptive_apex.research import cell_cost as cl
+from adaptive_apex.testing.cost_dial import resolve_cost_dial
+
+KNOWN = date(2026, 10, 26)          # the account record's own date
+BEFORE = date(2026, 10, 25)
+IBKR = ("ibkr", "retail_spot")
+PRICE = {"AMD.US": 150.0, "CHRW.US": 90.0, "AIQUY.US": 20.0, "ATEYY.US": 15.0,
+         "SPY.US": 600.0}
+
+
+def _resolve(reg, inst, side, size, known_by=KNOWN, **kw):
+    return reg.resolve(instrument_id=inst, venue_id="ibkr" if inst not in
+                       ("BTC-USD", "XRP-USD") else "kraken",
+                       account_class="retail_spot", side=side, size_usd=size,
+                       as_of_timestamp=known_by, known_by=known_by,
+                       share_price_usd=PRICE.get(inst), **kw)
+
+
+def _ibkr_instruments(reg):
+    return sorted({s.instrument_id for s in reg.schedules if s.venue == "ibkr"})
+
+
+def _leg(side="BUY", size=5000.0, ccy="USD", cls="equity", account=None, **kw):
+    return ac.leg(venue="ibkr", account_class="retail_spot", listing_currency=ccy,
+                  asset_class=cls, side=side, size_usd=size, known_by=KNOWN,
+                  account=account, **kw)
+
+
+def _account(**changes):
+    return dataclasses.replace(ac.ACCOUNTS[IBKR], **changes)
+
+
+# ── I1: a GBP name pays nothing, anywhere ───────────────────────────────────
+
+@pytest.mark.parametrize("size", [100.0, 1331.0, 13309.0, 1e6])
+def test_I1_a_GBP_listed_name_is_charged_no_conversion(size):
+    reg = build_default_registry()
+    for side in ("BUY", "SELL_TO_CLOSE"):
+        assert _resolve(reg, "ISUS", side, size).fx_conversion.bps == 0.0
+    assert cl.conversion_for_cell("SGLN.LSE", kind="equity", as_of=KNOWN)[0] == 0.0
+
+
+def test_I1_plant_a_GBP_name_charged_is_caught():
+    planted = _account(base_currency="USD")       # the plant: the wrong base
+    assert _leg(ccy="GBP", account=planted).bps > 0
+
+
+# ── I2: every non-GBP IBKR row is charged on the buy ────────────────────────
+
+def test_I2_every_non_GBP_IBKR_schedule_is_charged_on_the_buy():
+    reg = build_default_registry()
+    for inst in _ibkr_instruments(reg):
+        e = _resolve(reg, inst, "BUY", 5000.0)
+        ccy = listing_currency_of(reg.row_for(e))
+        assert ccy, f"{inst} declares no listing currency"
+        if ccy == "GBP":
+            assert e.fx_conversion.bps == 0.0, inst
+        else:
+            assert e.fx_conversion.bps > 0.0, inst
+
+
+def test_I2_every_registered_instrument_declares_its_listing_currency():
+    reg = build_default_registry()
+    missing = sorted({s.instrument_id for s in reg._rows() if not listing_currency_of(s)})
+    assert missing == []
+
+
+# ── I3: size-aware ──────────────────────────────────────────────────────────
+
+@pytest.mark.parametrize("usd", [100.0, 500.0, 1331.0, 5000.0, 9999.0, 10000.0,
+                                 13309.0, 1e5, 1e7])
+def test_I3_the_explicit_leg_is_the_USD2_minimum_or_the_rate(usd):
+    want = max(2.00 / usd * 1e4, 0.20)
+    assert ac.explicit_order_bps(usd) == pytest.approx(want, rel=1e-12)
+    # an fx cross always converts explicitly
+    assert _leg(size=usd, ccy="ZAR", cls="fx").bps == pytest.approx(want, rel=1e-12)
+
+
+def test_I3_plant_a_flat_bps_across_sizes_reads_differently():
+    small, large = _leg(size=1331.0, cls="fx").bps, _leg(size=13309.0, cls="fx").bps
+    assert small == pytest.approx(15.0263, abs=1e-3)
+    assert large == pytest.approx(1.5027, abs=1e-3)
+    assert small != large
+
+
+# ── I4: creation and the registry agree ─────────────────────────────────────
+
+def test_I4_creation_charges_exactly_the_registrys_conversion():
+    reg = build_default_registry()
+    n = cl.CREATION_NOTIONAL_USD
+    for inst in _ibkr_instruments(reg):
+        r = sum(_resolve(reg, inst, side, n).fx_conversion.bps
+                for side in ("BUY", "SELL_TO_CLOSE"))
+        kind = reg.row_for(_resolve(reg, inst, "BUY", n)).asset_class
+        c = cl.conversion_for_cell(inst, kind=kind, as_of=KNOWN, registry=reg)[0] * 1e4
+        assert c == pytest.approx(r, abs=1e-12), inst
+
+
+def test_I4_the_registry_path_already_carries_it_through_T2s_oracle():
+    rc = cl.registry_cost("AMD.US", as_of=KNOWN, share_price_usd=150.0)
+    before = cl.registry_cost("AMD.US", as_of=BEFORE, share_price_usd=150.0)
+    conv = cl.conversion_for_cell("AMD.US", kind="equity", as_of=KNOWN)[0]
+    # the same as-of with the record known adds exactly the conversion
+    later = resolve_cost_dial(instrument="AMD.US", on=BEFORE, known_by=KNOWN,
+                              notional_usd=cl.CREATION_NOTIONAL_USD,
+                              share_price_usd=150.0)
+    assert later.at_notional["total_round_trip_bps"] / 1e4 == pytest.approx(
+        before.round_trip + conv, abs=1e-12)
+    assert rc.priced
+
+
+# ── I5 / I7: the route ──────────────────────────────────────────────────────
+
+def test_I5_an_EXPLICIT_account_never_charges_the_AutoFX_figure():
+    for usd in (1331.0, 5000.0, 13309.0, 1e6):
+        got = _leg(size=usd, account=_account(route=ac.ROUTE_EXPLICIT)).bps
+        assert got == pytest.approx(ac.explicit_order_bps(usd), rel=1e-12)
+
+
+def test_I5_UNSETTLED_charges_the_larger_route_with_the_gap_as_its_band():
+    for usd in (1331.0, 5000.0, 6667.0, 13309.0):
+        e, a = ac.explicit_order_bps(usd), ac.AUTOFX_MARKUP_BPS
+        got = _leg(size=usd)
+        assert got.bps == pytest.approx(max(e, a), rel=1e-12)
+        assert got.band_bps == pytest.approx(abs(e - a), rel=1e-12)
+        assert got.route == ac.ROUTE_UNSETTLED and "R-F93-1" in got.gap
+
+
+def test_I7_AutoFX_is_never_charged_on_a_sell():
+    back = _account(route=ac.ROUTE_AUTOFX, proceeds=ac.PROCEEDS_CONVERT_BACK)
+    s = _leg(side="SELL_TO_CLOSE", size=50000.0, account=back)
+    assert s.route == ac.ROUTE_EXPLICIT
+    assert s.bps == pytest.approx(ac.explicit_order_bps(50000.0), rel=1e-12)
+
+
+# ── I6: ruling 839, proceeds held ───────────────────────────────────────────
+
+def test_I6_a_buy_a_held_balance_covers_is_charged_nothing():
+    assert _leg(size=5000.0, held_listing_usd=5000.0).bps == 0.0
+    assert _leg(size=5000.0, held_listing_usd=9000.0).bps == 0.0
+
+
+def test_I6_only_the_part_not_held_is_converted():
+    got = _leg(size=5000.0, held_listing_usd=4000.0, account=_account(route=ac.ROUTE_EXPLICIT))
+    assert got.bps == pytest.approx(2.00 / 5000.0 * 1e4, rel=1e-12)   # USD 2 on 1,000, of 5,000
+
+
+def test_I6_a_close_is_charged_nothing_when_proceeds_are_held():
+    assert _leg(side="SELL_TO_CLOSE").bps == 0.0
+    reg = build_default_registry()
+    assert _resolve(reg, "AMD.US", "SELL_TO_CLOSE", 1331.0).fx_conversion.bps == 0.0
+
+
+def test_I6_twin_converting_back_charges_every_close():
+    back = _account(proceeds=ac.PROCEEDS_CONVERT_BACK)
+    for usd in (1331.0, 13309.0):
+        assert _leg(side="SELL_TO_CLOSE", size=usd, account=back).bps == pytest.approx(
+            ac.explicit_order_bps(usd), rel=1e-12)
+
+
+def test_I6_the_registry_reads_a_held_balance():
+    reg = build_default_registry()
+    assert _resolve(reg, "AMD.US", "BUY", 5000.0,
+                    held_listing_usd=5000.0).fx_conversion.bps == 0.0
+
+
+# ── I8: a correction, not a change ──────────────────────────────────────────
+
+def test_I8_a_lookup_known_before_the_record_charges_nothing_and_adds_no_gap():
+    reg = build_default_registry()
+    for inst in _ibkr_instruments(reg) + ["BTC-USD"]:
+        e = _resolve(reg, inst, "BUY", 1331.0, known_by=BEFORE)
+        assert e.fx_conversion.bps == 0.0
+        assert tuple(e.stated_gaps) == tuple(reg.row_for(e).stated_gaps), inst
+
+
+def test_I8_a_PAST_as_of_known_today_is_restated():
+    reg = build_default_registry()
+    e = reg.resolve(instrument_id="AMD.US", venue_id="ibkr", account_class="retail_spot",
+                    side="BUY", size_usd=1331.0, as_of_timestamp=date(2026, 10, 1),
+                    known_by=KNOWN, share_price_usd=150.0)
+    assert e.fx_conversion.bps > 0
+
+
+# ── I9: T2's dial ───────────────────────────────────────────────────────────
+
+@pytest.mark.parametrize("inst", ["AMD.US", "CHFZAR.FOREX", "XAUUSD.FOREX", "ISUS"])
+def test_I9_the_rate_dial_stays_exactly_size_invariant(inst):
+    dials = {resolve_cost_dial(instrument=inst, on=KNOWN, notional_usd=n,
+                               share_price_usd=PRICE.get(inst)).dial_bps
+             for n in (200.0, 1331.0, 5000.0, 13309.0, 250000.0)}
+    assert len(dials) == 1
+
+
+@pytest.mark.parametrize("inst", ["AMD.US", "CHFZAR.FOREX", "XAUUSD.FOREX", "ISUS"])
+def test_I9_the_dial_and_flat_are_unchanged_and_the_conversion_sits_beside_them(inst):
+    """The dial is "the quantity the paper twin charges", and paper charges no
+    conversion: the leg moves no T2 threshold, and the all-in total carries it."""
+    for n in (200.0, 1331.0, 13309.0):
+        now = resolve_cost_dial(instrument=inst, on=BEFORE, known_by=KNOWN, notional_usd=n,
+                                share_price_usd=PRICE.get(inst))
+        was = resolve_cost_dial(instrument=inst, on=BEFORE, known_by=BEFORE, notional_usd=n,
+                                share_price_usd=PRICE.get(inst))
+        assert now.dial_bps == was.dial_bps
+        for k in ("flat_round_trip_bps", "impact_round_trip_bps"):
+            assert now.at_notional[k] == was.at_notional[k]
+        conv = now.at_notional["conversion_round_trip_bps"]
+        assert was.at_notional["conversion_round_trip_bps"] == 0.0
+        assert now.at_notional["total_round_trip_bps"] == pytest.approx(
+            was.at_notional["total_round_trip_bps"] + conv, abs=1e-9)
+        assert (conv > 0) == (inst != "ISUS")
+
+
+# ── I10: an unread account is a stated gap ──────────────────────────────────
+
+def test_I10_Kraken_is_charged_nothing_and_says_why():
+    reg = build_default_registry()
+    e = _resolve(reg, "BTC-USD", "BUY", 5000.0)
+    assert e.fx_conversion.bps == 0.0
+    assert any("CONVERSION NOT CHARGED, NOT MEASURED AT ZERO" in g for g in e.stated_gaps)
+    f, note = cl.conversion_for_cell("ACA-USD.CC", kind="crypto", as_of=KNOWN)
+    assert f == 0.0 and "NOT MEASURED AT ZERO" in note
+
+
+def test_I10_plant_an_account_with_no_record_is_never_a_bare_zero():
+    g = ac.leg(venue="nowhere", account_class="retail_spot", listing_currency="USD",
+               asset_class="equity", side="BUY", size_usd=5000.0, known_by=KNOWN)
+    assert g.bps == 0.0 and g.gap
+
+
+# ── one owner ───────────────────────────────────────────────────────────────
+
+def test_a_schedule_rate_beside_the_account_leg_is_refused():
+    reg = CostRegistry()
+    reg.register(dataclasses.replace(isus_ibkr_measured(), fx_conversion_bps=3.0))
+    with pytest.raises(CostRegistryMisuse, match="charge it twice"):
+        reg.resolve(instrument_id="ISUS", venue_id="ibkr", account_class="retail_spot",
+                    side="BUY", size_usd=1000.0, as_of_timestamp=KNOWN)
+
+
+def test_the_one_switch_turns_off_the_registry_and_creation_together(monkeypatch):
+    monkeypatch.setattr(ac, "CONVERSION_CHARGED", False)
+    reg = build_default_registry()
+    assert _resolve(reg, "AMD.US", "BUY", 1331.0).fx_conversion.bps == 0.0
+    assert cl.conversion_for_cell("AMD.US", kind="equity", as_of=KNOWN)[0] == 0.0
+    assert not hasattr(cl, "CHARGE_FX_CONVERSION")

@@ -784,14 +784,88 @@ _FX_PER_USD_SERIES = {"JPY": ("USDJPY.FOREX", False),
 _FX_PER_USD_A_PRIORI = {"HKD": 7.75, "KRW": 1300.0}
 _DKK_PER_EUR = 7.46038
 
-#: Whether the derivation CHARGES one currency conversion a leg. FALSE, and
-#: PROVISIONAL (R-CL282-2): the registry charges no conversion on ANY row -
-#: `fx_conversion_bps` is 0.0 on ISUS (GBP) and on every USD name alike, on
-#: an account whose fills are in GBP - so charging it to a non-US name alone
-#: would make creation and the registry disagree about one cost (R-002's
-#: shape). The figure is still computed and printed on every basis; the
-#: estate-wide gap is its own fault row. One word reverts it.
-CHARGE_FX_CONVERSION = False
+#: ~~Whether the derivation CHARGES one currency conversion a leg. FALSE, and~~
+#: ~~PROVISIONAL (R-CL282-2) ... One word reverts it.~~
+#: ~~CHARGE_FX_CONVERSION = False~~
+#:
+#: *RETIRED 2026-10-26 by F93 / CL-330 (ruling 838: "charge it in creation AND
+#: the registry in one act").* R-CL282-2 kept creation consistent with a
+#: registry that charged no conversion. The registry now does, so a flag here
+#: that could flip creation ALONE would be the very disagreement R-CL282-2
+#: existed to prevent. The ONE switch for both is
+#: `execution/account_conversion.CONVERSION_CHARGED`, and the conversion is
+#: charged ONCE per cell by `conversion_for_cell` below - never inside a fee
+#: derivation, so a fee figure and a peer median stay fees.
+
+
+#: The suffixes whose listing currency is fixed by the exchange, for an
+#: instrument the registry does not cover (the registry's own declared
+#: `LISTING_CURRENCY` is read first). R1: .US is USD (every US listing); .LSE
+#: and .L are GBP/GBX (the account's own ISUS and SGLN.LSE what-ifs priced in
+#: GBP, `data/health/ibkr_cost_previews.jsonl`); every exchange in
+#: `NON_US_EQUITY_TIERED` carries its own `currency`, read from that table.
+_SUFFIX_CURRENCY = {"US": "USD", "LSE": "GBP", "L": "GBP"}
+
+
+def listing_currency(symbol: str, *, trade_via: Optional[str] = None,
+                     registry=None) -> tuple:
+    """(the currency a buy of `symbol` pays, its basis) - or ("", reason) where
+    nothing declares it. Registry first, then the exchange, then an fx pair's
+    QUOTE currency; a metal routed through an exchange product takes the
+    product's listing (`cost_kind`'s own trade-route reading)."""
+    from adaptive_apex.execution.cost_registry import (
+        LISTING_CURRENCY, NON_US_EQUITY_TIERED, listing_currency_of,
+    )
+    sym = str(symbol)
+    route = str(trade_via or "").strip()
+    if route and "@" not in route:
+        first = route.split("/")[0].strip()
+        if first and first != sym:
+            c, b = listing_currency(first, registry=registry)
+            if c:
+                return c, f"via its trade route {first}: {b}"
+    reg = registry if registry is not None else _default_registry()
+    for s in reg.schedules:
+        if s.instrument_id == sym and listing_currency_of(s):
+            return listing_currency_of(s), "the registry's declared listing currency"
+    if sym in LISTING_CURRENCY:
+        return LISTING_CURRENCY[sym], "the registry's declared listing currency"
+    sfx = sym.rsplit(".", 1)[-1].upper() if "." in sym else ""
+    if sfx in _SUFFIX_CURRENCY:
+        return _SUFFIX_CURRENCY[sfx], f"the {sfx} exchange lists in it"
+    if sfx in NON_US_EQUITY_TIERED:
+        return NON_US_EQUITY_TIERED[sfx].currency, f"the {sfx} exchange lists in it"
+    if sfx == "FOREX" and len(sym.split(".")[0]) == 6:
+        return sym[3:6].upper(), "an fx pair's QUOTE currency, which a buy of the base pays"
+    if sfx == "CC" and "-" in sym:
+        return sym.split(".")[0].rsplit("-", 1)[-1].upper(), "the crypto pair's quote currency"
+    return "", f"no listing currency is declared for {sym}"
+
+
+def conversion_for_cell(symbol: str, *, kind: str, as_of,
+                        notional_usd: float = CREATION_NOTIONAL_USD,
+                        trade_via: Optional[str] = None, registry=None):
+    """The currency conversion a creation cell pays on a round trip at the
+    notional - the SAME function the registry calls at lookup
+    (`account_conversion`), on the venue the kind trades at (crypto on Kraken,
+    everything else on IBKR), known by the cell's own day. Returns
+    `(fraction, note)`. A cell priced from the REGISTRY never calls this: its
+    figure already carries the leg, through T2's own oracle."""
+    from adaptive_apex.execution import account_conversion as ac
+    day = _day(as_of)
+    venue = "kraken" if kind == "crypto" else "ibkr"
+    ccy, ccy_basis = listing_currency(symbol, trade_via=trade_via, registry=registry)
+    rt = ac.round_trip_bps(venue=venue, account_class="retail_spot",
+                           listing_currency=ccy, asset_class=kind,
+                           size_usd=float(notional_usd), known_by=day)
+    if rt.bps:
+        note = (f"+ currency conversion {rt.bps:.2f} bps a round trip at USD "
+                f"{float(notional_usd):,.0f} (listed in {ccy}: {ccy_basis}; "
+                f"{rt.note}; F93, ruling 838)")
+    else:
+        note = (f"currency conversion 0 ({rt.note}"
+                + (f"; {rt.gap}" if rt.gap else "") + ")")
+    return rt.bps / 1e4, note
 
 
 def _local_per_usd(ccy: str, day: date, cache_dir: Optional[str] = None):
@@ -816,22 +890,16 @@ def _local_per_usd(ccy: str, day: date, cache_dir: Optional[str] = None):
 
 @lru_cache(maxsize=256)
 def _fx_conversion_round_trip_bps(day: date, notional_usd: float) -> float:
-    """One currency conversion a leg at IBKR's published fx tier on its MINIMUM
-    form (max(USD 2.00, 0.20 bps); CL-300), through the registry's own fx
-    builder on a scratch registry, spread zero - no figure re-typed here."""
-    from adaptive_apex.execution.cost_registry import (
-        CostRegistry, fx_cross_ibkr_interim, minimum_form,
-    )
-    # the builder's own per-order figure, moved from the ADD to the FLOOR by the
-    # registry's own CL-300 move - read, never re-typed (R-002)
-    reg = CostRegistry()
-    reg.register(minimum_form(fx_cross_ibkr_interim(
-        "CONVERSION.FOREX", 0.0, effective_from=day, recorded_at=day)))
-    return sum(reg.resolve(instrument_id="CONVERSION.FOREX", venue_id="ibkr",
-                           account_class="retail_spot", side=side,
-                           size_usd=float(notional_usd), as_of_timestamp=day,
-                           known_by=day).total_bps
-               for side in ("BUY", "SELL_TO_CLOSE"))
+    """One EXPLICIT currency conversion a leg, both legs, at IBKR's published fx
+    tier on its MINIMUM form (max(USD 2.00, 0.20 bps); CL-300): the explicit
+    route converting back after every close. A REFERENCE price printed on the
+    non-US derivation's basis; what creation CHARGES is `conversion_for_cell`
+    (the account's route, proceeds held - ruling 839). F93 (2026-10-26): read
+    from `account_conversion.explicit_order_bps`, the one owner of the explicit
+    price, which builds it from the registry's own fx builder; no figure is
+    re-typed. `day` is kept for its callers and changes nothing."""
+    from adaptive_apex.execution.account_conversion import explicit_order_bps
+    return 2.0 * explicit_order_bps(float(notional_usd))
 
 
 def non_us_exchange(symbol: str) -> Optional[str]:
@@ -859,9 +927,11 @@ def derive_non_us_equity(symbol: str, *, as_of, equity_rt: float,
         applied at the creation notional, plus each CONDITIONAL tax (HK stamp
         duty, UK SDRT, French FTT, Korea's STT - each depends on what the
         security is, which no store records): the CONSERVATIVE inclusion,
-        every condition named on the basis. One currency conversion a leg
-        is computed and printed, and charged only under
-        `CHARGE_FX_CONVERSION` (False: R-CL282-2).
+        every condition named on the basis. One explicit currency
+        conversion a leg is computed and printed for reference and is NOT
+        added here: the conversion is charged ONCE per cell, for every
+        source, by `conversion_for_cell` (F93, ruling 838, which replaced
+        R-CL282-2).
       * THIN_ROLL where Roll (1984) on its own 15-minute closes is IDENTIFIED:
         fees + that spread at its one-sided 99% upper bound (CL-224's US thin
         rule; Roll is unit-free, so the listing currency enters nothing),
@@ -909,7 +979,7 @@ def derive_non_us_equity(symbol: str, *, as_of, equity_rt: float,
         cond_notes.append(f"{name} {bps:g} bps ({'both legs' if legs == 2.0 else side}; "
                           f"applies to {condition})")
     conv = _fx_conversion_round_trip_bps(day, float(notional_usd))
-    fees = 2.0 * comm + levies + cond + (conv if CHARGE_FX_CONVERSION else 0.0)
+    fees = 2.0 * comm + levies + cond
     head = (f"DERIVED interim for unregistered non-US {symbol} ({ex}, {f.currency}) "
             f"at USD {float(notional_usd):,.0f}: ")
     fee_note = (f"floor {floor_bps:.2f} bps = the tiered commission {rate:.3g} bps a side"
@@ -919,10 +989,10 @@ def derive_non_us_equity(symbol: str, *, as_of, equity_rt: float,
                 f"all non-negative); fees charged {fees:.2f} bps = commission {comm:.3g} "
                 f"a side ({min_note}) + levies {levies:.2f} + conditional taxes {cond:.2f}"
                 + (" [" + "; ".join(cond_notes) + "]" if cond_notes else "")
-                + (f" + one currency conversion a leg {conv:.2f}" if CHARGE_FX_CONVERSION else
-                   f"; one currency conversion a leg ({conv:.2f} bps at IBKR's fx tier on "
-                   "its minimum form) is NOT charged - the registry charges conversion on "
-                   "no row (R-CL282-2, provisional)")
+                + (f"; one explicit currency conversion a leg ({conv:.2f} bps at IBKR's "
+                   "fx tier on its minimum form) is NOT charged here - the cell's "
+                   "conversion is charged once, by cell_cost.conversion_for_cell on the "
+                   "account's route (F93, ruling 838; R-CL282-2 retired)")
                 + " - the conditional taxes are INCLUDED, the conservative direction; "
                 "source: " + f.source
                 + ("; VERIFY: grade-secondary" if f.verify else ""))

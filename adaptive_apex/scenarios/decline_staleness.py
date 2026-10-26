@@ -1120,7 +1120,22 @@ def surface() -> tuple:
 #: paper feed; no scenario module or `runtime/pipeline.py` imports either.
 #: No decline changes.
 #: ~~VERIFIED_ON = "2026-10-20"~~ (struck 2026-10-23 by the note above)
-VERIFIED_ON = "2026-10-23"
+#:
+#: **2026-10-26 — `execution/account_conversion.py` arrived (F93 / CL-330,
+#: session prod-7a, addendum 887). HARVEST NIL, re-read:** all 39 live
+#: declines over both harnesses (struck text excluded) were searched for a
+#: conversion, a currency, fx, forex, GBP, USD, a fee, a commission, a cost,
+#: the registry and a schedule; 19 hit, and every hit was read in context:
+#: fourteen are the order-gated (#54) economics refusal at "14x round-trip
+#: cost"; C1-1, C1-3 and C3-3 use "convert" of a signal or a verdict; C3-4
+#: names BTC-USD as the traded pair; C4-1 is retired (R-CER-1) and reads a
+#: schedule LABEL; E1-4 is a fee tier at an order; J2-3 is `fx_rate` at an
+#: ORDER (#54). None turns on a currency conversion charged at lookup, and
+#: the harnesses trade Kraken pairs, where the new leg reads 0 with a stated
+#: gap (CL-398). The module is reached from `cost_registry.resolve`; it adds
+#: a component, it decides nothing. No decline changes.
+#: ~~VERIFIED_ON = "2026-10-23"~~ (struck 2026-10-26 by the note above)
+VERIFIED_ON = "2026-10-26"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -1206,6 +1221,7 @@ VERIFIED_SURFACE = (
     "data_vendors/vendor_slo.py",              # arrived 2026-09-26, harvest NIL
     "data_vendors/verification_gate.py",
     "data_vendors/witnesses.py",             # arrived 2026-09-16, harvest NIL
+    "execution/account_conversion.py",   # arrived 2026-10-26, harvest NIL
     "execution/account_fee_state.py",   # arrived 2026-09-26, harvest NIL
     "execution/cost_model.py",
     "execution/cost_registry.py",

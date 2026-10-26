@@ -194,11 +194,22 @@ def _rate_and_size_terms(est, schedule: CostSchedule,
             schedule.per_share_rate_bps("BUY", share_price_usd)
         rate_commission += ps_total - ps_reg
     flat_bps = est.commission.bps - rate_commission
+    # `F93` / `CL-330` (2026-10-26): the currency conversion is NOT a part of the
+    # dial. The dial is, by this module's own contract, "the quantity the paper
+    # twin charges" - and the paper twin's class rate charges no conversion - so
+    # a conversion inside it would widen T2's containment bound by up to 3 bps a
+    # round trip, a decision threshold moved by a build. It is carried BESIDE
+    # the dial as its own at-notional term (`conversion_round_trip_bps`), and
+    # `total_round_trip_bps` - the all-in figure creation reads - includes it.
+    # Not folded into `flat_round_trip_bps` either: four readers (the budget
+    # floor, cost parity, containment, the benchmark) read that as a commission
+    # minimum, and every one of them stays byte-identical.
     impact_bps = est.market_impact.bps
+    conv_bps = est.fx_conversion.bps
     # Rounded to 9 dp: the subtraction leaves ~1e-13 of floating residue
     # that differs by notional, and the rate dial must be EXACTLY
     # size-invariant (the break-test's own plant, 2026-09-19).
-    rate_bps = round(est.total_bps - flat_bps - impact_bps, 9)
+    rate_bps = round(est.total_bps - flat_bps - impact_bps - conv_bps, 9)
     return rate_bps, round(flat_bps, 9), round(impact_bps, 9)
 
 
@@ -279,6 +290,10 @@ def resolve_cost_dial(*, instrument: str, on, notional_usd: float,
         "share_price_usd": (float(share_price_usd) if share_price_usd else None),
         "flat_round_trip_bps": b_flat + s_flat,
         "impact_round_trip_bps": b_imp + s_imp,
+        # F93 / CL-330: the currency conversion, BESIDE the dial (see
+        # `_rate_and_size_terms`); 0.0 where the listing is GBP or the lookup
+        # is known before the account record.
+        "conversion_round_trip_bps": buy.fx_conversion.bps + sell.fx_conversion.bps,
         "total_round_trip_bps": buy.total_bps + sell.total_bps,
     }
     return CostDial(

@@ -3857,6 +3857,16 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
             f"{_kind!r} (universe bucket {cls!r}) — "
             "NOT a measurement of this instrument. "
             f"{_kind_basis}. " + _why + "; " + _reg.absence_note)
+    if cost_source != _ccm.REGISTRY:
+        # F93 / CL-330 (ruling 838, 2026-10-26): the currency conversion a
+        # non-GBP buy pays, charged ONCE here for a block or an interim - the
+        # same function the registry calls at lookup, so a registry-priced
+        # cell (above) already carries it and never reaches this line.
+        _conv, _conv_note = _ccm.conversion_for_cell(
+            sym, kind=_ccm.cost_kind(sym, trade_via=spec.get("trade_via")),
+            as_of=run_on, trade_via=spec.get("trade_via"))
+        cost = cost + _conv
+        cost_basis = cost_basis + "; " + _conv_note
     _cost_band = None
     if _blk is not None and cost_source != _ccm.REGISTRY:
         from adaptive_apex.prospecting.cost_coverage import (

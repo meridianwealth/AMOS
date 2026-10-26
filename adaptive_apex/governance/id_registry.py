@@ -1971,6 +1971,11 @@ CL_DISPOSITION: dict = {
     # naming the release and on the stamp digest its build recorded; every
     # act is on the release-acts chain the nightly reads.
     "367": "CR-ADOPT-AUTHORITY",
+    # F93 FX-CONVERSION-UNCHARGED (2026-10-26, prod-7a, addendum 887; RULED in
+    # 838, 839 and 841/844): CL-330 FOLDED onto L86 - the registry and creation
+    # charge the currency conversion from one function, sized to the order, on
+    # the account's route with proceeds held (R-F93-1 provisional).
+    "330": "CR-FX-CONVERSION",
 }
 
 

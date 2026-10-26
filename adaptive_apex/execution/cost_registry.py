@@ -126,6 +126,11 @@ class RegistryCostEstimate:
     #: corrects, empty where it corrects nothing. Carried so a recorded lookup
     #: says it priced a RESTATED past and not a fee that was in force.
     corrects: tuple = ()
+    #: `F93` / `CL-330` (2026-10-26): the `account_conversion.ConversionLeg`
+    #: behind `fx_conversion` — its route, its note and its stated gap — or None
+    #: on an estimate built without a lookup. `fx_conversion` already carries
+    #: the point and the band; this is the basis.
+    conversion: object = None
 
     # NOTE: there are deliberately no borrow_cost or financing_cost fields.
     # Adding one requires editing this class, which requires a review.
@@ -363,6 +368,16 @@ class CostSchedule:
     #: byte-identical in behaviour, which `tests/test_f81_us_equity_spread_point.py`
     #: pins over the whole default registry.
     spread_floor_tick_usd: float = 0.0
+
+    #: THE CURRENCY THE INSTRUMENT IS BOUGHT IN, declared and never parsed off
+    #: the ticker - `F93` / `CL-330` (2026-10-26). For an fx pair it is the
+    #: QUOTE currency, which a buy of the base pays. Empty here means "read
+    #: `LISTING_CURRENCY`"; empty there too means UNDECLARED, and the conversion
+    #: leg is then not charged and says so as a stated gap (never a bare zero).
+    #: `fx_conversion_bps` above is no longer a rate anyone sets: the leg is a
+    #: property of the ACCOUNT and is computed at lookup by
+    #: `account_conversion.leg`; a non-zero value there now raises.
+    listing_currency: str = ""
 
     @property
     def needs_share_price(self) -> bool:
@@ -609,6 +624,36 @@ PURIFICATION_UNRESOLVED = UnresolvedComponent(
 )
 
 
+#: THE CURRENCY EACH REGISTERED INSTRUMENT IS BOUGHT IN — `F93` / `CL-330`
+#: (2026-10-26). Declared per instrument, never parsed off the ticker; a
+#: schedule's own `listing_currency` overrides it. R1, per row:
+#:   * ISUS — GBP: the account's own what-if, "10.03 GBP (0.1222 Shares)"
+#:     (`data/health/ibkr_cost_previews.jsonl`, 2026-10-01);
+#:   * the US names and SPY — USD: the same ledger, "999.38 USD (1.625 Shares)"
+#:     for AMD.US; every .US listing trades in USD (the registry's own per-share
+#:     schedules are in USD);
+#:   * an fx pair — its QUOTE currency, the currency a buy of the base pays
+#:     (IBKR IDEALPRO's BASE.QUOTE convention, as `CHFZAR` conid 208558349 is
+#:     quoted): CHFSGD -> SGD, CHFZAR and MXNZAR -> ZAR, EURUSD -> USD;
+#:   * spot gold XAUUSD — USD, its quote currency;
+#:   * the two Kraken pairs — USD, their quote currency. Kraken's ACCOUNT is
+#:     unread (`account_conversion.ACCOUNTS`), so nothing is charged there yet.
+LISTING_CURRENCY = {
+    "ISUS": "GBP",
+    "AMD.US": "USD", "CHRW.US": "USD", "AIQUY.US": "USD", "ATEYY.US": "USD",
+    "SPY.US": "USD",
+    "CHFSGD.FOREX": "SGD", "CHFZAR.FOREX": "ZAR", "MXNZAR.FOREX": "ZAR",
+    "EURUSD.FOREX": "USD", "XAUUSD.FOREX": "USD",
+    "BTC-USD": "USD", "XRP-USD": "USD",
+}
+
+
+def listing_currency_of(s) -> str:
+    """The schedule's declared listing currency, else the instrument's row in
+    `LISTING_CURRENCY`, else "" (UNDECLARED: the leg is not charged and says so)."""
+    return s.listing_currency or LISTING_CURRENCY.get(s.instrument_id, "")
+
+
 def _key(s) -> tuple:
     return (s.instrument_id, s.venue, s.account_class, s.schedule_id, s.version)
 
@@ -789,7 +834,12 @@ class CostRegistry:
                 side: str, size_usd: float, as_of_timestamp: date,
                 purification_required: bool = False,
                 known_by: Optional[date] = None,
-                share_price_usd: Optional[float] = None) -> RegistryCostEstimate:
+                share_price_usd: Optional[float] = None,
+                held_listing_usd: Optional[float] = None) -> RegistryCostEstimate:
+        """`held_listing_usd` (F93): a balance already held in the listing
+        currency, in USD. None means UNKNOWN and a buy is charged its whole
+        conversion - the upper bound, and what every caller without a live
+        balance (creation, T2, a backtest) must read."""
         if side not in ("BUY", "SELL_TO_CLOSE"):
             raise CostRegistryMisuse(
                 f"side must be BUY or SELL_TO_CLOSE, got {side!r}. "
@@ -896,15 +946,35 @@ class CostRegistry:
                 leg = parts["commission"].bps - sch.commission_bps + tier.point_bps
             parts["commission"] = Amount(leg, tier.exposure_bps)
 
+        # `F93` / `CL-330` (2026-10-26): THE CONVERSION IS THE ACCOUNT'S, computed
+        # here at the order's size by the one function that owns it - never a
+        # rate on the schedule (a flat bps is right at one size only, and the
+        # USD 2.00 minimum is most of it at GBP 1,000). A schedule still setting
+        # the old field would be a second owner of one cost: refused (R-002).
+        if sch.fx_conversion_bps:
+            raise CostRegistryMisuse(
+                f"{sch.schedule_id}@{sch.version} sets fx_conversion_bps="
+                f"{sch.fx_conversion_bps}; the conversion is computed from the "
+                "account (account_conversion.leg), and a schedule rate beside it "
+                "would charge it twice (F93)")
+        from adaptive_apex.execution import account_conversion
+        conv = account_conversion.leg(
+            venue=sch.venue, account_class=sch.account_class,
+            listing_currency=listing_currency_of(sch), asset_class=sch.asset_class,
+            side=side, size_usd=size_usd, known_by=known_by,
+            held_listing_usd=held_listing_usd)
+        parts["fx_conversion"] = Amount(conv.bps, conv.band_bps)
+        gaps = tuple(sch.stated_gaps) + ((conv.gap,) if conv.gap else ())
+
         est = RegistryCostEstimate(
-            **parts, tier=tier,
+            **parts, tier=tier, conversion=conv,
             purification=PURIFICATION_UNRESOLVED if purification_required else None,
             schedule_id=sch.schedule_id, schedule_version=sch.version,
             venue=sch.venue, instrument_id=sch.instrument_id,
             account_class=sch.account_class, liquidity_role=sch.liquidity_role,
             effective_from=sch.effective_from, recorded_at=sch.recorded_at,
             as_of=as_of, resolved_at=known_by, side=side, size_usd=size_usd,
-            stated_gaps=tuple(sch.stated_gaps), corrects=tuple(sch.corrects),
+            stated_gaps=gaps, corrects=tuple(sch.corrects),
         )
         self._lookups.append({
             "schedule": f"{sch.schedule_id}@{sch.version}", "as_of": as_of,

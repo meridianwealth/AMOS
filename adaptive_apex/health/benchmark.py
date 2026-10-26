@@ -1037,6 +1037,12 @@ FAULT_CLASS: Dict[str, str] = {
     # a bare root-level citation reads MISSING: the slash-less branch resolves
     # through the code roots only
     "CL-397": "K05",
+    # the Kraken account's conversion leg is a constant 0 for want of its
+    # currency record (F93 build)
+    "CL-398": "K02",
+    # the ISUS measured gaps are a string where the registry's type and
+    # readers mean a tuple (F93 build)
+    "CL-399": "K05",
     # a basket hold's judged row is written to the bucket-verdict record and
     # no tester stage reads it
     "CL-401": "K07",

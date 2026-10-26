@@ -295,8 +295,9 @@ def inv_minimum():
         cond = sum((2.0 if side == "BOTH" else 1.0) * bps
                    for _n, bps, side, _c in _TABLE[ex].conditional)
         want = 2.0 * max(f.rate_bps, mb) + 2.0 * f.levies_bps_side + cond
-        if cl.CHARGE_FX_CONVERSION:
-            want += cl._fx_conversion_round_trip_bps(AS_OF, 200.0)
+        # F93 / CL-330 (2026-10-26): `CHARGE_FX_CONVERSION` is retired; the
+        # derivation is a FEE figure and never adds the conversion, which is
+        # charged once per cell by `cell_cost.conversion_for_cell`.
         if abs(d.round_trip * 1e4 - max(want, 0.0)) > 1e-6:
             bad.append(f"{ex}: {d.round_trip * 1e4:.4f} vs {want:.4f}")
     return not bad, f"the minimum's arithmetic at USD 200 reproduces on every rate exchange; off: {bad}"

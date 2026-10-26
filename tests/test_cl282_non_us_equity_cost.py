@@ -73,17 +73,22 @@ def test_HK_floor_and_charge_by_hand(tmp_path):
     assert "VERIFY" not in d.basis and "READ FROM IBKR'S OWN PAGE" in d.basis
 
 
-def test_the_conversion_is_printed_and_charged_only_on_the_switch(tmp_path, monkeypatch):
-    off = cl.derive_non_us_equity("0005.HK", as_of=AS_OF, equity_rt=CONST,
-                                  cache_dir=str(tmp_path))
-    assert cl.CHARGE_FX_CONVERSION is False
-    assert "is NOT charged" in off.basis and "R-CL282-2" in off.basis
-    monkeypatch.setattr(cl, "CHARGE_FX_CONVERSION", True)
-    on = cl.derive_non_us_equity("0005.HK", as_of=AS_OF, equity_rt=CONST,
-                                 cache_dir=str(tmp_path))
+def test_the_conversion_is_printed_and_never_charged_inside_the_derivation(tmp_path):
+    """RE-POINTED 2026-10-26 (F93 / CL-330, ruling 838, prod-7a). This test
+    pinned R-CL282-2: a `CHARGE_FX_CONVERSION` flag, False, that could flip
+    the derivation ALONE. Ruling 838 charges the conversion in creation AND the
+    registry in one act, so the flag is retired (a switch for creation alone is
+    the disagreement R-CL282-2 existed to prevent). The derivation stays a FEE
+    figure - the cell's conversion is charged once, by
+    `cell_cost.conversion_for_cell`, for every source - and still prints the
+    explicit-route reference figure, which is unchanged."""
+    d = cl.derive_non_us_equity("0005.HK", as_of=AS_OF, equity_rt=CONST,
+                                cache_dir=str(tmp_path))
+    assert not hasattr(cl, "CHARGE_FX_CONVERSION")
+    assert "is NOT charged here" in d.basis and "conversion_for_cell" in d.basis
     conv = cl._fx_conversion_round_trip_bps(AS_OF, cl.CREATION_NOTIONAL_USD)
     assert conv == pytest.approx(8.0, abs=1e-9)   # max(USD 2, 0.2 bps) at USD 5,000, two legs
-    assert (on.round_trip - off.round_trip) * 1e4 == pytest.approx(conv, abs=1e-9)
+    assert f"{conv:.2f} bps" in d.basis
 
 
 def test_KO_minimum_binds_at_the_a_priori_won_rate(tmp_path):
