@@ -1010,6 +1010,12 @@ FAULT_CLASS: Dict[str, str] = {
     # a ruled-by matcher that does not read negation: a matching rule, no
     # store
     "CL-394": "K00:design",
+    # a ruled void the T2 sizer and other registry readers do not read: plant
+    # a voided id and see T2 size it
+    "CL-395": "K09",
+    # g4's book_size exceeds measured plus unmeasured pairs: plant a member
+    # with < 60 shared dates
+    "CL-396": "K15",
     # the paper-test decision log holds rows no paper run made: test rows and
     # run rows in one record (CL-378 polluter census)
     "CL-386": "K05",
