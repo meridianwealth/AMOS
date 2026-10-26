@@ -817,7 +817,7 @@ CLUSTERS = (
     Cluster(
         key="F45-CITATION-ARTIFACTS-PATH",
         mechanism="`citation_check.unresolvable_paths` reports a span as naming no file whenever `resolve_code_path` (code roots only) returns None, so a tracked `.py` under `artifacts/` reads as missing",
-        rows=("145",),
+        rows=("145", "397"),
         files=("adaptive_apex/governance/citation_check.py",),
         tier=3,
         note="Diagnosed by -10, verified and logged by the F41 session (whose file it is). A CHECK repair under R3, its own act. Narrowest fix: `unresolvable_paths` asks whether the file EXISTS (tracked), leaving `resolve_code_path`'s code-root scope for `_code_paths` and `done_index.py` untouched.",

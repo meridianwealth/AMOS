@@ -1034,6 +1034,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the store guard reads a store path by its spelling (8.3, admin share,
     # long-path UNC), not by the file Windows opens
     "CL-392": "K05",
+    # a bare root-level citation reads MISSING: the slash-less branch resolves
+    # through the code roots only
+    "CL-397": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
