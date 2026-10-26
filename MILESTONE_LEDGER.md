@@ -90283,3 +90283,16 @@ LEFTOVERS: a full forgery made before the first anchoring night passes the adopt
 
 RULINGS: R-F109-4 RATIFIED by Hussain, *"yes"* (--interim bypasses neither the authority nor the digest); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 907 — F109 CL-367 R-F109-5 RATIFIED by Hussain: a release built before F109 cannot be adopted without a rebuild; all five F109 provisionals now ratified (session amos-assistant presenting prod-c5's provisional; 2026-10-26)
+
+**What was presented.** R-F109-5, IN FORCE since addendum 888: `adopt` refuses a release with no build record on the release-acts chain, because the digest check has nothing to compare it against; a release built before F109 must be rebuilt. Consequence: the current release r20261017-556c49d cannot be re-adopted as it stands; it keeps running, and a rollback is never refused (R-F109-1). Alternative: let a release with no build record through, which leaves the digest check with a hole. Recommendation: as built. Stated to him: the cost of rebuilding the live release was not measured by the simulation and is my reading.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-F109-5 RATIFIED as built; no code change. All five F109 provisionals (R-F109-1 in 903, R-F109-2 in 904, R-F109-3 in 905, R-F109-4 in 906, and this entry) are now ratified. Known gap stands: until a new release is built, adopted and cut over, the scheduled task stays on the old release; the cutover of the scheduled task is his act.
+
+LEFTOVERS: the current release cannot be re-adopted until rebuilt — `LIMIT — deliberate, by the ruled consequence; the cutover is Hussain's`
+
+RULINGS: R-F109-5 RATIFIED by Hussain, *"yes"* (a release built before F109 needs a rebuild); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
