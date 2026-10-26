@@ -90357,3 +90357,17 @@ LEFTOVERS:
 - the selected test files keep the old rule — `LIMIT — a test file is code and never a ruled live store`
 
 FILES: `adaptive_apex/governance/handoff_check.py`, `adaptive_apex/governance/gate_report.py`, `tests/test_f91_session_accountability.py`, `scripts/mc_cl400_live_store_head.py`, `research/R-CL400-live-store-head.md`, `artifacts/mc_f91_session_accountability/preregistration_addendum15.md`, `artifacts/mc_f91_session_accountability/run_gate_cl400.json`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`; vault `05-build/open-items.md`.
+
+## Addendum 911 — F15 CL-75 R-F15-1 RATIFIED by Hussain: the leave-one-out bar is 0.5, "the rest carry at least half" (session amos-assistant presenting prod-f7's provisional; 2026-10-26)
+
+**What was presented.** R-F15-1, IN FORCE since addendum 892: a bucket verdict's leave-one-out bar is 0.5, the words of CL-75 ("the rest carry at least half"). Alternative: another bar (0.3, 0.4, 0.6 or 0.7). Break test (scripts/mc_f15_premium_bucket_route.py, rule R-B, seeds 20261026 and 7, records under artifacts/mc_f15_premium_bucket_route/): no bar raised single-name power by 0.10 significantly without raising bucket-wide flags. Re-read by me from the committed gate records on his request, at 750 bars, base world: a one-star basket is caught 47 to 49 percent at 0.5, 50 to 53 at 0.6 and 51 to 54 at 0.7, against 29 to 30 at 0.3; a real half-wide basket is wrongly flagged 0.1 to 0.3 percent at 0.5, 1.1 to 1.3 at 0.6 and 3.4 to 4.1 at 0.7. I did not re-run the gate. Recommendation: 0.5. Re-put to him in plain terms and as a restated question twice; the answer below is to the last restatement.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-F15-1 RATIFIED as built; no code change. Stated to him and standing: 0.5 is chosen a priori (no source gives a principled cutoff) and the simulation shows only that no tested bar beats it; the check catches only about half of one-star baskets at any bar, so the bar is not the limiting factor and the remaining screen is the hold nominator's own test on the basket, whose catch rate of the missed ones is unmeasured. A passing bucket is a basket with no paper route yet (CL-401). R-F15-2 and R-F15-3 remain in force, awaiting presentation.
+
+LEFTOVERS: the leave-one-out check misses about half of one-star baskets at any bar — `LIMIT — measured, the bar is not the lever`
+LEFTOVERS: how many missed one-star baskets the hold nominator stops is unmeasured — `LIMIT — owed to a later measurement`
+
+RULINGS: R-F15-1 RATIFIED by Hussain, *"yes"* (leave-one-out bar 0.5); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
