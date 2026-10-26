@@ -866,7 +866,9 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "f0f5b2ecae4a3915b66c1ec17e93583e42e73d65"~~   # its pin, struck 2026-10-26 by the F27 / CL-380 + CL-402 fold below
 #: ~~UNFOLDED_CL_BASELINE = 44~~   # 2026-10-26 by the F27 / CL-380 + CL-402 fold (prod-49, addendum 897; -2: CL-380 and CL-402 folded onto L25 CR-FAULT-INTAKE) MEASURED with tools/ratchet_pin.py at vault f0f5b2e: left CL-380, CL-402, arrived none
 #: ~~UNFOLDED_CL_VAULT = "f0f5b2ecae4a3915b66c1ec17e93583e42e73d65"~~   # its pin, struck 2026-10-26 by the F93 rebuild after ruling 908 below
-UNFOLDED_CL_BASELINE = 45   # 2026-10-26 by the F93 rebuild after ruling 908 (prod-7a; +1: CL-403 logged OPEN through the door, AutoFX's coverage of an fx-cross or metal buy, Needs a ruling YES) MEASURED with tools/ratchet_pin.py at vault 272dc51: left none, arrived CL-403
+#: ~~UNFOLDED_CL_BASELINE = 45~~   # 2026-10-26 by the F93 rebuild after ruling 908 (prod-7a; +1: CL-403 logged OPEN through the door, AutoFX's coverage of an fx-cross or metal buy, Needs a ruling YES) MEASURED with tools/ratchet_pin.py at vault 272dc51: left none, arrived CL-403
+#: ~~UNFOLDED_CL_VAULT = "272dc51c855df5cbd89e98153025e9e53e6f99b9"~~   # its pin, struck 2026-10-26 by the F91 / CL-400 fold below
+UNFOLDED_CL_BASELINE = 44   # 2026-10-26 by the F91 / CL-400 fold (prod-18; -1: CL-400 folded onto L72 CR-SESSION-ACCOUNTABILITY) MEASURED with tools/ratchet_pin.py at vault 272dc51: left CL-400, arrived none
 UNFOLDED_CL_VAULT = "272dc51c855df5cbd89e98153025e9e53e6f99b9"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -1719,6 +1721,7 @@ FOLDED_CL_IDS = frozenset({
     "392",    # L48 CR-HARNESS-HYGIENE - the suite's store guard reads a write by the identity of its folders, not its spelling (F22 ninth fold, prod-2f, 2026-10-26)
     "390",    # L49 CR-ARTIFACT-RECORDS - the census reads a declaration key through one resolver, so a root writer can be declared (F66, prod-07, addendum 881)
     "388",    # L72 CR-SESSION-ACCOUNTABILITY - row_moved moves one row's accountability between clusters, so a ruled re-cluster no longer leaves the old cluster unclosable (F91, prod-18, 2026-10-26)
+    "400",    # L72 CR-SESSION-ACCOUNTABILITY - the hand-off verifier reads a ruled live store LIVE and names it, never "not at HEAD" (F91 / CL-400, prod-18, 2026-10-26)
     "369",    # L23 CR-LIVE-PATH-RESIDUE - the lock, switch, journal and state resolve under the code's own live root; orders only from the registered live root (F105, prod-8a, addendum 865)
     "373",    # L23 CR-LIVE-PATH-RESIDUE - paper: no credential, no order method, its own switch and lock (F105, prod-8a, addendum 865)
     "374",    # L23 CR-LIVE-PATH-RESIDUE - the probe's live leg refuses off the registered root and holds the account lock (F105, prod-8a, addendum 865)

@@ -1927,6 +1927,10 @@ CL_DISPOSITION: dict = {
     # F91 (2026-10-26, prod-18): CL-388 FIXED - the assignments ledger's
     # `row_moved` moves ONE row's accountability between clusters (18fdebb)
     "388": "CR-SESSION-ACCOUNTABILITY",
+    # F91 (2026-10-26, prod-18): CL-400 FIXED - the hand-off verifier leaves a
+    # live store the CL-167 ruling took out of git out of its HEAD reading
+    # (classified, untracked AND ignored) and names it (5c95a09)
+    "400": "CR-SESSION-ACCOUNTABILITY",
     # F105 MONEY-PATH-ROOT-ANCHOR (2026-10-23, prod-8a, addendum 865): the
     # money path's singletons resolve under the code's own live root, an order
     # goes out only from the machine's registered live root, paper is its own

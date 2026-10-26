@@ -90312,3 +90312,48 @@ LEFTOVERS: the account's autoFx field reads false against his statement that Aut
 
 RULINGS: R-F93-1 RULED by Hussain, *"yes"* (the IBKR route is AutoFX; AutoFX's 3 bps is charged on a buy; the larger-of-two rule is replaced); a rebuild is raised to prod-7a.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 910 — F91 `SESSION-ACCOUNTABILITY`: CL-400 FIXED and folded onto `L72 CR-SESSION-ACCOUNTABILITY` — **the hand-off verifier no longer reads a live store the CL-167 ruling took out of git as "not at HEAD"; 7 such stores were making their clusters' closes unpassable (F03 the one found); CL-402 logged into F27 on the way** (session adaptive-apex-oneclick-prod-18; F91 re-handed by amos-assistant; 2026-10-26)
+
+**The gap, named before the build (R3).** CL-400 was logged by prod-8a, closing F03, and reached this session when F91 was re-handed. `handoff_check.files_at_head` appended every existing untracked path to `differ`. Since CL-167 (2026-10-12) a live store under `data/` is out of git by ruling, so it can never be at HEAD. Any cluster listing one read T BAD forever, and the only way round it was editing the cluster's files to suit the check, which R3 forbids.
+
+**Measured on our own tree** at HEAD 3172344b: 8 of 113 clusters name 10 files under `data/`.
+- 7 are ruled live stores. For each, `live_stores.leaves_git` is true, `git check-ignore` exits 0, the file is untracked, and it is present. Every one of these made its cluster's close unpassable.
+- 3 are W write-once files, tracked and unchanged. They were read correctly already.
+
+**Graded research** (`research/R-CL400-live-store-head.md`).
+- **Decided on A: git's own specification.** `gitignore(5)` says "Files already tracked by Git are not affected". `git-check-ignore(1)` gives exit 0 for ignored, 1 for not ignored, 128 for fatal. That is the tool's specification, not a paper, and it was verified on this repository.
+- **The contrary A source: Luo et al., FSE 2014.** Tests that depend on resources outside the code under test are a named cause of flaky outcomes. A reading that leans on live data is not a pure function of HEAD, so the store is NAMED, never dropped silently. The live-reading tests already run in CL-378's declared lane.
+
+**Built** (repo 5c95a09).
+- **`adaptive_apex/governance/handoff_check.py`.**
+  - `out_of_git_by_ruling` holds only when all three of these hold: the estate's classifier says the file leaves git, git does not track it, and git ignores it. Exit 1 and exit 128 read as NOT ignored, so a failure can only make a file differ.
+  - `files_at_head` leaves such a path out and collects it.
+  - `verify` names each one on T's detail and in the verdict (`live_stores`).
+  - A tracked store, an unignored one (CL-237 drift) and an ignored non-store are compared as before.
+- **`adaptive_apex/governance/gate_report.py`:** `NON_RECORD_SITES` declares the gate's three planted-repository write sites, each read before it was declared.
+
+**Simulated.** `scripts/mc_cl400_live_store_head.py` is GREEN against pre-registration addendum 15 (sha1 e0b2c282), written before the code. Record: `artifacts/mc_f91_session_accountability/run_gate_cl400.json`.
+- The exhaustive P1-P8 matrix was run on real temporary repositories, and every plant read as registered.
+- Both mutants were caught. Dropping the ignore leg breaks P2 and P8; dropping the class leg breaks P4 and P5.
+- P1 reads RED on HEAD's own rule, read from b1557241.
+- The live leg leaves out exactly the 7 stores, and the 3 W files read the same.
+- The T leg reads at HEAD and names the store.
+- `tests/test_f91_session_accountability.py` gains 6 tests (`test_cl400_*`): 124 collected, 124 passed.
+
+**Found on the way, logged through the door: CL-402**, into F27 (K05), inheriting prod-49. The door tests planted the vault at the ratchet pin but copied the live `benchmark.py`, so every fault logged after the pin turned `test_concurrent_doors_issue_distinct_contiguous_ids_and_lose_no_line` red at HEAD. That test red F91's first close. prod-49 has since FIXED it (repo 096c389, vault 44c155a).
+
+**R3 re-score:** no scenario module reads the hand-off verifier, so there is nothing to re-score.
+
+**Fold.**
+- CL-400: Status ~~OPEN~~ FIXED 2026-10-26 in 5c95a09, folded onto `CR-SESSION-ACCOUNTABILITY` (row L72, vault 8b2f6ad).
+- `CL_DISPOSITION["400"]`; `FOLDED_CL_IDS` gains "400".
+- `UNFOLDED_CL_BASELINE` 45 -> 44, MEASURED with `tools/ratchet_pin.py` at vault 272dc51: left CL-400, arrived none; prod-7a's 45 pair struck.
+
+RULINGS: none. Nothing was self-resolved: the rule restates the CL-167 ruling and git's documented behaviour, and decides nothing new.
+
+LEFTOVERS:
+- a cluster's live store is read LIVE, never at HEAD — `LIMIT — named on T and in the verdict; not reproducible from the commit, which is CL-378's lane limit estate-wide`
+- the selected test files keep the old rule — `LIMIT — a test file is code and never a ruled live store`
+
+FILES: `adaptive_apex/governance/handoff_check.py`, `adaptive_apex/governance/gate_report.py`, `tests/test_f91_session_accountability.py`, `scripts/mc_cl400_live_store_head.py`, `research/R-CL400-live-store-head.md`, `artifacts/mc_f91_session_accountability/preregistration_addendum15.md`, `artifacts/mc_f91_session_accountability/run_gate_cl400.json`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`; vault `05-build/open-items.md`.
