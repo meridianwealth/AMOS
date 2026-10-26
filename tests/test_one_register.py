@@ -856,8 +856,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "ad37fa665985d3bdeecda45d9be5c7fe187fd9fd"~~   # its pin, struck 2026-10-26 by the F22 ninth fold below
 #: ~~UNFOLDED_CL_BASELINE = 47~~   # 2026-10-26 by the F22 ninth fold (prod-2f, addendum 885; -1 +5: CL-392 folded onto L48 CR-HARNESS-HYGIENE; CL-393, CL-394 (prod-c5), CL-395, CL-396 (prod-8a) and CL-397 (prod-07) logged OPEN since the pin) MEASURED with tools/ratchet_pin.py at vault 9ea88d6, with the fold's own disposition present
 #: ~~UNFOLDED_CL_VAULT = "9ea88d65e1b24f5d130425653e989c731f03d282"~~   # its pin, struck 2026-10-26 by the F03 / CL-308 fold below
-UNFOLDED_CL_BASELINE = 46   # 2026-10-26 by the F03 / CL-308 fold (prod-8a, addendum 884; -1: CL-308 folded onto L53 CR-DATA-GATE) MEASURED with tools/ratchet_pin.py at vault 4addfc8: left CL-308, arrived none
-UNFOLDED_CL_VAULT = "4addfc8a61413ab9c1bf970a1aed7d9ed140aa2b"
+#: ~~UNFOLDED_CL_BASELINE = 46~~   # 2026-10-26 by the F03 / CL-308 fold (prod-8a, addendum 884; -1: CL-308 folded onto L53 CR-DATA-GATE) MEASURED with tools/ratchet_pin.py at vault 4addfc8: left CL-308, arrived none
+#: ~~UNFOLDED_CL_VAULT = "4addfc8a61413ab9c1bf970a1aed7d9ed140aa2b"~~   # its pin, struck 2026-10-26 by the F109 fold below
+UNFOLDED_CL_BASELINE = 45   # 2026-10-26 by the F109 / CL-367 fold (prod-c5, addendum 888; -1: CL-367 folded onto L85 CR-ADOPT-AUTHORITY) MEASURED with tools/ratchet_pin.py at vault 32ddb53: left CL-367, arrived none
+UNFOLDED_CL_VAULT = "32ddb53ab574ea5991edfbc9ebc9344c7bf76d9d"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1719,6 +1721,7 @@ FOLDED_CL_IDS = frozenset({
     "379",    # L83 CR-ENVIRONMENT-PINS - the release records, pins and reads its interpreter and packages (F108, prod-f7, addendum 878)
     "378",    # L84 CR-SEALED-SUITE - the live-store write boundary, the two declared lanes, the sealed run (F106, prod-18, addendum 879)
     "308",    # L53 CR-DATA-GATE - the held book excludes every voided strategy and drops the returns station 1's defects made (F03, prod-8a, addendum 884)
+    "367",    # L85 CR-ADOPT-AUTHORITY - adopt stands on a committed ruling naming the release and the stamp digest its build recorded (F109, prod-c5, addendum 888)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

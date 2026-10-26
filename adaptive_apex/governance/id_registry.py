@@ -1966,6 +1966,11 @@ CL_DISPOSITION: dict = {
     # 882): CL-308 FOLDED onto L53 - the held book excludes every voided
     # strategy and drops the returns station 1's defects made (R-CL308-1).
     "308": "CR-DATA-GATE",
+    # F109 ADOPT-AUTHORITY (2026-10-26, prod-c5, addendum 888; option A RULED
+    # in 874): CL-367 FOLDED onto L85 - adopt stands on a committed ruling
+    # naming the release and on the stamp digest its build recorded; every
+    # act is on the release-acts chain the nightly reads.
+    "367": "CR-ADOPT-AUTHORITY",
 }
 
 

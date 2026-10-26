@@ -1356,3 +1356,12 @@ reported by prod-2f the same day. It was re-spelled in place, not struck,
 because that test reads struck text too: the manifest now "declares, by
 name, every test that reads live store content". The claim did not change;
 how many there are is answered by the manifest itself.
+
+*Dated addition, 2026-10-26 (append, not a table edit; F109 / CL-367, option A
+RULED in ledger addendum 874, built under ledger addendum 888,
+session prod-c5):* one pointer, per this file's rules, and a change to how
+`tools/release.py`'s `adopt` is invoked.
+
+| Question | Where the answer lives |
+|---|---|
+| **Who may adopt or roll back the live code, on what authority, and was the gate verdict it stands on the one its build recorded?** | `adaptive_apex/governance/adopt_authority.py`, called by `tools/release.py`: `adopt --by` is the AUTHORITY, never a name — `ADD-N`, a ruling id the COMMITTED ledger records RULED or RATIFIED by Hussain, or an approving rulings ticket — and its addendum or ticket must NAME the release or its commit; `--session` is who typed it. `adopt` also refuses a stamp whose digest differs from the one `build` recorded on the release-acts chain (`data/governance/release_acts.jsonl`, the receipt chain's format on its own locked file, genesis first), and a release with no build record — rebuild it. `--interim` bypasses the gate's PASS and the environment pins, never the authority or the digest. `rollback` is break-glass: read, recorded, never refused. The nightly `HC.release.authority` (`adaptive_apex/health/release_authority.py`, shadow) names every act with no matching ruling and every place the state, the chain, the `current` junction and the stamps disagree, and anchors the chain head each night. **Detected, not prevented**: one account runs everything. The gate is `scripts/mc_f109_adopt_authority.py`; read `research/R-F109-adopt-authority.md` §4 before trusting a reading here — the first form of its forgery scenario would have hidden the gap it measures |
