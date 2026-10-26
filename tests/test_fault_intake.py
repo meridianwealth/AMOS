@@ -56,7 +56,12 @@ def estate(tmp_path):
     from adaptive_apex.governance.vault_path import committed_bytes
     from tests.test_one_register import UNFOLDED_CL_VAULT as pin
     v.write_bytes(committed_bytes(Path(FI.VAULT_LOG_REL).as_posix(), pin, VAULT_LOG.parents[1]))
-    b.write_bytes(BENCH.read_bytes())
+    # CL-402: the benchmark copy is the LIVE file, so it may class ids the
+    # pinned log has not issued; the copy drops them, or every planted door
+    # refuses its next id as already classed until the next re-pin
+    b.write_text(FI.classes_ahead_dropped(BENCH.read_text(encoding="utf-8"),
+                                          v.read_text(encoding="utf-8"))[0],
+                 encoding="utf-8", newline="")
     c.write_bytes(CLUSTERS.read_bytes())
     # F91 / CL-305: every row has an owner, so the planted estate carries its
     # own assignments ledger with F27 OPEN — never the live one.
@@ -160,6 +165,29 @@ def test_the_live_withdrawn_ids_were_issued_to_no_row():
     assert withdrawn and not (withdrawn & issued)
     assert all(reason.strip() for reason in FI.WITHDRAWN_FAULT_IDS.values())
     assert max(withdrawn) < max(issued)
+
+
+def test_a_class_ahead_of_the_pinned_log_is_dropped_from_the_copy_and_the_door_issues(estate):
+    """CL-402. PLANT: the estate's benchmark copy classes the id the pinned log
+    would issue next, as a live benchmark does once a peer's door call lands
+    after the pin; the door refuses that id, which is the defect. TWIN: the
+    same text through `classes_ahead_dropped` drops exactly that line and the
+    door issues the id. Every other line of the copy is kept."""
+    log = estate["vault"].read_text(encoding="utf-8")
+    nxt = FI.next_id(log)
+    clean = estate["benchmark"].read_text(encoding="utf-8")
+    planted = FI.add_fault_class(clean, f"CL-{nxt}", "K05", "planted ahead of the pin")
+    estate["benchmark"].write_text(planted, encoding="utf-8", newline="")
+    with pytest.raises(FI.IntakeRefused, match=f"CL-{nxt} already has a FAULT_CLASS entry"):
+        _run(estate, healthy())
+    kept, dropped = FI.classes_ahead_dropped(planted, log)
+    assert dropped == [nxt]
+    assert [l for l in kept.split("\n") if f'"CL-{nxt}":' not in l] == kept.split("\n")
+    assert set(planted.split("\n")) - set(kept.split("\n")) == {f'    "CL-{nxt}": "K05",'}
+    assert FI.classes_ahead_dropped(kept, log) == (kept, [])
+    estate["benchmark"].write_text(kept, encoding="utf-8", newline="")
+    assert _run(estate, healthy()) == 0
+    assert f"| **CL-{nxt}** |" in estate["vault"].read_text(encoding="utf-8")
 
 
 def test_an_insert_changes_no_other_line_and_a_tamper_is_refused(estate):

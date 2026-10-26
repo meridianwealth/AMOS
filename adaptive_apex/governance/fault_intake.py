@@ -516,6 +516,25 @@ def next_id(text: str, withdrawn: Dict[str, str] = WITHDRAWN_FAULT_IDS) -> int:
     return (max(used) if used else 0) + 1
 
 
+def classes_ahead_dropped(bench_text: str, log_text: str) -> Tuple[str, List[int]]:
+    """`benchmark.py` source without the `FAULT_CLASS` lines for ids the log
+    `log_text` has not issued, and the ids dropped — for a COPY of an estate
+    whose log was taken at an earlier moment than its benchmark (a pinned
+    register beside a live benchmark; a peer's door call lands its class lines
+    before its vault row). The door's one write-time refusal on such an id is
+    *"CL-n already has a FAULT_CLASS entry"*, so without this a copied estate
+    refuses every planted row (CL-402; the gate's own estate, CL-380). The
+    live file is never this function's to change: it reads and returns text."""
+    start = next_id(log_text)
+    ahead = sorted(int(n) for n in re.findall(r'(?m)^\s*"CL-(\d+)":', bench_text)
+                   if int(n) >= start)
+    if not ahead:
+        return bench_text, []
+    return (re.sub(r'(?m)^\s*"CL-(\d+)":[^\n]*\n',
+                   lambda m: "" if int(m.group(1)) >= start else m.group(0), bench_text),
+            ahead)
+
+
 def id_space_problems(parsed: Sequence[int], carried: Sequence[int],
                       withdrawn: Dict[str, str] = WITHDRAWN_FAULT_IDS) -> List[str]:
     """What is wrong with the fault-id space, or [] — the repaired contiguity

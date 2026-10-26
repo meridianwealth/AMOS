@@ -173,16 +173,13 @@ def drop_classes_ahead(e: dict) -> list:
     (repo side first, by protocol), so a live benchmark copy may carry classes
     for ids this estate's log copy has not issued, and every planted door then
     refuses ("CL-367 already has a FAULT_CLASS entry" - the CL-363 legs'
-    fourth run). The COPY drops them; the live file is never touched. Returns
-    the ids dropped."""
-    start = FI.next_id(e["vault"].read_text(encoding="utf-8"))
-    bench = e["benchmark"].read_text(encoding="utf-8")
-    ahead = sorted(int(n) for n in re.findall(r'(?m)^\s*"CL-(\d+)":', bench)
-                   if int(n) >= start)
+    fourth run). The COPY drops them through the door module's one helper
+    (`fault_intake.classes_ahead_dropped`, CL-402, shared with the tests'
+    estate); the live file is never touched. Returns the ids dropped."""
+    kept, ahead = FI.classes_ahead_dropped(e["benchmark"].read_text(encoding="utf-8"),
+                                           e["vault"].read_text(encoding="utf-8"))
     if ahead:
-        bench = re.sub(r'(?m)^\s*"CL-(\d+)":[^\n]*\n',
-                       lambda m: "" if int(m.group(1)) >= start else m.group(0), bench)
-        cl363_put(e["benchmark"], bench.encode("utf-8"))
+        cl363_put(e["benchmark"], kept.encode("utf-8"))
     return ahead
 
 
