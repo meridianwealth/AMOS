@@ -1185,7 +1185,7 @@ CLUSTERS = (
     Cluster(
         key="F93-FX-CONVERSION-UNCHARGED",
         mechanism="no cost source charges the currency conversion a trade outside the account's base currency pays",
-        rows=("330", "398"),
+        rows=("330", "398", "403"),
         files=("adaptive_apex/execution/cost_registry.py", "adaptive_apex/research/cell_cost.py"),
         tier=2,
         note="Found by F82 / CL-282 (prod-e0, 2026-10-19); R-CL282-2 holds creation consistent with the registry until this is ruled. The ruling is the account's currency practice; the build is one registry leg plus the creation switch. DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: F10 is creation's cost route; this is a leg missing from the registry itself; F81-US-EQUITY-SPREAD-POINT: F81 is the US spread point; F82-NON-US-EQUITY-COST: F82 derives non-US commissions and taxes; the conversion gap is estate-wide, US names included.",

@@ -1052,6 +1052,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a planted estate pins the vault at the ratchet but copies the live
     # benchmark: two owners of one moment disagree
     "CL-402": "K05",
+    # AutoFX's coverage by asset class lives at the venue; no copy of the
+    # stores can show it (F93 rebuild after ruling 908)
+    "CL-403": "K00:venue",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -864,8 +864,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "8b2f6ad7f906f06325a26cfe3e18425f26189584"~~   # its pin, struck 2026-10-26 by the F15 fold below
 #: ~~UNFOLDED_CL_BASELINE = 46~~   # 2026-10-26 by the F15 PREMIUM-AND-BUCKET-ROUTE fold (prod-f7, addendum 892; -3: CL-46, CL-74 and CL-75 folded onto L87 CR-PREMIUM-AND-BUCKET-ROUTE) MEASURED with tools/ratchet_pin.py at vault f0f5b2e: left CL-46, CL-74, CL-75, arrived none
 #: ~~UNFOLDED_CL_VAULT = "f0f5b2ecae4a3915b66c1ec17e93583e42e73d65"~~   # its pin, struck 2026-10-26 by the F27 / CL-380 + CL-402 fold below
-UNFOLDED_CL_BASELINE = 44   # 2026-10-26 by the F27 / CL-380 + CL-402 fold (prod-49, addendum 897; -2: CL-380 and CL-402 folded onto L25 CR-FAULT-INTAKE) MEASURED with tools/ratchet_pin.py at vault f0f5b2e: left CL-380, CL-402, arrived none
-UNFOLDED_CL_VAULT = "f0f5b2ecae4a3915b66c1ec17e93583e42e73d65"
+#: ~~UNFOLDED_CL_BASELINE = 44~~   # 2026-10-26 by the F27 / CL-380 + CL-402 fold (prod-49, addendum 897; -2: CL-380 and CL-402 folded onto L25 CR-FAULT-INTAKE) MEASURED with tools/ratchet_pin.py at vault f0f5b2e: left CL-380, CL-402, arrived none
+#: ~~UNFOLDED_CL_VAULT = "f0f5b2ecae4a3915b66c1ec17e93583e42e73d65"~~   # its pin, struck 2026-10-26 by the F93 rebuild after ruling 908 below
+UNFOLDED_CL_BASELINE = 45   # 2026-10-26 by the F93 rebuild after ruling 908 (prod-7a; +1: CL-403 logged OPEN through the door, AutoFX's coverage of an fx-cross or metal buy, Needs a ruling YES) MEASURED with tools/ratchet_pin.py at vault 272dc51: left none, arrived CL-403
+UNFOLDED_CL_VAULT = "272dc51c855df5cbd89e98153025e9e53e6f99b9"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
