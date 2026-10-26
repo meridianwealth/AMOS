@@ -89678,3 +89678,53 @@ LEFTOVERS:
 - the door test collides with other sessions' uncommitted FAULT_CLASS entries for CL-393 to CL-397 in the shared working copy — `LIMIT — not this build's lines; they pass once those entries land with their vault rows`
 
 FILES: `adaptive_apex/governance/assignments.py`, `adaptive_apex/governance/handoff_check.py`, `adaptive_apex/health/assignment_health.py`, `tools/assignments.py`, `tests/test_f91_session_accountability.py`, `scripts/mc_cl388_row_move.py`, `research/R-CL388-row-move.md`, `artifacts/mc_f91_session_accountability/preregistration_addendum13.md`, `artifacts/mc_f91_session_accountability/preregistration_addendum14.md`, `artifacts/mc_f91_session_accountability/run_gate_cl388.json`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `CLAUDE.md`; vault `05-build/open-items.md`.
+
+## Addendum 885 — F22 `HARNESS-HYGIENE`, ninth fold: CL-392 FIXED and folded onto `L48 CR-HARNESS-HYGIENE` — **the suite's live-store guard now reads a write it does not recognise by the identity of the folders it passes through, which every spelling of one folder shares; measured against Windows' own answer, the pre-fold guard let 151 of 239 store writes through (8.3 names, admin shares, junctions) and falsely refused 115, and the fix lets none through and refuses none falsely** (session adaptive-apex-oneclick-prod-2f, logged by this session in addendum 880 and owned through F22's assignment; 2026-10-26)
+
+**The gap (R3).** `adaptive_apex/governance/suite_store_guard.py` (CL-378) decided by comparing a written path's SPELLING with two spellings of each root (lexical and `realpath`). It missed four kinds of spelling, each measured reaching a live store unrefused:
+- an 8.3 short name (8.3 names are enabled on this C:);
+- an administrative share, by any name of the machine;
+- the long-path UNC form of that share, which `_norm`'s blind strip read as a relative `UNC\...` path;
+- a junction anywhere outside the roots.
+
+The same strip read `\\?\...\data.`, a different folder, as `data` (a false refusal).
+
+**What the fix does that the check does not require.**
+- The lexical test stays first and unchanged.
+- A write the spellings place outside every root is read by identity: `_by_identity` compares the `(st_dev, st_ino)` of its folder and of each folder above it with those of the roots and the carve-out. The first match decides; the carve-out (`data/health`, I02's) is met before `data`.
+- Each folder's answer is cached against the folder's own identity, so a folder replaced by a junction is read again.
+- A guarded write is reported under the root's own spelling, so exemptions, bytecode and lock rules read it as before.
+- The long-path strip follows CL-391's rule (`_unprefixed`).
+
+`realpath` was rejected. It resolves an 8.3 name but leaves an admin share as UNC (measured), and per-open `realpath` is the cost the guard's author ruled out.
+
+**Cost, measured** (3,000 writes outside the roots, HEAD against NEW, two runs):
+- into a known folder: 274 against 288 µs per write, then 274 against 271;
+- into a new folder: 437 against 472 µs, then 451 against 464.
+
+A first NEW that walked every level for a new folder cost +100 µs; caching each ancestor removed it.
+
+**The gate** is `scripts/mc_cl392_store_guard_spelling.py`; its record is filed under its own name in `artifacts/`, dated 2026-10-26.
+- **Method:** each drawn spelling is opened with no guard in a planted estate, and Windows' answer is read by where the file landed. OLD (pre-fold `167fdb40`) and NEW are each armed in their own child, because the guard's state is process-wide by design.
+- **Fixed seeds 20261026 and 7, 300 draws each:** OLD has 151 escapes (admin share 76, junction 39, 8.3 36) and 115 false refusals (all `data.`). **NEW has 0 escapes and 0 false refusals.** I1 to I4 are GREEN (4 of 4).
+- **Fresh seed 58213:** also GREEN.
+
+The research note `research/R-CL392-store-guard-spelling.md` §4 carries the break test.
+
+**Tests.** `tests/test_suite_store_guard.py`: 20 collected and 20 passed before, 23 and 23 after. The plant `test_plant_a_store_reached_by_another_spelling_is_refused`, the twin `test_twin_the_same_spellings_of_a_folder_outside_every_root_are_allowed` and `test_the_unprefixed_reading_strips_only_a_spelling_naming_the_same_file` are all RED on the pre-fold guard. The full suite with the new guard armed by the root conftest refused no test's write.
+
+**Fold.**
+- CL-392: Status FOLDED 2026-10-26 as `CR-HARNESS-HYGIENE` (row L48, this addendum), at vault 9ea88d6.
+- `CL_DISPOSITION["392"]`; `FOLDED_CL_IDS` gains "392".
+- The ratchet is the dated line at `UNFOLDED_CL_BASELINE`, 47, measured with `tools/ratchet_pin.py` at that vault commit: -1 for this fold, +5 for CL-393 to CL-397, logged by peers since the pin.
+- `adaptive_apex/governance/gate_report.py` `NON_RECORD_SITES` declares the gate's and the ninth-fold script's sites.
+
+**R3 re-score:** no scenario module reaches the suite's store guard; nothing to re-score.
+
+RULINGS: none asked, none self-resolved.
+
+LEFTOVERS:
+- a hard-linked store file reached through a path outside the store is a different directory entry and is allowed `LIMIT — the estate makes no hard links to store files, and reading every target's link count per write is the cost the guard rules out`
+- the guard is a tripwire on Python-level writes, never a security boundary `LIMIT — PEP 578`
+
+FILES: `adaptive_apex/governance/suite_store_guard.py`, `tests/test_suite_store_guard.py`, `scripts/mc_cl392_store_guard_spelling.py`, `artifacts/mc_cl392_store_guard_spelling/run_2026-10-26.json`, `research/R-CL392-store-guard-spelling.md`, `tools/fold_pending/F22_ninth_fold_vault.py`, `adaptive_apex/governance/gate_report.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`; vault `05-build/open-items.md`.

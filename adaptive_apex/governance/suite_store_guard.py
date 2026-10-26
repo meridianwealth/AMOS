@@ -20,6 +20,15 @@ under a guarded root (creating a folder is counted, never refused), while a
 test is running (`PYTEST_CURRENT_TEST` is set). Each root is guarded under
 BOTH spellings — its lexical absolute path and its real path — so a junction
 is covered whichever way the code reaches it, with no per-open `realpath`.
+*(Dated note, 2026-10-26, CL-392: two spellings per root were not enough. An
+8.3 short name, an admin share (`\\\\localhost\\C$\\...`, `\\\\?\\UNC\\...`) or
+a junction OUTSIDE the roots reached a store unrefused, and the long-path strip
+read `\\\\?\\UNC\\...` as a relative path and `data.` as `data`. A write the
+spellings place outside every root is now read by the IDENTITY of the folders
+it passes through (`_by_identity`: one `stat`, cached per folder against its
+own identity), which every spelling of one folder shares; it is reported under
+the root's own spelling, so exemptions match as before. Measured against
+Windows' own answer by `scripts/mc_cl392_store_guard_spelling.py`.)*
 Every refusal is recorded; `boundary_failures()` lets a fixture fail the test
 that provoked it even where the code under test swallowed the exception (the
 estate wraps many writes in `except Exception: pass`).
@@ -72,11 +81,46 @@ class LiveStoreWrite(PermissionError):
     """A test tried to write a live store."""
 
 
+_LONG = "\\\\?\\"
+
+
+def _unprefixed(raw: str) -> str:
+    """`raw` without the Win32 long-path prefix, but only when both spellings
+    name one file (CL-392, the rule `research/write_fence.py` `_unprefix`
+    carries for CL-391, restated because this file may import nothing from the
+    tree): Win32 does not normalise a prefixed path, so `\\\\?\\C:\\data.\\x`
+    is the folder `data.` and stripping it would read `data`. A drive or
+    `UNC\\` spelling already in normal form is stripped (`UNC\\` to `\\\\`, never
+    to a relative `UNC\\...`); any other keeps its prefix, read literally."""
+    if os.name != "nt" or not raw.startswith(_LONG):
+        return raw
+    rest = raw[4:]
+    if rest[:4].upper() == "UNC\\":
+        cand = "\\\\" + rest[4:]
+    elif len(rest) >= 3 and rest[0].isalpha() and rest[1:3] == ":\\":
+        cand = rest
+    else:
+        return raw
+    return cand if os.path.abspath(cand) == cand else raw
+
+
 def _norm(p) -> str:
-    raw = os.fsdecode(p)
-    if raw.startswith("\\\\?\\"):
-        raw = raw[4:]
+    raw = _unprefixed(os.fsdecode(p))
+    if raw.startswith(_LONG):
+        return os.path.normcase(raw)              # literal: Win32 does not normalise it
     return os.path.normcase(os.path.abspath(raw))
+
+
+def _identity(path):
+    """(volume, file id) of an EXISTING folder, following junctions; None when
+    it cannot be read. Every spelling of one folder (8.3 short name, `\\\\?\\`,
+    an admin share by any host name, a junction elsewhere) has the same one
+    (measured 2026-10-26, CL-392)."""
+    try:
+        s = os.stat(path)
+    except (OSError, ValueError):
+        return None
+    return (s.st_dev, s.st_ino) if s.st_ino else None
 
 
 def _spellings(path) -> list:
@@ -106,14 +150,79 @@ def _under(p: str, roots) -> bool:
     return any(p == r or p.startswith(r + os.sep) for r in roots)
 
 
-def _guarded(st: dict, path) -> bool:
+def _ids(st: dict) -> dict:
+    """{identity: (kind, lexical spelling)} for every root and carve-out that
+    exists, read once per path and retried while one is missing (a fixtures
+    root may be created after the guard is armed)."""
+    ids = st.setdefault("ids", {})
+    done = st.setdefault("ids_for", set())
+    for kind in ("carve", "roots"):
+        for r in st[kind]:
+            if (kind, r) in done:
+                continue
+            i = _identity(r)
+            if i is not None:
+                done.add((kind, r))
+                if kind == "carve" or i not in ids:
+                    ids[i] = (kind, r)
+    return ids
+
+
+def _by_identity(st: dict, p: str):
+    """CL-392: the canonical spelling of `p` under a guarded root, found by the
+    identity of the folders it passes through, or None. The guard compared
+    SPELLINGS only, so an 8.3 short name, an admin share or a junction outside
+    the roots reached a live store unrefused. Walks up from `p`'s folder to the
+    first one whose identity is a root's (guarded) or a carve-out's (not);
+    each folder's answer is cached against its own identity, so a write costs
+    one `stat` once its folder is known, and a folder replaced by a junction
+    is read again."""
+    ids = _ids(st)
+    if not ids:
+        return None
+    cache = st.setdefault("id_cache", {})
+    parent, name = os.path.split(p)
+    here = _identity(parent)
+    if here is None:
+        return None
+    hit = cache.get(parent)
+    if hit is not None and hit[0] == here:
+        return None if hit[1] is None else os.path.join(hit[1], name)
+    found, d, tail, i = None, parent, [], here
+    for _ in range(64):
+        if i is not None and i in ids:
+            kind, r = ids[i]
+            found = None if kind == "carve" else os.path.join(r, *reversed(tail))
+            break
+        known = cache.get(d) if d != parent else None
+        if known is not None and i is not None and known[0] == i:
+            found = None if known[1] is None else os.path.join(known[1], *reversed(tail))
+            break
+        up, leaf = os.path.split(d)
+        if up == d or not leaf:
+            break
+        tail.append(leaf)
+        d, i = up, _identity(up)
+    if found is not None:
+        found = os.path.normcase(found)
+        if _under(found, st["carve"]):
+            found = None
+    if len(cache) > 4096:
+        cache.clear()
+    cache[parent] = (here, found)
+    return None if found is None else os.path.join(found, name)
+
+
+def _guarded(st: dict, path):
+    """The path a write would land on, spelled under its guarded root, or None
+    when it lands under no root (or under a carve-out)."""
     try:
         p = _norm(path)
     except (TypeError, ValueError):            # a file descriptor, not a path
-        return False
-    if not _under(p, st["roots"]) or _under(p, st["carve"]):
-        return False
-    return True
+        return None
+    if _under(p, st["roots"]):
+        return None if _under(p, st["carve"]) else p
+    return _by_identity(st, p)
 
 
 def _bytecode(event: str, p: str) -> bool:
@@ -163,8 +272,8 @@ def _exempt_match(node: str, p: str, entry_node: str, frag: str) -> bool:
     return ("/" + f) in posix or posix.startswith(f)
 
 
-def _refuse(st: dict, event: str, path, args=()) -> None:
-    p = _norm(path)
+def _refuse(st: dict, event: str, path, p: str, args=()) -> None:
+    """`p` is the path as `_guarded` spelled it under its root."""
     if _bytecode(event, p):
         st["bytecode"] += 1
         return
@@ -197,21 +306,25 @@ def _hook(event, args):
                 writes = any(c in str(mode) for c in "wax+")
             else:
                 writes = bool(isinstance(flags, int) and flags & _WRITE_FLAGS)
-            if writes and _guarded(st, path):
-                _refuse(st, event, path, args)
+            g = _guarded(st, path) if writes else None
+            if g is not None:
+                _refuse(st, event, path, g, args)
         elif event in ("os.rename", "os.replace", "os.link", "os.symlink"):
             for p in args[:2]:
-                if p is not None and not isinstance(p, int) and _guarded(st, p):
-                    _refuse(st, event, p)
+                g = None if p is None or isinstance(p, int) else _guarded(st, p)
+                if g is not None:
+                    _refuse(st, event, p, g)
         elif event in ("os.remove", "os.rmdir", "os.truncate", "shutil.rmtree"):
             p = args[0]
-            if p is not None and not isinstance(p, int) and _guarded(st, p):
-                _refuse(st, event, p)
+            g = None if p is None or isinstance(p, int) else _guarded(st, p)
+            if g is not None:
+                _refuse(st, event, p, g)
         elif event == "os.mkdir":
             p = args[0]
             # a folder carries no content; counted, never refused (`_coordination`)
-            if not isinstance(p, int) and _guarded(st, p):
-                _refuse(st, event, p)
+            g = None if isinstance(p, int) else _guarded(st, p)
+            if g is not None:
+                _refuse(st, event, p, g)
     finally:
         st["busy"][0] = False
 

@@ -1917,6 +1917,10 @@ CL_DISPOSITION: dict = {
     # reads a long-path-prefixed spelling as the file Win32 opens: stripped
     # only when it names the same file, else literal, never normalised
     "391": "CR-HARNESS-HYGIENE",
+    # F22 ninth fold (2026-10-26, prod-2f): CL-392 FIXED - the suite's
+    # live-store guard reads a write the spellings place outside every root
+    # by the identity of its folders (8.3, admin share, junction)
+    "392": "CR-HARNESS-HYGIENE",
     # F66 (2026-10-26, prod-07, addendum 881): CL-390 FIXED - the census's two
     # readers read a declaration key through ONE resolver, `gate_report.declaration_path`
     "390": "CR-ARTIFACT-RECORDS",

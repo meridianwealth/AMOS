@@ -254,3 +254,95 @@ def test_the_shipped_exemption_list_only_shrinks_and_every_entry_cites_its_fault
     for k, v in tests.items():
         assert v["stores"] and v["faults"], k
         assert all(f.startswith("CL-") for f in v["faults"]), k
+
+
+_WIN = pytest.mark.skipif(os.name != "nt", reason="8.3 names, admin shares and the long-path prefix are Win32's")
+
+
+def _short(p) -> str:
+    import ctypes
+    buf = ctypes.create_unicode_buffer(4096)
+    n = ctypes.windll.kernel32.GetShortPathNameW(str(p), buf, 4096)
+    return buf.value if n else str(p)
+
+
+def _junction(link, target) -> bool:
+    r = subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(target)], capture_output=True)
+    return r.returncode == 0
+
+
+def _admin_share(p) -> str:
+    s = str(p)
+    return "\\\\?\\UNC\\localhost\\" + s[0] + "$" + s[2:]
+
+
+def _outside_test(fn):
+    saved = os.environ.pop("PYTEST_CURRENT_TEST")
+    try:
+        return fn()
+    finally:
+        os.environ["PYTEST_CURRENT_TEST"] = saved
+
+
+@_WIN
+def test_plant_a_store_reached_by_another_spelling_is_refused(tmp_path):
+    """CL-392 (F22, 2026-10-26), plant: the guard compared SPELLINGS, so an 8.3
+    short name, a junction outside the roots and an admin share in the
+    long-path form each wrote a live store unrefused (measured on this C: for
+    the first; `_norm` read the last as a relative `UNC\\...` path). Each is
+    refused and reported under the root's own spelling, so an exemption keyed
+    on that spelling still matches. RED before the fix on every spelling."""
+    base = _arm(tmp_path, "data")
+    store = base / "data"
+    link = tmp_path / "elsewhere"
+    spellings = {"junction": str(link) if _outside_test(lambda: _junction(link, store)) else None,
+                 "short": _short(store) if _short(store).lower() != str(store).lower() else None,
+                 "admin": _admin_share(store) if os.path.isdir(_admin_share(store)) else None}
+    tried = {k: v for k, v in spellings.items() if v}
+    assert tried, "no alias spelling is available on this machine"
+    for kind, root in tried.items():
+        before = SG.refused_count()
+        with pytest.raises(SG.LiveStoreWrite):
+            with open(os.path.join(root, f"{kind}.jsonl"), "w") as fh:
+                fh.write("planted\n")
+        assert not (store / f"{kind}.jsonl").exists(), kind
+        assert len(SG.boundary_failures(before)) == 1, kind
+    assert "junction" in tried
+    assert SG._guarded(SG.state(), os.path.join(str(link), "x.json")) == \
+        os.path.normcase(str(store / "x.json"))
+
+
+@_WIN
+def test_twin_the_same_spellings_of_a_folder_outside_every_root_are_allowed(tmp_path):
+    """CL-392, twin: an alias of a folder that is NOT a store, a junction onto
+    the carve-out, and the folder `data.` (a different folder only the
+    long-path prefix can name; the old blind strip read it as `data`) all
+    write freely. The identity reading refuses nothing a spelling did not."""
+    base = _arm(tmp_path, "data")
+    (base / "data" / "health").mkdir()
+    free = tmp_path / "scratch_area"
+    free.mkdir()
+    link_free, link_carve = tmp_path / "lf", tmp_path / "lc"
+    assert _outside_test(lambda: _junction(link_free, free) and _junction(link_carve, base / "data" / "health"))
+    before = SG.refused_count()
+    for root in (str(link_free), _short(free), str(link_carve)):
+        with open(os.path.join(root, "ok.txt"), "w") as fh:
+            fh.write("twin\n")
+    dotted = "\\\\?\\" + str(base / "data") + "."
+    os.mkdir(dotted)
+    with open(dotted + "\\ok.txt", "w") as fh:
+        fh.write("twin\n")
+    assert SG.boundary_failures(before) == []
+    assert (free / "ok.txt").exists() and (base / "data" / "health" / "ok.txt").exists()
+
+
+def test_the_unprefixed_reading_strips_only_a_spelling_naming_the_same_file():
+    """CL-392: `_unprefixed`, as data (the rule CL-391 carries in the fence)."""
+    if os.name != "nt":
+        assert SG._unprefixed("\\\\?\\C:\\a") == "\\\\?\\C:\\a"
+        return
+    L = "\\\\?\\"
+    assert SG._unprefixed(L + "C:\\a\\b") == "C:\\a\\b"
+    assert SG._unprefixed(L + "UNC\\srv\\sh\\x") == "\\\\srv\\sh\\x"           # never a relative UNC\...
+    for kept in (L + "C:\\a.\\b", L + "C:\\a\\..\\b", L + "C:\\a\\b ", L + "Volume{0}\\a"):
+        assert SG._unprefixed(kept) == kept, kept

@@ -852,8 +852,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "2759968dc0a5e795a7343fa3ef6ee27d7be0f568"~~   # its pin, struck 2026-10-26 by the F66 / CL-390 fold below
 #: ~~UNFOLDED_CL_BASELINE = 44~~   # 2026-10-26 by the F66 / CL-390 fold (prod-07, addendum 881; -1: CL-390 folded onto L49 CR-ARTIFACT-RECORDS) MEASURED with tools/ratchet_pin.py at vault 6654120: left CL-390, arrived none
 #: ~~UNFOLDED_CL_VAULT = "6654120db77e7d02f70e21f48585bc28bff7da3f"~~   # its pin, struck 2026-10-26 by the F91 / CL-388 fold below
-UNFOLDED_CL_BASELINE = 43   # 2026-10-26 by the F91 / CL-388 fold (prod-18; -1: CL-388 folded onto L72 CR-SESSION-ACCOUNTABILITY) MEASURED with tools/ratchet_pin.py at vault ad37fa6: left CL-388, arrived none
-UNFOLDED_CL_VAULT = "ad37fa665985d3bdeecda45d9be5c7fe187fd9fd"
+#: ~~UNFOLDED_CL_BASELINE = 43~~   # 2026-10-26 by the F91 / CL-388 fold (prod-18; -1: CL-388 folded onto L72 CR-SESSION-ACCOUNTABILITY) MEASURED with tools/ratchet_pin.py at vault ad37fa6: left CL-388, arrived none
+#: ~~UNFOLDED_CL_VAULT = "ad37fa665985d3bdeecda45d9be5c7fe187fd9fd"~~   # its pin, struck 2026-10-26 by the F22 ninth fold below
+UNFOLDED_CL_BASELINE = 47   # 2026-10-26 by the F22 ninth fold (prod-2f, addendum 885; -1 +5: CL-392 folded onto L48 CR-HARNESS-HYGIENE; CL-393, CL-394 (prod-c5), CL-395, CL-396 (prod-8a) and CL-397 (prod-07) logged OPEN since the pin) MEASURED with tools/ratchet_pin.py at vault 9ea88d6, with the fold's own disposition present
+UNFOLDED_CL_VAULT = "9ea88d65e1b24f5d130425653e989c731f03d282"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1700,6 +1702,7 @@ FOLDED_CL_IDS = frozenset({
     "383",    # L48 CR-HARNESS-HYGIENE - the done-index tests compare a commit by identity, never by its abbreviation (F22 sixth fold, prod-2f, 2026-10-23)
     "370",    # L48 CR-HARNESS-HYGIENE - the release gate compares base and candidate in one run, R-CL244-12 as ruled (F22 seventh fold, prod-2f, 2026-10-23)
     "391",    # L48 CR-HARNESS-HYGIENE - the write fence reads a long-path-prefixed write as the file Win32 opens (F22 eighth fold, prod-2f, 2026-10-26)
+    "392",    # L48 CR-HARNESS-HYGIENE - the suite's store guard reads a write by the identity of its folders, not its spelling (F22 ninth fold, prod-2f, 2026-10-26)
     "390",    # L49 CR-ARTIFACT-RECORDS - the census reads a declaration key through one resolver, so a root writer can be declared (F66, prod-07, addendum 881)
     "388",    # L72 CR-SESSION-ACCOUNTABILITY - row_moved moves one row's accountability between clusters, so a ruled re-cluster no longer leaves the old cluster unclosable (F91, prod-18, 2026-10-26)
     "369",    # L23 CR-LIVE-PATH-RESIDUE - the lock, switch, journal and state resolve under the code's own live root; orders only from the registered live root (F105, prod-8a, addendum 865)
