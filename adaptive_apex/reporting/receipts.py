@@ -24,6 +24,31 @@ the event's own record. Canonicalisation is pinned (sorted keys, compact
 separators, ensure_ascii, allow_nan=False) and golden-vectored in
 tests/test_receipts_chain.py; if the same row ever hashes differently
 across interpreters, that test fails before anything trusts the chain.
+
+ONE WRITER AT A TIME (F113 / CL-393, 2026-10-26). An append reads the tail
+and writes the row after it; until this fold nothing spanned the two, so two
+processes that read one tail both wrote the same seq on the same prev_hash,
+the chain read TAMPERED from that row on, and every later append was
+refused. Measured with real processes (`scripts/mc_cl393_receipt_chain_lock.py`,
+plant `--plant-head`): six writers forked the chain within its first five
+rows and 174 of 180 appends were refused, in 2 of 2 worlds. Now `append`
+holds `locked_append.pair_lock` (an OS lock on `<path>.rwlock`) across
+verify, read and write, and `append_once` holds the same lock across the
+find that decides whether an event is already receipted — the backfill's
+find-then-append was the same race one step earlier, and it receipted one
+event twice.
+
+What the lock gives beyond the check (each pinned by a plant in the gate):
+the lock file sits BESIDE the chain, so a release writing through its
+`data/` junction and a tool writing through the live path take ONE lock
+(a lock keyed by the path string forked the chain in 2 of 2 worlds); it is
+an OS lock, released when its holder dies, so a killed writer does not wedge
+the chain (a lock that is a file's existence blocked the next append past
+10 s). What it does NOT give: safety against a writer that bypasses this
+module, a lock on a network share (SQLite's locking page warns those are
+unreliable), or atomicity of the single write against a power cut — a
+partial last line still reads TORN and refuses, and repair stays an
+operator act. Research: `research/R-CL393-receipt-chain-lock.md`.
 """
 
 from __future__ import annotations
@@ -31,7 +56,9 @@ from __future__ import annotations
 import hashlib
 import json
 import os
-from typing import Optional
+from typing import Optional, Tuple
+
+from adaptive_apex.governance.locked_append import pair_lock
 
 CHAIN_BASENAME = "chain.jsonl"
 GENESIS = "0" * 64
@@ -121,7 +148,42 @@ def verify(path: str) -> dict:
 
 def append(path: str, *, t: str, kind: str, event: dict) -> dict:
     """Append one receipt. Refuses to extend a chain that does not
-    verify — a receipt on a broken chain would launder the break."""
+    verify — a receipt on a broken chain would launder the break.
+
+    Holds the chain's lock from the verify to the fsync (CL-393), so the
+    seq and prev_hash it computes are the tail it writes after. Raises
+    `locked_append.AppendLockTimeout` if the lock is not had in 30 s:
+    nothing is written then, never an unlocked write."""
+    with pair_lock(path):
+        return _append_locked(path, t=t, kind=kind, event=event)
+
+
+def append_once(path: str, *, t: str, kind: str, event: dict,
+                key: str) -> Tuple[dict, bool]:
+    """(row, appended): the receipt of the event whose `event[key]` this
+    one carries, appending it only if no receipt of that `kind` holds it.
+
+    The find and the append run under ONE hold of the chain's lock, so two
+    writers receipting the same event cannot both find it absent (CL-393:
+    the backfill's unlocked find-then-append did exactly that). Refuses a
+    chain that does not verify, as `append` does — a find on a broken chain
+    would answer from rows nobody may trust."""
+    if key not in event:
+        raise KeyError(f"event carries no {key!r}: nothing to receipt once by")
+    with pair_lock(path):
+        state = verify(path)
+        if state["posture"] not in (EMPTY, VALID):
+            raise ValueError(
+                f"receipts chain is {state['posture']} ({state['reason']}) — "
+                "refusing to append; repair is an operator act")
+        hit = find(path, kind=kind, key=key, value=event[key])
+        if hit is not None:
+            return hit, False
+        return _append_locked(path, t=t, kind=kind, event=event), True
+
+
+def _append_locked(path: str, *, t: str, kind: str, event: dict) -> dict:
+    """The append's body; the caller holds `pair_lock(path)`."""
     state = verify(path)
     if state["posture"] not in (EMPTY, VALID):
         raise ValueError(

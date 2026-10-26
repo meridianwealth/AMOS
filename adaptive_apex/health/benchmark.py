@@ -1016,6 +1016,12 @@ FAULT_CLASS: Dict[str, str] = {
     # g4's book_size exceeds measured plus unmeasured pairs: plant a member
     # with < 60 shared dates
     "CL-396": "K15",
+    # the live-store classifier says fixture; the receipt chain's writers
+    # append to it every cycle
+    "CL-404": "K05",
+    # a receipt chain that stops verifying is refused cycle after cycle and
+    # escalated by nothing
+    "CL-405": "K12",
     # the paper-test decision log holds rows no paper run made: test rows and
     # run rows in one record (CL-378 polluter census)
     "CL-386": "K05",

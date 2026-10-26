@@ -20,6 +20,12 @@ What gets a receipt, and why exactly these:
 
 Timestamps are threaded from each event's own record — this script
 never reads the wall clock (estate determinism rule).
+
+Each event is receipted through `receipts.append_once` (F113 / CL-393,
+2026-10-26): the find that decides an event is new and the append that
+receipts it hold one lock, so two backfills running at once (the tester
+loop and a hand run, or two releases) cannot receipt one event twice.
+Before, the find and the append were two unlocked steps.
 """
 
 from __future__ import annotations
@@ -60,41 +66,41 @@ def run(root: str) -> dict:
     chained = 0
     for f in _rows(os.path.join(root, "data/forward/fills_unattributed.jsonl")):
         fid = f.get("fill_id")
-        if fid and receipts.find(path, kind="fill", key="fill_id",
-                                 value=fid) is None:
-            receipts.append(path, t=_fill_day(f), kind="fill",
-                            event={"fill_id": fid,
-                                   "venue": f.get("venue"),
-                                   "symbol": f.get("symbol"),
-                                   "side": f.get("side"),
-                                   "quantity": str(f.get("quantity")),
-                                   "price": str(f.get("price")),
-                                   "fee": str(f.get("fee"))})
-            chained += 1
+        if fid:
+            _row, new = receipts.append_once(
+                path, t=_fill_day(f), kind="fill", key="fill_id",
+                event={"fill_id": fid,
+                       "venue": f.get("venue"),
+                       "symbol": f.get("symbol"),
+                       "side": f.get("side"),
+                       "quantity": str(f.get("quantity")),
+                       "price": str(f.get("price")),
+                       "fee": str(f.get("fee"))})
+            chained += new
 
     for l in _rows(os.path.join(root, "data/forward/lessons.jsonl")):
         lid = l.get("lesson_id")
         if (l.get("kind") == "REAL" and lid
-                and str(l.get("response_route") or "").strip()
-                and receipts.find(path, kind="lesson", key="lesson_id",
-                                  value=lid) is None):
-            receipts.append(path, t=str(l.get("date", "?")), kind="lesson",
-                            event={"lesson_id": lid,
-                                   "source": l.get("source"),
-                                   "strategy_id": l.get("strategy_id"),
-                                   "cause": l.get("cause"),
-                                   "response_route": l.get("response_route")})
-            chained += 1
+                and str(l.get("response_route") or "").strip()):
+            _row, new = receipts.append_once(
+                path, t=str(l.get("date", "?")), kind="lesson",
+                key="lesson_id",
+                event={"lesson_id": lid,
+                       "source": l.get("source"),
+                       "strategy_id": l.get("strategy_id"),
+                       "cause": l.get("cause"),
+                       "response_route": l.get("response_route")})
+            chained += new
 
     for d in _rows(os.path.join(root, "data/health/adversarial_runs.jsonl")):
         rid = d.get("run_id")
-        if rid and receipts.find(path, kind="drill", key="run_id",
-                                 value=rid) is None:
-            receipts.append(path, t=str(d.get("run_on", "?")), kind="drill",
-                            event={"run_id": rid, "clazz": d.get("clazz"),
-                                   "mode": d.get("mode"),
-                                   "outcome": d.get("outcome")})
-            chained += 1
+        if rid:
+            _row, new = receipts.append_once(
+                path, t=str(d.get("run_on", "?")), kind="drill", key="run_id",
+                event={"run_id": rid, "clazz": d.get("clazz"),
+                       "mode": d.get("mode"),
+                       "outcome": d.get("outcome")})
+            chained += new
 
     final = receipts.verify(path)
     return {"chained": chained, "posture": final["posture"],

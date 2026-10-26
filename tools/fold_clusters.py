@@ -921,7 +921,7 @@ CLUSTERS = (
     Cluster(
         key="F58-TRACKED-LIVE-STORES",
         mechanism="live daemon stores tracked by git are rewound by whole-tree git operations in a shared tree",
-        rows=("167", "237", "240", "253", "264", "265"),
+        rows=("167", "237", "240", "253", "264", "265", "404"),
         files=("scripts/daemon_manager.py", ".gitignore"),
         tier=2,
         note="Untracking a store that is EVIDENCE is a ruling (runs.jsonl is the record per CLAUDE.md's C1 pointer); CL-131 / addendum 633 is the precedent for live stores out of git. Measure which stores are dedup memories first. DECLINED PROPOSALS at intake — F28-LIVE-PATH-RESIDUE: F28 is the live order path's residue (locks, partial fills); this is git rewinding tracked store files, not the order path; F32-REGIME-LOOPS-NOT-RUNNING: F32 is two loops that were not registered or running; here every loop runs and its store is rewound underneath it; F50-PASS-CANNOT-BE-REVOKED: F50 is a pass verdict that cannot be revoked; this is a version-control operation rewinding live append-only files.",
@@ -1362,6 +1362,14 @@ CLUSTERS = (
         files=("adaptive_apex/research/premium_stage.py", "adaptive_apex/testing/intake.py", "adaptive_apex/testing/averaged_position.py"),
         tier=3,
         note="found building F15 (CL-75's bucket verdict, addendum of 2026-10-26); blocked on the R-CL-27 basket ruling before any build DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: the judge's validation set for cells; this is what happens AFTER a basket passes - the paper route; F02-GATES-THAT-CANNOT-FAIL: gates that cannot reject; the basket's doors do reject, the gap is the missing downstream consumer; F88-CREATION-E-FORM: the E-form record of a spawn; this is the paper route of a basket hold, which never passes spawn(); F97-SCORECARD-TRUNCATED: the scorecard workbook's truncation; this is a missing multi-instrument intake and engine.",
+    ),
+    Cluster(
+        key="F116-RECEIPT-CHAIN-WATCH",
+        mechanism="the receipt chain's posture is read by no alert, watcher or nightly question, so a chain that stops verifying stops receipts silently",
+        rows=("405",),
+        files=("adaptive_apex/alerts/rules.py",),
+        tier=2,
+        note="found by F113 (CL-393); the posture is receipts.verify's word; an alert rule raising on a non-VALID, non-EMPTY chain is the shape DECLINED PROPOSALS at intake — F113-RECEIPT-CHAIN-LOCK: F113's mechanism is serialising the chain's writers; this is detecting a chain that stopped verifying for any cause, a reader-side alert; F23-TESTING-ENGINE-LOG: F23 is the testing engine log and its records; this is an alert on the receipt chain posture, read by no one today; F28-LIVE-PATH-RESIDUE: F28 is the live order path's residue (partial fills, account lock); this alert reads the receipt chain; F41-STRUCK-HEADING-PARSE: F41 is the ledger heading parser in the rulings rule; unrelated mechanism.",
     ),
 )
 
