@@ -90522,6 +90522,15 @@ LEFTOVERS:
 
 FILES: `adaptive_apex/reporting/receipts.py`, `scripts/receipt_events.py`, `scripts/mc_cl393_receipt_chain_lock.py`, `tests/test_receipts_chain_lock.py`, `research/R-CL393-receipt-chain-lock.md`, `artifacts/mc_cl393_receipt_chain_lock/preregistration.md`, `artifacts/mc_cl393_receipt_chain_lock/gate_seeds_20261026_393.json`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`; vault `05-build/open-items.md` (58ef793).
 
+*Dated note 2026-10-26 (session adaptive-apex-oneclick-prod-2f, the close of this addendum):*
+
+- **Commits.** Build 34c5785; fold a71831b (rebuilt on prod-18's a24eea8 after its CL-395 fold took the same lines, so the ratchet reads **43 at vault fc70160**, left CL-393, and not the 44 the block above anticipated); vault 58ef793. CL-411 in repo c3d6063 and vault 786ef27.
+- **Suite, full, parallel `-n 16`.** Before the first edit: 10,456 collected, 10,445 passed, 3 failed, 8 skipped. After: 10,522 collected, 10,512 passed, 2 failed, 8 skipped. The +66 collected are this build's 14 tests plus peers' tests that landed between the runs. The two failures after were both in the baseline and are not this diff's: `tests/test_r24_proposal_legs.py` (nine notes, none of them this fold's, which conforms) and `tests/test_pending_expiry.py` (the S-BG-7669 tripwire, logged by prod-8a as CL-412). The third before, `tests/test_health_nightly_smoke.py`, was a subprocess TimeoutExpired under the 16-worker load and passed in the after run.
+- **At HEAD**, in a throwaway worktree: the cluster's tests and the chain's consumers, 110 collected, 109 passed. The one failure is `tests/test_command_executor.py` `test_runs_is_in_the_slice_with_declared_sources_and_on_the_emit`, which reads live store content through `build_l` and fails in any tree without the live stores. It passes in the live tree. Logged as CL-411 (F106).
+
+LEFTOVERS:
+- a command-executor test reads live store content and is not in the live-state manifest — `CL-411`
+
 ## Addendum 918 — F02 `GATES-THAT-CANNOT-FAIL`: CL-396 and CL-408 FIXED and folded onto L39 `CR-GATES-CAN-FAIL` — **g4 accounts every held-book member once, names each unmeasured one with its cause, and records the weight the mean does not rest on; on intraday cells (2,665 of 5,521 judged rows) the whole book was being dropped silently, and the creation loop persisted no g4 field at all** (session adaptive-apex-oneclick-prod-49; F02 handed by Hussain in session, recorded by amos-assistant; 2026-10-26)
 
 **The gap, named before the build (R3).** `adaptive_apex/research/judge.py` `g4_correlation_to_book` skipped a held-book member `tail_correlations` formed no pair with: at a40c895d its loop took a bare `continue` when no pair formed. That happens below 60 shared dates, or on a flat leg. The member stayed in `book_size`, was in neither count, and was never named (CL-396, logged by prod-8a).
