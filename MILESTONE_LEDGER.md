@@ -90218,3 +90218,16 @@ LEFTOVERS: a dead exemption stays on the list until a person deletes it — `LIM
 
 RULINGS: R-CL378-4 RATIFIED by Hussain, *"yes"* (stale exemption named, not failed); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 902 — F91 CL-388 R-F91-9 RATIFIED by Hussain: the row_moved semantics (session amos-assistant presenting prod-18's provisional; 2026-10-26)
+
+**What was presented.** R-F91-9, IN FORCE since addendum 883: `row_moved` moves one row's accountability only, and the board must already show the move; the successor cluster is credited in the fold; check R never passes on a board/ledger disagreement; MOVED_UNHELD sits under `HC.governance.assignments`' existing shadow. Alternative: derive the move from the board alone. Break test (scripts/mc_cl388_row_move.py, 2,000 seeded worlds): the build left 0 unclosable, 0 unheld and 0 silent; HEAD's own fold left 205 unclosable; the board-derived design left 111 unheld and 31 silent; four mutants each caught. Recommendation: as built.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-F91-9 RATIFIED as built; no code change. Known gap stands: one world in 2,000 is a double error that leaves the board and the ledger agreeing, invisible to any design that reads them, and that row stays held.
+
+LEFTOVERS: a double error leaving the board and ledger agreeing is invisible — `LIMIT — M_agree, 1 world in 2000, the row stays held`
+
+RULINGS: R-F91-9 RATIFIED by Hussain, *"yes"* (the row_moved semantics); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
