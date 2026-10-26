@@ -1040,6 +1040,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a basket hold's judged row is written to the bucket-verdict record and
     # no tester stage reads it
     "CL-401": "K07",
+    # a planted estate pins the vault at the ratchet but copies the live
+    # benchmark: two owners of one moment disagree
+    "CL-402": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
