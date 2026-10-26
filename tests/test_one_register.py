@@ -874,8 +874,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "58ef793aeaa8d1a157e47329ab76e5c2f9ff7869"~~   # its pin, struck 2026-10-26 by the F50 / CL-395 fold below
 #: ~~UNFOLDED_CL_BASELINE = 44~~   # 2026-10-26 by the F50 / CL-395 fold (prod-18; -1: CL-395 folded onto L40 CR-FORWARD-JUDGE) MEASURED with tools/ratchet_pin.py at vault fc70160: left CL-395, arrived none
 #: ~~UNFOLDED_CL_VAULT = "fc70160fa85fe8e2c79138455719949335f5a1db"~~   # its pin, struck 2026-10-26 by the F113 / CL-393 fold below
-UNFOLDED_CL_BASELINE = 43   # 2026-10-26 by the F113 / CL-393 fold (prod-2f, addendum 916; -1: CL-393 folded onto L85 CR-ADOPT-AUTHORITY) MEASURED with tools/ratchet_pin.py at vault fc70160: left CL-393, arrived none
-UNFOLDED_CL_VAULT = "fc70160fa85fe8e2c79138455719949335f5a1db"
+#: ~~UNFOLDED_CL_BASELINE = 43~~   # 2026-10-26 by the F113 / CL-393 fold (prod-2f, addendum 916; -1: CL-393 folded onto L85 CR-ADOPT-AUTHORITY) MEASURED with tools/ratchet_pin.py at vault fc70160: left CL-393, arrived none
+#: ~~UNFOLDED_CL_VAULT = "fc70160fa85fe8e2c79138455719949335f5a1db"~~   # its pin, struck 2026-10-26 by the F02 / CL-396 + CL-408 fold below
+UNFOLDED_CL_BASELINE = 46   # 2026-10-26 by the F02 / CL-396 + CL-408 fold (prod-49; -1 +4: CL-396 folded onto L39 CR-GATES-CAN-FAIL, CL-408 logged and folded in the same act; CL-406 and CL-407 logged OPEN by prod-8a, CL-409 and CL-410 logged OPEN by this fold: left CL-396, arrived CL-406, CL-407, CL-409, CL-410) MEASURED with tools/ratchet_pin.py at vault 021f6cd
+UNFOLDED_CL_VAULT = "021f6cdb94c057a08213a39cb79fc9826c89e599"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1748,6 +1750,8 @@ FOLDED_CL_IDS = frozenset({
     "46",     # L87 CR-PREMIUM-AND-BUCKET-ROUTE - the quota look goes to the least-looked undecided member (F15, addendum 892)
     "74",     # L87 CR-PREMIUM-AND-BUCKET-ROUTE - a premium the sweep finds is nominated on the development window and judged as a hold (F15, addendum 892)
     "75",     # L87 CR-PREMIUM-AND-BUCKET-ROUTE - the bucket verdict, valid at 750 bars from N 6 to 184 (F15, addendum 892)
+    "396",    # L39 CR-GATES-CAN-FAIL - g4 accounts every held-book member once and names each unmeasured one (F02, ab651c3)
+    "408",    # L39 CR-GATES-CAN-FAIL - one serializer persists g4 from every writer; the dead shrunk_pairs read is gone (F02, ab651c3)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

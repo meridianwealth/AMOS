@@ -90521,3 +90521,61 @@ LEFTOVERS:
 - each append still verifies the whole chain under the lock — `LIMIT — O(n), p50 4.81 ms today`
 
 FILES: `adaptive_apex/reporting/receipts.py`, `scripts/receipt_events.py`, `scripts/mc_cl393_receipt_chain_lock.py`, `tests/test_receipts_chain_lock.py`, `research/R-CL393-receipt-chain-lock.md`, `artifacts/mc_cl393_receipt_chain_lock/preregistration.md`, `artifacts/mc_cl393_receipt_chain_lock/gate_seeds_20261026_393.json`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`; vault `05-build/open-items.md` (58ef793).
+
+## Addendum 918 — F02 `GATES-THAT-CANNOT-FAIL`: CL-396 and CL-408 FIXED and folded onto L39 `CR-GATES-CAN-FAIL` — **g4 accounts every held-book member once, names each unmeasured one with its cause, and records the weight the mean does not rest on; on intraday cells (2,665 of 5,521 judged rows) the whole book was being dropped silently, and the creation loop persisted no g4 field at all** (session adaptive-apex-oneclick-prod-49; F02 handed by Hussain in session, recorded by amos-assistant; 2026-10-26)
+
+**The gap, named before the build (R3).** `adaptive_apex/research/judge.py` `g4_correlation_to_book` skipped a held-book member `tail_correlations` formed no pair with: at a40c895d its loop took a bare `continue` when no pair formed. That happens below 60 shared dates, or on a flat leg. The member stayed in `book_size`, was in neither count, and was never named (CL-396, logged by prod-8a).
+
+**Measured on our own stores** (HEAD a40c895d):
+- Daily cells: leave-one-out on the live six-member book gives 24 measured and 6 thin-tail unmeasured of 30 pairs, none skipped. The defect is latent there.
+- Intraday cells: a candidate (the cached `005930_KO_1h.csv`, keys `YYYY-MM-DD HH:00`) shares **0** dates with every member. HEAD read `book_size=6, unmeasured_pairs=0`, with a reason blaming thin tails. **2,665 of 5,521** judged rows are intraday, so the defect was live on about half of them.
+- **0 of 5,544** judged rows carried any g4 field.
+- `scripts/calibration_run.py` read `g4.shrunk_pairs`, which has been gone since R-CL-25 (2026-09-03), and so raised on its first cell (CL-408, logged through the door and fixed in this diff).
+
+**Graded research** (`research/R-CL396-g4-accounting.md`). Decided on A:
+- CONSORT 2010 13b/16: every exclusion with its reason, and the denominator stated.
+- Rubin 1976: a drop is ignorable only at random. A thin young sibling is not at random.
+- Horowitz & Manski 2000: the no-assumption bound.
+
+Contrary A: Stambaugh 1997, use short histories. Tested as arm D3.
+
+**Built** (repo ab651c3).
+- `G4Record` gains `measured_pairs`, `unmeasured_members` (each a `G4Unmeasured`: name, cause, shared dates, joint observations, weight), `unmeasured_weight_share` and `correlation_bounds`. Its `__post_init__` REFUSES a record whose counts do not add to `book_size`.
+- Causes come from a closed vocabulary read from the data: `calendar`, `thin_overlap`, `degenerate`, `thin_tail`, `degenerate_tail`.
+- A member literally named "candidate" no longer collapses onto the candidate's key.
+- The measured mean is unchanged.
+- One serializer, `g4_persisted_fields`, is used by all three writers: `scripts/loop_background.py` (the judged row now carries g4), `adaptive_apex/research/hold_route.py` and `scripts/calibration_run.py`.
+
+**Simulated: GREEN.** `scripts/mc_cl396_g4_accounting.py`, pre-registration `artifacts/mc_cl396_g4_accounting/preregistration.md` (sha1 123971e9), written before any code. Seeds 20261026, 7 and 396, 900 worlds each.
+- I1–I4, I6 and I7 hold on every seed; 12 of 12 plants RED; the twin is GREEN.
+- I5 (finding): the error rises with the unmeasured weight share, Spearman 0.68–0.74, p 0.0005.
+- Contrary D3 wins on the pre-registered worlds. A post-hoc break test, labelled as such, then decoupled tail from body, the condition R-CL-25 is ruled on. There its edge stops being material on 2 of 3 seeds, and it carries a **+0.054 to +0.062 bias** where D0's point is unbiased. Not adopted, and R-CL-25 is not re-opened.
+- Records: `run_seed20261026.json`, `run_seed7.json`, `run_seed396.json`.
+
+**Tests.** `tests/test_cl396_g4_accounting.py`, new: 22 collected, 22 passed. Its AST census reads `{'shrunk_pairs'}` off HEAD's calibration_run (the plant) and nothing off the fixed writers (the twin). `tests/test_judge.py` is unchanged and passes 15 of 15.
+
+**Found on the way, logged through the door:**
+- **CL-409** (F02, K01, OPEN): g4 can never measure an intraday candidate.
+- **CL-410** (F14, K11, OPEN, held by this session pending a builder): `scripts/measure_series_clock.py` finds 42 of 152 FX crosses (CHFSGD and CHFZAR among them) and 9 crypto series whose daily and intraday files disagree by ONE day; ZARAUD reads -0.045 at lag 0 and 0.942 at lag -1.
+
+The natural CL-409 fix, compounding the candidate to the book's day, was measured and NOT built: it would silently read near zero on those series. It is blocked on CL-410.
+
+**R3 re-score:** no scenario module reads g4, so there is nothing to re-score.
+
+**Fold.**
+- CL-396 and CL-408: Status ~~OPEN~~ FIXED 2026-10-26 in ab651c3, folded onto `CR-GATES-CAN-FAIL` (row L39, vault 021f6cd).
+- `CL_DISPOSITION["396"]` and `["408"]`; `FOLDED_CL_IDS` gains both.
+- `UNFOLDED_CL_BASELINE` 43 -> 46, MEASURED with `tools/ratchet_pin.py` at vault 021f6cd in a throwaway worktree of HEAD-plus-mine (left CL-396; arrived CL-406 and CL-407, logged OPEN by prod-8a, and CL-409 and CL-410, logged OPEN by this fold; CL-408 logged and folded in the same act); prod-2f's 43 pair struck. `tests/test_one_register.py` and this row's tests: 41 passed there.
+
+RULINGS: none. Nothing was self-resolved. The build applies R-CL-25 to the case its own text covers: a member with fewer than 60 shared dates has fewer than 60 joint tail observations. It changes no verdict: g4's line is unruled and gates nothing.
+
+LEFTOVERS:
+- g4 cannot measure an intraday candidate (about 48% of judged cells read 100% unmeasured, `calendar`) — `CL-409`
+- an instrument's daily and intraday files disagree by one day on 42 FX crosses and 9 crypto series — `CL-410`
+- the interval bounds the unmeasured members only and carries no estimation error of the measured pairs — `LIMIT — stated in G4Record's own field comment; not a confidence interval`
+- judged rows written before this fold carry no g4 field and are not back-filled — `LIMIT — the record starts at this commit`
+- the scorecard writer reads the g4 columns but has no live caller — `LIMIT — library code; a caller is not this row's mechanism`
+
+SUITE: before the first edit, at 4ea0581 (parallel `-n 16`, `tests/test_l_metamorphic.py` deselected and run serially): **10,455 collected, 10,444 passed, 3 failed, 8 skipped**. The three failures are not this fold's. `test_r24_proposal_legs` names nine notes, none of them mine; prod-7a recorded the same nine in 909, and this fold's own note conforms. `test_pending_expiry` is the live-store gap S-BG-7669 that 909 also recorded. `test_health_nightly_smoke` timed out at 840 s under that load and is re-run alone. `tools/known_failures.py` declares none. Caveat: my judge.py edit landed while that run was in progress; workers had already imported it. The after-run is in a dated note below.
+
+FILES: `adaptive_apex/research/judge.py`, `scripts/loop_background.py`, `adaptive_apex/research/hold_route.py`, `scripts/calibration_run.py`, `tests/test_cl396_g4_accounting.py`, `scripts/mc_cl396_g4_accounting.py`, `scripts/measure_series_clock.py`, `research/R-CL396-g4-accounting.md`, `artifacts/mc_cl396_g4_accounting/preregistration.md`, `artifacts/mc_cl396_g4_accounting/prereg_sha1.txt`, `artifacts/mc_cl396_g4_accounting/run_seed20261026.json`, `artifacts/mc_cl396_g4_accounting/run_seed7.json`, `artifacts/mc_cl396_g4_accounting/run_seed396.json`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `CLAUDE.md`; vault `05-build/open-items.md`.
