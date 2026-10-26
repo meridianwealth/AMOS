@@ -214,6 +214,111 @@ def fold_odds(records, *, bucket_of: Mapping[Tuple[str, str], str],
     }
 
 
+# ---------------------------------------------------------------------------
+# F15 / CL-46 — the MEMBER detail crosses the seam (2026-10-26).
+# ---------------------------------------------------------------------------
+#
+# THE GAP (R3, named): CL-46 — "the fabric holds presence at family x
+# instrument and hands creation only family x bucket". The P-R37 coverage
+# quota (`hunt_allocation.quota_rows`) hands creation one pending look per
+# (family, bucket) and the loop spends it on WHICHEVER member of the bucket
+# its sweep reaches first — the same member every phase, decided or not, so
+# the one look the fabric budgets for learning presence can fall on a member
+# whose presence is already settled. The per-instrument record that would say
+# so was folded away at the seam.
+#
+# WHAT CROSSES NOW: `member_presence` gives, per member of a bucket, the
+# family's (hits, attempts) and its P-R33 state (present / absent /
+# undecided, the ruling's own 0.8 / 0.2 posterior bars), and
+# `choose_quota_member` spends the quota look on the member whose state the
+# look can still move, by the policy `QUOTA_POLICY` that MC-3's
+# pre-registered rule R-F selected. A REORDERING of which member carries the
+# quota flag — never a filter, never a judge input (P-R35 stands: presence
+# bits and counts only), never a re-look of a settled member.
+#
+# A FINDING THAT BOUNDS IT (station 1, 2026-10-26): 7,478 of the 7,490 live
+# records are tier-1 RECUTS of creation's own screen outcomes (CL-76), so the
+# member detail is creation's own memory handed back. That is legitimate for
+# allocating a COVERAGE look (it decides where to look, not what passes) and
+# it is not evidence of an edge.
+
+STATE_PRESENT, STATE_ABSENT, UNDECIDED = "present", "absent", "undecided"
+QUOTA_POLICIES = ("FEWEST", "MAXVAR", "APT", "THOMPSON")
+#: Set by MC-3's rule R-F (`scripts/mc_f15_premium_bucket_route.py`, run 1):
+#: FEWEST made 6.6 members decisive and correct per 20-member bucket in 20
+#: looks, against SWEEP 2.7, MAXVAR 3.2, APT 2.4, THOMPSON 5.6. MAXVAR and APT
+#: lose because a member whose true presence is 0.5 never settles and keeps
+#: drawing the look; round-robin does not (Frazier et al. 2008 note it is
+#: asymptotically optimal). FEWEST is the round-robin.
+QUOTA_POLICY = "FEWEST"
+#: R1 — Locatelli, Gutzeit & Carpentier 2016's epsilon, chosen a priori in the
+#: pre-registration's amendment 1.
+APT_EPSILON = 0.05
+
+
+def quota_state(hits: int, attempts: int) -> str:
+    """P-R33's decisive bars on the store's Beta(1,1) posterior mean."""
+    from adaptive_apex.prospecting.bucket_admission import (DECISIVE_ABSENT,
+                                                            DECISIVE_PRESENT)
+    mean = (PRIOR_A + hits) / (PRIOR_A + PRIOR_B + attempts)
+    if mean >= DECISIVE_PRESENT:
+        return STATE_PRESENT
+    if mean <= DECISIVE_ABSENT:
+        return STATE_ABSENT
+    return UNDECIDED
+
+
+def member_presence(records, *, family: str, members) -> list:
+    """[(instrument, hits, attempts, state)] for one family over a bucket's
+    members, in the members' given order. A member with no record has 0 of 0
+    and reads undecided — it has never been looked at, never 'absent'."""
+    mset = set(members)
+    acc: dict = {}
+    for r in records:
+        if r.family == family and r.instrument in mset:
+            h, a = acc.get(r.instrument, (0, 0))
+            acc[r.instrument] = (h + r.n_hits, a + r.n_attempts)
+    out = []
+    for m in members:
+        h, a = acc.get(m, (0, 0))
+        out.append((m, h, a, quota_state(h, a)))
+    return out
+
+
+def choose_quota_member(candidates, *, policy: str = None, rng=None):
+    """The member that carries the quota look, or None when every member is
+    settled. `candidates` is [(instrument, hits, attempts)] in sweep order;
+    ties keep sweep order (a stable choice, so the plan is reproducible).
+
+    FEWEST: fewest attempts. MAXVAR: largest Beta posterior variance. APT
+    (Locatelli et al. 2016, the thresholding bandit): the smallest
+    sqrt(attempts + 2) * (|mean - 0.5| + epsilon). THOMPSON: a posterior
+    draw closest to 0.5 (needs `rng`)."""
+    pol = policy or QUOTA_POLICY
+    if pol not in QUOTA_POLICIES:
+        raise PresenceMisuse(f"quota policy {pol!r} is not one of {QUOTA_POLICIES}")
+    open_ = [(i, m, h, a) for i, (m, h, a) in enumerate(candidates)
+             if quota_state(h, a) == UNDECIDED]
+    if not open_:
+        return None
+
+    def key(item):
+        i, _m, h, a = item
+        al, be = PRIOR_A + h, PRIOR_B + (a - h)
+        mean = al / (al + be)
+        if pol == "FEWEST":
+            return (a, i)
+        if pol == "MAXVAR":
+            return (-(al * be) / ((al + be) ** 2 * (al + be + 1)), i)
+        if pol == "APT":
+            return (((a + 2) ** 0.5) * (abs(mean - 0.5) + APT_EPSILON), i)
+        if rng is None:
+            raise PresenceMisuse("THOMPSON draws from the posterior: pass a seeded rng")
+        return (abs(rng.beta(al, be) - 0.5), i)
+
+    return min(open_, key=key)[1]
+
+
 def save_records(records, path) -> int:
     rows = [{
         "family": r.family, "instrument": r.instrument,

@@ -114,6 +114,15 @@ _SOURCE_READINGS = {}        # F29 (CL-120): the cache file's published identity
 #: mark(). None until main() builds it; a build failure logs and the sweep
 #: runs UNPREDICTED, as before line 8 — never a gate, never a stop.
 _PRED_SEAM = None
+#: F15 (CL-74, CL-75): the premium stage for THIS pass — `observe` per
+#: prepared instrument, `sweep_end` once. None until main() builds it; a build
+#: failure logs and the sweep runs without the hold route, never a stop.
+_PREMIUM = None
+#: F15 (CL-46): the member of each pending (family, bucket) quota row that
+#: carries the look, chosen by `presence.choose_quota_member` from the
+#: per-instrument presence detail. Empty = the sweep-order behaviour.
+_QUOTA_MEMBER: dict = {}
+BUCKET_RECORD = REPO / "data" / "loop_state" / "bg_bucket_verdicts.jsonl"
 HUNT_PLANS = REPO / "data" / "loop_state" / "bg_hunt_allocation.jsonl"   # R-A: one plan per sweep
 
 
@@ -167,6 +176,31 @@ def hunt_plan(queues, run_on):
     ha.append(HUNT_PLANS, plan)
     cap = {a: v["cells"] for a, v in plan["arms"].items()}
     pending = {(r["family"], r["bucket"]) for r in plan["quota"]["rows"]}
+    # F15 / CL-46: the MEMBER that carries each pending look. Presence detail
+    # per (family, instrument) crosses the seam here; the look goes to the
+    # least-looked member still UNDECIDED among those queued this pass (MC-3,
+    # rule R-F: FEWEST). A settled bucket keeps no look; a broken store falls
+    # back to sweep order and says so.
+    global _QUOTA_MEMBER
+    _QUOTA_MEMBER = {}
+    try:
+        from adaptive_apex.prospecting import presence as _pres
+        _recs = _pres.load_records(REPO / "data" / "prospecting" / "presence_records.json")
+        _queued = [str(s["symbol"]) for q in queues.values() for s in q]
+        for fam, bkt in sorted(pending):
+            members = [s for s in dict.fromkeys(_queued) if bucket_of.get(s) == bkt]
+            if not members:
+                continue
+            rows = _pres.member_presence(_recs, family=fam, members=members)
+            pick = _pres.choose_quota_member([(m, h, a) for m, h, a, _st in rows])
+            if pick is not None:
+                _QUOTA_MEMBER[(fam, bkt)] = pick
+        log(f"quota members (F15 / CL-46, {_pres.QUOTA_POLICY}): "
+            f"{len(_QUOTA_MEMBER)} of {len(pending)} pending row(s) assigned a member")
+    except Exception as exc:
+        _QUOTA_MEMBER = {}
+        log(f"quota members UNAVAILABLE ({type(exc).__name__}: {exc}); the quota "
+            "look falls to sweep order, as before F15")
     log(f"hunt allocation (R-A) tick {tick} phase {phase}: budget "
         f"{plan['budget_per_sweep']} ({plan['budget_basis'][:60]}); focus "
         f"{plan['focus']}; shadow {plan['shadow']['cells']} cells on "
@@ -2372,6 +2406,24 @@ def main() -> None:
             "this sweep runs UNCAPPED, as before line 6")
         _plan, _cap_by_arm, _quota_pending, _bucket_of = None, {}, set(), {}
     _run_by_arm, _deferred_by_arm, _quota_spent = {}, {}, []
+    # F15 (CL-74, CL-75): the premium stage for this pass. Guarded.
+    global _PREMIUM
+    try:
+        from adaptive_apex.research.premium_stage import PremiumStage
+        try:
+            _cutv = json.loads((REPO / "data" / "prospecting" / "bucket_cut_v1.json"
+                                ).read_text(encoding="utf-8")).get("version", "")
+        except Exception:
+            _cutv = ""
+        _PREMIUM = PremiumStage(pool_path=POOL, passes_path=PASSES,
+                                failures_path=FAILURES, bucket_record=BUCKET_RECORD,
+                                run_on=run_on, seed=SEED, bucket_of=_bucket_of,
+                                cut_version=_cutv, log=log,
+                                held_book_fn=_held_book)
+    except Exception as exc:
+        _PREMIUM = None
+        log(f"premium stage UNAVAILABLE ({type(exc).__name__}: {exc}); this "
+            "sweep runs without the hold route, as before F15")
     # Build order line 8 (item 5): the prediction seam for THIS pass —
     # the predictor is fitted from the record as it stands NOW, before any
     # cell of this pass runs, so no cell's outcome can inform its own
@@ -2401,6 +2453,14 @@ def main() -> None:
                 spec, cls=cls, args=args, run_on=run_on, hunt_ivs=hunt_ivs)
             if cell_ctx is None:
                 continue
+            if _PREMIUM is not None:
+                try:
+                    _PREMIUM.observe(sym=cell_ctx.sym, interval=cell_ctx.hunt_iv,
+                                     series=cell_ctx.series, labels=cell_ctx.labels,
+                                     cost=cell_ctx.cost)
+                except Exception as exc:                    # noqa: BLE001
+                    log(f"premium stage observe {cell_ctx.sym}: "
+                        f"{type(exc).__name__}: {exc}"[:240])
             n_next, cells_run = run_cell_pipeline(
                 cell_ctx,
                 args=args, run_on=run_on, done=done, pool_ids=pool_ids,
@@ -2410,6 +2470,14 @@ def main() -> None:
                 _quota_spent=_quota_spent, _run_by_arm=_run_by_arm,
                 _cap_by_arm=_cap_by_arm, _deferred_by_arm=_deferred_by_arm)
             done.add(f"{cell_ctx.sym}|*")
+
+    # F15: the bucket verdicts of this pass, and the stage's one line.
+    if _PREMIUM is not None:
+        try:
+            _bv_rows = _PREMIUM.sweep_end()
+            log(_PREMIUM.line() + f"; bucket verdicts {[r['verdict'] for r in _bv_rows]}")
+        except Exception as exc:                            # noqa: BLE001
+            log(f"premium stage sweep end: {type(exc).__name__}: {exc}"[:240])
 
     # F14 / CL-66: what the fetch memory parked, paused and deferred this
     # sweep — every deferral is counted here, so nothing is thinned silently.
@@ -2887,7 +2955,10 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                 continue
         _arm = ha.arm_of(sym, hunt_iv)
         _qkey = (eff_name, _bucket_of.get(sym, "unbucketed"))
-        _is_quota = _qkey in _quota_pending
+        # F15 / CL-46: a pending look is spent only on ITS member when one was
+        # assigned; with no assignment, the first queued member (as before).
+        _is_quota = (_qkey in _quota_pending
+                     and _QUOTA_MEMBER.get(_qkey, sym) == sym)
         if (not _is_quota
                 and _run_by_arm.get(_arm, 0) >= _cap_by_arm.get(_arm, 10 ** 9)):
             _deferred_by_arm[_arm] = _deferred_by_arm.get(_arm, 0) + 1

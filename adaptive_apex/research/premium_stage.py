@@ -1,0 +1,318 @@
+"""The PREMIUM STAGE — where the creation loop hands a premium to the hold
+route, and a bucket to its verdict (CL-74, CL-75, CL-46's member detail).
+
+**THE GAP, NAMED BEFORE THE BUILD (R3).** `hold_route` and `bucket_verdict`
+are functions; without a caller the gap is still open (a module no standing
+loop reaches is BUILT, NOT WIRED — the health estate's own finding). This is
+the one seam `scripts/loop_background.py` calls: `observe` once per prepared
+instrument, `sweep_end` once per sweep. Every call is guarded by the loop: a
+stage failure is logged and never breaks the sweep.
+
+WHAT A SWEEP DOES HERE
+======================
+`observe(sym, interval, series, labels, cost)` — daily bars only (a hold has
+no bar size of its own; BATCH-006 judged holds on 1d):
+  1. asset class (`routing.asset_class_of`); fx is refused by name
+     (`hold_route.HOLD_ASSET_CLASSES`, R-F15-2);
+  2. the hold's dated returns, restricted to the dates the labeller covers
+     (the judge's own convention), split by `holdout.boundary_for_dated`;
+  3. ONCE PER INSTRUMENT, EVER: the screen registers `HOLD-SCREEN-<sym>-1d`
+     BEFORE it looks, then reads the DEVELOPMENT window only
+     (`hold_route.nominate_hold`, the arm rule R-D chose) and resolves the
+     trial with its answer in a fixed `key=value` form this module alone
+     writes and reads (`_SCREEN_FORM`);
+  4. a nomination registers `HOLD-<sym>-1d` by route `hold-premium`, judges
+     it on the holdout (`hold_route.judge_hold`, deflated by EVERY hold
+     screen in the pool), resolves it, and writes the judged row to the loop's
+     own pass or failure ledger with `route` as a field.
+`sweep_end()` — per (P-R33 bucket, asset class) with at least
+`MIN_BUCKET_MEMBERS` daily members observed this sweep: the members' hold
+returns on their COMMON dates, split the same way, the verdict on the
+DEVELOPMENT matrix (`bucket_verdict.read`) registered first as
+`BUCKET-SCREEN-...`; a SINGLE_NAME verdict nominates that member's hold (the
+SAME trial id as the hold route's, so one instrument is never two trials), a
+BUCKET_WIDE verdict the equal-weight basket. Every verdict, and every basket
+judgement, is one row of `BUCKET_RECORD`.
+
+WHY A BASKET PASS DOES NOT ENTER THE TESTER (stated, a LIMIT)
+=============================================================
+A single-instrument hold pass is a row the tester's intake already admits
+(`testing/intake.py` `verify`; `buy_and_hold` runs in `averaged_position`). A
+BASKET has no paper route: R-CL-27 rules pooled conventions for a
+multi-instrument strategy as a separate ruling, and none is given for a
+basket hold. So a basket pass is RECORDED in `BUCKET_RECORD` with
+`final_pass` and never written to the pass ledger.
+
+WHY THE BUCKET IS CUT BY ASSET CLASS — R-F15-3 (self-resolved, PROVISIONAL)
+===========================================================================
+The live P-R33 bucket mixes 84 crypto, 80 US equity, 18 fx and 2 LSE names:
+it groups by which timing families are PRESENT, not by what a hold is paid
+for. A premium is a property of an asset class (Asness, Moskowitz & Pedersen
+2013; Israel & Moskowitz 2013), and a basket must be holdable on one
+calendar. So a bucket's verdict is read per asset class inside it. Reverting
+is `CUT_BY_CLASS = False`.
+
+DETERMINISM: `run_on` and `seed` are threaded; nothing reads a clock.
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
+
+import numpy as np
+
+from adaptive_apex.research import bucket_verdict as bv
+from adaptive_apex.research import creation_route
+from adaptive_apex.research import hold_route as hr
+
+VERSION = "premium-stage-1"           # 2026-10-26, F15
+HOLD_INTERVAL = "1d"
+#: R1 — chosen a priori: a leave-one-out reading on two members leaves a
+#: single name as "the rest"; three is the smallest bucket with a rest.
+MIN_BUCKET_MEMBERS = 3
+#: R-F15-3 (self-resolved, provisional).
+CUT_BY_CLASS = True
+_SCREEN_FORM = re.compile(r"hold-screen dev_sr=(-?[0-9.eE+-]+|nan) psr=(-?[0-9.eE+-]+|nan) nominate=(True|False)")
+
+
+def _sr(x: Sequence[float]) -> float:
+    a = np.asarray(x, dtype=float)
+    sd = float(a.std(ddof=1)) if len(a) > 1 else 0.0
+    return float(a.mean()) / sd if sd > 0 else 0.0
+
+
+class PremiumStage:
+    def __init__(self, *, pool_path, passes_path, failures_path, bucket_record,
+                 run_on: str, seed: int, bucket_of: Mapping[str, str],
+                 cut_version: str = "", log: Callable[[str], None] = print,
+                 asset_class_of: Optional[Callable[[str], str]] = None,
+                 held_book_fn: Optional[Callable[[], Sequence[tuple]]] = None):
+        self.pool = Path(pool_path)
+        self.passes = Path(passes_path)
+        self.failures = Path(failures_path)
+        self.bucket_record = Path(bucket_record)
+        self.run_on = run_on
+        self.seed = int(seed)
+        self.bucket_of = dict(bucket_of or {})
+        self.cut_version = cut_version or "uncut"
+        self.log = log
+        if asset_class_of is None:
+            from adaptive_apex.data_vendors.routing import asset_class_of
+        self.asset_class_of = asset_class_of
+        #: The loop's held book (`loop_background._held_book`), read for g4 the
+        #: same way every judged cell's is. None = an empty book, which g4
+        #: records as the cold-start triviality.
+        self.held_book_fn = held_book_fn or (lambda: ())
+        #: The pool's ids, read ONCE (the pool holds tens of thousands of rows
+        #: and the loop observes hundreds of instruments a sweep); every id
+        #: this stage registers is added as it is written.
+        self._ids = {t.trial_id for t in self._pool_rows()}
+        self._dated: Dict[str, List[Tuple[str, float]]] = {}
+        self._cost: Dict[str, float] = {}
+        self.counts = {"observed": 0, "refused_class": 0, "screened": 0,
+                       "already_screened": 0, "nominated": 0, "passed": 0}
+
+    # ------------------------------------------------------------ helpers
+    def _pool_rows(self):
+        from adaptive_apex.research.trial_registry import read
+        return read(self.pool) if self.pool.exists() else ()
+
+    def _screen_stats(self) -> Tuple[int, float]:
+        """(number of hold screens in the pool, variance of their dev Sharpe)."""
+        srs = []
+        for t in self._pool_rows():
+            if t.trial_id.startswith("HOLD-SCREEN-") and t.result_summary:
+                m = _SCREEN_FORM.search(t.result_summary)
+                if m and m.group(1) != "nan":
+                    srs.append(float(m.group(1)))
+        n = len(srs)
+        return n, (float(np.var(srs, ddof=1)) if n > 1 else 0.0)
+
+    def _append(self, path: Path, row: dict) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(row, ensure_ascii=False, default=str) + "\n")
+
+    def _split(self, dated):
+        from adaptive_apex.research.holdout import boundary_for_dated
+        dev_n = boundary_for_dated(dated).index
+        return dated[:dev_n], dated[dev_n:]
+
+    # ------------------------------------------------------------ per instrument
+    def observe(self, *, sym: str, interval: str, series, labels, cost: float,
+                ) -> Optional[dict]:
+        if interval != HOLD_INTERVAL:
+            return None
+        self.counts["observed"] += 1
+        ok, why = hr.admissible_class(self.asset_class_of(sym))
+        if not ok:
+            self.counts["refused_class"] += 1
+            return {"sym": sym, "refused": why}
+        dated = [(d, r) for d, r in hr.hold_returns(series, round_trip_cost=cost)
+                 if d in labels]
+        if len(dated) < 60:
+            return None
+        self._dated[sym] = dated
+        self._cost[sym] = cost
+        sid = f"HOLD-SCREEN-{sym}-{HOLD_INTERVAL}"
+        if sid in self._ids:
+            self.counts["already_screened"] += 1
+            return None
+        dev, held = self._split(dated)
+        from adaptive_apex.research.trial_registry import (Trial, TrialType,
+                                                           register, resolve)
+        register(self.pool, Trial(
+            trial_id=sid, date=self.run_on, trial_type=TrialType.EPISODE,
+            instrument_bar_size=f"{sym} {HOLD_INTERVAL}",
+            basis=(f"hold screen ({hr.VERSION}, nominator {hr.NOMINATOR}): "
+                   f"{sym}'s buy-and-hold on its DEVELOPMENT window "
+                   f"({len(dev)} bars, ending {dev[-1][0]}) only; registered "
+                   "before the look; once per instrument, ever")))
+        self._ids.add(sid)
+        devr = [r for _, r in dev]
+        nominate, psr, basis = hr.nominate_hold(devr)
+        resolve(self.pool, sid, date=self.run_on,
+                result_summary=(f"hold-screen dev_sr={_sr(devr):.6g} "
+                                f"psr={psr:.6g} nominate={bool(nominate)}"))
+        self.counts["screened"] += 1
+        if not nominate:
+            return {"sym": sym, "nominated": False, "psr": psr}
+        return self._nominate_and_judge(
+            sym=sym, members=(sym,), dev=devr, held=[r for _, r in held],
+            held_dates=[d for d, _ in held], route=creation_route.HOLD_PREMIUM,
+            dev_psr=psr, basis=basis, cost=cost)
+
+    def _nominate_and_judge(self, *, sym, members, dev, held, held_dates, route,
+                            dev_psr, basis, cost, bucket=None) -> Optional[dict]:
+        from adaptive_apex.research.trial_registry import resolve
+        nom = hr.register_nomination(
+            self.pool, instrument=sym, bar_size=HOLD_INTERVAL, on=self.run_on,
+            route=route, dev_psr=dev_psr, basis=basis,
+            members=members if len(members) > 1 else (),
+            bucket=bucket, cut_version=self.cut_version)
+        if nom is None:
+            return {"sym": sym, "nominated": True, "duplicate": True}
+        self.counts["nominated"] += 1
+        n_screens, var = self._screen_stats()
+        judged = hr.judge_hold(dev, held, effective_trials=max(n_screens, 2),
+                               trial_sr_variance=var, seed=self.seed,
+                               round_trip_cost=cost,
+                               held_map=dict(zip(held_dates, held)),
+                               held_book=self.held_book_fn())
+        resolve(self.pool, nom.trial_id, date=self.run_on,
+                result_summary=(f"hold judge {judged['judgement']}; g2="
+                                f"{judged['g2_creation_score']:.4f}; final "
+                                f"{'PASS' if judged['final_pass'] else 'no'}")[:900])
+        row = {
+            "strategy_id": nom.trial_id, "family": hr.FAMILY,
+            "instrument": sym, "interval": HOLD_INTERVAL, "run_on": self.run_on,
+            "route": route, "stage": VERSION, "nominator": hr.NOMINATOR,
+            "dev_psr": dev_psr, "nomination_basis": basis,
+            "effective_trials": max(n_screens, 2),
+            "holdout_first": held_dates[0] if held_dates else None,
+            "holdout_note": ("the holdout is the instrument's last quarter at "
+                             "nomination; a hold has no fitted parameters, so "
+                             "the nomination selects on the DEVELOPMENT window "
+                             "only (pre-registration MC-2)"),
+            **judged,
+        }
+        if len(members) > 1:
+            row.update({"members": list(members), "bucket": bucket,
+                        "cut_version": self.cut_version})
+            self._append(self.bucket_record, {"kind": "basket_judged", **row})
+        else:
+            self._append(self.passes if judged["final_pass"] else self.failures, row)
+        self.counts["passed"] += int(bool(judged["final_pass"]))
+        return row
+
+    # ------------------------------------------------------------ per sweep
+    def groups(self) -> Dict[Tuple[str, str], List[str]]:
+        out: Dict[Tuple[str, str], List[str]] = {}
+        for sym in sorted(self._dated):
+            b = self.bucket_of.get(sym)
+            if b is None:
+                continue
+            cls = self.asset_class_of(sym) if CUT_BY_CLASS else "all"
+            out.setdefault((b, cls), []).append(sym)
+        return {k: v for k, v in out.items() if len(v) >= MIN_BUCKET_MEMBERS}
+
+    def sweep_end(self) -> List[dict]:
+        from adaptive_apex.research.trial_registry import (Trial, TrialType,
+                                                           register, resolve)
+        rows = []
+        for (bucket, cls), members in sorted(self.groups().items()):
+            common = set.intersection(*(set(d for d, _ in self._dated[m]) for m in members))
+            dates = sorted(common)
+            if len(dates) < 60:
+                continue
+            maps = {m: dict(self._dated[m]) for m in members}
+            dated = [(d, 0.0) for d in dates]
+            from adaptive_apex.research.holdout import boundary_for_dated
+            dev_n = boundary_for_dated(dated).index
+            R = np.array([[maps[m][d] for d in dates] for m in members])
+            sid = (f"BUCKET-SCREEN-{bucket}-{cls}-{self.cut_version}-"
+                   f"{HOLD_INTERVAL}").upper()
+            if sid in self._ids:
+                continue
+            register(self.pool, Trial(
+                trial_id=sid, date=self.run_on, trial_type=TrialType.EPISODE,
+                instrument_bar_size=f"{bucket}:{cls} {HOLD_INTERVAL}",
+                basis=(f"bucket verdict ({bv.VERSION}) on {len(members)} {cls} "
+                       f"member(s) of {bucket} ({self.cut_version}): the "
+                       "equal-weight hold basket's DEVELOPMENT window "
+                       f"({dev_n} common bars) only; registered before the look")))
+            self._ids.add(sid)
+            try:
+                reading = bv.read(R[:, :dev_n], members, seed=self.seed)
+            except bv.BucketVerdictMisuse as exc:
+                resolve(self.pool, sid, date=self.run_on,
+                        result_summary=f"bucket verdict refused: {exc}"[:900])
+                continue
+            resolve(self.pool, sid, date=self.run_on,
+                    result_summary=(f"bucket verdict {reading.verdict}; "
+                                    f"{reading.reason}")[:900])
+            rec = {"kind": "verdict", "run_on": self.run_on, "bucket": bucket,
+                   "asset_class": cls, "cut_version": self.cut_version,
+                   "trial_id": sid, "verdict": reading.verdict,
+                   "n_members": len(members), "dev_bars": dev_n,
+                   "loo_ratio": reading.loo_ratio, "loo_member": reading.loo_member,
+                   "equal_means_test": reading.equal_means_test,
+                   "equal_means_p": reading.equal_means_p,
+                   "basket_psr": reading.basket_psr, "readings": reading.readings,
+                   "reason": reading.reason, "stage": VERSION}
+            self._append(self.bucket_record, rec)
+            rows.append(rec)
+            nom = reading.nomination
+            if nom is None:
+                continue
+            held_dates = dates[dev_n:]
+            if nom.kind == bv.NOMINATE_MEMBER:
+                m = nom.members[0]
+                mdev, mheld = self._split(self._dated[m])
+                self._nominate_and_judge(
+                    sym=m, members=(m,), dev=[r for _, r in mdev],
+                    held=[r for _, r in mheld], held_dates=[d for d, _ in mheld],
+                    route=creation_route.BUCKET_VERDICT,
+                    dev_psr=float(reading.basket_psr or float("nan")),
+                    basis=f"bucket verdict SINGLE_NAME in {bucket}:{cls}",
+                    cost=self._cost[m])
+            else:
+                basket = R.mean(0)
+                self._nominate_and_judge(
+                    sym=f"BASKET:{bucket}:{cls}", members=tuple(members),
+                    dev=list(basket[:dev_n]), held=list(basket[dev_n:]),
+                    held_dates=held_dates, route=creation_route.BUCKET_VERDICT,
+                    dev_psr=float(reading.basket_psr or float("nan")),
+                    basis=f"bucket verdict BUCKET_WIDE in {bucket}:{cls}",
+                    cost=float(np.mean([self._cost[m] for m in members])),
+                    bucket=bucket)
+        return rows
+
+    def line(self) -> str:
+        c = self.counts
+        return (f"premium stage ({VERSION}): observed {c['observed']} daily, "
+                f"{c['refused_class']} refused by class, {c['screened']} hold "
+                f"screen(s) new, {c['already_screened']} already screened, "
+                f"{c['nominated']} nominated, {c['passed']} passed")
