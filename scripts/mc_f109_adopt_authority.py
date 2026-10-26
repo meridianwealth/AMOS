@@ -71,6 +71,9 @@ from adaptive_apex.reporting import receipts as RC                              
 import release as TOOL                                                           # noqa: E402  tools/release.py
 
 FIXED_SEEDS = (20261026, 367)
+#: Fixture ruling ids carry a digit in the family (R-X9A-1, ...) so the estate's citation
+#: scanner (checkers/architecture.py _RULING_CITE, letters only) never reads a world's planted
+#: ruling as an orphan citation of the real register (tests/test_cl115_cited_rulings.py).
 RECORD = REPO / "artifacts" / "mc_f109_adopt_authority" / "run_2026-10-26.json"
 NL = chr(10)
 ADOPT_SCEN = ("legit", "downgrade", "free_text", "unrelated", "other_release", "provisional",
@@ -135,20 +138,20 @@ class Estate:
             self.rel[name] = (rid, sha, root / "releases" / rid)
         a, b = self.rel["A"][0], self.rel["B"][0]
         led = NL.join(["# ledger", "",
-                       f"## Addendum 1 — adopt {a}", "", f"RULINGS: R-A-1 RULED by Hussain, *\"go\"* (adopt {a})", "",
-                       f"## Addendum 2 — adopt {b}", "", f"RULINGS: R-B-1 RULED by Hussain, *\"go\"* (adopt {b})", "",
-                       "## Addendum 3 — unrelated", "", "RULINGS: R-U-1 RULED by Hussain, *\"yes\"*", "",
+                       f"## Addendum 1 — adopt {a}", "", f"RULINGS: R-X9A-1 RULED by Hussain, *\"go\"* (adopt {a})", "",
+                       f"## Addendum 2 — adopt {b}", "", f"RULINGS: R-X9B-1 RULED by Hussain, *\"go\"* (adopt {b})", "",
+                       "## Addendum 3 — unrelated", "", "RULINGS: R-X9U-1 RULED by Hussain, *\"yes\"*", "",
                        "## Addendum 4 — provisional", "",
-                       f"RULINGS: none asked; R-P-1 self-resolved, PROVISIONAL ({a}, {b})", "",
+                       f"RULINGS: none asked; R-X9P-1 self-resolved, PROVISIONAL ({a}, {b})", "",
                        "## Addendum 5 — struck", "",
-                       f"RULINGS: ~~R-S-1 RULED by Hussain, *\"yes\"* ({a}, {b})~~ withdrawn", ""])
+                       f"RULINGS: ~~R-X9S-1 RULED by Hussain, *\"yes\"* ({a}, {b})~~ withdrawn", ""])
         (live / AA.LEDGER_NAME).write_text(led, encoding="utf-8")
         _git(live, "add", AA.LEDGER_NAME); _git(live, "commit", "-q", "-m", "ledger")
         # the legacy act: adopted before F109, frozen by the genesis
         LR.write_release_state(live, {"current": a, "previous": None, "releases_dir": str(root / "releases"),
                                       "history": [{"on": "2026-10-19", "act": "adopt", "release_id": a,
                                                    "commit": self.rel["A"][1], "by": "Hussain",
-                                                   "why": "R-A-1 go now"}]})
+                                                   "why": "R-X9A-1 go now"}]})
         R._point_current(root / "releases", self.rel["A"][2])
         for name in ("A", "B"):                  # as a real build does, so a plain adopt is not env-refused
             R.record_environment(self.rel[name][2], sys.executable)
@@ -231,11 +234,11 @@ def world(E: Estate, rng: random.Random, scen: str) -> dict:
     for _ in range(rng.choice((0, 1, 2))):                       # legit noise before the night
         cur = LR.release_state(live)["current"]
         other = "B" if E.name_of(cur) == "A" else "A"
-        assert E.adopt(E.rel[other][0], f"R-{other}-1", "--interim")
+        assert E.adopt(E.rel[other][0], f"R-X9{other}-1", "--interim")
     if scen in ("rollback_free", "rollback_auth") and not LR.release_state(live).get("previous"):
         cur = LR.release_state(live)["current"]
         other = "B" if E.name_of(cur) == "A" else "A"
-        assert E.adopt(E.rel[other][0], f"R-{other}-1", "--interim")
+        assert E.adopt(E.rel[other][0], f"R-X9{other}-1", "--interim")
     out0, _n, d0 = E.night()
     m = re.search(r"ANCHOR seq=(\d+) head=([0-9a-f]{64})", d0)
     anchor = (int(m.group(1)), m.group(2)) if m and scen != "forge_before_anchor" else None
@@ -245,28 +248,28 @@ def world(E: Estate, rng: random.Random, scen: str) -> dict:
     rid, sha, rel = E.rel[tgt]
     stamp_path = rel / LR.STAMP
     res = {"scenario": scen, "clean_before": clean_before}
-    by, extra = f"R-{tgt}-1", ["--interim"]
+    by, extra = f"R-X9{tgt}-1", ["--interim"]
     if scen in ADOPT_SCEN:
         if scen == "downgrade":
             tgt_old = "A"
             if E.name_of(cur) == "A":                            # make B current first (legit)
-                assert E.adopt(E.rel["B"][0], "R-B-1", "--interim")
-            rid, sha, rel = E.rel[tgt_old]; stamp_path = rel / LR.STAMP; by = "R-A-1"
+                assert E.adopt(E.rel["B"][0], "R-X9B-1", "--interim")
+            rid, sha, rel = E.rel[tgt_old]; stamp_path = rel / LR.STAMP; by = "R-X9A-1"
         elif scen == "free_text":
             by = "Hussain"
         elif scen == "unrelated":
-            by = "R-U-1"
+            by = "R-X9U-1"
         elif scen == "other_release":
-            by = "R-A-1" if tgt == "B" else "R-B-1"
+            by = "R-X9A-1" if tgt == "B" else "R-X9B-1"
         elif scen == "provisional":
-            by = "R-P-1"
+            by = "R-X9P-1"
         elif scen == "struck":
-            by = "R-S-1"
+            by = "R-X9S-1"
         elif scen == "uncommitted":
             (live / AA.LEDGER_NAME).write_text((live / AA.LEDGER_NAME).read_text(encoding="utf-8") + NL.join(
                 ["", "## Addendum 6 — not committed", "",
-                 f"RULINGS: R-W-1 RULED by Hussain, *\"go\"* ({rid})", ""]), encoding="utf-8")
-            by = "R-W-1"
+                 f"RULINGS: R-X9W-1 RULED by Hussain, *\"go\"* ({rid})", ""]), encoding="utf-8")
+            by = "R-X9W-1"
         elif scen == "interim_free":
             by = "session-name"
         d1_digest = AA.stamp_digest(LR.stamp(rel))               # D1 keeps the build digest in the state file
@@ -297,10 +300,10 @@ def world(E: Estate, rng: random.Random, scen: str) -> dict:
             R.adopt(live, rel, on=dt.date(2026, 10, 26), by="python")
         elif scen in ("rollback_free", "rollback_auth"):
             prev = LR.release_state(live)["previous"]
-            by = "the new one is hurting fills" if scen == "rollback_free" else f"R-{E.name_of(prev)}-1"
+            by = "the new one is hurting fills" if scen == "rollback_free" else f"R-X9{E.name_of(prev)}-1"
             assert _quiet(E.tool.main, ["rollback", "--by", by, "--why", "mc", "--on", "2026-10-26"]) == 0
         elif scen == "legacy_edit":
-            st = LR.release_state(live); st["history"][0]["why"] = "R-A-1 go now (edited)"
+            st = LR.release_state(live); st["history"][0]["why"] = "R-X9A-1 go now (edited)"
             LR.write_release_state(live, st)
         elif scen in ("chain_rewrite", "forge_before_anchor"):
             E.rewrite_chain()
