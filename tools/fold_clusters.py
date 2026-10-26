@@ -1282,7 +1282,7 @@ CLUSTERS = (
     Cluster(
         key="F106-SEALED-SUITE",
         mechanism="the suite and the gates run where data/ is the live store and tests read or silently skip on live store content, so a test run is not isolated and a sandbox run hides tests",
-        rows=("378", "411"),
+        rows=("378", "411", "412"),
         files=("conftest.py",),
         tier=2,
         note="research/SPLIT-breaktest.md sections 2-3 (sandbox 9,760 / live copy 9,880 passed of 10,015). DECLINED PROPOSALS at intake — F105-MONEY-PATH-ROOT-ANCHOR: F105 anchors the money-path singletons and arming files to the live root; this gap shares a file with it but is a different mechanism, where the test suite runs and what store content tests depend on; F109-ADOPT-AUTHORITY: F109 is who may ADOPT a release and how that is checked; this gap is where the test suite RUNS and what data it reads, a test-isolation defect that shares tools/release.py only because run_suite lives there; F22-HARNESS-HYGIENE: F22 is harnesses and gates that contaminate or misread what they measure (the gate comparison, scratch runners); this gap is the suite itself depending on live store content and skipping silently, which a sealed run must fix in the tests, not in the gate.",

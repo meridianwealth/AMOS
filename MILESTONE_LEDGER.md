@@ -90579,3 +90579,62 @@ LEFTOVERS:
 SUITE: before the first edit, at 4ea0581 (parallel `-n 16`, `tests/test_l_metamorphic.py` deselected and run serially): **10,455 collected, 10,444 passed, 3 failed, 8 skipped**. The three failures are not this fold's. `test_r24_proposal_legs` names nine notes, none of them mine; prod-7a recorded the same nine in 909, and this fold's own note conforms. `test_pending_expiry` is the live-store gap S-BG-7669 that 909 also recorded. `test_health_nightly_smoke` timed out at 840 s under that load and is re-run alone. `tools/known_failures.py` declares none. Caveat: my judge.py edit landed while that run was in progress; workers had already imported it. The after-run is in a dated note below.
 
 FILES: `adaptive_apex/research/judge.py`, `scripts/loop_background.py`, `adaptive_apex/research/hold_route.py`, `scripts/calibration_run.py`, `tests/test_cl396_g4_accounting.py`, `scripts/mc_cl396_g4_accounting.py`, `scripts/measure_series_clock.py`, `research/R-CL396-g4-accounting.md`, `artifacts/mc_cl396_g4_accounting/preregistration.md`, `artifacts/mc_cl396_g4_accounting/prereg_sha1.txt`, `artifacts/mc_cl396_g4_accounting/run_seed20261026.json`, `artifacts/mc_cl396_g4_accounting/run_seed7.json`, `artifacts/mc_cl396_g4_accounting/run_seed396.json`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `CLAUDE.md`; vault `05-build/open-items.md`.
+
+## Addendum 919 — F35 CL-394 FIXED: the ruled-by reader refuses a verb its own clause negates ("None ruled by Hussain") and a struck ruling; built in 55056fa (session adaptive-apex-oneclick-prod-8a; 2026-10-26)
+
+**The hand.** F35-SITTING-RULING-ROUTE, re-handed from prod-07 to prod-8a by amos-assistant on the operator's word (F35#5; prod-07 confirmed it held nothing). CL-394 was the only open row. The cluster header's mechanism line still describes CL-354/CL-43's `"YES" in needs.upper()` defect, which was fixed long before (`adaptive_apex/alerts/rulings.py` line 131). That line is history, not a wrong pointer, and `tools/fold_clusters.py` carries a peer's uncommitted lines, so it is left as it is.
+
+**The defect, with its file and quote (R4).** `adaptive_apex/governance/ruling_record.py` `ruled_segments` kept a segment on `_RULED_BY.search(seg) and not _NONE_LEAD.match(seg)`, and `_NONE_LEAD` is `^\s*none\b`. A negation that does not START the segment passed.
+- On the committed ledger at 4ea05819 it accepted 644's and 793's "None ruled by Hussain".
+- It also accepted 799's struck `~~R-CC-1 RATIFIED by Hussain`, because `split_top` cut the strike at its `;`.
+- F109's `adopt_authority._NEG` already refused 644. Two owners disagreeing is the finding (clause a).
+
+**What was built (55056fa).**
+- `verb_negated` reads the verb's OWN clause. That is ConText's scope (Harkema et al. 2009): back to the last clause end or termination word.
+- It refuses a negation or hypothetical trigger within six words of the verb. Six words is NegEx's window (Chapman et al. 2001), chosen a priori.
+- It sets pseudo-triggers ("no longer", "not only") and code spans aside.
+- `rulings_body` drops struck text before the split.
+- `is_ruled_segment` is the one test both RULINGS-line readers apply (`ruled_segments`, `anchors`).
+- A note head whose every RULED word is negated fails `note_clause_failed`.
+
+**Measured on our own record.**
+- **Verbs:** the reader negates 7 of 348 ruled-by verbs on any line: 533 (a struck duplicate), 644, 793, 799 (struck), 832, 847, and 888 (a quotation). Every one matches the hand labels.
+- **Content negations:** all five that sit behind a dash stay rulings (624, 633, 642, 665, 781).
+- **Monotone:** no addendum gains an accepted id. 644 loses R-F42-3, never ruled. 793 loses R-F86-1 to R-F86-8, which are self-resolved provisionals, never ruled.
+- **The sitting:** `ruled_rows` retires the same 64 rows. No CL row ever sat in a negated segment, so the row's "not measured" clause is now measured.
+- **Anchors:** `anchors` loses ADD-644 and ADD-793.
+- **Note heads:** 0 of 44 structured note rulings have a negated head.
+
+**Simulated (pre-registered, held out).** `scripts/mc_cl394_ruled_negation.py` reads GREEN, 7 of 7, on seeds 20261026, 394 and 715. `--plant-old` reads RED, 3 of 7. Five readers ran over 11 planted classes. The tuning set T was used while writing the rule. The held-out set H was read only at the final run. The adoption rule was fixed beforehand.
+- Only the clause reader reads RULED on no negative case in either set.
+- F109's guard reads RULED on 1,507 of 3,000 held-out negatives.
+- The NegEx fixed window refuses 2,400 of 3,600 positives. That is the literature's scope error, reproduced.
+
+The record is the folder `mc_cl394_ruled_negation` under `artifacts/`. Research: `research/R-CL394-ruled-negation.md`. The argues-the-other-way source is van Es et al. 2022: ML beats rules on F1, and 41% of rule false positives are scope errors. It shapes the planted classes, and it does not transfer as a method: the reader must be deterministic, and there is no training set.
+
+**Not built, by measurement.** The sitting's prose audit (`_PROSE_GIVEN` in `adaptive_apex/alerts/rulings.py`) has the same blindness. The clause rule misreads 3 of the 6 prose sentences it would negate ("AWAITING PRESENTATION to RATIFIED", "no implementation, K09 RULED"), and none of the 6 would change the audit's output. The rule stays in the genre it was measured on.
+
+**The fold.**
+- CL-394's Status cell reads FIXED (vault commit below).
+- `CL_DISPOSITION["394"] = FOLDED_DONE` in `adaptive_apex/governance/id_registry.py`. There is no register row, the same as CL-382.
+- `FOLDED_CL_IDS` gains "394" in `tests/test_one_register.py`.
+- `UNFOLDED_CL_BASELINE` is MEASURED with `tools/ratchet_pin.py` at the fold's vault commit (left CL-394; arrived CL-406, CL-407).
+
+**Logged through the door, into F109-ADOPT-AUTHORITY (owned by prod-c5).**
+- CL-406 (K05): the adopt authority's own `_NEG` duplicates the question and misses what the clause reader refuses (H: 1,507 false RULED).
+- CL-407 (K00:design): `tests/test_adopt_authority.py` `test_a_commit_prefix_binds_as_well_as_the_release_id` builds its near-miss by putting an f in front of the hash, so it fails whenever the fixture hash already starts with f. It failed once here and passed three of three reruns on the same code.
+
+RULINGS: none asked in this act; none self-resolved. The six-word window is chosen a priori (NegEx), and no provisional is raised: the fix only removes acceptances, so it falls in no HALT class.
+
+LEFTOVERS:
+- the adopt authority keeps a second negation reader that misses hypotheticals, strikes and "Neither/Nothing ruled" — `CL-406`
+- F109's commit-prefix test fails about one run in sixteen on unchanged code — `CL-407`
+- a content negation within six words of the verb, joined to it only by a comma, is refused; none on the record — `LIMIT — chosen fail-closed, pinned by test_the_comma_residual_is_refused_and_named`
+- the leading-none rule still refuses two affirmed back-references (843, 888) — `LIMIT — loosening it would re-date CL-45/51/326 and CL-367 to the wrong addendum`
+- the sitting's prose audit is not given the clause rule — `LIMIT — measured, 3 of 6 misreads in narrative prose and no output change`
+- the ledger labels were written by the rule's author — `LIMIT — not blind`
+- a post-verb negation ("ruled by Hussain: no") is not read — `LIMIT — none on the record`
+
+SUITE: before (started before the edit; workers import at collection): 10,456 collected, 10,445 passed, 3 failed, 8 skipped. The three failures are not this fold's: `test_r24_proposal_legs` fails with the same nine-note reason at the pre-fold commit 4ea05819, and the other two are attributed by reason in the dated note below. After: in the dated note below, once the final run completes. `tests/test_ruled_negation.py`: 0 collected before, 13 after.
+
+FILES: `adaptive_apex/governance/ruling_record.py`, `tests/test_ruled_negation.py`, `scripts/mc_cl394_ruled_negation.py`, `research/R-CL394-ruled-negation.md`, the gate's dated record under `artifacts/` (repo 55056fa); `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`; vault `05-build/open-items.md`.

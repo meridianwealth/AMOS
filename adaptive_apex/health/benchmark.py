@@ -1037,6 +1037,9 @@ FAULT_CLASS: Dict[str, str] = {
     # an instrument's daily and intraday files are stamped on clocks a day
     # apart (F14)
     "CL-410": "K11",
+    # a fired live-state tripwire that fails every run and is escalated by
+    # nothing
+    "CL-412": "K12",
     # the paper-test decision log holds rows no paper run made: test rows and
     # run rows in one record (CL-378 polluter census)
     "CL-386": "K05",

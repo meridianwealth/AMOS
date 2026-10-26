@@ -2007,6 +2007,9 @@ CL_DISPOSITION: dict = {
     # every writer (ab651c3)
     "396": "CR-GATES-CAN-FAIL",
     "408": "CR-GATES-CAN-FAIL",
+    # F35 (2026-10-26, prod-8a, addendum 919): CL-394 FIXED - the ruled-by reader
+    # refuses a verb its own clause negates and a struck ruling (55056fa); no register row
+    "394": FOLDED_DONE,
 }
 
 
