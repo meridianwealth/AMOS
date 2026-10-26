@@ -90412,3 +90412,17 @@ LEFTOVERS:
 - the account's autoFx field reads false against the ruled route — `LIMIT — recorded as a contradiction under R4 (a), 908`
 
 FILES: `adaptive_apex/execution/account_conversion.py`, `tests/test_f93_fx_conversion.py`, `scripts/mc_f93_fx_conversion.py`, `research/R-F93-fx-conversion-build.md`, `artifacts/mc_f93_fx_conversion/preregistration.md`, `artifacts/mc_f93_fx_conversion/run_r908_seed20261026.json`, `artifacts/mc_f93_fx_conversion/run_r908_seed7.json`, `artifacts/mc_f93_fx_conversion/run_r908_seed715403.json`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `tests/test_one_register.py`; vault `05-build/open-items.md` (272dc51).
+
+## Addendum 912 — F15 CL-74 R-F15-2 RATIFIED by Hussain: the hold route refuses spot fx, spot gold included for now (session amos-assistant presenting prod-f7's provisional; 2026-10-26)
+
+**What was presented.** R-F15-2, IN FORCE since addendum 892: `adaptive_apex/research/hold_route.py` `admissible_class` refuses spot fx (`HOLD_ASSET_CLASSES` is equity and crypto), because a spot hold earns drift and the premium for holding a currency is carry, which the spot series lacks and addendum 533 R1 declared out of mandate by name. Alternative: accept fx holds like equity and crypto. My own break test on his request, by reading the code and the ledger and with no simulation: the 533 R1 basis holds (carry is out of mandate by name); the evidence is thin, being the absence of any A source presenting a spot currency hold as a premium; and the refusal is wider than currencies, because `routing.asset_class_of` files every `.FOREX` symbol as fx, so spot gold (XAUUSD.FOREX) is refused too, by filing and not by any ruling on gold (not checked whether gold is in the daily universe the route sweeps). Reverting is one constant. Recommendation: refuse, as built.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-F15-2 RATIFIED as built; no code change. Known gap stands and is recorded: the evidence for refusing fx is an absence in the sources and not a measurement, and spot gold is refused only through how its symbol is filed. R-F15-3 remains in force, awaiting presentation.
+
+LEFTOVERS: spot gold is refused by symbol filing and not by a ruling on gold — `LIMIT — one constant reverts it; a gold ruling is his if wanted`
+LEFTOVERS: the case for refusing fx holds rests on an absence in the sources — `LIMIT — no simulation behind this rule`
+
+RULINGS: R-F15-2 RATIFIED by Hussain, *"yes"* (the hold route refuses spot fx, gold included for now); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
