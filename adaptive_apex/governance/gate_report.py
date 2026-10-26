@@ -35,7 +35,7 @@ import json
 import os
 import pathlib
 import tempfile
-from typing import Any, List, Optional, Union
+from typing import Any, List, Optional, Tuple, Union
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 ARTIFACTS = REPO / "artifacts"
@@ -539,9 +539,16 @@ def stale_site_declarations(repo: Union[str, os.PathLike] = REPO) -> List[str]:
     cannot wait for a new write that happens to have the same text."""
     out = []
     for gate, sites in sorted(NON_RECORD_SITES.items()):
-        # a bare name is a `scripts/` gate (the old key); a key with a slash is
-        # repo-relative (CL-255's census, which reads every directory)
-        p = pathlib.Path(repo, gate) if "/" in gate else pathlib.Path(repo, "scripts", gate)
+        # CL-390 (F66, 2026-10-26): the key is read by `declaration_path`, the
+        # ONE reading `_declared` also derives from. Before, this line read every
+        # slash-less key as `scripts/<key>` while `_declared` read a root file
+        # under its bare name, so a root writer's only quieting key read here as
+        # "the gate is gone".
+        rel, why = declaration_path(gate)
+        if rel is None:
+            out.append(f"{gate}: {why}")
+            continue
+        p = pathlib.Path(repo, rel)
         if not p.exists():
             out.append(f"{gate}: the gate is gone")
             continue
@@ -848,13 +855,57 @@ def _sources(repo, sources):
             yield rel, p.read_text(encoding="utf-8", errors="replace")
 
 
+#: What the census never reads (`_sources`' scope rule), so a declaration that
+#: resolves under one of them suppresses nothing.
+_OUT_OF_CENSUS = ("tests/", "legend/", "legacy/", "artifacts/")
+
+
+def declaration_path(key: str) -> Tuple[Optional[str], str]:
+    """The ONE reading of a `NON_RECORD_SITES` key (CL-390, F66, 2026-10-26):
+    (the repo-relative path it declares, "") or (None, why it declares none).
+
+    * a key with a slash is repo-relative (CL-255's census reads every folder);
+    * a bare `mc_*` key is the old census's spelling of `scripts/<key>`
+      (CL-235, kept: CL-303 pins it);
+    * any other bare key is a file at the repository ROOT (`conftest.py`);
+    * `./<name>` anchors a root file whose bare name would read as the legacy
+      `scripts/` spelling, as git anchors a pattern at the root with a leading
+      slash (gitignore(5)); spelt `./` because `pathlib` reads a leading `/`
+      as the drive root on Windows.
+
+    A key that names no file the census reads (absolute, `..`, a backslash, a
+    folder `_sources` skips, not `.py`) resolves to None: it suppresses
+    nothing, so `stale_site_declarations` refuses it by the same rule as a
+    site that matches nothing (Hu et al., FSE 2025). `_declared` derives from
+    this function, so the two readers cannot name different files."""
+    if not key or "\\" in key or key.startswith("/") or ":" in key:
+        return None, "not a repo-relative path"
+    if key.startswith("./"):
+        rel = key[2:]
+        if not rel or "/" in rel:
+            return None, "./ anchors a ROOT file only"
+    elif "/" in key:
+        rel = key
+    elif key.startswith("mc_"):
+        rel = f"scripts/{key}"
+    else:
+        rel = key
+    parts = rel.split("/")
+    if any(p in ("", ".", "..") for p in parts):
+        return None, "not a normal repo-relative path"
+    if rel.startswith(_OUT_OF_CENSUS) or not rel.endswith(".py"):
+        return None, "names a file the census never reads"
+    return rel, ""
+
+
 def _declared(rel: str) -> dict:
-    """A file's declarations: under its repo-relative path, and for a
-    `scripts/mc_*.py` gate also under its bare name (the old census's key)."""
-    d = dict(NON_RECORD_SITES.get(rel, {}))
-    name = rel.rsplit("/", 1)[-1]
-    if rel == f"scripts/{name}" and name.startswith("mc_"):
-        d.update(NON_RECORD_SITES.get(name, {}))
+    """A file's declarations: every key whose `declaration_path` is `rel` —
+    its repo-relative path, a `scripts/mc_*.py` gate's bare name (the old
+    census's key), and `./<name>` for a root file (CL-390)."""
+    d = {}
+    for key in sorted(NON_RECORD_SITES):
+        if declaration_path(key)[0] == rel:
+            d.update(NON_RECORD_SITES[key])
     return d
 
 

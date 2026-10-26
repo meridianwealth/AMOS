@@ -1,0 +1,117 @@
+{
+ "checks_run": 13518,
+ "design": "W0",
+ "detail": {
+  "disagree": 2071,
+  "examples": [
+   {
+    "disagree": [],
+    "flagged": 2,
+    "inexpressible": [
+     "mc_f0.py"
+    ],
+    "keys": 2,
+    "table": [
+     "./w_f2.py",
+     "gone_u1_1.py"
+    ],
+    "world": 1
+   },
+   {
+    "disagree": [
+     "./mc_f1.py :: Path(\"artifacts/u2_1.json\").write_text('{}')",
+     "w_f0.py :: Path(\"artifacts/u2_0.json\").write_text('{}')"
+    ],
+    "flagged": 2,
+    "inexpressible": [
+     "mc_f1.py"
+    ],
+    "keys": 3,
+    "table": [
+     "./mc_f1.py",
+     "w_f0.py",
+     "w_f2.py"
+    ],
+    "world": 2
+   },
+   {
+    "disagree": [
+     "w_f0.py :: Path(\"artifacts/u3_0.json\").write_text('{}')"
+    ],
+    "flagged": 4,
+    "inexpressible": [],
+    "keys": 5,
+    "table": [
+     "./mc_f5.py",
+     "./mc_f6.py",
+     "adaptive_apex/x/w_f3.py",
+     "gone_u3_1.py",
+     "w_f0.py"
+    ],
+    "world": 3
+   },
+   {
+    "disagree": [
+     "./mc_f4.py :: Path(\"artifacts/u4_4.json\").write_text('{}')",
+     "mc_f2.py :: Path(\"artifacts/u4_2.json\").write_text('{}')",
+     "w_f3.py :: Path(\"artifacts/u4_3.json\").write_text('{}')"
+    ],
+    "flagged": 5,
+    "inexpressible": [
+     "mc_f4.py",
+     "mc_f5.py"
+    ],
+    "keys": 7,
+    "table": [
+     "./mc_f4.py",
+     "gone_u4_0.py",
+     "gone_u4_5.py",
+     "gone_u4_6.py",
+     "mc_f2.py",
+     "tools/mc_f1.py",
+     "w_f3.py"
+    ],
+    "world": 4
+   },
+   {
+    "disagree": [
+     "w_f0.py :: Path(\"artifacts/u8_5.json\").write_text('{}')"
+    ],
+    "flagged": 5,
+    "inexpressible": [],
+    "keys": 3,
+    "table": [
+     "gone_u8_3.py",
+     "w_f0.py",
+     "w_f1.py"
+    ],
+    "world": 8
+   }
+  ],
+  "flagged": 6084,
+  "inexpressible": 1726,
+  "keys": 7426,
+  "legacy": {
+   "I5_plant_not_stale": false,
+   "I5_plant_quiet": true,
+   "I6_twin_not_stale": true,
+   "I6_twin_quiet": true,
+   "bare_mc_covers_scripts": true,
+   "bare_mc_not_tools": true,
+   "missing_gate_is_gone": true,
+   "repo_relative": true
+  },
+  "worlds": 2000
+ },
+ "overall": "RED",
+ "plant": "w0",
+ "prereg_sha1": "4d6835f72c3a3e3399c474c50106a8a5426ee4ec\namendment-1 4a32247e9ca707b5b7cc0ae14fd00dfe454691a6",
+ "seed": 20261026,
+ "verdicts": {
+  "I1": "RED",
+  "I2": "RED",
+  "I3": "GREEN",
+  "I5": "RED",
+  "I6": "GREEN"
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "checks_run": 13175,
+ "design": "W0",
+ "detail": {
+  "disagree": 1989,
+  "examples": [
+   {
+    "disagree": [],
+    "flagged": 2,
+    "inexpressible": [
+     "mc_f0.py",
+     "w_f2.py"
+    ],
+    "keys": 2,
+    "table": [
+     "gone_u0_2.py",
+     "tools/mc_f4.py"
+    ],
+    "world": 0
+   },
+   {
+    "disagree": [],
+    "flagged": 1,
+    "inexpressible": [
+     "mc_f0.py"
+    ],
+    "keys": 2,
+    "table": [
+     "mc_f1.py",
+     "tools/mc_f2.py"
+    ],
+    "world": 1
+   },
+   {
+    "disagree": [
+     "./mc_f4.py :: Path(\"artifacts/u2_4.json\").write_text('{}')",
+     "./w_f0.py :: Path(\"artifacts/u2_0.json\").write_text('{}')"
+    ],
+    "flagged": 5,
+    "inexpressible": [
+     "mc_f4.py",
+     "w_f0.py",
+     "w_f3.py"
+    ],
+    "keys": 6,
+    "table": [
+     "./mc_f4.py",
+     "./w_f0.py",
+     "./w_f2.py",
+     "gone_u2_3.py",
+     "scripts/w_f5.py",
+     "tools/mc_f1.py"
+    ],
+    "world": 2
+   },
+   {
+    "disagree": [
+     "tests/mc_f5.py :: Path(\"artifacts/u4_5.json\").write_text('{}')"
+    ],
+    "flagged": 3,
+    "inexpressible": [
+     "mc_f1.py"
+    ],
+    "keys": 4,
+    "table": [
+     "./mc_f2.py",
+     "gone_u4_1.py",
+     "mc_f0.py",
+     "tests/mc_f5.py"
+    ],
+    "world": 4
+   },
+   {
+    "disagree": [
+     "tests/w_f0.py :: Path(\"artifacts/u5_0.json\").write_text('{}')"
+    ],
+    "flagged": 5,
+    "inexpressible": [
+     "mc_f1.py"
+    ],
+    "keys": 1,
+    "table": [
+     "tests/w_f0.py"
+    ],
+    "world": 5
+   }
+  ],
+  "flagged": 5959,
+  "inexpressible": 1706,
+  "keys": 7208,
+  "legacy": {
+   "I5_plant_not_stale": false,
+   "I5_plant_quiet": true,
+   "I6_twin_not_stale": true,
+   "I6_twin_quiet": true,
+   "bare_mc_covers_scripts": true,
+   "bare_mc_not_tools": true,
+   "missing_gate_is_gone": true,
+   "repo_relative": true
+  },
+  "worlds": 2000
+ },
+ "overall": "RED",
+ "plant": "w0",
+ "prereg_sha1": "4d6835f72c3a3e3399c474c50106a8a5426ee4ec\namendment-1 4a32247e9ca707b5b7cc0ae14fd00dfe454691a6",
+ "seed": 7,
+ "verdicts": {
+  "I1": "RED",
+  "I2": "RED",
+  "I3": "GREEN",
+  "I5": "RED",
+  "I6": "GREEN"
+ }
+}

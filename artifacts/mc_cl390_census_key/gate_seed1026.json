@@ -1,0 +1,34 @@
+{
+ "checks_run": 13253,
+ "design": "D1",
+ "detail": {
+  "disagree": 0,
+  "examples": [],
+  "flagged": 5957,
+  "inexpressible": 0,
+  "keys": 7288,
+  "legacy": {
+   "I5_plant_not_stale": true,
+   "I5_plant_quiet": true,
+   "I6_twin_not_stale": true,
+   "I6_twin_quiet": true,
+   "bare_mc_covers_scripts": true,
+   "bare_mc_not_tools": true,
+   "missing_gate_is_gone": true,
+   "repo_relative": true
+  },
+  "worlds": 2000
+ },
+ "overall": "GREEN",
+ "plant": null,
+ "prereg_sha1": "4d6835f72c3a3e3399c474c50106a8a5426ee4ec\namendment-1 4a32247e9ca707b5b7cc0ae14fd00dfe454691a6",
+ "seed": 1026,
+ "verdicts": {
+  "I1": "GREEN",
+  "I2": "GREEN",
+  "I3": "GREEN",
+  "I5": "GREEN",
+  "I6": "GREEN",
+  "I7": "GREEN"
+ }
+}

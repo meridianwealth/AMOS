@@ -1,0 +1,114 @@
+{
+ "checks_run": 13518,
+ "design": "DA",
+ "detail": {
+  "disagree": 1282,
+  "examples": [
+   {
+    "disagree": [],
+    "flagged": 2,
+    "inexpressible": [
+     "mc_f0.py"
+    ],
+    "keys": 2,
+    "table": [
+     "./w_f2.py",
+     "gone_u1_1.py"
+    ],
+    "world": 1
+   },
+   {
+    "disagree": [
+     "./mc_f1.py :: Path(\"artifacts/u2_1.json\").write_text('{}')"
+    ],
+    "flagged": 2,
+    "inexpressible": [
+     "mc_f1.py"
+    ],
+    "keys": 3,
+    "table": [
+     "./mc_f1.py",
+     "w_f0.py",
+     "w_f2.py"
+    ],
+    "world": 2
+   },
+   {
+    "disagree": [
+     "./mc_f4.py :: Path(\"artifacts/u4_4.json\").write_text('{}')",
+     "mc_f2.py :: Path(\"artifacts/u4_2.json\").write_text('{}')"
+    ],
+    "flagged": 5,
+    "inexpressible": [
+     "mc_f4.py",
+     "mc_f5.py"
+    ],
+    "keys": 7,
+    "table": [
+     "./mc_f4.py",
+     "gone_u4_0.py",
+     "gone_u4_5.py",
+     "gone_u4_6.py",
+     "mc_f2.py",
+     "tools/mc_f1.py",
+     "w_f3.py"
+    ],
+    "world": 4
+   },
+   {
+    "disagree": [
+     "mc_f1.py :: Path(\"artifacts/u10_1.json\").write_text('{}')"
+    ],
+    "flagged": 1,
+    "inexpressible": [],
+    "keys": 3,
+    "table": [
+     "adaptive_apex/x/w_f2.py",
+     "gone_u10_0.py",
+     "mc_f1.py"
+    ],
+    "world": 10
+   },
+   {
+    "disagree": [],
+    "flagged": 3,
+    "inexpressible": [
+     "mc_f3.py"
+    ],
+    "keys": 4,
+    "table": [
+     "./w_f0.py",
+     "gone_u12_3.py",
+     "w_f0.py",
+     "w_f2.py"
+    ],
+    "world": 12
+   }
+  ],
+  "flagged": 6084,
+  "inexpressible": 872,
+  "keys": 7426,
+  "legacy": {
+   "I5_plant_not_stale": true,
+   "I5_plant_quiet": true,
+   "I6_twin_not_stale": true,
+   "I6_twin_quiet": true,
+   "bare_mc_covers_scripts": true,
+   "bare_mc_not_tools": true,
+   "missing_gate_is_gone": true,
+   "repo_relative": true
+  },
+  "worlds": 2000
+ },
+ "overall": "RED",
+ "plant": "da",
+ "prereg_sha1": "4d6835f72c3a3e3399c474c50106a8a5426ee4ec\namendment-1 4a32247e9ca707b5b7cc0ae14fd00dfe454691a6",
+ "seed": 20261026,
+ "verdicts": {
+  "I1": "RED",
+  "I2": "RED",
+  "I3": "GREEN",
+  "I5": "GREEN",
+  "I6": "GREEN"
+ }
+}
