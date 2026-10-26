@@ -90244,3 +90244,16 @@ LEFTOVERS: a rollback by a writer who controls the records is detected, not prev
 
 RULINGS: R-F109-1 RATIFIED by Hussain, *"yes"* (rollback is break-glass); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 904 — F109 CL-367 R-F109-2 RATIFIED by Hussain: the ruling an adoption cites must name the release or its commit (session amos-assistant presenting prod-c5's provisional; 2026-10-26)
+
+**What was presented.** R-F109-2, IN FORCE since addendum 888: `adopt --by` must resolve to a ruling that NAMES the release id or a commit prefix of 7 or more hex characters, so an approval is bound to its artefact (in-toto, TUF). Alternative: any ruling by Hussain resolves (the literal reading of the ruling's line), which the simulation showed lets through unrelated, other-release, provisional, struck and working-copy rulings. Recommendation: as built, refusing more than the literal reading in the stop direction and re-opening nothing. The one real adoption on record still reads AUTHORISED through addendum 791, which names r20261017-556c49d.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-F109-2 RATIFIED as built; no code change. Known gap stands: the estate's ruled-by reader made one false resolution in 73 (a negated sentence), logged as CL-394 and refused by this check's negation guard. R-F109-3 to R-F109-5 remain in force, awaiting presentation.
+
+LEFTOVERS: the estate's ruled-by reader reads a negated verb as a ruling — `CL-394`
+
+RULINGS: R-F109-2 RATIFIED by Hussain, *"yes"* (the ruling must name the release or its commit); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
