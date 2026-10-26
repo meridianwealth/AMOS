@@ -240,9 +240,13 @@ def judge_hold(dev: Sequence[float], held: Sequence[float], *,
                effective_trials: int, trial_sr_variance: float,
                held_map: Optional[Dict[str, float]] = None,
                held_book: Sequence[tuple] = (), seed: int,
-               round_trip_cost: float = 0.0) -> dict:
+               round_trip_cost: float) -> dict:
     """BATCH-006's adapted doors on one hold candidate. Returns a row-shaped
     dict: g1 state and doors, g2, g3, g4, the judgement and `final_pass`.
+
+    `round_trip_cost` is REQUIRED, with no default: the caller passes the charge
+    the cost route resolved for the instrument (a default would be a silent
+    zero, and a cost rate written outside the registry - R-002).
 
     `effective_trials` and `trial_sr_variance` are the caller's pool count —
     every hold screen ever registered counts (Bailey & Lopez de Prado 2014;

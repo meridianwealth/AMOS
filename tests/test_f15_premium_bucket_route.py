@@ -157,7 +157,7 @@ def test_the_hold_judge_records_vacuous_doors_with_their_reasons():
     rng = np.random.default_rng(9)
     x = rng.standard_normal(2000) * 0.01 + 0.01 * 1.5 / math.sqrt(252)
     out = hr.judge_hold(x[:1500], x[1500:], effective_trials=10,
-                        trial_sr_variance=0.0004, seed=1)
+                        trial_sr_variance=0.0004, seed=1, round_trip_cost=0.002)
     assert out["family"] == hr.FAMILY and isinstance(out["final_pass"], bool)
     reasons = " ".join(out["g1_door_reasons"].values())
     assert "vacuous" in reasons and "2026-08-28" in reasons
