@@ -90478,3 +90478,46 @@ LEFTOVERS:
 - whether AutoFX would convert an fx-cross or metal buy is unmeasured; the explicit order stands until a real fill shows otherwise — `LIMIT — ruled so in 914; the first real non-GBP fill is the check`
 
 FILES: `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`; vault `05-build/open-items.md` (7804d7f).
+
+## Addendum 916 — F113 `RECEIPT-CHAIN-LOCK`: CL-393 FIXED and folded onto L85 `CR-ADOPT-AUTHORITY` — **the receipt chain's append holds one lock from verify to fsync, and the backfill receipts each event once under the same hold; six unlocked writers had forked the chain within five rows and refused 174 of 180 appends** (session adaptive-apex-oneclick-prod-2f; 2026-10-26)
+
+**The gap (R3).** `adaptive_apex/reporting/receipts.py` `append` read the tail, took the next seq from the row count and prev_hash from the last row, and only then opened the file to append, with no lock spanning the two. Station 1 re-verified the row: the live chain held 17 rows (fill 11, lesson 3, run 2, drill 1), as CL-393 says. A second race of the same shape, which the row does not name: the backfill `scripts/receipt_events.py` called `find` and then `append` for each event, two unlocked steps.
+
+**The build (34c5785).**
+- `append` holds `locked_append.pair_lock(path)` (the OS lock on `<path>.rwlock`, re-entrant per thread) from the verify to the fsync. Signature unchanged; F109's `adopt_authority.append_act` nests in it re-entrantly.
+- New `append_once(path, t, kind, event, key)` returns `(row, appended)`: the find and the append under one hold; refuses a chain that does not verify, as `append` does.
+- `scripts/receipt_events.py`: every fill, lesson and drill goes through `append_once`.
+- `verify` is UNCHANGED, by pre-registered rule D1 (below).
+
+**The gate**, `scripts/mc_cl393_receipt_chain_lock.py`, real OS processes, pre-registered in `artifacts/mc_cl393_receipt_chain_lock/preregistration.md` before the first run and before the module changed. GREEN, I1–I7, on seeds 20261026 and 393 and fresh 20261027; record `gate_seeds_20261026_393.json`.
+- I1, six writers x 30: HEAD's append RED 3 of 3, **TAMPERED within the first 5 rows, 174 of 180 appends refused**; built VALID with 180 rows.
+- I2, six backfills over 20 shared events: find-then-append RED 2 of 2, **12 and 14 duplicate receipts**; built exactly 20.
+- I4, the real path and a directory junction onto it (the release model's `data/` junction): a lock keyed by the path string RED 2 of 2; the built lock, beside the file, holds.
+- I5, a lock holder killed while holding: a lock that is a file's existence RED 2 of 2 (blocked past 10 s); the built OS lock let the next append through in 5–6 ms.
+- I6, a real partial last line: a settle that drops it RED 2 of 2 (reads VALID); built reads TORN and refuses, as before.
+- I7, one writer: built bytes equal HEAD's.
+- **D1, decided by its own rule:** the reader settle was to be built only if an unlocked reader saw a transient break beside locked writers. It saw 0 in ~1,475 reads, so no settle is built and I3's plant is recorded NOT FIRED. That is a finding about this volume, not a promise.
+- Lock hold per append (growing 200-row chain): p50 4.81 ms, p99 17.22 ms, against the inherited 30 s timeout.
+
+**Research**, `research/R-CL393-receipt-chain-lock.md`: Bishop & Dilger 1996 (A, TOCTTOU: the backfill's find is the check exactly as the tail read is); Pillai et al. OSDI 2014 (A, appends are not crash-atomic, so a partial row must stay TORN); Crosby & Wallach 2009 (A, ARGUES THE OTHER WAY: one serial logger, not writers sharing a lock — dropped because no daemon reaches the kill drill and the tools, measured as unnecessary); Microsoft `LockFileEx` (B, an OS lock is freed with its dead holder); SQLite's locking page (B, the other way on reach: locks on network shares are unreliable; the chain is local); the practitioner claim that small appends are atomic (C, refuted by CL-100's A1).
+
+**Tests.** `tests/test_receipts_chain_lock.py`: 14, new (each race through the gate's own arenas, the plant asserted to FIRE). `tests/test_receipts_chain.py` unchanged and passing.
+
+**Fold.** `CL_DISPOSITION["393"] = "CR-ADOPT-AUTHORITY"` (row L85, whose LEFTOVERS named CL-393; L85's own cells are prod-c5's and are not written); `FOLDED_CL_IDS` gains "393"; vault 58ef793 carries the struck OPEN and FIXED cell. `UNFOLDED_CL_BASELINE` MEASURED with `tools/ratchet_pin.py` (value and pin in the commit that carries this addendum).
+
+**Logged through the door** (vault 58ef793, repo 34c5785; both owned by this session, both OPEN):
+- **CL-404** into F58-TRACKED-LIVE-STORES, K05: the live chain is classed F-FIXTURE (`live_stores.FIXTURE_DIRS` holds "receipts") and stays tracked; 7 loop-written rows sat uncommitted on this date. R-CL167's census classed the fixture directories as not changing, true of the chain then and not now — R4 (a).
+- **CL-405** into new F116-RECEIPT-CHAIN-WATCH, K12: nothing alerts when the chain stops verifying; the search's scope is in the row.
+
+**R3 re-score:** no scenario module reads the receipt chain; nothing to re-score.
+
+RULINGS: none given, none owed, none self-resolved. The adopt of a release carrying this commit is Hussain's act on the release route (R-CL244), named below and not raised as a ruling.
+
+LEFTOVERS:
+- the standing loops run the current release, built before this fold, so their appends stay unlocked until a release from a commit holding 34c5785 is adopted — `LIMIT — the adopt is Hussain's, by the release route`
+- a kill inside the single write can leave a partial row that refuses later receipts, and nothing alerts — `CL-405`
+- the live chain is classed a fixture and stays tracked in git — `CL-404`
+- an unlocked reader's transient break was not observed on this volume, so no reader settle is built — `LIMIT — D1, measured on one local NTFS volume`
+- each append still verifies the whole chain under the lock — `LIMIT — O(n), p50 4.81 ms today`
+
+FILES: `adaptive_apex/reporting/receipts.py`, `scripts/receipt_events.py`, `scripts/mc_cl393_receipt_chain_lock.py`, `tests/test_receipts_chain_lock.py`, `research/R-CL393-receipt-chain-lock.md`, `artifacts/mc_cl393_receipt_chain_lock/preregistration.md`, `artifacts/mc_cl393_receipt_chain_lock/gate_seeds_20261026_393.json`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`; vault `05-build/open-items.md` (58ef793).
