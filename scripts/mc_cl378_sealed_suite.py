@@ -315,7 +315,8 @@ def run_real(copy: str, workers: int) -> dict:
     # failing those tests in a sealed run is the guard working.
     herm = (a["lanes"][LN.HERMETIC], b["lanes"][LN.HERMETIC])
     # a refusal of a path INSIDE the sandbox (the Win32 long-path prefix the
-    # fence does not strip, CL-391) is a fence false positive, counted apart
+    # fence did not strip before CL-391's fix, addendum 880) is a fence false
+    # positive, counted apart; kept for a release built before that fix
     sandbox = [os.path.normcase(str(p)) for p in (a["work"], b["work"], copy)]
 
     def _inside_sandbox(path: str) -> bool:

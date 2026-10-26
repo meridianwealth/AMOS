@@ -89502,3 +89502,33 @@ LEFTOVERS:
 - R-CL378-1 to R-CL378-4 — ~~PROVISIONAL R-CL378-1 PROVISIONAL R-CL378-2 PROVISIONAL R-CL378-3 PROVISIONAL R-CL378-4~~ (retagged 2026-10-23 by prod-18: FAULT and PROVISIONAL are not hand-off tags) — `LIMIT — provisional, in force awaiting presentation; see the RULINGS line`
 
 FILES: `conftest.py`, `adaptive_apex/governance/suite_store_guard.py`, `adaptive_apex/governance/suite_lanes.py`, `adaptive_apex/governance/sealed_suite.py`, `adaptive_apex/governance/suite_compare.py`, `adaptive_apex/governance/gate_report.py`, `tools/sealed_suite.py`, `tests/test_suite_store_guard.py`, `tests/test_suite_lanes.py`, `tests/test_suite_compare.py`, `tests/live_state_tests.json`, `tests/live_store_exemptions.json`, `scripts/mc_cl378_sealed_suite.py`, `research/R-CL378-sealed-suite.md`, `artifacts/mc_cl378_sealed_suite/run_2026-10-23.json`, `artifacts/mc_cl378_sealed_suite/run_2026-10-23_green.json`, `tools/fold_pending/F106_sealed_suite_vault.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `CLAUDE.md`; vault `05-build/open-items.md`.
+
+## Addendum 880 — F22 `HARNESS-HYGIENE`, eighth fold: CL-391 FIXED and folded onto `L48 CR-HARNESS-HYGIENE` — **the write fence reads a long-path-prefixed write as the file Windows opens; the obvious fix, stripping the prefix, would have let writes out of the fence, and the pre-fold fence already did on a prefixed root; measured against Windows' own answer on 1,200 drawn spellings, the fix lets nothing out** (session adaptive-apex-oneclick-prod-2f, handed by Hussain on 2026-10-26, "yes", relayed by amos-assistant; 2026-10-26)
+
+**The gap (R3).** `adaptive_apex/research/write_fence.py` `_norm` compared a `\\?\`-prefixed target with roots normalised without the prefix, so a write inside its own root read outside: prod-18's sealed runner (F106) recorded three such refusals, pytest's own tmp lock among them, and counted them apart. The fence's hermetic verdict read false on writes that never left the sandbox.
+
+**What the fix does that the check does not require.** Windows passes a `\\?\` path to the file system LITERALLY (Microsoft, "Naming Files, Paths, and Namespaces", A: "disable all string parsing"; .NET "File path formats", A: "Unless the path starts exactly with `\\?\` ... it is normalized"; "A file or directory called `hidden.` ... is impossible to access in any other way"), while CPython's `abspath` normalises it anyway (measured: `\\?\C:\x\..\y` becomes `\\?\C:\y`). So stripping the prefix is wrong: `\\?\C:\root.\x` writes into the folder `root.` (measured) and would read as inside `root`. `_unprefix` strips only a drive or `UNC\` spelling already in Win32's normal form (where both spellings name one file); any other prefixed spelling is read LITERALLY by `_literal`: never matched to a root if it has a `.`, `..` or empty component or a forward slash (`_exact`); otherwise its parent resolved by the file system itself (`realpath(strict=True)`, junctions included) and its last name kept as written; `_inside` compares a literal target with each root's literal spelling. Normalised outputs carrying `\\?\` (from `//?/` or a long path) or `\\.\X:\` are stripped after normalisation, where stripping is exact.
+
+**A second defect, found by the gate and fixed by the same change.** Armed on a PREFIXED root, the pre-fold fence let `\\?\…\root.\f` write into `root.`: 7 of 800 fixed-seed draws, 12 of 1,200 with a fresh seed.
+
+**The gate** `scripts/mc_cl391_fence_long_path.py` (record under its own name in `artifacts/`, dated 2026-10-26): each drawn spelling is opened with NO fence and Windows' answer read by a literal listing; then OLD (pre-fold `b1557241`), NEW and BLIND (the unconditional strip) are each armed in an identical folder. Fixed seeds 20261026 and 7, 400 draws each: OLD 7 escapes and 247 false refusals; BLIND 28 escapes; **NEW 0 escapes**, 49 false refusals, every one an admin-share spelling. I1 to I5 GREEN (5 of 5); fresh seed 58213 also GREEN (NEW 0 escapes on 1,200). The break test (research note §4) rejected the blind strip by mutation (the twin went RED) and the first NEW, whose I4 went RED on three in-root names with a trailing space or dot.
+
+**Tests.** `tests/test_write_fence.py` 13 collected and 13 passed before, 16 and 16 after:
+- plant `test_plant_a_long_path_prefixed_write_inside_a_root_is_allowed`: RED at HEAD with the fault's own message;
+- twin `test_twin_a_prefixed_spelling_that_names_another_folder_is_still_refused`: carries the pre-fold escape on a prefixed root, so it is RED at HEAD as well, and RED under the blind strip;
+- `test_the_unprefixed_reading_names_only_the_same_file`.
+
+`scripts/mc_cl378_sealed_suite.py`: one comment changed. It said the fence "does not strip"; it now says the fence did not before this fix, and that the counting-apart is kept for a release built before it. No check changed.
+
+**Fold.** CL-391: Status FOLDED 2026-10-26 as `CR-HARNESS-HYGIENE` (row L48, this addendum; L48's write-fence count 13 -> 16), `CL_DISPOSITION["391"]`, `FOLDED_CL_IDS` gains "391"; vault 2759968. The ratchet is the dated line at `UNFOLDED_CL_BASELINE`, 45, measured with `tools/ratchet_pin.py` at that vault commit (-1 +1). `adaptive_apex/governance/gate_report.py` `NON_RECORD_SITES` declares the gate's and the eighth-fold script's sites.
+
+**R3 re-score:** no scenario module reaches the write fence; nothing to re-score.
+
+RULINGS: none asked, none self-resolved; built as the row describes.
+
+LEFTOVERS:
+- the suite's live-store guard reads a store path by its spelling (an 8.3 short name and an admin-share or long-path UNC spelling of a live store are not refused; measured, research note §6), outside this build's diff, logged through the door into F22 and owned by this session `CL-392`
+- an admin-share spelling of a file inside a fenced root is refused (49 of 800 draws) `LIMIT — an alias no path reading can see, refused, never let out`
+- the fence remains a tripwire on Python-level writes, never a security boundary `LIMIT — PEP 578`
+
+FILES: `adaptive_apex/research/write_fence.py`, `tests/test_write_fence.py`, `scripts/mc_cl391_fence_long_path.py`, `artifacts/mc_cl391_fence_long_path/run_2026-10-26.json`, `research/R-CL391-fence-long-path.md`, `scripts/mc_cl378_sealed_suite.py`, `tools/fold_pending/F22_eighth_fold_vault.py`, `adaptive_apex/governance/gate_report.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`; vault `05-build/open-items.md`.

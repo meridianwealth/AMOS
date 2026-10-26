@@ -84,19 +84,97 @@ _STATE: Dict[str, object] = {
 _DEVICES = {os.path.normcase(os.devnull), os.path.normcase("\\\\.\\nul")}
 
 
-def _norm(path) -> str:
-    """Absolute, case-normalised, with the PARENT's links resolved (the file
-    itself may not exist yet)."""
-    p = os.fsdecode(os.fspath(path))
-    parent, name = os.path.split(os.path.abspath(p))
+_LITERAL = "\\\\?\\"          # Win32's long-path prefix: the rest is NOT normalised
+_DEVICE = "\\\\.\\"           # the device prefix: the rest IS normalised
+
+
+def _unprefix(p: str, prefix: str = _LITERAL) -> str:
+    """CL-391 (F22, 2026-10-26): `p` without its Win32 prefix, but ONLY when
+    the two spellings name one file; otherwise `p` unchanged.
+
+    The fence compared a prefixed target against unprefixed roots, so a write
+    inside a root read outside it (prod-18's sealed runner: pytest's own tmp
+    lock). A blind strip is not the fix. Win32 passes the rest of a `\\\\?\\`
+    path to the file system LITERALLY (Microsoft, "Naming Files, Paths, and
+    Namespaces"): `root.` is another folder and `..` is an error, while
+    `os.path.abspath` normalises both away (measured, CPython 3.14), so
+    `\\\\?\\C:\\root.\\x` stripped would read inside `C:\\root` and write
+    outside it. The stripped form is accepted only when it is already in
+    Win32's normal form (`abspath` returns it unchanged), because then the
+    normalisation the unprefixed spelling undergoes changes nothing. Only the
+    drive (`X:\\`) and `UNC\\` forms are stripped; a volume GUID, GLOBALROOT
+    or a device name (`\\\\.\\nul`) keeps its prefix, which reads outside
+    every root and is refused, the safe direction."""
+    if os.name != "nt" or not p.startswith(prefix):
+        return p
+    rest = p[4:]
+    if rest[:4].upper() == "UNC\\":
+        cand = "\\\\" + rest[4:]
+    elif len(rest) >= 3 and rest[0].isalpha() and rest[1:3] == ":\\":
+        cand = rest
+    else:
+        return p
+    return cand if os.path.abspath(cand) == cand else p
+
+
+def _exact(p: str) -> bool:
+    """A prefixed spelling with no `.`, `..` or empty component and no forward
+    slash: its components are the folders Win32 walks, one by one."""
+    rest = p[4:]
+    return "/" not in rest and not any(c in ("", ".", "..") for c in rest.split("\\")[1:])
+
+
+def _literal(p: str) -> str:
+    """A long-path-prefixed spelling NOT in normal form, read as Win32 opens
+    it: the parent resolved by the file system itself (`realpath` on the
+    prefixed parent is the final path of the folder Win32 reaches, junctions
+    included), the last name kept as written (`name ` and `name.` are names
+    there). A `.`, `..` or empty component, or a forward slash, is not
+    resolved at all: Win32 refuses such a path (measured), and reading it
+    lexically would name a file it never opens."""
+    if not _exact(p):
+        return os.path.normcase(p)
+    parent, name = os.path.split(p)
     try:
-        parent = os.path.realpath(parent)
+        parent = _unprefix(os.path.realpath(parent, strict=True))
     except OSError:
         pass
     return os.path.normcase(os.path.join(parent, name))
 
 
+def _norm(path) -> str:
+    """Absolute, case-normalised, with the PARENT's links resolved (the file
+    itself may not exist yet). A long-path-prefixed spelling is read as the
+    file Win32 will open (CL-391): stripped when it names the same file
+    (`_unprefix`), else read literally (`_literal`), because normalising it
+    would name a file Win32 does not open."""
+    p = os.fsdecode(os.fspath(path))
+    if os.name == "nt" and p.startswith(_LITERAL):
+        q = _unprefix(p)
+        if q == p:
+            return _literal(p)
+        p = q
+    parent, name = os.path.split(os.path.abspath(p))
+    try:
+        parent = os.path.realpath(parent)
+    except OSError:
+        pass
+    # `abspath` and `realpath` return the prefix for a `//?/` input and may
+    # for a long path; their output is normalised, so stripping it is exact
+    out = _unprefix(_unprefix(os.path.join(parent, name)), _DEVICE)
+    return os.path.normcase(out)
+
+
 def _inside(p: str, roots: Tuple[str, ...]) -> bool:
+    if os.name == "nt" and p.startswith(_LITERAL):
+        # a literal target (CL-391) is compared with each root's literal
+        # spelling, and only when it has no `.`/`..` left (`_exact`), so a
+        # prefix match is a containment; any other is outside every root
+        if not _exact(p):
+            return False
+        roots = tuple(r if r.startswith(_LITERAL) else
+                      _LITERAL + "unc\\" + r[2:] if r.startswith("\\\\") else _LITERAL + r
+                      for r in roots)
     return any(p == r or p.startswith(r.rstrip(os.sep) + os.sep) for r in roots)
 
 

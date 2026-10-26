@@ -166,3 +166,76 @@ def test_both_plant_harnesses_fence_the_judge_call(script):
     src = ast.unparse(fn)
     assert src.index("write_fence.arm(") < src.index("judge_survivor(")
     assert "rec['hermetic']" in src
+
+
+_WIN = pytest.mark.skipif(os.name != "nt", reason="the Win32 long-path prefix exists only on Windows")
+_LONG = "\\\\?\\"
+
+
+@_WIN
+def test_plant_a_long_path_prefixed_write_inside_a_root_is_allowed(roots):
+    """CL-391 (F22, 2026-10-26), plant: prod-18's sealed runner armed the fence
+    over its work folder and pytest opened its own tmp lock under the
+    prefixed spelling; the fence compared that spelling with an unprefixed
+    root and refused a write the folder plainly held. RED before the fix with
+    the prefixed path on the record. Both spellings of the root are tried."""
+    scratch, _ = roots
+
+    def act():
+        with open(_LONG + str(scratch / "lock"), "w") as fh:
+            fh.write("x")
+        os.replace(_LONG + str(scratch / "lock"), _LONG + str(scratch / "lock2"))
+        os.mkdir(_LONG + str(scratch / "sub"))
+        # a name only the prefix can spell is still a file inside the root
+        with open(_LONG + str(scratch / "sub") + "\\spaced.txt ", "w") as fh:
+            fh.write("x")
+    rep = _fenced(scratch, act)
+    assert rep["refused"] == [] and rep["hermetic"] is True
+    write_fence.arm([_LONG + str(scratch)])
+    try:
+        (scratch / "plain.json").write_text("p")
+    finally:
+        rep = write_fence.disarm()
+    assert rep["refused"] == []
+
+
+@_WIN
+def test_twin_a_prefixed_spelling_that_names_another_folder_is_still_refused(roots):
+    """CL-391, twin: Win32 does NOT normalise a prefixed path, so `root.` is
+    another folder (measured: the write lands there) while `abspath` reads it
+    as `root`. Stripping the prefix blindly would let that write out of the
+    fence; it, a prefixed write outside, and a prefixed `..` stay refused."""
+    scratch, live = roots
+    os.mkdir(_LONG + str(scratch) + ".")
+    targets = [_LONG + str(scratch) + ".\\escape.json",
+               _LONG + str(live / "out.json"),
+               _LONG + str(scratch) + "\\..\\live\\dotdot.json"]
+    for t in targets:
+        def act(t=t):
+            with pytest.raises(PermissionError):
+                open(t, "w").close()
+        rep = _fenced(scratch, act)
+        assert len(rep["refused"]) == 1, t
+    # the pre-fold fence's own escape (measured by the gate): a root armed in
+    # its prefixed spelling took `root.` for `root`
+    write_fence.arm([_LONG + str(scratch)])
+    try:
+        with pytest.raises(PermissionError):
+            open(targets[0], "w").close()
+    finally:
+        rep = write_fence.disarm()
+    assert len(rep["refused"]) == 1
+    assert not os.path.exists(_LONG + str(scratch) + ".\\escape.json")
+    assert not (live / "out.json").exists() and not (live / "dotdot.json").exists()
+
+
+@_WIN
+def test_the_unprefixed_reading_names_only_the_same_file():
+    """CL-391: what `_unprefix` strips and what it keeps, as data."""
+    u = write_fence._unprefix
+    assert u(_LONG + "C:\\a\\b") == "C:\\a\\b"
+    assert u(_LONG + "UNC\\srv\\sh\\x") == "\\\\srv\\sh\\x"
+    for kept in (_LONG + "C:\\a.\\b", _LONG + "C:\\a\\..\\b", _LONG + "C:\\a\\b ",
+                 _LONG + "C:\\a\\\\b", _LONG + "Volume{0}\\a", _LONG + "GLOBALROOT\\x", "\\\\.\\nul"):
+        assert u(kept) == kept, kept
+    assert write_fence._unprefix("\\\\.\\C:\\a", "\\\\.\\") == "C:\\a"

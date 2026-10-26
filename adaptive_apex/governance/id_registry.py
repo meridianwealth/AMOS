@@ -1913,6 +1913,10 @@ CL_DISPOSITION: dict = {
     # addendum 869) - the regression-only gate compares base and candidate in
     # ONE run (`governance/suite_compare.py`), the network denied by the gate
     "370": "CR-HARNESS-HYGIENE",
+    # F22 eighth fold (2026-10-26, prod-2f): CL-391 FIXED - the write fence
+    # reads a long-path-prefixed spelling as the file Win32 opens: stripped
+    # only when it names the same file, else literal, never normalised
+    "391": "CR-HARNESS-HYGIENE",
     # F105 MONEY-PATH-ROOT-ANCHOR (2026-10-23, prod-8a, addendum 865): the
     # money path's singletons resolve under the code's own live root, an order
     # goes out only from the machine's registered live root, paper is its own

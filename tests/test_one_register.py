@@ -846,8 +846,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_BASELINE = 41~~   # 2026-10-23 re-pinned by prod-07 (+1, no fold: CL-388 logged OPEN through the door into F91, found closing F35) MEASURED with tools/ratchet_pin.py at vault f384b36: left none, arrived CL-388
 #: (struck 2026-10-23 by the F106 fold below)
 #: ~~UNFOLDED_CL_VAULT = "f384b36758337de8b4614335e27da3a98b674f5f"~~   # its pin, struck 2026-10-23 by the F106 fold below
-UNFOLDED_CL_BASELINE = 45   # 2026-10-23 by the F106 fold (prod-18, addendum 879; -1 +5: CL-378 folded onto L84 CR-SEALED-SUITE; CL-386, CL-387, CL-389 logged OPEN into F96, CL-390 into F66, CL-391 into F22, all found building F106) MEASURED with tools/ratchet_pin.py at vault c348c4c, with the fold's own disposition present
-UNFOLDED_CL_VAULT = "c348c4c30014ede80479428eeb1cbac9e1a59eb8"
+#: ~~UNFOLDED_CL_BASELINE = 45~~   # 2026-10-23 by the F106 fold (prod-18, addendum 879; -1 +5: CL-378 folded onto L84 CR-SEALED-SUITE; CL-386, CL-387, CL-389 logged OPEN into F96, CL-390 into F66, CL-391 into F22, all found building F106) MEASURED with tools/ratchet_pin.py at vault c348c4c, with the fold's own disposition present
+#: ~~UNFOLDED_CL_VAULT = "c348c4c30014ede80479428eeb1cbac9e1a59eb8"~~   # its pin, struck 2026-10-26 by the F22 eighth fold below
+UNFOLDED_CL_BASELINE = 45   # 2026-10-26 by the F22 eighth fold (prod-2f, addendum 880; -1 +1: CL-391 folded onto L48 CR-HARNESS-HYGIENE; CL-392 logged OPEN into F22, found building CL-391) MEASURED with tools/ratchet_pin.py at vault 2759968, with the fold's own disposition present
+UNFOLDED_CL_VAULT = "2759968dc0a5e795a7343fa3ef6ee27d7be0f568"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1693,6 +1695,7 @@ FOLDED_CL_IDS = frozenset({
     "371",    # L48 CR-HARNESS-HYGIENE - the provenance test keys its write time on content, never an export's mtime (F22 fifth fold, prod-2f, 2026-10-23)
     "383",    # L48 CR-HARNESS-HYGIENE - the done-index tests compare a commit by identity, never by its abbreviation (F22 sixth fold, prod-2f, 2026-10-23)
     "370",    # L48 CR-HARNESS-HYGIENE - the release gate compares base and candidate in one run, R-CL244-12 as ruled (F22 seventh fold, prod-2f, 2026-10-23)
+    "391",    # L48 CR-HARNESS-HYGIENE - the write fence reads a long-path-prefixed write as the file Win32 opens (F22 eighth fold, prod-2f, 2026-10-26)
     "369",    # L23 CR-LIVE-PATH-RESIDUE - the lock, switch, journal and state resolve under the code's own live root; orders only from the registered live root (F105, prod-8a, addendum 865)
     "373",    # L23 CR-LIVE-PATH-RESIDUE - paper: no credential, no order method, its own switch and lock (F105, prod-8a, addendum 865)
     "374",    # L23 CR-LIVE-PATH-RESIDUE - the probe's live leg refuses off the registered root and holds the account lock (F105, prod-8a, addendum 865)

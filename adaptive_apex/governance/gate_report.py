@@ -1781,6 +1781,22 @@ NON_RECORD_SITES = {
         'with open(tmp, "wb") as fh:':
             'the vault register copy named on the command line (the working copy or a HEAD copy for a blob), written whole through a temp file and os.replace after a refusing two-line proof; never under artifacts/, and the tool writes no record',
     },
+    # prod-2f's F22 eighth-fold vault cells (2026-10-26). Read before declaring: its one write is the
+    # register copy it is handed, after its own proof; none writes a record.
+    'tools/fold_pending/F22_eighth_fold_vault.py': {
+        'os.replace(tmp, path)':
+            'the vault register copy named on the command line (the working copy or a HEAD copy for a blob), written whole through a temp file and os.replace after a refusing two-line proof; never under artifacts/, and the tool writes no record',
+        'with open(tmp, "wb") as fh:':
+            'the vault register copy named on the command line (the working copy or a HEAD copy for a blob), written whole through a temp file and os.replace after a refusing two-line proof; never under artifacts/, and the tool writes no record',
+    },
+    # prod-2f's F22 / CL-391 gate (2026-10-26). Read before declaring: every site writes inside the
+    # mkdtemp root `run` removes in its finally; the record goes through write_record.
+    'scripts/mc_cl391_fence_long_path.py': {
+        'f.write_text(src, encoding="utf-8")':
+            "the pre-fold write_fence source (and its blind-strip mutation), written into the gate's mkdtemp root to be imported and compared; never the shared tree, never under artifacts/ (the record goes through write_record)",
+        'with open(spell(base), "w") as fh:':
+            "one drawn path spelling opened inside a planted folder under the gate's mkdtemp root, once with no fence (Windows' own answer) and once per fence under test; every folder is removed in run's finally; never under artifacts/ (the record goes through write_record)",
+    },
     # prod-8a's F105 MONEY-PATH-ROOT-ANCHOR gate (2026-10-23). Read before declaring: every site
     # builds a planted root or copy inside the mkdtemp root the gate removes; none writes a record.
     'scripts/mc_f105_money_path_root.py': {

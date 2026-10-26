@@ -1019,6 +1019,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the fence's path normaliser and its roots spell one folder two ways
     # (Win32 long-path prefix), so a write inside a root reads outside
     "CL-391": "K05",
+    # the store guard reads a store path by its spelling (8.3, admin share,
+    # long-path UNC), not by the file Windows opens
+    "CL-392": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
