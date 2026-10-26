@@ -1985,6 +1985,10 @@ CL_DISPOSITION: dict = {
     # (AutoFX covers equity buys only) until a real fill shows otherwise; built
     # as such in edd65fb, pinned by test_f93_fx_conversion's I11.
     "403": "CR-FX-CONVERSION",
+    # F50 (2026-10-26, prod-18): CL-395 FIXED - one registry reader applies the
+    # ruled void list; T2 refuses a void id before pooling; a census holds every
+    # reader (db63e00)
+    "395": "CR-FORWARD-JUDGE",
     "46": "CR-PREMIUM-AND-BUCKET-ROUTE",
     "74": "CR-PREMIUM-AND-BUCKET-ROUTE",
     "75": "CR-PREMIUM-AND-BUCKET-ROUTE",
