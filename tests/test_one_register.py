@@ -860,8 +860,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "4addfc8a61413ab9c1bf970a1aed7d9ed140aa2b"~~   # its pin, struck 2026-10-26 by the F109 fold below
 #: ~~UNFOLDED_CL_BASELINE = 45~~   # 2026-10-26 by the F109 / CL-367 fold (prod-c5, addendum 888; -1: CL-367 folded onto L85 CR-ADOPT-AUTHORITY) MEASURED with tools/ratchet_pin.py at vault 32ddb53: left CL-367, arrived none
 #: ~~UNFOLDED_CL_VAULT = "32ddb53ab574ea5991edfbc9ebc9344c7bf76d9d"~~   # its pin, struck 2026-10-26 by the F93 / CL-330 fold below
-UNFOLDED_CL_BASELINE = 49   # 2026-10-26 by the F93 / CL-330 fold (prod-7a, addendum 887; -1: CL-330 folded onto L86 CR-FX-CONVERSION; CL-398 and CL-399 logged by this fold, and CL-400, CL-401 and CL-402 logged by peers, all OPEN in this tree's dispositions since prod-c5's pin) MEASURED with tools/ratchet_pin.py at vault 8b2f6ad, with the fold's own disposition present
-UNFOLDED_CL_VAULT = "8b2f6ad7f906f06325a26cfe3e18425f26189584"
+#: ~~UNFOLDED_CL_BASELINE = 49~~   # 2026-10-26 by the F93 / CL-330 fold (prod-7a, addendum 887; -1: CL-330 folded onto L86 CR-FX-CONVERSION; CL-398 and CL-399 logged by this fold, and CL-400, CL-401 and CL-402 logged by peers, all OPEN in this tree's dispositions since prod-c5's pin) MEASURED with tools/ratchet_pin.py at vault 8b2f6ad, with the fold's own disposition present
+#: ~~UNFOLDED_CL_VAULT = "8b2f6ad7f906f06325a26cfe3e18425f26189584"~~   # its pin, struck 2026-10-26 by the F15 fold below
+UNFOLDED_CL_BASELINE = 46   # 2026-10-26 by the F15 PREMIUM-AND-BUCKET-ROUTE fold (prod-f7, addendum 892; -3: CL-46, CL-74 and CL-75 folded onto L87 CR-PREMIUM-AND-BUCKET-ROUTE) MEASURED with tools/ratchet_pin.py at vault f0f5b2e: left CL-46, CL-74, CL-75, arrived none
+UNFOLDED_CL_VAULT = "f0f5b2ecae4a3915b66c1ec17e93583e42e73d65"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1725,6 +1727,9 @@ FOLDED_CL_IDS = frozenset({
     "308",    # L53 CR-DATA-GATE - the held book excludes every voided strategy and drops the returns station 1's defects made (F03, prod-8a, addendum 884)
     "367",    # L85 CR-ADOPT-AUTHORITY - adopt stands on a committed ruling naming the release and the stamp digest its build recorded (F109, prod-c5, addendum 888)
     "330",    # L86 CR-FX-CONVERSION - the registry and creation charge a non-GBP trade's currency conversion from one function, sized, on the account's route (F93, prod-7a, addendum 887)
+    "46",     # L87 CR-PREMIUM-AND-BUCKET-ROUTE - the quota look goes to the least-looked undecided member (F15, addendum 892)
+    "74",     # L87 CR-PREMIUM-AND-BUCKET-ROUTE - a premium the sweep finds is nominated on the development window and judged as a hold (F15, addendum 892)
+    "75",     # L87 CR-PREMIUM-AND-BUCKET-ROUTE - the bucket verdict, valid at 750 bars from N 6 to 184 (F15, addendum 892)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

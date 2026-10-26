@@ -64160,6 +64160,8 @@ FILES. `scripts/mc_breadth_rulings.py` (new); `artifacts/mc_breadth_rulings.json
 
 *Dated note 2026-10-26 (session adaptive-apex-oneclick-prod-f7, transcription) — CL-74 and CL-75 RATIFIED by Hussain 2026-10-03 under R4 (CL-42):* the 2026-10-03 ratification of this addendum's rulings (a dated note filed inside addendum 534's block) reads, verbatim, **R4 (CL-42)** *"three routes open — the hold/premium route (CL-74), the bucket verdict (CL-75), the unknown-unknown lead into a known-unknown (CL-21)"*, under Hussain's *"taking your recommendation on all"*. CL-74's Needs-a-ruling cell asks *"whether creation may NOMINATE a hold candidate"*: R4 opens that route, so CL-74's ruling is given WHOLE. CL-75's cell asks two things: *"the 0.5 bar"* and *"whether a bucket verdict may NOMINATE"*. R4 answers the SECOND only; the 0.5 bar is not in R4's words and is NOT recorded as ruled here — it stays open on CL-75's cell (`--still-open`). Nothing is decided by this note: it carries an existing ruling to the two rows its own text names, which the ratification note's *"Each row carries the disposition"* promised and which had not been done (the CL-307 shape: a ruled row reading as a blocker; found by `tools/fold_claim.py` refusing F15 on 2026-10-26). The same reading is already in code: `adaptive_apex/research/creation_route.py` `ROUTES` lists `hold-premium` and `bucket-verdict` OPEN on 533 R4 (route-v1, addendum 781).
 
+*Dated note 2026-10-26 (session adaptive-apex-oneclick-prod-f7, transcription) — CL-74 and CL-75 RATIFIED by Hussain 2026-10-03 under R4 (CL-42):* the 2026-10-03 ratification of this addendum's rulings (a dated note filed inside addendum 534's block) reads, verbatim, **R4 (CL-42)** *"three routes open — the hold/premium route (CL-74), the bucket verdict (CL-75), the unknown-unknown lead into a known-unknown (CL-21)"*, under Hussain's *"taking your recommendation on all"*. CL-74's Needs-a-ruling cell asks *"whether creation may NOMINATE a hold candidate"*: R4 opens that route, so CL-74's ruling is given WHOLE. CL-75's cell asks two things: *"the 0.5 bar"* and *"whether a bucket verdict may NOMINATE"*. R4 answers the SECOND only; the 0.5 bar is not in R4's words and is NOT recorded as ruled here — it stays open on CL-75's cell (`--still-open`). Nothing is decided by this note: it carries an existing ruling to the two rows its own text names, which the ratification note's *"Each row carries the disposition"* promised and which had not been done (the CL-307 shape: a ruled row reading as a blocker; found by `tools/fold_claim.py` refusing F15 on 2026-10-26). The same reading is already in code: `adaptive_apex/research/creation_route.py` `ROUTES` lists `hold-premium` and `bucket-verdict` OPEN on 533 R4 (route-v1, addendum 781).
+
 ## Addendum 534 — **`X21` and `X22` RESOLVED, dated, with their reasons.** `X21`'s MXNZAR discharges by **the only route left open**: its two were *"state the feed"* or *"measure at IBKR"*, and the IBKR route is PERMANENTLY closed — no symbol in either ordering, and `G26` made the cross research-only. **The undeclared thing was the FEED**: the figure is EODHD-derived while the schedule declares `venue="ibkr"`, which the provenance sidecar proves. `X22`'s CHFZAR discharges IN AUTHORITY with INTERIM kept in evidence grade (2026-10-03)
 
 Continues the session of addenda 471 through 531.
@@ -89982,3 +89984,55 @@ LEFTOVERS: the install is checked by no watcher — `LIMIT — by design of R-CL
 
 RULINGS: R-CL368-3 RATIFIED by Hussain, *"yes"* (grade only once installed); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 892 — F15 `PREMIUM-AND-BUCKET-ROUTE`: CL-46, CL-74 and CL-75 FIXED and folded onto `L87 CR-PREMIUM-AND-BUCKET-ROUTE` — **a premium the sweep finds is now nominated as a hold and judged on its holdout, a bucket gets a verdict that is valid at 750 bars from N 6 to 184, and the coverage look goes to the member whose presence is still open; two of the literature's own recommendations lost to measurement and the measurement decided** (session adaptive-apex-oneclick-prod-f7, handed by Hussain in session; 2026-10-26)
+
+### WHAT WAS MISSING (R3, named before the build)
+
+* **CL-74** — the sweep's KC1 refuses every timing rule on an instrument whose hold carries a premium, and the finding was discarded: no module nominated a hold. The row's pointer was stale — BATCH-006's hold doors live in `legacy/one_shot_scripts/loop_bh_batch.py`, not in `run_specifications.py`, and no module owned them. KC1 reads the DEVELOPMENT window (`loop_background.py`, `series[:dev_end_i]`), so a dev-only nominator reuses no holdout.
+* **CL-75** — no statistic said whether a passing bucket's edge is bucket-wide, partial or one name's. The live P-R33 cut has ONE bucket of 184 members (84 crypto, 80 US equity, 18 fx, 2 LSE) — a regime addendum 461 (N 6) never measured, where Hotelling's denominator degrees of freedom are thin or absent.
+* **CL-46** — the quota look per (family, bucket) fell on whichever member came first in sweep order. Station 1: 7,478 of 7,490 presence records are tier-1 recuts of creation's own screen outcomes (CL-76), so the member detail is creation's memory handed back — fit to allocate a coverage look, never to judge.
+
+### THE RULINGS IT STANDS ON — given, not re-asked (R2)
+
+Addendum 533 R4, ratified 2026-10-03 (*"taking your recommendation on all"*), opened the hold/premium route (CL-74) and the bucket verdict (CL-75). The ratification never reached the two rows' cells (the CL-307 shape: `tools/fold_claim.py` refused F15 as ruling-blocked). A transcription note now sits under 533 and `tools/record_ruling.py` recorded CL-74's cell (vault 7c18ab8). CL-75's cell stays OWED for its 0.5 bar, which is NOT in R4's words: self-resolved as R-F15-1 below and routed to amos-assistant.
+
+### WHAT WAS BUILT (commit 98b81884)
+
+* `adaptive_apex/research/hold_route.py` — `nominate_hold` (PSR >= 0.95 at 0 on the development window; arm N1 by rule R-D), `admissible_class` (spot fx refused, R-F15-2), `register_nomination` (one `HOLD-<sym>-1d` trial per instrument ever, `route` a FIELD; a re-nomination would be the SHUT re-entry route), `judge_hold` (BATCH-006's adapted doors, vacuous doors passing WITH their reasons, g2 deflated by every hold screen in the pool, g4 against the loop's own held book).
+* `adaptive_apex/research/bucket_verdict.py` — a function of the member return matrix only: the basket screen (the hold nominator), the LOO ratio at 0.5, Hotelling where n - N + 1 >= 30 and a null-imposing block-bootstrap dispersion test where not, Meucci's ENB by the estate's own function as a reading; NO_EDGE / SINGLE_NAME / MIXED / BUCKET_WIDE, UNMEASURED below 750 bars and never defaulted to bucket-wide.
+* `adaptive_apex/prospecting/presence.py` — `quota_state`, `member_presence`, `choose_quota_member` (FEWEST).
+* `adaptive_apex/research/premium_stage.py` — the one seam: `observe` per daily instrument (screen registered BEFORE it looks, once per instrument ever), `sweep_end` per (bucket, asset class) (R-F15-3); every judged hold row reaches the pass or failure ledger with `route`; a basket pass is recorded in the stage's own bucket-verdict record under the loop-state folder (`BUCKET_RECORD` in `scripts/loop_background.py`) and never fed to the tester — a store not yet written when this addendum was: its first row lands at the first sweep on a release carrying this fold.
+* `scripts/loop_background.py` — `observe` after `prepare_instrument`, `sweep_end` at teardown, the quota member in `hunt_plan` and `run_cell_pipeline`; all guarded. The standing loop reaches this code at the next release adoption (CL-244; Hussain's act).
+
+### THE RESEARCH, THE SIMULATION, THE RECONCILIATION
+
+`research/R-F15-premium-and-bucket-route.md` (three legs and an Agreement line). Graded sources quoted from source: Bailey & López de Prado 2012 / 2014, Lo 2002, Bessembinder 2018, Israel & Moskowitz 2013, Harvey-Liu-Zhu 2016, GRS 1989, Pesaran & Yamagata, Bai & Saranadasa 1996, Ledoit & Wolf 2008, Frazier-Powell-Dayanik 2008, Russo et al. 2018, Locatelli-Gutzeit-Carpentier 2016 (all A); two C sources leaned on for nothing.
+
+`scripts/mc_f15_premium_bucket_route.py`, pre-registered (`artifacts/mc_f15_premium_bucket_route/preregistration.md`, three dated amendments, sha1 b22b4965). **The run history is kept whole:** run 1 MISSED R-C (single-name at 250 bars read 44-52%, every miss MIXED; null baskets passed 8-9%) — answered with the MECHANISM (a declared 750-bar domain, the basket screened by the hold nominator), never by moving R-C; run 2 found a DEFECT IN THE GATE (its "N1" arm silently ran the module's default once that changed — R-D void) and a FLAW IN THE PRE-REGISTRATION (no materiality standard: seed 7's "misses" were one-sided p 0.52 and 0.47); amendment 3 fixed both before run 3 (every clause a significance test, ties to the default arm, both fixed seeds must agree). Run 3 decided: Hotelling, 0.5, N1 (seeds split on N1-LO, so the default), FEWEST (+3.6 to +3.9 members over sweep order, paired, significant), R-C holding on the domain. Final records: GREEN 7/7 on seeds 20261026, 7 and fresh 1026; plants random-loo, holdout-nominate and sweep-quota each RED on its own invariant; the fresh seed's first run under the earlier I1 is kept beside them.
+
+Where the legs disagreed and why: the literature's trace-type test did NOT out-power Hotelling at N/T about 0.25 with a common factor (its regime is N near T); the literature's proven-optimal thresholding bandit (APT) LOST to round-robin, 2.4 against 6.6 members, because a member whose presence is truly 0.5 never settles and keeps drawing its look; Lo's correction was not significantly better at lag-1 0.2. Decided on the measurement.
+
+### PROVISIONALS (self-resolved under Hussain's in-session instruction, break-tested, IN FORCE, AWAITING PRESENTATION)
+
+* **R-F15-1** — CL-75's LOO bar is 0.5 (*"the rest carry at least half"*). Break test: rule R-B, both seeds — no bar in {0.3, 0.4, 0.6, 0.7} raised single-name power by 0.10 significantly without raising bucket-wide flags.
+* **R-F15-2** — the hold route refuses spot fx: a spot hold earns drift; a currency's holding premium is carry, which the spot series lacks and 533 R1 put out of mandate. One constant reverts it.
+* **R-F15-3** — a bucket is read per asset class: premia are asset-class properties (Israel & Moskowitz, A) and a basket must hold on one calendar; the live bucket mixes four classes. `CUT_BY_CLASS` reverts it.
+
+RULINGS: none raised as Hussain's to decide anew — 533 R4 governs CL-74 and CL-75's nomination question (transcribed, not re-asked); three self-resolved provisionals R-F15-1, R-F15-2, R-F15-3 routed to amos-assistant; CL-401 logged with Needs a ruling YES (R-CL-27's pooled conventions for a basket hold).
+
+FILES: `adaptive_apex/research/hold_route.py`, `adaptive_apex/research/bucket_verdict.py`, `adaptive_apex/research/premium_stage.py`, `adaptive_apex/prospecting/presence.py`, `scripts/loop_background.py`, `scripts/mc_f15_premium_bucket_route.py`, `tests/test_f15_premium_bucket_route.py`, `research/R-F15-premium-and-bucket-route.md`, `artifacts/mc_f15_premium_bucket_route/preregistration.md`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `MILESTONE_LEDGER.md` (this addendum and the transcription note under 533).
+
+### LEFTOVERS
+
+- a basket hold that passes has no paper route — `FAULT CL-401`
+- Ledoit-Wolf's per-member Sharpe-difference test is not built — `LIMIT — R-B measured no bar better than 0.5`
+- Bessembinder's skewed single-stock null world is not planted — `LIMIT — measured by no leg; a grade-E experiment`
+- the SPA against the swept timing pool is not run for a hold — `LIMIT — the stage holds no timing pool`
+- Lo's serial-correlation arm was not significantly better at lag-1 0.2 — `LIMIT — measured`
+- the stage reaches the standing loop at the next release adoption — `LIMIT — adoption is Hussain's`
+- R-F15-1, R-F15-2, R-F15-3 — `PROVISIONAL R-F15-1` `PROVISIONAL R-F15-2` `PROVISIONAL R-F15-3`
+
+### SUITE
+
+Before (taken before any edit, -n 16): 10,376 collected — 10,355 passed, 13 failed, 8 skipped. None mine: on rerun the cited-rulings and six fault-intake tests passed (concurrent writers mid-run); `test_r24_proposal_legs` (nine other notes), `test_pending_expiry` (live S-BG-7669) are other owners'; the live-stores snapshot, commit-guard and nightly-smoke tests pass alone and fail only under parallel load. After: in the dated note below.
