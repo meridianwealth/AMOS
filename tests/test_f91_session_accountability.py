@@ -1433,3 +1433,91 @@ def test_cl388_the_live_f35_shape_on_a_copy_of_the_ledger(tmp_path):
     after = AS.load(tmp_path)
     assert HC.check_rows(board[F35], after[F35][-1], {"384"}, board, after)[0]
     assert AS.ledger_path().read_text(encoding="utf-8") == text
+
+
+# ---------------------------------------------------------------- CL-400
+# F91 / CL-400 (pre-registration addendum 15): a live store the CL-167 ruling
+# took out of git is left out of the verifier's HEAD reading and NAMED; every
+# other untracked or ignored path still differs. Each test plants a real git
+# repository of its own (never the live one).
+_STORE = "data/loop_state/bg_data_gate.json"
+_FIXTURE = "data/plants/series/ZZZZ.csv"
+_CODE = "adaptive_apex/planted_code.py"
+
+
+def _repo(tmp_path, *, ignore=(), track=(), modify=(), present=()):
+    import subprocess
+    repo = tmp_path / "r"
+    repo.mkdir()
+
+    def g(*a):
+        subprocess.run(["git", *a], cwd=str(repo), check=True, capture_output=True,
+                       env=git_env.scratch_env(repo))
+    g("init", "-q")
+    g("config", "user.email", "plant@example.invalid")
+    g("config", "user.name", "plant")
+    (repo / ".gitignore").write_text("".join(f"/{p}\n" for p in ignore), encoding="utf-8")
+    for p in set(track) | set(present):
+        (repo / p).parent.mkdir(parents=True, exist_ok=True)
+        (repo / p).write_text("v1\n", encoding="utf-8")
+    g("add", ".gitignore", *track)
+    g("commit", "-q", "-m", "plant")
+    for p in modify:
+        (repo / p).write_text("v2\n", encoding="utf-8")
+    return repo
+
+
+def _read(repo, path):
+    out = []
+    _same, differ = HC.files_at_head([path], repo, out_of_git=out)
+    return path in differ, path in out
+
+
+def test_cl400_a_ruled_live_store_out_of_git_is_left_out_and_named(tmp_path):
+    repo = _repo(tmp_path, ignore=[_STORE], present=[_STORE])
+    assert _read(repo, _STORE) == (False, True)
+
+
+def test_cl400_twin_a_ruled_store_git_does_not_ignore_still_differs(tmp_path):
+    repo = _repo(tmp_path, present=[_STORE])
+    assert _read(repo, _STORE) == (True, False)
+
+
+def test_cl400_twin_a_tracked_store_is_compared_as_before(tmp_path):
+    repo = _repo(tmp_path, track=[_STORE], modify=[_STORE])
+    assert _read(repo, _STORE) == (True, False)
+
+
+def test_cl400_twin_an_ignored_file_that_is_not_a_ruled_store_still_differs(tmp_path):
+    repo = _repo(tmp_path, ignore=[_CODE, _FIXTURE], present=[_CODE, _FIXTURE])
+    assert _read(repo, _CODE) == (True, False)
+    assert _read(repo, _FIXTURE) == (True, False)
+
+
+def test_cl400_a_failing_ignore_check_can_only_make_a_file_differ(tmp_path, monkeypatch):
+    import subprocess
+    repo = _repo(tmp_path, ignore=[_STORE], present=[_STORE])
+    real = HC.git
+    monkeypatch.setattr(HC, "git", lambda *a, **k: (
+        subprocess.CompletedProcess(a, 128, "", "fatal") if a[0] == "check-ignore" else real(*a, **k)))
+    assert _read(repo, _STORE) == (True, False)
+
+
+def test_cl400_verify_reads_at_head_and_names_the_store(tmp_path):
+    repo = _repo(tmp_path, ignore=[_STORE], present=[_STORE], track=[_CODE])
+    asg = tmp_path / "asg"
+    AS.hand(KEY, "s1", by="a", on="2026-11-01", rows=["CL-901"], root=asg)
+    AS.record_handoff(KEY, "s1", on="2026-11-02", by="a",
+                      sections={s: "none" for s in AS.SECTIONS}, root=asg)
+    c = SimpleNamespace(key=KEY, rows=("901",), files=(_STORE, _CODE))
+    led = (f"## Addendum 9001 — {KEY} (2026-11-02)\n\nin a1b2c3d.\n\n**LEFTOVERS:**\n"
+           f"- x — `LIMIT — planted`\n\nRULINGS: none.\nFILES: none.\n")
+    v = HC.verify(KEY, root=asg, repo=repo, state=AS.load(asg), clusters={KEY: c},
+                  open_rows=set(), ledger=led, handoff_rows=AS.handoffs(asg),
+                  known_cl=lambda i: True, is_commit_f=lambda t: True,
+                  is_ancestor_f=lambda t: True, tests_f=lambda ts: (True, "1 passed"),
+                  select_f=lambda f, extra=(): ["tests/test_x.py"], head="h",
+                  exists_f=lambda t: True, claims_f=lambda: [], open_rows_f=lambda: {})
+    ok, why = v["checks"]["T"]
+    assert ok and "not a reading at HEAD" not in why and _STORE in why, why
+    assert v["live_stores"] == [_STORE]

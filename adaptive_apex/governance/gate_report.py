@@ -1137,6 +1137,17 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # prod-18's F91 / CL-400 gate (2026-10-26). Read before declaring: each site
+    # writes a planted file inside the gate's own tempfile.TemporaryDirectory
+    # git repository; the record goes through write_record.
+    'scripts/mc_cl400_live_store_head.py': {
+        '(repo / ".gitignore").write_text("".join(f"/{p}\\n" for p in ignore), encoding="utf-8")':
+            "the planted repository's .gitignore, inside its tempfile.TemporaryDirectory; never the shared tree",
+        '(repo / p).write_text("v1\\n", encoding="utf-8")':
+            "a planted path's first content, inside the temporary repository; never the shared tree",
+        '(repo / p).write_text("v2\\n", encoding="utf-8")':
+            "a planted path modified after the commit, inside the temporary repository; never the shared tree",
+    },
     # prod-18's F106 / CL-378 build (2026-10-23). Read before declaring: every site
     # writes a scratch or planted file, or the one record its caller names; none
     # writes under artifacts/ (the gate's record goes through write_record).

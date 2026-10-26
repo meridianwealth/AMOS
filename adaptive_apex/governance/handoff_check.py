@@ -135,10 +135,40 @@ def is_ancestor(tok: str, repo: Path = REPO) -> bool:
     return git("merge-base", "--is-ancestor", tok, "HEAD", repo=repo).returncode == 0
 
 
-def files_at_head(paths: Sequence[str], repo: Path = REPO) -> Tuple[bool, List[str]]:
-    """(all equal HEAD, the ones that differ). A file absent from both is equal."""
+def _leaves_git(p: str) -> bool:
+    from adaptive_apex.governance.live_stores import leaves_git
+    return leaves_git(p)
+
+
+def _ignored(p: str, repo: Path) -> bool:
+    """git's own answer (`check-ignore`): exit 0 ignored, 1 not, 128 fatal -
+    anything but 0 reads NOT ignored, so a failure can never hide a file."""
+    return git("check-ignore", "-q", "--", p, repo=repo).returncode == 0
+
+
+def out_of_git_by_ruling(p: str, repo: Path = REPO) -> bool:
+    """CL-400: a live store the CL-167 ruling took out of git - the estate's
+    classifier says it leaves git, git does not track it, and git ignores
+    it. No HEAD can carry its content, so a HEAD reading leaves it out and
+    NAMES it. A tracked store, an unignored one (CL-237 drift), and an
+    ignored file that is not a ruled store are compared as before."""
+    p = str(p).replace("\\", "/")
+    return (_leaves_git(p)
+            and git("ls-files", "--error-unmatch", "--", p, repo=repo).returncode != 0
+            and _ignored(p, repo))
+
+
+def files_at_head(paths: Sequence[str], repo: Path = REPO,
+                  out_of_git: Optional[List[str]] = None) -> Tuple[bool, List[str]]:
+    """(all equal HEAD, the ones that differ). A file absent from both is
+    equal. A live store out of git by ruling (CL-400) is neither: it goes
+    into `out_of_git` when given, and the caller names it."""
     differ = []
     for p in paths:
+        if (repo / p).exists() and out_of_git_by_ruling(p, repo):
+            if out_of_git is not None:
+                out_of_git.append(p)
+            continue
         if git("diff", "--quiet", "HEAD", "--", p, repo=repo).returncode != 0:
             differ.append(p)
         elif (repo / p).exists() and git("ls-files", "--error-unmatch", p,
@@ -1010,6 +1040,12 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
                                    work_text_f=work_text_f, head_run_f=head_run_f,
                                    state=state, clusters=clusters, excused_out=excused,
                                    reds_out=reds)
+    stores = [f for f in files if (repo / f).exists() and out_of_git_by_ruling(f, repo)]
+    if stores and checks["T"][0] is not None:
+        ok_t, why_t = checks["T"]
+        checks["T"] = (ok_t, f"{why_t}; read LIVE, out of git by ruling (CL-167, CL-400): "
+                             f"{', '.join(stores)}")
+    out["live_stores"] = stores
     out["excused"] = excused
     out["reds"] = reds                              # CL-337: {node id: reading}
     out["checks"] = {k: checks[k] for k in CHECKS}
