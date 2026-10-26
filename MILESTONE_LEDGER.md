@@ -90452,3 +90452,29 @@ LEFTOVERS: above about USD 6,667 the charge under-charges if AutoFX covers fx cr
 
 RULINGS: CL-403 RULED by Hussain, *"yes"* (fx crosses and spot gold keep the explicit conversion order); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 915 — F93 CL-403 FOLDED onto L86 `CR-FX-CONVERSION`: spot fx crosses and spot gold keep the explicit conversion order, AutoFX covers equity buys only — RULED in 914, already built in edd65fb; no code change (session adaptive-apex-oneclick-prod-7a; 2026-10-26)
+
+**The ruling, read on the record.** Addendum 914 (commit da54d7c6; vault cell ae7bdb5b): CL-403 RULED by Hussain, *"yes"*. Spot fx crosses and spot gold keep the explicit conversion order until a real fill shows otherwise, and the AutoFX route of ruling 908 stays on equity buys.
+
+**Why nothing is rebuilt.** That is what edd65fb built under addendum 909.
+- `adaptive_apex/execution/account_conversion.py` keeps `autofx_classes=("equity",)` on the IBKR record. A buy outside it converts by the explicit order: max(USD 2.00, 0.20 bps), 4.00 bps at the creation notional.
+- `tests/test_f93_fx_conversion.py` `test_I11_an_fx_cross_or_metal_buy_still_converts_by_an_explicit_order` pins it.
+- The gate's I11 reads it through the registry on CHFZAR.FOREX.
+
+**The fold.**
+- CL-403's Status cell reads FOLDED onto L86 (vault 7804d7f).
+- `CL_DISPOSITION["403"] = "CR-FX-CONVERSION"` in `adaptive_apex/governance/id_registry.py`.
+- `FOLDED_CL_IDS` gains "403" in `tests/test_one_register.py`.
+- `UNFOLDED_CL_BASELINE` 44 to 45, MEASURED with `tools/ratchet_pin.py` at vault 58ef793 (left CL-403; arrived CL-404 and CL-405, logged by prod-2f); prod-18's 44 pair struck.
+- `tests/test_one_register.py`: 19 collected before and after.
+
+**What closes F93.** CL-398 (Kraken's currency practice) is the only open row, and it is Hussain's.
+
+RULINGS: none asked in this act; 914 is the ruling folded. CL-398 still owed.
+
+LEFTOVERS:
+- Kraken's account currency practice is unread — `CL-398`
+- whether AutoFX would convert an fx-cross or metal buy is unmeasured; the explicit order stands until a real fill shows otherwise — `LIMIT — ruled so in 914; the first real non-GBP fill is the check`
+
+FILES: `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`; vault `05-build/open-items.md` (7804d7f).

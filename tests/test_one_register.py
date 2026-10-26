@@ -868,8 +868,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "f0f5b2ecae4a3915b66c1ec17e93583e42e73d65"~~   # its pin, struck 2026-10-26 by the F93 rebuild after ruling 908 below
 #: ~~UNFOLDED_CL_BASELINE = 45~~   # 2026-10-26 by the F93 rebuild after ruling 908 (prod-7a; +1: CL-403 logged OPEN through the door, AutoFX's coverage of an fx-cross or metal buy, Needs a ruling YES) MEASURED with tools/ratchet_pin.py at vault 272dc51: left none, arrived CL-403
 #: ~~UNFOLDED_CL_VAULT = "272dc51c855df5cbd89e98153025e9e53e6f99b9"~~   # its pin, struck 2026-10-26 by the F91 / CL-400 fold below
-UNFOLDED_CL_BASELINE = 44   # 2026-10-26 by the F91 / CL-400 fold (prod-18; -1: CL-400 folded onto L72 CR-SESSION-ACCOUNTABILITY) MEASURED with tools/ratchet_pin.py at vault 272dc51: left CL-400, arrived none
-UNFOLDED_CL_VAULT = "272dc51c855df5cbd89e98153025e9e53e6f99b9"
+#: ~~UNFOLDED_CL_BASELINE = 44~~   # 2026-10-26 by the F91 / CL-400 fold (prod-18; -1: CL-400 folded onto L72 CR-SESSION-ACCOUNTABILITY) MEASURED with tools/ratchet_pin.py at vault 272dc51: left CL-400, arrived none
+#: ~~UNFOLDED_CL_VAULT = "272dc51c855df5cbd89e98153025e9e53e6f99b9"~~   # its pin, struck 2026-10-26 by the F93 / CL-403 fold below
+UNFOLDED_CL_BASELINE = 45   # 2026-10-26 by the F93 / CL-403 fold (prod-7a, addendum 915; -1 +2: CL-403 folded onto L86 CR-FX-CONVERSION, RULED 914; CL-404 and CL-405 logged OPEN by prod-2f) MEASURED with tools/ratchet_pin.py at vault 58ef793: left CL-403, arrived CL-404, CL-405
+UNFOLDED_CL_VAULT = "58ef793aeaa8d1a157e47329ab76e5c2f9ff7869"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1736,6 +1738,7 @@ FOLDED_CL_IDS = frozenset({
     "308",    # L53 CR-DATA-GATE - the held book excludes every voided strategy and drops the returns station 1's defects made (F03, prod-8a, addendum 884)
     "367",    # L85 CR-ADOPT-AUTHORITY - adopt stands on a committed ruling naming the release and the stamp digest its build recorded (F109, prod-c5, addendum 888)
     "330",    # L86 CR-FX-CONVERSION - the registry and creation charge a non-GBP trade's currency conversion from one function, sized, on the account's route (F93, prod-7a, addendum 887)
+    "403",    # L86 CR-FX-CONVERSION - spot fx crosses and spot gold keep the explicit conversion order; AutoFX covers equity buys only (F93, prod-7a, RULED 914, folded in addendum 915)
     "46",     # L87 CR-PREMIUM-AND-BUCKET-ROUTE - the quota look goes to the least-looked undecided member (F15, addendum 892)
     "74",     # L87 CR-PREMIUM-AND-BUCKET-ROUTE - a premium the sweep finds is nominated on the development window and judged as a hold (F15, addendum 892)
     "75",     # L87 CR-PREMIUM-AND-BUCKET-ROUTE - the bucket verdict, valid at 750 bars from N 6 to 184 (F15, addendum 892)

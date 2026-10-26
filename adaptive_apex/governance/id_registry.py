@@ -1980,6 +1980,11 @@ CL_DISPOSITION: dict = {
     # charge the currency conversion from one function, sized to the order, on
     # the account's route with proceeds held (R-F93-1 provisional).
     "330": "CR-FX-CONVERSION",
+    # F93 (2026-10-26, prod-7a, addendum 915; RULED in 914): CL-403 FOLDED onto
+    # L86 - spot fx crosses and spot gold keep the explicit conversion order
+    # (AutoFX covers equity buys only) until a real fill shows otherwise; built
+    # as such in edd65fb, pinned by test_f93_fx_conversion's I11.
+    "403": "CR-FX-CONVERSION",
     "46": "CR-PREMIUM-AND-BUCKET-ROUTE",
     "74": "CR-PREMIUM-AND-BUCKET-ROUTE",
     "75": "CR-PREMIUM-AND-BUCKET-ROUTE",
