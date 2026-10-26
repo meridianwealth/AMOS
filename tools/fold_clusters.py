@@ -737,7 +737,7 @@ CLUSTERS = (
     Cluster(
         key="F35-SITTING-RULING-ROUTE",
         mechanism="`adaptive_apex/alerts/rulings.py` routes a fault row to the rulings sitting on `\"YES\" in needs.upper()`, a substring, so conditional rulings are mis-routed in both directions",
-        rows=("132", "196", "231", "307", "313", "354", "382"),
+        rows=("132", "196", "231", "307", "313", "354", "382", "394"),
         files=("adaptive_apex/alerts/rulings.py",),
         tier=2,
         note="Logged by the F27 fold, which found it while measuring what the intake door must enforce. The door refuses the ambiguous shapes on new rows; the two existing rows (CL-43, CL-128) and the reader are this cluster's. It is Hussain's queue: read the sitting's own tests before changing what it routes.",
@@ -1338,6 +1338,14 @@ CLUSTERS = (
         files=("adaptive_apex/governance/release.py", "tools/release.py", "scripts/daemon_manager.py"),
         tier=3,
         note="found by F108 (CL-379, research/R-F108-environment-pins.md section 7); F108 is the detection half DECLINED PROPOSALS at intake — F08-HUNT-BY-SHAPE: F08 is the creation loop's hunt allocation by shape; it shares only the manager file, not the interpreter-isolation mechanism; F105-MONEY-PATH-ROOT-ANCHOR: F105 anchors money-path singletons and arming files to the live root; this gap is the package environment the release imports from, shared with every session; F22-HARNESS-HYGIENE: F22 is harnesses and gates that contaminate or misread what they measure; this gap is the live release importing from a shared interpreter, which no harness causes.",
+    ),
+    Cluster(
+        key="F113-RECEIPT-CHAIN-LOCK",
+        mechanism="the receipt chain's append reads its tail and writes the next row with no lock, so concurrent writers fork it",
+        rows=("393",),
+        files=("adaptive_apex/reporting/receipts.py",),
+        tier=2,
+        note="found by F109 (CL-367); the fix is pair_lock around verify-read-append, as adopt_authority.append_act does",
     ),
 )
 

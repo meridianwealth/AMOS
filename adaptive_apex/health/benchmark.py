@@ -1004,6 +1004,12 @@ FAULT_CLASS: Dict[str, str] = {
     # design gap: isolation of the release interpreter; no instance to plant
     "CL-385": "K00:design",
     "CL-388": "K05",
+    # an unlocked read-then-append on a shared hash chain: two writers, one
+    # seq
+    "CL-393": "K10",
+    # a ruled-by matcher that does not read negation: a matching rule, no
+    # store
+    "CL-394": "K00:design",
     # the paper-test decision log holds rows no paper run made: test rows and
     # run rows in one record (CL-378 polluter census)
     "CL-386": "K05",
