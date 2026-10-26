@@ -89868,7 +89868,7 @@ RULINGS: none asked of Hussain in this act (838, 839 and 841/844 were given). Se
 LEFTOVERS:
 - Kraken's account currency practice is unread, so a USD-quoted Kraken pair is charged no conversion (a stated gap on every lookup) — `CL-398`
 - ISUS's measured gaps are one string split into 1,025 characters, and a test pins the string — `CL-399`
-- the paper twin's class rate charges no conversion, so paper P&L omits it on non-GBP names — `G10`
+- the paper twin's class rate charges no conversion, so paper P&L omits it on non-GBP names — ~~`G10`~~ `LIMIT — paper's cost leg is register row G10's open work (its class rate is size-blind); re-tagged 2026-10-26, a row id is not one of addendum 700's tags`
 - AutoFX's real markup is unmeasured until a real non-GBP buy is read against the mid; above 3 bps every design under-charges — `LIMIT — grade E, the first fill is the experiment`
 - the conversion's own FX spread (IdealPro, sub-pip) is uncharged on every route — `LIMIT — measured gap carried from addendum 838`
 - rebalancing conversions under HOLD, and the idle-cash currency exposure, are uncharged — `LIMIT — the price of ruling 839, stated there`
