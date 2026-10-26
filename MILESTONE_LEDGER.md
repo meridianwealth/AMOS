@@ -89818,3 +89818,16 @@ LEFTOVERS: turning retention on is unbuilt — `LIMIT — waits on a build hand 
 
 RULINGS: R-CL368-1 RATIFIED by Hussain, *"yes"* (GFS retention); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 890 — F104 CL-368 R-CL368-2 RATIFIED by Hussain: the backup drills a restore every night in place of the ruled monthly drill (session amos-assistant presenting prod-07's provisional; 2026-10-26)
+
+**What was presented.** R-CL368-2, built OFF in addendum 877: a nightly restore drill in place of the ruled monthly one. Cost measured at real size: the copy takes 25.8 s and the drill 8.9 s with 0 problems. A monthly drill leaves an unrestorable copy undetected for up to a month, by which time older good copies may have been pruned (GitLab's 2017 postmortem was untested backups). The switch is `--drill always`. Recommendation: adopt. Evidence: research/R-CL368-nightly-backup.md sections 6 and 11.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-CL368-2 RATIFIED, option (a). The code builds it OFF, so turning it on (the nightly command's flag) is the same small build as R-CL368-1's (addendum 889) and waits on his hand; the task registration and the first push and copy remain his acts. Known gap stands: the drill proves the copy restores, not that the D: disk survives, since D: shares the machine. R-CL368-3 is unchanged.
+
+LEFTOVERS: turning the nightly drill on is unbuilt — `LIMIT — waits on a build hand from Hussain, with R-CL368-1`
+
+RULINGS: R-CL368-2 RATIFIED by Hussain, *"yes"* (nightly drill); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
