@@ -1347,6 +1347,14 @@ CLUSTERS = (
         tier=2,
         note="found by F109 (CL-367); the fix is pair_lock around verify-read-append, as adopt_authority.append_act does",
     ),
+    Cluster(
+        key="F115-BASKET-PAPER-ROUTE",
+        mechanism="a multi-instrument hold the bucket verdict passes has no paper route: the tester's intake and engine take single-instrument strategies, and R-CL-27's pooled conventions are unruled for a basket hold",
+        rows=("401",),
+        files=("adaptive_apex/research/premium_stage.py", "adaptive_apex/testing/intake.py", "adaptive_apex/testing/averaged_position.py"),
+        tier=3,
+        note="found building F15 (CL-75's bucket verdict, addendum of 2026-10-26); blocked on the R-CL-27 basket ruling before any build DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: the judge's validation set for cells; this is what happens AFTER a basket passes - the paper route; F02-GATES-THAT-CANNOT-FAIL: gates that cannot reject; the basket's doors do reject, the gap is the missing downstream consumer; F88-CREATION-E-FORM: the E-form record of a spawn; this is the paper route of a basket hold, which never passes spawn(); F97-SCORECARD-TRUNCATED: the scorecard workbook's truncation; this is a missing multi-instrument intake and engine.",
+    ),
 )
 
 

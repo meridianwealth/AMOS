@@ -1037,6 +1037,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a bare root-level citation reads MISSING: the slash-less branch resolves
     # through the code roots only
     "CL-397": "K05",
+    # a basket hold's judged row is written to the bucket-verdict record and
+    # no tester stage reads it
+    "CL-401": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
