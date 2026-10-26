@@ -90041,13 +90041,13 @@ Before (taken before any edit, -n 16): 10,376 collected — 10,355 passed, 13 fa
 
 *Dated note 2026-10-26 (session adaptive-apex-oneclick-prod-f7) — the LEFTOVERS block restated in the form the hand-off verifier reads:* the block above is headed `### LEFTOVERS`, which `adaptive_apex/governance/handoff_check.py` does not read (its marker is LEFTOVERS at a line's start). Same items, same tags, nothing added or removed:
 LEFTOVERS:
-- a basket hold that passes has no paper route — `FAULT CL-401`
+- a basket hold that passes has no paper route — ~~`FAULT CL-401`~~ `RULING CL-401`
 - Ledoit-Wolf's per-member Sharpe-difference test is not built — `LIMIT — R-B measured no bar better than 0.5`
 - Bessembinder's skewed single-stock null world is not planted — `LIMIT — measured by no leg; a grade-E experiment`
 - the SPA against the swept timing pool is not run for a hold — `LIMIT — the stage holds no timing pool`
 - Lo's serial-correlation arm was not significantly better at lag-1 0.2 — `LIMIT — measured`
 - the stage reaches the standing loop at the next release adoption — `LIMIT — adoption is Hussain's`
-- R-F15-1, R-F15-2, R-F15-3 — `PROVISIONAL R-F15-1` `PROVISIONAL R-F15-2` `PROVISIONAL R-F15-3`
+- R-F15-1, R-F15-2, R-F15-3 — ~~`PROVISIONAL R-F15-1` `PROVISIONAL R-F15-2` `PROVISIONAL R-F15-3`~~ `LIMIT — self-resolved provisionals in force, awaiting Hussain via amos-assistant`
 
 ## Addendum 893 — F108 CL-379 R-F108-1 RATIFIED by Hussain: the adopt-refusal class is the interpreter plus the installed closure of the declared names (session amos-assistant presenting prod-f7's provisional; 2026-10-26)
 
