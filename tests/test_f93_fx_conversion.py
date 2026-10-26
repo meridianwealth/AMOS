@@ -3,7 +3,9 @@ registry and by creation, from ONE function, on the account's route.
 
 Rulings: 838 (charge it, both places, sized per trade), 839 (proceeds held),
 841 corrected by 844 (the route is unsettled until a fill). R-F93-1 (provisional):
-an unsettled route is charged at the larger of its two prices. Evidence:
+an unsettled route is charged at the larger of its two prices. 908 (2026-10-26)
+RULED against it: the route is AutoFX, 3 bps on an equity buy; the unsettled
+branch is kept only as the one-word revert (I5) and I11 pins the ruling. Evidence:
 `research/R-F93-fx-conversion-build.md`, gate `scripts/mc_f93_fx_conversion.py`.
 """
 import dataclasses
@@ -136,9 +138,13 @@ def test_I5_an_EXPLICIT_account_never_charges_the_AutoFX_figure():
 
 
 def test_I5_UNSETTLED_charges_the_larger_route_with_the_gap_as_its_band():
+    """RE-POINTED 2026-10-26 (ruling 908): the record's route is no longer
+    UNSETTLED, so this reads a PLANTED unsettled account. It pins the one-word
+    revert: set the route back and the retired larger-of-two charge returns."""
+    unsettled = _account(route=ac.ROUTE_UNSETTLED)
     for usd in (1331.0, 5000.0, 6667.0, 13309.0):
         e, a = ac.explicit_order_bps(usd), ac.AUTOFX_MARKUP_BPS
-        got = _leg(size=usd)
+        got = _leg(size=usd, account=unsettled)
         assert got.bps == pytest.approx(max(e, a), rel=1e-12)
         assert got.band_bps == pytest.approx(abs(e - a), rel=1e-12)
         assert got.route == ac.ROUTE_UNSETTLED and "R-F93-1" in got.gap
@@ -262,3 +268,42 @@ def test_the_one_switch_turns_off_the_registry_and_creation_together(monkeypatch
     assert _resolve(reg, "AMD.US", "BUY", 1331.0).fx_conversion.bps == 0.0
     assert cl.conversion_for_cell("AMD.US", kind="equity", as_of=KNOWN)[0] == 0.0
     assert not hasattr(cl, "CHARGE_FX_CONVERSION")
+
+
+# ── I11: the route is RULED AutoFX (addendum 908) ───────────────────────────
+
+def test_I11_the_IBKR_record_is_RULED_AutoFX():
+    rec = ac.ACCOUNTS[IBKR]
+    assert rec.route == ac.ROUTE_AUTOFX
+    assert "908" in rec.basis and rec.autofx_classes == ("equity",)
+
+
+@pytest.mark.parametrize("usd", [100.0, 1331.0, 5000.0, 6667.0, 13309.0, 1e6])
+def test_I11_an_equity_buy_is_charged_AutoFXs_3bps_with_no_band_at_every_size(usd):
+    got = _leg(size=usd)
+    assert got.bps == pytest.approx(ac.AUTOFX_MARKUP_BPS, rel=1e-12)
+    assert got.band_bps == 0.0 and got.route == ac.ROUTE_AUTOFX
+    assert "908" in got.gap and "autoFx field reads false" in got.gap
+
+
+def test_I11_a_GBP_1000_buy_moves_from_15_bps_to_3():
+    """The figure ruling 908 was restated with: USD 1,331 (GBP 1,000)."""
+    now = _leg(size=1331.0).bps
+    was = _leg(size=1331.0, account=_account(route=ac.ROUTE_UNSETTLED)).bps
+    assert now == pytest.approx(3.0, rel=1e-12)
+    assert was == pytest.approx(15.0263, abs=1e-3)
+
+
+def test_I11_an_fx_cross_or_metal_buy_still_converts_by_an_explicit_order():
+    """AutoFX's coverage of a non-security buy is unread; 908 does not reach it
+    by its own words, so the 887 behaviour stands and the leg says why."""
+    for cls in ("fx", "commodity"):
+        got = _leg(size=5000.0, cls=cls)
+        assert got.route == ac.ROUTE_EXPLICIT
+        assert got.bps == pytest.approx(ac.explicit_order_bps(5000.0), rel=1e-12)
+        assert "stated nowhere read" in got.note
+
+
+def test_I11_plant_the_one_word_revert_is_caught():
+    reverted = _account(route=ac.ROUTE_UNSETTLED)
+    assert _leg(size=1331.0, account=reverted).bps != pytest.approx(ac.AUTOFX_MARKUP_BPS)

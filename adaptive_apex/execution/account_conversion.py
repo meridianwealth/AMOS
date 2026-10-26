@@ -24,6 +24,12 @@ WHAT IS RULED (Hussain, relayed by amos-assistant)
 * **841, corrected by 844** — AutoFX is not a switch. The account's own field
   reads `autoFx` false; Hussain, after speaking to IBKR, reports it is on. Under
   R4 (a) that contradiction is the finding, and a real fill settles it.
+* **908** — R-F93-1 RULED against (Hussain, *"yes"*, 2026-10-26): the account
+  is a cash account and AutoFX is on automatically in cash accounts, so the
+  ROUTE IS AUTOFX. A buy is charged AutoFX's 3 bps, no explicit order is
+  placed, and the larger-of-two rule and its band are retired. The `autoFx`
+  field still reads false: recorded as a contradiction, and the first real
+  non-GBP fill read against the mid is the check.
 
 WHAT THIS DOES THAT THE CHECK DOES NOT REQUIRE
 ==============================================
@@ -36,10 +42,13 @@ WHAT THIS DOES THAT THE CHECK DOES NOT REQUIRE
    builder on its minimum form (`fx_cross_ibkr_interim`, `minimum_form`, the
    fee adapter): max(USD 2.00, 0.20 bps x value), so it is about 15 bps at GBP
    1,000 and 1.5 at GBP 10,000. A flat bps field is right at one size only.
-3. **THE ROUTE IS READ, AND AN UNSETTLED ROUTE IS CHARGED AT THE LARGER OF ITS
-   TWO PRICES** (`R-F93-1`, self-resolved, provisional). This is the
-   conservative reading of a contradiction the data cannot yet resolve. Its
-   price, as a BAND on the leg: the gap between the two routes.
+3. **THE ROUTE IS READ FROM THE RECORD.** The IBKR record's route is AUTOFX
+   (ruling 908). Built under addendum 887, the record read UNSETTLED and was
+   charged at the larger of its two prices (`R-F93-1`, provisional); 908
+   retired that rule. The UNSETTLED branch stays in `leg` only as the
+   ONE-WORD REVERT: set the record's `route` back and the old charge returns.
+   A buy whose asset class AutoFX is not known to cover (an FX cross, a
+   metal) still converts by an explicit order.
 4. **A CORRECTION, NOT A CHANGE.** The account converted all along; the estate
    did not know. The leg applies to every valid-time date but only to a lookup
    whose `known_by` has reached `IBKR_ACCOUNT_RECORDED`, so "what did we believe
@@ -104,7 +113,8 @@ IBKR_ACCOUNT_RECORDED = date(2026, 10, 26)
 ACCOUNTS = {
     ("ibkr", "retail_spot"): AccountCurrency(
         venue="ibkr", account_class="retail_spot", base_currency="GBP",
-        route=ROUTE_UNSETTLED, proceeds=PROCEEDS_HOLD,
+        #: RULED AUTOFX (addendum 908). One-word revert: ROUTE_UNSETTLED.
+        route=ROUTE_AUTOFX, proceeds=PROCEEDS_HOLD,
         #: IBKR Campus "Dual FX Display": AutoFX engages "only for cash accounts
         #: and only for buy orders"; the IBKR notice relayed in prod-e0's note
         #: speaks of settling a STOCK trade. Its coverage of buying an FX cross
@@ -116,8 +126,9 @@ ACCOUNTS = {
                "balance, acctProps.autoFx false, allowFXConv true; the "
                "account's own what-if says 'you are using a cash account'. "
                "Hussain after speaking to IBKR: AutoFX is on for cash accounts "
-               "(addendum 844). Proceeds HELD (ruling 839 a). Route UNSETTLED "
-               "until a real fill shows the conversion (R-F93-1)")),
+               "(addendum 844). Proceeds HELD (ruling 839 a). Route AUTOFX, "
+               "RULED by Hussain (addendum 908: 'yes'), against the field; "
+               "the first real non-GBP fill read against the mid is the check")),
     ("kraken", "retail_spot"): AccountCurrency(
         venue="kraken", account_class="retail_spot", base_currency="",
         route=ROUTE_EXPLICIT, proceeds=PROCEEDS_HOLD, autofx_classes=(),
@@ -239,7 +250,12 @@ def leg(*, venue: str, account_class: str, listing_currency: str,
                              f"{acct.base_currency}->{listing_currency} by AutoFX"
                              f"{whole}: {a:.4f} bps (typical, at IBKR's discretion)",
                              "AutoFX's markup is IBKR's TYPICAL 0.03%, uncapped; "
-                             "unmeasured until a real AutoFX buy is read against the mid")
+                             "unmeasured until a real AutoFX buy is read against the mid. "
+                             "Route RULED AutoFX (addendum 908) while the account's "
+                             "autoFx field reads false: a contradiction the first "
+                             "real non-GBP fill settles")
+    # RETIRED by ruling 908 as the record's route. Kept only as the one-word
+    # revert (the record's `route`), so the retired charge is reproducible.
     hi = max(e, a)
     return ConversionLeg(
         hi, abs(e - a), ROUTE_UNSETTLED,

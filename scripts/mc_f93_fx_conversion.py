@@ -3,15 +3,23 @@
 Pre-registered in `artifacts/mc_f93_fx_conversion/preregistration.md` (sha1 beside it),
 written before any code changed. Two parts:
 
-  1. THE DECISION (R-F93-1): what to charge on a non-GBP buy while the route is
-     UNSETTLED. Four designs on seeded worlds over the T2 book's own sizes: D0
-     (today), D_EXPL, D_AUTO, D_MAX (the build). The rule fixed beforehand: zero
-     under-charge in scenario A, then the smallest p95 over-charge.
+  1. THE DECISION: what to charge on a non-GBP buy. Four designs on seeded
+     worlds over the T2 book's own sizes: D0 (no charge), D_EXPL, D_AUTO,
+     D_MAX. The rule fixed beforehand: zero under-charge in scenario A, then the
+     smallest p95 over-charge. Run twice (amendment 4): ROUTE-KNOWN, the route
+     ruling 908 fixes (AutoFX on every buy AutoFX covers, explicit elsewhere),
+     which GATES and must adopt the design the record's route builds; and
+     ROUTE-UNKNOWN (drawn 50/50, R-F93-1's retired question), printed only.
   2. THE INVARIANTS I1-I10 on the built modules, each with a PLANT (a mutation
      of the real function) that must turn its invariant RED. I8 compares the
      built registry with the PRE-FOLD registry (commit `PRE_FOLD`) at every row.
+     I11 (ruling 908) reads the record through the registry: AutoFX, 3 bps, no
+     band; its plant is the one-word revert.
 
     py -3.14 scripts/mc_f93_fx_conversion.py [--seed N] [--worlds N] [--out PATH]
+
+Records since ruling 908 are `run_r908_seed<N>.json`; the `run_seed<N>.json`
+records are addendum 887's (route UNSETTLED) and are never overwritten.
 
 The record goes through `gate_report.write_record`. No clock is read; every
 draw is seeded.
@@ -100,7 +108,12 @@ def _charge(design, kind, usd):
                   account=acct).bps
 
 
-def decision(seed: int, worlds: int):
+#: The design each record route builds (amendment 4).
+DESIGN_OF = {ac.ROUTE_EXPLICIT: "D_EXPL", ac.ROUTE_AUTOFX: "D_AUTO",
+             ac.ROUTE_UNSETTLED: "D_MAX"}
+
+
+def decision(seed: int, worlds: int, route_known: bool = False):
     book, fx = _book(), _gbpusd()
     designs = ("D0", "D_EXPL", "D_AUTO", "D_MAX")
     res = {}
@@ -111,7 +124,11 @@ def decision(seed: int, worlds: int):
             for _ in range(worlds):
                 usd = rng.uniform(s["lo"], s["hi"]) * rng.choice(fx)
                 auto_ok = s["kind"] in ac.ACCOUNTS[IBKR].autofx_classes
-                via_auto = auto_ok and rng.random() < 0.5
+                # route known (908): AutoFX wherever it covers; else drawn 50/50.
+                # The draw is consumed exactly as before (only where AutoFX covers),
+                # in both modes, so the worlds match 887's record world for world.
+                coin = auto_ok and rng.random() < 0.5
+                via_auto = auto_ok and (True if route_known else coin)
                 mark = ac.AUTOFX_MARKUP_BPS if scen == "A" else rng.uniform(
                     ac.AUTOFX_MARKUP_BPS, STRESS_HI)
                 true = mark if via_auto else ac.explicit_order_bps(usd)
@@ -141,7 +158,7 @@ def decision(seed: int, worlds: int):
                                                "lo", "hi", "size_assumed")}
                            for s in book],
             "gbpusd_closes": len(fx), "worlds_per_strategy": worlds,
-            "by_scenario": res, "adopted": adopt,
+            "route_known": route_known, "by_scenario": res, "adopted": adopt,
             "refuted_D_MAX": res["A"]["D_MAX"]["under_share"] > 0.0}
 
 
@@ -325,8 +342,23 @@ def i10():
     return e.fx_conversion.bps == 0.0 and any("NOT MEASURED AT ZERO" in g for g in e.stated_gaps)
 
 
+def i11():
+    """Ruling 908, read through the REGISTRY so the real record is what is
+    tested: the IBKR route is AUTOFX, an equity buy pays 3 bps with no band at
+    every size, and an fx-cross buy still converts by an explicit order."""
+    reg = cr.build_default_registry()
+    if ac.ACCOUNTS[IBKR].route != ac.ROUTE_AUTOFX:
+        return False
+    for u in (1331.0, 5000.0, 13309.0, 1e6):
+        f = _r(reg, "AMD.US", "BUY", u).fx_conversion
+        if abs(f.bps - ac.AUTOFX_MARKUP_BPS) > 1e-12 or f.spread_bps != 0.0:
+            return False
+    x = _r(reg, "CHFZAR.FOREX", "BUY", 5000.0).fx_conversion
+    return abs(x.bps - ac.explicit_order_bps(5000.0)) < 1e-12
+
+
 CHECKS = {"I1": i1, "I2": i2, "I3": i3, "I4": i4, "I5": i5, "I6": i6, "I7": i7,
-          "I8": i8, "I9": i9, "I10": i10}
+          "I8": i8, "I9": i9, "I10": i10, "I11": i11}
 
 
 @contextlib.contextmanager
@@ -397,6 +429,9 @@ PLANTS = {
     "I8": lambda: _patched(ac, "leg", _wrap(_p8)),
     "I9": lambda: _patched(cd, "_rate_and_size_terms", _p9_split),
     "I10": lambda: _patched(ac, "leg", _wrap(_p10)),
+    # the one-word revert: the record's route back to UNSETTLED
+    "I11": lambda: _patched(ac, "ACCOUNTS", {**ac.ACCOUNTS, IBKR: dataclasses.replace(
+        ac.ACCOUNTS[IBKR], route=ac.ROUTE_UNSETTLED)}),
 }
 
 
@@ -420,21 +455,27 @@ def main(argv=None):
     p.add_argument("--worlds", type=int, default=4000)
     p.add_argument("--out")
     a = p.parse_args(argv)
-    dec = decision(a.seed, a.worlds)
+    dec = decision(a.seed, a.worlds, route_known=True)
+    unknown = decision(a.seed, a.worlds, route_known=False)
+    built = DESIGN_OF[ac.ACCOUNTS[IBKR].route]
     inv = invariants()
     names = [k for k in CHECKS]
     green = sum(inv[k]["green"] for k in names)
     red = sum(inv[k]["plant_red"] for k in names)
-    ok = (green == len(names) and red == len(names) and dec["adopted"] == "D_MAX"
-          and not dec["refuted_D_MAX"])
+    built_under = dec["by_scenario"]["A"][built]["under_share"]
+    ok = (green == len(names) and red == len(names) and dec["adopted"] == built
+          and built_under == 0.0)
     verdict = (f"{'GREEN' if ok else 'RED'}: invariants {green} of {len(names)} GREEN; "
-               f"plants RAN {len(names)}, RED {red}; decision adopts {dec['adopted']}"
-               f"{' (D_MAX REFUTED)' if dec['refuted_D_MAX'] else ''}; seed {a.seed}, "
+               f"plants RAN {len(names)}, RED {red}; route-known decision adopts "
+               f"{dec['adopted']}, the record builds {built}; route-unknown (reading "
+               f"only) adopts {unknown['adopted']}; seed {a.seed}, "
                f"{a.worlds} worlds a strategy over {len(dec['strategies'])} non-GBP strategies")
     rec = {"gate": "mc_f93_fx_conversion", "seed": a.seed, "pre_fold": PRE_FOLD,
-           "known_by": str(KNOWN), "verdict": verdict, "decision": dec, "invariants": inv}
+           "known_by": str(KNOWN), "verdict": verdict, "record_route":
+           ac.ACCOUNTS[IBKR].route, "built_design": built, "decision": dec,
+           "decision_route_unknown": unknown, "invariants": inv}
     text = json.dumps(rec, indent=1, sort_keys=True, default=str) + "\n"
-    held = gate_report.write_record(text, Path(a.out) if a.out else OUT / f"run_seed{a.seed}.json")
+    held = gate_report.write_record(text, Path(a.out) if a.out else OUT / f"run_r908_seed{a.seed}.json")
     print(verdict)
     print(f"record: {held}")
     return 0 if ok else 1

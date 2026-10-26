@@ -90371,3 +90371,44 @@ LEFTOVERS: how many missed one-star baskets the hold nominator stops is unmeasur
 
 RULINGS: R-F15-1 RATIFIED by Hussain, *"yes"* (leave-one-out bar 0.5); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 909 — F93 rebuild after ruling 908: the IBKR record's conversion route is AUTOFX, an equity buy pays AutoFX's 3 bps at every size with no band, the larger-of-two rule is kept only as the one-word revert; CL-403 logged for the reach of 908 to fx-cross and metal buys (session adaptive-apex-oneclick-prod-7a, raised by addendum 908 and relayed by amos-assistant; 2026-10-26)
+
+**The ruling, read on the record before building.** Addendum 908 (commit a40c895d): R-F93-1 RULED against by Hussain, *"yes"*. The account is a cash account, AutoFX is on automatically in cash accounts, so the route is AutoFX. A non-GBP buy is charged AutoFX's 3 bps, no explicit order is placed, and the larger-of-two rule and its band are retired. The account's `autoFx` field still reads false; under R4 (a) that is recorded as a contradiction, and the first real non-GBP fill is the check.
+
+**The rebuild.**
+- `adaptive_apex/execution/account_conversion.py`: the IBKR record's `route` changes from UNSETTLED to AUTOFX, with its basis citing 908. The AutoFX leg's stated gap now names the ruling and the contradiction. The UNSETTLED branch stays in `leg`, marked retired, as the one-word revert. Nothing else reads the route, so `cost_registry.py`, `cost_dial.py`, `cell_cost.py` and `scripts/loop_background.py` are unchanged in code.
+- **What it charges now** (read from `cell_cost.conversion_for_cell` at USD 5,000, round trip, proceeds held): **3.00 bps** on every US or non-US equity (was 4.00); **4.00 bps** on the fx crosses, EURUSD and spot gold (unchanged); **0** on GBP names; **0 with a stated gap** on Kraken (CL-398). A GBP 1,000 equity buy moves from 15.03 to 3.00 bps with no band.
+- **Not reached by 908's words, so not settled here.** The saved IBKR Campus page says AutoFX engages "to open a position in a security ... only for cash accounts and only for buy orders". Whether a spot FX cross or London gold counts is stated on no page read, so those buys keep the explicit order, as built under 887. Logged as **CL-403** through the door: Needs a ruling YES, cluster F93, class K00:venue, vault 272dc51.
+
+**The gate, re-run** (`scripts/mc_f93_fx_conversion.py`).
+- Pre-registration amendment 4 was written before any code changed. It adds a ROUTE-KNOWN decision under the same rule, which now gates the verdict and must adopt the design the record's route builds, and a new invariant I11 whose plant is the one-word revert.
+- Seeds 20261026, 7 and 715403: **GREEN**. 11 of 11 invariants; 11 plants RAN, 11 RED; the route-known decision adopts **D_AUTO**, which is what the record builds. A re-run is byte-identical. Records: `run_r908_seed<N>.json`; 887's `run_seed<N>.json` records are untouched.
+- Route known, scenario A (the disclosed 3 bps):
+  - D_AUTO: 0.000 under-charge, p95 over-charge 0.00;
+  - the retired D_MAX: 0.000 under, p95 over-charge 12.12 bps;
+  - D_EXPL: under-charges 0.180–0.183.
+- **Scenario B (stress, AutoFX's real markup drawn from 3 to 20.8 bps): D_AUTO under-charges 0.692, exactly every equity world (9 of 13 strategies); the retired D_MAX would have under-charged 0.431–0.433.** That is the price of charging the disclosed figure, which 908 accepts. It is relayed as a figure, not as a re-opening.
+- The route-unknown reading reproduces 887's figures on every seed: D_MAX 0 under-charge and p95 12.01; D_EXPL 0.088; D_AUTO 0.256.
+
+**Tests.** `tests/test_f93_fx_conversion.py`: 41 collected before, 51 after.
+- One function was RE-POINTED by identity (`test_I5_UNSETTLED_charges_the_larger_route_with_the_gap_as_its_band` now reads a planted UNSETTLED account, so it pins the revert), with a docstring saying so.
+- Ten tests added, all I11: the record is AutoFX; 3 bps with no band at six sizes; GBP 1,000 moves 15.03 to 3; fx and metal buys stay explicit; the revert plant is caught.
+- *Correction to addendum 887:* its "43, new" for this file was wrong. The file collected 41 at 887's own commit 6763ef7, unchanged since; this note is the correction.
+- `tests/test_one_register.py`: `UNFOLDED_CL_BASELINE` 44 to 45, MEASURED with `tools/ratchet_pin.py` at vault 272dc51 (arrived CL-403, left none); the old pair struck.
+
+**Suite** (parallel `-n 16`, `tests/test_l_metamorphic.py` deselected and run serially, 3 of 3). Before the first edit: 10,443 collected, 10,432 passed, 3 failed, 8 skipped. After: 10,453 collected, 10,443 passed, 2 failed, 8 skipped. The +10 is this rebuild's I11 tests. Both failures after are in the baseline and are not this diff's: `tests/test_r24_proposal_legs.py` (nine notes, none of them F93's) and `tests/test_pending_expiry.py` (a live-store gap, S-BG-7669). The third before, the newest addendum's citations, passes once 909 is in place. *Note:* `UNFOLDED_CL_BASELINE` 45 landed at 9f22a1b; prod-18's CL-400 fold then moved it to 44 at 8607558.
+
+**Claim.** Taken with `--no-ruling-check`: the cluster is ruling-blocked by CL-398 (Kraken's currency practice), which this rebuild does not touch, and now also by CL-403. The rebuild is the act 908 raised.
+
+**R3 re-score:** no scenario module reads the route; nothing to re-score.
+
+RULINGS: none given in this act (908 is the ruling built). Owed by Hussain: **CL-403** — does 908's AutoFX route reach a buy of a spot FX cross or spot gold, or do those convert by an explicit order? CL-398 unchanged.
+
+LEFTOVERS:
+- AutoFX's reach to an fx-cross or spot-metal buy is unread, so those buys keep the explicit order — `CL-403`
+- Kraken's account currency practice is unread — `CL-398`
+- the charge rests on IBKR's disclosed 3 bps; under stress it under-charges every equity buy (0.692 of worlds) — `LIMIT — the first real non-GBP buy is the experiment (908)`
+- the account's autoFx field reads false against the ruled route — `LIMIT — recorded as a contradiction under R4 (a), 908`
+
+FILES: `adaptive_apex/execution/account_conversion.py`, `tests/test_f93_fx_conversion.py`, `scripts/mc_f93_fx_conversion.py`, `research/R-F93-fx-conversion-build.md`, `artifacts/mc_f93_fx_conversion/preregistration.md`, `artifacts/mc_f93_fx_conversion/run_r908_seed20261026.json`, `artifacts/mc_f93_fx_conversion/run_r908_seed7.json`, `artifacts/mc_f93_fx_conversion/run_r908_seed715403.json`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `tests/test_one_register.py`; vault `05-build/open-items.md` (272dc51).

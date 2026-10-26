@@ -122,3 +122,43 @@ change a check, which the leftovers rule (addendum 700) puts outside an
 in-session fix, so the defect is logged as its own fault through the door.
 I8's re-joining of one-character runs stays: it is inert while the gaps are
 unchanged, and it keeps a later fix of that shape from reading as this build's.
+
+## Amendment 4 (2026-10-26, after ruling 908, before any code changed for it)
+
+Hussain RULED against R-F93-1 (ledger addendum 908, *"yes"*): the IBKR
+account is a cash account, AutoFX is on automatically in cash accounts, so
+the route is AutoFX. A non-GBP buy is charged AutoFX's 3 bps, no explicit
+order is placed, and the larger-of-two rule and its band are retired. The
+account's `autoFx` field still reads false; that contradiction is recorded,
+not resolved, and the first real non-GBP fill read against the mid is the
+check.
+
+What changes in this gate, fixed before it is run:
+
+- **The decision gains a ROUTE-KNOWN mode.** Same four designs, same sizes,
+  same two scenarios, same seeds. The true route is no longer drawn 50/50:
+  every buy whose asset class AutoFX covers (the record's `autofx_classes`)
+  converts by AutoFX, and every other buy by an explicit order. In
+  scenario A AutoFX's markup is the disclosed 3 bps; in scenario B it is
+  drawn from 3 to 20.8 bps, as before.
+- **The rule is unchanged**: zero under-charge in scenario A, then the
+  smallest p95 over-charge. Expected: D_AUTO, with 0 under-charge and 0
+  over-charge in A. Anything else is a finding, recorded either way.
+- **The verdict now requires** the route-known decision to adopt the design
+  the RECORD's route builds (AUTOFX means D_AUTO, EXPLICIT means D_EXPL,
+  UNSETTLED means D_MAX). The route-unknown decision is still run on the same
+  seeds and printed as a reading of the retired question; it no longer gates.
+- **Invariant I11** (new): the IBKR record's route is AUTOFX, and a default
+  equity buy with no held balance is charged exactly 3 bps with no band, at
+  every size. Its plant is the one-word revert (the record's route back to
+  UNSETTLED), which must turn it RED.
+- **Unchanged and stated, not settled here:** AutoFX's coverage of an FX-cross
+  or spot-metal buy is unread (the IBKR Campus page speaks of "a security").
+  Those buys keep the explicit order, as built under addendum 887. Whether
+  ruling 908 reaches them is a question for Hussain, logged through the
+  fault door.
+
+Stress expectation, stated before the run: in scenario B, D_AUTO under-charges
+nearly every equity buy, because a markup drawn above 3 bps is above the charge
+by construction. That is the price of charging the disclosed figure, which 908
+accepts. The first real fill is the measurement.

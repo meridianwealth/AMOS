@@ -1,0 +1,415 @@
+{
+ "built_design": "D_AUTO",
+ "decision": {
+  "adopted": "D_AUTO",
+  "by_scenario": {
+   "A": {
+    "D0": {
+     "drag_p95_pct_yr": null,
+     "over_median_bps": null,
+     "over_p95_bps": null,
+     "under_share": 1.0
+    },
+    "D_AUTO": {
+     "drag_p95_pct_yr": 1.3313461551902832e-17,
+     "over_median_bps": 0.0,
+     "over_p95_bps": 4.440892098500626e-16,
+     "under_share": 0.0
+    },
+    "D_EXPL": {
+     "drag_p95_pct_yr": 1.1315772722712945,
+     "over_median_bps": 2.468063697027329,
+     "over_p95_bps": 12.144631228229594,
+     "under_share": 0.17978846153846154
+    },
+    "D_MAX": {
+     "drag_p95_pct_yr": 1.1280103234004253,
+     "over_median_bps": 0.1848453196946751,
+     "over_p95_bps": 12.11744364028043,
+     "under_share": 0.0
+    }
+   },
+   "B": {
+    "D0": {
+     "drag_p95_pct_yr": null,
+     "over_median_bps": null,
+     "over_p95_bps": null,
+     "under_share": 1.0
+    },
+    "D_AUTO": {
+     "drag_p95_pct_yr": 3.5927067033273364e-17,
+     "over_median_bps": 0.0,
+     "over_p95_bps": 1.7763568394002505e-15,
+     "under_share": 0.6923076923076923
+    },
+    "D_EXPL": {
+     "drag_p95_pct_yr": 0.7071097060524784,
+     "over_median_bps": 1.7763568394002505e-15,
+     "over_p95_bps": 10.977250903230697,
+     "under_share": 0.4313461538461538
+    },
+    "D_MAX": {
+     "drag_p95_pct_yr": 0.7071097060524784,
+     "over_median_bps": 1.7763568394002505e-15,
+     "over_p95_bps": 10.977250903230697,
+     "under_share": 0.4313461538461538
+    }
+   }
+  },
+  "gbpusd_closes": 252,
+  "refuted_D_MAX": false,
+  "route_known": true,
+  "strategies": [
+   {
+    "ccy": "USD",
+    "hi": 10000.0,
+    "id": "S-BG-0238",
+    "instrument": "AMD.US",
+    "kind": "equity",
+    "lo": 719.0,
+    "size_assumed": false
+   },
+   {
+    "ccy": "USD",
+    "hi": 10000.0,
+    "id": "S-BG-0239",
+    "instrument": "AMD.US",
+    "kind": "equity",
+    "lo": 719.0,
+    "size_assumed": false
+   },
+   {
+    "ccy": "KRW",
+    "hi": 1000.0,
+    "id": "S-BG-10385",
+    "instrument": "009150.KO",
+    "kind": "equity",
+    "lo": 1000.0,
+    "size_assumed": true
+   },
+   {
+    "ccy": "USD",
+    "hi": 9181.37,
+    "id": "S-BG-10696",
+    "instrument": "AIQUY.US",
+    "kind": "equity",
+    "lo": 344.0,
+    "size_assumed": false
+   },
+   {
+    "ccy": "USD",
+    "hi": 6806.88,
+    "id": "S-BG-10924",
+    "instrument": "ATEYY.US",
+    "kind": "equity",
+    "lo": 123.0,
+    "size_assumed": false
+   },
+   {
+    "ccy": "USD",
+    "hi": 10000.0,
+    "id": "S-BG-11265",
+    "instrument": "CHRW.US",
+    "kind": "equity",
+    "lo": 394.0,
+    "size_assumed": false
+   },
+   {
+    "ccy": "USD",
+    "hi": 1000.0,
+    "id": "S-BG-14325",
+    "instrument": "MCK.US",
+    "kind": "equity",
+    "lo": 1000.0,
+    "size_assumed": true
+   },
+   {
+    "ccy": "USD",
+    "hi": 1000.0,
+    "id": "S-BG-15164",
+    "instrument": "PSO.US",
+    "kind": "equity",
+    "lo": 1000.0,
+    "size_assumed": true
+   },
+   {
+    "ccy": "SGD",
+    "hi": 10000.0,
+    "id": "S-BG-7669",
+    "instrument": "CHFSGD.FOREX",
+    "kind": "fx",
+    "lo": 10000.0,
+    "size_assumed": false
+   },
+   {
+    "ccy": "ZAR",
+    "hi": 10000.0,
+    "id": "S-BG-7685",
+    "instrument": "CHFZAR.FOREX",
+    "kind": "fx",
+    "lo": 10000.0,
+    "size_assumed": false
+   },
+   {
+    "ccy": "ZAR",
+    "hi": 1000.0,
+    "id": "S-BG-7900",
+    "instrument": "MXNZAR.FOREX",
+    "kind": "fx",
+    "lo": 1000.0,
+    "size_assumed": false
+   },
+   {
+    "ccy": "ZAR",
+    "hi": 1000.0,
+    "id": "S-BG-7903",
+    "instrument": "MXNZAR.FOREX",
+    "kind": "fx",
+    "lo": 1000.0,
+    "size_assumed": false
+   },
+   {
+    "ccy": "CHF",
+    "hi": 1000.0,
+    "id": "S-BG-8878",
+    "instrument": "ABBN.SW",
+    "kind": "equity",
+    "lo": 1000.0,
+    "size_assumed": true
+   }
+  ],
+  "worlds_per_strategy": 4000
+ },
+ "decision_route_unknown": {
+  "adopted": "D_MAX",
+  "by_scenario": {
+   "A": {
+    "D0": {
+     "drag_p95_pct_yr": null,
+     "over_median_bps": null,
+     "over_p95_bps": null,
+     "under_share": 1.0
+    },
+    "D_AUTO": {
+     "drag_p95_pct_yr": 0.0394373574581834,
+     "over_median_bps": 0.0,
+     "over_p95_bps": 1.0359419537581904,
+     "under_share": 0.2561346153846154
+    },
+    "D_EXPL": {
+     "drag_p95_pct_yr": 0.9741681156798667,
+     "over_median_bps": 0.0,
+     "over_p95_bps": 12.03166043479078,
+     "under_share": 0.08834615384615385
+    },
+    "D_MAX": {
+     "drag_p95_pct_yr": 0.6643811306079731,
+     "over_median_bps": 0.0,
+     "over_p95_bps": 12.008592419159969,
+     "under_share": 0.0
+    }
+   },
+   "B": {
+    "D0": {
+     "drag_p95_pct_yr": null,
+     "over_median_bps": null,
+     "over_p95_bps": null,
+     "under_share": 1.0
+    },
+    "D_AUTO": {
+     "drag_p95_pct_yr": 0.049893396716522445,
+     "over_median_bps": 0.0,
+     "over_p95_bps": 1.248453937415988,
+     "under_share": 0.6020961538461539
+    },
+    "D_EXPL": {
+     "drag_p95_pct_yr": 0.4304319247856208,
+     "over_median_bps": 0.0,
+     "over_p95_bps": 8.28688365929302,
+     "under_share": 0.21284615384615385
+    },
+    "D_MAX": {
+     "drag_p95_pct_yr": 0.4304319247856208,
+     "over_median_bps": 0.0,
+     "over_p95_bps": 8.28688365929302,
+     "under_share": 0.21284615384615385
+    }
+   }
+  },
+  "gbpusd_closes": 252,
+  "refuted_D_MAX": false,
+  "route_known": false,
+  "strategies": [
+   {
+    "ccy": "USD",
+    "hi": 10000.0,
+    "id": "S-BG-0238",
+    "instrument": "AMD.US",
+    "kind": "equity",
+    "lo": 719.0,
+    "size_assumed": false
+   },
+   {
+    "ccy": "USD",
+    "hi": 10000.0,
+    "id": "S-BG-0239",
+    "instrument": "AMD.US",
+    "kind": "equity",
+    "lo": 719.0,
+    "size_assumed": false
+   },
+   {
+    "ccy": "KRW",
+    "hi": 1000.0,
+    "id": "S-BG-10385",
+    "instrument": "009150.KO",
+    "kind": "equity",
+    "lo": 1000.0,
+    "size_assumed": true
+   },
+   {
+    "ccy": "USD",
+    "hi": 9181.37,
+    "id": "S-BG-10696",
+    "instrument": "AIQUY.US",
+    "kind": "equity",
+    "lo": 344.0,
+    "size_assumed": false
+   },
+   {
+    "ccy": "USD",
+    "hi": 6806.88,
+    "id": "S-BG-10924",
+    "instrument": "ATEYY.US",
+    "kind": "equity",
+    "lo": 123.0,
+    "size_assumed": false
+   },
+   {
+    "ccy": "USD",
+    "hi": 10000.0,
+    "id": "S-BG-11265",
+    "instrument": "CHRW.US",
+    "kind": "equity",
+    "lo": 394.0,
+    "size_assumed": false
+   },
+   {
+    "ccy": "USD",
+    "hi": 1000.0,
+    "id": "S-BG-14325",
+    "instrument": "MCK.US",
+    "kind": "equity",
+    "lo": 1000.0,
+    "size_assumed": true
+   },
+   {
+    "ccy": "USD",
+    "hi": 1000.0,
+    "id": "S-BG-15164",
+    "instrument": "PSO.US",
+    "kind": "equity",
+    "lo": 1000.0,
+    "size_assumed": true
+   },
+   {
+    "ccy": "SGD",
+    "hi": 10000.0,
+    "id": "S-BG-7669",
+    "instrument": "CHFSGD.FOREX",
+    "kind": "fx",
+    "lo": 10000.0,
+    "size_assumed": false
+   },
+   {
+    "ccy": "ZAR",
+    "hi": 10000.0,
+    "id": "S-BG-7685",
+    "instrument": "CHFZAR.FOREX",
+    "kind": "fx",
+    "lo": 10000.0,
+    "size_assumed": false
+   },
+   {
+    "ccy": "ZAR",
+    "hi": 1000.0,
+    "id": "S-BG-7900",
+    "instrument": "MXNZAR.FOREX",
+    "kind": "fx",
+    "lo": 1000.0,
+    "size_assumed": false
+   },
+   {
+    "ccy": "ZAR",
+    "hi": 1000.0,
+    "id": "S-BG-7903",
+    "instrument": "MXNZAR.FOREX",
+    "kind": "fx",
+    "lo": 1000.0,
+    "size_assumed": false
+   },
+   {
+    "ccy": "CHF",
+    "hi": 1000.0,
+    "id": "S-BG-8878",
+    "instrument": "ABBN.SW",
+    "kind": "equity",
+    "lo": 1000.0,
+    "size_assumed": true
+   }
+  ],
+  "worlds_per_strategy": 4000
+ },
+ "gate": "mc_f93_fx_conversion",
+ "invariants": {
+  "I1": {
+   "green": true,
+   "plant_red": true
+  },
+  "I10": {
+   "green": true,
+   "plant_red": true
+  },
+  "I11": {
+   "green": true,
+   "plant_red": true
+  },
+  "I2": {
+   "green": true,
+   "plant_red": true
+  },
+  "I3": {
+   "green": true,
+   "plant_red": true
+  },
+  "I4": {
+   "green": true,
+   "plant_red": true
+  },
+  "I5": {
+   "green": true,
+   "plant_red": true
+  },
+  "I6": {
+   "green": true,
+   "plant_red": true
+  },
+  "I7": {
+   "green": true,
+   "plant_red": true
+  },
+  "I8": {
+   "green": true,
+   "plant_red": true
+  },
+  "I9": {
+   "green": true,
+   "plant_red": true
+  }
+ },
+ "known_by": "2026-10-26",
+ "pre_fold": "63b86a8a",
+ "record_route": "AUTOFX",
+ "seed": 20261026,
+ "verdict": "GREEN: invariants 11 of 11 GREEN; plants RAN 11, RED 11; route-known decision adopts D_AUTO, the record builds D_AUTO; route-unknown (reading only) adopts D_MAX; seed 20261026, 4000 worlds a strategy over 13 non-GBP strategies"
+}

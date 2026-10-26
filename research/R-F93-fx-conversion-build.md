@@ -89,3 +89,23 @@ They disagree on one point, which stays open as R4 (a) requires: the account fie
 - **Break test:** gate GREEN, 10 of 10 invariants, 10 of 10 plants RED on three seeds.
 - **Known gap:** an AutoFX markup above 3 bps under-charges under every design, so the first fill measures it.
 - **One word reverts it:** `ACCOUNTS[("ibkr", "retail_spot")].route`.
+
+## §6 Ruling 908 — R-F93-1 ruled against; the rebuild (2026-10-26, same session)
+
+*Dated addition. §5 stands as the record of what was presented.*
+
+- **Ruled (addendum 908, Hussain, *"yes"*):** the IBKR account is a cash account and AutoFX is on automatically in cash accounts, so the route is AutoFX. A non-GBP buy is charged AutoFX's 3 bps, no explicit order is placed, and the larger-of-two rule and its band are retired. This was option (c) in §5, against the recommendation (a).
+- **Grade of the route claim:** the owner's statement (in session), consistent with the IBKR Campus page saved by prod-e0 (B: *"clients with a cash account will have the AutoFX functionality automatically engage ... only for cash accounts and only for buy orders"*). It is contrary to the account's own field (`acctProps.autoFx` false). Under R4 (a) the contradiction is recorded, not resolved; the first real non-GBP fill read against the mid is the check (E).
+- **The rebuild:** the record's `route` reads AUTOFX (`adaptive_apex/execution/account_conversion.py`). The UNSETTLED branch is kept only as the one-word revert. Nothing else read the route, so the registry, cost dial, `cell_cost` and the creation loop are unchanged in code. An equity buy now pays 3 bps at every size: a GBP 1,000 buy goes from 15.03 to 3.00 bps, and the creation-notional round trip on a US name goes from 4.00 to 3.00 bps.
+- **What 908 does not reach, stated, not settled:** the Campus page speaks of "a security". AutoFX's coverage of an FX-cross or spot-metal buy is on no page read, so those buys keep the explicit order (USD 2.00 minimum) as built under 887 (4.00 bps at the creation notional). Logged through the fault door for Hussain.
+- **The gate, re-run** (`scripts/mc_f93_fx_conversion.py`, pre-registration amendment 4 written before the code changed; records `run_r908_seed<N>.json`, 887's records untouched). Seeds 20261026, 7 and 715403: GREEN, 11 of 11 invariants and 11 of 11 plants RED; a re-run is byte-identical. The new invariant I11's plant is the one-word revert.
+
+| Route known (908), 4,000 worlds a strategy | under-charge A | p95 over A (bps) | under-charge B (stress 3–20.8 bps) |
+|---|---|---|---|
+| D_AUTO (built) | 0.000 | 0.00 | 0.692 |
+| D_MAX (retired) | 0.000 | 12.12 | 0.431–0.433 |
+| D_EXPL | 0.180–0.183 | 12.14 | 0.431–0.433 |
+| D0 | 1.000 | — | 1.000 |
+
+- **Reading:** with the route known and the disclosure true, D_AUTO is exact. Under stress it under-charges every equity buy (9 of 13 strategies, so 0.692 exactly), because any markup drawn above 3 bps is above the charge by construction. The retired D_MAX would have under-charged 0.43 under the same stress, through the explicit minimum's headroom on small orders. That is the price 908 accepts, and it is relayed to Hussain as a figure, not as a re-opening. The route-unknown reading reproduces §3's figures on every seed.
+- **Agreement:** the owner's statement and the Campus text agree on the route; the account field disagrees (recorded). The simulation agrees with the ruling under the disclosure (A) and states its price under stress (B).
