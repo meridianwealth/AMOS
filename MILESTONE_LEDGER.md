@@ -89601,3 +89601,80 @@ LEFTOVERS: T2 and about 20 other registry readers do not read the void list — 
 
 RULINGS: CL-308 RULED by Hussain, *"yes"* (item 1 carried by addendum 665; R-CL308-1 accepted as built); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 883 — F91 `SESSION-ACCOUNTABILITY`: CL-388 FIXED and folded onto `L72 CR-SESSION-ACCOUNTABILITY` — **the assignments ledger can now move ONE row's accountability to another cluster (`row_moved`), so a row re-clustered by ruling no longer leaves its old cluster unclosable; recorded live for CL-384 (F35 to F111, addendum 873), after which F35's check R no longer reads it** (session adaptive-apex-oneclick-prod-18; 2026-10-26)
+
+**The gap, named before the build (R3).** CL-388 (logged by prod-07, 2026-10-23): `assignments.fold` builds `all_rows` from handed rows plus every `row_added`, and no event removes one, while `withdrawn` retires a whole KEY. Reproduced at HEAD b1557241: `tools/handoff_check.py F35-SITTING-RULING-ROUTE --no-tests` printed `BAD R  open row(s) ['CL-384']` beside `ok  B  board DONE`. CL-384 had been moved to F111 by Hussain's ruling (addendum 873), the board already placed it there, and F111 was handed with it.
+
+**Graded research** (`research/R-CL388-row-move.md`):
+- **Decided on A:** Overeem, Spoor, Jansen and Brinkkemper, JSS 178 (2021). They state that in-place transformation "forces ESSs to forgo of immutability" and should be used only where there is no "audit log". They also name new event types as "application logic pollution", which is the contrary view.
+- **Decided on A:** Helland, CIDR 2015 / CACM 2016: "Corrections can be made but only by making new entries in the ledger."
+- **B, shaping only:** Young's *Versioning in an Event Sourced System* (compensating actions) and Fowler's "Retroactive Event" (replay). Not adopted: nothing needs replaying, because the fold reads the whole ledger.
+- **The estate's own R-002** argues against a second membership record. It is answered by the reconciliation: the board owns MEMBERSHIP, the event records only ACCOUNTABILITY, and the CLI refuses a move the board does not already show.
+
+**Built** (repo 18fdebb):
+- **`adaptive_apex/governance/assignments.py`:** `row_moved` / `move_row`. It refuses:
+  - a blank field;
+  - a move onto the same cluster;
+  - a withdrawn source;
+  - a row the current assignment does not hold;
+  - a successor the board does not show.
+
+  The fold takes the row out of `all_rows` (`moved_out`) and credits an OPEN successor from the same event (`moved_in`). No second `row_added` is written, so `_row_home` still reads the door event's logger.
+- **`adaptive_apex/governance/handoff_check.py`:** `check_rows`. Check R names three cases, and none of them passes:
+  - an unrecorded board move, with the command;
+  - a recorded move the board contradicts;
+  - the receiving end of a board/ledger disagreement (R4(a)).
+
+  `_row_home` follows a recorded move.
+- **`adaptive_apex/health/assignment_health.py`:**
+  - MOVED_UNHELD;
+  - `ruled_unheld` no longer credits a cluster that a row has left;
+  - `KINDS` gains WITHDRAWN_UNHELD (already raised, never declared) and MOVED_UNHELD, pinned by a test that reads every raised kind.
+- **`tools/assignments.py`:** `move`.
+
+**Simulated and measured.** `scripts/mc_cl388_row_move.py` is GREEN. Pre-registration addendum 13 (sha1 dac900d8) was written before the code, and addendum 14 (d4e0cf15) after the trials and before the registered run. The record is `artifacts/mc_f91_session_accountability/run_gate_cl388.json`.
+
+2,000 seeded worlds (seed 20261026; the fresh seed 777 agrees):
+
+| design | U | L_held | M_silent |
+|---|---|---|---|
+| D2, the build | 0 | 0 | 0 |
+| HEAD's own fold (loaded from b1557241) | 205 | | |
+| the board-derived alternative | | 111 | 31 |
+
+- Six scripted adversarial sequences all pass.
+- Four mutants, each disabling one part of the build, are each caught.
+
+**Amended after running, each recorded in addendum 14:**
+- The first trial found the receiving end of a mistaken board edit unnamed (U = 2 of 300), which gave check R its case (c).
+- `moved_in` was added for a second error after a recorded move.
+- The registered L counts rows of never-handed clusters, which no design can hold (D0 and D2 identical). Its verdict is kept RED as registered, and the decision reads L_held.
+- One world in 2,000 is a double error that leaves the board and the ledger AGREEING, and is invisible to any design that reads them. It is reported as M_agree, a LIMIT, and the row stays held.
+
+**Measured live:**
+- `tools/assignments.py move F35-SITTING-RULING-ROUTE --row CL-384 --to F111-RULING-QUOTE-FALLBACK` (prod-07 agreed in session). F35's check R no longer reads CL-384. Its only open row is CL-394, newly logged into F35, which is prod-07's.
+- `tests/test_f91_session_accountability.py` gains 13 tests (`test_cl388_*`): 118 collected, 118 passed.
+
+**Also corrected (my own earlier text):** CLAUDE.md's F106 pointer stated a bare test count, which failed 8 tests in `tests/test_claude_md_makes_no_stale_claims.py` from 1b22dbb. It is re-spelled in place with a dated note, in repo 3d5b149, and that file now passes 26 of 26.
+
+**R3 re-score:** no scenario module reads the assignments ledger or the hand-off verifier, so nothing needs re-scoring.
+
+**Fold:**
+- CL-388: Status ~~OPEN~~ FIXED 2026-10-26 in 18fdebb, folded onto `CR-SESSION-ACCOUNTABILITY` (row L72; vault ad37fa6).
+- `CL_DISPOSITION["388"]`; `FOLDED_CL_IDS` gains "388".
+- `UNFOLDED_CL_BASELINE` goes from 44 to 43 at vault ad37fa6, MEASURED with `tools/ratchet_pin.py`: left CL-388, arrived none. The old literal and pin are struck in place.
+
+RULINGS: none asked; one self-resolved, PROVISIONAL, break-tested, in force awaiting presentation through amos-assistant:
+- R-F91-9: the `row_moved` semantics.
+  - It moves accountability only, and the board must already show the move.
+  - The successor is credited in the fold.
+  - Check R never passes on a board/ledger disagreement.
+  - MOVED_UNHELD sits under `HC.governance.assignments`' existing shadow.
+
+LEFTOVERS:
+- a second error that undoes an unrecorded ruled move leaves the board and the ledger agreeing — `LIMIT — invisible to any design reading the two records; the row stays held (M_agree, 1 world in 2000)`
+- the board refusal lives in the CLI, not the library — `LIMIT — move_row takes board_rows from its caller because the assignments module does not read the board`
+- the door test collides with other sessions' uncommitted FAULT_CLASS entries for CL-393 to CL-397 in the shared working copy — `LIMIT — not this build's lines; they pass once those entries land with their vault rows`
+
+FILES: `adaptive_apex/governance/assignments.py`, `adaptive_apex/governance/handoff_check.py`, `adaptive_apex/health/assignment_health.py`, `tools/assignments.py`, `tests/test_f91_session_accountability.py`, `scripts/mc_cl388_row_move.py`, `research/R-CL388-row-move.md`, `artifacts/mc_f91_session_accountability/preregistration_addendum13.md`, `artifacts/mc_f91_session_accountability/preregistration_addendum14.md`, `artifacts/mc_f91_session_accountability/run_gate_cl388.json`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `CLAUDE.md`; vault `05-build/open-items.md`.
