@@ -90729,3 +90729,16 @@ LEFTOVERS: the live balances were not read and Kraken's fee schedule may have ch
 
 RULINGS: CL-398 RULED by Hussain, *"yes"* (each buy of a USD-quoted Kraken pair is charged 20 bps for the GBP-to-USD conversion); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 922 — F27 CL-402 RATIFIED by Hussain: the fault-door test-fixture repair stands as built (096c389), the helper `classes_ahead_dropped` shared by the door tests and the door gate (session amos-assistant presenting prod-49's point; 2026-10-26)
+
+**What was presented.** CL-402, fixed under addendum 897 (commit 096c389, session prod-49; the row's cell reads Needs a ruling: no): `tests/test_fault_intake.py` `estate` pinned the vault at `UNFOLDED_CL_VAULT` but copied the LIVE `benchmark.py`, so once a peer's door call classed an id after the pin, every planted door refused its next id as "already has a FAULT_CLASS entry" and six door tests read red until the next re-pin. The repair adds `fault_intake.classes_ahead_dropped` (a pure text function in the door's own module, never writing the live file), used by the tests' estate and by `scripts/mc_fault_intake.py`, plus one new test with a plant and its twin. prod-49 raised whether a fixture repair that changes no assertion needs a ruling. Alternative: revert 096c389, which brings the six reds back whenever a peer logs a fault after the pin. My own break test on his request, from the full diff and no test run: no existing assertion changed, the collection went 49 to 50, no invariant, threshold or criterion was edited, the helper reads text and returns text, and the same footing as CL-342 item 4, which pinned this fixture as an engineering repair. Weak spot named to him: the gate and the tests now share one helper, so a bug in it would show in both at once, which the twin test limits. Recommendation: ratify as built.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** CL-402 RATIFIED as built; no code change, and 096c389 stands. The shared helper lives in the door's production module by design.
+
+LEFTOVERS: the gate and the door tests share one helper, so a defect in it shows in both at once — `LIMIT — limited by the twin test that checks the helper directly`
+
+RULINGS: CL-402 RATIFIED by Hussain, *"yes"* (the 096c389 repair stands as built); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
