@@ -90179,3 +90179,16 @@ LEFTOVERS: the 59 exempted tests still write live stores until their faults are 
 
 RULINGS: R-CL378-1 RATIFIED by Hussain, *"yes"* (exempt by name, shrink-only); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 899 — F106 CL-378 R-CL378-2 RATIFIED by Hussain: the release gate keeps ruling 869's data (live through the junctions), write-guarded on both sides (session amos-assistant presenting prod-18's provisional; 2026-10-26)
+
+**What was presented.** R-CL378-2, IN FORCE since addendum 879: the release gate keeps ruling 869's data, live through the junctions, now write-guarded on both sides of the comparison, rather than moving to the sealed root. Alternative: move the gate to the sealed root, which would blind the tests that check live state and override ruling 869 without a measured reason. Break test: the gate and the sealed lanes ran with the guard armed and no unexpected refusals. Recommendation: as built.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-CL378-2 RATIFIED as built; no code change. Known gap stands: the guard reaches the release gate only at the next adoption, and adoption is his act. R-CL378-3 and R-CL378-4 remain in force, awaiting presentation.
+
+LEFTOVERS: the release gate reaches the guard only at the next adoption — `LIMIT — adoption is Hussain's`
+
+RULINGS: R-CL378-2 RATIFIED by Hussain, *"yes"* (the release gate keeps live data, guarded both sides); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
