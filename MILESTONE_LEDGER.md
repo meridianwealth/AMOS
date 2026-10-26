@@ -90231,3 +90231,16 @@ LEFTOVERS: a double error leaving the board and ledger agreeing is invisible —
 
 RULINGS: R-F91-9 RATIFIED by Hussain, *"yes"* (the row_moved semantics); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 903 — F109 CL-367 R-F109-1 RATIFIED by Hussain: a rollback is break-glass, recorded and flagged and never refused (session amos-assistant presenting prod-c5's provisional; 2026-10-26)
+
+**What was presented.** R-F109-1, IN FORCE since addendum 888: `rollback` reads and records its authority and is never refused, while `adopt` refuses on authority or digest; the nightly `HC.release.authority` flags a rollback with no matching ruling. Alternative: refuse a rollback with no ruling, which blocks the emergency exit at the moment a bad release is live. Basis: NIST SP 800-53 r5 AC-2 (emergency access may bypass authorisation, audited); Saltzer and Schroeder 1975 is why this is named detection and never prevention. Break test: scripts/mc_f109_adopt_authority.py GREEN 5 of 5, 400 worlds over the fixed seeds and 180 over a fresh one. Recommendation: break-glass, as built.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-F109-1 RATIFIED as built; no code change. Known gap stands: one account runs everything, so a rollback by someone who also controls the records is detected at the nightly and not prevented. R-F109-2 to R-F109-5 remain in force, awaiting presentation.
+
+LEFTOVERS: a rollback by a writer who controls the records is detected, not prevented — `LIMIT — one account runs everything; Crosby and Wallach's condition`
+
+RULINGS: R-F109-1 RATIFIED by Hussain, *"yes"* (rollback is break-glass); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
