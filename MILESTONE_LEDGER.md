@@ -89532,3 +89532,72 @@ LEFTOVERS:
 - the fence remains a tripwire on Python-level writes, never a security boundary `LIMIT — PEP 578`
 
 FILES: `adaptive_apex/research/write_fence.py`, `tests/test_write_fence.py`, `scripts/mc_cl391_fence_long_path.py`, `artifacts/mc_cl391_fence_long_path/run_2026-10-26.json`, `research/R-CL391-fence-long-path.md`, `scripts/mc_cl378_sealed_suite.py`, `tools/fold_pending/F22_eighth_fold_vault.py`, `adaptive_apex/governance/gate_report.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`; vault `05-build/open-items.md`.
+
+## Addendum 881 — F66 `ARTIFACT-RECORDS-UNGUARDED`: CL-390 FIXED and folded onto `L49 CR-ARTIFACT-RECORDS` — **the record-writer census's two readers now read a declaration key through ONE resolver, so a root-level writer can be declared and a key that names no census file is refused; a measured no-op on today's table** (session adaptive-apex-oneclick-prod-07, handed by Hussain in session) (2026-10-26)
+
+**The gap, named before the build (R3).** CL-390 (measured 2026-10-23 by prod-18, addendum 879): `adaptive_apex/governance/gate_report.py` `stale_site_declarations` read *"`p = pathlib.Path(repo, gate) if "/" in gate else pathlib.Path(repo, "scripts", gate)`"* — every slash-less key as `scripts/<key>` — while `_declared` read a root file under its bare repo-relative name and the bare name as `scripts/` only for an `mc_*` gate. A root writer's only quieting key therefore read as *"the gate is gone"*, and prod-18 had to move the root conftest.py's sites into a module. The converse was latent too: a bare non-`mc_` key `_declared` never reads passed the stale check whenever a `scripts/` file of that name existed. Routing (R4) stopped at step 2: the stale reader's own docstring says it refuses *"a declaration that suppresses nothing"*, and both directions contradict it. Clause (a): the contradiction is the finding.
+
+**Station 1, re-measured on the live table:** 66 keys, 23 bare, every bare key an `mc_*` gate present under `scripts/`, no root/`scripts/` name collision among the 14 tracked root sources, stale list empty. The defect was latent until the first root writer is declared. The cluster's original mechanism (a detector, and the gates' migration to `write_record`) is BUILT under L49 (addenda 684, 707, 739). CL-390 was the only open row.
+
+**Graded research** (`research/R-CL390-census-key.md` §2):
+- **Decided on A:** Yin et al., SOSP 2011, quoted from the PDF. *"46.3%-61.9% of the parameter misconfigurations have perfectly legal parameters but do not deliver the functionality intended by users"*: the root conftest.py was such a key. That argues for fixing the design (one meaning per key) over adding a checker.
+- **The precedents for one named base:** git's gitignore(5) (a slash-less pattern is ambiguous; a leading slash anchors it at the root) and SARIF 2.1.0's `uriBaseId`.
+- **Hu et al., FSE 2025:** a declaration that suppresses nothing is refused. That extends to a key that names no census file.
+- **Contrary, B:** Liargkovas, Panourgia & Spinellis (arXiv preprint, 2023) argue for in-source annotations. Not adopted: that re-opens R-F66b's table design, ratified under addendum 688, and Hu et al. (A) measured in-source suppressions going stale at 50.8%.
+
+**Built** (commit 8589d91):
+- **`gate_report.declaration_path`** — the ONE reading of a `NON_RECORD_SITES` key:
+  - a key with a slash is repo-relative;
+  - a bare `mc_*` key is `scripts/<key>` (CL-303's pin, kept);
+  - any other bare key is a ROOT file;
+  - `./<name>` anchors a root file whose bare name would read as the legacy form (`./` because `pathlib` reads a leading `/` as a drive root on Windows);
+  - a key that is absolute, `..`, backslashed, under `tests/`, `legend/`, `legacy/` or `artifacts/`, or not `.py` resolves to nothing.
+- **`_declared(rel)`** merges exactly the keys that resolve to `rel`.
+- **`stale_site_declarations`** opens what the key resolves to and refuses a key that resolves to nothing. The two readers now agree by construction, not by two copies of a rule.
+
+**Break test and simulation.** `scripts/mc_cl390_census_key.py` was pre-registered (`artifacts/mc_cl390_census_key/preregistration.md`, sha1 4d6835f7 before any code changed) with one dated amendment.
+- **Three designs on the same seeded worlds,** 2,000 a seed, 3 to 7 planted sources each across five folders with cross-folder name collisions, declared under every spelling:
+  - **W0** is HEAD's module, loaded by `git show` of b1557241;
+  - **DA** repairs the stale line alone;
+  - **D1** is the build.
+- **D1 GREEN** on seeds 20261026, 7 and fresh 1026: 0 disagreeing (key, site) pairs of 7,426 / 7,208 / 7,288, 0 inexpressible sources of about 6,000, legacy readings held, the CL-390 plant and its twin quiet and not stale, deterministic.
+- **W0 RED:** 2,071 and 1,989 pairs disagree, 1,726 and 1,706 sources inexpressible, plant stale.
+- **DA RED:** 1,282 and 1,196 pairs disagree; a root `mc_*` file stays inexpressible and an out-of-census key passes. The narrowest fix that turns the check green was measured RED.
+- **Live (I4):** all four census readers return identical lists under W0 and D1 (220 / 124 / 2 / 0).
+- **A check of my own was false, and running it found that.** I1 first judged whole keys. Two same-named files in two folders put one real site and one stale site under one bare key; D1 correctly refused it, and the oracle counted that as a disagreement (2 of 174 in a 50-world trial). The stale reader refuses per SITE, so I1's unit became the (key, site) pair, recorded as amendment 1 before the recorded runs.
+- **Method checks:** no reused holdout, no hindsight label (the oracle is behavioural: drop one site and ask whether coverage moved), no cost difference, no ruling re-opened (CL-303 and R-F66b stand), no module duplicated (the resolver replaces the rule's second copy).
+
+*(The root conftest.py is named in prose, not as a backticked path: the citation checker's bare-name resolver searches the code roots only and reads a tracked root file as MISSING, which addendum 879 met too. Logged as its own fault; see the dated note below.)*
+
+**Tests:** `tests/test_cl390_census_key.py` (25). The neighbours pass unchanged with the build, in the tree (136) and at HEAD plus the blob in a throwaway worktree (113): CL-303, CL-255, F66b, artifact_records and commit_guard.
+
+**Suite, before** (full, parallel, at b1557241 with peers' working files; `tools/known_failures.py` currently declares no entries): 10,284 collected, 10,259 passed, 17 failed, 8 skipped. None of the 17 names a file this fold touched. Three near it were re-run in isolation: `test_commit_guard`'s undeclared-writer test and the newest-addendum citation test pass, so they were peer timing in-suite. `test_r24_proposal_legs` fails on nine OTHER notes (R-ALERTS, R-ASK, R-ASSISTANT, R-CL14, R-CL167, R-CL231, R-CL242, R-LEFTOVER, R-SHARIA), and this fold's note conforms. The after-figures are recorded in a dated note under this addendum.
+
+**R3 re-score:** no scenario module reads the census; nothing to re-score.
+
+**Fold.**
+- CL-390: Status ~~OPEN~~ FOLDED 2026-10-26 as `CR-ARTIFACT-RECORDS` (row L49, this addendum).
+- `CL_DISPOSITION["390"]`; `FOLDED_CL_IDS` gains "390".
+- `UNFOLDED_CL_BASELINE` is re-pinned by measurement at this fold's vault commit.
+- `gate_report.py` landed as a HEAD-plus-mine blob, so prod-2f's uncommitted `NON_RECORD_SITES` entries did not travel. The one-off vault apply script was kept OUT of the repository (it would be a new argv record-writer finding), so it adds nothing to the census.
+
+RULINGS: none asked and none self-resolved. CL-390 reads Needs a ruling: no, and the key spellings are census keying inside engineering's own tool, not a HALT class.
+
+LEFTOVERS:
+- a key for an untracked file passes the stale check and suppresses nothing until it is committed — `LIMIT — CL-156's hermeticity rule keeps working files out of the census`
+- two sites with identical text share one declaration — `LIMIT — R-F66b §7, unchanged`
+
+FILES: `adaptive_apex/governance/gate_report.py`, `scripts/mc_cl390_census_key.py`, `tests/test_cl390_census_key.py`, `research/R-CL390-census-key.md`, `artifacts/mc_cl390_census_key/preregistration.md`, `artifacts/mc_cl390_census_key/prereg_sha1.txt`, `artifacts/mc_cl390_census_key/gate_seed20261026.json`, `artifacts/mc_cl390_census_key/gate_seed7.json`, `artifacts/mc_cl390_census_key/gate_seed1026.json`, `artifacts/mc_cl390_census_key/plant_w0_seed20261026.json`, `artifacts/mc_cl390_census_key/plant_w0_seed7.json`, `artifacts/mc_cl390_census_key/plant_da_seed20261026.json`, `artifacts/mc_cl390_census_key/plant_da_seed7.json`, `artifacts/mc_cl390_census_key/live.json`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`; vault `05-build/open-items.md`.
+
+## Addendum 882 — F03 CL-308: the held book excludes every voided strategy (carried by addendum 665), and R-CL308-1 (replay a defective series whole and drop only the returns the defect made) accepted as built (session amos-assistant presenting prod-8a's break-test; 2026-10-26)
+
+**What was presented.** prod-8a, handed CL-308 by Hussain in session, found that g4's held book (the correlation reference every candidate is scored against) still weights S-BG-7900, the MXNZAR strategy voided on 2026-10-09 (addendum 665). That member lowers every other candidate's g4 by 0.08 to 0.12, the permissive direction. g4 is a record: its threshold is unruled, no decision module reads it. Item 1: the held book excludes every id in the void list, named with its ruling; carried by addendum 665, not a new ruling. Item 2, R-CL308-1 (self-resolved, break-tested): for a future member on a defective series, replay the series whole (CL-40-repaired where it repairs) and drop only the returns a defect made, an unrepaired seam's step bar and every bar of a quantised window; frozen windows are recorded only. One-word revert DATA_POLICY = "as_read". Design history kept: v1 cut refuted, v2 split refuted on the shipped path (the rule re-warms 252 bars), v3 drop chosen. Evidence: research/R-CL308-held-book-data-verdict.md and scripts/mc_cl308_held_book_data.py.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** CL-308 RULED: item 1 accepted (carried by 665) and R-CL308-1 accepted as built, now RATIFIED. Known gap stands: about 20 other registry readers, T2 among them, never read the void list; prod-8a logs it to its own cluster.
+
+LEFTOVERS: T2 and about 20 other registry readers do not read the void list — `CL-308 follow-up, logged by prod-8a through the door`
+
+RULINGS: CL-308 RULED by Hussain, *"yes"* (item 1 carried by addendum 665; R-CL308-1 accepted as built); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
