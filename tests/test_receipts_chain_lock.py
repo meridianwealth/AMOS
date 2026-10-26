@@ -25,6 +25,8 @@ from adaptive_apex.governance.locked_append import pair_lock  # noqa: E402
 from adaptive_apex.reporting import receipts  # noqa: E402
 
 SEED = 20261026
+#: the postures a lost race leaves: a fork, or a line torn by interleaved writes
+BROKEN = (receipts.TAMPERED, receipts.TORN)
 
 
 # ------------------------------------------------------------ the races ---
@@ -37,7 +39,11 @@ def test_six_writers_do_not_fork_the_chain(tmp_path):
 
 def test_the_pre_fold_append_forks_it_in_the_same_arena(tmp_path):
     r = G.i1_no_fork(str(tmp_path), SEED, "head")
-    assert not r["ok"] and r["posture"] == receipts.TAMPERED and r["refused"] > 0, r
+    # Interleaved unlocked writes either fork the chain (TAMPERED) or tear its
+    # last line (TORN); both refuse every later append. Measured 2026-10-26:
+    # the junction twin read TORN on 1 of 5 live-tree runs, so TAMPERED alone
+    # was this test's own false invariant.
+    assert not r["ok"] and r["posture"] in BROKEN and r["refused"] > 0, r
 
 
 def test_concurrent_backfills_receipt_each_event_once(tmp_path):
@@ -59,7 +65,7 @@ def test_a_junction_spelling_and_the_real_path_take_one_lock(tmp_path):
 @pytest.mark.skipif(os.name != "nt", reason="the release model's junction is a Windows directory junction")
 def test_a_lock_keyed_by_the_path_string_lets_the_junction_fork_it(tmp_path):
     r = G.i4_spellings(str(tmp_path), SEED, "lock-by-spelling")
-    assert not r["ok"] and r["posture"] == receipts.TAMPERED, r
+    assert not r["ok"] and r["posture"] in BROKEN and r["refused"] > 0, r
 
 
 def test_a_killed_lock_holder_does_not_block_the_next_append(tmp_path):
