@@ -90270,3 +90270,16 @@ LEFTOVERS: a ruling counts only once committed, so a stalled commit delays an ad
 
 RULINGS: R-F109-3 RATIFIED by Hussain, *"yes"* (committed ledger only); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 906 — F109 CL-367 R-F109-4 RATIFIED by Hussain: --interim bypasses neither the adoption authority nor the stamp digest (session amos-assistant presenting prod-c5's provisional; 2026-10-26)
+
+**What was presented.** R-F109-4, IN FORCE since addendum 888: `adopt --interim` bypasses the gate's PASS and the F108 environment pins, and never the authority or the stamp-digest check. Alternative: `--interim` bypasses everything, which would make it a master switch able to put any code live with no ruling and no tamper check. Break test (scripts/mc_f109_adopt_authority.py, GREEN 5 of 5): the build refused every unauthorised adopt but one, a stamp and its chain record forged consistently together, which the next night names through the anchor. Recommendation: as built. Re-put to him in plain terms on his request; the answer below is to that restatement.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-F109-4 RATIFIED as built; no code change. The first adoption under the new gate still needs `--interim` naming the 11 deliberate retirements (F97, F14), now together with a ruling that names the release. Known gap stands: a full forgery made before any night has anchored the chain passes the adopt and is missed (Crosby and Wallach's condition); it is detected afterwards, not prevented. R-F109-5 remains in force, awaiting presentation.
+
+LEFTOVERS: a full forgery made before the first anchoring night passes the adopt — `LIMIT — one account runs everything; detected the next night, not prevented`
+
+RULINGS: R-F109-4 RATIFIED by Hussain, *"yes"* (--interim bypasses neither the authority nor the digest); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
