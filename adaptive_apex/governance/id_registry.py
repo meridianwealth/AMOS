@@ -1917,6 +1917,9 @@ CL_DISPOSITION: dict = {
     # reads a long-path-prefixed spelling as the file Win32 opens: stripped
     # only when it names the same file, else literal, never normalised
     "391": "CR-HARNESS-HYGIENE",
+    # F66 (2026-10-26, prod-07, addendum 881): CL-390 FIXED - the census's two
+    # readers read a declaration key through ONE resolver, `gate_report.declaration_path`
+    "390": "CR-ARTIFACT-RECORDS",
     # F105 MONEY-PATH-ROOT-ANCHOR (2026-10-23, prod-8a, addendum 865): the
     # money path's singletons resolve under the code's own live root, an order
     # goes out only from the machine's registered live root, paper is its own
