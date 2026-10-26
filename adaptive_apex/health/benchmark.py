@@ -1022,6 +1022,12 @@ FAULT_CLASS: Dict[str, str] = {
     # a receipt chain that stops verifying is refused cycle after cycle and
     # escalated by nothing
     "CL-405": "K12",
+    # two negation readers of one ruled-by question disagree (adopt_authority
+    # _NEG vs ruling_record.verb_negated)
+    "CL-406": "K05",
+    # a test whose near-miss fixture collides with its hit about one run in
+    # sixteen
+    "CL-407": "K00:design",
     # the paper-test decision log holds rows no paper run made: test rows and
     # run rows in one record (CL-378 polluter census)
     "CL-386": "K05",
