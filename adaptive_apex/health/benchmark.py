@@ -1043,6 +1043,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the ISUS measured gaps are a string where the registry's type and
     # readers mean a tuple (F93 build)
     "CL-399": "K05",
+    # a cluster's live store (ignored by ruling) read as differing from HEAD:
+    # plant an ignored store in a closing cluster's files
+    "CL-400": "K05",
     # a basket hold's judged row is written to the bucket-verdict record and
     # no tester stage reads it
     "CL-401": "K07",
