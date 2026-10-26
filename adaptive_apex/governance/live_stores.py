@@ -201,6 +201,16 @@ AFTER_CENSUS: Dict[str, Tuple[str, str]] = {
     "data/tester/probe_runs.jsonl": (E, (
         "appended by `scripts/weekly_probe.py` once a week per cycle (validate-only, or live when "
         "armed); the probe's own record, read by nothing that decides")),
+    # F109 / CL-367 (2026-10-26, addendum of this date): the release-acts
+    # chain — the genesis, every build's stamp digest, every adopt and
+    # rollback with its authority, hash-chained in the receipt chain's format.
+    # It is the record an adopt is checked against and the nightly reads, so
+    # it is evidence: append-only and snapshotted, never re-derivable.
+    "data/governance/release_acts.jsonl": (E, (
+        "appended under its lock by `governance/adopt_authority.py` append_act (from "
+        "`tools/release.py` build, `governance/release.py` adopt and rollback, and the genesis); "
+        "read by `adopt_authority.check_adopt` before an adopt and by `health/release_authority.py` "
+        "nightly — the record of who authorised each live code change (F109, CL-367)")),
     "data/governance/probe_authorisation.json": (K, (
         "written by a person's act on Hussain's word only; read by `scripts/weekly_probe.py` before "
         "any live send — absent or unarmed, the probe is validate-only")),

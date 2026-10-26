@@ -4,9 +4,24 @@ the standing loops run. CL-244's full fix (ledger addenda 717 and 783).
     py -3.14 tools/release.py build   [--commit HEAD] [--on 2026-10-17] [--no-suite] [--inventory]
     py -3.14 tools/release.py verify  <release id | path>
     py -3.14 tools/release.py inventory <release id | path> [--budget 180] [--loops a,b] [--out DIR]
-    py -3.14 tools/release.py adopt   <release id> --by SESSION [--why TEXT] [--interim]
-    py -3.14 tools/release.py rollback --by SESSION --why TEXT
+    py -3.14 tools/release.py adopt   <release id> --by AUTHORITY --session NAME [--why TEXT] [--interim]
+    py -3.14 tools/release.py rollback --by AUTHORITY-OR-REASON --why TEXT [--session NAME]
+    py -3.14 tools/release.py genesis  [--on DATE]
     py -3.14 tools/release.py list | status
+
+WHO MAY ADOPT (F109 / CL-367, option A RULED by Hussain, addendum 874).
+`--by` is the AUTHORITY, never a name: `ADD-N` (an addendum recording his
+ruling with his words), a ruling id (`R-CL244-10`) the COMMITTED ledger
+records RULED or RATIFIED by Hussain, or a rulings ticket (`RT-n`) — and the
+ruling's addendum or ticket must NAME this release (its id or its commit).
+`--session` is who typed it. `adopt` also refuses a stamp whose digest differs
+from the one the build recorded on the release-acts chain, and a release with
+no build record. `--interim` bypasses the gate's PASS and the environment
+pins, never the authority and never the digest. `rollback` is break-glass: it
+reads and records its authority and is never refused for lacking one; the
+nightly `HC.release.authority` names it. `genesis` writes the chain's first
+row by hand (the first build, adopt or rollback writes it otherwise).
+`adaptive_apex/governance/adopt_authority.py` carries the rules.
 
 THE ACTS, and what each proves.
   build      `git archive` of ONE commit into `<releases>/<release id>` (a
@@ -344,6 +359,13 @@ def cmd_build(a) -> int:
                                          run=not getattr(a, "no_replay", False))
     g["environment"] = _env_during_gate(dest, a.python, g)
     R.update_stamp(dest, gate=g)
+    # F109 (CL-367) compensation 2: the verdict is recorded in the LIVE state
+    # the moment the stamp's last field is written, as the stamp's digest on
+    # the release-acts chain; adopt refuses a stamp that no longer matches it
+    from adaptive_apex.governance import adopt_authority as AA
+    brow = AA.record_build(live, dest, on=on.isoformat())
+    print(f"  build recorded on the release-acts chain: {brow['event']['stamp_digest'][:12]} "
+          f"(gate {brow['event']['gate_status']}, row {brow['seq']})")
     rp = g["replay"]
     print(f"  replay: {rp['status']} — changed {sorted(rp.get('changed', {}))} / "
           f"unchanged {len(rp.get('unchanged', []))} / unmeasured {len(rp.get('unmeasured', []))}")
@@ -521,6 +543,17 @@ def cmd_adopt(a) -> int:
     live = _live()
     rel = _resolve(a.release)
     st = LR.stamp(rel) or {}
+    # F109 (CL-367) compensations 1 and 2, before anything else is read from
+    # the stamp: the authority and the stamp's digest against its build record.
+    # --interim bypasses NEITHER.
+    from adaptive_apex.governance import adopt_authority as AA
+    chk = AA.check_adopt(live, rel, a.by, git_root=st.get("git_root") or live)
+    au = chk.authority
+    print(f"  authority: {au.token} reads {au.status}"
+          + (f" — addendum {au.addendum}, \"{au.quote[:60]}\", bound by {au.bound_by}" if au.ok else ""))
+    if not chk.ok:
+        raise SystemExit(f"{st.get('release_id')}: not adopted —\n  - " + "\n  - ".join(chk.reasons))
+    print(f"  stamp digest {str(chk.stamp_digest)[:12]} agrees with its build record {chk.build_receipt}")
     g = (st.get("gate") or {}).get("status")
     if g != "PASS" and not a.interim:
         raise SystemExit(f"{st.get('release_id')}: gate reads {g}; adopt it only with --interim, "
@@ -541,7 +574,7 @@ def cmd_adopt(a) -> int:
     why = (a.why or "") + (" [INTERIM: gate %s]" % g if g != "PASS" else "")
     if env_bad:
         why += f" [INTERIM: environment {er.status}: {env_bad}]"
-    state = R.adopt(live, rel, on=on, by=a.by, why=why)
+    state = R.adopt(live, rel, on=on, by=a.by, why=why, authority=au.to_json(), session=a.session)
     print(f"CURRENT: {state['current']} (previous {state['previous']}); "
           f"state {live / LR.STATE_REL}; link {LR.releases_dir(live) / LR.CURRENT_LINK}")
     # ruling 3: a strategy whose decisions this release changes has its
@@ -562,10 +595,43 @@ def cmd_adopt(a) -> int:
 
 
 def cmd_rollback(a) -> int:
+    """Break-glass (R-F109-1, provisional): the authority is read and
+    recorded, never required; one that does not read AUTHORISED is named by
+    the nightly. The previous release's stamp is checked against its build
+    record and the result printed, never refused."""
+    from adaptive_apex.governance import adopt_authority as AA
     live = _live()
     on = dt.date.fromisoformat(a.on) if a.on else dt.date.today()
-    state = R.rollback(live, on=on, by=a.by, why=a.why)
+    prev = LR.release_state(live).get("previous")
+    au = None
+    if prev:
+        pst = LR.stamp(LR.releases_dir(live) / prev) or {}
+        from adaptive_apex.alerts import rulings as RL
+        au = AA.resolve(a.by, ledger_text=AA.committed_ledger(pst.get("git_root") or live),
+                        release_id=prev, commit=pst.get("commit") or "", tickets=RL.tickets(str(live)))
+        print(f"  authority: {au.token!r} reads {au.status}"
+              + ("" if au.ok else f" — recorded; HC.release.authority will name it ({au.reason})"))
+        rows, _post = AA.read_acts(live)
+        b = AA.build_record(rows, prev)
+        same = b is not None and b["event"].get("stamp_digest") == AA.stamp_digest(pst)
+        print(f"  {prev}'s stamp " + ("agrees with its build record" if same else
+                                     "has NO matching build record (built before F109, or edited) — rolled back regardless"))
+    state = R.rollback(live, on=on, by=a.by, why=a.why, authority=au.to_json() if au else None,
+                       session=a.session)
     print(f"CURRENT: {state['current']} (previous {state['previous']})")
+    if state["history"][-1].get("chain_error"):
+        print(f"  !! the act is NOT on the release-acts chain: {state['history'][-1]['chain_error']}")
+    return 0
+
+
+def cmd_genesis(a) -> int:
+    from adaptive_apex.governance import adopt_authority as AA
+    live = _live()
+    on = dt.date.fromisoformat(a.on) if a.on else dt.date.today()
+    row = AA.record_genesis(live, on=on.isoformat())
+    ev = row["event"]
+    print(f"GENESIS on {AA.acts_path(live)}: history of {ev['history_len']} act(s) frozen at "
+          f"{ev['history_digest'][:12]}; {len(ev['stamps'])} release stamp(s) attested")
     return 0
 
 
@@ -601,11 +667,14 @@ def main(argv=None) -> int:
     i.add_argument("--loops"); i.add_argument("--out"); i.add_argument("--python", default=sys.executable)
     i.add_argument("--no-vendor-key", action="store_true")
     i.set_defaults(fn=cmd_inventory)
-    ad = sub.add_parser("adopt"); ad.add_argument("release"); ad.add_argument("--by", required=True)
+    ad = sub.add_parser("adopt"); ad.add_argument("release")
+    ad.add_argument("--by", required=True, help="the AUTHORITY: ADD-N, a ruling id, or RT-n")
+    ad.add_argument("--session", required=True, help="who is acting (recorded; not an authority)")
     ad.add_argument("--why"); ad.add_argument("--on"); ad.add_argument("--interim", action="store_true")
     ad.set_defaults(fn=cmd_adopt)
     rb = sub.add_parser("rollback"); rb.add_argument("--by", required=True); rb.add_argument("--why", required=True)
-    rb.add_argument("--on"); rb.set_defaults(fn=cmd_rollback)
+    rb.add_argument("--session"); rb.add_argument("--on"); rb.set_defaults(fn=cmd_rollback)
+    gn = sub.add_parser("genesis"); gn.add_argument("--on"); gn.set_defaults(fn=cmd_genesis)
     for name in ("list", "status"):
         sub.add_parser(name).set_defaults(fn=cmd_list)
     a = ap.parse_args(argv)

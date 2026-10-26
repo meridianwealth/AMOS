@@ -632,6 +632,17 @@ def main() -> int:
     receipts.append(environment_receipt(
         run_on, ".", shadow="HC.release.environment" in in_shadow))
 
+    # 6zh. F109 / CL-367 (2026-10-26, option A compensation 3 as RULED in
+    # addendum 874): every adopt or rollback with no matching ruling, and
+    # every place the release state, the release-acts chain, the current
+    # junction and the stamps contradict each other. The receipt anchors the
+    # chain's head, so the next night sees a rewrite. One git show of the
+    # committed ledger (~0.2 s) and a read of three small records. Born in
+    # shadow (H68).
+    from adaptive_apex.health.release_authority import authority_receipt
+    receipts.append(authority_receipt(
+        run_on, ".", shadow="HC.release.authority" in in_shadow))
+
     # 7. TIERS (fully-live wiring, 2026-09-07): ARCHITECTURE light every
     # night; H29 rotation attested; heavy-weekly on Sundays or --weekly.
     from adaptive_apex.health.scheduler import (

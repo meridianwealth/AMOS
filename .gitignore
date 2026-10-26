@@ -133,6 +133,7 @@ data/governance/backup/
 /data/forward/lessons.jsonl
 /data/forward/processed.jsonl
 /data/forward/telemetry.jsonl
+/data/governance/release_acts.jsonl
 /data/governance/releases.json
 /data/governance/repo_watch.jsonl
 /data/health/activity_stamps.jsonl

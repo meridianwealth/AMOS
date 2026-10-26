@@ -1173,6 +1173,26 @@ NON_RECORD_SITES = {
         'with open(tmp, "wb") as fh:':
             'the vault register copy named on the command line (the working copy or a HEAD copy for a blob), written whole through a temp file and os.replace after a refusing proof that every other line is byte-identical; never under artifacts/, and the tool writes no record',
     },
+    # prod-c5's F109 / CL-367 build (2026-10-26). Read before declaring: the gate's sites
+    # all write its own throwaway estate; the vault script is F106's shape.
+    'scripts/mc_f109_adopt_authority.py': {
+        '(live / "data" / "f.csv").write_bytes(b"a\\n"); (live / "artifacts" / "r.json").write_bytes(b"{}\\n")':
+            "a file of the gate's throwaway live tree (code, fixture data, its ledger, its snapshot restored per world), inside its own tempfile.mkdtemp estate and removed after; never the shared tree, never under artifacts/ (the record goes through write_record)",
+        '(live / "scripts" / "x.py").write_bytes(f"v = \'{name}\'\\n".encode())':
+            "a file of the gate's throwaway live tree (code, fixture data, its ledger, its snapshot restored per world), inside its own tempfile.mkdtemp estate and removed after; never the shared tree, never under artifacts/ (the record goes through write_record)",
+        '(live / AA.LEDGER_NAME).write_text((live / AA.LEDGER_NAME).read_text(encoding="utf-8") + NL.join(':
+            "a file of the gate's throwaway live tree (code, fixture data, its ledger, its snapshot restored per world), inside its own tempfile.mkdtemp estate and removed after; never the shared tree, never under artifacts/ (the record goes through write_record)",
+        '(live / AA.LEDGER_NAME).write_text(led, encoding="utf-8")':
+            "a file of the gate's throwaway live tree (code, fixture data, its ledger, its snapshot restored per world), inside its own tempfile.mkdtemp estate and removed after; never the shared tree, never under artifacts/ (the record goes through write_record)",
+        'p.write_bytes(b)':
+            "a file of the gate's throwaway live tree (code, fixture data, its ledger, its snapshot restored per world), inside its own tempfile.mkdtemp estate and removed after; never the shared tree, never under artifacts/ (the record goes through write_record)",
+    },
+    'tools/fold_pending/F109_adopt_authority_vault.py': {
+        'os.replace(tmp, path)':
+            'the vault register copy named on the command line (the working copy or a HEAD copy for a blob), written whole through a temp file and os.replace after a refusing proof that every other line is byte-identical; never under artifacts/, and the tool writes no record',
+        'with open(tmp, "wb") as fh:':
+            'the vault register copy named on the command line (the working copy or a HEAD copy for a blob), written whole through a temp file and os.replace after a refusing proof that every other line is byte-identical; never under artifacts/, and the tool writes no record',
+    },
     'adaptive_apex/governance/suite_compare.py': {
         'path.write_text(src, encoding="utf-8")':
             "a gate plugin (the network guard, CL-370; the store guard, CL-378) written from a module's own source into the comparison's tempfile.mkdtemp plugin folder, removed after the run; never the live tree, never under artifacts/",

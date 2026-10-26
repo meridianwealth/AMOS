@@ -371,9 +371,20 @@ def update_stamp(root, **fields) -> dict:
 
 
 # ------------------------------------------------------------ adoption
-def adopt(live, release_root, *, on: _dt.date, by: str, why: str = "") -> dict:
-    """Make `release_root` the CURRENT release of `live`: state first, then
-    the `current` junction. The manager's next `ensure` does the rest."""
+def adopt(live, release_root, *, on: _dt.date, by: str, why: str = "",
+          authority: Optional[dict] = None, session: Optional[str] = None) -> dict:
+    """Make `release_root` the CURRENT release of `live`: the act on the
+    release-acts chain first, then the state, then the `current` junction. The
+    manager's next `ensure` does the rest.
+
+    F109 (CL-367): this is the STATE CHANGE, and it decides nothing about
+    authority — `tools/release.py adopt` refuses before it is called
+    (`adopt_authority.check_adopt`). What it adds is the RECORD: every adopt,
+    through the tool or not, is a chain row carrying the authority it was
+    given (None reads ABSENT at night) and the stamp's digest, so a library
+    call that skips the tool is named by `HC.release.authority`, never
+    invisible. A chain that does not verify refuses the adopt: the live code
+    does not change on top of a broken record."""
     live = Path(os.path.abspath(str(live)))
     rel = Path(os.path.abspath(str(release_root)))
     v = verify(rel)
@@ -386,21 +397,40 @@ def adopt(live, release_root, *, on: _dt.date, by: str, why: str = "") -> dict:
         # the state names releases by id and finds them as <releases>/<id>:
         # a folder under another name would be adopted and never found again
         raise ReleaseRefused(f"{rel}: folder name {rel.name!r} is not its release id {st.get('release_id')!r}")
+    from adaptive_apex.governance import adopt_authority as AA
     state = LR.release_state(live)
     state.setdefault("history", [])
+    digest = AA.stamp_digest(st)
+    try:
+        row = AA.append_act(live, kind=AA.ADOPT, on=on.isoformat(), event={
+            "release_id": st["release_id"], "commit": st["commit"], "previous": state.get("current"),
+            "by": by, "session": session, "why": why, "authority": authority, "stamp_digest": digest})
+    except ValueError as exc:
+        raise ReleaseRefused(f"{rel}: not adopted — {exc}") from exc
     state["releases_dir"] = str(rel.parent)
     state["previous"] = state.get("current")
     state["current"] = st["release_id"]
     state["history"].append({"on": on.isoformat(), "act": "adopt", "release_id": st["release_id"],
                              "commit": st["commit"], "by": by, "why": why,
-                             "previous": state["previous"]})
+                             "previous": state["previous"], "session": session,
+                             "authority": authority, "stamp_digest": digest,
+                             "act_receipt": row["hash"]})
     LR.write_release_state(live, state)
     _point_current(rel.parent, rel)
     return state
 
 
-def rollback(live, *, on: _dt.date, by: str, why: str) -> dict:
-    """Swap current and previous. A rollback with no previous is refused."""
+def rollback(live, *, on: _dt.date, by: str, why: str,
+             authority: Optional[dict] = None, session: Optional[str] = None) -> dict:
+    """Swap current and previous. A rollback with no previous is refused.
+
+    F109 (CL-367): BREAK-GLASS. A rollback restores a release that was
+    already adopted, usually because the new one is hurting the live estate,
+    so it is never refused on authority or on the record (R-F109-1,
+    provisional): it is recorded on the release-acts chain with whatever
+    authority it carried, and `HC.release.authority` names one that had none.
+    A chain that does not verify does not stop it either — the history row
+    then says so, and the nightly names it."""
     live = Path(os.path.abspath(str(live)))
     state = LR.release_state(live)
     prev = state.get("previous")
@@ -410,8 +440,20 @@ def rollback(live, *, on: _dt.date, by: str, why: str) -> dict:
     v = verify(rd / prev)
     if not v.ok:
         raise ReleaseRefused(f"previous release {prev} fails verification: " + "; ".join(v.reasons))
-    state["history"].append({"on": on.isoformat(), "act": "rollback", "release_id": prev,
-                             "from": state.get("current"), "by": by, "why": why})
+    from adaptive_apex.governance import adopt_authority as AA
+    digest = AA.stamp_digest(v.stamp)
+    act = {"on": on.isoformat(), "act": "rollback", "release_id": prev,
+           "from": state.get("current"), "by": by, "why": why, "session": session,
+           "authority": authority, "stamp_digest": digest}
+    try:
+        row = AA.append_act(live, kind=AA.ROLLBACK, on=on.isoformat(), event={
+            "release_id": prev, "from": state.get("current"), "by": by, "session": session, "why": why,
+            "authority": authority, "stamp_digest": digest})
+        act["act_receipt"] = row["hash"]
+    except Exception as exc:                       # break-glass: record the failure, never stop
+        act["act_receipt"] = None
+        act["chain_error"] = f"{type(exc).__name__}: {str(exc)[:200]}"
+    state["history"].append(act)
     state["current"], state["previous"] = prev, state.get("current")
     LR.write_release_state(live, state)
     _point_current(rd, rd / prev)

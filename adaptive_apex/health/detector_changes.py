@@ -1033,6 +1033,33 @@ CHANGES: Tuple[Registered, ...] = (
                                     "yet been read live - shadow until the first "
                                     "is named on its night"),
         can_shadow=True),
+    Registered(
+        _c("F109", "who adopted the live code, on what authority",
+           "CL-367: tools/release.py adopt took --by as free text, read the gate "
+           "verdict from a stamp any session can edit, and --interim adopted a "
+           "non-PASS release; nothing recorded an adopt outside the state file "
+           "and nothing read one at night (research/SPLIT-breaktest.md section 9 Q9)",
+           "HC.release.authority (AMBER when an adopt or rollback has no matching "
+           "ruling naming its release, when the state, the release-acts chain, the "
+           "current junction or a stamp contradict each other, or when the chain "
+           "was rewritten since the last night's anchor)"),
+        ("HC.release.authority",), (), 25,
+        (True, "scripts/mc_f109_adopt_authority.py with tests/test_adopt_authority.py: "
+               "a hand-set current, a re-pointed junction, an edited stamp, a forged "
+               "history row, a rewritten chain and an unauthorised rollback each read "
+               "AMBER; each twin GREEN"),
+        (True, "the live reading of 2026-10-26: the one real adopt (2026-10-19, "
+               "r20261017-556c49d, why 'R-CL244-10 go now') re-reads AUTHORISED "
+               "through addendum 791, which names the release"),
+        (True, "one receipt a night: one git show of the committed ledger and three "
+               "small records (under a second measured)"),
+        adjacent_by_hand=(True, "scripts/mc_f109_adopt_authority.py: tampers drawn "
+                                "per world on fixed seeds and a fresh one; only "
+                                "contradictions read AMBER, clean histories GREEN"),
+        prospective_by_hand=(False, "no adopt or rollback after this fold has yet "
+                                    "been read live - shadow until the first is "
+                                    "named on its night"),
+        can_shadow=True),
 )
 
 
