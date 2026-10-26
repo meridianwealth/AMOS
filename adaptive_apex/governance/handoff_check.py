@@ -417,7 +417,59 @@ def _row_home(row: str, state, clusters) -> Tuple[Optional[str], Optional[dict]]
         for key, c in (clusters or {}).items():
             if r in {str(x).replace("CL-", "") for x in getattr(c, "rows", ())}:
                 home = key
+    moves = [e for hist in (state or {}).values() for a in hist for e in a.events
+             if e.get("event") == "row_moved" and str(e.get("row", "")).replace("CL-", "") == r]
+    if moves:                                    # CL-388: a recorded move names the home
+        home = max(moves, key=lambda e: str(e.get("on", "")))["moved_to"]
     return home, ev
+
+
+def check_rows(c, a, live: set, clusters: Dict[str, object],
+               state: Optional[Dict[str, list]] = None) -> Tuple[bool, str]:
+    """Check R: every row of the cluster (the board's) and of its current
+    assignment (`all_rows`, after any `row_moved`) is folded. A failing row is
+    named with what the record says of it (CL-388):
+      - the board places it in another cluster and no move is recorded (the
+        remedy is `move`);
+      - a move out is recorded that the board contradicts (two owners
+        disagree, R4(a));
+      - the board places it HERE while another cluster's current assignment
+        holds it and no move here is recorded - the same disagreement read
+        from the other end (found by the Monte Carlo: a mistaken board edit
+        left the receiving cluster unclosable with nothing said).
+    None is a pass."""
+    board = [str(r).replace("CL-", "") for r in getattr(c, "rows", ())]
+    mine = {str(r).replace("CL-", "") for r in a.all_rows}
+    rows = board + sorted(mine)
+    unfolded = sorted({r for r in rows if r in live}, key=lambda s: int(s) if s.isdigit() else 0)
+    if not unfolded:
+        return True, "every row folded"
+    key = getattr(c, "key", None) or a.cluster
+    notes = []
+    for r in unfolded:
+        mv = (getattr(a, "moved_out", None) or {}).get(r)
+        elsewhere = sorted(k for k, cc in (clusters or {}).items() if k != key
+                           and r in {str(x).replace("CL-", "") for x in getattr(cc, "rows", ())})
+        if mv is not None and r in board:
+            notes.append(f"CL-{r} moved to {mv.get('moved_to')} in the assignments ledger on "
+                         f"{mv.get('on')}, but the board still places it here: the two owners "
+                         f"disagree (R4(a)) - correct the board or record the move back")
+        elif elsewhere and r not in board:
+            notes.append(f"CL-{r} is on the board under {', '.join(elsewhere)} and no move is "
+                         f"recorded: py -3.14 tools/assignments.py move {key} --row CL-{r} "
+                         f"--to {elsewhere[0]} --by <who> --why <the ruling>")
+        elif r in board and r not in mine:
+            holders = sorted(k for k, hist in (state or {}).items() if k != key and hist
+                             and hist[-1].state != "WITHDRAWN"
+                             and r in {str(x).replace("CL-", "") for x in hist[-1].all_rows})
+            if holders:
+                notes.append(f"CL-{r} is on the board here, but {', '.join(holders)}'s "
+                             f"assignment holds it and no move here is recorded: the board and "
+                             f"the assignments ledger disagree (R4(a)) - if a ruling moved it, "
+                             f"py -3.14 tools/assignments.py move {holders[0]} --row CL-{r} "
+                             f"--to {key} --by <who> --why <the ruling>; if not, correct the board")
+    return False, (f"open row(s) {['CL-' + r for r in unfolded]}"
+                   + (" - " + "; ".join(notes) if notes else ""))
 
 
 def excuse_anchor(nid: str, state) -> Optional[dict]:
@@ -903,10 +955,7 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
     out["head"] = head if head is not None else head_commit(repo)
     checks: Dict[str, Tuple[bool, str]] = {}
 
-    rows = [str(r).replace("CL-", "") for r in list(c.rows) + a.all_rows]
-    unfolded = sorted({r for r in rows if r in live}, key=lambda s: int(s) if s.isdigit() else 0)
-    checks["R"] = ((not unfolded), "every row folded" if not unfolded
-                   else f"open row(s) {['CL-' + r for r in unfolded]}")
+    checks["R"] = check_rows(c, a, live, clusters, state)
     checks["B"] = ((cluster in done), "board DONE" if cluster in done
                    else "the board does not read the cluster DONE")
     records = handoff_rows if handoff_rows is not None else AS.handoffs(root)

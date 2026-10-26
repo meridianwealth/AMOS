@@ -1270,3 +1270,166 @@ def test_q19_close_on_an_already_closed_assignment_reports_and_writes_nothing(tm
 def test_q19_twin_a_failing_re_verify_of_a_closed_assignment_says_so(tmp_path, monkeypatch, capsys):
     rc, out, _ = _q19(tmp_path, monkeypatch, capsys, passed=False)
     assert rc == 1 and "ALREADY CLOSED" in out and "no longer verifies" in out, out
+
+
+# ---------------------------------------------------------------- CL-388
+# F91 / CL-388 (pre-registration addenda 13 and 14): ONE row's accountability
+# moved to another cluster by `row_moved`. The pre-registration called these
+# Q15-Q20; those Q numbers were already taken in this file, so they are named
+# for the row instead.
+SUCC = "F98-SUCCESSOR"
+
+
+def _two(rows_a=("901",), rows_b=("902",)):
+    return {KEY: SimpleNamespace(key=KEY, rows=tuple(rows_a), files=()),
+            SUCC: SimpleNamespace(key=SUCC, rows=tuple(rows_b), files=())}
+
+
+def test_cl388_a_recorded_move_releases_the_source_and_credits_the_open_successor(tmp_path):
+    AS.hand(KEY, "s1", by="a", on="2026-11-01", rows=["CL-901"], root=tmp_path)
+    AS.add_row(KEY, "CL-902", by="door", on="2026-11-02", root=tmp_path)
+    AS.hand(SUCC, "s2", by="a", on="2026-11-02", rows=[], root=tmp_path)
+    ev = AS.move_row(KEY, "CL-902", moved_to=SUCC, by="a", on="2026-11-03",
+                     why="addendum 873", root=tmp_path, board_rows=["CL-902"])
+    assert ev["session"] == "s1" and ev["event"] == "row_moved"
+    st = AS.load(tmp_path)
+    assert st[KEY][-1].all_rows == ["CL-901"]
+    assert "CL-902" in st[SUCC][-1].all_rows
+    ok, why = HC.check_rows(_two()[KEY], st[KEY][-1], {"902"}, _two(), st)
+    assert ok, why
+
+
+def test_cl388_twin_unrecorded_the_source_reads_open_and_names_the_move(tmp_path):
+    AS.hand(KEY, "s1", by="a", on="2026-11-01", rows=["CL-901"], root=tmp_path)
+    AS.add_row(KEY, "CL-902", by="door", on="2026-11-02", root=tmp_path)
+    st = AS.load(tmp_path)
+    ok, why = HC.check_rows(_two()[KEY], st[KEY][-1], {"902"}, _two(), st)
+    assert not ok
+    assert f"on the board under {SUCC}" in why and "tools/assignments.py move" in why
+
+
+def test_cl388_the_move_is_refused_where_it_would_misrecord(tmp_path):
+    AS.hand(KEY, "s1", by="a", on="2026-11-01", rows=["CL-901"], root=tmp_path)
+    kw = dict(by="a", on="2026-11-03", root=tmp_path)
+    for bad in (dict(row="CL-777", moved_to=SUCC, why="r"),        # not held
+                dict(row="CL-901", moved_to=KEY, why="r"),         # onto itself
+                dict(row="CL-901", moved_to=SUCC, why="  "),       # no reason
+                dict(row="CL-901", moved_to=SUCC, why="r", board_rows=["CL-5"])):  # board disagrees
+        with pytest.raises(AS.AssignmentRefused):
+            AS.move_row(KEY, bad.pop("row"), **bad, **kw)
+    AS.withdraw(KEY, moved_to="F97-NEW", by="a", on="2026-11-02", why="mis-issued", root=tmp_path)
+    with pytest.raises(AS.AssignmentRefused):
+        AS.move_row(KEY, "CL-901", moved_to=SUCC, why="r", **kw)
+    assert not [e for e in AS._rows(AS.ledger_path(tmp_path)) if e["event"] == "row_moved"]
+
+
+def test_cl388_a_move_the_board_contradicts_is_named_as_two_owners_disagreeing(tmp_path):
+    AS.hand(KEY, "s1", by="a", on="2026-11-01", rows=["CL-901", "CL-902"], root=tmp_path)
+    AS.move_row(KEY, "CL-902", moved_to=SUCC, by="a", on="2026-11-03", why="r", root=tmp_path)
+    st = AS.load(tmp_path)
+    board = _two(rows_a=("901", "902"), rows_b=())
+    ok, why = HC.check_rows(board[KEY], st[KEY][-1], {"902"}, board, st)
+    assert not ok and "the board still places it here" in why and "R4(a)" in why
+
+
+def test_cl388_the_receiving_end_of_a_mistaken_board_edit_is_named(tmp_path):
+    AS.hand(KEY, "s1", by="a", on="2026-11-01", rows=["CL-901", "CL-902"], root=tmp_path)
+    AS.hand(SUCC, "s2", by="a", on="2026-11-01", rows=["CL-903"], root=tmp_path)
+    st = AS.load(tmp_path)
+    board = _two(rows_a=("901",), rows_b=("903", "902"))           # 902 edited across, unruled
+    ok, why = HC.check_rows(board[SUCC], st[SUCC][-1], {"902"}, board, st)
+    assert not ok and f"{KEY}'s assignment holds it" in why
+
+
+def test_cl388_twin_with_no_other_holder_the_receiver_reads_plain_open(tmp_path):
+    AS.hand(SUCC, "s2", by="a", on="2026-11-01", rows=["CL-903"], root=tmp_path)
+    st = AS.load(tmp_path)
+    board = _two(rows_a=(), rows_b=("903", "902"))
+    ok, why = HC.check_rows(board[SUCC], st[SUCC][-1], {"902"}, board, st)
+    assert not ok and why == "open row(s) ['CL-902']"
+
+
+def test_cl388_moved_unheld_fires_while_no_successor_holds_the_row(tmp_path):
+    AS.hand(KEY, "s1", by="a", on="2026-11-01", rows=["CL-901", "CL-902"], root=tmp_path)
+    AS.move_row(KEY, "CL-902", moved_to=SUCC, by="a", on="2026-11-03", why="r", root=tmp_path)
+    st = AS.load(tmp_path)
+    f = AH.moved_unheld(KEY, st[KEY][-1], state=st, clusters=_two(rows_b=()), open_rows={"902"})
+    assert [x["kind"] for x in f] == ["MOVED_UNHELD"] and "has no assignment" in f[0]["detail"]
+    assert "MOVED_UNHELD" in AH.KINDS
+
+
+def test_cl388_twin_moved_unheld_is_silent_once_the_successor_is_handed(tmp_path):
+    AS.hand(KEY, "s1", by="a", on="2026-11-01", rows=["CL-901", "CL-902"], root=tmp_path)
+    AS.move_row(KEY, "CL-902", moved_to=SUCC, by="a", on="2026-11-03", why="r", root=tmp_path)
+    AS.hand(SUCC, "s2", by="a", on="2026-11-03", rows=["CL-902"], root=tmp_path)
+    st = AS.load(tmp_path)
+    assert AH.moved_unheld(KEY, st[KEY][-1], state=st, clusters=_two(), open_rows={"902"}) == []
+    assert AH.moved_unheld(KEY, st[KEY][-1], state=st, clusters=_two(), open_rows=set()) == []
+
+
+def test_cl388_a_move_reversed_or_a_row_logged_back_is_held_again(tmp_path):
+    AS.hand(KEY, "s1", by="a", on="2026-11-01", rows=["CL-901", "CL-902"], root=tmp_path)
+    AS.hand(SUCC, "s2", by="a", on="2026-11-01", rows=[], root=tmp_path)
+    AS.move_row(KEY, "CL-902", moved_to=SUCC, by="a", on="2026-11-03", why="r", root=tmp_path)
+    AS.move_row(SUCC, "CL-902", moved_to=KEY, by="a", on="2026-11-04", why="reversed", root=tmp_path)
+    st = AS.load(tmp_path)
+    assert "CL-902" in st[KEY][-1].all_rows and "CL-902" not in st[SUCC][-1].all_rows
+    AS.hand("F96-THIRD", "s3", by="a", on="2026-11-01", rows=["CL-905"], root=tmp_path)
+    AS.move_row("F96-THIRD", "CL-905", moved_to=KEY, by="a", on="2026-11-03", why="r", root=tmp_path)
+    AS.add_row("F96-THIRD", "CL-905", by="door", on="2026-11-05", root=tmp_path)
+    assert "CL-905" in AS.current("F96-THIRD", tmp_path).all_rows
+
+
+def test_cl388_the_move_names_the_rows_home_and_keeps_the_door_event(tmp_path):
+    AS.hand(KEY, "s1", by="a", on="2026-11-01", rows=[], root=tmp_path)
+    AS.add_row(KEY, "CL-902", by="door", on="2026-11-02", root=tmp_path, logged_by="s9")
+    AS.hand(SUCC, "s2", by="a", on="2026-11-02", rows=[], root=tmp_path)
+    AS.move_row(KEY, "CL-902", moved_to=SUCC, by="a", on="2026-11-03", why="r", root=tmp_path)
+    home, ev = HC._row_home("CL-902", AS.load(tmp_path), _two())
+    assert home == SUCC and ev["logged_by"] == "s9" and ev["event"] == "row_added"
+    assert sum(e["event"] == "row_added" for e in AS._rows(AS.ledger_path(tmp_path))) == 1
+
+
+def test_cl388_ruled_unheld_no_longer_credits_the_cluster_a_row_left(tmp_path):
+    AS.hand(KEY, "s1", by="a", on="2026-11-01", rows=["CL-901", "CL-902"], root=tmp_path)
+    AS.move_row(KEY, "CL-902", moved_to=SUCC, by="a", on="2026-11-03", why="r", root=tmp_path)
+    AS.record_ruled(KEY, "CL-902", addendum=9001, by="a", on="2026-11-03", root=tmp_path)
+    out = AH.ruled_unheld("2026-11-10", state=AS.load(tmp_path), ruled=AS.load_ruled(tmp_path),
+                          open_rows={"902"})
+    assert [x["kind"] for x in out] == ["RULED_UNHELD"]
+
+
+def test_cl388_kinds_names_every_condition_assess_can_raise():
+    import inspect
+    import re
+    src = inspect.getsource(AH)
+    raised = set(re.findall(r'"kind": "([A-Z_]+)"', src))
+    assert raised and raised <= set(AH.KINDS), sorted(raised - set(AH.KINDS))
+
+
+def test_cl388_the_live_f35_shape_on_a_copy_of_the_ledger(tmp_path):
+    """The live break test on a COPY: the ledger is read, never written. Skips
+    where the live ledger does not carry the CL-384 shape (another tree)."""
+    live = AS.ledger_path()
+    if not live.exists():
+        pytest.skip("no live assignments ledger in this tree")
+    text = live.read_text(encoding="utf-8")
+    rows = AS._rows(live)
+    if not any(e.get("event") == "row_added" and e.get("row") == "CL-384"
+               and e.get("cluster") == "F35-SITTING-RULING-ROUTE" for e in rows):
+        pytest.skip("the live ledger does not carry the CL-384 shape")
+    (tmp_path / AS.LEDGER_NAME).write_text(text, encoding="utf-8")
+    F35, F111 = "F35-SITTING-RULING-ROUTE", "F111-RULING-QUOTE-FALLBACK"
+    board = {F35: SimpleNamespace(key=F35, rows=("307", "313"), files=()),
+             F111: SimpleNamespace(key=F111, rows=("384",), files=())}
+    before = AS.load(tmp_path)
+    if any(e.get("event") == "row_moved" and e.get("row") == "CL-384" for e in rows):
+        assert HC.check_rows(board[F35], before[F35][-1], {"384"}, board, before)[0]
+        return
+    ok, why = HC.check_rows(board[F35], before[F35][-1], {"384"}, board, before)
+    assert not ok and F111 in why
+    AS.move_row(F35, "CL-384", moved_to=F111, by="test", on="2026-10-26",
+                why="addendum 873", root=tmp_path, board_rows=["CL-384"])
+    after = AS.load(tmp_path)
+    assert HC.check_rows(board[F35], after[F35][-1], {"384"}, board, after)[0]
+    assert AS.ledger_path().read_text(encoding="utf-8") == text

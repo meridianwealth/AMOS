@@ -40,6 +40,13 @@ FOUR CONDITIONS, each named with the session it belongs to
                  as the ruling, and never parked. The session field reads
                  UNASSIGNED. A row held and closed with the row still open is
                  ORPHAN's to name, not this condition's.
+  WITHDRAWN_UNHELD (CL-343) an open row of a withdrawn KEY that the
+                 successor's current assignment does not hold.
+  MOVED_UNHELD   (CL-388) an open row a `row_moved` took out of a cluster's
+                 current assignment that the successor holds neither on the
+                 board nor in its current (not withdrawn) assignment: the move
+                 left the row with nobody. The session field is the one that
+                 moved it out.
 
 N = 3 run days (R-F91-1, PROVISIONAL), derived from data: git log since
 2026-10-01 has 156 gaps between consecutive commits naming the same cluster,
@@ -83,7 +90,7 @@ STALL_DAYS = 3            # R-F91-1, derived (see the docstring)
 RULED_UNHELD_DAYS = 1
 RECORD = os.path.join("data", "health", "assignments_health.json")
 KINDS = ("STALL", "SECOND_LOOK", "ORPHAN", "RELEASED_OPEN", "REOPENED", "RULED_UNHELD",
-         "EXCUSE_STALE")
+         "EXCUSE_STALE", "WITHDRAWN_UNHELD", "MOVED_UNHELD")
 UNASSIGNED = "UNASSIGNED"
 REPO = Path(__file__).resolve().parents[2]
 
@@ -230,6 +237,7 @@ def assess(run_on: str, *, state: Dict[str, List[AS.Assignment]],
         c = clusters.get(cluster)
         rows_all = [str(r).replace("CL-", "") for r in (list(getattr(c, "rows", ()) or ()) + a.all_rows)]
         open_now = sorted({r for r in rows_all if r in open_rows})
+        findings += moved_unheld(cluster, a, state=state, clusters=clusters, open_rows=open_rows)
         if a.state == "WITHDRAWN":
             # CL-343: a retired KEY is never re-verified (its cluster is gone);
             # its open rows must be held by the successor's current assignment
@@ -309,6 +317,29 @@ def assess(run_on: str, *, state: Dict[str, List[AS.Assignment]],
             "checked": sorted(state)}
 
 
+def moved_unheld(cluster: str, a: AS.Assignment, *, state: Dict[str, List[AS.Assignment]],
+                 clusters: Dict[str, object], open_rows: set) -> List[dict]:
+    """CL-388: each open row `a` moved out whose successor holds it nowhere."""
+    out = []
+    for row, mv in sorted((getattr(a, "moved_out", None) or {}).items()):
+        if row not in open_rows:
+            continue                                       # folded: nothing to hold
+        to = str(mv.get("moved_to") or "")
+        succ = (state.get(to) or [None])[-1]
+        held = {str(r).replace("CL-", "") for r in list(getattr(clusters.get(to), "rows", ()) or ())}
+        if succ is not None and succ.state != "WITHDRAWN":
+            held |= {AS._norm(r) for r in succ.all_rows}
+        if succ is None or succ.state == "WITHDRAWN" or row not in held:
+            out.append({"kind": "MOVED_UNHELD", "cluster": cluster, "session": a.session,
+                        "detail": f"CL-{row} was moved out of {cluster} to {to} on "
+                                  f"{mv.get('on')} (by {mv.get('by')}), and {to} "
+                                  + ("has no assignment" if succ is None else
+                                     "is withdrawn" if succ.state == "WITHDRAWN" else
+                                     "does not hold it on the board or in its assignment")
+                                  + f": hand it (tools/assignments.py hand {to})"})
+    return out
+
+
 def ruled_unheld(run_on: str, *, state: Dict[str, List[AS.Assignment]],
                  ruled: Dict[str, dict], open_rows: set) -> List[dict]:
     """CL-314: each ruled, unsettled row that no covering assignment held, at
@@ -324,7 +355,9 @@ def ruled_unheld(run_on: str, *, state: Dict[str, List[AS.Assignment]],
         held = False
         for c, hist in state.items():
             for a in hist:
-                covers = c == cluster or row in {AS._norm(r) for r in a.all_rows}
+                # CL-388: a cluster no longer covers a row its assignment moved out
+                covers = ((c == cluster and row not in (getattr(a, "moved_out", None) or {}))
+                          or row in {AS._norm(r) for r in a.all_rows})
                 if covers and (a.state == "OPEN" or (a.closed_on or "") >= on):
                     held = True
         if not held:

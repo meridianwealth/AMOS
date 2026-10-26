@@ -24,6 +24,7 @@ written through the locked append (CL-100). Its events:
     reopened   cluster, session, by, verdict, on
     ruled      cluster, row, addendum, by, on   (CL-314, addendum 792)
     withdrawn  cluster, session, moved_to, rows, by, why, on   (CL-343)
+    row_moved  cluster, row, moved_to, session, by, why, on   (CL-388)
 
 `withdrawn` RETIRES A KEY, never work (CL-343, R-F91-8 provisional). A key
 the door issued wrongly, or a cluster renamed, moves its OPEN assignment to a
@@ -34,6 +35,18 @@ not leave with the key: the event needs a reason and a successor, a withdrawn
 key is never handed again, the nightly names any open row of it that the
 successor's current assignment does not hold (WITHDRAWN_UNHELD), and the
 scoreboard counts the work once, under the successor.
+
+`row_moved` moves ONE row's accountability out of a cluster (CL-388,
+R-F91-9 provisional). Before it, a row re-clustered by ruling (CL-384, from
+F35 to F111 under addendum 873) stayed in its old assignment's `all_rows`
+forever, so the old cluster's check R read it open and the assignment could
+never close. The board stays the owner of MEMBERSHIP; the event records
+where ACCOUNTABILITY went, the fold takes the row out of the current
+assignment's `all_rows` (into `moved_out`), credits it to the successor's
+assignment when that one is OPEN (`moved_in`), and nothing is deleted. The
+verifier names a board move with no event, and an event the board
+contradicts; the nightly names a moved open row its successor does not
+hold (MOVED_UNHELD).
 
 `ruled` is the ASSISTANT's record that Hussain ruled a row. It moves no
 assignment and is not the owning session's progress. `fold_ruled` reads the
@@ -88,7 +101,7 @@ REPO = Path(__file__).resolve().parents[2]
 STORE_REL = os.path.join("data", "governance", "assignments")
 LEDGER_NAME = "assignments.jsonl"
 HANDOFFS_NAME = "handoffs.jsonl"
-EVENTS = ("handed", "row_added", "closed", "reopened", "ruled", "withdrawn")
+EVENTS = ("handed", "row_added", "closed", "reopened", "ruled", "withdrawn", "row_moved")
 #: R-F91-7's closure (addendum 3): a door event on or after this date must
 #: carry `logged_by`; an older unstamped row is LEGACY and named as such.
 LOGGER_STAMP_FROM = "2026-10-20"
@@ -140,6 +153,14 @@ class Assignment:
     built_by: Optional[str] = None      #: the session that built it (close-only hands)
     built_on: Optional[str] = None      #: that session's hand date
     moved_to: Optional[str] = None      #: CL-343: the successor key of a withdrawn one
+    #: CL-388: rows whose accountability a `row_moved` took out ->
+    #: {"moved_to", "on", "by"}; a later `row_added` of the row puts it back
+    moved_out: Dict[str, dict] = field(default_factory=dict)
+    #: CL-388: rows a `row_moved` INTO this cluster credited while this
+    #: assignment was OPEN -> {"moved_from", "on", "by"}. The same event, read
+    #: twice: no second row is written, so the door event that logged the row
+    #: stays the only `row_added` (`handoff_check._row_home` reads its logger)
+    moved_in: Dict[str, dict] = field(default_factory=dict)
 
     @property
     def key(self) -> str:
@@ -147,7 +168,9 @@ class Assignment:
 
     @property
     def all_rows(self) -> List[str]:
-        return list(dict.fromkeys(list(self.rows) + list(self.added)))
+        out = dict.fromkeys(list(self.rows) + list(self.added)
+                            + [f"CL-{r}" if r.isdigit() else r for r in self.moved_in])
+        return [r for r in out if _norm(r) not in self.moved_out]
 
 
 def fold(events: Iterable[dict]) -> Dict[str, List[Assignment]]:
@@ -171,6 +194,18 @@ def fold(events: Iterable[dict]) -> Dict[str, List[Assignment]]:
         elif ev == "row_added":
             if e.get("row") and e["row"] not in cur.added:
                 cur.added.append(e["row"])
+            cur.moved_out.pop(_norm(e.get("row")), None)   # CL-388: logged back in
+            cur.events.append(e)
+        elif ev == "row_moved":
+            if e.get("row"):
+                r = _norm(e["row"])
+                cur.moved_out[r] = {"moved_to": e.get("moved_to"), "on": e.get("on"),
+                                    "by": e.get("by")}
+                cur.moved_in.pop(r, None)
+                tgt = (by.get(e.get("moved_to") or "") or [None])[-1]
+                if tgt is not None and tgt.state == "OPEN":
+                    tgt.moved_in[r] = {"moved_from": c, "on": e.get("on"), "by": e.get("by")}
+                    tgt.moved_out.pop(r, None)
             cur.events.append(e)
         elif ev == "closed":
             cur.state, cur.closed_on = "CLOSED", e["on"]
@@ -343,6 +378,42 @@ def withdraw(cluster: str, *, moved_to: str, by: str, on: str, why: str,
                               "session": cur.session, "moved_to": moved_to,
                               "rows": sorted(set(cur.all_rows), key=_rowkey),
                               "by": by, "on": on, "why": why})
+
+
+def move_row(cluster: str, row: str, *, moved_to: str, by: str, on: str, why: str,
+             root=None, board_rows: Optional[Iterable[str]] = None) -> dict:
+    """`row_moved` (CL-388): move ONE row's accountability out of `cluster`'s
+    current assignment to `moved_to`. Refused without a reason, a successor,
+    who moved it or the date; onto itself; when the source has no assignment
+    or a WITHDRAWN one (withdraw moves the whole key); when the current
+    assignment does not hold the row; and, when `board_rows` (the successor's
+    rows on the board) is given, when the board does not place the row
+    there - the board owns membership, so a move it does not show is refused.
+    The successor is handed as usual; the nightly names a moved open row it
+    does not hold (MOVED_UNHELD)."""
+    if not (str(why).strip() and str(moved_to).strip() and str(row).strip() and by and on):
+        raise AssignmentRefused("a row move names the row, the successor cluster, who moved "
+                                "it, the date and a reason")
+    if moved_to == cluster:
+        raise AssignmentRefused(f"{row} cannot be moved from {cluster} onto itself")
+    if board_rows is not None and _norm(row) not in {_norm(r) for r in board_rows}:
+        raise AssignmentRefused(f"the board does not place {row} in {moved_to}: move it on the "
+                                f"board (the ruling's own route) first - the board owns membership")
+    p = ledger_path(root)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with pair_lock(str(p)):
+        cur = current(cluster, root)
+        if cur is None:
+            raise AssignmentRefused(f"{cluster} has no assignment to move {row} out of")
+        if cur.state == "WITHDRAWN":
+            raise AssignmentRefused(f"{cluster} was withdrawn to {cur.moved_to}: its rows moved "
+                                    f"with the key (CL-343)")
+        if _norm(row) not in {_norm(r) for r in cur.all_rows}:
+            raise AssignmentRefused(f"{cluster}'s current assignment ({cur.key}) does not hold "
+                                    f"{row}: nothing to move")
+        return _append(root, {"event": "row_moved", "cluster": cluster, "row": row,
+                              "moved_to": moved_to, "session": cur.session, "by": by,
+                              "on": on, "why": why})
 
 
 def reopen(cluster: str, *, by: str, on: str, verdict: dict, root=None) -> dict:

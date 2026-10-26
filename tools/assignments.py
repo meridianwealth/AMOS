@@ -7,6 +7,7 @@ r"""Hand a cluster to a session, record its report, read the scoreboard (F91).
     py -3.14 tools/assignments.py release F10-... --by amos-assistant --why "re-handed to S2"   # a deliberate re-hand
     py -3.14 tools/assignments.py ruled F91-SESSION-ACCOUNTABILITY --row CL-314 --addendum 792 --by amos-assistant [--on 2026-10-19]
     py -3.14 tools/assignments.py withdraw F99-OLD-KEY --to F100-NEW-KEY --by S --why "key collides with test plants"   # CL-343
+    py -3.14 tools/assignments.py move F35-OLD --row CL-384 --to F111-NEW --by S --why "addendum 873, option a"   # CL-388
 
 Addendum 773: handing a cluster to a session writes a dated row recording the
 cluster, the session, its open rows at that moment, and who handed it. A fault
@@ -25,6 +26,12 @@ when Hussain rules a row, in the same turn as the ruling. The nightly then
 names a ruled row that no assignment holds after one run day
 (HC.governance.assignments, RULED_UNHELD). Recording the ruling does not hand
 the row: `hand` (or the door's inheritance) does.
+
+`move` (CL-388) moves ONE row's accountability out of a cluster whose
+assignment holds it, after a ruling re-clusters the row. The board must
+already place the row in the successor: the board owns membership, and the
+move only records where the accountability went. Hand the successor as
+usual; the nightly names a moved open row it does not hold (MOVED_UNHELD).
 
 The date is read once, here at the edge, unless `--on` gives it.
 """
@@ -78,6 +85,10 @@ def main(argv=None) -> int:
     w.add_argument("cluster"); w.add_argument("--to", required=True)
     w.add_argument("--by", required=True); w.add_argument("--why", required=True)
     w.add_argument("--on")
+    mv = sub.add_parser("move", help="move ONE row's accountability to another cluster (CL-388)")
+    mv.add_argument("cluster"); mv.add_argument("--row", required=True)
+    mv.add_argument("--to", required=True); mv.add_argument("--by", required=True)
+    mv.add_argument("--why", required=True); mv.add_argument("--on")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     on = getattr(a, "on", None) or _dt.date.today().isoformat()
@@ -103,6 +114,18 @@ def main(argv=None) -> int:
             print(f"WITHDRAWN {a.cluster} -> {a.to} ({on}); rows {row['rows'] or 'none'}. "
                   f"Hand {a.to} now: the nightly names any open row of {a.cluster} that "
                   f"{a.to} does not hold (WITHDRAWN_UNHELD)")
+        elif a.cmd == "move":
+            from adaptive_apex.governance.handoff_check import cluster_table
+            to = cluster_table().get(a.to)
+            if to is None:
+                raise AS.AssignmentRefused(f"no cluster {a.to!r} on the board (tools/fold_clusters.py)")
+            AS.move_row(a.cluster, a.row, moved_to=a.to, by=a.by, on=on, why=a.why,
+                        board_rows=[f"CL-{r}" for r in to.rows])
+            owner = AS.open_owner(a.to)
+            print(f"MOVED {a.row} {a.cluster} -> {a.to} ({on}); "
+                  + (f"held by {owner}" if owner else
+                     f"{a.to} HAS NO OPEN ASSIGNMENT - hand it now, or the nightly names the "
+                     f"row MOVED_UNHELD"))
         elif a.cmd == "ruled":
             AS.record_ruled(a.cluster, a.row, addendum=a.addendum, by=a.by, on=on)
             owner = AS.open_owner(a.cluster)
@@ -120,7 +143,8 @@ def main(argv=None) -> int:
                       f"{x.handed_by}; rows {x.rows}{'; added ' + str(x.added) if x.added else ''}"
                       f"{'; closed ' + x.closed_on if x.closed_on else ''}"
                       f"{'; reopened x' + str(x.reopened) if x.reopened else ''}"
-                      f"{'; moved to ' + x.moved_to if x.moved_to else ''}")
+                      f"{'; moved to ' + x.moved_to if x.moved_to else ''}"
+                      + "".join(f"; CL-{r} moved to {m.get('moved_to')}" for r, m in x.moved_out.items()))
         elif a.cmd == "scoreboard":
             half = []
             try:
