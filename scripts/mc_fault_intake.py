@@ -21,6 +21,14 @@ Four legs, every one on COPIES of the real vault log, `benchmark.py` and
      code files must be restored).
   4. REPLAY. Every real row logged since CL-100, re-drafted from its own
      cells, through `validate` — which would the door have refused, and why.
+     The owner module is drafted from the Where cell's first path, the
+     position the door reads it from (CL-380).
+
+  Every estate is HERMETIC (CL-380, ruled option a+, addendum 868): its own
+  assignments ledger with F27 handed in it, every door call passing that root
+  and `PLANT_DAY`, and the healthy draft read from the ONE copy in
+  `tests/test_fault_intake.py`. Before that fix the default mode could not
+  read GREEN: its own draft predated the owner-module rule.
 
     py -3.14 scripts/mc_fault_intake.py               # writes artifacts/mc_fault_intake.json
     py -3.14 scripts/mc_fault_intake.py --seed 7      # one fixed seed
@@ -54,7 +62,11 @@ R24 = {
         "each of the door's fourteen validation rules planted ALONE on a healthy "
         "draft: CELL_EMPTY, WHERE_NO_PATH, OWNER_UNKNOWN, RULING_CELL, "
         "RULING_AMBIGUOUS, EVIDENCE_UNDATED, CLASS_UNKNOWN, CLASS_K00_REASON, "
-        "CLUSTER_UNKNOWN, CLUSTER_CHOICE, NEW_CLUSTER_FIELDS, NEW_CLUSTER_EXISTS, NEW_CLUSTER_KEY, NEW_CLUSTER_NUMBER_TAKEN (added 2026-10-07: a reused F-number got past an exact-key test) "
+        "CLUSTER_UNKNOWN, CLUSTER_CHOICE, NEW_CLUSTER_FIELDS, NEW_CLUSTER_EXISTS, NEW_CLUSTER_KEY, NEW_CLUSTER_NUMBER_TAKEN (added 2026-10-07: a reused F-number got past an exact-key test), "
+        "and the six rules the door gained after 2026-10-07: OWNER_MODULE, "
+        "OWNER_MODULE_NOT_FIRST, NEW_CLUSTER_TIER, NOT_JOINED_UNREASONED, "
+        "OWNER_CONFLICT, OWNER_FIELDS (added 2026-10-26, CL-380 ruled option a+, "
+        "addendum 868; ROUND_TRIP and SHAPE stay unplanted) "
         "— each must be refused by its own code and write nothing",
         "--plant-skip-the-door: a writer that does not take the door's lock "
         "edits the log while the door holds it — the door must refuse and "
@@ -75,13 +87,33 @@ R24 = {
     "seeds": {"fixed": [20261007, 7], "fresh": "the run day"},
 }
 
-HEALTHY = dict(
-    fault="**[GOVERNANCE]** a planted fault with a |rho| in its text",
-    where="`adaptive_apex/governance/fault_intake.py` `validate`",
-    today="nothing checks it", evidence="measured 2026-10-07: planted",
-    why="a row nobody can read is work nobody can pick up", owner="eng",
-    needs_ruling="no", fault_class="K00:design",
-    class_comment="planted by mc_fault_intake", cluster="F27-FAULT-INTAKE")
+#: the day every planted estate's assignment and every door call is dated —
+#: fixed, so a run reads no clock (CL-380, ruled option a+, addendum 868)
+PLANT_DAY = "2026-10-23"
+
+
+def shared_healthy(**over) -> dict:
+    """The door's healthy draft, read from the ONE copy:
+    `tests/test_fault_intake.py` `healthy`. CL-380 (ruled option a+, addendum
+    868): this gate's own copy predated the owner-module rule (6cfdbd56,
+    2026-10-08), the door refused every healthy twin, and the default mode
+    could never read GREEN. Reading the test's copy means a new door rule that
+    changes the healthy draft changes it here in the same act."""
+    import importlib.util as _u
+    m = sys.modules.get("_mc_fault_intake_tfi")
+    if m is None:
+        spec = _u.spec_from_file_location("_mc_fault_intake_tfi",
+                                          REPO / "tests" / "test_fault_intake.py")
+        m = _u.module_from_spec(spec)
+        sys.modules["_mc_fault_intake_tfi"] = m
+        spec.loader.exec_module(m)
+    return m.healthy(**dict({"class_comment": "planted by mc_fault_intake"}, **over))
+
+
+HEALTHY = shared_healthy()
+
+NJ = {k: "a planted cluster that shares no mechanism with this one, declined on purpose"
+      for k in ("F27-FAULT-INTAKE", "F35-SITTING-RULING-ROUTE", "F91-SESSION-ACCOUNTABILITY")}
 
 PLANTS = {
     "CELL_EMPTY": dict(why="  "),
@@ -102,6 +134,21 @@ PLANTS = {
         "key": "no-number-here", "mechanism": "m", "files": ["a.py"], "tier": 3}),
     "NEW_CLUSTER_NUMBER_TAKEN": dict(cluster=None, new_cluster={
         "key": "F27-A-DIFFERENT-NAME", "mechanism": "m", "files": ["a.py"], "tier": 3}),
+    # the rules added after 2026-10-07, each planted alone (CL-380, option a+;
+    # ROUND_TRIP and SHAPE stay unplanted: not reachable alone through a draft)
+    "OWNER_MODULE": dict(owner_module=""),
+    "OWNER_MODULE_NOT_FIRST": dict(owner_module="tools/log_fault.py"),
+    "NEW_CLUSTER_TIER": dict(cluster=None, new_cluster={
+        "key": "F199-PLANTED-TIER", "mechanism": "m", "files": ["a.py"], "tier": 9},
+        not_joined=NJ, assign_to={"session": "planted-new-owner", "handed_by": "planted"}),
+    "NOT_JOINED_UNREASONED": dict(cluster=None, new_cluster={
+        "key": "F199-PLANTED-NEW", "mechanism": "m", "files": ["a.py"], "tier": 3},
+        assign_to={"session": "planted-new-owner", "handed_by": "planted"}),
+    "OWNER_CONFLICT": dict(assign_to={"session": "someone-else", "handed_by": "planted"}),
+    # an UNOWNED cluster is the only place OWNER_FIELDS can fire (owner_check order)
+    "OWNER_FIELDS": dict(cluster=None, new_cluster={
+        "key": "F199-PLANTED-FIELDS", "mechanism": "m", "files": ["a.py"], "tier": 3},
+        not_joined=NJ, assign_to={"session": "planted-new-owner"}),
 }
 
 
@@ -111,7 +158,32 @@ def _estate(tmp: Path) -> dict:
     e["vault"].write_bytes(VAULT_LOG.read_bytes())
     e["benchmark"].write_bytes((REPO / "adaptive_apex/health/benchmark.py").read_bytes())
     e["clusters"].write_bytes((REPO / "tools/fold_clusters.py").read_bytes())
+    # CL-380 (option a+): hermetic — the estate's own assignments ledger, F27
+    # handed in it, so no door call here reads the live one
+    from adaptive_apex.governance import assignments as AS
+    e["assign"] = tmp / "assignments"
+    e["classes_ahead_dropped"] = drop_classes_ahead(e)
+    AS.hand("F27-FAULT-INTAKE", "planted-owner", by="planted", on=PLANT_DAY,
+            rows=[], root=e["assign"])
     return e
+
+
+def drop_classes_ahead(e: dict) -> list:
+    """A peer's door call lands its FAULT_CLASS lines before its vault rows
+    (repo side first, by protocol), so a live benchmark copy may carry classes
+    for ids this estate's log copy has not issued, and every planted door then
+    refuses ("CL-367 already has a FAULT_CLASS entry" - the CL-363 legs'
+    fourth run). The COPY drops them; the live file is never touched. Returns
+    the ids dropped."""
+    start = FI.next_id(e["vault"].read_text(encoding="utf-8"))
+    bench = e["benchmark"].read_text(encoding="utf-8")
+    ahead = sorted(int(n) for n in re.findall(r'(?m)^\s*"CL-(\d+)":', bench)
+                   if int(n) >= start)
+    if ahead:
+        bench = re.sub(r'(?m)^\s*"CL-(\d+)":[^\n]*\n',
+                       lambda m: "" if int(m.group(1)) >= start else m.group(0), bench)
+        cl363_put(e["benchmark"], bench.encode("utf-8"))
+    return ahead
 
 
 def _snap(e):
@@ -124,7 +196,8 @@ _DOOR = ("import sys; from pathlib import Path; sys.path.insert(0, {r!r}); "
          "sys.path.insert(0, {t!r}); import log_fault, time; "
          "time.sleep(max(0.0, {at!r} - time.time())); "
          "sys.exit(log_fault.run(Path({d!r}), True, vault=Path({v!r}), "
-         "benchmark=Path({b!r}), clusters=Path({c!r}), lock=Path({l!r}), quiet=True))")
+         "benchmark=Path({b!r}), clusters=Path({c!r}), lock=Path({l!r}), quiet=True, "
+         "on={on!r}, assign_root=Path({a!r})))")
 
 _OLD = ("import sys, time, re; from pathlib import Path; sys.path.insert(0, {r!r}); "
         "from adaptive_apex.governance import fault_intake as FI; import json; "
@@ -153,7 +226,7 @@ def race(seed: int, n: int = 8) -> dict:
                 dp.write_text(json.dumps(dict(HEALTHY, fault=f"**[GOVERNANCE]** race {k}")),
                               encoding="utf-8")
                 fmt = dict(r=str(REPO), t=str(REPO / "tools"), d=str(dp), v=str(e["vault"]),
-                           b=str(e["benchmark"]), c=str(e["clusters"]), l=str(e["lock"]),
+                           b=str(e["benchmark"]), c=str(e["clusters"]), l=str(e["lock"]), a=str(e["assign"]), on=PLANT_DAY,
                            at=at + rng.uniform(0, 0.05), hold=rng.uniform(0.0, 0.4))
                 code = (_DOOR if route == "door" else _OLD).format(**fmt)
                 procs.append(subprocess.Popen([sys.executable, "-c", code], cwd=str(REPO),
@@ -243,11 +316,13 @@ def plants() -> dict:
                 d.write_text(json.dumps(HEALTHY if twin else dict(HEALTHY, **over)),
                              encoding="utf-8")
                 rc = log_fault.run(d, True, vault=e["vault"], benchmark=e["benchmark"],
-                                   clusters=e["clusters"], lock=e["lock"], quiet=True)
+                                   clusters=e["clusters"], lock=e["lock"], quiet=True,
+                                   on=PLANT_DAY, assign_root=e["assign"])
+                _d = FI.FaultDraft.from_dict(HEALTHY if twin else dict(HEALTHY, **over))
                 codes = {p.code for p in FI.validate(
-                    FI.FaultDraft.from_dict(HEALTHY if twin else dict(HEALTHY, **over)),
-                    cluster_keys=list(FI._cluster_rows(snap["clusters"].decode("utf-8"))))
-                    if p.fatal}
+                    _d, cluster_keys=list(FI._cluster_rows(snap["clusters"].decode("utf-8"))))
+                    if p.fatal} | {p.code for p in log_fault.owner_problems(
+                        _d, assign_root=e["assign"])}
                 changed = _snap(e) != snap
                 key = f"{code}:{'twin' if twin else 'plant'}"
                 res[key] = ({"red": rc != 0 and not changed and code in codes}
@@ -276,7 +351,8 @@ def plants() -> dict:
                     Path.write_bytes = wb
                 try:
                     rc = log_fault.run(d, True, vault=e["vault"], benchmark=e["benchmark"],
-                                       clusters=e["clusters"], lock=e["lock"], quiet=True)
+                                       clusters=e["clusters"], lock=e["lock"], quiet=True,
+                                   on=PLANT_DAY, assign_root=e["assign"])
                 except (FI.IntakeRefused, OSError):
                     rc = 1
                 finally:
@@ -307,7 +383,9 @@ def replay(first: int = 100) -> dict:
         if not i.shape_ok:
             out[i.qualified] = ["SHAPE"]
             continue
-        d = FI.FaultDraft(fault=i.cell("Fault"), where=i.cell("Where"),
+        _w = FI.where_paths(i.cell("Where") or "")
+        d = FI.FaultDraft(owner_module=(_w[0] if _w else ""),
+                          fault=i.cell("Fault"), where=i.cell("Where"),
                           today=i.cell("What happens today"),
                           evidence=i.cell("Evidence (measured / quoted)"),
                           why=i.cell("Why it matters"), owner=i.cell("Owner"),
@@ -529,15 +607,8 @@ def cl363_cost(fc_new, vault: Path) -> dict:
 #: the door's healthy draft as `tests/test_fault_intake.py` `healthy` states it
 #: today. NOT this file's own HEALTHY (above): that one predates the
 #: owner-module rule and the door now refuses it (found by this gate's first run)
-CL363_HEALTHY = dict(
-    fault="**[HEALTH]** a planted fault with a |rho| in it",
-    where="`adaptive_apex/governance/fault_intake.py` `validate`",
-    today="nothing checks it",
-    evidence="measured 2026-10-23: one planted instance",
-    why="a row nobody can read is work nobody can pick up",
-    owner="eng", needs_ruling="no", fault_class="K00:design",
-    class_comment="planted by mc_fault_intake --cl363", cluster="F27-FAULT-INTAKE",
-    owner_module="adaptive_apex/governance/fault_intake.py")
+#: (CL-380, option a+: now read from that one copy, never restated here)
+CL363_HEALTHY = shared_healthy(class_comment="planted by mc_fault_intake --cl363")
 
 
 def cl363_healthy(**over) -> dict:
@@ -560,20 +631,8 @@ def cl363_estate(tmp: Path, vault: Path) -> dict:
     shutil.copyfile(clean.joinpath(*IR.BUILD_DIR, "open-items.md"), e["vault"])
     shutil.copyfile(REPO / "adaptive_apex" / "health" / "benchmark.py", e["benchmark"])
     shutil.copyfile(REPO / "tools" / "fold_clusters.py", e["clusters"])
-    # A peer's door call can land its FAULT_CLASS lines before its vault rows
-    # (repo side first, by protocol), so a live benchmark copy may carry classes
-    # for ids this log copy has not issued, and every planted door then refuses
-    # ("CL-367 already has a FAULT_CLASS entry" - this gate's fourth run). The
-    # COPY drops them; the live file is never touched.
-    start = FI.next_id(e["vault"].read_text(encoding="utf-8"))
-    bench = e["benchmark"].read_text(encoding="utf-8")
-    ahead = sorted(int(n) for n in re.findall(r'(?m)^\s*"CL-(\d+)":', bench) if int(n) >= start)
-    if ahead:
-        bench = re.sub(r'(?m)^\s*"CL-(\d+)":[^\n]*\n',
-                       lambda m: "" if int(m.group(1)) >= start else m.group(0), bench)
-        cl363_put(e["benchmark"], bench.encode("utf-8"))
-    e["classes_ahead_dropped"] = ahead
-    AS.hand("F27-FAULT-INTAKE", "planted-owner", by="planted", on="2026-10-23",
+    e["classes_ahead_dropped"] = drop_classes_ahead(e)
+    AS.hand("F27-FAULT-INTAKE", "planted-owner", by="planted", on=PLANT_DAY,
             rows=[], root=e["assign"])
     return e
 
@@ -591,7 +650,7 @@ def cl363_door_reads(vault: Path) -> dict:
     with cl363_reads(lambda _n: one) as n:
         rc = log_fault.run(cl363_draft(e, 0), False, vault=e["vault"], benchmark=e["benchmark"],
                            clusters=e["clusters"], lock=e["lock"], quiet=True,
-                           on="2026-10-23", assign_root=e["assign"])
+                           on=PLANT_DAY, assign_root=e["assign"])
     return {"dry_run_rc": rc, "reads_per_door_dry_run": n[0]}
 
 
@@ -607,7 +666,7 @@ def cl363_concurrent(vault: Path, n: int = 6) -> dict:
                 "import log_fault; "
                 f"sys.exit(log_fault.run(Path({str(cl363_draft(e, k))!r}), True, vault=Path({str(e['vault'])!r}), "
                 f"benchmark=Path({str(e['benchmark'])!r}), clusters=Path({str(e['clusters'])!r}), "
-                f"lock=Path({str(e['lock'])!r}), quiet=True, on='2026-10-23', "
+                f"lock=Path({str(e['lock'])!r}), quiet=True, on={PLANT_DAY!r}, "
                 f"assign_root=Path({str(e['assign'])!r})))")
         procs.append(subprocess.Popen([sys.executable, "-c", code], cwd=str(REPO), env=env))
     t0 = time.perf_counter()
@@ -662,7 +721,7 @@ def cl363_fresh_issuance(vault: Path, stale: bool = False) -> dict:
             try:
                 rc, err = log_fault.run(p, True, vault=e["vault"], benchmark=e["benchmark"],
                                         clusters=e["clusters"], lock=e["lock"], quiet=True,
-                                        on="2026-10-23", assign_root=e["assign"]), ""
+                                        on=PLANT_DAY, assign_root=e["assign"]), ""
             except Exception as exc:          # a refusal INSIDE the lock, e.g. a taken id
                 rc, err = "raised", f"{type(exc).__name__}: {exc}"
     finally:

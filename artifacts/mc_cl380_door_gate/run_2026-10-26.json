@@ -1,0 +1,581 @@
+{
+ "plants": {
+  "CELL_EMPTY:plant": {
+   "red": true
+  },
+  "CELL_EMPTY:twin": {
+   "green": true
+  },
+  "CLASS_K00_REASON:plant": {
+   "red": true
+  },
+  "CLASS_K00_REASON:twin": {
+   "green": true
+  },
+  "CLASS_UNKNOWN:plant": {
+   "red": true
+  },
+  "CLASS_UNKNOWN:twin": {
+   "green": true
+  },
+  "CLUSTER_CHOICE:plant": {
+   "red": true
+  },
+  "CLUSTER_CHOICE:twin": {
+   "green": true
+  },
+  "CLUSTER_UNKNOWN:plant": {
+   "red": true
+  },
+  "CLUSTER_UNKNOWN:twin": {
+   "green": true
+  },
+  "EVIDENCE_UNDATED:plant": {
+   "red": true
+  },
+  "EVIDENCE_UNDATED:twin": {
+   "green": true
+  },
+  "NEW_CLUSTER_EXISTS:plant": {
+   "red": true
+  },
+  "NEW_CLUSTER_EXISTS:twin": {
+   "green": true
+  },
+  "NEW_CLUSTER_FIELDS:plant": {
+   "red": true
+  },
+  "NEW_CLUSTER_FIELDS:twin": {
+   "green": true
+  },
+  "NEW_CLUSTER_KEY:plant": {
+   "red": true
+  },
+  "NEW_CLUSTER_KEY:twin": {
+   "green": true
+  },
+  "NEW_CLUSTER_NUMBER_TAKEN:plant": {
+   "red": true
+  },
+  "NEW_CLUSTER_NUMBER_TAKEN:twin": {
+   "green": true
+  },
+  "NEW_CLUSTER_TIER:plant": {
+   "red": true
+  },
+  "NEW_CLUSTER_TIER:twin": {
+   "green": true
+  },
+  "NOT_JOINED_UNREASONED:plant": {
+   "red": true
+  },
+  "NOT_JOINED_UNREASONED:twin": {
+   "green": true
+  },
+  "OWNER_CONFLICT:plant": {
+   "red": true
+  },
+  "OWNER_CONFLICT:twin": {
+   "green": true
+  },
+  "OWNER_FIELDS:plant": {
+   "red": true
+  },
+  "OWNER_FIELDS:twin": {
+   "green": true
+  },
+  "OWNER_MODULE:plant": {
+   "red": true
+  },
+  "OWNER_MODULE:twin": {
+   "green": true
+  },
+  "OWNER_MODULE_NOT_FIRST:plant": {
+   "red": true
+  },
+  "OWNER_MODULE_NOT_FIRST:twin": {
+   "green": true
+  },
+  "OWNER_UNKNOWN:plant": {
+   "red": true
+  },
+  "OWNER_UNKNOWN:twin": {
+   "green": true
+  },
+  "RULING_AMBIGUOUS:plant": {
+   "red": true
+  },
+  "RULING_AMBIGUOUS:twin": {
+   "green": true
+  },
+  "RULING_CELL:plant": {
+   "red": true
+  },
+  "RULING_CELL:twin": {
+   "green": true
+  },
+  "WHERE_NO_PATH:plant": {
+   "red": true
+  },
+  "WHERE_NO_PATH:twin": {
+   "green": true
+  },
+  "failed_write:plant": {
+   "red": true
+  },
+  "failed_write:twin": {
+   "green": true
+  },
+  "skip_the_door:plant": {
+   "red": true
+  },
+  "skip_the_door:twin": {
+   "green": true
+  }
+ },
+ "race": {
+  "20261007": {
+   "door": {
+    "duplicate_ids": 0,
+    "exit_codes": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "gaps": 0,
+    "lost_rows": 0,
+    "preexisting_lines_identical": true,
+    "processes": 8,
+    "rows_landed": 8
+   },
+   "old": {
+    "duplicate_ids": 6,
+    "exit_codes": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "gaps": 0,
+    "lost_rows": 1,
+    "preexisting_lines_identical": true,
+    "processes": 8,
+    "rows_landed": 7
+   }
+  },
+  "7": {
+   "door": {
+    "duplicate_ids": 0,
+    "exit_codes": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "gaps": 0,
+    "lost_rows": 0,
+    "preexisting_lines_identical": true,
+    "processes": 8,
+    "rows_landed": 8
+   },
+   "old": {
+    "duplicate_ids": 6,
+    "exit_codes": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3
+    ],
+    "gaps": 0,
+    "lost_rows": 1,
+    "preexisting_lines_identical": true,
+    "processes": 8,
+    "rows_landed": 7
+   }
+  }
+ },
+ "replay": {
+  "conforming": [
+   "CL-101",
+   "CL-102",
+   "CL-103",
+   "CL-104",
+   "CL-105",
+   "CL-106",
+   "CL-107",
+   "CL-108",
+   "CL-109",
+   "CL-110",
+   "CL-111",
+   "CL-112",
+   "CL-113",
+   "CL-114",
+   "CL-115",
+   "CL-116",
+   "CL-117",
+   "CL-118",
+   "CL-119",
+   "CL-120",
+   "CL-121",
+   "CL-122",
+   "CL-123",
+   "CL-129",
+   "CL-130",
+   "CL-131",
+   "CL-132",
+   "CL-133",
+   "CL-134",
+   "CL-135",
+   "CL-136",
+   "CL-137",
+   "CL-138",
+   "CL-139",
+   "CL-140",
+   "CL-141",
+   "CL-142",
+   "CL-143",
+   "CL-144",
+   "CL-145",
+   "CL-146",
+   "CL-147",
+   "CL-148",
+   "CL-149",
+   "CL-150",
+   "CL-151",
+   "CL-152",
+   "CL-153",
+   "CL-154",
+   "CL-155",
+   "CL-156",
+   "CL-157",
+   "CL-158",
+   "CL-159",
+   "CL-160",
+   "CL-161",
+   "CL-162",
+   "CL-163",
+   "CL-164",
+   "CL-165",
+   "CL-166",
+   "CL-167",
+   "CL-168",
+   "CL-169",
+   "CL-170",
+   "CL-171",
+   "CL-172",
+   "CL-173",
+   "CL-174",
+   "CL-175",
+   "CL-176",
+   "CL-177",
+   "CL-178",
+   "CL-179",
+   "CL-180",
+   "CL-181",
+   "CL-182",
+   "CL-183",
+   "CL-184",
+   "CL-185",
+   "CL-186",
+   "CL-187",
+   "CL-188",
+   "CL-189",
+   "CL-190",
+   "CL-191",
+   "CL-192",
+   "CL-193",
+   "CL-194",
+   "CL-195",
+   "CL-196",
+   "CL-197",
+   "CL-198",
+   "CL-199",
+   "CL-200",
+   "CL-201",
+   "CL-202",
+   "CL-203",
+   "CL-204",
+   "CL-205",
+   "CL-206",
+   "CL-207",
+   "CL-208",
+   "CL-209",
+   "CL-210",
+   "CL-211",
+   "CL-212",
+   "CL-213",
+   "CL-214",
+   "CL-215",
+   "CL-216",
+   "CL-217",
+   "CL-218",
+   "CL-219",
+   "CL-220",
+   "CL-221",
+   "CL-222",
+   "CL-223",
+   "CL-224",
+   "CL-225",
+   "CL-226",
+   "CL-227",
+   "CL-228",
+   "CL-229",
+   "CL-230",
+   "CL-231",
+   "CL-232",
+   "CL-233",
+   "CL-234",
+   "CL-235",
+   "CL-236",
+   "CL-237",
+   "CL-238",
+   "CL-239",
+   "CL-240",
+   "CL-241",
+   "CL-242",
+   "CL-243",
+   "CL-244",
+   "CL-245",
+   "CL-246",
+   "CL-247",
+   "CL-248",
+   "CL-249",
+   "CL-250",
+   "CL-253",
+   "CL-254",
+   "CL-255",
+   "CL-256",
+   "CL-257",
+   "CL-258",
+   "CL-259",
+   "CL-260",
+   "CL-261",
+   "CL-262",
+   "CL-263",
+   "CL-264",
+   "CL-265",
+   "CL-266",
+   "CL-269",
+   "CL-270",
+   "CL-271",
+   "CL-272",
+   "CL-273",
+   "CL-274",
+   "CL-275",
+   "CL-276",
+   "CL-277",
+   "CL-278",
+   "CL-279",
+   "CL-280",
+   "CL-281",
+   "CL-282",
+   "CL-283",
+   "CL-284",
+   "CL-285",
+   "CL-286",
+   "CL-287",
+   "CL-288",
+   "CL-289",
+   "CL-290",
+   "CL-291",
+   "CL-292",
+   "CL-293",
+   "CL-294",
+   "CL-295",
+   "CL-296",
+   "CL-297",
+   "CL-298",
+   "CL-299",
+   "CL-300",
+   "CL-301",
+   "CL-302",
+   "CL-303",
+   "CL-304",
+   "CL-305",
+   "CL-306",
+   "CL-307",
+   "CL-308",
+   "CL-309",
+   "CL-310",
+   "CL-311",
+   "CL-312",
+   "CL-313",
+   "CL-314",
+   "CL-315",
+   "CL-316",
+   "CL-317",
+   "CL-318",
+   "CL-319",
+   "CL-320",
+   "CL-321",
+   "CL-322",
+   "CL-323",
+   "CL-324",
+   "CL-325",
+   "CL-326",
+   "CL-327",
+   "CL-328",
+   "CL-329",
+   "CL-330",
+   "CL-331",
+   "CL-332",
+   "CL-333",
+   "CL-334",
+   "CL-335",
+   "CL-336",
+   "CL-337",
+   "CL-338",
+   "CL-339",
+   "CL-340",
+   "CL-341",
+   "CL-342",
+   "CL-343",
+   "CL-344",
+   "CL-345",
+   "CL-346",
+   "CL-347",
+   "CL-348",
+   "CL-349",
+   "CL-350",
+   "CL-351",
+   "CL-352",
+   "CL-353",
+   "CL-354",
+   "CL-355",
+   "CL-356",
+   "CL-357",
+   "CL-358",
+   "CL-359",
+   "CL-360",
+   "CL-361",
+   "CL-362",
+   "CL-363",
+   "CL-364",
+   "CL-365",
+   "CL-366",
+   "CL-367",
+   "CL-368",
+   "CL-369",
+   "CL-370",
+   "CL-371",
+   "CL-372",
+   "CL-373",
+   "CL-374",
+   "CL-375",
+   "CL-376",
+   "CL-377",
+   "CL-378",
+   "CL-379",
+   "CL-380",
+   "CL-381",
+   "CL-382",
+   "CL-383",
+   "CL-384",
+   "CL-385",
+   "CL-386",
+   "CL-387",
+   "CL-388",
+   "CL-389",
+   "CL-390",
+   "CL-391"
+  ],
+  "refused": {
+   "CL-100": [
+    "EVIDENCE_UNDATED"
+   ],
+   "CL-128": [
+    "RULING_CELL"
+   ],
+   "CL-251": [
+    "RULING_CELL"
+   ],
+   "CL-252": [
+    "RULING_CELL"
+   ],
+   "CL-267": [
+    "RULING_CELL"
+   ],
+   "CL-268": [
+    "RULING_CELL"
+   ]
+  },
+  "rows": 288
+ },
+ "seeds": [
+  20261007,
+  7
+ ],
+ "sim_parameters": {
+  "block": 5,
+  "days": 400,
+  "faults_per_session": 1.0,
+  "session_hours": [
+   1.0,
+   6.0
+  ],
+  "sessions_per_day": 10
+ },
+ "simulation": {
+  "20261007": {
+   "at_start": {
+    "collisions": 3.68,
+    "repicks": 0.0,
+    "withdrawn": 0.0
+   },
+   "block": {
+    "collisions": 0.0,
+    "repicks": 0.0025,
+    "withdrawn": 39.89
+   },
+   "door": {
+    "collisions": 0.0,
+    "repicks": 0.0,
+    "withdrawn": 0.0
+   }
+  },
+  "7": {
+   "at_start": {
+    "collisions": 3.6175,
+    "repicks": 0.0,
+    "withdrawn": 0.0
+   },
+   "block": {
+    "collisions": 0.0,
+    "repicks": 0.01,
+    "withdrawn": 40.07
+   },
+   "door": {
+    "collisions": 0.0,
+    "repicks": 0.0,
+    "withdrawn": 0.0
+   }
+  }
+ },
+ "verdict": {
+  "all_invariants_ok": true,
+  "invariants": {
+   "I1_every_plant_red": true,
+   "I2_every_twin_green": true,
+   "I3_door_race_clean": true,
+   "I4_old_route_race_visible": true
+  },
+  "string": "GREEN: 22 of 22 plants RED, 22 of 22 twins GREEN, door race clean on 2 seed(s): True, old-route collision visible: True; replay 288 rows since CL-100, 6 would be refused"
+ }
+}
