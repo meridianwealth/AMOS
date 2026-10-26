@@ -90426,3 +90426,16 @@ LEFTOVERS: the case for refusing fx holds rests on an absence in the sources —
 
 RULINGS: R-F15-2 RATIFIED by Hussain, *"yes"* (the hold route refuses spot fx, gold included for now); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 913 — F15 CL-75 R-F15-3 RATIFIED by Hussain: a bucket is read per asset class; all three F15 provisionals now ratified (session amos-assistant presenting prod-f7's provisional; 2026-10-26)
+
+**What was presented.** R-F15-3, IN FORCE since addendum 892: `premium_stage.groups` cuts each bucket by asset class (`CUT_BY_CLASS`), so a bucket verdict is read on one class and one calendar; premia are asset-class properties (Israel and Moskowitz 2013, A) and an equal-weight basket is judged only on dates every member traded. Alternative: one basket per bucket whatever the class. My own break test on his request, from the live cut file `data/prospecting/bucket_cut_v1.json` (185 instruments) and the code, with no simulation: the ledger's "the live bucket mixes four classes" is wrong, the mix is THREE (ebkt-001 holds 84 crypto, 82 equity and 18 fx; ebkt-000 holds one equity); the split leaves three groups at or above the 3-member floor, the crypto and equity groups inside the 6 to 184 range the gate tested; the fx group can earn a verdict but no nomination because R-F15-2 refuses fx holds; and the case for the split rests on the literature and the one-calendar logic, with no simulation comparing split against unsplit. Recommendation: split, as built; reverting is `CUT_BY_CLASS = False`.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-F15-3 RATIFIED as built; no code change. All three F15 provisionals (R-F15-1 in 911, R-F15-2 in 912 and this entry) are now ratified. This entry CORRECTS addendum 892's "four classes" to three, by measurement of the cut file on 2026-10-26; 892 is not rewritten. Known gap stands: how much a mixed-class basket would distort a verdict is unmeasured.
+
+LEFTOVERS: the distortion a mixed-class basket would cause is unmeasured — `LIMIT — the split rests on the literature and the calendar logic`
+
+RULINGS: R-F15-3 RATIFIED by Hussain, *"yes"* (buckets read per asset class); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
