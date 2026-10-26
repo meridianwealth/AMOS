@@ -411,7 +411,10 @@ def main(argv=None) -> int:
     ap.add_argument("--worlds", type=int, default=WORLDS)
     ap.add_argument("--no-live", action="store_true")
     a = ap.parse_args(argv)
-    sha = hashlib.sha1(PREREG.read_bytes()).hexdigest()
+    # Line endings normalised: the sha was declared on the LF bytes as written,
+    # and a checkout, worktree or release export may write CRLF (autocrlf).
+    # Hashing raw bytes refused the gate in a clean HEAD worktree (2026-10-26).
+    sha = hashlib.sha1(PREREG.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     declared = (FOLDER / "prereg_sha1.txt").read_text(encoding="utf-8").split()[0]
     if sha != declared:
         print(f"REFUSED: preregistration sha1 {sha} != declared {declared}")

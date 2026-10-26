@@ -229,3 +229,15 @@ def test_it_is_deterministic():
     a = g4_persisted_fields(g4_correlation_to_book(cand, held_book=book))
     b = g4_persisted_fields(g4_correlation_to_book(cand, held_book=book))
     assert json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True)
+
+
+def test_the_preregistration_is_the_one_its_sha_declares_whatever_the_line_endings():
+    """The gate refuses on a moved pre-registration. It hashes LF-normalised
+    bytes: a clean checkout wrote CRLF and the raw-byte hash refused a GREEN
+    gate in a HEAD worktree (2026-10-26)."""
+    import hashlib
+    folder = REPO / "artifacts" / "mc_cl396_g4_accounting"
+    raw = (folder / "preregistration.md").read_bytes()
+    declared = (folder / "prereg_sha1.txt").read_text(encoding="utf-8").split()[0]
+    for form in (raw.replace(b"\r\n", b"\n"), raw.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")):
+        assert hashlib.sha1(form.replace(b"\r\n", b"\n")).hexdigest() == declared
