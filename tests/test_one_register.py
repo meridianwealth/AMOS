@@ -862,7 +862,9 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "32ddb53ab574ea5991edfbc9ebc9344c7bf76d9d"~~   # its pin, struck 2026-10-26 by the F93 / CL-330 fold below
 #: ~~UNFOLDED_CL_BASELINE = 49~~   # 2026-10-26 by the F93 / CL-330 fold (prod-7a, addendum 887; -1: CL-330 folded onto L86 CR-FX-CONVERSION; CL-398 and CL-399 logged by this fold, and CL-400, CL-401 and CL-402 logged by peers, all OPEN in this tree's dispositions since prod-c5's pin) MEASURED with tools/ratchet_pin.py at vault 8b2f6ad, with the fold's own disposition present
 #: ~~UNFOLDED_CL_VAULT = "8b2f6ad7f906f06325a26cfe3e18425f26189584"~~   # its pin, struck 2026-10-26 by the F15 fold below
-UNFOLDED_CL_BASELINE = 46   # 2026-10-26 by the F15 PREMIUM-AND-BUCKET-ROUTE fold (prod-f7, addendum 892; -3: CL-46, CL-74 and CL-75 folded onto L87 CR-PREMIUM-AND-BUCKET-ROUTE) MEASURED with tools/ratchet_pin.py at vault f0f5b2e: left CL-46, CL-74, CL-75, arrived none
+#: ~~UNFOLDED_CL_BASELINE = 46~~   # 2026-10-26 by the F15 PREMIUM-AND-BUCKET-ROUTE fold (prod-f7, addendum 892; -3: CL-46, CL-74 and CL-75 folded onto L87 CR-PREMIUM-AND-BUCKET-ROUTE) MEASURED with tools/ratchet_pin.py at vault f0f5b2e: left CL-46, CL-74, CL-75, arrived none
+#: ~~UNFOLDED_CL_VAULT = "f0f5b2ecae4a3915b66c1ec17e93583e42e73d65"~~   # its pin, struck 2026-10-26 by the F27 / CL-380 + CL-402 fold below
+UNFOLDED_CL_BASELINE = 44   # 2026-10-26 by the F27 / CL-380 + CL-402 fold (prod-49, addendum 897; -2: CL-380 and CL-402 folded onto L25 CR-FAULT-INTAKE) MEASURED with tools/ratchet_pin.py at vault f0f5b2e: left CL-380, CL-402, arrived none
 UNFOLDED_CL_VAULT = "f0f5b2ecae4a3915b66c1ec17e93583e42e73d65"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -1311,6 +1313,8 @@ UNFOLDED_CL_VAULT = "f0f5b2ecae4a3915b66c1ec17e93583e42e73d65"
 #: concurrent engineering write. If one is ever required, it is its own dated
 #: ruling and not a line edit here.
 FOLDED_CL_IDS = frozenset({
+    "380",    # L25 CR-FAULT-INTAKE - the door's own gate reads GREEN on a healthy door again, option a+ as ruled in 868 (F27, addendum 897)
+    "402",    # L25 CR-FAULT-INTAKE - the door tests' estate drops class lines ahead of its pinned log (F27, addendum 897)
     "45",     # L80 CR-ENSEMBLE-STATION - the ensemble arm is the station at registered costs, +0.177 -> +0.205 (F12, addendum 843)
     "51",     # L80 CR-ENSEMBLE-STATION - the creation judge judges the station, merge at 0.95 on the development span (F12, addendum 843)
     "326",    # L80 CR-ENSEMBLE-STATION - one averaged position, c/2 x |change in p-bar| (F12, addendum 843)

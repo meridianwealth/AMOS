@@ -90088,3 +90088,69 @@ LEFTOVERS: a drift in a running release is recorded, not alarmed, until promotio
 
 RULINGS: R-F108-4 RATIFIED by Hussain, *"yes"* (HC.release.environment born in shadow); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 897 — F27 `FAULT-INTAKE`: CL-380 FIXED as RULED (option a+, addendum 868) and CL-402 FIXED, both folded onto `L25 CR-FAULT-INTAKE`; F27 DONE — **the fault door's own gate reads GREEN on a healthy door again: it reads the ONE healthy draft the test suite uses, runs hermetic estates, plants the six door rules added since 2026-10-07, and its replay refuses for real reasons (6 of 288) instead of refusing every row; and the door tests' estate is one moment, so a fault logged after the ratchet pin no longer turns six of them red; no invariant, threshold, criterion or assertion changed** (session adaptive-apex-oneclick-prod-49, the build handed by Hussain in session, "the ruling you opened is solved. continue building"; 2026-10-26)
+
+**The gap (R3, named before the build).** `scripts/mc_fault_intake.py`, default mode, graded each twin `{"green": rc == 0 and changed}` on its own `HEALTHY`, which carried no `owner_module`. The door refuses such a draft (`REFUSE OWNER_MODULE`, since 6cfdbd56, 2026-10-08), so no twin could pass, and the gate could not read GREEN on a healthy door. Its only record is dated 2026-10-07. **What the build does that the check does not require:** the gate and the suite share ONE healthy draft, so they cannot drift again; every estate is hermetic (its own assignments ledger), so no run reads the live one; the six newer rules are planted; the replay measures something. Before the fix it read *"278 of 278 would be refused"*, every one `OWNER_MODULE`.
+
+**Ruled, verbatim (addendum 868):** *"f27 a+ yes"*. A check repair, taken as its own act before this build (the CL-341 / CL-364 precedent). This build does exactly the five parts ruled.
+
+**What was built (repo d83ade0, vault 0468207).** `scripts/mc_fault_intake.py`:
+1. `shared_healthy` reads `tests/test_fault_intake.py` `healthy`, and the `--cl363` legs read it too (`CL363_HEALTHY`), so no copy of the draft is left in the file.
+2. Each estate hands F27 in its own assignments ledger, and every door call passes `assign_root` and the fixed `PLANT_DAY`. That includes the race subprocesses' `_DOOR`.
+3. Six plants, each with its twin: `OWNER_MODULE`, `OWNER_MODULE_NOT_FIRST`, `NEW_CLUSTER_TIER`, `NOT_JOINED_UNREASONED`, `OWNER_CONFLICT`, `OWNER_FIELDS`.
+4. The replay drafts `owner_module` from the Where cell's first path, the position the door reads it from.
+5. `drop_classes_ahead`, one helper shared by both modes, drops `FAULT_CLASS` entries for ids the estate's log copy has not issued.
+
+R24's plant list and the module docstring say so. `research/R-CL380-door-gate-repair.md` (new) carries the sources:
+- A: Jia and Harman, IEEE TSE 2011, read from the PDF. A mutation score counts killed NON-EQUIVALENT mutants, so a plant set is evidence only while the healthy twin passes, and `WHERE_PATH_ABSENT`, a warning, is an equivalent mutant.
+- B: Meszaros, PLoP 2004. Each test runner gets its own fixture copy. The same source argues the other way: a shared fixture couples its users. That is reconciled in the note, because here the coupling is the property wanted.
+
+**Measured (`scripts/mc_fault_intake.py`, 2026-10-26, kept as `artifacts/mc_cl380_door_gate/run_2026-10-26.json` by `gate_report keep`; the 2026-10-07 record holds the old name and is kept).**
+- **Verdict:** GREEN, 22 of 22 plants RED, 22 of 22 twins GREEN.
+- **Door race:** clean on both fixed seeds (8 processes, 8 contiguous rows).
+- **Old route:** collision visible (5 and 7 duplicate ids).
+- **Replay:** 6 of 288 rows since CL-100 refused. CL-100 is `EVIDENCE_UNDATED`; CL-128, CL-251, CL-252, CL-267 and CL-268 are `RULING_CELL`.
+- **`--cl363` re-run on the shared draft:** GREEN, 5 of 5 invariants, 4 of 4 plants RED.
+- **The proof at HEAD:** a throwaway worktree at d83ade0 reads the same GREEN, and `tests/test_fault_intake.py` and `tests/test_artifact_records.py` pass there.
+
+**The break test** (four variants on scratch copies, presented in 868):
+- V0, as committed: RED, 0 of 16 twins GREEN.
+- (a) alone: GREEN, but the replay is vacuous and the newer rules are unplanted.
+- The first (a+): RED, because 2 of its 7 new plants were wrong and the door was right on both. `WHERE_PATH_ABSENT` is `fatal=False` by design, and `OWNER_FIELDS` fires only on an unowned cluster.
+- The ruled (a+): GREEN on both seeds.
+
+**Corrected in the record.** The proposal (and so 868's presentation) said *"7 of the door's 20 refusal codes"* were unplanted under (a). Counted from the code on 2026-10-26, the door emits 23 codes, of which 22 refuse. (a) planted 14 of them, and the built (a+) plants 20, with `ROUND_TRIP` and `SHAPE` unplanted. The gate's 22 plants are those 20 plus its two write-level plants.
+
+**CL-402 (logged into F27 by prod-18 during this build, found while closing F91; Needs a ruling: no; it inherits this session).** The gap: `tests/test_fault_intake.py` `estate` pinned the vault at `UNFOLDED_CL_VAULT` (F100 / CL-342 item 4) but copied the LIVE `benchmark.py`. So once a peer's door call classed an id after the pin, every planted door refused its next id (*"CL-393 already has a FAULT_CLASS entry"*), and six door tests read red until the next re-pin. This session's after-suite hit it, and so did the CL-363 baseline (addendum 860). **Built (repo 096c389, vault 44c155a):**
+- `fault_intake.classes_ahead_dropped`, a pure text function that drops the `FAULT_CLASS` lines for ids a given log has not issued. That refusal is the door's only write-time one on an id ahead of the log; `add_to_cluster` appends and refuses nothing, so the cluster table's rows ahead are inert, read in the code.
+- The fixture passes its benchmark copy through it against the pinned log.
+- The gate's `drop_classes_ahead` now calls it, so there is one owner.
+- One new test, a plant and a twin: the planted class refuses, and the dropped copy issues with exactly that line gone.
+
+No assertion changed, and collection went 49 to 50. **Measured:** before the fix, 6 of 49 were red at HEAD and in the live tree (CL-400 classed ahead of pin f86d6f5). After it, the door, census and claim/intake tests pass 152 of 152, and the gate reads GREEN. *Whether a fixture repair that changes no assertion needs a ruling:* CL-380's gate repair did. CL-402's own cell reads **no**, and this build followed the row, on CL-342 item 4's footing. That item pinned the same fixture as an engineering repair. The point is raised in the hand-off.
+
+**R3 re-score:** no scenario module reaches the gate. Searched 2026-10-26: `adaptive_apex/scenarios/` imports none of `mc_fault_intake`, `fault_intake` or `log_fault`. Nothing to re-score.
+
+**Fold.** CL-380: vault row Status ~~OPEN~~ FIXED 2026-10-26 in d83ade0 (vault 0468207). CL-402: ~~OPEN~~ FIXED 2026-10-26 in 096c389 (vault 44c155a). L25's Status gains one sentence for each. `CL_DISPOSITION` gains "380" and "402", both `CR-FAULT-INTAKE`, and `FOLDED_CL_IDS` gains both. The ratchet was MEASURED with `tools/ratchet_pin.py` at vault f0f5b2e: 44 (-2: CL-380 and CL-402 left, none arrived; the pin stays f0f5b2e). F27 is now DONE: every one of its six rows is folded.
+
+**Process, stated.** I narrowed my claim to the gate and the note at the start of the build, so that prod-2f (CL-391), prod-07 (CL-390), prod-18 (CL-388) and prod-c5 (CL-367) could land their one-line edits to the three shared symbols first. I took them back for this commit and built them as HEAD-plus-mine blobs on 6cfa8fde.
+
+RULINGS: none asked. CL-380 was RULED in 868 (option a+), and this build changes nothing beyond the five ruled parts. None self-resolved.
+
+LEFTOVERS:
+- `ROUND_TRIP` and `SHAPE` stay unplanted; neither is reachable alone through a draft `LIMIT — named in 868 and in the research note §10`
+- the gate imports a test module, so a script depends on `tests/`; a release exports both `LIMIT — the one-copy rule as ruled`
+- `PLANT_DAY` is fixed (2026-10-23); a door rule keyed to the calendar would need its own plant `LIMIT — by design, a run reads no clock`
+- the replay read at a HEAD worktree refuses rows whose `FAULT_CLASS` lines another session has written but not committed (CL-393 to CL-396 read `CELL_EMPTY` there on 2026-10-26, and clean in the live tree) `LIMIT — a landing transient of the door's repo-first protocol, not a defect of the gate`
+
+FILES: `scripts/mc_fault_intake.py`, `adaptive_apex/governance/fault_intake.py` (CL-402), `tests/test_fault_intake.py` (CL-402), `research/R-CL380-door-gate-repair.md` (new), `artifacts/mc_cl380_door_gate/run_2026-10-26.json` (new), `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md`.
+
+*Suite before this build* (the working tree at about 11:00, before any CL-380 change, `-n 16`, the metamorphic test run apart; `tools/known_failures.py` declares none): **10,280 collected / 10,248 passed / 17 failed / 8 skipped / 7 errors**, plus 3 of 3 metamorphic. Thirteen of the 24 were caused by this session's own long `--basetemp` (git *"Filename too long"*). Re-run with a short one, 10 fail, none in F27's surface: eight in `tests/test_claude_md_makes_no_stale_claims.py` (since fixed by prod-18 in 3d5b149), `tests/test_r24_proposal_legs.py`'s note count (nine notes from other sessions; this build's note conforms) and `tests/test_pending_expiry.py`. The twenty-fourth, `tests/test_health_nightly_smoke.py`, timed out at its own 840 s under the 16-worker load; it runs the real nightly.
+
+*Suite after the CL-380 build* (the working tree at about 12:30, `--basetemp` short, the same flags): **10,375 collected / 10,355 passed / 12 failed / 8 skipped**, plus 3 of 3 metamorphic. Of the 12:
+- Six are in `tests/test_fault_intake.py`, five reading *"CL-393 already has a FAULT_CLASS entry"*. That is CL-402, logged by prod-18 during this build, fixed above, and all six pass after it.
+- Two name prod-c5's then-uncommitted F109 files: `tests/test_cl115_cited_rulings.py` x2 and `tests/test_cl255_census_reach.py`, which is the third.
+- The rest are the baseline's `tests/test_r24_proposal_legs.py` and `tests/test_pending_expiry.py`, and the nightly smoke's 840 s timeout.
+
+No failure is from this build. *After the CL-402 fix* (targeted; `tests/test_fault_intake.py` collection 49 to 50, the one new test): the door, census and claim/intake files pass 152 of 152; with this commit's dispositions and pin, `tests/test_one_register.py` and `tests/test_fault_intake.py` pass 69 of 69.
