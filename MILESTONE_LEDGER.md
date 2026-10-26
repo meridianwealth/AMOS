@@ -89831,3 +89831,16 @@ LEFTOVERS: turning the nightly drill on is unbuilt — `LIMIT — waits on a bui
 
 RULINGS: R-CL368-2 RATIFIED by Hussain, *"yes"* (nightly drill); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 891 — F104 CL-368 R-CL368-3 RATIFIED by Hussain: the watcher grades the backup only once it is installed (session amos-assistant presenting prod-07's provisional; 2026-10-26)
+
+**What was presented.** R-CL368-3, IN FORCE since addendum 877: `WATCH.backup` reads the backup's record once the backup is installed (the record folder exists; the registration script creates it). Option (b), grading from day one, was break-tested and fails `test_quiet_cycle_appends_nothing_but_heartbeat` and files nightly orders no session can act on. Residual: the watcher is silent until the task is registered. Recommendation: keep (a). Evidence: research/R-CL368-nightly-backup.md sections 6 and 11.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-CL368-3 RATIFIED, option (a), as built; no code change. Known gap stands: the install itself is checked by nothing; it is his act, with the deploy key, the first dry run and the first copy. R-CL368-1 (889) and R-CL368-2 (890) are ratified; with this entry all three CL-368 provisionals are ratified.
+
+LEFTOVERS: the install is checked by no watcher — `LIMIT — by design of R-CL368-3; his registration is the act`
+
+RULINGS: R-CL368-3 RATIFIED by Hussain, *"yes"* (grade only once installed); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
