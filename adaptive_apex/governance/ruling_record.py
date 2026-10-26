@@ -81,6 +81,23 @@ And a third, found by running the writer against the live register: four
 ruled cells carried the RULED note in the working copy and not at vault HEAD,
 and `Plan.changed` read the working copy only, so the commit was skipped and
 HEAD kept saying OWED. `changed` now reads both.
+
+CL-394 (2026-10-26, session prod-8a; `research/R-CL394-ruled-negation.md`)
+===========================================================================
+A segment whose OWN words say the verb did not happen was read as a ruling:
+`_RULED_BY` matched "None ruled by Hussain" mid-segment (644, 793 — only a
+segment that STARTS with "none" was excluded), and a struck `~~... RATIFIED by
+Hussain ...~~` span cut by `split_top` at its `;` (799). `verb_negated` reads
+the verb's own CLAUSE (ConText's scope: back to the last clause end or
+termination word, Harkema et al. 2009), refuses a negation or hypothetical
+trigger within six words of it (NegEx's window, Chapman et al. 2001), sets
+pseudo-triggers and code spans aside, and `rulings_body` drops struck text
+before the split. A segment is ruled when at least one of its verbs is
+affirmed. The fix only REMOVES acceptances; on the ledger it removes exactly
+644, 793 and 799's struck part, and refuses none of 345 verb hits that is a
+real ruling. Its residual, chosen fail-closed: a content negation within six
+words and joined by a comma ("does not restart ..., as ruled by Hussain") is
+refused — none on the record.
 """
 from __future__ import annotations
 
@@ -108,6 +125,49 @@ _PARTIAL = re.compile(
     r"self-resolved|\bprovisional\b|until his confirm"
     r"|(?:\b(?:rulings?|still|remains?))\s+(?:\S+\s+){0,2}?open\b|\bowed\b"
     r"|\b(?:link|part|leg)s?\s+\d", re.I)
+
+# ----------------------------------------------- CL-394: a verb its own clause negates
+_STRUCK = re.compile(r"~~.*?~~", re.S)
+#: NegEx's pre-negation triggers that occur in this estate's prose, and ConText's hypothetical ones
+_NEG_TRIGGER = re.compile(
+    r"\b(?:none|not|never|nothing|no|neither|nor|nobody|if|unless|until|whether|awaiting|pending|before)\b"
+    r"|\b(?:yet\s+)?to\s+be\b|\b(?:would|will|should|could)\s+be\b", re.I)
+#: phrases that carry a trigger and do not negate (ConText's pseudo-triggers take precedence)
+_NEG_PSEUDO = re.compile(r"\bno\s+longer\b|\bnot\s+only\b|\bnot\s+just\b|\bno\s+doubt\b", re.I)
+#: where a clause ends: punctuation, a dash, a quotation, or a termination word (ConText's "but")
+_CLAUSE_END = re.compile(r"[.;:!?—–()\"“”]|\s-\s|\b(?:but|however|although|except|whereas)\b", re.I)
+_CODE_SPAN = re.compile(r"`[^`]*`")
+#: NegEx's scope, in words before the verb (chosen a priori from Chapman et al. 2001; measured below
+#: it on the record, research/R-CL394-ruled-negation.md section 4)
+NEG_WINDOW_WORDS = 6
+
+
+def verb_negated(text: str, start: int) -> bool:
+    """True when the verb starting at `start` is negated or hypothetical in its OWN clause: a trigger
+    within `NEG_WINDOW_WORDS` words before it, after its clause's last end, pseudo-triggers and code
+    spans set aside. A negation in the ruled CONTENT, behind a dash, is another clause (CL-394)."""
+    pre = text[:start]
+    cuts = [m.end() for m in _CLAUSE_END.finditer(pre)]
+    clause = pre[cuts[-1]:] if cuts else pre
+    clause = _NEG_PSEUDO.sub(" ", _CODE_SPAN.sub(" ID ", clause))
+    return bool(_NEG_TRIGGER.search(" ".join(clause.split()[-NEG_WINDOW_WORDS:])))
+
+
+def affirmed(seg: str) -> bool:
+    """At least one ruled-by-Hussain verb in `seg` that its own clause does not negate."""
+    return any(not verb_negated(seg, v.start()) for v in _RULED_BY.finditer(seg))
+
+
+def is_ruled_segment(seg: str) -> bool:
+    """The one test both RULINGS-line readers apply (`ruled_segments`, `anchors`)."""
+    return bool(_RULED_BY.search(seg)) and not _NONE_LEAD.match(seg) and affirmed(seg)
+
+
+def rulings_body(line: str) -> str:
+    """A RULINGS line's body with struck text removed BEFORE the split: a strike that spans a `;`
+    otherwise leaves its first half reading as a ruling (799, CL-394)."""
+    body = line.split(":", 1)[1] if ":" in line else ""
+    return _STRUCK.sub(" ", body)
 
 
 class RulingRefused(Exception):
@@ -144,9 +204,8 @@ def ruled_segments(block: str) -> List[str]:
     for line in block.split("\n"):
         if not line.startswith("RULINGS"):
             continue
-        body = line.split(":", 1)[1] if ":" in line else ""
-        for seg in split_top(body):
-            if _RULED_BY.search(seg) and not _NONE_LEAD.match(seg):
+        for seg in split_top(rulings_body(line)):
+            if is_ruled_segment(seg):
                 segs.append(seg.strip())
     return segs
 
@@ -257,6 +316,8 @@ def note_clause_failed(seg: str, head: str) -> str:
         return "no italic head span"
     if not _NOTE_RULED.search(head):
         return "head does not say RULED / RATIFIED / CONFIRMED"
+    if all(verb_negated(head, m.start()) for m in _NOTE_RULED.finditer(head)):
+        return "head negates the ruled word"                     # CL-394: "R-X is NOT RULED"
     if _NOTE_STILL_HIS.search(head):
         return "head says the ruling remains his"
     if not _NOTE_ATTRIB.search(seg):
@@ -473,9 +534,8 @@ def anchors(ledger_text: str, *, cluster_numbers: Optional[Dict[int, str]] = Non
             if not line.startswith("RULINGS"):
                 continue
             k += 1
-            body = line.split(":", 1)[1] if ":" in line else ""
-            for seg in split_top(body):
-                if _RULED_BY.search(seg) and not _NONE_LEAD.match(seg):
+            for seg in split_top(rulings_body(line)):
+                if is_ruled_segment(seg):
                     aid = f"ADD-{n}" if k == 1 else f"ADD-{n}.r{k}"
                     klass, targets = classify_anchor(seg, cn)
                     out.append(Anchor(aid, n, "RULINGS" if k == 1 else f"RULINGS{k}", seg.strip(), klass, targets,
