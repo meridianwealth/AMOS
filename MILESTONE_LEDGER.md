@@ -89805,3 +89805,16 @@ LEFTOVERS: which producer records its old value is unmeasured — `LIMIT — the
 
 RULINGS: CL-381 RULED by Hussain, *"yes"* (option a); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 889 — F104 CL-368 R-CL368-1 RATIFIED by Hussain: the backup keeps 7 daily, 4 weekly and 6 monthly copies in place of the ruled keep-7 (session amos-assistant presenting prod-07's provisional; 2026-10-26)
+
+**What was presented.** R-CL368-1, built OFF in addendum 877: grandfather-father-son retention (7 daily, 4 weekly, 6 monthly) in place of the ruled keep-7. On the estate's own detection lags (0, 3, 5, 10, 42 days; n=5, grade E) keep-7 recovers 52 to 53 percent of corruptions and GFS 99.8 percent, at about 14 copies (about 6 GB more on 7.3 TB); the 42-day CL-123 lag already happened and keep-7 cannot reach it. The switch is `--keep-weekly 4 --keep-monthly 6`. Recommendation: adopt. Evidence: research/R-CL368-nightly-backup.md sections 6 and 11.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-CL368-1 RATIFIED, option (a). The code builds it OFF, so turning it on (the nightly command's flags or the defaults in `adaptive_apex/governance/backup.py`) is a small build that still needs a session handed by him; the task registration and the first push and copy remain his acts. R-CL368-2 (nightly drill) and R-CL368-3 are unchanged by this entry.
+
+LEFTOVERS: turning retention on is unbuilt — `LIMIT — waits on a build hand from Hussain`
+
+RULINGS: R-CL368-1 RATIFIED by Hussain, *"yes"* (GFS retention); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
