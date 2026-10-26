@@ -90531,6 +90531,54 @@ FILES: `adaptive_apex/reporting/receipts.py`, `scripts/receipt_events.py`, `scri
 LEFTOVERS:
 - a command-executor test reads live store content and is not in the live-state manifest — `CL-411`
 
+## Addendum 917 — F50 `PASS-CANNOT-BE-REVOKED`: CL-395 FIXED and folded onto `L40 CR-FORWARD-JUDGE` — **the ruled void list now reaches every reader that acts on the tester registry: one reader applies it, T2 refuses a void id as VOID before anything is pooled (S-BG-7900's fills leave `stretch_reversion|ibkr`, where they sat beside two live fx strategies), and a census fails the suite on the next reader that bypasses it** (session adaptive-apex-oneclick-prod-18; F50 handed in session; 2026-10-26)
+
+**The gap, named before the build (R3).** Addendum 665 section 1 ("void them") makes four MXNZAR.FOREX ids *"VOID as not evidence and out of the forward book"*. `forward_holds.voided` is the list's one reader, and nothing made a reader of `data/tester/registry.jsonl` ask it. F03 (addendum 690) built intake, T0 and T1; CL-308 (addendum 884) added the held book. Every other consumer opened the registry and iterated it whole.
+
+**Measured on our own tree** (HEAD 4ea05819 then da54d7c6; station 1 restated the row): 38 tracked source files name the registry, not 28, and 6 mention the void list, not 4 (the held book joined with CL-308). Live, `t2_status.json` read both void ids `HOLDING_AT_T1`. **The row did not state the live consequence:** T2 POOLED S-BG-7900's two paper fills into `stretch_reversion|ibkr` beside S-BG-7669 (CHFSGD) and S-BG-7685 (CHFZAR), so void evidence entered the n two non-void strategies are judged on. It is below the 30-fill floor, so no exchange rate has moved yet; it was accruing toward the floor. The forward judge judged void ids and could write their stage events. Creation feedback counted their periods (family fade) and paper returns (forward regime weights). Boundary learning turned their open lessons into decay flags that zero their instrument's odds. The metrics store published their replay as measurement. Proxy fidelity replayed them.
+
+**Graded research** (`research/R-CL395-void-reach.md`).
+- **Decided on A.** Complete mediation: *"Every access to every object must be checked for authority"* (Saltzer & Schroeder 1975). Per-consumer checks measured failing: browsers *"often do not bother to check whether certificates are revoked"* (Liu et al., IMC 2015). Record marks ignored by direct readers: 94% (Budd et al., JAMA 1998), 96% (Schneider et al. 2020), "the vast majority" (Bar-Ilan & Halevi 2017).
+- **Argued the other way (B).** Langley (2014, a Chrome engineer): *"soft-fail ... is completely useless"*. Topalovic et al. (2012): a central mediator is *"a single point of failure"*. Both answered by failing CLOSED: an unreadable void entry raises, and the ruled void set is pinned as a floor, so a deleted void file turns the suite red instead of lifting every void silently.
+- Rejected: tombstones in the registry (raw readers miss them; the registry is intake's live store) and an expiry/allow-list redesign (re-opens the forward stage's admission rulings).
+
+**Built** (repo db63e00).
+- `adaptive_apex/testing/forward_registry.py`, the one reader: `read` splits live from void rows, each void row named with the ruling. The void list keeps its one parser.
+- `scripts/t2_live_run.py`: `refuse_before_pooling` makes the stage refusal (R-F50-2) first, then the VOID refusal, so a demoted void id still reads DEMOTED with the void beside it and `promotion_judge_check` X3 agrees. A void id contributes no fills, dial, pool or deployment. `VOID` joins `T2_STATES`, as that check's own derivation pin requires. `VOID_ROOT` lets a plant point the list at its own root.
+- The forward judge, `creation_feedback` (both readers), `boundary_learning`, `measure_strategy_metrics` and `measure_proxy_fidelity` read through it and name what they left out (`void`, `void_excluded`, `voided` keys).
+- `adaptive_apex/governance/registry_reader_census.py`: every tracked registry reader is OWNER, MEDIATED, VOID_AWARE, GATE or DECLARED (14 observers, each reason read). The suite fails on a FINDING. Zero today.
+- `adaptive_apex/governance/gate_report.py`: `NON_RECORD_SITES` declares the gate's three temp-root write sites, each read before it was declared.
+
+**Simulated.** `scripts/mc_cl395_void_reach.py` is GREEN against its pre-registration (sha1 96ea3f69, written before the code). Record: `artifacts/mc_cl395_void_reach/run_gate_cl395.json`.
+- Five plants run the REAL consumer on a planted root, each with a twin whose void list is empty. T2's pooled paper n reads 4 under the void and 6 in the twin; the judge writes `demote|P-VOID|L-DIAL` only in the twin.
+- Mutant M1 (the reader ignores the void list) is caught by all five. P6: a planted bypassing reader reads FINDING and its mediated twin reads MEDIATED.
+- The live leg names exactly S-BG-7900 and S-BG-7903, moves S-BG-7900 out of the pool, and finds zero census findings. Two runs diff empty.
+- Break-tested on the gate itself: P1 first compared only the void id's state, so the pooled n was made the criterion. The census's first form missed t0/t1, which import `voided` under an alias; that was found by running it on the tree.
+- `tests/test_cl395_void_reach.py`: 17 collected, 17 passed. The 29 test files touching the edited modules: 519 passed.
+
+**R3 re-score:** no scenario module reads T2, the forward judge or the void list, so there is nothing to re-score.
+
+**Fold.**
+- CL-395: Status ~~OPEN~~ FIXED 2026-10-26 in db63e00, folded onto `CR-FORWARD-JUDGE` (row L40, vault fc70160).
+- `CL_DISPOSITION["395"]`; `FOLDED_CL_IDS` gains "395" (repo a24eea8).
+- `UNFOLDED_CL_BASELINE` 45 -> 44, MEASURED with `tools/ratchet_pin.py` at vault fc70160 on the HEAD-plus-mine blobs in a throwaway worktree: left CL-395, arrived none.
+- prod-2f's uncommitted CL-393 fold also moves 45 -> 44; whichever lands second re-measures (told by SendMessage).
+
+RULINGS: none. Nothing was self-resolved. The build carries out addendum 665's existing ruling ("not evidence", "out of the forward book") at the readers F03 did not reach, and moves no number in a decision path.
+
+LEFTOVERS:
+- a reader handed registry ROWS by its caller, or the path through an imported constant outside a gate, is invisible to the census — `LIMIT — static; the three gates that import a reader module's constant are measurement scripts`
+- a DECLARED observer is trusted to stay an observer — `LIMIT — a new decision inside one is a re-classification review owes`
+- health observers (watcher freshness, monitors) still count void ids' legs — `LIMIT — over-watching, the safe side`
+- a lift of a void has no schema; `voided` reads no lift entry — `LIMIT — no lift exists; a lift changes the floor pin by a dated note`
+- the census reads TRACKED files, so a new reader is caught at the first suite after its commit — `LIMIT — the estate's census convention (CL-156 hermeticity)`
+
+FILES: `adaptive_apex/testing/forward_registry.py`, `adaptive_apex/governance/registry_reader_census.py`, `scripts/t2_live_run.py`, `adaptive_apex/testing/forward_judge.py`, `adaptive_apex/research/creation_feedback.py`, `adaptive_apex/prospecting/boundary_learning.py`, `scripts/measure_strategy_metrics.py`, `scripts/measure_proxy_fidelity.py`, `adaptive_apex/health/promotion_judge_check.py`, `adaptive_apex/governance/gate_report.py`, `scripts/mc_cl395_void_reach.py`, `tests/test_cl395_void_reach.py`, `research/R-CL395-void-reach.md`, `artifacts/mc_cl395_void_reach/preregistration.md`, `artifacts/mc_cl395_void_reach/preregistration_sha1.txt`, `artifacts/mc_cl395_void_reach/run_gate_cl395.json`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`; vault `05-build/open-items.md`.
+
+*Dated note 2026-10-26 (prod-18), the suite.* Before (HEAD 4ea05819, started before any edit; the build's first edits landed mid-run, none in a collected test file): 10,456 collected, 10,445 passed, 3 failed, 8 skipped. After (HEAD a24eea8 plus this addendum, run in parallel): 10,522 collected, 10,511 passed, 2 failed, 1 error, 8 skipped. The two failures are the baseline's own and touch nothing this fold changed: `test_r24_proposal_legs` names nine other sessions' research notes (this fold's note conforms on all four legs), and `test_pending_expiry` reads a live store (S-BG-7669 carried a decision across a 5-day gap, 2026-10-14 to 2026-10-19). The `test_backup` error passes serially (a parallel-load flake). The baseline's third failure, `test_health_nightly_smoke`, passed after. `tools/known_failures.py` declares none of them. `tools/fold_clusters.py --status`: F50 5 rows, all folded. Claim released.
+
+*Dated note 2026-10-26 (prod-18), evidence.* The live stores this addendum cites (`data/tester/registry.jsonl`, `data/tester/t2_status.json`, `data/tester/strategy_metrics.json`) are held by evidence@6d08dc71756f.
+
 ## Addendum 918 — F02 `GATES-THAT-CANNOT-FAIL`: CL-396 and CL-408 FIXED and folded onto L39 `CR-GATES-CAN-FAIL` — **g4 accounts every held-book member once, names each unmeasured one with its cause, and records the weight the mean does not rest on; on intraday cells (2,665 of 5,521 judged rows) the whole book was being dropped silently, and the creation loop persisted no g4 field at all** (session adaptive-apex-oneclick-prod-49; F02 handed by Hussain in session, recorded by amos-assistant; 2026-10-26)
 
 **The gap, named before the build (R3).** `adaptive_apex/research/judge.py` `g4_correlation_to_book` skipped a held-book member `tail_correlations` formed no pair with: at a40c895d its loop took a bare `continue` when no pair formed. That happens below 60 shared dates, or on a flat leg. The member stayed in `book_size`, was in neither count, and was never named (CL-396, logged by prod-8a).
