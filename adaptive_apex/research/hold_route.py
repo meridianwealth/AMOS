@@ -240,7 +240,7 @@ def judge_hold(dev: Sequence[float], held: Sequence[float], *,
                effective_trials: int, trial_sr_variance: float,
                held_map: Optional[Dict[str, float]] = None,
                held_book: Sequence[tuple] = (), seed: int,
-               round_trip_cost: float) -> dict:
+               round_trip_cost: float, g4_clocks: tuple = (None, None)) -> dict:
     """BATCH-006's adapted doors on one hold candidate. Returns a row-shaped
     dict: g1 state and doors, g2, g3, g4, the judgement and `final_pass`.
 
@@ -304,7 +304,12 @@ def judge_hold(dev: Sequence[float], held: Sequence[float], *,
     # g4 is always a RECORD (the judge refuses an absent one): an empty book
     # reads as the cold-start triviality, and the caller passes the loop's
     # real book (`loop_background._held_book`) so that reading is never false.
-    g4 = g4_correlation_to_book(dict(held_map or {}), held_book=list(held_book))
+    # F02 / CL-409 (amendment 7): `g4_clocks` is (member clocks, the
+    # candidate's own clock) once CL-410's reader exists, else (None, None)
+    # and the daily join is the files' own dates, as before.
+    g4 = g4_correlation_to_book(dict(held_map or {}), held_book=list(held_book),
+                                member_clocks=g4_clocks[0],
+                                candidate_clock=g4_clocks[1])
     verdict = judge(g1=g1, g2=g2, g3=g3, g4=g4,
                     g5=G5Annotation(edge_class=FAMILY, historical_fade_rate=None))
     state = verdict.state.value

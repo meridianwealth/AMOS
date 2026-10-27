@@ -88,7 +88,8 @@ class PremiumStage:
                  run_on: str, seed: int, bucket_of: Mapping[str, str],
                  cut_version: str = "", log: Callable[[str], None] = print,
                  asset_class_of: Optional[Callable[[str], str]] = None,
-                 held_book_fn: Optional[Callable[[], Sequence[tuple]]] = None):
+                 held_book_fn: Optional[Callable[[], Sequence[tuple]]] = None,
+                 g4_clocks_fn: Optional[Callable[[str, dict], tuple]] = None):
         self.pool = Path(pool_path)
         self.passes = Path(passes_path)
         self.failures = Path(failures_path)
@@ -105,6 +106,10 @@ class PremiumStage:
         #: same way every judged cell's is. None = an empty book, which g4
         #: records as the cold-start triviality.
         self.held_book_fn = held_book_fn or (lambda: ())
+        #: F02 / CL-409: (symbol, held map) -> (member clocks, the candidate's
+        #: own clock) for g4's daily join (`loop_background._g4_daily_clocks`).
+        #: None, or a basket (no one symbol), = the files' own dates.
+        self.g4_clocks_fn = g4_clocks_fn or (lambda sym, held_map: (None, None))
         #: The pool's ids, read ONCE (the pool holds tens of thousands of rows
         #: and the loop observes hundreds of instruments a sweep); every id
         #: this stage registers is added as it is written.
@@ -196,11 +201,14 @@ class PremiumStage:
             return {"sym": sym, "nominated": True, "duplicate": True}
         self.counts["nominated"] += 1
         n_screens, var = self._screen_stats()
+        held_map = dict(zip(held_dates, held))
         judged = hr.judge_hold(dev, held, effective_trials=max(n_screens, 2),
                                trial_sr_variance=var, seed=self.seed,
                                round_trip_cost=cost,
-                               held_map=dict(zip(held_dates, held)),
-                               held_book=self.held_book_fn())
+                               held_map=held_map,
+                               held_book=self.held_book_fn(),
+                               g4_clocks=(self.g4_clocks_fn(sym, held_map)
+                                          if len(members) <= 1 else (None, None)))
         resolve(self.pool, nom.trial_id, date=self.run_on,
                 result_summary=(f"hold judge {judged['judgement']}; g2="
                                 f"{judged['g2_creation_score']:.4f}; final "

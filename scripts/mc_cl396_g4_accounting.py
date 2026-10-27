@@ -383,8 +383,12 @@ def live_leg():
     rows = [(l.split(",")[0], float(l.split(",")[1])) for l in lines if l.strip()]
     cand = {d1: c1 / c0 - 1.0 for (_, c0), (d1, c1) in zip(rows[-801:-1], rows[-800:])}
     rec = J.g4_correlation_to_book(cand, held_book=book)
+    # 2026-10-27, F02 / CL-409 (prod-49): an intraday candidate handed no
+    # member clocks now reads `clock` (it is folded onto each member's days
+    # and held without a clock); before CL-409 it read `calendar`. This leg
+    # pins CL-396's accounting, which is the same under either cause.
     intraday_ok = (rec.measured_pairs == 0 and rec.unmeasured_pairs == rec.book_size
-                   and all(u.cause == "calendar" for u in rec.unmeasured_members)
+                   and all(u.cause in ("calendar", "clock") for u in rec.unmeasured_members)
                    and abs(rec.unmeasured_weight_share - 1.0) < 1e-12)
     loo = {}
     for sid, rets, _ in book:

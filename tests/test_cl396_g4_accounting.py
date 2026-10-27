@@ -66,13 +66,18 @@ def test_the_rows_measured_case_now_accounts_both_members():
     assert "m2 thin_overlap (10 shared)" in rec.reason
 
 
-def test_an_intraday_candidate_against_a_daily_member_reads_calendar():
+def test_an_intraday_candidate_with_no_member_clock_reads_clock():
+    """Re-pointed 2026-10-27 by F02 / CL-409 (session prod-49): this test read
+    `calendar`, 0 shared, which was CL-409's own symptom. An intraday
+    candidate is now compounded onto the member's days, and with no clock
+    reading for the member it is held as `clock`, named — the cases with a
+    clock are `tests/test_cl409_g4_intraday.py`."""
     cand_daily, mem = _pair(400, 0.6, 2)
     cand = {f"{d} {h:02d}:00": v / 4 for d, v in cand_daily.items() for h in (0, 6, 12, 18)}
     rec = g4_correlation_to_book(cand, held_book=[("daily", mem, 1.0)])
     (u,) = rec.unmeasured_members
-    assert (u.cause, u.shared_dates, u.joint_observations) == ("calendar", 0, None)
-    assert rec.correlation_to_book is None and _accounted(rec)
+    assert (u.cause, u.shared_dates, u.joint_observations) == ("clock", 400, None)
+    assert u.detail and rec.correlation_to_book is None and _accounted(rec)
 
 
 def test_a_member_flat_on_the_overlap_reads_degenerate():
@@ -173,7 +178,7 @@ def test_the_persisted_shape_is_json_and_carries_the_scorecards_columns():
         assert key in back                     # scorecard_writer columns 30-32
     assert back["g4_unmeasured_members"] == [
         {"name": "y", "cause": "thin_overlap", "shared_dates": 20,
-         "joint_observations": None, "weight": 1.0}]
+         "joint_observations": None, "weight": 1.0, "detail": ""}]   # detail: CL-409
 
 
 # --------------------------------------------------------------------------
@@ -219,7 +224,9 @@ def test_every_writer_persists_g4_through_the_one_shape(rel):
 
 def test_the_unmeasured_member_carries_its_weight_and_cause():
     names = {f.name for f in fields(G4Unmeasured)}
-    assert names == {"name", "cause", "shared_dates", "joint_observations", "weight"}
+    # `detail` added 2026-10-27 by CL-409: the clock reader's reason in words
+    assert names == {"name", "cause", "shared_dates", "joint_observations", "weight",
+                     "detail"}
 
 
 def test_it_is_deterministic():

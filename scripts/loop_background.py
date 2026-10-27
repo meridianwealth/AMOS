@@ -107,6 +107,7 @@ _GATE_RECORDS = {}           # C10: data-gate verdicts by (instrument@iv)
 #: carries, like the four above; the slice itself happens at the loader and
 #: this is only its record, folded at sweep end into one line.
 _TRUSTED_READINGS = {}       # F43: R-TB-4 readings by (instrument@iv)
+_HOURLY_ROWS = {}            # F02 / CL-409: the 1h rows a 4h/8h series was resampled from, per (symbol, interval) — read by `prepare_instrument`, split into hourly P&L for g4 by `judge_survivor`
 _SOURCE_READINGS = {}        # F29 (CL-120): the cache file's published identity per (symbol, interval) — read from its sidecar by `prepare_instrument`, carried onto the judged row's `data.source` by `judge_survivor`
 #: Build order line 8 (item 5, 2026-09-18): the sweep's prediction seam —
 #: fitted ONCE per sweep pass from the record as it stood at sweep start,
@@ -274,6 +275,7 @@ def min_trades_for(family):
 #: by its declared running score. Before: `held_book=()` on every cell.
 _HELD_BOOK = None
 _HELD_BOOK_REPORT = None
+_HELD_BOOK_CLOCKS = None
 _LESSONS = None
 
 
@@ -287,6 +289,63 @@ def _held_book():
         log(f"held book: {len(_HELD_BOOK)} member(s); excluded "
             f"{list((_HELD_BOOK_REPORT or {}).get('excluded', {}))}")
     return _HELD_BOOK
+
+
+def _held_book_clocks():
+    """F02 / CL-409: each held-book member's daily returns on the trading
+    days they summarise, once per process, through CL-410's clock reader
+    (`g4_clock.member_clocks`). Read only for an INTRADAY candidate; a member
+    the reader cannot place reads UNMEASURED with cause `clock`, named."""
+    global _HELD_BOOK_CLOCKS
+    if _HELD_BOOK_CLOCKS is None:
+        from adaptive_apex.research import g4_clock
+        book = _held_book()
+        series = (_HELD_BOOK_REPORT or {}).get("series", {}) or {}
+        symbols = {sid: (rec or {}).get("series_symbol")
+                   for sid, rec in series.items()}
+        try:
+            _HELD_BOOK_CLOCKS = g4_clock.member_clocks(book, symbols)
+        except Exception as exc:              # named, never silent (R4 (b))
+            why = f"member clocks raised: {type(exc).__name__}: {exc}"[:240]
+            _HELD_BOOK_CLOCKS = {sid: g4_clock.unmeasured_clock(why)
+                                 for sid, _, _ in book}
+        states = {}
+        for mc in _HELD_BOOK_CLOCKS.values():
+            states[mc.state] = states.get(mc.state, 0) + 1
+        log(f"held book clocks (CL-409): {states}")
+    return _HELD_BOOK_CLOCKS
+
+
+def _g4_daily_clocks(symbol, held_map):
+    """F02 / CL-409 (amendment 7): (member clocks, the candidate's own clock)
+    for a DAILY g4 join once CL-410's reader exists, else (None, None)."""
+    from adaptive_apex.research import g4_clock as _g4c
+    if not _g4c.reader_available():
+        return None, None
+    return _held_book_clocks(), _g4c.clock_one(dict(held_map), symbol)
+
+
+def _g4_disaggregate(family, params, series, cost, held_map, inst_key, interval):
+    """F02 / CL-409 (amendment 6): the candidate's 4h/8h block P&L split into
+    hourly P&L from the rule's positions and the hourly rows the blocks were
+    taken from. The positions are recomputed exactly as
+    `run_specifications.single_returns` keeps them; the split checks every
+    block against its own net, so a recomputation that drifted is REFUSED,
+    never used."""
+    from adaptive_apex.research import g4_clock as _g4c
+    hourly = _HOURLY_ROWS.get((inst_key, interval))
+    if not hourly:
+        return _g4c.Disaggregation(None, 0, "the hourly rows were not read")
+    try:
+        fn = rs.SINGLE[family]
+        pos, positions = 0, {}
+        for i in range(rs.WARMUP, len(series)):
+            pos = fn(series, i, params, pos)
+            positions[i] = pos
+        return _g4c.disaggregate_blocks(series, hourly, positions, cost, held_map)
+    except Exception as exc:                            # noqa: BLE001
+        return _g4c.Disaggregation(None, 0, f"split raised: {type(exc).__name__}: "
+                                            f"{str(exc)[:160]}")
 
 
 def _lessons():
@@ -2031,7 +2090,26 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         g2_why = str(exc)
     g3 = g3_predicted_retention(in_sample_score=m_dev,
                                 out_of_sample_score=sum(held) / len(held))
-    g4 = g4_correlation_to_book(held_map, held_book=_held_book())
+    # F02 / CL-409: an intraday candidate is compounded to UTC days inside
+    # g4, and each member is paired on its own trading days.
+    from adaptive_apex.research import g4_clock as _g4c
+    _g4_cand, _g4_iv, _g4_split = held_map, interval, None
+    if interval in _g4c.RESAMPLED_FROM_1H:
+        _g4_split = _g4_disaggregate(family, candidate, series, cost,
+                                     held_map, inst_key, interval)
+        if _g4_split.returns is not None:
+            _g4_cand, _g4_iv = _g4_split.returns, "1h"
+    _g4_intraday = any(_g4c.is_intraday_key(k) for k in _g4_cand)
+    # amendment 7: a daily candidate goes through the reader only once it
+    # exists; then the candidate's own clock and every member's are applied
+    _g4_daily_clock = (not _g4_intraday and _g4c.reader_available())
+    g4 = g4_correlation_to_book(
+        _g4_cand, held_book=_held_book(),
+        member_clocks=(_held_book_clocks()
+                       if _g4_intraday or _g4_daily_clock else None),
+        candidate_interval=_g4_iv,
+        candidate_clock=(_g4c.clock_one(dict(_g4_cand), inst_key)
+                         if _g4_daily_clock else None))
     _fade_rate, _fade_why = fade_rate_for(family, _lessons())
     from adaptive_apex.research.robustness_gate import DoorState
     verdict = None
@@ -2144,6 +2222,7 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         # each unmeasured one named, and the weight the mean does not rest
         # on. A RECORD: `final` above is already formed and reads none of it.
         **g4_persisted_fields(g4),
+        "g4_candidate_split": None if _g4_split is None else _g4_split.as_record(),
         "final_pass": final, "effective_trials": eff_n,
         # F06 / CL-200: WHICH estimator produced `effective_trials` (R-CL-18
         # requires the choice logged) — `NOMINAL` where the clusterer fell
@@ -2424,7 +2503,8 @@ def main() -> None:
                                 failures_path=FAILURES, bucket_record=BUCKET_RECORD,
                                 run_on=run_on, seed=SEED, bucket_of=_bucket_of,
                                 cut_version=_cutv, log=log,
-                                held_book_fn=_held_book)
+                                held_book_fn=_held_book,
+                                g4_clocks_fn=_g4_daily_clocks)
     except Exception as exc:
         _PREMIUM = None
         log(f"premium stage UNAVAILABLE ({type(exc).__name__}: {exc}); this "
@@ -3553,6 +3633,18 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
     # process actually served from), never re-derived as a path beside the
     # live cache — a drive whose `get_bars` is faked must read nothing live
     # (prod-49's I5 finding on `mc_loop_stage_noop`, logged and fixed).
+    # F02 / CL-409: a 4h/8h series is every k-th hourly close; its hourly
+    # rows let g4 split the candidate's block P&L exactly (amendment 6). The
+    # same cache the resample just read; a failure only means g4 keeps the
+    # blocks, named on the row.
+    _HOURLY_ROWS.pop((sym, hunt_iv), None)
+    if hunt_iv in ("4h", "8h"):
+        try:
+            _HOURLY_ROWS[(sym, hunt_iv)] = get_bars(spec, interval="1h",
+                                                    fetched_on=run_on)
+        except Exception as exc:                        # noqa: BLE001
+            log(f"  [{sym}|{hunt_iv}] hourly rows for g4 not read: "
+                f"{type(exc).__name__}: {str(exc)[:120]}")
     try:
         from adaptive_apex.data_vendors.market_data import (
             source_identity as _source_identity)

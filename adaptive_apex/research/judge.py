@@ -61,7 +61,7 @@ no I/O, no trials consumed.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from typing import Optional, Sequence
+from typing import Mapping, Optional, Sequence
 
 from adaptive_apex.research.creation_score import CreationScore
 from adaptive_apex.research.robustness_gate import DoorState, GateVerdict
@@ -125,6 +125,27 @@ class G4Record:
     #: members could do; it is NOT a confidence interval and carries no
     #: estimation error of the measured pairs. None on a cold start.
     correlation_bounds: Optional[tuple] = None
+    #: F02 / CL-409 (2026-10-27): what the candidate's series WAS when it was
+    #: paired. "daily" — its own daily keys, as always; "intraday, folded
+    #: onto each member's trading days" — its LOG bar returns summed over
+    #: each member date's window (`g4_clock.fold_onto_member`), the member
+    #: first put on its trading days by CL-410's clock reader.
+    candidate_basis: str = "daily"
+    #: The fold's own record (bars, rule) — None for a daily candidate.
+    candidate_compound: Optional[dict] = None
+    #: Members MEASURED on returns the clock reader relabelled from an
+    #: OFFSET period's stamp to the trading day the bar summarises.
+    relabelled_members: int = 0
+    #: Per MEASURED member of an intraday candidate: (name, the ruled close
+    #: its windows were cut at, in the clock reader's words).
+    member_close_rules: tuple = ()
+    #: Member dates held, over all members, because a candidate bar's span
+    #: crossed the member's close (amendment 5; a 4h/8h block mostly).
+    straddle_held_dates: int = 0
+    #: Dates the clock reader held, the candidate's own and every measured
+    #: member's together (plus an intraday member's dates held after a gap):
+    #: what a clocked pairing gave up, counted rather than paired a day off.
+    clock_held_dates: int = 0
 
     def __post_init__(self):
         if self.measured_pairs + self.unmeasured_pairs != self.book_size:
@@ -154,10 +175,16 @@ class G4Record:
 #:     joint lower-tail observations.
 #:   * `degenerate_tail` — enough joint tail observations and zero variance
 #:     among them.
+#:   * `clock` — F02 / CL-409: the candidate is intraday, and no clock reading puts this member's daily file on the
+#:     trading days it summarises: the reader is absent or raised, held
+#:     every date (a MIXED, UNRELATED or UNMEASURED clock), or gave no ruled
+#:     close to cut the member's daily windows at. A file stamped a
+#:     day off pairs every return with the wrong day and reads near zero, the
+#:     PERMISSIVE direction, so it is held, never paired as stamped.
 #: R-CL-25's single-shock-type case needs regime labels, which g4 does not
 #: thread, so it cannot arise here and is refused loudly if it ever does.
 UNMEASURED_CAUSES = ("calendar", "thin_overlap", "degenerate", "thin_tail",
-                     "degenerate_tail")
+                     "degenerate_tail", "clock")
 
 
 @dataclass(frozen=True)
@@ -171,6 +198,9 @@ class G4Unmeasured:
     #: Joint lower-tail observations, where a pair was formed at all.
     joint_observations: Optional[int]
     weight: float
+    #: Why, in words, where the cause alone does not say it (CL-409: the
+    #: clock reader's own reason). Empty otherwise.
+    detail: str = ""
 
 
 @dataclass(frozen=True)
@@ -247,14 +277,42 @@ def g3_persisted_fields(g3: G3Record) -> dict:
 
 
 def g4_correlation_to_book(candidate_returns: dict, *,
-                           held_book: Sequence[tuple]) -> G4Record:
+                           held_book: Sequence[tuple],
+                           member_clocks: Optional[Mapping] = None,
+                           candidate_interval: Optional[str] = None,
+                           candidate_clock=None) -> G4Record:
     """Mean lower-tail correlation to the held book, running-score weighted.
 
     `candidate_returns` maps date -> return. `held_book` is a sequence of
     (name, returns_mapping, running_score) for EVERY passed strategy —
     R-CL-17's fix 6: all passed, weighted by running score, not only the
     currently-performing ones.
+
+    F02 / CL-409: an INTRADAY candidate (keys "YYYY-MM-DD HH:MM") is
+    folded onto each member's own trading days — each bar to the member
+    window its start lies in (`g4_clock.fold_onto_member`) — and paired on
+    the returns its `member_clocks[name]` (`g4_clock.MemberClock`) puts on
+    those days; a member with no such clock — `member_clocks` omitted, the name
+    absent, or the clock `unmeasured` — is UNMEASURED with cause `clock`. A
+    DAILY candidate given `candidate_clock` (its own `MemberClock`) is paired
+    on ITS trading days against each member on ITS trading days — both
+    through CL-410's reader, OFFSET dates relabelled, every date the reader
+    holds (UNMEASURED included: a cross before its 1h file can read a day off
+    by triangulation) dropped and counted (pre-registration amendment 7). A
+    candidate whose own clock is unmeasured holds the whole book, named.
+    Without `candidate_clock` a daily candidate is paired exactly as before,
+    on the files' own dates, and its basis says so.
+
+    `candidate_interval` ("15m", "1h", "4h", "8h") says what a bar key spans
+    (`g4_clock.cut_dates`): a member date whose window a bar's span cuts is
+    held (pre-registration amendment 5). An intraday candidate without it
+    holds every member, named — its spans are unknown.
     """
+    from adaptive_apex.research import g4_clock
+    try:
+        kind = g4_clock.key_kind(candidate_returns)
+    except g4_clock.G4ClockMisuse as exc:
+        raise JudgeMisuse(str(exc)) from exc
     if not held_book:
         return G4Record(
             correlation_to_book=None, book_size=0, trivially_passed=True,
@@ -276,8 +334,75 @@ def g4_correlation_to_book(candidate_returns: dict, *,
     missing = []
     book_w = float(sum(weights))
     candidate = dict(candidate_returns)
+    basis, compound, relabelled = "daily", None, 0
+    closes, straddled, clock_held = [], 0, 0
+    daily_clocked = kind == "daily" and candidate_clock is not None
+    if daily_clocked:
+        if candidate_clock.state == "unmeasured":
+            why = f"the candidate's own clock: {candidate_clock.reason}"[:240]
+            return _all_clock(held_book, candidate, book_w, why)
+        candidate = dict(candidate_clock.returns)
+        clock_held += candidate_clock.held
+        basis = "daily, on its trading days (CL-410 reader)"
+    if kind == "intraday":
+        bars = g4_clock.Bars.of(candidate)
+        utc_days = {k[:10] for k in candidate}
+        basis = "intraday, folded onto each member's trading days"
+        compound = {"bars": len(bars.starts),
+                    "rule": ("each bar to the member window its start lies in, "
+                             "the window closing at the member's ruled close "
+                             "(CL-409)")}
     for name, returns, weight in held_book:
         returns = dict(returns)
+        if kind == "intraday":
+            mc = (member_clocks or {}).get(name)
+            no_span = candidate_interval not in g4_clock.INTERVALS
+            if (mc is None or mc.state == "unmeasured" or mc.windows is None
+                    or no_span):
+                # CL-409: never paired as stamped, never at a guessed close
+                # (see `clock` above), never over unknown bar spans.
+                if mc is None:
+                    why = "no clock reading was supplied for this member"
+                elif mc.state == "unmeasured" or mc.windows is None:
+                    why = mc.reason
+                else:
+                    why = (f"the candidate's interval {candidate_interval!r} is "
+                           f"not one of {g4_clock.INTERVALS}: its bar spans "
+                           "are unknown")
+                missing.append(G4Unmeasured(
+                    name=name, cause="clock",
+                    shared_dates=len(utc_days & {str(k)[:10] for k in returns}),
+                    joint_observations=None, weight=float(weight),
+                    detail=why[:240]))
+                continue
+            returns = dict(mc.returns)
+            clock_held += mc.held + mc.gap_held
+            # Hayashi-Yoshida's overlap rule: each bar to the member's OWN
+            # daily window (close(P), close(D)], at its ruled close.
+            cut = g4_clock.cut_dates(bars, mc.windows, candidate_interval)
+            straddled += len(cut)
+            windows = {d: w for d, w in mc.windows.items() if d not in cut}
+            candidate = g4_clock.fold_onto_member(bars, windows)
+            if cut and len(candidate) < MIN_ALIGNED_OBSERVATIONS:
+                missing.append(G4Unmeasured(
+                    name=name, cause="clock", shared_dates=len(candidate),
+                    joint_observations=None, weight=float(weight),
+                    detail=(f"{len(cut)} of {len(mc.windows)} window(s) cut by "
+                            f"a candidate bar spanning the member's close "
+                            f"({candidate_interval}); {len(candidate)} left")))
+                continue
+        if daily_clocked:
+            mc = (member_clocks or {}).get(name)
+            if mc is None or mc.state == "unmeasured":
+                missing.append(G4Unmeasured(
+                    name=name, cause="clock",
+                    shared_dates=len(set(candidate) & set(returns)),
+                    joint_observations=None, weight=float(weight),
+                    detail=("no clock reading was supplied for this member"
+                            if mc is None else mc.reason)[:240]))
+                continue
+            returns = dict(mc.returns)
+            clock_held += mc.held
         # CL-396: the candidate's key must differ from the member's, or a
         # member literally named "candidate" collapses both series onto one
         # key and leaves no pair to form.
@@ -314,6 +439,11 @@ def g4_correlation_to_book(candidate_returns: dict, *,
         acc += weight * pair.correlation
         total_w += weight
         measured += 1
+        if kind == "intraday":
+            relabelled += member_clocks[name].state == "relabelled"
+            closes.append((name, member_clocks[name].close_rule))
+        elif daily_clocked:
+            relabelled += member_clocks[name].state == "relabelled"
     unmeasured = len(missing)
     share, bounds = _share_and_bounds(acc, missing, book_w)
     named = _name_unmeasured(missing, len(held_book), share)
@@ -323,6 +453,9 @@ def g4_correlation_to_book(candidate_returns: dict, *,
             trivially_passed=False, unmeasured_pairs=unmeasured,
             measured_pairs=0, unmeasured_members=tuple(missing),
             unmeasured_weight_share=share, correlation_bounds=bounds,
+            candidate_basis=basis, candidate_compound=compound,
+            relabelled_members=relabelled, member_close_rules=tuple(closes),
+            straddle_held_dates=straddled, clock_held_dates=clock_held,
             reason=("no member of the held book yielded a MEASURED tail "
                     "correlation — unmeasured, which is not zero and on "
                     f"which gate 4 cannot pass: {named}"))
@@ -331,9 +464,33 @@ def g4_correlation_to_book(candidate_returns: dict, *,
         trivially_passed=False, unmeasured_pairs=unmeasured,
         measured_pairs=measured, unmeasured_members=tuple(missing),
         unmeasured_weight_share=share, correlation_bounds=bounds,
+        candidate_basis=basis, candidate_compound=compound,
+        relabelled_members=relabelled, member_close_rules=tuple(closes),
+            straddle_held_dates=straddled, clock_held_dates=clock_held,
         reason=("" if unmeasured == 0 else
                 f"excluded from the mean; gate 4 cannot pass on them: "
                 f"{named}"))
+
+
+def _all_clock(held_book: Sequence[tuple], candidate: Mapping, book_w: float,
+               why: str) -> G4Record:
+    """Every member UNMEASURED with cause `clock` and one reason — the
+    candidate itself cannot be placed on its trading days (CL-409)."""
+    missing = tuple(G4Unmeasured(
+        name=name, cause="clock",
+        shared_dates=len(set(candidate) & {str(k)[:10] for k in returns}),
+        joint_observations=None, weight=float(w), detail=why)
+        for name, returns, w in held_book)
+    share, bounds = _share_and_bounds(0.0, missing, book_w)
+    return G4Record(
+        correlation_to_book=None, book_size=len(held_book), trivially_passed=False,
+        unmeasured_pairs=len(missing), measured_pairs=0, unmeasured_members=missing,
+        unmeasured_weight_share=share, correlation_bounds=bounds,
+        candidate_basis="daily, on its trading days (CL-410 reader)",
+        reason=("no member of the held book yielded a MEASURED tail "
+                "correlation — unmeasured, which is not zero and on which "
+                "gate 4 cannot pass: "
+                + _name_unmeasured(list(missing), len(held_book), share)))
 
 
 def _share_and_bounds(acc: float, missing: Sequence[G4Unmeasured],
@@ -398,7 +555,14 @@ def g4_persisted_fields(g4: G4Record) -> dict:
             "g4_unmeasured_members": [asdict(m) for m in g4.unmeasured_members],
             "g4_trivially_passed": g4.trivially_passed,
             "g4_line": g4.line,
-            "g4_reason": g4.reason}
+            "g4_reason": g4.reason,
+            # F02 / CL-409
+            "g4_candidate_basis": g4.candidate_basis,
+            "g4_candidate_compound": g4.candidate_compound,
+            "g4_relabelled_members": g4.relabelled_members,
+            "g4_member_close_rules": [list(x) for x in g4.member_close_rules],
+            "g4_straddle_held_dates": g4.straddle_held_dates,
+            "g4_clock_held_dates": g4.clock_held_dates}
 
 
 def _mechanism_for(g5: Optional[G5Annotation]):
