@@ -386,7 +386,12 @@ def _close_rule(reading) -> str:
                     for p in (getattr(reading, "periods", None) or ())} - {""})
     if rules:
         return "; ".join(rules)[:160]
-    return str(getattr(reading, "source", "") or "the reader's ruled close")[:160]
+    # CL-410's reader keeps it on the reading's source record (prod-8a,
+    # 2026-10-27); the whole record is never the label
+    source = getattr(reading, "source", None)
+    if isinstance(source, Mapping) and source.get("close_rule"):
+        return str(source["close_rule"])[:160]
+    return "the reader's ruled close"
 
 
 def clock_one(returns: Mapping, symbol: Optional[str], *,

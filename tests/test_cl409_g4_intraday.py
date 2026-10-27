@@ -565,3 +565,11 @@ def test_the_hold_route_threads_the_clocks_into_g4():
     assert row["g4_measured_pairs"] == 0
     assert row["g4_unmeasured_members"][0]["cause"] == "clock"
     assert "planted: no clock of its own" in row["g4_unmeasured_members"][0]["detail"]
+
+
+def test_the_close_rule_label_is_read_from_the_readers_source_record():
+    from types import SimpleNamespace as NS
+    rd = NS(periods=[NS(state="aligned")],
+            source={"daily": "X_daily.csv", "close_rule": "fx_day 17:00 America/New_York"})
+    assert GC._close_rule(rd) == "fx_day 17:00 America/New_York"
+    assert GC._close_rule(NS(periods=[], source={"daily": "X_daily.csv"})) == "the reader's ruled close"
