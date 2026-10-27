@@ -9,7 +9,7 @@ real ones? Research note `research/R-CL406-adopt-negation.md`; pre-registration
     py -3.14 scripts/mc_cl406_adopt_negation.py --plant-open    # clause reader blinded; MUST read RED
     py -3.14 scripts/mc_cl406_adopt_negation.py --plant-head    # D1 := D0; MUST read RED
 
-READ-ONLY. D0 is `adopt_authority.py` at HEAD, compiled from the bytes `git show` returns; D1 is the
+READ-ONLY. D0 is `adopt_authority.py` at the pre-fold commit `PRE_FOLD`, compiled from the bytes `git show` returns; D1 is the
 working module. Both read through `resolve`, the function `tools/release.py adopt` calls, so the
 binding and quote rules run too; every world names the release and carries a quote, so only the
 negation reading decides. Nothing is written but the record, with --record, through
@@ -20,7 +20,8 @@ ARMS
            token = that id and token = `ADD-N`.
   NOTE     dated-note heads, the second route into the adopt (`ruling_record.note_rulings`), which the
            CL-394 gate did not drive through it: tuning set NT, held-out set NH.
-  LEDGER   `ruled_index` over the committed ledger at HEAD, D0 against D1.
+  LEDGER   `ruled_index` over the committed ledger at `PRE_FOLD` (HEAD when the pre-registration was written,
+           so the record does not move as the ledger grows), D0 against D1.
 
 INVARIANTS (pre-registered): I1 D1 authorises no negative case; I2 D1 authorises every case D0 does;
 I3 D1 has strictly fewer held-out RULINGS false refusals than D0 and keeps only the clause reader's named
@@ -47,6 +48,7 @@ from adaptive_apex.governance import adopt_authority as D1_MOD  # noqa: E402
 from adaptive_apex.governance import ruling_record as RR  # noqa: E402
 
 FIXED_SEEDS = (20261027, 406, 367)
+PRE_FOLD = "6f199556cbfe302003704d55df74ec5c0dc03767"      #: HEAD when the pre-registration was written
 WORLDS = 300
 RID, COMMIT = "r20261027-abc1234", "abc1234" + "0" * 33
 FOLDER = REPO / "artifacts" / "mc_cl406_adopt_negation"
@@ -92,10 +94,12 @@ def load_cl394():
 
 
 def load_head():
-    src = subprocess.run(["git", "show", "HEAD:adaptive_apex/governance/adopt_authority.py"], cwd=str(REPO),
+    # D0 is the PRE-FOLD module, pinned by commit: once the fold lands, HEAD's module IS D1, and a D0 read at
+    # HEAD would make I3 compare the fix with itself (the CL-394 gate's N5 lesson, addendum 919)
+    src = subprocess.run(["git", "show", f"{PRE_FOLD}:adaptive_apex/governance/adopt_authority.py"], cwd=str(REPO),
                          capture_output=True, env=git_env.scrubbed(), check=True).stdout
     mod = types.ModuleType("adopt_authority_head")
-    mod.__file__ = "HEAD:adaptive_apex/governance/adopt_authority.py"
+    mod.__file__ = f"{PRE_FOLD}:adaptive_apex/governance/adopt_authority.py"
     sys.modules[mod.__name__] = mod
     exec(compile(src, mod.__file__, "exec"), mod.__dict__)
     return mod
@@ -156,7 +160,7 @@ def _false(r, pos, want_pos):
 
 
 def arm_ledger(D0, D1):
-    led = subprocess.run(["git", "show", "HEAD:MILESTONE_LEDGER.md"], cwd=str(REPO), capture_output=True,
+    led = subprocess.run(["git", "show", f"{PRE_FOLD}:MILESTONE_LEDGER.md"], cwd=str(REPO), capture_output=True,
                          env=git_env.scrubbed(), check=True).stdout.decode("utf-8", errors="replace")
 
     def index(mod):
