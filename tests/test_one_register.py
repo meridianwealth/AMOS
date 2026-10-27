@@ -881,8 +881,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_BASELINE = 47~~   # 2026-10-26 by the F35 / CL-394 fold (prod-8a, addendum 919; CL-394 folded, no register row; CL-411 logged OPEN by prod-2f and CL-412 by prod-8a since the pin) MEASURED with tools/ratchet_pin.py at vault 67a79c1
 #: ~~UNFOLDED_CL_VAULT = "67a79c1ba8eeb0c1001775730699e80da1552e65"~~   # its pin, struck 2026-10-26 by the F93 / CL-398 fold below
 #: ~~UNFOLDED_CL_BASELINE = 46~~   # 2026-10-26 by the F93 / CL-398 fold (prod-7a, addendum 921; -1: CL-398 folded onto L86 CR-FX-CONVERSION, RULED 920) MEASURED with tools/ratchet_pin.py at vault 2a07b06: left CL-398, arrived none
-UNFOLDED_CL_BASELINE = 46   # 2026-10-27 by the F109 / CL-406 + CL-407 fold (prod-c5; -2 +2: CL-406 and CL-407 folded onto L85 CR-ADOPT-AUTHORITY; CL-413 logged OPEN by this fold into F35, CL-414 logged OPEN by prod-2f) MEASURED with tools/ratchet_pin.py at vault 8c9ce65: left CL-406, CL-407, arrived CL-413, CL-414
-UNFOLDED_CL_VAULT = "8c9ce6514883a54e0eb0dda2585e92d3f3838c43"
+#: ~~UNFOLDED_CL_BASELINE = 46~~   # 2026-10-27 by the F109 / CL-406 + CL-407 fold (prod-c5; -2 +2: CL-406 and CL-407 folded onto L85 CR-ADOPT-AUTHORITY; CL-413 logged OPEN by this fold into F35, CL-414 logged OPEN by prod-2f) MEASURED with tools/ratchet_pin.py at vault 8c9ce65: left CL-406, CL-407, arrived CL-413, CL-414
+#: ~~UNFOLDED_CL_VAULT = "8c9ce6514883a54e0eb0dda2585e92d3f3838c43"~~   # its pin, struck 2026-10-27 by the F58 / CL-404 fold below
+UNFOLDED_CL_BASELINE = 45   # 2026-10-27 by the F58 / CL-404 fold (prod-2f, addendum 924; -1: CL-404 folded onto L52 CR-LIVE-STORES) MEASURED with tools/ratchet_pin.py at vault 6766b4b, counting HEAD's FOLDED_CL_IDS plus "404": left CL-404, arrived none (the working copy then also carried prod-8a's uncommitted "410", not counted here)
+UNFOLDED_CL_VAULT = "6766b4bfe5a2cdc1811db43ccf9b6a91a351d70b"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1753,6 +1755,7 @@ FOLDED_CL_IDS = frozenset({
     "398",    # L86 CR-FX-CONVERSION - the Kraken account holds GBP; a USD-quoted pair's buy pays Kraken's FX-pair taker rate, 20 bps, a floor (F93, prod-7a, RULED 920, folded in addendum 921)
     "395",    # L40 CR-FORWARD-JUDGE - the ruled void list reaches every reader that acts on the tester registry; T2 refuses a void id before pooling (F50 / CL-395, prod-18, 2026-10-26)
     "393",    # L85 CR-ADOPT-AUTHORITY - the receipt chain's append holds one lock from verify to fsync; append_once receipts an event once (F113 / CL-393, prod-2f, 2026-10-26)
+    "404",    # L52 CR-LIVE-STORES - the receipt chain is a live store, untracked and snapshotted; its anchor ships off by the gate's rule (F58 / CL-404, prod-2f, 2026-10-27)
     "46",     # L87 CR-PREMIUM-AND-BUCKET-ROUTE - the quota look goes to the least-looked undecided member (F15, addendum 892)
     "74",     # L87 CR-PREMIUM-AND-BUCKET-ROUTE - a premium the sweep finds is nominated on the development window and judged as a hold (F15, addendum 892)
     "75",     # L87 CR-PREMIUM-AND-BUCKET-ROUTE - the bucket verdict, valid at 750 bars from N 6 to 184 (F15, addendum 892)

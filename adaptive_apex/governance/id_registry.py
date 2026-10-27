@@ -1993,6 +1993,10 @@ CL_DISPOSITION: dict = {
     # chain's append holds one lock from verify to fsync and the backfill
     # receipts each event once under it (34c5785)
     "393": "CR-ADOPT-AUTHORITY",
+    # F58 (2026-10-27, prod-2f, addendum 924): CL-404 FIXED - the receipt chain
+    # is a live store (D), untracked, ignored and snapshotted; an out-of-tree
+    # anchor that heals a rewind ships off by the gate's rule (954b3e7)
+    "404": "CR-LIVE-STORES",
     # F50 (2026-10-26, prod-18): CL-395 FIXED - one registry reader applies the
     # ruled void list; T2 refuses a void id before pooling; a census holds every
     # reader (db63e00)
