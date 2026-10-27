@@ -149,7 +149,7 @@ CLUSTERS = (
                   "no per-strategy depth requirement is composed, and the "
                   "four ruled shortfall remedies exist as a string tuple "
                   "nothing reads",
-        rows=("39", "40", "41", "54", "308"),
+        rows=("39", "40", "41", "54", "308", "415"),
         files=("adaptive_apex/research/data_gate.py",
                "adaptive_apex/compliance/shortlist.py",
                "data/loop_state/bg_data_gate.json"),
@@ -330,7 +330,7 @@ CLUSTERS = (
                   "in volume and have never reached a gate, and a timestamp "
                   "the estate minted itself is used where the DATA's own time "
                   "is owed (estate-wide, three loops)",
-        rows=("10", "16", "66", "72", "214", "327", "410"),
+        rows=("10", "16", "66", "72", "214", "327", "410", "416"),
         files=("adaptive_apex/data_vendors/market_data.py",
                "adaptive_apex/data_vendors/http_client.py",
                "adaptive_apex/data_vendors/response_taxonomy.py",
@@ -485,7 +485,7 @@ CLUSTERS = (
                   "through a YAML dumper and destroys every comment, and a "
                   "determinism test asserts exclusive ownership of a SHARED "
                   "global counter",
-        rows=("85", "86", "102", "112", "156", "201", "204", "215", "218", "233", "234", "236", "244", "288", "289", "290", "357", "358", "365", "366", "370", "371", "383", "391", "392"),
+        rows=("85", "86", "102", "112", "156", "201", "204", "215", "218", "233", "234", "236", "244", "288", "289", "290", "357", "358", "365", "366", "370", "371", "383", "391", "392", "417"),
         files=("adaptive_apex/governance/import_closure.py",
                "scripts/ibkr_probe_prepare.py",
                "adaptive_apex/reporting/l_emitter.py",
@@ -1374,7 +1374,7 @@ CLUSTERS = (
     Cluster(
         key="F117-STAGE-CENSUS-RECEIPTS",
         mechanism="the loop-learning stage census's excluded folders contradict the live-store classification, so a store a loop fills is outside the census",
-        rows=("414",),
+        rows=("414", "418"),
         files=("adaptive_apex/health/loop_stages.py",),
         tier=3,
         note="found by F58 / CL-404 (2026-10-27). Removing receipts from EXCLUDED_DATA_DIRS moves H32 stage-3 grading for the tester and executor: measure the before and after on the live ledgers first",

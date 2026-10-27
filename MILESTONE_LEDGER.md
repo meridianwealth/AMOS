@@ -90857,3 +90857,93 @@ FILES: `adaptive_apex/governance/adopt_authority.py`, `tests/test_adopt_authorit
   - `tests/test_f58_live_stores.py` `test_no_live_store_is_tracked_once_the_act_has_landed`: names the receipt chain's own live file, which is prod-2f's open CL-404. This fold touched no `data/` path.
   - `tests/test_health_loop_stages.py` `test_live_the_three_loops_derive_and_read_each_other`: a DECLARED live-state test (`tests/live_state_tests.json`, reads `data/`). Measured: `loop_stages.derive` reads the tester's observer read of `bg_progress.jsonl` as absent in a clean worktree of `d5e289a` AND of the pre-fold `6f199556`, and with HEAD's `live_stores.py` swapped in. So the verdict moved with live content, not with code. It is reproducible alone, and its owner is the F106 live lane, not this fold.
 - The baseline's `test_daemon_manager`, `test_health_nightly_smoke` and `test_id_registry` failures (timing, and MemoryError under concurrent suites) passed in this run.
+
+## Addendum 925 — F106 `SEALED-SUITE`: CL-411 and CL-412 FIXED and folded onto L84 `CR-SEALED-SUITE` — **the fired tripwire was the test's own mislabel, not the guard; and the sealed hermetic lane's 115 "environment" failures were, in part, manufactured by F106's own runner** (session adaptive-apex-oneclick-prod-18, handed F106 by Hussain in session; 2026-10-27)
+
+**The hand.** F106-SEALED-SUITE, re-handed to its first fold's author by Hussain in session. prod-2f confirmed it held neither row (its addendum-919 naming was a previous session's). Two open rows: CL-411 and CL-412.
+
+**CL-412: the defect claim, routed (R4), and it does not survive as stated.** The row reads the tripwire `test_gaps_longer_than_one_day_exist_although_none_has_carried_a_decision` as reporting an event, and asks whether the guard dropped S-BG-7669's order ("Not measured").
+- Step 2, the failing thing's own docstring: "If this starts failing, a pending decision HAS crossed a gap and the guard above is what stopped it."
+- Step 5, the store that records what happened (`data/tester/t1_state.jsonl` against `data/cache/CHFSGD_FOREX_daily.csv`; evidence@4a9892de6f0a), answers it:
+  - the `exit` was decided after 2026-10-14;
+  - the next row processed 10-15, 10-16, 10-18 and 10-19;
+  - 10-15 IS the series bar after 10-14, so by `t1_paper._carried_is_stale` the decision was fresh;
+  - it filled once (`trades_this_step: 1`) and no `pending_expired` was written.
+- **The guard was right, and both of the tripwire's readings were wrong.** The 5-day gap was between tester CYCLES, which is the guard's own documented non-cause ("a day-based rule ... would wrongly reject a daily strategy resuming after a weekend"). And the guard stopped nothing.
+- Over the whole state: **17 carried decisions, 17 FRESH_CONSUMED, 0 expired, 0 violations, 0 unreadable.**
+
+**CL-411: the row names the wrong store.**
+- `build_l` returns None only when the CHARTER contract is absent (`l_emitter.py`: "charter absent: nothing to emit into"). The charter is the sibling repository, not `data/`.
+- MEASURED: HEAD's test failed `assert (None is not None)` in the live tree with only `APEX_CHARTER_ROOT` pointed at an absent folder, and passed with the charter present.
+- **Why F106's manifest missed it is the real gap.** CL-378 declared a test live-state when its outcome differed between two roots. The charter lies outside both, so it never differed. My CL-378 note filed 113 such failures as "the hermetic lane's blind spot ... not this build's to fix", with nothing ratcheting them.
+- Two sealed samples at HEAD (5621ae8: 10,443 collected, 115 failed; ded4a04: 108) classified that residue. 12 failures were manufactured by F106's OWN runner:
+  - 9 by a child store guard rooted at the child's cwd, so an executor test's child had its own temporary estate refused;
+  - 3 by the guard importing the `adaptive_apex` package into every child, so a test's own temporary package could not load (reproduced).
+- About 31 more were a missing `.git` that an export can carry. 63 were live-store and charter readers the two-root method cannot declare by construction.
+
+**Graded research** (`research/R-CL411-CL412-sealed-suite-residue.md`):
+- **Decided on A:** Gruber et al. (ICST 2021), "28% were caused by test infrastructure problems", the class CL-411 belongs to.
+- **Shaped by A:** Paine et al. (J. Hosp. Med. 2016), "Two studies showed relationships between high alarm exposure and longer nurse response time". The same review argues the other way: "evidence supporting the concept of alarm fatigue is emerging".
+- **The contrary that kept the check:** Breck et al. (2017), live-data invariants are worth keeping. So the tripwire is REPLACED, never deleted.
+- **B:** the Google SRE book ("Every page should be actionable") and SE@Google (hermetic tests), the latter being why CL-411's test plants its charter instead of being declared.
+
+**Built (repo fac591de).**
+- `adaptive_apex/testing/pending_carry.py`, new.
+  - One event per decision carried across a call, and one verdict per event against the series: FRESH_CONSUMED, EXPIRED_STALE, MISSED_STALE, WRONG_EXPIRY, VANISHED, UNVERIFIABLE. The last three before UNVERIFIABLE are violations, and UNVERIFIABLE is never a pass.
+  - An expiry's own `last_in_series: False` is the witness for a window-only drop.
+  - It reads the cache read-only with shared reads, and resolves the symbol as `scripts/t1_paper_run.py` does.
+  - The tripwire is replaced by function identity in `tests/test_pending_expiry.py` (`test_every_carried_decision_in_the_live_state_was_handled_by_the_guards_own_rule`).
+- `adaptive_apex/governance/sealed_suite.py`:
+  - `carry_history`: a `git_env.private_clone` with HEAD detached at the exported commit, `core.autocrlf`, and `legend/` skip-worktree. The record carries `clean`.
+  - The child guard guards the LANE's stores (`suite_store_guard.ENV_LANE_ROOTS`, read only by `child_bootstrap`).
+  - The guard modules are compiled from the export and registered under their own names, never binding `adaptive_apex`.
+- `tools/sealed_suite.py` prints every hermetic failure and exits 3.
+- CL-411's test plants a charter and an estate root.
+- `tests/live_state_tests.json` declares 10 charter-reading functions (54 tests with parameters), 3 targeting-table readers and the `f58` live-tree test. The CL-412 entry is re-pointed.
+- A dated correction is appended to `research/R-CL378-sealed-suite.md`.
+
+**Measured, and four of my own designs refuted by running them.**
+- The first child-root fix (a global `AMOS_SUITE_STORE_ROOTS`) broke 2 tests.
+- My shadowing hypothesis was refuted by a minimal reproduction.
+- A private-NAME loader broke 15 guard and fence tests, which need one module and one state.
+- Text-mode stdin wrote CRLF into `update-index --stdin` and matched nothing.
+
+**Proof commits** (dangling, private index, no ref moved). Hermetic failures read 115 at HEAD, then 11 at 93d4e619, 22 at 7acd139e (the refuted loader), and **9 at d9e2930f**:
+- 5 read the committed vault where the working copy differs;
+- the nine-note R24 red;
+- CL-417;
+- `import_closure` (any in-process guard is loaded);
+- `test_git_env_census`, a peer's newly committed test the export's history made visible, fixed by its author at 86a94f9.
+
+**Simulated.** `scripts/mc_cl412_carried_decisions.py` runs the real `step_paper`, pre-registered (sha1 a431e962 on LF, with Amendment 1).
+- Healthy GREEN 21 of 21 on seeds 20261027, 412 and 106, and 7 of 7 on fresh seeds 7, 1027 and 31.
+- No-guard, expire-always, wall-clock, vanish and the old predicate as the reader all read RED.
+- The old tripwire's predicate alarms on 86–90% of violation-free worlds.
+- **I2 failed as first registered** (117/133, 90/108, 106/122). Every miss was a window-only drop whose fill bar was the true successor, which a store-only reader cannot see. Amendment 1 is post-hoc and dated: I2' grades against the series and is confirmed on the fresh seeds (108/108, 94/94, 99/99), and I8 counts the shape (17–33 a seed).
+
+**R3.** CL-411's gap is "the hermetic lane reads a failure no code change caused". Fixing the one test would close the check and leave the class open. What the build does beyond the check: history carried, the runner's three perturbations fixed, the residue declared or named, and the lane made loud. CL-412's gap is that the guard's live behaviour had no check at all. The tripwire could not tell a missed stale order from a fresh fill. **Nothing about a scenario or a ruled threshold changed.** The tripwire is a unit test whose own label was refuted by the store, and the replacement asserts strictly more. No scenario module reads these tests, so there is nothing to re-score.
+
+**Logged through the door:**
+- **CL-417** (F22, K05, OPEN, owned by this session pending a re-hand): the write fence refuses `\\localhost\c$` spellings of its own root.
+- **CL-418** (F117, K05, OPEN, owned by prod-2f): the stage census lost an observer read in the sealed live lane, a regression between fbbb87c4 and e06d997b. prod-2f located it as CL-404's import anchor and fixed it at 86a94f9.
+
+prod-8a's CL-415 and CL-416 are carried in the vault and fault-class commits at their request.
+
+RULINGS: none asked; none self-resolved. No number in a decision path moved, the money path is untouched, and the replaced test asserts more than the one it replaces.
+
+LEFTOVERS:
+- `id_registry` (2) and `one_register` (3) fail in gate mode: the COMMITTED vault's build order issues ids the registry does not describe, while the working vault carries another session's uncommitted build-order edit — `LIMIT — two owners disagree at HEAD; the uncommitted edit is not this session's`
+- the nine research notes without legs — `LIMIT — carried red since 909`
+- the write fence refuses an admin-share spelling of its own root — `CL-417`
+- the stage census lost an observer read in the sealed live lane — `CL-418`
+- an import-closure measurement inside a sealed lane sees the guard modules — `LIMIT — any in-process guard is loaded; stated in guard_source`
+- a test's `write_fence.arm/disarm` re-points the lane's fence for its worker — `LIMIT — one module, one state, as under CL-378; stated in guard_source`
+- the sealed live lane fails `claude_md`'s `legend/` and vault paths, `l_metamorphic`'s cadence writer and the chaos test's vault parameter — `LIMIT — the live lane's environment (an export, a committed vault copy, the fence); named in the research note`
+- `test_f58_live_stores`'s default-monitor test passes only in the working tree itself — `LIMIT — declared live-state, its entry says so`
+- the carried-decision reader cannot see the engine's window — `LIMIT — measured by the gate's I8, 17 to 33 a seed; stated in pending_carry`
+- the reader grades against the cache as it is now, not the window the engine was handed — `LIMIT — stated in pending_carry`
+- the live state holds 17 carried decisions and none stale, so the catching direction is graded in simulation only — `LIMIT — small N, stated`
+
+SUITE: before the first edit, at 6f199556 (parallel `-n 16`): **10,530 collected, 10,519 passed, 3 failed, 8 skipped**. The failures: `test_r24_proposal_legs` (the nine notes), `test_pending_expiry` (CL-412 itself) and `test_health_nightly_smoke` (its 840 s timeout under load). After: in the dated note below.
+
+FILES: `adaptive_apex/testing/pending_carry.py`, `tests/test_pending_carry.py`, `scripts/mc_cl412_carried_decisions.py`, the gate's pre-registration and record under `artifacts/`, `research/R-CL411-CL412-sealed-suite-residue.md`, `research/R-CL378-sealed-suite.md`, `tests/test_pending_expiry.py`, `tests/test_command_executor.py`, `tests/live_state_tests.json`, `adaptive_apex/governance/sealed_suite.py`, `adaptive_apex/governance/suite_store_guard.py`, `tests/test_suite_store_guard.py`, `tools/sealed_suite.py`, `tests/test_sealed_suite_residue.py`, `tools/fold_pending/F106b_residue_vault.py` (repo fac591de); the fold's files in the dated note below.

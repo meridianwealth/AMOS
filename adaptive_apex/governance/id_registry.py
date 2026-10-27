@@ -1997,6 +1997,13 @@ CL_DISPOSITION: dict = {
     # is a live store (D), untracked, ignored and snapshotted; an out-of-tree
     # anchor that heals a rewind ships off by the gate's rule (954b3e7)
     "404": "CR-LIVE-STORES",
+    # F106 (2026-10-27, prod-18, addendum 925): CL-411 FIXED - the test plants
+    # its charter; the sealed hermetic lane carries history, guards the lane's
+    # stores in children and names every failure (fac591de). CL-412 FIXED - the
+    # tripwire's label was refuted by the store; a per-event check of the
+    # guard's own rule replaces it (fac591de)
+    "411": "CR-SEALED-SUITE",
+    "412": "CR-SEALED-SUITE",
     # F50 (2026-10-26, prod-18): CL-395 FIXED - one registry reader applies the
     # ruled void list; T2 refuses a void id before pooling; a census holds every
     # reader (db63e00)

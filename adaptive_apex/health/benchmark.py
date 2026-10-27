@@ -1046,6 +1046,18 @@ FAULT_CLASS: Dict[str, str] = {
     # loop_stages' excluded folders call the receipts folder not a ledger;
     # live_stores reads the chain a live store (CL-404)
     "CL-414": "K05",
+    # the same symbol's daily and 1h files are two owners of its returns that
+    # disagree outright (F14 CL-410 station 1)
+    "CL-415": "K05",
+    # decision-path joins read the vendor's stamp where the trading day the
+    # bar summarises is owed (F14 CL-410)
+    "CL-416": "K11",
+    # CL fence UNC: write_fence's string normalisation and suite_store_guard's
+    # file identity disagree on one path
+    "CL-417": "K05",
+    # the stage census reads one observer set in the working tree and another
+    # in a sealed export of the same code
+    "CL-418": "K05",
     # the paper-test decision log holds rows no paper run made: test rows and
     # run rows in one record (CL-378 polluter census)
     "CL-386": "K05",
