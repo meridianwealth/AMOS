@@ -90858,6 +90858,110 @@ FILES: `adaptive_apex/governance/adopt_authority.py`, `tests/test_adopt_authorit
   - `tests/test_health_loop_stages.py` `test_live_the_three_loops_derive_and_read_each_other`: a DECLARED live-state test (`tests/live_state_tests.json`, reads `data/`). Measured: `loop_stages.derive` reads the tester's observer read of `bg_progress.jsonl` as absent in a clean worktree of `d5e289a` AND of the pre-fold `6f199556`, and with HEAD's `live_stores.py` swapped in. So the verdict moved with live content, not with code. It is reproducible alone, and its owner is the F106 live lane, not this fold.
 - The baseline's `test_daemon_manager`, `test_health_nightly_smoke` and `test_id_registry` failures (timing, and MemoryError under concurrent suites) passed in this run.
 
+## Addendum 924 — F58 `TRACKED-LIVE-STORES`: CL-404 FIXED and folded onto L52 `CR-LIVE-STORES` — **the receipt chain is a live store and has left git; a rewound chain still verifies, so an out-of-tree anchor that heals a rewind is built, and ships OFF because the pre-registered rule says so** (session adaptive-apex-oneclick-prod-2f; 2026-10-27)
+
+**The gap (R3).** `data/receipts/chain.jsonl` sat in a census FIXTURE folder (`live_stores.FIXTURE_DIRS` holds "receipts"), so it read F and stayed tracked while three writers append to it. Station 1 re-verified the row:
+- HEAD held 10 rows and the tree 18.
+- The nightly `ARCH.live_store_drift` read AMBER on the chain on 2026-10-25, 26 and 27. Detection worked, and nothing acted on it.
+- The chain's git history includes `fb81af0` (CL-358's "base", 15 rows) and its repair `dd25f057`, which rewound HEAD's copy to 10.
+
+A second gap the row does not name: **a rewound chain still verifies**, because `receipts.verify` walks from GENESIS and every prefix of a valid chain is valid. Measured on the live chain by truncating a copy and running the REAL backfill:
+- a rewind to 9 rows or fewer loses both `run` receipts for good, changes 11 receipt ids, and leaves 3 cited ids dangling (`data/runs/runs.jsonl` 2, `data/health/adversarial_runs.jsonl` 1);
+- at 10 rows or more, deterministic replay heals it.
+
+**The build (954b3e7).**
+- **Untracked** through the ruled CL-167 act (`safe_commit --untrack`; the file stays on disk, 18 rows); **ignored** (one line added to the generated block); and **read D** in `live_stores.AFTER_CENSUS`, from its writers. This is R-CL404-1, self-resolved and PROVISIONAL, below. The census and its agreement test are untouched: `census_class` still reads F.
+- **`live_stores.on_disk` walks a fixture folder holding a live store.** It pruned every fixture folder, so a reclassified chain would still have been absent from the snapshot worklist, the ignore block and the `lost` record. Plant `skip-fixture-walk` RED.
+- **The chain's first evidence snapshot:** evidence@fca0980a5d7a (`data/receipts/chain.jsonl`, 18 rows, class D).
+- **`adaptive_apex/reporting/receipts.py`: an out-of-tree anchor.** A mirror under git's common directory (`live_stores.home`), written FIRST, under the chain's own lock.
+  - It heals a chain that is a strict byte prefix of the mirror, which covers a rewind or a deletion.
+  - It catches up a mirror that missed a write.
+  - It refuses a divergence and a chain the newest evidence snapshot outgrows when the mirror is missing (the literature's E3).
+  - It trims a torn mirror tail, and logs every act beside the mirror.
+  - `tools/receipt_anchor.py` gives `status` and `accept` (a logged person's act).
+  - A chain outside a live tree (a test root, an estate copy carrying its private clone) is UNANCHORED.
+  - **`HEAL_POLICY` ships "off"** (below).
+- `scripts/receipt_events.py` returns a refusal in words; the tester loop swallowed the raise.
+
+**The gate**, `scripts/mc_cl404_receipt_chain_anchor.py`, drives the REAL module and backfill through paired worlds. Arms: T tracked, U untracked only, R refuse, H heal. It was pre-registered before its first run, with four dated amendments (`artifacts/mc_cl404_receipt_chain_anchor/preregistration.md`). Six records were kept, every one RED as written:
+- **Run 1** (`gate_seeds_20261027_404_7.json`, chain written first): H1 failed 24 of 300 even worlds. A writer killed between the two fsyncs left a row the mirror lacked, and a rewind healed it away; this is Memoir's hazard. Amendment 3 (mirror first) was pre-registered before it was coded.
+- **Run 2, fresh seeds** (`gate_seeds_20261028_4041_77.json`) and **fixed seeds** (`_r2`): H1 failed 28 and 24 of 300. **By trace, every cited receipt missing at a step's end was back at the next step's end.** The failures are rewinds on a world's last step, read from the raw disk before any sync can run. H1 reads "not on the final chain". No local design passes that without a git hook that does not exist (githooks: post-checkout only; nothing for reset, clean or stash).
+- **Amendment 4's descriptive measures** (`_a4` records, 600 even worlds), receipts lost for good, on neither chain nor mirror:
+  - H: 0, and 0 still dangling after one more sync;
+  - U: 6,790 (every world);
+  - T: 5,455;
+  - R: 0, but 358 worlds still dangling, because it refuses.
+- **Held in every run:** H2 (0 invented rows), H3 (0 false refusals for H), H4 (a divergence is refused, never healed over), H5 (0 session commits carry loop rows; T carried 2,389 to 2,518). H's downtime was below R's in 1,799 of 1,800 paired worlds (p ≈ 2e-181).
+- **R wedges under the mirror-first order:** 5,264 refusals of chains that had lost nothing. This is Memoir's wedge, reproduced.
+- **Plants RED:** `no-anchor` (H1), `heal-overwrites` (H4), `auto-accept` (H1), `refuse-everything` (H3), `skip-fixture-walk`.
+- **CL-393's gate re-run GREEN** on the new append (I1–I7).
+- **D1, applied as written:** H is not adopted, and its fallback ships U. Hence `HEAL_POLICY = "off"`, pinned by `test_the_shipped_policy_is_off_by_the_preregistered_rule`.
+
+**Research**, `research/R-CL404-receipt-chain-store.md` (R-24's three legs and its Agreement line conform):
+- Schneier & Kelsey 1999 (A): truncation is detectable only against a commitment held elsewhere.
+- Crosby & Wallach 2009 (A): "Tamper-evidence requires auditing".
+- RFC 9162 (A): the client keeps the previous signed head.
+- Ma & Tsudik 2008 (A): the truncation attack.
+- Parno et al. 2011, Memoir (A): the write-order crash and the wedge.
+- Matetic et al. 2017, ROTE (A): a single platform cannot prevent rollback. This is the stated limit: a same-account actor rewinds chain and mirror together.
+- git documentation (A): ignored files are silently overwritten on switch; `clean -x` and `stash --all` delete them.
+- Argues the other way: Willison 2020 and Hammant 2018 (C, git history as the record for changing data). The strongest form, that a committed state survives working-tree destruction, is answered by the evidence branch only to its newest snapshot.
+
+**Tests.** `tests/test_cl404_receipt_chain_store.py`: 21, new. `tests/test_receipts_chain.py`, `tests/test_receipts_chain_lock.py`, `tests/test_builder_track_stores.py` and `tests/test_command_executor.py` are unchanged and passing. `tests/test_f58_live_stores.py` `test_no_live_store_is_tracked_once_the_act_has_landed` failed before the untrack landed, as it should, and passes after.
+
+**Fold.** `CL_DISPOSITION["404"] = "CR-LIVE-STORES"` (row L52, F58's other six rows' owner); `FOLDED_CL_IDS` gains "404". The vault cell and `UNFOLDED_CL_BASELINE`, MEASURED with `tools/ratchet_pin.py`, are in the commits named in this addendum's closing note. F58 has no open row left.
+
+**Logged through the door** (vault 2dd0d73, repo 3696b46; owned by this session, OPEN): **CL-414**, into new F117-STAGE-CENSUS-RECEIPTS, K05. `adaptive_apex/health/loop_stages.py` `EXCLUDED_DATA_DIRS` holds "receipts" as "not ledgers any loop fills", while the tester and the executor fill the chain there: the same misreading in a second reader, R4 (a).
+
+**R3 re-score:** no scenario module reads the receipt chain or the live-store classes; nothing to re-score.
+
+RULINGS: R-CL404-1 self-resolved, PROVISIONAL — the receipt chain is class D under the CL-167 ruling's own words ("the live record files stop being tracked by git"), read from its writers in AFTER_CENSUS as R-CL237-1 read ask_plants; IN FORCE, AWAITING PRESENTATION, sent to amos-assistant with its break test. R-CL404-2 raised for Hussain, recommended YES, not self-resolved — set `HEAL_POLICY = "heal"`; the gate's H1 is unsatisfiable by any local design as worded, and whether H1 should read after the next sync is raised beside it as a separate question about the check, never changed in this act (R3).
+
+LEFTOVERS:
+- the anchor ships off, so a rewind of the chain still costs receipts until R-CL404-2 is ruled — `LIMIT — R-CL404-2, Hussain's`
+- whether the gate's H1 should be read after the next sync rather than at the world's end — `LIMIT — raised with R-CL404-2, a question about the check`
+- the standing loops run a release built before this fold, so neither the untrack's effect on their code nor the anchor reaches them until a release from a commit holding 954b3e7 is adopted — `LIMIT — the adopt is Hussain's, by the release route`
+- the loop-learning stage census excludes the receipts folder — `CL-414`
+- nothing alerts when the chain stops verifying — `CL-405`
+- a same-account actor can rewind the chain and its mirror together — `LIMIT — ROTE; only an off-machine head would see it`
+- data/health/assignments_health.json reads UNCLASSIFIED in tonight's drift receipt, and data/tester/t2_status.json reads behind its snapshot (named, not cited); neither is this fold's — `LIMIT — read, not routed; named to amos-assistant`
+
+FILES: `adaptive_apex/reporting/receipts.py`, `adaptive_apex/governance/live_stores.py`, `adaptive_apex/governance/gate_report.py`, `scripts/receipt_events.py`, `tools/receipt_anchor.py`, `.gitignore`, `tests/test_cl404_receipt_chain_store.py`, `scripts/mc_cl404_receipt_chain_anchor.py`, `research/R-CL404-receipt-chain-store.md`, `artifacts/mc_cl404_receipt_chain_anchor/preregistration.md`, `artifacts/mc_cl404_receipt_chain_anchor/gate_seeds_20261027_404_7.json`, `artifacts/mc_cl404_receipt_chain_anchor/gate_seeds_20261027_404_7_r2.json`, `artifacts/mc_cl404_receipt_chain_anchor/gate_seeds_20261028_4041_77.json`, `artifacts/mc_cl404_receipt_chain_anchor/gate_seeds_20261028_4041_77_a4.json`, `artifacts/mc_cl404_receipt_chain_anchor/gate_seeds_20261027_404_7_a4.json`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`; vault `05-build/open-items.md`.
+
+*Dated note 2026-10-27 (session adaptive-apex-oneclick-prod-2f, the close of this addendum):*
+
+- **Commits.**
+  - Build 954b3e7, with the chain untracked; the shared index carries no entry and the file stays on disk, 18 rows.
+  - Fold e06d997: `CL_DISPOSITION["404"]`, `FOLDED_CL_IDS` "404", and `UNFOLDED_CL_BASELINE` 46 -> 45 MEASURED at vault 6766b4b, counting HEAD's set plus "404" (left CL-404, arrived none). prod-8a's uncommitted "410" stayed in the working copy and is not counted.
+  - Vault cell 6766b4b. CL-414 in repo 3696b46 and vault 2dd0d73. First snapshot evidence@fca0980a5d7a.
+- **A regression of this fold, found by its own final suite and fixed in 86a94f9.**
+  - The failure: `tests/test_health_loop_stages.py` `test_live_the_three_loops_derive_and_read_each_other`. `health/loop_stages.py` derives each loop's reads from its import closure, and the anchor imported `live_stores` (whose `GUARDED` table spells the creation loop's dedup stores) and `evidence_snapshot` (which imports it). So the tester read as LEARNING from `bg_progress.jsonl`.
+  - The fix does not touch the check (R3). The git-location helpers MOVED byte for byte to a new store-free `adaptive_apex/governance/live_tree.py`, which `live_stores` re-imports under the same names. `evidence_snapshot.newest` and `manifest` delegate to its two evidence readers, so nothing is duplicated. `receipts` reads only `live_tree`.
+  - In the same commit, the new test's git call names `git_env`. The git-env census reads that name, not an alias, and reads tracked files only, so it showed only after 954b3e7. Edited by function identity, 21 collected before and after.
+  - The gate's worlds patch `_snapshot_rows` and the anchor location, so no record moves and the gate was not re-run.
+  - prod-18 found the same two in the sealed suite and logged the first as **CL-418** (F117, vault 4656da8).
+- **Suite, full, parallel `-n 16`, with the l_metamorphic byte-identity test deselected and run serially (it passed every time).**
+  - Before the first edit: 10,529 collected, 10,516 passed, 5 failed, 8 skipped. This file's edits landed while that run was in progress, so it is not a pure HEAD baseline.
+  - After 86a94f9: 10,669 collected, 10,658 passed, 3 failed, 8 skipped. The +140 collected are this fold's 21 tests and peers' tests that landed between the runs.
+  - Not this diff's:
+    - `tests/test_r24_proposal_legs.py`: nine notes, as in the baseline; this fold's note conforms.
+    - `tests/test_one_register.py` `test_every_register_id_a_fault_disposition_names_is_a_live_register_row` and `test_a_planted_unfolded_fault_is_caught`: both read prod-8a's uncommitted "410" in the working copy. The file passed 19 of 19 at HEAD plus this fold's blobs in a throwaway worktree.
+  - The baseline's other three, also not this diff's:
+    - `tests/test_pending_expiry.py`: its test was removed from the file by prod-18's F106 work.
+    - The l_emitter chaos and metamorphic tests: both pass alone, and failed only under the 16-worker load.
+    - `tests/test_health_nightly_smoke.py`: passed in both after-runs.
+  - `tools/known_failures.py` declared none.
+- **FILES, added by the follow-up:** `adaptive_apex/governance/live_tree.py`, `adaptive_apex/governance/evidence_snapshot.py`.
+
+- **CL-418 folded by this session** onto L52 `CR-LIVE-STORES` with CL-404, its cause.
+  - FIXED in 86a94f9, confirmed by prod-18 in the sealed live lane at 21e165f: 183 collected, 179 passed, the test passing; the 4 failures are the lane's known environment set.
+  - Vault cell 4cf385e. Repo 0d98d7f: `CL_DISPOSITION["418"]`, `FOLDED_CL_IDS` "418", and `UNFOLDED_CL_BASELINE` re-pinned 47 -> 47 MEASURED at vault 4cf385e (left CL-418, arrived CL-419).
+- **Logged through the door, owned by this session, OPEN:** **CL-419** into F117, K05 (vault eaad775, repo 21e165f). `health/loop_stages.py` `derive` reads a module that only NAMES a loop's stores (a classification table) as a read of them, so an import alone moves a loop's `reads_learning`. This is the general mechanism CL-418 was one instance of. F117 now holds CL-414 and CL-419, both this session's, and CL-418, folded.
+
+LEFTOVERS:
+- a module that only names a loop's stores enters health/loop_stages.py's learning census as a read of them — `CL-419`
+- the loop-learning stage census excludes the receipts folder — `CL-414`
+
 ## Addendum 925 — F106 `SEALED-SUITE`: CL-411 and CL-412 FIXED and folded onto L84 `CR-SEALED-SUITE` — **the fired tripwire was the test's own mislabel, not the guard; and the sealed hermetic lane's 115 "environment" failures were, in part, manufactured by F106's own runner** (session adaptive-apex-oneclick-prod-18, handed F106 by Hussain in session; 2026-10-27)
 
 **The hand.** F106-SEALED-SUITE, re-handed to its first fold's author by Hussain in session. prod-2f confirmed it held neither row (its addendum-919 naming was a previous session's). Two open rows: CL-411 and CL-412.
