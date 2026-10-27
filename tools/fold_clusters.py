@@ -1374,7 +1374,7 @@ CLUSTERS = (
     Cluster(
         key="F117-STAGE-CENSUS-RECEIPTS",
         mechanism="the loop-learning stage census's excluded folders contradict the live-store classification, so a store a loop fills is outside the census",
-        rows=("414", "418"),
+        rows=("414", "418", "419"),
         files=("adaptive_apex/health/loop_stages.py",),
         tier=3,
         note="found by F58 / CL-404 (2026-10-27). Removing receipts from EXCLUDED_DATA_DIRS moves H32 stage-3 grading for the tester and executor: measure the before and after on the live ledgers first",

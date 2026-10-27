@@ -1058,6 +1058,8 @@ FAULT_CLASS: Dict[str, str] = {
     # the stage census reads one observer set in the working tree and another
     # in a sealed export of the same code
     "CL-418": "K05",
+    # loop_stages reads a store-name table as a read of the stores it names
+    "CL-419": "K05",
     # the paper-test decision log holds rows no paper run made: test rows and
     # run rows in one record (CL-378 polluter census)
     "CL-386": "K05",
