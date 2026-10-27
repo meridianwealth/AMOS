@@ -90792,3 +90792,57 @@ LEFTOVERS:
 - the Kraken account's balances were not read; the charge rests on the owner's statement that it holds GBP and no dollars — `LIMIT — ruled in 920; ROUTE_HELD reverts it in one word`
 
 FILES: `adaptive_apex/execution/account_conversion.py`, `adaptive_apex/execution/cost_registry.py`, `tests/test_f93_fx_conversion.py`, `scripts/mc_f93_fx_conversion.py`, `research/R-F93-fx-conversion-build.md`, `artifacts/mc_f93_fx_conversion/preregistration.md`, `artifacts/mc_f93_fx_conversion/run_r920_seed20261026.json`, `artifacts/mc_f93_fx_conversion/run_r920_seed7.json`, `artifacts/mc_f93_fx_conversion/run_r920_seed715403.json`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`; vault `05-build/open-items.md` (2a07b06).
+
+## Addendum 923 — F109 `ADOPT-AUTHORITY`: CL-406 and CL-407 FIXED and folded onto L85 `CR-ADOPT-AUTHORITY` — **the adopt authority reads negation through ONE reader, the clause reader, and its own `_NEG` guard is gone; the commit-prefix test no longer fails on a hash that begins with f** (session adaptive-apex-oneclick-prod-c5; F109 handed by Hussain in session; 2026-10-27)
+
+**Station 1 restated CL-406's figure, and the restatement is the finding.** The row put F109's guard at 1,507 false RULED of 3,000 held-out negatives (CL-394's gate, arm `F109`). That arm runs `_NEG` ALONE over raw segments. The adopt never did. `adopt_authority.addendum_rulings` takes its segments from `ruling_record.ruled_segments`, which since 55056fa applies the clause reader, and only THEN applied `_affirmed`. The composed path is CL-394's `UNION` arm: **0 false RULED, and 1,523 held-out false REFUSALS against the clause reader's 600.** The false-authorise harm the row names was already closed by CL-394. What remained was a second reader of one question that only ever refused real rulings (clause a: two owners, one question).
+
+**Measured on our own stores** (committed ledger at 6f199556, `git show`):
+- Of 140 RULINGS segments the clause reader accepts, `_NEG` refuses 0.
+- Over every ruled-by verb in every block the two disagree once: 888's "RULINGS: none asked — CL-367 was RULED by Hussain", which the clause reader's leading-none rule already refuses.
+- `ruled_index` with and without `_affirmed`: the same 96 ids and the same 131 addenda, with no newest ruling moved. **Removing it moves no live reading.**
+
+**Built (repo 5621ae8).**
+- CL-406: `_NEG`, `_VERB` and `_affirmed` are removed from `adaptive_apex/governance/adopt_authority.py`. `addendum_rulings` stands on the clause reader that `ruled_segments` and `note_rulings` apply, keeping `is_partial`. A comment says where the question now lives and why.
+- CL-407: `tests/test_adopt_authority.py`'s near-miss is `_near_miss(prefix)`. It replaces the first hex digit with a different one, so it can never be a prefix of its own commit. The function was edited by identity, keeping its name and assertions. A parametrised plant/twin covers all sixteen first digits with no git: the old construction reads AUTHORISED exactly on f, the helper UNBOUND on all sixteen. This is Luo et al. 2014's randomness class, "fails only when a ... random number that is generated is exactly 0", with f as the boundary value.
+
+**Simulated: GREEN, 5 of 5.** `scripts/mc_cl406_adopt_negation.py`, pre-registration `artifacts/mc_cl406_adopt_negation/preregistration.md` (sha1 f2e8bcd7c054457997074be5798a5b6969c64486), written before any code. D0 is HEAD's module from `git show` and D1 the working module, both read through `resolve` on blocks that name the release and carry a quote, with both tokens (the ruling id and `ADD-N`). Seeds 20261027, 406 and 367, 300 worlds per class per seed.
+- I1: D1 authorises no negative on the RULINGS route (CL-394's T and H) or on the dated-note route (NT and NH, new: the route CL-394's gate never drove through the adopt, which carries van Es et al.'s speculation class).
+- I2: nothing D0 authorises is lost.
+- I3: held-out false refusals go from 4,560 to 1,800, all in CL-394's named residual class `AFF_NEGCONTENT_COMMA`.
+- I4: the ledger index is identical.
+- I5: two runs are byte-identical.
+- A fresh seed (271828) is GREEN.
+- `--plant-open` (the clause reader blinded) is RED on I1 and I4, and its ledger arm shows `_NEG` WAS load-bearing before CL-394 (644's R-F42-3). `--plant-head` is RED on I3.
+- Record: `run_2026-10-27.json`.
+
+**Graded research** (`research/R-CL406-adopt-negation.md`). Decided on A:
+- Knight & Leveson 1986: same-kind readers are not independent.
+- Juergens et al. 2009: "nearly every second unintentionally inconsistent change to a clone leads to a fault".
+- Luo et al. 2014, for CL-407.
+
+Contrary A: Kapser & Godfrey 2008, 71% of clones can be beneficial, through replicate-and-specialize. Tested: the copy catches no case the original misses, on the ledger or in the simulation. Contrary B: Google Testing Blog 2016, re-run flaky tests. Rejected, because the cause is known and removable.
+
+**Tests.**
+- `tests/test_adopt_authority.py`: 38 collected and 38 passed before, 54 and 54 after.
+- `tests/test_cl406_adopt_negation.py`, new: 17 collected, 17 passed. It pins the retired regex verbatim as the plant, checks that the module holds no ruled-by reader of its own, and checks the gate record against its pre-registration.
+- `tests/test_one_register.py`: 19 collected, 19 passed.
+
+**Found on the way, logged through the door:** **CL-413** (F35, K00:design, vault e97f75f, repo 4ca6cca). `ruling_record.is_partial` searches the WHOLE RULINGS segment, so a partial word in ANOTHER sentence refuses a whole ruling. It refuses 10 segments on the committed ledger, and ADD-620, ADD-622 and ADD-623 resolve to no ruling. It is also why both gate arms refuse T's "no longer provisional" class. Logged into F35, whose mechanism it is. **UNASSIGNED in this window:** prod-8a, the cluster's last holder, is on F14 and asked that it not inherit silently.
+
+**Fold.**
+- CL-406 and CL-407: Status ~~OPEN~~ FIXED 2026-10-27 in 5621ae8, folded onto `CR-ADOPT-AUTHORITY` (row L85, vault 8c9ce65).
+- `CL_DISPOSITION["406"]` and `["407"]`; `FOLDED_CL_IDS` gains both.
+- `UNFOLDED_CL_BASELINE` 46 -> 46, MEASURED with `tools/ratchet_pin.py` at vault 8c9ce65 (left CL-406, CL-407; arrived CL-413, logged by this fold, and CL-414, logged by prod-2f); prod-7a's 46 pair struck.
+
+RULINGS: none asked of Hussain in this act. One self-resolved, PROVISIONAL, break-tested, IN FORCE AWAITING PRESENTATION, sent to amos-assistant: R-CL406-1. The adopt authority's negation reading is the clause reader's alone. Removing a refusal can only widen what authorises an adopt: measured, the widening is 0 on the ledger, and 2,760 held-out real rulings are regained with 0 negatives admitted on either route. One-word revert: restore `_affirmed` in `addendum_rulings` (the regex is pinned verbatim in the test). No HALT class.
+
+LEFTOVERS:
+- `is_partial` reads the whole segment, so a partial word in another sentence refuses a whole ruling — `CL-413`
+- the clause reader refuses a content negation within six words of the verb joined only by a comma (`AFF_NEGCONTENT_COMMA`, 1,800 held-out refusals) — `LIMIT — CL-394's stated fail-closed choice, pinned there by test_the_comma_residual_is_refused_and_named`
+- the gate reads template shapes; ledger text in a shape neither set contains is unmeasured — `LIMIT — I4 bounds today's committed record only`
+- the old `F109` arm in `scripts/mc_cl394_ruled_negation.py` still reproduces the retired guard — `LIMIT — a frozen comparison arm of prod-8a's gate, not a reader; it reads no adopt`
+
+SUITE: before the first edit, at 6f199556 (parallel `-n 16`; workers import at collection, so the run read pre-edit code, and my edit landed while it ran): **10,530 collected, 10,516 passed, 5 failed, 8 skipped, 1 error**. None is this fold's. `test_r24_proposal_legs` (the same nine notes, none mine; this fold's note conforms) and `test_pending_expiry` (CL-412) are the long-standing pair. `test_health_nightly_smoke` and the error in `tests/test_id_registry.py` both raised MemoryError under concurrent suites on this machine. `test_daemon_manager` `test_ensure_auto_restarts_on_source_change` read a restarted dummy loop not yet alive, a process-timing failure. `test_l_metamorphic` is CL-112's shared counter, run serially below. `tools/known_failures.py` declares none. After: in the dated note below, once the final run completes.
+
+FILES: `adaptive_apex/governance/adopt_authority.py`, `tests/test_adopt_authority.py`, `tests/test_cl406_adopt_negation.py`, `scripts/mc_cl406_adopt_negation.py`, `research/R-CL406-adopt-negation.md`, `artifacts/mc_cl406_adopt_negation/preregistration.md`, `artifacts/mc_cl406_adopt_negation/prereg_sha1.txt`, `artifacts/mc_cl406_adopt_negation/run_2026-10-27.json` (repo 5621ae8); `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py` (CL-413, repo 4ca6cca); `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`; vault `05-build/open-items.md` (e97f75f, 8c9ce65).

@@ -2014,6 +2014,11 @@ CL_DISPOSITION: dict = {
     # F35 (2026-10-26, prod-8a, addendum 919): CL-394 FIXED - the ruled-by reader
     # refuses a verb its own clause negates and a struck ruling (55056fa); no register row
     "394": FOLDED_DONE,
+    # F109 (2026-10-27, prod-c5): CL-406 FIXED - the adopt authority reads negation through the
+    # clause reader alone, its own _NEG guard removed; CL-407 FIXED - the commit-prefix test's
+    # near-miss differs in its first digit whatever that digit is (5621ae8)
+    "406": "CR-ADOPT-AUTHORITY",
+    "407": "CR-ADOPT-AUTHORITY",
 }
 
 

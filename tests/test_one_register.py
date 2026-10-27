@@ -880,8 +880,9 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "021f6cdb94c057a08213a39cb79fc9826c89e599"~~   # its pin, struck 2026-10-26 by the F35 / CL-394 fold below
 #: ~~UNFOLDED_CL_BASELINE = 47~~   # 2026-10-26 by the F35 / CL-394 fold (prod-8a, addendum 919; CL-394 folded, no register row; CL-411 logged OPEN by prod-2f and CL-412 by prod-8a since the pin) MEASURED with tools/ratchet_pin.py at vault 67a79c1
 #: ~~UNFOLDED_CL_VAULT = "67a79c1ba8eeb0c1001775730699e80da1552e65"~~   # its pin, struck 2026-10-26 by the F93 / CL-398 fold below
-UNFOLDED_CL_BASELINE = 46   # 2026-10-26 by the F93 / CL-398 fold (prod-7a, addendum 921; -1: CL-398 folded onto L86 CR-FX-CONVERSION, RULED 920) MEASURED with tools/ratchet_pin.py at vault 2a07b06: left CL-398, arrived none
-UNFOLDED_CL_VAULT = "2a07b060330620ff8cecd6946316952d1f296738"
+#: ~~UNFOLDED_CL_BASELINE = 46~~   # 2026-10-26 by the F93 / CL-398 fold (prod-7a, addendum 921; -1: CL-398 folded onto L86 CR-FX-CONVERSION, RULED 920) MEASURED with tools/ratchet_pin.py at vault 2a07b06: left CL-398, arrived none
+UNFOLDED_CL_BASELINE = 46   # 2026-10-27 by the F109 / CL-406 + CL-407 fold (prod-c5; -2 +2: CL-406 and CL-407 folded onto L85 CR-ADOPT-AUTHORITY; CL-413 logged OPEN by this fold into F35, CL-414 logged OPEN by prod-2f) MEASURED with tools/ratchet_pin.py at vault 8c9ce65: left CL-406, CL-407, arrived CL-413, CL-414
+UNFOLDED_CL_VAULT = "8c9ce6514883a54e0eb0dda2585e92d3f3838c43"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1758,6 +1759,8 @@ FOLDED_CL_IDS = frozenset({
     "396",    # L39 CR-GATES-CAN-FAIL - g4 accounts every held-book member once and names each unmeasured one (F02, ab651c3)
     "408",    # L39 CR-GATES-CAN-FAIL - one serializer persists g4 from every writer; the dead shrunk_pairs read is gone (F02, ab651c3)
     "394",    # F35 DONE (no register row) - the ruled-by reader refuses a verb its own clause negates and a struck ruling (prod-8a, addendum 919)
+    "406",    # L85 CR-ADOPT-AUTHORITY - the adopt authority reads negation through the clause reader alone; its own _NEG guard is gone (F109, prod-c5, 5621ae8)
+    "407",    # L85 CR-ADOPT-AUTHORITY - the commit-prefix test's near-miss differs from the commit in its first digit whatever that digit is (F109, prod-c5, 5621ae8)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
