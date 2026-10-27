@@ -887,8 +887,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "6766b4bfe5a2cdc1811db43ccf9b6a91a351d70b"~~   # its pin, struck 2026-10-27 by the F106 / CL-411 + CL-412 fold below
 #: ~~UNFOLDED_CL_BASELINE = 47~~   # 2026-10-27 by the F106 / CL-411 + CL-412 fold (prod-18, addendum 925; -2 +4: CL-411 and CL-412 folded onto L84 CR-SEALED-SUITE; CL-415 and CL-416 logged OPEN by prod-8a and carried in this session's vault commit, CL-417 logged OPEN by this fold into F22, CL-418 logged OPEN by this fold into F117) MEASURED with tools/ratchet_pin.py at vault 4656da8 in a throwaway worktree of HEAD-plus-mine, counting HEAD's FOLDED_CL_IDS plus "411" and "412" (prod-8a's uncommitted "410" in the working copy is not counted)
 #: ~~UNFOLDED_CL_VAULT = "4656da8b1c9f6e5be721bbac37917c3adfadbf21"~~   # its pin, struck 2026-10-27 by the F58 / CL-418 fold below
-UNFOLDED_CL_BASELINE = 47   # 2026-10-27 by the F58 / CL-418 fold (prod-2f, note under addendum 924; -1 +1: CL-418 folded onto L52 CR-LIVE-STORES, CL-419 logged OPEN by this fold into F117) MEASURED with tools/ratchet_pin.py at vault 4cf385e, counting HEAD's FOLDED_CL_IDS plus "418": left CL-418, arrived CL-419 (prod-8a's uncommitted "410" not counted)
-UNFOLDED_CL_VAULT = "4cf385e60c743228ad97381a4b144096fed14264"
+#: ~~UNFOLDED_CL_BASELINE = 47~~   # 2026-10-27 by the F58 / CL-418 fold (prod-2f, note under addendum 924; -1 +1: CL-418 folded onto L52 CR-LIVE-STORES, CL-419 logged OPEN by this fold into F117) MEASURED with tools/ratchet_pin.py at vault 4cf385e, counting HEAD's FOLDED_CL_IDS plus "418": left CL-418, arrived CL-419 (prod-8a's uncommitted "410" not counted)
+#: ~~UNFOLDED_CL_VAULT = "4cf385e60c743228ad97381a4b144096fed14264"~~   # its pin, struck 2026-10-27 by CL-420's logging below
+UNFOLDED_CL_BASELINE = 48   # 2026-10-27 RAISED by CL-420's logging (prod-18, note under addendum 925; +1: CL-420 logged OPEN through the door into F91, the hand-off check reading a dangling proof commit as a stray code commit) MEASURED with tools/ratchet_pin.py at vault efe5f9f in a throwaway worktree of HEAD: left none, arrived CL-420
+UNFOLDED_CL_VAULT = "efe5f9f1f2359978d7ff9034385815044890fd22"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.

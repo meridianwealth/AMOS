@@ -90967,3 +90967,12 @@ FILES: `adaptive_apex/testing/pending_carry.py`, `tests/test_pending_carry.py`, 
 - **A slip of this session's, repaired before any commit read it.** My first working-copy edit of `tests/test_one_register.py` picked the wrong struck line (an older strike of the same value). The committed blob was right. The route recorded the committed line as one the working copy lacked, and the working copy now carries it.
 
 LEFTOVERS: none beyond the block above — every line there is tagged.
+
+*Dated note 2026-10-27 (prod-18), the hand-off check and CL-420.* `tools/handoff_check.py F106-SEALED-SUITE --no-tests` at HEAD 0d98d7f0:
+- R, B and L read ok. H waits on the five-section report. And the assignment record still names prod-2f, the session F106 was handed to before Hussain re-handed it here in session; that is for amos-assistant to record.
+- **A FAILED:** it reads the three dangling proof commits this addendum cites (the sealed runs of section 7 and the research note) as stray code commits. Only `evidence@` is exempt by form, and the reader does not skip struck text, so this append-only block cannot be corrected into passing.
+- Logged through the door as **CL-420** (F91, K05, OPEN, owned by this session pending a re-hand): vault efe5f9f, repo a171b84f.
+- `UNFOLDED_CL_BASELINE` 47 -> 48, MEASURED with `tools/ratchet_pin.py` at vault efe5f9f in a throwaway worktree of HEAD (left none, arrived CL-420).
+
+LEFTOVERS:
+- the hand-off check's citation check fails on this addendum's dangling proof commits — `CL-420`
