@@ -243,6 +243,20 @@
    ],
    "reason": "without live content it reads SKIPPED: no measured rung on this machine"
   },
+  "tests/test_creation_cost_block_as_of.py::test_a_date_is_the_baseline_and_loads_the_published_blocks": {
+   "basis": "measured",
+   "reads": [
+    "data/prospecting/targeting_table.json"
+   ],
+   "reason": "without live content it reads FAILED: FileNotFoundError on data/prospecting/targeting_table.json, a live store since it left git on 2026-10-12 (F58 / CL-167); measured 2026-10-27 (CL-411, F106) in both of two sealed hermetic samples, passed in the live tree"
+  },
+  "tests/test_creation_cost_block_as_of.py::test_every_run_on_shape_the_loop_can_pass_loads_without_error": {
+   "basis": "measured",
+   "reads": [
+    "data/prospecting/targeting_table.json"
+   ],
+   "reason": "without live content it reads FAILED: FileNotFoundError on data/prospecting/targeting_table.json, a live store since it left git on 2026-10-12 (F58 / CL-167); measured 2026-10-27 (CL-411, F106) in both of two sealed hermetic samples, passed in the live tree"
+  },
   "tests/test_creation_cost_block_as_of.py::test_the_sentinel_is_never_returned_as_an_instrument_for_any_shape": {
    "basis": "measured",
    "reads": [
@@ -266,6 +280,13 @@
     "data/prospecting/targeting_table.json"
    ],
    "reason": "without live content it reads FAILED: assert '__error__' not in {'__error__': {'reason': \"FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\\\\\Users\\\\\\\\info\\\\\\\\AppData\\"
+  },
+  "tests/test_creation_reads_cost_block.py::test_the_loader_actually_loads_and_reports_no_error": {
+   "basis": "measured",
+   "reads": [
+    "data/prospecting/targeting_table.json"
+   ],
+   "reason": "without live content it reads FAILED: FileNotFoundError on data/prospecting/targeting_table.json, a live store since it left git on 2026-10-12 (F58 / CL-167); measured 2026-10-27 (CL-411, F106) in both of two sealed hermetic samples, passed in the live tree"
   },
   "tests/test_creation_universe_bridge.py::test_q1c2_fires_on_the_real_repo_until_the_first_sync_runs": {
    "basis": "measured",
@@ -366,6 +387,13 @@
    ],
    "reason": "without live content it reads FAILED: FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--dev-AdaptiveApex-Adaptive-Apex-On"
   },
+  "tests/test_f58_live_stores.py::test_the_estates_default_monitor_keeps_its_baseline_out_of_the_tree": {
+   "basis": "measured",
+   "reads": [
+    "the LIVE tree's git common dir (live_stores.home, via architecture.AppendOnlyMonitor)"
+   ],
+   "reason": "outside the live tree it reads FAILED: an estate copy keeps its append-only baseline in its own tree by design (AppendOnlyMonitor._out_of_tree_baseline returns None when live_stores.is_live_tree is False), so the baseline is not under the copy's git dir. Measured 2026-10-27 (CL-411, F106) once the sealed hermetic export carried its own history; before that it passed VACUOUSLY there (no .git: an empty common dir made the export root itself the prefix). In the sealed live lane it FAILS (measured twice at the proof commit d9e2930f): that lane's stamp names the live tree, so the monitor puts its baseline under the LIVE git dir while the test asks the export's. It passes only in the working tree itself; stated, not fixed here"
+  },
   "tests/test_fee_ladder.py::test_a_calendar_a_year_ahead_still_reads_the_fallback": {
    "basis": "measured",
    "reads": [
@@ -449,6 +477,14 @@
     "data/health/venue_fee_measurements.jsonl"
    ],
    "reason": "without live content it reads FAILED: AssertionError: assert 'TIER (measured)' in 'BTC-USD/kraken @ USD 1,000 BUY: 80.00 +/- 2.26 bps [77.74, 82.26]\\n schedule KRAKEN_BTC_USD_SPO"
+  },
+  "tests/test_frozen_stores.py::test_the_emitter_reads_nothing_of_data_past_the_freeze": {
+   "basis": "measured",
+   "reads": [
+    "charter: apex_wiring_charter_v41/charter, beside the live root (l_emitter.CHARTER_ROOT)",
+    "data/ (the stores l_emitter.SECTION_SOURCES declares)"
+   ],
+   "reason": "without live content it reads FAILED: `build_l` returns None (measured 2026-10-27 (CL-411, F106, session adaptive-apex-oneclick-prod-18): FAILED in both of two sealed hermetic samples (HEAD 5621ae8 and ded4a04) with `build_l` returning None, passed in the live tree; without the charter sibling there is no contract version and nothing to emit, and the emit reads the live stores its SECTION_SOURCES declare)"
   },
   "tests/test_fx_per_pair_cost.py::test_a_priced_fx_block_yields_a_band_so_R6_can_abstain": {
    "basis": "measured",
@@ -779,12 +815,68 @@
    ],
    "reason": "without live content it reads FAILED: AssertionError: assert {'alive', 'ap...changes', ...} == {'alive', 'al...'attest', ...} Extra items in the right set: #x1B[0m#x1B[33m'#x1B[3"
   },
+  "tests/test_l_emitter_chaos.py::test_all_stores_dead_is_still_an_honest_emit": {
+   "basis": "measured",
+   "reads": [
+    "charter: apex_wiring_charter_v41/charter, beside the live root (l_emitter.CHARTER_ROOT)",
+    "data/ (the stores l_emitter.SECTION_SOURCES declares)"
+   ],
+   "reason": "without live content it reads FAILED: `build_l` returns None (measured 2026-10-27 (CL-411, F106, session adaptive-apex-oneclick-prod-18): FAILED in both of two sealed hermetic samples (HEAD 5621ae8 and ded4a04) with `build_l` returning None, passed in the live tree; without the charter sibling there is no contract version and nothing to emit, and the emit reads the live stores its SECTION_SOURCES declare)"
+  },
+  "tests/test_l_emitter_chaos.py::test_every_builder_key_declares_its_sources": {
+   "basis": "measured",
+   "reads": [
+    "charter: apex_wiring_charter_v41/charter, beside the live root (l_emitter.CHARTER_ROOT)",
+    "data/ (the stores l_emitter.SECTION_SOURCES declares)"
+   ],
+   "reason": "without live content it reads FAILED: `build_l` returns None (measured 2026-10-27 (CL-411, F106, session adaptive-apex-oneclick-prod-18): FAILED in both of two sealed hermetic samples (HEAD 5621ae8 and ded4a04) with `build_l` returning None, passed in the live tree; without the charter sibling there is no contract version and nothing to emit, and the emit reads the live stores its SECTION_SOURCES declare)"
+  },
+  "tests/test_l_emitter_chaos.py::test_killing_one_store_degrades_honestly": {
+   "basis": "measured",
+   "reads": [
+    "charter: apex_wiring_charter_v41/charter, beside the live root (l_emitter.CHARTER_ROOT)",
+    "data/ (the stores l_emitter.SECTION_SOURCES declares)"
+   ],
+   "reason": "without live content it reads FAILED: `build_l` returns None (measured 2026-10-27 (CL-411, F106, session adaptive-apex-oneclick-prod-18): FAILED in both of two sealed hermetic samples (HEAD 5621ae8 and ded4a04) with `build_l` returning None, passed in the live tree; without the charter sibling there is no contract version and nothing to emit, and the emit reads the live stores its SECTION_SOURCES declare)"
+  },
+  "tests/test_l_emitter_lessons.py::test_lessons_on_the_live_emit_with_declared_sources": {
+   "basis": "measured",
+   "reads": [
+    "charter: apex_wiring_charter_v41/charter, beside the live root (l_emitter.CHARTER_ROOT)",
+    "data/ (the stores l_emitter.SECTION_SOURCES declares)"
+   ],
+   "reason": "without live content it reads FAILED: `build_l` returns None (measured 2026-10-27 (CL-411, F106, session adaptive-apex-oneclick-prod-18): FAILED in both of two sealed hermetic samples (HEAD 5621ae8 and ded4a04) with `build_l` returning None, passed in the live tree; without the charter sibling there is no contract version and nothing to emit, and the emit reads the live stores its SECTION_SOURCES declare)"
+  },
+  "tests/test_l_emitter_ui_keys.py::test_meta_carries_the_cycle_that_left_asof": {
+   "basis": "measured",
+   "reads": [
+    "charter: apex_wiring_charter_v41/charter, beside the live root (l_emitter.CHARTER_ROOT)",
+    "data/ (the stores l_emitter.SECTION_SOURCES declares)"
+   ],
+   "reason": "without live content it reads FAILED: `build_l` returns None (measured 2026-10-27 (CL-411, F106, session adaptive-apex-oneclick-prod-18): FAILED in both of two sealed hermetic samples (HEAD 5621ae8 and ded4a04) with `build_l` returning None, passed in the live tree; without the charter sibling there is no contract version and nothing to emit, and the emit reads the live stores its SECTION_SOURCES declare)"
+  },
   "tests/test_l_metamorphic.py::test_a_loop_writing_between_the_two_builds_cannot_move_a_key": {
    "basis": "measured",
    "reads": [
     "data/health/watcher_cadence.jsonl"
    ],
    "reason": "without live content it reads SKIPPED: watcher cadence store absent on this machine"
+  },
+  "tests/test_l_metamorphic.py::test_one_extra_fill_moves_exactly_fills_and_recon": {
+   "basis": "measured",
+   "reads": [
+    "charter: apex_wiring_charter_v41/charter, beside the live root (l_emitter.CHARTER_ROOT)",
+    "data/ (the stores l_emitter.SECTION_SOURCES declares)"
+   ],
+   "reason": "without live content it reads FAILED: `build_l` returns None (measured 2026-10-27 (CL-411, F106, session adaptive-apex-oneclick-prod-18): FAILED in both of two sealed hermetic samples (HEAD 5621ae8 and ded4a04) with `build_l` returning None, passed in the live tree; without the charter sibling there is no contract version and nothing to emit, and the emit reads the live stores its SECTION_SOURCES declare)"
+  },
+  "tests/test_l_metamorphic.py::test_same_inputs_build_byte_identical_l_except_seq": {
+   "basis": "measured",
+   "reads": [
+    "charter: apex_wiring_charter_v41/charter, beside the live root (l_emitter.CHARTER_ROOT)",
+    "data/ (the stores l_emitter.SECTION_SOURCES declares)"
+   ],
+   "reason": "without live content it reads FAILED: `build_l` returns None (measured 2026-10-27 (CL-411, F106, session adaptive-apex-oneclick-prod-18): FAILED in both of two sealed hermetic samples (HEAD 5621ae8 and ded4a04) with `build_l` returning None, passed in the live tree; without the charter sibling there is no contract version and nothing to emit, and the emit reads the live stores its SECTION_SOURCES declare)"
   },
   "tests/test_opportunity_disposition.py::test_all_twenty_two_ruled_opportunities_are_traced": {
    "basis": "measured",
@@ -821,12 +913,14 @@
    ],
    "reason": "without live content it reads FAILED: FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\info\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--dev-AdaptiveApex-Adaptive-Apex-On"
   },
-  "tests/test_pending_expiry.py::test_gaps_longer_than_one_day_exist_although_none_has_carried_a_decision": {
-   "basis": "measured",
+  "tests/test_pending_expiry.py::test_every_carried_decision_in_the_live_state_was_handled_by_the_guards_own_rule": {
+   "basis": "read",
    "reads": [
-    "data/tester/t1_state.jsonl"
+    "data/tester/t1_state.jsonl",
+    "data/tester/registry.jsonl",
+    "data/cache/"
    ],
-   "reason": "without live content it reads SKIPPED: no t1 state on this machine"
+   "reason": "without live content it reads SKIPPED: no t1 state on this machine (CL-412, 2026-10-27: replaces the fired tripwire test_gaps_longer_than_one_day_exist_although_none_has_carried_a_decision; reads are from the reader's own code, adaptive_apex/testing/pending_carry.py live_report)"
   },
   "tests/test_per_instrument_sample_dispersion.py::test_the_shipped_rows_show_the_samples_never_moved": {
    "basis": "read",
@@ -834,6 +928,14 @@
     "data/health/per_instrument_cost.jsonl"
    ],
    "reason": "without live content it reads SKIPPED: no per-instrument cost store on this machine"
+  },
+  "tests/test_plan_projection.py::test_the_emit_carries_plan_with_declared_sources": {
+   "basis": "measured",
+   "reads": [
+    "charter: apex_wiring_charter_v41/charter, beside the live root (l_emitter.CHARTER_ROOT)",
+    "data/ (the stores l_emitter.SECTION_SOURCES declares)"
+   ],
+   "reason": "without live content it reads FAILED: `build_l` returns None (measured 2026-10-27 (CL-411, F106, session adaptive-apex-oneclick-prod-18): FAILED in both of two sealed hermetic samples (HEAD 5621ae8 and ded4a04) with `build_l` returning None, passed in the live tree; without the charter sibling there is no contract version and nothing to emit, and the emit reads the live stores its SECTION_SOURCES declare)"
   },
   "tests/test_pool_witness.py::test_the_marker_is_a_token_and_the_live_pool_carries_none_of_it": {
    "basis": "measured",
@@ -877,6 +979,14 @@
     "data/cache"
    ],
    "reason": "without live content it reads SKIPPED: no cache sidecars present in this environment"
+  },
+  "tests/test_stopout_distance.py::test_stopouts_in_the_slice_with_sources_and_on_the_live_emit": {
+   "basis": "measured",
+   "reads": [
+    "charter: apex_wiring_charter_v41/charter, beside the live root (l_emitter.CHARTER_ROOT)",
+    "data/ (the stores l_emitter.SECTION_SOURCES declares)"
+   ],
+   "reason": "without live content it reads FAILED: `build_l` returns None (measured 2026-10-27 (CL-411, F106, session adaptive-apex-oneclick-prod-18): FAILED in both of two sealed hermetic samples (HEAD 5621ae8 and ded4a04) with `build_l` returning None, passed in the live tree; without the charter sibling there is no contract version and nothing to emit, and the emit reads the live stores its SECTION_SOURCES declare)"
   },
   "tests/test_tester_asset_access.py::test_end_to_end_intraday_crypto_through_t0_and_t1": {
    "basis": "read",

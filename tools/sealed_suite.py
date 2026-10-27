@@ -8,6 +8,11 @@ commit whose `data/` is the commit's own fixtures, with every write outside the
 work folder refused. The live lane runs ONLY the declared live-state tests
 (`tests/live_state_tests.json`), in an export of the same commit whose `data/`
 and `artifacts/` are junctions onto the live tree, every store write refused.
+The hermetic export carries the repository's history UP TO the commit (a
+private clone, CL-411's residue): history is a function of the commit. Exit 3
+means the run completed and the hermetic lane holds failures, each printed:
+a code red or a dependency outside the commit that no declaration names.
+
 The record (`--out`, default inside the work folder) names the commit, the
 vault commit, each lane's counts with `collected`, every test that did not
 pass with its message, what each lane deselected, the partition check and every
@@ -64,9 +69,29 @@ def main(argv=None) -> int:
         p = rec["partition"]
         print(f"  partition {'OK' if p['ok'] else 'BROKEN'}: {p}")
     print(f"  fence refusals: {sum(len(f.get('refused', [])) for f in rec['fence'])}")
+    for lane, h in (rec.get("history") or {}).items():
+        print(f"  {lane} history: carried at {h['commit'][:12]}, status {'clean' if h['clean'] else 'DIRTY'}")
+    # CL-411 (F106, 2026-10-27): a hermetic failure is a finding to READ — a
+    # code red, or a dependency on something outside the commit that no
+    # declaration names. Before this, the lane carried 115 such failures as an
+    # unratcheted "blind spot" and exited 0, so a new one joined them unseen.
+    herm = hermetic_failures(rec)
+    if herm:
+        print(f"  HERMETIC FAILURES: {len(herm)} — each a code red or an undeclared dependency; read each:")
+        for n in herm[:40]:
+            print(f"    {n}")
     print(f"record: {out}")
     incomplete = any(r["status"] != "RAN" for r in rec["lanes"].values())
-    return 2 if incomplete or (rec.get("partition") and not rec["partition"]["ok"]) else 0
+    if incomplete or (rec.get("partition") and not rec["partition"]["ok"]):
+        return 2
+    return 3 if herm else 0
+
+
+def hermetic_failures(rec: dict) -> list:
+    """Every test that FAILED or ERRORED in the hermetic lane, by name."""
+    lane = (rec.get("lanes") or {}).get(LN.HERMETIC) or {}
+    return sorted(k for k, v in (lane.get("not_passed") or {}).items()
+                  if v.get("outcome") in ("failed", "error"))
 
 
 if __name__ == "__main__":

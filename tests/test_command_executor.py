@@ -456,13 +456,28 @@ def test_render_l_releases_the_lock_even_when_it_does_not_emit(tmp_path, monkeyp
     assert not os.path.exists(ch / "state" / "emit.lock")
 
 
-def test_runs_is_in_the_slice_with_declared_sources_and_on_the_emit():
+def test_runs_is_in_the_slice_with_declared_sources_and_on_the_emit(tmp_path, monkeypatch):
+    """CL-411 (F106, 2026-10-27): this read the LIVE charter and the live
+    `data/` (`build_l(now=T0)` on the repo root), so in any tree without the
+    charter sibling `build_l` returned None and the test failed with no code
+    change: a worktree at HEAD, and the sealed hermetic lane, which is its own
+    live root. It asserts a property of the CODE — the runs key is in the
+    slice and on the emit — so it now plants a charter carrying a contract
+    version and an empty estate root, the CL-357 precedent. The assertions
+    are unchanged."""
     from adaptive_apex.reporting import l_emitter as e
     assert "runs" in e.SLICE and "runs" in e.SECTION_SOURCES
     assert e.SECTION_SOURCES["runs"] == ["data/runs/runs.jsonl",
                                          "data/runs/executor_heartbeat.json",
                                          "data/runs/command_map.json"]
-    obj = e.build_l(now=T0)
+    charter = tmp_path / "charter"
+    (charter / "contract").mkdir(parents=True)
+    (charter / "contract" / "l.schema.json").write_text(
+        json.dumps({"contract_version": "9.9.9-test"}), encoding="utf-8")
+    monkeypatch.setattr(e, "CHARTER_ROOT", str(charter))
+    estate = tmp_path / "estate"
+    estate.mkdir()
+    obj = e.build_l(root=str(estate), now=T0)
     assert obj is not None and "runs" in obj
     assert set(obj["runs"]) == {"store", "executor", "count", "recent", "map"}
 

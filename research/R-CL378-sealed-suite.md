@@ -189,3 +189,17 @@ The two cl243 vintage writers read STALE in run 3 but wrote in A2 and B2, which 
 - The simulation agrees the build adds nothing to SHOWING dependencies over CL-370, and everything to writes refused, live checks reaching a verdict and data-caused blind-spot entries.
 
 They disagree only on the vacuous-pass share, which no leg here measures.
+
+---
+
+*Dated correction, 2026-10-27, by this note's own author (session adaptive-apex-oneclick-prod-18, F106 / CL-411 and CL-412, research note `research/R-CL411-CL412-sealed-suite-residue.md`).* §7 said of the 113 hermetic failures: "They are this commit's own environment ... the hermetic lane's blind spot, named in the record. They are not this build's to fix." **That classification was wrong in part.**
+- Two sealed samples at HEAD (115 and 108 failed) showed that 12 of them were manufactured by THIS build's own runner:
+  - 9 came from the child store guard rooted at each child's cwd;
+  - 3 came from the guard importing the tree's package into every child.
+- About 31 more were a missing `.git` that the export can carry, because history is a function of the commit.
+- 63 more were live-store and charter readers that the two-root method cannot declare by construction (they fail the
+  same on both roots).
+- The fold of CL-411 fixes the runner, carries the history and declares the readers. At its proof commit the lane read
+  11 failures, each named in §6 of the note above.
+- The original sentence stays, because it is the evidence that the blind spot was unratcheted. And the vacuous-pass
+  share this note says no leg measured now has one measured instance (`test_f58_live_stores`, §6.2 there).

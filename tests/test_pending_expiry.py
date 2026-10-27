@@ -212,37 +212,32 @@ def test_a_resumption_with_no_pending_decision_is_not_an_expiry(tmp_path):
 
 # ───────────────────────────────── the record's own reason was wrong
 
-def test_gaps_longer_than_one_day_exist_although_none_has_carried_a_decision():
-    """**The correction.** The defect is latent by coincidence, not because gaps
-    are short. If this starts failing, a pending decision HAS crossed a gap and
-    the guard above is what stopped it."""
-    path = (pathlib.Path(__file__).resolve().parents[1]
-            / "data" / "tester" / "t1_state.jsonl")
-    if not path.is_file():
+def test_every_carried_decision_in_the_live_state_was_handled_by_the_guards_own_rule():
+    """**The live check, CL-412 (F106, 2026-10-27).** This replaces a tripwire,
+    `test_gaps_longer_than_one_day_exist_although_none_has_carried_a_decision`,
+    that asserted no pending decision had ever sat before a gap of more than a
+    day between STATE rows. It fired on S-BG-7669 (an `exit` decided after
+    2026-10-14, next row 2026-10-19) and, the ledger being append-only, could
+    never pass again. Its docstring read the failure as "the guard above is
+    what stopped it". Measured against the cached series, both were wrong:
+    the next row processed 2026-10-15 first, which IS the bar after 10-14, so
+    the decision was fresh, filled once, and the guard rightly did not fire.
+    The gap was between tester cycles, the guard's own documented non-cause.
+
+    It now asks the question the tripwire was for, of EVERY carried decision:
+    did the guard's decision match its own rule on the series? A missed stale
+    order, a wrongly dropped fresh one and a decision that vanished are each a
+    failure; a carry across a long cycle gap is not. The reader is
+    `adaptive_apex/testing/pending_carry.py`; its gate is
+    `scripts/mc_cl412_carried_decisions.py`."""
+    from adaptive_apex.testing import pending_carry as PC
+    rep = PC.live_report(pathlib.Path(__file__).resolve().parents[1])
+    if rep is None:
         pytest.skip("no t1 state on this machine")
-    by = {}
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        r = json.loads(line)
-        by.setdefault(r["strategy_id"], []).append(r)
-
-    gaps, carried_over_gap = [], []
-    for rs in by.values():
-        for a, b in zip(rs, rs[1:]):
-            da, db = a.get("last_date"), b.get("last_date")
-            if not (da and db) or da == db:
-                continue
-            try:
-                g = (dt.date.fromisoformat(db) - dt.date.fromisoformat(da)).days
-            except ValueError:
-                continue
-            gaps.append(g)
-            if g > 1 and a.get("pending"):
-                carried_over_gap.append((a["strategy_id"], da, db, g))
-
-    assert max(gaps) > 1, "gaps longer than a day must exist for this to matter"
-    assert not carried_over_gap, carried_over_gap
+    assert rep["events"] == sum(rep["counts"].values()), rep
+    assert not rep["violations"], rep["violations"]
+    # an unreadable series is said, never passed: it may not hide a violation
+    assert rep["counts"][PC.UNVERIFIABLE] == 0, rep
 
 
 @pytest.mark.parametrize("flags,expect_red", [

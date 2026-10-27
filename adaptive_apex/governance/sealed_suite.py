@@ -58,6 +58,7 @@ from pathlib import Path
 from typing import Dict, List, Mapping, Optional, Sequence
 
 from adaptive_apex.governance import git_env, release as R, suite_lanes as LN
+from adaptive_apex.governance import suite_store_guard as sg
 
 PASSED, FAILED, ERROR, SKIPPED = "passed", "failed", "error", "skipped"
 #: The suite exactly as the release gate runs it, less the paths, which each lane adds.
@@ -122,15 +123,49 @@ def guard_source(seal_root, work, extra_roots=(), lane: str = "") -> str:
     fence over the work folder and any `extra_roots` (a hermetic lane's
     scrubbed COPY, which its junctions reach), with CL-233's coordination
     allowance (lock sidecars, existing folders), its record dumped per process
-    at exit; and the store guard for a child when `AMOS_SUITE_STORE_GUARD=1`.
+    at exit; and the store guard over the lane's stores in every child
+    (`suite_store_guard.ENV_LANE_ROOTS`).
     The live tree is never a root: a write that reaches it through a junction
     is refused and named (measured 2026-10-23: the fence over the work folder
     alone refused 277 writes into the copy, a runner defect, fixed here)."""
     roots = [str(work), *map(str, extra_roots)]
+    # CL-411's residue (F106, 2026-10-27): the guard modules are compiled
+    # from the export's source and registered under their OWN module names,
+    # but the parent package `adaptive_apex` is never imported. Importing
+    # `adaptive_apex.research.write_fence` here bound `adaptive_apex` in every
+    # child, so a test's own temporary package could not load
+    # (`run_module_selftest`: ModuleNotFoundError, reproduced). Registering
+    # under the tree names keeps ONE module and ONE state with the tree's
+    # tests (`suite_store_guard`'s "one hook, one record"): private names
+    # were tried and REFUSED by measurement, 15 guard and fence tests failed.
+    # `write_fence`'s one tree import is read from `sys.modules`, so it binds
+    # no parent either. LIMITS, stated: every guard module is still LOADED in
+    # every child, so an import-closure measurement inside a sealed lane sees
+    # them; and a test's `write_fence.arm/disarm` still re-points the lane's
+    # fence for its worker, as before.
+    src = {name: str(Path(seal_root) / rel) for name, rel in (
+        ("adaptive_apex.research.pool_witness", "adaptive_apex/research/pool_witness.py"),
+        ("adaptive_apex.research.write_fence", "adaptive_apex/research/write_fence.py"),
+        ("adaptive_apex.governance.suite_store_guard", "adaptive_apex/governance/suite_store_guard.py"))}
+    pw_import = "from adaptive_apex.research.pool_witness import _allowed_child, _argv, _writes"
+    pw_read = ("_allowed_child, _argv, _writes = (lambda _m: (_m._allowed_child, _m._argv, _m._writes))"
+               "(__import__('sys').modules['adaptive_apex.research.pool_witness'])")
     return (
-        "import atexit, json, os, sys\n"
-        f"sys.path.insert(0, {str(seal_root)!r})\n"
-        "from adaptive_apex.research import write_fence as _wf\n"
+        "import atexit, json, os, sys, types\n"
+        "def _amos_load(name, path, rewrite=()):\n"
+        "    text = open(path, encoding='utf-8').read()\n"
+        "    for old, new in rewrite:\n"
+        "        if old not in text:\n"
+        "            raise ImportError(f'sealed guard: {name} no longer carries {old!r}')\n"
+        "        text = text.replace(old, new)\n"
+        "    mod = types.ModuleType(name)\n"
+        "    mod.__file__ = path\n"
+        "    sys.modules[name] = mod\n"
+        "    exec(compile(text, path, 'exec'), mod.__dict__)\n"
+        "    return mod\n"
+        f"_amos_load('adaptive_apex.research.pool_witness', {src['adaptive_apex.research.pool_witness']!r})\n"
+        f"_wf = _amos_load('adaptive_apex.research.write_fence', {src['adaptive_apex.research.write_fence']!r},\n"
+        f"               (({pw_import!r}, {pw_read!r}),))\n"
         f"_wf.arm({roots!r}, coordination=True)\n"
         "def _dump():\n"
         "    rec = _wf.disarm()\n"
@@ -144,7 +179,7 @@ def guard_source(seal_root, work, extra_roots=(), lane: str = "") -> str:
         "        except Exception:\n"
         "            pass\n"
         "atexit.register(_dump)\n"
-        "from adaptive_apex.governance import suite_store_guard as _sg\n"
+        f"_sg = _amos_load('adaptive_apex.governance.suite_store_guard', {src['adaptive_apex.governance.suite_store_guard']!r})\n"
         "_sg.child_bootstrap()\n")
 
 
@@ -166,12 +201,58 @@ def environment(work: Path, seal_root: Path, vault: Optional[Path], lane: str,
         "PYTHONIOENCODING": "utf-8",
         "GIT_CEILING_DIRECTORIES": str(work), "GIT_CONFIG_NOSYSTEM": "1",
         LN.ENV_LANE: lane, LANE_REPORT_ENV: str(work / f"lane_{lane}.json"),
-        "AMOS_SUITE_STORE_GUARD": "1",
+        # CL-411's residue (F106, 2026-10-27): every child guards the LANE's
+        # stores, the two the pytest processes guard through `conftest.py`.
+        # This was `AMOS_SUITE_STORE_GUARD=1`, whose default is the child's
+        # cwd, so an executor test's child running in the TEST's temporary
+        # estate had that estate's own store refused (measured: 9 of 115
+        # sealed failures). A global `AMOS_SUITE_STORE_ROOTS` was tried and
+        # REFUSED by measurement: it overrides the roots of tests that arm
+        # their own children (2 new failures).
+        sg.ENV_LANE_ROOTS: os.pathsep.join(str(seal_root / d) for d in sg.STORE_DIRS),
     })
     if vault is not None:                         # the vault resolver's own gate environment
         from adaptive_apex.governance import vault_path as VP
         env = VP.gate_env(vault, env)
     return git_env.scrubbed(env)
+
+
+# ------------------------------------------------------------ history
+def carry_history(live, root: Path, commit: str, excluded: Sequence[str] = ()) -> dict:
+    """Give a hermetic export the repository's history UP TO `commit`, at
+    `root/.git`, through `git_env.private_clone` (CL-358's one safe primitive):
+    a private clone, HEAD detached at `commit`, its index read from it.
+
+    CL-411's residue (F106, 2026-10-27): an export carries no `.git`, so every
+    test that reads history (ancestry, `git log -S`, `ls-files`,
+    `check-ignore`, `git show <old>:path`) failed in the hermetic lane: 22 in
+    both of two samples, plus about nine more by reading. History up to a
+    commit is a function of that commit, not live state, so carrying it keeps
+    the lane hermetic; the live repository is never written. The clone takes
+    `core.autocrlf` explicitly because the lane runs with
+    `GIT_CONFIG_NOSYSTEM`, where the export's line endings would otherwise
+    read as modified. Paths the export `excluded` (the hermetic lane leaves out
+    `legend/`) are marked skip-worktree in the clone's index, so their absence
+    is declared rather than read as a deletion. Returns the git dir and
+    whether `status` is clean,
+    which the record carries so a dirty carry is seen, never assumed."""
+    gd = git_env.private_clone(live, root)
+    env = git_env.scratch_env(root)
+    for args in (["config", "core.autocrlf", "true"],
+                 ["update-ref", "--no-deref", "HEAD", commit],
+                 ["read-tree", "HEAD"]):
+        git_env._git(["--git-dir", str(gd), "--work-tree", str(root), *args], root, env)
+    if excluded:
+        listed = git_env._git(["--git-dir", str(gd), "ls-files", "--", *excluded], root, env)
+        if listed.strip():
+            subprocess.run(["git", "--git-dir", str(gd), "--work-tree", str(root),
+                            "update-index", "--skip-worktree", "--stdin"],
+                           input=listed.encode("utf-8"), cwd=str(root), env=env, check=True,
+                           capture_output=True)          # bytes: text mode writes CRLF on Windows
+    st = git_env._git(["--git-dir", str(gd), "--work-tree", str(root),
+                       "status", "--porcelain", "--untracked-files=no"], root, env)
+    return {"git_dir": str(gd), "commit": commit, "clean": not st.strip(),
+            "modified": st.splitlines()[:20]}
 
 
 # ------------------------------------------------------------ the run
@@ -302,6 +383,8 @@ def run(live, commit: str = "HEAD", *, work=None, python: Optional[str] = None,
                     # the live tree from inside the sealed lane: measured 2026-10-23,
                     # 52 hermetic outcomes moved with it. A hermetic lane is its own root.
                     R.update_stamp(root, live_root=str(root), sealed_lane=LN.HERMETIC)
+                    rec.setdefault("history", {})[lane] = carry_history(
+                        live, root, full, excluded=() if hermetic_data is not None else ("legend",))
                 else:
                     R.export(live, full, root, on=on, link_to=live)
                 roots[lane] = root

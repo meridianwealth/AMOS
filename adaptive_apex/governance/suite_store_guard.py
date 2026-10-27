@@ -68,6 +68,10 @@ import sys
 
 ENV_ROOTS = "AMOS_SUITE_STORE_ROOTS"      # os.pathsep-joined roots; default <cwd>/data, <cwd>/artifacts
 ENV_CHILD = "AMOS_SUITE_STORE_GUARD"      # "1": a child armed through sitecustomize
+#: A sealed LANE's own stores (os.pathsep-joined), guarded in every child the
+#: lane spawns whatever that child's cwd. Distinct from ENV_CHILD, whose
+#: default is the child's cwd: CL-411's residue (F106, 2026-10-27).
+ENV_LANE_ROOTS = "AMOS_SUITE_STORE_LANE_ROOTS"
 STORE_DIRS = ("data", "artifacts")
 #: Carved out: governed by conftest's I02 boundary, with its own exemption.
 CARVE_OUT = ("data/health",)
@@ -412,6 +416,18 @@ if _pytest is not None:
 
 
 def child_bootstrap() -> None:
-    """`sitecustomize` entry: arm in a child Python process when asked to."""
+    """`sitecustomize` entry: arm in a child Python process when asked to.
+
+    Two requests, either or both. `ENV_LANE_ROOTS` arms the sealed lane's own
+    stores, so a child the lane spawns guards the stores the lane guards and
+    NOT its cwd. Before CL-411's residue was measured (F106, 2026-10-27), the
+    runner set `ENV_CHILD` for the whole lane, so an executor test's child,
+    running in the TEST's temporary estate, had that estate's own `data/`
+    refused: 9 of the sealed lane's 115 failures, none a code defect.
+    `ENV_CHILD` keeps its meaning, the child's cwd stores, for a caller that
+    sets it explicitly."""
+    lane = [r for r in os.environ.get(ENV_LANE_ROOTS, "").split(os.pathsep) if r]
+    if lane:
+        install(roots=lane)
     if os.environ.get(ENV_CHILD) == "1":
         install()

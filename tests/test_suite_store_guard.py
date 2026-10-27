@@ -201,6 +201,35 @@ def test_a_child_python_is_armed_through_the_bootstrap(tmp_path):
     assert out == "WROTE"
 
 
+def test_a_sealed_lanes_child_guards_the_lanes_stores_and_not_its_cwd(tmp_path):
+    """CL-411's residue (F106, 2026-10-27). The sealed runner armed every
+    child with `AMOS_SUITE_STORE_GUARD=1`, whose default root is the child's
+    cwd, so a child running in a TEST's own temporary estate had that
+    estate's `data/` refused (9 of 115 sealed failures). The lane now names
+    its stores in `ENV_LANE_ROOTS`: the lane's store is refused, the child's
+    own estate is not, and an explicit `ENV_CHILD` still adds the cwd."""
+    lane, estate = tmp_path / "lane", tmp_path / "estate"
+    (lane / "data").mkdir(parents=True)
+    (estate / "data").mkdir(parents=True)
+    code = ("import os, sys\n"
+            f"sys.path.insert(0, {str(Path(SG.__file__).parents[2])!r})\n"
+            "from adaptive_apex.governance import suite_store_guard as G\n"
+            "G.child_bootstrap()\n"
+            "def w(p):\n"
+            "    try:\n        open(p,'w').write('x'); return 'WROTE'\n"
+            "    except PermissionError: return 'REFUSED'\n"
+            f"print(w('data/c.jsonl'), w({str(lane / 'data' / 'c.jsonl')!r}))\n")
+    env = {k: v for k, v in os.environ.items()
+           if k not in (SG.ENV_CHILD, SG.ENV_ROOTS, SG.ENV_LANE_ROOTS)}
+    env.update({SG.ENV_LANE_ROOTS: str(lane / "data"), "PYTEST_CURRENT_TEST": "child::t (call)"})
+    run = lambda e: subprocess.run([sys.executable, "-c", code], cwd=str(estate), env=e,
+                                   capture_output=True, text=True).stdout.strip()
+    assert run(env) == "WROTE REFUSED", "the lane's store is guarded; the test's estate is not"
+    assert run(dict(env, **{SG.ENV_CHILD: "1"})) == "REFUSED REFUSED", "an explicit request adds the cwd"
+    env.pop(SG.ENV_LANE_ROOTS)
+    assert run(env) == "WROTE WROTE", "the twin: nothing asked to arm"
+
+
 def test_the_module_imports_nothing_from_the_tree():
     """An older base commit loads it with -p: it must stand alone."""
     src = Path(SG.__file__).read_text(encoding="utf-8")
