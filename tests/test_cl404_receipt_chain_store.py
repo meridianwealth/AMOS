@@ -20,7 +20,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "scripts"))
 
-from adaptive_apex.governance import git_env as GE  # noqa: E402
+from adaptive_apex.governance import git_env  # noqa: E402
 from adaptive_apex.governance import live_stores as LS  # noqa: E402
 from adaptive_apex.reporting import receipts  # noqa: E402
 
@@ -287,7 +287,7 @@ def test_accept_is_a_logged_person_act(anchored, monkeypatch):
 
 # ------------------------------------------------------------ H7: where the anchor lives
 def _git_init(d):
-    subprocess.run(["git", "init", "-q", str(d)], check=True, env=GE.scratch_env(d))
+    subprocess.run(["git", "init", "-q", str(d)], check=True, env=git_env.scratch_env(d))
 
 
 def test_an_unversioned_root_is_unanchored(tmp_path):
@@ -311,7 +311,7 @@ def test_an_estate_copy_carrying_its_private_clone_writes_no_anchor(tmp_path):
     copy = tmp_path / "copy"
     copy.mkdir()
     _git_init(copy)
-    (copy / ".git" / GE.CLONE_MARK).write_text("{}", encoding="utf-8")
+    (copy / ".git" / git_env.CLONE_MARK).write_text("{}", encoding="utf-8")
     assert receipts.anchor_dir(receipts.chain_path(str(copy))) is None
 
 

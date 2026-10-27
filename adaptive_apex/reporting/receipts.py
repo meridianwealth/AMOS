@@ -66,7 +66,7 @@ So, when `HEAL_POLICY` is "heal" — it SHIPS "off", by the gate's
 pre-registered rule, and turning it on is ruling R-CL404-2 (see the constant)
 — every append first brings the chain and an out-of-tree MIRROR of it into
 agreement, under the same lock (`_sync_anchor`). The mirror lives under
-git's common directory (`live_stores.home`), which no working-tree operation
+git's common directory (`live_tree.home`), which no working-tree operation
 reaches, and holds exactly the bytes this module wrote:
 
     SAME / FIRST     nothing to do (FIRST takes the mirror)
@@ -143,7 +143,7 @@ def anchor_dir(path: str) -> Optional[str]:
     """Where the mirror of the chain at `path` lives, or None (UNANCHORED).
 
     Only the chain at `<root>/data/receipts/chain.jsonl` of a LIVE tree is
-    anchored: `live_stores.is_live_tree` reads a release as the live tree it
+    anchored: `live_tree.is_live_tree` reads a release as the live tree it
     names (so a write through the release's `data/` junction and one through
     the live path share one mirror) and an estate copy as not live (so a copy
     never writes the real anchor — the is_live_tree lesson of 2026-10-12)."""
@@ -156,9 +156,9 @@ def anchor_dir(path: str) -> Optional[str]:
     key = os.path.normcase(root)
     if key not in _ANCHOR_CACHE:
         try:
-            from adaptive_apex.governance import live_stores as LS
-            _ANCHOR_CACHE[key] = (os.path.join(LS.home(root), "receipts")
-                                  if LS.is_live_tree(root) else None)
+            from adaptive_apex.governance import live_tree as LT    # names no store (CL-404)
+            _ANCHOR_CACHE[key] = (os.path.join(LT.home(root), "receipts")
+                                  if LT.is_live_tree(root) else None)
         except Exception:
             _ANCHOR_CACHE[key] = None
     return _ANCHOR_CACHE[key]
@@ -204,12 +204,14 @@ def _snapshot_rows(path: str) -> Optional[int]:
     """Rows the newest evidence snapshot holds for this chain, or None when it
     holds none or cannot be read (then nothing is refused on it)."""
     try:
-        from adaptive_apex.governance import evidence_snapshot as ES
-        from adaptive_apex.governance.live_stores import _live_tree_of
-        root = _live_tree_of(
+        # `live_tree`, never `live_stores` or `evidence_snapshot`: those spell the
+        # loops' stores, and a loop importing this module would then read, in
+        # `health/loop_stages.py`'s derivation, as learning from them (CL-404)
+        from adaptive_apex.governance import live_tree as LT
+        root = LT._live_tree_of(
             os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(path)))))
-        tip = ES.newest(root)
-        entry = (ES.manifest(root, tip) if tip else {}).get("data/receipts/" + CHAIN_BASENAME)
+        tip = LT.evidence_newest(root)
+        entry = (LT.evidence_manifest(root, tip) if tip else {}).get("data/receipts/" + CHAIN_BASENAME)
         return int(entry["rows"]) if entry else None
     except Exception:
         return None

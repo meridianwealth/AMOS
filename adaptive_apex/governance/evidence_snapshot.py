@@ -65,10 +65,11 @@ from typing import Dict, Iterable, List, Optional, Tuple
 
 from adaptive_apex.governance import live_stores as LS
 
-BRANCH = "evidence/live-stores"
-REF = "refs/heads/" + BRANCH
+# CL-404 (2026-10-27): owned by `live_tree`, which names no store, so the
+# receipt chain's anchor can read the branch without importing the store table.
+from adaptive_apex.governance.live_tree import BRANCH, REF  # noqa: E402,F401
 PREFIX = "live-stores/"
-MANIFEST = "MANIFEST.json"
+from adaptive_apex.governance.live_tree import MANIFEST  # noqa: E402,F401
 #: ruled cadence: "weekly and at each addendum"
 WEEKLY_DAYS = 7
 JSON_READ_ATTEMPTS = 3
@@ -129,15 +130,13 @@ def read_consistent(path: str) -> Tuple[Optional[bytes], str]:
 
 # ------------------------------------------------------------------ the branch
 def newest(repo: str) -> Optional[str]:
-    p = _git(repo, "rev-parse", "--verify", "--quiet", REF + "^{commit}", check=False)
-    return _out(p) or None
+    from adaptive_apex.governance.live_tree import evidence_newest
+    return evidence_newest(repo)
 
 
 def manifest(repo: str, commit: str) -> Dict[str, dict]:
-    p = _git(repo, "show", f"{commit}:{MANIFEST}", check=False)
-    if p.returncode != 0:
-        return {}
-    return json.loads(p.stdout.decode("utf-8"))["stores"]
+    from adaptive_apex.governance.live_tree import evidence_manifest
+    return evidence_manifest(repo, commit)
 
 
 def manifest_meta(repo: str, commit: str) -> dict:
