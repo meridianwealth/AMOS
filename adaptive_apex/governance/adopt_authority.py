@@ -86,10 +86,12 @@ _TOKEN_R = re.compile(r"^R-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*-\d+$")
 _ID = re.compile(r"\bR-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*-\d+\b")
 _RANGE = re.compile(r"\b(R-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)-(\d+)(?:\.\.|\s+to\s+\1-)(\d+)\b")
 _STRUCK = re.compile(r"~~.*?~~", re.S)
-_VERB = re.compile(r"\b(?:ruled|ratified)\s+by\s+Hussain\b", re.I)
-#: "None ruled by Hussain" (addendum 644) matched the estate's ruled-by reader;
-#: measured on the committed ledger it was the one false resolution of 73
-_NEG = re.compile(r"\b(?:none|not|never|nothing|no)\b[^;.]{0,20}?\b(?:ruled|ratified)\s+by\s+Hussain\b", re.I)
+#: Whether a ruled-by verb is negated, hypothetical or struck is read by ONE reader, the clause
+#: reader `ruling_record.is_ruled_segment` / `verb_negated` (CL-394), which `ruled_segments` and
+#: `note_rulings` apply before this module sees a segment. This module carried its own `_NEG`
+#: guard until CL-406 (2026-10-27): a twenty-character window that refused real rulings the clause
+#: reader keeps ("not only ... but RATIFIED", a content negation behind a dash) and caught nothing
+#: the clause reader misses (`scripts/mc_cl406_adopt_negation.py`; `research/R-CL406-adopt-negation.md`).
 _PLAIN_QUOTE = re.compile(r'"([^"\n]{1,200})"')
 _RELEASE_ID = re.compile(r"^r\d{8}-[0-9a-f]{7}$")
 #: a range wider than this is a typo or prose, never expanded (the widest ruled
@@ -143,11 +145,6 @@ def _ids_in(text: str) -> List[str]:
     return list(dict.fromkeys(out))
 
 
-def _affirmed(seg: str) -> bool:
-    """At least one ruled-by-Hussain verb in `seg` that is not negated."""
-    return any(not _NEG.search(seg[max(0, v.start() - 30):v.end()]) for v in _VERB.finditer(seg))
-
-
 def _quote(seg: str, block: str) -> str:
     from adaptive_apex.governance import ruling_record as RR
     q, _why = RR.segment_quote(seg, block)
@@ -175,8 +172,8 @@ def addendum_rulings(block: str, n: int) -> List[Ruling]:
     `ADD-N`, never as an id."""
     from adaptive_apex.governance import ruling_record as RR
     out: List[Ruling] = []
-    for seg in RR.ruled_segments(block):
-        if RR.is_partial(seg) or not _affirmed(seg):
+    for seg in RR.ruled_segments(block):          # negated, hypothetical and struck verbs already refused
+        if RR.is_partial(seg):
             continue
         q = _quote(seg, block)
         ids = _ids_in(seg) or [""]

@@ -160,8 +160,30 @@ def test_a_commit_prefix_binds_as_well_as_the_release_id(estate):
     text = "## Addendum 1 — x\n\nRULINGS: R-C-1 RULED by Hussain, *\"go\"* (commit " + sha[:9] + ")\n"
     a = AA.resolve("R-C-1", ledger_text=text, release_id=rid, commit=sha)
     assert a.ok and a.bound_by == f"commit {sha[:9]}"
-    near = AA.resolve("R-C-1", ledger_text=text.replace(sha[:9], "f" + sha[1:9]), release_id=rid, commit=sha)
+    # CL-407: the near-miss differs from the commit in its FIRST digit whatever that digit is; the
+    # fixture's hash changes with the time it is made, and an "f" prefixed onto sha[1:9] equalled
+    # sha[:9] whenever the hash already began with f (about one run in sixteen)
+    near = AA.resolve("R-C-1", ledger_text=text.replace(sha[:9], _near_miss(sha[:9])), release_id=rid, commit=sha)
     assert near.status == AA.UNBOUND
+
+
+def _near_miss(prefix: str) -> str:
+    """`prefix` with its first hex digit replaced by a DIFFERENT one, so it can never be a prefix
+    of the commit it was cut from (CL-407)."""
+    return ("e" if prefix[0] == "f" else "f") + prefix[1:]
+
+
+@pytest.mark.parametrize("first", list("0123456789abcdef"))
+def test_the_near_miss_is_never_a_prefix_of_its_commit_whatever_its_first_digit(first):
+    """CL-407's plant and twin, with no git: every first digit, including the f the old construction
+    collided on. The old construction is the RED plant; the helper is the GREEN twin."""
+    sha = first + "1234567" + "0" * 32
+    rid = "r20261027-" + sha[:7]
+    text = "## Addendum 1 — x\n\nRULINGS: R-C-1 RULED by Hussain, *\"go\"* (commit " + sha[:9] + ")\n"
+    old = AA.resolve("R-C-1", ledger_text=text.replace(sha[:9], "f" + sha[1:9]), release_id=rid, commit=sha)
+    assert (old.status == AA.AUTHORISED) == (first == "f")          # the plant: collides on f only
+    near = AA.resolve("R-C-1", ledger_text=text.replace(sha[:9], _near_miss(sha[:9])), release_id=rid, commit=sha)
+    assert _near_miss(sha[:9])[0] != first and near.status == AA.UNBOUND
 
 
 def test_tickets_authorise_only_an_approving_unreversed_ticket_that_names_the_release(estate):
