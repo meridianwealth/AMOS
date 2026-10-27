@@ -1060,6 +1060,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-418": "K05",
     # loop_stages reads a store-name table as a read of the stores it names
     "CL-419": "K05",
+    # handoff check A and the proof-commit route disagree: a dangling proof
+    # commit is read as a stray code commit
+    "CL-420": "K05",
     # the paper-test decision log holds rows no paper run made: test rows and
     # run rows in one record (CL-378 polluter census)
     "CL-386": "K05",
