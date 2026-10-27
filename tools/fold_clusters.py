@@ -1371,6 +1371,14 @@ CLUSTERS = (
         tier=2,
         note="found by F113 (CL-393); the posture is receipts.verify's word; an alert rule raising on a non-VALID, non-EMPTY chain is the shape DECLINED PROPOSALS at intake — F113-RECEIPT-CHAIN-LOCK: F113's mechanism is serialising the chain's writers; this is detecting a chain that stopped verifying for any cause, a reader-side alert; F23-TESTING-ENGINE-LOG: F23 is the testing engine log and its records; this is an alert on the receipt chain posture, read by no one today; F28-LIVE-PATH-RESIDUE: F28 is the live order path's residue (partial fills, account lock); this alert reads the receipt chain; F41-STRUCK-HEADING-PARSE: F41 is the ledger heading parser in the rulings rule; unrelated mechanism.",
     ),
+    Cluster(
+        key="F117-STAGE-CENSUS-RECEIPTS",
+        mechanism="the loop-learning stage census's excluded folders contradict the live-store classification, so a store a loop fills is outside the census",
+        rows=("414",),
+        files=("adaptive_apex/health/loop_stages.py",),
+        tier=3,
+        note="found by F58 / CL-404 (2026-10-27). Removing receipts from EXCLUDED_DATA_DIRS moves H32 stage-3 grading for the tester and executor: measure the before and after on the live ledgers first",
+    ),
 )
 
 

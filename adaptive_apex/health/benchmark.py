@@ -1043,6 +1043,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a partial-ruling matcher that reads the whole segment, not the ruling's
     # clause: a matching rule, no store
     "CL-413": "K00:design",
+    # loop_stages' excluded folders call the receipts folder not a ledger;
+    # live_stores reads the chain a live store (CL-404)
+    "CL-414": "K05",
     # the paper-test decision log holds rows no paper run made: test rows and
     # run rows in one record (CL-378 polluter census)
     "CL-386": "K05",
