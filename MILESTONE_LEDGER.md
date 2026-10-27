@@ -91175,3 +91175,14 @@ LEFTOVERS:
 SUITE: before the first edit, at 6f199556 (parallel `-n 16`): **10,530 collected, 10,519 passed, 3 failed, 8 skipped** (the nine-note r24 red, `test_pending_expiry` (CL-412 then open), `test_health_nightly_smoke`'s timeout under load). After, live tree on `83ce489c` plus the working copy: **10,681 collected, 10,670 passed, 3 failed, 8 skipped**; the three are LEFTOVERS' last line. The fold's run is in the dated note below.
 
 FILES: `adaptive_apex/research/g4_clock.py`, `adaptive_apex/research/judge.py`, `adaptive_apex/research/hold_route.py`, `adaptive_apex/research/premium_stage.py`, `scripts/loop_background.py`, `scripts/mc_cl409_g4_intraday.py`, `scripts/mc_cl396_g4_accounting.py`, `tests/test_cl409_g4_intraday.py`, `tests/test_cl396_g4_accounting.py`, `research/R-CL409-g4-intraday.md`, the gate's pre-registration and records under `artifacts/mc_cl409_g4_intraday/`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `CLAUDE.md`, vault `05-build/open-items.md` (81bf5f9)
+
+*Dated note 2026-10-27 (prod-49), the close and one follow-up.*
+- `tools/handoff_check.py F02-GATES-THAT-CANNOT-FAIL --close` at HEAD `bea4bdc0`: **PASS, CLOSED**. Tests are green at HEAD. Three `test_one_register` reads are red only in the live tree, on prod-8a's uncommitted CL-410 lines.
+- amos-assistant recorded the hand-off report and queued R-CL409-1.
+- prod-8a confirmed the reader's interface unchanged, and that the close rule is kept at `reading.source["close_rule"]`.
+  - `g4_clock._close_rule` read it from the periods and otherwise fell back to the whole source record, so it would have recorded that record as the label.
+  - Fixed in repo `de4fd39f`, with one new test (43 in the CL-409 file).
+  - The label is recorded only; the fold's windows come from `anchor_close_utc` and are unchanged.
+- A live leg run before prod-8a's sha would read the reader as uncommitted code from disk. It is not run until the sha lands, and when it is, its record will say which.
+
+LEFTOVERS: none beyond addendum 926's block — every line there is tagged.
