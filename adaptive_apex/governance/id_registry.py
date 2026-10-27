@@ -1997,6 +1997,10 @@ CL_DISPOSITION: dict = {
     # is a live store (D), untracked, ignored and snapshotted; an out-of-tree
     # anchor that heals a rewind ships off by the gate's rule (954b3e7)
     "404": "CR-LIVE-STORES",
+    # F58 (2026-10-27, prod-2f, note under addendum 924): CL-418 FIXED - the
+    # anchor no longer imports a store-naming module (governance/live_tree.py,
+    # 86a94f9); confirmed in the sealed live lane at 21e165f
+    "418": "CR-LIVE-STORES",
     # F106 (2026-10-27, prod-18, addendum 925): CL-411 FIXED - the test plants
     # its charter; the sealed hermetic lane carries history, guards the lane's
     # stores in children and names every failure (fac591de). CL-412 FIXED - the
