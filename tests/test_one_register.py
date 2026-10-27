@@ -889,8 +889,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "4656da8b1c9f6e5be721bbac37917c3adfadbf21"~~   # its pin, struck 2026-10-27 by the F58 / CL-418 fold below
 #: ~~UNFOLDED_CL_BASELINE = 47~~   # 2026-10-27 by the F58 / CL-418 fold (prod-2f, note under addendum 924; -1 +1: CL-418 folded onto L52 CR-LIVE-STORES, CL-419 logged OPEN by this fold into F117) MEASURED with tools/ratchet_pin.py at vault 4cf385e, counting HEAD's FOLDED_CL_IDS plus "418": left CL-418, arrived CL-419 (prod-8a's uncommitted "410" not counted)
 #: ~~UNFOLDED_CL_VAULT = "4cf385e60c743228ad97381a4b144096fed14264"~~   # its pin, struck 2026-10-27 by CL-420's logging below
-UNFOLDED_CL_BASELINE = 48   # 2026-10-27 RAISED by CL-420's logging (prod-18, note under addendum 925; +1: CL-420 logged OPEN through the door into F91, the hand-off check reading a dangling proof commit as a stray code commit) MEASURED with tools/ratchet_pin.py at vault efe5f9f in a throwaway worktree of HEAD: left none, arrived CL-420
-UNFOLDED_CL_VAULT = "efe5f9f1f2359978d7ff9034385815044890fd22"
+#: ~~UNFOLDED_CL_BASELINE = 48~~   # 2026-10-27 RAISED by CL-420's logging (prod-18, note under addendum 925; +1: CL-420 logged OPEN through the door into F91, the hand-off check reading a dangling proof commit as a stray code commit) MEASURED with tools/ratchet_pin.py at vault efe5f9f in a throwaway worktree of HEAD: left none, arrived CL-420
+#: ~~UNFOLDED_CL_VAULT = "efe5f9f1f2359978d7ff9034385815044890fd22"~~   # its pin, struck 2026-10-27 by the F02 / CL-409 fold below
+UNFOLDED_CL_BASELINE = 47   # 2026-10-27 by the F02 / CL-409 fold (prod-49, addendum 926; CL-409 folded onto L39 CR-GATES-CAN-FAIL) MEASURED with tools/ratchet_pin.py at vault 81bf5f9 in a throwaway worktree of HEAD-plus-mine, counting HEAD's FOLDED_CL_IDS plus "409": left CL-409, arrived none (prod-8a's uncommitted "410" not counted)
+UNFOLDED_CL_VAULT = "81bf5f9909e4d008f2002d60435c0153006440bf"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1770,6 +1772,7 @@ FOLDED_CL_IDS = frozenset({
     "75",     # L87 CR-PREMIUM-AND-BUCKET-ROUTE - the bucket verdict, valid at 750 bars from N 6 to 184 (F15, addendum 892)
     "396",    # L39 CR-GATES-CAN-FAIL - g4 accounts every held-book member once and names each unmeasured one (F02, ab651c3)
     "408",    # L39 CR-GATES-CAN-FAIL - one serializer persists g4 from every writer; the dead shrunk_pairs read is gone (F02, ab651c3)
+    "409",    # L39 CR-GATES-CAN-FAIL - an intraday candidate is folded onto each member's trading day at its ruled close; a 4h/8h one is split exactly first (F02, prod-49, addendum 926)
     "394",    # F35 DONE (no register row) - the ruled-by reader refuses a verb its own clause negates and a struck ruling (prod-8a, addendum 919)
     "406",    # L85 CR-ADOPT-AUTHORITY - the adopt authority reads negation through the clause reader alone; its own _NEG guard is gone (F109, prod-c5, 5621ae8)
     "407",    # L85 CR-ADOPT-AUTHORITY - the commit-prefix test's near-miss differs from the commit in its first digit whatever that digit is (F109, prod-c5, 5621ae8)

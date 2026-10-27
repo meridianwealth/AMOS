@@ -1385,3 +1385,18 @@ ledger addendum 918):* one pointer, per this file's rules.
 | Question | Where the answer lives |
 |---|---|
 | **A test fails in a worktree or a sealed run and passes in the live tree — is it the code or the environment around it?** | `tools/sealed_suite.py`: it runs one commit in two lanes and prints every hermetic failure by name, exiting 3. A hermetic failure is a code red, or a dependency outside the commit that `tests/live_state_tests.json` does not declare. The hermetic export carries the repository's history up to the commit (`adaptive_apex/governance/sealed_suite.py` `carry_history`). Its child processes guard the lane's stores (`adaptive_apex/governance/suite_store_guard.py` `ENV_LANE_ROOTS`) and never bind the package. What stays outside it is the charter sibling, the live stores and the committed vault. **A test that reads the live charter or a live store plants its own root or is declared; it is never left to fail a sealed run.** The paper engine's carried decisions are graded one by one by `adaptive_apex/testing/pending_carry.py`, against the guard's own rule on the series: a gap between tester cycles is never a gap between bars. Read `research/R-CL411-CL412-sealed-suite-residue.md` §6 before trusting a sealed reading: three of the runner's own failures were manufactured by the runner |
+
+*Dated correction, 2026-10-27 (append; F02 / CL-409, ledger addendum 926,
+session prod-49):* RETRACTED — two clauses of the 2026-10-26 F02 pointer
+above, the one giving the cause every member of an intraday candidate reads
+and the one saying its compounding waits on CL-410. Both were true when
+written and neither holds any more; the rest of that pointer stands. An intraday
+candidate is FOLDED onto each held-book member's own trading day at that
+member's ruled close (never "the book's day": one day is not one window
+across venues), a 4h/8h candidate is split exactly into hourly P&L first, and
+a member the fold cannot place reads cause `clock` with its reason, never
+`calendar`. The 2026-10-27 F14 pointer's correction stands with it.
+
+| Question | Where the answer lives |
+|---|---|
+| **How does g4 pair an intraday or resampled candidate with a daily held book, and what does it hold rather than pair?** | `adaptive_apex/research/g4_clock.py` — Hayashi and Yoshida's overlap rule with one leg daily: each member date's window runs from its previous trading day's ruled close to its own (CL-410's reader supplies both), and the candidate's bars are summed into it; a date whose previous trading day is absent is HELD (a holiday and a dropped date look alike), a window boundary inside a bar is held, and a 4h/8h block is split into hourly P&L only where the rule's positions reproduce every block, else held. **Until CL-410's reader is importable every member reads `clock`, named** — the record is honest and the measurement waits. A DAILY candidate goes through the reader too once it imports (`daily_join_on`; `DAILY_JOIN_POLICY` reverts it in one word, R-CL409-1, provisional); g4 records and gates nothing. The gate is `scripts/mc_cl409_g4_intraday.py`; read `research/R-CL409-g4-intraday.md` before trusting a fold: the first cut at UTC midnight was wrong for FX and ASX by measurement, and two pre-registered criteria read false |

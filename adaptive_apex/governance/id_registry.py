@@ -2026,6 +2026,10 @@ CL_DISPOSITION: dict = {
     # every writer (ab651c3)
     "396": "CR-GATES-CAN-FAIL",
     "408": "CR-GATES-CAN-FAIL",
+    # F02 (2026-10-27, prod-49): CL-409 FIXED - an intraday candidate is folded
+    # onto each member's own trading day at its ruled close, a 4h/8h one split
+    # exactly into hourly P&L first (adaptive_apex/research/g4_clock.py)
+    "409": "CR-GATES-CAN-FAIL",
     # F35 (2026-10-26, prod-8a, addendum 919): CL-394 FIXED - the ruled-by reader
     # refuses a verb its own clause negates and a struck ruling (55056fa); no register row
     "394": FOLDED_DONE,

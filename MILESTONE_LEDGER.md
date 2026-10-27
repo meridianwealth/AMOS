@@ -91080,3 +91080,98 @@ LEFTOVERS: none beyond the block above — every line there is tagged.
 
 LEFTOVERS:
 - the hand-off check's citation check fails on this addendum's dangling proof commits — `CL-420`
+
+## Addendum 926 — F02 `GATES-THAT-CANNOT-FAIL`: CL-409 FIXED and folded onto L39 `CR-GATES-CAN-FAIL` — **g4 can now measure an INTRADAY candidate: it is folded onto each held-book member's OWN trading day at that member's RULED close, a 4h/8h candidate is split exactly into hourly P&L first, and every date that cannot be placed honestly is held and counted, never paired a day off** (session adaptive-apex-oneclick-prod-49, "finish f02 here" from Hussain in session; 2026-10-27)
+
+**The gap (R3, named before the build).** g4 paired the candidate's own keys against each member's. An intraday candidate's keys (`YYYY-MM-DD HH:00`) share no date with a daily book, so since CL-396 every intraday cell read the whole book UNMEASURED with cause `calendar`. That was honest and could never become a measurement. The obvious fix, compounding the candidate to "the book's day", was blocked in the CL-409 row on CL-410: the estate had no per-series clock, and one day is not one window across FX, crypto and session venues. What the system did in its absence: about half of all judged cells (the row's "48%", now known to be 1,559 4h/8h and 1,106 1h/15m cells) carried a g4 that could only ever say UNMEASURED.
+
+**Graded research** (`research/R-CL409-g4-intraday.md`, conforms to R24):
+- **Decided on A:** Hayashi and Yoshida (Bernoulli 2005; and the 2008 extension). When observation times differ, the covariance is estimated over OVERLAPPING intervals, and synchronising to a common grid biases it. With one leg observed daily, the candidate is summed over the member's own daily window.
+- **The contrary source, also A, from the same text:** previous-tick synchronisation to a grid is the standard practice the paper argues against, and it is still widely used. Measured here rather than dismissed: arm A2 is the grid.
+- **Shaped by A:** Epps (JASA 1979). Correlation measured over short or misaligned intervals shrinks toward zero, which is the PERMISSIVE direction for a diversification gate.
+- **B:** Burns, Engle and Mezrich (asynchronous closes, via the Portfolio Probe write-up). It shaped which close a member's day ends at.
+- **Our own data:**
+  - The close hour was read on 884 cached symbols. A UTC-day grid is exact for crypto and for the session venues.
+  - It is off for FX (0.026 in r).
+  - It is wrong for ASX (0.646 against 0.985).
+  - Real BTC 8h blocks end at 04, 12 and 20 UTC, so a block can straddle a close.
+
+**Reconciled.** The CODE paired keys and could not see days. The VAULT row was right that a clock was needed, and stale about what for: the fix is not "compound to the book's day" but "fold onto each member's own window". That needs two things only CL-410's reader supplies: which trading day a member's date is, and when its day closes (`anchor_close_utc`, the RULED close — `session_calendar.KNOWN_GAPS_FX` says the vendor does not publish its own).
+
+**Simulated** (`scripts/mc_cl409_g4_intraday.py`; pre-registered, sha1 7bfc5571 on LF, v3 plus seven dated amendments, each recorded in the pre-registration with what forced it). 200 worlds a seed on seeds 20261027, 409 and 4090; the records are under `artifacts/mc_cl409_g4_intraday/`. **GREEN.**
+- **Experiment A, the join.** Adopted A3, the member-interval fold at the ruled close; shipped A3m, its implementation, which matches A3 exactly (D6, mean excess 0.0 on every seed).
+  - The grid (A2) reads permissive on 113–130 of about 800 cells a seed.
+  - The member's clock beats the grid (D2, mean |gain| 0.050–0.051) and the unbounded window (D4, 0.124–0.132).
+  - **D1 is FALSE as registered**: a day-late file is not more permissive as stamped at realistic lengths, because R-CL-25's tail floor leaves it unmeasured. At 16,000 days the plant shows the harm is real (amendment 4).
+  - **D5 (A2 over A2g) is FALSE**, mean |gain| -0.002 to -0.003: recorded. It is not the shipped arm's criterion.
+- **Experiment B, a block that crosses a close.** HOLD (hold every member date whose window boundary falls strictly inside a bar) beats END (assign the block to the day its last hour lies in). Permissive rates:
+  - END: 3.4–6.3% of cells;
+  - HOLD: 0%, on its 113–261 scored cells;
+  - the synthetic SPLIT arm: 2.5–3.9%, so it is not the winner (B2 false);
+  - the END plant reads RED.
+- **Part C, the exact split.** A SINGLE rule's 4h/8h block P&L disaggregates EXACTLY into hourly P&L on real BTC and ETH data: `held * r_h`, with the cost on the block's last hour, identity-checked to 1e-9 over 36,640 blocks. Positions shifted one block (CP1) and another series' closes (CP2) are refused. So a resampled candidate is split where the identity holds, and HOLD governs everywhere else.
+- **Experiment D, the daily join (amendment 7).** Through the reader, a daily candidate against a day-late FX member is right on every scored cell:
+  - permissive on 0 of 200 cells a seed;
+  - the stamped join is wrong on 200 of 200, and permissive on 4 of 4 at 16,000 days;
+  - every other member's figure is unchanged;
+  - an unrelated member is held with cause `clock`;
+  - the plant (DP) reads RED.
+- **Invariants and plants:** I1–I7, determinism, and P-stamped, P-unrel, P-silent and P-edge all hold on every seed. Each plant was made fireable by an amendment, never by weakening the check.
+
+**Built** (repo `83ce489c`, follow-up `230ff0c0`):
+- **`adaptive_apex/research/g4_clock.py`, new.**
+  - `vouched_windows`: each member date's window, (close(P), close(D)] at its ruled close, where P is the previous date on the member's own calendar. A weekday member's Monday takes the weekend. A date whose P is absent is HELD: a holiday and a dropped date cannot be told apart.
+  - `fold_onto_member`: sums the candidate's bars into those windows. A bar in no window is dropped, never moved.
+  - `cut_dates`: B-HOLD.
+  - `disaggregate_blocks`: the exact split, refused whole if any block fails the identity.
+  - `clock_one` / `member_clocks`: the reader, loaded lazily. Its absence or a raising reader is a NAMED state, never a failed judge.
+  - `daily_join_on`: R-CL409-1, below.
+- **`adaptive_apex/research/judge.py`.** `g4_correlation_to_book` takes `member_clocks`, `candidate_interval` and `candidate_clock`.
+  - An intraday candidate is folded per member.
+  - A member with no clock, an unmeasured clock, no ruled close, or every window cut reads cause `clock` with its `detail`.
+  - `G4Record` carries the basis, the fold, the relabelled members, the close rules and the held counts, persisted through `g4_persisted_fields`.
+- **`scripts/loop_background.py`, `adaptive_apex/research/hold_route.py` and `adaptive_apex/research/premium_stage.py`:**
+  - the clocks are threaded to every g4 call;
+  - a 4h/8h cell is split before g4, from its own 1h rows;
+  - a basket passes no clock.
+- **Tests:**
+  - `tests/test_cl409_g4_intraday.py`: 42 tests, new.
+  - `tests/test_cl396_g4_accounting.py`: re-pointed by function identity (an intraday candidate with no member clock reads `clock`, no longer `calendar`; the persisted shape gains `detail`). Still 23 tests.
+  - `scripts/mc_cl396_g4_accounting.py`'s live leg accepts either cause, with a dated comment.
+
+**What the mechanism does that the check does not require (R3).** The CL-409 row asked for an intraday candidate to be measurable. The build also:
+- puts a DAILY candidate on its trading days once the reader exists;
+- names the close rule each member's day used;
+- counts every date it held instead of pairing it;
+- splits resampled bars exactly rather than holding them.
+
+**Pitfalls, checked:**
+- No holdout is reused: g4 reads the held window the judge already holds.
+- No hindsight label: the ruled close is the reader's rule, never fitted on the candidate.
+- Small N per cell is shown as R-CL-25's own `thin_*` causes.
+- Every trial is counted: the arms are in the pre-registration, every exploratory run is an amendment, and the oracle is evaluated on each arm's own paired dates.
+- No cost difference between arms: the split carries the cost on the block's last hour.
+- No settled ruling is re-opened: R-CL-17 and R-CL-25 are applied unchanged.
+- No module is duplicated: the inventory has no other "series clock" consumer or "disaggregate", and CL-410's reader is called, never copied.
+
+**Live state.** No decision moves today:
+- g4 RECORDS and gates nothing (`judge`: "g3/g4 record; their unruled thresholds cannot fail anything").
+- CL-410's reader is prod-8a's and not yet committed, so in a release every member of an intraday candidate reads `clock`, named, and the daily join stays the files' own dates.
+- The live re-measure on the real held book follows when prod-8a's reader lands.
+
+RULINGS: none asked. One self-resolved and break-tested: **R-CL409-1 (PROVISIONAL, in force awaiting presentation)** — which dates g4's DAILY join reads once the reader imports.
+- `g4_clock.DAILY_JOIN_POLICY = "reader"` follows the gate's D7; "stamped" is the one-word revert.
+- It is CL-416's question asked of g4. The estate's own 17:00 New York candle (addendum 818) is an answer neither arm measured.
+- Sent to amos-assistant with the recommendation and the break-test.
+
+LEFTOVERS:
+- the live re-measure on the real held book and a real intraday candidate waits on CL-410's reader being committed — `LIMIT — prod-8a's in-progress CL-410 commit; every member reads clock, named, until it lands, and this session runs the live leg when it does`
+- `calibration_run` passes no clock: its book members carry no series symbol, so its join stays the files' own dates — `LIMIT — stated in the research note; its basis field says daily`
+- D1 and D5 read false as registered — `LIMIT — recorded in the pre-registration's decision and the note; neither is the shipped arm's criterion`
+- g4 over a held window of tens to a few hundred days will mostly read `thin_overlap` or `thin_tail` — `LIMIT — R-CL-25's floors, applied unchanged`
+- the world is synthetic and the reader an oracle in the gate — `LIMIT — the reader's own correctness is CL-410's gate`
+- the suite's two `test_one_register` reads of prod-8a's uncommitted CL-410 fold, and `test_r24_proposal_legs` counting a peer's untracked note — `LIMIT — two owners' uncommitted work; neither is this build's`
+
+SUITE: before the first edit, at 6f199556 (parallel `-n 16`): **10,530 collected, 10,519 passed, 3 failed, 8 skipped** (the nine-note r24 red, `test_pending_expiry` (CL-412 then open), `test_health_nightly_smoke`'s timeout under load). After, live tree on `83ce489c` plus the working copy: **10,681 collected, 10,670 passed, 3 failed, 8 skipped**; the three are LEFTOVERS' last line. The fold's run is in the dated note below.
+
+FILES: `adaptive_apex/research/g4_clock.py`, `adaptive_apex/research/judge.py`, `adaptive_apex/research/hold_route.py`, `adaptive_apex/research/premium_stage.py`, `scripts/loop_background.py`, `scripts/mc_cl409_g4_intraday.py`, `scripts/mc_cl396_g4_accounting.py`, `tests/test_cl409_g4_intraday.py`, `tests/test_cl396_g4_accounting.py`, `research/R-CL409-g4-intraday.md`, the gate's pre-registration and records under `artifacts/mc_cl409_g4_intraday/`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `CLAUDE.md`, vault `05-build/open-items.md` (81bf5f9)
