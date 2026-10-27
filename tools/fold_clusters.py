@@ -737,7 +737,7 @@ CLUSTERS = (
     Cluster(
         key="F35-SITTING-RULING-ROUTE",
         mechanism="`adaptive_apex/alerts/rulings.py` routes a fault row to the rulings sitting on `\"YES\" in needs.upper()`, a substring, so conditional rulings are mis-routed in both directions",
-        rows=("132", "196", "231", "307", "313", "354", "382", "394"),
+        rows=("132", "196", "231", "307", "313", "354", "382", "394", "413"),
         files=("adaptive_apex/alerts/rulings.py",),
         tier=2,
         note="Logged by the F27 fold, which found it while measuring what the intake door must enforce. The door refuses the ambiguous shapes on new rows; the two existing rows (CL-43, CL-128) and the reader are this cluster's. It is Hussain's queue: read the sitting's own tests before changing what it routes.",

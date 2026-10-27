@@ -1040,6 +1040,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a fired live-state tripwire that fails every run and is escalated by
     # nothing
     "CL-412": "K12",
+    # a partial-ruling matcher that reads the whole segment, not the ruling's
+    # clause: a matching rule, no store
+    "CL-413": "K00:design",
     # the paper-test decision log holds rows no paper run made: test rows and
     # run rows in one record (CL-378 polluter census)
     "CL-386": "K05",
