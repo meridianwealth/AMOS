@@ -534,7 +534,21 @@ def test_held_dates_are_counted_not_paired():
 
 def test_the_loop_clocks_a_daily_candidate_only_once_the_reader_exists():
     src = (REPO / "scripts" / "loop_background.py").read_text(encoding="utf-8")
-    assert "_g4c.reader_available()" in src and "candidate_clock=" in src
+    assert "_g4c.daily_join_on()" in src and "candidate_clock=" in src
+    assert "_g4c.reader_available()" not in src
+
+
+def test_the_daily_join_policy_reverts_in_one_word_and_refuses_an_unknown_one(monkeypatch):
+    monkeypatch.setattr(GC, "reader_available", lambda: True)
+    assert GC.DAILY_JOIN_POLICY == "reader" and GC.daily_join_on()
+    monkeypatch.setattr(GC, "DAILY_JOIN_POLICY", "stamped")
+    assert not GC.daily_join_on()
+    monkeypatch.setattr(GC, "DAILY_JOIN_POLICY", "candle")
+    with pytest.raises(GC.G4ClockMisuse):
+        GC.daily_join_on()
+    monkeypatch.setattr(GC, "DAILY_JOIN_POLICY", "reader")
+    monkeypatch.setattr(GC, "reader_available", lambda: False)
+    assert not GC.daily_join_on()
 
 
 def test_the_hold_route_threads_the_clocks_into_g4():

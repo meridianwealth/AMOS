@@ -32,7 +32,8 @@ WHAT THIS DOES.
     hourly rows reproduce every block (`disaggregate_blocks`), and otherwise
     every member window a block's span cuts is held (`cut_dates`).
   * Once the reader exists a DAILY candidate and every member are put on
-    their trading days too (`reader_available`), every held date counted.
+    their trading days too (`daily_join_on`), every held date counted;
+    `DAILY_JOIN_POLICY` reverts that in one word (R-CL409-1, provisional).
   * Without the reader every member is UNMEASURED with cause `clock`. The
     import is lazy and named, so its absence is a state the record shows.
 
@@ -439,6 +440,29 @@ def reader_available() -> bool:
     candidate goes through the reader only then: before it exists the daily
     join is the files' own dates, as it always was."""
     return _load_reader()[0] is not None
+
+
+#: R-CL409-1 (PROVISIONAL, self-resolved and break-tested by the gate's
+#: experiment D; in force awaiting presentation): which dates g4's DAILY join
+#: reads once CL-410's reader imports. "reader" puts the candidate and every
+#: member on its own trading days through `align` and counts what it holds
+#: (pre-registration amendment 7, D7); "stamped" is the files' own dates, as
+#: before CL-409, and is the one-word revert. The stamped join is the
+#: PERMISSIVE direction on a day-late member. It is the same question CL-416
+#: raises for ERC sizing and the seam repair, one of whose answers is the
+#: estate's own 17:00 New York candle (addendum 818). The intraday fold does
+#: not read it: an intraday key has no stamped day to fall back to.
+DAILY_JOIN_POLICY = "reader"
+DAILY_JOIN_POLICIES = ("reader", "stamped")
+
+
+def daily_join_on() -> bool:
+    """True when a DAILY g4 candidate goes through the reader: the policy
+    says "reader" and the reader imports. An unknown policy is refused."""
+    if DAILY_JOIN_POLICY not in DAILY_JOIN_POLICIES:
+        raise G4ClockMisuse(f"DAILY_JOIN_POLICY {DAILY_JOIN_POLICY!r} is not one of "
+                            f"{DAILY_JOIN_POLICIES}")
+    return DAILY_JOIN_POLICY == "reader" and reader_available()
 
 
 def member_clocks(book: Sequence[tuple], symbols: Mapping[str, str], *,

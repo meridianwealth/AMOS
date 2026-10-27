@@ -318,9 +318,10 @@ def _held_book_clocks():
 
 def _g4_daily_clocks(symbol, held_map):
     """F02 / CL-409 (amendment 7): (member clocks, the candidate's own clock)
-    for a DAILY g4 join once CL-410's reader exists, else (None, None)."""
+    for a DAILY g4 join once CL-410's reader exists and R-CL409-1's policy
+    says "reader", else (None, None)."""
     from adaptive_apex.research import g4_clock as _g4c
-    if not _g4c.reader_available():
+    if not _g4c.daily_join_on():
         return None, None
     return _held_book_clocks(), _g4c.clock_one(dict(held_map), symbol)
 
@@ -2102,7 +2103,7 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     _g4_intraday = any(_g4c.is_intraday_key(k) for k in _g4_cand)
     # amendment 7: a daily candidate goes through the reader only once it
     # exists; then the candidate's own clock and every member's are applied
-    _g4_daily_clock = (not _g4_intraday and _g4c.reader_available())
+    _g4_daily_clock = (not _g4_intraday and _g4c.daily_join_on())
     g4 = g4_correlation_to_book(
         _g4_cand, held_book=_held_book(),
         member_clocks=(_held_book_clocks()

@@ -209,9 +209,20 @@ the split most of the first would stay unmeasured.
     counting toward a daily candidate's g4, and a candidate with no reading
     of its own holds the whole book. That is the price of never pairing a
     day off; it is recorded per row (`g4_clock_held_dates`, the `clock`
-    cause with the reader's reason), never silent. `hold_route` and
+    cause with the reader's reason), never silent. ~~`hold_route` and
     `calibration_run` pass no clock, so their daily join stays the files'
-    own dates and their basis says `daily`.
+    own dates and their basis says `daily`.~~ *(struck 2026-10-27, same
+    session: the hold route is threaded through `premium_stage`'s
+    `g4_clocks_fn`, as `test_the_hold_route_threads_the_clocks_into_g4`
+    pins; a basket passes none. Only `calibration_run` passes no clock: its
+    book members carry no series symbol, so its join stays the files' own
+    dates and its basis says `daily`.)*
+  * Which dates the DAILY join reads is R-CL409-1, PROVISIONAL (dated
+    2026-10-27): `g4_clock.DAILY_JOIN_POLICY` is "reader" as the gate's D7
+    decided, and "stamped" reverts it in one word. It is CL-416's question
+    asked of g4, and the estate's own 17:00 New York candle (addendum 818)
+    is an answer neither arm measured. g4 records and gates nothing, so the
+    policy moves a recorded figure, never a pass.
   * The world is synthetic and the reader an oracle; the reader's own
     correctness and the venues' ruled closes are CL-410's measurement.
 
