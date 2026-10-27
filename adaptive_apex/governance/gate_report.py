@@ -1137,6 +1137,15 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # prod-2f's F58 / CL-404 gate (2026-10-27). Read before declaring: the one
+    # site is the skip-fixture-walk plant's empty chain, created inside the
+    # plant's own tempfile.mkdtemp root (`_fixture_walk_plant`, removed after);
+    # every world's stores live in their own mkdtemp roots too, written through
+    # the receipts module; the record goes through write_record.
+    'scripts/mc_cl404_receipt_chain_anchor.py': {
+        'open(os.path.join(d, "data", "receipts", "chain.jsonl"), "w").close()':
+            "an empty planted chain under the plant's tempfile.mkdtemp root; never data/receipts/",
+    },
     # prod-18's F50 / CL-395 gate (2026-10-26). Read before declaring: each site
     # writes a planted store inside a tempfile.TemporaryDirectory root the gate
     # creates per plant (`_in_tmp`); the record goes through write_record.

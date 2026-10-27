@@ -211,6 +211,19 @@ AFTER_CENSUS: Dict[str, Tuple[str, str]] = {
         "`tools/release.py` build, `governance/release.py` adopt and rollback, and the genesis); "
         "read by `adopt_authority.check_adopt` before an adopt and by `health/release_authority.py` "
         "nightly — the record of who authorised each live code change (F109, CL-367)")),
+    # F58 / CL-404 (2026-10-27, R-CL404-1, self-resolved and PROVISIONAL): the
+    # receipt chain sits in a census FIXTURE directory (`receipts`), so the
+    # census read it F and it stayed tracked; its writers APPEND. The ruling's
+    # own words put a live record with the live records, as R-CL237-1 did for
+    # ask_plants. D, not E: the backfill dedupes FROM it (`append_once`), so a
+    # rewound chain is re-receipted, and its rows are cited by receipt id.
+    "data/receipts/chain.jsonl": (D, (
+        "appended under its lock by `reporting/receipts.py` append / append_once — from "
+        "`scripts/receipt_events.py` (the tester loop's backfill, which dedupes from it), "
+        "`runtime/command_executor.py` (the executor daemon's run receipts) and "
+        "`scripts/run_kill_drill.py`; read by `reporting/l_emitter.py` and cited by receipt id "
+        "in `data/runs/runs.jsonl` and `data/health/adversarial_runs.jsonl` - the estate's "
+        "receipt authority (CL-404)")),
     "data/governance/probe_authorisation.json": (K, (
         "written by a person's act on Hussain's word only; read by `scripts/weekly_probe.py` before "
         "any live send — absent or unarmed, the probe is validate-only")),
@@ -502,16 +515,35 @@ def lost_stores(repo: str, root: Optional[str] = None) -> Dict[str, List[str]]:
     return {"lost": lost, "behind_snapshot": behind}
 
 
+def _fixture_dirs_with_live_stores() -> frozenset:
+    """The census fixture directories that hold a path read after the census
+    into a class that LEAVES git (CL-404)."""
+    names = set()
+    for p, (cls, _basis) in AFTER_CENSUS.items():
+        parts = p.split("/")
+        if len(parts) >= 3 and parts[1] in FIXTURE_DIRS and cls in LEAVES:
+            names.add(parts[1])
+    for prefix, cls, _basis in AFTER_CENSUS_PREFIX:
+        parts = prefix.split("/")
+        if len(parts) >= 3 and parts[1] in FIXTURE_DIRS and cls in LEAVES:
+            names.add(parts[1])
+    return frozenset(names)
+
+
 def on_disk(repo: str, classes=SNAPSHOT) -> List[str]:
     """Files under `data/` ON DISK in `classes`, tracked or not — so a store
     born after the untrack act is snapshotted and watched without anyone
     adding it to a list. Fixture directories are not walked."""
     root = os.path.join(repo, "data")
     out = []
+    # CL-404: a fixture directory holding a store read AFTER the census (the
+    # receipt chain, in `receipts`) is walked; pruning it hid that store from
+    # the snapshot, the ignore block and the `lost` record, whatever its class.
+    live_in_fixture = _fixture_dirs_with_live_stores()
     for dirpath, dirnames, filenames in os.walk(root):
         rel_dir = os.path.relpath(dirpath, repo).replace("\\", "/")
         parts = rel_dir.split("/")
-        if len(parts) == 2 and parts[1] in FIXTURE_DIRS:
+        if len(parts) == 2 and parts[1] in FIXTURE_DIRS and parts[1] not in live_in_fixture:
             dirnames[:] = []
             continue
         dirnames[:] = [d for d in dirnames if d != "cache"]

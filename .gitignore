@@ -252,6 +252,7 @@ data/governance/backup/
 /data/prospecting/stamp_weights.json
 /data/prospecting/table_k.json
 /data/prospecting/targeting_table.json
+/data/receipts/chain.jsonl
 /data/runs/command_map.json
 /data/runs/executor_heartbeat.json
 /data/runs/executor_run.log

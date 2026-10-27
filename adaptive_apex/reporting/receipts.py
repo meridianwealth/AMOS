@@ -49,6 +49,48 @@ module, a lock on a network share (SQLite's locking page warns those are
 unreliable), or atomicity of the single write against a power cut — a
 partial last line still reads TORN and refuses, and repair stays an
 operator act. Research: `research/R-CL393-receipt-chain-lock.md`.
+
+A REWOUND CHAIN STILL VERIFIES (F58 / CL-404, 2026-10-27). `verify` walks
+from GENESIS, so every PREFIX of a valid chain is itself VALID: a chain a git
+checkout, a `clean -x` or a restore of an older tree has cut back reads
+exactly as healthy as the one it replaced. This is the truncation weakness of
+any hash chain kept by one party (Schneier & Kelsey 1999; Crosby & Wallach
+2009, whose auditors keep earlier commitments for this reason; Certificate
+Transparency's clients keep the last signed head, RFC 9162). Measured on the
+live chain of 18 rows (`research/R-CL404-receipt-chain-store.md` §2): a
+rewind to 9 rows or fewer lost both `run` receipts for good and left three
+cited receipt ids dangling, and the backfill then re-receipted the remaining
+events under NEW ids.
+
+So, when `HEAL_POLICY` is "heal" — it SHIPS "off", by the gate's
+pre-registered rule, and turning it on is ruling R-CL404-2 (see the constant)
+— every append first brings the chain and an out-of-tree MIRROR of it into
+agreement, under the same lock (`_sync_anchor`). The mirror lives under
+git's common directory (`live_stores.home`), which no working-tree operation
+reaches, and holds exactly the bytes this module wrote:
+
+    SAME / FIRST     nothing to do (FIRST takes the mirror)
+    CAUGHT_UP        the chain verifies and has grown past the mirror (a write
+                     the mirror missed): the mirror is raised to it
+    HEALED           the chain is a strict BYTE PREFIX of the mirror (a
+                     rewind, or deleted): the missing bytes are written back,
+                     and nothing else — every restored byte is one this
+                     module once wrote, the chain's own hashes prove it
+    BEHIND           as HEALED, under `HEAL_POLICY = "refuse"`: refused
+    DIVERGED         neither is a prefix of the other: refused, an operator
+                     act (`accept`, or restore by hand) — healing over a
+                     divergence would discard rows somebody wrote
+
+Every heal, catch-up, refusal and accept is a row in the anchor's own event
+file beside the mirror. `HEAL_POLICY` is the one-word revert ("refuse" stops
+at BEHIND, "off" restores the behaviour before this fold). A chain outside a
+live tree (a test's tmp root, an estate copy carrying its private clone) is
+UNANCHORED and behaves exactly as before.
+
+What the anchor does NOT give: protection from an actor who can write the
+mirror too — the same account can rewind both together, and no local anchor
+can see that (Parno et al. 2011, Memoir; Matetic et al. 2017, ROTE); the
+weekly evidence snapshot is then the only witness, to its own date.
 """
 
 from __future__ import annotations
@@ -73,6 +115,219 @@ TORN = "TORN"
 
 def chain_path(root: str) -> str:
     return os.path.join(root, "data", "receipts", CHAIN_BASENAME)
+
+
+# ------------------------------------------------ the out-of-tree anchor (CL-404)
+#: "heal" restores a strict byte prefix from the mirror; "off" is the
+#: behaviour before CL-404 (no mirror is read or written); "refuse" refuses a
+#: chain behind the mirror and exists for the gate's comparison arm ONLY —
+#: with the mirror written first it wedges on a writer's crash (Memoir's
+#: wedge, measured: thousands of refusals of chains that had lost nothing).
+#:
+#: "off" BY THE PRE-REGISTERED RULE, not by preference (the research note
+#: §4): the gate's D1 adopts "heal" only if every invariant holds, and H1
+#: ("no cited receipt off the FINAL chain") failed on every run, because a
+#: rewind on a world's last step is read before any append can heal it — no
+#: local design can pass it without a git hook that does not exist. Every
+#: receipt the gate saw missing was back at the next sync. Turning this to
+#: "heal" is RULING R-CL404-2, raised for Hussain with that evidence.
+HEAL_POLICY = "off"
+MIRROR = "chain.mirror.jsonl"
+ANCHOR_EVENTS = "anchor_events.jsonl"
+SAME, FIRST, CAUGHT_UP, HEALED = "SAME", "FIRST", "CAUGHT_UP", "HEALED"
+BEHIND, DIVERGED, UNANCHORED, AHEAD = "BEHIND", "DIVERGED", "UNANCHORED", "AHEAD"
+_ANCHOR_CACHE: dict = {}
+
+
+def anchor_dir(path: str) -> Optional[str]:
+    """Where the mirror of the chain at `path` lives, or None (UNANCHORED).
+
+    Only the chain at `<root>/data/receipts/chain.jsonl` of a LIVE tree is
+    anchored: `live_stores.is_live_tree` reads a release as the live tree it
+    names (so a write through the release's `data/` junction and one through
+    the live path share one mirror) and an estate copy as not live (so a copy
+    never writes the real anchor — the is_live_tree lesson of 2026-10-12)."""
+    p = os.path.abspath(path)
+    d = os.path.dirname(p)
+    if (os.path.basename(p) != CHAIN_BASENAME or os.path.basename(d) != "receipts"
+            or os.path.basename(os.path.dirname(d)) != "data"):
+        return None
+    root = os.path.dirname(os.path.dirname(d))
+    key = os.path.normcase(root)
+    if key not in _ANCHOR_CACHE:
+        try:
+            from adaptive_apex.governance import live_stores as LS
+            _ANCHOR_CACHE[key] = (os.path.join(LS.home(root), "receipts")
+                                  if LS.is_live_tree(root) else None)
+        except Exception:
+            _ANCHOR_CACHE[key] = None
+    return _ANCHOR_CACHE[key]
+
+
+def _bytes(path: str) -> Optional[bytes]:
+    try:
+        with open(path, "rb") as fh:
+            return fh.read()
+    except FileNotFoundError:
+        return None
+
+
+def _rows_in(data: Optional[bytes]) -> int:
+    return (data or b"").count(b"\n")
+
+
+def _write_whole(path: str, data: bytes) -> None:
+    from adaptive_apex.runtime.durable_replace import replace
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = f"{path}.{os.getpid()}.tmp"
+    with open(tmp, "wb") as fh:
+        fh.write(data)
+        fh.flush()
+        os.fsync(fh.fileno())
+    replace(tmp, path)
+
+
+def _append_bytes(path: str, data: bytes) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "ab") as fh:
+        fh.write(data)
+        fh.flush()
+        os.fsync(fh.fileno())
+
+
+def _anchor_event(adir: str, row: dict) -> None:
+    from adaptive_apex.governance.locked_append import append_line
+    append_line(os.path.join(adir, ANCHOR_EVENTS), json.dumps(row, sort_keys=True))
+
+
+def _snapshot_rows(path: str) -> Optional[int]:
+    """Rows the newest evidence snapshot holds for this chain, or None when it
+    holds none or cannot be read (then nothing is refused on it)."""
+    try:
+        from adaptive_apex.governance import evidence_snapshot as ES
+        from adaptive_apex.governance.live_stores import _live_tree_of
+        root = _live_tree_of(
+            os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(path)))))
+        tip = ES.newest(root)
+        entry = (ES.manifest(root, tip) if tip else {}).get("data/receipts/" + CHAIN_BASENAME)
+        return int(entry["rows"]) if entry else None
+    except Exception:
+        return None
+
+
+def _sync_anchor(path: str, *, t: str) -> str:
+    """Bring the chain and its mirror into agreement. The caller holds
+    `pair_lock(path)`. Returns the state; raises ValueError on BEHIND (under
+    "refuse") and on DIVERGED, writing nothing to the chain."""
+    if HEAL_POLICY == "off":
+        return UNANCHORED
+    adir = anchor_dir(path)
+    if adir is None:
+        return UNANCHORED
+    mpath = os.path.join(adir, MIRROR)
+    disk = _bytes(path) or b""
+    mir = _bytes(mpath)
+    if mir and not mir.endswith(b"\n"):
+        # A power cut inside the mirror's write: the partial row never reached
+        # the chain (the mirror is written first), so no caller received it.
+        whole = mir[: mir.rfind(b"\n") + 1]
+        _write_whole(mpath, whole)
+        _anchor_event(adir, {"t": t, "state": "MIRROR_TAIL_TRIMMED",
+                             "bytes_trimmed": len(mir) - len(whole)})
+        mir = whole
+    base = {"t": t, "rows_chain": _rows_in(disk), "rows_mirror": _rows_in(mir)}
+    if mir is None:
+        # A missing mirror must not anchor a rewound chain (fail-closed, the
+        # literature's E3): the newest evidence snapshot is the second witness.
+        short = _snapshot_rows(path)
+        if short is not None and short > base["rows_chain"]:
+            _anchor_event(adir, {**base, "state": BEHIND, "refused": True,
+                                 "reason": f"no mirror, and the newest evidence snapshot "
+                                           f"holds {short} rows"})
+            raise ValueError(
+                f"receipts chain has {base['rows_chain']} rows, below the {short} the newest "
+                "evidence snapshot holds, and its anchor is missing — refusing to append; "
+                "restore it (tools/evidence_snapshot.py restore) or accept it — an operator act")
+        if verify(path)["posture"] in (EMPTY, VALID):
+            _write_whole(mpath, disk)
+            _anchor_event(adir, {**base, "state": FIRST})
+        return FIRST
+    if disk == mir:
+        return SAME
+    if disk.startswith(mir):
+        # Raised only to a chain that verifies: a torn or tampered tail never
+        # enters the mirror, so a later repair of it is never healed back.
+        if verify(path)["posture"] == VALID:
+            _write_whole(mpath, disk)
+            _anchor_event(adir, {**base, "state": CAUGHT_UP})
+        return CAUGHT_UP
+    if mir.startswith(disk):
+        if HEAL_POLICY != "heal":
+            _anchor_event(adir, {**base, "state": BEHIND, "refused": True})
+            raise ValueError(
+                f"receipts chain is BEHIND its anchor ({base['rows_chain']} of "
+                f"{base['rows_mirror']} rows) — refusing to append; restore it or "
+                "accept it (tools/receipt_anchor.py) — an operator act")
+        if verify(mpath)["posture"] != VALID:
+            _anchor_event(adir, {**base, "state": BEHIND, "refused": True,
+                                 "reason": "mirror does not verify"})
+            raise ValueError("receipts chain is BEHIND its anchor and the mirror does "
+                             "not verify — refusing to heal; an operator act")
+        _append_bytes(path, mir[len(disk):])
+        after = verify(path)
+        _anchor_event(adir, {**base, "state": HEALED, "bytes_restored": len(mir) - len(disk),
+                             "posture_after": after["posture"]})
+        return HEALED
+    _anchor_event(adir, {**base, "state": DIVERGED, "refused": True})
+    raise ValueError(
+        f"receipts chain has DIVERGED from its anchor ({base['rows_chain']} rows on "
+        f"disk, {base['rows_mirror']} in the mirror, neither a prefix of the other) — "
+        "refusing to append; repair is an operator act (tools/receipt_anchor.py)")
+
+
+def anchor_posture(path: str) -> dict:
+    """READ-only: how the chain stands against its mirror, in words —
+    SAME, BEHIND (a rewind not yet healed), AHEAD (the mirror missed a
+    write), DIVERGED, FIRST (no mirror yet) or UNANCHORED."""
+    adir = anchor_dir(path) if HEAL_POLICY != "off" else None
+    if adir is None:
+        return {"posture": UNANCHORED, "rows_chain": None, "rows_mirror": None}
+    with pair_lock(path):
+        disk = _bytes(path) or b""
+        mir = _bytes(os.path.join(adir, MIRROR))
+    out = {"rows_chain": _rows_in(disk), "rows_mirror": _rows_in(mir)}
+    if mir is None:
+        return {"posture": FIRST, **out}
+    if disk == mir:
+        return {"posture": SAME, **out}
+    if disk.startswith(mir):
+        return {"posture": AHEAD, **out}
+    if mir.startswith(disk):
+        return {"posture": BEHIND, **out}
+    return {"posture": DIVERGED, **out}
+
+
+def accept(path: str, *, reason: str, on: str) -> dict:
+    """A person's act: take the chain as it now is as its anchor — after a
+    deliberate repair, or to resolve DIVERGED. Refuses a chain that does not
+    verify, and an empty reason. Logged in the anchor's event file."""
+    if not reason.strip():
+        raise ValueError("an accept needs its reason")
+    adir = anchor_dir(path)
+    if adir is None:
+        raise ValueError(f"{path}: not an anchored chain (not the live tree's)")
+    with pair_lock(path):
+        state = verify(path)
+        if state["posture"] not in (EMPTY, VALID):
+            raise ValueError(f"the chain is {state['posture']}: repair it before accepting")
+        mpath = os.path.join(adir, MIRROR)
+        old = _bytes(mpath)
+        disk = _bytes(path) or b""
+        _write_whole(mpath, disk)
+        row = {"t": on, "state": "ACCEPTED", "reason": reason,
+               "rows_mirror_before": _rows_in(old), "rows_chain": _rows_in(disk)}
+        _anchor_event(adir, row)
+    return row
 
 
 def _canonical(obj) -> bytes:
@@ -155,6 +410,7 @@ def append(path: str, *, t: str, kind: str, event: dict) -> dict:
     `locked_append.AppendLockTimeout` if the lock is not had in 30 s:
     nothing is written then, never an unlocked write."""
     with pair_lock(path):
+        _sync_anchor(path, t=t)
         return _append_locked(path, t=t, kind=kind, event=event)
 
 
@@ -171,6 +427,9 @@ def append_once(path: str, *, t: str, kind: str, event: dict,
     if key not in event:
         raise KeyError(f"event carries no {key!r}: nothing to receipt once by")
     with pair_lock(path):
+        # healed BEFORE the find (CL-404): an event whose receipt a rewind cut
+        # off is found again, never receipted a second time under a new id
+        _sync_anchor(path, t=t)
         state = verify(path)
         if state["posture"] not in (EMPTY, VALID):
             raise ValueError(
@@ -196,10 +455,25 @@ def _append_locked(path: str, *, t: str, kind: str, event: dict) -> dict:
     row = {"seq": seq, "prev_hash": prev, "hash": h, "t": t,
            "kind": kind, "event": event, "signed": False}
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "a", encoding="utf-8", newline="\n") as fh:
-        fh.write(json.dumps(row, sort_keys=True) + "\n")
-        fh.flush()
-        os.fsync(fh.fileno())
+    data = (json.dumps(row, sort_keys=True) + "\n").encode("utf-8")
+    # The MIRROR takes the row FIRST, the chain second (CL-404, amendment 3 of
+    # the gate's pre-registration). Written the other way, a writer killed
+    # between the two fsyncs left a chain row the mirror lacked, and a rewind
+    # before the next append healed it away — a cited run receipt, lost: the
+    # gate's first run read RED on exactly that (24 of 300 worlds). Mirror
+    # first, a crash leaves the MIRROR one row ahead, and the next sync heals
+    # a row the module fully formed and no caller ever received. A failed
+    # mirror write leaves the chain ahead instead, which the next sync reads
+    # as CAUGHT_UP. Only an EXISTING mirror is extended: a missing one is taken
+    # whole at the next sync (FIRST), never started from this one row.
+    adir = anchor_dir(path) if HEAL_POLICY != "off" else None
+    mpath = os.path.join(adir, MIRROR) if adir is not None else None
+    if mpath is not None and os.path.exists(mpath):
+        try:
+            _append_bytes(mpath, data)
+        except OSError:
+            pass
+    _append_bytes(path, data)
     return row
 
 

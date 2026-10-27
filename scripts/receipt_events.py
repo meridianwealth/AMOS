@@ -57,6 +57,16 @@ def _fill_day(f):
 
 
 def run(root: str) -> dict:
+    """The backfill. A chain the anchor refuses (CL-404: BEHIND under the
+    refuse policy, or DIVERGED) is RETURNED as a refusal with its reason —
+    the tester loop swallows exceptions, so a raise would say nothing."""
+    try:
+        return _run(root)
+    except ValueError as exc:
+        return {"chained": 0, "posture": "REFUSED", "reason": str(exc)[:300]}
+
+
+def _run(root: str) -> dict:
     path = receipts.chain_path(root)
     state = receipts.verify(path)
     if state["posture"] not in (receipts.EMPTY, receipts.VALID):
