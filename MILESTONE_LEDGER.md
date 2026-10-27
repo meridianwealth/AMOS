@@ -90947,3 +90947,23 @@ LEFTOVERS:
 SUITE: before the first edit, at 6f199556 (parallel `-n 16`): **10,530 collected, 10,519 passed, 3 failed, 8 skipped**. The failures: `test_r24_proposal_legs` (the nine notes), `test_pending_expiry` (CL-412 itself) and `test_health_nightly_smoke` (its 840 s timeout under load). After: in the dated note below.
 
 FILES: `adaptive_apex/testing/pending_carry.py`, `tests/test_pending_carry.py`, `scripts/mc_cl412_carried_decisions.py`, the gate's pre-registration and record under `artifacts/`, `research/R-CL411-CL412-sealed-suite-residue.md`, `research/R-CL378-sealed-suite.md`, `tests/test_pending_expiry.py`, `tests/test_command_executor.py`, `tests/live_state_tests.json`, `adaptive_apex/governance/sealed_suite.py`, `adaptive_apex/governance/suite_store_guard.py`, `tests/test_suite_store_guard.py`, `tools/sealed_suite.py`, `tests/test_sealed_suite_residue.py`, `tools/fold_pending/F106b_residue_vault.py` (repo fac591de); the fold's files in the dated note below.
+
+*Dated note 2026-10-27 (prod-18), the commits this addendum names and the suite after.*
+- **Commits.** The build landed as repo `fac591de`. The vault commit `4656da8` carries:
+  - the CL-411 and CL-412 Status cells (FIXED);
+  - the four door rows in id order: CL-415 and CL-416 (prod-8a's, carried byte-identical at their request, their own commit being held), CL-417 (this fold's) and CL-418 (this fold's, into prod-2f's F117).
+- **The fold landed as repo `debcaaf5`:**
+  - `CL_DISPOSITION["411"]` and `["412"]` = `CR-SEALED-SUITE` (row L84), and `FOLDED_CL_IDS` gains both;
+  - `UNFOLDED_CL_BASELINE` 45 -> 47, MEASURED with `tools/ratchet_pin.py` at vault 4656da8 in a throwaway worktree of HEAD-plus-mine (left CL-411, CL-412; arrived CL-415..418);
+  - `FAULT_CLASS` and the cluster rows for the four door rows;
+  - the CLAUDE.md pointer, and this block;
+  - all of it as HEAD-plus-mine blobs. prod-2f's CL-419 was deliberately not carried, and landed after it (21e165fb).
+- **Suite after**, in the live tree on HEAD `debcaaf5` plus the working copy (parallel `-n 16`): **10,670 collected, 10,659 passed, 3 failed, 8 skipped.** None of the failures is this fold's:
+  - `test_r24_proposal_legs`: the same nine notes as before. This fold's note conforms.
+  - `test_one_register` `test_every_register_id_a_fault_disposition_names_is_a_live_register_row` reads `['CL-410 -> CR-SERIES-CLOCK']`, and `test_a_planted_unfolded_fault_is_caught` reads 47 where the pin expects 48. Both are prod-8a's uncommitted CL-410 fold in the working copy (its disposition names row L88, not yet in the vault; folding CL-410 takes one from the count). In a clean worktree at HEAD `21e165fb` both pass.
+- **The +140 collected** (10,530 before) are this fold's 27 new tests and peers' tests committed between the runs.
+- **The cluster's own tests at HEAD**, in a clean worktree at `21e165fb` (`test_one_register`, `test_health_benchmark`, `test_id_registry`, `test_fault_intake`, this fold's six files, `test_suite_lanes`, `test_live_state_store`, `test_suite_compare`, `test_claude_md_makes_no_stale_claims`): **372 passed, 2 skipped, 1 failed**. The failure is `test_a_every_file_path_mentioned_exists`, because a worktree has no live stores. Its missing-path set is identical with and without this fold's pointer (measured in the throwaway worktree), and it passes in the live tree.
+- **The sealed live lane at `21e165fb`** (which includes prod-2f's 86a94f9): 183 collected, 179 passed, 4 failed (`claude_md` paths, `f58`, the chaos vault parameter, `l_metamorphic`). `test_health_loop_stages` passes, which confirms CL-418's fix.
+- **A slip of this session's, repaired before any commit read it.** My first working-copy edit of `tests/test_one_register.py` picked the wrong struck line (an older strike of the same value). The committed blob was right. The route recorded the committed line as one the working copy lacked, and the working copy now carries it.
+
+LEFTOVERS: none beyond the block above — every line there is tagged.
