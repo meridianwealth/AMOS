@@ -1147,6 +1147,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the nightly outruns its scheduled task's one-hour limit; the run
     # survives only because the kill misses the child
     "CL-434": "K00:measured",
+    # g4 member placement reads the clock, not identity (CL-415's reader
+    # disagrees on 17 quarters)
+    "CL-435": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
