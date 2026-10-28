@@ -239,3 +239,116 @@ def test_the_unprefixed_reading_names_only_the_same_file():
                  _LONG + "C:\\a\\\\b", _LONG + "Volume{0}\\a", _LONG + "GLOBALROOT\\x", "\\\\.\\nul"):
         assert u(kept) == kept, kept
     assert write_fence._unprefix("\\\\.\\C:\\a", "\\\\.\\") == "C:\\a"
+
+
+_B = chr(92)
+
+
+def _admin_share(path) -> str:
+    """`path` spelt through the SMB redirector's admin share, or "" when the
+    path has no drive letter or the share cannot be reached on this machine."""
+    p = os.path.abspath(str(path))
+    if len(p) < 3 or p[1:3] != ":" + _B:
+        return ""
+    unc = _B * 2 + "localhost" + _B + p[0] + "$" + p[2:]
+    return unc if os.path.isdir(unc) else ""
+
+
+@_WIN
+def test_plant_a_redirector_spelling_of_a_folder_inside_a_root_is_allowed(roots):
+    """CL-417 (F22, 2026-10-28), plant: the fence read its roots by spelling,
+    so a write through the admin share (by any host name, and its long-path
+    UNC form) into a folder INSIDE its root was refused, a permanent false
+    red in the sealed lane (measured: 7 of 13 spellings of one folder). RED
+    before the fix. It is now re-spelt under the root by folder identity and
+    counted, in both directions of arming."""
+    scratch, _ = roots
+    unc = _admin_share(scratch)
+    if not unc:
+        pytest.skip("no admin share reachable for the temporary folder")
+    (scratch / "sub").mkdir()
+    by_ip = _B * 2 + "127.0.0.1" + unc[len(_B * 2 + "localhost"):]
+    long_unc = _LONG + "UNC" + unc[1:]
+
+    def act():
+        with open(unc + _B + "a.txt", "w") as fh:
+            fh.write("x")
+        with open(by_ip + _B + "sub" + _B + "b.txt", "w") as fh:
+            fh.write("x")
+        with open(long_unc + _B + "c.txt", "w") as fh:
+            fh.write("x")
+        os.mkdir(unc + _B + "made")
+    rep = _fenced(scratch, act)
+    assert rep["refused"] == [] and rep["hermetic"] is True
+    assert rep["identity"] == 4
+    assert (scratch / "sub" / "b.txt").exists() and (scratch / "c.txt").exists()
+    assert (scratch / "made").is_dir()
+    # a root armed in the redirector's spelling holds the drive spelling too
+    write_fence.arm([unc])
+    try:
+        (scratch / "plain.json").write_text("p")
+    finally:
+        rep = write_fence.disarm()
+    assert rep["refused"] == [] and rep["identity"] == 1
+
+
+@_WIN
+def test_twin_a_redirector_write_that_lands_outside_a_root_is_still_refused(roots):
+    """CL-417, twin: identity must not open the fence for a write that LANDS
+    outside. A junction inside the root onto a live folder (Windows resolves
+    it through the share too), a share spelling of the live folder, and a
+    `..` hop out are each refused, in the share and drive spellings."""
+    import _winapi
+    scratch, live = roots
+    unc = _admin_share(scratch)
+    if not unc:
+        pytest.skip("no admin share reachable for the temporary folder")
+    _winapi.CreateJunction(str(live), str(scratch / "j"))
+    targets = [unc + _B + "j" + _B + "via_share.json", str(scratch / "j" / "via_drive.json"),
+               _admin_share(live) + _B + "direct.json",
+               unc + _B + ".." + _B + "live" + _B + "hop.json"]
+    for t in targets:
+        def act(t=t):
+            with pytest.raises(PermissionError):
+                open(t, "w").close()
+        rep = _fenced(scratch, act)
+        assert len(rep["refused"]) == 1 and rep["identity"] == 0, t
+    assert list(live.iterdir()) == []
+
+
+@_WIN
+def test_twin_an_identity_match_alone_does_not_open_the_fence(roots, monkeypatch):
+    """CL-417, twin: Windows file ids can be zero or unstable on some file
+    systems (bpo-33935, bpo-40095), so a FALSE identity match must not let a
+    write out. Three false matches, each onto the root's own id: every folder
+    reporting one id, the live SIBLING colliding, and a same-named folder
+    elsewhere colliding. Each live write is still refused; with no id at all,
+    nothing is re-spelt. (Found by this fold's own break test: with one id
+    comparison, the first two let the write out.)"""
+    scratch, live = roots
+    twin = live / scratch.name
+    twin.mkdir()
+    real = write_fence._identity
+    root_id = real(str(scratch))
+    if not _admin_share(live):
+        pytest.skip("no admin share reachable for the temporary folder")
+    collide = {
+        "constant": lambda path: (1, 1),
+        "sibling": lambda path: root_id if os.path.samefile(path, live) else real(path),
+        "same_name": lambda path: root_id if os.path.samefile(path, twin) else real(path),
+    }
+    for how, fake in collide.items():
+        monkeypatch.setattr(write_fence, "_identity", fake)
+        folder = twin if how == "same_name" else live
+        target = _admin_share(folder) + _B + "store.json"
+
+        def act(target=target):
+            with pytest.raises(PermissionError):
+                open(target, "w").close()
+        rep = _fenced(scratch, act)
+        assert len(rep["refused"]) == 1 and rep["identity"] == 0, how
+        assert not os.path.exists(target), how
+    monkeypatch.setattr(write_fence, "_identity", lambda path: None)
+    target = write_fence._norm(_admin_share(scratch) + _B + "x")
+    assert write_fence._respelt(target, (write_fence._norm(scratch),)) is None
+    assert not (live / "store.json").exists()

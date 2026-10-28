@@ -57,6 +57,19 @@ guarding. `arm(roots, coordination=True)` allows exactly those two shapes
 and COUNTS them; nothing else is relaxed, and the strict default every other
 harness arms (the no-op gate's I5 reads `hermetic` from it) is unchanged.
 
+**ONE FOLDER, MANY SPELLINGS (CL-417, F22, 2026-10-28).** A root was read by
+its spelling only, so every spelling Windows routes through the SMB
+redirector (an admin share by any host name, `\\\\?\\UNC`, `GLOBALROOT\\Device\\
+Mup`, a mapped drive) of a folder INSIDE a root was refused: 7 of 13
+spellings of one folder, measured, and a permanent false red in the sealed
+lane, while `suite_store_guard` (CL-392) read the same folder by identity. A
+write the spellings refuse is now re-spelt under its root by folder identity
+(`_respelt`), confirmed by the root's name and its parent's identity
+(`_same_place`), and re-read by the ordinary rule, so a junction on the way
+out is still refused; it is counted under `identity`. Graded against
+Windows' own answer by `scripts/mc_cl417_fence_identity.py`;
+`research/R-CL417-fence-identity.md` carries the sources and the limits.
+
 `pool_witness` (CL-88) guards ONE file — the live trial pool — by identity in
 the re-judge workers; this is its allowlist complement and reuses its
 write-mode test. Both hooks can be installed in one process; each is
@@ -78,7 +91,7 @@ _STATE: Dict[str, object] = {
     "installed": False, "armed": False, "roots": (),
     "refused": [], "allowed": 0, "bytecode": 0,
     "read_only_children": 0, "unmediated": [],
-    "coordination": False, "coordinated": 0,
+    "coordination": False, "coordinated": 0, "identity": 0,
 }
 
 _DEVICES = {os.path.normcase(os.devnull), os.path.normcase("\\\\.\\nul")}
@@ -178,6 +191,85 @@ def _inside(p: str, roots: Tuple[str, ...]) -> bool:
     return any(p == r or p.startswith(r.rstrip(os.sep) + os.sep) for r in roots)
 
 
+def _identity(path):
+    """(volume, file id) of an EXISTING folder, following junctions; None when
+    it cannot be read or the file system reports no id (`st_ino` 0)."""
+    try:
+        s = os.stat(path)
+    except (OSError, ValueError):
+        return None
+    return (s.st_dev, s.st_ino) if s.st_ino else None
+
+
+def _same_place(d: str, root: str, ident) -> bool:
+    """A folder whose identity equals a root's is taken for that root only
+    when two independent readings agree as well: it carries the root's own
+    NAME, and its parent has the root's parent's identity, which differs from
+    its own. One id comparison alone is not trusted (a constant or colliding
+    id, e.g. a sibling, would pass it); a false match now needs a same-named
+    folder under a parent of the same id, i.e. the root itself. A root with
+    no parent (a drive or a share's top) needs the name only."""
+    if os.path.normcase(os.path.basename(d)) != os.path.normcase(os.path.basename(root)):
+        return False
+    up_r = os.path.dirname(root)
+    if up_r == root:
+        return True
+    pu = _identity(up_r)
+    return pu is not None and pu != ident and _identity(os.path.dirname(d)) == pu
+
+
+def _respelt(p: str, roots: Tuple[str, ...]):
+    """CL-417 (F22, 2026-10-28): `p` re-spelt under the allowed root it lies
+    in, found by the IDENTITY of the folders it passes through, or None.
+
+    The fence compared spellings only, so every spelling Windows routes
+    through the SMB redirector (`\\\\localhost\\c$\\...` by any host name,
+    `\\\\?\\UNC\\...`, `GLOBALROOT\\Device\\Mup`, a mapped drive) read outside
+    a root it was inside: `realpath` returns the redirector's own spelling,
+    which no string rule maps to the drive (`GetFinalPathNameByHandle`).
+    `suite_store_guard._by_identity` (CL-392) already reads one folder by its
+    identity, so the two owners disagreed about what one file is.
+
+    Walks up from the write's folder (already `realpath`-resolved by `_norm`)
+    to the first folder whose identity is a root's. An identity match alone
+    is NOT trusted, because Windows file ids can be zero or unstable on some
+    file systems (bpo-33935, bpo-40095), so a false match must not open the
+    fence: `_same_place` also requires the root's name and its parent's
+    identity. The target is re-spelt as that root's own spelling plus the walked
+    tail. That folder must have the write's folder's identity, and the
+    re-spelt path is then read by `_norm` and `_inside` exactly as a plain
+    write is, so a junction on the tail is resolved locally and a write
+    landing outside is still refused. Called only on the refusal path; a
+    write the spellings already allow never reaches it."""
+    if os.name == "nt" and p.startswith(_LITERAL) and not _exact(p):
+        return None
+    parent, name = os.path.split(p)
+    here = _identity(parent)
+    if here is None:
+        return None
+    ids: Dict[tuple, str] = {}
+    for r in roots:
+        i = _identity(r)
+        if i is not None:
+            ids.setdefault(i, r)
+    d, tail, i = parent, [], here
+    for _ in range(64):
+        if i is not None and i in ids:
+            if not _same_place(d, ids[i], i):
+                return None
+            folder = os.path.join(ids[i], *reversed(tail))
+            if _identity(folder) != here:
+                return None
+            q = _norm(os.path.join(folder, name))
+            return q if _inside(q, roots) else None
+        up, leaf = os.path.split(d)
+        if up == d or not leaf:
+            return None
+        tail.append(leaf)
+        d, i = up, _identity(up)
+    return None
+
+
 def _target(event: str, args) -> object:
     if event == "open":
         path, mode, flags = (tuple(args) + (None, None, None))[:3]
@@ -264,6 +356,11 @@ def _hook(event: str, args) -> None:
         with _LOCK:
             _STATE["coordinated"] += 1
         return
+    if _respelt(p, _STATE["roots"]) is not None:
+        with _LOCK:
+            _STATE["allowed"] += 1
+            _STATE["identity"] += 1
+        return
     with _LOCK:
         _STATE["refused"].append((event, p))
     raise PermissionError(f"write fence (CL-85): {event} outside the allowed "
@@ -284,7 +381,8 @@ def arm(roots: Iterable, coordination: bool = False) -> None:
             _STATE["installed"] = True
         _STATE.update(roots=roots, refused=[], allowed=0, bytecode=0,
                       read_only_children=0, unmediated=[], armed=True,
-                      coordination=bool(coordination), coordinated=0)
+                      coordination=bool(coordination), coordinated=0,
+                      identity=0)
 
 
 def disarm() -> Dict[str, object]:
@@ -292,7 +390,8 @@ def disarm() -> Dict[str, object]:
     `unmediated` [argv of each child not on the read-only list], counts of
     `allowed` writes, `bytecode` cache writes, `coordinated` lock and
     no-op mkdir events (CL-233; 0 unless armed with coordination),
-    `read_only_children`, and
+    `identity` writes allowed only once re-spelt under their root by folder
+    identity (CL-417; also counted in `allowed`), `read_only_children`, and
     `hermetic` — True only when nothing was refused AND no unmediated child
     ran."""
     with _LOCK:
@@ -303,6 +402,7 @@ def disarm() -> Dict[str, object]:
                 "allowed": _STATE["allowed"], "bytecode": _STATE["bytecode"],
                 "read_only_children": _STATE["read_only_children"],
                 "coordinated": _STATE["coordinated"],
+                "identity": _STATE["identity"],
                 "hermetic": not refused and not unmediated}
 
 

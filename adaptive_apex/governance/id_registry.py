@@ -1921,6 +1921,10 @@ CL_DISPOSITION: dict = {
     # live-store guard reads a write the spellings place outside every root
     # by the identity of its folders (8.3, admin share, junction)
     "392": "CR-HARNESS-HYGIENE",
+    # F22 tenth fold (2026-10-28, prod-f7, addendum 946): CL-417 FIXED - the
+    # write fence reads a write its spellings refuse by the identity of its
+    # folders, confirmed by the root's name and parent, then re-read by spelling
+    "417": "CR-HARNESS-HYGIENE",
     # F66 (2026-10-26, prod-07, addendum 881): CL-390 FIXED - the census's two
     # readers read a declaration key through ONE resolver, `gate_report.declaration_path`
     "390": "CR-ARTIFACT-RECORDS",

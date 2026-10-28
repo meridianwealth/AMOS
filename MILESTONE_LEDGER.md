@@ -91560,3 +91560,45 @@ SUITE: before any edit, at 6f199556 (parallel `-n 16`): **10,530 collected, 10,5
 The after-run is in a dated note below.
 
 FILES: `adaptive_apex/series/series_clock.py`, `scripts/mc_cl410_series_clock.py`, `tests/test_cl410_series_clock.py`, `research/R-CL410-series-clock.md`, `artifacts/mc_cl410_series_clock/preregistration.md`, `artifacts/mc_cl410_series_clock/prereg_sha1.txt`, `artifacts/mc_cl410_series_clock/run_seed271027.json`, `artifacts/mc_cl410_series_clock/run_seed7.json`, `artifacts/mc_cl410_series_clock/run_seed20261027.json`, `artifacts/mc_cl410_series_clock/run_seed410.json`, `artifacts/mc_cl410_series_clock/seen_runs/run_seed7_amendment7.json`, `artifacts/mc_cl410_series_clock/seen_runs/run_seed20261027_amendment7.json`, `artifacts/mc_cl410_series_clock/seen_runs/run_seed410_amendment7.json`, `artifacts/mc_cl410_series_clock/seen_runs/run_seed271027_liveleg_defective.json`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `CLAUDE.md`; vault `05-build/open-items.md`. CL-415's and CL-416's `FAULT_CLASS` and cluster entries landed with their door rows (repo debcaaf5, vault 4656da8, carried by prod-18).
+
+## Addendum 946 — F22 `HARNESS-HYGIENE`: CL-417 FIXED and folded onto L48 `CR-HARNESS-HYGIENE` — **the write fence reads a write its spellings refuse by the IDENTITY of the folders it passes through, confirmed by the root's name and its parent's identity and then re-read by the ordinary rule, so every SMB-redirector spelling of a folder inside a root is allowed and a write landing outside is still refused** (session adaptive-apex-oneclick-prod-f7; F22 handed by Hussain in session; built and landed 2026-10-28)
+
+**The gap (R3, named before the build).** `adaptive_apex/research/write_fence.py` decided by the written path's SPELLING alone. `suite_store_guard` (CL-392) decided by spelling and then by folder identity, so the two owners of "one folder" disagreed (R4 clause (a)). Measured on this machine: of 13 spellings of one folder, 7 were refused by the fence at HEAD 167fdb40, and every refused one goes through the SMB redirector: the admin share by `localhost`, `LOCALHOST`, `127.0.0.1`, `[::1]` and the machine name; `\\?\UNC`; `GLOBALROOT\Device\Mup`; and a drive mapped by `net use`. `realpath` returns the redirector's own spelling, which `GetFinalPathNameByHandle` cannot turn into the drive. Fail-closed, so nothing escaped; the cost was a permanent false red in every sealed hermetic run (`test_plant_a_store_reached_by_another_spelling_is_refused`).
+
+**What the build does that the check does not require.** It covers every redirector spelling (any host name, the long-path and GLOBALROOT forms, a mapped drive) and roots armed in the redirector's spelling, not the one test. It counts each such write under a new `identity` key of the fence's record. And it defends against a FALSE identity match, which the counter-source says Windows ids allow.
+
+**The mechanism.** `_respelt` runs only on the refusal path. It walks up from the write's `realpath`-resolved folder to the first folder whose `(st_dev, st_ino)` (nonzero) is a root's. `_same_place` requires that folder to carry the root's own name, and its parent to have the root's parent's identity, distinct from its own. The target is re-spelt under the root, the re-spelt folder must have the write's folder's identity, and the re-spelt path is re-read through `_norm` and `_inside` exactly as a plain write is. A write the fence allowed before takes the same path and costs the same.
+
+**Research** (`research/R-CL417-fence-identity.md`, legs conform). A: Microsoft's path formats (one file, six spellings), `GetFinalPathNameByHandle`, Landlock (an allowlist decided by inode identity), CWE-41/40/42/58, PEP 578, Python `samefile`. COUNTER-SOURCES: bpo-33935, bpo-40095 and python-list 2020-08 (`st_ino` zero or unstable on some file systems; B, CPython core developers, nothing sold), and Tsafrir et al. FAST 2008 (A, TOCTTOU). Reconciled: an unstable id can only fail a match, which is safe, and a false match is what `_same_place` exists for.
+
+**Pre-registered rule and result.** The rule was fixed in the note's §3 before the gate's first run. `scripts/mc_cl417_fence_identity.py` grades OLD (167fdb40), NEW, ADMIN (the narrow `\\host\X$` translation) and BLIND (the store guard's lexical walk copied into the allowlist) against Windows' own placement of the file, on seeds 20261028, 7 and fresh 91827, 900 draws (812 with a truth). Results:
+- OLD: 349 false refusals, 0 escapes.
+- NEW: **0 and 0**.
+- ADMIN: 69 false refusals (every root armed in its share spelling).
+- BLIND: **146 escapes**.
+
+NEW equals the store guard's reading on all 593 junction-free draws. GREEN, 6 of 6 invariants. NEW is adopted by the rule; ADMIN does not tie.
+
+**Break test (found by this fold, fixed before landing).** NEW's first form trusted one identity comparison. The unit twin made every folder report one id, and then a live sibling report the root's id, and both let the write out (an empty tail re-reads to "inside"). `_same_place` closes both, plus a same-named folder elsewhere. The gate's first full run, GREEN, was on that first form and is superseded. Trials counted: two designs, one gate run each.
+
+**Tests.** `tests/test_write_fence.py`: 16 collected and 16 passed before; 19 and 19 after. Three were added by name and none was edited: the plant `test_plant_a_redirector_spelling_of_a_folder_inside_a_root_is_allowed`, which goes RED on 167fdb40 with the fault's own refusal; the twin `test_twin_a_redirector_write_that_lands_outside_a_root_is_still_refused`; and the twin `test_twin_an_identity_match_alone_does_not_open_the_fence`. `tests/test_suite_store_guard.py`, `tests/test_counterfactual_fence.py`, `tests/test_f22_station_one_hermetic.py` and `tests/test_sealed_suite_residue.py` pass unchanged (71 with the fence file).
+
+**Fold.**
+- CL-417: Status ~~OPEN~~ FIXED 2026-10-28, folded onto L48 `CR-HARNESS-HYGIENE`, whose last cell gains this addendum (vault 9be1e8c, a HEAD-plus-mine blob of the two cells; the first attempt was refused on a moved vault HEAD, peer CL-430's f87b916, and rebuilt on it).
+- `CL_DISPOSITION["417"] = "CR-HARNESS-HYGIENE"`; `FOLDED_CL_IDS` gains "417".
+- `UNFOLDED_CL_BASELINE` 51 -> 55, MEASURED with `tools/ratchet_pin.py` at vault 9be1e8c: left CL-417; arrived CL-426, CL-427, CL-428, CL-429 and CL-430, logged by other sessions since the pin and recorded here, not this fold's rows. Pin `UNFOLDED_CL_VAULT` moved to 9be1e8c, the old lines struck.
+- `gate_report.NON_RECORD_SITES` declares the gate's two scratch write sites, read one by one: the module copies and the drawn spellings, all inside its mkdtemp root.
+- Order on the shared files was agreed with prod-8a (released F14's claim), prod-e0 (CL-413) and prod-7a (CL-405): this fold lands first.
+- No git worktree was created or removed by this fold (ARCH-06 §28.F(iv)). The pre-fold check ran in the shared tree through a pytest plugin that loads 167fdb40's module source, under C:\t, never a worktree.
+
+RULINGS: none — no ruling was needed or self-resolved; NEW against ADMIN was settled by the rule pre-registered in the note's §3.
+
+LEFTOVERS:
+- a named share whose name differs from the root folder's is refused, fail-closed, and is unmeasured (creating one needs elevation) — `LIMIT — research note §6; the safe direction`
+- a hard-linked file inside a root whose other name is outside — `LIMIT — pre-existing, decided by folder, the estate makes no hard links`
+- the fence stays a tripwire: a junction swapped between check and open is not caught — `LIMIT — PEP 578, Tsafrir et al. 2008`
+- `test_r24_proposal_legs` reads nine other research notes as non-conforming — `LIMIT — carried since 918, not this fold's notes`
+
+SUITE: the before and after runs are recorded in a dated note below. The before run was taken at cf60a200 with 8 workers; the first attempt with 16 workers died in collection on a Windows MemoryError, with 56 GB physical memory free.
+
+FILES: `adaptive_apex/research/write_fence.py`, `tests/test_write_fence.py`, `scripts/mc_cl417_fence_identity.py`, `research/R-CL417-fence-identity.md`, `artifacts/mc_cl417_fence_identity/run_2026-10-28.json`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `adaptive_apex/governance/gate_report.py`, `MILESTONE_LEDGER.md`
