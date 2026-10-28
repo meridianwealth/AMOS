@@ -103,6 +103,24 @@ GATE_GLOB = "mc_*.py"
 HARNESS = frozenset({"adaptive_apex/governance/gate_report.py"})
 TIMEOUT_S = 900
 WORKERS = 4
+# F118 / CL-423 (RULED by Hussain, ledger addendum 950): a declared, dated
+# per-gate budget for the nine gates that outran TIMEOUT_S, each TWICE the
+# runtime measured 2026-10-28 by session prod-07 (no timeout, four workers,
+# the release gate's estate copy at 0e2b34a8; seconds, rounded up). Every
+# other gate keeps TIMEOUT_S, and a gate past its budget still reads TIMEOUT,
+# which FAILS. mc_f46_register_shape is budgeted and stays RED under CL-432.
+GATE_BUDGETS_MEASURED_ON = "2026-10-28"
+GATE_BUDGETS_S = {
+    "scripts/mc_adopt_under_cooldown.py": 5479,     # measured 2739.4 s
+    "scripts/mc_cl172_retire_option.py": 7331,      # measured 3665.2 s
+    "scripts/mc_executor.py": 2233,                 # measured 1116.1 s
+    "scripts/mc_f102_averaged_trading.py": 8670,    # measured 4334.8 s
+    "scripts/mc_f12_station.py": 6285,              # measured 3142.1 s
+    "scripts/mc_f13_breadth.py": 2028,              # measured 1013.7 s
+    "scripts/mc_f29_restated_caches.py": 4225,      # measured 2112.2 s
+    "scripts/mc_f46_register_shape.py": 2145,       # measured 1072.5 s
+    "scripts/mc_hunt_by_shape.py": 3447,            # measured 1723.3 s
+}
 DATE_FLAGS = ("--run-on", "--recorded-on", "--on", "--as-of")
 
 GREEN, RED, TIMEOUT, ERROR = "GREEN", "RED", "TIMEOUT", "ERROR"
@@ -363,8 +381,10 @@ def run_gates(release_root: Path, selection: dict, *, python: str, on: str,
 
     def one(item):
         g, argv, why = item
-        r = run(argv, str(release_root), timeout)
-        return g, {"verdict": read_run(r), "argv": argv[1:], "selected_for": why, **r}
+        budget = GATE_BUDGETS_S.get(g, timeout)     # CL-423: the declared budget, else the default
+        r = run(argv, str(release_root), budget)
+        return g, {"verdict": read_run(r), "argv": argv[1:], "selected_for": why,
+                   "budget_s": budget, **r}
 
     with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
         for g, res in ex.map(one, todo):
