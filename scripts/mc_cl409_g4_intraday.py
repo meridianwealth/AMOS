@@ -498,8 +498,8 @@ def plants(seed: int) -> dict:
     # P-silent / I3: a reader failure turned into "aligned"
     orig = GC.clock_one
 
-    def silent(returns, symbol, *, reader=None):
-        r = orig(returns, symbol, reader=reader)
+    def silent(returns, symbol, *, reader=None, **kw):   # CL-435: forwards `identity`
+        r = orig(returns, symbol, reader=reader, **kw)
         # windows supplied, so the clock STATE is the only guard left standing
         return (GC.MemberClock("aligned", dict(returns), 0, 0, "planted",
                                windows=bounded_windows(dict(returns), 0))

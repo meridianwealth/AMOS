@@ -58,6 +58,16 @@ SERIES_CLOCK_MODULE = "adaptive_apex.series.series_clock"
 #: The reader's names this module calls.
 READER_NAMES = ("reading_for", "align", "anchor_close_utc")
 
+#: CL-435 (F02, ruled "yes" by Hussain 2026-10-28, relayed by amos-assistant):
+#: the IDENTITY reader (CL-415, F02's addendum 958). The clock reader asks
+#: which day a daily file's return belongs to, and reads a correlation, which
+#: calls a quarter pairable wherever another instrument co-moves with this
+#: one; the identity reader asks whether the daily file IS this instrument,
+#: by level (Schwenkler, Shah & Yang, grade A, research/R-CL415-sibling-
+#: identity.md). A held-book member's quarter it reads CONTRADICTED is HELD,
+#: named with that cause, never paired. Read lazily, like the clock reader.
+IDENTITY_MODULE = "adaptive_apex.series.sibling_identity"
+
 #: How a bar KEY relates to the bar's span, per creation-loop interval.
 #: 15m and 1h are native bars keyed by their start. 4h and 8h are NOT bars:
 #: `market_data` takes every k-th hourly close (`hourly[k - 1::k]`,
@@ -346,6 +356,9 @@ class MemberClock:
     close_rule: str = ""
     #: Member dates held because their previous calendar day is absent.
     gap_held: int = 0
+    #: Member dates held because the identity reader (CL-435) reads their
+    #: quarter CONTRADICTED: the daily file is another instrument there.
+    identity_held: int = 0
 
     def __post_init__(self):
         if self.state not in MEMBER_CLOCK_STATES:
@@ -394,14 +407,52 @@ def _close_rule(reading) -> str:
     return "the reader's ruled close"
 
 
+def _load_identity():
+    """`sibling_identity.reading_for`, or (None, reason)."""
+    import importlib
+    try:
+        mod = importlib.import_module(IDENTITY_MODULE)
+    except ImportError as exc:
+        return None, f"no identity reader: {IDENTITY_MODULE} is not importable ({exc})"
+    fn = getattr(mod, "reading_for", None)
+    if fn is None:
+        return None, f"{IDENTITY_MODULE} lacks reading_for"
+    return fn, ""
+
+
+def identity_holds(dates, reading) -> Tuple[set, List[str]]:
+    """(the dates to hold, the CONTRADICTED quarters' periods they fall in).
+    Held: every date inside a quarter `reading` reads CONTRADICTED, and the
+    first date after each run of them, whose return starts from the other
+    instrument's close. A reading of None holds nothing: no 1h file means no
+    witness either way, and the clock reader has already held what it
+    cannot place."""
+    if reading is None:
+        return set(), []
+    quarters = [q for q in reading.quarters if q.verdict == "CONTRADICTED"]
+    order = sorted(dates)
+    inside = {d for d in order for q in quarters if q.start <= d[:10] <= q.end}
+    after = {b for a, b in zip(order, order[1:]) if a in inside and b not in inside}
+    return inside | after, [q.period for q in quarters
+                            if any(q.start <= d[:10] <= q.end for d in inside)]
+
+
 def clock_one(returns: Mapping, symbol: Optional[str], *,
-              reader=None) -> MemberClock:
+              reader=None, identity=None) -> MemberClock:
     """Put ONE daily series on its trading days, with its windows.
 
     `reader` is `(reading_for, align, anchor_close_utc)` or None for the
     lazy load; tests and the gate pass a planted one. Any exception from the
     reader is NAMED and the member is unmeasured — the reader is another
-    cluster's code and its failure must not fail the judge."""
+    cluster's code and its failure must not fail the judge.
+
+    `identity` (CL-435) is a `symbol -> IdentityReading or None` callable;
+    None skips it, which is how a CANDIDATE is clocked (its series is the
+    one it was judged on, seam repair included, and station 1 already
+    records its identity). `member_clocks` passes the real reader. A date in
+    a quarter it reads CONTRADICTED, and the first date after each such run,
+    are held (`identity_holds`) BEFORE the windows are vouched. An exception
+    from it is named and the member is unmeasured, as for the clock."""
     if not symbol:
         return unmeasured_clock("the member's series symbol is not recorded")
     if key_kind(returns) != "daily":
@@ -418,24 +469,37 @@ def clock_one(returns: Mapping, symbol: Optional[str], *,
         held = len(list(getattr(aligned, "held", ())))
         moved = int(getattr(aligned, "moved", 0) or 0)
         out = {str(d)[:10]: float(r) for d, r in pairs}
+        identity_held, contradicted = 0, []
+        if identity is not None and out:
+            ih, contradicted = identity_holds(out, identity(symbol))
+            identity_held = len(ih)
+            for d in ih:
+                del out[d]
         windows, gap_held = None, 0
         if out and close_utc is not None:
             windows, gap_held = vouched_windows(
                 out, lambda day: close_utc(symbol, day))
     except Exception as exc:             # named, never silent (R4 (b))
-        return unmeasured_clock(f"clock reader raised on {symbol}: "
+        return unmeasured_clock(f"clock or identity reader raised on {symbol}: "
                                 f"{type(exc).__name__}: {exc}"[:240])
+    ident = (f"{identity_held} held as ANOTHER INSTRUMENT (identity "
+             f"CONTRADICTED in {', '.join(contradicted)}; CL-435)"
+             if identity_held else "")
     if not out:
         return MemberClock(state="unmeasured", returns={}, held=held,
-                           moved=moved,
+                           moved=moved, identity_held=identity_held,
                            reason=(f"the clock reader held every date of "
-                                   f"{symbol} ({held} held)"))
+                                   f"{symbol} ({held} held)" if not ident else
+                                   f"the clock and identity readers held every "
+                                   f"date of {symbol} ({held} held by the clock; {ident})"))
     rule = _close_rule(reading) if windows is not None else ""
     return MemberClock(state="relabelled" if moved else "aligned",
                        returns=out, held=held, moved=moved, windows=windows,
                        close_rule=rule, gap_held=gap_held,
+                       identity_held=identity_held,
                        reason=(f"{symbol}: {moved} date(s) relabelled, "
                                f"{held} held, {gap_held} held after a gap; "
+                               + (f"{ident}; " if ident else "")
                                + (f"windows close by {rule}" if windows is not None
                                   else "the reader supplied no ruled close")))
 
@@ -471,12 +535,21 @@ def daily_join_on() -> bool:
 
 
 def member_clocks(book: Sequence[tuple], symbols: Mapping[str, str], *,
-                  reader=None) -> Dict[str, MemberClock]:
+                  reader=None, identity=None) -> Dict[str, MemberClock]:
     """{member name: MemberClock} for a held book, from each member's series
-    symbol (`held_book`'s report, `series[sid]["series_symbol"]`)."""
+    symbol (`held_book`'s report, `series[sid]["series_symbol"]`).
+
+    CL-435: every member is also read by the identity reader (`identity`, or
+    `sibling_identity.reading_for` loaded lazily); a member whose identity
+    reader cannot load is UNMEASURED with the reason, never paired unread."""
     if reader is None:
         reader, why = _load_reader()
         if reader is None:
             return {name: unmeasured_clock(why) for name, _, _ in book}
-    return {name: clock_one(dict(rets), symbols.get(name), reader=reader)
+    if identity is None:
+        identity, why = _load_identity()
+        if identity is None:
+            return {name: unmeasured_clock(why) for name, _, _ in book}
+    return {name: clock_one(dict(rets), symbols.get(name), reader=reader,
+                            identity=identity)
             for name, rets, _ in book}
