@@ -1063,6 +1063,21 @@ FAULT_CLASS: Dict[str, str] = {
     # handoff check A and the proof-commit route disagree: a dangling proof
     # commit is read as a stray code commit
     "CL-420": "K05",
+    # a gate and a later ruled change hold one fact that no longer agrees, and
+    # the fold that changed it reran only its own gate
+    "CL-421": "K05",
+    # the candidate's new items are recorded by name and their outcomes reach
+    # no verdict
+    "CL-422": "K07",
+    # the per-gate budget and nine gates' runtime under the release gate do
+    # not agree
+    "CL-423": "K05",
+    # a gate's verdict and the code it is read as certifying disagree because
+    # it reads undeclared state
+    "CL-424": "K05",
+    # the release gate's export and the code it reads disagree on whether a
+    # repository exists
+    "CL-425": "K05",
     # the paper-test decision log holds rows no paper run made: test rows and
     # run rows in one record (CL-378 polluter census)
     "CL-386": "K05",
