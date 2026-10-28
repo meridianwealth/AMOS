@@ -2834,6 +2834,46 @@ RULINGS: tuple = (
                "second identity sessions cannot write as. Restated as ARCH-06 "
                "28.G (v1.7)."),
     ),
+
+    # Registered 2026-10-28 by F119 / CL-428 (session prod-2f): cited by
+    # `adaptive_apex/governance/promotion.py` (read_line, the hand's line) and
+    # `adaptive_apex/governance/session_binding.py` (the binding's reference
+    # model), so each must exist here (CL-115).
+    Ruling(
+        ruling_id="R-GIT-2",
+        ratified_on="2026-10-28",
+        ratified_by="Hussain (\"yes\", addendum 930, presented by amos-assistant from its own research)",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=("R-GIT-2 RULED, option (1). From this date the assistant session "
+              "reads the line before every hand and records what it read on the "
+              "hand; a build waiting on promotion, an un-attributed promotion "
+              "FAIL, and a promoted commit without a release each go before new "
+              "work, in that order after a build waiting on Hussain."),
+        basis=("Addendum 930, 'What was presented': on 2026-10-27 three hands were "
+               "made in one morning and no step asked whether the line behind them "
+               "could run; the current release fell eleven days and about 70 "
+               "commits behind without anyone being required to notice. Restated as "
+               "ARCH-06 28.D (v1.7, addendum 932)."),
+    ),
+    Ruling(
+        ruling_id="R-GIT-4",
+        ratified_on="2026-10-28",
+        ratified_by="Hussain (\"yes\", addendum 932, ruled as amended in the one act with the section 28 amendment)",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=("R-GIT-4 as amended by the simulation: plain worktrees with no link "
+              "onto the live stores, the live-root resolver answering the main "
+              "tree from a worktree, the hermetic lane in worktrees, the binding "
+              "on the board, the routes refusing any other tree, one removal "
+              "tool, running sessions finishing where they are; known limit, "
+              "impersonation from the right folder is detected, not prevented."),
+        basis=("Addendum 932 and research/R-GIT-4-WORKTREE-SESSION-BINDING.md: a "
+               "junctioned worktree rewrote the live tree's tracked files on a "
+               "checkout and the plain removal command deleted the store behind a "
+               "junction (E1, E6); the binding refused every wrong-tree case but "
+               "impersonation (E4). Restated as ARCH-06 28.F (v1.7)."),
+    ),
 )
 
 

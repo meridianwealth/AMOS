@@ -140,6 +140,16 @@ def main(argv=None, repo: str = None) -> int:
     a = ap.parse_args(argv)
     estate = a.repo is None
     repo = str(Path(a.repo).expanduser().resolve()) if a.repo else str(repo or REPO)
+    # ARCH-06 §28.F(ii) (v1.7, addendum 932; F119 / CL-428): a landing in THIS
+    # estate's repository comes only from the declared session's own tree
+    if estate:
+        from adaptive_apex.governance import session_binding as SB
+        planned = list(a.paths) + [b.split("=", 1)[0] for b in a.blob if "=" in b]
+        why_not = SB.route_refusal(a.session, repo, paths=planned)
+        if why_not:
+            print(why_not)
+            print("Nothing committed.")
+            return 1
     if not (a.message or a.message_file) and not a.dry_run:
         print("REFUSED: a message is required (-m or -F)")
         return 1
@@ -153,7 +163,10 @@ def main(argv=None, repo: str = None) -> int:
             return 1
         k, v = b.split("=", 1)
         blobs[k] = v
-    ledger = a.claims or os.path.join(str(REPO) if a.repo else repo, FCL.LEDGER_REL)
+    # F119 / CL-428 (ARCH-06 §28.F): the claims ledger is the LIVE tree's,
+    # which from a linked worktree is the main tree's
+    from adaptive_apex.governance import live_root as _LR
+    ledger = a.claims or os.path.join(str(_LR.live_root(REPO if a.repo else repo)), FCL.LEDGER_REL)
     base = a.base
     if base is None and a.session:
         st = FCL.fold(FCL.load(ledger))

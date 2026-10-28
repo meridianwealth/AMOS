@@ -1149,6 +1149,14 @@ NON_RECORD_SITES = {
         '(r / P.CARRIED_REL).write_text(json.dumps({"carried": carried}), encoding="utf-8")':
             "a scratch repository's carried set under the world's tempfile.mkdtemp root",
     },
+    # prod-2f's F119 / CL-428 gate (2026-10-28). Read before declaring: the one
+    # site writes the scratch repository's first tracked file under the seed's
+    # own tempfile.mkdtemp root (`estate`, removed after every seed); the
+    # record goes through write_record.
+    'scripts/mc_s28f_tree_binding.py': {
+        '(main / "a.txt").write_text("1\\n", encoding="utf-8")':
+            "a scratch repository's tracked file under the seed's tempfile.mkdtemp root",
+    },
     'tools/promote.py': {
         'Path(a.out).write_text(json.dumps(rec, indent=1, sort_keys=True), encoding="utf-8")':
             "a --dry-run gate record at the caller's --out path; the promotion's record is its chain row",

@@ -1,0 +1,174 @@
+[
+ {
+  "tag": "E1.status_in_junctioned_worktree_clean",
+  "status": []
+ },
+ {
+  "tag": "E1.peer_uncommitted_record_visible_as_wt_change",
+  "status": [
+   "M artifacts/a.txt"
+  ]
+ },
+ {
+  "tag": "E1.checkout_path_in_wt_rewrote_MAIN_record",
+  "rc": 0,
+  "main_before": [
+   "record v1",
+   "record v2",
+   "record v3 (main, uncommitted)"
+  ],
+  "main_after": [
+   "record v1",
+   "record v2"
+  ],
+  "main_file_changed": true
+ },
+ {
+  "tag": "E1.checkout_older_commit_in_wt_rewound_MAIN_tracked_files",
+  "rc": 0,
+  "stderr": "",
+  "fixture_before": "fixture v2",
+  "fixture_after": "fixture v1",
+  "record_after": [
+   "record v1"
+  ],
+  "main_rewound": true
+ },
+ {
+  "tag": "E1.clean_x_in_wt_deleted_MAIN_live_store",
+  "rc": 0,
+  "live_before": true,
+  "live_after": false
+ },
+ {
+  "tag": "E2.status_with_live_only_junction",
+  "status": [
+   "!! data/live/"
+  ]
+ },
+ {
+  "tag": "E2.checkout_older_in_wt_touches_MAIN_tracked",
+  "main_fixture_changed": false,
+  "wt_fixture": "fixture v1"
+ },
+ {
+  "tag": "E2.clean_x_in_wt_with_live_junction",
+  "rc": 0,
+  "live_store_before": true,
+  "live_store_after": true,
+  "junction_survived": false,
+  "stderr": ""
+ },
+ {
+  "tag": "E2.append_through_junction_lands_in_MAIN_store",
+  "main_rows": 3
+ },
+ {
+  "tag": "E3.same_branch_in_two_worktrees",
+  "refused": true,
+  "stderr": "fatal: 's/A' is already used by worktree at 'C:/t/rgit4/092617/wt_A'"
+ },
+ {
+  "tag": "E3.two_sessions_one_folder_git_refuses",
+  "refused": false,
+  "commits": [
+   "a5ae8a0",
+   "33dcac5"
+  ],
+  "note": "git identifies nothing about who sits in a folder; only the route can"
+ },
+ {
+  "tag": "E4.right_session_own_tree",
+  "session": "S-A",
+  "verdict": "ALLOWED"
+ },
+ {
+  "tag": "E4.right_session_peers_tree",
+  "session": "S-A",
+  "verdict": "REFUSED tree is bound to S-B, session is bound to wt_A"
+ },
+ {
+  "tag": "E4.peer_sits_in_As_tree",
+  "session": "S-B",
+  "verdict": "REFUSED tree is bound to S-A, session is bound to wt_B"
+ },
+ {
+  "tag": "E4.session_never_handed",
+  "session": "S-NEW",
+  "verdict": "REFUSED session has no hand on the board"
+ },
+ {
+  "tag": "E4.grandfathered_session_in_the_shared_tree_today",
+  "session": "S-OLD",
+  "verdict": "ALLOWED"
+ },
+ {
+  "tag": "E4.new_session_commits_from_the_shared_tree",
+  "session": "S-A",
+  "verdict": "REFUSED tree is bound to S-OLD, session is bound to wt_A"
+ },
+ {
+  "tag": "E4.own_tree_path_case_differs",
+  "session": "S-A",
+  "verdict": "ALLOWED"
+ },
+ {
+  "tag": "E4.own_tree_from_a_subfolder",
+  "session": "S-A",
+  "verdict": "ALLOWED"
+ },
+ {
+  "tag": "E4.grandfathered_after_close_date",
+  "session": "S-OLD",
+  "verdict": "REFUSED the shared tree takes no engineering commits (closed / not grandfathered)"
+ },
+ {
+  "tag": "E4.impersonation_from_the_right_folder",
+  "session": "S-A (declared by S-B)",
+  "verdict": "ALLOWED",
+  "note": "detection only: the board cannot see who typed; trailer + repo_watch name it after the fact"
+ },
+ {
+  "tag": "E4.worktree_moved_without_rebind",
+  "verdict": "REFUSED tree is unbound, session is bound to wt_A",
+  "note": "a rebind act on the board is needed, or the move is refused"
+ },
+ {
+  "tag": "E4.separate_clone_bound_on_board",
+  "verdict": "REFUSED not a worktree of THIS repository",
+  "note": "a clone is a second repository: its commits never reach the shared .git; refused by common-dir"
+ },
+ {
+  "tag": "E5.same_file_different_functions",
+  "textual_conflict": false,
+  "rc": 0,
+  "note": "no textual conflict: merge-tree passes what a claim would have refused (same file, two sessions)"
+ },
+ {
+  "tag": "E5.same_hunk_two_sessions",
+  "textual_conflict": true,
+  "conflicted_paths": [
+   "code/mod.py",
+   "Auto-merging code/mod.py",
+   "CONFLICT (content): Merge conflict in code/mod.py"
+  ],
+  "peer_named_from_trailer": "S-OLD"
+ },
+ {
+  "tag": "E6.git_worktree_remove_force_with_live_junction",
+  "rc": 0,
+  "stderr": "",
+  "wt_gone": true,
+  "main_data_entries_before": 4,
+  "main_data_entries_after": 3,
+  "main_live_store_survives": false
+ },
+ {
+  "tag": "E6.shutil_rmtree_on_worktree_holding_junction",
+  "python": "3.14.3",
+  "error": "",
+  "wt_gone": true,
+  "main_artifacts_before": 1,
+  "main_artifacts_after": 1
+ }
+]

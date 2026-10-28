@@ -249,7 +249,19 @@ def _load_exemptions() -> tuple:
 
 LIVE_STORE_EXEMPT: tuple = _load_exemptions()
 
-_STORE_STATE = _store_guard.install(base=_ROOT, roots=_store_guard.default_roots(_ROOT),
+# ARCH-06 §28.F (v1.7, addendum 932; F119 / CL-428): in a LINKED worktree the
+# control records resolve to the MAIN tree (`live_root.main_tree_of`), so the
+# guard covers the main tree's stores as well as the worktree's own, and the
+# suite defaults to its hermetic lane — the live lane runs only through the
+# sealed suite's export. An explicit AMOS_SUITE_LANE is always obeyed.
+from adaptive_apex.governance import live_root as _live_root  # noqa: E402
+_MAIN_TREE = _live_root.main_tree_of(_ROOT)
+_GUARD_ROOTS = _store_guard.default_roots(_ROOT) + (
+    _store_guard.default_roots(str(_MAIN_TREE)) if _MAIN_TREE is not None else [])
+if _MAIN_TREE is not None and not os.environ.get(_lanes.ENV_LANE, "").strip():
+    os.environ[_lanes.ENV_LANE] = _lanes.HERMETIC
+
+_STORE_STATE = _store_guard.install(base=_ROOT, roots=_GUARD_ROOTS,
                                     exempt=LIVE_STORE_EXEMPT)
 _STORE_STATE["owner"] = "conftest"          # this file's fixture fails the test, once
 

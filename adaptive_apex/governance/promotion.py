@@ -559,3 +559,28 @@ class attempt_lock:
 def attempts_on(rows: Sequence[dict], on: str) -> List[dict]:
     """Every attempt row (PROMOTE, FAIL, REFUSED) dated `on`."""
     return [r for r in rows if r.get("kind") in (PROMOTE, FAIL, REFUSED) and str(r.get("t")) == on]
+
+
+# ------------------------------------------------------------ the line, as read at a hand (28.D)
+def read_line(repo, live) -> dict:
+    """What ARCH-06 §28.D (R-GIT-2) has the hand record: the working HEAD,
+    the live-ready tip, the newest attempt and the current release. Read-only;
+    every field is None when it cannot be read, never a guess."""
+    from adaptive_apex.governance import live_root as LR
+    out: dict = {"head": None, "live_ready": None, "newest_attempt": None, "current_release": None}
+    try:
+        out["head"] = resolve_commit(repo, "HEAD")
+    except Exception:                               # noqa: BLE001 - a hand never fails on the read
+        pass
+    out["live_ready"] = live_ready_tip(repo)
+    try:
+        rows, _ = read_acts(live)
+        att = [r for r in rows if r.get("kind") in (PROMOTE, FAIL, REFUSED)]
+        if att:
+            ev = att[-1].get("event") or {}
+            out["newest_attempt"] = {"kind": att[-1]["kind"], "commit": ev.get("commit"),
+                                     "on": att[-1].get("t"), "seq": att[-1].get("seq")}
+    except Exception:                               # noqa: BLE001
+        pass
+    out["current_release"] = (LR.release_state(live) or {}).get("current")
+    return out

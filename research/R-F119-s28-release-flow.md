@@ -189,3 +189,102 @@ tag AMBER, the never-promoted export and both twins GREEN.
 documentation is silent, the anecdote shows two operating systems disagreeing, and our own nightly measurably
 outlives its limit, which is evidence about cmd.exe and python, not a promise. They disagree with the parent
 note on whether the nightly runs the suite; the code is right and the note is stale.
+
+## Part 3 — CL-428, one session one tree: the binding, the route refusals, the live root (28.D, 28.F(i), (ii), (v))
+
+### Route (R4)
+
+The claim: *"any session may land or claim from any folder"*. Step 2 (the route's docstrings,
+`tools/safe_commit.py` and `tools/fold_claim.py`): both take `--session` as declared text and never read a
+tree. Step 3 (provenance): the parent R-GIT-4 note §3 item 2 says *"`live_root.live_root()` today returns a
+git working tree as its own live root"* — measured 2026-10-28 from the live repository's existing worktree
+`C:/t/w07`: it answered `C:\t\w07`. Both claims hold; the gap is real.
+
+### Differential
+
+1. **Bind by the board** (the session's hand records its tree; the route reads the board) — R-GIT-4's design.
+2. **Bind by the branch** (a session may land only from a branch named for it): git already refuses one branch
+   in two worktrees (R-GIT-4 E3), so this looks free.
+
+Separated by R-GIT-4 E3 itself: two sessions committing from ONE folder were not refused by git at all, and a
+branch name is as declarable as a session name. A branch rule refuses nothing the board rule does not, and
+misses the shared-tree case. (1) is built.
+
+### Gap
+
+Missing: a binding of session to tree, read at the act; a resolver that sends a worktree's control records to
+the one copy; a hermetic default in a worktree. Today: the route accepts every folder, and a worktree's board,
+claims and chains would be its own second copy.
+
+### Classification
+
+Not a HALT class. It refuses governance acts only (a landing, a claim), changes no money path, store contents,
+threshold or scenario. Two readings are self-resolved and PROVISIONAL, sent to amos-assistant:
+**R-F119-1** — the assistant session's governance records land from the integration checkout under a `bound`
+row with role `assistant`, confined to `MILESTONE_LEDGER.md`, `research/`, `FIX_DRILL.md` and `CLAUDE.md`
+(measured: its 14 days of route commits touched only those), because 28.F(v)'s "takes no engineering commit"
+does not name the governance record and the role must not carry code. **R-F119-2** — a hand dated ON the
+amendment's day (2026-10-28) with no tree is a pre-amendment hand: the amendment and that day's hands were
+one act (prod-2f's own F119 hand was made that day and the assistant briefed it to "work in the shared tree").
+
+### Pre-mortem
+
+- *The rollout blocks working sessions*: measured before wiring — all ten sessions that committed through the
+  route in the last seven days read ALLOWED from the shared tree on the live board (each holds an open hand
+  dated before the amendment). Nobody's current work stops.
+- *The assistant is locked out when its last pre-amendment hand closes*: R-F119-1's `bind` row is the remedy,
+  written by `tools/assignments.py bind`; until then it is grandfathered like every other session.
+- *Tests of the route itself are refused* (their scratch repositories have no hand): the rule binds only a
+  repository whose common git dir is THIS estate's (`route_refusal`'s scope); measured, 380 route, board, lane
+  and guard tests pass with it in place.
+- *A worktree test writes the live board through the new resolver*: the conftest guard now covers the MAIN
+  tree's stores as well as the worktree's own when it runs in a linked worktree.
+
+### Research, graded
+
+| Grade | Source | What it says that this build uses |
+|---|---|---|
+| A | git-worktree(1), DETAILS | a linked worktree's `.git` is a file naming its private git dir, whose `commondir` names the shared one — read from files, with no git process |
+| A | git-rev-parse(1) | `--show-toplevel` and `--git-common-dir`, the two reads the check stands on |
+| B | R-GIT-4 note's own simulation (E3, E4; scratch record measured_092617.json, copied to this cluster's artifacts) | the binding refuses every wrong-tree case but impersonation from the right folder |
+| B | Xu et al. arXiv 2607.04697 (abstract level; via the parent note) | argues the other way for the CLAIMS: worktrees stop clobbering, not conflicts, so the claim route is kept and gets the same refusal |
+
+### Reconciliation
+
+Vault vs code: 28.F(ii) lists "a landing that conflicts textually with the working head, which is refused and
+names the peer" — the merge-tree pre-landing check. **Not built in this row, and the reason is larger than
+the check**: `safe_commit` lands on the CURRENT branch of the tree it runs in, so a session in a worktree
+today would land on its own branch, never on the working line — there is no landing FROM a worktree at all
+(measured by reading `safe_commit.plan`: `p.branch` is the repository's own HEAD ref). Landing onto the working
+line, with the merge-tree refusal naming the peer, is built with the worktree tool in CL-429 (Part 4), where
+it belongs: no session can use a worktree until both exist, and every current session is grandfathered in the
+shared tree meanwhile (measured above). Research vs code: R-GIT-4 §3 item 4 said the hand "records `tree` (the worktree
+path, canonicalised as git reports it)" — built as the toplevel git reports, compared through one canonical
+spelling (normpath and case-fold, never `Path.resolve()`, which escapes junctions).
+
+### Measured on our stores
+
+Measured 2026-10-28: the live board's bindings for the ten route-committing sessions (all `migration`, hands
+dated 2026-10-17 to 2026-10-27); the 14-day path set of amos-assistant's commits (ledger 59, `research/` 63,
+`FIX_DRILL.md` 1, `CLAUDE.md` 1); `C:/t/w07`'s `.git` file and `commondir` (`../..`), from which
+`main_tree_of` answers the main tree.
+
+### Simulation
+
+`scripts/mc_s28f_tree_binding.py`: an oracle written from 28.F's text against the real `check` on a scratch
+repository with four linked worktrees and a clone; seeds 20261028 and 428, 1,000 worlds each. GREEN, 5 of 5.
+Every refusal class occurs on every seed (the smallest cell after rebalancing: 6 worlds, bound-elsewhere).
+
+### Break-test
+
+Three mutations, each run through the gate: the migration removed — RED (allowed acts refused); the assistant's
+paths ignored — RED; **the common-dir rule removed — GREEN on the first version**, because no world bound a
+session to the clone, so another rule always refused first. The worlds now include R-GIT-4's own "clone bound
+on the board" row, and the mutation reads RED. Small N per cell: the first version had 3 to 8 worlds in two
+classes; half the acts are now drawn from the actor's own tree and the default is 1,000 worlds.
+
+**Agreement:** the legs agree that the tree is a second witness and never an identity — git's documentation
+says the common dir names the repository and nothing names the person, the board measurement shows every
+current session is bound only by its hand's date, and the simulation allows the impersonation row by design.
+They disagree on the merge-tree refusal: the vault rules it and the simulation shows it adds nothing a claim
+does not already refuse on the four contended registries; it is built with the worktree landing (Part 4).

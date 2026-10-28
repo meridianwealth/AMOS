@@ -59,6 +59,24 @@ def _open_rows(cluster: str):
     return [f"CL-{r}" for r in c.rows if r in live]
 
 
+def _toplevel(path: str) -> str:
+    """The git toplevel of `path`, as git reports it: a binding names a TREE,
+    never a folder inside one. Refused when `path` is not in a git tree."""
+    from adaptive_apex.governance import session_binding as SB
+    top, _ = SB.where(path)
+    if top is None:
+        raise AS.AssignmentRefused(f"{path} is not inside a git working tree")
+    return top
+
+
+def _line() -> dict:
+    """ARCH-06 §28.D: the line as read at this hand, recorded on it."""
+    from adaptive_apex.governance import live_root as LR
+    from adaptive_apex.governance import promotion as P
+    live = LR.live_root(REPO)
+    return P.read_line(live, live)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -66,6 +84,15 @@ def main(argv=None) -> int:
     h = sub.add_parser("hand")
     h.add_argument("cluster"); h.add_argument("--session", required=True)
     h.add_argument("--by", required=True); h.add_argument("--on"); h.add_argument("--why", default="")
+    h.add_argument("--tree", default="", help="ARCH-06 §28.F(i): the worktree the session works in "
+                   "(its git toplevel); a hand from 2026-10-29 on without one leaves the session unbound")
+    rb = sub.add_parser("rebind", help="ARCH-06 §28.F(i): the one way a session changes tree")
+    rb.add_argument("--session", required=True); rb.add_argument("--tree", required=True)
+    rb.add_argument("--by", required=True); rb.add_argument("--why", required=True); rb.add_argument("--on")
+    bd = sub.add_parser("bind", help="bind a ROLE: the assistant to the integration checkout (R-F119-1)")
+    bd.add_argument("--session", required=True); bd.add_argument("--role", required=True)
+    bd.add_argument("--tree", required=True); bd.add_argument("--by", required=True)
+    bd.add_argument("--why", required=True); bd.add_argument("--on")
     h.add_argument("--close-only", action="store_true",
                    help="the build is finished by the previous holder; this hand only closes it")
     r = sub.add_parser("report")
@@ -94,11 +121,23 @@ def main(argv=None) -> int:
     on = getattr(a, "on", None) or _dt.date.today().isoformat()
     try:
         if a.cmd == "hand":
+            tree = _toplevel(a.tree) if a.tree else ""
             row = AS.hand(a.cluster, a.session, by=a.by, on=on, rows=_open_rows(a.cluster), why=a.why,
-                          close_only=a.close_only)
+                          close_only=a.close_only, tree=tree, line=_line())
+            ln = row.get("line") or {}
+            print(f"  line (28.D): HEAD {str(ln.get('head'))[:12]}, live-ready "
+                  f"{str(ln.get('live_ready') or 'ABSENT')[:12]}, newest attempt "
+                  f"{(ln.get('newest_attempt') or {}).get('kind') or 'none'}, current release "
+                  f"{ln.get('current_release')}; tree {tree or 'NOT RECORDED'}")
             print(f"HANDED {a.cluster} -> {a.session} ({on}, by {a.by}); rows {row['rows'] or 'none open'}"
                   + (f"; CLOSE-ONLY, built by {row['built_by']} (handed {row['built_on']})"
                      if row.get("close_only") else ""))
+        elif a.cmd in ("rebind", "bind"):
+            tree = _toplevel(a.tree)
+            AS.bind(a.session, tree, by=a.by, on=on, why=a.why,
+                    role=getattr(a, "role", None) or "engineering")
+            print(f"BOUND {a.session} -> {tree} ({on}, by {a.by}"
+                  + (f", role {a.role}" if a.cmd == "bind" else "") + ")")
         elif a.cmd == "report":
             body = json.loads(a.file.read_text(encoding="utf-8"))
             AS.record_handoff(a.cluster, a.session, on=on, by=a.by,

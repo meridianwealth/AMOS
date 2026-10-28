@@ -120,7 +120,11 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None) -> int
     sub.add_parser("status")
     a = ap.parse_args(argv)
     repo = str(repo or REPO)
-    ledger = ledger or os.path.join(repo, FCL.LEDGER_REL)
+    # F119 / CL-428 (ARCH-06 §28.F): the claims ledger is the LIVE tree's —
+    # from a linked worktree, the main tree's — so every agent claims in one
+    # ledger; `repo` stays the tree the claim is made FROM
+    from adaptive_apex.governance import live_root as _LR
+    ledger = ledger or os.path.join(str(_LR.live_root(repo)), FCL.LEDGER_REL)
     today = _dt.date.today().isoformat()          # THE ONE CLOCK READ
 
     if a.cmd == "status":
@@ -139,6 +143,16 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None) -> int
     if not a.session:
         print("REFUSED: --session (or AMOS_SESSION) is required")
         return 1
+
+    if a.cmd == "claim":
+        # ARCH-06 §28.F(ii) (F119 / CL-428): a claim is made from the declared
+        # session's own tree; release and reverify stay open from anywhere, so
+        # a refused session can always give back what it holds
+        from adaptive_apex.governance import session_binding as SB
+        why_not = SB.route_refusal(a.session, repo)
+        if why_not:
+            print(why_not)
+            return 1
 
     if a.cmd == "release":
         ok = FCL.release(ledger, a.session, a.cluster, on=today)

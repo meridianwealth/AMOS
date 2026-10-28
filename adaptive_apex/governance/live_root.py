@@ -17,7 +17,8 @@ place that answers "where is the live tree?" so those readers can ask it.
 WHAT THIS DOES.
 * `stamp(root)` reads the release's version stamp, `RELEASE.json`, or None.
 * `live_root(root)` is the working tree that OWNS the live stores: a release's
-  stamp names it; a git working tree is its own live root.
+  stamp names it; a LINKED worktree answers its repository's main tree (F119 /
+  CL-428, ARCH-06 §28.F v1.7); a main git working tree is its own live root.
 * `code_identity(root)` is what a record row should carry for "which code
   ran": in a release the release id and the commit it was exported from; in a
   tree the HEAD commit. Replaces the eight bare `git rev-parse HEAD` sites one
@@ -75,9 +76,46 @@ def is_release(root) -> bool:
     return stamp(root) is not None
 
 
+def main_tree_of(root) -> Optional[Path]:
+    """For a LINKED git worktree, the MAIN working tree of the repository it
+    belongs to; None for anything else (a main tree, a release, a folder).
+
+    ARCH-06 §28.F (v1.7, addendum 932; F119 / CL-428): *"The one resolver of
+    'where is the live tree' answers the main working tree when asked from a
+    worktree, so the control records ... are one copy for every agent."* Read
+    from FILES, the way git itself finds them (git-worktree(1), "DETAILS"): a
+    linked worktree's `.git` is a FILE reading `gitdir: <path>`, that git dir
+    holds `commondir` (relative to it), and the common dir is the main tree's
+    `.git`. No git process, and no `Path.resolve()` (it escapes junctions,
+    CL-244 §3): `os.path.normpath` over the joined text only."""
+    g = Path(os.path.abspath(str(root))) / ".git"
+    if not g.is_file():
+        return None
+    try:
+        first = g.read_text(encoding="utf-8").strip().splitlines()[0]
+    except (OSError, IndexError):
+        return None
+    if not first.startswith("gitdir:"):
+        return None
+    gitdir = first[len("gitdir:"):].strip()
+    if not os.path.isabs(gitdir):
+        gitdir = os.path.join(str(g.parent), gitdir)
+    cd = os.path.join(gitdir, "commondir")
+    try:
+        with open(cd, encoding="utf-8") as fh:
+            rel = fh.read().strip()
+    except OSError:
+        return None
+    common = os.path.normpath(rel if os.path.isabs(rel) else os.path.join(gitdir, rel))
+    if os.path.basename(common).lower() != ".git" or not os.path.isdir(common):
+        return None                 # a bare repository's worktree: no main working tree
+    return Path(os.path.dirname(common))
+
+
 def live_root(root=None) -> Path:
     """The working tree whose `data/` holds the live stores. A release names
-    it in its stamp; anything else is its own live root."""
+    it in its stamp; a LINKED worktree answers its repository's main tree
+    (§28.F, `main_tree_of`); anything else is its own live root."""
     r = Path(os.path.abspath(str(root))) if root is not None else root_of(__file__)
     s = stamp(r)
     if s is not None:
@@ -85,7 +123,8 @@ def live_root(root=None) -> Path:
         if not lr:
             raise ValueError(f"{r / STAMP}: the stamp names no live_root")
         return Path(lr)
-    return r
+    main = main_tree_of(r)
+    return main if main is not None else r
 
 
 def release_id(root=None) -> Optional[str]:

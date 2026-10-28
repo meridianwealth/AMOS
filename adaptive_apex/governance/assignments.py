@@ -101,7 +101,7 @@ REPO = Path(__file__).resolve().parents[2]
 STORE_REL = os.path.join("data", "governance", "assignments")
 LEDGER_NAME = "assignments.jsonl"
 HANDOFFS_NAME = "handoffs.jsonl"
-EVENTS = ("handed", "row_added", "closed", "reopened", "ruled", "withdrawn", "row_moved")
+EVENTS = ("handed", "row_added", "closed", "reopened", "ruled", "withdrawn", "row_moved", "bound")
 #: R-F91-7's closure (addendum 3): a door event on or after this date must
 #: carry `logged_by`; an older unstamped row is LEGACY and named as such.
 LOGGER_STAMP_FROM = "2026-10-20"
@@ -114,7 +114,13 @@ class AssignmentRefused(Exception):
 
 
 def store_dir(root: Optional[os.PathLike] = None) -> Path:
-    return Path(root) if root is not None else REPO / STORE_REL
+    """The board's folder. With no `root`, the LIVE tree's: from a linked
+    worktree that is the main tree's (ARCH-06 §28.F, F119 / CL-428), so every
+    agent reads and writes one board, never a copy beside its own tree."""
+    if root is not None:
+        return Path(root)
+    from adaptive_apex.governance import live_root as _LR
+    return _LR.live_root(REPO) / STORE_REL
 
 
 def ledger_path(root=None) -> Path:
@@ -178,8 +184,10 @@ def fold(events: Iterable[dict]) -> Dict[str, List[Assignment]]:
     by: Dict[str, List[Assignment]] = {}
     for e in events:
         ev = e["event"]
-        if ev == "ruled":
-            continue                     # the assistant's record; `fold_ruled` reads it
+        if ev in ("ruled", "bound"):
+            # `ruled` is the assistant's record (`fold_ruled` reads it); `bound`
+            # binds a SESSION to a tree, not a cluster (`session_binding` reads it)
+            continue
         c = e["cluster"]
         hist = by.setdefault(c, [])
         cur = hist[-1] if hist else None
@@ -271,7 +279,8 @@ def _stamp(row: dict, logged_by: str = "", logger_session_id: str = "") -> dict:
 
 def hand(cluster: str, session: str, *, by: str, on: str, rows: Iterable[str],
          root=None, why: str = "", close_only: bool = False,
-         logged_by: str = "", logger_session_id: str = "") -> dict:
+         logged_by: str = "", logger_session_id: str = "",
+         tree: str = "", line: Optional[dict] = None) -> dict:
     """Write a `handed` row. Refused while another session holds it OPEN.
 
     `close_only` (addendum 7) marks a hand whose only job is to close a build
@@ -305,7 +314,31 @@ def hand(cluster: str, session: str, *, by: str, on: str, rows: Iterable[str],
             row.update(close_only=True, built_by=b[0], built_on=b[1])
         if why:
             row["why"] = why
+        # ARCH-06 §28.F(i) and 28.D (v1.7, addendum 932; F119 / CL-428): the
+        # hand records the TREE the session works in and the LINE as read at
+        # the hand (HEAD, live-ready, the newest promotion attempt)
+        if tree:
+            row["tree"] = tree
+        if line:
+            row["line"] = line
         return _append(root, _stamp(row, logged_by, logger_session_id))
+
+
+def bind(session: str, tree: str, *, by: str, on: str, why: str, role: str = "engineering",
+         root=None) -> dict:
+    """A `bound` row: `session` is bound to `tree` (ARCH-06 §28.F(i), F119 /
+    CL-428) — the one way a session changes tree (`rebind`), and the way a
+    ROLE is bound (the assistant to the integration checkout). It moves no
+    assignment. Refused without a reason, or for a role
+    `session_binding.ROLES` does not name."""
+    from adaptive_apex.governance import session_binding as SB
+    if not session or not tree or not by or not on or not (why or "").strip():
+        raise AssignmentRefused("a binding names the session, the tree, who bound it, the date and why")
+    if role not in SB.ROLES:
+        raise AssignmentRefused(f"role {role!r} is not one of {SB.ROLES}")
+    row = {"event": "bound", "cluster": "", "session": session, "tree": tree, "role": role,
+           "by": by, "why": why, "on": on}
+    return _append(root, row)
 
 
 def builder_of(cluster: str, root=None) -> Optional[tuple]:
