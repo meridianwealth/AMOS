@@ -399,7 +399,18 @@ def i7():
     import copy
     from adaptive_apex.execution import venue_fee_measure as v
     from adaptive_apex.execution.cost_registry import build_default_registry
-    rows = v.latest_measurements(str(REPO / "data" / "health"))
+    # CL-443 (2026-10-28, its own act): the gate is FIXED at AS_OF, so each
+    # ledger is read as of it - the newest row on or before AS_OF per key, never
+    # a later measurement judged against a known-by of AS_OF (AMD.US and
+    # EURUSD.FOREX read false ABSENT from 2026-10-20 rows). The criterion is
+    # unchanged; only the gate's own date is applied to its live read.
+    _all_rows = v._rows
+    v._rows = lambda path: [r for r in _all_rows(path)
+                            if str(r.get("run_on") or "")[:10] <= AS_OF]
+    try:
+        rows = v.latest_measurements(str(REPO / "data" / "health"))
+    finally:
+        v._rows = _all_rows
     live = v.drift_vs_registry(rows, on=AS_OF)
     reg_ids = {s.instrument_id for s in build_default_registry().schedules}
     false_absent = [x for x in live if x["status"] == "ABSENT"
@@ -457,8 +468,12 @@ def i8(cc):
         scratch.register(s)
     # the CURRENT version (open-ended), never v1, which closed 2026-09-29 and
     # would make the plant price nothing — found by running it
+    # CL-443 (2026-10-28): and the version COVERING AS_OF, never the newest -
+    # v3 (effective 2026-10-19) covers nothing on AS_OF, so a plant copied from
+    # it could not fire; the same trap the line above records for v1
     tmpl = copy.deepcopy(next(s for s in reg.schedules if s.instrument_id == "CHFZAR.FOREX"
-                              and s.effective_to is None))
+                              and str(s.effective_from) <= AS_OF
+                              and (s.effective_to is None or AS_OF < str(s.effective_to))))
     tmpl.instrument_id = refused[0] if refused else "NONE"
     tmpl.schedule_id = "PLANT_REGISTERED"
     scratch.register(tmpl)
