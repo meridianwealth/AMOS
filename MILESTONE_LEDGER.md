@@ -90962,6 +90962,29 @@ LEFTOVERS:
 - a module that only names a loop's stores enters health/loop_stages.py's learning census as a read of them — `CL-419`
 - the loop-learning stage census excludes the receipts folder — `CL-414`
 
+*Dated note 2026-10-28 (session adaptive-apex-oneclick-prod-2f): R-CL404-2 BUILT on its ruling, addendum 927 (Hussain, "yes").*
+
+- **Commit 0bdf3e4.**
+  - `adaptive_apex/reporting/receipts.py`: `HEAL_POLICY` "off" -> "heal". The comment keeps the pre-registered reason the fold shipped "off" and adds the ruling. "off" remains the one-word revert.
+  - `tests/test_cl404_receipt_chain_store.py`: the pin test is changed deliberately, as its own docstring required. It was `test_the_shipped_policy_is_off_by_the_preregistered_rule` and is now `test_the_shipped_policy_is_heal_by_ruling_r_cl404_2`, citing 927, with the old name and reason kept in its docstring. Edited by function identity; 21 collected before and after.
+  - `scripts/mc_cl404_receipt_chain_anchor.py`: the record gains a descriptive `shipped_policy` read from the module (not from the arm table). No verdict, invariant or threshold changed.
+  - The research note's section 7.
+- **The gate, re-run on the fixed seeds as shipped:** `artifacts/mc_cl404_receipt_chain_anchor/gate_seeds_20261027_404_7_r927.json`, shipped_policy "heal", arm H.
+  - H arm, 600 worlds: 0 receipts lost for good, 0 invented, 0 false refusals, 0 dangling after the next sync. H2 to H5 hold.
+  - H1 is RED on 24 of 300 even worlds, exactly as amendment 4. The verdict line reads RED as pre-registered; H1's wording is unchanged by the ruling.
+  - Off lost 3,371 receipts for good in 300 of 300 even worlds. Every arm's figures are identical to amendment 4's record.
+  - Plants: no-anchor, heal-overwrites, auto-accept, refuse-everything and skip-fixture-walk all RED.
+- **The live chain** reads FIRST under the new policy: 20 rows, no mirror yet. The loops run a release, so the heal reaches them only when a release holding 0bdf3e4 is adopted (F109, Hussain's act). The first anchored append then takes the mirror.
+- **Suite, full, parallel `-n 16`, on the live tree after 0bdf3e4:** 10,683 collected, 10,672 passed, 3 failed, 8 skipped. None of the three is this diff's:
+  - `tests/test_r24_proposal_legs.py`: ten notes, the nine of this addendum's baseline plus amos-assistant's presentation list. This fold's note conforms.
+  - Two tests in `tests/test_one_register.py`: both read prod-8a's uncommitted "410" in the working copy.
+  - `tools/known_failures.py` declares none.
+  - The targeted set (the receipt, anchor and loop-stage tests with the git-env and artifact-record censuses, 229 collected) fails the same five live-state tests by name in clean worktrees at 0bdf3e4 and at its parent: environment, not this change. On the live tree, 229 of 229 pass.
+
+LEFTOVERS:
+- H1 reads a rewind on a world's last step as a dangling receipt until the next append — `LIMIT — a §46.3 repair of H1's wording is optional and is not raised by this act`
+- the heal reaches the standing loops only through an adopted release — `LIMIT — F109, Hussain's act`
+
 ## Addendum 925 — F106 `SEALED-SUITE`: CL-411 and CL-412 FIXED and folded onto L84 `CR-SEALED-SUITE` — **the fired tripwire was the test's own mislabel, not the guard; and the sealed hermetic lane's 115 "environment" failures were, in part, manufactured by F106's own runner** (session adaptive-apex-oneclick-prod-18, handed F106 by Hussain in session; 2026-10-27)
 
 **The hand.** F106-SEALED-SUITE, re-handed to its first fold's author by Hussain in session. prod-2f confirmed it held neither row (its addendum-919 naming was a previous session's). Two open rows: CL-411 and CL-412.
