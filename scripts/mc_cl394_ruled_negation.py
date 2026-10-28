@@ -30,6 +30,11 @@ INVARIANTS (fixed before the first run, PREREG in the research note section 5):
   N5 LEDGER: NEW negates exactly the hand-labelled verbs (533, 644, 793, 799, 832, 847, 888).
   N6 MONOTONE: no addendum gains an accepted id.
   N7 SITTING: `ruled_rows` retires the same rows; `anchors` loses exactly ADD-644 and ADD-793.
+     RE-POINTED 2026-10-28 by R-F118-2's route (addendum 936) to R-CL413-1, RATIFIED in ledger
+     addendum 957 (the whole-sentence ruling reading, e8f48334), on Hussain's "yes" relayed by
+     amos-assistant the same day: NEW may retire exactly `RATIFIED_ADDS` beyond OLD, each a ruling
+     of his verified against its addendum; the anchors clause is unchanged (ADD-644 and ADD-793
+     are self-resolved provisionals, R-F42-1..3 and R-F86-A, verified the same day).
 """
 from __future__ import annotations
 
@@ -53,6 +58,11 @@ from adaptive_apex.governance import ruling_record as NEW_MOD  # noqa: E402
 FIXED_SEEDS = (20261026, 394)
 PRE_FOLD = "4ea058199af943f880e04f2c655c4d1bd6261e0e"
 RECORD = REPO / "artifacts" / "mc_cl394_ruled_negation" / "run_2026-10-26.json"
+#: The rows the ratified whole-sentence reading (R-CL413-1, addendum 957) retires that OLD did
+#: not, each verified 2026-10-28 by session prod-e0 against its addendum: CL-02 (622, "remove it
+#: as a check but make sure it gets bought up when we set the real limit"), CL-03 (623, "adopt
+#: it."), CL-26 (620, "adopt it"). Frozen: the next ruling that moves the queue stales it again.
+RATIFIED_ADDS = ["CL-02", "CL-03", "CL-26"]
 LABELLED_NEGATED = [533, 644, 793, 799, 832, 847, 888]   #: hand-labelled before the gate (research note section 3)
 RESIDUAL_CLASSES = {"AFF_NEGCONTENT_COMMA"}
 
@@ -268,7 +278,7 @@ def run(seeds, worlds, plant_old=False):
     inv["N5 ledger: NEW negates exactly the hand-labelled verbs"] = ledger["addenda"] == LABELLED_NEGATED
     inv["N6 monotone: no addendum gains an accepted id"] = not mono["gained"]
     inv["N7 sitting: same rows retired; anchors lose exactly ADD-644 and ADD-793"] = (
-        not sit["rows_only_old"] and not sit["rows_only_new"] and not sit["anchors_only_new"]
+        not sit["rows_only_old"] and sit["rows_only_new"] == RATIFIED_ADDS and not sit["anchors_only_new"]
         and sit["anchors_only_old"] == ["ADD-644", "ADD-793"])
     tally = {s: {r: {"false_ruled": _false_ruled(v), "false_refused": _false_refused(v), "by_class": v}
                  for r, v in synth[s].items()} for s in synth}
