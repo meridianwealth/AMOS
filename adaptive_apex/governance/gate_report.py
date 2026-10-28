@@ -1137,6 +1137,22 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # prod-2f's F119 / CL-426 + CL-427 (2026-10-28). Read before declaring:
+    # the gate's two sites write a scratch repository's tracked file and its
+    # carried set inside the world's own tempfile.mkdtemp root (`_repo`,
+    # removed after every world); the record goes through write_record. The
+    # promotion tool's one site writes a dry-run gate record to the path its
+    # caller names with --out, never under artifacts/.
+    'scripts/mc_git_promotion.py': {
+        '(r / "a.txt").write_text(f"{n}\\n", encoding="utf-8")':
+            "a scratch repository's tracked file under the world's tempfile.mkdtemp root",
+        '(r / P.CARRIED_REL).write_text(json.dumps({"carried": carried}), encoding="utf-8")':
+            "a scratch repository's carried set under the world's tempfile.mkdtemp root",
+    },
+    'tools/promote.py': {
+        'Path(a.out).write_text(json.dumps(rec, indent=1, sort_keys=True), encoding="utf-8")':
+            "a --dry-run gate record at the caller's --out path; the promotion's record is its chain row",
+    },
     # prod-2f's F58 / CL-404 gate (2026-10-27). Read before declaring: the one
     # site is the skip-fixture-walk plant's empty chain, created inside the
     # plant's own tempfile.mkdtemp root (`_fixture_walk_plant`, removed after);

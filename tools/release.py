@@ -358,9 +358,25 @@ def cmd_build(a) -> int:
     on = dt.date.fromisoformat(a.on) if a.on else dt.date.today()
     full = subprocess.run(["git", "-C", str(live), "rev-parse", "--verify", f"{a.commit}^{{commit}}"],
                           capture_output=True, text=True, check=True).stdout.strip()
+    # F119 / CL-426 (ARCH-06 §28.A(ii) v1.7, addendum 932): the live-ready
+    # line is the only source an export may be built from. An unpromoted
+    # commit is refused BEFORE anything is exported, unless `--unpromoted` is
+    # said out loud — and then it is recorded on the stamp, the `--interim`
+    # pattern, so the build row on the release-acts chain carries it.
+    from adaptive_apex.governance import promotion as PR
+    promoted, why, prow = PR.is_promoted(live, live, full)
+    if not promoted and not getattr(a, "unpromoted", False):
+        print(PR.refusal(f"{full[:12]} is not a promoted commit ({why}). Promote it with "
+                         "`tools/promote.py run`, or build with --unpromoted, which is recorded on "
+                         "the stamp"))
+        return 2
+    promotion = ({"status": "PROMOTED", "tag": prow["event"].get("tag"), "chain_seq": prow["seq"],
+                  "record_digest": prow["event"].get("record_digest"), "why": why} if promoted else
+                 {"status": "UNPROMOTED", "said": "--unpromoted", "why": why})
     rid = R.release_id_for(full, on)
     dest = LR.releases_dir(live) / rid
     print(f"RELEASE {rid} from commit {full[:12]} -> {dest}")
+    print(f"  promotion: {promotion['status']} — {why}")
     st = R.export(live, full, dest, on=on)
     print(f"  exported {st['files']} files; {st['tree_check']}; junctions {list(st['junctions'])}")
     # F108 (CL-379): the environment the gate is about to measure, recorded
@@ -373,7 +389,7 @@ def cmd_build(a) -> int:
     g["replay"] = replay_against_current(live, dest, python=a.python, on=on,
                                          run=not getattr(a, "no_replay", False))
     g["environment"] = _env_during_gate(dest, a.python, g)
-    R.update_stamp(dest, gate=g)
+    R.update_stamp(dest, gate=g, promotion=promotion)
     # F109 (CL-367) compensation 2: the verdict is recorded in the LIVE state
     # the moment the stamp's last field is written, as the stamp's digest on
     # the release-acts chain; adopt refuses a stamp that no longer matches it
@@ -673,6 +689,8 @@ def main(argv=None) -> int:
     b.add_argument("--no-suite", action="store_true"); b.add_argument("--inventory", action="store_true")
     b.add_argument("--no-replay", action="store_true")
     b.add_argument("--no-mc-gates", action="store_true")
+    b.add_argument("--unpromoted", action="store_true",
+                   help="export a commit the live-ready line did not promote (ARCH-06 §28.A); recorded on the stamp")
     b.add_argument("--budget", type=float, default=180.0); b.add_argument("--python", default=sys.executable)
     b.set_defaults(fn=cmd_build)
     v = sub.add_parser("verify"); v.add_argument("release"); v.set_defaults(fn=cmd_verify)

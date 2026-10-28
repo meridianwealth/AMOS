@@ -643,6 +643,23 @@ def main() -> int:
     receipts.append(authority_receipt(
         run_on, ".", shadow="HC.release.authority" in in_shadow))
 
+    # 6zi. F119 / CL-427 (2026-10-28, ARCH-06 §28.B/C/E v1.7, R-GIT-3 ruled
+    # in addendum 931): the live-ready line. FIRST the receipt — the ref, the
+    # tags, the promotion chain and the release stamps must agree, and the
+    # newest attempt names the day (a failed one, or none in two run days,
+    # is a RED day). THEN tonight's attempt of the committed HEAD is started
+    # DETACHED (about an hour; the nightly never waits on it, and only the
+    # live tree starts one), so tomorrow's receipt reads it. Born in shadow
+    # (H68).
+    from adaptive_apex.health.release_promotion import promotion_receipt, start_daily_attempt
+    receipts.append(promotion_receipt(
+        run_on, ".", shadow="HC.release.promotion" in in_shadow))
+    try:
+        _started, _why = start_daily_attempt(".", ".", run_on=run_on)
+        print(f"PROMOTION ATTEMPT ({run_on}): {'STARTED' if _started else 'not started'} — {_why}")
+    except Exception as _exc:                     # never takes the nightly down
+        print(f"PROMOTION ATTEMPT ({run_on}): could not be started — {type(_exc).__name__}: {_exc}")
+
     # 7. TIERS (fully-live wiring, 2026-09-07): ARCHITECTURE light every
     # night; H29 rotation attested; heavy-weekly on Sundays or --weekly.
     from adaptive_apex.health.scheduler import (

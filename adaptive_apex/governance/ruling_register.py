@@ -2791,6 +2791,49 @@ RULINGS: tuple = (
                "own hand-out."),
     ),
 
+
+    # Registered 2026-10-28 by F119 / CL-426 (session prod-2f), because
+    # `adaptive_apex/governance/promotion.py`, `tools/promote.py` and
+    # `scripts/mc_git_promotion.py` cite them and a cited ruling id must exist
+    # here (CL-115). The other five git-workflow rulings are ruled too
+    # (addenda 929, 930, 932); each is registered by the F119 row whose code
+    # first cites it.
+    Ruling(
+        ruling_id="R-GIT-3",
+        ratified_on="2026-10-28",
+        ratified_by="Hussain (\"recommendation taken\", addendum 931, presented by amos-assistant from its own research)",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=("R-GIT-3 RULED, option (1). The nightly attempts a promotion of "
+              "the committed HEAD once a day and names a RED day when it "
+              "cannot; a build's close may attempt one on demand; adoption "
+              "stays weekly plus urgent fixes under 717 and F109; the "
+              "promotion gate's carried-failure set is by name with a fault "
+              "id per entry and may only shrink, a fix deleting its entry."),
+        basis=("Addendum 931, 'What was presented' (research/R-GIT-MULTI-AGENT-"
+               "AND-LIVE-PROMOTION.md sections 4.3 and 8): the release gate's "
+               "baseline is the previous release's failing set whatever it was, "
+               "so a failure that appears once and is never fixed is carried "
+               "silently; three releases in ten days read FAIL and the record "
+               "does not say which failures were new. Restated as ARCH-06 28.B "
+               "and 28.E (v1.7, addendum 932)."),
+    ),
+    Ruling(
+        ruling_id="R-GIT-6",
+        ratified_on="2026-10-28",
+        ratified_by="Hussain (\"yes\", addendum 932, ruled in the one act with the section 28 amendment)",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=("R-GIT-6: the refusing integration repository BLOCKED (section "
+              "51.6) on F109's second account."),
+        basis=("Addendum 932, 'What was presented': with one Windows account a "
+               "session can move live-ready past the tool exactly as it can "
+               "re-point the current junction past adopt; a bare integration "
+               "repository whose update hook refuses a non-fast-forward or "
+               "un-gated push would make promotion PREVENTED, and it needs a "
+               "second identity sessions cannot write as. Restated as ARCH-06 "
+               "28.G (v1.7)."),
+    ),
 )
 
 

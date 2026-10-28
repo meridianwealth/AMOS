@@ -1060,6 +1060,32 @@ CHANGES: Tuple[Registered, ...] = (
                                     "been read live - shadow until the first is "
                                     "named on its night"),
         can_shadow=True),
+    Registered(
+        _c("F119", "whether the live-ready line is what its records say, and whether today's HEAD could be promoted",
+           "CL-426/CL-427 (ARCH-06 28.B, 28.C, 28.E v1.7, addenda 931 and 932): "
+           "nothing attempted a promotion unless a session ran the tool, and one "
+           "account can move the live-ready ref, delete or re-point a promotion "
+           "tag, or edit the promotion chain past it, with nothing reading any of it",
+           "HC.release.promotion (RED on a RED day - the newest attempt FAILED, or "
+           "no attempt in two run days; AMBER when the live-ready ref, the live/ "
+           "tags, the promotion chain or an adopted release's stamp contradict each "
+           "other, or the chain was rewritten since the last night's anchor)"),
+        ("HC.release.promotion",), (), 25,
+        (True, "scripts/mc_git_promotion.py arm R with tests/test_release_promotion.py: "
+               "a hand-moved ref, a deleted, re-pointed or hand-made tag, a hand-made "
+               "ref, a rewritten chain and an adopted unpromoted release each read "
+               "AMBER; a failed attempt and a missed day read RED; each twin GREEN"),
+        (True, "the live reading of 2026-10-28: SKIPPED - no promotion was ever "
+               "attempted, the chain is empty and no live-ready ref or tag exists"),
+        (True, "one receipt a night: one chain read, one for-each-ref and two "
+               "rev-parse calls (under a second); the attempt itself is detached "
+               "and the nightly never waits on it"),
+        adjacent_by_hand=(True, "scripts/mc_git_promotion.py arm R: plants and twins "
+                                "drawn per world on fixed seeds and a fresh one"),
+        prospective_by_hand=(False, "no promotion has yet been attempted live - "
+                                    "shadow until the first nightly attempt is "
+                                    "read on its night"),
+        can_shadow=True),
 )
 
 

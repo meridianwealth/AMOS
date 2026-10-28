@@ -1,0 +1,191 @@
+# R-F119 — ARCH-06 §28 v1.7 built: the live-ready line, the tree binding, the worktree tool, the nightly readers
+
+*Session adaptive-apex-oneclick-prod-2f, 2026-10-28. Cluster F119-S28-RELEASE-FLOW, rows CL-426 to CL-429,
+opened through the door from ledger addenda 929–932 (all Hussain's "yes" or "recommendation taken").
+The design is the parent notes' — `research/R-GIT-MULTI-AGENT-AND-LIVE-PROMOTION.md` §4–§5 and
+`research/R-GIT-4-WORKTREE-SESSION-BINDING.md` §3–§4. This note records what BUILDING it found: where the
+code disagreed with the design, what was measured, and what each gate proves. One part per row, appended as
+each row lands.*
+
+## Part 1 — CL-426, the live-ready line (28.A–28.C)
+
+### Route (R4)
+
+The claim: *"nothing names a commit fit to run"*. Step 1 (our own data): the release stamps under
+`C:\dev\AdaptiveApex\releases` and the release-acts chain, read 2026-10-28 — no ref, tag or record marks a
+commit as tested before export; three stamps read FAIL after export (`r20261020-0f2d6e1`,
+`r20261020-2cda514`, `r20261027-21e165f`). Step 2 (the docstring): `tools/release.py` says of `build`
+*"Then ruling 1's GATE, recorded on the stamp"* — the gate follows the export by design. Answered at step 2:
+the absence is the design as built before 929, not a defect in it.
+
+### Differential
+
+1. **The gap is a missing marker** (no ref/tag/record of "tested"): a marker alone would close it.
+2. **The gap is ordering** (the gate runs after export): re-ordering `build` alone would close it.
+
+Separated by the ruling's text: 28.A(ii) needs BOTH — a ref moved only on a pass, and the export refusing
+anything else. A marker without the refusal is advisory; a re-ordered build without a marker cannot tell a
+later session which commit passed. Both are built.
+
+### Gap
+
+Missing: a reference moved only by a tested fast-forward, an immutable per-promotion record, and an export
+that refuses what the reference does not hold. Today: `build` exports any commit and records its gate after.
+
+### Classification
+
+Not a HALT class: no money, order, universe, compliance, threshold or scenario moves; no append-only record is
+rewritten (a NEW chain is created); no external send. A new constant enters a GOVERNANCE path only
+(`MESSAGE_CHARS`, chosen a priori, stated in the module). Adoption is untouched (F109).
+
+### Pre-mortem — "this failed within a month: why?"
+
+- *The line never moves*: the gate cannot pass while HEAD has hermetic failures. Mitigated, not removed:
+  the carried set takes a logged failure by name for the FIRST promotion; after that, only shrink.
+- *A session moves the ref by hand*: one account cannot prevent it (28.G). `is_promoted` reads the CHAIN and
+  the TAG, never the ref alone, so a hand-moved ref exports nothing (gate P1, `hand_moved`); the nightly
+  reader (CL-427) names it.
+- *The carried set becomes a dumping ground*: refused structurally — a node the last promotion did not carry
+  cannot be added (gate P1, `carried_grew`).
+- *A vacuous PASS*: a FAIL record that names no failing gate read as "all carried" in the first draft —
+  found by the parametrised test, fixed before landing (see Break-test).
+
+### Research, graded
+
+| Grade | Source | What it says that this build uses |
+|---|---|---|
+| A | git-update-ref(1) | `update-ref <ref> <new> <old>` verifies the old value before writing: a compare-and-swap; an all-zero old value requires the ref not to exist |
+| A | git-tag(1) | an annotated tag is an object; re-tagging an existing name needs `-f`, which the tool never passes |
+| A | git-merge-base(1) | `--is-ancestor` exits 0 iff the first commit is an ancestor of the second: the fast-forward test |
+| B | Graydon Hoare, "The Not Rocket Science Rule" (second hand, via the parent note §2.2) | promote only what was tested at its exact commit — the parent note's argument for the rule |
+| B | Hammant, trunk-based development (parent note §2.3) | argues AGAINST a branch per environment: here `live-ready` is a pointer moved only forward, never a branch anyone commits to, which is the shape that argument allows |
+
+### Reconciliation
+
+Code vs ruling: the ruling says the line moves to a commit *"whose PROMOTION GATE passed on that exact
+commit"*; the code's gate before this build (`tools/release.py` `gate`) compared against the PREVIOUS
+RELEASE's failing set, by count. 28.B wants carried failures BY NAME with a fault id, shrink-only. The
+promotion verdict therefore reads absolute failures minus a named carried set, not the release gate's
+relative comparison; the release gate is unchanged (`_gate_body` is CL-421/CL-422's, held by F118).
+Research vs code: the research note §4.2 says *"The gate it records is the promotion record it reads, so the
+suite is not run twice"*; this build records the promotion on the stamp but still runs `build`'s own gate.
+That is a cost, not a defect — logged as a LEFTOVER `LIMIT`.
+
+### Measured on our stores
+
+Measured 2026-10-28 on the live release state and the release-acts chain, at amos-assistant's request to
+measure before seeding the line at `556c49d7`: the current release `r20261017-556c49d` reads gate PASS against
+baseline *"self (first release)"*, its stamp has NO `mc_gates` result, its replay reads NONE, and the
+release-acts chain (VALID, 2 rows: genesis and the `r20261027-21e165f` build) has NO build row for it. It
+therefore did not pass 28.B, and the line is NOT seeded there: a PROMOTE row for it would claim a gate that
+never ran. The anchor rule (descend from the live-ready tip, or from the current release's commit while the
+line is ABSENT) gives the same no-rewind property without the claim. `556c49d7` is an ancestor of HEAD
+`620ab833` (measured).
+
+### Simulation
+
+`scripts/mc_git_promotion.py`, seeds 20261028 and 426, 30 worlds each over 15 scenarios: nine act plants
+(an uncarried test, a failing gate, an absent lane, an unrecorded replay, a rewind, a side branch, a record
+for other bytes, a grown carried set, a taken tag name), four export plants (a hand-moved ref, a deleted tag,
+a re-pointed tag, a never-promoted commit) and two twins. GREEN, 5 of 5 invariants, on the first run.
+
+### Break-test
+
+A first-run GREEN is a claim to attack (the gate's own invariant must be tested). Three mutations of the
+library, each run through the gate on seed 20261028: lineage disabled — RED on `rewind` and `side_branch`;
+the verdict always PASS — RED on the six record plants; the export reading the ref alone — RED on all four
+export plants. Each mutation is caught by exactly the scenarios that exercise it. The parametrised unit test
+found one real defect before landing: `all([])` is vacuously true, so an mc FAIL naming no failing gate was
+excused as "all carried"; the excuse now requires a non-empty failing list.
+
+**Agreement:** the three legs agree that the line must be read from the chain AND the tag, never the ref —
+the git documentation says a ref can be moved by anyone with the account, the measurement shows the one
+current release carries no record that would justify seeding, and the simulation's `hand_moved` plant is
+caught only because `is_promoted` ignores the ref. They DISAGREE with the parent note on one point: §4.2
+expected the export to reuse the promotion's gate; built, the export still runs its own (LIMIT, above).
+
+## Part 2 — CL-427, the daily attempt and `HC.release.promotion` (28.B, 28.C, 28.E)
+
+### Route (R4)
+
+The claim: *"a promotion is attempted daily by the nightly"* (addendum 931) is unbuilt. Step 2, the parent
+note's own text: §4.3 says *"the nightly already runs the suite; it runs the promotion gate on the committed
+HEAD instead of on the tree"*. Step 5, the store that records what happened: `data/health/runner.log` and
+`scripts/run_health_checker.py` — **the nightly does not run the suite**; it runs planted acceptance nodes
+only (`scripts/run_full_assurance.py` with its acceptance flag). The parent note's premise was false when
+written; the attempt needs its own runner. A contradiction between two owners (R4 clause (a)): recorded here.
+
+### Differential
+
+1. **Run the gate inside the nightly**, synchronously. 2. **Start it from the nightly, detached**, and read
+it the next night. 3. **A standing loop** in `scripts/daemon_manager.py`. 4. **A new scheduled task.**
+
+Separated by measurement on this machine, 2026-10-28: the scheduled task "AMOS Health Checker Nightly" has
+an ExecutionTimeLimit of PT1H and its last result is 267014 (0x41306, terminated), while `runner.log` was
+written until 04:13 for a 02:30 start — **the nightly already outruns its own limit**, so (1) adds an hour to
+a run that is already cut. The task "AMOS Loop Manager" runs `releases\current`, so (3) would not run until a
+release carrying it is adopted — and no release can be exported unpromoted without `--unpromoted`: (3) waits
+on Hussain's adoption. (4) is an operator act, as `scripts/register_backup_task.ps1` was left for him. (2)
+runs from the working tree the nightly already runs from, needs no new authority, and is chosen.
+
+### Gap
+
+Missing: anything that attempts a promotion without a session asking, and anything that reads the ref, the
+tags and the chain against each other. Today: the line moves only when a session runs the tool, and a hand
+edit of any of the three is read by nothing.
+
+### Classification
+
+Not a HALT class. The attempt changes no store but the promotion chain (a new record), moves no money, no
+order, no threshold; the nightly gains one SHADOW question, which may not alarm until the detector gate
+adopts it (H68). The window constant (`ATTEMPT_WINDOW_DAYS = 2`) is derived from the ordering, not tuned:
+tonight's attempt starts after tonight's receipt, so the newest attempt a night can see is the previous
+night's.
+
+### Pre-mortem
+
+- *The detached attempt dies with the task*: the scheduler's documentation does not say whether its time
+  limit kills a child; the child is started outside the task's job (`CREATE_BREAKAWAY_FROM_JOB`, falling back
+  to a plain detached start when the job forbids breakaway). If it still dies, the next night reads a missed
+  day — RED — and says so. The failure is visible, not silent.
+- *Two attempts overlap* (the nightly's and a build's close): `attempt_lock` takes an exclusive file with the
+  pid; a second attempt does not start; a dead pid's file is replaced.
+- *An estate copy starts an hour-long attempt*: the smoke test and the health benchmark run the real nightly
+  in copies; `live_tree.is_live_tree` refuses every copy and worktree (tested).
+- *The reader cries wolf every night until the first pass*: true, by design — R-GIT-3's own known gap says
+  the RED-day line reads RED until F118 clears the gate. It is born in shadow.
+
+### Research, graded
+
+| Grade | Source | What it says that this build uses |
+|---|---|---|
+| A | Microsoft Learn, Job Objects (procthread) | a child is in its parent's job unless created with `CREATE_BREAKAWAY_FROM_JOB`, which works only where the job allows breakaway |
+| A | Microsoft Learn, TaskSettings.ExecutionTimeLimit | the limit stops the task; the page does not say what happens to its children — the gap the detached start closes |
+| B | McConnell, "Daily Build and Smoke Test", IEEE Software 13(4), 1996 (an editor's column; he sells books and consulting) | a daily build of the whole system catches integration breaks while they are small — the cadence 28.E rules |
+| B | ServerFault 47389 (anecdote, two operating systems disagree) | a scheduler-killed cmd.exe left its children running on one OS and not on another: never rely on either |
+| B | Wikipedia, Daily build (argues the other way) | daily builds are "superseded" by per-commit integration; per-commit promotion here would cost an hour per commit at about 200 commits a week, so the ruled daily cadence plus an on-demand attempt at a build's close is kept |
+
+### Reconciliation
+
+Code and research disagree on the nightly (above). Vault and code agree on shadow-first (H68). The parent
+note's §4.3 *"RED day, named in the nightly"* is built as the receipt's RED outcome, capped in shadow.
+
+### Measured on our stores
+
+Measured 2026-10-28: the live reading of `HC.release.promotion` is SKIPPED — the chain is empty and no ref or
+tag exists. `repo_watch` was measured on a scratch repository: creating the ref and a tag reads CLEAN, a
+fast-forward reads COMMIT_ROUTED (EXPECTED), a rewind reads REF_REWOUND (SUSPECT), and **a re-pointed promotion
+tag reads CLEAN** — a second-witness gap handed to prod-18's one protected-ref table (CL-431), with this
+cluster's two prefixes and rules.
+
+### Simulation
+
+`scripts/mc_git_promotion.py` gains arm R before its first run with it: the nightly reader read on every
+world the night of the act. Seeds 20261028 and 426, 30 worlds each: GREEN, 6 of 6 invariants — every act
+plant RED (its refused or failed attempt is the newest row), the hand-moved ref and the deleted or re-pointed
+tag AMBER, the never-promoted export and both twins GREEN.
+
+**Agreement:** the three legs agree that the attempt must not depend on the task surviving — the scheduler's
+documentation is silent, the anecdote shows two operating systems disagreeing, and our own nightly measurably
+outlives its limit, which is evidence about cmd.exe and python, not a promise. They disagree with the parent
+note on whether the nightly runs the suite; the code is right and the note is stale.

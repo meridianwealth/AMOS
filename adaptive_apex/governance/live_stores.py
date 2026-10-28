@@ -218,6 +218,22 @@ AFTER_CENSUS: Dict[str, Tuple[str, str]] = {
         "`tools/release.py` build, `governance/release.py` adopt and rollback, and the genesis); "
         "read by `adopt_authority.check_adopt` before an adopt and by `health/release_authority.py` "
         "nightly — the record of who authorised each live code change (F109, CL-367)")),
+    # F119 / CL-426 (2026-10-28, ARCH-06 §28.A–28.C v1.7, addendum 932): the
+    # promotion chain — one row per attempt to move the live-ready line
+    # (PROMOTE, FAIL, REFUSED), in the release-acts chain's format on its own
+    # locked file. A build's export refusal and the nightly reader are checked
+    # against it, so it is evidence like the release-acts chain.
+    "data/governance/promotion_acts.jsonl": (E, (
+        "appended under its lock by `governance/promotion.py` append_act (from `tools/promote.py` "
+        "run); read by `promotion.is_promoted` before `tools/release.py` build exports a commit and by "
+        "the nightly promotion reader — the record of which commits were fit to run (F119, CL-426)")),
+    # F119 / CL-427: which promotion attempt is RUNNING — a control written
+    # exclusively by `governance/promotion.py` attempt_lock and removed when
+    # the attempt ends, like a daemon's pid file; a dead pid reads stale.
+    "data/governance/promotion_attempt.json": (K, (
+        "written exclusively by `governance/promotion.py` attempt_lock around `tools/promote.py` run "
+        "and removed at its end; read by `promotion.running_attempt` before the nightly starts an attempt "
+        "- one attempt at a time (F119, CL-427)")),
     # F58 / CL-404 (2026-10-27, R-CL404-1, ~~self-resolved and PROVISIONAL~~
     # RATIFIED by Hussain 2026-10-28, "yes", ledger addendum 933, as built): the
     # receipt chain sits in a census FIXTURE directory (`receipts`), so the
@@ -242,6 +258,10 @@ AFTER_CENSUS: Dict[str, Tuple[str, str]] = {
 }
 #: Prefixes read the same way (a directory one writer owns).
 AFTER_CENSUS_PREFIX: Tuple[Tuple[str, str, str], ...] = (
+    ("data/governance/promotion_runs/", L,
+     "the nightly's detached promotion attempt's own output, one log per run day "
+     "(`health/release_promotion.py` start_daily_attempt, F119 / CL-427); the record is the "
+     "promotion chain, these are the log it was written from"),
     ("data/governance/register_snapshots/", M,
      "written by `governance/register_shape.py` (DEFAULT_STORE): the last-known-good copies "
      "`tools/register_shape.py --repair` restores from - a memory the repair reads"),

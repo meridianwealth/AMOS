@@ -1,0 +1,4 @@
+{
+ "about": "ARCH-06 28.B (v1.7, ledger addendum 932) and R-GIT-3 (addendum 931): the failing tests and gates a promotion of the live-ready line may CARRY, each BY NAME with an OPEN fault id ({\"node\": \"tests/x.py::test_y\" or \"gate:scripts/mc_z.py\", \"fault\": \"CL-n\"}). Read from the COMMIT being promoted by adaptive_apex/governance/promotion.py read_carried. SHRINK-ONLY: a promotion whose set holds a node the last promotion did not carry is refused, so only the first promotion seeds it and a fix deletes its entry. Before the first promotion, each seeded entry is a failure already logged through the fault door; after it, a new failure is fixed, never added here, and the line stays where it is until it is.",
+ "carried": []
+}

@@ -1,0 +1,90 @@
+{
+ "gate": "mc_git_promotion",
+ "seeds": [
+  20261028,
+  426
+ ],
+ "worlds_per_seed": 30,
+ "R24": {
+  "red": [
+   "a FAIL record, a rewind, a side branch, other bytes, a grown carried set and a taken tag each refuse the promotion and move nothing (P1)",
+   "a hand-moved ref, a deleted or re-pointed tag and a never-promoted commit each read NOT promoted to the export (P1)"
+  ],
+  "green": [
+   "a legit promotion, with or without a carried failure, moves the line and reads promoted (P2)"
+  ],
+  "same_path": "worlds read through promotion.promote and promotion.is_promoted, the functions tools/promote.py and tools/release.py build call; D0 is the alternative, modelled",
+  "seeds": {
+   "fixed": [
+    20261028,
+    426
+   ],
+   "fresh": "--seed N, any integer"
+  }
+ },
+ "invariants": {
+  "P1 every plant is caught and names the clause": true,
+  "P2 every twin promotes by fast-forward and reads promoted": true,
+  "P3 the chain verifies after every world": true,
+  "P4 D0 lets every export plant through": true,
+  "P5 the same seed twice gives the same counts": true,
+  "P6 arm R: the nightly reader reads every plant RED or AMBER as designed and every twin GREEN": true
+ },
+ "worlds": {
+  "20261028": {
+   "worlds": 30,
+   "per_scenario": {
+    "fail_test": 2,
+    "fail_gate": 2,
+    "absent_lane": 2,
+    "no_replay": 2,
+    "rewind": 2,
+    "side_branch": 2,
+    "other_bytes": 2,
+    "carried_grew": 2,
+    "tag_taken": 2,
+    "hand_moved": 2,
+    "tag_deleted": 2,
+    "tag_repointed": 2,
+    "never_promoted": 2,
+    "legit": 2,
+    "legit_carried": 2
+   },
+   "misses": {},
+   "d0_export_plants_through": {
+    "hand_moved": 2,
+    "tag_deleted": 2,
+    "tag_repointed": 2,
+    "never_promoted": 2
+   }
+  },
+  "426": {
+   "worlds": 30,
+   "per_scenario": {
+    "fail_test": 2,
+    "fail_gate": 2,
+    "absent_lane": 2,
+    "no_replay": 2,
+    "rewind": 2,
+    "side_branch": 2,
+    "other_bytes": 2,
+    "carried_grew": 2,
+    "tag_taken": 2,
+    "hand_moved": 2,
+    "tag_deleted": 2,
+    "tag_repointed": 2,
+    "never_promoted": 2,
+    "legit": 2,
+    "legit_carried": 2
+   },
+   "misses": {},
+   "d0_export_plants_through": {
+    "hand_moved": 2,
+    "tag_deleted": 2,
+    "tag_repointed": 2,
+    "never_promoted": 2
+   }
+  }
+ },
+ "verdict": "GREEN (6 of 6 invariants)"
+}
