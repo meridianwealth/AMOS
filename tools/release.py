@@ -183,9 +183,24 @@ def _gate_body(live: Path, release_root: Path, prev, prev_id, *, python: str, on
         on_d = on or dt.date.today()
         base_commit = (prev or {}).get("commit")
         where = _hermetic_release(head, on_d, with_artifacts=True) if base_commit else release_root
+        # F118 / CL-425 (ledger addendum 938): a gate that reads history
+        # (`git log`, `git show <old>:path`, ancestry) found no `.git` in the
+        # export and read RED - 26 of r20261027-21e165f's 72. The THROWAWAY
+        # export carries the history up to `head` (CL-411's own carry, through
+        # `git_env.private_clone`), never the candidate, which is what a loop
+        # runs; the carry is recorded, and one that failed is recorded and the
+        # gates run as before - it can only remove a no-`.git` RED, never add one.
+        history = None
+        if where != release_root:
+            from adaptive_apex.governance import sealed_suite as SS
+            try:
+                history = SS.carry_history(live, where, head)
+            except Exception as exc:                # noqa: BLE001 - recorded, never swallowed silently
+                history = {"error": f"{type(exc).__name__}: {exc}"}
         mc = RG.gate_release(live, where, base_commit=base_commit, head_commit=head,
                              python=python, on=on_d.isoformat())
         mc["ran_in"] = str(where)
+        mc["history"] = history
     else:
         mc = {"status": "UNRUN", "note": "--no-mc-gates: not eligible for a plain adopt"}
     # CL-365 / CL-366 (2026-10-23): an UNGATED or INCOMPLETE simulation-gate
