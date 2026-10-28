@@ -1043,6 +1043,7 @@ def _owning_fault(gate: str, rows: Dict[str, str]) -> Optional[str]:
 #: mc_cl245_weekly_cadence is NOT here: R-CL245-1 is a self-resolved provisional
 #: (addendum 974), admitted only by the id of a ratifying addendum.
 ACCEPTED_REDS: Dict[str, Tuple[str, str]] = {
+    "scripts/mc_cl410_series_clock.py": ("R-CL410-1", "2026-10-28"),      # RED on I4b alone, addendum 952
     "scripts/mc_cl415_sibling_identity.py": ("R-CL415-1", "2026-10-28"),   # RED on L1 alone, addendum 962
 }
 
@@ -1068,7 +1069,8 @@ def read_fold_gates(selected: Iterable[str], head: Dict[str, dict], base: Dict[s
     """The ruled reading. A gate absent at base (new in the fold) is read at
     head alone. Never a pass on a gate whose head result is missing. A RED
     `accepted` under a resolved ruling is named by its id (CL-444); one whose
-    ruling does not resolve is read as if it had no entry."""
+    ruling does not resolve, and a TIMEOUT or ERROR under any entry, is read
+    as if it had no entry."""
     from adaptive_apex.governance import release_gates as RG
     selected = sorted(selected)
     accepted = accepted or {}
@@ -1087,7 +1089,9 @@ def read_fold_gates(selected: Iterable[str], head: Dict[str, dict], base: Dict[s
             ok.append(g)
             if rid is not None:
                 stale.append(f"{g}: GREEN at the fold's head - its entry under {rid} is to be removed")
-        elif add is not None:
+        elif add is not None and h == RG.RED:
+            # only a RED: a ruling that accepts a gate RED on a stated criterion
+            # says nothing of a TIMEOUT or an ERROR, which may hide a new failure
             under.append(f"{g} ({h} at the fold's head; accepted under {rid}, addendum {add})")
         elif b in RG.FAILING and not absent_at_base:
             fid = _owning_fault(g, rows)

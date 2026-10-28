@@ -190,3 +190,12 @@ def test_every_declared_entry_resolves_on_the_committed_ledger():
 
 def test_f75s_gate_is_not_accepted_under_its_provisional():
     assert "scripts/mc_cl245_weekly_cadence.py" not in HC.ACCEPTED_REDS
+
+
+def test_plant_a_timeout_under_an_accepted_entry_still_blocks():
+    """The ruling accepts a RED on a stated criterion; a TIMEOUT or an ERROR
+    says nothing of which criterion failed, so it is read as if no entry."""
+    for verdict in (RG.TIMEOUT, RG.ERROR):
+        ok, _, d = _accept({G1: _v(verdict)}, {G1: _v(RG.GREEN)}, {G1: ("R-ZZ-1", 962)})
+        assert not ok and not d["accepted"], verdict
+        assert d["blocks"] == [f"{G1}: {verdict} at the fold's head, GREEN at its base"]
