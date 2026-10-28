@@ -122,10 +122,11 @@ def test_d4_verify_never_runs_the_gates_unless_asked(tmp_path, monkeypatch):
               handoff_rows=[], known_cl=lambda i: False, is_commit_f=lambda t: False,
               is_ancestor_f=lambda t: False, head="h", run_tests=False)
     v = HC.verify(key, **kw)
-    assert not called and v["checks"]["G"][0] is None
+    assert not called and "G" not in v["checks"] and set(v["checks"]) == set(HC.CHECKS)
     assert not any(m.startswith("G:") for m in v["missing"])
-    assert any(line.startswith("  --  G") for line in HC.render(v))
+    assert "G" not in HC.CHECKS and HC.CLOSE_CHECKS == HC.CHECKS + ("G",)
     import inspect
     assert inspect.signature(HC.verify).parameters["run_gates"].default is False
     v = HC.verify(key, run_gates=True, **kw)
     assert called and v["checks"]["G"] == (False, "x") and "G: x" in v["missing"]
+    assert list(v["checks"]) == list(HC.CLOSE_CHECKS)

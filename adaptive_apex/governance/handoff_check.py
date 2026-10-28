@@ -67,7 +67,12 @@ from adaptive_apex.governance import assignments as AS
 from adaptive_apex.governance import proof_commits as PC
 
 REPO = Path(__file__).resolve().parents[2]
-CHECKS = ("R", "B", "T", "A", "L", "H", "G")
+CHECKS = ("R", "B", "T", "A", "L", "H")
+#: CL-421: the close adds G, the fold's gate rerun. It is NOT one of CHECKS,
+#: which every verify carries: G exists only where `run_gates` ran it (the
+#: close), so the nightly, `--closed` and every reader of CHECKS see the six
+#: (found by G's own first run: mc_f91's mutant loop iterates CHECKS).
+CLOSE_CHECKS = CHECKS + ("G",)
 _HEADING = re.compile(r"^## Addendum (\d+)\b(.*)$", re.M)
 _DATE = re.compile(r"\((\d{4}-\d{2}-\d{2})\)\s*$")
 _HEX = re.compile(r"(?<![0-9a-fA-F])([0-9a-f]{7,40})(?![0-9a-fA-F])")
@@ -1196,13 +1201,11 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
     if run_gates:
         g_ok, g_why, out["gates"] = check_gates(a, repo=repo, gates_f=gates_f, rows_f=rows_f)
         checks["G"] = (g_ok, g_why)
-    else:
-        checks["G"] = (None, "not run: the fold's gate rerun runs at --close only (CL-421)")
     out["excused"] = excused
     out["reds"] = reds                              # CL-337: {node id: reading}
-    out["checks"] = {k: checks[k] for k in CHECKS}
-    out["missing"] = [f"{k}: {checks[k][1]}" for k in CHECKS
-                      if not checks[k][0] and not (k == "G" and checks[k][0] is None)]
+    ran = CLOSE_CHECKS if "G" in checks else CHECKS
+    out["checks"] = {k: checks[k] for k in ran}
+    out["missing"] = [f"{k}: {checks[k][1]}" for k in ran if not checks[k][0]]
     out["passed"] = not out["missing"]
     return out
 
@@ -1211,8 +1214,7 @@ def render(v: dict) -> List[str]:
     lines = [f"HANDOFF CHECK {v['cluster']} (session {v.get('session')}, HEAD {v.get('head')}): "
              + ("PASS" if v["passed"] else "FAIL")]
     for k, (ok, why) in (v.get("checks") or {}).items():
-        mark = "-- " if (k == "G" and ok is None) else ("ok " if ok else "BAD")   # CL-421
-        lines.append(f"  {mark} {k}  {why}")
+        lines.append(f"  {'ok ' if ok else 'BAD'} {k}  {why}")
     for m in ([] if v.get("checks") else v.get("missing") or []):
         lines.append(f"  BAD {m}")
     return lines
