@@ -909,8 +909,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "ad0304d825f5e8d1f05bf409e1919e641e46626f"~~   # its pin, struck 2026-10-28 by the F02 / CL-430 fold below
 #: ~~UNFOLDED_CL_BASELINE = 50~~   # 2026-10-28 by the F02 / CL-430 fold (prod-49, ledger addendum 967 ruling, note under 959; -1: CL-430 CLOSED, answered, folded onto L39 CR-GATES-CAN-FAIL) MEASURED with tools/ratchet_pin.py at vault a6b61fc in a scratch clone of plain HEAD 4861bd09 plus these lines, counting HEAD's FOLDED_CL_IDS plus "430": left CL-430, arrived none
 #: ~~UNFOLDED_CL_VAULT = "a6b61fca3c44c6a3ef92deb544235ec05b6d56d9"~~   # its pin, struck 2026-10-28 by the F10 / CL-433 fold below
-UNFOLDED_CL_BASELINE = 53   # 2026-10-28 by the F10 / CL-433 fold (prod-e0, ledger addendum 969; CL-433 folded onto L67 CR-COST-KNOWLEDGE-AND-BOUNDS, CL-439 logged OPEN into F10 by the same session) MEASURED with tools/ratchet_pin.py at vault a5f067b in a scratch clone of plain HEAD plus these lines, counting HEAD's FOLDED_CL_IDS plus "433": left CL-433 and CL-440 (logged and FIXED by this fold), arrived CL-436, CL-437, CL-438 (peer door rows since the pin) and CL-439
-UNFOLDED_CL_VAULT = "a5f067bdf7817bb013b7483f86f0ea916cfa8d3e"
+#: ~~UNFOLDED_CL_BASELINE = 53~~   # 2026-10-28 by the F10 / CL-433 fold (prod-e0, ledger addendum 969; CL-433 folded onto L67 CR-COST-KNOWLEDGE-AND-BOUNDS, CL-439 logged OPEN into F10 by the same session) MEASURED with tools/ratchet_pin.py at vault a5f067b in a scratch clone of plain HEAD plus these lines, counting HEAD's FOLDED_CL_IDS plus "433": left CL-433 and CL-440 (logged and FIXED by this fold), arrived CL-436, CL-437, CL-438 (peer door rows since the pin) and CL-439
+#: ~~UNFOLDED_CL_VAULT = "a5f067bdf7817bb013b7483f86f0ea916cfa8d3e"~~   # its pin, struck 2026-10-28 by the F91 / CL-437 fold below
+UNFOLDED_CL_BASELINE = 53   # 2026-10-28 by the F91 / CL-437 fold (prod-18, addendum of this date; CL-437 folded onto L72 CR-SESSION-ACCOUNTABILITY; arrived CL-441, this fold's door row: 52 at vault 7d7b449 before it) MEASURED with tools/ratchet_pin.py at vault 74bfd99 in a shared scratch clone of plain HEAD 6a3a4d14 plus these lines, counting HEAD's FOLDED_CL_IDS plus "437"
+UNFOLDED_CL_VAULT = "74bfd99216666e7d0351a6d538e512c418e5d40b"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1806,6 +1808,7 @@ FOLDED_CL_IDS = frozenset({
     "429",    # L90 CR-S28-RELEASE-FLOW - the one worktree tool and landing from a worktree (F119, prod-2f, 2026-10-28)
     "430",    # L39 CR-GATES-CAN-FAIL - CLOSED, answered: R-CL409-1 not re-opened; four daily-join arms measured (F02, prod-49, addendum 967)
     "431",    # F91 CR-SESSION-ACCOUNTABILITY - a cited proof commit is pinned so git gc cannot delete it; one protected-refs table (F91 / CL-431, prod-18, d6ba1c5d)
+    "437",    # F91 CR-SESSION-ACCOUNTABILITY - a claim on a proven append-only record is recorded, never exclusive (F91 / CL-437, prod-18, 20b9ff48)
     "433",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS - the Kraken creation walk charge per pair at its own clean kappa bound, as ruled (F10 / CL-433, prod-e0, addendum 969)
     "440",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS - kappa_floor reads the clean subset, FIXED inside the CL-433 diff under the leftovers rule (F10 / CL-440, prod-e0, addendum 969)
 })

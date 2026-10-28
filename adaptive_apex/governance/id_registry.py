@@ -1943,6 +1943,10 @@ CL_DISPOSITION: dict = {
     # refs/proofs/<sha> so git gc cannot delete it, and the repository watcher
     # declares every protected ref in one table (d6ba1c5d)
     "431": "CR-SESSION-ACCOUNTABILITY",
+    # F91 (2026-10-28, prod-18): CL-437 FIXED - a claim on a proven append-only
+    # record (the ledger) is recorded, never exclusive: it makes no claim wait
+    # and refuses no peer's commit (20b9ff48)
+    "437": "CR-SESSION-ACCOUNTABILITY",
     # F10 (2026-10-28, prod-e0, addendum 969): CL-433 FIXED - the Kraken creation
     # walk charge decided per pair at its own clean kappa bound as ruled
     # (965 and its dated note); built 68f58a58, gates re-pointed 4ad53b4c

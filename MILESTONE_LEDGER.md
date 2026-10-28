@@ -92252,3 +92252,65 @@ LEFTOVERS: the declared decisions are as of run day 2026-10-28 and the gate's I6
 
 RULINGS: none self-resolved. RAISED for Hussain: BTC-USD's rule now reads P2 on its registered break world 1.0142 (presented, not applied); CL-439 Needs a ruling YES (whether to measure the traded majors' books).
 FILES: adaptive_apex/execution/kappa_estimate.py; adaptive_apex/research/cell_cost.py; adaptive_apex/prospecting/cost_coverage.py; adaptive_apex/execution/venue_fee_measure.py; tests/test_cl433_walk_charge.py; scripts/mc_cl216_cost_notional_basis.py; scripts/mc_f10_cost_knowledge_and_bounds.py; tests/test_f10_cost_knowledge_and_bounds.py; artifacts/cl433_btc_break_world_registration_2026-10-28.md; research/R-CL433-per-pair-walk-charge.md; adaptive_apex/governance/id_registry.py; tests/test_one_register.py; adaptive_apex/health/benchmark.py; tools/fold_clusters.py; MILESTONE_LEDGER.md (this addendum); vault 05-build/open-items.md
+
+## Addendum 971 — F91 `SESSION-ACCOUNTABILITY`: CL-437 FIXED and folded onto `L72 CR-SESSION-ACCOUNTABILITY` — **a claim on a proven append-only record is recorded, never exclusive, so a session holding the ledger no longer makes a peer's claim wait or refuses its addendum commit** (session adaptive-apex-oneclick-prod-18; 2026-10-28)
+
+**The hand.** CL-437 was logged through the door by amos-assistant (repo 2d321d64, vault 0136950) and inherited F91's assignment. Hussain's word, relayed verbatim by amos-assistant: "yes", to "prod-18 builds CL-437 under F91 now?".
+
+**The gap (R3).** `adaptive_apex/governance/fold_claims.py` gives a WHOLE claim an exclusive hold:
+- a peer's claim on the file WAITS (`overlap`);
+- a peer's commit of it is refused (`check_commit`).
+
+Sessions claim `MILESTONE_LEDGER.md` whole for their addendum. The route lands the ledger only after `ledger_stage.prove_stageable` has run on the exact bytes committed, through `update-ref <new> <old>`, which refuses a moved HEAD. So the claim protected nothing that the proof and the compare-and-swap do not already protect, and it serialised every session with an addendum to land. The row names three ruling records delayed on 2026-10-28.
+
+**The build** (repo 20b9ff48):
+- `PROVEN_APPEND_RECORDS` maps each path to the proof that protects it: the ledger → `ledger_stage.prove_stageable`.
+- A member's units are dropped from both sides of `overlap`.
+- `check_commit` refuses no peer's commit of a member once a session is named.
+- A claim naming a member is still written, so who said they were editing it stays on the record.
+- Membership is a CLASS, not a filename. A record joins only with the route's proof wired for it. A code file, or an append-only file the route does not prove (`STRATEGY_HISTORY.md`), keeps the exclusive claim.
+- The row named only the commit refusal. The measurement below showed the same claim also made a claim WAIT, so both are covered.
+
+**Measured** (`data/governance/fold_claims/claims.jsonl`, evidence@0883d58a40d7, 1,115 rows, 2026-10-09 to 2026-10-28):
+- 32 claims named the ledger, from 7 sessions.
+- Of 130 waits, 3 involved the ledger, and in 2 of them, both on 2026-10-28, the ledger was the only collision. Example: row 1092, prod-c5 waiting on prod-49 for `MILESTONE_LEDGER.md` alone.
+- Commit refusals keep no record, so their count is not a measurement of mine.
+
+**Tests and break test.** `tests/test_cl437_append_record_claims.py`: 17 collected, 17 passed.
+- Today's three refusals as worlds, at claim time and at commit time.
+- Twins that still refuse: a code file, and `STRATEGY_HISTORY.md`.
+- End to end through `tools/safe_commit.py` in a throwaway repository: my blob of my lines lands under a peer's whole ledger claim; a ledger losing a HEAD line is still refused; a code file a peer claimed whole is still refused.
+- The class held to a proof that exists and that the route runs.
+- 300 seeded worlds, 4,800 commit checks: every claim decision equals the old rule with the ledger removed.
+
+Six planted breakages, each RED, with the source restored byte-identical:
+
+| plant | result |
+|---|---|
+| the old code | 8 failed |
+| claim-time skip dropped | 4 failed |
+| commit-time exemption dropped | 5 failed |
+| every whole claim exempted | 4 failed |
+| membership by suffix | 4 failed |
+| exemption ahead of the session check | 1 failed |
+
+The first plant was written wrong at first: it kept the holder-side filter, and only 4 failed. It was re-planted as the real pre-fix code. `research/R-CL437-append-record-claims.md`, R24-conformant.
+
+**F91's close, check G.** The close at HEAD 470f697f read five gates as this fold's own regression. None is:
+- `mc_cl382_ruling_quote`, `mc_cl394_ruled_negation` and `mc_cl406_adopt_negation` go GREEN → RED at prod-e0's e8f48334, measured just before and at it. G's range runs from the parent of my oldest F91 commit to HEAD, so it counts every peer commit in between. prod-e0 re-pointed all three on Hussain's "yes" (64080cf9, cd3ad9c1, 225bed62).
+- `mc_cl242_sitting_reach` reads GREEN with byte-identical output just before and at f2b1f936.
+- `mc_f56_done_credit` reads GREEN at f2b1f936, taking 1,211 to 1,247 s against G's 900 s limit. It is a timeout under load, not a red.
+
+**The fold.**
+- `CL_DISPOSITION["437"]` = `CR-SESSION-ACCOUNTABILITY`, and `FOLDED_CL_IDS` gains it.
+- `UNFOLDED_CL_BASELINE` stays 53, re-pinned at vault 74bfd99. Measured with `tools/ratchet_pin.py` in a shared scratch clone of plain HEAD 6a3a4d14 plus these lines: CL-437 left (52 at vault 7d7b449), then this fold's door row CL-441 arrived. `tests/test_one_register.py` there: 19 collected, 19 passed. Vault 7d7b449: CL-437's Status cell FIXED.
+
+RULINGS: none asked; none self-resolved.
+
+LEFTOVERS:
+- check G's range is base..HEAD, so a peer's regression landed in the window reads as the fold's own, as five gates did here — logged through the door into F118-RELEASE-GATE-CLEARING (K05, owned by prod-07), repo 6a3a4d14, vault 74bfd99 — `CL-441`
+- an untracked residue copy of the register test in the tests folder (name prefix _handoff_head__, dated 2026-10-26) is left from a hand-off T run, not this fold's — `LIMIT — not this fold's file, left in place and reported to amos-assistant`
+
+SUITE: `tests/test_wave_claims.py`, `tests/test_commit_guard.py`, `tests/test_commit_route.py`, `tests/test_cl304_vault_route.py`, `tests/test_f58_live_stores.py`, `tests/test_f91_session_accountability.py` and `tests/test_worktrees.py`: 226 collected, 226 passed before, and 242 collected, 242 passed after (the 16 new tests at the time; 17 with the seeded worlds). The census tests (`tests/test_git_env_census.py`, `tests/test_artifact_records.py`, `tests/test_vault_path.py`) pass with the new files tracked in a scratch clone. `tests/test_r24_proposal_legs.py`'s note count fails as before (addendum 947's LEFTOVERS), and this note conforms. A full suite at the landed HEAD follows as a dated note under this addendum.
+
+FILES: `adaptive_apex/governance/fold_claims.py`, `tests/test_cl437_append_record_claims.py`, `research/R-CL437-append-record-claims.md`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`; vault `05-build/open-items.md` (the CL-437 row, and the CL-441 row).
