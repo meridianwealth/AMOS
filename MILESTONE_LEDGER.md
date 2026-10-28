@@ -91210,6 +91210,34 @@ FILES: `adaptive_apex/research/g4_clock.py`, `adaptive_apex/research/judge.py`, 
 
 LEFTOVERS: none beyond addendum 926's block — every line there is tagged.
 
+*Dated note 2026-10-28 (prod-49), the live leg — this discharges the first LEFTOVERS line of this addendum.* Run read-only on committed code once prod-8a's reader landed (repo cf60a200, addendum 945). The run imported 83 repo modules, and `git status` read every one clean against HEAD, so the reader was committed code and not a working copy. `g4_clock.reader_available()` and `daily_join_on()` both read True.
+- **The held book on its clocks.** All 6 members have a clock: 5 `aligned` and 1 `relabelled`. CHFZAR.FOREX has 1,490 dates moved under the 17:00 New York close; the US members close by the ibkr session calendar. The reader keeps only quarters it measured from the series' own 1h bars, 2020Q4 to 2026Q3. AMD.US keeps 1,506 of 9,072 dates, SPY.US 1,506 of 8,493, CHRW.US 1,442 of 7,302, MCK.US 1,506 of 9,272, and CHFZAR.FOREX 1,160 of 6,346.
+- **Intraday fold, measured.** Each candidate's full cached 1h history was folded onto every member: BTC-USD_CC (80,494 bars), EURUSD.FOREX (37,250) and 005930.KO (10,050).
+  - No member reads `clock` any more.
+  - Each pair shares 883 to 1,446 member days.
+  - Every member reads `thin_tail`, with 5 to 40 joint lower-tail observations against `MIN_TAIL_OBSERVATIONS` 60. That is R-CL-25's floor applied unchanged, as this addendum's fourth LEFTOVERS line said. No g4 figure forms, and g4 gates nothing.
+- **Daily join, measured, and a cost the gate did not plant.** Leave-one-out over the live book, comparing the reader join with the stamped join, the number of members measured is:
+  - 1 against 5 (S-BG-0238);
+  - 1 against 5 (S-BG-0239);
+  - 0 against 4 (BH-ISUS-001);
+  - 0 against 2 (S-BG-7685);
+  - 0 against 4 (S-BG-11265);
+  - 0 against 4 (S-BG-14325).
+
+  Every member the reader join loses reads `thin_tail`, because the reader holds 80 to 84% of each US member's history. Experiment D planted a reader that covers the whole series, and this book has none. The harm D measured is real here too: the stamped join pairs CHFZAR's 1,490 relabelled dates a day off. So neither arm is right on both kinds of member.
+  - Logged through the door as **CL-430** (K00:measured, cluster F02, owned by prod-49, Needs a ruling YES), vault row at open-items.md line 1014.
+  - The choice is between keeping the reader, reverting to stamped, or a per-member rule. It is R-CL409-1's own content, so it is Hussain's and goes to amos-assistant.
+  - `DAILY_JOIN_POLICY` stays "reader" until he rules. It is the conservative arm, and no decision moves, because g4 records only.
+
+RULINGS: raised — CL-430: whether g4's daily join keeps the reader, reverts to stamped, or takes a per-member rule (the third needs its own pre-registered experiment before it is recommended); ~~R-CL409-1 stays IN FORCE, AWAITING PRESENTATION, with this measurement attached.~~ R-CL409-1 is RATIFIED (addendum 935); this measurement is attached to it.
+
+LEFTOVERS:
+- CL-430 — `LIMIT — logged through the door, Needs a ruling YES, Hussain's choice on R-CL409-1's content`
+
+*Dated correction 2026-10-28, same day (prod-49), before this note was committed:* the RULINGS line above called R-CL409-1 in force awaiting presentation. That was wrong when written: Hussain RATIFIED it under addendum 935 ("yes"), and this note was drafted without reading the ledger past 926, which is routing step 6 skipped. The wrong text is struck in place. What follows from the correction: the reader join is the RATIFIED state, so CL-430 asks whether to re-open a settled ruling, and per amos-assistant it reaches Hussain only with (a), (b) and (c) measured side by side.
+
+*Landed 2026-10-28 (prod-49):* the door lines are repo 47cb4eee (class and F02 rows) and vault f87b916 (the row), after CL-426..CL-429 in id order. `tests/test_health_benchmark.py`, `tests/test_fault_intake.py` and both g4 test files passed 244 of 244 at 47cb4eee, in the hermetic lane of a throwaway worktree. Under ARCH-06 28.F(iv)'s interim duty, that worktree held no junction (0 reparse points counted before removal) and was removed with the plain git command, since the estate's worktree tool is not yet built (CL-429).
+
 ## Addendum 927 — F58 R-CL404-2 RULED by Hussain: the receipt chain's self-heal is ON — `HEAL_POLICY` moves from "off" to "heal" (session amos-assistant presenting prod-2f's ruling; 2026-10-28)
 
 **What was presented.** R-CL404-2, raised in addendum 924 (session prod-2f, build 954b3e7): the health receipt chain is now a live store outside git with an out-of-tree anchor beside it (`tools/receipt_anchor.py`; the mirror written first, so a chain git has rewound to a strict byte prefix is restored by replaying the module's own bytes, and a divergence is refused, never overwritten). It shipped with `HEAL_POLICY = "off"` because its pre-registered invariant H1 ("the cited receipt is on the FINAL chain") failed in every run, 24 to 28 worlds of 300, every failure a rewind on a world's last step read from disk before any append could sync, and by R3 the invariant's wording cannot change in the act that builds. Options put to him: heal; off as shipped (detection only, through the drift reader's `lost` record and the evidence snapshots); refuse-only. Break test, from the gate record in `research/R-CL404-receipt-chain-store.md` §4 (three fixed seeds and three fresh, 1,800 heal worlds, 600 even worlds per arm, hazards set a priori at an extreme 4% a step for checkout, clean and reset): heal lost 0 receipts for good, invented 0 rows, refused 0 chains falsely, refused every divergence, left 0 dangling after one more sync; off lost 6,790 receipts for good in 600 of 600 worlds; refuse-only lost none but refused 5,264 chains that had lost nothing (Memoir's wedge). The plants `heal-overwrites` and `auto-accept` fired. Known gap stated: between a rewind and the next append a raw reader sees a short chain, bounded by the tester cycle; the heal writes onto the live chain where the snapshot restore writes beside it, but only bytes the module wrote and only onto a strict prefix; the test `test_the_shipped_policy_is_off_by_the_preregistered_rule` changes deliberately on this ruling. Separately raised, not part of the yes: whether H1 should read "after the next sync", a §46.3-style check repair for prod-2f to take in its own act. Recommendation: yes. prod-2f's recommendation: yes.
