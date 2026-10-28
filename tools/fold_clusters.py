@@ -266,7 +266,7 @@ CLUSTERS = (
                   "wrong in BOTH directions, the toll gate's bar is "
                   "break-even rather than edge, and `r_volume_spike` charges "
                   "cost on every bar of its hold rather than per trip",
-        rows=("06", "09", "14", "17", "152", "198", "207", "216", "217", "222", "223", "224", "229", "284", "306", "311", "329"),
+        rows=("06", "09", "14", "17", "152", "198", "207", "216", "217", "222", "223", "224", "229", "284", "306", "311", "329", "433"),
         files=("config/hunt_config.yaml",
                "adaptive_apex/execution/cost_registry.py",
                "scripts/run_specifications.py"),
@@ -1382,7 +1382,7 @@ CLUSTERS = (
     Cluster(
         key="F118-RELEASE-GATE-CLEARING",
         mechanism="a release build's gate cannot reach PASS on code alone: gates go stale when a later fold changes what they reach and nothing reruns them, a gate's verdict rests on estate state no record declares, the mc gates run in an export with no repository history, nine gates outrun the per-gate budget, and the suite comparison never grades a failing new item",
-        rows=("421", "422", "423", "424", "425"),
+        rows=("421", "422", "423", "424", "425", "432"),
         files=("adaptive_apex/governance/release_gates.py", "adaptive_apex/governance/suite_compare.py", "adaptive_apex/governance/handoff_check.py", "tools/release.py"),
         tier=2,
         note="handed to adaptive-apex-oneclick-prod-07 by Hussain, relayed verbatim by amos-assistant 2026-10-28: \"give the gate clearing work to prod 07\"; measured on r20261027-21e165f (built 2026-10-27 from 21e165fb, gate FAIL, not adopted) (the diagnostic build's hand-off, 2026-10-27). The six stale gates are repaired one per sec 46.3 act, never with a build. Candidate c of that hand-off (l_emitter.py:415) is WITHDRAWN: tests/test_vault_path.py EXEMPT names it as a display label nothing opens DECLINED PROPOSALS at intake — F105-MONEY-PATH-ROOT-ANCHOR: F105 anchors money-path singletons to the live root; this shares tools/release.py only; F106-SEALED-SUITE: F106 is the suite reading live store content; this is the release GATE's own selection, comparison and budget, and the mc gates' export lacking history, which a sealed suite run does not exercise; F108-ENVIRONMENT-PINS: F108 is the interpreter and packages being unpinned; this shares tools/release.py only; F22-HARNESS-HYGIENE: F22 is harnesses that contaminate or misread what they measure; this is the release gate being unable to reach PASS on unchanged code because the gates it selects went stale, read state it does not declare, or ran where no .git exists. It shares release_gates.py only, and Hussain handed this body of work to one session by name; F91-SESSION-ACCOUNTABILITY: F91 is who owns a row and the hand-off record; this is what the fold's close RUNS, which shares handoff_check.py only.",

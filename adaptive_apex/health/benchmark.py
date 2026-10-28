@@ -1096,6 +1096,12 @@ FAULT_CLASS: Dict[str, str] = {
     # proof commits are unreachable and pruned by git gc; the citation
     # silently stops resolving
     "CL-431": "K05",
+    # a gate's world is drawn from a moving window of live vault history no
+    # record declares
+    "CL-432": "K05",
+    # a ruled default and the evidence its own rule reads have parted, and
+    # nothing re-runs the decision when the store crosses the threshold
+    "CL-433": "K05",
     # the paper-test decision log holds rows no paper run made: test rows and
     # run rows in one record (CL-378 polluter census)
     "CL-386": "K05",
