@@ -109,16 +109,22 @@ WORKERS = 4
 # the release gate's estate copy at 0e2b34a8; seconds, rounded up). Every
 # other gate keeps TIMEOUT_S, and a gate past its budget still reads TIMEOUT,
 # which FAILS. mc_f46_register_shape is budgeted and stays RED under CL-432.
+# mc_cl242_sitting_reach and mc_f56_done_credit were added the same day by
+# session prod-49 under the same rule (Hussain, "yes", relayed by
+# amos-assistant), measured the same way at 225bed62. mc_cl430_daily_join
+# took a cheaper default run instead of a budget (298 s, under TIMEOUT_S).
 GATE_BUDGETS_MEASURED_ON = "2026-10-28"
 GATE_BUDGETS_S = {
     "scripts/mc_adopt_under_cooldown.py": 5479,     # measured 2739.4 s
     "scripts/mc_cl172_retire_option.py": 7331,      # measured 3665.2 s
+    "scripts/mc_cl242_sitting_reach.py": 2043,     # measured 1021.4 s
     "scripts/mc_executor.py": 2233,                 # measured 1116.1 s
     "scripts/mc_f102_averaged_trading.py": 8670,    # measured 4334.8 s
     "scripts/mc_f12_station.py": 6285,              # measured 3142.1 s
     "scripts/mc_f13_breadth.py": 2028,              # measured 1013.7 s
     "scripts/mc_f29_restated_caches.py": 4225,      # measured 2112.2 s
     "scripts/mc_f46_register_shape.py": 2145,       # measured 1072.5 s
+    "scripts/mc_f56_done_credit.py": 3796,         # measured 1898.0 s
     "scripts/mc_hunt_by_shape.py": 3447,            # measured 1723.3 s
 }
 DATE_FLAGS = ("--run-on", "--recorded-on", "--on", "--as-of")

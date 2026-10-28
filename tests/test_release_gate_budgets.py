@@ -34,7 +34,10 @@ def test_the_nine_named_gates_get_their_declared_budget_and_every_other_gate_the
     sel = _release(tmp_path, [*named, other])
     seen = {}
     out = G.run_gates(tmp_path, sel, python="py", on="2026-10-28", runner=_recording_runner(seen))
-    assert len(named) == 9
+    # ~~9~~ -> 11, dated 2026-10-28 (session prod-49): mc_cl242_sitting_reach and
+    # mc_f56_done_credit budgeted under the same rule on Hussain's "yes" (relayed
+    # by amos-assistant); the criterion below is unchanged
+    assert len(named) == 11
     for g in named:
         assert seen[g] == G.GATE_BUDGETS_S[g] == out[g]["budget_s"] > G.TIMEOUT_S
     assert seen[other] == G.TIMEOUT_S == out[other]["budget_s"]

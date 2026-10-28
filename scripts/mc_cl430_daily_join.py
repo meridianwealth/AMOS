@@ -53,6 +53,14 @@ PREREG = FOLDER / "preregistration.md"
 # R1: every constant's basis is in the pre-registration's table.
 SEEDS = (20261028, 430, 4300)
 WORLDS = 100
+#: The release gate's default run (CL-423's rule, Hussain's "yes" of 2026-10-28,
+#: relayed by amos-assistant: a cheaper design before a budget). The VERDICT
+#: never read M1, the live leg or the decision; it reads I1, I2, the twin,
+#: determinism and the plants, and those run here at the registered seeds on
+#: CHECK_WORLDS worlds each (measured 2026-10-28: 271 s a seed at 100 worlds,
+#: the census 204 s). `--evidence` is the registered decision run, unchanged:
+#: WORLDS worlds, M1, the live leg and the decision, and only it writes records.
+CHECK_WORLDS = 20
 N_DAYS = 9000
 COVER_DAYS = 2190
 PLANT_DAYS = 16000
@@ -611,9 +619,16 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out")
     ap.add_argument("--seeds", type=int, nargs="*")
-    ap.add_argument("--worlds", type=int, default=WORLDS)
+    ap.add_argument("--worlds", type=int)
     ap.add_argument("--no-live", action="store_true")
+    ap.add_argument("--evidence", action="store_true",
+                    help="the registered decision run: WORLDS worlds, M1, the live leg, the decision")
     a = ap.parse_args(argv)
+    if a.out and not a.evidence:
+        print("REFUSED: --out writes the registered records, which only --evidence produces")
+        return 2
+    if a.worlds is None:
+        a.worlds = WORLDS if a.evidence else CHECK_WORLDS
     sha = hashlib.sha1(PREREG.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     declared = (FOLDER / "prereg_sha1.txt").read_text(encoding="utf-8").split()[0]
     if sha != declared:
@@ -625,9 +640,15 @@ def main(argv=None) -> int:
            == json.dumps(run_seed(seeds[0], 5), sort_keys=True, default=str))
     tw = twin(seeds[0])
     pl = {s: plants(s) for s in seeds}
-    live = {"state": "SKIPPED", "reason": "--no-live"} if a.no_live else live_leg()
-    m1 = {"holds": False, "state": "SKIPPED"} if a.no_live else m1_census()
-    dec = decide(results, live, m1)
+    if a.evidence:
+        live = {"state": "SKIPPED", "reason": "--no-live"} if a.no_live else live_leg()
+        m1 = {"holds": False, "state": "SKIPPED"} if a.no_live else m1_census()
+        dec = decide(results, live, m1)
+    else:
+        why = "the machinery check; the decision is the --evidence run's, recorded beside the prereg"
+        live = {"state": "SKIPPED", "reason": why}
+        m1 = {"holds": False, "state": "SKIPPED"}
+        dec = {"decision": "not re-run (" + why + ")"}
     for s, r in results.items():
         print(f"seed {s}: invariants {r['invariants']}")
         for arm in ARMS:

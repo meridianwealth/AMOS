@@ -106,3 +106,20 @@ def test_the_default_wins_a_tie():
             "per_world_measured": {a: [3, 3, 3, 3] for a in G.ARMS}}
     live = {"state": "RAN", "totals": {"A": 1, "B": 9, "C": 9, "D": None}}
     assert G.decide({1: flat}, live, {"holds": True})["decision"] == "A"
+
+
+def test_records_are_written_only_by_the_evidence_run(tmp_path):
+    """CL-423's cheaper design: the default run is the machinery check and
+    writes nothing; only --evidence produces the registered records."""
+    assert G.main(["--seeds", "1", "--worlds", "1", "--out", str(tmp_path)]) == 2
+    assert not any(tmp_path.iterdir())
+
+
+def test_the_default_run_reads_neither_the_census_nor_the_live_leg(monkeypatch):
+    def boom():
+        raise AssertionError("the machinery check read a decision leg")
+    monkeypatch.setattr(G, "m1_census", boom)
+    monkeypatch.setattr(G, "live_leg", boom)
+    monkeypatch.setattr(G, "plants", lambda s: {"P1_red": True, "P2_red": True,
+                                                "P3_red": True, "P4_green": True})
+    assert G.main(["--seeds", "7", "--worlds", "1"]) in (0, 1)
