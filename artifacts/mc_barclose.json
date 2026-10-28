@@ -1,5 +1,5 @@
 {
-  "measured_on": "2026-10-05",
+  "measured_on": "2026-10-28",
   "worlds_per_seed": 4000,
   "seeds": [
     20261005,
@@ -23,8 +23,8 @@
       "verdict": "admissible, as ratified"
     },
     {
-      "attack": "I4 against a seven-year-old fx series",
-      "world": "EURUSD.FOREX, last bar 2019-01-19, observed 2026-10-05",
+      "attack": "I4 against a seven-year-old series on an uncalendared venue",
+      "world": "000270.KO, last bar 2019-01-19, observed 2026-10-05",
       "trusted": 9,
       "present": 10,
       "verdict": "still withheld \u2014 the gap is evidence, not time; this is the COST of the conservative default and is stated, not hidden"

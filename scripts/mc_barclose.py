@@ -139,7 +139,7 @@ def i4_undetermined_is_conservative(rng) -> bool:
     """No calendar and no vendor close: the final bar is WITHHELD. Never
     trusted, whatever the observation moment — including one years later,
     because the absence is of evidence, not of time."""
-    symbol = rng.choice(["EURUSD.FOREX", "0700.HK", "BHP.AU", "000270.KO"])
+    symbol = rng.choice(["000270.KO", "ABBN.SW", "7203.TSE", "D05.SG"])
     bars, end_day = _daily_world(rng, symbol=symbol)
     late = _dt.datetime.combine(end_day + _dt.timedelta(days=rng.randrange(
         1, 900)), _dt.time(12, 0), tzinfo=_dt.timezone.utc)
@@ -270,10 +270,10 @@ def break_tests() -> list:
     old = [((_dt.date(2019, 1, 10) + _dt.timedelta(days=i)).isoformat(),
             100.0 + i) for i in range(10)]
     r = bc.completeness(old, observed_at="2026-10-05T00:00:00+00:00",
-                        symbol="EURUSD.FOREX", interval="1d", calendar=CAL)
+                        symbol="000270.KO", interval="1d", calendar=CAL)
     out.append({
-        "attack": "I4 against a seven-year-old fx series",
-        "world": "EURUSD.FOREX, last bar 2019-01-19, observed 2026-10-05",
+        "attack": "I4 against a seven-year-old series on an uncalendared venue",
+        "world": "000270.KO, last bar 2019-01-19, observed 2026-10-05",
         "trusted": r.trusted_bars, "present": r.bars_present,
         "verdict": "still withheld — the gap is evidence, not time; this is "
                    "the COST of the conservative default and is stated, not "
