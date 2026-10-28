@@ -91925,3 +91925,62 @@ The before-run's `test_known_failures`, `test_ruling_register_conformance` and `
 
 *Dated correction, 2026-10-28, same day (session adaptive-apex-oneclick-prod-7a), before this block landed:* the Fold paragraph's line *"`UNFOLDED_CL_BASELINE` stays 53, MEASURED ... at vault 8566602: left CL-405, arrived CL-431"* was true of the HEAD it was measured on and is superseded. prod-c5's F03 / CL-415 fold (addendum 958, repo 93458a09) landed first and re-pinned the literal to 57 at vault 487c309. Re-measured with `tools/ratchet_pin.py` on HEAD-plus-mine at vault d20fd5b, counting HEAD's FOLDED_CL_IDS plus "405": **56**, left CL-405, arrived none. That is the literal and pin this block lands with. The vault rows' commit 8566602 is unchanged.
 
+## Addendum 959 — F02 CL-430: g4's DAILY join measured four ways, side by side — **by the pre-registered rule the ratified reader join (A) stands; no arm passes every leg, so nothing is re-opened and no code changes** (session adaptive-apex-oneclick-prod-49, "yes" from Hussain in session; 2026-10-28)
+
+**The gap (R3, named before the build).** R-CL409-1 (RATIFIED, addendum 935) puts a daily candidate and every held-book member on their trading days through CL-410's reader. The reader keeps only quarters its 1h bars cover. On the live book that measured 0-1 of 5 members, against the files' own dates' 2-5 (addendum 926, dated note of this date; CL-430). The cost was DECLARED, in the CL-409 note's Limits and 935's LEFTOVERS, and never measured against the arms that would recover the lost dates.
+- What the system did in its absence: nothing could say whether re-opening the ruling was worth it.
+- What this does that a check would not require: it separates the DATES error (a return paired off its trading day) from the WINDOWS error (asynchronous-close attenuation), and tests the per-member arm's one assumption against the cache itself.
+
+**Graded research** (`research/R-CL430-daily-join-arms.md`, conforms to R24):
+- **Decided on A:**
+  - Hayashi and Yoshida (2005, 2008) define truth.
+  - Little and Rubin (complete-case analysis is unbiased when data are missing completely at random, and costs efficiency) is why the reader arm is honest but thin.
+- **The opposing source, also A:** Scholes and Williams (1977) and Dimson (1979) keep all nonsynchronous data and correct with lead and lag terms. They are not adopted: their correction is for a STATIONARY lag in a linear slope, and the estate's offsets are per-period (CL-410). The keep-everything arm measured 94-95% permissive on a late file.
+- **Shaped by B:** Burns, Engle and Mezrich (asynchronous closes), read through a vendor's blog.
+- **Graded E:** a per-member arm that excludes US-listed ADRs.
+
+**Simulated** (`scripts/mc_cl430_daily_join.py`). Pre-registered (`artifacts/mc_cl430_daily_join/preregistration.md`, version 1 plus amendments 1-3, sha1 0aa90641) before any registered seed ran. Seeds 20261028, 430 and 4300, 100 worlds each, 9,000-day files with the reader covering the last 2,190 days. **GREEN:**
+- I1 (accounting), I2 (the reader never pairs an uncovered date), the twin and determinism all hold;
+- P1 (a leaking reader), P2 (the session rule on FX) and P3 (a mis-built candle) read RED, each by at least 0.25 over an unplanted twin that read 0.0;
+- P4 (an arm that is truth) reads 0 error.
+
+The four arms, all through the shipped `judge.g4_correlation_to_book`:
+- **A, the reader:** 0 permissive cells on every member and seed. It measures the 14-hour asynchronous member (M-au) on 0-1 of 200 cells and the unrelated member never. Live: 2 member pairs.
+- **B, the files' own dates:** INADMISSIBLE. Permissive on 120-126 of 128-132 cells of a late file, 99-119 of 200 of a file late only before coverage, and 110-127 of 113-128 of an unrelated file. Live: 24.
+- **C, per-member** (the reader in covered quarters, plus the stamped dates of a session venue outside them): admissible on every realistic member. Measured gain +1.04 to +1.08 members a world, p effectively 0, above the 0.6 floor. Live: 20. **It fails M1:** the committed reader over 948 cached symbols reads 261 of 11,074 measured session-venue quarters MIXED (2.36%, against the 1% fixed in advance) and 0 OFFSET. The MIXED quarters concentrate in US-listed ADRs (AHCHY, CHEOY, ASCCY, CHGCY, CLCGY, CSUAY, ATDRY, ATEYY, ANPDY). On the stress member it is permissive on 54-57 of 182-185 cells.
+- **D, the 17:00 New York candle:** admissible, but that is by construction, since it is built from exact hourly P&L (amendment 2, stated). It has the largest gain (+2.52 to +2.72). It fails leg (c): the held book carries no member hourly P&L, so it cannot be built for g4. Live: UNMEASURED.
+- **WINDOWS, reported:** the daily-file arms' covered-period signed error is -0.005 to -0.014 at a 1-hour close difference.
+
+**The gate was wrong three times before it was right**, each time on unregistered seed 1 and each recorded as an amendment before a registered seed ran:
+- (1) truth over the full span mixed sampling into alignment (CL-409's own rule, omitted);
+- (2) two plants were unfireable behind R-CL-25's tail floor;
+- (3) P1's leak was inert, because the candidate's own clock held every leaked date. Scoring A, B and C against own-window truth also confused DATES with WINDOWS.
+
+**Built:**
+- the gate `scripts/mc_cl430_daily_join.py`;
+- `tests/test_cl430_daily_join.py`, 13 tests: the pre-registration hash and the refusal on a changed text; the reader never pairs an uncovered date; the unrelated member is held by A and D; C reads its date truth on a correct member; the twin; accounting; determinism; each plant against its twin; truth reads zero; the default wins a tie;
+- the research note;
+- the records under `artifacts/mc_cl430_daily_join/`.
+
+No module of the decision path changes: the rule chose the shipped arm.
+
+**Pitfalls, checked:**
+- No reused holdout: worlds only, on fresh seeds, never CL-409's.
+- No hindsight label: truth is planted.
+- Small N per cell is shown as R-CL-25's floors, applied unchanged.
+- Every trial is counted: each design change is an amendment, and seed 1's printed numbers are named as not evidence.
+- No cost difference: g4 carries no cost.
+- No settled ruling re-opened: A stands.
+- No module duplicated: `capability_inventory --check candle` names `series/fx_candle.py`, a PRICE candle for FX. The candle arm here is a P&L candle that g4 cannot build, said so, not rebuilt.
+
+RULINGS: none asked; none self-resolved. CL-430's question (re-open R-CL409-1?) is answered by the rule fixed in advance: A, the ratified state, is the only arm that passes every leg, so the recommendation to Hussain via amos-assistant is NOT to re-open. CL-430 closes on his word, with C's ADR finding and D's sizer/seam relevance carried to CL-416's presentation.
+
+LEFTOVERS:
+- CL-430 stays OPEN until Hussain's word on the recommendation — `LIMIT — routed to amos-assistant with the four arms side by side`
+- a per-member arm excluding US-listed ADRs is graded E, found after looking — `LIMIT — needs its own pre-registration on fresh seeds and a fresh M1 rule before it can be recommended`
+- the candle is exact here by construction and cannot be built for g4 — `LIMIT — for the sizer and seam repair it is prod-8a's CL-416, which reads prices; J2's real-data residual is not measured by this world`
+- A measures the 14-hour asynchronous member almost never in the covered quarters — `LIMIT — R-CL-25's tail floor and the WINDOWS question, which no dating arm can fix`
+
+SUITE: no full-suite run in this session (the baseline run was stopped when this session stood down from F119). Targeted: `tests/test_cl430_daily_join.py` 13 collected, 13 passed. The census and register checks on the committed tree are in the dated note below.
+
+FILES: `scripts/mc_cl430_daily_join.py`, `tests/test_cl430_daily_join.py`, `research/R-CL430-daily-join-arms.md`, `artifacts/mc_cl430_daily_join/` (the pre-registration, its sha1, three run records), `MILESTONE_LEDGER.md` (this addendum)
