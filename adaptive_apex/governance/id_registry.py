@@ -2091,6 +2091,11 @@ CL_DISPOSITION: dict = {
     # correlations and the seam repair's step 3 read the clock reader's checked
     # dates, an unchecked quarter held, each pair on its own dates (CL-416 ruled, 967)
     "416": "CR-SERIES-CLOCK",
+    # F75 (2026-10-28, prod-c5, addendum 974): CL-245 FIXED - the weekly cost job reads
+    # its own record of a FINISHED run before it runs (scripts/cost_sensitivity_weekly.py
+    # cadence_due); CL-353 (FIXED 2026-10-20, 0f2d6e1, the probe's write-ahead cadence) folded
+    "245": "CR-HARNESS-HYGIENE",
+    "353": "CR-RELEASE-MODEL",
 }
 
 

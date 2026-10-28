@@ -92425,3 +92425,44 @@ LEFTOVERS: sixteen suite tests read the twin's environment as live — `LIMIT �
 
 RULINGS: RELEASE ADOPTION RULED by Hussain, *"adopt now and then from then on it can get promoted automatically"* (r20261028-c10a975 adopted interim; promotion automatic by the nightly; adoption of promoted releases his); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line); the release state file and the release-acts chain under the governance data folder (written by the adopt command, live stores, not committed).
+
+## Addendum 974 — F75 `WEEKLY-JOB-RERUNS-ON-RESTART`: CL-245 FIXED and CL-353 folded — **the weekly cost job now reads its own record of a FINISHED run before it runs, so a restart no longer re-runs it; the weekly probe's write-ahead cadence (built 2026-10-20) is folded. The two jobs take OPPOSITE rules on purpose** (session adaptive-apex-oneclick-prod-c5; F75 handed by Hussain, "yes" to "prod-c5 builds F75?", relayed by amos-assistant; built and landed 2026-10-28)
+
+**The gap, named before the build (R3).** CL-245: *"The 'weekly' cost-sensitivity re-judge runs in full on every daemon start, then sleeps a week, so each restart of the loop re-runs it: 94 runs in 25 days."* `scripts/cost_sensitivity_weekly.py` `main` called `run_once` at once and only then slept, and nothing read when the last run was. CL-353, the same mechanism on the GBP 10 probe, was FIXED on 2026-10-20 in 0f2d6e1 (addendum 835), and its disposition was owed.
+
+**The hand's description was stale, and the record says so.** The relay described CL-353's gap as open. The guard had already been in `scripts/weekly_probe.py` for eight days: `cadence_decision` reads `data/tester/probe_runs.jsonl`, the LIVE_ATTEMPT row is written before the send, and missing or bad records fail closed (evidence@efd8085b6b56). Its tests already include the three plants the hand asked for (a restart inside the week, a send that died mid-way, and the first send on an empty record). What was open was CL-245, the cluster's other row.
+
+**Graded research** (`research/R-CL245-weekly-cadence.md` §2). Decided on A. anacron(8): *"After the command exits, Anacron records the date (excludes the hour) in a special timestamp file for that job"*, so an interrupted job runs again. systemd.timer(5) `Persistent=` is the contrary A source: *"the time when the service unit was last triggered is stored on disk"*, which records the START. The two disagree on WHEN the record is written, and that is the choice this fold makes. The cost job takes anacron's completion record, because a lost week of a measurement is the cost. The probe keeps its write-ahead start record, because a double venue order is the cost.
+
+**Built** (7df092f8).
+- `last_completed_run` and `cadence_due`: a run counts when its dated folder holds a readable `summary.json` whose `run_on` is the folder's date and which is not a dry run, or when the latest copy says so.
+- A missing record RUNS (it fails open: a measurement). A record dated after today waits a full cadence, named.
+- `main` asks before each continuous cycle and sleeps to the START of the due day. A one-shot run is a person's act and always runs.
+- A dry run writes `summary_dry.json` and never the run's record name.
+
+**Measured.** The real run log holds 101 completed runs from 2026-09-19 to 2026-10-27, and replaying the rule allows 6 of them, one a week. On the live record today the job is NOT due (last run 2026-10-27, wait 6 days).
+
+**Simulated: RED on I3 alone.** `scripts/mc_cl245_weekly_cadence.py` drives the REAL `main` on a simulated clock with restarts, kills and dry runs. Its pre-registration `artifacts/mc_cl245_weekly_cadence/preregistration.md` was written before the gate, and has five dated amendments:
+- BUILD (2): the loop slept wait_days x 86400 from the restart instant, so each restart pushed the schedule later (gap 7.64-7.87 days with no kill).
+- BUILD (3): a dry run took the run's record name, and two in a row hid a finished run, so the job ran twice in three days (seed 245).
+- GATE (1, 4): two plants could not fire, so two deterministic scenarios were added.
+- FINDING (5): on seeds 7, 11, 245 and fresh 281028 (482 worlds), I1 and I2 hold everywhere and all six plants read RED. **I3 fails in 5 of 482 worlds at lambda 3**: 1.54-1.69 runs a week against the registered 1.5. The bound was this session's own arithmetic and it was wrong: the mean is about 1.28, because 22% of two-hour runs are killed and re-run. The old loop's figure is about 21. The bound was NOT changed after the run.
+
+**Fold.**
+- CL-245: Status ~~OPEN~~ FIXED 2026-10-28, folded onto L48 `CR-HARNESS-HYGIENE`. CL-353: folded onto L73 `CR-RELEASE-MODEL` (vault 9bfa8fb).
+- `CL_DISPOSITION` gains "245" and "353"; `FOLDED_CL_IDS` gains both.
+- `UNFOLDED_CL_BASELINE` 52 -> 52 (-2 +2: CL-442 and CL-443 arrived, logged by prod-e0), MEASURED with `tools/ratchet_pin.py` at vault 9bfa8fb.
+- The rows were chosen by this session: L48 holds the daemon-restart rows of F22, which triggers CL-245, and L73 is CL-244's release model, under whose addendum CL-353 was built.
+- No git worktree was created or removed by this fold (ARCH-06 §28.F(iv)).
+
+RULINGS: one self-resolved provisional, R-CL245-1 PROVISIONAL, IN FORCE AWAITING PRESENTATION (sent to amos-assistant this turn): CL-245 is folded FIXED with its gate RED on I3 alone, and the cost job FAILS OPEN on a missing or unreadable record (it runs once), where the probe fails closed. Recommended: stand. Break test: the gate's four seeds and the log replay.
+
+LEFTOVERS:
+- the gate is RED on I3 at lambda 3 in 5 of 482 worlds, a bound this session set wrong before the run — `LIMIT — amendment 5, the bound is not changed after the run`
+- a person's dry run still replaces the latest copy the nightly reads — `LIMIT — the job's behaviour before this fold, not changed here`
+- the probe sleeps a full interval after a not-due cycle, so its live gap can reach nearly two weeks — `LIMIT — ruling 4 bounds it at most once a week and sets no lower bound`
+- neither guard runs live until a release carrying it is adopted (current r20261017-556c49d carries neither), and the arm file stays unwritten — `LIMIT — the adoption and the arm are Hussain's acts`
+
+SUITE: before F75's edits, the after-run of addendum 958's fold (parallel `-n 16`): **10,904 collected, 10,892 passed, 4 failed, 8 skipped**, none of the four this session's. `tests/test_cl245_weekly_cadence.py`, new: 11 collected, 11 passed. `tests/test_cost_sensitivity.py`, `tests/test_pool_witness.py`, `tests/test_weekly_probe.py`: 52 collected and passed. `tests/test_one_register.py`: 19 collected, 19 passed, before and after. The after-run is in a dated note below.
+
+FILES: `scripts/cost_sensitivity_weekly.py`, `tests/test_cl245_weekly_cadence.py`, `scripts/mc_cl245_weekly_cadence.py`, `research/R-CL245-weekly-cadence.md`, `artifacts/mc_cl245_weekly_cadence/preregistration.md`, `artifacts/mc_cl245_weekly_cadence/run_seeds_7_11_245_281028.json`, `adaptive_apex/governance/gate_report.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`; vault `05-build/open-items.md`.
