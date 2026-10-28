@@ -92,12 +92,18 @@ def test_I2_every_registered_instrument_declares_its_listing_currency():
 def test_I3_the_explicit_leg_is_the_USD2_minimum_or_the_rate(usd):
     want = max(2.00 / usd * 1e4, 0.20)
     assert ac.explicit_order_bps(usd) == pytest.approx(want, rel=1e-12)
-    # an fx cross always converts explicitly
-    assert _leg(size=usd, ccy="ZAR", cls="fx").bps == pytest.approx(want, rel=1e-12)
+    # an explicit conversion order (one a person places). Re-pointed 2026-10-28:
+    # ruling 928 (superseding 914) puts an fx cross on AutoFX by default, so the
+    # explicit price is read on the EXPLICIT route, where it still applies.
+    explicit = _account(route=ac.ROUTE_EXPLICIT)
+    assert _leg(size=usd, ccy="ZAR", cls="fx", account=explicit).bps == pytest.approx(
+        want, rel=1e-12)
 
 
 def test_I3_plant_a_flat_bps_across_sizes_reads_differently():
-    small, large = _leg(size=1331.0, cls="fx").bps, _leg(size=13309.0, cls="fx").bps
+    explicit = _account(route=ac.ROUTE_EXPLICIT)    # ruling 928: see I3 above
+    small = _leg(size=1331.0, cls="fx", account=explicit).bps
+    large = _leg(size=13309.0, cls="fx", account=explicit).bps
     assert small == pytest.approx(15.0263, abs=1e-3)
     assert large == pytest.approx(1.5027, abs=1e-3)
     assert small != large
@@ -281,7 +287,9 @@ def test_the_one_switch_turns_off_the_registry_and_creation_together(monkeypatch
 def test_I11_the_IBKR_record_is_RULED_AutoFX():
     rec = ac.ACCOUNTS[IBKR]
     assert rec.route == ac.ROUTE_AUTOFX
-    assert "908" in rec.basis and rec.autofx_classes == ("equity",)
+    # ruling 928 (2026-10-28, superseding 914): every non-GBP buy is AutoFX's
+    assert "908" in rec.basis and "928" in rec.basis
+    assert rec.autofx_classes == ("equity", "fx", "commodity")
 
 
 @pytest.mark.parametrize("usd", [100.0, 1331.0, 5000.0, 6667.0, 13309.0, 1e6])
@@ -300,14 +308,29 @@ def test_I11_a_GBP_1000_buy_moves_from_15_bps_to_3():
     assert was == pytest.approx(15.0263, abs=1e-3)
 
 
-def test_I11_an_fx_cross_or_metal_buy_still_converts_by_an_explicit_order():
-    """AutoFX's coverage of a non-security buy is unread; 908 does not reach it
-    by its own words, so the 887 behaviour stands and the leg says why."""
+@pytest.mark.parametrize("usd", [100.0, 1331.0, 5000.0, 13309.0, 1e6])
+def test_I11_an_fx_cross_or_metal_buy_is_charged_AutoFXs_3bps(usd):
+    """RE-POINTED 2026-10-28 from
+    `test_I11_an_fx_cross_or_metal_buy_still_converts_by_an_explicit_order`
+    by ruling 928 and its dated note (Hussain, "yes"), which SUPERSEDES 914:
+    IBKR FAQ 642225504 says AutoFX runs "only for cash accounts and only for
+    buy orders", with no instrument qualifier, so a cross or spot gold buy pays
+    AutoFX's 3 bps, no band, at every size; the explicit order is retired as a
+    charge on these classes. Route R-F118-2 (a pin a ruling made stale)."""
     for cls in ("fx", "commodity"):
-        got = _leg(size=5000.0, cls=cls)
-        assert got.route == ac.ROUTE_EXPLICIT
-        assert got.bps == pytest.approx(ac.explicit_order_bps(5000.0), rel=1e-12)
-        assert "stated nowhere read" in got.note
+        got = _leg(size=usd, ccy="ZAR" if cls == "fx" else "USD", cls=cls)
+        assert got.route == ac.ROUTE_AUTOFX
+        assert got.bps == pytest.approx(ac.AUTOFX_MARKUP_BPS, rel=1e-12)
+        assert got.band_bps == 0.0
+
+
+def test_I11_a_class_no_ruling_covers_still_converts_by_an_explicit_order():
+    """The not-covered branch outlives 928: a class AutoFX is not ruled for
+    (here an undeclared one) still pays the explicit order and says why."""
+    got = _leg(size=5000.0, cls="")
+    assert got.route == ac.ROUTE_EXPLICIT
+    assert got.bps == pytest.approx(ac.explicit_order_bps(5000.0), rel=1e-12)
+    assert "stated nowhere read" in got.note
 
 
 def test_I11_plant_the_one_word_revert_is_caught():
@@ -361,5 +384,7 @@ def test_I10_the_one_word_revert_HELD_charges_nothing():
 
 
 def test_I10_the_IBKR_legs_carry_no_Kraken_gap():
-    g = _leg(size=5000.0, cls="fx")
+    # an IBKR explicit order (ruling 928 moved a cross's default to AutoFX,
+    # whose own gap is not Kraken's; the explicit leg is the one compared here)
+    g = _leg(size=5000.0, cls="fx", account=_account(route=ac.ROUTE_EXPLICIT))
     assert g.gap == "" and g.bps == pytest.approx(ac.explicit_order_bps(5000.0), rel=1e-12)

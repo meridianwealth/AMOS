@@ -138,9 +138,19 @@ ACCOUNTS = {
         route=ROUTE_AUTOFX, proceeds=PROCEEDS_HOLD,
         #: IBKR Campus "Dual FX Display": AutoFX engages "only for cash accounts
         #: and only for buy orders"; the IBKR notice relayed in prod-e0's note
-        #: speaks of settling a STOCK trade. Its coverage of buying an FX cross
-        #: or a metal is stated nowhere read, so those convert explicitly.
-        autofx_classes=("equity",),
+        #: speaks of settling a STOCK trade. ~~Its coverage of buying an FX cross
+        #: or a metal is stated nowhere read, so those convert explicitly.~~
+        #: RULED by Hussain, addendum 928 and its dated note of 2026-10-28
+        #: (superseding 914): AutoFX covers EVERY non-GBP buy on this cash
+        #: account, fx crosses and spot gold included, on IBKR FAQ 642225504
+        #: ("only for cash accounts and only for buy orders", no instrument
+        #: qualifier), saved under `artifacts/f93_fx_conversion_2026-10-28/`.
+        #: The explicit order stays as the price of a conversion a person places
+        #: (the EXPLICIT route, a convert-back) and of a class not listed here.
+        #: Known gap: the FAQ says AutoFX occurs "only on the equity segment";
+        #: whether London spot gold sits there is on no page read - the first
+        #: real XAUUSD and cross buys against the mid are the check (908).
+        autofx_classes=("equity", "fx", "commodity"),
         recorded_at=IBKR_ACCOUNT_RECORDED,
         basis=("IBKR account ...019, read 2026-10-20 by prod-7a (read-only): a "
                "CASH account (tradingType STKCASH), base GBP, no foreign "
@@ -149,7 +159,10 @@ ACCOUNTS = {
                "Hussain after speaking to IBKR: AutoFX is on for cash accounts "
                "(addendum 844). Proceeds HELD (ruling 839 a). Route AUTOFX, "
                "RULED by Hussain (addendum 908: 'yes'), against the field; "
-               "the first real non-GBP fill read against the mid is the check")),
+               "the first real non-GBP fill read against the mid is the check. "
+               "Coverage: every non-GBP buy, fx crosses and spot gold included, "
+               "RULED by Hussain (addendum 928, superseding 914) on IBKR FAQ "
+               "642225504")),
     ("kraken", "retail_spot"): AccountCurrency(
         venue="kraken", account_class="retail_spot", base_currency="GBP",
         #: RULED (addendum 920). One-word revert if it holds dollars: ROUTE_HELD.

@@ -18,7 +18,9 @@ written before any code changed. Two parts:
 
     py -3.14 scripts/mc_f93_fx_conversion.py [--seed N] [--worlds N] [--out PATH]
 
-Records since ruling 920 (Kraken charged) are `run_r920_seed<N>.json`; the
+Records since ruling 928 (AutoFX on every non-GBP IBKR buy, crosses and gold
+included) are `run_r928_seed<N>.json`; the `run_r920_seed<N>.json` records are
+addendum 921's (ruling 920, Kraken charged); the
 `run_r908_seed<N>.json` records are addendum 909's and the `run_seed<N>.json`
 records addendum 887's (route UNSETTLED); none is ever overwritten.
 
@@ -204,7 +206,12 @@ def i2():
 
 
 def i3():
-    return all(abs(_leg(size_usd=u, asset_class="fx").bps - max(2.0 / u * 1e4, 0.20)) < 1e-9
+    """The explicit order's price at every size. Re-pointed 2026-10-28 (ruling
+    928, superseding 914): a cross's default is now AutoFX, so the explicit
+    price is read where it still applies - on the EXPLICIT route."""
+    explicit = _acct(route=ac.ROUTE_EXPLICIT)
+    return all(abs(_leg(size_usd=u, asset_class="fx", account=explicit).bps
+                   - max(2.0 / u * 1e4, 0.20)) < 1e-9
                for u in (100.0, 1331.0, 5000.0, 9999.0, 13309.0, 1e5, 1e7))
 
 
@@ -352,17 +359,19 @@ def i10():
 
 def i11():
     """Ruling 908, read through the REGISTRY so the real record is what is
-    tested: the IBKR route is AUTOFX, an equity buy pays 3 bps with no band at
-    every size, and an fx-cross buy still converts by an explicit order."""
+    tested: the IBKR route is AUTOFX and an equity buy pays 3 bps with no band at
+    every size. ~~an fx-cross buy still converts by an explicit order~~ -
+    re-pointed 2026-10-28 by ruling 928 (superseding 914): an fx-cross and a
+    spot-gold buy pay AutoFX's 3 bps with no band too."""
     reg = cr.build_default_registry()
     if ac.ACCOUNTS[IBKR].route != ac.ROUTE_AUTOFX:
         return False
-    for u in (1331.0, 5000.0, 13309.0, 1e6):
-        f = _r(reg, "AMD.US", "BUY", u).fx_conversion
-        if abs(f.bps - ac.AUTOFX_MARKUP_BPS) > 1e-12 or f.spread_bps != 0.0:
-            return False
-    x = _r(reg, "CHFZAR.FOREX", "BUY", 5000.0).fx_conversion
-    return abs(x.bps - ac.explicit_order_bps(5000.0)) < 1e-12
+    for inst in ("AMD.US", "CHFZAR.FOREX", "XAUUSD.FOREX"):
+        for u in (1331.0, 5000.0, 13309.0, 1e6):
+            f = _r(reg, inst, "BUY", u).fx_conversion
+            if abs(f.bps - ac.AUTOFX_MARKUP_BPS) > 1e-12 or f.spread_bps != 0.0:
+                return False
+    return True
 
 
 CHECKS = {"I1": i1, "I2": i2, "I3": i3, "I4": i4, "I5": i5, "I6": i6, "I7": i7,
@@ -483,7 +492,7 @@ def main(argv=None):
            ac.ACCOUNTS[IBKR].route, "built_design": built, "decision": dec,
            "decision_route_unknown": unknown, "invariants": inv}
     text = json.dumps(rec, indent=1, sort_keys=True, default=str) + "\n"
-    held = gate_report.write_record(text, Path(a.out) if a.out else OUT / f"run_r920_seed{a.seed}.json")
+    held = gate_report.write_record(text, Path(a.out) if a.out else OUT / f"run_r928_seed{a.seed}.json")
     print(verdict)
     print(f"record: {held}")
     return 0 if ok else 1
