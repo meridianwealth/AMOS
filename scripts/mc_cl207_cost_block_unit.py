@@ -67,9 +67,17 @@ ARTIFACT = "artifacts/cl207_cost_block_unit_2026-10-13/result.json"
 
 
 def _rows(reg):
+    # F118 / CL-421 (2026-10-28, a sec 46.3 builder repair predicted in its own
+    # earlier commit): only the pairs a schedule COVERS at AS_OF. A schedule
+    # registered after the pinned date (EURUSD.FOREX, SPY.US and XAUUSD.FOREX,
+    # effective 2026-10-16) is not a block this world can price: listing it
+    # raised CostScheduleAbsent before any invariant ran. The set is exactly
+    # the landing commit's (e5250932).
     return [{"instrument": i, "venue": v, "asset_class": "registered"}
             for i, v in sorted({(s.instrument_id, s.venue)
-                                for s in reg.schedules})]
+                                for s in reg.schedules
+                                if s.effective_from <= AS_OF
+                                and (s.effective_to is None or AS_OF < s.effective_to)})]
 
 
 def _blocks(reg, size):
