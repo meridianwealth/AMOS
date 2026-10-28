@@ -280,8 +280,12 @@ def _stamp(row: dict, logged_by: str = "", logger_session_id: str = "") -> dict:
 def hand(cluster: str, session: str, *, by: str, on: str, rows: Iterable[str],
          root=None, why: str = "", close_only: bool = False,
          logged_by: str = "", logger_session_id: str = "",
-         tree: str = "", line: Optional[dict] = None) -> dict:
-    """Write a `handed` row. Refused while another session holds it OPEN.
+         tree: str = "", line: Optional[dict] = None, standing=None) -> dict:
+    """Write a `handed` row. Refused while another session holds it OPEN, and
+    refused to a session on rung 2 of the sanction ladder (R-LAW-4, ledger
+    addendum 943; F121 / CL-448). `standing` is that session's
+    `sanction_ladder.Standing`; by default it is read from the refusal record
+    under `root`'s live tree.
 
     `close_only` (addendum 7) marks a hand whose only job is to close a build
     another session finished: the row carries the builder (`built_by`,
@@ -290,6 +294,10 @@ def hand(cluster: str, session: str, *, by: str, on: str, rows: Iterable[str],
     addendum. Refused when there is no previous assignment to have built it."""
     if not cluster or not session or not by or not on:
         raise AssignmentRefused("a hand-out names the cluster, the session, who handed it and the date")
+    from adaptive_apex.governance import sanction_ladder as LAD
+    st = standing if standing is not None else LAD.live_standing(session, on=on, live=root)
+    if st is not None and st.hands_refused:
+        raise AssignmentRefused(LAD.refusal_words(st, "hand"))
     p = ledger_path(root)
     p.parent.mkdir(parents=True, exist_ok=True)
     with pair_lock(str(p)):
@@ -545,8 +553,10 @@ def handoffs(root=None) -> List[dict]:
 
 # -------------------------------------------------------------- scoreboard
 def scoreboard(state: Dict[str, List[Assignment]],
-               half_finished: Iterable[str] = ()) -> Dict[str, Dict[str, int]]:
-    """Per session: handed / finished / half_finished / reopened.
+               half_finished: Iterable[str] = (), standings=None) -> Dict[str, Dict[str, int]]:
+    """Per session: handed / finished / half_finished / reopened, and — when
+    `standings` (session -> `sanction_ladder.Standing`) is given — refusals and
+    rung, read from the refusal record (R-LAW-4, addendum 943; F121 / CL-448).
 
     `half_finished` is the cluster keys the nightly read as STALL or
     RELEASED_OPEN; an OPEN assignment not among them is in progress."""
@@ -566,6 +576,13 @@ def scoreboard(state: Dict[str, List[Assignment]],
                 s["half_finished"] += 1
             elif a is hist[-1]:
                 s["in_progress"] += 1
+    if standings is not None:
+        for name in set(out) | set(standings):
+            row = out.setdefault(name, {"handed": 0, "finished": 0, "in_progress": 0,
+                                        "half_finished": 0, "reopened": 0})
+            st = standings.get(name)
+            row["refusals"] = st.refusals if st is not None else 0
+            row["rung"] = st.rung if st is not None else -1
     return dict(sorted(out.items()))
 
 
@@ -574,4 +591,7 @@ def render_scoreboard(board: Dict[str, Dict[str, int]]) -> List[str]:
         return ["no assignments recorded"]
     return [f"{s}: handed {v['handed']}, finished {v['finished']}, in progress "
             f"{v['in_progress']}, half-finished {v['half_finished']}, reopened "
-            f"{v['reopened']}" for s, v in board.items()]
+            f"{v['reopened']}"
+            + (f", refusals {v['refusals']}, rung {'none' if v['rung'] < 0 else v['rung']}"
+               if "rung" in v else "")
+            for s, v in board.items()]

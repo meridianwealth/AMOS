@@ -94,9 +94,29 @@ def fingerprint(repo, *, stores: bool = False) -> dict:
     fp = {"repo": str(repo), "git": common, "config_sha": hashlib.sha256(raw).hexdigest(),
           "config": sorted(set(keys.splitlines())), "head_ref": head_ref,
           "head": (_git(repo, "rev-parse", "HEAD") or "").strip(), "refs": refs}
+    fp["hooks"] = hook_files(repo)
     if stores:
         fp["stores"] = _stores(repo)
     return fp
+
+
+#: R-LAW-3 (RULED by Hussain, ledger addendum 942): *"`repo_watch.fingerprint`
+#: gains the managed file's hash (and absence) as a key, SUSPECT on change"*,
+#: and until the managed file exists the hooks run from the project file,
+#: which *"the nightly fingerprints ... meanwhile"* (addenda 940, 941). Both
+#: are read; None is an absent file (F121 / CL-447).
+MANAGED_SETTINGS = r"C:\Program Files\ClaudeCode\managed-settings.json"
+PROJECT_SETTINGS = os.path.join(".claude", "settings.json")
+
+
+def hook_files(repo, managed: str = MANAGED_SETTINGS) -> Dict[str, Optional[str]]:
+    out: Dict[str, Optional[str]] = {}
+    for key, path in (("project", Path(repo) / PROJECT_SETTINGS), ("managed", Path(managed))):
+        try:
+            out[key] = hashlib.sha256(path.read_bytes()).hexdigest()
+        except OSError:
+            out[key] = None
+    return out
 
 
 def _new_commits(repo, old: Optional[str], new: str, others: List[str]) -> List[dict]:
@@ -202,6 +222,12 @@ def compare(before: dict, after: dict) -> dict:
     wt = [k for k in after["config"] if k.lower().startswith("core.worktree=")]
     if wt:
         f.append({"kind": "WORKTREE_SET", "level": SUSPECT, "value": wt})
+    if "hooks" in before and "hooks" in after:
+        for k in sorted(set(before["hooks"]) | set(after["hooks"])):
+            if before["hooks"].get(k) != after["hooks"].get(k):
+                f.append({"kind": "HOOKS_CHANGED", "level": SUSPECT, "file": k,
+                          "from": before["hooks"].get(k), "to": after["hooks"].get(k),
+                          "why": "the governance hooks' settings file changed (R-LAW-3, addendum 942)"})
     if before["head_ref"] != after["head_ref"]:
         f.append({"kind": "HEAD_SWITCHED", "level": SUSPECT, "from": before["head_ref"], "to": after["head_ref"]})
     b, a = before["refs"], after["refs"]

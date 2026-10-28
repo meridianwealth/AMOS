@@ -1,0 +1,584 @@
+"""THE SHELL LAW — the standing rules read off a command's TEXT, before it runs
+(R-LAW-2, RULED by Hussain, ledger addendum 941; F121 / CL-447).
+
+    "a `PreToolUse` hook on the shell tools whose script parses the full
+    command text for the six forms above (and `git branch -f` / `git
+    update-ref` on a protected ref once `live-ready` exists), records every
+    match as one row in a locked refusal record under the governance data
+    folder with the declared session and `rev-parse --show-toplevel`, runs
+    REPORT-ONLY for one week from its landing, then exits 2 with the clause as
+    stderr"                                              (addendum 941, Reading)
+
+This module is the judgement and the record; `tools/hooks/pre_tool_use.py` is
+the hook that calls it. Each rule is one standing rule of `CLAUDE.md`, and a
+match NAMES that rule's clause, so a refusal says which law it enforces and
+never invents one.
+
+WHAT IT CAN SEE, and the limit carried with the ruling: the command TEXT the
+model wrote. A program that runs git itself (a Python one-liner, a script)
+evades it - *"a hook sees the command text, not the program"* (addendum 941,
+LEFTOVERS). The nightly's `repo_watch` and the sandbox are the backstop. The
+parser is a tokenizer over the shell's quoting, not a shell: what it cannot
+split it reads whole, and a command it cannot read is ALLOWED and the reason
+recorded (fail-open, so a parser defect never stops every session's shell).
+
+The clock is read by the hook, never here: `judge` takes `on` (R4, Standing
+rules - determinism).
+"""
+from __future__ import annotations
+
+import datetime as _dt
+import hashlib
+import json
+import os
+import re
+import shlex
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from typing import Iterable, List, Optional, Sequence, Tuple
+
+CLAUSE = "R-LAW-2 (ledger addendum 941; ARCH-06 §28.F(iv) for worktree removal)"
+RECORD_REL = os.path.join("data", "governance", "shell_refusals.jsonl")
+HOLD_REL = os.path.join("data", "governance", "benchmark_hold.json")
+
+#: The ruled week (addendum 941: "REPORT-ONLY for one week from its landing").
+#: LANDED_ON is the day the hook was wired into the project settings; it is
+#: chosen by the landing commit, not read from a clock. From ENFORCE_FROM a
+#: match exits 2.
+LANDED_ON = "2026-10-28"
+ENFORCE_FROM = (_dt.date.fromisoformat(LANDED_ON) + _dt.timedelta(days=7)).isoformat()
+REPORT, REFUSE = "REPORT", "REFUSE"
+
+#: How much of a matched SEGMENT the record keeps. The record never holds the
+#: whole command (it may carry a credential the model typed; Standing rules,
+#: "Never log credentials"): only the matched simple command, cut to this
+#: length, and a digest of the whole. Chosen a priori: every forbidden form is
+#: a short git or kill invocation, far under it.
+SEGMENT_CHARS = 200
+
+#: name -> the standing rule's clause, quoted from CLAUDE.md where it has one
+RULES = {
+    "git_stash": ("never `git stash` (other than `list` or `show`) in this estate",
+                  "CLAUDE.md Standing rules, extended (CL-167): never run `git stash --all`; "
+                  "and the stash that reset 59 live ledgers"),
+    "git_clean_ignored": ("never `git clean -x` or `-X`",
+                          "CLAUDE.md Standing rules, extended (CL-167): they DELETE an ignored store"),
+    "rewinding_checkout": ("never a checkout, switch, reset or restore that moves the LIVE tree to another commit",
+                           "CLAUDE.md Standing rules, extended (CL-167): git silently overwrites ignored "
+                           "files when switching; compare through `git show <commit>:<path>` or a "
+                           "throwaway worktree"),
+    "worktree_remove": ("never `git worktree remove`; remove a worktree only with `tools/worktree.py remove`",
+                        "ARCH-06 §28.F(iv) and the standing rule it extends: the plain command "
+                        "deletes through any junction it finds"),
+    "kill_by_image": ("never kill processes by image or name (`taskkill /IM`, `Stop-Process -Name`); "
+                      "kill by PID and check `scripts/daemon_manager.py status` after",
+                      "the daemons are python processes: killing by image kills every standing loop"),
+    "benchmark_under_hold": ("never run the health benchmark or `scripts/fix_blast.py` while a hold stands",
+                             "R-LAW-2 (addendum 941); the hold is the record named in HOLD_REL"),
+    "protected_ref": ("never move, delete or force a protected ref by hand (`live-ready`, a `live/` tag, "
+                      "a proof pin); the line moves only through `tools/promote.py`",
+                      "ARCH-06 §28.A(ii) and `repo_watch.PROTECTED_REFS`"),
+}
+
+_SEP = re.compile(r"(\|\||&&|;|\||\n|\r|\(|\)|\{|\}|`)")
+_ENV_ASSIGN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=")
+_SHELLS = {"bash", "sh", "zsh", "powershell", "pwsh", "cmd"}
+_WRAPPERS = {"sudo", "time", "command", "exec", "nohup", "env", "&", "call", "start",
+             # shell keywords that lead a command (`for ...; do cd $w && ...`): measured
+             # on the replay, `do` hid a `cd` into a worktree and a checkout there read
+             # as the live tree's
+             "do", "then", "else", "elif", "if", "while", "until", "!"}
+_STOP = {"stop-process", "spps", "kill"}
+_GETPROC = {"get-process", "gps", "ps"}
+
+
+@dataclass(frozen=True)
+class Match:
+    rule: str
+    segment: str
+    target: Optional[str]            # the folder the command acts on, when it is git
+
+
+@dataclass
+class Judgement:
+    matches: List[Match] = field(default_factory=list)
+    unread: List[str] = field(default_factory=list)   # what the parser could not split
+
+
+# ------------------------------------------------------------------ splitting
+_HEREDOC = re.compile(r"<<-?\s*(['\"]?)([A-Za-z_][A-Za-z0-9_]*)\1")
+_HERESTRING = re.compile(r"@(['\"])\s*$")
+
+
+def _without_bodies(text: str) -> str:
+    """The command text with every heredoc body and PowerShell here-string
+    removed: they are DATA handed to a program (a script written to a file, a
+    patch's text), and reading their lines as commands made false refusals on
+    the replay. A body fed to a shell (`bash <<EOF`) is therefore not judged:
+    the same limit as a script that runs git itself."""
+    out, lines, i = [], text.split("\n"), 0
+    while i < len(lines):
+        line = lines[i]
+        out.append(line)
+        tags = [m.group(2) for m in _HEREDOC.finditer(line)]
+        hs = _HERESTRING.search(line)
+        i += 1
+        for tag in tags:
+            while i < len(lines) and lines[i].strip() != tag:
+                i += 1
+            i += 1
+        if hs and not tags:
+            close = hs.group(1) + "@"
+            while i < len(lines) and not lines[i].startswith(close):
+                i += 1
+            if i < len(lines):
+                out.append(lines[i][len(close):])
+            i += 1
+    return "\n".join(out)
+
+
+def _segments(text: str) -> List[Tuple[str, str]]:
+    """(separator before, simple command) pairs, splitting only OUTSIDE quotes.
+    Quotes are the two the shells share; a backtick is read as a separator
+    (bash command substitution) because PowerShell's escape never starts a
+    command."""
+    out, buf, q, before = [], [], None, ""
+    i = 0
+    while i < len(text):
+        c = text[i]
+        if q:
+            buf.append(c)
+            if c == q:
+                q = None
+            i += 1
+            continue
+        if c in "'\"":
+            q = c
+            buf.append(c)
+            i += 1
+            continue
+        m = _SEP.match(text, i)
+        if m:
+            out.append((before, "".join(buf).strip()))
+            before, buf = m.group(0), []
+            i = m.end()
+            continue
+        buf.append(c)
+        i += 1
+    out.append((before, "".join(buf).strip()))
+    return [(b, s.lstrip("$").strip()) for b, s in out if s.strip().lstrip("$").strip()]
+
+
+_REDIRECT = re.compile(r"^\d*(>>?|<|>&|&>)")
+
+
+def _strip_redirects(toks: List[str]) -> List[str]:
+    """A redirection (`2>/dev/null`, `> out`, `2>&1`) is not an argument: read
+    as one, `git reset -q 2>/dev/null` named a commit (measured on the
+    transcript replay, R-F121 note)."""
+    out, skip = [], False
+    for t in toks:
+        if skip:
+            skip = False
+            continue
+        m = _REDIRECT.match(t)
+        if m:
+            skip = t == m.group(0)          # a bare operator takes the next token
+            continue
+        out.append(t)
+    return out
+
+
+def _tokens(segment: str) -> Optional[List[str]]:
+    """POSIX tokens with every backslash read as a path separator first: on
+    this machine a backslash in a command is a Windows path far more often than
+    a bash escape, and shlex would drop it, joining the folder names."""
+    try:
+        return _strip_redirects(shlex.split(segment.replace(chr(92), "/"), posix=True))
+    except ValueError:
+        return None
+
+
+def _base(tok: str) -> str:
+    b = tok.replace("\\", "/").rsplit("/", 1)[-1].lower()
+    return b[:-4] if b.endswith(".exe") else b
+
+
+def _program(toks: List[str]) -> Tuple[Optional[str], List[str]]:
+    """The program and its arguments, past env assignments and wrappers."""
+    i = 0
+    while i < len(toks) and (_ENV_ASSIGN.match(toks[i]) or _base(toks[i]) in _WRAPPERS):
+        i += 1
+    if i >= len(toks):
+        return None, []
+    return _base(toks[i]), toks[i + 1:]
+
+
+def _inner_scripts(prog: str, args: List[str]) -> List[str]:
+    """The script text a shell is handed to run (`bash -c "..."`, `powershell
+    -Command "..."`, `cmd /c ...`): judged as commands in their own right."""
+    out = []
+    if prog in ("bash", "sh", "zsh"):
+        for k, a in enumerate(args[:-1]):
+            if a == "-c" or (a.startswith("-") and not a.startswith("--") and a.endswith("c")):
+                out.append(args[k + 1])
+                break
+    elif prog in ("powershell", "pwsh"):
+        for k, a in enumerate(args):
+            if a.lower() in ("-command", "-c") and k + 1 < len(args):
+                out.append(" ".join(args[k + 1:]))
+                break
+    elif prog == "cmd":
+        for k, a in enumerate(args):
+            if a.lower() in ("/c", "/k") and k + 1 < len(args):
+                out.append(" ".join(args[k + 1:]))
+                break
+    elif prog in ("iex", "invoke-expression") and args:
+        out.append(" ".join(args))
+    return out
+
+
+# ------------------------------------------------------------------ git
+_GIT_OPT_WITH_ARG = {"-c", "--namespace", "--exec-path", "--config-env"}
+
+
+def _git_parts(args: List[str], cwd: str) -> Tuple[str, Optional[str], List[str]]:
+    """(the folder git acts on, the subcommand, its arguments)."""
+    where = cwd
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a == "-C" and i + 1 < len(args):
+            where = os.path.join(where, os.path.expanduser(args[i + 1]))
+            i += 2
+            continue
+        if a.startswith("--work-tree="):
+            where = os.path.join(where, a.split("=", 1)[1])
+        elif a in _GIT_OPT_WITH_ARG:
+            i += 2
+            continue
+        elif not a.startswith("-"):
+            return where, a.lower(), args[i + 1:]
+        i += 1
+    return where, None, []
+
+
+_UNEXPANDED = re.compile(r"\$|%[A-Za-z_]+%")
+
+
+def _known(folder: str) -> bool:
+    """False for a folder named through a variable the hook cannot expand
+    (`git -C "$W" ...`, `cd $WT`): it is NOT read as the live tree. Measured:
+    every one of the replay's checkouts in a throwaway worktree was spelled
+    this way, and reading it as the shell's cwd made each a false refusal."""
+    return not _UNEXPANDED.search(folder)
+
+
+def _same_repo(where: str, live: Optional[str]) -> bool:
+    """Whether `where` is inside a tree of the live tree's repository: the
+    live tree itself or a linked worktree of it. Unknown folders are not."""
+    if live is None or not _known(where):
+        return False
+    top = _toplevel(where)
+    if top is None:
+        return False
+    if _canon(top) == _canon(live):
+        return True
+    from adaptive_apex.governance import live_root
+    main = live_root.main_tree_of(top)
+    return main is not None and _canon(main) == _canon(live)
+
+
+def _toplevel(folder: str) -> Optional[str]:
+    """The working tree enclosing `folder` (its `.git` entry), read from files,
+    never by `Path.resolve()` (it escapes junctions, CL-244 §3)."""
+    d = os.path.normpath(os.path.abspath(folder))
+    while True:
+        if os.path.exists(os.path.join(d, ".git")):
+            return d
+        up = os.path.dirname(d)
+        if up == d:
+            return None
+        d = up
+
+
+def _canon(p) -> str:
+    return os.path.normcase(os.path.normpath(os.path.abspath(str(p))))
+
+
+def _positionals(args: List[str], takes_value: Sequence[str] = ()) -> Tuple[List[str], List[str], bool]:
+    """(positionals before `--`, after `--`, whether `--` was given), skipping
+    options and the values of the options that take one."""
+    before, after, dd, skip = [], [], False, False
+    for a in args:
+        if skip:
+            skip = False
+            continue
+        if dd:
+            after.append(a)
+        elif a == "--":
+            dd = True
+        elif a.startswith("-") and a != "-":
+            if a in takes_value:
+                skip = True
+        else:
+            before.append(a)
+    return before, after, dd
+
+
+def _is_path(where: str, arg: str) -> bool:
+    return arg in (".", "..") or os.path.exists(os.path.join(where, arg))
+
+
+def _rev_named(where: str, revs: List[str]) -> bool:
+    """A positional that is not an existing path and not HEAD names a commit or
+    a branch. Read without git: the hook must stay cheap and never run git
+    in the tree it guards."""
+    return any(r != "HEAD" and not _is_path(where, r) for r in revs)
+
+
+def _git_rule(sub: str, args: List[str], where: str, live: Optional[str]) -> Optional[str]:
+    if sub in ("stash", "clean", "worktree") and not _same_repo(where, live):
+        return None                         # another repository (the vault, a scratch repo)
+    if sub == "stash":
+        return None if args and args[0].lower() in ("list", "show") else "git_stash"
+    if sub == "clean":
+        for a in args:
+            if a.startswith("-") and not a.startswith("--") and ("x" in a[1:] or "X" in a[1:]):
+                return "git_clean_ignored"
+        return None
+    if sub == "worktree":
+        return "worktree_remove" if args and args[0].lower() == "remove" else None
+    if sub in ("branch", "update-ref", "tag"):
+        return "protected_ref" if _touches_protected(sub, args) else None
+    if sub in ("checkout", "switch", "reset", "restore"):
+        top = _toplevel(where) if _known(where) else None
+        if live is None or top is None or _canon(top) != _canon(live):
+            return None                     # not the live tree: a worktree or a scratch repo
+        return "rewinding_checkout" if _moves_tree(sub, args, where) else None
+    return None
+
+
+def _moves_tree(sub: str, args: List[str], where: str) -> bool:
+    if sub == "checkout":
+        if "-" in args:
+            return True
+        create = any(a in ("-b", "-B", "--orphan") for a in args)
+        before, _after, dd = _positionals(args, ("-b", "-B", "--orphan", "--conflict"))
+        if create:
+            return len(before) > 0              # a start point other than HEAD
+        if dd:
+            return _rev_named(where, before)    # `checkout <rev> -- path` reads one file from a commit
+        return _rev_named(where, before)
+    if sub == "switch":
+        if "-" in args:
+            return True
+        create = any(a in ("-c", "-C", "--create", "--force-create", "--orphan") for a in args)
+        before, _a, _d = _positionals(args, ("-c", "-C", "--create", "--force-create", "--orphan"))
+        return len(before) > 0 if create else bool(before)
+    if sub == "reset":
+        before, _after, dd = _positionals(args)
+        return False if dd else _rev_named(where, before)
+    if sub == "restore":
+        staged_only = ("--staged" in args or "-S" in args) and not ("--worktree" in args or "-W" in args)
+        src = None
+        for k, a in enumerate(args):
+            if a.startswith("--source="):
+                src = a.split("=", 1)[1]
+            elif a in ("-s", "--source") and k + 1 < len(args):
+                src = args[k + 1]
+        return bool(src) and src != "HEAD" and not staged_only
+    return False
+
+
+def _protected(ref: str) -> bool:
+    from adaptive_apex.governance import repo_watch
+    full = ref if ref.startswith("refs/") else None
+    cands = [full] if full else ["refs/heads/" + ref, "refs/tags/" + ref]
+    return any(repo_watch.protected_rule(c) is not None for c in cands if c)
+
+
+def _touches_protected(sub: str, args: List[str]) -> bool:
+    if sub == "update-ref":
+        refs = [a for a in args if not a.startswith("-")]
+        return bool(refs) and _protected(refs[0])
+    if sub == "branch":
+        moving = any(a in ("-f", "--force", "-D", "-d", "--delete", "-m", "-M", "--move", "-c", "-C")
+                     for a in args)
+        names = [a for a in args if not a.startswith("-")]
+        return moving and any(_protected(n) for n in names)
+    if sub == "tag":
+        moving = any(a in ("-d", "--delete", "-f", "--force") for a in args)
+        names = [a for a in args if not a.startswith("-")]
+        return moving and any(_protected("refs/tags/" + n if not n.startswith("refs/") else n)
+                              for n in names[:1] or names)
+    return False
+
+
+# ------------------------------------------------------------------ judgement
+def _held(live: Optional[str]) -> bool:
+    """A hold stands while its record exists and says so. No writer of it
+    exists yet: who declares a hold is Hussain's (CL-447 LEFTOVERS)."""
+    if live is None:
+        return False
+    try:
+        with open(os.path.join(live, HOLD_REL), encoding="utf-8") as fh:
+            return bool(json.load(fh).get("held"))
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
+def judge(command: str, cwd: str, *, live: Optional[str], depth: int = 0) -> Judgement:
+    """Every forbidden form in `command`, read as the shell would run it from
+    `cwd`. `live` is the estate's MAIN working tree (the live tree)."""
+    out = Judgement()
+    here = str(cwd)                          # a Path from a caller (found by the gate's first run)
+    live = str(live) if live is not None else None
+    prev_prog, prev_args = None, []
+    for sep, seg in _segments(_without_bodies(command or "")):
+        toks = _tokens(seg)
+        if toks is None:
+            out.unread.append(seg[:SEGMENT_CHARS])
+            toks = seg.split()
+        prog, args = _program(toks)
+        if prog is None:
+            continue
+        if sep != "|":
+            prev_prog, prev_args = None, []
+        if prog in ("cd", "set-location", "sl", "pushd", "chdir") and args:
+            here = os.path.join(here, os.path.expanduser(args[-1]))
+            prev_prog, prev_args = prog, args
+            continue
+        rule, target = None, None
+        if prog == "git":
+            where, sub, rest = _git_parts(args, here)
+            if sub:
+                rule, target = _git_rule(sub, rest, where, live), where
+        elif prog == "taskkill":
+            if any(a.lower() in ("/im", "-im") for a in args):
+                rule = "kill_by_image"
+        elif prog in _STOP:
+            low = [a.lower() for a in args]
+            if any(a in ("-name", "-processname") for a in low):
+                rule = "kill_by_image"
+            elif prog != "kill" and sep == "|" and prev_prog in _GETPROC and prev_args \
+                    and not any(a.lower() == "-id" for a in prev_args):
+                rule = "kill_by_image"       # Get-Process <name> | Stop-Process
+        elif prog in ("python", "python3", "py") or prog.startswith("python3."):
+            scripts = [a for a in args if a.endswith(".py")]
+            if any(s.replace("\\", "/").endswith(("run_health_benchmark.py", "fix_blast.py"))
+                   for s in scripts[:1]) and _held(live):
+                rule = "benchmark_under_hold"
+        if rule:
+            out.matches.append(Match(rule, seg[:SEGMENT_CHARS], target))
+        if depth < 3:
+            for inner in _inner_scripts(prog, args):
+                sub_j = judge(inner, here, live=live, depth=depth + 1)
+                out.matches.extend(sub_j.matches)
+                out.unread.extend(sub_j.unread)
+        prev_prog, prev_args = prog, args
+    return out
+
+
+def mode_on(on: str) -> str:
+    return REFUSE if on >= ENFORCE_FROM else REPORT
+
+
+def refusal_text(j: Judgement, mode: str) -> str:
+    """The stderr a refused command returns to the model: the clause, never a
+    command to run instead beyond the rule's own route."""
+    lines = []
+    for m in j.matches:
+        rule, why = RULES[m.rule]
+        lines.append(f"REFUSED by {CLAUSE}, rule {m.rule}: {rule}. Why: {why}.")
+    if mode == REPORT:
+        lines.append(f"(report-only until {ENFORCE_FROM}: recorded, not refused)")
+    return "\n".join(lines)
+
+
+# ------------------------------------------------------------------ who is asking
+SESSIONS_DIR = os.path.join(os.path.expanduser("~"), ".claude", "sessions")
+
+
+def declared_session(event: dict, env=None, sessions_dir: str = SESSIONS_DIR) -> Tuple[Optional[str], str]:
+    """(the session's declared name, where it was read). In order:
+
+    1. `session_title` in the hook's input: documented, *"present when one is
+       set, for example with --name, /rename"* (hooks reference, 2026-10-28) -
+       amos-assistant's `claude -n`;
+    2. Claude Code's own session registry, `~/.claude/sessions/<pid>.json`,
+       whose `name` is the name ListAgents and the board use and whose
+       `sessionId` matches the hook's `session_id`. UNDOCUMENTED: measured on
+       this machine on 2026-10-28 (`nameSource` "derived" for the engineering
+       sessions, which are never started with a name), so it is a fallback;
+    3. `AMOS_SESSION`, the routes' own default.
+
+    None when none answers. A declared name is not an identity: one account
+    runs every session (ARCH-06 §28.G), and the row says where it was read."""
+    env = os.environ if env is None else env
+    t = event.get("session_title")
+    if t:
+        return str(t), "session_title"
+    sid = event.get("session_id")
+    if sid:
+        try:
+            for name in os.listdir(sessions_dir):
+                if not name.endswith(".json"):
+                    continue
+                try:
+                    with open(os.path.join(sessions_dir, name), encoding="utf-8") as fh:
+                        d = json.load(fh)
+                except (OSError, ValueError):
+                    continue
+                if isinstance(d, dict) and d.get("sessionId") == sid and d.get("name"):
+                    return str(d["name"]), "session_registry"
+        except OSError:
+            pass
+    if env.get("AMOS_SESSION"):
+        return str(env["AMOS_SESSION"]), "AMOS_SESSION"
+    return None, "none"
+
+
+# ------------------------------------------------------------------ the record
+def record_path(live) -> Path:
+    return Path(str(live)) / RECORD_REL
+
+
+def rows_for(j: Judgement, *, command: str, mode: str, at: str, session: Optional[str],
+             session_id: Optional[str], tree: Optional[str], cwd: str, tool: str,
+             session_source: str = "") -> List[dict]:
+    digest = hashlib.sha256((command or "").encode("utf-8")).hexdigest()
+    rows = []
+    for k, m in enumerate(j.matches):
+        rows.append({"kind": "shell_refusal", "at": at, "on": at[:10], "mode": mode,
+                     "rule": m.rule, "clause": CLAUSE, "session": session,
+                     "session_id": session_id, "session_source": session_source,
+                     "tree": tree, "cwd": cwd, "tool": tool,
+                     "target": m.target, "segment": m.segment, "command_sha256": digest,
+                     "id": f"{digest[:12]}-{k}"})
+    return rows
+
+
+def append_rows(live, rows: Iterable[dict]) -> List[int]:
+    from adaptive_apex.governance import locked_append
+    p = record_path(live)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    return [locked_append.append_line(p, json.dumps(r, sort_keys=True, ensure_ascii=False))
+            for r in rows]
+
+
+def read_rows(live) -> List[dict]:
+    p = record_path(live)
+    try:
+        text = p.read_text(encoding="utf-8")
+    except OSError:
+        return []
+    out = []
+    for line in text.splitlines():
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(r, dict) and r.get("kind") == "shell_refusal":
+            out.append(r)
+    return out

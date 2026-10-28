@@ -90,7 +90,7 @@ STALL_DAYS = 3            # R-F91-1, derived (see the docstring)
 RULED_UNHELD_DAYS = 1
 RECORD = os.path.join("data", "health", "assignments_health.json")
 KINDS = ("STALL", "SECOND_LOOK", "ORPHAN", "RELEASED_OPEN", "REOPENED", "RULED_UNHELD",
-         "EXCUSE_STALE", "WITHDRAWN_UNHELD", "MOVED_UNHELD")
+         "EXCUSE_STALE", "WITHDRAWN_UNHELD", "MOVED_UNHELD", "RUNG_TWO_HOLDING")
 UNASSIGNED = "UNASSIGNED"
 REPO = Path(__file__).resolve().parents[2]
 
@@ -317,6 +317,24 @@ def assess(run_on: str, *, state: Dict[str, List[AS.Assignment]],
             "checked": sorted(state)}
 
 
+def rung_two_holding(state: Dict[str, List[AS.Assignment]], standings: dict) -> List[dict]:
+    """R-LAW-4 (ledger addendum 943; F121 / CL-448): *"the nightly's F91
+    question names a session on rung 2 with an open hand"*. The rung is read
+    from the shell law's refusal record only (`sanction_ladder`), never from
+    a trailer or an attribution."""
+    out = []
+    for cluster, hist in sorted(state.items()):
+        if not hist or hist[-1].state != "OPEN":
+            continue
+        st = standings.get(hist[-1].session)
+        if st is not None and st.rung >= 2:
+            out.append({"kind": "RUNG_TWO_HOLDING", "cluster": cluster, "session": st.session,
+                        "detail": (f"on rung {st.rung} of the sanction ladder ({st.refusals} refused "
+                                   f"act(s) in 14 days: {', '.join(st.ids)}) and holding {cluster} "
+                                   "OPEN; the record goes to Hussain (addendum 943)")})
+    return out
+
+
 def moved_unheld(cluster: str, a: AS.Assignment, *, state: Dict[str, List[AS.Assignment]],
                  clusters: Dict[str, object], open_rows: set) -> List[dict]:
     """CL-388: each open row `a` moved out whose successor holds it nowhere."""
@@ -489,7 +507,10 @@ def assignments_receipts(run_on: str, repo: str = ".", shadow: bool = True,
                         reopen_f=reopen if live else None, ruled=ruled,
                         red_f=(lambda ns: set(HC.run_pytest(ns, root)[2]) if ns else set())
                         if run_tests else None)
-        board = AS.scoreboard(AS.load(), result["half_finished"])
+        from adaptive_apex.governance import sanction_ladder as LAD
+        standings = LAD.live_standings(on=run_on, live=root)
+        result["findings"] += rung_two_holding(state, standings)
+        board = AS.scoreboard(AS.load(), result["half_finished"], standings=standings)
         if live:
             write_record(result, run_on, shadow, board, root)
         return receipts_from(run_on, result, shadow)

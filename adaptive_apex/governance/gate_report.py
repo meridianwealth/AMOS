@@ -1188,6 +1188,14 @@ NON_RECORD_SITES = {
         'with open(p, "w", encoding="utf-8", newline="\\n") as fh:':
             "a scratch repository file or scratch store under the world's tempfile.mkdtemp root",
     },
+    # prod-2f's F121 gate (2026-10-28). Read before declaring: the one site
+    # writes the scratch live tree's first tracked file under the seed's own
+    # tempfile.mkdtemp root (`estate`, removed after every seed); the hook's
+    # rows go under that scratch tree; the record goes through write_record.
+    'scripts/mc_f121_agent_law.py': {
+        '(live / "a.txt").write_text("1\\n", encoding="utf-8")':
+            "the scratch live tree's first tracked file under the seed's tempfile.mkdtemp root",
+    },
     # prod-2f's F119 / CL-428 gate (2026-10-28). Read before declaring: the one
     # site writes the scratch repository's first tracked file under the seed's
     # own tempfile.mkdtemp root (`estate`, removed after every seed); the

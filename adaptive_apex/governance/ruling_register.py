@@ -2835,6 +2835,71 @@ RULINGS: tuple = (
                "28.G (v1.7)."),
     ),
 
+    # Registered 2026-10-28 by F121 / CL-446..448 (session prod-2f): cited by
+    # the two hooks, `adaptive_apex/governance/shell_law.py`,
+    # `adaptive_apex/governance/sanction_ladder.py` and the routes that read
+    # the ladder, so each must exist here (CL-115).
+    Ruling(
+        ruling_id="R-LAW-1",
+        ratified_on="2026-10-28",
+        ratified_by="Hussain (\"yes\", addendum 940, presented by amos-assistant from its own research)",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=("R-LAW-1: a Claude Code SessionStart hook presents the governing "
+              "clauses and the session's own binding before its first prompt "
+              "and after every compaction."),
+        basis=("Addendum 940: nothing made a session read section 28 or the "
+               "standing rules before work, and compaction loses them; the hook "
+               "reads the board, CLAUDE.md's standing rules and the section 28 "
+               "[AMENDED v1.7] block, prints them as plain text, names what it "
+               "could not read, and writes nothing."),
+    ),
+    Ruling(
+        ruling_id="R-LAW-2",
+        ratified_on="2026-10-28",
+        ratified_by="Hussain (\"yes\", addendum 941, presented by amos-assistant from its own research)",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=("R-LAW-2: the standing rules are enforced by a Claude Code "
+              "PreToolUse hook on the shell tools that refuses the forbidden "
+              "act and names the clause, report-only for one week first."),
+        basis=("Addendum 941: six standing rules had no mechanical enforcer; "
+               "every match is one row in a locked refusal record with the "
+               "declared session and the tree; the hook sees the command text, "
+               "not the program, and the nightly and the sandbox are the "
+               "backstop."),
+    ),
+    Ruling(
+        ruling_id="R-LAW-3",
+        ratified_on="2026-10-28",
+        ratified_by="Hussain (\"yes\", addendum 942, presented by amos-assistant from its own research)",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=("R-LAW-3: the governance hooks and deny rules live in the Windows "
+              "managed settings file with allowManagedHooksOnly and "
+              "permissions.disableBypassPermissionsMode set, Hussain's act as "
+              "the machine's administrator, and the nightly fingerprints that "
+              "file."),
+        basis=("Addendum 942: a chokepoint the ruled party can switch off "
+               "witnesses nothing; the managed tier overrides every other; an "
+               "administrator can still edit it, so an edit is detected by "
+               "repo_watch's hash, prevented only by F109's second account."),
+    ),
+    Ruling(
+        ruling_id="R-LAW-4",
+        ratified_on="2026-10-28",
+        ratified_by="Hussain (\"yes\", addendum 943, presented by amos-assistant from its own research)",
+        status=RulingStatus.IN_FORCE,
+        text_provenance="LEDGER_FORMULATION",
+        text=("R-LAW-4: the graduated ladder of session sanctions, four rungs "
+              "acting on refusal rows only, reversible by ruling, the last "
+              "rung reserved to Hussain."),
+        basis=("Addendum 943: rung 0 the refusal row; rung 1, a second refusal "
+               "within 14 days, claims refused until the session's addendum "
+               "explains the act; rung 2, a third, no new hand; rung 3 by his "
+               "ruling only; nothing acts on a trailer or an attribution alone."),
+    ),
+
     # Registered 2026-10-28 by F119 / CL-428 (session prod-2f): cited by
     # `adaptive_apex/governance/promotion.py` (read_line, the hand's line) and
     # `adaptive_apex/governance/session_binding.py` (the binding's reference

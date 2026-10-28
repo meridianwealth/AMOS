@@ -234,6 +234,20 @@ AFTER_CENSUS: Dict[str, Tuple[str, str]] = {
         "written exclusively by `governance/promotion.py` attempt_lock around `tools/promote.py` run "
         "and removed at its end; read by `promotion.running_attempt` before the nightly starts an attempt "
         "- one attempt at a time (F119, CL-427)")),
+    # F121 / CL-447 (2026-10-28, R-LAW-2, addendum 941): the shell law's
+    # refusal record — one row per forbidden form a session's shell command
+    # carried, report-only or refused. The sanction ladder (R-LAW-4, 943) acts
+    # on it and on nothing else, so it is evidence.
+    "data/governance/shell_refusals.jsonl": (E, (
+        "appended under its lock by `governance/shell_law.py` append_rows (from the PreToolUse hook "
+        "`tools/hooks/pre_tool_use.py`); read by `governance/sanction_ladder.py` for the board's "
+        "scoreboard, the claim and hand routes and the nightly F91 question (F121, CL-447)")),
+    # F121 / CL-447: whether the health benchmark and the blast are HELD — a
+    # control the shell law reads; no writer exists, because who declares a
+    # hold is Hussain's (the row's LEFTOVERS)
+    "data/governance/benchmark_hold.json": (K, (
+        "read by `governance/shell_law.py` before a benchmark or `scripts/fix_blast.py` command; "
+        "written by no code: a hold is declared by the act Hussain rules (F121, CL-447)")),
     # F58 / CL-404 (2026-10-27, R-CL404-1, ~~self-resolved and PROVISIONAL~~
     # RATIFIED by Hussain 2026-10-28, "yes", ledger addendum 933, as built): the
     # receipt chain sits in a census FIXTURE directory (`receipts`), so the

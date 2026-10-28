@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py",
+            "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/tools/hooks/session_start.py"],
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py",
+            "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/tools/hooks/pre_tool_use.py"],
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -192,7 +192,11 @@ def main(argv=None) -> int:
                 half = rec.get("half_finished") or []
             except (OSError, ValueError):
                 print("(no nightly reading yet: half-finished is read from data/health/assignments_health.json)")
-            for line in AS.render_scoreboard(AS.scoreboard(AS.load(), half)):
+            # R-LAW-4 (ledger addendum 943; F121 / CL-448): refusals and rung,
+            # from the shell law's refusal record only
+            from adaptive_apex.governance import sanction_ladder as LAD
+            for line in AS.render_scoreboard(AS.scoreboard(AS.load(), half,
+                                                           standings=LAD.live_standings(on=on))):
                 print(line)
     except AS.AssignmentRefused as exc:
         print(f"REFUSED: {exc}")

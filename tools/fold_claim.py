@@ -153,6 +153,13 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None) -> int
         if why_not:
             print(why_not)
             return 1
+        # R-LAW-4 (ledger addendum 943; F121 / CL-448): a session on rung 1 or
+        # above takes no new claim until its addendum explains each refused act
+        from adaptive_apex.governance import sanction_ladder as LAD
+        st = LAD.live_standing(a.session, on=today, live=repo)
+        if st is not None and st.claims_refused:
+            print(LAD.refusal_words(st, "claim"))
+            return 1
 
     if a.cmd == "release":
         ok = FCL.release(ledger, a.session, a.cluster, on=today)
