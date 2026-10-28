@@ -1,0 +1,809 @@
+{
+ "live_leg": {
+  "as_of": "2026-10-26",
+  "instruments": [
+   "009150.KO",
+   "ABBN.SW",
+   "AIQUY.US",
+   "AMD.US",
+   "ATEYY.US",
+   "CHFSGD.FOREX",
+   "CHFZAR.FOREX",
+   "CHRW.US",
+   "DPLM.LSE",
+   "ISUS",
+   "MCK.US",
+   "MXNZAR.FOREX",
+   "PSO.US"
+  ],
+  "members": {
+   "009150.KO": {
+    "close_rule": "00:00 UTC of D+1 (the UTC day)",
+    "held": 1044,
+    "held_by_reason": {
+     "UNMEASURED": 1044
+    },
+    "moved": 0,
+    "tally": {
+     "ALIGNED": 23,
+     "MIXED": 0,
+     "OFFSET": 0,
+     "UNMEASURED": 102,
+     "UNRELATED": 0
+    }
+   },
+   "ABBN.SW": {
+    "close_rule": "00:00 UTC of D+1 (the UTC day)",
+    "held": 1003,
+    "held_by_reason": {
+     "UNMEASURED": 1003
+    },
+    "moved": 0,
+    "tally": {
+     "ALIGNED": 24,
+     "MIXED": 0,
+     "OFFSET": 0,
+     "UNMEASURED": 102,
+     "UNRELATED": 0
+    }
+   },
+   "AIQUY.US": {
+    "close_rule": "session_calendar ibkr bar_close_utc",
+    "held": 1133,
+    "held_by_reason": {
+     "MIXED": 62,
+     "UNMEASURED": 1071
+    },
+    "moved": 0,
+    "tally": {
+     "ALIGNED": 22,
+     "MIXED": 1,
+     "OFFSET": 0,
+     "UNMEASURED": 79,
+     "UNRELATED": 0
+    }
+   },
+   "AMD.US": {
+    "close_rule": "session_calendar ibkr bar_close_utc",
+    "held": 1007,
+    "held_by_reason": {
+     "UNMEASURED": 1007
+    },
+    "moved": 0,
+    "tally": {
+     "ALIGNED": 24,
+     "MIXED": 0,
+     "OFFSET": 0,
+     "UNMEASURED": 124,
+     "UNRELATED": 0
+    }
+   },
+   "ATEYY.US": {
+    "close_rule": "session_calendar ibkr bar_close_utc",
+    "held": 1358,
+    "held_by_reason": {
+     "MIXED": 251,
+     "UNMEASURED": 1044,
+     "UNRELATED": 63
+    },
+    "moved": 0,
+    "tally": {
+     "ALIGNED": 18,
+     "MIXED": 4,
+     "OFFSET": 0,
+     "UNMEASURED": 79,
+     "UNRELATED": 1
+    }
+   },
+   "CHFSGD.FOREX": {
+    "close_rule": "fx_day 17:00 America/New_York (addendum 768)",
+    "held": 1113,
+    "held_by_reason": {
+     "MIXED": 64,
+     "UNMEASURED": 1049
+    },
+    "moved": 1589,
+    "tally": {
+     "ALIGNED": 0,
+     "MIXED": 1,
+     "OFFSET": 23,
+     "UNMEASURED": 84,
+     "UNRELATED": 0
+    }
+   },
+   "CHFZAR.FOREX": {
+    "close_rule": "fx_day 17:00 America/New_York (addendum 768)",
+    "held": 1212,
+    "held_by_reason": {
+     "MIXED": 163,
+     "UNMEASURED": 1049
+    },
+    "moved": 1490,
+    "tally": {
+     "ALIGNED": 0,
+     "MIXED": 2,
+     "OFFSET": 22,
+     "UNMEASURED": 69,
+     "UNRELATED": 0
+    }
+   },
+   "CHRW.US": {
+    "close_rule": "session_calendar ibkr bar_close_utc",
+    "held": 1071,
+    "held_by_reason": {
+     "MIXED": 64,
+     "UNMEASURED": 1007
+    },
+    "moved": 0,
+    "tally": {
+     "ALIGNED": 23,
+     "MIXED": 1,
+     "OFFSET": 0,
+     "UNMEASURED": 93,
+     "UNRELATED": 0
+    }
+   },
+   "DPLM.LSE": {
+    "close_rule": "session_calendar lse bar_close_utc",
+    "held": 1012,
+    "held_by_reason": {
+     "UNMEASURED": 1012
+    },
+    "moved": 0,
+    "tally": {
+     "ALIGNED": 24,
+     "MIXED": 0,
+     "OFFSET": 0,
+     "UNMEASURED": 124,
+     "UNRELATED": 0
+    }
+   },
+   "MCK.US": {
+    "close_rule": "session_calendar ibkr bar_close_utc",
+    "held": 1007,
+    "held_by_reason": {
+     "UNMEASURED": 1007
+    },
+    "moved": 0,
+    "tally": {
+     "ALIGNED": 24,
+     "MIXED": 0,
+     "OFFSET": 0,
+     "UNMEASURED": 124,
+     "UNRELATED": 0
+    }
+   },
+   "PSO.US": {
+    "close_rule": "session_calendar ibkr bar_close_utc",
+    "held": 1007,
+    "held_by_reason": {
+     "UNMEASURED": 1007
+    },
+    "moved": 0,
+    "tally": {
+     "ALIGNED": 24,
+     "MIXED": 0,
+     "OFFSET": 0,
+     "UNMEASURED": 97,
+     "UNRELATED": 0
+    }
+   }
+  },
+  "pairs": {
+   "009150.KO|ABBN.SW": {
+    "first": "2021-01-05",
+    "held": 0,
+    "last": "2026-09-30",
+    "n": 1370,
+    "reader": 0.169032,
+    "stamped": 0.216427,
+    "stress_n": 74
+   },
+   "009150.KO|AIQUY.US": {
+    "first": "2021-01-05",
+    "held": 1,
+    "last": "2026-09-30",
+    "n": 1298,
+    "reader": -0.000427,
+    "stamped": 0.063622,
+    "stress_n": 69
+   },
+   "009150.KO|AMD.US": {
+    "first": "2021-01-05",
+    "held": 0,
+    "last": "2026-09-30",
+    "n": 1359,
+    "reader": 0.091477,
+    "stamped": 0.104971,
+    "stress_n": 73
+   },
+   "009150.KO|ATEYY.US": {
+    "first": "2021-01-05",
+    "held": 2,
+    "last": "2026-09-30",
+    "n": 1059,
+    "reader": 0.152735,
+    "stamped": 0.230016,
+    "stress_n": 54
+   },
+   "009150.KO|CHFSGD.FOREX": {
+    "first": "2021-04-01",
+    "held": 0,
+    "last": "2026-09-29",
+    "n": 1092,
+    "reader": 0.250829,
+    "stamped": -0.060805,
+    "stress_n": 48
+   },
+   "009150.KO|CHFZAR.FOREX": {
+    "first": "2021-01-05",
+    "held": 2,
+    "last": "2026-09-29",
+    "n": 1035,
+    "reader": 0.140724,
+    "stamped": -0.152787,
+    "stress_n": 44
+   },
+   "009150.KO|CHRW.US": {
+    "first": "2021-01-05",
+    "held": 1,
+    "last": "2026-09-30",
+    "n": 1300,
+    "reader": 0.048655,
+    "stamped": 0.052852,
+    "stress_n": 68
+   },
+   "009150.KO|DPLM.LSE": {
+    "first": "2021-01-05",
+    "held": 0,
+    "last": "2026-09-30",
+    "n": 1369,
+    "reader": 0.135943,
+    "stamped": 0.166563,
+    "stress_n": 74
+   },
+   "009150.KO|MCK.US": {
+    "first": "2021-01-05",
+    "held": 0,
+    "last": "2026-09-30",
+    "n": 1359,
+    "reader": -0.07206,
+    "stamped": 0.039478,
+    "stress_n": 73
+   },
+   "009150.KO|PSO.US": {
+    "first": "2021-01-05",
+    "held": 0,
+    "last": "2026-09-30",
+    "n": 1359,
+    "reader": -0.05202,
+    "stamped": 0.012695,
+    "stress_n": 73
+   },
+   "ABBN.SW|AIQUY.US": {
+    "first": "2021-01-05",
+    "held": 1,
+    "last": "2026-09-30",
+    "n": 1345,
+    "reader": 0.342584,
+    "stamped": 0.458159,
+    "stress_n": 72
+   },
+   "ABBN.SW|AMD.US": {
+    "first": "2020-10-02",
+    "held": 0,
+    "last": "2026-09-30",
+    "n": 1468,
+    "reader": 0.29109,
+    "stamped": 0.273469,
+    "stress_n": 77
+   },
+   "ABBN.SW|ATEYY.US": {
+    "first": "2021-01-05",
+    "held": 2,
+    "last": "2026-09-30",
+    "n": 1095,
+    "reader": 0.318667,
+    "stamped": 0.279417,
+    "stress_n": 56
+   },
+   "ABBN.SW|CHFSGD.FOREX": {
+    "first": "2020-10-05",
+    "held": 1,
+    "last": "2026-09-29",
+    "n": 1174,
+    "reader": -0.090298,
+    "stamped": -0.156977,
+    "stress_n": 52
+   },
+   "ABBN.SW|CHFZAR.FOREX": {
+    "first": "2020-10-05",
+    "held": 2,
+    "last": "2026-09-29",
+    "n": 1117,
+    "reader": -0.210686,
+    "stamped": -0.153998,
+    "stress_n": 48
+   },
+   "ABBN.SW|CHRW.US": {
+    "first": "2020-10-02",
+    "held": 1,
+    "last": "2026-09-30",
+    "n": 1406,
+    "reader": 0.116083,
+    "stamped": 0.158491,
+    "stress_n": 72
+   },
+   "ABBN.SW|DPLM.LSE": {
+    "first": "2020-10-02",
+    "held": 0,
+    "last": "2026-09-30",
+    "n": 1485,
+    "reader": 0.562252,
+    "stamped": 0.528981,
+    "stress_n": 78
+   },
+   "ABBN.SW|MCK.US": {
+    "first": "2020-10-02",
+    "held": 0,
+    "last": "2026-09-30",
+    "n": 1468,
+    "reader": -0.009323,
+    "stamped": 0.132077,
+    "stress_n": 77
+   },
+   "ABBN.SW|PSO.US": {
+    "first": "2020-10-02",
+    "held": 0,
+    "last": "2026-09-30",
+    "n": 1468,
+    "reader": 0.121271,
+    "stamped": 0.208527,
+    "stress_n": 77
+   },
+   "AIQUY.US|AMD.US": {
+    "first": "2021-01-05",
+    "held": 1,
+    "last": "2026-09-30",
+    "n": 1377,
+    "reader": 0.257026,
+    "stamped": 0.256875,
+    "stress_n": 72
+   },
+   "AIQUY.US|ATEYY.US": {
+    "first": "2021-01-05",
+    "held": 3,
+    "last": "2026-09-30",
+    "n": 1061,
+    "reader": 0.104164,
+    "stamped": 0.106336,
+    "stress_n": 52
+   },
+   "AIQUY.US|CHFSGD.FOREX": {
+    "first": "2021-04-01",
+    "held": 1,
+    "last": "2026-09-29",
+    "n": 1064,
+    "reader": 0.069016,
+    "stamped": -0.022153,
+    "stress_n": 48
+   },
+   "AIQUY.US|CHFZAR.FOREX": {
+    "first": "2021-01-05",
+    "held": 2,
+    "last": "2026-09-29",
+    "n": 1058,
+    "reader": -0.199281,
+    "stamped": -0.009463,
+    "stress_n": 47
+   },
+   "AIQUY.US|CHRW.US": {
+    "first": "2021-01-05",
+    "held": 2,
+    "last": "2026-09-30",
+    "n": 1312,
+    "reader": 0.150258,
+    "stamped": 0.220242,
+    "stress_n": 67
+   },
+   "AIQUY.US|DPLM.LSE": {
+    "first": "2021-01-05",
+    "held": 1,
+    "last": "2026-09-30",
+    "n": 1350,
+    "reader": 0.262684,
+    "stamped": 0.507162,
+    "stress_n": 72
+   },
+   "AIQUY.US|MCK.US": {
+    "first": "2021-01-05",
+    "held": 1,
+    "last": "2026-09-30",
+    "n": 1377,
+    "reader": 0.293204,
+    "stamped": 0.387044,
+    "stress_n": 72
+   },
+   "AIQUY.US|PSO.US": {
+    "first": "2021-01-05",
+    "held": 1,
+    "last": "2026-09-30",
+    "n": 1377,
+    "reader": 0.288744,
+    "stamped": 0.312104,
+    "stress_n": 72
+   },
+   "AMD.US|ATEYY.US": {
+    "first": "2021-01-05",
+    "held": 2,
+    "last": "2026-09-30",
+    "n": 1125,
+    "reader": 0.426954,
+    "stamped": 0.297823,
+    "stress_n": 56
+   },
+   "AMD.US|CHFSGD.FOREX": {
+    "first": "2020-10-05",
+    "held": 1,
+    "last": "2026-09-29",
+    "n": 1172,
+    "reader": -0.090337,
+    "stamped": -0.002285,
+    "stress_n": 52
+   },
+   "AMD.US|CHFZAR.FOREX": {
+    "first": "2020-10-05",
+    "held": 2,
+    "last": "2026-09-29",
+    "n": 1112,
+    "reader": -0.224304,
+    "stamped": -0.006252,
+    "stress_n": 48
+   },
+   "AMD.US|CHRW.US": {
+    "first": "2020-10-02",
+    "held": 1,
+    "last": "2026-09-30",
+    "n": 1440,
+    "reader": 0.160794,
+    "stamped": 0.14415,
+    "stress_n": 72
+   },
+   "AMD.US|DPLM.LSE": {
+    "first": "2020-10-02",
+    "held": 0,
+    "last": "2026-09-30",
+    "n": 1475,
+    "reader": 0.216581,
+    "stamped": 0.181491,
+    "stress_n": 77
+   },
+   "AMD.US|MCK.US": {
+    "first": "2020-10-02",
+    "held": 0,
+    "last": "2026-09-30",
+    "n": 1505,
+    "reader": -0.027897,
+    "stamped": 0.078963,
+    "stress_n": 77
+   },
+   "AMD.US|PSO.US": {
+    "first": "2020-10-02",
+    "held": 0,
+    "last": "2026-09-30",
+    "n": 1505,
+    "reader": 0.096532,
+    "stamped": 0.125551,
+    "stress_n": 77
+   },
+   "ATEYY.US|CHFSGD.FOREX": {
+    "first": "2021-04-01",
+    "held": 2,
+    "last": "2026-09-29",
+    "n": 871,
+    "reader": -0.061918,
+    "stamped": -0.006167,
+    "stress_n": 37
+   },
+   "ATEYY.US|CHFZAR.FOREX": {
+    "first": "2021-01-05",
+    "held": 4,
+    "last": "2026-09-29",
+    "n": 809,
+    "reader": -0.166653,
+    "stamped": -0.112482,
+    "stress_n": 33
+   },
+   "ATEYY.US|CHRW.US": {
+    "first": "2021-01-05",
+    "held": 3,
+    "last": "2026-09-30",
+    "n": 1060,
+    "reader": 0.127749,
+    "stamped": 0.0861,
+    "stress_n": 51
+   },
+   "ATEYY.US|DPLM.LSE": {
+    "first": "2021-01-05",
+    "held": 2,
+    "last": "2026-09-30",
+    "n": 1104,
+    "reader": 0.16081,
+    "stamped": 0.169329,
+    "stress_n": 56
+   },
+   "ATEYY.US|MCK.US": {
+    "first": "2021-01-05",
+    "held": 2,
+    "last": "2026-09-30",
+    "n": 1125,
+    "reader": -0.059459,
+    "stamped": -0.013603,
+    "stress_n": 56
+   },
+   "ATEYY.US|PSO.US": {
+    "first": "2021-01-05",
+    "held": 2,
+    "last": "2026-09-30",
+    "n": 1125,
+    "reader": 0.008417,
+    "stamped": 0.050686,
+    "stress_n": 56
+   },
+   "CHFSGD.FOREX|CHFZAR.FOREX": {
+    "first": "2020-10-01",
+    "held": 3,
+    "last": "2026-09-29",
+    "n": 1105,
+    "reader": 0.595254,
+    "stamped": 0.533819,
+    "stress_n": 46
+   },
+   "CHFSGD.FOREX|CHRW.US": {
+    "first": "2020-10-05",
+    "held": 2,
+    "last": "2026-09-29",
+    "n": 1119,
+    "reader": -0.030833,
+    "stamped": 0.068829,
+    "stress_n": 49
+   },
+   "CHFSGD.FOREX|DPLM.LSE": {
+    "first": "2020-10-05",
+    "held": 1,
+    "last": "2026-09-29",
+    "n": 1176,
+    "reader": 0.025122,
+    "stamped": -0.051482,
+    "stress_n": 52
+   },
+   "CHFSGD.FOREX|MCK.US": {
+    "first": "2020-10-05",
+    "held": 1,
+    "last": "2026-09-29",
+    "n": 1172,
+    "reader": -0.024302,
+    "stamped": -0.038336,
+    "stress_n": 52
+   },
+   "CHFSGD.FOREX|PSO.US": {
+    "first": "2020-10-05",
+    "held": 1,
+    "last": "2026-09-29",
+    "n": 1172,
+    "reader": -0.015161,
+    "stamped": 0.040954,
+    "stress_n": 52
+   },
+   "CHFZAR.FOREX|CHRW.US": {
+    "first": "2020-10-05",
+    "held": 2,
+    "last": "2026-09-29",
+    "n": 1111,
+    "reader": -0.09986,
+    "stamped": -0.034711,
+    "stress_n": 48
+   },
+   "CHFZAR.FOREX|DPLM.LSE": {
+    "first": "2020-10-05",
+    "held": 2,
+    "last": "2026-09-29",
+    "n": 1119,
+    "reader": -0.058502,
+    "stamped": -0.095755,
+    "stress_n": 48
+   },
+   "CHFZAR.FOREX|MCK.US": {
+    "first": "2020-10-05",
+    "held": 2,
+    "last": "2026-09-29",
+    "n": 1112,
+    "reader": -0.046438,
+    "stamped": -0.00324,
+    "stress_n": 48
+   },
+   "CHFZAR.FOREX|PSO.US": {
+    "first": "2020-10-05",
+    "held": 2,
+    "last": "2026-09-29",
+    "n": 1112,
+    "reader": -0.158625,
+    "stamped": 0.097329,
+    "stress_n": 48
+   },
+   "CHRW.US|DPLM.LSE": {
+    "first": "2020-10-02",
+    "held": 1,
+    "last": "2026-09-30",
+    "n": 1411,
+    "reader": 0.072323,
+    "stamped": 0.060865,
+    "stress_n": 72
+   },
+   "CHRW.US|MCK.US": {
+    "first": "2020-10-02",
+    "held": 1,
+    "last": "2026-09-30",
+    "n": 1440,
+    "reader": 0.118284,
+    "stamped": 0.247281,
+    "stress_n": 72
+   },
+   "CHRW.US|PSO.US": {
+    "first": "2020-10-02",
+    "held": 1,
+    "last": "2026-09-30",
+    "n": 1440,
+    "reader": 0.098524,
+    "stamped": 0.092755,
+    "stress_n": 72
+   },
+   "DPLM.LSE|MCK.US": {
+    "first": "2020-10-02",
+    "held": 0,
+    "last": "2026-09-30",
+    "n": 1475,
+    "reader": -0.02066,
+    "stamped": 0.047654,
+    "stress_n": 77
+   },
+   "DPLM.LSE|PSO.US": {
+    "first": "2020-10-02",
+    "held": 0,
+    "last": "2026-09-30",
+    "n": 1475,
+    "reader": 0.130103,
+    "stamped": 0.164632,
+    "stress_n": 77
+   },
+   "MCK.US|PSO.US": {
+    "first": "2020-10-02",
+    "held": 0,
+    "last": "2026-09-30",
+    "n": 1505,
+    "reader": 0.239573,
+    "stamped": 0.162439,
+    "stress_n": 77
+   }
+  },
+  "seam_census": {
+   "CHFMXN.FOREX": {
+    "reader": [
+     "REFUSED:unexplained",
+     []
+    ],
+    "stamped": [
+     "REFUSED:unexplained",
+     [
+      "fx_triangulation"
+     ]
+    ]
+   },
+   "MXNZAR.FOREX": {
+    "reader": [
+     "REFUSED:resolution",
+     []
+    ],
+    "stamped": [
+     "REFUSED:resolution",
+     []
+    ]
+   },
+   "USDMXN.FOREX": {
+    "reader": [
+     "REFUSED:unexplained",
+     []
+    ],
+    "stamped": [
+     "REFUSED:unexplained",
+     []
+    ]
+   }
+  },
+  "stamped_absent": [
+   "ISUS"
+  ],
+  "state": "RAN",
+  "unmeasured_pairs": [],
+  "verdicts_unchanged": true
+ },
+ "prereg_sha1": "890e3a1fae693ea6baa7fbb3e45368ededa75d51",
+ "result": {
+  "detail": {
+   "I1": [
+    200,
+    200
+   ],
+   "I2_bad": 0,
+   "I3_n": [
+    [
+     782,
+     782
+    ],
+    [
+     782,
+     782
+    ],
+    [
+     782,
+     782
+    ],
+    [
+     782,
+     782
+    ],
+    [
+     782,
+     782
+    ]
+   ],
+   "I5": [
+    13,
+    13
+   ],
+   "I6": 20,
+   "i1_miss": [],
+   "x1_tally": [
+    {
+     "ALIGNED": 7,
+     "MIXED": 1,
+     "OFFSET": 4,
+     "UNMEASURED": 28,
+     "UNRELATED": 0
+    },
+    {
+     "ALIGNED": 6,
+     "MIXED": 1,
+     "OFFSET": 5,
+     "UNMEASURED": 28,
+     "UNRELATED": 0
+    },
+    {
+     "ALIGNED": 5,
+     "MIXED": 1,
+     "OFFSET": 6,
+     "UNMEASURED": 28,
+     "UNRELATED": 0
+    }
+   ]
+  },
+  "invariants": {
+   "I1": true,
+   "I2": true,
+   "I3": true,
+   "I4": true,
+   "I5": true,
+   "I6": true,
+   "I7": true
+  },
+  "plants_red": {
+   "allmember": true,
+   "closes": true,
+   "seam_stamps": true,
+   "stamp_unchecked": true
+  },
+  "twin_green": true
+ },
+ "verdict": "RED",
+ "worlds": 20
+}

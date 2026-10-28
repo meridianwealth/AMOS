@@ -81,6 +81,18 @@ MATCH_TOL = math.log(1.25)
 #: (step 3); measured: 0 of 975,386 clean cross-days exceed it (fx.json, max
 #: residual 0.30), a planted x1000 is caught 1.0.
 FX_DISC = 1.5
+#: CL-416 (F14; RULED by Hussain, "yes", ledger addendum 967): which DATES
+#: step 3 compares the cross with its USD legs on. "reader": the cross's two
+#: seam bars and each leg are put on the trading day each bar summarises by
+#: their own CL-410 clock readings (`series/series_clock`); a seam whose cross
+#: bar or leg value lies in a quarter its reader has not checked is NOT
+#: triangulated, and falls to step 5 (refused for a refetch) — never repaired
+#: on the stamps. "stamped": the vendor's dates as before CL-416, the one-word
+#: revert.
+FX_JOIN_POLICY = "reader"
+FX_JOIN_POLICIES = ("reader", "stamped")
+#: Plant hook for `scripts/mc_cl416_clock_joins.py`; None in every real run.
+PLANT: Optional[str] = None
 
 CLEAN = "CLEAN"
 REPAIRED = "REPAIRED"
@@ -182,9 +194,14 @@ def repair(symbol: str, dated: Sequence[Tuple[str, float]], *,
            launch_date: Optional[str] = None,
            usd_leg: Optional[Callable[[str], Optional[Tuple[Dict[str, float], set]]]] = None,
            interval: str = "1d",
-           policy: Optional[Mapping] = None) -> Result:
+           policy: Optional[Mapping] = None,
+           clock_of: Optional[Callable[[str], object]] = None) -> Result:
     """One series through the five steps. `usd_leg(ccy)` returns
-    ({date: usd per unit}, {dates the leg itself has a seam}) or None."""
+    ({date: usd per unit}, {dates the leg itself has a seam}) or None.
+    `clock_of(symbol)` returns a `series_clock.ClockReading`; when omitted it
+    is the one `usd_leg` carries (`cache_usd_leg` attaches it). Under
+    `FX_JOIN_POLICY` "reader" step 3 runs only with a clock for the cross and
+    both legs (CL-416)."""
     s = [(d, float(p)) for d, p in dated]
     px = [p for _, p in s]
     res = Result(symbol, CLEAN, None, seams_before=len(dd.seam_indices(px)))
@@ -222,10 +239,39 @@ def repair(symbol: str, dated: Sequence[Tuple[str, float]], *,
     if (symbol.endswith(".FOREX") and interval in ("1d", "1d-ohlcv")
             and "USD" not in pair and len(pair) == 6 and usd_leg):  # step 3
         la, lb = usd_leg(pair[:3]), usd_leg(pair[3:])
+        day_of = None
+        if la and lb and FX_JOIN_POLICY == "reader" and PLANT != "seam_stamps":
+            seam_stamps = [dates[i][:10] for i in dd.seam_indices(px)]
+            got = _on_trading_days(symbol, pair, dates, la, lb, usd_leg, clock_of,
+                                   seam_stamps)
+            if isinstance(got, str):
+                res.notes.append(got)
+                la = lb = None
+            else:
+                day_of, la, lb = got
+        elif FX_JOIN_POLICY not in FX_JOIN_POLICIES:
+            raise ValueError(f"FX_JOIN_POLICY {FX_JOIN_POLICY!r} not in {FX_JOIN_POLICIES}")
         if la and lb:
             (ma, sa), (mb, sb) = la, lb
             for i in list(dd.seam_indices(px)):
-                d0, d1 = dates[i - 1][:10], dates[i][:10]
+                if day_of is None:
+                    d0, d1 = dates[i - 1][:10], dates[i][:10]
+                else:
+                    d0, d1 = day_of[i - 1], day_of[i]
+                    if d0 is None or d1 is None:
+                        # step 3's resolution rule reads no date: a starved
+                        # segment is refused for it whatever the clock says
+                        if dd.resolution_starved(px[:i]):
+                            res.verdict = REFUSED_RESOLUTION
+                            res.seams_after = len(dd.seam_indices(px))
+                            res.notes.append("pre-seam segment resolution-starved "
+                                             f"(> {dd.RESOLUTION_MAX_ZERO_SHARE:.0%} "
+                                             "unchanged closes)")
+                            return res
+                        res.notes.append(f"seam {dates[i][:10]}: a cross bar on a date "
+                                         "its clock reader has not checked; not "
+                                         "triangulated (CL-416)")
+                        continue
                 a0, a1, b0, b1 = ma.get(d0), ma.get(d1), mb.get(d0), mb.get(d1)
                 if None in (a0, a1, b0, b1) or d1 in sa or d1 in sb:
                     continue
@@ -251,6 +297,53 @@ def repair(symbol: str, dated: Sequence[Tuple[str, float]], *,
     res.verdict = REPAIRED
     res.series = list(zip(dates, px))
     return res
+
+
+def _on_trading_days(symbol, pair, dates, la, lb, usd_leg, clock_of, seam_stamps=()):
+    """Step 3's inputs on TRADING days (CL-416): ([cross day per index, None
+    where held], (leg A on days, its seam days), (leg B ...)), or a note saying
+    why step 3 does not run. Every series is placed by its OWN reading, so a
+    cross a day late against aligned legs is compared on the day it means.
+
+    The cross's clock is read with its seams' own returns LEFT OUT
+    (R-CL416-3, self-resolved): a x1000 return is no clock's, and with it in
+    the quarter's correlation collapses, so the quarter reads UNRELATED and no
+    seam could ever be triangulated — the gate's first form of I6 failed on
+    exactly that (research/R-CL416-clock-joins.md §4)."""
+    from adaptive_apex.series import series_clock as sc
+    clock_of = clock_of or getattr(usd_leg, "clock_of", None)
+    leg_symbol = getattr(usd_leg, "leg_symbol", None)
+    if clock_of is None or leg_symbol is None:
+        return ("step 3 not run: no clock reading for the cross and its legs, "
+                "and the vendor's stamps are not read (CL-416)")
+    try:
+        import inspect
+        takes = "exclude" in inspect.signature(clock_of).parameters
+        rx = (clock_of(symbol, exclude=tuple(seam_stamps)) if takes
+              else clock_of(symbol))
+        legs = []
+        for ccy, (m, seams) in ((pair[:3], la), (pair[3:], lb)):
+            sym = leg_symbol(ccy)
+            if sym is None:
+                return f"step 3 not run: no leg symbol for {ccy} (CL-416)"
+            rd = clock_of(sym)
+            on = dict(sc.align(sorted(m.items()), rd, kind="close").pairs)
+            sd = set()
+            for s in seams:
+                lag = rd.lag_on(s)
+                if lag is not None:
+                    sd.add(sc._shift(s, lag))
+            legs.append((on, sd))
+    except Exception as exc:          # named, never silent (R4 (b))
+        return f"step 3 not run: clock reading failed: {type(exc).__name__}: {exc}"[:200]
+    day_of = []
+    for d in dates:
+        lag = rx.lag_on(d[:10])
+        t = None if lag is None else sc._shift(d[:10], lag)
+        if t is not None and rx.weekdays_only and sc._day(t).weekday() >= 5:
+            t = None
+        day_of.append(t)
+    return day_of, legs[0], legs[1]
 
 
 def cache_usd_leg(cache_dir: str) -> Callable[[str], Optional[Tuple[Dict[str, float], set]]]:
@@ -290,4 +383,21 @@ def cache_usd_leg(cache_dir: str) -> Callable[[str], Optional[Tuple[Dict[str, fl
                 break
         memo[ccy] = got
         return got
+
+    def leg_symbol(ccy: str) -> Optional[str]:
+        """The vendor symbol of the file `leg(ccy)` reads, for its clock."""
+        for name, sym in ((f"{ccy}USD_FOREX_daily.csv", f"{ccy}USD.FOREX"),
+                          (f"USD{ccy}_FOREX_daily.csv", f"USD{ccy}.FOREX")):
+            if os.path.exists(os.path.join(cache_dir, name)):
+                return sym
+        return None
+
+    def clock_of(symbol: str, exclude=()):
+        """CL-410's clock reading of `symbol` in this same cache (CL-416),
+        `exclude` the return dates left out of the reading."""
+        from adaptive_apex.series.series_clock import reading_for
+        return reading_for(symbol, cache_dir=cache_dir, exclude=exclude)
+
+    leg.leg_symbol = leg_symbol
+    leg.clock_of = clock_of
     return leg

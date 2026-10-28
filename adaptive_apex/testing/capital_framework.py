@@ -103,6 +103,22 @@ STRESS_FRACTION = 0.05
 #: REFUSED and named, never sized; the data gate that owns series validity
 #: is CL-39's (cluster F03), not this module.
 SEAM_RATIO = 10.0
+#: CL-416 (F14; RULED by Hussain, "yes", ledger addendum 967): which DATES the
+#: pairwise correlations read. "reader": each member's returns go through
+#: CL-410's clock reader (`series/series_clock.align`) onto the trading day
+#: each bar summarises, a quarter the reader has not checked is HELD (never
+#: the vendor's stamp), and each PAIR is joined on its own common dates, never
+#: the all-member intersection (2,269 -> 148 dates on the live ibkr book,
+#: measured 2026-10-27). "stamped": the files' own dates and the all-member
+#: intersection, as before CL-416 — the one-word revert.
+RISK_JOIN_POLICY = "reader"
+RISK_JOIN_POLICIES = ("reader", "stamped")
+#: The fewest returns a correlation is read on. REUSED: the floor this module
+#: applied to the all-member intersection before CL-416, now per pair. A pair
+#: below it carries no entry, and `size_book` reads such a pair at 1.0.
+MIN_CORR_RETURNS = 60
+#: Plant hook for `scripts/mc_cl416_clock_joins.py`; None in every real run.
+PLANT: Optional[str] = None
 
 
 class CapitalFrameworkMisuse(ValueError):
@@ -516,7 +532,13 @@ def series_from_path(p: pathlib.Path, as_of: str) -> dict:
 def instrument_risk(instruments: Sequence[str], as_of: str) -> dict:
     """Per-instrument annual vol and worst day, and pairwise correlation as
     max(all-day, stress-day), over the trailing `RISK_WINDOW_DAYS` to
-    `as_of`. Instruments without a cache are listed, never zero-filled."""
+    `as_of`. Instruments without a cache are listed, never zero-filled.
+
+    Under `RISK_JOIN_POLICY` "reader" (CL-416) the correlations are read on
+    each PAIR's own trading days through the clock reader, a quarter the
+    reader has not checked is held, a pair below `MIN_CORR_RETURNS` has no
+    entry (and `size_book` reads it at 1.0), and the `join` key records every
+    member's reading and every pair's n, held count and span."""
     import numpy as np
     lo = (date.fromisoformat(as_of) - timedelta(days=RISK_WINDOW_DAYS)).isoformat()
     ser, absent, seams = {}, [], {}
@@ -532,6 +554,9 @@ def instrument_risk(instruments: Sequence[str], as_of: str) -> dict:
             seams[s] = seam[:5]
         else:
             ser[s] = d
+    if RISK_JOIN_POLICY not in RISK_JOIN_POLICIES:
+        raise CapitalFrameworkMisuse(f"RISK_JOIN_POLICY {RISK_JOIN_POLICY!r} is not "
+                                     f"one of {RISK_JOIN_POLICIES}")
     out = {"vol_annual": {}, "vol_bar": {}, "worst_day": {}, "corr": {},
            "absent": absent, "seam_refused": seams, "window": [lo, as_of]}
     for s, d in ser.items():
@@ -545,6 +570,15 @@ def instrument_risk(instruments: Sequence[str], as_of: str) -> dict:
         out["vol_annual"][s] = round(float(rw.std() * math.sqrt(TRADING_DAYS)), 6)
         out["vol_bar"][s] = round(float((r if is_crypto(s) else rw).std()), 6)
         out["worst_day"][s] = round(float(-r.min()), 6)
+    # Per-member vol and worst day stay on the member's own rows: a relabel of
+    # dates cannot move a one-series statistic, and holding a member's
+    # unchecked quarters there would drop every member without a 1h file from
+    # the book (R-CL416-2, self-resolved, research/R-CL416-clock-joins.md).
+    if RISK_JOIN_POLICY == "reader":
+        corr, join = _corr_reader(ser)
+        out["corr"] = corr
+        out["join"] = join
+        return out
     names = sorted(ser)
     if len(names) >= 2:
         common = sorted(set.intersection(*[set(ser[s]) for s in names]))
@@ -560,3 +594,156 @@ def instrument_risk(instruments: Sequence[str], as_of: str) -> dict:
                     if i != j:
                         out["corr"][(a, b)] = round(float(max(c_all[i][j], c_st[i][j])), 6)
     return out
+
+
+# ------------------------------------- CL-416: the pair join, through the reader
+
+def clock_symbol(instrument: str) -> str:
+    """The vendor symbol CL-410's reader keys a member's files by, derived from
+    the cache stem `_cache_path` reads (BTC-USD -> BTC-USD.CC, AMD.US ->
+    AMD.US), so the reader reads the same daily file this module does."""
+    stem = _cache_path(instrument).name[:-len("_daily.csv")]
+    head, _, suf = stem.rpartition("_")
+    return f"{head}.{suf}" if head else stem
+
+
+def _member_join(instrument: str, d: Mapping[str, float]) -> dict:
+    """One member's returns on its own rows, put on trading days by the clock
+    reader: {"returns": {day: r}, "held": [stamp, ...] sorted, "record": ...}.
+    A reader that cannot read the member holds EVERY date, named — never the
+    stamps (addendum 967)."""
+    from adaptive_apex.series import series_clock as sc
+    rows = sorted(d.items())
+    rets = [(k1, c1 / c0 - 1.0) for (_, c0), (k1, c1) in zip(rows, rows[1:]) if c0 > 0]
+    try:
+        reading = sc.reading_for(clock_symbol(instrument), cache_dir=CACHE,
+                                 daily_path=_cache_path(instrument))
+    except Exception as exc:          # named, never silent (R4 (b))
+        return {"returns": {}, "held": sorted(k for k, _ in rets),
+                "record": {"error": f"{type(exc).__name__}: {exc}"[:200]}}
+    if PLANT == "closes":
+        ac = sc.align(rows, reading, kind="close").pairs
+        rr = {k1: c1 / c0 - 1.0 for (_, c0), (k1, c1) in zip(ac, ac[1:]) if c0 > 0}
+        return {"returns": rr, "held": [], "record": {"tally": reading.tally()}}
+    al = sc.align(rets, reading, kind="return")
+    out = dict(al.pairs)
+    held = sorted(k for k, _ in al.held)
+    if PLANT == "stamp_unchecked":
+        raw = dict(rets)
+        for k, why in al.held:
+            if why != sc.COLLISION:
+                out.setdefault(k, raw[k])
+        held = []
+    return {"returns": out, "held": held,
+            "record": {"tally": reading.tally(), "moved": al.moved,
+                       "held": len(al.held), "held_by_reason": al.record()["held_by_reason"],
+                       "close_rule": reading.source.get("close_rule")}}
+
+
+def _compounder(returns: Mapping[str, float]):
+    """(sorted days, position, cumulative growth) so a member's return over
+    (p, k] for two of its own days is one division."""
+    days = sorted(returns)
+    pos = {k: i for i, k in enumerate(days)}
+    cum, g = [], 1.0
+    for k in days:
+        g *= 1.0 + returns[k]
+        cum.append(g)
+    return days, pos, cum
+
+
+def _held_between(held: Sequence[str], p: str, k: str) -> bool:
+    import bisect
+    return bisect.bisect_right(held, p) < bisect.bisect_right(held, k)
+
+
+def pair_returns(a: dict, b: dict, *, dates: Optional[Sequence[str]] = None):
+    """A PAIR's returns on its own common weekday dates: at each common date k
+    after the first, each member's aligned returns compounded over (previous
+    common date, k]; a k whose interval holds a held stamp of either member is
+    HELD (the chain is broken there). Returns ([(k, ra, rb)], held count).
+    `dates` overrides the common set (the gate's all-member plant only)."""
+    common = sorted(k for k in set(a["returns"]) & set(b["returns"])
+                    if date.fromisoformat(k).weekday() < 5)
+    if dates is not None:
+        common = sorted(dates)
+    _, pa, ca = _compounder(a["returns"])
+    _, pb, cb = _compounder(b["returns"])
+    rows, held = [], 0
+    for p, k in zip(common, common[1:]):
+        if (_held_between(a["held"], p, k) or _held_between(b["held"], p, k)):
+            held += 1
+            continue
+        rows.append((k, ca[pa[k]] / ca[pa[p]] - 1.0, cb[pb[k]] / cb[pb[p]] - 1.0))
+    return rows, held
+
+
+def book_stress_days(members: Mapping[str, dict]) -> set:
+    """BOOK stress days (R-CL416-1): the weekday dates on which the mean of the
+    members' aligned weekday returns present that day (at least two) is at or
+    below its `STRESS_FRACTION` quantile. Each member's weekday return is its
+    aligned returns compounded since its previous weekday day, held where the
+    interval holds a held stamp. The all-member intersection's 'equal-weight
+    book day', read without the intersection the ruling refuses."""
+    import numpy as np
+    per_day: dict = {}
+    for m in members.values():
+        days, pos, cum = _compounder(m["returns"])
+        wd = [k for k in days if date.fromisoformat(k).weekday() < 5]
+        for p, k in zip(wd, wd[1:]):
+            if _held_between(m["held"], p, k):
+                continue
+            per_day.setdefault(k, []).append(cum[pos[k]] / cum[pos[p]] - 1.0)
+    ew = {k: sum(v) / len(v) for k, v in per_day.items() if len(v) >= 2}
+    if not ew:
+        return set()
+    thr = float(np.quantile(np.array(list(ew.values())), STRESS_FRACTION))
+    return {k for k, v in ew.items() if v <= thr}
+
+
+def pair_correlation(rows, stress: set) -> Optional[float]:
+    """max(all-day, stress-day) correlation of one pair's rows, the module's
+    ratified estimator; None below `MIN_CORR_RETURNS`. A stress subset too
+    small to read (fewer than three rows) leaves the all-day figure."""
+    import numpy as np
+    if len(rows) < MIN_CORR_RETURNS:
+        return None
+    x = np.array([[ra, rb] for _, ra, rb in rows])
+    c_all = float(np.corrcoef(x.T)[0][1])
+    st = np.array([[ra, rb] for k, ra, rb in rows if k in stress])
+    c_st = float(np.corrcoef(st.T)[0][1]) if len(st) >= 3 else float("nan")
+    v = c_all if not math.isfinite(c_st) else max(c_all, c_st)
+    return round(v, 6) if math.isfinite(v) else None
+
+
+def _corr_reader(ser: Mapping[str, dict], *, detail: bool = False):
+    """CL-416's correlations: every member through the clock reader, every
+    pair on its own common dates. Returns (corr, join record[, detail])."""
+    names = sorted(ser)
+    members = {s: _member_join(s, ser[s]) for s in names}
+    stress = book_stress_days(members)
+    allmember = None
+    if PLANT == "allmember" and names:
+        allmember = sorted(set.intersection(*[set(members[s]["returns"]) for s in names]))
+    corr, pairs, unmeasured, rows_of = {}, {}, [], {}
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            rows, held = pair_returns(members[a], members[b], dates=allmember)
+            v = pair_correlation(rows, stress)
+            pairs[f"{a}|{b}"] = {"n": len(rows), "held": held,
+                                 "stress_n": sum(1 for k, _, _ in rows if k in stress),
+                                 "first": rows[0][0] if rows else None,
+                                 "last": rows[-1][0] if rows else None}
+            if detail:
+                rows_of[(a, b)] = rows
+            if v is None:
+                unmeasured.append(f"{a}|{b}")
+                continue
+            corr[(a, b)] = corr[(b, a)] = v
+    join = {"policy": "reader", "basis": "CL-416, ledger addendum 967",
+            "members": {s: m["record"] for s, m in members.items()},
+            "pairs": pairs, "unmeasured_pairs": unmeasured,
+            "stress_days": len(stress), "min_returns": MIN_CORR_RETURNS}
+    if detail:
+        return corr, join, {"members": members, "stress": stress, "rows": rows_of}
+    return corr, join

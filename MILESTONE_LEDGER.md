@@ -92344,3 +92344,62 @@ LEFTOVERS: `scripts/register_backup_task.ps1`'s header says an ordinary PowerShe
 
 RULINGS: none asked; none self-resolved. Operator acts recorded: the first backup copy, the backup task, the nightly's PT3H limit.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 972 — F14 `VENDOR-FETCH-AND-TIME`: CL-416 FIXED and folded onto L88 `CR-SERIES-CLOCK` — **the sizer's pair correlations and the seam repair's FX triangulation read the clock reader's checked dates and hold every quarter it has not checked; each pair is joined on its own dates; measured, the crosses' weights FALL slightly, not rise, because `size_book` floors correlations at zero; and the first form of the step-3 reading could repair no seam, because a seam empties its own quarter's clock** (session adaptive-apex-oneclick-prod-8a; RULED by Hussain, *"yes"*, ledger addendum 967; the build handed under F14 by Hussain in session and relayed by amos-assistant; 2026-10-28)
+
+**The gap, named before the build (R3).** No decision path asked which trading day a daily bar summarises. `testing/capital_framework.instrument_risk` intersected every member's vendor stamps, so a cross stamped a day late was paired with the equities a day apart (CHFZAR-AMD -0.006). `series/seam_repair.repair` step 3 compared a cross's seam with its USD legs on the cross's stamps. What the build does that the ruling does not require: it records each member's reading and what it held and why, each pair's n, held count and span, and every pair it could not measure; step 3 says on the result which seam it did not triangulate and why.
+
+**Built.**
+- `instrument_risk`, under `RISK_JOIN_POLICY = "reader"`:
+  - each member's returns are taken on its own rows, then `series_clock.align(kind="return")`;
+  - each PAIR is joined on its own common weekday dates, each side compounded over (previous common date, k], a k whose interval holds a held stamp is held;
+  - a pair below `MIN_CORR_RETURNS` (60, the floor the module already used) has no entry, which `size_book` reads at 1.0;
+  - the record's `join` key carries it all.
+- `repair` step 3, under `FX_JOIN_POLICY = "reader"`: the cross and both legs are put on trading days by their own readings (`cache_usd_leg` now carries `clock_of` and `leg_symbol`); a seam on an unchecked date is not triangulated and falls to step 5; a held seam on a resolution-starved segment is refused for resolution, as step 3's own rule says whatever the date (live MXNZAR otherwise moves from REFUSED:resolution to REFUSED:unexplained).
+- `series_clock.read_clock` / `reading_for` gain `exclude`: return dates left out of the READING only.
+- Both policies revert in one word to HEAD's code exactly (I7).
+
+**Simulated: GREEN.** `scripts/mc_cl416_clock_joins.py`, pre-registration `artifacts/mc_cl416_clock_joins/preregistration.md`, written before the build and the gate, with three dated amendments, each naming whose defect it fixed:
+- 1, GATE, before any world existed: X1 aligned for most of the window gave I5 no power; X1 now has the vendor's shape, day late from the first bar and aligned from a break.
+- 2, after development seed 1: GATE, a 2-day last quarter the reader correctly reads UNMEASURED, and X1's loading too small; BUILD, I6 failed because a x1000 seam makes its own quarter read UNRELATED, so under the ruling no seam could ever be triangulated. R-CL416-3 below.
+- 3, after the registered seeds' first run: GATE, the twin ran on five worlds where I5's population can be empty, and read RED on seed 4160 on a vacuous I5; every invariant and every plant had already held on every seed. Now full size; the first run's records are under `seen_runs/`.
+
+Seeds 20261028, 416, 4160, 20 worlds each:
+- I1 200 of 200 world-pairs per seed equal the gate's own re-implementation on the TRUE returns over the design's checked dates;
+- I2 0 pair dates in an unchecked quarter; I3 E1-E2 keeps 782 of 782 checked dates; I4 the unmeasured member has no correlation and its vol and worst day unchanged;
+- I5 the stamped arm misses by more than 0.2 on 13/13, 8/8 and 6/6 X1 pairs with |true rho| >= 0.4;
+- I6 20 of 20 per seed repair a seam in a checked day-late quarter exactly, and refuse one before the 1h window;
+- I7 the reverts reproduce HEAD's code;
+- 4 of 4 plants RED on every seed (stamp_unchecked, allmember, closes, seam_stamps); the twin GREEN.
+
+**Measured on our own stores** (the gate's live leg, as_of 2026-10-26, the live ibkr book):
+- CHFSGD 23 and CHFZAR 22 quarters OFFSET; every equity member ALIGNED where measured. Every quarter before a member's 1h file is held, so the correlations rest on the years since 2020-10, not ten.
+- 55 pairs, all above 60 returns (809 to 1,505).
+- CHFZAR-AMD -0.006 -> -0.224, CHFZAR-AIQUY -0.009 -> -0.199, CHFZAR-PSO +0.097 -> -0.159, CHFSGD-CHFZAR +0.534 -> +0.595; the asynchronous 009150.KO-CHFSGD -0.061 -> +0.251.
+- Sizing, measured with `size_book` on those inputs (gross and cost held fixed): CHFSGD 0.3672 -> 0.3371, CHFZAR 0.1536 -> 0.1521, every equity up 0.4 to 0.9 points; gross <= 1 binds under both. CL-416's harms cell had argued the fix RAISES the crosses' weights; it did not read the zero floor, and is struck in place with this measurement.
+- Step 3's census: every cached FX daily series with a seam keeps its verdict (CHFMXN, MXNZAR, USDMXN).
+
+**Tests.** `tests/test_cl416_clock_joins.py`, new: 16 collected, 16 passed. `tests/test_one_register.py`: 19 collected before and after, 19 passed at a scratch clone of HEAD ddd605d1 plus these lines.
+
+**Fold.**
+- CL-416: Status ~~OPEN~~ FIXED 2026-10-28, folded onto L88 `CR-SERIES-CLOCK` (vault 74bf43b).
+- `CL_DISPOSITION["416"] = "CR-SERIES-CLOCK"`; `FOLDED_CL_IDS` gains "416".
+- `UNFOLDED_CL_BASELINE` 53 -> 52 MEASURED with `tools/ratchet_pin.py` at vault 74bf43b in a scratch clone of plain HEAD ddd605d1 plus these lines: CL-416 left, nothing arrived.
+- F14's eight rows are now all folded.
+
+RULINGS: CL-416 RULED by Hussain, *"yes"* (addendum 967), built as ruled. Three self-resolved provisionals, R-CL416-1, R-CL416-2 and R-CL416-3 PROVISIONAL, IN FORCE AWAITING PRESENTATION (sent to amos-assistant this turn), each break-tested by the gate. R-CL416-1: the stress subset is BOOK stress days, the mean of the members present that day, at least two; the ruling named the intersection, not the stress set. R-CL416-2: per-member vol and worst day stay on the member's own rows; a date relabel cannot move them, and holding there would drop every member without a 1h file from the book. R-CL416-3: step 3 reads the cross's clock with its seams' own returns left out of the reading. Recommended: stand, all three.
+
+LEFTOVERS:
+- every quarter before a member's 1h file is held, equities included, so the correlations rest on about six years — `LIMIT — the ruling's trade, fewer dates and none wrong (addendum 967)`
+- a venue whose day ends far from another's, Korea against FX, shares only part of a window on one trading day — `LIMIT — the ruling reads trading days, and prod-49 measured the asynchronous member on 0-1 of 200 cells`
+- a whole-day relabel leaves the 2-3 hour gap of a 00:00 UTC close — `LIMIT — the candle is not adopted, by addendum 967`
+- R-CL416-1, R-CL416-2 and R-CL416-3 — `PROVISIONAL R-CL416-1`
+
+SUITE: before any edit, at b5802f68 (parallel `-n 8`; the run began before the first edit and this build's edits landed while it ran): **10,922 collected, 10,913 passed, 1 failed, 8 skipped**, the one failure `test_r24_proposal_legs` (carried, 10 notes, none this build's). After the build, on the live tree (`-n 8`): **10,977 collected, 10,965 passed, 4 failed, 8 skipped**; collected rose by this build's 16 and peers' tests. None of the four is this build's:
+- `test_r24_proposal_legs`: carried, as before; `research/R-CL416-clock-joins.md` is not among its notes.
+- `test_health_nightly_smoke`: the timeout under load, carried.
+- `test_addendum_citations_are_quote_verified`'s newest-addendum test: the newest addendum moved under the run; re-run serially it passes.
+- `test_creation_reads_cost_block`'s DEARER test (21 of 22 measured instruments): it reads `adaptive_apex/prospecting/cost_coverage.py` and `scripts/loop_background.py`, both carrying prod-e0's uncommitted F10 edits; this build touches neither.
+At a scratch clone of HEAD ddd605d1 plus this build's files: the cluster's and the neighbouring tests 194 passed, 2 failed, both only because the clone carries no live stores (`test_claude_md_makes_no_stale_claims`'s path test names `data/` stores, none of this build's paths; `test_f02_wiring`'s seam test reads the live cache), both passing in the live tree.
+
+FILES: `adaptive_apex/testing/capital_framework.py`, `adaptive_apex/series/seam_repair.py`, `adaptive_apex/series/series_clock.py`, `tests/test_cl416_clock_joins.py`, `scripts/mc_cl416_clock_joins.py`, `research/R-CL416-clock-joins.md`, `artifacts/mc_cl416_clock_joins/preregistration.md`, `artifacts/mc_cl416_clock_joins/prereg_sha1.txt`, `artifacts/mc_cl416_clock_joins/run_seed20261028.json`, `artifacts/mc_cl416_clock_joins/run_seed416.json`, `artifacts/mc_cl416_clock_joins/run_seed4160.json`, `artifacts/mc_cl416_clock_joins/seen_runs/run_seed20261028_amendment2.json`, `artifacts/mc_cl416_clock_joins/seen_runs/run_seed416_amendment2.json`, `artifacts/mc_cl416_clock_joins/seen_runs/run_seed4160_amendment2.json`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `CLAUDE.md`; vault `05-build/open-items.md`.

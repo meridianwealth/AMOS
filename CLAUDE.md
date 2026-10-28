@@ -1475,3 +1475,22 @@ unless the twin's manifest digest, with `.git` left out, equals the release
 stamp's. The adoptable release itself still carries no `.git`: a test that
 reads git is answered by the twin, never by the absence of a repository. The
 pins are `tests/test_release_suite_twin.py`.
+
+*Dated note, 2026-10-28 (append; F14 / CL-416, RULED by Hussain in ledger
+addendum 967, built under addendum 972):* the 2026-10-28 CL-410 pointer above
+says *"No decision path reads it yet (CL-416, a ruling)"*. **That clause is no
+longer true**, and the rest of the pointer stands. Two decision paths now read
+the reader's checked dates. `adaptive_apex/testing/capital_framework.py`
+`instrument_risk` aligns each member's RETURNS and joins each PAIR on its own
+dates, never the all-member intersection, and a pair below 60 returns carries
+no entry, which `size_book` reads at 1.0. `adaptive_apex/series/seam_repair.py`
+step 3 puts the cross and both legs on trading days, reading the cross's clock
+with its seams' own returns left out. Both hold every quarter the reader has not
+checked, so the sizer's correlations now rest on the years since each member's
+1h file. `RISK_JOIN_POLICY` and `FX_JOIN_POLICY` revert either path in one word.
+**Measured, not argued:** `size_book` floors correlations at zero, so the
+crosses' negative readings do not raise their weights; through the reader those
+weights fall slightly. The gate is `scripts/mc_cl416_clock_joins.py`. Read
+`research/R-CL416-clock-joins.md` §4 before trusting a seam repair: the first
+form of the step-3 reading could repair no seam at all, because a seam empties
+its own quarter's clock.

@@ -911,8 +911,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "a6b61fca3c44c6a3ef92deb544235ec05b6d56d9"~~   # its pin, struck 2026-10-28 by the F10 / CL-433 fold below
 #: ~~UNFOLDED_CL_BASELINE = 53~~   # 2026-10-28 by the F10 / CL-433 fold (prod-e0, ledger addendum 969; CL-433 folded onto L67 CR-COST-KNOWLEDGE-AND-BOUNDS, CL-439 logged OPEN into F10 by the same session) MEASURED with tools/ratchet_pin.py at vault a5f067b in a scratch clone of plain HEAD plus these lines, counting HEAD's FOLDED_CL_IDS plus "433": left CL-433 and CL-440 (logged and FIXED by this fold), arrived CL-436, CL-437, CL-438 (peer door rows since the pin) and CL-439
 #: ~~UNFOLDED_CL_VAULT = "a5f067bdf7817bb013b7483f86f0ea916cfa8d3e"~~   # its pin, struck 2026-10-28 by the F91 / CL-437 fold below
-UNFOLDED_CL_BASELINE = 53   # 2026-10-28 by the F91 / CL-437 fold (prod-18, addendum of this date; CL-437 folded onto L72 CR-SESSION-ACCOUNTABILITY; arrived CL-441, this fold's door row: 52 at vault 7d7b449 before it) MEASURED with tools/ratchet_pin.py at vault 74bfd99 in a shared scratch clone of plain HEAD 6a3a4d14 plus these lines, counting HEAD's FOLDED_CL_IDS plus "437"
-UNFOLDED_CL_VAULT = "74bfd99216666e7d0351a6d538e512c418e5d40b"
+#: ~~UNFOLDED_CL_BASELINE = 53~~   # 2026-10-28 by the F91 / CL-437 fold (prod-18, addendum of this date; CL-437 folded onto L72 CR-SESSION-ACCOUNTABILITY; arrived CL-441, this fold's door row: 52 at vault 7d7b449 before it) MEASURED with tools/ratchet_pin.py at vault 74bfd99 in a shared scratch clone of plain HEAD 6a3a4d14 plus these lines, counting HEAD's FOLDED_CL_IDS plus "437"
+#: ~~UNFOLDED_CL_VAULT = "74bfd99216666e7d0351a6d538e512c418e5d40b"~~   # its pin, struck 2026-10-28 by the F14 / CL-416 fold below
+UNFOLDED_CL_BASELINE = 52   # 2026-10-28 by the F14 / CL-416 fold (prod-8a, addendum 972; -1: CL-416 folded onto L88 CR-SERIES-CLOCK; arrived none) MEASURED with tools/ratchet_pin.py at vault 74bf43b in a scratch clone of plain HEAD ddd605d1 plus these lines, counting HEAD's FOLDED_CL_IDS plus "416"
+UNFOLDED_CL_VAULT = "74bf43b6e5327bc21f087b9adecda9dcc99a886a"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1811,6 +1813,7 @@ FOLDED_CL_IDS = frozenset({
     "437",    # F91 CR-SESSION-ACCOUNTABILITY - a claim on a proven append-only record is recorded, never exclusive (F91 / CL-437, prod-18, 20b9ff48)
     "433",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS - the Kraken creation walk charge per pair at its own clean kappa bound, as ruled (F10 / CL-433, prod-e0, addendum 969)
     "440",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS - kappa_floor reads the clean subset, FIXED inside the CL-433 diff under the leftovers rule (F10 / CL-440, prod-e0, addendum 969)
+    "416",    # L88 CR-SERIES-CLOCK - the sizer's and the seam repair's date joins read the clock reader's checked dates, each pair on its own (F14, prod-8a, addendum 972)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

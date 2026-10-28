@@ -105,6 +105,12 @@ LIMITS (stated; research note §6)
 * Nothing in a decision path calls `align` from this build. g4 (recorded,
   gates nothing) is wired by F02 / CL-409; ERC sizing and the seam repair's FX
   triangulation are raised as rulings with their measured before and after.
+  *(Dated note, 2026-10-28, CL-416 RULED by Hussain, "yes", ledger addendum
+  967: both now call it. `testing/capital_framework.instrument_risk` aligns
+  each member's RETURNS and joins each pair on its own dates;
+  `series/seam_repair.repair` step 3 puts the cross and both legs on trading
+  days, reading the cross's clock with its seams' own returns left out
+  (`exclude`). An unchecked quarter is held in both.)*
 
 DETERMINISM: no clock is read; nothing is random; readings are memoised on the
 files' (path, size, mtime) and recomputed when any of them moves.
@@ -464,11 +470,17 @@ class ClockReading:
 
 def read_clock(symbol: str, daily_rows: Sequence[Tuple[str, float]],
                anchors: Sequence[Tuple[str, Mapping[str, float]]], *,
-               weekdays_only: bool = True, unit: str = "quarter") -> ClockReading:
+               weekdays_only: bool = True, unit: str = "quarter",
+               exclude: Iterable[str] = ()) -> ClockReading:
     """One verdict per calendar quarter of the daily file. `anchors` is in
     order of preference; a quarter is read on the first anchor that gives it
-    at least `N_MIN` pairs at some lag, else on the first anchor at all."""
+    at least `N_MIN` pairs at some lag, else on the first anchor at all.
+    `exclude`: return dates left out of the READING only (CL-416: a seam's own
+    return, which no clock explains; the caller still aligns every date)."""
     y = daily_returns(daily_rows)
+    if exclude:
+        drop = {k[:10] for k in exclude}
+        y = {k: v for k, v in y.items() if k not in drop}
     by_q: Dict[str, List[str]] = {}
     for k in sorted(y):
         by_q.setdefault(UNITS[unit](k), []).append(k)
@@ -628,14 +640,16 @@ def _usd_leg(ccy: str, cache: pathlib.Path) -> Tuple[Optional[Dict[str, float]],
     return None, []
 
 
-def reading_for(symbol: str, *, cache_dir=None, daily_path=None) -> ClockReading:
+def reading_for(symbol: str, *, cache_dir=None, daily_path=None,
+                exclude: Iterable[str] = ()) -> ClockReading:
     """The clock of `symbol`'s daily file (vendor symbol, e.g. 'CHFZAR.FOREX';
     its cache stem is derived the way `market_data` writes it). The daily file
     read is the one `series/adjusted_source.resolve` chooses — the file the
     money-path readers stand on — unless `daily_path` names another. Anchors:
     the series' own 1h file; and, for an FX cross without USD, the
     triangulation of its two USD legs. Read-only; memoised on the files'
-    (path, size, mtime)."""
+    (path, size, mtime). `exclude`: return dates left out of the reading
+    (`read_clock`; CL-416's seam repair passes the seams it tests)."""
     cache = _cache_dir(cache_dir)
     stem = symbol.replace(".", "_")
     if daily_path is None:
@@ -655,7 +669,8 @@ def reading_for(symbol: str, *, cache_dir=None, daily_path=None) -> ClockReading
         for c in (pair[:3], pair[3:]):
             for p in (cache / f"{c}USD_FOREX_daily.csv", cache / f"USD{c}_FOREX_daily.csv"):
                 legs.append(p)
-    key = (symbol, PLANT) + tuple(_stat(p) for p in [daily_path, h1] + legs)
+    exclude = tuple(sorted({k[:10] for k in exclude}))
+    key = (symbol, PLANT, exclude) + tuple(_stat(p) for p in [daily_path, h1] + legs)
     if key in _MEMO:
         return _MEMO[key]
     daily = _read_rows(daily_path, column) if daily_path.exists() else []
@@ -670,7 +685,7 @@ def reading_for(symbol: str, *, cache_dir=None, daily_path=None) -> ClockReading
             anchors.append((TRIANGULATION, triangulation_anchor(lx, ly)))
             used_legs = [p.name for p in px + py]
     weekdays = not symbol.endswith(".CC")
-    rd = read_clock(symbol, daily, anchors, weekdays_only=weekdays)
+    rd = read_clock(symbol, daily, anchors, weekdays_only=weekdays, exclude=exclude)
     rd.source = {"daily": daily_path.name, "intraday": h1.name if h1.exists() else None,
                  "close_rule": close_rule(symbol),
                  "legs": used_legs, "daily_bars": len(daily)}

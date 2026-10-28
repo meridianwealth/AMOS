@@ -1137,6 +1137,20 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # prod-8a's F14 / CL-416 gate (2026-10-28). Read before declaring: its three
+    # sites write the synthetic cache of one world inside the seed's
+    # tempfile.mkdtemp folder (removed in run_seed's finally); the records go
+    # through write_record.
+    'scripts/mc_cl416_clock_joins.py': {
+        'p.write_text("date,value\\n" + "".join(f"{k},{rows[k]:.10f}\\n" for k in sorted(rows)),':
+            "one world's synthetic daily file in the world's tempfile.mkdtemp folder, removed after the seed",
+        '(self.folder / f"{self._stem(s)}_1h.csv").write_text("date,value\\n" + "".join(lines),':
+            "one world's synthetic 1h file in the world's tempfile.mkdtemp folder, removed after the seed",
+        'p.write_text("date,value\\n" + "".join(f"{k},{v:.10f}\\n" for k, v in seamed), encoding="utf-8")':
+            "the seamed copy of a world's daily file inside that world's temporary folder",
+        'shutil.copytree(folder, cp)':
+            "a copy of one world's temporary cache, a sibling inside the seed's tempfile.mkdtemp folder",
+    },
     # prod-7a's F116 / CL-405 vault fold script (2026-10-28). Read before declaring:
     # its one write is the vault register 05-build/open-items.md through
     # durable_replace.write_bytes; "artifacts" appears only inside the row text.

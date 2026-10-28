@@ -2087,6 +2087,10 @@ CL_DISPOSITION: dict = {
     # own 1h file per quarter, on levels where both carry one unit and on the variance
     # ratio of log(daily/1h) where the daily file may be adjusted (adaptive_apex/series/sibling_identity.py)
     "415": "CR-DATA-GATE",
+    # F14 (2026-10-28, prod-8a, addendum 972): CL-416 FIXED - the sizer's pair
+    # correlations and the seam repair's step 3 read the clock reader's checked
+    # dates, an unchecked quarter held, each pair on its own dates (CL-416 ruled, 967)
+    "416": "CR-SERIES-CLOCK",
 }
 
 
