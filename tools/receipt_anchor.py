@@ -4,8 +4,10 @@
     py -3.14 tools/receipt_anchor.py accept --reason "..." --on YYYY-MM-DD
 
 `status` prints how the live chain stands against its mirror (SAME, BEHIND,
-AHEAD, DIVERGED, FIRST or UNANCHORED), the chain's own verify posture and the
-anchor's newest events. READS only.
+AHEAD, DIVERGED, FIRST or UNANCHORED), the chain's own verify posture, whether
+the NEXT append would be taken (`receipts.append_readiness` — the reading the
+P1 alert RECEIPT CHAIN REFUSING pages on, F116 / CL-405) and the anchor's
+newest events. READS only.
 
 `accept` is a PERSON's act: the chain as it now is becomes its anchor. Use it
 after a deliberate repair, or to resolve DIVERGED once you know which rows are
@@ -43,6 +45,9 @@ def main(argv=None, repo: str = REPO) -> int:
         print(f"anchor: {pos['posture']} (chain {pos['rows_chain']} rows, "
               f"mirror {pos['rows_mirror']} rows); policy {receipts.HEAL_POLICY}")
         print(f"verify: {ver['posture']} ({ver['reason']})")
+        rd = receipts.append_readiness(path)
+        print("next append: " + ("TAKEN" if rd["ready"] else f"REFUSED ({rd['cause']}): {rd['reason']}")
+              + (" (a heal is pending)" if rd["heal_pending"] else ""))
         adir = receipts.anchor_dir(path)
         ev = os.path.join(adir, receipts.ANCHOR_EVENTS) if adir else None
         if ev and os.path.exists(ev):

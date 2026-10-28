@@ -29,6 +29,9 @@ Tiers (addendum 536, rulings resolved 2026-10-03):
              readings never page: the twin's own model charges them).
              A TESTER STATION FAILING: T0, T1 or T2 exiting non-zero on each of
              the newest 3 tester cycles (R-F97-1, RULED 2026-10-19, addendum 810).
+             THE RECEIPT CHAIN REFUSING its next append (F116 / CL-405, added
+             2026-10-28 — R-CL405-1 provisional): `receipts.append_readiness`'s
+             word, the append's own decision read without executing it.
   P2 DIGEST  `digest()` — one message a day, from the nightly report's own words.
   P3 RECORD  everything else: never a candidate.
 
@@ -515,6 +518,61 @@ def register_shape(root: str, *, vault=None) -> Tuple[List[Candidate], List[str]
     return out, diags
 
 
+#: F116 / CL-405 — what the operator does about each refusal cause. Read from
+#: the module's own refusal texts and tools; no repair here is automatic, by
+#: `receipts.py`'s rule that repair is an operator act.
+RECEIPT_CHAIN_ACT = {
+    "TAMPERED": "a row inside the chain fails its hash: compare it with the mirror and the "
+                "newest evidence snapshot (tools/receipt_anchor.py status), restore the true "
+                "bytes, then accept with a reason",
+    "TORN": "a partial final line nobody received and the mirror cannot complete: cut it at "
+            "the last newline, then tools/receipt_anchor.py status",
+    "UNDECODABLE": "a byte that is not UTF-8: restore the chain from the mirror or the newest "
+                   "evidence snapshot, then tools/receipt_anchor.py status",
+    "DIVERGED": "the chain and its mirror each hold rows the other lacks: read both "
+                "(tools/receipt_anchor.py status); keep the true history, then accept with a reason",
+    "BEHIND": "the chain is short of its witness (the mirror does not verify, or no mirror and "
+              "the evidence snapshot holds more rows): tools/evidence_snapshot.py restore, or accept",
+    "LOCKED": "a process holds the chain's lock past the writers' 30 s: find it by the lock file "
+              "data/receipts/chain.jsonl.rwlock and end it by PID, never by image name",
+}
+
+
+def receipt_chain(root: str, *, reader=None) -> Tuple[List[Candidate], List[str]]:
+    """F116 / CL-405: one P1 while the receipt chain would REFUSE its next
+    append. Before this rule, a chain that stopped taking receipts was read by
+    nothing that tells anybody: the tester's backfill discarded the posture,
+    the executor wrote 'receipt refused' on each run, and the learned page
+    went empty (law 10). Crosby & Wallach 2009: "If the log is never examined,
+    then tampering cannot be detected."
+
+    The reading is `receipts.append_readiness`, never a posture word: a VALID
+    chain can refuse (DIVERGED; no mirror below the evidence snapshot) and a
+    TORN one can proceed (its mirror heals the tail on the next append), so a
+    rule on `verify` alone pages on a state that repairs itself and misses one
+    that does not. Keyed on the cause and the chain's own bytes: an unchanged
+    refusal is one alert however long it stands, and a new breakage is a new
+    one. A chain that cannot be READ is a diagnostic, never a quiet night."""
+    from adaptive_apex.reporting import receipts as RC
+    path = RC.chain_path(root)
+    try:
+        r = (reader or RC.append_readiness)(path)
+    except Exception as e:                                  # noqa: BLE001
+        return [], [f"receipt chain unreadable: {path} ({e!r})"]
+    if r.get("ready"):
+        return [], []
+    cause = str(r.get("cause") or "UNKNOWN")
+    fp = str(r.get("chain_sha256") or "nobytes")[:12]
+    where = f"{r.get('rows')} rows" + (f", bad at row {r['bad_seq']}" if r.get("bad_seq") is not None else "")
+    return [Candidate(
+        P1, f"receipt_chain:{cause}:{fp}", cause, f"RECEIPT CHAIN REFUSING ({cause})",
+        (f"{cause}: {str(r.get('reason') or '')[:240]} ({where}; anchor {r.get('anchor')})",
+         "every fill, lesson, drill and run receipt is refused until it is repaired; "
+         "the learned page reads empty meanwhile (law 10)",
+         RECEIPT_CHAIN_ACT.get(cause, "read tools/receipt_anchor.py status")),
+        "data/receipts/chain.jsonl", 50)], []
+
+
 # ------------------------------------------------------------- evaluate -----
 
 #: Consecutive alert polls that read the global kill switch MISSING or
@@ -563,7 +621,7 @@ def evaluate(root: str = ".", *, now: float, day: str,
                  cost_fidelity(root),
                  stale_traded_series(root), ruling_raised(root),
                  executor_faults(root, now=now), register_shape(root),
-                 assignment_conditions(root)):
+                 assignment_conditions(root), receipt_chain(root)):
         cands.extend(c); diags.extend(d)
     seen = set(); out = []
     for c in cands:                      # one candidate per key, first wins
@@ -611,6 +669,16 @@ def digest(root: str = ".", *, day: str, daemon_alive: Optional[Dict[str, bool]]
     if daemon_alive is not None:
         down = sorted(n for n, a in daemon_alive.items() if not a)
         lines.append("daemons: " + (f"{len(daemon_alive)} managed, all running" if not down else f"{len(down)} DOWN — {', '.join(down)}"))
+    # F116 / CL-405: the receipt chain's word every day, ready or not, so a
+    # chain left unanchored (no mirror) is seen before it is the one that refuses
+    try:
+        from adaptive_apex.reporting import receipts as _RC
+        _r = _RC.append_readiness(_RC.chain_path(root))
+        lines.append("receipt chain: " + ("READY" if _r["ready"] else f"REFUSING ({_r['cause']})")
+                     + f", {_r['rows']} rows, anchor {_r['anchor']}"
+                     + (", a heal is pending" if _r["heal_pending"] else ""))
+    except Exception as e:                                  # noqa: BLE001
+        lines.append(f"receipt chain: UNREAD ({e!r})"[:200])
     # F91 / CL-305: handed builds by session (the nightly's record)
     asg = _read_json(os.path.join(root, "data", "health", "assignments_health.json"))
     if asg is not None:

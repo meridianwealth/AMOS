@@ -236,62 +236,97 @@ def _sync_anchor(path: str, *, t: str) -> str:
     mpath = os.path.join(adir, MIRROR)
     disk = _bytes(path) or b""
     mir = _bytes(mpath)
-    if mir and not mir.endswith(b"\n"):
+    whole = _trimmed_mirror(mir)
+    if whole is not mir:
         # A power cut inside the mirror's write: the partial row never reached
         # the chain (the mirror is written first), so no caller received it.
-        whole = mir[: mir.rfind(b"\n") + 1]
         _write_whole(mpath, whole)
         _anchor_event(adir, {"t": t, "state": "MIRROR_TAIL_TRIMMED",
                              "bytes_trimmed": len(mir) - len(whole)})
         mir = whole
+    plan = _plan_anchor(disk, mir, lambda: _snapshot_rows(path))
     base = {"t": t, "rows_chain": _rows_in(disk), "rows_mirror": _rows_in(mir)}
+    if plan["refuse"] is not None:
+        _anchor_event(adir, {**base, **plan["event"]})
+        raise ValueError(plan["refuse"])
+    if plan["mirror"] is not None:
+        _write_whole(mpath, plan["mirror"])
+    if plan["heal"] is not None:
+        _append_bytes(path, plan["heal"])
+        _anchor_event(adir, {**base, **plan["event"],
+                             "posture_after": verify(path)["posture"]})
+    elif plan["event"] is not None:
+        _anchor_event(adir, {**base, **plan["event"]})
+    return plan["state"]
+
+
+def _trimmed_mirror(mir: Optional[bytes]) -> Optional[bytes]:
+    """The mirror with a partial final row cut (the same object when whole)."""
+    if mir and not mir.endswith(b"\n"):
+        return mir[: mir.rfind(b"\n") + 1]
+    return mir
+
+
+def _plan_anchor(disk: bytes, mir: Optional[bytes], snapshot_rows) -> dict:
+    """What the sync DOES to a chain of these bytes against a (trimmed) mirror
+    — the one decision, pure: it reads nothing but `snapshot_rows()` (called
+    only when the mirror is missing) and writes nothing. `_sync_anchor`
+    executes it; `append_readiness` reads it without executing (F116 /
+    CL-405), so the alert and the append can never disagree about a refusal.
+
+    Returns {state, refuse (the ValueError text, or None), event (the anchor
+    event's own fields, or None for no event), mirror (the bytes the mirror
+    becomes, or None), heal (the bytes appended to the chain, or None)}."""
+    out = {"state": None, "refuse": None, "event": None, "mirror": None, "heal": None}
+    rows_chain, rows_mirror = _rows_in(disk), _rows_in(mir)
     if mir is None:
         # A missing mirror must not anchor a rewound chain (fail-closed, the
         # literature's E3): the newest evidence snapshot is the second witness.
-        short = _snapshot_rows(path)
-        if short is not None and short > base["rows_chain"]:
-            _anchor_event(adir, {**base, "state": BEHIND, "refused": True,
-                                 "reason": f"no mirror, and the newest evidence snapshot "
-                                           f"holds {short} rows"})
-            raise ValueError(
-                f"receipts chain has {base['rows_chain']} rows, below the {short} the newest "
-                "evidence snapshot holds, and its anchor is missing — refusing to append; "
-                "restore it (tools/evidence_snapshot.py restore) or accept it — an operator act")
-        if verify(path)["posture"] in (EMPTY, VALID):
-            _write_whole(mpath, disk)
-            _anchor_event(adir, {**base, "state": FIRST})
-        return FIRST
+        short = snapshot_rows()
+        if short is not None and short > rows_chain:
+            out.update(state=BEHIND, event={
+                "state": BEHIND, "refused": True,
+                "reason": f"no mirror, and the newest evidence snapshot holds {short} rows"},
+                refuse=(f"receipts chain has {rows_chain} rows, below the {short} the newest "
+                        "evidence snapshot holds, and its anchor is missing — refusing to append; "
+                        "restore it (tools/evidence_snapshot.py restore) or accept it — an operator act"))
+            return out
+        out["state"] = FIRST
+        if verify_bytes(disk)["posture"] in (EMPTY, VALID):
+            out.update(mirror=disk, event={"state": FIRST})
+        return out
     if disk == mir:
-        return SAME
+        out["state"] = SAME
+        return out
     if disk.startswith(mir):
         # Raised only to a chain that verifies: a torn or tampered tail never
         # enters the mirror, so a later repair of it is never healed back.
-        if verify(path)["posture"] == VALID:
-            _write_whole(mpath, disk)
-            _anchor_event(adir, {**base, "state": CAUGHT_UP})
-        return CAUGHT_UP
+        out["state"] = CAUGHT_UP
+        if verify_bytes(disk)["posture"] == VALID:
+            out.update(mirror=disk, event={"state": CAUGHT_UP})
+        return out
     if mir.startswith(disk):
         if HEAL_POLICY != "heal":
-            _anchor_event(adir, {**base, "state": BEHIND, "refused": True})
-            raise ValueError(
-                f"receipts chain is BEHIND its anchor ({base['rows_chain']} of "
-                f"{base['rows_mirror']} rows) — refusing to append; restore it or "
-                "accept it (tools/receipt_anchor.py) — an operator act")
-        if verify(mpath)["posture"] != VALID:
-            _anchor_event(adir, {**base, "state": BEHIND, "refused": True,
-                                 "reason": "mirror does not verify"})
-            raise ValueError("receipts chain is BEHIND its anchor and the mirror does "
-                             "not verify — refusing to heal; an operator act")
-        _append_bytes(path, mir[len(disk):])
-        after = verify(path)
-        _anchor_event(adir, {**base, "state": HEALED, "bytes_restored": len(mir) - len(disk),
-                             "posture_after": after["posture"]})
-        return HEALED
-    _anchor_event(adir, {**base, "state": DIVERGED, "refused": True})
-    raise ValueError(
-        f"receipts chain has DIVERGED from its anchor ({base['rows_chain']} rows on "
-        f"disk, {base['rows_mirror']} in the mirror, neither a prefix of the other) — "
-        "refusing to append; repair is an operator act (tools/receipt_anchor.py)")
+            out.update(state=BEHIND, event={"state": BEHIND, "refused": True},
+                       refuse=(f"receipts chain is BEHIND its anchor ({rows_chain} of "
+                               f"{rows_mirror} rows) — refusing to append; restore it or "
+                               "accept it (tools/receipt_anchor.py) — an operator act"))
+            return out
+        if verify_bytes(mir)["posture"] != VALID:
+            out.update(state=BEHIND, event={"state": BEHIND, "refused": True,
+                                            "reason": "mirror does not verify"},
+                       refuse=("receipts chain is BEHIND its anchor and the mirror does "
+                               "not verify — refusing to heal; an operator act"))
+            return out
+        out.update(state=HEALED, heal=mir[len(disk):],
+                   event={"state": HEALED, "bytes_restored": len(mir) - len(disk)})
+        return out
+    out.update(state=DIVERGED, event={"state": DIVERGED, "refused": True},
+               refuse=(f"receipts chain has DIVERGED from its anchor ({rows_chain} rows on "
+                       f"disk, {rows_mirror} in the mirror, neither a prefix of the other) — "
+                       "refusing to append; repair is an operator act (tools/receipt_anchor.py)"))
+    return out
+
 
 
 def anchor_posture(path: str) -> dict:
@@ -314,6 +349,86 @@ def anchor_posture(path: str) -> dict:
     if mir.startswith(disk):
         return {"posture": BEHIND, **out}
     return {"posture": DIVERGED, **out}
+
+
+#: Why `append_readiness` reads a chain as refusing (F116 / CL-405): the
+#: posture `verify` would give the chain the append writes after, the anchor
+#: state the sync refuses on, or the lock the writers could not take.
+LOCKED, UNDECODABLE = "LOCKED", "UNDECODABLE"
+
+
+def append_readiness(path: str, *, timeout: float = 30.0) -> dict:
+    """READ-only: would the NEXT `append` (or `append_once`) on this chain be
+    refused, and why. F116 / CL-405: before this, a chain that stopped taking
+    receipts was read by nothing that tells anybody.
+
+    It runs the append's own decision — `_plan_anchor` on the same bytes, then
+    `verify` of the chain the plan would leave — and executes none of it: no
+    mirror, chain, event or lock file is written, and a chain folder that does
+    not exist is not created. So it answers the precondition, not a posture
+    word, and the two differ both ways under `HEAL_POLICY = "heal"`:
+
+        a VALID chain can refuse   DIVERGED from its mirror; or no mirror and
+                                   the newest evidence snapshot holds more rows
+        a TORN chain can proceed   its partial tail is a byte prefix of the
+                                   mirror's row, which the next append heals
+
+    The lock is taken for the two reads with the WRITERS' timeout (30 s), so a
+    lock nobody releases reads LOCKED exactly when an append would time out;
+    where no lock file exists yet, none is created and the reads are unlocked.
+
+    Returns {ready, cause, reason, rows, bad_seq, anchor, heal_pending,
+    chain_sha256 (of the bytes read; None when LOCKED)}:
+    `cause` is None when ready, else TAMPERED, TORN, BEHIND, DIVERGED,
+    UNDECODABLE or LOCKED; `anchor` is the plan's state (SAME, FIRST, HEALED,
+    ... or UNANCHORED). OSError reading the files propagates: an unreadable
+    chain is the caller's diagnostic, never a reading of ready."""
+    from adaptive_apex.governance.locked_append import AppendLockTimeout
+    out = {"ready": True, "cause": None, "reason": "the next append would be taken",
+           "rows": 0, "bad_seq": None, "anchor": UNANCHORED, "heal_pending": False,
+           "chain_sha256": None}
+    adir = anchor_dir(path) if HEAL_POLICY != "off" else None
+    mpath = os.path.join(adir, MIRROR) if adir is not None else None
+
+    def _read():
+        return _bytes(path) or b"", (_bytes(mpath) if mpath is not None else None)
+
+    if os.path.exists(os.path.abspath(path) + ".rwlock"):
+        try:
+            with pair_lock(path, timeout=timeout):
+                disk, mir = _read()
+        except AppendLockTimeout as exc:
+            out.update(ready=False, cause=LOCKED, reason=str(exc)[:300])
+            return out
+    else:
+        # No lock file: no append through this module has ever held this
+        # chain's lock, and `pair_lock` would CREATE one (the gate's I2 caught
+        # exactly that). Read unlocked; the one race left is a FIRST writer
+        # mid-write, read as a transient refusal at the next poll at worst.
+        disk, mir = _read()
+    out["chain_sha256"] = hashlib.sha256(disk).hexdigest()
+    after = disk
+    try:
+        if mpath is not None:
+            plan = _plan_anchor(disk, _trimmed_mirror(mir), lambda: _snapshot_rows(path))
+            out["anchor"] = plan["state"]
+            if plan["refuse"] is not None:
+                out.update(ready=False, cause=plan["state"], reason=plan["refuse"],
+                           rows=_rows_in(disk))
+                return out
+            if plan["heal"] is not None:
+                after = disk + plan["heal"]
+                out["heal_pending"] = True
+        state = verify_bytes(after)
+    except UnicodeDecodeError as exc:
+        out.update(ready=False, cause=UNDECODABLE, rows=_rows_in(disk),
+                   reason=f"the chain does not decode as UTF-8 ({exc.reason} at byte "
+                          f"{exc.start}) — every append raises on it; an operator act")
+        return out
+    out.update(rows=state["rows"], bad_seq=state["bad_seq"])
+    if state["posture"] not in (EMPTY, VALID):
+        out.update(ready=False, cause=state["posture"], reason=state["reason"])
+    return out
 
 
 def accept(path: str, *, reason: str, on: str) -> dict:
@@ -358,13 +473,24 @@ def _row_hash(seq: int, prev_hash: str, t: str, kind: str, event: dict,
 def _read_rows(path: str):
     """Rows plus a torn-tail flag. A final line that does not parse is a
     torn write, not a chain break — the distinction matters to posture."""
-    rows, torn = [], False
     try:
         with open(path, encoding="utf-8") as fh:
-            lines = fh.read().split("\n")
+            text = fh.read()
     except OSError:
         return [], False
-    lines = [l for l in lines if l != ""] or []
+    return _rows_of_text(text)
+
+
+def _text_of(data: bytes) -> str:
+    """The text `open(path, encoding="utf-8")` would read from these bytes:
+    strict UTF-8 (an undecodable byte raises, as the file read does) and
+    universal newlines. `verify_bytes` and `verify` then agree byte for byte."""
+    return data.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+
+
+def _rows_of_text(text: str):
+    rows, torn = [], False
+    lines = [l for l in text.split("\n") if l != ""] or []
     for i, line in enumerate(lines):
         try:
             rows.append(json.loads(line))
@@ -381,7 +507,17 @@ def verify(path: str) -> dict:
     """Walk the chain. Returns {posture, rows, bad_seq, reason}.
     EMPTY is its own posture — an empty ledger is never 'valid with zero
     rows implied' (V-gate invariant 5)."""
-    rows, torn = _read_rows(path)
+    return _verify_rows(*_read_rows(path))
+
+
+def verify_bytes(data: Optional[bytes]) -> dict:
+    """`verify` of the chain these bytes would be (None or b"" is EMPTY).
+    Raises UnicodeDecodeError where reading the file would (F116 / CL-405:
+    `append_readiness` verifies the chain a heal WOULD produce, unwritten)."""
+    return _verify_rows(*_rows_of_text(_text_of(data or b"")))
+
+
+def _verify_rows(rows, torn) -> dict:
     if not rows and not torn:
         return {"posture": EMPTY, "rows": 0, "bad_seq": None,
                 "reason": "no receipts exist"}

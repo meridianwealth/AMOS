@@ -1,0 +1,734 @@
+{
+ "decision": {
+  "adopt_D1": true,
+  "simpler_arm_exact": {
+   "d0": false,
+   "d2": false
+  }
+ },
+ "invariants": {
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": true,
+  "I5": true
+ },
+ "n_worlds": 1000,
+ "per_seed": {
+  "1028405": {
+   "I1": true,
+   "I2": true,
+   "I3": true,
+   "I4": true,
+   "I5": true,
+   "by_hazard": {
+    "chain-deleted": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 61,
+     "D2_missed": 0,
+     "oracle_refused": 0,
+     "worlds": 66
+    },
+    "crlf-chain": {
+     "D0_false": 0,
+     "D0_missed": 27,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 27,
+     "worlds": 58
+    },
+    "diverge": {
+     "D0_false": 0,
+     "D0_missed": 59,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 59,
+     "worlds": 61
+    },
+    "invalid-utf8-byte": {
+     "D0_false": 0,
+     "D0_missed": 49,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 24,
+     "oracle_refused": 49,
+     "worlds": 51
+    },
+    "mirror-ahead": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 57,
+     "D2_missed": 0,
+     "oracle_refused": 0,
+     "worlds": 57
+    },
+    "mirror-corrupt-chain-behind": {
+     "D0_false": 0,
+     "D0_missed": 61,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 61,
+     "worlds": 63
+    },
+    "mirror-partial-tail": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 59,
+     "D2_missed": 0,
+     "oracle_refused": 0,
+     "worlds": 59
+    },
+    "none": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 0,
+     "worlds": 58
+    },
+    "rewind": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 64,
+     "D2_missed": 0,
+     "oracle_refused": 0,
+     "worlds": 69
+    },
+    "rewind-no-mirror-no-snapshot": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 0,
+     "worlds": 74
+    },
+    "rewind-no-mirror-snapshot-short": {
+     "D0_false": 0,
+     "D0_missed": 53,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 53,
+     "oracle_refused": 53,
+     "worlds": 55
+    },
+    "tamper-last": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 57,
+     "worlds": 57
+    },
+    "tamper-middle": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 67,
+     "worlds": 68
+    },
+    "torn-tail": {
+     "D0_false": 58,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 58,
+     "D2_missed": 0,
+     "oracle_refused": 5,
+     "worlds": 63
+    },
+    "torn-tail-mirror-behind": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 73,
+     "worlds": 73
+    },
+    "torn-tail-no-mirror": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 68,
+     "worlds": 68
+    }
+   },
+   "disagreements": {
+    "d0": 307,
+    "d1": 0,
+    "d2": 376
+   },
+   "distinct_conditions": 484,
+   "oracle_refused": 519,
+   "refusing_worlds": 519
+  },
+  "20261028": {
+   "I1": true,
+   "I2": true,
+   "I3": true,
+   "I4": true,
+   "I5": true,
+   "by_hazard": {
+    "chain-deleted": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 60,
+     "D2_missed": 0,
+     "oracle_refused": 0,
+     "worlds": 60
+    },
+    "crlf-chain": {
+     "D0_false": 0,
+     "D0_missed": 36,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 36,
+     "worlds": 67
+    },
+    "diverge": {
+     "D0_false": 0,
+     "D0_missed": 61,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 61,
+     "worlds": 62
+    },
+    "invalid-utf8-byte": {
+     "D0_false": 0,
+     "D0_missed": 52,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 24,
+     "oracle_refused": 52,
+     "worlds": 54
+    },
+    "mirror-ahead": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 64,
+     "D2_missed": 0,
+     "oracle_refused": 0,
+     "worlds": 67
+    },
+    "mirror-corrupt-chain-behind": {
+     "D0_false": 0,
+     "D0_missed": 50,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 50,
+     "worlds": 51
+    },
+    "mirror-partial-tail": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 61,
+     "D2_missed": 0,
+     "oracle_refused": 0,
+     "worlds": 61
+    },
+    "none": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 0,
+     "worlds": 59
+    },
+    "rewind": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 55,
+     "D2_missed": 0,
+     "oracle_refused": 0,
+     "worlds": 57
+    },
+    "rewind-no-mirror-no-snapshot": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 0,
+     "worlds": 66
+    },
+    "rewind-no-mirror-snapshot-short": {
+     "D0_false": 0,
+     "D0_missed": 58,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 58,
+     "oracle_refused": 58,
+     "worlds": 60
+    },
+    "tamper-last": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 71,
+     "worlds": 73
+    },
+    "tamper-middle": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 65,
+     "worlds": 68
+    },
+    "torn-tail": {
+     "D0_false": 63,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 64,
+     "D2_missed": 0,
+     "oracle_refused": 2,
+     "worlds": 66
+    },
+    "torn-tail-mirror-behind": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 75,
+     "worlds": 75
+    },
+    "torn-tail-no-mirror": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 54,
+     "worlds": 54
+    }
+   },
+   "disagreements": {
+    "d0": 320,
+    "d1": 0,
+    "d2": 386
+   },
+   "distinct_conditions": 498,
+   "oracle_refused": 524,
+   "refusing_worlds": 524
+  },
+  "405": {
+   "I1": true,
+   "I2": true,
+   "I3": true,
+   "I4": true,
+   "I5": true,
+   "by_hazard": {
+    "chain-deleted": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 63,
+     "D2_missed": 0,
+     "oracle_refused": 0,
+     "worlds": 64
+    },
+    "crlf-chain": {
+     "D0_false": 0,
+     "D0_missed": 24,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 24,
+     "worlds": 55
+    },
+    "diverge": {
+     "D0_false": 0,
+     "D0_missed": 64,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 64,
+     "worlds": 65
+    },
+    "invalid-utf8-byte": {
+     "D0_false": 0,
+     "D0_missed": 54,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 28,
+     "oracle_refused": 54,
+     "worlds": 54
+    },
+    "mirror-ahead": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 57,
+     "D2_missed": 0,
+     "oracle_refused": 0,
+     "worlds": 59
+    },
+    "mirror-corrupt-chain-behind": {
+     "D0_false": 0,
+     "D0_missed": 61,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 61,
+     "worlds": 66
+    },
+    "mirror-partial-tail": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 74,
+     "D2_missed": 0,
+     "oracle_refused": 0,
+     "worlds": 74
+    },
+    "none": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 0,
+     "worlds": 57
+    },
+    "rewind": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 68,
+     "D2_missed": 0,
+     "oracle_refused": 0,
+     "worlds": 69
+    },
+    "rewind-no-mirror-no-snapshot": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 0,
+     "worlds": 64
+    },
+    "rewind-no-mirror-snapshot-short": {
+     "D0_false": 0,
+     "D0_missed": 66,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 66,
+     "oracle_refused": 66,
+     "worlds": 69
+    },
+    "tamper-last": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 61,
+     "worlds": 66
+    },
+    "tamper-middle": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 55,
+     "worlds": 58
+    },
+    "torn-tail": {
+     "D0_false": 57,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 57,
+     "D2_missed": 0,
+     "oracle_refused": 2,
+     "worlds": 59
+    },
+    "torn-tail-mirror-behind": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 51,
+     "worlds": 51
+    },
+    "torn-tail-no-mirror": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 70,
+     "worlds": 70
+    }
+   },
+   "disagreements": {
+    "d0": 326,
+    "d1": 0,
+    "d2": 413
+   },
+   "distinct_conditions": 486,
+   "oracle_refused": 508,
+   "refusing_worlds": 508
+  },
+  "7": {
+   "I1": true,
+   "I2": true,
+   "I3": true,
+   "I4": true,
+   "I5": true,
+   "by_hazard": {
+    "chain-deleted": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 59,
+     "D2_missed": 0,
+     "oracle_refused": 0,
+     "worlds": 59
+    },
+    "crlf-chain": {
+     "D0_false": 0,
+     "D0_missed": 25,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 25,
+     "worlds": 54
+    },
+    "diverge": {
+     "D0_false": 0,
+     "D0_missed": 58,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 58,
+     "worlds": 61
+    },
+    "invalid-utf8-byte": {
+     "D0_false": 0,
+     "D0_missed": 52,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 31,
+     "oracle_refused": 52,
+     "worlds": 55
+    },
+    "mirror-ahead": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 61,
+     "D2_missed": 0,
+     "oracle_refused": 0,
+     "worlds": 63
+    },
+    "mirror-corrupt-chain-behind": {
+     "D0_false": 0,
+     "D0_missed": 60,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 60,
+     "worlds": 63
+    },
+    "mirror-partial-tail": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 64,
+     "D2_missed": 0,
+     "oracle_refused": 0,
+     "worlds": 64
+    },
+    "none": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 0,
+     "worlds": 60
+    },
+    "rewind": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 60,
+     "D2_missed": 0,
+     "oracle_refused": 0,
+     "worlds": 60
+    },
+    "rewind-no-mirror-no-snapshot": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 0,
+     "worlds": 68
+    },
+    "rewind-no-mirror-snapshot-short": {
+     "D0_false": 0,
+     "D0_missed": 49,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 49,
+     "oracle_refused": 49,
+     "worlds": 55
+    },
+    "tamper-last": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 79,
+     "worlds": 83
+    },
+    "tamper-middle": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 65,
+     "worlds": 67
+    },
+    "torn-tail": {
+     "D0_false": 63,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 63,
+     "D2_missed": 0,
+     "oracle_refused": 2,
+     "worlds": 65
+    },
+    "torn-tail-mirror-behind": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 56,
+     "worlds": 56
+    },
+    "torn-tail-no-mirror": {
+     "D0_false": 0,
+     "D0_missed": 0,
+     "D1_false": 0,
+     "D1_missed": 0,
+     "D2_false": 0,
+     "D2_missed": 0,
+     "oracle_refused": 67,
+     "worlds": 67
+    }
+   },
+   "disagreements": {
+    "d0": 307,
+    "d1": 0,
+    "d2": 387
+   },
+   "distinct_conditions": 485,
+   "oracle_refused": 513,
+   "refusing_worlds": 513
+  }
+ },
+ "plant": null,
+ "seeds": [
+  20261028,
+  405,
+  7,
+  1028405
+ ]
+}
