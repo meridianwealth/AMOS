@@ -1078,6 +1078,18 @@ FAULT_CLASS: Dict[str, str] = {
     # the release gate's export and the code it reads disagree on whether a
     # repository exists
     "CL-425": "K05",
+    # a ruled build with no row (addenda 929, 932 28.A-C), opened from the
+    # ruling
+    "CL-426": "K09",
+    # a ruled build with no row (addenda 931, 932 28.B/C/E), opened from the
+    # ruling
+    "CL-427": "K09",
+    # a ruled build with no row (addenda 930, 932 28.D/F), opened from the
+    # ruling
+    "CL-428": "K09",
+    # a ruled build with no row (addendum 932 28.F iii-iv), opened from the
+    # ruling
+    "CL-429": "K09",
     # the paper-test decision log holds rows no paper run made: test rows and
     # run rows in one record (CL-378 polluter census)
     "CL-386": "K05",
