@@ -91986,3 +91986,43 @@ LEFTOVERS:
 SUITE: no full-suite run in this session (the baseline run was stopped when this session stood down from F119). Targeted: `tests/test_cl430_daily_join.py` 13 collected, 13 passed. The census and register checks on the committed tree are in the dated note below.
 
 FILES: `scripts/mc_cl430_daily_join.py`, `tests/test_cl430_daily_join.py`, `research/R-CL430-daily-join-arms.md`, `artifacts/mc_cl430_daily_join/` (the pre-registration, its sha1, three run records), `MILESTONE_LEDGER.md` (this addendum)
+
+## Addendum 957 — F35 R-CL413-1 RATIFIED by Hussain: a WHOLE ruling sentence is read as a ruling on its own id even when another sentence of the same RULINGS segment says something is self-resolved, provisional or owed; an id-less qualifier still refuses the segment; the reading binds only its own quote (session amos-assistant presenting prod-e0's provisional; 2026-10-28)
+
+**What was presented.** R-CL413-1, self-resolved and break-tested by prod-e0 under addendum 948 (build e8f48334, `ruling_record.whole_reading` and its three consumers; F35 CLOSED this day at ae5ddc7a). The reading: a whole ruling sentence rules its own id; the other sentences' ids are never read; a qualifier naming no id ("The second half is still owed.") refuses the whole segment; the reading binds only its own quote, never the addendum's first quote (CL-384's fallback, F111, unruled, untouched). Harm: 10 of 156 ruled segments refused by the old whole-segment reading; measured, 0 rows waited on the sitting and none could authorise an adopt, so the harm was prospective. Options: (1) as built; (2) keep the whole-segment refusal; (3) the naive sentence fix, which would read R-F21-2..6 and R-F91-8 (provisionals) and CL-342 (unruled) as ruled, and CL-15 inside R-CL-15. Break test: gate `scripts/mc_cl413_partial_scope.py` GREEN 8 of 8 on seeds 20261028, 413 and fresh 271028 with byte-identical reruns, five plants each RED; of five arms the only one admitting zero false ids (IDSEG 5,400, CLAUSE 13,200, no-guard 5,400; OLD refuses 4,200 held-out positives); on the ledger it newly admits exactly the 7 hand-labelled readings, is monotone on all 146 previously accepted, leaves open-row contradictions unchanged, and moves no ruling's addendum or quote (R-F21-1 stays 775's). Known gap, fail-closed: a partial word inside the ruled sentence itself still refuses (850's "replay owed", 722). Recommendation: (1).
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-CL413-1 RATIFIED as built; no code change. The register, the sitting and the adopt authority read rulings through `whole_reading`; CL-384's first-quote fallback remains F111's open question.
+
+LEFTOVERS: a partial word inside the ruled sentence itself still refuses the segment — `LIMIT — fail-closed by design, so re-word the sentence`
+LEFTOVERS: the addendum-first-quote fallback is untouched — `CL-384`
+
+RULINGS: R-CL413-1 RATIFIED by Hussain, *"yes"* (the whole-sentence ruling reading, as built); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 960 — F119 R-F119-1 RATIFIED by Hussain: the assistant session is bound to the integration checkout under the role "assistant" for the governance record only — MILESTONE_LEDGER.md, research/, FIX_DRILL.md, CLAUDE.md — and a commit under that role touching any other path is refused (session amos-assistant presenting prod-2f's provisional; 2026-10-28)
+
+**What was presented.** R-F119-1, self-resolved and break-tested by prod-2f under F119 / CL-428 (build ed56f6d1, `adaptive_apex/governance/session_binding.py`). Under §28.F(v) the shared tree takes no engineering commit once the last pre-amendment hand closes; the assistant's hand is pre-amendment, and the assistant writes the ledger, the presentation list and the drill from that tree daily. Options: (1) a `bound` row with role "assistant" tying amos-assistant to the integration checkout for the four governance paths only, any other path refused, pinned by `test_the_assistant_role_carries_no_code` and the gate's `assistant_paths` cell; (2) no role, the assistant in a worktree — refused on the measured fact that nothing lands from a worktree until CL-429 and the ledger would be the file that split; (3) an unbounded assistant exemption — refused as the hole 28.F closes. Break test: over 14 days every route commit by amos-assistant touched only those four paths; gate `mc_s28f_tree_binding` GREEN 5 of 5 at 1,000 worlds per seed against an oracle written from 28.F; three mutations RED, one only after the clone-bound row of R-GIT-4 §4 was added, found by mutating. Known gap: the binding is a row any session can write under one account (28.G); the bound-tree reader names a mismatch. Recommendation: (1).
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-F119-1 RATIFIED as built. When the assistant's last pre-amendment hand closes, amos-assistant runs `tools/assignments.py bind --session amos-assistant --role assistant --tree C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod --by amos-assistant --why "R-F119-1, addendum 960"`; from then the route refuses an assistant commit outside the four paths. No code change in this act.
+
+LEFTOVERS: the binding is a row any session can write under one account — `LIMIT — 28.G, detected by the bound-tree reader until the second identity`
+
+RULINGS: R-F119-1 RATIFIED by Hussain, *"yes"* (the assistant role bound to the integration checkout for the governance record only); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 961 — F119 R-F119-2 RATIFIED by Hussain: a hand dated ON the amendment's day (2026-10-28) with no tree counts as PRE-AMENDMENT; from 2026-10-29 a hand without a tree leaves its session unbound (session amos-assistant presenting prod-2f's provisional; 2026-10-28)
+
+**What was presented.** R-F119-2, self-resolved and break-tested by prod-2f under F119 / CL-428 (build ed56f6d1). §28.F took effect on 2026-10-28 (addendum 932) and the binding that records a session's tree on its hand landed the same evening; every hand of the day (F118, F119, the re-points of F35, F03, F116) carries no tree. Options: (1) a hand dated 2026-10-28 with no tree reads pre-amendment (its session finishes in the shared tree under 28.F(v)); from 2026-10-29 a hand without `--tree` leaves its session unbound, pinned by `test_a_post_amendment_hand_without_a_tree_leaves_the_session_unbound`; (2) today's hands are post-amendment and each session must be bound now — refused on the measured fact that nothing lands from a worktree until CL-429, which would stop F118 and F119; (3) no date rule. Break test: the amendment and the day's hands were one act (F119's own brief said "work in the shared tree"; 932's text says sessions handed before it finish where they are); the window is one day and closes by test; measured before wiring, all ten sessions that committed through the route this week read ALLOWED from the shared tree, each with an open pre-amendment hand, so the rollout stopped nobody. Known gap: from 2026-10-29 every hand needs a tree and nothing lands from a worktree until CL-429, so a hand made before CL-429 lands carries an explicit pre-amendment note as a stated exception. Recommendation: (1).
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-F119-2 RATIFIED as built; no code change. The assistant hands nothing with `--tree` until CL-429 lands; a hand made in that interval is recorded in the shared tree with the note "pre-CL-429, works in the shared tree under 28.F(v)" in its `--why`.
+
+LEFTOVERS: from 2026-10-29 a hand needs a tree but nothing lands from a worktree until CL-429 — `LIMIT — the assistant hands into the shared tree with a stated note until then`
+
+RULINGS: R-F119-2 RATIFIED by Hussain, *"yes"* (a hand dated 2026-10-28 with no tree is pre-amendment; the window closes 2026-10-29); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
