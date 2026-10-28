@@ -126,8 +126,16 @@ target.
 - The hooks sit in the project settings file a session can edit until R-LAW-3's managed file exists;
   `repo_watch` now fingerprints both files (HOOKS_CHANGED, SUSPECT).
 - The SessionStart matchers are the ruled three; `clear` and `fork` are not presented.
-- R-LAW-1's measurement — how often a session's first act cites a clause — needs the transcripts and is not
-  built.
+- R-LAW-1's measurement is read by `tools/agent_law.py week` from the transcripts, where Claude Code records
+  each SessionStart run as a `hook_success` attachment; "cites a clause" is the pre-registered token list in
+  that tool. The shell hook's own cost cannot be read there: a PreToolUse run that prints nothing leaves no
+  attachment (measured with the live probe below). `tools/agent_law.py refusals` lists the record for the
+  report-only week's adjudication.
+
+**The live probe, 2026-10-28.** After `.claude/settings.json` was written, one never-executed forbidden form
+(`true || Stop-Process -Name zz_f121_probe`) was run from this session: the hook fired without a restart, wrote
+ONE report-only row (`a0b0daae52b4-0`, rule `kill_by_image`), resolved the session's name from the registry,
+and let the call through. That row is the probe's, not a violation; the ladder never counts a REPORT row.
 
 **Agreement:** the three legs agree that a text reader can enforce the standing rules only as civil law —
 the documentation says a hook sees text and can block, the replay finds the rules broken 133 times in six
