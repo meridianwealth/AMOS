@@ -29,6 +29,13 @@ INVARIANTS (fixed before the first run):
      other pair is unchanged.
   Q4 SITTING: the set of rows `ruled_rows` retires is IDENTICAL under OLD and
      NEW — the fix moves quotes, never the queue.
+     RE-POINTED 2026-10-28 by R-F118-2's route (addendum 936) to the ruling
+     that made "identical" stale: R-CL413-1, RATIFIED in ledger addendum 957
+     (the whole-sentence ruling reading, built in e8f48334), and Hussain's
+     "yes" relayed by amos-assistant the same day to "prod-e0 verifies the
+     four unread ids and re-points the three gates". NEW may retire exactly
+     `RATIFIED_ADDS` beyond OLD, each a ruling of his read one by one against
+     its own addendum; anything else either way is RED, as before.
 """
 from __future__ import annotations
 
@@ -59,7 +66,7 @@ R24 = {
     "green": ["NEW binds each row's own quote on the real addenda (Q1)",
               "a quote-less segment with one quote in sight binds as before (Q2)",
               "43 of 49 historical pairs are unchanged (Q3)",
-              "the sitting retires exactly the same rows (Q4)"],
+              "the sitting retires exactly the same rows, plus the three R-CL413-1 admits (Q4)"],
     "same_path": "OLD and NEW read the same ledger text through the same functions; only the module differs",
     "seeds": {"fixed": list(FIXED_SEEDS), "fresh": "--seed N, any integer"},
 }
@@ -93,6 +100,15 @@ def arm_plants(OLD, led):
         out[f"{n} {row}"] = {"old": o and o["quote"], "new": w and w["quote"], "truth": truth,
                              "old_wrong": bool(o) and o["quote"] != truth, "new_right": bool(w) and w["quote"] == truth}
     return out
+
+
+#: The rows the ratified whole-sentence reading (R-CL413-1, addendum 957)
+#: retires that OLD did not, each verified against its addendum on 2026-10-28
+#: by session prod-e0: CL-02 (622, "remove it as a check but make sure it gets
+#: bought up when we set the real limit"), CL-03 (623, "adopt it."), CL-26
+#: (620, "adopt it"). A frozen list: the next ruling that moves the queue
+#: stales it again, and it is re-pointed the same way.
+RATIFIED_ADDS = ("CL-02", "CL-03", "CL-26")
 
 
 ANSWERS = ["yes", "no", "leave it", "adopt", "approved, both", "c", "A' and s1", "keep W", "accept"]
@@ -188,7 +204,8 @@ def run(seeds, worlds):
         t["own_right"] == t["own_total"] and t["refused_right"] == t["refused_total"]
         and t["fallback_same"] == t["fallback_total"] for t in synth.values())
     inv["Q3 history: every change is the segment's own quote"] = not hist["changed_not_own"]
-    inv["Q4 sitting: the same rows retired"] = not sit["only_old"] and not sit["only_new"]
+    inv["Q4 sitting: the same rows retired"] = (
+        not sit["only_old"] and tuple(sit["only_new"]) == RATIFIED_ADDS)
     return {"gate": "mc_cl382_ruling_quote", "seeds": list(seeds), "R24": R24, "invariants": inv,
             "plants": plants, "synth": synth, "history": hist, "sitting": sit,
             "verdict": ("GREEN" if all(inv.values()) else "RED") + f" ({sum(inv.values())} of {len(inv)} invariants)"}
