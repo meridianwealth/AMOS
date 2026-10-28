@@ -1939,6 +1939,10 @@ CL_DISPOSITION: dict = {
     # self-declared proof commit off HEAD as evidence, never as a lost
     # landing, and still owes a landed commit (aa920f55)
     "420": "CR-SESSION-ACCOUNTABILITY",
+    # F116 (2026-10-28, prod-7a, addendum 955): CL-405 FIXED - the receipt
+    # chain's next append is read by the append's own decision without
+    # executing it, and a P1 pages while it would be refused (7dc222f2)
+    "405": "CR-RECEIPT-CHAIN-WATCH",
     # F105 MONEY-PATH-ROOT-ANCHOR (2026-10-23, prod-8a, addendum 865): the
     # money path's singletons resolve under the code's own live root, an order
     # goes out only from the machine's registered live root, paper is its own

@@ -1137,6 +1137,13 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # prod-7a's F116 / CL-405 vault fold script (2026-10-28). Read before declaring:
+    # its one write is the vault register 05-build/open-items.md through
+    # durable_replace.write_bytes; "artifacts" appears only inside the row text.
+    'tools/fold_pending/F116_apply_fold.py': {
+        'DR.write_bytes(str(path), built.encode("utf-8"))          # temp, flush, replace (F52)':
+            "the vault register, written whole and replaced durably; never under artifacts/",
+    },
     # prod-2f's F119 / CL-426 + CL-427 (2026-10-28). Read before declaring:
     # the gate's two sites write a scratch repository's tracked file and its
     # carried set inside the world's own tempfile.mkdtemp root (`_repo`,
