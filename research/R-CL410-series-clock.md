@@ -104,7 +104,7 @@ because its source was read.
   from 2,269 dates to 148, starting 2025-06-30, and on 148 dates with a stress subset
   of about 15 both columns are noise. So adopting the reader for sizing is not only a
   ruling on which dates (CL-416) but also needs a per-pair intersection, or the own
-  17:00 New York candle; the gate's live record carries both tables.
+  17:00 New York candle; ~~the gate's live record carries both tables.~~ *(struck 2026-10-28, see the dated note at the end)*
 
 ## 4. Simulated (pre-registered; the deciding run is seed 271027)
 
@@ -191,3 +191,5 @@ legs' clocks are known, so the anchor was dropped rather than trusted.
 * No decision path calls `align`: ERC sizing and the seam repair are CL-416 (a ruling);
   g4 is F02 / CL-409 (prod-49).
 * The reader explains no UNRELATED pair; which file is wrong is CL-415's.
+
+*Dated correction, 2026-10-28 (session prod-8a, found answering amos-assistant on CL-416's option c):* the struck clause in §3 read as if the gate's live record carried a table for the own 17:00 New York candle. It does not. The live sizing leg in `artifacts/mc_cl410_series_clock/run_seed271027.json` has two tables, `naive_full` / `naive_same_dates` and `aligned`, and no simulation arm J0-J4 reads a candle. What IS measured is the vendor daily against a 17:00 New York day: the reader's own anchor, compounded from the series' 1h bars (not `series/fx_candle.py`'s file). The candle as the series a sizer or the seam repair would read is UNMEASURED; J2's residual attenuation (0.922 of rho on S-OFF) is the only figure bearing on the gap it would close.
