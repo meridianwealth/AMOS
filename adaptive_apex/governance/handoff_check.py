@@ -67,7 +67,7 @@ from adaptive_apex.governance import assignments as AS
 from adaptive_apex.governance import proof_commits as PC
 
 REPO = Path(__file__).resolve().parents[2]
-CHECKS = ("R", "B", "T", "A", "L", "H")
+CHECKS = ("R", "B", "T", "A", "L", "H", "G")
 _HEADING = re.compile(r"^## Addendum (\d+)\b(.*)$", re.M)
 _DATE = re.compile(r"\((\d{4}-\d{2}-\d{2})\)\s*$")
 _HEX = re.compile(r"(?<![0-9a-fA-F])([0-9a-f]{7,40})(?![0-9a-fA-F])")
@@ -982,6 +982,116 @@ def _check_tests(files, sel, c, a, *, repo, at_head_f, tests_f, exists_f, open_r
                               for n, x in excused.items()) + note)
 
 
+# ------------------------------------------------ G: the fold's gates (CL-421)
+#: F118 / CL-421, RULED by Hussain (ledger addendum 937): the fold's close
+#: reruns `release_gates.select`'s selection for the fold's changed paths on the
+#: fold's commit and on its base. RED on both is NAMED with its fault id and
+#: never blocks; RED on the fold and GREEN on the base blocks the close as the
+#: fold's own regression. Run at `--close` only: the nightly and `--closed`
+#: call `verify` for every cluster, and G reads None there (not run, not a pass).
+#: `research/R-CL421-fold-close-gates.md` carries the design and its break test.
+_SESSION_TRAILER = "Commit-Session"
+
+
+def fold_commits(session: str, since: str, repo: Path = REPO) -> List[str]:
+    """The fold's own commits, newest first: every commit since the hand whose
+    `Commit-Session` trailer names the session (the commit route stamps it)."""
+    out = git("log", f"--since={since} 00:00", "--first-parent",
+              f"--format=%H%x00%(trailers:key={_SESSION_TRAILER},valueonly)", "HEAD",
+              repo=repo).stdout
+    keep = []
+    for line in out.split("\n"):
+        if "\x00" in line:
+            sha, who = line.split("\x00", 1)
+            if who.strip() == session:
+                keep.append(sha.strip())
+    return keep
+
+
+def fold_range(session: str, since: str, repo: Path = REPO) -> dict:
+    """{commits, changed, base, head}: the union of the fold's changed paths, the
+    first parent of its oldest commit, and HEAD."""
+    commits = fold_commits(session, since, repo)
+    changed: set = set()
+    for c in commits:
+        changed |= set(git("show", "--name-only", "--format=", c, repo=repo).stdout.split())
+    base = (git("rev-parse", f"{commits[-1]}^", repo=repo).stdout.strip()
+            if commits else None)
+    return {"commits": commits, "changed": sorted(changed), "base": base,
+            "head": head_commit(repo)}
+
+
+def _owning_fault(gate: str, rows: Dict[str, str]) -> Optional[str]:
+    stem = Path(gate).stem
+    hits = sorted(cid for cid, text in rows.items() if stem in text)
+    return ", ".join(hits) if hits else None
+
+
+def read_fold_gates(selected: Iterable[str], head: Dict[str, dict], base: Dict[str, dict],
+                    rows: Dict[str, str]) -> Tuple[bool, str, dict]:
+    """The ruled reading. A gate absent at base (new in the fold) is read at
+    head alone. Never a pass on a gate whose head result is missing."""
+    from adaptive_apex.governance import release_gates as RG
+    selected = sorted(selected)
+    blocks, named, ok = [], [], []
+    for g in selected:
+        h = (head.get(g) or {}).get("verdict")
+        b = (base.get(g) or {}).get("verdict")
+        absent_at_base = b == RG.ERROR and "absent" in str((base.get(g) or {}).get("why", ""))
+        if h is None:
+            blocks.append(f"{g}: no result at the fold's head")
+        elif h not in RG.FAILING:
+            ok.append(g)
+        elif b in RG.FAILING and not absent_at_base:
+            fid = _owning_fault(g, rows)
+            named.append(f"{g} ({h} at base and head; {fid or 'NO fault row names it'})")
+        else:
+            at_base = "new in the fold" if absent_at_base or b is None else b
+            blocks.append(f"{g}: {h} at the fold's head, {at_base} at its base")
+    detail = {"blocks": blocks, "named": named, "green": ok}
+    why = (f"{len(ok)} of {len(selected)} selected gate(s) pass at the fold's head"
+           + (f"; RED before the fold, named: {'; '.join(named)}" if named else "")
+           + (f"; the FOLD'S OWN regression: {'; '.join(blocks)}" if blocks else ""))
+    return (not blocks, why, detail)
+
+
+def run_fold_gates(rng: dict, selection: dict, on: str, repo: Path = REPO) -> Tuple[dict, dict]:
+    """Each side in its OWN hermetic export over its OWN estate copy, history
+    carried (CL-425), never the live tree; the live repository is watched."""
+    import datetime as _dt
+    from adaptive_apex.governance import release_gates as RG
+    from adaptive_apex.governance import repo_watch
+    from adaptive_apex.governance import sealed_suite as SS
+    rt = _tools_module("release")
+    out = {}
+    with repo_watch.watched("fold_close_gates", repo):
+        for side in ("head", "base"):
+            commit = rng[side]
+            where = rt._hermetic_release(commit, _dt.date.fromisoformat(on), with_artifacts=True)
+            SS.carry_history(repo, where, commit)
+            out[side] = RG.run_gates(where, selection, python=sys.executable, on=on)
+    return out["head"], out["base"]
+
+
+def check_gates(a, *, repo: Path = REPO, on: Optional[str] = None, gates_f=None,
+                rows_f=None, range_f=None, index_f=None) -> Tuple[bool, str, dict]:
+    """Check G for the current assignment `a`."""
+    import datetime as _dt
+    from adaptive_apex.governance import release_gates as RG
+    rng = (range_f or (lambda s, d: fold_range(s, d, repo)))(a.session, a.handed_on)
+    if not rng["commits"]:
+        return (False, f"no commit by {a.session} since the hand ({a.handed_on}): "
+                       "no fold to rerun the gates of", {"range": rng})
+    sel = RG.select(rng["changed"], (index_f or (lambda: RG.gate_index(repo)))())
+    if not sel["gates"]:
+        return (True, f"no gate is selected by the fold's {len(rng['changed'])} changed "
+                      "path(s): nothing to rerun", {"range": rng, "selection": sel})
+    on = on or _dt.date.today().isoformat()
+    head, base = (gates_f or (lambda r, s, d: run_fold_gates(r, s, d, repo)))(rng, sel, on)
+    ok, why, detail = read_fold_gates(sel["gates"], head, base, (rows_f or open_fault_rows)())
+    return (ok, why, {"range": rng, "selection": sel, **detail})
+
+
 # ------------------------------------------------------------------ verify
 def verify(cluster: str, *, root=None, repo: Path = REPO,
            state=None, clusters: Optional[Dict[str, object]] = None,
@@ -992,7 +1102,7 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
            at_head_f=None, tests_f=None, select_f=None, head: Optional[str] = None,
            run_tests: bool = True, exists_f=None, open_rows_f=None,
            head_rerun_f=None, claims_f=None, head_text_f=None, work_text_f=None,
-           head_run_f=None) -> dict:
+           head_run_f=None, run_gates: bool = False, gates_f=None, rows_f=None) -> dict:
     """The six checks for `cluster`'s CURRENT assignment. Returns
     {passed, missing, checks: {X: (ok, detail)}, session, head, tests}."""
     state = state if state is not None else AS.load(root)
@@ -1082,10 +1192,17 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
         checks["T"] = (ok_t, f"{why_t}; read LIVE, out of git by ruling (CL-167, CL-400): "
                              f"{', '.join(stores)}")
     out["live_stores"] = stores
+    # CL-421: G runs at --close only; None is "not run", never a pass
+    if run_gates:
+        g_ok, g_why, out["gates"] = check_gates(a, repo=repo, gates_f=gates_f, rows_f=rows_f)
+        checks["G"] = (g_ok, g_why)
+    else:
+        checks["G"] = (None, "not run: the fold's gate rerun runs at --close only (CL-421)")
     out["excused"] = excused
     out["reds"] = reds                              # CL-337: {node id: reading}
     out["checks"] = {k: checks[k] for k in CHECKS}
-    out["missing"] = [f"{k}: {checks[k][1]}" for k in CHECKS if not checks[k][0]]
+    out["missing"] = [f"{k}: {checks[k][1]}" for k in CHECKS
+                      if not checks[k][0] and not (k == "G" and checks[k][0] is None)]
     out["passed"] = not out["missing"]
     return out
 
@@ -1094,7 +1211,8 @@ def render(v: dict) -> List[str]:
     lines = [f"HANDOFF CHECK {v['cluster']} (session {v.get('session')}, HEAD {v.get('head')}): "
              + ("PASS" if v["passed"] else "FAIL")]
     for k, (ok, why) in (v.get("checks") or {}).items():
-        lines.append(f"  {'ok ' if ok else 'BAD'} {k}  {why}")
+        mark = "-- " if (k == "G" and ok is None) else ("ok " if ok else "BAD")   # CL-421
+        lines.append(f"  {mark} {k}  {why}")
     for m in ([] if v.get("checks") else v.get("missing") or []):
         lines.append(f"  BAD {m}")
     return lines

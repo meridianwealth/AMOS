@@ -59,7 +59,9 @@ def main(argv=None) -> int:
         return 1 if bad else 0
     if not a.cluster:
         ap.error("name a cluster, or --closed")
-    v = HC.verify(a.cluster, state=state, run_tests=not a.no_tests)
+    # CL-421 (addendum 937): the fold's gates are rerun at --close only
+    v = HC.verify(a.cluster, state=state, run_tests=not a.no_tests,
+                  run_gates=bool(a.close) and not a.no_tests)
     print(json.dumps(v, indent=1, default=str) if a.json else "\n".join(HC.render(v)))
     if a.close:
         cur = AS.current(a.cluster, state=state)
