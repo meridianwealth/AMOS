@@ -1173,6 +1173,9 @@ FAULT_CLASS: Dict[str, str] = {
     # RED and a plant cannot fire
     "CL-443": "K05",
     "CL-444": "K05",
+    # the code accepted a wider set of verdicts than the ruling it implements
+    # names
+    "CL-445": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
