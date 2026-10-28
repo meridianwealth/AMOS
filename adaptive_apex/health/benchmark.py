@@ -1176,6 +1176,12 @@ FAULT_CLASS: Dict[str, str] = {
     # the code accepted a wider set of verdicts than the ruling it implements
     # names
     "CL-445": "K05",
+    # a ruled build with no row (addendum 940), opened from the ruling
+    "CL-446": "K09",
+    # a ruled build with no row (addendum 941), opened from the ruling
+    "CL-447": "K09",
+    # a ruled build with no row (addendum 943), opened from the ruling
+    "CL-448": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

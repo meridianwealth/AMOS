@@ -1403,6 +1403,14 @@ CLUSTERS = (
         tier=2,
         note="found 2026-10-28 by F119 / CL-427 (prod-2f) while choosing where the daily promotion attempt runs DECLINED PROPOSALS at intake — F107-CODE-IDENTITY: F107 records WHICH CODE wrote a receipt; this is how LONG the run that writes them takes against its scheduler's limit, a different mechanism sharing run_health_checker.py only; F58-TRACKED-LIVE-STORES: F58 moves live stores out of git; this is the nightly's runtime against its task limit, sharing run_health_checker.py only; F66-ARTIFACT-RECORDS-UNGUARDED: F66 guards records under artifacts/; this is the scheduler cutting the nightly's process, sharing run_health_checker.py only.",
     ),
+    Cluster(
+        key="F121-AGENT-LAW-HOOKS",
+        mechanism="the standing rules and the session's binding are presented by a Claude Code SessionStart hook and enforced at the shell by a PreToolUse hook that records (one report-only week, then refuses) each forbidden form into a locked refusal record, on which alone a four-rung sanction ladder acts (R-LAW-1, R-LAW-2, R-LAW-4)",
+        rows=("446", "447", "448"),
+        files=("tools/hooks/session_start.py", "tools/hooks/pre_tool_use.py", "adaptive_apex/governance/shell_law.py", "adaptive_apex/governance/sanction_ladder.py", ".claude/settings.json"),
+        tier=1,
+        note="handed by Hussain to adaptive-apex-oneclick-prod-2f as one cluster, relayed by amos-assistant 2026-10-28; settings wiring confirmed by Hussain at prod-2f's terminal DECLINED PROPOSALS at intake — F119-S28-RELEASE-FLOW: F119 binds a session to a tree and refuses landings at the commit route; this row is a Claude Code hook that presents clauses at session start, a different chokepoint (the harness, not git); F35-SITTING-RULING-ROUTE: F35 routes Hussain's rulings from the ledger to register cells; this row prints governing clauses into a session's context and records nothing about rulings; F91-SESSION-ACCOUNTABILITY: F91 attributes commits and closes hand-offs after the act; this cluster acts BEFORE the act at the shell, through Claude Code hooks, and Hussain handed the two hooks and the ladder as one cluster.",
+    ),
 )
 
 
