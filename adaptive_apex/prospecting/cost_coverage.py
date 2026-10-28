@@ -248,6 +248,88 @@ class RowCoverage:
         return False
 
 
+#: CL-439 (RULED by Hussain, ledger addendum 970, option 3, "yes"): the traded
+#: majors the kappa collector measures are measured from their own book too,
+#: and a read of one is EVIDENCE until a second read on a LATER day agrees
+#: within the record's own band (`second_read`). The registry still outranks a
+#: measured block, so BTC-USD stays registry-priced.
+SECOND_READ_REQUIRED = frozenset({("BTC-USD", "kraken"), ("ETH-USD", "kraken"),
+                                  ("SOL-USD", "kraken")})
+
+#: The rows the creation loop and the measurer add for them (the targeting
+#: table is the fabric's prospects, which never held a traded major).
+TRADED_MAJOR_ROWS = tuple({"instrument": i, "venue": v, "asset_class": "crypto"}
+                          for i, v in sorted(SECOND_READ_REQUIRED))
+
+
+def _num(v):
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return f if f == f else None
+
+
+def second_read(measured_rows: Sequence[dict], instrument: str, venue: str, *,
+                as_of: date) -> Tuple[Optional[dict], str]:
+    """CL-439's gate on a traded major's measured cost: the newest read dated on
+    or before `as_of`, IF an earlier read on a strictly earlier day agrees with
+    it; else None, with the sentence saying why it is evidence only.
+
+    Two reads AGREE when they were taken under the same fee tier and their
+    all-in round trips differ by no more than the BAND. The band is the larger
+    of the two records' own spread half-widths (`quoted_spread_width_bps`,
+    where resolved) and ONE TICK of each read (`tick_size_bps`, the venue's
+    price increment at that read's mid). **The tick is R-CL439-1, self-resolved
+    and PROVISIONAL**: `fold_samples` declares a width ABSENT when every sample
+    is identical, which on a one-tick major book is the normal case, so the
+    literal band could never be resolved and the ruling would stay inert; a
+    book cannot be read finer than its tick, so a difference inside one tick is
+    not a disagreement the measurement can show. A record with neither a width
+    nor a tick has no band and cannot agree. Pure; reads no clock."""
+    cutoff = as_of.isoformat()
+    mine = sorted((r for r in measured_rows or ()
+                   if str(r.get("instrument", "")) == instrument
+                   and str(r.get("venue", "")) == venue
+                   and str(r.get("run_on") or "") and str(r.get("run_on")) <= cutoff),
+                  key=lambda r: str(r.get("run_on")))
+    if not mine:
+        return None, "no read on record"
+    new = mine[-1]
+    on = str(new.get("run_on"))
+    earlier = [r for r in mine if str(r.get("run_on")) < on]
+    head = (f"EVIDENCE ONLY (CL-439, ledger addendum 970): read on {on}, all-in "
+            f"{_num(new.get('all_in_round_trip_bps'))} bps; ")
+    if not earlier:
+        return None, head + ("charged only once a second read on a LATER day "
+                             "agrees within the record's own band")
+    prev = earlier[-1]
+    a, b = _num(prev.get("all_in_round_trip_bps")), _num(new.get("all_in_round_trip_bps"))
+    if a is None or b is None:
+        return None, head + "a read carries no all-in figure, so nothing can agree"
+    t_new = (new.get("fee_tier") or {}) if isinstance(new.get("fee_tier"), dict) else {}
+    t_old = (prev.get("fee_tier") or {}) if isinstance(prev.get("fee_tier"), dict) else {}
+    if _num(t_new.get("taker_bps")) != _num(t_old.get("taker_bps")):
+        return None, head + (f"the fee tier moved between {prev.get('run_on')} "
+                             f"(taker {t_old.get('taker_bps')}) and {on} (taker "
+                             f"{t_new.get('taker_bps')}): the reads do not agree")
+    bands = [x for x in (_num(prev.get("quoted_spread_width_bps")),
+                         _num(new.get("quoted_spread_width_bps")),
+                         _num(prev.get("tick_size_bps")),
+                         _num(new.get("tick_size_bps"))) if x is not None]
+    if not bands:
+        return None, head + ("neither read resolves a band (no differing samples, "
+                             "no tick recorded): agreement cannot be shown")
+    band, diff = max(bands), abs(b - a)
+    if diff <= band:
+        return new, (f"CONFIRMED by a second read (CL-439, ledger addendum 970): "
+                     f"{prev.get('run_on')} {a:.4f} and {on} {b:.4f} bps agree "
+                     f"within the band {band:.4f} bps (R-CL439-1: the larger of "
+                     f"the records' half-widths and one tick)")
+    return None, head + (f"the read of {prev.get('run_on')} ({a:.4f} bps) differs "
+                         f"by {diff:.4f} bps, outside the band {band:.4f} bps")
+
+
 def measured_index(measured_rows: Sequence[dict], *, as_of: date
                    ) -> Dict[Tuple[str, str], dict]:
     """(instrument, venue) -> the NEWEST measured row dated on or before
@@ -344,6 +426,15 @@ def coverage_for(rows: Sequence[dict], *, as_of: date,
                                    + sell_band.worst_case_floor_bps)
         except CostScheduleAbsent as exc:
             m = measured.get((inst, venue))
+            if m is not None and (inst, venue) in SECOND_READ_REQUIRED:
+                # CL-439: a traded major's read is EVIDENCE until a second read
+                # on a later day agrees; until then no measured figure is
+                # published and creation charges what it charged before.
+                m, why = second_read(measured_rows or (), inst, venue, as_of=as_of)
+                if m is None:
+                    out.append(RowCoverage(inst, venue, cls, ABSENT,
+                                           reason=why + f". Registry said: {exc}"))
+                    continue
             if m is not None:
                 # A wrong TYPE here must not lose the other 119 rows. `or {}`
                 # covered absent and None; it did not cover a string, which

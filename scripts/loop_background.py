@@ -595,6 +595,17 @@ def cost_blocks_for(as_of):
         except Exception as _fx_exc:
             fx_error = f"{type(_fx_exc).__name__}: {_fx_exc}"
             rows = list(rows)
+        # CL-439 (RULED, ledger addendum 970): the traded majors are not the
+        # fabric's prospects, so no row named them and no block was ever
+        # published for them. They travel the same path; a read is EVIDENCE
+        # (an ABSENT block saying so) until a second read on a later day
+        # agrees, and the registry still outranks it, so BTC-USD stays
+        # registry-priced. A row the table already holds is not duplicated.
+        from adaptive_apex.prospecting.cost_coverage import TRADED_MAJOR_ROWS
+        _have = {(r.get("instrument"), r.get("venue")) for r in rows}
+        _added = [dict(r) for r in TRADED_MAJOR_ROWS
+                  if (r["instrument"], r["venue"]) not in _have]
+        rows = rows + _added
         measured = []
         if store.exists():
             with open(store, encoding="utf-8") as fh:
@@ -613,6 +624,14 @@ def cost_blocks_for(as_of):
         # venue arbitrarily. A cost silently taken from the wrong venue is worse
         # than no cost, because no cost is declared.
         blocks.update(_key_and_reconcile(rows, published))
+        # A major the REGISTRY prices (BTC-USD) is priced by creation's own
+        # registry step through T2's oracle (`cell_cost`), which is the one
+        # source; a second, fee-only block for it here would be a second
+        # figure for the same cost (R-002's shape), so none is published.
+        from adaptive_apex.prospecting.cost_coverage import REGISTRY as _REG
+        for _r in _added:
+            if (blocks.get(_r["instrument"]) or {}).get("source") == _REG:
+                del blocks[_r["instrument"]]
     except Exception as exc:
         # A missing or unreadable store must not stop creation. Every cell then
         # falls back to the per-class interim.

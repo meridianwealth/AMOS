@@ -13,6 +13,15 @@ The FEE TIER is read once per run from Kraken's private `TradeVolume` (read-only
 key) and stamped on every row, because a venue fee is a function of the
 account's standing and a figure is only true of the tier it was measured under.
 
+CL-439 (RULED by Hussain, ledger addendum 970, option 3): the TRADED MAJORS
+(`cost_coverage.TRADED_MAJOR_ROWS`, the pairs the kappa collector measures) are
+measured too, read-only, and `--majors-only` measures nothing else. A major's
+pair name is the venue's own (`venue_fee_measure.KRAKEN_PAIRS`: Kraken spells
+bitcoin XBT, which the base-asset map cannot find), and every row records
+`tick_size_bps`, the pair's price increment at the read's mid - the floor of
+the band a second read is compared within (`cost_coverage.second_read`). A
+read of a major is EVIDENCE until a second read on a LATER day agrees.
+
 Writes one row per instrument per sample to its own ledger. **Registration into
 `cost_registry` is NOT done here** — that is a cost act with its own evidence and
 ruling, and this produces the evidence for it.
@@ -35,6 +44,7 @@ from adaptive_apex.execution.per_instrument_cost import (
     FeeTier, PerInstrumentMisuse, SIZE_GRID_USD, measure_instrument,
 )
 from adaptive_apex.execution import venue_fee_measure as vfm       # noqa: E402
+from adaptive_apex.prospecting.cost_coverage import TRADED_MAJOR_ROWS  # noqa: E402
 
 OUT = os.path.join("data", "health", "per_instrument_cost.jsonl")
 TARGETS = os.path.join("data", "prospecting", "targeting_table.json")
@@ -64,7 +74,29 @@ def kraken_usd_pairs() -> dict:
         alt = str(v.get("altname", ""))
         if alt.endswith("USD"):
             out[alt[:-3].upper()] = name
+        TICKS[name] = _tick(v.get("tick_size"))
     return out
+
+
+#: pair name -> the venue's price increment (`AssetPairs` `tick_size`), filled
+#: by `kraken_usd_pairs`. None where the venue states none.
+TICKS: dict = {}
+
+
+def _tick(v):
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return f if f > 0 else None
+
+
+def tick_size_bps(tick, bids, asks):
+    """One tick as bps of the read's mid, or None without a tick or a book."""
+    if not tick or not bids or not asks:
+        return None
+    mid = (float(bids[0][0]) + float(asks[0][0])) / 2.0
+    return tick / mid * 1e4 if mid > 0 else None
 
 
 def read_tiers(instruments, run_on: str) -> dict:
@@ -102,12 +134,19 @@ def main(argv=None) -> int:
     p.add_argument("--interval-s", type=float, default=1.2)
     p.add_argument("--limit", type=int, default=0, help="0 = all targeted")
     p.add_argument("--out", default=OUT)
+    p.add_argument("--majors-only", action="store_true",
+                   help="CL-439: measure only the traded majors")
     a = p.parse_args(argv)
 
-    targets = json.load(open(TARGETS, encoding="utf-8"))["rows"]
-    crypto = [r["instrument"] for r in targets if r["asset_class"] == "crypto"]
-    if a.limit:
-        crypto = crypto[:a.limit]
+    majors = [r["instrument"] for r in TRADED_MAJOR_ROWS]
+    if a.majors_only:
+        crypto = list(majors)
+    else:
+        targets = json.load(open(TARGETS, encoding="utf-8"))["rows"]
+        crypto = [r["instrument"] for r in targets if r["asset_class"] == "crypto"]
+        if a.limit:
+            crypto = crypto[:a.limit]
+        crypto += [m for m in majors if m not in crypto]
 
     tiers = read_tiers(crypto, a.on)
     by_rate = {}
@@ -127,7 +166,7 @@ def main(argv=None) -> int:
     rows, absent, failed = [], [], []
     for i, inst in enumerate(crypto, 1):
         base = inst.replace("-USD", "").upper()
-        pair = pairs.get(base)
+        pair = vfm.KRAKEN_PAIRS.get(inst) or pairs.get(base)
         if not pair:
             absent.append(inst)
             continue
@@ -142,6 +181,7 @@ def main(argv=None) -> int:
                 rec = measure_instrument(
                     instrument=inst, venue_pair=pair, bids=b["bids"],
                     asks=b["asks"], tier=tier, run_on=a.on)
+                rec["tick_size_bps"] = tick_size_bps(TICKS.get(pair), b["bids"], b["asks"])
                 samples.append(rec)
                 spreads.append(rec["quoted_spread_bps"])
             except Exception as e:                   # noqa: BLE001
