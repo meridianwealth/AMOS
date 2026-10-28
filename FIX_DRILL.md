@@ -183,3 +183,14 @@ built as F91 / CL-305, `research/R-F91-session-accountability.md`).*
 
    This is `HC.governance.assignments`, born in shadow. The per-session
    scoreboard is `tools/assignments.py scoreboard` and the bot's `/scoreboard`.
+
+*Dated note, 2026-10-28 (ARCH-06 §28.F, ruled by Hussain in ledger addendum
+932 — ONE SESSION, ONE TREE):* before step 1 of every build, a session handed
+from this date works in its OWN plain git worktree with no link onto the live
+stores, claims from that tree, and lands from that tree; the hand recorded the
+tree, and the commit and claim routes will refuse any other tree once their
+refusals are built (until then the refusal is a duty and a refused act is
+recorded in the addendum). Read §28.F in the vault's §28 note before claiming.
+A worktree is removed only through the estate's one tool, never by the plain
+git command. Sessions handed before 2026-10-28 finish in the shared tree, each
+by name.

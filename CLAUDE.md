@@ -1400,3 +1400,24 @@ a member the fold cannot place reads cause `clock` with its reason, never
 | Question | Where the answer lives |
 |---|---|
 | **How does g4 pair an intraday or resampled candidate with a daily held book, and what does it hold rather than pair?** | `adaptive_apex/research/g4_clock.py` — Hayashi and Yoshida's overlap rule with one leg daily: each member date's window runs from its previous trading day's ruled close to its own (CL-410's reader supplies both), and the candidate's bars are summed into it; a date whose previous trading day is absent is HELD (a holiday and a dropped date look alike), a window boundary inside a bar is held, and a 4h/8h block is split into hourly P&L only where the rule's positions reproduce every block, else held. **Until CL-410's reader is importable every member reads `clock`, named** — the record is honest and the measurement waits. A DAILY candidate goes through the reader too once it imports (`daily_join_on`; `DAILY_JOIN_POLICY` reverts it in one word, R-CL409-1, provisional); g4 records and gates nothing. The gate is `scripts/mc_cl409_g4_intraday.py`; read `research/R-CL409-g4-intraday.md` before trusting a fold: the first cut at UTC midnight was wrong for FX and ASX by measurement, and two pre-registered criteria read false |
+
+*Dated addition, 2026-10-28 (append, not a table edit; ARCH-06 §28 AMENDED to
+v1.7 by Hussain, ledger addendum 932):* the version pin under **What governs**
+above reads "ARCH-06 v1.6"; **it is v1.7 from this date** — the pin is a
+deliberate governance act, which is why it is corrected here by dated note and
+not rewritten. One pointer, per this file's rules, and a standing-rule
+extension.
+
+| Question | Where the answer lives |
+|---|---|
+| **Which commit may a release be built from, who promotes it, which tree may THIS session commit from, and what is refused versus only detected?** | ARCH-06 §28 [AMENDED v1.7] in the vault's architecture note for §28 — three lines (working, live-ready, current release), the promotion gate, promotion as bounded A3 with adoption reserved (F109), the session-start duty, the cadence, ONE SESSION ONE TREE (binding on the board, refusals by the commit and claim routes, detection by the nightly, removal through one tool, the migration of sessions handed before the ruling), and prevention BLOCKED on the second identity. The evidence is `research/R-GIT-MULTI-AGENT-AND-LIVE-PROMOTION.md` and `research/R-GIT-4-WORKTREE-SESSION-BINDING.md`; the ruling is addendum 932. The promotion tool, the board's tree field, the routes' refusals and the worktree tool are NOT YET BUILT: until they land the clause binds as a duty, and the assistant records the line and the tree on every hand |
+
+**Standing rule, extended (ARCH-06 §28.F(iv), ruled 2026-10-28):** in this
+estate, never remove a git worktree with the plain git command. It deletes
+through any junction it finds, forced or not — measured in
+`research/R-GIT-4-WORKTREE-SESSION-BINDING.md` §1.2, E6 — and a worktree of
+this repository is removed only through the estate's one tool once it exists;
+until then, unlink every junction first and say so in your addendum. A worktree
+of this repository carries NO link onto the live stores: the same note's E1
+measured a checkout in a junctioned worktree rewriting the live tree's tracked
+files.
