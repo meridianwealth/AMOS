@@ -92026,3 +92026,46 @@ LEFTOVERS: from 2026-10-29 a hand needs a tree but nothing lands from a worktree
 
 RULINGS: R-F119-2 RATIFIED by Hussain, *"yes"* (a hand dated 2026-10-28 with no tree is pre-amendment; the window closes 2026-10-29); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 962 — F03 R-CL415-1 RATIFIED by Hussain: the sibling-identity reader's fold stands FIXED with its gate RED on one pre-registered real-data criterion (L1), the check in SHADOW, the criterion not redefined (session amos-assistant presenting prod-c5's provisional; 2026-10-28)
+
+**What was presented.** R-CL415-1, self-resolved and break-tested by prod-c5 under addendum 958 (build f1b5f554, `adaptive_apex/series/sibling_identity.py`, gate `scripts/mc_cl415_sibling_identity.py`). L1 allows at most 1 contradicted quarter in 20 per clean symbol; AHCHY.US (an ADR) has 1 in 19; over all clean symbols 3 false-alarm quarters in 18,162 (0.017%). Options: (1) stand, the check SHADOW, the criterion not redefined; (2) reopen for a statistic with zero real-data false alarms. Break test: the check refuses nothing; the same false alarm already blocks promotion to a refusing check under CL-39 sub-ruling 1 (zero clean false alarms); every simulated invariant holds on four seeds including fresh 281028 (0 false alarms in 21,200 one-instrument quarters, collisions 100%, 96-97% at a 2× level, partial collisions located exactly, 20 of 20 plants RED, twin GREEN); the criterion was not redefined to pass AHCHY. Known gaps: daily-vs-1h only, so tracking equities are unseen; a collision correlated 0.6 or more within ln 3 is caught in about 77% of quarters; the venue snapshot covers crypto only. Recommendation: (1).
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-CL415-1 RATIFIED as built; no code change. The check records in SHADOW; its promotion to a refusing check remains CL-39 sub-ruling 1's test, which the same ADR false alarm currently fails.
+
+LEFTOVERS: one ADR quarter in nineteen reads CONTRADICTED on a clean symbol — `LIMIT — the gate's L1 stays RED on the record, and CL-39's zero-false-alarm rule keeps the check in SHADOW`
+LEFTOVERS: two equities that genuinely track each other are invisible to a daily-vs-1h read — `LIMIT — stated in research/R-CL415-sibling-identity.md`
+
+RULINGS: R-CL415-1 RATIFIED by Hussain, *"yes"* (the sibling-identity fold stands with its gate RED on L1 alone); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 963 — F116 R-CL405-1 RATIFIED by Hussain: a receipt chain that would refuse its next receipt alerts at P1 (attend, quiet hours respected), not P0 (session amos-assistant presenting prod-7a's provisional; 2026-10-28)
+
+**What was presented.** R-CL405-1, self-resolved and break-tested by prod-7a under addendum 955 (build 7dc222f2: `receipts.append_readiness` names TAMPERED, TORN, BEHIND, DIVERGED, UNDECODABLE or LOCKED before an append; `alerts/rules.py receipt_chain` raises while readiness refuses, keyed on cause and chain sha, naming the operator act). Options: (1) P1; (2) P0; (3) P0 for LOCKED only. Reason for (1): a refusing chain stops evidence, not trading; fill, lesson and drill receipts are re-taken by the idempotent backfill after repair; the one irreversible loss, a run receipt, is already marked UNVERIFIED on the run by the executor. Break test: none of the gate's 4,000 worlds has a refusal touching an order; readiness agrees with the real append on 3,000 fixed-seed worlds (0 disagreements; the row's own rule 953, the two existing readers composed 1,186; 0 on fresh seed 1028405); 5 of 5 plants RED, twin GREEN. Known gaps: live only once a release carrying it is adopted (the loops run r20261017-556c49d, so the live anchor reads FIRST); a rewind with no mirror and no snapshot is not paged (CL-404's limit); a first writer mid-write before a lock file exists can read as one transient refusal. Recommendation: (1).
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-CL405-1 RATIFIED as built; no code change. The receipt-chain alert is P1 and reaches the alerts layer when a release carrying 7dc222f2 is adopted (F109, Hussain's act).
+
+LEFTOVERS: the alert reaches the loops only through an adopted release — `LIMIT — every standing loop runs r20261017-556c49d until adoption`
+LEFTOVERS: a rewind with no mirror and no snapshot is not paged — `LIMIT — CL-404's own stated limit`
+
+RULINGS: R-CL405-1 RATIFIED by Hussain, *"yes"* (P1 for a chain that would refuse its next receipt); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 965 — F10 CL-433 RULED by Hussain (the re-run): the Kraken creation charge becomes P3 — the venue touch plus HALF the one-read buy-side walk — on the MAJORS the kappa collector measured, and stays P1 (touch) on minors until their own kappa is read (session amos-assistant presenting prod-07's re-run under addendum 953; 2026-10-28)
+
+**What was presented.** CL-433 re-run as ruled in addendum 953: prod-07 registered one break world first at kappa 0.8814, the pooled clean lower 95% bound (n 663, pooled 3,420), derived from data as the harshest kappa the measurement admits (repo a5ab605f; `artifacts/cl433_break_world_registration_2026-10-28.md` fixed each reading's meaning before any run); the default run (floor 0) cannot move because the 0.5 and 0.25 worlds already decide P1; at `--kappa-floor 0.8814` on the estate copy, P2 (touch plus the whole walk) passes 54 of 54 registered worlds but fails 2 of 27 break worlds with worst keep 0.9496 against the 0.95 bar and is refused; P3 (touch plus half the walk) passes 18 of 18; the rule decides P3; the code charges P1 and the gate's I6 reads RED saying so. Per Kraken buy at USD 5,000 across 104 instruments, round trip: P1 median 193.7 bps (178.7 / 193.7 / 260.6), p90 477.2; P3 median 243.2 (196.9 / 243.2 / 667.3), p90 2,571.2; P2 median 282.6, p90 4,636.7. Options: (1) P3 on the majors the kappa was measured on, P1 on minors until their kappa is read (R-CL223-1 forbids transferring majors' kappa to minors, which are P3's whole upper tail); (2) P3 everywhere; (3) P1 everywhere against the rule's own decision. Gaps: P2 fails by 0.0004, so the P2/P3 line sits on the bar; one break world, at the bound, none beyond; "major" needs a declared list, taken from the instruments the collector measured. Recommendation (prod-07 and amos-assistant): (1).
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** CL-433 RULED, option (1): under F10, prod-07 declares the major set as the instruments with a measured pooled clean kappa, charges P3 on them (touch plus half the one-read buy-side walk) and P1 on every other Kraken instrument with the stated gap "walk UNOBSERVED at the creation notional", by the registry's own schedule and `cell_cost`'s charge; the gate's I6 is re-pointed to the ruled decision citing this addendum (R-F118-2's route); the first minor whose kappa is measured moves by the same rule's re-run, pre-registered. The P2/P3 bar and the single break world are stated on the registry row.
+
+LEFTOVERS: P2 fails the break world by 0.0004 — `LIMIT — the P2/P3 line sits on the pre-registered bar, stated on the row`
+LEFTOVERS: one break world exists, at the bound — `LIMIT — a world beyond the bound is registered before any future re-run that could decide P2`
+LEFTOVERS: minors' walk is UNOBSERVED at the creation notional — `LIMIT — R-CL223-1, and the collector measures majors only until extended`
+
+RULINGS: CL-433 RULED by Hussain, *"yes"* (P3 on measured majors, P1 on minors until their kappa is read); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
