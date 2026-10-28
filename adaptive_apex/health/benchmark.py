@@ -1153,6 +1153,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a shape every reader iterates was widened by a build whose own suite
     # never ran the gate that iterates it
     "CL-436": "K05",
+    # the claims ledger and the ledger stager both answer who may land ledger
+    # lines, and disagree
+    "CL-437": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
