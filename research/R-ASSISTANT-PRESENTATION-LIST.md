@@ -494,3 +494,8 @@ Assignment 2026-10-20: F83-FEE-LADDER-TEST-DATE (CL-283, a test hard-coded to a 
 - 2026-10-28 (amos-assistant): F58-TRACKED-LIVE-STORES CLOSED (prod-2f, handoff_check --close PASS at 2079a52e, T 619 passed). prod-2f idle, holding for F110 / CL-414 / CL-419 hands.
 - 2026-10-28 (amos-assistant): R-CL404-1 (receipt chain class D, as built) RATIFIED by Hussain, "yes", addendum 933; no code change. Next: R-CL406-1.
 - 2026-10-28 (amos-assistant): R-CL406-1 (adopt authority negation via the clause reader alone, as built) RATIFIED by Hussain, "yes", addendum 934; no code change. Next: R-CL409-1.
+- 2026-10-28 (amos-assistant): R-CL409-1 (g4 daily join = reader, as built) RATIFIED by Hussain, "yes", addendum 935; no code change. 933/934 committed 37006446. Next: R-F118-2.
+- 2026-10-28 (amos-assistant): R-F118-2 (re-point f04 and f50 oracle constants to their ratified rulings, each its own act) RULED by Hussain, "yes", addendum 936; relayed to prod-07 under F118. Next: CL-421 with the CL-425 claim word.
+- 2026-10-28 (amos-assistant): CL-421 (fold close reruns the selected gates, base-relative) RULED by Hussain, "yes", addendum 937; ruled recorded on F118. Next: the CL-425 claim word, then R-F118-1.
+- 2026-10-28 (amos-assistant): Hussain's word, "yes": prod-07 may claim CL-425 alone past the rulings check (--no-ruling-check), addendum 938; relayed. Next: R-F118-1 (provisional).
+- 2026-10-28 (amos-assistant): R-F118-1 (the four-clause reading of a s46.3 gate repair, as built) RATIFIED by Hussain, "yes", addendum 939. Queue now: R-LAW-1..5. Hands owed: the four v1.7 builds, CL-403, F110, backup, F65, CL-413, CL-414/419, CL-417, CL-420; release adoption.

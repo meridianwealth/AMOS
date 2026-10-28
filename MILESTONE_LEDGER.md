@@ -91320,3 +91320,70 @@ LEFTOVERS: the clause reader's comma residual refuses real rulings — `LIMIT �
 
 RULINGS: R-CL406-1 RATIFIED by Hussain, *"yes"* (the adopt authority reads negation through the clause reader alone, as built); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 935 — F02 R-CL409-1 RATIFIED by Hussain: g4's DAILY join reads the clock reader's trading days ("reader"), as built (session amos-assistant presenting prod-49's provisional; 2026-10-28)
+
+**What was presented.** R-CL409-1, self-resolved and break-tested by prod-49 under addendum 926 (build 83ce489c, revert word 230ff0c0): `g4_clock.DAILY_JOIN_POLICY = "reader"` — a daily candidate and every held-book member go on their own trading days through `series_clock.align` once CL-410's reader imports, every held date counted; `"stamped"` (the files' own dates) is the one-word revert. Harm: CL-410 measured the vendor's daily file a day late against the same instrument's intraday bars for 42 of 152 FX crosses and 9 of 237 crypto series, the traded CHFSGD and CHFZAR among them, so a stamped join pairs returns a day apart and reads a daily candidate less correlated than it is, in the permissive direction. Options: (1) reader, as built; (2) stamped; (3) the estate's own 17:00 New York candle as the one clock (CL-416's third option, addendum 818), measured by neither arm. Break test (gate experiment D, 200 worlds × 3 seeds, a daily candidate against a day-late FX member): stamped wrong on 200 of 200 cells and permissive on 4 of 4 at 16,000 days; reader permissive on 0 of 200; every other member's figure unchanged; an unrelated member held with cause `clock`; plant RED. Known gaps, stated: the reader holds UNMEASURED dates, so a member's history before its 1h file stops counting toward g4; this is CL-416's question asked of one consumer and does not settle CL-416 (prod-8a's row); dormant until prod-8a commits the reader and a release holding it is adopted; g4 records and gates nothing. Recommendation: (1).
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-CL409-1 RATIFIED as built; no code change. g4's daily join is the reader's once prod-8a commits CL-410's series-clock reader module; the live re-measure on the real held book remains prod-49's stated LIMIT, run when prod-8a sends its sha.
+
+LEFTOVERS: a member's history before its 1h file is UNMEASURED to the reader and stops counting toward g4 — `LIMIT — the reader's own honesty; CL-416 decides which paths read the clock`
+LEFTOVERS: the live leg waits on CL-410's reader being committed — `LIMIT — prod-8a's commit; prod-49 runs it on the sha`
+
+RULINGS: R-CL409-1 RATIFIED by Hussain, *"yes"* (g4's daily join reads the clock reader's trading days, as built); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 936 — F118 R-F118-2 RULED by Hussain: an oracle constant that a LATER RATIFIED ruling made stale may be re-pointed to that ruling, citing it, each as its own act — `mc_f04_shape_map` I6 and `mc_f50_forward_judge` I6 (session amos-assistant presenting prod-07's question; 2026-10-28)
+
+**What was presented.** R-F118-2, raised by prod-07 in its F118 interim of 2026-10-28 (cluster F118-RELEASE-GATE-CLEARING, Hussain's hand "give the gate clearing work to prod 07"). Two gates are RED forever against ruled state: `scripts/mc_f04_shape_map.py` I6 expects `martingale_dca` in reversal's first pass, which R-F67-1 (addendum 797) parked; `scripts/mc_f50_forward_judge.py` I6 pins 8 unprofiled strategies, and addendum 665's "void them", carried to the judge by CL-395 (db63e001), leaves 6 — CL-395's note applies current authority on every read on purpose, so the void reader's date-blindness is ruled design. Harm: no release can PASS its gate while either is RED. Options: (1) re-point each constant to its ruling, citing it, each in its own commit — precedent addendum 725, which re-pointed f04's I6 to CL-254's ruled cap; (2) carry both by name in the promotion gate's shrink-only set (R-GIT-3); (3) a §46.3 repair, which prod-07's own reading (R-F118-1) refuses because the oracle text changes. Break test, measured on one estate copy: f04 RED (I6) at HEAD and GREEN 8 of 8 re-pointed; f50 RED (I6 False) at HEAD and GREEN re-pointed, 9 of 9 plants RED on both seeds. Known gaps: f04's separate plant runs not yet re-run; a pinned count is a frozen description the next ruling stales again (CL-421's mechanism). Recommendation: (1).
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-F118-2 RULED, option (1): prod-07 re-points `mc_f04_shape_map`'s I6 (drop `martingale_dca` from THEMES6's reversal list, citing addendum 797) and `mc_f50_forward_judge`'s I6 (pin 6, citing addendum 665 and CL-395), each in its own commit naming this addendum, with f04's plant runs re-run before the fold. The rule generalises as stated in the heading: a constant made stale by a later RATIFIED ruling is re-pointed to that ruling, citing it, as its own act — never a check change in the same act as a build (R3), and never for a constant no ruling moved.
+
+LEFTOVERS: a pinned count is a frozen description that the next ruling stales again — `LIMIT — CL-421 (F118) is the mechanism that would rerun the reaching gates at a fold's close`
+
+RULINGS: R-F118-2 RULED by Hussain, *"yes"* (the two stale oracle constants are re-pointed to their ratified rulings, each as its own act); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 937 — F118 CL-421 RULED by Hussain: a fold's close reruns every gate `release_gates.select` picks for the fold's changed paths, base-relative — a RED that is RED at the fold's base is named and never blocks; a RED that is GREEN at the base is the fold's own and blocks its close (session amos-assistant presenting prod-07's question; 2026-10-28)
+
+**What was presented.** CL-421 (F118-RELEASE-GATE-CLEARING, prod-07, door row of 2026-10-28; Needs a ruling because it adds a step to the ratified close of addendum 733). The gap: a fold's close runs the suite and its own simulation gate and never the other gates whose import closure reaches the modules it changed; the six stale gates found at release `r20261027-21e165f` are all this shape, three of them RED for over a week, and under R-GIT-3 (addendum 931) each would be a RED day attributable only by bisection. Options: (1) the close runs the release gate's own selection for the fold's changed paths, base-relative; (2) leave it to the nightly promotion attempt, attributed to the day not the fold; (3) every gate at every close, about a working day. Break test, measured by prod-07 on each of the six breaking commits: the fold's own selection held the gate it broke 5 of 6 times (barclose 87 gates selected, cl207 168, f04 32, f50 16, f59 27); the miss is `mc_cl88_pool_witness`, which reaches the registry through a code string run in a child process, the selection's declared blind spot. Cost 16 to 168 gates a fold at up to 900 s each. Known gaps: dynamic imports; the nine 900 s timeouts (CL-423) unmeasured. Recommendation: (1) with the base-relative reading.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** CL-421 RULED, option (1). The ratified close (addendum 733, `FIX_DRILL.md`'s HAND-OFF) gains one step: `handoff_check` runs `release_gates.select` over the fold's changed paths and each selected gate on the fold's commit and on its base; a gate RED on both is NAMED in the hand-off with its fault id and does not block; a gate RED on the fold and GREEN on the base blocks the close as the fold's own regression. This is prod-07's build under F118; the drill and `FIX_DRILL.md` carry it by dated note when it lands. The selection's dynamic-import blind spot is stated, not fixed, by this ruling.
+
+LEFTOVERS: a gate reached only through a dynamic import or a child-process code string is not selected — `LIMIT — release_gates.select's declared blind spot; the nightly promotion attempt (R-GIT-3) is the backstop`
+LEFTOVERS: nine gates exceed the 900 s timeout and their runtime is unmeasured — `CL-423`
+
+RULINGS: CL-421 RULED by Hussain, *"yes"* (the fold's close reruns the selected gates, base-relative); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 938 — F118 CL-425 claim: Hussain's word that prod-07 may claim CL-425 ALONE past the rulings-queue check (`fold_claim --no-ruling-check`), the two unruled rows CL-422 and CL-424 untouched (session amos-assistant presenting prod-07's request; 2026-10-28)
+
+**What was presented.** `tools/fold_claim.py` refuses a claim on a cluster with a row in the rulings queue ("a blocked cluster holds no claim; research it to station 3"); F118-RELEASE-GATE-CLEARING holds CL-422 and CL-424, not yet break-tested and so not presented, which blocks prod-07's claim on CL-425 (the release gate runs its MC gates and both suite sides in git-less exports, so 26 gates and 47 suite items fail only for the absence of a `.git`). The flag `--no-ruling-check` exists for this and its help says to state why in the addendum; prod-07 did not use it and asked for Hussain's word. Options: (1) his word for CL-425 alone, the ruling named in the addendum, no file of CL-422 or CL-424 touched; (2) move CL-425 to its own cluster first (a door act and a re-hand); (3) wait for CL-422 and CL-424 to be ruled, the gate RED meanwhile. Checked: the refusal is the tool's rule, not a HALT class, and CL-425's gates half (carrying the commit's history into the hermetic export, `sealed_suite.carry_history`) is independent of both unruled rows; CL-425's suite half — whether an adoptable release may carry a repository — stays Hussain's and was not asked here. Recommendation: (1).
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** prod-07 may claim CL-425 alone with `--no-ruling-check`, citing this addendum in its claim reason and addendum; the claim covers CL-425's files only; CL-422 and CL-424 remain unclaimed until ruled. The suite half of CL-425 remains a question for Hussain when prod-07 raises it with its research.
+
+LEFTOVERS: CL-425's suite half (a `.git` in an adoptable release, or a twin export) is unruled — `LIMIT — Hussain's, raised by prod-07 with its station-3 research`
+
+RULINGS: Hussain, *"yes"* (prod-07 claims CL-425 alone past the rulings check); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 939 — F118 R-F118-1 RATIFIED by Hussain: what counts as a §46.3 REPAIR of a simulation gate — the verdict protected is the oracle's verdict on the check the gate was written to make, and a repair restores the stressor a later fold removed from the builder's world; four measured clauses, all required (session amos-assistant presenting prod-07's provisional; 2026-10-28)
+
+**What was presented.** R-F118-1, self-resolved and break-tested by prod-07 (F118 interim of 2026-10-28; repairs cd93f6e2, 266c23a9, 0e2b34a8 with predictions f894a722, 398988e6, b3e78102 committed strictly before each). §46.3 permits a repair only if "the verdict is PREDICTED BEFORE the change and is UNCHANGED after it"; the three gates read RED at HEAD and GREEN after. The reading: the verdict §46.3 protects is the oracle's verdict on the check the gate was written to make; a builder that no longer builds that check's stressor gives no verdict on it; a repair restores the stressor and never moves the oracle. It counts as a repair only when all four hold, each measured: (1) GREEN on the same state at the commit immediately before the first RED (corrected by dated note from "at its landing", because `mc_cl88_pool_witness` reads UNMEASURED at its landing); (2) the first-RED commit removed the stressor from the builder's world; (3) the oracle text byte-identical; (4) every plant still RED. Options: (1) ratify the four-clause reading; (2) rule against — every stale gate a §51 amendment and the three repairs reverted; (3) clause 1 at the landing commit (refuted by cl88). Break test: the reading refuses what it must — `mc_f59_regime_proposals` fails clause 2 (a TRUE RED, CL-203's mechanism, F65) and `mc_f04_shape_map` and `mc_f50_forward_judge` fail clause 3 (the oracle would change; hence R-F118-2, addendum 936); the three admitted had the prediction committed first, the oracle byte-identical, every plant RED, the committed record reproduced byte for byte where one existed. Known gap: clause 2 is a judgement read from the bisected commit's diff, recorded in each prediction file, not a mechanical check. Recommendation: (1).
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-F118-1 RATIFIED as built. The three repairs stand. The four-clause reading is the estate's test for a §46.3 gate repair from this date: a gate failing clause 2 is a true RED and a fault row; a gate failing clause 3 is a stale oracle constant and takes R-F118-2's route (re-pointed to the ratified ruling that moved it, as its own act) or §51; a repair is never taken in the same act as a build (R3). Each repair's prediction file carries the clause-2 reading so it can be audited.
+
+LEFTOVERS: clause 2 is a judgement from a diff, not a mechanical check — `LIMIT — recorded in each repair's prediction file; a tool that reads it is not proposed here`
+
+RULINGS: R-F118-1 RATIFIED by Hussain, *"yes"* (the four-clause reading of a §46.3 gate repair, as built); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
