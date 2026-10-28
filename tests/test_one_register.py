@@ -905,8 +905,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_BASELINE = 56~~   # 2026-10-28 by the F116 / CL-405 fold (prod-7a, addendum 955; -1: CL-405 folded onto L89 CR-RECEIPT-CHAIN-WATCH; arrived none) MEASURED with tools/ratchet_pin.py at vault d20fd5b, counting HEAD's FOLDED_CL_IDS plus "405": left CL-405, arrived none
 #: ~~UNFOLDED_CL_VAULT = "d20fd5b7e606c9f1aba927cdba4819c4677949e7"~~   # its pin, struck 2026-10-28 by the F119 fold below
 #: ~~UNFOLDED_CL_BASELINE = 52~~   # 2026-10-28 by the F119 / CL-426..429 fold (prod-2f, addendum 964; -4: CL-426..429 folded onto L90 CR-S28-RELEASE-FLOW; arrived none) MEASURED with tools/ratchet_pin.py at vault ad0304d, counting HEAD's CL_DISPOSITION plus "426"-"429" in a throwaway worktree at plain HEAD: left CL-426..429, arrived none
-UNFOLDED_CL_BASELINE = 51   # 2026-10-28 by the F91 / CL-431 fold (prod-18, addendum of this date; CL-431 folded onto L72 CR-SESSION-ACCOUNTABILITY) MEASURED with tools/ratchet_pin.py at vault ad0304d in a shared scratch clone of plain HEAD 20838572 plus these lines, counting HEAD's FOLDED_CL_IDS plus "431"
-UNFOLDED_CL_VAULT = "ad0304d825f5e8d1f05bf409e1919e641e46626f"
+#: ~~UNFOLDED_CL_BASELINE = 51~~   # 2026-10-28 by the F91 / CL-431 fold (prod-18, addendum of this date; CL-431 folded onto L72 CR-SESSION-ACCOUNTABILITY) MEASURED with tools/ratchet_pin.py at vault ad0304d in a shared scratch clone of plain HEAD 20838572 plus these lines, counting HEAD's FOLDED_CL_IDS plus "431"
+#: ~~UNFOLDED_CL_VAULT = "ad0304d825f5e8d1f05bf409e1919e641e46626f"~~   # its pin, struck 2026-10-28 by the F02 / CL-430 fold below
+UNFOLDED_CL_BASELINE = 50   # 2026-10-28 by the F02 / CL-430 fold (prod-49, ledger addendum 967 ruling, note under 959; -1: CL-430 CLOSED, answered, folded onto L39 CR-GATES-CAN-FAIL) MEASURED with tools/ratchet_pin.py at vault a6b61fc in a scratch clone of plain HEAD 4861bd09 plus these lines, counting HEAD's FOLDED_CL_IDS plus "430": left CL-430, arrived none
+UNFOLDED_CL_VAULT = "a6b61fca3c44c6a3ef92deb544235ec05b6d56d9"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1800,6 +1802,7 @@ FOLDED_CL_IDS = frozenset({
     "427",    # L90 CR-S28-RELEASE-FLOW - the nightly attempts a promotion and reads the line (F119, prod-2f, 2026-10-28)
     "428",    # L90 CR-S28-RELEASE-FLOW - a session lands only from the tree it was handed (F119, prod-2f, 2026-10-28)
     "429",    # L90 CR-S28-RELEASE-FLOW - the one worktree tool and landing from a worktree (F119, prod-2f, 2026-10-28)
+    "430",    # L39 CR-GATES-CAN-FAIL - CLOSED, answered: R-CL409-1 not re-opened; four daily-join arms measured (F02, prod-49, addendum 967)
     "431",    # F91 CR-SESSION-ACCOUNTABILITY - a cited proof commit is pinned so git gc cannot delete it; one protected-refs table (F91 / CL-431, prod-18, d6ba1c5d)
 })
 

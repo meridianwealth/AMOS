@@ -91989,6 +91989,17 @@ SUITE: no full-suite run in this session (the baseline run was stopped when this
 
 FILES: `scripts/mc_cl430_daily_join.py`, `tests/test_cl430_daily_join.py`, `research/R-CL430-daily-join-arms.md`, `artifacts/mc_cl430_daily_join/` (the pre-registration, its sha1, three run records), `MILESTONE_LEDGER.md` (this addendum)
 
+*Dated note 2026-10-28 (prod-49), the fold: CL-430 CLOSED, answered.* Hussain answered "yes" (ledger addendum 967, relayed by amos-assistant): R-CL409-1 is not re-opened, as this addendum recommended.
+- **Vault a6b61fc:** CL-430's Status reads ~~OPEN~~ CLOSED, answered, folded onto `CR-GATES-CAN-FAIL` (row L39), the CL-14 shape.
+- **`adaptive_apex/governance/id_registry.py`:** `CL_DISPOSITION` gains "430".
+- **`tests/test_one_register.py`:**
+  - `FOLDED_CL_IDS` gains "430";
+  - `UNFOLDED_CL_BASELINE` moves from 51 to 50, MEASURED with `tools/ratchet_pin.py` at vault a6b61fc in a scratch clone of plain HEAD 4861bd09 plus these lines: CL-430 left, nothing arrived;
+  - the old literal and its pin are struck in place.
+- No decision code changed: the pre-registered rule chose the shipped arm.
+
+LEFTOVERS: none beyond this addendum's block — its first line closes with this note, and the other three stand as tagged.
+
 ## Addendum 957 — F35 R-CL413-1 RATIFIED by Hussain: a WHOLE ruling sentence is read as a ruling on its own id even when another sentence of the same RULINGS segment says something is self-resolved, provisional or owed; an id-less qualifier still refuses the segment; the reading binds only its own quote (session amos-assistant presenting prod-e0's provisional; 2026-10-28)
 
 **What was presented.** R-CL413-1, self-resolved and break-tested by prod-e0 under addendum 948 (build e8f48334, `ruling_record.whole_reading` and its three consumers; F35 CLOSED this day at ae5ddc7a). The reading: a whole ruling sentence rules its own id; the other sentences' ids are never read; a qualifier naming no id ("The second half is still owed.") refuses the whole segment; the reading binds only its own quote, never the addendum's first quote (CL-384's fallback, F111, unruled, untouched). Harm: 10 of 156 ruled segments refused by the old whole-segment reading; measured, 0 rows waited on the sitting and none could authorise an adopt, so the harm was prospective. Options: (1) as built; (2) keep the whole-segment refusal; (3) the naive sentence fix, which would read R-F21-2..6 and R-F91-8 (provisionals) and CL-342 (unruled) as ruled, and CL-15 inside R-CL-15. Break test: gate `scripts/mc_cl413_partial_scope.py` GREEN 8 of 8 on seeds 20261028, 413 and fresh 271028 with byte-identical reruns, five plants each RED; of five arms the only one admitting zero false ids (IDSEG 5,400, CLAUSE 13,200, no-guard 5,400; OLD refuses 4,200 held-out positives); on the ledger it newly admits exactly the 7 hand-labelled readings, is monotone on all 146 previously accepted, leaves open-row contradictions unchanged, and moves no ruling's addendum or quote (R-F21-1 stays 775's). Known gap, fail-closed: a partial word inside the ruled sentence itself still refuses (850's "replay owed", 722). Recommendation: (1).
