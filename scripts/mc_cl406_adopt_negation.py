@@ -26,6 +26,10 @@ ARMS
 INVARIANTS (pre-registered): I1 D1 authorises no negative case; I2 D1 authorises every case D0 does;
 I3 D1 has strictly fewer held-out RULINGS false refusals than D0 and keeps only the clause reader's named
 residual class; I4 the committed ledger's index is identical under D0 and D1; I5 two runs are identical.
+I4 RE-POINTED 2026-10-28 by R-F118-2's route (addendum 936) to R-CL413-1, RATIFIED in ledger addendum 957
+(the whole-sentence ruling reading, e8f48334), on Hussain's "yes" relayed by amos-assistant the same day:
+D1 may differ from D0 by exactly `RATIFIED_DELTA`, each reading verified as a ruling of his against its
+own addendum; any other difference, either way, is RED as before.
 """
 from __future__ import annotations
 
@@ -49,6 +53,14 @@ from adaptive_apex.governance import ruling_record as RR  # noqa: E402
 
 FIXED_SEEDS = (20261027, 406, 367)
 PRE_FOLD = "6f199556cbfe302003704d55df74ec5c0dc03767"      #: HEAD when the pre-registration was written
+#: What the ratified whole-sentence reading (R-CL413-1, addendum 957) adds to the index of the ledger at
+#: PRE_FOLD, verified 2026-10-28 by session prod-e0 one by one: R-ECON-1 (619, "adopt that line"; 619's
+#: R-ECON-2 entry is its dated note's "adopt your recommendation", and R-ECON-2 still resolves to 716);
+#: R-CL-15 (622, CL-02's drawdown_envelope retirement, the section-51 amendment to R-CL-15, "remove it as a
+#: check..."); 620 (CL-26, "adopt it"), 623 (CL-03, "adopt it.") and 820 (CL-335, "adopt e." in 819) as
+#: ruled segments naming no R-id - 820's self-resolved R-F91-8 is NOT indexed. Frozen, like the ledger.
+RATIFIED_DELTA = {"ids_only_D0": [], "ids_only_D1": ["R-CL-15", "R-ECON-1"], "ids_moved": [],
+                  "addenda_changed": [619, 620, 622, 623, 820]}
 WORLDS = 300
 RID, COMMIT = "r20261027-abc1234", "abc1234" + "0" * 33
 FOLDER = REPO / "artifacts" / "mc_cl406_adopt_negation"
@@ -208,9 +220,8 @@ def run(seeds, worlds, plant_open=False, plant_head=False, tuning_only=False):
     inv["I3 held-out RULINGS: D1 refuses fewer real rulings than D0, only in the named residual class"] = (
         tally["H"]["D1"]["false_refused"] < tally["H"]["D0"]["false_refused"]
         and all(e == 0 for c, (e, _t) in d1h.items() if c in POS and c not in RESIDUAL_CLASSES))
-    inv["I4 the committed ledger's ruled index is identical under D0 and D1"] = (
-        not ledger["ids_only_D0"] and not ledger["ids_only_D1"] and not ledger["ids_moved"]
-        and not ledger["addenda_changed"])
+    inv["I4 the committed ledger's ruled index is identical under D0 and D1"] = all(
+        ledger[k] == v for k, v in RATIFIED_DELTA.items())
     prereg = (FOLDER / "preregistration.md").read_bytes().replace(b"\r\n", b"\n")
     return {"gate": "mc_cl406_adopt_negation", "seeds": list(seeds), "worlds_per_class_per_seed": worlds,
             "plant_open": plant_open, "plant_head": plant_head, "R24": R24,
