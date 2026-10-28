@@ -518,6 +518,15 @@ def drift_vs_registry(rows: Sequence[dict], *, on: str,
 
 
 def one_line(verdicts: Sequence[dict]) -> str:
+    """The nightly COST DRIFT line. Since CL-433 (ruled, ledger addendum 965
+    and its dated note of 2026-10-28) it also names the kappa bound that
+    decided each Kraken instrument's creation walk charge, whatever was
+    measured tonight — the decision is declared, so it has no SKIPPED state."""
+    from adaptive_apex.execution.kappa_estimate import walk_charge_line
+    return _drift_text(verdicts) + "; " + walk_charge_line()
+
+
+def _drift_text(verdicts: Sequence[dict]) -> str:
     if not verdicts:
         return "nothing measured yet — scripts/venue_fee_measure.py (Kraken TradeVolume + Ticker), scripts/ibkr_cost_preview.py, scripts/ibkr_quote_spread.py"
     by_venue: Dict[str, Dict[str, int]] = {}

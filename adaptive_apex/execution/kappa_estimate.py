@@ -345,7 +345,106 @@ def read_store(path: str = KAPPA_STORE) -> List[dict]:
 
 
 def kappa_floor(rows: Sequence[dict], *, seed: int = 20261015) -> Optional[float]:
-    """The pooled lower 95% bound, or None where the store cannot give one.
-    This is the figure `R-CL216-3` named as what re-opens the charge."""
-    s = summarise(rows, seed=seed)
+    """The pooled lower 95% bound OF THE CLEAN SUBSET, or None where the store
+    cannot give one. This is the figure `R-CL216-3` named as what re-opens the
+    charge.
+
+    CL-433 (2026-10-28): the subset is taken HERE. Before this, a caller that
+    handed the raw store got the bound of every informative run, stale and
+    off-touch ones included, and on the live store of 2026-10-28 that read 0.0
+    against the clean 0.832: a silent P1. `clean_subset` is idempotent, so a
+    caller that already passes the clean subset gets the same figure."""
+    s = summarise(clean_subset(rows), seed=seed)
     return s["__pooled__"]["kappa_lower95"]
+
+
+def pair_floors(rows: Sequence[dict], *, seed: int = 20261015) -> Dict[str, dict]:
+    """Per pair: the clean subset's informative n, median and lower 95% bound
+    (None below `MIN_INFORMATIVE`). The figures the per-pair charge decision
+    (`WALK_CHARGE`) was read from, and what its re-run reads again."""
+    s = summarise(clean_subset(rows), seed=seed)
+    return {k: {"n": v["informative"], "median": v["kappa_median"],
+                "lower95": v["kappa_lower95"]}
+            for k, v in s.items() if k not in ("__pooled__", "basis")}
+
+
+# ───────────────────────────────── the per-pair walk charge (CL-433, ruled)
+
+#: How much of the one recorded book read's buy-side walk at the creation
+#: notional a design adds to the TOUCH round trip (`R-CL216-3`'s three
+#: designs: P1 the touch alone, P3 half the walk, P2 the whole walk).
+WALK_DESIGN_FRACTION = {"P1": 0.0, "P3": 0.5, "P2": 1.0}
+
+#: The run day and seed the declared decisions below were read at. A charge
+#: never follows the live store: the pooled bound moved from 0.8814 to 0.832
+#: in one day, so the decision is re-run deliberately and re-declared here by
+#: a dated commit, the way a registry schedule changes.
+WALK_CHARGE_RUN_ON = "2026-10-28"
+WALK_CHARGE_SEED = 20261015
+
+#: CL-433, RULED by Hussain — ledger addendum 965 and its dated note of
+#: 2026-10-28 ("yes"): the Kraken creation charge of a touch block is decided
+#: PER INSTRUMENT from its own pooled clean lower bound by R-CL216-3's rule;
+#: P1 wherever no bound exists. DERIVED FROM DATA: `pair_floors` on the live
+#: kappa store (36,351 rows, 712 clean) at `WALK_CHARGE_RUN_ON`, reproduced by
+#: session prod-e0 to the digit of prod-07's hand-over; the rule's decisions by
+#: `scripts/mc_cl216_cost_notional_basis.py` `monte_carlo` at each floor
+#: (registered worlds 54; break worlds 0.25, 0.5, 0.8814, 1.0142).
+#:
+#: * BTC-USD: P3 AS RULED. The rule read P2 on "0 of 0" until BTC's own break
+#:   world (1.0142) was registered (4861bd09); it now reads P2 on a
+#:   registered world (54 of 54, 27 of 27, worst keep 0.9563). That reading is
+#:   PRESENTED, never applied: the charge stays P3 until Hussain rules.
+#: * ETH-USD: P3 (P2 fails 2 of 54 break worlds, worst keep 0.9496; P3 27 of 27).
+#: * SOL-USD: P1, with its bound beside it. STATED LIMIT: 46% of SOL's clean
+#:   runs read kappa < 0.05, so its median sits on the boundary of a bimodal
+#:   ratio and the bootstrap lower bound collapses to ~0 (the sample median is
+#:   not consistent there). At ANY floor above 0.25 the rule decides P3, so
+#:   SOL is one statistic-choice from P3; the ruled statistic is the bound.
+#: Every other instrument: no bound (ALGO 2 runs, PAXG 1), P1.
+WALK_CHARGE: Dict[str, dict] = {
+    "BTC-USD": {"design": "P3", "n": 290, "median": 1.0884, "lower95": 1.01417,
+                "rule_reads": "P2", "ruled": "P3 pending: the rule's P2 on its "
+                "registered break world 1.0142 is presented, not applied"},
+    "ETH-USD": {"design": "P3", "n": 272, "median": 0.7778, "lower95": 0.66185,
+                "rule_reads": "P3", "ruled": "P3"},
+    "SOL-USD": {"design": "P1", "n": 147, "median": 0.3189, "lower95": 0.0,
+                "rule_reads": "P1", "ruled": "P1, its bound 0.0 stated: a "
+                "floor, not a measurement of SOL's cost"},
+}
+
+#: The gap every instrument without a declared decision carries (965's
+#: reading, verbatim in substance).
+WALK_UNOBSERVED = ("walk UNOBSERVED at the creation notional: no kappa bound "
+                   "for this instrument (R-CL223-1 forbids carrying a major's "
+                   "kappa to it), so P1 - the touch alone, a LOWER BOUND")
+
+
+def walk_decision(instrument: Optional[str]) -> dict:
+    """The declared walk-charge decision for a Kraken instrument (venue
+    spelling, e.g. `ETH-USD`): its design, the fraction of the walk it adds,
+    and the sentence naming the bound that decided it. Never reads the store."""
+    key = str(instrument or "")
+    d = WALK_CHARGE.get(key)
+    if d is None:
+        return {"instrument": key, "design": "P1", "fraction": 0.0,
+                "lower95": None, "why": WALK_UNOBSERVED}
+    why = (f"{d['design']} by R-CL216-3 at {key}'s own clean kappa lower 95% "
+           f"bound {d['lower95']:.4f} (n {d['n']}, median {d['median']:.4f}, "
+           f"run day {WALK_CHARGE_RUN_ON}; ledger addendum 965, dated note of "
+           f"2026-10-28): {d['ruled']}")
+    return {"instrument": key, "design": d["design"],
+            "fraction": WALK_DESIGN_FRACTION[d["design"]],
+            "lower95": d["lower95"], "why": why}
+
+
+def walk_charge_line() -> str:
+    """One clause for the nightly COST DRIFT line: the bound that decided
+    each declared instrument, and the default for every other."""
+    parts = [f"{k} {d['design']} at lower95 {d['lower95']:.4f} (n {d['n']})"
+             + (f", rule reads {d['rule_reads']} - presented" if
+                d["rule_reads"] != d["design"] else "")
+             for k, d in sorted(WALK_CHARGE.items())]
+    return ("KRAKEN WALK CHARGE (CL-433, addendum 965, as of "
+            f"{WALK_CHARGE_RUN_ON}): " + "; ".join(parts)
+            + "; every other Kraken touch block P1 (walk UNOBSERVED)")

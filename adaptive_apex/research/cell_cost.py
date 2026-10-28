@@ -106,6 +106,7 @@ from typing import Dict, Iterable, List, Optional, Sequence
 
 #: The source label of a registry-priced cell. The SAME string as
 #: `prospecting.cost_coverage.REGISTRY`, imported rather than re-spelled.
+from adaptive_apex.execution.kappa_estimate import walk_decision  # noqa: E402
 from adaptive_apex.prospecting.cost_coverage import (  # noqa: E402
     BLOCK_NOTIONAL_USD, REGISTRY,
 )
@@ -367,10 +368,40 @@ def block_round_trip(block: dict, kind: str, *, as_of,
                 touch_snapshot_note,
             )
             snap = _map_at(block.get("touch_profile"), n, raw=True)
+            # CL-433 (RULED, ledger addendum 965 and its dated note of
+            # 2026-10-28): the walk is charged PER INSTRUMENT by R-CL216-3's
+            # rule at the instrument's own clean kappa bound — P3 adds half
+            # the one-read buy-side walk at this notional, P1 adds nothing.
+            # Only a Kraken touch block carries a kappa decision; one with no
+            # declared bound is P1 with the stated gap. The decision is
+            # DECLARED (`kappa_estimate.WALK_CHARGE`), never read from the
+            # live store here.
+            dec = ({"design": "P1", "fraction": 0.0, "why": ""}
+                   if str(block.get("venue") or "").lower() != "kraken"
+                   else walk_decision(block.get("instrument")))
+            walk = (snap.get("walk_bps") if isinstance(snap, dict)
+                    and snap.get("filled") else None)
+            if dec["fraction"] and walk is not None:
+                add = dec["fraction"] * max(float(walk), 0.0)
+                return rt + add / 1e4, (
+                    f"the TOUCH round trip {rt * 1e4:.2f} bps (a LOWER BOUND, "
+                    f"R-CL216-2) PLUS {dec['fraction']:g} of the one-read "
+                    f"buy-side walk at USD {n:,.0f} ({add:.2f} bps) — "
+                    + dec["why"] + " — "
+                    + touch_snapshot_note(snap, n,
+                                          charged_fraction=dec["fraction"]))
+            gap = dec["why"]
+            if dec["fraction"]:
+                # Decided P3, but the one read holds no walk to charge a
+                # share of: the touch, and the sentence says why.
+                gap = (f"{dec['design']} decided, but the one book read gives "
+                       f"no walk at USD {n:,.0f} to charge: the touch alone. "
+                       + dec["why"])
             return rt, (
                 f"carried unchanged: the TOUCH round trip, a LOWER BOUND at "
                 f"USD {n:,.0f} (R-CL216-2) — "
-                + touch_snapshot_note(snap, n))
+                + touch_snapshot_note(snap, n)
+                + (" — " + gap if gap else ""))
         at = block.get("figure_notional_usd", block.get("notional_usd"))
         return rt, (f"carried at its published notional (USD {float(at):,.0f})"
                     if at is not None else

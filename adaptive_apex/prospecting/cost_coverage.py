@@ -587,10 +587,17 @@ REGISTRY = "registry"
 VENUE_MEASUREMENT = "venue_measurement"
 
 
-def touch_snapshot_note(snap: Optional[dict], notional_usd: float) -> str:
+def touch_snapshot_note(snap: Optional[dict], notional_usd: float, *,
+                        charged_fraction: float = 0.0) -> str:
     """What the ONE recorded book read showed at `notional_usd`, as evidence
     and never as a charge (`R-CL216-3`). Shared by the block and by
     `research/cell_cost.block_round_trip`, so the sentence lives once.
+
+    **CL-433 (ruled, ledger addendum 965 and its dated note of 2026-10-28):**
+    the walk is decided PER INSTRUMENT from its own kappa bound
+    (`execution/kappa_estimate.walk_decision`). Where that decision charges a
+    fraction of the walk, `charged_fraction` says so and the sentence names
+    it; the default 0.0 is the touch alone, as before.
 
     **Why the walk is not charged**, decided by a pre-registered Monte Carlo
     (`scripts/mc_cl216_cost_notional_basis.py`; `research/R-CL216-CL217-cost-
@@ -614,6 +621,12 @@ def touch_snapshot_note(snap: Optional[dict], notional_usd: float) -> str:
     if snap.get("fits_at_touch"):
         return (f"the one recorded book read held USD {n:,.0f} at the touch — "
                 f"one read cannot prove it always does (G32)")
+    if walk is not None and charged_fraction:
+        return (f"the one recorded book read WALKED the book at USD {n:,.0f}: "
+                f"{walk:.2f} bps beyond the touch on the BUY side alone (the "
+                f"sell side unwalked), from ONE read — {charged_fraction:g} of "
+                f"it charged at the creation notional by the instrument's own "
+                f"kappa decision (CL-433, addendum 965)")
     return (f"the one recorded book read WALKED the book at USD {n:,.0f}: "
             f"{walk:.2f} bps beyond the touch on the BUY side alone (the sell "
             f"side unwalked), from ONE read — published as evidence, NOT "
@@ -830,6 +843,13 @@ def cost_block(c: RowCoverage, *, notional_usd: float = BLOCK_NOTIONAL_USD
             snap = (c.measured_touch_profile or {}).get(n)
             size_note = ("the TOUCH round trip (no size enters it); a LOWER "
                          f"BOUND at USD {n:,.0f}: " + touch_snapshot_note(snap, n))
+            if str(c.venue).lower() == "kraken":
+                # CL-433: the walk the CREATION charge adds at its own
+                # notional, decided per instrument; the block itself stays
+                # the touch figure at every size.
+                from adaptive_apex.execution.kappa_estimate import walk_decision
+                size_note += ("; creation's walk charge: "
+                              + walk_decision(c.instrument)["why"])
         block["round_trip_bps"] = float(figure)
         block["round_trip"] = float(figure) / 1e4
         block["source"] = VENUE_MEASUREMENT
