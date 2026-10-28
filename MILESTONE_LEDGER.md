@@ -91262,10 +91262,12 @@ FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LI
 
 **Reading.** R-GIT-2 RULED, option (1). From this date the assistant session reads the line before every hand and records what it read on the hand; a build waiting on promotion, an un-attributed promotion FAIL, and a promoted commit without a release each go before new work, in that order after a build waiting on Hussain. The `line` field on `assignments.py hand` is build order step 2, a build Hussain names a session for; until it exists the reading is recorded in the hand's `--why`. `FIX_DRILL.md` and `research/R-ASSISTANT-PRESENTATION-LIST.md` carry the duty by dated note when the build lands.
 
-LEFTOVERS: the duty is a session's rule, not code, until the `line` field is built — `LIMIT — step 2 of the note's build order; recorded in --why meanwhile`
+LEFTOVERS: LIMIT — the duty is a session's rule, not code, until the `line` field is built ~~the duty is a session's rule, not code, until the `line` field is built — `LIMIT — step 2 of the note's build order; recorded in --why meanwhile`~~ `LIMIT — step 2 of the note's build order, and recorded in --why meanwhile`
 
 RULINGS: R-GIT-2 RULED by Hussain, *"yes"* (the session-start duty at every hand; a build waiting on promotion goes first); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+*Dated note, 2026-10-28, same day (amos-assistant): 1 LEFTOVERS line(s) above corrected in place by strike — the original struck verbatim, the bare tag leading and the re-spelled backticked tag trailing — because the hand-off close splits an inline LEFTOVERS head on "; " (`handoff_check.leftovers_lines`) and the semicolon inside the tag read as untagged fragments, as in addendum 927's note. No word of the record changed.*
 
 ## Addendum 931 — R-GIT-3 RULED by Hussain: a promotion is attempted daily by the nightly on the committed HEAD and on demand at a build's close; adoption keeps 717's weekly-plus-urgent cadence; a failing node is carried across a promotion only BY NAME with its fault id, and the carried set may only SHRINK (session amos-assistant presenting its own research; 2026-10-28)
 
@@ -91329,11 +91331,13 @@ FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LI
 
 **Reading.** R-CL409-1 RATIFIED as built; no code change. g4's daily join is the reader's once prod-8a commits CL-410's series-clock reader module; the live re-measure on the real held book remains prod-49's stated LIMIT, run when prod-8a sends its sha.
 
-LEFTOVERS: a member's history before its 1h file is UNMEASURED to the reader and stops counting toward g4 — `LIMIT — the reader's own honesty; CL-416 decides which paths read the clock`
-LEFTOVERS: the live leg waits on CL-410's reader being committed — `LIMIT — prod-8a's commit; prod-49 runs it on the sha`
+LEFTOVERS: LIMIT — a member's history before its 1h file is UNMEASURED to the reader and stops counting toward g4 ~~a member's history before its 1h file is UNMEASURED to the reader and stops counting toward g4 — `LIMIT — the reader's own honesty; CL-416 decides which paths read the clock`~~ `LIMIT — the reader's own honesty, and CL-416 decides which paths read the clock`
+LEFTOVERS: LIMIT — the live leg waits on CL-410's reader being committed ~~the live leg waits on CL-410's reader being committed — `LIMIT — prod-8a's commit; prod-49 runs it on the sha`~~ `LIMIT — prod-8a's commit, and prod-49 runs it on the sha`
 
 RULINGS: R-CL409-1 RATIFIED by Hussain, *"yes"* (g4's daily join reads the clock reader's trading days, as built); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+*Dated note, 2026-10-28, same day (amos-assistant): 2 LEFTOVERS line(s) above corrected in place by strike — the original struck verbatim, the bare tag leading and the re-spelled backticked tag trailing — because the hand-off close splits an inline LEFTOVERS head on "; " (`handoff_check.leftovers_lines`) and the semicolon inside the tag read as untagged fragments, as in addendum 927's note. No word of the record changed.*
 
 ## Addendum 936 — F118 R-F118-2 RULED by Hussain: an oracle constant that a LATER RATIFIED ruling made stale may be re-pointed to that ruling, citing it, each as its own act — `mc_f04_shape_map` I6 and `mc_f50_forward_judge` I6 (session amos-assistant presenting prod-07's question; 2026-10-28)
 
@@ -91356,11 +91360,13 @@ FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LI
 
 **Reading.** CL-421 RULED, option (1). The ratified close (addendum 733, `FIX_DRILL.md`'s HAND-OFF) gains one step: `handoff_check` runs `release_gates.select` over the fold's changed paths and each selected gate on the fold's commit and on its base; a gate RED on both is NAMED in the hand-off with its fault id and does not block; a gate RED on the fold and GREEN on the base blocks the close as the fold's own regression. This is prod-07's build under F118; the drill and `FIX_DRILL.md` carry it by dated note when it lands. The selection's dynamic-import blind spot is stated, not fixed, by this ruling.
 
-LEFTOVERS: a gate reached only through a dynamic import or a child-process code string is not selected — `LIMIT — release_gates.select's declared blind spot; the nightly promotion attempt (R-GIT-3) is the backstop`
+LEFTOVERS: LIMIT — a gate reached only through a dynamic import or a child-process code string is not selected ~~a gate reached only through a dynamic import or a child-process code string is not selected — `LIMIT — release_gates.select's declared blind spot; the nightly promotion attempt (R-GIT-3) is the backstop`~~ `LIMIT — release_gates.select's declared blind spot, and the nightly promotion attempt (R-GIT-3) is the backstop`
 LEFTOVERS: nine gates exceed the 900 s timeout and their runtime is unmeasured — `CL-423`
 
 RULINGS: CL-421 RULED by Hussain, *"yes"* (the fold's close reruns the selected gates, base-relative); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+*Dated note, 2026-10-28, same day (amos-assistant): 1 LEFTOVERS line(s) above corrected in place by strike — the original struck verbatim, the bare tag leading and the re-spelled backticked tag trailing — because the hand-off close splits an inline LEFTOVERS head on "; " (`handoff_check.leftovers_lines`) and the semicolon inside the tag read as untagged fragments, as in addendum 927's note. No word of the record changed.*
 
 ## Addendum 938 — F118 CL-425 claim: Hussain's word that prod-07 may claim CL-425 ALONE past the rulings-queue check (`fold_claim --no-ruling-check`), the two unruled rows CL-422 and CL-424 untouched (session amos-assistant presenting prod-07's request; 2026-10-28)
 
@@ -91383,7 +91389,9 @@ FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LI
 
 **Reading.** R-F118-1 RATIFIED as built. The three repairs stand. The four-clause reading is the estate's test for a §46.3 gate repair from this date: a gate failing clause 2 is a true RED and a fault row; a gate failing clause 3 is a stale oracle constant and takes R-F118-2's route (re-pointed to the ratified ruling that moved it, as its own act) or §51; a repair is never taken in the same act as a build (R3). Each repair's prediction file carries the clause-2 reading so it can be audited.
 
-LEFTOVERS: clause 2 is a judgement from a diff, not a mechanical check — `LIMIT — recorded in each repair's prediction file; a tool that reads it is not proposed here`
+LEFTOVERS: LIMIT — clause 2 is a judgement from a diff, not a mechanical check ~~clause 2 is a judgement from a diff, not a mechanical check — `LIMIT — recorded in each repair's prediction file; a tool that reads it is not proposed here`~~ `LIMIT — recorded in each repair's prediction file, and a tool that reads it is not proposed here`
 
 RULINGS: R-F118-1 RATIFIED by Hussain, *"yes"* (the four-clause reading of a §46.3 gate repair, as built); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+*Dated note, 2026-10-28, same day (amos-assistant): 1 LEFTOVERS line(s) above corrected in place by strike — the original struck verbatim, the bare tag leading and the re-spelled backticked tag trailing — because the hand-off close splits an inline LEFTOVERS head on "; " (`handoff_check.leftovers_lines`) and the semicolon inside the tag read as untagged fragments, as in addendum 927's note. No word of the record changed.*
