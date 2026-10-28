@@ -1421,3 +1421,12 @@ until then, unlink every junction first and say so in your addendum. A worktree
 of this repository carries NO link onto the live stores: the same note's E1
 measured a checkout in a junctioned worktree rewriting the live tree's tracked
 files.
+
+*Dated addition, 2026-10-28 (append, not a table edit; F14 / CL-410, ledger
+addendum 945):* one pointer, per this file's rules. The F02 pointer's clause
+that compounding waits on CL-410 was retracted under addendum 926; the reader
+it waited on is this one.
+
+| Question | Where the answer lives |
+|---|---|
+| **Which clock is a daily file on, in which period, and how are two series joined by date without pairing returns a day apart?** | `adaptive_apex/series/series_clock.py` — `reading_for` reads one verdict per calendar QUARTER (ALIGNED, OFFSET with its lag, MIXED, UNRELATED, UNMEASURED) against the series' own 1h bars compounded to its RULED close (`anchor_close_utc`: 17:00 New York for FX, the venue's session close, else the UTC day); `align` moves only confirmed offsets and returns every date it holds. **A clock is a period, not a symbol**: the crosses' vendor daily is stamped a day late from 2010Q4, EURUSD was 2020Q4-2022Q3, EURCHF changed back in 2026Q1. **A correlation consumer aligns RETURNS, never closes** — a held close breaks the chain — and an all-member intersection inherits every member's holds. No decision path reads it yet (CL-416, a ruling). The gate is `scripts/mc_cl410_series_clock.py`, RED on I4b alone at the reader's resolution; read `research/R-CL410-series-clock.md` §4 before trusting it — ten amendments, two of them false invariants of the gate's own |

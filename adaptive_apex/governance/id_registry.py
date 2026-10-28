@@ -2038,6 +2038,10 @@ CL_DISPOSITION: dict = {
     # near-miss differs in its first digit whatever that digit is (5621ae8)
     "406": "CR-ADOPT-AUTHORITY",
     "407": "CR-ADOPT-AUTHORITY",
+    # F14 (2026-10-28, prod-8a): CL-410 FIXED - a daily file's clock is read per
+    # quarter against its own intraday at the ruled close, and `align` relabels
+    # confirmed offsets and returns what it holds (adaptive_apex/series/series_clock.py)
+    "410": "CR-SERIES-CLOCK",
 }
 
 

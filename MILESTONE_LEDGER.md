@@ -91464,3 +91464,71 @@ LEFTOVERS: 28.H waits on a week of refusal record, which waits on the hook build
 
 RULINGS: R-LAW-5 RULED by Hussain, *"yes"* (28.H deferred to a draft on the first week of refusal record); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 945 — F14 `VENDOR-FETCH-AND-TIME`: CL-410 FIXED and folded onto the new register row L88 `CR-SERIES-CLOCK` — **a daily file's clock is read quarter by quarter against its own intraday bars at the series' RULED close, and `align` moves only confirmed offsets to the trading day the bar summarises, returning every date it holds; the crosses' vendor daily has been stamped one day late since 2010Q4, EURUSD was for two years, and the row's 9 crypto "offsets" were never clocks** (session adaptive-apex-oneclick-prod-8a; F14 handed by Hussain in session, recorded by amos-assistant as assignment #4; built 2026-10-27, landed 2026-10-28)
+
+**The gap, named before the build (R3).** CL-410: *"nothing records which clock a series is on."* Every reader that joins two instruments' daily series by date paired the vendor's stamps as they were. On the cache, since 2021, CHFZAR against its own leg ZARUSD reads **0.002** joined that way and **-0.797** on the two 1h files compounded on one day.
+
+**Station 1 restated the row three times** (`research/R-CL410-series-clock.md` §1):
+- The offset is in the vendor's DAILY file (the 1h file agrees with the USD-leg triangulation at lag 0, CHFZAR 0.987), and it is a PERIOD, not a symbol: CHFZAR, CHFSGD, EURZAR and GBPZAR read lag 0 to 2010Q3 and lag -1 from 2010Q4; EURCHF went back to aligned in 2026Q1; EURUSD, a major, read lag -1 from 2020Q4 to 2022Q3 and lag 0 after. One lag per symbol is wrong outside the window it was read on.
+- None of the 9 crypto "offsets" and none of the 7 "+1 lags" is a clock: every lag reads near zero (UNI -0.028 / -0.004 / 0.003). Logged as **CL-415** (F03, K05).
+- The cross-asset panel reads S&P members and FRED only and is not exposed. A census of 28 cross-instrument date joins found two DECISION paths that are: ERC sizing (`instrument_risk`) and the seam repair's FX triangulation. Logged as **CL-416** (F14, K11, Needs a ruling YES).
+
+**Graded research** (the note §2). Decided on A: Lo & MacKinlay (1990) and Burns, Engle & Mezrich (1998) on the bias and its size; Hoffmann, Rosenbaum & Yoshida (2013) for an UNRELATED verdict before any lag; Steiger (1980) eq. (14) for "the best lag beats the runner-up", read from source; García-Pérez (2024) for why its size was measured, not assumed. Contrary A, run as an arm: Forbes & Rigobon's two-day returns (J4). B shaped the ruled day (LSEG: the 17:00 New York cut) and showed the vendor documents none (EODHD). Dimson, Scholes-Williams, Martens-Poon and Meng-Rosenthal-Rubin were cited and not quoted and shaped nothing.
+
+**Built** (`adaptive_apex/series/series_clock.py`, new).
+- `read_clock` / `reading_for`: one verdict per calendar quarter — UNMEASURED (n < 40), UNRELATED (max r < 0.5), MIXED (a month, or the quarter's head or tail window, reads another lag; or Steiger's Z1* below 3.09; or a verdict that acts carries r < 0.80 of the bar), else ALIGNED or OFFSET(lag).
+- The anchor's day ends at the series' RULED close: `anchor_close_utc` uses `series/fx_day` (17:00 New York, addendum 768) for FX, the venue's `session_calendar` close for the suffixes `bar_completeness` maps, and 00:00 UTC otherwise. A UTC-day anchor had read 15 ASX quarters OFFSET and would have moved aligned AU dates a day wrongly; prod-49 measured the same independently.
+- A triangulation anchor decides no verdict (its legs' clocks are unmeasured before the 1h history) and is kept as a hint in the reason.
+- `align(pairs, reading, kind)`: only OFFSET dates move; a weekend landing is dropped (close) or compounded forward (return); MIXED, UNRELATED, UNMEASURED, outside and collision dates are HELD and returned, never silently dropped. Its contract says a correlation consumer aligns RETURNS: a held close breaks the close chain.
+- Read-only, memoised on the files' (path, size, mtime); every cache read through `durable_replace.read_shared_text`.
+
+Nothing in a decision path calls it: g4 is wired by prod-49 under F02 / CL-409 (recorded, gates nothing); sizing and the seam repair are CL-416.
+
+**Simulated: RED on I4b alone.** `scripts/mc_cl410_series_clock.py`, pre-registration `artifacts/mc_cl410_series_clock/preregistration.md`, written before any code, with **ten dated amendments**, each naming whose defect it fixed:
+- BUILD: the floor (60 -> 40, the estate's floor for this question); the dominance statistic, mis-derived twice before it was right; the anchor's day; the head and tail windows.
+- GATE: I3 and I5 contradicted the pre-registered holds; I4's strict form was a false invariant (a break on a quarter's first day makes OFFSET correct); a plant inside `align` was invisible to I4; I4b added, stricter.
+- DROPPED, because it cannot be made honest: the triangulation anchor as a decider.
+
+Seeds 7, 20261027 and 410 ran RED at full size under amendment 7's build, with the same three failures each; their records are under `seen_runs/`. Fresh seed 271027 was fixed in amendment 9 before amendment 10's build ran. On it, and on the three seen seeds re-run:
+- 11 of 12 invariants hold: I1 0.13% false moves; I2 power 99.86%; I3 UNRELATED 99.97%; I4 wrong moves 0.10%; I5 RMSE J0 0.358 / J1 0.126 / J2 0.040; I6 J3 0.054 / J4 0.186; I8 0 of 607; I9; I10; I11 ASX-like session all ALIGNED; I7.
+- 5 of 5 plants RED; the twin GREEN.
+- **I4b fails**: 4 / 2 / 1 / 2 break quarters of 200 read ALIGNED with 15 or more post-break dates. Each has only 11-15 pairs at the minority lag, below what any window can read. It is the reader's resolution, in the STATUS-QUO direction: dates are left on the vendor's stamp, none is moved wrongly.
+- The check was NOT redefined to count pairs after the fresh seed failed it.
+
+**Measured on our own stores** (the gate's live record): the reader over 916 symbols (FX 834 OFFSET quarters on 48 symbols; US, HK, KO, TO, LSE, SW, AU and crypto OFFSET in none). Where both anchors measure, triangulation agrees with intraday on 2,077 of 2,079 quarters.
+
+**A defect of this fold's own, found and corrected the same day:**
+- The gate's first live leg aligned CLOSES for sizing and read AMD-CHFSGD +0.53 for -0.07: a held quarter becomes one spanning return.
+- CL-416's evidence cell first attributed the whole-series-shift figures (-0.286, -0.226) to `align`. It is struck and corrected in place: through `align` the held quarters cut sizing's all-member intersection from 2,269 dates to 148.
+
+**Tests.** `tests/test_cl410_series_clock.py`, new: 29 collected, 29 passed. `tests/test_one_register.py`: 19 collected before and after.
+
+**Fold.**
+- CL-410: Status ~~OPEN~~ FIXED 2026-10-28, folded onto the new row L88 `CR-SERIES-CLOCK` (vault 9dde62b, a HEAD-plus-mine blob of the two lines).
+- `CL_DISPOSITION["410"] = "CR-SERIES-CLOCK"`; `FOLDED_CL_IDS` gains "410".
+- `UNFOLDED_CL_BASELINE` 47 -> 51, MEASURED with `tools/ratchet_pin.py` at vault 9dde62b: left CL-410, arrived CL-421, CL-422, CL-423, CL-424 and CL-425 (logged by prod-07 into F118 at vault 82ce31d without moving the literal; recorded here, not this fold's rows). Pin `UNFOLDED_CL_VAULT` moved to 9dde62b, the old lines struck.
+- No git worktree was created or removed by this fold (ARCH-06 §28.F(iv)); the ratchet was measured in the shared tree, whose `id_registry.py` and `test_one_register.py` differed from HEAD by this fold's lines alone.
+- Numbered 945, not 925: 925 was taken by prod-18's F106 fold while this one waited on the claim extension (`--no-ruling-check`, refused by the auto-mode classifier and run by Hussain in session, 2026-10-28).
+- CL-415 and CL-416 were logged OPEN through the door by this fold.
+
+RULINGS: one self-resolved provisional, R-CL410-1 PROVISIONAL, IN FORCE AWAITING PRESENTATION (sent to amos-assistant this turn): CL-410 is folded FIXED although its gate is RED on I4b alone. The residual is measured and lies in the status-quo direction. Recommended: stand. Break test: the gate's four seeds. One raised for Hussain, not self-resolved: CL-416 (which dates ERC sizing and the seam repair read: the vendor's stamps, the dates `align` relabels with a per-pair intersection, or the own 17:00 New York candle — the open FX series choice of addendum 818).
+
+LEFTOVERS:
+- ERC sizing and the seam repair's FX triangulation pair the crosses' vendor stamps across clocks — `CL-416`
+- the same symbol's daily and 1h files describe unrelated returns on 8 crypto and 3 FX symbols — `CL-415`
+- ~~g4 does not yet read the reader — `CL-409`~~ (struck before landing: prod-49 wired it under addendum 926; nothing left) — `CL-409`
+- the gate is RED on I4b: up to about 19 dates per break quarter are left on the vendor's stamp — `PROVISIONAL R-CL410-1`
+- a whole-day relabel leaves the 2-3 hour gap between a 00:00 UTC close and a 17:00 New York day (J2 attenuation 0.922) — `LIMIT — Burns, Engle & Mezrich; the own candle removes it, CL-327`
+- a cross's history before its 1h file is held — `LIMIT — the triangulation anchor decides nothing, amendment 8`
+- `scripts/measure_series_clock.py` keeps the row's one-lag-per-symbol argmax as the gate's arm K0 — `LIMIT — the reader supersedes it; K0 is imported, not copied`
+
+SUITE: before any edit, at 6f199556 (parallel `-n 16`): **10,530 collected, 10,517 passed, 5 failed, 8 skipped**. The five failures are not this fold's; `tools/known_failures.py` declares none.
+- `test_r24_proposal_legs` and `test_pending_expiry`: carried, recorded in 918.
+- `test_emit_seq`: the shared-counter race.
+- `test_adopt_authority`'s commit-prefix test: F109's, folded since in 923.
+- `test_health_nightly_smoke`: the 840 s timeout under load.
+
+The after-run is in a dated note below.
+
+FILES: `adaptive_apex/series/series_clock.py`, `scripts/mc_cl410_series_clock.py`, `tests/test_cl410_series_clock.py`, `research/R-CL410-series-clock.md`, `artifacts/mc_cl410_series_clock/preregistration.md`, `artifacts/mc_cl410_series_clock/prereg_sha1.txt`, `artifacts/mc_cl410_series_clock/run_seed271027.json`, `artifacts/mc_cl410_series_clock/run_seed7.json`, `artifacts/mc_cl410_series_clock/run_seed20261027.json`, `artifacts/mc_cl410_series_clock/run_seed410.json`, `artifacts/mc_cl410_series_clock/seen_runs/run_seed7_amendment7.json`, `artifacts/mc_cl410_series_clock/seen_runs/run_seed20261027_amendment7.json`, `artifacts/mc_cl410_series_clock/seen_runs/run_seed410_amendment7.json`, `artifacts/mc_cl410_series_clock/seen_runs/run_seed271027_liveleg_defective.json`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `CLAUDE.md`; vault `05-build/open-items.md`. CL-415's and CL-416's `FAULT_CLASS` and cluster entries landed with their door rows (repo debcaaf5, vault 4656da8, carried by prod-18).
