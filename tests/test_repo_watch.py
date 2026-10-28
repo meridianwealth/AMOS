@@ -61,8 +61,33 @@ def _evidence(L):
     _g(L, "update-ref", "refs/heads/evidence/live-stores", c)
 
 
+def _dangling(L, msg, parent="HEAD"):
+    return _g(L, "commit-tree", _g(L, "rev-parse", "HEAD^{tree}"), "-p", parent, "-m", msg)
+
+
+def _pin(msg, name=None):
+    """CL-431: a proof pinned at refs/proofs/<sha> (or a planted wrong name)."""
+    def act(L):
+        c = _dangling(L, msg)
+        _g(L, "update-ref", name or f"refs/proofs/{c}", c, "")
+    return act
+
+
+def _tag(L, target="HEAD", annotated=True):
+    """F119: live/r<date>-<HEAD's sha7>, annotated 'promotion of <target>'."""
+    name = f"live/r20261028-{_g(L, 'rev-parse', 'HEAD')[:7]}"
+    args = ["tag"] + (["-a", "-m", f"promotion of {_g(L, 'rev-parse', target)}"]
+                      if annotated else []) + [name, target]
+    _g(L, *args)
+
+
 CLEAN = {
     "a routed commit": _commit("three\n\nCommit-Route: safe_commit"),
+    "a pinned proof": _pin("sealed run\n\nProof-Commit: addendum 1"),
+    "a pinned legacy proof": _pin("F1 proof commit (dangling, never on a ref)"),
+    "live-ready created on a commit another ref holds": lambda L: _g(L, "update-ref", "refs/heads/live-ready",
+                                                                     "HEAD~1", ""),
+    "a promotion tag": _tag,
     "an evidence snapshot": _evidence,
     "a notes ref": lambda L: _g(L, "notes", "add", "-m", "n", "HEAD"),
     "a live store written": lambda L: (L / "data" / "s.jsonl").write_text("{}\n{}\n", encoding="utf-8"),
@@ -75,6 +100,14 @@ SUSPECT = {
     "a rewound branch": (lambda L: _g(L, "update-ref", "refs/heads/work", "HEAD~1"), "REF_REWOUND"),
     "a deleted branch": (lambda L: _g(L, "update-ref", "-d", "refs/heads/evidence/live-stores"), "REF_DELETED"),
     "a switched HEAD": (lambda L: _g(L, "symbolic-ref", "HEAD", "refs/heads/evidence/live-stores"), "HEAD_SWITCHED"),
+    "a pin on a commit that is not a proof": (_pin("the fold, second half"), "PROTECTED_REF_UNRECOGNISED"),
+    "a proof pinned under another name": (_pin("sealed run\n\nProof-Commit: addendum 1", "refs/proofs/x"),
+                                          "PROTECTED_REF_UNRECOGNISED"),
+    "live-ready created on a commit no other ref holds": (
+        lambda L: _g(L, "update-ref", "refs/heads/live-ready", _dangling(L, "new\n\nCommit-Route: safe_commit"), ""),
+        "PROTECTED_REF_UNRECOGNISED"),
+    "a lightweight promotion tag": (lambda L: _tag(L, annotated=False), "PROTECTED_REF_UNRECOGNISED"),
+    "a promotion tag on another commit": (lambda L: _tag(L, target="HEAD~1"), "PROTECTED_REF_UNRECOGNISED"),
     "an unrouted commit on the evidence branch": (
         lambda L: _g(L, "update-ref", "refs/heads/evidence/live-stores",
                      _g(L, "commit-tree", _g(L, "rev-parse", "HEAD^{tree}"), "-p",
@@ -94,6 +127,28 @@ def test_what_a_harness_must_never_do_reads_suspect_by_its_kind(live, name):
     res = _window(live, act)
     assert res["verdict"] == "SUSPECT"
     assert kind in {x["kind"] for x in res["findings"] if x["level"] == "SUSPECT"}
+
+
+def test_a_protected_ref_moves_only_as_its_table_row_allows(live):
+    """CL-431 / F119, one table: a proof pin and a promotion tag never move
+    (the forced tag once read CLEAN, measured by prod-2f); live-ready moves by
+    fast-forward onto a commit another ref holds; a delete is REF_DELETED."""
+    def kinds(act):
+        return [(x["kind"], x["level"]) for x in _window(live, act)["findings"]]
+
+    proof = _dangling(live, "sealed run\n\nProof-Commit: addendum 1")
+    _g(live, "update-ref", f"refs/proofs/{proof}", proof, "")
+    assert kinds(lambda L: _g(L, "update-ref", f"refs/proofs/{proof}", _dangling(L, "x", parent=proof))) == \
+        [("PROTECTED_REF_MOVED", "SUSPECT")]
+    _tag(live)
+    name = f"live/r20261028-{_g(live, 'rev-parse', 'HEAD')[:7]}"
+    _commit("four\n\nCommit-Route: safe_commit")(live)
+    assert kinds(lambda L: _g(L, "tag", "-f", "-a", "-m", f"promotion of {_g(L, 'rev-parse', 'HEAD')}",
+                              name, "HEAD")) == [("PROTECTED_REF_MOVED", "SUSPECT")]
+    _g(live, "update-ref", "refs/heads/live-ready", "HEAD~1", "")
+    assert kinds(lambda L: _g(L, "update-ref", "refs/heads/live-ready", "HEAD")) == [("PROMOTED", "EXPECTED")]
+    assert kinds(lambda L: _g(L, "update-ref", "refs/heads/live-ready", "HEAD~2")) == [("REF_REWOUND", "SUSPECT")]
+    assert ("REF_DELETED", "SUSPECT") in kinds(lambda L: _g(L, "update-ref", "-d", f"refs/proofs/{proof}"))
 
 
 def test_a_store_write_is_listed_never_attributed(live):

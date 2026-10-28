@@ -51,6 +51,9 @@ def world(tmp_path_factory):
         "X": dangling("the fold lands, second half", landed),
         "F": dangling("F420 proof commit on a foreign root", root),
     }
+    # CL-431: a proof counts only when pinned, so the two good proofs are
+    for k in ("P", "T"):
+        _git(repo, "update-ref", f"refs/proofs/{ids[k]}", ids[k], "", env=env)
     return repo, env, {k: v[:10] for k, v in ids.items()}
 
 
@@ -73,10 +76,10 @@ def _check(repo, text, proofs=True):
 
 def test_is_proof_reads_the_commits_own_message_and_its_parent(git_scrubbed):
     repo, _env, ids = git_scrubbed
-    assert HC.is_proof(ids["P"], repo) and HC.is_proof(ids["T"], repo)
-    assert not HC.is_proof(ids["X"], repo), "a lost code commit never reads as a proof"
-    assert not HC.is_proof(ids["F"], repo), "a proof off HEAD's line is not this line's proof"
-    assert not HC.is_proof(ids["L"][:7] + "zz", repo)
+    assert HC.is_proof(ids["P"], repo) == HC.is_proof(ids["T"], repo) == "PINNED"
+    assert HC.is_proof(ids["X"], repo) == "NOT_DECLARED", "a lost code commit never reads as a proof"
+    assert HC.is_proof(ids["F"], repo) == "OFF_LINE", "a proof off HEAD's line is not this line's proof"
+    assert HC.is_proof(ids["L"][:7] + "zz", repo) == "NOT_A_COMMIT"
 
 
 def test_a_landed_commit_with_its_proofs_passes(git_scrubbed):

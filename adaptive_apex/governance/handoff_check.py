@@ -64,6 +64,7 @@ from typing import Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 
 from adaptive_apex.governance import git_env
 from adaptive_apex.governance import assignments as AS
+from adaptive_apex.governance import proof_commits as PC
 
 REPO = Path(__file__).resolve().parents[2]
 CHECKS = ("R", "B", "T", "A", "L", "H")
@@ -135,28 +136,17 @@ def is_ancestor(tok: str, repo: Path = REPO) -> bool:
     return git("merge-base", "--is-ancestor", tok, "HEAD", repo=repo).returncode == 0
 
 
-#: CL-420: a PROOF commit is built through a private index to prove a fold
-#: before it lands and is on no ref by design. It declares itself in its OWN
-#: message - a `Proof-Commit:` trailer (git-interpret-trailers' key: value
-#: form), or the legacy subject words "proof commit" - so the addendum's prose
-#: can never exempt a lost code commit, whose message says nothing of the kind.
-PROOF_TRAILER = "Proof-Commit"
-_PROOF_TRAILER = re.compile(rf"^{PROOF_TRAILER}[ \t]*:", re.M)
-_PROOF_SUBJECT = re.compile(r"\bproof commit\b", re.I)
+#: CL-420 / CL-431: a PROOF commit is built through a private index to prove
+#: a fold before it lands and is on no branch by design. What declares one,
+#: and the pin that keeps git gc from deleting it, are owned by
+#: `adaptive_apex/governance/proof_commits.py`; read there.
+PROOF_TRAILER = PC.PROOF_TRAILER
 
 
-def is_proof(tok: str, repo: Path = REPO) -> bool:
-    """True when `tok` declares itself a proof commit AND its first parent is
-    in HEAD's history (it was built on the line it proves, not elsewhere)."""
-    r = git("log", "-1", "--format=%P%n%B", tok, repo=repo)
-    if r.returncode != 0:
-        return False
-    parents, _, body = r.stdout.partition("\n")
-    subject = body.split("\n", 1)[0]
-    if not (_PROOF_TRAILER.search(body) or _PROOF_SUBJECT.search(subject)):
-        return False
-    first = (parents.split() or [None])[0]
-    return bool(first) and is_ancestor(first, repo)
+def is_proof(tok: str, repo: Path = REPO) -> str:
+    """The proof reading of `tok`: PINNED, UNPINNED, OFF_LINE, NOT_DECLARED or
+    NOT_A_COMMIT (`proof_commits.reading`)."""
+    return PC.reading(tok, repo)[1]
 
 
 def _leaves_git(p: str) -> bool:
@@ -803,10 +793,21 @@ def check_addendum(block: Optional[Tuple[int, str, str]], *, is_commit_f, is_anc
     off = [t for t in commits if not is_ancestor_f(t)]
     # CL-420: a self-declared proof commit off HEAD is evidence, not a lost
     # landing; it never stands in for one, so a landed commit is still owed.
-    proofs = [t for t in off if is_proof_f is not None and is_proof_f(t)]
-    stray = [t for t in off if t not in proofs]
+    # CL-431: it counts only PINNED - an unpinned proof is named while it still
+    # exists to be pinned, because once git gc prunes it the citation silently
+    # reads as no commit at all. A bool reading (a stub) means PINNED or not.
+    def _verdict(t):
+        v = is_proof_f(t) if is_proof_f is not None else False
+        return ("PINNED" if v else "NOT_DECLARED") if isinstance(v, bool) else v
+    verdicts = {t: _verdict(t) for t in off}
+    proofs = [t for t in off if verdicts[t] == "PINNED"]
+    unpinned = [t for t in off if verdicts[t] == "UNPINNED"]
+    stray = [t for t in off if verdicts[t] not in ("PINNED", "UNPINNED")]
     if stray:
         return False, f"addendum {n} cites {stray} not in HEAD's history"
+    if unpinned:
+        return False, (f"addendum {n} cites proof commit(s) {unpinned} not pinned under "
+                       f"refs/proofs/ - run tools/pin_proof.py on each before git gc prunes it")
     landed = len(commits) - len(proofs)
     if not landed:
         return False, f"addendum {n} cites only proof commits {proofs}, none in HEAD's history"

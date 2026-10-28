@@ -100,3 +100,43 @@ requires a real landing beside it.
 **Agreement:** the three legs agree. The graded A sources give the declaration form and the ancestry rule, the
 measurement on our own ledger moves exactly the one addendum the row names, and the simulated worlds and plants agree
 with the oracle. The contrary source bounds the evidence's lifetime and is carried as CL-431.
+
+## 7. CL-431, built the same day: the pin (dated addition, 2026-10-28)
+
+**The gap.** §6's first known gap: a proof is unreachable, so `git gc` prunes it after `gc.pruneExpire`, and a
+citation of it then reads as no commit. No reader can tell that from any other hex string in the text.
+
+**The design.**
+- `adaptive_apex/governance/proof_commits.py` is the one owner of what declares a proof and of where it is kept.
+  `handoff_check` and the repository watcher both import it.
+- A proof is pinned at `refs/proofs/<full sha>` by `tools/pin_proof.py`. The pin is create-only (`update-ref` with
+  an empty old value), and a commit that does not declare a proof is refused by name.
+- Check A counts a proof only when it is PINNED. An UNPINNED proof fails by name, naming the tool, while it still
+  exists to be pinned.
+- `adaptive_apex/governance/repo_watch.py` carries ONE protected-refs table, agreed with prod-2f for F119:
+  - for each prefix, how a created tip is recognised and whether the ref may move;
+  - a proof pin and a promotion tag never move;
+  - `live-ready` moves by fast-forward onto a commit another ref holds;
+  - a delete stays REF_DELETED.
+  This closes a second gap prod-2f measured: a forced promotion tag move read CLEAN, because its forward commit was
+  routed.
+
+**Measured** (`tests/test_cl431_proof_pins.py`, a real scratch repository): git's own `gc --prune=now`, with the
+grace period brought forward, deletes an unpinned proof, which then reads NOT_A_COMMIT, and keeps its pinned twin.
+The hand-off check reading the pruned citation passes silently. That is the fault, run, and the reason the pin is
+owed before gc rather than detected after.
+
+**Break test** (four plants, sources restored byte-identical):
+
+| plant | result |
+|---|---|
+| the table bypassed | 8 failed |
+| protected refs allowed to move | 1 failed |
+| every created tip recognised | 5 failed |
+| the unpinned refusal dropped | 1 failed |
+
+One plant was first written wrong (it widened the counted set while the refusal still fired) and survived. It was
+re-planted as the refusal removed, which is the break it was meant to be.
+
+**Agreement:** the git-gc documentation's grace period (graded A, §3) is reproduced on our own scratch repository
+by git itself, and the plants agree that each rule is load-bearing.

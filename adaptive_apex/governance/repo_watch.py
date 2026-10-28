@@ -37,11 +37,12 @@ import contextlib
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import time
 from pathlib import Path
-from typing import Callable, Dict, List, Optional
+from typing import Callable, Dict, List, Optional, Tuple
 
 from adaptive_apex.governance import git_env
 
@@ -114,6 +115,75 @@ def _new_commits(repo, old: Optional[str], new: str, others: List[str]) -> List[
     return rows
 
 
+# ------------------------------------------------------- protected refs
+# ONE table for every ref whose writer is a single estate tool (CL-431, agreed
+# with prod-2f for F119): how a CREATED tip is recognised, whether the ref may
+# move (never, or fast-forward only), and that it is never deleted (a delete is
+# REF_DELETED above). A protected ref is never read through the commit-route
+# rule below, which is why a forced tag move once read CLEAN.
+def _peels_to_commit_on_another_ref(repo, ref: str, new: str) -> Tuple[bool, str]:
+    """F119 live-ready: promotion never makes a commit, so the tip already
+    sits on another ref that is not itself protected."""
+    out = _git(repo, "for-each-ref", "--contains", new, "--format=%(refname)") or ""
+    others = [r for r in out.split() if r != ref and protected_rule(r) is None]
+    return (True, f"tip on {others[0]}") if others else (False, "tip is on no other ref")
+
+
+def _promotion_tag(repo, ref: str, new: str) -> Tuple[bool, str]:
+    """F119 live/r<YYYYMMDD>-<sha7>: annotated, peels to a commit whose sha
+    starts with the name's sha7, first message line 'promotion of <sha>'."""
+    m = re.fullmatch(r"refs/tags/live/r\d{8}-([0-9a-f]{7})", ref)
+    if not m:
+        return False, "the tag name is not live/r<YYYYMMDD>-<sha7>"
+    if (_git(repo, "cat-file", "-t", new) or "").strip() != "tag":
+        return False, "the tag is not annotated"
+    sha = (_git(repo, "rev-parse", f"{new}^{{commit}}") or "").strip()
+    if not sha.startswith(m.group(1)):
+        return False, f"the tag peels to {sha[:12]}, not {m.group(1)}"
+    first = ((_git(repo, "tag", "-l", "--format=%(contents:subject)", ref[len("refs/tags/"):]) or "")
+             .strip())
+    if first != f"promotion of {sha}":
+        return False, f"the tag message reads {first[:60]!r}"
+    return True, f"promotion of {sha[:12]}"
+
+
+def _pinned_proof(repo, ref: str, new: str) -> Tuple[bool, str]:
+    """CL-431 refs/proofs/<sha>: named for its own tip, which declares itself
+    a proof in its own message (`proof_commits.declares_proof`)."""
+    from adaptive_apex.governance import proof_commits as PC
+    if ref != PC.pin_ref(new):
+        return False, "the pin is not named for its tip"
+    if PC.declares_proof(_git(repo, "log", "-1", "--format=%B", new) or ""):
+        return True, "a self-declared proof"
+    return False, "the tip does not declare a proof"
+
+
+#: (match, kind EXPECTED reads, moves allowed, recogniser) - match is an exact
+#: ref name or a prefix ending in "/"; moves: "none" or "ff"
+PROTECTED_REFS = (
+    ("refs/proofs/", "PROOF_PINNED", "none", _pinned_proof),
+    ("refs/heads/live-ready", "PROMOTED", "ff", _peels_to_commit_on_another_ref),
+    ("refs/tags/live/", "PROMOTION_TAGGED", "none", _promotion_tag),
+)
+
+
+def protected_rule(ref: str):
+    for rule in PROTECTED_REFS:
+        if (ref.startswith(rule[0]) if rule[0].endswith("/") else ref == rule[0]):
+            return rule
+    return None
+
+
+def _protected_finding(repo, rule, ref: str, old: Optional[str], new: str) -> dict:
+    _match, kind, moves, recognise = rule
+    if old and moves == "none":
+        return {"kind": "PROTECTED_REF_MOVED", "level": SUSPECT, "ref": ref, "from": old, "to": new,
+                "why": "this ref is created once and never moved"}
+    ok, why = recognise(repo, ref, new)
+    return {"kind": kind if ok else "PROTECTED_REF_UNRECOGNISED", "level": EXPECTED if ok else SUSPECT,
+            "ref": ref, "to": new, "why": why}
+
+
 def _key_diff(before: List[str], after: List[str]) -> dict:
     b, a = set(before), set(after)
     return {"added": sorted(a - b), "removed": sorted(b - a)}
@@ -144,6 +214,10 @@ def compare(before: dict, after: dict) -> dict:
             continue
         if old and _git(repo, "merge-base", "--is-ancestor", old, new) is None:
             f.append({"kind": "REF_REWOUND", "level": SUSPECT, "ref": ref, "from": old, "to": new})
+            continue
+        rule = protected_rule(ref)
+        if rule is not None:
+            f.append(_protected_finding(repo, rule, ref, old, new))
             continue
         if ref.startswith(FORWARD_ONLY):
             f.append({"kind": "REF_FORWARD", "level": EXPECTED, "ref": ref, "to": new})
