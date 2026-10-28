@@ -1169,6 +1169,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-441": "K05",
     # a ruled mechanism whose input has no producer on any schedule
     "CL-442": "K14",
+    # a gate's fixed date is not applied to its live reads, so aged data reads
+    # RED and a plant cannot fire
+    "CL-443": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
