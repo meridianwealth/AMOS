@@ -171,3 +171,45 @@ def test_a_registry_priced_major_gets_no_second_block_in_the_loop(tmp_path, monk
     assert "BTC-USD" not in blocks
     assert {"ETH-USD", "SOL-USD"} <= set(blocks)
     assert blocks["ETH-USD"]["round_trip"] is None    # no read: ABSENT, never a zero
+
+
+# -- CL-442: the later-day read is taken by a standing loop -------------------
+
+def test_the_major_read_is_a_registered_daily_standing_loop_in_the_ghost_pattern():
+    """Registration IS the alarm (CL-123): without an entry in `LOOPS`, no
+    process takes CL-439's second read and nothing notices that none did."""
+    import re
+    import scripts.daemon_manager as dm
+    from adaptive_apex.runtime.process_identity import STANDING_FLAG
+    argv, log = dm.LOOPS["major_cost"]
+    assert argv[0] == "scripts/measure_per_instrument_cost.py" and STANDING_FLAG in argv
+    assert "--majors-only" in argv
+    assert int(argv[argv.index("--interval-seconds") + 1]) == 86400
+    assert log.startswith("data/")
+    src = open(dm.__file__, encoding="utf-8").read()
+    m = re.search(r"-match \"\s*\n?\s*\"'([^']+)' \}", src)
+    assert m and "measure_per_instrument_cost\\\\.py" in m.group(1)
+
+
+def test_each_cycle_reads_its_run_day_at_the_boundary_and_a_failure_is_logged(monkeypatch, capsys):
+    m = _measurer()
+    days = iter(["2026-10-29", "2026-10-30"])
+    seen = []
+    monkeypatch.setattr(m, "today_utc", lambda: next(days))
+    monkeypatch.setattr(m.time, "sleep", lambda s: None)
+
+    def once(a, run_on):
+        seen.append(run_on)
+        if run_on == "2026-10-29":
+            raise RuntimeError("venue unreachable")
+        return 0
+    monkeypatch.setattr(m, "run_once", once)
+    assert m.main(["--continuous", "--majors-only", "--max-cycles", "2"]) == 0
+    assert seen == ["2026-10-29", "2026-10-30"]
+    assert "cycle on 2026-10-29 failed" in capsys.readouterr().out
+
+
+def test_a_one_off_still_requires_its_run_day():
+    m = _measurer()
+    with pytest.raises(SystemExit):
+        m.main(["--majors-only"])

@@ -22,6 +22,14 @@ bitcoin XBT, which the base-asset map cannot find), and every row records
 the band a second read is compared within (`cost_coverage.second_read`). A
 read of a major is EVIDENCE until a second read on a LATER day agrees.
 
+CL-442: that later read is taken by the standing loop `major_cost` under the
+daemon manager (`--continuous --majors-only`, one read a day), so the ruled
+charge no longer waits on a session running this by hand. Under
+`--continuous` the run day is read from the clock once per cycle at the I/O
+boundary, a failed cycle is a log line and the loop sleeps to the next, and
+every row carries the release id. The whole-target measurement stays on
+demand.
+
 Writes one row per instrument per sample to its own ledger. **Registration into
 `cost_registry` is NOT done here** — that is a cost act with its own evidence and
 ruling, and this produces the evidence for it.
@@ -127,16 +135,57 @@ def read_tiers(instruments, run_on: str) -> dict:
     return out
 
 
+def today_utc() -> str:
+    """The run day at the I/O boundary of a standing cycle (CL-442)."""
+    return time.strftime("%Y-%m-%d", time.gmtime())
+
+
+def _release_id_here():
+    # CL-244, addendum 717 ruling 1: every record row carries the release id
+    from adaptive_apex.governance.live_root import release_id_here
+    return release_id_here()
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser()
-    p.add_argument("--on", required=True)
+    p.add_argument("--on", default=None,
+                   help="run day, YYYY-MM-DD; required for a one-off, the "
+                        "launch day under --continuous")
     p.add_argument("--samples", type=int, default=3)
     p.add_argument("--interval-s", type=float, default=1.2)
     p.add_argument("--limit", type=int, default=0, help="0 = all targeted")
     p.add_argument("--out", default=OUT)
     p.add_argument("--majors-only", action="store_true",
                    help="CL-439: measure only the traded majors")
+    p.add_argument("--continuous", action="store_true",
+                   help="CL-442, the standing loop: one read per interval, the "
+                        "run day read from the clock once per cycle")
+    p.add_argument("--interval-seconds", type=int, default=86400)
+    p.add_argument("--max-cycles", type=int, default=None,
+                   help="stop after this many cycles (tests); default forever")
     a = p.parse_args(argv)
+    if not a.continuous:
+        if not a.on:
+            p.error("--on is required for a one-off measurement")
+        return run_once(a, a.on)
+    cycles = 0
+    while True:
+        run_on = today_utc()                      # the I/O boundary, once per cycle
+        started = time.time()
+        try:
+            run_once(a, run_on)
+        except Exception as exc:                  # noqa: BLE001 - logged, next cycle
+            print(f"major_cost: cycle on {run_on} failed: {exc!r}; sleeping to the next")
+        sys.stdout.flush()
+        cycles += 1
+        if a.max_cycles is not None and cycles >= a.max_cycles:
+            return 0
+        time.sleep(max(0.0, a.interval_seconds - (time.time() - started)))
+
+
+def run_once(a, run_on: str) -> int:
+    """One measurement on `run_on`: the body the one-off and every standing
+    cycle share."""
 
     majors = [r["instrument"] for r in TRADED_MAJOR_ROWS]
     if a.majors_only:
@@ -148,7 +197,7 @@ def main(argv=None) -> int:
             crypto = crypto[:a.limit]
         crypto += [m for m in majors if m not in crypto]
 
-    tiers = read_tiers(crypto, a.on)
+    tiers = read_tiers(crypto, run_on)
     by_rate = {}
     for inst, t in tiers.items():
         by_rate.setdefault((t.taker_bps, t.maker_bps), []).append(inst)
@@ -180,7 +229,7 @@ def main(argv=None) -> int:
                 b = kraken_depth(pair)
                 rec = measure_instrument(
                     instrument=inst, venue_pair=pair, bids=b["bids"],
-                    asks=b["asks"], tier=tier, run_on=a.on)
+                    asks=b["asks"], tier=tier, run_on=run_on)
                 rec["tick_size_bps"] = tick_size_bps(TICKS.get(pair), b["bids"], b["asks"])
                 samples.append(rec)
                 spreads.append(rec["quoted_spread_bps"])
@@ -195,15 +244,18 @@ def main(argv=None) -> int:
         # defaults to a RATE-LIMIT courtesy interval and a reader cannot
         # otherwise tell a measured dispersion from an unmoved book.
         best = fold_samples(samples, interval_s=a.interval_s)
+        best["release"] = _release_id_here()
         rows.append(best)
         if i % 10 == 0 or i == len(crypto):
             print(f"  {i}/{len(crypto)}  last {inst} "
                   f"spread {best['quoted_spread_bps_median']:.2f} bps")
 
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
-    with open(a.out, "a", encoding="utf-8") as fh:
-        for r in rows:
-            fh.write(json.dumps(r) + "\n")
+    # CL-442: a standing loop now writes this store, so each row is one whole
+    # locked append (F98's census refuses a multi-row append a kill can tear)
+    from adaptive_apex.governance.locked_append import append_line
+    for r in rows:
+        append_line(a.out, json.dumps(r))
 
     print()
     print(f"measured {len(rows)} instruments · not listed {len(absent)} · "

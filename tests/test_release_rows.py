@@ -102,6 +102,7 @@ def test_every_loop_script_names_the_stamp():
         "cross_asset": ["scripts/cross_asset_loop.py"],
         "fill_capture": ["adaptive_apex/connectors/fill_capture.py"],
         "kappa_collector": ["scripts/measure_kraken_kappa.py"],
+        "major_cost": ["scripts/measure_per_instrument_cost.py"],    # F10 / CL-442
         "probe_weekly": ["scripts/weekly_probe.py"],
     }
     missing = [n for n in loops if n not in via]
