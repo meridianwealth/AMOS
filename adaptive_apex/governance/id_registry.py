@@ -1943,6 +1943,14 @@ CL_DISPOSITION: dict = {
     # chain's next append is read by the append's own decision without
     # executing it, and a P1 pages while it would be refused (7dc222f2)
     "405": "CR-RECEIPT-CHAIN-WATCH",
+    # F119 (2026-10-28, prod-2f, addendum 964): CL-426..CL-429 FIXED - ARCH-06
+    # section 28 v1.7 built: the live-ready line and its promotion gate, the
+    # nightly attempt and reader, one session one tree, the worktree tool
+    # (6ce4028c, b29772d3, ed56f6d1, 6ce09c41)
+    "426": "CR-S28-RELEASE-FLOW",
+    "427": "CR-S28-RELEASE-FLOW",
+    "428": "CR-S28-RELEASE-FLOW",
+    "429": "CR-S28-RELEASE-FLOW",
     # F105 MONEY-PATH-ROOT-ANCHOR (2026-10-23, prod-8a, addendum 865): the
     # money path's singletons resolve under the code's own live root, an order
     # goes out only from the machine's registered live root, paper is its own

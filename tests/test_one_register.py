@@ -902,8 +902,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "9be1e8ccec33a2be3fe911c4197ad71fcd605f66"~~
 #: ~~UNFOLDED_CL_VAULT = "4f283de247448c2af7e779b49d12f5db4fa04287"~~   # its pin, struck 2026-10-28 by the F03 / CL-415 fold above
 #: ~~UNFOLDED_CL_VAULT = "487c3098a88e4724194e02542f819dc57205df52"~~   # its pin, struck 2026-10-28 by the F116 / CL-405 fold below
-UNFOLDED_CL_BASELINE = 56   # 2026-10-28 by the F116 / CL-405 fold (prod-7a, addendum 955; -1: CL-405 folded onto L89 CR-RECEIPT-CHAIN-WATCH; arrived none) MEASURED with tools/ratchet_pin.py at vault d20fd5b, counting HEAD's FOLDED_CL_IDS plus "405": left CL-405, arrived none
-UNFOLDED_CL_VAULT = "d20fd5b7e606c9f1aba927cdba4819c4677949e7"
+#: ~~UNFOLDED_CL_BASELINE = 56~~   # 2026-10-28 by the F116 / CL-405 fold (prod-7a, addendum 955; -1: CL-405 folded onto L89 CR-RECEIPT-CHAIN-WATCH; arrived none) MEASURED with tools/ratchet_pin.py at vault d20fd5b, counting HEAD's FOLDED_CL_IDS plus "405": left CL-405, arrived none
+#: ~~UNFOLDED_CL_VAULT = "d20fd5b7e606c9f1aba927cdba4819c4677949e7"~~   # its pin, struck 2026-10-28 by the F119 fold below
+UNFOLDED_CL_BASELINE = 52   # 2026-10-28 by the F119 / CL-426..429 fold (prod-2f, addendum 964; -4: CL-426..429 folded onto L90 CR-S28-RELEASE-FLOW; arrived none) MEASURED with tools/ratchet_pin.py at vault ad0304d, counting HEAD's CL_DISPOSITION plus "426"-"429" in a throwaway worktree at plain HEAD: left CL-426..429, arrived none
+UNFOLDED_CL_VAULT = "ad0304d825f5e8d1f05bf409e1919e641e46626f"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1793,6 +1795,10 @@ FOLDED_CL_IDS = frozenset({
     "410",    # L88 CR-SERIES-CLOCK - a daily file's clock is read per quarter at the ruled close, and align relabels confirmed offsets (F14, prod-8a)
     "415",    # L53 CR-DATA-GATE - a symbol's daily and 1h files read per quarter as one instrument or two (F03, prod-c5)
     "405",    # L89 CR-RECEIPT-CHAIN-WATCH - the chain's next append read by its own decision; a P1 while it would refuse (F116, prod-7a, 2026-10-28)
+    "426",    # L90 CR-S28-RELEASE-FLOW - the live-ready line moves only on a pass of its own bytes (F119, prod-2f, 2026-10-28)
+    "427",    # L90 CR-S28-RELEASE-FLOW - the nightly attempts a promotion and reads the line (F119, prod-2f, 2026-10-28)
+    "428",    # L90 CR-S28-RELEASE-FLOW - a session lands only from the tree it was handed (F119, prod-2f, 2026-10-28)
+    "429",    # L90 CR-S28-RELEASE-FLOW - the one worktree tool and landing from a worktree (F119, prod-2f, 2026-10-28)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
