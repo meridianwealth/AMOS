@@ -1172,6 +1172,7 @@ FAULT_CLASS: Dict[str, str] = {
     # a gate's fixed date is not applied to its live reads, so aged data reads
     # RED and a plant cannot fire
     "CL-443": "K05",
+    "CL-444": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
