@@ -91714,3 +91714,85 @@ SUITE: before any edit, at cf60a200 (parallel `-n 12`): **10,733 collected, 10,7
 The after-run is in a dated note below.
 
 FILES: `adaptive_apex/governance/ruling_record.py`, `adaptive_apex/governance/adopt_authority.py`, `scripts/mc_cl413_partial_scope.py`, `tests/test_cl413_partial_scope.py`, `research/R-CL413-partial-scope.md`, `artifacts/mc_cl413_partial_scope/preregistration.md`, `artifacts/mc_cl413_partial_scope/prereg_sha1.txt`, `artifacts/mc_cl413_partial_scope/run_2026-10-28.json`, `tools/fold_pending/F35_apply_fold_413.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`; vault `05-build/open-items.md` (4f283de).
+
+## Addendum 949 — F118 CL-422 RULED by Hussain: a NEW test that fails in a release candidate is NAMED on the gate verdict as NEW-FAILING and does not block, until the question of a release copy carrying repository history (CL-425's suite half) is ruled (session amos-assistant presenting prod-07's question; 2026-10-28)
+
+**What was presented.** CL-422 (F118-RELEASE-GATE-CLEARING, prod-07): the release gate compares the candidate's suite with the previous release's failing set, so a test with no baseline that fails in the candidate counts for nothing — on `r20261027-21e165f`, 20 of 1,127 new items failed invisibly and 122 were blind for not being GREEN at base. Options: (1) name every failing new item on the verdict as NEW-FAILING, non-blocking, until the history question is ruled; (2) block on any failing new item now; (3) ignore, as today. Break test, prod-07: all 21 new items that failed on that release (20 failed, 1 skipped) pass in a worktree with a `.git`, so blocking today would have failed the release 21 times with no code defect — the environment (the git-less export) is the noise, not the tests. Known gap: a genuine new regression is visible but does not stop a build until the history question is ruled; the reader at the hand and at adoption reads the NEW-FAILING list. Recommendation: (1).
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** CL-422 RULED, option (1): the release gate's verdict carries a NEW-FAILING list by name; it does not move PASS or FAIL until CL-425's suite half (a `.git` in an adoptable release, or a twin export) is ruled, at which point the blocking form is raised as its own question. prod-07's build under F118. The assistant reads the NEW-FAILING list at every hand and names it in the adoption ask.
+
+LEFTOVERS: a genuine new regression is named but does not block until the history question is ruled — `LIMIT — CL-425's suite half, Hussain's, and the reader's duty meanwhile`
+
+RULINGS: CL-422 RULED by Hussain, *"yes"* (NEW-FAILING named on the verdict, non-blocking until the history question is ruled); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 950 — F118 CL-423 RULED by Hussain: the nine release-gate simulation gates that outrun the 900 s budget carry a DECLARED, DATED per-gate budget of twice their measured runtime; 900 s stays the default and TIMEOUT still reads FAIL (session amos-assistant presenting prod-07's question; 2026-10-28)
+
+**What was presented.** CL-423 (F118-RELEASE-GATE-CLEARING, prod-07): nine gates (adopt_under_cooldown, cl172_retire_option, executor, f102, f12_station, f13_breadth, f29, f46, hunt_by_shape) exceed `release_gates.TIMEOUT_S` = 900 and read TIMEOUT, which the gate reads FAIL, whatever their code does. Options: (1) declared, dated per-gate budgets for the nine only, each twice its measured runtime, in the gate registry, default unchanged, TIMEOUT still FAIL; (2) raise the default for every gate; (3) make the nine faster. Break test, prod-07, measured with no limit four at a time: the nine take 1,014 s to 4,335 s; eight pass; `mc_f46_register_shape` fails for its own reason — it draws its test cases from a moving window of live vault history, logged as CL-432 — so the budget fixes exactly eight and the ninth stays RED honestly until CL-432 is built. Cost about 1.5 h more release-gate time over four workers. Known gap: the factor two is a priori; a gate whose runtime grows with the live stores drifts toward its budget, and the first TIMEOUT after the budget is set re-opens this; runtimes measured once, today, on today's state. Recommendation: (1).
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** CL-423 RULED, option (1): `release_gates` gains a per-gate budget declaration for the nine named gates, each twice the runtime prod-07 measured on 2026-10-28, each entry carrying the measurement and its date; every other gate keeps 900 s; TIMEOUT reads FAIL as before. prod-07's build under F118. CL-432 (`mc_f46`'s moving window) is its own row.
+
+LEFTOVERS: the factor two is a priori and the runtimes were measured once on today's state — `LIMIT — the first TIMEOUT after the budget is set is the measurement that re-opens this`
+LEFTOVERS: mc_f46 stays RED for a reason no budget fixes — `CL-432`
+
+RULINGS: CL-423 RULED by Hussain, *"yes"* (declared per-gate budgets at twice measured runtime for the nine); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 951 — F118 CL-424 RULED by Hussain: a shrink-only GATE-STATE MANIFEST declares each simulation gate's live-state dependencies; the estate copier carries every declared file; a gate RED on a declared file the copy lacks reads STATE with the file named, never FAIL (session amos-assistant presenting prod-07's question; 2026-10-28)
+
+**What was presented.** CL-424 (F118-RELEASE-GATE-CLEARING, prod-07): the release gate runs each MC gate in an estate copy that carries only what the copier knows about, so a gate that reads a live file nothing declares (a vendor cache file, the kappa record, a sampler ledger) reads FAIL for a missing file, indistinguishable on the verdict from a code defect; 13 of the 72 RED gates on `r20261027-21e165f` were undeclared state. Options: (1) a manifest in the shape of `tests/live_state_tests.json`, shrink-only, each entry naming the gate and the file; the copier copies what is declared; a missing declared file reads STATE, named; an undeclared missing file still reads FAIL, so declaring is the only way to stop the red; (2) copy the whole live data tree into every copy (hours per build, hides the dependency); (3) leave it. Break test, two of thirteen gates measured by prod-07: `mc_cl396_g4_accounting` — the copy kept a cache file's sidecar and dropped the file; copying `005930_KO_1h.csv` into the estate copy alone made it GREEN with 12 of 12 plants RED and its live leg running, so the manifest alone fixes it; `mc_f10_cost_knowledge_and_bounds` — copying its four missing US 15-minute cache files cleared I5 and 8 of 10 invariants hold, but I1 is a stale world (F82's v3 correction after the world's knowledge date; a §46.3 repair under R-F118-1) and I9 reads the live kappa record that grew under it (CL-433), which no file copy fixes. Known gap: 2 of 13 measured; the manifest fixes the file-dependency class only; a stale constant and a live record read at gate time have their own routes; `mc_f46`'s moving window of live vault history is a fourth shape (CL-432). Recommendation: (1), gap stated.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** CL-424 RULED, option (1): a gate-state manifest (a file beside the gates, shrink-only, each entry citing the gate and the dependency, deletions by the gate that stops reading live state) read by the estate copier in `tools/release.py` and by `release_gates.reading`, which returns STATE with the missing file named for a declared dependency the copy lacks and FAIL otherwise. prod-07's build under F118. The three other dependency classes (stale constant, live record read at gate time, moving window of vault history) are outside this ruling and have their rows or routes.
+
+LEFTOVERS: 2 of 13 state-reading gates measured — `LIMIT — the manifest's first filling measures the other eleven`
+LEFTOVERS: a stale constant or a live record read at gate time is not a file the copier can carry — `LIMIT — R-F118-1 repairs and CL-433 / CL-432 are those routes`
+
+RULINGS: CL-424 RULED by Hussain, *"yes"* (a shrink-only gate-state manifest, declared files copied, a missing declared file reads STATE); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 952 — F14 R-CL410-1 RATIFIED by Hussain: the series-clock reader's fold stands FIXED with its gate RED on I4b alone — the reader's resolution at a break inside a quarter, status-quo direction, the check not redefined (session amos-assistant presenting prod-8a's provisional; 2026-10-28)
+
+**What was presented.** R-CL410-1, self-resolved and break-tested by prod-8a under addendum 945 (build cf60a200, `adaptive_apex/series/series_clock.py`, gate `scripts/mc_cl410_series_clock.py`): CL-410 folded FIXED with the gate RED on I4b alone. What I4b measures: at a break inside a quarter, 1 to 4 break quarters of 200 read ALIGNED with 15 to 19 post-break dates, because those dates form only 11 to 15 pairs with the anchor at the minority lag, below the M_MIN pairs any window needs to read a lag — the reader's resolution, not a constant a further rule would honestly fix. Direction: status quo, the dates stay on the vendor's stamp, none moved wrongly; wrongly moved dates overall 0.10% of moved dates. Options: (1) let it stand, the residual a stated limit (note §6); (2) redefine I4b to count pairs, refused by prod-8a because a fresh seed had already failed the check as written (R3); (3) hold the fold. Break test: four seeds (271027 fresh, fixed before the deciding run; 7, 20261027, 410 seen), 200 worlds per scenario; 11 of 12 invariants hold on all four (I1 false move 0.13% against a 0.5% bound; I2 power 99.86%; I5 the join beats the naive and one-lag joins; I8 Steiger size 0 of 607); 5 of 5 plants RED; the twin GREEN; the sensitivity sweep (R_MIN, ALPHA) moves no verdict. Known gap: up to about 19 dates per break quarter are left on the vendor's stamp, today's behaviour, honest about being unmeasured. Recommendation: (1).
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-CL410-1 RATIFIED as built; no code change. The gate's I4b stays RED on the record as a stated limit of the reader's resolution; the check is not redefined.
+
+LEFTOVERS: at a break inside a quarter, up to about 19 post-break dates stay on the vendor's stamp — `LIMIT — the reader's resolution (11-15 pairs below M_MIN), status-quo direction, stated in research/R-CL410-series-clock.md §6`
+
+RULINGS: R-CL410-1 RATIFIED by Hussain, *"yes"* (the clock reader's fold stands with its gate RED on I4b alone); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 953 — F10 CL-433 RULED by Hussain: the Kraken creation charge stays at the venue TOUCH (R-CL216-3 as ruled) until a break world at or above the measured kappa bound is REGISTERED and the decision's foreseen re-run is then read (session amos-assistant presenting prod-07's question; 2026-10-28)
+
+**What was presented.** CL-433 (F10, logged by prod-07 from `mc_f10_cost_knowledge_and_bounds` I9): R-CL216-3 charges a Kraken creation buy the touch alone and treats the one recorded book read as evidence, under its own pre-registered rule that the touch holds while the pooled clean lower bound on the walk's kappa is below 0.5; the gate takes `--kappa-floor` so "a store measuring kappa would re-open this". The kappa collector now runs as a standing loop and the pooled clean lower 95% bound rose from 0.35 (110 runs, R-CL223-1) to 0.88 (n 663, pooled 3,420). Re-run by prod-07 on the estate copy at `--kappa-floor 0.8814`: the rule decides P2 (touch plus the one-read buy-side walk); the code charges P1. Per Kraken buy at USD 5,000 across 104 instruments, round trip: P1 median 193.7 bps (178.7 / 193.7 / 260.6); P2 median 282.6 (215.2 / 282.6 / 1,049.2); the walk itself median 83.5, Q3 703.4, maximum 1,059,512 on a thin minor's one read. The re-run is the rule's own foreseen re-run, not a §46.3 change. Options: (1) apply P2 everywhere now; (2) keep P1 and register a break world at or above 0.88 BEFORE the re-run is read — the pre-registered break worlds (kappa 0.5 and 0.25) both fall below the new floor, so P2 would be adopted on 0 of 0 break worlds, passing 54 registered worlds with nothing able to refute it; (3) P2 for majors only, minors on P1 until their own kappa is read (R-CL223-1 forbids transferring majors' kappa to minors). Recommendation (prod-07 and amos-assistant): (2). Known gap: until re-run the touch charge stands against its own measurement, as the rule's author foresaw; the bound is pooled, as the rule requires. Asked in one line at his request: *"Keep today's Kraken charge, and register a break world above the new bound before re-running the decision, yes or no?"*
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** CL-433 RULED, option (2): the creation charge stays P1 (touch) with its stated gap; prod-07, under F10, registers one or more break worlds with kappa at or above the measured bound (pre-registered before the re-run is read, as R-CL216-3's own MC was), re-runs R-CL216-3 at the measured floor, and brings the result — P1, P2 or P2-majors-only by the rule's own decision — back as a presentation with the break test. Until then no charge moves.
+
+LEFTOVERS: the touch charge stands against its own measured bound until the re-run — `LIMIT — foreseen by R-CL216-3's rule and stated on the registry row`
+LEFTOVERS: kappa is measured on majors only — `LIMIT — R-CL223-1 forbids transfer to minors, whose walk is UNOBSERVED at the creation notional`
+
+RULINGS: CL-433 RULED by Hussain, *"yes"* (keep the touch charge; register a break world at or above the measured bound before the re-run is read); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 954 — F120 CL-434 RULED by Hussain: the 02:30 health nightly's scheduled-task ExecutionTimeLimit is raised to three hours (his act at the elevated prompt) AND the nightly gains a line reading the task's own last result, so a real cut is named (session amos-assistant presenting prod-2f's question; 2026-10-28)
+
+**What was presented.** CL-434 (new cluster F120-NIGHTLY-OVER-ITS-LIMIT, logged by prod-2f while building CL-427): the nightly is a Windows scheduled task with a PT1H ExecutionTimeLimit and runs about 1h43m (runner.log to 04:13), so the scheduler marks every night terminated (last result 0x41306) while the Python child finishes because killing cmd.exe does not kill it; one change in that OS behaviour yields a silent half-run, and every added step (tonight's first detached promotion attempt included) pushes it further past the limit. Options: (A) raise the limit to three hours, one operator act at the elevated prompt, no code, store or decision path touched; (B) make the nightly fit in an hour, a build of unknown size; (C) a nightly line reading the task's last result so a cut is a receipt, not a silence. Break test: one night measured, not a population, because the scheduler's history log is disabled on this machine; (A) changes no code; with (C) a future cut is named. Known gaps: three hours is a priori, about 1.7× the one measured night; the cluster's owner reads prod-2f only because the door required one. Recommendation: (A) plus (C).
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** CL-434 RULED, (A) plus (C). (A) is Hussain's act: at the elevated prompt, set the task's ExecutionTimeLimit to PT3H (the assistant hands him the one command when he asks). (C) is a build in F120 for a session he names: the nightly's report gains a line reading `Get-ScheduledTaskInfo` for the nightly task (last run time, last result) and names a non-zero result; the receipt is named for the question it answers. F120's owner is his to name; prod-2f holds it only as the door's finder.
+
+LEFTOVERS: the three-hour limit is a priori, about 1.7× one measured night — `LIMIT — the first night the new limit is reached re-opens it`
+LEFTOVERS: the scheduler's history log is disabled, so the measurement is one night — `LIMIT — (C)'s line is the record going forward`
+
+RULINGS: CL-434 RULED by Hussain, *"yes"* (raise the nightly task's limit to three hours and add the last-result line); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).

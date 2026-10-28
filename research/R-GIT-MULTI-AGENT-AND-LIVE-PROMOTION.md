@@ -274,8 +274,12 @@ session reads this at every hand and records it on the assignment row (`assignme
 naming `live-ready`, HEAD and the newest promotion status at the moment of the hand).
 
 Cadence: ruling 717's "weekly plus urgent fixes" is kept as the ADOPTION cadence. Promotion runs **at least once a
-day** (the nightly already runs the suite; it runs the promotion gate on the committed HEAD instead of on the
-tree) and on demand at a build's close. A day whose HEAD cannot be promoted is a RED day, named in the nightly, and
+day** (~~the nightly already runs the suite; it runs the promotion gate on the committed HEAD instead of on the
+tree~~ *struck 2026-10-28 by dated note: prod-2f measured while building CL-427 that the nightly runs only planted
+acceptance nodes, never the suite, and that the task's PT1H limit is already outrun by a runner that ran to 04:13;
+the promotion attempt is therefore a separate DETACHED run of the committed HEAD under an exclusive lock, launched
+by the nightly's step 6zi, not a re-pointing of an existing suite run. The cadence ruled in R-GIT-3 is unchanged*)
+and on demand at a build's close. A day whose HEAD cannot be promoted is a RED day, named in the nightly, and
 the standing-failure baseline may only SHRINK (the F106 exemption rule applied to the gate's baseline: a failing
 node is carried only by name with its fault id, and a fix deletes it).
 
