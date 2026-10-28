@@ -1093,6 +1093,9 @@ FAULT_CLASS: Dict[str, str] = {
     # R-CL409-1 reader join measures 0-1 of 5 live members vs stamped 2-5
     # (F02, 2026-10-28)
     "CL-430": "K00:measured",
+    # proof commits are unreachable and pruned by git gc; the citation
+    # silently stops resolving
+    "CL-431": "K05",
     # the paper-test decision log holds rows no paper run made: test rows and
     # run rows in one record (CL-378 polluter census)
     "CL-386": "K05",
