@@ -61,6 +61,21 @@ It is registered here, in a commit before any run reads it at that floor
 prediction); at the default floor 0 it is one more break world beside 0.5 and
 0.25, which already decide P1, so the default verdict cannot move.
 
+SECOND BREAK WORLD REGISTERED BEFORE A RE-RUN COULD DECIDE P2 FOR BTC
+(2026-10-28, F10 / CL-433; RULED by Hussain, the dated note of 2026-10-28
+under ledger addendum 965: the charge is decided per instrument from its own
+pooled clean lower bound, and BTC is P3 "pending a break world above 1.014,
+which you register before any re-run that could decide P2 for it"). BTC-USD's
+own clean lower 95% bound is 1.01417 (n 290, run day 2026-10-28, seed
+20261015), above every world registered so far, so `--kappa-floor` at it ran
+on "0 of 0" break worlds AND "0 of 0" P3 worlds. One break world is registered
+at kappa 1.0142 - DERIVED FROM DATA: BTC's own bound rounded UP at the fourth
+place, the harshest kappa BTC's measurement admits. Registered in a commit
+before any run at a floor above 0.8814 reads it
+(`artifacts/cl433_btc_break_world_registration_2026-10-28.md` carries the
+prediction). At every lower floor it is one more world, and a world can only
+add a failure.
+
 R1: SIZES are the coverage grid plus the creation notional (cost_coverage,
 cell_cost). CELLS 100,000 per world, chosen a priori (a 95% keep-rate is read
 to +-0.14 pp at that n). Seeds fixed below.
@@ -108,7 +123,7 @@ SIZES = (100.0, 1_000.0, 5_000.0, 10_000.0, 100_000.0)
 SEEDS = (20261013, 1, 7)
 SIGMAS = (0.56, 1.0, 1.5)
 ASYM = (0.5, 1.0, 2.0)
-KAPPAS = (0.5, 0.25, 0.8814)        # 0.8814: CL-433's registered break world (docstring)
+KAPPAS = (0.5, 0.25, 0.8814, 1.0142)  # 0.8814, 1.0142: CL-433's registered break worlds (docstring)
 CELLS = 100_000
 ARTIFACT = os.path.join("artifacts", "cl216_cost_notional_basis_2026-10-13",
                         "result.json")
