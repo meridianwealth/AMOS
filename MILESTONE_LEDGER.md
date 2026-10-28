@@ -92189,3 +92189,16 @@ LEFTOVERS: an ADR-excluding per-member arm was found after looking — `LIMIT �
 
 RULINGS: CL-430 RULED by Hussain, *"yes"* (R-CL409-1 not re-opened); CL-416 RULED by Hussain in the same word (the sizer and the seam repair read the reader's checked dates, unchecked quarters held); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 968 — F119 R-F119-3 RATIFIED by Hussain: a landing FROM a worktree is refused for ANY landed path the working line changed since the tree's base, until the session syncs its tree, the refusal naming every peer from the commits' Commit-Session trailers — stricter than §28.F(ii)'s "conflicts textually" (session amos-assistant presenting prod-2f's provisional; 2026-10-28)
+
+**What was presented.** R-F119-3, self-resolved and break-tested by prod-2f under F119 / CL-429 (build 6ce09c41, `tools/worktree.py` and the route's landing from a worktree; hand-off addendum 964). §28.F(ii) says a landing that "conflicts textually" with the working head is refused and names the peer; as built, any landed path the working line changed since the worktree's base refuses until `tools/worktree.py sync`, and the refusal names every peer. Why stricter, measured: git refuses the sync's fast-forward over any uncommitted change to such a path, so a textual merge the route accepted could never be brought back into the session's tree; the stricter rule refuses one step earlier where the remedy is one sync. Options: (1) the stricter rule as built; (2) the clause's literal words, measured to strand the session in the different-functions-of-one-file case; (3) refuse nothing at landing and let the sync fail after the landing is on the working line. Break test (gate `scripts/mc_s28f_worktree_tool.py`): the `land_peer_path` plant is refused naming S-PEER on every world; the `land_free_path` twin lands, so a peer's change to another path never refuses; removing the refusal turns the gate RED. Cost: two sessions editing different functions of one file sync once more — the contention the live log shows on four registry files (R-GIT-4 §1.1). Known gap: none beyond the extra sync; the rule reads stricter than the clause's words. Recommendation: accept.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-F119-3 RATIFIED as built; no code change. §28.F(ii) is read as the route implements it; the §28.H draft the assistant raises on the first week of refusal record (addendum 944) carries the stricter wording so the architecture says what the route does.
+
+LEFTOVERS: the clause's words say "conflicts textually" and the route refuses any changed path — `LIMIT — carried into the 28.H draft, no earlier than 2026-11-04`
+
+RULINGS: R-F119-3 RATIFIED by Hussain, *"yes"* (any changed path refuses a worktree landing until sync, peers named); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
