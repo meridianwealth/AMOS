@@ -400,7 +400,12 @@ def lineage_problem(repo, commit: str, anc: Optional[str], source: str) -> str:
 
 
 def tag_body(commit: str, tree: str, digest: str, seq_hint: str = "") -> str:
-    return (f"promotion of {commit}\ntree {tree}\ngate-record-sha256 {digest}\n"
+    """The SUBJECT is exactly "promotion of <full sha>" — git reads a tag's
+    subject as its whole first PARAGRAPH, so the blank line after it is
+    load-bearing: `repo_watch`'s protected-ref table (CL-431, d6ba1c5d)
+    recognises a promotion tag by that subject (measured: without the blank
+    line it read PROTECTED_REF_UNRECOGNISED)."""
+    return (f"promotion of {commit}\n\ntree {tree}\ngate-record-sha256 {digest}\n"
             f"clause {CLAUSE}\n{seq_hint}").rstrip() + "\n"
 
 

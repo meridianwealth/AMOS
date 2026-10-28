@@ -335,3 +335,20 @@ def test_build_refuses_a_commit_moved_onto_the_line_by_hand(tool, repo):
     P.promote(repo, repo, c1, _record(repo, c1), on="2026-10-27", session="s")
     _g(repo, "update-ref", P.LIVE_READY_REF, c2)
     assert tool.main(["build", "--commit", c2, "--on", "2026-10-28"]) == 2
+
+
+def test_the_tag_subject_is_exactly_promotion_of_the_full_sha(repo):
+    """git's subject is the first PARAGRAPH; repo_watch recognises a promotion
+    tag by it (CL-431). Without the blank line it read UNRECOGNISED."""
+    c = _g(repo, "rev-parse", "HEAD")
+    out = P.promote(repo, repo, c, _record(repo, c), on="2026-10-28", session="s")
+    assert _g(repo, "tag", "-l", "--format=%(contents:subject)", out.tag) == f"promotion of {c}"
+
+
+def test_repo_watch_reads_a_real_promotion_as_expected(repo):
+    from adaptive_apex.governance import repo_watch as W
+    c = _g(repo, "rev-parse", "HEAD")
+    before = W.fingerprint(repo)
+    P.promote(repo, repo, c, _record(repo, c), on="2026-10-28", session="s")
+    res = W.compare(before, W.fingerprint(repo))
+    assert res["verdict"] == "CLEAN", res
