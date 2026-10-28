@@ -17,9 +17,26 @@ I4 CARRY_FROM_FIGURE     `cell_cost.block_round_trip` lands an fx block on its
                          answering for another size is carried from where its
                          figure was MEASURED (CL-216 clause 3).
 I5 TOUCH_NOT_CHARGED     at the creation notional a touch block is charged its
-                         touch figure — the walk is never added (R-CL216-3).
+                         touch figure — the walk is never added (R-CL216-3) —
+                         unless its instrument's DECLARED walk decision charges
+                         a share of it (re-pointed 2026-10-28, CL-433, below).
 I6 CHARGE_RULE           the pre-registered Monte Carlo below decides P1, and
                          the code implements the decision it reaches.
+                         RE-POINTED 2026-10-28 by R-F118-2's route (addendum
+                         936) to the ruling that made it stale: ledger addendum
+                         965 and its dated note of 2026-10-28 (CL-433, "yes") -
+                         the decision is PER INSTRUMENT. For each declared pair
+                         the rule is run at that pair's OWN live clean lower
+                         bound (`kappa_estimate.pair_floors`) and must read the
+                         declared `rule_reads`; a pair whose rule now reads
+                         another design is RED until the decision is re-run and
+                         re-declared by a dated commit (the alarm CL-433 found
+                         missing: the charge stood on a decision nothing
+                         re-ran). The pooled run at `--kappa-floor` is recorded
+                         beside it and no longer decides.
+I10 WALK_BY_PAIR         on each live touch block relabelled as each declared
+                         instrument, the creation charge is the touch plus the
+                         ruled design's share of the one-read walk.
 I7 GRID_JOIN             the measurement grid contains every coverage size and
                          both decision notionals; every live fx map holds the
                          block notional (CL-217).
@@ -98,6 +115,7 @@ from datetime import date
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 
+from adaptive_apex.execution import kappa_estimate as ke  # noqa: E402
 from adaptive_apex.execution import per_instrument_cost as pic  # noqa: E402
 from adaptive_apex.governance import gate_report  # noqa: E402
 from adaptive_apex.prospecting import cost_coverage as cc  # noqa: E402
@@ -110,9 +128,13 @@ R24 = {
             "--plant-walk-charged: the one-read walk added to the charge -> I5",
             "--plant-lower-bound-dropped: the touch figure published as exact -> I3",
             "--plant-grid-drift: the measurement grid reverted to HEAD's -> I7",
-            "--plant-r6-without-width: a measured figure claims R6 with no width -> I9"],
+            "--plant-r6-without-width: a measured figure claims R6 with no width -> I9",
+            "--plant-p3-everywhere: every instrument charged P3, minors included -> I5",
+            "--plant-majors-unpriced: the declared walk decisions dropped -> I10",
+            "--plant-decision-stale: ETH's declared rule reading made P1 -> I6",
+            "--plant-floor-above-worlds: every live floor lifted past every registered world -> I6 (VACUOUS)"],
     "green": ["the as-built blocks over the same live store at the same five sizes, and the "
-              "same Monte Carlo worlds: 8 of 8 invariants hold"],
+              "same Monte Carlo worlds and the per-pair kappa floors: 10 of 10 invariants hold"],
     "same_path": "each plant wraps the SAME publish/carry functions the healthy run calls, on the same rows",
     "seeds": {"fixed": [20261013, 1, 7], "fresh": "--seed <the run day>"},
 }
@@ -129,7 +151,8 @@ ARTIFACT = os.path.join("artifacts", "cl216_cost_notional_basis_2026-10-13",
                         "result.json")
 PLANTS = ("default-notional", "map-ignored", "carry-from-answered",
           "walk-charged", "lower-bound-dropped", "grid-drift",
-          "r6-without-width")
+          "r6-without-width", "p3-everywhere", "majors-unpriced",
+          "decision-stale", "floor-above-worlds")
 
 
 def load_rows():
@@ -175,7 +198,7 @@ def head_carry(block, kind, *, as_of, notional_usd=cl.CREATION_NOTIONAL_USD):
 @contextlib.contextmanager
 def planted(name):
     saved = (cc.cost_block, cc._measured_size_basis, cl.block_round_trip,
-             pic.SIZE_GRID_USD)
+             pic.SIZE_GRID_USD, cl.walk_decision, dict(ke.WALK_CHARGE))
     orig_block, orig_basis, orig_carry = saved[0], saved[1], saved[2]
     try:
         if name == "default-notional":
@@ -219,12 +242,25 @@ def planted(name):
             cc.cost_block = blk
         elif name == "grid-drift":
             pic.SIZE_GRID_USD = (33.0, 1_000.0, 5_000.0, 25_000.0, 100_000.0)
+        elif name == "p3-everywhere":
+            def every(inst):
+                return dict(ke.walk_decision("ETH-USD"), instrument=str(inst))
+            cl.walk_decision = every
+        elif name == "majors-unpriced":
+            ke.WALK_CHARGE.clear()
+        elif name == "decision-stale":
+            ke.WALK_CHARGE["ETH-USD"] = dict(ke.WALK_CHARGE["ETH-USD"],
+                                             rule_reads="P1")
+        elif name == "floor-above-worlds":
+            pass                     # applied in run(), where the floors are read
         elif name:
             raise SystemExit(f"unknown plant {name}")
         yield
     finally:
         (cc.cost_block, cc._measured_size_basis, cl.block_round_trip,
-         pic.SIZE_GRID_USD) = saved
+         pic.SIZE_GRID_USD, cl.walk_decision, kept) = saved
+        ke.WALK_CHARGE.clear()
+        ke.WALK_CHARGE.update(kept)
 
 
 # ------------------------------------------------------------- invariants
@@ -301,13 +337,33 @@ def invariants(rows):
         got, note = cl.block_round_trip(b, kind, as_of=AS_OF)
         if b["round_trip_is_lower_bound"]:
             seen5 += 1
-            bad5 += not (abs(got - b["round_trip"]) < 1e-12
-                         and "LOWER BOUND" in note)
+            # CL-433: the share of the walk the instrument's RULED decision
+            # charges (0 for every instrument without a bound).
+            want = b["round_trip"] + _walk_share(b)
+            bad5 += not (abs(got - want) < 1e-12 and "LOWER BOUND" in note)
         head = head_carry(b, kind, as_of=AS_OF)[0]
         seen8 += 1
         bad8 += abs(got - head) > 1e-9
     res["I5_touch_not_charged"] = (bad5 == 0 and seen5 > 0, f"{seen5} touch blocks carried to USD {cl.CREATION_NOTIONAL_USD:,.0f}; {bad5} charged other than the touch figure")
     res["I8_verdict_neutral"] = (bad8 == 0 and seen8 > 0, f"{seen8} live blocks; {bad8} charged differently from HEAD's rule")
+
+    # I10 — each ruled instrument's decision, on every live touch block
+    seen10 = bad10 = 0
+    for key, b in sorted(b1000.items()):
+        if (b["source"] != cc.VENUE_MEASUREMENT or b["round_trip"] is None
+                or not b["round_trip_is_lower_bound"]):
+            continue
+        snap = cl._map_at(b.get("touch_profile"), cl.CREATION_NOTIONAL_USD, raw=True)
+        if not (snap and snap.get("filled") and snap.get("walk_bps")):
+            continue
+        for inst, d in sorted(RULED_WALK.items()):
+            seen10 += 1
+            rb = dict(b, instrument=inst, venue="kraken")
+            got = cl.block_round_trip(rb, "crypto", as_of=AS_OF)[0]
+            want = b["round_trip"] + (ke.WALK_DESIGN_FRACTION[d]
+                                      * max(float(snap["walk_bps"]), 0.0)) / 1e4
+            bad10 += abs(got - want) > 1e-12
+    res["I10_walk_by_pair"] = (bad10 == 0 and seen10 > 0, f"{seen10} (live touch block, ruled instrument) charges; {bad10} not the touch plus the ruled share of the walk (addendum 965)")
 
     # I7 — the grids
     meas, cov = set(pic.SIZE_GRID_USD), set(cc.SIZE_GRID_USD)
@@ -318,6 +374,26 @@ def invariants(rows):
                            f"missing from the measurement grid: {sorted(need - meas)}; "
                            f"{len(fx_maps)} live fx maps hold the block notional: {fx_ok}")
     return res
+
+
+#: CL-433's RULED designs (ledger addendum 965, dated note of 2026-10-28),
+#: frozen HERE so a change to the code's declared table is seen (I10).
+RULED_WALK = {"BTC-USD": "P3", "ETH-USD": "P3", "SOL-USD": "P1"}
+
+#: Added to every live floor before the rule is run; 0.0 in every healthy run.
+#: The plant `floor-above-worlds` sets it to lift a floor past every world.
+FLOOR_NUDGE = 0.0
+
+
+def _walk_share(b):
+    """The share of the one-read walk a touch block's instrument is charged at
+    the creation notional by its RULED decision (a round-trip fraction)."""
+    if str(b.get("venue") or "").lower() != "kraken":
+        return 0.0
+    snap = cl._map_at(b.get("touch_profile"), cl.CREATION_NOTIONAL_USD, raw=True)
+    walk = snap.get("walk_bps") if isinstance(snap, dict) and snap.get("filled") else None
+    frac = ke.WALK_DESIGN_FRACTION[RULED_WALK.get(str(b.get("instrument")), "P1")]
+    return frac * max(float(walk), 0.0) / 1e4 if (frac and walk is not None) else 0.0
 
 
 # ------------------------------------------------------------ Monte Carlo
@@ -380,15 +456,68 @@ def monte_carlo(rows, seeds, kappa_floor):
             "designs_tried": 3, "decision": decision}
 
 
+def per_pair(rows, seeds, mc_cache):
+    """R-CL216-3's rule at each ruled pair's OWN live clean lower bound
+    (CL-433, addendum 965), cached by floor so a plant re-runs no world."""
+    floors = ke.pair_floors(ke.read_store(os.path.join(REPO, ke.KAPPA_STORE)))
+    out = {}
+    for inst in sorted(RULED_WALK):
+        lo = (floors.get(inst) or {}).get("lower95")
+        if lo is None:
+            out[inst] = {"floor": None, "decision": None}
+            continue
+        f = round(float(lo), 4) + FLOOR_NUDGE
+        if ("floor", f) not in mc_cache:
+            mc_cache[("floor", f)] = monte_carlo(rows, seeds, f)
+        mc = mc_cache[("floor", f)]
+        # Addendum 953 refused a decision on "0 of 0" break worlds; a floor
+        # above every registered world reads VACUOUS, never the design the
+        # empty test would adopt, so the pair goes STALE (RED) until a world
+        # at or above its bound is registered.
+        vacuous = (mc["p2_break_worlds_passed"].endswith(" of 0")
+                   or mc["p3_worlds_passed"].endswith(" of 0"))
+        out[inst] = {"floor": f, "n": floors[inst]["n"],
+                     "decision": "VACUOUS" if vacuous else mc["decision"],
+                     "p2_break": mc["p2_break_worlds_passed"],
+                     "p3": mc["p3_worlds_passed"]}
+    return out
+
+
 def run(plant, seeds, kappa_floor, mc_cache):
+    global FLOOR_NUDGE
     rows = load_rows()
+    if plant == "floor-above-worlds":
+        # read the per-pair decision INSIDE this plant, never from the cache
+        FLOOR_NUDGE = 10.0
+        try:
+            pairs = per_pair(rows, seeds, {})
+        finally:
+            FLOOR_NUDGE = 0.0
+    else:
+        if "pairs" not in mc_cache:
+            mc_cache["pairs"] = per_pair(rows, seeds, mc_cache)
+        pairs = mc_cache["pairs"]
     with planted(plant):
         res = invariants(rows)
-    mc = mc_cache.setdefault("mc", monte_carlo(rows, seeds, kappa_floor))
-    res["I6_charge_rule"] = (mc["decision"] == "P1" and res["I5_touch_not_charged"][0],
-                             f"the rule decides {mc['decision']}; the code charges the touch figure: "
-                             f"{res['I5_touch_not_charged'][0]}")
-    return res, mc
+        # read INSIDE the planted block, so a plant on the table is seen
+        declared = {k: d.get("rule_reads") for k, d in ke.WALK_CHARGE.items()}
+    stale = sorted(k for k in RULED_WALK
+                   if pairs[k]["decision"] is None
+                   or declared.get(k) != pairs[k]["decision"])
+    if "mc" not in mc_cache:
+        mc_cache["mc"] = monte_carlo(rows, seeds, kappa_floor)
+    mc = mc_cache["mc"]
+    # RE-POINTED 2026-10-28 (R-F118-2's route, addendum 936) to ledger
+    # addendum 965 and its dated note of 2026-10-28: the decision is per
+    # instrument; the pooled run is recorded and no longer decides.
+    res["I6_charge_rule"] = (
+        not stale and res["I5_touch_not_charged"][0] and res["I10_walk_by_pair"][0],
+        "per pair at its own live clean bound: " + "; ".join(
+            f"{k} floor {v['floor']} -> {v['decision']} (declared rule reading "
+            f"{declared.get(k)}, charged {RULED_WALK[k]})" for k, v in sorted(pairs.items()))
+        + (f"; STALE, re-run and re-declare: {stale}" if stale else "")
+        + f"; pooled floor {kappa_floor} -> {mc['decision']} (recorded, not deciding)")
+    return res, dict(mc, per_pair=pairs)
 
 
 def main():

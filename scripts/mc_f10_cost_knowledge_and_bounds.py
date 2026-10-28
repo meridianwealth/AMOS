@@ -43,6 +43,15 @@ I9 KAPPA_DECISION         the live kappa store's clean-subset lower 95% bound
                           never a vacuous pass (CL-306: the gate's own restated
                           filter `r.get(k) or 9` dropped every exact-touch row
                           and read n = 4, no bound, OK; corrected 2026-10-17).
+                          RE-POINTED 2026-10-28 by R-F118-2's route (addendum
+                          936) to the ruling that made "the touch stays" stale:
+                          ledger addendum 965 and its dated note of 2026-10-28
+                          (CL-433, "yes") decide the walk PER INSTRUMENT at its
+                          own clean bound. I9 now holds when the pooled clean
+                          bound is computed AND every declared pair's own bound
+                          is computed AND the code charges each pair its ruled
+                          design (`kappa_estimate.walk_decision`); the rule's
+                          reading at each floor is mc_cl216's I6, not this.
 I10 LIQUID_TICK_RETIRED   (CL-284, added 2026-10-17) on every cached US name
                           NO derivation reads LIQUID_TICK; every name the old
                           liquid branch would have taken (known ADV >= 1M) is
@@ -556,6 +565,7 @@ def kappa_live(seed):
             "pooled": s_all and s_all["__pooled__"],
             "clean": s_clean and s_clean["__pooled__"],
             "newest_run_on": ke.newest_run_on(rows),        # CL-311: the figure's date
+            "pairs": ke.pair_floors(rows, seed=seed),       # CL-433: per pair
             "hidden_evidence_runs": sum(1 for r in rows if r.get("hidden_evidence"))}
 
 
@@ -571,16 +581,28 @@ def inv_kappa_decision(live):
                 f"the touch charge stands only by R-CL216-3's DEFAULT, not on a "
                 f"measurement (clean rule: |first fill - touch| < "
                 f"{ke.CLEAN_TOUCH_TOL_BPS} bps, snapshot < {ke.CLEAN_MAX_AGE_S} s)")
-    p2 = lo >= 0.5
-    return (live["store_rows"] > 0 and n >= ke.MIN_INFORMATIVE and not p2,
+    # RE-POINTED 2026-10-28 (R-F118-2's route, addendum 936) to ledger
+    # addendum 965 and its dated note of 2026-10-28: per instrument.
+    ruled = {"BTC-USD": "P3", "ETH-USD": "P3", "SOL-USD": "P1"}
+    pairs = live.get("pairs") or {}
+    unbounded = sorted(k for k in ruled if (pairs.get(k) or {}).get("lower95") is None)
+    wrong = sorted(k for k, d in ruled.items()
+                   if ke.walk_decision(k)["design"] != d)
+    return (live["store_rows"] > 0 and n >= ke.MIN_INFORMATIVE
+            and not unbounded and not wrong,
             f"clean-subset kappa (|first fill - touch| < {ke.CLEAN_TOUCH_TOL_BPS} bps, "
-            f"snapshot < {ke.CLEAN_MAX_AGE_S} s): n {n}, median "
-            f"{round(float(c.get('kappa_median')), 4)}, lower95 {round(float(lo), 4)} -> "
-            f"P2 needs >= 0.5 (its break world); the touch charge STANDS (R-CL216-3). "
-            f"AS OF run day {live.get('newest_run_on')} (the standing loop "
-            f"`kappa_collector` appends a run a day since CL-311). Pooled n "
-            f"{(live.get('pooled') or {}).get('informative')}; hidden-size runs "
-            f"{live['hidden_evidence_runs']}")
+            f"snapshot < {ke.CLEAN_MAX_AGE_S} s): pooled n {n}, median "
+            f"{round(float(c.get('kappa_median')), 4)}, lower95 {round(float(lo), 4)}; "
+            "per pair (addendum 965): " + "; ".join(
+                f"{k} lower95 {round(float(pairs[k]['lower95']), 4)} n {pairs[k]['n']} "
+                f"-> charged {ke.walk_decision(k)['design']} (ruled {d})"
+                for k, d in sorted(ruled.items()) if k not in unbounded)
+            + (f"; NO BOUND for {unbounded}" if unbounded else "")
+            + (f"; CHARGED OTHER THAN RULED: {wrong}" if wrong else "")
+            + f". AS OF run day {live.get('newest_run_on')} (the standing loop "
+            f"`kappa_collector` appends a run a day since CL-311). Store "
+            f"informative n {(live.get('pooled') or {}).get('informative')}; "
+            f"hidden-size runs {live['hidden_evidence_runs']}")
 
 
 def run(plant, seeds, cache):

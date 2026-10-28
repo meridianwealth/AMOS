@@ -404,17 +404,30 @@ def _gate():
     return mod
 
 
+#: CL-433's three ruled pairs with a bound each (synthetic; addendum 965).
+_PAIRS = {"BTC-USD": {"n": 290, "median": 1.09, "lower95": 1.01},
+          "ETH-USD": {"n": 272, "median": 0.78, "lower95": 0.66},
+          "SOL-USD": {"n": 147, "median": 0.32, "lower95": 0.0}}
+
+
 def test_i9_fails_rather_than_passes_when_the_clean_subset_cannot_bound():
     g = _gate()
     unbounded = {"store_rows": 100, "hidden_evidence_runs": 3, "pooled": {"informative": 90},
                  "clean": {"informative": 4, "kappa_median": 0.2, "kappa_lower95": None}}
     ok, why = g.inv_kappa_decision(unbounded)
     assert ok is False and "UNMEASURED" in why and "vacuous" not in why
-    bounded = dict(unbounded, clean={"informative": 110, "kappa_median": 0.74, "kappa_lower95": 0.35})
+    # RE-POINTED 2026-10-28 with the gate's I9 (R-F118-2's route, addendum
+    # 936) to ledger addendum 965 and its dated note of 2026-10-28: the walk
+    # is decided PER INSTRUMENT, so I9 needs every ruled pair's own bound and
+    # the code's charge of each; the old "the touch STANDS below 0.5" and its
+    # P2-at-0.6 failure were the pooled reading that ruling retired.
+    bounded = dict(unbounded, clean={"informative": 110, "kappa_median": 0.74, "kappa_lower95": 0.35},
+                   pairs=_PAIRS)
     ok, why = g.inv_kappa_decision(bounded)
-    assert ok is True and "STANDS" in why
-    p2 = dict(unbounded, clean={"informative": 110, "kappa_median": 0.9, "kappa_lower95": 0.6})
-    assert g.inv_kappa_decision(p2)[0] is False
+    assert ok is True and "per pair (addendum 965)" in why and "charged P3 (ruled P3)" in why
+    one_unbounded = dict(bounded, pairs=dict(_PAIRS, **{"SOL-USD": {"n": 4, "median": 0.3, "lower95": None}}))
+    ok, why = g.inv_kappa_decision(one_unbounded)
+    assert ok is False and "NO BOUND for ['SOL-USD']" in why
 
 
 def test_the_gate_reads_the_estimators_clean_subset_and_plants_the_bug():
@@ -478,7 +491,7 @@ def test_newest_run_on_dates_the_pooled_figure():
     assert ke.newest_run_on(rows) == "2026-10-16" and ke.newest_run_on([]) is None
     g = _gate()
     live = {"store_rows": 1, "hidden_evidence_runs": 0, "pooled": {"informative": 1},
-            "newest_run_on": "2026-10-16",
+            "newest_run_on": "2026-10-16", "pairs": _PAIRS,
             "clean": {"informative": 110, "kappa_median": 0.74, "kappa_lower95": 0.35}}
     ok, why = g.inv_kappa_decision(live)
     assert ok and "AS OF run day 2026-10-16" in why
