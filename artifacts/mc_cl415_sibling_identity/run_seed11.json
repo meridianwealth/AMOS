@@ -1,0 +1,411 @@
+{
+ "live_leg": {
+  "contradicted_symbols": 27,
+  "holds": false,
+  "l1_adjudicated_true": {
+   "APE-USD.CC": "2022Q2..2023Q2 at level 6.2-7.5, then 13 quarters CONSISTENT: the daily file carried another token until mid-2023",
+   "COHR.US": "daily 62.66 vs 1h 253.47 on 2021-09-01, both 43.11 on 2023-03-01: II-VI's adjusted history against Coherent Inc, one ticker from the July 2022 merger"
+  },
+  "l1_false_alarms": [
+   [
+    "AHCHY.US",
+    1,
+    19
+   ]
+  ],
+  "l1_quarters": {
+   "contradicted": 3,
+   "measured": 18162
+  },
+  "l2_checked": 22,
+  "l2_missed": [],
+  "l2_unmeasured": [
+   "RED-USD.CC"
+  ],
+  "memory_errors": [],
+  "state": "RAN",
+  "symbols_with_contradiction": [
+   {
+    "contradicted": 8,
+    "in_l1": false,
+    "measured": 8,
+    "symbol": "ACT-USD.CC",
+    "whole_level": 3.8895,
+    "whole_track_1d": 290.9165
+   },
+   {
+    "contradicted": 1,
+    "in_l1": true,
+    "measured": 19,
+    "symbol": "AHCHY.US",
+    "whole_level": 0.1551,
+    "whole_track_1d": 0.2307
+   },
+   {
+    "contradicted": 5,
+    "in_l1": true,
+    "measured": 18,
+    "symbol": "APE-USD.CC",
+    "whole_level": 0.0041,
+    "whole_track_1d": 0.1821
+   },
+   {
+    "contradicted": 11,
+    "in_l1": false,
+    "measured": 11,
+    "symbol": "APT-USD.CC",
+    "whole_level": 9.6951,
+    "whole_track_1d": 4.3089
+   },
+   {
+    "contradicted": 12,
+    "in_l1": false,
+    "measured": 14,
+    "symbol": "ARB-USD.CC",
+    "whole_level": 5.94,
+    "whole_track_1d": 42.928
+   },
+   {
+    "contradicted": 6,
+    "in_l1": true,
+    "measured": 23,
+    "symbol": "COHR.US",
+    "whole_level": 0.0064,
+    "whole_track_1d": 0.3597
+   },
+   {
+    "contradicted": 13,
+    "in_l1": false,
+    "measured": 13,
+    "symbol": "CYBER-USD.CC",
+    "whole_level": 6.0262,
+    "whole_track_1d": 0.8819
+   },
+   {
+    "contradicted": 1,
+    "in_l1": false,
+    "measured": 2,
+    "symbol": "GMT-USD.CC",
+    "whole_level": 0.1739,
+    "whole_track_1d": 2.8159
+   },
+   {
+    "contradicted": 18,
+    "in_l1": false,
+    "measured": 18,
+    "symbol": "GTC-USD.CC",
+    "whole_level": 7.775,
+    "whole_track_1d": 1.5215
+   },
+   {
+    "contradicted": 3,
+    "in_l1": false,
+    "measured": 3,
+    "symbol": "HFT-USD.CC",
+    "whole_level": 13.6892,
+    "whole_track_1d": 2.0384
+   },
+   {
+    "contradicted": 11,
+    "in_l1": false,
+    "measured": 11,
+    "symbol": "JUP-USD.CC",
+    "whole_level": 6.6015,
+    "whole_track_1d": 1.1068
+   },
+   {
+    "contradicted": 7,
+    "in_l1": false,
+    "measured": 7,
+    "symbol": "LAYER-USD.CC",
+    "whole_level": 4.3147,
+    "whole_track_1d": 1.8226
+   },
+   {
+    "contradicted": 11,
+    "in_l1": false,
+    "measured": 11,
+    "symbol": "LIT-USD.CC",
+    "whole_level": 6.3514,
+    "whole_track_1d": 1.1428
+   },
+   {
+    "contradicted": 4,
+    "in_l1": false,
+    "measured": 8,
+    "symbol": "LUNA-USD.CC",
+    "whole_level": 6.3303,
+    "whole_track_1d": 0.4054
+   },
+   {
+    "contradicted": 5,
+    "in_l1": false,
+    "measured": 5,
+    "symbol": "MASK-USD.CC",
+    "whole_level": 5.735,
+    "whole_track_1d": 1.0593
+   },
+   {
+    "contradicted": 18,
+    "in_l1": false,
+    "measured": 24,
+    "symbol": "MXNZAR.FOREX",
+    "whole_level": 6.8955,
+    "whole_track_1d": null
+   },
+   {
+    "contradicted": 4,
+    "in_l1": false,
+    "measured": 4,
+    "symbol": "NTRN-USD.CC",
+    "whole_level": 6.9506,
+    "whole_track_1d": 2.2364
+   },
+   {
+    "contradicted": 6,
+    "in_l1": false,
+    "measured": 6,
+    "symbol": "OMNI-USD.CC",
+    "whole_level": 1.6167,
+    "whole_track_1d": null
+   },
+   {
+    "contradicted": 27,
+    "in_l1": false,
+    "measured": 28,
+    "symbol": "ONE-USD.CC",
+    "whole_level": 3.054,
+    "whole_track_1d": null
+   },
+   {
+    "contradicted": 16,
+    "in_l1": false,
+    "measured": 16,
+    "symbol": "RARE-USD.CC",
+    "whole_level": 2.4979,
+    "whole_track_1d": 1.244
+   },
+   {
+    "contradicted": 1,
+    "in_l1": true,
+    "measured": 24,
+    "symbol": "ROL.US",
+    "whole_level": 0.039,
+    "whole_track_1d": 0.3507
+   },
+   {
+    "contradicted": 1,
+    "in_l1": true,
+    "measured": 24,
+    "symbol": "SAR.US",
+    "whole_level": 0.3926,
+    "whole_track_1d": 0.405
+   },
+   {
+    "contradicted": 9,
+    "in_l1": false,
+    "measured": 11,
+    "symbol": "STRK-USD.CC",
+    "whole_level": 2.3367,
+    "whole_track_1d": 0.9061
+   },
+   {
+    "contradicted": 10,
+    "in_l1": false,
+    "measured": 10,
+    "symbol": "STX-USD.CC",
+    "whole_level": 5.2185,
+    "whole_track_1d": 1.6722
+   },
+   {
+    "contradicted": 6,
+    "in_l1": false,
+    "measured": 6,
+    "symbol": "SUPER-USD.CC",
+    "whole_level": 6.3742,
+    "whole_track_1d": 1.6688
+   },
+   {
+    "contradicted": 18,
+    "in_l1": false,
+    "measured": 18,
+    "symbol": "UNI-USD.CC",
+    "whole_level": 10.7984,
+    "whole_track_1d": 1.4953
+   },
+   {
+    "contradicted": 3,
+    "in_l1": false,
+    "measured": 3,
+    "symbol": "ZKP-USD.CC",
+    "whole_level": 2.4734,
+    "whole_track_1d": 2.5538
+   }
+  ]
+ },
+ "prereg_sha1": "0137ea87b9c93a96adba64b29064bed279d568e2",
+ "result": {
+  "detail": {
+   "P-COLLIDE": {
+    "contradicted": 3600,
+    "measured": 3600,
+    "rate": 1.0
+   },
+   "P-COLLIDE+ref": {
+    "inseparable_worlds": 1,
+    "station_1d_breach": 200,
+    "station_1h_clear": 199,
+    "witness": [
+     "None",
+     "intraday"
+    ]
+   },
+   "P-COLLIDE-2X": {
+    "contradicted": 3461,
+    "measured": 3600,
+    "rate": 0.96139
+   },
+   "P-COLLIDE-CORR": {
+    "contradicted": 2783,
+    "measured": 3600,
+    "rate": 0.77306,
+    "stated_limit": "reported, no pass condition (amendment 2a)"
+   },
+   "P-PARTIAL": {
+    "contradicted": 1800,
+    "first_half": [
+     1600,
+     0
+    ],
+    "measured": 3600,
+    "rate": 0.5,
+    "second_half": [
+     1800,
+     1800
+    ]
+   },
+   "P-UNIT": {
+    "contradicted": 3400,
+    "measured": 3400,
+    "rate": 1.0
+   },
+   "T-OFFSET": {
+    "contradicted": 0,
+    "measured": 3600,
+    "rate": 0.0
+   },
+   "T-PEG": {
+    "contradicted": 0,
+    "measured": 3600,
+    "rate": 0.0
+   },
+   "T-SAME-CC": {
+    "contradicted": 0,
+    "measured": 3600,
+    "rate": 0.0
+   },
+   "T-SAME-EQ": {
+    "contradicted": 0,
+    "measured": 3600,
+    "rate": 0.0
+   },
+   "T-SAME-EQ-ILLIQ": {
+    "contradicted": 0,
+    "measured": 3600,
+    "rate": 0.0
+   },
+   "T-SAME-FX": {
+    "contradicted": 0,
+    "measured": 3400,
+    "rate": 0.0
+   }
+  },
+  "invariants": {
+   "I1": true,
+   "I2": true,
+   "I3": true,
+   "I4": true,
+   "I5": true,
+   "I6": true,
+   "I7": true
+  },
+  "plants": {
+   "k1": {
+    "first_half": [
+     1600,
+     1464
+    ],
+    "rate": 0.9158333333333334,
+    "red": true,
+    "scenario": "T-SAME-EQ-ILLIQ",
+    "second_half": [
+     1800,
+     1653
+    ]
+   },
+   "levelforequity": {
+    "first_half": [
+     1600,
+     1600
+    ],
+    "rate": 0.5,
+    "red": true,
+    "scenario": "T-SAME-EQ",
+    "second_half": [
+     1800,
+     0
+    ]
+   },
+   "nolevel": {
+    "first_half": [
+     1600,
+     0
+    ],
+    "rate": 0.0,
+    "red": true,
+    "scenario": "P-UNIT",
+    "second_half": [
+     1600,
+     0
+    ]
+   },
+   "notrack": {
+    "first_half": [
+     1600,
+     611
+    ],
+    "rate": 0.5091666666666667,
+    "red": true,
+    "scenario": "P-COLLIDE-2X",
+    "second_half": [
+     1800,
+     1112
+    ]
+   },
+   "wholefile": {
+    "first_half": [
+     1600,
+     112
+    ],
+    "rate": 0.07,
+    "red": true,
+    "scenario": "P-PARTIAL",
+    "second_half": [
+     1800,
+     126
+    ]
+   }
+  },
+  "plants_red": {
+   "k1": true,
+   "levelforequity": true,
+   "nolevel": true,
+   "notrack": true,
+   "wholefile": true
+  },
+  "seed": 11,
+  "twin_green": true
+ },
+ "verdict": "RED",
+ "worlds": 200
+}

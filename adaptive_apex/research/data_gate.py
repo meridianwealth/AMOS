@@ -434,14 +434,19 @@ def decide(*, instrument: str, symbol: str, interval: str,
            registry, sidecar=None, reference_price=None,
            age_days: Optional[int] = None,
            screening=None, repair_result=None,
-           policy=None) -> Decision:
+           policy=None, sibling=None) -> Decision:
     """The instrument-level gate, in a fixed order. The FIRST gating breach
     refuses; every reading, gating or shadow, is on the record either way.
 
     `repair_result` is CL-40's (`series/seam_repair.repair`) for a series that
     carried a seam: a REPAIRED series is judged on its repaired closes, so the
     caller passes those closes here and the seam check reads them; a REFUSED
-    one carries its verdict into the seam finding."""
+    one carries its verdict into the seam finding.
+
+    `sibling` is CL-415's reading (`series/sibling_identity.station_reading`,
+    a `data_defects.Reading`): whether the file judged here and the same
+    symbol's other file (daily against 1h) are one instrument. Absent, no
+    finding is recorded, exactly as before."""
     from adaptive_apex.research import data_defects as dd
     found = []
     if screening is not None and screening.status == "FAIL":
@@ -466,6 +471,9 @@ def decide(*, instrument: str, symbol: str, interval: str,
     ident = dd.identity(closes[-1] if closes else None, reference_price)
     found.append(finding(registry, "identity", ident.value,
                          ident.detail or ident.why, interval))
+    if sibling is not None:
+        found.append(finding(registry, "sibling_identity", sibling.value,
+                             sibling.detail or sibling.why, interval))
     st = dd.staleness(sidecar)
     found.append(finding(registry, "stale_missing_bars", st.value,
                          st.detail or st.why, interval))

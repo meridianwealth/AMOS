@@ -201,6 +201,27 @@ def fields_held(root: str, symbol: str, interval: str) -> Tuple[str, ...]:
     return tuple(sorted(held))
 
 
+def _sibling(root: str, symbol: str, interval: str, series: list):
+    """CL-415: the series the loop JUDGES — after its trusted prefix, its
+    launch cut and any seam repair — against the same symbol's other cached
+    file (daily against 1h), as `series/sibling_identity.station_reading`.
+    The raw file is not read for the judged side: it would contradict a series
+    the seam repair already fixed. Never raises: a read that fails is a named
+    gap (value None), never a pass."""
+    from adaptive_apex.research.data_defects import Reading
+    try:
+        from adaptive_apex.series import sibling_identity as si
+        import pathlib
+        cache = pathlib.Path(root) / "data" / "cache"
+        rd = si.reading_for_series(symbol, interval, series, cache_dir=cache)
+        start = series[0][0] if series else None
+        end = series[-1][0] if series else None
+        return si.station_reading(rd, interval, start, end)
+    except Exception as exc:
+        return Reading("sibling_identity", None, "",
+                       why=f"sibling read failed: {type(exc).__name__}: {exc}"[:200])
+
+
 def _gate_instrument(*, run_on: str, iv_key: str, symbol: str, spec: dict,
                     research_only: bool, interval: str, series: list,
                     window_bars: int, interval_seconds: int,
@@ -232,7 +253,8 @@ def _gate_instrument(*, run_on: str, iv_key: str, symbol: str, spec: dict,
         interval_seconds=interval_seconds, registry=ctx.registry,
         sidecar=_sidecar(root, data_file), reference_price=reference_price,
         age_days=age_days, screening=scr, repair_result=repair_result,
-        policy=ctx.policy)
+        policy=ctx.policy,
+        sibling=_sibling(root, symbol, interval, series))
     span = rdp.span_years([d for d, _ in series]) or 0.0
     depth = rdp.assess(span=span, spent=ctx.spent.get(symbol, 0))
     try:
