@@ -173,10 +173,11 @@ def addendum_rulings(block: str, n: int) -> List[Ruling]:
     from adaptive_apex.governance import ruling_record as RR
     out: List[Ruling] = []
     for seg in RR.ruled_segments(block):          # negated, hypothetical and struck verbs already refused
-        if RR.is_partial(seg):
+        wr = RR.whole_reading(seg, block)         # CL-413: a partial word scoped to its sentence
+        if wr is None:
             continue
-        q = _quote(seg, block)
-        ids = _ids_in(seg) or [""]
+        q = wr.quote if wr.scoped else _quote(seg, block)     # a scoped reading binds its OWN quote only
+        ids = _ids_in(wr.text) or [""]
         out.extend(Ruling(i, n, seg.strip(), q, "RULINGS") for i in ids)
     for rec in RR.note_rulings(block, n):
         if getattr(rec, "partial", False):

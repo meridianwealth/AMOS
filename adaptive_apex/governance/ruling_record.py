@@ -98,6 +98,22 @@ affirmed. The fix only REMOVES acceptances; on the ledger it removes exactly
 real ruling. Its residual, chosen fail-closed: a content negation within six
 words and joined by a comma ("does not restart ..., as ruled by Hussain") is
 refused — none on the record.
+
+CL-413 (2026-10-28, session prod-e0; `research/R-CL413-partial-scope.md`)
+==========================================================================
+`is_partial` searched the WHOLE segment, so a partial word in ANOTHER sentence
+("None self-resolved.", "R-ECON-2 still owed") refused a ruling that is whole:
+10 of 156 ruled segments on the ledger. `whole_reading` scopes the partial word
+to its SENTENCE (CoNLL-2010's in-sentence scope) and is the one reader all three
+consumers call (`ledger_rules`, `ruled_rows`, `adopt_authority`). A segment with
+no partial word reads exactly as before. The refusal had been shielding two
+defects, which the scoped reading must not let through: the block's first quote
+binding as his word (CL-384's fallback, unruled, so a scoped reading binds only
+its OWN quote), and ids from other sentences riding along (R-F21-2..6, CL-342),
+so ids come only from ruled, partial-free sentences, an id-less qualifier
+sentence refuses (the anaphor guard), and `_CL_ID` no longer reads `CL-15`
+inside `R-CL-15`. Residual, fail-closed: a partial word in the ruled sentence
+itself (850's "replay owed", 722's ruled content). R-CL413-1, provisional.
 """
 from __future__ import annotations
 
@@ -119,7 +135,8 @@ _ADDENDUM = re.compile(r"(?ms)^## Addendum (\d+)\b.*?(?=^## Addendum \d+\b|\Z)")
 _RULED_BY = re.compile(r"\b(ruled|ratified)\s+by\s+Hussain\b", re.I)
 _NONE_LEAD = re.compile(r"^\s*none\b", re.I)
 _QUOTE = re.compile(r'\*"(.+?)"\*', re.S)
-_CL_ID = re.compile(r"\bCL-(\d+)\b")
+#: never inside a ruling id: 622's `R-CL-15` amends a ruling and rules no fault row CL-15 (CL-413)
+_CL_ID = re.compile(r"(?<![\w-])CL-(\d+)\b")
 #: a segment that rules only PART of a row, or says part is still open, retires nothing
 _PARTIAL = re.compile(
     r"self-resolved|\bprovisional\b|until his confirm"
@@ -223,7 +240,94 @@ def names_row(seg: str, row: str, *, ruling_ids: bool = False) -> bool:
 
 
 def is_partial(seg: str) -> bool:
+    """Whether the segment carries a partial word ANYWHERE. Readers ask `whole_reading`, which scopes it (CL-413)."""
     return bool(_PARTIAL.search(seg))
+
+
+# ----------------------------------------------- CL-413: the scope of a partial word is its sentence
+#: a sentence ends at . ! ? followed by whitespace and a capital, an emphasis, a bracket or a code span (or at the
+#: end); "e.g. the", "0.25", "v1.7" and "§51" do not end one (`sentences` also skips parentheses, code and quotes)
+_SENT_END = re.compile(r"[.!?](?=\s+[A-Z*(`\[]|\s*$)")
+#: the closing formula that says nothing is partial ("None self-resolved."), the one id-less partial sentence that
+#: qualifies nothing; anything else id-less with a partial word qualifies the ruling before it (the anaphor guard)
+_NOTHING_PARTIAL = re.compile(
+    r"^\s*(?:none|nothing)\s+(?:(?:was|were|is|are)\s+)?(?:self-resolved|provisional|owed)\s*[.!]?\s*$", re.I)
+_ANY_ID = re.compile(r"(?<![\w-])CL-\d+\b|\bR-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*-\d+\b")
+_PLAIN_OWN_QUOTE = re.compile(r'(?<!\*)"([^"\n]{1,200})"(?!\*)')
+
+
+def sentences(seg: str) -> List[str]:
+    """`seg` split at its sentence ends, never inside parentheses, a code span or a quotation."""
+    out, cur, depth, code, quote = [], [], 0, False, False
+    for i, ch in enumerate(seg):
+        cur.append(ch)
+        if ch == "`":
+            code = not code
+        elif code:
+            continue
+        elif ch in "\"“”":
+            quote = not quote
+        elif quote:
+            continue
+        elif ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth = max(0, depth - 1)
+        elif ch in ".!?" and depth == 0 and _SENT_END.match(seg, i):
+            out.append("".join(cur)); cur = []
+    out.append("".join(cur))
+    return [s for s in out if s.strip()]
+
+
+def own_quote(text: str) -> Optional[str]:
+    """The ruled sentences' OWN quote of his words: `*"..."*`, else a plain `"..."`. Never the block's (CL-384's)."""
+    m = _QUOTE.search(text) or _PLAIN_OWN_QUOTE.search(text)
+    return re.sub(r"\s+", " ", m.group(1)).strip() if m else None
+
+
+@dataclass
+class WholeReading:
+    """What a ruled RULINGS segment rules WHOLE: the text its ids are read from, and the quote that binds."""
+    text: str
+    quote: Optional[str]
+    quote_refused: str = ""
+    scoped: bool = False        #: True when sentence scope admitted it (CL-413); False is the unchanged path
+
+
+def whole_reading(seg: str, block: str) -> Optional[WholeReading]:
+    """CL-413 (2026-10-28, session prod-e0; `research/R-CL413-partial-scope.md`).
+
+    A segment with no partial word reads as it always did: the whole segment, `segment_quote`'s quote. One WITH a
+    partial word was refused whole; now its partial word is scoped to its SENTENCE (the CoNLL-2010 hedge-scope
+    convention). It is admitted for the ids of its ruled, partial-free sentences only, and:
+    - an id any partial sentence names is never read from it (619's CL-115, 820's CL-342);
+    - an id-less partial sentence other than "None self-resolved." qualifies the ruling before it and refuses the
+      segment (the anaphor guard, Vincze 2013: a qualifier need not name what it qualifies);
+    - it binds only the ruled sentences' OWN quote, never the block's first: that fallback is CL-384's, unruled,
+      and a citation without its own quote ("verbatim there", 776) would shadow the quoted ruling it cites.
+    Fail-closed residual: a partial word in the ruled sentence itself refuses it, even where it qualifies the work
+    ("replay owed", 850) or is the ruled content (722)."""
+    if not is_partial(seg):
+        q, why = segment_quote(seg, block)
+        return WholeReading(seg, q, why)
+    units = sentences(seg)
+    partial_units = [u for u in units if _PARTIAL.search(u)]
+    for u in partial_units:
+        if not _ANY_ID.search(u) and not _NOTHING_PARTIAL.match(u):
+            return None
+    whole = [u for u in units if u not in partial_units and is_ruled_segment(u)]
+    if not whole:
+        return None
+    text = " ".join(u.strip() for u in whole)
+    named = bool(_ANY_ID.search(text))
+    for pid in {m.group(0) for u in partial_units for m in _ANY_ID.finditer(u)}:
+        text = re.sub(rf"(?<![\w-]){re.escape(pid)}\b", "ID", text)
+    if named and not _ANY_ID.search(text):
+        return None             # every id it rules is qualified elsewhere: it rules nothing whole (never ADD-N)
+    q = own_quote(text)
+    if not q:
+        return None
+    return WholeReading(text, q, "", scoped=True)
 
 
 def verbatim_quote(block: str) -> Optional[str]:
@@ -391,10 +495,17 @@ def ledger_rules(ledger_text: str, row: str, *, addendum: Optional[int] = None,
         hit = None
         if q:
             for seg in ruled_segments(block):
-                if names_row(seg, row, ruling_ids=allow_partial) and (allow_partial or not is_partial(seg)):
-                    sq, why = segment_quote(seg, block)       # CL-382: the segment's own quote
-                    hit = LedgerRuling(n, row.upper(), seg, sq or "", date=_segment_date(seg),
-                                       quote_refused=why)
+                if allow_partial:
+                    if names_row(seg, row, ruling_ids=True):
+                        sq, why = segment_quote(seg, block)   # CL-382: the segment's own quote
+                        hit = LedgerRuling(n, row.upper(), seg, sq or "", date=_segment_date(seg),
+                                           quote_refused=why)
+                        break
+                    continue
+                wr = whole_reading(seg, block)                # CL-413: partial scoped to its sentence
+                if wr is not None and names_row(wr.text, row):
+                    hit = LedgerRuling(n, row.upper(), seg, wr.quote or "", date=_segment_date(seg),
+                                       quote_refused=wr.quote_refused)
                     break
         if hit is None:
             for rec in note_rulings(block, n):
@@ -421,12 +532,13 @@ def ruled_rows(ledger_text: str) -> Dict[str, LedgerRuling]:
         q = verbatim_quote(block) if segs else None
         if q:
             for seg in segs:
-                if is_partial(seg):
+                wr = whole_reading(seg, block)                # CL-413: partial scoped to its sentence
+                if wr is None:
                     continue
-                sq, _why = segment_quote(seg, block)          # CL-382: a refused quote retires nothing
+                sq = wr.quote                                 # CL-382: a refused quote retires nothing
                 if not sq:
                     continue
-                for cid in _CL_ID.finditer(seg):
+                for cid in _CL_ID.finditer(wr.text):
                     rid = f"CL-{cid.group(1)}"
                     if rid not in out or out[rid].addendum < n:
                         out[rid] = LedgerRuling(n, rid, seg, sq, date=_segment_date(seg))

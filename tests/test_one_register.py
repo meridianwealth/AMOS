@@ -896,8 +896,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_BASELINE = 51~~   # 2026-10-28 by the F14 / CL-410 fold (prod-8a, addendum 945; -1 +5: CL-410 folded onto L88 CR-SERIES-CLOCK; CL-421..CL-425 logged OPEN by prod-07 into F118 at vault 82ce31d without moving the literal) MEASURED with tools/ratchet_pin.py at vault 9dde62b, counting HEAD's FOLDED_CL_IDS plus "410": left CL-410, arrived CL-421, CL-422, CL-423, CL-424, CL-425
 #: ~~UNFOLDED_CL_VAULT = "9dde62bb7ccced037117258d06551221e8357fc7"~~   # its pin, struck 2026-10-28 by the F22 / CL-417 fold below
 #: ~~UNFOLDED_CL_BASELINE = 55~~   # 2026-10-28 by the F22 / CL-417 fold (prod-f7, addendum 946; -1 +5: CL-417 folded onto L48 CR-HARNESS-HYGIENE; CL-426..CL-430 logged OPEN by other sessions since the pin, recorded here, not this fold's rows) MEASURED with tools/ratchet_pin.py at vault 9be1e8c, counting HEAD's FOLDED_CL_IDS plus "417": left CL-417, arrived CL-426, CL-427, CL-428, CL-429, CL-430
-UNFOLDED_CL_BASELINE = 54   # 2026-10-28 by the F91 / CL-420 fold (prod-18, addendum of this date; -1: CL-420 folded onto L72 CR-SESSION-ACCOUNTABILITY; arrived none) MEASURED with tools/ratchet_pin.py at vault 9be1e8c in a shared scratch clone of HEAD-plus-mine, counting HEAD's FOLDED_CL_IDS plus "420" (CL-431, uncommitted in the vault, is not counted)
-UNFOLDED_CL_VAULT = "9be1e8ccec33a2be3fe911c4197ad71fcd605f66"
+#: ~~UNFOLDED_CL_BASELINE = 54~~   # 2026-10-28 by the F91 / CL-420 fold (prod-18, addendum of this date; -1: CL-420 folded onto L72 CR-SESSION-ACCOUNTABILITY; arrived none) MEASURED with tools/ratchet_pin.py at vault 9be1e8c in a shared scratch clone of HEAD-plus-mine, counting HEAD's FOLDED_CL_IDS plus "420" (CL-431, uncommitted in the vault, is not counted)
+UNFOLDED_CL_BASELINE = 53   # 2026-10-28 by the F35 / CL-413 fold (prod-e0, addendum 948; -1: CL-413 folded FOLDED_DONE, no register row; arrived none) MEASURED with tools/ratchet_pin.py at vault 4f283de, counting HEAD's FOLDED_CL_IDS plus "413": left CL-413, arrived none (CL-431 and CL-432, uncommitted in the vault, not counted)
+#: ~~UNFOLDED_CL_VAULT = "9be1e8ccec33a2be3fe911c4197ad71fcd605f66"~~
+UNFOLDED_CL_VAULT = "4f283de247448c2af7e779b49d12f5db4fa04287"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1781,6 +1783,7 @@ FOLDED_CL_IDS = frozenset({
     "408",    # L39 CR-GATES-CAN-FAIL - one serializer persists g4 from every writer; the dead shrunk_pairs read is gone (F02, ab651c3)
     "409",    # L39 CR-GATES-CAN-FAIL - an intraday candidate is folded onto each member's trading day at its ruled close; a 4h/8h one is split exactly first (F02, prod-49, addendum 926)
     "394",    # F35 DONE (no register row) - the ruled-by reader refuses a verb its own clause negates and a struck ruling (prod-8a, addendum 919)
+    "413",    # F35 DONE (no register row) - a partial word is scoped to its sentence; ids only from ruled sentences (prod-e0, 2026-10-28)
     "406",    # L85 CR-ADOPT-AUTHORITY - the adopt authority reads negation through the clause reader alone; its own _NEG guard is gone (F109, prod-c5, 5621ae8)
     "407",    # L85 CR-ADOPT-AUTHORITY - the commit-prefix test's near-miss differs from the commit in its first digit whatever that digit is (F109, prod-c5, 5621ae8)
     "410",    # L88 CR-SERIES-CLOCK - a daily file's clock is read per quarter at the ruled close, and align relabels confirmed offsets (F14, prod-8a)

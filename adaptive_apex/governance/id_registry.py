@@ -2041,6 +2041,9 @@ CL_DISPOSITION: dict = {
     # F35 (2026-10-26, prod-8a, addendum 919): CL-394 FIXED - the ruled-by reader
     # refuses a verb its own clause negates and a struck ruling (55056fa); no register row
     "394": FOLDED_DONE,
+    # F35 (2026-10-28, prod-e0): CL-413 FIXED - a partial word is scoped to its sentence
+    # (`ruling_record.whole_reading`); ids only from ruled sentences; no register row
+    "413": FOLDED_DONE,
     # F109 (2026-10-27, prod-c5): CL-406 FIXED - the adopt authority reads negation through the
     # clause reader alone, its own _NEG guard removed; CL-407 FIXED - the commit-prefix test's
     # near-miss differs in its first digit whatever that digit is (5621ae8)

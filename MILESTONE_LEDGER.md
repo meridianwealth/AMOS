@@ -91648,3 +91648,69 @@ LEFTOVERS:
 SUITE: before, at e180eff8 in the live tree with peers committing (parallel `-n 16`; this build's edit to `handoff_check.py` landed partway through the run): **10,726 collected, 10,709 passed, 8 failed, 8 skipped, 1 error**. None is in the hand-off check: `test_one_register` (the planted unfolded count, which moves with peers' door rows), `test_r24_proposal_legs` (the nine notes and R-CL417), two `test_cl115_cited_rulings`, two `test_l_emitter_chaos` store parameters, `test_health_red_receipt`, `test_health_nightly_smoke` (its timeout under load), and the error in `test_done_index`. The hand-off check's own file: 124 collected / 124 passed before, and 131 / 131 after (the 7 new tests). A full after-suite on the landed commit follows as a dated note under this addendum.
 
 FILES: `adaptive_apex/governance/handoff_check.py`, `tests/test_cl420_proof_commits.py`, `research/R-CL420-proof-commits.md`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`; vault `05-build/open-items.md` (CL-420's Status cell).
+
+## Addendum 948 — F35 CL-413 FIXED: a PARTIAL word in a ruled RULINGS segment is scoped to its own SENTENCE, so "R-ECON-1 ruled ... . None self-resolved." is read whole, while no provisional, owed or unruled id in another sentence rides along and no quote that is not his binds; R-CL413-1 self-resolved, PROVISIONAL (session adaptive-apex-oneclick-prod-e0; F35 handed by Hussain in session; 2026-10-28)
+
+**The gap, named before the build (R3).** CL-413: `adaptive_apex/governance/ruling_record.py` `is_partial(seg)` is `bool(_PARTIAL.search(seg))` over the whole segment `split_top` returns (split on `;` only), so a partial word in ANOTHER sentence refused a whole ruling for all three readers: the cell writer (`ledger_rules`), the sitting's contradiction list (`ruled_rows`) and the adopt authority (`adopt_authority.addendum_rulings`).
+
+**Station 1 reproduced the row, and found what it does not say** (`research/R-CL413-partial-scope.md` §1):
+- 156 ruled RULINGS segments on the committed ledger at cf60a200, 10 refused: the row's figure.
+- The row's "Not measured" clause, measured: **0 rows wait on the sitting because of it.** Every fault row the refused segments rule (CL-26, CL-02, CL-03, CL-115, CL-335) is already disposed in its cell, and none of the refused rulings names a release. The harm is prospective.
+- **The refusal was shielding two defects.** Un-refused naively, 622 reads CL-15 as ruled (the `CL-` regex matched inside `R-CL-15`), and `segment_quote`'s fallback binds the block's FIRST starred quote to five readings. Examples: "Recommendation to Hussain: (a)" as his word on CL-02, and "Take cluster F21-GOVERNANCE-TOOLING." on R-F21-1. That fallback is CL-384's (F111, Needs a ruling YES); this fold neither decides it nor widens its reach.
+- The adopt authority read ids from the WHOLE segment, so un-refusing 776 and 820 would credit R-F21-2..6 and R-F91-8 (self-resolved provisionals) and CL-342 (Needs a ruling YES) as ruled.
+
+**Graded research** (the note §3). Decided on A: Farkas et al. 2010 (the CoNLL-2010 shared task, read from source): hedge scope is in-sentence, and for a verbal cue it "ends at the end of the clause or sentence". Contrary A: Vincze 2013 (IJCNLP, read from source): some uncertainty is discourse-level and "cannot be determined out of context", with hedge agreement at κ 0.46. It shaped the anaphor guard. Read et al. 2012 (COLING, read from source): sentence splitters are over-estimated off their genre, so ours is gated on our own text. ConText is cited as quoted in R-CL394 and shaped only the arm that was rejected.
+
+**Built.**
+- `ruling_record.whole_reading(seg, block)` is the one reader all three consumers call.
+  - A segment with no partial word reads exactly as before.
+  - A segment with one is admitted only for its ruled, partial-free SENTENCES.
+  - An id that any partial sentence names is masked.
+  - An id-less partial sentence refuses the segment, except the closing formula "None self-resolved.".
+  - A reading whose every id is masked rules nothing, not even `ADD-N`.
+  - A scoped reading binds only its OWN quote (starred, else plain), never the block's.
+- `sentences` splits outside parentheses, code spans and quotations.
+- `_CL_ID` reads no `CL-` id inside a ruling id.
+- `adopt_authority.addendum_rulings` reads ids from the reading's text, and takes its quote from the reading when scoped.
+
+**Simulated: GREEN 8 of 8** (`scripts/mc_cl413_partial_scope.py`; pre-registration `artifacts/mc_cl413_partial_scope/preregistration.md`, written before the reader, one dated amendment).
+- Five arms. OLD refuses 4,200 held-out positives. The naive sentence fix (IDSEG) admits 5,400 false ids, ConText's clause arm 13,200, and sentence scope without the guard 5,400. NEW admits 0 and refuses 0 held-out positives outside the two residual classes. It is the only admissible arm.
+- On the ledger it newly admits exactly the hand labels, each with its own quote: 619 R-ECON-1 and R-ECON-2, 620 CL-26, 622 CL-02 and R-CL-15, 623 CL-03, 820 CL-335. It never admits CL-15, CL-115, CL-342, R-F21-2..6 or R-F91-8, and 722, 776, 800 and 850 stay refused.
+- Monotone: every reading the pre-fold rule admits is admitted identically.
+- The sitting: `ruled_rows` gains CL-26, CL-02 and CL-03 and moves CL-335 from 819 to 820 (same quote). The live vault's open-row contradictions are unchanged (CL-322, CL-341, CL-384, CL-421).
+- The adopt index gains R-CL-15 and R-ECON-1 (R-ECON-2 stays 716's, the newer) and addenda 619, 620, 622, 623 and 820. No held id changes, so R-F21-1 stays 775's.
+- Fixed seeds 20261028 and 413, plus fresh 271028; two runs byte-identical.
+- Five plants, each RED on the invariant it names: `old` 3/8, `idseg` 4/8, `no-anaphor` 7/8, `fallback-quote` 4/8, `rcl` 4/8.
+- Record: `artifacts/mc_cl413_partial_scope/run_2026-10-28.json`.
+
+**Two defects found by running, both on the record** (amendment 1):
+- BUILD: N_BACKREF. A reading whose ids were all masked was admitted with no id, i.e. as a whole `ADD-N` ruling. Fixed before the final run.
+- GATE: S7 predicted R-ECON-2 newly indexed, but the index keeps the NEWEST ruling, which is 716. It was restated from the record, not loosened.
+- H was printed at the first run, so it is SEEN. A fresh H2 was written before the fix and read once, at the final run; adoption reads H2.
+
+**Tests.** `tests/test_cl413_partial_scope.py`, new: 15 collected, 15 passed. Neighbours: `test_record_ruling`, `test_ruling_anchor`, `test_ruled_negation`, `test_adopt_authority`, `test_cl406_adopt_negation`, the CL-382 and rulings-sitting tests all pass. `tests/test_one_register.py` 19 before and 19 after.
+
+**Fold.**
+- CL-413: Status ~~OPEN~~ FIXED 2026-10-28 (vault 4f283de, a HEAD-plus-mine blob of the one cell).
+- `CL_DISPOSITION["413"] = FOLDED_DONE`, with no register row, as for CL-394 and CL-382. `FOLDED_CL_IDS` gains "413".
+- `UNFOLDED_CL_BASELINE` 54 -> 53, MEASURED with `tools/ratchet_pin.py` at vault 4f283de: left CL-413, arrived none. The pin moved, and the old lines are struck.
+- F35 now reads 0 of 9 rows open.
+- Shared files went in after prod-f7 (946) and prod-18 (947), by agreement with both and with prod-7a, who goes next.
+- No git worktree was created or removed (ARCH-06 §28.F(iv)).
+
+RULINGS: one self-resolved provisional, R-CL413-1 PROVISIONAL, IN FORCE AWAITING PRESENTATION (sent to amos-assistant this turn): a ruled sentence beside a partial one is read whole, and the partial sentence's ids are never read. Options: (1) as built; (2) keep the whole-segment refusal; (3) the naive sentence fix, which credits provisionals as ruled. Recommended (1); break test: the gate. None raised for Hussain.
+
+LEFTOVERS:
+- a partial word inside the ruled sentence itself still refuses it even where it qualifies the work (850's "replay owed") or is the ruled content (722) — `LIMIT — chosen fail-closed, pinned by test_the_residual_is_refused_and_named_fail_closed`
+- the anaphor guard reads only an id-less partial sentence, and discourse-level qualification of other shapes is not read — `LIMIT — Vincze 2013, the one shape the estate writes`
+- `segment_quote` still falls back to the block's first quote on the unchanged path — `CL-384`
+- the cluster header's mechanism line still describes CL-354's fixed substring defect — `LIMIT — history, as addendum 919 recorded`
+
+SUITE: before any edit, at cf60a200 (parallel `-n 12`): **10,733 collected, 10,721 passed, 4 failed, 8 skipped**. `tools/known_failures.py` declares none. The four are not this fold's, each attributed on evidence:
+- `test_cl115_cited_rulings` (two tests): prod-2f's untracked F119 files cite R-GIT-3 and R-GIT-6 before their register entries. prod-2f has fixed it in its tree, uncommitted.
+- `test_r24_proposal_legs`: the nine-note count carried since 918. This fold's note conforms.
+- `test_health_nightly_smoke`: the 840 s timeout under load, as in 945.
+
+The after-run is in a dated note below.
+
+FILES: `adaptive_apex/governance/ruling_record.py`, `adaptive_apex/governance/adopt_authority.py`, `scripts/mc_cl413_partial_scope.py`, `tests/test_cl413_partial_scope.py`, `research/R-CL413-partial-scope.md`, `artifacts/mc_cl413_partial_scope/preregistration.md`, `artifacts/mc_cl413_partial_scope/prereg_sha1.txt`, `artifacts/mc_cl413_partial_scope/run_2026-10-28.json`, `tools/fold_pending/F35_apply_fold_413.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`; vault `05-build/open-items.md` (4f283de).
