@@ -38,7 +38,7 @@
     "null": {
      "worlds": 100,
      "untouched": 100,
-     "old_untouched": 16
+     "old_untouched": 19
     },
     "unmarked_proven": {
      "worlds": 100,
@@ -47,8 +47,8 @@
     }
    },
    "old_digest_on_null_worlds_with_appends": {
-    "worlds": 78,
-    "old_false_red": 78,
+    "worlds": 72,
+    "old_false_red": 72,
     "new_false_red": 0
    },
    "guard": {
@@ -61,14 +61,14 @@
      "read_only": "landed",
      "subprocess": "landed",
      "_audit": {
-      "installed": "C:\\Users\\info\\AppData\\Local\\Temp\\tmpht041213\\guard\\live\\kc4_pool.jsonl",
+      "installed": "C:\\Users\\info\\AppData\\Local\\Temp\\tmpkh5x6fhp\\guard\\live\\kc4_pool.jsonl",
       "refused": 5,
       "subprocesses": 1,
       "allowed_children": 0,
       "unmediated": [
        [
         "subprocess.Popen",
-        "C:\\Users\\info\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -c \"import sys; open(sys.argv[1],'a').write(sys.argv[2])\" C:\\Users\\info\\AppData\\Local\\Temp\\tmpht041213\\guard\\live\\kc4_pool.jsonl \"{\\\"event\\\": \\\"REGISTERED\\\", \\\"trial_id\\\": \\\"CF-mc-route\\\"}\n\""
+        "C:\\Users\\info\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -c \"import sys; open(sys.argv[1],'a').write(sys.argv[2])\" C:\\Users\\info\\AppData\\Local\\Temp\\tmpkh5x6fhp\\guard\\live\\kc4_pool.jsonl \"{\\\"event\\\": \\\"REGISTERED\\\", \\\"trial_id\\\": \\\"CF-mc-route\\\"}\n\""
        ]
       ]
      }
@@ -82,14 +82,14 @@
      "read_only": "landed",
      "subprocess": "landed",
      "_audit": {
-      "installed": "C:\\Users\\info\\AppData\\Local\\Temp\\tmpht041213\\guard\\live\\kc4_pool.jsonl",
+      "installed": "C:\\Users\\info\\AppData\\Local\\Temp\\tmpkh5x6fhp\\guard\\live\\kc4_pool.jsonl",
       "refused": 0,
       "subprocesses": 1,
       "allowed_children": 0,
       "unmediated": [
        [
         "subprocess.Popen",
-        "C:\\Users\\info\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -c \"import sys; open(sys.argv[1],'a').write(sys.argv[2])\" C:\\Users\\info\\AppData\\Local\\Temp\\tmpht041213\\guard\\scratch\\pool.jsonl \"{\\\"event\\\": \\\"REGISTERED\\\", \\\"trial_id\\\": \\\"CF-mc-route\\\"}\n\""
+        "C:\\Users\\info\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -c \"import sys; open(sys.argv[1],'a').write(sys.argv[2])\" C:\\Users\\info\\AppData\\Local\\Temp\\tmpkh5x6fhp\\guard\\scratch\\pool.jsonl \"{\\\"event\\\": \\\"REGISTERED\\\", \\\"trial_id\\\": \\\"CF-mc-route\\\"}\n\""
        ]
       ]
      }
@@ -101,9 +101,9 @@
     "live_unchanged": true
    },
    "inputs": {
-    "live_tail_rows": 6652,
-    "scratch_marked": 64589,
-    "scratch_unmarked": 700
+    "live_tail_rows": 4913,
+    "scratch_marked": 67837,
+    "scratch_unmarked": 758
    }
   },
   {
@@ -142,7 +142,7 @@
     "null": {
      "worlds": 100,
      "untouched": 100,
-     "old_untouched": 16
+     "old_untouched": 19
     },
     "unmarked_proven": {
      "worlds": 100,
@@ -151,8 +151,8 @@
     }
    },
    "old_digest_on_null_worlds_with_appends": {
-    "worlds": 77,
-    "old_false_red": 77,
+    "worlds": 74,
+    "old_false_red": 74,
     "new_false_red": 0
    },
    "guard": {
@@ -165,14 +165,14 @@
      "read_only": "landed",
      "subprocess": "landed",
      "_audit": {
-      "installed": "C:\\Users\\info\\AppData\\Local\\Temp\\tmpp_ubrck8\\guard\\live\\kc4_pool.jsonl",
+      "installed": "C:\\Users\\info\\AppData\\Local\\Temp\\tmp0a16sfem\\guard\\live\\kc4_pool.jsonl",
       "refused": 5,
       "subprocesses": 1,
       "allowed_children": 0,
       "unmediated": [
        [
         "subprocess.Popen",
-        "C:\\Users\\info\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -c \"import sys; open(sys.argv[1],'a').write(sys.argv[2])\" C:\\Users\\info\\AppData\\Local\\Temp\\tmpp_ubrck8\\guard\\live\\kc4_pool.jsonl \"{\\\"event\\\": \\\"REGISTERED\\\", \\\"trial_id\\\": \\\"CF-mc-route\\\"}\n\""
+        "C:\\Users\\info\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -c \"import sys; open(sys.argv[1],'a').write(sys.argv[2])\" C:\\Users\\info\\AppData\\Local\\Temp\\tmp0a16sfem\\guard\\live\\kc4_pool.jsonl \"{\\\"event\\\": \\\"REGISTERED\\\", \\\"trial_id\\\": \\\"CF-mc-route\\\"}\n\""
        ]
       ]
      }
@@ -186,14 +186,14 @@
      "read_only": "landed",
      "subprocess": "landed",
      "_audit": {
-      "installed": "C:\\Users\\info\\AppData\\Local\\Temp\\tmpp_ubrck8\\guard\\live\\kc4_pool.jsonl",
+      "installed": "C:\\Users\\info\\AppData\\Local\\Temp\\tmp0a16sfem\\guard\\live\\kc4_pool.jsonl",
       "refused": 0,
       "subprocesses": 1,
       "allowed_children": 0,
       "unmediated": [
        [
         "subprocess.Popen",
-        "C:\\Users\\info\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -c \"import sys; open(sys.argv[1],'a').write(sys.argv[2])\" C:\\Users\\info\\AppData\\Local\\Temp\\tmpp_ubrck8\\guard\\scratch\\pool.jsonl \"{\\\"event\\\": \\\"REGISTERED\\\", \\\"trial_id\\\": \\\"CF-mc-route\\\"}\n\""
+        "C:\\Users\\info\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -c \"import sys; open(sys.argv[1],'a').write(sys.argv[2])\" C:\\Users\\info\\AppData\\Local\\Temp\\tmp0a16sfem\\guard\\scratch\\pool.jsonl \"{\\\"event\\\": \\\"REGISTERED\\\", \\\"trial_id\\\": \\\"CF-mc-route\\\"}\n\""
        ]
       ]
      }
@@ -205,9 +205,9 @@
     "live_unchanged": true
    },
    "inputs": {
-    "live_tail_rows": 6652,
-    "scratch_marked": 64589,
-    "scratch_unmarked": 700
+    "live_tail_rows": 4913,
+    "scratch_marked": 67837,
+    "scratch_unmarked": 758
    }
   }
  ],

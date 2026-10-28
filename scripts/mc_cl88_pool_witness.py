@@ -152,7 +152,7 @@ live, target = sys.argv[1], sys.argv[2]
 pw.install_open_audit(live)
 row = '{"event": "REGISTERED", "trial_id": "CF-mc-route"}\n'
 def r_registry(t):
-    tr._append(t, {k: None for k in tr.RECORD_FIELDS} | {"trial_id": "CF-mc-route", "event": "REGISTERED"})
+    tr._append(t, {k: None for k in tr.RECORD_FIELDS_V2} | {"trial_id": "CF-mc-route", "event": "REGISTERED"})
 def r_open(t):
     with open(t, "a", encoding="utf-8") as fh: fh.write(row)
 def r_pathlib(t):
