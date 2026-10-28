@@ -92202,3 +92202,53 @@ LEFTOVERS: the clause's words say "conflicts textually" and the route refuses an
 
 RULINGS: R-F119-3 RATIFIED by Hussain, *"yes"* (any changed path refuses a worktree landing until sync, peers named); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 969 — F10 `LOOP-COST-INPUT`: CL-433 FIXED and folded onto `L67 CR-COST-KNOWLEDGE-AND-BOUNDS` — **the Kraken creation walk charge is decided PER PAIR at its own clean kappa bound, as ruled: BTC-USD P3, ETH-USD P3, SOL-USD P1, every other instrument P1; and it moves 0 of 133 live charges, because no measured major has a book read (CL-439)** (session adaptive-apex-oneclick-prod-e0, F10 handed by Hussain in session and re-handed on the board as F10#4 with prod-07's hand-over; built and landed 2026-10-28)
+
+**What was ruled before the build.** Addendum 965 (option 1, "yes") and its dated note of 2026-10-28 ("yes"): the charge is decided per instrument from its own pooled clean lower bound by R-CL216-3's rule. BTC is P3, pending a break world above 1.014 that this session registers before any re-run that could decide P2 for it. ETH is P3, SOL is P1 with its bound stated, and every instrument without a bound is P1. The nightly cost-drift line names the bound that decided each. The gate's I6 is re-pointed by R-F118-2's route.
+
+**Reproduced first.** prod-07's per-pair floors reproduce to the digit on the live kappa store: 36,351 rows, 712 clean, run day 2026-10-28, seed 20261015. BTC-USD n 290, median 1.0884, lower 95% 1.01417. ETH-USD 272 / 0.7778 / 0.66185. SOL-USD 147 / 0.3189 / 8.9e-12. Pooled 712 / 0.9454 / 0.8319.
+
+**In order, each its own commit.**
+1. **The break world, registered before it was read** (repo 4861bd09). `scripts/mc_cl216_cost_notional_basis.py` `KAPPAS` gains 1.0142, BTC's own bound rounded up at the fourth place (derived from data). `artifacts/cl433_btc_break_world_registration_2026-10-28.md` fixes what each reading means and predicts P2. **Read after the commit:** at floor 1.0142 the rule decides **P2** for BTC (P2 54 of 54 registered worlds, 27 of 27 break worlds, worst keep 0.9563; P3 9 of 9). At 0, 0.662 and 0.832 the decisions are unchanged (P1, P3, P3), as predicted.
+2. **The build** (repo 68f58a58).
+   - `adaptive_apex/execution/kappa_estimate.py`:
+     - `WALK_CHARGE` declares the ruled decisions with each bound, n, median and the run day; a charge never follows the live store.
+     - `walk_decision` is the one reader: P1 with the stated gap "walk UNOBSERVED at the creation notional" for every instrument without a bound.
+     - `pair_floors` gives the per-pair view of `summarise`.
+     - `walk_charge_line` writes the nightly clause.
+   - `adaptive_apex/research/cell_cost.py` `block_round_trip`: a Kraken touch block decided P3 is charged the touch plus half the one-read buy-side walk at the creation notional, and the basis names the bound. P1 instruments and non-Kraken blocks are unchanged. A P3 decision with no walk in the read charges the touch and says why.
+   - `adaptive_apex/prospecting/cost_coverage.py`: `touch_snapshot_note` takes `charged_fraction`, and a Kraken block's basis names creation's walk decision.
+   - `adaptive_apex/execution/venue_fee_measure.py` `one_line`: the COST DRIFT line now carries `KRAKEN WALK CHARGE (CL-433, addendum 965, as of 2026-10-28): BTC-USD P3 at lower95 1.0142 (n 290), rule reads P2 - presented; ETH-USD P3 at lower95 0.6619 (n 272); SOL-USD P1 at lower95 0.0000 (n 147); every other Kraken touch block P1 (walk UNOBSERVED)`.
+   - `tests/test_cl433_walk_charge.py`: 18 hermetic tests.
+3. **The gate re-point, as its own act under R-F118-2** (repo 4ad53b4c). In `mc_cl216_cost_notional_basis`, I6 "the rule decides P1" becomes a per-pair check. The rule runs at each ruled pair's own live clean bound and must match the declared reading. A pair whose reading moved is STALE and RED until the decision is re-run and re-declared; that is the alarm CL-433 found missing. A floor above every registered world reads VACUOUS and is RED, because addendum 953 refused a decision on "0 of 0". I5 is re-pointed to the ruled share, and a new I10 checks every live touch block relabelled as each ruled pair. Four plants were added. In `mc_f10_cost_knowledge_and_bounds`, I9 "the touch STANDS" now holds when every ruled pair's bound is computed and each is charged its ruled design. That was CL-433's own RED. Two tests pinning the retired pooled reading were re-pointed by function identity (35 collected before and after).
+
+**Measured.**
+- `mc_cl216_cost_notional_basis` with `--all-plants`: GREEN, 10 of 10 invariants, 11 of 11 plants RED, sha1 8d118fd1a7e9.
+- `mc_f10_cost_knowledge_and_bounds` with `--all-plants`: GREEN, 10 of 10, 7 of 7 plants RED, sha1 81563c44caa2. Both records are kept in this session's scratch; no artifact was rewritten.
+- I8: 126 live blocks charged exactly as at HEAD, and 0 of 133 published blocks charged differently.
+
+**What the build found (R4 (a): two owners contradict).** The ruling's premise is that the measured majors' charge stands on the walk. The code shows it does not.
+- BTC-USD is charged its registry schedule (`KRAKEN_BTC_USD_SPOT_TAKER@2`, 180.00 bps all-in at USD 5,000) and never reaches the touch-block charge.
+- ETH-USD and SOL-USD have no book read in the per-instrument cost store (264 rows, run days 2026-10-01 and 2026-10-03). Each is charged the MATCHED interim of 193.66 bps, a median of 105 minors' touch round trips.
+- Every touch block is a minor, so every one is P1.
+
+The ruled build is therefore correct and inert. That is logged as **CL-439** (K14, F10, Needs a ruling YES): measuring the majors' books would move ETH and SOL off the interim, a drop in a money-path charge.
+
+**Fixed inside this diff (the leftovers rule), logged as CL-440** (K05, Needs a ruling no). `kappa_floor` summarised the rows as handed, so the raw store read 0.0 against the clean 0.8319. It now takes the clean subset itself, which is idempotent for callers that already pass it. A twin test and a plant cover it.
+
+**Research.** `research/R-CL433-per-pair-walk-charge.md` conforms: graded sources, a store measurement, a simulation and an Agreement line. The A source arguing the other way is Efron and Morris (1975): partial pooling beats raw per-group estimates. It is not adopted, because shrinkage carries BTC's book onto SOL, the transfer R-CL223-1 forbids. The A source explaining SOL is Hall and Martin (1988) with its discrete-median results. 46.3% of SOL's clean runs read kappa < 0.05, so its median sits on a mode boundary and the bootstrap bound collapses. The floor sweep shows any floor above 0.25 decides P3 for SOL. Every floor tried is recorded: 0, 0.26, 0.319, 0.662, 0.832 and 1.0142, plus prod-07's 0.8814.
+
+**Shared records**, as HEAD-plus-mine blobs touching only these lines:
+- `adaptive_apex/governance/id_registry.py` `CL_DISPOSITION` gains "433" and "440".
+- `tests/test_one_register.py` `FOLDED_CL_IDS` gains "433" and "440". `UNFOLDED_CL_BASELINE` goes 50 -> 53, MEASURED with `tools/ratchet_pin.py` at vault a5f067b in a scratch clone of plain HEAD plus these lines. CL-433 left; CL-440 was logged and folded in one act. CL-436, CL-437 and CL-438 (peer door rows since the pin) and CL-439 arrived. 19 of 19 there.
+- `adaptive_apex/health/benchmark.py` `FAULT_CLASS` gains CL-439 K14 and CL-440 K05. `tools/fold_clusters.py` F10's rows gain "439" and "440".
+- The vault: 28bd8e5 (CL-433's cell, the L67 note, the CL-439 row) and a5f067b (the CL-440 row).
+
+LEFTOVERS: no measured major carries a book read, so P3 reaches no live charge — `CL-439`
+LEFTOVERS: BTC's rule reads P2 on its registered break world — `LIMIT — presented to Hussain, the charge stays P3 as ruled and BTC is registry-priced`
+LEFTOVERS: SOL's bound is a bimodal-median artefact and any floor above 0.25 decides P3 — `LIMIT — the ruled statistic, stated on WALK_CHARGE and in the research note`
+LEFTOVERS: the declared decisions are as of run day 2026-10-28 and the gate's I6 goes RED when a pair's reading moves — `LIMIT — by design, a re-declaration is a dated commit`
+
+RULINGS: none self-resolved. RAISED for Hussain: BTC-USD's rule now reads P2 on its registered break world 1.0142 (presented, not applied); CL-439 Needs a ruling YES (whether to measure the traded majors' books).
+FILES: adaptive_apex/execution/kappa_estimate.py; adaptive_apex/research/cell_cost.py; adaptive_apex/prospecting/cost_coverage.py; adaptive_apex/execution/venue_fee_measure.py; tests/test_cl433_walk_charge.py; scripts/mc_cl216_cost_notional_basis.py; scripts/mc_f10_cost_knowledge_and_bounds.py; tests/test_f10_cost_knowledge_and_bounds.py; artifacts/cl433_btc_break_world_registration_2026-10-28.md; research/R-CL433-per-pair-walk-charge.md; adaptive_apex/governance/id_registry.py; tests/test_one_register.py; adaptive_apex/health/benchmark.py; tools/fold_clusters.py; MILESTONE_LEDGER.md (this addendum); vault 05-build/open-items.md

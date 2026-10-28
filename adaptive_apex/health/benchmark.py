@@ -1159,6 +1159,12 @@ FAULT_CLASS: Dict[str, str] = {
     # the ledger note writer truncates and rewrites the live ledger in place
     # (F98, 2026-10-28)
     "CL-438": "K10",
+    # the kappa store's pairs match no row of the per-instrument cost store
+    # the walk charge joins to
+    "CL-439": "K14",
+    # a named re-opening figure computed on rows its own module says not to
+    # read
+    "CL-440": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

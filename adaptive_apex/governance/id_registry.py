@@ -1943,6 +1943,13 @@ CL_DISPOSITION: dict = {
     # refs/proofs/<sha> so git gc cannot delete it, and the repository watcher
     # declares every protected ref in one table (d6ba1c5d)
     "431": "CR-SESSION-ACCOUNTABILITY",
+    # F10 (2026-10-28, prod-e0, addendum 969): CL-433 FIXED - the Kraken creation
+    # walk charge decided per pair at its own clean kappa bound as ruled
+    # (965 and its dated note); built 68f58a58, gates re-pointed 4ad53b4c
+    "433": "CR-COST-KNOWLEDGE-AND-BOUNDS",
+    # F10 (2026-10-28, prod-e0, addendum 969): CL-440 FIXED in 68f58a58 under
+    # the leftovers rule - kappa_floor takes the clean subset itself
+    "440": "CR-COST-KNOWLEDGE-AND-BOUNDS",
     # F116 (2026-10-28, prod-7a, addendum 955): CL-405 FIXED - the receipt
     # chain's next append is read by the append's own decision without
     # executing it, and a P1 pages while it would be refused (7dc222f2)
