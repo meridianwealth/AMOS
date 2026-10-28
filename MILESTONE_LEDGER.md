@@ -91294,3 +91294,29 @@ LEFTOVERS: no mechanism makes a session read §28 before work — `LIMIT — the
 
 RULINGS: ARCH-06 §28 AMENDED to v1.7 by Hussain, *"yes"*; R-GIT-4 (amended), R-GIT-5, R-GIT-6 and R-GIT-7 RULED in the same act; none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); CLAUDE.md (dated note: the version pin reads v1.7, and the CL-167 standing rule's one-line extension); FIX_DRILL.md (dated note: the first step under §28.F); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line); vault 01-architecture/S28-infrastructure-and-deployment.md ([AMENDED v1.7] block), 01-architecture/00-ARCH-06-index.md (v1.7), 03-decisions/DRAFT-ARCH06-Amendment-S28-integration-and-release-flow.md (status RULED).
+
+## Addendum 933 — F58 R-CL404-1 RATIFIED by Hussain: the health receipt chain is class D, a live record that left git with snapshot history, as built (session amos-assistant presenting prod-2f's provisional; 2026-10-28)
+
+**What was presented.** R-CL404-1, self-resolved and break-tested by prod-2f under addendum 924 (build 954b3e7): the receipt chain, formerly tracked, is classed D under the CL-167 ruling — it leaves git at its own path, is ignored, is refused by `safe_commit`, and keeps its history as dated, hashed snapshots on the evidence branch — read from its writers in `AFTER_CENSUS` exactly as R-CL237-1 classed `ask_plants` (ratified 2026-10-15, addendum 715); D rather than E because the backfill dedupes from it. Harm: while tracked, 2,389 loop rows travelled in sessions' commits and a checkout rewound the chain silently (twice on the record). Options: (1) ratify D as built; (2) E, identical disposition, no file moves; (3) F, re-track, reversing the fold. Break test: the census-to-script agreement test untouched (`census_class` still reads F for fixtures); the gate's T and U arms measured that untracking alone does not protect against a rewind (300 of 300 against 299 of 300 dangling), which is why the anchor exists and the class never claimed to protect; every rewind depth measured on the live chain; D and E dispositions identical, so the choice moves no file. Known gap, a separate row: the receipts folder is excluded from the loop-stages census (CL-414, F117, prod-2f, awaiting his hand). Recommendation: (1).
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-CL404-1 RATIFIED as built; no code change. The chain's class is D in `adaptive_apex/governance/live_stores.py`; it stays ignored, refused by the route, snapshotted weekly and at each addendum, and healed by the anchor under R-CL404-2 (addendum 927).
+
+LEFTOVERS: the receipts folder is outside the loop-stages census — `CL-414`
+
+RULINGS: R-CL404-1 RATIFIED by Hussain, *"yes"* (the receipt chain is class D, as built); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 934 — F109 R-CL406-1 RATIFIED by Hussain: the adopt authority's negation reading is the clause reader's alone, as built (session amos-assistant presenting prod-c5's provisional; 2026-10-28)
+
+**What was presented.** R-CL406-1, self-resolved and break-tested by prod-c5 under addendum 923 (build 5621ae8, gate fix ded4a04): `adopt_authority.addendum_rulings` takes its segments from `ruling_record.ruled_segments`, which applies the estate's one clause reader, and the module's own `_NEG`, `_VERB` and `_affirmed` guard is removed; the retired regex is pinned verbatim in `tests/test_cl406_adopt_negation.py` as the plant. Harm: a second reader of one question drifts from the first; measured on the ledger the two disagreed on one block (888's leading-none, which the clause reader already refuses), and the composed path refused 1,523 of 3,000 held-out real rulings where the clause reader alone refused 600; the row's 1,507 false RULED described `_NEG` alone over raw segments, a path the adopt never took. Options: (1) one reader, as built; (2) restore `_affirmed`, one word, 923 more false refusals for no measured gain. Break test (pre-registered, sha1 f2e8bcd7, three seeds, 300 worlds a class): removing a refusal can only widen what authorises an adopt — the widening is 0 on the ledger and 0 held-out on either route, 2,760 held-out real rulings regained; `--plant-open` RED on I1 and I4, `--plant-head` RED on I3; the gate's own self-comparison defect found by reading and fixed to the pre-fold commit; cluster tests at HEAD 90 of 90. Known gap, not this ruling's: the clause reader's comma residual (`AFF_NEGCONTENT_COMMA`, 1,800 held-out refusals), CL-394's stated fail-closed choice. Recommendation: (1).
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-CL406-1 RATIFIED as built; no code change. The adopt authority holds no negation reader of its own; the clause reader is the one owner of the ruled-by question.
+
+LEFTOVERS: the clause reader's comma residual refuses real rulings — `LIMIT — CL-394's fail-closed choice, pinned by test_the_comma_residual_is_refused_and_named`
+
+RULINGS: R-CL406-1 RATIFIED by Hussain, *"yes"* (the adopt authority reads negation through the clause reader alone, as built); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
