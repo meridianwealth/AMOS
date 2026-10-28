@@ -1979,6 +1979,12 @@ CL_DISPOSITION: dict = {
     "427": "CR-S28-RELEASE-FLOW",
     "428": "CR-S28-RELEASE-FLOW",
     "429": "CR-S28-RELEASE-FLOW",
+    # F121 (2026-10-28, prod-2f, addendum 980): CL-446..CL-448 FIXED - the
+    # session-start hook, the shell law and its PreToolUse hook, the sanction
+    # ladder (R-LAW-1, R-LAW-2, R-LAW-4; 078c1879, c16b6935)
+    "446": "CR-AGENT-LAW-HOOKS",
+    "447": "CR-AGENT-LAW-HOOKS",
+    "448": "CR-AGENT-LAW-HOOKS",
     # F105 MONEY-PATH-ROOT-ANCHOR (2026-10-23, prod-8a, addendum 865): the
     # money path's singletons resolve under the code's own live root, an order
     # goes out only from the machine's registered live root, paper is its own

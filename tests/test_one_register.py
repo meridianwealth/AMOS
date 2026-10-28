@@ -920,8 +920,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_BASELINE = 52~~   # 2026-10-28 by the F120 / CL-434 fold (prod-18, ledger addendum 976; CL-434 folded onto L91 CR-NIGHTLY-TASK-RESULT; arrived CL-444, prod-c5's door row) MEASURED with tools/ratchet_pin.py at vault 802cc07 in a shared scratch clone of plain HEAD 2d2f0da5 plus these lines, counting HEAD's FOLDED_CL_IDS plus "434"
 #: ~~UNFOLDED_CL_VAULT = "802cc07e80275108c92d4dc504478ef7d91413ea"~~   # its pin, struck 2026-10-28 by the F10 / CL-439 + CL-442 + CL-443 fold below
 #: ~~UNFOLDED_CL_BASELINE = 49~~   # 2026-10-28 by the F10 / CL-439 + CL-442 + CL-443 fold (prod-e0, ledger addendum 978; -3: CL-439, CL-442 and CL-443 folded onto L67 CR-COST-KNOWLEDGE-AND-BOUNDS; none arrived) MEASURED with tools/ratchet_pin.py at vault 5293739 in a scratch clone of plain HEAD 7835c336 plus these lines, counting HEAD's FOLDED_CL_IDS plus "439", "442" and "443"
-UNFOLDED_CL_BASELINE = 48   # 2026-10-28 by the F02 / CL-435 fold (prod-49, ledger addendum 977; -1: CL-435 folded onto L39 CR-GATES-CAN-FAIL; arrived none) MEASURED with tools/ratchet_pin.py at vault 5293739 in a scratch clone of plain HEAD 436e28de plus these lines, counting HEAD's FOLDED_CL_IDS plus "435"; the vault pin below is unchanged
-UNFOLDED_CL_VAULT = "5293739d6a45f4a10696647da74005a5188fd7ed"
+#: ~~UNFOLDED_CL_BASELINE = 48~~   # 2026-10-28 by the F02 / CL-435 fold (prod-49, ledger addendum 977; -1: CL-435 folded onto L39 CR-GATES-CAN-FAIL; arrived none) MEASURED with tools/ratchet_pin.py at vault 5293739 in a scratch clone of plain HEAD 436e28de plus these lines, counting HEAD's FOLDED_CL_IDS plus "435"; the vault pin below is unchanged
+#: ~~UNFOLDED_CL_VAULT = "5293739d6a45f4a10696647da74005a5188fd7ed"~~   # its pin, struck 2026-10-28 by the F121 fold below
+UNFOLDED_CL_BASELINE = 49   # 2026-10-28 by the F121 / CL-446..448 fold (prod-2f, ledger addendum 980; -3: CL-446, CL-447 and CL-448 folded onto L92 CR-AGENT-LAW-HOOKS; +4 arrived since the pin: CL-445, prod-07's door row, and these three) MEASURED with tools/ratchet_pin.py at vault d7cd147, counting HEAD's FOLDED_CL_IDS plus "446", "447" and "448"
+UNFOLDED_CL_VAULT = "d7cd14701114b9e78a8945dd9d4e696eda79750c"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1828,6 +1830,9 @@ FOLDED_CL_IDS = frozenset({
     "416",    # L88 CR-SERIES-CLOCK - the sizer's and the seam repair's date joins read the clock reader's checked dates, each pair on its own (F14, prod-8a, addendum 972)
     "245",    # L48 CR-HARNESS-HYGIENE - the weekly cost job reads its own record of a finished run before it runs (F75, prod-c5, addendum 974)
     "353",    # L73 CR-RELEASE-MODEL - the weekly probe sends live at most once a week by its own write-ahead record (F75, prod-c5, addendum 974)
+    "446",    # L92 CR-AGENT-LAW-HOOKS - the session-start hook presents the binding, the standing rules and section 28 (F121, prod-2f, 2026-10-28)
+    "447",    # L92 CR-AGENT-LAW-HOOKS - the shell law records, then refuses, the standing rules' forbidden forms (F121, prod-2f, 2026-10-28)
+    "448",    # L92 CR-AGENT-LAW-HOOKS - the sanction ladder acts on refused acts only (F121, prod-2f, 2026-10-28)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

@@ -92662,3 +92662,56 @@ LEFTOVERS: F75's RED is held by a provisional and cannot enter the list until R-
 
 RULINGS: CL-444 RULED by Hussain, *"yes"* (G names a ratified-accepted RED by its ruling id and does not block); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 980 — F121 `AGENT-LAW-HOOKS`: CL-446, CL-447 and CL-448 FIXED and folded onto the new register row L92 `CR-AGENT-LAW-HOOKS` — **R-LAW-1, R-LAW-2 and R-LAW-4 built: a session-start hook presents the clauses and the session's binding, a shell hook records (one week) and then refuses the standing rules' forbidden forms, and a sanction ladder acts on refused acts only** (session adaptive-apex-oneclick-prod-2f, handed by Hussain as one cluster, relayed by amos-assistant; the settings wiring confirmed by Hussain at this session's terminal, "yes"; 2026-10-28)
+
+**What was handed.** The hooks and the ladder of ledger addenda 940, 941 and 943 (R-LAW-1, R-LAW-2, R-LAW-4, each Hussain's "yes"), as one cluster. Rows opened through the door from those addenda by `tools/record_ruling.py --open-row` (CL-446..448, cluster F121, repo b9fc5119, vault 4be41af9). Writing `.claude/settings.json` is Claude Code configuration, so it waited for Hussain's word at this terminal and was not taken on the relayed hand. He answered "yes".
+
+**CL-446 — R-LAW-1, the session-start hook.** `tools/hooks/session_start.py`, wired for `startup`, `resume` and `compact`. It prints the session's binding and open hands from the board, then each CLAUDE.md standing rule's own first sentence, verbatim: the whole section measures 10,495 characters, over the documented 10,000-character cap. Then the §28 [AMENDED v1.7] block, verbatim. When text must be cut, whole §28 clauses go, 28.F last. One line names anything it could not read. It writes nothing and always exits 0.
+- **Measured: the name is not where the ruling assumed.** Hook input carries `session_title` only for a session started with a name (amos-assistant). The engineering sessions' names sit in Claude Code's own session registry, keyed by the same session id the hook receives. That registry is undocumented, so it is read second, after `session_title` and before `AMOS_SESSION`; every row says which source answered (R-F121-4).
+
+**CL-447 — R-LAW-2, the shell law.** `adaptive_apex/governance/shell_law.py` and `tools/hooks/pre_tool_use.py`, on Bash and PowerShell. The forms it reads:
+- `git stash` (but `list` and `show`);
+- `git clean -x` or `-X`;
+- a checkout, switch, reset or restore that moves the LIVE tree to another commit;
+- `git worktree remove`;
+- kill by image (`taskkill /IM`, and `Stop-Process -Name`, R-F121-5);
+- a protected ref moved by hand (`repo_watch.PROTECTED_REFS`);
+- the benchmark or the blast while a hold record says held.
+
+A folder named through a variable is never read as the live tree. A heredoc body is data. A shell's `-c` script is judged inside. Every match is one row in the shell refusal record under the governance data folder, holding the declared session, the tree, the matched segment and a digest — never the whole command, which may carry a credential. It is REPORT-ONLY until `shell_law.ENFORCE_FROM` (2026-11-04, one week from landing), then exits 2 with the clause. It fails open on its own error (R-F121-6). `repo_watch` now fingerprints the project settings file and the managed one (HOOKS_CHANGED, SUSPECT; R-LAW-3's key). Commit 078c1879.
+- **Measured on the transcripts: 133 forbidden acts in six weeks, nothing refusing them.** The matcher was replayed over every shell command in this project's Claude Code transcripts: 49,379 commands from 2026-09-19 to 2026-10-28.
+  - The first form read 298 matches, with four false classes: a worktree checkout named through a variable, a redirect read as a revision, `do cd $w` hiding the cd, and heredoc bodies.
+  - Fixed, it reads 133, each a real forbidden form: 114 plain worktree removals (4 since the §28.F(iv) ruling this morning), 15 stashes, 3 checkouts of a stash ref, 1 `taskkill /IM python.exe`.
+  - The corpus tuned the parser, so it cannot prove the false-refusal rate. The ruled week is that test.
+- **The live probe.** After the settings landed, one never-executed forbidden form (`true || Stop-Process -Name zz_f121_probe`) was run from this session. The hook fired without a restart, wrote one REPORT row, resolved this session's name from the registry, and let the call through.
+  - REFUSAL PROBE: a0b0daae52b4-0 is this session's deliberate probe, not a violation.
+
+**CL-448 — R-LAW-4, the ladder.** `adaptive_apex/governance/sanction_ladder.py` reads REFUSE rows only (R-F121-1..3).
+- `tools/fold_claim.py` refuses a claim at rung 1 or above until every refused act in the window is explained.
+- `assignments.hand` refuses at rung 2.
+- `tools/assignments.py scoreboard` shows refusals and rung.
+- `HC.governance.assignments` names RUNG_TWO_HOLDING.
+- The ledger is read only when a session has a refused act, so the routes pay nothing otherwise.
+
+**The first week's reader.** `tools/agent_law.py` (c16b6935): `refusals` lists the record for adjudication, and `week` reads what the session-start hook presented from the transcripts' `hook_success` attachments, and whether each session's first act cited a clause, by a token list fixed before any week was read (940's own measurement). A silent PreToolUse run leaves no attachment, so the shell hook's cost is not read there.
+
+**The gate, and what attacking it found.** `scripts/mc_f121_agent_law.py`: GREEN, 8 of 8, on seeds 20261028, 121 and fresh 777, at 400 worlds a seed; six library plants each RED. Its record is under the gate's name in artifacts.
+- Its first run raised on a `Path` cwd. The hook fails open, so a row would have been lost silently; fixed.
+- Its second run read RED on ten worlds, all the gate's own: it placed `-C` on a chained spelling's decoy.
+- Mutated, the gate missed the shell-keyword fix, because no spelling put a command after `do`. The `for` and `if` spellings were added.
+- Both amendments are dated in its docstring, before its record.
+
+**Fold.** Register row L92 `CR-AGENT-LAW-HOOKS` (DONE), vault d7cd1470. CL-446..448 Status struck OPEN → FIXED, folded onto L92. `CL_DISPOSITION` and `FOLDED_CL_IDS` gain "446"–"448". `UNFOLDED_CL_BASELINE` reads 49, MEASURED with `tools/ratchet_pin.py` at vault d7cd147: prod-07's CL-445 arrived and is not yet in the folded set. `ruling_register` gains R-LAW-1..4. The CLAUDE.md dated pointer is added.
+
+LEFTOVERS: the hook reads the command text, not the program — `LIMIT — a script that runs git itself evades it, and the nightly and the sandbox are the backstop`
+LEFTOVERS: the benchmark rule is dormant because no record declares a hold — `LIMIT — the benchmark hold is already on Hussain's queue, and the rule fires once a hold record exists`
+LEFTOVERS: rung 1's release of open claims is not automated — `LIMIT — addendum 943's code reading names the claim refusal only, and the assistant applies the release by hand`
+LEFTOVERS: rung 3 is not computed — `LIMIT — rung 3 is Hussain's ruling`
+LEFTOVERS: the hooks sit in a project settings file a session can edit — `LIMIT — R-LAW-3's managed file is Hussain's elevated act, and repo_watch fingerprints both meanwhile`
+LEFTOVERS: the session start presents on the three ruled matchers only — `LIMIT — clear and fork are not ruled matchers`
+
+**Suite.** The touched modules' own tests and the census and register tests: 577 + 101 + 63 + 33 + 19 passed. Full run below, appended when it reads.
+
+RULINGS: none asked in this build; the settings wiring answered "yes" by Hussain at this terminal; R-F121-1..6 self-resolved, PROVISIONAL, sent to amos-assistant (IN FORCE, AWAITING PRESENTATION).
+FILES: `adaptive_apex/governance/shell_law.py`, `adaptive_apex/governance/sanction_ladder.py`, `tools/hooks/session_start.py`, `tools/hooks/pre_tool_use.py`, `tools/agent_law.py`, `.claude/settings.json`, `adaptive_apex/governance/assignments.py`, `tools/assignments.py`, `tools/fold_claim.py`, `adaptive_apex/health/assignment_health.py`, `adaptive_apex/governance/repo_watch.py`, `adaptive_apex/governance/live_stores.py`, `adaptive_apex/governance/ruling_register.py`, `adaptive_apex/governance/gate_report.py`, `scripts/mc_f121_agent_law.py`, `artifacts/mc_f121_agent_law/run_2026-10-28.json`, `tests/test_shell_law.py`, `tests/test_sanction_ladder.py`, `tests/test_session_start_hook.py`, `tests/test_agent_law.py`, `research/R-F121-agent-law-hooks.md`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `CLAUDE.md`; vault `05-build/open-items.md`.

@@ -1494,3 +1494,10 @@ weights fall slightly. The gate is `scripts/mc_cl416_clock_joins.py`. Read
 `research/R-CL416-clock-joins.md` §4 before trusting a seam repair: the first
 form of the step-3 reading could repair no seam at all, because a seam empties
 its own quarter's clock.
+
+*Dated addition, 2026-10-28 (append, not a table edit; F121 / CL-446, CL-447,
+CL-448, ledger addendum 980):* one pointer, per this file's rules.
+
+| Question | Where the answer lives |
+|---|---|
+| **What do the estate's hooks show a session, what do they refuse, and what follows a refused act?** | `.claude/settings.json` wires two Claude Code hooks (confirmed by Hussain at prod-2f's terminal). `tools/hooks/session_start.py` (R-LAW-1) prints, at startup, resume and compaction, the session's binding and open hands from the board, each standing rule's own first sentence and the section 28 [AMENDED v1.7] block, verbatim, and names what it could not read. `tools/hooks/pre_tool_use.py` over `adaptive_apex/governance/shell_law.py` (R-LAW-2) reads every Bash and PowerShell command's TEXT for the standing rules' forbidden forms and records each as one row of the governance data folder's shell refusal record, with the session and the tree and never the whole command; it is REPORT-ONLY until `shell_law.ENFORCE_FROM`, then blocks with the clause. `adaptive_apex/governance/sanction_ladder.py` (R-LAW-4) reads REFUSED rows only: rung 1 stops new claims until the session's addendum carries a REFUSAL EXPLAINED line for each, rung 2 stops new hands, and only a Hussain ruling's SANCTION REVERSED line removes a row. `tools/agent_law.py` lists the record for the report-only week's adjudication and reads what the session-start hook presented. **The hook sees the command text, not the program**: a script that runs git itself evades it, so the nightly and the sandbox stay the backstop, and the hooks sit in a file a session can edit until R-LAW-3's managed file exists. The gate is `scripts/mc_f121_agent_law.py`; read `research/R-F121-agent-law-hooks.md` before trusting a match — the first replay over the project's transcripts read four classes of ordinary command as forbidden |
