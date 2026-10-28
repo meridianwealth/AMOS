@@ -92594,3 +92594,51 @@ SUITE: no full-suite run. Targeted runs:
 - the F10 gate's pins and the census tests: 86 + 87 passed.
 
 FILES: `adaptive_apex/prospecting/cost_coverage.py`, `scripts/measure_per_instrument_cost.py`, `scripts/loop_background.py`, `scripts/daemon_manager.py`, `scripts/mc_f10_cost_input.py`, `tests/test_cl439_major_second_read.py`, `tests/test_release_rows.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `MILESTONE_LEDGER.md` (this addendum)
+
+## Addendum 977 — F02 CL-435: g4 holds a held-book member's quarter that the IDENTITY reader calls another instrument, even where the clock reader calls it pairable — **CL-435 FIXED and folded onto L39 `CR-GATES-CAN-FAIL`; the three gates that timed out at F02's close are measured, two budgeted under CL-423's rule and the third (this session's own) made cheaper instead** (session adaptive-apex-oneclick-prod-49; both handed by Hussain, "yes" to "prod-49 builds CL-435 under F02?" and "yes" to "prod-49 measures the three timing-out gates and declares their budgets at twice measured runtime under CL-423's rule?", each relayed by amos-assistant; 2026-10-28)
+
+**The gap (R3, named before the build).** `g4_clock.member_clocks` read `series_clock.reading_for` alone. That reader decides a quarter by CORRELATION, so it calls a quarter pairable wherever the daily file co-moves with the 1h file, even when the daily file is another instrument there. CL-435 measured 17 such quarters on 10 symbols (prod-c5).
+- What the system did in its absence: g4 paired those returns as the member.
+- What this does that a check would not require:
+  - it also holds the first date after each contradicted run, whose return starts from the other instrument's close (the gap rule protects only the intraday windows);
+  - it names each held quarter on the member's record;
+  - it leaves a CANDIDATE's clock alone, because its series is the judged one, seam repair included, and station 1 records its identity.
+
+**Built (7eaab0dc):**
+- `adaptive_apex/research/g4_clock.py`: `identity_holds`, `clock_one(identity=...)` and `member_clocks`, which loads `sibling_identity.reading_for` lazily. A reader that raises or cannot load leaves the member unmeasured, named.
+- `tests/test_cl435_g4_identity.py`: 8 tests on planted readers, the three real shapes each against its unplanted twin. Break-tested: with `identity_holds` disabled, 5 fail. The 3 that pass are the failure-mode tests.
+- `scripts/mc_cl409_g4_intraday.py`: P-silent's wrapper forwards the new keyword. It reads GREEN on 3 seeds with every plant firing.
+- `research/R-CL435-g4-identity-hold.md`, which conforms to R24.
+
+**Measured through the real readers on the cache:**
+- COHR.US: paired 1253 -> 1063, held 190 (2021Q2, 2021Q4, 2022Q1);
+- UNI-USD.CC: 274 -> 0, unmeasured and named (2024Q3..2025Q1);
+- CYBER-USD.CC: 364 -> 0 (2024Q2, 2024Q3, 2025Q1, 2026Q2).
+- **Live leg:** the 6-member held book has 0 members and 0 dates newly held, as the row predicted.
+
+**Gate budgets (ec2b6668), under CL-423's rule (ledger addendum 950).** Measured with no limit, four workers, in the release gate's hermetic estate copy at 225bed62. All three read GREEN, so none becomes a fault row.
+- `scripts/mc_cl242_sitting_reach.py`: 1021.4 s, budget 2043 s.
+- `scripts/mc_f56_done_credit.py`: 1898.0 s, budget 3796 s.
+- `scripts/mc_cl430_daily_join.py`: 916.2 s. It takes a cheaper default run instead of a budget.
+  - Its VERDICT never read the M1 census (204 s) or the live leg. Its legs (I1, I2, the twin, determinism, the plants) now run at the registered seeds on 20 worlds each.
+  - `--evidence` is the registered decision run, unchanged, and only it writes records.
+  - Measured 298 s, GREEN.
+- `tests/test_release_gate_budgets.py`'s pinned count moves from 9 to 11 by a dated note. The criterion is unchanged.
+
+The three RED gates of the same close were re-pointed by prod-e0 (64080cf9, cd3ad9c1, 225bed62). Their cause was e8f48334's ratified reader, not this fold.
+
+**Fold:**
+- vault: CL-435's Status reads ~~OPEN~~ FIXED, folded onto L39;
+- `CL_DISPOSITION` and `FOLDED_CL_IDS` gain "435";
+- `UNFOLDED_CL_BASELINE` moves from 49 to 48, MEASURED with `tools/ratchet_pin.py` at vault 5293739 in a scratch clone of plain HEAD 436e28de plus these lines (left CL-435, arrived none). prod-e0's F10 fold landed first by agreement, and `tests/test_one_register.py` reads 19/19 there.
+
+RULINGS: none asked and none self-resolved. Both acts were ruled by Hussain in session ("yes", twice, relayed by amos-assistant).
+
+LEFTOVERS:
+- the identity reader reads the RAW daily file, so a seam-repaired member (CL-308's shape) could be held in quarters its repair fixed — `LIMIT — no such member in today's held book and the verdict is CL-415's own scope`
+- the release gate re-checks mc_cl430 on 20 worlds a seed, not 100 — `LIMIT — the 100-world registered evidence is the --evidence run and its records stand beside the prereg`
+- tests/test_health_loop_stages.py::test_live_the_three_loops_derive_and_read_each_other fails on live state: runs_projection reads two runs.jsonl stores, one under data/governance/backup created 19:33 today by another writer — `LIMIT — not in this fold's diff and routed to amos-assistant for its owner`
+
+SUITE: no full-suite run. Targeted, 132 collected, 132 passed: the release-gate and budget files plus the g4 and identity files (91 / 91 before this build). Census files, 153 collected, 151 passed. The 2 failures are the pre-existing R24 ratchet (10 notes, none of them this fold's) and the live loop-stages test above.
+
+FILES: `adaptive_apex/research/g4_clock.py`, `tests/test_cl435_g4_identity.py`, `research/R-CL435-g4-identity-hold.md`, `scripts/mc_cl409_g4_intraday.py`, `scripts/mc_cl430_daily_join.py`, `tests/test_cl430_daily_join.py`, `adaptive_apex/governance/release_gates.py`, `tests/test_release_gate_budgets.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `MILESTONE_LEDGER.md` (this addendum)
