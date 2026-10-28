@@ -1137,6 +1137,16 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # prod-c5's F75 / CL-245 gate (2026-10-28). Read before declaring: its two
+    # sites are the stub re-judge's summary and latest copy inside one world's
+    # tempfile.mkdtemp folder (removed in simulate's finally); the record goes
+    # through write_record.
+    'scripts/mc_cl245_weekly_cadence.py': {
+        '(d / name).write_text(json.dumps({"run_on": run_on, "sample": {"dry_run": dry}}),':
+            "one world's stub summary in the world's tempfile.mkdtemp folder, removed after the world",
+        'latest.write_text(json.dumps({"run_on": run_on, "sample": {"dry_run": dry}}), encoding="utf-8")':
+            "one world's stub latest copy in the same temporary folder, removed after the world",
+    },
     # prod-8a's F14 / CL-416 gate (2026-10-28). Read before declaring: its three
     # sites write the synthetic cache of one world inside the seed's
     # tempfile.mkdtemp folder (removed in run_seed's finally); the records go

@@ -1,0 +1,216 @@
+{
+ "dry_rate": 0.05,
+ "gate": "mc_cl245_weekly_cadence",
+ "lambdas": [
+  0.1,
+  1.0,
+  3.0
+ ],
+ "plants": {
+  "count-dry": {
+   "first": [
+    {
+     "I1": true,
+     "I2": false,
+     "I3": true,
+     "broke": "I2",
+     "completed": 25,
+     "killed": 0,
+     "max_gap_days": 14.0,
+     "min_gap_days": 7,
+     "runs_per_week": 0.962,
+     "world": "S-DRY-FIRST"
+    }
+   ],
+   "red": true,
+   "tally": {
+    "I2": 32,
+    "worlds": 32
+   }
+  },
+  "dry-takes-record": {
+   "first": [
+    {
+     "I1": false,
+     "I2": true,
+     "I3": true,
+     "broke": "I1",
+     "completed": 27,
+     "killed": 0,
+     "max_gap_days": 7.083,
+     "min_gap_days": 2,
+     "runs_per_week": 1.038,
+     "world": "S-DRY-TWICE"
+    }
+   ],
+   "red": true,
+   "tally": {
+    "I1": 3,
+    "worlds": 32
+   }
+  },
+  "folder-only": {
+   "first": [
+    {
+     "I1": false,
+     "I2": true,
+     "I3": true,
+     "broke": "I1",
+     "completed": 27,
+     "killed": 0,
+     "max_gap_days": 7.083,
+     "min_gap_days": 0,
+     "runs_per_week": 1.038,
+     "world": "S-DRY-FIRST"
+    }
+   ],
+   "red": true,
+   "tally": {
+    "I1": 8,
+    "I3": 1,
+    "worlds": 32
+   }
+  },
+  "full-sleep": {
+   "first": [
+    {
+     "I1": true,
+     "I2": false,
+     "I3": true,
+     "broke": "I2",
+     "completed": 26,
+     "killed": 0,
+     "max_gap_days": 8.917,
+     "min_gap_days": 7,
+     "runs_per_week": 1.0,
+     "world": "S-DRY-TWICE"
+    }
+   ],
+   "red": true,
+   "tally": {
+    "I2": 31,
+    "I3": 1,
+    "worlds": 32
+   }
+  },
+  "no-guard": {
+   "first": [
+    {
+     "I1": false,
+     "I2": true,
+     "I3": true,
+     "broke": "I1",
+     "completed": 27,
+     "killed": 0,
+     "max_gap_days": 7.083,
+     "min_gap_days": 0,
+     "runs_per_week": 1.038,
+     "world": "S-DRY-FIRST"
+    }
+   ],
+   "red": true,
+   "tally": {
+    "I1": 32,
+    "I3": 22,
+    "worlds": 32
+   }
+  },
+  "start-record": {
+   "first": [
+    {
+     "I1": true,
+     "I2": false,
+     "I3": true,
+     "broke": "I2",
+     "completed": 25,
+     "killed": 1,
+     "max_gap_days": 13.917,
+     "min_gap_days": 7,
+     "runs_per_week": 1.0,
+     "world": "lambda=0.1 world=4"
+    }
+   ],
+   "red": true,
+   "tally": {
+    "I2": 23,
+    "worlds": 32
+   }
+  }
+ },
+ "seeds": [
+  7,
+  11,
+  245,
+  281028
+ ],
+ "twin": {
+  "fails": [
+   {
+    "I1": true,
+    "I2": true,
+    "I3": false,
+    "broke": "I3",
+    "completed": 26,
+    "killed": 14,
+    "max_gap_days": 7.126,
+    "min_gap_days": 7,
+    "runs_per_week": 1.538,
+    "world": "lambda=3.0 world=6"
+   },
+   {
+    "I1": true,
+    "I2": true,
+    "I3": false,
+    "broke": "I3",
+    "completed": 26,
+    "killed": 15,
+    "max_gap_days": 7.116,
+    "min_gap_days": 7,
+    "runs_per_week": 1.577,
+    "world": "lambda=3.0 world=19"
+   },
+   {
+    "I1": true,
+    "I2": true,
+    "I3": false,
+    "broke": "I3",
+    "completed": 26,
+    "killed": 18,
+    "max_gap_days": 7.11,
+    "min_gap_days": 7,
+    "runs_per_week": 1.692,
+    "world": "lambda=3.0 world=31"
+   },
+   {
+    "I1": true,
+    "I2": true,
+    "I3": false,
+    "broke": "I3",
+    "completed": 26,
+    "killed": 15,
+    "max_gap_days": 7.113,
+    "min_gap_days": 7,
+    "runs_per_week": 1.577,
+    "world": "lambda=3.0 world=19"
+   },
+   {
+    "I1": true,
+    "I2": true,
+    "I3": false,
+    "broke": "I3",
+    "completed": 26,
+    "killed": 14,
+    "max_gap_days": 7.163,
+    "min_gap_days": 7,
+    "runs_per_week": 1.538,
+    "world": "lambda=3.0 world=0"
+   }
+  ],
+  "tally": {
+   "I3": 5,
+   "worlds": 482
+  }
+ },
+ "verdict": "RED",
+ "worlds_per_lambda": 40
+}

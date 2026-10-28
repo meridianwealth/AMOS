@@ -18,6 +18,9 @@ One run:
 
 Cadence: boundary (H16's pattern) — weekly; under daemon_manager as the
 `cost_sensitivity` loop with --continuous --interval-seconds 604800.
+ONCE A WEEK is read from the job's own record of a FINISHED run, never
+from the process start (CL-245, F75): `cadence_due`; a dry run writes
+`summary_dry.json`, never the run's record name.
 Clock reads in continuous mode are orchestration (which run day to
 stamp), never a decision input; --run-on is threaded through everything.
 
@@ -185,12 +188,97 @@ def run_once(*, run_on: str, budget_s: float, workers: int, dry_run: bool,
     # A differing run now goes to scratch and the first record stands; the
     # latest copy below is the live store and is still replaced.
     from adaptive_apex.governance import gate_report
+    # CL-245 (F75, 2026-10-28): a dry run is not a run, so it never takes the
+    # run's record name; the weekly cadence reads `summary.json` as "a run
+    # finished that day" and a dry run holding it hid the day's real run.
     gate_report.write_record(json.dumps(summary, indent=1),
-                             REPO / "artifacts" / "counterfactual" / run_on / "summary.json")
+                             REPO / "artifacts" / "counterfactual" / run_on
+                             / ("summary_dry.json" if dry_run else "summary.json"))
     LATEST.parent.mkdir(parents=True, exist_ok=True)
     from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
     _dr.write_text(LATEST, json.dumps(summary, indent=1), encoding="utf-8")
     return summary
+
+
+#: CL-245 (F75, 2026-10-28): the dated summaries `run_once` writes are the
+#: job's own record of a COMPLETED run, and the cadence is read from them.
+RECORDS = REPO / "artifacts" / "counterfactual"
+
+
+def last_completed_run(records_dir=RECORDS, latest=None) -> tuple:
+    """(newest completed run date or None, [ignored folders with why]).
+
+    A completed run is a dated folder holding a readable `summary.json`
+    whose `run_on` is the folder's own date and which was not a dry run.
+    Anything else is not a run, and is named. The date is recorded only
+    once the job FINISHED (anacron's rule, research/R-CL245-weekly-
+    cadence.md): a run killed mid-way leaves no summary and is run again.
+
+    `latest` (the live copy every finished run REPLACES) counts too: before
+    this fold a person's dry run took the day's `summary.json` (the first
+    record stands, `gate_report.write_record`), so that day's real run
+    landed in scratch and only the latest copy said it finished."""
+    import datetime as _dt
+    newest, ignored = None, []
+    p = pathlib.Path(records_dir)
+    for d in (sorted(p.iterdir()) if p.is_dir() else ()):
+        try:
+            day = _dt.date.fromisoformat(d.name)
+        except ValueError:
+            continue                                   # rt33_full, val2: not run days
+        f = d / "summary.json"
+        if not f.is_file():
+            ignored.append((d.name, "no summary (a run that did not finish)"))
+            continue
+        try:
+            s = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            ignored.append((d.name, f"summary unreadable ({type(exc).__name__})"))
+            continue
+        if not isinstance(s, dict) or s.get("run_on") != d.name:
+            ignored.append((d.name, "summary's run_on is not its folder's date"))
+            continue
+        if (s.get("sample") or {}).get("dry_run"):
+            ignored.append((d.name, "a dry run"))
+            continue
+        if newest is None or day > newest:
+            newest = day
+    if latest is not None and pathlib.Path(latest).is_file():
+        try:
+            s = json.loads(pathlib.Path(latest).read_text(encoding="utf-8"))
+            day = _dt.date.fromisoformat(str(s.get("run_on")))
+        except (OSError, ValueError, AttributeError) as exc:
+            ignored.append(("latest", f"latest copy unreadable ({type(exc).__name__})"))
+        else:
+            if (s.get("sample") or {}).get("dry_run"):
+                ignored.append(("latest", "a dry run"))
+            elif newest is None or day > newest:
+                newest = day
+    return newest, ignored
+
+
+def cadence_due(today: str, *, cadence_days: int, records_dir=RECORDS, latest=None) -> tuple:
+    """(due, why, wait_days): is a run due today, by the job's own record?
+
+    CL-245: the loop ran at every process START and only then slept, so
+    each restart re-ran a two-hour, eight-worker re-judge (94 runs in 25
+    days). Due when no completed run is on record or the newest is
+    `cadence_days` or more old; otherwise wait the remainder. A record dated
+    AFTER today (a clock that went back) is not due and waits a full
+    cadence, named. A missing record runs: this is a measurement, and
+    running it once is the safe side (the weekly probe, a venue order,
+    fails closed instead). Pure: `today` is threaded in, no clock read."""
+    import datetime as _dt
+    t = _dt.date.fromisoformat(str(today))
+    last, _ignored = last_completed_run(records_dir, latest)
+    if last is None:
+        return True, "no completed run on record", 0
+    gap = (t - last).days
+    if gap < 0:
+        return False, f"newest completed run {last} is dated after today {t}", cadence_days
+    if gap < cadence_days:
+        return False, f"last completed run {last}, {gap} day(s) ago, under {cadence_days}", cadence_days - gap
+    return True, f"last completed run {last}, {gap} day(s) ago", 0
 
 
 def main(argv=None) -> int:
@@ -204,7 +292,23 @@ def main(argv=None) -> int:
     ap.add_argument("--interval-seconds", type=int, default=7 * 24 * 3600)
     a = ap.parse_args(argv)
     run_on = a.run_on
+    cadence_days = max(1, a.interval_seconds // 86400)
     while True:
+        if a.continuous:
+            # CL-245: a START is not a week. A one-shot run is a person's
+            # act and always runs; the standing loop asks its own record.
+            due, why, wait_days = cadence_due(run_on, cadence_days=cadence_days, records_dir=RECORDS, latest=LATEST)
+            if not due:
+                print(f"cost sensitivity {run_on}: not due ({why}); waiting {wait_days} day(s)", flush=True)
+                # Sleep to the START of the due day, never wait_days x 86400
+                # from now: a restart at 23:00 would otherwise move every
+                # later run toward the end of its day (gate amendment 2).
+                import datetime as _dt                   # orchestration only
+                due_at = _dt.datetime.combine(_dt.date.fromisoformat(run_on)
+                                              + _dt.timedelta(days=wait_days), _dt.time())
+                time.sleep(max(60.0, (due_at - _dt.datetime.now()).total_seconds()))
+                run_on = _dt.date.today().isoformat()
+                continue
         s = run_once(run_on=run_on, budget_s=a.budget_seconds, workers=a.workers,
                      dry_run=a.dry_run, sample_seed=a.sample_seed)
         print(cs.one_line(s), flush=True)
