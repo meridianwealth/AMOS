@@ -215,7 +215,15 @@ def planted(name):
 # ───────────────────────────────────────────────────────────── CL-222 / CL-229
 
 def inv_corrections():
-    reg = cr.build_default_registry()
+    # F118 / CL-421 (sec 46.3 REPAIR, R-F118-1, ledger addendum 939): the world
+    # is the registry as KNOWN on its own knowledge date. db4617f9 (F82) put
+    # into it the fx crosses' v3 correction, recorded 2026-10-19, after the
+    # 2026-10-15 the world asks about, so its restated bars could never read
+    # corrected. Only schedules recorded on or before that date enter.
+    full, reg = cr.build_default_registry(), cr.CostRegistry()
+    for s in full._rows():
+        if s.recorded_at <= date(2026, 10, 15):
+            reg.register(s)
     days = [date(2026, 9, 1) + timedelta(days=i) for i in range(45)]
     bad, counted, pit_bad, refuted = [], 0, [], 0
     for inst in ("ISUS", "CHFZAR.FOREX", "CHFSGD.FOREX", "MXNZAR.FOREX"):
