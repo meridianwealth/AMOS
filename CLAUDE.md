@@ -1462,3 +1462,16 @@ ref does not exist until the first promotion, and the prefix names tags, not a
 folder. That made HEAD read red from the pointer's commit (20838572), reported
 by amos-assistant. Both were re-spelled in place without backticks, not
 struck, because the checker reads struck text too. Neither claim changed.
+
+*Dated note, 2026-10-28 (append; F118 / CL-425, the suite half ruled in ledger
+addendum 956, this note approved by Hussain in session, "yes"; session
+prod-07):* the 2026-10-17 CL-244 pointer above says a named set of tests fails
+only where there is no `.git`, and that the gate compares a release with the
+last RELEASE. **Both still hold, and the comparison now runs inside the
+commit's bytes, in a twin proven identical by manifest digest**:
+`tools/release.py` builds a throwaway twin export of the same commit that
+carries its history, runs the compared suite there, and reads INCOMPARABLE
+unless the twin's manifest digest, with `.git` left out, equals the release
+stamp's. The adoptable release itself still carries no `.git`: a test that
+reads git is answered by the twin, never by the absence of a repository. The
+pins are `tests/test_release_suite_twin.py`.
