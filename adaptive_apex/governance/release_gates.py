@@ -113,6 +113,10 @@ WORKERS = 4
 # session prod-49 under the same rule (Hussain, "yes", relayed by
 # amos-assistant), measured the same way at 225bed62. mc_cl430_daily_join
 # took a cheaper default run instead of a budget (298 s, under TIMEOUT_S).
+# mc_f21_commit_route was added the same day by session prod-07 under the same
+# rule, on session prod-18's measurement for F91's close (no timeout, a scratch
+# clone at 20b9ff48^ and 20b9ff48: GREEN both times, 5 of 5 plants RED, 754 s
+# and 867 s); the budget is the slower of the two, doubled.
 GATE_BUDGETS_MEASURED_ON = "2026-10-28"
 GATE_BUDGETS_S = {
     "scripts/mc_adopt_under_cooldown.py": 5479,     # measured 2739.4 s
@@ -122,6 +126,7 @@ GATE_BUDGETS_S = {
     "scripts/mc_f102_averaged_trading.py": 8670,    # measured 4334.8 s
     "scripts/mc_f12_station.py": 6285,              # measured 3142.1 s
     "scripts/mc_f13_breadth.py": 2028,              # measured 1013.7 s
+    "scripts/mc_f21_commit_route.py": 1734,         # measured 867 s
     "scripts/mc_f29_restated_caches.py": 4225,      # measured 2112.2 s
     "scripts/mc_f46_register_shape.py": 2145,       # measured 1072.5 s
     "scripts/mc_f56_done_credit.py": 3796,         # measured 1898.0 s
