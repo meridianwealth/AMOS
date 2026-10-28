@@ -1,0 +1,15 @@
+{
+ "measured": "F118 / CL-424, RULED by Hussain (ledger addendum 951), session adaptive-apex-oneclick-prod-07, 2026-10-28: each entry is a live-state file a simulation gate reads that the release gate's estate copy (tools/release.py _hermetic_release over the health benchmark's copier) does not carry. Each was MEASURED: the gate RED on the copy, then the one file copied into the COPY only, and the reading it gated moved (mc_cl396_g4_accounting GREEN, 12 of 12 plants RED; mc_f10_cost_knowledge_and_bounds I5 OK). The copier carries every entry; a gate failing while a declared file is absent from the copy reads STATE with the file named, never FAIL. SHRINK-ONLY: tests/test_gate_state_manifest.py pins the size; an entry is removed when its gate no longer needs it. Only the file class lives here: a stale constant, a live record read at gate time and a moving window of live history (CL-432) are each on their own route, by the same ruling.",
+ "entries": [
+  {"gate": "scripts/mc_cl396_g4_accounting.py", "path": "data/cache/005930_KO_1h.csv", "fault": "CL-424",
+   "why": "the live leg's intraday series; the copy carried its provenance sidecar and not the file"},
+  {"gate": "scripts/mc_f10_cost_knowledge_and_bounds.py", "path": "data/cache/AMD_US_15m.csv", "fault": "CL-424",
+   "why": "I5's Roll-15m derivation reads the 15-minute closes of the four registered US names"},
+  {"gate": "scripts/mc_f10_cost_knowledge_and_bounds.py", "path": "data/cache/CHRW_US_15m.csv", "fault": "CL-424",
+   "why": "as above"},
+  {"gate": "scripts/mc_f10_cost_knowledge_and_bounds.py", "path": "data/cache/AIQUY_US_15m.csv", "fault": "CL-424",
+   "why": "as above"},
+  {"gate": "scripts/mc_f10_cost_knowledge_and_bounds.py", "path": "data/cache/ATEYY_US_15m.csv", "fault": "CL-424",
+   "why": "as above"}
+ ]
+}

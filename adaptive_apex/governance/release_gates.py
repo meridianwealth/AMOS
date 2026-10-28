@@ -125,6 +125,12 @@ DATE_FLAGS = ("--run-on", "--recorded-on", "--on", "--as-of")
 
 GREEN, RED, TIMEOUT, ERROR = "GREEN", "RED", "TIMEOUT", "ERROR"
 NO_SIGNAL, NEEDS_ARGS = "NO_SIGNAL", "NEEDS_ARGS"
+#: F118 / CL-424 (RULED by Hussain, ledger addendum 951): a gate failing
+#: while a live-state file it DECLARES is absent from the copy it ran on
+#: reads STATE with the file named, never FAIL; the release reads STATE
+#: (never PASS). The declarations are `GATE_STATE_MANIFEST`, shrink-only.
+STATE = "STATE"
+GATE_STATE_MANIFEST = "scripts/gate_state_manifest.json"
 FAILING = frozenset({RED, TIMEOUT, ERROR})
 KNOWN = frozenset({GREEN, RED, TIMEOUT, ERROR, NO_SIGNAL, NEEDS_ARGS})
 #: The reading's words (CL-365 / CL-366). Only PASS and NONE adopt plainly.
@@ -392,13 +398,35 @@ def run_gates(release_root: Path, selection: dict, *, python: str, on: str,
     return dict(sorted(results.items()))
 
 
-def reading(selection: dict, results: Dict[str, dict]) -> dict:
+def declared_state(root: Path) -> Dict[str, List[str]]:
+    """{gate: [path, ...]} from the commit's own gate-state manifest (CL-424);
+    an absent manifest declares nothing."""
+    import json
+    p = Path(root) / GATE_STATE_MANIFEST
+    if not p.is_file():
+        return {}
+    out: Dict[str, List[str]] = {}
+    for e in json.loads(p.read_text(encoding="utf-8"))["entries"]:
+        out.setdefault(e["gate"], []).append(e["path"])
+    return out
+
+
+def state_missing(root: Path, declared: Dict[str, List[str]]) -> Dict[str, List[str]]:
+    """The declared files the copy the gates ran on does not hold."""
+    out = {g: sorted(p for p in ps if not (Path(root) / p).exists()) for g, ps in declared.items()}
+    return {g: ps for g, ps in out.items() if ps}
+
+
+def reading(selection: dict, results: Dict[str, dict],
+            missing_state: Optional[Dict[str, List[str]]] = None) -> dict:
     """The verdict on one candidate: FAIL, INCOMPLETE, NONE, UNGATED or PASS,
     in that order (the module docstring says why each). The SELECTION is the
     plan: a result for a gate it did not select is named and never counted."""
     planned = sorted(selection["gates"])
     verdict = {g: (results.get(g) or {}).get("verdict") for g in planned}
-    failing = sorted(g for g, v in verdict.items() if v in FAILING)
+    lacks = missing_state or {}
+    state = {g: lacks[g] for g, v in verdict.items() if v in FAILING and lacks.get(g)}
+    failing = sorted(g for g, v in verdict.items() if v in FAILING and g not in state)
     missing = sorted(g for g, v in verdict.items() if v not in KNOWN)
     by = lambda k: sorted(g for g, v in verdict.items() if v == k)  # noqa: E731
     green = by(GREEN)
@@ -407,6 +435,8 @@ def reading(selection: dict, results: Dict[str, dict]) -> dict:
         status = FAIL
     elif missing:
         status = INCOMPLETE
+    elif state:
+        status = STATE
     elif not triggers and not planned:
         status = NONE
     elif not green:
@@ -414,7 +444,7 @@ def reading(selection: dict, results: Dict[str, dict]) -> dict:
     else:
         status = PASS
     gated = selection.get("gated", [])
-    return {"status": status,
+    return {"status": status, "state": state,
             "failing": failing, "missing": missing, "green": green, "no_signal": by(NO_SIGNAL),
             "needs_args": by(NEEDS_ARGS), "ungated": selection["ungated"],
             "coverage": {"gated": len(gated), "ungated": len(selection["ungated"])},
@@ -437,5 +467,6 @@ def gate_release(live: Path, release_root: Path, *, base_commit: Optional[str], 
     sel = select(changed_paths(live, base_commit, head_commit), gate_index(release_root))
     with repo_watch.watched("release_gates", live):      # CL-358: report mode
         res = run_gates(release_root, sel, python=python, on=on, runner=runner)
-    return {**reading(sel, res), "base": base_commit, "head": head_commit,
+    lacks = state_missing(release_root, declared_state(release_root))   # CL-424
+    return {**reading(sel, res, lacks), "base": base_commit, "head": head_commit,
             "selection": sel, "results": res}

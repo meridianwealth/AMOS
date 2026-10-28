@@ -211,7 +211,7 @@ def _gate_body(live: Path, release_root: Path, prev, prev_id, *, python: str, on
     cmp_status = (compared or {}).get("status")
     status = "FAIL" if (new or suite["exit"] not in (0, 1, None) or mc["status"] == "FAIL") else (
         cmp_status if cmp_status in ("INCOMPARABLE", "INCOMPLETE", "NONE", "FLAKY", "UNGATED") else
-        mc["status"] if mc["status"] in ("UNRUN", "UNGATED", "INCOMPLETE") else "PASS")
+        mc["status"] if mc["status"] in ("UNRUN", "UNGATED", "INCOMPLETE", "STATE") else "PASS")
     return {"status": status, "baseline": prev_id or "self (first release)",
             "new_failures": new, "suite": suite, "mc_gates": mc, "vault": vault,
             "comparison": compared}
@@ -453,6 +453,30 @@ def _copy_artifacts(live: Path, copy: Path, cap: int = ARTIFACT_COPY_CAP) -> lis
     return skipped
 
 
+def _copy_declared(live: Path, copy: Path, *, commit: str) -> tuple:
+    """F118 / CL-424 (RULED, ledger addendum 951): carry every live-state file
+    the COMMIT's gate-state manifest declares into the estate copy, read
+    shared (CL-351) so a publish is never blocked. A declared file live does
+    not hold is named, and the gate that needs it then reads STATE."""
+    import json
+    from adaptive_apex.governance import release_gates as RG
+    from adaptive_apex.runtime import durable_replace as DR
+    shown = subprocess.run(["git", "-C", str(live), "show", f"{commit}:{RG.GATE_STATE_MANIFEST}"],
+                           capture_output=True, text=True, env=_git_env.scrubbed())
+    if shown.returncode != 0:
+        return [], []
+    carried, absent = [], []
+    for e in json.loads(shown.stdout)["entries"]:
+        src, dst = Path(live) / e["path"], Path(copy) / e["path"]
+        if not src.is_file():
+            absent.append(e["path"])
+            continue
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_bytes(DR.read_shared_bytes(src))
+        carried.append(e["path"])
+    return carried, absent
+
+
 def _hermetic_release(commit: str, on: dt.date, *, with_artifacts: bool = False) -> Path:
     """An estate COPY (the health benchmark's own copier: code, config, the
     stores without the 2.5 GB of intraday bars, never `.env`) and the real
@@ -474,6 +498,8 @@ def _hermetic_release(commit: str, on: dt.date, *, with_artifacts: bool = False)
     if with_artifacts:
         skipped = _copy_artifacts(live, copy)
         print(f"  artifacts copied; skipped over the cap: {skipped or 'none'}")
+        carried, absent = _copy_declared(live, copy, commit=full)
+        print(f"  declared gate state carried: {len(carried)}; absent from live: {absent or 'none'}")
     for rel in R.JUNCTIONS:                       # every junction target must exist in the copy
         (copy / Path(rel)).mkdir(parents=True, exist_ok=True)
     dest = base / "releases" / R.release_id_for(full, on)

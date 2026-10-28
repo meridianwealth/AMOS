@@ -1457,6 +1457,10 @@ NON_RECORD_SITES = {
     # base, so the simulation gates rewrite the COPY's records, never the live
     # ones; it reads artifacts/ and writes none. Read before declaring.
     'tools/release.py': {
+        # F118 / CL-424 (prod-07, 2026-10-28; ruled addendum 951): `_copy_declared`
+        # carries a DECLARED live-state file into the same hermetic estate.
+        'dst.write_bytes(DR.read_shared_bytes(src))':
+            "a declared live-state file (scripts/gate_state_manifest.json, CL-424) copied INTO the hermetic gate estate under a tempfile.mkdtemp base (amos-release-inventory-*), read shared; no record under the live artifacts/ is written",
         'shutil.copy2(sp, dp)':
             "a copy of a live artifacts/ file INTO the hermetic gate estate under a tempfile.mkdtemp base (amos-release-inventory-*); no record under the live artifacts/ is written",
     },
