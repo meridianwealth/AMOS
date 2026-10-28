@@ -1032,30 +1032,76 @@ def _owning_fault(gate: str, rows: Dict[str, str]) -> Optional[str]:
     return ", ".join(hits) if hits else None
 
 
+#: CL-444 (RULED by Hussain, "yes", option (A), ledger addendum 979): a gate RED
+#: under a RATIFIED ruling is NAMED at the close by that ruling's id and does not
+#: block. gate -> (ruling id, the date the entry was declared). An entry needs a
+#: ruling id the COMMITTED ledger records RULED or RATIFIED by Hussain
+#: (`adopt_authority.ruled_index`, the reader the adopt route trusts): a
+#: self-resolved provisional or no ruling still blocks, and the suite refuses an
+#: entry whose id does not resolve. An entry is removed when its gate is GREEN
+#: again; the close names one whose gate passes as STALE. F75's
+#: mc_cl245_weekly_cadence is NOT here: R-CL245-1 is a self-resolved provisional
+#: (addendum 974), admitted only by the id of a ratifying addendum.
+ACCEPTED_REDS: Dict[str, Tuple[str, str]] = {
+    "scripts/mc_cl415_sibling_identity.py": ("R-CL415-1", "2026-10-28"),   # RED on L1 alone, addendum 962
+}
+
+
+def accepted_reds(ledger_text: str, accepted: Optional[Dict[str, Tuple[str, str]]] = None
+                  ) -> Dict[str, Tuple[str, Optional[int]]]:
+    """gate -> (ruling id, the addendum recording it RULED or RATIFIED by
+    Hussain), or (ruling id, None) where the committed ledger records no such
+    ruling."""
+    from adaptive_apex.governance import adopt_authority as AA
+    _, by_id, _ = AA.ruled_index(ledger_text or "")
+    out: Dict[str, Tuple[str, Optional[int]]] = {}
+    for g, (rid, _on) in (ACCEPTED_REDS if accepted is None else accepted).items():
+        r = by_id.get(rid)
+        out[g] = (rid, r.addendum if r is not None else None)
+    return out
+
+
 def read_fold_gates(selected: Iterable[str], head: Dict[str, dict], base: Dict[str, dict],
-                    rows: Dict[str, str]) -> Tuple[bool, str, dict]:
+                    rows: Dict[str, str],
+                    accepted: Optional[Dict[str, Tuple[str, Optional[int]]]] = None
+                    ) -> Tuple[bool, str, dict]:
     """The ruled reading. A gate absent at base (new in the fold) is read at
-    head alone. Never a pass on a gate whose head result is missing."""
+    head alone. Never a pass on a gate whose head result is missing. A RED
+    `accepted` under a resolved ruling is named by its id (CL-444); one whose
+    ruling does not resolve is read as if it had no entry."""
     from adaptive_apex.governance import release_gates as RG
     selected = sorted(selected)
-    blocks, named, ok = [], [], []
+    accepted = accepted or {}
+    blocks, named, ok, under, stale, unresolved = [], [], [], [], [], []
     for g in selected:
         h = (head.get(g) or {}).get("verdict")
         b = (base.get(g) or {}).get("verdict")
         absent_at_base = b == RG.ERROR and "absent" in str((base.get(g) or {}).get("why", ""))
+        rid, add = accepted.get(g, (None, None))
+        if rid is not None and add is None:
+            unresolved.append(f"{g}: listed under {rid}, which the committed ledger does not "
+                              "record RULED or RATIFIED by Hussain")
         if h is None:
             blocks.append(f"{g}: no result at the fold's head")
         elif h not in RG.FAILING:
             ok.append(g)
+            if rid is not None:
+                stale.append(f"{g}: GREEN at the fold's head - its entry under {rid} is to be removed")
+        elif add is not None:
+            under.append(f"{g} ({h} at the fold's head; accepted under {rid}, addendum {add})")
         elif b in RG.FAILING and not absent_at_base:
             fid = _owning_fault(g, rows)
             named.append(f"{g} ({h} at base and head; {fid or 'NO fault row names it'})")
         else:
             at_base = "new in the fold" if absent_at_base or b is None else b
             blocks.append(f"{g}: {h} at the fold's head, {at_base} at its base")
-    detail = {"blocks": blocks, "named": named, "green": ok}
+    detail = {"blocks": blocks, "named": named, "green": ok, "accepted": under,
+              "stale_accepted": stale, "unresolved_accepted": unresolved}
     why = (f"{len(ok)} of {len(selected)} selected gate(s) pass at the fold's head"
            + (f"; RED before the fold, named: {'; '.join(named)}" if named else "")
+           + (f"; RED under a ratified ruling, named: {'; '.join(under)}" if under else "")
+           + (f"; STALE entry: {'; '.join(stale)}" if stale else "")
+           + (f"; NOT accepted: {'; '.join(unresolved)}" if unresolved else "")
            + (f"; the FOLD'S OWN regression: {'; '.join(blocks)}" if blocks else ""))
     return (not blocks, why, detail)
 
@@ -1079,8 +1125,9 @@ def run_fold_gates(rng: dict, selection: dict, on: str, repo: Path = REPO) -> Tu
 
 
 def check_gates(a, *, repo: Path = REPO, on: Optional[str] = None, gates_f=None,
-                rows_f=None, range_f=None, index_f=None) -> Tuple[bool, str, dict]:
-    """Check G for the current assignment `a`."""
+                rows_f=None, range_f=None, index_f=None, accepted_f=None) -> Tuple[bool, str, dict]:
+    """Check G for the current assignment `a`. The CL-444 entries are resolved
+    on the committed ledger only when a selected gate carries one."""
     import datetime as _dt
     from adaptive_apex.governance import release_gates as RG
     rng = (range_f or (lambda s, d: fold_range(s, d, repo)))(a.session, a.handed_on)
@@ -1093,7 +1140,13 @@ def check_gates(a, *, repo: Path = REPO, on: Optional[str] = None, gates_f=None,
                       "path(s): nothing to rerun", {"range": rng, "selection": sel})
     on = on or _dt.date.today().isoformat()
     head, base = (gates_f or (lambda r, s, d: run_fold_gates(r, s, d, repo)))(rng, sel, on)
-    ok, why, detail = read_fold_gates(sel["gates"], head, base, (rows_f or open_fault_rows)())
+    if accepted_f is not None:
+        accepted = accepted_f()
+    else:
+        mine = {g: e for g, e in ACCEPTED_REDS.items() if g in sel["gates"]}
+        accepted = accepted_reds(ledger_at_head(repo), mine) if mine else {}
+    ok, why, detail = read_fold_gates(sel["gates"], head, base, (rows_f or open_fault_rows)(),
+                                      accepted)
     return (ok, why, {"range": rng, "selection": sel, **detail})
 
 

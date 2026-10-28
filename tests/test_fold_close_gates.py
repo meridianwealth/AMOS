@@ -130,3 +130,63 @@ def test_d4_verify_never_runs_the_gates_unless_asked(tmp_path, monkeypatch):
     v = HC.verify(key, run_gates=True, **kw)
     assert called and v["checks"]["G"] == (False, "x") and "G: x" in v["missing"]
     assert list(v["checks"]) == list(HC.CLOSE_CHECKS)
+
+
+# ---- CL-444 (RULED by Hussain, "yes", option (A), ledger addendum 979)
+def _accept(head, base, accepted):
+    rng = {"commits": ["c1"], "changed": ["adaptive_apex/x.py"], "base": "b", "head": "h"}
+    return HC.check_gates(A, range_f=lambda s, d: rng, index_f=lambda: {G1: {"adaptive_apex/x.py"}},
+                          gates_f=lambda r, s, d: (head, base), rows_f=lambda: {},
+                          accepted_f=lambda: accepted, on="2026-10-28")
+
+
+def test_plant_a_red_under_a_ratified_ruling_is_named_by_its_id_and_does_not_block():
+    ok, why, d = _accept({G1: _v(RG.RED)}, {G1: _v(RG.GREEN)}, {G1: ("R-ZZ-1", 962)})
+    assert ok and d["accepted"] == [f"{G1} (RED at the fold's head; accepted under R-ZZ-1, addendum 962)"]
+    assert not d["blocks"] and "R-ZZ-1" in why
+
+
+def test_plant_a_red_under_a_provisional_still_blocks():
+    """The entry names an id the committed ledger does not record RULED or
+    RATIFIED by Hussain (a self-resolved provisional): read as no entry."""
+    ok, why, d = _accept({G1: _v(RG.RED)}, {G1: _v(RG.GREEN)}, {G1: ("R-ZZ-2", None)})
+    assert not ok and d["blocks"] == [f"{G1}: RED at the fold's head, GREEN at its base"]
+    assert d["unresolved_accepted"] and "NOT accepted" in why and not d["accepted"]
+
+
+def test_plant_a_red_with_no_ruling_still_blocks():
+    ok, _, d = _accept({G1: _v(RG.RED)}, {G1: _v(RG.GREEN)}, {})
+    assert not ok and not d["accepted"] and not d["unresolved_accepted"]
+
+
+def test_an_accepted_gate_green_again_is_named_stale():
+    ok, why, d = _accept({G1: _v(RG.GREEN)}, {G1: _v(RG.GREEN)}, {G1: ("R-ZZ-1", 962)})
+    assert ok and d["green"] == [G1] and "to be removed" in d["stale_accepted"][0] and "STALE" in why
+
+
+def test_the_resolver_admits_a_ratified_id_and_refuses_a_provisional_and_an_absent_one():
+    ledger = ("## Addendum 901 — R-ZZ-1 RATIFIED by Hussain: a plant (session s; 2026-10-28)\n\n"
+              "**His ruling, verbatim:** *\"yes\"*.\n\n"
+              "RULINGS: R-ZZ-1 RATIFIED by Hussain, *\"yes\"* (the plant's gate stands RED); "
+              "none self-resolved.\nFILES: MILESTONE_LEDGER.md (this addendum).\n\n"
+              "## Addendum 902 — R-ZZ-2 self-resolved (session s; 2026-10-28)\n\n"
+              "RULINGS: none by Hussain; R-ZZ-2 self-resolved, IN FORCE, AWAITING PRESENTATION.\n"
+              "FILES: MILESTONE_LEDGER.md (this addendum).\n")
+    got = HC.accepted_reds(ledger, {G1: ("R-ZZ-1", "2026-10-28"), G2: ("R-ZZ-2", "2026-10-28"),
+                                    G3: ("R-ZZ-3", "2026-10-28")})
+    assert got == {G1: ("R-ZZ-1", 901), G2: ("R-ZZ-2", None), G3: ("R-ZZ-3", None)}
+
+
+def test_every_declared_entry_resolves_on_the_committed_ledger():
+    """The declared list's own guard: an entry only with a ruling id the
+    ledger this commit carries records RULED or RATIFIED by Hussain."""
+    from pathlib import Path
+    text = (Path(HC.__file__).resolve().parents[2] / "MILESTONE_LEDGER.md").read_text(encoding="utf-8")
+    got = HC.accepted_reds(text)
+    assert got and all(add is not None for _, add in got.values()), got
+    for g, (rid, on) in HC.ACCEPTED_REDS.items():
+        assert g.startswith("scripts/mc_") and rid and len(on) == 10
+
+
+def test_f75s_gate_is_not_accepted_under_its_provisional():
+    assert "scripts/mc_cl245_weekly_cadence.py" not in HC.ACCEPTED_REDS
