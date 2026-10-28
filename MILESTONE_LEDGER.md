@@ -91655,6 +91655,8 @@ SUITE: before, at e180eff8 in the live tree with peers committing (parallel `-n 
 
 FILES: `adaptive_apex/governance/handoff_check.py`, `tests/test_cl420_proof_commits.py`, `research/R-CL420-proof-commits.md`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`; vault `05-build/open-items.md` (CL-420's Status cell).
 
+*Dated note 2026-10-28 (prod-18), the after-suite this addendum promised.* Full suite at HEAD b29772d3, in the live tree with peers committing (parallel `-n 16`), with this addendum's fold and CL-431's build (d6ba1c5d) both landed: **10,823 collected, 10,814 passed, 1 failed, 8 skipped**. The one failure is `test_r24_proposal_legs`, the note count named in this addendum's LEFTOVERS; this fold's note is not on its list. The baseline's other seven failures and its one error do not recur. No new failure, and none in the hand-off check or the repository watcher.
+
 ## Addendum 948 — F35 CL-413 FIXED: a PARTIAL word in a ruled RULINGS segment is scoped to its own SENTENCE, so "R-ECON-1 ruled ... . None self-resolved." is read whole, while no provisional, owed or unruled id in another sentence rides along and no quote that is not his binds; R-CL413-1 self-resolved, PROVISIONAL (session adaptive-apex-oneclick-prod-e0; F35 handed by Hussain in session; 2026-10-28)
 
 **The gap, named before the build (R3).** CL-413: `adaptive_apex/governance/ruling_record.py` `is_partial(seg)` is `bool(_PARTIAL.search(seg))` over the whole segment `split_top` returns (split on `;` only), so a partial word in ANOTHER sentence refused a whole ruling for all three readers: the cell writer (`ledger_rules`), the sitting's contradiction list (`ruled_rows`) and the adopt authority (`adopt_authority.addendum_rulings`).
@@ -92112,3 +92114,50 @@ LEFTOVERS: the promotion stores enter the generated ignore block only once they 
 
 RULINGS: none asked in this build; R-F119-1 and R-F119-2 self-resolved, sent to amos-assistant, RATIFIED by Hussain (addenda 960, 961); R-F119-3 self-resolved, PROVISIONAL, sent to amos-assistant with this addendum (IN FORCE, AWAITING PRESENTATION).
 FILES: `adaptive_apex/governance/promotion.py`, `tools/promote.py`, `tools/release.py`, `config/promotion_carried.json`, `adaptive_apex/health/release_promotion.py`, `scripts/run_health_checker.py`, `adaptive_apex/health/detector_changes.py`, `amos_health_checker_v10.yaml`, `adaptive_apex/governance/live_stores.py`, `adaptive_apex/governance/ruling_register.py`, `adaptive_apex/governance/gate_report.py`, `adaptive_apex/governance/session_binding.py`, `adaptive_apex/governance/live_root.py`, `adaptive_apex/governance/assignments.py`, `tools/assignments.py`, `tools/fold_claim.py`, `tools/safe_commit.py`, `adaptive_apex/governance/safe_commit.py`, the root conftest (its worktree branch), `adaptive_apex/governance/worktrees.py`, `tools/worktree.py`, `tests/test_promotion.py`, `tests/test_release_promotion.py`, `tests/test_session_binding.py`, `tests/test_worktrees.py`, `scripts/mc_git_promotion.py`, `scripts/mc_s28f_tree_binding.py`, `scripts/mc_s28f_worktree_tool.py`, `artifacts/mc_git_promotion/run_2026-10-28.json`, `artifacts/mc_s28f_tree_binding/run_2026-10-28.json`, `artifacts/mc_s28f_tree_binding/rgit4_reference_measured_092617.json`, `artifacts/mc_s28f_worktree_tool/run_2026-10-28.json`, `research/R-F119-s28-release-flow.md`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `CLAUDE.md`; vault `05-build/open-items.md`.
+
+## Addendum 966 — F91 `SESSION-ACCOUNTABILITY`: CL-431 FIXED and folded onto `L72 CR-SESSION-ACCOUNTABILITY` — **a cited proof commit is pinned so git gc cannot delete the evidence, and the repository watcher declares every protected ref in one table** (session adaptive-apex-oneclick-prod-18; 2026-10-28)
+
+**The gap (R3).** CL-420 (addendum 947) let the hand-off check accept a self-declared proof commit. A proof is unreachable by design, and git deletes unreachable objects: gc runs `prune --expire 2.weeks.ago` by default (`gc.pruneExpire`, the git-gc documentation, graded A). After that the token reads as no commit, and no reader can tell it apart from any other hex string. An addendum citing a proof was checkable for about two weeks and then silently cited nothing. The row was logged through the door while CL-420 was folding (vault 020e310, repo f92ba373), and Hussain's word in session was the hand: "solve rulings yourself with research and breaktesting".
+
+**The build** (repo d6ba1c5d):
+- `adaptive_apex/governance/proof_commits.py` (new) is the one owner of what declares a proof (a `Proof-Commit:` trailer, or the legacy subject words) and of where it is kept. Its `reading` returns NOT_A_COMMIT, NOT_DECLARED, OFF_LINE, UNPINNED or PINNED.
+- `tools/pin_proof.py` (new) pins a proof at `refs/proofs/<full sha>`. The pin is create-only (`update-ref` with an empty old value), and a commit that does not declare a proof is refused by name.
+- The hand-off check counts only a PINNED proof, and fails an UNPINNED one by name, naming the tool, while it still exists to be pinned.
+- `adaptive_apex/governance/repo_watch.py` carries `PROTECTED_REFS`, agreed with prod-2f for F119:
+  - `refs/proofs/` is created once, named for a self-declared proof tip, and never moved;
+  - `refs/heads/live-ready` is created or fast-forwarded only onto a commit another, unprotected ref already holds;
+  - `refs/tags/live/` is annotated, peels to the name's sha7, carries the subject "promotion of <full sha>", and is never moved.
+  - A move of a never-moving ref reads PROTECTED_REF_MOVED SUSPECT, an unrecognised created tip reads PROTECTED_REF_UNRECOGNISED, a non-fast-forward move stays REF_REWOUND, and a delete stays REF_DELETED.
+- This closes a gap prod-2f measured: a forced promotion-tag move read CLEAN, because its forward commit was routed. Against the table, prod-2f found its own tag-subject defect and fixed it in b29772d3; a real promotion now reads PROMOTED and PROMOTION_TAGGED.
+
+**The table is the ONE place a protected ref is declared.**
+- Any ref in this estate whose writer is a single tool, and which must not move or be deleted, is a row of `PROTECTED_REFS` (match, the kind EXPECTED reads, moves allowed, the recogniser of a created tip), and nowhere else.
+- That covers prod-2f's CL-429 bound-tree reader, if it keys on a ref, and any later ref, such as the hook refusal record if it ever becomes one.
+- A second list of protected refs elsewhere is the two-owner defect this estate keeps folding.
+
+**Measured** (`tests/test_cl431_proof_pins.py`, a real scratch repository): git's own `gc --prune=now` deletes an unpinned proof, which then reads NOT_A_COMMIT, and keeps its pinned twin. The hand-off check reading the pruned citation passes silently. That is the fault, run, and the reason the pin is owed before gc rather than detected after.
+
+**Break test:** four planted breakages, each RED, with the sources restored byte-identical:
+
+| plant | result |
+|---|---|
+| the table bypassed | 8 failed |
+| protected refs allowed to move | 1 failed |
+| every created tip recognised | 5 failed |
+| the unpinned refusal dropped | 1 failed |
+
+One plant was first written wrong and survived. It was re-planted as the break it was meant to be. `research/R-CL420-proof-commits.md` §7, R24-conformant.
+
+**The pins taken.** Addendum 925's three proofs are pinned: `refs/proofs/7acd139e…`, `refs/proofs/93d4e619…` and `refs/proofs/d9e2930f…`. F106-SEALED-SUITE then CLOSED by `tools/handoff_check.py --close` at HEAD f92ba373, all six checks ok (T: 9 files, 165 passed).
+
+**The fold.**
+- `CL_DISPOSITION["431"]` = `CR-SESSION-ACCOUNTABILITY`, and `FOLDED_CL_IDS` gains it.
+- `UNFOLDED_CL_BASELINE` 52 -> 51, MEASURED with `tools/ratchet_pin.py` at vault ad0304d in a shared scratch clone of plain HEAD 20838572 plus these lines: left CL-431, arrived none; the pin does not move. `tests/test_one_register.py` there: 19 collected, 19 passed.
+
+RULINGS: none asked; none self-resolved. CL-431's row needs no ruling, and the protected-refs rules for live-ready and the promotion tags are prod-2f's, as F119 builds them under ARCH-06 §28 v1.7 (addendum 932).
+
+LEFTOVERS: none.
+
+SUITE: the full suite at HEAD b29772d3, with CL-431's build d6ba1c5d landed (parallel `-n 16`, live tree, peers committing): **10,823 collected, 10,814 passed, 1 failed, 8 skipped**. The one failure is `test_r24_proposal_legs`, the note count addendum 947's LEFTOVERS names; it predates this build. Against the CL-420 baseline at e180eff8 (10,726 collected, 10,709 passed, 8 failed, 8 skipped, 1 error), no new failure. The fold itself is two dispositions and a literal; `tests/test_one_register.py` reads 19 collected / 19 passed at plain HEAD 20838572 plus these lines.
+
+FILES: `adaptive_apex/governance/proof_commits.py`, `tools/pin_proof.py`, `adaptive_apex/governance/handoff_check.py`, `adaptive_apex/governance/repo_watch.py`, `tests/test_cl431_proof_pins.py`, `tests/test_repo_watch.py`, `tests/test_cl420_proof_commits.py`, `research/R-CL420-proof-commits.md`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`; vault `05-build/open-items.md` (the CL-431 row).

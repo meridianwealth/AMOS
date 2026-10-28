@@ -1939,6 +1939,10 @@ CL_DISPOSITION: dict = {
     # self-declared proof commit off HEAD as evidence, never as a lost
     # landing, and still owes a landed commit (aa920f55)
     "420": "CR-SESSION-ACCOUNTABILITY",
+    # F91 (2026-10-28, prod-18): CL-431 FIXED - a cited proof commit is pinned at
+    # refs/proofs/<sha> so git gc cannot delete it, and the repository watcher
+    # declares every protected ref in one table (d6ba1c5d)
+    "431": "CR-SESSION-ACCOUNTABILITY",
     # F116 (2026-10-28, prod-7a, addendum 955): CL-405 FIXED - the receipt
     # chain's next append is read by the append's own decision without
     # executing it, and a P1 pages while it would be refused (7dc222f2)
