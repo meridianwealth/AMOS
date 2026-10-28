@@ -43,6 +43,20 @@ suite attribution cost, stated in the note. It does not stop a session that
 commits without `tools/safe_commit.py`. A lock is advisory: it governs the
 sessions that ask it. No wall clock is read here: ordering is ledger order and
 the date on a row is passed in from the CLI edge.
+
+**CL-437 (F91, 2026-10-28): A CLAIM ON A PROVEN APPEND-ONLY RECORD IS RECORDED,
+NEVER EXCLUSIVE.** A session claiming `MILESTONE_LEDGER.md` whole made every
+peer's claim on it WAIT and refused every peer's addendum commit, although the
+route lands the ledger only after `ledger_stage.prove_stageable` has run on the
+exact bytes committed (no HEAD line lost, no new duplicate heading, every
+travelling addendum's seams) and refuses a moved HEAD: the claim protected
+nothing the proof does not, and delayed three ruling records in one day. A file
+in `PROVEN_APPEND_RECORDS` collides with nothing in `overlap` and refuses no
+peer in `check_commit`; a claim naming it is still written to the ledger, so
+who said they were editing it stays on the record. Membership is a CLASS, not
+a filename: a record joins only when the commit route runs a no-line-lost proof
+on it, and `tests/test_cl437_append_record_claims.py` holds every member to its
+proof. Every other file, append-only by rule or not, keeps the exclusive claim.
 """
 from __future__ import annotations
 
@@ -66,6 +80,19 @@ DOCSTRING = "<docstring>"
 SEP = "::"
 
 VERBS = ("claim", "wait", "yield", "release")
+
+#: CL-437: append-only records the commit route PROVES on the bytes it lands,
+#: each mapped to the proof that protects it (`module.function` under
+#: `adaptive_apex.governance`). A claim on a member never collides and never
+#: refuses; add a record only with the route's proof wired for it.
+PROVEN_APPEND_RECORDS: Dict[str, str] = {
+    "MILESTONE_LEDGER.md": "ledger_stage.prove_stageable",
+}
+
+
+def proven_append_record(path: str) -> bool:
+    """True when `path` is a record the commit route proves (CL-437)."""
+    return norm_path(path) in PROVEN_APPEND_RECORDS
 
 
 # --------------------------------------------------------------------------
@@ -107,13 +134,17 @@ def validate_units(units: Iterable[str]) -> List[str]:
 
 def overlap(a: Iterable[str], b: Iterable[str]) -> Set[str]:
     """The units of `a` that collide with `b`: the same unit, or a whole file
-    against any part of it."""
+    against any part of it. A proven append-only record collides with nothing
+    (CL-437)."""
     bs = {split_unit(x) for x in b}
+    bs = {(p, n) for p, n in bs if not proven_append_record(p)}
     whole_b = {p for p, n in bs if n is None}
     parts_b = {p for p, n in bs}
     hit = set()
     for x in a:
         p, n = split_unit(x)
+        if proven_append_record(p):
+            continue
         if (p, n) in bs or p in whole_b or (n is None and p in parts_b):
             hit.add(x)
     return hit
@@ -360,7 +391,8 @@ def check_commit(st: State, session: Optional[str], path: str,
 
     `touched=None` means the file is touched WHOLE (not Python, or unparseable).
     The import block is always allowed; a NEW name is the session's own helper
-    unless another session has claimed that very name.
+    unless another session has claimed that very name. A proven append-only
+    record is refused only for want of a session (CL-437).
     """
     path = norm_path(path)
     held = st.holdings_on(path)
@@ -370,6 +402,9 @@ def check_commit(st: State, session: Optional[str], path: str,
         who = sorted({f"{h.session}/{h.cluster}" for h, _ in held})
         return [f"{path} is claimed ({', '.join(who)}); pass --session to "
                 "commit it under your own claim"]
+    if proven_append_record(path):
+        # CL-437: the route's proof on the committed bytes is the protection.
+        return []
     out = []
     mine_whole, mine = False, set()
     for h, n in held:
