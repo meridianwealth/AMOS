@@ -158,6 +158,12 @@ def compare(base: Optional[Mapping[str, str]], cand: Optional[Mapping[str, str]]
                blind_by_outcome={o: sum(1 for k in blind if base[k] == o)
                                  for o in (FAILED, ERROR, SKIPPED)},
                new_items=sorted(set(cand) - set(base)),
+               # F118 / CL-422 (RULED by Hussain, ledger addendum 949): a NEW
+               # item that fails in the candidate is NAMED here and never moves
+               # the status - until CL-425's suite half is ruled, a new failure
+               # measured on r20261027-21e165f was the export's missing `.git`
+               # 21 times of 21, not code
+               new_failing=sorted(k for k in set(cand) - set(base) if cand[k] in (FAILED, ERROR)),
                note=(f"regressions possible but invisible: {len(blind)} item(s) not GREEN at base"
                      if blind else "every base item GREEN"))
     return out
