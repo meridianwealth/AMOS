@@ -135,6 +135,30 @@ def is_ancestor(tok: str, repo: Path = REPO) -> bool:
     return git("merge-base", "--is-ancestor", tok, "HEAD", repo=repo).returncode == 0
 
 
+#: CL-420: a PROOF commit is built through a private index to prove a fold
+#: before it lands and is on no ref by design. It declares itself in its OWN
+#: message - a `Proof-Commit:` trailer (git-interpret-trailers' key: value
+#: form), or the legacy subject words "proof commit" - so the addendum's prose
+#: can never exempt a lost code commit, whose message says nothing of the kind.
+PROOF_TRAILER = "Proof-Commit"
+_PROOF_TRAILER = re.compile(rf"^{PROOF_TRAILER}[ \t]*:", re.M)
+_PROOF_SUBJECT = re.compile(r"\bproof commit\b", re.I)
+
+
+def is_proof(tok: str, repo: Path = REPO) -> bool:
+    """True when `tok` declares itself a proof commit AND its first parent is
+    in HEAD's history (it was built on the line it proves, not elsewhere)."""
+    r = git("log", "-1", "--format=%P%n%B", tok, repo=repo)
+    if r.returncode != 0:
+        return False
+    parents, _, body = r.stdout.partition("\n")
+    subject = body.split("\n", 1)[0]
+    if not (_PROOF_TRAILER.search(body) or _PROOF_SUBJECT.search(subject)):
+        return False
+    first = (parents.split() or [None])[0]
+    return bool(first) and is_ancestor(first, repo)
+
+
 def _leaves_git(p: str) -> bool:
     from adaptive_apex.governance.live_stores import leaves_git
     return leaves_git(p)
@@ -762,8 +786,8 @@ def builder_addendum(ledger: str, cluster: str, record: Optional[dict]
     return max(hits, key=lambda b: b[0]) if hits else None
 
 
-def check_addendum(block: Optional[Tuple[int, str, str]], *, is_commit_f, is_ancestor_f
-                   ) -> Tuple[bool, str]:
+def check_addendum(block: Optional[Tuple[int, str, str]], *, is_commit_f, is_ancestor_f,
+                   is_proof_f=None) -> Tuple[bool, str]:
     if block is None:
         return False, "no addendum at HEAD names the cluster on or after the hand-out"
     n, _d, text = block
@@ -776,10 +800,18 @@ def check_addendum(block: Optional[Tuple[int, str, str]], *, is_commit_f, is_anc
     commits = [t for t in toks if is_commit_f(t)]
     if not commits:
         return False, f"addendum {n} cites no commit of this repository"
-    stray = [t for t in commits if not is_ancestor_f(t)]
+    off = [t for t in commits if not is_ancestor_f(t)]
+    # CL-420: a self-declared proof commit off HEAD is evidence, not a lost
+    # landing; it never stands in for one, so a landed commit is still owed.
+    proofs = [t for t in off if is_proof_f is not None and is_proof_f(t)]
+    stray = [t for t in off if t not in proofs]
     if stray:
         return False, f"addendum {n} cites {stray} not in HEAD's history"
-    return True, f"addendum {n}, {len(commits)} cited commit(s) at HEAD"
+    landed = len(commits) - len(proofs)
+    if not landed:
+        return False, f"addendum {n} cites only proof commits {proofs}, none in HEAD's history"
+    return True, (f"addendum {n}, {landed} cited commit(s) at HEAD"
+                  + (f", {len(proofs)} proof commit(s) off HEAD by design" if proofs else ""))
 
 
 def check_handoff(records: Iterable[dict], cluster: str, session: str, since: str
@@ -955,7 +987,7 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
            open_rows: Optional[set] = None, done: Optional[set] = None,
            ledger: Optional[str] = None, handoff_rows: Optional[List[dict]] = None,
            known_cl: Optional[Callable[[str], bool]] = None,
-           is_commit_f=None, is_ancestor_f=None,
+           is_commit_f=None, is_ancestor_f=None, is_proof_f=None,
            at_head_f=None, tests_f=None, select_f=None, head: Optional[str] = None,
            run_tests: bool = True, exists_f=None, open_rows_f=None,
            head_rerun_f=None, claims_f=None, head_text_f=None, work_text_f=None,
@@ -1015,7 +1047,10 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
                                       "headed by this cluster")
     if "A" not in checks:
         checks["A"] = check_addendum(block, is_commit_f=is_commit_f or (lambda t: is_commit(t, repo)),
-                                     is_ancestor_f=is_ancestor_f or (lambda t: is_ancestor(t, repo)))
+                                     is_ancestor_f=is_ancestor_f or (lambda t: is_ancestor(t, repo)),
+                                     is_proof_f=is_proof_f or (
+                                         (lambda t: is_proof(t, repo)) if is_commit_f is None
+                                         else None))
     checks["L"] = (check_leftovers(block[2], known_cl) if block is not None
                    else (False, "no addendum to read a LEFTOVERS block from"))
     checks["H"] = (h_ok, h_why)
