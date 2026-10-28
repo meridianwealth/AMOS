@@ -498,7 +498,9 @@ def replay_leg() -> dict:
                      write=False)
     return {"counts": o["counts"], "events": o["events_written"],
             "not_askable": o["not_askable"],
-            "I6": (o["events_written"] == [] and len(o["not_askable"]) == 8)}
+            # F118 / R-F118-2 (ledger addendum 936): six, the void list as
+            # ruled under addendum 665 and CL-395; re-pointed as its own act.
+            "I6": (o["events_written"] == [] and len(o["not_askable"]) == 6)}
 
 
 def run(seed: int) -> dict:
