@@ -91602,3 +91602,49 @@ LEFTOVERS:
 SUITE: the before and after runs are recorded in a dated note below. The before run was taken at cf60a200 with 8 workers; the first attempt with 16 workers died in collection on a Windows MemoryError, with 56 GB physical memory free.
 
 FILES: `adaptive_apex/research/write_fence.py`, `tests/test_write_fence.py`, `scripts/mc_cl417_fence_identity.py`, `research/R-CL417-fence-identity.md`, `artifacts/mc_cl417_fence_identity/run_2026-10-28.json`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `adaptive_apex/governance/gate_report.py`, `MILESTONE_LEDGER.md`
+
+## Addendum 947 — F91 `SESSION-ACCOUNTABILITY`: CL-420 FIXED and folded onto `L72 CR-SESSION-ACCOUNTABILITY` — **the hand-off check reads a self-declared proof commit as evidence, not as a lost landing, so the safer route (prove sealed, then land) no longer fails the close** (session adaptive-apex-oneclick-prod-18; 2026-10-28)
+
+**The gap (R3).** Check A of `tools/handoff_check.py` failed every addendum that cited a commit outside HEAD's history. That is right for a landing that never happened (CL-103), and wrong for a PROOF commit: one built through a private index to prove a fold before it lands, on no ref by design. Addendum 925 cites three, so F106 could not close, and the append-only ledger could not be corrected into passing. Hussain, in session: "why is 420 not solved when i said solve rulings yourself with research and breaktesting?" CL-420 needed no ruling (its row reads `no`); I had stopped at the one-cluster brief when the row was mine and blocked my own close.
+
+**The rule** (`adaptive_apex/governance/handoff_check.py` `is_proof`, `check_addendum`, built in aa920f55):
+- a commit off HEAD is a proof only when its OWN message declares it, by a `Proof-Commit:` trailer (git-interpret-trailers' form) or the legacy subject words "proof commit", and its first parent is in HEAD's history;
+- the addendum's prose can never exempt a commit, so a lost code commit, whose message says nothing of the kind, still fails;
+- a proof never stands in for a landing: an addendum citing only proofs fails;
+- the verdict names the proofs;
+- a stubbed caller gets no proof reader, so every existing test reads as before.
+
+**Measured.**
+- Replayed over all 882 addenda at HEAD, old rule against new: exactly one verdict moves, 925, FAIL to `addendum 925, 11 cited commit(s) at HEAD, 3 proof commit(s) off HEAD by design`.
+- The 34 tokens that still read stray are charter-repository commits (addenda 278 to 442) and one evidence snapshot cited without its `evidence@` form (687). None declares itself a proof, and all still fail.
+- `tools/handoff_check.py F106-SEALED-SUITE --no-tests` reads A ok on the new code.
+
+**Break test and simulation** (`tests/test_cl420_proof_commits.py`):
+- each world is a real scratch repository with five commits: landed, subject proof, trailer proof, a LOST code commit, and a proof on a foreign root;
+- six named cases, and 300 seeded addenda against the oracle, all agree;
+- three planted breakages of the fix turn the file RED, 4, 3 and 2 of 7: every off-HEAD commit read as a proof, the parent rule dropped, and the landing no longer owed;
+- the source was restored byte-identical (sha1 4a24e154).
+
+**Graded sources** (`research/R-CL420-proof-commits.md`, R24-conformant):
+- A: git-interpret-trailers and git-merge-base.
+- A, contrary: git-gc. An unreachable commit is garbage, and gc prunes it after `gc.pruneExpire`, two weeks by default. It bounds the evidence's lifetime and does not refute the exemption, and it is logged as CL-431.
+- C: addendum 777's `evidence@` precedent.
+- E: the rule that the declaration lives in the commit, not the prose, chosen a priori.
+
+**The fold.**
+- `CL_DISPOSITION["420"]` = `CR-SESSION-ACCOUNTABILITY`, and `FOLDED_CL_IDS` gains it.
+- `UNFOLDED_CL_BASELINE` 55 -> 54, MEASURED with `tools/ratchet_pin.py` at vault 9be1e8c (the pin prod-f7's CL-417 fold set in 30462eac) in a shared scratch clone of HEAD-plus-mine: CL-420 left, and none arrived. CL-431 is uncommitted in the vault and is not counted.
+- **This session's slip, recorded:** while carrying these edits into the working copy I replaced `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` wholesale. The status check sat in the same command as the overwrite, and it destroyed prod-f7's uncommitted CL-417 fold lines. prod-f7 confirmed them, re-applied them and landed first, and this fold was rebuilt on its commit. The working copy was then corrected line by line, with an assertion that it equals HEAD-plus-mine before it was written.
+- The vault commit c12b92f carries CL-420's Status cell only.
+- `tests/test_one_register.py`, `tests/test_id_registry.py` and the new file pass in that clone on 30462eac plus mine: 44 passed.
+- No worktree was made or removed (ARCH-06 §28.F(iv)): the ratchet ran in a `git clone --shared` scratch repository, which has no junctions.
+
+RULINGS: none asked; none self-resolved. CL-420's row needs no ruling, the money path is untouched, and no check was changed to accommodate the build.
+
+LEFTOVERS:
+- a cited proof commit is unreachable and is pruned by `git gc` after its grace period; the citation then silently stops resolving. Pinning a proof under a ref needs `adaptive_apex/governance/repo_watch.py`'s rule too, which is outside this diff; logged through the door into F91, owned by this session, and it lands after CL-430 in id order — `CL-431`
+- the R24 note count reads 10 against a pin of 2 at HEAD (the nine notes and a peer's `R-CL417-fence-identity.md`); this fold's note conforms and is not on the list — `LIMIT — not this fold's notes`
+
+SUITE: before, at e180eff8 in the live tree with peers committing (parallel `-n 16`; this build's edit to `handoff_check.py` landed partway through the run): **10,726 collected, 10,709 passed, 8 failed, 8 skipped, 1 error**. None is in the hand-off check: `test_one_register` (the planted unfolded count, which moves with peers' door rows), `test_r24_proposal_legs` (the nine notes and R-CL417), two `test_cl115_cited_rulings`, two `test_l_emitter_chaos` store parameters, `test_health_red_receipt`, `test_health_nightly_smoke` (its timeout under load), and the error in `test_done_index`. The hand-off check's own file: 124 collected / 124 passed before, and 131 / 131 after (the 7 new tests). A full after-suite on the landed commit follows as a dated note under this addendum.
+
+FILES: `adaptive_apex/governance/handoff_check.py`, `tests/test_cl420_proof_commits.py`, `research/R-CL420-proof-commits.md`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`; vault `05-build/open-items.md` (CL-420's Status cell).

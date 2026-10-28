@@ -895,7 +895,8 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "81bf5f9909e4d008f2002d60435c0153006440bf"~~   # its pin, struck 2026-10-28 by the F14 / CL-410 fold below
 #: ~~UNFOLDED_CL_BASELINE = 51~~   # 2026-10-28 by the F14 / CL-410 fold (prod-8a, addendum 945; -1 +5: CL-410 folded onto L88 CR-SERIES-CLOCK; CL-421..CL-425 logged OPEN by prod-07 into F118 at vault 82ce31d without moving the literal) MEASURED with tools/ratchet_pin.py at vault 9dde62b, counting HEAD's FOLDED_CL_IDS plus "410": left CL-410, arrived CL-421, CL-422, CL-423, CL-424, CL-425
 #: ~~UNFOLDED_CL_VAULT = "9dde62bb7ccced037117258d06551221e8357fc7"~~   # its pin, struck 2026-10-28 by the F22 / CL-417 fold below
-UNFOLDED_CL_BASELINE = 55   # 2026-10-28 by the F22 / CL-417 fold (prod-f7, addendum 946; -1 +5: CL-417 folded onto L48 CR-HARNESS-HYGIENE; CL-426..CL-430 logged OPEN by other sessions since the pin, recorded here, not this fold's rows) MEASURED with tools/ratchet_pin.py at vault 9be1e8c, counting HEAD's FOLDED_CL_IDS plus "417": left CL-417, arrived CL-426, CL-427, CL-428, CL-429, CL-430
+#: ~~UNFOLDED_CL_BASELINE = 55~~   # 2026-10-28 by the F22 / CL-417 fold (prod-f7, addendum 946; -1 +5: CL-417 folded onto L48 CR-HARNESS-HYGIENE; CL-426..CL-430 logged OPEN by other sessions since the pin, recorded here, not this fold's rows) MEASURED with tools/ratchet_pin.py at vault 9be1e8c, counting HEAD's FOLDED_CL_IDS plus "417": left CL-417, arrived CL-426, CL-427, CL-428, CL-429, CL-430
+UNFOLDED_CL_BASELINE = 54   # 2026-10-28 by the F91 / CL-420 fold (prod-18, addendum of this date; -1: CL-420 folded onto L72 CR-SESSION-ACCOUNTABILITY; arrived none) MEASURED with tools/ratchet_pin.py at vault 9be1e8c in a shared scratch clone of HEAD-plus-mine, counting HEAD's FOLDED_CL_IDS plus "420" (CL-431, uncommitted in the vault, is not counted)
 UNFOLDED_CL_VAULT = "9be1e8ccec33a2be3fe911c4197ad71fcd605f66"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -1747,6 +1748,7 @@ FOLDED_CL_IDS = frozenset({
     "391",    # L48 CR-HARNESS-HYGIENE - the write fence reads a long-path-prefixed write as the file Win32 opens (F22 eighth fold, prod-2f, 2026-10-26)
     "392",    # L48 CR-HARNESS-HYGIENE - the suite's store guard reads a write by the identity of its folders, not its spelling (F22 ninth fold, prod-2f, 2026-10-26)
     "417",    # L48 CR-HARNESS-HYGIENE - the write fence reads a write its spellings refuse by folder identity, confirmed, then re-read (F22 tenth fold, prod-f7, 2026-10-28, addendum 946)
+    "420",    # F91 CR-SESSION-ACCOUNTABILITY - a self-declared proof commit off HEAD is evidence, never a lost landing (F91 / CL-420, prod-18, aa920f55)
     "390",    # L49 CR-ARTIFACT-RECORDS - the census reads a declaration key through one resolver, so a root writer can be declared (F66, prod-07, addendum 881)
     "388",    # L72 CR-SESSION-ACCOUNTABILITY - row_moved moves one row's accountability between clusters, so a ruled re-cluster no longer leaves the old cluster unclosable (F91, prod-18, 2026-10-26)
     "400",    # L72 CR-SESSION-ACCOUNTABILITY - the hand-off verifier reads a ruled live store LIVE and names it, never "not at HEAD" (F91 / CL-400, prod-18, 2026-10-26)
