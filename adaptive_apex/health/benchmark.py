@@ -1156,6 +1156,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the claims ledger and the ledger stager both answer who may land ledger
     # lines, and disagree
     "CL-437": "K05",
+    # the ledger note writer truncates and rewrites the live ledger in place
+    # (F98, 2026-10-28)
+    "CL-438": "K10",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
