@@ -62,10 +62,10 @@ rewind to 9 rows or fewer lost both `run` receipts for good and left three
 cited receipt ids dangling, and the backfill then re-receipted the remaining
 events under NEW ids.
 
-So, when `HEAL_POLICY` is "heal" — it SHIPS "off", by the gate's
-pre-registered rule, and turning it on is ruling R-CL404-2 (see the constant)
-— every append first brings the chain and an out-of-tree MIRROR of it into
-agreement, under the same lock (`_sync_anchor`). The mirror lives under
+So, when `HEAL_POLICY` is "heal" — the fold shipped "off" by the gate's
+pre-registered rule, and ruling R-CL404-2 turned it on (ledger addendum 927,
+2026-10-28; see the constant) — every append first brings the chain and an
+out-of-tree MIRROR of it into agreement, under the same lock (`_sync_anchor`). The mirror lives under
 git's common directory (`live_tree.home`), which no working-tree operation
 reaches, and holds exactly the bytes this module wrote:
 
@@ -131,7 +131,14 @@ def chain_path(root: str) -> str:
 #: local design can pass it without a git hook that does not exist. Every
 #: receipt the gate saw missing was back at the next sync. Turning this to
 #: "heal" is RULING R-CL404-2, raised for Hussain with that evidence.
-HEAL_POLICY = "off"
+#:
+#: RULED 2026-10-28, ledger addendum 927 (Hussain, "yes"): "heal". The fold
+#: shipped "off" by D1 as above; the ruling adopts "heal" on the measured
+#: record (0 receipts lost for good, 0 invented, 0 false refusals in 1,800
+#: heal worlds; "off" lost 6,790 in 600 of 600). H1's wording is unchanged by
+#: the ruling: a rewind on a world's last step is still read short until the
+#: next append. "off" remains the one-word revert.
+HEAL_POLICY = "heal"
 MIRROR = "chain.mirror.jsonl"
 ANCHOR_EVENTS = "anchor_events.jsonl"
 SAME, FIRST, CAUGHT_UP, HEALED = "SAME", "FIRST", "CAUGHT_UP", "HEALED"

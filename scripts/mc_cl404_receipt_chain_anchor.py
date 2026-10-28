@@ -19,7 +19,9 @@ record only with --record, through `gate_report.write_record`.
   T TRACKED       today: tracked-file hazards apply, no anchor
   U UNTRACKED     the ruled route only (HEAL_POLICY "off")
   R REFUSE        untracked, the anchor refuses a chain behind it
-  H HEAL          untracked, the anchor heals a strict prefix (the proposal)
+  H HEAL          untracked, the anchor heals a strict prefix (the proposal;
+                  SHIPPED since R-CL404-2, addendum 927 — the record's
+                  `shipped_policy` names the arm the module ships)
 
 A world is paired across the arms: one seed draws the events and hazards once.
 
@@ -461,6 +463,11 @@ def main(argv=None) -> int:
     res = run(seeds, plant)
     if plant is None:
         res["fixture_walk"] = _fixture_walk_plant()
+        # descriptive, not a verdict (R-CL404-2, addendum 927): which arm is the
+        # module's SHIPPED policy, read from the module, never from this table
+        res["shipped_policy"] = {"HEAL_POLICY": receipts.HEAL_POLICY,
+                                 "arm": next((a for a, p in POLICY.items()
+                                              if p == receipts.HEAL_POLICY and a != "T"), None)}
     print(json.dumps(res, indent=1, default=str))
     keys = ("H1", "H2", "H3", "H4", "H5")
     if plant is None:

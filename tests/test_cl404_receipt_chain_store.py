@@ -86,13 +86,17 @@ def test_without_the_walk_fix_the_chain_is_invisible_to_the_snapshot(tmp_path, m
     assert CHAIN not in LS.on_disk(str(tmp_path), LS.SNAPSHOT)
 
 
-def test_the_shipped_policy_is_off_by_the_preregistered_rule():
-    """D1 of the gate's pre-registration adopts "heal" only if every invariant
-    holds; H1 failed on every run (amendment 4), so the fold ships "off".
-    Turning it to "heal" is ruling R-CL404-2. When that ruling is given, this
-    test should start failing and be changed deliberately, with the ruling's
-    addendum cited — never silently."""
-    assert receipts.HEAL_POLICY == "off"
+def test_the_shipped_policy_is_heal_by_ruling_r_cl404_2():
+    """The ruled policy is "heal": R-CL404-2, RULED by Hussain 2026-10-28,
+    ledger addendum 927 ("yes").
+
+    History, kept: this test was `test_the_shipped_policy_is_off_by_the_
+    preregistered_rule` and asserted "off" — D1 of the gate's pre-registration
+    adopts "heal" only if every invariant holds, H1 failed on every run
+    (amendment 4), so the fold shipped "off" (addendum 924). It was changed
+    deliberately on the ruling, as its own docstring required. A revert to
+    "off" is another ruling, and this test should fail on it."""
+    assert receipts.HEAL_POLICY == "heal"
 
 
 # ------------------------------------------------------------ the heal

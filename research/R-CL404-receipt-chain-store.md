@@ -176,3 +176,27 @@ Limits, each stated rather than solved:
 
 The legs disagree on nothing. The simulation adds Memoir's write-order hazard as a measured fact about this code:
 24 of 300 worlds under the chain-first order.
+
+## 7. The ruling, and the re-run as shipped (dated 2026-10-28)
+
+R-CL404-2 was RULED by Hussain on 2026-10-28, "yes" (ledger addendum 927): `HEAL_POLICY` is "heal". The fold had
+shipped "off" by D1, as §4 records; nothing above is struck, because it was true of what was built and why.
+
+The gate was re-run on the fixed seeds (20261027, 404, 7) after the flip, record
+`artifacts/mc_cl404_receipt_chain_anchor/gate_seeds_20261027_404_7_r927.json`. The record now carries
+`shipped_policy`, read from the module and not from the gate's arm table: "heal", arm H.
+- H arm (600 worlds): 0 receipts lost for good, 0 invented, 0 false refusals, 0 cited receipts dangling after the
+  next sync. H2 to H5 hold.
+- H1 is RED on 24 of 300 even worlds, as in amendment 4. Every failure is a last-step rewind read before an append.
+  H1's wording is unchanged by the ruling. Whether it should read "after the next sync" is a separate §46.3-style
+  repair, not taken in this act.
+- Off (U) lost 3,371 receipts for good in 300 of 300 even worlds. Tracked (T) lost 2,702 in 299.
+- The four arms' figures are identical to amendment 4's record on the same seeds, as a deterministic harness should
+  give.
+- All five plants still fire.
+
+The live chain read FIRST under the new policy: 20 rows, no mirror yet. Its first anchored append takes the mirror,
+and that happens only when a release holding this commit is adopted (F109, Hussain's act).
+
+**Agreement:** unchanged from §6. The ruling acts on the measured record, and the re-run reproduces that record
+exactly.
