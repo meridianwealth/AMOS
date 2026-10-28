@@ -919,7 +919,8 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "9bfa8fb0d65a045612abbb033554f8044c87c75c"~~   # its pin, struck 2026-10-28 by the F120 / CL-434 fold below
 #: ~~UNFOLDED_CL_BASELINE = 52~~   # 2026-10-28 by the F120 / CL-434 fold (prod-18, ledger addendum 976; CL-434 folded onto L91 CR-NIGHTLY-TASK-RESULT; arrived CL-444, prod-c5's door row) MEASURED with tools/ratchet_pin.py at vault 802cc07 in a shared scratch clone of plain HEAD 2d2f0da5 plus these lines, counting HEAD's FOLDED_CL_IDS plus "434"
 #: ~~UNFOLDED_CL_VAULT = "802cc07e80275108c92d4dc504478ef7d91413ea"~~   # its pin, struck 2026-10-28 by the F10 / CL-439 + CL-442 + CL-443 fold below
-UNFOLDED_CL_BASELINE = 49   # 2026-10-28 by the F10 / CL-439 + CL-442 + CL-443 fold (prod-e0, ledger addendum 978; -3: CL-439, CL-442 and CL-443 folded onto L67 CR-COST-KNOWLEDGE-AND-BOUNDS; none arrived) MEASURED with tools/ratchet_pin.py at vault 5293739 in a scratch clone of plain HEAD 7835c336 plus these lines, counting HEAD's FOLDED_CL_IDS plus "439", "442" and "443"
+#: ~~UNFOLDED_CL_BASELINE = 49~~   # 2026-10-28 by the F10 / CL-439 + CL-442 + CL-443 fold (prod-e0, ledger addendum 978; -3: CL-439, CL-442 and CL-443 folded onto L67 CR-COST-KNOWLEDGE-AND-BOUNDS; none arrived) MEASURED with tools/ratchet_pin.py at vault 5293739 in a scratch clone of plain HEAD 7835c336 plus these lines, counting HEAD's FOLDED_CL_IDS plus "439", "442" and "443"
+UNFOLDED_CL_BASELINE = 48   # 2026-10-28 by the F02 / CL-435 fold (prod-49, ledger addendum 977; -1: CL-435 folded onto L39 CR-GATES-CAN-FAIL; arrived none) MEASURED with tools/ratchet_pin.py at vault 5293739 in a scratch clone of plain HEAD 436e28de plus these lines, counting HEAD's FOLDED_CL_IDS plus "435"; the vault pin below is unchanged
 UNFOLDED_CL_VAULT = "5293739d6a45f4a10696647da74005a5188fd7ed"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -1823,6 +1824,7 @@ FOLDED_CL_IDS = frozenset({
     "439",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS - the traded majors' own book reads, evidence until a later-day read agrees, as RULED in 970 (F10 / CL-439, prod-e0, addendum 978)
     "442",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS - the standing loop major_cost takes the later-day read (F10 / CL-442, prod-e0, addendum 978)
     "443",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS - the F10 cost-input gate reads as of its own AS_OF (F10 / CL-443, prod-e0, addendum 978)
+    "435",    # L39 CR-GATES-CAN-FAIL - g4 holds a member quarter the identity reader reads CONTRADICTED (F02 / CL-435, prod-49, 7eaab0dc)
     "416",    # L88 CR-SERIES-CLOCK - the sizer's and the seam repair's date joins read the clock reader's checked dates, each pair on its own (F14, prod-8a, addendum 972)
     "245",    # L48 CR-HARNESS-HYGIENE - the weekly cost job reads its own record of a finished run before it runs (F75, prod-c5, addendum 974)
     "353",    # L73 CR-RELEASE-MODEL - the weekly probe sends live at most once a week by its own write-ahead record (F75, prod-c5, addendum 974)

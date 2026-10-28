@@ -2081,6 +2081,9 @@ CL_DISPOSITION: dict = {
     # F02 (2026-10-28, prod-49): CL-430 CLOSED - answered by Hussain ("yes", addendum
     # 967): R-CL409-1 not re-opened; four arms measured side by side (e0655e81, 959)
     "430": "CR-GATES-CAN-FAIL",
+    # F02 (2026-10-28, prod-49, addendum 977): CL-435 FIXED - g4 holds a member quarter the
+    # identity reader reads CONTRADICTED, and the first date after each run (7eaab0dc)
+    "435": "CR-GATES-CAN-FAIL",
     # F35 (2026-10-26, prod-8a, addendum 919): CL-394 FIXED - the ruled-by reader
     # refuses a verb its own clause negates and a struck ruling (55056fa); no register row
     "394": FOLDED_DONE,
