@@ -1395,6 +1395,14 @@ CLUSTERS = (
         tier=1,
         note="opened 2026-10-28 by adaptive-apex-oneclick-prod-2f from addenda 929-932, handed by Hussain via amos-assistant DECLINED PROPOSALS at intake — F105-MONEY-PATH-ROOT-ANCHOR: F105 anchors the money-path root a release reads; this cluster builds the promotion line and the session-to-tree binding of ARCH-06 28.A-28.F, a different mechanism that only reads the live root; F106-SEALED-SUITE: F106 built the sealed suite as a runner; this cluster consumes its record as one leg of the promotion gate (28.B) and adds no change to how the suite seals a commit; F108-ENVIRONMENT-PINS: F108 pins the interpreter and packages a release runs on; the promotion line is about WHICH COMMIT may be exported, not which environment it runs on; F21-GOVERNANCE-TOOLING: F21 hardened what the commit route proves about the BYTES it lands; 28.F(ii) adds a refusal on WHO lands FROM WHICH TREE, read from the board, a different mechanism; F91-SESSION-ACCOUNTABILITY: F91 made every row and hand carry an owning session; 28.F binds a session to a TREE and refuses landings from any other, which F91's ownership never read.",
     ),
+    Cluster(
+        key="F120-NIGHTLY-OVER-ITS-LIMIT",
+        mechanism="the nightly health run is longer than the time limit of the scheduled task that starts it, and nothing reads the task's own result",
+        rows=("434",),
+        files=("scripts/run_health_checker.py",),
+        tier=2,
+        note="found 2026-10-28 by F119 / CL-427 (prod-2f) while choosing where the daily promotion attempt runs DECLINED PROPOSALS at intake — F107-CODE-IDENTITY: F107 records WHICH CODE wrote a receipt; this is how LONG the run that writes them takes against its scheduler's limit, a different mechanism sharing run_health_checker.py only; F58-TRACKED-LIVE-STORES: F58 moves live stores out of git; this is the nightly's runtime against its task limit, sharing run_health_checker.py only; F66-ARTIFACT-RECORDS-UNGUARDED: F66 guards records under artifacts/; this is the scheduler cutting the nightly's process, sharing run_health_checker.py only.",
+    ),
 )
 
 

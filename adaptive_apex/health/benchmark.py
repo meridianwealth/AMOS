@@ -1144,6 +1144,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a test reads live store content and the live-state manifest does not
     # declare it
     "CL-411": "K05",
+    # the nightly outruns its scheduled task's one-hour limit; the run
+    # survives only because the kill misses the child
+    "CL-434": "K00:measured",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
