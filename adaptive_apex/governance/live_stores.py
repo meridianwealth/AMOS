@@ -218,7 +218,8 @@ AFTER_CENSUS: Dict[str, Tuple[str, str]] = {
         "`tools/release.py` build, `governance/release.py` adopt and rollback, and the genesis); "
         "read by `adopt_authority.check_adopt` before an adopt and by `health/release_authority.py` "
         "nightly — the record of who authorised each live code change (F109, CL-367)")),
-    # F58 / CL-404 (2026-10-27, R-CL404-1, self-resolved and PROVISIONAL): the
+    # F58 / CL-404 (2026-10-27, R-CL404-1, ~~self-resolved and PROVISIONAL~~
+    # RATIFIED by Hussain 2026-10-28, "yes", ledger addendum 933, as built): the
     # receipt chain sits in a census FIXTURE directory (`receipts`), so the
     # census read it F and it stayed tracked; its writers APPEND. The ruling's
     # own words put a live record with the live records, as R-CL237-1 did for
