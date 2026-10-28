@@ -92324,6 +92324,8 @@ SUITE: `tests/test_wave_claims.py`, `tests/test_commit_guard.py`, `tests/test_co
 
 FILES: `adaptive_apex/governance/fold_claims.py`, `tests/test_cl437_append_record_claims.py`, `research/R-CL437-append-record-claims.md`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`; vault `05-build/open-items.md` (the CL-437 row, and the CL-441 row).
 
+*Dated note 2026-10-28 (prod-18), the after-suite this addendum promised.* Full suite at HEAD ddd605d1, in the live tree with peers committing (parallel `-n 8`), with this addendum's fold (858873fe) landed: **10,977 collected, 10,965 passed, 4 failed, 8 skipped**. None of the four is this fold's. `test_r24_proposal_legs` is the note count at 10 (addendum 947's LEFTOVERS; R-CL437 conforms). `test_health_nightly_smoke` is its timeout under load. `test_creation_reads_cost_block`'s DEARER case passes run alone. `test_health_loop_stages`'s live case reads `runs.jsonl` as ambiguous: two stores share the name, the backup's under the governance data folder and the run room's. Neither store is this fold's.
+
 ## Addendum 970 — F10 CL-439 RULED by Hussain: the per-instrument book measurer extends to the three traded Kraken majors, READ-ONLY, publishing each read as EVIDENCE and charging from a major's own book only once a second read agrees (G32's two-read rule); BTC's break-world P2 reading is noted and the charge stays P3 as ruled (session amos-assistant presenting prod-e0's question; 2026-10-28)
 
 **What was presented.** CL-439 (F10, logged by prod-e0 in its CL-433 build, addendum 969): the kappa collector measures BTC, ETH and SOL, but `scripts/measure_per_instrument_cost.py` reads books only for the prospecting targets, all minors, so the per-pair charge ruled under 965 and its dated note reaches no live instrument — 0 of 133 live charges moved; BTC is charged its registry schedule (180.00 bps all-in at USD 5,000), ETH and SOL the matched interim 193.66 bps, a median of 105 minors' figures, about 30 bps above their own fee plus spread, in the conservative direction. Options: (1) extend the measurer to the three majors and charge from their own books at once (a ~30 bps drop for ETH and SOL, permissive, on one read); (2) leave it; (3) extend the measurer, publish the reads as evidence only, and charge from them once a second read agrees, then (1) on the agreeing read. Break test: none — no major's book has been measured, which is the finding; (3) is the measurement and cannot move a decision on its own. Known gap: BTC stays registry-priced under every option. Also presented and settled as moot: BTC's rule reads P2 on its registered break world 1.0142 (54 of 54, 27 of 27, worst keep 0.9563; prediction fixed beforehand in `artifacts/cl433_btc_break_world_registration_2026-10-28.md`); prod-e0 recommends keeping P3 while BTC is registry-priced. Recommendation: (3).
@@ -92466,3 +92468,61 @@ LEFTOVERS:
 SUITE: before F75's edits, the after-run of addendum 958's fold (parallel `-n 16`): **10,904 collected, 10,892 passed, 4 failed, 8 skipped**, none of the four this session's. `tests/test_cl245_weekly_cadence.py`, new: 11 collected, 11 passed. `tests/test_cost_sensitivity.py`, `tests/test_pool_witness.py`, `tests/test_weekly_probe.py`: 52 collected and passed. `tests/test_one_register.py`: 19 collected, 19 passed, before and after. The after-run is in a dated note below.
 
 FILES: `scripts/cost_sensitivity_weekly.py`, `tests/test_cl245_weekly_cadence.py`, `scripts/mc_cl245_weekly_cadence.py`, `research/R-CL245-weekly-cadence.md`, `artifacts/mc_cl245_weekly_cadence/preregistration.md`, `artifacts/mc_cl245_weekly_cadence/run_seeds_7_11_245_281028.json`, `adaptive_apex/governance/gate_report.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`; vault `05-build/open-items.md`.
+
+## Addendum 976 — F120 `NIGHTLY-OVER-ITS-LIMIT`: CL-434 FIXED and folded onto the new register row `L91 CR-NIGHTLY-TASK-RESULT` — **the nightly's own scheduled-task result is read, so a run the scheduler cut is a finding and never a silence; the result is recorded between nights by the watcher, because the nightly cannot see last night's end** (session adaptive-apex-oneclick-prod-18; 2026-10-28)
+
+**The hand.** CL-434 was RULED (A)+(C) in addendum 954. Hussain's word, relayed by amos-assistant, was "yes" to "prod-18 builds F120's last-result line?", and in this session he said "yes" again. Part (A), the PT3H ExecutionTimeLimit, is his own elevated act, and the task reads PT3H.
+
+**The gap (R3).** The nightly ran about 1h43m against a PT1H limit. The scheduler recorded every night as 0x41306, and nothing read that result. A night the scheduler really cut would end mid-step with no receipt saying so.
+
+**A disagreement with the ruling's literal place of reading, recorded here.** The report is written while the task runs. By then the task's last run time and last result describe TONIGHT's start, and last night's result has been overwritten. The scheduler's history log is disabled on this machine. The AMOS Bridge task, which was running, read 0x800710E0 (its newest start attempt), not the previous run's end. A line read only from inside the nightly would therefore never see a cut. The build records each completed run between nights, and the nightly reads that record. The ruling's intent, that a real cut is named, is met.
+
+**The build** (repo d81aee7e):
+- `adaptive_apex/health/nightly_task.py`:
+  - `probe` reads the task read-only (Get-ScheduledTask / Get-ScheduledTaskInfo, 1.55 s measured).
+  - `record` appends one row per completed run, only while the task is idle and once per (last run, result).
+  - `reading` grades the newest row. GREEN on 0x0. AMBER on any non-zero result, with 0x41306 named as the cut at the limit, or on a night the watcher never recorded. SKIPPED (UNMEASURED) with nothing recorded, or when no such task exists. ERROR when the scheduler cannot be asked.
+- `scripts/run_health_watcher.py` records it every cycle, guarded.
+- `scripts/run_health_checker.py` files `HC.nightly.task_result` at step 6zk, in SHADOW (H68).
+- `adaptive_apex/health/full_assurance.py` prints the `NIGHTLY TASK (CL-434)` line from the night's receipt.
+- The detector register (`adaptive_apex/health/detector_changes.py`) and the v10 master (`amos_health_checker_v10.yaml`) carry dated F120 entries.
+- The record's file is named `task_results.jsonl`, not `runs.jsonl`. The loop-stage census already reads two stores sharing `runs.jsonl` as ambiguous (the backup's and the run room's), and a third would have added to that.
+
+**Live.** Within minutes of the wiring, the watcher, which runs from the working tree, recorded last night's run: 2026-10-28 02:30:01, TERMINATED AT THE LIMIT (0x41306), with the task reading PT3H. The row records the limit as the task reads it when the run is recorded, and the line says so. Last night's cut was under PT1H.
+
+**Tests and break test.** `tests/test_nightly_task.py`: 15 collected, 15 passed, all with stubbed schedulers and temporary stores.
+- A recorded 0x41306 is named AMBER, with the limit.
+- Its twin, 0x0, reads GREEN and names nothing.
+- Every other non-zero code is named.
+- A running task is never recorded, and a completed run is recorded once.
+- An unrecorded night is named.
+- Nothing recorded reads UNMEASURED, and an unreadable scheduler reads ERROR.
+
+Six planted breakages, each RED, with the source restored byte-identical:
+
+| plant | result |
+|---|---|
+| nothing reads the result | 7 failed |
+| a cut at the limit read as clean | 3 failed |
+| only the cut is named | 3 failed |
+| a running task's result recorded | 4 failed |
+| the unrecorded night not named | 1 failed |
+| shadow raises the colour | 1 failed |
+
+`research/R-CL434-nightly-task-result.md`, R24-conformant.
+
+**The fold.**
+- Vault 8001ac0: register row L91 `CR-NIGHTLY-TASK-RESULT` (DONE), and CL-434's Status cell FIXED, folded onto L91.
+- `CL_DISPOSITION["434"]` = `CR-NIGHTLY-TASK-RESULT`, and `FOLDED_CL_IDS` gains it.
+- `UNFOLDED_CL_BASELINE` stays 52, re-pinned at vault 802cc07. Measured with `tools/ratchet_pin.py` in a shared scratch clone of plain HEAD 2d2f0da5 plus these lines: CL-434 left (51 at vault 510539c), and prod-c5's door row CL-444 arrived. `tests/test_one_register.py` there: 19 collected, 19 passed.
+
+RULINGS: none asked; none self-resolved. The record-between-nights reading is the build's mechanism for ruling 954's (C), not a new ruling. It is recorded above for amos-assistant to present if Hussain wants it read otherwise.
+
+LEFTOVERS:
+- a run the scheduler never started is printed (its next-run time), not graded — `LIMIT — the next-run time is on the line`
+- a completed run's duration is unknown because the scheduler records the start only, so a run reaching PT3H reads 0x41306 and re-opens addendum 954 — `LIMIT — addendum 954's own re-opening condition`
+- the loop-stage census reads two stores sharing the name `runs.jsonl` as ambiguous (the backup's and the run room's), and `tests/test_health_loop_stages.py` fails on it — `LIMIT — not this fold's stores, reported to amos-assistant for F104's owner`
+
+SUITE: the checks a new health question meets (`tests/test_health_detector_changes.py`, `tests/test_health_spec_true_up.py`, `tests/test_46_7_not_satisfiable.py`, `tests/test_r24_proposal_legs.py`, `tests/test_health_full_assurance.py`, `tests/test_health_watcher.py`, every test that walks the tree, and `tests/test_nightly_task.py`): 707 collected, 705 passed, 1 skipped, 1 failed. The failure is `tests/test_r24_proposal_legs.py`'s note count at 10, as before (addendum 947's LEFTOVERS), and this fold's note conforms. A full suite at the landed HEAD follows as a dated note under this addendum.
+
+FILES: `adaptive_apex/health/nightly_task.py`, `tests/test_nightly_task.py`, `research/R-CL434-nightly-task-result.md`, `scripts/run_health_checker.py`, `scripts/run_health_watcher.py`, `adaptive_apex/health/full_assurance.py`, `adaptive_apex/health/detector_changes.py`, `amos_health_checker_v10.yaml`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`; vault `05-build/open-items.md` (the L91 row and CL-434's Status cell).

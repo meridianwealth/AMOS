@@ -1947,6 +1947,10 @@ CL_DISPOSITION: dict = {
     # record (the ledger) is recorded, never exclusive: it makes no claim wait
     # and refuses no peer's commit (20b9ff48)
     "437": "CR-SESSION-ACCOUNTABILITY",
+    # F120 (2026-10-28, prod-18, addendum 976): CL-434 FIXED - part (C): the
+    # watcher records the nightly task's completed-run result and the nightly
+    # names a non-zero one (d81aee7e); part (A), the PT3H limit, is Hussain's act
+    "434": "CR-NIGHTLY-TASK-RESULT",
     # F10 (2026-10-28, prod-e0, addendum 969): CL-433 FIXED - the Kraken creation
     # walk charge decided per pair at its own clean kappa bound as ruled
     # (965 and its dated note); built 68f58a58, gates re-pointed 4ad53b4c
