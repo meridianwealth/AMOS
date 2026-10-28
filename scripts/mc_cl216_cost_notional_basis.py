@@ -48,6 +48,19 @@ registered worlds and fails the break test; P3 fails 4 of 27 — P1 is adopted.
 A store measuring kappa would re-open this, and the gate takes `--kappa-floor`
 so that measurement can be fed in.
 
+BREAK WORLD REGISTERED BEFORE THE RE-RUN (2026-10-28, F10 / CL-433; RULED by
+Hussain, ledger addendum 953: keep the charge and register a break world above
+the new bound before re-running the decision). The standing collector's pooled
+clean kappa lower 95% bound reached 0.8814 (n 663, pooled 3,420, run day
+2026-10-27), and `--kappa-floor 0.8814` drops BOTH registered break worlds,
+so the rule would decide on "0 of 0". One break world is registered at kappa
+0.8814 itself - DERIVED FROM DATA: the harshest kappa the measurement still
+admits at its own 95% level, the world P2 must survive if the bound is right.
+It is registered here, in a commit before any run reads it at that floor
+(`artifacts/cl433_break_world_registration_2026-10-28.md` carries the
+prediction); at the default floor 0 it is one more break world beside 0.5 and
+0.25, which already decide P1, so the default verdict cannot move.
+
 R1: SIZES are the coverage grid plus the creation notional (cost_coverage,
 cell_cost). CELLS 100,000 per world, chosen a priori (a 95% keep-rate is read
 to +-0.14 pp at that n). Seeds fixed below.
@@ -95,7 +108,7 @@ SIZES = (100.0, 1_000.0, 5_000.0, 10_000.0, 100_000.0)
 SEEDS = (20261013, 1, 7)
 SIGMAS = (0.56, 1.0, 1.5)
 ASYM = (0.5, 1.0, 2.0)
-KAPPAS = (0.5, 0.25)
+KAPPAS = (0.5, 0.25, 0.8814)        # 0.8814: CL-433's registered break world (docstring)
 CELLS = 100_000
 ARTIFACT = os.path.join("artifacts", "cl216_cost_notional_basis_2026-10-13",
                         "result.json")
