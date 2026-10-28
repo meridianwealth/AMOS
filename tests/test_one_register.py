@@ -917,8 +917,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "74bf43b6e5327bc21f087b9adecda9dcc99a886a"~~   # its pin, struck 2026-10-28 by the F75 fold below
 #: ~~UNFOLDED_CL_BASELINE = 52~~   # 2026-10-28 by the F75 / CL-245 + CL-353 fold (prod-c5, addendum 974; -2 +2: CL-245 folded onto L48 CR-HARNESS-HYGIENE and CL-353 onto L73 CR-RELEASE-MODEL; arrived CL-442 and CL-443, logged by prod-e0 into F10) MEASURED with tools/ratchet_pin.py at vault 9bfa8fb, counting HEAD's FOLDED_CL_IDS plus "245" and "353"
 #: ~~UNFOLDED_CL_VAULT = "9bfa8fb0d65a045612abbb033554f8044c87c75c"~~   # its pin, struck 2026-10-28 by the F120 / CL-434 fold below
-UNFOLDED_CL_BASELINE = 52   # 2026-10-28 by the F120 / CL-434 fold (prod-18, ledger addendum 976; CL-434 folded onto L91 CR-NIGHTLY-TASK-RESULT; arrived CL-444, prod-c5's door row) MEASURED with tools/ratchet_pin.py at vault 802cc07 in a shared scratch clone of plain HEAD 2d2f0da5 plus these lines, counting HEAD's FOLDED_CL_IDS plus "434"
-UNFOLDED_CL_VAULT = "802cc07e80275108c92d4dc504478ef7d91413ea"
+#: ~~UNFOLDED_CL_BASELINE = 52~~   # 2026-10-28 by the F120 / CL-434 fold (prod-18, ledger addendum 976; CL-434 folded onto L91 CR-NIGHTLY-TASK-RESULT; arrived CL-444, prod-c5's door row) MEASURED with tools/ratchet_pin.py at vault 802cc07 in a shared scratch clone of plain HEAD 2d2f0da5 plus these lines, counting HEAD's FOLDED_CL_IDS plus "434"
+#: ~~UNFOLDED_CL_VAULT = "802cc07e80275108c92d4dc504478ef7d91413ea"~~   # its pin, struck 2026-10-28 by the F10 / CL-439 + CL-442 + CL-443 fold below
+UNFOLDED_CL_BASELINE = 49   # 2026-10-28 by the F10 / CL-439 + CL-442 + CL-443 fold (prod-e0, ledger addendum 978; -3: CL-439, CL-442 and CL-443 folded onto L67 CR-COST-KNOWLEDGE-AND-BOUNDS; none arrived) MEASURED with tools/ratchet_pin.py at vault 5293739 in a scratch clone of plain HEAD 7835c336 plus these lines, counting HEAD's FOLDED_CL_IDS plus "439", "442" and "443"
+UNFOLDED_CL_VAULT = "5293739d6a45f4a10696647da74005a5188fd7ed"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1818,6 +1820,9 @@ FOLDED_CL_IDS = frozenset({
     "434",    # L91 CR-NIGHTLY-TASK-RESULT - the nightly task's completed-run result is recorded and a non-zero one named (F120 / CL-434, prod-18, d81aee7e)
     "433",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS - the Kraken creation walk charge per pair at its own clean kappa bound, as ruled (F10 / CL-433, prod-e0, addendum 969)
     "440",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS - kappa_floor reads the clean subset, FIXED inside the CL-433 diff under the leftovers rule (F10 / CL-440, prod-e0, addendum 969)
+    "439",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS - the traded majors' own book reads, evidence until a later-day read agrees, as RULED in 970 (F10 / CL-439, prod-e0, addendum 978)
+    "442",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS - the standing loop major_cost takes the later-day read (F10 / CL-442, prod-e0, addendum 978)
+    "443",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS - the F10 cost-input gate reads as of its own AS_OF (F10 / CL-443, prod-e0, addendum 978)
     "416",    # L88 CR-SERIES-CLOCK - the sizer's and the seam repair's date joins read the clock reader's checked dates, each pair on its own (F14, prod-8a, addendum 972)
     "245",    # L48 CR-HARNESS-HYGIENE - the weekly cost job reads its own record of a finished run before it runs (F75, prod-c5, addendum 974)
     "353",    # L73 CR-RELEASE-MODEL - the weekly probe sends live at most once a week by its own write-ahead record (F75, prod-c5, addendum 974)

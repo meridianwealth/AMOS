@@ -1958,6 +1958,15 @@ CL_DISPOSITION: dict = {
     # F10 (2026-10-28, prod-e0, addendum 969): CL-440 FIXED in 68f58a58 under
     # the leftovers rule - kappa_floor takes the clean subset itself
     "440": "CR-COST-KNOWLEDGE-AND-BOUNDS",
+    # F10 (2026-10-28, prod-e0, addendum 978): CL-439 FIXED as RULED in 970 -
+    # the traded majors' own book reads, evidence until a later-day read agrees
+    "439": "CR-COST-KNOWLEDGE-AND-BOUNDS",
+    # F10 (2026-10-28, prod-e0, addendum 978): CL-442 FIXED - the standing loop
+    # major_cost takes the later-day read
+    "442": "CR-COST-KNOWLEDGE-AND-BOUNDS",
+    # F10 (2026-10-28, prod-e0, addendum 978): CL-443 FIXED - the F10 cost-input
+    # gate reads as of its own AS_OF
+    "443": "CR-COST-KNOWLEDGE-AND-BOUNDS",
     # F116 (2026-10-28, prod-7a, addendum 955): CL-405 FIXED - the receipt
     # chain's next append is read by the append's own decision without
     # executing it, and a P1 pages while it would be refused (7dc222f2)

@@ -92526,3 +92526,71 @@ LEFTOVERS:
 SUITE: the checks a new health question meets (`tests/test_health_detector_changes.py`, `tests/test_health_spec_true_up.py`, `tests/test_46_7_not_satisfiable.py`, `tests/test_r24_proposal_legs.py`, `tests/test_health_full_assurance.py`, `tests/test_health_watcher.py`, every test that walks the tree, and `tests/test_nightly_task.py`): 707 collected, 705 passed, 1 skipped, 1 failed. The failure is `tests/test_r24_proposal_legs.py`'s note count at 10, as before (addendum 947's LEFTOVERS), and this fold's note conforms. A full suite at the landed HEAD follows as a dated note under this addendum.
 
 FILES: `adaptive_apex/health/nightly_task.py`, `tests/test_nightly_task.py`, `research/R-CL434-nightly-task-result.md`, `scripts/run_health_checker.py`, `scripts/run_health_watcher.py`, `adaptive_apex/health/full_assurance.py`, `adaptive_apex/health/detector_changes.py`, `amos_health_checker_v10.yaml`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`; vault `05-build/open-items.md` (the L91 row and CL-434's Status cell).
+
+## Addendum 978 — F10 `LOOP-COST-INPUT`: CL-439, CL-442 and CL-443 FIXED and folded onto `L67 CR-COST-KNOWLEDGE-AND-BOUNDS` — **the traded majors' own Kraken books are measured read-only, a read is EVIDENCE until a read on a LATER day agrees within the record's own band, a standing loop takes that later read, and the F10 cost-input gate now reads as of its own date** (session adaptive-apex-oneclick-prod-e0; CL-439 RULED by Hussain in addendum 970, option 3, "yes", relayed by amos-assistant; CL-442 and CL-443 logged by this session into F10 and fixed under the leftovers rule; 2026-10-28)
+
+**What was ruled.** Addendum 970, option (3), "yes": extend `scripts/measure_per_instrument_cost.py` to BTC-USD, ETH-USD and SOL-USD, read-only. Publish each read as evidence, never charged until a second read on a later day agrees within the record's own band. Then the charge is the instrument's own touch plus the ruled walk share (P3 for BTC-USD and ETH-USD, P1 for SOL-USD). The registry still outranks a measured block, so BTC-USD stays registry-priced. The first charging read comes back as a hand-off line, not a new ruling.
+
+**In order, each its own commit.**
+1. **The CL-439 build** (repo 9e0702c6).
+   - `adaptive_apex/prospecting/cost_coverage.py`:
+     - `SECOND_READ_REQUIRED` names the three majors at Kraken, and `TRADED_MAJOR_ROWS` is the rows for them.
+     - `second_read` is the one gate: the newest read on or before the date asked about, confirmed only by an earlier read on a strictly earlier day, under the same fee tier, with all-in round trips no further apart than the band.
+     - `coverage_for` sends a major's measured row through it. An unconfirmed major reads ABSENT with the reason, and the registry's PRICED schedule still comes first.
+   - `scripts/measure_per_instrument_cost.py`:
+     - The majors are added to the targets, and `--majors-only` measures nothing else.
+     - A major's pair is the venue's own name (`venue_fee_measure.KRAKEN_PAIRS`; Kraken spells bitcoin XBT, which the base-asset map cannot find).
+     - Every row records `tick_size_bps`, the pair's AssetPairs tick as bps of the read's mid.
+   - `scripts/loop_background.py`: the creation loop's block rows gain the majors. A REGISTRY-priced major gets NO block. Creation's registry step through T2's oracle is its one source, and a fee-only second figure (BTC-USD at 0.016) would be R-002's shape. `tests/test_creation_reads_cost_block.py`'s DEARER pin found it on the first run.
+2. **CL-442's door row** (vault 1d695d9, repo beb0d0fe). Nothing took the second read: the measurer is on-demand only and no standing loop names it, so the ruled charge would wait on a session remembering to run it.
+3. **CL-443's door row** (vault 77bee5b, repo 3bb3af5e). The hand-off close at 36b0a195 named `scripts/mc_f10_cost_input.py` RED at base and head, with no fault row naming it.
+4. **The CL-443 re-point, its own act** (repo 768bef10). No build is in it (R3), and no criterion changed.
+   - I7 reads each venue ledger AS OF the gate's fixed date (the newest row on or before it per key). AMD.US's preview and EURUSD.FOREX's quote sample of 2026-10-20 were being judged against a known-by of 2026-10-12.
+   - I8's plant copies the CHFZAR.FOREX version COVERING that date (v2, 2026-09-29 to 2026-10-19). v3, effective 2026-10-19, covers nothing on 2026-10-12, so the planted registration could never fire.
+5. **The CL-442 build** (repo 613883d4).
+   - `scripts/daemon_manager.py` `LOOPS` gains `major_cost`: the measurer with the standing flag and `--majors-only`, every 86400 s. A day is the finest unit the store's `run_on` carries, and the rule consumes one read a day. Its script joins the ghost pattern.
+   - The measurer gains the standing cycle: the run day is read from the clock once per cycle at the I/O boundary, a failed cycle is a log line, and every row carries the release id.
+   - Each row is now one locked append. `tests/test_f98_store_writes.py` refused the old multi-row append from a standing loop; found by running it.
+
+**Measured.**
+- **First read, 2026-10-28, read-only** (Kraken's public book and the read-only TradeVolume tier, taker 80 / maker 40 on all three), all-in round trip:
+  - BTC-USD 160.012 bps, tick 0.0123 bps;
+  - ETH-USD 160.042 bps, tick 0.0421 bps, width 0.716;
+  - SOL-USD 160.969 bps, tick 0.969 bps.
+
+  `coverage_for` as of that day reads BTC-USD PRICED (the registry), and ETH-USD and SOL-USD ABSENT with the EVIDENCE ONLY reason. Creation still charges both the matched interim of 193.66 bps.
+- **The size of the coming move** (amos-assistant's observation, carried to the hand-off): when a later read agrees, ETH-USD and SOL-USD move from 193.66 bps to their own touch plus the ruled share. That is about 33 bps lower, in the PERMISSIVE direction, less ETH-USD's half-walk at the creation notional.
+- **`mc_f10_cost_input`:**
+  - Before the re-point: RED, 7 of 8 invariants, 7 of 8 plants RED, sha1 d4b556ddfc02.
+  - After: GREEN, 8 of 8, and 8 of 8 plants RED, sha1 a9213e4d68f5.
+
+  The record under the gate's artifacts folder is kept; nothing was rewritten.
+
+**R-CL439-1, self-resolved and PROVISIONAL, sent to amos-assistant with its break-test.** The band's floor is one tick: two reads agree within the larger of the two records' half-widths and one tick of each read.
+- **Why:** `fold_samples` declares a width ABSENT when every sample is identical, which is the normal case on a one-tick major book. The literal band would never resolve, and the ruling would stay inert.
+- **Break-test:** the plant (two identical reads, no width, no tick) stays evidence. Its twin (the same reads with the tick) confirms.
+- **Known gap:** SOL-USD's tick (0.97 bps) makes its band coarse against its own width.
+- **Status:** IN FORCE, AWAITING PRESENTATION, per addendum 718.
+
+**Fold.**
+- vault 5293739: CL-439, CL-442 and CL-443 Status cells read FIXED with their commits, folded onto L67, and L67 gains a dated note.
+- `CL_DISPOSITION` and `FOLDED_CL_IDS` gain "439", "442" and "443".
+- `UNFOLDED_CL_BASELINE` is 49 (52 at prod-18's pin under addendum 976, minus these three; none arrived). It was MEASURED with `tools/ratchet_pin.py` at vault 5293739, in a scratch clone of plain HEAD 7835c336 plus these lines; `tests/test_one_register.py` passed 19 of 19 there.
+
+RULINGS: R-CL439-1 self-resolved and PROVISIONAL (break-tested, sent to amos-assistant; stands as built per addendum 718). CL-439 itself was ruled in addendum 970. CL-442 and CL-443 needed no ruling.
+
+LEFTOVERS:
+- the first charging read moves ETH-USD and SOL-USD about 33 bps below the matched interim, in the permissive direction — `LIMIT — the ruled direction, stated in the hand-off line before it happens`
+- `major_cost` runs only once a release carrying 613883d4 is adopted, so until then the later read waits on a by-hand run — `LIMIT — adoption is Hussain's act`
+- tests/test_fault_intake.py::test_the_audit_reads_every_existing_row_and_rewrites_none failed once under a parallel run and passed in isolation — `LIMIT — the live fault log is written by peers mid-run, not this fold's diff`
+- check G of the F10 close named ten gates RED at base and head with no fault row, none of them F10's — `LIMIT — outside F10, reported to amos-assistant for their owners`
+
+SUITE: no full-suite run. Targeted runs:
+- every test file importing cost_coverage, the measurer or the creation loop: 72 files, 1,312 passed, 2 failed, 1 skipped; the DEARER pin was fixed here, and the fault-intake audit is the live-log leftover above;
+- every file importing the daemon manager or the measurer: 416 passed, 1 failed, the F98 census, fixed here;
+- re-run with the census and the CL-439 file: 59 of 59;
+- `tests/test_cl439_major_second_read.py`: 18 collected, 18 passed (new);
+- `tests/test_release_rows.py`: 6 collected before and after;
+- the F10 gate's pins and the census tests: 86 + 87 passed.
+
+FILES: `adaptive_apex/prospecting/cost_coverage.py`, `scripts/measure_per_instrument_cost.py`, `scripts/loop_background.py`, `scripts/daemon_manager.py`, `scripts/mc_f10_cost_input.py`, `tests/test_cl439_major_second_read.py`, `tests/test_release_rows.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `MILESTONE_LEDGER.md` (this addendum)
