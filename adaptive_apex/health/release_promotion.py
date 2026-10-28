@@ -293,3 +293,39 @@ def start_daily_attempt(repo, live, *, run_on: str, python: Optional[str] = None
     else:
         subprocess.Popen(argv, start_new_session=True, **kw)
     return True, why + f"; started detached, log {log}"
+
+
+# ------------------------------------------------------------ the bound trees (28.F(iii), CL-429)
+QUESTION_TREES = "HC.governance.bound_trees"
+
+
+def trees_receipt(run_on: str, repo: str = ".", shadow: bool = False, events=None) -> CheckReceipt:
+    """`HC.governance.bound_trees` (ARCH-06 §28.F(iii) v1.7): what the board
+    and git disagree on about trees — a bound tree git no longer knows
+    (removed or moved by hand), a session tree no session is bound to, a
+    prunable tree, and a tree holding a junction or link. AMBER on any,
+    GREEN otherwise; ERROR when git or the board cannot be read. Born in
+    SHADOW (H68). It refuses and removes nothing."""
+    from adaptive_apex.governance import assignments as AS
+    from adaptive_apex.governance import live_root as LR
+    from adaptive_apex.governance import worktrees as WT
+    note = "git worktree list against the board's bindings (tools/worktree.py list)"
+    try:
+        main = LR.live_root(os.path.abspath(repo))
+        evs = list(events) if events is not None else AS._rows(AS.ledger_path())
+        au = WT.audit(main, evs)
+    except Exception as exc:                     # a question never takes the nightly down
+        return CheckReceipt(run_on=run_on, checker="CAPABILITY", component_no=COMPONENT[0],
+                            component_label=COMPONENT[1], question_id=QUESTION_TREES, outcome="ERROR",
+                            seed=None, inputs_note=note, detail=f"{type(exc).__name__}: {str(exc)[:200]}")
+    body = f"{len(au.trees)} tree(s): " + " | ".join(au.trees[:6]) + (" ..." if len(au.trees) > 6 else "")
+    if au.findings:
+        outcome, detail = "AMBER", f"{len(au.findings)} finding(s): " + "; ".join(au.findings) + " || " + body
+    else:
+        outcome, detail = "GREEN", body
+    if shadow and outcome == "AMBER":
+        outcome, detail = "SKIPPED", ("SHADOW — not adopted by the detector gate, so not raised; "
+                                      "it would read AMBER: " + detail)
+    return CheckReceipt(run_on=run_on, checker="CAPABILITY", component_no=COMPONENT[0],
+                        component_label=COMPONENT[1], question_id=QUESTION_TREES, outcome=outcome,
+                        seed=None, inputs_note=note, detail=detail)

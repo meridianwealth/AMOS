@@ -1156,6 +1156,14 @@ NON_RECORD_SITES = {
         '(r / P.CARRIED_REL).write_text(json.dumps({"carried": carried}), encoding="utf-8")':
             "a scratch repository's carried set under the world's tempfile.mkdtemp root",
     },
+    # prod-2f's F119 / CL-429 gate (2026-10-28). Read before declaring: the one
+    # site is the gate's `_write` helper, which writes scratch repository files
+    # and a scratch store under each world's own tempfile.mkdtemp root (removed
+    # after every world); the record goes through write_record.
+    'scripts/mc_s28f_worktree_tool.py': {
+        'with open(p, "w", encoding="utf-8", newline="\\n") as fh:':
+            "a scratch repository file or scratch store under the world's tempfile.mkdtemp root",
+    },
     # prod-2f's F119 / CL-428 gate (2026-10-28). Read before declaring: the one
     # site writes the scratch repository's first tracked file under the seed's
     # own tempfile.mkdtemp root (`estate`, removed after every seed); the

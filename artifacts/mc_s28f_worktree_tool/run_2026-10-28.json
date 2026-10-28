@@ -1,0 +1,66 @@
+{
+ "gate": "mc_s28f_worktree_tool",
+ "seeds": [
+  20261028,
+  429
+ ],
+ "worlds_per_seed": 60,
+ "R24": {
+  "red": [
+   "a removal over a junction, untracked work, ignored output or unlanded commits is refused (W1)",
+   "a landing over a peer's change names the peer and moves nothing; one over the tree's own commits is refused (W2)"
+  ],
+  "green": [
+   "a clean tree is removed and unbound; a free path and a synced path land on the working line keeping every peer line and the session's other edit (W1, W2)"
+  ],
+  "same_path": "worlds drive governance/worktrees.py and tools/safe_commit.py main inside the worktree, the code a session runs; D0 is git's own removal and a whole-file write, modelled",
+  "seeds": {
+   "fixed": [
+    20261028,
+    429
+   ],
+   "fresh": "--seed N, any integer"
+  }
+ },
+ "invariants": {
+  "W1 every removal plant refused, every removal twin removes and unbinds": true,
+  "W2 landing twins land keeping peers and own edits; plants refused, the peer named": true,
+  "W3 D0 deletes the store behind a junction and drops the peer's line": true,
+  "W4 the same seed twice gives the same counts": true
+ },
+ "worlds": {
+  "20261028": {
+   "worlds": 60,
+   "per_scenario": {
+    "rm_junction": 6,
+    "rm_junction_empty": 6,
+    "rm_untracked": 6,
+    "rm_ignored": 6,
+    "rm_unlanded": 6,
+    "land_peer_path": 6,
+    "land_own_commit": 6,
+    "rm_clean": 6,
+    "land_free_path": 6,
+    "sync_then_land": 6
+   },
+   "misses": {}
+  },
+  "429": {
+   "worlds": 60,
+   "per_scenario": {
+    "rm_junction": 6,
+    "rm_junction_empty": 6,
+    "rm_untracked": 6,
+    "rm_ignored": 6,
+    "rm_unlanded": 6,
+    "land_peer_path": 6,
+    "land_own_commit": 6,
+    "rm_clean": 6,
+    "land_free_path": 6,
+    "sync_then_land": 6
+   },
+   "misses": {}
+  }
+ },
+ "verdict": "GREEN (4 of 4 invariants)"
+}

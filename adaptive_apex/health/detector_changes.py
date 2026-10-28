@@ -1086,6 +1086,29 @@ CHANGES: Tuple[Registered, ...] = (
                                     "shadow until the first nightly attempt is "
                                     "read on its night"),
         can_shadow=True),
+    Registered(
+        _c("F119b", "whether the board's bound trees are the trees git knows",
+           "CL-429 (ARCH-06 28.F(iii)-(iv) v1.7, addendum 932): the only way to "
+           "remove a worktree was git's own command, which deletes the store "
+           "behind a junction, and nothing read the board's trees against git's",
+           "HC.governance.bound_trees (AMBER when a bound tree is gone or moved "
+           "past the tool, a session tree is bound to nobody, a tree is prunable, "
+           "or a tree holds a junction or link)"),
+        ("HC.governance.bound_trees",), (), 25,
+        (True, "scripts/mc_s28f_worktree_tool.py with tests/test_worktrees.py: a "
+               "tree removed by hand, a tree moved by hand, an unbound session "
+               "tree and a planted junction each read AMBER; each twin GREEN"),
+        (True, "the live reading of 2026-10-28 names exactly the two throwaway "
+               "worktrees that hold a data junction (C:/t/w07 and C:/t/w07L, onto "
+               "an estate copy) and none of the twenty detached proof trees"),
+        (True, "one receipt a night: one git worktree list and a top-level walk "
+               "of each linked tree (seconds)"),
+        adjacent_by_hand=(True, "scripts/mc_s28f_worktree_tool.py: plants and twins "
+                                "drawn per world on fixed seeds and a fresh one"),
+        prospective_by_hand=(False, "no session tree has yet been made through "
+                                    "the tool - shadow until the first is read "
+                                    "on its night"),
+        can_shadow=True),
 )
 
 

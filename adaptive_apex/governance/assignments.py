@@ -101,7 +101,7 @@ REPO = Path(__file__).resolve().parents[2]
 STORE_REL = os.path.join("data", "governance", "assignments")
 LEDGER_NAME = "assignments.jsonl"
 HANDOFFS_NAME = "handoffs.jsonl"
-EVENTS = ("handed", "row_added", "closed", "reopened", "ruled", "withdrawn", "row_moved", "bound")
+EVENTS = ("handed", "row_added", "closed", "reopened", "ruled", "withdrawn", "row_moved", "bound", "unbound")
 #: R-F91-7's closure (addendum 3): a door event on or after this date must
 #: carry `logged_by`; an older unstamped row is LEGACY and named as such.
 LOGGER_STAMP_FROM = "2026-10-20"
@@ -184,7 +184,7 @@ def fold(events: Iterable[dict]) -> Dict[str, List[Assignment]]:
     by: Dict[str, List[Assignment]] = {}
     for e in events:
         ev = e["event"]
-        if ev in ("ruled", "bound"):
+        if ev in ("ruled", "bound", "unbound"):
             # `ruled` is the assistant's record (`fold_ruled` reads it); `bound`
             # binds a SESSION to a tree, not a cluster (`session_binding` reads it)
             continue
@@ -339,6 +339,15 @@ def bind(session: str, tree: str, *, by: str, on: str, why: str, role: str = "en
     row = {"event": "bound", "cluster": "", "session": session, "tree": tree, "role": role,
            "by": by, "why": why, "on": on}
     return _append(root, row)
+
+
+def unbind(session: str, tree: str, *, by: str, on: str, why: str, root=None) -> dict:
+    """An `unbound` row: `session` is no longer bound to `tree` — written by
+    `governance/worktrees.py` remove, after the tree is gone (F119 / CL-429)."""
+    if not session or not tree or not by or not on or not (why or "").strip():
+        raise AssignmentRefused("an unbinding names the session, the tree, who, the date and why")
+    return _append(root, {"event": "unbound", "cluster": "", "session": session, "tree": tree,
+                          "by": by, "why": why, "on": on})
 
 
 def builder_of(cluster: str, root=None) -> Optional[tuple]:

@@ -23,9 +23,10 @@ A `bound` row with role `assistant` binds the assistant to the shared tree —
 the integration checkout — for the GOVERNANCE RECORD only (`ASSISTANT_PATHS`,
 measured 2026-10-28: over 14 days every one of amos-assistant's route commits
 touched only `MILESTONE_LEDGER.md`, `research/`, `FIX_DRILL.md` and
-`CLAUDE.md`). R-F119-1, self-resolved: 28.F(v)'s "takes no ENGINEERING commit"
-does not reach the assistant's governance records, and the role is confined to
-those paths so it cannot carry code.
+`CLAUDE.md`). R-F119-1 (self-resolved, then RATIFIED by Hussain 2026-10-28,
+"yes", ledger addendum 960): 28.F(v)'s "takes no ENGINEERING commit" does not
+reach the assistant's governance records, and the role is confined to those
+paths so it cannot carry code.
 
 THE CHECK (28.F(ii)), in order — the first that fails is the refusal:
   no session declared · a tree of ANOTHER repository (`--git-common-dir`) · no
@@ -51,7 +52,8 @@ from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 CLAUSE = "ARCH-06 §28.F (v1.7, ledger addendum 932)"
 #: The amendment's date: a hand dated on or before it with no tree is a
 #: pre-amendment hand (28.F(v)). Ruled 2026-10-28 (addendum 932); the
-#: amendment and the hands of that day are one act, so the day itself counts.
+#: amendment and the hands of that day are one act, so the day itself counts
+#: (R-F119-2, RATIFIED by Hussain 2026-10-28, "yes", ledger addendum 961).
 AMENDMENT_ON = "2026-10-28"
 ENGINEERING, ASSISTANT = "engineering", "assistant"
 ROLES = (ENGINEERING, ASSISTANT)
@@ -90,6 +92,10 @@ def bindings(events: Iterable[dict], main_tree) -> Dict[str, Binding]:
         elif e.get("event") == "bound" and e.get("tree"):
             out[e["session"]] = Binding(e["session"], e["tree"], e.get("role") or ENGINEERING,
                                         e.get("on", ""), "bound")
+        elif e.get("event") == "unbound" and e.get("session") in out                 and canon(out[e["session"]].tree) == canon(e.get("tree") or ""):
+            # the tree was removed through the tool (F119 / CL-429): no binding
+            # until a new hand or a rebind gives one
+            out[e["session"]] = Binding(e["session"], "", ENGINEERING, e.get("on", ""), "unbound")
     state = AS.fold(evs)
     for hist in state.values():
         a = hist[-1]
@@ -148,7 +154,7 @@ def check(session: Optional[str], cwd, *, events: Sequence[dict], main_tree,
         return Verdict(False, f"{top} is not a worktree of THIS repository (its common git dir is "
                               f"{common}, not {Path(main_tree) / '.git'}); a separate clone cannot land",
                        tree=top)
-    bs = bindings(events, main_tree)
+    bs = {s: x for s, x in bindings(events, main_tree).items() if x.tree}
     b = bs.get(session)
     here = canon(top)
     others = sorted(s for s, x in bs.items() if s != session and canon(x.tree) == here)

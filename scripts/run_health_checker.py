@@ -660,6 +660,15 @@ def main() -> int:
     except Exception as _exc:                     # never takes the nightly down
         print(f"PROMOTION ATTEMPT ({run_on}): could not be started — {type(_exc).__name__}: {_exc}")
 
+    # 6zj. F119 / CL-429 (ARCH-06 §28.F(iii) v1.7, addendum 932): the board's
+    # bound trees against the trees git knows — a bound tree removed or moved
+    # by hand, a session tree nobody is bound to, a tree holding a junction.
+    # One `git worktree list` and a walk of each linked tree's top levels.
+    # Born in shadow (H68).
+    from adaptive_apex.health.release_promotion import trees_receipt
+    receipts.append(trees_receipt(
+        run_on, ".", shadow="HC.governance.bound_trees" in in_shadow))
+
     # 7. TIERS (fully-live wiring, 2026-09-07): ARCHITECTURE light every
     # night; H29 rotation attested; heavy-weekly on Sundays or --weekly.
     from adaptive_apex.health.scheduler import (

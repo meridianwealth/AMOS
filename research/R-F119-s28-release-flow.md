@@ -219,7 +219,7 @@ claims and chains would be its own second copy.
 ### Classification
 
 Not a HALT class. It refuses governance acts only (a landing, a claim), changes no money path, store contents,
-threshold or scenario. Two readings are self-resolved and PROVISIONAL, sent to amos-assistant:
+threshold or scenario. Two readings were self-resolved and PROVISIONAL, sent to amos-assistant, and both RATIFIED by Hussain on 2026-10-28 ("yes", ledger addenda 960 and 961):
 **R-F119-1** — the assistant session's governance records land from the integration checkout under a `bound`
 row with role `assistant`, confined to `MILESTONE_LEDGER.md`, `research/`, `FIX_DRILL.md` and `CLAUDE.md`
 (measured: its 14 days of route commits touched only those), because 28.F(v)'s "takes no engineering commit"
@@ -288,3 +288,97 @@ says the common dir names the repository and nothing names the person, the board
 current session is bound only by its hand's date, and the simulation allows the impersonation row by design.
 They disagree on the merge-tree refusal: the vault rules it and the simulation shows it adds nothing a claim
 does not already refuse on the four contended registries; it is built with the worktree landing (Part 4).
+
+## Part 4 — CL-429, the one worktree tool, landing FROM a worktree, and the bound-tree reader (28.F(ii)-(iv))
+
+### Route (R4)
+
+The claim: *"the only way to remove a worktree is git's own command"*. Step 1 (our own data): R-GIT-4 E6,
+measured — `git worktree remove`, forced or not, deleted the store behind a junction. Step 3 (scope): the
+earlier finding of part 3 — **there was no landing FROM a worktree at all**, because `safe_commit.plan` takes
+`p.branch` from the repository's own HEAD, which in a linked worktree is the session's `s/<session>` branch.
+Both are real gaps; the second is the one that makes 28.F usable at all.
+
+### Differential
+
+1. **Land from a worktree onto the working line** (the route builds the commit over the working line's tip
+   from the tree's files, and the tree fast-forwards behind it).
+2. **Push and merge** (the session commits on its own branch and the integration checkout merges it).
+
+Separated by the estate's own rule: every landing goes through ONE writer that proves the bytes (F21's
+guards, the census, the ledger stager); (2) would make a merge commit the route never proved, and a second
+writer. (1) keeps the one writer and is built.
+
+### Gap
+
+Missing: removal that cannot delete through a link; landing from a tree onto the working line; a refusal that
+names the peer whose change a landing would overwrite; a reader of the board's trees against git's.
+
+### Classification
+
+Not a HALT class: tooling and a SHADOW question; no store, threshold, scenario or money path moves. One
+reading self-resolved and PROVISIONAL, **R-F119-3**: 28.F(ii)'s "a landing that conflicts TEXTUALLY with the
+working head" is built STRICTER — any landed path the working line changed since the tree's base is refused
+until the tree is synced — because git itself refuses the sync's fast-forward over ANY uncommitted change to a
+path the target changes (measured, below), so a textual merge the route would accept could not then be brought
+into the tree. The cost: two sessions editing different functions of one file must sync once more.
+
+### Pre-mortem
+
+- *The tree cannot follow its own landing*: measured — git refuses `merge --ff-only` over an UNSTAGED file
+  even when it already holds the exact landed bytes, and allows it once the landed paths are STAGED, keeping
+  every other uncommitted edit. The route stages exactly the landed paths, then fast-forwards.
+- *The shared tree lags a landing made from a worktree*: the landed paths are merged forward into the shared
+  tree's working copy (`commit_guard.sync_worktree`, the blob route's own merge) and its index re-pointed.
+- *A junction hides behind the dirty-tree rule*: found by mutating the link rule — git reports a junction onto
+  a non-empty folder as untracked, so the dirty rule refused first and the link rule stood alone nowhere; a
+  junction onto an EMPTY folder (git lists no empty folder) is now a plant, and only the link rule refuses it.
+- *A session's ignored output is deleted with its tree*: ignored files other than caches count as work.
+
+### Research, graded
+
+| Grade | Source | What it says that this build uses |
+|---|---|---|
+| A | git-worktree(1) | `add -b`, `move`, `prune`, `list --porcelain` (prunable trees named); `remove` refuses an unclean tree unless forced — and says nothing of links, which E6 measured |
+| A | git-merge(1), `--ff-only` | refuses unless the merge is a fast-forward; with local changes it aborts naming the files ("would be overwritten") |
+| A | Python 3.14 `shutil.rmtree` and `os.path.isjunction` (docs; measured in R-GIT-4 E6) | rmtree does not follow a junction on 3.12+; `isjunction` names one |
+| B | Anthropic, Claude Code worktrees documentation (via R-GIT-4; it argues the other way on removal) | `claude --worktree` cleans up a tree it made by itself; this estate removes a tree only through its own tool, which refuses links and work first |
+
+### Reconciliation
+
+Vault vs code: 28.F(iv)'s "removed only through the estate's one tool" — built. 28.F(ii)'s textual-conflict
+refusal — built stricter (R-F119-3, above) and naming the peer from the `Commit-Session` trailers, as
+amos-assistant asked. 28.F(iii)'s "a bound tree removed by hand ... named by the nightly against the board" —
+`HC.governance.bound_trees`, shadow. The research note §3 item 1 said `.env` is "carried in" to a worktree:
+**not built, deliberately** — the live root answers the main tree from a worktree (part 3), so `.env` stays
+ONE copy and no secret is duplicated into a second folder.
+
+### Measured on our stores
+
+Measured 2026-10-28 on the live repository: `tools/worktree.py list` reads 23 trees — the main tree bound to
+the ten grandfathered sessions, twenty detached proof trees and two other branches, all UNBOUND and none a
+finding (only session trees, `s/*`, must be bound) — and **two findings: `C:/t/w07` and `C:/t/w07L` each hold a
+`data` junction onto `C:\t\e07\data`**, an estate copy, not the live stores; their owner (prod-07) was told,
+and the plain removal command would delete that copy's data. Git's fast-forward behaviour above was measured on
+a scratch repository: unstaged identical bytes refused, staged allowed, other edits kept.
+
+### Simulation
+
+`scripts/mc_s28f_worktree_tool.py`, seeds 20261028 and 429, 60 worlds each over ten scenarios, the real tool
+and the real route run inside each worktree: GREEN, 4 of 4. Arm D0 (git's own forced removal; a whole-file
+write onto the working line) deleted the store behind the junction and dropped the peer's line on every such
+world — the harm the tool refuses is real, not modelled.
+
+### Break-test
+
+Four mutations, each run through the gate: the dirty-tree rule ignored — RED; the landing refusal removed —
+RED; the staging before the fast-forward removed — RED **only after W2 learned to check the fast-forward**;
+the link rule ignored — RED **only after the empty-folder junction world was added**. Two of the gate's own
+invariants were too weak on their first run; both were amended before the record, and the amendment is dated
+in the gate's docstring.
+
+**Agreement:** the legs agree that removal must refuse any link outright — git's documentation does not
+mention links, the measurement on the live repository found two trees holding one, and the simulation shows
+git's own command deleting through one on every world. They disagree with the vault on the strength of the
+landing refusal: the ruling says "textually"; git's own fast-forward rule is per path; the built rule follows
+git (R-F119-3, provisional).

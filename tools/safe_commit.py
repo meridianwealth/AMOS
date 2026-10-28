@@ -227,6 +227,17 @@ def main(argv=None, repo: str = None) -> int:
         print(f"REFUSED: {exc}")
         print("Nothing committed.")
         return 1
+    wt_main = SC.working_tree_main(repo) if estate else None
+    if wt_main is not None:
+        # F119 / CL-429: landed FROM a worktree onto the working line — the
+        # tree fast-forwards behind it and the shared tree is merged forward
+        print(f"COMMITTED {new} on {p.branch} (from the worktree {repo})")
+        CG.clear_pin(repo, a.session)
+        landed = [pp.path for pp in p.paths if pp.source != "untrack"]
+        for ln in SC.after_worktree_landing(repo, wt_main, landed, new,
+                                            {pp.path: (pp.head_text, pp.text) for pp in p.paths}):
+            print(ln)
+        return 0
     err = SC.sync_index(repo, [pp.path for pp in p.paths])
     print(f"COMMITTED {new} on {p.branch}")
     CG.clear_pin(repo, a.session)

@@ -246,7 +246,11 @@ def plan(repo: str, paths: List[str], *, blobs: Optional[Dict[str, str]] = None,
     from adaptive_apex.governance import live_stores as LS
     blobs = {FCL.norm_path(k): v for k, v in (blobs or {}).items()}
     untrack = [FCL.norm_path(u) for u in (untrack or [])]
-    branch = branch_ref(repo)
+    # F119 / CL-429 (ARCH-06 §28.F v1.7): from a LINKED worktree a landing goes
+    # onto the WORKING LINE — the main tree's branch — never onto the tree's
+    # own `s/<session>` branch, which only ever fast-forwards behind it
+    main = working_tree_main(repo)
+    branch = branch_ref(str(main)) if main is not None else branch_ref(repo)
     expected = rev(repo, branch)
     base_sha = rev(repo, base) if base else None
     reasons: List[str] = []
@@ -358,9 +362,84 @@ def plan(repo: str, paths: List[str], *, blobs: Optional[Dict[str, str]] = None,
         out.append(PathPlan(p, source, sha, mode_at(repo, expected, p) or "100644",
                             a, r_, sorted(touched) if touched is not None else None,
                             sorted(new), head_txt, new_txt))
+    if main is not None:
+        reasons += worktree_landing_reasons(repo, expected, [pp.path for pp in out])
     if not out and not reasons:
         reasons.append("nothing to commit: every path equals HEAD")
     return Plan(branch, expected, out, reasons)
+
+
+# ---------------------------------------------------------------------------
+# F119 / CL-429 — landing FROM a worktree (ARCH-06 §28.F(ii) v1.7, addendum 932)
+# ---------------------------------------------------------------------------
+WORKTREE_CLAUSE = "ARCH-06 §28.F(ii) (v1.7, ledger addendum 932)"
+
+
+def working_tree_main(repo: str):
+    """The main working tree when `repo` is a LINKED worktree, else None."""
+    from adaptive_apex.governance import live_root as _LR
+    return _LR.main_tree_of(repo)
+
+
+def _sessions_of(repo: str, rng: str, path: str) -> List[str]:
+    out = git(repo, "log", "--format=%(trailers:key=Commit-Session,valueonly,separator=%x2C)",
+              rng, "--", path, check=False).stdout
+    names = sorted({s.strip() for line in out.splitlines() for s in line.split(",") if s.strip()})
+    return names or ["a commit with no Commit-Session trailer"]
+
+
+def worktree_landing_reasons(repo: str, expected: str, paths: List[str]) -> List[str]:
+    """28.F(ii): "a landing that conflicts textually with the working head,
+    which is refused and names the peer". Measured (research note part 4):
+    git refuses to fast-forward a tree over ANY uncommitted change to a path
+    the target changes, so the rule is the same here, and stricter than a
+    textual conflict: a landed path the working line changed since the tree's
+    own HEAD is refused, naming every session that changed it (from the
+    commits' `Commit-Session` trailers), until `tools/worktree.py sync`
+    brings the tree up. A tree whose branch carries commits of its own (made
+    past the route) is refused outright: nothing it lands could be read
+    against one base."""
+    wt_head = rev(repo, "HEAD")
+    if git(repo, "merge-base", "--is-ancestor", wt_head, expected, check=False).returncode != 0:
+        return [f"REFUSED under {WORKTREE_CLAUSE}: this tree's HEAD {wt_head[:9]} is not on the working "
+                f"line {expected[:9]} — its branch carries commits of its own; a session lands only "
+                "through the route, so read them, move them onto the working line by the route, and "
+                "re-create the tree"]
+    out = []
+    if wt_head == expected:
+        return out
+    for p in paths:
+        if show(repo, wt_head, p) != show(repo, expected, p):
+            who = _sessions_of(repo, f"{wt_head}..{expected}", p)
+            out.append(f"REFUSED under {WORKTREE_CLAUSE}: {p} changed on the working line since this "
+                       f"tree's base {wt_head[:9]}, by {', '.join(who)} — talk to them, then bring the "
+                       "tree up with `tools/worktree.py sync` and land again")
+    return out
+
+
+def after_worktree_landing(repo: str, main, paths: List[str], new: str,
+                           texts: Dict[str, tuple]) -> List[str]:
+    """After a landing from a worktree: stage exactly the landed paths in
+    the worktree and fast-forward it to the new commit (measured: git refuses
+    the fast-forward over the same bytes UNSTAGED, and allows it staged,
+    keeping every other uncommitted edit), then merge the landed paths
+    forward into the SHARED tree's working copy, which the landing moved
+    under it. Returns lines to print; never raises — the commit has landed."""
+    from adaptive_apex.governance import commit_guard as CG
+    lines = []
+    r = git(repo, "add", "--", *paths, check=False)
+    r2 = git(repo, "merge", "--ff-only", new, check=False) if r.returncode == 0 else r
+    lines.append(f"  this tree: {'fast-forwarded to ' + new[:9] if r2.returncode == 0 else 'NOT fast-forwarded: ' + (r2.stderr or r2.stdout).strip()[:200]}")
+    for p in paths:
+        head_txt, text = texts.get(p, (None, None))
+        if text is None:
+            continue
+        res = CG.sync_worktree(str(main), p, head_txt, text)
+        lines.append(f"  shared tree {p}: {res.state}{' - ' + res.detail if res.detail else ''}")
+    err = sync_index(str(main), paths)
+    if err:
+        lines.append(f"  the shared tree's index was NOT re-synced ({err})")
+    return lines
 
 
 def land(repo: str, p: Plan, message: str, session: Optional[str] = None) -> str:
