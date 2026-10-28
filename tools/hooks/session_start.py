@@ -181,6 +181,10 @@ def main() -> int:
     try:
         event = json.loads(sys.stdin.read() or "{}")
         project = os.environ.get("CLAUDE_PROJECT_DIR") or str(ROOT)
+        from adaptive_apex.governance import live_root
+        from tools.hooks.pre_tool_use import in_estate
+        if not in_estate(project, str(live_root.live_root(str(ROOT)))):
+            return 0                         # another project: this estate's law is not its law
         sys.stdout.write(compose(event, project=project) + "\n")
     except Exception as e:                  # noqa: BLE001 - never blocks, always named
         sys.stdout.write(f"COULD NOT READ: the governing clauses ({type(e).__name__}: {e})\n")

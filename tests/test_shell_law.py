@@ -221,7 +221,7 @@ def _event(cmd, cwd, tool="Bash"):
 
 def test_the_hook_records_in_the_week_and_lets_the_call_through(estate, tmp_path):
     now = _dt.datetime.fromisoformat(SL.LANDED_ON + "T12:00:00+00:00")
-    code, err, rows = HOOK.decide(_event("git stash", estate["live"]), now=now, project=estate["live"],
+    code, err, rows = HOOK.decide(_event("git stash", estate["live"]), now=now, project=estate["live"], estate=estate["live"],
                                   env={"AMOS_SESSION": "S-A"}, sessions_dir=str(tmp_path))
     assert (code, err) == (0, "") and rows[0]["mode"] == SL.REPORT and rows[0]["session"] == "S-A"
     assert rows[0]["tree"] and SL.read_rows(estate["live"])[0]["id"] == rows[0]["id"]
@@ -230,17 +230,27 @@ def test_the_hook_records_in_the_week_and_lets_the_call_through(estate, tmp_path
 def test_the_hook_refuses_from_the_enforcement_day_with_the_clause(estate, tmp_path):
     now = _dt.datetime.fromisoformat(SL.ENFORCE_FROM + "T12:00:00+00:00")
     code, err, rows = HOOK.decide(_event("taskkill /F /IM python.exe", estate["live"], "PowerShell"),
-                                  now=now, project=estate["live"], env={}, sessions_dir=str(tmp_path))
+                                  now=now, project=estate["live"], estate=estate["live"], env={}, sessions_dir=str(tmp_path))
     assert code == 2 and "kill_by_image" in err and SL.CLAUSE in err and rows[0]["mode"] == SL.REFUSE
 
 
 def test_the_hook_passes_an_ordinary_command_and_other_tools_untouched(estate, tmp_path):
     now = _dt.datetime.fromisoformat(SL.ENFORCE_FROM + "T12:00:00+00:00")
-    assert HOOK.decide(_event("git status", estate["live"]), now=now, project=estate["live"],
+    assert HOOK.decide(_event("git status", estate["live"]), now=now, project=estate["live"], estate=estate["live"],
                        env={}, sessions_dir=str(tmp_path)) == (0, "", [])
     assert HOOK.decide({"tool_name": "Read", "tool_input": {"file_path": "x"}}, now=now,
-                       project=estate["live"], env={}, sessions_dir=str(tmp_path)) == (0, "", [])
+                       project=estate["live"], estate=estate["live"], env={}, sessions_dir=str(tmp_path)) == (0, "", [])
     assert not Path(estate["live"], SL.RECORD_REL).exists()
+
+
+def test_the_hook_does_nothing_in_another_project(estate, tmp_path):
+    """R-LAW-3 moves the hooks into the machine-wide managed file: another
+    project's forbidden form is not this estate's to judge or record."""
+    now = _dt.datetime.fromisoformat(SL.ENFORCE_FROM + "T12:00:00+00:00")
+    assert HOOK.decide(_event("git stash", estate["other"]), now=now, project=estate["other"],
+                       estate=estate["live"], env={}, sessions_dir=str(tmp_path)) == (0, "", [])
+    assert not Path(estate["other"], SL.RECORD_REL).exists() and not Path(estate["live"], SL.RECORD_REL).exists()
+    assert HOOK.in_estate(estate["wt"], estate["live"]) and not HOOK.in_estate(estate["other"], estate["live"])
 
 
 def test_the_hook_fails_open_on_input_it_cannot_read(monkeypatch, capsys):

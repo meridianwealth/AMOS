@@ -39,16 +39,29 @@ def _toplevel(cwd: str):
         return None
 
 
-def decide(event: dict, *, now: _dt.datetime, project: str, env=None, sessions_dir=None) -> tuple:
-    """(exit code, stderr text, rows written). Pure but for the record append."""
+def in_estate(project: str, estate: str) -> bool:
+    """Whether the session's project is this estate (its live tree or a
+    worktree of it). R-LAW-3 moves these hooks into the machine-wide managed
+    settings, which every project on the machine reads: outside the estate the
+    hook must do nothing, never judge another repository by this estate's law."""
+    from adaptive_apex.governance import live_root, shell_law as SL
+    return SL._canon(live_root.live_root(project)) == SL._canon(estate)
+
+
+def decide(event: dict, *, now: _dt.datetime, project: str, env=None, sessions_dir=None,
+           estate=None) -> tuple:
+    """(exit code, stderr text, rows written). Pure but for the record append.
+    `estate` is the estate's live tree, by default the one this script is in."""
     from adaptive_apex.governance import live_root, shell_law as SL
     env = os.environ if env is None else env
     sessions_dir = SL.SESSIONS_DIR if sessions_dir is None else sessions_dir
     if event.get("tool_name") not in ("Bash", "PowerShell"):
         return 0, "", []
+    live = str(live_root.live_root(str(ROOT))) if estate is None else str(estate)
+    if not in_estate(project, live):
+        return 0, "", []
     command = str((event.get("tool_input") or {}).get("command") or "")
     cwd = str(event.get("cwd") or project)
-    live = str(live_root.live_root(project))
     j = SL.judge(command, cwd, live=live)
     if not j.matches:
         return 0, "", []

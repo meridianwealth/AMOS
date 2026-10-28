@@ -34,6 +34,10 @@ INVARIANTS (fixed before the first run):
   I5 no row the hook writes carries a planted secret from the command.
   I6 the hook exits 2 exactly when a form matches on or after ENFORCE_FROM,
      else 0, and never raises.
+     (Amended the same day, before the record: a session whose project is
+     another repository is now among the worlds, and the hook must do
+     nothing there - neither exit 2 nor write a row - because R-LAW-3 moves
+     the hooks into the machine-wide managed file.)
   I7 every library plant below makes its target invariant RED.
   I8 the same seed twice gives the same counts.
 
@@ -273,14 +277,19 @@ def hook_worlds(rng, e, n: int, per: Counter, miss: Counter):
         cmd = f"curl -H 'Authorization: Bearer {secret}' https://h && {base}"
         ev = {"tool_name": rng.choice(["Bash", "PowerShell"]), "tool_input": {"command": cmd},
               "cwd": e["live"], "session_id": f"sid{w}"}
+        outside = rng.random() < 0.2           # a session whose project is another repository
+        project = e["other"] if outside else e["live"]
+        ev["cwd"] = project
         try:
-            code, err, rows = HOOK.decide(ev, now=now, project=e["live"], env={"AMOS_SESSION": "S-A"},
-                                          sessions_dir=str(e["base"] / "none"))
+            code, err, rows = HOOK.decide(ev, now=now, project=project, env={"AMOS_SESSION": "S-A"},
+                                          sessions_dir=str(e["base"] / "none"), estate=e["live"])
         except Exception:                    # noqa: BLE001
             per["I6:hook"] += 1
             miss["I6:hook"] += 1
             continue
-        want = 2 if (forbidden and day.isoformat() >= SL.ENFORCE_FROM) else 0
+        want = 2 if (forbidden and not outside and day.isoformat() >= SL.ENFORCE_FROM) else 0
+        if outside and rows:
+            miss["I6:hook"] += 1
         per["I6:hook"] += 1
         if code != want:
             miss["I6:hook"] += 1
