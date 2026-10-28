@@ -341,11 +341,13 @@ def i5_causal(plant, rng):
 
 
 # ------------------------------------------------------------------ I6
+# F118 / R-F118-2 (ledger addendum 936): martingale_dca left the reversal
+# theme by the ratified ruling of addendum 797; the constant is re-pointed to
+# that ruling as its own act, the invariant and the plants unchanged.
 THEMES6 = {"momentum": ["ts_momentum", "breakout", "ma_cross", "ma_crossover",
                         "macd", "hull_ma", "bollinger_squeeze", "vcp"],
            "reversal": ["stretch_reversion", "rsi_reversion", "stoch_rsi",
-                        "log_corridor", "divergence", "dead_cat",
-                        "martingale_dca"]}
+                        "log_corridor", "divergence", "dead_cat"]}
 SEED6, REPS6, D6 = 20261013, 200, 0.10
 
 
