@@ -92469,6 +92469,12 @@ SUITE: before F75's edits, the after-run of addendum 958's fold (parallel `-n 16
 
 FILES: `scripts/cost_sensitivity_weekly.py`, `tests/test_cl245_weekly_cadence.py`, `scripts/mc_cl245_weekly_cadence.py`, `research/R-CL245-weekly-cadence.md`, `artifacts/mc_cl245_weekly_cadence/preregistration.md`, `artifacts/mc_cl245_weekly_cadence/run_seeds_7_11_245_281028.json`, `adaptive_apex/governance/gate_report.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`; vault `05-build/open-items.md`.
 
+*Dated note under addendum 974, 2026-10-28 (session adaptive-apex-oneclick-prod-c5): the F75 after-suite.* Parallel `-n 16` at 2d2f0da5, after the fold and the CL-444 door commit: **11,014 collected, 11,004 passed, 2 failed, 8 skipped**. Before: 10,904 / 10,892 / 4 failed / 8 skipped (addendum 958's after-run). Neither failure is this fold's:
+- `test_r24_proposal_legs` is carried (918). Its list names no note of this fold, and `research/R-CL245-weekly-cadence.md` conforms.
+- `test_health_loop_stages` `test_live_the_three_loops_derive_and_read_each_other` is a declared live-state test. It fails on the backup run record the F104 install of addendum 973 wrote under the governance data folder, whose file name collides with the run room's run record. It is already on record today in the ledger; reproduced alone.
+
+CL-444, logged by this session into F118, is RULED (addendum 979) and BUILT by prod-07 at b8d2ac5b: check G names a gate RED under a RATIFIED ruling by its id. F03's gate is listed under R-CL415-1. F75's gate is not, because R-CL245-1 is a self-resolved provisional, so the F75 close waits on its presentation. LEFTOVERS: the F75 close waits on R-CL245-1's ratification for check G — `LIMIT — R-CL245-1 is with amos-assistant for Hussain`
+
 ## Addendum 976 — F120 `NIGHTLY-OVER-ITS-LIMIT`: CL-434 FIXED and folded onto the new register row `L91 CR-NIGHTLY-TASK-RESULT` — **the nightly's own scheduled-task result is read, so a run the scheduler cut is a finding and never a silence; the result is recorded between nights by the watcher, because the nightly cannot see last night's end** (session adaptive-apex-oneclick-prod-18; 2026-10-28)
 
 **The hand.** CL-434 was RULED (A)+(C) in addendum 954. Hussain's word, relayed by amos-assistant, was "yes" to "prod-18 builds F120's last-result line?", and in this session he said "yes" again. Part (A), the PT3H ExecutionTimeLimit, is his own elevated act, and the task reads PT3H.
