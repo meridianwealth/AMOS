@@ -1150,6 +1150,9 @@ FAULT_CLASS: Dict[str, str] = {
     # g4 member placement reads the clock, not identity (CL-415's reader
     # disagrees on 17 quarters)
     "CL-435": "K05",
+    # a shape every reader iterates was widened by a build whose own suite
+    # never ran the gate that iterates it
+    "CL-436": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
