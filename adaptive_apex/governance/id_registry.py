@@ -2053,6 +2053,10 @@ CL_DISPOSITION: dict = {
     # quarter against its own intraday at the ruled close, and `align` relabels
     # confirmed offsets and returns what it holds (adaptive_apex/series/series_clock.py)
     "410": "CR-SERIES-CLOCK",
+    # F03 (2026-10-28, prod-c5): CL-415 FIXED - a symbol's daily file is read against its
+    # own 1h file per quarter, on levels where both carry one unit and on the variance
+    # ratio of log(daily/1h) where the daily file may be adjusted (adaptive_apex/series/sibling_identity.py)
+    "415": "CR-DATA-GATE",
 }
 
 

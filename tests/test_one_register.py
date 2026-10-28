@@ -897,9 +897,11 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "9dde62bb7ccced037117258d06551221e8357fc7"~~   # its pin, struck 2026-10-28 by the F22 / CL-417 fold below
 #: ~~UNFOLDED_CL_BASELINE = 55~~   # 2026-10-28 by the F22 / CL-417 fold (prod-f7, addendum 946; -1 +5: CL-417 folded onto L48 CR-HARNESS-HYGIENE; CL-426..CL-430 logged OPEN by other sessions since the pin, recorded here, not this fold's rows) MEASURED with tools/ratchet_pin.py at vault 9be1e8c, counting HEAD's FOLDED_CL_IDS plus "417": left CL-417, arrived CL-426, CL-427, CL-428, CL-429, CL-430
 #: ~~UNFOLDED_CL_BASELINE = 54~~   # 2026-10-28 by the F91 / CL-420 fold (prod-18, addendum of this date; -1: CL-420 folded onto L72 CR-SESSION-ACCOUNTABILITY; arrived none) MEASURED with tools/ratchet_pin.py at vault 9be1e8c in a shared scratch clone of HEAD-plus-mine, counting HEAD's FOLDED_CL_IDS plus "420" (CL-431, uncommitted in the vault, is not counted)
-UNFOLDED_CL_BASELINE = 53   # 2026-10-28 by the F35 / CL-413 fold (prod-e0, addendum 948; -1: CL-413 folded FOLDED_DONE, no register row; arrived none) MEASURED with tools/ratchet_pin.py at vault 4f283de, counting HEAD's FOLDED_CL_IDS plus "413": left CL-413, arrived none (CL-431 and CL-432, uncommitted in the vault, not counted)
+#: ~~UNFOLDED_CL_BASELINE = 53~~   # 2026-10-28 by the F35 / CL-413 fold (prod-e0, addendum 948; -1: CL-413 folded FOLDED_DONE, no register row; arrived none) MEASURED with tools/ratchet_pin.py at vault 4f283de, counting HEAD's FOLDED_CL_IDS plus "413": left CL-413, arrived none (CL-431 and CL-432, uncommitted in the vault, not counted)
+UNFOLDED_CL_BASELINE = 57   # 2026-10-28 by the F03 / CL-415 fold (prod-c5, addendum 958; -1 +5: CL-415 folded onto L53 CR-DATA-GATE) MEASURED with tools/ratchet_pin.py's measure_pin at vault 487c309, counting HEAD's CL_DISPOSITION plus "415": left CL-415, arrived CL-431, CL-432, CL-433, CL-434, CL-435 (CL-431 logged and FIXED by prod-18 without a disposition, CL-432..CL-434 logged by prod-07 and prod-2f, CL-435 logged OPEN by this fold into F02; prod-7a's uncommitted "405" in the working copy is not counted)
 #: ~~UNFOLDED_CL_VAULT = "9be1e8ccec33a2be3fe911c4197ad71fcd605f66"~~
-UNFOLDED_CL_VAULT = "4f283de247448c2af7e779b49d12f5db4fa04287"
+#: ~~UNFOLDED_CL_VAULT = "4f283de247448c2af7e779b49d12f5db4fa04287"~~   # its pin, struck 2026-10-28 by the F03 / CL-415 fold above
+UNFOLDED_CL_VAULT = "487c3098a88e4724194e02542f819dc57205df52"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1787,6 +1789,7 @@ FOLDED_CL_IDS = frozenset({
     "406",    # L85 CR-ADOPT-AUTHORITY - the adopt authority reads negation through the clause reader alone; its own _NEG guard is gone (F109, prod-c5, 5621ae8)
     "407",    # L85 CR-ADOPT-AUTHORITY - the commit-prefix test's near-miss differs from the commit in its first digit whatever that digit is (F109, prod-c5, 5621ae8)
     "410",    # L88 CR-SERIES-CLOCK - a daily file's clock is read per quarter at the ruled close, and align relabels confirmed offsets (F14, prod-8a)
+    "415",    # L53 CR-DATA-GATE - a symbol's daily and 1h files read per quarter as one instrument or two (F03, prod-c5)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

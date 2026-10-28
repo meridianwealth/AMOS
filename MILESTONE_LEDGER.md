@@ -91810,3 +91810,58 @@ LEFTOVERS: the release's own suite run is now redundant to the gate — `LIMIT �
 
 RULINGS: CL-425 (suite half) RULED by Hussain, *"yes"* (the gate's suite runs in the history-carrying twin export; the adoptable release stays non-git); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line); CLAUDE.md (dated note on the CL-244 pointer, to follow with the build).
+
+## Addendum 958 — F03 `DATA-GATE-GATES-NOTHING`: CL-415 FIXED and folded onto L53 `CR-DATA-GATE` — **a symbol's daily file and its own 1h file are read quarter by quarter as one instrument or two, on LEVELS where both carry the same unit and on the variance ratio of their log ratio where the daily file may be adjusted; the row's class was two classes, the identity half is 22 crypto collisions plus an equity ticker reuse no row had found, and the JPY crosses are the same instrument, rounded** (session adaptive-apex-oneclick-prod-c5; F03 handed by Hussain in session; built and landed 2026-10-28)
+
+**The gap, named before the build (R3).** CL-415: *"nothing refuses or names the pair."* Station 1 judged one file per hunt interval against itself; `series_clock` read the pair UNRELATED and stopped, because a correlation can say "unrelated" and never "a different instrument".
+
+**Station 1 restated the row four times** (`research/R-CL415-sibling-identity.md` §1):
+- Two classes, one of them an identity fault. The crypto daily files are a DIFFERENT, older token under the ticker (UNI-USD.CC daily 2019-10-21 at 0.0076 to 2025-04-17 at 0.00016, Uniswap launched 2020-09, its 1h file 7.20). The JPY and NOK crosses are the SAME instrument: levels agree within 2% on 1,576 of 1,576 dates, the daily file on a 3-significant-figure grid with 79% unchanged days (JPYCHF), the GATING `quantised` check's class.
+- "Which file is wrong" is not undetermined: the venue reference witnesses the 1h file on UNI, JUP and GMT.
+- The class is 22 crypto symbols, not 5, and the reader found COHR.US besides: the daily file is II-VI's adjusted history (62.66 on 2021-09-01), the 1h file Coherent Inc (253.47 the same day), one ticker from the July 2022 merger.
+- A correlation cannot decide identity: USDC-USD.CC reads UNRELATED in 29 of 29 quarters on the clock reader with levels within 0.05%.
+
+**Graded research** (the note §2). Decided on A: Schwenkler, Shah & Yang (Management Science, forthcoming) decide which providers' series under one ticker are one coin by clustering on LEVELS, and measure re-used identifiers; Alexander & Dakos (2020) for the 0.10 floor, read as the contrary (cross-venue gaps "more than 10%"); Brownlees & Gallo (2006) for why a self-consistency rule cannot see a wrong asset; Münnix, Schäfer & Guhr (2010) for keeping rounding apart from identity. Contrary A read: Makarov & Schoar (2020) and Vidal-Tomás (2022), abstracts only, which shaped the floor and the record-not-delete remedy. B: Coin Metrics (sells reference data) on a date-cut fix; the New York Fed's CRSP documentation on tickers as non-identities. Lo & MacKinlay (1988) and Roll (1984) were cited and not quoted and shaped nothing on their own authority.
+
+**Built.**
+- `adaptive_apex/series/sibling_identity.py` (new): per calendar quarter and lag -1/0/+1, L = ln(daily / 1h close at the ruled close). A class with no corporate actions (`.CC`, `.FOREX`) is CONTRADICTED on level above ln 3 (`IDENTITY_MAX_RATIO`, reused) or above 0.10 with track above 10^(-1/4). Any other class is CONTRADICTED on track alone. track is the variance ratio of L, median |L(i)-L(i-10)| / (sqrt 10 x median |L(i)-L(i-1)|). CONSISTENT when some lag is not contradicted. The venue reference witnesses one file or none.
+- `reading_for_series` reads the series the loop JUDGES (after the trusted prefix, the launch cut and any seam repair) against the cached sibling, so a repaired seam is never read as a collision.
+- Station 1: `data_gate.decide` takes `sibling`, `creation_gate._sibling` supplies it and never raises, and `config/data_gate_checks.yaml` registers `sibling_identity` in SHADOW.
+- `tools/sibling_identity.py`: the census and a per-symbol quarter view.
+
+**Simulated: RED on its live criterion L1 alone.** `scripts/mc_cl415_sibling_identity.py`, pre-registration `artifacts/mc_cl415_sibling_identity/preregistration.md`, written before any code, with FOUR dated amendments, each naming whose defect it fixed:
+- BUILD (amendment 1): the one-day track read an illiquid ADR's 1h bid-ask bounce as a divergence (DIFTY.US 8 of 19 quarters at a constant level), caught by the reader's first live smoke.
+- GATE (amendment 2, before any run): an invariant demanding power on a collision correlated 0.6 contradicted the build's own theory (a stated limit now), and a plant made unfireable was replaced.
+- BUILD (amendment 3, after one quick run of seed 7 at 10 worlds): a five-day ratio to the daily move still false-alarmed on a 3% spread (22.8%). Replaced by the variance ratio of L itself, K chosen on exploration seed 99, the line the geometric midpoint of the two theoretical values.
+- GATE (amendment 4, after the full run): I4/I5 were false against the pre-registered witness rule (one world per seed where the reference cannot separate the files), now judged by separability and STRICTER where it cannot. L1's whole-file scope admitted two TRUE partial contradictions, APE-USD.CC and COHR.US, adjudicated from the files. RED-USD.CC is UNMEASURED by the floor.
+
+On seeds 7, 11, 415 and fresh 281028 at 200 worlds per scenario:
+- I1-I7 hold: 0 contradicted in 21,200 one-instrument quarters, collisions 100%, P-COLLIDE-2X 96.1-97.1%, a partial collision located 1,800 of 1,800 after and 0 of 1,600 before, the witness right in every separable world.
+- 20 of 20 plants RED, the twin GREEN. The correlated collision is caught at 77.1-78.2%, a stated limit.
+- **L1 fails**: AHCHY.US carries 1 contradicted quarter in 19, above the pre-registered 1 in 20 per symbol. In-scope false alarms are 3 quarters in 18,162. The check was NOT redefined to pass it.
+
+**On the money path (measured the same day):** of 23 judged passes, 4 stand on a contradicted symbol, all MXNZAR.FOREX daily (VOID under addendum 665). The paper book's only overlap is MXNZAR (CL-308's). APT, ARB and STX are in `config/instrument_universe.yaml`, and APT's hand cut leaves the other token's history from 2022-10 to 2025-06.
+
+**Tests.** `tests/test_cl415_sibling_identity.py`, new: 12 collected, 12 passed. `tests/test_f03_data_gate.py` and `tests/test_data_gate.py`: 63 collected and passed, before and after. `tests/test_one_register.py`: 19 collected before and after.
+
+**Fold.**
+- CL-415: Status ~~OPEN~~ FIXED 2026-10-28, folded onto L53 `CR-DATA-GATE` (vault 487c309).
+- `CL_DISPOSITION["415"] = "CR-DATA-GATE"`; `FOLDED_CL_IDS` gains "415".
+- `UNFOLDED_CL_BASELINE` 53 -> 57, MEASURED with `tools/ratchet_pin.py` at vault 487c309: left CL-415, arrived CL-431, CL-432, CL-433, CL-434, CL-435 (CL-431 logged and FIXED by prod-18 without a disposition, CL-432..CL-434 logged by prod-07 and prod-2f, CL-435 logged OPEN by this fold into F02; prod-7a's uncommitted "405" in the working copy is not counted).
+- CL-435 logged OPEN through the door by this fold (F02, K05, owned by prod-49).
+- Build commit f1b5f554, fold commit below. No git worktree was created or removed by this fold (ARCH-06 §28.F(iv)).
+
+RULINGS: one self-resolved provisional, R-CL415-1 PROVISIONAL, IN FORCE AWAITING PRESENTATION (sent to amos-assistant this turn): CL-415 is folded FIXED although its gate is RED on the live criterion L1 alone. The residual is one false-alarm quarter on AHCHY.US. The check is SHADOW and refuses nothing, and that same false alarm keeps it from promotion under CL-39 sub-ruling 1. Recommended: stand. Break test: the gate's four seeds and its live leg.
+
+LEFTOVERS:
+- the check refuses nothing yet, and promotion needs zero clean false alarms while AHCHY.US carries one — `LIMIT — CL-39 sub-ruling 1, the promotion is its own act`
+- g4 places a member by its clock reading alone and pairs 17 quarters the identity reading contradicts — `CL-435`
+- a collision correlated 0.6 or more within ln 3 of its namesake is caught in about 77% of quarters — `LIMIT — the variance ratio's resolution, amendment 2`
+- the pair read is daily against 1h and a 15m, 4h or 8h file is read against nothing — `LIMIT — station 1 records None for those intervals`
+- an equity collision between two instruments that track each other is not seen — `LIMIT — on an adjusted class only the variance ratio is evidence`
+- the venue snapshot is one date and lists crypto only, so elsewhere the witness is UNDETERMINED and both files are held — `LIMIT — a third source decides, never a guess`
+- the remedy for a contradicted file (a refetch, a date cut, or a second vendor) is not walked by this fold — `LIMIT — the gap class DEFECT_REFETCH routes it once the check gates`
+
+SUITE: before any edit (parallel `-n 16`): **10,733 collected, 10,710 passed, 13 failed, 2 errors, 8 skipped**. `tools/known_failures.py` declares none. 13 of the 15 passed when re-run alone with this fold's edits in the tree: load and concurrency, not regressions. The two left are carried: `test_r24_proposal_legs` (recorded in 918, nine notes, none this fold's) and `test_health_nightly_smoke` (the 840 s timeout under load). The after-run is in a dated note below.
+
+FILES: `adaptive_apex/series/sibling_identity.py`, `adaptive_apex/research/data_gate.py`, `adaptive_apex/research/creation_gate.py`, `config/data_gate_checks.yaml`, `scripts/mc_cl415_sibling_identity.py`, `tests/test_cl415_sibling_identity.py`, `tools/sibling_identity.py`, `research/R-CL415-sibling-identity.md`, `artifacts/mc_cl415_sibling_identity/preregistration.md`, `artifacts/mc_cl415_sibling_identity/prereg_sha1.txt`, `artifacts/mc_cl415_sibling_identity/run_seed7.json`, `artifacts/mc_cl415_sibling_identity/run_seed11.json`, `artifacts/mc_cl415_sibling_identity/run_seed415.json`, `artifacts/mc_cl415_sibling_identity/run_seed281028.json`, `artifacts/mc_cl415_sibling_identity/seen_runs/run_seed7_amendment3.json`, `artifacts/mc_cl415_sibling_identity/seen_runs/run_seed11_amendment3.json`, `artifacts/mc_cl415_sibling_identity/seen_runs/run_seed415_amendment3.json`, `artifacts/mc_cl415_sibling_identity/seen_runs/run_seed281028_amendment3.json`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `CLAUDE.md`; vault `05-build/open-items.md`.
