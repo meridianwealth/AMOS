@@ -166,8 +166,21 @@ def _gate_body(live: Path, release_root: Path, prev, prev_id, *, python: str, on
     # base failure. The base is now the previous release's COMMIT, exported
     # beside the candidate onto the SAME data, run in this same call.
     compared = None
+    twin, history = None, None
     if prev and prev.get("commit"):
-        compared = _compared_suite(live, release_root, prev["commit"], python=python, on=on)
+        # F118 / CL-425's suite half (RULED by Hussain, ledger addendum 956):
+        # the compared suite runs in the history-carrying THROWAWAY export the
+        # gates use (the twin), never in the adoptable release, which carries
+        # no .git; the twin is proven the release's own bytes by its manifest
+        # digest, recorded on the release's stamp with the verdict
+        twin, history = _twin_identity(live, release_root, on)
+        compared = _compared_suite(live, twin["root"], prev["commit"], python=python, on=on)
+        compared["twin"] = {k: v for k, v in twin.items() if k != "root"} | {
+            "ran_in": str(twin["root"]), "history": history}
+        if not twin["equal_to_release"]:
+            compared["status"] = "INCOMPARABLE"
+            compared["note"] = ("the twin's manifest digest differs from the release's: the "
+                                "suite did not run on the release's bytes")
         suite = _suite_summary(compared)
         new = [x["item"] for x in compared["regressions"]]
     else:
@@ -182,7 +195,8 @@ def _gate_body(live: Path, release_root: Path, prev, prev_id, *, python: str, on
         head = (LR.stamp(release_root) or {}).get("commit")
         on_d = on or dt.date.today()
         base_commit = (prev or {}).get("commit")
-        where = _hermetic_release(head, on_d, with_artifacts=True) if base_commit else release_root
+        where = (twin["root"] if twin else
+                 _hermetic_release(head, on_d, with_artifacts=True) if base_commit else release_root)
         # F118 / CL-425 (ledger addendum 938): a gate that reads history
         # (`git log`, `git show <old>:path`, ancestry) found no `.git` in the
         # export and read RED - 26 of r20261027-21e165f's 72. The THROWAWAY
@@ -190,8 +204,7 @@ def _gate_body(live: Path, release_root: Path, prev, prev_id, *, python: str, on
         # `git_env.private_clone`), never the candidate, which is what a loop
         # runs; the carry is recorded, and one that failed is recorded and the
         # gates run as before - it can only remove a no-`.git` RED, never add one.
-        history = None
-        if where != release_root:
+        if where != release_root and history is None:
             from adaptive_apex.governance import sealed_suite as SS
             try:
                 history = SS.carry_history(live, where, head)
@@ -217,6 +230,27 @@ def _gate_body(live: Path, release_root: Path, prev, prev_id, *, python: str, on
             "comparison": compared}
 
 
+def _twin_identity(live: Path, release_root: Path, on) -> tuple:
+    """F118 / CL-425 (addendum 956): the history-carrying throwaway export of
+    the release's commit, and its proof of identity - its manifest digest with
+    the carried `.git` left out, against the digest the release's stamp
+    recorded. Returns ({root, manifest_digest, release_manifest_digest,
+    equal_to_release}, the history carry's record)."""
+    from adaptive_apex.governance import sealed_suite as SS
+    st = LR.stamp(release_root) or {}
+    on_d = on or dt.date.today()
+    root = _hermetic_release(st.get("commit"), on_d, with_artifacts=True)
+    try:
+        history = SS.carry_history(live, root, st.get("commit"))
+    except Exception as exc:                        # noqa: BLE001 - recorded, never swallowed silently
+        history = {"error": f"{type(exc).__name__}: {exc}"}
+    man = {k: v for k, v in R.manifest_of(root).items() if not k.startswith(".git/")}
+    digest = R.manifest_digest(man)
+    return ({"root": root, "manifest_digest": digest,
+             "release_manifest_digest": st.get("manifest_digest"),
+             "equal_to_release": digest == st.get("manifest_digest")}, history)
+
+
 def _compared_suite(live: Path, release_root: Path, base_commit: str, *, python: str, on) -> dict:
     """CL-370: the previous release's commit exported beside the candidate,
     its junctions onto the candidate's own data, and both suites run in this
@@ -229,6 +263,17 @@ def _compared_suite(live: Path, release_root: Path, base_commit: str, *, python:
         subprocess.run(["git", "-C", str(live), "rev-parse", "--verify", f"{base_commit}^{{commit}}"],
                        capture_output=True, text=True, check=True, env=_git_env.scrubbed()).stdout.strip(), on_d)
     R.export(live, base_commit, base_dir, on=on_d, link_to=link)
+    # CL-425's suite half: the base side carries ITS commit's history too, so
+    # a history-reading test reads alike on both sides (a function of each
+    # commit, CL-411's argument), and both sides read the twin's estate copy
+    if (Path(release_root) / ".git").exists():
+        from adaptive_apex.governance import sealed_suite as SS
+        try:
+            base_history = SS.carry_history(live, base_dir, base_commit)
+        except Exception as exc:                    # noqa: BLE001 - recorded on the result
+            base_history = {"error": f"{type(exc).__name__}: {exc}"}
+    else:
+        base_history = None
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONIOENCODING="utf-8")
     # the quarantine (R-CL244-12, ruled addendum 869) is read from the
     # CANDIDATE's export, a commit, never a working tree; an entry without a
@@ -238,6 +283,7 @@ def _compared_suite(live: Path, release_root: Path, base_commit: str, *, python:
                           quarantine=q["accepted"])
     out["quarantine"] = q
     out["base_root"] = str(base_dir)
+    out["base_history"] = base_history
     return out
 
 

@@ -165,6 +165,11 @@ def test_the_release_gate_carries_the_comparison_up_by_its_own_word(tmp_path, mo
     from adaptive_apex.governance import release_gates as RG
     monkeypatch.setattr(RG, "gate_release", lambda *a, **k: {"status": "PASS"})
     monkeypatch.setattr(rt, "_hermetic_release", lambda commit, on, with_artifacts=False: tmp_path)
+    # F118 / CL-425's suite half (2026-10-28): a proven twin, so this test stays
+    # about how the comparison's OWN word is carried up
+    monkeypatch.setattr(rt, "_twin_identity", lambda live, root, on: (
+        {"root": tmp_path, "manifest_digest": "d", "release_manifest_digest": "d",
+         "equal_to_release": True}, None))
     asked = {}
 
     def fake(word, regs=()):

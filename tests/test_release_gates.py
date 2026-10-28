@@ -199,7 +199,11 @@ def test_plant_the_gates_never_run_inside_the_candidate_whose_artifacts_are_live
         "status": "PASS", "regressions": [], "collected": {"base": 0, "candidate": 0},
         "runs": {"candidate": {"exit": 0}}, "candidate_outcomes": {}})
     monkeypatch.setattr(rt.LR, "release_state", lambda live: {"current": "r-old"})
-    monkeypatch.setattr(rt.LR, "stamp", lambda p: {"commit": "old" if "r-old" in str(p) else "new"})
+    # F118 / CL-425's suite half (2026-10-28): the suite's twin is proven the
+    # release's bytes by manifest digest; the stub stamp records the digest of
+    # the (empty) twin so the twin reads proven and this test stays about GATES
+    monkeypatch.setattr(rt.LR, "stamp", lambda p: {"commit": "old" if "r-old" in str(p) else "new",
+                                                   "manifest_digest": rt.R.manifest_digest({})})
     herm = tmp_path / "hermetic"
     asked = {}
     monkeypatch.setattr(rt, "_hermetic_release", lambda commit, on, with_artifacts=False:
