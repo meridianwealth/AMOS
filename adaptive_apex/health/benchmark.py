@@ -1167,6 +1167,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-440": "K05",
     # check G attributes a peer's in-window regression to the fold
     "CL-441": "K05",
+    # a ruled mechanism whose input has no producer on any schedule
+    "CL-442": "K14",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
