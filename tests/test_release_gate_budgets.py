@@ -39,7 +39,9 @@ def test_the_nine_named_gates_get_their_declared_budget_and_every_other_gate_the
     # by amos-assistant); the criterion below is unchanged
     # ~~11~~ -> 12, dated 2026-10-28 (session prod-07): mc_f21_commit_route
     # budgeted under the same rule on prod-18's measurement; criterion unchanged
-    assert len(named) == 12
+    # ~~12~~ -> 13, dated 2026-10-28 (session prod-07): mc_cl410_series_clock
+    # budgeted under the same rule on this session's measurement; criterion unchanged
+    assert len(named) == 13
     for g in named:
         assert seen[g] == G.GATE_BUDGETS_S[g] == out[g]["budget_s"] > G.TIMEOUT_S
     assert seen[other] == G.TIMEOUT_S == out[other]["budget_s"]
