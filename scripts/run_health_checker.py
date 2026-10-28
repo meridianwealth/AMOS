@@ -669,6 +669,17 @@ def main() -> int:
     receipts.append(trees_receipt(
         run_on, ".", shadow="HC.governance.bound_trees" in in_shadow))
 
+    # 6zk. F120 / CL-434 (C) (RULED, addendum 954): THIS nightly's own
+    # scheduled task — its limit, and the result of its last COMPLETED run as
+    # the health watcher recorded it between nights (tonight's start has
+    # already overwritten last night's result in the scheduler). A non-zero
+    # result is named; 0x41306 is the cut at the limit. One PowerShell probe
+    # (~1.6 s). The report prints it as the NIGHTLY TASK line. Born in shadow
+    # (H68).
+    from adaptive_apex.health.nightly_task import task_receipt
+    receipts.append(task_receipt(
+        run_on, ".", shadow="HC.nightly.task_result" in in_shadow)[0])
+
     # 7. TIERS (fully-live wiring, 2026-09-07): ARCHITECTURE light every
     # night; H29 rotation attested; heavy-weekly on Sundays or --weekly.
     from adaptive_apex.health.scheduler import (

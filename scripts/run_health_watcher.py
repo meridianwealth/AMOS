@@ -49,6 +49,15 @@ def main() -> int:
         append_cadence("data/health", heartbeat)
     except Exception:            # reporting never breaks the cycle
         pass
+    # F120 / CL-434 (C) (2026-10-28, addendum 954): record the health
+    # nightly's last COMPLETED run and its scheduler result while the task is
+    # idle — the nightly cannot read it itself, because tonight's start
+    # overwrites it. Once per run; never breaks the cycle.
+    try:
+        from adaptive_apex.health.nightly_task import watcher_record
+        watcher_record(".", _dt.datetime.fromtimestamp(now).isoformat(timespec="seconds"))
+    except Exception:
+        pass
 
     if receipts or seeded:
         print(f"{day}: watcher cycle — {len(receipts)} alarm(s)"

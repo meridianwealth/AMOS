@@ -1026,6 +1026,12 @@ def run_full_assurance(run_on: str, root: str = ".",
         lines.append(f"COST DRIFT (measured vs registry): {v9_lines['cost_drift']}")
     if "cost_fidelity" in v9_lines:
         lines.append(f"COST FIDELITY (T2 (c) record): {v9_lines['cost_fidelity']}")
+    # F120 / CL-434 (C), addendum 954: the nightly's own scheduled task, read
+    # from the night's receipt (one reading, never a second one here); its
+    # absence says the question was not asked in this run, never "fine".
+    _nt = [r for r in night if r.question_id == "HC.nightly.task_result"]
+    lines.append("NIGHTLY TASK (CL-434): " + (f"{_nt[-1].outcome} — {_nt[-1].detail}" if _nt
+                                               else "not asked in this run"))
     if "loop_stages" in v9_lines:
         lines.append(f"LOOP LEARNING STAGES (item 14 S3-S5): {v9_lines['loop_stages']}")
     if "protocol_lens" in v9_lines:

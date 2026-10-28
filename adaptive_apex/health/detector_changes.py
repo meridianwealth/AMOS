@@ -1109,6 +1109,33 @@ CHANGES: Tuple[Registered, ...] = (
                                     "the tool - shadow until the first is read "
                                     "on its night"),
         can_shadow=True),
+    Registered(
+        _c("F120", "the nightly's own scheduled-task result",
+           "CL-434 (RULED (A)+(C), addendum 954): the nightly ran past its task's "
+           "one-hour limit and the scheduler recorded every night 0x41306, while "
+           "nothing read the task's result, so a night the scheduler really cut "
+           "would end mid-step with no receipt saying so",
+           "HC.nightly.task_result (AMBER when the last completed run the watcher "
+           "recorded ended non-zero - 0x41306 named as the cut at the limit - or "
+           "when a night between it and tonight's start was never recorded; "
+           "SKIPPED, UNMEASURED, with nothing recorded)"),
+        ("HC.nightly.task_result",), (), 25,
+        (True, "tests/test_nightly_task.py: a recorded 0x41306 reads AMBER naming "
+               "the cut and the limit, any other non-zero result is named, an "
+               "unrecorded night is named; the twin 0x0 reads GREEN and names "
+               "nothing; six planted breakages each RED"),
+        (True, "the live reading of 2026-10-28: limit PT3H (Hussain's act), last "
+               "completed run 02:30:01 ended 0x41306 under the old PT1H limit - "
+               "true, and the night CL-434 was logged on"),
+        (True, "one receipt a night and one PowerShell probe (1.6 s measured); the "
+               "watcher's record is one probe a cycle and one row a night"),
+        adjacent_by_hand=(True, "tests/test_nightly_task.py: every non-zero code "
+                                "planted (0x1, 0x800710E0, 0xC000013A) is named; "
+                                "a running task is never recorded"),
+        prospective_by_hand=(False, "no night after the PT3H limit has yet been "
+                                    "recorded and read - shadow until the first "
+                                    "is read on its night"),
+        can_shadow=True),
 )
 
 
