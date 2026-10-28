@@ -1165,6 +1165,8 @@ FAULT_CLASS: Dict[str, str] = {
     # a named re-opening figure computed on rows its own module says not to
     # read
     "CL-440": "K05",
+    # check G attributes a peer's in-window regression to the fold
+    "CL-441": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
