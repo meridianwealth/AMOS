@@ -41,8 +41,11 @@ PREREG = "data/prospecting/presence_preregistration.md (2026-09-02)"
 #: Outcome prefixes, verbatim from the pre-registration.
 _MISS = ("screen: absent",)
 _HIT_PREFIXES = ("judged:", "pilot:")
+#: "holdout discipline:" since the FOURTH dated section of 2026-10-29, a phase
+#: re-ruling (Hussain, option C, ledger addendum 1000, CL-459): the holdout
+#: judge's refusal to look again is not a look, so it asks no presence question.
 _EXCLUDED_PREFIXES = ("toll gate:", "infeasible window", "no data",
-                      "gate:", "seeded:")
+                      "gate:", "seeded:", "holdout discipline:")
 
 
 class SeedingMisuse(Exception):

@@ -932,8 +932,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "63624ce8fb20072950f3a7b233fc71d4b5a845be"~~   # its pin, struck 2026-10-29 by the F91 / CL-452 fold below
 #: ~~UNFOLDED_CL_BASELINE = 52~~   # 2026-10-29 by the F91 / CL-452 fold (prod-18, ledger addendum 999; CL-452 folded onto L94 CR-HANDOFF-KEY; -1: none arrived) MEASURED with tools/ratchet_pin.py at vault 8798c53 in a shared scratch clone of plain HEAD bb3e2603 plus these lines, counting HEAD's FOLDED_CL_IDS plus "452"
 #: ~~UNFOLDED_CL_VAULT = "8798c53ce1098905d504658f2dd192b9bd271531"~~
-UNFOLDED_CL_BASELINE = 65   # 2026-10-29 by the F44 / CL-454 fold (prod-2f, ledger addendum 1001; -1 +14: CL-454 folded onto L10 CR-GOV-READINGS; arrived CL-458, prod-2f's door row into F121, and CL-459..CL-471, peers' door rows not yet folded) MEASURED with tools/ratchet_pin.py at vault fb5e43c, counting HEAD's FOLDED_CL_IDS plus "454"
-UNFOLDED_CL_VAULT = "fb5e43c12de154536fb31c5d99e621ff0068b5df"
+#: ~~UNFOLDED_CL_BASELINE = 65~~   # 2026-10-29 by the F44 / CL-454 fold (prod-2f, ledger addendum 1001; -1 +14: CL-454 folded onto L10 CR-GOV-READINGS; arrived CL-458, prod-2f's door row into F121, and CL-459..CL-471, peers' door rows not yet folded) MEASURED with tools/ratchet_pin.py at vault fb5e43c, counting HEAD's FOLDED_CL_IDS plus "454"
+#: ~~UNFOLDED_CL_VAULT = "fb5e43c12de154536fb31c5d99e621ff0068b5df"~~   # its pin, struck 2026-10-29 by the F15 / CL-459 fold below
+UNFOLDED_CL_BASELINE = 64   # 2026-10-29 by the F15 / CL-459 fold (prod-f7, ledger addendum 1002; -1 +0: CL-459 folded onto L87 CR-PREMIUM-AND-BUCKET-ROUTE) MEASURED with tools/ratchet_pin.py at vault 5104af2, counting HEAD's FOLDED_CL_IDS plus "459"
+UNFOLDED_CL_VAULT = "5104af2db08c3ef73b9d393b45118957f73e5f55"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1813,6 +1815,7 @@ FOLDED_CL_IDS = frozenset({
     "46",     # L87 CR-PREMIUM-AND-BUCKET-ROUTE - the quota look goes to the least-looked undecided member (F15, addendum 892)
     "74",     # L87 CR-PREMIUM-AND-BUCKET-ROUTE - a premium the sweep finds is nominated on the development window and judged as a hold (F15, addendum 892)
     "75",     # L87 CR-PREMIUM-AND-BUCKET-ROUTE - the bucket verdict, valid at 750 bars from N 6 to 184 (F15, addendum 892)
+    "459",    # L87 CR-PREMIUM-AND-BUCKET-ROUTE - holdout-discipline outcomes excluded from the presence recut by a dated phase re-ruling (F15 / CL-459, prod-f7, 2026-10-29, addendum 1002)
     "396",    # L39 CR-GATES-CAN-FAIL - g4 accounts every held-book member once and names each unmeasured one (F02, ab651c3)
     "408",    # L39 CR-GATES-CAN-FAIL - one serializer persists g4 from every writer; the dead shrunk_pairs read is gone (F02, ab651c3)
     "409",    # L39 CR-GATES-CAN-FAIL - an intraday candidate is folded onto each member's trading day at its ruled close; a 4h/8h one is split exactly first (F02, prod-49, addendum 926)

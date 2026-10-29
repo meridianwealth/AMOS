@@ -97,3 +97,44 @@ def test_legacy_inventory_reads_field_names_only(tmp_path):
     inv = legacy_field_inventory(tmp_path)
     assert set(inv) == {"deflated_t_and_pbo", "return_over_maxdd"}
     assert all(isinstance(v, int) for v in inv.values())  # counts, no values
+
+
+def _counts(records):
+    return {(r.family, r.instrument): (r.n_attempts, r.n_hits, r.present)
+            for r in records}
+
+
+def test_plant_a_holdout_discipline_row_changes_no_count(tmp_path):
+    """CL-459, the FOURTH dated section (addendum 1000, option C): the holdout
+    judge's refusal to look again is EXCLUDED, so a ledger with every
+    decision kind planted on the same cells reads exactly as one without."""
+    from adaptive_apex.research.holdout_discipline import DECISIONS
+    base = [
+        {"cell": "USDJPY.FOREX|value|@4h", "outcome": "judged: FAILED"},
+        {"cell": "USDJPY.FOREX|value|@4h", "outcome": "screen: absent"},
+        {"cell": "SGDCAD.FOREX|trend", "outcome": "pilot: killed"},
+    ]
+    planted = base + [
+        {"cell": cell, "outcome": f"holdout discipline: {d}"}
+        for d in DECISIONS
+        for cell in ("USDJPY.FOREX|value|@4h", "SGDCAD.FOREX|trend",
+                     "AIQUY.US|divergence")]
+    clean = recut_from_bg_progress(_write_ledger(tmp_path, base),
+                                   recut_on="2026-10-29")
+    (tmp_path / "p").mkdir()
+    dirty = recut_from_bg_progress(_write_ledger(tmp_path / "p", planted),
+                                   recut_on="2026-10-29")
+    assert _counts(dirty) == _counts(clean)
+    # a cell whose ONLY rows are holdout refusals gets no record at all
+    assert ("divergence", "AIQUY.US") not in _counts(dirty)
+
+
+def test_twin_the_exclusion_is_that_prefix_only_and_the_vocabulary_still_refuses(tmp_path):
+    """The twin: the re-ruling moved one prefix, nothing else. A kind the
+    file does not name, even one that looks like the holdout judge's, is
+    still refused rather than guessed."""
+    for outcome in ("holdout review: PASS_STANDS", "holdout discipline PASS",
+                    "Holdout discipline: PASS_STANDS"):
+        p = _write_ledger(tmp_path, [{"cell": "X|trend", "outcome": outcome}])
+        with pytest.raises(SeedingMisuse, match="re-registration"):
+            recut_from_bg_progress(p, recut_on="2026-10-29")

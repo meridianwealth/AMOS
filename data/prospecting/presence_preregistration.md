@@ -148,3 +148,48 @@ research and solve this ruling yourself"); ratified on his confirm.
 - Unchanged from the second section: one KC4 trial per attempt, registered
   BEFORE the statistic is computed; embargo respected; never a held-out
   window; presence language only on the record (P-R35).
+
+## Tier-1 recut — PHASE RE-RULING 2026-10-29, FOURTH dated section (holdout-discipline outcomes EXCLUDED)
+
+**A phase re-ruling, KC4-countable, and counted.** Records exist (7,478 recut
+records in the map last written 2026-10-08), so by this file's own first lines this change is
+a phase re-ruling and not a new section written before a record. It is
+**RULED by Hussain, "yes", option (C), ledger addendum 1000 (2026-10-29)**,
+and it is counted in the KC4 pool (`data/trials/kc4_pool.jsonl`) as one
+trial of type `phase re-ruling`, trial id `PHASE-RERULING-PRESENCE-2026-10-29`,
+registered before the recut that applies it and resolved after it.
+
+**What changed in the outcome vocabulary, and only this.** On 2026-10-08 the
+holdout judge (`adaptive_apex/research/holdout_discipline.py`, addendum 649)
+began writing `holdout discipline: <DECISION>` to the tier-1 source, for a
+cell it would not judge again. The vocabulary above does not name that kind,
+so the recut refused it, as written, on every cycle from that day on.
+
+- **Excluded** (no presence question asked), added: `holdout discipline: *`.
+  That covers every member of `holdout_discipline.DECISIONS` that is written
+  (`FAIL_OF_RECORD_STANDS`, `PASS_STANDS`, `UNDECIDABLE`; `RETRY_ALLOWED`,
+  `FIRST_READ`, `PRESAMPLE_RETRY`) and any later member. The grounds: such a
+  row records a REFUSAL TO LOOK AGAIN. The cell's original judgement was
+  counted the day it happened, under `judged: *`. Counting the refusal as
+  an attempt would add a look that never happened.
+- **Attempt, Hit, Miss, the other Excluded kinds, Aggregation, Snapshot**:
+  unchanged.
+- **An outcome kind this file still does not name is still refused**, never
+  guessed. A later new kind is another phase re-ruling.
+
+**Break test, recorded with the ruling (addendum 1000).** Under this rule
+the rebuilt map equals the map as of 2026-10-08 plus the real `judged:` and
+`pilot:` rows since. Under "attempt and hit", up to 405 hits would have been
+added on cells already counted. Measured before the recut was run (grade D,
+`data/loop_state/bg_progress.jsonl` read as labels only):
+
+- The map last written on 2026-10-08 carries snapshot `sha256:0f083ffb3c977555`.
+  That hash is the source file's first 227,419 lines, and the recut over
+  those lines reproduces the frozen map exactly: 7,478 of 7,478
+  (family, instrument) records, attempts and hits equal.
+- The rows after them carry 405 `holdout discipline:` outcomes of three kinds:
+  `FAIL_OF_RECORD_STANDS` (first 2026-10-07), `UNDECIDABLE` and `PASS_STANDS`.
+  No other unnamed kind occurs.
+- With the exclusion, the recut over the whole file equals the frozen map plus
+  those later rows' `screen:`, `judged:` and `pilot:` outcomes: 7,535 records,
+  exactly.

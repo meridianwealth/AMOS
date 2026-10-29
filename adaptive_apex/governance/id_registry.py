@@ -2086,6 +2086,9 @@ CL_DISPOSITION: dict = {
     "46": "CR-PREMIUM-AND-BUCKET-ROUTE",
     "74": "CR-PREMIUM-AND-BUCKET-ROUTE",
     "75": "CR-PREMIUM-AND-BUCKET-ROUTE",
+    # F15 (2026-10-29, prod-f7, addendum 1002): CL-459 FIXED - holdout-discipline
+    # outcomes are excluded from the presence recut by a dated phase re-ruling
+    "459": "CR-PREMIUM-AND-BUCKET-ROUTE",
     # F27 FAULT-INTAKE (2026-10-26, prod-49): CL-380 FOLDED onto L25 - the door's
     # own gate reads GREEN on a healthy door again (RULED option a+, addendum
     # 868); CL-402 FOLDED onto L25 - the door tests' estate is one moment.
