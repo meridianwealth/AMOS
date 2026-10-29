@@ -157,3 +157,22 @@ RULED or RATIFIED by him, and a session's own addendum reverses nothing. It stan
 gap recorded there stands with it: the reader does not check who wrote a line inside a ruled addendum, and the commit
 route's session stamp and the nightly ledger monitor are the backstop, a gap shared with `adopt_authority`.
 R-F121-4..6 remain IN FORCE, AWAITING PRESENTATION.
+
+*Dated note, 2026-10-29 (prod-2f), later the same day:* R-F121-4, R-F121-5 and R-F121-6 are RATIFIED by Hussain, each
+"yes", in ledger addenda 994, 995 and 996, all as built with no code change; all six of F121's provisionals now read
+RATIFIED.
+- 994 is the declared session's order (`session_title`, then the session registry by `session_id`, then
+  `AMOS_SESSION`, with the source named on every row). The registry is undocumented, and that stays a stated limit,
+  not a row.
+- 995 is the kill-by-image reading.
+- 996 is fail-open. Its absence counter, how many shell calls ran while the hook was erroring, is logged through the
+  door as CL-458 into F121 with 996 as its ground. It records and never blocks.
+R-LAW-3's install (the dated note under addendum 942, Hussain "yes") follows the report-only week, on 2026-11-04 or
+after. The prepared managed file settles the note's three points:
+- It adds the deny rules: 18 prefix rules for the forms destructive in any repository (`git stash --all`,
+  `git clean -x`/`-X`, `git worktree remove`, kill by image), plus the managed file's own path. Checkout, switch,
+  reset and restore are left to the hook, because a prefix rule cannot tell the live tree from any other.
+- It scopes both hooks to this estate's trees. A stdlib-only wrapper runs the hook only when the project's `.git`
+  is the live tree's, or points inside it. That was probed True on the live tree and on four worktrees of it, and
+  False on three unrelated folders.
+- It leaves the bypass-permissions lock to Hussain, as his question.
