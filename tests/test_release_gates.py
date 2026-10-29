@@ -368,3 +368,14 @@ def test_the_build_gate_carries_ungated_and_incomplete_up_and_adopt_needs_interi
         assert rt.gate(tmp_path, tmp_path, python="py", run_tests=True)["status"] == word
     monkeypatch.setattr(RG, "gate_release", lambda *a, **k: {"status": "NONE"})
     assert rt.gate(tmp_path, tmp_path, python="py", run_tests=True)["status"] == "PASS"
+
+
+def test_plant_a_gate_exiting_the_harness_code_reads_error_and_any_other_failure_still_red(tmp_path):
+    """F118 / CL-449: only `HARNESS_ERROR_RC` reads ERROR; a crash (exit 1)
+    and every other non-zero code keep reading RED."""
+    for code, want in ((G.HARNESS_ERROR_RC, G.ERROR), (1, G.RED), (2, G.RED), (128, G.RED)):
+        gate = tmp_path / f"mc_exit_{code}.py"
+        gate.write_text(f"import sys\nprint('cause here')\nsys.exit({code})\n", encoding="utf-8")
+        r = G._default_runner([sys.executable, str(gate)], str(tmp_path), 60)
+        assert r["rc"] == code and G.read_run(r) == want and "cause here" in r["tail"], (code, r)
+    assert G.ERROR in G.FAILING

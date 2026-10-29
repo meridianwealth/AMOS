@@ -66,6 +66,7 @@ from adaptive_apex.governance import gate_report            # noqa: E402
 from adaptive_apex.governance import live_root as LR        # noqa: E402
 from adaptive_apex.governance import path_inventory as PI   # noqa: E402
 from adaptive_apex.governance import release as R           # noqa: E402
+from adaptive_apex.governance import release_gates as RG    # noqa: E402
 
 #: The record of the first form (E, T, N, M) is `mc_cl244_release_model_2026-10-17`;
 #: W (ruling 3) was added the same day and its run is its own dated record (CL-205:
@@ -125,8 +126,28 @@ def _rm(path: pathlib.Path) -> None:
     shutil.rmtree(path, onexc=onexc)
 
 
+class HarnessFailed(RuntimeError):
+    """F118 / CL-449: git failed in the gate's OWN scratch repository, so no
+    check was evaluated. `main` prints the cause and exits
+    `release_gates.HARNESS_ERROR_RC`, which the release reader reads ERROR,
+    never RED; before this a `git add -A` exiting 128 raised with git's stderr
+    dropped and the close read the crash as a RED release model."""
+
+
+def _git_run(repo, args, *, text):
+    r = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=text, env=git_env.scrubbed())
+    if r.returncode:
+        err = r.stderr if text else r.stderr.decode("utf-8", errors="replace")
+        raise HarnessFailed(f"git {' '.join(map(str, args))} in {repo} exited {r.returncode}: {err.strip()}")
+    return r.stdout
+
+
 def _git(repo, *args):
-    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, check=True, env=git_env.scrubbed()).stdout
+    return _git_run(repo, args, text=True)
+
+
+def _git_bytes(repo, *args):
+    return _git_run(repo, args, text=False)
 
 
 def _random_repo(rng: random.Random, base: pathlib.Path):
@@ -157,8 +178,7 @@ def _random_repo(rng: random.Random, base: pathlib.Path):
     # the committed bytes (what git holds, after autocrlf's conversion on add)
     committed = {}
     for name in files:
-        committed[name] = subprocess.run(["git", "-C", str(live), "cat-file", "-p", f"{sha}:{name}"],
-                                         capture_output=True, check=True, env=git_env.scrubbed()).stdout
+        committed[name] = _git_bytes(live, "cat-file", "-p", f"{sha}:{name}")
     # dirty the working copy: edit some, add an untracked file, a live store, a secret
     dirty = rng.sample(sorted(files), k=min(len(files), rng.randrange(1, 4)))
     for name in dirty:
@@ -194,8 +214,7 @@ def _planted_exporter(kind):
     def archive_crlf(live, commit, dest, *, on, link_to=None):
         dest = pathlib.Path(dest)
         dest.mkdir(parents=True)
-        tar = subprocess.run(["git", "-C", str(live), "archive", "--format=tar", commit],
-                             capture_output=True, check=True, env=git_env.scrubbed()).stdout
+        tar = _git_bytes(live, "archive", "--format=tar", commit)
         import io
         import tarfile
         with tarfile.open(fileobj=io.BytesIO(tar), mode="r:") as tf:
@@ -485,6 +504,14 @@ def run(plant=None) -> dict:
 
 
 def main(argv=None) -> int:
+    try:
+        return _main(argv)
+    except HarnessFailed as exc:            # CL-449: no check ran, so no verdict and no record
+        print(f"VERDICT ERROR: the gate's own harness failed before any check ran: {exc}")
+        return RG.HARNESS_ERROR_RC
+
+
+def _main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--plant", choices=PLANTS)
     ap.add_argument("--all-plants", action="store_true")

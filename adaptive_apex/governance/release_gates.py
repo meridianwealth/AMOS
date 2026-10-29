@@ -38,6 +38,11 @@ WHAT A RUN READS.
   TIMEOUT     no exit within `TIMEOUT_S` (900 s, `tools/r24_run_gates.py`'s
               own default for the same population).
   ERROR       could not be started.
+              *(Dated note, 2026-10-29, F118 / CL-449, session prod-07: also
+              exit `HARNESS_ERROR_RC`, the one code a gate returns when its OWN
+              harness failed before any check was evaluated, with the cause
+              printed. Every other non-zero exit, an uncaught exception
+              included, still reads RED; ERROR is in `FAILING` like RED.)*
   NO_SIGNAL   not run: the gate has no `exit(main())` or every `return` in its
               `main` is a literal 0 or None, so its exit code says nothing
               (40 of 277 on 2026-10-20). Named, never a pass.
@@ -150,6 +155,10 @@ NO_SIGNAL, NEEDS_ARGS = "NO_SIGNAL", "NEEDS_ARGS"
 STATE = "STATE"
 GATE_STATE_MANIFEST = "scripts/gate_state_manifest.json"
 FAILING = frozenset({RED, TIMEOUT, ERROR})
+#: F118 / CL-449: the exit a gate returns when its own harness (a scratch
+#: repository, a temp tree) failed before any check ran; read as ERROR, never
+#: RED. 70 is sysexits EX_SOFTWARE, and no gate returned it on 2026-10-29.
+HARNESS_ERROR_RC = 70
 KNOWN = frozenset({GREEN, RED, TIMEOUT, ERROR, NO_SIGNAL, NEEDS_ARGS})
 #: The reading's words (CL-365 / CL-366). Only PASS and NONE adopt plainly.
 PASS, FAIL, INCOMPLETE, UNGATED, NONE = "PASS", "FAIL", "INCOMPLETE", "UNGATED", "NONE"
@@ -378,7 +387,7 @@ def _default_runner(argv: Sequence[str], cwd: str, timeout: int) -> dict:
 def read_run(r: dict) -> str:
     if r.get("rc") is None:
         return TIMEOUT
-    if r.get("rc") == "error":
+    if r.get("rc") == "error" or r.get("rc") == HARNESS_ERROR_RC:
         return ERROR
     return GREEN if r["rc"] == 0 else RED
 
