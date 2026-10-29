@@ -93246,3 +93246,44 @@ LEFTOVERS: no reader turns the fabric's own `presence_refresh_error` row into a 
 RULINGS: CL-459 RULED by Hussain, *"yes"*, option C (addendum 1000), built here; none self-resolved.
 SUITE: before and after in the dated note below.
 FILES: data/prospecting/presence_preregistration.md; adaptive_apex/prospecting/presence_seeding.py; tests/test_presence_seeding.py; research/R-CL459-presence-holdout-exclusion.md; adaptive_apex/governance/id_registry.py; tests/test_one_register.py; MILESTONE_LEDGER.md (this addendum).
+
+## Addendum 1003 — F121 `AGENT-LAW-HOOKS`: CL-458 FIXED and folded onto L92 `CR-AGENT-LAW-HOOKS` — **the absence counter of addendum 996: each shell call the PreToolUse hook raises on is one `shell_hook_error` row, so a broken hook reads as N unjudged calls, named at the next session start, and never as a quiet day** (session adaptive-apex-oneclick-prod-2f; F121 handed by amos-assistant, wiring confirmed by Hussain at this terminal; 2026-10-29)
+
+**The gap, named before the build (R3).** CL-458, ruled into F121 by addendum 996 (R-F121-6 RATIFIED, "yes"). The hook fails open: `main`'s bare `except Exception: return 0` wrote nothing. Claude Code records no transcript attachment for a PreToolUse run that prints nothing, which the live probe of 2026-10-28 measured. So a day on which the hook raised on every call read exactly like a day on which no session broke a rule.
+
+**What the mechanism does that the check does not require.** Addendum 996 asks for a count. The build also:
+- says WHICH failure, by exception type;
+- tells the next session the same day, through the session-start line, without waiting for the nightly;
+- keeps the count out of the sanction ladder by construction: a different kind, which `read_rows` never returns.
+
+**Built.**
+- `adaptive_apex/governance/shell_law.py`: `HOOK_ERROR_KIND`, `hook_error_row` (the time, the exception TYPE, the tool and the session id, never the command or the exception's message) and `read_hook_errors`.
+- `tools/hooks/pre_tool_use.py`: `count_error`, called from `main`'s except. It appends one row to the shell law's own record through `locked_append` and swallows its own failure. The clock is read once in `main` and threaded.
+- `tools/hooks/session_start.py`: `hook_errors_line`. `compose` takes `now`, and `main` reads the clock once and threads it.
+- `tools/agent_law.py`: `errors [--since]` lists the count per day.
+
+**Simulated.** `scripts/mc_f121_agent_law.py` gains I9, fixed before its first run: a call the hook raises on exits 0 and leaves exactly ONE counter row, with no secret from the command and counted by no rung; a judged call leaves none.
+- Two plants were added: `counter_silent` (the code before CL-458) and `error_as_refusal`.
+- GREEN, 9 of 9 invariants, at seeds 20261028 and 121 and at fresh seed 291029.
+- Both plants turn I9 RED (39 of 100 broken calls missed). Every earlier plant still turns its own invariant RED.
+- The run record was written by the gate's own `write_record`.
+
+**Live probe, 2026-10-29.** Non-JSON input piped to the real hook exited 0 and wrote one `JSONDecodeError` row; `tools/agent_law.py errors` listed it, and the session-start hook printed `SHELL HOOK FAILING: 1 shell call(s) on 2026-10-29 ran UNJUDGED`. That row is the probe's, not a fault. Sessions starting on 2026-10-29 will see the line.
+
+**Tests.**
+- `tests/test_shell_law.py`, `tests/test_agent_law.py` and `tests/test_session_start_hook.py`: 87 collected and 87 passed before, 92 and 92 after.
+- The fail-open test now asserts the call is counted, through a stub, so it never writes the live record.
+- New tests: the failing hook counted and let through; one row with no command; the twin, where an unwritable record never raises; the session-start line; and the quiet-day twin.
+- With the sanction ladder and the artifact and git-env censuses: 141 collected, 141 passed.
+
+**Fold.**
+- CL-458: Status ~~OPEN~~ FIXED 2026-10-29, folded onto L92 `CR-AGENT-LAW-HOOKS` (vault 7dd1f819, a HEAD-plus-mine blob of the one cell).
+- `CL_DISPOSITION["458"] = "CR-AGENT-LAW-HOOKS"`; `FOLDED_CL_IDS` gains "458".
+- The ratchet is re-measured with `tools/ratchet_pin.py` at the commit that lands these lines (63, measured at vault 5104af2: CL-458 left, none arrived).
+- Commits: repo be9aaefa (the build, the gate, the tests and the research note's dated line) and 7502caa8 (the register lines); vault 7dd1f819 (the row) and 997b9195 (the row's addendum number struck from 1002 to 1003: 1002 is prod-f7's CL-459 fold, landed while this one waited on the register claim).
+- No git worktree was created or removed by this fold (ARCH-06 §28.F(iv)).
+
+LEFTOVERS: a hook that cannot import the library, or whose interpreter does not start, counts nothing — `LIMIT — the nightly and the sandbox stay the backstop (addendum 980)`
+
+RULINGS: none asked and none self-resolved.
+FILES: `adaptive_apex/governance/shell_law.py`, `tools/hooks/pre_tool_use.py`, `tools/hooks/session_start.py`, `tools/agent_law.py`, `scripts/mc_f121_agent_law.py`, `tests/test_shell_law.py`, `tests/test_session_start_hook.py`, `research/R-F121-agent-law-hooks.md`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `MILESTONE_LEDGER.md` (this addendum).
