@@ -1182,6 +1182,10 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-447": "K09",
     # a ruled build with no row (addendum 943), opened from the ruling
     "CL-448": "K09",
+    # the gate's own run (no verdict written, a harness error) and the close's
+    # reading (RED at head) disagree about what happened; the same bytes read
+    # GREEN serially
+    "CL-449": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
