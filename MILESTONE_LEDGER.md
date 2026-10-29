@@ -92852,3 +92852,37 @@ RULINGS: the mc_cl216 recurrence RULED by Hussain, *"yes"* (option B: the gate r
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
 
 *Dated note, 2026-10-29 (amos-assistant; the item form of addendum 791): ADD-988 ANCHORED TO CL-455 — prod-e0 wrote the drafted recurrence fault through the door as CL-455 (3052f518; F10-LOOP-COST-INPUT, K05) minutes before this ruling reached it; CL-455's needs_ruling is resolved by this addendum, option (B).*
+
+## Addendum 989 — F118 CL-423 option (C) BUILT: each budgeted gate's budget is three times its recorded measurement, with the measurement and its date on the entry, and the budgeted gates run under a cross-session cap of two slots taken in the gate runner (session adaptive-apex-oneclick-prod-07; 2026-10-29)
+
+**What was ruled.** Addendum 984: CL-423 option (C), Hussain's *"yes"*. This addendum builds it under F118; it changes no check's criterion beyond the multiple the ruling itself moved.
+
+**What was built** (`adaptive_apex/governance/release_gates.py`, and the slot primitive in its own module `adaptive_apex/governance/gate_slots.py`, which `release_gates` re-exports):
+1. `GATE_BUDGETS_S` — each of the fourteen entries is now `math.ceil(3 x measured)`, and each line carries the measurement and the date it was recorded (`# measured 2739.4 s, recorded 2026-10-28` and so on; `mc_cl415_sibling_identity` recorded 2026-10-29). `BUDGET_MULTIPLE = 3`. No measurement changed. `TIMEOUT_S` stays 900 s for every other gate, and a gate past its budget still reads TIMEOUT, which FAILS.
+2. `gate_slot(directory, cap=2)` (in `adaptive_apex/governance/gate_slots.py`) — a cross-session counting slot. It sits in its own module because the record-writer census reads every open-for-write in a source that names the records folder as a record site, and `release_gates` names it; the lock files take no write, since an empty file locks. Each slot is an exclusive OS lock on one byte of its own lock file, the estate's primitive from `adaptive_apex/governance/locked_append.py`. So the OS frees a slot when its holder dies, crash included, and two handles in one process conflict too. `BUDGETED_CONCURRENCY = 2`, as ruled. The poll interval, `SLOT_POLL_S = 2.0`, was chosen a priori: the shortest budgeted gate runs about 14 minutes.
+3. `slot_dir()` — the slots live BESIDE the live tree, in the `gate-slots` folder of the live tree's parent, under the live tree's own name. They sit outside every repository, so no store is born under `data/`. Every session, worktree and release export resolves the same live tree through `adaptive_apex/governance/live_root.py`, so all of them take the same two slots.
+4. `run_gates` — a budgeted gate runs only while it holds a slot, and records `slot` and `slot_wait_s` on its result. The default runner always takes slots. An injected runner takes them only when `slots=` is passed, the same test seam as `attr_f`. The release build (`gate_release`), the hand-off close's two sides and CL-441's attribution all reach the gates through `run_gates`, so they share the cap.
+
+**One reading of mine, stated (provisional, CL-105).** Option (A) as presented said the budgeted gates run "after the default pool". The Reading line of addendum 984 does not say "after", and this build runs them BESIDE it. Within one run the budgeted gates get their own pool of at most two workers and the other gates share the rest, so the total stays `WORKERS` (four), as before. The break test is `test_plant_a_budgeted_gate_waits_while_another_process_holds_both_slots`: while another process holds both slots, the plain gates finish and the budgeted gate waits. Running them "after" would add every budgeted gate's runtime to the end of the run and lower no load. Reverting is one change to `run_gates`'s pool split.
+
+**Tests.**
+- `tests/test_release_gate_budgets.py`: before the edit, 3 collected / 3 passed; after, 8 collected / 8 passed.
+- `test_each_budget_is_twice_its_dated_measurement_rounded_up` was re-pointed, by function identity, to `..._three_times_...`, with a dated note citing addendum 984. It now also reads each entry's recorded date.
+- Five tests were added:
+  - two runs sharing one slot folder never run more than two budgeted gates, and they do reach two;
+  - with no `slots`, no slot is taken;
+  - another PROCESS holding both slots makes the budgeted gate wait, and the plain gates do not;
+  - a killed holder frees its slot;
+  - the default slot folder sits beside the live tree.
+- Against HEAD 5c6827bc's module, swapped in, 5 of the 8 fail. The seam twin and the two older tests pass, as they should.
+- Tests importing `release_gates` or `handoff_check`, plus the write-site, git_env, artifact-record, census-reach, capability-inventory and import-closure tests: 491 collected / 491 passed.
+- Gates this change selects, all GREEN on this code: `scripts/mc_cl244_release_model.py`, `scripts/mc_cl365_366_release_reading.py`, `scripts/mc_cl388_row_move.py`, `scripts/mc_cl400_live_store_head.py` and `scripts/mc_f91_session_accountability.py`.
+
+**Not re-measured.** The release build running at this addendum, from dad86005, started before this code existed, so it runs the old twice-budgets with no cap.
+
+LEFTOVERS: the factor three is a ceiling read from two loaded measurements — `LIMIT — the first TIMEOUT under a three-times budget re-opens CL-423`
+LEFTOVERS: the cap governs the budgeted gates' own load only — `LIMIT — suites and builds running beside the gates are outside it`
+LEFTOVERS: a gate's budget is never widened to pass a particular run — `LIMIT — stated by addendum 984, carried`
+
+RULINGS: none new (CL-423 RULED in addendum 984); one reading self-resolved and provisional: the budgeted pool runs beside the default pool, not after it (sent to amos-assistant with its break test).
+FILES: adaptive_apex/governance/release_gates.py; adaptive_apex/governance/gate_slots.py; tests/test_release_gate_budgets.py; MILESTONE_LEDGER.md (this addendum).

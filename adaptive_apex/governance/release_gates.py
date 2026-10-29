@@ -103,6 +103,8 @@ from pathlib import Path
 from typing import Callable, Dict, Iterable, List, Optional, Sequence, Set
 
 from adaptive_apex.governance import git_env, repo_watch
+# CL-423 (C): the cross-session slots, in their own module
+from adaptive_apex.governance.gate_slots import gate_slot, slot_dir  # noqa: F401
 
 GATE_GLOB = "mc_*.py"
 HARNESS = frozenset({"adaptive_apex/governance/gate_report.py"})
@@ -134,22 +136,41 @@ WORKERS = 4
 # limit on HEAD 77ae5af5's code in a hermetic estate copy, GREEN (4 seeds, 20 of
 # 20 plants RED, live leg RAN), 2113.5 s, while two of this session's solo gate
 # timings and a peer's hand-off close ran beside it.
+# F118 / CL-423 option (C) (RULED by Hussain under load, ledger addendum 984,
+# 2026-10-29; built by session prod-07): each budget is THREE times its recorded
+# measurement, rounded up, and the measurement and its date stay on the entry.
+# The budgeted gates run at most `BUDGETED_CONCURRENCY` at a time ACROSS
+# sessions (`gate_slot`, taken in `run_gates`, so a release build and a
+# hand-off close share it); every other gate keeps TIMEOUT_S, and a TIMEOUT
+# still FAILS. Three is a ceiling from loaded measurements (some ran beside
+# other work): the first TIMEOUT under a three-times budget re-opens CL-423.
+# A budget is never widened to pass one run.
+#: the first measurement day; each entry now carries its own date
 GATE_BUDGETS_MEASURED_ON = "2026-10-28"
+#: CL-423 (C): the multiple of the recorded measurement each budget is
+BUDGET_MULTIPLE = 3
+#: CL-423 (C): at most this many BUDGETED gates run at once, across sessions.
+#: The cap governs the gates' own load only: suites and builds beside them are
+#: outside it.
+BUDGETED_CONCURRENCY = 2
+#: seconds between attempts to take a free slot (chosen a priori: the shortest
+#: budgeted gate ran about 14 minutes, so a 2 s poll adds nothing material)
+SLOT_POLL_S = 2.0
 GATE_BUDGETS_S = {
-    "scripts/mc_adopt_under_cooldown.py": 5479,     # measured 2739.4 s
-    "scripts/mc_cl172_retire_option.py": 7331,      # measured 3665.2 s
-    "scripts/mc_cl242_sitting_reach.py": 2043,     # measured 1021.4 s
-    "scripts/mc_cl410_series_clock.py": 8748,      # measured 4374 s
-    "scripts/mc_cl415_sibling_identity.py": 4227,  # measured 2113.5 s
-    "scripts/mc_executor.py": 2233,                 # measured 1116.1 s
-    "scripts/mc_f102_averaged_trading.py": 8670,    # measured 4334.8 s
-    "scripts/mc_f12_station.py": 6285,              # measured 3142.1 s
-    "scripts/mc_f13_breadth.py": 2028,              # measured 1013.7 s
-    "scripts/mc_f21_commit_route.py": 1734,         # measured 867 s
-    "scripts/mc_f29_restated_caches.py": 4225,      # measured 2112.2 s
-    "scripts/mc_f46_register_shape.py": 2145,       # measured 1072.5 s
-    "scripts/mc_f56_done_credit.py": 3796,         # measured 1898.0 s
-    "scripts/mc_hunt_by_shape.py": 3447,            # measured 1723.3 s
+    "scripts/mc_adopt_under_cooldown.py": 8219,     # measured 2739.4 s, recorded 2026-10-28
+    "scripts/mc_cl172_retire_option.py": 10996,     # measured 3665.2 s, recorded 2026-10-28
+    "scripts/mc_cl242_sitting_reach.py": 3065,      # measured 1021.4 s, recorded 2026-10-28
+    "scripts/mc_cl410_series_clock.py": 13122,      # measured 4374 s, recorded 2026-10-28
+    "scripts/mc_cl415_sibling_identity.py": 6341,   # measured 2113.5 s, recorded 2026-10-29
+    "scripts/mc_executor.py": 3349,                 # measured 1116.1 s, recorded 2026-10-28
+    "scripts/mc_f102_averaged_trading.py": 13005,   # measured 4334.8 s, recorded 2026-10-28
+    "scripts/mc_f12_station.py": 9427,              # measured 3142.1 s, recorded 2026-10-28
+    "scripts/mc_f13_breadth.py": 3042,              # measured 1013.7 s, recorded 2026-10-28
+    "scripts/mc_f21_commit_route.py": 2601,         # measured 867 s, recorded 2026-10-28
+    "scripts/mc_f29_restated_caches.py": 6337,      # measured 2112.2 s, recorded 2026-10-28
+    "scripts/mc_f46_register_shape.py": 3218,       # measured 1072.5 s, recorded 2026-10-28
+    "scripts/mc_f56_done_credit.py": 5694,          # measured 1898.0 s, recorded 2026-10-28
+    "scripts/mc_hunt_by_shape.py": 5170,            # measured 1723.3 s, recorded 2026-10-28
 }
 DATE_FLAGS = ("--run-on", "--recorded-on", "--on", "--as-of")
 
@@ -400,9 +421,19 @@ def read_run(r: dict) -> str:
 
 
 def run_gates(release_root: Path, selection: dict, *, python: str, on: str,
-              runner: Optional[Callable] = None, timeout: int = TIMEOUT_S, workers: int = WORKERS) -> dict:
-    """Run each selected gate INSIDE the release and read the result."""
+              runner: Optional[Callable] = None, timeout: int = TIMEOUT_S, workers: int = WORKERS,
+              slots=None, cap: int = BUDGETED_CONCURRENCY) -> dict:
+    """Run each selected gate INSIDE the release and read the result.
+
+    CL-423 (C): a BUDGETED gate runs only while it holds a cross-session slot
+    (`gate_slot` in `slots`, default `slot_dir()`), and the budgeted gates
+    have their own pool of at most `cap` workers, so a budgeted gate waiting
+    for a slot never holds up the other gates; the total stays `workers`.
+    With an injected `runner` and no `slots`, no slot is taken (a test seam,
+    like `attr_f`)."""
     run = runner or _default_runner
+    if slots is None and runner is None:
+        slots = slot_dir()
     results: Dict[str, dict] = {}
     todo = []
     for g, why in selection["gates"].items():
@@ -422,13 +453,34 @@ def run_gates(release_root: Path, selection: dict, *, python: str, on: str,
     def one(item):
         g, argv, why = item
         budget = GATE_BUDGETS_S.get(g, timeout)     # CL-423: the declared budget, else the default
-        r = run(argv, str(release_root), budget)
+        extra = {}
+        if g in GATE_BUDGETS_S and slots is not None:
+            t0 = time.monotonic()
+            with gate_slot(slots, cap=cap, label=g, poll=SLOT_POLL_S) as slot:
+                extra = {"slot": slot, "slot_wait_s": round(time.monotonic() - t0, 1)}
+                r = run(argv, str(release_root), budget)
+        else:
+            r = run(argv, str(release_root), budget)
         return g, {"verdict": read_run(r), "argv": argv[1:], "selected_for": why,
-                   "budget_s": budget, **r}
+                   "budget_s": budget, **extra, **r}
 
-    with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
-        for g, res in ex.map(one, todo):
-            results[g] = res
+    budgeted = [t for t in todo if t[0] in GATE_BUDGETS_S]
+    plain = [t for t in todo if t[0] not in GATE_BUDGETS_S]
+    workers = max(1, workers)
+    if budgeted and plain and workers > 1:
+        # CL-423 (C): the budgeted gates' own pool; the rest share what is left
+        nb = max(1, min(cap, workers - 1, len(budgeted)))
+        with ThreadPoolExecutor(max_workers=nb) as eb, \
+                ThreadPoolExecutor(max_workers=workers - nb) as ep:
+            futs = [eb.submit(one, t) for t in budgeted] + [ep.submit(one, t) for t in plain]
+            for f in futs:
+                g, res = f.result()
+                results[g] = res
+    else:
+        n = min(workers, max(1, cap)) if budgeted else workers
+        with ThreadPoolExecutor(max_workers=n) as ex:
+            for g, res in ex.map(one, todo):
+                results[g] = res
     return dict(sorted(results.items()))
 
 
