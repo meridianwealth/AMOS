@@ -60,7 +60,7 @@ def test_a_vendor_spelling_never_inherits_the_venue_pairs_decision():
 
 def test_the_decision_names_the_bound_that_decided_it():
     why = ke.walk_decision("SOL-USD")["why"]
-    assert "0.0000" in why and "n 147" in why and "addendum 965" in why
+    assert "0.0000" in why and "n 152" in why and "addendum 965" in why
     assert "floor, not a measurement" in why
 
 
@@ -70,7 +70,7 @@ def test_a_P3_instrument_is_charged_the_touch_plus_half_the_walk():
     rt, note = cl.block_round_trip(_touch_block("ETH-USD"), "crypto", as_of=AS_OF)
     assert rt == pytest.approx((TOUCH_BPS + 0.5 * WALK_5K) / 1e4, abs=1e-15)
     assert "PLUS 0.5 of the one-read buy-side walk" in note
-    assert "0.6619" in note and "addendum 965" in note
+    assert "0.6955" in note and "addendum 965" in note
 
 
 def test_BTC_is_charged_P3_not_the_P2_its_rule_now_reads():

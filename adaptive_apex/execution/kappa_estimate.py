@@ -379,7 +379,10 @@ WALK_DESIGN_FRACTION = {"P1": 0.0, "P3": 0.5, "P2": 1.0}
 #: never follows the live store: the pooled bound moved from 0.8814 to 0.832
 #: in one day, so the decision is re-run deliberately and re-declared here by
 #: a dated commit, the way a registry schedule changes.
-WALK_CHARGE_RUN_ON = "2026-10-28"
+#: Re-declared 2026-10-29 at the CL-455 pin (the gate reads the store as of
+#: `KAPPA_AS_OF` in `scripts/mc_cl216_cost_notional_basis.py`; the two move
+#: together, by one dated act). Was 2026-10-28.
+WALK_CHARGE_RUN_ON = "2026-10-29"
 WALK_CHARGE_SEED = 20261015
 
 #: CL-433, RULED by Hussain — ledger addendum 965 and its dated note of
@@ -402,6 +405,14 @@ WALK_CHARGE_SEED = 20261015
 #:   9 of 9; gate GREEN 10 of 10, sha1 c89c4d5d04cb). The tier is unchanged;
 #:   BTC's own `run_on` dates its reading, the other pairs' stay at
 #:   `WALK_CHARGE_RUN_ON`.
+#:   ~~BTC's own `run_on`~~ (struck 2026-10-29, same day: the whole table is
+#:   now read at 2026-10-29, so BTC's key was dropped and `run_on` stays only
+#:   as the reader's fallback.)
+#: RE-DECLARED 2026-10-29 (Hussain, in session to prod-e0, "i want you to
+#: finish it"): ETH-USD and SOL-USD at the same pin. Store as of 2026-10-29:
+#: 38,304 rows, 740 clean. Re-run tiers unchanged: ETH P3 (P2 break worlds
+#: 106 of 108, P3 36 of 36), SOL P1 (P2 break 122 of 180, P3 50 of 54); gate
+#: GREEN, sha1 cd9f5ff55d8f.
 #: * ETH-USD: P3 (P2 fails 2 of 54 break worlds, worst keep 0.9496; P3 27 of 27).
 #: * SOL-USD: P1, with its bound beside it. STATED LIMIT: 46% of SOL's clean
 #:   runs read kappa < 0.05, so its median sits on the boundary of a bimodal
@@ -411,12 +422,11 @@ WALK_CHARGE_SEED = 20261015
 #: Every other instrument: no bound (ALGO 2 runs, PAXG 1), P1.
 WALK_CHARGE: Dict[str, dict] = {
     "BTC-USD": {"design": "P3", "n": 302, "median": 1.1246, "lower95": 1.02483,
-                "run_on": "2026-10-29",
                 "rule_reads": "P2", "ruled": "P3 pending: the rule's P2 on its "
                 "registered break world 1.0249 is presented, not applied"},
-    "ETH-USD": {"design": "P3", "n": 272, "median": 0.7778, "lower95": 0.66185,
+    "ETH-USD": {"design": "P3", "n": 283, "median": 0.8054, "lower95": 0.69554,
                 "rule_reads": "P3", "ruled": "P3"},
-    "SOL-USD": {"design": "P1", "n": 147, "median": 0.3189, "lower95": 0.0,
+    "SOL-USD": {"design": "P1", "n": 152, "median": 0.3104, "lower95": 0.0,
                 "rule_reads": "P1", "ruled": "P1, its bound 0.0 stated: a "
                 "floor, not a measurement of SOL's cost"},
 }
