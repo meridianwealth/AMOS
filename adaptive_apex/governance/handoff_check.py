@@ -1095,7 +1095,8 @@ def _run_note(h: Optional[dict], b: Optional[dict]) -> str:
 
 def read_fold_gates(selected: Iterable[str], head: Dict[str, dict], base: Dict[str, dict],
                     rows: Dict[str, str],
-                    accepted: Optional[Dict[str, Tuple[str, Optional[int]]]] = None
+                    accepted: Optional[Dict[str, Tuple[str, Optional[int]]]] = None,
+                    attribution: Optional[Dict[str, dict]] = None
                     ) -> Tuple[bool, str, dict]:
     """The ruled reading. A gate absent at base (new in the fold) is read at
     head alone. Never a pass on a gate whose head result is missing. A RED
@@ -1107,11 +1108,19 @@ def read_fold_gates(selected: Iterable[str], head: Dict[str, dict], base: Dict[s
     line now ends with each side's budget, seconds and exit code, and the
     detail keeps every selected gate's run under `runs` (`RUN_KEYS` and the
     tail's last `RUN_TAIL_CHARS`), so a TIMEOUT says which limit it ran out
-    after the run is gone. The reading itself is unchanged.)*"""
+    after the run is gone. The reading itself is unchanged.)*
+
+    *(Dated note, 2026-10-29, F118 / CL-441, session prod-07: a gate failing at
+    the head and passing at the window's base is the fold's own regression
+    only if `attribution` says so. `NOT_FOLD` (no fold commit turns it
+    failing against its own parent) moves it to `peer`, named and not
+    blocking. `FOLD`, `UNATTRIBUTED` or no attribution keeps it blocking, with
+    the attribution written on its line.)*"""
     from adaptive_apex.governance import release_gates as RG
     selected = sorted(selected)
     accepted = accepted or {}
-    blocks, named, ok, under, stale, unresolved = [], [], [], [], [], []
+    attribution = attribution or {}
+    blocks, named, ok, under, stale, unresolved, peer = [], [], [], [], [], [], []
     for g in selected:
         h = (head.get(g) or {}).get("verdict")
         b = (base.get(g) or {}).get("verdict")
@@ -1133,23 +1142,107 @@ def read_fold_gates(selected: Iterable[str], head: Dict[str, dict], base: Dict[s
         elif b in RG.FAILING and not absent_at_base:
             fid = _owning_fault(g, rows)
             named.append(f"{g} ({h} at base and head; {fid or 'NO fault row names it'})")
+        elif (attribution.get(g) or {}).get("verdict") == NOT_FOLD:
+            fid = _owning_fault(g, rows)
+            peer.append(f"{g} ({h} at the fold's head, {b} at its base; no fold commit turns it "
+                        f"failing against its own parent: {_attr_note(attribution[g])}; "
+                        f"{fid or 'NO fault row names it'})")
         else:
             at_base = "new in the fold" if absent_at_base or b is None else b
-            blocks.append(f"{g}: {h} at the fold's head, {at_base} at its base")
-        for lst in (blocks, named, under):           # CL-450: the failing line carries its run
+            att = attribution.get(g)
+            blocks.append(f"{g}: {h} at the fold's head, {at_base} at its base"
+                          + (f" ({att['verdict']}: {_attr_note(att)})" if att else ""))
+        for lst in (blocks, named, under, peer):     # CL-450: the failing line carries its run
             if lst and lst[-1].startswith(g) and h in RG.FAILING:
                 lst[-1] += _run_note(head.get(g), base.get(g))
-    detail = {"blocks": blocks, "named": named, "green": ok, "accepted": under,
+    detail = {"blocks": blocks, "named": named, "green": ok, "accepted": under, "peer": peer,
+              "attribution": attribution,
               "stale_accepted": stale, "unresolved_accepted": unresolved,
               "runs": {g: {"head": _run_record(head.get(g)), "base": _run_record(base.get(g))}
                        for g in selected}}
     why = (f"{len(ok)} of {len(selected)} selected gate(s) pass at the fold's head"
            + (f"; RED before the fold, named: {'; '.join(named)}" if named else "")
            + (f"; RED under a ratified ruling, named: {'; '.join(under)}" if under else "")
+           + (f"; NOT the fold's (CL-441), named: {'; '.join(peer)}" if peer else "")
            + (f"; STALE entry: {'; '.join(stale)}" if stale else "")
            + (f"; NOT accepted: {'; '.join(unresolved)}" if unresolved else "")
            + (f"; the FOLD'S OWN regression: {'; '.join(blocks)}" if blocks else ""))
     return (not blocks, why, detail)
+
+
+#: F118 / CL-441 (2026-10-29, session prod-07): who turned a gate failing.
+#: The window (the parent of the fold's oldest commit to HEAD) holds every
+#: peer commit landed meanwhile: F91's close read five peer gates as its own,
+#: F67's thirteen. A gate the window reads as the fold's regression is rerun
+#: on each fold commit that SELECTS it (by that commit's own changed paths)
+#: and on that commit's parent: FOLD when one of them turns it failing,
+#: NOT_FOLD when none does and every pair read a verdict, UNATTRIBUTED when a
+#: pair TIMED OUT or ERRORED (which keeps the close blocked). The row's other
+#: form, HEAD with the fold's commits reverted, was REFUTED by its break-test:
+#: 5 of 5 real folds conflict on revert, on the shared registries the estate
+#: appends to (the ledger, benchmark.py, fold_clusters.py, id_registry.py).
+#: Known gap: a fold commit that is GREEN on its own parent and RED only with
+#: a LATER peer commit reads NOT_FOLD. PROVISIONAL, with the assistant (CL-105).
+FOLD, NOT_FOLD, UNATTRIBUTED = "FOLD", "NOT_FOLD", "UNATTRIBUTED"
+
+
+def _attr_note(att: dict) -> str:
+    pairs = att.get("pairs") or []
+    return ", ".join(f"{p['commit'][:8]} {p['at_parent']}->{p['at_commit']}" for p in pairs) or "no pair ran"
+
+
+def attribution_of(pairs: List[dict]) -> str:
+    """Pure: FOLD, NOT_FOLD or UNATTRIBUTED from one gate's (parent, commit) pairs."""
+    from adaptive_apex.governance import release_gates as RG
+    if any(p["at_parent"] not in RG.FAILING and p["at_commit"] in RG.FAILING for p in pairs):
+        return FOLD
+    if not pairs or any(v in (RG.TIMEOUT, RG.ERROR) for p in pairs
+                        for v in (p["at_parent"], p["at_commit"])):
+        return UNATTRIBUTED
+    return NOT_FOLD
+
+
+def fold_pairs(rng: dict, gates: Iterable[str], index: Dict[str, set], repo: Path = REPO
+               ) -> Dict[str, List[str]]:
+    """commit -> the gates in `gates` its OWN changed paths select, oldest first."""
+    from adaptive_apex.governance import release_gates as RG
+    gates = set(gates)
+    out: Dict[str, List[str]] = {}
+    for c in reversed(rng["commits"]):
+        changed = git("show", "--name-only", "--format=", c, repo=repo).stdout.split()
+        hit = sorted(gates & set(RG.select(changed, index)["gates"]))
+        if hit:
+            out[c] = hit
+    return out
+
+
+def attribute_fold_gates(rng: dict, gates: Iterable[str], on: str, repo: Path = REPO,
+                         index: Optional[Dict[str, set]] = None, run_f=None) -> Dict[str, dict]:
+    """gate -> {verdict, pairs}. `run_f(commit, gates) -> {gate: result}` runs
+    gates on one commit; by default its own hermetic export, history carried."""
+    import datetime as _dt
+    from adaptive_apex.governance import release_gates as RG
+    if run_f is None:
+        from adaptive_apex.governance import repo_watch
+        from adaptive_apex.governance import sealed_suite as SS
+        rt = _tools_module("release")
+
+        def run_f(commit, gs):
+            where = rt._hermetic_release(commit, _dt.date.fromisoformat(on), with_artifacts=True)
+            SS.carry_history(repo, where, commit)
+            with repo_watch.watched("fold_close_attribution", repo):
+                return RG.run_gates(where, {"gates": {g: ["(CL-441 attribution)"] for g in gs}},
+                                    python=sys.executable, on=on)
+    plan = fold_pairs(rng, gates, index if index is not None else RG.gate_index(repo), repo)
+    pairs: Dict[str, List[dict]] = {g: [] for g in gates}
+    for c, gs in plan.items():
+        parent = git("rev-parse", f"{c}^", repo=repo).stdout.strip()
+        at_p, at_c = run_f(parent, gs), run_f(c, gs)
+        for g in gs:
+            pairs[g].append({"commit": c, "parent": parent,
+                             "at_parent": (at_p.get(g) or {}).get("verdict"),
+                             "at_commit": (at_c.get(g) or {}).get("verdict")})
+    return {g: {"verdict": attribution_of(ps), "pairs": ps} for g, ps in pairs.items()}
 
 
 def run_fold_gates(rng: dict, selection: dict, on: str, repo: Path = REPO) -> Tuple[dict, dict]:
@@ -1171,16 +1264,21 @@ def run_fold_gates(rng: dict, selection: dict, on: str, repo: Path = REPO) -> Tu
 
 
 def check_gates(a, *, repo: Path = REPO, on: Optional[str] = None, gates_f=None,
-                rows_f=None, range_f=None, index_f=None, accepted_f=None) -> Tuple[bool, str, dict]:
+                rows_f=None, range_f=None, index_f=None, accepted_f=None,
+                attr_f=None) -> Tuple[bool, str, dict]:
     """Check G for the current assignment `a`. The CL-444 entries are resolved
-    on the committed ledger only when a selected gate carries one."""
+    on the committed ledger only when a selected gate carries one. A gate the
+    window reads as the fold's regression is attributed (CL-441) by `attr_f`,
+    by default `attribute_fold_gates` when the gates are really run; with an
+    injected `gates_f` and no `attr_f`, nothing is attributed and it blocks."""
     import datetime as _dt
     from adaptive_apex.governance import release_gates as RG
     rng = (range_f or (lambda s, d: fold_range(s, d, repo)))(a.session, a.handed_on)
     if not rng["commits"]:
         return (False, f"no commit by {a.session} since the hand ({a.handed_on}): "
                        "no fold to rerun the gates of", {"range": rng})
-    sel = RG.select(rng["changed"], (index_f or (lambda: RG.gate_index(repo)))())
+    index = (index_f or (lambda: RG.gate_index(repo)))()
+    sel = RG.select(rng["changed"], index)
     if not sel["gates"]:
         return (True, f"no gate is selected by the fold's {len(rng['changed'])} changed "
                       "path(s): nothing to rerun", {"range": rng, "selection": sel})
@@ -1191,8 +1289,15 @@ def check_gates(a, *, repo: Path = REPO, on: Optional[str] = None, gates_f=None,
     else:
         mine = {g: e for g, e in ACCEPTED_REDS.items() if g in sel["gates"]}
         accepted = accepted_reds(ledger_at_head(repo), mine) if mine else {}
+    bad = [g for g in sorted(sel["gates"])
+           if (head.get(g) or {}).get("verdict") in RG.FAILING
+           and (base.get(g) or {}).get("verdict") not in RG.FAILING | {None}
+           and not ((head.get(g) or {}).get("verdict") == RG.RED and (accepted.get(g) or (None, None))[1])]
+    if attr_f is None and gates_f is None:
+        attr_f = lambda r, gs, d: attribute_fold_gates(r, gs, d, repo, index=index)  # noqa: E731
+    attribution = attr_f(rng, bad, on) if (bad and attr_f) else {}
     ok, why, detail = read_fold_gates(sel["gates"], head, base, (rows_f or open_fault_rows)(),
-                                      accepted)
+                                      accepted, attribution)
     return (ok, why, {"range": rng, "selection": sel, **detail})
 
 

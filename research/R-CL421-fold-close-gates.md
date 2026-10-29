@@ -90,3 +90,60 @@ Plants (each must read RED, that is, block): P1, a fold commit that re-breaks a
 repaired gate (mc_cl207's covering filter reverted at head only); P2, the base
 side's result substituted for the head's (an implementation that reads one side
 twice); P3, a gate selected at head and missing from the run.
+
+## 4. CL-441 (dated 2026-10-29, F118, session adaptive-apex-oneclick-prod-07): who turned a gate failing
+
+**The gap.** G compares HEAD with the parent of the fold's OLDEST commit, so
+every peer commit landed in that window is graded as the fold's own. F91's
+close read five peer gates as its own (ledger addendum 971), F67's close at
+7eaab0dc read thirteen across a ten-day window, and F119's close at ab9a913c read
+five. What the system did in the gap's absence: the closing session bisected by
+hand in a scratch clone, or the cluster stayed open.
+
+**Design 1, REFUTED before landing.** The row's first form: HEAD with the fold's
+commits reverted, as one base. Break-test on five real folds at HEAD 0df82c6a,
+in a scratch clone of the live repository (scratch scripts bt441.py and bt441b.py, outside the tree):
+
+| fold | fold commits | window commits | commits that conflict on revert |
+|---|---|---|---|
+| F119 prod-2f | 20 | 129 | 9 |
+| F67 prod-7a | 12 | 284 | 6 |
+| F118 prod-07 | 33 | 128 | 8 |
+| F03 prod-c5 | 8 | 89 | 4 |
+| F14 prod-8a | 6 | 109 | 3 |
+
+5 of 5 conflict. Most conflicts are in the shared registries the estate appends to
+(`MILESTONE_LEDGER.md`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`,
+`adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `CLAUDE.md`), where a
+peer appended next to the fold's lines. Some are in code
+(`adaptive_apex/governance/release_gates.py`, `adaptive_apex/governance/gate_report.py`). Under
+design 1 every close would read INCOMPARABLE.
+
+**Design 2, built.** The window comparison stays and FINDS candidates. Only a
+gate the window reads as BAD (failing at HEAD, passing at the base, not accepted
+under CL-444) is ATTRIBUTED. It is rerun on each fold commit whose OWN changed
+paths select it, and on that commit's parent, each in its own hermetic export
+with history carried:
+
+- FOLD: some pair reads passing at the parent and failing at the commit. It blocks.
+- NOT_FOLD: every pair read a verdict and none turns it failing. It is named
+  under `peer` and does not block.
+- UNATTRIBUTED: a pair timed out or errored, or no pair ran. It blocks.
+
+Cost on F119's five BAD gates: 8 pairs (one fold commit each, four for mc_f44),
+so 16 gate runs, against 156 selected gates for the whole fold. That is the
+row's second form ("each against its own parent"), run only where the window
+is BAD.
+
+**Known gap, stated.** A fold commit that is GREEN on its own parent and RED
+only together with a LATER peer commit reads NOT_FOLD. An interaction between
+two sessions' commits has no single owner.
+
+**Pins.** `tests/test_fold_close_gates.py`: the plant (a peer regression in the
+window is named, the close passes), its twin (a fold commit turning the gate RED
+blocks and says which), D5 (the three verdicts) and D6 (each gate is rerun only on
+the commits that select it). The three gates `release_gates.select` picks for
+`adaptive_apex/governance/handoff_check.py` read GREEN on the change: mc_cl388_row_move,
+mc_cl400_live_store_head, mc_f91_session_accountability.
+
+PROVISIONAL (CL-105), sent to amos-assistant with this break-test.

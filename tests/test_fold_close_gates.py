@@ -231,3 +231,70 @@ def test_twin_a_run_without_a_budget_leaves_the_line_as_it_was():
     ok, why, d = _check({G1: _v(RG.RED), G2: _v(RG.GREEN)}, {G1: _v(RG.GREEN), G2: _v(RG.GREEN)})
     assert not ok and "[head:" not in why and "budget" not in why, why
     assert d["runs"][G1]["head"] == {"verdict": RG.RED, "why": ""}
+
+
+# ---- F118 / CL-441 (2026-10-29, session prod-07): who turned a gate failing
+def test_plant_a_peer_regression_in_the_window_is_named_not_blocked():
+    """At 77ae5af5 the window's base read GREEN where a PEER's commit made the
+    gate RED, so the close blocked as the fold's own regression. Attributed,
+    no fold commit turns it failing: named under `peer`, the close passes."""
+    head, base = {G1: _v(RG.RED)}, {G1: _v(RG.GREEN)}
+    att = {G1: {"verdict": HC.NOT_FOLD, "pairs": [
+        {"commit": "c1aaaaaaaa", "parent": "p", "at_parent": RG.GREEN, "at_commit": RG.GREEN}]}}
+    rng = {"commits": ["c1"], "changed": ["adaptive_apex/x.py"], "base": "b", "head": "h"}
+    ok, why, d = HC.check_gates(A, range_f=lambda s, dd: rng, index_f=lambda: {G1: {"adaptive_apex/x.py"}},
+                                gates_f=lambda r, s, dd: (head, base), rows_f=lambda: {},
+                                accepted_f=lambda: {}, attr_f=lambda r, gs, dd: att, on="2026-10-29")
+    assert ok and not d["blocks"] and d["peer"][0].startswith(G1), why
+    assert "c1aaaaaa GREEN->GREEN" in d["peer"][0] and "NOT the fold's" in why
+
+
+def test_twin_a_fold_commit_turning_the_gate_red_still_blocks_and_says_which():
+    head, base = {G1: _v(RG.RED)}, {G1: _v(RG.GREEN)}
+    att = {G1: {"verdict": HC.FOLD, "pairs": [
+        {"commit": "c1bbbbbbbb", "parent": "p", "at_parent": RG.GREEN, "at_commit": RG.RED}]}}
+    rng = {"commits": ["c1"], "changed": ["adaptive_apex/x.py"], "base": "b", "head": "h"}
+    seen = []
+    ok, why, d = HC.check_gates(A, range_f=lambda s, dd: rng, index_f=lambda: {G1: {"adaptive_apex/x.py"}},
+                                gates_f=lambda r, s, dd: (head, base), rows_f=lambda: {},
+                                accepted_f=lambda: {}, attr_f=lambda r, gs, dd: seen.append(gs) or att,
+                                on="2026-10-29")
+    assert not ok and d["blocks"][0].startswith(G1) and "FOLD: c1bbbbbb GREEN->RED" in d["blocks"][0]
+    assert seen == [[G1]], "only the window's BAD gates are attributed"
+
+
+def test_d5_attribution_reads_fold_not_fold_and_unattributed():
+    P = lambda a, b: {"commit": "c", "parent": "p", "at_parent": a, "at_commit": b}  # noqa: E731
+    assert HC.attribution_of([P(RG.GREEN, RG.RED)]) == HC.FOLD
+    assert HC.attribution_of([P(RG.GREEN, RG.GREEN), P(RG.GREEN, RG.TIMEOUT)]) == HC.FOLD
+    assert HC.attribution_of([P(RG.GREEN, RG.GREEN), P(RG.RED, RG.RED)]) == HC.NOT_FOLD
+    assert HC.attribution_of([P(RG.TIMEOUT, RG.RED)]) == HC.UNATTRIBUTED, "a parent that timed out says nothing"
+    assert HC.attribution_of([P(RG.GREEN, RG.GREEN), P(RG.ERROR, RG.GREEN)]) == HC.UNATTRIBUTED
+    assert HC.attribution_of([]) == HC.UNATTRIBUTED
+
+
+def test_d6_each_gate_is_rerun_only_on_the_fold_commits_that_select_it(tmp_path):
+    repo = tmp_path / "r"
+    repo.mkdir()
+    _git(repo, "init", "-q")
+    _git(repo, "config", "user.email", "t@t")
+    _git(repo, "config", "user.name", "t")
+    (repo / "adaptive_apex").mkdir()
+    for who, path in [("other", "adaptive_apex/x.py"), ("s1", "adaptive_apex/x.py"),
+                      ("other", "adaptive_apex/y.py"), ("s1", "adaptive_apex/y.py")]:
+        with open(repo / path, "a", encoding="utf-8") as fh:
+            fh.write(f"# {who}\n")
+        _git(repo, "add", path)
+        _git(repo, "commit", "-q", "-m", f"c\n\nCommit-Session: {who}")
+    rng = HC.fold_range("s1", "2000-01-01", repo)
+    index = {G1: {"adaptive_apex/x.py"}, G2: {"adaptive_apex/y.py"}}
+    ran = []
+
+    def run_f(commit, gs):
+        ran.append((commit, tuple(gs)))
+        # G2 is RED from the peer's y.py commit onward: on the fold's commit AND its parent
+        return {g: _v(RG.RED if (g == G2) else RG.GREEN) for g in gs}
+    got = HC.attribute_fold_gates(rng, [G1, G2], "2026-10-29", repo, index=index, run_f=run_f)
+    assert [gs for _c, gs in ran] == [(G1,), (G1,), (G2,), (G2,)], ran
+    assert got[G1]["verdict"] == HC.NOT_FOLD and got[G2]["verdict"] == HC.NOT_FOLD
+    assert [p["commit"] for p in got[G2]["pairs"]] == [rng["commits"][0]]
