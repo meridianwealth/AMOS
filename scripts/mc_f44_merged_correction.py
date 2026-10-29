@@ -36,7 +36,16 @@ three twin readings, so the miss is the threshold's and not the alignment's,
 the pairing's, the run rule's or the stager's) and recall clears
 RECALL_FLOOR; every replace world names each replacement a twin reading
 sees; no legit world reads as merged; the real leg holds; and every plant
-reads RED. Two LIMITS
+reads RED. *(Dated note, 2026-10-29, F118 / CL-424, a section 46.3 repair by
+session prod-07: the corpus and the real leg's recent ledger commits are read
+at `CORPUS_COMMIT`, a FIXED commit, never at HEAD. Read at HEAD, every ledger
+commit reshuffled the seeded worlds, so the verdict was a function of the
+ledger at the commit it ran on: F119's close read it GREEN at a48667b and RED
+at ab9a913c on unchanged code. `--corpus <rev>` reads another commit on
+demand, like a fresh seed. The legit world `note_files` was added: a dated note
+ending with its own FILES line, under a block ending with the addendum's FILES
+line. The stager reads that shape as merged (fault CL-452), so this gate reads
+RED on it until CL-452 is fixed.)* Two LIMITS
 are measured and printed, never gated: a twin restored more than a run away
 from its original, and a run re-wrapped to a different line count — the
 positional pairing cannot see either, and both are stated in the module.
@@ -85,12 +94,19 @@ RECALL_FLOOR = 0.95
 SHARES = (0.05, 0.1, 0.2, 0.3, 0.5)
 MERGE_KINDS = ("restore_after", "restore_before", "struck_twin")
 LEGIT_KINDS = ("note_end", "long_note_recap", "strike_in_place",
-               "exact_repeat", "new_addendum")
+               "exact_repeat", "new_addendum", "note_files")
+#: CL-424 (2026-10-29): the ledger commit the corpus and the real leg read.
+#: CHOSEN A PRIORI: the gate's own landing commit (8b758efc, CL-144, addendum
+#: 650), the ledger its recorded GREEN was measured on; bd78883 and 346b10c,
+#: which the real leg reads, are both its ancestors.
+CORPUS_COMMIT = "8b758efc78b1e700c5981ab957dd4b3ec82aa526"
+#: the legit kinds a known fault makes read as merged, with the fault's id
+KNOWN_FAULTS = {"note_files": "CL-452"}
 SPAN = re.compile(r"`([^`\s]+)\.py`")
 
 
-def corpus():
-    text = subprocess.run(["git", "show", "HEAD:MILESTONE_LEDGER.md"], cwd=REPO,
+def corpus(rev=CORPUS_COMMIT):
+    text = subprocess.run(["git", "show", f"{rev}:MILESTONE_LEDGER.md"], cwd=REPO,
                           capture_output=True, check=True).stdout.decode("utf-8")
     text = text.replace("\r\n", "\n")
     seen, out = set(), []
@@ -184,6 +200,14 @@ def world(rng, kind, share, data, vocab):
         q = rng.choice([l for l in body if comparable(l)])
         body += ["", f"*Dated note 2026-10-08, same day — the line reading \"{q[:60]}\" stands.*",
                  rng.choice([l for _n, b in data for l in b if comparable(l)])]
+    elif kind == "note_files":
+        # CL-452's shape: the block ends with its addendum's FILES line, and a
+        # dated note under it ends with the note's OWN FILES line
+        if not body[-1].startswith("FILES:"):
+            return None
+        files = [b[-1] for _n, b in data if b[-1].startswith("FILES:") and b[-1] != body[-1]]
+        body += ["", "*Dated note 2026-10-08, same day — the block above stands as written.*",
+                 rng.choice(files)]
     elif kind == "long_note_recap":
         k = rng.randint(6, 20)
         note = [rng.choice([l for _n, b in data for l in b if comparable(l)]) for _ in range(k)]
@@ -225,9 +249,9 @@ def judge(head, wt, plant):
     return bool(v.merged), len(v.replaced)
 
 
-def planted_leg(seed, worlds, plant):
+def planted_leg(seed, worlds, plant, rev=CORPUS_COMMIT):
     rng = random.Random(seed)
-    data, vocab = corpus()
+    data, vocab = corpus(rev)
     res = {}
     kinds = [(k, s) for k in MERGE_KINDS + ("replace", "far_twin", "rewrapped") for s in SHARES]
     kinds += [(k, 0.0) for k in LEGIT_KINDS]
@@ -256,7 +280,7 @@ def planted_leg(seed, worlds, plant):
     return res
 
 
-def real_leg(plant, recent):
+def real_leg(plant, recent, rev=CORPUS_COMMIT):
     def show(r):
         return subprocess.run(["git", "show", f"{r}:MILESTONE_LEDGER.md"], cwd=REPO,
                               capture_output=True, check=True).stdout.decode("utf-8")
@@ -266,7 +290,7 @@ def real_leg(plant, recent):
     originals = {m.kept for m in v.merged}
     pre = "\n".join(l for l in merged_wt.split("\n") if l not in originals)
     _, pre_named = judge(head, pre, plant)
-    revs = subprocess.run(["git", "rev-list", f"-{recent + 1}", "HEAD", "--",
+    revs = subprocess.run(["git", "rev-list", f"-{recent + 1}", rev, "--",
                            "MILESTONE_LEDGER.md"], cwd=REPO, capture_output=True,
                           text=True, check=True).stdout.split()[::-1]
     false = []
@@ -296,7 +320,9 @@ def verdict_of(leg, real):
         if kind == "replace" and gated and g["replaced_named"] < RECALL_FLOOR * g["replaced_due"]:
             fails.append(f"{key}: named {g['replaced_named']}/{g['replaced_due']}, under the floor")
         if kind in LEGIT_KINDS and g["hit"]:
-            fails.append(f"{key}: {g['hit']}/{g['n']} legit worlds read as merged")
+            fid = KNOWN_FAULTS.get(kind)
+            fails.append(f"{key}: {g['hit']}/{g['n']} legit worlds read as merged"
+                         + (f" (fault {fid})" if fid else ""))
     if not real["bd78883_refused"]:
         fails.append("real: bd78883 not refused")
     if real["pre_restore_replaced_named"] != 3:
@@ -315,6 +341,8 @@ def main(argv=None) -> int:
     ap.add_argument("--seed", type=int, default=R24["seeds"]["fixed"][0])
     ap.add_argument("--worlds", type=int, default=200)
     ap.add_argument("--recent", type=int, default=40)
+    ap.add_argument("--corpus", default=CORPUS_COMMIT,
+                    help="the ledger commit the worlds and the real leg read (CL-424: fixed by default)")
     ap.add_argument("--plant-no-guard", action="store_true")
     ap.add_argument("--plant-static", action="store_true")
     ap.add_argument("--plant-per-line", action="store_true")
@@ -332,15 +360,15 @@ def main(argv=None) -> int:
     elif args.plant_no_replaced:
         plant, ls.replaced_in_place = "no_replaced", (lambda h, w, l: ())
 
-    leg = planted_leg(args.seed, args.worlds, plant)
-    real = real_leg(plant, args.recent)
+    leg = planted_leg(args.seed, args.worlds, plant, args.corpus)
+    real = real_leg(plant, args.recent, args.corpus)
     fails = verdict_of(leg, real)
     limits = {k: f"{g['hit']}/{g['n']}" for k, g in leg.items()
               if k.split("@")[0] in ("far_twin", "rewrapped")}
     recall = {k: f"{g['hit']}/{g['n']}" for k, g in leg.items()
               if k.split("@")[0] in MERGE_KINDS}
     verdict = "GREEN" if not fails else "RED"
-    record = {"seed": args.seed, "worlds_per_cell": args.worlds, "plant": plant,
+    record = {"seed": args.seed, "worlds_per_cell": args.worlds, "plant": plant, "corpus": args.corpus,
               "verdict": verdict, "cells_run": len(leg), "fails": fails,
               "recall": recall, "limits_not_gated": limits, "real": real,
               "planted_leg": leg}
