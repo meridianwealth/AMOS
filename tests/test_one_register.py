@@ -934,7 +934,9 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "8798c53ce1098905d504658f2dd192b9bd271531"~~
 #: ~~UNFOLDED_CL_BASELINE = 65~~   # 2026-10-29 by the F44 / CL-454 fold (prod-2f, ledger addendum 1001; -1 +14: CL-454 folded onto L10 CR-GOV-READINGS; arrived CL-458, prod-2f's door row into F121, and CL-459..CL-471, peers' door rows not yet folded) MEASURED with tools/ratchet_pin.py at vault fb5e43c, counting HEAD's FOLDED_CL_IDS plus "454"
 #: ~~UNFOLDED_CL_VAULT = "fb5e43c12de154536fb31c5d99e621ff0068b5df"~~   # its pin, struck 2026-10-29 by the F15 / CL-459 fold below
-UNFOLDED_CL_BASELINE = 64   # 2026-10-29 by the F15 / CL-459 fold (prod-f7, ledger addendum 1002; -1 +0: CL-459 folded onto L87 CR-PREMIUM-AND-BUCKET-ROUTE) MEASURED with tools/ratchet_pin.py at vault 5104af2, counting HEAD's FOLDED_CL_IDS plus "459"
+#: ~~UNFOLDED_CL_BASELINE = 64~~   # 2026-10-29 by the F15 / CL-459 fold (prod-f7, ledger addendum 1002; -1 +0: CL-459 folded onto L87 CR-PREMIUM-AND-BUCKET-ROUTE) MEASURED with tools/ratchet_pin.py at vault 5104af2, counting HEAD's FOLDED_CL_IDS plus "459"
+#: ~~UNFOLDED_CL_VAULT = "5104af2db08c3ef73b9d393b45118957f73e5f55"~~
+UNFOLDED_CL_BASELINE = 63   # 2026-10-29 by the F121 / CL-458 fold (prod-2f, ledger addendum 1003; -1 +0: CL-458 folded onto L92 CR-AGENT-LAW-HOOKS) MEASURED with tools/ratchet_pin.py at vault 5104af2, counting HEAD's FOLDED_CL_IDS plus "458"
 UNFOLDED_CL_VAULT = "5104af2db08c3ef73b9d393b45118957f73e5f55"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -1852,6 +1854,7 @@ FOLDED_CL_IDS = frozenset({
     "451",    # L92 CR-AGENT-LAW-HOOKS - both hooks write their text as UTF-8 bytes (F121, prod-2f, 2026-10-29)
     "455",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS - mc_cl216 reads the kappa store as of a pinned date (F10 / CL-455, prod-e0, 2026-10-29, option B RULED in addendum 988)
     "454",    # L10 CR-GOV-READINGS - a dated note's body is never a twin of the block above it (F44 / CL-454, prod-2f, 2026-10-29)
+    "458",    # L92 CR-AGENT-LAW-HOOKS - each call the shell hook raises on is one absence-counter row (F121 / CL-458, prod-2f, 2026-10-29)
     "438",    # FOLDED_DONE - the in-block ledger note writer replaces the ledger by temp and rename, never in place, and reads the write back (F98 / CL-438, prod-49, 2026-10-29)
 })
 
