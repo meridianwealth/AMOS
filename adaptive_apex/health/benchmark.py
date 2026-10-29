@@ -1196,6 +1196,8 @@ FAULT_CLASS: Dict[str, str] = {
     # the merge-forward rename of the ledger takes no append lock, so a
     # concurrent locked append can be lost
     "CL-453": "K10",
+    # a guard that refuses a legitimate act its own legit worlds cover
+    "CL-454": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

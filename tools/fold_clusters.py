@@ -809,7 +809,7 @@ CLUSTERS = (
     Cluster(
         key="F44-LEDGER-CORRECTION-MERGED",
         mechanism="an in-place correction inside a `MILESTONE_LEDGER.md` block survived as BOTH forms — superseded original and correction on adjacent lines — and every append-only monitor passed, because they ask whether a HEAD line was lost and a duplicated line loses nothing; the cause is unlocated and the before/after states are both proven",
-        rows=("144",),
+        rows=("144", "454"),
         files=("tools/fold_pending/note_under_addendum.py",),
         tier=2,
         note="Found by the F24 fold (addendum 640) correcting its own block, and found by a human-readable grep rather than by any check — which is the point. The re-spell script is EXONERATED BY REPLAY on the pre-correction blob, so this is not 'a session got it wrong'. Two halves: a guard against near-duplicate neighbours inside one block (engineering, cheap), and locating the writer (open, and deliberately not attributed to concurrency without evidence).",
