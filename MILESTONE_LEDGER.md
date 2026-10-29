@@ -92722,3 +92722,17 @@ FILES: `adaptive_apex/governance/shell_law.py`, `adaptive_apex/governance/sancti
 - `tests/test_l_metamorphic.py`, serially: 3 passed on a run with nothing beside it. Its first run failed while the smoke ran beside it, the known shared-charter cause.
 - Standing and not this build's: `tests/test_r24_proposal_legs.py`, the ten non-conforming notes, none of them R-F121.
 - Also not this build's: `tests/test_health_loop_stages.py` live, which names `runs.jsonl` ambiguous between the backup store's copy and the runs store; no file of F121 writes or names either.
+
+## Addendum 981 — F75 R-CL245-1 RATIFIED by Hussain: the weekly cost job FAILS OPEN on a missing or unreadable run record (the probe keeps failing closed), and CL-245 stands FIXED with its gate RED on I3 alone, the bound not changed after the run; F75's gate enters check G's accepted-RED list under this addendum (session amos-assistant presenting prod-c5's provisional; 2026-10-29)
+
+**What was presented.** R-CL245-1, self-resolved and break-tested by prod-c5 under addendum 974 (build 7df092f8, `scripts/cost_sensitivity_weekly.py`; gate `scripts/mc_cl245_weekly_cadence.py`): the weekly cost-sensitivity job used to re-run in full on every daemon restart (about 21 runs a week); it now reads its own record of a FINISHED run before it runs and sleeps to the start of the due day. Two readings needed Hussain's word. (1) Fail open: a missing or unreadable record RUNS the job once (the cost of a wrong run is a repeated measurement), where the weekly GBP 10 probe keeps its write-ahead record and fails closed (the cost there is a double live order) — the two jobs take opposite rules on purpose. (2) The gate RED: on seeds 7, 11, 245 and 281028 (482 worlds) I1 and I2 hold everywhere and all six plants read RED, but I3 fails in 5 of 482 worlds at lambda 3 (three restarts a day): 1.54–1.69 runs a week against the pre-registered bound of 1.5, prod-c5's own arithmetic and wrong (the true mean is about 1.28, because about 22% of two-hour runs are killed and re-run); the bound was NOT changed after the run (preregistration amendment 5). Break test: the gate's four seeds, and the replay over the real run log: 101 runs made, 6 would have been allowed. Known gap: the gate stays RED until a §46.3 repair re-registers the bound with its own evidence, a separate act. Harm if wrong: one repeated weekly measurement; nothing live. Recommendation: yes.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-CL245-1 RATIFIED as built; no code change. The cost job fails open on a missing or unreadable record and the probe fails closed, each by its own stated cost. CL-245 stands FIXED (folded onto L48, addendum 974) with `scripts/mc_cl245_weekly_cadence.py` RED on I3 alone, the check not redefined. Under CL-444 (addendum 979), `handoff_check.ACCEPTED_REDS` gains the entry `scripts/mc_cl245_weekly_cadence.py` under R-CL245-1 / this addendum, written by prod-07 (F118's owner); prod-c5 then runs the F75 close. The I3 bound's re-registration, if ever, is a §46.3 repair with its own evidence and ruling.
+
+LEFTOVERS: the gate stays RED on I3 until its bound is re-registered under §46.3 — `LIMIT — a separate repair act, not this ratification`
+LEFTOVERS: the ACCEPTED_REDS entry is prod-07's write, not this addendum's — `LIMIT — F118, under CL-444`
+
+RULINGS: R-CL245-1 RATIFIED by Hussain, *"yes"* (the cost job fails open; CL-245's gate RED on I3 stands); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
