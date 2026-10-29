@@ -1960,6 +1960,9 @@ CL_DISPOSITION: dict = {
     # is looked at again under the pair lock (8de3ee3d)
     "359": "CR-CACHE-PAIR-JOINT-READ",
     "457": "CR-CACHE-PAIR-JOINT-READ",
+    # F91 (2026-10-29, prod-18, addendum 999): CL-452 FIXED - a hand-off report is recorded only under
+    # a key the close can find; an unknown key is refused with the nearest full key named (bb3e2603)
+    "452": "CR-HANDOFF-KEY",
     # F10 (2026-10-28, prod-e0, addendum 969): CL-433 FIXED - the Kraken creation
     # walk charge decided per pair at its own clean kappa bound as ruled
     # (965 and its dated note); built 68f58a58, gates re-pointed 4ad53b4c
