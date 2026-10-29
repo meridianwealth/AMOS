@@ -92979,3 +92979,16 @@ LEFTOVERS: the session registry is undocumented and may move with a Claude Code 
 
 RULINGS: R-F121-4 RATIFIED by Hussain, *"yes"* (title, then registry by session id, then AMOS_SESSION; the source on every row); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 995 — F121 R-F121-5 RATIFIED by Hussain: "taskkill by image" includes PowerShell's `Stop-Process -Name` and `Get-Process <name> | Stop-Process`, the same act; killing by process id stays allowed; `pkill` and `killall` are excluded because in Git Bash on this machine they reach MSYS processes only (session amos-assistant presenting prod-2f's provisional; 2026-10-29)
+
+**What was presented.** R-F121-5, self-resolved and break-tested by prod-2f under addendum 980 (build 078c1879, `adaptive_apex/governance/shell_law.py` rule `kill_by_image`): the standing rule never to kill a process by image name was written against `taskkill /IM`, and every standing loop is a python process, so killing by image stops all of them. As built, the hook reads three spellings as the one act — `taskkill` with `/IM`, `Stop-Process -Name`, and `Get-Process <name>` piped into `Stop-Process` — and leaves kill-by-id (`taskkill /PID`, `Stop-Process -Id`) alone; `pkill` and `killall` are excluded, because under Git Bash here they reach the shell's emulated processes and never the daemons. Harm if wrong: a missed form takes down the twelve loops with a command the rule never named; an over-wide form refuses the one safe way to stop a stale process. Break test: `tests/test_shell_law.py` — the four forbidden spellings refused (including wrapped in `powershell -Command` and `cmd /c`), the two by-id forms and the decoys (the text in a quoted string, a heredoc, a grep) passed; the live probe of 2026-10-28 (`true || Stop-Process -Name zz_f121_probe`) was caught by the installed hook without a restart. Known gap: the hook reads command text, not programs — a kill by name from inside a script is unseen; stated for every rule the hook holds, the nightly the backstop. Recommendation: yes.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-F121-5 RATIFIED as built; no code change. The three spellings are one forbidden act; kill by id is not it; the Unix forms are outside it on this machine's measurement and re-enter only by a new measurement.
+
+LEFTOVERS: `pkill` and `killall` are excluded on a Git Bash measurement — `LIMIT — a shell that reaches Windows processes with them re-opens the exclusion`
+
+RULINGS: R-F121-5 RATIFIED by Hussain, *"yes"* (Stop-Process by name and the Get-Process pipe are killing by image; pkill and killall excluded); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
