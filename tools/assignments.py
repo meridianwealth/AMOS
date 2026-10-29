@@ -4,6 +4,7 @@ r"""Hand a cluster to a session, record its report, read the scoreboard (F91).
     py -3.14 tools/assignments.py report F10-LOOP-COST-INPUT --session S --by amos-assistant --file report.json
     py -3.14 tools/assignments.py status [CLUSTER]
     py -3.14 tools/assignments.py scoreboard
+    py -3.14 tools/assignments.py orphans    # reports recorded under a key the close can never find (CL-452)
     py -3.14 tools/assignments.py release F10-... --by amos-assistant --why "re-handed to S2"   # a deliberate re-hand
     py -3.14 tools/assignments.py ruled F91-SESSION-ACCOUNTABILITY --row CL-314 --addendum 792 --by amos-assistant [--on 2026-10-19]
     py -3.14 tools/assignments.py withdraw F99-OLD-KEY --to F100-NEW-KEY --by S --why "key collides with test plants"   # CL-343
@@ -101,6 +102,7 @@ def main(argv=None) -> int:
     r.add_argument("--on")
     s = sub.add_parser("status"); s.add_argument("cluster", nargs="?")
     sub.add_parser("scoreboard")
+    sub.add_parser("orphans", help="reports recorded under a key the close can never find (CL-452)")
     rl = sub.add_parser("release")
     rl.add_argument("cluster"); rl.add_argument("--by", required=True)
     rl.add_argument("--why", required=True); rl.add_argument("--on")
@@ -184,6 +186,13 @@ def main(argv=None) -> int:
                       f"{'; reopened x' + str(x.reopened) if x.reopened else ''}"
                       f"{'; moved to ' + x.moved_to if x.moved_to else ''}"
                       + "".join(f"; CL-{r} moved to {m.get('moved_to')}" for r, m in x.moved_out.items()))
+        elif a.cmd == "orphans":
+            rows = AS.orphan_handoffs()
+            for o in rows:
+                print(f"ORPHAN {o['cluster']!r} from {o['session']} ({o['on']}): the close matches "
+                      f"keys exactly; re-record it under "
+                      + (", ".join(o["nearest"]) if o["nearest"] else "the cluster's full key"))
+            print(f"{len(rows)} orphan report(s)")
         elif a.cmd == "scoreboard":
             half = []
             try:

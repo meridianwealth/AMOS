@@ -531,13 +531,69 @@ def _rowkey(r: str):
 
 
 # --------------------------------------------------------------- hand-offs
+def _board_keys() -> set:
+    """The cluster keys on the board (`tools/fold_clusters.py`, read through
+    `handoff_check.cluster_table`). Empty where the board cannot be read, so
+    the ledger's own keys still decide (lazy: handoff_check imports this)."""
+    try:
+        from adaptive_apex.governance.handoff_check import cluster_table
+        return set(cluster_table())
+    except Exception:                                   # noqa: BLE001
+        return set()
+
+
+def nearest_keys(key: str, known: Iterable[str]) -> List[str]:
+    """The full keys a short or mistyped key most likely means (CL-452): the
+    key with an assignment's `#n` taken off, when that is known; else every
+    known key that starts with it and a hyphen (`F75` -> `F75-WEEKLY-...`);
+    else the closest spellings by `difflib` (at most three)."""
+    known = sorted(set(known))
+    base = str(key).split("#", 1)[0].strip()
+    if base != key and base in known:
+        return [base]
+    pre = [k for k in known if k.startswith(base + "-")]
+    if pre:
+        return pre
+    import difflib
+    return difflib.get_close_matches(base, known, n=3, cutoff=0.6)
+
+
+def handoff_key_check(cluster: str, *, known: Iterable[str]) -> Optional[str]:
+    """None where `cluster` is a key the close can find a report under, else
+    the refusal's words, naming the nearest full key(s).
+
+    CL-452 (F91, 2026-10-29). Check H of the hand-off close
+    (`handoff_check.check_handoff`) matches the report's cluster EXACTLY, so a
+    report recorded under `F75`, `F02` or an assignment's `KEY#2` is never
+    found: on 2026-10-28 F75's close read H FAIL with its report on file."""
+    if cluster in set(known):
+        return None
+    near = nearest_keys(cluster, known)
+    return (f"{cluster!r} is not a cluster on the board nor a key in the assignment "
+            f"ledger, so the hand-off close (check H, which matches the key exactly) "
+            f"would never find this report; "
+            + (f"the full key is {near[0]}" if len(near) == 1
+               else f"did you mean one of {', '.join(near)}" if near
+               else "record it under the cluster's full key")
+            + " (CL-452)")
+
+
 def record_handoff(cluster: str, session: str, *, on: str, sections: Dict[str, str],
-                   by: str, tests: Iterable[str] = (), root=None) -> dict:
-    """The assistant's record that it RECEIVED the five-section report."""
+                   by: str, tests: Iterable[str] = (), root=None,
+                   board: Optional[Iterable[str]] = None) -> dict:
+    """The assistant's record that it RECEIVED the five-section report.
+
+    *(2026-10-29, CL-452.)* The key must be a cluster on the board or a key
+    in this ledger, else nothing is written and the refusal names the nearest
+    full key. `board` is the board's keys; by default the live board's."""
     missing = [s for s in SECTIONS if not str(sections.get(s, "")).strip()]
     if missing:
         raise AssignmentRefused(f"the report lacks section(s) {missing}: each says "
                                 f"'none' when empty (FIX_DRILL.md 2026-10-15)")
+    known = set(load(root)) | set(board if board is not None else _board_keys())
+    why = handoff_key_check(cluster, known=known)
+    if why:
+        raise AssignmentRefused(why)
     p = handoffs_path(root)
     p.parent.mkdir(parents=True, exist_ok=True)
     row = {"cluster": cluster, "session": session, "on": on, "by": by,
@@ -549,6 +605,17 @@ def record_handoff(cluster: str, session: str, *, on: str, sections: Dict[str, s
 
 def handoffs(root=None) -> List[dict]:
     return _rows(handoffs_path(root))
+
+
+def orphan_handoffs(root=None, board: Optional[Iterable[str]] = None) -> List[dict]:
+    """Every recorded report whose key the close can never find (CL-452), each
+    with the nearest full key(s): the reports written before the refusal
+    existed. The record is append-only, so an orphan is re-recorded under its
+    full key, never edited."""
+    known = set(load(root)) | set(board if board is not None else _board_keys())
+    return [{"cluster": r.get("cluster"), "session": r.get("session"), "on": r.get("on"),
+             "nearest": nearest_keys(str(r.get("cluster")), known)}
+            for r in handoffs(root) if r.get("cluster") not in known]
 
 
 # -------------------------------------------------------------- scoreboard
