@@ -93247,6 +93247,11 @@ RULINGS: CL-459 RULED by Hussain, *"yes"*, option C (addendum 1000), built here;
 SUITE: before and after in the dated note below.
 FILES: data/prospecting/presence_preregistration.md; adaptive_apex/prospecting/presence_seeding.py; tests/test_presence_seeding.py; research/R-CL459-presence-holdout-exclusion.md; adaptive_apex/governance/id_registry.py; tests/test_one_register.py; MILESTONE_LEDGER.md (this addendum).
 
+*Dated note, 2026-10-29 (session adaptive-apex-oneclick-prod-f7): the SUITE line above, before and after.* Both runs are the full suite, `py -3.14 -m pytest tests/ -q -n 8 --dist worksteal`, in the shared tree.
+
+- **Before** (HEAD 268c0103, the run recorded under addendum 946, taken before any CL-459 edit): **11,184 collected, 11,170 passed, 6 failed, 8 skipped.** `tests/test_presence_seeding.py` on its own: 6 collected, 6 passed.
+- **After** (HEAD f3ad810c, this fold): **11,191 collected, 11,177 passed, 6 failed, 8 skipped.** Seven more tests were collected: 2 are this fold's, added by name with none edited, and 5 are peers' landed between the runs. The same six tests fail, by name and by cause, as in the before run. None reaches the presence recut, and `research/R-CL459-presence-holdout-exclusion.md` is not among the notes `test_r24_proposal_legs` lists. `tests/test_presence_seeding.py`: 8 collected, 8 passed.
+
 ## Addendum 1003 — F121 `AGENT-LAW-HOOKS`: CL-458 FIXED and folded onto L92 `CR-AGENT-LAW-HOOKS` — **the absence counter of addendum 996: each shell call the PreToolUse hook raises on is one `shell_hook_error` row, so a broken hook reads as N unjudged calls, named at the next session start, and never as a quiet day** (session adaptive-apex-oneclick-prod-2f; F121 handed by amos-assistant, wiring confirmed by Hussain at this terminal; 2026-10-29)
 
 **The gap, named before the build (R3).** CL-458, ruled into F121 by addendum 996 (R-F121-6 RATIFIED, "yes"). The hook fails open: `main`'s bare `except Exception: return 0` wrote nothing. Claude Code records no transcript attachment for a PreToolUse run that prints nothing, which the live probe of 2026-10-28 measured. So a day on which the hook raised on every call read exactly like a day on which no session broke a rule.
