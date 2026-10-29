@@ -40,6 +40,10 @@ INVARIANTS (fixed before the first run):
      the hooks into the machine-wide managed file.)
   I7 every library plant below makes its target invariant RED.
   I8 the same seed twice gives the same counts.
+  I9 (added 2026-10-29, CL-458, addendum 996; fixed before its first run) a
+     call the hook raises on exits 0 and leaves exactly ONE absence-counter
+     row, carrying no secret from the command and counted by no rung; a call
+     it judges leaves none.
 
   (Amended before the record, 2026-10-28, found by running it: the first
   form spelled a command and THEN placed it, so `git -C <folder>` bound the
@@ -58,6 +62,8 @@ PLANTS (mutations of the real library, each undone after):
   redirect_as_arg    redirects read as arguments           -> I2
   unknown_is_live    a variable folder read as known       -> I3
   window_ignored     the 14-day window not applied         -> I4
+  counter_silent     the hook's failure counts nothing      -> I9   (the code before CL-458)
+  error_as_refusal   an error row written as a refusal      -> I9
   report_counted     report-only rows counted as refusals  -> I4
   whole_command      the record keeps the whole command    -> I5
 """
@@ -298,6 +304,41 @@ def hook_worlds(rng, e, n: int, per: Counter, miss: Counter):
             miss["I5:privacy"] += 1
 
 
+def counter_worlds(rng, e, n: int, per: Counter, miss: Counter):
+    """I9: the hook's main, its judgement stubbed to raise or to pass, its
+    counter pointed at the scratch estate; nothing reaches the live tree."""
+    import functools
+    import io
+    real_decide, real_count, real_stdin = HOOK.decide, HOOK.count_error, sys.stdin
+    try:
+        HOOK.count_error = functools.partial(real_count, live=e["live"])
+        for w in range(n):
+            secret = f"tok{rng.randrange(10**9)}x"
+            broken = rng.random() < 0.4
+            ev = {"tool_name": rng.choice(["Bash", "PowerShell"]), "session_id": f"sid{w}",
+                  "tool_input": {"command": f"echo {secret} && " + rng.choice(ORDINARY)}}
+
+            def stub(*a, _b=broken, **k):
+                if _b:
+                    raise rng.choice([RuntimeError, KeyError, ValueError])("judge broke " + secret)
+                return 0, "", []
+            HOOK.decide = stub
+            before = len(SL.read_hook_errors(e["live"]))
+            sys.stdin = io.StringIO(json.dumps(ev))
+            code = HOOK.main()
+            after = SL.read_hook_errors(e["live"])
+            per["I9:counter"] += 1
+            if code != 0 or len(after) - before != (1 if broken else 0):
+                miss["I9:counter"] += 1
+            if secret in json.dumps(after[before:]):
+                miss["I9:counter"] += 1
+        per["I9:not_counted"] += 1
+        if any(r.get("mode") == "REFUSE" and r.get("rule") is None for r in SL.read_rows(e["live"])):
+            miss["I9:not_counted"] += 1
+    finally:
+        HOOK.decide, HOOK.count_error, sys.stdin = real_decide, real_count, real_stdin
+
+
 def run_seed(seed: int, worlds: int) -> dict:
     rng = random.Random(seed)
     per, miss = Counter(), Counter()
@@ -305,6 +346,7 @@ def run_seed(seed: int, worlds: int) -> dict:
         judge_worlds(rng, e, worlds, per, miss)
         ladder_worlds(rng, worlds // 2, per, miss)
         hook_worlds(rng, e, worlds // 2, per, miss)
+        counter_worlds(rng, e, worlds // 4, per, miss)
     return {"worlds": worlds, "per": dict(sorted(per.items())), "misses": dict(sorted(miss.items()))}
 
 
@@ -337,6 +379,11 @@ def plant(name: str):
             rows = real_rows(j, command=command, **kw)
             return [dict(r, segment=command) for r in rows]
         patch(SL, "rows_for", whole)
+    elif name == "counter_silent":
+        patch(HOOK, "count_error", lambda *a, **k: None)
+    elif name == "error_as_refusal":
+        real_err = SL.hook_error_row
+        patch(SL, "hook_error_row", lambda **kw: dict(real_err(**kw), kind="shell_refusal", mode="REFUSE"))
     try:
         yield
     finally:
@@ -345,7 +392,8 @@ def plant(name: str):
 
 
 PLANTS = {"heredoc_blind": "I2", "redirect_as_arg": "I2", "unknown_is_live": "I3",
-          "window_ignored": "I4", "report_counted": "I4", "whole_command": "I5"}
+          "window_ignored": "I4", "report_counted": "I4", "whole_command": "I5",
+          "counter_silent": "I9", "error_as_refusal": "I9"}
 
 
 def _bad(t, inv):
@@ -372,6 +420,8 @@ def run(seeds, worlds: int) -> dict:
             not _bad(t, "I6") for t in out.values()),
         "I7 every library plant makes its target invariant RED": all(p["caught"] for p in plants.values()),
         "I8 the same seed twice gives the same counts": again == out[seeds[0]],
+        "I9 a call the hook raises on leaves one counter row, no secret, no rung": all(
+            not _bad(t, "I9") for t in out.values()),
     }
     return {"gate": "mc_f121_agent_law", "seeds": list(seeds), "worlds_per_seed": worlds, "R24": R24,
             "enforce_from": SL.ENFORCE_FROM, "invariants": inv, "plants": plants, "worlds": out,

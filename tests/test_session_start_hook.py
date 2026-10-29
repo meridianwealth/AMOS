@@ -150,3 +150,20 @@ def test_twin_a_plain_write_through_the_code_page_is_not_utf8():
     stream.flush()
     with pytest.raises(UnicodeDecodeError):
         raw.getvalue().decode("utf-8")
+
+
+def test_a_failing_shell_hook_is_named_at_session_start(tmp_path):
+    from adaptive_apex.governance import shell_law as SL
+    SL.append_rows(tmp_path, [SL.hook_error_row(at="2026-10-29T09:00:00+00:00", error="RuntimeError"),
+                              SL.hook_error_row(at="2026-10-29T09:01:00+00:00", error="KeyError"),
+                              SL.hook_error_row(at="2026-10-28T23:00:00+00:00", error="RuntimeError")])
+    line = H.hook_errors_line(tmp_path, "2026-10-29")
+    assert line.startswith("SHELL HOOK FAILING: 2 shell call(s) on 2026-10-29 ran UNJUDGED")
+    assert "KeyError, RuntimeError" in line
+
+
+def test_twin_a_quiet_day_prints_no_failing_line(tmp_path):
+    from adaptive_apex.governance import shell_law as SL
+    SL.append_rows(tmp_path, [SL.hook_error_row(at="2026-10-28T23:00:00+00:00", error="RuntimeError")])
+    assert H.hook_errors_line(tmp_path, "2026-10-29") is None
+    assert H.hook_errors_line(tmp_path / "absent", "2026-10-29") is None

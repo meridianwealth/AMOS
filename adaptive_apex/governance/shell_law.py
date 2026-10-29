@@ -567,6 +567,37 @@ def append_rows(live, rows: Iterable[dict]) -> List[int]:
             for r in rows]
 
 
+#: CL-458 (addendum 996, R-F121-6 RATIFIED): the hook fails open, so each call
+#: it could not judge is one row of this kind in the same record. The ladder
+#: reads `shell_refusal` rows only, so these count nothing against a session.
+HOOK_ERROR_KIND = "shell_hook_error"
+
+
+def hook_error_row(*, at: str, error: str, tool=None, session_id=None) -> dict:
+    """One shell call that ran while the hook was failing: when, which
+    exception TYPE, the tool, and the session id. Never the command text and
+    never the exception's message, because either can carry the command."""
+    return {"kind": HOOK_ERROR_KIND, "at": at, "on": at[:10], "error": str(error)[:80],
+            "tool": tool, "session_id": session_id}
+
+
+def read_hook_errors(live, *, since: str = "") -> List[dict]:
+    p = record_path(live)
+    try:
+        text = p.read_text(encoding="utf-8")
+    except OSError:
+        return []
+    out = []
+    for line in text.splitlines():
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(r, dict) and r.get("kind") == HOOK_ERROR_KIND and str(r.get("on") or "") >= since:
+            out.append(r)
+    return out
+
+
 def read_rows(live) -> List[dict]:
     p = record_path(live)
     try:

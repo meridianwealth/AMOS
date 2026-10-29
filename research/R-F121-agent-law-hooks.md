@@ -176,3 +176,17 @@ after. The prepared managed file settles the note's three points:
   is the live tree's, or points inside it. That was probed True on the live tree and on four worktrees of it, and
   False on three unrelated folders.
 - It leaves the bypass-permissions lock to Hussain, as his question.
+
+*Dated note, 2026-10-29 (prod-2f), CL-458, the absence counter of addendum 996:* each shell call the hook raises on
+is now ONE row of kind `shell_hook_error` in the same record. A row holds when, the exception TYPE, the tool and the
+session id, and never the command or the exception's message, either of which can carry the command. The ladder
+reads `shell_refusal` rows only, so these rows count against no session.
+- `tools/agent_law.py errors` lists them per day.
+- The session-start hook prints a `SHELL HOOK FAILING` line naming the day's count, so a broken hook is seen by the
+  next session the same day, not at the next nightly.
+- The gate's I9 (fixed before its first run) holds at seeds 20261028, 121 and fresh 291029. Its two plants turn it
+  RED: `counter_silent` (the code before) and `error_as_refusal`.
+- A live probe on 2026-10-29 fed the real hook non-JSON input. It exited 0, wrote one `JSONDecodeError` row, and the
+  session-start line named it. That row is the probe's, not a fault.
+- Limit: a hook that cannot import the library at all, or whose interpreter does not start, counts nothing. The
+  nightly and the sandbox stay the backstop for that, as addendum 980 states.

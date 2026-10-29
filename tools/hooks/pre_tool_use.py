@@ -80,12 +80,32 @@ def decide(event: dict, *, now: _dt.datetime, project: str, env=None, sessions_d
     return 0, "", rows
 
 
+def count_error(exc: BaseException, event, now: _dt.datetime, live=None) -> None:
+    """The absence counter (CL-458, addendum 996): one row per call the hook
+    could not judge, so a broken hook reads as N unjudged calls and not as a
+    quiet day. It records and never blocks: its own failure is swallowed, and
+    a hook that cannot even import this file is a limit it cannot count."""
+    try:
+        from adaptive_apex.governance import shell_law as SL
+        if live is None:
+            from adaptive_apex.governance import live_root
+            live = live_root.live_root(str(ROOT))
+        ev = event if isinstance(event, dict) else {}
+        at = now.astimezone(_dt.timezone.utc).isoformat(timespec="seconds")
+        SL.append_rows(live, [SL.hook_error_row(at=at, error=type(exc).__name__,
+                                                tool=ev.get("tool_name"), session_id=ev.get("session_id"))])
+    except Exception:                       # noqa: BLE001 - the counter never stops the call
+        pass
+
+
 def main() -> int:
+    event, now = None, _dt.datetime.now(_dt.timezone.utc)
     try:
         event = json.loads(sys.stdin.read() or "{}")
         project = os.environ.get("CLAUDE_PROJECT_DIR") or str(ROOT)
-        code, err, _rows = decide(event, now=_dt.datetime.now(_dt.timezone.utc), project=project)
-    except Exception:                       # noqa: BLE001 - fail open, by design (docstring)
+        code, err, _rows = decide(event, now=now, project=project)
+    except Exception as e:                  # noqa: BLE001 - fail open, by design (docstring)
+        count_error(e, event, now)
         return 0
     if err:
         try:                                # UTF-8, as the session start does (its `emit`)

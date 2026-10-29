@@ -255,5 +255,40 @@ def test_the_hook_does_nothing_in_another_project(estate, tmp_path):
 
 def test_the_hook_fails_open_on_input_it_cannot_read(monkeypatch, capsys):
     import io
+    counted = []
+    monkeypatch.setattr(HOOK, "count_error", lambda e, ev, now: counted.append(type(e).__name__))
     monkeypatch.setattr("sys.stdin", io.StringIO("not json"))
     assert HOOK.main() == 0 and capsys.readouterr().err == ""
+    assert counted == ["JSONDecodeError"]               # CL-458: the unjudged call is counted
+
+
+def test_a_failing_hook_counts_the_call_and_still_lets_it_through(monkeypatch, capsys):
+    import io
+
+    def boom(*a, **k):
+        raise RuntimeError("judge broke")
+    counted = []
+    monkeypatch.setattr(HOOK, "decide", boom)
+    monkeypatch.setattr(HOOK, "count_error", lambda e, ev, now: counted.append((type(e).__name__, ev)))
+    monkeypatch.setattr("sys.stdin", io.StringIO(json.dumps(_event("git stash", "C:/x"))))
+    assert HOOK.main() == 0 and capsys.readouterr().err == ""
+    assert [c[0] for c in counted] == ["RuntimeError"] and counted[0][1]["tool_name"] == "Bash"
+
+
+def test_the_absence_counter_writes_one_row_without_the_command(tmp_path):
+    now = _dt.datetime(2026, 10, 29, 12, 0, tzinfo=_dt.timezone.utc)
+    event = {"tool_name": "Bash", "tool_input": {"command": "git stash secret-token"}, "session_id": "s1"}
+    HOOK.count_error(RuntimeError("git stash secret-token"), event, now, live=tmp_path)
+    rows = SL.read_hook_errors(tmp_path)
+    assert len(rows) == 1 and rows[0]["error"] == "RuntimeError" and rows[0]["on"] == "2026-10-29"
+    assert rows[0]["tool"] == "Bash" and rows[0]["session_id"] == "s1"
+    assert "secret-token" not in Path(tmp_path, SL.RECORD_REL).read_text(encoding="utf-8")
+    assert SL.read_rows(tmp_path) == []                 # the ladder counts no error row
+
+
+def test_twin_the_absence_counter_never_raises_when_it_cannot_write(tmp_path):
+    blocker = tmp_path / "data"
+    blocker.write_text("a file where the record's folder must be", encoding="utf-8")
+    now = _dt.datetime(2026, 10, 29, tzinfo=_dt.timezone.utc)
+    HOOK.count_error(ValueError("x"), None, now, live=tmp_path)   # swallowed, never raised
+    assert SL.read_hook_errors(tmp_path) == []

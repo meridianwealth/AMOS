@@ -145,7 +145,20 @@ def fit(out: str) -> str:
     return out
 
 
-def compose(event: dict, *, project: str, vault=None, env=None, sessions_dir=None) -> str:
+def hook_errors_line(live, on: str):
+    """CL-458: the shell hook's own failures on `on` (a date), as one line,
+    or None when there were none. Read from the absence counter's rows."""
+    from adaptive_apex.governance import shell_law as SL
+    rows = [r for r in SL.read_hook_errors(live, since=on) if r.get("on") == on]
+    if not rows:
+        return None
+    kinds = sorted({str(r.get("error")) for r in rows})
+    return (f"SHELL HOOK FAILING: {len(rows)} shell call(s) on {on} ran UNJUDGED because the "
+            f"PreToolUse hook raised ({', '.join(kinds)}); it fails open (addendum 996)")
+
+
+def compose(event: dict, *, project: str, vault=None, env=None, sessions_dir=None,
+            now=None) -> str:
     from adaptive_apex.governance import shell_law as SL
     env = os.environ if env is None else env
     session, _source = SL.declared_session(event, env, SL.SESSIONS_DIR if sessions_dir is None
@@ -158,6 +171,14 @@ def compose(event: dict, *, project: str, vault=None, env=None, sessions_dir=Non
         unread += u
     except Exception as e:                  # noqa: BLE001 - named, never silent
         unread.append(f"the board ({type(e).__name__}: {e})")
+    if now is not None:
+        try:
+            from adaptive_apex.governance import live_root
+            line = hook_errors_line(live_root.live_root(cwd), now.date().isoformat())
+            if line:
+                parts.append(line)
+        except Exception as e:              # noqa: BLE001
+            unread.append(f"the shell hook's error count ({type(e).__name__}: {e})")
     try:
         text = Path(project, "CLAUDE.md").read_text(encoding="utf-8")
         parts += ["", "STANDING RULES (CLAUDE.md, each rule's first sentence):"]
@@ -200,7 +221,8 @@ def main() -> int:
         from tools.hooks.pre_tool_use import in_estate
         if not in_estate(project, str(live_root.live_root(str(ROOT)))):
             return 0                         # another project: this estate's law is not its law
-        emit(compose(event, project=project) + "\n")
+        import datetime as _dt               # the clock is read HERE, once (Standing rules)
+        emit(compose(event, project=project, now=_dt.datetime.now(_dt.timezone.utc)) + "\n")
     except Exception as e:                  # noqa: BLE001 - never blocks, always named
         emit(f"COULD NOT READ: the governing clauses ({type(e).__name__}: {e})\n")
     return 0

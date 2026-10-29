@@ -4,6 +4,11 @@ session-start hook presented, and whether a session's first act cited a clause
 
     py -3.14 tools/agent_law.py refusals [--since 2026-10-28] [--session S]
     py -3.14 tools/agent_law.py week --since 2026-10-28 [--until 2026-11-04]
+    py -3.14 tools/agent_law.py errors [--since 2026-10-29]
+
+`errors` is the absence counter (CL-458, addendum 996): per day, how many shell
+calls ran UNJUDGED because the PreToolUse hook raised, by exception type. The
+hook fails open, so a broken day reads here and never as a quiet one.
 
 `refusals` lists every row of the shell law's record by rule, session and
 mode, with each row's matched segment and id, so a person can ADJUDICATE the
@@ -131,6 +136,8 @@ def main(argv=None) -> int:
     r = sub.add_parser("refusals")
     r.add_argument("--since", default="")
     r.add_argument("--session", default="")
+    e = sub.add_parser("errors")
+    e.add_argument("--since", default="")
     w = sub.add_parser("week")
     w.add_argument("--since", required=True)
     w.add_argument("--until", default="")
@@ -144,6 +151,13 @@ def main(argv=None) -> int:
         for row in rows:
             print(f"  {row.get('at')}  {row.get('id')}  {row.get('session')}  {row.get('rule')}  "
                   f"{row.get('mode')}  {row.get('segment')}")
+        return 0
+    if a.cmd == "errors":
+        rows = SL.read_hook_errors(live_root.live_root(), since=a.since)
+        by = collections.Counter((r.get("on"), r.get("error")) for r in rows)
+        print(f"SHELL HOOK ERRORS — {len(rows)} unjudged call(s)")
+        for (on, err), n in sorted(by.items()):
+            print(f"  {on}  {n:5d}  {err}")
         return 0
     res = week(a.transcripts, since=a.since, until=a.until)
     print(json.dumps({k: v for k, v in res.items() if k != "by_session"}, indent=1))
