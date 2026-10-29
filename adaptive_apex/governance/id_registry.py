@@ -1019,6 +1019,10 @@ CL_DISPOSITION: dict = {
     # finishes, a mixed pair is a miss, and the standing loops read the cache
     # with a share-delete opener (governance/cache_reader_census.py pins it).
     "351": FOLDED_DONE,
+    # F98 / CL-438 (prod-49, 2026-10-29): the in-block ledger note writer
+    # replaces the ledger by temp and rename inside the append lock, retries a
+    # refused rename whole and never writes in place, and reads the write back.
+    "438": FOLDED_DONE,
     # F74 — R-F74-3, RULED by Hussain (addendum 809): the availability reader
     # reads both writers' spellings, a plan refusal reads ENTITLEMENT, G01
     # re-affirmed on the 30-transient floor with a first-429 tripwire.

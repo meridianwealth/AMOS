@@ -18,6 +18,24 @@ Concurrency: the read-modify-write happens INSIDE the same lock
 `append_addendum.py` and `locked_append` take, so a concurrent append cannot
 interleave. The insertion point is re-derived inside the lock, never passed in.
 
+CL-438 (F98, 2026-10-29) — THE WRITE IS KILL-SAFE. Inserting inside a block
+means writing the whole file, and this tool used to do that IN PLACE
+(`write_text` on the live ledger: truncate, then write ~7 MB). A kill, a full
+disk or an error after the open left a TRUNCATED ledger, and the working copy
+routinely carries other sessions' uncommitted addenda that no commit holds, so
+they could not be restored from git. The proofs above ran on the bytes BEFORE
+the write and could not see it. Now:
+  * the new bytes go to a temp private to this process beside the ledger and
+    are renamed over it by `adaptive_apex/runtime/durable_replace.py` — until
+    the rename the live ledger is untouched, and a failure removes the temp;
+  * line endings are carried through unchanged (read and written with
+    `newline=""`), so the only bytes that differ are the inserted ones;
+  * a rename a reader refuses (Windows: a reader that does not share delete)
+    is retried as a whole, still inside the lock, and on a spent budget NOTHING
+    is written — never a fall-back to writing in place;
+  * AFTER the rename the ledger is read back and must equal the bytes built,
+    so the write itself is proven, not only its inputs.
+
     py -3.14 tools/fold_pending/note_under_addendum.py <note.md> <N>
 """
 from __future__ import annotations
@@ -31,68 +49,140 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from adaptive_apex.governance.locked_append import (            # noqa: E402
     AppendLockTimeout, _lock, _unlock)
+from adaptive_apex.runtime import durable_replace as DR          # noqa: E402
 
 LEDGER = Path(__file__).resolve().parents[2] / "MILESTONE_LEDGER.md"
 HEAD = re.compile(r"^## Addendum (\d+)\b")
 
-note_path, target = Path(sys.argv[1]), int(sys.argv[2])
-note = note_path.read_text(encoding="utf-8").strip("\n")
-assert not note.startswith("## "), "a note is not a heading"
+#: Whole-write attempts after `durable_replace.replace`'s own ~311 ms budget is
+#: spent, and the pause before each — chosen a priori: the ledger's readers are
+#: suites and tools that hold it for milliseconds, so ~6 s more covers a burst
+#: of them while the lock still bounds how long appenders wait.
+REFUSED_RETRY_PAUSES_S = (0.25, 0.5, 1.0, 1.5, 2.5)
 
-deadline = time.monotonic() + 60.0
-with open(str(LEDGER) + ".lock", "a+b") as lk:
-    while True:
+
+class NoteRefused(Exception):
+    """Nothing was written; the message says why."""
+
+
+def _read_exact(path: Path) -> str:
+    with open(path, "r", encoding="utf-8", newline="") as fh:
+        return fh.read()
+
+
+def build(before: str, note: str, target: int) -> tuple[str, int, int]:
+    """The ledger with `note` inside Addendum `target`'s block, proven: removing
+    exactly the inserted lines gives `before` back, and the heading sequence is
+    unchanged. Returns (after, 0-based insertion line, inserted line count).
+    Line endings follow the ledger's own: a CRLF ledger gets CRLF lines."""
+    if note.lstrip("\r\n").startswith("## "):
+        raise NoteRefused("a note is not a heading")
+    eol = "\r\n" if before.count("\r\n") * 2 > before.count("\n") else "\n"
+    lines = before.split("\n")
+    note_lines = note.replace("\r\n", "\n").strip("\n").split("\n")
+    if eol == "\r\n":
+        note_lines = [l + "\r" for l in note_lines]
+
+    starts = [(n, int(m.group(1)))
+              for n, l in enumerate(lines) if (m := HEAD.match(l))]
+    mine = [n for n, num in starts if num == target]
+    if len(mine) != 1:
+        raise NoteRefused(f"{len(mine)} headings for Addendum {target}")
+    start = mine[0]
+    later = [n for n, _num in starts if n > start]
+    end = later[0] if later else len(lines)   # first line NOT in the block
+
+    # insert after the block's last non-blank line, so the note sits inside
+    # the block and the next heading keeps its blank-line separation
+    at = end
+    while at > start + 1 and lines[at - 1].strip() == "":
+        at -= 1
+    if at <= start + 1:
+        raise NoteRefused(f"Addendum {target}'s block looks empty")
+
+    block = [("\r" if eol == "\r\n" else "")] + note_lines
+    after_lines = lines[:at] + block + lines[at:]
+    after = "\n".join(after_lines)
+
+    # PROOF: removing exactly the inserted lines restores the file byte for byte
+    rest = [l for k, l in enumerate(after_lines)
+            if not (at <= k < at + len(block))]
+    if "\n".join(rest) != before:
+        raise NoteRefused("a line other than the inserted ones changed")
+    # PROOF: no heading moved relative to its own number
+    after_starts = [int(m.group(1))
+                    for l in after_lines if (m := HEAD.match(l))]
+    if after_starts != [num for _n, num in starts]:
+        raise NoteRefused("the heading sequence changed")
+    return after, at, len(block)
+
+
+def _publish(ledger: Path, after: str, *, write, sleep) -> None:
+    """Rename `after` over the ledger, kill-safe; retry a refused rename as a
+    whole; never write in place. Raises NoteRefused when the budget is spent."""
+    for pause in (0.0, *REFUSED_RETRY_PAUSES_S):
+        if pause:
+            sleep(pause)
         try:
-            _lock(lk)
-            break
-        except OSError:
-            if time.monotonic() > deadline:
-                raise AppendLockTimeout("no ledger append lock in 60s; nothing written")
-            time.sleep(0.005)
+            write(ledger, after)
+            return
+        except DR.ReplaceRefused as exc:
+            last = exc
+    raise NoteRefused(f"a reader held the ledger through every retry "
+                      f"({DR.describe(last)}); the ledger is as it was")
+
+
+def _durable(ledger: Path, text: str) -> None:
+    DR.write_text(ledger, text, encoding="utf-8", newline="")
+
+
+def insert_note(ledger: Path, note: str, target: int, *,
+                lock_timeout_s: float = 60.0, write=_durable,
+                sleep=time.sleep) -> tuple[int, int]:
+    """Insert `note` inside Addendum `target`'s block of `ledger`, under the
+    ledger's append lock. Returns (1-based line, inserted lines). Raises
+    NoteRefused (nothing written) or AppendLockTimeout."""
+    deadline = time.monotonic() + lock_timeout_s
+    with open(str(ledger) + ".lock", "a+b") as lk:
+        while True:
+            try:
+                _lock(lk)
+                break
+            except OSError:
+                if time.monotonic() > deadline:
+                    raise AppendLockTimeout(
+                        f"no ledger append lock in {lock_timeout_s:g}s; nothing written")
+                time.sleep(0.005)
+        try:
+            before = _read_exact(ledger)
+            after, at, n = build(before, note, target)
+            _publish(ledger, after, write=write, sleep=sleep)
+            # PROOF OF THE WRITE: the ledger now holds exactly the bytes built
+            # (CL-438: the proofs above see only the inputs)
+            on_disk = DR.read_shared_bytes(str(ledger))
+            if on_disk != after.encode("utf-8"):
+                raise SystemExit(
+                    f"WRITE NOT PROVEN: the ledger holds {len(on_disk)} bytes, "
+                    f"{len(after.encode('utf-8'))} were built. Do NOT write again; "
+                    f"compare it with `git show HEAD:{ledger.name}` and report it.")
+        finally:
+            _unlock(lk)
+    return at + 1, n
+
+
+def main(argv: list[str]) -> int:
+    note_path, target = Path(argv[1]), int(argv[2])
+    note = note_path.read_text(encoding="utf-8")
     try:
-        before = LEDGER.read_text(encoding="utf-8")
-        lines = before.split("\n")
+        line, n = insert_note(LEDGER, note, target)
+    except NoteRefused as exc:
+        print(f"ABORTED inside the lock: {exc}. Nothing written.", file=sys.stderr)
+        return 1
+    print(f"inserted a dated note INSIDE Addendum {target}'s block at line {line} "
+          f"({n - 1} lines); every pre-existing line byte-identical, the heading "
+          f"sequence unchanged, and the write read back byte for byte")
+    return 0
 
-        starts = [(n, int(m.group(1)))
-                  for n, l in enumerate(lines) if (m := HEAD.match(l))]
-        mine = [n for n, num in starts if num == target]
-        if len(mine) != 1:
-            sys.exit(f"ABORTED inside the lock: {len(mine)} headings for "
-                     f"Addendum {target}. Nothing written.")
-        start = mine[0]
-        later = [n for n, _num in starts if n > start]
-        end = later[0] if later else len(lines)   # first line NOT in the block
 
-        # insert after the block's last non-blank line, so the note sits inside
-        # the block and the next heading keeps its blank-line separation
-        at = end
-        while at > start + 1 and lines[at - 1].strip() == "":
-            at -= 1
-        if at <= start + 1:
-            sys.exit(f"ABORTED inside the lock: Addendum {target}'s block looks "
-                     f"empty. Nothing written.")
-
-        block = [""] + note.split("\n")
-        after_lines = lines[:at] + block + lines[at:]
-        after = "\n".join(after_lines)
-
-        # PROOF: removing exactly the inserted lines restores the file byte for byte
-        rest = [l for k, l in enumerate(after_lines)
-                if not (at <= k < at + len(block))]
-        if rest != lines:
-            sys.exit("ABORTED inside the lock: a line other than the inserted "
-                     "ones changed. Nothing written.")
-        # PROOF: no heading moved relative to its own number
-        after_starts = [(n, int(m.group(1)))
-                        for n, l in enumerate(after_lines) if (m := HEAD.match(l))]
-        if [num for _n, num in after_starts] != [num for _n, num in starts]:
-            sys.exit("ABORTED inside the lock: the heading sequence changed. "
-                     "Nothing written.")
-
-        LEDGER.write_text(after, encoding="utf-8", newline="\n")
-    finally:
-        _unlock(lk)
-
-print(f"inserted a dated note INSIDE Addendum {target}'s block at line {at + 1} "
-      f"({len(block) - 1} lines); every pre-existing line byte-identical and the "
-      f"heading sequence unchanged")
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
