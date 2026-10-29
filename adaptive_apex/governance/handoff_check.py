@@ -1045,7 +1045,11 @@ def _owning_fault(gate: str, rows: Dict[str, str]) -> Optional[str]:
 ACCEPTED_REDS: Dict[str, Tuple[str, str]] = {
     "scripts/mc_cl245_weekly_cadence.py": ("R-CL245-1", "2026-10-29"),    # RED on I3 alone, addendum 981
     "scripts/mc_cl410_series_clock.py": ("R-CL410-1", "2026-10-28"),      # RED on I4b alone, addendum 952
-    "scripts/mc_cl415_sibling_identity.py": ("R-CL415-1", "2026-10-28"),   # RED on L1 alone, addendum 962
+    # mc_cl415_sibling_identity (R-CL415-1, addendum 962, declared 2026-10-28)
+    # REMOVED 2026-10-29 by session prod-07, by addendum 979's rule: GREEN again,
+    # alone on 77ae5af5's code (2113.5 s); the L1 false alarm it accepted
+    # (AHCHY.US) is gone from the live leg, a state change, f1b5f554 the only
+    # code commit. A RED on L1 again is re-listed by citing R-CL415-1.
 }
 
 
