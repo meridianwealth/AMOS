@@ -1206,6 +1206,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-456": "K05",
     # a served series reads FILE_ABSENT while a publish renames its file
     "CL-457": "K10",
+    # 996 rules the absence counter; nothing counts the hook's own failures
+    "CL-458": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
