@@ -93,6 +93,16 @@ before any run at a floor above 0.8814 reads it
 prediction). At every lower floor it is one more world, and a world can only
 add a failure.
 
+THIRD BREAK WORLD REGISTERED BEFORE A RE-RUN READS IT (2026-10-29, F10 /
+CL-433; RULED by Hussain, "yes", the dated note of 2026-10-29 under ledger
+addendum 965). BTC-USD's own clean lower 95% bound moved to 1.024832 (n 302,
+re-measured 2026-10-29), above 1.0142, so I6 read BTC VACUOUS and STALE by
+953's own rule. One break world is registered at kappa 1.0249 - DERIVED FROM
+DATA: the bound rounded UP at the fourth place. Registered in a commit before
+any run reads it (`artifacts/cl433_btc_third_break_world_registration_2026-10-29.md`
+carries the prediction). The recurrence itself is a drafted fault awaiting a
+section 46.3 shape ruling, not this registration's.
+
 R1: SIZES are the coverage grid plus the creation notional (cost_coverage,
 cell_cost). CELLS 100,000 per world, chosen a priori (a 95% keep-rate is read
 to +-0.14 pp at that n). Seeds fixed below.
@@ -145,7 +155,7 @@ SIZES = (100.0, 1_000.0, 5_000.0, 10_000.0, 100_000.0)
 SEEDS = (20261013, 1, 7)
 SIGMAS = (0.56, 1.0, 1.5)
 ASYM = (0.5, 1.0, 2.0)
-KAPPAS = (0.5, 0.25, 0.8814, 1.0142)  # 0.8814, 1.0142: CL-433's registered break worlds (docstring)
+KAPPAS = (0.5, 0.25, 0.8814, 1.0142, 1.0249)  # 0.8814, 1.0142, 1.0249: CL-433's registered break worlds (docstring)
 CELLS = 100_000
 ARTIFACT = os.path.join("artifacts", "cl216_cost_notional_basis_2026-10-13",
                         "result.json")
