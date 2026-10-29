@@ -93093,3 +93093,58 @@ SUITE:
   - `test_health_loop_stages`'s live case reads `runs.jsonl` as ambiguous, as before.
 
 FILES: `adaptive_apex/data_vendors/market_data.py`, `adaptive_apex/series/trusted_series.py`, `adaptive_apex/series/cache_provenance.py`, `adaptive_apex/series/provenance.py`, `tests/test_cl359_cache_pair_joint_read.py`, `scripts/mc_cl359_cache_pair_joint_read.py`, `research/R-CL359-cache-pair-joint-read.md`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`; vault `05-build/open-items.md` (the CL-457 row, the L93 row and two Status cells).
+
+## Addendum 999 — F91 `SESSION-ACCOUNTABILITY`: CL-452 FIXED and folded onto the new register row `L94 CR-HANDOFF-KEY` — **a hand-off report is recorded only under a key the close can find; an unknown key is refused with the nearest full key named, and the reports already orphaned are listed** (session adaptive-apex-oneclick-prod-18; 2026-10-29)
+
+**The hand.** CL-452 was logged into F91 by amos-assistant on 2026-10-29 (repo 1835c99d, vault 20befad2). Hussain said "yes" to it being handed to prod-18 after F103, relayed by amos-assistant, and "yes" again in this session. It needs no ruling.
+
+**The gap (R3).** `adaptive_apex/governance/assignments.py` `record_handoff` checked the five sections and appended the report under any cluster string. Check H of the hand-off close matches the key exactly. On 2026-10-28 the assistant recorded prod-c5's F75 report under `F75` and prod-49's under `F02`. F75's close then read H FAIL, with its report on file.
+
+**The build** (repo bb3e2603):
+- `record_handoff` refuses a key that is neither a cluster on the board nor a key in the assignment ledger. The board is read through the close's own `handoff_check.cluster_table`, so the writer and the close agree on what a key is. Nothing is written.
+- The refusal names the nearest full key (`nearest_keys`): the key with its `#n` taken off, else every board key the short key begins, else the closest spellings.
+- `orphan_handoffs`, and `tools/assignments.py` with the subcommand orphans, name the reports recorded before the refusal. Live, there are three, each with exactly one full key:
+
+  | recorded as | session and date | full key |
+  |---|---|---|
+  | `F95-PAPER-FX-NOTIONAL-FREE#2` | prod-07, 2026-10-20 | F95-PAPER-FX-NOTIONAL-FREE |
+  | `F02` | prod-49, 2026-10-28 | F02-GATES-THAT-CANNOT-FAIL |
+  | `F75` | prod-c5, 2026-10-28 | F75-WEEKLY-JOB-RERUNS-ON-RESTART |
+
+  The record is append-only, so the assistant re-records each under its full key.
+
+**Not taken: resolving a unique short key automatically.** A short key shared by two clusters would then need a guess. RFC 9413 (A) says to refuse input that two readers interpret differently, against the robustness principle (RFC 1122, the contrary A source). Git's `help.autocorrect` (B) suggests by default and never corrects silently.
+
+**Gate** (`scripts/mc_cl452_handoff_key.py`; the plant is the PRE-FOLD writer loaded from git at f111f46e). The record under the CL-452 gate folder in `artifacts/` is GREEN on K1 to K5, over seeds 20261029, 7 and 4242 and 1,200 worlds drawn from the live board's 119 keys:
+- The pre-fold writer recorded every short, numbered and mistyped key.
+- The build refused all of them, named the true key in every one, and recorded every full key.
+
+**Tests and break test.** `tests/test_cl452_handoff_key.py`: 10 collected, 10 passed, on temporary ledgers. Six planted breakages, each RED, the source restored byte-identical:
+
+| plant | result |
+|---|---|
+| no key check (the fault) | 5 failed |
+| an assignment number is not taken off | 1 failed (it SURVIVED the first plant; strengthened with a board key that extends the base) |
+| no prefix rule | 3 failed |
+| the ledger's own keys are not known | 1 failed |
+| the board is not read | 6 failed |
+| every report is listed as an orphan | 1 failed |
+
+`research/R-CL452-handoff-key.md`, R24-conformant.
+
+**The fold.**
+- Vault 8798c53c: register row L94 `CR-HANDOFF-KEY` (DONE), and CL-452's Status cell FIXED, folded onto L94.
+- Repo bdbf7704: `CL_DISPOSITION["452"]`, and `FOLDED_CL_IDS` gains it.
+- The ratchet moves 53 to 52, measured with `tools/ratchet_pin.py` at vault 8798c53 in a scratch clone of plain HEAD bb3e2603 plus the fold's lines.
+
+RULINGS: none asked; none self-resolved.
+
+LEFTOVERS:
+- the three orphan reports stay in the append-only record — `LIMIT — the assistant re-records each under the full key the orphans subcommand prints`
+- `record_ruled` also takes a cluster string without a board check, but a ruling is matched by row and no close looks it up by key — `LIMIT — no close fails on it`
+
+SUITE:
+- Before, the 10 test files that import the module: 348 collected, 348 passed.
+- After, those files plus the new pin, `tests/test_artifact_records.py` and `tests/test_r24_proposal_legs.py`: 384 collected, 383 passed, 1 failed. The failure is `test_r24_proposal_legs`' note count at 10, as before (addendum 947's LEFTOVERS), and this build's note conforms.
+
+FILES: `adaptive_apex/governance/assignments.py`, `tools/assignments.py`, `tests/test_cl452_handoff_key.py`, `scripts/mc_cl452_handoff_key.py`, `research/R-CL452-handoff-key.md`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`; vault `05-build/open-items.md` (the L94 row and CL-452's Status cell).
