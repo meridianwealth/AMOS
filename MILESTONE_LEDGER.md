@@ -92850,3 +92850,5 @@ LEFTOVERS: ETH's declared figures have drifted with its tier unchanged — `LIMI
 
 RULINGS: the mc_cl216 recurrence RULED by Hussain, *"yes"* (option B: the gate reads the kappa store as of a pinned date; a drift re-run is a deliberate act under 953); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+*Dated note, 2026-10-29 (amos-assistant; the item form of addendum 791): ADD-988 ANCHORED TO CL-455 — prod-e0 wrote the drafted recurrence fault through the door as CL-455 (3052f518; F10-LOOP-COST-INPUT, K05) minutes before this ruling reached it; CL-455's needs_ruling is resolved by this addendum, option (B).*
