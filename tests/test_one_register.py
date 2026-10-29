@@ -930,8 +930,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "a4b3e0e8b2d3d092933a69e03acf12f9a619c31f"~~   # its pin, struck 2026-10-29 by the F103 / CL-359 fold below
 #: ~~UNFOLDED_CL_BASELINE = 53~~   # 2026-10-29 by the F103 / CL-359 fold (prod-18, ledger addendum 998; CL-359 and CL-457 folded onto L93 CR-CACHE-PAIR-JOINT-READ; -2 +1: CL-457 arrived, logged by this fold through the door and folded with it) MEASURED with tools/ratchet_pin.py at vault 63624ce in a shared scratch clone of plain HEAD cf5f014c plus these lines, counting HEAD's FOLDED_CL_IDS plus "359" and "457"
 #: ~~UNFOLDED_CL_VAULT = "63624ce8fb20072950f3a7b233fc71d4b5a845be"~~   # its pin, struck 2026-10-29 by the F91 / CL-452 fold below
-UNFOLDED_CL_BASELINE = 52   # 2026-10-29 by the F91 / CL-452 fold (prod-18, ledger addendum 999; CL-452 folded onto L94 CR-HANDOFF-KEY; -1: none arrived) MEASURED with tools/ratchet_pin.py at vault 8798c53 in a shared scratch clone of plain HEAD bb3e2603 plus these lines, counting HEAD's FOLDED_CL_IDS plus "452"
-UNFOLDED_CL_VAULT = "8798c53ce1098905d504658f2dd192b9bd271531"
+#: ~~UNFOLDED_CL_BASELINE = 52~~   # 2026-10-29 by the F91 / CL-452 fold (prod-18, ledger addendum 999; CL-452 folded onto L94 CR-HANDOFF-KEY; -1: none arrived) MEASURED with tools/ratchet_pin.py at vault 8798c53 in a shared scratch clone of plain HEAD bb3e2603 plus these lines, counting HEAD's FOLDED_CL_IDS plus "452"
+#: ~~UNFOLDED_CL_VAULT = "8798c53ce1098905d504658f2dd192b9bd271531"~~
+UNFOLDED_CL_BASELINE = 65   # 2026-10-29 by the F44 / CL-454 fold (prod-2f, ledger addendum 1001; -1 +14: CL-454 folded onto L10 CR-GOV-READINGS; arrived CL-458, prod-2f's door row into F121, and CL-459..CL-471, peers' door rows not yet folded) MEASURED with tools/ratchet_pin.py at vault fb5e43c, counting HEAD's FOLDED_CL_IDS plus "454"
+UNFOLDED_CL_VAULT = "fb5e43c12de154536fb31c5d99e621ff0068b5df"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1846,6 +1848,7 @@ FOLDED_CL_IDS = frozenset({
     "448",    # L92 CR-AGENT-LAW-HOOKS - the sanction ladder acts on refused acts only (F121, prod-2f, 2026-10-28)
     "451",    # L92 CR-AGENT-LAW-HOOKS - both hooks write their text as UTF-8 bytes (F121, prod-2f, 2026-10-29)
     "455",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS - mc_cl216 reads the kappa store as of a pinned date (F10 / CL-455, prod-e0, 2026-10-29, option B RULED in addendum 988)
+    "454",    # L10 CR-GOV-READINGS - a dated note's body is never a twin of the block above it (F44 / CL-454, prod-2f, 2026-10-29)
     "438",    # FOLDED_DONE - the in-block ledger note writer replaces the ledger by temp and rename, never in place, and reads the write back (F98 / CL-438, prod-49, 2026-10-29)
 })
 

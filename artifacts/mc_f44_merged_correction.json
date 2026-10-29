@@ -1,5 +1,6 @@
 {
- "cells_run": 35,
+ "cells_run": 37,
+ "corpus": "8b758efc78b1e700c5981ab957dd4b3ec82aa526",
  "fails": [],
  "limits_not_gated": {
   "far_twin@0.05": "0/200",
@@ -7,11 +8,11 @@
   "far_twin@0.2": "0/200",
   "far_twin@0.3": "0/200",
   "far_twin@0.5": "0/200",
-  "rewrapped@0.05": "103/200",
+  "rewrapped@0.05": "98/200",
   "rewrapped@0.1": "75/200",
-  "rewrapped@0.2": "60/200",
+  "rewrapped@0.2": "58/200",
   "rewrapped@0.3": "37/200",
-  "rewrapped@0.5": "4/200"
+  "rewrapped@0.5": "3/200"
  },
  "plant": null,
  "planted_leg": {
@@ -61,12 +62,12 @@
    "unexplained_unnamed": 0
   },
   "far_twin@0.5": {
-   "explained_miss": 155,
+   "explained_miss": 148,
    "hit": 0,
    "n": 200,
    "replaced_due": 0,
    "replaced_named": 0,
-   "unexplained_miss": 45,
+   "unexplained_miss": 52,
    "unexplained_unnamed": 0
   },
   "long_note_recap@0.0": {
@@ -96,12 +97,30 @@
    "unexplained_miss": 0,
    "unexplained_unnamed": 0
   },
+  "note_files@0.0": {
+   "explained_miss": 0,
+   "hit": 0,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 0,
+   "unexplained_unnamed": 0
+  },
+  "note_quote@0.0": {
+   "explained_miss": 0,
+   "hit": 0,
+   "n": 200,
+   "replaced_due": 0,
+   "replaced_named": 0,
+   "unexplained_miss": 0,
+   "unexplained_unnamed": 0
+  },
   "replace@0.05": {
    "explained_miss": 0,
    "hit": 0,
    "n": 200,
-   "replaced_due": 390,
-   "replaced_named": 389,
+   "replaced_due": 397,
+   "replaced_named": 396,
    "unexplained_miss": 0,
    "unexplained_unnamed": 0
   },
@@ -109,26 +128,26 @@
    "explained_miss": 0,
    "hit": 0,
    "n": 200,
-   "replaced_due": 368,
-   "replaced_named": 365,
+   "replaced_due": 394,
+   "replaced_named": 390,
    "unexplained_miss": 0,
    "unexplained_unnamed": 0
   },
   "replace@0.2": {
    "explained_miss": 0,
-   "hit": 2,
+   "hit": 1,
    "n": 200,
-   "replaced_due": 401,
-   "replaced_named": 400,
+   "replaced_due": 397,
+   "replaced_named": 392,
    "unexplained_miss": 0,
    "unexplained_unnamed": 0
   },
   "replace@0.3": {
    "explained_miss": 0,
-   "hit": 1,
+   "hit": 0,
    "n": 200,
-   "replaced_due": 406,
-   "replaced_named": 403,
+   "replaced_due": 385,
+   "replaced_named": 382,
    "unexplained_miss": 0,
    "unexplained_unnamed": 0
   },
@@ -136,14 +155,14 @@
    "explained_miss": 0,
    "hit": 0,
    "n": 200,
-   "replaced_due": 396,
-   "replaced_named": 62,
+   "replaced_due": 393,
+   "replaced_named": 60,
    "unexplained_miss": 0,
    "unexplained_unnamed": 0
   },
   "restore_after@0.05": {
-   "explained_miss": 0,
-   "hit": 200,
+   "explained_miss": 1,
+   "hit": 199,
    "n": 200,
    "replaced_due": 0,
    "replaced_named": 0,
@@ -178,12 +197,12 @@
    "unexplained_unnamed": 0
   },
   "restore_after@0.5": {
-   "explained_miss": 151,
-   "hit": 34,
+   "explained_miss": 159,
+   "hit": 32,
    "n": 200,
    "replaced_due": 0,
    "replaced_named": 0,
-   "unexplained_miss": 15,
+   "unexplained_miss": 9,
    "unexplained_unnamed": 0
   },
   "restore_before@0.05": {
@@ -196,8 +215,8 @@
    "unexplained_unnamed": 0
   },
   "restore_before@0.1": {
-   "explained_miss": 1,
-   "hit": 199,
+   "explained_miss": 0,
+   "hit": 200,
    "n": 200,
    "replaced_due": 0,
    "replaced_named": 0,
@@ -205,8 +224,8 @@
    "unexplained_unnamed": 0
   },
   "restore_before@0.2": {
-   "explained_miss": 1,
-   "hit": 199,
+   "explained_miss": 0,
+   "hit": 200,
    "n": 200,
    "replaced_due": 0,
    "replaced_named": 0,
@@ -223,39 +242,39 @@
    "unexplained_unnamed": 0
   },
   "restore_before@0.5": {
-   "explained_miss": 155,
-   "hit": 32,
+   "explained_miss": 164,
+   "hit": 22,
    "n": 200,
    "replaced_due": 0,
    "replaced_named": 0,
-   "unexplained_miss": 13,
+   "unexplained_miss": 14,
    "unexplained_unnamed": 0
   },
   "rewrapped@0.05": {
    "explained_miss": 0,
-   "hit": 103,
+   "hit": 98,
    "n": 200,
    "replaced_due": 0,
    "replaced_named": 0,
-   "unexplained_miss": 97,
+   "unexplained_miss": 102,
    "unexplained_unnamed": 0
   },
   "rewrapped@0.1": {
-   "explained_miss": 0,
+   "explained_miss": 1,
    "hit": 75,
    "n": 200,
    "replaced_due": 0,
    "replaced_named": 0,
-   "unexplained_miss": 125,
+   "unexplained_miss": 124,
    "unexplained_unnamed": 0
   },
   "rewrapped@0.2": {
    "explained_miss": 0,
-   "hit": 60,
+   "hit": 58,
    "n": 200,
    "replaced_due": 0,
    "replaced_named": 0,
-   "unexplained_miss": 140,
+   "unexplained_miss": 142,
    "unexplained_unnamed": 0
   },
   "rewrapped@0.3": {
@@ -269,11 +288,11 @@
   },
   "rewrapped@0.5": {
    "explained_miss": 148,
-   "hit": 4,
+   "hit": 3,
    "n": 200,
    "replaced_due": 0,
    "replaced_named": 0,
-   "unexplained_miss": 48,
+   "unexplained_miss": 49,
    "unexplained_unnamed": 0
   },
   "strike_in_place@0.0": {
@@ -339,16 +358,16 @@
   "recent_pairs": 40
  },
  "recall": {
-  "restore_after@0.05": "200/200",
+  "restore_after@0.05": "199/200",
   "restore_after@0.1": "200/200",
   "restore_after@0.2": "200/200",
   "restore_after@0.3": "200/200",
-  "restore_after@0.5": "34/200",
+  "restore_after@0.5": "32/200",
   "restore_before@0.05": "199/200",
-  "restore_before@0.1": "199/200",
-  "restore_before@0.2": "199/200",
+  "restore_before@0.1": "200/200",
+  "restore_before@0.2": "200/200",
   "restore_before@0.3": "200/200",
-  "restore_before@0.5": "32/200",
+  "restore_before@0.5": "22/200",
   "struck_twin@0.05": "200/200",
   "struck_twin@0.1": "200/200",
   "struck_twin@0.2": "200/200",

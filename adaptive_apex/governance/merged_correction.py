@@ -62,6 +62,14 @@ of the others). An added line is NEVER a twin when it (1) repeats a line the
 base already holds, (2) opens a dated note while the kept line does not, or
 (3) is a sanctioned correction keeping the words of a line the same edit
 removed. Each was a false positive the gate or the history found first.
+*(Dated note, 2026-10-29, F44 / CL-454, session prod-2f: a fourth exclusion.
+An added line is never a twin when (4) it is a dated note's BODY: a line after
+a MARKED note opening in the same added run (`note_body`). The stager refused a
+dated note ending with its own FILES line, whose FILES line twinned the
+addendum's FILES line above it: 34 of 200 legit gate worlds, and addendum 734's
+shape directly. A note whose body quotes a line above it read merged in 64 of
+200. Recall on every gated merge cell is unchanged at two seeds; the re-wrapped
+LIMIT lost 1 of 200 at two edit sizes.)*
 
 WHAT IT CANNOT DO
 ==================
@@ -169,6 +177,39 @@ def _opens_note(line: str) -> bool:
     return bool(DATED_OPENING.match(line))
 
 
+#: a heading ends a note: the next addendum is not the note's body
+HEADING = re.compile(r"^#{1,6}\s")
+#: the MARKED opening that starts a note's body: `DATED_OPENING` with at
+#: least one leading `*`, `_` or `(`. Measured on the live ledger 2026-10-29:
+#: of 678 lines `DATED_OPENING` matches, the 70 without a marker are wrapped
+#: continuation lines ("corrected in place; ..."), not openings; and the gate's
+#: worlds found one, a re-spelled content line whose first word became
+#: "STRUCK", that took the restored lines after it for a note's body.
+NOTE_START = re.compile(r"^\s*[*_(]+\s*(?:dated|struck|corrected|re-spelled)\b", re.I)
+
+
+def note_body(new_lines: Sequence[str], j1: int, j2: int) -> set:
+    """Indices of the added run [j1, j2) that are a dated note's BODY: every
+    line after a MARKED note opening (`NOTE_START`), up to the run's end or a
+    heading.
+    CL-454: a note's lines mirror the block above it BY FORM, never as copies
+    — its own FILES line beside the addendum's FILES line scored 0.597 on
+    addendum 734's shape, and with the opening excluded that one line was the
+    run's whole comparable half, so the stager refused a sanctioned note. The
+    OPENING itself stays judged by the rule above (`_opens_note`): a restored
+    note opens beside the note it duplicates, so its opening is its twin."""
+    out, inside = set(), False
+    for j in range(j1, j2):
+        line = new_lines[j]
+        if HEADING.match(line):
+            inside = False
+        elif inside:
+            out.add(j)
+        elif NOTE_START.match(line):
+            inside = True
+    return out
+
+
 def char_ratio(a: str, b: str) -> float:
     return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
 
@@ -256,7 +297,8 @@ def twins(old_lines: Sequence[str], new_lines: Sequence[str],
         # gate's fresh seed: a struck row in a table of near-identical rows
         # read as a twin of the row beside it (2 in 200 legit worlds).
         gone = [g for g in old_lines[i1:i2] if g.strip()] if op == "replace" else []
-        mine = [j for j in range(j1, j2) if _comparable(new_lines[j])
+        body = note_body(new_lines, j1, j2)
+        mine = [j for j in range(j1, j2) if _comparable(new_lines[j]) and j not in body
                 and new_lines[j] not in present
                 and not (_SANCTION.search(new_lines[j])
                          and any(kept_in(g, new_lines[j]) for g in gone))]

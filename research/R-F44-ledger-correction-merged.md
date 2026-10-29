@@ -188,3 +188,58 @@ stager's refusal invited; the simulation shows a base-relative, per-run reading
 separates it from every legitimate edit tried, and the opposing source (B)
 marks the boundary: "both lines" is right when both are wanted, which a line
 and its correction never are.
+
+## 9. CL-454 — a dated note's own seam line read as a twin (2026-10-29, session prod-2f)
+
+**The gap (R3).** No rule told a note's BODY from the block's content. Only the opening line of a note was excluded
+(exclusion 2). A note that ends with its own FILES line directly under the addendum's FILES line pairs those two lines
+positionally. With the opening skipped, that FILES pair was the run's whole comparable half, so it scored 1 of 2, met
+RUN_SHARE, and `prove_stageable` refused a sanctioned note. That was addendum 734's shape, score 0.597, prod-07's
+direct reproduction at 0df82c6a.
+
+**What the mechanism does that the check does not require.** The row names the FILES line. The build excludes every
+line of a note's body, the lines after a MARKED opening up to the run's end or a heading. That also covers a note
+whose body QUOTES or re-spells a line above it. The gate's new legit world `note_quote` measures that shape, and the
+old rule read it merged in 64 of 200 (seed 20261008) and 68 of 200 (seed 271029).
+
+**Sources.**
+
+| Grade | Source | What it says | What it decides |
+|---|---|---|---|
+| A | `CLAUDE.md` Standing rules, the append-only bullet (the estate's own primary rule) | *"strike the wrong text, leave it struck, append a dated note saying what was checked and how"* | A dated note is the sanctioned form of commentary ON text above it, so its body may restate that text by design. A merged correction is a copy of a CONTENT line and never arrives under a note opening it did not carry. |
+| A | Shapiro et al. 2011 (§5, above) | the tombstone is the only removal a G-Set has | Unchanged. A restored note opens beside the note it duplicates, so its OPENING stays judged (exclusion 2's exception), and a merged note is still seen by its opening. |
+| B | `gitattributes(5)` union driver (§5) — **the source arguing the other way** | both versions are kept, and *"the user should verify the result"* | A rule that trusts a form can be fooled by content shaped like the form. Reconciled by measurement: a merged twin under a marked note opening is a corner the gate measures as a LIMIT. |
+
+**Measured.**
+- On the live ledger, `DATED_OPENING` matches 678 lines. The 70 without a leading `*`, `_` or `(` are wrapped
+  continuation lines, not openings, so a note body starts only at a MARKED opening (`NOTE_START`).
+- The first form of the build began the body at any opening. The gate then missed one restore_after@0.2 world: a
+  re-spelled line whose first word became "STRUCK" swallowed the restored lines after it. The marked form fixed it.
+  Both forms were tested, and the test `test_an_unmarked_opening_word_does_not_start_a_note_body` pins the case.
+
+**Gate** (`scripts/mc_f44_merged_correction.py`):
+
+| Seed | New rule | Old rule (`note_body` stubbed empty) |
+|---|---|---|
+| 20261008 | GREEN | RED: `note_files` 34/200, `note_quote` 64/200 |
+| 271029 (fresh) | GREEN | RED: 35/200 and 68/200 |
+
+- Recall is identical in every gated merge cell at both seeds.
+- The ungated re-wrapped LIMIT lost 1 of 200 at two edit sizes at the fixed seed: a re-wrapped chunk can begin with a
+  marked opening. It is recorded, not gated.
+- All four plants still read RED.
+- The real leg is unchanged: bd78883 is refused with 4 twins, the pre-restore reading names 3, and the 40 recent pairs
+  read clean.
+
+**Checklist.**
+- The holdout was not reused, because the fresh seed was not read before the build was fixed.
+- The labels are not hindsight: the legit worlds are by construction.
+- The cell size is 200 worlds.
+- The trials are counted: two build forms, two seeds, four plants.
+- There is no cost difference.
+- No settled ruling is re-opened: exclusion 2 stands, extended.
+- No existing module is duplicated: `_opens_note` and the stager's pairing are reused.
+
+**Known gap.** A merged correction whose re-spelled line sits after a marked dated opening, inside the same added run,
+and whose opening does not itself twin, is not seen. That needs a session to write a correction as a dated note's
+body and then restore the original beside it. The ledger's history holds no instance (§4's replay, 615 pairs).

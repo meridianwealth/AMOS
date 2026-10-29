@@ -103,6 +103,53 @@ def test_a_dated_line_duplicating_a_dated_line_is_still_a_twin():
     assert len(mc.twins(old, new)) == 1
 
 
+#: CL-454's shape, from addendum 734: the block ends with its addendum's FILES
+#: line and a dated note under it ends with the note's OWN FILES line
+FILES_734 = "FILES: `MILESTONE_LEDGER.md` (this addendum)."
+NOTE_734 = ['*Dated note 2026-10-08, same day - the line reading "x" stands.*',
+            "FILES: MILESTONE_LEDGER.md (this addendum); "
+            "research/R-ASSISTANT-PRESENTATION-LIST.md (dated line)."]
+
+
+def test_a_dated_note_ending_with_its_own_files_line_stages():
+    body = BODY[:-1] + [FILES_734]
+    assert mc.twin_score(NOTE_734[1], FILES_734) > 0        # the pair alone still reads
+    assert mc.twins(body, body + [""] + NOTE_734) == ()
+    v = ls.prove_stageable(_ledger((734, body)), _ledger((734, body + [""] + NOTE_734)))
+    assert v.ok, v.reasons
+    assert v.merged == ()
+
+
+def test_twin_without_the_note_body_rule_the_same_note_reads_merged(monkeypatch):
+    body = BODY[:-1] + [FILES_734]
+    monkeypatch.setattr(mc, "note_body", lambda *a: set())
+    assert len(mc.twins(body, body + [""] + NOTE_734)) == 1
+
+
+def test_a_note_body_quoting_a_line_above_it_is_not_a_twin():
+    body = BODY[:-1] + [FILES_734]
+    note = ["*Dated note 2026-10-29 - one line above is corrected:*",
+            BODY[-3].replace("(new, 26)", "(new, 27)"), NOTE_734[1]]
+    assert mc.twins(body, body + [""] + note) == ()
+
+
+def test_a_restored_note_beside_its_note_is_still_a_twin():
+    note = ["*Dated note 2026-10-08 - the figure is 7,618 collected and stands.*",
+            "the suite reads 7,618 collected and 7,618 passed at that commit"]
+    again = ["*Dated note 2026-10-08 - the figure is 7,630 collected and stands.*",
+             "the suite reads 7,630 collected and 7,630 passed at that commit"]
+    old = BODY + note
+    assert len(mc.twins(old, old + again)) >= 1
+
+
+def test_an_unmarked_opening_word_does_not_start_a_note_body():
+    old = BODY
+    restored = ["STRUCK " + BODY[1], BODY[2].replace("folded", "merged")]
+    new = _with(BODY, 3, restored)
+    assert mc.note_body(new, 3, 5) == set()
+    assert len(mc.twins(old, new)) >= 1
+
+
 def test_a_long_note_echoing_one_line_is_not_a_merged_run():
     """The per-line rule's false positives in history: one echo inside an
     appended run of 43 to 319 lines. RUN_SHARE reads the run."""

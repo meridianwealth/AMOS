@@ -48,7 +48,12 @@ line. The stager reads that shape as merged (fault CL-454), so this gate reads
 RED on it until CL-454 is fixed. *(Corrected 2026-10-29, same day, session
 prod-07: this note first named the fault CL-452, the id of the draft before it
 went through the door; the door issued 452 and 453 to two other rows first and
-this one as CL-454, commit 8054abe7.)*)* Two LIMITS
+this one as CL-454, commit 8054abe7.)*)* *(Dated note, 2026-10-29, same day,
+session prod-2f: CL-454 is FIXED and this gate reads GREEN at seeds 20261008
+and 271029 (`note_files` 0 of 200, it was 34 and 35). The legit world
+`note_quote` is added with the fix: a dated note whose body quotes,
+re-spelled, the block line its position pairs with. The old rule read it
+merged in 64 and 68 of 200.)* Two LIMITS
 are measured and printed, never gated: a twin restored more than a run away
 from its original, and a run re-wrapped to a different line count — the
 positional pairing cannot see either, and both are stated in the module.
@@ -97,14 +102,17 @@ RECALL_FLOOR = 0.95
 SHARES = (0.05, 0.1, 0.2, 0.3, 0.5)
 MERGE_KINDS = ("restore_after", "restore_before", "struck_twin")
 LEGIT_KINDS = ("note_end", "long_note_recap", "strike_in_place",
-               "exact_repeat", "new_addendum", "note_files")
+               "exact_repeat", "new_addendum", "note_files", "note_quote")
 #: CL-424 (2026-10-29): the ledger commit the corpus and the real leg read.
 #: CHOSEN A PRIORI: the gate's own landing commit (8b758efc, CL-144, addendum
 #: 650), the ledger its recorded GREEN was measured on; bd78883 and 346b10c,
 #: which the real leg reads, are both its ancestors.
 CORPUS_COMMIT = "8b758efc78b1e700c5981ab957dd4b3ec82aa526"
-#: the legit kinds a known fault makes read as merged, with the fault's id
-KNOWN_FAULTS = {"note_files": "CL-454"}
+#: the legit kinds a known fault makes read as merged, with the fault's id.
+#: ~~{"note_files": "CL-454"}~~ empty from 2026-10-29: CL-454 is FIXED (the
+#: note-body exclusion in `merged_correction.note_body`), and `note_quote`,
+#: a note whose body quotes the line above, was added with the fix.
+KNOWN_FAULTS = {}
 SPAN = re.compile(r"`([^`\s]+)\.py`")
 
 
@@ -211,6 +219,14 @@ def world(rng, kind, share, data, vocab):
         files = [b[-1] for _n, b in data if b[-1].startswith("FILES:") and b[-1] != body[-1]]
         body += ["", "*Dated note 2026-10-08, same day — the block above stands as written.*",
                  rng.choice(files)]
+    elif kind == "note_quote":
+        # CL-454, beyond the row: a note whose BODY quotes, re-spelled, the
+        # block line its position pairs with, and ends with its own FILES line
+        if not body[-1].startswith("FILES:") or not comparable(body[-2]):
+            return None
+        files = [b[-1] for _n, b in data if b[-1].startswith("FILES:") and b[-1] != body[-1]]
+        body += ["", "*Dated note 2026-10-08, same day — one line above is corrected:*",
+                 edit(body[-2], 0.1, rng, vocab), rng.choice(files)]
     elif kind == "long_note_recap":
         k = rng.randint(6, 20)
         note = [rng.choice([l for _n, b in data for l in b if comparable(l)]) for _ in range(k)]
