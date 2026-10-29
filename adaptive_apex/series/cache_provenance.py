@@ -410,11 +410,80 @@ def census(run_on: str, cache_dir: str = "data/cache",
     from counting lines, and its own domain is narrower (see the module
     docstring). The on-demand measurement turns it on.
     """
-    pairs: List[Tuple[str, Optional[int]]] = []
+    # CL-359 (F103): ~~`rows_in` on every CSV, then each sidecar in
+    # `report`~~ — the whole loop lay between a file's count and its
+    # record's reading, so a publish inside it paired one vintage's rows with
+    # another's trusted prefix. Each pair is now read ONCE, under one pair
+    # lock, its digest checked (`market_data.read_pair`), and the count, the
+    # record and the spacing all come from that one read.
+    verdicts: List[SeriesVerdict] = []
     for stem in cached_instruments(cache_dir):
         path = data_file_for(stem, cache_dir)
-        pairs.append((stem, rows_in(path) if path is not None else None))
-    return report(pairs, run_on, cache_dir, check_spacing)
+        verdicts.append(_verdict_from_pair(stem, path, check_spacing))
+    return ProvenanceReport(run_on=run_on, verdicts=tuple(verdicts))
+
+
+def _verdict_from_pair(instrument: str, path, check_spacing: bool
+                       ) -> SeriesVerdict:
+    """`verdict_for`'s reading over one `market_data.read_pair` (CL-359).
+    A pair whose sidecar describes other bytes reads PAIR_MISMATCH, named
+    with both digests; it is a record that does not describe its file."""
+    if path is None:
+        return SeriesVerdict(
+            instrument=instrument, data_file=None, record_state="ABSENT",
+            sidecar_spelling=None,
+            reason=("no cached series file under either preferred suffix "
+                    f"{PREFERRED_SUFFIXES}"),
+            loaded_bars=None, trusted_bars=None, declared_symbol=None,
+            symbol_agrees=None, spacing_state=None, spacing_reason=None)
+    from ..data_vendors import market_data as md
+    try:
+        pr = md.read_pair(path)
+    except md.CachePairMismatch as exc:
+        return SeriesVerdict(instrument, path.name, "PAIR_MISMATCH", None,
+                             str(exc), None, None, None, None, None, None)
+    except OSError as exc:
+        return SeriesVerdict(instrument, path.name, "UNREADABLE", None,
+                             f"the pair could not be read: {exc}", None,
+                             None, None, None, None, None)
+    rows = pr.rows
+    if pr.sidecar_state == "ABSENT":
+        return SeriesVerdict(instrument, path.name, "ABSENT", None,
+                             f"no provenance sidecar beside {path.name} "
+                             "under either spelling", rows, None, None, None,
+                             None, None)
+    if pr.sidecar_state == "AMBIGUOUS":
+        return SeriesVerdict(instrument, path.name, "AMBIGUOUS", None,
+                             f"two sidecars travel with {path.name} and they "
+                             "differ", rows, None, None, None, None, None)
+    try:
+        prov = pv.provenance_from_text(pr.sidecar_text, pr.sidecar_path)
+    except pv.ProvenanceMalformed as exc:
+        return SeriesVerdict(instrument, path.name, "MALFORMED", pr.spelling,
+                             str(exc), rows, None, None, None, None, None)
+    spacing_state = spacing_reason = None
+    if check_spacing:
+        try:
+            stamps = pv.timestamps_from_csv_text(pr.text, path)
+        except Exception as exc:                            # noqa: BLE001
+            spacing_state = "SPACING_UNREADABLE"
+            spacing_reason = (f"the file's own timestamps could not be read "
+                              f"({type(exc).__name__}: {exc}); no pass is "
+                              f"reported for a check that did not run")
+        else:
+            try:
+                pv.verify_spacing(stamps, prov)
+                spacing_state = "OK"
+            except pv.ResolutionMismatch as exc:
+                spacing_state, spacing_reason = "MISMATCH", str(exc)
+            except pv.ResolutionUnverifiable as exc:
+                spacing_state, spacing_reason = "UNVERIFIABLE", str(exc)
+    return SeriesVerdict(
+        instrument=instrument, data_file=path.name, record_state="OK",
+        sidecar_spelling=pr.spelling, reason=None, loaded_bars=rows,
+        trusted_bars=prov.trusted_bars, declared_symbol=prov.symbol,
+        symbol_agrees=_symbol_matches(prov.symbol, instrument),
+        spacing_state=spacing_state, spacing_reason=spacing_reason)
 
 
 def provenance_receipt(run_on: str, repo: str = ".",

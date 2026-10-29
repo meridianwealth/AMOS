@@ -168,7 +168,28 @@ def resolve_cache_read(symbol: str, interval: str,
     file_interval = source or interval
     suffix = "daily" if file_interval == "1d" else file_interval
     path = cache / f"{safe_stem(symbol)}{suffix and '_' + suffix}.csv"
-    return CacheRead(interval, path if path.exists() else None, factor, source)
+    present = path.exists() or _present_under_lock(path)
+    return CacheRead(interval, path if present else None, factor, source)
+
+
+def _present_under_lock(path: pathlib.Path) -> bool:
+    """Is a cache file that looked absent really absent? (CL-359's gate.)
+
+    A publish renames the pair over the live names, and for a moment the
+    name is gone: measured under a publisher, `os.stat` on the CSV raised
+    FileNotFoundError 1,256 times in 512,917 calls (175 publishes in 7 s),
+    and the gate read 2 of 755 served series as FILE_ABSENT. The publish
+    holds the pair lock throughout, so the second look is taken under it.
+    Only where the pair's lock file exists (it has been read or published
+    before): a file that never existed is answered without creating a lock
+    file beside it, so asking about absent intervals leaves nothing behind.
+    """
+    import os
+    if not os.path.exists(os.path.abspath(os.fspath(path)) + ".rwlock"):
+        return False
+    from adaptive_apex.governance.locked_append import pair_lock
+    with pair_lock(path):
+        return path.exists()
 
 
 @dataclass(frozen=True)
@@ -192,6 +213,12 @@ class TrustedReading:
     reason: Optional[str]
     data_file: Optional[str]
     factor: int
+    #: CL-359: where the record came from — "served" (the sidecar the data
+    #: layer read under the same pair lock as the series in hand), "separate"
+    #: (one read of the sidecar now, because the series did not come from
+    #: the data layer in this process; the two may be different vintages,
+    #: and this says so), or None where no record was read.
+    record_read: Optional[str] = None
 
     @property
     def bars_excluded(self) -> int:
@@ -229,17 +256,59 @@ class TrustedReading:
                 "bars_excluded": self.bars_excluded,
                 "trusted": self.trusted, "basis": self.basis,
                 "reason": self.reason, "data_file": self.data_file,
-                "factor": self.factor, "note": self.note()}
+                "factor": self.factor, "record_read": self.record_read,
+                "note": self.note()}
 
 
-def _unreached(symbol, interval, series, state, reason, read) -> TrustedReading:
+def _unreached(symbol, interval, series, state, reason, read,
+               record_read=None) -> TrustedReading:
     """Nothing excluded, the whole series consumed, the state NAMED."""
     return TrustedReading(
         symbol=symbol, interval=interval, state=state, kept=list(series),
         exclusion=None, bars_in=len(series), trusted=None, basis=None,
         reason=reason,
         data_file=read.path.name if read.path is not None else None,
-        factor=read.factor)
+        factor=read.factor, record_read=record_read)
+
+
+def _the_record(path):
+    """(sidecar path, sidecar text, "served" | "separate") — ONE record.
+
+    CL-359 (F103). Before this, the rule read the sidecar three times
+    (`load_provenance`, `_sidecar_bars`, `_basis_of`), each at its own moment
+    and each after the series was read, so a publish between any two paired
+    the series with another vintage's count, prefix or basis. Now:
+
+    * where the data layer served this file in this process, the sidecar it
+      read UNDER THE SAME PAIR LOCK as the series (`market_data.
+      served_sidecar`) — the record of the series in hand;
+    * otherwise, ONE read of the sidecar now, under the pair lock, labelled
+      "separate", because nothing then ties it to the series in hand.
+
+    A canonical-spelling sidecar (`<file>.csv.provenance.json`) sends the read
+    down the separate route, so `resolve_sidecar`'s ambiguity refusal still
+    applies to it. Raises what `resolve_sidecar` raises.
+    """
+    from ..data_vendors import market_data as md
+    append_p, _replace = pv.sidecar_candidates(path)
+    served, side_text = md.served_sidecar(path)
+    if served and side_text is not None and not append_p.exists():
+        return path.with_suffix(".provenance.json"), side_text, "served"
+    from adaptive_apex.governance.locked_append import pair_lock
+    from adaptive_apex.runtime.durable_replace import read_shared_text  # CL-351: shares delete
+    with pair_lock(path):
+        sidecar, _spelling = pv.resolve_sidecar(path)
+        text = read_shared_text(sidecar, encoding="utf-8-sig")
+    return sidecar, text, "separate"
+
+
+def _raw(text) -> Optional[dict]:
+    import json
+    try:
+        raw = json.loads(text.lstrip("\ufeff"))
+    except (ValueError, AttributeError):
+        return None
+    return raw if isinstance(raw, dict) else None
 
 
 def trusted_reading(series: Sequence, symbol: str, interval: str,
@@ -267,24 +336,31 @@ def trusted_reading(series: Sequence, symbol: str, interval: str,
                f"{read.resampled_from})" if read.is_resampled else ""), read)
 
     try:
-        prov = pv.load_provenance(read.path)
+        side_p, side_text, how = _the_record(read.path)
     except pv.ProvenanceAbsent as exc:
         return _unreached(symbol, interval, series, "RECORD_ABSENT",
-                          str(exc)[:300], read)
-    except pv.ProvenanceMalformed as exc:
-        return _unreached(symbol, interval, series, "RECORD_MALFORMED",
                           str(exc)[:300], read)
     except pv.ProvenanceAmbiguous as exc:
         return _unreached(symbol, interval, series, "RECORD_AMBIGUOUS",
                           str(exc)[:300], read)
+    except OSError as exc:
+        return _unreached(symbol, interval, series, "RECORD_ABSENT",
+                          f"the sidecar could not be read: {exc}"[:300], read)
+    try:
+        prov = pv.provenance_from_text(side_text, side_p)
+    except pv.ProvenanceMalformed as exc:
+        return _unreached(symbol, interval, series, "RECORD_MALFORMED",
+                          str(exc)[:300], read, how)
+    raw = _raw(side_text)
 
-    declared, trusted = _declared_and_trusted(read.path, prov, read.factor)
+    declared, trusted = _declared_and_trusted(read.path, prov, read.factor,
+                                              raw=raw)
 
     if declared is None:
         return _unreached(
             symbol, interval, series, "RECORD_MALFORMED",
             f"{read.path.name}'s sidecar declares no bar count, so the file "
-            "it describes cannot be matched to the series in hand", read)
+            "it describes cannot be matched to the series in hand", read, how)
 
     if declared != len(series):
         return _unreached(
@@ -295,7 +371,7 @@ def trusted_reading(series: Sequence, symbol: str, interval: str,
             + f" and the series in hand holds {len(series)}. A trusted count "
             "counts FROM THE START, so it cannot be applied to a series of "
             "another length without dropping the wrong bars - the slice is "
-            "refused and nothing is excluded", read)
+            "refused and nothing is excluded", read, how)
 
     if trusted > declared:
         return _unreached(
@@ -303,9 +379,9 @@ def trusted_reading(series: Sequence, symbol: str, interval: str,
             f"{read.path.name} declares {trusted} trusted bar(s) against "
             f"{declared} present. Which bars are complete is then unknowable "
             "rather than fewer, so nothing is excluded and the torn record "
-            "is reported", read)
+            "is reported", read, how)
 
-    basis = _basis_of(read.path)
+    basis = _basis_from(raw)
     kept, exclusion = pv.trusted_prefix(
         list(series), _as_provenance(prov, trusted),
         reason=(f"incomplete tail declared by {read.path.name}'s own sidecar "
@@ -316,11 +392,11 @@ def trusted_reading(series: Sequence, symbol: str, interval: str,
         symbol=symbol, interval=interval, state="OK", kept=kept,
         exclusion=exclusion, bars_in=len(series), trusted=trusted,
         basis=basis, reason=None, data_file=read.path.name,
-        factor=read.factor)
+        factor=read.factor, record_read=how)
 
 
-def _declared_and_trusted(path, prov, factor) -> Tuple[Optional[int],
-                                                       Optional[int]]:
+def _declared_and_trusted(path, prov, factor, raw=None
+                          ) -> Tuple[Optional[int], Optional[int]]:
     """(bars the record describes, bars it trusts), AT THE ASKED INTERVAL.
 
     **THE RESAMPLE TRANSLATION, and it is the part a naive build gets
@@ -338,7 +414,9 @@ def _declared_and_trusted(path, prov, factor) -> Tuple[Optional[int],
     group-CLOSING one, about one time in `k`, which the measurement confirmed
     (59 of 948 at 4h against 6.1% predicted, 25 at 8h against 3.1%).
     """
-    declared = _sidecar_bars(path)
+    # CL-359: `raw` is the SAME record `prov` was parsed from; reading the
+    # file again here could read a later vintage's count.
+    declared = _bars_from(raw) if raw is not None else _sidecar_bars(path)
     if declared is None:
         return None, None
     if factor > 1:
@@ -360,7 +438,11 @@ def _sidecar_bars(path) -> Optional[int]:
         raw = json.loads(read_shared_text(sidecar, encoding="utf-8-sig"))
     except Exception:                                      # noqa: BLE001
         return None
-    value = raw.get("bars")
+    return _bars_from(raw)
+
+
+def _bars_from(raw) -> Optional[int]:
+    value = raw.get("bars") if isinstance(raw, dict) else None
     if isinstance(value, bool) or not isinstance(value, int) or value < 0:
         return None
     return value
@@ -381,7 +463,11 @@ def _basis_of(path) -> Optional[str]:
         raw = json.loads(read_shared_text(sidecar, encoding="utf-8-sig"))
     except Exception:                                      # noqa: BLE001
         return None
-    value = raw.get("completeness_basis")
+    return _basis_from(raw)
+
+
+def _basis_from(raw) -> Optional[str]:
+    value = raw.get("completeness_basis") if isinstance(raw, dict) else None
     return str(value) if value else None
 
 

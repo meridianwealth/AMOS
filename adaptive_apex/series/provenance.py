@@ -365,12 +365,31 @@ def load_provenance(data_path) -> SeriesProvenance:
     interval, and an assumed interval is exactly what R-TB-1 exists to stop.
     """
     path, _spelling = resolve_sidecar(data_path)
+    from adaptive_apex.runtime.durable_replace import read_shared_text  # CL-351: shares delete
+    return provenance_from_text(read_shared_text(path, encoding="utf-8-sig"), path)
 
+
+def provenance_from_text(text: str, path) -> SeriesProvenance:
+    """`load_provenance`'s parse, from sidecar TEXT a caller already holds.
+
+    CL-359 (F103): a reader that must pair a sidecar with the CSV read beside
+    it reads both under ONE pair lock (`market_data.read_pair`) or takes the
+    sidecar the door served WITH the series (`market_data.served_sidecar`),
+    and parses that text here — never re-opens the file at a later moment,
+    when a publish may have replaced it. `path` labels the messages and the
+    record. The rules are `load_provenance`'s, unchanged: that function now
+    reads the file and calls this.
+    """
+    path = Path(path)
+    if text.startswith("\ufeff"):
+        text = text[1:]
     try:
-        from adaptive_apex.runtime.durable_replace import read_shared_text  # CL-351: shares delete
-        raw = json.loads(read_shared_text(path, encoding="utf-8-sig"))
+        raw = json.loads(text)
     except json.JSONDecodeError as exc:
         raise ProvenanceMalformed(f"{path} is not readable JSON: {exc}") from exc
+    if not isinstance(raw, dict):
+        raise ProvenanceMalformed(
+            f"{path} is JSON but not an object, so it declares no field at all")
 
     missing = [k for k in _REQUIRED if k not in raw]
     if missing:
@@ -646,8 +665,27 @@ def read_timestamps(data_path) -> list[float]:
     `isus_daily.csv` and `sp500_breadth_daily.csv` carry ISO `date`; the
     `.jsonl` series carry a full ISO-8601 `ts`. See `_timestamp_seconds`.
     """
+    return _timestamps_of(_iter_rows(data_path), data_path)
+
+
+def timestamps_from_csv_text(text: str, data_path) -> list[float]:
+    """`read_timestamps` over CSV TEXT already read (CL-359): the census reads
+    a cache CSV and its sidecar under one pair lock and checks the spacing on
+    the very text whose record it read, never on a later read of the file.
+    `data_path` labels the messages."""
+    import csv
+    import io
+
+    if text.startswith("\ufeff"):
+        text = text[1:]
+    rows = ({str(k).strip(): v for k, v in row.items()}
+            for row in csv.DictReader(io.StringIO(text, newline="")))
+    return _timestamps_of(rows, data_path)
+
+
+def _timestamps_of(rows, data_path) -> list[float]:
     out: list[float] = []
-    for row in _iter_rows(data_path):
+    for row in rows:
         if row.get("ts") not in (None, ""):
             out.append(_timestamp_seconds(row["ts"], data_path))
         elif row.get("date") not in (None, ""):

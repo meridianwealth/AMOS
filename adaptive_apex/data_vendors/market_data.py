@@ -163,9 +163,144 @@ def _read_cached(path, parse):
         with open_shared(str(csv_p), encoding="utf-8") as fh:
             text = fh.read()
         _check_pair(path, csv_p, side_p, text, recovered=bool(rec))
+        # CL-359: the sidecar read UNDER THE SAME LOCK as the text parsed, so
+        # a joint consumer (the trusted-prefix rule, the source identity)
+        # pairs this series with ITS record, never with one a later publish
+        # wrote. `served_sidecar` hands it out.
+        side_text = _read_text_or_none(side_p)
         rows = list(csv.DictReader(io.StringIO(text)))
     _TOUCHED[str(path)] = "read"          # F29: the file this process served from
+    _SERVED_SIDECAR[str(path)] = side_text
     return parse(rows)
+
+
+def _read_text_or_none(p: pathlib.Path) -> Optional[str]:
+    """The text of `p` through a shared open, or None where it is absent or
+    unreadable. Never raises: a missing sidecar is 'none recorded'."""
+    try:
+        from adaptive_apex.runtime.durable_replace import open_shared
+        with open_shared(str(p), encoding="utf-8") as fh:
+            return fh.read()
+    except (OSError, ValueError):
+        return None
+
+
+#: CL-359 (F103): the sidecar TEXT served with each cache CSV this process
+#: last read through the door or published, by path — read under the same
+#: pair lock as the CSV (or the exact text written). None where the pair had
+#: no sidecar. A path absent from the map was never served here.
+_SERVED_SIDECAR: dict = {}
+
+_NOT_SERVED = object()
+
+
+def served_sidecar(path):
+    """(served, text): whether this process's data layer last served `path`,
+    and the sidecar text served WITH it (None where it had none).
+
+    THE JOINT CONSUMER'S READ (CL-359). A reader that holds a series from
+    `get_bars` / `get_daily` and needs the record describing THAT series
+    takes it here. Re-opening the sidecar later reads whatever the newest
+    publish left, which pairs one vintage's record with another's series:
+    measured 52 mixed pairs in 12,683 joined reads under a publisher
+    (`research/R-CL351-cache-pair-journal.md` §3, E2). `served` False means
+    the series did not come from this layer in this process; the caller
+    must then read the pair itself (`read_pair`) or say it read separately.
+    """
+    got = _SERVED_SIDECAR.get(str(pathlib.Path(path)), _NOT_SERVED)
+    if got is _NOT_SERVED:
+        return False, None
+    return True, got
+
+
+class PairRead:
+    """One cache CSV and the sidecar describing it, read under ONE pair-lock
+    acquisition and checked to be one pair (CL-359). `sidecar_state` is
+    OK / ABSENT / AMBIGUOUS (both spellings present and differing, which
+    `provenance.resolve_sidecar` refuses); `digest_state` is AGREE (the
+    sidecar's `content_digest` is the digest of `text`), NO_DIGEST (a
+    sidecar written before F29, or not a JSON object: uncheckable, stated)
+    or NO_SIDECAR. A disagreement never reaches here: `read_pair` raises
+    `CachePairMismatch`."""
+
+    __slots__ = ("path", "text", "sidecar_path", "sidecar_text", "spelling",
+                 "sidecar_state", "digest", "digest_state")
+
+    def __init__(self, path, text, sidecar_path, sidecar_text, spelling,
+                 sidecar_state, digest, digest_state):
+        self.path = path
+        self.text = text
+        self.sidecar_path = sidecar_path
+        self.sidecar_text = sidecar_text
+        self.spelling = spelling
+        self.sidecar_state = sidecar_state
+        self.digest = digest
+        self.digest_state = digest_state
+
+    @property
+    def rows(self) -> int:
+        """Data rows: non-blank lines after the header (`rows_in`'s count)."""
+        lines = self.text.splitlines()
+        return sum(1 for line in lines[1:] if line.strip()) if lines else 0
+
+
+def read_pair(path) -> PairRead:
+    """Read a cache CSV AND its sidecar as one pair: both under one
+    acquisition of the pair lock every publish takes, the committed pending
+    served where a rename is still refused (nothing is written: a census in
+    the suite must not finish a live publish), and the sidecar's `content_digest` compared with the
+    digest of the very text read — always, not only on the door's cheap
+    trigger, because a joint consumer's whole answer stands on the pair.
+
+    CL-359 (F103). Raises `CachePairMismatch` (recorded as a publish event)
+    where the sidecar describes other bytes, and FileNotFoundError where the
+    CSV is absent. Both sidecar spellings are read, as
+    `provenance.resolve_sidecar` reads them, so a reader of either spelling
+    gets the same answer here.
+    """
+    path = pathlib.Path(path)
+    from adaptive_apex.series import fingerprint as _fp
+    from adaptive_apex.series import provenance as _pv
+    append_p, replace_p = _pv.sidecar_candidates(path)
+    from adaptive_apex.runtime import durable_replace as _dr
+    with pair_lock(path):
+        # READ-ONLY, unlike the door: it finishes nothing. A COMMITTED
+        # pending pair is served as the door would serve it (the pending
+        # where a rename is still refused); an UNCOMMITTED one (a publish
+        # killed while staging) moved nothing live, so the live pair is read.
+        committed = _dr.pending_state(_pair_paths(path)) == "COMMITTED"
+        csv_p = _served(path) if committed else path
+        with _dr.open_shared(str(csv_p), encoding="utf-8") as fh:
+            text = fh.read()
+        rep_served = _served(replace_p) if committed else replace_p
+        have = [(p, name, _read_text_or_none(p))
+                for p, name in ((append_p, "canonical"),
+                                (rep_served, "suffix-replaced"))]
+        have = [h for h in have if h[2] is not None]
+    digest = _fp.fingerprint_text(text).digest
+    if not have:
+        return PairRead(path, text, None, None, None, "ABSENT", digest,
+                        "NO_SIDECAR")
+    if len(have) == 2 and have[0][2] != have[1][2]:
+        return PairRead(path, text, None, None, None, "AMBIGUOUS", digest,
+                        "NO_SIDECAR")
+    side_p, spelling, side_text = have[0]
+    try:
+        sc = json.loads(side_text.lstrip("\ufeff"))
+    except ValueError:
+        sc = None
+    want = sc.get(_fp.SIDECAR_DIGEST) if isinstance(sc, dict) else None
+    if not want:
+        return PairRead(path, text, side_p, side_text, spelling, "OK", digest,
+                        "NO_DIGEST")
+    if want != digest:
+        _record_event(path, "mismatch", csv_digest=digest, sidecar_digest=want,
+                      reader="read_pair")
+        raise CachePairMismatch(
+            f"{path.name}: the sidecar describes {want}, the CSV is {digest}; "
+            "the two files are not one pair")
+    return PairRead(path, text, side_p, side_text, spelling, "OK", digest,
+                    "AGREE")
 
 
 class CachePairMismatch(Exception):
@@ -333,7 +468,18 @@ def source_identity(symbol: str, interval: str) -> dict:
                 "why": (f"the data layer read or published no cache file for "
                         f"{symbol}@{interval} in this process; the series came "
                         "from elsewhere, so no file identity is claimed")}
-    out = _fp.source_from_sidecar(read_sidecar(p), file=p.name)
+    # CL-359: the identity is the sidecar SERVED WITH the series, never the
+    # sidecar on disk now, which a publish since may have replaced.
+    served, side_text = served_sidecar(p)
+    if served:
+        try:
+            sc = json.loads(side_text.lstrip("\ufeff")) if side_text else None
+        except ValueError:
+            sc = None
+        sc = sc if isinstance(sc, dict) else None
+    else:
+        sc = read_sidecar(p)
+    out = _fp.source_from_sidecar(sc, file=p.name)
     out["op"] = op
     return out
 
@@ -514,6 +660,7 @@ def _publish(path, text: str, sidecar: dict, *, indent: int = 2) -> None:
                           pending=[pathlib.Path(p).name for p in held],
                           holders=_dr.holders(held[0]) if held else [])
     _TOUCHED[str(path)] = "publish"       # F29: the file this process served from
+    _SERVED_SIDECAR[str(path)] = json.dumps(sidecar, indent=indent)  # CL-359: the text written
     _record_vintage(path, text, sidecar)
     recover_pending()
 
