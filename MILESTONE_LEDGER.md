@@ -92966,3 +92966,16 @@ SUITE: no full-suite run. Targeted:
 - `tests/test_one_register.py`: 19 collected before and after, 19 passed.
 
 FILES: `scripts/mc_cl216_cost_notional_basis.py`, `artifacts/cl433_btc_third_break_world_registration_2026-10-29.md`, `adaptive_apex/execution/kappa_estimate.py`, `tests/test_cost_block_notional_basis.py`, `tests/test_cl433_walk_charge.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `MILESTONE_LEDGER.md` (this addendum)
+
+## Addendum 994 — F121 R-F121-4 RATIFIED by Hussain: the shell hook's declared session is `session_title`, else Claude Code's session registry matched by `session_id`, else `AMOS_SESSION`, and every refusal row names the source it read; none answering, the row names no session (session amos-assistant presenting prod-2f's provisional; 2026-10-29)
+
+**What was presented.** R-F121-4, self-resolved and break-tested by prod-2f under addendum 980 (build 078c1879, `adaptive_apex/governance/shell_law.py` `declared_session`): the sanction ladder (R-LAW-4, addendum 943) counts refusals per session, and Claude Code hands the PreToolUse hook no session name directly. As built, three sources in order: `session_title` in the hook's input (documented; present only for a session started with a name, as amos-assistant is); Claude Code's own session registry under the home folder, matched by the `session_id` the hook does receive, which is where the engineering sessions' derived names live; `AMOS_SESSION`, the commit route's own default. Each refusal row carries the source it read; none answering, the row reads no session and says so. Harm if wrong: a guessed name counts a refusal against the wrong session; no name counts nothing and the ladder is decoration. Break test: `tests/test_shell_law.py` `test_the_declared_session_reads_title_then_registry_then_env` — a title present, a title absent with the registry answering, both absent with the variable set, nothing at all; each returns the name with its source. Known gap: the registry is UNDOCUMENTED, measured on this machine 2026-10-28; a Claude Code update could move it, and because the row names its source a silent fall-through to the third source shows in the record. A declared name is not an identity: one account runs every session (ARCH-06 §28.G). Recommendation: yes.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-F121-4 RATIFIED as built; no code change. The order is title, registry, environment; the source travels on the row; an unanswered lookup is recorded as such and never guessed.
+
+LEFTOVERS: the session registry is undocumented and may move with a Claude Code update — `LIMIT — the row's source field shows a fall-through, read by the agent-law tool's refusals listing in the report-only week`
+
+RULINGS: R-F121-4 RATIFIED by Hussain, *"yes"* (title, then registry by session id, then AMOS_SESSION; the source on every row); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
