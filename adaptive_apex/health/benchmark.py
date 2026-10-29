@@ -1188,6 +1188,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-449": "K05",
     # a decision whose evidence is computed and then discarded
     "CL-450": "K05",
+    # the hook writes cp1252, Claude Code reads UTF-8
+    "CL-451": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
