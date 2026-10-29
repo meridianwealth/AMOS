@@ -149,3 +149,5 @@ mc_cl400_live_store_head, mc_f91_session_accountability.
 PROVISIONAL (CL-105), sent to amos-assistant with this break-test.
 
 *Dated note, 2026-10-29 (session prod-07): the CL-441 design of section 4 is RATIFIED by Hussain as R-CL441-1 ("yes", ledger addendum 990, commit 30c09c49). It is no longer provisional; no code changed. The known gap stated in section 4 stands as the ruling's LEFTOVERS.*
+
+*Dated note, 2026-10-29 (session prod-07): CL-423 option (C) was built under ledger addendum 989 (commit 911d81a8): budgets at three times each recorded measurement, and a cross-session cap of two budgeted gates (`adaptive_apex/governance/gate_slots.py`). Its one provisional reading, that the budgeted gates run BESIDE the default pool and not after it, with the total kept at four workers, was KEPT by Hussain ("keep", ledger addendum 992, commit 0cd12541). No code changed.*
