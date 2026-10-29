@@ -924,7 +924,7 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "5293739d6a45f4a10696647da74005a5188fd7ed"~~   # its pin, struck 2026-10-28 by the F121 fold below
 #: ~~UNFOLDED_CL_BASELINE = 49~~   # 2026-10-28 by the F121 / CL-446..448 fold (prod-2f, ledger addendum 980; -3: CL-446, CL-447 and CL-448 folded onto L92 CR-AGENT-LAW-HOOKS; +4 arrived since the pin: CL-445, prod-07's door row, and these three) MEASURED with tools/ratchet_pin.py at vault d7cd147, counting HEAD's FOLDED_CL_IDS plus "446", "447" and "448"
 #: ~~UNFOLDED_CL_VAULT = "d7cd14701114b9e78a8945dd9d4e696eda79750c"~~   # its pin, struck 2026-10-29 by the F98 / CL-438 fold below
-UNFOLDED_CL_BASELINE = 50   # 2026-10-29 by the F98 / CL-438 fold (prod-49, ledger addendum 986; -1: CL-438 FOLDED_DONE; +2 arrived since the pin: CL-449 and CL-450, peers' door rows not yet folded) MEASURED with tools/ratchet_pin.py at vault 409f8a1 in a scratch clone of plain HEAD 9201ee39 plus these lines, counting HEAD's FOLDED_CL_IDS plus "438"
+UNFOLDED_CL_BASELINE = 50   # 2026-10-29 by the F98 / CL-438 fold (prod-49, ledger addendum 987; -1: CL-438 FOLDED_DONE; +2 arrived since the pin: CL-449 and CL-450, peers' door rows not yet folded) MEASURED with tools/ratchet_pin.py at vault 409f8a1 in a scratch clone of plain HEAD 9201ee39 plus these lines, counting HEAD's FOLDED_CL_IDS plus "438"
 UNFOLDED_CL_VAULT = "409f8a1127e73b273ee4d9b7948b935c4c97a673"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
