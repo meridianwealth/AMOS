@@ -152,3 +152,16 @@ reaches |true rho| >= 0.4, so I5's population was empty and a vacuous I5 read fa
 The plants and the twin now run at the full world count. No invariant, threshold or
 world changed. The first run's records are kept under `seen_runs/` with the suffix
 `_amendment2`.
+
+## Amendment 4 (2026-10-29, after F14's hand-off close)
+
+The close's check G ran this gate in a hermetic export of beb0d0fe and read it RED,
+on I7 alone, on every seed. Every other invariant held, every plant read RED and the
+twin read GREEN. Cause, GATE: I7 loads "HEAD's code" with `git show HEAD:`. That was
+the code before the build only until the build landed. At the close, HEAD carries the
+build, whose default policy is `"reader"`, so the `"stamped"` revert was being
+compared against the reader. I7 is unchanged in meaning: the reverts reproduce the
+code BEFORE the build. The reference is now pinned to the build commit's parent,
+8b3c5e4cf46840e7448cc8ffabdb38b54c11f16d (`REVERT_BASE` in the gate). No invariant,
+threshold, world, seed or plant changed. The records of the 2026-10-28 run stand as
+written: they were read while HEAD was the pre-build code.

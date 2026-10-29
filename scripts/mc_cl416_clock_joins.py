@@ -266,11 +266,20 @@ def oracle_corr(rows, stress):
 
 # ------------------------------------------------------------------- a world
 
+#: amendment 4 (2026-10-29): I7's "HEAD's code" is the code BEFORE the build. Read
+#: at HEAD it was that only until the build landed; at the fold's close HEAD carries
+#: the build, whose default policy is "reader", and I7 read false on every seed. It
+#: is pinned to the build commit's parent (94c962f5^), present in every export that
+#: carries the history.
+REVERT_BASE = "8b3c5e4cf46840e7448cc8ffabdb38b54c11f16d"
+
+
 def _load_head(module: str):
-    """The module as committed at HEAD, for I7 (the revert reproduces it)."""
+    """The module as committed before the build (`REVERT_BASE`), for I7 (the revert
+    reproduces it)."""
     rel = module.replace(".", "/") + ".py"
     from adaptive_apex.governance import git_env
-    src = subprocess.run(["git", "-C", str(REPO), "show", f"HEAD:{rel}"],
+    src = subprocess.run(["git", "-C", str(REPO), "show", f"{REVERT_BASE}:{rel}"],
                          capture_output=True, text=True, encoding="utf-8", check=True,
                          env=git_env.scrubbed()).stdout
     mod = types.ModuleType(module + "_head")
@@ -336,7 +345,7 @@ def run_world(seed: int, w_i: int, base: Path, heads) -> dict:
           and abs(rd["worst_day"][UNMEASURED] - st["worst_day"][UNMEASURED]) <= 1e-12)
     # I6: the seam, planted INTO the file the reader reads
     i6 = seam_case(w, folder, checked=True) and not seam_case(w, folder, checked=False)
-    # I7: the revert reproduces HEAD
+    # I7: the revert reproduces the code before the build (REVERT_BASE)
     i7 = True
     if heads is not None:
         cf_h, sr_h = heads
