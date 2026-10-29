@@ -462,7 +462,7 @@ CLUSTERS = (
                   "provisional self-resolutions age with nothing reporting "
                   "it, and there is no independent validator of the agent's "
                   "own work",
-        rows=("12", "93", "94", "101", "103", "111", "155", "238", "241", "275", "302", "304", "309", "360"),
+        rows=("12", "93", "94", "101", "103", "111", "155", "238", "241", "275", "302", "304", "309", "360", "453"),
         files=("adaptive_apex/governance/done_index.py",
                "adaptive_apex/governance/ruling_register.py",
                "tools/fold_pending/stage_slice.py"),

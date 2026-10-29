@@ -1193,6 +1193,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the record writer and the close's reader disagree about what key a
     # report is filed under; a misspelled key is written and never read
     "CL-452": "K05",
+    # the merge-forward rename of the ledger takes no append lock, so a
+    # concurrent locked append can be lost
+    "CL-453": "K10",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
