@@ -92992,3 +92992,16 @@ LEFTOVERS: `pkill` and `killall` are excluded on a Git Bash measurement — `LIM
 
 RULINGS: R-F121-5 RATIFIED by Hussain, *"yes"* (Stop-Process by name and the Get-Process pipe are killing by image; pkill and killall excluded); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 996 — F121 R-F121-6 RATIFIED by Hussain: the shell hook FAILS OPEN on its own error (exit 0, nothing printed), because a fail-closed parser defect would stop every session's shell at once; a lost refusal row is the accepted cost, and the hook is not a protection boundary (session amos-assistant presenting prod-2f's provisional; 2026-10-29)
+
+**What was presented.** R-F121-6, self-resolved and break-tested by prod-2f under addendum 980 (build 078c1879, `tools/hooks/pre_tool_use.py`): the hook runs before every Bash and PowerShell call in every session, and on its own failure it must either block or let the call through. As built it exits 0 with nothing printed and records nothing: a hook defect that blocked would freeze every session's shell, the assistant's included, with nobody able to run the fixing command; the cost of letting through is one unrecorded refusal on a day the hook is broken, and since the sanction ladder (addendum 943) reads refusal rows, a broken hook is a sanction not counted, never an estate stopped. Harm if wrong: fail closed and one parser defect halts the estate; fail open and a forbidden command on a broken day is neither blocked nor recorded. `research/R-F121-agent-law-hooks.md` row A states that Saltzer and Schroeder argue the other way (fail-safe defaults, complete mediation) and that this denylist hook is therefore not a protection mechanism in their sense — which R-LAW-2 (addendum 941) already says. Break test: `tests/test_shell_law.py` `test_the_hook_fails_open_on_input_it_cannot_read`; and the first live run found a defect of this kind (the library raised on a `Path` cwd) which fail-open would have lost rows on silently — fixed the same day, the measured cost. Known gap: a silently broken hook looks like a quiet day; nothing counts the commands that ran while it erred, and the report-only week's listing sees rows, not absences. Recommendation: yes, with the absence counter logged as its own fault row.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-F121-6 RATIFIED as built; no code change. The hook fails open; the nightly and the sandbox stay the backstop (addendum 980's own limit); the absence counter — a reading of how many shell calls ran while the hook was erroring, so a broken hook is seen within the day — is a fault row prod-2f logs through the door into F121, a reading that records and never blocks.
+
+LEFTOVERS: a broken hook reads as a quiet day until the absence counter exists — `LIMIT — prod-2f logs the counter as its own row with this addendum as its ground`
+
+RULINGS: R-F121-6 RATIFIED by Hussain, *"yes"* (the hook fails open on its own error; a lost row the cost); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
