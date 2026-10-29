@@ -93021,3 +93021,75 @@ LEFTOVERS: a declared hold takes effect only when the record is written — `LIM
 
 RULINGS: the benchmark hold RULED by Hussain, *"ok ratified"* (lifted now; future holds by his addendum only, the record written to match); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 998 — F103 `CACHE-PAIR-JOINT-READ`: CL-359 and CL-457 FIXED and folded onto the new register row `L93 CR-CACHE-PAIR-JOINT-READ` — **a cache CSV and its sidecar are read as ONE pair: under one pair lock with the digest checked, or as the record the door read with the series; and a name gone mid-publish is looked at again under the lock** (session adaptive-apex-oneclick-prod-18; 2026-10-29)
+
+**The hand.** CL-359 (tier 3) was logged by prod-49 during F98 / CL-351. Hussain said "yes" to "prod-18 builds F103 now, yes or no?", relayed by amos-assistant, and "yes" again in this session. No ruling was needed (the row reads needs_ruling no).
+
+**The gap (R3).** The door read a cache CSV under the pair lock and returned the series only. Three readers paired it with its sidecar by reading the second file later, outside the lock, with no digest comparison:
+- `trusted_series.trusted_reading` read the sidecar three separate times, after the series;
+- `cache_provenance.census` counted every CSV first and read every sidecar afterwards;
+- `market_data.source_identity` read the sidecar after the door read.
+
+A publish landing between the reads paired one vintage's series with another's record. With equal bar counts, no length guard sees it.
+
+**The build** (repo 8de3ee3d):
+- `adaptive_apex/data_vendors/market_data.py`:
+  - `read_pair` reads the CSV and its sidecar under one pair-lock acquisition and checks the sidecar's `content_digest` against the bytes read, always. A disagreement raises `CachePairMismatch`, recorded as a publish event.
+  - `read_pair` is READ-ONLY: it finishes no pending publish. A committed pending pair is served as the door serves it.
+  - `served_sidecar`: the door keeps the sidecar read under the same lock as the CSV it parsed, and a publish keeps the text it wrote. `source_identity` reads it.
+- `adaptive_apex/series/trusted_series.py`:
+  - The rule takes the served record, or else ONE locked read, and names which (`record_read`). Count, prefix and basis come from that one record.
+  - `resolve_cache_read` re-checks an absent name under the lock, only where the pair's lock file exists, so an absent interval leaves nothing behind.
+- `adaptive_apex/series/cache_provenance.py`: the census reads each pair once, and a mismatched pair reads PAIR_MISMATCH.
+- `adaptive_apex/series/provenance.py`: `provenance_from_text` and `timestamps_from_csv_text` are the file readers' own rules, over text a caller already holds.
+
+**Not taken: a seqlock re-read on disagreement** (the cluster note's second shape). It retries under a busy publisher and cannot cover reads made by other functions. That is the contrary A sources: the kernel's seqlock documentation and Boehm 2012.
+
+**CL-457, found by the gate and fixed in this build under the leftovers rule.** A publish's rename leaves the CSV's name absent for a moment. Under a publisher, `os.stat` raised FileNotFoundError 1,256 times in 512,917 calls, and the gate's twin read 2 of 755 served series as FILE_ABSENT. It is the same shape, a look at the pair outside the lock. The fix sits inside this build's own diff, touches no HALT class and changes no check, and has its own plant and twin. It was logged FIXED through the door (repo cf5f014c, vault 6b151e5d).
+
+**Measured.** On the live cache, read-only, the census old against new: both read 1,336 OK and 8 MALFORMED, 0 PAIR_MISMATCH and 273 series past their trusted prefix. One series, LITE_US, differed between the runs, and each reading was self-consistent: a live publish landed between them. The new census took 29.1 to 29.7 s against 47.3 to 50.2 s, because it reads each file once.
+
+**Gate** (`scripts/mc_cl359_cache_pair_joint_read.py`; real processes, the real journal and lock; the plant is the PRE-FOLD code loaded from git at 282eae98). The record `run_2026-10-29_r2.json` under the CL-359 gate folder in `artifacts/` is GREEN, 7 of 7 on seeds 20261029, 7 and fresh 4242. The pre-fold readers mixed 441 to 605 readings per arm; the build mixed 0, with every trusted record SERVED.
+
+Three amendments, all stated in the research note §4:
+- The consumer's work between the two reads became a seeded draw. A fixed delay phase-locked with the publisher and could not fire the plant.
+- Each arm went from 8 s to 12 s.
+- The first record, `run_2026-10-29.json`, is RED on P6's power floor alone (49 publishes against 50) and stays as written.
+
+**Tests and break test.** `tests/test_cl359_cache_pair_joint_read.py`: 18 collected, 18 passed, all on temporary caches. Nine planted breakages, each RED, each source restored byte-identical:
+
+| plant | result |
+|---|---|
+| the rule ignores the served record (the fault) | 1 failed |
+| `read_pair` skips the digest comparison | 3 failed |
+| the door does not keep the sidecar it read | 3 failed |
+| a publish does not keep the text it wrote | 1 failed |
+| the count is re-read from the file | 1 failed (it SURVIVED the first plant; strengthened) |
+| the identity reads the sidecar on disk | 1 failed |
+| the census reads count and record apart again | 1 failed |
+| `read_pair` finishes a pending publish | 1 failed |
+| the vanished name is not looked at again | 1 failed |
+
+`research/R-CL359-cache-pair-joint-read.md`, R24-conformant.
+
+**The fold.**
+- Vault 63624ce8: register row L93 `CR-CACHE-PAIR-JOINT-READ` (DONE), and the CL-359 and CL-457 Status cells FIXED, folded onto L93.
+- Repo bbb7150c: `CL_DISPOSITION["359"]` and `["457"]`, and `FOLDED_CL_IDS` gains both.
+- The ratchet moves 54 to 53, measured with `tools/ratchet_pin.py` at vault 63624ce in a scratch clone of plain HEAD cf5f014c plus the fold's lines.
+
+RULINGS: none asked; none self-resolved.
+
+LEFTOVERS:
+- the served record is the NEWEST read of a file in the process, so a consumer that reads one file twice and then asks about the first series gets the second's record — `LIMIT — the loop takes the reading straight after get_bars and the length guard still refuses a count that disagrees`
+- a series that did not come from the data layer in this process reads its record separately, with the window — `LIMIT — record_read says separate on the reading`
+- `tests/test_band_bound_is_declared.py`'s uniform-correction case fails at HEAD (41 of 42 resolved widths at an endpoint), from the cost registry's data, not this build's modules — `LIMIT — not this fold's, reported to amos-assistant`
+
+SUITE:
+- Before, the 35 test files that import the four modules: 700 collected, 697 passed, 1 failed (`tests/test_f70_data_acts.py`, pre-existing), 2 skipped.
+- After, the full suite with the build in the tree (parallel `-n 12`): 11,169 collected, 11,158 passed, 3 failed, 8 skipped. None of the three is this build's:
+  - the R24 note count is at 10, as before (addendum 947's LEFTOVERS), and this build's note conforms;
+  - `test_band_bound_is_declared` is the cost data above;
+  - `test_health_loop_stages`'s live case reads `runs.jsonl` as ambiguous, as before.
+
+FILES: `adaptive_apex/data_vendors/market_data.py`, `adaptive_apex/series/trusted_series.py`, `adaptive_apex/series/cache_provenance.py`, `adaptive_apex/series/provenance.py`, `tests/test_cl359_cache_pair_joint_read.py`, `scripts/mc_cl359_cache_pair_joint_read.py`, `research/R-CL359-cache-pair-joint-read.md`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`; vault `05-build/open-items.md` (the CL-457 row, the L93 row and two Status cells).
