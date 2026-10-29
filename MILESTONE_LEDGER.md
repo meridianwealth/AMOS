@@ -92886,3 +92886,16 @@ LEFTOVERS: a gate's budget is never widened to pass a particular run — `LIMIT 
 
 RULINGS: none new (CL-423 RULED in addendum 984); one reading self-resolved and provisional: the budgeted pool runs beside the default pool, not after it (sent to amos-assistant with its break test).
 FILES: adaptive_apex/governance/release_gates.py; adaptive_apex/governance/gate_slots.py; tests/test_release_gate_budgets.py; MILESTONE_LEDGER.md (this addendum).
+
+## Addendum 990 — F118 R-CL441-1 RATIFIED by Hussain: a gate the close's window reads as the fold's regression is re-run on each fold commit whose changed paths select it, against that commit's parent, in hermetic exports; FOLD blocks, NOT_FOLD is named as a peer's and does not block, UNATTRIBUTED blocks (session amos-assistant presenting prod-07's provisional; 2026-10-29)
+
+**What was presented.** R-CL441-1, self-resolved and break-tested by prod-07 under F118 (build afe2474f, `adaptive_apex/governance/handoff_check.py`; tests `tests/test_fold_close_gates.py`): check G compares HEAD with the parent of the fold's oldest commit, and that window holds every peer commit landed meanwhile — F91 read five peer gates as its own, F67 thirteen, F119 five. The form first raised to Hussain (grade HEAD against HEAD with the fold's own commits reverted, INCOMPARABLE on a conflict) was refuted by its break test before landing: 5 of 5 real folds conflict on revert (F119 9 of 20 commits, F67 6 of 12, F118 8 of 33, F03 4 of 8, F14 3 of 6), mostly in the shared registries. As built: only a gate the window reads BAD is re-run on each fold commit whose own changed paths select it, and on that commit's parent, in hermetic exports with history carried; FOLD (some pair turns it failing) blocks; NOT_FOLD (no pair does) is named under `peer` and does not block; UNATTRIBUTED (a pair timed out or errored) blocks. Harm if wrong: a sound close waits on a stranger's fix, or a real regression clears. Break test: three new plants fail against the prior code (0df82c6a) and pass against the build, 24 of 24; the cost on F119 is 16 gate runs against 156 selected; the gates the change selects read GREEN. Known gap: a regression made by a fold commit interacting with a LATER peer commit reads NOT_FOLD (`research/R-CL421-fold-close-gates.md` §4). Recommendation: yes.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-CL441-1 RATIFIED as built; no code change. The close attributes a BAD gate per fold commit against its parent; the fold owns what one of its own pairs turned failing, a peer's gate is named and does not block, and a re-run that cannot tell blocks.
+
+LEFTOVERS: an interaction between a fold commit and a later peer commit reads NOT_FOLD — `LIMIT — prod-07's stated gap in R-CL421 §4, with the nightly re-verifying every close`
+
+RULINGS: R-CL441-1 RATIFIED by Hussain, *"yes"* (per-commit attribution of a BAD gate; FOLD and UNATTRIBUTED block, NOT_FOLD is named); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
