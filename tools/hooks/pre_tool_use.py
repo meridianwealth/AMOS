@@ -88,7 +88,11 @@ def main() -> int:
     except Exception:                       # noqa: BLE001 - fail open, by design (docstring)
         return 0
     if err:
-        sys.stderr.write(err + "\n")
+        try:                                # UTF-8, as the session start does (its `emit`)
+            from tools.hooks.session_start import emit
+            emit(err + "\n", sys.stderr)
+        except Exception:                   # noqa: BLE001 - the block stands without its text
+            pass
     return code
 
 

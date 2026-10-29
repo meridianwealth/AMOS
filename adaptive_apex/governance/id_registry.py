@@ -1985,6 +1985,7 @@ CL_DISPOSITION: dict = {
     "446": "CR-AGENT-LAW-HOOKS",
     "447": "CR-AGENT-LAW-HOOKS",
     "448": "CR-AGENT-LAW-HOOKS",
+    "451": "CR-AGENT-LAW-HOOKS",
     # F105 MONEY-PATH-ROOT-ANCHOR (2026-10-23, prod-8a, addendum 865): the
     # money path's singletons resolve under the code's own live root, an order
     # goes out only from the machine's registered live root, paper is its own

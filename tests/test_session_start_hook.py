@@ -131,3 +131,22 @@ def test_the_hook_always_exits_zero(monkeypatch, capsys):
     import io
     monkeypatch.setattr("sys.stdin", io.StringIO("not json"))
     assert H.main() == 0 and "COULD NOT READ" in capsys.readouterr().out
+
+
+def test_the_text_reaches_the_session_as_utf8_whatever_the_console_code_page():
+    import io
+    raw = io.BytesIO()
+    stream = io.TextIOWrapper(raw, encoding="cp1252")          # Windows' piped stdout
+    H.emit("28.F \u2014 one tree, \u00a728\n", stream)
+    assert raw.getvalue().decode("utf-8") == "28.F \u2014 one tree, \u00a728\n"
+
+
+def test_twin_a_plain_write_through_the_code_page_is_not_utf8():
+    """The plant the test above stands on: the pre-fix `sys.stdout.write`."""
+    import io
+    raw = io.BytesIO()
+    stream = io.TextIOWrapper(raw, encoding="cp1252")
+    stream.write("28.F \u2014 one tree\n")
+    stream.flush()
+    with pytest.raises(UnicodeDecodeError):
+        raw.getvalue().decode("utf-8")

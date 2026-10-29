@@ -1833,6 +1833,7 @@ FOLDED_CL_IDS = frozenset({
     "446",    # L92 CR-AGENT-LAW-HOOKS - the session-start hook presents the binding, the standing rules and section 28 (F121, prod-2f, 2026-10-28)
     "447",    # L92 CR-AGENT-LAW-HOOKS - the shell law records, then refuses, the standing rules' forbidden forms (F121, prod-2f, 2026-10-28)
     "448",    # L92 CR-AGENT-LAW-HOOKS - the sanction ladder acts on refused acts only (F121, prod-2f, 2026-10-28)
+    "451",    # L92 CR-AGENT-LAW-HOOKS - both hooks write their text as UTF-8 bytes (F121, prod-2f, 2026-10-29)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

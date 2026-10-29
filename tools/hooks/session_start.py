@@ -177,6 +177,21 @@ def compose(event: dict, *, project: str, vault=None, env=None, sessions_dir=Non
     return out
 
 
+def emit(text: str, stream=None) -> None:
+    """`text` as UTF-8 bytes. Claude Code reads hook output as UTF-8, and a
+    piped stdout on Windows encodes in the ANSI code page: measured
+    2026-10-29, every em dash and section sign reached the session as U+FFFD
+    (this session's own compaction start)."""
+    stream = sys.stdout if stream is None else stream
+    buf = getattr(stream, "buffer", None)
+    if buf is None:
+        stream.write(text)
+    else:
+        stream.flush()
+        buf.write(text.encode("utf-8"))
+        buf.flush()
+
+
 def main() -> int:
     try:
         event = json.loads(sys.stdin.read() or "{}")
@@ -185,9 +200,9 @@ def main() -> int:
         from tools.hooks.pre_tool_use import in_estate
         if not in_estate(project, str(live_root.live_root(str(ROOT)))):
             return 0                         # another project: this estate's law is not its law
-        sys.stdout.write(compose(event, project=project) + "\n")
+        emit(compose(event, project=project) + "\n")
     except Exception as e:                  # noqa: BLE001 - never blocks, always named
-        sys.stdout.write(f"COULD NOT READ: the governing clauses ({type(e).__name__}: {e})\n")
+        emit(f"COULD NOT READ: the governing clauses ({type(e).__name__}: {e})\n")
     return 0
 
 
