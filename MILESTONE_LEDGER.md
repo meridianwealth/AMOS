@@ -92751,3 +92751,16 @@ LEFTOVERS: rows before 2026-11-04 are report-only and never count toward a rung 
 
 RULINGS: R-F121-1 RATIFIED by Hussain, *"yes"* (the 14-day window inclusive of the reading day; rung 2 at three or more); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 983 — F121 R-F121-2 RATIFIED by Hussain: "until the session's addendum explains the act" is a line `REFUSAL EXPLAINED: <row id>` in an addendum whose heading names that session, one per refusal; rung 1's claim block lifts when every refusal in the window is explained, and the rung stays on the record (session amos-assistant presenting prod-2f's provisional; 2026-10-29)
+
+**What was presented.** R-F121-2, self-resolved and break-tested by prod-2f under addendum 980 (build 078c1879, `adaptive_apex/governance/sanction_ladder.py`): R-LAW-4 (addendum 943) holds a session at rung 1 from claiming files "until the session's addendum explains the act", and the build had to decide what counts. As built: a line `REFUSAL EXPLAINED: <row id>` in a ledger addendum whose heading names the sanctioned session, one line per refusal row; when every refusal in the session's 14-day window (R-F121-1, addendum 982) carries one, `fold_claim`'s rung-1 refusal lifts; the rung itself stays on the record. Harm if wrong: if any session's addendum could explain another's refusal a peer could clear a sanction for it; if an explanation never lifted the block a session that owned its mistake would stay stuck until the window expired and nobody would explain. Break test: in the tests, another session's explanation does not count. Known gap: claims a session already holds when it reaches rung 1 are released by hand (prod-2f's LEFTOVERS). Recommendation: yes.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-F121-2 RATIFIED as built; no code change. The explanation is the sanctioned session's own addendum line, one per refusal; the claim block lifts on full explanation; the rung record is never erased by it.
+
+LEFTOVERS: claims already held at rung 1 are released by hand, not by the ladder — `LIMIT — prod-2f's stated limit under addendum 980`
+
+RULINGS: R-F121-2 RATIFIED by Hussain, *"yes"* (the REFUSAL EXPLAINED line in the session's own addendum lifts rung 1's claim block); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
