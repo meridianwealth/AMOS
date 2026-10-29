@@ -128,12 +128,19 @@ WORKERS = 4
 # I4b alone (4 seeds, 20 of 20 plants RED, live leg RAN), 4374 s, while one
 # release build ran beside it; series_clock.py's change since c10a975 (CL-416's
 # `exclude`, empty by default) is not on the gate's path.
+# mc_cl415_sibling_identity added 2026-10-29 by session prod-07: it read TIMEOUT
+# at the 900 s default in both release builds of 2026-10-28 and in F03's close,
+# where CL-445 now blocks a TIMEOUT under its R-CL415-1 entry. Run alone with no
+# limit on HEAD 77ae5af5's code in a hermetic estate copy, GREEN (4 seeds, 20 of
+# 20 plants RED, live leg RAN), 2113.5 s, while two of this session's solo gate
+# timings and a peer's hand-off close ran beside it.
 GATE_BUDGETS_MEASURED_ON = "2026-10-28"
 GATE_BUDGETS_S = {
     "scripts/mc_adopt_under_cooldown.py": 5479,     # measured 2739.4 s
     "scripts/mc_cl172_retire_option.py": 7331,      # measured 3665.2 s
     "scripts/mc_cl242_sitting_reach.py": 2043,     # measured 1021.4 s
     "scripts/mc_cl410_series_clock.py": 8748,      # measured 4374 s
+    "scripts/mc_cl415_sibling_identity.py": 4227,  # measured 2113.5 s
     "scripts/mc_executor.py": 2233,                 # measured 1116.1 s
     "scripts/mc_f102_averaged_trading.py": 8670,    # measured 4334.8 s
     "scripts/mc_f12_station.py": 6285,              # measured 3142.1 s
