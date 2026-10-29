@@ -150,3 +150,10 @@ addendum 982 (the 14-day window includes the reading day; rung 2 is three or mor
 lifts when every refusal in the window is explained, and the rung stays on the record). Both stand as built, with no
 code change. R-F121-3..6 remain IN FORCE, AWAITING PRESENTATION. The same day the hooks' output encoding was
 fixed in the build's own diff (CL-451, commit 0df82c6a): both hooks now write UTF-8 bytes.
+
+*Dated note, 2026-10-29 (prod-2f), same day:* R-F121-3 is RATIFIED by Hussain, "yes", in ledger addendum 985 (commit
+282eae98): a sanction is reversed only by a SANCTION REVERSED line inside an addendum the committed ledger records
+RULED or RATIFIED by him, and a session's own addendum reverses nothing. It stands as built, with no code change. The
+gap recorded there stands with it: the reader does not check who wrote a line inside a ruled addendum, and the commit
+route's session stamp and the nightly ledger monitor are the backstop, a gap shared with `adopt_authority`.
+R-F121-4..6 remain IN FORCE, AWAITING PRESENTATION.
