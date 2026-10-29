@@ -350,7 +350,7 @@ CLUSTERS = (
                   "judges bucket members individually, and creation has no "
                   "hold/premium route at all (a premium its sweep finds is "
                   "refused by KC1 on every timing bar)",
-        rows=("46", "74", "75"),
+        rows=("46", "74", "75", "459"),
         files=("adaptive_apex/prospecting/presence.py",
                "adaptive_apex/prospecting/bucket_admission.py",
                "data/prospecting/bucket_odds_v1.json"),

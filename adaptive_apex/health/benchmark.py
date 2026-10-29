@@ -1208,6 +1208,10 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-457": "K10",
     # 996 rules the absence counter; nothing counts the hook's own failures
     "CL-458": "K09",
+    # the holdout judge's outcome vocabulary and the presence
+    # pre-registration's enumerated vocabulary no longer agree; the recut
+    # refuses rather than guesses
+    "CL-459": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
