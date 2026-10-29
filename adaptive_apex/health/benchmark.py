@@ -1204,6 +1204,8 @@ FAULT_CLASS: Dict[str, str] = {
     # a declared figure and the store it was read from part, and nothing reads
     # the gap
     "CL-456": "K05",
+    # a served series reads FILE_ABSENT while a publish renames its file
+    "CL-457": "K10",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

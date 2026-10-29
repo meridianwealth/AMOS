@@ -1257,7 +1257,7 @@ CLUSTERS = (
     Cluster(
         key="F103-CACHE-PAIR-JOINT-READ",
         mechanism="a reader joins a cache CSV and its sidecar read at two moments outside the pair lock, without checking the sidecar's digest against the bytes read, so a publish between the reads pairs one series with another's record",
-        rows=("359",),
+        rows=("359", "457"),
         files=("adaptive_apex/data_vendors/market_data.py", "adaptive_apex/series/trusted_series.py", "adaptive_apex/series/cache_provenance.py"),
         tier=3,
         note="Logged by prod-49 during F98 / CL-351 (the E2 experiment its research pre-registered). Remedy shape, untested: one door entry point returning the CSV text and the sidecar read under ONE pair-lock acquisition with the digest checked, used by every reader that joins the two; or a seqlock-style re-read on digest disagreement. DECLINED PROPOSALS at intake — F14-VENDOR-FETCH-AND-TIME: F14 is when the loop may ask a vendor again and whose time a market event is; this is two cache files read at two moments and joined; F23-TESTING-ENGINE-LOG: F23 is the testing engine's order-event log; this is a cache pair read outside its lock; F29-RESTATED-CACHES: F29 records which bytes a judged trial stood on across vendor restatements; this is a read joining two files of DIFFERENT publishes inside one process, no restatement involved.",
