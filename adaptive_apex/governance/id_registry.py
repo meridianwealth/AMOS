@@ -1990,6 +1990,9 @@ CL_DISPOSITION: dict = {
     "447": "CR-AGENT-LAW-HOOKS",
     "448": "CR-AGENT-LAW-HOOKS",
     "451": "CR-AGENT-LAW-HOOKS",
+    # F10 (2026-10-29, prod-e0): CL-455 FIXED - mc_cl216 reads the kappa store
+    # as of a pinned date, option (B) RULED in addendum 988 (a1aa4cb7)
+    "455": "CR-COST-KNOWLEDGE-AND-BOUNDS",
     # F105 MONEY-PATH-ROOT-ANCHOR (2026-10-23, prod-8a, addendum 865): the
     # money path's singletons resolve under the code's own live root, an order
     # goes out only from the machine's registered live root, paper is its own

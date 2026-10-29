@@ -1201,6 +1201,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a gate checks a growing live store against a fixed registered set, so
     # every drift above the set reads RED
     "CL-455": "K05",
+    # a declared figure and the store it was read from part, and nothing reads
+    # the gap
+    "CL-456": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
