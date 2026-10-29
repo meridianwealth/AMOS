@@ -1190,6 +1190,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-450": "K05",
     # the hook writes cp1252, Claude Code reads UTF-8
     "CL-451": "K05",
+    # the record writer and the close's reader disagree about what key a
+    # report is filed under; a misspelled key is written and never read
+    "CL-452": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
