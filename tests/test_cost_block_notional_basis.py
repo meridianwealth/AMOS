@@ -250,3 +250,19 @@ def test_an_old_shaped_block_without_the_new_fields_still_carries():
     rt, note = cell_cost.block_round_trip(blk, "fx", as_of=ON)
     assert rt * 1e4 == pytest.approx(8.4 + 3.2230, abs=1e-3)
     assert "rebased" in note
+
+
+def test_the_cl216_gate_reads_the_kappa_store_as_of_its_pinned_date(monkeypatch):
+    """CL-455, option (B), RULED 2026-10-29: the gate's kappa rows are those on
+    or before `KAPPA_AS_OF`; a later row, and a row with no `run_on`, are left
+    out, so a drift after the pin cannot move the gate. The twin: the plant's
+    flag reads every row."""
+    import scripts.mc_cl216_cost_notional_basis as g
+    rows = [{"run_on": "2026-10-28", "k": 1}, {"run_on": g.KAPPA_AS_OF, "k": 2},
+            {"run_on": "2099-01-01", "k": 3}, {"k": 4}]
+    monkeypatch.setattr(g.ke, "read_store", lambda path: list(rows))
+    assert [r["k"] for r in g.kappa_rows()] == [1, 2]
+    assert [r["k"] for r in g.kappa_rows(as_of="2026-10-28")] == [1]
+    monkeypatch.setattr(g, "PIN_DROPPED", True)
+    monkeypatch.setattr(g.ke, "clean_subset", lambda rs: [])
+    assert [r["k"] for r in g.kappa_rows()] == [1, 2, 3, 4]

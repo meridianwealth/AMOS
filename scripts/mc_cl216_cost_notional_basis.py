@@ -103,6 +103,22 @@ any run reads it (`artifacts/cl433_btc_third_break_world_registration_2026-10-29
 carries the prediction). The recurrence itself is a drafted fault awaiting a
 section 46.3 shape ruling, not this registration's.
 
+THE KAPPA STORE IS READ AS OF A PINNED DATE (2026-10-29, F10 / CL-455; a
+section 46.3 repair, its own act and never with a build, R3; RULED by Hussain
+in session, option (B), "recommendation taken"). I6 read each pair's bound from
+the WHOLE growing store against a fixed world set, so every upward drift read
+VACUOUS and RED with no change to the code it gates - three times in two days
+(0.8814, 1.0142, 1.0249). It now reads the rows whose `run_on` is on or before
+`KAPPA_AS_OF`, exactly as CL-443 pinned `scripts/mc_f10_cost_input.py` to its
+own date. The pin moves only by its own act, with WALK_CHARGE re-declared at
+the new date and a world registered first where the new bound needs one. No
+criterion changed: the rule, the worlds and the STALE test are as before. The
+plant `pin-dropped` appends rows dated after the pin (BTC's clean runs at 1.5x
+kappa) and reads without the pin -> I6 RED (VACUOUS); the healthy run reads
+the same store pinned. STATED LIMIT: the collector runs one cycle a day, so a
+pin on the current day is fixed only once that day ends; a restart that runs a
+second cycle the same day moves it until midnight UTC.
+
 R1: SIZES are the coverage grid plus the creation notional (cost_coverage,
 cell_cost). CELLS 100,000 per world, chosen a priori (a 95% keep-rate is read
 to +-0.14 pp at that n). Seeds fixed below.
@@ -142,7 +158,8 @@ R24 = {
             "--plant-p3-everywhere: every instrument charged P3, minors included -> I5",
             "--plant-majors-unpriced: the declared walk decisions dropped -> I10",
             "--plant-decision-stale: ETH's declared rule reading made P1 -> I6",
-            "--plant-floor-above-worlds: every live floor lifted past every registered world -> I6 (VACUOUS)"],
+            "--plant-floor-above-worlds: every live floor lifted past every registered world -> I6 (VACUOUS)",
+            "--plant-pin-dropped: rows dated after KAPPA_AS_OF appended and the store read unpinned -> I6 (VACUOUS)"],
     "green": ["the as-built blocks over the same live store at the same five sizes, and the "
               "same Monte Carlo worlds and the per-pair kappa floors: 10 of 10 invariants hold"],
     "same_path": "each plant wraps the SAME publish/carry functions the healthy run calls, on the same rows",
@@ -162,7 +179,7 @@ ARTIFACT = os.path.join("artifacts", "cl216_cost_notional_basis_2026-10-13",
 PLANTS = ("default-notional", "map-ignored", "carry-from-answered",
           "walk-charged", "lower-bound-dropped", "grid-drift",
           "r6-without-width", "p3-everywhere", "majors-unpriced",
-          "decision-stale", "floor-above-worlds")
+          "decision-stale", "floor-above-worlds", "pin-dropped")
 
 
 def load_rows():
@@ -261,7 +278,7 @@ def planted(name):
         elif name == "decision-stale":
             ke.WALK_CHARGE["ETH-USD"] = dict(ke.WALK_CHARGE["ETH-USD"],
                                              rule_reads="P1")
-        elif name == "floor-above-worlds":
+        elif name in ("floor-above-worlds", "pin-dropped"):
             pass                     # applied in run(), where the floors are read
         elif name:
             raise SystemExit(f"unknown plant {name}")
@@ -394,6 +411,23 @@ RULED_WALK = {"BTC-USD": "P3", "ETH-USD": "P3", "SOL-USD": "P1"}
 #: The plant `floor-above-worlds` sets it to lift a floor past every world.
 FLOOR_NUDGE = 0.0
 
+#: CL-455 (option B, RULED 2026-10-29): the kappa store as of this date - the
+#: rows whose `run_on` is on or before it. Re-pinned only by its own act.
+KAPPA_AS_OF = "2026-10-29"
+#: The plant `pin-dropped` sets it, and appends rows dated after the pin.
+PIN_DROPPED = False
+
+
+def kappa_rows(as_of=KAPPA_AS_OF):
+    """The kappa store as of `as_of` (CL-455): rows with no `run_on` cannot be
+    shown to be on or before it and are left out."""
+    rows = ke.read_store(os.path.join(REPO, ke.KAPPA_STORE))
+    if PIN_DROPPED:
+        late = [dict(r, kappa=float(r["kappa"]) * 1.5, run_on="9999-12-31")
+                for r in ke.clean_subset(rows) if r.get("pair") == "BTC-USD"]
+        return rows + late
+    return [r for r in rows if r.get("run_on") and str(r["run_on"]) <= as_of]
+
 
 def _walk_share(b):
     """The share of the one-read walk a touch block's instrument is charged at
@@ -468,8 +502,9 @@ def monte_carlo(rows, seeds, kappa_floor):
 
 def per_pair(rows, seeds, mc_cache):
     """R-CL216-3's rule at each ruled pair's OWN live clean lower bound
-    (CL-433, addendum 965), cached by floor so a plant re-runs no world."""
-    floors = ke.pair_floors(ke.read_store(os.path.join(REPO, ke.KAPPA_STORE)))
+    (CL-433, addendum 965), cached by floor so a plant re-runs no world.
+    The store is read as of `KAPPA_AS_OF` (CL-455)."""
+    floors = ke.pair_floors(kappa_rows())
     out = {}
     for inst in sorted(RULED_WALK):
         lo = (floors.get(inst) or {}).get("lower95")
@@ -494,15 +529,19 @@ def per_pair(rows, seeds, mc_cache):
 
 
 def run(plant, seeds, kappa_floor, mc_cache):
-    global FLOOR_NUDGE
+    global FLOOR_NUDGE, PIN_DROPPED
     rows = load_rows()
-    if plant == "floor-above-worlds":
+    if plant in ("floor-above-worlds", "pin-dropped"):
         # read the per-pair decision INSIDE this plant, never from the cache
-        FLOOR_NUDGE = 10.0
+        if plant == "floor-above-worlds":
+            FLOOR_NUDGE = 10.0
+        else:
+            PIN_DROPPED = True
         try:
             pairs = per_pair(rows, seeds, {})
         finally:
             FLOOR_NUDGE = 0.0
+            PIN_DROPPED = False
     else:
         if "pairs" not in mc_cache:
             mc_cache["pairs"] = per_pair(rows, seeds, mc_cache)
@@ -522,7 +561,7 @@ def run(plant, seeds, kappa_floor, mc_cache):
     # instrument; the pooled run is recorded and no longer decides.
     res["I6_charge_rule"] = (
         not stale and res["I5_touch_not_charged"][0] and res["I10_walk_by_pair"][0],
-        "per pair at its own live clean bound: " + "; ".join(
+        f"per pair at its own clean bound, store as of {KAPPA_AS_OF}: " + "; ".join(
             f"{k} floor {v['floor']} -> {v['decision']} (declared rule reading "
             f"{declared.get(k)}, charged {RULED_WALK[k]})" for k, v in sorted(pairs.items()))
         + (f"; STALE, re-run and re-declare: {stale}" if stale else "")
