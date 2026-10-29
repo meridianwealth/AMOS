@@ -382,3 +382,10 @@ mention links, the measurement on the live repository found two trees holding on
 git's own command deleting through one on every world. They disagree with the vault on the strength of the
 landing refusal: the ruling says "textually"; git's own fast-forward rule is per path; the built rule follows
 git (R-F119-3, provisional).
+
+*Dated note, 2026-10-29 (prod-2f):* R-F119-3, provisional above, is RATIFIED by Hussain (ledger addendum 968): the
+landing refusal stays stricter than textual conflict. A landing from a worktree is refused for any landed path the
+working line changed since the tree's base, until the session syncs its tree, and the refusal names every peer from
+the Commit-Session trailers. It stands as built, with no code change. Where this note calls R-F119-3 provisional (three
+places above), read it as RATIFIED from that date. The clause's own words ("conflicts textually") are carried into
+the 28.H draft, which is no earlier than 2026-11-04.

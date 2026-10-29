@@ -143,3 +143,10 @@ weeks with nothing refusing, and the gate holds every forbidden spelling refused
 passed. They DISAGREE on completeness: the formal semantics says no text reader is complete, the replay
 needed four corrections to reach zero false classes on its own corpus, and so the false-refusal rate is
 unmeasured until the report-only week runs on fresh commands.
+
+*Dated note, 2026-10-29 (prod-2f):* R-F121-1 and R-F121-2 are RATIFIED by Hussain, each "yes": R-F121-1 in ledger
+addendum 982 (the 14-day window includes the reading day; rung 2 is three or more) and R-F121-2 in addendum 983 (one
+`REFUSAL EXPLAINED: <row id>` line per refusal, in an addendum whose heading names the session; rung 1's claim block
+lifts when every refusal in the window is explained, and the rung stays on the record). Both stand as built, with no
+code change. R-F121-3..6 remain IN FORCE, AWAITING PRESENTATION. The same day the hooks' output encoding was
+fixed in the build's own diff (CL-451, commit 0df82c6a): both hooks now write UTF-8 bytes.
