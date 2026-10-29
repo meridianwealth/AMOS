@@ -92738,3 +92738,16 @@ LEFTOVERS: the ACCEPTED_REDS entry is prod-07's write, not this addendum's — `
 
 RULINGS: R-CL245-1 RATIFIED by Hussain, *"yes"* (the cost job fails open; CL-245's gate RED on I3 stands); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 982 — F121 R-F121-1 RATIFIED by Hussain: the sanction ladder's "second within 14 days" and "a third" count one declared session's REFUSE rows in the 14 days ending on the reading day, that day included; rung 2 is three or more (session amos-assistant presenting prod-2f's provisional; 2026-10-29)
+
+**What was presented.** R-F121-1, self-resolved and break-tested by prod-2f under addendum 980 (build 078c1879, `adaptive_apex/governance/sanction_ladder.py`; gate `scripts/mc_f121_agent_law.py`): R-LAW-4 (addendum 943) says a session that trips the shell hook a second time within 14 days reaches rung 1 and a third time rung 2, and the build had to decide what "within 14 days" counts. As built: per declared session, the REFUSE rows in the 14 days ending on the reading day, that day included; two rows in the window is rung 1, three or more is rung 2; report-only rows do not count. Harm if wrong: too narrow a window lets a repeat offender reset by waiting, too wide punishes a weeks-old lapse, and counting sessions together sanctions the innocent. Break test: the gate's I4 runs three sessions against random histories and an oracle written from 943's words, 600 checks a seed, 0 misses; removing the window turns I4 RED. Known gap: rung 3 is Hussain's ruling each time, unchanged. Recommendation: yes.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-F121-1 RATIFIED as built; no code change. The ladder counts REFUSE rows per declared session over a rolling 14-day window inclusive of the reading day; rung 1 at two, rung 2 at three or more.
+
+LEFTOVERS: rows before 2026-11-04 are report-only and never count toward a rung — `LIMIT — the ladder's first live count is after the report-only week`
+
+RULINGS: R-F121-1 RATIFIED by Hussain, *"yes"* (the 14-day window inclusive of the reading day; rung 2 at three or more); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
