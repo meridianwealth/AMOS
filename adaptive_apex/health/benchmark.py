@@ -1248,6 +1248,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a gate's dated replay reads the live registry whole, so each later
     # registration moves its fixed count
     "CL-471": "K05",
+    # a new store's name collides with an existing one and a reader keyed on
+    # the name loses its answer
+    "CL-472": "K10",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
