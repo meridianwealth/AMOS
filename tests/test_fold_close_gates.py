@@ -206,3 +206,28 @@ def test_plant_a_timeout_under_an_accepted_entry_still_blocks():
         ok, _, d = _accept({G1: _v(verdict)}, {G1: _v(RG.GREEN)}, {G1: ("R-ZZ-1", 962)})
         assert not ok and not d["accepted"], verdict
         assert d["blocks"] == [f"{G1}: {verdict} at the fold's head, GREEN at its base"]
+
+
+def test_plant_a_timeout_line_names_the_limit_it_ran_out_and_the_runs_are_kept():
+    """F118 / CL-450: a TIMEOUT that ran out its declared budget and one that
+    ran out the default are told apart on the close's own line, and every
+    selected gate's run survives in the detail."""
+    run = lambda v, budget, s, rc: {"verdict": v, "budget_s": budget, "seconds": s, "rc": rc,
+                                    "tail": "x" * 2000 + "TIMEOUT;"}
+    head = {G1: run(RG.TIMEOUT, 8670, 8670.6, None), G2: run(RG.GREEN, 900, 3.0, 0)}
+    base = {G1: run(RG.GREEN, 8670, 4100.0, 0), G2: run(RG.GREEN, 900, 2.9, 0)}
+    ok, why, d = _check(head, base)
+    assert not ok
+    assert "[head: budget 8670 s, ran 8670.6 s, rc None; base: budget 8670 s, ran 4100.0 s, rc 0]" in why, why
+    assert set(d["runs"]) == {G1, G2}
+    assert d["runs"][G1]["head"]["budget_s"] == 8670 and d["runs"][G2]["base"]["rc"] == 0
+    assert d["runs"][G1]["head"]["tail"].endswith("TIMEOUT;")
+    assert len(d["runs"][G1]["head"]["tail"]) == HC.RUN_TAIL_CHARS
+
+
+def test_twin_a_run_without_a_budget_leaves_the_line_as_it_was():
+    """The note is read from the run's own dict: a result that carries no
+    budget (an ERROR for an absent gate, a stub) adds nothing to the line."""
+    ok, why, d = _check({G1: _v(RG.RED), G2: _v(RG.GREEN)}, {G1: _v(RG.GREEN), G2: _v(RG.GREEN)})
+    assert not ok and "[head:" not in why and "budget" not in why, why
+    assert d["runs"][G1]["head"] == {"verdict": RG.RED, "why": ""}

@@ -1063,6 +1063,32 @@ def accepted_reds(ledger_text: str, accepted: Optional[Dict[str, Tuple[str, str]
     return out
 
 
+#: CL-450: what of one gate's run the close keeps — enough to say which limit a
+#: TIMEOUT ran out and why a gate failed, after the process is gone.
+RUN_KEYS = ("verdict", "budget_s", "seconds", "rc", "why")
+RUN_TAIL_CHARS = 600
+
+
+def _run_record(r: Optional[dict]) -> Optional[dict]:
+    if r is None:
+        return None
+    out = {k: r[k] for k in RUN_KEYS if k in r}
+    if r.get("tail"):
+        out["tail"] = str(r["tail"])[-RUN_TAIL_CHARS:]
+    return out
+
+
+def _run_note(h: Optional[dict], b: Optional[dict]) -> str:
+    """` [head: budget 8670 s, ran 8670.6 s, rc None; base: ...]`, from the
+    runs' own dicts; empty when neither side carries a budget."""
+    def one(r):
+        if not r or "budget_s" not in r:
+            return None
+        return f"budget {r['budget_s']} s, ran {r.get('seconds')} s, rc {r.get('rc')}"
+    parts = [f"{side}: {t}" for side, t in (("head", one(h)), ("base", one(b))) if t]
+    return f" [{'; '.join(parts)}]" if parts else ""
+
+
 def read_fold_gates(selected: Iterable[str], head: Dict[str, dict], base: Dict[str, dict],
                     rows: Dict[str, str],
                     accepted: Optional[Dict[str, Tuple[str, Optional[int]]]] = None
@@ -1071,7 +1097,13 @@ def read_fold_gates(selected: Iterable[str], head: Dict[str, dict], base: Dict[s
     head alone. Never a pass on a gate whose head result is missing. A RED
     `accepted` under a resolved ruling is named by its id (CL-444); one whose
     ruling does not resolve, and a TIMEOUT or ERROR under any entry, is read
-    as if it had no entry."""
+    as if it had no entry.
+
+    *(Dated note, 2026-10-29, F118 / CL-450, session prod-07: every failing
+    line now ends with each side's budget, seconds and exit code, and the
+    detail keeps every selected gate's run under `runs` (`RUN_KEYS` and the
+    tail's last `RUN_TAIL_CHARS`), so a TIMEOUT says which limit it ran out
+    after the run is gone. The reading itself is unchanged.)*"""
     from adaptive_apex.governance import release_gates as RG
     selected = sorted(selected)
     accepted = accepted or {}
@@ -1100,8 +1132,13 @@ def read_fold_gates(selected: Iterable[str], head: Dict[str, dict], base: Dict[s
         else:
             at_base = "new in the fold" if absent_at_base or b is None else b
             blocks.append(f"{g}: {h} at the fold's head, {at_base} at its base")
+        for lst in (blocks, named, under):           # CL-450: the failing line carries its run
+            if lst and lst[-1].startswith(g) and h in RG.FAILING:
+                lst[-1] += _run_note(head.get(g), base.get(g))
     detail = {"blocks": blocks, "named": named, "green": ok, "accepted": under,
-              "stale_accepted": stale, "unresolved_accepted": unresolved}
+              "stale_accepted": stale, "unresolved_accepted": unresolved,
+              "runs": {g: {"head": _run_record(head.get(g)), "base": _run_record(base.get(g))}
+                       for g in selected}}
     why = (f"{len(ok)} of {len(selected)} selected gate(s) pass at the fold's head"
            + (f"; RED before the fold, named: {'; '.join(named)}" if named else "")
            + (f"; RED under a ratified ruling, named: {'; '.join(under)}" if under else "")
