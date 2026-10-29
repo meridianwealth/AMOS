@@ -389,12 +389,19 @@ WALK_CHARGE_SEED = 20261015
 #: kappa store (36,351 rows, 712 clean) at `WALK_CHARGE_RUN_ON`, reproduced by
 #: session prod-e0 to the digit of prod-07's hand-over; the rule's decisions by
 #: `scripts/mc_cl216_cost_notional_basis.py` `monte_carlo` at each floor
-#: (registered worlds 54; break worlds 0.25, 0.5, 0.8814, 1.0142).
+#: (registered worlds 54; break worlds 0.25, 0.5, 0.8814, 1.0142, 1.0249).
 #:
 #: * BTC-USD: P3 AS RULED. The rule read P2 on "0 of 0" until BTC's own break
 #:   world (1.0142) was registered (4861bd09); it now reads P2 on a
 #:   registered world (54 of 54, 27 of 27, worst keep 0.9563). That reading is
 #:   PRESENTED, never applied: the charge stays P3 until Hussain rules.
+#:   RE-DECLARED 2026-10-29 (RULED by Hussain, "yes", the dated note of
+#:   2026-10-29 under ledger addendum 965): the bound drifted to 1.02483
+#:   (n 302) above 1.0142; a third break world at 1.0249 was registered first
+#:   (4212a469), and the re-run reads P2 again (P2 break worlds 36 of 36, P3
+#:   9 of 9; gate GREEN 10 of 10, sha1 c89c4d5d04cb). The tier is unchanged;
+#:   BTC's own `run_on` dates its reading, the other pairs' stay at
+#:   `WALK_CHARGE_RUN_ON`.
 #: * ETH-USD: P3 (P2 fails 2 of 54 break worlds, worst keep 0.9496; P3 27 of 27).
 #: * SOL-USD: P1, with its bound beside it. STATED LIMIT: 46% of SOL's clean
 #:   runs read kappa < 0.05, so its median sits on the boundary of a bimodal
@@ -403,9 +410,10 @@ WALK_CHARGE_SEED = 20261015
 #:   SOL is one statistic-choice from P3; the ruled statistic is the bound.
 #: Every other instrument: no bound (ALGO 2 runs, PAXG 1), P1.
 WALK_CHARGE: Dict[str, dict] = {
-    "BTC-USD": {"design": "P3", "n": 290, "median": 1.0884, "lower95": 1.01417,
+    "BTC-USD": {"design": "P3", "n": 302, "median": 1.1246, "lower95": 1.02483,
+                "run_on": "2026-10-29",
                 "rule_reads": "P2", "ruled": "P3 pending: the rule's P2 on its "
-                "registered break world 1.0142 is presented, not applied"},
+                "registered break world 1.0249 is presented, not applied"},
     "ETH-USD": {"design": "P3", "n": 272, "median": 0.7778, "lower95": 0.66185,
                 "rule_reads": "P3", "ruled": "P3"},
     "SOL-USD": {"design": "P1", "n": 147, "median": 0.3189, "lower95": 0.0,
@@ -431,7 +439,7 @@ def walk_decision(instrument: Optional[str]) -> dict:
                 "lower95": None, "why": WALK_UNOBSERVED}
     why = (f"{d['design']} by R-CL216-3 at {key}'s own clean kappa lower 95% "
            f"bound {d['lower95']:.4f} (n {d['n']}, median {d['median']:.4f}, "
-           f"run day {WALK_CHARGE_RUN_ON}; ledger addendum 965, dated note of "
+           f"run day {d.get('run_on', WALK_CHARGE_RUN_ON)}; ledger addendum 965, dated note of "
            f"2026-10-28): {d['ruled']}")
     return {"instrument": key, "design": d["design"],
             "fraction": WALK_DESIGN_FRACTION[d["design"]],
@@ -441,7 +449,8 @@ def walk_decision(instrument: Optional[str]) -> dict:
 def walk_charge_line() -> str:
     """One clause for the nightly COST DRIFT line: the bound that decided
     each declared instrument, and the default for every other."""
-    parts = [f"{k} {d['design']} at lower95 {d['lower95']:.4f} (n {d['n']})"
+    parts = [f"{k} {d['design']} at lower95 {d['lower95']:.4f} (n {d['n']}"
+             + (f", run day {d['run_on']}" if "run_on" in d else "") + ")"
              + (f", rule reads {d['rule_reads']} - presented" if
                 d["rule_reads"] != d["design"] else "")
              for k, d in sorted(WALK_CHARGE.items())]
