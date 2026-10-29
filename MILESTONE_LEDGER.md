@@ -93166,3 +93166,53 @@ LEFTOVERS: a later new outcome kind will refuse again by design — `LIMIT — t
 
 RULINGS: CL-459 RULED by Hussain, *"yes"* (option C: holdout-discipline outcome kinds excluded from the presence map, a dated phase re-ruling); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 1001 — F44 `LEDGER-CORRECTION-MERGED`: CL-454 FIXED and folded onto L10 `CR-GOV-READINGS` — **a dated note's BODY, the lines after a MARKED note opening in the same added run, is never a twin of the block above it, so the stager no longer refuses a note that ends with its own FILES line** (session adaptive-apex-oneclick-prod-2f; F44 handed by Hussain, "yes", relayed by amos-assistant and confirmed at this terminal, "ok"; 2026-10-29)
+
+**The gap, named before the build (R3).** Only a note's OPENING line was excluded from the twin reading (exclusion 2). A note under the addendum's FILES line that ends with its own FILES line pairs the two FILES lines positionally. With the opening skipped, that pair was the run's whole comparable half (1 of 2, at RUN_SHARE), so `ledger_stage.prove_stageable` refused a sanctioned note. That is addendum 734's shape, scoring 0.597, prod-07's direct reproduction at 0df82c6a. On the fixed corpus 8b758efc, `scripts/mc_f44_merged_correction.py` read 34 of 200 such notes as merged (legit kind `note_files`).
+
+**What the mechanism does that the check does not require.** It excludes the note's whole body, not only its FILES line, which also covers a note whose body quotes or re-spells a line above it. The gate's new legit world `note_quote` measures that shape: the old rule read it merged in 64 of 200 (seed 20261008) and 68 of 200 (seed 271029).
+
+**Built.** In `adaptive_apex/governance/merged_correction.py`:
+- `note_body` returns the indices of an added run that follow a marked opening, up to the run's end or a heading.
+- `NOTE_START` is `DATED_OPENING` with at least one leading `*`, `_` or `(`.
+- `twins` leaves a note body out of the lines it judges. The opening stays judged, so a restored note is still seen by its opening.
+- On the live ledger, `DATED_OPENING` matches 678 lines, and the 70 without a marker are wrapped continuation lines, not openings.
+
+The build's first form started a body at ANY opening. The gate then missed one restore_after@0.2 world: a re-spelled content line whose first word became "STRUCK" took the restored lines after it for a note body. The marked form fixed that, and a test pins it.
+
+**Simulated.** `scripts/mc_f44_merged_correction.py` (the record under `artifacts/`, `mc_f44_merged_correction.json`):
+
+| Seed | New rule | Old rule (`note_body` stubbed empty) |
+|---|---|---|
+| 20261008 | GREEN | RED: `note_files` 34/200, `note_quote` 64/200 |
+| 271029 (fresh) | GREEN | RED: 35/200 and 68/200 |
+
+- Recall is identical in every gated merge cell at both seeds.
+- The ungated re-wrapped LIMIT lost 1 of 200 at two edit sizes, because a re-wrapped chunk can begin with a marked opening.
+- All four plants read RED.
+- The real leg is unchanged: bd78883 is refused with 4 twins, the pre-restore reading names 3, and the 40 recent pairs read clean.
+- `KNOWN_FAULTS` is emptied, with the old value struck in the gate.
+
+The research is `research/R-F44-ledger-correction-merged.md` §9:
+- Grade A: CLAUDE.md's append-only rule, that a dated note is the sanctioned commentary form.
+- Grade A: Shapiro et al., unchanged.
+- Grade B, arguing the other way: git's union driver, that a form can carry merged content. It is reconciled by measurement.
+
+**Tests.**
+- `tests/test_f44_merged_correction.py`: 22 collected and 22 passed before, 27 and 27 after. The new tests are the plant (CL-454's shape stages), its twin (the old rule reads it merged), the quoting note, a restored note still caught, and the unmarked "STRUCK" case.
+- The seven files that use the stager or the module: 124 collected, 124 passed.
+- `tests/test_one_register.py`: 19 collected before and after.
+
+**Fold.**
+- CL-454: Status ~~OPEN~~ FIXED 2026-10-29, folded onto L10 `CR-GOV-READINGS` (vault fb5e43c, a HEAD-plus-mine blob of the one cell).
+- `CL_DISPOSITION["454"] = "CR-GOV-READINGS"`; `FOLDED_CL_IDS` gains "454".
+- `UNFOLDED_CL_BASELINE` goes from 52 to 65, MEASURED with `tools/ratchet_pin.py` at vault fb5e43c. CL-454 left. CL-458 arrived (this session's door row into F121, addendum 996's absence counter). CL-459..CL-471 arrived (peers' door rows). The pin `UNFOLDED_CL_VAULT` moved to fb5e43c, and the old lines are struck.
+- Commits: repo a389fcfe (the build, the gate record, the tests, the research note and the register lines), vault fb5e43c (the row).
+- No git worktree was created or removed by this fold (ARCH-06 §28.F(iv)).
+
+LEFTOVERS: a merged correction whose re-spelled line sits in a marked dated note's body, inside one added run, and whose opening does not itself twin, is not seen — `LIMIT — needs a session to write a correction as a note's body and then restore the original beside it - no instance in the ledger's history (§4's replay)`
+LEFTOVERS: the re-wrapped LIMIT lost 1 of 200 at two edit sizes — `LIMIT — measured and printed, never gated, as before`
+
+RULINGS: none asked and none self-resolved.
+FILES: `adaptive_apex/governance/merged_correction.py`, `scripts/mc_f44_merged_correction.py`, `artifacts/mc_f44_merged_correction.json`, `tests/test_f44_merged_correction.py`, `research/R-F44-ledger-correction-merged.md`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `MILESTONE_LEDGER.md` (this addendum).
