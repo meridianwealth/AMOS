@@ -1212,6 +1212,42 @@ FAULT_CLASS: Dict[str, str] = {
     # pre-registration's enumerated vocabulary no longer agree; the recut
     # refuses rather than guesses
     "CL-459": "K05",
+    # a gate's frozen hand label and the live ruling cell it labels no longer
+    # say the same thing
+    "CL-460": "K05",
+    # a gate's before-arm reads HEAD, which becomes the build once the build
+    # lands
+    "CL-461": "K05",
+    # a gate whose release-build record has never come out GREEN, because its
+    # harness fails before any invariant is read
+    "CL-462": "K01",
+    # a gate's frozen negative-id list and the live ledger that has since
+    # ratified those ids no longer agree
+    "CL-463": "K05",
+    # a fence allowlists all of %TEMP% while the estate it fences runs under
+    # %TEMP%
+    "CL-464": "K05",
+    # the harness's venue model and settle disagree with the live adapter and
+    # account_sync
+    "CL-465": "K05",
+    # a measured property of the sizing rule awaiting a ruling, not a defect
+    # in a record
+    "CL-466": "K00:measured",
+    # a pre-registered criterion no finite run can meet, awaiting its own
+    # repair ruling
+    "CL-467": "K00:design",
+    # a gate joins pass-ledger families to the backtest grid table, and a new
+    # route's family matches nothing there
+    "CL-468": "K14",
+    # a gate invariant on a ratio of two timed runs reads machine load as a
+    # code defect
+    "CL-469": "K05",
+    # a gate's worlds are fitted from a live series ending on the wall-clock
+    # day, so its verdict moves with the store
+    "CL-470": "K05",
+    # a gate's dated replay reads the live registry whole, so each later
+    # registration moves its fixed count
+    "CL-471": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

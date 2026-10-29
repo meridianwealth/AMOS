@@ -485,7 +485,7 @@ CLUSTERS = (
                   "through a YAML dumper and destroys every comment, and a "
                   "determinism test asserts exclusive ownership of a SHARED "
                   "global counter",
-        rows=("85", "86", "102", "112", "156", "201", "204", "215", "218", "233", "234", "236", "244", "288", "289", "290", "357", "358", "365", "366", "370", "371", "383", "391", "392", "417"),
+        rows=("85", "86", "102", "112", "156", "201", "204", "215", "218", "233", "234", "236", "244", "288", "289", "290", "357", "358", "365", "366", "370", "371", "383", "391", "392", "417", "464"),
         files=("adaptive_apex/governance/import_closure.py",
                "scripts/ibkr_probe_prepare.py",
                "adaptive_apex/reporting/l_emitter.py",
@@ -578,7 +578,7 @@ CLUSTERS = (
                   "reachable only since L12 fixed F1 (73 exhaustive schedules "
                   "moved STUCK->DOUBLE_SEND, every one at venue quantity <= one "
                   "order)",
-        rows=("116", "181"),
+        rows=("116", "181", "465"),
         files=("adaptive_apex/runtime/order_race_harness.py",
                "scripts/mc_order_races.py"),
         tier=2,
@@ -737,7 +737,7 @@ CLUSTERS = (
     Cluster(
         key="F35-SITTING-RULING-ROUTE",
         mechanism="`adaptive_apex/alerts/rulings.py` routes a fault row to the rulings sitting on `\"YES\" in needs.upper()`, a substring, so conditional rulings are mis-routed in both directions",
-        rows=("132", "196", "231", "307", "313", "354", "382", "394", "413"),
+        rows=("132", "196", "231", "307", "313", "354", "382", "394", "413", "460"),
         files=("adaptive_apex/alerts/rulings.py",),
         tier=2,
         note="Logged by the F27 fold, which found it while measuring what the intake door must enforce. The door refuses the ambiguous shapes on new rows; the two existing rows (CL-43, CL-128) and the reader are this cluster's. It is Hussain's queue: read the sitting's own tests before changing what it routes.",
@@ -1233,7 +1233,7 @@ CLUSTERS = (
     Cluster(
         key="F100-VAULT-READERS-UNPINNED",
         mechanism="tests that read the vault WORKING COPY where their verdict should be a function of the repo commit - the CL-335 class beyond the two ratchet tests R-CL335-1 pinned; the pinned reader `id_registry.build_index_at` exists",
-        rows=("342",),
+        rows=("342", "462"),
         files=("tests/test_register_schema_conformance.py", "tests/test_register_size_conformance.py", "tests/test_register_row_shape.py", "tests/test_register_order_is_derived.py", "tests/test_id_registry.py"),
         tier=2,
         note="Logged by prod-49 under F91's CL-335 build, as addendum 819's LEFTOVERS line requires. Each reader is a check change (R3), so the row waits on a ruling. DECLINED PROPOSALS at intake — F27-FAULT-INTAKE: F27 owns the door's refusals and id issuance for a row's content; this is what a TEST reads; F46-REGISTER-SHAPE-UNWATCHED: F46 owns whether a register's shape is sound; this is whose bytes a test reads; F74-STANDING-REDS-UNOWNED: F74 owns which standing reds are owned and excused; this is why a test's verdict moves with another repository's working copy at all; F86-WORK-ORDER-RETIREMENT: F86 owns retiring health work orders by condition; unrelated beyond sharing id_registry; F91-SESSION-ACCOUNTABILITY: F91 owns cluster ownership and the hand-off verifier; CL-335 sat there because the verifier's T inherited the flip, and its ruling was scoped to two tests.",
@@ -1309,7 +1309,7 @@ CLUSTERS = (
     Cluster(
         key="F109-ADOPT-AUTHORITY",
         mechanism="who may adopt is agreed, not enforced: --by is free text, the gate verdict is read from a mutable stamp in the release folder, and --interim bypasses it",
-        rows=("367", "406", "407"),
+        rows=("367", "406", "407", "463"),
         files=("tools/release.py",),
         tier=2,
         note="research/SPLIT-breaktest.md section 9 Q9; enforcement by a second Windows account is Hussain's.",
@@ -1382,7 +1382,7 @@ CLUSTERS = (
     Cluster(
         key="F118-RELEASE-GATE-CLEARING",
         mechanism="a release build's gate cannot reach PASS on code alone: gates go stale when a later fold changes what they reach and nothing reruns them, a gate's verdict rests on estate state no record declares, the mc gates run in an export with no repository history, nine gates outrun the per-gate budget, and the suite comparison never grades a failing new item",
-        rows=("421", "422", "423", "424", "425", "432", "436", "441", "444", "445", "449", "450"),
+        rows=("421", "422", "423", "424", "425", "432", "436", "441", "444", "445", "449", "450", "461", "468", "469", "470", "471"),
         files=("adaptive_apex/governance/release_gates.py", "adaptive_apex/governance/suite_compare.py", "adaptive_apex/governance/handoff_check.py", "tools/release.py"),
         tier=2,
         note="handed to adaptive-apex-oneclick-prod-07 by Hussain, relayed verbatim by amos-assistant 2026-10-28: \"give the gate clearing work to prod 07\"; measured on r20261027-21e165f (built 2026-10-27 from 21e165fb, gate FAIL, not adopted) (the diagnostic build's hand-off, 2026-10-27). The six stale gates are repaired one per sec 46.3 act, never with a build. Candidate c of that hand-off (l_emitter.py:415) is WITHDRAWN: tests/test_vault_path.py EXEMPT names it as a display label nothing opens DECLINED PROPOSALS at intake — F105-MONEY-PATH-ROOT-ANCHOR: F105 anchors money-path singletons to the live root; this shares tools/release.py only; F106-SEALED-SUITE: F106 is the suite reading live store content; this is the release GATE's own selection, comparison and budget, and the mc gates' export lacking history, which a sealed suite run does not exercise; F108-ENVIRONMENT-PINS: F108 is the interpreter and packages being unpinned; this shares tools/release.py only; F22-HARNESS-HYGIENE: F22 is harnesses that contaminate or misread what they measure; this is the release gate being unable to reach PASS on unchanged code because the gates it selects went stale, read state it does not declare, or ran where no .git exists. It shares release_gates.py only, and Hussain handed this body of work to one session by name; F91-SESSION-ACCOUNTABILITY: F91 is who owns a row and the hand-off record; this is what the fold's close RUNS, which shares handoff_check.py only.",
@@ -1410,6 +1410,22 @@ CLUSTERS = (
         files=("tools/hooks/session_start.py", "tools/hooks/pre_tool_use.py", "adaptive_apex/governance/shell_law.py", "adaptive_apex/governance/sanction_ladder.py", ".claude/settings.json"),
         tier=1,
         note="handed by Hussain to adaptive-apex-oneclick-prod-2f as one cluster, relayed by amos-assistant 2026-10-28; settings wiring confirmed by Hussain at prod-2f's terminal DECLINED PROPOSALS at intake — F119-S28-RELEASE-FLOW: F119 binds a session to a tree and refuses landings at the commit route; this row is a Claude Code hook that presents clauses at session start, a different chokepoint (the harness, not git); F35-SITTING-RULING-ROUTE: F35 routes Hussain's rulings from the ledger to register cells; this row prints governing clauses into a session's context and records nothing about rulings; F91-SESSION-ACCOUNTABILITY: F91 attributes commits and closes hand-offs after the act; this cluster acts BEFORE the act at the shell, through Claude Code hooks, and Hussain handed the two hooks and the ladder as one cluster.",
+    ),
+    Cluster(
+        key="F122-SIZE-BY-EVIDENCE-RULING",
+        mechanism="the size-by-evidence shrink was built and wired PROVISIONAL with its pre-registered gate RED on a measured growth trade, and the ruling that decides it was raised in addendum 322's prose and routed to no row, ticket or sitting item",
+        rows=("466",),
+        files=("adaptive_apex/testing/evidence_sizing.py", "scripts/mc_size_by_evidence.py"),
+        tier=3,
+        note="logged from the 2026-10-29 RED-gate triage of the release builds; a ruling first, then reading the RED as accepted on it DECLINED PROPOSALS at intake — F101-SIZER-OMITS-DEPLOYED-FLAT: F101 is the sizer reading paper returns without the deployed fixed fee; this is the unrouted ruling on the shrink's growth trade, which no fee change touches; F111-RULING-QUOTE-FALLBACK: F111 is the ruling recorder binding the wrong quote to a GIVEN ruling; this ruling was never given, and the fix routes it, it does not change how a quote is bound; F16-PAPER-AND-FORWARD-EVIDENCE: F16 is the forward series' oversampling and quiet-versus-stuck reading; this is a ruling on the sizing rule's measured price, not the evidence it is fed.",
+    ),
+    Cluster(
+        key="F123-SIZE-VERDICT-PREREG",
+        mechanism="the size-aware-verdict break-test's pre-registration asks an exact zero of a Monte Carlo rate and a 95% bar its tested bound misses on the safe side, so the gate is RED by construction and its section 46.3 repair was never raised",
+        rows=("467",),
+        files=("scripts/mc_size_verdict.py",),
+        tier=3,
+        note="logged from the 2026-10-29 RED-gate triage of the release builds; a section 46.3 ruling first, its own act",
     ),
 )
 
