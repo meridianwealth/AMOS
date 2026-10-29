@@ -44,8 +44,11 @@ ledger at the commit it ran on: F119's close read it GREEN at a48667b and RED
 at ab9a913c on unchanged code. `--corpus <rev>` reads another commit on
 demand, like a fresh seed. The legit world `note_files` was added: a dated note
 ending with its own FILES line, under a block ending with the addendum's FILES
-line. The stager reads that shape as merged (fault CL-452), so this gate reads
-RED on it until CL-452 is fixed.)* Two LIMITS
+line. The stager reads that shape as merged (fault CL-454), so this gate reads
+RED on it until CL-454 is fixed. *(Corrected 2026-10-29, same day, session
+prod-07: this note first named the fault CL-452, the id of the draft before it
+went through the door; the door issued 452 and 453 to two other rows first and
+this one as CL-454, commit 8054abe7.)*)* Two LIMITS
 are measured and printed, never gated: a twin restored more than a run away
 from its original, and a run re-wrapped to a different line count — the
 positional pairing cannot see either, and both are stated in the module.
@@ -101,7 +104,7 @@ LEGIT_KINDS = ("note_end", "long_note_recap", "strike_in_place",
 #: which the real leg reads, are both its ancestors.
 CORPUS_COMMIT = "8b758efc78b1e700c5981ab957dd4b3ec82aa526"
 #: the legit kinds a known fault makes read as merged, with the fault's id
-KNOWN_FAULTS = {"note_files": "CL-452"}
+KNOWN_FAULTS = {"note_files": "CL-454"}
 SPAN = re.compile(r"`([^`\s]+)\.py`")
 
 
@@ -201,7 +204,7 @@ def world(rng, kind, share, data, vocab):
         body += ["", f"*Dated note 2026-10-08, same day — the line reading \"{q[:60]}\" stands.*",
                  rng.choice([l for _n, b in data for l in b if comparable(l)])]
     elif kind == "note_files":
-        # CL-452's shape: the block ends with its addendum's FILES line, and a
+        # CL-454's shape: the block ends with its addendum's FILES line, and a
         # dated note under it ends with the note's OWN FILES line
         if not body[-1].startswith("FILES:"):
             return None
