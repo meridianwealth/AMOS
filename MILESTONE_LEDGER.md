@@ -92773,3 +92773,17 @@ LEFTOVERS: claims already held at rung 1 are released by hand, not by the ladder
 
 RULINGS: R-F121-2 RATIFIED by Hussain, *"yes"* (the REFUSAL EXPLAINED line in the session's own addendum lifts rung 1's claim block); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 984 — F118 CL-423 RULED by Hussain (under load): the budgeted simulation gates run at most TWO at a time across every session, and each declared budget becomes THREE times its measured solo runtime; 900 s stays the default and TIMEOUT still reads FAIL (session amos-assistant presenting prod-07's provisional; 2026-10-29)
+
+**What was presented.** Addendum 950 set each outrunning gate's budget at twice its measured solo runtime (`adaptive_apex/governance/release_gates.py` `GATE_BUDGETS_S`, fourteen gates on 2026-10-29). Its own LEFTOVERS line said the first TIMEOUT after the budgets were set would be the measurement that re-opens it, and it came within a day: prod-07 measured, in the second release build's inventory copy with the machine busy but no other gate running, `scripts/mc_f29_restated_caches.py` GREEN in 5,111 s against a budget of 4,225 (2.42 times the 2026-10-28 solo measurement) and `scripts/mc_hunt_by_shape.py` GREEN in 3,313 s against 3,447 (1.92 times). Runtime moves by two times and more with load, so a gate can read TIMEOUT, which the close reads UNATTRIBUTED and blocks (CL-441), for load alone. Options: (A) a concurrency cap — the budgeted gates run at most two at a time after the default pool, across sessions, budgets unchanged (about nine hours of solo wall clock when closes queue; load from outside the gates still bites); (B) the multiplier two to three (cheap; a hung gate holds its close half as long again before it is called); (C) both. Break test: the 2.42 reading passes under (B) with room and fails under (A) alone whenever the machine is busy for any other reason; no measured gate has exceeded three times its solo time. Harm either way: a false TIMEOUT blocks a sound close for hours; a wider budget lets a hung gate hold a close longer. Known gap: three is a ceiling derived from two measurements. Recommendation: (C), prod-07's, on the ground that a false block costs more than wall clock.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** CL-423 RULED, option (C): `release_gates.GATE_BUDGETS_S` entries become three times each gate's recorded solo measurement (the measurement and its date stay on the entry); the budgeted gates run under a cross-session cap of two at a time, taken in the gate runner so a release build and a hand-off close share it; every other gate keeps 900 s; TIMEOUT reads FAIL as before; CL-441's attribution is unchanged. prod-07's build under F118. A gate exceeding three times its solo measurement is the next re-opening measurement, and a budget is never widened to pass a particular run.
+
+LEFTOVERS: the factor three is a ceiling read from two loaded measurements — `LIMIT — the first TIMEOUT under a three-times budget re-opens this`
+LEFTOVERS: the cap governs the gates' own load only — `LIMIT — suites and builds running beside the gates are outside it`
+
+RULINGS: CL-423 RULED by Hussain, *"yes"* (option C: a cross-session cap of two concurrent budgeted gates AND budgets at three times measured solo runtime); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
