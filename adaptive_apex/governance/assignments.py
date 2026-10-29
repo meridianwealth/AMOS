@@ -532,12 +532,35 @@ def _rowkey(r: str):
 
 # --------------------------------------------------------------- hand-offs
 def _board_keys() -> set:
-    """The cluster keys on the board (`tools/fold_clusters.py`, read through
-    `handoff_check.cluster_table`). Empty where the board cannot be read, so
-    the ledger's own keys still decide (lazy: handoff_check imports this)."""
+    """The cluster keys on the board, `tools/fold_clusters.py`'s `CLUSTERS`.
+    Empty where the board cannot be read, so the ledger's own keys still
+    decide.
+
+    ~~read through `handoff_check.cluster_table`~~ *(struck 2026-10-29, the
+    same day: that import put `handoff_check` and, behind it, the release
+    machinery and the gate scripts into the import closure of every standing
+    loop that imports this module, and the F98 store-write census read 31
+    in-place writers there; prod-07's bisect.)* The board is now loaded by
+    path, as `handoff_check._tools_module` loads it and under the same module
+    name, so both read one module object and agree on what a key is; the
+    board module imports only the standard library at load."""
     try:
-        from adaptive_apex.governance.handoff_check import cluster_table
-        return set(cluster_table())
+        import importlib.util
+        import sys
+        name = "_hc_fold_clusters"
+        mod = sys.modules.get(name)
+        if mod is None:
+            spec = importlib.util.spec_from_file_location(name, REPO / "tools" / "fold_clusters.py")
+            mod = importlib.util.module_from_spec(spec)
+            if str(REPO) not in sys.path:
+                sys.path.insert(0, str(REPO))
+            sys.modules[name] = mod          # before exec: its dataclasses look themselves up
+            try:
+                spec.loader.exec_module(mod)
+            except BaseException:
+                sys.modules.pop(name, None)
+                raise
+        return {c.key for c in mod.CLUSTERS}
     except Exception:                                   # noqa: BLE001
         return set()
 
