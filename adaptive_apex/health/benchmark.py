@@ -1186,6 +1186,8 @@ FAULT_CLASS: Dict[str, str] = {
     # reading (RED at head) disagree about what happened; the same bytes read
     # GREEN serially
     "CL-449": "K05",
+    # a decision whose evidence is computed and then discarded
+    "CL-450": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
