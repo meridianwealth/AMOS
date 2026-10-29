@@ -92926,3 +92926,43 @@ LEFTOVERS: the four-worker total is the runner's existing default and not re-mea
 
 RULINGS: CL-423's pool-placement provisional RATIFIED by Hussain, *"keep"* (budgeted gates run beside the default pool, not after); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 993 — F10 `LOOP-COST-INPUT`: the third BTC break world (CL-433), `mc_cl216` read AS OF A PINNED DATE (CL-455 FIXED, option B) and `WALK_CHARGE` re-declared at the pin — **the gate no longer turns RED on every upward drift of a growing store; a drift re-run is now a deliberate act** (session adaptive-apex-oneclick-prod-e0; 2026-10-29)
+
+**What was ruled.**
+- The dated note of 2026-10-29 under addendum 965 (8f4db3b0, "yes", relayed by amos-assistant): register a third BTC-USD break world at 1.0249 with its prediction written before any run reads it, re-run `scripts/mc_cl216_cost_notional_basis.py`, re-declare `WALK_CHARGE`'s BTC reading by 953/965's rule.
+- Hussain in session to this session, 2026-10-29, verbatim *"recommendation taken"*: option (B) for the recurrence, the kappa store read as of a pinned date; and BTC's charge stays P3 (the rule's P2 stays presented, not applied). Recorded by amos-assistant as addendum 988.
+- Hussain in session, same day, verbatim *"if 2 and 3 are part of the cluster you are working on, i want you o finish it"*: item 3 was the refresh of ETH-USD's declared figures. 988's LEFTOVERS placed that refresh at the next deliberate re-run; the pin is that re-run, so it is taken here, with SOL-USD at the same date because the table carries one run day for every pair.
+
+**In order, each its own commit.**
+1. **The registration** (repo 4212a469), BEFORE any run read it. `KAPPAS` gains 1.0249: BTC's own clean lower 95% bound 1.024832 (n 302, median 1.12456, re-measured at 8f4db3b0) rounded up at the fourth place, derived from data; the gate's floor is 1.0248. The prediction is `artifacts/cl433_btc_third_break_world_registration_2026-10-29.md` (predicted P2, the declared reading).
+2. **The re-run and BTC's re-declare** (repo ee0045a1). Fresh seed 20261029: GREEN, 10 of 10 invariants, 11 of 11 plants RED, sha1 c89c4d5d04cb; BTC floor 1.0248 -> P2 (P2 break worlds 36 of 36, P3 9 of 9), the declared reading, so the tier is UNCHANGED and nothing needed presenting before it was applied. BTC: n 290 -> 302, median 1.0884 -> 1.1246, lower95 1.01417 -> 1.02483, one measurement.
+3. **CL-455's door row** (vault a9154b2d, repo 3052f518): the gate checked a growing live store against a fixed world set, so every drift above the set read VACUOUS and RED — three times in two days (0.8814, 1.0142, 1.0249), blocking F75's and F03's closes.
+4. **The CL-455 repair, a section 46.3 act of its own** (repo a1aa4cb7), no build in it (R3), no criterion changed.
+   - `KAPPA_AS_OF` = 2026-10-29 and `kappa_rows()`: the rows whose `run_on` is on or before the pin, CL-443's form for `scripts/mc_f10_cost_input.py`. `per_pair` reads it.
+   - The pin moves only by its own act, with `WALK_CHARGE` re-declared at the new date and a world registered first wherever the new bound needs one.
+   - New plant `pin-dropped`: rows dated after the pin (BTC's clean runs at 1.5x kappa, lifting the floor to 1.3276) read unpinned -> I6 RED (VACUOUS). The pin and its twin are `tests/test_cost_block_notional_basis.py` `test_the_cl216_gate_reads_the_kappa_store_as_of_its_pinned_date`.
+   - Gate: GREEN 10 of 10, 12 of 12 plants RED and run, sha1 cd9f5ff55d8f.
+5. **The re-declare at the pin** (repo 02bea7e6). `WALK_CHARGE_RUN_ON` 2026-10-28 -> 2026-10-29. ETH-USD n 272 -> 283, median 0.7778 -> 0.8054, lower95 0.66185 -> 0.69554; SOL-USD n 147 -> 152, median 0.3189 -> 0.3104, lower95 0.0 unchanged; BTC's per-entry `run_on` of step 2 dropped and struck in the comment. Tiers unchanged (ETH P3: P2 break 106 of 108, P3 36 of 36; SOL P1: P2 break 122 of 180, P3 50 of 54). Two pinned literals in `tests/test_cl433_walk_charge.py` moved to the re-declared figures.
+6. **CL-456's door row** (vault a4b3e0e8): the drift watch of 988's LEFTOVERS. With the gate pinned, nothing reads how far the declared figures have moved from the store; a reading that records and never blocks.
+
+**No charge moved.** BTC-USD is registry-priced at creation (180 bps); ETH-USD and SOL-USD keep their tiers.
+
+**Fold.** vault a4b3e0e8: CL-455's Status reads FIXED with its commit, folded onto L67 CR-COST-KNOWLEDGE-AND-BOUNDS. Repo 700061d4: `CL_DISPOSITION` and `FOLDED_CL_IDS` gain "455"; `FAULT_CLASS` gains CL-456 K05; F10's cluster rows gain "455" and "456". `UNFOLDED_CL_BASELINE` 50 -> 54, MEASURED with `tools/ratchet_pin.py` at vault a4b3e0e (-1 +4: CL-455 left; CL-452, CL-453, CL-454, peers' door rows, and CL-456 arrived).
+
+RULINGS: none self-resolved. Option (B) is ruled in addendum 988 and BTC's P3 in session (above). The ETH refresh is taken now on Hussain's in-session word, not at a later re-run as 988's LEFTOVERS placed it.
+
+LEFTOVERS:
+- the drift watch is logged, not built — `OPEN — CL-456 in F10, its own build`
+- a pin on the current day is fixed only once that day ends, because the collector runs one cycle a day and a restart could run a second — `LIMIT — stated in the gate's docstring, fixed from 2026-10-30`
+- the rule's P2 for BTC stays presented, not applied — `RULING — Hussain kept P3 in session on 2026-10-29`
+- tests/_handoff_head__72972_0__test_one_register.py is untracked residue from 2026-10-26 and fails two tests when a glob collects it — `LIMIT — not this fold's file, left in place`
+
+SUITE: no full-suite run. Targeted:
+- `tests/test_cost_block_notional_basis.py` + `tests/test_artifact_records.py`: 40 collected / 40 passed before the registration;
+- the F10 cost files (`test_cl433_walk_charge`, `test_cl439_major_second_read`, `test_cost_block_notional_basis`, `test_f10_cost_knowledge_and_bounds`, `test_one_register`, `test_artifact_records`): 131 collected / 131 passed after the re-declare;
+- `tests/test_cost_block_notional_basis.py`: 17 -> 18 collected (the pin test), 18 passed;
+- `tests/test_cl433_walk_charge.py`: 18 collected before and after;
+- `tests/test_one_register.py`: 19 collected before and after, 19 passed.
+
+FILES: `scripts/mc_cl216_cost_notional_basis.py`, `artifacts/cl433_btc_third_break_world_registration_2026-10-29.md`, `adaptive_apex/execution/kappa_estimate.py`, `tests/test_cost_block_notional_basis.py`, `tests/test_cl433_walk_charge.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `MILESTONE_LEDGER.md` (this addendum)
