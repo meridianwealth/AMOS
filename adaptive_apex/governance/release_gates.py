@@ -136,6 +136,12 @@ WORKERS = 4
 # limit on HEAD 77ae5af5's code in a hermetic estate copy, GREEN (4 seeds, 20 of
 # 20 plants RED, live leg RAN), 2113.5 s, while two of this session's solo gate
 # timings and a peer's hand-off close ran beside it.
+# mc_cl404_receipt_chain_anchor and mc_cl409_g4_intraday added 2026-10-29 by
+# session prod-07 under addendum 984's rule: each read TIMEOUT at the 900 s
+# default in release build r20261029-dad8600. Run alone, serially, with no
+# limit on HEAD 5d7cc394's code in a hermetic export (history carried):
+# mc_cl404 RED as built (H1 FAIL, its own record's reading), 1010.5 s;
+# mc_cl409 GREEN, 3134.1 s. Other sessions' work ran on the machine meanwhile.
 # F118 / CL-423 option (C) (RULED by Hussain under load, ledger addendum 984,
 # 2026-10-29; built by session prod-07): each budget is THREE times its recorded
 # measurement, rounded up, and the measurement and its date stay on the entry.
@@ -160,6 +166,8 @@ GATE_BUDGETS_S = {
     "scripts/mc_adopt_under_cooldown.py": 8219,     # measured 2739.4 s, recorded 2026-10-28
     "scripts/mc_cl172_retire_option.py": 10996,     # measured 3665.2 s, recorded 2026-10-28
     "scripts/mc_cl242_sitting_reach.py": 3065,      # measured 1021.4 s, recorded 2026-10-28
+    "scripts/mc_cl404_receipt_chain_anchor.py": 3032,  # measured 1010.5 s, recorded 2026-10-29
+    "scripts/mc_cl409_g4_intraday.py": 9403,        # measured 3134.1 s, recorded 2026-10-29
     "scripts/mc_cl410_series_clock.py": 13122,      # measured 4374 s, recorded 2026-10-28
     "scripts/mc_cl415_sibling_identity.py": 6341,   # measured 2113.5 s, recorded 2026-10-29
     "scripts/mc_executor.py": 3349,                 # measured 1116.1 s, recorded 2026-10-28

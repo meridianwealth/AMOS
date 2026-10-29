@@ -43,7 +43,10 @@ def test_the_nine_named_gates_get_their_declared_budget_and_every_other_gate_the
     # budgeted under the same rule on this session's measurement; criterion unchanged
     # ~~13~~ -> 14, dated 2026-10-29 (session prod-07): mc_cl415_sibling_identity
     # budgeted under the same rule on this session's measurement; criterion unchanged
-    assert len(named) == 14
+    # ~~14~~ -> 16, dated 2026-10-29 (session prod-07): mc_cl404_receipt_chain_anchor
+    # and mc_cl409_g4_intraday budgeted under addendum 984's rule on this session's
+    # solo measurements; criterion unchanged
+    assert len(named) == 16
     for g in named:
         assert seen[g] == G.GATE_BUDGETS_S[g] == out[g]["budget_s"] > G.TIMEOUT_S
     assert seen[other] == G.TIMEOUT_S == out[other]["budget_s"]
