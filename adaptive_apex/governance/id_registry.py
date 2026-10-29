@@ -1955,6 +1955,11 @@ CL_DISPOSITION: dict = {
     # watcher records the nightly task's completed-run result and the nightly
     # names a non-zero one (d81aee7e); part (A), the PT3H limit, is Hussain's act
     "434": "CR-NIGHTLY-TASK-RESULT",
+    # F103 (2026-10-29, prod-18, addendum 998): CL-359 FIXED - a cache CSV and its sidecar are read as
+    # ONE pair (read_pair; the record served with the series); CL-457 FIXED - a name gone mid-publish
+    # is looked at again under the pair lock (8de3ee3d)
+    "359": "CR-CACHE-PAIR-JOINT-READ",
+    "457": "CR-CACHE-PAIR-JOINT-READ",
     # F10 (2026-10-28, prod-e0, addendum 969): CL-433 FIXED - the Kraken creation
     # walk charge decided per pair at its own clean kappa bound as ruled
     # (965 and its dated note); built 68f58a58, gates re-pointed 4ad53b4c
