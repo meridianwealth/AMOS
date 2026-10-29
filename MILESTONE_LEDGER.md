@@ -92787,3 +92787,16 @@ LEFTOVERS: the cap governs the gates' own load only — `LIMIT — suites and bu
 
 RULINGS: CL-423 RULED by Hussain, *"yes"* (option C: a cross-session cap of two concurrent budgeted gates AND budgets at three times measured solo runtime); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 985 — F121 R-F121-3 RATIFIED by Hussain: a sanction is reversed only by a line `SANCTION REVERSED: <row id>` inside an addendum the committed ledger records RULED or RATIFIED by Hussain; a session's own addendum reverses nothing (session amos-assistant presenting prod-2f's provisional; 2026-10-29)
+
+**What was presented.** R-F121-3, self-resolved and break-tested by prod-2f under addendum 980 (build 078c1879, `adaptive_apex/governance/sanction_ladder.py`): R-LAW-4 (addendum 943) says a sanction is "reversible by ruling", and the build had to decide what that is in the record. As built: a row leaves the ladder only when a line `SANCTION REVERSED: <row id>` sits inside an addendum block that `adopt_authority.ruled_index` reads as RULED or RATIFIED by Hussain on the committed ledger — the same reader that decides who may adopt a release. Harm if wrong: a self-written reversal would make the ladder decoration; a reversal needing a build would hold a sanction Hussain wanted lifted until somebody coded it. Break test: in the ladder's tests a reversal line in the sanctioned session's own addendum is ignored and the same line in a ruled addendum removes the row; the word elsewhere does nothing. Known gap: any line appended inside a ruled addendum, a later dated note included, counts as his — the reader does not check the writer; the ledger is append-only and every line lands under a session name through the commit route, so a forged note is visible and attributable, and the nightly's ledger monitor is the backstop. The adoption reader carries the same gap. Recommendation: yes.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-F121-3 RATIFIED as built; no code change. A reversal is Hussain's line in his own ruled addendum; nothing a session writes under its own heading moves a sanction row.
+
+LEFTOVERS: the reader does not check who wrote a line inside a ruled addendum — `LIMIT — the commit route's session stamp and the nightly ledger monitor are the backstop, a gap shared with adopt_authority`
+
+RULINGS: R-F121-3 RATIFIED by Hussain, *"yes"* (reversal only by his SANCTION REVERSED line in a ruled addendum); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
