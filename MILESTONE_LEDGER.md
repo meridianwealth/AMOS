@@ -92899,3 +92899,17 @@ LEFTOVERS: an interaction between a fold commit and a later peer commit reads NO
 
 RULINGS: R-CL441-1 RATIFIED by Hussain, *"yes"* (per-commit attribution of a BAD gate; FOLD and UNATTRIBUTED block, NOT_FOLD is named); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 991 — RULED by Hussain: the twelve simulation gates reading CODE RED at HEAD with no fault row and no owner are handed to prod-e0 to TRIAGE and log through the fault door, one row per mechanism, each row owned by the cluster whose mechanism it is (session amos-assistant presenting prod-07's release-build reading; 2026-10-29)
+
+**What was presented.** prod-07's third release build, r20261029-dad8600 (from dad86005, `--unpromoted` recorded; chain row 5, digest 17b32fbddb8e; gate FAIL, NOT adopted) read 239 selected MC gates: 177 GREEN, 35 failed. Twelve of the 35 are CODE RED with no fault row and no owning cluster — carried from the earlier builds `mc_cl132_sitting_route` (MISROUTES), `mc_cl265_cl270_rung`, `mc_f100_vault_readers`, `mc_f109_adopt_authority`, `mc_f22_harness_hygiene`, `mc_order_races`, `mc_size_by_evidence` (RED on record), `mc_size_verdict`; new in this build `mc_bar_latency_edge` (KeyError `buy_and_hold` in a worker thread), `mc_cl351_cache_pair_journal` (6 of 7, its three plants RED as required), `mc_shadow_proposals` (gap 0.0205, q025 0.0077), `mc_f50_forward_judge` (RED again with its I6 re-point 620ab833 in the build). Unowned, they fail every release gate and are named on every close with nobody to fix them. Harm if wrong: twelve rows logged into the wrong clusters would mis-order work; left unowned they block every adoption on the plain route. Proposal: prod-e0 (its F10 build landed today; F10#4 stays open for the CL-455 repair) reads each gate's failing invariant, routes it under R4 before declaring it broken, and logs one row per MECHANISM through `tools/log_fault.py` into the cluster whose mechanism it is (a RED that is the gate's own defect is logged against the gate's module), the door inheriting the cluster's open session or taking `assign_to` under this addendum. Known gap: the release gate reads no base side for MC gates, so which of the twelve are carried from before dad86005 is not on its record; prod-e0 reads each against its last GREEN. Recommendation: yes.
+
+**His ruling, verbatim:** *"1. yes"* (the first of five answers given together).
+
+**Reading.** RULED. prod-e0 triages the twelve named gates and logs each through the door, one row per mechanism, naming the owner module and the cluster; a row for a cluster with no open hand carries `assign_to` with this addendum as `handed_by`; a row that needs Hussain says so in its own cell. The triage is a reading and a logging act, not a fix: no gate is changed, no budget widened, no criterion moved. prod-e0 reports the twelve dispositions to amos-assistant in one hand-off addition.
+
+LEFTOVERS: which of the twelve are carried from before dad86005 is not on the release gate's record — `LIMIT — prod-e0 reads each against its last GREEN run`
+LEFTOVERS: `mc_cl404` and `mc_cl409` TIMEOUT at the 900 s default with no solo measurement — `LIMIT — F118 (prod-07) measures them solo before any budget, under addendum 984`
+
+RULINGS: the twelve ownerless CODE RED gates RULED by Hussain, *"yes"* (prod-e0 triages and logs one row per mechanism through the door); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
