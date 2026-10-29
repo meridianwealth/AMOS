@@ -1043,6 +1043,7 @@ def _owning_fault(gate: str, rows: Dict[str, str]) -> Optional[str]:
 #: mc_cl245_weekly_cadence is NOT here: R-CL245-1 is a self-resolved provisional
 #: (addendum 974), admitted only by the id of a ratifying addendum.
 ACCEPTED_REDS: Dict[str, Tuple[str, str]] = {
+    "scripts/mc_cl245_weekly_cadence.py": ("R-CL245-1", "2026-10-29"),    # RED on I3 alone, addendum 981
     "scripts/mc_cl410_series_clock.py": ("R-CL410-1", "2026-10-28"),      # RED on I4b alone, addendum 952
     "scripts/mc_cl415_sibling_identity.py": ("R-CL415-1", "2026-10-28"),   # RED on L1 alone, addendum 962
 }

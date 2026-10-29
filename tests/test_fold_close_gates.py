@@ -188,8 +188,15 @@ def test_every_declared_entry_resolves_on_the_committed_ledger():
         assert g.startswith("scripts/mc_") and rid and len(on) == 10
 
 
-def test_f75s_gate_is_not_accepted_under_its_provisional():
-    assert "scripts/mc_cl245_weekly_cadence.py" not in HC.ACCEPTED_REDS
+def test_f75s_gate_is_accepted_only_under_its_ratification():
+    """~~not accepted under its provisional~~ (dated 2026-10-29, session
+    prod-07: R-CL245-1 RATIFIED by Hussain, "yes", ledger addendum 981, so the
+    entry is listed; the pin now holds that it resolves to that addendum)."""
+    import pathlib
+    assert HC.ACCEPTED_REDS["scripts/mc_cl245_weekly_cadence.py"][0] == "R-CL245-1"
+    ledger = (pathlib.Path(__file__).resolve().parents[1] / "MILESTONE_LEDGER.md").read_text(encoding="utf-8")
+    got = HC.accepted_reds(ledger, {"scripts/mc_cl245_weekly_cadence.py": ("R-CL245-1", "2026-10-29")})
+    assert got["scripts/mc_cl245_weekly_cadence.py"] == ("R-CL245-1", 981)
 
 
 def test_plant_a_timeout_under_an_accepted_entry_still_blocks():
