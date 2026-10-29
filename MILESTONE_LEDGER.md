@@ -92913,3 +92913,16 @@ LEFTOVERS: `mc_cl404` and `mc_cl409` TIMEOUT at the 900 s default with no solo m
 
 RULINGS: the twelve ownerless CODE RED gates RULED by Hussain, *"yes"* (prod-e0 triages and logs one row per mechanism through the door); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 992 — F118 CL-423's pool-placement provisional RATIFIED by Hussain: within one gate run the budgeted gates run BESIDE the default pool — a pool of at most two, the other gates sharing the rest, four workers in all — not after it (session amos-assistant presenting prod-07's provisional under addendum 989; 2026-10-29)
+
+**What was presented.** prod-07's self-resolved reading under addendum 989 (build 911d81a8, `adaptive_apex/governance/release_gates.py` `run_gates`, `adaptive_apex/governance/gate_slots.py`): option (A) as presented in addendum 984 said the budgeted gates run "after the default pool", and 984's Reading line does not say "after". As built: within one run the budgeted gates run beside the default pool — at most two of them at a time, the other gates share the remaining workers, four in all — and the two slots are OS byte-locks beside the live tree shared by every session, worktree and release export. Recommendation: keep "beside"; running them after would add every budgeted gate's whole runtime to the end of each run and lower no load. Break test: `tests/test_release_gate_budgets.py` `test_plant_a_budgeted_gate_waits_while_another_process_holds_both_slots` — while another process holds both slots the plain gates finish and the budgeted gate waits. Revert: one change to `run_gates`' pool split. Harm if wrong: a serial tail of hours on every close, or a cap that does not cap.
+
+**His ruling, verbatim:** *"2. keep"* (the second of five answers given together).
+
+**Reading.** RATIFIED as built; no code change. The cap of two is a cap on concurrency, not an ordering; the budgeted and default pools run side by side under four workers.
+
+LEFTOVERS: the four-worker total is the runner's existing default and not re-measured here — `LIMIT — a change to it is its own act under addendum 984's rule`
+
+RULINGS: CL-423's pool-placement provisional RATIFIED by Hussain, *"keep"* (budgeted gates run beside the default pool, not after); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
