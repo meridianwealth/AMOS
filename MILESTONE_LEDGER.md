@@ -92800,3 +92800,39 @@ LEFTOVERS: the reader does not check who wrote a line inside a ruled addendum �
 
 RULINGS: R-F121-3 RATIFIED by Hussain, *"yes"* (reversal only by his SANCTION REVERSED line in a ruled addendum); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 987 — F98 CL-438: the in-block ledger note writer replaces the ledger by temp and rename, never in place, and proves the write by reading it back — **CL-438 FIXED and folded FOLDED_DONE, which closes F98's last row; CL-453, found by this fold, logged OPEN into F21** (session adaptive-apex-oneclick-prod-49; handed by Hussain, "yes" to "prod-49 builds F98 now, yes or no?", relayed by amos-assistant, and confirmed by the user in this session; 2026-10-29)
+
+**The gap (R3, named before the build).** `tools/fold_pending/note_under_addendum.py` inserts a dated note inside a closed addendum block, which means writing the whole ledger. It did that with `write_text` on the live `MILESTONE_LEDGER.md`: truncate, then write about 7.3 MB.
+- What the system did in its absence: a kill, a full disk or an error after the open left a truncated ledger. Other sessions' uncommitted addenda in the working copy could not then be restored from git, and the tool's proofs read only the bytes BEFORE the write.
+- What this does that a check would not require:
+  - it carries line endings through untouched (`newline=""` both ways), where the old write would have turned a CRLF ledger into LF on every line;
+  - it retries a rename a reader refuses as a whole write, inside the append lock, and on a spent budget writes nothing, never falling back to in place;
+  - it reads the ledger back after the rename and requires the bytes it built.
+
+**Built (dfd64fd2):**
+- `tools/fold_pending/note_under_addendum.py`: `build` (the two proofs, unchanged), `insert_note` and `_publish` over `durable_replace.write_text`. The CLI is unchanged.
+- `tests/test_cl438_note_under_kill_safe.py`: 10 tests. Break-tested with the in-place write swapped back, 3 fail: the kill before the rename, the full disk half way through the write, and the reader that refuses every rename. The full-disk plant first passed against the in-place write, because it injected its own writer. It was rewritten to fault every file the DEFAULT route opens for writing.
+- `research/R-CL438-note-under-kill-safe.md`, which conforms to R24.
+
+**Measured:**
+- One insertion into a copy of the HEAD ledger (7,314,694 bytes) took 0.18 s. The diff against HEAD is exactly the note and its blank separator, inside addendum 977's block.
+- **Kill simulation** (200 worlds per arm, seed 438, TerminateProcess at 0.05-0.45 s): this build tore the ledger 0 times. The in-place twin tore it 19 times, each one a 0-byte ledger.
+
+**Fold:**
+- vault: CL-438's Status reads ~~OPEN~~ FIXED (409f8a1);
+- `CL_DISPOSITION` gains "438": FOLDED_DONE, and `FOLDED_CL_IDS` gains "438";
+- `UNFOLDED_CL_BASELINE` 49 -> 50 by strike and dated note, measured with `tools/ratchet_pin.py` at vault 409f8a1: -1 for CL-438, +2 for CL-449 and CL-450, peers' door rows. F98's rows 336, 351 and 438 are all FOLDED_DONE.
+
+RULINGS: none asked and none self-resolved. The build was ruled by Hussain ("yes", relayed by amos-assistant).
+
+LEFTOVERS:
+- `commit_guard.sync_worktree` renames the merged ledger over the live one without the append lock, so a concurrent locked append can be lost — `CL-453`
+- a killed run leaves its ~7 MB temp beside the ledger, untracked and never read — `LIMIT — the next run writes its own temp name and the live ledger is untouched`
+- the guarantee is against a process kill, an error and a full disk, not against a power cut on a file system that reorders a rename — `LIMIT — stated in the research note, the directory flush is best-effort`
+
+SUITE: no full-suite run. Targeted runs:
+- the fold and related files (test_one_register, test_cl438, test_f98_store_writes, test_id_registry, test_r24_proposal_legs, test_claude_md_makes_no_stale_claims): 111 collected, 110 passed. The 1 failure is the pre-existing R24 ratchet (10 notes, none of them this fold's).
+- after the CL-453 door commits (test_one_register, test_cl438, test_fault_intake, test_fold_clusters_open_work): 88 collected, 88 passed.
+
+FILES: `tools/fold_pending/note_under_addendum.py`, `tests/test_cl438_note_under_kill_safe.py`, `research/R-CL438-note-under-kill-safe.md`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `MILESTONE_LEDGER.md` (this addendum)
