@@ -1198,6 +1198,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-453": "K10",
     # a guard that refuses a legitimate act its own legit worlds cover
     "CL-454": "K05",
+    # a gate checks a growing live store against a fixed registered set, so
+    # every drift above the set reads RED
+    "CL-455": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
