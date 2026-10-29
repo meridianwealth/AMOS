@@ -92715,3 +92715,10 @@ LEFTOVERS: the session start presents on the three ruled matchers only — `LIMI
 
 RULINGS: none asked in this build; the settings wiring answered "yes" by Hussain at this terminal; R-F121-1..6 self-resolved, PROVISIONAL, sent to amos-assistant (IN FORCE, AWAITING PRESENTATION).
 FILES: `adaptive_apex/governance/shell_law.py`, `adaptive_apex/governance/sanction_ladder.py`, `tools/hooks/session_start.py`, `tools/hooks/pre_tool_use.py`, `tools/agent_law.py`, `.claude/settings.json`, `adaptive_apex/governance/assignments.py`, `tools/assignments.py`, `tools/fold_claim.py`, `adaptive_apex/health/assignment_health.py`, `adaptive_apex/governance/repo_watch.py`, `adaptive_apex/governance/live_stores.py`, `adaptive_apex/governance/ruling_register.py`, `adaptive_apex/governance/gate_report.py`, `scripts/mc_f121_agent_law.py`, `artifacts/mc_f121_agent_law/run_2026-10-28.json`, `tests/test_shell_law.py`, `tests/test_sanction_ladder.py`, `tests/test_session_start_hook.py`, `tests/test_agent_law.py`, `research/R-F121-agent-law-hooks.md`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `CLAUDE.md`; vault `05-build/open-items.md`.
+
+*Dated note 2026-10-29 (prod-2f) — the suite after this fold.* At 52dc43b1 plus peers' working tree, `-n 16`, the metamorphic test apart: **11,123 collected / 11,111 passed / 4 failed / 8 skipped**.
+- `tests/test_health_nightly_smoke.py` timed out at 840 s under the parallel run and the F119 close beside it. Alone, with `tests/test_release_gate_budgets.py`: 4 passed, 779 s.
+- The budget test's one failure was prod-07's `mc_cl410_series_clock` budget landing mid-run (ab9a913c); it passes alone.
+- `tests/test_l_metamorphic.py`, serially: 3 passed on a run with nothing beside it. Its first run failed while the smoke ran beside it, the known shared-charter cause.
+- Standing and not this build's: `tests/test_r24_proposal_legs.py`, the ten non-conforming notes, none of them R-F121.
+- Also not this build's: `tests/test_health_loop_stages.py` live, which names `runs.jsonl` ambiguous between the backup store's copy and the runs store; no file of F121 writes or names either.
