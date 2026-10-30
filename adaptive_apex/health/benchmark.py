@@ -1266,6 +1266,8 @@ FAULT_CLASS: Dict[str, str] = {
     # zero-latency fill is an implementation accident the three engines then
     # diverged from
     "CL-476": "K00:design",
+    # a gate graded against a frozen sample of a growing live record
+    "CL-477": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

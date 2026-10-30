@@ -1265,7 +1265,7 @@ CLUSTERS = (
     Cluster(
         key="F104-NO-BACKUP",
         mechanism="nothing copies the estate off its one disk: the repo branch, the vault and the evidence branch are hundreds of commits ahead of their remotes and the live stores, releases and evidence snapshots exist on C: only",
-        rows=("368",),
+        rows=("368", "472"),
         files=("adaptive_apex/governance/live_stores.py", "adaptive_apex/governance/evidence_snapshot.py"),
         tier=1,
         note="ruled build order, backup FIRST (addendum 859). research/SPLIT-breaktest.md section 9 Q1 and N3. DECLINED PROPOSALS at intake — F58-TRACKED-LIVE-STORES: F58 keeps live stores out of git so whole-tree git operations cannot rewind them; this gap is that nothing copies the estate off its single disk at all, a missing off-disk copy, not an in-tree rewind.",
@@ -1382,7 +1382,7 @@ CLUSTERS = (
     Cluster(
         key="F118-RELEASE-GATE-CLEARING",
         mechanism="a release build's gate cannot reach PASS on code alone: gates go stale when a later fold changes what they reach and nothing reruns them, a gate's verdict rests on estate state no record declares, the mc gates run in an export with no repository history, nine gates outrun the per-gate budget, and the suite comparison never grades a failing new item",
-        rows=("421", "422", "423", "424", "425", "432", "436", "441", "444", "445", "449", "450", "461", "468", "469", "470", "471"),
+        rows=("421", "422", "423", "424", "425", "432", "436", "441", "444", "445", "449", "450", "461", "468", "469", "470", "471", "474", "477"),
         files=("adaptive_apex/governance/release_gates.py", "adaptive_apex/governance/suite_compare.py", "adaptive_apex/governance/handoff_check.py", "tools/release.py"),
         tier=2,
         note="handed to adaptive-apex-oneclick-prod-07 by Hussain, relayed verbatim by amos-assistant 2026-10-28: \"give the gate clearing work to prod 07\"; measured on r20261027-21e165f (built 2026-10-27 from 21e165fb, gate FAIL, not adopted) (the diagnostic build's hand-off, 2026-10-27). The six stale gates are repaired one per sec 46.3 act, never with a build. Candidate c of that hand-off (l_emitter.py:415) is WITHDRAWN: tests/test_vault_path.py EXEMPT names it as a display label nothing opens DECLINED PROPOSALS at intake — F105-MONEY-PATH-ROOT-ANCHOR: F105 anchors money-path singletons to the live root; this shares tools/release.py only; F106-SEALED-SUITE: F106 is the suite reading live store content; this is the release GATE's own selection, comparison and budget, and the mc gates' export lacking history, which a sealed suite run does not exercise; F108-ENVIRONMENT-PINS: F108 is the interpreter and packages being unpinned; this shares tools/release.py only; F22-HARNESS-HYGIENE: F22 is harnesses that contaminate or misread what they measure; this is the release gate being unable to reach PASS on unchanged code because the gates it selects went stale, read state it does not declare, or ran where no .git exists. It shares release_gates.py only, and Hussain handed this body of work to one session by name; F91-SESSION-ACCOUNTABILITY: F91 is who owns a row and the hand-off record; this is what the fold's close RUNS, which shares handoff_check.py only.",
