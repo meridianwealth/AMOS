@@ -102,6 +102,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Callable, Dict, Iterable, List, Optional, Sequence, Set
 
+from adaptive_apex.governance import accepted_reds as AR
 from adaptive_apex.governance import git_env, repo_watch
 # CL-423 (C): the cross-session slots, in their own module
 from adaptive_apex.governance.gate_slots import gate_slot, slot_dir  # noqa: F401
@@ -191,6 +192,10 @@ NO_SIGNAL, NEEDS_ARGS = "NO_SIGNAL", "NEEDS_ARGS"
 STATE = "STATE"
 GATE_STATE_MANIFEST = "scripts/gate_state_manifest.json"
 FAILING = frozenset({RED, TIMEOUT, ERROR})
+#: F118 / CL-474 (RULED, R-CL474-1, addendum 1010): how much of a gate's output the runner keeps
+#: for an accepted gate's clause reader (chosen a priori: the longest accepted gate's whole output,
+#: mc_cl410's, is ~25 KB; 4 MB holds any gate's output while staying a transient in memory)
+OUT_KEEP_BYTES = 4 * 1024 * 1024
 #: F118 / CL-449: the exit a gate returns when its own harness (a scratch
 #: repository, a temp tree) failed before any check ran; read as ERROR, never
 #: RED. 70 is sysexits EX_SOFTWARE, and no gate returned it on 2026-10-29.
@@ -415,9 +420,12 @@ def _default_runner(argv: Sequence[str], cwd: str, timeout: int) -> dict:
                 pass
             rc = None
         out.seek(0)
-        tail = out.read()[-1200:].decode("utf-8", errors="replace").strip()
+        whole = out.read()[-OUT_KEEP_BYTES:].decode("utf-8", errors="replace")
+        tail = whole[-1200:].strip()
+    # CL-474: `out` is the whole output (its last OUT_KEEP_BYTES), read by `run_gates` for an
+    # accepted gate's RED clauses and never kept on the result
     return {"rc": rc, "seconds": round(time.monotonic() - t0, 1),
-            "tail": "TIMEOUT; " + tail[-500:] if rc is None else tail[-600:]}
+            "tail": "TIMEOUT; " + tail[-500:] if rc is None else tail[-600:], "out": whole}
 
 
 def read_run(r: dict) -> str:
@@ -469,7 +477,14 @@ def run_gates(release_root: Path, selection: dict, *, python: str, on: str,
                 r = run(argv, str(release_root), budget)
         else:
             r = run(argv, str(release_root), budget)
-        return g, {"verdict": read_run(r), "argv": argv[1:], "selected_for": why,
+        r = dict(r)
+        out = r.pop("out", None)
+        verdict = read_run(r)
+        if g in AR.ACCEPTED and verdict == RED:
+            # CL-474: which clauses an accepted gate's RED is on, by its entry's own reader;
+            # a runner that kept no output reads no clause, so the gate is not accepted
+            extra["red_clauses"] = AR.red_clauses(g, out) if out is not None else None
+        return g, {"verdict": verdict, "argv": argv[1:], "selected_for": why,
                    "budget_s": budget, **extra, **r}
 
     budgeted = [t for t in todo if t[0] in GATE_BUDGETS_S]
@@ -515,12 +530,31 @@ def reading(selection: dict, results: Dict[str, dict],
             missing_state: Optional[Dict[str, List[str]]] = None) -> dict:
     """The verdict on one candidate: FAIL, INCOMPLETE, NONE, UNGATED or PASS,
     in that order (the module docstring says why each). The SELECTION is the
-    plan: a result for a gate it did not select is named and never counted."""
+    plan: a result for a gate it did not select is named and never counted.
+
+    F118 / CL-474 (RULED by Hussain, R-CL474-1, ledger addendum 1010): a gate RED by ruling
+    reads ACCEPTED, never failing, only when `accepted_reds.judge` accepts its RED clauses
+    against its entry in the ONE list the close reads too; the reading names every ACCEPTED gate
+    with its ruling id (`accepted`, the stamp's 28.B carried nodes) and keeps the list it applied
+    (`accepted_entries`). An entry's gate RED on a clause outside its set stays failing, and the
+    clause is named under `accepted_refused`."""
     planned = sorted(selection["gates"])
     verdict = {g: (results.get(g) or {}).get("verdict") for g in planned}
     lacks = missing_state or {}
     state = {g: lacks[g] for g, v in verdict.items() if v in FAILING and lacks.get(g)}
-    failing = sorted(g for g, v in verdict.items() if v in FAILING and g not in state)
+    acc, refused = [], {}
+    for g in planned:
+        if g in AR.ACCEPTED and verdict[g] in FAILING and g not in state:
+            ok, why = AR.judge(g, results.get(g))
+            if ok:
+                e = AR.ACCEPTED[g]
+                acc.append({"gate": g, "ruling": e.ruling, "addendum": e.addendum,
+                            "clauses": sorted((results.get(g) or {}).get("red_clauses") or [])})
+            else:
+                refused[g] = why
+    accepted_names = {a["gate"] for a in acc}
+    failing = sorted(g for g, v in verdict.items() if v in FAILING and g not in state
+                     and g not in accepted_names)
     missing = sorted(g for g, v in verdict.items() if v not in KNOWN)
     by = lambda k: sorted(g for g, v in verdict.items() if v == k)  # noqa: E731
     green = by(GREEN)
@@ -539,7 +573,9 @@ def reading(selection: dict, results: Dict[str, dict],
         status = PASS
     gated = selection.get("gated", [])
     return {"status": status, "state": state,
-            "failing": failing, "missing": missing, "green": green, "no_signal": by(NO_SIGNAL),
+            "failing": failing, "accepted": acc, "accepted_refused": refused,
+            "accepted_entries": AR.entries_view(),
+            "missing": missing, "green": green, "no_signal": by(NO_SIGNAL),
             "needs_args": by(NEEDS_ARGS), "ungated": selection["ungated"],
             "coverage": {"gated": len(gated), "ungated": len(selection["ungated"])},
             "harness_changed": selection["harness_changed"],

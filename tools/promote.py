@@ -164,7 +164,8 @@ def _run(a, live: Path, on: dt.date, full: str) -> int:
         last = P.last_promotion(rows)
         prev = None if last is None else [e.get("node") for e in last["event"].get("carried") or []]
         v = P.verdict(rec, commit=full, tree=P.tree_of(live, full), previous_carried=prev,
-                      open_faults=open_faults)
+                      open_faults=open_faults,
+                      previous_record=None if last is None else last["event"].get("record"))   # CL-474
         print(f"  DRY RUN verdict: {v.status}")
         for r in v.reasons:
             print("    " + P.refusal(r))

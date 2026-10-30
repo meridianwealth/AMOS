@@ -1,0 +1,219 @@
+"""F118 / CL-474 (RULED by Hussain, "yes", option (1), R-CL474-1, ledger addendum 1010; built by
+session prod-07): ONE accepted list, read by the hand-off close and the release gate; a selected
+gate reads ACCEPTED only when its RED clauses are a subset of its entry's; a gate with no entry
+FAILS; the stamp names every ACCEPTED gate with its ruling; the promotion gate refuses an
+accepted (carried) set that grew without a new entry.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from adaptive_apex.governance import accepted_reds as AR
+from adaptive_apex.governance import handoff_check as HC
+from adaptive_apex.governance import promotion as P
+from adaptive_apex.governance import release_gates as RG
+
+G410 = "scripts/mc_cl410_series_clock.py"
+G245 = "scripts/mc_cl245_weekly_cadence.py"
+GSBE = "scripts/mc_size_by_evidence.py"
+OTHER = "scripts/mc_unlisted_gate.py"
+REPO = Path(RG.__file__).resolve().parents[2]
+
+
+# ------------------------------------------------------------ the outputs, in each gate's own print form
+def out_410(invariants=None, plants=None, twin=True, live="RAN", verdict="RED"):
+    inv = {f"I{i}": True for i in range(1, 12)} | {"I4b": True}
+    inv.update(invariants or {})
+    pl = {"argmax": True, "nomonths": True}
+    pl.update(plants or {})
+    lines = []
+    for s in (20261027, 7):
+        lines += [f"seed {s}: invariants {inv!r}", f"   plants RED {pl!r} twin {twin}", "   detail {}"]
+    lines += ['live leg: {"state": "' + live + '"}',
+              f"VERDICT {verdict}: 2 seed(s), 200 worlds per scenario; 4 plants RAN, 4 RED; "
+              f"live leg {live}; prereg sha1 13f9ad13"]
+    return "\n".join(lines) + "\n"
+
+
+def out_245(tally=None, unfireable=(), verdict="RED"):
+    t = {"worlds": 242}
+    t.update(tally or {})
+    lines = [f"twin (the build): {t!r}"]
+    lines += [f"plant {p}: {'GREEN (unfireable?)' if p in unfireable else 'RED'} {{'worlds': 12}}"
+              for p in ("no_dry_record", "kill_counts")]
+    lines += [f"VERDICT: {verdict}"]
+    return "\n".join(lines) + "\n"
+
+
+def out_sbe(a=False, be=None, c=True, d=True, e=True):
+    be_flags = {"ok_over_2x_every_cell": True, "ok_null_capital": False, "ok_low_t2_growth": False,
+                "ok_bound_E": True}
+    be_flags.update(be or {})
+    rep = {"seed": 1, "A": {"ok": a}, "BE": {"ok": all(be_flags.values()), **be_flags},
+           "C": {"ok": c}, "D": {"ok": d}, "E_construction": {"ok": e}}
+    rep["verdict"] = "GREEN" if all(v["ok"] for k, v in rep.items() if isinstance(v, dict)) else "RED"
+    return json.dumps(rep, indent=1) + "\n"
+
+
+def _sel(*gates):
+    return {"gates": {g: ["test"] for g in gates}, "changed_modules": ["adaptive_apex/x.py"],
+            "ungated": [], "gated": [], "harness_changed": False}
+
+
+def _res(gate, out, verdict="RED"):
+    r = {"verdict": verdict}
+    if verdict == "RED":
+        r["red_clauses"] = AR.red_clauses(gate, out)
+    return r
+
+
+# ------------------------------------------------------------ the list itself
+def test_the_three_entries_are_restated_with_the_clauses_their_rulings_accept():
+    assert {g: (e.ruling, e.addendum, sorted(e.clauses)) for g, e in AR.ACCEPTED.items()} == {
+        G245: ("R-CL245-1", 981, ["I3"]),
+        G410: ("R-CL410-1", 952, ["I4b"]),
+        GSBE: ("R-CL466-1", 1008, ["A", "B(ii)", "B(iii)"]),
+    }
+    assert all(e.reader in AR.READERS for e in AR.ACCEPTED.values())
+
+
+def test_the_close_and_the_release_gate_read_one_list():
+    assert HC.ACCEPTED_REDS == {g: (e.ruling, e.declared) for g, e in AR.ACCEPTED.items()}
+    assert RG.AR is AR and HC.AR is AR
+
+
+def test_each_entrys_ruling_resolves_to_its_own_addendum_on_the_committed_ledger():
+    text = (REPO / "MILESTONE_LEDGER.md").read_text(encoding="utf-8")
+    got = HC.accepted_reds(text)
+    assert {g: add for g, (_, add) in got.items()} == {g: e.addendum for g, e in AR.ACCEPTED.items()}
+
+
+# ------------------------------------------------------------ the readers, each fail-closed
+def test_each_reader_reads_its_gate_red_on_exactly_the_ruled_clauses():
+    assert AR.red_clauses(G410, out_410({"I4b": False})) == ["I4b"]
+    assert AR.red_clauses(G245, out_245({"I3": 2})) == ["I3"]
+    assert AR.red_clauses(GSBE, out_sbe()) == ["A", "B(ii)", "B(iii)"]
+
+
+def test_each_reader_names_every_other_clause_it_reads_red():
+    assert AR.red_clauses(G410, out_410({"I4b": False, "I2": False}, {"argmax": False}, twin=False,
+                                        live="ABSENT")) == ["I2", "I4b", "live", "plant argmax", "twin"]
+    assert AR.red_clauses(G245, out_245({"I3": 2, "I1": 1}, unfireable=("kill_counts",))) == \
+        ["I1", "I3", "plant kill_counts"]
+    assert AR.red_clauses(GSBE, out_sbe(be={"ok_over_2x_every_cell": False}, c=False)) == \
+        ["A", "B(i)", "B(ii)", "B(iii)", "C"]
+
+
+def test_an_output_a_reader_cannot_read_is_a_clause_no_entry_accepts():
+    for g in (G410, G245, GSBE):
+        assert AR.red_clauses(g, "Traceback (most recent call last):\n  KeyError: 'x'\n") == [AR.UNREADABLE]
+    # RED with every printed clause true: something the print does not show broke
+    assert AR.red_clauses(G245, out_245(verdict="RED")) == [AR.UNREADABLE]
+
+
+# ------------------------------------------------------------ the release gate's reading
+def test_twin_an_accepted_gate_red_on_its_ruled_clause_reads_accepted_with_its_ruling():
+    sel = _sel(G410, "scripts/mc_green.py")
+    res = {G410: _res(G410, out_410({"I4b": False})), "scripts/mc_green.py": {"verdict": "GREEN"}}
+    r = RG.reading(sel, res)
+    assert r["status"] == RG.PASS and r["failing"] == []
+    assert r["accepted"] == [{"gate": G410, "ruling": "R-CL410-1", "addendum": 952, "clauses": ["I4b"]}]
+    assert r["accepted_entries"][G410] == {"ruling": "R-CL410-1", "addendum": 952, "clauses": ["I4b"]}
+
+
+def test_plant_an_accepted_gate_red_on_a_clause_outside_its_set_fails_naming_the_clause():
+    sel = _sel(G410, "scripts/mc_green.py")
+    res = {G410: _res(G410, out_410({"I4b": False, "I9": False})), "scripts/mc_green.py": {"verdict": "GREEN"}}
+    r = RG.reading(sel, res)
+    assert r["status"] == RG.FAIL and r["failing"] == [G410] and r["accepted"] == []
+    assert "I9" in r["accepted_refused"][G410] and "I4b" not in r["accepted_refused"][G410].split("RED on ")[1].split(",")[0]
+
+
+def test_plant_a_gate_with_no_entry_fails_and_twin_green_does_not():
+    sel = _sel(OTHER)
+    r = RG.reading(sel, {OTHER: {"verdict": "RED", "red_clauses": ["I4b"]}})
+    assert r["status"] == RG.FAIL and r["failing"] == [OTHER] and r["accepted"] == []
+    r = RG.reading(sel, {OTHER: {"verdict": "GREEN"}})
+    assert r["status"] == RG.PASS and r["failing"] == []
+
+
+def test_plant_an_accepted_gate_that_timed_out_or_kept_no_clauses_fails():
+    sel = _sel(GSBE, "scripts/mc_green.py")
+    for res in ({"verdict": "TIMEOUT"}, {"verdict": "RED"}, {"verdict": "RED", "red_clauses": []}):
+        r = RG.reading(sel, {GSBE: res, "scripts/mc_green.py": {"verdict": "GREEN"}})
+        assert r["status"] == RG.FAIL and r["failing"] == [GSBE], res
+
+
+def test_run_gates_reads_an_accepted_gates_clauses_from_its_whole_output_and_keeps_none_of_it(tmp_path):
+    gate_src = "import sys\n\n\ndef main():\n    return 1\n\n\nif __name__ == '__main__':\n    sys.exit(main())\n"
+    for g in (GSBE, OTHER):
+        (tmp_path / g).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / g).write_text(gate_src, encoding="utf-8")
+    text = ("x" * 5000) + out_sbe()           # the clauses sit far above the kept tail
+
+    def runner(argv, cwd, timeout):
+        return {"rc": 1, "tail": text[-600:], "seconds": 0.1, "out": text}
+    out = RG.run_gates(tmp_path, _sel(GSBE, OTHER), python="py", on="2026-10-30", runner=runner)
+    assert out[GSBE]["red_clauses"] == ["A", "B(ii)", "B(iii)"]
+    assert "red_clauses" not in out[OTHER]
+    assert all("out" not in r for r in out.values())
+
+    def tail_only(argv, cwd, timeout):
+        return {"rc": 1, "tail": text[-600:], "seconds": 0.1}
+    out = RG.run_gates(tmp_path, _sel(GSBE), python="py", on="2026-10-30", runner=tail_only)
+    assert out[GSBE]["red_clauses"] is None
+    assert RG.reading(_sel(GSBE), out)["failing"] == [GSBE]
+
+
+# ------------------------------------------------------------ the close
+def test_the_close_accepts_a_listed_gate_only_on_its_ruled_clauses():
+    acc = {G245: ("R-CL245-1", 981)}
+    base = {G245: {"verdict": "GREEN"}}
+    ok, _, d = HC.read_fold_gates([G245], {G245: _res(G245, out_245({"I3": 2}))}, base, {}, acc)
+    assert ok and len(d["accepted"]) == 1 and d["clause_refused"] == []
+    ok, why, d = HC.read_fold_gates([G245], {G245: _res(G245, out_245({"I3": 2, "I2": 1}))}, base, {}, acc)
+    assert not ok and d["accepted"] == [] and "I2" in d["clause_refused"][0] and "NOT accepted by clause" in why
+
+
+# ------------------------------------------------------------ the promotion gate
+def _rec(accepted, entries):
+    return {"mc": {"accepted": [{"gate": g, "ruling": entries.get(g)} for g in accepted],
+                   "accepted_entries": dict(entries)}}
+
+
+E = {G245: "R-CL245-1", G410: "R-CL410-1"}
+
+
+def test_plant_a_carried_set_grown_without_a_new_entry_is_refused():
+    reasons, grown = P.accepted_problems(_rec([G245, G410], E), _rec([G245], E))
+    assert grown == [G410] and any("without a new entry" in r for r in reasons)
+
+
+def test_twin_a_carried_set_grown_by_a_new_entry_or_unchanged_or_shrunk_passes():
+    assert P.accepted_problems(_rec([G245, G410], E), _rec([G245], {G245: "R-CL245-1"})) == ([], [])
+    assert P.accepted_problems(_rec([G245], E), _rec([G245], E)) == ([], [])
+    assert P.accepted_problems(_rec([], E), _rec([G245, G410], E)) == ([], [])
+    assert P.accepted_problems(_rec([G245], E), None) == ([], [])
+
+
+def test_plant_an_accepted_gate_naming_another_ruling_than_its_entry_is_refused():
+    rec = {"mc": {"accepted": [{"gate": G245, "ruling": "R-ZZ-9"}], "accepted_entries": E}}
+    reasons, _ = P.accepted_problems(rec, None)
+    assert reasons and "R-ZZ-9" in reasons[0]
+
+
+def test_the_gate_record_carries_the_accepted_gates_and_the_list_and_the_verdict_refuses_growth():
+    mc = {"status": "PASS", "failing": [], "missing": [], "green": ["g"], "ungated": [], "selected": 2,
+          "accepted": [{"gate": G410, "ruling": "R-CL410-1", "addendum": 952, "clauses": ["I4b"]}],
+          "accepted_entries": AR.entries_view()}
+    rec = P.gate_record(commit="c" * 40, tree="t" * 40, base=None, sealed={}, mc=mc,
+                        replay={"status": "NONE"}, carried=[])
+    assert rec["mc"]["accepted"] == [{"gate": G410, "ruling": "R-CL410-1"}]
+    assert rec["mc"]["accepted_entries"][G410] == "R-CL410-1"
+    prev = json.loads(json.dumps(rec))
+    prev["mc"]["accepted"] = []
+    v = P.verdict(rec, commit="c" * 40, tree="t" * 40, previous_record=prev)
+    assert "gate:" + G410 in v.grown and any("without a new entry" in r for r in v.reasons)
+    v = P.verdict(rec, commit="c" * 40, tree="t" * 40, previous_record=rec)
+    assert not any("accepted" in r for r in v.reasons)

@@ -93477,3 +93477,49 @@ LEFTOVERS: a pinned fit can grow stale as the funnel's dynamics move — `LIMIT 
 
 RULINGS: CL-470 RULED by Hussain, *"yes"* (option 1, R-CL470-1: the gate's worlds fitted as of a pinned date carried on the gate, first pin 2026-10-28, re-fit a deliberate registered act, the live funnel reported never gated, the 60-versus-64 and shift-world defects fixed in the same §46.3 repair; prod-07 builds under F118); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 1014 — F118 CL-474 BUILT: one accepted-RED list, read by the hand-off close and the release gate, each entry naming its gate, ruling, addendum and ACCEPTED CLAUSES; a gate reads ACCEPTED only on its ruled clauses, the stamp names every ACCEPTED gate with its ruling, and the promotion gate refuses an accepted set that grew without a new entry (session adaptive-apex-oneclick-prod-07; 2026-10-30)
+
+**What was ruled.** Addendum 1010: CL-474 RULED by Hussain, option (1), as R-CL474-1. This addendum builds it under F118 and changes no check.
+
+**The gap, named.** `release_gates.reading` read every RED as FAIL, while the close's CL-444 list (`handoff_check.ACCEPTED_REDS`) passed a listed gate WHOLE. No reader knew which criterion a ruling had accepted, so a new failure inside an accepted gate was hidden either way.
+
+**What was built.**
+1. `adaptive_apex/governance/accepted_reds.py` (new) holds THE list, `ACCEPTED`: gate to `AcceptedRed(ruling, addendum, declared, clauses, reader)`. Each entry names one reader of that gate's own printed output, fail-closed: a clause the reader does not recognise, or an output it cannot read, is a clause of its own that no entry accepts. `judge` reads ACCEPTED only for a RED whose read clauses are a non-empty subset of the entry's; otherwise it names the clause outside the set. A TIMEOUT, an ERROR or an unread output is never accepted.
+2. The three entries are re-stated from their rulings, and nothing else is accepted:
+   - `scripts/mc_cl410_series_clock.py`: R-CL410-1, addendum 952, clause {I4b};
+   - `scripts/mc_cl245_weekly_cadence.py`: R-CL245-1, addendum 981, clause {I3};
+   - `scripts/mc_size_by_evidence.py`: R-CL466-1, addendum 1008, clauses {A, B(ii), B(iii)}.
+3. `adaptive_apex/governance/release_gates.py`:
+   - the runner keeps a gate's whole output (`OUT_KEEP_BYTES`) only until `run_gates` has read a listed RED gate's `red_clauses`, and it is never kept on the result;
+   - `reading` takes a listed gate out of `failing` only when `judge` accepts it, and returns `accepted` (gate, ruling, addendum, the clauses read), `accepted_refused` (gate, the clause outside the set) and `accepted_entries` (the list it applied). An accepted gate is not GREEN evidence: a reading with no GREEN gate is still UNGATED;
+   - the release stamp's `mc_gates` carries all three keys, so every ACCEPTED gate is named on the stamp with its ruling id, as section 28.B's carried nodes.
+4. `adaptive_apex/governance/handoff_check.py`: `ACCEPTED_REDS` is now that list's (ruling, declared) view. The close accepts a listed gate's RED only when `judge` accepts its clauses, and names a refusal under `clause_refused`. An entry passed in for a gate the list does not hold reads as before, so the close's planted tests are unchanged.
+5. `adaptive_apex/governance/promotion.py`:
+   - `gate_record` carries the accepted gates and the applied list;
+   - `accepted_problems` refuses an accepted gate whose ruling differs from its entry, and an accepted set that GREW against the last promotion's record by a gate already listed there under the same ruling ("grew without a new entry");
+   - `verdict` and `promote`, and `tools/promote.py`'s dry run, pass the last PROMOTE row's record.
+
+**On real outputs.**
+- mc_size_by_evidence (run alone in a scratch copy, C:/t/sbe, 2026-10-30) reads RED on A, B(ii) and B(iii): ACCEPTED under R-CL466-1.
+- mc_cl245_weekly_cadence (run 2026-10-30, no record written) reads RED on I3: ACCEPTED under R-CL245-1.
+- mc_cl410_series_clock: run 2026-10-30, no record written (no `--out`), RED on I4b on all four seeds, every other invariant, plant and twin true and the live leg RAN: ACCEPTED under R-CL410-1.
+
+**Tests.**
+- `tests/test_cl474_accepted_reds.py` (new): 16 collected / 16 passed. The plants:
+  - a RED on a clause outside an accepted gate's set FAILS, naming the clause;
+  - a gate with no entry FAILS;
+  - a TIMEOUT, or a RED whose clauses were not read, FAILS;
+  - an accepted set grown without a new entry is refused;
+  - an accepted gate naming another ruling is refused.
+  Twins for each. The readers are pinned on each gate's own print form, on every other clause, and on an unreadable output.
+- Tests importing the changed modules, plus the census, inventory and git-isolation tests: 2271 collected / 2271 passed (107 files).
+- The gates this change selects are all GREEN, with no record moved: `scripts/mc_cl244_release_model.py`, `scripts/mc_cl365_366_release_reading.py`, `scripts/mc_cl388_row_move.py`, `scripts/mc_cl400_live_store_head.py`, `scripts/mc_f91_session_accountability.py`, `scripts/mc_git_promotion.py`.
+
+**The claim.** Taken with `--no-ruling-check`: F118 then read ruling-blocked by CL-469 and CL-470, which wait on rulings for two other gates (`scripts/mc_cl351_cache_pair_journal.py`, `scripts/mc_shadow_proposals.py`). This build touches neither, and CL-474 itself is RULED (1010). Both were ruled the same day (1012, 1013).
+
+LEFTOVERS: a fourth entry, mc_size_verdict's arm 3 (R-CL467-1, addendum 1011), is added by prod-e0 under F123 in this form, with its own reader — `LIMIT — addendum 1010 accepts the three alone`
+LEFTOVERS: each reader reads its gate's printed form, so a gate that changes its print is read UNREADABLE and FAILS until its reader follows — `LIMIT — fail-closed by construction`
+
+RULINGS: none new (CL-474 RULED in addendum 1010 as R-CL474-1); none self-resolved.
+FILES: adaptive_apex/governance/accepted_reds.py (new); adaptive_apex/governance/release_gates.py; adaptive_apex/governance/handoff_check.py; adaptive_apex/governance/promotion.py; tools/promote.py; tests/test_cl474_accepted_reds.py (new); MILESTONE_LEDGER.md (this addendum).

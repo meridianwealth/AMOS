@@ -263,7 +263,13 @@ def gate_record(*, commit: str, tree: str, base: Optional[str], sealed: Mapping,
         "mc": {"status": mc.get("status"), "failing": sorted(mc.get("failing") or []),
                "missing": sorted(mc.get("missing") or []), "green": len(mc.get("green") or []),
                "ungated": len(mc.get("ungated") or []), "selected": mc.get("selected"),
-               "base": mc.get("base"), "head": mc.get("head")},
+               "base": mc.get("base"), "head": mc.get("head"),
+               # CL-474 (R-CL474-1): the gates RED by ruling and read ACCEPTED, 28.B's carried
+               # nodes, and the one list the reading applied
+               "accepted": sorted(({"gate": a.get("gate"), "ruling": a.get("ruling")}
+                                   for a in (mc.get("accepted") or [])), key=lambda a: str(a["gate"])),
+               "accepted_entries": {g: (e or {}).get("ruling")
+                                    for g, e in sorted((mc.get("accepted_entries") or {}).items())}},
         "replay": {"status": replay.get("status"), "against": replay.get("against"),
                    "changed": sorted(replay.get("changed") or {})},
         "carried": [{"node": e.get("node"), "fault": e.get("fault")} for e in carried],
@@ -297,11 +303,38 @@ class Verdict:
 REQUIRED_LANES = ("hermetic", "live")
 
 
+def accepted_problems(record: Mapping, previous_record: Optional[Mapping]) -> Tuple[List[str], List[str]]:
+    """F118 / CL-474 (RULED by Hussain, R-CL474-1, ledger addendum 1010): (reasons, grown) for
+    the gates the release gate read ACCEPTED, which are 28.B's carried nodes. Each must name the
+    ruling its entry in the applied list names. Against the last promotion's record, the
+    accepted set may grow only by a gate whose entry is NEW: one absent from that record's list,
+    or listed there under another ruling. A gate already listed then, now RED again, grew the
+    carried set without a new entry and is refused."""
+    mc = record.get("mc") or {}
+    acc = {a.get("gate"): a.get("ruling") for a in (mc.get("accepted") or []) if isinstance(a, dict)}
+    entries = mc.get("accepted_entries") or {}
+    reasons = [f"accepted gate {g} names {r}, but the list the reading applied names "
+               f"{entries.get(g) or 'no entry'}" for g, r in sorted(acc.items()) if entries.get(g) != r]
+    grown: List[str] = []
+    if previous_record is not None:
+        pmc = previous_record.get("mc") or {}
+        prev_acc = {a.get("gate") for a in (pmc.get("accepted") or []) if isinstance(a, dict)}
+        prev_entries = pmc.get("accepted_entries") or {}
+        grown = sorted(g for g in set(acc) - prev_acc if prev_entries.get(g) == entries.get(g))
+        if grown:
+            reasons.append(f"the accepted (carried) set GREW by {grown} without a new entry: each was "
+                           "already listed under the same ruling at the last promotion (28.B, R-CL474-1)")
+    return reasons, grown
+
+
 def verdict(record: Mapping, *, commit: str, tree: str,
             previous_carried: Optional[Iterable[str]] = None,
-            open_faults: Optional[Iterable[str]] = None) -> Verdict:
+            open_faults: Optional[Iterable[str]] = None,
+            previous_record: Optional[Mapping] = None) -> Verdict:
     """28.B on one gate record. `previous_carried` is the carried set of the
-    last PROMOTE row (None: no promotion yet, so nothing to shrink from)."""
+    last PROMOTE row (None: no promotion yet, so nothing to shrink from), and
+    `previous_record` its gate record, against which the ACCEPTED gates are read
+    (CL-474, `accepted_problems`)."""
     reasons: List[str] = []
     if record.get("commit") != commit or record.get("tree") != tree:
         reasons.append(f"the gate record is for commit {str(record.get('commit'))[:12]} tree "
@@ -349,6 +382,9 @@ def verdict(record: Mapping, *, commit: str, tree: str,
         if grown:
             reasons.append(f"the carried set GREW by {grown}: it may only shrink (28.B, R-GIT-3); "
                            "a new failure is fixed, not carried")
+    acc_reasons, acc_grown = accepted_problems(record, previous_record)       # CL-474
+    reasons += acc_reasons
+    grown = sorted(set(grown) | {GATE_PREFIX + g for g in acc_grown})
     stale = sorted(carried_names - set(failing))
     return Verdict(PASS if not reasons else "FAIL", reasons, new, stale, grown)
 
@@ -431,7 +467,8 @@ def promote(repo, live, commit: str, record: Mapping, *, on: str, session: str,
         return Outcome(REFUSED, full, row, None, [refusal(lp)])
     last = last_promotion(rows)
     prev_carried = None if last is None else [e.get("node") for e in (last["event"].get("carried") or [])]
-    v = verdict(record, commit=full, tree=tree, previous_carried=prev_carried, open_faults=open_faults)
+    v = verdict(record, commit=full, tree=tree, previous_carried=prev_carried, open_faults=open_faults,
+                previous_record=None if last is None else last["event"].get("record"))
     if not v.ok:
         ev = {**base_ev, "reasons": v.reasons, "new_failures": v.new_failures, "grown": v.grown,
               "stale_carried": v.stale_carried, "record": dict(record)}

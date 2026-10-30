@@ -63,6 +63,7 @@ from pathlib import Path
 from typing import Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 
 from adaptive_apex.governance import git_env
+from adaptive_apex.governance import accepted_reds as AR
 from adaptive_apex.governance import assignments as AS
 from adaptive_apex.governance import proof_commits as PC
 
@@ -1042,19 +1043,13 @@ def _owning_fault(gate: str, rows: Dict[str, str]) -> Optional[str]:
 #: again; the close names one whose gate passes as STALE. F75's
 #: mc_cl245_weekly_cadence is NOT here: R-CL245-1 is a self-resolved provisional
 #: (addendum 974), admitted only by the id of a ratifying addendum.
-ACCEPTED_REDS: Dict[str, Tuple[str, str]] = {
-    "scripts/mc_cl245_weekly_cadence.py": ("R-CL245-1", "2026-10-29"),    # RED on I3 alone, addendum 981
-    "scripts/mc_cl410_series_clock.py": ("R-CL410-1", "2026-10-28"),      # RED on I4b alone, addendum 952
-    # RED on arms A and B (ii)/(iii) alone, addendum 1008 (session prod-07, by
-    # addendum 979's rule): run alone on 4145350f's code, output pointed away
-    # from artifacts/, its record identical byte for byte to the committed one
-    "scripts/mc_size_by_evidence.py": ("R-CL466-1", "2026-10-30"),
-    # mc_cl415_sibling_identity (R-CL415-1, addendum 962, declared 2026-10-28)
-    # REMOVED 2026-10-29 by session prod-07, by addendum 979's rule: GREEN again,
-    # alone on 77ae5af5's code (2113.5 s); the L1 false alarm it accepted
-    # (AHCHY.US) is gone from the live leg, a state change, f1b5f554 the only
-    # code commit. A RED on L1 again is re-listed by citing R-CL415-1.
-}
+#: *(Dated note, 2026-10-30, F118 / CL-474, RULED as R-CL474-1 in addendum 1010,
+#: session prod-07: the entries now live in ONE list, `accepted_reds.ACCEPTED`,
+#: which the release gate reads too, each with the clauses its ruling accepts;
+#: this name is that list's (ruling id, declared date) view, and the close
+#: accepts a listed gate's RED only when `accepted_reds.judge` accepts its
+#: clauses. The three entries and the cl415 removal note moved there unchanged.)*
+ACCEPTED_REDS: Dict[str, Tuple[str, str]] = {g: (e.ruling, e.declared) for g, e in AR.ACCEPTED.items()}
 
 
 def accepted_reds(ledger_text: str, accepted: Optional[Dict[str, Tuple[str, str]]] = None
@@ -1125,6 +1120,7 @@ def read_fold_gates(selected: Iterable[str], head: Dict[str, dict], base: Dict[s
     accepted = accepted or {}
     attribution = attribution or {}
     blocks, named, ok, under, stale, unresolved, peer = [], [], [], [], [], [], []
+    clause_refused: List[str] = []
     for g in selected:
         h = (head.get(g) or {}).get("verdict")
         b = (base.get(g) or {}).get("verdict")
@@ -1133,13 +1129,18 @@ def read_fold_gates(selected: Iterable[str], head: Dict[str, dict], base: Dict[s
         if rid is not None and add is None:
             unresolved.append(f"{g}: listed under {rid}, which the committed ledger does not "
                               "record RULED or RATIFIED by Hussain")
+        # CL-474 (R-CL474-1, addendum 1010): a gate in the one list is accepted only on its
+        # ruled clauses; an entry passed in for a gate the list does not hold reads as before
+        c_ok, c_why = (AR.judge(g, head.get(g)) if g in AR.ACCEPTED else (True, ""))
+        if add is not None and h == RG.RED and not c_ok:
+            clause_refused.append(f"{g}: {c_why}")
         if h is None:
             blocks.append(f"{g}: no result at the fold's head")
         elif h not in RG.FAILING:
             ok.append(g)
             if rid is not None:
                 stale.append(f"{g}: GREEN at the fold's head - its entry under {rid} is to be removed")
-        elif add is not None and h == RG.RED:
+        elif add is not None and h == RG.RED and c_ok:
             # only a RED: a ruling that accepts a gate RED on a stated criterion
             # says nothing of a TIMEOUT or an ERROR, which may hide a new failure
             under.append(f"{g} ({h} at the fold's head; accepted under {rid}, addendum {add})")
@@ -1162,6 +1163,7 @@ def read_fold_gates(selected: Iterable[str], head: Dict[str, dict], base: Dict[s
     detail = {"blocks": blocks, "named": named, "green": ok, "accepted": under, "peer": peer,
               "attribution": attribution,
               "stale_accepted": stale, "unresolved_accepted": unresolved,
+              "clause_refused": clause_refused,
               "runs": {g: {"head": _run_record(head.get(g)), "base": _run_record(base.get(g))}
                        for g in selected}}
     why = (f"{len(ok)} of {len(selected)} selected gate(s) pass at the fold's head"
@@ -1170,6 +1172,7 @@ def read_fold_gates(selected: Iterable[str], head: Dict[str, dict], base: Dict[s
            + (f"; NOT the fold's (CL-441), named: {'; '.join(peer)}" if peer else "")
            + (f"; STALE entry: {'; '.join(stale)}" if stale else "")
            + (f"; NOT accepted: {'; '.join(unresolved)}" if unresolved else "")
+           + (f"; NOT accepted by clause (CL-474): {'; '.join(clause_refused)}" if clause_refused else "")
            + (f"; the FOLD'S OWN regression: {'; '.join(blocks)}" if blocks else ""))
     return (not blocks, why, detail)
 
@@ -1296,7 +1299,8 @@ def check_gates(a, *, repo: Path = REPO, on: Optional[str] = None, gates_f=None,
     bad = [g for g in sorted(sel["gates"])
            if (head.get(g) or {}).get("verdict") in RG.FAILING
            and (base.get(g) or {}).get("verdict") not in RG.FAILING | {None}
-           and not ((head.get(g) or {}).get("verdict") == RG.RED and (accepted.get(g) or (None, None))[1])]
+           and not ((head.get(g) or {}).get("verdict") == RG.RED and (accepted.get(g) or (None, None))[1]
+                    and (g not in AR.ACCEPTED or AR.judge(g, head.get(g))[0]))]   # CL-474
     if attr_f is None and gates_f is None:
         attr_f = lambda r, gs, d: attribute_fold_gates(r, gs, d, repo, index=index)  # noqa: E731
     attribution = attr_f(rng, bad, on) if (bad and attr_f) else {}
