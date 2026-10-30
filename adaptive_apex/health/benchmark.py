@@ -1255,6 +1255,9 @@ FAULT_CLASS: Dict[str, str] = {
     # was designed or ruled; the menu fixes one horizon per bar size by
     # construction
     "CL-473": "K00:design",
+    # a ruled exception honoured by one reader and not by another reading the
+    # same gates
+    "CL-474": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
