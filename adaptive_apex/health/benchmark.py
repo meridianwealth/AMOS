@@ -1172,6 +1172,7 @@ FAULT_CLASS: Dict[str, str] = {
     # a gate's fixed date is not applied to its live reads, so aged data reads
     # RED and a plant cannot fire
     "CL-443": "K05",
+    # the close's check G has no reading for a gate RED by a ratified ruling
     "CL-444": "K05",
     # the code accepted a wider set of verdicts than the ruling it implements
     # names
