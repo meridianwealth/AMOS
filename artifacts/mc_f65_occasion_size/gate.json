@@ -1,0 +1,63 @@
+{
+ "gate": {
+  "cells": {
+   "AR0.97": {
+    "bootstrap": 0.075,
+    "twin": 0.005,
+    "unbounded": 0.145,
+    "uncorrected": 0.625,
+    "worlds": 200
+   },
+   "AR0.985": {
+    "bootstrap": 0.085,
+    "twin": 0.02,
+    "unbounded": 0.24,
+    "uncorrected": 0.725,
+    "worlds": 200
+   },
+   "FD0.35": {
+    "bootstrap": 0.155,
+    "twin": 0.08,
+    "unbounded": 0.33,
+    "uncorrected": 0.72,
+    "worlds": 200
+   },
+   "MARKOV": {
+    "bootstrap": 0.07,
+    "twin": 0.005,
+    "unbounded": 0.055,
+    "uncorrected": 0.435,
+    "worlds": 200
+   }
+  },
+  "invariants": {
+   "J1": true,
+   "J2": true
+  },
+  "limit_markov_twin": 0.005,
+  "plants_red": {
+   "bootstrap": true,
+   "unbounded": true,
+   "uncorrected": true
+  }
+ },
+ "live": {
+  "d_gph": {
+   "ADA-USD": 0.322,
+   "ATOM-USD": 0.361,
+   "AVAX-USD": 0.515,
+   "BTC-USD": 0.471,
+   "DOT-USD": 0.57,
+   "ETH-USD": 0.347,
+   "LINK-USD": 0.435,
+   "SOL-USD": 0.368,
+   "XLM-USD": 0.273,
+   "XRP-USD": 0.416
+  },
+  "missing": [],
+  "state": "RAN"
+ },
+ "prereg_sha1": "dcc3d60128c89ba94dc63628034d9d04da8959e2",
+ "verdict": "GREEN",
+ "worlds": 200
+}

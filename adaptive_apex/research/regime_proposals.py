@@ -337,6 +337,18 @@ def coverage_test(hits: Sequence[int], declared: float,
     NOT used: it rejects on 51 of 51 instruments because a regime label is
     SUPPOSED to be persistent, and R-EST-3 conjunct 3 asks for more
     persistence rather than less.
+
+    **ITS SIZE, MEASURED ON THE LIVE LABELLER** (F65 / CL-203, 2026-10-30;
+    `scripts/mc_f65_occasion_size.py`, `research/R-F65-occasion-size-long-
+    memory.md`). The Markov inflation is NOT the variance of the realised
+    share under the bounded labeller: the 1,008-bar threshold sample holds a
+    healthy world's share near the declared one, so its true spread is
+    smaller than the hits' persistence implies and this statistic is
+    CONSERVATIVE — 0.5% to 8% against alpha 0.05 on the worlds whose memory
+    matches the estate's own series (GPH d 0.27-0.57), 0.0-0.5% on a
+    short-memory Markov world, which the data refute. A relabelled block
+    bootstrap was pre-registered against it and REFUSED: it over-fires on
+    long memory (12.5%). The price is power, carried as a limit.
     """
     n = len(hits)
     dep = markov_dependence(hits)
