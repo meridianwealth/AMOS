@@ -76255,6 +76255,8 @@ distinct strategies, showing low-score passes doing worse than high-score ones.
 RULINGS: one ruled by Hussain in session — CL-01: the creation score ranks and gates nothing; KC4 remains the door ("adopt it", the quoted block). None self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-01's row, its own line only).
 
+*Dated note 2026-10-30, under addendum 621 (prod-07; CL-384 repair, addendum 1007) — CL-01 RULED.* Hussain, verbatim: *"adopt it"*, his answer in session on 2026-10-07 to the quoted explanation above: the creation score ranks and gates nothing, and KC4 remains the door. This note carries his word for the register cell, where the RULINGS line above binds the row's question instead.
+
 ## Addendum 622 — CL-02: `drawdown_envelope` RETIRED as a gate-1 door (seven doors) — a §51 amendment to R-CL-15, ruled by Hussain in session, WITH A RE-RAISE TRIGGER: the door comes back up when a real loss limit is ruled (2026-10-07)
 
 **Rulings sitting, 2026-10-07, in session; no ticket — this addendum is the record. ONE-WAY DOOR: an
@@ -76370,6 +76372,8 @@ RULINGS: one ruled by Hussain in session — CL-65: SESOI tied to capital; the b
 FILES: `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-65's and I50's rows, their own lines only).
 
 *Dated note, 2026-10-07, same session (citation check):* `tools/verify_citations.py` read this addendum UNVERIFIED — its quoted spans come from `research/R-I50-door-rulings.md`, a research note the checker does not count, and none from the code file it names. The code basis, quoted: `adaptive_apex/testing/budget_estimator.py` takes capital as an argument, `capital_gbp: float`, and refuses without it (`"no capital, no budget question"`) — capital is an input there, not a ruled constant.
+
+*Dated note 2026-10-30, under addendum 624 (prod-07; CL-384 repair, addendum 1007) — CL-65 RULED.* Hussain, verbatim: *"edge has to be tied to capital and what I dont want is us missing real edges because we were being too careful. things get proven after backtests in forward as well so let's make sure not to lose considerable real edges too early on"*, his answer in session on 2026-10-07: the SESOI is tied to capital, and the backtest hurdle leans toward not missing real edges, with forward testing as the second filter. This note carries his word for the register cell, where the RULINGS line above carries no quote of its own.
 
 ## Addendum 625 — `R-F16-1`..`R-F16-3` RATIFIED by Hussain, and CL-116 FIXED as its own act: DOUBLE_SEND now means an accept on top of exposure already committed at the venue. **79 exhaustive schedules leave the class, none above one order's quantity, and 16 sampled real divergences it had been MASKING surface as DIVERGED** (2026-10-07)
 
@@ -77904,6 +77908,8 @@ this is. What re-opens it: another live store found under `artifacts/`.
 RULINGS: one ruled by Hussain in session — CL-131: the regime loops' live call stores move under data/; the census is not widened to artifacts/ ("adopt it", the quoted block). None self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (CL-131's row, its own line only).
 
+*Dated note 2026-10-30, under addendum 633 (prod-07; CL-384 repair, addendum 1007) — CL-131 RULED.* Hussain, verbatim: *"adopt it"*, his answer in session on 2026-10-07 to the quoted explanation above: the regime loops' live call stores move under data/, and the census is not widened to artifacts/. This note carries his word for the register cell, where the RULINGS line above binds another quote.
+
 ## Addendum 634 — CL-131 BUILT under L24: the two regime loops' live call stores moved under `data/`, the census picks them up with no new code, the old `artifacts/` copies frozen — and the forward record survived the move intact (2026-10-07)
 
 **Cluster F32-REGIME-LOOPS-NOT-RUNNING, fold label L24, second act.** CL-131
@@ -79327,6 +79333,8 @@ way this rule does not close (e.g. the grid or the rule changed between reads).
 RULINGS: one ruled by Hussain in session — CL-140 (a): first read is the verdict of record; a retake cannot turn a fail into a pass; re-reads not added to effective_trials; the holdout note shows the real count ("adopt"). CL-140 (b), the embargo between successive reads, still owed. None self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum); `artifacts/rulings_sitting_2026-10-08/cl140_reread_sim.py` (the break-test); vault `05-build/open-items.md` (CL-140's row, its own line only).
 
+*Dated note 2026-10-30, under addendum 642 (prod-07; CL-384 repair, addendum 1007) — CL-140 part (a) RULED.* Hussain, verbatim: *"adopt"*, his answer in session on 2026-10-08: a cell's first holdout read is the verdict of record, and re-reads are not added to effective_trials. Part (b) was ruled in addendum 643. This note carries his word, where the RULINGS line above binds another quote.
+
 ## Addendum 643 — CL-140 (b): a PASSED cell is never re-judged on held-out data — its later life is forward monitoring; a FAILED cell may be retried only on a MinTRL-sized block of genuinely new data behind one maximum holding period of embargo, and each retry counts as a trial — ruled by Hussain in session after a break-test (2026-10-08)
 
 **Rulings sitting, 2026-10-08, in session; no ticket — this addendum is the record.** CL-140 (b) asked whether
@@ -79381,6 +79389,8 @@ pass the judge would have revoked.
 
 RULINGS: one ruled by Hussain in session — CL-140 (b): passes are not re-judged on held-out data (forward monitoring owns them); failed cells retry only on a MinTRL-sized new block behind a one-maximum-holding-period embargo, each retry a counted trial ("adopt"). CL-140's rulings are complete. None self-resolved.
 FILES: `MILESTONE_LEDGER.md` (this addendum); `artifacts/rulings_sitting_2026-10-08/cl140b_reread_policy_sim.py` (the break-test); vault `05-build/open-items.md` (CL-140's row, its own line only).
+
+*Dated note 2026-10-30, under addendum 643 (prod-07; CL-384 repair, addendum 1007) — CL-140 RULED.* Hussain, verbatim: *"adopt"*, his answer in session on 2026-10-08: a passed cell is never re-judged on held-out data, and a failed cell retries only on a MinTRL-sized new block behind a one-maximum-holding-period embargo, each retry a counted trial. With addendum 642 this completes CL-140. This note carries his word for the register cell, where the RULINGS line above binds another quote.
 
 ## Addendum 644 — F42 `SIM-CALIBRATION-UNCHECKED` (CL-139) folded, attached to `L29 CR-EVIDENCE-IN-TREE`: the live-edge monitor's correlation is now MEASURED on the live book every run, never asserted — and the row's own remedy was refuted twice, by SCOPE and by STATISTIC: **the live book reads rho_bar 0.051 (band 0.038–0.070), a sixth of the asserted 0.3 and on the opposite side of the row's 0.386–0.445**. The verdict the old figure carried does not move (2026-10-08)
 
@@ -93381,3 +93391,31 @@ LEFTOVERS: the gate rewrites its committed record in place when run — `LIMIT �
 
 RULINGS: CL-466 RULED by Hussain, *"yes"* (option 1: the measured growth trade is item 11's intent; the 30-trade count floor stands; the gate's RED accepted as R-CL466-1); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 1009 — F111 CL-384 BUILT: a dated note under the SAME addendum, ruling the row, wins over a RULINGS reading whose quote fell back to the block's first, and the five notes carrying Hussain's confirmed words land under 621, 624, 633, 642 and 643 (session adaptive-apex-oneclick-prod-07; 2026-10-30)
+
+**What was ruled.** Addendum 1007: CL-384 option (C), the five cells repaired by dated note with his word. The dated note under 1007 of this day: the five words CONFIRMED and the reader change APPROVED, Hussain's *"yes"* (commit e951868f). This addendum builds the reader change and lands the notes. It changes no check.
+
+**The gap, named.** Neither reader preferred a same-addendum note. `ledger_rules` (which feeds `tools/record_ruling.py`) read a dated note only when no RULINGS segment named the row, and `ruled_rows` (the sitting) replaced a binding only from a NEWER addendum. So a note under the ruling's own addendum could not displace a quote-less segment's fallback to the block's first quote, which is what bound the question or another ruling's words in these five cells.
+
+**What was built** (`adaptive_apex/governance/ruling_record.py`):
+1. `fell_back(seg, quote, scoped)`: a RULINGS reading fell back when it bound a quote, is not CL-413's sentence-scoped reading (which binds only its own quote), and its segment carries no starred quote of its own.
+2. `ledger_rules`: a reading that fell back is replaced by `_same_addendum_note`, the first structured dated note of THAT addendum whose ids name the row, whole unless `allow_partial`. A reading with its own quote is never replaced, and where no such note exists nothing changes.
+3. `ruled_rows`: within one addendum, a row bound by the fallback is re-bound by that addendum's own whole note. The newest-addendum rule is unchanged.
+
+**The notes.** Five dated notes in the item form, each under its own addendum, as drafted and confirmed: 621 CL-01 *"adopt it"*; 624 CL-65, his full sentence; 633 CL-131 *"adopt it"*; 642 CL-140 part (a) *"adopt"*; 643 CL-140 *"adopt"*. All five travel in ONE ledger blob with this addendum.
+
+**Measured, OLD module (HEAD 22e59705) against NEW, every (addendum, row) a block names, both partial modes, plus `ruled_rows`:**
+- on HEAD's ledger: 0 of 228 readings move and `ruled_rows` moves nothing. There are 23 quote-less RULINGS segments naming a row; none has a same-addendum note ruling it;
+- with the five notes: `ledger_rules` moves exactly the five cells (621 CL-01, 624 CL-65, 633 CL-131, 643 CL-140 in both modes, 642 CL-140 in the partial mode only), each to his word dated 2026-10-30; `ruled_rows` moves CL-01, CL-65, CL-131 and CL-140 (at 643), and nothing else.
+
+**Tests.**
+- `tests/test_cl384_note_precedence.py` (new): 7 collected / 7 passed. The plant (a fallback reading takes the same addendum's note) and the partial-note test FAIL on the HEAD module, and the four twins pass on both: no note, its own quote, a note ruling another row, a newer addendum's binding. The seventh pins the five cells on the committed ledger.
+- Tests importing `ruling_record`, `record_ruling` or the sitting: 262 collected / 262 passed once the notes are on the ledger (261 / 262 before, the one being the new ledger pin).
+- Gates: `scripts/mc_cl382_ruling_quote.py` GREEN 4 of 4, `scripts/mc_cl394_ruled_negation.py` GREEN 7 of 7, `scripts/mc_cl413_partial_scope.py` GREEN 8 of 8. `scripts/mc_cl313_ruling_anchor.py` RED on N3 and D1, the same two as in r20261029-dad8600, before this change; N3's cause is CL-477.
+
+LEFTOVERS: mc_cl313_ruling_anchor's N3 reads every new structured ruling note as unlabelled, and the five notes add five more — `CL-477`
+LEFTOVERS: mc_cl313_ruling_anchor's D1 RED (the composed draft does not conform once filled) is a separate cause, not diagnosed here — `LIMIT — carried RED, the same in r20261029-dad8600 before this build, routed in the hand-off`
+
+RULINGS: none new (CL-384 RULED in addendum 1007; the five words and the reader change approved, Hussain's "yes", dated note under 1007); none self-resolved.
+FILES: adaptive_apex/governance/ruling_record.py; tests/test_cl384_note_precedence.py; MILESTONE_LEDGER.md (this addendum, and one dated note each under 621, 624, 633, 642 and 643).

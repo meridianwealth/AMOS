@@ -481,10 +481,29 @@ def clean_head(text: str, n: int) -> str:
     return t if len(t) <= n else t[: n - 1] + "…"
 
 
+def fell_back(seg: str, quote: Optional[str], scoped: bool = False) -> bool:
+    """CL-384 (F111; the reader change APPROVED by Hussain, "yes", dated note under ledger
+    addendum 1007, built by session prod-07): True when a RULINGS reading's quote is the
+    BLOCK's first quote and not the segment's own — `segment_quote`'s fallback. A sentence-scoped
+    reading (CL-413) binds only its own quote, so it never falls back."""
+    return bool(quote) and not scoped and not _QUOTE.search(seg)
+
+
+def _same_addendum_note(block: str, n: int, row: str, allow_partial: bool) -> Optional[LedgerRuling]:
+    """CL-384: the first structured dated note of THIS addendum that rules `row` (whole, unless
+    `allow_partial`). It wins over a RULINGS reading that fell back; never over one with its own
+    quote, and never where no note rules the row."""
+    for rec in note_rulings(block, n):
+        if row.upper() in rec.ids and (allow_partial or not rec.partial):      # type: ignore[attr-defined]
+            return LedgerRuling(n, row.upper(), rec.segment, rec.quote, date=rec.date, source=rec.source)
+    return None
+
+
 def ledger_rules(ledger_text: str, row: str, *, addendum: Optional[int] = None,
                  allow_partial: bool = False) -> List[LedgerRuling]:
     """Every addendum whose RULINGS line — or whose structured dated note (CL-313) — rules
-    `row` WHOLE, with a verbatim quote."""
+    `row` WHOLE, with a verbatim quote. A RULINGS reading whose quote fell back to the block's
+    first is replaced by a same-addendum note ruling the row, where one exists (CL-384)."""
     out = []
     for m in _ADDENDUM.finditer(ledger_text):
         n = int(m.group(1))
@@ -493,6 +512,7 @@ def ledger_rules(ledger_text: str, row: str, *, addendum: Optional[int] = None,
         block = m.group(0)
         q = verbatim_quote(block)
         hit = None
+        fallback = False
         if q:
             for seg in ruled_segments(block):
                 if allow_partial:
@@ -500,13 +520,17 @@ def ledger_rules(ledger_text: str, row: str, *, addendum: Optional[int] = None,
                         sq, why = segment_quote(seg, block)   # CL-382: the segment's own quote
                         hit = LedgerRuling(n, row.upper(), seg, sq or "", date=_segment_date(seg),
                                            quote_refused=why)
+                        fallback = fell_back(seg, sq)
                         break
                     continue
                 wr = whole_reading(seg, block)                # CL-413: partial scoped to its sentence
                 if wr is not None and names_row(wr.text, row):
                     hit = LedgerRuling(n, row.upper(), seg, wr.quote or "", date=_segment_date(seg),
                                        quote_refused=wr.quote_refused)
+                    fallback = fell_back(seg, wr.quote, wr.scoped)
                     break
+        if hit is not None and fallback:
+            hit = _same_addendum_note(block, n, row, allow_partial) or hit     # CL-384
         if hit is None:
             for rec in note_rulings(block, n):
                 if row.upper() in rec.ids and (allow_partial or not rec.partial):      # type: ignore[attr-defined]
@@ -524,10 +548,12 @@ def _segment_date(seg: str) -> str:
 
 def ruled_rows(ledger_text: str) -> Dict[str, LedgerRuling]:
     """Row id -> the NEWEST addendum ruling it whole, by a RULINGS line or a structured dated
-    note (CL-313). One pass, for the sitting."""
+    note (CL-313). One pass, for the sitting. Within one addendum, a binding whose quote fell back
+    to the block's first is replaced by that addendum's own note ruling the row (CL-384)."""
     out: Dict[str, LedgerRuling] = {}
     for m in _ADDENDUM.finditer(ledger_text):
         n, block = int(m.group(1)), m.group(0)
+        fell = set()                                  #: rows THIS addendum bound by the fallback (CL-384)
         segs = ruled_segments(block)
         q = verbatim_quote(block) if segs else None
         if q:
@@ -542,11 +568,14 @@ def ruled_rows(ledger_text: str) -> Dict[str, LedgerRuling]:
                     rid = f"CL-{cid.group(1)}"
                     if rid not in out or out[rid].addendum < n:
                         out[rid] = LedgerRuling(n, rid, seg, sq, date=_segment_date(seg))
+                        if fell_back(seg, sq, wr.scoped):
+                            fell.add(rid)
         for rec in note_rulings(block, n):
             if rec.partial:                                                      # type: ignore[attr-defined]
                 continue
             for rid in rec.ids:                                                  # type: ignore[attr-defined]
-                if rid not in out or out[rid].addendum < n:
+                if rid not in out or out[rid].addendum < n or rid in fell:
+                    fell.discard(rid)
                     out[rid] = LedgerRuling(n, rid, rec.segment, rec.quote, date=rec.date, source=rec.source)
     return out
 
