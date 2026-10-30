@@ -2143,6 +2143,9 @@ CL_DISPOSITION: dict = {
     # CL-384 FIXED - a dated note under the SAME addendum ruling the row wins over a
     # RULINGS reading whose quote fell back to the block's first (d9a74e43); no register row
     "384": FOLDED_DONE,
+    # F118 (2026-10-30, prod-07, addendum 1014, R-CL474-1 ruled in 1010): CL-474 FIXED - one
+    # accepted-RED list with clauses, read by the close and the release gate (fe77e606); no register row
+    "474": FOLDED_DONE,
 }
 
 
