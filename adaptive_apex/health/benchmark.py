@@ -1251,6 +1251,10 @@ FAULT_CLASS: Dict[str, str] = {
     # a new store's name collides with an existing one and a reader keyed on
     # the name loses its answer
     "CL-472": "K10",
+    # no mechanism to explore holding-horizon classes (day, swing, position)
+    # was designed or ruled; the menu fixes one horizon per bar size by
+    # construction
+    "CL-473": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

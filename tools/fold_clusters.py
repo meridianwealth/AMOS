@@ -167,7 +167,7 @@ CLUSTERS = (
                   "families trade six shapes, three of eight published "
                   "effects can never spawn, and four implemented non-price "
                   "families are unreachable from the hunt",
-        rows=("11", "23", "30", "31", "44", "254"),
+        rows=("11", "23", "30", "31", "44", "254", "473"),
         files=("adaptive_apex/research/shape_family_map.py",
                "adaptive_apex/research/known_knowns.py"),
         tier=1,
