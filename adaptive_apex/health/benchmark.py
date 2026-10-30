@@ -1268,6 +1268,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-476": "K00:design",
     # a gate graded against a frozen sample of a growing live record
     "CL-477": "K05",
+    # a standing rule enforced by one tool and the shell hook, and bypassed by
+    # scripts that run git themselves
+    "CL-478": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
