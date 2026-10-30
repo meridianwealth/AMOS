@@ -93294,3 +93294,33 @@ LEFTOVERS: a hook that cannot import the library, or whose interpreter does not 
 
 RULINGS: none asked and none self-resolved.
 FILES: `adaptive_apex/governance/shell_law.py`, `tools/hooks/pre_tool_use.py`, `tools/hooks/session_start.py`, `tools/agent_law.py`, `scripts/mc_f121_agent_law.py`, `tests/test_shell_law.py`, `tests/test_session_start_hook.py`, `research/R-F121-agent-law-hooks.md`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1004 — SESSION NAMES RULED by Hussain: the nine engineering sessions are restarted, after their contexts are cleared, under the names A1 to A9 by the map below; a renamed session's open hands are released under the old name and re-handed under the new one by the assistant on this addendum; closed clusters keep the old name as history (session amos-assistant; 2026-10-30)
+
+**What was presented.** The engineering sessions carry derived names (`adaptive-apex-oneclick-prod-<xx>`), long to address and not unique: on 2026-10-29 a second session started in this project took the same derived name as a working one for several minutes. Hussain ruled on 2026-10-29 that no session takes a new cluster until he has cleared its context, so each restart is the moment to name it. Proposed: short tags, then colour names; Hussain: *"nope. let's do A1,A2,A3.. so on"*, and *"i also need to know which session is which while they're working on the tab header"* — Claude Code's own CLI reference says the `-n` name is "shown in /resume and the terminal title"; where its automatic title rewriting hides it, `CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1` set in that tab before launch stops the rewriting (Claude Code environment-variables documentation, read 2026-10-30).
+
+**The map** (the order of the 2026-10-29 session table):
+
+| Old name | New name |
+|---|---|
+| adaptive-apex-oneclick-prod-e0 | A1 |
+| adaptive-apex-oneclick-prod-c5 | A2 |
+| adaptive-apex-oneclick-prod-07 | A3 |
+| adaptive-apex-oneclick-prod-18 | A4 |
+| adaptive-apex-oneclick-prod-2f | A5 |
+| adaptive-apex-oneclick-prod-49 | A6 |
+| adaptive-apex-oneclick-prod-7a | A7 |
+| adaptive-apex-oneclick-prod-8a | A8 |
+| adaptive-apex-oneclick-prod-f7 | A9 |
+
+`amos-assistant` and `live-review` keep their names. A later session takes the next free number.
+
+**His ruling, verbatim:** *"nope. let's do A1,A2,A3.. so on"*.
+
+**Reading.** RULED. Each session is restarted with `claude -n <new name>` once Hussain has cleared it and tells the new session which old name it was. The assistant then, on this addendum: releases every OPEN hand under the old name and hands the same clusters, rows included, to the new name with `--tree` the same tree, recording this addendum as `handed_by`; closed hands stay under the old name. ARCH-06 §28.F(i): identity is the declared name AND the tree; the tree does not change, and the rename is this recorded act. The shell-refusal record and the sanction ladder count by declared name, so a rung reached under an old name does not follow the new one; the report-only week makes that moot until 2026-11-04. CLAUDE.md's instruction that engineering sessions address the assistant as `amos-assistant` is unchanged.
+
+LEFTOVERS: a sanction rung under an old name does not follow the renamed session — `LIMIT — report-only until 2026-11-04, and no REFUSE row exists under any old name today`
+LEFTOVERS: the board's rebind verb moves a session's tree, not its name, so a rename is release plus hand — `LIMIT — a rename verb on the board is a build if renames recur`
+
+RULINGS: session names RULED by Hussain, *"nope. let's do A1,A2,A3.. so on"* (the A1 to A9 map above; rename by release and re-hand on this addendum); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
