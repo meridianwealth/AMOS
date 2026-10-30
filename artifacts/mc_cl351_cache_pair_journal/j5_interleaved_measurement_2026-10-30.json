@@ -1,0 +1,171 @@
+{
+ "burners_left": 0,
+ "decision": {
+  "ADOPT": false,
+  "agree_within_2": true,
+  "deferred_total": 0,
+  "finding": true,
+  "loaded_valid": true,
+  "median_busy_share": {
+   "loaded": 1.0,
+   "solo": 0.092
+  },
+  "median_ratio": {
+   "loaded": 7.571,
+   "solo": 13.176
+  }
+ },
+ "harness_source": "\"\"\"CL-469 measurement, as pre-registered (prereg_j5_interleaved.md, commit dbd602d3): 3 SOLO and\n3 LOADED (64 CPU burners) runs of the gate's own interleaved J5 arm. Burners are killed by PID.\"\"\"\nimport importlib.util\nimport json\nimport statistics\nimport subprocess\nimport sys\nimport tempfile\nimport shutil\nimport time\n\nR = r\"C:\\dev\\AdaptiveApex\\Adaptive_Apex_OneClick_Prod\"\nsys.path.insert(0, R)\nspec = importlib.util.spec_from_file_location(\"g351\", R + r\"\\scripts\\mc_cl351_cache_pair_journal.py\")\nG = importlib.util.module_from_spec(spec)\nsys.modules[\"g351\"] = G\nspec.loader.exec_module(G)\n\nhead = subprocess.run([\"git\", \"-C\", R, \"rev-parse\", \"HEAD\"], capture_output=True, text=True).stdout.strip()\n\n\ndef runs(label, n=3):\n    out = []\n    for i in range(n):\n        d = tempfile.mkdtemp(prefix=f\"cl469-{label}-\")\n        try:\n            r = G.arm_j5_interleaved(d)\n        finally:\n            shutil.rmtree(d, ignore_errors=True)\n        r[\"run\"] = i\n        print(label, json.dumps(r), flush=True)\n        out.append(r)\n    return out\n\n\nres = {\"head\": head, \"prereg\": \"artifacts/mc_cl351_cache_pair_journal/prereg_j5_interleaved.md @ dbd602d3\"}\nres[\"solo\"] = runs(\"SOLO\")\nburners = [subprocess.Popen([sys.executable, \"-c\", \"while True: pass\"]) for _ in range(64)]\ntry:\n    time.sleep(3.0)\n    res[\"loaded\"] = runs(\"LOADED\")\nfinally:\n    for p in burners:\n        p.kill()\n    for p in burners:\n        p.wait(timeout=30)\nres[\"burners_left\"] = sum(p.poll() is None for p in burners)\nmed = {c: statistics.median(r[\"ratio\"] for r in res[c]) for c in (\"solo\", \"loaded\")}\nbusy = {c: statistics.median(r[\"busy_share\"] for r in res[c]) for c in (\"solo\", \"loaded\")}\ndeferred = sum(r[\"shared_deferred\"] for c in (\"solo\", \"loaded\") for r in res[c])\nagree = max(med.values()) / max(1e-9, min(med.values())) <= 2.0\nvalid = busy[\"loaded\"] >= 0.90\nadopt = valid and med[\"solo\"] >= 10 and med[\"loaded\"] >= 10 and deferred == 0 and agree\nres[\"decision\"] = {\"median_ratio\": med, \"median_busy_share\": busy, \"deferred_total\": deferred,\n                   \"agree_within_2\": agree, \"loaded_valid\": valid,\n                   \"ADOPT\": adopt,\n                   \"finding\": (not adopt and valid and med[\"solo\"] >= 10 and med[\"loaded\"] < 10)}\nprint(json.dumps(res[\"decision\"], indent=1))\njson.dump(res, open(r\"C:\\t\\rr469\\measure.json\", \"w\"), indent=1)\n",
+ "head": "dbd602d37012a112df190a34f5e7a95ab096ac56",
+ "loaded": [
+  {
+   "burst_s": 3.0,
+   "bursts": 5,
+   "busy_share": 1.0,
+   "busy_share_contend": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "busy_share_shared": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "contend_publishes": 21,
+   "ratio": 7.571,
+   "run": 0,
+   "shared_deferred": 0,
+   "shared_publishes": 159
+  },
+  {
+   "burst_s": 3.0,
+   "bursts": 5,
+   "busy_share": 1.0,
+   "busy_share_contend": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "busy_share_shared": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "contend_publishes": 22,
+   "ratio": 5.955,
+   "run": 1,
+   "shared_deferred": 0,
+   "shared_publishes": 131
+  },
+  {
+   "burst_s": 3.0,
+   "bursts": 5,
+   "busy_share": 1.0,
+   "busy_share_contend": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9999
+   ],
+   "busy_share_shared": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "contend_publishes": 20,
+   "ratio": 8.35,
+   "run": 2,
+   "shared_deferred": 0,
+   "shared_publishes": 167
+  }
+ ],
+ "measured_arm_source": "#: CL-469 (R-CL469-1, ledger addendum 1012): J5's interleaved form, fixed in\n#: artifacts/mc_cl351_cache_pair_journal/prereg_j5_interleaved.md before any run\nJ5_BURSTS, J5_BURST_S = 5, 3.0\n\n\ndef busy_times():\n    \"\"\"(idle, kernel+user) from GetSystemTimes; kernel time includes idle.\"\"\"\n    import ctypes\n    from ctypes import wintypes\n    i, k, u = wintypes.FILETIME(), wintypes.FILETIME(), wintypes.FILETIME()\n    if not ctypes.windll.kernel32.GetSystemTimes(ctypes.byref(i), ctypes.byref(k), ctypes.byref(u)):\n        raise OSError(\"GetSystemTimes failed\")\n    v = lambda f: (f.dwHighDateTime << 32) | f.dwLowDateTime  # noqa: E731\n    return v(i), v(k) + v(u)\n\n\ndef busy_share(t0, t1):\n    di, dt = t1[0] - t0[0], t1[1] - t0[1]\n    return round(1.0 - di / dt, 4) if dt > 0 else None\n\n\ndef arm_j5_interleaved(d, bursts=J5_BURSTS, burst_s=J5_BURST_S):\n    \"\"\"CL-469: the CONTEND build and SHARED arms in alternating bursts of equal total duration\n    under the same load (ABBA across pairs), the ratio and the machine's busy share beside it.\"\"\"\n    tot = {\"contend\": {\"publishes\": 0, \"busy\": []}, \"shared\": {\"publishes\": 0, \"deferred\": 0, \"busy\": []}}\n    w0 = busy_times()\n    for i in range(bursts):\n        for arm in ((\"contend\", \"shared\") if i % 2 == 0 else (\"shared\", \"contend\")):\n            t0 = busy_times()\n            if arm == \"contend\":\n                r = K.arm_contend_journal(d, burst_s, \"defer\")\n                tot[\"contend\"][\"publishes\"] += r[\"publishes\"]\n            else:\n                r = arm_shared(d, burst_s)\n                tot[\"shared\"][\"publishes\"] += r[\"publishes\"]\n                tot[\"shared\"][\"deferred\"] += r[\"deferred\"]\n            tot[arm][\"busy\"].append(busy_share(t0, busy_times()))\n    out = {\"bursts\": bursts, \"burst_s\": burst_s, \"contend_publishes\": tot[\"contend\"][\"publishes\"],\n           \"shared_publishes\": tot[\"shared\"][\"publishes\"], \"shared_deferred\": tot[\"shared\"][\"deferred\"],\n           \"ratio\": round(tot[\"shared\"][\"publishes\"] / max(1, tot[\"contend\"][\"publishes\"]), 3),\n           \"busy_share\": busy_share(w0, busy_times()),\n           \"busy_share_contend\": tot[\"contend\"][\"busy\"], \"busy_share_shared\": tot[\"shared\"][\"busy\"]}\n    return out\n\n\n",
+ "note": "NOT ADOPTED by the pre-registered rule: LOADED valid (busy share 1.0), the medians agree within 2.0, none deferred, but the LOADED median misses 10x while SOLO clears it - a finding about the CL-351 fix, sent to amos-assistant for Hussain. The measured arm was taken back out of the gate; its source is kept here.",
+ "prereg": "artifacts/mc_cl351_cache_pair_journal/prereg_j5_interleaved.md @ dbd602d3",
+ "solo": [
+  {
+   "burst_s": 3.0,
+   "bursts": 5,
+   "busy_share": 0.0974,
+   "busy_share_contend": [
+    0.0949,
+    0.091,
+    0.1096,
+    0.1003,
+    0.0952
+   ],
+   "busy_share_shared": [
+    0.0915,
+    0.0877,
+    0.102,
+    0.0997,
+    0.1025
+   ],
+   "contend_publishes": 15,
+   "ratio": 15.0,
+   "run": 0,
+   "shared_deferred": 0,
+   "shared_publishes": 225
+  },
+  {
+   "burst_s": 3.0,
+   "bursts": 5,
+   "busy_share": 0.092,
+   "busy_share_contend": [
+    0.0978,
+    0.0897,
+    0.0848,
+    0.0865,
+    0.0924
+   ],
+   "busy_share_shared": [
+    0.1008,
+    0.0868,
+    0.0998,
+    0.0894,
+    0.0921
+   ],
+   "contend_publishes": 18,
+   "ratio": 12.5,
+   "run": 1,
+   "shared_deferred": 0,
+   "shared_publishes": 225
+  },
+  {
+   "burst_s": 3.0,
+   "bursts": 5,
+   "busy_share": 0.0884,
+   "busy_share_contend": [
+    0.0859,
+    0.0923,
+    0.0944,
+    0.0831,
+    0.0771
+   ],
+   "busy_share_shared": [
+    0.1017,
+    0.094,
+    0.0902,
+    0.0885,
+    0.0772
+   ],
+   "contend_publishes": 17,
+   "ratio": 13.176,
+   "run": 2,
+   "shared_deferred": 0,
+   "shared_publishes": 224
+  }
+ ]
+}

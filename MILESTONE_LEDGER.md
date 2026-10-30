@@ -93523,3 +93523,36 @@ LEFTOVERS: each reader reads its gate's printed form, so a gate that changes its
 
 RULINGS: none new (CL-474 RULED in addendum 1010 as R-CL474-1); none self-resolved.
 FILES: adaptive_apex/governance/accepted_reds.py (new); adaptive_apex/governance/release_gates.py; adaptive_apex/governance/handoff_check.py; adaptive_apex/governance/promotion.py; tools/promote.py; tests/test_cl474_accepted_reds.py (new); MILESTONE_LEDGER.md (this addendum).
+
+## Addendum 1015 — F118 CL-469 MEASURED, NOT ADOPTED: J5's interleaved form, pre-registered before any run, reads 13.2x solo and 7.6x under 64 burners, so the loaded median misses the standing 10x bar on code that is GREEN alone; the old J5 stands and the result goes to Hussain as a finding about the CL-351 fix (session adaptive-apex-oneclick-prod-07; 2026-10-30)
+
+**What was ruled.** Addendum 1012: CL-469 RULED by Hussain, option (1), as R-CL469-1. J5's bar stays; its form becomes interleaved alternating bursts of equal total duration under the same load, with the machine's busy share recorded beside the ratio. Before it replaces the old J5, the burst length, the comparison and an agreement tolerance are pre-registered. It is measured solo and under 64 burners, and adopted only if the two agree within the tolerance and both clear 10x. If the loaded ratio misses 10x on code GREEN alone, it is not adopted, and the result goes to the assistant as a finding.
+
+**Pre-registered first.** `artifacts/mc_cl351_cache_pair_journal/prereg_j5_interleaved.md`, commit dbd602d3, landed before any interleaved run:
+- 5 ABBA bursts of 3.0 s per arm (15 s each, the old total);
+- R = the sum of SHARED publishes over max(1, the sum of CONTEND build publishes);
+- 3 SOLO runs and 3 LOADED runs (64 CPU burners on the 64-core machine), median R per condition;
+- LOADED valid at a median busy share of at least 0.90;
+- agreement within a factor of 2.0, derived from the build arm's counting noise;
+- adopt only if both medians are at least 10, none deferred, and they agree.
+
+**Measured** on dbd602d3 (a descendant of dad86005). The interleaved arm, `arm_j5_interleaved`, was in the gate file as it would ship, and it calls the gate's own two arms:
+
+| Condition | Ratio per run | Median | Median busy share | CONTEND publishes | SHARED publishes |
+|---|---|---|---|---|---|
+| SOLO | 15.0, 12.5, 13.18 | 13.18 | 0.092 | 15, 18, 17 | 225, 225, 224 |
+| LOADED | 7.57, 5.96, 8.35 | 7.57 | 1.00 | 21, 22, 20 | 159, 131, 167 |
+
+- Deferred: 0 in every run.
+- The medians agree within 2.0 (a factor of 1.74).
+- All 64 burners were killed by their own PIDs, and none was left.
+
+**Decision, by the pre-registered rule: NOT ADOPTED.** The loaded median misses 10x while solo clears it. The measured arm was taken back out of the gate, which is byte for byte HEAD's, so J5 is unchanged. The record, with the harness and the measured arm's source in it, is `artifacts/mc_cl351_cache_pair_journal/j5_interleaved_measurement_2026-10-30.json`.
+
+**What it says.** Interleaving removes the drift between the two arms, and the ratio still falls with load. Under the burners, SHARED's publishes drop by about a third while CONTEND's rise. So the load effect is not an artifact of when each arm ran; it is in the publish path itself. That is a finding about the CL-351 fix, for Hussain: whether SHARED's freshness margin should hold under full machine load, or the bar is read solo. A J5 RED under load stays a named carried node, not accepted.
+
+LEFTOVERS: whether J5's 10x bar must hold under full machine load is Hussain's, presented by amos-assistant from this measurement — `RULING CL-469`
+LEFTOVERS: the gate's census arm removes its throwaway worktree with the plain git command, which section 28.F(iv) forbids — `CL-478`
+
+RULINGS: none new (CL-469 RULED in addendum 1012 as R-CL469-1; this measurement applies its own decision rule); none self-resolved.
+FILES: artifacts/mc_cl351_cache_pair_journal/prereg_j5_interleaved.md (commit dbd602d3); artifacts/mc_cl351_cache_pair_journal/j5_interleaved_measurement_2026-10-30.json (new); MILESTONE_LEDGER.md (this addendum).
