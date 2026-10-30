@@ -1262,6 +1262,10 @@ FAULT_CLASS: Dict[str, str] = {
     # throughput is one core's serial queue by construction, and the append
     # sites would tear under a second writer
     "CL-475": "K00:design",
+    # no fill convention was designed, ruled or recorded; the judge's
+    # zero-latency fill is an implementation accident the three engines then
+    # diverged from
+    "CL-476": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
