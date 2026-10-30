@@ -213,7 +213,7 @@ CLUSTERS = (
                   "reported per arm and never applied), the arm key keeps a "
                   "vendor suffix so some arms can never be queued, and the "
                   "only instrument-to-family link that exists is inert",
-        rows=("24", "48", "53", "82"),
+        rows=("24", "48", "53", "82", "475"),
         files=("adaptive_apex/research/hunt_allocation.py",
                "adaptive_apex/research/spawn_priors.py",
                "adaptive_apex/research/tier_budget.py",

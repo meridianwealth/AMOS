@@ -1258,6 +1258,10 @@ FAULT_CLASS: Dict[str, str] = {
     # a ruled exception honoured by one reader and not by another reading the
     # same gates
     "CL-474": "K05",
+    # no mechanism for parallel cell execution was designed or ruled;
+    # throughput is one core's serial queue by construction, and the append
+    # sites would tear under a second writer
+    "CL-475": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
