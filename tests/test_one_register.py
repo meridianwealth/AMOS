@@ -936,8 +936,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "fb5e43c12de154536fb31c5d99e621ff0068b5df"~~   # its pin, struck 2026-10-29 by the F15 / CL-459 fold below
 #: ~~UNFOLDED_CL_BASELINE = 64~~   # 2026-10-29 by the F15 / CL-459 fold (prod-f7, ledger addendum 1002; -1 +0: CL-459 folded onto L87 CR-PREMIUM-AND-BUCKET-ROUTE) MEASURED with tools/ratchet_pin.py at vault 5104af2, counting HEAD's FOLDED_CL_IDS plus "459"
 #: ~~UNFOLDED_CL_VAULT = "5104af2db08c3ef73b9d393b45118957f73e5f55"~~
-UNFOLDED_CL_BASELINE = 63   # 2026-10-29 by the F121 / CL-458 fold (prod-2f, ledger addendum 1003; -1 +0: CL-458 folded onto L92 CR-AGENT-LAW-HOOKS) MEASURED with tools/ratchet_pin.py at vault 5104af2, counting HEAD's FOLDED_CL_IDS plus "458"
-UNFOLDED_CL_VAULT = "5104af2db08c3ef73b9d393b45118957f73e5f55"
+#: ~~UNFOLDED_CL_BASELINE = 63~~   # 2026-10-29 by the F121 / CL-458 fold (prod-2f, ledger addendum 1003; -1 +0: CL-458 folded onto L92 CR-AGENT-LAW-HOOKS) MEASURED with tools/ratchet_pin.py at vault 5104af2, counting HEAD's FOLDED_CL_IDS plus "458"
+#: ~~UNFOLDED_CL_VAULT = "5104af2db08c3ef73b9d393b45118957f73e5f55"~~
+UNFOLDED_CL_BASELINE = 68   # 2026-10-30 by the F111 / CL-384 fold (prod-07, ledger addendum 1009; -1 +6: CL-384 folded, no register row; CL-472..CL-477 logged OPEN since the pin by prod-07 and amos-assistant without moving the literal) MEASURED with tools/ratchet_pin.py at vault 9a17d2f, counting HEAD's FOLDED_CL_IDS plus "384"
+UNFOLDED_CL_VAULT = "9a17d2fa7a52599414b3d75c2c548f486fada7f0"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1856,6 +1858,7 @@ FOLDED_CL_IDS = frozenset({
     "454",    # L10 CR-GOV-READINGS - a dated note's body is never a twin of the block above it (F44 / CL-454, prod-2f, 2026-10-29)
     "458",    # L92 CR-AGENT-LAW-HOOKS - each call the shell hook raises on is one absence-counter row (F121 / CL-458, prod-2f, 2026-10-29)
     "438",    # FOLDED_DONE - the in-block ledger note writer replaces the ledger by temp and rename, never in place, and reads the write back (F98 / CL-438, prod-49, 2026-10-29)
+    "384",    # FOLDED_DONE - a dated note under the same addendum ruling the row wins over a RULINGS reading whose quote fell back to the block's first (F111 / CL-384, prod-07, addendum 1009, d9a74e43)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

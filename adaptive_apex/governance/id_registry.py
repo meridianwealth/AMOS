@@ -2139,6 +2139,10 @@ CL_DISPOSITION: dict = {
     # cadence_due); CL-353 (FIXED 2026-10-20, 0f2d6e1, the probe's write-ahead cadence) folded
     "245": "CR-HARNESS-HYGIENE",
     "353": "CR-RELEASE-MODEL",
+    # F111 (2026-10-30, prod-07, addendum 1009, the reader change approved under 1007):
+    # CL-384 FIXED - a dated note under the SAME addendum ruling the row wins over a
+    # RULINGS reading whose quote fell back to the block's first (d9a74e43); no register row
+    "384": FOLDED_DONE,
 }
 
 
