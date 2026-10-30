@@ -350,7 +350,7 @@ CLUSTERS = (
                   "judges bucket members individually, and creation has no "
                   "hold/premium route at all (a premium its sweep finds is "
                   "refused by KC1 on every timing bar)",
-        rows=("46", "74", "75", "459"),
+        rows=("46", "74", "75", "459", "481"),
         files=("adaptive_apex/prospecting/presence.py",
                "adaptive_apex/prospecting/bucket_admission.py",
                "data/prospecting/bucket_odds_v1.json"),
@@ -367,7 +367,7 @@ CLUSTERS = (
                   "~47x-oversampled series, and forward evidence cannot tell "
                   "a QUIET strategy from a STUCK engine because the same \"no "
                   "trades\" reaches both",
-        rows=("08", "63"),
+        rows=("08", "63", "480"),
         files=("scripts/t1_paper_run.py",
                "adaptive_apex/runtime/live_lifecycle.py",
                "adaptive_apex/testing/evidence_sizing.py",
@@ -640,7 +640,7 @@ CLUSTERS = (
                   "lifecycle in ERROR and blocks the bot for good (two call "
                   "sites, both `mark_error`), and nothing stops two live "
                   "runners trading one account",
-        rows=("121", "122", "174", "175", "176", "177", "178", "179", "180", "226", "256", "257"),
+        rows=("121", "122", "174", "175", "176", "177", "178", "179", "180", "226", "256", "257", "479"),
         files=("adaptive_apex/run_live_loop.py",),
         tier=2,
         after=("F23-TESTING-ENGINE-LOG — the venue contract, the journal and "

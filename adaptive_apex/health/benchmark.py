@@ -1272,6 +1272,16 @@ FAULT_CLASS: Dict[str, str] = {
     # a standing rule enforced by one tool and the shell hook, and bypassed by
     # scripts that run git themselves
     "CL-478": "K05",
+    # no order session was designed or ruled for an exchange-traded daily
+    # signal; the broker's default decided it (K00:venue is the alternative
+    # reading - the fault lives on the live order path)
+    "CL-479": "K00:design",
+    # no restatement detector was designed for the tester side; parity's
+    # 30-bar window was designed for a flipped close, not a re-scaled history
+    "CL-480": "K00:design",
+    # no survivorship-free comparator was designed for the hold route; the
+    # universe's admission basis makes every member a survivor
+    "CL-481": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
