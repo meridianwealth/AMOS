@@ -1329,6 +1329,9 @@ FAULT_CLASS: Dict[str, str] = {
     # WILDER_SEED_BARS comment says exact for any n; a stale run longer than
     # 50n breaks it
     "CL-496": "K05",
+    # a settled auction fill was benchmarked at a pre-close quote, so delay
+    # read as execution cost against the cost owner's own rule
+    "CL-497": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
