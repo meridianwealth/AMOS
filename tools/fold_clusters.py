@@ -1451,6 +1451,14 @@ CLUSTERS = (
         tier=3,
         note="Logged by F28's decline re-read (addendum 1016). Do not change R-CL479-1 to pass J1-1: R3 forbids changing a check in the same act as a build, and the repair route is section 46.3's. DECLINED PROPOSALS at intake — F23-TESTING-ENGINE-LOG: its mechanism is the venue contract and order journal, not a scenario oracle's reading of a session; F74-STANDING-REDS-UNOWNED: standing RED gates with no owner; this is a scenario-versus-ruling disagreement on a declined scenario; F96-SUITE-WRITES-REPO-CACHE: the suite writing the repo cache; shares a file only.",
     ),
+    Cluster(
+        key="F127-HOLD-ROUTE-IN-PASS-READERS",
+        mechanism="readers of the creation pass ledger built for timing passes count `route: hold-premium` rows (CL-74, addendum 892) as if they were timing passes: the creation funnel reads a hold pass as the loop FLOWING, and the milestone's paper trail counts a hold row, which carries no g3 prediction, as due a g3 resolution",
+        rows=("494", "495"),
+        files=("adaptive_apex/health/creation_funnel.py", "adaptive_apex/health/milestone_score.py"),
+        tier=3,
+        note="Logged by prod-8a on Hussain's yes after the CL-481 learner research (relayed by amos-assistant, 2026-11-02); research only, no fix in the logging act. Held by amos-assistant for Hussain's hand. DECLINED PROPOSALS at intake: F118-RELEASE-GATE-CLEARING, F32-REGIME-LOOPS-NOT-RUNNING and F59-D7-CLASS-UNPROPOSED share a file only. DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: the creation judge's validation set and fill pricing; this is a health reader's reading of the pass ledger, and it shares the ledger only; F09-LOOP-RECORD-UNTIMED: the creation loop's record timing and run ids; this is which pass rows a health reader counts, and it shares the ledger only; F10-LOOP-COST-INPUT: the cost a creation cell is charged; this is a health reader counting hold rows, and it shares the ledger only; F118-RELEASE-GATE-CLEARING: a release build's gates going stale or unreachable; this is a health reader counting the hold route as a timing pass, and shares a file only; F32-REGIME-LOOPS-NOT-RUNNING: the regime loops' lifecycle; shares milestone_score.py only; F59-D7-CLASS-UNPROPOSED: D7's shadow-proposal generator; shares milestone_score.py only.",
+    ),
 )
 
 

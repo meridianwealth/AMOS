@@ -1319,6 +1319,13 @@ FAULT_CLASS: Dict[str, str] = {
     # T2 waits 30 s and never re-reads a queued market-on-open order, so its
     # fill at the open is never recorded
     "CL-493": "K07",
+    # the funnel and the pass ledger's own route field disagree on what a
+    # creation pass is: a hold-premium row reads FLOWING
+    "CL-494": "K05",
+    # milestone_score and g3_resolution.build_ledger disagree on which
+    # strategies carry a g3 prediction: one takes every pass row, the other
+    # only rows with g3
+    "CL-495": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
