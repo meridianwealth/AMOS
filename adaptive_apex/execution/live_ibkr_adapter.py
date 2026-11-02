@@ -8,6 +8,7 @@ from adaptive_apex.connectors.ibkr_state_provider import (
     IBKRStateConfig,
 )
 from adaptive_apex.execution.live_adapter_base import LiveAdapterBase
+from adaptive_apex.execution import order_session
 
 # interval_minutes -> IBKR's own bar-size string, per its Web API docs
 # (verified 2026-07-31, not yet exercised against a live gateway). Only the
@@ -303,6 +304,25 @@ class LiveIBKRAdapter(LiveAdapterBase):
             raise ValueError("IBKR order_request requires conid (or a symbol "
                              "present in symbol_to_conid)")
 
+        # CL-479: the time in force is the order SESSION's
+        # (`execution/order_session`). An unknown value is refused here rather
+        # than left for the venue to read, and a market-on-open (OPG) order is
+        # sent only when the CONTRACT's own rules list OPG for MARKET — an OTC
+        # line, or an exchange with no opening cross, has none.
+        tif = order_request.get("tif", "DAY")
+        if tif not in order_session.IBKR_TIFS:
+            raise ValueError(f"IBKR order tif {tif!r} is not one IBKR accepts "
+                             f"({sorted(order_session.IBKR_TIFS)})")
+        if tif == "OPG":
+            try:
+                rules = self.market.contract_info_and_rules(str(conid))
+            except Exception as exc:  # noqa: BLE001 — unread rules refuse
+                raise ValueError(f"market-on-open refused: the contract's rules "
+                                 f"could not be read ({type(exc).__name__})") from exc
+            tif_types = rules.get("tifTypes") if isinstance(rules, dict) else None
+            if order_session.opg_permitted(tif_types) is not True:
+                raise ValueError(f"market-on-open refused: contract {conid} tifTypes "
+                                 f"{tif_types!r} do not allow OPG for MARKET")
         payload = {
             "orders": [
                 {
@@ -310,7 +330,7 @@ class LiveIBKRAdapter(LiveAdapterBase):
                     "orderType": order_request.get("order_type", "MKT"),
                     "side": order_request["side"],
                     "quantity": order_request["quantity"],
-                    "tif": order_request.get("tif", "DAY"),
+                    "tif": tif,
                 }
             ]
         }
@@ -326,6 +346,7 @@ class LiveIBKRAdapter(LiveAdapterBase):
             "filled": False,
             "avg_fill_price": None,
             "fill_ts": "",
+            "session": order_request.get("session"),
             "raw": resp,
         }
         # 2026-09-17 (addendum 291): the probe's contract is `filled` +

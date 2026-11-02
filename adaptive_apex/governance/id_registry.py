@@ -1713,6 +1713,11 @@ CL_DISPOSITION: dict = {
     "226": "CR-LIVE-PATH-RESIDUE",
     "256": "CR-LIVE-PATH-RESIDUE",
     "257": "CR-LIVE-PATH-RESIDUE",
+    # F28 (CL-479, session prod-7a, 2026-11-02): every live order carries the
+    # SESSION it belongs to (`execution/order_session.py`); an equity order
+    # after the close goes to the next opening auction as market-on-open,
+    # only where the contract's own rules allow it. R-CL479-1 provisional.
+    "479": "CR-LIVE-PATH-RESIDUE",
     # F73 (L63 CR-KILL-SWITCH-READING, 2026-10-14). CL-230 - a missing
     # GLOBAL kill-switch file reads STOPPED, a missing scoped file never
     # fired (ruled by Hussain, note under addendum 665). CL-252 - a

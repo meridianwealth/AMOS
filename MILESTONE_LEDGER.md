@@ -93556,3 +93556,78 @@ LEFTOVERS: the gate's census arm removes its throwaway worktree with the plain g
 
 RULINGS: none new (CL-469 RULED in addendum 1012 as R-CL469-1; this measurement applies its own decision rule); none self-resolved.
 FILES: artifacts/mc_cl351_cache_pair_journal/prereg_j5_interleaved.md (commit dbd602d3); artifacts/mc_cl351_cache_pair_journal/j5_interleaved_measurement_2026-10-30.json (new); MILESTONE_LEDGER.md (this addendum).
+
+## Addendum 1016 — F28 CL-479 BUILT under a self-resolved provisional, R-CL479-1: every live order carries the SESSION it belongs to. An equity order sent after its listing's close goes to the NEXT OPENING AUCTION as a market-on-open order (MKT, time in force OPG), and only where the contract's own IBKR rules allow OPG. An OTC ADR, an undeclared name, or a send inside the cutoff margin is REFUSED, never left to the broker's held DAY fill. FX and crypto stay continuous. MOC from a pre-close signal is MEASURED, NOT BUILT, and is Hussain's with CL-476 (session adaptive-apex-oneclick-prod-7a; 2026-11-02)
+
+**Authority.** CL-479's cell reads Needs a ruling YES, so the claim refused ("ruling-blocked by CL-479"). amos-assistant gave route (a) on 2026-11-02 under addendum 718: a researched, break-tested provisional stands as built and reads IN FORCE, AWAITING PRESENTATION, never RATIFIED. The claim was then taken with `--no-ruling-check`. Hussain's brief to the session said the same: "solve any rulings you may need to solve on your own with proper research". Its conditions are kept:
+- option (3) and the OTC question are open questions FOR HUSSAIN, and nothing is built on them;
+- CL-476 (F01, prod-f7) is untouched, and prod-f7 has the measurement;
+- the provisional goes to amos-assistant in the hand-off.
+
+**The gap, named.** No code, ruling or record said which session an equity order belongs to. `LiveOrderRouter` built every order `MKT`, and `LiveIBKRAdapter.submit_order` sent `tif` `DAY` with no session attribute. An order sent after the close was therefore held by IBKR and filled in continuous trading just after the next open, the widest-spread minute (McInish & Wood 1992, A). Nobody chose that, and no journal row said so.
+
+**What the mechanism does that the check does not require:**
+- it reads the venue's calendar at the send time, with the clock threaded in;
+- it confirms an opening auction exists for the CONTRACT from the venue's own `tifTypes` before sending one;
+- it refuses what no session can honour;
+- it journals the session on every order intent.
+
+**Research** (`research/R-CL479-equity-order-session.md`, conforming: graded table, measurement, simulation, Agreement).
+- A: IBKR OpenAPI (parsed): `tif` enum DAY, GTC, OPG, IOC; MOO is MKT+OPG; per-contract `tifTypes` from `/iserver/contract/{conid}/info-and-rules`.
+- A: Nasdaq accepts MOO until 09:28 ET.
+- A: Madhavan & Panchapagesan 2000; Barclay, Hendershott & Jones 2008: the opening crosses are efficient.
+- A, THE OPPOSING SOURCES: Lou, Polk & Skouras 2019 (momentum is earned overnight); Berkman et al. 2012 (opening prices reverse).
+- A: Bogousslavsky & Muravyev 2023: closing-auction prices reverse overnight.
+- B: OTC Markets (sells the venue): no OTC opening auction found.
+
+**Measured** (D; `scripts/measure_cl479_order_session.py`, read-only). The method:
+- the five US passes' frozen rules through `rs.SINGLE`;
+- adjusted ohlcv data, 2020-10 to 2026-10;
+- 30 bps a round trip, a priori;
+- pre-registered decision rule R1-R3, copied verbatim into the note.
+
+| Pass | Same-close Sharpe | MOC from a 15:45 ET signal | Next open | Pre-close signal disagrees |
+|---|---|---|---|---|
+| AMD breakout | 0.836 ± 0.473 | 0.870 | 0.771 | 0.66% of days |
+| AMD ma_cross | 0.476 | 0.497 | 0.503 | 0.46% |
+| AIQUY divergence | 0.611 | 0.545 | 0.736 | 0.68% |
+| ATEYY macd | 0.490 | 0.737 | 0.841 | 2.01% |
+| CHRW rsi | 0.642 | 0.664 | 0.696 | 0.20% |
+
+**THE MEASUREMENT'S OWN LIMIT.** Every convention sits within 1 SE, which is about 0.45 Sharpe, so the session is NOT chosen on evidence of return. It is chosen on spread, because the auction prints one price, and on what this system can execute. The two A papers on overnight returns argue the other way for trend families.
+
+The pre-registered R2 ranked MOC first on the listed names. R1 (executable) excludes it today for two reasons: no live path computes a signal before 15:50 ET, and the Web API's MOC string is unverified. That reading of R1 is declared after the run, and is said so in the note.
+
+**What was built.**
+1. `adaptive_apex/execution/order_session.py` (new). `resolve(symbol, venue, at)` returns CONTINUOUS, IN_SESSION, NEXT_OPEN_AUCTION or REFUSED, with a reason.
+   - `LISTINGS` declares each live-able name's calendar, class and opening auction, with a basis.
+   - `LAST_SUBMIT` is 09:20 ET and 07:45 London, chosen a priori: 8 minutes before Nasdaq's 09:28, and before the LSE 07:50 call.
+   - `IBKR_TIFS` is the API's enum. `opg_permitted` reads `tifTypes`.
+2. `LiveOrderRouter`: `session` is a REQUIRED keyword on both builders, stamped on the order. A REFUSED session raises there.
+3. `LiveBot`: the session is resolved from `_send_time` (the threaded clock, else the event's time) BEFORE the execution token is consumed. A refusal returns `BLOCKED_BY_ORDER_SESSION`. SUBMIT_INTENT carries `session`.
+4. `scripts/t2_live_run.py`: the entry edge reads the clock and passes `send_time`. A REFUSED session refuses before connecting.
+5. `LiveIBKRAdapter.submit_order` refuses a `tif` outside the enum. It sends OPG only when the contract's rules allow MARKET under OPG, and refuses if the rules are unreadable (fail closed). The result carries `session`. `IBKRAdapter.contract_info_and_rules` is new.
+
+**Gate.** `scripts/mc_cl479_order_session.py`, GREEN:
+- 52,560 ten-minute instants across 2026 plus 20,000 seeded instants over 2025-2027, read against the calendar itself;
+- invariants I1-I6: no IN_SESSION while closed; no MKT DAY to a closed equity; no OPG while open, to an OTC name or inside the margin; FX refused at the weekend; undeclared refused; deterministic;
+- the plants status_quo, no_margin and otc_auction are each RED.
+
+**Break test** (note §6): cutoff margin; holidays, weekends and half-days; OTC; unreadable rules; no wall clock inside; no settled ruling re-opened (CL-476 untouched); no module duplicated (reuses `session_calendar`; `venue_guard.mode_permits` reads venue system status, a different source). One defect was found by RUNNING it: a crypto symbol driven through the IBKR adapter (`tests/test_cl228_ibkr_fill_time.py`) was refused as undeclared. Crypto at IBKR is now declared continuous, as a fact. The test was not changed.
+
+**Tests.** `tests/test_order_session.py` (new) 15 collected / 15 passed. With the affected suites (`tests/test_live_ibkr_adapter.py`, `tests/test_live_ibkr_adapter_probe_contract.py`, `tests/test_live_bot_wiring.py`, `tests/test_f23_testing_engine.py`, `tests/test_f105_money_path_root.py`, `tests/test_f55_order_admission.py`, `tests/test_cl228_ibkr_fill_time.py`): 149 collected / 149 passed. The full suite's before and after go in the hand-off report.
+
+LEFTOVERS: CL-479 option (3), market-on-close from a 15:45 ET signal — RULING — Hussain's, with CL-476; nothing built on it
+LEFTOVERS: OTC ADRs (AIQUY, ATEYY) have no live session after the close; a marketable limit order 15-30 minutes after the open needs a scheduler that does not exist — RULING — Hussain's
+LEFTOVERS: F63 reads every market-on-open fill SLOW against the bar close; the intent row now names the session so it can be separated — LIMIT — harmless for a daily cell
+LEFTOVERS: spot gold reads the fx calendar, close to IBKR's metals hours but not identical — LIMIT — stated in the note
+LEFTOVERS: IBKR's own MOO cutoff ahead of the exchange's is unverified and no OPG order has been sent yet, so the tifTypes shape is read from the OpenAPI examples only — LIMIT — the contract-rules check fails closed
+
+RULINGS: R-CL479-1 self-resolved PROVISIONAL under addendum 718 (IN FORCE, AWAITING PRESENTATION): a daily equity signal's live order is market-on-open at the next opening auction, refused where none exists; raised FOR HUSSAIN, not resolved: CL-479 option (3), market-on-close from a pre-close signal, and the OTC ADR session.
+FILES: adaptive_apex/execution/order_session.py (new); adaptive_apex/execution/live_order_router.py; adaptive_apex/execution/live_ibkr_adapter.py; adaptive_apex/connectors/ibkr_adapter.py; adaptive_apex/runtime/live_bot.py; scripts/t2_live_run.py; scripts/measure_cl479_order_session.py (new); scripts/mc_cl479_order_session.py (new); tests/test_order_session.py (new); research/R-CL479-equity-order-session.md (new); adaptive_apex/governance/id_registry.py; tests/test_one_register.py; MILESTONE_LEDGER.md
+
+*Dated note 2026-11-02 (session prod-7a, same build, after the full suite):* the after-suite read `tests/test_decline_staleness.py` RED on the new `execution/order_session.py` ("THE GROUND THE SCENARIO DECLINES STAND ON HAS MOVED"). The declines in both harnesses were re-read for session, auction, time-in-force and closed-venue terms: HARVEST NIL, recorded in `adaptive_apex/scenarios/decline_staleness.py` with `VERIFIED_ON` struck and moved to 2026-11-02. J1-1 stays DECLINED, because no scenario places an order (#54). It names a contradiction between two owners (R4 clause a): J1-1's oracle reads ANY order SENT while the session is shut as the failure, while R-CL479-1 sends a market-on-open order while shut that executes only at the open. Logged through the fault door after this commit; the §46.3 route is not taken in this build.
+
+LEFTOVERS: J1-1's oracle reads an order SENT while the session is shut as the failure, while R-CL479-1 sends market-on-open while shut — FAULT — logged through the door, the scenario's own §46.3 route
+
+FILES (added by this note): adaptive_apex/scenarios/decline_staleness.py

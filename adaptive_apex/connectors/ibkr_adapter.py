@@ -207,6 +207,16 @@ class IBKRAdapter:
         return r.json()
 
     # -------- Orders (minimal) --------
+    def contract_info_and_rules(self, conid: str) -> Any:
+        """GET /iserver/contract/{conid}/info-and-rules — the contract's own
+        order rules, including `tifTypes` (e.g. "OPG/LIMIT,MARKET,a"). CL-479
+        reads it before sending a market-on-open order (IBKR OpenAPI, read
+        2026-11-02)."""
+        r = self.s.get(self._url(f"/v1/api/iserver/contract/{conid}/info-and-rules"),
+                       timeout=self.cfg.timeout_s)
+        r.raise_for_status()
+        return r.json()
+
     def place_order(self, account_id: str, order: Dict[str, Any]) -> Any:
         r = self.s.post(self._url(f"/v1/api/iserver/account/{account_id}/orders"),
                         json=order, timeout=self.cfg.timeout_s)

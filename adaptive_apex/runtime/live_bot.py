@@ -3,6 +3,7 @@ from __future__ import annotations
 from adaptive_apex.compliance.universe import InstrumentSpec
 from adaptive_apex.execution.live_adapter_base import LiveAdapterBase
 from adaptive_apex.execution.live_order_router import LiveOrderRouter
+from adaptive_apex.execution import order_session
 from adaptive_apex.runtime.ambiguity import (
     UNKNOWN as AMBIGUITY_UNKNOWN,
     ActionKind,
@@ -448,6 +449,15 @@ class LiveBot:
                     "lifecycle_state": self.lifecycle.position.state,
                 }
 
+        # CL-479: the SESSION this order belongs to, read from the venue's
+        # calendar at the send time (our clock, threaded; else the event's own
+        # time). Resolved BEFORE the token is consumed, so a refused session
+        # never burns a single-use value on a decision never taken.
+        session = order_session.resolve(symbol, venue, self._send_time(market_event))
+        if session.session == order_session.REFUSED:
+            return {"status": "BLOCKED_BY_ORDER_SESSION", "symbol": symbol,
+                    "venue": venue, "reason": session.reason}
+
         execution_token = compute_execution_token(
             symbol=symbol,
             venue=venue,
@@ -472,6 +482,7 @@ class LiveBot:
             venue=venue,
             quantity=self.quantity,
             intent=result.intent,
+            session=session,
         )
 
         if self.validate_only:
@@ -510,6 +521,8 @@ class LiveBot:
                                 # caller's event names one (the tick path today
                                 # names none, and None is recorded as none)
                                 venue=venue, path="ENTRY", side="BUY",
+                                # CL-479: which session the order was sent into
+                                session=session.session,
                                 bar_close=self._epoch(market_event.get("bar_close")),
                                 decision_price=market_event.get("price"),
                                 clock_skew_s=self.clock_check.last_skew_s)
@@ -1084,6 +1097,16 @@ class LiveBot:
 
     def _now(self):
         return float(self.clock()) if self.clock is not None else None
+
+    def _send_time(self, market_event: dict):
+        """The order's send time as an aware UTC datetime (CL-479): our clock
+        where one is wired, else the event's own time, else None."""
+        epoch = self._now()
+        if epoch is None:
+            epoch = self._epoch(market_event.get("ts"))
+        if epoch is None:
+            return None
+        return datetime.fromtimestamp(float(epoch), tz=timezone.utc)
 
     # ------------------------------------------------- F63, 2026-10-09 (CL-197)
 

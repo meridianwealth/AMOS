@@ -186,15 +186,23 @@ def _live_order(instrument: str, cls: str, notional_gbp: float,
     except account_lock.AccountLockHeld as exc:
         return {"state": "REFUSED", "why": str(exc)}
     try:
+        # CL-479: the order's session is read at the moment of sending. This
+        # entry edge is where the clock is read; the body below is given it.
+        from datetime import datetime, timezone
         return _live_order_held(build_live_adapter, LiveOrderRouter, venue,
-                                instrument, notional_gbp, strategy_id, as_of)
+                                instrument, notional_gbp, strategy_id, as_of,
+                                send_time=datetime.now(timezone.utc))
     finally:
         lock.release()
 
 
 def _live_order_held(build_live_adapter, LiveOrderRouter, venue, instrument,
-                     notional_gbp, strategy_id, as_of) -> dict:
+                     notional_gbp, strategy_id, as_of, send_time=None) -> dict:
     """`_live_order`'s body, run while the account lock is held."""
+    from adaptive_apex.execution import order_session
+    session = order_session.resolve(instrument, venue, send_time)
+    if session.session == order_session.REFUSED:
+        return {"state": "REFUSED", "why": f"CL-479 order session: {session.reason}"}
     try:
         adapter = build_live_adapter(venue, {})
         adapter.connect()
@@ -208,7 +216,8 @@ def _live_order_held(build_live_adapter, LiveOrderRouter, venue, instrument,
         order = LiveOrderRouter().build_entry_order(
             instrument, venue, qty,
             intent={"strategy_id": strategy_id, "stage": "T2-pilot",
-                    "label": "IMPACT-FREE pilot (envelope v1)"})
+                    "label": "IMPACT-FREE pilot (envelope v1)"},
+            session=session)
         result = adapter.submit_order(order)
         # CL-276 (2026-10-15): the row carries what its realised cost needs —
         # the strategy, the side, the quote at submission and the fill, read

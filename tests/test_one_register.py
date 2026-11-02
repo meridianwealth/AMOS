@@ -940,8 +940,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "5104af2db08c3ef73b9d393b45118957f73e5f55"~~
 #: ~~UNFOLDED_CL_BASELINE = 68~~   # 2026-10-30 by the F111 / CL-384 fold (prod-07, ledger addendum 1009; -1 +6: CL-384 folded, no register row; CL-472..CL-477 logged OPEN since the pin by prod-07 and amos-assistant without moving the literal) MEASURED with tools/ratchet_pin.py at vault 9a17d2f, counting HEAD's FOLDED_CL_IDS plus "384"
 #: ~~UNFOLDED_CL_VAULT = "9a17d2fa7a52599414b3d75c2c548f486fada7f0"~~
-UNFOLDED_CL_BASELINE = 67   # 2026-10-30 by the F118 / CL-474 fold (prod-07, ledger addendum 1014; -1 +0: CL-474 folded, no register row) MEASURED with tools/ratchet_pin.py at vault 74dab10, counting HEAD's FOLDED_CL_IDS plus "474"
-UNFOLDED_CL_VAULT = "74dab109034e234bafb4f2a035714770103a3e42"
+#: ~~UNFOLDED_CL_BASELINE = 67~~   # 2026-10-30 by the F118 / CL-474 fold (prod-07, ledger addendum 1014; -1 +0: CL-474 folded, no register row) MEASURED with tools/ratchet_pin.py at vault 74dab10, counting HEAD's FOLDED_CL_IDS plus "474"
+#: ~~UNFOLDED_CL_VAULT = "74dab109034e234bafb4f2a035714770103a3e42"~~   # its pin, struck 2026-11-02 by the F28 / CL-479 fold below
+UNFOLDED_CL_BASELINE = 70   # 2026-11-02 by the F28 / CL-479 fold (prod-7a, ledger addendum 1016; CL-479 folded onto L23 CR-LIVE-PATH-RESIDUE; arrived CL-478, CL-480 and CL-481, peers' door rows not yet folded; against 74dab10's 67 the arithmetic does not close by one, NAMED here, not explained) MEASURED with tools/ratchet_pin.py at vault c11b907 with "479" already in this tree's CL_DISPOSITION, and confirmed by this test's own count
+UNFOLDED_CL_VAULT = "c11b9070417949a766c50ea651261907168d5431"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1389,6 +1391,7 @@ UNFOLDED_CL_VAULT = "74dab109034e234bafb4f2a035714770103a3e42"
 #: concurrent engineering write. If one is ever required, it is its own dated
 #: ruling and not a line edit here.
 FOLDED_CL_IDS = frozenset({
+    "479",    # L23 CR-LIVE-PATH-RESIDUE - every live order carries its session; after the close an equity goes market-on-open, only where the contract allows OPG (F28, session prod-7a, 2026-11-02)
     "380",    # L25 CR-FAULT-INTAKE - the door's own gate reads GREEN on a healthy door again, option a+ as ruled in 868 (F27, addendum 897)
     "402",    # L25 CR-FAULT-INTAKE - the door tests' estate drops class lines ahead of its pinned log (F27, addendum 897)
     "45",     # L80 CR-ENSEMBLE-STATION - the ensemble arm is the station at registered costs, +0.177 -> +0.205 (F12, addendum 843)

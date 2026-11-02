@@ -1135,7 +1135,23 @@ def surface() -> tuple:
 #: gap (CL-398). The module is reached from `cost_registry.resolve`; it adds
 #: a component, it decides nothing. No decline changes.
 #: ~~VERIFIED_ON = "2026-10-23"~~ (struck 2026-10-26 by the note above)
-VERIFIED_ON = "2026-10-26"
+#:
+#: **2026-11-02 — `execution/order_session.py` arrived (F28 / CL-479,
+#: session prod-7a, addendum 1016). HARVEST NIL, re-read:** both harnesses
+#: were searched for a session, an auction, market-on, time in force, tif,
+#: after-hours, trading hours, overnight, a market open or close and a closed
+#: venue, and every hit was read in context. Only J1-1 turns on an order and a
+#: session. It stays DECLINED: its oracle fails only when an order is SENT
+#: while the session is shut, and no scenario in either harness places an
+#: order (#54), which this module does not change. The module is reached only
+#: at the live order edge (`runtime/live_bot.py`, `scripts/t2_live_run.py`),
+#: never by the pipeline the harnesses drive. **One contradiction is named,
+#: not resolved here** (R4 clause a): J1-1 reads ANY order sent while shut as
+#: the failure, while R-CL479-1 sends a market-on-open order while shut that
+#: executes only at the open. It is logged through the fault door; the
+#: scenario's §46.3 route is not taken in this build. No decline changes.
+#: ~~VERIFIED_ON = "2026-10-26"~~ (struck 2026-11-02 by the note above)
+VERIFIED_ON = "2026-11-02"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -1269,6 +1285,7 @@ VERIFIED_SURFACE = (
     "execution/live_route.py",
     "execution/maker_fill_replay.py",
     "execution/market_data_only.py",  # arrived 2026-10-23 (F105), harvest NIL: paper's feed without order methods; no decline turns on it
+    "execution/order_session.py",   # arrived 2026-11-02, harvest NIL
     #: ═══════ `execution/per_instrument_cost.py` ARRIVES, 2026-10-01 ═══════
     #: One module, from `G09 CP-FABRIC-COST` on Hussain's ruling. Declines
     #: re-read against it by ENUMERATING every absent symbol they name, which is
