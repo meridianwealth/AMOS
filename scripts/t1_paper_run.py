@@ -57,6 +57,36 @@ LOOP_PROGRESS = REPO / "data" / "tester" / "loop_progress.jsonl"
 VENUE_BY_CLASS = {"crypto": "kraken", "equity": "ibkr", "fx": "ibkr"}
 
 
+_CONSUMED_INDEX = None
+
+
+def _record_consumed(inst, interval, spec, series, start_after, on) -> None:
+    """F16 / CL-480: the forward stage's FIRST-CONSUMED record. Each forward
+    bar's value as this step first saw it, the previous bar of the same
+    vintage, and whether R-TB-4's trusted prefix covered it — RECORDED, not
+    enforced (enforcing it is CL-482). Read by `holder_restatement.measure`
+    each tester cycle. The store index is read once per run. Never raises:
+    the record must not stop a paper step."""
+    global _CONSUMED_INDEX
+    try:
+        from adaptive_apex.testing import holder_restatement as _hr
+        path = REPO / _hr.STORE_CONSUMED
+        if _CONSUMED_INDEX is None:
+            _CONSUMED_INDEX = _hr.consumed_index(path)
+        symbol = (spec or {}).get("symbol") or inst
+        try:
+            from adaptive_apex.series import trusted_series as _tsx
+            trusted = _tsx.trusted_reading(series, symbol, interval).trusted
+        except Exception:                                   # noqa: BLE001
+            trusted = None
+        _hr.record_consumed(path, _CONSUMED_INDEX, _hr.series_key(symbol, interval),
+                            series, start_after=start_after, trusted=trusted,
+                            consumed_on=on)
+    except Exception as exc:                                # noqa: BLE001
+        print(f"consumed record skipped for {inst}: "
+              f"{type(exc).__name__}: {str(exc)[:100]}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetched-on", required=True)
@@ -149,6 +179,10 @@ def main() -> None:
                 continue
             _cls, cost_side, series = access
             key = leg_key(sid, inst, legs)
+            # F16 / CL-480: record what this step consumes BEFORE it steps
+            # (`_record_consumed` above; guarded, never stops the step).
+            _record_consumed(inst, interval, spec, series, s["verified_on"],
+                             args.fetched_on)
             # paper life begins at ADMISSION (verified_on) — history is
             # the backtest, already judged; replaying it here would write
             # reconstructed trades into a decision-time store (addendum

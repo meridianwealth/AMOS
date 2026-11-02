@@ -823,6 +823,12 @@ CL_DISPOSITION: dict = {
     # vocabulary, and the live lifecycle's unfilled-entry transition (addendum 613).
     "08": "CR-FORWARD-EXPOSURE",
     "63": "CR-FORWARD-EXPOSURE",
+    # CL-480 (2026-11-02, session prod-e0, F16; RULED by Hussain, R-CL480-1
+    # addendum 1021 and R-CL480-2 addendum 1023, built under addendum 1025):
+    # the forward stage records what each holder leg first consumed and reads
+    # every holder against today's cache in shadow (`holder_restatement`),
+    # never re-judged; T0's window is CL-490, a ruling.
+    "480": "CR-FORWARD-EXPOSURE",
     # CL-116 attaches to L12, the row that named it as open work (a): the
     # order-race classifier, fixed as its own CHECK-repair act (addendum 625).
     "116": "CR-FORWARD-EXPOSURE",

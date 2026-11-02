@@ -352,6 +352,19 @@ def one_cycle(on: str, recorded_at: Optional[str] = None) -> dict:
     except Exception as exc:                                   # noqa: BLE001
         row["proxy_fidelity"] = {"error": f"{type(exc).__name__}: "
                                           f"{str(exc)[:200]}"}
+    # F16 (2026-11-02, fault CL-480): the holder restatement reading, SHADOW.
+    # Every registered holder leg's forward record (first-consumed returns,
+    # every recorded T0 signal) against today's cache, and its history anchor
+    # located by year (`adaptive_apex/testing/holder_restatement.py`). Written
+    # to `data/tester/holder_restatements.jsonl` only when a reading changes;
+    # decides nothing (ruling 643 (1): a pass's later life is the forward
+    # stage's monitoring). Guarded: the shadow never breaks the cycle.
+    try:
+        from adaptive_apex.testing.holder_restatement import measure as _hr_measure
+        row["holder_restatement"] = _hr_measure(str(REPO), on)
+    except Exception as exc:                                   # noqa: BLE001
+        row["holder_restatement"] = {"error": f"{type(exc).__name__}: "
+                                              f"{str(exc)[:200]}"}
     # F14: stamped before the row is written, so a stamp failure can be
     # carried ON the row rather than discovered nowhere.
     if recorded_at:

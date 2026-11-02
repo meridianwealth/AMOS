@@ -93903,3 +93903,60 @@ LEFTOVERS: the creation funnel reads FLOWING on hold passes and the milestone re
 
 RULINGS: CL-481 RULED by Hussain, *"yes for cl 481"* (option A: the 34 hold passes stay in paper as the forward test; R-CL481-1 accepted with it; prod-8a's F15 proceeds to its close); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 1025 — F16 CL-480 FOLDED onto `CR-FORWARD-EXPOSURE` (L12): the forward stage now sees a vendor restatement of a held strategy's series. Each paper step records the value it FIRST consumed for every forward bar, with R-TB-4's trusted flag at that moment, and every tester cycle reads every holder leg against today's cache in shadow — INTACT, RESTATED_REPRODUCED, DIVERGED or UNMEASURED, with the cause — anchored by R-CL480-2 and never re-judged by R-CL480-1. It decides nothing. T0's verdict window is raised as its own ruling row, CL-490 (session adaptive-apex-oneclick-prod-e0; 2026-11-02)
+
+**Handed.** Hussain handed F16-PAPER-AND-FORWARD-EVIDENCE to this session ("Take cluster F16-PAPER-AND-FORWARD-EVIDENCE"), recorded by amos-assistant as F16#2. Its one open row was CL-480 (CL-08 and CL-63 were folded under addendum 613). The claim was refused while CL-480's cell read Needs a ruling YES, so this session researched the two rulings, routed them to amos-assistant and held the build in its scratchpad. Hussain ruled both "yes": R-CL480-1 in addendum 1021, R-CL480-2 in addendum 1023, and the cell was written by `tools/record_ruling.py` (vault 222c565). The claim then cleared, with no ruling check bypassed.
+
+**The gap (R3).**
+- The tester side could not see a restatement. T0 parity re-checks only the last 30 recorded signals (`adaptive_apex/testing/t0_parity.py`: `REVISION_WINDOW = 30`), whose R1 basis reads *"vendor restatements land within days"*. T1 marks each bar once, at first sight. Nothing on the tester side read F29's fingerprints, and every pass judged before F29 reads UNRECORDED by addendum 761's ruling.
+- Measured on the live stores (evidence@b1157d19d6fc):
+  - ATEYY.US was BACK_ADJUSTED through all 26 years on 2026-10-27 (6,316 to 6,270 bars, 46 gone from inside the span) and AGAIN on 2026-10-31. The row names one.
+  - The tester registry holds 49 strategies, 2 void, so 47 legs: the 13 original passes plus 34 HOLD passes admitted 2026-10-29.
+  - 0 of 57 pass rows in `data/loop_state/bg_passes.jsonl` carry a `data` block, the 34 HOLD rows judged after F29 included (CL-484).
+  - Recomputing every recorded T0 signal on today's cache: S-BG-7685 (CHFZAR) flips twice, once OUTSIDE the last 30 recorded; S-BG-7669 (CHFSGD) twice, inside.
+  - Replaying T1 read-only on today's cache against the first-sighting equity in `data/tester/t1_state.jsonl`: 4 of the 13 pre-HOLD legs and HOLD-BTC-USD.CC-1d do NOT reproduce (worst interval 2.02% of log return, S-BG-7685). ATEYY's 0.73% miss carries no signal flip. The cause is mostly the incomplete newest bar the tester consumes (CL-482), not a restatement.
+- **What the mechanism does that no check requires:** it keeps the first-consumed vintage of every forward bar as a record that is never rewritten. A forward result can then always be compared with the bytes it was decided on, whatever the vendor serves later (Stark & Croushore: evaluation on latest-available data looks *"deceptively"* better). It also attributes each divergence to an incomplete bar or a restatement from the trusted flag recorded at consumption, so the cause is read from the record and never inferred later.
+
+**Rulings.**
+- **R-CL480-1, RULED (addendum 1021):** a restated holder is not re-judged on the new bytes (643 (1) and 642 applied). It is watched forward, by this reading, record only.
+- **R-CL480-2, RULED (addendum 1023):** holders judged before F29 are anchored in the TESTER's reading record to the oldest admissible vintage record, basis named on every row. The judged row is never rewritten.
+- **RAISED, HALT class, not taken — CL-490:** whether T0's verdict window covers every recorded forward signal. The options are (a) keep 30, (b) every recorded signal after CL-482 lands, (c) a dated span. Recommended (b). Widening it now would fail parity on provisional-bar flips that are not restatements. Logged through the door, Needs a ruling YES, in F16.
+
+**Built.**
+- `adaptive_apex/testing/holder_restatement.py` (new):
+  - `record_consumed` appends each NEW forward bar once to the consumed-bars record under the tester data folder (written on the first paper step on this code): its value, the previous bar of the same vintage, and R-TB-4's trusted flag. A known date is never recorded twice.
+  - `compare_consumed` compares RETURNS within the rounding bound of four prints (`return_tolerance`, from the series' own printed decimals), so a whole-history re-scale is reproduced, not diverged.
+  - `recorded_flips` re-checks EVERY recorded T0 signal in shadow. T0's own verdict is untouched.
+  - `anchor_for` takes JUDGED, then VINTAGE_AT_JUDGEMENT, then EARLIEST_RECORDED, only from admissible vintage rows: vendor, file and observed_at present, observed on or before the run day, and spanning to within `ANCHOR_SPAN_SLACK_DAYS` (31, a priori) of admission. This keeps planted rows and pre-sample blocks out (CL-483).
+  - `history_change` locates a change by year through `series/fingerprint.py`.
+  - `flip_causes` reads each flip's cause from the trusted flag.
+  - `measure` writes the readings record beside it only when a reading changes. Every reading's `forward.basis` names what it stood on: "recorded signals ONLY ... returns are UNMEASURED" until a consumed bar exists.
+- `scripts/t1_paper_run.py`: `_record_consumed` is called before each step, guarded so it never stops a step. Insert-only, 34 lines.
+- `scripts/loop_tester.py` `one_cycle`: `row["holder_restatement"]` is taken guarded before the F14 stamp. Insert-only, 13 lines.
+- New: `tests/test_f16_holder_restatement.py` (21 tests); `scripts/mc_f16_holder_restatement.py`; `research/R-F16-holder-restatement.md`; `artifacts/mc_f16_holder_restatement_2026-11-02.json`.
+- Shared: `adaptive_apex/governance/id_registry.py` (`"480"`), `tests/test_one_register.py` (the pin and `FOLDED_CL_IDS`), and the door's CL-490 lines in `tools/fold_clusters.py` and `adaptive_apex/health/benchmark.py`. Vault 5b9d62a: CL-480's Status cell and the CL-490 row.
+
+**Break test, measurement and simulation.**
+- **The literature** (note §Research): Stark & Croushore 2002 (A), real-time vintages are the honest basis for evaluating a decision; Dwork et al. 2015 (A), a re-read holdout overfits, which is why nothing is re-judged; EODHD (B), the provisional 24/7 last bar and the whole-history dividend re-scale. Arguing the other way (A): Ljungqvist, Malloy & Marston 2009, the newer vintage may be the truer one. The build records both vintages and chooses neither.
+- **The gate** (`scripts/mc_f16_holder_restatement.py`, R24 fixed seeds 16 and 480; 320 worlds a seed, eight kinds, 60 fetches each, the shipped functions):
+  - Design 1 was RED. I4 failed on fresh seed 20261102 (0.946), because a flip carried no cause; that was a module defect, fixed by `flip_causes`. Plant P1 read GREEN because the oracle shared the patched attribute; that was a gate defect, fixed by `_SHIPPED` and `_as_shipped`. The criterion was not touched.
+  - Design 2 is GREEN on 16, 480 and a NEW fresh seed 2026110202: A3 TPR 0.991 to 1.0, FPR 0.0 to 0.005; anchor TPR 1.0, FPR 0.0; W6 incomplete-share 1.0. All 5 plants are RED and the run is deterministic.
+  - The residual 0.005 comes from coarse-print worlds (prices 0.93 and 2.1 at 2 decimals), two orders of magnitude outside the live estate's coarsest tick (ABBN.SW, 1.4 bp).
+- **The live reading** (read-only, design 2, 2.5 s): INTACT 37, RESTATED_REPRODUCED 8, DIVERGED 2 (S-BG-7669, S-BG-7685, by recorded-signal flips), UNMEASURED 0. Anchors: 13 EARLIEST_RECORDED, 34 VINTAGE_AT_JUDGEMENT, 0 JUDGED (CL-484).
+- **Adoption checks:** no reused holdout, nothing re-scored; no hindsight labels, both constants a priori and stated; no small-N pooling; no uncounted trials, nothing is selected; no cost enters; no settled ruling re-opened; no duplicate (`fingerprint.py` reused; `scripts/restated_trials.py` is the creation side's reader, this is the forward stage's).
+- **A slip, recorded.** A dry run of the wiring script with a failed path substitution patched the LIVE `scripts/t1_paper_run.py` and `scripts/loop_tester.py` for about a minute on 2026-11-02. This session reversed exactly its own insertions; `git diff` was empty and both files were byte-identical to HEAD. The script now refuses to run without an explicit root.
+
+**Suite.** Before any edit, at HEAD 760a4ae2 (`-n 16`): 11,222 collected, 11,204 passed, 9 failed, 1 error, 8 skipped. Re-run alone on the clean tree, three stayed red: `test_health_loop_stages` (the backup's `runs.jsonl` reads ambiguous), `test_r24_proposal_legs` (ten peers' notes short a leg; this note conforms) and `test_band_bound_is_declared`. The rest pass alone. After: After, on this shared tree with the fold applied (`-n 16`): 11,358 collected, 11,343 passed, 7 failed, 8 skipped, 0 errors. The 136 new tests are peers' plus this build's 21. Of the 7: the three baseline reds above, unchanged; `test_health_nightly_smoke` (the baseline timeout); `test_l_metamorphic`'s between-builds test, which passes when re-run alone; `test_register_schema_conformance`, which names prod-f7's uncommitted row L96 (CR-JUDGE-FILL), not this build's; and `test_one_register`'s planted-fault test. That last one reads this tree's mix of prod-f7's uncommitted pin (71 at b590747) with this build's "480": measured, the two folds together pin 71 at vault 5b9d62a. This build's own pin, 72 at 5b9d62a on HEAD's dispositions plus "480", is committed and checked at HEAD after landing. No failure reads a file this build changed.
+
+LEFTOVERS: T0's verdict window over every recorded forward signal, raised to Hussain with a recommendation — `CL-490`
+LEFTOVERS: the tester consumes the incomplete newest bar R-TB-4 excludes, so 24/7 and fx holders will read DIVERGED with cause INCOMPLETE_AT_CONSUMPTION on most days until it lands — `CL-482`
+LEFTOVERS: the vintage ledgers carry planted rows, pre-sample blocks and ledgers for symbols with no cache file — the anchor filters them — `CL-483`
+LEFTOVERS: the premium route's passes carry no judged bytes, so no holder reads JUDGED today — `CL-484`
+LEFTOVERS: holders anchored EARLIEST_RECORDED stand on the ledger's first row (2026-10-16/17), not the bytes they were judged on, and every row names that basis — `LIMIT — R-CL480-2 as ruled`
+LEFTOVERS: the forward returns of bars consumed before the record began are unmeasured, and every reading's forward basis says so — `LIMIT — nothing recorded them`
+LEFTOVERS: year-level location cannot tell a deletion inside the span from a re-scale — `LIMIT — fingerprint's year granularity, addendum 761`
+LEFTOVERS: a DIVERGED holder is recorded and acted on by nothing — `LIMIT — by ruling, the forward judge's and Hussain's`
+
+RULINGS: R-CL480-1 RULED (addendum 1021) and R-CL480-2 RULED (addendum 1023), built as ruled; CL-490 RAISED for Hussain (HALT class), recommendation (b) after CL-482.
+FILES: adaptive_apex/testing/holder_restatement.py (new); scripts/t1_paper_run.py; scripts/loop_tester.py; adaptive_apex/governance/id_registry.py; adaptive_apex/health/benchmark.py; tools/fold_clusters.py; tests/test_f16_holder_restatement.py (new); tests/test_one_register.py; scripts/mc_f16_holder_restatement.py (new); research/R-F16-holder-restatement.md (new); artifacts/mc_f16_holder_restatement_2026-11-02.json (new); CLAUDE.md; vault 05-build/open-items.md (5b9d62a).
