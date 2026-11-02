@@ -954,8 +954,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "5b9d62af321a5b0bdb5120ea5486cb7b1a3ff677"~~   # its pin, struck 2026-11-02 by the F07 second fold below
 #: ~~UNFOLDED_CL_BASELINE = 71~~   # 2026-11-02 by the F07 second fold (prod-2f, ledger addendum 1027; -2 +1: CL-475 and CL-488 folded onto L95 CR-HUNT-ALLOCATOR-LEARNER, CL-491 logged since the pin) MEASURED with id_registry.measure_pin at vault 82079fc with "475" and "488" added to repo HEAD's CL_DISPOSITION (not the working copy's, which carries prod-f7's uncommitted "476")
 #: ~~UNFOLDED_CL_VAULT = "82079fcc7124a8adc423f87f81668917cd1f6c6d"~~   # its pin, struck 2026-11-02 by the F01 / CL-476 fold below
-UNFOLDED_CL_BASELINE = 70   # 2026-11-02 by the F01 / CL-476 fold (prod-f7, ledger addendum 1022; -1 +0: CL-476 folded onto L96 CR-JUDGE-FILL, nothing logged since the pin) MEASURED with tools/ratchet_pin.py at vault c980c7f with "476" in this tree's CL_DISPOSITION, and the arithmetic closes
-UNFOLDED_CL_VAULT = "c980c7fb56bcce825168664e6c2c6bc28a1fb722"
+#: ~~UNFOLDED_CL_BASELINE = 70~~   # 2026-11-02 by the F01 / CL-476 fold (prod-f7, ledger addendum 1022; -1 +0: CL-476 folded onto L96 CR-JUDGE-FILL, nothing logged since the pin) MEASURED with tools/ratchet_pin.py at vault c980c7f with "476" in this tree's CL_DISPOSITION, and the arithmetic closes
+#: ~~UNFOLDED_CL_VAULT = "c980c7fb56bcce825168664e6c2c6bc28a1fb722"~~   # its pin, struck 2026-11-02 by the F28 / R-CL479-2 fold below
+UNFOLDED_CL_BASELINE = 73   # 2026-11-02 by the F28 / R-CL479-2 fold (prod-7a, ledger addendum 1031; -3 +6: CL-492, CL-493 and CL-497 logged and folded onto L23 CR-LIVE-PATH-RESIDUE in the same window, net zero; CL-494, CL-495 and CL-496 logged OPEN by peers since the pin) MEASURED with tools/ratchet_pin.py at vault a4c5979 with "492", "493" and "497" in this tree's CL_DISPOSITION, and the arithmetic closes
+UNFOLDED_CL_VAULT = "a4c59794d183389cdc2088d899b330e9d2731369"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1414,6 +1416,9 @@ FOLDED_CL_IDS = frozenset({
     "475",    # L95 CR-HUNT-ALLOCATOR-LEARNER - no worker pool; an intraday instrument whose arm is spent is not prepared, the gate record carried (F07, R-CL475-1, addendum 1027)
     "488",    # L95 CR-HUNT-ALLOCATOR-LEARNER - the budget is DAILY at the daily arms' capacity from the live arm table, per day, never per sweep (F07, R-CL475-1, addendum 1027)
     "479",    # L23 CR-LIVE-PATH-RESIDUE - every live order carries its session; after the close an equity goes market-on-open, only where the contract allows OPG (F28, session prod-7a, 2026-11-02)
+    "492",    # L23 CR-LIVE-PATH-RESIDUE - the lifecycle reads IBKR's INACTIVE as ended unfilled (F28, prod-7a, R-CL479-2, 2026-11-02)
+    "493",    # L23 CR-LIVE-PATH-RESIDUE - the T2 runner re-reads and settles a queued order (F28, prod-7a, R-CL479-2, 2026-11-02)
+    "497",    # L23 CR-LIVE-PATH-RESIDUE - a settled market-on-open fill is benchmarked at its own print (F28, prod-7a, 2026-11-02)
     "380",    # L25 CR-FAULT-INTAKE - the door's own gate reads GREEN on a healthy door again, option a+ as ruled in 868 (F27, addendum 897)
     "402",    # L25 CR-FAULT-INTAKE - the door tests' estate drops class lines ahead of its pinned log (F27, addendum 897)
     "45",     # L80 CR-ENSEMBLE-STATION - the ensemble arm is the station at registered costs, +0.177 -> +0.205 (F12, addendum 843)

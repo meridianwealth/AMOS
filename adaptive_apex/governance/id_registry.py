@@ -1730,6 +1730,13 @@ CL_DISPOSITION: dict = {
     # after the close goes to the next opening auction as market-on-open,
     # only where the contract's own rules allow it. R-CL479-1 provisional.
     "479": "CR-LIVE-PATH-RESIDUE",
+    # F28 again (session prod-7a, 2026-11-02, addendum 1031), under R-CL479-2
+    # (addendum 1028): CL-492, the lifecycle reads IBKR's INACTIVE as ended
+    # unfilled; CL-493, the T2 runner re-reads a queued order and settles it;
+    # CL-497, a settled market-on-open fill is benchmarked at its own print.
+    "492": "CR-LIVE-PATH-RESIDUE",
+    "493": "CR-LIVE-PATH-RESIDUE",
+    "497": "CR-LIVE-PATH-RESIDUE",
     # F73 (L63 CR-KILL-SWITCH-READING, 2026-10-14). CL-230 - a missing
     # GLOBAL kill-switch file reads STOPPED, a missing scoped file never
     # fired (ruled by Hussain, note under addendum 665). CL-252 - a

@@ -94189,3 +94189,89 @@ RULINGS: CL-485 RULED by Hussain, *"yes and log that fault as well"* (option b, 
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
 
 *Dated correction, 2026-11-02 (session amos-assistant, same day):* the Reading above names the side finding's owner as the research folder's run_specifications; the shipped `_wilder_rsi` lives in `scripts/run_specifications.py` (line 1333 at HEAD 38e0c433) and that is the owner module of the door row. Nothing else in the addendum changes.
+
+## Addendum 1031 — F28 CL-479 BUILT under R-CL479-2 (ruled in addendum 1028), and CL-492, CL-493 and CL-497 FIXED and FOLDED onto L23 CR-LIVE-PATH-RESIDUE: an unpriced after-close order to an opening auction goes only within a 10% size cap of the expected auction, else it is REFUSED with every figure named, journaled and re-decided at the next tick; the live bot reads IBKR's INACTIVE as an order that ended unfilled; the T2 runner re-reads a queued order after its fill wait and records its fill or its miss, an auction fill benchmarked at its own print; the pre-registered close-safety gate is GREEN on all seven worlds, with every plant caught (session adaptive-apex-oneclick-prod-7a; 2026-11-02)
+
+**Authority.** CL-479 RULED by Hussain, *"yes"* (R-CL479-2, addendum 1028, cell recorded by amos-assistant at vault b1b5f73). The two defects were logged through the fault door on his word, as CL-492 and CL-493 (vault bb99dc7, repo c6830725), each citing 1028 items ii and iii, with needs_ruling no. The claim was taken at d5c601a, researched at 1b693a54; every surface file was unchanged since.
+
+**The gap, named (R3).** Three things were missing:
+- **No size bound on an auction order.** `order_session.resolve` sent an after-close equity order to the next opening auction as an unpriced market-on-open order at any size, so a thin auction could take an order as large as itself.
+- **INACTIVE was never read as an end.** `live_lifecycle.TERMINAL_UNFILLED` omitted INACTIVE, which the IBKR adapter maps as final, so an entry the broker ended INACTIVE kept the bot in ENTRY_SUBMITTED.
+- **A queued order's outcome was never read.** `t2_live_run` waited 30 s for a fill and never re-read the order, so a queued market-on-open fill was never recorded.
+
+**What the mechanism does that the check does not require:**
+- it reads the daily traded value from data, the 252 days strictly before the send date, through the unit-checking `impact_estimate.daily_notional` and the shared reader;
+- it takes a measured auction share over the assumption where one exists;
+- it refuses an auction order whose size cannot be read, rather than sending it on a guess;
+- it puts the figures on the session reason, so every order and intent records them;
+- it journals each refusal once per change of reason;
+- it settles under the venue account's lock and never rewrites an order row;
+- the cost reader counts each order once.
+
+**Built:**
+1. `adaptive_apex/execution/auction_capacity.py` (new): `resolve` (the session, then the cap), `auction_room`, `cap_session`, `notional_gbp`.
+   - `AUCTION_CAP` is 0.10, as ruled.
+   - The auction shares are assumed per calendar: LSE 1.3%, as ruled; US 1.0%, the pre-registered gate's figure, which is tighter.
+   - `MEASURED_AUCTION_SHARE` is empty today.
+   - `TO_GBP`: LSE prices are in pence; USD converts at 1.30, a priori.
+   - `ADV_WINDOW` is 252 days and `ADV_MIN_DAYS` is 60, both a priori.
+   - A memo keyed by symbol, date and the file's size and mtime spares a bot ticking through a closed market a re-read every tick.
+2. `adaptive_apex/runtime/live_bot.py`: the session is sized from the event's price, and a refusal is journaled as a `DECISION` row with event `order_session_refused`, before the token is consumed.
+3. `adaptive_apex/runtime/live_lifecycle.py`: `TERMINAL_UNFILLED` reads INACTIVE (CL-492).
+4. `scripts/t2_live_run.py`: the order edge sizes through `auction_capacity.resolve`. `_fill_block` is shared by the wait and the re-read. `_unsettled`, `_settle_held` and `_settle_queued` re-read in live mode only and append one settlement row (FILLED or MISS) per order whose outcome the venue knows. The status file carries `live_settlement` (CL-493).
+5. `adaptive_apex/testing/exchange_rate_wire.py`: `fold_settlements`, called first by `live_costs`, replaces an order row's fill with its settlement's, and keeps an orphan settlement.
+6. `scripts/mc_cl479_close_safety.py` (new), `scripts/measure_cl479_gap_condition.py` (new), `tests/test_cl479_close_safety.py` (new); `research/R-CL479-equity-order-session.md` sections 9 to 12; `adaptive_apex/scenarios/decline_staleness.py` (the new module re-read against the 35 live declines, HARVEST NIL).
+
+**Data act.** `SGLN.LSE`'s daily OHLCV was fetched through the data door (`market_data.get_daily_ohlcv`, 3,907 rows to 2026-10-30) because the cache held none, so SGLN's auction could not be sized. Its room is GBP 30,835.
+
+**Gate.** `scripts/mc_cl479_close_safety.py`, pre-registered in its docstring before the first run.
+- **Before the build:** RED on W1 (ISUS at GBP 5,000 into GBP 413 of room), W2 and W3.
+- **After it:** GREEN on W1 to W7, and all seven plants RED (caught).
+- **The amendment, recorded before the build in the docstring and in note section 12:** W2 now drives the shipped re-read at the next cycle. It also checks two ruled outcomes: an INACTIVE miss with the venue's word, and a still-held order writing nothing. One plant was added ("the re-read never runs"). No invariant was loosened.
+- W7 measured a capped-limit miss rate on ISUS of 22.1%, 5.9% and 0.7% of days at caps of 0.5%, 1% and 2%.
+
+**The live order path, before and after** (note section 12 carries the full table):
+- ISUS at GBP 25 after the close: MKT OPG before, and MKT OPG within the cap (GBP 25.00 of GBP 413.14) after.
+- ISUS at GBP 5,000 after the close: MKT OPG unbounded before, REFUSED and journaled after.
+- SGLN at GBP 25: MKT OPG before and after.
+- An auction order with no readable price: MKT OPG before, REFUSED after.
+- An IBKR entry ended INACTIVE: stuck for ever before, ended unfilled after two reads after.
+- A T2 order filled at the open: never costed before, settled and costed once after.
+- In-session orders, FX, crypto, Kraken and the OTC ADRs: unchanged.
+
+**Measured** (D; `scripts/measure_cl479_gap_condition.py`, read-only, re-run at landing): it reproduces sections 9 and 10.
+- Largest |t| of the 35 pre-registered looks: 1.43.
+- Gap fade: ISUS −20 bps (t −3.06), ATEYY −40 bps (t −5.03), AIQUY −50 bps (t −3.51).
+
+**Found while writing, fixed in this diff (CL-497).** As first committed, a settled market-on-open fill was benchmarked at the quote recorded before the close, so the overnight move would have read as execution cost. That contradicts the cost owner's own rule (`exchange_rate_wire.realised_fill_cost`: *"Delay and opportunity are NOT in it"*). The fix:
+- the settlement row of an auction order is benchmarked at the cross's own print, so its cost is its fee;
+- the pre-close quote is kept as `submission_reference_px` and not charged;
+- `fold_settlements` carries the settlement's benchmark;
+- an in-session order settled late keeps its submission quote (the twin).
+
+It was logged FIXED through the door per the leftovers rule.
+
+**Commits:**
+- repo: 31e98fc1 (the build), ea5ccea2 (CL-497's fix), c6830725 and b5bb72ea (door rows);
+- vault: bb99dc7 and 24177ac (door rows), a4c5979 (the four disposition cells: CL-492, CL-493 and CL-497 FOLDED, and CL-479's dated note of the R-CL479-2 build).
+
+**Ratchet.** `UNFOLDED_CL_BASELINE` goes from 70 to 73 at vault a4c5979 (`tools/ratchet_pin.py`). CL-492, CL-493 and CL-497 were logged and folded in the window (net zero); CL-494 to CL-496 arrived from peers. The arithmetic closes.
+
+**Tests.**
+- `tests/test_cl479_close_safety.py`: 18 collected, 18 passed.
+- The 35 test files importing a changed module: 677 passed at the build; the cost readers' files after the fix, 333 passed.
+- `tests/test_decline_staleness.py`: 8 passed. `tests/test_one_register.py`, `tests/test_fault_intake.py` and `tests/test_health_benchmark.py`: 197 passed.
+- Full suite at the build (parallel, with `tests/test_l_metamorphic.py` deselected): 11,385 collected, 11,374 passed, 3 failed, 8 skipped. The three failures, none of which imports a changed module:
+  - `tests/test_band_bound_is_declared.py`, a declared live-state test on the per-instrument cost store's spread samples;
+  - `tests/test_health_loop_stages.py`, a declared live-state test, now seeing the new backup store's runs file;
+  - `tests/test_r24_proposal_legs.py`, ten other sessions' research notes, not this one.
+
+LEFTOVERS: a settled auction fill was costed against the quote recorded before the close, so delay would have read as execution cost — found writing note section 12 and fixed inside this build's own diff (commit ea5ccea2), logged through the door — `FIXED CL-497`
+LEFTOVERS: T2's refusals of a send are still recorded only in the status file overwritten each run, while the live bot's are journaled — `LIMIT — named in addendum 1028 and note section 12`
+LEFTOVERS: the auction shares are assumptions (ISUS's 1.3% is inferred from a European average) and USD converts at 1.30 a priori — `LIMIT — a measured share replaces the assumption and the cap follows it`
+LEFTOVERS: the capped-limit route for over-cap auction orders is designed and not built — `LIMIT — over-cap sends are refused and recorded until it exists (R-CL479-2 item vi)`
+LEFTOVERS: an earnings or event gap on a held name is a position-risk question — `LIMIT — named as its own candidate row by R-CL479-2 item vii`
+LEFTOVERS: the thin-name gap fade goes to the creation loop as a hypothesis through its own door — `LIMIT — R-CL479-2 item v`
+
+RULINGS: none self-resolved; built under R-CL479-2 (addendum 1028), as ruled.
+FILES: adaptive_apex/execution/auction_capacity.py (new); adaptive_apex/health/benchmark.py and tools/fold_clusters.py (door rows); adaptive_apex/runtime/live_bot.py; adaptive_apex/runtime/live_lifecycle.py; scripts/t2_live_run.py; adaptive_apex/testing/exchange_rate_wire.py; scripts/mc_cl479_close_safety.py (new); scripts/measure_cl479_gap_condition.py (new); tests/test_cl479_close_safety.py (new); research/R-CL479-equity-order-session.md; adaptive_apex/scenarios/decline_staleness.py; adaptive_apex/governance/id_registry.py; tests/test_one_register.py; MILESTONE_LEDGER.md
