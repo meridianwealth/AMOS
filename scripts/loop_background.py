@@ -125,6 +125,7 @@ _PREMIUM = None
 _QUOTA_MEMBER: dict = {}
 BUCKET_RECORD = REPO / "data" / "loop_state" / "bg_bucket_verdicts.jsonl"
 HUNT_PLANS = REPO / "data" / "loop_state" / "bg_hunt_allocation.jsonl"   # R-A: one plan per sweep
+_EFFECT_ORDER: dict = {}     # F07 / CL-24: arm -> family priors, set only once ADOPTED
 
 
 def hunt_plan(queues, run_on):
@@ -170,10 +171,59 @@ def hunt_plan(queues, run_on):
             looks_in_window=float(sum(v["looks"] for v in fold.values())))
     except (GovernorMisuse, Exception) as exc:
         gate = (False, f"density gate unevaluable: {type(exc).__name__}: {exc}"[:160])
+    # F07 / CL-53 + R-CL48-1: the phase's split, decided once per phase
+    # from cumulative per-tier counts, and this sweep's switchback arm.
+    # Guarded: a broken record runs the OPENING split and says so.
+    global _EFFECT_ORDER
+    tier_rec_path = STATE / "bg_tier_rerule.json"
+    try:
+        from adaptive_apex.research import tier_budget as _tb
+        try:
+            _trec = json.loads(tier_rec_path.read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            _trec = {}
+        _sp, _sv, _ = cf.tier_counts(rows)
+        _in_phase = sum(1 for p in plans if p.get("kind") == "plan"
+                        and p.get("phase") == phase)
+        _tp = _tb.phase_plan(_trec, spawned=_sp, survived=_sv, phase=phase,
+                             sweep_in_phase=_in_phase)
+        if _tp["new_decisions"]:
+            _trec["decisions"] = list(_trec.get("decisions", [])) + _tp["new_decisions"]
+            from adaptive_apex.runtime import durable_replace as _dr
+            _dr.write_text(tier_rec_path, json.dumps(_trec, indent=1), encoding="utf-8")
+        _split, _cap_split = _tp["split_in_force"], _tp["run_split"]
+        _tier_block = {"switchback_arm": _tp["switchback_arm"],
+                       "since": _tp["since"], "run_split": _tp["run_split"],
+                       "decision": (_tp["new_decisions"] or [{}])[-1].get("action")}
+    except Exception as exc:                                # noqa: BLE001
+        _split = _cap_split = None
+        _tier_block = {"error": f"{type(exc).__name__}: {exc}"[:200],
+                       "note": "the opening split runs"}
+    # F07 / CL-24: the pooled family prior, computed every sweep and acting
+    # only once its registered criterion reads ADOPTED (D7 Section 3.2).
+    _EFFECT_ORDER = {}
+    try:
+        from adaptive_apex.research import spawn_priors as _spp
+        _reg = next((p["family_prior"]["registered_after_row"] for p in plans
+                     if p.get("kind") == "plan" and isinstance(p.get("family_prior"), dict)
+                     and isinstance(p["family_prior"].get("registered_after_row"), int)),
+                    len(rows))
+        _fpr = _spp.family_prior_reading(rows, registered_after_row=_reg)
+        _fp = _spp.pooled_family_prior(rows)
+        if _fpr["acts"]:
+            _EFFECT_ORDER = _fp["priors"]
+        _family_block = dict(_fpr, basis=_fp["basis"])
+    except Exception as exc:                                # noqa: BLE001
+        _family_block = {"error": f"{type(exc).__name__}: {exc}"[:200],
+                         "acts": False}
     plan = ha.build_plan(progress_rows=rows, cells_by_arm=cells_by_arm,
                          n_effects=len(EFFECTS), tick_ordinal=tick,
                          on=run_on, phase=phase, density_gate=gate,
-                         quota=quota)
+                         quota=quota, split=_split, cap_split=_cap_split,
+                         split_basis="R-CL48-1 decision record (bg_tier_rerule.json)")
+    plan["tier_switchback"] = _tier_block
+    plan["family_prior"] = _family_block
+    plan["progress_rows_at_start"] = len(rows)
     ha.append(HUNT_PLANS, plan)
     cap = {a: v["cells"] for a, v in plan["arms"].items()}
     pending = {(r["family"], r["bucket"]) for r in plan["quota"]["rows"]}
@@ -206,7 +256,10 @@ def hunt_plan(queues, run_on):
         f"{plan['budget_per_sweep']} ({plan['budget_basis'][:60]}); focus "
         f"{plan['focus']}; shadow {plan['shadow']['cells']} cells on "
         f"{plan['shadow']['arms']}; cells/arm {cap}; quota {len(pending)} "
-        f"row(s) (density gate {'ok' if gate[0] else 'REFUSED'})")
+        f"row(s) (density gate {'ok' if gate[0] else 'REFUSED'}); tier split "
+        f"{plan['tier_split']} ({_tier_block.get('decision')}, switchback "
+        f"{_tier_block.get('switchback_arm')}); family prior "
+        f"{_family_block.get('state')}")
     return plan, cap, pending, bucket_of
 
 
@@ -2510,6 +2563,10 @@ def main() -> None:
             "this sweep runs UNCAPPED, as before line 6")
         _plan, _cap_by_arm, _quota_pending, _bucket_of = None, {}, set(), {}
     _run_by_arm, _deferred_by_arm, _quota_spent = {}, {}, []
+    # F07 / CL-53: the plan's per-tier caps, spent by `ha.tier_admit`.
+    _tier_caps = ({a: v.get("tier_cells", {}) for a, v in _plan["arms"].items()}
+                  if _plan else None)
+    _tier_state, _deferred_by_tier = ha.new_tier_state(), {}
     # F15 (CL-74, CL-75): the premium stage for this pass. Guarded.
     global _PREMIUM
     try:
@@ -2573,7 +2630,9 @@ def main() -> None:
                 toll_multiple=toll_multiple, max_trips_yr=max_trips_yr,
                 _bucket_of=_bucket_of, _quota_pending=_quota_pending,
                 _quota_spent=_quota_spent, _run_by_arm=_run_by_arm,
-                _cap_by_arm=_cap_by_arm, _deferred_by_arm=_deferred_by_arm)
+                _cap_by_arm=_cap_by_arm, _deferred_by_arm=_deferred_by_arm,
+                _tier_caps=_tier_caps, _tier_state=_tier_state,
+                _deferred_by_tier=_deferred_by_tier)
             done.add(f"{cell_ctx.sym}|*")
 
     # F15: the bucket verdicts of this pass, and the stage's one line.
@@ -2600,6 +2659,7 @@ def main() -> None:
                 "kind": "sweep_end", "run_on": run_on,
                 "tick_ordinal": _plan["tick_ordinal"], "phase": _plan["phase"],
                 "run_by_arm": _run_by_arm, "deferred_by_arm": _deferred_by_arm,
+                "run_by_tier": _tier_state, "deferred_by_tier": _deferred_by_tier,
                 "quota_spent": _quota_spent,
                 "note": "deferred cells were not marked; they are eligible "
                         "on the next pass"})
@@ -2667,6 +2727,36 @@ def main() -> None:
                        indent=1, sort_keys=True), encoding="utf-8")
         _tier = cf.tier_rerule(cf._jsonl(PROGRESS))
         _tier["run_on"] = run_on
+        # F07 / R-CL48-1: the decision history and the switchback's sweep rows
+        # are CARRIED forward (this file is rewritten each sweep), and this
+        # sweep's row is added while a switchback runs.
+        try:
+            _old = json.loads((STATE / "bg_tier_rerule.json").read_text(encoding="utf-8"))
+        except Exception:                                   # noqa: BLE001
+            _old = {}
+        _tier["decisions"] = list(_old.get("decisions", []))
+        _tier["sweeps"] = list(_old.get("sweeps", []))
+        _tsw = (_plan or {}).get("tier_switchback") or {}
+        if _plan is not None and _tsw.get("switchback_arm"):
+            _new_rows = cf._jsonl(PROGRESS)[int(_plan.get("progress_rows_at_start", 0)):]
+            _ns, _nk, _ = cf.tier_counts(_new_rows)
+            _tier["sweeps"].append({
+                "phase": _plan["phase"], "tick_ordinal": _plan["tick_ordinal"],
+                "since": _tsw.get("since"), "arm": _tsw["switchback_arm"],
+                "run_split": _tsw.get("run_split"),
+                "tries": sum(_ns.values()), "survived": sum(_nk.values()),
+                "by_tier": {"tries": _ns, "survived": _nk}})
+        from adaptive_apex.research import tier_budget as _tb
+        _tier["split_in_force"] = _tb.current_split(_tier["decisions"])
+        _tier["switchback_reading"] = (
+            _tb.assess(**{a: {"tries": sum(int(r.get("tries", 0)) for r in _tier["sweeps"]
+                                           if r.get("arm") == a and r.get("since") == _tsw.get("since")),
+                              "survived": sum(int(r.get("survived", 0)) for r in _tier["sweeps"]
+                                              if r.get("arm") == a and r.get("since") == _tsw.get("since"))}
+                          for a in ("applied", "baseline")})
+            if _tsw.get("since") else
+            {"reading": "NO SPLIT APPLIED",
+             "reason": "the opening split is in force; nothing to assess"})
         from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
         _dr.write_text(STATE / "bg_tier_rerule.json", json.dumps(_tier, indent=1), encoding="utf-8")
         log(f"tier budget (R-CL-14): opening {opening_split_str(_tier)}; "
@@ -2972,6 +3062,9 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                       _bucket_of: dict, _quota_pending: set,
                       _quota_spent: list, _run_by_arm: dict,
                       _cap_by_arm: dict, _deferred_by_arm: dict,
+                      _tier_caps: Optional[dict] = None,
+                      _tier_state: Optional[dict] = None,
+                      _deferred_by_tier: Optional[dict] = None,
                       ) -> Tuple[int, int]:
     """Every cell of ONE prepared instrument: budget, feasibility, toll,
     screen, spawn, pilot, freeze gate, judge.
@@ -3006,7 +3099,13 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
     cost_basis = cell_ctx.cost_basis
     _cost_band = cell_ctx.cost_band
     screening_note = cell_ctx.screening_note
-    for eff_name, family in EFFECTS:
+    # F07 / CL-24: the families' order inside this cell — EFFECTS as before
+    # unless the pooled family prior's registered reading is ADOPTED.
+    _effects = EFFECTS
+    if _EFFECT_ORDER.get(ha.arm_of(sym, hunt_iv)):
+        from adaptive_apex.research.spawn_priors import order_effects as _oe
+        _effects = _oe(EFFECTS, _EFFECT_ORDER[ha.arm_of(sym, hunt_iv)])
+    for eff_name, family in _effects:
         tier = ("known_unknown"
                 if (eff_name == "faber_sma" or eff_name in KU_HYPS)
                 else "known_known")
@@ -3068,6 +3167,17 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                 and _run_by_arm.get(_arm, 0) >= _cap_by_arm.get(_arm, 10 ** 9)):
             _deferred_by_arm[_arm] = _deferred_by_arm.get(_arm, 0) + 1
             continue          # deferred, NOT marked: next pass
+        # F07 / CL-53: R-CL-14's split SPENT — the cell's tier share inside its
+        # arm (R-F07-1 releases the UU share while no UU lane runs). Deferred
+        # the same way: not marked, eligible next pass. Quota cells exempt.
+        if (not _is_quota and _tier_caps is not None and _tier_state is not None
+                and not ha.tier_admit(_tier_state, _arm, tier,
+                                      _tier_caps.get(_arm, {}),
+                                      uu_lane=ha.UU_LANE_IN_LOOP)[0]):
+            if _deferred_by_tier is not None:
+                _deferred_by_tier[f"{_arm}|{tier}"] = (
+                    _deferred_by_tier.get(f"{_arm}|{tier}", 0) + 1)
+            continue          # deferred by its tier share, NOT marked
         _run_by_arm[_arm] = _run_by_arm.get(_arm, 0) + 1
         if _is_quota:
             _quota_pending.discard(_qkey)

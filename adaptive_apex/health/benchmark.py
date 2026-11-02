@@ -1299,6 +1299,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the series clock read the close only; the open column of the same file
     # was on another clock and no reader asked
     "CL-487": "K11",
+    # the budget's live estimator vs the ruled R-A Monte Carlo's
+    # capacity-bound premise
+    "CL-488": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

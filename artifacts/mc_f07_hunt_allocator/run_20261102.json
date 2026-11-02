@@ -1,0 +1,153 @@
+{
+ "plants": {
+  "count_refusals": {
+   "result": {
+    "leave_rate_available": 0.0,
+    "leave_rate_refused_arm": 0.9933333333333333,
+    "ok": false
+   },
+   "target": "I2",
+   "target_red": true
+  },
+  "hindsight": {
+   "result": {
+    "adopt_power_4x": 1.0,
+    "false_adopt_null": 0.425,
+    "ok": false
+   },
+   "target": "I6",
+   "target_red": true
+  },
+  "hold_reserve": {
+   "result": {
+    "none_final_budget": 200.0,
+    "ok": false,
+    "shipped_final_budget": 45.285714285714285,
+    "spend_ratio": 0.3913333333333333
+   },
+   "target": "I3",
+   "target_red": true
+  },
+  "no_bound": {
+   "result": {
+    "baseline_share": 0.5,
+    "false_works": 0.328,
+    "ok": false
+   },
+   "target": "I5",
+   "target_red": true
+  },
+  "no_test": {
+   "result": {
+    "ok": false,
+    "phase_disagreements": 14
+   },
+   "target": "I4",
+   "target_red": true
+  },
+  "split_once": {
+   "result": {
+    "ok": false,
+    "phantom_arms": 30
+   },
+   "target": "I1",
+   "target_red": true
+  }
+ },
+ "seeds": {
+  "20261016": {
+   "I1": {
+    "ok": true,
+    "phantom_arms": 0
+   },
+   "I2": {
+    "leave_rate_available": 0.49666666666666665,
+    "leave_rate_refused_arm": 0.5033333333333333,
+    "ok": true
+   },
+   "I3": {
+    "none_final_budget": 200.0,
+    "ok": true,
+    "shipped_final_budget": 200.0,
+    "spend_ratio": 1.0
+   },
+   "I4": {
+    "ok": true,
+    "phase_disagreements": 0
+   },
+   "I5": {
+    "baseline_share": 0.5,
+    "false_works": 0.007,
+    "ok": true
+   },
+   "I6": {
+    "adopt_power_4x": 1.0,
+    "false_adopt_null": 0.0,
+    "ok": true
+   }
+  },
+  "20261102": {
+   "I1": {
+    "ok": true,
+    "phantom_arms": 0
+   },
+   "I2": {
+    "leave_rate_available": 0.5233333333333333,
+    "leave_rate_refused_arm": 0.4766666666666667,
+    "ok": true
+   },
+   "I3": {
+    "none_final_budget": 200.0,
+    "ok": true,
+    "shipped_final_budget": 200.0,
+    "spend_ratio": 1.0
+   },
+   "I4": {
+    "ok": true,
+    "phase_disagreements": 0
+   },
+   "I5": {
+    "baseline_share": 0.5,
+    "false_works": 0.0055,
+    "ok": true
+   },
+   "I6": {
+    "adopt_power_4x": 1.0,
+    "false_adopt_null": 0.025,
+    "ok": true
+   }
+  },
+  "7": {
+   "I1": {
+    "ok": true,
+    "phantom_arms": 0
+   },
+   "I2": {
+    "leave_rate_available": 0.5066666666666667,
+    "leave_rate_refused_arm": 0.49333333333333335,
+    "ok": true
+   },
+   "I3": {
+    "none_final_budget": 200.0,
+    "ok": true,
+    "shipped_final_budget": 200.0,
+    "spend_ratio": 1.0
+   },
+   "I4": {
+    "ok": true,
+    "phase_disagreements": 0
+   },
+   "I5": {
+    "baseline_share": 0.5,
+    "false_works": 0.0055,
+    "ok": true
+   },
+   "I6": {
+    "adopt_power_4x": 1.0,
+    "false_adopt_null": 0.03333333333333333,
+    "ok": true
+   }
+  }
+ },
+ "verdict": "GREEN"
+}

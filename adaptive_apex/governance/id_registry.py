@@ -2151,6 +2151,16 @@ CL_DISPOSITION: dict = {
     # F118 (2026-10-30, prod-07, addendum 1014, R-CL474-1 ruled in 1010): CL-474 FIXED - one
     # accepted-RED list with clauses, read by the close and the release gate (fe77e606); no register row
     "474": FOLDED_DONE,
+    # F07 (2026-11-02, prod-2f, addendum 1017): L95 CR-HUNT-ALLOCATOR-LEARNER. CL-82 FIXED - the
+    # arm key's interval is the token after the symbol and a refusal is availability, never a
+    # look; CL-53 FIXED - R-CL-14's split spent as per-arm tier caps (R-F07-1 provisional);
+    # CL-48 FOLDED - link 1 built as R-CL48-1 was ruled (764), links 2/4 confirmed (780), link
+    # 3's universe class under F87 (796); CL-24 FOLDED - the link measured inert, its family form
+    # in shadow behind a registered criterion. CL-475 and CL-488 stay OPEN on one ruling.
+    "82": "CR-HUNT-ALLOCATOR-LEARNER",
+    "53": "CR-HUNT-ALLOCATOR-LEARNER",
+    "48": "CR-HUNT-ALLOCATOR-LEARNER",
+    "24": "CR-HUNT-ALLOCATOR-LEARNER",
 }
 
 

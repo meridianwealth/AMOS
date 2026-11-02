@@ -59,6 +59,29 @@ WHAT R-A RULES, AND HOW EACH CLAUSE IS CARRIED HERE
 Every number on the plan carries its measurement or its R1 basis; the
 index and odds bases are copied through verbatim. DETERMINISM: no clock;
 the only randomness is the rotation offset = tick_ordinal % n.
+
+F07 (2026-11-02, CL-82 / CL-53; research/R-F07-hunt-allocator-learner.md)
+  * THE ARM KEY. `arm_of_cell_key` split the head once, so an instrument
+    gate key `SYM@8h@eodhd` read the interval `8h@eodhd`: measured, 15
+    phantom arms carrying 292,630 rows that no queue could ever fund, each
+    real arm's history split across two keys. The interval is now the token
+    after the symbol; a vendor suffix is ignored; an interval outside
+    BARS_PER_DAY reads None (counted on the plan, never an arm).
+  * A LOOK IS A CELL THE BUDGET CHARGED. R-A rules "cost is cells scored";
+    the fold counted every row, data refusals included. A look is now a
+    family cell (`SYM|effect...`) other than a `seeded` credit -- exactly
+    what the loop's cap counter charges -- and an instrument-level refusal
+    is the arm's AVAILABILITY (`refused`), recorded and never a zero-reward
+    pull (sleeping bandits, Kleinberg, Niculescu-Mizil & Sharma 2010, A).
+  * THE TIER SPLIT IS SPENT. R-CL-14's split was written per arm and read
+    by nothing (CL-53). `tier_caps` turns the phase's split into per-tier
+    caps that sum to the arm's cells; `tier_admit` is the one admission
+    rule the loop asks. With no UU lane in this loop (UU_LANE_IN_LOOP,
+    register row L22(b)) the UU share is RELEASED first-come to the other
+    tiers and never taken from KK's or KU's own share (R-F07-1,
+    provisional): holding it unspent would cut every sweep's spend 15% and
+    the budget, which measures the loop's own output, would read that as
+    lost throughput.
 """
 
 from __future__ import annotations
@@ -73,18 +96,34 @@ from adaptive_apex.prospecting.attention_index import (
 from adaptive_apex.prospecting.family_coverage import (
     PHASE_QUOTA_CAP, coverage_matrix, quota_queue)
 from adaptive_apex.prospecting.focus_allocator import SHADOW_SLICE, TIER_SPLIT
+from adaptive_apex.research.tier_budget import OPENING_SPLIT
 
 REASK_BARS = 21
 BARS_PER_DAY = {"1d": 1.0, "8h": 3.0, "4h": 6.0, "1h": 24.0, "15m": 96.0}
 CLASS_SUFFIX = {".CC": "crypto", ".FOREX": "forex"}
 BUDGET_WINDOW_DAYS = 14
+TIERS = ("known_known", "known_unknown", "unknown_unknown")
+#: The plan has always written the split in focus_allocator's short keys, and
+#: learning_health compares it plan to plan; the caps read the long names.
+SHORT = {"known_known": "KK", "known_unknown": "KU", "unknown_unknown": "UU"}
+#: Does the creation loop run an unknown-unknown lane? Register row L22's
+#: open item (b): "no loop runs the finder". Pinned against the loop's own
+#: source by tests/test_f07_hunt_allocator.py, so it cannot go stale.
+UU_LANE_IN_LOOP = False
+RESERVE_POLICY = ("R-F07-1 (provisional, 2026-11-02): with no UU lane the UU "
+                  "share is released first-come to KK/KU once a tier's own "
+                  "share is full, never taken from KK's or KU's own share; "
+                  "with a lane it is held for UU")
 PLAN_BASIS = ("R-A (ledger addendum 289); item 9 (addendum 289); P-R37 "
               "(prospecting v5 overlay:10); P-R5 shadow slice 10% "
               "(shadow_preregistration.md, a priori); P-R14 window = full "
               "history, breakpoints unmeasured (attention_index."
               "derived_discount); P-R15 bonus per attention_index; MVT per "
               "P-R3; capacity = queue cells x effects x bars/day / 21-bar "
-              "re-ask floor; tier split R-CL-14 reported only")
+              "re-ask floor; tier split R-CL-14 APPLIED as per-arm tier "
+              "caps (F07 / CL-53; R-F07-1 for the UU share); a look is a "
+              "budget-charged family cell, a refusal is availability (F07 / "
+              "CL-82, R-A 'cost is cells scored')")
 
 
 # ------------------------------------------------------------------- arms
@@ -106,14 +145,22 @@ def arm_of_cell_key(cell: str) -> Optional[str]:
     if not cell:
         return None
     parts = cell.split("|")
-    head = parts[0]
-    iv = "1d"
-    if "@" in head:
-        head, iv = head.split("@", 1)
+    toks = parts[0].split("@")        # SYM, SYM@iv or SYM@iv@vendor (F07 / CL-82)
+    head = toks[0]
+    iv = toks[1] if len(toks) > 1 else "1d"
     for p in parts[1:]:
         if p.startswith("@"):
             iv = p[1:]
+    if not head or iv not in BARS_PER_DAY:
+        return None
     return arm_of(head, iv)
+
+
+def is_charged(row: Mapping) -> bool:
+    """A family cell the arm's budget charged: `SYM|effect...` and not a
+    `seeded` credit (the loop marks seeds before its cap counter)."""
+    return ("|" in str(row.get("cell", ""))
+            and not str(row.get("outcome", "")).startswith("seeded"))
 
 
 def fold_arms(progress_rows: Sequence[Mapping]) -> Dict[str, dict]:
@@ -122,11 +169,54 @@ def fold_arms(progress_rows: Sequence[Mapping]) -> Dict[str, dict]:
         arm = arm_of_cell_key(str(r.get("cell", "")))
         if arm is None:
             continue
-        d = out.setdefault(arm, {"looks": 0, "finds": 0})
+        d = out.setdefault(arm, {"looks": 0, "finds": 0, "refused": 0})
+        if "|" not in str(r.get("cell", "")):
+            d["refused"] += 1            # availability, never a look (CL-82)
+            continue
+        if not is_charged(r):
+            continue
         d["looks"] += 1
         if "FINAL PASS" in str(r.get("outcome", "")):
             d["finds"] += 1
     return out
+
+
+def count_unparsed(progress_rows: Sequence[Mapping]) -> int:
+    return sum(1 for r in progress_rows if str(r.get("cell", ""))
+               and arm_of_cell_key(str(r.get("cell", ""))) is None)
+
+
+# ------------------------------------------------------------------ tiers
+
+def tier_caps(cells: int, split: Mapping[str, float]) -> Dict[str, int]:
+    """The phase's split as per-tier caps that SUM to the arm's cells:
+    KK and KU rounded half-up, UU the remainder (CL-53)."""
+    c = max(0, int(cells))
+    kk = min(c, int(math.floor(c * float(split["known_known"]) + 0.5)))
+    ku = min(c - kk, int(math.floor(c * float(split["known_unknown"]) + 0.5)))
+    return {"known_known": kk, "known_unknown": ku, "unknown_unknown": c - kk - ku}
+
+
+def new_tier_state() -> Dict[str, Dict[str, int]]:
+    return {}
+
+
+def tier_admit(state: Dict[str, Dict[str, int]], arm: str, tier: str,
+               caps: Mapping[str, int], *, uu_lane: bool) -> Tuple[bool, str]:
+    """The ONE admission rule for a family cell's tier inside its arm.
+    Mutates `state` only when it admits. No caps for the arm -> admitted
+    (the arm itself is uncapped, as before line 6)."""
+    if not caps:
+        return True, "no tier caps for this arm"
+    st = state.setdefault(arm, dict({t: 0 for t in TIERS}, reserve=0))
+    if st.get(tier, 0) < int(caps.get(tier, 0)):
+        st[tier] = st.get(tier, 0) + 1
+        return True, f"{tier} share"
+    if (not uu_lane and tier != "unknown_unknown"
+            and st["reserve"] < int(caps.get("unknown_unknown", 0))):
+        st["reserve"] += 1
+        return True, "UU share released: no UU lane (R-F07-1)"
+    return False, f"{tier} share spent"
 
 
 # ------------------------------------------------------------------ index
@@ -280,10 +370,15 @@ def quota_rows(progress_path, *, bucket_of: Mapping[str, str],
 def build_plan(*, progress_rows: Sequence[Mapping], cells_by_arm: Mapping[str, int],
                n_effects: int, tick_ordinal: int, on: str, phase: str,
                density_gate: Tuple[bool, str], quota: Tuple[List[dict], dict],
-               budget_override: Optional[int] = None) -> dict:
+               budget_override: Optional[int] = None,
+               split: Optional[Mapping[str, float]] = None,
+               split_basis: str = "R-CL-14 opening split",
+               cap_split: Optional[Mapping[str, float]] = None) -> dict:
     fold = fold_arms(progress_rows)
     for arm in cells_by_arm:                       # a queued arm never seen
-        fold.setdefault(arm, {"looks": 0, "finds": 0})
+        fold.setdefault(arm, {"looks": 0, "finds": 0, "refused": 0})
+    split = dict(split or OPENING_SPLIT)
+    cap_split = dict(cap_split or split)    # R-CL48-1's switchback arm, when one runs
     indices, pool = arm_indices(fold)
     focus, shadow, focus_note = focus_and_shadow(fold, pool, tick_ordinal=tick_ordinal)
     sh = shares(indices, focus, shadow)
@@ -308,8 +403,8 @@ def build_plan(*, progress_rows: Sequence[Mapping], cells_by_arm: Mapping[str, i
             "capacity_per_day": cap[arm], "share": sh[arm], "cells": cells[arm],
             "role": "focus" if arm in focus else "shadow",
             "mvt_leave": arm not in focus,
-            "tier_cells": {t: int(round(cells[arm] * w))
-                           for t, w in TIER_SPLIT.items()},
+            "refused": int(fold[arm].get("refused", 0)),
+            "tier_cells": tier_caps(cells[arm], cap_split),
             "queued_cells": int(cells_by_arm.get(arm, 0)),
         }
     return {
@@ -330,9 +425,14 @@ def build_plan(*, progress_rows: Sequence[Mapping], cells_by_arm: Mapping[str, i
                                    "note": focus_note},
         "quota": {"rows": q_rows if ok else [], "deferred_rows": [] if ok else q_rows,
                   "density_gate": {"authorised": ok, "reason": why}, **q_rep},
-        "tier_split": dict(TIER_SPLIT),
-        "tier_note": ("R-CL-14 split reported per arm; this loop spawns "
-                      "known_known and known_unknown only — no UU lane"),
+        "unparsed_rows": count_unparsed(progress_rows),
+        "tier_split": {SHORT[t]: float(split[t]) for t in TIERS},
+        "tier_split_basis": split_basis,
+        "tier_caps_applied": True,
+        "tier_reserve": {"uu_lane": UU_LANE_IN_LOOP, "policy": RESERVE_POLICY},
+        "tier_note": ("R-CL-14 split APPLIED per arm as tier caps (F07 / "
+                      "CL-53); this loop spawns known_known and known_unknown "
+                      "only, so the UU share is released per R-F07-1"),
         "class_mix": class_mix(sh),
         "basis": PLAN_BASIS,
     }
