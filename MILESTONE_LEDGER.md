@@ -93960,3 +93960,52 @@ LEFTOVERS: a DIVERGED holder is recorded and acted on by nothing — `LIMIT — 
 
 RULINGS: R-CL480-1 RULED (addendum 1021) and R-CL480-2 RULED (addendum 1023), built as ruled; CL-490 RAISED for Hussain (HALT class), recommendation (b) after CL-482.
 FILES: adaptive_apex/testing/holder_restatement.py (new); scripts/t1_paper_run.py; scripts/loop_tester.py; adaptive_apex/governance/id_registry.py; adaptive_apex/health/benchmark.py; tools/fold_clusters.py; tests/test_f16_holder_restatement.py (new); tests/test_one_register.py; scripts/mc_f16_holder_restatement.py (new); research/R-F16-holder-restatement.md (new); artifacts/mc_f16_holder_restatement_2026-11-02.json (new); CLAUDE.md; vault 05-build/open-items.md (5b9d62a).
+
+## Addendum 1027 — F07 HUNT-ALLOCATOR-LEARNER: CL-475 and CL-488 BUILT as R-CL475-1 was ruled (addendum 1024) and folded onto L95 `CR-HUNT-ALLOCATOR-LEARNER`. The creation loop's trial budget is DAILY, the daily arms at capacity from the live arm table, and each sweep spends what the run day has left. The preparation waste was removed first, and the first plant (the fabric hand-off) holds (session adaptive-apex-oneclick-prod-2f; 2026-11-02)
+
+**Hand.** F07, prod-2f's, re-opened by amos-assistant on Hussain's ruling of CL-475 and CL-488 ("yes", option (a), addendum 1024): "These two rows are a BUILD under your F07 hand, so F07 does not close yet". Research: `research/R-F07-hunt-allocator-learner.md` section 9, with its grade table, a source that argues the other way, the reconciliation, the simulation and the break-test.
+
+**The figure, corrected before any code landed.** The ~550 a day I presented was the R-A gate's measured table of 2026-09-17: at 16 families, the daily arms summed 424 + 60 + 83 = 567. The live arm table in the loop's newest plan (tick 289, 2026-11-02, read from `evidence@c87552318d61:data/loop_state/bg_hunt_allocation.jsonl`) gives 1,336.8 at the loop's 22 effects:
+- equity@1d: 563 × 22 / 21 = 589.8
+- crypto@1d: 556 × 22 / 21 = 582.5
+- forex@1d: 157 × 22 / 21 = 164.5
+
+The equity universe grew from 109 to 563 names after September. The correction went to amos-assistant before the budget was built, and is recorded under 1024 (9d8bd39b); the assistant answered "build to the formula as you are". The ruled formula governs, and the figure is restated on every plan with its terms.
+
+**Removing the waste first (1024 (ii)).** The newest plan queues 6,380 instrument-intervals a sweep; one sweep's ledger (seq-ordered, from `evidence@c87552318d61:data/loop_state/bg_progress.jsonl`) shows 215 family cells run and 713 instrument refusals. Every intraday arm runs one cell a sweep, and `prepare_instrument` ran for every queued instrument before the cap was consulted.
+- `adaptive_apex/research/sweep_preparation.py` `should_prepare` is now asked first, in `scripts/loop_background.py` `main`. An intraday instrument whose arm has spent the sweep's cells is not prepared, unless it can carry a pending quota look (`quota_candidate`, the pipeline's own member rule). A skipped instrument is not marked, so it is eligible on the next sweep, like a deferred cell.
+- The daily interval is ALWAYS prepared. Routing step 4 found a second consumer of preparation: `adaptive_apex/research/premium_stage.py` observes every daily instrument, registers each hold screen "once per instrument, ever", and forms its once-ever bucket verdicts from the members it observed. Skipping a daily instrument would change what is judged.
+- The sweep-end row carries `not_prepared_by_arm` and its policy.
+
+**The first plant: the fabric hand-off.** Routing step 5 found that `_GATE_RECORDS` is a process global rewritten whole to `bg_data_gate.json`, so a restarted loop wrote only what it had prepared since starting. Once preparation is skipped, `adaptive_apex/prospecting/handoff.py` `gate_finding` would read "gate: unmeasured" for an instrument not re-measured. Two functions close it:
+- `sweep_preparation.carry_in` loads the previous file under the process's records at sweep start and flags each record `carried` with the day it was last gated.
+- `stamp_out` dates this sweep's measurements at the write.
+
+Gate I1, over 120 worlds of restarts and skipping sweeps through the hand-off's own reader, found 0 wrong states, 0 unmeasured and 0 wrong `gated_on`. The plant `no_carry` (the file written from the process only) is RED, and so is `stamp_all` (carried records dated today). **The plant holds, so by 1024 (ii) the budget moves.**
+
+**The daily budget (1024 (i)).** `adaptive_apex/research/hunt_allocation.py`:
+- `day_budget` is the daily arms at capacity under the 21-bar floor, from the live arm table, with its terms written on the plan's `budget_day` block.
+- `spent_on_day` counts the cells already charged on the run day, on the progress ledger from the first plan of that day, so a sweep that died is still counted.
+- `build_plan(day=...)` water-fills what the day has left, each arm clamped to its own capacity left.
+
+Gate I3 is a day of 4 to 8 sweeps with the shadow rotation moving: 1,331 charged of 1,337, and no arm over capacity. The plant `per_arm_only` overspends and is RED. Gate I2 shows the budget is a function of the arm table alone, with one figure at four throughputs; the retired estimator (`sweep_mode`) is RED. `BUDGET_MODE = "sweep"` reverts in one word. R-A's shares, 10% slice and water-filling and R-CL-14's 50/35/15 are untouched (1024 (v)), and no worker pool was added (1024 (iii)). The vendor budget stays with F14's fetch memory (1024 (iv)); a skipped intraday preparation is 5 EODHD calls not spent.
+
+**Gate.** `scripts/mc_cl475_daily_budget.py` is GREEN on seeds 20261024, 11 and 20261102, with its six plants each RED on its target. I4: the cells a skipping sweep runs equal a preparing sweep's on 150 worlds, and no daily instrument is skipped (`skip_quota` and `skip_daily` RED). I5: 6,380 to 1,290 preparations on tick 288's shape (79.8% fewer).
+
+The gate was wrong about itself once. Its first I1 plant, `stale_wins`, never fired: the loop writes the file from the same records mid-sweep and at the end, so the file is never older than the process. It described no reachable failure and was replaced before any result was used. Both records are under the gate's artifacts folder: the first, RED, kept; the second, GREEN.
+
+**Hurdle cost, computed.** Bailey and López de Prado's expected maximum reads the CUMULATIVE trial count. At 100,000 trials, doubling it raises the hurdle 3.4%, and a pool 2.97 times larger raises it 5.3%. Every trial is still registered in the pool, so none is uncounted.
+
+**Tests.** `tests/test_cl475_daily_budget.py` has 13 tests, and the 21 F07 tests and the 6 planted-arm tests pass unchanged.
+
+LEFTOVERS:
+- LIMIT — the wall-clock saving is not measured until a release carrying this code runs, and the preparation count is measured (6,380 to 1,290 on tick 288's shape)
+- LIMIT — daily series the gate refuses every sweep are still prepared each sweep, which is the ruled knock-again (F03 parks, F14 fetch memory), its time unmeasured and no fault claimed without it
+- LIMIT — the day budget moves with the arm table and is restated on every plan with its terms, never a constant (1024's own LEFTOVER)
+- LIMIT — on the adoption day the earlier spend of plans written by the old code is read from sweep-end rows, which miss a sweep that died, and the plan says so
+- LIMIT — the fabric hand-off's dependence on preparation was tested in the gate's worlds (I1), and the live hand-off is read again after a release carries this code
+- ROW L22 — the UU lane every R-CL48-1 decision waits on is register row L22's open item (b), carried from 1017
+- LIMIT — R-F07-1, R-F07-2 and R-F07-3 remain provisional, IN FORCE AWAITING PRESENTATION, sent to amos-assistant
+
+RULINGS: CL-475 and CL-488 RULED by Hussain in addendum 1024 (R-CL475-1), built here as ruled; none ruled or self-resolved here; the figure presented with the ruling was corrected to the live arm table's before the build, sent to amos-assistant and recorded under 1024.
+FILES: `adaptive_apex/research/hunt_allocation.py`; `adaptive_apex/research/sweep_preparation.py`; `scripts/loop_background.py` (`hunt_plan`, `main`); `scripts/mc_cl475_daily_budget.py`; `tests/test_cl475_daily_budget.py`; `research/R-F07-hunt-allocator-learner.md`; `tools/fold_pending/F07_cl475_apply.py`; `adaptive_apex/governance/id_registry.py`; `tests/test_one_register.py`; `MILESTONE_LEDGER.md`; the gate's two records under `artifacts/mc_cl475_daily_budget/`.

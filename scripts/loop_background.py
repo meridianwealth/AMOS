@@ -216,11 +216,26 @@ def hunt_plan(queues, run_on):
     except Exception as exc:                                # noqa: BLE001
         _family_block = {"error": f"{type(exc).__name__}: {exc}"[:200],
                          "acts": False}
+    # F07 / R-CL475-1 (addendum 1024): the budget is DAILY, the daily arms at
+    # capacity from the live arm table, and this sweep spends what the run
+    # day has left. Guarded: a failure runs the retired per-sweep estimator
+    # and the plan says so (its `budget_day` is then None).
+    _day = None
+    if ha.BUDGET_MODE == "daily":
+        try:
+            _bday, _bday_basis = ha.day_budget(cells_by_arm, n_effects=len(EFFECTS))
+            _spent_day, _spent_basis = ha.spent_on_day(rows, plans, on=run_on)
+            _day = {"budget": _bday, "basis": _bday_basis, "spent": _spent_day,
+                    "spent_basis": _spent_basis}
+        except Exception as exc:                            # noqa: BLE001
+            log(f"day budget UNAVAILABLE ({type(exc).__name__}: {exc}); this "
+                "sweep runs the retired per-sweep estimator, said on the plan")
     plan = ha.build_plan(progress_rows=rows, cells_by_arm=cells_by_arm,
                          n_effects=len(EFFECTS), tick_ordinal=tick,
                          on=run_on, phase=phase, density_gate=gate,
                          quota=quota, split=_split, cap_split=_cap_split,
-                         split_basis="R-CL48-1 decision record (bg_tier_rerule.json)")
+                         split_basis="R-CL48-1 decision record (bg_tier_rerule.json)",
+                         day=_day)
     plan["tier_switchback"] = _tier_block
     plan["family_prior"] = _family_block
     plan["progress_rows_at_start"] = len(rows)
@@ -253,7 +268,9 @@ def hunt_plan(queues, run_on):
         log(f"quota members UNAVAILABLE ({type(exc).__name__}: {exc}); the quota "
             "look falls to sweep order, as before F15")
     log(f"hunt allocation (R-A) tick {tick} phase {phase}: budget "
-        f"{plan['budget_per_sweep']} ({plan['budget_basis'][:60]}); focus "
+        f"{plan['budget_per_sweep']} ({plan['budget_basis'][:60]}); day "
+        f"{(plan.get('budget_day') or {}).get('budget')} spent before "
+        f"{(plan.get('budget_day') or {}).get('spent_before')}; focus "
         f"{plan['focus']}; shadow {plan['shadow']['cells']} cells on "
         f"{plan['shadow']['arms']}; cells/arm {cap}; quota {len(pending)} "
         f"row(s) (density gate {'ok' if gate[0] else 'REFUSED'}); tier split "
@@ -2594,6 +2611,24 @@ def main() -> None:
             "this sweep runs UNCAPPED, as before line 6")
         _plan, _cap_by_arm, _quota_pending, _bucket_of = None, {}, set(), {}
     _run_by_arm, _deferred_by_arm, _quota_spent = {}, {}, []
+    # F07 / R-CL475-1 (addendum 1024): an intraday instrument whose arm has
+    # spent this sweep's cells is not prepared (`sweep_preparation`), so the
+    # gate record must not depend on preparation to stay whole: the previous
+    # file is carried in under this process's records, each flagged with the
+    # day it was last gated. Guarded: a failure carries nothing and says so.
+    from adaptive_apex.research import sweep_preparation as _swp
+    _skipped_by_arm = {}
+    try:
+        try:
+            _prev_gate = json.loads((STATE / "bg_data_gate.json").read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            _prev_gate = {}
+        _carried = _swp.carry_in(_GATE_RECORDS, _prev_gate)
+        log(f"gate records (R-CL475-1): {len(_GATE_RECORDS)} held at sweep start, "
+            f"{_carried} carried in from the file")
+    except Exception as exc:                                # noqa: BLE001
+        log(f"gate records carry-in FAILED ({type(exc).__name__}: {exc}); "
+            "records not re-measured this sweep may be absent from the file")
     # F07 / CL-53: the plan's per-tier caps, spent by `ha.tier_admit`.
     _tier_caps = ({a: v.get("tier_cells", {}) for a, v in _plan["arms"].items()}
                   if _plan else None)
@@ -2642,6 +2677,17 @@ def main() -> None:
                 continue
             spec = queues[cls][idx[cls]]
             idx[cls] += 1
+            _iv_s = str(spec.get("_iv", "1d"))
+            _arm_s = ha.arm_of(str(spec["symbol"]), _iv_s)
+            _prep, _ = _swp.should_prepare(
+                interval=_iv_s, arm=_arm_s, run_by_arm=_run_by_arm,
+                cap_by_arm=_cap_by_arm,
+                quota_ok=_swp.quota_candidate(
+                    str(spec["symbol"]), bucket_of=_bucket_of,
+                    quota_pending=_quota_pending, quota_member=_QUOTA_MEMBER))
+            if not _prep:
+                _skipped_by_arm[_arm_s] = _skipped_by_arm.get(_arm_s, 0) + 1
+                continue          # not prepared, NOT marked: next sweep
             cell_ctx = prepare_instrument(
                 spec, cls=cls, args=args, run_on=run_on, hunt_ivs=hunt_ivs)
             if cell_ctx is None:
@@ -2692,10 +2738,13 @@ def main() -> None:
                 "run_by_arm": _run_by_arm, "deferred_by_arm": _deferred_by_arm,
                 "run_by_tier": _tier_state, "deferred_by_tier": _deferred_by_tier,
                 "quota_spent": _quota_spent,
+                "not_prepared_by_arm": _skipped_by_arm,
+                "not_prepared_policy": _swp.SKIP_POLICY,
                 "note": "deferred cells were not marked; they are eligible "
                         "on the next pass"})
             log(f"hunt allocation sweep end: run {_run_by_arm}; deferred "
-                f"{_deferred_by_arm}; quota spent {_quota_spent}")
+                f"{_deferred_by_arm}; quota spent {_quota_spent}; not "
+                f"prepared {_skipped_by_arm}")
     except Exception as exc:
         log(f"hunt allocation sweep-end record failed: {type(exc).__name__}: {exc}")
     # Item 5: the pass's campaign row — resolved count, OPEN registrations
@@ -2754,6 +2803,7 @@ def main() -> None:
     try:
         STATE.mkdir(parents=True, exist_ok=True)
         from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
+        _swp.stamp_out(_GATE_RECORDS, run_on)   # R-CL475-1: date this sweep's measurements
         _dr.write_text(STATE / "bg_data_gate.json", json.dumps({"run_on": run_on, "records": _GATE_RECORDS},
                        indent=1, sort_keys=True), encoding="utf-8")
         _tier = cf.tier_rerule(cf._jsonl(PROGRESS))

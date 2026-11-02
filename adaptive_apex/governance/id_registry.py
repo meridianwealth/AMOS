@@ -2179,6 +2179,11 @@ CL_DISPOSITION: dict = {
     "53": "CR-HUNT-ALLOCATOR-LEARNER",
     "48": "CR-HUNT-ALLOCATOR-LEARNER",
     "24": "CR-HUNT-ALLOCATOR-LEARNER",
+    # F07 second fold (2026-11-02, prod-2f, addendum 1027): CL-475 and CL-488 FIXED as
+    # R-CL475-1 was ruled (1024) - the budget is DAILY, the daily arms at capacity from the live
+    # arm table, each sweep spending what the day has left; the preparation waste removed first.
+    "475": "CR-HUNT-ALLOCATOR-LEARNER",
+    "488": "CR-HUNT-ALLOCATOR-LEARNER",
 }
 
 

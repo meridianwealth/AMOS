@@ -82,6 +82,30 @@ F07 (2026-11-02, CL-82 / CL-53; research/R-F07-hunt-allocator-learner.md)
     provisional): holding it unspent would cut every sweep's spend 15% and
     the budget, which measures the loop's own output, would read that as
     lost throughput.
+
+R-CL475-1 (ruled by Hussain 2026-11-02, ledger addendum 1024; CL-475, CL-488)
+  * THE BUDGET IS DAILY AND EQUALS R-A'S PREMISE. `budget_per_sweep` measured
+    the loop's own CAPPED output per data day and applied it per sweep, so it
+    was circular and its unit was wrong. It fell from 811 to 83 and then rose
+    to 224, while thousands of cells a day were deferred (CL-488). The ruled
+    budget is `day_budget`: the daily arms at capacity under the 21-bar re-ask
+    floor. Each 1d arm contributes its queued instruments x effects x 1 bar/day
+    / 21. That is the R-A gate's own arithmetic
+    (`scripts/mc_hunt_allocation.py`'s measured table), recomputed from the
+    LIVE arm table at every plan and written on the plan with its basis, never
+    a constant. The ~550 presented with the ruling was the gate's 2026-09-17
+    table at 16 families. On 2026-11-02 the live table at 22 effects gives
+    about 1,337.
+  * ENFORCED PER DAY. A sweep spends what the day has LEFT: the day's budget
+    minus the cells already charged on the same run day (`spent_on_day`,
+    counted on the progress ledger from the first plan of that day). Each arm
+    keeps its own daily capacity minus its own spend. Both clamps are needed,
+    because the shadow rotation moves arms between sweeps, so a per-arm
+    subtraction alone would let a day overspend (gate I1's plant).
+  * R-A'S 10% SLICE AND 50/35/15 ARE UNCHANGED (1024 (v)). The shares, the
+    water-filling and the tier caps are exactly as before; only the total they
+    divide changes. `BUDGET_MODE = "sweep"` reverts to the old estimator in
+    one word.
 """
 
 from __future__ import annotations
@@ -102,6 +126,10 @@ REASK_BARS = 21
 BARS_PER_DAY = {"1d": 1.0, "8h": 3.0, "4h": 6.0, "1h": 24.0, "15m": 96.0}
 CLASS_SUFFIX = {".CC": "crypto", ".FOREX": "forex"}
 BUDGET_WINDOW_DAYS = 14
+#: R-CL475-1 (addendum 1024): "daily" is the ruled budget; "sweep" is the
+#: retired self-measured estimator, kept so the act reverts in one word.
+BUDGET_MODE = "daily"
+DAY_BUDGET_INTERVAL = "1d"
 TIERS = ("known_known", "known_unknown", "unknown_unknown")
 #: The plan has always written the split in focus_allocator's short keys, and
 #: learning_health compares it plan to plan; the caps read the long names.
@@ -123,7 +151,9 @@ PLAN_BASIS = ("R-A (ledger addendum 289); item 9 (addendum 289); P-R37 "
               "re-ask floor; tier split R-CL-14 APPLIED as per-arm tier "
               "caps (F07 / CL-53; R-F07-1 for the UU share); a look is a "
               "budget-charged family cell, a refusal is availability (F07 / "
-              "CL-82, R-A 'cost is cells scored')")
+              "CL-82, R-A 'cost is cells scored'); the budget is DAILY at "
+              "the daily arms' capacity, each sweep spending what the day "
+              "has left (R-CL475-1, addendum 1024)")
 
 
 # ------------------------------------------------------------------- arms
@@ -336,6 +366,54 @@ def budget_per_sweep(progress_rows: Sequence[Mapping], *, on: str,
                               "on bg_progress (measured throughput)")
 
 
+def day_budget(cells_by_arm: Mapping[str, int], *, n_effects: int
+               ) -> Tuple[int, str]:
+    """R-CL475-1: the daily arms at capacity under the 21-bar re-ask floor,
+    from the live arm table. (budget, basis). No daily arm queued reads 0 and
+    says so; it is never filled from elsewhere."""
+    cap = capacity_per_arm(cells_by_arm, n_effects=n_effects)
+    daily = sorted(a for a in cap if a.split("@", 1)[1] == DAY_BUDGET_INTERVAL)
+    total = sum(cap[a] for a in daily)
+    terms = "; ".join(f"{a} {int(cells_by_arm[a])} x {n_effects} / {REASK_BARS} "
+                      f"= {cap[a]:.1f}" for a in daily)
+    if not daily:
+        return 0, ("R-CL475-1 (addendum 1024): no daily arm is queued, so the "
+                   "day budget is 0 (never filled from another figure)")
+    return int(round(total)), (
+        f"R-CL475-1 (addendum 1024): the daily arms at capacity under the "
+        f"{REASK_BARS}-bar re-ask floor, from the live arm table: {terms}; "
+        f"sum {total:.1f}")
+
+
+def spent_on_day(progress_rows: Sequence[Mapping], plans: Sequence[Mapping],
+                 *, on: str) -> Tuple[Dict[str, int], str]:
+    """Cells already charged on run day `on`, by arm. Counted on the progress
+    ledger from the FIRST plan of that day (`progress_rows_at_start`), so a
+    sweep that died before its end row still counts. A first plan without
+    that field (written before F07) falls back to the day's sweep-end rows,
+    said so."""
+    first = next((p for p in plans if p.get("kind") == "plan"
+                  and p.get("run_on") == on), None)
+    out: Dict[str, int] = {}
+    if first is None:
+        return out, f"no plan yet on {on}: nothing spent"
+    start = first.get("progress_rows_at_start")
+    if isinstance(start, int) and 0 <= start <= len(progress_rows):
+        for r in progress_rows[start:]:
+            if is_charged(r):
+                arm = arm_of_cell_key(str(r.get("cell", "")))
+                if arm is not None:
+                    out[arm] = out.get(arm, 0) + 1
+        return out, (f"charged family cells on the progress ledger from row "
+                     f"{start} (the first plan of {on})")
+    for p in plans:
+        if p.get("kind") == "sweep_end" and p.get("run_on") == on:
+            for a, n in (p.get("run_by_arm") or {}).items():
+                out[a] = out.get(a, 0) + int(n)
+    return out, (f"the first plan of {on} carries no progress offset: the "
+                 "day's sweep-end run counts (a sweep that died is not counted)")
+
+
 # ------------------------------------------------------------------- quota
 
 def odds_from_store(odds_store: Optional[Mapping]) -> Dict[Tuple[str, str], float]:
@@ -373,7 +451,12 @@ def build_plan(*, progress_rows: Sequence[Mapping], cells_by_arm: Mapping[str, i
                budget_override: Optional[int] = None,
                split: Optional[Mapping[str, float]] = None,
                split_basis: str = "R-CL-14 opening split",
-               cap_split: Optional[Mapping[str, float]] = None) -> dict:
+               cap_split: Optional[Mapping[str, float]] = None,
+               day: Optional[Mapping] = None) -> dict:
+    """`day` (R-CL475-1): {"budget", "basis", "spent", "spent_basis"} from
+    `day_budget` and `spent_on_day`. With it, this sweep water-fills what the
+    day has left, each arm clamped to its own capacity left today. Without it
+    (or with `budget_override`), the old per-sweep path, unchanged."""
     fold = fold_arms(progress_rows)
     for arm in cells_by_arm:                       # a queued arm never seen
         fold.setdefault(arm, {"looks": 0, "finds": 0, "refused": 0})
@@ -385,12 +468,27 @@ def build_plan(*, progress_rows: Sequence[Mapping], cells_by_arm: Mapping[str, i
     cap = capacity_per_arm(cells_by_arm, n_effects=n_effects)
     for arm in fold:
         cap.setdefault(arm, 0.0)
+    day_block = None
     if budget_override is not None:
         budget, budget_basis = int(budget_override), "override supplied by the caller"
+        cells = water_fill(sh, budget, cap)
+    elif day is not None:
+        b_day = int(day["budget"])
+        spent = {a: int(n) for a, n in dict(day.get("spent") or {}).items()}
+        spent_total = sum(spent.values())
+        budget = max(0, b_day - spent_total)
+        cap_left = {a: max(0.0, cap[a] - spent.get(a, 0)) for a in cap}
+        cells = water_fill(sh, budget, cap_left)
+        budget_basis = (f"R-CL475-1: what the day has left, {b_day} - "
+                        f"{spent_total} charged earlier on {on} = {budget}")
+        day_block = {"budget": b_day, "basis": str(day.get("basis", "")),
+                     "spent_before": spent_total, "spent_by_arm": spent,
+                     "spent_basis": str(day.get("spent_basis", "")),
+                     "remaining": budget, "mode": "daily (R-CL475-1)"}
     else:
         budget, budget_basis = budget_per_sweep(progress_rows, on=on,
                                                 fallback=sum(cap.values()))
-    cells = water_fill(sh, budget, cap)
+        cells = water_fill(sh, budget, cap)
     q_rows, q_rep = quota
     ok, why = density_gate
     arms = {}
@@ -410,6 +508,7 @@ def build_plan(*, progress_rows: Sequence[Mapping], cells_by_arm: Mapping[str, i
     return {
         "kind": "plan", "run_on": on, "tick_ordinal": tick_ordinal,
         "phase": phase, "budget_per_sweep": budget, "budget_basis": budget_basis,
+        "budget_day": day_block,
         "pool_yield_per_cell": pool, "arms": arms,
         "focus": focus, "shadow": {"slice": SHADOW_SLICE, "arms": shadow,
                                    "rotation_seed": tick_ordinal,

@@ -245,7 +245,9 @@ López de Prado 2014, computed) but no source gives a daily cap (Harvey & Liu
 (100,000 calls; intraday 5 each; 404s charged).
 
 Options for Hussain: (a) the daily trial budget is R-A's own premise — daily arms
-at CAPACITY under the 21-bar re-ask floor (~550 family cells a day today),
+at CAPACITY under the 21-bar re-ask floor (~~~550 family cells a day today~~ *(struck
+2026-11-02: that was the R-A gate's 2026-09-17 table at 16 families; the live
+arm table gives ~1,337, section 9)*),
 enforced per DAY, with the waste removed first and no pool; (b) a fixed daily
 figure he names; (c) keep the self-measured per-sweep budget (CL-488 stays).
 **Recommendation (a)**: it is the premise the ruled R-A Monte Carlo was graded
@@ -265,3 +267,75 @@ registered criterion, and the stamp label's coverage is not extended because no
 leg validates it. On CL-475 the measurement overturns the row's premise
 (throughput is waste, not cores), and the remaining question is a number:
 Hussain's.
+
+## 9. CL-475 and CL-488 — RULED (R-CL475-1, addendum 1024), built
+
+**The ruling, verbatim:** *"yes"* (option (a)). As 1024 reads it:
+- (i) the trial budget is DAILY, equal to the daily arms at capacity under the 21-bar re-ask floor, derived by the R-A gate's arithmetic from the live arm table and restated each day;
+- (ii) the preparation waste is removed first, and the fabric hand-off is the first plant;
+- (iii) no worker pool;
+- (iv) the vendor budget is EODHD's daily limit, with F14's fetch memory the one owner of pauses;
+- (v) R-A's 10% slice and 50/35/15 are unchanged.
+
+**The figure, corrected.** The ~550 presented was the gate's measured table of 2026-09-17 (`data/loop_state/hunt_arm_rates_measured.json`). Its daily arms at 16 families summed crypto@1d 424 + fx@1d 60 + equity@1d 83 = 567. The live arm table at the loop's 22 effects (plan tick 289, 2026-11-02) gives 1,336.8:
+- equity@1d 563 × 22 / 21 = 589.8
+- crypto@1d 556 × 22 / 21 = 582.5
+- forex@1d 157 × 22 / 21 = 164.5
+
+The equity universe grew from 109 to 563 names after September. The correction went to the assistant before any code landed, and is recorded under 1024 (9d8bd39b). The formula is the ruling, and the plan restates the figure at every sweep with its terms.
+
+### 9.1 Route (R4), before building
+
+1. **Our data.** Sweep 288 in `data/loop_state/bg_progress.jsonl`, seq-ordered: 928 rows (215 family cells, 713 instrument-level refusals). The queue walks symbol by symbol through five intervals; the newest plan queues 556 / 563 / 157 instruments per arm. That is ~6,380 instrument-intervals a sweep, ~5,100 of them intraday, where every intraday arm runs ONE cell.
+2. **Docstrings.** `prepare_instrument`: *"it does not touch the budget"*. Preparation runs before the cap is consulted.
+4. **Consumers of preparation.** Three, each read:
+   - `premium_stage.observe` registers each hold screen *"once per instrument, ever"*, and `sweep_end` groups the members OBSERVED this sweep into a once-ever bucket verdict. Skipping a daily instrument would change what a once-ever verdict is judged on, so the daily interval is ALWAYS prepared.
+   - The data-gate file `bg_data_gate.json`, read by `handoff.gate_finding`, `failure_learning` and the emitter.
+   - The parked-cell store and the fetch memory. A skipped instrument is neither parked again nor refreshed. Its last record stands, which is the deferred cell's own rule ("not marked: next pass").
+5. **The store.** `_GATE_RECORDS` is a process global, rewritten whole to the file. After a restart the file held only what the new process had prepared. That was invisible while everything was prepared every sweep, and it would surface as "gate: unmeasured" in the hand-off once preparation is skipped. This is the plant 1024 (ii) named.
+
+### 9.2 Research, graded
+
+| Grade | Source | Finding | Use |
+|---|---|---|---|
+| A | Amdahl 1967; Blumofe & Leiserson, JACM 46 (1999) | speedup is bounded by the serial share | remove the thrown-away serial work before adding workers (ruling (iii)) |
+| A | Bailey & López de Prado 2014, the deflated Sharpe | the expected-max hurdle grows with the CUMULATIVE trial count N | computed with their expected-maximum formula: at a cumulative 100,000 trials, doubling N raises the hurdle 3.4%, and a pool 1,337/450 = 2.97 times larger raises it 5.3%. The daily rate moves only how fast N grows; every trial is still registered in the trial pool, so none is uncounted |
+| B | `scripts/mc_hunt_allocation.py` (R-A, addendum 289) | the daily arms saturate at capacity; the budget is per day | the day budget's arithmetic, taken from its own table's rule |
+| B, the other way | Breck et al., "Data Validation for Machine Learning", MLSys 2019 | validate every batch, because drift is caught only where data is re-checked | answered: the daily interval is re-gated every sweep; an intraday series is re-gated whenever its arm can use it; a verdict's AGE is now on its record (`gated_on`), so a reader can see how old it is |
+| D | this section's measurements and gate | below | — |
+
+### 9.3 Reconciliation
+
+The code (a budget that measured its own capped output), the vault (CL-475 framed as cores) and the research (a serial share, a per-day premise) agree once the waste is named. The one disagreement was mine: the figure presented. It is corrected above, and the ruling's formula governs.
+
+### 9.4 Simulation and measurement: `scripts/mc_cl475_daily_budget.py`
+
+The invariants were written before the first run; the gate is GREEN on seeds 20261024, 11 and 20261102.
+
+| Invariant | What it checks | Result | Plant(s) |
+|---|---|---|---|
+| I1 (the FIRST plant) | hand-off over the file a skipping loop writes, across restarts | 120 worlds: 0 wrong states, 0 unmeasured, 0 wrong `gated_on` | `no_carry` RED; `stamp_all` RED |
+| I2 | the day budget is a function of the arm table alone | one budget, 1,337, at four throughputs | `sweep_mode` RED |
+| I3 | a day of 4–8 sweeps with the shadow rotation moving | charged 1,331 of 1,337; no arm over capacity | `per_arm_only` RED |
+| I4 | the cells a skipping sweep RUNS equal a preparing sweep's | 150 worlds: 0 differ; 0 daily skipped | `skip_quota` RED; `skip_daily` RED |
+| I5 | the waste, on tick 288's shape | 6,380 → 1,290 preparations (79.8% fewer) | — |
+
+**The gate was wrong about itself once.** Its first I1 plant, `stale_wins` (the file carried in OVER the sweep's measurements), never fired. The loop writes the file from the same records mid-sweep and at the end, so the file is never older than the process: the plant described no reachable failure. It was replaced by `stamp_all` before any result was used. The RED record of that first run is kept beside the GREEN one in the gate's artifacts folder.
+
+### 9.5 Break-test before adopting
+
+- **Reused holdout:** none; nothing here selects on returns.
+- **Hindsight labels:** none.
+- **Small N per cell:** not applicable.
+- **Uncounted trials:** the budget raises trials a day; every one is registered in the trial pool as before, and the hurdle cost is computed above.
+- **Cost differences:** vendor calls FALL. A skipped intraday preparation is a refresh not asked, at 5 calls each, against EODHD's daily 100,000.
+- **A settled ruling re-opened:** R-A's shares, its 10% slice, water-filling and R-CL-14's 50/35/15 are untouched. The 21 F07 tests and the 6 planted-arm tests pass unchanged.
+- **An existing module duplicated:** the inventory found none; the build reuses `capacity_per_arm`, `water_fill`, `is_charged` and `arm_of_cell_key`.
+
+### 9.6 Known limits, carried
+
+- The wall-clock saving is not measured until a release carrying this code runs. The preparation count is measured (I5), the hours are not.
+- Daily-interval preparation stays whole, by the premium stage's once-ever rule. That includes daily series the gate refuses every sweep, about 201 of a sweep's 713 refusal rows. That is the ruled knock-again (F03's parked cells are asked again every sweep; F14's fetch memory decides when the vendor is asked), so it is a cost of a ruled mechanism, not a defect. Its time is not measured, and no fault claim is made without that measurement (R4).
+- On the adoption day, plans written by the old code carry no progress offset, so that one day's earlier spend is read from the sweep-end rows. `spent_on_day` says so on the plan.
+
+**Agreement:** the three legs agree. The measurement shows the serial share is waste (A: Amdahl), the ruled premise is per day at capacity (B: the R-A gate), and the gate shows the skip changes no cell that runs and no hand-off state (D). The one leg arguing the other way (B: Breck et al.) is met by keeping the daily interval whole and putting each verdict's age on its record.
