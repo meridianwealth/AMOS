@@ -1308,6 +1308,11 @@ FAULT_CLASS: Dict[str, str] = {
     # T0's verdict window cannot reject a restatement older than its 30
     # recorded signals
     "CL-490": "K01",
+    # a condition the estate measures (T2 ABSENT refusal, the
+    # registration-needs list) reaches no owner: the alert rule excludes the
+    # T2 origin by design and the baseline rule silenced the only other
+    # channel
+    "CL-491": "K03",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
