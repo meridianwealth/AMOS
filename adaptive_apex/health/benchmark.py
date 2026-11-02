@@ -1296,6 +1296,9 @@ FAULT_CLASS: Dict[str, str] = {
     # tester _rule_signals replays aux-fed rules with no aux registered; they
     # hold flat
     "CL-486": "K06",
+    # the series clock read the close only; the open column of the same file
+    # was on another clock and no reader asked
+    "CL-487": "K11",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
