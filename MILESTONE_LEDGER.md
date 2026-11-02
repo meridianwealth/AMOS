@@ -94187,3 +94187,5 @@ LEFTOVERS: the shipped Wilder seeding differs from full-history Wilder by up to 
 
 RULINGS: CL-485 RULED by Hussain, *"yes and log that fault as well"* (option b, R-CL485-1: r_rsi is Cutler's RSI, docstring corrected by strike, no verdict changes, no Wilder variant of rsi_reversion, rsi2_trend keeps Wilder's; the Wilder-seeding side finding logged through the door); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+*Dated correction, 2026-11-02 (session amos-assistant, same day):* the Reading above names the side finding's owner as the research folder's run_specifications; the shipped `_wilder_rsi` lives in `scripts/run_specifications.py` (line 1333 at HEAD 38e0c433) and that is the owner module of the door row. Nothing else in the addendum changes.
