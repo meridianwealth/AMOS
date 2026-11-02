@@ -711,6 +711,14 @@
    ],
    "reason": "without live content it reads FAILED: assert 0 >= 8"
   },
+  "tests/test_hold_selection.py::test_the_live_pass_ledger_holds_every_hold_pass_written_before_this_fold": {
+   "basis": "read",
+   "reads": [
+    "data/loop_state/bg_passes.jsonl",
+    "data/prospecting/universe_u-*.json"
+   ],
+   "reason": "without live content it reads SKIPPED: no live pass ledger in this tree (CL-481, session adaptive-apex-oneclick-prod-8a, 2026-11-02)"
+  },
   "tests/test_hunt_floor_interval_aware.py::test_the_fix_EXCLUDES_a_large_share_of_what_the_bare_floor_admitted": {
    "basis": "measured",
    "reads": [

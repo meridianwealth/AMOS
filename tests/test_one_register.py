@@ -946,8 +946,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "c11b9070417949a766c50ea651261907168d5431"~~   # its pin, struck 2026-11-02 by the F07 fold below
 #: ~~UNFOLDED_CL_BASELINE = 66~~   # 2026-11-02 by the F07 fold (prod-2f, ledger addendum 1017; CL-24, CL-48, CL-53, CL-82 folded onto L95 CR-HUNT-ALLOCATOR-LEARNER; CL-479 left with its vault cell FIXED at c11b907; CL-482..488 are on the vault working copy only, not at this pin) MEASURED with tools/ratchet_pin.py at vault c9a575e against repo HEAD's CL_DISPOSITION
 #: ~~UNFOLDED_CL_VAULT = "c9a575ec594f5e1028d64281516603843ad32d44"~~   # its pin, struck 2026-11-02 by the F04 / CL-473 fold below
-UNFOLDED_CL_BASELINE = 73   # 2026-11-02 by the F04 / CL-473 fold (prod-c5, ledger addendum 1018; -1 +8: CL-473 folded onto L57 CR-SHAPE-MAP; CL-482..489 logged through the door since the pin) MEASURED with tools/ratchet_pin.py at vault b96e0e5 with "473" in this tree's CL_DISPOSITION, and the arithmetic closes
-UNFOLDED_CL_VAULT = "b96e0e57f5ad94382d92e28d387d80b28c411209"
+#: ~~UNFOLDED_CL_BASELINE = 73~~   # 2026-11-02 by the F04 / CL-473 fold (prod-c5, ledger addendum 1018; -1 +8: CL-473 folded onto L57 CR-SHAPE-MAP; CL-482..489 logged through the door since the pin) MEASURED with tools/ratchet_pin.py at vault b96e0e5 with "473" in this tree's CL_DISPOSITION, and the arithmetic closes
+#: ~~UNFOLDED_CL_VAULT = "b96e0e57f5ad94382d92e28d387d80b28c411209"~~   # its pin, struck 2026-11-02 by the F15 / CL-481 fold below
+UNFOLDED_CL_BASELINE = 72   # 2026-11-02 by the F15 / CL-481 fold (prod-8a, ledger addendum 1020; -1 +0: CL-481 folded onto L87 CR-PREMIUM-AND-BUCKET-ROUTE, nothing logged since the pin) MEASURED with tools/ratchet_pin.py at vault a4fb3a2 with "481" in this tree's CL_DISPOSITION, and the arithmetic closes
+UNFOLDED_CL_VAULT = "a4fb3a231bce2f082435b69159dc8f426e9c1cf9"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1395,6 +1397,7 @@ UNFOLDED_CL_VAULT = "b96e0e57f5ad94382d92e28d387d80b28c411209"
 #: concurrent engineering write. If one is ever required, it is its own dated
 #: ruling and not a line edit here.
 FOLDED_CL_IDS = frozenset({
+    "481",    # L87 CR-PREMIUM-AND-BUCKET-ROUTE - a hold verdict chosen with hindsight stands as a record and does not nominate; the selection basis is recorded on every judged hold row (F15, addendum 1020)
     "473",    # L57 CR-SHAPE-MAP - the swing horizon: RSI(2) with the trend filter as an element on daily equity cells; Double 7s and the range input refused (F04, addendum 1018)
     "82",     # L95 CR-HUNT-ALLOCATOR-LEARNER - the arm key keeps no vendor suffix; a refusal is availability (F07, addendum 1017)
     "53",     # L95 CR-HUNT-ALLOCATOR-LEARNER - R-CL-14's split spent as per-arm tier caps (F07, addendum 1017)

@@ -1137,6 +1137,14 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # prod-8a's F15 / CL-481 gate (2026-11-02). Read before declaring: its one
+    # site writes a planted universe snapshot inside one world's
+    # tempfile.mkdtemp root (removed in run's finally); the record goes through
+    # write_record.
+    'scripts/mc_cl481_hold_selection.py': {
+        '(pdir / f"universe_u-{d}.json").write_text(':
+            "one world's planted universe snapshot under its tempfile.mkdtemp root, removed after the world; never data/prospecting/",
+    },
     # prod-c5's F75 / CL-245 gate (2026-10-28). Read before declaring: its two
     # sites are the stub re-judge's summary and latest copy inside one world's
     # tempfile.mkdtemp folder (removed in simulate's finally); the record goes

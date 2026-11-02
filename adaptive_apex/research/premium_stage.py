@@ -66,6 +66,7 @@ import numpy as np
 from adaptive_apex.research import bucket_verdict as bv
 from adaptive_apex.research import creation_route
 from adaptive_apex.research import hold_route as hr
+from adaptive_apex.research import hold_selection as hsel
 
 VERSION = "premium-stage-1"           # 2026-10-26, F15
 HOLD_INTERVAL = "1d"
@@ -226,6 +227,14 @@ class PremiumStage:
                              "only (pre-registration MC-2)"),
             **judged,
         }
+        # F15 / CL-481 (R-CL481-1): every judged hold row records whether
+        # its instrument(s) entered the universe before the holdout began.
+        # The verdict stands as written; the forward stage's intake reads
+        # this to hold a HINDSIGHT single-name pass (`forward_holds`).
+        _first = held_dates[0] if held_dates else None
+        _sel = (hsel.read_basket(members, _first) if len(members) > 1
+                else hsel.read(sym, _first))
+        row.update(_sel.fields())
         if len(members) > 1:
             row.update({"members": list(members), "bucket": bucket,
                         "cut_version": self.cut_version})

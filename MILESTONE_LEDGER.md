@@ -93769,3 +93769,74 @@ LEFTOVERS: market-on-close from a pre-close signal is unbuilt and unmeasured, CL
 
 RULINGS: CL-476 RULED by Hussain, *"yes"* (option 1, R-CL476-1: the judge prices at the venue-executable fill, FX and crypto close plus measured latency, equities next open, next close as fallback; the twin stays at T-R1; new judgements only; prod-f7 builds under F01); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 1020 — F15 CL-481 FOLDED onto `CR-PREMIUM-AND-BUCKET-ROUTE` (L87): a hold verdict chosen with hindsight stands as a record and does not nominate. Every judged hold row now records whether its instrument entered the universe before its holdout began, and the forward stage's intake holds a HINDSIGHT single-name pass by name. Measured on the S&P 500 point-in-time roster both ways: survivor selection lifts nomination 15 points and inflates the passes' apparent 5-year excess by about 20 points, while an honest point-in-time pass is NOT INFORMATIVE. R-CL481-1 is self-resolved, IN FORCE, AWAITING PRESENTATION; the 34 hold passes already in paper are untouched and RAISED (session adaptive-apex-oneclick-prod-8a; 2026-11-02)
+
+**Handed.** Hussain took F15-PREMIUM-AND-BUCKET-ROUTE at this session's terminal on 2026-11-02 ("Take cluster F15-PREMIUM-AND-BUCKET-ROUTE"). Asked who builds CL-481, he answered "prod-8a (this session)". amos-assistant recorded the re-hand as F15#3 on his word (commit c894b32d); prod-49's F15#2 was released with nothing landed. The one open row was CL-481. The literature pass and the backward measurement are prod-49's, handed over when it stood down, and are credited as such below.
+
+**The gap (R3).**
+- The hold route (CL-74, addendum 892) screens and judges a buy-and-hold on any daily instrument the creation loop sees. Every instrument it sees is a current survivor: the universe ledger has recorded 0 departures (`adaptive_apex/prospecting/departures.py`).
+- Measured on the live stores (evidence@fb1e86e89f70): the 34 `route: hold-premium` passes in `data/loop_state/bg_passes.jsonl` (33 equities and `BTC-USD.CC`, all run on 2026-10-29) were each first recorded in the universe between 2026-09-01 and 2026-09-18. Their holdouts began between 2017-10-03 and 2023-01-30. Every one was selected years after its holdout began, so the holdout is the window it was chosen on.
+- Nothing in the system read that. All 34 reached `data/tester/registry.jsonl` as `scorecard_status: passed`, and `data/tester/t1_state.jsonl` holds each with `pending: "enter"`.
+- **What the mechanism does that no check requires:** it records the selection basis on EVERY judged hold row, the baskets' included (where it gates nothing), so the question "was this chosen before its test?" is answerable from the row for every later reader, and CL-401's basket build inherits the reading.
+
+**Rulings.**
+- **Why the ruling block was bypassed.** CL-481's cell reads Needs a ruling YES, and `tools/fold_claim.py` refuses a ruling-blocked cluster. The claim was taken with `--no-ruling-check`, recorded here.
+  - Hussain delegated the rulings in session, in his words: "solve any rulings you may need to solve on your own with proper research".
+  - Under addendum 718, a researched and break-tested provisional stands as built.
+  - amos-assistant's hand message set the bar for the money-path part: a provisional under 718 with its break test and a before/after. Both are below.
+- **R-CL481-1** (`research/R-CL481-hold-selection.md` §6), SELF-RESOLVED, PROVISIONAL, IN FORCE, AWAITING PRESENTATION, sent to amos-assistant.
+  - The row's question (1): a hold verdict over a survivor-only universe STANDS as a record and does NOT nominate. A single-name hold pass nominates only when its instrument entered the universe on or before its holdout began. An undated admission or holdout reads HINDSIGHT (fail-closed).
+  - The row's question (2): the hold screen is NOT required to run on a point-in-time roster built from the delisted list before it may pass anything. Point-in-time data exist here only for the S&P 500, even point-in-time passes measured NOT INFORMATIVE, and the forward-only rule is the point-in-time condition on the estate's own dates.
+  - Revert: one constant, `hold_selection.HINDSIGHT_NOMINATES`.
+- **RAISED for Hussain, NOT self-resolved: the 34 already in paper.** The intake sweep skips any id already in the registry before it asks `hold_reason` (`scripts/loop_tester.py` `intake_sweep`: *"if not sid or sid in known: continue"*), so this build leaves all 34 in paper. That is option (A).
+  - (A) keep them in paper as the forward test of exactly this question. **Recommended:** paper holds no capital, and their forward record from 2026-10-29 is clean by construction, because the forward stage reads no creation score.
+  - (B) void them. The one mechanism is `config/void_evidence.yaml`, which `scripts/mc_cl395_void_reach.py`'s live leg pins to exactly the two MXNZAR ids. A void would need a §46.3 repair of that leg first, which may not ride with a build (R3).
+- **Before/after on the money path.**
+  - Before: any hold pass reached the intake and was admitted once screened.
+  - After: on the live ledger (57 pass rows) the module holds 34 and the oracle 34. These are the same 34 already admitted, so nothing in paper moves. No timing-family row is held, and no NEW hindsight single-name hold pass can be admitted.
+
+**Built.**
+- `adaptive_apex/research/hold_selection.py` (new, `hold-selection-1`):
+  - `admission_dates`: the first universe record under the venue OR the research symbol; a torn snapshot is skipped.
+  - `classify`: POINT_IN_TIME iff admitted on or before the holdout's first date.
+  - `read` and `read_basket`: a basket is point-in-time only if every member is; recorded, never gated.
+  - `row_reading`: a recorded basis is read as written, and a row written before this fold is derived from its own instrument and holdout.
+  - `nomination_hold`: the wait, under `HOLD_WAIT`, "WAITS ON A POINT-IN-TIME SELECTION".
+  - `census`.
+  - The module root is resolved by `os.path`, never `Path.resolve()` (CL-244 junctions).
+- `adaptive_apex/research/premium_stage.py`: every judged hold row carries `hold_selection`, `hold_admitted_on`, `hold_selection_reason` and `hold_selection_version`. The verdict is unchanged, insert-only.
+- `adaptive_apex/testing/forward_holds.py` `hold_reason`: class 4, the hold, asked BEFORE screening, so no screening request is filed for a pass that cannot nominate. Insert-only.
+- `adaptive_apex/governance/gate_report.py` `NON_RECORD_SITES`: the gate's one temp-root world writer, declared.
+- `tests/live_state_tests.json`: the new live-ledger test declared by name.
+- New files:
+  - `tests/test_hold_selection.py` (11 tests);
+  - `scripts/mc_cl481_hold_selection.py`;
+  - `research/R-CL481-hold-selection.md`;
+  - `artifacts/mc_cl481_hold_selection/` (pre-registration and record);
+  - `artifacts/cl481_pit_hold/` (both measurements, archived).
+
+**Break test, measurement and simulation.**
+- **The literature** (note §2): Bessembinder 2018, A, read from the accepted manuscript. 42.6% of common stocks beat Treasury bills over their lives, against 60.1% for still-trading names, and the premium is a portfolio property. Against, also A: Chan, Jegadeesh & Lakonishok 1995 and Breen & Korajczyk 1995, small bias for large diversified point-in-time portfolios. That is why a basket is recorded and not held.
+- **The backward measurement** (prod-49, pre-registered, sha256 3aa1400e… before the run). On the S&P 500 roster of 2011-01-03 with departed names, today's roster applied backwards lifts nomination by +15.0 points (95% CI [+9.0, +20.6]). It lifts the final pass rate only +1.2 points, CI [−1.4, +4.0], under the pre-registered 5-point floor, because the MinTRL door absorbs most of it.
+- **The forward measurement** (this session, pre-registered, sha256 54f645dd… for the prereg and 79f2cbdb… for the script, at 2026-11-02T10:42:32Z, before the run). At four dates, 2014 to 2020, with departures at δ = −0.30 (Shumway 1997):
+  - The point-in-time passes' pooled 5-year excess over the roster is +0.111, CI [−0.035, +0.260], n = 90, and the sign flips across dates. That reads NOT INFORMATIVE by the pre-registered rule.
+  - The estate's construction inflates it by +0.195, CI [−0.024, +0.413]; at δ = −1 the inflation is +0.281, CI [+0.045, +0.523].
+  - Power: the test detects about 0.21 per five years at 80%. It is "not shown", not "shown absent".
+  - All four archived files hash to their pre-run values.
+- **The gate** (`artifacts/mc_cl481_hold_selection/preregistration.md`, sha256 55b7956a…, frozen 2026-11-02T13:32:14Z before the decisive runs; it discloses the 60-world scratch runs that preceded it).
+  - GREEN on 3 fixed seeds plus the fresh seed 20261103 × 300 worlds, 7,430 to 7,782 rows per seed, with 0 misses and 0 false holds. The run day's own spelling collides with fixed seed 20261102, which is why 20261103.
+  - I5: on the live ledger, module 34 = oracle 34.
+  - I6: the real intake holds a planted 2017-holdout AAPL.US hold and leaves its 2099 twin alone.
+  - All four plants read RED: admit-any and absent-as-pit on I1, hold-all on I3, instrument-key-only on I4.
+- **A claim this session withdrew.** The note's draft said T2 judges a buy-and-hold with no benchmark and would log it as a fault. Routed first (R4, step 2), it fails: `t2_promotion_gate`'s docstring says *"No returns anywhere (T-R11)"*. Nothing was logged, and §7 says so.
+
+**Suite.** Before any edit, at HEAD f2d9b22b: 11,223 collected, 11,201 passed, 13 failed, 8 skipped, 1 error. After, on this tree: 11,313 collected (11,312 in the parallel run with one test deselected, and `tests/test_l_metamorphic.py` run serially, 3 passed, the deselected one among them), 11,302 passed, 3 failed, 8 skipped. 11 of the 90 added tests are this build's (`tests/test_hold_selection.py`); peers' commits since f2d9b22b carry the rest. The 3 failures are baseline nodes, and none reads a file this build touched: `test_health_loop_stages` (runs_projection's `runs.jsonl` resolves to two stores), `test_r24_proposal_legs` (ten other notes lack a leg, and R-CL481's conforms), and `test_band_bound_is_declared` (41 of 42 cost widths at an endpoint). The other 11 baseline failures pass on this run.
+
+LEFTOVERS: the 34 hold passes admitted before this fold stay in paper, and voiding them is Hussain's, options (A) keep, recommended, and (B) void after a §46.3 repair of mc_cl395's live leg — `RULING CL-481`
+LEFTOVERS: a basket's selection basis is recorded and gates nothing — `CL-401`
+LEFTOVERS: no point-in-time roster exists here for non-US equities or crypto, which are held by the same rule on their own dates without a measurement of their own — `LIMIT — stated in the note's section 7`
+LEFTOVERS: the forward measurement cannot exclude a single-name edge below about 4% a year — `LIMIT — its power, stated in the note's section 3`
+
+RULINGS: R-CL481-1 SELF-RESOLVED, PROVISIONAL, IN FORCE, AWAITING PRESENTATION (Hussain's delegation in session, 2026-11-02; addendum 718), sent to amos-assistant; the 34 hold passes already in paper RAISED as Hussain's, recommendation (A) keep them in paper.
+FILES: adaptive_apex/research/hold_selection.py (new); adaptive_apex/research/premium_stage.py; adaptive_apex/testing/forward_holds.py; adaptive_apex/governance/gate_report.py; adaptive_apex/governance/id_registry.py; tests/test_hold_selection.py (new); tests/live_state_tests.json; tests/test_one_register.py; scripts/mc_cl481_hold_selection.py (new); research/R-CL481-hold-selection.md (new); artifacts/mc_cl481_hold_selection/ (new); artifacts/cl481_pit_hold/ (new); vault 05-build/open-items.md (CL-481's Needs-a-ruling and Status cells)

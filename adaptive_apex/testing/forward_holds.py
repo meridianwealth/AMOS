@@ -158,6 +158,15 @@ def hold_reason(row: dict, *, root: str = ".", void: Optional[Set[str]] = None) 
         except StationUnreproducible as exc:
             return (f"{sid}: {AVERAGED_HOLD} — the judged station cannot be "
                     f"reproduced: {exc}")
+    # 4. F15 / CL-481 (R-CL481-1, self-resolved, provisional): a
+    # single-name hold verdict whose instrument entered the universe
+    # AFTER its holdout began was chosen on that holdout. It stands as a
+    # record and is held here, before screening, so no screening
+    # request is filed for a pass that could not be nominated anyway.
+    from adaptive_apex.research import hold_selection as _hsel
+    _why = _hsel.nomination_hold(row, root=root)
+    if _why:
+        return f"{sid}: {_why}"
     scr = screening_of(str(row.get("instrument") or ""), root)
     if scr.testing_held:
         return f"{sid}: WAITING ON SCREENING ({scr.status}, {scr.source})"

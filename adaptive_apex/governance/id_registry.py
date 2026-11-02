@@ -2101,6 +2101,12 @@ CL_DISPOSITION: dict = {
     # F15 (2026-10-29, prod-f7, addendum 1002): CL-459 FIXED - holdout-discipline
     # outcomes are excluded from the presence recut by a dated phase re-ruling
     "459": "CR-PREMIUM-AND-BUCKET-ROUTE",
+    # CL-481 (2026-11-02, session prod-8a, addendum 1020): a hold verdict chosen
+    # with hindsight stands as a record and does not nominate - every judged
+    # hold row records its selection basis (`hold_selection`) and the forward
+    # intake holds a HINDSIGHT single-name pass. R-CL481-1 self-resolved and
+    # PROVISIONAL; the 34 passes already in paper RAISED.
+    "481": "CR-PREMIUM-AND-BUCKET-ROUTE",
     # F27 FAULT-INTAKE (2026-10-26, prod-49): CL-380 FOLDED onto L25 - the door's
     # own gate reads GREEN on a healthy door again (RULED option a+, addendum
     # 868); CL-402 FOLDED onto L25 - the door tests' estate is one moment.
