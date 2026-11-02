@@ -1305,6 +1305,9 @@ FAULT_CLASS: Dict[str, str] = {
     # J1-1 oracle reads an order sent while shut as a breach; R-CL479-1 sends
     # market-on-open while shut
     "CL-489": "K05",
+    # T0's verdict window cannot reject a restatement older than its 30
+    # recorded signals
+    "CL-490": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
