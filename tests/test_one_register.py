@@ -952,8 +952,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "a4fb3a231bce2f082435b69159dc8f426e9c1cf9"~~   # its pin, struck 2026-11-02 by the F16 / CL-480 fold below
 #: ~~UNFOLDED_CL_BASELINE = 72~~   # 2026-11-02 by the F16 / CL-480 fold (prod-e0, ledger addendum 1025; -1 +1: CL-480 folded onto L12 CR-FORWARD-EXPOSURE, CL-490 logged through the door) MEASURED with tools/ratchet_pin.py's measure_pin at vault 5b9d62a with "480" added to repo HEAD's CL_DISPOSITION (not the working copy's, which carries prod-f7's uncommitted "476"), and the arithmetic closes
 #: ~~UNFOLDED_CL_VAULT = "5b9d62af321a5b0bdb5120ea5486cb7b1a3ff677"~~   # its pin, struck 2026-11-02 by the F07 second fold below
-UNFOLDED_CL_BASELINE = 71   # 2026-11-02 by the F07 second fold (prod-2f, ledger addendum 1027; -2 +1: CL-475 and CL-488 folded onto L95 CR-HUNT-ALLOCATOR-LEARNER, CL-491 logged since the pin) MEASURED with id_registry.measure_pin at vault 82079fc with "475" and "488" added to repo HEAD's CL_DISPOSITION (not the working copy's, which carries prod-f7's uncommitted "476")
-UNFOLDED_CL_VAULT = "82079fcc7124a8adc423f87f81668917cd1f6c6d"
+#: ~~UNFOLDED_CL_BASELINE = 71~~   # 2026-11-02 by the F07 second fold (prod-2f, ledger addendum 1027; -2 +1: CL-475 and CL-488 folded onto L95 CR-HUNT-ALLOCATOR-LEARNER, CL-491 logged since the pin) MEASURED with id_registry.measure_pin at vault 82079fc with "475" and "488" added to repo HEAD's CL_DISPOSITION (not the working copy's, which carries prod-f7's uncommitted "476")
+#: ~~UNFOLDED_CL_VAULT = "82079fcc7124a8adc423f87f81668917cd1f6c6d"~~   # its pin, struck 2026-11-02 by the F01 / CL-476 fold below
+UNFOLDED_CL_BASELINE = 70   # 2026-11-02 by the F01 / CL-476 fold (prod-f7, ledger addendum 1022; -1 +0: CL-476 folded onto L96 CR-JUDGE-FILL, nothing logged since the pin) MEASURED with tools/ratchet_pin.py at vault c980c7f with "476" in this tree's CL_DISPOSITION, and the arithmetic closes
+UNFOLDED_CL_VAULT = "c980c7fb56bcce825168664e6c2c6bc28a1fb722"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1401,6 +1403,7 @@ UNFOLDED_CL_VAULT = "82079fcc7124a8adc423f87f81668917cd1f6c6d"
 #: concurrent engineering write. If one is ever required, it is its own dated
 #: ruling and not a line edit here.
 FOLDED_CL_IDS = frozenset({
+    "476",    # L96 CR-JUDGE-FILL - the creation judge prices each decision at the venue-executable fill, the next close where the series cannot; every judged row records the plan (F01, R-CL476-1)
     "480",    # L12 CR-FORWARD-EXPOSURE - the forward stage records what each holder leg first consumed and reads every holder against today's cache in shadow, never re-judged (F16, R-CL480-1/2, addendum 1025)
     "481",    # L87 CR-PREMIUM-AND-BUCKET-ROUTE - a hold verdict chosen with hindsight stands as a record and does not nominate; the selection basis is recorded on every judged hold row (F15, addendum 1020)
     "473",    # L57 CR-SHAPE-MAP - the swing horizon: RSI(2) with the trend filter as an element on daily equity cells; Double 7s and the range input refused (F04, addendum 1018)

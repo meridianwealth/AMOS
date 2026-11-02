@@ -1614,8 +1614,17 @@ def series_for(prices, tickers) -> dict:
     return {t: [(d, v[d]) for d in sorted(common)] for t, v in got.items()}
 
 
-def single_returns(per, family, params, cost) -> list:
-    """Equal-weight across the named instruments; cost on the turn."""
+def single_returns(per, family, params, cost, fills=None) -> list:
+    """Equal-weight across the named instruments; cost on the turn.
+
+    `fills` (CL-476, R-CL476-1, ledger addendum 1019) maps an instrument to
+    its `fill_convention.FillPlan`: the creation JUDGE passes one and each
+    bar is then priced where the venue can fill the decision (the position
+    from two bars back held to the fill, the one from one bar back from the
+    fill, the turn charged on the bar the fill lies in). Without it, the
+    same close, unchanged — the screen and the pilot read that."""
+    if fills:
+        from adaptive_apex.research import fill_convention as fc
     fn = SINGLE[family]
     positions, n_bars = {}, max(len(s) for s in per.values())
     for t, s in per.items():
@@ -1629,6 +1638,14 @@ def single_returns(per, family, params, cost) -> list:
         day, k = 0.0, 0
         for t, s in per.items():
             if i >= len(s) or i < 1:
+                continue
+            if fills and t in fills:
+                hp2 = 1.0 if positions[t].get(i - 2, 0) else 0.0
+                hp1 = 1.0 if positions[t].get(i - 1, 0) else 0.0
+                f = fills[t].inner[i]
+                g = fc.earned(hp2, hp1, f, s[i - 1][1], s[i][1])
+                day += g - (cost / 2 if hp1 != hp2 else 0.0)
+                k += 1
                 continue
             held = positions[t].get(i - 1, 0)
             r = math.log(s[i][1] / s[i - 1][1]) if held else 0.0
@@ -1837,7 +1854,7 @@ def dated_single(per, ticker, family, params, cost):
             if WARMUP + j < len(s)}
 
 
-def trades_for(per, ticker, family, params, cost):
+def trades_for(per, ticker, family, params, cost, fill_path=None):
     """A closed-trade ledger for ONE instrument, for `evaluate_kill_criteria`.
 
     **WHY BUILD A LEDGER INSTEAD OF COMPUTING KC2 AND KC3 FROM THE RETURNS.**
@@ -1858,19 +1875,35 @@ def trades_for(per, ticker, family, params, cost):
     Long/flat only, which is what every family in `SINGLE` produces. Costs are
     carried in the fill prices, half a round trip on each leg, which is where
     `build_strategy_curve` expects them.
+
+    `fill_path` (CL-476, R-CL476-1) is the judge's fills indexed by DECISION
+    (`FillPlan.fill_path`): a decision on bar k executes at `fill_path[k]`,
+    and the price path the criteria read IS those fills, so a trade and its
+    comparator stand on the same executable prices. Decisions are made on
+    the series' own closes; the path ends at its last priced fill (a
+    trailing None is a decision not yet executable), and an open position is
+    closed there. Without it, the closes, unchanged.
     """
     s = per[ticker]
     fn = SINGLE[family]
+    px = [p for _, p in s]
+    if fill_path is not None:
+        px = list(fill_path)
+        while px and px[-1] is None:
+            px.pop()
+        if len(px) > len(s) or any(p is None or p <= 0 for p in px):
+            raise ValueError("trades_for: a fill path must be priced on every "
+                             "decision it covers and no longer than the series")
     pos, trades, entry = 0, [], None
-    for i in range(WARMUP, len(s)):
+    for i in range(WARMUP, len(px)):
         nxt = fn(s, i, params, pos)
         if nxt and not pos:
             entry = i
         elif pos and not nxt and entry is not None:
             trades.append({
                 "entry_bar_index": entry, "exit_bar_index": i,
-                "entry_fill_price": s[entry][1] * (1 + cost / 2),
-                "exit_fill_price": s[i][1] * (1 - cost / 2)})
+                "entry_fill_price": px[entry] * (1 + cost / 2),
+                "exit_fill_price": px[i] * (1 - cost / 2)})
             entry = None
         pos = nxt
     if pos and entry is not None:
@@ -1879,10 +1912,10 @@ def trades_for(per, ticker, family, params, cost):
         # criterion, and the most recent trade is the one least likely to be
         # representative of the fitted past.
         trades.append({
-            "entry_bar_index": entry, "exit_bar_index": len(s) - 1,
-            "entry_fill_price": s[entry][1] * (1 + cost / 2),
-            "exit_fill_price": s[-1][1] * (1 - cost / 2)})
-    return trades, [p for _, p in s]
+            "entry_bar_index": entry, "exit_bar_index": len(px) - 1,
+            "entry_fill_price": px[entry] * (1 + cost / 2),
+            "exit_fill_price": px[-1] * (1 - cost / 2)})
+    return trades, px
 
 
 def record_measurements(*, members, family, tickers, per, base, ev, bh,

@@ -396,27 +396,172 @@ def _g4_daily_clocks(symbol, held_map):
     return _held_book_clocks(), _g4c.clock_one(dict(held_map), symbol)
 
 
-def _g4_disaggregate(family, params, series, cost, held_map, inst_key, interval):
+def _g4_disaggregate(family, params, series, cost, held_map, inst_key, interval,
+                     fill_plan=None):
     """F02 / CL-409 (amendment 6): the candidate's 4h/8h block P&L split into
     hourly P&L from the rule's positions and the hourly rows the blocks were
     taken from. The positions are recomputed exactly as
     `run_specifications.single_returns` keeps them; the split checks every
     block against its own net, so a recomputation that drifted is REFUSED,
-    never used."""
+    never used.
+
+    CL-476 (R-CL476-1): under the judge's fill plan a block's P&L is earned
+    by the position decided one block EARLIER wherever the plan fell back to
+    the next close, so the split reads the positions lagged one block, which
+    reproduces the plan's net exactly. A plan with any executable fill moves
+    the position INSIDE a block, which one position per block cannot carry:
+    that split is refused by name and g4 keeps the blocks."""
     from adaptive_apex.research import g4_clock as _g4c
     hourly = _HOURLY_ROWS.get((inst_key, interval))
     if not hourly:
         return _g4c.Disaggregation(None, 0, "the hourly rows were not read")
+    if fill_plan is not None and fill_plan.n_executable:
+        return _g4c.Disaggregation(None, 0, (
+            f"the fill plan executes {fill_plan.n_executable} decisions inside "
+            "a block (CL-476); one position per block cannot split them"))
     try:
         fn = rs.SINGLE[family]
         pos, positions = 0, {}
         for i in range(rs.WARMUP, len(series)):
             pos = fn(series, i, params, pos)
             positions[i] = pos
+        if fill_plan is not None:
+            positions = {i: positions.get(i - 1, 0)
+                         for i in range(rs.WARMUP, len(series))}
         return _g4c.disaggregate_blocks(series, hourly, positions, cost, held_map)
     except Exception as exc:                            # noqa: BLE001
         return _g4c.Disaggregation(None, 0, f"split raised: {type(exc).__name__}: "
                                             f"{str(exc)[:160]}")
+
+
+def _judge_fill_plan(sym, series, interval, run_on, *, continuous=False):
+    """CL-476 (R-CL476-1, ledger addendum 1019): the fill every decision of
+    this cell is JUDGED at, from the data this tree already holds. Never
+    raises, and every bar it cannot price falls back to the next close with
+    the reason on the row.
+
+    SESSION venue: the next open, from the vendor's OHLCV file through the
+    data door (`market_data.get_daily_ohlcv`), carried onto the judged
+    series' own price scale by that day's ratio of the series' close to the
+    file's raw close (so a split or dividend adjustment on either side cancels
+    within the day). Under `--continuous` a file older than the series is
+    refreshed through the fetch memory, as `prepare_instrument` refreshes the
+    series; otherwise the file is read as it stands and later bars fall back.
+
+    CONTINUOUS venue: the close plus the execution delay
+    `runtime/execution_delay.py` BOUNDS for the venue
+    (`fill_convention.measured_latency_s`), priced from the series' cached 1h
+    file at the bar close the series clock confirms
+    (`series/series_clock.py`). No bound, no delay: every bar falls back, and
+    nothing else is read."""
+    from adaptive_apex.research import fill_convention as fc
+    closes = [c for _, c in series]
+    vc = fc.venue_class_for(sym)
+    target = fc.NEXT_OPEN if vc == fc.SESSION else fc.CLOSE_PLUS_LATENCY
+    try:
+        if vc == fc.SESSION:
+            if interval != "1d":
+                return fc.plan_fills(series, venue_class=vc, interval=interval)
+            return _session_plan(sym, series, run_on, continuous=continuous)
+        venue = next((v for suf, v in fc.LATENCY_VENUE.items()
+                      if sym.endswith(suf)), None)
+        rec = None
+        p = REPO / "data" / "live" / "execution_delay.json"
+        if p.exists():
+            from adaptive_apex.runtime.durable_replace import read_shared_text
+            rec = json.loads(read_shared_text(p))
+        lat, basis = fc.measured_latency_s(rec, venue or "?")
+        inputs = (("execution_delay", "data/live/execution_delay.json"),)
+        if lat is None:
+            return fc.plan_fills(series, venue_class=vc, interval=interval,
+                                 latency_s=None, latency_basis=basis,
+                                 why_no_inputs=basis, inputs=inputs)
+        return _continuous_plan(sym, series, interval, run_on, lat, basis,
+                                inputs)
+    except Exception as exc:                            # noqa: BLE001
+        return fc.next_close_plan(
+            closes, venue_class=vc, target=target,
+            reason=f"plan raised: {type(exc).__name__}: {str(exc)[:160]}")
+
+
+def _session_plan(sym, series, run_on, *, continuous):
+    """`_judge_fill_plan`'s session branch: the next open, rescaled."""
+    from adaptive_apex.data_vendors import market_data as _md
+    from adaptive_apex.research import fill_convention as fc
+    safe = sym.replace("/", "-").replace(".", "_")
+    path = _md.CACHE / f"{safe}_ohlcv.csv"
+    spec = {"symbol": sym}
+    rows, how = None, "cache"
+    if path.exists():
+        rows = _md.get_daily_ohlcv(spec, fetched_on=run_on)
+    if continuous and (not rows or rows[-1][0] < series[-1][0]):
+        from adaptive_apex.data_vendors import fetch_memory as _fm
+        mem, now = _fm.shared(str(REPO)), _fm.orchestration_now()
+        key = f"{sym}@1d-ohlcv@eodhd"
+        if mem.decide(key, vendor="eodhd", now=now).ask:
+            try:
+                rows = _md.get_daily_ohlcv(spec, fetched_on=run_on, refresh=True)
+                mem.record_success(key, vendor="eodhd", now=now)
+                how = "refreshed"
+            except Exception as exc:                    # noqa: BLE001
+                mem.record_failure(key, vendor="eodhd", now=now,
+                                   refusal=_refusal_row(exc, sym, "1d"),
+                                   exc_type=type(exc).__name__,
+                                   detail=str(exc)[:160])
+    inputs = (("opens", f"data/cache/{safe}_ohlcv.csv ({how})"),)
+    if not rows:
+        return fc.plan_fills(series, venue_class=fc.SESSION,
+                             why_no_inputs="no OHLCV file for the series",
+                             inputs=inputs)
+    by = {r[0]: (r[1], r[4]) for r in rows}
+    opens = {}
+    for d, c in series:
+        o_c = by.get(d)
+        if o_c and o_c[0] > 0 and o_c[1] > 0 and c > 0:
+            opens[d] = o_c[0] * (c / o_c[1])
+    return fc.plan_fills(series, venue_class=fc.SESSION, opens=opens,
+                         inputs=inputs)
+
+
+def _continuous_plan(sym, series, interval, run_on, lat, basis, inputs):
+    """`_judge_fill_plan`'s continuous branch, reached only with a bounded
+    delay: the first 1h close at or after the bar's confirmed close plus it."""
+    import datetime as _dt
+    from adaptive_apex.data_vendors import market_data as _md
+    from adaptive_apex.research import fill_convention as fc
+    safe = sym.replace("/", "-").replace(".", "_")
+    if not (_md.CACHE / f"{safe}_1h.csv").exists():
+        return fc.plan_fills(series, venue_class=fc.CONTINUOUS, latency_s=lat,
+                             latency_basis=basis, interval=interval,
+                             why_no_inputs="no cached 1h file for the series",
+                             inputs=inputs)
+    utc = _dt.timezone.utc
+    fine = []
+    for k, v in get_bars({"symbol": sym}, interval="1h", fetched_on=run_on):
+        if v > 0:
+            t = _dt.datetime.strptime(k[:16], "%Y-%m-%d %H:%M").replace(tzinfo=utc)
+            fine.append((t + _dt.timedelta(hours=1), float(v)))   # its CLOSE
+    fine.sort()
+    close_utc = {}
+    if interval == "1d":
+        from adaptive_apex.series import series_clock as _sc
+        reading = _sc.reading_for(sym)
+        for d, _ in series:
+            lag = reading.lag_on(d[:10])
+            if lag is not None:
+                day = _dt.date.fromisoformat(d[:10]) + _dt.timedelta(days=lag)
+                close_utc[d] = _sc.anchor_close_utc(sym, day)
+    else:
+        hours = {"4h": 4, "8h": 8, "1h": 1}.get(interval)
+        for d, _ in series:
+            if hours:
+                t = _dt.datetime.strptime(d[:16], "%Y-%m-%d %H:%M").replace(tzinfo=utc)
+                close_utc[d] = t + _dt.timedelta(hours=hours)
+    return fc.plan_fills(series, venue_class=fc.CONTINUOUS, interval=interval,
+                         close_utc=close_utc, fine=fine, latency_s=lat,
+                         latency_basis=basis,
+                         inputs=inputs + (("fine", f"data/cache/{safe}_1h.csv"),
+                                          ("clock", "series/series_clock.py")))
 
 
 def _lessons():
@@ -1737,8 +1882,20 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                    interval="1d", bars_per_year=252,
                    capture_per_trip_bps=None, cost_basis=None,
                    prior_judgements=None, discipline=None, cross_rule=None,
-                   prior_rows=None, judged_object="candidate"):
+                   prior_rows=None, judged_object="candidate", fill_plan=None):
     """One-candidate held-out batch: sweeps, eight doors, SPA, g2.
+
+    `fill_plan` (CL-476, RULED by Hussain, R-CL476-1, ledger addendum 1019)
+    is the `fill_convention.FillPlan` this cell's decisions are PRICED at:
+    the venue-executable fill bar by bar, the next close wherever the series
+    cannot price it. Every return the doors read — the sweep variants, the
+    station, the gross stream, the timing pairs, the kill criteria's trades
+    and the cross-rule pool the caller built with the same plan — is then
+    priced there; the criterion (which passes survive) is unchanged, only the
+    price a decision is scored at. The row's `fill_convention` block names
+    the plan and the verdict's sensitivity to the paper twin's fill, and
+    gates nothing. `None` (a direct caller, a test) is the same close, as
+    before the ruling, and the block says so.
 
     `judged_object` (F12, CL-51 / CL-326, RULED by Hussain in ledger addendum
     814) names WHICH object the doors judge: "candidate", the cited grid point
@@ -1831,6 +1988,10 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
 
     grid, _ = rs.GRIDS[family]
     resolved = {t.trial_id for t in read(POOL) if t.is_resolved}
+    # CL-476 (R-CL476-1): the plan every return below is priced at; `_fpath`
+    # is the same fills indexed by decision, for the trade-shaped readers.
+    _fills = {inst_key: fill_plan} if fill_plan is not None else None
+    _fpath = fill_plan.fill_path() if fill_plan is not None else None
     variants = []
     # F06: a variant's cluster is a property of its development RETURNS, so
     # it is measured below and arrives with the variant's answer — the
@@ -1851,7 +2012,8 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                        f"only, for {batch_id}; registered before scoring"),
                 regime_label=dev_label))
             pool_ids.add(vid)
-        net = rs.single_returns({inst_key: series}, family, params, cost)
+        net = rs.single_returns({inst_key: series}, family, params, cost,
+                                fills=_fills)
         dated = [(series[i][0], net[i - rs.WARMUP])
                  for i in range(rs.WARMUP, len(series))]
         dated = [(d, r) for d, r in dated if d in labels]
@@ -1905,7 +2067,7 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     _sb = None
     if judged_object == "station":
         _sb = _sd.build(series, rs.SINGLE[family], grid, cost=cost,
-                        labels=labels, warmup=rs.WARMUP)
+                        labels=labels, warmup=rs.WARMUP, fills=fill_plan)
         if ([d for d, _ in _sb.dated] != [d for d, _ in dated]
                 or _sb.dev_n != dev_n):
             raise RuntimeError(
@@ -1955,12 +2117,21 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     # (`held = positions[t].get(i - 1, 0)`) — decide at i-1, earn at i, read
     # from that function rather than assumed.
     _timing = []
+    # CL-476: under a fill plan the return paired with a position is the one
+    # it was EXPOSED to, fill to fill (`_fpath[i-1]` to `_fpath[i]`), and a
+    # pair whose second fill lies past the development window is left out.
+    _dev_last = (max((i for i, (d, _) in enumerate(series) if d <= dev_end),
+                     default=-1) if _fpath is not None else None)
     for i in range(rs.WARMUP, len(series)):
         if series[i][0] > dev_end:
             break
-        if i >= 1 and series[i - 1][1] > 0 and series[i][1] > 0:
+        if _fpath is None:
+            if i >= 1 and series[i - 1][1] > 0 and series[i][1] > 0:
+                _timing.append((series[i][0], float(pos),
+                                math.log(series[i][1] / series[i - 1][1])))
+        elif i + 1 <= _dev_last and _fpath[i - 1] and _fpath[i]:
             _timing.append((series[i][0], float(pos),
-                            math.log(series[i][1] / series[i - 1][1])))
+                            math.log(_fpath[i] / _fpath[i - 1])))
         nxt = fn(series, i, candidate, pos)
         if nxt:
             run += 1
@@ -1975,7 +2146,8 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         # F12: the station's own walk — p-bar held into each bar, and its
         # holding runs (the shadow block's embargo reads their maximum)
         _dev_raw = sum(1 for d in _sb.station.dates if d <= dev_end)
-        _timing = _sd.timing_tuples(series, _sb, dev_end, labels)
+        _timing = _sd.timing_tuples(series, _sb, dev_end, labels,
+                                    fill_path=_fpath)
         episodes, run = [], 0
         for _p in _sb.station.positions[:_dev_raw]:
             if _p > 0:
@@ -2034,7 +2206,8 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     m_dev = sum(dev) / len(dev)
     v_dev = sum((x - m_dev) ** 2 for x in dev) / (len(dev) - 1)
     vol_ann = math.sqrt(v_dev) * math.sqrt(252)
-    gross = rs.single_returns({inst_key: series}, family, candidate, 0.0)
+    gross = rs.single_returns({inst_key: series}, family, candidate, 0.0,
+                              fills=_fills)
     gdated = [(series[i][0], gross[i - rs.WARMUP])
               for i in range(rs.WARMUP, len(series))]
     gdev = [r for d, r in gdated if d in labels][:dev_n]
@@ -2049,8 +2222,12 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
 
     dev_end_i = next(i for i, (d, _) in enumerate(series)
                      if d == dev_end) + 1
-    trades, closes = rs.trades_for({inst_key: series[:dev_end_i]},
-                                   inst_key, family, candidate, cost)
+    # CL-476: the kill criteria read the FILL path; its development part
+    # stops one decision short of the window's end, whose fill lies in the
+    # first holdout bar.
+    trades, closes = rs.trades_for(
+        {inst_key: series[:dev_end_i]}, inst_key, family, candidate, cost,
+        fill_path=(_fpath[:dev_end_i - 1] if _fpath is not None else None))
     kc = evaluate_kill_criteria(candidate=sid, validator_asset=inst_key,
                                 trades=trades, closes=closes)
     if _sb is not None:
@@ -2145,6 +2322,13 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
             # R-F08-2 limit (ii): the instrument's own return on the same
             # development bars, so a refusal can be classed DRIFT-REFUSED
             _bh = dict((d, r) for d, _h, r in _tim)
+            if _fpath is not None:
+                # CL-476: the timing pairs are fill-to-fill under a plan; the
+                # instrument's own return on a bar is still close to close
+                _bh = {series[i][0]: math.log(series[i][1] / series[i - 1][1])
+                       for i in range(1, len(series))
+                       if series[i - 1][1] > 0 and series[i][1] > 0
+                       and series[i][0] in labels}
             _bh_dev = ([_bh[d] for d in _dev_dates]
                        if all(d in _bh for d in _dev_dates) else None)
             _xr = _xrd.evaluate(
@@ -2217,7 +2401,8 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     _g4_cand, _g4_iv, _g4_split = held_map, interval, None
     if interval in _g4c.RESAMPLED_FROM_1H:
         _g4_split = _g4_disaggregate(family, candidate, series, cost,
-                                     held_map, inst_key, interval)
+                                     held_map, inst_key, interval,
+                                     fill_plan=fill_plan)
         if _g4_split.returns is not None:
             _g4_cand, _g4_iv = _g4_split.returns, "1h"
     _g4_intraday = any(_g4c.is_intraday_key(k) for k in _g4_cand)
@@ -2275,7 +2460,7 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     # window. Never raises: a record may not take the judge down.
     try:
         _all_trades, _ = rs.trades_for({inst_key: series}, inst_key, family,
-                                       candidate, cost)
+                                       candidate, cost, fill_path=_fpath)
         _dates = [d for d, _ in series]
         _dv = _pp.trades_in_window(trades, _dates[:dev_end_i],
                                    first=dated[0][0], last=dev_end)
@@ -2306,6 +2491,18 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     except Exception as exc:                        # noqa: BLE001
         _performance = {"state": "RAISED", "gates": False,
                         "reason": f"{type(exc).__name__}: {str(exc)[:300]}"}
+    try:
+        from adaptive_apex.research import fill_convention as _fc
+        _fill_block = _fc.judged_record(
+            series, rs.SINGLE[family], candidate, cost, rs.WARMUP,
+            dated[dev_n][0] if len(dated) > dev_n else "~", plan=fill_plan)
+        if _sb is not None:
+            _fill_block["object_note"] = (
+                "the readings are the cited grid point's; the station's own "
+                "returns are priced at the same plan")
+    except Exception as exc:                            # noqa: BLE001
+        _fill_block = {"state": "RAISED", "gates": False,
+                       "reason": f"{type(exc).__name__}: {str(exc)[:300]}"}
     f25 = (cf.initialise_f25(_F25_LEDGER, strategy_id=sid,
                              creation_score=g2.deflated_sharpe if g2 else None,
                              judged_on=run_on)
@@ -2398,6 +2595,11 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         # how many of this cell's prior reads stood on another vintage.
         # Recorded, never gating; the holdout discipline reads nothing here.
         "data": _data_block,
+        # CL-476 (R-CL476-1, ledger addendum 1019): the fill this verdict was
+        # PRICED at — the plan, bar counts executable and fallback with the
+        # reasons — and its sensitivity to the paper twin's next close.
+        # Recorded; `gates` is False and nothing above reads it.
+        "fill_convention": _fill_block,
         # F88 / CL-298 (RULED, addendum 799): the §E form this verdict was
         # judged under, every field with its value, source and R1 basis, and
         # its shadow assessment. RECORDED; nothing below reads it.
@@ -3054,7 +3256,7 @@ def _f04_gate(*, run_on: str, family: str, sym: str, interval: str,
 
 
 def cross_rule_pool(*, run_on: str, sym: str, interval: str, data_date: str,
-                    series, labels, cost, family: str):
+                    series, labels, cost, family: str, fill_plan=None):
     """CL-219 (F08): every OTHER rule the plan admits on this cell, at the
     configuration it is screened at, as dated returns — the rest of R-KILL-4's
     pool, *"its own grid plus every other configuration the same act
@@ -3073,6 +3275,9 @@ def cross_rule_pool(*, run_on: str, sym: str, interval: str, data_date: str,
     from adaptive_apex.research import family_scope as fs
     st = _f04_state(run_on)
     out, unseen, admitted, seen = {}, [], [], set()
+    # CL-476: the other rules are priced at the candidate's own fill plan, so
+    # the door compares returns earned at one price
+    _xfills = {sym: fill_plan} if fill_plan is not None else None
     prior = f04_prior_looks(family, sym)
     # R-F08-2 limit (i), addendum 715: earlier looks are counted by effective
     # breadth, read from each family's VISIBLE grid on this instrument. The
@@ -3109,7 +3314,8 @@ def cross_rule_pool(*, run_on: str, sym: str, interval: str, data_date: str,
         try:
             if fam == "volume_spike" and not st.get("error"):
                 rs.register_aux(f"vol.{sym}", st["ctx"].volume(sym))
-            net = rs.single_returns({sym: series}, fam, cand, cost)
+            net = rs.single_returns({sym: series}, fam, cand, cost,
+                                    fills=_xfills)
             dated = [(series[i][0], net[i - rs.WARMUP])
                      for i in range(rs.WARMUP, len(series))]
             out[key] = [(d, r) for d, r in dated if d in labels]
@@ -3122,7 +3328,8 @@ def cross_rule_pool(*, run_on: str, sym: str, interval: str, data_date: str,
             try:
                 g_out = {}
                 for gp in fs.scoped_grid(rs, fam, params):
-                    g_net = rs.single_returns({sym: series}, fam, gp, cost)
+                    g_net = rs.single_returns({sym: series}, fam, gp, cost,
+                                              fills=_xfills)
                     g_out[",".join(f"{a}={b}" for a, b in sorted(gp.items()))] = [
                         (series[i][0], g_net[i - rs.WARMUP])
                         for i in range(rs.WARMUP, len(series))
@@ -3618,10 +3825,17 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         # CL-219 (F08): the other rules the plan admits here, for KC4's bar.
         # Never raises: a pool that cannot be built is handed on as
         # PoolUnavailable and the judge REFUSES under GATE with the reason.
+        # CL-476 (R-CL476-1, addendum 1019): the fill the judge prices this
+        # cell's decisions at. Never raises; a bar it cannot price falls back
+        # to the next close, named on the row.
+        _fill_plan = _judge_fill_plan(sym, series, hunt_iv, run_on,
+                                      continuous=bool(getattr(args, "continuous",
+                                                              False)))
         try:
             _xr_pool = cross_rule_pool(
                 run_on=run_on, sym=sym, interval=hunt_iv, data_date=data_date,
-                series=series, labels=labels, cost=cost, family=family)
+                series=series, labels=labels, cost=cost, family=family,
+                fill_plan=_fill_plan)
         except Exception as exc:                        # noqa: BLE001
             log(f"  [{sym}|{eff_name}] cross-rule pool unavailable: "
                 f"{type(exc).__name__}: {exc}")
@@ -3648,7 +3862,9 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             # for an allowed retry (643 (3)); nothing else.
             discipline=_hd,
             # F12 (CL-51): the averaged rule is the judged object (814)
-            judged_object=JUDGED_OBJECT)
+            judged_object=JUDGED_OBJECT,
+            # CL-476 (R-CL476-1): the venue-executable fill, built above
+            fill_plan=_fill_plan)
         # F10 (CL-06, and the health estate's ask item 1, *"the charged cost
         # per judged cell, bps and basis, as the judge used them"*): the cost
         # the doors were judged at, its source, and whether the ORDER EDGE can

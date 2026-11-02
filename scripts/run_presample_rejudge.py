@@ -192,7 +192,10 @@ def run(as_of: str, *, limit: int = 0, targets=None, pool=None, passes=None,
             f"CL-41 (i) pre-sample re-judgement of {t['strategy_id']}",
             interval="1d", bars_per_year=lb.BARS_PER_YEAR["1d"],
             cost_basis=cell.cost_basis, prior_judgements=len(t["prior_rows"]),
-            discipline=dec)
+            discipline=dec,
+            # CL-476 (R-CL476-1): a counted look is a NEW judgement, priced at
+            # the venue-executable fill like the loop's own
+            fill_plan=lb._judge_fill_plan(sym, series, "1d", as_of))
         row["cost"] = ccm.cost_record(cost=cell.cost, source=cell.cost_source,
                                       basis=cell.cost_basis)
         row["presample"] = {**blk.as_dict(), "rejudge_of": t["strategy_id"],

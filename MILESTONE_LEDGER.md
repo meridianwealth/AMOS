@@ -94011,3 +94011,132 @@ RULINGS: CL-475 and CL-488 RULED by Hussain in addendum 1024 (R-CL475-1), built 
 FILES: `adaptive_apex/research/hunt_allocation.py`; `adaptive_apex/research/sweep_preparation.py`; `scripts/loop_background.py` (`hunt_plan`, `main`); `scripts/mc_cl475_daily_budget.py`; `tests/test_cl475_daily_budget.py`; `research/R-F07-hunt-allocator-learner.md`; `tools/fold_pending/F07_cl475_apply.py`; `adaptive_apex/governance/id_registry.py`; `tests/test_one_register.py`; `MILESTONE_LEDGER.md`; the gate's two records under `artifacts/mc_cl475_daily_budget/`.
 
 *Dated note 2026-11-02 (session adaptive-apex-oneclick-prod-2f) — the commits and the suite.* This build landed in repo commit 97c0b2fc and vault commit 82079fc (CL-475 and CL-488 FIXED, L95's dated sentence). The suite was run with `-n 16` in the live tree. Before, taken at the build's start: 11,358 collected, 11,344 passed, 6 failed, 8 skipped. After: 11,371 collected, 11,359 passed, 4 failed, 8 skipped. Collected rose 13, exactly this build's `tests/test_cl475_daily_budget.py`. All four after-run failures were in the before run, and none is this build's. Two read other sessions' work: the tester loop's runs store, which the live loop-stages test reads as ambiguous, and ten other research notes without an agreement line. A third, the planted-unfolded ratchet test, reads prod-f7's uncommitted pin in the live tree and passes at HEAD. The fourth, the band-bound test, was in the baseline. At a `git archive` export of 97c0b2fc, the 13 new tests, the 21 F07 tests, the 6 planted-arm tests and the 19 register tests pass (59 of 59), and `scripts/mc_cl475_daily_budget.py` reads all five invariants ok.
+
+---
+
+## Addendum 1022 — F01 / CL-476 BUILT under R-CL476-1: the creation judge prices each decision at the venue-executable fill, bar by bar, with the next close where the series cannot price it, and every new judged row records the plan and its gap to the paper twin's fill; folded onto L96 CR-JUDGE-FILL (session adaptive-apex-oneclick-prod-f7; 2026-11-02)
+
+**Ruling built.** CL-476 was RULED by Hussain, *"yes"*, option (1), as
+R-CL476-1 in ledger addendum 1019. This addendum builds its reading,
+parts (i) to (vii). The criterion is unchanged: which passes survive is
+untouched. What changed is the price a decision is scored at.
+
+**The gap (R3).** `scripts/run_specifications.py` `single_returns` filled a
+decision at the close the rule had just read (*"held = positions[t].get(i - 1,
+0)"* then *"r = math.log(s[i][1] / s[i - 1][1]) if held"*). No venue gives that
+fill. No judged row named its fill.
+
+**What the mechanism does that no check requires.** It prices every reader
+the doors use at the same executable fill:
+
+- the sweep variants and the station with its plateau neighbours;
+- the gross stream and the timing pairs;
+- the kill criteria's trades, on the fill path;
+- the cross-rule pool's other rules.
+
+It does this bar by bar, so a series with a hole in its opens or hourly
+bars is priced where it can be and named where it cannot. It never prices
+the whole series at the fallback.
+
+**Built.**
+
+- **`adaptive_apex/research/fill_convention.py`** (`fill-convention-2`).
+  - `FillPlan` and `plan_fills` set the fill per bar. A session venue fills
+    at the next open. A continuous venue fills at the close plus the delay
+    `adaptive_apex/runtime/execution_delay.py` BOUNDS, taken from the 1h file
+    at the series-clock close. Anywhere else the fill is the next close,
+    each fallback with its reason.
+  - `earned` is the one per-bar formula. It is dated by the market bar, so
+    the regime-label filter, g4, the cross-rule pool and the holdout
+    boundary still join one market day to one market day.
+  - `measured_latency_s` reads a delay only where BOTH legs carry a 95%
+    bound.
+  - `judged_record` builds the row's block. `ENGINES` declares the judge
+    VENUE_EXECUTABLE, the screen SAME_CLOSE and the twin NEXT_CLOSE.
+- **`scripts/run_specifications.py`.** `single_returns(fills=)` and
+  `trades_for(fill_path=)`. Without them the behaviour is the same as before.
+- **`adaptive_apex/research/station_doors.py`.** `build(fills=)`, `priced`
+  and `timing_tuples(fill_path=)`. `spec_ensemble.ensemble` is called
+  unchanged. Its parameter set is pinned by
+  `tests/test_f12_station.py::test_the_station_has_no_performance_parameter`,
+  which went red against the first draft (a `split` argument). The draft
+  moved; the check did not (R3).
+- **`scripts/loop_background.py`.**
+  - `_judge_fill_plan` never raises. Session opens come through the data
+    door on the series' own scale. Under `--continuous` a stale OHLCV file
+    refreshes through the fetch memory.
+  - `judge_survivor(fill_plan=)`, `cross_rule_pool(fill_plan=)`, and the
+    row's `fill_convention` block (gates False).
+  - g4's hourly split reads lagged positions under a fallback plan and is
+    refused by name under an executable intraday one.
+- **`scripts/run_presample_rejudge.py`.** A counted pre-sample look is a new
+  judgement, so it is priced at the plan.
+
+**Evidence.**
+
+- **Gate `scripts/mc_cl476_fill_convention.py`.** Amendment 3 was
+  pre-registered before run 3, sha1 90e25be4, under the gate's own folder in
+  `artifacts/`. The run was GREEN on seeds 20261102, 476, 7 and 1102476, with
+  100 worlds a cell. I1 to I10 held on every seed, and six plants each read
+  RED on their target, the new one being P-peek on I10.
+  - The shipped path agreed with the research judge on 492 to 499 of 500
+    cells per venue (I8).
+  - A seam false-passes 1 of 200 and 0 of 300 NONE worlds (I9).
+  - 30 of 30 cells are causal on every seed (I10).
+- **Measured price of the fallback.** On continuous fast reversion, half the
+  window at the next close cuts the pass rate from 0.83 to 0.17.
+- **Real-judge smoke** (scratch stores):
+  - AMD.US is priced at the next open on 9,275 of 9,275 bars.
+  - CHFZAR.FOREX and BTC-USD.CC fall back on every bar, as "execution delay
+    not measured", because the order journal holds no fill.
+  - CHFZAR stretch reversion passes at the same close and fails under the
+    plan. Its KC1 falls from 2.65 to 0.83.
+- **Tests.** `tests/test_fill_convention.py` has 46. The census test
+  `test_every_return_the_judge_and_its_pool_read_is_handed_the_plan` has a
+  red plant. The causality test has a red plant. Twins against
+  `single_returns`, the station and the trade ledger.
+- **Note.** `research/R-CL476-fill-convention.md` §13. Running the first
+  planted twin showed the telescope identity is NOT a causality check, so
+  causality is its own test.
+
+**Fold.** CL-476 is FIXED and folded onto L96 CR-JUDGE-FILL, a new register
+row, DONE, in vault b590747. `CL_DISPOSITION` and `FOLDED_CL_IDS` carry
+"476". The ratchet was re-pinned with `tools/ratchet_pin.py`: 70 at vault
+c980c7f, -1 +0, on the HEAD after the F16 and F07 folds, which had
+re-pinned to 71 between them.
+
+**Correction, same day.** This build first announced itself as addendum
+1021. That number was already committed by amos-assistant (b809d02c, CL-480
+ruling 1), so the build is 1022. The vault row and cell first cited 1021, and
+are corrected to 1022 by vault commit 291979b.
+
+**Suite.**
+
+- **Before** (HEAD cb5495d7): 11,223 collected, 11,200 passed, 14 failed,
+  8 skipped, 1 error. Twelve of the fifteen pass on re-run. Three persist,
+  none of them this build's:
+  - `test_r24_proposal_legs`: ten notes from other sessions;
+  - `test_band_bound_is_declared`: live data;
+  - `test_health_loop_stages`: an ambiguous runs store.
+- **After** (working tree with this build): 11,337 collected, 11,323
+  passed, 4 failed, 8 skipped, 2 errors.
+  - The same three persistent reds as before, with the same reasons.
+  - Both `test_x07_effective_n_reachability` errors pass on re-run
+    (transient).
+  - One red was this build's:
+    `test_register_schema_conformance.py::test_every_row_built_today_is_one_line`
+    read L96's Item cell at 144 characters against 120. It was fixed in the
+    register (vault c980c7f, the cell only), and that file reads 7 passed.
+  - Collected grew by 114: 24 are this build's, and the rest are other
+    sessions' tests landed since the baseline.
+
+LEFTOVERS: auction fill costs are not in the registry, so an equity's next-open fill is priced at the registered spread — `LIMIT — a measurement before any auction-specific cost, by the session that proposes it`
+LEFTOVERS: the FX hourly latency sample is small and decides nothing alone — `LIMIT — the convention rests on executability, and the latency figure is re-read as the 1h series grows`
+LEFTOVERS: market-on-close from a pre-close signal is unbuilt and unmeasured — `RULING CL-479`
+LEFTOVERS: continuous venues are judged at the next close on every bar until the order journal bounds both delay legs — `LIMIT — measured price in the note's 13.3 and 13.4, the venue branch prices itself once execution_delay bounds the delay`
+LEFTOVERS: the sweep screen and the pilot still read the same close — `LIMIT — by design, an optimistic screen can only send the judge more candidates`
+LEFTOVERS: reproductions of past verdicts call the judge without a plan — `LIMIT — a past verdict is reproduced at the convention it was judged under, and its row says so`
+LEFTOVERS: the vendor FX daily open is on another clock from the close — `CL-487`
+
+RULINGS: CL-476 built under R-CL476-1 (RULED by Hussain, addendum 1019); none self-resolved; none new.
+FILES. adaptive_apex/research/fill_convention.py; scripts/run_specifications.py; adaptive_apex/research/station_doors.py; scripts/loop_background.py; scripts/run_presample_rejudge.py; scripts/mc_cl476_fill_convention.py; tests/test_fill_convention.py; adaptive_apex/governance/id_registry.py; tests/test_one_register.py; research/R-CL476-fill-convention.md; artifacts/mc_cl476_fill_convention/ (preregistration.md, prereg_sha1.txt, run.json, run_a2.json, run_a3.json); CLAUDE.md (one pointer); MILESTONE_LEDGER.md (this addendum); vault 05-build/open-items.md (L96, CL-476's Status cell).

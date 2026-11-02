@@ -1,0 +1,2062 @@
+{
+ "hourly_leg": {
+  "cells": [
+   {
+    "days": 1472,
+    "family": "stretch_reversion",
+    "first": "2021-11-10",
+    "instrument": "CHFSGD.FOREX",
+    "sharpe_ann_by_latency": {
+     "+0h": 0.156,
+     "+1h": -0.114,
+     "+24h": 0.09,
+     "+4h": 0.338
+    },
+    "strategy_id": "S-BG-7669",
+    "turns": 46
+   },
+   {
+    "days": 1469,
+    "family": "stretch_reversion",
+    "first": "2021-11-17",
+    "instrument": "CHFZAR.FOREX",
+    "sharpe_ann_by_latency": {
+     "+0h": 1.02,
+     "+1h": 0.955,
+     "+24h": 0.363,
+     "+4h": 0.751
+    },
+    "strategy_id": "S-BG-7685",
+    "turns": 58
+   },
+   {
+    "days": 1476,
+    "family": "stretch_reversion",
+    "first": "2021-11-09",
+    "instrument": "MXNZAR.FOREX",
+    "sharpe_ann_by_latency": {
+     "+0h": 0.232,
+     "+1h": 0.286,
+     "+24h": 0.251,
+     "+4h": -0.001
+    },
+    "strategy_id": "S-BG-7900",
+    "turns": 41
+   },
+   {
+    "days": 1476,
+    "family": "stoch_rsi",
+    "first": "2021-11-09",
+    "instrument": "MXNZAR.FOREX",
+    "sharpe_ann_by_latency": {
+     "+0h": 0.128,
+     "+1h": 0.325,
+     "+24h": -0.032,
+     "+4h": 0.147
+    },
+    "strategy_id": "S-BG-7903",
+    "turns": 96
+   }
+  ],
+  "state": "RAN"
+ },
+ "live_leg": {
+  "errors": [],
+  "holds": true,
+  "passes": [
+   {
+    "continuous": false,
+    "family": "breakout",
+    "holdout_from": "2017-11-08",
+    "instrument": "AMD.US",
+    "open_clock_years": {
+     "ALIGNED": 0,
+     "MISALIGNED": 0,
+     "SESSION_OPEN": 37,
+     "UNREAD": 0
+    },
+    "sensitivity": {
+     "gates": false,
+     "judged_under": "same_close",
+     "judged_under_means": "decided on close i, filled AT close i (zero latency); executable only by a closing-auction order on a signal computed before the auction cutoff",
+     "material_se": 1.0,
+     "note": "the worst executable convention moves the holdout Sharpe -0.27 standard errors (line -1.0)",
+     "readings": [
+      {
+       "bars": 2256,
+       "convention": "same_close",
+       "reason": "the convention the verdict stands on",
+       "se_bar": 0.021071232165623267,
+       "sharpe_bar": 0.05756452291920577,
+       "shift_se": 0.0
+      },
+      {
+       "bars": 2256,
+       "convention": "next_open",
+       "reason": "",
+       "se_bar": 0.021071232165623267,
+       "sharpe_bar": 0.051964274656488486,
+       "shift_se": -0.26577697111865267
+      },
+      {
+       "bars": 0,
+       "convention": "close_plus_latency",
+       "reason": "priced only in the hourly leg below, on the 1h cache's own window",
+       "se_bar": null,
+       "sharpe_bar": null,
+       "shift_se": null
+      },
+      {
+       "bars": 2256,
+       "convention": "next_close",
+       "reason": "",
+       "se_bar": 0.021071232165623267,
+       "sharpe_bar": 0.06476063821001916,
+       "shift_se": 0.3415137394078702
+      }
+     ],
+     "se_basis": "Lo (2002) iid standard error of the judge's per-bar Sharpe; serial dependence uncorrected",
+     "version": "fill-convention-1",
+     "word": "ROBUST"
+    },
+    "strategy_id": "S-BG-0238"
+   },
+   {
+    "continuous": false,
+    "family": "ma_cross",
+    "holdout_from": "2017-11-08",
+    "instrument": "AMD.US",
+    "open_clock_years": {
+     "ALIGNED": 0,
+     "MISALIGNED": 0,
+     "SESSION_OPEN": 37,
+     "UNREAD": 0
+    },
+    "sensitivity": {
+     "gates": false,
+     "judged_under": "same_close",
+     "judged_under_means": "decided on close i, filled AT close i (zero latency); executable only by a closing-auction order on a signal computed before the auction cutoff",
+     "material_se": 1.0,
+     "note": "the worst executable convention moves the holdout Sharpe -0.04 standard errors (line -1.0)",
+     "readings": [
+      {
+       "bars": 2255,
+       "convention": "same_close",
+       "reason": "the convention the verdict stands on",
+       "se_bar": 0.021066776596146083,
+       "sharpe_bar": 0.039735795514839786,
+       "shift_se": 0.0
+      },
+      {
+       "bars": 2255,
+       "convention": "next_open",
+       "reason": "",
+       "se_bar": 0.021066776596146083,
+       "sharpe_bar": 0.03879397724147759,
+       "shift_se": -0.04470633032366672
+      },
+      {
+       "bars": 0,
+       "convention": "close_plus_latency",
+       "reason": "priced only in the hourly leg below, on the 1h cache's own window",
+       "se_bar": null,
+       "sharpe_bar": null,
+       "shift_se": null
+      },
+      {
+       "bars": 2255,
+       "convention": "next_close",
+       "reason": "",
+       "se_bar": 0.021066776596146083,
+       "sharpe_bar": 0.04219662754482585,
+       "shift_se": 0.11681103745298392
+      }
+     ],
+     "se_basis": "Lo (2002) iid standard error of the judge's per-bar Sharpe; serial dependence uncorrected",
+     "version": "fill-convention-1",
+     "word": "ROBUST"
+    },
+    "strategy_id": "S-BG-0239"
+   },
+   {
+    "continuous": false,
+    "family": "ma_cross",
+    "holdout_from": "2019-04-10",
+    "instrument": "ABBN.SW",
+    "open_clock_years": null,
+    "sensitivity": {
+     "gates": false,
+     "judged_under": "same_close",
+     "judged_under_means": "decided on close i, filled AT close i (zero latency); executable only by a closing-auction order on a signal computed before the auction cutoff",
+     "material_se": 1.0,
+     "note": "the worst executable convention moves the holdout Sharpe -0.11 standard errors (line -1.0)",
+     "readings": [
+      {
+       "bars": 1900,
+       "convention": "same_close",
+       "reason": "the convention the verdict stands on",
+       "se_bar": 0.02295193143864502,
+       "sharpe_bar": 0.042501714132425414,
+       "shift_se": 0.0
+      },
+      {
+       "bars": 0,
+       "convention": "next_open",
+       "reason": "no ohlcv file: the series carries no open column",
+       "se_bar": null,
+       "sharpe_bar": null,
+       "shift_se": null
+      },
+      {
+       "bars": 0,
+       "convention": "close_plus_latency",
+       "reason": "priced only in the hourly leg below, on the 1h cache's own window",
+       "se_bar": null,
+       "sharpe_bar": null,
+       "shift_se": null
+      },
+      {
+       "bars": 1900,
+       "convention": "next_close",
+       "reason": "",
+       "se_bar": 0.02295193143864502,
+       "sharpe_bar": 0.03995207849484322,
+       "shift_se": -0.1110858859263269
+      }
+     ],
+     "se_basis": "Lo (2002) iid standard error of the judge's per-bar Sharpe; serial dependence uncorrected",
+     "version": "fill-convention-1",
+     "word": "ROBUST"
+    },
+    "strategy_id": "S-BG-8878"
+   },
+   {
+    "continuous": true,
+    "family": "stretch_reversion",
+    "holdout_from": "2020-05-19",
+    "instrument": "CHFSGD.FOREX",
+    "open_clock_years": {
+     "ALIGNED": 4,
+     "MISALIGNED": 23,
+     "SESSION_OPEN": 0,
+     "UNREAD": 0
+    },
+    "sensitivity": {
+     "gates": false,
+     "judged_under": "same_close",
+     "judged_under_means": "decided on close i, filled AT close i (zero latency); executable only by a closing-auction order on a signal computed before the auction cutoff",
+     "material_se": 1.0,
+     "note": "the worst executable convention moves the holdout Sharpe -0.90 standard errors (line -1.0)",
+     "readings": [
+      {
+       "bars": 1780,
+       "convention": "same_close",
+       "reason": "the convention the verdict stands on",
+       "se_bar": 0.023709749402356248,
+       "sharpe_bar": 0.03552311264818205,
+       "shift_se": 0.0
+      },
+      {
+       "bars": 0,
+       "convention": "next_open",
+       "reason": "unpriced on 521 of 1779 holdout bars the judged convention prices (a refused open clock, a gap in the finer bars, or no column)",
+       "se_bar": null,
+       "sharpe_bar": null,
+       "shift_se": null
+      },
+      {
+       "bars": 0,
+       "convention": "close_plus_latency",
+       "reason": "priced only in the hourly leg below, on the 1h cache's own window",
+       "se_bar": null,
+       "sharpe_bar": null,
+       "shift_se": null
+      },
+      {
+       "bars": 1780,
+       "convention": "next_close",
+       "reason": "",
+       "se_bar": 0.023709749402356248,
+       "sharpe_bar": 0.01427555034474374,
+       "shift_se": -0.8961529682522396
+      }
+     ],
+     "se_basis": "Lo (2002) iid standard error of the judge's per-bar Sharpe; serial dependence uncorrected",
+     "version": "fill-convention-1",
+     "word": "ROBUST"
+    },
+    "strategy_id": "S-BG-7669"
+   },
+   {
+    "continuous": true,
+    "family": "stretch_reversion",
+    "holdout_from": "2021-05-10",
+    "instrument": "CHFZAR.FOREX",
+    "open_clock_years": {
+     "ALIGNED": 0,
+     "MISALIGNED": 23,
+     "SESSION_OPEN": 0,
+     "UNREAD": 1
+    },
+    "sensitivity": {
+     "gates": false,
+     "judged_under": "same_close",
+     "judged_under_means": "decided on close i, filled AT close i (zero latency); executable only by a closing-auction order on a signal computed before the auction cutoff",
+     "material_se": 1.0,
+     "note": "the worst executable convention moves the holdout Sharpe -0.09 standard errors (line -1.0)",
+     "readings": [
+      {
+       "bars": 1526,
+       "convention": "same_close",
+       "reason": "the convention the verdict stands on",
+       "se_bar": 0.025622000853921297,
+       "sharpe_bar": 0.05998419390527013,
+       "shift_se": 0.0
+      },
+      {
+       "bars": 0,
+       "convention": "next_open",
+       "reason": "unpriced on 422 of 1525 holdout bars the judged convention prices (a refused open clock, a gap in the finer bars, or no column)",
+       "se_bar": null,
+       "sharpe_bar": null,
+       "shift_se": null
+      },
+      {
+       "bars": 0,
+       "convention": "close_plus_latency",
+       "reason": "priced only in the hourly leg below, on the 1h cache's own window",
+       "se_bar": null,
+       "sharpe_bar": null,
+       "shift_se": null
+      },
+      {
+       "bars": 1526,
+       "convention": "next_close",
+       "reason": "",
+       "se_bar": 0.025622000853921297,
+       "sharpe_bar": 0.0577958756059473,
+       "shift_se": -0.08540778340454687
+      }
+     ],
+     "se_basis": "Lo (2002) iid standard error of the judge's per-bar Sharpe; serial dependence uncorrected",
+     "version": "fill-convention-1",
+     "word": "ROBUST"
+    },
+    "strategy_id": "S-BG-7685"
+   },
+   {
+    "continuous": true,
+    "family": "stretch_reversion",
+    "holdout_from": "2018-04-23",
+    "instrument": "MXNZAR.FOREX",
+    "open_clock_years": {
+     "ALIGNED": 2,
+     "MISALIGNED": 32,
+     "SESSION_OPEN": 0,
+     "UNREAD": 3
+    },
+    "sensitivity": {
+     "gates": false,
+     "judged_under": "same_close",
+     "judged_under_means": "decided on close i, filled AT close i (zero latency); executable only by a closing-auction order on a signal computed before the auction cutoff",
+     "material_se": 1.0,
+     "note": "the worst executable convention moves the holdout Sharpe -1.68 standard errors (line -1.0)",
+     "readings": [
+      {
+       "bars": 2338,
+       "convention": "same_close",
+       "reason": "the convention the verdict stands on",
+       "se_bar": 0.020704093096162307,
+       "sharpe_bar": 0.06642052461387599,
+       "shift_se": 0.0
+      },
+      {
+       "bars": 0,
+       "convention": "next_open",
+       "reason": "unpriced on 255 of 2338 holdout bars the judged convention prices (a refused open clock, a gap in the finer bars, or no column)",
+       "se_bar": null,
+       "sharpe_bar": null,
+       "shift_se": null
+      },
+      {
+       "bars": 0,
+       "convention": "close_plus_latency",
+       "reason": "priced only in the hourly leg below, on the 1h cache's own window",
+       "se_bar": null,
+       "sharpe_bar": null,
+       "shift_se": null
+      },
+      {
+       "bars": 2338,
+       "convention": "next_close",
+       "reason": "",
+       "se_bar": 0.020704093096162307,
+       "sharpe_bar": 0.03165974113611412,
+       "shift_se": -1.6789329199937328
+      }
+     ],
+     "se_basis": "Lo (2002) iid standard error of the judge's per-bar Sharpe; serial dependence uncorrected",
+     "version": "fill-convention-1",
+     "word": "SENSITIVE"
+    },
+    "strategy_id": "S-BG-7900"
+   },
+   {
+    "continuous": true,
+    "family": "stoch_rsi",
+    "holdout_from": "2018-04-23",
+    "instrument": "MXNZAR.FOREX",
+    "open_clock_years": {
+     "ALIGNED": 2,
+     "MISALIGNED": 32,
+     "SESSION_OPEN": 0,
+     "UNREAD": 3
+    },
+    "sensitivity": {
+     "gates": false,
+     "judged_under": "same_close",
+     "judged_under_means": "decided on close i, filled AT close i (zero latency); executable only by a closing-auction order on a signal computed before the auction cutoff",
+     "material_se": 1.0,
+     "note": "the worst executable convention moves the holdout Sharpe -0.13 standard errors (line -1.0)",
+     "readings": [
+      {
+       "bars": 2339,
+       "convention": "same_close",
+       "reason": "the convention the verdict stands on",
+       "se_bar": 0.0206802366174475,
+       "sharpe_bar": 0.0255046799199163,
+       "shift_se": 0.0
+      },
+      {
+       "bars": 0,
+       "convention": "next_open",
+       "reason": "unpriced on 557 of 2338 holdout bars the judged convention prices (a refused open clock, a gap in the finer bars, or no column)",
+       "se_bar": null,
+       "sharpe_bar": null,
+       "shift_se": null
+      },
+      {
+       "bars": 0,
+       "convention": "close_plus_latency",
+       "reason": "priced only in the hourly leg below, on the 1h cache's own window",
+       "se_bar": null,
+       "sharpe_bar": null,
+       "shift_se": null
+      },
+      {
+       "bars": 2339,
+       "convention": "next_close",
+       "reason": "",
+       "se_bar": 0.0206802366174475,
+       "sharpe_bar": 0.022880390345128367,
+       "shift_se": -0.12689843077394355
+      }
+     ],
+     "se_basis": "Lo (2002) iid standard error of the judge's per-bar Sharpe; serial dependence uncorrected",
+     "version": "fill-convention-1",
+     "word": "ROBUST"
+    },
+    "strategy_id": "S-BG-7903"
+   },
+   {
+    "continuous": false,
+    "family": "breakout",
+    "holdout_from": "2019-05-02",
+    "instrument": "009150.KO",
+    "open_clock_years": null,
+    "sensitivity": {
+     "gates": false,
+     "judged_under": "same_close",
+     "judged_under_means": "decided on close i, filled AT close i (zero latency); executable only by a closing-auction order on a signal computed before the auction cutoff",
+     "material_se": 1.0,
+     "note": "the worst executable convention moves the holdout Sharpe -0.23 standard errors (line -1.0)",
+     "readings": [
+      {
+       "bars": 1840,
+       "convention": "same_close",
+       "reason": "the convention the verdict stands on",
+       "se_bar": 0.023329090131584393,
+       "sharpe_bar": 0.05316881259464757,
+       "shift_se": 0.0
+      },
+      {
+       "bars": 0,
+       "convention": "next_open",
+       "reason": "no ohlcv file: the series carries no open column",
+       "se_bar": null,
+       "sharpe_bar": null,
+       "shift_se": null
+      },
+      {
+       "bars": 0,
+       "convention": "close_plus_latency",
+       "reason": "priced only in the hourly leg below, on the 1h cache's own window",
+       "se_bar": null,
+       "sharpe_bar": null,
+       "shift_se": null
+      },
+      {
+       "bars": 1840,
+       "convention": "next_close",
+       "reason": "",
+       "se_bar": 0.023329090131584393,
+       "sharpe_bar": 0.04778130572957275,
+       "shift_se": -0.2309351472640963
+      }
+     ],
+     "se_basis": "Lo (2002) iid standard error of the judge's per-bar Sharpe; serial dependence uncorrected",
+     "version": "fill-convention-1",
+     "word": "ROBUST"
+    },
+    "strategy_id": "S-BG-10385"
+   },
+   {
+    "continuous": false,
+    "family": "divergence",
+    "holdout_from": "2020-09-30",
+    "instrument": "AIQUY.US",
+    "open_clock_years": {
+     "ALIGNED": 0,
+     "MISALIGNED": 0,
+     "SESSION_OPEN": 26,
+     "UNREAD": 0
+    },
+    "sensitivity": {
+     "gates": false,
+     "judged_under": "same_close",
+     "judged_under_means": "decided on close i, filled AT close i (zero latency); executable only by a closing-auction order on a signal computed before the auction cutoff",
+     "material_se": 1.0,
+     "note": "the worst executable convention moves the holdout Sharpe +0.17 standard errors (line -1.0)",
+     "readings": [
+      {
+       "bars": 1528,
+       "convention": "same_close",
+       "reason": "the convention the verdict stands on",
+       "se_bar": 0.025593005401280802,
+       "sharpe_bar": 0.04105952065337021,
+       "shift_se": 0.0
+      },
+      {
+       "bars": 1528,
+       "convention": "next_open",
+       "reason": "",
+       "se_bar": 0.025593005401280802,
+       "sharpe_bar": 0.04865914151020137,
+       "shift_se": 0.29694132196177475
+      },
+      {
+       "bars": 0,
+       "convention": "close_plus_latency",
+       "reason": "priced only in the hourly leg below, on the 1h cache's own window",
+       "se_bar": null,
+       "sharpe_bar": null,
+       "shift_se": null
+      },
+      {
+       "bars": 1528,
+       "convention": "next_close",
+       "reason": "",
+       "se_bar": 0.025593005401280802,
+       "sharpe_bar": 0.045416080607333396,
+       "shift_se": 0.17022463308452102
+      }
+     ],
+     "se_basis": "Lo (2002) iid standard error of the judge's per-bar Sharpe; serial dependence uncorrected",
+     "version": "fill-convention-1",
+     "word": "ROBUST"
+    },
+    "strategy_id": "S-BG-10696"
+   },
+   {
+    "continuous": false,
+    "family": "macd",
+    "holdout_from": "2020-11-02",
+    "instrument": "ATEYY.US",
+    "open_clock_years": {
+     "ALIGNED": 0,
+     "MISALIGNED": 0,
+     "SESSION_OPEN": 26,
+     "UNREAD": 0
+    },
+    "sensitivity": {
+     "gates": false,
+     "judged_under": "same_close",
+     "judged_under_means": "decided on close i, filled AT close i (zero latency); executable only by a closing-auction order on a signal computed before the auction cutoff",
+     "material_se": 1.0,
+     "note": "the worst executable convention moves the holdout Sharpe +0.89 standard errors (line -1.0)",
+     "readings": [
+      {
+       "bars": 1505,
+       "convention": "same_close",
+       "reason": "the convention the verdict stands on",
+       "se_bar": 0.025784912725853877,
+       "sharpe_bar": 0.03512534814777471,
+       "shift_se": 0.0
+      },
+      {
+       "bars": 1505,
+       "convention": "next_open",
+       "reason": "",
+       "se_bar": 0.025784912725853877,
+       "sharpe_bar": 0.05812620729394988,
+       "shift_se": 0.8920278067535513
+      },
+      {
+       "bars": 0,
+       "convention": "close_plus_latency",
+       "reason": "priced only in the hourly leg below, on the 1h cache's own window",
+       "se_bar": null,
+       "sharpe_bar": null,
+       "shift_se": null
+      },
+      {
+       "bars": 1505,
+       "convention": "next_close",
+       "reason": "",
+       "se_bar": 0.025784912725853877,
+       "sharpe_bar": 0.06440812583373277,
+       "shift_se": 1.1356554895994264
+      }
+     ],
+     "se_basis": "Lo (2002) iid standard error of the judge's per-bar Sharpe; serial dependence uncorrected",
+     "version": "fill-convention-1",
+     "word": "ROBUST"
+    },
+    "strategy_id": "S-BG-10924"
+   },
+   {
+    "continuous": false,
+    "family": "rsi_reversion",
+    "holdout_from": "2019-10-24",
+    "instrument": "CHRW.US",
+    "open_clock_years": {
+     "ALIGNED": 0,
+     "MISALIGNED": 0,
+     "SESSION_OPEN": 30,
+     "UNREAD": 0
+    },
+    "sensitivity": {
+     "gates": false,
+     "judged_under": "same_close",
+     "judged_under_means": "decided on close i, filled AT close i (zero latency); executable only by a closing-auction order on a signal computed before the auction cutoff",
+     "material_se": 1.0,
+     "note": "the worst executable convention moves the holdout Sharpe +0.12 standard errors (line -1.0)",
+     "readings": [
+      {
+       "bars": 1763,
+       "convention": "same_close",
+       "reason": "the convention the verdict stands on",
+       "se_bar": 0.023826026515566937,
+       "sharpe_bar": 0.04047290883145026,
+       "shift_se": 0.0
+      },
+      {
+       "bars": 1763,
+       "convention": "next_open",
+       "reason": "",
+       "se_bar": 0.023826026515566937,
+       "sharpe_bar": 0.044146673722198576,
+       "shift_se": 0.15419125334843528
+      },
+      {
+       "bars": 0,
+       "convention": "close_plus_latency",
+       "reason": "priced only in the hourly leg below, on the 1h cache's own window",
+       "se_bar": null,
+       "sharpe_bar": null,
+       "shift_se": null
+      },
+      {
+       "bars": 1763,
+       "convention": "next_close",
+       "reason": "",
+       "se_bar": 0.023826026515566937,
+       "sharpe_bar": 0.04339360545223378,
+       "shift_se": 0.12258429322553051
+      }
+     ],
+     "se_basis": "Lo (2002) iid standard error of the judge's per-bar Sharpe; serial dependence uncorrected",
+     "version": "fill-convention-1",
+     "word": "ROBUST"
+    },
+    "strategy_id": "S-BG-11265"
+   },
+   {
+    "continuous": false,
+    "family": "ma_crossover",
+    "holdout_from": "2017-09-28",
+    "instrument": "DPLM.LSE",
+    "open_clock_years": null,
+    "sensitivity": {
+     "gates": false,
+     "judged_under": "same_close",
+     "judged_under_means": "decided on close i, filled AT close i (zero latency); executable only by a closing-auction order on a signal computed before the auction cutoff",
+     "material_se": 1.0,
+     "note": "the worst executable convention moves the holdout Sharpe -0.15 standard errors (line -1.0)",
+     "readings": [
+      {
+       "bars": 2296,
+       "convention": "same_close",
+       "reason": "the convention the verdict stands on",
+       "se_bar": 0.020876510799817075,
+       "sharpe_bar": 0.03640611183639355,
+       "shift_se": 0.0
+      },
+      {
+       "bars": 0,
+       "convention": "next_open",
+       "reason": "no ohlcv file: the series carries no open column",
+       "se_bar": null,
+       "sharpe_bar": null,
+       "shift_se": null
+      },
+      {
+       "bars": 0,
+       "convention": "close_plus_latency",
+       "reason": "priced only in the hourly leg below, on the 1h cache's own window",
+       "se_bar": null,
+       "sharpe_bar": null,
+       "shift_se": null
+      },
+      {
+       "bars": 2296,
+       "convention": "next_close",
+       "reason": "",
+       "se_bar": 0.020876510799817075,
+       "sharpe_bar": 0.033200418368012234,
+       "shift_se": -0.15355504083610583
+      }
+     ],
+     "se_basis": "Lo (2002) iid standard error of the judge's per-bar Sharpe; serial dependence uncorrected",
+     "version": "fill-convention-1",
+     "word": "ROBUST"
+    },
+    "strategy_id": "S-BG-12567"
+   },
+   {
+    "continuous": false,
+    "family": "stoch_rsi",
+    "holdout_from": "2017-11-08",
+    "instrument": "MCK.US",
+    "open_clock_years": null,
+    "sensitivity": {
+     "gates": false,
+     "judged_under": "same_close",
+     "judged_under_means": "decided on close i, filled AT close i (zero latency); executable only by a closing-auction order on a signal computed before the auction cutoff",
+     "material_se": 1.0,
+     "note": "the worst executable convention moves the holdout Sharpe +0.71 standard errors (line -1.0)",
+     "readings": [
+      {
+       "bars": 2255,
+       "convention": "same_close",
+       "reason": "the convention the verdict stands on",
+       "se_bar": 0.02107490804179988,
+       "sharpe_bar": 0.05589622398828594,
+       "shift_se": 0.0
+      },
+      {
+       "bars": 0,
+       "convention": "next_open",
+       "reason": "no ohlcv file: the series carries no open column",
+       "se_bar": null,
+       "sharpe_bar": null,
+       "shift_se": null
+      },
+      {
+       "bars": 0,
+       "convention": "close_plus_latency",
+       "reason": "priced only in the hourly leg below, on the 1h cache's own window",
+       "se_bar": null,
+       "sharpe_bar": null,
+       "shift_se": null
+      },
+      {
+       "bars": 2255,
+       "convention": "next_close",
+       "reason": "",
+       "se_bar": 0.02107490804179988,
+       "sharpe_bar": 0.07077061253369232,
+       "shift_se": 0.7057866404875687
+      }
+     ],
+     "se_basis": "Lo (2002) iid standard error of the judge's per-bar Sharpe; serial dependence uncorrected",
+     "version": "fill-convention-1",
+     "word": "ROBUST"
+    },
+    "strategy_id": "S-BG-14325"
+   },
+   {
+    "continuous": false,
+    "family": "stretch_reversion",
+    "holdout_from": "2019-08-05",
+    "instrument": "PSO.US",
+    "open_clock_years": null,
+    "sensitivity": {
+     "gates": false,
+     "judged_under": "same_close",
+     "judged_under_means": "decided on close i, filled AT close i (zero latency); executable only by a closing-auction order on a signal computed before the auction cutoff",
+     "material_se": 1.0,
+     "note": "the worst executable convention moves the holdout Sharpe -0.90 standard errors (line -1.0)",
+     "readings": [
+      {
+       "bars": 1821,
+       "convention": "same_close",
+       "reason": "the convention the verdict stands on",
+       "se_bar": 0.023442404342449367,
+       "sharpe_bar": 0.038048684267737456,
+       "shift_se": 0.0
+      },
+      {
+       "bars": 0,
+       "convention": "next_open",
+       "reason": "no ohlcv file: the series carries no open column",
+       "se_bar": null,
+       "sharpe_bar": null,
+       "shift_se": null
+      },
+      {
+       "bars": 0,
+       "convention": "close_plus_latency",
+       "reason": "priced only in the hourly leg below, on the 1h cache's own window",
+       "se_bar": null,
+       "sharpe_bar": null,
+       "shift_se": null
+      },
+      {
+       "bars": 1821,
+       "convention": "next_close",
+       "reason": "",
+       "se_bar": 0.023442404342449367,
+       "sharpe_bar": 0.016920659131230576,
+       "shift_se": -0.9012738125264897
+      }
+     ],
+     "se_basis": "Lo (2002) iid standard error of the judge's per-bar Sharpe; serial dependence uncorrected",
+     "version": "fill-convention-1",
+     "word": "ROBUST"
+    },
+    "strategy_id": "S-BG-15164"
+   }
+  ],
+  "state": "RAN"
+ },
+ "plants": {
+  "P-blind": {
+   "breaks": "I3",
+   "red": true
+  },
+  "P-noclock": {
+   "breaks": "I5",
+   "red": true
+  },
+  "P-noturncost": {
+   "breaks": "I1",
+   "red": true
+  },
+  "P-same-as-exec": {
+   "breaks": "I2",
+   "red": true
+  },
+  "P-shrink": {
+   "breaks": "I7",
+   "red": true
+  }
+ },
+ "prereg_sha1": "363bc4ae73da2dc01b443eee68ba86d96b8ef0b6",
+ "results": {
+  "1102476": {
+   "decision": {
+    "continuous": {
+     "diff_same_minus_next": 0.1233,
+     "fallback": "next_close",
+     "se": 0.0489,
+     "total_error": {
+      "J-NEXT-CLOSE": 0.4633,
+      "J-SAME": 0.5867
+     },
+     "why": "lower total error beyond 2 MC se"
+    },
+    "session": {
+     "diff_same_minus_next": 0.42,
+     "fallback": "next_close",
+     "se": 0.0492,
+     "total_error": {
+      "J-NEXT-CLOSE": 0.17,
+      "J-SAME": 0.59
+     },
+     "why": "lower total error beyond 2 MC se"
+    }
+   },
+   "detail": {
+    "I3_detected": 96,
+    "I3_false_passes": 98,
+    "I4_trend_quiet": [
+     199,
+     200
+    ],
+    "clock": {
+     "aligned_all": true,
+     "misaligned_all": true,
+     "years": 7
+    },
+    "pass_rate_by_world": {
+     "W-CLOSE-NOISE|continuous": {
+      "J-EXEC": 0.02,
+      "J-NEXT-CLOSE": 0.0,
+      "J-SAME": 0.98,
+      "n": 100,
+      "truth": "NONE"
+     },
+     "W-CLOSE-NOISE|session": {
+      "J-EXEC": 0.0,
+      "J-NEXT-CLOSE": 0.0,
+      "J-SAME": 0.92,
+      "n": 100,
+      "truth": "AMBIGUOUS"
+     },
+     "W-NULL|continuous": {
+      "J-EXEC": 0.02,
+      "J-NEXT-CLOSE": 0.02,
+      "J-SAME": 0.02,
+      "n": 100,
+      "truth": "NONE"
+     },
+     "W-NULL|session": {
+      "J-EXEC": 0.0,
+      "J-NEXT-CLOSE": 0.0,
+      "J-SAME": 0.0,
+      "n": 100,
+      "truth": "NONE"
+     },
+     "W-REV-FAST|continuous": {
+      "J-EXEC": 0.9,
+      "J-NEXT-CLOSE": 0.0,
+      "J-SAME": 0.99,
+      "n": 100,
+      "truth": "EDGE"
+     },
+     "W-REV-FAST|session": {
+      "J-EXEC": 0.0,
+      "J-NEXT-CLOSE": 0.0,
+      "J-SAME": 0.97,
+      "n": 100,
+      "truth": "NONE"
+     },
+     "W-REV-SLOW|continuous": {
+      "J-EXEC": 0.97,
+      "J-NEXT-CLOSE": 0.84,
+      "J-SAME": 0.97,
+      "n": 100,
+      "truth": "EDGE"
+     },
+     "W-REV-SLOW|session": {
+      "J-EXEC": 0.88,
+      "J-NEXT-CLOSE": 0.85,
+      "J-SAME": 0.96,
+      "n": 100,
+      "truth": "EDGE"
+     },
+     "W-TREND|continuous": {
+      "J-EXEC": 0.78,
+      "J-NEXT-CLOSE": 0.8,
+      "J-SAME": 0.78,
+      "n": 100,
+      "truth": "EDGE"
+     },
+     "W-TREND|session": {
+      "J-EXEC": 0.82,
+      "J-NEXT-CLOSE": 0.81,
+      "J-SAME": 0.83,
+      "n": 100,
+      "truth": "EDGE"
+     }
+    },
+    "rates": {
+     "continuous": {
+      "J-EXEC": {
+       "false_pass": [
+        4,
+        200
+       ],
+       "miss": [
+        35,
+        300
+       ]
+      },
+      "J-NEXT-CLOSE": {
+       "false_pass": [
+        2,
+        200
+       ],
+       "miss": [
+        136,
+        300
+       ]
+      },
+      "J-SAME": {
+       "false_pass": [
+        100,
+        200
+       ],
+       "miss": [
+        26,
+        300
+       ]
+      }
+     },
+     "session": {
+      "J-EXEC": {
+       "false_pass": [
+        0,
+        200
+       ],
+       "miss": [
+        30,
+        200
+       ]
+      },
+      "J-NEXT-CLOSE": {
+       "false_pass": [
+        0,
+        200
+       ],
+       "miss": [
+        34,
+        200
+       ]
+      },
+      "J-SAME": {
+       "false_pass": [
+        97,
+        200
+       ],
+       "miss": [
+        21,
+        200
+       ]
+      }
+     }
+    },
+    "reference": [
+     {
+      "sharpe": {
+       "exec": -0.0462,
+       "next_close": -0.0241,
+       "same": -0.0464
+      },
+      "truth": "NONE",
+      "venue": "continuous",
+      "world": "W-NULL"
+     },
+     {
+      "sharpe": {
+       "exec": -0.0323,
+       "next_close": -0.0243,
+       "same": -0.0379
+      },
+      "truth": "NONE",
+      "venue": "session",
+      "world": "W-NULL"
+     },
+     {
+      "sharpe": {
+       "exec": 1.9898,
+       "next_close": 1.9678,
+       "same": 1.988
+      },
+      "truth": "EDGE",
+      "venue": "continuous",
+      "world": "W-TREND"
+     },
+     {
+      "sharpe": {
+       "exec": 1.8804,
+       "next_close": 1.8712,
+       "same": 1.9035
+      },
+      "truth": "EDGE",
+      "venue": "session",
+      "world": "W-TREND"
+     },
+     {
+      "sharpe": {
+       "exec": 1.379,
+       "next_close": 1.0907,
+       "same": 1.389
+      },
+      "truth": "EDGE",
+      "venue": "continuous",
+      "world": "W-REV-SLOW"
+     },
+     {
+      "sharpe": {
+       "exec": 1.1354,
+       "next_close": 1.0683,
+       "same": 1.3714
+      },
+      "truth": "EDGE",
+      "venue": "session",
+      "world": "W-REV-SLOW"
+     },
+     {
+      "sharpe": {
+       "exec": 1.139,
+       "next_close": -0.0354,
+       "same": 1.4294
+      },
+      "truth": "EDGE",
+      "venue": "continuous",
+      "world": "W-REV-FAST"
+     },
+     {
+      "sharpe": {
+       "exec": 0.016,
+       "next_close": -0.0209,
+       "same": 1.4121
+      },
+      "truth": "NONE",
+      "venue": "session",
+      "world": "W-REV-FAST"
+     },
+     {
+      "sharpe": {
+       "exec": -0.0375,
+       "next_close": -0.0295,
+       "same": 1.318
+      },
+      "truth": "NONE",
+      "venue": "continuous",
+      "world": "W-CLOSE-NOISE"
+     },
+     {
+      "sharpe": {
+       "exec": -0.1031,
+       "next_close": -0.0724,
+       "same": 1.2922
+      },
+      "truth": "AMBIGUOUS",
+      "venue": "session",
+      "world": "W-CLOSE-NOISE"
+     }
+    ],
+    "truth": {
+     "W-CLOSE-NOISE|continuous": "NONE",
+     "W-CLOSE-NOISE|session": "AMBIGUOUS",
+     "W-NULL|continuous": "NONE",
+     "W-NULL|session": "NONE",
+     "W-REV-FAST|continuous": "EDGE",
+     "W-REV-FAST|session": "NONE",
+     "W-REV-SLOW|continuous": "EDGE",
+     "W-REV-SLOW|session": "EDGE",
+     "W-TREND|continuous": "EDGE",
+     "W-TREND|session": "EDGE"
+    }
+   },
+   "invariants": {
+    "I1": true,
+    "I2": true,
+    "I3": true,
+    "I4": true,
+    "I5": true,
+    "I6": true,
+    "I7": true
+   }
+  },
+  "20261102": {
+   "decision": {
+    "continuous": {
+     "diff_same_minus_next": 0.1333,
+     "fallback": "next_close",
+     "se": 0.0488,
+     "total_error": {
+      "J-NEXT-CLOSE": 0.4433,
+      "J-SAME": 0.5767
+     },
+     "why": "lower total error beyond 2 MC se"
+    },
+    "session": {
+     "diff_same_minus_next": 0.56,
+     "fallback": "next_close",
+     "se": 0.0419,
+     "total_error": {
+      "J-NEXT-CLOSE": 0.16,
+      "J-SAME": 0.72
+     },
+     "why": "lower total error beyond 2 MC se"
+    }
+   },
+   "detail": {
+    "I3_detected": 178,
+    "I3_false_passes": 190,
+    "I4_trend_quiet": [
+     199,
+     200
+    ],
+    "clock": {
+     "aligned_all": true,
+     "misaligned_all": true,
+     "years": 7
+    },
+    "pass_rate_by_world": {
+     "W-CLOSE-NOISE|continuous": {
+      "J-EXEC": 0.01,
+      "J-NEXT-CLOSE": 0.0,
+      "J-SAME": 0.95,
+      "n": 100,
+      "truth": "NONE"
+     },
+     "W-CLOSE-NOISE|session": {
+      "J-EXEC": 0.05,
+      "J-NEXT-CLOSE": 0.0,
+      "J-SAME": 0.95,
+      "n": 100,
+      "truth": "NONE"
+     },
+     "W-NULL|continuous": {
+      "J-EXEC": 0.03,
+      "J-NEXT-CLOSE": 0.02,
+      "J-SAME": 0.03,
+      "n": 100,
+      "truth": "NONE"
+     },
+     "W-NULL|session": {
+      "J-EXEC": 0.0,
+      "J-NEXT-CLOSE": 0.0,
+      "J-SAME": 0.01,
+      "n": 100,
+      "truth": "NONE"
+     },
+     "W-REV-FAST|continuous": {
+      "J-EXEC": 0.84,
+      "J-NEXT-CLOSE": 0.0,
+      "J-SAME": 0.99,
+      "n": 100,
+      "truth": "EDGE"
+     },
+     "W-REV-FAST|session": {
+      "J-EXEC": 0.0,
+      "J-NEXT-CLOSE": 0.0,
+      "J-SAME": 0.99,
+      "n": 100,
+      "truth": "NONE"
+     },
+     "W-REV-SLOW|continuous": {
+      "J-EXEC": 0.97,
+      "J-NEXT-CLOSE": 0.92,
+      "J-SAME": 0.97,
+      "n": 100,
+      "truth": "EDGE"
+     },
+     "W-REV-SLOW|session": {
+      "J-EXEC": 0.89,
+      "J-NEXT-CLOSE": 0.83,
+      "J-SAME": 0.99,
+      "n": 100,
+      "truth": "EDGE"
+     },
+     "W-TREND|continuous": {
+      "J-EXEC": 0.77,
+      "J-NEXT-CLOSE": 0.78,
+      "J-SAME": 0.78,
+      "n": 100,
+      "truth": "EDGE"
+     },
+     "W-TREND|session": {
+      "J-EXEC": 0.86,
+      "J-NEXT-CLOSE": 0.85,
+      "J-SAME": 0.87,
+      "n": 100,
+      "truth": "EDGE"
+     }
+    },
+    "rates": {
+     "continuous": {
+      "J-EXEC": {
+       "false_pass": [
+        4,
+        200
+       ],
+       "miss": [
+        42,
+        300
+       ]
+      },
+      "J-NEXT-CLOSE": {
+       "false_pass": [
+        2,
+        200
+       ],
+       "miss": [
+        130,
+        300
+       ]
+      },
+      "J-SAME": {
+       "false_pass": [
+        98,
+        200
+       ],
+       "miss": [
+        26,
+        300
+       ]
+      }
+     },
+     "session": {
+      "J-EXEC": {
+       "false_pass": [
+        5,
+        300
+       ],
+       "miss": [
+        25,
+        200
+       ]
+      },
+      "J-NEXT-CLOSE": {
+       "false_pass": [
+        0,
+        300
+       ],
+       "miss": [
+        32,
+        200
+       ]
+      },
+      "J-SAME": {
+       "false_pass": [
+        195,
+        300
+       ],
+       "miss": [
+        14,
+        200
+       ]
+      }
+     }
+    },
+    "reference": [
+     {
+      "sharpe": {
+       "exec": -0.0089,
+       "next_close": -0.005,
+       "same": -0.0057
+      },
+      "truth": "NONE",
+      "venue": "continuous",
+      "world": "W-NULL"
+     },
+     {
+      "sharpe": {
+       "exec": -0.0525,
+       "next_close": -0.0444,
+       "same": -0.0394
+      },
+      "truth": "NONE",
+      "venue": "session",
+      "world": "W-NULL"
+     },
+     {
+      "sharpe": {
+       "exec": 1.9297,
+       "next_close": 1.8995,
+       "same": 1.9308
+      },
+      "truth": "EDGE",
+      "venue": "continuous",
+      "world": "W-TREND"
+     },
+     {
+      "sharpe": {
+       "exec": 1.9208,
+       "next_close": 1.9063,
+       "same": 1.9126
+      },
+      "truth": "EDGE",
+      "venue": "session",
+      "world": "W-TREND"
+     },
+     {
+      "sharpe": {
+       "exec": 1.4455,
+       "next_close": 1.1259,
+       "same": 1.4572
+      },
+      "truth": "EDGE",
+      "venue": "continuous",
+      "world": "W-REV-SLOW"
+     },
+     {
+      "sharpe": {
+       "exec": 1.1403,
+       "next_close": 1.0784,
+       "same": 1.3656
+      },
+      "truth": "EDGE",
+      "venue": "session",
+      "world": "W-REV-SLOW"
+     },
+     {
+      "sharpe": {
+       "exec": 1.1368,
+       "next_close": -0.0083,
+       "same": 1.4245
+      },
+      "truth": "EDGE",
+      "venue": "continuous",
+      "world": "W-REV-FAST"
+     },
+     {
+      "sharpe": {
+       "exec": -0.0045,
+       "next_close": -0.0377,
+       "same": 1.4092
+      },
+      "truth": "NONE",
+      "venue": "session",
+      "world": "W-REV-FAST"
+     },
+     {
+      "sharpe": {
+       "exec": 0.0075,
+       "next_close": 0.0063,
+       "same": 1.3717
+      },
+      "truth": "NONE",
+      "venue": "continuous",
+      "world": "W-CLOSE-NOISE"
+     },
+     {
+      "sharpe": {
+       "exec": -0.0925,
+       "next_close": -0.0138,
+       "same": 1.3101
+      },
+      "truth": "NONE",
+      "venue": "session",
+      "world": "W-CLOSE-NOISE"
+     }
+    ],
+    "truth": {
+     "W-CLOSE-NOISE|continuous": "NONE",
+     "W-CLOSE-NOISE|session": "NONE",
+     "W-NULL|continuous": "NONE",
+     "W-NULL|session": "NONE",
+     "W-REV-FAST|continuous": "EDGE",
+     "W-REV-FAST|session": "NONE",
+     "W-REV-SLOW|continuous": "EDGE",
+     "W-REV-SLOW|session": "EDGE",
+     "W-TREND|continuous": "EDGE",
+     "W-TREND|session": "EDGE"
+    }
+   },
+   "invariants": {
+    "I1": true,
+    "I2": true,
+    "I3": true,
+    "I4": true,
+    "I5": true,
+    "I6": true,
+    "I7": true
+   }
+  },
+  "476": {
+   "decision": {
+    "continuous": {
+     "diff_same_minus_next": 0.14,
+     "fallback": "next_close",
+     "se": 0.0486,
+     "total_error": {
+      "J-NEXT-CLOSE": 0.45,
+      "J-SAME": 0.59
+     },
+     "why": "lower total error beyond 2 MC se"
+    },
+    "session": {
+     "diff_same_minus_next": 0.5833,
+     "fallback": "next_close",
+     "se": 0.0412,
+     "total_error": {
+      "J-NEXT-CLOSE": 0.1467,
+      "J-SAME": 0.73
+     },
+     "why": "lower total error beyond 2 MC se"
+    }
+   },
+   "detail": {
+    "I3_detected": 191,
+    "I3_false_passes": 196,
+    "I4_trend_quiet": [
+     200,
+     200
+    ],
+    "clock": {
+     "aligned_all": true,
+     "misaligned_all": true,
+     "years": 7
+    },
+    "pass_rate_by_world": {
+     "W-CLOSE-NOISE|continuous": {
+      "J-EXEC": 0.02,
+      "J-NEXT-CLOSE": 0.0,
+      "J-SAME": 0.99,
+      "n": 100,
+      "truth": "NONE"
+     },
+     "W-CLOSE-NOISE|session": {
+      "J-EXEC": 0.01,
+      "J-NEXT-CLOSE": 0.0,
+      "J-SAME": 0.97,
+      "n": 100,
+      "truth": "NONE"
+     },
+     "W-NULL|continuous": {
+      "J-EXEC": 0.03,
+      "J-NEXT-CLOSE": 0.02,
+      "J-SAME": 0.03,
+      "n": 100,
+      "truth": "NONE"
+     },
+     "W-NULL|session": {
+      "J-EXEC": 0.02,
+      "J-NEXT-CLOSE": 0.02,
+      "J-SAME": 0.03,
+      "n": 100,
+      "truth": "NONE"
+     },
+     "W-REV-FAST|continuous": {
+      "J-EXEC": 0.9,
+      "J-NEXT-CLOSE": 0.0,
+      "J-SAME": 0.97,
+      "n": 100,
+      "truth": "EDGE"
+     },
+     "W-REV-FAST|session": {
+      "J-EXEC": 0.0,
+      "J-NEXT-CLOSE": 0.0,
+      "J-SAME": 0.98,
+      "n": 100,
+      "truth": "NONE"
+     },
+     "W-REV-SLOW|continuous": {
+      "J-EXEC": 0.98,
+      "J-NEXT-CLOSE": 0.87,
+      "J-SAME": 0.98,
+      "n": 100,
+      "truth": "EDGE"
+     },
+     "W-REV-SLOW|session": {
+      "J-EXEC": 0.92,
+      "J-NEXT-CLOSE": 0.86,
+      "J-SAME": 0.97,
+      "n": 100,
+      "truth": "EDGE"
+     },
+     "W-TREND|continuous": {
+      "J-EXEC": 0.81,
+      "J-NEXT-CLOSE": 0.81,
+      "J-SAME": 0.81,
+      "n": 100,
+      "truth": "EDGE"
+     },
+     "W-TREND|session": {
+      "J-EXEC": 0.88,
+      "J-NEXT-CLOSE": 0.86,
+      "J-SAME": 0.89,
+      "n": 100,
+      "truth": "EDGE"
+     }
+    },
+    "rates": {
+     "continuous": {
+      "J-EXEC": {
+       "false_pass": [
+        5,
+        200
+       ],
+       "miss": [
+        31,
+        300
+       ]
+      },
+      "J-NEXT-CLOSE": {
+       "false_pass": [
+        2,
+        200
+       ],
+       "miss": [
+        132,
+        300
+       ]
+      },
+      "J-SAME": {
+       "false_pass": [
+        102,
+        200
+       ],
+       "miss": [
+        24,
+        300
+       ]
+      }
+     },
+     "session": {
+      "J-EXEC": {
+       "false_pass": [
+        3,
+        300
+       ],
+       "miss": [
+        20,
+        200
+       ]
+      },
+      "J-NEXT-CLOSE": {
+       "false_pass": [
+        2,
+        300
+       ],
+       "miss": [
+        28,
+        200
+       ]
+      },
+      "J-SAME": {
+       "false_pass": [
+        198,
+        300
+       ],
+       "miss": [
+        14,
+        200
+       ]
+      }
+     }
+    },
+    "reference": [
+     {
+      "sharpe": {
+       "exec": 0.0257,
+       "next_close": 0.0201,
+       "same": 0.0273
+      },
+      "truth": "NONE",
+      "venue": "continuous",
+      "world": "W-NULL"
+     },
+     {
+      "sharpe": {
+       "exec": 0.0093,
+       "next_close": 0.0229,
+       "same": 0.0103
+      },
+      "truth": "NONE",
+      "venue": "session",
+      "world": "W-NULL"
+     },
+     {
+      "sharpe": {
+       "exec": 1.945,
+       "next_close": 1.9286,
+       "same": 1.9403
+      },
+      "truth": "EDGE",
+      "venue": "continuous",
+      "world": "W-TREND"
+     },
+     {
+      "sharpe": {
+       "exec": 1.928,
+       "next_close": 1.9162,
+       "same": 1.9263
+      },
+      "truth": "EDGE",
+      "venue": "session",
+      "world": "W-TREND"
+     },
+     {
+      "sharpe": {
+       "exec": 1.4015,
+       "next_close": 1.1188,
+       "same": 1.4155
+      },
+      "truth": "EDGE",
+      "venue": "continuous",
+      "world": "W-REV-SLOW"
+     },
+     {
+      "sharpe": {
+       "exec": 1.1434,
+       "next_close": 1.0823,
+       "same": 1.3837
+      },
+      "truth": "EDGE",
+      "venue": "session",
+      "world": "W-REV-SLOW"
+     },
+     {
+      "sharpe": {
+       "exec": 1.1113,
+       "next_close": -0.0164,
+       "same": 1.4042
+      },
+      "truth": "EDGE",
+      "venue": "continuous",
+      "world": "W-REV-FAST"
+     },
+     {
+      "sharpe": {
+       "exec": 0.0022,
+       "next_close": -0.0389,
+       "same": 1.3942
+      },
+      "truth": "NONE",
+      "venue": "session",
+      "world": "W-REV-FAST"
+     },
+     {
+      "sharpe": {
+       "exec": -0.0629,
+       "next_close": -0.0255,
+       "same": 1.286
+      },
+      "truth": "NONE",
+      "venue": "continuous",
+      "world": "W-CLOSE-NOISE"
+     },
+     {
+      "sharpe": {
+       "exec": -0.0234,
+       "next_close": -0.012,
+       "same": 1.332
+      },
+      "truth": "NONE",
+      "venue": "session",
+      "world": "W-CLOSE-NOISE"
+     }
+    ],
+    "truth": {
+     "W-CLOSE-NOISE|continuous": "NONE",
+     "W-CLOSE-NOISE|session": "NONE",
+     "W-NULL|continuous": "NONE",
+     "W-NULL|session": "NONE",
+     "W-REV-FAST|continuous": "EDGE",
+     "W-REV-FAST|session": "NONE",
+     "W-REV-SLOW|continuous": "EDGE",
+     "W-REV-SLOW|session": "EDGE",
+     "W-TREND|continuous": "EDGE",
+     "W-TREND|session": "EDGE"
+    }
+   },
+   "invariants": {
+    "I1": true,
+    "I2": true,
+    "I3": true,
+    "I4": true,
+    "I5": true,
+    "I6": true,
+    "I7": true
+   }
+  },
+  "7": {
+   "decision": {
+    "continuous": {
+     "diff_same_minus_next": 0.1067,
+     "fallback": "next_close",
+     "se": 0.0479,
+     "total_error": {
+      "J-NEXT-CLOSE": 0.4383,
+      "J-SAME": 0.545
+     },
+     "why": "lower total error beyond 2 MC se"
+    },
+    "session": {
+     "diff_same_minus_next": 0.575,
+     "fallback": "next_close",
+     "se": 0.0406,
+     "total_error": {
+      "J-NEXT-CLOSE": 0.1333,
+      "J-SAME": 0.7083
+     },
+     "why": "lower total error beyond 2 MC se"
+    }
+   },
+   "detail": {
+    "I3_detected": 182,
+    "I3_false_passes": 193,
+    "I4_trend_quiet": [
+     200,
+     200
+    ],
+    "clock": {
+     "aligned_all": true,
+     "misaligned_all": true,
+     "years": 7
+    },
+    "pass_rate_by_world": {
+     "W-CLOSE-NOISE|continuous": {
+      "J-EXEC": 0.03,
+      "J-NEXT-CLOSE": 0.0,
+      "J-SAME": 0.98,
+      "n": 100,
+      "truth": "NONE"
+     },
+     "W-CLOSE-NOISE|session": {
+      "J-EXEC": 0.04,
+      "J-NEXT-CLOSE": 0.0,
+      "J-SAME": 0.95,
+      "n": 100,
+      "truth": "NONE"
+     },
+     "W-NULL|continuous": {
+      "J-EXEC": 0.02,
+      "J-NEXT-CLOSE": 0.03,
+      "J-SAME": 0.01,
+      "n": 100,
+      "truth": "NONE"
+     },
+     "W-NULL|session": {
+      "J-EXEC": 0.01,
+      "J-NEXT-CLOSE": 0.01,
+      "J-SAME": 0.01,
+      "n": 100,
+      "truth": "NONE"
+     },
+     "W-REV-FAST|continuous": {
+      "J-EXEC": 0.93,
+      "J-NEXT-CLOSE": 0.0,
+      "J-SAME": 0.99,
+      "n": 100,
+      "truth": "EDGE"
+     },
+     "W-REV-FAST|session": {
+      "J-EXEC": 0.0,
+      "J-NEXT-CLOSE": 0.0,
+      "J-SAME": 0.97,
+      "n": 100,
+      "truth": "NONE"
+     },
+     "W-REV-SLOW|continuous": {
+      "J-EXEC": 0.97,
+      "J-NEXT-CLOSE": 0.85,
+      "J-SAME": 0.98,
+      "n": 100,
+      "truth": "EDGE"
+     },
+     "W-REV-SLOW|session": {
+      "J-EXEC": 0.89,
+      "J-NEXT-CLOSE": 0.87,
+      "J-SAME": 1.0,
+      "n": 100,
+      "truth": "EDGE"
+     },
+     "W-TREND|continuous": {
+      "J-EXEC": 0.88,
+      "J-NEXT-CLOSE": 0.88,
+      "J-SAME": 0.88,
+      "n": 100,
+      "truth": "EDGE"
+     },
+     "W-TREND|session": {
+      "J-EXEC": 0.87,
+      "J-NEXT-CLOSE": 0.87,
+      "J-SAME": 0.87,
+      "n": 100,
+      "truth": "EDGE"
+     }
+    },
+    "rates": {
+     "continuous": {
+      "J-EXEC": {
+       "false_pass": [
+        5,
+        200
+       ],
+       "miss": [
+        22,
+        300
+       ]
+      },
+      "J-NEXT-CLOSE": {
+       "false_pass": [
+        3,
+        200
+       ],
+       "miss": [
+        127,
+        300
+       ]
+      },
+      "J-SAME": {
+       "false_pass": [
+        99,
+        200
+       ],
+       "miss": [
+        15,
+        300
+       ]
+      }
+     },
+     "session": {
+      "J-EXEC": {
+       "false_pass": [
+        5,
+        300
+       ],
+       "miss": [
+        24,
+        200
+       ]
+      },
+      "J-NEXT-CLOSE": {
+       "false_pass": [
+        1,
+        300
+       ],
+       "miss": [
+        26,
+        200
+       ]
+      },
+      "J-SAME": {
+       "false_pass": [
+        193,
+        300
+       ],
+       "miss": [
+        13,
+        200
+       ]
+      }
+     }
+    },
+    "reference": [
+     {
+      "sharpe": {
+       "exec": -0.0174,
+       "next_close": -0.0056,
+       "same": -0.0155
+      },
+      "truth": "NONE",
+      "venue": "continuous",
+      "world": "W-NULL"
+     },
+     {
+      "sharpe": {
+       "exec": -0.0016,
+       "next_close": -0.0075,
+       "same": -0.0031
+      },
+      "truth": "NONE",
+      "venue": "session",
+      "world": "W-NULL"
+     },
+     {
+      "sharpe": {
+       "exec": 2.0829,
+       "next_close": 2.0631,
+       "same": 2.0815
+      },
+      "truth": "EDGE",
+      "venue": "continuous",
+      "world": "W-TREND"
+     },
+     {
+      "sharpe": {
+       "exec": 1.9081,
+       "next_close": 1.9033,
+       "same": 1.924
+      },
+      "truth": "EDGE",
+      "venue": "session",
+      "world": "W-TREND"
+     },
+     {
+      "sharpe": {
+       "exec": 1.3808,
+       "next_close": 1.0962,
+       "same": 1.3949
+      },
+      "truth": "EDGE",
+      "venue": "continuous",
+      "world": "W-REV-SLOW"
+     },
+     {
+      "sharpe": {
+       "exec": 1.1648,
+       "next_close": 1.104,
+       "same": 1.3928
+      },
+      "truth": "EDGE",
+      "venue": "session",
+      "world": "W-REV-SLOW"
+     },
+     {
+      "sharpe": {
+       "exec": 1.156,
+       "next_close": -0.0182,
+       "same": 1.461
+      },
+      "truth": "EDGE",
+      "venue": "continuous",
+      "world": "W-REV-FAST"
+     },
+     {
+      "sharpe": {
+       "exec": 0.0214,
+       "next_close": 0.0027,
+       "same": 1.4428
+      },
+      "truth": "NONE",
+      "venue": "session",
+      "world": "W-REV-FAST"
+     },
+     {
+      "sharpe": {
+       "exec": 0.0012,
+       "next_close": -0.0054,
+       "same": 1.3827
+      },
+      "truth": "NONE",
+      "venue": "continuous",
+      "world": "W-CLOSE-NOISE"
+     },
+     {
+      "sharpe": {
+       "exec": -0.0242,
+       "next_close": -0.0298,
+       "same": 1.3347
+      },
+      "truth": "NONE",
+      "venue": "session",
+      "world": "W-CLOSE-NOISE"
+     }
+    ],
+    "truth": {
+     "W-CLOSE-NOISE|continuous": "NONE",
+     "W-CLOSE-NOISE|session": "NONE",
+     "W-NULL|continuous": "NONE",
+     "W-NULL|session": "NONE",
+     "W-REV-FAST|continuous": "EDGE",
+     "W-REV-FAST|session": "NONE",
+     "W-REV-SLOW|continuous": "EDGE",
+     "W-REV-SLOW|session": "EDGE",
+     "W-TREND|continuous": "EDGE",
+     "W-TREND|session": "EDGE"
+    }
+   },
+   "invariants": {
+    "I1": true,
+    "I2": true,
+    "I3": true,
+    "I4": true,
+    "I5": true,
+    "I6": true,
+    "I7": true
+   }
+  }
+ },
+ "verdict": "GREEN",
+ "worlds": 100
+}

@@ -32,6 +32,14 @@ THE READINGS (R-F12-B3, self-resolved, provisional, routed to Hussain)
   members' holding episodes on the development window.
 * MASTERS' TIMING (shadow) — positions p̄.
 
+THE FILL (CL-476, R-CL476-1, ledger addendum 1019). `build` takes the
+judge's `fill_convention.FillPlan`; every return the station and its
+neighbours carry is then priced where the venue fills the decision
+(`priced`). `spec_ensemble.ensemble` is called exactly as before — its
+parameter set is pinned as having no performance knob — and only the
+returns of the p-bar path it decides are re-priced. Without a plan, the same
+close, as before.
+
 DETERMINISM. Pure over its inputs: no clock, no randomness, no I/O.
 """
 
@@ -94,12 +102,14 @@ class StationBuild:
     logret: Tuple[float, ...]
     #: single-linkage merge on the same span, REPORTED only (B1)
     single_linkage_bets: tuple
+    #: the judge's fill plan as (a, b) per date, or None for the same close
+    split: Optional[Tuple[Tuple[float, ...], Tuple[float, ...]]] = None
 
 
 def build(series: Sequence, fn: Callable, grid: Sequence[Mapping], *,
           cost: float, labels: Mapping, warmup: int,
           weighting: str = se.WEIGHTING, line: float = se.MERGE_LINE,
-          merge_span: str = "development") -> StationBuild:
+          merge_span: str = "development", fills=None) -> StationBuild:
     """Build the station over the family's whole pre-registered grid.
 
     The merge reads the members' GROSS label-filtered returns on the
@@ -110,16 +120,24 @@ def build(series: Sequence, fn: Callable, grid: Sequence[Mapping], *,
         raise se.EnsembleMisuse(f"merge_span {merge_span!r}")
     dates = [series[i][0] for i in range(warmup, len(series))]
     logret = bar_logrets(series, warmup)
+    split = None
+    if fills is not None:
+        _a, _b = fills.split([c for _, c in series])
+        split = (tuple(_a[warmup:]), tuple(_b[warmup:]))
     positions = {member_key(p): member_positions(series, fn, p, warmup)
                  for p in grid}
     # gross per member, label-filtered, on the judge's dates
     keep = [i for i, d in enumerate(dates) if d in labels]
     member_gross = {}
     for k, pos in positions.items():
-        g, prev = [], 0
+        g, prev, prev2 = [], 0, 0
         for i in range(len(dates)):
-            g.append(logret[i] if prev else 0.0)
-            prev = pos[i]
+            if split is None:
+                g.append(logret[i] if prev else 0.0)
+            else:
+                g.append((split[0][i] if prev2 else 0.0)
+                         + (split[1][i] if prev else 0.0))
+            prev2, prev = prev, pos[i]
         member_gross[k] = tuple((dates[i], g[i]) for i in keep)
     filtered_dates = [dates[i] for i in keep]
     dev_n = boundary_for_dated([(d, 0.0) for d in filtered_dates]).index
@@ -127,8 +145,9 @@ def build(series: Sequence, fn: Callable, grid: Sequence[Mapping], *,
     gross_span = {k: [r for _, r in v[:span]] for k, v in member_gross.items()}
     bets = se.merge_members(gross_span, line=line, linkage="complete")
     single = se.merge_members(gross_span, line=line, linkage="single")
-    station = se.ensemble(positions, dates=dates, logret=logret, cost=cost,
-                          bets=bets, weighting=weighting)
+    station = priced(se.ensemble(positions, dates=dates, logret=logret,
+                                 cost=cost, bets=bets, weighting=weighting),
+                     split)
     dated = tuple((dates[i], station.net[i]) for i in keep)
     dated_gross = tuple((dates[i], station.gross[i]) for i in keep)
     return StationBuild(station=station, dated=dated, dated_gross=dated_gross,
@@ -136,7 +155,31 @@ def build(series: Sequence, fn: Callable, grid: Sequence[Mapping], *,
                         positions={k: tuple(v) for k, v in positions.items()},
                         member_gross=member_gross, warmup=warmup,
                         weighting=weighting, logret=tuple(logret),
-                        single_linkage_bets=single)
+                        single_linkage_bets=single, split=split)
+
+
+def priced(st: se.Station, split) -> se.Station:
+    """The station's own p-bar path re-priced at the judge's fill plan
+    (CL-476, R-CL476-1): p-bar decided two dates back earns ``a[i]``, the one
+    decided one date back ``b[i]``, and c/2 * |delta p-bar| is charged on the
+    date the fill lies in — `run_specifications.single_returns` under the same
+    plan, `fill_convention.earned` with weights. ``split`` None returns the
+    station unchanged (the same close)."""
+    if split is None:
+        return st
+    from dataclasses import replace
+    sa, sb = split
+    if len(sa) != len(st.dates) or len(sb) != len(st.dates):
+        raise se.EnsembleMisuse("the fill split and dates differ in length")
+    half = st.cost / 2.0
+    net, gross = [], []
+    prev2 = prev = 0.0
+    for i, p in enumerate(st.positions):
+        g = (prev2 * sa[i] if prev2 else 0.0) + (prev * sb[i] if prev else 0.0)
+        gross.append(g)
+        net.append(g - half * abs(prev - prev2))
+        prev2, prev = prev, p
+    return replace(st, net=tuple(net), gross=tuple(gross))
 
 
 # --------------------------------------------------------------- the doors
@@ -162,10 +205,11 @@ def leave_one_bet_out(b: StationBuild, *, labels: Mapping,
     for bet in st.bets:
         rest = [x for x in st.bets if x != bet]
         members = {k: b.positions[k] for x in rest for k in x}
-        nb = se.ensemble(members, dates=st.dates,
-                         logret=list(b.logret), cost=st.cost,
-                         bets=rest, weighting=st.weighting,
-                         omitted={"/".join(bet): "left out: plateau neighbour"})
+        nb = priced(se.ensemble(members, dates=st.dates,
+                                logret=list(b.logret), cost=st.cost,
+                                bets=rest, weighting=st.weighting,
+                                omitted={"/".join(bet): "left out: plateau neighbour"}),
+                    b.split)
         dev = [nb.net[i] for i in keep][:b.dev_n]
         if len(dev) < min_bars:
             out.append((bet, None))
@@ -232,16 +276,30 @@ def exposure_for_kc(b: StationBuild, n_bars: int) -> List[float]:
 
 
 def timing_tuples(series: Sequence, b: StationBuild, dev_end: str,
-                  labels: Mapping) -> List[Tuple[str, float, float]]:
+                  labels: Mapping, fill_path=None) -> List[Tuple[str, float, float]]:
     """(date, position held into the bar, the bar's log return) on the
-    development window, label-filtered — the loop's `_tim` for the station."""
+    development window, label-filtered — the loop's `_tim` for the station.
+
+    With the judge's `fill_path` (CL-476) the return paired with a position is
+    the one that position was EXPOSED to, fill to fill: the decision of bar
+    i-1 from ``fill_path[i-1]`` to ``fill_path[i]``. A pair whose second fill
+    lies past the development window is left out, so no holdout price enters."""
     out = []
     prev = 0.0
+    last = len(series) - 1
+    if fill_path is not None:
+        last = max((i for i, (d, _) in enumerate(series) if d <= dev_end),
+                   default=-1)
     for j, d in enumerate(b.station.dates):
         if d > dev_end:
             break
         i = b.warmup + j
-        if i >= 1 and series[i - 1][1] > 0 and series[i][1] > 0 and d in labels:
-            out.append((d, float(prev), math.log(series[i][1] / series[i - 1][1])))
+        if fill_path is None:
+            if i >= 1 and series[i - 1][1] > 0 and series[i][1] > 0 and d in labels:
+                out.append((d, float(prev), math.log(series[i][1] / series[i - 1][1])))
+        elif i + 1 <= last and d in labels:
+            a, z = fill_path[i - 1], fill_path[i]
+            if a and z and a > 0 and z > 0:
+                out.append((d, float(prev), math.log(z / a)))
         prev = b.station.positions[j]
     return out

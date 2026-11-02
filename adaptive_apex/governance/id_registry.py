@@ -2113,6 +2113,12 @@ CL_DISPOSITION: dict = {
     # intake holds a HINDSIGHT single-name pass. R-CL481-1 self-resolved and
     # PROVISIONAL; the 34 passes already in paper RAISED.
     "481": "CR-PREMIUM-AND-BUCKET-ROUTE",
+    # CL-476 (2026-11-02, session prod-f7, F01; RULED by Hussain, R-CL476-1,
+    # addendum 1019; built under addendum 1022): the creation judge prices each
+    # decision at the venue-executable fill bar by bar, the next close where the
+    # series cannot (`fill_convention.FillPlan`), and every judged row records the
+    # plan and its gap to the paper twin's fill.
+    "476": "CR-JUDGE-FILL",
     # F27 FAULT-INTAKE (2026-10-26, prod-49): CL-380 FOLDED onto L25 - the door's
     # own gate reads GREEN on a healthy door again (RULED option a+, addendum
     # 868); CL-402 FOLDED onto L25 - the door tests' estate is one moment.
