@@ -1313,6 +1313,12 @@ FAULT_CLASS: Dict[str, str] = {
     # T2 origin by design and the baseline rule silenced the only other
     # channel
     "CL-491": "K03",
+    # IBKR adapter maps INACTIVE as terminal; live_lifecycle.TERMINAL_UNFILLED
+    # omits it, so the bot sticks in ENTRY_SUBMITTED
+    "CL-492": "K05",
+    # T2 waits 30 s and never re-reads a queued market-on-open order, so its
+    # fill at the open is never recorded
+    "CL-493": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
