@@ -660,7 +660,7 @@ CLUSTERS = (
                   "judged trial carries no fingerprint of the bytes it was "
                   "scored on, while `market_data.get_daily` re-fetches "
                   "back-adjusted closes that restate on every dividend",
-        rows=("120", "292"),
+        rows=("120", "292", "484"),
         files=("adaptive_apex/data_vendors/market_data.py",),
         tier=2,
         note="MEASURED at logging: 25 of 62 US series fetched on two days "
@@ -801,7 +801,7 @@ CLUSTERS = (
     Cluster(
         key="F43-TRUSTED-PREFIX-UNENFORCED",
         mechanism="R-TB-4's trusted-prefix exclusion is ruled and reaches no loop: `series/provenance.py` `trusted_prefix` has one first-party caller, `research/bar_io.py`, which is unreached, while the creation loop's own loader `held_book.load_adjusted_series` reads the CSV whole — 315 of 1,340 cached series fitted one bar past their declared prefix",
-        rows=("142", "182", "183"),
+        rows=("142", "182", "183", "482"),
         files=("adaptive_apex/research/held_book.py",),
         tier=2,
         note="Found by the F24 fold (CL-99), which built the reader that measures it (`adaptive_apex/series/cache_provenance.py`, nightly receipt HC.data.series_provenance in shadow). The fix is a money-path change: excluding the newest bar moves the most recent signal on 315 instruments, so it needs a before-and-after on what the sweep spawns. The 143 series whose record cannot be read at all are the SAME cluster's second half: they cannot answer the question either way.",
@@ -1209,7 +1209,7 @@ CLUSTERS = (
     Cluster(
         key="F96-SUITE-WRITES-REPO-CACHE",
         mechanism="suite tests write into the repo's own cache folder, and a test that keys its skip on that folder's existence turns red by order",
-        rows=("333", "386", "387", "389"),
+        rows=("333", "386", "387", "389", "483"),
         files=("tests/test_f43_trusted_prefix.py", "adaptive_apex/series/fingerprint.py"),
         tier=3,
         note="Found by F82 (prod-e0, 2026-10-19) comparing suites in two clean worktrees. Two halves: key the skip on the series files the test reads, and find the tests that publish vintages without redirecting the cache folder.",

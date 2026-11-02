@@ -1282,6 +1282,14 @@ FAULT_CLASS: Dict[str, str] = {
     # no survivorship-free comparator was designed for the hold route; the
     # universe's admission basis makes every member a survivor
     "CL-481": "K00:design",
+    # R-TB-4 (ratified 2026-08-14) excludes the incomplete tail; the tester's
+    # two runners never apply it
+    "CL-482": "K09",
+    # the ledger's location and the published file's location are two owners
+    # of where a vintage lives, and they disagree for any non-live cache
+    "CL-483": "K05",
+    # the judged row's data field is empty on every premium-route row
+    "CL-484": "K02",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
