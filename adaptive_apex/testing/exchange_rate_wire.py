@@ -145,6 +145,11 @@ def fold_settlements(live_rows: Sequence[Mapping]) -> List[Mapping]:
         merged = dict(r)
         merged.update({"fill": s.get("fill"), "fill_why": s.get("fill_why"),
                        "outcome": s.get("outcome"), "settled_as_of": s.get("as_of")})
+        # the settlement's benchmark governs where it states one (an
+        # auction fill is benchmarked at its own print, t2_live_run)
+        for k in ("reference_px", "reference_basis", "submission_reference_px"):
+            if k in s:
+                merged[k] = s[k]
         out.append(merged)
     out.extend(settles.values())
     return out

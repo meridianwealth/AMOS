@@ -432,9 +432,13 @@ module: 677 passed.
 **LIMITS, carried:**
 * **The auction shares are assumptions.** ISUS's 1.3% is inferred from a European average, not measured.
 * **The USD-to-GBP rate is a priori at 1.30.** Above 1.30 the room reads larger than it is, by the same ratio.
-* **The cost reference is the pre-close quote.** A settled auction fill's cost is computed against the quote
+* ~~**The cost reference is the pre-close quote.** A settled auction fill's cost is computed against the quote
   recorded at submission, before the close, so it includes the overnight move as well as the execution cost.
-  Nothing yet separates the two.
+  Nothing yet separates the two.~~ *(Struck the same day: found writing this section and FIXED inside this build's
+  diff, logged through the fault door as FIXED. A market-on-open fill trades at the opening cross's one price, so
+  its settlement row is benchmarked at that print and its cost is its fee. The pre-close quote is kept as
+  `submission_reference_px` and not charged, because `exchange_rate_wire.realised_fill_cost` says of its own
+  benchmark: "Delay and opportunity are NOT in it". An in-session order settled late keeps its submission quote.)*
 * **T2's refusal history is still the status file**, overwritten each run. The live bot's refusals are journaled.
 * **The re-read runs only in live mode.** A dry run sends nothing, so there is nothing to read.
 

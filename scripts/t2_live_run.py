@@ -295,11 +295,21 @@ def _settle_held(adapter, rows: list, as_of: str) -> dict:
         else:
             pending.append((oid, f"the venue still holds it: {word or 'no status'}"))
             continue
+        ref_px, ref_basis = r.get("reference_px"), r.get("reference_basis")
+        if blk and (r.get("order") or {}).get("session") == "NEXT_OPEN_AUCTION":
+            # A market-on-open order fills at the opening cross's ONE price,
+            # so it pays no spread: its benchmark is that print and its cost
+            # is its fee. The quote recorded before the close is kept beside
+            # it and not charged: the move from it to the open is delay, which
+            # the cost reader's own rule excludes (`realised_fill_cost`).
+            ref_px = blk.get("avg_fill_price")
+            ref_basis = ("the opening cross's print (a market-on-open fill pays "
+                         "no spread; the pre-close quote is kept, not charged)")
         row = {"as_of": as_of, "settles": oid, "outcome": outcome,
                "strategy_id": r.get("strategy_id"), "side": r.get("side"),
                "order": r.get("order"), "notional_gbp": r.get("notional_gbp"),
-               "reference_px": r.get("reference_px"),
-               "reference_basis": r.get("reference_basis"),
+               "reference_px": ref_px, "reference_basis": ref_basis,
+               "submission_reference_px": r.get("reference_px"),
                "settled_of": r.get("as_of"), "fill": blk, "fill_why": why}
         with LIVE_ORDERS.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(row, default=str) + "\n")

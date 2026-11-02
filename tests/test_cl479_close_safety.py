@@ -234,6 +234,19 @@ def test_a_queued_order_filled_at_the_open_is_settled_and_costed_once(t2):
     priced, without = erw.live_costs(rows)
     assert len(priced["S1"]) == 1 and without == []
     assert t2._unsettled(rows) == []                                # never re-read again
+    # benchmarked at the cross's own print: the cost is the fee, not the
+    # overnight move from the pre-close quote (100.0 -> 100.4, 40 bps)
+    assert rows[1]["reference_px"] == 100.4 and rows[1]["submission_reference_px"] == 100.0
+    assert priced["S1"][0] == pytest.approx(0.35 / (100.4 * 0.25) * 1e4)
+
+
+def test_an_in_session_order_settled_late_keeps_its_submission_quote(t2):
+    row = _order_row()
+    row["order"]["session"] = osn.IN_SESSION
+    t2.LIVE_ORDERS.write_text(json.dumps(row) + "\n", encoding="utf-8")
+    t2._settle_held(_Venue({"status": "FILLED", "filled": True, "filled_quantity": 0.25,
+                            "avg_fill_price": 100.4, "fee": 0.35}), _rows(t2), "2026-11-03")
+    assert _rows(t2)[1]["reference_px"] == 100.0
 
 
 def test_a_queued_order_the_venue_ended_inactive_is_a_miss_with_its_word(t2):
