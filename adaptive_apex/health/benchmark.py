@@ -1326,6 +1326,9 @@ FAULT_CLASS: Dict[str, str] = {
     # strategies carry a g3 prediction: one takes every pass row, the other
     # only rows with g3
     "CL-495": "K05",
+    # WILDER_SEED_BARS comment says exact for any n; a stale run longer than
+    # 50n breaks it
+    "CL-496": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

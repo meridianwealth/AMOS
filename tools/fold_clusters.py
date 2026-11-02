@@ -1430,7 +1430,7 @@ CLUSTERS = (
     Cluster(
         key="F124-RSI-FORM",
         mechanism="`scripts/run_specifications.py` `r_rsi` computes a different indicator from the one its docstring and its cited source name",
-        rows=("485",),
+        rows=("485", "496"),
         files=("scripts/run_specifications.py",),
         tier=2,
         note="found in the CL-473 build; a ruling first, then a re-judge of rsi_reversion's cells if Wilder's form is ruled DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: F01's mechanism is the judge's validation set and fill convention, not a rule's indicator; F04-SHAPE-MAP-COVERAGE: F04 maps rules to shapes and themes; this is the arithmetic inside one rule; F10-LOOP-COST-INPUT: F10 is the cost a cell is charged, not the rule's signal.",
