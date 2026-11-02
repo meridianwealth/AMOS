@@ -1516,6 +1516,12 @@ CL_DISPOSITION: dict = {
     # CL-254 (2026-10-15, RULED by Hussain in addendum 723, "cl 254 8"; built
     # under addendum 725 by session prod-49): the theme cap 2 -> 8.
     "254": "CR-SHAPE-MAP",
+    # CL-473 (2026-11-02, session prod-c5, addendum 1018): the hunt reaches the
+    # swing horizon — Connors & Alvarez's RSI(2) on daily equity cells with the
+    # trend filter as an element (`run_specifications._trend_ok`); Double 7s
+    # refused by R2, the day's range refused as an entry input. R-CL473-1..4
+    # self-resolved and PROVISIONAL.
+    "473": "CR-SHAPE-MAP",
     # F70 DATA-GAP-OPEN-ITEMS (2026-10-13, session prod-29, addendum 695): the
     # data acts the two open items name, run and measured — the vendor's split
     # records cached and applied on read where the data confirm them

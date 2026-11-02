@@ -23,7 +23,11 @@ from __future__ import annotations
 
 from typing import Tuple
 
-MECHANISM_VERSION = "mech-v4"  # v4 2026-10-17 (ruled the same day, ledger
+MECHANISM_VERSION = "mech-v5"  # v5 2026-11-02 (CL-473, R-CL473-4, self-resolved
+# and PROVISIONAL, IN FORCE, AWAITING PRESENTATION): rsi2_trend added as
+# time_series. v1-v4 entries unchanged, byte for byte.
+#
+# ~~MECHANISM_VERSION = "mech-v4"~~  v4 2026-10-17 (ruled the same day, ledger
 # addendum 779, Hussain "accepted"; fault CL-310): the table is keyed by the
 # RULE's family, the key the judge reads (`G5Annotation(edge_class=family)`),
 # so the five rule-named families whose EFFECT was ruled under its nickname
@@ -40,7 +44,7 @@ MECHANISM_VERSION = "mech-v4"  # v4 2026-10-17 (ruled the same day, ledger
 # ratified by Hussain ("ratified", on the stated one-line convention);
 # the cross_sectional shelf is no longer empty. v1's seventeen
 # time_series entries unchanged.
-PREVIOUS_MECHANISM_VERSIONS = ("mech-v1", "mech-v2", "mech-v3")
+PREVIOUS_MECHANISM_VERSIONS = ("mech-v1", "mech-v2", "mech-v3", "mech-v4")
 
 #: Ruled once per family (gap-check D). Unlisted family -> no mechanism
 #: ruled -> multi refused, never guessed.
@@ -101,6 +105,12 @@ FAMILY_MECHANISM = {
     #: pooled conventions are ALSO ruled for its bucket version (R-CL-27's
     #: second condition); none are, so nothing changes today.
     "low_vol_rank": "cross_sectional",
+    #: mech-v5, 2026-11-02 (CL-473, R-CL473-4, self-resolved and PROVISIONAL):
+    #: the swing-horizon rule. It reads ONE instrument's own closes (a Wilder
+    #: RSI(2), its own 200-bar SMA as the trend filter) and ranks nothing
+    #: within a set: the basis v3 used for stoch_rsi. Baskets stay REFUSED
+    #: under R-CL-27.
+    "rsi2_trend": "time_series",
 }
 
 

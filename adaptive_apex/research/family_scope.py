@@ -35,6 +35,8 @@ WHAT IT DECIDES, PER (family, instrument, interval)
   London's.
 * `low_vol_rank`  — a single-company equity the screen PASSES, ranked against
   its PASS single-company peers with daily history; at least `MIN_PEERS`.
+* `rsi2_trend` (CL-473, 2026-11-02) — daily, an equity only
+  (`SWING_FAMILIES`). It reads closes only; no feed, so nothing parks.
 
 WHAT A STALE FEED DOES. A feed older than `STALE_DAYS` calendar days at the
 cell's data date PARKS the cell under `data_gaps.AUX_FEED` with the feed and
@@ -61,8 +63,22 @@ from typing import Dict, List, Mapping, Optional, Tuple
 
 from adaptive_apex.data_vendors.routing import CRYPTO, EQUITY, asset_class_of
 
+#: CL-473 (F04, 2026-11-02): the swing-horizon family, scoped here so the
+#: loop's existing F04 path (the gate, the cross-rule pool, the withholding
+#: when F04 is unavailable) carries them with no new branch.
+#:   * daily only: the published rules are daily-bar rules, and the gap they
+#:     close is the 1-to-10-DAY horizon on daily bars;
+#:   * an EQUITY only (stocks and ETFs, any listing). The grade-A support for
+#:     daily reversal is index autocorrelation turning negative after 2000,
+#:     tied to indexing (Baltussen, van Bekkum & Da 2019, JFE). For the largest
+#:     coins the grade-A evidence is daily MOMENTUM, not reversal (Zaremba et
+#:     al. 2021, IRFA). FX technical edges are temporary and found in immature
+#:     markets (Hsu, Taylor & Wang 2016, JIE). R-CL473-3, self-resolved and
+#:     PROVISIONAL. A commodity ETF listed as an equity (GLD) is inside: the
+#:     asset class is the vendor's, read and never guessed.
+SWING_FAMILIES = ("rsi2_trend",)
 F04_FAMILIES = ("aux_trend", "lead_lag", "aux_extreme", "volume_spike",
-                "vrp_timing", "low_vol_rank")
+                "vrp_timing", "low_vol_rank") + SWING_FAMILIES
 STALE_DAYS = 7
 MIN_PEERS = 10
 VRP_INDEX = ("SPUS.US", "HLAL.US", "ISUS.LSE")
@@ -230,6 +246,15 @@ class ScopeContext:
                data_date: str) -> Scope:
         if family not in F04_FAMILIES:
             return Scope(True, "not an F04 family: unscoped, as before")
+        if family in SWING_FAMILIES:
+            if interval != "1d":
+                return Scope(False, f"{family} is a daily swing rule (CL-473); "
+                                    f"not applicable at {interval}")
+            if asset_class_of(sym) != EQUITY:
+                return Scope(False, f"{family}: an equity only (R-CL473-3: "
+                                    "daily reversal is an index-era equity "
+                                    "effect; large coins show daily momentum)")
+            return Scope(True, f"{family}: a daily equity cell")
         if interval != "1d":
             return Scope(False, f"{family} reads a daily non-price series; "
                                 f"not applicable at {interval}")

@@ -384,9 +384,13 @@ MECH_V4 = {"ts_momentum": "time_series", "stretch_reversion": "time_series",
 def test_plant_f_every_family_the_loop_spawns_resolves_under_the_judges_key():
     """RED on HEAD d032adc: nine of twenty-two families read no mechanism under
     the key the judge uses. mech-v4 (Hussain, "accepted", addendum 779)."""
-    assert fm.MECHANISM_VERSION == "mech-v4"
+    # mech-v5 (CL-473, 2026-11-02) added the two swing families and changed no
+    # v4 entry; the version pin moved with it, the resolution check did not.
+    assert fm.MECHANISM_VERSION == "mech-v5"
+    assert "mech-v4" in fm.PREVIOUS_MECHANISM_VERSIONS
     for fam, mech in MECH_V4.items():
-        assert fm.mechanism_of(fam) == (mech, "mech-v4"), fam
+        assert fm.mechanism_of(fam) == (mech, fm.MECHANISM_VERSION), fam
+        assert fm.FAMILY_MECHANISM[fam] == mech, fam
     unresolved = [f for _, f in _effects_pairs() if f not in fm.FAMILY_MECHANISM]
     assert unresolved == [], unresolved
     # (iii): a ranking rule is cross_sectional, and R-CL-27's second condition
@@ -399,4 +403,4 @@ def test_plant_f_every_family_the_loop_spawns_resolves_under_the_judges_key():
 def test_twin_f_v1_to_v3_entries_are_unchanged_by_v4():
     for fam, mech in {**V1_V2, "stoch_rsi": "time_series", "vcp": "time_series"}.items():
         assert fm.FAMILY_MECHANISM[fam] == mech, fam
-    assert fm.PREVIOUS_MECHANISM_VERSIONS == ("mech-v1", "mech-v2", "mech-v3")
+    assert fm.PREVIOUS_MECHANISM_VERSIONS[:3] == ("mech-v1", "mech-v2", "mech-v3")

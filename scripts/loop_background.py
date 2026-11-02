@@ -481,7 +481,12 @@ EFFECTS = (("trend", "ts_momentum"), ("value", "stretch_reversion"),
            ("aux_trend", "aux_trend"), ("lead_lag", "lead_lag"),
            ("aux_extreme", "aux_extreme"), ("volume_spike", "volume_spike"),
            ("volatility_risk_premium", "vrp_timing"),
-           ("low_volatility", "low_vol_rank"))
+           ("low_volatility", "low_vol_rank"),
+           # CL-473 (2026-11-02): the SWING HORIZON — Connors & Alvarez's
+           # RSI(2) on daily equity cells, with the trend filter as an
+           # element (R-CL473-1, self-resolved and PROVISIONAL;
+           # `research/family_scope.SWING_FAMILIES`, `config/theme_variants.yaml`).
+           ("rsi2_trend", "rsi2_trend"))
 # R1 — BASIS for every figure: derived from data. Trips/bar measured
 # 2026-09-01 as position flips per bar of each family's GRID candidate
 # over six cached series (AMD, AAPL, MSFT, XOM, BTC, ETH), the same
@@ -494,7 +499,11 @@ TURNOVER = {"ts_momentum": 0.0176, "stretch_reversion": 0.0207,
             "bollinger_squeeze": 0.0153, "macd": 0.0827,
             "hull_ma": 0.1079, "log_corridor": 0.0024,
             "vcp": 0.0215, "divergence": 0.0334, "dead_cat": 0.0084,
-            "martingale_dca": 0.6464}
+            "martingale_dca": 0.6464,
+            # CL-473 (2026-11-02), measured the same way on the same six
+            # series, longer by two months (ma_cross re-measures 0.0260 on
+            # them, against the 0.0221 recorded above).
+            "rsi2_trend": 0.0560}
 #: per-class declared cost interims, round-trip fraction
 #: `G09 CP-FABRIC-COST` (2026-10-02) — the published cost blocks, loaded ONCE
 #: per run and keyed by instrument.
@@ -931,6 +940,15 @@ KU_HYPS = {
                      "volume (Gervais-Kaniel-Mingelgrin 2001, Kaniel-Ozoguz-"
                      "Starks 2012, grade A). Against: the same 2012 paper — "
                      "not significant after institutional costs in the G-7"),
+    # CL-473 (2026-11-02). Grades are the literature's, read for CL-473
+    # (research/R-CL473-swing-horizon.md), each with its argument against.
+    "rsi2_trend": ("oscillator_extreme", 200,
+                   "Connors & Alvarez 2008 RSI(2) (grade B, sell books and a "
+                   "subscription): a 2-day oversold close inside a 200-day "
+                   "uptrend reverts within days; post-2000 daily index "
+                   "reversal is grade A (Baltussen-van Bekkum-Da 2019). "
+                   "Against: McLean-Pontiff 2016, returns 58% lower after "
+                   "publication; Bajgrowicz-Scaillet 2012, offset by low costs"),
 }
 
 E_FIELDS = {
@@ -1047,6 +1065,12 @@ E_FIELDS = {
                      "E10_exit": "out of that quintile at a month's first "
                                  "bar",
                      "E12_lookback": "N=252 q=0.2 candidate"},
+    # CL-473 (2026-11-02), transcribed from each rule's own implementation.
+    "rsi2_trend": {"E9_entry": "Wilder RSI(2) < 10 with the close above its "
+                               "200-bar SMA (the trend filter element)",
+                   "E10_exit": "close above its 5-bar SMA (no stop, no time "
+                               "exit, as published)",
+                   "E12_lookback": "trend=200 entry=10 exit_ma=5 candidate"},
 }
 E_COMMON = {"E11_holding": "while entry holds, re-evaluated each bar",
             "E13_sizing": "full notional long/flat (w_form flat)",
@@ -1161,6 +1185,13 @@ FORM_BASIS = {
         "primary source cited",
         "run_specifications.GRIDS comment (F04, CL-23): window and quintile "
         "per Baker, Bradley & Wurgler's form")},
+    # CL-473 (2026-11-02): the candidate is the rule's published default;
+    # the books were not read directly (research note §2, CITED AND NOT
+    # QUOTED, secondary sources agreeing).
+    "rsi2_trend": {"candidate": (
+        "primary source cited",
+        "run_specifications.GRIDS comment (CL-473): Connors & Alvarez (2008) "
+        "RSI(2) below 10 above the 200-day SMA, exit above the 5-day SMA")},
     # F92 / CL-328 (2026-10-19): stoch_rsi's basis was in the Section E
     # library all along (data/specifications/section_e_library_2026-08-25.json,
     # ratified 2026-08-25, "WRITTEN BEFORE ANY DATA WAS EXAMINED"), S226's

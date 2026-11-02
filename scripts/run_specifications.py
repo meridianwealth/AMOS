@@ -1303,6 +1303,89 @@ def r_rsi(s, i, p, pos):
     return pos
 
 
+# ── CL-473 (F04, 2026-11-02): the swing horizon and its trend filter ─────────
+#
+# THE GAP (R3). Every rule above runs at its published anchor speed or slower.
+# On daily bars no cell had tested a 1-to-10-day hold, and no rule could carry a
+# trend filter, because the filter was not an element any rule had.
+# `_trend_ok` IS that element: a long-horizon state read beside a short-horizon
+# entry. Its `trend` parameter set to 0 switches it off, so each family's grid
+# carries the filtered and the unfiltered arm and the SPA pool counts both.
+# Nagel (2012, RFS) puts reversal's largest returns in high-VIX states, which
+# the filter excludes. Whether the filter adds return is therefore a measured
+# question, not an assumption (research/R-CL473-swing-horizon.md).
+#
+# The rule reads (date, close) only. The day's range is REFUSED as an input
+# (R-CL473-2): an IBS entry was not knowable at the closing-auction order
+# cutoff on 35% of its entry days, against 14% for RSI(2) and 11% for
+# stretch_reversion, measured on the estate's own 15-minute series
+# (artifacts/cl473_swing_families_2026-11-02/). Double 7s was built, measured
+# and REFUSED: addendum 533 R2's breadth conjunct reads +0.18 effective bets
+# against the ruled 0.5; its reference form is in scripts/measure_cl473_cutoff.py.
+
+#: Wilder's smoothing forgets at ((n-1)/n) a bar, so seeding it WILDER_SEED_BARS
+#: x n bars back leaves a truncation of at most ((n-1)/n)^(50n) < e^-49 of the
+#: seed's weight. That is exact to float precision for any n, and keeps each
+#: call O(n) rather than O(i). CHOSEN A PRIORI from the decay rate.
+WILDER_SEED_BARS = 50
+
+
+def _wilder_rsi(s, i, n):
+    """Wilder's (1978) RSI at bar `i` from closes up to and including `i`.
+
+    Smoothed averages, seeded with the simple mean of the first `n` changes of
+    the window. Connors & Alvarez's RSI(2) is the standard, Wilder, RSI.
+    A simple n-bar average (Cutler's) is a different indicator, and the gate's
+    `cutler` plant shows that it trades differently."""
+    start = max(1, i - WILDER_SEED_BARS * n)
+    if i - start + 1 < n:
+        return None
+    ag = sum(max(s[j][1] - s[j - 1][1], 0.0) for j in range(start, start + n)) / n
+    al = sum(max(s[j - 1][1] - s[j][1], 0.0) for j in range(start, start + n)) / n
+    for j in range(start + n, i + 1):
+        d = s[j][1] - s[j - 1][1]
+        ag = (ag * (n - 1) + max(d, 0.0)) / n
+        al = (al * (n - 1) + max(-d, 0.0)) / n
+    if al == 0:
+        return 100.0
+    return 100.0 - 100.0 / (1.0 + ag / al)
+
+
+def _trend_ok(s, i, n):
+    """THE TREND FILTER ELEMENT: the close above its own n-bar simple average,
+    today's close included (the rule decides at that close). `n` 0 = no filter.
+    Too short a history reads False: a filter that cannot be read never admits
+    an entry."""
+    if not n:
+        return True
+    if i + 1 < n:
+        return False
+    return s[i][1] > sum(v for _, v in s[i - n + 1:i + 1]) / n
+
+
+def r_rsi2_trend(s, i, p, pos):
+    """Connors & Alvarez (2008) RSI(2): long when the close is above SMA(`trend`)
+    and Wilder's RSI(2) is below `entry`; exit on a close above SMA(`exit_ma`).
+    No stop and no time exit, as published.
+
+    R1 BASIS: primary source cited. The book was NOT read directly; the rule is
+    the form consistently reported by secondary sources (research note §2,
+    grade B: Connors sells books, courses and a subscription). The thresholds
+    10 and 5 are both published variants; the 200-day filter and the 5-day exit
+    are the published defaults."""
+    if i < 2:
+        return 0
+    if pos:
+        m = p["exit_ma"]
+        if i + 1 >= m and s[i][1] > sum(v for _, v in s[i - m + 1:i + 1]) / m:
+            return 0
+        return pos
+    r = _wilder_rsi(s, i, 2)
+    if r is not None and r < p["entry"] and _trend_ok(s, i, p["trend"]):
+        return 1
+    return 0
+
+
 def r_seasonality(s, i, p, pos):
     d = p["d"]
     if i == 0:
@@ -1333,7 +1416,10 @@ SINGLE = {"breakout": r_breakout, "ma_cross": r_ma_cross,
           "martingale_dca": r_martingale_dca,
           # F04 (CL-23, ruled 2026-10-12): the two known-knowns that could
           # never spawn as single routes.
-          "vrp_timing": r_vrp_timing, "low_vol_rank": r_low_vol_rank}
+          "vrp_timing": r_vrp_timing, "low_vol_rank": r_low_vol_rank,
+          # CL-473 (2026-11-02): the swing horizon, with the trend filter as an
+          # element (R-CL473-1, self-resolved and PROVISIONAL).
+          "rsi2_trend": r_rsi2_trend}
 
 #: Grids, keyed to E15a's sweep. Each entry is a list of param dicts and the
 #: PRE-REGISTERED candidate index.
@@ -1463,6 +1549,14 @@ GRIDS = {
                   # RSI uses, which is the substitution this family exists to
                   # stop.
                   {"n": 14, "lower": 0.2, "upper": 0.8}),
+    # CL-473 (2026-11-02). R1 BASIS: primary source cited (Connors & Alvarez,
+    # read through secondary sources, grade B). The candidate is the rule's
+    # published default. The grid adds the filter's OFF arm (trend 0), which the
+    # research requires: Nagel 2012 (grade A) predicts the filter removes the
+    # best reversal episodes. RSI(2) also adds its other published threshold, 5.
+    "rsi2_trend": ([{"trend": t, "entry": e, "exit_ma": 5}
+                    for t in (200, 0) for e in (10, 5)],
+                   {"trend": 200, "entry": 10, "exit_ma": 5}),
     "xs_momentum": ([{"look": l, "K": k} for l in (126, 252)
                      for k in (1, 2, 3)], {"look": 252, "K": 2}),
     "vol_target": ([{"N": n} for n in (20, 60, 120, 250)], {"N": 60}),

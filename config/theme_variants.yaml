@@ -73,6 +73,31 @@ admissions:
     ruled: "2026-10-12"
     ruling: "CL-11, ledger addendum 665 dated note (rulings sitting)"
     tests: "a crypto follower entered after Bitcoin, its plausible leader, has moved (S147)"
+  # CL-473 (2026-11-02, session prod-c5): the SWING HORIZON. Every listed
+  # variant runs at its anchor speed or slower, so no daily cell had tested a
+  # 1-to-10-day hold. One published fast-default rule is admitted beyond the
+  # pair, on daily EQUITY cells only (family_scope.SWING_FAMILIES), carrying
+  # the trend filter as an element with its OFF arm in the grid.
+  # R-CL473-1, SELF-RESOLVED and PROVISIONAL under Hussain's delegation of
+  # 2026-11-02 ("solve any rulings you may need to solve on your own with proper
+  # research"), IN FORCE, AWAITING PRESENTATION (addendum 718). Break test:
+  # scripts/mc_cl473_swing_families.py I6, pre-registered; the family false pass
+  # at 7 looked reversal variants is 0.0323 / 0.0238 (upper 95% 0.037 / 0.028),
+  # under the 0.05 bar CL-254 ruled (addendum 723); addendum 533 R2's breadth
+  # conjunct reads +0.520 effective bets (ruled 0.5). REFUSED, with their
+  # reasons in research/R-CL473-swing-horizon.md: Double 7s (R2 breadth +0.18),
+  # IBS (the day's range, R-CL473-2), Turtle Soup, TD Setup 9, cumulative
+  # RSI(2), %b.
+  - family: rsi2_trend
+    theme: short_term_reversal
+    ruled: "2026-11-02"
+    ruling: "R-CL473-1 (CL-473, self-resolved, PROVISIONAL; ledger addendum 1018)"
+    tests: >-
+      whether a 1-to-10-day oversold entry (Wilder RSI(2) below 10) inside a
+      200-day uptrend, exited on a close above the 5-day average, carries a
+      net-of-cost edge on a daily equity series that the theme's slower
+      variants (mean holds 9 to 50 bars) cannot see; the grid's trend-0 arm
+      tests whether the filter adds anything
 
 # PARKED, 2026-10-19 -- R-F67-1, RULED by Hussain (ledger addendum 797, verbatim
 # "yes for both"): martingale_dca LEFT short_term_reversal's first pass above

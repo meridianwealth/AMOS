@@ -166,11 +166,16 @@ FAMILY_SHAPE = {
     "aux_extreme": "threshold",
     "volume_spike": "threshold", "vrp_timing": "threshold",
     "low_vol_rank": "cross_sectional",
+    # CL-473 (2026-11-02), R-CL473-1, self-resolved and PROVISIONAL, CHOSEN A
+    # PRIORI from the shape's definition: RSI(2) is a bounded oscillator at an
+    # extreme.
+    "rsi2_trend": "oscillator_extreme",
 }
 
 #: The provisional part of version 2, named so no reader takes it as ruled.
 PROVISIONAL_SHAPES = frozenset({"aux_trend", "lead_lag", "aux_extreme",
-                                "volume_spike", "vrp_timing", "low_vol_rank"})
+                                "volume_spike", "vrp_timing", "low_vol_rank",
+                                "rsi2_trend"})
 
 #: Each shape's bias direction (the 2026-10-09 key ruling: version 2
 #: "records each shape's bias direction"). CHOSEN A PRIORI from each shape's
@@ -224,7 +229,10 @@ FAMILY_THEME = {
         "lead_lag")},
     **{f: "short_term_reversal" for f in (
         "stretch_reversion", "rsi_reversion", "stoch_rsi", "log_corridor",
-        "divergence", "dead_cat", "martingale_dca")},
+        "divergence", "dead_cat", "martingale_dca",
+        # CL-473 (2026-11-02): a short-horizon reversal entry, the theme's
+        # fast end (R-CL473-1, PROVISIONAL)
+        "rsi2_trend")},
     # ~~aux_extreme: short_term_reversal~~ -- moved 2026-10-13 by the B1
     # break test (see FAMILY_SHAPE): distinct from every capped theme's
     # positions, a market-state read like the VRP.

@@ -130,6 +130,7 @@ def _reference_streams(families, before=None, through=None, source=None):
     can be reproduced from the file it NAMES."""
     import scripts.run_specifications as rs
     import scripts.mc_family_collinearity as mfc
+    from adaptive_apex.research import family_scope as fs
     out = {}
     for label, stem in sorted(mfc.CL18_STEMS.items()):
         cache = os.path.join(REPO, "data", "cache")
@@ -142,7 +143,19 @@ def _reference_streams(families, before=None, through=None, source=None):
             through[label] = str(series[-1][0])[:10] if series else None
         st, unmeasured = {}, {}
         for f in families:
-            if f in _scope_bound():
+            # CL-473 (2026-11-02): the swing families are scope-bound by class
+            # and interval only and read closes, so their scope is ASKED per
+            # reference series instead of being refused on all of them; every
+            # other scope-bound family keeps the blanket (it reads a feed the
+            # reference run does not register).
+            if f in fs.SWING_FAMILIES:
+                sym = stem.replace("_", ".", 1) if stem.count("_") == 1 else stem
+                sc = fs.ScopeContext(root=str(REPO), pass_equities=(), aux={},
+                                     vix={}).decide(f, sym, "1d", "")
+                if not sc.applies:
+                    unmeasured[f] = f"out of scope (research/family_scope): {sc.reason}"
+                    continue
+            elif f in _scope_bound():
                 unmeasured[f] = ("scope-bound (research/family_scope): run only "
                                  "where its mechanism and data apply, never on a "
                                  "reference series it is out of scope for")

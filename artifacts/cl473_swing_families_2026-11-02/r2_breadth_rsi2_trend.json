@@ -1,0 +1,77 @@
+{
+ "family": "rsi2_trend",
+ "state": "UNMEASURED",
+ "median_delta": 0.5197,
+ "bar": 0.5,
+ "window": 3300,
+ "deltas": [
+  {
+   "instrument": "AMD",
+   "bars": 3300,
+   "before": 6.9767,
+   "after": 7.5029,
+   "delta": 0.5262,
+   "book": [
+    "bollinger_squeeze",
+    "breakout",
+    "dead_cat",
+    "divergence",
+    "double_seven",
+    "hull_ma",
+    "log_corridor",
+    "ma_cross",
+    "ma_crossover",
+    "macd",
+    "rsi_reversion",
+    "seasonality",
+    "stoch_rsi",
+    "stretch_reversion",
+    "ts_momentum",
+    "vcp"
+   ],
+   "excluded": {}
+  },
+  {
+   "instrument": "SPY",
+   "bars": 3300,
+   "before": 6.7129,
+   "after": 7.2262,
+   "delta": 0.5133,
+   "book": [
+    "bollinger_squeeze",
+    "breakout",
+    "divergence",
+    "double_seven",
+    "hull_ma",
+    "log_corridor",
+    "ma_cross",
+    "ma_crossover",
+    "macd",
+    "rsi_reversion",
+    "seasonality",
+    "stoch_rsi",
+    "stretch_reversion",
+    "ts_momentum",
+    "vcp"
+   ],
+   "excluded": {
+    "dead_cat": "no exposure in the window: a constant stream has no correlation and is not a bet"
+   }
+  }
+ ],
+ "screen": {
+  "state": "UNMEASURED",
+  "looks": 0,
+  "measured": 0,
+  "survivors": [],
+  "bhy_state": "UNMEASURED",
+  "reason": "rsi2_trend has no screen look on record",
+  "finding": "R2's screen conjunct is NOT load-bearing as worded: 'passed on at least one cell' at 5% per cell admits a null family 65% of the time at 20 cells and 95% at 60 (scripts/mc_f13_breadth.py I1, 4,000 reps); the BHY reading holds nulls under 5% but reached power 0.49 at 10% edge cells over 60, under its pre-registered 0.50, and was dropped"
+ },
+ "reason": "breadth clears (+0.520); the screen leg is unmeasured: rsi2_trend has no screen look on record",
+ "unmeasured_instruments": {
+  "BTC": "out of scope (research/family_scope): rsi2_trend: an equity only (R-CL473-3: daily reversal is an index-era equity effect; large coins show daily momentum)",
+  "EURUSD": "out of scope (research/family_scope): rsi2_trend: an equity only (R-CL473-3: daily reversal is an index-era equity effect; large coins show daily momentum)",
+  "XAUUSD": "out of scope (research/family_scope): rsi2_trend: an equity only (R-CL473-3: daily reversal is an index-era equity effect; large coins show daily momentum)"
+ }
+}

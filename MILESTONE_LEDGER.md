@@ -93663,3 +93663,92 @@ RULINGS: none ruled by Hussain here; three self-resolved PROVISIONAL (R-F07-1, R
 FILES: `adaptive_apex/research/hunt_allocation.py`; `adaptive_apex/research/tier_budget.py`; `adaptive_apex/research/spawn_priors.py`; `scripts/loop_background.py` (`hunt_plan`, `main`, `run_cell_pipeline`); `scripts/mc_f07_hunt_allocator.py`; `tests/test_f07_hunt_allocator.py`; `research/R-F07-hunt-allocator-learner.md`; `adaptive_apex/governance/id_registry.py`; `tests/test_one_register.py`; `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-488 by the door); `MILESTONE_LEDGER.md` (this addendum and the note under 780); vault `05-build/open-items.md`.
 
 *Dated note 2026-11-02 (session adaptive-apex-oneclick-prod-2f) — the suite, before and after this fold.* Before, taken before any F07 edit (`-n 16`, live tree): 11,223 collected, 11,207 passed, 7 failed, 8 skipped, 1 error. After: 11,302 collected, 11,288 passed, 5 failed, 8 skipped, 1 error. Collected rose 79: this fold's 21 tests and peers' landings. Of the after-run's failures, `test_health_loop_stages` live, `test_r24_proposal_legs` and `test_band_bound_is_declared` are in the baseline; `test_decline_staleness` reads prod-7a's untracked order-session module under the execution package (F28, uncommitted); `test_promotion` and `test_backup` failed on git object writes ("Permission denied") under seven concurrent suites and pass when run alone. None is this fold's. The cluster's own tests (`tests/test_f07_hunt_allocator.py`, 21) and its neighbours pass.
+
+## Addendum 1018 — F04 CL-473 FOLDED onto `CR-SHAPE-MAP` (L57): the hunt reaches the swing horizon. Connors & Alvarez's RSI(2) is admitted on daily equity cells, carrying the trend filter as an element with its OFF arm in the grid. Double 7s is refused by addendum 533 R2 (+0.18 effective bets against the ruled 0.5), and the day's range is refused as an entry input (35% of IBS entries are unknowable at the MOC cutoff). Four self-resolved provisionals are IN FORCE, AWAITING PRESENTATION (session adaptive-apex-oneclick-prod-c5; 2026-11-02)
+
+**Handed.** Hussain handed F04-SHAPE-MAP-COVERAGE at this session's terminal on 2026-11-02 ("Take cluster F04-SHAPE-MAP-COVERAGE"). It was recorded on the board as F04#2, after amos-assistant's F04#1 was released, and amos-assistant verified it. The one open row was CL-473.
+
+**The gap (R3).**
+- On daily bars, no cell the loop can spawn tests a 1-to-10-day hold. Re-measured on `data/trials/kc4_pool.jsonl` (evidence@8d108afcc301): 92 daily cells reach 26 to 52 trades a year and 4 reach 52 or more, with 0 passes.
+- No rule can carry a trend filter.
+- No published fast-default swing family is on the menu.
+- **What the mechanism does that no check requires:** `_trend_ok` is an ELEMENT any later rule can carry, and its OFF arm is in the grid. So whether the filter helps is a counted measurement, never an assumption.
+
+**Rulings.**
+- **Why the ruling block was bypassed.** CL-473's cell read Needs a ruling YES, and `tools/fold_claim.py` refuses a ruling-blocked cluster. The claim was taken with `--no-ruling-check`, and that is recorded here.
+  - The rulings were delegated by Hussain in session, in his words: "solve any rulings you may need to solve on your own with proper research".
+  - Under addendum 718, a researched and break-tested provisional stands as built.
+- **The provisionals** (`research/R-CL473-swing-horizon.md` §6). Each is SELF-RESOLVED and PROVISIONAL, IN FORCE, AWAITING PRESENTATION, and is sent to amos-assistant:
+  - **R-CL473-1:** admit `rsi2_trend` only.
+  - **R-CL473-2:** rules may NOT read the day's range as an entry input. It re-opens when CL-476 rules a fill whose decision bar ends before the order cutoff AND a range history exists.
+  - **R-CL473-3:** daily bars, equities only.
+  - **R-CL473-4:** mech-v5, `rsi2_trend` time_series.
+
+**Built.**
+- `scripts/run_specifications.py`:
+  - `_wilder_rsi` (Wilder's smoothing, seeded 50n bars back, so the truncation is below e^-49);
+  - `_trend_ok` (the trend-filter element; 0 means off);
+  - `r_rsi2_trend`;
+  - `SINGLE["rsi2_trend"]`;
+  - `GRIDS["rsi2_trend"]`: trend {200, 0} x entry {10, 5}, exit on SMA(5); the candidate is 200 / 10 / 5.
+- `adaptive_apex/research/family_scope.py`: `SWING_FAMILIES`, which joins `F04_FAMILIES` so the loop's existing scoped path carries it, plus its `decide` branch (daily, equity).
+- `adaptive_apex/research/shape_family_map.py`: `oscillator_extreme`, short-term reversal, `PROVISIONAL_SHAPES`.
+- `adaptive_apex/research/family_mechanism.py`: mech-v5.
+- `config/theme_variants.yaml`: a dated admission naming what it tests.
+- `config/family_admissions.yaml`: basis ruling, with the R2 reading recorded beside it.
+- `scripts/loop_background.py`: `EFFECTS`, `TURNOVER` (0.0560, the table's own definition; `ma_cross` re-measures 0.0260 against its recorded 0.0221 on the grown series), `KU_HYPS`, `E_FIELDS` and `FORM_BASIS`.
+- `tools/breadth.py` `_reference_streams`: the swing family's scope is asked per reference series, where before every scope-bound family was refused on all of them. That was a defect this build's own `F04_FAMILIES` membership created, so it was fixed in this diff.
+- `tests/test_f05_spawn_route.py`: two functions edited by identity, because the version pin moved to mech-v5. The check that every spawned family resolves is unchanged, and the file collects 30 tests before and after.
+- New files:
+  - `tests/test_cl473_swing_families.py`;
+  - `scripts/mc_cl473_swing_families.py`;
+  - `scripts/measure_cl473_cutoff.py`;
+  - `research/R-CL473-swing-horizon.md`.
+
+**Break test and simulation** (`artifacts/cl473_swing_families_2026-11-02/`).
+- **I6 was pre-registered** in `preregistration.md` (sha1 05661afd…) BEFORE the decision run. The world is C1's W2 with the measured overlaps; the bar is CL-254's ruled 0.05 on the one-sided upper 95% bound.
+- **ADMIT on both seeds:**
+
+  | k_new | FWER (seed 20261102 / 41) | Upper 95% |
+  |---|---|---|
+  | 2 (as pre-registered) | 0.0255 / 0.0297 | 0.0296 / 0.0342 |
+  | 1 (as admitted) | 0.0323 / 0.0238 | 0.0368 / 0.0277 |
+
+- **The amendment.** R2 moved the admitted count to one AFTER the decision run. `preregistration_amendment.md` records it; I6 was not the cause.
+- **The power cost to an old-variant edge** is at most 0.015 at k = 1. Reported only.
+- **The pre-registered uncounted twin** reads 0.0372 / 0.0357, more than 2 se above the counted door. It is still under 0.05, so the ruled bar cannot see a door that forgets two variants. The plant became the no-door bar (FWER 0.27), which reads RED.
+- **The gate is GREEN 7 of 7 on both seeds:**
+  - I1: causal at every decision bar.
+  - I2: equal to an independent Wilder reference, 0 mismatched bars over 4 series and 4 configurations.
+  - I3: RSI(2) holds 3.8 bars against 12 to 33 for the theme's anchors.
+  - I4: scope.
+  - I5: the plan.
+  - I6: admission.
+  - I7: determinism.
+- **All five plants read RED:** leak, cutler, nofilter, wide, nodoor.
+- **Records:** `result_seed{20261102,41}_admitted_one.json`. The first k = 2 records are kept as written.
+- **The own-data leg** (`scripts/measure_cl473_cutoff.py`, reproduced byte for byte). Entry days that change between the 15:45 print and the final close:
+
+  | Rule | Flipped / entry days | Share |
+  |---|---|---|
+  | IBS | 344 / 971 | 0.354 |
+  | RSI(2) | 36 / 253 | 0.142 |
+  | Double 7s | 55 / 470 | 0.117 |
+  | `stretch_reversion` | 30 / 267 | 0.112 |
+  | `rsi_reversion` | 11 / 311 | 0.035 |
+
+- **R2 breadth** (`r2_breadth_*.json`): `rsi2_trend` +0.520; `double_seven` +0.182.
+- **No return was read before admission,** so no holdout was touched.
+
+**Logged through the door** (`tools/log_fault.py`, both held by amos-assistant for Hussain's hand):
+- **CL-485** (K05, new cluster F124-RSI-FORM, Needs a ruling YES): `r_rsi`'s docstring says Wilder's RSI and its body computes Cutler's simple average. Which form `rsi_reversion` is, is Hussain's, because it moves a family with a live pass.
+- **CL-486** (K06, new cluster F125-FORWARD-AUX-REPLAY, latent): the tester's `_rule_signals` replays `vrp_timing`, `lead_lag`, `low_vol_rank` and `volume_spike` with no aux series registered, so a pass of any of them would hold flat in paper.
+
+LEFTOVERS: Double 7s was built, measured and refused by addendum 533 R2 (breadth +0.182 against the ruled 0.5) — `LIMIT — its reference form stays in scripts/measure_cl473_cutoff.py`
+LEFTOVERS: the day's range as an entry input is refused under R-CL473-2 — `LIMIT — re-opens on CL-476's fill ruling plus a range history`
+LEFTOVERS: R2's screen leg for rsi2_trend reads UNMEASURED until the family has screen looks — `LIMIT — recorded beside the admission, gates nothing`
+LEFTOVERS: r_rsi computes Cutler's RSI under a docstring that names Wilder's — `CL-485`
+LEFTOVERS: the forward replay registers no aux series for the aux-fed rules — `CL-486`
+
+RULINGS: R-CL473-1, R-CL473-2, R-CL473-3, R-CL473-4 SELF-RESOLVED, PROVISIONAL, IN FORCE, AWAITING PRESENTATION (Hussain's delegation in session, 2026-11-02; addendum 718), sent to amos-assistant; CL-485 raised as Needs a ruling YES.
+FILES: scripts/run_specifications.py; scripts/loop_background.py; adaptive_apex/research/family_scope.py; adaptive_apex/research/shape_family_map.py; adaptive_apex/research/family_mechanism.py; config/theme_variants.yaml; config/family_admissions.yaml; tools/breadth.py; tests/test_f05_spawn_route.py; tests/test_cl473_swing_families.py (new); scripts/mc_cl473_swing_families.py (new); scripts/measure_cl473_cutoff.py (new); research/R-CL473-swing-horizon.md (new); artifacts/cl473_swing_families_2026-11-02/ (new); adaptive_apex/governance/id_registry.py; tests/test_one_register.py; adaptive_apex/health/benchmark.py and tools/fold_clusters.py (the door's two rows); vault 05-build/open-items.md (CL-473 folded, CL-485 and CL-486 logged); MILESTONE_LEDGER.md (this addendum).

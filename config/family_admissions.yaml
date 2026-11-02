@@ -48,3 +48,10 @@ admissions:
   - {family: volume_spike, basis: ruling, dated: "2026-10-12", authority: "CL-11, ledger addendum 665 dated note (rulings sitting)"}
   - {family: vrp_timing, basis: ruling, dated: "2026-10-12", authority: "CL-23, ledger addendum 665 dated note (rulings sitting)"}
   - {family: low_vol_rank, basis: ruling, dated: "2026-10-12", authority: "CL-23, ledger addendum 665 dated note (rulings sitting)"}
+  # ---- CL-473 (2026-11-02): the swing horizon, by a later dated ruling that
+  #      names the family (R-CL473-1, self-resolved and PROVISIONAL under
+  #      Hussain's delegation of 2026-11-02; IN FORCE, AWAITING PRESENTATION).
+  #      R2's own measurement is RECORDED beside it (breadth +0.520 against the
+  #      ruled 0.5; the screen leg UNMEASURED, no look yet; research/R-CL473-
+  #      swing-horizon.md). Double 7s read +0.182 and was NOT admitted.
+  - {family: rsi2_trend, basis: ruling, dated: "2026-11-02", authority: "R-CL473-1 (CL-473), ledger addendum 1018"}
