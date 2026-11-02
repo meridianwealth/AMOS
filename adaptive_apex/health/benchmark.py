@@ -1302,6 +1302,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the budget's live estimator vs the ruled R-A Monte Carlo's
     # capacity-bound premise
     "CL-488": "K05",
+    # J1-1 oracle reads an order sent while shut as a breach; R-CL479-1 sends
+    # market-on-open while shut
+    "CL-489": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

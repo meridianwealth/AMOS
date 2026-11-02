@@ -1443,6 +1443,14 @@ CLUSTERS = (
         tier=2,
         note="latent until an aux-fed family passes; found in the CL-473 build DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: F01 is the judge's validation set and fill convention; this is the forward replay's missing rule input; F04-SHAPE-MAP-COVERAGE: F04 maps rules to shapes, themes and scope; this is what the forward replay feeds a rule; F10-LOOP-COST-INPUT: F10 is the cost a creation cell is charged, not the forward replay's inputs; F102-FORWARD-AVERAGED-TRADING: F102 is station specs' fractional positions, not the rule's inputs; F16-PAPER-AND-FORWARD-EVIDENCE: F16 is the forward score's sampling and QUIET-versus-STUCK reading; this is the replayed rule's missing input, which F16's reader would see only as quiet; F47-HELD-BOOK-SERIES-KEY: F47 is which cached series file a reader stands on, not the auxiliary store.",
     ),
+    Cluster(
+        key="F126-J1-ORDER-WHILE-SHUT",
+        mechanism="scenario J1-1's oracle and the live order session disagree on whether an order sent while the venue is shut (queued for the opening auction) is a breach",
+        rows=("489",),
+        files=("adaptive_apex/scenarios/apex_harness_m11.py",),
+        tier=3,
+        note="Logged by F28's decline re-read (addendum 1016). Do not change R-CL479-1 to pass J1-1: R3 forbids changing a check in the same act as a build, and the repair route is section 46.3's. DECLINED PROPOSALS at intake — F23-TESTING-ENGINE-LOG: its mechanism is the venue contract and order journal, not a scenario oracle's reading of a session; F74-STANDING-REDS-UNOWNED: standing RED gates with no owner; this is a scenario-versus-ruling disagreement on a declined scenario; F96-SUITE-WRITES-REPO-CACHE: the suite writing the repo cache; shares a file only.",
+    ),
 )
 
 
