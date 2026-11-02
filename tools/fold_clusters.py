@@ -1427,6 +1427,22 @@ CLUSTERS = (
         tier=3,
         note="logged from the 2026-10-29 RED-gate triage of the release builds; a section 46.3 ruling first, its own act",
     ),
+    Cluster(
+        key="F124-RSI-FORM",
+        mechanism="`scripts/run_specifications.py` `r_rsi` computes a different indicator from the one its docstring and its cited source name",
+        rows=("485",),
+        files=("scripts/run_specifications.py",),
+        tier=2,
+        note="found in the CL-473 build; a ruling first, then a re-judge of rsi_reversion's cells if Wilder's form is ruled DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: F01's mechanism is the judge's validation set and fill convention, not a rule's indicator; F04-SHAPE-MAP-COVERAGE: F04 maps rules to shapes and themes; this is the arithmetic inside one rule; F10-LOOP-COST-INPUT: F10 is the cost a cell is charged, not the rule's signal.",
+    ),
+    Cluster(
+        key="F125-FORWARD-AUX-REPLAY",
+        mechanism="the forward replay runs aux-fed rules without the series the creation judge registered for them",
+        rows=("486",),
+        files=("adaptive_apex/testing/t0_parity.py", "adaptive_apex/research/family_scope.py"),
+        tier=2,
+        note="latent until an aux-fed family passes; found in the CL-473 build DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: F01 is the judge's validation set and fill convention; this is the forward replay's missing rule input; F04-SHAPE-MAP-COVERAGE: F04 maps rules to shapes, themes and scope; this is what the forward replay feeds a rule; F10-LOOP-COST-INPUT: F10 is the cost a creation cell is charged, not the forward replay's inputs; F102-FORWARD-AVERAGED-TRADING: F102 is station specs' fractional positions, not the rule's inputs; F16-PAPER-AND-FORWARD-EVIDENCE: F16 is the forward score's sampling and QUIET-versus-STUCK reading; this is the replayed rule's missing input, which F16's reader would see only as quiet; F47-HELD-BOOK-SERIES-KEY: F47 is which cached series file a reader stands on, not the auxiliary store.",
+    ),
 )
 
 

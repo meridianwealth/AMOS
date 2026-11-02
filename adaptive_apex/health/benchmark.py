@@ -1290,6 +1290,12 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-483": "K05",
     # the judged row's data field is empty on every premium-route row
     "CL-484": "K02",
+    # r_rsi docstring says Wilder's smoothed RSI, body computes Cutler's
+    # simple-average RSI
+    "CL-485": "K05",
+    # tester _rule_signals replays aux-fed rules with no aux registered; they
+    # hold flat
+    "CL-486": "K06",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
