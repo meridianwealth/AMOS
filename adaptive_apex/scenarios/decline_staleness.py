@@ -1151,6 +1151,22 @@ def surface() -> tuple:
 #: executes only at the open. It is logged through the fault door; the
 #: scenario's §46.3 route is not taken in this build. No decline changes.
 #: ~~VERIFIED_ON = "2026-10-26"~~ (struck 2026-11-02 by the note above)
+#:
+#: **2026-11-02, same day — `execution/auction_capacity.py` arrived (F28 /
+#: CL-479 under R-CL479-2, session prod-7a, ledger addendum 1028). HARVEST
+#: NIL, re-read:** the 35 live declines over both harnesses (struck text
+#: excluded, by `classify`) were searched by WORD for an auction, a size cap,
+#: capacity, participation, traded value, daily volume, thin, illiquid,
+#: liquidity, an opening, market-on and notional; 11 hits in 4 declines, each
+#: read in context. C3-1, C3-3 and C3-4 name the liquidity-state regime,
+#: which `runtime/liquidity_regime.py` owns and this module does not touch;
+#: C3-4's unblocker is a thin-segment instrument in the TRADED universe
+#: (GULF_EQUITY, CRYPTO_MINOR or SMALL_CAP), which a size bound at the order
+#: edge does not supply. H1-4's hit is the verb "opening". The module bounds
+#: an unpriced auction order's size at the live order edge only
+#: (`runtime/live_bot.py`, `scripts/t2_live_run.py`); no scenario places an
+#: order (#54). A first pass matched "thin" inside "nothing" (20 false hits)
+#: and was re-run by word. No decline changes.
 VERIFIED_ON = "2026-11-02"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
@@ -1239,6 +1255,7 @@ VERIFIED_SURFACE = (
     "data_vendors/witnesses.py",             # arrived 2026-09-16, harvest NIL
     "execution/account_conversion.py",   # arrived 2026-10-26, harvest NIL
     "execution/account_fee_state.py",   # arrived 2026-09-26, harvest NIL
+    "execution/auction_capacity.py",   # arrived 2026-11-02 (R-CL479-2), harvest NIL
     "execution/cost_model.py",
     "execution/cost_registry.py",
     "execution/cost_schedule_config.py",   # arrived 2026-09-26, harvest NIL

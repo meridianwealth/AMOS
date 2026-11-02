@@ -89,7 +89,16 @@ from adaptive_apex.runtime.partial_position import assess_fill
 
 #: The statuses that END an order without it being FILLED. Branch on the
 #: filled quantity inside them, never on the word alone.
-TERMINAL_UNFILLED = frozenset({"CANCELLED", "CANCELED", "REJECTED", "EXPIRED"})
+#: INACTIVE added 2026-11-02 (CL-492, ruled in ledger addendum 1028,
+#: R-CL479-2 item ii): the IBKR adapter maps the venue's `inactive` to
+#: INACTIVE and lists it as final (`live_ibkr_adapter._TERMINAL_WORDS`), and
+#: IBKR describes it as an order "received by the system but no longer
+#: active because it was rejected or canceled" (TWS API orderStatus, A). Read
+#: here without it, an entry the broker ended INACTIVE (a halted or delayed
+#: open, a dropped market-on-open order) stayed ENTRY_SUBMITTED and refused
+#: every later entry. The two identical reads still apply.
+TERMINAL_UNFILLED = frozenset({"CANCELLED", "CANCELED", "REJECTED", "EXPIRED",
+                               "INACTIVE"})
 CONFIRMATIONS_REQUIRED = 2
 HALT_AFTER_UNFILLED = 3
 #: R-F28-1, SELF-RESOLVED PROVISIONALLY (see the module docstring): "ADOPT"

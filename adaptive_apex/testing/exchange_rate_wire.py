@@ -125,14 +125,39 @@ def _row_cost(r: Mapping) -> Tuple[Optional[float], str]:
     return c["cost_bps"], "computed"
 
 
+def fold_settlements(live_rows: Sequence[Mapping]) -> List[Mapping]:
+    """CL-493 (ruled in ledger addendum 1028): one row per ORDER. The T2
+    runner appends a SETTLEMENT row (`settles`: the venue order id) when it
+    re-reads a queued order after its fill wait. The settlement's fill and
+    reason replace the order row's, so an order that filled at the open is
+    counted once, with its fill. A settlement whose order row is absent is
+    kept as its own row, never dropped."""
+    settles = {str(r["settles"]): r for r in live_rows if r.get("settles")}
+    out: List[Mapping] = []
+    for r in live_rows:
+        if r.get("settles"):
+            continue
+        res = r.get("result") if isinstance(r.get("result"), Mapping) else {}
+        s = settles.pop(str(res.get("order_id")), None) if res.get("order_id") else None
+        if s is None:
+            out.append(r)
+            continue
+        merged = dict(r)
+        merged.update({"fill": s.get("fill"), "fill_why": s.get("fill_why"),
+                       "outcome": s.get("outcome"), "settled_as_of": s.get("as_of")})
+        out.append(merged)
+    out.extend(settles.values())
+    return out
+
+
 def live_costs(live_rows: Sequence[Mapping]) -> Tuple[Dict[str, List[float]], List[Tuple[str, str]]]:
     """CL-276: strategy_id -> realised per-fill costs (bps, one-way), and the
     rows that carry none with their reasons. The one reader of
     `live_orders.jsonl`'s costs; `live_shortfalls` and T2's venue fidelity
-    reading both take it."""
+    reading both take it. Settlement rows are folded first (CL-493)."""
     out: Dict[str, List[float]] = {}
     without: List[Tuple[str, str]] = []
-    for r in live_rows:
+    for r in fold_settlements(live_rows):
         sid = _sid_of(r)
         if not sid:
             without.append(("?", "no strategy id on the row or its order intent"))

@@ -3,7 +3,7 @@ from __future__ import annotations
 from adaptive_apex.compliance.universe import InstrumentSpec
 from adaptive_apex.execution.live_adapter_base import LiveAdapterBase
 from adaptive_apex.execution.live_order_router import LiveOrderRouter
-from adaptive_apex.execution import order_session
+from adaptive_apex.execution import auction_capacity, order_session
 from adaptive_apex.runtime.ambiguity import (
     UNKNOWN as AMBIGUITY_UNKNOWN,
     ActionKind,
@@ -453,8 +453,25 @@ class LiveBot:
         # calendar at the send time (our clock, threaded; else the event's own
         # time). Resolved BEFORE the token is consumed, so a refused session
         # never burns a single-use value on a decision never taken.
-        session = order_session.resolve(symbol, venue, self._send_time(market_event))
+        # R-CL479-2 (addendum 1028): an auction order is sized against the
+        # expected opening auction (`execution/auction_capacity.py`) and is
+        # refused over the cap, or when its GBP notional cannot be read from
+        # the event's price. A refusal is journaled and the entry is decided
+        # again at the next tick.
+        price = next((market_event.get(k) for k in ("last", "close", "price")
+                      if market_event.get(k)), None)
+        session = auction_capacity.resolve(
+            symbol, venue, self._send_time(market_event),
+            auction_capacity.notional_gbp(symbol, self.quantity, price))
         if session.session == order_session.REFUSED:
+            # One row per refusal that CHANGES, so a bot polling through a
+            # closed weekend journals the refusal once, not every tick.
+            if getattr(self, "_last_session_refusal", None) != (symbol, session.reason):
+                self._last_session_refusal = (symbol, session.reason)
+                self._journal(oel.DECISION, ts_origin=market_event.get("ts"),
+                              event="order_session_refused", symbol=symbol,
+                              venue=venue, quantity=self.quantity,
+                              reason=session.reason)
             return {"status": "BLOCKED_BY_ORDER_SESSION", "symbol": symbol,
                     "venue": venue, "reason": session.reason}
 

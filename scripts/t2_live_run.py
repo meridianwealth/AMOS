@@ -119,6 +119,16 @@ def _reference_quote(event: dict) -> tuple:
     return (last if last > 0 else None), ("last" if last > 0 else "none")
 
 
+def _fill_block(st: dict):
+    """The fill a venue status carries, or None when it carries none."""
+    filled = bool(st.get("filled")) or float(st.get("filled_quantity") or 0) > 0
+    if not filled:
+        return None
+    return {"filled": True, "avg_fill_price": st.get("avg_fill_price"),
+            "filled_quantity": st.get("filled_quantity"),
+            "fee": st.get("fee"), "status": st.get("status")}
+
+
 def _await_fill(adapter, result: dict, *, wait_s: float = FILL_WAIT_S,
                 poll_s: float = FILL_POLL_S, sleep=None, clock=None) -> tuple:
     """CL-276: (fill block or None, reason). Reads the fill from the submit
@@ -128,14 +138,7 @@ def _await_fill(adapter, result: dict, *, wait_s: float = FILL_WAIT_S,
     import time as _t
     sleep = sleep or _t.sleep
     clock = clock or _t.monotonic
-
-    def _block(st: dict):
-        filled = bool(st.get("filled")) or float(st.get("filled_quantity") or 0) > 0
-        if not filled:
-            return None
-        return {"filled": True, "avg_fill_price": st.get("avg_fill_price"),
-                "filled_quantity": st.get("filled_quantity"),
-                "fee": st.get("fee"), "status": st.get("status")}
+    _block = _fill_block
     blk = _block(result or {})
     if blk:
         return blk, "from the submit result"
@@ -199,8 +202,11 @@ def _live_order(instrument: str, cls: str, notional_gbp: float,
 def _live_order_held(build_live_adapter, LiveOrderRouter, venue, instrument,
                      notional_gbp, strategy_id, as_of, send_time=None) -> dict:
     """`_live_order`'s body, run while the account lock is held."""
-    from adaptive_apex.execution import order_session
-    session = order_session.resolve(instrument, venue, send_time)
+    from adaptive_apex.execution import auction_capacity, order_session
+    # R-CL479-2 (addendum 1028): an after-close order to an opening auction
+    # goes only within the auction size cap; over it, or unsized, REFUSED
+    # with the figures named, and re-decided at the next cycle.
+    session = auction_capacity.resolve(instrument, venue, send_time, notional_gbp)
     if session.session == order_session.REFUSED:
         return {"state": "REFUSED", "why": f"CL-479 order session: {session.reason}"}
     try:
@@ -240,6 +246,107 @@ def _live_order_held(build_live_adapter, LiveOrderRouter, venue, instrument,
         return {"state": "REFUSED",
                 "why": f"{venue} transport: {type(exc).__name__}: "
                        f"{str(exc)[:160]}"}
+#: The venue words that END an order unfilled, read by the re-read below.
+_ENDED_UNFILLED = frozenset({"CANCELLED", "CANCELED", "INACTIVE", "REJECTED",
+                             "EXPIRED", "NOT_FOUND"})
+
+
+def _unsettled(rows: list) -> list:
+    """The order rows whose outcome is not yet known: submitted, carrying a
+    venue order id, with no fill on the row and no SETTLEMENT row naming it
+    (CL-493). A settlement row names the order it settles in `settles`."""
+    settled = {str(r["settles"]) for r in rows if r.get("settles")}
+    out = []
+    for r in rows:
+        if r.get("settles") or r.get("fill"):
+            continue
+        res = r.get("result") if isinstance(r.get("result"), dict) else {}
+        oid = res.get("order_id")
+        if oid and str(oid) not in settled:
+            out.append(r)
+    return out
+
+
+def _settle_held(adapter, rows: list, as_of: str) -> dict:
+    """CL-493 (ruled in ledger addendum 1028, R-CL479-2 item iii): re-read
+    every unsettled order at its venue and APPEND one settlement row per
+    order whose outcome the venue now knows: its fill, or its end unfilled
+    with the venue's word. An order the venue still holds, or a read that
+    failed, writes nothing and is read again next cycle. The order row
+    itself is never rewritten; `exchange_rate_wire.live_costs` folds a
+    settlement onto the row it settles."""
+    written, pending = [], []
+    for r in _unsettled(rows):
+        oid = str(r["result"]["order_id"])
+        try:
+            st = adapter.get_order_status(oid) or {}
+        except Exception as exc:                            # noqa: BLE001
+            pending.append((oid, f"status read failed: {type(exc).__name__}"))
+            continue
+        blk = _fill_block(st)
+        word = str(st.get("status") or "")
+        if blk:
+            why = ("from the venue's order status, re-read after the wait "
+                   f"(the order's session: {(r.get('order') or {}).get('session') or 'unstated'})")
+            outcome = "FILLED"
+        elif st.get("lifecycle") in ("terminal", "never_existed") or word.upper() in _ENDED_UNFILLED:
+            why = f"the venue ended the order unfilled: {word or st.get('lifecycle')}"
+            outcome = "MISS"
+        else:
+            pending.append((oid, f"the venue still holds it: {word or 'no status'}"))
+            continue
+        row = {"as_of": as_of, "settles": oid, "outcome": outcome,
+               "strategy_id": r.get("strategy_id"), "side": r.get("side"),
+               "order": r.get("order"), "notional_gbp": r.get("notional_gbp"),
+               "reference_px": r.get("reference_px"),
+               "reference_basis": r.get("reference_basis"),
+               "settled_of": r.get("as_of"), "fill": blk, "fill_why": why}
+        with LIVE_ORDERS.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(row, default=str) + "\n")
+        written.append(row)
+    return {"settled": [(w["settles"], w["outcome"]) for w in written],
+            "pending": pending}
+
+
+def _settle_queued(rows: list, as_of: str) -> dict:
+    """`_settle_held` at each venue that has an unsettled order, under that
+    venue account's lock, as an order is sent (F105). Read-only at the
+    venue; a refusal at any step is returned with its reason, and the
+    orders stay unsettled for the next cycle."""
+    from adaptive_apex.execution.live_factory import build_live_adapter
+    from adaptive_apex.runtime import account_lock, money_path
+    todo = _unsettled(rows)
+    out = {"settled": [], "pending": []}
+    if not todo:
+        return out
+    gate = money_path.live_root_verdict()
+    if not gate["ok"]:
+        out["refused"] = f"F105: {gate['reason']}"
+        return out
+    for r in todo:
+        if not (r.get("order") or {}).get("venue"):
+            out["pending"].append((str(r["result"]["order_id"]), "no venue on the order row"))
+    for venue in sorted({(r.get("order") or {}).get("venue") for r in todo} - {None, ""}):
+        lock = account_lock.AccountLock(venue, lock_dir=str(money_path.paths("live").lock_dir))
+        try:
+            lock.acquire(started=as_of, entry_point="t2_live_run.settle")
+        except account_lock.AccountLockHeld as exc:
+            out.setdefault("refused_venues", {})[venue] = str(exc)[:160]
+            continue
+        try:
+            adapter = build_live_adapter(venue, {})
+            adapter.connect()
+            got = _settle_held(adapter, [r for r in rows if r.get("settles")
+                                         or (r.get("order") or {}).get("venue") == venue], as_of)
+            out["settled"] += got["settled"]
+            out["pending"] += got["pending"]
+        except Exception as exc:                            # noqa: BLE001
+            out.setdefault("refused_venues", {})[venue] = f"{type(exc).__name__}: {str(exc)[:160]}"
+        finally:
+            lock.release()
+    return out
+
+
 PARITY = REPO / "data" / "tester" / "t0_parity.jsonl"
 TELEMETRY = REPO / "data" / "tester" / "telemetry.jsonl"
 ENVELOPE = REPO / "data" / "tester" / "t2_envelope_v1.json"
@@ -617,6 +724,13 @@ def main() -> int:
     _live_rows = ([json.loads(l) for l in
                    LIVE_ORDERS.read_text(encoding="utf-8").splitlines()
                    if l.strip()] if LIVE_ORDERS.exists() else [])
+    # CL-493: a queued order's outcome, re-read at its venue in live mode
+    # (the dry run sends nothing and reads nothing), appended, then read.
+    _settlement = None
+    if args.live and _unsettled(_live_rows):
+        _settlement = _settle_queued(_live_rows, args.as_of)
+        _live_rows = [json.loads(l) for l in
+                      LIVE_ORDERS.read_text(encoding="utf-8").splitlines() if l.strip()]
     _live_by_sid, _live_without = live_shortfalls(_live_rows)
     # CL-276 (2026-10-15): the same costs with each missing one's reason, for
     # T2's venue fidelity reading below — one input, never a second parse.
@@ -854,7 +968,8 @@ def main() -> int:
                                "framework": {"venues": deployment["venues"],
                                              "book": book},
                                "exchange_rates": exchange_rates,
-                               "live_rows_without_shortfall": _live_without},
+                               "live_rows_without_shortfall": _live_without,
+                               "live_settlement": _settlement},
                               sort_keys=True)), indent=2)
     for sid, st in status.items():
         print(f"{sid:<14} {st['state']}: {st.get('why', st.get('dry_order'))}")
