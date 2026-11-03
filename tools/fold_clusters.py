@@ -1467,6 +1467,14 @@ CLUSTERS = (
         tier=2,
         note="Logged by prod-49 in the F10 CL-491 build (2026-11-03) and moved out of F10 the same day under the game plan's rule that a discovered fault is logged to its OWN cluster: a ruling row inside F10 blocked F10's own claim. Held by amos-assistant for Hussain's hand. The figures, options and recommendation are in the row and in research/R-CL456-CL491-drift-and-reach.md section 6. DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: F10 is the creation cell's charge and the judge's input; this is a registry act T2 waits on; F82-NON-US-EQUITY-COST: F82 derives creation's non-US charge; this registers T2's schedules; F93-FX-CONVERSION-UNCHARGED: F93 is the conversion leg; shares the registry only.",
     ),
+    Cluster(
+        key="F129-TELEGRAM-ACTIVITY-FEED",
+        mechanism="the estate measures what each standing loop did, where the hunt is looking and how the forward book stands, and the one channel the owner reads renders none of it: the digest and the bot carry conditions and counts of records, never the day's activity",
+        rows=("514",),
+        files=("adaptive_apex/alerts/rules.py", "adaptive_apex/alerts/telegram.py", "adaptive_apex/alerts/content.py"),
+        tier=2,
+        note="Opened 2026-11-03 by amos-assistant on Hussain's word in the assistant session (\"i need telegram to tell me more about what live copy is doing, where its looking, forward testing results, how many strategies get created etc\"; \"yes\" to logging it). Held by amos-assistant for his hand. The figures leg waits on one ruling (content.py rule 3); the counts-and-words leg does not. DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: F10 is the creation cost input and its alert rule pages a registration NEED; this row is an activity account the channel never renders, a different mechanism that only shares rules.py; F110-LEARNED-GATE-CR007: F110 is the learned-gate command on the run room; this row shares l_emitter.py only as a SOURCE of served keys, not the mechanism; F116-RECEIPT-CHAIN-WATCH: F116 is the receipt chain's readiness alert, a condition; this row is the absence of any activity rendering, not a condition rule.",
+    ),
 )
 
 

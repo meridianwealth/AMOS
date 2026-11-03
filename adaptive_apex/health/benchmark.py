@@ -1376,6 +1376,10 @@ FAULT_CLASS: Dict[str, str] = {
     # the gate alone and the gate under the close give opposite verdicts on
     # the same bytes
     "CL-513": "K05",
+    # the funnel, judgement, forward-exposure and crew-activity readers are
+    # built, tested and read by the run room and the nightly, and the one
+    # channel the owner reads calls none of them
+    "CL-514": "K03",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
