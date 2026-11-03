@@ -94705,3 +94705,67 @@ LEFTOVERS: the build waits on Hussain's hand of F85 and on the entitlement readi
 
 RULINGS: CL-286 RULED by Hussain, *"yes"* (option a, R-CL286-1: the free Cboe One / IEX non-consolidated US realtime feed enabled on the IBKR account by his own act; the pre-registered delayed-against-realtime comparison and the US spread re-measurement once it is live; the paid NBBO only on a shown gap); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 1038 — F35 CL-460 FIXED, and CL-498, CL-499 and CL-500 found by its blind label set and FIXED (FOLDED_DONE, no register row): the CL-132 gate's real leg scores each hand-labelled truth table on the inputs it judged, PINNED by vault commit and ledger cut, and only LISTS the live log; the rulings sitting now watches a conditional ruling written the door's way, lists a row still asked though the ledger says it stands ruled, and lists a cell recorded whole from a ruling that defers part to him, while the writer refuses to record such a ruling whole (session adaptive-apex-oneclick-prod-e0; 2026-11-03)
+
+**Authority.** Hussain handed F35-SITTING-RULING-ROUTE to this session at its terminal on 2026-11-03, and amos-assistant recorded it as F35#8 with the tree bound. The cell for CL-460 reads `no`: the repair is engineering's, either a re-label or a drift rule. CL-498, CL-499 and CL-500 were logged through the fault door into F35 by mechanism (vault d99696e, repo 7e1f7ae), and each cell reads `no`. Nothing here needed a ruling, and none was self-resolved.
+
+**CL-460: the gap, named (R3).** `scripts/mc_cl132_sitting_route.py`'s real leg (L2) scored the LIVE fault log against a table labelled by hand on 2026-10-08. Its only drift guard was status. When the record writer recorded Hussain's ruling in CL-105's cell (vault e305d36, addendum 718), the shipped reader correctly read the row RULED, but the frozen label still said queued. So the gate read RED as a misroute in every release build after that. It was also losing its population: of the 92 rows labelled OPEN at vault 599d6ce, 56 had closed by vault a4c5979 (2026-11-02, derived from data), so it scored 36.
+
+**What was built (CL-460).**
+- `LABEL_SETS` is append-only. Each set is pinned to the fault log at a named vault commit, read through the vault's own git under `git_env.scrubbed()`, and to the ledger cut at its newest addendum. L2 scores the shipped reader on each set's OWN inputs, so a label and the text it judged never separate.
+- LS1 is the 2026-10-08 table unchanged: vault 599d6ce, ledger to 642. That commit was current when the GREEN record was written, and every commit from 5d14146 to 3249595 gives the same 92 rows. The ledger cut at 642 equals the ledger as it stood at 5b3ff1e0 (562 headings, identical).
+- LS2 is new: vault a4c5979, ledger to 1031, 102 OPEN rows. It was labelled BLIND by a subagent that read only the row text and the ledger, never the reader or the gate, under the convention as the module states it in prose. Its labels agree with the shipped reader on all 102.
+- The live log is LISTED, never scored: DRIFTED (a routed cell differs from the newest set that labelled the row) and UNLABELLED (no set holds it). A set the vault cannot show reads UNMEASURED and exits 2, never GREEN.
+- A new plant, `quote_read_as_claim` (CL-313's quotation rule removed), reads RED only on LS2's CL-105. That is the evidence that an appended set adds detection the first set lacked (Barr et al. 2015, section 5.3: D(i+1) = D(i) plus delta-D).
+
+**The §46.3 record, predicted before the change.** On LS1's pinned inputs the verdict was predicted GREEN, 0 misroutes in 92, which is the 2026-10-08 record's own verdict and n. Measured after: GREEN, LS1 n=92 with 0 misroutes, LS2 n=102 with 0 misroutes, 8 of 8 plants RED. Two runs gave byte-identical records. The record is kept as NEW, `artifacts/mc_cl132_sitting_route_2026-11-03.json`; the 2026-10-08 record is untouched.
+
+**The design was chosen by simulation, pre-registered.** `scripts/mc_cl460_label_drift.py`: 100 worlds on each of three seeds, evolving vault 599d6ce for 90 days at hazards derived from the 26 measured days, through the shipped reader. A ruling in a world is written by the real writer (`ruling_record.build_cell`).
+- D0 (the gate as it stood): false RED 0.23 to 0.42 from day 10 to day 60.
+- D1 (CL-460's own "drift rule keyed on the ruling cell"): no false RED, but its condition-plant power falls from 1.00 to 0.03-0.05 as its population falls to about 3.
+- D3 (pinned): zero false RED and full power on every day.
+D3 was adopted on all three seeds, and a re-run was byte-identical. One criterion was amended before the recorded run, after a 3-world smoke run ("by the horizon" became "on any evaluation day", because a false RED clears once its row closes). The amendment is struck and recorded in the script.
+
+**CL-498, CL-499, CL-500: found by LS2, re-verified, built.** The blind labeller recorded six rows where meaning differs from the convention. Measured against the record, three are defects:
+- **CL-498.** CL-62 is asked though addendum 768's RULINGS line says verbatim *"CL-62's clock question stands as ruled on 2026-08-14."* `ledger_contradictions` binds only from a quote (CL-382), so it never listed CL-62.
+  Built: `ruling_record.standing_rulings` and `rulings.record_gaps`, which list each OPEN row still asked under such a sentence (STANDING_RULED). They are report-only and retire nothing, because nothing unquoted may retire anything.
+- **CL-499.** The door told writers to *"say a conditional ruling without the word"*, while the reader watched a `no` cell's conditional only when its clause carried yes. The conditional watch read 0.
+  Built: in a `no` cell, a ruling named under a condition reads CONDITIONAL (ConText's hypothetical status), with a NegEx guard. Over all 493 rows it flags exactly CL-49, CL-161 and CL-423. The door's refusal criterion is unchanged, its message names the form the sitting watches, and its stale comment is struck.
+- **CL-500.** CL-246 was recorded RULED whole from addendum 1006, whose RULINGS line defers *"the fake and catch bars set by him after reading it"*.
+  Built: `ruling_record.deferred_rulings` (one match on the whole ledger, 1006's). The writer's `plan` now REFUSES to record such a ruling whole and asks for `--still-open`. `record_gaps` lists a cell recorded whole before (DEFERRED_RECORDED_WHOLE), only where the cell cites that addendum.
+- **Withdrawn in this session.** The first CL-500 build added the deferral form to `_PARTIAL`. That moved `ruled_rows` (CL-246 left the retired set), and `mc_cl394_ruled_negation` N7, which freezes that set, read RED. Re-pointing a frozen check in the same act as a build is what R3 forbids, so the form was taken out of `_PARTIAL` and placed in the writer and the gap list. `ruled_rows` behaves exactly as before, and the CL-394 gate reads GREEN, 7 of 7.
+- Live effect, measured: `record_gaps` lists exactly CL-62 (STANDING_RULED, 768) and CL-246 (DEFERRED_RECORDED_WHOLE, 1006). The conditional watch holds CL-423. The queue is unchanged (OWED 30, UNREADABLE 4, PROVISIONAL 1, before and after). `tools/rulings_tickets.py` prints both new lists.
+- Gate: `scripts/mc_cl498_500_record_gaps.py`, GREEN, 6 of 6 plants RED. L2 is pinned at a4c5979 and scored against the blind labeller's recorded MEANING, never the readers' output. One of its plants (the negation guard) was unfireable on the first run and was fixed in the grammar before the record (research note section 6).
+
+**Gates re-run on this build** (the live tree):
+- GREEN: `mc_cl394_ruled_negation` (7 of 7), `mc_cl413_partial_scope` (8 of 8) and `mc_cl406_adopt_negation` (5 of 5). `mc_cl196_ledger_raises`, `mc_cl231_series_scope`, `mc_cl242_sitting_reach` and `mc_rulings_queue` exit 0 with every plant RED.
+- `mc_cl382_ruling_quote` is RED, 3 of 4. It reads the same with HEAD's three modules injected, so it predates this build: Q3 is on the cells CL-384 repaired by dated note (621, 624, 633, 643).
+- `mc_cl313_ruling_anchor` is RED (N3 and D1, CL-477's, predating this build).
+- `mc_cl307_ruling_record` stops on `AssignmentRefused` for CL-284, identically in a HEAD export, so it predates this build and is not a reader fault.
+
+**Commits.** Vault d99696e (door rows), then efcaffd (the four Status cells). Repo 7e1f7ae (door rows' FAULT_CLASS and cluster), dbb7c06 (CL_DISPOSITION, FOLDED_CL_IDS, ratchet), then 3921836 (the build, its tests, research notes and records).
+
+**Ratchet.** `UNFOLDED_CL_BASELINE` goes from 78 to 74 at vault efcaffd (`tools/ratchet_pin.py`: 72 with this tree's CL_DISPOSITION, which also carries peers' uncommitted CL-472 and CL-484; HEAD plus this fold reads 74). CL-460 and CL-498 to CL-500 left; none arrived since the pin. The arithmetic closes.
+
+**Tests.**
+- `tests/test_cl132_sitting_ruling_route.py`: 30 collected before (all passed at HEAD), 35 after, 35 passed. One test, `test_the_gate_lists_a_row_logged_after_its_labelling_and_never_scores_it`, was edited by function identity: its `n == 1` is struck in its docstring, because the leg's population is now the pinned set's, and its claim is unchanged.
+- `tests/test_cl498_500_ruling_record_gaps.py`: 23 collected, 23 passed.
+- The 15 test files that read the changed modules: 328 passed.
+- Full suite before (parallel, 8 workers): 11,389 collected, 11,368 passed, 10 failed, 8 skipped, 3 errors. One failure was this build's own CL-132 test, edited mid-run. The other 13 failures and errors are in files this build does not touch. The suite after is in the dated note below.
+
+LEFTOVERS: CL-62's and CL-246's ruling CELLS are the record route's to write, not this build's. CL-62's 2026-08-14 ruling carries no quote, so the writer will refuse it as it stands — `LIMIT — raised to amos-assistant in the hand-off`
+LEFTOVERS: CL-341 is asked though addendum 852 rules it, already listed by `ledger_contradictions` — `LIMIT — record hygiene for the record route, named in the hand-off`
+LEFTOVERS: two of the blind labeller's meaning calls were judged not defects (CL-463: its conditional governs how a repair is recorded, not a ruling, and CL-491: a provisional confirm, which the addendum 718 route carries) — `LIMIT — research/R-CL460-gate-label-drift.md section 4`
+LEFTOVERS: `mc_cl382_ruling_quote` Q3, `mc_cl313_ruling_anchor` N3 and D1, and `mc_cl307_ruling_record`'s AssignmentRefused are RED or stopped at HEAD, unchanged by this build — `LIMIT — pre-existing, named in the hand-off for whoever owns each`
+LEFTOVERS: CL-477 (mc_cl313's frozen note set, F118) has the same shape as CL-460 and can take the pinned-set pattern — `LIMIT — F118's row, not this cluster's`
+
+RULINGS: none asked; none self-resolved. All four rows were engineering's by their own cells.
+FILES: scripts/mc_cl132_sitting_route.py; scripts/mc_cl460_label_drift.py (new); scripts/mc_cl498_500_record_gaps.py (new); adaptive_apex/alerts/rulings.py; adaptive_apex/governance/ruling_record.py; adaptive_apex/governance/fault_intake.py; tools/rulings_tickets.py; tests/test_cl132_sitting_ruling_route.py; tests/test_cl498_500_ruling_record_gaps.py (new); research/R-CL460-gate-label-drift.md (new); research/R-CL498-500-ruling-record-gaps.md (new); artifacts/mc_cl132_sitting_route_2026-11-03.json (new); artifacts/mc_cl460_label_drift.json (new); artifacts/mc_cl498_500_record_gaps.json (new); adaptive_apex/health/benchmark.py and tools/fold_clusters.py (door rows); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (the fold); vault 05-build/open-items.md (door rows and four Status cells)
+
+*Dated note, 2026-11-03, same day (session adaptive-apex-oneclick-prod-e0): the suite after, the commits, and a number collision.*
+
+- **Suite after** (parallel, 6 workers, 1:15:02): 11,478 collected, 11,465 passed, 4 failed, 8 skipped, 1 error. Before: 11,389 collected, 11,368 passed, 10 failed, 8 skipped, 3 errors. Each red was read by its reason, not its name. Three are in the before-run with the same reason: `test_r24_proposal_legs` (11 notes lack a leg, neither of this build's two among them), `test_band_bound_is_declared` (41 against 42) and `test_health_nightly_smoke` (the 840 s timeout under load). Two are new by name, and neither is this build's. `test_one_register` `test_a_planted_unfolded_fault_is_caught` read 73 against 74 while a peer re-pinned the ratchet mid-run, and passes when re-run alone (3 of 3). `test_release_model` `test_a_release_answers_for_its_live_tree_and_its_identity_is_the_stamp` errored at setup on a scratch `git add` exit 128 under load, and passes when re-run alone. This build's own CL-132 test, red in the before-run because it was edited mid-run, passes.
+- **Commits.** Vault d99696e, efcaffd and 7732f55. Repo 7e1f7ae, dbb7c06, 3921836 and f855346, plus this ledger commit.
+- **The number collision.** This addendum was appended as 1037 while amos-assistant's F07 ratification took 1037 at HEAD (60f149cc). It was renumbered to 1038 by its heading only. The messages of commits d99696e, efcaffd, dbb7c06 and 3921836 say 1037 and cannot be changed. The citations that can be changed were corrected to 1038: the four vault Status cells in 7732f55, and six comment lines in `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` in f855346.
+- Every claim of this session's is released.
