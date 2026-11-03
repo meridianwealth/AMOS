@@ -266,7 +266,7 @@ CLUSTERS = (
                   "wrong in BOTH directions, the toll gate's bar is "
                   "break-even rather than edge, and `r_volume_spike` charges "
                   "cost on every bar of its hold rather than per trip",
-        rows=("06", "09", "14", "17", "152", "198", "207", "216", "217", "222", "223", "224", "229", "284", "306", "311", "329", "433", "439", "440", "442", "443", "455", "456", "491"),
+        rows=("06", "09", "14", "17", "152", "198", "207", "216", "217", "222", "223", "224", "229", "284", "306", "311", "329", "433", "439", "440", "442", "443", "455", "456", "491", "503"),
         files=("config/hunt_config.yaml",
                "adaptive_apex/execution/cost_registry.py",
                "scripts/run_specifications.py"),
@@ -1458,6 +1458,14 @@ CLUSTERS = (
         files=("adaptive_apex/health/creation_funnel.py", "adaptive_apex/health/milestone_score.py"),
         tier=3,
         note="Logged by prod-8a on Hussain's yes after the CL-481 learner research (relayed by amos-assistant, 2026-11-02); research only, no fix in the logging act. Held by amos-assistant for Hussain's hand. DECLINED PROPOSALS at intake: F118-RELEASE-GATE-CLEARING, F32-REGIME-LOOPS-NOT-RUNNING and F59-D7-CLASS-UNPROPOSED share a file only. DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: the creation judge's validation set and fill pricing; this is a health reader's reading of the pass ledger, and it shares the ledger only; F09-LOOP-RECORD-UNTIMED: the creation loop's record timing and run ids; this is which pass rows a health reader counts, and it shares the ledger only; F10-LOOP-COST-INPUT: the cost a creation cell is charged; this is a health reader counting hold rows, and it shares the ledger only; F118-RELEASE-GATE-CLEARING: a release build's gates going stale or unreachable; this is a health reader counting the hold route as a timing pass, and shares a file only; F32-REGIME-LOOPS-NOT-RUNNING: the regime loops' lifecycle; shares milestone_score.py only; F59-D7-CLASS-UNPROPOSED: D7's shadow-proposal generator; shares milestone_score.py only.",
+    ),
+    Cluster(
+        key="F128-UNPRICED-T2-REGISTRATIONS",
+        mechanism="creation strategies held at T2 stand on instruments with no registered cost schedule; the unblock is a dated registration per instrument, which puts a new number in T2's decision path, so each waits on Hussain's ruling",
+        rows=("504",),
+        files=("adaptive_apex/execution/cost_registry.py",),
+        tier=2,
+        note="Logged by prod-49 in the F10 CL-491 build (2026-11-03) and moved out of F10 the same day under the game plan's rule that a discovered fault is logged to its OWN cluster: a ruling row inside F10 blocked F10's own claim. Held by amos-assistant for Hussain's hand. The figures, options and recommendation are in the row and in research/R-CL456-CL491-drift-and-reach.md section 6. DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: F10 is the creation cell's charge and the judge's input; this is a registry act T2 waits on; F82-NON-US-EQUITY-COST: F82 derives creation's non-US charge; this registers T2's schedules; F93-FX-CONVERSION-UNCHARGED: F93 is the conversion leg; shares the registry only.",
     ),
 )
 

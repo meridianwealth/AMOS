@@ -2025,6 +2025,12 @@ CL_DISPOSITION: dict = {
     # F10 (2026-10-29, prod-e0): CL-455 FIXED - mc_cl216 reads the kappa store
     # as of a pinned date, option (B) RULED in addendum 988 (a1aa4cb7)
     "455": "CR-COST-KNOWLEDGE-AND-BOUNDS",
+    # F10 (2026-11-03, prod-49): CL-456 FIXED - the kappa drift watch, a reading
+    # that records and never blocks (RULED in addendum 988); CL-491 FIXED - the
+    # alert shelf is time-limited and the digest names the shelf and the
+    # registration needs
+    "456": "CR-COST-KNOWLEDGE-AND-BOUNDS",
+    "491": "CR-COST-KNOWLEDGE-AND-BOUNDS",
     "454": "CR-GOV-READINGS",
     "458": "CR-AGENT-LAW-HOOKS",
     # F105 MONEY-PATH-ROOT-ANCHOR (2026-10-23, prod-8a, addendum 865): the

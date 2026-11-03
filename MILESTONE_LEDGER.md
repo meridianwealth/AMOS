@@ -94293,3 +94293,65 @@ RULINGS: R-CL473-1, R-CL473-2, R-CL473-3, R-CL473-4 RATIFIED by Hussain, *"yes"*
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
 
 *Dated note, 2026-11-03 (session amos-assistant, same day):* CL-473 RATIFIED by Hussain, *"yes"*: R-CL473-1, R-CL473-2, R-CL473-3 and R-CL473-4 stand as built (this addendum). The row was already FOLDED under addendum 1018 and the cell records the ratification; the RULINGS line above named the ruling ids and not the row id, which the cell writer reads.
+
+## Addendum 1036 — F10 `LOOP-COST-INPUT`: CL-456 and CL-491 FIXED and folded onto L67 `CR-COST-KNOWLEDGE-AND-BOUNDS`. The kappa drift watch records how far each declared walk-charge figure has moved from the store and says when the re-run under addendum 953 is due. A first-run alert baseline is released after 24 h inside a flood budget, so the seven conditions silent since 2026-10-03 reach Hussain. The digest names the shelf and the registration needs. Two faults logged through the door: CL-503 (F10) and CL-504 (a ruling, moved to its own cluster F128) (session adaptive-apex-oneclick-prod-49; 2026-11-03)
+
+**What was handed.** F10-LOOP-COST-INPUT, by Hussain in this session on 2026-11-03 (*"Take cluster F10-LOOP-COST-INPUT."*), recorded on the board by amos-assistant as F10#5, released from prod-e0 first. prod-e0 confirmed no uncommitted F10 work. The open rows were CL-456 and CL-491.
+
+**CL-456 — the drift watch (RULED in addendum 988: "a reading that records and never blocks").**
+- The gap. The gate reads the kappa store as of `KAPPA_AS_OF`, and `WALK_CHARGE` is declared at `WALK_CHARGE_RUN_ON`. Both are pinned by ruling, so nothing read how far the live store had moved.
+- Built (`adaptive_apex/execution/kappa_estimate.py`): `walk_charge_drift`, `walk_drift_line`, `rule_bracket`, `rows_as_of` and `registered_break_worlds`. The last reads the gate's own `KAPPAS` literal by `ast`, never copied.
+- What it does that the check does not require: it says WHEN the re-run is due, exactly. R-CL216-3's `monte_carlo` reads the floor only through which registered worlds sit at or above it, so a drift inside one bracket cannot change the rule's reading and a crossing can. That exactness is pinned on the gate's own `monte_carlo` by `test_the_rule_reads_the_floor_only_through_its_bracket`. The watch also names a declared pair that lost its bound, an undeclared pair that gained one, and a floor above every world (953: register a world first).
+- Wired: the clause rides on the nightly COST DRIFT line (`venue_fee_measure.one_line(walk_drift=...)`, called from `full_assurance._cost_drift`). No receipt outcome moves, pinned by test, and an unreadable store is named, never read as no drift.
+- Measured live, 2026-11-03: BTC-USD n 302 -> 463, lower95 1.0248 -> 0.9976, RE-RUN DUE (crossed 1.0 and 1.0142). ETH-USD 283 -> 355, 0.6955 -> 0.7222, and SOL-USD 152 -> 209, 0.0 -> 0.0: MOVED IN BRACKET. As of the pin, all three read UNCHANGED (the twin).
+- The rule itself was re-run at today's floors, read only and nothing re-declared: BTC P2 (the declared rule reading, still presented not applied), ETH P3, SOL P1. **No tier would change today.**
+
+**CL-491 — a refusal that reaches no person.**
+- Station 1 found the gap wider than the row. The notifier's first run (2026-10-03) baselined nine P1 conditions, and `queue.plan` held a baseline for as long as it stood: addendum 550's own honest limit (c), *"will NEVER be sent"*. On 2026-11-03 seven still stood, none ever sent: the OPEN money-path order `WO-2026-09-16-BT-G04`, the fix-class-I task `input:WO-2026-09-09-0003`, and the five pre-fold T2 refusals.
+- The row's own remedy, read literally, pages all 37 open registration needs at once, 32 of them duplicates of T2 alerts already sent and repeated. That is a flood by IEC 62682 / EEMUA 191's "<10 in first 10 minutes", so it was refuted at break test and not built.
+- Built (`adaptive_apex/alerts/queue.py`): a baseline still standing `BASELINE_SHELF_S` = 24 h after its row is released once, oldest first.
+  - The 24 h is the stale-alarm threshold: Wang, Yang, Chen & Shah, IEEE TASE 13(2) 2016, p.12, grade A.
+  - Releases are capped at `RELEASE_MAX` = 9 sends of any kind in `RELEASE_WINDOW_S` = 600 s, the IEC/EEMUA peak rate as IChemE tabulates it (grade B).
+  - A release is deferred in quiet hours, and an ack or a mute is honoured. The first-run rule itself is unchanged.
+- The released message carries a line saying how long the condition has stood; `scripts/loop_alerts.py` renders the decision's own candidate.
+- `adaptive_apex/alerts/rules.py` `digest` gains two lines: every condition still on the shelf by its key, and `cell_cost.open_registration_needs` (37 instruments, 38 strategies on 2026-11-03) with the act and its ruling status.
+- Gate: `scripts/mc_cl491_baseline_reach.py`, pre-registered in its docstring, runs the REAL `plan` and `dispatch` over ten-day timelines. It reads GREEN on fixed seeds 20261103, 491, 7 and fresh 31103, 60 worlds each, byte-identical on two runs, with all four plants RED (never, no-budget, ignore-quiet, no-shelf). Record: `artifacts/mc_cl491_baseline_reach/gate_seeds_20261103_491_7_31103.json`.
+- **Two defects in the gate were found by running it:** I2 and I3 first read the queue's live constants, which two plants patch, so those plants could not fire. They now read pre-registered values held in the gate, and I0 proves the shipped constants equal them. The first fresh seed tried was also a fixed seed.
+- The existing alerts gate `scripts/mc_alerts.py` still reads ALL SEVEN RED.
+
+**Found in the build, logged through the door** (vault 931fdb63):
+- **CL-503** (K09, F10, owned by this session, Needs a ruling no). The hold-premium route's judged rows carry no `cost` record and write no registration need: all 34 `HOLD-*` passes lack `cost`. `adaptive_apex/research/premium_stage.py` is claimed by prod-f7 (F29), so the row is NOT built here, and prod-f7 is told. A fix must not page 33 needs at once.
+- **CL-504** (K14, **Needs a ruling YES**). The five creation strategies T2 refuses for want of a schedule (S-BG-8878 ABBN.SW, S-BG-10385 009150.KO, S-BG-12567 DPLM.LSE, S-BG-14325 MCK.US, S-BG-15164 PSO.US). Registering a schedule puts a new number in T2's decision path, the drill's step 6 HALT class, so nothing is registered.
+  - Figures, derived 2026-11-03 by F12's method (addendum 772): one-sided 99% Roll-15m upper bounds 12.22 / 52.99 / 23.28 / 18.96 / 18.84 bps, every one UNIDENTIFIED. Fee legs from the published tiers and `NON_US_EQUITY_TIERED` (Korea STT 20 bps on the sell needs a sell-side tax field the registry lacks; UK SDRT 50 bps on the buy fits `transaction_tax_bps`).
+  - Round trips at USD 5,000 come to about 22 / 85 / 84 / 21 / 27 bps, against the 11.02 bps creation charged each.
+  - Options (A) all five, (B) the four that fit existing forms now and Korea after the field, (C) keep refused until a quote sample each. Recommended (B), break-tested by hand pricing only.
+  - The row was first logged into F10, where a ruling row blocked F10's own claim. Under the game plan's rule that a discovered fault is logged to its OWN cluster, it was moved on the board to the new F128-UNPRICED-T2-REGISTRATIONS, with a `row_moved` event, handed to amos-assistant to hold for Hussain.
+
+**Commits.**
+- 97178eb2: the code, the two test files, the gate, its record and the research note `research/R-CL456-CL491-drift-and-reach.md`.
+- Vault 931fdb63: a HEAD-plus-mine blob, four lines.
+- The bookkeeping commit carries `CL_DISPOSITION` "456" and "491", `FOLDED_CL_IDS`, the ratchet, `FAULT_CLASS` CL-503 and CL-504, F10's rows and F128, and this addendum. Each of those files is a HEAD-plus-mine blob; peers' uncommitted "472" and "484" do not travel.
+- `UNFOLDED_CL_BASELINE` 73 -> 78, measured with `id_registry.measure_pin` at vault 931fdb6 on HEAD's dispositions plus "456" and "491" only: -2 (CL-456, CL-491) +7 (CL-498 to CL-504 logged since the pin). The arithmetic closes.
+
+**Tests.**
+- `tests/test_cl456_walk_drift.py`: 15 collected, 15 passed.
+- `tests/test_cl491_baseline_reach.py`: 14 collected, 14 passed.
+- Run against HEAD's code before the change, 22 of the 29 fail: every plant. The 7 that pass are the twins and the unchanged first-run rule.
+- `tests/test_alerts.py`: 29 collected, 29 passed.
+- The census tests `test_artifact_records`, `test_r24_two_way` and `test_f66b_scratch_and_sites`: 55 passed.
+- Every test importing a changed module: 1,193 collected, 1,189 passed, 4 failed. Two are in the untracked hand-off residue copy of the register test that addendum 993's LEFTOVERS names (not cited as a path: it is not committed and is not this fold's). One is `test_one_register`'s planted count, which waited on this ratchet. One is `test_health_loop_stages`'s live test (ambiguous `register_shape` snapshot `index.jsonl`), red in the baseline before any edit of mine and not this fold's.
+
+**Provisional, sent to amos-assistant (CL-105).** R-CL491-1: the first-run baseline is a time-limited shelf (24 h), released oldest first inside a budget of fewer than 10 sends in 10 minutes, deferred in quiet hours, ack and mute honoured, every shelved condition named in the digest. Break test: the gate above, plus the flood plant (30 expiring at once release 9, oldest first). Known gap: an outbox reset re-baselines everything and the release then takes about 45 minutes, inside the standard. On the first poll of a release carrying this code, seven messages go once.
+
+LEFTOVERS:
+- the hold-premium route's judged rows carry no cost record and write no registration need — `CL-503`
+- the five pre-fold creation strategies need a dated registration each, a new number in T2's path — `RULING CL-504`
+- the 33 hold-route instruments refused at T2 for want of a schedule are the same question for another population — `RULING CL-504`
+- BTC-USD reads RE-RUN DUE today and the rule's re-run reads the declared P2, so no tier is owed a change — `LIMIT — the watch records only, by ruling 988, and the re-run is a deliberate act under 953`
+- the code runs in the standing loops only once a release carrying it is adopted — `LIMIT — the loops run r20261028-c10a975 and adoption is F109's act`
+- an outbox reset re-baselines every condition and the next day releases them nine per ten minutes — `LIMIT — inside the IEC 62682 and EEMUA 191 peak rate, stated in the research note's pre-mortem`
+- the rulings sitting and the owner-tasks key still do not read the registration-needs list — `LIMIT — the digest is the daily surface, and CL-504 reaches the sitting as a ruling row`
+- `test_health_loop_stages`'s live test reads `register_shape`'s snapshot index files as ambiguous — `LIMIT — red in the baseline before this fold's first edit, not this fold's module`
+
+RULINGS: none ruled. One self-resolved and provisional, R-CL491-1 (the time-limited alert shelf), sent to amos-assistant with its break test. One raised: CL-504 (Needs a ruling YES, F128), the five registrations, options (A) / (B) / (C), recommendation (B).
+FILES: adaptive_apex/execution/kappa_estimate.py; adaptive_apex/execution/venue_fee_measure.py; adaptive_apex/health/full_assurance.py (`_cost_drift` only); adaptive_apex/alerts/queue.py; adaptive_apex/alerts/rules.py; scripts/loop_alerts.py (`cycle`'s render only); tests/test_cl456_walk_drift.py; tests/test_cl491_baseline_reach.py; scripts/mc_cl491_baseline_reach.py; artifacts/mc_cl491_baseline_reach/gate_seeds_20261103_491_7_31103.json; research/R-CL456-CL491-drift-and-reach.md; adaptive_apex/governance/id_registry.py (`CL_DISPOSITION` "456", "491"); tests/test_one_register.py (`FOLDED_CL_IDS` "456", "491" and the measured ratchet); adaptive_apex/health/benchmark.py (`FAULT_CLASS` CL-503, CL-504); tools/fold_clusters.py (F10's rows, F128); vault 05-build/open-items.md (CL-456, CL-491 FIXED; CL-503, CL-504 logged; vault 931fdb63); MILESTONE_LEDGER.md (this addendum).

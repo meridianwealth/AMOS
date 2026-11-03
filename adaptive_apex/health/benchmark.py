@@ -1341,6 +1341,12 @@ FAULT_CLASS: Dict[str, str] = {
     # a ruling cell reads RULED whole while its ledger line defers part of the
     # decision to Hussain
     "CL-500": "K05",
+    # F10's every-judged-row-carries-its-cost contract unbuilt on the
+    # hold-premium route
+    "CL-503": "K09",
+    # creation strategies at T2 whose instrument key matches no registered
+    # schedule (CL-06's class)
+    "CL-504": "K14",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

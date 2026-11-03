@@ -956,8 +956,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "82079fcc7124a8adc423f87f81668917cd1f6c6d"~~   # its pin, struck 2026-11-02 by the F01 / CL-476 fold below
 #: ~~UNFOLDED_CL_BASELINE = 70~~   # 2026-11-02 by the F01 / CL-476 fold (prod-f7, ledger addendum 1022; -1 +0: CL-476 folded onto L96 CR-JUDGE-FILL, nothing logged since the pin) MEASURED with tools/ratchet_pin.py at vault c980c7f with "476" in this tree's CL_DISPOSITION, and the arithmetic closes
 #: ~~UNFOLDED_CL_VAULT = "c980c7fb56bcce825168664e6c2c6bc28a1fb722"~~   # its pin, struck 2026-11-02 by the F28 / R-CL479-2 fold below
-UNFOLDED_CL_BASELINE = 73   # 2026-11-02 by the F28 / R-CL479-2 fold (prod-7a, ledger addendum 1031; -3 +6: CL-492, CL-493 and CL-497 logged and folded onto L23 CR-LIVE-PATH-RESIDUE in the same window, net zero; CL-494, CL-495 and CL-496 logged OPEN by peers since the pin) MEASURED with tools/ratchet_pin.py at vault a4c5979 with "492", "493" and "497" in this tree's CL_DISPOSITION, and the arithmetic closes
-UNFOLDED_CL_VAULT = "a4c59794d183389cdc2088d899b330e9d2731369"
+#: ~~UNFOLDED_CL_BASELINE = 73~~   # 2026-11-02 by the F28 / R-CL479-2 fold (prod-7a, ledger addendum 1031; -3 +6: CL-492, CL-493 and CL-497 logged and folded onto L23 CR-LIVE-PATH-RESIDUE in the same window, net zero; CL-494, CL-495 and CL-496 logged OPEN by peers since the pin) MEASURED with tools/ratchet_pin.py at vault a4c5979 with "492", "493" and "497" in this tree's CL_DISPOSITION, and the arithmetic closes
+#: ~~UNFOLDED_CL_VAULT = "a4c59794d183389cdc2088d899b330e9d2731369"~~   # its pin, struck 2026-11-03 by the F10 / CL-456 + CL-491 fold below
+UNFOLDED_CL_BASELINE = 78   # 2026-11-03 by the F10 / CL-456 + CL-491 fold (prod-49, ledger addendum 1036; left since the pin: CL-456, CL-491; arrived: CL-498, CL-499, CL-500, CL-501, CL-502, CL-503, CL-504) MEASURED with id_registry.measure_pin at vault 931fdb6 on HEAD's CL_DISPOSITION plus "456" and "491" only, and the arithmetic closes
+UNFOLDED_CL_VAULT = "931fdb6377ab2079d7594d965450f3e0f39064bd"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1887,6 +1889,8 @@ FOLDED_CL_IDS = frozenset({
     "448",    # L92 CR-AGENT-LAW-HOOKS - the sanction ladder acts on refused acts only (F121, prod-2f, 2026-10-28)
     "451",    # L92 CR-AGENT-LAW-HOOKS - both hooks write their text as UTF-8 bytes (F121, prod-2f, 2026-10-29)
     "455",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS - mc_cl216 reads the kappa store as of a pinned date (F10 / CL-455, prod-e0, 2026-10-29, option B RULED in addendum 988)
+    "456",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS - the kappa drift watch names when the re-run under 953 is due, records only (F10 / CL-456, prod-49, RULED in addendum 988)
+    "491",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS - a first-run alert baseline is released after 24 h inside a flood budget; the digest names the shelf and the registration needs (F10 / CL-491, prod-49)
     "454",    # L10 CR-GOV-READINGS - a dated note's body is never a twin of the block above it (F44 / CL-454, prod-2f, 2026-10-29)
     "458",    # L92 CR-AGENT-LAW-HOOKS - each call the shell hook raises on is one absence-counter row (F121 / CL-458, prod-2f, 2026-10-29)
     "438",    # FOLDED_DONE - the in-block ledger note writer replaces the ledger by temp and rename, never in place, and reads the write back (F98 / CL-438, prod-49, 2026-10-29)
