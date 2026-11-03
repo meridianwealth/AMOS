@@ -973,8 +973,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "9a0fbeae7379a4a624756d02f6b7c6a4a922b760"~~   # its pin, struck 2026-11-03 by the F43 / CL-482 fold below
 #: ~~UNFOLDED_CL_BASELINE = 76~~   # 2026-11-03 by the F43 / CL-482 fold (prod-c5, ledger addendum 1048; -1 +0: CL-482 folded onto L31 CR-TRUSTED-PREFIX; nothing arrived since the pin) MEASURED with tools/ratchet_pin.py at vault fd21d90 from a working copy that is repo HEAD's CL_DISPOSITION plus "482" only, and the arithmetic closes
 #: ~~UNFOLDED_CL_VAULT = "fd21d90a273d923aa2e5712372ae6cc849af4e8d"~~   # its pin, struck 2026-11-03 by the F14 / CL-487 fold below
-UNFOLDED_CL_BASELINE = 75   # 2026-11-03 by the F14 / CL-487 fold (prod-e0, ledger addendum 1049; -1 +0: CL-487 FOLDED_DONE; nothing arrived since the pin) MEASURED with id_registry.measure_pin at vault ce8b240 on repo HEAD's CL_DISPOSITION plus "487" only, and the arithmetic closes
-UNFOLDED_CL_VAULT = "ce8b240e111cafdaa73c39e9b322244bd1c960a5"
+#: ~~UNFOLDED_CL_BASELINE = 75~~   # 2026-11-03 by the F14 / CL-487 fold (prod-e0, ledger addendum 1049; -1 +0: CL-487 FOLDED_DONE; nothing arrived since the pin) MEASURED with id_registry.measure_pin at vault ce8b240 on repo HEAD's CL_DISPOSITION plus "487" only, and the arithmetic closes
+#: ~~UNFOLDED_CL_VAULT = "ce8b240e111cafdaa73c39e9b322244bd1c960a5"~~   # its pin, struck by the fold below
+UNFOLDED_CL_BASELINE = 75   # 2026-11-03 by the F16 / CL-501 fold (prod-c5, ledger addendum 1051; -1 +1: CL-501 folded onto L12 CR-FORWARD-EXPOSURE; CL-515 arrived since the pin, logged by amos-assistant) MEASURED with tools/ratchet_pin.py at vault 7d7784e from a working copy that is repo HEAD's CL_DISPOSITION plus "501" only, and the arithmetic closes
+UNFOLDED_CL_VAULT = "7d7784e877fce74bd9602fdf09e2497a3e1b311d"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1422,6 +1424,7 @@ UNFOLDED_CL_VAULT = "ce8b240e111cafdaa73c39e9b322244bd1c960a5"
 #: concurrent engineering write. If one is ever required, it is its own dated
 #: ruling and not a line edit here.
 FOLDED_CL_IDS = frozenset({
+    "501",    # L12 CR-FORWARD-EXPOSURE - an ambiguous judgement-day anchor is named with every candidate, and the history verdict is given only where they agree (F16, addendum 1051)
     "482",    # L31 CR-TRUSTED-PREFIX - T0 and T1 consume only the bars R-TB-4's record declares complete and name the exclusion on their rows (F43, addendum 1048)
     "465",    # FOLDED_DONE (no register row) - the order-race gate runs a Kraken-faithful venue and the no-echo venue at the bot's own K, CL-179's signature read KNOWN_CL179 and its gap named (F26, R-CL465-1, addendum 1039)
     "472",    # FOLDED_DONE (no register row) - the loop-stage parser folds once-bound module string constants, so a duplicate store basename resolves by its constant-named directory (F104, addendum 1032)

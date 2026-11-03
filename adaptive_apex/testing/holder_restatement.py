@@ -72,6 +72,11 @@ INCOMPLETE = "INCOMPLETE_AT_CONSUMPTION"
 RESTATED = "RESTATED"
 CAUSE_UNKNOWN = "TRUST_UNRECORDED"
 
+#: CL-501 (2026-11-03): a history `kind` that is not `fingerprint.locate`'s —
+#: the judgement day held several vintages and today's file locates to
+#: different kinds against them, so no history verdict is given.
+AMBIGUOUS_ANCHOR = "AMBIGUOUS_ANCHOR"
+
 #: How a holder's history anchor was found — the order is the order tried.
 #: JUDGED: the judged row's own `data.source` digest (F29), exact.
 #: VINTAGE_AT_JUDGEMENT: the cache vintage in force on the judgement day, by
@@ -239,17 +244,33 @@ def anchor_for(pass_row: Optional[Mapping], vintages: Sequence[Mapping], *,
     if src.get("digest"):
         rec = next((v for v in ok if v["digest"] == src["digest"]), None)
         return {"basis": "JUDGED", "on": src.get("fetched_on"),
-                "digest": src["digest"], "record": rec}
+                "digest": src["digest"], "record": rec, "ambiguous": False}
     if not ok:
         return None
     if judged_on and str(ok[0].get("fetched_on") or "") <= judged_on:
         before = [v for v in ok if str(v.get("fetched_on") or "") <= judged_on]
         rec = before[-1]
-        return {"basis": "VINTAGE_AT_JUDGEMENT", "on": rec.get("fetched_on"),
-                "digest": rec["digest"], "record": rec}
+        out = {"basis": "VINTAGE_AT_JUDGEMENT", "on": rec.get("fetched_on"),
+               "digest": rec["digest"], "record": rec, "ambiguous": False}
+        # CL-501 (F16, 2026-11-03): the ledger is at DAY resolution and the
+        # judged row carries no time, so a judgement day that held several
+        # distinct vintages names several candidates the judge may have read.
+        # `rec` stays the day's last (so an unambiguous day reads exactly as
+        # before); the candidates go on the anchor and `history_change` reads
+        # today's file against every one of them. Never guessed.
+        day = str(rec.get("fetched_on") or "")
+        seen, same = set(), []
+        for v in before:
+            if str(v.get("fetched_on") or "") == day and v["digest"] not in seen:
+                seen.add(v["digest"])
+                same.append(v)
+        if len(same) > 1:
+            out["ambiguous"] = True
+            out["candidates"] = same
+        return out
     rec = ok[0]
     return {"basis": "EARLIEST_RECORDED", "on": rec.get("fetched_on"),
-            "digest": rec["digest"], "record": rec}
+            "digest": rec["digest"], "record": rec, "ambiguous": False}
 
 
 def history_change(anchor: Optional[Mapping], current_lines: Sequence[str]
@@ -260,8 +281,26 @@ def history_change(anchor: Optional[Mapping], current_lines: Sequence[str]
     from adaptive_apex.series import fingerprint as fp
     if not anchor or not anchor.get("record"):
         return None
+    lines = list(current_lines)
     old = fp.Fingerprint.from_record(anchor["record"])
-    return fp.locate(old, list(current_lines)).as_record()
+    chosen = fp.locate(old, lines).as_record()
+    cands = anchor.get("candidates") or []
+    if len(cands) < 2:
+        return chosen
+    # CL-501: an ambiguous judgement day. Where every candidate locates today's
+    # file to the same kind, the choice made no difference and the row says
+    # so; where they disagree, the history is AMBIGUOUS_ANCHOR — every
+    # candidate's kind named, none chosen.
+    per = [{"digest": c["digest"], "observed_at": c.get("observed_at"),
+            **{k: v for k, v in fp.locate(fp.Fingerprint.from_record(c), lines)
+               .as_record().items() if k in ("kind", "changed_years")}}
+           for c in cands]
+    kinds = {p["kind"] for p in per}
+    if len(kinds) == 1:
+        return dict(chosen, anchor_candidates=per, candidates_agree=True)
+    return {"kind": AMBIGUOUS_ANCHOR, "changed_years": [],
+            "old_bars": chosen.get("old_bars"), "new_bars": chosen.get("new_bars"),
+            "anchor_candidates": per, "candidates_agree": False}
 
 
 # ---------------------------------------------------------------- the reading
@@ -287,6 +326,7 @@ def reading(*, holder: str, instrument: str, admitted_on: str,
     `cause` where `flip_causes` gave them one."""
     restated = bool(change and change.get("kind") in
                     ("BACK_ADJUSTED", "CORRECTED", "RESPANNED"))
+    ambiguous = bool(change and change.get("kind") == AMBIGUOUS_ANCHOR)
     differs = list(forward.get("differs") or [])
     vanished = list(forward.get("vanished") or [])
     if anchor is None and not forward.get("compared") and not flips:
@@ -294,6 +334,15 @@ def reading(*, holder: str, instrument: str, admitted_on: str,
                                     "bar consumed since the record began")
     elif flips or differs or vanished:
         verdict, why = DIVERGED, "the forward record is not reproduced on today's bytes"
+    elif ambiguous:
+        # CL-501: the forward half reproduces, the history half cannot be read
+        # without guessing which of the judgement day's vintages the judge saw.
+        kinds = sorted({p["kind"] for p in change.get("anchor_candidates") or []})
+        verdict, why = UNMEASURED, (
+            "the forward record reproduces; whether the history moved since the "
+            f"judgement is UNMEASURED: the judgement day held "
+            f"{len(change.get('anchor_candidates') or [])} vintages and today's "
+            f"file reads {' / '.join(kinds)} against them")
     elif restated:
         verdict, why = REPRODUCED, ("the history moved since the anchor; every "
                                     "recorded forward signal and consumed return reproduces")
@@ -320,7 +369,10 @@ def reading(*, holder: str, instrument: str, admitted_on: str,
         "anchor": None if anchor is None else {
             "basis": anchor.get("basis"), "on": anchor.get("on"),
             "digest": anchor.get("digest"),
-            "located": bool(anchor.get("record"))},
+            "located": bool(anchor.get("record")),
+            # CL-501: a judgement day with several vintages, named, never chosen.
+            "ambiguous": bool(anchor.get("ambiguous")),
+            "candidates": [c["digest"] for c in anchor.get("candidates") or []]},
         "judged_identity": ("RECORDED" if anchor and anchor.get("basis") == "JUDGED"
                             else "UNRECORDED"),
         "history": None if change is None else {

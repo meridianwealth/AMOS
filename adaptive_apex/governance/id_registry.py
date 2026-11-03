@@ -829,6 +829,11 @@ CL_DISPOSITION: dict = {
     # every holder against today's cache in shadow (`holder_restatement`),
     # never re-judged; T0's window is CL-490, a ruling.
     "480": "CR-FORWARD-EXPOSURE",
+    # CL-501 (2026-11-03, session prod-c5, F16#3, ledger addendum 1051): a
+    # judgement day that held several vintages is an AMBIGUOUS anchor; the
+    # restatement reading names every candidate and gives a history verdict
+    # only where they agree (`holder_restatement.anchor_for` / `history_change`).
+    "501": "CR-FORWARD-EXPOSURE",
     # CL-116 attaches to L12, the row that named it as open work (a): the
     # order-race classifier, fixed as its own CHECK-repair act (addendum 625).
     "116": "CR-FORWARD-EXPOSURE",

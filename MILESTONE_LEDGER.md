@@ -95017,3 +95017,36 @@ LEFTOVERS: the cause of the two live DEFECT legs is undeterminable from the reco
 
 RULINGS: R-CL490-1 (addendum 1029) applied as ruled; item (iii) RETURNS A FINDING, raised for Hussain with options (1)-(3), recommendation (1), break-tested and confirmed. None self-resolved.
 FILES: adaptive_apex/testing/t0_parity.py; scripts/mc_cl490_whole_window.py (new); tests/test_cl490_whole_window.py (new); research/R-CL490-whole-window-parity.md (new); artifacts/mc_cl490_whole_window_2026-11-03.json (new); artifacts/mc_cl490_whole_window_confirm_2026-11-03.json (new); adaptive_apex/governance/gate_report.py (NON_RECORD_SITES: the gate's one temp-copy site, read before it was declared); vault 05-build/open-items.md (CL-490's dated note, 6624b7b).
+
+## Addendum 1051 — F16 CL-501 FOLDED onto L12 `CR-FORWARD-EXPOSURE`: when the judgement day held several vintages, the restatement reading names every one as a candidate, and gives a history verdict only where they agree. On the live holders, 24 of 34 judgement-day anchors are ambiguous and 3 readings move INTACT -> UNMEASURED (session adaptive-apex-oneclick-prod-c5; 2026-11-03)
+
+**The gap (R3).** `holder_restatement.anchor_for`'s VINTAGE_AT_JUDGEMENT branch took *"rec = before[-1]"*, the day's last vintage, while the judged row carries no time. On a day with several distinct vintages the reading anchored on one the judge may never have read, and said nothing. `ANCHOR_BASES` stated the limit (*"a same-day refetch is not told apart"*); the reading never carried it.
+
+**What was built** (`adaptive_apex/testing/holder_restatement.py`):
+- The anchor carries `ambiguous` and, on such a day, `candidates`: the day's distinct vintages, ledger order. Its record stays the day's last, so an unambiguous day reads exactly as before.
+- `history_change` locates today's file against every candidate. Where all agree on the kind, the change is the status quo's, with the candidates and `candidates_agree: true` beside it. Where they disagree, the change reads `AMBIGUOUS_ANCHOR` with each candidate's kind, and the reading reads UNMEASURED for the history half, naming them. A forward divergence still reads DIVERGED.
+- The reading's anchor block names `ambiguous` and the candidates' digests. JUDGED and EARLIEST_RECORDED anchors are never ambiguous.
+
+**Gate** `scripts/mc_cl501_anchor_ambiguity.py`, pre-registered in `research/R-CL501-ambiguous-judgement-anchor.md` §0. GREEN: 3 seeds, 400 worlds a seed, 3 of 3 plants RED, hermetic.
+- The new reading is never wrong against the vintage the judge actually read (K1). The status quo was wrong in 78, 82 and 95 worlds.
+- Single-vintage readings are identical (K2), the agreeing multi-vintage verdicts are the status quo's (K3), and the forward block is untouched (K4).
+- Record `artifacts/mc_cl501_anchor_ambiguity_2026-11-03.json`.
+
+**Live** (`measure(write=False)`, read-only, with and without the candidates).
+- 47 holders: 13 EARLIEST_RECORDED and 34 VINTAGE_AT_JUDGEMENT. 24 of the 34 are ambiguous, and in 21 of those the candidates agree.
+- 3 move INTACT -> UNMEASURED: HOLD-TJX.US-1d and HOLD-ASML.AS-1d (CORRECTED against one candidate, EXTENDED against the other) and HOLD-005930.KO-1d (BACK_ADJUSTED / EXTENDED).
+
+**Research**, graded in the note: A, Manski's partial identification (report the set the data are consistent with). B, this estate's "where the data cannot tell two states apart, hold". C, arguing the other way: the last-of-day convention, which K3 keeps exactly where it is right.
+
+**Tests.**
+- `tests/test_cl501_anchor_ambiguity.py`: 9 collected, 9 passed.
+- `tests/test_f16_holder_restatement.py`: 21 collected, 21 passed.
+- Full suite: over the combined CL-490 + CL-501 tree (parallel): 11,554 collected, 11,543 passed, 3 failed, 8 skipped, 0 errors. The three were red before both builds too (`tests/test_band_bound_is_declared.py`, `tests/test_health_nightly_smoke.py`, `tests/test_r24_proposal_legs.py`). The run caught one regression of this build: `research/R-CL501-ambiguous-judgement-anchor.md` carried its Agreement line mid-paragraph, so the nonconforming-note count read 11 against the 10 before it. The line was moved to start its own paragraph, wording unchanged, and the count reads 10 again. `tools/known_failures.py` declares none.
+
+**Commits:** vault 7d7784e (CL-501's Status cell). Ratchet 75 -> 75 at vault 7d7784e (`tools/ratchet_pin.py`: left CL-501; arrived CL-515, logged by amos-assistant).
+
+LEFTOVERS: an ambiguous history stays UNMEASURED for that holder for good, because the record cannot say which vintage the judge read — `LIMIT — rows written after CL-484's fold anchor JUDGED and are unaffected`
+LEFTOVERS: the reading decides nothing — `LIMIT — by ruling, R-CL480-1`
+
+RULINGS: none self-resolved; CL-501 reads "Needs a ruling: no". Built within R-CL480-2 (addendum 1023), whose anchor rule is unchanged.
+FILES: adaptive_apex/testing/holder_restatement.py; scripts/mc_cl501_anchor_ambiguity.py (new); tests/test_cl501_anchor_ambiguity.py (new); research/R-CL501-ambiguous-judgement-anchor.md (new); artifacts/mc_cl501_anchor_ambiguity_2026-11-03.json (new); adaptive_apex/governance/id_registry.py ("501"); tests/test_one_register.py (FOLDED_CL_IDS and the ratchet pin); vault 05-build/open-items.md (CL-501's Status cell, 7d7784e).

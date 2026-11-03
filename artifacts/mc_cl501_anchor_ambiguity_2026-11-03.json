@@ -1,0 +1,134 @@
+{
+  "K6_hermetic": true,
+  "gate": "mc_cl501_anchor_ambiguity",
+  "plants": {
+    "Q1": {
+      "counts": {
+        "b0_wrong": 78,
+        "b1_unmeasured_multi": 0,
+        "b1_wrong": 78,
+        "k2_fail": 0,
+        "k3_fail": 0,
+        "k4_fail": 0,
+        "multi": 240,
+        "multi_agree": 240,
+        "single": 160,
+        "unmeasured_share_of_multi": 0.0,
+        "worlds": 400
+      },
+      "red": true,
+      "target": "K1"
+    },
+    "Q2": {
+      "counts": {
+        "b0_wrong": 70,
+        "b1_unmeasured_multi": 0,
+        "b1_wrong": 70,
+        "k2_fail": 0,
+        "k3_fail": 0,
+        "k4_fail": 0,
+        "multi": 240,
+        "multi_agree": 240,
+        "single": 160,
+        "unmeasured_share_of_multi": 0.0,
+        "worlds": 400
+      },
+      "red": true,
+      "target": "K1"
+    },
+    "Q3": {
+      "counts": {
+        "b0_wrong": 78,
+        "b1_unmeasured_multi": 0,
+        "b1_wrong": 78,
+        "k2_fail": 0,
+        "k3_fail": 0,
+        "k4_fail": 0,
+        "multi": 240,
+        "multi_agree": 240,
+        "single": 160,
+        "unmeasured_share_of_multi": 0.0,
+        "worlds": 400
+      },
+      "red": true,
+      "target": "K1"
+    }
+  },
+  "runs": [
+    {
+      "counts": {
+        "b0_wrong": 78,
+        "b1_unmeasured_multi": 156,
+        "b1_wrong": 0,
+        "k2_fail": 0,
+        "k3_fail": 0,
+        "k4_fail": 0,
+        "multi": 240,
+        "multi_agree": 84,
+        "single": 160,
+        "unmeasured_share_of_multi": 0.65,
+        "worlds": 400
+      },
+      "invariants": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "seed": 11
+    },
+    {
+      "counts": {
+        "b0_wrong": 82,
+        "b1_unmeasured_multi": 159,
+        "b1_wrong": 0,
+        "k2_fail": 0,
+        "k3_fail": 0,
+        "k4_fail": 0,
+        "multi": 253,
+        "multi_agree": 94,
+        "single": 147,
+        "unmeasured_share_of_multi": 0.6284584980237155,
+        "worlds": 400
+      },
+      "invariants": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "seed": 501
+    },
+    {
+      "counts": {
+        "b0_wrong": 95,
+        "b1_unmeasured_multi": 161,
+        "b1_wrong": 0,
+        "k2_fail": 0,
+        "k3_fail": 0,
+        "k4_fail": 0,
+        "multi": 254,
+        "multi_agree": 93,
+        "single": 146,
+        "unmeasured_share_of_multi": 0.6338582677165354,
+        "worlds": 400
+      },
+      "invariants": {
+        "K1": true,
+        "K2": true,
+        "K3": true,
+        "K4": true,
+        "K5": true
+      },
+      "seed": 20261103
+    }
+  ],
+  "seeds": [
+    11,
+    501,
+    20261103
+  ],
+  "verdict": "GREEN \u2014 3 seed(s), 3 plant(s) run"
+}
