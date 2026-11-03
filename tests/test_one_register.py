@@ -971,8 +971,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "f173546af91aa5e72a31ae801238501fa6f11a6d"~~   # its pin, struck 2026-11-03 by the F10 / CL-503 fold below
 #: ~~UNFOLDED_CL_BASELINE = 77~~   # 2026-11-03 by the F10 / CL-503 fold (prod-49, dated note under ledger addendum 1036; left since the pin: CL-503; arrived: CL-508, CL-509, CL-510, CL-511, CL-512, CL-513, CL-514) MEASURED with id_registry.measure_pin at vault 9a0fbea on HEAD's CL_DISPOSITION plus "503" only, and the arithmetic closes
 #: ~~UNFOLDED_CL_VAULT = "9a0fbeae7379a4a624756d02f6b7c6a4a922b760"~~   # its pin, struck 2026-11-03 by the F43 / CL-482 fold below
-UNFOLDED_CL_BASELINE = 76   # 2026-11-03 by the F43 / CL-482 fold (prod-c5, ledger addendum 1048; -1 +0: CL-482 folded onto L31 CR-TRUSTED-PREFIX; nothing arrived since the pin) MEASURED with tools/ratchet_pin.py at vault fd21d90 from a working copy that is repo HEAD's CL_DISPOSITION plus "482" only, and the arithmetic closes
-UNFOLDED_CL_VAULT = "fd21d90a273d923aa2e5712372ae6cc849af4e8d"
+#: ~~UNFOLDED_CL_BASELINE = 76~~   # 2026-11-03 by the F43 / CL-482 fold (prod-c5, ledger addendum 1048; -1 +0: CL-482 folded onto L31 CR-TRUSTED-PREFIX; nothing arrived since the pin) MEASURED with tools/ratchet_pin.py at vault fd21d90 from a working copy that is repo HEAD's CL_DISPOSITION plus "482" only, and the arithmetic closes
+#: ~~UNFOLDED_CL_VAULT = "fd21d90a273d923aa2e5712372ae6cc849af4e8d"~~   # its pin, struck 2026-11-03 by the F14 / CL-487 fold below
+UNFOLDED_CL_BASELINE = 75   # 2026-11-03 by the F14 / CL-487 fold (prod-e0, ledger addendum 1049; -1 +0: CL-487 FOLDED_DONE; nothing arrived since the pin) MEASURED with id_registry.measure_pin at vault ce8b240 on repo HEAD's CL_DISPOSITION plus "487" only, and the arithmetic closes
+UNFOLDED_CL_VAULT = "ce8b240e111cafdaa73c39e9b322244bd1c960a5"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1880,6 +1882,7 @@ FOLDED_CL_IDS = frozenset({
     "498",    # F35 DONE (no register row) - a row asked under a standing ruling is listed, report-only (prod-e0, addendum 1038)
     "499",    # F35 DONE (no register row) - a conditional ruling in a no cell is watched; the door names the form (prod-e0, addendum 1038)
     "500",    # F35 DONE (no register row) - the writer refuses a deferring ruling whole; one recorded whole is listed (prod-e0, addendum 1038)
+    "487",    # F14 DONE (no register row) - which bar a daily OHLC row describes is read per quarter, and the range estimators read the rebuilt bars (prod-e0, addendum 1049)
     "406",    # L85 CR-ADOPT-AUTHORITY - the adopt authority reads negation through the clause reader alone; its own _NEG guard is gone (F109, prod-c5, 5621ae8)
     "407",    # L85 CR-ADOPT-AUTHORITY - the commit-prefix test's near-miss differs from the commit in its first digit whatever that digit is (F109, prod-c5, 5621ae8)
     "410",    # L88 CR-SERIES-CLOCK - a daily file's clock is read per quarter at the ruled close, and align relabels confirmed offsets (F14, prod-8a)

@@ -2189,6 +2189,10 @@ CL_DISPOSITION: dict = {
     "498": FOLDED_DONE,
     "499": FOLDED_DONE,
     "500": FOLDED_DONE,
+    # F14 (2026-11-03, prod-e0, addendum 1049): CL-487 FIXED - the CLOSE, not the open, sits a day off
+    # its row on the crosses from 2010Q4; `series/bar_clock.py` reads which bar a daily OHLC row
+    # describes, per quarter, and the AR and EDGE CSV readers estimate on the bars it rebuilds
+    "487": FOLDED_DONE,
     # F109 (2026-10-27, prod-c5): CL-406 FIXED - the adopt authority reads negation through the
     # clause reader alone, its own _NEG guard removed; CL-407 FIXED - the commit-prefix test's
     # near-miss differs in its first digit whatever that digit is (5621ae8)
