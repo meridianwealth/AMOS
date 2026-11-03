@@ -1391,6 +1391,11 @@ FAULT_CLASS: Dict[str, str] = {
     # a gate's registered proof and the live labeller it gates disagree (F65:
     # F59's gate after F60)
     "CL-516": "K05",
+    # no instance to plant: there is no sub-day family whose absence a plant
+    # could fire, and the delay measurer (F63) is built and reads
+    # WAITS_ON_EXECUTION honestly; the gap is a design absence the owner
+    # named, the sub-day half of CL-473's frequency gap
+    "CL-517": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
