@@ -1385,6 +1385,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-501": "K06",
     # a hold verdict cannot be placed in its run or in time from the record
     "CL-502": "K06",
+    # the wait is measured (`slot_wait_s`) and written only after it ends, so
+    # during the only time it matters the measurement is read by nobody
+    "CL-515": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
