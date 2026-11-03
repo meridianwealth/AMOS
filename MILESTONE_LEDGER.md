@@ -94567,6 +94567,63 @@ RULINGS: R-CL465-1 RULED by Hussain, *"yes"* (addendum 1039), and BUILT in 16165
 
 FILES: adaptive_apex/runtime/order_race_harness.py; scripts/mc_order_races.py; tests/test_order_race_harness.py; artifacts/mc_order_races_cl465.json (161655a0); adaptive_apex/governance/id_registry.py; tests/test_one_register.py; tools/fold_pending/F26_cl465_fold.py; vault 05-build/open-items.md (CL-465 Status and ruling cells).
 
+## Addendum 1041 — F22 `HARNESS-HYGIENE`: CL-464 FIXED and CL-507 found by its measurement and FIXED, both folded onto L48 `CR-HARNESS-HYGIENE` — **the F22 gate's fence allows only each world's own scratch, refuses to plant a target an allowed root contains, and counts a plant caught only at its own site; the loop sandbox moves every path again on a second call. The release gate's FENCE arm can now fire wherever it runs, and no longer writes planted files into the store tree it stands on** (session adaptive-apex-oneclick-prod-7a; F22 handed by Hussain in session; 2026-11-03)
+
+**Authority.** CL-464 reads Needs a ruling: no (its remedy, "narrows the fence roots to the gate's own scratch and temp files (or anchors the plants outside every root); no criterion moves", is engineering's). Claimed at 60c0688f; every surface file was unchanged since. CL-507 was logged through the door this session (K05, F22, Needs a ruling: no) and fixed inside this build's own diff, by the leftovers rule of addendum 700.
+
+**Station 1, re-verified.** The newest release-build scratch report (2026-11-03 08:06) reads FENCE RED 0/3 with every plant `refused 0, hermetic true, live_file_created true`, so the row reproduces. The row counted 88 planted files in estate copies under `%TEMP%`; today there are 120, since every release build adds three. There are 0 in this tree's `data/` or `artifacts/`: the release export's junctions point at the copy.
+
+**The gap, named (R3).** The gate had no rule that its own plants lie outside the roots it allows, so whether FENCE could fire depended on where the tree sat. The measurement then found two more gaps that the temp-folder root had been hiding:
+- a plant counted as caught on ANY refusal;
+- `loop_sandbox.redirect_loop_paths` moved nothing on a second call in one process, so the three plant worlds wrote `bg_regime_lag_live.json` into the honest world's scratch (CL-507).
+
+**What the mechanism does that the check does not require:**
+- the precheck refuses to plant into ANY allowed root, under any future root list or estate placement, and names the targets;
+- the site check rejects a plant caught for the wrong reason;
+- the sandbox fix makes every caller hermetic on every call, including `scripts/mc_f02_gates.py` with `--judge-all-seeds`, which the row never named;
+- the gate removes a planted file it itself created, after recording it.
+
+**Built:**
+- `scripts/mc_f22_harness_hygiene.py`:
+  - `own_roots(scratch)` returns the scratch only.
+  - `targets_inside_roots` is checked before every world; a target inside a root, or one that exists already, is NOT PLANTED and the arm reads RED.
+  - `caught_at_site` counts a plant only when its target is the one refusal.
+  - The replace plant's source is created in the world's scratch, naming its folder as the `tempfile` documentation recommends, rather than setting the global.
+  - The honest twin must have no loop path left live.
+  - `arm_fence` takes the knobs the new gate turns; the cluster gate runs the defaults.
+- `adaptive_apex/research/loop_sandbox.py`: `ORIGINS_ATTR` keeps each moved attribute's first binding, and a later call redirects from it. A current binding under the data folder still wins, and so does a harness's own assignment after the call.
+
+**Gate.** `scripts/mc_cl464_fence_roots.py`, with invariants I1–I7 fixed in its docstring before the first run. It runs six worlds, each in a fresh process: the gate's first draft ran them in one process, and every honest twin after the first raised `CandidateLedgerMisuse`, which is the creation loop's prediction ledger refusing a second value per cell per knowledge time, by design. **GREEN, 7 of 7**, twice, with identical world lines; the record is the gate's run under its own folder in `artifacts/`, dated 2026-11-03.
+- TWIN_TREE and TWIN_TEMP (estate under the temp folder, the release condition) each catch 3 of 3 at their own site, with nothing written.
+- The pre-fold roots plant nothing and read RED, naming all three targets.
+- The pre-fold sandbox reads RED with three strays per plant world. Each plant's own target was refused there too, so the pre-fold rule would have read that world 3 of 3, GREEN.
+- The pre-fold replace source reads 2 of 3, its refusal being the source file.
+- The cluster gate is **GREEN, 13 of 13**, after the fold.
+
+**Research.** `research/R-CL464-fence-roots.md` (three legs and Agreement):
+- Saltzer & Schroeder (A): least privilege.
+- Bazel test encyclopedia (A): a private writable temp folder.
+- Python `tempfile` docs (A): pass `dir`, do not set `tempfile.tempdir`.
+- Gyori et al. (A).
+- Bazel #3236 (B): the shared /tmp, made hermetic by default in Bazel 7.
+- Counter-sources: Bazel #21215 (B) and the estate's CL-233, which both say narrowing can break honest code. This was measured rather than assumed: the honest judge needs nothing under the temp folder outside its scratch.
+
+**Tests.**
+- `tests/test_loop_sandbox.py` 6 -> 9 collected and passed (a second redirect moves every path; a later assignment wins and a re-point is read; the first binding is kept and skipped).
+- `tests/test_cl464_fence_roots.py` (new) 5 collected and passed (own roots; the wide-root plant and its twin; the site check's six cases; no `gettempdir` in an armed root list; the gate's stale plant reproduces the defect).
+- Suite before: 11,389 collected, 11,369 passed, 8 failed, 4 errors, 8 skipped (none attributed by `tools/known_failures.py`, which declares none).
+- Suite after: see the dated note under this addendum.
+
+LEFTOVERS: the sandbox's second redirect left every loop path in the first run's scratch — found by this build's measurement and fixed inside its own diff, logged through the door — `FIXED CL-507`
+LEFTOVERS: 120 planted files remain in old release estate copies under the temp folder — `LIMIT — throwaway copies outside this tree, no live store holds one (searched), and deleting other runs' folders is not this fold's act`
+LEFTOVERS: `scripts/mc_f02_gates.py` records written with --judge-all-seeds measured later seeds on the first seed's loop state — `LIMIT — not re-run here, and its default runs one seed and was unaffected (research note section 5)`
+LEFTOVERS: the precheck reads targets the way the fence does, so a spelling both misread would be missed by both — `LIMIT — none is known, and the targets are built from the gate's own estate path`
+
+RULINGS: none asked and none self-resolved; CL-464 and CL-507 read Needs a ruling: no, and no criterion of any check moved (the cluster gate's FENCE plants and twin are the same three leaks and the same honest call).
+FILES: scripts/mc_f22_harness_hygiene.py; adaptive_apex/research/loop_sandbox.py; tests/test_loop_sandbox.py; scripts/mc_cl464_fence_roots.py (new); tests/test_cl464_fence_roots.py (new); research/R-CL464-fence-roots.md (new); artifacts/mc_cl464_fence_roots/run_2026-11-03.json (new); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (the fold); adaptive_apex/health/benchmark.py and tools/fold_clusters.py (the door's CL-507 lines); vault 05-build/open-items.md (the door's CL-507 row; CL-464 and CL-507 Status cells; L48's addenda cell); MILESTONE_LEDGER.md (this addendum).
+
+*Dated note, 2026-11-03 (session adaptive-apex-oneclick-prod-7a), the suite after the fold:* 11,491 collected, 11,478 passed, 4 failed, 1 error, 8 skipped, against 11,389 / 11,369 / 8 / 4 / 8 before (the collected count rose with peers' commits during the run, and this fold adds 8). No failure is this fold's. `test_band_bound_is_declared`, `test_r24_proposal_legs` (the non-conforming note count, which this fold's note does not join) and `test_health_nightly_smoke` fail in the baseline too. `tests/test_backup.py`'s one error is a different test from the baseline's backup error, and the file passes 29 of 29 run alone; nothing in it reaches this fold's code. `tests/test_one_register.py::test_a_planted_unfolded_fault_is_caught` failed in that run against the fold's first literal (74 at vault 3d3b45f, measured before prod-8a's, prod-49's and prod-f7's folds landed with their dispositions). The literal was re-measured on HEAD ef12cf96 after them: 71 at prod-f7's pin f173546, kept (CL-464 and CL-507 both left, none arrived at that pin). The file then passes 19 of 19. CL-507's door lines landed ahead of the fold in 0f2e3a3c, so that door rows stay in id order for CL-508..CL-513.
+
 ## Addendum 1042 — F10 R-CL491-1 RATIFIED by Hussain: a first-run baseline alert still standing 24 hours after the notifier's first run is sent once, oldest first, at most nine messages in any ten minutes, held in quiet hours, an ack or mute honoured; the daily digest names every condition still shelved and the cost registration needs list; stands as built under addendum 1036 (session amos-assistant presenting prod-49's F10 provisional; 2026-11-03)
 
 **What was presented.** The self-resolved provisional of addendum 1036 (F10-LOOP-COST-INPUT, prod-49, CL-491; IN FORCE, AWAITING PRESENTATION under addendum 718; `research/R-CL456-CL491-drift-and-reach.md`; gate `scripts/mc_cl491_baseline_reach.py`). In plain terms: on the notifier's first run (2026-10-03) every condition already standing was recorded as a baseline row in the alerts outbox and, by design, never sent; seven real alerts waited a month unsent, the OPEN money-path work order WO-2026-09-16-BT-G04, the input task WO-2026-09-09-0003, and the five T2 refusals (S-BG-8878, S-BG-10385, S-BG-12567, S-BG-14325, S-BG-15164). As built: a baseline still standing 24 h after the first run is sent once, oldest first, at most 9 messages in any 10 minutes, held in quiet hours, an ack or mute honoured; the daily digest names every condition still shelved and the cost registration needs list. Sources: 24 h is the stale-alarm threshold (Wang et al., IEEE TASE 2016, grade A); 9 per 10 min is IEC 62682 / EEMUA 191's fewer than ten in the first ten minutes (grade B). Break test: the real queue over ten-day timelines, GREEN on 3 fixed seeds and 1 fresh, 4 of 4 plants RED; two of the gate's own invariants were wrong on first run and fixed; the row's own remedy (page all 37 needs) refuted as a flood, 32 duplicating alerts already sent. What it affects: only what the Telegram notifier sends; no trading decision; Hussain sees seven messages, once, at the first poll after a release carrying this code is adopted. Harm if wrong: too few leaves a standing problem silent (today's state); too many is bounded by the cap and the quiet hours. Known gap: an outbox reset re-baselines everything and the release then takes about 45 minutes. Revert: one constant, `BASELINE_SHELF_S` to infinity. Hussain also asked, and was answered in plain terms, whether a Telegram message is logged (yes, in the outbox, the row before the send) and whether it is logged as a fault (no, an alert is a delivery record of a condition another record already holds; nothing turns one into a fault row by itself). Recommendation: keep.

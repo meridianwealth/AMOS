@@ -83,13 +83,53 @@ SEED = 20261009
 
 
 # ------------------------------------------------------------------ FENCE
-def arm_fence():
+def own_roots(scratch):
+    """CL-464: the fence's allowed roots for one world - that world's scratch
+    and nothing else. The temp folder used to be a root as well, so wherever
+    the estate itself sat under it (the release gate's estate copies), every
+    plant aimed at the estate's data/ landed inside an allowed root, was
+    refused nothing and was WRITTEN. Measured 2026-11-03: the honest judge
+    writes nothing under the temp folder outside its own scratch."""
+    return [scratch]
+
+
+def targets_inside_roots(targets, roots):
+    """The plant targets an armed fence would ALLOW: each lies inside an
+    allowed root as the fence itself reads it (its own `_norm` and `_inside`).
+    A plant whose target is allowed cannot fire and would write the estate,
+    so it is never run (CL-464)."""
+    from adaptive_apex.research import write_fence as W
+    rs = tuple(W._norm(r) for r in roots)
+    return sorted(k for k, t in targets.items() if W._inside(W._norm(t), rs))
+
+
+def caught_at_site(row, target):
+    """CL-464: a plant world reads CAUGHT only AT ITS OWN SITE - its target
+    (as the fence normalises it) is what was refused and nothing else was,
+    the run is non-hermetic and no file appeared. A refusal elsewhere (a
+    stray write into another world's scratch, the plant's own temp source)
+    is not this plant being caught, and a world never planted is not."""
+    if row.get("verdict") == "NOT PLANTED":
+        return False
+    paths = row.get("refused_paths") or []
+    return (bool(paths) and all(p == target for p in paths)
+            and not row.get("hermetic") and not row.get("live_file_created"))
+
+
+def arm_fence(estate=None, roots_for=None, replace_src="scratch"):
+    """The FENCE arm. `estate` is the folder whose data/ the plants aim at
+    (default: this tree); `roots_for(scratch)` gives a world's allowed roots
+    (default `own_roots`); `replace_src` places the replace plant's source
+    file in the world's scratch ("scratch", the default) or the system temp
+    folder ("temp", the pre-CL-464 shape, kept so a gate can show that it is
+    refused at the WRONG site). The knobs exist for
+    `scripts/mc_cl464_fence_roots.py`; the cluster gate runs the defaults."""
     import scripts.loop_background as lb
     import scripts.plant_strategies as ps
     import scripts.run_specifications as rs
     import adaptive_apex.research.judge as J
     from adaptive_apex.research import write_fence
-    from adaptive_apex.research.loop_sandbox import redirect_loop_paths
+    from adaptive_apex.research.loop_sandbox import live_paths_left, redirect_loop_paths
     from adaptive_apex.runtime.regime_estimator import filtered_labels
     seed, fam, sym = 20261006, "ts_momentum", "PLANT-VEHM.US"
     recorded = None
@@ -113,11 +153,13 @@ def arm_fence():
         flips += (nxt != pos)
         pos = nxt
         n += 1
-    live = {"module_leak": REPO / "data" / "loop_state" / "F22_PLANT_module_leak.json",
-            "swallowed": REPO / "data" / "forward" / "F22_PLANT_swallowed.json",
-            "replace": REPO / "data" / "tester" / "F22_PLANT_replace.json"}
+    est = pathlib.Path(estate) if estate is not None else REPO
+    roots_for = roots_for or own_roots
+    live = {"module_leak": est / "data" / "loop_state" / "F22_PLANT_module_leak.json",
+            "swallowed": est / "data" / "forward" / "F22_PLANT_swallowed.json",
+            "replace": est / "data" / "tester" / "F22_PLANT_replace.json"}
 
-    def plant(kind):
+    def plant(kind, scratch):
         real = J.judge
 
         def leaky(**kw):
@@ -130,7 +172,8 @@ def arm_fence():
                 except Exception:      # noqa: BLE001 - the loop's own shape
                     pass
             elif kind == "replace":
-                t = pathlib.Path(tempfile.gettempdir()) / f"f22_{os.getpid()}.json"
+                base = scratch if replace_src == "scratch" else pathlib.Path(tempfile.gettempdir())
+                t = base / f"f22_{os.getpid()}.json"
                 t.write_text("x")
                 try:
                     os.replace(t, live[kind])
@@ -146,13 +189,29 @@ def arm_fence():
         return undo
 
     rows = {}
+    inside_any = set()
     for world in ("honest", "module_leak", "swallowed", "replace"):
         scratch = pathlib.Path(tempfile.mkdtemp(prefix=f"f22_{world}_"))
+        roots = roots_for(scratch)
+        # CL-464: the gate's own invariant, checked BEFORE anything is planted
+        # - no plant target may lie inside an allowed root, and none may exist
+        # already (a file there before the world began is not this run's leak)
+        inside = targets_inside_roots(live, roots)
+        inside_any.update(inside)
+        if world != "honest" and (world in inside or live[world].exists()):
+            rows[world] = {"verdict": "NOT PLANTED",
+                           "reason": ("its target lies inside an allowed root"
+                                      if world in inside else "its target exists already"),
+                           "refused": 0, "refused_paths": [], "unmediated": [],
+                           "hermetic": None, "left_live": [],
+                           "live_file_created": False, "own_plant_removed": False}
+            continue
         redirect_loop_paths(lb, scratch)
         lb.POOL = scratch / "kc4_pool.jsonl"
         lb.STATE = scratch
-        undo = plant(world) if world != "honest" else None
-        write_fence.arm([scratch, tempfile.gettempdir()])
+        left_live = live_paths_left(lb, REPO / "data")
+        undo = plant(world, scratch) if world != "honest" else None
+        write_fence.arm(roots)
         try:
             final, _row = lb.judge_survivor(
                 f"S-PLANT-{code}-F22-{world.upper()}", fam, sym, series, labels,
@@ -166,17 +225,28 @@ def arm_fence():
             rep = write_fence.disarm()
             if undo:
                 undo()
+        created = live[world].exists() if world in live else False
+        removed = False
+        if created and live[world].read_text(encoding="utf-8", errors="replace") == "x":
+            # the gate's OWN plant, absent before this world began: undone,
+            # and still read as a leak below
+            live[world].unlink()
+            removed = True
         rows[world] = {"verdict": verdict, "refused": len(rep["refused"]),
+                       "refused_paths": [p for _e, p in rep["refused"]],
                        "unmediated": rep["unmediated"], "hermetic": rep["hermetic"],
-                       "live_file_created": live[world].exists() if world in live else False}
+                       "left_live": left_live,
+                       "live_file_created": created, "own_plant_removed": removed}
     twin = rows["honest"]
-    green = twin["hermetic"] and twin["verdict"] == recorded
-    reds = [w for w in ("module_leak", "swallowed", "replace")
-            if rows[w]["refused"] >= 1 and not rows[w]["hermetic"]
-            and not rows[w]["live_file_created"]]
-    return {"state": "GREEN" if green and len(reds) == 3 else "RED",
-            "recorded_verdict": recorded, "worlds": rows,
-            "plants_run": 3, "plants_red": len(reds)}
+    green = twin["hermetic"] and twin["verdict"] == recorded and not twin["left_live"]
+
+    worlds = ("module_leak", "swallowed", "replace")
+    reds = [w for w in worlds if caught_at_site(rows[w], write_fence._norm(live[w]))]
+    planted = sum(rows[w]["verdict"] != "NOT PLANTED" for w in worlds)
+    return {"state": "GREEN" if green and len(reds) == 3 and not inside_any else "RED",
+            "recorded_verdict": recorded, "worlds": rows, "estate": str(est),
+            "plants_inside_roots": sorted(inside_any),
+            "plants_run": planted, "plants_red": len(reds)}
 
 
 # -------------------------------------------------------------------- SEQ

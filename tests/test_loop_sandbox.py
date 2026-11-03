@@ -92,3 +92,44 @@ def test_no_live_file_is_copied_into_the_scratch(tmp_path):
     redirect_loop_paths(mod, tmp_path / "scratch")
     assert not Path(mod.DIALS).exists()          # hermetic: measured afresh, never inherited
     assert (live / "bg_regime_dials.json").read_text(encoding="utf-8") == '{"24-7": 3.0}'
+
+
+# ---- CL-464 (F22, 2026-11-03; research/R-CL464-fence-roots.md): a SECOND
+# redirect in one process moves every path into ITS scratch, never leaving one
+# in the first run's.
+
+def test_a_second_redirect_moves_every_path_into_the_second_scratch(tmp_path):
+    mod, repo = _fake_loop(tmp_path)
+    first, second = tmp_path / "first", tmp_path / "second"
+    redirect_loop_paths(mod, first)
+    moved = redirect_loop_paths(mod, second)
+    # the plant: before CL-464 the second call moved NOTHING (every path was
+    # already outside the data folder), so LIVE_LAG stayed in `first`
+    assert set(moved) == {"POOL", "STATE", "PROGRESS", "LIVE_LAG", "AS_TEXT", "CACHE"}
+    assert mod.LIVE_LAG == second / "loop_state" / "bg_regime_lag_live.json"
+    assert mod.AS_TEXT == str(second / "loop_state" / "bg_dials.json")
+    assert moved["LIVE_LAG"][0] == str(first / "loop_state" / "bg_regime_lag_live.json")
+    assert live_paths_left(mod, repo / "data") == []
+    assert mod.CODE == repo / "scripts" / "x.py" and mod.NUMBER == 504
+
+
+def test_a_harness_assignment_after_the_redirect_still_wins_and_a_repoint_is_read(tmp_path):
+    mod, repo = _fake_loop(tmp_path)
+    redirect_loop_paths(mod, tmp_path / "first")
+    mod.POOL = tmp_path / "own" / "pool.jsonl"            # the harness's own choice
+    assert mod.POOL == tmp_path / "own" / "pool.jsonl"
+    # a caller that re-points a path under ANOTHER data folder and redirects
+    # from that folder is read from its current binding, not the first one
+    other = tmp_path / "other_repo" / "data"
+    mod.STATE = other / "loop_state"
+    moved = redirect_loop_paths(mod, tmp_path / "third", data_root=other)
+    assert moved == {"STATE": (str(other / "loop_state"), str(tmp_path / "third" / "loop_state"))}
+
+
+def test_the_first_binding_is_kept_on_the_module_and_skipped_as_a_path(tmp_path):
+    from adaptive_apex.research.loop_sandbox import ORIGINS_ATTR
+    mod, repo = _fake_loop(tmp_path)
+    redirect_loop_paths(mod, tmp_path / "first")
+    origins = getattr(mod, ORIGINS_ATTR)
+    assert origins["LIVE_LAG"] == repo / "data" / "loop_state" / "bg_regime_lag_live.json"
+    assert ORIGINS_ATTR.startswith("__")                # never itself redirected

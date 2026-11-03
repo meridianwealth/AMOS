@@ -38,6 +38,10 @@ import os
 from pathlib import Path
 from typing import Dict, List, Tuple
 
+#: The module attribute holding each moved attribute's FIRST binding (CL-464).
+#: Dunder-named, so `redirect_loop_paths` and `live_paths_left` skip it.
+ORIGINS_ATTR = "__loop_sandbox_origins__"
+
 
 def _as_path(value) -> Path | None:
     if isinstance(value, Path):
@@ -70,13 +74,30 @@ def redirect_loop_paths(module, scratch, data_root=None
             raise ValueError("the loop module names no REPO and no data_root was given")
         data_root = Path(repo) / "data"
     data_root = Path(data_root)
+    # CL-464 (F22, 2026-11-03): a SECOND call in one process used to find
+    # every path the first call moved already OUTSIDE the data folder, move
+    # none of them, and leave them in the FIRST scratch — so the second run's
+    # loop wrote into the first run's scratch (measured: the F22 gate's three
+    # plant worlds wrote `bg_regime_lag_live.json` into its honest world's
+    # scratch; `scripts/mc_f02_gates.py` judges several seeds in one process).
+    # The first binding of each moved attribute is kept on the module, and a
+    # later call redirects from it, so every call moves every path the loop
+    # binds into ITS scratch. A harness's own assignment after the call still
+    # wins, exactly as before.
+    origins: Dict[str, object] = vars(module).setdefault(ORIGINS_ATTR, {})
     moved: Dict[str, Tuple[str, str]] = {}
-    for name, value in list(vars(module).items()):
+    for name, current in list(vars(module).items()):
         if name.startswith("__"):
             continue
+        # the CURRENT binding when it is itself under the data folder (a
+        # first call, or a caller that re-pointed it there), else the first
+        # binding this module recorded
+        now = _as_path(current)
+        value = current if now is not None and _under(now, data_root) else origins.get(name, current)
         path = _as_path(value)
         if path is None or not _under(path, data_root):
             continue
+        origins.setdefault(name, value)
         rel = path.resolve().relative_to(data_root.resolve())
         target = scratch / rel
         # I49 (2026-10-05): the scratch mirrors the data folder's LAYOUT, never
@@ -87,7 +108,7 @@ def redirect_loop_paths(module, scratch, data_root=None
         # is harmless); any other gets its parent.
         (target if not target.suffix else target.parent).mkdir(parents=True, exist_ok=True)
         setattr(module, name, target if isinstance(value, Path) else str(target))
-        moved[name] = (str(value), str(target))
+        moved[name] = (str(current), str(target))
     return moved
 
 

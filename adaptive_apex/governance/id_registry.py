@@ -2041,6 +2041,13 @@ CL_DISPOSITION: dict = {
     "506": "CR-COST-KNOWLEDGE-AND-BOUNDS",
     "454": "CR-GOV-READINGS",
     "458": "CR-AGENT-LAW-HOOKS",
+    # F22 eleventh fold (2026-11-03, prod-7a, addendum 1041): CL-464 FIXED - the
+    # gate's fence allows only each world's own scratch, refuses to plant a
+    # target an allowed root contains, and counts a plant caught at its own
+    # site; CL-507 FIXED - the loop sandbox redirects from each path's first
+    # binding, so a second call moves every path into its own scratch
+    "464": "CR-HARNESS-HYGIENE",
+    "507": "CR-HARNESS-HYGIENE",
     # F105 MONEY-PATH-ROOT-ANCHOR (2026-10-23, prod-8a, addendum 865): the
     # money path's singletons resolve under the code's own live root, an order
     # goes out only from the machine's registered live root, paper is its own
