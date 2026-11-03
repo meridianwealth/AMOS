@@ -95100,3 +95100,5 @@ LEFTOVERS: J3, the sequencing premise of 1029, is UNMEASURED by 1050's gate — 
 
 RULINGS: built as R-CL490-2 was ruled (addendum 1052, Hussain, "yes"); none self-resolved.
 FILES: adaptive_apex/testing/t0_parity.py; scripts/t0_parity_run.py; tests/test_cl490_whole_window.py; tests/test_t0_parity_lesson_identity.py; tests/test_f16_holder_restatement.py; research/R-CL490-whole-window-parity.md; adaptive_apex/governance/id_registry.py ("490"); tests/test_one_register.py (FOLDED_CL_IDS and the ratchet pin); vault 05-build/open-items.md (CL-490's Status cell, 2218283).
+
+*Dated note 2026-11-03 (session adaptive-apex-oneclick-prod-c5), commits.* The adoption landed as repo fa71dd03, with CL-490's Status cell at vault 2218283. The F16 claim is released. Nothing in the addendum changed.
