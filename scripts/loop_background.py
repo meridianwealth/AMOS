@@ -2839,6 +2839,7 @@ def main() -> None:
     global _PREMIUM
     try:
         from adaptive_apex.research.premium_stage import PremiumStage
+        from adaptive_apex.research import cell_cost as _cc_needs
         try:
             _cutv = json.loads((REPO / "data" / "prospecting" / "bucket_cut_v1.json"
                                 ).read_text(encoding="utf-8")).get("version", "")
@@ -2849,7 +2850,10 @@ def main() -> None:
                                 run_on=run_on, seed=SEED, bucket_of=_bucket_of,
                                 cut_version=_cutv, log=log,
                                 held_book_fn=_held_book,
-                                g4_clocks_fn=_g4_daily_clocks)
+                                g4_clocks_fn=_g4_daily_clocks,
+                                # F10 / CL-503: a hold pass T2 cannot price
+                                # names its registration, as a timing pass does
+                                needs_path=STATE / _cc_needs.REGISTRATION_NEEDS_BASENAME)
     except Exception as exc:
         _PREMIUM = None
         log(f"premium stage UNAVAILABLE ({type(exc).__name__}: {exc}); this "
@@ -2902,7 +2906,10 @@ def main() -> None:
                                      series=cell_ctx.series, labels=cell_ctx.labels,
                                      cost=cell_ctx.cost,
                                      source=_SOURCE_READINGS.get(
-                                         (cell_ctx.sym, cell_ctx.hunt_iv)))
+                                         (cell_ctx.sym, cell_ctx.hunt_iv)),
+                                     # F10 / CL-503: where the charge came from
+                                     cost_source=cell_ctx.cost_source,
+                                     cost_basis=cell_ctx.cost_basis)
                 except Exception as exc:                    # noqa: BLE001
                     log(f"premium stage observe {cell_ctx.sym}: "
                         f"{type(exc).__name__}: {exc}"[:240])

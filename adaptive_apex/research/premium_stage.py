@@ -103,8 +103,14 @@ class PremiumStage:
                  cut_version: str = "", log: Callable[[str], None] = print,
                  asset_class_of: Optional[Callable[[str], str]] = None,
                  held_book_fn: Optional[Callable[[], Sequence[tuple]]] = None,
-                 g4_clocks_fn: Optional[Callable[[str, dict], tuple]] = None):
+                 g4_clocks_fn: Optional[Callable[[str, dict], tuple]] = None,
+                 needs_path=None):
         self.pool = Path(pool_path)
+        #: F10 / CL-503: the creation loop's registration-needs store
+        #: (`cell_cost.REGISTRATION_NEEDS_BASENAME`). A single-name pass the
+        #: order edge cannot price names its own unblock there, exactly as the
+        #: timing judge's passes have since CL-06. None writes no need row.
+        self.needs = Path(needs_path) if needs_path else None
         self.passes = Path(passes_path)
         self.failures = Path(failures_path)
         self.bucket_record = Path(bucket_record)
@@ -130,6 +136,9 @@ class PremiumStage:
         self._ids = {t.trial_id for t in self._pool_rows()}
         self._dated: Dict[str, List[Tuple[str, float]]] = {}
         self._cost: Dict[str, float] = {}
+        #: F10 / CL-503: (cost source, cost basis) per symbol, as the loop
+        #: charged it (`cell_cost`); (None, None) when the caller named none.
+        self._cost_src: Dict[str, Tuple[Optional[str], Optional[str]]] = {}
         #: CL-484: F29's `data` block per symbol, taken at `observe` from the
         #: series as handed in — keyed by symbol so a bucket nomination at
         #: sweep end carries its member's own block.
@@ -192,10 +201,14 @@ class PremiumStage:
 
     # ------------------------------------------------------------ per instrument
     def observe(self, *, sym: str, interval: str, series, labels, cost: float,
-                source: Optional[Mapping] = None) -> Optional[dict]:
+                source: Optional[Mapping] = None,
+                cost_source: Optional[str] = None,
+                cost_basis: Optional[str] = None) -> Optional[dict]:
         """`source` is the cache file's identity the data layer served this
         series from (`market_data.source_identity`); None records that the
-        caller named none (CL-484)."""
+        caller named none (CL-484). `cost_source` and `cost_basis` are where
+        the loop's charge came from (`cell_cost`), so every hold row carries
+        the timing judge's own cost record (CL-503)."""
         if interval != HOLD_INTERVAL:
             return None
         self.counts["observed"] += 1
@@ -209,6 +222,7 @@ class PremiumStage:
             return None
         self._dated[sym] = dated
         self._cost[sym] = cost
+        self._cost_src[sym] = (cost_source, cost_basis)
         # CL-484: the identity of the bytes, BEFORE the screen is registered.
         self._data[sym] = self._data_block(series, source)
         sid = f"HOLD-SCREEN-{sym}-{HOLD_INTERVAL}"
@@ -294,6 +308,10 @@ class PremiumStage:
         _sel = (hsel.read_basket(members, _first) if len(members) > 1
                 else hsel.read(sym, _first))
         row.update(_sel.fields())
+        # F10 / CL-503: the charged cost on every judged hold row, in the
+        # timing judge's own form (`cell_cost.cost_record`), so a reader of
+        # passes by cost source sees the hold route and not an absence.
+        row["cost"] = self._cost_block(cost, members)
         if len(members) > 1:
             row.update({"members": list(members), "bucket": bucket,
                         "cut_version": self.cut_version,
@@ -302,8 +320,55 @@ class PremiumStage:
         else:
             row["data"] = data_block
             self._append(self.passes if judged["final_pass"] else self.failures, row)
+            if judged["final_pass"]:
+                self._need_for(row)
         self.counts["passed"] += int(bool(judged["final_pass"]))
         return row
+
+    def _cost_block(self, cost: float, members: Sequence[str]) -> dict:
+        """F10 / CL-503. A single name: `cell_cost.cost_record` from the
+        source and basis the loop charged it. A caller that named no source
+        records that, with `t2_priceable` None (unknown, never a guessed
+        False or True). A basket is charged its members' mean and has no
+        paper route (CL-401), so T2 cannot price it whatever its members are."""
+        from adaptive_apex.research import cell_cost as cc
+        if len(members) > 1:
+            return {"round_trip_bps": round(float(cost) * 1e4, 6),
+                    "notional_usd": float(cc.CREATION_NOTIONAL_USD),
+                    "source": "basket-mean",
+                    "members": {m: self._cost_src.get(m, (None, None))[0]
+                                for m in members},
+                    "basis": "the mean of the members' charged costs; a basket "
+                             "has no paper route (CL-401), so T2 cannot price it",
+                    "t2_priceable": False}
+        src, basis = self._cost_src.get(members[0], (None, None))
+        if src is None:
+            return {"round_trip_bps": round(float(cost) * 1e4, 6),
+                    "notional_usd": float(cc.CREATION_NOTIONAL_USD),
+                    "source": "unrecorded",
+                    "basis": "the caller named no cost source",
+                    "t2_priceable": None}
+        return cc.cost_record(cost=cost, source=src, basis=basis or "")
+
+    def _need_for(self, row: dict) -> None:
+        """F10 / CL-503: a single-name final pass T2 cannot price writes its
+        registration need, the timing judge's own row (`cell_cost.
+        registration_need`). An unrecorded source writes none: whether the
+        edge can price it is unknown, and a need row is a claim it cannot."""
+        if self.needs is None:
+            return
+        from adaptive_apex.research import cell_cost as cc
+        c = row.get("cost") or {}
+        if c.get("source") in (None, "unrecorded"):
+            return
+        need = cc.registration_need(
+            run_on=self.run_on, instrument=row["instrument"],
+            interval=row["interval"], strategy_id=row["strategy_id"],
+            family=row["family"], source=c["source"], basis=c.get("basis", ""))
+        if need is not None:
+            self._append(self.needs, need)
+            self.log(f"  [{row['instrument']}] HOLD PASS IS NOT PRICEABLE AT T2 "
+                     f"— registration need recorded ({self.needs.name})")
 
     # ------------------------------------------------------------ per sweep
     def groups(self) -> Dict[Tuple[str, str], List[str]]:
