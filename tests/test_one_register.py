@@ -960,7 +960,9 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "a4c59794d183389cdc2088d899b330e9d2731369"~~   # its pin, struck 2026-11-03 by the F10 / CL-456 + CL-491 fold below
 #: ~~UNFOLDED_CL_BASELINE = 78~~   # 2026-11-03 by the F10 / CL-456 + CL-491 fold (prod-49, ledger addendum 1036; left since the pin: CL-456, CL-491; arrived: CL-498, CL-499, CL-500, CL-501, CL-502, CL-503, CL-504) MEASURED with id_registry.measure_pin at vault 931fdb6 on HEAD's CL_DISPOSITION plus "456" and "491" only, and the arithmetic closes
 #: ~~UNFOLDED_CL_VAULT = "931fdb6377ab2079d7594d965450f3e0f39064bd"~~   # its pin, struck 2026-11-03 by the F35 fold below
-UNFOLDED_CL_BASELINE = 74   # 2026-11-03 by the F35 / CL-460 + CL-498..500 fold (prod-e0, ledger addendum 1037; -4 +0: CL-460, CL-498, CL-499, CL-500 FIXED, disposed FOLDED_DONE; arrived none since the pin) MEASURED with tools/ratchet_pin.py at vault efcaffd: 72 with this tree's CL_DISPOSITION, which also carries the uncommitted CL-472 and CL-484 of peers; HEAD plus this fold reads 74, and the arithmetic closes (78 - 4)
+#: ~~UNFOLDED_CL_BASELINE = 74~~   # 2026-11-03 by the F35 / CL-460 + CL-498..500 fold (prod-e0, ledger addendum 1037; -4 +0: CL-460, CL-498, CL-499, CL-500 FIXED, disposed FOLDED_DONE; arrived none since the pin) MEASURED with tools/ratchet_pin.py at vault efcaffd: 72 with this tree's CL_DISPOSITION, which also carries the uncommitted CL-472 and CL-484 of peers; HEAD plus this fold reads 74, and the arithmetic closes (78 - 4)
+#: ~~UNFOLDED_CL_VAULT = "efcaffd5d529c5a1ca303c100894f57884c86802"~~   # its pin, struck 2026-11-03 by the F104 / CL-472 fold below
+UNFOLDED_CL_BASELINE = 73   # 2026-11-03 by the F104 / CL-472 fold (prod-2f, ledger addendum 1032; -1 +0: CL-472 FIXED, disposed FOLDED_DONE, nothing logged since the pin) MEASURED with id_registry.measure_pin at vault efcaffd on HEAD's CL_DISPOSITION plus "472" only (prod-f7's uncommitted "484" in the working copy not counted), and the arithmetic closes
 UNFOLDED_CL_VAULT = "efcaffd5d529c5a1ca303c100894f57884c86802"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -1409,6 +1411,7 @@ UNFOLDED_CL_VAULT = "efcaffd5d529c5a1ca303c100894f57884c86802"
 #: concurrent engineering write. If one is ever required, it is its own dated
 #: ruling and not a line edit here.
 FOLDED_CL_IDS = frozenset({
+    "472",    # FOLDED_DONE (no register row) - the loop-stage parser folds once-bound module string constants, so a duplicate store basename resolves by its constant-named directory (F104, addendum 1032)
     "476",    # L96 CR-JUDGE-FILL - the creation judge prices each decision at the venue-executable fill, the next close where the series cannot; every judged row records the plan (F01, R-CL476-1)
     "480",    # L12 CR-FORWARD-EXPOSURE - the forward stage records what each holder leg first consumed and reads every holder against today's cache in shadow, never re-judged (F16, R-CL480-1/2, addendum 1025)
     "481",    # L87 CR-PREMIUM-AND-BUCKET-ROUTE - a hold verdict chosen with hindsight stands as a record and does not nominate; the selection basis is recorded on every judged hold row (F15, addendum 1020)

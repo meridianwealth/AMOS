@@ -94371,3 +94371,82 @@ LEFTOVERS: beyond the eighth phase look the gate is silent and the split freezes
 
 RULINGS: CL-48 and CL-53 RATIFIED by Hussain, *"yes"* (R-F07-1, R-F07-2, R-F07-3 accepted as built); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 1032 — F104 CL-472 FIXED (no register row, FOLDED_DONE): the loop-stage parser folds a module name bound ONCE to a string into its path chains, matches stores by whole path component, reads a one-part join as a bare name and resolves a chain only on a unique store, so the backup record and the executor's runs ledger (both runs.jsonl) are told apart and the live loop-stage test reads no ambiguity; any ambiguity left is named on every DOUBLE_LOOP receipt and the report line; the pre-registered gate is GREEN over 2,000 worlds with every plant caught; F104-NO-BACKUP is DONE (session adaptive-apex-oneclick-prod-2f; 2026-11-03)
+
+**The fault, re-verified.** On the live tree at HEAD d481aa8c, `loop_stages.derive` returned for the tester loop only: `adaptive_apex/reporting/runs_projection.py: runs.jsonl -> ['data/governance/backup/runs.jsonl', 'data/runs/runs.jsonl']`. The projection builds its directory as `os.path.join(root, "data", RUNS_DIRNAME)`. The parser read only literal parts, so the chain was "data" alone and the bare name could not resolve.
+
+**The gap (R3).** The reader was blind to the estate's common idiom: a directory or file named by a module constant. Before this, an ambiguous name was dropped into a list no receipt graded and no line printed. Only a live test noticed.
+
+**What was built.** In `adaptive_apex/health/loop_stages.py`:
+- `module_str_constants` folds a name bound once in the whole module to a string. Any second binding disqualifies it: an assignment, a parameter, an import alias, a for or with target, or global or nonlocal.
+- `path_ends_with` matches by whole path component.
+- A one-part join is a bare name.
+- An unknown middle part breaks the chain (`_trailing_known`).
+- A chain, or a directory, resolves only when exactly one store matches.
+- A remaining ambiguity is named on every DOUBLE_LOOP receipt's inputs note and on the report line. The colours are unchanged, so this is not a new detector.
+
+Of these five behaviours, the live test requires only the first.
+
+**Measured on the live tree, before and after.**
+- Loop stages: the only attribution change in the three loops is `data/runs/runs.jsonl` gaining `runs_projection.py` as a namer. The store is shared and owned by no loop, so no stage grade can move.
+- The parser's second consumer, `adaptive_apex/health/component_implementation.py`, which the row did not name, goes from 113 to 115 store links, two gained and none lost. ~~fix_loop.py~~ `adaptive_apex/health/fix_loop.py` *(re-spelled by strike 2026-11-03, the same hour: the bare name is two files)* and `adaptive_apex/health/fix_judgement.py` read `data/health/harness_ledger.jsonl` through a one-part join, and the pre-fold parser counted neither.
+
+**The gate.** `scripts/mc_cl472_store_name_resolution.py`, pre-registered in its docstring, 2,000 worlds, seed 472, seven idioms, against the pre-fold parser pinned at b2eace58:
+- Wrong attributions: 0 (pre-fold 292).
+- Knowable worlds not resolved: 0 (828).
+- Unknowable worlds not reported: 0 (314).
+- V5 live: no ambiguity and no attribution lost. V6: one-part joins named, 0 misses (pre-fold 285). V7 live: no component link lost.
+- Plants P1 to P5 all read RED.
+
+The first run was RED on 30 worlds, a real finding: a chain matching two stores named BOTH. It was fixed in the resolver, not the gate. Two gate amendments, each recorded in the docstring and in note section 6 with its reason:
+- (1) a mislabelled I7 world;
+- (2) V6 and V7 added for the second consumer, with P3 re-pointed there.
+
+No invariant was loosened.
+
+**Research.** `research/R-CL472-store-basename-resolution.md`. Graded sources:
+- Wegman and Zadeck, TOPLAS 1991 (A), and Kildall, POPL 1973 (A): fold only a single-definition constant.
+- Salis et al., PyCG, ICSE 2021 (A), the source that argues the other way: static Python name resolution reaches about 99% precision and about 70% recall, so a reader must report what it cannot resolve.
+- Livshits et al., CACM 2015 (A): be soundy and say what is skipped.
+
+The note carries all three legs, an Agreement line, and the six judgement sections. `fix_judgement.drill_note_gaps` reads no gaps.
+
+**Not done, by decision.** The backup record keeps its basename. It is the ruled F104 build's store, read by `WATCH.backup`, and with the reader fixed a rename is not needed.
+
+**Commits:**
+- repo: 60c0688f (the build, the gate, the note, the pins);
+- vault: e7c6604 (CL-472's Status cell, struck OPEN, FIXED).
+
+**Ratchet.** `UNFOLDED_CL_BASELINE` goes from 73 to 72 at vault e7c6604 (`tools/ratchet_pin.py`): CL-472 left and nothing arrived, so the arithmetic closes. `CL_DISPOSITION` gains "472" as FOLDED_DONE, and `FOLDED_CL_IDS` gains "472".
+
+**Tests.**
+- `tests/test_health_loop_stages.py`: 11 collected and 11 passed before (the live test failing at HEAD on this fault, in addendum 1031's full suite); 19 collected and 19 passed after, the 8 new tests named `test_cl472_*`.
+- `tests/test_component_implementation.py`: 20 passed.
+- `tests/test_one_register.py`, `tests/test_fault_intake.py` and `tests/test_health_benchmark.py`: 197 passed.
+- The git census, run on the gate, is clean.
+
+Full-suite numbers, before and after, follow in a dated note under this addendum.
+
+LEFTOVERS: a path built in another module and read by attribute (for example `_backup.RECORD_REL`), and an f-string path, are not folded — `LIMIT — they read ambiguous, never resolved, note section 11`
+LEFTOVERS: the backup record and the executor's runs ledger still share the basename runs.jsonl — `LIMIT — not needed once the reader resolves by directory, and renaming a ruled build's store is not this row's`
+
+RULINGS: none self-resolved; CL-472 reads Needs a ruling: no, and nothing here moves a number in a decision path.
+FILES: adaptive_apex/health/loop_stages.py; tests/test_health_loop_stages.py; scripts/mc_cl472_store_name_resolution.py (new); research/R-CL472-store-basename-resolution.md (new); adaptive_apex/governance/id_registry.py; tests/test_one_register.py; vault 05-build/open-items.md (one cell).
+
+*Dated note, 2026-11-03, same session (adaptive-apex-oneclick-prod-2f): the full-suite numbers this addendum promised, and the pin re-measured at landing.*
+
+**Full suite, before and after.**
+- **Before**, at HEAD d481aa8c, before any edit (parallel, 16 workers): 11,389 collected, 11,368 passed, 10 failed, 3 errors, 8 skipped. One failure was this fault's own test, `tests/test_health_loop_stages.py::test_live_the_three_loops_derive_and_read_each_other`.
+- **After** (parallel, 12 workers, `tests/test_l_metamorphic.py` deselected as in addendum 1031's run): 11,443 collected, 11,428 passed, 5 failed, 2 errors, 8 skipped. The first after-run, at 16 workers, never ran: collecting `tests/test_ruled_negation.py` hit a MemoryError, so its workers disagreed on what they had collected.
+
+**None of the five failures or two errors is this build's.** Each was read by its message, not its name:
+- `test_r24_proposal_legs`, `test_band_bound_is_declared` and `test_health_nightly_smoke` failed in the before-run too.
+- The two `test_adopt_authority` errors are git failing to write objects in their own scratch repositories ("failed to insert into database"). The before-run's `test_suite_compare` failure is the same class.
+- `test_git_env_census::test_git_env_pulls_no_script_into_the_loops_it_serves` and the loop-stage live test both fail on one cause: 97178eb2 (prod-49's F10 build) inflated every loop's import closure from 208 files to 929. This was bisected on clean HEAD exports: 7e1f7ae3 reads 208 and 97178eb2 reads 929. `kappa_estimate.py` names `scripts/mc_cl216_cost_notional_basis.py`, and that gate brings in every gate through `gate_report`.
+- The loop-stage test's new ambiguity is `register_shape.py: index.jsonl`, which the pre-fold parser reads identically. prod-49 took the fix as a leftover inside its own diff, logged FIXED through the door.
+
+**The pin, re-measured at landing.** HEAD moved under this fold: prod-49's b6180473 and prod-e0's dbb7c068 re-pinned. The fold's `UNFOLDED_CL_BASELINE` is therefore 74 to 73 at vault efcaffd. It was MEASURED with `id_registry.measure_pin` on HEAD's CL_DISPOSITION plus "472" only. prod-f7's uncommitted "484" was not counted. CL-472 left and nothing arrived. The 72 at e7c6604 stated above was the measurement on the older HEAD and is superseded by this one.
+- `tests/test_one_register.py` on HEAD plus this fold's two blobs, in a clean export: 19 collected, 19 passed.
+
+*Dated note, 2026-11-03, same session: the two live stores this addendum cites, data/health/harness_ledger.jsonl and data/runs/runs.jsonl, are held at evidence@c27e83443aa3 (tools/evidence_snapshot.py take --addendum 1032).*

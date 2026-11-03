@@ -2210,6 +2210,10 @@ CL_DISPOSITION: dict = {
     # arm table, each sweep spending what the day has left; the preparation waste removed first.
     "475": "CR-HUNT-ALLOCATOR-LEARNER",
     "488": "CR-HUNT-ALLOCATOR-LEARNER",
+    # F104 (2026-11-03, prod-2f, addendum 1032): CL-472 FIXED - the loop-stage parser folds a
+    # module name bound once to a string into its path chains, so the backup record and the
+    # executor's runs ledger (both runs.jsonl) are told apart (60c0688f); no register row
+    "472": FOLDED_DONE,
 }
 
 
