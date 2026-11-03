@@ -94912,3 +94912,70 @@ RULINGS: none self-resolved; built under R-TB-4 (ratified 2026-08-14) as ruled, 
 FILES: adaptive_apex/testing/forward_series.py (new); adaptive_apex/testing/t0_parity.py; scripts/t0_parity_run.py; scripts/t1_paper_run.py; scripts/mc_cl482_forward_trusted_prefix.py (new); tests/test_cl482_forward_trusted_prefix.py (new); tests/test_f16_holder_restatement.py; research/R-CL482-forward-trusted-prefix.md (new); artifacts/mc_cl482_forward_trusted_prefix_2026-11-03.json (new); adaptive_apex/governance/id_registry.py ("482"); adaptive_apex/governance/gate_report.py (NON_RECORD_SITES: the gate's three temp-fixture sites, each read before it was declared); tests/test_one_register.py (FOLDED_CL_IDS and the ratchet pin); vault 05-build/open-items.md (CL-482's Status cell, fd21d90).
 
 *Dated note 2026-11-03 (session adaptive-apex-oneclick-prod-c5), commits.* The build landed as repo 2abd1139, with the CL-482 Status cell at vault fd21d90. The F43 claim is released. Nothing in the addendum changed.
+
+## Addendum 1049 — F14 CL-487 FIXED (FOLDED_DONE, no register row): `series/bar_clock.py` reads, per quarter of a daily OHLC file, whether the row's close belongs to the bar its open, high and low describe, and rebuilds the bars it can place, holding every row it cannot with the reason; the Abdi-Ranaldo and EDGE CSV readers estimate on those bars and never pair across a hold. On the vendor's crosses it is the CLOSE, not the open, that sits a day off its row, from 2010Q4 (session adaptive-apex-oneclick-prod-e0; 2026-11-03)
+
+**Authority.** amos-assistant relayed F14#6 to this session on Hussain's "yes" to its pairing (2026-11-03), and Hussain said "go" at this session's terminal. The cell for CL-487 reads `no`: the row is engineering's. Nothing here needed a ruling, and none was self-resolved.
+
+**The gap, named (R3).** No reader of an ohlcv file checked which bar its columns describe. `series/series_clock.py` (CL-410) reads only the close. `fill_convention.open_clock` (CL-476) refuses a misaligned year for a FILL and says nothing about the bar. The Abdi-Ranaldo and EDGE CSV readers paired the four prices of each row as one bar.
+
+**Station 1: the row re-verified and SHARPENED** (R4 step 1, our own cache before any literature).
+- Against each cross's own 1h file (2021 on), the OPEN, HIGH and LOW of row D describe UTC day D. High and low match day D at 3-10 bps, and the neighbouring days at 13-80.
+- The CLOSE is the price at about 00:00 UTC of D: the close of D-1. So the column a day off its row is the CLOSE. That is CL-410's finding for the close, now seen from the other three columns. The row named the open.
+- The clock moves in 2010Q4 on both CHFZAR and CHFSGD, the quarter CL-410 found by an independent statistic.
+- XAUUSD.FOREX, from the same vendor, is coherent in every year. Moving its close the crosses' way makes its AR spread 182 bps instead of 43, so the clock belongs to a period of a file, never to a symbol.
+- A Monday row's close is the price at 00:00 UTC Monday, about two hours into Sunday trading, and not Friday's last price (median 1.6 bps against 6.4 on CHFSGD). So a Friday bar's close lives in a Saturday row, which mostly does not exist.
+- Who consumes the columns (R4 step 4): no decision path reads a cross's open, high or low today. The fill plan reads opens only for session venues, and the two CSV readers have no caller. The harm is to every future reader.
+
+**What was built.**
+- `adaptive_apex/series/bar_clock.py` (`bar-clock-1`). Per calendar quarter it reads two legs:
+  - a RANGE leg (Steiger between corr(range, |own return|) and corr(range, |next return|), reusing `series_clock.steiger_z`);
+  - an OPEN leg on continuous venues (open against the previous and the own close, at `fill_convention.OPEN_ALIGNED_MAX`, read from its owner), over rows that follow no closure.
+
+  Months that disagree make the quarter MIXED. A session venue defaults to COHERENT. A row with one price is not a bar. `coherent_bars` rebuilds a CLOSE_LATE row with the next calendar day's close and HOLDS the rest, with reasons.
+- `adaptive_apex/execution/spread_estimate.py`:
+  - `ar_spread_from_ohlcv_csv` and `edge_spread_from_ohlcv_csv` estimate on coherent bars by default, through `ar_spread_bps_runs` and `edge_spread_bps_runs`. A pair is formed only inside a run, and one run is exactly the old function.
+  - `bars="raw"` reproduces the reading before this fold for a past figure.
+  - The result names the reading, and the cache is read through the shared reader (CL-351).
+- The live census, all 149 ohlcv files: session venues 10,676 COHERENT and 0 CLOSE_LATE; continuous venues 1,734 COHERENT, 128 CLOSE_LATE, 29 MIXED and 254 UNMEASURED. Every CLOSE_LATE quarter is CHFSGD's or CHFZAR's from 2010Q4, except MXNZAR 2025Q2, the quarter CL-308's 1000x unit step lands in.
+- On 2025+ rows, raw against coherent: CHFZAR AR 78.96 against 33.19 bps, and EDGE 62.22 against 14.47. CHFSGD AR 41.50 against 20.23, and EDGE 33.31 against 7.99. XAUUSD, BTC-USD and AMD.US move by 0.4 to 4 bps (only their current quarter is held).
+- **What it does that no check requires.** It reads every period of every file, gives a reader the bars it can use instead of only refusing, names the deciding leg on every period, and is keyed on the file's content (F29).
+
+**The gate.** `scripts/mc_cl487_bar_clock.py`, pre-registered in `artifacts/mc_cl487_bar_clock/preregistration.md` (original sha1 beside it). It reads GREEN with 6 of 6 plants RED, and two runs were byte-identical (record `artifacts/mc_cl487_bar_clock/mc_cl487_bar_clock.json`).
+- **The worlds.** Five planted worlds share one 5-minute path: coherent, late (the vendor's shape), a switch inside a quarter, a session venue and a thin session venue. Every world reads its planted verdict in every quarter, with zero wrong actions. Each kept bar is the planted bar, and the CSV readers reproduce the same days' planted-bar estimate exactly, while raw rows read 77 to 92 bps against 2 to 10.
+- **L2, the live cache.** The crosses read CLOSE_LATE in every measured quarter from 2011Q2 to 2026Q3. XAUUSD, BTC-USD and LTC-USD read none, and no `open_clock` ALIGNED year holds one.
+- **The plants.** Each reads RED at its own target: the range test removed, a file-row shift, MIXED returned, one lag per symbol, raw estimators, and single-price rows read.
+- **Four amendments, each recorded before the run it governs:**
+  - The planted world was too coarse (hourly prints). Its volatility persistence was re-derived from the real files by a rule fixed before the search, on disjoint seeds.
+  - A gate clause was a false invariant: `open_clock` MISALIGNED does not mean a late close.
+  - The (iii) reference compared different bars.
+  - The reader was redesigned once (the open leg skips rows after a closure) and confirmed on FRESH seeds 13 and 17. It was corrected once after the live census read single-price rows (LTC-USD 2011-2013, MXNZAR's quantised years) as a late close.
+  - One plant was withdrawn as unfireable.
+
+  Before the redesign the reader held up to three quarters of a coherent world and moved no close wrongly: it holds, never errs.
+
+**Research.** `research/R-CL487-bar-clock.md`. A: Abdi and Ranaldo 2017 section 2 (*"the mid-range of day t occurs before the closing time and the mid-range of the next day occurs after it"*). A: EDGE's own code (`r4 = c1 - m1`, `r5 = o - c1`). C, the opposing source: forum accounts of one FX daily candle, never leaned on.
+
+**Tests.** `tests/test_cl487_bar_clock.py`: 22 collected, 22 passed. Neighbours: the CL-410 series clock, the fill convention, the IBKR cost measurement and the US-equity registry tests, 117 passed. The censuses (artifact records, git_env, decline staleness, R24 two-way, the cache pair journal): 73 passed.
+
+**Commits.** Repo c41d74ff (the build, tests, gate, record and research). The fold and the suite are in the dated note below.
+
+LEFTOVERS: `scripts/mc_bar_latency_edge.py` and other research scripts read the crosses' open, high and low columns by hand and are not rewired — `LIMIT — their recorded figures stand, R-CL487 section 7 says what they read`
+LEFTOVERS: a rebuilt bar is the vendor's UTC day, not the 17:00 New York FX day — `LIMIT — which series a loop reads is addendum 818's ruling, not this fold's`
+LEFTOVERS: the newest quarter of every file is UNMEASURED until it holds 40 rows with a range, and its rows are held — `LIMIT — the same rule as CL-410's series clock, stated in the module`
+LEFTOVERS: a rebuilt close lies outside its bar's range on about a fifth of bars by a median 7-15 bps, because the vendor's range window ends before the next row's close instant — `LIMIT — measured and recorded on every summary, never patched`
+LEFTOVERS: MXNZAR.FOREX 2025Q2 reads CLOSE_LATE in the quarter of its 1000x unit step — `CL-308`
+
+RULINGS: none asked; none self-resolved. CL-487 was engineering's by its own cell.
+FILES: adaptive_apex/series/bar_clock.py (new); adaptive_apex/execution/spread_estimate.py; tests/test_cl487_bar_clock.py (new); scripts/mc_cl487_bar_clock.py (new); research/R-CL487-bar-clock.md (new); artifacts/mc_cl487_bar_clock/preregistration.md (new); artifacts/mc_cl487_bar_clock/prereg_sha1.txt (new); artifacts/mc_cl487_bar_clock/mc_cl487_bar_clock.json (new); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (the fold); vault 05-build/open-items.md (CL-487's Status cell)
+
+*Dated note, 2026-11-03, same day (session adaptive-apex-oneclick-prod-e0): the fold, the suite after, and the commits.*
+
+- **Fold.** `"487"` is FOLDED_DONE in `CL_DISPOSITION` and `FOLDED_CL_IDS`. `UNFOLDED_CL_BASELINE` goes from 76 to 75, pinned to vault ce8b240 (the commit carrying CL-487's FIXED cell). It was measured with `id_registry.measure_pin` on HEAD's `CL_DISPOSITION` plus `"487"` only: CL-487 left and none arrived, so the arithmetic closes. prod-c5's 76 / fd21d90 line is struck in place. The cluster board reads F14-VENDOR-FETCH-AND-TIME "9 rows, all folded".
+- **Suite after** (parallel, 6 workers, 49:03): 11,534 collected, 11,523 passed, 2 failed, 8 skipped, 1 error. The before-run is the F35 after-suite of the same day, taken before any F14 edit: 11,478 collected, 11,465 passed. Each red was read by its reason, and none is this build's:
+  - `test_r24_proposal_legs`: 12 notes lack a leg. R-CL487-bar-clock is not among them, and the two new names are another fold's in-progress notes (R-CL490, R-CL501).
+  - `test_band_bound_is_declared`: 41 against 42, as before.
+  - `test_backup`: an error at setup, a permission refusal writing a temporary git remote.
+
+  This fold's own tests pass (22), as do the register tests (19).
+- **Commits.** Repo c41d74ff (the build) and 812d79cc (the fold), vault ce8b240 (the Status cell), plus this ledger commit. Every claim is released.
