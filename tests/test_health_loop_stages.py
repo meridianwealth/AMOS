@@ -4,6 +4,11 @@ Pins, built to REFUTE:
   * path literals: `/`-chains and os.path.join resolve a DUPLICATE
     basename to its directory; a bare duplicate with no chain is reported
     ambiguous, never guessed;
+  * CL-472 (2026-11-03): a directory or name bound ONCE to a module string
+    constant folds into the chain, a rebound one never does; matching is
+    by whole path component; a one-part join is a bare name; an unknown
+    middle part breaks the chain; a chain matching several stores names
+    none; any ambiguity is named on every receipt and the line;
   * ownership is the directory convention; a store under no loop's
     directory is shared; reads by reporting/health modules are observer
     reads and never count as learning;
@@ -66,6 +71,102 @@ def test_duplicate_basenames_resolve_by_directory_or_are_reported_ambiguous(tmp_
     assert set(named) == {"data/tester/telemetry.jsonl", "data/x/only.jsonl"}
     assert "data/forward/telemetry.jsonl" not in named
     assert len(ambiguous) == 1 and "bare.py" in ambiguous[0]
+
+
+# --------------------------------------------- CL-472: named path parts
+
+_RUNS = {"runs.jsonl": ["data/governance/backup/runs.jsonl", "data/runs/runs.jsonl"]}
+
+
+def test_cl472_a_directory_named_by_a_module_constant_resolves_the_duplicate(tmp_path):
+    """The live shape: runs_projection builds data/runs from RUNS_DIRNAME
+    and names the file by RUNS_BASENAME; before CL-472 neither folded and
+    the name read ambiguous against the backup record."""
+    f = tmp_path / "proj.py"
+    f.write_text('import os\nRUNS_DIRNAME = "runs"\nRUNS_BASENAME = "runs.jsonl"\n'
+                 'def runs_dir(root):\n    return os.path.join(root, "data", RUNS_DIRNAME)\n'
+                 'def runs_path(root):\n    return os.path.join(runs_dir(root), RUNS_BASENAME)\n',
+                 encoding="utf-8")
+    named, ambiguous = ls.stores_named_by([str(f)], str(tmp_path), _RUNS)
+    assert ambiguous == []
+    assert set(named) == {"data/runs/runs.jsonl"}
+
+
+def test_cl472_a_rebound_name_is_never_folded(tmp_path):
+    """A name bound twice (here a function parameter of the same name) is
+    not a constant: the reading stays ambiguous, never guessed."""
+    f = tmp_path / "rebound.py"
+    f.write_text('import os\nD = "runs"\nN = "runs.jsonl"\n'
+                 'def p(root, D):\n    return os.path.join(root, "data", D, N)\n',
+                 encoding="utf-8")
+    assert "D" not in ls.module_str_constants(__import__("ast").parse(f.read_text()))
+    named, ambiguous = ls.stores_named_by([str(f)], str(tmp_path), _RUNS)
+    assert named == {} and len(ambiguous) == 1
+
+
+def test_cl472_matching_is_by_whole_path_component(tmp_path):
+    stores = {"runs.jsonl": ["data/reruns/runs.jsonl", "data/runs/runs.jsonl"]}
+    f = tmp_path / "m.py"
+    f.write_text('import os\nX = os.path.join(R, "runs", "runs.jsonl")\n', encoding="utf-8")
+    named, _ = ls.stores_named_by([str(f)], str(tmp_path), stores)
+    assert set(named) == {"data/runs/runs.jsonl"}
+    assert ls.path_ends_with("data/runs", "runs")
+    assert not ls.path_ends_with("data/reruns", "runs")
+
+
+def test_cl472_a_one_component_join_is_bare_not_every_store_of_that_name(tmp_path):
+    f = tmp_path / "m.py"
+    f.write_text('import os\nX = os.path.join(somewhere(), "runs.jsonl")\n', encoding="utf-8")
+    chains, bare = ls.path_literals(str(f))
+    assert chains == set() and bare == {"runs.jsonl"}
+    named, ambiguous = ls.stores_named_by([str(f)], str(tmp_path), _RUNS)
+    assert named == {} and len(ambiguous) == 1
+
+
+def test_cl472_an_unknown_middle_part_breaks_adjacency(tmp_path):
+    f = tmp_path / "m.py"
+    f.write_text('import os\nX = os.path.join(r, "data", sub(), "runs.jsonl")\n'
+                 'Y = r / "data" / sub() / "x" / "y.jsonl"\n', encoding="utf-8")
+    chains, _ = ls.path_literals(str(f))
+    assert "data/runs.jsonl" not in chains
+    assert "x/y.jsonl" in chains and "data/x/y.jsonl" not in chains
+
+
+def test_cl472_a_chain_matching_several_stores_names_none_of_them(tmp_path):
+    """A chain names ONE path: "x/runs.jsonl" under two directories called
+    x is not a reading of both (the gate's I7 finding — the pre-fold
+    resolver named every match)."""
+    stores = {"runs.jsonl": ["data/a/x/runs.jsonl", "data/b/x/runs.jsonl"]}
+    f = tmp_path / "m.py"
+    f.write_text('import os\nP = os.path.join(r, "data", sub(), "x", "runs.jsonl")\n',
+                 encoding="utf-8")
+    named, ambiguous = ls.stores_named_by([str(f)], str(tmp_path), stores)
+    assert named == {} and len(ambiguous) == 1
+
+
+def test_cl472_a_one_part_join_reads_as_naming_the_store_for_component_implementation(tmp_path):
+    from adaptive_apex.health.component_implementation import _names_store
+    f = tmp_path / "m.py"
+    f.write_text('import os\nX = os.path.join(health_root, "harness_ledger.jsonl")\n',
+                 encoding="utf-8")
+    assert _names_store(ls.path_literals(str(f)), "data/health/harness_ledger.jsonl")
+
+
+def test_cl472_an_ambiguous_name_is_named_on_every_receipt_and_the_line(tmp_path, monkeypatch):
+    root = _world(tmp_path, monkeypatch)
+    (root / "data" / "alpha" / "dup").mkdir()
+    (root / "data" / "beta" / "dup").mkdir()
+    for rel in ("data/alpha/dup/twin.jsonl", "data/beta/dup/twin.jsonl"):
+        (root / rel).write_text("", encoding="utf-8")
+    with open(root / "scripts" / "loop_alpha.py", "a", encoding="utf-8") as fh:
+        fh.write('Z = "twin.jsonl"\n')
+    rs, meta = _night(root, "2026-09-10")
+    alpha = [r for q, r in rs.items() if q.startswith("H32.alpha.")]
+    assert alpha and all("UNATTRIBUTED" in r.inputs_note for r in alpha)
+    assert all("UNATTRIBUTED" not in r.inputs_note for q, r in rs.items()
+               if q.startswith("H32.beta."))
+    assert "1 store name(s) UNATTRIBUTED" in meta["line"]
+    assert meta["loops"]["alpha"]["ambiguous"]
 
 
 def test_ownership_is_the_directory_convention():

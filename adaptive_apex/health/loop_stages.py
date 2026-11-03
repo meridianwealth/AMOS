@@ -129,11 +129,71 @@ REPORT_BASENAME = "loop_stages.json"
 
 # ------------------------------------------------------------ derivation
 
+def module_str_constants(tree: ast.AST) -> Dict[str, str]:
+    """CL-472: the names a module binds to a string constant ONCE, at top
+    level, and never re-binds anywhere — the only names it is sound to
+    fold into a path chain (Wegman and Zadeck's constant propagation,
+    restricted to its trivial single-definition case, so no flow analysis
+    is needed). A second binding of the name anywhere in the module (an
+    assignment, a for or with target, a function parameter, an import
+    alias, a global or nonlocal statement) disqualifies it: such a name
+    is left unknown, never guessed."""
+    top: Dict[str, str] = {}
+    for node in getattr(tree, "body", []):
+        target = value = None
+        if isinstance(node, ast.Assign) and len(node.targets) == 1:
+            target, value = node.targets[0], node.value
+        elif isinstance(node, ast.AnnAssign) and node.value is not None:
+            target, value = node.target, node.value
+        if (isinstance(target, ast.Name) and isinstance(value, ast.Constant)
+                and isinstance(value.value, str)):
+            top[target.id] = value.value
+    bindings: Dict[str, int] = defaultdict(int)
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Name) and isinstance(n.ctx, (ast.Store, ast.Del)):
+            bindings[n.id] += 1
+        elif isinstance(n, ast.arg):
+            bindings[n.arg] += 1
+        elif isinstance(n, ast.alias):
+            bindings[n.asname or n.name.split(".")[0]] += 1
+        elif isinstance(n, (ast.Global, ast.Nonlocal)):
+            for name in n.names:
+                bindings[name] += 1
+    return {k: v for k, v in top.items() if bindings.get(k) == 1}
+
+
+def _trailing_known(parts: Sequence[Optional[str]]) -> List[str]:
+    """The trailing run of KNOWN parts: an unknown part in the middle of a
+    path expression breaks adjacency, so only what follows it is a known
+    suffix of the path. (Before CL-472 unknown parts were dropped wherever
+    they stood, so join(root, "a", var, "b") read as the chain "a/b".)"""
+    out: List[str] = []
+    for p in parts:
+        if p is None:
+            out = []
+        else:
+            out.append(p.replace("\\", "/"))
+    return out
+
+
+def path_ends_with(path: str, suffix: str) -> bool:
+    """`suffix` is a whole-component tail of `path`: "data/runs" ends
+    with "runs" but "data/reruns" does not (a plain str.endswith says it
+    does — CL-472's component-boundary fix)."""
+    a = [x for x in path.replace("\\", "/").split("/") if x]
+    b = [x for x in suffix.replace("\\", "/").split("/") if x]
+    return bool(b) and len(b) <= len(a) and a[-len(b):] == b
+
+
 def path_literals(path: str) -> Tuple[Set[str], Set[str]]:
     """(chains, bare): `chains` are '/'-joined string constants from
     `a / "b" / "c"` and os.path.join(...) expressions, so a duplicate
     basename resolves by its directory; `bare` are lone string constants
-    that look like a store file name."""
+    that look like a store file name. Since CL-472 a part may also be a
+    module-level name bound once to a string (`module_str_constants`), so
+    `os.path.join(root, "data", RUNS_DIRNAME)` reads as "data/runs"; a
+    part that is neither is UNKNOWN and keeps only the known run after
+    it."""
     try:
         with open(path, encoding="utf-8", errors="replace") as fh:
             tree = ast.parse(fh.read())
@@ -141,27 +201,32 @@ def path_literals(path: str) -> Tuple[Set[str], Set[str]]:
         return set(), set()
     chains: Set[str] = set()
     bare: Set[str] = set()
+    consts = module_str_constants(tree)
 
-    def strs_in_div(node) -> List[str]:
-        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
-            return strs_in_div(node.left) + strs_in_div(node.right)
+    def part(node) -> Optional[str]:
         if isinstance(node, ast.Constant) and isinstance(node.value, str):
-            return [node.value]
-        return []
+            return node.value
+        if isinstance(node, ast.Name) and node.id in consts:
+            return consts[node.id]
+        return None
+
+    def parts_in_div(node) -> List[Optional[str]]:
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
+            return parts_in_div(node.left) + parts_in_div(node.right)
+        return [part(node)]
 
     for n in ast.walk(tree):
         if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Div):
-            parts = strs_in_div(n)
+            parts = _trailing_known(parts_in_div(n))
             if len(parts) >= 2:
                 chains.add("/".join(parts))
         elif isinstance(n, ast.Call):
             f = n.func
             if (isinstance(f, ast.Attribute) and f.attr == "join"
                     and isinstance(f.value, ast.Attribute) and f.value.attr == "path"):
-                parts = [a.value for a in n.args
-                         if isinstance(a, ast.Constant) and isinstance(a.value, str)]
+                parts = _trailing_known([part(a) for a in n.args])
                 if parts:
-                    chains.add("/".join(p.replace("\\", "/") for p in parts))
+                    chains.add("/".join(parts))
         elif isinstance(n, ast.Constant) and isinstance(n.value, str):
             v = n.value.replace("\\", "/")
             if v.endswith(STORE_SUFFIXES):
@@ -169,6 +234,14 @@ def path_literals(path: str) -> Tuple[Set[str], Set[str]]:
                     chains.add(v)
                 else:
                     bare.add(v)
+    # a one-component "chain" names no directory: it is a bare name, so a
+    # duplicate basename resolves by directory or is reported ambiguous,
+    # never matched to every store of that name (CL-472: join(d, NAME)
+    # once NAME folds would otherwise claim every runs.jsonl in data/)
+    for c in [c for c in chains if "/" not in c]:
+        chains.discard(c)
+        if c.endswith(STORE_SUFFIXES):
+            bare.add(c)
     # a basename that is the tail of a chain in this file is not bare
     # (pin found 2026-09-18: every chain's last part was also listed bare)
     tails = {c.rsplit("/", 1)[-1] for c in chains}
@@ -210,18 +283,35 @@ def stores_named_by(files: Iterable[str], repo: str, stores: Mapping[str, List[s
         rel_f = os.path.relpath(f, repo).replace("\\", "/")
         chains, bare = path_literals(f)
         for base, rels in stores.items():
-            hits = [r for r in rels if any(r.endswith(c) or c.endswith(r) for c in chains
-                                           if c.endswith(base))]
-            if not hits and base in bare:
+            # whole-component suffixes only (CL-472): a chain ending in
+            # "xruns.jsonl" names no store called runs.jsonl. A chain names
+            # ONE path, so it resolves only when exactly one store matches
+            # it; a chain matching several (the suffix "x/runs.jsonl" under
+            # two directories called x) is not a reading of all of them
+            # (CL-472's gate found the pre-fold resolver naming every match)
+            hits: List[str] = []
+            unresolved = False
+            for c in chains:
+                if c.rsplit("/", 1)[-1] != base:
+                    continue
+                m = [r for r in rels if path_ends_with(r, c) or path_ends_with(c, r)]
+                if len(m) == 1:
+                    hits.append(m[0])
+                elif m:
+                    unresolved = True
+            if not hits and (unresolved or base in bare):
                 if len(rels) == 1:
-                    hits = rels
+                    hits = list(rels)
                 else:
                     # a duplicate basename named bare: resolve by a chain in
-                    # the same file that names the store's directory
-                    dirs = {c for c in chains}
-                    hits = [r for r in rels
-                            if any(os.path.dirname(r).endswith(d) or d.endswith(os.path.dirname(r))
-                                   for d in dirs)]
+                    # the same file that names the store's directory — again
+                    # only where that directory picks out exactly one store
+                    for d in chains:
+                        m = [r for r in rels
+                             if path_ends_with(os.path.dirname(r), d)
+                             or path_ends_with(d, os.path.dirname(r))]
+                        if len(m) == 1:
+                            hits.append(m[0])
                     if not hits:
                         ambiguous.append(f"{rel_f}: {base} -> {rels}")
             for r in hits:
@@ -456,11 +546,20 @@ def grade(repo: str, run_on: str, *, snapshot_path: Optional[str] = None,
         entry: Dict[str, object] = {"ran_since_previous": ran, "own_stores": len(d["own"]),
                                     "ambiguous": d["ambiguous"], "stores": {}}
 
+        # CL-472: a store name the derivation could not resolve is a store
+        # no stage below could grade; every receipt says so in its inputs
+        # note (the colour is unchanged — this names a partial reading, it
+        # is not a new detector), and the report line counts them
+        amb_note = (f"; {len(d['ambiguous'])} store name(s) UNATTRIBUTED "
+                    "(ambiguous basename, listed in the report)"
+                    if d["ambiguous"] else "")
+
         def rc(q: str, outcome: str, detail: str, note: str) -> None:
             receipts.append(CheckReceipt(
                 run_on=run_on, checker="DOUBLE_LOOP", component_no=no,
                 component_label=label, question_id=f"H32.{loop}.{q}",
-                outcome=outcome, seed=None, inputs_note=note, detail=detail))
+                outcome=outcome, seed=None, inputs_note=note + amb_note,
+                detail=detail))
 
         # ---- stage 3: filling
         filled_now, empty_eligible, empty_gated, inconclusive = [], [], [], []
@@ -601,6 +700,9 @@ def grade(repo: str, run_on: str, *, snapshot_path: Optional[str] = None,
         f"{loop} " + "/".join(outcomes.get(f"H32.{loop}.{q}", "?")
                               for q in ("stage3_filling", "stage4_self", "stage5_cross"))
         for loop in LOOPS) + " (filling/self/cross)"
+    n_amb = sum(len(d["ambiguous"]) for d in derived.values())
+    if n_amb:
+        report["line"] += f"; {n_amb} store name(s) UNATTRIBUTED (ambiguous)"
     try:
         from adaptive_apex.runtime import durable_replace as _dr  # F98 / CL-336: kill-safe
         _dr.write_text(report_path, json.dumps(report, indent=1, sort_keys=True), encoding="utf-8")
