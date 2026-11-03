@@ -55,3 +55,10 @@ admissions:
   #      ruled 0.5; the screen leg UNMEASURED, no look yet; research/R-CL473-
   #      swing-horizon.md). Double 7s read +0.182 and was NOT admitted.
   - {family: rsi2_trend, basis: ruling, dated: "2026-11-02", authority: "R-CL473-1 (CL-473), ledger addendum 1018"}
+  # ---- CL-517 (2026-11-03): the first sub-day family, by a later dated ruling
+  #      that names it (R-CL517-3, self-resolved and PROVISIONAL; IN FORCE,
+  #      AWAITING PRESENTATION). R2's own measurement is RECORDED beside it
+  #      (breadth +0.862 on the reference instruments' 15m streams against the
+  #      ruled 0.5; the screen leg UNMEASURED, no look yet;
+  #      artifacts/cl517_intraday_2026-11-03/r2_breadth_intraday_momentum.json).
+  - {family: intraday_momentum, basis: ruling, dated: "2026-11-03", authority: "R-CL517-3 (CL-517), ledger addendum of 2026-11-03 (session prod-e0)"}

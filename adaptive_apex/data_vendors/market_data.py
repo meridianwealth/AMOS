@@ -783,6 +783,56 @@ def eodhd_minutes(symbol: str, start_epoch: int, end_epoch: int) -> list:
     return [r for r in out if isinstance(r, dict)] if isinstance(out, list) else []
 
 
+#: Binance's own page size for one klines request.
+BINANCE_KLINES_LIMIT = 1000
+
+
+def binance_minutes(symbol: str, start_ms: int, end_ms: int) -> list:
+    """Binance's public 1-minute klines for a crypto `symbol` (``*-USD.CC``,
+    asked as the USDT pair, as `get_bars` asks) over [start_ms, end_ms), one
+    request per page of `BINANCE_KLINES_LIMIT`. F131 (CL-517): the fills of a
+    sub-hour decision are priced from these. No cache and no writes: the
+    minute store (`series/minute_bars.py`) keeps what it is given.
+
+    Each row is (open_ms, close, close_time_ms), the vendor's index 0, 4 and
+    6 ("Open time", "Close", "Close time", Binance Spot REST). A page that
+    returns nothing ends the walk; an HTTP refusal raises
+    `IntradayUnavailable` carrying `code` (the fetch memory's reading)."""
+    import time as _time
+    import urllib.error
+    import urllib.request
+    start_ms, end_ms = int(start_ms), int(end_ms)
+    if end_ms <= start_ms:
+        raise MarketDataMisuse(f"{symbol}: empty minute window")
+    base = symbol.replace("-USD.CC", "USDT")
+    out: list = []
+    cursor = start_ms
+    while cursor < end_ms:
+        url = ("https://api.binance.com/api/v3/klines?symbol="
+               f"{base}&interval=1m&startTime={cursor}&endTime={end_ms - 1}"
+               f"&limit={BINANCE_KLINES_LIMIT}")
+        req = urllib.request.Request(url, headers={"User-Agent": "apex-data-layer"})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                batch = json.loads(r.read())
+        except urllib.error.HTTPError as exc:
+            err = IntradayUnavailable(
+                f"{symbol}: Binance 1m klines refused with HTTP {exc.code}")
+            err.code = exc.code
+            err.headers = dict(exc.headers or {}) if exc.headers else {}
+            raise err from exc
+        if not isinstance(batch, list) or not batch:
+            break
+        for b in batch:
+            out.append((int(b[0]), float(b[4]),
+                        int(b[6]) if len(b) > 6 else int(b[0]) + 59_999))
+        if len(batch) < BINANCE_KLINES_LIMIT:
+            break
+        cursor = int(batch[-1][0]) + 60_000
+        _time.sleep(0.12)
+    return out
+
+
 def default_field(symbol: str) -> str:
     """The daily price field read when a universe entry names none — ONE
     declaration, read by `get_daily` and by the pre-sample block

@@ -272,7 +272,8 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
                       own_shortfalls_bps: Optional[Sequence] = None,
                       live_route_absent_reason: Optional[str] = None,
                       own_flat_round_trip_bps: Optional[float] = None,
-                      own_sample_source: Optional[str] = None
+                      own_sample_source: Optional[str] = None,
+                      measured_delay_absent_reason: Optional[str] = None
                       ) -> T2GateResult:
     """(a) T0 parity streak unbroken through T1; (b) paper trade count
     within the spec's expected range; (c) the strategy's paper shortfall
@@ -297,7 +298,16 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
     (`execution.live_route.live_route_absent_reason`) and it REFUSES the gate when
     set, carrying the reason onto the result. It defaults to `None` so existing
     callers are unchanged — and `None` means no RECORDED absence, never a verified
-    presence."""
+    presence.
+
+    **(f) A MEASURED DELAY, where the verdict stood on the bound.** R-CL517-2
+    (ledger addendum 1057, Hussain): a strategy judged under the venue's
+    DECLARED delay bound may enter T0 and T1 paper and may NOT be promoted
+    toward T2 or live while its venue's delay is unmeasured.
+    `measured_delay_absent_reason` is the caller's lookup
+    (`research/fill_convention.delay_wait_reason`); set, it REFUSES the gate,
+    the reason reading WAITS ON A MEASURED DELAY. None leaves (f) met, and
+    every existing caller unchanged."""
     lo, hi = expected_trade_range
     ci = shortfall_ci_gate(list(pooled_shortfalls_bps),
                            cost_dial_bps=cost_dial_bps)
@@ -331,6 +341,9 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
     conditions["d_ci_gate"] = ci.met
     # (e) `G26`: research-only instruments may never be promoted to live.
     conditions["e_live_route_exists"] = live_route_absent_reason is None
+    # (f) R-CL517-2: a verdict priced on the declared delay bound waits on
+    # the venue's measured delay before T2.
+    conditions["f_measured_delay_if_bound"] = measured_delay_absent_reason is None
     passed = all(conditions.values())
     failing = [k for k, v in conditions.items() if not v]
     return T2GateResult(
@@ -340,7 +353,9 @@ def t2_promotion_gate(*, parity_streak_unbroken: bool,
                  f"holding at T1: {', '.join(failing)}; {ci.reason}")
                 + f"; {c_note}"
                 + (f"; NO LIVE ROUTE: {live_route_absent_reason}"
-                   if live_route_absent_reason else "")),
+                   if live_route_absent_reason else "")
+                + (f"; {measured_delay_absent_reason}"
+                   if measured_delay_absent_reason else "")),
         containment=containment)
 
 

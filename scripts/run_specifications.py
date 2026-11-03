@@ -1434,6 +1434,52 @@ def r_seasonality(s, i, p, pos):
     return 1 if day <= d else 0
 
 
+def r_intraday_momentum(s, i, p, pos):
+    """Gao, Han, Li & Zhou (2018), "Market intraday momentum", JFE 129(2):
+    the first half-hour's return, from the previous session's close, predicts
+    the last half-hour's. LONG ONLY: long over the last `hold_min` minutes when
+    the first `open_min` minutes rose (and, with `confirm` 1, when the half-hour
+    before the hold rose too, their eta(r1, r12)); flat at every other bar.
+
+    R1 BASIS: primary source cited, read from the paper's own text (grade A):
+    r1 runs from "previous day's close price" to "the price at 10:00am"; the
+    position is taken "at the beginning of the last half-hour" and "closed at
+    the market close"; long-only because "intraday momentum is a phenomenon
+    specific to days when the first half-hour returns are positive" (their
+    section 5.1). The trading day, its open and its close are the venue's
+    (`adaptive_apex/research/intraday_session.py`: the exchange session, the
+    ruled 17:00 New York FX day, the UTC day for crypto). Which bars decide is
+    a function of each bar's CLOSE INSTANT, never of its position, so a
+    positional 15m series (EODHD's) is read where its bars actually closed.
+
+    The scope (`family_scope.INTRADAY_FAMILIES`) injects `symbol` and
+    `interval`, and the gate's I4 proves it does on every admitted cell.
+    Called without them the rule cannot know its venue's day and holds FLAT,
+    as every scope-bound family does without its input (`vrp_timing` without
+    the VIX, `volume_spike` without volume): a raise here broke the F67
+    detector, which runs every family's candidate on a bare price series."""
+    from adaptive_apex.research import intraday_session as _isn
+    sym, iv = p.get("symbol"), p.get("interval")
+    if not sym or not iv:
+        return 0
+    roles = _isn.roles_for(sym, iv, s, open_min=p["open_min"],
+                           hold_min=p["hold_min"])
+    r = roles.role.get(i)
+    if r == _isn.HOLD:
+        return pos
+    if r != _isn.ENTRY:
+        return 0
+    ref = roles.entries[i]
+    if ref.held:
+        return 0
+    if not s[ref.open_end][1] > s[ref.prev_close][1]:
+        return 0
+    if p.get("confirm"):
+        if ref.confirm_start is None or not s[i][1] > s[ref.confirm_start][1]:
+            return 0
+    return 1
+
+
 SINGLE = {"breakout": r_breakout, "ma_cross": r_ma_cross,
           "ts_momentum": r_ts_momentum, "stretch_reversion": r_stretch,
           "rsi_reversion": r_rsi, "seasonality": r_seasonality,
@@ -1458,7 +1504,10 @@ SINGLE = {"breakout": r_breakout, "ma_cross": r_ma_cross,
           "vrp_timing": r_vrp_timing, "low_vol_rank": r_low_vol_rank,
           # CL-473 (2026-11-02): the swing horizon, with the trend filter as an
           # element (R-CL473-1, self-resolved and PROVISIONAL).
-          "rsi2_trend": r_rsi2_trend}
+          "rsi2_trend": r_rsi2_trend,
+          # CL-517 (2026-11-03): the first SUB-DAY family, decided on each
+          # bar's close instant against its venue's trading day.
+          "intraday_momentum": r_intraday_momentum}
 
 #: Grids, keyed to E15a's sweep. Each entry is a list of param dicts and the
 #: PRE-REGISTERED candidate index.
@@ -1596,6 +1645,13 @@ GRIDS = {
     "rsi2_trend": ([{"trend": t, "entry": e, "exit_ma": 5}
                     for t in (200, 0) for e in (10, 5)],
                    {"trend": 200, "entry": 10, "exit_ma": 5}),
+    # CL-517 (2026-11-03). R1 BASIS: primary source cited (Gao, Han, Li & Zhou
+    # 2018, grade A, read from the paper). The candidate is their eta(r1): the
+    # first half-hour, the last half-hour. The one other point is their
+    # eta(r1, r12), the published confirming signal. No window was searched.
+    "intraday_momentum": ([{"open_min": 30, "hold_min": 30, "confirm": c}
+                           for c in (0, 1)],
+                          {"open_min": 30, "hold_min": 30, "confirm": 0}),
     "xs_momentum": ([{"look": l, "K": k} for l in (126, 252)
                      for k in (1, 2, 3)], {"look": 252, "K": 2}),
     "vol_target": ([{"N": n} for n in (20, 60, 120, 250)], {"N": 60}),

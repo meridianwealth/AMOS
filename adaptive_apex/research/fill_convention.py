@@ -103,6 +103,11 @@ SAME_CLOSE = "same_close"
 NEXT_CLOSE = "next_close"
 NEXT_OPEN = "next_open"
 CLOSE_PLUS_LATENCY = "close_plus_latency"
+#: CL-517 question (b), RULED (R-CL517-2, ledger addendum 1057): a sub-day
+#: decision priced at its close plus a DECLARED per-venue delay bound, because
+#: the venue's delay is not yet measured. A judgement priced so may enter T0
+#: and T1 paper and WAITS ON A MEASURED DELAY before T2 (`delay_wait_reason`).
+CLOSE_PLUS_BOUND = "close_plus_bound"
 #: The judge's convention since R-CL476-1: the venue's executable fill bar by
 #: bar, the next close where the series cannot price it.
 VENUE_EXECUTABLE = "venue_executable"
@@ -120,6 +125,10 @@ MEANING = {
                 "session's open on a session venue)"),
     CLOSE_PLUS_LATENCY: ("decided on close i, filled a fixed latency after "
                          "it on a continuous venue, priced from finer bars"),
+    CLOSE_PLUS_BOUND: ("decided on close i (a sub-day bar), filled the "
+                       "venue's DECLARED a-priori delay bound after it, "
+                       "priced from finer bars, because its measured delay "
+                       "does not exist yet (R-CL517-2)"),
     VENUE_EXECUTABLE: ("decided on close i, filled where its venue can fill "
                        "it (continuous: close plus the measured delay; "
                        "session: the next open), at close i+1 on any bar the "
@@ -304,9 +313,17 @@ def latency_fills(decision_times: Sequence[_dt.datetime],
 NO_OPEN = "no recorded open for the bar"
 NO_LATENCY = "execution delay not measured"
 NO_CLOCK = "the bar's close instant is not on a confirmed clock"
-NO_FINE = "no 1h bar inside the next bar at the close plus the delay"
+#: CL-517: the finer bars are the 1h file for a bar of an hour or more and the
+#: minute store (`series/minute_bars.py`) for a sub-hour bar. No judged row has
+#: ever carried this reason (no delay is bounded yet), so its words could change.
+NO_FINE = "no finer bar inside the next bar at the close plus the delay"
 INTRADAY_SESSION = ("an intraday bar on a session venue: its next open is not "
                     "a session open")
+#: CL-517 (F131): an intraday decision on a session venue whose next bar lies
+#: in the NEXT session — its fill would be that session's open, which no
+#: intraday file records.
+SESSION_BOUNDARY = ("an intraday decision whose next bar is in the next "
+                    "session: that session's open is not recorded")
 NOT_PLANNED = "no fill plan was built for this call"
 
 
@@ -455,13 +472,21 @@ def plan_fills(series: Sequence[Tuple[str, float]], *, venue_class: str,
                fine: Optional[Sequence[Tuple[_dt.datetime, float]]] = None,
                latency_s: Optional[float] = None, latency_basis: str = "",
                why_no_inputs: str = "",
-               inputs: Sequence[Tuple[str, str]] = ()) -> FillPlan:
+               inputs: Sequence[Tuple[str, str]] = (),
+               session_day: Optional[Mapping[str, object]] = None,
+               bounded: bool = False) -> FillPlan:
     """The judge's fills for one series, bar by bar (R-CL476-1).
 
     SESSION: a decision on bar j-1 executes at bar j's OPEN, ``opens[date]``,
     already on the series' own price scale; a bar with no positive open falls
     back. An intraday bar on a session venue falls back entirely (its "next
-    open" is the next bar, not the next session).
+    open" is the next bar, not the next session) — UNLESS (CL-517,
+    R-CL517-4, provisional) a bounded delay, each bar's close instant, finer
+    bars and each bar's trading day (`session_day`) are all given: inside a
+    session the venue trades continuously, so a decision is then priced as a
+    continuous venue's is, at its close plus the delay, and only where its
+    next bar lies in the SAME session; a decision whose next bar opens the
+    next session falls back (`SESSION_BOUNDARY`).
 
     CONTINUOUS: a decision on bar j-1 executes at the first 1h close at or
     after ``close_utc[date_{j-1}] + latency_s``, provided that 1h close lies
@@ -472,6 +497,10 @@ def plan_fills(series: Sequence[Tuple[str, float]], *, venue_class: str,
     close falls back (`NO_FINE`).
 
     The fallback is the next close: ``inner[j] = close[j]``.
+
+    `bounded` (R-CL517-2): `latency_s` is the venue's DECLARED bound, not a
+    measurement, and the plan's target is CLOSE_PLUS_BOUND, so every record
+    names what its fills stood on.
     """
     closes = [c for _, c in series]
     dates = [d for d, _ in series]
@@ -484,7 +513,12 @@ def plan_fills(series: Sequence[Tuple[str, float]], *, venue_class: str,
                   inputs=tuple(inputs))
     if venue_class == SESSION:
         if interval != "1d":
-            return next_close_plan(closes, reason=INTRADAY_SESSION, **common)
+            if (latency_s is None or not close_utc or not fine
+                    or not session_day):
+                return next_close_plan(closes, reason=INTRADAY_SESSION, **common)
+            common["target"] = CLOSE_PLUS_BOUND if bounded else CLOSE_PLUS_LATENCY
+            return _latency_plan(series, close_utc, fine, latency_s, common,
+                                 session_day=session_day)
         if not opens:
             return next_close_plan(closes, reason=why_no_inputs or NO_OPEN,
                                    **common)
@@ -502,12 +536,25 @@ def plan_fills(series: Sequence[Tuple[str, float]], *, venue_class: str,
                 why.append(NO_OPEN)
         return FillPlan(inner=tuple(inner), executable=tuple(ex),
                         reasons=tuple(why), **common)
+    if bounded and interval != "1d":
+        common["target"] = CLOSE_PLUS_BOUND
     if latency_s is None:
         return next_close_plan(closes, reason=why_no_inputs or NO_LATENCY,
                                **common)
     if not close_utc or not fine:
         return next_close_plan(closes, reason=why_no_inputs or NO_FINE,
                                **common)
+    return _latency_plan(series, close_utc, fine, latency_s, common)
+
+
+def _latency_plan(series, close_utc, fine, latency_s, common, *,
+                  session_day: Optional[Mapping[str, object]] = None) -> FillPlan:
+    """A decision on bar j-1 executes at the first fine close at or after its
+    close instant plus the delay, provided that fine close lies inside bar j;
+    with `session_day`, only where bars j-1 and j share a trading day."""
+    closes = [c for _, c in series]
+    dates = [d for d, _ in series]
+    n = len(series)
     lat = _dt.timedelta(seconds=float(latency_s))
     inner, ex, why = [None], [False], [""]
     k = 0
@@ -518,6 +565,13 @@ def plan_fills(series: Sequence[Tuple[str, float]], *, venue_class: str,
             ex.append(False)
             why.append(NO_CLOCK)
             continue
+        if session_day is not None:
+            d0, d1 = session_day.get(dates[j - 1]), session_day.get(dates[j])
+            if d0 is None or d1 is None or d0 != d1:
+                inner.append(closes[j])
+                ex.append(False)
+                why.append(SESSION_BOUNDARY)
+                continue
         target_t = t0 + lat
         while k < len(fine) and fine[k][0] < target_t:
             k += 1
@@ -578,6 +632,117 @@ def measured_latency_s(record: Optional[Mapping], venue: str
 
 #: Which venue's delay a continuous suffix reads (`execution_delay` venues).
 LATENCY_VENUE = {".CC": "kraken", ".FOREX": "ibkr"}
+
+
+# -- the declared delay bound (CL-517 question (b), R-CL517-2) -----------------
+
+@dataclass(frozen=True)
+class DelayBound:
+    seconds: float
+    dated: str
+    basis: str
+
+
+#: R-CL517-2 (ledger addendum 1057, Hussain "yes" to option 1): where the
+#: venue's delay is unmeasured, a SUB-DAY decision may be priced at its close
+#: plus this bound, never smaller than the live loop's own poll interval.
+#: R1, per venue:
+#:   * the poll interval is MEASURED: the tester cycle that runs the live path
+#:     (`scripts/t2_live_run.py`) ran 24 times a day on each of 2026-10-24 to
+#:     2026-11-02 (`data/tester/loop_progress.jsonl`), 3,600 s, its daemon
+#:     argument (`scripts/daemon_manager.py`, tester, --interval-seconds 3600);
+#:   * kraken's accept-to-fill is MEASURED at 0.0 s venue-side by the two
+#:     Kraken probes (addendum 1057's reading);
+#:   * ibkr's is CHOSEN A PRIORI at 60 s: no IBKR probe has filled; a market
+#:     order on a liquid IBKR FX pair or US name fills in seconds, and one
+#:     minute is the coarsest bar any fill here is priced from.
+#: Consequence, measured and recorded (research/R-CL517-intraday-horizon.md):
+#: a bound of an hour is longer than a 15m or a 1h bar, so no finer bar lies
+#: inside the next bar and those decisions fall back to the next close
+#: (NO_FINE) by the ruling's own clause; on 4h and 8h bars it prices.
+DELAY_BOUNDS = {
+    "ibkr": DelayBound(3660.0, "2026-11-03",
+                       "the live loop's measured poll interval 3,600 s plus an "
+                       "a-priori 60 s IBKR accept-to-fill (no IBKR probe has "
+                       "filled)"),
+    "kraken": DelayBound(3600.0, "2026-11-03",
+                         "the live loop's measured poll interval 3,600 s plus "
+                         "the Kraken probes' measured 0.0 s accept-to-fill"),
+}
+#: The ONE declared word (R-CL517-2 (v)): "bound" prices a sub-day decision at
+#: the bound where the delay is unmeasured; "next_close" reverts every such
+#: decision to the next-close fallback, named NO_LATENCY as before.
+DELAY_BOUND_POLICY = "bound"
+DELAY_BOUND_POLICIES = ("bound", "next_close")
+
+
+def declared_latency_s(venue: str, interval: str) -> Tuple[Optional[float], str]:
+    """The declared bound for a SUB-DAY decision on `venue`, or (None, why)."""
+    if interval == "1d":
+        return None, "a daily decision: the bound is for sub-day decisions only"
+    if DELAY_BOUND_POLICY not in DELAY_BOUND_POLICIES:
+        raise FillConventionUndefined(f"DELAY_BOUND_POLICY {DELAY_BOUND_POLICY!r}")
+    if DELAY_BOUND_POLICY == "next_close":
+        return None, "DELAY_BOUND_POLICY next_close: the bound is reverted"
+    b = DELAY_BOUNDS.get(venue)
+    if b is None:
+        return None, f"no declared delay bound for venue {venue!r}"
+    return b.seconds, (f"A PRIORI BOUND (R-CL517-2, dated {b.dated}): "
+                       f"{b.seconds:.0f} s for {venue}, {b.basis}")
+
+
+def _plan_of(row: Mapping) -> Mapping:
+    block = row.get("fill_convention") if isinstance(row, Mapping) else None
+    if not isinstance(block, Mapping):
+        return {}
+    return block.get("plan") or {}
+
+
+def priced_under_bound(row: Mapping) -> bool:
+    """Did any bar of this judged row's verdict stand on the declared bound?"""
+    plan = _plan_of(row)
+    return (plan.get("target") == CLOSE_PLUS_BOUND
+            and int(plan.get("bars_executable") or 0) > 0)
+
+
+def venue_of_symbol(symbol: str) -> Optional[str]:
+    """The `execution_delay` venue a symbol's orders go to."""
+    for suf, v in LATENCY_VENUE.items():
+        if symbol.endswith(suf):
+            return v
+    return "ibkr" if venue_class_for(symbol) == SESSION else None
+
+
+def delay_wait_reason(row: Mapping, delay_record: Optional[Mapping]) -> Optional[str]:
+    """R-CL517-2 (iii): a strategy judged under the bound may not be promoted
+    toward T2 or live while its venue's delay is unmeasured. The reason, or
+    None (not priced under the bound, or its venue now measured)."""
+    if not priced_under_bound(row):
+        return None
+    venue = venue_of_symbol(str(row.get("instrument") or ""))
+    lat, why = measured_latency_s(delay_record, venue or "?")
+    if lat is not None:
+        return None
+    return (f"WAITS ON A MEASURED DELAY: judged under the declared bound "
+            f"({str(_plan_of(row).get('latency_basis', ''))[:120]}); {why}")
+
+
+def bound_rejudges_due(rows: Sequence[Mapping], delay_record: Optional[Mapping]
+                       ) -> List[dict]:
+    """R-CL517-2 (iv): the judged rows priced under the bound whose venue now
+    has a MEASURED delay; each owes a re-run under it."""
+    due = []
+    for r in rows:
+        if not priced_under_bound(r):
+            continue
+        venue = venue_of_symbol(str(r.get("instrument") or ""))
+        lat, why = measured_latency_s(delay_record, venue or "?")
+        if lat is not None:
+            due.append({"strategy_id": r.get("strategy_id"),
+                        "instrument": r.get("instrument"),
+                        "interval": r.get("interval"), "venue": venue,
+                        "measured_latency_s": lat, "basis": why})
+    return due
 
 
 # ── the open column's clock ────────────────────────────────────────────────

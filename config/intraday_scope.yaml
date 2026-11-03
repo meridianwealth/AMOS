@@ -1,0 +1,80 @@
+# THE VENUE SCOPE OF THE SUB-DAY FAMILY, AS DATED DATA. Read by
+# `adaptive_apex/research/intraday_scope.py`; consulted by
+# `adaptive_apex/research/family_scope.py` for every INTRADAY family.
+#
+# RULED: CL-517 question (a), R-CL517-1, ledger addendum 1056 (Hussain,
+# 2026-11-03), verbatim: "yes for now for the trading scope, however this will
+# need looking at again once we have the futures contract management set up.
+# and it needs to also be adjustable so where we get better and more edge we
+# do the first look over there".
+#
+# WHAT THE FILE IS. One entry per venue CLASS, each with its state, the date it
+# took that state, its basis and the measurement it stands on. Widening or
+# narrowing the scope is a DATED EDIT of this file (its ruling named), never a
+# rebuild. A class not listed is OUT of scope (crypto: Kraken's registered round
+# trip is 180 bps against an edge of about 3 bps a trade; the research note,
+# section 2). The scope is to be looked at again once a futures risk framework
+# exists (CL-221 / F71); that re-look is Hussain's, raised by the assistant.
+#
+# STATES:
+#   admitted                    the family is hunted on the class's 15m cells
+#   admitted_on_measured_spread the class is admitted, but a NAME is hunted only
+#                               once it is listed under `measured_spread_names`
+#                               (until then it reads WAITING ON A MEASURED SPREAD)
+#   declared_second             named by the ruling, NOT hunted; admitted by a
+#                               dated edit when its `condition` is met
+#
+# THE FIRST LOOK is ordered by measured net edge per class, re-read at every
+# sweep (`intraday_scope.look_order`); `cost_reference` names the registered
+# instruments whose all-in round trip orders the classes that have no
+# measurement yet.
+version: intraday-scope-1
+family: intraday_momentum
+ruling: "R-CL517-1, ledger addendum 1056"
+
+classes:
+  - class: fx
+    match: {suffix: ".FOREX", exclude_base: [XAU, XAG, XPT, XPD]}
+    state: admitted
+    since: "2026-11-03"
+    basis: "R-CL517-1 (i), ledger addendum 1056: the IBKR FX crosses, with US equities"
+    measurement: >-
+      registry all-in round trip at USD 5,000 (2026-11-03): EURUSD 12.4,
+      CHFSGD 19.55, CHFZAR 12.31 bps; at USD 200,000 4.8, 4.35, 4.71 (the USD 2
+      minimum dominates below about USD 50,000); the crosses' spreads are
+      quote-measured (v2/v3)
+    cost_reference: [EURUSD.FOREX, CHFSGD.FOREX, CHFZAR.FOREX]
+  - class: us_equity
+    match: {suffix: ".US"}
+    state: admitted_on_measured_spread
+    since: "2026-11-03"
+    basis: >-
+      R-CL517-1 (i), ledger addendum 1056: admitted to the hunt only once the
+      registry carries a MEASURED quote spread for the name (CL-286's feed,
+      Hussain's act, one sampled day per name), never charged the bound
+    measurement: >-
+      none yet: SPY.US's spread point is addendum 772's one-sided 99% UPPER
+      BOUND (7.11 bps); AMD.US and CHRW.US carry delayed-quote points that the
+      registry itself reads "INTERIM, UNMEASURED by realtime quotes"
+    # Each name enters by a dated edit naming the registry version that
+    # carries its realtime-measured quote spread. Empty is the ruled state
+    # until the feed is enabled.
+    measured_spread_names: []
+    cost_reference: [SPY.US, AMD.US]
+  - class: spot_metal
+    match: {suffix: ".FOREX", base: [XAU, XAG, XPT, XPD]}
+    state: declared_second
+    since: "2026-11-03"
+    basis: "R-CL517-1 (ii), ledger addendum 1056: London spot gold, the declared SECOND scope"
+    condition: >-
+      admitted by a dated edit once the fx class has passed or refused a family
+      on its own evidence; the physical-backed US metal funds follow the
+      us_equity class
+    measurement: "registry XAUUSD v1: 17.48 bps at USD 5,000 (a one-sided upper bound on its spread)"
+    cost_reference: [XAUUSD.FOREX]
+
+# CL-517 question (b) is RULED (R-CL517-2, ledger addendum 1057): the delay
+# bound a sub-day decision may be priced at is a DATED CONSTANT with its basis
+# in `adaptive_apex/research/fill_convention.py` (`DELAY_BOUNDS`, reverted by
+# the one word `DELAY_BOUND_POLICY`), not a scope entry: it is a property of
+# the venue and the live loop, and every family's sub-day judgement reads it.

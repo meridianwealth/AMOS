@@ -170,12 +170,16 @@ FAMILY_SHAPE = {
     # PRIORI from the shape's definition: RSI(2) is a bounded oscillator at an
     # extreme.
     "rsi2_trend": "oscillator_extreme",
+    # CL-517 (2026-11-03), R-CL517-3, self-resolved and PROVISIONAL, CHOSEN A
+    # PRIORI from the shape's definition: the sign of the asset's own past
+    # return (its first half-hour), continuation-signed.
+    "intraday_momentum": "trend",
 }
 
 #: The provisional part of version 2, named so no reader takes it as ruled.
 PROVISIONAL_SHAPES = frozenset({"aux_trend", "lead_lag", "aux_extreme",
                                 "volume_spike", "vrp_timing", "low_vol_rank",
-                                "rsi2_trend"})
+                                "rsi2_trend", "intraday_momentum"})
 
 #: Each shape's bias direction (the 2026-10-09 key ruling: version 2
 #: "records each shape's bias direction"). CHOSEN A PRIORI from each shape's
@@ -226,7 +230,10 @@ FAMILY_THEME = {
     **{f: "momentum" for f in (
         "ts_momentum", "ma_cross", "breakout", "ma_crossover", "macd",
         "hull_ma", "bollinger_squeeze", "vcp", "xs_momentum", "aux_trend",
-        "lead_lag")},
+        "lead_lag",
+        # CL-517 (2026-11-03): intraday time-series momentum, the theme's
+        # sub-day end (R-CL517-3, PROVISIONAL)
+        "intraday_momentum")},
     **{f: "short_term_reversal" for f in (
         "stretch_reversion", "rsi_reversion", "stoch_rsi", "log_corridor",
         "divergence", "dead_cat", "martingale_dca",

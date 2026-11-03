@@ -1,0 +1,209 @@
+{
+ "gate": "mc_cl517_intraday_family",
+ "ok": {
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": true,
+  "I5": true,
+  "I6": true,
+  "I7": true,
+  "I8": true
+ },
+ "plant": null,
+ "results": {
+  "I1": {
+   "AMD.US": {
+    "bars_checked": 520,
+    "first": [],
+    "mismatches": 0
+   },
+   "BTC-USD.CC": {
+    "bars_checked": 1920,
+    "first": [],
+    "mismatches": 0
+   },
+   "EURUSD.FOREX": {
+    "bars_checked": 1920,
+    "first": [],
+    "mismatches": 0
+   },
+   "SPY.US": {
+    "bars_checked": 520,
+    "first": [],
+    "mismatches": 0
+   },
+   "SPY.US (planted positional)": {
+    "bars_checked": 520,
+    "first": [],
+    "mismatches": 0
+   }
+  },
+  "I2": {
+   "days": 251,
+   "dst_mondays_entered": 2,
+   "entries_clock": 251,
+   "entries_off_instant_clock": 0,
+   "entries_off_one_bar_positional": 0,
+   "entries_positional": 250,
+   "half_days": [
+    "2026-11-27",
+    "2026-12-24"
+   ],
+   "position_mismatches_vs_reference": 0
+  },
+  "I3": {
+   "continuous_edge": {
+    "delay_60s": {
+     "mean": 0.00218345,
+     "n": 184,
+     "se": 0.00025263
+    },
+    "next_close": {
+     "mean": 0.00118076,
+     "n": 184,
+     "se": 0.00025622
+    }
+   },
+   "continuous_fallback_share_of_delay": 0.5408,
+   "continuous_null": {
+    "delay_60s": {
+     "mean": 0.00027613,
+     "n": 175,
+     "se": 0.000232
+    },
+    "next_close": {
+     "mean": -0.00017217,
+     "n": 175,
+     "se": 0.0002483
+    }
+   },
+   "session_edge": {
+    "delay_60s": {
+     "mean": 0.00103653,
+     "n": 252,
+     "se": 0.00016254
+    },
+    "next_close": {
+     "mean": 0.00057184,
+     "n": 252,
+     "se": 0.00014607
+    }
+   },
+   "session_fallback_share_of_delay": 0.5517,
+   "session_null": {
+    "delay_60s": {
+     "mean": -1.616e-05,
+     "n": 243,
+     "se": 0.00014735
+    },
+    "next_close": {
+     "mean": -4.232e-05,
+     "n": 243,
+     "se": 0.0001507
+    }
+   }
+  },
+  "I4": {
+   "005930.KO 15m": [
+    "out",
+    "intraday_momentum: no trading day is owned for 005930.KO's venue (intraday_session)"
+   ],
+   "BTC-USD.CC 15m": [
+    "in",
+    "intraday_momentum: a 15m cell on a venue with an owned trading day"
+   ],
+   "BTC-USD.CC 4h": [
+    "out",
+    "intraday_momentum holds 30 minutes (CL-517): a 4h bar cannot carry a hold of two bars inside it"
+   ],
+   "EURUSD.FOREX 15m": [
+    "in",
+    "intraday_momentum: a 15m cell on a venue with an owned trading day"
+   ],
+   "EURUSD.FOREX 1d": [
+    "out",
+    "intraday_momentum holds 30 minutes (CL-517): a 1d bar cannot carry a hold of two bars inside it"
+   ],
+   "ISUS.LSE 15m": [
+    "in",
+    "intraday_momentum: a 15m cell on a venue with an owned trading day"
+   ],
+   "SPY.US 15m": [
+    "in",
+    "intraday_momentum: a 15m cell on a venue with an owned trading day"
+   ],
+   "SPY.US 1h": [
+    "out",
+    "intraday_momentum holds 30 minutes (CL-517): a 1h bar cannot carry a hold of two bars inside it"
+   ]
+  },
+  "I5": {
+   "bars": 520,
+   "days": 20,
+   "executable": 500,
+   "fourh_close_is_stamp_plus_1h": true,
+   "no_delay_continuous": [
+    "execution delay not measured"
+   ],
+   "no_delay_session": [
+    "an intraday bar on a session venue: its next open is not a session open"
+   ],
+   "other_reasons": [],
+   "session_boundary": 19
+  },
+  "I6": {
+   "D-517": "ADMIT k_new=1",
+   "by_k_new": {
+    "0": {
+     "door_crit_z": 2.6279,
+     "fwer_null": 0.0278,
+     "fwer_upper95": 0.032,
+     "power_new_edge": null,
+     "power_old_edge": 0.3847
+    },
+    "1": {
+     "door_crit_z": 2.6594,
+     "fwer_null": 0.0253,
+     "fwer_upper95": 0.0293,
+     "power_new_edge": 0.3892,
+     "power_old_edge": 0.3842
+    }
+   },
+   "prereg_sha1": "62b564c1362099774378a9dd531ee3118894e965",
+   "read": null,
+   "uncounted_twin_above_counted_by_2se": false,
+   "uncounted_twin_crit_z": 2.6242,
+   "uncounted_twin_fwer": 0.0267,
+   "world": {
+    "judged_share": 0.3,
+    "k_old": 8,
+    "others": 6,
+    "reasks": 6,
+    "reps": 4000,
+    "rho_new_old": 0.0,
+    "rho_old": 0.45,
+    "rho_other": 0.2,
+    "shift": 2.5
+   }
+  },
+  "I8": {
+   "BTC-USD.CC": {
+    "cycle_s": 3600,
+    "entries": 732,
+    "mean_share_of_hold_captured": 0.2583,
+    "share_acted_before_close": 0.5,
+    "share_exits_after_close": 0.7333
+   },
+   "SPY.US": {
+    "cycle_s": 3600,
+    "entries": 501,
+    "mean_share_of_hold_captured": 0.3423,
+    "share_acted_before_close": 0.584,
+    "share_exits_after_close": 0.7333
+   }
+  }
+ },
+ "seed": 43,
+ "verdict": "GREEN"
+}

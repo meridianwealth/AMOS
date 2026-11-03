@@ -386,8 +386,11 @@ def test_plant_f_every_family_the_loop_spawns_resolves_under_the_judges_key():
     the key the judge uses. mech-v4 (Hussain, "accepted", addendum 779)."""
     # mech-v5 (CL-473, 2026-11-02) added the two swing families and changed no
     # v4 entry; the version pin moved with it, the resolution check did not.
-    assert fm.MECHANISM_VERSION == "mech-v5"
+    # mech-v6 (CL-517, 2026-11-03) added the sub-day family and changed no v4
+    # or v5 entry; the pin moved again, the resolution check did not.
+    assert fm.MECHANISM_VERSION == "mech-v6"
     assert "mech-v4" in fm.PREVIOUS_MECHANISM_VERSIONS
+    assert "mech-v5" in fm.PREVIOUS_MECHANISM_VERSIONS
     for fam, mech in MECH_V4.items():
         assert fm.mechanism_of(fam) == (mech, fm.MECHANISM_VERSION), fam
         assert fm.FAMILY_MECHANISM[fam] == mech, fam

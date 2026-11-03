@@ -2264,6 +2264,12 @@ CL_DISPOSITION: dict = {
     # ruled (1046) - the occasion's statistic kept as built with its measured size domain, F59's gate
     # accepted RED on the ruled checks, F65's gate pins the over-size side; no register row
     "203": FOLDED_DONE,
+    # F131 (2026-11-03, prod-e0, addendum 1059): CL-517 FIXED - the first sub-day family
+    # (intraday momentum) on a session clock, scoped as ruled (R-CL517-1) and priced from
+    # minutes at the declared bound (R-CL517-2); CL-519 FIXED in the same diff - a 4h/8h
+    # bar's close instant is one hour after its stamp
+    "517": FOLDED_DONE,
+    "519": FOLDED_DONE,
 }
 
 

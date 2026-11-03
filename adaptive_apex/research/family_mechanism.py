@@ -23,7 +23,11 @@ from __future__ import annotations
 
 from typing import Tuple
 
-MECHANISM_VERSION = "mech-v5"  # v5 2026-11-02 (CL-473, R-CL473-4, self-resolved
+MECHANISM_VERSION = "mech-v6"  # v6 2026-11-03 (CL-517, R-CL517-3, self-resolved
+# and PROVISIONAL, IN FORCE, AWAITING PRESENTATION): intraday_momentum added as
+# time_series. v1-v5 entries unchanged, byte for byte.
+#
+# ~~MECHANISM_VERSION = "mech-v5"~~  v5 2026-11-02 (CL-473, R-CL473-4, self-resolved
 # and PROVISIONAL, IN FORCE, AWAITING PRESENTATION): rsi2_trend added as
 # time_series. v1-v4 entries unchanged, byte for byte.
 #
@@ -44,7 +48,8 @@ MECHANISM_VERSION = "mech-v5"  # v5 2026-11-02 (CL-473, R-CL473-4, self-resolved
 # ratified by Hussain ("ratified", on the stated one-line convention);
 # the cross_sectional shelf is no longer empty. v1's seventeen
 # time_series entries unchanged.
-PREVIOUS_MECHANISM_VERSIONS = ("mech-v1", "mech-v2", "mech-v3", "mech-v4")
+PREVIOUS_MECHANISM_VERSIONS = ("mech-v1", "mech-v2", "mech-v3", "mech-v4",
+                               "mech-v5")
 
 #: Ruled once per family (gap-check D). Unlisted family -> no mechanism
 #: ruled -> multi refused, never guessed.
@@ -111,6 +116,11 @@ FAMILY_MECHANISM = {
     #: within a set: the basis v3 used for stoch_rsi. Baskets stay REFUSED
     #: under R-CL-27.
     "rsi2_trend": "time_series",
+    #: mech-v6, 2026-11-03 (CL-517, R-CL517-3, self-resolved and PROVISIONAL):
+    #: the first sub-day rule. It reads ONE instrument's own prices (its first
+    #: half-hour against its previous close) and ranks nothing within a set.
+    #: Baskets stay REFUSED under R-CL-27.
+    "intraday_momentum": "time_series",
 }
 
 

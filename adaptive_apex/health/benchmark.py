@@ -1396,6 +1396,15 @@ FAULT_CLASS: Dict[str, str] = {
     # WAITS_ON_EXECUTION honestly; the gap is a design absence the owner
     # named, the sub-day half of CL-473's frequency gap
     "CL-517": "K00:design",
+    # a 15m/4h/8h bar's stamp is a positional sample's, not the bar's clock
+    # interval
+    "CL-518": "K11",
+    # a fill plan's close instant later than the bar closed
+    "CL-519": "K11",
+    # the ruled re-run of bound-priced verdicts has a detector and no executor
+    "CL-520": "K09",
+    # the live order path's cadence, not a store
+    "CL-521": "K00:venue",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

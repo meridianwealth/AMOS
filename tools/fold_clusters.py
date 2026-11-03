@@ -330,7 +330,7 @@ CLUSTERS = (
                   "in volume and have never reached a gate, and a timestamp "
                   "the estate minted itself is used where the DATA's own time "
                   "is owed (estate-wide, three loops)",
-        rows=("10", "16", "66", "72", "214", "327", "410", "416", "487"),
+        rows=("10", "16", "66", "72", "214", "327", "410", "416", "487", "518"),
         files=("adaptive_apex/data_vendors/market_data.py",
                "adaptive_apex/data_vendors/http_client.py",
                "adaptive_apex/data_vendors/response_taxonomy.py",
@@ -1486,7 +1486,7 @@ CLUSTERS = (
     Cluster(
         key="F131-INTRADAY-HORIZON",
         mechanism="the hunt runs daily rules on sub-day bars and scopes every newer family to 1d, and the judge prices a sub-day decision at the next close while the fill delay is unmeasured, so no intraday horizon has ever been tested or could pass",
-        rows=("517",),
+        rows=("517", "519", "520", "521"),
         files=("adaptive_apex/research/family_scope.py", "adaptive_apex/research/theme_variants.py", "scripts/run_specifications.py", "adaptive_apex/research/fill_convention.py"),
         tier=2,
         note="Opened 2026-11-03 by amos-assistant on Hussain's word in the assistant session (\"have we built the day trading and swing trading rules?\"; \"let's finish what the day trading rules are waiting on first and then adopt a live copy\"; \"let's do what can be done now\"). Held by amos-assistant for his hand. Two rulings: the venue, and whether an a-priori delay bound may stand in until 29 fills exist; the family research, the 1-minute fetch and the live-cadence check wait on neither. The measured delay itself waits on an adopted release and live-mode approval (F109, section 12). DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: F01 is the judge's fill convention and validation set, built (CL-476) so that a decision is priced at its venue's fill where the delay is bounded; this row is the absence of any sub-day family to judge and the venue decision, and it shares the judge only as the CONSUMER of the family, not the mechanism; F04-SHAPE-MAP-COVERAGE: F04 built the 1-to-10-day swing half of the frequency gap (CL-473) and is CLOSED; its families are scoped daily by design, and this row is the sub-day half with a venue decision and a fill-pricing dependency F04 never had; F125-FORWARD-AUX-REPLAY: F125 is the forward stage replaying an aux feed for the F04 non-price families; this row shares family_scope.py only as the file that scopes families to 1d, and its mechanism is a missing sub-day horizon in the hunt, not a forward replay; F16-PAPER-AND-FORWARD-EVIDENCE: F16 is the forward stage's evidence on holders; this row is upstream of any holder, the creation hunt's horizon, and shares no file with it; F63-EXECUTION-LATENCY-UNMEASURED: F63 built the delay measurer and it reads WAITS_ON_EXECUTION honestly; this row is the absence of the family and the venue decision, not a defect of the measurer.",

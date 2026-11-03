@@ -1,0 +1,267 @@
+{
+ "candidate": {
+  "confirm": 0,
+  "hold_min": 30,
+  "open_min": 30
+ },
+ "family": "intraday_momentum",
+ "fetched_on": "2026-11-03",
+ "interval": "15m",
+ "last_bars": 20000,
+ "max_phi_all": 0.0416,
+ "median_phi_all": -0.0032,
+ "median_phi_by_variant": {
+  "bollinger_squeeze": -0.0045,
+  "breakout": -0.01,
+  "hull_ma": -0.0081,
+  "ma_cross": 0.0283,
+  "ma_crossover": 0.0136,
+  "macd": -0.0375,
+  "ts_momentum": 0.0147,
+  "vcp": 0.0071
+ },
+ "momentum_first_pass": [
+  "ts_momentum",
+  "breakout",
+  "ma_cross",
+  "ma_crossover",
+  "macd",
+  "hull_ma",
+  "bollinger_squeeze",
+  "vcp"
+ ],
+ "per_series": {
+  "AAPL.US": {
+   "bars": 20000,
+   "days": 764,
+   "entry_bars": 764,
+   "first": "2023-10-17 13:30",
+   "held": {
+    "no bar closes within one bar before the first window's end": 1,
+    "no bar of the previous trading day closes at its close": 2
+   },
+   "last": "2026-11-02 20:55",
+   "mean_hold_bars": 1.0,
+   "phi": {
+    "bollinger_squeeze": -0.0045,
+    "breakout": -0.0111,
+    "hull_ma": -0.0089,
+    "ma_cross": 0.0416,
+    "ma_crossover": 0.0277,
+    "macd": -0.0595,
+    "ts_momentum": 0.019,
+    "vcp": 0.02
+   },
+   "readable_days": 761,
+   "share_of_days_entered": 0.5236,
+   "trades": 400,
+   "turnover": 0.0405
+  },
+  "AMD.US": {
+   "bars": 20000,
+   "days": 764,
+   "entry_bars": 764,
+   "first": "2023-10-17 15:15",
+   "held": {
+    "no bar closes within one bar before the first window's end": 2
+   },
+   "last": "2026-11-02 21:00",
+   "mean_hold_bars": 1.0,
+   "phi": {
+    "bollinger_squeeze": -0.0054,
+    "breakout": -0.01,
+    "hull_ma": -0.006,
+    "ma_cross": 0.0293,
+    "ma_crossover": 0.0095,
+    "macd": -0.0616,
+    "ts_momentum": 0.0178,
+    "vcp": 0.0101
+   },
+   "readable_days": 762,
+   "share_of_days_entered": 0.5301,
+   "trades": 405,
+   "turnover": 0.041
+  },
+  "BTC-USD.CC": {
+   "bars": 20000,
+   "days": 210,
+   "entry_bars": 208,
+   "first": "2026-04-08 23:30",
+   "held": {
+    "no bar closes within one bar before the hold starts": 2
+   },
+   "last": "2026-11-03 07:15",
+   "mean_hold_bars": 1.0,
+   "phi": {
+    "bollinger_squeeze": -0.0008,
+    "breakout": -0.0044,
+    "hull_ma": -0.0092,
+    "ma_cross": -0.0088,
+    "ma_crossover": -0.0097,
+    "macd": -0.002,
+    "ts_momentum": -0.0069,
+    "vcp": -0.003
+   },
+   "readable_days": 208,
+   "share_of_days_entered": 0.481,
+   "trades": 101,
+   "turnover": 0.0102
+  },
+  "CHFZAR.FOREX": {
+   "bars": 20000,
+   "days": 220,
+   "entry_bars": 211,
+   "first": "2025-12-31 08:15",
+   "held": {
+    "no bar closes within one bar before the first window's end": 78,
+    "no bar closes within one bar before the hold starts": 9
+   },
+   "last": "2026-11-03 01:55",
+   "mean_hold_bars": 1.0,
+   "phi": {
+    "bollinger_squeeze": -0.0086,
+    "breakout": -0.0186,
+    "hull_ma": -0.0086,
+    "ma_cross": 0.003,
+    "ma_crossover": 0.0163,
+    "macd": -0.0026,
+    "ts_momentum": 0.0008,
+    "vcp": -0.0088
+   },
+   "readable_days": 133,
+   "share_of_days_entered": 0.2909,
+   "trades": 64,
+   "turnover": 0.0065
+  },
+  "ETH-USD.CC": {
+   "bars": 20000,
+   "days": 210,
+   "entry_bars": 208,
+   "first": "2026-04-08 23:45",
+   "held": {
+    "no bar closes within one bar before the hold starts": 2
+   },
+   "last": "2026-11-03 07:30",
+   "mean_hold_bars": 1.0,
+   "phi": {
+    "bollinger_squeeze": -0.0087,
+    "breakout": -0.012,
+    "hull_ma": 0.0002,
+    "ma_cross": -0.0034,
+    "ma_crossover": 0.0025,
+    "macd": -0.0051,
+    "ts_momentum": -0.0096,
+    "vcp": -0.0107
+   },
+   "readable_days": 208,
+   "share_of_days_entered": 0.5,
+   "trades": 105,
+   "turnover": 0.0106
+  },
+  "EURUSD.FOREX": {
+   "bars": 20000,
+   "days": 221,
+   "entry_bars": 210,
+   "first": "2025-12-30 08:25",
+   "held": {
+    "no bar closes within one bar before the first window's end": 85,
+    "no bar closes within one bar before the hold starts": 11
+   },
+   "last": "2026-11-03 02:00",
+   "mean_hold_bars": 1.0,
+   "phi": {
+    "bollinger_squeeze": -0.0147,
+    "breakout": -0.0058,
+    "hull_ma": 0.0107,
+    "ma_cross": 0.0016,
+    "ma_crossover": -0.0101,
+    "macd": 0.0025,
+    "ts_momentum": -0.0018,
+    "vcp": -0.0076
+   },
+   "readable_days": 125,
+   "share_of_days_entered": 0.2805,
+   "trades": 62,
+   "turnover": 0.0063
+  },
+  "MSFT.US": {
+   "bars": 20000,
+   "days": 763,
+   "entry_bars": 763,
+   "first": "2023-10-18 13:30",
+   "held": {
+    "no bar of the previous trading day closes at its close": 2
+   },
+   "last": "2026-11-02 20:55",
+   "mean_hold_bars": 1.0,
+   "phi": {
+    "bollinger_squeeze": 0.0013,
+    "breakout": -0.0081,
+    "hull_ma": -0.0087,
+    "ma_cross": 0.0356,
+    "ma_crossover": 0.0136,
+    "macd": -0.059,
+    "ts_momentum": 0.0178,
+    "vcp": 0.0071
+   },
+   "readable_days": 761,
+   "share_of_days_entered": 0.5072,
+   "trades": 387,
+   "turnover": 0.0392
+  },
+  "SPY.US": {
+   "bars": 20000,
+   "days": 764,
+   "entry_bars": 764,
+   "first": "2023-10-17 14:10",
+   "held": {
+    "no bar closes within one bar before the first window's end": 2,
+    "no bar of the previous trading day closes at its close": 4
+   },
+   "last": "2026-11-02 21:00",
+   "mean_hold_bars": 1.0,
+   "phi": {
+    "bollinger_squeeze": 0.0067,
+    "breakout": -0.0059,
+    "hull_ma": 0.0139,
+    "ma_cross": 0.0283,
+    "ma_crossover": 0.0153,
+    "macd": -0.0375,
+    "ts_momentum": 0.0147,
+    "vcp": 0.0219
+   },
+   "readable_days": 758,
+   "share_of_days_entered": 0.5615,
+   "trades": 429,
+   "turnover": 0.0434
+  },
+  "XOM.US": {
+   "bars": 20000,
+   "days": 764,
+   "entry_bars": 764,
+   "first": "2023-10-17 14:40",
+   "held": {
+    "no bar closes within one bar before the first window's end": 2,
+    "no bar of the previous trading day closes at its close": 6
+   },
+   "last": "2026-11-02 21:00",
+   "mean_hold_bars": 1.0,
+   "phi": {
+    "bollinger_squeeze": -0.0036,
+    "breakout": -0.0136,
+    "hull_ma": -0.0081,
+    "ma_cross": 0.034,
+    "ma_crossover": 0.016,
+    "macd": -0.0598,
+    "ts_momentum": 0.0167,
+    "vcp": 0.0223
+   },
+   "readable_days": 756,
+   "share_of_days_entered": 0.5262,
+   "trades": 402,
+   "turnover": 0.0407
+  }
+ },
+ "returns_read": false,
+ "turnover_median": 0.0392
+}

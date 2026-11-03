@@ -98,6 +98,27 @@ admissions:
       net-of-cost edge on a daily equity series that the theme's slower
       variants (mean holds 9 to 50 bars) cannot see; the grid's trend-0 arm
       tests whether the filter adds anything
+  # CL-517 (2026-11-03, session prod-e0): the first SUB-DAY family. Every
+  # listed variant is a daily rule run on whatever bars it is handed, so no
+  # cell had tested a hold inside one trading day. Gao, Han, Li & Zhou's (2018)
+  # intraday momentum is admitted beyond the pair on 15m cells of any venue
+  # whose trading day the estate owns (family_scope.INTRADAY_FAMILIES); WHICH
+  # venue it is hunted on is Hussain's (CL-517 ruling (a)), so the scope is held
+  # open on all three classes until he rules. R-CL517-3, SELF-RESOLVED and
+  # PROVISIONAL, IN FORCE, AWAITING PRESENTATION (addendum 718). Break test:
+  # scripts/mc_cl517_intraday_family.py I6, pre-registered; the family false
+  # pass at 9 looked momentum variants reads 0.0265 / 0.0253 (upper 95% 0.031 /
+  # 0.029), under the 0.05 bar CL-254 ruled (addendum 723); addendum 533 R2's
+  # breadth conjunct reads +0.862 effective bets on 15m streams (ruled 0.5).
+  - family: intraday_momentum
+    theme: momentum
+    ruled: "2026-11-03"
+    ruling: "R-CL517-3 (CL-517, self-resolved, PROVISIONAL; ledger addendum of 2026-11-03, session prod-e0)"
+    tests: >-
+      whether the day's first 30 minutes, rising from the previous day's close,
+      predict its last 30 minutes on a 15m series, held inside that one day; a
+      horizon no listed variant reaches; the grid's confirm arm adds the
+      published second signal (the half-hour before the hold also rose)
 
 # PARKED, 2026-10-19 -- R-F67-1, RULED by Hussain (ledger addendum 797, verbatim
 # "yes for both"): martingale_dca LEFT short_term_reversal's first pass above

@@ -95224,3 +95224,106 @@ LEFTOVERS: CL-516 is held by amos-assistant for Hussain's hand — `RULING CL-20
 
 RULINGS: CL-203 RULED by Hussain, *"yes"* (option 1, R-CL203-2: the hindsight plant is added to the four accepted reds of F59's gate on the same grounds as R-CL203-1, the check unchanged, re-registration staying CL-516); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 1059 — F131 CL-517 FIXED (FOLDED_DONE, no register row): the first sub-day family. Gao, Han, Li and Zhou's intraday momentum (long only) is hunted on 15m cells, its decisions placed on each venue's trading day by `research/intraday_session.py`, its venue scope the dated data R-CL517-1 rules (`config/intraday_scope.yaml`), its fills priced from a 1-minute store at the declared delay bound R-CL517-2 rules, and its T2 promotion waiting on a measured delay. CL-519 FIXED in the same diff. CL-518, CL-520 and CL-521 logged (session adaptive-apex-oneclick-prod-e0; 2026-11-03)
+
+**Authority.** Hussain handed F131 at this session's terminal ("yes", 2026-11-03), relayed by amos-assistant on his words ("again, logging the fault is fine but i want it picked up and built quickly"). He ruled both of CL-517's questions during the build:
+- (a) the venue scope, R-CL517-1, addendum 1056;
+- (b) the delay bound, R-CL517-2, addendum 1057.
+
+The claim was taken with `--no-ruling-check` while (a) and (b) were open, because the hand named the parts that waited on neither. Two readings are this session's own, self-resolved and PROVISIONAL, IN FORCE, AWAITING PRESENTATION (addendum 718), and both were sent to amos-assistant:
+- **R-CL517-3:** the family is admitted beyond the momentum first pass.
+- **R-CL517-4:** an exchange's intraday decision is priced like a continuous venue's inside its own session, and falls back at the session boundary.
+
+**The gap, named (R3).**
+- No family held inside one trading day. Every family on the menu is a daily rule run on whatever bars it is handed.
+- The judge priced every sub-day decision at the next close.
+- Station 1 added three more:
+  - nothing said which trading day an intraday bar belongs to or when it closed;
+  - EODHD's 15m bar is every third 5m bar BY POSITION, its phase moving at every gap (SPY's stamps sit on all twelve 5-minute offsets);
+  - the judge's finer bars for a 15m decision were the 1h file, which can never lie inside the next 15m bar.
+- **What the mechanism does that no check requires:** it places every bar of every hunted interval on its venue's day, names why a day's signal could not be read, gives every family's sub-day plan true close instants and a minute-priced path, and makes widening the venue scope one dated edit.
+
+**Built.**
+- `adaptive_apex/research/intraday_session.py` (new): each cached bar's close instant by its vendor's convention, capped at an exchange session's end; each venue's trading day from its owner (`session_calendar`, `fx_day`, the UTC day); the causal ENTRY and HOLD roles. A continuous venue holds to the day's last bar; an exchange stops one bar short, because the auction exit is CL-479's.
+- `scripts/run_specifications.py`:
+  - `r_intraday_momentum`, with `SINGLE` and `GRIDS`;
+  - the grid is eta(r1) as the candidate and eta(r1, r12), the paper's own pair;
+  - no window was searched.
+- `adaptive_apex/research/family_scope.py`: `INTRADAY_FAMILIES`, 15m only, with the symbol and interval injected; the venue decision is read from the scope file.
+- `config/intraday_scope.yaml` and `adaptive_apex/research/intraday_scope.py` (new):
+  - the scope R-CL517-1 rules, as dated data: the FX pairs IN; US names WAITING ON A MEASURED SPREAD until listed (none is, because the registry itself calls AMD's and CHRW's delayed-quote points "UNMEASURED by realtime quotes"); spot metals declared second; crypto out;
+  - the FIRST LOOK ordered by the mean holdout net Sharpe of the family's judged rows per class, unmeasured classes last by registry all-in cost;
+  - a class opens only once every class ahead of it holds a look;
+  - the order is printed on every sweep's record (`scripts/loop_background.py` `_intraday_order`, `_f04_gate`).
+- `adaptive_apex/series/minute_bars.py`, `scripts/fetch_minute_bars.py` and `market_data.binance_minutes` (new):
+  - 1-minute closes keyed by close instant, through the cache pair journal;
+  - filled only by the fetch act, never by the loop, and never spliced into a series;
+  - fetched live for one week on SPY.US (4,800 minutes), EURUSD.FOREX (7,198) and BTC-USD.CC (7,200).
+- `adaptive_apex/research/fill_convention.py` and `scripts/loop_background.py`:
+  - sub-hour bars priced from the minute store;
+  - true close instants for every intraday bar (CL-519);
+  - an exchange's intraday bar priced inside its session (R-CL517-4, `SESSION_BOUNDARY`);
+  - R-CL517-2's bound: `DELAY_BOUNDS` ibkr 3,660 s and kraken 3,600 s, each dated with its basis (the live loop's MEASURED 3,600 s poll, 24 tester cycles a day on each of 2026-10-24 to 2026-11-02; Kraken's measured 0.0 s accept-to-fill; IBKR's a-priori 60 s);
+  - `DELAY_BOUND_POLICY`, the one word that reverts it;
+  - every plan priced on it targets `close_plus_bound`;
+  - `delay_wait_reason` and `bound_rejudges_due`.
+- `adaptive_apex/testing/promotion_judge.py` and `scripts/t2_live_run.py`: the T2 gate's condition (f) refuses a bound-priced verdict while its venue's delay is unmeasured: WAITS ON A MEASURED DELAY.
+- The registration:
+  - `config/theme_variants.yaml`: a dated admission naming what it tests;
+  - `config/family_admissions.yaml`;
+  - `shape_family_map`: trend, momentum, provisional;
+  - `family_mechanism`: mech-v6, time_series;
+  - `loop_background`: `EFFECTS`, `TURNOVER` 0.0399 measured per 15m bar, `KU_HYPS`, `E_FIELDS`, `FORM_BASIS`.
+- `tests/test_f05_spawn_route.py`: one function edited by identity, because the mechanism pin moved to mech-v6. The file collects 30 before and after.
+
+**Measured (no return read before the admission; no holdout touched).**
+- **The cost against the edge** (sent to amos-assistant before the venue ruling, and it changed the recommendation Hussain accepted):
+  - the paper's edge is about 3 bps a round trip;
+  - the registry's all-in round trip at USD 5,000 is EURUSD 12.4, CHFZAR 12.3, CHFSGD 19.6, SPY 11.8 (an UPPER bound), AMD 14.0, XAUUSD 17.5 and Kraken 180 bps.
+- **Mechanics** (`mechanics.json`, positions only):
+  - phi against the 8 momentum variants: median -0.003, max 0.042;
+  - turnover 0.039 per 15m bar;
+  - readable days: 99% on US names and crypto, 57-60% on FX (its 15m file is gappy at the 17:00 New York roll).
+- **Addendum 533 R2 on 15m streams:**
+  - breadth +0.862 median (AMD 0.83, BTC 0.86, EURUSD 0.88, SPY 0.86), against the ruled 0.5;
+  - the screen leg UNMEASURED, no look yet;
+  - XAUUSD has no exposure: gold's 17:00-18:00 New York break holds the FX day's first window.
+- **The cadence:** an hourly live cycle acts on an entry before the close on 58% of SPY days and 50% of BTC days, captures 34% / 26% of the hold, and sends 73% of exits after the close.
+- **The bound's consequence:** an hour is longer than a 15m or 1h bar, so those decisions fall back to the next close (NO_FINE) by the ruling's own clause, which is earlier than the live path could fill. On 4h and 8h bars, for every family, the bound now prices one hour after the close (EURUSD 4h: 399 of 399 bars).
+
+**The gate.** `scripts/mc_cl517_intraday_family.py`, pre-registered with three amendments, each written before the run it governs (`artifacts/cl517_intraday_2026-11-03/`):
+- GREEN on seeds 20261103 and 43, byte-identical twice, and on the fresh seed 739923.
+- Ten plants read RED on the final code: leak, utc, positional, sign, wide, fourh, nodoor, nowait, small, fixedorder.
+- **D-517 reads ADMIT:** family false pass 0.0265 / 0.0253, upper 95% 0.031 / 0.029, against CL-254's 0.05. The power on an old variant's edge is 0.388 against 0.399, reported only.
+- **I3:** the next-close fallback captures 0.56 / 0.54 / 0.30 of a 60 s delay's edge on a continuous world. That measures the cost CL-517 names.
+- **Uncounted trials** (amendments 1-3 and the research note section 6):
+  - the first HOLD made every convention hold a quarter-hour;
+  - the first leak plant fired once in 2,560 bars;
+  - I9's revert clause asserted a string;
+  - a harness defect restored a bound method onto `Path`.
+
+**Research.** `research/R-CL517-intraday-horizon.md`:
+- A: Gao, Han, Li and Zhou 2018, JFE 129(2), read from the paper.
+- A: Shen, Urquhart and Wang 2022 (abstract).
+- A: Elaut, Frömmel and Lampaert 2018 (abstract).
+- C, the opposing source: out-of-sample SPY studies after 2022, never leaned on.
+
+**Tests.**
+- `tests/test_cl517_intraday_family.py`: 25 collected, 25 passed.
+- Neighbours: 308 passed in the shape, spawn, swing, breadth and intraday files after the one pin moved; 138 passed in the promotion and T2 files; 46 passed in fill convention.
+- The censuses: 202 passed. The one red is test_r24_proposal_legs, a carried red that lists ten older notes and not R-CL517.
+- The suite is in the dated note below.
+
+LEFTOVERS: EODHD's 15m and both vendors' 4h/8h bars are positional resamples whose phase moves at every gap — `CL-518`
+LEFTOVERS: the judge's 4h/8h close instant was the stamp plus 4 or 8 hours — `FIXED CL-519`
+LEFTOVERS: R-CL517-2 (iv)'s re-run of bound-priced verdicts has its detector and no executor — `CL-520`
+LEFTOVERS: the live loop's 3,600 s cycle cannot trade a sub-hour hold, and the bound it sets exceeds a 15m bar so those decisions fall back to an optimistic next close — `RULING CL-521`
+LEFTOVERS: an exchange's exit at the close is a closing-auction order, so a session venue holds a quarter-hour of the published half-hour — `ROW L23`
+LEFTOVERS: the US-equity leg waits on a realtime-measured quote spread per name — `RULING CL-286`
+LEFTOVERS: the published edge (about 3 bps a trade) is below every round trip the registry charges at the creation notional, so the family is expected to read FAILED until a cheaper measured cost exists — `LIMIT — a measured price, not a defect of the build`
+LEFTOVERS: the minute store holds one week for three symbols and is filled only by its fetch act — `LIMIT — the call budget is spent deliberately, by design`
+LEFTOVERS: spot gold has no first-window bar inside its daily break — `LIMIT — gold is the declared second scope, not admitted`
+
+RULINGS: R-CL517-1 (addendum 1056) and R-CL517-2 (addendum 1057) are Hussain's, built as ruled. R-CL517-3 and R-CL517-4 are SELF-RESOLVED, PROVISIONAL, IN FORCE, AWAITING PRESENTATION (addendum 718), each break-tested in the gate (I6, and I5 with I3), and were sent to amos-assistant. CL-521 is raised as Needs a ruling YES.
+FILES: adaptive_apex/research/intraday_session.py (new); adaptive_apex/research/intraday_scope.py (new); config/intraday_scope.yaml (new); adaptive_apex/series/minute_bars.py (new); scripts/fetch_minute_bars.py (new); scripts/mc_cl517_intraday_family.py (new); scripts/measure_cl517_mechanics.py (new); scripts/measure_cl517_breadth.py (new); tests/test_cl517_intraday_family.py (new); research/R-CL517-intraday-horizon.md (new); artifacts/cl517_intraday_2026-11-03/ (new); scripts/run_specifications.py; scripts/loop_background.py; scripts/t2_live_run.py; adaptive_apex/research/family_scope.py; adaptive_apex/research/fill_convention.py; adaptive_apex/research/shape_family_map.py; adaptive_apex/research/family_mechanism.py; adaptive_apex/testing/promotion_judge.py; adaptive_apex/data_vendors/market_data.py; config/theme_variants.yaml; config/family_admissions.yaml; tests/test_f05_spawn_route.py; adaptive_apex/governance/id_registry.py and tests/test_one_register.py (the fold); adaptive_apex/health/benchmark.py and tools/fold_clusters.py (the door's four rows); vault 05-build/open-items.md (CL-517 and CL-519 FIXED, CL-518 to CL-521 logged); MILESTONE_LEDGER.md (this addendum)

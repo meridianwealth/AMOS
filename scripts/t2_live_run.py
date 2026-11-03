@@ -410,6 +410,37 @@ def _f28_breakeven_bps(sid: str) -> float | None:
     return None
 
 
+def _delay_wait_reason(sid: str) -> "str | None":
+    """R-CL517-2 (iii), ledger addendum 1057: the strategy's creation pass
+    row, read against the venue's execution-delay record. A verdict priced
+    on the DECLARED delay bound WAITS ON A MEASURED DELAY before T2
+    (`fill_convention.delay_wait_reason`); None where it was not, or where
+    the venue's delay is now measured, or where no pass row exists."""
+    from adaptive_apex.research import fill_convention as fc
+    if not PASSES.exists():
+        return None
+    row = None
+    for line in PASSES.read_text(encoding="utf-8").splitlines():
+        if f'"{sid}"' not in line:
+            continue
+        try:
+            got = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if got.get("strategy_id") == sid:
+            row = got
+    if row is None:
+        return None
+    rec = None
+    p = REPO / "data" / "live" / "execution_delay.json"
+    if p.exists():
+        try:
+            rec = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            rec = None
+    return fc.delay_wait_reason(row, rec)
+
+
 def _parity_streak_unbroken(sid: str) -> bool:
     if not PARITY.exists():
         return False
@@ -921,7 +952,10 @@ def main() -> int:
             # 16,000 a trade against a GBP 1,000 ceiling. Paper is unaffected -
             # the strategies keep running and keep producing evidence.
             live_route_absent_reason=live_route_absent_reason(
-                str(s.get("instrument") or "")))
+                str(s.get("instrument") or "")),
+            # (f) R-CL517-2: a verdict priced on the declared delay bound
+            # waits on the venue's MEASURED delay before T2
+            measured_delay_absent_reason=_delay_wait_reason(sid))
         pool_report = {
             "pool_key": list(_keys[sid]) if sid in _keys else None,
             "cost_basis": (("ALL-IN at the deployed size, each fill restated "

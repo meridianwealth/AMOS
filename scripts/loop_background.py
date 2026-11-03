@@ -459,12 +459,14 @@ def _judge_fill_plan(sym, series, interval, run_on, *, continuous=False):
     vc = fc.venue_class_for(sym)
     target = fc.NEXT_OPEN if vc == fc.SESSION else fc.CLOSE_PLUS_LATENCY
     try:
-        if vc == fc.SESSION:
-            if interval != "1d":
-                return fc.plan_fills(series, venue_class=vc, interval=interval)
+        if vc == fc.SESSION and interval == "1d":
             return _session_plan(sym, series, run_on, continuous=continuous)
-        venue = next((v for suf, v in fc.LATENCY_VENUE.items()
-                      if sym.endswith(suf)), None)
+        # CL-517: a session venue's INTRADAY bar is priced as a continuous
+        # venue's inside its session (R-CL517-4), at the venue's own delay;
+        # every equity suffix the estate reads is routed through IBKR.
+        venue = ("ibkr" if vc == fc.SESSION else
+                 next((v for suf, v in fc.LATENCY_VENUE.items()
+                       if sym.endswith(suf)), None))
         rec = None
         p = REPO / "data" / "live" / "execution_delay.json"
         if p.exists():
@@ -472,12 +474,28 @@ def _judge_fill_plan(sym, series, interval, run_on, *, continuous=False):
             rec = json.loads(read_shared_text(p))
         lat, basis = fc.measured_latency_s(rec, venue or "?")
         inputs = (("execution_delay", "data/live/execution_delay.json"),)
+        bounded = False
+        if lat is None and interval != "1d":
+            # R-CL517-2 (ledger addendum 1057): where the venue's delay is
+            # unmeasured, a SUB-DAY decision is priced at the venue's DECLARED
+            # bound (`fill_convention.DELAY_BOUNDS`, one policy word reverts
+            # it); every plan priced on it is CLOSE_PLUS_BOUND and says so
+            _b, _bb = fc.declared_latency_s(venue or "?", interval)
+            if _b is not None:
+                lat, basis, bounded = _b, f"{_bb} (measured: {basis})", True
+                inputs = (("execution_delay", "fill_convention.DELAY_BOUNDS "
+                                              "(A PRIORI, R-CL517-2)"),)
+        if vc == fc.SESSION:
+            if lat is None:
+                return fc.plan_fills(series, venue_class=vc, interval=interval)
+            return _intraday_session_plan(sym, series, interval, run_on, lat,
+                                          basis, inputs, bounded=bounded)
         if lat is None:
             return fc.plan_fills(series, venue_class=vc, interval=interval,
                                  latency_s=None, latency_basis=basis,
                                  why_no_inputs=basis, inputs=inputs)
         return _continuous_plan(sym, series, interval, run_on, lat, basis,
-                                inputs)
+                                inputs, bounded=bounded)
     except Exception as exc:                            # noqa: BLE001
         return fc.next_close_plan(
             closes, venue_class=vc, target=target,
@@ -523,13 +541,88 @@ def _session_plan(sym, series, run_on, *, continuous):
                          inputs=inputs)
 
 
-def _continuous_plan(sym, series, interval, run_on, lat, basis, inputs):
+def _intraday_close_instants(sym, series, interval):
+    """CL-517: each intraday bar's CLOSE instant, by its vendor's convention
+    (`research/intraday_session.close_instant`), and its trading day. Before
+    this the plan added the interval to the stamp, which is wrong for every
+    positional bar: a 4h or 8h bar is the 4th or 8th 1h bar by position and
+    closes ONE hour after its stamp, and an EODHD 15m bar closes five
+    minutes after its stamp (and had no instant at all)."""
+    from adaptive_apex.research import intraday_session as _isn
+    clock = _isn.SessionClock(sym)
+    close_utc, day = {}, {}
+    for d, _ in series:
+        t = _isn.close_instant(sym, interval, d, clock)
+        close_utc[d] = t
+        day[d] = clock.day_of(t)
+    return close_utc, day
+
+
+def _fine_for(sym, interval, run_on):
+    """The finer bars a fill inside one bar is priced from: the minute store
+    for a sub-hour bar (`series/minute_bars.py`, filled only by its own fetch
+    act), else the cached 1h file. (list of (close instant, price), the
+    input's name)."""
+    import datetime as _dt
+    from adaptive_apex.data_vendors import market_data as _md
+    from adaptive_apex.research import intraday_session as _isn
+    safe = sym.replace("/", "-").replace(".", "_")
+    if interval in _isn.BAR_STEP and _isn.BAR_STEP[interval] < _dt.timedelta(hours=1):
+        from adaptive_apex.series import minute_bars as _mb
+        return _mb.read(sym), f"data/cache/minutes/{safe}_1m.csv"
+    if not (_md.CACHE / f"{safe}_1h.csv").exists():
+        return [], f"data/cache/{safe}_1h.csv (absent)"
+    utc = _dt.timezone.utc
+    fine = []
+    for k, v in get_bars({"symbol": sym}, interval="1h", fetched_on=run_on):
+        if v > 0:
+            t = _dt.datetime.strptime(k[:16], "%Y-%m-%d %H:%M").replace(tzinfo=utc)
+            fine.append((t + _dt.timedelta(hours=1), float(v)))   # its CLOSE
+    fine.sort()
+    return fine, f"data/cache/{safe}_1h.csv"
+
+
+def _intraday_session_plan(sym, series, interval, run_on, lat, basis, inputs,
+                           bounded=False):
+    """CL-517 (R-CL517-4): an intraday bar on a session venue, reached only
+    with a bounded delay: its close plus the delay from the finer bars, inside
+    the same session; across a session boundary, the next close, named."""
+    from adaptive_apex.research import fill_convention as fc
+    fine, src = _fine_for(sym, interval, run_on)
+    close_utc, day = _intraday_close_instants(sym, series, interval)
+    if not fine:
+        return fc.plan_fills(series, venue_class=fc.SESSION, interval=interval,
+                             why_no_inputs=f"no finer bars: {src}")
+    return fc.plan_fills(series, venue_class=fc.SESSION, interval=interval,
+                         close_utc=close_utc, fine=fine, latency_s=lat,
+                         latency_basis=basis, session_day=day, bounded=bounded,
+                         inputs=inputs + (("fine", src),
+                                          ("clock", "research/intraday_session.py")))
+
+
+def _continuous_plan(sym, series, interval, run_on, lat, basis, inputs,
+                     bounded=False):
     """`_judge_fill_plan`'s continuous branch, reached only with a bounded
-    delay: the first 1h close at or after the bar's confirmed close plus it."""
+    delay: the first finer close at or after the bar's confirmed close plus
+    it (1h closes for a bar of an hour or more and for daily bars; the minute
+    store's for a sub-hour bar, CL-517)."""
     import datetime as _dt
     from adaptive_apex.data_vendors import market_data as _md
     from adaptive_apex.research import fill_convention as fc
     safe = sym.replace("/", "-").replace(".", "_")
+    if interval != "1d":
+        fine, src = _fine_for(sym, interval, run_on)
+        if not fine:
+            return fc.plan_fills(series, venue_class=fc.CONTINUOUS, latency_s=lat,
+                                 latency_basis=basis, interval=interval,
+                                 why_no_inputs=f"no finer bars: {src}",
+                                 inputs=inputs, bounded=bounded)
+        close_utc, _day = _intraday_close_instants(sym, series, interval)
+        return fc.plan_fills(series, venue_class=fc.CONTINUOUS, interval=interval,
+                             close_utc=close_utc, fine=fine, latency_s=lat,
+                             latency_basis=basis, bounded=bounded,
+                             inputs=inputs + (("fine", src),
+                                              ("clock", "research/intraday_session.py")))
     if not (_md.CACHE / f"{safe}_1h.csv").exists():
         return fc.plan_fills(series, venue_class=fc.CONTINUOUS, latency_s=lat,
                              latency_basis=basis, interval=interval,
@@ -551,12 +644,6 @@ def _continuous_plan(sym, series, interval, run_on, lat, basis, inputs):
             if lag is not None:
                 day = _dt.date.fromisoformat(d[:10]) + _dt.timedelta(days=lag)
                 close_utc[d] = _sc.anchor_close_utc(sym, day)
-    else:
-        hours = {"4h": 4, "8h": 8, "1h": 1}.get(interval)
-        for d, _ in series:
-            if hours:
-                t = _dt.datetime.strptime(d[:16], "%Y-%m-%d %H:%M").replace(tzinfo=utc)
-                close_utc[d] = t + _dt.timedelta(hours=hours)
     return fc.plan_fills(series, venue_class=fc.CONTINUOUS, interval=interval,
                          close_utc=close_utc, fine=fine, latency_s=lat,
                          latency_basis=basis,
@@ -648,7 +735,13 @@ EFFECTS = (("trend", "ts_momentum"), ("value", "stretch_reversion"),
            # RSI(2) on daily equity cells, with the trend filter as an
            # element (R-CL473-1, self-resolved and PROVISIONAL;
            # `research/family_scope.SWING_FAMILIES`, `config/theme_variants.yaml`).
-           ("rsi2_trend", "rsi2_trend"))
+           ("rsi2_trend", "rsi2_trend"),
+           # CL-517 (2026-11-03): the first SUB-DAY family — Gao, Han, Li &
+           # Zhou's (2018) intraday momentum, long only, on 15m cells of any
+           # venue whose trading day the estate owns (R-CL517-3, self-resolved
+           # and PROVISIONAL; `research/family_scope.INTRADAY_FAMILIES`,
+           # `config/theme_variants.yaml`).
+           ("intraday_momentum", "intraday_momentum"))
 # R1 — BASIS for every figure: derived from data. Trips/bar measured
 # 2026-09-01 as position flips per bar of each family's GRID candidate
 # over six cached series (AMD, AAPL, MSFT, XOM, BTC, ETH), the same
@@ -665,7 +758,13 @@ TURNOVER = {"ts_momentum": 0.0176, "stretch_reversion": 0.0207,
             # CL-473 (2026-11-02), measured the same way on the same six
             # series, longer by two months (ma_cross re-measures 0.0260 on
             # them, against the 0.0221 recorded above).
-            "rsi2_trend": 0.0560}
+            "rsi2_trend": 0.0560,
+            # CL-517 (2026-11-03): measured the same way (flips per bar of the
+            # candidate) on the same six names' 15m files, the last 20,000
+            # bars, PER 15m BAR: AAPL 0.0405, AMD 0.0410, MSFT 0.0392, XOM
+            # 0.0407, BTC 0.0102, ETH 0.0106; the median
+            # (artifacts/cl517_intraday_2026-11-03/mechanics.json).
+            "intraday_momentum": 0.0399}
 #: per-class declared cost interims, round-trip fraction
 #: `G09 CP-FABRIC-COST` (2026-10-02) — the published cost blocks, loaded ONCE
 #: per run and keyed by instrument.
@@ -1111,6 +1210,17 @@ KU_HYPS = {
                    "reversal is grade A (Baltussen-van Bekkum-Da 2019). "
                    "Against: McLean-Pontiff 2016, returns 58% lower after "
                    "publication; Bajgrowicz-Scaillet 2012, offset by low costs"),
+    # CL-517 (2026-11-03), research/R-CL517-intraday-horizon.md. The window
+    # is the furthest bar the signal reads: the previous trading day's close,
+    # at most two days of 15m bars on a 24-hour venue.
+    "intraday_momentum": ("trend", 192,
+                          "Gao, Han, Li & Zhou 2018 (JFE, grade A): the first "
+                          "half-hour's return predicts the last half-hour's, "
+                          "about 3 bps a day on SPY, on up-days only; Bitcoin "
+                          "too (Shen-Urquhart-Wang 2022, grade A). Against: "
+                          "out-of-sample SPY work after 2022 reads it flat or "
+                          "regime-dependent (grade C), and the edge is smaller "
+                          "than every round trip the registry charges"),
 }
 
 E_FIELDS = {
@@ -1233,6 +1343,17 @@ E_FIELDS = {
                    "E10_exit": "close above its 5-bar SMA (no stop, no time "
                                "exit, as published)",
                    "E12_lookback": "trend=200 entry=10 exit_ma=5 candidate"},
+    # CL-517 (2026-11-03), transcribed from the rule's own implementation.
+    "intraday_momentum": {"E9_entry": "at the bar closing 30 minutes before "
+                                      "the venue's day ends, when the day's "
+                                      "first 30 minutes rose from the "
+                                      "previous day's close",
+                          "E10_exit": "flat on the first bar outside the "
+                                      "hold (the day's last bar on a 24-hour "
+                                      "venue, the one before it on an "
+                                      "exchange)",
+                          "E12_lookback": "open_min=30 hold_min=30 confirm=0 "
+                                          "candidate"},
 }
 E_COMMON = {"E11_holding": "while entry holds, re-evaluated each bar",
             "E13_sizing": "full notional long/flat (w_form flat)",
@@ -1354,6 +1475,11 @@ FORM_BASIS = {
         "primary source cited",
         "run_specifications.GRIDS comment (CL-473): Connors & Alvarez (2008) "
         "RSI(2) below 10 above the 200-day SMA, exit above the 5-day SMA")},
+    # CL-517 (2026-11-03): the paper was read; its eta(r1) is the candidate.
+    "intraday_momentum": {"candidate": (
+        "primary source cited",
+        "run_specifications.GRIDS comment (CL-517): Gao, Han, Li & Zhou "
+        "(2018) eta(r1), the first half-hour and the last half-hour")},
     # F92 / CL-328 (2026-10-19): stoch_rsi's basis was in the Section E
     # library all along (data/specifications/section_e_library_2026-08-25.json,
     # ratified 2026-08-25, "WRITTEN BEFORE ANY DATA WAS EXAMINED"), S226's
@@ -3187,7 +3313,37 @@ def _f04_build(run_on: str) -> dict:
                     sorted(ctx.feed_last.items()))
         + f" | registered {reg}")
     return {"plan": plan, "ctx": ctx, "error": None,
-            "withheld": 0, "out_of_scope": 0, "parked": 0}
+            "withheld": 0, "out_of_scope": 0, "parked": 0,
+            "intraday": _intraday_order(run_on, ctx)}
+
+
+def _intraday_order(run_on: str, ctx) -> dict:
+    """R-CL517-1 (iv), ledger addendum 1056: the sub-day family's FIRST LOOK
+    is ordered by measured net edge per venue class, re-read every sweep, and
+    printed on the sweep's record with its basis
+    (`research/intraday_scope.look_order`); the looks each class already holds
+    decide which classes are open (`intraday_scope.opened`). Never raises: a
+    failure opens NO class and says so, because an unordered first look is the
+    act the ruling replaced."""
+    from adaptive_apex.research import family_scope as fs
+    from adaptive_apex.research import intraday_scope as isc
+    out = {}
+    for fam in fs.INTRADAY_FAMILIES:
+        try:
+            scope = ctx.intraday_scope()
+            rows = isc.judged_rows([str(PASSES), str(FAILURES)], fam)
+            order = isc.look_order(scope, rows, as_of=run_on, root=str(REPO))
+            looks = isc.looks_by_class(scope, str(PROGRESS), fam)
+            out[fam] = {"order": order, "looks": looks, "error": None}
+            log(f"{fam} look order (R-CL517-1 (iv)): " + "; ".join(
+                f"{r.rank}. {r.name} [{r.basis}] looks {looks.get(r.name, 0)}"
+                for r in order))
+        except Exception as exc:                        # noqa: BLE001
+            out[fam] = {"order": [], "looks": {},
+                        "error": f"{type(exc).__name__}: {exc}"[:200]}
+            log(f"{fam} look order UNAVAILABLE ({out[fam]['error']}); no venue "
+                "class is open to it this sweep")
+    return out
 
 
 _F04_PRIOR: dict = {}
@@ -3259,6 +3415,19 @@ def _f04_gate(*, run_on: str, family: str, sym: str, interval: str,
                                 root=str(REPO)) or "parked: aux feed stale"
         st["out_of_scope"] += 1
         return scope.reason
+    if family in fs.INTRADAY_FAMILIES:
+        # R-CL517-1 (iv): a venue class opens only once every class ahead of
+        # it in this sweep's look order holds a look
+        from adaptive_apex.research import intraday_scope as _isc
+        io = (st.get("intraday") or {}).get(family) or {}
+        if io.get("error") or not io.get("order"):
+            st["out_of_scope"] += 1
+            return f"{family}: no look order this sweep ({io.get('error')})"
+        _state, _why, cls = st["ctx"].intraday_scope().decide(sym)
+        is_open, why = _isc.opened(cls, io["order"], io.get("looks") or {})
+        if not is_open:
+            st["out_of_scope"] += 1
+            return why
     if family in fs.F04_FAMILIES:
         if family == "volume_spike":
             rs.register_aux(f"vol.{sym}", st["ctx"].volume(sym))

@@ -37,6 +37,9 @@ WHAT IT DECIDES, PER (family, instrument, interval)
   its PASS single-company peers with daily history; at least `MIN_PEERS`.
 * `rsi2_trend` (CL-473, 2026-11-02) — daily, an equity only
   (`SWING_FAMILIES`). It reads closes only; no feed, so nothing parks.
+* `intraday_momentum` (CL-517, 2026-11-03) — 15m only, on any venue whose
+  trading day the estate owns (`INTRADAY_FAMILIES`); the cell's symbol and
+  interval are injected, because the rule decides on its venue's day.
 
 WHAT A STALE FEED DOES. A feed older than `STALE_DAYS` calendar days at the
 cell's data date PARKS the cell under `data_gaps.AUX_FEED` with the feed and
@@ -77,8 +80,25 @@ from adaptive_apex.data_vendors.routing import CRYPTO, EQUITY, asset_class_of
 #:     PROVISIONAL. A commodity ETF listed as an equity (GLD) is inside: the
 #:     asset class is the vendor's, read and never guessed.
 SWING_FAMILIES = ("rsi2_trend",)
+#: CL-517 (F131, 2026-11-03): the first SUB-DAY family, scoped here for the
+#: same reason the swing family is: the loop's F04 path carries its scope and
+#: its injected parameters with no new branch.
+#:   * 15m only. Its published windows are 30 minutes, and a hold shorter than
+#:     two bars cannot be held at all (the decision after the entry is already
+#:     the exit; `intraday_session.decision_roles` refuses it), so 1h, 4h and
+#:     8h are out by construction, never by preference.
+#:   * every instrument whose VENUE has a trading day the estate owns
+#:     (`intraday_session.SessionClock`: an exchange session, the ruled FX day,
+#:     the UTC day); any other suffix is refused, never given guessed hours.
+#:   * which venue the family is HUNTED on is Hussain's (CL-517 ruling (a)),
+#:     RULED 2026-11-03 (R-CL517-1, ledger addendum 1056): the IBKR FX pairs
+#:     and US equities, the US names only on a measured quote spread, spot
+#:     gold declared second. The scope is DATED DATA in
+#:     `config/intraday_scope.yaml` (`research/intraday_scope.py`), never code.
+INTRADAY_FAMILIES = ("intraday_momentum",)
+INTRADAY_INTERVALS = ("15m",)
 F04_FAMILIES = ("aux_trend", "lead_lag", "aux_extreme", "volume_spike",
-                "vrp_timing", "low_vol_rank") + SWING_FAMILIES
+                "vrp_timing", "low_vol_rank") + SWING_FAMILIES + INTRADAY_FAMILIES
 STALE_DAYS = 7
 MIN_PEERS = 10
 VRP_INDEX = ("SPUS.US", "HLAL.US", "ISUS.LSE")
@@ -241,11 +261,34 @@ class ScopeContext:
                 {s: v for s, v in series.items() if v}, n=n, q=q)
         return self._lowvol[(n, q)]
 
+    def intraday_scope(self):
+        """CL-517: the sub-day family's venue scope, loaded once."""
+        if getattr(self, "_intraday", None) is None:
+            from adaptive_apex.research import intraday_scope as _isc
+            self._intraday = _isc.load(self.root)
+        return self._intraday
+
     # -- the decision ----------------------------------------------------------
     def decide(self, family: str, sym: str, interval: str,
                data_date: str) -> Scope:
         if family not in F04_FAMILIES:
             return Scope(True, "not an F04 family: unscoped, as before")
+        if family in INTRADAY_FAMILIES:
+            if interval not in INTRADAY_INTERVALS:
+                return Scope(False, f"{family} holds 30 minutes (CL-517): a "
+                                    f"{interval} bar cannot carry a hold of two "
+                                    "bars inside it")
+            from adaptive_apex.research.intraday_session import SessionClock
+            if SessionClock(sym).kind is None:
+                return Scope(False, f"{family}: no trading day is owned for "
+                                    f"{sym}'s venue (intraday_session)")
+            # R-CL517-1 (ledger addendum 1056): the VENUE scope is dated data,
+            # `config/intraday_scope.yaml`, read once per context
+            state, why, _cls = self.intraday_scope().decide(sym)
+            if state != "IN":
+                return Scope(False, f"{family}: {why}")
+            return Scope(True, f"{family}: a {interval} cell; {why}",
+                         {"symbol": sym, "interval": interval})
         if family in SWING_FAMILIES:
             if interval != "1d":
                 return Scope(False, f"{family} is a daily swing rule (CL-473); "
