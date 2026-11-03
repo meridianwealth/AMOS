@@ -168,10 +168,14 @@ ACCEPTED: Dict[str, AcceptedRed] = {
                                                   frozenset({"A", "B(ii)", "B(iii)"}), "arms_json"),
     # R-CL203-1, CL-203 RULED in addendum 1046: the occasion under-fires on the bounded labeller since
     # F60 (twin 0.0% under the 1% floor, the uncorrected plant's corrected arm 0.0%, size 0.0% at the
-    # power leg); F65's gate pins the over-size side; re-registering this gate is its own row
-    "scripts/mc_f59_regime_proposals.py": AcceptedRed("R-CL203-1", 1046, "2026-11-03",
+    # power leg); F65's gate pins the over-size side; re-registering this gate is its own row (CL-516).
+    # R-CL203-2, RULED in addendum 1058, extends it on the same grounds to the hindsight plant (no
+    # proposal to score on seed 7) and names all four checks, so the entry carries 1058's id; every
+    # check leaves the list only by CL-516's build
+    "scripts/mc_f59_regime_proposals.py": AcceptedRed("R-CL203-2", 1058, "2026-11-03",
                                                       frozenset({"twin", "plant uncorrected",
-                                                                 "discrimination"}), "f59_print"),
+                                                                 "discrimination", "plant hindsight"}),
+                                                      "f59_print"),
     # mc_cl415_sibling_identity (R-CL415-1, addendum 962, declared 2026-10-28) REMOVED 2026-10-29 by
     # session prod-07, by addendum 979's rule: GREEN again, alone on 77ae5af5's code (2113.5 s); the
     # L1 false alarm it accepted (AHCHY.US) is gone from the live leg, a state change, f1b5f554 the

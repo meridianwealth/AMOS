@@ -72,12 +72,13 @@ def _res(gate, out, verdict="RED"):
 # ------------------------------------------------------------ the list itself
 def test_the_three_entries_are_restated_with_the_clauses_their_rulings_accept():
     """(dated 2026-11-03, session prod-8a: four entries since F65 / CL-203, R-CL203-1 of addendum
-    1046 — the name stays so a deleted test cannot hide behind a renamed one)"""
+    1046 — the name stays so a deleted test cannot hide behind a renamed one; the F59 entry carries
+    R-CL203-2 of addendum 1058, which extends 1046 to the hindsight plant and names all four checks)"""
     assert {g: (e.ruling, e.addendum, sorted(e.clauses)) for g, e in AR.ACCEPTED.items()} == {
         G245: ("R-CL245-1", 981, ["I3"]),
         G410: ("R-CL410-1", 952, ["I4b"]),
         GSBE: ("R-CL466-1", 1008, ["A", "B(ii)", "B(iii)"]),
-        GF59: ("R-CL203-1", 1046, ["discrimination", "plant uncorrected", "twin"]),
+        GF59: ("R-CL203-2", 1058, ["discrimination", "plant hindsight", "plant uncorrected", "twin"]),
     }
     assert all(e.reader in AR.READERS for e in AR.ACCEPTED.values())
 
@@ -255,15 +256,23 @@ def test_f59_reader_reads_the_heads_print_red_on_the_ruled_checks_and_the_hindsi
 
 
 def test_twin_f59_red_on_only_its_ruled_checks_reads_accepted_with_its_ruling():
+    """(dated 2026-11-03: the gate's own print at HEAD, all four RED checks, reads ACCEPTED under
+    R-CL203-2 of addendum 1058; before that ruling it read the hindsight plant outside the set)"""
+    assert AR.red_clauses(GF59, F59_RED_AT_HEAD) == ["discrimination", "plant hindsight", "plant uncorrected",
+                                                    "twin"]
+    ok, why = AR.judge(GF59, {"verdict": "RED", "red_clauses": AR.red_clauses(GF59, F59_RED_AT_HEAD)})
+    assert ok and "R-CL203-2" in why and "1058" in why
     out = _f59(h=("hindsight                  1/2 RED", "hindsight                  2/2 RED"))
     assert AR.red_clauses(GF59, out) == ["discrimination", "plant uncorrected", "twin"]
-    ok, why = AR.judge(GF59, {"verdict": "RED", "red_clauses": AR.red_clauses(GF59, out)})
-    assert ok and "R-CL203-1" in why and "1046" in why
+    assert AR.judge(GF59, {"verdict": "RED", "red_clauses": AR.red_clauses(GF59, out)})[0]
 
 
 def test_plant_f59_red_on_the_unruled_hindsight_plant_fails_naming_it():
-    ok, why = AR.judge(GF59, {"verdict": "RED", "red_clauses": AR.red_clauses(GF59, F59_RED_AT_HEAD)})
-    assert not ok and "plant hindsight" in why
+    """(dated 2026-11-03: the hindsight plant is RULED in by R-CL203-2, addendum 1058, so the plant
+    is now a check OUTSIDE the four: the untestable plant, which no ruling accepts)"""
+    out = _f59(un=("untestable-as-no-occasion  2/2 RED", "untestable-as-no-occasion  1/2 RED"))
+    ok, why = AR.judge(GF59, {"verdict": "RED", "red_clauses": AR.red_clauses(GF59, out)})
+    assert not ok and "plant untestable-as-no-occasion" in why and "R-CL203-2" in why
 
 
 def test_plant_f59_red_on_any_other_plant_or_a_broken_determinism_fails_naming_each():
