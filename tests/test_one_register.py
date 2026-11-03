@@ -964,8 +964,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "efcaffd5d529c5a1ca303c100894f57884c86802"~~   # its pin, struck 2026-11-03 by the F104 / CL-472 fold below
 #: ~~UNFOLDED_CL_BASELINE = 72~~   # 2026-11-03 by the F26 / CL-465 fold (prod-8a, ledger addendum 1034's dated note; -1 +0: CL-465 FIXED, disposed FOLDED_DONE, nothing logged since the pin) MEASURED at vault efcaffd5 on HEAD's dispositions plus "465": 73 without, 72 with, and the arithmetic closes
 #: ~~UNFOLDED_CL_VAULT = "efcaffd5d529c5a1ca303c100894f57884c86802"~~   # its pin, struck 2026-11-03 by the F10 / CL-506 fold below
-UNFOLDED_CL_BASELINE = 73   # 2026-11-03 by the F10 / CL-506 fold (prod-49, dated note under ledger addendum 1036; left since the pin: ; arrived: CL-505) MEASURED with id_registry.measure_pin at vault e0ab064 on HEAD's CL_DISPOSITION plus "506" only, and the arithmetic closes
-UNFOLDED_CL_VAULT = "e0ab0642c7480b6abba0338213ca6911ec259f0d"
+#: ~~UNFOLDED_CL_BASELINE = 73   # 2026-11-03 by the F10 / CL-506 fold (prod-49, dated note under ledger addendum 1036; left since the pin: ; arrived: CL-505) MEASURED with id_registry.measure_pin at vault e0ab064 on HEAD's CL_DISPOSITION plus "506" only, and the arithmetic closes~~
+#: ~~UNFOLDED_CL_VAULT = "e0ab0642c7480b6abba0338213ca6911ec259f0d"~~   # its pin, struck 2026-11-03 by the F29 / CL-484 fold below
+UNFOLDED_CL_BASELINE = 73   # 2026-11-03 by the F29 / CL-484 fold (prod-f7, ledger addendum 1033; -1 +1: CL-484 folded onto L68 CR-RESTATED-CACHES; CL-507 arrived since the pin, logged by prod-7a and not yet in repo HEAD's CL_DISPOSITION) MEASURED with id_registry.measure_pin at vault f173546 on repo HEAD 0b9b79e's CL_DISPOSITION plus "484" only, and the arithmetic closes
+UNFOLDED_CL_VAULT = "f173546af91aa5e72a31ae801238501fa6f11a6d"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1416,6 +1418,7 @@ FOLDED_CL_IDS = frozenset({
     "465",    # FOLDED_DONE (no register row) - the order-race gate runs a Kraken-faithful venue and the no-echo venue at the bot's own K, CL-179's signature read KNOWN_CL179 and its gap named (F26, R-CL465-1, addendum 1039)
     "472",    # FOLDED_DONE (no register row) - the loop-stage parser folds once-bound module string constants, so a duplicate store basename resolves by its constant-named directory (F104, addendum 1032)
     "476",    # L96 CR-JUDGE-FILL - the creation judge prices each decision at the venue-executable fill, the next close where the series cannot; every judged row records the plan (F01, R-CL476-1)
+    "484",    # L68 CR-RESTATED-CACHES - the premium stage's hold rows name the bytes they were judged on (F29's block at observe), and the reader names any judge that writes a judged row without one (F29, addendum 1033)
     "480",    # L12 CR-FORWARD-EXPOSURE - the forward stage records what each holder leg first consumed and reads every holder against today's cache in shadow, never re-judged (F16, R-CL480-1/2, addendum 1025)
     "481",    # L87 CR-PREMIUM-AND-BUCKET-ROUTE - a hold verdict chosen with hindsight stands as a record and does not nominate; the selection basis is recorded on every judged hold row (F15, addendum 1020)
     "473",    # L57 CR-SHAPE-MAP - the swing horizon: RSI(2) with the trend filter as an element on daily equity cells; Double 7s and the range input refused (F04, addendum 1018)

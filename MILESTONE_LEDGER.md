@@ -94594,3 +94594,75 @@ LEFTOVERS: the build of the feed waits on Hussain's hand of F129 — `RULING CL-
 
 RULINGS: CL-514 RULED by Hussain, *"yes"* (option 1, R-CL514-1: the Telegram activity feed on counts and the estate's words under content rule 3 as it stands; figures a later separate build through the metric gate; the build waits on the hand of F129); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 1033 — F29 `RESTATED-CACHES` CL-484 FOLDED onto `CR-RESTATED-CACHES` (L68): the premium stage, the estate's second judge, now writes F29's own `data` block on every hold row it judges. The block is taken at `observe` from the series as handed in, with the source identity the data layer served, BEFORE the hold screen is registered, and it is keyed by symbol. It also rides both registrations' basis and a basket's members. `scripts/restated_trials.py` now names any judge that writes a judged row without a block as a WRITER GAP, so the next one is named by the record. Two faults found beyond the row were logged through the door: CL-501 (F16) and CL-502 (F09) (session adaptive-apex-oneclick-prod-f7; 2026-11-03)
+
+**Handed.** Hussain, verbatim in session: *"Take cluster F29-RESTATED-CACHES."*, with the method: graded research first, primary sources and one source arguing the other way, reconcile code / vault / research, break-test and simulate any better proposal before adopting it, then build. amos-assistant recorded the hand as F29#2, releasing prod-e0's finder placeholder first. The open row was CL-484 (CL-120 and CL-292 were folded under addendum 761). Its cell reads Needs a ruling **no**. The claim was taken at e47be699 with no ruling check bypassed. The surface: `adaptive_apex/research/premium_stage.py`, `scripts/loop_background.py::main`, `scripts/restated_trials.py` and the new files.
+
+**The gap (R3).** F29 put the block on every judged row at ONE call site, `judge_survivor`. The premium stage (F15) writes hold rows to the same pass and failure stores through its own `_append` and called no fingerprint function. So every hold row read UNRECORDED in `restated_trials` for ever, and the tester's `holder_restatement.anchor_for` could never anchor a hold holder JUDGED.
+
+**Station 1** (measured 2026-11-03, read-only). **The row holds, and it is LARGER than it says.**
+- **204 hold rows carry no block,** not the row's 34: 34 in the passes store and 170 in the failures store, all `route` hold-premium, all `run_on` 2026-10-29. The timing judge's rows since 2026-10-17 carry it, 174 of 174.
+- **Exposure:** 42 of the 204 hold rows' series have been restated since judgement (64 CORRECTED and 14 BACK_ADJUSTED change events on the vintage ledger). That includes **4 of the 34 passes now in paper**: BTC-USD.CC, COST.US, CAH.US and SCCO.US.
+- **Beyond the row:** 161 of the 204 had TWO distinct vintages fetched on the judgement day itself. The tester's fallback anchor takes the day's last vintage, and the rows carry no F09 run record that could choose between the two.
+- **Not measurable on real data:** the two-vintage `.US` pairs F29 measured on are now one vintage (0 of 84 differ), so whether a restatement moves a hold's verdict was measured in simulation only.
+
+**Research (graded; `research/R-CL484-premium-judged-bytes.md` §3).**
+- **A:** Ljungqvist, Malloy & Marston 2009 (vintages change back-tests). Sandve et al. 2013, Rule 1 (record how every result was produced).
+- **A, shaping:** Pimentel, Murta, Braganholo & Freire, PVLDB (noWorkflow; PDF read, text extracted). Capture by instrumenting each call site is how a producer gets missed. This argued for a check at the RESULT, the reader's writer-gap line, and not only a second call site.
+- **A, the other way:** the same paper (*"fine-grained provenance may overwhelm users"*) and Croushore 2011 (the latest vintage may be the truest). Taken together they argue for one compact block per row, no bars kept, nothing refused.
+- **B:** EODHD's documentation, the vendor selling the feed: every dividend re-scales the history, so a RESTATED hold reading is a record, never a defect claim.
+- **Reconciled:** the vault ruled per row; the code built per caller. That is an unbuilt intent, not a stale document, and the build now enforces the intent where it was stated.
+
+**Proposals, before adopting** (note §4):
+- P0, the row's own remedy (`_append` only), is dominated: it misses the before-the-look registration, the bucket member and the next judge.
+- P2, a writer that REFUSES a blockless row, was rejected: it would lose verdicts.
+- P3, back-filling the 204 rows, was rejected. Addendum 761 ruled it inventing a record, and on 161 of the rows it would be a guess between two vintages.
+- **P1 was adopted on the gate.**
+
+**Built.**
+- `adaptive_apex/research/premium_stage.py`:
+  - `observe` takes `source`.
+  - `_data_block` calls `fingerprint.judged_data_block` (a reuse, not a second implementation) before the screen is registered.
+  - `_block_for(sym)` reads the block by symbol and gives a block that says why where none was taken.
+  - `_data_note` puts the consumed digest on the screen trial's and the nomination trial's basis.
+  - A single-name row carries `data`, a basket row `data_members`.
+  - No decision reads any of it.
+- `scripts/loop_background.py` `main`: the one `_PREMIUM.observe` call passes `source=_SOURCE_READINGS.get((cell_ctx.sym, cell_ctx.hunt_iv))`, the identity `prepare_instrument` asked of the data layer.
+- `scripts/restated_trials.py`:
+  - `F29_FROM` = 2026-10-17 (R1, derived from data: F29 landed 2026-10-16, and every timing-judge row since carries the block).
+  - `writer_gaps` counts rows since that date with no `data` key, by route. A block whose source could not be read is a record of an absence, not a gap.
+  - The summary carries it with its basis, and one printed line per route.
+- New: `scripts/mc_cl484_premium_data_block.py`, `tests/test_cl484_premium_data_block.py` (15), `research/R-CL484-premium-judged-bytes.md`, `artifacts/mc_cl484_premium_data_block_2026-11-03.json`.
+- Shared: `adaptive_apex/governance/id_registry.py` (`"484"`); `tests/test_one_register.py` (`FOLDED_CL_IDS` and the pin, measured); the door's CL-501 and CL-502 lines in `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py`; vault CL-484's Status cell and the door's two rows.
+
+**What it does that the check does not require (R3):**
+- the digest is on both pool registrations before any statistic exists;
+- a bucket nomination carries its member's own block;
+- a basket carries every member's block;
+- the reader names the NEXT judge that forgets.
+
+**Measured and simulated.**
+- **Gate** (pre-registered in the note's §0 before the first run; real `_publish`, real `PremiumStage` with the real judge, real `verdict_for_row`, `anchor_for` and `writer_gaps`): **GREEN on 138 judged hold rows over seeds 484, 120 and fresh 20261103**. I1 to I7 had 0 fails, and I8 was identical across two runs.
+- **Plants, all 5 RED** (seed 484, 15 judged rows each):
+  - no-block: I1 15, I3 15, I4 15, I5 11, I7 1;
+  - returns-block: I1 15, I2 39, I5 11;
+  - stale-source: I1 15, I3 15, I4 15;
+  - last-observed: I5 11;
+  - no-detector: I7 1.
+- **One of the gate's own checks was wrong first, found by running it.** I4 failed 17 of 17 on the smoke run because the gate's synthetic sidecars carried no `observed_at`, which every live sidecar does. The gate's world was corrected to match the real writer, and no invariant was changed.
+- **M1, pre-registered:** 0 screen flips in 47 BACK_ADJUSTED and 0 in 53 CORRECTED worlds. That is consistent with the < 2% prediction but bounds the rate only below about 6.4% at 95%, and it is stated so.
+- **Real leg:** `writer_gaps` reads **{hold-premium: 204}** on the live stores and names nothing else.
+- **Cost:** 9.47 ms a block on an 8,867-bar series.
+- **Plant-first:** both test plants RED on HEAD e47be699 in an exported tree (`KeyError: 'data'`; no `writer_gaps`), both twins GREEN there.
+
+**Adoption checks.** No reused holdout; nothing is re-judged. No hindsight labels. No selection. No trial added. No cost entered. No ruling re-opened: 761's UNRECORDED-for-ever, R-CL480-1/2 and 1020 all stand. No duplicate: `judged_data_block` and `source_identity` are reused.
+
+LEFTOVERS: the 204 hold rows of 2026-10-29 stay UNRECORDED and stay named as a writer gap — `LIMIT — by addendum 761's ruling, a back-fill would invent a record`
+LEFTOVERS: the tester's fallback anchor names one of two same-day vintages for 161 of 204 hold holders without saying so — `CL-501`
+LEFTOVERS: hold rows carry no F09 run record (run id, time, data as-of) and the hold judge is not journaled — `CL-502`
+LEFTOVERS: a basket row's member blocks are read by no reader — `LIMIT — a basket has no paper route (CL-401)`
+LEFTOVERS: M1 bounds a hold's screen flip rate under restatement below about 6.4%, not 2% — `LIMIT — 47 worlds, measured and stated`
+
+RULINGS: none asked and none self-resolved; the row reads Needs a ruling no, and every adjacent ruling (addendum 761's UNRECORDED-for-ever, R-CL480-1, R-CL480-2) is built on as ruled.
+FILES: adaptive_apex/research/premium_stage.py; scripts/loop_background.py; scripts/restated_trials.py; scripts/mc_cl484_premium_data_block.py (new); tests/test_cl484_premium_data_block.py (new); research/R-CL484-premium-judged-bytes.md (new); artifacts/mc_cl484_premium_data_block_2026-11-03.json (new); adaptive_apex/governance/id_registry.py; tests/test_one_register.py; adaptive_apex/health/benchmark.py and tools/fold_clusters.py (the door's CL-501 and CL-502 lines); vault 05-build/open-items.md (CL-484's cell; the door's CL-501 and CL-502 rows); MILESTONE_LEDGER.md (this addendum).

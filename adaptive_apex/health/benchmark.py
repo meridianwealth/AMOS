@@ -1380,6 +1380,11 @@ FAULT_CLASS: Dict[str, str] = {
     # built, tested and read by the run room and the nightly, and the one
     # channel the owner reads calls none of them
     "CL-514": "K03",
+    # the reading cannot say which of a day's two vintages the judge read, and
+    # does not say it cannot
+    "CL-501": "K06",
+    # a hold verdict cannot be placed in its run or in time from the record
+    "CL-502": "K06",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

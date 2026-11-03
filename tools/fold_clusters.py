@@ -249,7 +249,7 @@ CLUSTERS = (
                   "gates need are recomputed or absent; and the judged-row "
                   "files are not the full judgement record (29 held-out "
                   "batches were never resolved)",
-        rows=("49", "69", "87"),
+        rows=("49", "69", "87", "502"),
         files=("data/loop_state/bg_progress.jsonl",
                "data/loop_state/bg_failures.jsonl",
                "data/loop_state/bg_passes.jsonl",
@@ -367,7 +367,7 @@ CLUSTERS = (
                   "~47x-oversampled series, and forward evidence cannot tell "
                   "a QUIET strategy from a STUCK engine because the same \"no "
                   "trades\" reaches both",
-        rows=("08", "63", "480", "490"),
+        rows=("08", "63", "480", "490", "501"),
         files=("scripts/t1_paper_run.py",
                "adaptive_apex/runtime/live_lifecycle.py",
                "adaptive_apex/testing/evidence_sizing.py",

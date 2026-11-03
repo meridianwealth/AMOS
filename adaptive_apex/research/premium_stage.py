@@ -52,6 +52,19 @@ for. A premium is a property of an asset class (Asness, Moskowitz & Pedersen
 calendar. So a bucket's verdict is read per asset class inside it. Reverting
 is `CUT_BY_CLASS = False`.
 
+WHICH BYTES A HOLD WAS JUDGED ON — CL-484 (F29's block at the second judge)
+==========================================================================
+F29 (CL-120, addendum 761) put a `data` block on every judged row the
+timing judge writes; this stage writes to the SAME stores and wrote none, so
+every hold row read UNRECORDED and the tester could never anchor a hold
+holder JUDGED. `observe` now takes the source identity the data layer served
+(`market_data.source_identity`, passed by the loop) and computes F29's own
+block (`fingerprint.judged_data_block`) from the series exactly as handed in,
+BEFORE the screen is registered, keyed by symbol. It rides the screen's and
+the nomination's registration basis, every single-name row as `data`, and a
+basket row as `data_members`. It records and gates nothing: no decision
+reads it (research/R-CL484-premium-judged-bytes.md).
+
 DETERMINISM: `run_on` and `seed` are threaded; nothing reads a clock.
 """
 from __future__ import annotations
@@ -117,6 +130,10 @@ class PremiumStage:
         self._ids = {t.trial_id for t in self._pool_rows()}
         self._dated: Dict[str, List[Tuple[str, float]]] = {}
         self._cost: Dict[str, float] = {}
+        #: CL-484: F29's `data` block per symbol, taken at `observe` from the
+        #: series as handed in — keyed by symbol so a bucket nomination at
+        #: sweep end carries its member's own block.
+        self._data: Dict[str, dict] = {}
         self.counts = {"observed": 0, "refused_class": 0, "screened": 0,
                        "already_screened": 0, "nominated": 0, "passed": 0}
 
@@ -141,6 +158,33 @@ class PremiumStage:
         with path.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(row, ensure_ascii=False, default=str) + "\n")
 
+    def _data_block(self, series, source: Optional[Mapping]) -> dict:
+        """F29's block for the series as handed to `observe` (CL-484). A hold
+        is judged once per instrument, ever, so it has no prior reads."""
+        from adaptive_apex.series import fingerprint as fp
+        return fp.judged_data_block(series, source=source)
+
+    def _block_for(self, sym: str) -> dict:
+        """The block `observe` took for `sym`; one that says why where none
+        was taken (a direct caller that never observed it), never an empty
+        identity."""
+        blk = self._data.get(sym)
+        if blk is not None:
+            return blk
+        return {"consumed": None,
+                "source": {"file": None, "digest": None,
+                           "why": f"premium stage took no block for {sym}: "
+                                  "it was not observed this sweep"},
+                "prior_reads": None,
+                "basis": "CL-484: no block was taken at observe"}
+
+    @staticmethod
+    def _data_note(blk: Mapping) -> str:
+        c = blk.get("consumed") or {}
+        return (f"; data {c.get('digest')} ({c.get('bars')} bars "
+                f"{c.get('first')}..{c.get('last')}, source "
+                f"{(blk.get('source') or {}).get('digest') or 'unrecorded'})")
+
     def _split(self, dated):
         from adaptive_apex.research.holdout import boundary_for_dated
         dev_n = boundary_for_dated(dated).index
@@ -148,7 +192,10 @@ class PremiumStage:
 
     # ------------------------------------------------------------ per instrument
     def observe(self, *, sym: str, interval: str, series, labels, cost: float,
-                ) -> Optional[dict]:
+                source: Optional[Mapping] = None) -> Optional[dict]:
+        """`source` is the cache file's identity the data layer served this
+        series from (`market_data.source_identity`); None records that the
+        caller named none (CL-484)."""
         if interval != HOLD_INTERVAL:
             return None
         self.counts["observed"] += 1
@@ -162,6 +209,8 @@ class PremiumStage:
             return None
         self._dated[sym] = dated
         self._cost[sym] = cost
+        # CL-484: the identity of the bytes, BEFORE the screen is registered.
+        self._data[sym] = self._data_block(series, source)
         sid = f"HOLD-SCREEN-{sym}-{HOLD_INTERVAL}"
         if sid in self._ids:
             self.counts["already_screened"] += 1
@@ -175,7 +224,8 @@ class PremiumStage:
             basis=(f"hold screen ({hr.VERSION}, nominator {hr.NOMINATOR}): "
                    f"{sym}'s buy-and-hold on its DEVELOPMENT window "
                    f"({len(dev)} bars, ending {dev[-1][0]}) only; registered "
-                   "before the look; once per instrument, ever")))
+                   "before the look; once per instrument, ever"
+                   + self._data_note(self._data[sym]))))
         self._ids.add(sid)
         devr = [r for _, r in dev]
         nominate, psr, basis = hr.nominate_hold(devr)
@@ -193,9 +243,18 @@ class PremiumStage:
     def _nominate_and_judge(self, *, sym, members, dev, held, held_dates, route,
                             dev_psr, basis, cost, bucket=None) -> Optional[dict]:
         from adaptive_apex.research.trial_registry import resolve
+        # CL-484: a single name carries its own block; a basket every member's.
+        if len(members) > 1:
+            data_members = {m: self._block_for(m) for m in members}
+            reg_note = "; data " + ", ".join(
+                f"{m} {((b.get('consumed') or {}).get('digest'))}"
+                for m, b in data_members.items())
+        else:
+            data_block = self._block_for(sym)
+            reg_note = self._data_note(data_block)
         nom = hr.register_nomination(
             self.pool, instrument=sym, bar_size=HOLD_INTERVAL, on=self.run_on,
-            route=route, dev_psr=dev_psr, basis=basis,
+            route=route, dev_psr=dev_psr, basis=basis + reg_note,
             members=members if len(members) > 1 else (),
             bucket=bucket, cut_version=self.cut_version)
         if nom is None:
@@ -237,9 +296,11 @@ class PremiumStage:
         row.update(_sel.fields())
         if len(members) > 1:
             row.update({"members": list(members), "bucket": bucket,
-                        "cut_version": self.cut_version})
+                        "cut_version": self.cut_version,
+                        "data_members": data_members})
             self._append(self.bucket_record, {"kind": "basket_judged", **row})
         else:
+            row["data"] = data_block
             self._append(self.passes if judged["final_pass"] else self.failures, row)
         self.counts["passed"] += int(bool(judged["final_pass"]))
         return row

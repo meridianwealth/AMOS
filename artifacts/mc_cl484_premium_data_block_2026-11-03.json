@@ -1,0 +1,256 @@
+{
+ "gate": "mc_cl484_premium_data_block",
+ "plant": null,
+ "seeds": [
+  484,
+  120,
+  20261103
+ ],
+ "runs": [
+  {
+   "seed": 484,
+   "worlds": 80,
+   "counts": {
+    "SAME": 14,
+    "EXTENDED": 13,
+    "BACK_ADJUSTED": 16,
+    "CORRECTED": 20,
+    "RESPANNED": 17
+   },
+   "judged": {
+    "worlds_judged": 47,
+    "passes": 34
+   },
+   "n_fails": {
+    "I1": 0,
+    "I2": 0,
+    "I3": 0,
+    "I4": 0,
+    "I5": 0,
+    "I6": 0,
+    "I7": 0
+   },
+   "examples": {},
+   "m1": {
+    "BACK_ADJUSTED": {
+     "worlds": 16,
+     "flips": 0,
+     "rate": 0.0,
+     "prediction": 0.02,
+     "held": true
+    },
+    "CORRECTED": {
+     "worlds": 20,
+     "flips": 0,
+     "rate": 0.0,
+     "prediction": 0.05,
+     "held": true
+    }
+   },
+   "digest_sample": [
+    [
+     "W0.US",
+     "d8edcb0e7a3507b5",
+     "81e237cb0f0baafc"
+    ],
+    [
+     "W4.US",
+     "d45b2d2145c01569",
+     "2547bed66e011d80"
+    ],
+    [
+     "W5.US",
+     "29375f26f75099d6",
+     "2a0982c785b514ab"
+    ],
+    [
+     "W6.US",
+     "9c96008e50818de5",
+     "b81033107603da82"
+    ],
+    [
+     "W7.US",
+     "93be5d93bd67f082",
+     "4bb8d5a5f218d5c5"
+    ]
+   ]
+  },
+  {
+   "seed": 120,
+   "worlds": 80,
+   "counts": {
+    "SAME": 13,
+    "EXTENDED": 15,
+    "BACK_ADJUSTED": 17,
+    "CORRECTED": 17,
+    "RESPANNED": 18
+   },
+   "judged": {
+    "worlds_judged": 46,
+    "passes": 36
+   },
+   "n_fails": {
+    "I1": 0,
+    "I2": 0,
+    "I3": 0,
+    "I4": 0,
+    "I5": 0,
+    "I6": 0,
+    "I7": 0
+   },
+   "examples": {},
+   "m1": {
+    "BACK_ADJUSTED": {
+     "worlds": 17,
+     "flips": 0,
+     "rate": 0.0,
+     "prediction": 0.02,
+     "held": true
+    },
+    "CORRECTED": {
+     "worlds": 17,
+     "flips": 0,
+     "rate": 0.0,
+     "prediction": 0.05,
+     "held": true
+    }
+   },
+   "digest_sample": [
+    [
+     "W0.US",
+     "f0ef6662e04be883",
+     "385eb9bfdbf0ae16"
+    ],
+    [
+     "W2.US",
+     "7a18d7d3aa957b4b",
+     "c7fbe5335276dddf"
+    ],
+    [
+     "W3.US",
+     "44955ec0c2e6dad1",
+     "380476123e019dba"
+    ],
+    [
+     "W4.US",
+     "f91f913640c82a97",
+     "7ec1a5f0606a3fa9"
+    ],
+    [
+     "W5.US",
+     "f957ae312d0b509f",
+     "fb5a9d055b771553"
+    ]
+   ]
+  },
+  {
+   "seed": 20261103,
+   "worlds": 80,
+   "counts": {
+    "SAME": 11,
+    "EXTENDED": 25,
+    "BACK_ADJUSTED": 14,
+    "CORRECTED": 16,
+    "RESPANNED": 14
+   },
+   "judged": {
+    "worlds_judged": 45,
+    "passes": 33
+   },
+   "n_fails": {
+    "I1": 0,
+    "I2": 0,
+    "I3": 0,
+    "I4": 0,
+    "I5": 0,
+    "I6": 0,
+    "I7": 0
+   },
+   "examples": {},
+   "m1": {
+    "BACK_ADJUSTED": {
+     "worlds": 14,
+     "flips": 0,
+     "rate": 0.0,
+     "prediction": 0.02,
+     "held": true
+    },
+    "CORRECTED": {
+     "worlds": 16,
+     "flips": 0,
+     "rate": 0.0,
+     "prediction": 0.05,
+     "held": true
+    }
+   },
+   "digest_sample": [
+    [
+     "W0.US",
+     "40c7ebf82b68a64a",
+     "d88f21cca392e639"
+    ],
+    [
+     "W3.US",
+     "1924fa2ae03e65d5",
+     "3a13f393a7378c14"
+    ],
+    [
+     "W4.US",
+     "4ac17df4c8d19812",
+     "7fd509fce29eb8b1"
+    ],
+    [
+     "W5.US",
+     "a9c6e48f6291079c",
+     "f0a1455c9d8f8bca"
+    ],
+    [
+     "W7.US",
+     "dd71a1d18f8aabaf",
+     "fcec928a04163c84"
+    ]
+   ]
+  }
+ ],
+ "I8_fails": 0,
+ "judged_rows_checked": 138,
+ "R24": {
+  "red": [
+   "--plant-no-block: the hold row written without a data block, HEAD's behaviour (I1, I4)",
+   "--plant-returns-block: the block taken over the dated hold returns, not the series handed in (I1, I2)",
+   "--plant-stale-source: the previous instrument's source identity carried (I1)",
+   "--plant-last-observed: a bucket nomination carries the last observed symbol's block (I5)",
+   "--plant-no-detector: the reader names no writer gap (I7)"
+  ],
+  "green": [
+   "the shipped premium stage and reader on the same worlds: I1-I8 hold on every world"
+  ],
+  "same_path": "the same drawn worlds, published through the real market_data._publish into the same temporary cache, observed and judged by the real PremiumStage, read by the real verdict_for_row, anchor_for and writer_gaps, with one method substituted",
+  "seeds": {
+   "fixed": [
+    484,
+    120
+   ],
+   "fresh": "the run day"
+  }
+ },
+ "verdict": "GREEN on 138 judged hold rows over 3 seed(s)",
+ "real": {
+  "rows": 5876,
+  "verdicts": {
+   "UNRECORDED": 5689,
+   "RESTATED": 64,
+   "EXTENDED": 111,
+   "SAME": 12
+  },
+  "restated_kinds": {
+   "CORRECTED": 48,
+   "BACK_ADJUSTED": 16
+  },
+  "writer_gaps": {
+   "hold-premium": 204
+  },
+  "writer_gaps_basis": "judged rows run on or after 2026-10-17 carrying no data block, by route (CL-484)",
+  "basis": "derived from data: every judged row's data.source against the cache file it names, as that file is now; the vintage ledger supplies the old year blocks"
+ }
+}

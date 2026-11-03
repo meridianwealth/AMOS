@@ -1575,6 +1575,11 @@ CL_DISPOSITION: dict = {
     # path beside the live cache under a faked get_bars - FIXED, the identity
     # is asked of the data layer (market_data.source_identity).
     "292": "CR-RESTATED-CACHES",
+    # CL-484 (F29, 2026-11-03, prod-f7, addendum 1033): the premium stage, the
+    # estate's second judge, wrote its hold rows with no `data` block - it now
+    # takes F29's own block at `observe`, and `scripts/restated_trials.py`
+    # names any judge that writes a judged row without one.
+    "484": "CR-RESTATED-CACHES",
     # L72 - F91 SESSION-ACCOUNTABILITY: the assignments ledger, the door's owner
     # rule, the hand-off verifier and HC.governance.assignments (addendum 785)
     "305": "CR-SESSION-ACCOUNTABILITY",

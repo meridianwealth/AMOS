@@ -2896,9 +2896,13 @@ def main() -> None:
                 continue
             if _PREMIUM is not None:
                 try:
+                    # CL-484: the served file's identity, so a hold row names
+                    # its bytes as the timing judge's rows do (F29).
                     _PREMIUM.observe(sym=cell_ctx.sym, interval=cell_ctx.hunt_iv,
                                      series=cell_ctx.series, labels=cell_ctx.labels,
-                                     cost=cell_ctx.cost)
+                                     cost=cell_ctx.cost,
+                                     source=_SOURCE_READINGS.get(
+                                         (cell_ctx.sym, cell_ctx.hunt_iv)))
                 except Exception as exc:                    # noqa: BLE001
                     log(f"premium stage observe {cell_ctx.sym}: "
                         f"{type(exc).__name__}: {exc}"[:240])
