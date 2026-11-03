@@ -95102,3 +95102,40 @@ RULINGS: built as R-CL490-2 was ruled (addendum 1052, Hussain, "yes"); none self
 FILES: adaptive_apex/testing/t0_parity.py; scripts/t0_parity_run.py; tests/test_cl490_whole_window.py; tests/test_t0_parity_lesson_identity.py; tests/test_f16_holder_restatement.py; research/R-CL490-whole-window-parity.md; adaptive_apex/governance/id_registry.py ("490"); tests/test_one_register.py (FOLDED_CL_IDS and the ratchet pin); vault 05-build/open-items.md (CL-490's Status cell, 2218283).
 
 *Dated note 2026-11-03 (session adaptive-apex-oneclick-prod-c5), commits.* The adoption landed as repo fa71dd03, with CL-490's Status cell at vault 2218283. The F16 claim is released. Nothing in the addendum changed.
+
+## Addendum 1054 — F65 / CL-203 FIXED as R-CL203-1 was ruled (addendum 1046): the occasion's statistic A0 kept as built with its measured size domain, F59's gate entered in the one accepted-RED list on the three checks the ruling presented and read by a new fail-closed reader of its own print, CL-516 logged for its re-registration; a FOURTH red check the ruling did not present (the hindsight plant, NO_OCCASION on seed 7) is NOT accepted and is raised (session adaptive-apex-oneclick-prod-8a; 2026-11-03)
+
+**Authority.** Cluster F65-OCCASION-SIZE-LONG-MEMORY, hand F65#1 (prod-8a), mid-build since 2026-10-30 (ac05e54f: the research note, the deciding run, the standing gate `scripts/mc_f65_occasion_size.py` and `coverage_test`'s docstring carrying the measured size domain). CL-203 RULED by Hussain, *"yes"*, option (1), R-CL203-1, addendum 1046, relayed by amos-assistant. This session's brief was one cluster (F26), and Hussain named it for this fold at its terminal, *"do it"*, after the F26 hand-off. Claimed at 1b5c2d2a6.
+
+**What was built (3b93b5c8).**
+- `adaptive_apex/governance/accepted_reds.py`: the reader `f59_print`. It reads the gate's header, one `k/n RED` line per plant, the twin's `q/n fixed seeds`, the discrimination line (RED when its printed size is outside its printed band, its power is not rising, or its strongest power is under 90%) and the determinism line. It is fail-closed: any line it cannot parse is UNREADABLE, and RED with every printed check true is UNREADABLE too. The gate prints only its first seed's detail, so a clause is the whole check, never one side of it. The over-size side is pinned by F65's gate, as the ruling says.
+- The entry `scripts/mc_f59_regime_proposals.py` -> (R-CL203-1, 1046, 2026-11-03, {twin, plant uncorrected, discrimination}). `handoff_check.accepted_reds` resolves R-CL203-1 to 1046 on the ledger.
+- `tests/test_cl474_accepted_reds.py`: the entries test (by name) gains the fourth entry, and six new tests pin the reader on the gate's own print at HEAD, its twin, its plants and its unreadable cases.
+- `tools/fold_pending/F65_cl203_fold.py`: the vault cell writer.
+
+**F59's gate at HEAD 1b5c2d2a**, run in a throwaway worktree so the live record was not touched:
+- `F59 REGIME-THRESHOLD PROPOSALS — RED`, exit 1, both runs byte-identical.
+- uncorrected 0/2 RED (raw 42.5%, corrected 0.0%); green twin 0/2 (rate 0.0%, share 0.3038, band (0.01, 0.1)); discrimination size 0.0%, power 10% / 76% / 100%.
+- **hindsight 1/2 RED, seed 7 "no proposal to score (NO_OCCASION)".**
+- Read through the reader: RED on discrimination, plant hindsight, plant uncorrected and twin. `accepted_reds.judge` therefore reads "RED on plant hindsight, outside the clauses R-CL203-1 accepts". **The close will FAIL on it until a ruling names it.**
+- The committed record `artifacts/mc_f59_regime_proposals.json` still reads GREEN (2026-10-09, before F60). It is left in place under the append-only rule: the commit route refused a rewrite that drops its lines, and this paragraph is the RED run's record.
+
+**The hindsight check's cause, break-tested.** The plant was run under both labellers in one process:
+- bounded FILTERED-2 (live): seed 7 NO_OCCASION, seed 11 RED;
+- unbounded FILTERED-1: seeds 7 and 11 both RED.
+
+The cause is the one the ruling accepted: the occasion under-fires on the bounded labeller, so the plant's mild-drift world never gets a proposal to score. Where a proposal exists, the seam still refuses the hindsight score (seed 11, live labeller). Raised to amos-assistant with options and a recommendation (add the check to R-CL203-1's set, option 1).
+
+**The fold.**
+- Vault 01d3adc6: CL-203's ruling cell reads ~~no~~ **YES** with a dated RULED disposition citing 1046 (the sitting's reader classes it RULED); Status FIXED, disposed FOLDED_DONE (no register row, the CL-465 / CL-472 precedent).
+- CL-516 is logged through the door (F130-F59-GATE-REGISTRATION, K05, held by amos-assistant): re-registering F59's gate on the bounded labeller, a check change by the §46.3 route with its own ruling, as R-CL203-1 (iv) requires before F65 closes.
+- `id_registry.CL_DISPOSITION["203"] = FOLDED_DONE` and `"203"` in `FOLDED_CL_IDS`. `UNFOLDED_CL_BASELINE` 74 -> 74 re-pinned from vault 2218283 (prod-c5's, addendum 1053) to 01d3adc6, MEASURED with `id_registry.measure_pin` on HEAD 1f4fe8a8's dispositions: 75 without "203", 74 with, left none, arrived [516]. -1 +1: CL-203 folded, CL-516 logged by this fold.
+
+LEFTOVERS:
+- the hindsight plant reads NO_OCCASION on seed 7, a fourth RED check of F59's gate the ruling did not present — (raised to amos-assistant 2026-11-03, option 1 recommended; the close blocks on it until ruled) — `RULING CL-203`
+- re-registering F59's gate on the bounded labeller — `CL-516`
+- F59's committed record reads GREEN from before F60 — `LIMIT — append-only, this addendum carries the RED run`
+
+RULINGS: none given in this addendum; the ruling built is R-CL203-1 of addendum 1046, BUILT in 3b93b5c8. Raised and OPEN: whether R-CL203-1 covers the hindsight plant's NO_OCCASION (option 1 recommended, break-tested above). None self-resolved.
+
+FILES: adaptive_apex/governance/accepted_reds.py; tests/test_cl474_accepted_reds.py; tools/fold_pending/F65_cl203_fold.py; adaptive_apex/health/benchmark.py and tools/fold_clusters.py (CL-516, by the door); adaptive_apex/governance/id_registry.py; tests/test_one_register.py; vault 05-build/open-items.md (CL-203 cells, CL-516 row).

@@ -2255,6 +2255,10 @@ CL_DISPOSITION: dict = {
     # ruled (1039) - the order-race gate runs a Kraken-faithful venue and the no-echo venue at
     # account_sync's K, CL-179's signature read KNOWN_CL179 (161655a0); no register row
     "465": FOLDED_DONE,
+    # F65 OCCASION-SIZE-LONG-MEMORY (2026-11-03, prod-8a, addendum 1054): CL-203 FIXED as R-CL203-1 was
+    # ruled (1046) - the occasion's statistic kept as built with its measured size domain, F59's gate
+    # accepted RED on the ruled checks, F65's gate pins the over-size side; no register row
+    "203": FOLDED_DONE,
 }
 
 
