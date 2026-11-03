@@ -962,7 +962,7 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "931fdb6377ab2079d7594d965450f3e0f39064bd"~~   # its pin, struck 2026-11-03 by the F35 fold below
 #: ~~UNFOLDED_CL_BASELINE = 74~~   # 2026-11-03 by the F35 / CL-460 + CL-498..500 fold (prod-e0, ledger addendum 1038; -4 +0: CL-460, CL-498, CL-499, CL-500 FIXED, disposed FOLDED_DONE; arrived none since the pin) MEASURED with tools/ratchet_pin.py at vault efcaffd: 72 with this tree's CL_DISPOSITION, which also carries the uncommitted CL-472 and CL-484 of peers; HEAD plus this fold reads 74, and the arithmetic closes (78 - 4)
 #: ~~UNFOLDED_CL_VAULT = "efcaffd5d529c5a1ca303c100894f57884c86802"~~   # its pin, struck 2026-11-03 by the F104 / CL-472 fold below
-UNFOLDED_CL_BASELINE = 73   # 2026-11-03 by the F104 / CL-472 fold (prod-2f, ledger addendum 1032; -1 +0: CL-472 FIXED, disposed FOLDED_DONE, nothing logged since the pin) MEASURED with id_registry.measure_pin at vault efcaffd on HEAD's CL_DISPOSITION plus "472" only (prod-f7's uncommitted "484" in the working copy not counted), and the arithmetic closes
+UNFOLDED_CL_BASELINE = 72   # 2026-11-03 by the F26 / CL-465 fold (prod-8a, ledger addendum 1034's dated note; -1 +0: CL-465 FIXED, disposed FOLDED_DONE, nothing logged since the pin) MEASURED at vault efcaffd5 on HEAD's dispositions plus "465": 73 without, 72 with, and the arithmetic closes
 UNFOLDED_CL_VAULT = "efcaffd5d529c5a1ca303c100894f57884c86802"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -1411,6 +1411,7 @@ UNFOLDED_CL_VAULT = "efcaffd5d529c5a1ca303c100894f57884c86802"
 #: concurrent engineering write. If one is ever required, it is its own dated
 #: ruling and not a line edit here.
 FOLDED_CL_IDS = frozenset({
+    "465",    # FOLDED_DONE (no register row) - the order-race gate runs a Kraken-faithful venue and the no-echo venue at the bot's own K, CL-179's signature read KNOWN_CL179 and its gap named (F26, R-CL465-1, addendum 1039)
     "472",    # FOLDED_DONE (no register row) - the loop-stage parser folds once-bound module string constants, so a duplicate store basename resolves by its constant-named directory (F104, addendum 1032)
     "476",    # L96 CR-JUDGE-FILL - the creation judge prices each decision at the venue-executable fill, the next close where the series cannot; every judged row records the plan (F01, R-CL476-1)
     "480",    # L12 CR-FORWARD-EXPOSURE - the forward stage records what each holder leg first consumed and reads every holder against today's cache in shadow, never re-judged (F16, R-CL480-1/2, addendum 1025)

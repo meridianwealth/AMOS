@@ -94482,3 +94482,87 @@ LEFTOVERS: the build of this repair waits on Hussain's hand of F126 — `RULING 
 
 RULINGS: CL-489 RULED by Hussain, *"yes"* (option 1, R-CL489-1: J1-1's breach is an order EXECUTED while shut, a 46.3 repair read from the order's declared session; a queued market-on-open order scores clean; the build waits on the hand of F126); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 1034 — F26 / CL-465 RESEARCHED, BREAK-TESTED and PARKED for ruling as R-CL465-1: the order-race gate's RED is the builder's (a venue that cannot be asked by client id, a settle one reconcile below the account sync's K), a prepared change reads GREEN with all eight plants RED and the oracle byte-identical, but it moves the verdict and fails R-F118-1's clauses 1 and 2, so under §46.3 the gate stands as it is until Hussain rules; the row's own remedy, a Kraken-only venue, was REFUTED (it blinds two of the gate's three plants) (session adaptive-apex-oneclick-prod-8a; 2026-11-03)
+
+**Authority.** Cluster F26-ORDER-RACE-CLASSIFIER, handed at Hussain's terminal on 2026-11-03 ("Take cluster F26-ORDER-RACE-CLASSIFIER"). One row open, CL-465. Claimed at d481aa8cd (`tools/fold_claim.py`, `--from-forecast`).
+
+**Station 1.** `tools/fold_clusters.py --cluster F26-ORDER-RACE-CLASSIFIER` prints CL-116's mechanism (`_classify` reads `accepted_count >= 2`). That was fixed and folded in addendum 625; `_classify` reads `venue.overlapping_accepts` at HEAD. CL-465's register row is a different defect, and every figure in it reproduced exactly on the live tree. The stale cluster text is logged as CL-505 (below).
+
+**The gap, named (R3).** The harness's `ScriptedVenue` answers no `find_order_by_client_id` and echoes no `client_order_id`, both of which `live_kraken_adapter` returns. `SETTLE` runs one reconcile, where `account_sync` (addendum 615) repairs the picture only on the K_MISSES-th consecutive disagreement. So the gate judges the F23 bot on a venue it does not trade on, mid-repair. That gives 1,880 BLOCKED_FOREVER and 406 DIVERGED of 14,762 orderings to length 5, every one containing a lost submit. The only live-order race gate cannot read GREEN, and every release build fails on it.
+
+**Measured (worktrees `C:/t/w8h` plain HEAD and `C:/t/w8a` patched; the live tree's harness, gate and tests untouched).**
+- A Kraken-faithful venue is all CLEAN at K=1 and K=2: 14,762 of 14,762 and 3,000 of 3,000. F23's own gate run today on plain HEAD reads its Kraken arm 132,860 of 132,860 CLEAN at length 6. Its committed record's 673 DOUBLE_SEND is stale.
+- On the no-echo venue, all 1,880 + 378 blocks carry one signature, CL-179's recorded fail-closed case: one quarantined order still OPEN at the venue, accepted with its response lost, one pending unknown, the latch held.
+- **THE ROW'S REMEDY, BREAK-TESTED AND REFUTED in the form written.** On the Kraken venue the `forget_ambiguity` and `count_reconciler` plants read CLEAN at both K, because the id lookup answers every lost submit before either guard bears load. A Kraken-only gate would be blind to two of its three plants.
+
+**The prepared change** (`research/R-CL465-proposed-patch.diff`, applies cleanly to d481aa8c):
+- A `KrakenScriptedVenue` with the echo and a listing-row lookup.
+- `SETTLE = settle_for(account_sync.K_MISSES)`.
+- `fail_closed_foreign`, CL-179's exact signature, computed outside `_classify`.
+- BOTH venues gated. The Kraken rule is unchanged. On the no-echo venue the CL-179 signature reads KNOWN_CL179, counted and printed, and any other block is RED. The exception keys on the MODE judged.
+- Four new plants: strip_echo, forget_pending, never_repair, held_gate, plus short_settle.
+
+Results:
+- **GREEN, exit 0, byte-identical on a second run. `--all-plants` 8 of 8 RED.** The first run read `--plant-strip-echo` GREEN: the exception keyed on the venue the run ENDED on. That was a false invariant of the gate's own, found by running it and corrected.
+- The oracle's source sha256 is `0bde3e68b8fc...514eb` before and after.
+- `tests/test_order_race_harness.py`: 24 passed before, 36 after. One FINDING pin was retired with a dated note and replaced, and the settle pin reads the K-derived length.
+- The four peer test files read 100 passed both sides.
+- The five peer gates (F23, F28, forward-exposure, CL-226, exception-handling) exit 0 both sides. Output is byte-identical except one F28 wall-clock line.
+- Known gap: under a planted held gate, 1,564 of 14,762 no-echo orderings (10.6%) are excused because they also carry a genuine CL-179 case. The Kraken mode reads the same defect RED.
+
+**Classification — HALT.** §46.3: *"Where the verdict moves, the change is not a repair ... the scenario is left as it stands until that ruling is given."* R-F118-1 (RATIFIED, addendum 939) admits a RED-to-GREEN gate change as a repair only when all four clauses hold. **Clause 1 fails**: the gate was built RED (447) and has never read GREEN, and its DIVERGED class was RED before F23 for real reasons. **Clause 2 fails as written**: F23 changed the bot, not the builder's world. Clauses 3 and 4 hold. The row's own cell, "Needs a ruling: no", was written a day after 939 without applying it, a contradiction between two owners (R4 (a)). The cell now reads **YES — R-CL465-1** (vault 285f02ec, old text struck), and the sitting's reader classes it OWED.
+
+**Research.** `research/R-CL465-order-race-venue-fidelity.md`: route, differential, gap, classification, pre-mortem, three legs, reconciliation, break test. Sources:
+- A: Kraken AddOrder and OpenOrders (`cl_ord_id` on the request and on the listing).
+- A: Lu et al. 2008 (small-depth bugs).
+- A: Bailis et al. 2012, the contrary leg: a check judged only after settling is blind to transients. Met by counting DOUBLE_SEND on the history and bounding the settle by a ruled K.
+- B: FoundationDB's harsher-world testing.
+- B, cited and not quoted: Spadini et al. 2019.
+
+The prediction is `artifacts/cl465_order_race_repair_prediction_2026-11-03.md`, committed strictly before any change (ed23190b).
+
+**Logged through the door.** CL-505 (K05, F27-FAULT-INTAKE, held by amos-assistant): a cluster's `mechanism` text is written once and never re-read when the door joins a row whose mechanism differs.
+
+LEFTOVERS:
+- RULING CL-465 — the prepared change waits on R-CL465-1
+- CL-505 — the stale cluster mechanism text that misdirected station 1
+- F23's committed record carries a stale 673 Kraken DOUBLE_SEND that today's run reads 0 — `LIMIT — a gate record rewritten by F23's own next run, not a defect claim`
+- a second Kraken venue model exists in the prepared change beside F23's own — `LIMIT — pinned to agree on every ordering to length 4 in the prepared tests, and moving F23 onto it is outside this diff`
+- a submit the venue never received is outside the race alphabet — `LIMIT — exercised end to end by F23's faults arena, whose pre-accept EService:Unavailable is AMBIGUOUS on submit`
+- Kraken's refusal of a second OPEN order under one cl_ord_id is not modelled — `LIMIT — unreachable by the bot's own ids, and leaving it out can only over-report a double send`
+- the CL-179 exception excuses a second cause on 10.6% of no-echo orderings — `LIMIT — measured, and the Kraken mode reads the same defect RED`
+
+RULINGS: R-CL465-1 RAISED for Hussain through amos-assistant (HALT class, §46.3 and §51: adopt the prepared two-venue gate as a ruled amendment, recommended; or the refuted Kraken-only form; or settle-only, still RED; or leave RED); none self-resolved.
+
+FILES: research/R-CL465-order-race-venue-fidelity.md; research/R-CL465-proposed-patch.diff; artifacts/cl465_order_race_repair_prediction_2026-11-03.md; tools/fold_pending/F26_cl465_apply.py (repo ed23190b); vault 05-build/open-items.md (CL-465 cell, vault 285f02ec; CL-505 row); adaptive_apex/health/benchmark.py and tools/fold_clusters.py (the door's CL-505 entries).
+
+*Dated note, 2026-11-03, same day (session adaptive-apex-oneclick-prod-8a): R-CL465-1 RULED and BUILT, and CL-465 FOLDED.* Hussain ruled option (1), verbatim *"yes"* (addendum 1039, commit 88163a06, relayed by amos-assistant and read in HEAD before acting). The prepared change landed as one commit, **161655a0**: `research/R-CL465-proposed-patch.diff` applied unchanged, plus the ruling's one addition — `KNOWN_GAP`, named in every run's output and in the gate's record, closing with CL-179's fix and never by loosening the gate — and one test that re-measures the figure it names. `_classify` is byte-identical (sha256 pin). R-F118-1 is not amended.
+
+**Re-run against the prediction** (`artifacts/cl465_order_race_repair_prediction_2026-11-03.md`, committed first in ed23190b), live tree:
+- **AGREES on every line**: kraken 12 / 14,762 / 3,000 CLEAN; no_echo 12 CLEAN, 12,882 CLEAN + 1,880 KNOWN_CL179, 2,622 CLEAN + 378 KNOWN_CL179.
+- VERDICT GREEN, exit 0, identical on a second run, and eight of eight plants RED.
+- The record is `artifacts/mc_order_races_cl465.json`.
+- **Departures, both from the ruling and none in a count:** the KNOWN_GAP line, and 37 tests where the prediction said 36.
+
+**The release gate's reading**, through its own functions (`release_gates.signal_of`, `_default_runner`, `read_run`):
+- Before (HEAD d481aa8c): signal RUN, rc 1, **RED**.
+- After: signal RUN, rc 0, **GREEN**.
+- For a change to the harness and the gate it selects exactly six gates: this one, F23, F28, forward-exposure, CL-226 and exception-handling. All six exit 0 with the change.
+
+At HEAD 161655a0 in a clean worktree, the harness and peer tests read 137 passed and the gate exits 0.
+
+**The fold.**
+- `id_registry.CL_DISPOSITION["465"] = FOLDED_DONE` (no register row, the CL-472 precedent), with `"465"` in `FOLDED_CL_IDS`.
+- `UNFOLDED_CL_BASELINE` 73 → 72, MEASURED at the same pin (vault efcaffd5) with HEAD's dispositions plus "465" only: 73 without, 72 with, "465" in the set.
+- The vault row: Status FIXED, disposed FOLDED_DONE. The ruling cell gains a dated RULED disposition citing 1039, which the sitting's reader classes RULED. `tools/record_ruling.py` refuses this cell because its lead is the struck "no" before **YES**; the cell was written by `tools/fold_pending/F26_cl465_fold.py` with the same proofs.
+
+**CL-505** (the stale cluster-mechanism row) is carried into HEAD by prod-49 with its own CL-503/504/506 rows, at prod-49's request and on this session's yes, so the fault ids land in order.
+
+LEFTOVERS:
+- the CL-179 exception excuses a second cause on 10.6% of no-echo orderings — `LIMIT — ruled in 1039 to stay named in the gate's output until CL-179's fix`
+- CL-505 — the stale cluster mechanism text that misdirected station 1
+
+RULINGS: R-CL465-1 RULED by Hussain, *"yes"* (addendum 1039), and BUILT in 161655a0; none self-resolved.
+
+FILES: adaptive_apex/runtime/order_race_harness.py; scripts/mc_order_races.py; tests/test_order_race_harness.py; artifacts/mc_order_races_cl465.json (161655a0); adaptive_apex/governance/id_registry.py; tests/test_one_register.py; tools/fold_pending/F26_cl465_fold.py; vault 05-build/open-items.md (CL-465 Status and ruling cells).

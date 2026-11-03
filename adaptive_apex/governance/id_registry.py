@@ -2214,6 +2214,10 @@ CL_DISPOSITION: dict = {
     # module name bound once to a string into its path chains, so the backup record and the
     # executor's runs ledger (both runs.jsonl) are told apart (60c0688f); no register row
     "472": FOLDED_DONE,
+    # F26 (2026-11-03, prod-8a, addendum 1034 and its dated note): CL-465 FIXED as R-CL465-1 was
+    # ruled (1039) - the order-race gate runs a Kraken-faithful venue and the no-echo venue at
+    # account_sync's K, CL-179's signature read KNOWN_CL179 (161655a0); no register row
+    "465": FOLDED_DONE,
 }
 
 
