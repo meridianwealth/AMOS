@@ -962,8 +962,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "931fdb6377ab2079d7594d965450f3e0f39064bd"~~   # its pin, struck 2026-11-03 by the F35 fold below
 #: ~~UNFOLDED_CL_BASELINE = 74~~   # 2026-11-03 by the F35 / CL-460 + CL-498..500 fold (prod-e0, ledger addendum 1038; -4 +0: CL-460, CL-498, CL-499, CL-500 FIXED, disposed FOLDED_DONE; arrived none since the pin) MEASURED with tools/ratchet_pin.py at vault efcaffd: 72 with this tree's CL_DISPOSITION, which also carries the uncommitted CL-472 and CL-484 of peers; HEAD plus this fold reads 74, and the arithmetic closes (78 - 4)
 #: ~~UNFOLDED_CL_VAULT = "efcaffd5d529c5a1ca303c100894f57884c86802"~~   # its pin, struck 2026-11-03 by the F104 / CL-472 fold below
-UNFOLDED_CL_BASELINE = 72   # 2026-11-03 by the F26 / CL-465 fold (prod-8a, ledger addendum 1034's dated note; -1 +0: CL-465 FIXED, disposed FOLDED_DONE, nothing logged since the pin) MEASURED at vault efcaffd5 on HEAD's dispositions plus "465": 73 without, 72 with, and the arithmetic closes
-UNFOLDED_CL_VAULT = "efcaffd5d529c5a1ca303c100894f57884c86802"
+#: ~~UNFOLDED_CL_BASELINE = 72~~   # 2026-11-03 by the F26 / CL-465 fold (prod-8a, ledger addendum 1034's dated note; -1 +0: CL-465 FIXED, disposed FOLDED_DONE, nothing logged since the pin) MEASURED at vault efcaffd5 on HEAD's dispositions plus "465": 73 without, 72 with, and the arithmetic closes
+#: ~~UNFOLDED_CL_VAULT = "efcaffd5d529c5a1ca303c100894f57884c86802"~~   # its pin, struck 2026-11-03 by the F10 / CL-506 fold below
+UNFOLDED_CL_BASELINE = 73   # 2026-11-03 by the F10 / CL-506 fold (prod-49, dated note under ledger addendum 1036; left since the pin: ; arrived: CL-505) MEASURED with id_registry.measure_pin at vault e0ab064 on HEAD's CL_DISPOSITION plus "506" only, and the arithmetic closes
+UNFOLDED_CL_VAULT = "e0ab0642c7480b6abba0338213ca6911ec259f0d"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1901,6 +1903,7 @@ FOLDED_CL_IDS = frozenset({
     "455",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS - mc_cl216 reads the kappa store as of a pinned date (F10 / CL-455, prod-e0, 2026-10-29, option B RULED in addendum 988)
     "456",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS - the kappa drift watch names when the re-run under 953 is due, records only (F10 / CL-456, prod-49, RULED in addendum 988)
     "491",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS - a first-run alert baseline is released after 24 h inside a flood budget; the digest names the shelf and the registration needs (F10 / CL-491, prod-49)
+    "506",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS - kappa_estimate names no script, so no gate enters a loop closure; the worlds are a frozen copy pinned to the gate (F10 / CL-506, prod-49, 851852b6)
     "454",    # L10 CR-GOV-READINGS - a dated note's body is never a twin of the block above it (F44 / CL-454, prod-2f, 2026-10-29)
     "458",    # L92 CR-AGENT-LAW-HOOKS - each call the shell hook raises on is one absence-counter row (F121 / CL-458, prod-2f, 2026-10-29)
     "438",    # FOLDED_DONE - the in-block ledger note writer replaces the ledger by temp and rename, never in place, and reads the write back (F98 / CL-438, prod-49, 2026-10-29)

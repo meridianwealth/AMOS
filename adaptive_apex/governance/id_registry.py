@@ -2031,6 +2031,9 @@ CL_DISPOSITION: dict = {
     # registration needs
     "456": "CR-COST-KNOWLEDGE-AND-BOUNDS",
     "491": "CR-COST-KNOWLEDGE-AND-BOUNDS",
+    # F10 (2026-11-03, prod-49): CL-506 FIXED in 851852b6 - the drift watch named the
+    # gate's script, pulling every mc_ script into the loops' closure; now a frozen copy
+    "506": "CR-COST-KNOWLEDGE-AND-BOUNDS",
     "454": "CR-GOV-READINGS",
     "458": "CR-AGENT-LAW-HOOKS",
     # F105 MONEY-PATH-ROOT-ANCHOR (2026-10-23, prod-8a, addendum 865): the
