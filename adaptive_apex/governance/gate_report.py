@@ -1137,6 +1137,15 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # prod-c5's F16 / CL-490 gate (2026-11-03). Read before declaring: its one
+    # site is plant P2's truncated copy of one world's parity record, written
+    # beside that record inside the world's tempfile.mkdtemp root (removed in
+    # drive's finally) and unlinked after the call; the record goes through
+    # write_record and an audit hook (J5) refuses any write outside the root.
+    'scripts/mc_cl490_whole_window.py': {
+        'tmp.write_text("".join(_j.dumps(r) + "\\n" for r in rows[ok[-1]:]), encoding="utf-8")':
+            "plant P2's truncated parity copy beside one world's temp parity record, unlinked after the call; never data/tester/",
+    },
     # prod-c5's F43 / CL-482 gate (2026-11-03). Read before declaring: its two
     # sites write one world's planted cache file and sidecar inside that
     # world's tempfile.mkdtemp root (removed in run_world's finally); the

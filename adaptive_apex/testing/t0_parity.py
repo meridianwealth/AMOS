@@ -15,6 +15,8 @@ itself and prove nothing. The parity risks that are REAL are drift:
    a running strategy.
 2. **Data revision** — the vendor restating a close flips yesterday's
    signal retroactively. Each run recomputes the last K bars' signals
+   (or, under `VERDICT_SCOPE = "every_recorded"`, built for CL-490 and not
+   yet adopted, every recorded signal — ledger addendum 1050)
    and diffs them against the signals RECORDED on previous runs for the
    same dates; any flip is a parity defect (filed against the runner
    and the data, never the recipe — the recipe is frozen).
@@ -38,10 +40,30 @@ from typing import Mapping, Optional, Sequence
 REPO = pathlib.Path(__file__).resolve().parents[2]
 
 #: How many trailing bars are re-checked against previously recorded
-#: signals each run. R1 — chosen a priori: vendor restatements land
+#: signals each run. ~~R1 — chosen a priori: vendor restatements land
 #: within days; 30 bars covers a month of revisions while keeping the
-#: check O(1) per strategy per day.
+#: check O(1) per strategy per day.~~ — basis STRUCK 2026-11-03 (CL-490,
+#: R-CL490-1, ledger addendum 1029): the vendor's own documentation says
+#: *"Every new dividend re-scales the whole history behind it"*
+#: (research/R-F16-holder-restatement.md), so restatements do not land
+#: within days. The value stays 30 and the verdict still reads it, IN FORCE
+#: pending Hussain's answer to ledger addendum 1050's finding: R1 — the value
+#: F16 left, kept a priori; it bounds nothing about where a restatement lands.
 REVISION_WINDOW = 30
+
+#: CL-490 (R-CL490-1, RULED by Hussain, ledger addendum 1029, option b):
+#: which recorded signals the parity verdict T2's promotion gate reads
+#: compares. "every_recorded" — every signal the record holds for the
+#: strategy, on any date the recomputed series still carries; "window" — the
+#: last `REVISION_WINDOW` bars. BUILT 2026-11-03 after CL-482 landed
+#: (2abd1139) and NOT ADOPTED: the false-alarm rate measured before adoption
+#: (`scripts/mc_cl490_whole_window.py`) read 0.015 on one pre-registered seed
+#: against the F16 gate's 0.01 bar, and R-CL490-1 item (iii) says such a rate
+#: *"returns here as a finding rather than being adopted"* — ledger addendum
+#: 1050. Adoption is this one word, once he answers.
+VERDICT_SCOPE = "window"
+
+VERDICT_SCOPES = ("every_recorded", "window")
 
 #: research series per registry instrument, where they differ.
 #:
@@ -246,8 +268,15 @@ def run_parity(parity_path, frozen_path, *, strategy_id: str,
     #: and as c34's own ordering. Needed because a supersede must compare
     #: against the recorded VERDICT, not only the recorded signal.
     prior_rows = {r["data_date"]: r for r in _own}
+    if VERDICT_SCOPE not in VERDICT_SCOPES:
+        raise ParityDefect(f"VERDICT_SCOPE {VERDICT_SCOPE!r} is not one of "
+                           f"{VERDICT_SCOPES}")
+    # CL-490 (R-CL490-1): every recorded date the recomputed series still
+    # carries, unless the one-word revert restores the retired window.
+    checked = (dates[-REVISION_WINDOW:] if VERDICT_SCOPE == "window"
+               else sorted(d for d in prior if d in signals))
     flips = []
-    for d in dates[-REVISION_WINDOW:]:
+    for d in checked:
         if d in prior and prior[d] != signals[d]:
             flips.append({"date": d, "recorded": prior[d],
                           "recomputed": signals[d]})
@@ -283,9 +312,12 @@ def run_parity(parity_path, frozen_path, *, strategy_id: str,
                 "statement": (f"[REAL] {strategy_id}: the recorded signal "
                               f"for {flip['date']} flipped on recomputation "
                               f"({flip['recorded']} -> {flip['recomputed']}); "
-                              f"{len(flips)} flipped inside the "
-                              f"{REVISION_WINDOW}-bar window as of "
-                              f"{data_date}")[:400]},
+                              f"{len(flips)} flipped "
+                              + (f"inside the {REVISION_WINDOW}-bar window"
+                                 if VERDICT_SCOPE == "window" else
+                                 f"across the {len(checked)} recorded "
+                                 "signal(s) checked")
+                              + f" as of {data_date}")[:400]},
                 on=run_on or data_date)
     existing = prior_rows.get(data_date)
     row = {"strategy_id": strategy_id, "data_date": data_date,

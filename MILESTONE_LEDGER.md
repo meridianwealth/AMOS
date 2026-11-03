@@ -94979,3 +94979,41 @@ FILES: adaptive_apex/series/bar_clock.py (new); adaptive_apex/execution/spread_e
 
   This fold's own tests pass (22), as do the register tests (19).
 - **Commits.** Repo c41d74ff (the build) and 812d79cc (the fold), vault ce8b240 (the Status cell), plus this ledger commit. Every claim is released.
+
+## Addendum 1050 — F16 CL-490: the whole-record parity verdict of R-CL490-1 is built and NOT ADOPTED. The false-alarm measurement the ruling pre-required (item iii) read 0.015 on one of three pre-registered seeds against the 0.01 bar, so it returns to Hussain as a FINDING, as the ruling directs. The recommendation, confirmed on fresh seeds under a rule written first, is to adopt with a declared print domain (session adaptive-apex-oneclick-prod-c5; 2026-11-03)
+
+**Hand.** F16#3, handed to prod-c5 by Hussain at this terminal (2026-11-03) and recorded by amos-assistant. It holds rows CL-490 and CL-501 (CL-501 is addendum 1051).
+
+**Item (ii) — CL-482 first.** CL-482 landed as its own build in **repo 2abd1139** (addendum 1048), with its gate GREEN. This act is separate, and nothing of CL-482 is in it.
+
+**What was built.** `adaptive_apex/testing/t0_parity.py`:
+- `VERDICT_SCOPE` (`"every_recorded"` | `"window"`). The verdict compares every recorded signal on any date the recomputed series still carries, or the last `REVISION_WINDOW` bars.
+- `REVISION_WINDOW`'s R1 basis (*"vendor restatements land within days"*) is STRUCK in place, citing 1029. The value 30 stays IN FORCE pending this finding, with a stated a-priori basis.
+- The lesson statement names the scope it checked across.
+- **`VERDICT_SCOPE` ships at `"window"`**: T2's verdict reads exactly what it read before, and adoption is that one word.
+
+**Item (iii) — the measurement, pre-registered** in `research/R-CL490-whole-window-parity.md` §0 before the gate ran.
+- **M1, live, the SHIPPED verdict** (`run_parity` on CL-482's kept bars, against temp copies of the live parity and frozen records): 47 legs; alarmed only by the wider scope, **0 — a rate of 0.0**. S-BG-7669 (CHFSGD, 2026-10-12 and 10-13) and S-BG-7685 (CHFZAR, 2026-10-01) read DEFECT under both scopes. Their cause is UNDETERMINED from the records.
+- **M2, simulated** (`scripts/mc_cl490_whole_window.py`: F16's worlds imported, the shipped verdict at every fetch on CL-482's consumption, and a new old-flip world F16 lacks): the false-alarm rate on immaterial worlds was **0.015 (3 of 200) on seed 5**, and 0.005 and 0.005 on seeds 77 and 20261103. On every seed, the 40 old-flip worlds were 40 missed by the window and 0 by the whole record. Plants P1-P3 RED; hermetic. **Verdict RED on J1.** Record `artifacts/mc_cl490_whole_window_2026-11-03.json`.
+- Two defects of the GATE's world construction were found by its smoke run and repaired before the full run, with J2's criterion unchanged: an old-flip world must have every flipped date old, and the oracle reads the same rounded prints. J3 (the sequencing premise) came back UNMEASURED and is recorded as a construction defect.
+
+**What the false alarms are** (diagnosed after the run): all three are prompt-dividend worlds printed at 2 decimals, a tick of 9.5, 51 and 88 bp of price. Re-rounding after the re-scale moves a threshold, so the recorded signal really differs on today's printed bytes while the unrounded truth calls the world immaterial (F16's documented residual). Two of the three alarm under the window too. **The live estate's coarsest print is 1.88 bp** (ABBN.SW at 2 decimals, every live leg read).
+
+**Disposition, by the ruling's words:** *"a rate above the F16 gate's 0.01 bar returns here as a finding rather than being adopted."* Not adopted. CL-490's Status cell carries the dated note (vault 6624b7b) and stays OPEN.
+
+**FINDING FOR HUSSAIN, with a confirmed recommendation** (pre-registered in the note's §Finding BEFORE its run):
+- (1) RECOMMENDED: adopt option (b) with its domain DECLARED, so the false-alarm bar holds for prints no coarser than 5 bp of price. 5 bp is chosen a priori at about 2.7x the live coarsest, not tuned to the failures at 9.5 bp and above. **Confirmed GREEN on three fresh seeds** (2026110302 to 04): 0 false alarms in 489 in-domain immaterial worlds (about 0.6% one-sided 95% bound), the old flips still all caught, plants RED. Record `artifacts/mc_cl490_whole_window_confirm_2026-11-03.json`. Its consequence is 1029's: S-BG-7669 and S-BG-7685 hold T2 promotion until the operator rebase.
+- (2) Keep the window and let F16's shadow reading record the deeper flips (today's behaviour).
+- (3) Adopt with no declared domain, accepting up to 0.015 on coarse prints the estate does not hold.
+- Break test in the note. The recommendation is post-hoc and is confirmed on fresh seeds only, which is stated.
+
+**Tests.** `tests/test_cl490_whole_window.py`: 11 collected, 11 passed. The scope ships at the window; the old flip reaches the verdict under the whole-record scope, never ages out and files one lesson; a recorded date the series lost is not a flip; an unknown scope is refused. `tests/test_t0_parity_lesson_identity.py` and `tests/test_f16_holder_restatement.py`: unchanged from HEAD. Their window pins still hold because the window is still the verdict. Full suite: over the combined CL-490 + CL-501 tree (parallel): 11,554 collected, 11,543 passed, 3 failed, 8 skipped, 0 errors. The three were red before both builds too (`tests/test_band_bound_is_declared.py`, `tests/test_health_nightly_smoke.py`, `tests/test_r24_proposal_legs.py`). The run caught one regression of this build: CL-501's research note (addendum 1051) carried its Agreement line mid-paragraph, so the nonconforming-note count read 11 against the 10 before it. The line was moved to start its own paragraph, wording unchanged, and the count reads 10 again. `tools/known_failures.py` declares none.
+
+**Commits:** vault 6624b7b (CL-490's dated note).
+
+LEFTOVERS: the whole-record verdict is built and not adopted, returned to Hussain as R-CL490-1 item (iii)'s finding with recommendation (1) — `LIMIT — his ruling adopts it, by the one word VERDICT_SCOPE`
+LEFTOVERS: J3, the ruling's sequencing premise, could not be measured because F16's truth classes every status-quo W6 world MATERIAL — `LIMIT — recorded as a defect of J3's construction`
+LEFTOVERS: the cause of the two live DEFECT legs is undeterminable from the records until the consumed record is written live — `LIMIT — CL-482 reaches the loops only with a release, adoption Hussain's (F109)`
+
+RULINGS: R-CL490-1 (addendum 1029) applied as ruled; item (iii) RETURNS A FINDING, raised for Hussain with options (1)-(3), recommendation (1), break-tested and confirmed. None self-resolved.
+FILES: adaptive_apex/testing/t0_parity.py; scripts/mc_cl490_whole_window.py (new); tests/test_cl490_whole_window.py (new); research/R-CL490-whole-window-parity.md (new); artifacts/mc_cl490_whole_window_2026-11-03.json (new); artifacts/mc_cl490_whole_window_confirm_2026-11-03.json (new); adaptive_apex/governance/gate_report.py (NON_RECORD_SITES: the gate's one temp-copy site, read before it was declared); vault 05-build/open-items.md (CL-490's dated note, 6624b7b).
