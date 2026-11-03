@@ -21,6 +21,18 @@ The rules, each with its ruling or provenance:
               changes after it went live, not the backlog (the digest carries
               counts). Chosen a priori — a first-run flood of stale verdicts is
               the storm plant with a different cause.
+              ~~A baseline is held for as long as its condition stands.~~
+              *CL-491 (2026-11-03, F10): the shelf is TIME-LIMITED.* A
+              baseline still on the record BASELINE_SHELF_S after its row is
+              RELEASED as a first send. The release is subject to quiet hours,
+              to an ack or mute already given, and to RELEASE_MAX sends in any
+              RELEASE_WINDOW_S, oldest first; held releases wait for the next
+              poll. Before this, addendum 550's own honest limit (c) held: the
+              nine conditions baselined on 2026-10-03 "will NEVER be sent".
+              Seven still stood on 2026-11-03, among them an OPEN money-path
+              work order, a fix-class-I task, and five creation passes T2
+              cannot price. The digest names every condition still on the shelf
+              (`rules.digest`).
   resolved    a key that was open and is no longer a candidate gets a `resolved`
               row; a P0's resolution is sent silently (one line); a P1's is not
   mute        MUTES = {"24h", "7d"} time-boxed; a P0 under mute still sends
@@ -33,7 +45,7 @@ Clock: `now`, `hour` and `day` are threaded in. Nothing here reads the wall cloc
 from __future__ import annotations
 
 import hashlib
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Callable, Dict, List, Optional, Sequence
 
 from . import outbox as ob
@@ -46,6 +58,32 @@ P0_ESCALATE_S = 60 * 60
 P1_REPEAT_S = 24 * 3600
 MUTES = {"24h": 24 * 3600, "7d": 7 * 24 * 3600}
 RATE_GAP_S = 1.0
+
+#: CL-491. How long a first-run baseline is shelved before it is released.
+#: PRIMARY SOURCE: the alarm-management threshold for a STALE alarm, one that
+#: "remain[s] in the alarm state for an extended period", is 24 hours. Wang,
+#: Yang, Chen & Shah, IEEE Trans. Automation Science and Engineering 13(2)
+#: 2016, p.12: stale alarms are those whose durations are "exceptionally long
+#: (e.g., more than 24 hours)", citing the ISA-18.2 practice. A condition that
+#: has stood that long is not the transient backlog the first-run rule exists
+#: to absorb. Research note research/R-CL456-CL491-drift-and-reach.md.
+BASELINE_SHELF_S = 24 * 3600
+#: The flood budget on releases: at most RELEASE_MAX sends of any kind in any
+#: RELEASE_WINDOW_S, counting the releases themselves. PRIMARY SOURCE, as
+#: tabulated by IChemE's alarm-management guide (2021, slide 15, grade B): the
+#: IEC 62682 and EEMUA 191 peak-rate target is "<10 in first 10 minutes", so a
+#: release never makes the tenth message in ten minutes.
+RELEASE_WINDOW_S = 600
+RELEASE_MAX = 9
+
+
+def _day_of(at: Optional[float]) -> str:
+    """The UTC day of an outbox `at`, for a message. Formatting a recorded
+    epoch is not reading the clock."""
+    if at is None:
+        return "unknown day"
+    import datetime as _dt
+    return _dt.datetime.fromtimestamp(float(at), _dt.timezone.utc).strftime("%Y-%m-%d")
 
 
 def in_quiet_hours(hour: int, quiet=QUIET) -> bool:
@@ -70,6 +108,7 @@ def plan(candidates: Sequence[Candidate], states: Dict[str, ob.AlertState], *,
     keys = {c.key for c in candidates}
     quiet = in_quiet_hours(hour)
     decided: set = set()
+    releases: list = []           # CL-491: (shelved since, key, slot, candidate)
     for c in candidates:
         if c.key in decided:          # the storm: many candidates, one key, one decision
             continue
@@ -103,7 +142,18 @@ def plan(candidates: Sequence[Candidate], states: Dict[str, ob.AlertState], *,
                 out.append(Decision("send", c, c.key, c.tier, 1, silent=False))
             continue
         if st.baseline and st.sends == 0:
-            out.append(Decision("hold", c, c.key, c.tier, 0, reason="baseline"))
+            if st.acked_at is not None:
+                out.append(Decision("skip_acked", c, c.key, c.tier, 0, reason="acknowledged (baseline)"))
+            elif st.muted(now):
+                out.append(Decision("skip_muted", c, c.key, c.tier, 0, reason="muted (baseline)"))
+            elif now - (st.first_at if st.first_at is not None else now) < BASELINE_SHELF_S:
+                out.append(Decision("hold", c, c.key, c.tier, 0, reason="baseline"))
+            elif quiet:
+                out.append(Decision("defer", c, c.key, c.tier, 0, reason="quiet hours (baseline release)"))
+            else:
+                # CL-491: placed by the flood budget below, oldest first.
+                releases.append((st.first_at, c.key, len(out), c))
+                out.append(None)  # type: ignore[arg-type]
             continue
         if st.acked_at is not None:
             out.append(Decision("skip_acked", c, c.key, c.tier, st.sends, reason="acknowledged"))
@@ -118,6 +168,27 @@ def plan(candidates: Sequence[Candidate], states: Dict[str, ob.AlertState], *,
                 out.append(Decision("repeat", c, c.key, c.tier, st.sends + 1, silent=False, reason="24 h unacknowledged"))
         else:
             out.append(Decision("hold", c, c.key, c.tier, st.sends, reason="open, inside its window"))
+    # CL-491: release expired baselines, oldest first, inside the flood budget.
+    # The budget counts every send in the window (recorded sends, and the
+    # sends already decided in this plan), so a release is never the tenth
+    # message in ten minutes; what does not fit waits for the next poll.
+    if releases:
+        recent = sum(1 for s in states.values()
+                     if s.last_sent_at is not None and now - s.last_sent_at < RELEASE_WINDOW_S)
+        recent += sum(1 for d in out if d is not None and d.kind in ("send", "repeat", "escalate"))
+        budget = max(RELEASE_MAX - recent, 0)
+        for since, key, slot, c in sorted(releases, key=lambda r: (r[0] or 0.0, r[1])):
+            if budget > 0:
+                budget -= 1
+                note = ("standing since the notifier's first run "
+                        f"({_day_of(since)}); released from the baseline shelf "
+                        "after 24 h (CL-491)")
+                out[slot] = Decision("send", replace(c, lines=tuple(c.lines) + (note,)),
+                                     key, c.tier, 1, silent=False, reason=note)
+            else:
+                out[slot] = Decision("hold", c, key, c.tier, 0,
+                                     reason=f"baseline release waits on the flood budget "
+                                            f"({RELEASE_MAX} in {RELEASE_WINDOW_S // 60} min)")
     # resolutions: open keys no longer on the record
     for key, st in states.items():
         if key in keys or not st.open:

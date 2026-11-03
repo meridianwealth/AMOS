@@ -467,3 +467,175 @@ def walk_charge_line() -> str:
     return ("KRAKEN WALK CHARGE (CL-433, addendum 965, as of "
             f"{WALK_CHARGE_RUN_ON}): " + "; ".join(parts)
             + "; every other Kraken touch block P1 (walk UNOBSERVED)")
+
+
+# ─────────────────────────────── the drift watch (CL-456, RULED in addendum 988)
+#
+# THE GAP, NAMED (R3). Since CL-455 the gate reads the kappa store AS OF
+# `KAPPA_AS_OF` (`scripts/mc_cl216_cost_notional_basis.py`), and `WALK_CHARGE`
+# above is declared at `WALK_CHARGE_RUN_ON`. Both are pinned by ruling, so a
+# growing store no longer turns the gate RED. But nothing then read how far
+# the live store had moved from the declared figures. ETH's declared n and
+# bound parted from the store with no tier change and nothing on record, and
+# a session found it only by reading by hand (fault CL-456; ledger addendum
+# 988's LEFTOVERS). This reader RECORDS that distance and never blocks. It is
+# a clause on the nightly COST DRIFT line, never a gate and never a charge.
+#
+# WHAT IT SAYS THAT A BARE DELTA CANNOT: WHEN THE RE-RUN UNDER ADDENDUM 953 IS
+# DUE. R-CL216-3's decision (`monte_carlo` in the gate) reads the kappa floor
+# ONLY through which registered worlds sit at or above it: the break worlds
+# `k >= floor` and the P3 worlds `k in (1.0,) + KAPPAS, k >= floor`. The
+# venue-measured inputs are fixed by the gate's own `AS_OF`, so the rule's
+# reading is CONSTANT while the floor stays inside one bracket of registered
+# worlds. A drift inside the bracket cannot change the reading. A crossing
+# means the reading MAY change, so the deliberate re-run is due: the act 953
+# and 988 rule (move the pin, register a world first where the bound has left
+# every world below it, re-run, re-declare). MEASURED 2026-11-03 (session
+# prod-49, `monte_carlo` run at the pinned and the current floors): ETH moved
+# 0.6955 -> 0.7222 inside its bracket and read P3 at both. BTC moved
+# 1.0248 -> 0.9976, crossing two worlds (P3's 1.0 and the registered 1.0142),
+# and the re-run still read P2. A crossing means "due", never "changed".
+# `tests/test_cl456_walk_drift.py` pins the exactness on a cut-down rule.
+#
+# The worlds are read from the gate's own `KAPPAS` literal by `ast`, never
+# copied here: a second list would be the R-002 shape this programme exists
+# to close.
+
+#: The gate that owns the registered worlds and the rule, in the SAME code
+#: tree as this module (a release export reads its own gate, never the live
+#: tree's).
+WALK_GATE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__)))), "scripts", "mc_cl216_cost_notional_basis.py")
+
+#: P3's design always tests the kappa-1.0 world beside the registered ones
+#: (the gate's `monte_carlo`: `for k in (1.0,) + KAPPAS if k >= kappa_floor`).
+P3_EXTRA_WORLD = 1.0
+
+RERUN_DUE = "RE-RUN DUE"
+IN_BRACKET = "MOVED IN BRACKET"
+UNCHANGED = "UNCHANGED"
+
+
+def registered_break_worlds(path: str = WALK_GATE) -> Tuple[float, ...]:
+    """The gate's own `KAPPAS` literal, read by `ast` and never imported (the
+    gate is a script). Raises `ValueError`, naming the cause, where the literal
+    cannot be read: an unread list is never replaced by a default."""
+    import ast
+    with open(path, encoding="utf-8") as fh:
+        tree = ast.parse(fh.read(), filename=path)
+    for node in tree.body:
+        if (isinstance(node, ast.Assign) and len(node.targets) == 1
+                and isinstance(node.targets[0], ast.Name)
+                and node.targets[0].id == "KAPPAS"):
+            return tuple(float(v) for v in ast.literal_eval(node.value))
+    raise ValueError(f"no KAPPAS literal in {path}: the registered worlds "
+                     "cannot be read, so no bracket is stated")
+
+
+def rule_bracket(floor: Optional[float],
+                 worlds: Sequence[float]) -> Optional[Tuple[tuple, tuple]]:
+    """The registered worlds R-CL216-3's rule reads at `floor`, exactly as the
+    gate reads them: the floor rounded at the fourth place (`per_pair`), the
+    break worlds at or above it, and the P3 worlds (1.0 and the registered
+    ones) at or above it. None where there is no floor. Two floors with the
+    same bracket get the same rule reading at the same venue inputs."""
+    if floor is None:
+        return None
+    f = round(float(floor), 4)
+    brk = tuple(sorted(k for k in worlds if k >= f))
+    p3 = tuple(sorted(k for k in (P3_EXTRA_WORLD,) + tuple(worlds) if k >= f))
+    return brk, p3
+
+
+def rows_as_of(rows: Sequence[dict], as_of: str) -> List[dict]:
+    """The store as of `as_of`: the rows whose `run_on` is on or before it
+    (the gate's `kappa_rows` rule). A row with no `run_on` cannot be shown to
+    be on or before it, so it is left out."""
+    return [r for r in rows if r.get("run_on") and str(r["run_on"]) <= str(as_of)]
+
+
+def walk_charge_drift(rows: Sequence[dict], *, as_of: str,
+                      worlds: Sequence[float],
+                      declared: Optional[Dict[str, dict]] = None,
+                      declared_on: str = WALK_CHARGE_RUN_ON,
+                      seed: int = WALK_CHARGE_SEED) -> List[dict]:
+    """How far each declared walk-charge figure has moved since its run day,
+    read from the store as of `as_of`. There is one entry per declared pair,
+    and one per UNDECLARED pair whose own clean bound now exists (R-CL223-1: a
+    pair is charged on its own bound, so a new bound is a decision nobody has
+    run).
+
+    `status` is one of:
+    * UNCHANGED: the store reproduces the declared figures.
+    * MOVED IN BRACKET: the figures moved, but the rule's reading cannot have.
+    * RE-RUN DUE: the floor crossed a registered world, a declared pair lost
+      its bound, or an undeclared pair gained one.
+
+    `needs_world` is True where the floor sits above every registered world,
+    so 953's order applies: register a world first. This reader only records;
+    nothing reads it to decide."""
+    declared = WALK_CHARGE if declared is None else declared
+    now = pair_floors(rows_as_of(rows, as_of), seed=seed)
+    gained = {k for k, v in now.items() if v.get("lower95") is not None}
+    out: List[dict] = []
+    for inst in sorted(set(declared) | gained):
+        d = declared.get(inst)
+        n = now.get(inst) or {"n": 0, "median": None, "lower95": None}
+        lo_now = n["lower95"]
+        e = {"instrument": inst, "as_of": str(as_of),
+             "declared_on": d.get("run_on", declared_on) if d else None,
+             "declared": ({"n": d["n"], "median": d["median"],
+                           "lower95": d["lower95"], "design": d["design"],
+                           "rule_reads": d.get("rule_reads")} if d else None),
+             "now": {"n": n["n"], "median": n["median"], "lower95": lo_now},
+             "crossed": [],
+             "needs_world": bool(lo_now is not None and worlds
+                                 and round(float(lo_now), 4) > max(worlds))}
+        if d is None:
+            e["status"] = RERUN_DUE
+            e["why"] = ("a clean bound now exists for a pair with no declared "
+                        "decision: R-CL216-3 has not been run at it")
+        elif lo_now is None:
+            e["status"] = RERUN_DUE
+            e["why"] = ("the declared pair has no clean bound in the store as "
+                        "of this date")
+        elif rule_bracket(d["lower95"], worlds) != rule_bracket(lo_now, worlds):
+            lo, hi = sorted((round(float(d["lower95"]), 4), round(float(lo_now), 4)))
+            e["crossed"] = sorted(k for k in set(worlds) | {P3_EXTRA_WORLD}
+                                  if lo < k <= hi)
+            e["status"] = RERUN_DUE
+            e["why"] = ("the floor crossed registered world(s) "
+                        + ", ".join(str(k) for k in e["crossed"])
+                        + ": the rule's reading may have changed")
+        elif (n["n"] == d["n"]
+              and round(float(lo_now), 5) == round(float(d["lower95"]), 5)):
+            e["status"] = UNCHANGED
+            e["why"] = "the store reproduces the declared figures"
+        else:
+            e["status"] = IN_BRACKET
+            e["why"] = ("the figures moved inside one bracket of registered "
+                        "worlds: the rule's reading cannot have changed")
+        out.append(e)
+    return out
+
+
+def walk_drift_line(entries: Sequence[dict]) -> str:
+    """One clause for the nightly COST DRIFT line (CL-456). Records only."""
+    if not entries:
+        return "KAPPA DRIFT (CL-456): no declared pair and no bound in the store"
+
+    def fig(x):
+        return "none" if x is None else f"{x:.4f}"
+
+    parts = []
+    for e in entries:
+        d, n = e["declared"], e["now"]
+        s = (f"{e['instrument']} n {d['n'] if d else '-'}->{n['n']}, lower95 "
+             f"{fig(d['lower95']) if d else '-'}->{fig(n['lower95'])} {e['status']}")
+        if e["status"] == RERUN_DUE:
+            s += f" ({e['why']}" + ("; register a world above the bound first, "
+                                    "addendum 953" if e["needs_world"] else "") + ")"
+        parts.append(s)
+    return (f"KAPPA DRIFT since the declared run day {WALK_CHARGE_RUN_ON}, store "
+            f"as of {entries[0]['as_of']} (CL-456, records only; a re-run under "
+            "addendum 953 is a deliberate act): " + "; ".join(parts))

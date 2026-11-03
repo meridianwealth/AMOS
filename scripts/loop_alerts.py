@@ -198,7 +198,9 @@ def cycle(root: str, *, now: float, day: str, hour: int, sender, configured: boo
     def render(d: queue.Decision) -> str:
         if d.kind == "resolved":
             return content.render_resolved(key=d.key, tier=d.tier, data_day=day)
-        c = by_key[d.key]
+        # CL-491: the decision's own candidate first — a baseline release
+        # carries the line saying how long the condition has stood.
+        c = d.candidate if d.candidate is not None else by_key[d.key]
         return content.render_alert(tier=c.tier, title=c.title, lines=c.lines, source=c.source,
                                     key=c.key, data_day=day, count=d.count, escalated=(d.kind == "escalate"))
 

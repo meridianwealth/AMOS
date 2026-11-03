@@ -708,14 +708,26 @@ def run_full_assurance(run_on: str, root: str = ".",
         from adaptive_apex.execution.venue_fee_measure import (
             drift_vs_registry, latest_measurements, one_line as _drift_line)
         from .capability import capability_receipt
+        # CL-456 (ruled in addendum 988): how far each declared Kraken walk
+        # figure has moved from the kappa store since its run day, as of
+        # tonight. RECORDS ONLY: it moves no outcome below, and an unreadable
+        # store is named in the clause, never read as "no drift".
+        try:
+            from adaptive_apex.execution import kappa_estimate as _ke
+            _kr = _ke.read_store(os.path.join(
+                health_root, os.path.basename(_ke.KAPPA_STORE)))
+            walk_drift = _ke.walk_drift_line(_ke.walk_charge_drift(
+                _kr, as_of=str(run_on), worlds=_ke.registered_break_worlds()))
+        except Exception as e:                              # noqa: BLE001
+            walk_drift = f"KAPPA DRIFT (CL-456): UNREAD ({e!r})"[:300]
         rows = latest_measurements(health_root)
         if not rows:
-            v9_lines["cost_drift"] = _drift_line([])
+            v9_lines["cost_drift"] = _drift_line([], walk_drift=walk_drift)
             return [capability_receipt(
                 run_on=run_on, question_id="cost.drift", outcome="SKIPPED",
                 detail=v9_lines["cost_drift"], inputs_note=health_root)]
         verdicts = drift_vs_registry(rows, on=run_on)
-        line = _drift_line(verdicts)
+        line = _drift_line(verdicts, walk_drift=walk_drift)
         v9_lines["cost_drift"] = line
         bad = [v for v in verdicts if v["status"] in ("DRIFT", "ABSENT")]
         return [capability_receipt(

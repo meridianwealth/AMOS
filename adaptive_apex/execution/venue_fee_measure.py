@@ -517,13 +517,19 @@ def drift_vs_registry(rows: Sequence[dict], *, on: str,
     return out
 
 
-def one_line(verdicts: Sequence[dict]) -> str:
+def one_line(verdicts: Sequence[dict], *, walk_drift: Optional[str] = None) -> str:
     """The nightly COST DRIFT line. Since CL-433 (ruled, ledger addendum 965
     and its dated note of 2026-10-28) it also names the kappa bound that
     decided each Kraken instrument's creation walk charge, whatever was
-    measured tonight — the decision is declared, so it has no SKIPPED state."""
+    measured tonight — the decision is declared, so it has no SKIPPED state.
+
+    `walk_drift` (CL-456, ruled in addendum 988: a reading that records and
+    never blocks) is `kappa_estimate.walk_drift_line`'s clause, how far each
+    declared figure has moved since its run day. The caller supplies it
+    because it reads the kappa store; left None, the line is unchanged."""
     from adaptive_apex.execution.kappa_estimate import walk_charge_line
-    return _drift_text(verdicts) + "; " + walk_charge_line()
+    return (_drift_text(verdicts) + "; " + walk_charge_line()
+            + (f"; {walk_drift}" if walk_drift else ""))
 
 
 def _drift_text(verdicts: Sequence[dict]) -> str:

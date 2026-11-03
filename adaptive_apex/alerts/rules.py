@@ -632,6 +632,67 @@ def evaluate(root: str = ".", *, now: float, day: str,
 
 # ---------------------------------------------------------------- P2 -------
 
+#: How many shelved keys and how many registration needs the digest names
+#: before it summarises the rest as a count. CHOSEN A PRIORI so that one
+#: digest stays well inside Telegram's 4,096-character message.
+DIGEST_NAMED_MAX = 40
+
+
+def _shelf_and_needs_lines(root: str, *, day: str,
+                           candidates: Optional[Sequence[Candidate]]) -> List[str]:
+    """CL-491 (2026-11-03, F10): two lists the estate held and printed
+    nowhere.
+
+    (1) THE SHELF: every condition the notifier's first run recorded as
+    `baseline` and has not sent, by its own key. The queue releases one after
+    24 h (`queue.BASELINE_SHELF_S`). Until then, and while the flood budget
+    holds it, this line is the record that it exists: the accountability that
+    Ewaschuk (B) asks of every sub-critical alert, and the "list of shelved
+    alarms" alarm-management practice keeps (research note §3).
+
+    (2) THE REGISTRATION NEEDS: `cell_cost.open_registration_needs`, one entry
+    per instrument T2 cannot price, from creation's need rows AND T2's ABSENT
+    refusals. Before this, only the alert rule read it, and that rule pages
+    creation-pass needs only, by design. So a pass judged before the F10 fold,
+    which wrote no need row, reached nobody. Registering a schedule puts a new
+    number in T2's decision path, so the act is a ruling (the drill's step 6),
+    and the line says so.
+
+    Reads only; an unreadable source is a named line, never silence."""
+    out: List[str] = []
+    try:
+        from . import outbox as _ob
+        st = _ob.fold(_ob.read(root))
+        live = None if candidates is None else {c.key for c in candidates}
+        shelved = sorted(k for k, s in st.items()
+                         if s.baseline and s.sends == 0 and s.resolved_at is None
+                         and (live is None or k in live))
+        if shelved:
+            named = ", ".join(shelved[:DIGEST_NAMED_MAX])
+            more = len(shelved) - DIGEST_NAMED_MAX
+            out.append(f"shelved since the notifier's first run, never sent: {len(shelved)} — "
+                       + named + (f" (+{more} more)" if more > 0 else "")
+                       + " (each is released after 24 h, CL-491)")
+    except Exception as e:                                  # noqa: BLE001
+        out.append(f"alert shelf: UNREAD ({e!r})"[:200])
+    try:
+        from adaptive_apex.research.cell_cost import open_registration_needs
+        needs = open_registration_needs(on=day, root=root)
+        if needs:
+            sids = sorted({s for n in needs for s in n.get("strategies", ())})
+            named = "; ".join(f"{n['instrument']} ({', '.join(n.get('strategies', ())[:3])})"
+                              for n in needs[:DIGEST_NAMED_MAX])
+            more = len(needs) - DIGEST_NAMED_MAX
+            out.append(f"cost registration needs: {len(needs)} instruments T2 cannot price, "
+                       f"unblocking {len(sids)} strategies — " + named
+                       + (f" (+{more} more)" if more > 0 else "")
+                       + ". The act: one dated schedule each in execution/cost_registry, "
+                         "a new number in T2's decision path, so Hussain's ruling")
+    except Exception as e:                                  # noqa: BLE001
+        out.append(f"cost registration needs: UNREAD ({e!r})"[:200])
+    return out
+
+
 def digest(root: str = ".", *, day: str, daemon_alive: Optional[Dict[str, bool]] = None,
            candidates: Optional[Sequence[Candidate]] = None) -> Tuple[List[str], str]:
     """The day's digest lines and the DATA's day they describe. Reads the
@@ -692,6 +753,7 @@ def digest(root: str = ".", *, day: str, daemon_alive: Optional[Dict[str, bool]]
     if candidates is not None:
         p0 = sum(1 for c in candidates if c.tier == P0); p1 = sum(1 for c in candidates if c.tier == P1)
         lines.append(f"open conditions: {p0} P0, {p1} P1")
+    lines.extend(_shelf_and_needs_lines(root, day=day, candidates=candidates))
     # the ASK tier's drafts (2026-10-04): what the owner confirmed from his phone and no session has applied
     try:
         from .ask import confirmed_unapplied, asks as _asks, spent_today
