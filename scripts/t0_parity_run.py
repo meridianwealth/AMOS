@@ -35,6 +35,7 @@ from adaptive_apex.testing.t0_parity import (                 # noqa: E402
     ParityDefect, run_parity, series_spec)
 from adaptive_apex.testing.averaged_position import (         # noqa: E402
     StationUnreproducible, forward_params)
+from adaptive_apex.testing.forward_series import consumable  # noqa: E402
 
 REG = REPO / "data" / "tester" / "registry.jsonl"
 PARITY = REPO / "data" / "tester" / "t0_parity.jsonl"
@@ -89,14 +90,22 @@ def main() -> None:
                 continue
             _cls, _cost, series = access
             key = leg_key(sid, inst, legs_of(s))
+            # CL-482 (F43, 2026-11-03): R-TB-4 at the forward stage. T0 records
+            # a signal only on a bar the record declares complete; a still-
+            # forming newest bar is held back, NAMED on the row, and checked
+            # once it completes (`forward_series.consumable`; never raises).
+            fs = consumable(series, (spec or {}).get("symbol") or inst, interval)
             try:
                 r = run_parity(PARITY, FROZEN, strategy_id=key,
                                family=family, instrument=inst,
                                params=params, spec_hash=s["spec_hash"],
-                               series=series, lessons_path=LESSONS,
-                               run_on=args.fetched_on)
+                               series=fs.kept, lessons_path=LESSONS,
+                               run_on=args.fetched_on,
+                               tail_exclusion=fs.record())
                 print(f"{key:<14} {r['data_date']}  signal={r['signal']}  "
-                      f"{r['verdict']}  streak={r['parity_streak']}")
+                      f"{r['verdict']}  streak={r['parity_streak']}"
+                      + (f"  held back {fs.bars_excluded} incomplete bar(s)"
+                         if fs.bars_excluded else ""))
             except ParityDefect as exc:
                 print(f"{key:<14} DEFECT: {str(exc)[:120]}")
     # ~~write_text(json.dumps(...))~~ in place — R-F97-3, RULED by Hussain (ledger addendum

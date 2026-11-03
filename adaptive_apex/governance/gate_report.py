@@ -1137,6 +1137,19 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # prod-c5's F43 / CL-482 gate (2026-11-03). Read before declaring: its two
+    # sites write one world's planted cache file and sidecar inside that
+    # world's tempfile.mkdtemp root (removed in run_world's finally); the
+    # record goes through write_record, and an audit hook (I10) refuses any
+    # open-for-write outside the temp root.
+    'scripts/mc_cl482_forward_trusted_prefix.py': {
+        'path.write_text("date,value\\n", encoding="utf-8")':
+            "one world's planted cache CSV under its tempfile.mkdtemp root, removed after the world; never data/cache/",
+        'path.with_suffix(pv.SIDECAR_SUFFIX).write_text(json.dumps(body),':
+            "one world's planted provenance sidecar under its tempfile.mkdtemp root, removed after the world; never data/cache/",
+        'shutil.copyfile(seed_state, s.state)':
+            "the oracle's paper state, copied from the switch-state copy to the oracle's store, both under the world's tempfile.mkdtemp root; no command-line path reaches it",
+    },
     # prod-8a's F15 / CL-481 gate (2026-11-02). Read before declaring: its one
     # site writes a planted universe snapshot inside one world's
     # tempfile.mkdtemp root (removed in run's finally); the record goes through

@@ -969,8 +969,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_BASELINE = 73~~   # 2026-11-03 by the F29 / CL-484 fold (prod-f7, ledger addendum 1033; -1 +1: CL-484 folded onto L68 CR-RESTATED-CACHES; CL-507 arrived since the pin, logged by prod-7a and not yet in repo HEAD's CL_DISPOSITION) MEASURED with id_registry.measure_pin at vault f173546 on repo HEAD 0b9b79e's CL_DISPOSITION plus "484" only, and the arithmetic closes
 #: ~~UNFOLDED_CL_BASELINE = 71~~   # 2026-11-03 by the F22 / CL-464 + CL-507 fold (prod-7a, ledger addendum 1041; -2 +0 at the SAME pin: CL-464 folded onto L48 CR-HARNESS-HYGIENE, and CL-507, which the pin read as arrived OPEN, folded onto L48 too) MEASURED with id_registry.measure_pin at vault f173546 on HEAD's CL_DISPOSITION plus "464" and "507" only: left CL-464, CL-507, arrived none. The pin is kept: CL-508 to CL-514 arrived OPEN at later vault commits and are not this fold's to count
 #: ~~UNFOLDED_CL_VAULT = "f173546af91aa5e72a31ae801238501fa6f11a6d"~~   # its pin, struck 2026-11-03 by the F10 / CL-503 fold below
-UNFOLDED_CL_BASELINE = 77   # 2026-11-03 by the F10 / CL-503 fold (prod-49, dated note under ledger addendum 1036; left since the pin: CL-503; arrived: CL-508, CL-509, CL-510, CL-511, CL-512, CL-513, CL-514) MEASURED with id_registry.measure_pin at vault 9a0fbea on HEAD's CL_DISPOSITION plus "503" only, and the arithmetic closes
-UNFOLDED_CL_VAULT = "9a0fbeae7379a4a624756d02f6b7c6a4a922b760"
+#: ~~UNFOLDED_CL_BASELINE = 77~~   # 2026-11-03 by the F10 / CL-503 fold (prod-49, dated note under ledger addendum 1036; left since the pin: CL-503; arrived: CL-508, CL-509, CL-510, CL-511, CL-512, CL-513, CL-514) MEASURED with id_registry.measure_pin at vault 9a0fbea on HEAD's CL_DISPOSITION plus "503" only, and the arithmetic closes
+#: ~~UNFOLDED_CL_VAULT = "9a0fbeae7379a4a624756d02f6b7c6a4a922b760"~~   # its pin, struck 2026-11-03 by the F43 / CL-482 fold below
+UNFOLDED_CL_BASELINE = 76   # 2026-11-03 by the F43 / CL-482 fold (prod-c5, ledger addendum 1048; -1 +0: CL-482 folded onto L31 CR-TRUSTED-PREFIX; nothing arrived since the pin) MEASURED with tools/ratchet_pin.py at vault fd21d90 from a working copy that is repo HEAD's CL_DISPOSITION plus "482" only, and the arithmetic closes
+UNFOLDED_CL_VAULT = "fd21d90a273d923aa2e5712372ae6cc849af4e8d"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1418,6 +1420,7 @@ UNFOLDED_CL_VAULT = "9a0fbeae7379a4a624756d02f6b7c6a4a922b760"
 #: concurrent engineering write. If one is ever required, it is its own dated
 #: ruling and not a line edit here.
 FOLDED_CL_IDS = frozenset({
+    "482",    # L31 CR-TRUSTED-PREFIX - T0 and T1 consume only the bars R-TB-4's record declares complete and name the exclusion on their rows (F43, addendum 1048)
     "465",    # FOLDED_DONE (no register row) - the order-race gate runs a Kraken-faithful venue and the no-echo venue at the bot's own K, CL-179's signature read KNOWN_CL179 and its gap named (F26, R-CL465-1, addendum 1039)
     "472",    # FOLDED_DONE (no register row) - the loop-stage parser folds once-bound module string constants, so a duplicate store basename resolves by its constant-named directory (F104, addendum 1032)
     "476",    # L96 CR-JUDGE-FILL - the creation judge prices each decision at the venue-executable fill, the next close where the series cannot; every judged row records the plan (F01, R-CL476-1)

@@ -1,0 +1,189 @@
+{
+  "I10_hermetic": true,
+  "I10_outside": [],
+  "gate": "mc_cl482_forward_trusted_prefix",
+  "plants": {
+    "P1": {
+      "rates": {
+        "a0_defect_worlds_v1": 2,
+        "a0_miss_rate_v1_in_domain": 1.0,
+        "a1_defects_v1": 36,
+        "expired": 0,
+        "i1_fail": 12,
+        "i4_fail": 0,
+        "i6_fail": 0,
+        "i7_fail": 0,
+        "i7c_fail": 24,
+        "i8_fail": 11,
+        "v1_out_of_domain": 0,
+        "worlds": 60
+      },
+      "red": true,
+      "target": "I1"
+    },
+    "P2": {
+      "rates": {
+        "a0_defect_worlds_v1": 2,
+        "a0_miss_rate_v1_in_domain": 1.0,
+        "a1_defects_v1": 0,
+        "expired": 0,
+        "i1_fail": 0,
+        "i4_fail": 0,
+        "i6_fail": 24,
+        "i7_fail": 24,
+        "i7c_fail": 0,
+        "i8_fail": 0,
+        "v1_out_of_domain": 0,
+        "worlds": 60
+      },
+      "red": true,
+      "target": "I6"
+    },
+    "P3": {
+      "rates": {
+        "a0_defect_worlds_v1": 2,
+        "a0_miss_rate_v1_in_domain": 1.0,
+        "a1_defects_v1": 0,
+        "expired": 0,
+        "i1_fail": 0,
+        "i4_fail": 0,
+        "i6_fail": 0,
+        "i7_fail": 0,
+        "i7c_fail": 24,
+        "i8_fail": 0,
+        "v1_out_of_domain": 0,
+        "worlds": 60
+      },
+      "red": true,
+      "target": "I7"
+    },
+    "P4": {
+      "rates": {
+        "a0_defect_worlds_v1": 2,
+        "a0_miss_rate_v1_in_domain": 1.0,
+        "a1_defects_v1": 0,
+        "expired": 0,
+        "i1_fail": 0,
+        "i4_fail": 0,
+        "i6_fail": 0,
+        "i7_fail": 24,
+        "i7c_fail": 0,
+        "i8_fail": 0,
+        "v1_out_of_domain": 0,
+        "worlds": 60
+      },
+      "red": true,
+      "target": "I7"
+    },
+    "P5": {
+      "rates": {
+        "a0_defect_worlds_v1": 2,
+        "a0_miss_rate_v1_in_domain": 1.0,
+        "a1_defects_v1": 0,
+        "expired": 0,
+        "i1_fail": 0,
+        "i4_fail": 12,
+        "i6_fail": 0,
+        "i7_fail": 12,
+        "i7c_fail": 0,
+        "i8_fail": 0,
+        "v1_out_of_domain": 0,
+        "worlds": 60
+      },
+      "red": true,
+      "target": "I4"
+    }
+  },
+  "runs": [
+    {
+      "invariants": {
+        "I1": true,
+        "I2": true,
+        "I3": true,
+        "I4": true,
+        "I5": true,
+        "I6": true,
+        "I7": true,
+        "I8": true,
+        "I9": true
+      },
+      "rates": {
+        "a0_defect_worlds_v1": 9,
+        "a0_miss_rate_v1_in_domain": 1.0,
+        "a1_defects_v1": 0,
+        "expired": 0,
+        "i1_fail": 0,
+        "i4_fail": 0,
+        "i6_fail": 0,
+        "i7_fail": 0,
+        "i7c_fail": 0,
+        "i8_fail": 0,
+        "v1_out_of_domain": 1,
+        "worlds": 200
+      },
+      "seed": 3
+    },
+    {
+      "invariants": {
+        "I1": true,
+        "I2": true,
+        "I3": true,
+        "I4": true,
+        "I5": true,
+        "I6": true,
+        "I7": true,
+        "I8": true,
+        "I9": true
+      },
+      "rates": {
+        "a0_defect_worlds_v1": 11,
+        "a0_miss_rate_v1_in_domain": 1.0,
+        "a1_defects_v1": 0,
+        "expired": 0,
+        "i1_fail": 0,
+        "i4_fail": 0,
+        "i6_fail": 0,
+        "i7_fail": 0,
+        "i7c_fail": 0,
+        "i8_fail": 0,
+        "v1_out_of_domain": 3,
+        "worlds": 200
+      },
+      "seed": 41
+    },
+    {
+      "invariants": {
+        "I1": true,
+        "I2": true,
+        "I3": true,
+        "I4": true,
+        "I5": true,
+        "I6": true,
+        "I7": true,
+        "I8": true,
+        "I9": true
+      },
+      "rates": {
+        "a0_defect_worlds_v1": 10,
+        "a0_miss_rate_v1_in_domain": 1.0,
+        "a1_defects_v1": 0,
+        "expired": 0,
+        "i1_fail": 0,
+        "i4_fail": 0,
+        "i6_fail": 0,
+        "i7_fail": 0,
+        "i7c_fail": 0,
+        "i8_fail": 0,
+        "v1_out_of_domain": 5,
+        "worlds": 200
+      },
+      "seed": 20261103
+    }
+  ],
+  "seeds": [
+    3,
+    41,
+    20261103
+  ],
+  "verdict": "GREEN \u2014 3 seed(s), 5 plant(s) run"
+}

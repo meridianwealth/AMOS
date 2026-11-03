@@ -215,7 +215,9 @@ def test_verdicts_and_the_key_ignore_only_the_run_day():
 
 def test_the_t1_runner_records_what_it_consumes_and_never_lets_it_stop_a_step():
     src = (REPO / "scripts" / "t1_paper_run.py").read_text(encoding="utf-8")
-    call = src.index("_record_consumed(inst, interval, spec, series")
+    # CL-482 (2026-11-03): the record is now fed `fs`, forward_series'
+    # consumable view (the kept bars), still before the step and guarded.
+    call = src.index("_record_consumed(inst, interval, spec, fs")
     assert call < src.index("r = _step(STATE, TELEMETRY")
     helper = src[src.index("def _record_consumed"):]
     assert "except Exception" in helper[:2500]

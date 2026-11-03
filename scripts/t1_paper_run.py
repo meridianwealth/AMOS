@@ -42,6 +42,8 @@ from adaptive_apex.testing.exchange_rate_wire import (        # noqa: E402
     ledger_update, load_t2_status, rate_for)
 from adaptive_apex.testing.g3_resolution import paper_daily_returns  # noqa: E402
 from adaptive_apex.prospecting.phase_calendar import previous_tick_on  # noqa: E402
+from adaptive_apex.testing.forward_series import (            # noqa: E402
+    consumable, record_consumed as _fsx_record_consumed)
 
 REG = REPO / "data" / "tester" / "registry.jsonl"
 STATE = REPO / "data" / "tester" / "t1_state.jsonl"
@@ -60,13 +62,18 @@ VENUE_BY_CLASS = {"crypto": "kraken", "equity": "ibkr", "fx": "ibkr"}
 _CONSUMED_INDEX = None
 
 
-def _record_consumed(inst, interval, spec, series, start_after, on) -> None:
+def _record_consumed(inst, interval, spec, fs, start_after, on) -> None:
     """F16 / CL-480: the forward stage's FIRST-CONSUMED record. Each forward
     bar's value as this step first saw it, the previous bar of the same
-    vintage, and whether R-TB-4's trusted prefix covered it — RECORDED, not
-    enforced (enforcing it is CL-482). Read by `holder_restatement.measure`
-    each tester cycle. The store index is read once per run. Never raises:
-    the record must not stop a paper step."""
+    vintage, and whether R-TB-4's trusted prefix covered it. Read by
+    `holder_restatement.measure` each tester cycle. The store index is read
+    once per run. Never raises: the record must not stop a paper step.
+
+    ~~RECORDED, not enforced (enforcing it is CL-482)~~ — CL-482 (F43,
+    2026-11-03) enforces it: `fs` is `forward_series.consumable`'s view, and
+    the record is fed the KEPT bars the step consumes, with their own trusted
+    count, through `forward_series.record_consumed` (the one call the gate
+    `scripts/mc_cl482_forward_trusted_prefix.py` makes too)."""
     global _CONSUMED_INDEX
     try:
         from adaptive_apex.testing import holder_restatement as _hr
@@ -74,14 +81,9 @@ def _record_consumed(inst, interval, spec, series, start_after, on) -> None:
         if _CONSUMED_INDEX is None:
             _CONSUMED_INDEX = _hr.consumed_index(path)
         symbol = (spec or {}).get("symbol") or inst
-        try:
-            from adaptive_apex.series import trusted_series as _tsx
-            trusted = _tsx.trusted_reading(series, symbol, interval).trusted
-        except Exception:                                   # noqa: BLE001
-            trusted = None
-        _hr.record_consumed(path, _CONSUMED_INDEX, _hr.series_key(symbol, interval),
-                            series, start_after=start_after, trusted=trusted,
-                            consumed_on=on)
+        _fsx_record_consumed(path, _CONSUMED_INDEX,
+                             _hr.series_key(symbol, interval), fs,
+                             start_after=start_after, consumed_on=on)
     except Exception as exc:                                # noqa: BLE001
         print(f"consumed record skipped for {inst}: "
               f"{type(exc).__name__}: {str(exc)[:100]}")
@@ -146,6 +148,10 @@ def main() -> None:
         #: the engine saw the market this run — so "no trades" downstream can
         #: be told apart from a leg that was blocked or never got a bar.
         leg_status = []
+        #: CL-482: per leg, what R-TB-4 held back this run — rides on the
+        #: period row's `running_score_basis`, the record of what bars the
+        #: score stands on, so the exclusion is visible rather than silent.
+        tail_exclusion = {}
         for inst in legs:
             spec = series_spec(inst)                           # F47 / CL-186
             if interval == "1d" and spec:
@@ -179,9 +185,17 @@ def main() -> None:
                 continue
             _cls, cost_side, series = access
             key = leg_key(sid, inst, legs)
+            # CL-482 (F43, 2026-11-03): R-TB-4 at the forward stage. The step
+            # consumes only the bars the record declares complete; a still-
+            # forming newest bar is held back and stepped on its FINAL value
+            # next cycle. The fill bar does not move (a decision on bar d
+            # fills at the next bar's close either way) — measured, the gate
+            # `scripts/mc_cl482_forward_trusted_prefix.py`. Never raises.
+            fs = consumable(series, (spec or {}).get("symbol") or inst, interval)
+            tail_exclusion[key] = fs.record()
             # F16 / CL-480: record what this step consumes BEFORE it steps
             # (`_record_consumed` above; guarded, never stops the step).
-            _record_consumed(inst, interval, spec, series, s["verified_on"],
+            _record_consumed(inst, interval, spec, fs, s["verified_on"],
                              args.fetched_on)
             # paper life begins at ADMISSION (verified_on) — history is
             # the backtest, already judged; replaying it here would write
@@ -189,7 +203,7 @@ def main() -> None:
             # 146).
             r = _step(STATE, TELEMETRY, strategy_id=key,
                            family=family, instrument=inst, params=params,
-                           series=series, cost_side=cost_side,
+                           series=fs.kept, cost_side=cost_side,
                            start_after=s["verified_on"])
             leg_results.append((key, r))
             leg_status.append((key,) + classify_leg_step(
@@ -271,10 +285,10 @@ def main() -> None:
                          "f25_ledger": gate,
                          "composition": composition},
                      exposure=exposure,
-                     running_score_basis={
+                     running_score_basis=dict({
                          k: score_rec[k] for k in
                          ("n_points", "n_returns", "returns_per_year", "se",
-                          "rho1", "reason")})
+                          "rho1", "reason")}, tail_exclusion=tail_exclusion))
         # The RunningScoreLedger is per-process by design (in-memory); the
         # durable forward record is this period row, whose `learning`
         # block now carries the gate's result and the rate (item 14 S2).

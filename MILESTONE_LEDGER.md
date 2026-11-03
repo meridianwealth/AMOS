@@ -94855,3 +94855,58 @@ LEFTOVERS: the 2026-08-14 ratification itself still carries no verbatim quote in
 
 RULINGS: CL-62 RATIFIED by Hussain, *"yes"* (confirmed as ruled on 2026-08-14 by R-TB-3 and R-TB-4: a bar closes by its source's declared convention, never the wall clock, and an open bar does not exist for a decision); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 1048 — F43 CL-482 FOLDED onto L31 `CR-TRUSTED-PREFIX`: R-TB-4 reaches the forward stage. T0 and T1 now consume only the bars the record declares complete, through one consumer module over the sweep's own reader, and name what they held back on their own rows. The paper path is unchanged on every bar both arms step. No fill moves to another bar. The fix is live only once a release carrying it is adopted (session adaptive-apex-oneclick-prod-c5; 2026-11-03)
+
+**Hand.** F43#2, handed to prod-c5 by Hussain ("yes" to "Hand F43 (CL-482) to prod-c5 as well, yes or no?", relayed by amos-assistant, 2026-11-03), with F16#3 (CL-490) behind it by R-CL490-1 (addendum 1029, item ii). prod-e0 confirmed it held no work in progress on either cluster. CL-490 is NOT in this build and lands as its own act.
+
+**The gap (R3).** R-TB-4 says a bar beyond the trusted count *"must not be consumed ... with the exclusion visible rather than silent ... A consumer that ignores the marker is the defect."* `scripts/t0_parity_run.py` and `scripts/t1_paper_run.py` passed the whole served series to `run_parity` and `step_paper`. A 24/7 or fx holder's step therefore marked and decided on a bar the vendor was still writing, and never revisited it (`step_paper`: *"bars at or before the last processed date are skipped"*).
+
+**What was built.**
+- `adaptive_apex/testing/forward_series.py` (new): `consumable(series, symbol, interval)`. It is a consumer over `series/trusted_series.trusted_reading`, never a second reader. It returns the trusted prefix where the record answers and the whole series, with the state named, where it cannot (the sweep's UNREACHED states).
+  - `FORWARD_TAIL_POLICY = "enforce"` reverts in one word (`"record"`).
+  - `record()` gives the few fields a runner writes.
+  - `record_consumed` feeds F16's first-consumed record the KEPT bars and their own trusted count. It is the one call the runner and the gate both make.
+- T0: `run_parity` gains an optional `tail_exclusion`, carried onto the parity row and omitted when None, so earlier rows read unchanged. The runner passes the kept bars.
+- T1: the step and the consumed record get the kept bars. Each leg's exclusion rides on the period row's `running_score_basis.tail_exclusion`.
+
+**Station 1 (D; read-only, every leg as the runners load it).** All 49 tester legs read state OK. Eight hold back one bar:
+- CHFSGD.FOREX and CHFZAR.FOREX (SESSION_CALENDAR);
+- BTC-USD.CC (UTC_GRID);
+- ABBN.SW, 009150.KO, 005930.KO, AI.PA and ASML.AS (UNDETERMINED, addendum 768's fallback).
+
+**Before-and-after on the money path (D).** The shipped `step_paper` was run from each leg's admission on today's cache, in temp stores, once on the whole series and once on the kept bars.
+- On every date both arms step, equity is identical (max |log difference| 0.0) and so are the trades.
+- Eight legs end one bar behind the raw cache.
+- HOLD-AI.PA-1d and HOLD-ASML.AS-1d are the two legs whose decision state differs. The status quo filled their entry on the UNDETERMINED 2026-11-02 bar. After the fix the entry is held as `pending` and fills at that same bar's close once the record can call it complete.
+- T2 places orders off its own gate, never off a T1 pending decision, so no live order moves. The health checker's lane question reads one bar behind as CURRENT (`forward_lane`: BEHIND is *"older than the series' SECOND-newest bar"*).
+
+**Gate** `scripts/mc_cl482_forward_trusted_prefix.py`, pre-registered in the research note §0. GREEN: 3 seeds (3, 41 and the fresh 20261103), 200 worlds a seed, 5 of 5 plants RED, I10 hermetic by audit hook. Record: `artifacts/mc_cl482_forward_trusted_prefix_2026-11-03.json`.
+- On every seed, A1 equals the engine run once on the settled series (I1), with no spurious STUCK (I3).
+- A1 is a byte-identical no-op on an unreadable record (I4) and files no parity defect on provisional worlds (I5). The status quo files one in 9 to 11 of 40.
+- A1 is never more than one bar behind (I6), its exclusion is always on the record (I7), and from a mid-life cutover it equals the engine resumed from the status quo's own state (I8).
+- Three §0 criteria (I2, I5, I8) were amended BEFORE the first run, struck in place with the reasons.
+- One gate defect was found by running it (I6 read `None` as earlier than the admission bar). The criterion did not change.
+- One prediction FAILED and is recorded: the status quo filed parity defects in about a quarter of worlds, not "most".
+
+**Research** (`research/R-CL482-forward-trusted-prefix.md`, graded).
+- A: Stark & Croushore (real-time vintages).
+- B: EODHD's own *"partial bar that is still being written"*, and R-TB-4.
+- C: practitioner threads both ways, including the one that argues the other way (a signal computed *"seconds before the close"*). That is a latency case, and T1's next-bar fill removes it, which I1 and the live replay measured rather than assumed.
+- Agreement: code, vault and research agree. The disagreement was unbuilt intent.
+
+**Tests.**
+- `tests/test_cl482_forward_trusted_prefix.py`: 15 collected, 15 passed. Both runners run end to end on a planted cache.
+- `tests/test_f16_holder_restatement.py`: 21 collected before and after, 21 passed. One source-text pin re-spelled by function identity (`series` -> `fs`). The property it holds, that the record is written before the step and guarded, is unchanged.
+- The 25 test files importing a changed module: 471 passed, plus 2 failures in another session's temporary hand-off copy of the one-register test (a file under tests/ named for its hand-off run, not this build's), not this build's.
+- Full suite: before the build (parallel, the tree as handed): 11,389 collected, 11,369 passed, 7 failed, 8 skipped, 5 errors; after it: 11,534 collected, 11,515 passed, 11 failed, 8 skipped, 0 errors (the +145 collected are this build's 15 and peers' tests landed meanwhile). None of the 11 is this build's: `tests/test_r24_proposal_legs.py` (the same 10 notes before and after, none of this build's), `tests/test_band_bound_is_declared.py` and `tests/test_health_nightly_smoke.py` (red before too), and eight in `tests/test_fault_intake.py` ("the FAULT_CLASS patch did not read back": a concurrent door write during the run; 50 of 50 pass alone on this tree). `tools/known_failures.py` declares none.
+
+**Commits:** vault fd21d90 (CL-482's Status cell). The ratchet moved 77 -> 76 at vault fd21d90 (`tools/ratchet_pin.py`: left CL-482, arrived none).
+
+LEFTOVERS: a provisional value the status quo already consumed stays in t1_state.jsonl and is carried, not repaired — `LIMIT — append-only, and the F16 reading attributes it`
+LEFTOVERS: on a venue whose newest daily bar the record never calls complete (basis UNDETERMINED), paper evidence arrives one tester cycle later — `LIMIT — the fill bar does not move, and the venue calendars are addendum 768's`
+LEFTOVERS: the fix reaches the standing loops only when a release carrying it is adopted, and the current release r20261028-c10a975 predates it and F16 — `LIMIT — adoption is Hussain's authority (F109)`
+LEFTOVERS: T0's verdict window over every recorded signal is sequenced behind this build by R-CL490-1 — `CL-490`
+
+RULINGS: none self-resolved; built under R-TB-4 (ratified 2026-08-14) as ruled, CL-482's row reading "Needs a ruling: no".
+FILES: adaptive_apex/testing/forward_series.py (new); adaptive_apex/testing/t0_parity.py; scripts/t0_parity_run.py; scripts/t1_paper_run.py; scripts/mc_cl482_forward_trusted_prefix.py (new); tests/test_cl482_forward_trusted_prefix.py (new); tests/test_f16_holder_restatement.py; research/R-CL482-forward-trusted-prefix.md (new); artifacts/mc_cl482_forward_trusted_prefix_2026-11-03.json (new); adaptive_apex/governance/id_registry.py ("482"); adaptive_apex/governance/gate_report.py (NON_RECORD_SITES: the gate's three temp-fixture sites, each read before it was declared); tests/test_one_register.py (FOLDED_CL_IDS and the ratchet pin); vault 05-build/open-items.md (CL-482's Status cell, fd21d90).

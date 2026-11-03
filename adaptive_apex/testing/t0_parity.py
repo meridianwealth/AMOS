@@ -209,8 +209,15 @@ def freeze_params(frozen_path, strategy_id: str, family: str,
 def run_parity(parity_path, frozen_path, *, strategy_id: str,
                family: str, instrument: str, params: Mapping,
                spec_hash: str, series: Sequence,
-               lessons_path=None, run_on: str = None) -> dict:
-    """One strategy's parity run on one series snapshot."""
+               lessons_path=None, run_on: str = None,
+               tail_exclusion: Optional[Mapping] = None) -> dict:
+    """One strategy's parity run on one series snapshot.
+
+    `tail_exclusion` (CL-482, 2026-11-03) is `forward_series.ForwardSeries.
+    record()` for the series in hand: R-TB-4's exclusion of the incomplete
+    newest bar, carried onto the row so it is visible rather than silent. The
+    runner passes the KEPT bars as `series`; this function never slices.
+    Omitted when None, so every row on disk before it reads unchanged."""
     frozen = freeze_params(frozen_path, strategy_id, family, instrument,
                            params, spec_hash)
     # F102 (CL-348): a station's signal is p̄, the judged object's own
@@ -284,6 +291,8 @@ def run_parity(parity_path, frozen_path, *, strategy_id: str,
     row = {"strategy_id": strategy_id, "data_date": data_date,
            "signal": signals[data_date], "spec_hash": spec_hash,
            "verdict": verdict, "flips": flips}
+    if tail_exclusion is not None:
+        row["tail_exclusion"] = dict(tail_exclusion)
     if run_on:
         # WHEN THE CHECK RAN, as distinct from which data it covered. The
         # row carried only `data_date`, which conflated the two: a parity

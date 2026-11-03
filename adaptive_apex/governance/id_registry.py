@@ -1404,6 +1404,11 @@ CL_DISPOSITION: dict = {
     "181": "CR-LIVE-PATH-RESIDUE",
     "182": "CR-BARCLOSE-OWNER",
     "183": "CR-TRUSTED-PREFIX",
+    # CL-482 (2026-11-03, session prod-c5, F43#2, ledger addendum 1048): R-TB-4
+    # at the forward stage — T0 and T1 consume only the bars the record
+    # declares complete, through `testing/forward_series.consumable` over the
+    # sweep's own reader, and name what they held back on their own rows.
+    "482": "CR-TRUSTED-PREFIX",
     "184": "CR-BOUNDARY-OWNER",
     "185": "CR-BOUNDARY-OWNER",
     "186": "CR-HELD-BOOK-SERIES",
