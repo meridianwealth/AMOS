@@ -94910,3 +94910,5 @@ LEFTOVERS: T0's verdict window over every recorded signal is sequenced behind th
 
 RULINGS: none self-resolved; built under R-TB-4 (ratified 2026-08-14) as ruled, CL-482's row reading "Needs a ruling: no".
 FILES: adaptive_apex/testing/forward_series.py (new); adaptive_apex/testing/t0_parity.py; scripts/t0_parity_run.py; scripts/t1_paper_run.py; scripts/mc_cl482_forward_trusted_prefix.py (new); tests/test_cl482_forward_trusted_prefix.py (new); tests/test_f16_holder_restatement.py; research/R-CL482-forward-trusted-prefix.md (new); artifacts/mc_cl482_forward_trusted_prefix_2026-11-03.json (new); adaptive_apex/governance/id_registry.py ("482"); adaptive_apex/governance/gate_report.py (NON_RECORD_SITES: the gate's three temp-fixture sites, each read before it was declared); tests/test_one_register.py (FOLDED_CL_IDS and the ratchet pin); vault 05-build/open-items.md (CL-482's Status cell, fd21d90).
+
+*Dated note 2026-11-03 (session adaptive-apex-oneclick-prod-c5), commits.* The build landed as repo 2abd1139, with the CL-482 Status cell at vault fd21d90. The F43 claim is released. Nothing in the addendum changed.
