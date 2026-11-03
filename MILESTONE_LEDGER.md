@@ -94292,7 +94292,9 @@ LEFTOVERS: the day's range stays refused as an entry input until CL-476's fill r
 RULINGS: R-CL473-1, R-CL473-2, R-CL473-3, R-CL473-4 RATIFIED by Hussain, *"yes"* (accept all four as built); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
 
-*Dated note, 2026-11-03 (session amos-assistant, same day):* CL-473 RATIFIED by Hussain, *"yes"*: R-CL473-1, R-CL473-2, R-CL473-3 and R-CL473-4 stand as built (this addendum). The row was already FOLDED under addendum 1018 and the cell records the ratification; the RULINGS line above named the ruling ids and not the row id, which the cell writer reads.
+~~*Dated note, 2026-11-03 (session amos-assistant, same day):* CL-473 RATIFIED by Hussain, *"yes"*: R-CL473-1, R-CL473-2, R-CL473-3 and R-CL473-4 stand as built (this addendum). The row was already FOLDED under addendum 1018 and the cell records the ratification; the RULINGS line above named the ruling ids and not the row id, which the cell writer reads.~~ *(struck 2026-11-03, same day, session amos-assistant: the head was not in the cell writer's form, which reads the row id from the subject after the head's dash; the note below carries the same ruling in that form)*
+
+*Dated note, 2026-11-03, same day (session amos-assistant) — CL-473 RATIFIED.* CL-473 RATIFIED by Hussain, *"yes"*: R-CL473-1, R-CL473-2, R-CL473-3 and R-CL473-4 stand as built (this addendum); the row was already FOLDED under addendum 1018.
 
 ## Addendum 1036 — F10 `LOOP-COST-INPUT`: CL-456 and CL-491 FIXED and folded onto L67 `CR-COST-KNOWLEDGE-AND-BOUNDS`. The kappa drift watch records how far each declared walk-charge figure has moved from the store and says when the re-run under addendum 953 is due. A first-run alert baseline is released after 24 h inside a flood budget, so the seven conditions silent since 2026-10-03 reach Hussain. The digest names the shelf and the registration needs. Two faults logged through the door: CL-503 (F10) and CL-504 (a ruling, moved to its own cluster F128) (session adaptive-apex-oneclick-prod-49; 2026-11-03)
 
