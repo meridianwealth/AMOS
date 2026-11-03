@@ -95154,3 +95154,41 @@ LEFTOVERS: the re-look at this scope once futures risk management exists is a ru
 
 RULINGS: CL-517 RULED by Hussain on question (a), *"yes for now for the trading scope, however this will need looking at again once we have the futures contract management set up. and it needs to also be adjustable so where we get better and more edge we do the first look over there"* (option 1 as revised, R-CL517-1: the first sub-day family is scoped to the IBKR FX crosses and US equities together, the US leg admitted only on a measured quote spread, London spot gold the declared second scope, the scope held as dated data, the first look ordered by measured net edge per venue class); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 1055 — F124 RSI-FORM: CL-485 FIXED as R-CL485-1 was ruled (addendum 1030). `r_rsi` names the Cutler RSI it computes and is pinned to that arithmetic. CL-496 FIXED: Wilder's seed is counted in bars that move an average, exact against full-history Wilder on 213 live caches. Both are FOLDED_DONE. No verdict, judged row, trial registration, paper holder or `rsi2_trend` position changes (session adaptive-apex-oneclick-prod-c5; 2026-11-03)
+
+**Hand.** F124#2, handed to prod-c5 by Hussain ("give it", relayed by amos-assistant, 2026-11-03). Rows: CL-485 (RULED, option b, R-CL485-1, addendum 1030, with the owner-module correction a8c64db1) and CL-496 (K05, "Needs a ruling: no").
+
+**CL-485, as ruled.**
+- `scripts/run_specifications.py` `r_rsi`: the docstring's *"Wilder's RSI, and the smoothing is the point"* is STRUCK in place. A dated note names **Cutler's RSI** (the simple n-bar averages), cites 1030, and gives the reason the form exists: a simple average has no start-point dependence.
+- `rsi2_trend` keeps Wilder's form. No Wilder variant of `rsi_reversion` is admitted, and S-BG-11265 keeps the indicator it was judged on.
+- `tests/test_cl485_rsi_form.py` (4 collected, 4 passed):
+  - `r_rsi`'s decisions equal a rule on Cutler's RSI, written from its definition, on every grid point;
+  - the pin can tell the two forms apart;
+  - the docstring carries the Wilder claim only inside its strike;
+  - a planted Wilder `r_rsi` makes the main pin fail (checked).
+- The research landed, `research/R-CL485-rsi-form.md`, with the 2026-11-02 report verbatim. Its records are under `artifacts/cl485_rsi_form_2026-11-02/`: the pre-registration (sha1 0564653cf0765a873158206a73599a19fff45254 of the bytes as written, verified again before landing), `summary.json`, the run and analysis scripts, the report, and the graded literature. The 617 MB raw file did not land.
+- **A third leg was added** and pre-registered before it ran: `artifacts/cl485_rsi_form_2026-11-02/simulate_forms.py`, 400 random-walk worlds per configuration. Wilder trades 0.442, 0.323 and 0.242 times as often as Cutler at n = 7, 14 and 21. Neither form has an edge (|z| <= 1.17), and the shipped `r_rsi` matched Cutler on every checked bar. The turnover gap belongs to the indicator, not to our data.
+- The source table regrades Connors Research from the report's A to **B** (a seller, not peer-reviewed), and marks two journal volumes as cited from knowledge.
+
+**CL-496.**
+- `_wilder_rsi` walks back until its window holds `WILDER_SEED_BARS x n` NONZERO changes, or reaches the series start, and steps every bar in it.
+- `WILDER_SEED_BARS`'s *"exact to float precision for any n"* is STRUCK in place, with the measured counterexample.
+- Gate `scripts/mc_cl496_wilder_seed.py`, pre-registered in `research/R-CL496-wilder-seed.md` §0. **GREEN**, record `artifacts/mc_cl496_wilder_seed_2026-11-03.json`:
+  - against full-history Wilder, worst difference **0.0** on 600 planted worlds (runs up to 5x the seed) and **0** on 213 live caches;
+  - the status quo on the live crosses: AUDZAR.FOREX 41.88 and CADZAR.FOREX 29.13 RSI points, the research's figures reproduced;
+  - **0** `rsi2_trend` position paths moved on the equities;
+  - V1 and V2 RED; deterministic; hermetic.
+- A series with no unchanged close computes bit-for-bit as before (a test uses `==`).
+- **The gate's proof check REFUTED the pre-registration's own argument.** The argument was that Wilder's RSI is invariant to deleting zero-change bars; W6 measured up to 84 points. It was struck in place and corrected: zero bars shrink the kept and the truncated parts of the averages together, so the seed's share is bounded by the decay across the window's nonzero changes. The docstring carries the corrected form. The check was not changed.
+- `tests/test_cl496_wilder_seed.py`: 6 collected, 6 passed.
+
+**Full suite:** 11,573 collected, 11,562 passed, 3 failed, 8 skipped, 0 errors (parallel). Two of the three were red before every build of this session (`tests/test_band_bound_is_declared.py`; `tests/test_r24_proposal_legs.py`, still the same 10 notes, none of this session's). The third was this addendum's own: `tests/test_addendum_citations_are_quote_verified.py` read a bare `simulate_forms.py` as a root path. It was re-spelled as its full path, and that file reads 13 of 13 passed. `tools/known_failures.py` declares none.
+
+**Commits:** vault dbc4c4c (CL-485's Status cell) and a098700 (CL-496's). Ratchet 74 -> 72 at vault a098700 (`tools/ratchet_pin.py`: left CL-485 and CL-496, arrived none).
+
+LEFTOVERS: a walk back through a very long flat run costs time in proportion to the run — `LIMIT — bounded by the series, and nothing visible on the measured 144-day runs`
+LEFTOVERS: the 617 MB raw measurement file of the CL-485 research is not landed — `LIMIT — summary.json carries every figure the report states, and the run script regenerates it`
+
+RULINGS: built as R-CL485-1 was ruled (addendum 1030); CL-496 needs none. None self-resolved.
+FILES: scripts/run_specifications.py (r_rsi, _wilder_rsi, WILDER_SEED_BARS); scripts/mc_cl496_wilder_seed.py (new); tests/test_cl485_rsi_form.py (new); tests/test_cl496_wilder_seed.py (new); research/R-CL485-rsi-form.md (new); research/R-CL496-wilder-seed.md (new); artifacts/cl485_rsi_form_2026-11-02/ (new: preregistration.md, prereg_sha1.txt, summary.json, run_cl485.py, analyse_cl485.py, REPORT.md, cl485_literature.md, simulate_forms.py, simulation.json); artifacts/mc_cl496_wilder_seed_2026-11-03.json (new); adaptive_apex/governance/id_registry.py ("485", "496"); tests/test_one_register.py (FOLDED_CL_IDS and the ratchet pin); vault 05-build/open-items.md (dbc4c4c, a098700).

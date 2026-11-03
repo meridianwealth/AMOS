@@ -1279,10 +1279,24 @@ def r_stoch_rsi(s, i, p, pos):
 
 
 def r_rsi(s, i, p, pos):
-    """**Wilder's RSI, and the smoothing is the point.** A simple average of
+    """~~**Wilder's RSI, and the smoothing is the point.** A simple average of
     gains and losses is a different indicator that happens to share a name;
     Wilder (1978) uses a running smoothed average, and the 30/70 lines are
-    calibrated to it."""
+    calibrated to it.~~
+
+    *Struck 2026-11-03 (CL-485, R-CL485-1, RULED by Hussain, option b, ledger
+    addendum 1030):* the claim was false of the code. This IS **Cutler's RSI**:
+    the simple n-bar average of gains over the simple n-bar average of losses,
+    the window ending at bar `i`. It is the form every `rsi_reversion` verdict
+    was judged on, and the one the family keeps. Cutler's form exists to remove
+    Wilder's start-point dependence: a smoothed average depends on where it was
+    seeded, and a simple one does not. Measured in the CL-485 research
+    (`research/R-CL485-rsi-form.md`), neither form earns more than the other
+    within noise on this family. Wilder's form trades 2 to 7 times less at the
+    same lines. No Wilder variant of `rsi_reversion` is admitted.
+    `rsi2_trend` keeps Wilder's form (`_wilder_rsi`), as published.
+    `tests/test_cl485_rsi_form.py` pins this docstring to the arithmetic, so
+    the two cannot drift apart again."""
     n, lo, hi = p["n"], p["lower"], p["upper"]
     if i < n + 1:
         return 0
@@ -1325,8 +1339,15 @@ def r_rsi(s, i, p, pos):
 
 #: Wilder's smoothing forgets at ((n-1)/n) a bar, so seeding it WILDER_SEED_BARS
 #: x n bars back leaves a truncation of at most ((n-1)/n)^(50n) < e^-49 of the
-#: seed's weight. That is exact to float precision for any n, and keeps each
+#: seed's weight. ~~That is exact to float precision for any n~~, and keeps each
 #: call O(n) rather than O(i). CHOSEN A PRIORI from the decay rate.
+#: *Struck 2026-11-03 (CL-496, F124):* not for any series. A run of unchanged
+#: closes longer than the seed put the seed inside the run, where both averages
+#: start at 0 and the RSI reads 100 while full-history Wilder holds the ratio it
+#: had before the run: up to 41.9 RSI points on AUDZAR.FOREX and CADZAR.FOREX
+#: (2006). The bound holds when the 50 x n are counted in bars that MOVE an
+#: average (zero bars shrink the kept and the truncated part alike), and
+#: `_wilder_rsi` now counts them so (`research/R-CL496-wilder-seed.md`).
 WILDER_SEED_BARS = 50
 
 
@@ -1336,8 +1357,26 @@ def _wilder_rsi(s, i, n):
     Smoothed averages, seeded with the simple mean of the first `n` changes of
     the window. Connors & Alvarez's RSI(2) is the standard, Wilder, RSI.
     A simple n-bar average (Cutler's) is a different indicator, and the gate's
-    `cutler` plant shows that it trades differently."""
-    start = max(1, i - WILDER_SEED_BARS * n)
+    `cutler` plant shows that it trades differently.
+
+    THE SEED IS COUNTED IN BARS THAT MOVE AN AVERAGE (CL-496, 2026-11-03).
+    Every bar multiplies everything the averages already hold by (n-1)/n, and
+    a zero change adds nothing, so across zero bars the part of the averages
+    the window keeps and the part it truncates shrink TOGETHER: zero bars never
+    shrink the seed's share. What bounds that share is the decay across the
+    window's NONZERO changes. The window therefore reaches back until it holds
+    WILDER_SEED_BARS x n nonzero changes, or to the series start, and still
+    steps EVERY bar in it (zero bars are never skipped: skipping them changes
+    how much the past weighs against later changes, and the gate's W6 measured
+    that at up to 84 RSI points). Before this, a run of unchanged closes longer
+    than the seed started the window inside the run: both averages seeded at
+    0 and the RSI read 100. Gate `scripts/mc_cl496_wilder_seed.py`."""
+    need, start = WILDER_SEED_BARS * n, i
+    while start > 1 and need > 0:
+        if s[start][1] != s[start - 1][1]:
+            need -= 1
+        start -= 1
+    start = max(1, start)
     if i - start + 1 < n:
         return None
     ag = sum(max(s[j][1] - s[j - 1][1], 0.0) for j in range(start, start + n)) / n

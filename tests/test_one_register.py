@@ -979,8 +979,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "7d7784e877fce74bd9602fdf09e2497a3e1b311d"~~   # its pin, struck by the fold below
 #: ~~UNFOLDED_CL_BASELINE = 74~~   # 2026-11-03 by the F16 / CL-490 fold (prod-c5, ledger addendum 1053; -1 +0: CL-490 folded onto L12 CR-FORWARD-EXPOSURE as R-CL490-2 was ruled; nothing arrived since the pin) MEASURED with tools/ratchet_pin.py at vault 2218283 from a working copy that is repo HEAD's CL_DISPOSITION plus "490" only, and the arithmetic closes
 #: ~~UNFOLDED_CL_VAULT = "2218283c48518e9d4969c2aa930638c47776c784"~~   # its pin, struck 2026-11-03 by the F65 / CL-203 fold below
-UNFOLDED_CL_BASELINE = 74   # 2026-11-03 by the F65 / CL-203 fold (prod-8a, ledger addendum 1054; -1 +1: CL-203 FIXED, disposed FOLDED_DONE, as R-CL203-1 was ruled (1046); CL-516 arrived since the pin, logged through the door by this fold into F130) MEASURED with id_registry.measure_pin at vault 01d3adc6 on HEAD's dispositions: 75 without "203", 74 with, left none, arrived [516]
-UNFOLDED_CL_VAULT = "01d3adc62043cd040b83274f38aaf0483b91260d"
+#: ~~UNFOLDED_CL_BASELINE = 74~~   # 2026-11-03 by the F65 / CL-203 fold (prod-8a, ledger addendum 1054; -1 +1: CL-203 FIXED, disposed FOLDED_DONE, as R-CL203-1 was ruled (1046); CL-516 arrived since the pin, logged through the door by this fold into F130) MEASURED with id_registry.measure_pin at vault 01d3adc6 on HEAD's dispositions: 75 without "203", 74 with, left none, arrived [516]
+#: ~~UNFOLDED_CL_VAULT = "01d3adc62043cd040b83274f38aaf0483b91260d"~~   # its pin, struck by the fold below
+UNFOLDED_CL_BASELINE = 72   # 2026-11-03 by the F124 / CL-485 + CL-496 fold (prod-c5, ledger addendum 1055; -2 +0: CL-485 and CL-496 FOLDED_DONE; nothing arrived since the pin) MEASURED with tools/ratchet_pin.py at vault a098700 from a working copy that is repo HEAD's CL_DISPOSITION plus "485" and "496" only, and the arithmetic closes
+UNFOLDED_CL_VAULT = "a098700ac036abd5807824054588997a632bf31d"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1428,6 +1430,8 @@ UNFOLDED_CL_VAULT = "01d3adc62043cd040b83274f38aaf0483b91260d"
 #: concurrent engineering write. If one is ever required, it is its own dated
 #: ruling and not a line edit here.
 FOLDED_CL_IDS = frozenset({
+    "485",    # FOLDED_DONE (no register row) - r_rsi's docstring names Cutler's RSI, the form its verdicts were judged on, pinned to the arithmetic (F124, R-CL485-1, addendum 1055)
+    "496",    # FOLDED_DONE (no register row) - _wilder_rsi counts its 50n seed in bars that move an average, exact against full-history Wilder (F124, addendum 1055)
     "203",    # FOLDED_DONE (no register row) - the occasion's statistic kept as built with its measured size domain, F59's gate accepted RED on the ruled checks, F65's gate pins the over-size side (F65 / CL-203, R-CL203-1, addendum 1046; prod-8a, addendum 1054)
     "490",    # L12 CR-FORWARD-EXPOSURE - T0's parity verdict covers every recorded signal, the print domain declared at 5 bp of price and named on every row (F16, R-CL490-2, addendum 1053)
     "501",    # L12 CR-FORWARD-EXPOSURE - an ambiguous judgement-day anchor is named with every candidate, and the history verdict is given only where they agree (F16, addendum 1051)

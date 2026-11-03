@@ -2255,6 +2255,11 @@ CL_DISPOSITION: dict = {
     # ruled (1039) - the order-race gate runs a Kraken-faithful venue and the no-echo venue at
     # account_sync's K, CL-179's signature read KNOWN_CL179 (161655a0); no register row
     "465": FOLDED_DONE,
+    # F124 RSI-FORM (2026-11-03, prod-c5, addendum 1055): CL-485 FIXED as R-CL485-1 was ruled
+    # (1030) - r_rsi's docstring names Cutler's RSI and is pinned to the arithmetic; CL-496
+    # FIXED - _wilder_rsi counts its seed in bars that move an average; no register row
+    "485": FOLDED_DONE,
+    "496": FOLDED_DONE,
     # F65 OCCASION-SIZE-LONG-MEMORY (2026-11-03, prod-8a, addendum 1054): CL-203 FIXED as R-CL203-1 was
     # ruled (1046) - the occasion's statistic kept as built with its measured size domain, F59's gate
     # accepted RED on the ruled checks, F65's gate pins the over-size side; no register row
