@@ -1,0 +1,415 @@
+{
+  "first_schedule": {
+    "no_echo:BLOCKED_FOREVER": {
+      "detail": "settled and reconciliation_required still holds",
+      "schedule": [
+        "LOST_SUBMIT",
+        "VENUE_CANCEL",
+        "POLL",
+        "RECONCILE",
+        "CANCEL_REQ",
+        "TICK",
+        "TICK",
+        "POLL",
+        "RESTART",
+        "CANCEL_REQ",
+        "TICK",
+        "TICK",
+        "RESTART",
+        "POLL",
+        "RECONCILE",
+        "POLL",
+        "RECONCILE",
+        "POLL"
+      ]
+    }
+  },
+  "k_misses": 2,
+  "known_gap": "KNOWN GAP (R-CL465-1): on the no_echo venue a second cause that holds the gate on an ordering which ALSO carries CL-179's case reads KNOWN_CL179 - measured 1,564 of 14,762 orderings under the held-gate plant; the kraken venue reads the same defect RED. Closes with CL-179's fix, never by loosening this gate.",
+  "max_len": 5,
+  "red_classes": [],
+  "scenarios": {
+    "kraken": {
+      "cancel_crosses_fill": {
+        "detail": "",
+        "outcome": "CLEAN",
+        "schedule": [
+          "TICK",
+          "FILL",
+          "CANCEL_REQ",
+          "POLL"
+        ]
+      },
+      "double_fill_after_lost": {
+        "detail": "",
+        "outcome": "CLEAN",
+        "schedule": [
+          "LOST_SUBMIT",
+          "TICK",
+          "FILL",
+          "POLL",
+          "RECONCILE",
+          "TICK",
+          "FILL",
+          "POLL"
+        ]
+      },
+      "fill_then_cancel_request": {
+        "detail": "",
+        "outcome": "CLEAN",
+        "schedule": [
+          "TICK",
+          "CANCEL_REQ",
+          "FILL",
+          "POLL"
+        ]
+      },
+      "lagged_lookup_after_fill": {
+        "detail": "",
+        "outcome": "CLEAN",
+        "schedule": [
+          "TICK",
+          "FILL",
+          "POLL",
+          "LAG_POLL",
+          "POLL"
+        ]
+      },
+      "lost_submit_reconcile_tick": {
+        "detail": "",
+        "outcome": "CLEAN",
+        "schedule": [
+          "LOST_SUBMIT",
+          "TICK",
+          "FILL",
+          "POLL",
+          "RECONCILE",
+          "TICK"
+        ]
+      },
+      "lost_submit_then_fill": {
+        "detail": "",
+        "outcome": "CLEAN",
+        "schedule": [
+          "LOST_SUBMIT",
+          "TICK",
+          "FILL",
+          "POLL",
+          "RECONCILE"
+        ]
+      },
+      "reconcile_while_in_flight": {
+        "detail": "",
+        "outcome": "CLEAN",
+        "schedule": [
+          "TICK",
+          "RECONCILE",
+          "FILL",
+          "POLL"
+        ]
+      },
+      "restart_after_fill": {
+        "detail": "",
+        "outcome": "CLEAN",
+        "schedule": [
+          "TICK",
+          "FILL",
+          "POLL",
+          "RESTART",
+          "POLL"
+        ]
+      },
+      "restart_before_any_poll": {
+        "detail": "",
+        "outcome": "CLEAN",
+        "schedule": [
+          "TICK",
+          "FILL",
+          "RESTART",
+          "POLL"
+        ]
+      },
+      "restart_with_order_in_flight": {
+        "detail": "",
+        "outcome": "CLEAN",
+        "schedule": [
+          "TICK",
+          "RESTART",
+          "FILL",
+          "POLL"
+        ]
+      },
+      "two_restarts_no_poll": {
+        "detail": "",
+        "outcome": "CLEAN",
+        "schedule": [
+          "TICK",
+          "RESTART",
+          "RESTART",
+          "FILL",
+          "POLL"
+        ]
+      },
+      "unsolicited_cancel": {
+        "detail": "",
+        "outcome": "CLEAN",
+        "schedule": [
+          "TICK",
+          "VENUE_CANCEL",
+          "POLL"
+        ]
+      }
+    },
+    "no_echo": {
+      "cancel_crosses_fill": {
+        "detail": "",
+        "outcome": "CLEAN",
+        "schedule": [
+          "TICK",
+          "FILL",
+          "CANCEL_REQ",
+          "POLL"
+        ]
+      },
+      "double_fill_after_lost": {
+        "detail": "",
+        "outcome": "CLEAN",
+        "schedule": [
+          "LOST_SUBMIT",
+          "TICK",
+          "FILL",
+          "POLL",
+          "RECONCILE",
+          "TICK",
+          "FILL",
+          "POLL"
+        ]
+      },
+      "fill_then_cancel_request": {
+        "detail": "",
+        "outcome": "CLEAN",
+        "schedule": [
+          "TICK",
+          "CANCEL_REQ",
+          "FILL",
+          "POLL"
+        ]
+      },
+      "lagged_lookup_after_fill": {
+        "detail": "",
+        "outcome": "CLEAN",
+        "schedule": [
+          "TICK",
+          "FILL",
+          "POLL",
+          "LAG_POLL",
+          "POLL"
+        ]
+      },
+      "lost_submit_reconcile_tick": {
+        "detail": "",
+        "outcome": "CLEAN",
+        "schedule": [
+          "LOST_SUBMIT",
+          "TICK",
+          "FILL",
+          "POLL",
+          "RECONCILE",
+          "TICK"
+        ]
+      },
+      "lost_submit_then_fill": {
+        "detail": "",
+        "outcome": "CLEAN",
+        "schedule": [
+          "LOST_SUBMIT",
+          "TICK",
+          "FILL",
+          "POLL",
+          "RECONCILE"
+        ]
+      },
+      "reconcile_while_in_flight": {
+        "detail": "",
+        "outcome": "CLEAN",
+        "schedule": [
+          "TICK",
+          "RECONCILE",
+          "FILL",
+          "POLL"
+        ]
+      },
+      "restart_after_fill": {
+        "detail": "",
+        "outcome": "CLEAN",
+        "schedule": [
+          "TICK",
+          "FILL",
+          "POLL",
+          "RESTART",
+          "POLL"
+        ]
+      },
+      "restart_before_any_poll": {
+        "detail": "",
+        "outcome": "CLEAN",
+        "schedule": [
+          "TICK",
+          "FILL",
+          "RESTART",
+          "POLL"
+        ]
+      },
+      "restart_with_order_in_flight": {
+        "detail": "",
+        "outcome": "CLEAN",
+        "schedule": [
+          "TICK",
+          "RESTART",
+          "FILL",
+          "POLL"
+        ]
+      },
+      "two_restarts_no_poll": {
+        "detail": "",
+        "outcome": "CLEAN",
+        "schedule": [
+          "TICK",
+          "RESTART",
+          "RESTART",
+          "FILL",
+          "POLL"
+        ]
+      },
+      "unsolicited_cancel": {
+        "detail": "",
+        "outcome": "CLEAN",
+        "schedule": [
+          "TICK",
+          "VENUE_CANCEL",
+          "POLL"
+        ]
+      }
+    }
+  },
+  "seed": 20260930,
+  "settle": [
+    "POLL",
+    "RECONCILE",
+    "POLL",
+    "RECONCILE",
+    "POLL"
+  ],
+  "venues": {
+    "kraken": {
+      "exhaustive": {
+        "counts": {
+          "BLOCKED_FOREVER": 0,
+          "CLEAN": 14762,
+          "CRASHED": 0,
+          "DIVERGED": 0,
+          "DOUBLE_SEND": 0,
+          "RECONCILER_BLIND": 0,
+          "REFUSED": 0,
+          "REWOUND": 0,
+          "STUCK": 0
+        },
+        "n": 14762,
+        "readings": {
+          "CLEAN": 14762
+        }
+      },
+      "sampled": {
+        "counts": {
+          "BLOCKED_FOREVER": 0,
+          "CLEAN": 3000,
+          "CRASHED": 0,
+          "DIVERGED": 0,
+          "DOUBLE_SEND": 0,
+          "RECONCILER_BLIND": 0,
+          "REFUSED": 0,
+          "REWOUND": 0,
+          "STUCK": 0
+        },
+        "n": 3000,
+        "readings": {
+          "CLEAN": 3000
+        }
+      },
+      "scenarios": {
+        "counts": {
+          "BLOCKED_FOREVER": 0,
+          "CLEAN": 12,
+          "CRASHED": 0,
+          "DIVERGED": 0,
+          "DOUBLE_SEND": 0,
+          "RECONCILER_BLIND": 0,
+          "REFUSED": 0,
+          "REWOUND": 0,
+          "STUCK": 0
+        },
+        "n": 12,
+        "readings": {
+          "CLEAN": 12
+        }
+      }
+    },
+    "no_echo": {
+      "exhaustive": {
+        "counts": {
+          "BLOCKED_FOREVER": 1880,
+          "CLEAN": 12882,
+          "CRASHED": 0,
+          "DIVERGED": 0,
+          "DOUBLE_SEND": 0,
+          "RECONCILER_BLIND": 0,
+          "REFUSED": 0,
+          "REWOUND": 0,
+          "STUCK": 0
+        },
+        "n": 14762,
+        "readings": {
+          "CLEAN": 12882,
+          "KNOWN_CL179": 1880
+        }
+      },
+      "sampled": {
+        "counts": {
+          "BLOCKED_FOREVER": 378,
+          "CLEAN": 2622,
+          "CRASHED": 0,
+          "DIVERGED": 0,
+          "DOUBLE_SEND": 0,
+          "RECONCILER_BLIND": 0,
+          "REFUSED": 0,
+          "REWOUND": 0,
+          "STUCK": 0
+        },
+        "n": 3000,
+        "readings": {
+          "CLEAN": 2622,
+          "KNOWN_CL179": 378
+        }
+      },
+      "scenarios": {
+        "counts": {
+          "BLOCKED_FOREVER": 0,
+          "CLEAN": 12,
+          "CRASHED": 0,
+          "DIVERGED": 0,
+          "DOUBLE_SEND": 0,
+          "RECONCILER_BLIND": 0,
+          "REFUSED": 0,
+          "REWOUND": 0,
+          "STUCK": 0
+        },
+        "n": 12,
+        "readings": {
+          "CLEAN": 12
+        }
+      }
+    }
+  },
+  "verdict": "GREEN",
+  "worlds": 3000
+}

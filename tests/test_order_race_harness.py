@@ -65,7 +65,9 @@ def test_one_tick_then_a_fill_settles_clean_on_the_live_code():
 
 def test_every_run_settles_before_it_is_judged():
     r = h.run_schedule((h.TICK,))
-    tail = [e for e, _ in r.steps][-3:]
+    # CL-465: the settle's length is K-derived, so the tail is read at its
+    # own length (this read `[-3:]` while SETTLE held one reconcile)
+    tail = [e for e, _ in r.steps][-len(h.SETTLE):]
     assert tuple(tail) == h.SETTLE
 
 
@@ -211,10 +213,145 @@ def test_an_unclean_reconcile_holds_the_gate_and_a_repeated_one_repairs_the_pict
     assert r.local_qty == r.venue_qty > 0
 
 
-def test_FINDING_a_lost_submit_that_fills_is_a_position_the_bot_thinks_it_does_not_hold():
+# RETIRED (CL-465) with this dated note, as its name intended:
+#   test_FINDING_a_lost_submit_that_fills_is_a_position_the_bot_thinks_it_does_not_hold
+# asserted `run_schedule((LOST_SUBMIT, TICK, FILL)).outcome == DIVERGED`. Since
+# F23 (addendum 615) that was the bot MID-REPAIR, judged after one reconcile
+# where `account_sync` repairs on the K_MISSES-th: the settle, not the bot. The
+# settle now reads K, and the same schedule is pinned below at both settles so
+# the finding and its reading can be compared.
+
+def test_a_lost_submit_that_fills_is_adopted_by_the_kth_reconcile():
     r = h.run_schedule((h.LOST_SUBMIT, h.TICK, h.FILL))
-    assert r.outcome == h.DIVERGED, r
-    assert r.venue_qty > 0 and r.local_qty == 0
+    assert r.outcome == h.CLEAN, r
+    assert r.local_qty == r.venue_qty > 0
+    # one reconcile short of K, the same run is still mid-repair
+    short = h.run_schedule((h.LOST_SUBMIT, h.TICK, h.FILL) + h.settle_for(h.K_MISSES - 1),
+                           settle=False)
+    assert short.outcome == h.DIVERGED, short
+
+
+# --------------------------------------------- CL-465: two venues, the bot's K
+# The harness judged the F23 bot on a venue it does not trade on (no client-id
+# lookup) and after one reconcile where it repairs on the second. Both are
+# corrected; the oracle, `_classify`, is not touched.
+
+#: sha256 of `inspect.getsource(_classify)` before CL-465 (HEAD d481aa8c).
+CLASSIFY_SHA256 = "0bde3e68b8fc6cb825efe98e1d3a8d053d8e7f39b0aa8306deec32c2a80514eb"
+
+
+def test_the_oracle_is_byte_identical_to_its_text_before_cl465():
+    import hashlib
+    import inspect
+    got = hashlib.sha256(inspect.getsource(h._classify).encode()).hexdigest()
+    assert got == CLASSIFY_SHA256
+
+
+def test_the_settle_reads_k_from_the_account_sync_that_owns_it():
+    from adaptive_apex.runtime import account_sync
+    assert h.SETTLE == h.settle_for(account_sync.K_MISSES)
+    assert h.SETTLE.count(h.RECONCILE) == account_sync.K_MISSES
+    with pytest.raises(ValueError):
+        h.settle_for(0)
+
+
+def test_the_kraken_venue_echoes_and_finds_the_client_id_of_a_lost_submit():
+    v = h.KrakenScriptedVenue()
+    v.arm_lost_submit()
+    with pytest.raises(RuntimeError):
+        v.submit_order({"symbol": h.SYMBOL, "quantity": h.QUANTITY, "client_order_id": "C1"})
+    assert v.lost_order_ids == {"V1"}
+    assert v.list_open_orders()[0]["client_order_id"] == "C1"
+    assert v.find_order_by_client_id("C1")["order_id"] == "V1"
+    assert v.find_order_by_client_id("nobody") is None
+    # the lookup answers from the listing row, never the lagged QueryOrders
+    v.arm_lag()
+    assert v.find_order_by_client_id("C1")["status"] == "OPEN"
+    assert v.get_order_status("V1")["status"] == "PENDING_LOOKUP"
+
+
+def test_the_no_echo_venue_still_cannot_be_asked_by_id():
+    # F23's plant and its "scripted" arm stand on this venue
+    assert getattr(h.ScriptedVenue(), "find_order_by_client_id", None) is None
+
+
+def test_run_schedule_reads_the_module_venue_at_call_time():
+    """F23 and F28 swap `h.ScriptedVenue` to run their own venues; a default
+    bound at import would silently give both of their arms the same venue."""
+    seen = []
+
+    class Spy(h.ScriptedVenue):
+        def __init__(self):
+            super().__init__()
+            seen.append(self)
+    orig = h.ScriptedVenue
+    h.ScriptedVenue = Spy
+    try:
+        h.run_schedule((h.TICK,))
+    finally:
+        h.ScriptedVenue = orig
+    assert len(seen) == 1
+
+
+def test_every_ordering_to_length_4_settles_clean_on_the_kraken_venue():
+    for s in h.enumerate_schedules(4):
+        r = h.run_schedule(s, venue_cls=h.KrakenScriptedVenue)
+        assert r.outcome == h.CLEAN, (s, r.outcome, r.detail)
+        assert r.venue_kind == "kraken"
+
+
+def test_every_no_echo_block_to_length_4_is_exactly_cl179s_signature():
+    blocked = 0
+    for s in h.enumerate_schedules(4):
+        r = h.run_schedule(s)
+        assert r.outcome in (h.CLEAN, h.BLOCKED_FOREVER), (s, r.outcome, r.detail)
+        if r.outcome == h.BLOCKED_FOREVER:
+            blocked += 1
+            assert r.fail_closed_foreign, s
+            assert h.LOST_SUBMIT in s
+    assert blocked > 0          # the case is reached, not vacuously absent
+
+
+def test_plant_strip_echo_blocks_the_kraken_run():
+    s = (h.LOST_SUBMIT, h.TICK)
+    assert h.run_schedule(s, venue_cls=h.KrakenScriptedVenue).outcome == h.CLEAN
+    planted = h.run_schedule(s, h.Plants(strip_echo=True), venue_cls=h.KrakenScriptedVenue)
+    assert planted.outcome == h.BLOCKED_FOREVER and planted.venue_kind == "no_echo"
+
+
+def test_plant_forget_pending_blocks_the_kraken_run():
+    s = (h.LOST_SUBMIT, h.TICK)
+    planted = h.run_schedule(s, h.Plants(forget_pending=True),
+                             venue_cls=h.KrakenScriptedVenue)
+    assert planted.outcome == h.BLOCKED_FOREVER, planted
+
+
+def test_plant_never_repair_leaves_a_filled_lost_submit_diverged():
+    s = (h.LOST_SUBMIT, h.TICK, h.FILL)
+    assert h.run_schedule(s).outcome == h.CLEAN
+    assert h.run_schedule(s, h.Plants(never_repair=True)).outcome == h.DIVERGED
+
+
+def test_plant_held_gate_is_not_mistaken_for_cl179():
+    # no lost submit anywhere: the held gate has no CL-179 cause to hide behind
+    s = (h.TICK, h.FILL)
+    assert h.run_schedule(s).outcome == h.CLEAN
+    planted = h.run_schedule(s, h.Plants(held_gate=True))
+    assert planted.outcome == h.BLOCKED_FOREVER
+    assert planted.fail_closed_foreign is False
+
+
+def test_the_harness_kraken_venue_agrees_with_f23s_on_every_ordering_to_length_4():
+    """Two Kraken venue models exist (F23's carries its fault, mode and
+    dead-man arenas besides). On the alphabet they must answer alike, or one
+    of them has drifted from the adapter."""
+    import sys
+    sys.path.insert(0, str(REPO / "scripts"))
+    import mc_f23_testing_engine as f23
+    for s in h.enumerate_schedules(4):
+        a = h.run_schedule(s, venue_cls=h.KrakenScriptedVenue)
+        b = h.run_schedule(s, venue_cls=f23.KrakenVenue)
+        assert (a.outcome, a.venue_qty, a.local_qty) == (b.outcome, b.venue_qty, b.local_qty), s
 
 
 # --------------------------------------------- CL-116: what DOUBLE_SEND means
@@ -253,3 +390,19 @@ def test_no_double_exposure_is_ever_left_unclassified():
             assert r.outcome != h.CLEAN, s
         if r.outcome == h.DOUBLE_SEND:
             assert r.venue_overlapping >= 1, s
+
+
+def test_the_known_gap_is_named_in_the_gate_and_its_figure_is_measured():
+    """R-CL465-1 (addendum 1039): the no_echo exception's gap is named in the
+    gate's output, and the figure it names is re-measured here, so the text
+    cannot go stale while the harness moves under it."""
+    import sys
+    sys.path.insert(0, str(REPO / "scripts"))
+    import mc_order_races as gate
+    excused = total = 0
+    for s in h.enumerate_schedules(5):
+        r = h.run_schedule(s, h.Plants(held_gate=True))
+        total += 1
+        excused += r.outcome == h.BLOCKED_FOREVER and r.fail_closed_foreign
+    assert f"{excused:,} of {total:,}" in gate.KNOWN_GAP, (excused, total)
+    assert "never by loosening" in gate.KNOWN_GAP

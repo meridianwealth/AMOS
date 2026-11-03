@@ -74,6 +74,27 @@ MODELLING CHOICES, STATED
 
 DETERMINISM: no clock, no unseeded randomness. `sample_schedules` takes a
 seed; `run_schedule` is a pure function of its schedule and plants.
+
+TWO VENUES AND THE BOT'S OWN K (CL-465)
+---------------------------------------
+F23 (addendum 615) gave the bot a client-id lookup and an account sync that
+repairs only on the K_MISSES-th consecutive disagreement. The harness kept a
+venue that cannot be asked by id and a one-reconcile settle, so it judged the
+correct bot on a venue it does not trade on, mid-repair: 1,880 BLOCKED_FOREVER
+and 406 DIVERGED of 14,762 schedules to length 5, every one with a lost
+submit. Now:
+
+* `KrakenScriptedVenue` echoes the client id and answers the lookup, as the
+  adapter the bot trades through does; `ScriptedVenue` stays the venue that
+  cannot be asked by id — the IBKR shape, where a lost submit is quarantined
+  fail-closed (CL-179). Neither replaces the other: on the Kraken venue the
+  lookup answers every lost submit first, so the ambiguity latch and the
+  reconciler are never load-bearing there, and their plants read CLEAN.
+* `SETTLE` reads `account_sync.K_MISSES` (`settle_for`).
+* `fail_closed_foreign` names CL-179's signature exactly, outside `_classify`,
+  whose text is unchanged.
+* Four more plants (`strip_echo`, `forget_pending`, `never_repair`,
+  `held_gate`) remove the guards the new surface and the sync depend on.
 """
 
 from __future__ import annotations
@@ -91,6 +112,7 @@ from adaptive_apex.runtime.live_position_state import LivePositionState
 from adaptive_apex.runtime.live_reconcile import LiveReconciler
 from adaptive_apex.runtime.live_risk import LiveRiskManager
 from adaptive_apex.runtime.reconciler import PerIdentityReconciler
+from adaptive_apex.runtime.account_sync import K_MISSES, AccountSync
 
 SYMBOL = "BTC-USD"
 VENUE = "kraken"
@@ -110,7 +132,23 @@ RECONCILE = "RECONCILE"      # the bot consults the venue
 EVENTS: tuple[str, ...] = (TICK, LOST_SUBMIT, FILL, VENUE_CANCEL, POLL,
                            LAG_POLL, CANCEL_REQ, RESTART, RECONCILE)
 
-SETTLE: tuple[str, ...] = (POLL, RECONCILE, POLL)
+def settle_for(k: int = K_MISSES) -> tuple[str, ...]:
+    """A settle of `k` reconciles, each followed by a poll. The default is
+    `account_sync.K_MISSES` — the bot's own declared convergence budget: it
+    repairs a picture only on the K-th consecutive disagreement, so a run
+    judged after fewer reconciles is judged mid-repair (CL-465)."""
+    if k < 1:
+        raise ValueError(f"a settle needs at least one reconcile, got {k}")
+    return (POLL,) + (RECONCILE, POLL) * k
+
+
+#: ~~SETTLE: tuple[str, ...] = (POLL, RECONCILE, POLL)~~
+#: [Dated correction, CL-465: one reconcile was written before `account_sync`
+#: existed. Since F23 (addendum 615) the bot repairs only on the K_MISSES-th
+#: disagreement, so a one-reconcile settle judged every lost submit that
+#: filled as DIVERGED mid-repair (406 of 14,762 schedules to length 5). The
+#: settle now READS K from the module that owns it, so it cannot drift again.]
+SETTLE: tuple[str, ...] = settle_for(K_MISSES)
 
 # ---------------------------------------------------------------- outcomes
 CLEAN = "CLEAN"
@@ -145,10 +183,18 @@ class Plants:
     forget_ambiguity: bool = False
     count_reconciler: bool = False
     no_lifecycle_gate: bool = False
+    #: CL-465 — each removes ONE guard the client-id surface or the account
+    #: sync depends on, at the harness level, never by editing the bot.
+    strip_echo: bool = False        # the Kraken venue loses its client-id echo and finder
+    forget_pending: bool = False    # a lost submit's pending client-id record is dropped
+    never_repair: bool = False      # the account sync never reaches its K-th miss
+    held_gate: bool = False         # every reconcile leaves the gate held, agreed or not
 
     @property
     def any(self) -> bool:
-        return self.forget_ambiguity or self.count_reconciler or self.no_lifecycle_gate
+        return (self.forget_ambiguity or self.count_reconciler or self.no_lifecycle_gate
+                or self.strip_echo or self.forget_pending or self.never_repair
+                or self.held_gate)
 
 
 # ---------------------------------------------------------------- the venue
@@ -167,6 +213,9 @@ class ScriptedVenue:
         #: order ENDED unfilled with nothing committed (a re-entry, recorded).
         self.overlapping_accepts = 0
         self.reentries = 0
+        #: CL-465: orders the venue ACCEPTED whose response was lost — the
+        #: venue's truth, read only to attribute an outcome, never by the bot.
+        self.lost_order_ids: set = set()
         self._lose_next_submit = False
         self._lag_next_poll = False
         self._seq = 0
@@ -231,6 +280,7 @@ class ScriptedVenue:
         self.accepted_count += 1
         if self._lose_next_submit:
             self._lose_next_submit = False
+            self.lost_order_ids.add(oid)
             raise RuntimeError("timeout: response lost after the venue accepted")
         return {"order_id": oid, "status": "SUBMITTED",
                 "submitted_ts": str(1000 + self.tick)}
@@ -286,6 +336,61 @@ class ScriptedVenue:
         return {}
 
 
+class KrakenScriptedVenue(ScriptedVenue):
+    """`ScriptedVenue` with the client-id surface the live bot's Kraken adapter
+    USES (CL-465). `live_kraken_adapter.submit_order` sends the bot's id as
+    `cl_ord_id`; Kraken documents that it "uniquely identifies an open order
+    for each client" and that OpenOrders and ClosedOrders take a `cl_ord_id`
+    filter and return it on the order object. The adapter's
+    `find_order_by_client_id` asks OpenOrders then ClosedOrders and answers
+    from the LISTING row (CL-226), so the lookup here never passes through
+    the lagged QueryOrders branch.
+
+    Deliberately NOT modelled: Kraken's refusal of a second OPEN order under
+    the same `cl_ord_id`. The bot mints a new id per decision, so no schedule
+    in the alphabet reaches it; leaving it out can only OVER-report a double
+    send, never hide one. `ScriptedVenue` stays the venue that cannot be
+    asked by id (the IBKR shape, CL-179), and F23's gate measures both.
+    """
+
+    def __init__(self):
+        super().__init__()
+        self.client_ids: dict[str, str] = {}      # venue order id -> client order id
+
+    def submit_order(self, order_request):
+        cid = order_request.get("client_order_id")
+        try:
+            r = super().submit_order(order_request)
+        except RuntimeError:
+            # accepted, response lost: the venue still holds the id
+            self.client_ids[f"V{self._seq}"] = cid
+            raise
+        self.client_ids[r["order_id"]] = cid
+        return r
+
+    def get_order_status(self, order_id):
+        st = super().get_order_status(order_id)
+        if st.get("status") != "PENDING_LOOKUP":
+            st["client_order_id"] = self.client_ids.get(order_id)
+        return st
+
+    def list_open_orders(self, symbol=None):
+        rows = super().list_open_orders(symbol)
+        for row in rows:
+            row["client_order_id"] = self.client_ids.get(row["order_id"])
+        return rows
+
+    def find_order_by_client_id(self, client_order_id):
+        for oid, cid in self.client_ids.items():
+            if cid == client_order_id and oid in self.orders:
+                lagged, self._lag_next_poll = self._lag_next_poll, False
+                try:
+                    return self.get_order_status(oid)   # the listing row, never lagged
+                finally:
+                    self._lag_next_poll = lagged
+        return None
+
+
 # ---------------------------------------------------------------- the bot
 class _AlwaysTradePipeline:
     def process_market_event(self, instrument, market_event):
@@ -314,11 +419,14 @@ _INSTRUMENT = SimpleNamespace(symbol=SYMBOL)
 
 def _new_bot(venue: ScriptedVenue, plants: Plants) -> LiveBot:
     reconciler = LiveReconciler() if plants.count_reconciler else PerIdentityReconciler()
+    # never_repair: a K no run can reach, so a disagreement is never repaired
+    sync = AccountSync(k_misses=10 ** 9) if plants.never_repair else None
     return LiveBot(adapter=venue, pipeline=_AlwaysTradePipeline(),
                    live_risk=LiveRiskManager(live_enabled=True),
                    event_enricher=_PassThroughEnricher(), recorder=_NullRecorder(),
                    lifecycle=LiveLifecycleManager(LivePositionState(symbol=SYMBOL)),
-                   reconciler=reconciler, quantity=QUANTITY, validate_only=False)
+                   reconciler=reconciler, quantity=QUANTITY, validate_only=False,
+                   account_sync=sync)
 
 
 # ---------------------------------------------------------------- one run
@@ -335,6 +443,10 @@ class RunResult:
     steps: list = field(default_factory=list)
     venue_overlapping: int = 0      #: CL-116: accepts on top of committed exposure
     venue_reentries: int = 0        #: CL-116: accepts after an unfilled end, nothing committed
+    #: CL-465 — which venue answered, and whether a BLOCKED_FOREVER carries
+    #: exactly CL-179's fail-closed signature (read OUTSIDE `_classify`).
+    venue_kind: str = "no_echo"
+    fail_closed_foreign: bool = False
 
 
 def _book_status(order) -> str:
@@ -346,11 +458,33 @@ def _local_qty(bot: LiveBot) -> float:
     return float(pos.quantity or 0.0) if pos.state == "OPEN" else 0.0
 
 
-def run_schedule(schedule, plants: Plants = Plants(), *, settle: bool = True) -> RunResult:
+def fail_closed_foreign(bot: LiveBot, venue: ScriptedVenue) -> bool:
+    """CL-179's fail-closed case, and only it: a venue that cannot be asked by
+    client id holds an order the bot SENT whose response was lost; the bot
+    has quarantined it as foreign, still records the submit as unknown, and
+    holds its gate rather than guess. Every quarantined identity must be such
+    an order, still OPEN at the venue — any other cause of a held gate is
+    not this case."""
+    if getattr(venue, "find_order_by_client_id", None) is not None:
+        return False
+    q = list(getattr(bot, "quarantined", []) or [])
+    if not q or not bot.pending_unknown or not bot.reconciliation_required:
+        return False
+    return all(i in venue.lost_order_ids and venue.orders.get(i, {}).get("status") == "OPEN"
+               for i in q)
+
+
+def run_schedule(schedule, plants: Plants = Plants(), *, settle: bool = True,
+                 venue_cls=None) -> RunResult:
+    """`venue_cls` None is the module's `ScriptedVenue`, looked up at call
+    time so a gate that swaps it (F23, F28) still reaches it."""
     unknown = [e for e in schedule if e not in EVENTS]
     if unknown:
         raise ValueError(f"unknown event(s) {unknown!r} — not an outcome, a harness error")
-    venue = ScriptedVenue()
+    cls = venue_cls or ScriptedVenue
+    if plants.strip_echo and issubclass(cls, KrakenScriptedVenue):
+        cls = ScriptedVenue           # the planted fault: the echo and the finder are gone
+    venue = cls()
     bot = _new_bot(venue, plants)
     steps: list = []
     seen_filled: set = set()
@@ -393,6 +527,9 @@ def run_schedule(schedule, plants: Plants = Plants(), *, settle: bool = True) ->
                                               resolved_at="0")
                     bot.reconciliation_required = False
                     venue.is_healthy = True
+                if plants.forget_pending and r.get("status") == "ORDER_SUBMIT_FAILED":
+                    # planted: the record of WHICH client id went unanswered is lost
+                    bot.pending_unknown.clear()
             elif ev == LOST_SUBMIT:
                 venue.arm_lost_submit()
                 steps.append((ev, "armed"))
@@ -417,6 +554,8 @@ def run_schedule(schedule, plants: Plants = Plants(), *, settle: bool = True) ->
                 steps.append((ev, r.get("status")))
             elif ev == RECONCILE:
                 r = bot.reconcile()
+                if plants.held_gate:
+                    bot.reconciliation_required = True   # planted: never released
                 reports.append(r)
                 steps.append((ev, r.get("status", "clean" if r.get("clean") else
                                         "mismatch" if "clean" in r else "count")))
@@ -445,7 +584,11 @@ def run_schedule(schedule, plants: Plants = Plants(), *, settle: bool = True) ->
                      venue_overlapping=venue.overlapping_accepts,
                      venue_reentries=venue.reentries,
                      local_qty=local_qty, lifecycle_state=state,
-                     reconcile_reports=reports, steps=steps)
+                     reconcile_reports=reports, steps=steps,
+                     venue_kind=("kraken" if isinstance(venue, KrakenScriptedVenue)
+                                 else "no_echo"),
+                     fail_closed_foreign=(outcome == BLOCKED_FOREVER
+                                          and fail_closed_foreign(bot, venue)))
 
 
 def _classify(*, bot, venue, refused, crashed, rewound, venue_qty, local_qty, state,
@@ -533,8 +676,9 @@ SCENARIOS: dict[str, tuple[str, ...]] = {
 }
 
 
-def run_scenarios(plants: Plants = Plants()) -> dict:
-    return {name: run_schedule(s, plants) for name, s in SCENARIOS.items()}
+def run_scenarios(plants: Plants = Plants(), venue_cls=None) -> dict:
+    return {name: run_schedule(s, plants, venue_cls=venue_cls)
+            for name, s in SCENARIOS.items()}
 
 
 def tally(results) -> dict:
