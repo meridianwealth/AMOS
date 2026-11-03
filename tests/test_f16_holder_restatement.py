@@ -231,8 +231,11 @@ def test_the_tester_cycle_takes_the_reading_guarded():
 
 
 def test_t0s_verdict_window_is_untouched_by_this_fold():
+    # F16 left the window at 30; R-CL490-2 (addendum 1052) moved the VERDICT
+    # to every recorded signal and kept the value, in force for the revert.
     from adaptive_apex.testing import t0_parity
     assert t0_parity.REVISION_WINDOW == 30
+    assert t0_parity.VERDICT_SCOPE == "every_recorded"
 
 
 # ------------------------------------------------------------- the gate

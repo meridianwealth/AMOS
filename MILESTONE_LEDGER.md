@@ -95069,3 +95069,34 @@ LEFTOVERS: the 5 bp domain is a declared bound, not a measured edge of the failu
 
 RULINGS: CL-490 RULED by Hussain, *"yes"* (option 1, R-CL490-2: the whole-record parity verdict is adopted with its print domain declared at 5 bp of price or finer, VERDICT_SCOPE moves to every_recorded, the two held strategies stay held until the operator rebase); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 1053 — F16 CL-490 FOLDED onto L12 `CR-FORWARD-EXPOSURE`, as R-CL490-2 was ruled (addendum 1052): T0's parity verdict covers every recorded signal, and its print domain is declared at 5 bp of price and named on every row. All 47 live legs are in domain. S-BG-7669 and S-BG-7685 hold T2 promotion until the operator rebase (session adaptive-apex-oneclick-prod-c5; 2026-11-03)
+
+**The ruling, item by item, as built** (`adaptive_apex/testing/t0_parity.py`).
+- (i) `VERDICT_SCOPE = "every_recorded"`, the one word 1050 left. "window" reverts it.
+- (ii) `VERDICT_DOMAIN_MAX_TICK_BP = 5.0` is declared beside it, with 1052 as its basis.
+  - `verdict_domain` reads the print's decimals with the restatement reader's own `series_decimals`, and its tick against the LOWEST close of the trailing `DOMAIN_WINDOW` (250 bars, R1 a priori: about a trading year, so a fallen price is read at its low).
+  - Every parity row and return carries `domain` (tick_bp, decimals, max, in_domain, basis). `scripts/t0_parity_run.py` prints a leg OUTSIDE the declared print domain by name. Nothing is scored silently.
+- (iii) S-BG-7669 and S-BG-7685 read DEFECT_DATA_REVISION under the whole-record verdict, as under the window today, and hold T2 promotion until the operator rebase. Nothing here changes that act.
+- (iv) `REVISION_WINDOW` stays 30. Its superseded "pending" clause is struck in place; it is in force as the revert's.
+- (v) The two legs' cause stays open on CL-482's release.
+
+**Live** (the shipped `verdict_domain` on every leg's series): 47 legs, all in domain, coarsest ABBN.SW at 1.8758 bp.
+
+**Tests.**
+- `tests/test_cl490_whole_window.py`: 11 -> 14 collected, 14 passed.
+  - The scope test is RENAMED by function identity, from `test_the_scope_ships_at_the_window_until_the_finding_is_answered` to `test_the_scope_is_every_recorded_by_r_cl490_2`, with its old docstring struck.
+  - The window-miss test sets the revert scope explicitly.
+  - Added: every row carries the domain; a coarse print is named outside it; the domain is read at the window's low.
+- `tests/test_t0_parity_lesson_identity.py` (6 collected, 6 passed): the window-wording pin is retired by strike and replaced by the scope's own wording.
+- `tests/test_f16_holder_restatement.py` (21 collected, 21 passed): the pin keeps REVISION_WINDOW == 30 and adds the scope.
+- Full suite: 11,557 collected, 11,546 passed, 3 failed, 8 skipped, 0 errors (parallel). The three were red before every build of this session too (`tests/test_band_bound_is_declared.py`, `tests/test_health_nightly_smoke.py`, `tests/test_r24_proposal_legs.py`). The last reads the same 10 notes as before, none of this session's. `tools/known_failures.py` declares none.
+
+**Commits:** vault 2218283 (CL-490's Status cell, FOLDED; the earlier dated note kept). Ratchet 75 -> 74 at vault 2218283 (`tools/ratchet_pin.py`: left CL-490, arrived none).
+
+LEFTOVERS: the 5 bp domain is a declared bound, not a measured edge of the failure region, which was measured only at 9.5 bp and above — `LIMIT — a future coarser instrument is named out of domain on the row, R-CL490-2 item ii`
+LEFTOVERS: the cause of the two live DEFECT legs is undeterminable until a release carrying CL-482 is adopted — `LIMIT — adoption is Hussain's under F109, R-CL490-2 item v`
+LEFTOVERS: J3, the sequencing premise of 1029, is UNMEASURED by 1050's gate — `LIMIT — the adoption rests on J1 and J2 and the fresh-seed confirmation`
+
+RULINGS: built as R-CL490-2 was ruled (addendum 1052, Hussain, "yes"); none self-resolved.
+FILES: adaptive_apex/testing/t0_parity.py; scripts/t0_parity_run.py; tests/test_cl490_whole_window.py; tests/test_t0_parity_lesson_identity.py; tests/test_f16_holder_restatement.py; research/R-CL490-whole-window-parity.md; adaptive_apex/governance/id_registry.py ("490"); tests/test_one_register.py (FOLDED_CL_IDS and the ratchet pin); vault 05-build/open-items.md (CL-490's Status cell, 2218283).

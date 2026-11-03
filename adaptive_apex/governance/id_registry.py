@@ -834,6 +834,11 @@ CL_DISPOSITION: dict = {
     # restatement reading names every candidate and gives a history verdict
     # only where they agree (`holder_restatement.anchor_for` / `history_change`).
     "501": "CR-FORWARD-EXPOSURE",
+    # CL-490 (2026-11-03, session prod-c5, F16#3; RULED by Hussain as
+    # R-CL490-1 addendum 1029 and R-CL490-2 addendum 1052; built under ledger
+    # addendum 1053): T0's parity verdict covers every recorded signal, its
+    # print domain (5 bp of price) declared and named on every row.
+    "490": "CR-FORWARD-EXPOSURE",
     # CL-116 attaches to L12, the row that named it as open work (a): the
     # order-race classifier, fixed as its own CHECK-repair act (addendum 625).
     "116": "CR-FORWARD-EXPOSURE",

@@ -102,7 +102,14 @@ def test_the_id_names_the_flip_and_the_row_records_it(tmp_path):
     assert real[0]["lesson_id"].endswith(flip_day)
     assert real[0]["flipped_on"] == flip_day
     assert flip_day in real[0]["statement"]
-    assert str(REVISION_WINDOW) in real[0]["statement"]
+    # ~~assert str(REVISION_WINDOW) in real[0]["statement"]~~ — retired
+    # 2026-11-03 by R-CL490-2 (ledger addendum 1052): the verdict checks every
+    # recorded signal, so the statement names that scope and its count; the
+    # window's wording returns only under the one-word revert.
+    from adaptive_apex.testing import t0_parity as _t0
+    assert _t0.VERDICT_SCOPE == "every_recorded"
+    assert "recorded signal(s) checked" in real[0]["statement"]
+    assert f"{REVISION_WINDOW}-bar window" not in real[0]["statement"]
 
 
 def test_two_revisions_on_different_dates_are_two_lessons(tmp_path):

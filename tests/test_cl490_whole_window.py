@@ -44,12 +44,13 @@ def _run(tmp, s, **kw):
                                 run_on=s[-1][0], **kw)
 
 
-def test_the_scope_ships_at_the_window_until_the_finding_is_answered():
-    """Built and NOT adopted: the pre-registered false-alarm measurement read
-    above R-CL490-1's 0.01 bar on one seed (ledger addendum 1050), and item
-    (iii) says such a rate returns as a finding rather than being adopted."""
-    assert t0_parity.VERDICT_SCOPE == "window"
+def test_the_scope_is_every_recorded_by_r_cl490_2():
+    """~~Built and NOT adopted (addendum 1050)~~ — ADOPTED by R-CL490-2
+    (RULED by Hussain, "yes", ledger addendum 1052): every recorded signal,
+    with the print domain declared at 5 bp of price or finer."""
+    assert t0_parity.VERDICT_SCOPE == "every_recorded"
     assert t0_parity.VERDICT_SCOPES == ("every_recorded", "window")
+    assert t0_parity.VERDICT_DOMAIN_MAX_TICK_BP == 5.0
 
 
 @pytest.fixture
@@ -66,7 +67,8 @@ def test_an_old_flip_reaches_the_verdict(tmp_path, every_recorded):
     assert r["flips"] == [{"date": old, "recorded": 0, "recomputed": 1}]
 
 
-def test_the_window_misses_the_same_flip(tmp_path):
+def test_the_window_misses_the_same_flip(tmp_path, monkeypatch):
+    monkeypatch.setattr(t0_parity, "VERDICT_SCOPE", "window")
     s = _series(400)
     _plant_old_record(tmp_path / "p.jsonl", s[300][0])
     assert _run(tmp_path, s)["verdict"] == "PARITY_OK"
@@ -113,7 +115,31 @@ def test_an_unknown_scope_is_refused(tmp_path, monkeypatch):
 def test_the_window_basis_is_struck_in_place():
     src = (REPO / "adaptive_apex" / "testing" / "t0_parity.py").read_text(encoding="utf-8")
     assert "~~R1 — chosen a priori: vendor restatements land" in src
-    assert "addendum 1029" in src and "addendum 1050" in src
+    assert "addendum 1029" in src and "addendum 1052" in src
+
+
+def test_every_row_carries_the_declared_domain(tmp_path):
+    r = _run(tmp_path, _series(400))
+    assert r["domain"]["in_domain"] is True
+    assert r["domain"]["max_tick_bp"] == 5.0
+    assert r["domain"]["basis"] == "R-CL490-2, ledger addendum 1052"
+    row = json.loads((tmp_path / "p.jsonl").read_text(encoding="utf-8").splitlines()[-1])
+    assert row["domain"] == r["domain"]
+
+
+def test_a_coarse_print_is_named_outside_the_domain(tmp_path):
+    # two decimals at a price near 1: one tick is about 100 bp of price
+    s = [((date(2020, 1, 1) + timedelta(days=i)).isoformat(),
+          round(1.0 + 0.01 * (i % 7), 2)) for i in range(400)]
+    r = _run(tmp_path, s)
+    assert r["domain"]["in_domain"] is False
+    assert r["domain"]["tick_bp"] > 5.0
+
+
+def test_the_domain_is_read_at_the_window_low():
+    s = [("d%04d" % i, 1000.0 - i * 2.4) for i in range(400)]   # falls to 41.6
+    d = t0_parity.verdict_domain(s)
+    assert d["tick_bp"] == round((10.0 ** -d["decimals"]) / min(v for _, v in s[-250:]) * 1e4, 4)
 
 
 def test_the_gate_declares_r24():

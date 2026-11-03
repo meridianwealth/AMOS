@@ -183,3 +183,12 @@ a false-alarm rate measured at up to 0.015 on coarse prints the estate does not 
 - J3 (the sequencing premise) is UNMEASURED: F16's truth classes every status-quo W6 world MATERIAL — LIMIT — a defect of J3's construction, recorded
 - the two live DEFECT legs' cause is UNDETERMINED from the records — LIMIT — the vintage ledger starts 2026-10-16 and the consumed record has never been written live (CL-482 reaches the loops only with a release)
 - the declared-domain recommendation is post-hoc and confirmed on fresh seeds only — LIMIT — it is Hussain's to accept
+
+## Adopted — R-CL490-2 (RULED by Hussain, "yes", ledger addendum 1052, option 1; built under addendum 1053)
+
+`VERDICT_SCOPE = "every_recorded"`. `VERDICT_DOMAIN_MAX_TICK_BP = 5.0` declared beside it with 1052 as its basis;
+`verdict_domain` reads the print's tick (the restatement reader's own `series_decimals`) against the lowest close of
+the trailing `DOMAIN_WINDOW` (250, a priori) and every parity row and return carries `domain`; the T0 runner prints a
+leg OUTSIDE the domain by name. On the 47 live legs today every one is in domain (coarsest ABBN.SW, 1.876 bp).
+S-BG-7669 and S-BG-7685 read DEFECT_DATA_REVISION and hold T2 promotion until the operator rebase (item iii, as 1029
+directs). `REVISION_WINDOW` stays 30, in force as the revert's (item iv).

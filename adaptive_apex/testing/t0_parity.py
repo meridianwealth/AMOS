@@ -14,12 +14,13 @@ itself and prove nothing. The parity risks that are REAL are drift:
    so a later edit to a convention table cannot silently re-parameterise
    a running strategy.
 2. **Data revision** — the vendor restating a close flips yesterday's
-   signal retroactively. Each run recomputes the last K bars' signals
-   (or, under `VERDICT_SCOPE = "every_recorded"`, built for CL-490 and not
-   yet adopted, every recorded signal — ledger addendum 1050)
-   and diffs them against the signals RECORDED on previous runs for the
-   same dates; any flip is a parity defect (filed against the runner
-   and the data, never the recipe — the recipe is frozen).
+   signal retroactively. Each run recomputes ~~the last K bars' signals~~
+   every recorded signal (R-CL490-2, ledger addendum 1052: the vendor
+   re-scales the whole history on a dividend, so a window cannot bound where
+   a restatement lands; the domain the false-alarm bar holds over is declared
+   on every row) and diffs them against the signals RECORDED on previous
+   runs for the same dates; any flip is a parity defect (filed against the
+   runner and the data, never the recipe — the recipe is frozen).
 3. **The new bar's signal** is computed and recorded, extending the
    streak the promotion gate will read.
 
@@ -46,24 +47,65 @@ REPO = pathlib.Path(__file__).resolve().parents[2]
 #: R-CL490-1, ledger addendum 1029): the vendor's own documentation says
 #: *"Every new dividend re-scales the whole history behind it"*
 #: (research/R-F16-holder-restatement.md), so restatements do not land
-#: within days. The value stays 30 and the verdict still reads it, IN FORCE
-#: pending Hussain's answer to ledger addendum 1050's finding: R1 — the value
-#: F16 left, kept a priori; it bounds nothing about where a restatement lands.
+#: within days. ~~The value stays 30 and the verdict still reads it, IN FORCE
+#: pending Hussain's answer to ledger addendum 1050's finding~~ — answered by
+#: R-CL490-2 (addendum 1052): the verdict no longer reads it; the value stays
+#: 30, IN FORCE as the one-word revert's (`VERDICT_SCOPE = "window"`) and the
+#: shadow reading's comparison point (item iv). R1 — the value F16 left, kept
+#: a priori; it bounds nothing about where a restatement lands.
 REVISION_WINDOW = 30
 
 #: CL-490 (R-CL490-1, RULED by Hussain, ledger addendum 1029, option b):
 #: which recorded signals the parity verdict T2's promotion gate reads
 #: compares. "every_recorded" — every signal the record holds for the
 #: strategy, on any date the recomputed series still carries; "window" — the
-#: last `REVISION_WINDOW` bars. BUILT 2026-11-03 after CL-482 landed
-#: (2abd1139) and NOT ADOPTED: the false-alarm rate measured before adoption
-#: (`scripts/mc_cl490_whole_window.py`) read 0.015 on one pre-registered seed
-#: against the F16 gate's 0.01 bar, and R-CL490-1 item (iii) says such a rate
-#: *"returns here as a finding rather than being adopted"* — ledger addendum
-#: 1050. Adoption is this one word, once he answers.
-VERDICT_SCOPE = "window"
+#: last `REVISION_WINDOW` bars. Built 2026-11-03 after CL-482 landed
+#: (2abd1139); ~~NOT ADOPTED~~ (the false-alarm rate measured before adoption,
+#: `scripts/mc_cl490_whole_window.py`, read 0.015 on one pre-registered seed
+#: against the F16 gate's 0.01 bar, so it returned as a finding — ledger
+#: addendum 1050) — ADOPTED 2026-11-03 by R-CL490-2 (RULED by Hussain, "yes",
+#: ledger addendum 1052, option 1): every recorded signal, with the domain
+#: below declared. "window" is the one-word revert.
+VERDICT_SCOPE = "every_recorded"
 
 VERDICT_SCOPES = ("every_recorded", "window")
+
+#: R-CL490-2 (ledger addendum 1052, the basis): the verdict's false-alarm bar
+#: of 0.01 is DECLARED to hold for prints whose tick is at most this many
+#: basis points of price. 5 bp was chosen a priori at about 2.7x the live
+#: estate's coarsest print (1.88 bp, ABBN.SW, measured 2026-11-03) and
+#: confirmed on three fresh seeds (0 false alarms in 489 in-domain worlds,
+#: `artifacts/mc_cl490_whole_window_confirm_2026-11-03.json`); every measured
+#: false alarm sat at 9.5 bp or coarser. A leg coarser than it is NAMED on the
+#: verdict's own row (`domain`), never scored silently.
+VERDICT_DOMAIN_MAX_TICK_BP = 5.0
+
+#: How many trailing closes the domain is read over: the print's decimals
+#: (`holder_restatement.series_decimals`) and its coarsest relative tick, the
+#: tick against the LOWEST close in the window. R1 — chosen a priori: about a
+#: trading year, so a price that fell within the year is read at its low.
+DOMAIN_WINDOW = 250
+
+
+def verdict_domain(series: Sequence) -> dict:
+    """Whether `series`' print lies inside R-CL490-2's declared domain.
+
+    The tick is 10^-decimals of the print, read by the restatement reader's
+    own `series_decimals` (one reader of a series' precision, never a second);
+    its size is taken against the lowest close of the trailing window, so the
+    coarsest relative tick of the window is what is judged."""
+    from adaptive_apex.testing.holder_restatement import series_decimals
+    vals = [float(v) for _, v in list(series)[-DOMAIN_WINDOW:] if float(v) > 0]
+    if not vals:
+        return {"tick_bp": None, "max_tick_bp": VERDICT_DOMAIN_MAX_TICK_BP,
+                "in_domain": None, "basis": "R-CL490-2, ledger addendum 1052",
+                "reason": "no positive close to read a tick against"}
+    dp = series_decimals(vals)
+    tick_bp = (10.0 ** -dp) / min(vals) * 1e4
+    return {"tick_bp": round(tick_bp, 4), "decimals": dp,
+            "max_tick_bp": VERDICT_DOMAIN_MAX_TICK_BP,
+            "in_domain": tick_bp <= VERDICT_DOMAIN_MAX_TICK_BP,
+            "basis": "R-CL490-2, ledger addendum 1052"}
 
 #: research series per registry instrument, where they differ.
 #:
@@ -323,6 +365,10 @@ def run_parity(parity_path, frozen_path, *, strategy_id: str,
     row = {"strategy_id": strategy_id, "data_date": data_date,
            "signal": signals[data_date], "spec_hash": spec_hash,
            "verdict": verdict, "flips": flips}
+    # R-CL490-2 (addendum 1052): the verdict's declared print domain, on the
+    # verdict's own row, so a leg outside it is NAMED, never scored silently.
+    domain = verdict_domain(series)
+    row["domain"] = domain
     if tail_exclusion is not None:
         row["tail_exclusion"] = dict(tail_exclusion)
     if run_on:
@@ -364,4 +410,4 @@ def run_parity(parity_path, frozen_path, *, strategy_id: str,
                  and r["verdict"] == "PARITY_OK")
     return {"strategy_id": strategy_id, "data_date": data_date,
             "signal": signals[data_date], "verdict": verdict,
-            "flips": flips, "parity_streak": streak}
+            "flips": flips, "parity_streak": streak, "domain": domain}

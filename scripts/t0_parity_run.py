@@ -105,7 +105,13 @@ def main() -> None:
                 print(f"{key:<14} {r['data_date']}  signal={r['signal']}  "
                       f"{r['verdict']}  streak={r['parity_streak']}"
                       + (f"  held back {fs.bars_excluded} incomplete bar(s)"
-                         if fs.bars_excluded else ""))
+                         if fs.bars_excluded else "")
+                      # R-CL490-2 (addendum 1052): a leg outside the declared
+                      # print domain is named, never scored silently.
+                      + ("  OUTSIDE the declared print domain "
+                         f"(tick {r['domain']['tick_bp']} bp > "
+                         f"{r['domain']['max_tick_bp']} bp)"
+                         if r.get("domain", {}).get("in_domain") is False else ""))
             except ParityDefect as exc:
                 print(f"{key:<14} DEFECT: {str(exc)[:120]}")
     # ~~write_text(json.dumps(...))~~ in place — R-F97-3, RULED by Hussain (ledger addendum
