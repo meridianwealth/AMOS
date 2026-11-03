@@ -142,6 +142,17 @@ _PARTIAL = re.compile(
     r"self-resolved|\bprovisional\b|until his confirm"
     r"|(?:\b(?:rulings?|still|remains?))\s+(?:\S+\s+){0,2}?open\b|\bowed\b"
     r"|\b(?:link|part|leg)s?\s+\d", re.I)
+#: CL-500 (2026-11-03): a ruling that DEFERS part of the decision back to him. Addendum 1006 ruled CL-246
+#: "yes" with "the fake and catch bars set by him after reading it", and no partial word matched, so the
+#: writer recorded the row RULED whole and the sitting retired a row that still owes him the bars. Measured
+#: on the whole ledger 2026-11-03: this form matches one RULINGS segment, 1006's
+#: (research/R-CL498-500-ruling-record-gaps.md). It is deliberately NOT a `_PARTIAL` word: that would change
+#: what `ruled_rows` retires, which the CL-394 gate's N7 freezes, and a frozen check is never re-pointed in
+#: the same act as a build (R3). It acts at the two places a deferral can do harm instead: the WRITER refuses
+#: to record such a ruling whole (`plan`), and `rulings.record_gaps` lists a cell recorded whole before
+_DEFERRED = re.compile(
+    r"\b(?:set|decided|chosen|ruled|fixed|named)\s+by\s+(?:him|hussain)\s+(?:only\s+)?(?:after|once|when|later)\b"
+    r"|\b(?:his|hussain's)\s+to\s+(?:set|decide|rule|choose)\s+(?:after|once|when|later)\b", re.I)
 
 # ----------------------------------------------- CL-394: a verb its own clause negates
 _STRUCK = re.compile(r"~~.*?~~", re.S)
@@ -580,6 +591,52 @@ def ruled_rows(ledger_text: str) -> Dict[str, LedgerRuling]:
     return out
 
 
+# ------------------------------------------- (e2) the record gaps the CL-307 list cannot see (CL-498, CL-500)
+#: CL-498 (2026-11-03): a RULINGS sentence saying a row's question STANDS as ruled, or was ruled on an earlier
+#: date. Such a ruling was given before the sitting existed and carries no fresh verbatim quote, so
+#: `ruled_rows` (which binds only from a quote, CL-382) never binds it, and a stale `**YES**` cell is asked
+#: again: CL-62, ruled 2026-08-14 by R-TB-3 and R-TB-4 (addenda 588 and 768). REPORT-ONLY: it retires nothing,
+#: because a sentence without his words is not a ruling the sitting may act on. It names the two owners
+_STANDING = re.compile(
+    r"\b(?:stands?|remains?)\s+(?:as\s+)?ruled\b|\balready\s+ruled\b|\bwas\s+ruled\s+(?:on\s+)?\d{4}-\d\d-\d\d", re.I)
+
+
+def _rulings_sentences(ledger_text: str):
+    """(addendum, sentence) for every sentence of every RULINGS line, struck text removed."""
+    for m in _ADDENDUM.finditer(ledger_text):
+        n, block = int(m.group(1)), m.group(0)
+        for line in block.split("\n"):
+            if not line.startswith("RULINGS"):
+                continue
+            for seg in split_top(rulings_body(line)):
+                for sent in sentences(seg):
+                    yield n, sent.strip()
+
+
+def _named_by(pattern: "re.Pattern", ledger_text: str) -> Dict[str, Tuple[int, str]]:
+    """Row id -> (the NEWEST addendum, its sentence) for every sentence naming the row in which `pattern`
+    matches and its own clause does not negate it."""
+    out: Dict[str, Tuple[int, str]] = {}
+    for n, sent in _rulings_sentences(ledger_text):
+        if not any(not verb_negated(sent, p.start()) for p in pattern.finditer(sent)):
+            continue
+        for cid in _CL_ID.finditer(sent):
+            rid = f"CL-{cid.group(1)}"
+            if rid not in out or out[rid][0] < n:
+                out[rid] = (n, sent)
+    return out
+
+
+def standing_rulings(ledger_text: str) -> Dict[str, Tuple[int, str]]:
+    """CL-498: rows a RULINGS sentence says STAND as ruled (no fresh quote; report-only)."""
+    return _named_by(_STANDING, ledger_text)
+
+
+def deferred_rulings(ledger_text: str) -> Dict[str, Tuple[int, str]]:
+    """CL-500: rows a RULINGS sentence rules while deferring part of the decision back to him."""
+    return _named_by(_DEFERRED, ledger_text)
+
+
 # ------------------------------------------------------------ (f) where does a ruling LAND (CL-313)
 ANCHOR_ROW, ANCHOR_RULING_ROW, ANCHOR_RULING_CLUSTER, ANCHOR_REGISTER, ANCHOR_ITEM, ANCHOR_UNRESOLVED, ANCHOR_UNANCHORED = (
     "ROW", "RULING_ID_ROW", "RULING_ID_CLUSTER", "REGISTER", "ITEM", "UNRESOLVED", "UNANCHORED")
@@ -916,6 +973,10 @@ def plan(repo: str, vault: str, addendum: int, rows: Sequence[str], *, on: str, 
                 raise RulingRefused(f"addendum {addendum} rules {r}, but no quote can be bound to it: "
                                     f"{hits[0].quote_refused} (CL-382); restate the ruling with its "
                                     "quote on the RULINGS line")
+            if not still_open and r in deferred_rulings(block):            # CL-500
+                raise RulingRefused(f"addendum {addendum} rules {r} while deferring part of the decision back "
+                                    f"to him ({deferred_rulings(block)[r][1][:140]}); record it with "
+                                    "--still-open naming what is deferred, so the row stays on his queue")
             # the record that rules THIS row supplies the quote and the date: a note's own (CL-313)
             quote = hits[0].quote or quote
             dated = hits[0].date or dated

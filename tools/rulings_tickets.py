@@ -96,6 +96,22 @@ def _print_watch() -> None:
     for r in rows:
         print(f"  {r['id']}: {r['clause'][:150]}")
     _print_audit()
+    _print_record_gaps()
+
+
+def _print_record_gaps() -> None:
+    """CL-498 and CL-500: OPEN rows whose ruling cell and the ledger disagree in the two shapes the CL-307
+    contradiction list cannot see. Report-only: a session records each by the record route."""
+    try:
+        rows = RL.record_gaps(ROOT)
+    except Exception as exc:                       # an unreadable record is said, never silent
+        print(f"\nRULING CELL AND LEDGER DISAGREE: the record could not be read ({exc})")
+        return
+    print(f"\nRULING CELL AND LEDGER DISAGREE ({len(rows)}) - STANDING_RULED: asked, though the ledger says it "
+          f"stands ruled (an R2 re-ask: record it); DEFERRED_RECORDED_WHOLE: retired, though the ruling defers "
+          f"part to him (record it with --still-open):")
+    for x in rows:
+        print(f"  {x['id']} {x['kind']} cell {x['cell']} addendum {x['addendum']}: {x['sentence'][:150]}")
 
 
 def _print_audit() -> None:

@@ -18,9 +18,20 @@ TWO LEGS, both on the SHIPPED reader and, on the same path, on each plant:
                  disposition governs; the ledger corroborates). This leg is CIRCULAR on its own — the grammar
                  and the reader share an author — and proves only that the reader implements its convention
                  under order and noise. L2 is the independent leg.
-  L2 REAL        the live rows' own cells, against a truth table labelled BY HAND from each row's full text
+  L2 REAL        ~~the live rows' own cells, against a truth table labelled BY HAND from each row's full text
                  and the ledger (the note's section 4 gives the reason per row). Rows whose status has moved
-                 since the labelling are reported as DRIFTED, never scored.
+                 since the labelling are reported as DRIFTED, never scored.~~
+                 *Repaired 2026-11-03 (CL-460, research/R-CL460-gate-label-drift.md):* each hand-labelled
+                 truth table is a LABEL SET PINNED to the inputs it judged: the fault log at a named vault
+                 commit, read through the vault's own git, and the ledger's addenda up to the newest one it
+                 held. L2 scores the shipped reader on every set's own inputs, so a label and the text it
+                 judged never separate. Scoring the LIVE log against a frozen label read CL-105 as a misroute
+                 once Hussain's ruling was recorded in its cell (vault e305d36), and the gate stayed RED in every
+                 release build after that. It had also lost 56 of its 92 rows to closures by then. Sets are
+                 APPEND-ONLY (Barr et al. 2015 s5.3, D(i+1) = D(i) + delta-D): a new set is a recorded act, and
+                 no label is edited. The live log is LISTED, never scored: a row is DRIFTED when a cell the
+                 reader routes on differs from the newest set that labelled it, and UNLABELLED when no set
+                 holds it. A set whose commit the vault cannot show reads UNMEASURED, never GREEN.
 
 THE PLANTS, each MUST read RED: the old substring route (L1, L2); struck text read as live (L1); the FIRST
 disposition governing instead of the newest (L1); RULED retiring without ledger corroboration (L1); an
@@ -39,6 +50,7 @@ import json
 import os
 import random
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -47,6 +59,7 @@ if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
 from adaptive_apex.alerts import rulings as RL  # noqa: E402
+from adaptive_apex.governance import git_env  # noqa: E402
 
 R24 = {
     "red": ["the old route, verbatim from 6aed8dc: YES anywhere queues, and the evidence regex runs across "
@@ -56,7 +69,8 @@ R24 = {
             "RULED retires without the ledger: a disposition citing an absent addendum hides a ruling (L1)",
             "an unreadable cell is dropped: a blank bracket leaves his queue silently (L1)",
             "a leading condition read as no: CL-128 leaves the watch (L1, L2)",
-            "rulings still open ignored: RULED (a); rulings (b)-(e) open retires the row (L1)"],
+            "rulings still open ignored: RULED (a); rulings (b)-(e) open retires the row (L1)",
+            "a quotation of Hussain read as the cell's claim: CL-105's RULED cell reads PROVISIONAL (L2, LS2)"],
     "green": ["ruling_cell, _retired_in_evidence and _fault_log_items as shipped in adaptive_apex/alerts/rulings.py"],
     "same_path": ("every leg runs one scorer over _fault_log_items and conditional_watch on a vault file; a plant "
                   "replaces exactly one of the shipped functions and nothing else"),
@@ -75,6 +89,29 @@ REAL_QUEUED = {"CL-11", "CL-14", "CL-22", "CL-23", "CL-30", "CL-34", "CL-39", "C
 REAL_WATCHED = {"CL-43", "CL-128"}
 REAL_OPEN_AT_LABEL = 2026_10_08
 LABELLED_THROUGH = 135      # the highest CL id issued when the table was labelled; later rows are UNLABELLED
+
+#: The label sets, APPEND-ONLY (CL-460). Each set's truth is a judgement of ONE text: the fault log at
+#: `vault_commit` (the vault's own git) and the ledger's addenda up to `ledger_max`. Its rows are every row
+#: OPEN at that commit with an id up to `through`. A row not named `queued` or `watched` is labelled none.
+LABEL_SETS = (
+    {"id": "LS1", "labelled_on": "2026-10-08", "by": "session -eb (the CL-132 fold, addendum 635)",
+     # the vault commit current when the GREEN record was written (5b3ff1e0, 12:49:42; vault 599d6ce,
+     # 12:48:51); every commit from 5d14146 to 3249595 gives the same 92 rows. ledger_max 642 is the newest
+     # heading at 5b3ff1e0, and its held set equals today's ledger cut at 642 (measured 2026-11-03: 562
+     # headings, identical)
+     "vault_commit": "599d6cea65464dd75ebfaeaefa2fc15382de0371", "ledger_max": 642, "through": LABELLED_THROUGH,
+     "queued": frozenset(REAL_QUEUED), "watched": frozenset(REAL_WATCHED),
+     "basis": "research/R-CL132-sitting-ruling-route.md section 4"},
+    {"id": "LS2", "labelled_on": "2026-11-03", "by": "a blind labeller (a subagent that read the row text and "
+     "the ledger only, never the reader or this gate), under the convention stated in the module",
+     # the vault HEAD at labelling; ledger_max 1031 was the newest heading. 102 rows OPEN
+     "vault_commit": "a4c59794d183389cdc2088d899b330e9d2731369", "ledger_max": 1031, "through": 497,
+     "queued": frozenset({"CL-22", "CL-50", "CL-52", "CL-59", "CL-62", "CL-76", "CL-97", "CL-106", "CL-221",
+                          "CL-286", "CL-341", "CL-361", "CL-362", "CL-385", "CL-401", "CL-489"}),
+     "watched": frozenset(),
+     "basis": "research/R-CL460-gate-label-drift.md section 4 (and the six rows where meaning differs from "
+              "the convention, recorded there and never scored)"},
+)
 
 
 # ------------------------------------------------------------------ L1 world --
@@ -172,24 +209,85 @@ def l1(seed: int, n: int, tmp: Path) -> dict:
 
 # ------------------------------------------------------------------ L2 real --
 
-def l2(vault: str, repo: str) -> dict:
-    """Scores ONLY the population the truth table was labelled over (CL-01..CL-135). A row logged later is
-    UNLABELLED — listed with the shipped reader's class, never scored. Until 2026-10-08's dated note under
-    addendum 635 every unknown OPEN row was scored as 'none', so the first owed ruling logged after the
-    labelling (CL-140, CL-143) read as a misroute of a reader that had routed it correctly."""
-    rows = RL.routing(vault)
-    truth, unlabelled = {}, {}
-    for r in rows:
-        if not r["open"]:
+def _routed(c: list) -> tuple:
+    """The cells the reader ROUTES a row on (evidence, why, Needs a ruling, open or not), as `RL._fault_rows`
+    splits them. A row whose tuple moved is a different text from the one its label judged."""
+    return (c[4], c[5], c[7], c[9].strip(" |").upper().startswith("OPEN"))
+
+
+def _cid(c: list) -> str:
+    return c[0].strip("| *")
+
+
+def pinned_sets(label_vault: str, repo: str, tmp: Path) -> list:
+    """Each label set's OWN inputs, written once under `tmp`: (id, vault dir, ledger dir, truth, routed
+    cells per labelled row). The fault log is read from the vault's git at the set's commit, and the ledger
+    is the addenda the record holds up to the set's `ledger_max` (append-only, so cutting today's at the
+    set's max IS the set's ledger: measured identical for LS1). A commit the vault cannot show reads
+    UNMEASURED with its reason. It is never skipped and never scored on the live log instead."""
+    held_now = RL._ledger_addenda(repo) or set()
+    out = []
+    for ls in LABEL_SETS:
+        r = subprocess.run(["git", "-C", label_vault, "show", f"{ls['vault_commit']}:05-build/open-items.md"],
+                           capture_output=True, env=git_env.scrubbed())       # CL-358: never an inherited GIT_DIR
+        if r.returncode != 0:
+            out.append({"id": ls["id"], "unmeasured": "the vault cannot show " + ls["vault_commit"][:12] + ": "
+                        + r.stderr.decode("utf-8", "replace").strip()[:160]})
             continue
-        if int(r["id"].split("-")[1]) > LABELLED_THROUGH:
-            unlabelled[r["id"]] = r["class"]
+        lines, truth, routed = [], {}, {}
+        for ln in r.stdout.decode("utf-8").splitlines(keepends=True):
+            if not ln.startswith("| **CL-"):
+                continue
+            c = [x.strip() for x in ln.split(" | ")]
+            if len(c) < 10:
+                continue
+            lines.append(ln)
+            cid = _cid(c)
+            if _routed(c)[3] and int(cid.split("-")[1]) <= ls["through"]:
+                truth[cid] = "queued" if cid in ls["queued"] else "watched" if cid in ls["watched"] else "none"
+                routed[cid] = _routed(c)
+        sub = tmp / f"pinned_{ls['id']}"
+        out.append({"id": ls["id"], "vault": write_vault(sub, lines),
+                    "repo": write_ledger(sub, {n for n in held_now if n <= ls["ledger_max"]}),
+                    "truth": truth, "routed": routed})
+    return out
+
+
+def l2(vault: str, repo: str, label_vault: str = None, tmp: Path = None, pins: list = None) -> dict:
+    """The REAL leg (CL-460): the shipped reader scored on every label set's PINNED inputs, never on the
+    live log. `vault` is the LIVE log, which is only LISTED: DRIFTED (a routed cell differs from the newest
+    set that labelled the row) and UNLABELLED (no set holds it), each with the shipped reader's class."""
+    if pins is None:
+        import tempfile
+        pins = pinned_sets(label_vault or RL.DEFAULT_VAULT, repo, tmp or Path(tempfile.mkdtemp(prefix="mc_cl132_")))
+    out = {"n": 0, "wrongly_asked": 0, "wrongly_hidden": 0, "watch_missed": 0, "examples": [], "sets": {},
+           "unmeasured": {}}
+    for p in pins:
+        if "unmeasured" in p:
+            out["unmeasured"][p["id"]] = p["unmeasured"]
             continue
-        truth[r["id"]] = ("queued" if r["id"] in REAL_QUEUED else "watched" if r["id"] in REAL_WATCHED else "none")
-    drifted = sorted((REAL_QUEUED | REAL_WATCHED) - set(truth))
-    out = score(vault, repo, truth)
-    out["drifted"] = drifted
-    out["unlabelled"] = dict(sorted(unlabelled.items(), key=lambda kv: int(kv[0].split("-")[1])))
+        s = score(p["vault"], p["repo"], p["truth"])
+        out["sets"][p["id"]] = s
+        for k in ("n", "wrongly_asked", "wrongly_hidden", "watch_missed"):
+            out[k] += s[k]
+        out["examples"] += [f"{p['id']}:{e}" for e in s["examples"]]
+    out["examples"] = out["examples"][:6]
+    newest = {}                                           # row id -> its routed cells in the NEWEST set
+    for p in pins:
+        newest.update(p.get("routed", {}))
+    drifted, unlabelled = {}, {}
+    for c in RL._fault_rows(vault):
+        cid = _cid(c)
+        if not _routed(c)[3]:
+            continue
+        cls = RL.ruling_cell(c[7])[0]
+        if cid not in newest:
+            unlabelled[cid] = cls
+        elif _routed(c) != newest[cid]:
+            drifted[cid] = cls
+    key = lambda kv: int(kv[0].split("-")[1])  # noqa: E731
+    out["drifted"] = dict(sorted(drifted.items(), key=key))
+    out["unlabelled"] = dict(sorted(unlabelled.items(), key=key))
     return out
 
 
@@ -253,6 +351,10 @@ PLANTS = {
     "unreadable_dropped":   {"ruling_cell": _cell_unreadable_dropped},
     "condition_read_as_no": {"ruling_cell": _cell_condition_as_no},
     "still_open_ignored":   {"_STILL_OPEN": re.compile(r"(?!x)x")},
+    # CL-460: CL-313's rule removed, so Hussain's quoted words are read as the cell's own claim. Only a
+    # label set holding a RULED cell whose quote carries "provisional" can see it: LS2's CL-105 (addendum
+    # 718). L1's grammar quotes nothing of the kind, which is why the sets are append-only
+    "quote_read_as_claim":  {"_QUOTED": re.compile(r"(?!x)x")},
 }
 
 
@@ -274,27 +376,36 @@ def main(argv=None) -> int:
     out = {"run_on": a.run_on, "seeds": seeds, "n_per_seed": a.n, "green": {}, "plants": {}}
 
     out["green"]["L1"] = {str(s): l1(s, a.n, tmp) for s in seeds}
-    out["green"]["L2"] = l2(a.vault, str(REPO))
+    pins = pinned_sets(a.vault, str(REPO), tmp)
+    out["green"]["L2"] = l2(a.vault, str(REPO), pins=pins)
+    out["label_sets"] = [{k: (sorted(v) if isinstance(v, frozenset) else v) for k, v in ls.items()}
+                         for ls in LABEL_SETS]
     green_ok = not any(_bad(r) for r in out["green"]["L1"].values()) and not _bad(out["green"]["L2"])
+    unmeasured = out["green"]["L2"]["unmeasured"]
 
     ran = 0
     for name, patch in PLANTS.items():
         with _with(**patch):
             r1 = {str(s): l1(s, a.n, tmp / name) for s in seeds}
-            r2 = l2(a.vault, str(REPO))
+            r2 = l2(a.vault, str(REPO), pins=pins)
         red = any(_bad(r) for r in r1.values()) or _bad(r2)
         out["plants"][name] = {"result": "RED" if red else "GREEN", "L1": r1, "L2": r2}
         ran += 1
     reds = sum(1 for p in out["plants"].values() if p["result"] == "RED")
     verdict = ("GREEN" if green_ok and reds == ran else "RED") + f" — {reds} of {ran} plants RED; shipped reader " + \
               ("clean on both legs" if green_ok else "MISROUTES")
+    if unmeasured and green_ok and reds == ran:          # CL-460: a set nobody could score is never GREEN
+        verdict = f"UNMEASURED — {reds} of {ran} plants RED; label set(s) {sorted(unmeasured)} could not be read"
     out["verdict"] = verdict
     from adaptive_apex.governance import gate_report  # F66 / CL-205: a re-run never replaces the record
     gate_report.write_record(json.dumps(out, indent=1, sort_keys=True), Path(a.artifact).resolve())
     g2 = out["green"]["L2"]
-    print(f"L2 real, shipped: n={g2['n']} asked-wrongly={g2['wrongly_asked']} hidden={g2['wrongly_hidden']} "
-          f"watch-missed={g2['watch_missed']} drifted={g2['drifted']}")
-    print(f"L2 unlabelled (logged after CL-{LABELLED_THROUGH}, listed, not scored): {g2['unlabelled']}")
+    for sid, s in g2["sets"].items():
+        print(f"L2 real {sid} (pinned), shipped: n={s['n']} asked-wrongly={s['wrongly_asked']} "
+              f"hidden={s['wrongly_hidden']} watch-missed={s['watch_missed']} {s['examples']}")
+    for sid, why in g2["unmeasured"].items():
+        print(f"L2 real {sid}: UNMEASURED - {why}")
+    print(f"L2 live, listed and never scored: drifted={g2['drifted']} unlabelled={g2['unlabelled']}")
     for s, r in out["green"]["L1"].items():
         print(f"L1 seed {s}, shipped: n={r['n']} asked-wrongly={r['wrongly_asked']} hidden={r['wrongly_hidden']} "
               f"watch-missed={r['watch_missed']}")
@@ -304,7 +415,7 @@ def main(argv=None) -> int:
               f"watch={l1s['watch_missed']} | L2 asked={p['L2']['wrongly_asked']} hidden={p['L2']['wrongly_hidden']} "
               f"watch={p['L2']['watch_missed']} {p['L2']['examples']}")
     print(verdict)
-    return 0 if verdict.startswith("GREEN") else 1
+    return 0 if verdict.startswith("GREEN") else 2 if verdict.startswith("UNMEASURED") else 1
 
 
 if __name__ == "__main__":

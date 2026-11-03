@@ -314,11 +314,15 @@ def validate(d: FaultDraft, *, repo: Path = REPO,
         out.append(Problem("OWNER_UNKNOWN",
                            f"Owner must lead with one of {sorted(OWNER_TOKENS)}"))
 
-    # Needs a ruling: `alerts/rulings.py` routes a row to Hussain on
-    # `"YES" in needs.upper()` — a substring. So the cell must LEAD with `no`
-    # or `**YES**`, and a `no` cell must not carry "yes" anywhere, or the
-    # sitting puts a ruling in front of him that the row says is not owed
-    # (measured: CL-43, "no for the record; **YES** later, if ...", is queued).
+    # Needs a ruling: ~~`alerts/rulings.py` routes a row to Hussain on
+    # `"YES" in needs.upper()` — a substring.~~ (struck 2026-11-03, CL-499:
+    # the sitting reads the cell by its STRUCTURE since CL-132, 2026-10-08.)
+    # The cell must LEAD with `no` or `**YES**`, and a `no` cell must not carry
+    # "yes": that is the one convention for writer and reader. A conditional
+    # ruling is written in a `no` cell as a ruling under a condition ("a ruling
+    # only if ..."), which `alerts/rulings.py` `ruling_cell` reads CONDITIONAL
+    # and WATCHES (CL-499; measured: CL-43's "no for the record; **YES**
+    # later, if ..." was queued by the old substring).
     nr = (d.needs_ruling or "").strip()
     if not (re.match(r"no\b", nr) or nr.startswith("**YES**")):
         out.append(Problem("RULING_CELL",
@@ -326,10 +330,10 @@ def validate(d: FaultDraft, *, repo: Path = REPO,
                            "the rulings sitting reads nothing else"))
     elif nr.startswith("no") and "YES" in nr.upper():
         out.append(Problem("RULING_AMBIGUOUS",
-                           "a `no` cell containing 'yes' is routed to the "
-                           "rulings sitting as OWED (`alerts/rulings.py`'s "
-                           "substring test) — say a conditional ruling without "
-                           "the word"))
+                           "a `no` cell containing 'yes' is read as an OWED "
+                           "ruling by `alerts/rulings.py` — write a conditional "
+                           "ruling as `no — ...; a ruling only if <trigger>`, "
+                           "which the sitting WATCHES (CL-499)"))
 
     # Evidence: R1, provenance at the moment of proposing — a date is the
     # least a reader needs to know when the figure was true

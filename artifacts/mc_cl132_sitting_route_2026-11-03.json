@@ -1,0 +1,751 @@
+{
+ "green": {
+  "L1": {
+   "11": {
+    "examples": [],
+    "n": 4000,
+    "watch_missed": 0,
+    "wrongly_asked": 0,
+    "wrongly_hidden": 0
+   },
+   "7": {
+    "examples": [],
+    "n": 4000,
+    "watch_missed": 0,
+    "wrongly_asked": 0,
+    "wrongly_hidden": 0
+   },
+   "739923": {
+    "examples": [],
+    "n": 4000,
+    "watch_missed": 0,
+    "wrongly_asked": 0,
+    "wrongly_hidden": 0
+   }
+  },
+  "L2": {
+   "drifted": {},
+   "examples": [],
+   "n": 194,
+   "sets": {
+    "LS1": {
+     "examples": [],
+     "n": 92,
+     "watch_missed": 0,
+     "wrongly_asked": 0,
+     "wrongly_hidden": 0
+    },
+    "LS2": {
+     "examples": [],
+     "n": 102,
+     "watch_missed": 0,
+     "wrongly_asked": 0,
+     "wrongly_hidden": 0
+    }
+   },
+   "unlabelled": {
+    "CL-289": "NOT_OWED",
+    "CL-292": "NOT_OWED"
+   },
+   "unmeasured": {},
+   "watch_missed": 0,
+   "wrongly_asked": 0,
+   "wrongly_hidden": 0
+  }
+ },
+ "label_sets": [
+  {
+   "basis": "research/R-CL132-sitting-ruling-route.md section 4",
+   "by": "session -eb (the CL-132 fold, addendum 635)",
+   "id": "LS1",
+   "labelled_on": "2026-10-08",
+   "ledger_max": 642,
+   "queued": [
+    "CL-105",
+    "CL-106",
+    "CL-11",
+    "CL-14",
+    "CL-22",
+    "CL-23",
+    "CL-30",
+    "CL-34",
+    "CL-39",
+    "CL-40",
+    "CL-41",
+    "CL-45",
+    "CL-48",
+    "CL-50",
+    "CL-51",
+    "CL-52",
+    "CL-59",
+    "CL-62",
+    "CL-72",
+    "CL-74",
+    "CL-75",
+    "CL-76",
+    "CL-94",
+    "CL-97"
+   ],
+   "through": 135,
+   "vault_commit": "599d6cea65464dd75ebfaeaefa2fc15382de0371",
+   "watched": [
+    "CL-128",
+    "CL-43"
+   ]
+  },
+  {
+   "basis": "research/R-CL460-gate-label-drift.md section 4 (and the six rows where meaning differs from the convention, recorded there and never scored)",
+   "by": "a blind labeller (a subagent that read the row text and the ledger only, never the reader or this gate), under the convention stated in the module",
+   "id": "LS2",
+   "labelled_on": "2026-11-03",
+   "ledger_max": 1031,
+   "queued": [
+    "CL-106",
+    "CL-22",
+    "CL-221",
+    "CL-286",
+    "CL-341",
+    "CL-361",
+    "CL-362",
+    "CL-385",
+    "CL-401",
+    "CL-489",
+    "CL-50",
+    "CL-52",
+    "CL-59",
+    "CL-62",
+    "CL-76",
+    "CL-97"
+   ],
+   "through": 497,
+   "vault_commit": "a4c59794d183389cdc2088d899b330e9d2731369",
+   "watched": []
+  }
+ ],
+ "n_per_seed": 4000,
+ "plants": {
+  "condition_read_as_no": {
+   "L1": {
+    "11": {
+     "examples": [
+      "CL-1013",
+      "CL-1024",
+      "CL-1025",
+      "CL-1026",
+      "CL-1033",
+      "CL-1040"
+     ],
+     "n": 4000,
+     "watch_missed": 1011,
+     "wrongly_asked": 0,
+     "wrongly_hidden": 0
+    },
+    "7": {
+     "examples": [
+      "CL-1000",
+      "CL-1011",
+      "CL-1017",
+      "CL-1018",
+      "CL-1020",
+      "CL-1021"
+     ],
+     "n": 4000,
+     "watch_missed": 985,
+     "wrongly_asked": 0,
+     "wrongly_hidden": 0
+    },
+    "739923": {
+     "examples": [
+      "CL-1001",
+      "CL-1002",
+      "CL-1009",
+      "CL-1012",
+      "CL-1014",
+      "CL-1017"
+     ],
+     "n": 4000,
+     "watch_missed": 1014,
+     "wrongly_asked": 0,
+     "wrongly_hidden": 0
+    }
+   },
+   "L2": {
+    "drifted": {},
+    "examples": [
+     "LS1:CL-128"
+    ],
+    "n": 194,
+    "sets": {
+     "LS1": {
+      "examples": [
+       "CL-128"
+      ],
+      "n": 92,
+      "watch_missed": 1,
+      "wrongly_asked": 0,
+      "wrongly_hidden": 0
+     },
+     "LS2": {
+      "examples": [],
+      "n": 102,
+      "watch_missed": 0,
+      "wrongly_asked": 0,
+      "wrongly_hidden": 0
+     }
+    },
+    "unlabelled": {
+     "CL-289": "NOT_OWED",
+     "CL-292": "NOT_OWED"
+    },
+    "unmeasured": {},
+    "watch_missed": 1,
+    "wrongly_asked": 0,
+    "wrongly_hidden": 0
+   },
+   "result": "RED"
+  },
+  "first_disposition": {
+   "L1": {
+    "11": {
+     "examples": [
+      "CL-1001",
+      "CL-1022",
+      "CL-1059",
+      "CL-1133",
+      "CL-1281",
+      "CL-1355"
+     ],
+     "n": 4000,
+     "watch_missed": 0,
+     "wrongly_asked": 69,
+     "wrongly_hidden": 57
+    },
+    "7": {
+     "examples": [
+      "CL-1111",
+      "CL-1112",
+      "CL-1202",
+      "CL-1234",
+      "CL-1342",
+      "CL-1364"
+     ],
+     "n": 4000,
+     "watch_missed": 0,
+     "wrongly_asked": 71,
+     "wrongly_hidden": 49
+    },
+    "739923": {
+     "examples": [
+      "CL-1039",
+      "CL-1299",
+      "CL-1330",
+      "CL-1496",
+      "CL-1570",
+      "CL-1777"
+     ],
+     "n": 4000,
+     "watch_missed": 0,
+     "wrongly_asked": 77,
+     "wrongly_hidden": 60
+    }
+   },
+   "L2": {
+    "drifted": {},
+    "examples": [],
+    "n": 194,
+    "sets": {
+     "LS1": {
+      "examples": [],
+      "n": 92,
+      "watch_missed": 0,
+      "wrongly_asked": 0,
+      "wrongly_hidden": 0
+     },
+     "LS2": {
+      "examples": [],
+      "n": 102,
+      "watch_missed": 0,
+      "wrongly_asked": 0,
+      "wrongly_hidden": 0
+     }
+    },
+    "unlabelled": {
+     "CL-289": "NOT_OWED",
+     "CL-292": "NOT_OWED"
+    },
+    "unmeasured": {},
+    "watch_missed": 0,
+    "wrongly_asked": 0,
+    "wrongly_hidden": 0
+   },
+   "result": "RED"
+  },
+  "old_substring_route": {
+   "L1": {
+    "11": {
+     "examples": [
+      "CL-1001",
+      "CL-1022",
+      "CL-1024",
+      "CL-1032",
+      "CL-1040",
+      "CL-1041"
+     ],
+     "n": 4000,
+     "watch_missed": 0,
+     "wrongly_asked": 722,
+     "wrongly_hidden": 1204
+    },
+    "7": {
+     "examples": [
+      "CL-1003",
+      "CL-1005",
+      "CL-1013",
+      "CL-1025",
+      "CL-1028",
+      "CL-1036"
+     ],
+     "n": 4000,
+     "watch_missed": 0,
+     "wrongly_asked": 737,
+     "wrongly_hidden": 1263
+    },
+    "739923": {
+     "examples": [
+      "CL-1002",
+      "CL-1007",
+      "CL-1013",
+      "CL-1018",
+      "CL-1023",
+      "CL-1024"
+     ],
+     "n": 4000,
+     "watch_missed": 0,
+     "wrongly_asked": 734,
+     "wrongly_hidden": 1220
+    }
+   },
+   "L2": {
+    "drifted": {},
+    "examples": [
+     "LS1:CL-18",
+     "LS1:CL-32",
+     "LS1:CL-35",
+     "LS1:CL-42",
+     "LS1:CL-43",
+     "LS1:CL-44"
+    ],
+    "n": 194,
+    "sets": {
+     "LS1": {
+      "examples": [
+       "CL-18",
+       "CL-32",
+       "CL-35",
+       "CL-42",
+       "CL-43",
+       "CL-44"
+      ],
+      "n": 92,
+      "watch_missed": 0,
+      "wrongly_asked": 6,
+      "wrongly_hidden": 1
+     },
+     "LS2": {
+      "examples": [
+       "CL-105",
+       "CL-246",
+       "CL-247",
+       "CL-364",
+       "CL-381",
+       "CL-421"
+      ],
+      "n": 102,
+      "watch_missed": 0,
+      "wrongly_asked": 14,
+      "wrongly_hidden": 2
+     }
+    },
+    "unlabelled": {
+     "CL-289": "NOT_OWED",
+     "CL-292": "NOT_OWED"
+    },
+    "unmeasured": {},
+    "watch_missed": 0,
+    "wrongly_asked": 20,
+    "wrongly_hidden": 3
+   },
+   "result": "RED"
+  },
+  "quote_read_as_claim": {
+   "L1": {
+    "11": {
+     "examples": [],
+     "n": 4000,
+     "watch_missed": 0,
+     "wrongly_asked": 0,
+     "wrongly_hidden": 0
+    },
+    "7": {
+     "examples": [],
+     "n": 4000,
+     "watch_missed": 0,
+     "wrongly_asked": 0,
+     "wrongly_hidden": 0
+    },
+    "739923": {
+     "examples": [],
+     "n": 4000,
+     "watch_missed": 0,
+     "wrongly_asked": 0,
+     "wrongly_hidden": 0
+    }
+   },
+   "L2": {
+    "drifted": {},
+    "examples": [
+     "LS2:CL-105"
+    ],
+    "n": 194,
+    "sets": {
+     "LS1": {
+      "examples": [],
+      "n": 92,
+      "watch_missed": 0,
+      "wrongly_asked": 0,
+      "wrongly_hidden": 0
+     },
+     "LS2": {
+      "examples": [
+       "CL-105"
+      ],
+      "n": 102,
+      "watch_missed": 0,
+      "wrongly_asked": 1,
+      "wrongly_hidden": 0
+     }
+    },
+    "unlabelled": {
+     "CL-289": "NOT_OWED",
+     "CL-292": "NOT_OWED"
+    },
+    "unmeasured": {},
+    "watch_missed": 0,
+    "wrongly_asked": 1,
+    "wrongly_hidden": 0
+   },
+   "result": "RED"
+  },
+  "ruled_without_ledger": {
+   "L1": {
+    "11": {
+     "examples": [
+      "CL-1003",
+      "CL-1011",
+      "CL-1034",
+      "CL-1047",
+      "CL-1064",
+      "CL-1099"
+     ],
+     "n": 4000,
+     "watch_missed": 0,
+     "wrongly_asked": 0,
+     "wrongly_hidden": 145
+    },
+    "7": {
+     "examples": [
+      "CL-1007",
+      "CL-1019",
+      "CL-1029",
+      "CL-1072",
+      "CL-1084",
+      "CL-1100"
+     ],
+     "n": 4000,
+     "watch_missed": 0,
+     "wrongly_asked": 0,
+     "wrongly_hidden": 142
+    },
+    "739923": {
+     "examples": [
+      "CL-1084",
+      "CL-1086",
+      "CL-1095",
+      "CL-1114",
+      "CL-1128",
+      "CL-1138"
+     ],
+     "n": 4000,
+     "watch_missed": 0,
+     "wrongly_asked": 0,
+     "wrongly_hidden": 153
+    }
+   },
+   "L2": {
+    "drifted": {},
+    "examples": [],
+    "n": 194,
+    "sets": {
+     "LS1": {
+      "examples": [],
+      "n": 92,
+      "watch_missed": 0,
+      "wrongly_asked": 0,
+      "wrongly_hidden": 0
+     },
+     "LS2": {
+      "examples": [],
+      "n": 102,
+      "watch_missed": 0,
+      "wrongly_asked": 0,
+      "wrongly_hidden": 0
+     }
+    },
+    "unlabelled": {
+     "CL-289": "NOT_OWED",
+     "CL-292": "NOT_OWED"
+    },
+    "unmeasured": {},
+    "watch_missed": 0,
+    "wrongly_asked": 0,
+    "wrongly_hidden": 0
+   },
+   "result": "RED"
+  },
+  "still_open_ignored": {
+   "L1": {
+    "11": {
+     "examples": [
+      "CL-1016",
+      "CL-1017",
+      "CL-1078",
+      "CL-1098",
+      "CL-1115",
+      "CL-1131"
+     ],
+     "n": 4000,
+     "watch_missed": 0,
+     "wrongly_asked": 0,
+     "wrongly_hidden": 144
+    },
+    "7": {
+     "examples": [
+      "CL-1034",
+      "CL-1042",
+      "CL-1057",
+      "CL-1059",
+      "CL-1074",
+      "CL-1113"
+     ],
+     "n": 4000,
+     "watch_missed": 0,
+     "wrongly_asked": 0,
+     "wrongly_hidden": 125
+    },
+    "739923": {
+     "examples": [
+      "CL-1099",
+      "CL-1103",
+      "CL-1118",
+      "CL-1126",
+      "CL-1145",
+      "CL-1146"
+     ],
+     "n": 4000,
+     "watch_missed": 0,
+     "wrongly_asked": 0,
+     "wrongly_hidden": 141
+    }
+   },
+   "L2": {
+    "drifted": {},
+    "examples": [],
+    "n": 194,
+    "sets": {
+     "LS1": {
+      "examples": [],
+      "n": 92,
+      "watch_missed": 0,
+      "wrongly_asked": 0,
+      "wrongly_hidden": 0
+     },
+     "LS2": {
+      "examples": [],
+      "n": 102,
+      "watch_missed": 0,
+      "wrongly_asked": 0,
+      "wrongly_hidden": 0
+     }
+    },
+    "unlabelled": {
+     "CL-289": "NOT_OWED",
+     "CL-292": "NOT_OWED"
+    },
+    "unmeasured": {},
+    "watch_missed": 0,
+    "wrongly_asked": 0,
+    "wrongly_hidden": 0
+   },
+   "result": "RED"
+  },
+  "struck_read_as_live": {
+   "L1": {
+    "11": {
+     "examples": [
+      "CL-1012",
+      "CL-1050",
+      "CL-1084",
+      "CL-1107",
+      "CL-1132",
+      "CL-1145"
+     ],
+     "n": 4000,
+     "watch_missed": 0,
+     "wrongly_asked": 89,
+     "wrongly_hidden": 0
+    },
+    "7": {
+     "examples": [
+      "CL-1058",
+      "CL-1070",
+      "CL-1106",
+      "CL-1123",
+      "CL-1158",
+      "CL-1175"
+     ],
+     "n": 4000,
+     "watch_missed": 0,
+     "wrongly_asked": 107,
+     "wrongly_hidden": 0
+    },
+    "739923": {
+     "examples": [
+      "CL-1013",
+      "CL-1028",
+      "CL-1041",
+      "CL-1049",
+      "CL-1054",
+      "CL-1082"
+     ],
+     "n": 4000,
+     "watch_missed": 0,
+     "wrongly_asked": 87,
+     "wrongly_hidden": 0
+    }
+   },
+   "L2": {
+    "drifted": {},
+    "examples": [],
+    "n": 194,
+    "sets": {
+     "LS1": {
+      "examples": [],
+      "n": 92,
+      "watch_missed": 0,
+      "wrongly_asked": 0,
+      "wrongly_hidden": 0
+     },
+     "LS2": {
+      "examples": [],
+      "n": 102,
+      "watch_missed": 0,
+      "wrongly_asked": 0,
+      "wrongly_hidden": 0
+     }
+    },
+    "unlabelled": {
+     "CL-289": "NOT_OWED",
+     "CL-292": "NOT_OWED"
+    },
+    "unmeasured": {},
+    "watch_missed": 0,
+    "wrongly_asked": 0,
+    "wrongly_hidden": 0
+   },
+   "result": "RED"
+  },
+  "unreadable_dropped": {
+   "L1": {
+    "11": {
+     "examples": [
+      "CL-1000",
+      "CL-1004",
+      "CL-1007",
+      "CL-1010",
+      "CL-1015",
+      "CL-1018"
+     ],
+     "n": 4000,
+     "watch_missed": 0,
+     "wrongly_asked": 0,
+     "wrongly_hidden": 971
+    },
+    "7": {
+     "examples": [
+      "CL-1002",
+      "CL-1008",
+      "CL-1010",
+      "CL-1012",
+      "CL-1014",
+      "CL-1015"
+     ],
+     "n": 4000,
+     "watch_missed": 0,
+     "wrongly_asked": 0,
+     "wrongly_hidden": 1043
+    },
+    "739923": {
+     "examples": [
+      "CL-1003",
+      "CL-1004",
+      "CL-1008",
+      "CL-1011",
+      "CL-1020",
+      "CL-1021"
+     ],
+     "n": 4000,
+     "watch_missed": 0,
+     "wrongly_asked": 0,
+     "wrongly_hidden": 973
+    }
+   },
+   "L2": {
+    "drifted": {},
+    "examples": [],
+    "n": 194,
+    "sets": {
+     "LS1": {
+      "examples": [],
+      "n": 92,
+      "watch_missed": 0,
+      "wrongly_asked": 0,
+      "wrongly_hidden": 0
+     },
+     "LS2": {
+      "examples": [],
+      "n": 102,
+      "watch_missed": 0,
+      "wrongly_asked": 0,
+      "wrongly_hidden": 0
+     }
+    },
+    "unlabelled": {
+     "CL-289": "NOT_OWED",
+     "CL-292": "NOT_OWED"
+    },
+    "unmeasured": {},
+    "watch_missed": 0,
+    "wrongly_asked": 0,
+    "wrongly_hidden": 0
+   },
+   "result": "RED"
+  }
+ },
+ "run_on": "2026-11-03",
+ "seeds": [
+  7,
+  11,
+  739923
+ ],
+ "verdict": "GREEN \u2014 8 of 8 plants RED; shipped reader clean on both legs"
+}

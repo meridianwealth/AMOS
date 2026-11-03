@@ -162,6 +162,20 @@ _STILL_OPEN = re.compile(r"(?:\b(?:rulings?|still|remains?)|\([a-z]\)\s*[–-]\s
 #: read PROVISIONAL, and the writer refused to record the ruling that settles provisionals' route)
 _QUOTED = re.compile(r'"[^"\n]{0,600}"|“[^”\n]{0,600}”')
 
+#: CL-499 (2026-11-03): the F27 door refuses a `no` cell that carries yes, and its refusal told the writer to
+#: "say a conditional ruling without the word". The reader watched a `no` cell's conditional only when its
+#: clause carried yes, so a conditional written the door's way ("no - ...; a ruling only if the fix is a
+#: different budget", CL-423) read NOT_OWED and the watch was empty by construction. A clause naming a
+#: ruling (or his call or decision) under a condition word is CONDITIONAL, a hypothetical mention in
+#: ConText's sense (Harkema et al. 2009), unless its own words negate the ruling (NegEx's pre-negation:
+#: "not a ruling", "no ruling", "needs none"). Measured on all 493 rows: exactly CL-49, CL-161 and CL-423,
+#: and none of the "not a ruling" cells (research/R-CL498-500-ruling-record-gaps.md)
+_RULING_MENTION = re.compile(
+    r"\b(?:a|his|its own|hussain's|the owner's)\s+(?:\w+\s+){0,2}?(?:ruling|call|decision)\b"
+    r"|\bwants? a ruling\b|\bthat is a ruling\b|\bis (?:his|hussain's) to rule\b", re.I)
+_RULING_NEGATED = re.compile(
+    r"\b(?:not|no|never|without)\s+(?:\w+\s+){0,2}?(?:ruling|call|decision)\b|\bneeds? none\b", re.I)
+
 
 def ruling_cell(cell: str) -> Tuple[str, str]:
     """(class, the clause that decided it) for one `Needs a ruling` cell — see the block above."""
@@ -181,6 +195,9 @@ def ruling_cell(cell: str) -> Tuple[str, str]:
         for clause in re.split(r"[;.]", head):
             if re.search(r"\byes\b", clause, re.I):
                 return (CONDITIONAL if _CONDITION.search(clause) else OWED), clean(clause, 200)
+        for clause in re.split(r"[;.]", head):              # CL-499: the door's own form, watched
+            if _RULING_MENTION.search(clause) and _CONDITION.search(clause) and not _RULING_NEGATED.search(clause):
+                return CONDITIONAL, clean(clause, 200)
         return NOT_OWED, clean(lead, 200)
     if _LEAD_CONDITION.match(lead):
         return CONDITIONAL, clean(lead, 200)
@@ -243,6 +260,43 @@ def ledger_contradictions(repo: str, vault: Optional[str] = None) -> List[dict]:
                 continue
             out.append({"id": r["id"], "cell": r["class"], "addendum": lr.addendum,
                         "segment": clean(lr.segment, 160), "quote": clean(lr.quote, 80)})
+    return out
+
+
+STANDING_RULED, DEFERRED_RECORDED_WHOLE = "STANDING_RULED", "DEFERRED_RECORDED_WHOLE"
+
+
+def record_gaps(repo: str, vault: Optional[str] = None) -> List[dict]:
+    """OPEN fault rows whose ruling cell and the ledger disagree in the two shapes `ledger_contradictions`
+    cannot see (CL-498, CL-500). REPORT-ONLY, and nothing here changes `queue`:
+    - STANDING_RULED: the cell is asked (OWED, PROVISIONAL or UNREADABLE) while a RULINGS sentence says the
+      row's question STANDS as ruled, or was ruled on an earlier date. That is an R2 re-ask, but the
+      sentence carries no fresh quote of his, so the cell is recorded by the record route, never retired
+      here (CL-62: addenda 588 and 768, ruled 2026-08-14);
+    - DEFERRED_RECORDED_WHOLE: the cell reads RULED citing an addendum whose RULINGS sentence, naming the
+      row, defers part of the decision back to him. A ruling owed later is then on no list (CL-246:
+      addendum 1006, "the fake and catch bars set by him after reading it").
+    Both owners are named (R4 clause (a)); a session resolves each by the record route
+    (`tools/record_ruling.py`, `--still-open` for a deferral)."""
+    from adaptive_apex.governance.ruling_record import standing_rulings, deferred_rulings
+    path = os.path.join(repo, "MILESTONE_LEDGER.md")
+    if not os.path.exists(path):
+        return []
+    text = open(path, encoding="utf-8", errors="replace").read()
+    standing, deferred = standing_rulings(text), deferred_rulings(text)
+    out = []
+    for r in routing(vault):
+        if not r["open"]:
+            continue
+        if r["class"] in QUEUED_CLASSES and r["id"] in standing:
+            n, sent = standing[r["id"]]
+            out.append({"id": r["id"], "kind": STANDING_RULED, "cell": r["class"], "addendum": n,
+                        "sentence": clean(sent, 200)})
+        if r["class"] == RULED and r["id"] in deferred:
+            n, sent = deferred[r["id"]]
+            if re.search(rf"\baddend(?:um|a)\s+{int(n)}\b", r["clause"], re.I):
+                out.append({"id": r["id"], "kind": DEFERRED_RECORDED_WHOLE, "cell": r["class"], "addendum": n,
+                            "sentence": clean(sent, 200)})
     return out
 
 

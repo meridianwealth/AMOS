@@ -1,0 +1,458 @@
+{
+ "green": {
+  "L1": {
+   "11": {
+    "deferred_extra": 0,
+    "deferred_missed": 0,
+    "examples": [],
+    "n": 2000,
+    "standing_extra": 0,
+    "standing_missed": 0,
+    "watch_extra": 0,
+    "watch_missed": 0
+   },
+   "7": {
+    "deferred_extra": 0,
+    "deferred_missed": 0,
+    "examples": [],
+    "n": 2000,
+    "standing_extra": 0,
+    "standing_missed": 0,
+    "watch_extra": 0,
+    "watch_missed": 0
+   },
+   "739923": {
+    "deferred_extra": 0,
+    "deferred_missed": 0,
+    "examples": [],
+    "n": 2000,
+    "standing_extra": 0,
+    "standing_missed": 0,
+    "watch_extra": 0,
+    "watch_missed": 0
+   }
+  },
+  "L2": {
+   "deferred_extra": 0,
+   "deferred_missed": 0,
+   "examples": [],
+   "n": 102,
+   "standing_extra": 0,
+   "standing_missed": 0,
+   "watch_extra": 0,
+   "watch_missed": 0
+  }
+ },
+ "n_per_seed": 2000,
+ "plants": {
+  "cite_check_dropped": {
+   "L1": {
+    "11": {
+     "deferred_extra": 181,
+     "deferred_missed": 0,
+     "examples": [
+      "CL-1000",
+      "CL-1001",
+      "CL-1006",
+      "CL-1011",
+      "CL-1016",
+      "CL-1017"
+     ],
+     "n": 2000,
+     "standing_extra": 0,
+     "standing_missed": 0,
+     "watch_extra": 0,
+     "watch_missed": 0
+    },
+    "7": {
+     "deferred_extra": 182,
+     "deferred_missed": 0,
+     "examples": [
+      "CL-1035",
+      "CL-1040",
+      "CL-1041",
+      "CL-1055",
+      "CL-1057",
+      "CL-1062"
+     ],
+     "n": 2000,
+     "standing_extra": 0,
+     "standing_missed": 0,
+     "watch_extra": 0,
+     "watch_missed": 0
+    },
+    "739923": {
+     "deferred_extra": 188,
+     "deferred_missed": 0,
+     "examples": [
+      "CL-1012",
+      "CL-1017",
+      "CL-1024",
+      "CL-1036",
+      "CL-1077",
+      "CL-1091"
+     ],
+     "n": 2000,
+     "standing_extra": 0,
+     "standing_missed": 0,
+     "watch_extra": 0,
+     "watch_missed": 0
+    }
+   },
+   "L2": {
+    "deferred_extra": 0,
+    "deferred_missed": 0,
+    "examples": [],
+    "n": 102,
+    "standing_extra": 0,
+    "standing_missed": 0,
+    "watch_extra": 0,
+    "watch_missed": 0
+   },
+   "result": "RED"
+  },
+  "cl499_rule_removed": {
+   "L1": {
+    "11": {
+     "deferred_extra": 0,
+     "deferred_missed": 0,
+     "examples": [
+      "CL-1010",
+      "CL-1013",
+      "CL-1014",
+      "CL-1020",
+      "CL-1024",
+      "CL-1028"
+     ],
+     "n": 2000,
+     "standing_extra": 0,
+     "standing_missed": 0,
+     "watch_extra": 0,
+     "watch_missed": 378
+    },
+    "7": {
+     "deferred_extra": 0,
+     "deferred_missed": 0,
+     "examples": [
+      "CL-1003",
+      "CL-1005",
+      "CL-1007",
+      "CL-1008",
+      "CL-1011",
+      "CL-1012"
+     ],
+     "n": 2000,
+     "standing_extra": 0,
+     "standing_missed": 0,
+     "watch_extra": 0,
+     "watch_missed": 371
+    },
+    "739923": {
+     "deferred_extra": 0,
+     "deferred_missed": 0,
+     "examples": [
+      "CL-1000",
+      "CL-1003",
+      "CL-1009",
+      "CL-1010",
+      "CL-1014",
+      "CL-1020"
+     ],
+     "n": 2000,
+     "standing_extra": 0,
+     "standing_missed": 0,
+     "watch_extra": 0,
+     "watch_missed": 380
+    }
+   },
+   "L2": {
+    "deferred_extra": 0,
+    "deferred_missed": 0,
+    "examples": [
+     "CL-423"
+    ],
+    "n": 102,
+    "standing_extra": 0,
+    "standing_missed": 0,
+    "watch_extra": 0,
+    "watch_missed": 1
+   },
+   "result": "RED"
+  },
+  "deferral_removed": {
+   "L1": {
+    "11": {
+     "deferred_extra": 0,
+     "deferred_missed": 185,
+     "examples": [
+      "CL-1025",
+      "CL-1043",
+      "CL-1045",
+      "CL-1078",
+      "CL-1109",
+      "CL-1112"
+     ],
+     "n": 2000,
+     "standing_extra": 0,
+     "standing_missed": 0,
+     "watch_extra": 0,
+     "watch_missed": 0
+    },
+    "7": {
+     "deferred_extra": 0,
+     "deferred_missed": 191,
+     "examples": [
+      "CL-1000",
+      "CL-1033",
+      "CL-1052",
+      "CL-1053",
+      "CL-1065",
+      "CL-1080"
+     ],
+     "n": 2000,
+     "standing_extra": 0,
+     "standing_missed": 0,
+     "watch_extra": 0,
+     "watch_missed": 0
+    },
+    "739923": {
+     "deferred_extra": 0,
+     "deferred_missed": 176,
+     "examples": [
+      "CL-1001",
+      "CL-1025",
+      "CL-1029",
+      "CL-1039",
+      "CL-1040",
+      "CL-1052"
+     ],
+     "n": 2000,
+     "standing_extra": 0,
+     "standing_missed": 0,
+     "watch_extra": 0,
+     "watch_missed": 0
+    }
+   },
+   "L2": {
+    "deferred_extra": 0,
+    "deferred_missed": 1,
+    "examples": [
+     "CL-246"
+    ],
+    "n": 102,
+    "standing_extra": 0,
+    "standing_missed": 0,
+    "watch_extra": 0,
+    "watch_missed": 0
+   },
+   "result": "RED"
+  },
+  "ledger_negation_ignored": {
+   "L1": {
+    "11": {
+     "deferred_extra": 0,
+     "deferred_missed": 0,
+     "examples": [
+      "CL-1004",
+      "CL-1012",
+      "CL-1029",
+      "CL-1060",
+      "CL-1064",
+      "CL-1066"
+     ],
+     "n": 2000,
+     "standing_extra": 185,
+     "standing_missed": 0,
+     "watch_extra": 0,
+     "watch_missed": 0
+    },
+    "7": {
+     "deferred_extra": 0,
+     "deferred_missed": 0,
+     "examples": [
+      "CL-1006",
+      "CL-1020",
+      "CL-1025",
+      "CL-1026",
+      "CL-1031",
+      "CL-1034"
+     ],
+     "n": 2000,
+     "standing_extra": 174,
+     "standing_missed": 0,
+     "watch_extra": 0,
+     "watch_missed": 0
+    },
+    "739923": {
+     "deferred_extra": 0,
+     "deferred_missed": 0,
+     "examples": [
+      "CL-1004",
+      "CL-1005",
+      "CL-1006",
+      "CL-1013",
+      "CL-1049",
+      "CL-1070"
+     ],
+     "n": 2000,
+     "standing_extra": 182,
+     "standing_missed": 0,
+     "watch_extra": 0,
+     "watch_missed": 0
+    }
+   },
+   "L2": {
+    "deferred_extra": 0,
+    "deferred_missed": 0,
+    "examples": [],
+    "n": 102,
+    "standing_extra": 0,
+    "standing_missed": 0,
+    "watch_extra": 0,
+    "watch_missed": 0
+   },
+   "result": "RED"
+  },
+  "negation_guard_removed": {
+   "L1": {
+    "11": {
+     "deferred_extra": 0,
+     "deferred_missed": 0,
+     "examples": [
+      "CL-1019",
+      "CL-1036",
+      "CL-1059",
+      "CL-1077",
+      "CL-1094",
+      "CL-1160"
+     ],
+     "n": 2000,
+     "standing_extra": 0,
+     "standing_missed": 0,
+     "watch_extra": 87,
+     "watch_missed": 0
+    },
+    "7": {
+     "deferred_extra": 0,
+     "deferred_missed": 0,
+     "examples": [
+      "CL-1014",
+      "CL-1032",
+      "CL-1070",
+      "CL-1138",
+      "CL-1139",
+      "CL-1143"
+     ],
+     "n": 2000,
+     "standing_extra": 0,
+     "standing_missed": 0,
+     "watch_extra": 88,
+     "watch_missed": 0
+    },
+    "739923": {
+     "deferred_extra": 0,
+     "deferred_missed": 0,
+     "examples": [
+      "CL-1022",
+      "CL-1023",
+      "CL-1045",
+      "CL-1053",
+      "CL-1061",
+      "CL-1074"
+     ],
+     "n": 2000,
+     "standing_extra": 0,
+     "standing_missed": 0,
+     "watch_extra": 86,
+     "watch_missed": 0
+    }
+   },
+   "L2": {
+    "deferred_extra": 0,
+    "deferred_missed": 0,
+    "examples": [],
+    "n": 102,
+    "standing_extra": 0,
+    "standing_missed": 0,
+    "watch_extra": 0,
+    "watch_missed": 0
+   },
+   "result": "RED"
+  },
+  "standing_removed": {
+   "L1": {
+    "11": {
+     "deferred_extra": 0,
+     "deferred_missed": 0,
+     "examples": [
+      "CL-1008",
+      "CL-1018",
+      "CL-1023",
+      "CL-1026",
+      "CL-1052",
+      "CL-1092"
+     ],
+     "n": 2000,
+     "standing_extra": 0,
+     "standing_missed": 193,
+     "watch_extra": 0,
+     "watch_missed": 0
+    },
+    "7": {
+     "deferred_extra": 0,
+     "deferred_missed": 0,
+     "examples": [
+      "CL-1004",
+      "CL-1022",
+      "CL-1029",
+      "CL-1039",
+      "CL-1044",
+      "CL-1050"
+     ],
+     "n": 2000,
+     "standing_extra": 0,
+     "standing_missed": 181,
+     "watch_extra": 0,
+     "watch_missed": 0
+    },
+    "739923": {
+     "deferred_extra": 0,
+     "deferred_missed": 0,
+     "examples": [
+      "CL-1015",
+      "CL-1016",
+      "CL-1018",
+      "CL-1032",
+      "CL-1035",
+      "CL-1037"
+     ],
+     "n": 2000,
+     "standing_extra": 0,
+     "standing_missed": 184,
+     "watch_extra": 0,
+     "watch_missed": 0
+    }
+   },
+   "L2": {
+    "deferred_extra": 0,
+    "deferred_missed": 0,
+    "examples": [
+     "CL-62"
+    ],
+    "n": 102,
+    "standing_extra": 0,
+    "standing_missed": 1,
+    "watch_extra": 0,
+    "watch_missed": 0
+   },
+   "result": "RED"
+  }
+ },
+ "run_on": "2026-11-03",
+ "seeds": [
+  7,
+  11,
+  739923
+ ],
+ "verdict": "GREEN \u2014 6 of 6 plants RED; shipped readers clean on both legs"
+}

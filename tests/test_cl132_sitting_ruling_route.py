@@ -183,12 +183,111 @@ def test_the_conditional_watch_check_still_catches_a_watched_cl34(tmp_path):
     assert re.search(r"\bCL-34\b", _watch_block(noise)) is None
 
 
-def test_the_gate_lists_a_row_logged_after_its_labelling_and_never_scores_it(tmp_path):
+def test_the_gate_lists_a_row_logged_after_its_labelling_and_never_scores_it(tmp_path, monkeypatch):
     """The real leg's truth table covers CL-01..CL-135. A later OWED row (CL-140's shape) must read
-    UNLABELLED, not as a misroute of a reader that routed it correctly (dated note under addendum 635)."""
+    UNLABELLED, not as a misroute of a reader that routed it correctly (dated note under addendum 635).
+    ~~out["n"] == 1~~ - since CL-460 (2026-11-03) the leg scores each label set on its OWN pinned inputs,
+    so its n is the set's and no row of the live log is scored; the claim is unchanged."""
+    G = _gate()
+    sets = _pin(monkeypatch, tmp_path, [_row("CL-11", "**YES** — the gap raise")], queued={"CL-11"})
+    vault = _vault(tmp_path, [_row("CL-11", "**YES** — the gap raise"), _row("CL-200", "**YES** — a later ruling")])
+    out = G.l2(vault, _repo(tmp_path), label_vault=sets, tmp=tmp_path / "pins")
+    assert out["unlabelled"] == {"CL-200": RL.OWED}
+    assert out["wrongly_asked"] == 0 and out["n"] == 1 and out["drifted"] == {}
+
+
+# ------------------------------------------------- CL-460: the label sets are pinned --
+
+def _gate():
     sys.path.insert(0, str(REPO / "scripts"))
     import mc_cl132_sitting_route as G
-    vault = _vault(tmp_path, [_row("CL-11", "**YES** — the gap raise"), _row("CL-200", "**YES** — a later ruling")])
-    out = G.l2(vault, _repo(tmp_path))
-    assert out["unlabelled"] == {"CL-200": RL.OWED}
-    assert out["wrongly_asked"] == 0 and out["n"] == 1
+    return G
+
+
+def _git(cwd, *args):
+    from adaptive_apex.governance import git_env
+    return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "core.autocrlf=false",
+                           "-c", "commit.gpgsign=false", *args], cwd=str(cwd), check=True, capture_output=True,
+                          text=True, env=git_env.scratch_env(cwd)).stdout
+
+
+def _pin(monkeypatch, tmp_path, rows, queued=(), watched=(), ledger_max=600, through=135):
+    """A scratch vault repository holding `rows` in one commit, and LABEL_SETS replaced by ONE set pinned
+    to it. Returns the scratch vault's path, the label vault the gate reads its sets from."""
+    G = _gate()
+    lv = tmp_path / "label_vault"
+    (lv / "05-build").mkdir(parents=True)
+    (lv / "05-build" / "open-items.md").write_text(HEADER + "".join(rows), encoding="utf-8")
+    _git(lv, "init", "-q")
+    _git(lv, "add", "05-build/open-items.md")
+    _git(lv, "commit", "-q", "-m", "label")
+    sha = _git(lv, "rev-parse", "HEAD").strip()
+    monkeypatch.setattr(G, "LABEL_SETS", ({"id": "T1", "vault_commit": sha, "ledger_max": ledger_max,
+                                           "through": through, "queued": frozenset(queued),
+                                           "watched": frozenset(watched)},))
+    return str(lv)
+
+
+def test_a_ruling_recorded_after_the_labelling_never_reads_as_a_misroute(tmp_path, monkeypatch):
+    """CL-460's own failure: CL-105 was labelled queued on 2026-10-08, Hussain ruled it (addendum 718), and
+    the writer recorded RULED in its cell. Scored on the live log, the correct reader read as HIDING an
+    owed ruling. Pinned, the label is scored on the text it judged, and the live change is LISTED."""
+    from adaptive_apex.governance import ruling_record as RR
+    G = _gate()
+    cell = "**YES** — whether provisionals enter the sitting"
+    sets = _pin(monkeypatch, tmp_path, [_row("CL-105", cell)], queued={"CL-105"})
+    ruled = RR.build_cell(cell, addendum=581, quote="okay so provisional rulings ... write it off",
+                          on="2026-10-15", by="adaptive-apex-oneclick-prod-07")
+    live, repo = _vault(tmp_path, [_row("CL-105", ruled)]), _repo(tmp_path)
+    out = G.l2(live, repo, label_vault=sets, tmp=tmp_path / "pins")
+    assert (out["n"], out["wrongly_asked"], out["wrongly_hidden"], out["watch_missed"]) == (1, 0, 0, 0)
+    assert out["drifted"] == {"CL-105": RL.RULED}
+    # the twin: the gate as it stood scores the live log against the frozen label and reads a misroute
+    truth = {"CL-105": "queued"}
+    assert G.score(live, repo, truth)["wrongly_hidden"] == 1
+
+
+def test_the_pinned_leg_still_catches_a_reader_that_misroutes_its_own_inputs(tmp_path, monkeypatch):
+    """Pinning must not blind the leg: the old substring route, run on the pinned text, still asks a
+    ruling the cell says is not owed (CL-43's shape) and still misses the watched one."""
+    G = _gate()
+    sets = _pin(monkeypatch, tmp_path, [_row("CL-43", CL43), _row("CL-128", CL128)], watched={"CL-43", "CL-128"})
+    vault, repo = _vault(tmp_path, []), _repo(tmp_path)
+    clean = G.l2(vault, repo, label_vault=sets, tmp=tmp_path / "pins")
+    assert clean["n"] == 2 and not G._bad(clean)
+    with G._with(**G.PLANTS["old_substring_route"]):
+        red = G.l2(vault, repo, label_vault=sets, tmp=tmp_path / "pins2")
+    assert red["wrongly_asked"] == 1 and red["examples"] == ["T1:CL-43"]
+    with G._with(**G.PLANTS["condition_read_as_no"]):
+        red = G.l2(vault, repo, label_vault=sets, tmp=tmp_path / "pins3")
+    assert red["watch_missed"] == 1
+
+
+def test_a_label_set_the_vault_cannot_show_reads_unmeasured_and_scores_nothing(tmp_path, monkeypatch):
+    G = _gate()
+    sets = _pin(monkeypatch, tmp_path, [_row("CL-11", "**YES**")], queued={"CL-11"})
+    monkeypatch.setattr(G, "LABEL_SETS", ({**G.LABEL_SETS[0], "vault_commit": "0" * 40},))
+    out = G.l2(_vault(tmp_path, [_row("CL-11", "**YES**")]), _repo(tmp_path), label_vault=sets,
+               tmp=tmp_path / "pins")
+    assert list(out["unmeasured"]) == ["T1"] and out["n"] == 0 and out["sets"] == {}
+
+
+def test_a_set_cuts_the_ledger_at_its_own_newest_addendum(tmp_path, monkeypatch):
+    """A RULED cell citing an addendum the ledger did NOT hold when the set was labelled stays asked in
+    that set, however far the live ledger has grown since: the set's ledger is cut at its own max."""
+    G = _gate()
+    sets = _pin(monkeypatch, tmp_path, [_row("CL-44", CL44)], queued={"CL-44"}, ledger_max=500)
+    out = G.l2(_vault(tmp_path, []), _repo(tmp_path, held=(533, 581)), label_vault=sets, tmp=tmp_path / "pins")
+    assert out["n"] == 1 and not G._bad(out)
+
+
+def test_the_label_sets_are_append_only_and_each_names_its_inputs():
+    G = _gate()
+    ids = [ls["id"] for ls in G.LABEL_SETS]
+    assert ids[:2] == ["LS1", "LS2"] and len(set(ids)) == len(ids)
+    ls1 = G.LABEL_SETS[0]
+    assert ls1["queued"] == frozenset(G.REAL_QUEUED) and ls1["watched"] == frozenset(G.REAL_WATCHED)
+    assert ls1["through"] == G.LABELLED_THROUGH == 135
+    for ls in G.LABEL_SETS:
+        assert re.fullmatch(r"[0-9a-f]{40}", ls["vault_commit"]) and ls["ledger_max"] > 0
+        assert not (ls["queued"] & ls["watched"]) and ls["basis"] and ls["labelled_on"]
