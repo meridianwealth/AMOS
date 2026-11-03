@@ -17,6 +17,7 @@ from adaptive_apex.governance import release_gates as RG
 G410 = "scripts/mc_cl410_series_clock.py"
 G245 = "scripts/mc_cl245_weekly_cadence.py"
 GSBE = "scripts/mc_size_by_evidence.py"
+GF59 = "scripts/mc_f59_regime_proposals.py"
 OTHER = "scripts/mc_unlisted_gate.py"
 REPO = Path(RG.__file__).resolve().parents[2]
 
@@ -70,10 +71,13 @@ def _res(gate, out, verdict="RED"):
 
 # ------------------------------------------------------------ the list itself
 def test_the_three_entries_are_restated_with_the_clauses_their_rulings_accept():
+    """(dated 2026-11-03, session prod-8a: four entries since F65 / CL-203, R-CL203-1 of addendum
+    1046 — the name stays so a deleted test cannot hide behind a renamed one)"""
     assert {g: (e.ruling, e.addendum, sorted(e.clauses)) for g, e in AR.ACCEPTED.items()} == {
         G245: ("R-CL245-1", 981, ["I3"]),
         G410: ("R-CL410-1", 952, ["I4b"]),
         GSBE: ("R-CL466-1", 1008, ["A", "B(ii)", "B(iii)"]),
+        GF59: ("R-CL203-1", 1046, ["discrimination", "plant uncorrected", "twin"]),
     }
     assert all(e.reader in AR.READERS for e in AR.ACCEPTED.values())
 
@@ -217,3 +221,77 @@ def test_the_gate_record_carries_the_accepted_gates_and_the_list_and_the_verdict
     assert "gate:" + G410 in v.grown and any("without a new entry" in r for r in v.reasons)
     v = P.verdict(rec, commit="c" * 40, tree="t" * 40, previous_record=rec)
     assert not any("accepted" in r for r in v.reasons)
+
+
+# ------------------------------------------------------------ F65 / CL-203: F59's gate (R-CL203-1, addendum 1046)
+#: the gate's own print at HEAD 1b5c2d2a (2026-11-03, session prod-8a), verbatim but for the artifact path
+F59_RED_AT_HEAD = """F59 REGIME-THRESHOLD PROPOSALS — RED
+  live regime_estimator.filtered_labels.vol_quantile = 0.7, declared share 0.3000, alpha 0.05, chi2(1) crit 3.8415, median floor 0.5
+  plants: 9 RED of 12 RUN over fixed seeds [7, 11]; 200 worlds per RATE cell
+    uncorrected                0/2 RED  — raw=42.5% corrected=0.0% outside (0.01, 0.1)
+    bound-removed              2/2 RED  — RED: lifting the floor turns a recorded contradiction into a proposal
+    hindsight                  1/2 RED  — no proposal to score (NO_OCCASION)
+    degenerate-horizon         2/2 RED  — RED: the rule does not clear, the LONGEST usable horizon is taken and the basis says so
+    silence-as-a-pass          2/2 RED  — RED: the two records are distinguishable — a sweep that ran carries its reason and a stripped on
+    untestable-as-no-occasion  2/2 RED  — RED: an all-calm world reads UNTESTABLE and says the correction is unmeasurable, never NO_OCCASI
+  green twin inside the size band on 0/2 fixed seeds — rate=0.0% share=0.303753665 band=(0.01, 0.1)
+  discrimination (power AT a controlled size): size 0.0% inside (0.01, 0.1); power 10% / 76% / 100% — rising in drift
+  two runs byte-identical: True
+  artifact: artifacts/mc_f59_regime_proposals.json
+"""
+
+
+def _f59(**sub):
+    out = F59_RED_AT_HEAD
+    for old, new in sub.values():
+        assert out.count(old) == 1, old
+        out = out.replace(old, new)
+    return out
+
+
+def test_f59_reader_reads_the_heads_print_red_on_the_ruled_checks_and_the_hindsight_plant():
+    assert AR.red_clauses(GF59, F59_RED_AT_HEAD) == ["discrimination", "plant hindsight", "plant uncorrected",
+                                                    "twin"]
+
+
+def test_twin_f59_red_on_only_its_ruled_checks_reads_accepted_with_its_ruling():
+    out = _f59(h=("hindsight                  1/2 RED", "hindsight                  2/2 RED"))
+    assert AR.red_clauses(GF59, out) == ["discrimination", "plant uncorrected", "twin"]
+    ok, why = AR.judge(GF59, {"verdict": "RED", "red_clauses": AR.red_clauses(GF59, out)})
+    assert ok and "R-CL203-1" in why and "1046" in why
+
+
+def test_plant_f59_red_on_the_unruled_hindsight_plant_fails_naming_it():
+    ok, why = AR.judge(GF59, {"verdict": "RED", "red_clauses": AR.red_clauses(GF59, F59_RED_AT_HEAD)})
+    assert not ok and "plant hindsight" in why
+
+
+def test_plant_f59_red_on_any_other_plant_or_a_broken_determinism_fails_naming_each():
+    out = _f59(h=("hindsight                  1/2 RED", "hindsight                  2/2 RED"),
+               b=("bound-removed              2/2 RED", "bound-removed              1/2 RED"),
+               i=("byte-identical: True", "byte-identical: False"))
+    red = AR.red_clauses(GF59, out)
+    assert {"plant bound-removed", "identical"} <= set(red)
+    assert not AR.judge(GF59, {"verdict": "RED", "red_clauses": red})[0]
+
+
+def test_f59_discrimination_reads_red_on_each_of_its_three_conditions_and_green_inside_them():
+    good = _f59(d=("size 0.0% inside", "size 5.0% inside"))
+    assert "discrimination" not in AR.red_clauses(GF59, good)
+    for old, new in (("size 5.0% inside", "size 12.0% inside"),       # over the band
+                     ("power 10% / 76% / 100%", "power 10% / 76% / 80%"),
+                     ("— rising in drift", "— NOT monotone in drift")):
+        assert good.count(old) == 1, old
+        assert "discrimination" in AR.red_clauses(GF59, good.replace(old, new)), old
+
+
+def test_f59_an_unreadable_print_or_red_with_every_check_true_is_a_clause_no_entry_accepts():
+    assert AR.red_clauses(GF59, "Traceback (most recent call last):\n  KeyError: 'x'\n") == [AR.UNREADABLE]
+    assert AR.red_clauses(GF59, F59_RED_AT_HEAD.replace("discrimination (power", "discrim (power")) == \
+        [AR.UNREADABLE]
+    all_true = _f59(u=("uncorrected                0/2 RED", "uncorrected                2/2 RED"),
+                    h=("hindsight                  1/2 RED", "hindsight                  2/2 RED"),
+                    t=("on 0/2 fixed seeds", "on 2/2 fixed seeds"),
+                    d=("size 0.0% inside", "size 5.0% inside"))
+    assert AR.red_clauses(GF59, all_true) == [AR.UNREADABLE]
+    assert AR.red_clauses(GF59, all_true.replace("PROPOSALS — RED", "PROPOSALS — GREEN")) == []

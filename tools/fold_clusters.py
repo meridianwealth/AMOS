@@ -1475,6 +1475,14 @@ CLUSTERS = (
         tier=2,
         note="Opened 2026-11-03 by amos-assistant on Hussain's word in the assistant session (\"i need telegram to tell me more about what live copy is doing, where its looking, forward testing results, how many strategies get created etc\"; \"yes\" to logging it). Held by amos-assistant for his hand. The figures leg waits on one ruling (content.py rule 3); the counts-and-words leg does not. DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: F10 is the creation cost input and its alert rule pages a registration NEED; this row is an activity account the channel never renders, a different mechanism that only shares rules.py; F110-LEARNED-GATE-CR007: F110 is the learned-gate command on the run room; this row shares l_emitter.py only as a SOURCE of served keys, not the mechanism; F116-RECEIPT-CHAIN-WATCH: F116 is the receipt chain's readiness alert, a condition; this row is the absence of any activity rendering, not a condition rule.",
     ),
+    Cluster(
+        key="F130-F59-GATE-REGISTRATION",
+        mechanism="`scripts/mc_f59_regime_proposals.py`'s worlds, size floor and power record were registered on the unbounded labeller; the live code runs the bounded one, so the gate's proof and the code disagree and its RED is accepted by ruling rather than measured",
+        rows=("516",),
+        files=("scripts/mc_f59_regime_proposals.py",),
+        tier=3,
+        note="Re-register by the section 46.3 route with its own pre-registration: the floor, the worlds and the power drifts measured on FILTERED-2, against F65's measured size domain (research/R-F65-occasion-size-long-memory.md section 3). When the gate is GREEN again, remove its accepted_reds entry (CL-444 names it STALE). DECLINED PROPOSALS at intake — F60-REGIME-WINDOW-UNBOUNDED: F60 bounded the labeller and is folded and correct; this is a gate downstream that was not re-registered after it; F65-OCCASION-SIZE-LONG-MEMORY: F65 is the coverage TEST's size under long memory, decided by keeping A0 (R-CL203-1); this is the F59 GATE's registration against a labeller version, a check, not the statistic; F87-OCCASION-STALE-EVIDENCE: F87 is which bars the occasion reads (its evidence window); this is the gate's own registered worlds and floors.",
+    ),
 )
 
 

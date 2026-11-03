@@ -1388,6 +1388,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the wait is measured (`slot_wait_s`) and written only after it ends, so
     # during the only time it matters the measurement is read by nobody
     "CL-515": "K07",
+    # a gate's registered proof and the live labeller it gates disagree (F65:
+    # F59's gate after F60)
+    "CL-516": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

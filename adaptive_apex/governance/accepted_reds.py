@@ -115,7 +115,40 @@ def _arms_json(out: str) -> Set[str]:
     return red
 
 
+def _f59_print(out: str) -> Set[str]:
+    """`scripts/mc_f59_regime_proposals.py` (F65 / CL-203, R-CL203-1, addendum 1046): the header
+    `F59 REGIME-THRESHOLD PROPOSALS — V`, one `name k/n RED` line per plant (a plant RED on fewer
+    than all its seeds is `plant <name>`), `green twin inside the size band on q/n fixed seeds`
+    (fewer than all is `twin`), the discrimination line (`discrimination` when its printed size is
+    outside its printed band, its power is not rising in drift, or its strongest power is under
+    90%), and `two runs byte-identical: B` (False is `identical`). The gate prints only its first
+    seed's detail, so a clause is the whole check, never one side of it: the over-size side is
+    pinned by `scripts/mc_f65_occasion_size.py`, as the ruling says."""
+    v = re.search(r"^F59 REGIME-THRESHOLD PROPOSALS — (\w+)\s*$", out, re.M)
+    plants = re.findall(r"^ {4}(\S+)\s+(\d+)/(\d+) RED\b", out, re.M)
+    twin = re.search(r"^\s*green twin inside the size band on (\d+)/(\d+) fixed seeds", out, re.M)
+    disc = re.search(r"^\s*discrimination \(power AT a controlled size\): size ([\d.]+)% inside "
+                     r"\(([\d.]+), ([\d.]+)\); power ((?:\d+% / )*\d+%) — (rising in drift|NOT monotone)",
+                     out, re.M)
+    same = re.search(r"^\s*two runs byte-identical: (True|False)\s*$", out, re.M)
+    if v is None or not plants or twin is None or disc is None or same is None:
+        return {UNREADABLE}
+    red = {f"plant {n}" for n, k, of in plants if int(k) != int(of) or int(of) == 0}
+    if int(twin.group(1)) != int(twin.group(2)) or int(twin.group(2)) == 0:
+        red.add("twin")
+    size, lo, hi = float(disc.group(1)) / 100, float(disc.group(2)), float(disc.group(3))
+    power = [float(p) / 100 for p in re.findall(r"(\d+)%", disc.group(4))]
+    if not (lo <= size <= hi) or disc.group(5) != "rising in drift" or power[-1] < 0.90:
+        red.add("discrimination")
+    if same.group(1) != "True":
+        red.add("identical")
+    if v.group(1) == "RED" and not red:
+        red.add(UNREADABLE)
+    return red
+
+
 READERS: Dict[str, Callable[[str], Set[str]]] = {
+    "f59_print": _f59_print,
     "seed_invariants": _seed_invariants,
     "twin_tally": _twin_tally,
     "arms_json": _arms_json,
@@ -133,6 +166,12 @@ ACCEPTED: Dict[str, AcceptedRed] = {
     # R-CL466-1, CL-466 RULED in addendum 1008: arms A and B (ii)/(iii) measure the ruled trade
     "scripts/mc_size_by_evidence.py": AcceptedRed("R-CL466-1", 1008, "2026-10-30",
                                                   frozenset({"A", "B(ii)", "B(iii)"}), "arms_json"),
+    # R-CL203-1, CL-203 RULED in addendum 1046: the occasion under-fires on the bounded labeller since
+    # F60 (twin 0.0% under the 1% floor, the uncorrected plant's corrected arm 0.0%, size 0.0% at the
+    # power leg); F65's gate pins the over-size side; re-registering this gate is its own row
+    "scripts/mc_f59_regime_proposals.py": AcceptedRed("R-CL203-1", 1046, "2026-11-03",
+                                                      frozenset({"twin", "plant uncorrected",
+                                                                 "discrimination"}), "f59_print"),
     # mc_cl415_sibling_identity (R-CL415-1, addendum 962, declared 2026-10-28) REMOVED 2026-10-29 by
     # session prod-07, by addendum 979's rule: GREEN again, alone on 77ae5af5's code (2113.5 s); the
     # L1 false alarm it accepted (AHCHY.US) is gone from the live leg, a state change, f1b5f554 the
