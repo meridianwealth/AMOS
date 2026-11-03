@@ -1332,6 +1332,15 @@ FAULT_CLASS: Dict[str, str] = {
     # a settled auction fill was benchmarked at a pre-close quote, so delay
     # read as execution cost against the cost owner's own rule
     "CL-497": "K05",
+    # a row's ruling cell and the ledger's RULINGS line disagree, and the
+    # contradiction list misses the quote-less form
+    "CL-498": "K05",
+    # the intake door's ruling-cell convention and the sitting reader's
+    # disagree on conditional rulings
+    "CL-499": "K05",
+    # a ruling cell reads RULED whole while its ledger line defers part of the
+    # decision to Hussain
+    "CL-500": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
