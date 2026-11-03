@@ -497,15 +497,25 @@ def walk_charge_line() -> str:
 # and the re-run still read P2. A crossing means "due", never "changed".
 # `tests/test_cl456_walk_drift.py` pins the exactness on a cut-down rule.
 #
-# The worlds are read from the gate's own `KAPPAS` literal by `ast`, never
+# ~~The worlds are read from the gate's own `KAPPAS` literal by `ast`, never
 # copied here: a second list would be the R-002 shape this programme exists
-# to close.
+# to close.~~
+# *(Struck 2026-11-03, CL-506: reading the gate by path named a script inside
+# the loops' closure. The worlds are now a frozen copy below, held equal to
+# the gate's literal by a test, so a second list exists and cannot drift.)*
 
-#: The gate that owns the registered worlds and the rule, in the SAME code
-#: tree as this module (a release export reads its own gate, never the live
-#: tree's).
-WALK_GATE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
-    os.path.abspath(__file__)))), "scripts", "mc_cl216_cost_notional_basis.py")
+#: The registered break worlds R-CL216-3's rule reads: a FROZEN COPY of the
+#: gate's own `KAPPAS` literal, the pattern the gate uses for `RULED_WALK`.
+#: ~~The gate that owns the registered worlds, read by path at run time.~~
+#: *(Struck 2026-11-03, CL-506, same day as the build: naming the gate's
+#: script path here put that script, and through `gate_report` every mc_
+#: script, inside every standing loop's import closure — 208 files became
+#: 929, found by prod-2f with `tests/test_git_env_census.py`. A library module
+#: must name no script.)* The copy cannot drift silently:
+#: `tests/test_cl456_walk_drift.py` reads the gate's literal by `ast` and
+#: fails while the two differ, so a world registered in the gate (953's act)
+#: must be registered here in the same commit.
+REGISTERED_BREAK_WORLDS: Tuple[float, ...] = (0.5, 0.25, 0.8814, 1.0142, 1.0249)
 
 #: P3's design always tests the kappa-1.0 world beside the registered ones
 #: (the gate's `monte_carlo`: `for k in (1.0,) + KAPPAS if k >= kappa_floor`).
@@ -516,10 +526,15 @@ IN_BRACKET = "MOVED IN BRACKET"
 UNCHANGED = "UNCHANGED"
 
 
-def registered_break_worlds(path: str = WALK_GATE) -> Tuple[float, ...]:
-    """The gate's own `KAPPAS` literal, read by `ast` and never imported (the
-    gate is a script). Raises `ValueError`, naming the cause, where the literal
-    cannot be read: an unread list is never replaced by a default."""
+def registered_break_worlds(path: Optional[str] = None) -> Tuple[float, ...]:
+    """The registered worlds. With no `path`, the frozen copy
+    `REGISTERED_BREAK_WORLDS` (what every caller in a loop reads, CL-506).
+    With a `path`, that file's own `KAPPAS` literal, read by `ast` and never
+    imported: the test's route to the gate, which pins the copy equal to it.
+    Raises `ValueError`, naming the cause, where the literal cannot be read:
+    an unread list is never replaced by a default."""
+    if path is None:
+        return REGISTERED_BREAK_WORLDS
     import ast
     with open(path, encoding="utf-8") as fh:
         tree = ast.parse(fh.read(), filename=path)

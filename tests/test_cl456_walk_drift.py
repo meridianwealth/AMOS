@@ -52,12 +52,32 @@ def _by(entries):
 # ─────────────────────────────────────────────── the worlds come from the gate
 
 def test_the_worlds_are_the_gates_own_kappas_literal():
+    """The frozen copy equals the gate's `KAPPAS`, read by `ast` here (CL-506:
+    the library may not name the script). A world registered in one and not
+    the other fails this test, which is what keeps the copy honest."""
     gate = os.path.join(REPO, "scripts", "mc_cl216_cost_notional_basis.py")
     tree = ast.parse(open(gate, encoding="utf-8").read())
     want = next(ast.literal_eval(n.value) for n in tree.body
                 if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "KAPPAS")
     assert ke.registered_break_worlds() == tuple(float(k) for k in want)
-    assert os.path.samefile(ke.WALK_GATE, gate)
+    assert ke.registered_break_worlds(gate) == ke.REGISTERED_BREAK_WORLDS
+
+
+def test_the_library_names_no_script_so_no_gate_enters_a_loop_closure():
+    """CL-506: a code string naming a script pulls it into the import closure
+    the census walks (`tests/test_git_env_census.py`). Docstrings and comments
+    are prose; only a string the code builds is read here."""
+    src = open(ke.__file__, encoding="utf-8").read()
+    tree = ast.parse(src)
+    docs = {id(n.body[0].value) for n in ast.walk(tree)
+            if isinstance(n, (ast.Module, ast.FunctionDef, ast.ClassDef))
+            and n.body and isinstance(n.body[0], ast.Expr)
+            and isinstance(n.body[0].value, ast.Constant)}
+    named = [n.value for n in ast.walk(tree)
+             if isinstance(n, ast.Constant) and isinstance(n.value, str)
+             and id(n) not in docs
+             and (n.value == "scripts" or n.value.endswith(".py") and "mc_" in n.value)]
+    assert named == []
 
 
 def test_an_unreadable_world_list_raises_never_defaults(tmp_path):
