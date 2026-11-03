@@ -1,0 +1,494 @@
+{
+ "green": {
+  "L1": {
+   "13": {
+    "estimators": {
+     "ar": {
+      "late_coherent": 9.27,
+      "late_raw": 92.34,
+      "reference_same_days": 9.27,
+      "true_planted_bars": 9.39
+     },
+     "edge": {
+      "late_coherent": 5.97,
+      "late_raw": 66.73,
+      "reference_same_days": 5.97,
+      "true_planted_bars": 5.95
+     }
+    },
+    "fails": [],
+    "green": true,
+    "worlds": {
+     "coherent": {
+      "bars": 1564,
+      "bars_not_planted": 0,
+      "counts": {
+       "CLOSE_LATE": 0,
+       "COHERENT": 24,
+       "MIXED": 0,
+       "UNMEASURED": 0
+      },
+      "held": 0,
+      "quarters": 24,
+      "right_share": 1.0,
+      "wrong_actions": 0
+     },
+     "late": {
+      "bars": 1250,
+      "bars_not_planted": 0,
+      "counts": {
+       "CLOSE_LATE": 24,
+       "COHERENT": 0,
+       "MIXED": 0,
+       "UNMEASURED": 0
+      },
+      "held": 313,
+      "quarters": 24,
+      "right_share": 1.0,
+      "wrong_actions": 0
+     },
+     "session": {
+      "bars": 1564,
+      "bars_not_planted": 0,
+      "counts": {
+       "CLOSE_LATE": 0,
+       "COHERENT": 24,
+       "MIXED": 0,
+       "UNMEASURED": 0
+      },
+      "held": 0,
+      "quarters": 24,
+      "right_share": 1.0,
+      "wrong_actions": 0
+     },
+     "switch": {
+      "bars": 1342,
+      "bars_not_planted": 0,
+      "counts": {
+       "CLOSE_LATE": 12,
+       "COHERENT": 11,
+       "MIXED": 1,
+       "UNMEASURED": 0
+      },
+      "held": 222,
+      "quarters": 24,
+      "right_share": 1.0,
+      "wrong_actions": 0
+     },
+     "thin": {
+      "bars": 1564,
+      "bars_not_planted": 0,
+      "counts": {
+       "CLOSE_LATE": 0,
+       "COHERENT": 24,
+       "MIXED": 0,
+       "UNMEASURED": 0
+      },
+      "held": 0,
+      "quarters": 24,
+      "right_share": 1.0,
+      "wrong_actions": 0
+     }
+    }
+   },
+   "17": {
+    "estimators": {
+     "ar": {
+      "late_coherent": 5.07,
+      "late_raw": 91.17,
+      "reference_same_days": 5.07,
+      "true_planted_bars": 4.79
+     },
+     "edge": {
+      "late_coherent": 2.07,
+      "late_raw": 65.15,
+      "reference_same_days": 2.07,
+      "true_planted_bars": 1.8
+     }
+    },
+    "fails": [],
+    "green": true,
+    "worlds": {
+     "coherent": {
+      "bars": 1564,
+      "bars_not_planted": 0,
+      "counts": {
+       "CLOSE_LATE": 0,
+       "COHERENT": 24,
+       "MIXED": 0,
+       "UNMEASURED": 0
+      },
+      "held": 0,
+      "quarters": 24,
+      "right_share": 1.0,
+      "wrong_actions": 0
+     },
+     "late": {
+      "bars": 1250,
+      "bars_not_planted": 0,
+      "counts": {
+       "CLOSE_LATE": 24,
+       "COHERENT": 0,
+       "MIXED": 0,
+       "UNMEASURED": 0
+      },
+      "held": 313,
+      "quarters": 24,
+      "right_share": 1.0,
+      "wrong_actions": 0
+     },
+     "session": {
+      "bars": 1564,
+      "bars_not_planted": 0,
+      "counts": {
+       "CLOSE_LATE": 0,
+       "COHERENT": 24,
+       "MIXED": 0,
+       "UNMEASURED": 0
+      },
+      "held": 0,
+      "quarters": 24,
+      "right_share": 1.0,
+      "wrong_actions": 0
+     },
+     "switch": {
+      "bars": 1342,
+      "bars_not_planted": 0,
+      "counts": {
+       "CLOSE_LATE": 12,
+       "COHERENT": 11,
+       "MIXED": 1,
+       "UNMEASURED": 0
+      },
+      "held": 222,
+      "quarters": 24,
+      "right_share": 1.0,
+      "wrong_actions": 0
+     },
+     "thin": {
+      "bars": 1564,
+      "bars_not_planted": 0,
+      "counts": {
+       "CLOSE_LATE": 0,
+       "COHERENT": 24,
+       "MIXED": 0,
+       "UNMEASURED": 0
+      },
+      "held": 0,
+      "quarters": 24,
+      "right_share": 1.0,
+      "wrong_actions": 0
+     }
+    }
+   },
+   "739924": {
+    "estimators": {
+     "ar": {
+      "late_coherent": 9.99,
+      "late_raw": 90.26,
+      "reference_same_days": 9.99,
+      "true_planted_bars": 10.16
+     },
+     "edge": {
+      "late_coherent": 6.21,
+      "late_raw": 65.81,
+      "reference_same_days": 6.21,
+      "true_planted_bars": 6.12
+     }
+    },
+    "fails": [],
+    "green": true,
+    "worlds": {
+     "coherent": {
+      "bars": 1564,
+      "bars_not_planted": 0,
+      "counts": {
+       "CLOSE_LATE": 0,
+       "COHERENT": 24,
+       "MIXED": 0,
+       "UNMEASURED": 0
+      },
+      "held": 0,
+      "quarters": 24,
+      "right_share": 1.0,
+      "wrong_actions": 0
+     },
+     "late": {
+      "bars": 1250,
+      "bars_not_planted": 0,
+      "counts": {
+       "CLOSE_LATE": 24,
+       "COHERENT": 0,
+       "MIXED": 0,
+       "UNMEASURED": 0
+      },
+      "held": 313,
+      "quarters": 24,
+      "right_share": 1.0,
+      "wrong_actions": 0
+     },
+     "session": {
+      "bars": 1564,
+      "bars_not_planted": 0,
+      "counts": {
+       "CLOSE_LATE": 0,
+       "COHERENT": 24,
+       "MIXED": 0,
+       "UNMEASURED": 0
+      },
+      "held": 0,
+      "quarters": 24,
+      "right_share": 1.0,
+      "wrong_actions": 0
+     },
+     "switch": {
+      "bars": 1342,
+      "bars_not_planted": 0,
+      "counts": {
+       "CLOSE_LATE": 12,
+       "COHERENT": 11,
+       "MIXED": 1,
+       "UNMEASURED": 0
+      },
+      "held": 222,
+      "quarters": 24,
+      "right_share": 1.0,
+      "wrong_actions": 0
+     },
+     "thin": {
+      "bars": 1564,
+      "bars_not_planted": 0,
+      "counts": {
+       "CLOSE_LATE": 0,
+       "COHERENT": 24,
+       "MIXED": 0,
+       "UNMEASURED": 0
+      },
+      "held": 0,
+      "quarters": 24,
+      "right_share": 1.0,
+      "wrong_actions": 0
+     }
+    }
+   }
+  },
+  "L2": {
+   "fails": [],
+   "green": true,
+   "symbols": {
+    "BTC-USD.CC": {
+     "counts": {
+      "CLOSE_LATE": 0,
+      "COHERENT": 65,
+      "MIXED": 0,
+      "UNMEASURED": 1
+     },
+     "first": "2010Q3",
+     "sequence": "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc."
+    },
+    "CHFSGD.FOREX": {
+     "counts": {
+      "CLOSE_LATE": 63,
+      "COHERENT": 38,
+      "MIXED": 6,
+      "UNMEASURED": 1
+     },
+     "first": "2000Q1",
+     "sequence": "cccccccccccccccccccccccccccccccmccmcccmmccmLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLmLLLLLLLLLLLLLLLLLLLLLLL."
+    },
+    "CHFZAR.FOREX": {
+     "counts": {
+      "CLOSE_LATE": 64,
+      "COHERENT": 20,
+      "MIXED": 7,
+      "UNMEASURED": 2
+     },
+     "first": "2003Q4",
+     "sequence": ".cccccccccccccmcccmmcccmmcmmLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL."
+    },
+    "LTC-USD.CC": {
+     "counts": {
+      "CLOSE_LATE": 0,
+      "COHERENT": 54,
+      "MIXED": 0,
+      "UNMEASURED": 7
+     },
+     "first": "2011Q4",
+     "sequence": "......cccccccccccccccccccccccccccccccccccccccccccccccccccccc."
+    },
+    "MXNZAR.FOREX": {
+     "counts": {
+      "CLOSE_LATE": 1,
+      "COHERENT": 0,
+      "MIXED": 5,
+      "UNMEASURED": 141
+     },
+     "first": "1990Q2",
+     "sequence": "............................................................................................................................................Lmmmmm."
+    },
+    "XAUUSD.FOREX": {
+     "counts": {
+      "CLOSE_LATE": 0,
+      "COHERENT": 141,
+      "MIXED": 6,
+      "UNMEASURED": 1
+     },
+     "first": "1990Q1",
+     "sequence": "ccmccmcmcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccmcccccccccmccmcccccccccccccccccccccccccc."
+    }
+   }
+  }
+ },
+ "plants": {
+  "estimators_raw": {
+   "L1_fails": {
+    "13": [
+     "(iii) ar: coherent 92.34 differs from the same days' planted bars 9.27",
+     "(iii) edge: coherent 66.73 differs from the same days' planted bars 5.97"
+    ],
+    "17": [
+     "(iii) ar: coherent 91.17 differs from the same days' planted bars 5.07",
+     "(iii) edge: coherent 65.15 differs from the same days' planted bars 2.07"
+    ],
+    "739924": [
+     "(iii) ar: coherent 90.26 differs from the same days' planted bars 9.99",
+     "(iii) edge: coherent 65.81 differs from the same days' planted bars 6.21"
+    ]
+   },
+   "L2_fails": [],
+   "result": "RED"
+  },
+  "mixed_returned": {
+   "L1_fails": {
+    "13": [
+     "(iv) switch: 35 kept bars are not the planted bar"
+    ],
+    "17": [
+     "(iv) switch: 35 kept bars are not the planted bar"
+    ],
+    "739924": [
+     "(iv) switch: 35 kept bars are not the planted bar"
+    ]
+   },
+   "L2_fails": [],
+   "result": "RED"
+  },
+  "range_test_removed": {
+   "L1_fails": {
+    "13": [
+     "(i) session: 0.333 of quarters read the planted verdict",
+     "(ii) session: 2 wrong actions",
+     "(i) thin: 0.125 of quarters read the planted verdict",
+     "(ii) thin: 3 wrong actions"
+    ],
+    "17": [
+     "(i) session: 0.500 of quarters read the planted verdict",
+     "(i) thin: 0.125 of quarters read the planted verdict",
+     "(ii) thin: 1 wrong actions"
+    ],
+    "739924": [
+     "(i) session: 0.375 of quarters read the planted verdict",
+     "(i) thin: 0.125 of quarters read the planted verdict"
+    ]
+   },
+   "L2_fails": [],
+   "result": "RED"
+  },
+  "row_shift": {
+   "L1_fails": {
+    "13": [
+     "(iv) late: 312 kept bars are not the planted bar",
+     "(iv) switch: 155 kept bars are not the planted bar",
+     "(iii) ar: coherent 14.33 differs from the same days' planted bars 0.0",
+     "(iii) edge: coherent 6.85 differs from the same days' planted bars 9.87"
+    ],
+    "17": [
+     "(iv) late: 312 kept bars are not the planted bar",
+     "(iv) switch: 155 kept bars are not the planted bar",
+     "(iii) ar: coherent 9.54 differs from the same days' planted bars 11.26",
+     "(iii) edge: coherent 5.55 differs from the same days' planted bars 14.41"
+    ],
+    "739924": [
+     "(iv) late: 312 kept bars are not the planted bar",
+     "(iv) switch: 155 kept bars are not the planted bar",
+     "(iii) ar: coherent 12.62 differs from the same days' planted bars 0.91",
+     "(iii) edge: coherent 5.82 differs from the same days' planted bars 6.46"
+    ]
+   },
+   "L2_fails": [],
+   "result": "RED"
+  },
+  "single_price_rows_read": {
+   "L1_fails": {
+    "13": [],
+    "17": [],
+    "739924": []
+   },
+   "L2_fails": [
+    "LTC-USD.CC: a CLOSE_LATE quarter",
+    "MXNZAR.FOREX: a CLOSE_LATE quarter before 2025 (single-price rows read as a bar)"
+   ],
+   "result": "RED"
+  },
+  "symbol_lag": {
+   "L1_fails": {
+    "13": [
+     "(i) switch: 0.500 of quarters read the planted verdict",
+     "(ii) switch: 11 wrong actions",
+     "(iv) switch: 599 kept bars are not the planted bar"
+    ],
+    "17": [
+     "(i) switch: 0.500 of quarters read the planted verdict",
+     "(ii) switch: 11 wrong actions",
+     "(iv) switch: 599 kept bars are not the planted bar"
+    ],
+    "739924": [
+     "(i) switch: 0.500 of quarters read the planted verdict",
+     "(ii) switch: 11 wrong actions",
+     "(iv) switch: 599 kept bars are not the planted bar"
+    ]
+   },
+   "L2_fails": [
+    "CHFSGD.FOREX 2000: open_clock ALIGNED, a quarter CLOSE_LATE",
+    "CHFSGD.FOREX 2001: open_clock ALIGNED, a quarter CLOSE_LATE",
+    "CHFSGD.FOREX 2002: open_clock ALIGNED, a quarter CLOSE_LATE",
+    "CHFSGD.FOREX 2003: open_clock ALIGNED, a quarter CLOSE_LATE"
+   ],
+   "result": "RED"
+  }
+ },
+ "prereg_sha1": "edbbefd9a0e1c10979d78c5868cf885aae96e7d0",
+ "r24": {
+  "green": [
+   "bar_clock.read_bars, coherent_bars and the spread_estimate CSV readers as shipped"
+  ],
+  "red": [
+   "the range leg's test removed: the argmax lag acts without Steiger's test (L1 session: a tie read as a late close)",
+   "the close taken from the next FILE row, not the next calendar day (L1 late: a Friday bar takes Monday's Sunday-evening close)",
+   "MIXED quarters returned as they stand instead of held (L1 switch)",
+   "one lag per SYMBOL instead of per quarter (L1 switch; L2 the crosses before 2011)",
+   "the CSV estimators reading raw rows (L1 late, criterion iii)",
+   "single-price rows read as bars (L2: LTC-USD.CC 2011-2013, MXNZAR.FOREX before 2025; amendment 4)"
+  ],
+  "same_path": "L1 writes each world's rows to a CSV and reads it through the shipped CSV readers and `bar_clock.reading_for_path`; L2 reads the live cache through the same function; a plant replaces exactly one shipped name",
+  "seeds": {
+   "development": [
+    7,
+    11
+   ],
+   "fixed": [
+    13,
+    17
+   ],
+   "fresh": "the ordinal of --run-on, plus one",
+   "why": "the reader was redesigned after 7, 11 and 739923 were seen (amendment 3)"
+  }
+ },
+ "run_on": "2026-11-03",
+ "seeds": [
+  13,
+  17,
+  739924
+ ],
+ "verdict": "GREEN - 6 of 6 plants RED; shipped reader clean"
+}

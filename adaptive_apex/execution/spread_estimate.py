@@ -112,19 +112,54 @@ def ar_spread_bps(highs: Sequence[float], lows: Sequence[float],
     n = len(closes)
     if not (len(highs) == len(lows) == n) or n < 3:
         raise SpreadEstimateMisuse("need matched H, L, C, at least three bars")
-    eta = [0.5 * (math.log(h) + math.log(l)) for h, l in zip(highs, lows)]
-    c = [math.log(x) for x in closes]
-    prods = [(c[t] - eta[t]) * (c[t] - eta[t + 1]) for t in range(n - 1)]
+    prods = _ar_prods(highs, lows, closes)
     s2 = 4.0 * sum(prods) / len(prods)
     return 1e4 * math.sqrt(max(0.0, s2)), len(prods)
 
 
-def ar_spread_from_ohlcv_csv(path: str, *, start: str, end: str) -> dict:
+def _ar_prods(highs: Sequence[float], lows: Sequence[float],
+              closes: Sequence[float]) -> List[float]:
+    eta = [0.5 * (math.log(h) + math.log(l)) for h, l in zip(highs, lows)]
+    c = [math.log(x) for x in closes]
+    return [(c[t] - eta[t]) * (c[t] - eta[t + 1]) for t in range(len(closes) - 1)]
+
+
+def ar_spread_bps_runs(runs: Sequence[Sequence[Tuple[float, float, float, float]]]
+                       ) -> Tuple[float, int]:
+    """`ar_spread_bps` over RUNS of consecutive bars, (open, high, low, close) each: the
+    product for day t needs day t+1's mid-range (Abdi & Ranaldo 2017, section 2: *"the
+    mid-range of day t occurs before the closing time and the mid-range of the next day
+    occurs after it"*), so a pair is formed only inside a run, never across a held bar
+    (CL-487). One run is exactly `ar_spread_bps`."""
+    prods: List[float] = []
+    for run in runs:
+        if len(run) >= 2:
+            prods.extend(_ar_prods([b[1] for b in run], [b[2] for b in run], [b[3] for b in run]))
+    if len(prods) < 2:
+        raise SpreadEstimateMisuse("need at least two consecutive pairs")
+    s2 = 4.0 * sum(prods) / len(prods)
+    return 1e4 * math.sqrt(max(0.0, s2)), len(prods)
+
+
+def ar_spread_from_ohlcv_csv(path: str, *, start: str, end: str, bars: str = "coherent",
+                             symbol: Optional[str] = None) -> dict:
+    """Abdi-Ranaldo over a cached ohlcv file. ``bars="coherent"`` (the default since CL-487,
+    2026-11-03) reads `series/bar_clock.py`'s coherent bars: a row whose close belongs to
+    the next row's bar is rebuilt, a period the reader cannot place is HELD and counted,
+    and no pair crosses a hold. ``bars="raw"`` reproduces the reading before CL-487 (every
+    row as one bar), for a past figure; it is named on the result either way."""
+    if bars == "coherent":
+        return _from_coherent(path, start=start, end=end, symbol=symbol,
+                              estimator=ar_spread_bps_runs,
+                              method=("Abdi-Ranaldo 2017 close-high-low, S = sqrt(max(0, "
+                                      "4 E[(c-eta)(c-eta+1)])), on coherent bars"))
+    if bars != "raw":
+        raise SpreadEstimateMisuse(f"bars must be 'coherent' or 'raw', not {bars!r}")
     highs: List[float] = []
     lows: List[float] = []
     closes: List[float] = []
     first = last = None
-    with open(path, encoding="utf-8") as fh:
+    with _shared_csv(path) as fh:
         for r in csv.DictReader(fh):
             d = r["date"][:10]
             if d < start or d > end:
@@ -142,7 +177,59 @@ def ar_spread_from_ohlcv_csv(path: str, *, start: str, end: str) -> dict:
         raise SpreadEstimateMisuse(f"{path}: fewer than three usable bars in {start}..{end}")
     bps, n = ar_spread_bps(highs, lows, closes)
     return {"spread_bps": round(bps, 2), "pairs": n, "first": first, "last": last,
-            "method": "Abdi-Ranaldo 2017 close-high-low, S = sqrt(max(0, 4 E[(c-eta)(c-eta+1)]))"}
+            "method": "Abdi-Ranaldo 2017 close-high-low, S = sqrt(max(0, 4 E[(c-eta)(c-eta+1)]))",
+            "bars": "raw"}
+
+
+def _shared_csv(path: str):
+    """The cache's shared reader (CL-351), as a text stream for `csv`."""
+    import io
+    from adaptive_apex.runtime.durable_replace import read_shared_text
+    return io.StringIO(read_shared_text(path))
+
+
+def _from_coherent(path: str, *, start: str, end: str, symbol: Optional[str],
+                   estimator, method: str) -> dict:
+    """Run an OHLC estimator over `bar_clock`'s coherent bars inside [start, end], split into
+    runs at every held bar and at the window's edges; the reading travels on the result."""
+    from adaptive_apex.series import bar_clock as _bc
+    rows, reading = _bc.reading_for_path(path, symbol=symbol)
+    cb = _bc.coherent_bars(rows, reading)
+    held = {d for d, _ in cb.held}
+    kept = {b[0]: b for b in cb.bars}
+    runs: List[List[Tuple[float, float, float, float]]] = []
+    cur: List[Tuple[float, float, float, float]] = []
+    first = last = None
+    held_in = 0
+    for d, *_ in rows:
+        if d < start or d > end:
+            continue
+        if d in held or d not in kept:
+            held_in += 1
+            if cur:
+                runs.append(cur)
+            cur = []
+            continue
+        b = kept[d]
+        cur.append((b[1], b[2], b[3], b[4]))
+        first = first or d
+        last = d
+    if cur:
+        runs.append(cur)
+    usable = sum(len(r) for r in runs)
+    if usable < 3:
+        raise SpreadEstimateMisuse(f"{path}: fewer than three coherent bars in {start}..{end}")
+    bps, n = estimator(runs)
+    periods = {p: v.verdict for p, v in reading.periods.items()
+               if start[:4] <= p[:4] <= end[:4]}
+    verdicts: dict = {}
+    for v in periods.values():
+        verdicts[v] = verdicts.get(v, 0) + 1
+    return {"spread_bps": round(bps, 2), "pairs": n, "first": first, "last": last,
+            "method": method, "bars": "coherent",
+            "bar_clock": {"version": _bc.VERSION, "venue_class": reading.venue_class,
+                          "periods": verdicts, "held_in_window": held_in,
+                          "runs": len(runs), "bars_used": usable}}
 
 
 # ---------------------------------------------------------------------- Roll
@@ -220,6 +307,36 @@ def edge_spread_bps(opens: Sequence[float], highs: Sequence[float],
     m = [(a + b) / 2.0 for a, b in zip(h, l)]
     h1, l1, c1, m1 = h[:-1], l[:-1], c[:-1], m[:-1]
     o, h, l, c, m = o[1:], h[1:], l[1:], c[1:], m[1:]
+    return _edge_from_pairs(o, h, l, c, m, h1, l1, c1, m1)
+
+
+def edge_spread_bps_runs(runs: Sequence[Sequence[Tuple[float, float, float, float]]]
+                         ) -> Tuple[float, int]:
+    """`edge_spread_bps` over RUNS of consecutive bars, (open, high, low, close) each: every
+    EDGE period pairs bar t with bar t-1 (`r2 = o - m1`, `r4 = c1 - m1`, `r5 = o - c1`), so a
+    period is formed only inside a run, never across a held bar (CL-487). One run is exactly
+    `edge_spread_bps`."""
+    O: List[float] = []; H: List[float] = []; L: List[float] = []; C: List[float] = []
+    M: List[float] = []; H1: List[float] = []; L1: List[float] = []; C1: List[float] = []
+    M1: List[float] = []
+    for run in runs:
+        if len(run) < 2:
+            continue
+        if min(min(b) for b in run) <= 0:
+            raise SpreadEstimateMisuse("prices must be positive")
+        lo_ = [tuple(math.log(x) for x in b) for b in run]
+        for k in range(1, len(lo_)):
+            po, ph, pl, pc = lo_[k - 1]
+            o_, h_, l_, c_ = lo_[k]
+            O.append(o_); H.append(h_); L.append(l_); C.append(c_); M.append((h_ + l_) / 2.0)
+            H1.append(ph); L1.append(pl); C1.append(pc); M1.append((ph + pl) / 2.0)
+    if len(O) < 2:
+        raise SpreadEstimateMisuse("need at least two consecutive pairs")
+    return _edge_from_pairs(O, H, L, C, M, H1, L1, C1, M1)
+
+
+def _edge_from_pairs(o, h, l, c, m, h1, l1, c1, m1) -> Tuple[float, int]:
+    """EDGE's arithmetic over aligned (period t, period t-1) log-price vectors."""
     r1 = [a - b for a, b in zip(m, o)]
     r2 = [a - b for a, b in zip(o, m1)]
     r3 = [a - b for a, b in zip(m, c1)]
@@ -250,10 +367,18 @@ def edge_spread_bps(opens: Sequence[float], highs: Sequence[float],
     return 1e4 * math.sqrt(abs(s2)), k
 
 
-def edge_spread_from_ohlcv_csv(path: str, *, start: str, end: str) -> dict:
+def edge_spread_from_ohlcv_csv(path: str, *, start: str, end: str, bars: str = "coherent",
+                               symbol: Optional[str] = None) -> dict:
+    """EDGE over a cached ohlcv file; ``bars`` as `ar_spread_from_ohlcv_csv` (CL-487)."""
+    if bars == "coherent":
+        return _from_coherent(path, start=start, end=end, symbol=symbol,
+                              estimator=edge_spread_bps_runs,
+                              method="EDGE (Ardia-Guidotti-Kroencke 2024) on daily OHLC, coherent bars")
+    if bars != "raw":
+        raise SpreadEstimateMisuse(f"bars must be 'coherent' or 'raw', not {bars!r}")
     cols = {"open": [], "high": [], "low": [], "close": []}
     first = last = None
-    with open(path, encoding="utf-8") as fh:
+    with _shared_csv(path) as fh:
         for r in csv.DictReader(fh):
             d = r["date"][:10]
             if d < start or d > end:
@@ -272,7 +397,7 @@ def edge_spread_from_ohlcv_csv(path: str, *, start: str, end: str) -> dict:
         raise SpreadEstimateMisuse(f"{path}: fewer than three usable bars in {start}..{end}")
     bps, n = edge_spread_bps(cols["open"], cols["high"], cols["low"], cols["close"])
     return {"spread_bps": round(bps, 2), "pairs": n, "first": first, "last": last,
-            "method": "EDGE (Ardia-Guidotti-Kroencke 2024) on daily OHLC"}
+            "method": "EDGE (Ardia-Guidotti-Kroencke 2024) on daily OHLC", "bars": "raw"}
 
 
 # ------------------------------------------------- Roll, with identification
