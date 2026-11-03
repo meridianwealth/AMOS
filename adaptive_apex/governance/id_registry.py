@@ -2159,6 +2159,13 @@ CL_DISPOSITION: dict = {
     # F35 (2026-10-28, prod-e0): CL-413 FIXED - a partial word is scoped to its sentence
     # (`ruling_record.whole_reading`); ids only from ruled sentences; no register row
     "413": FOLDED_DONE,
+    # F35 (2026-11-03, prod-e0, addendum 1037): CL-460 FIXED - the CL-132 gate scores each hand label
+    # set on the inputs it judged, pinned by vault commit, and lists the live log; CL-498, CL-499 and
+    # CL-500 FIXED - the sitting sees a standing ruling, a conditional in a no cell, a deferral
+    "460": FOLDED_DONE,
+    "498": FOLDED_DONE,
+    "499": FOLDED_DONE,
+    "500": FOLDED_DONE,
     # F109 (2026-10-27, prod-c5): CL-406 FIXED - the adopt authority reads negation through the
     # clause reader alone, its own _NEG guard removed; CL-407 FIXED - the commit-prefix test's
     # near-miss differs in its first digit whatever that digit is (5621ae8)

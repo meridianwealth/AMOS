@@ -958,8 +958,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "c980c7fb56bcce825168664e6c2c6bc28a1fb722"~~   # its pin, struck 2026-11-02 by the F28 / R-CL479-2 fold below
 #: ~~UNFOLDED_CL_BASELINE = 73~~   # 2026-11-02 by the F28 / R-CL479-2 fold (prod-7a, ledger addendum 1031; -3 +6: CL-492, CL-493 and CL-497 logged and folded onto L23 CR-LIVE-PATH-RESIDUE in the same window, net zero; CL-494, CL-495 and CL-496 logged OPEN by peers since the pin) MEASURED with tools/ratchet_pin.py at vault a4c5979 with "492", "493" and "497" in this tree's CL_DISPOSITION, and the arithmetic closes
 #: ~~UNFOLDED_CL_VAULT = "a4c59794d183389cdc2088d899b330e9d2731369"~~   # its pin, struck 2026-11-03 by the F10 / CL-456 + CL-491 fold below
-UNFOLDED_CL_BASELINE = 78   # 2026-11-03 by the F10 / CL-456 + CL-491 fold (prod-49, ledger addendum 1036; left since the pin: CL-456, CL-491; arrived: CL-498, CL-499, CL-500, CL-501, CL-502, CL-503, CL-504) MEASURED with id_registry.measure_pin at vault 931fdb6 on HEAD's CL_DISPOSITION plus "456" and "491" only, and the arithmetic closes
-UNFOLDED_CL_VAULT = "931fdb6377ab2079d7594d965450f3e0f39064bd"
+#: ~~UNFOLDED_CL_BASELINE = 78~~   # 2026-11-03 by the F10 / CL-456 + CL-491 fold (prod-49, ledger addendum 1036; left since the pin: CL-456, CL-491; arrived: CL-498, CL-499, CL-500, CL-501, CL-502, CL-503, CL-504) MEASURED with id_registry.measure_pin at vault 931fdb6 on HEAD's CL_DISPOSITION plus "456" and "491" only, and the arithmetic closes
+#: ~~UNFOLDED_CL_VAULT = "931fdb6377ab2079d7594d965450f3e0f39064bd"~~   # its pin, struck 2026-11-03 by the F35 fold below
+UNFOLDED_CL_BASELINE = 74   # 2026-11-03 by the F35 / CL-460 + CL-498..500 fold (prod-e0, ledger addendum 1037; -4 +0: CL-460, CL-498, CL-499, CL-500 FIXED, disposed FOLDED_DONE; arrived none since the pin) MEASURED with tools/ratchet_pin.py at vault efcaffd: 72 with this tree's CL_DISPOSITION, which also carries the uncommitted CL-472 and CL-484 of peers; HEAD plus this fold reads 74, and the arithmetic closes (78 - 4)
+UNFOLDED_CL_VAULT = "efcaffd5d529c5a1ca303c100894f57884c86802"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1859,6 +1861,10 @@ FOLDED_CL_IDS = frozenset({
     "409",    # L39 CR-GATES-CAN-FAIL - an intraday candidate is folded onto each member's trading day at its ruled close; a 4h/8h one is split exactly first (F02, prod-49, addendum 926)
     "394",    # F35 DONE (no register row) - the ruled-by reader refuses a verb its own clause negates and a struck ruling (prod-8a, addendum 919)
     "413",    # F35 DONE (no register row) - a partial word is scoped to its sentence; ids only from ruled sentences (prod-e0, 2026-10-28)
+    "460",    # F35 DONE (no register row) - each hand label set is pinned to the inputs it judged; the live log is listed (prod-e0, addendum 1037)
+    "498",    # F35 DONE (no register row) - a row asked under a standing ruling is listed, report-only (prod-e0, addendum 1037)
+    "499",    # F35 DONE (no register row) - a conditional ruling in a no cell is watched; the door names the form (prod-e0, addendum 1037)
+    "500",    # F35 DONE (no register row) - the writer refuses a deferring ruling whole; one recorded whole is listed (prod-e0, addendum 1037)
     "406",    # L85 CR-ADOPT-AUTHORITY - the adopt authority reads negation through the clause reader alone; its own _NEG guard is gone (F109, prod-c5, 5621ae8)
     "407",    # L85 CR-ADOPT-AUTHORITY - the commit-prefix test's near-miss differs from the commit in its first digit whatever that digit is (F109, prod-c5, 5621ae8)
     "410",    # L88 CR-SERIES-CLOCK - a daily file's clock is read per quarter at the ruled close, and align relabels confirmed offsets (F14, prod-8a)
