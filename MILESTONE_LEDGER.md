@@ -94783,3 +94783,16 @@ LEFTOVERS: the occasion under-fires on the bounded labeller, so fewer regime pro
 
 RULINGS: CL-203 RULED by Hussain, *"yes"* (option 1, R-CL203-1: F59's gate accepted RED under the CL-444 route with this addendum as its id, A0 kept, F65's gate pins the over-size side, re-registration a later row; prod-8a finishes the F65 fold); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 1047 — L04 CL-62 CONFIRMED by Hussain as RULED on 2026-08-14 by R-TB-3 and R-TB-4: a bar's close is its source's declared convention, never the wall clock, and a bar still open at decision time does not exist for that decision; recorded with his words so the record route can write the cell the 2026-08-14 ratification never carried a quote for (session amos-assistant; 2026-11-03)
+
+**What was presented.** CL-62 (L04 CR-BARCLOSE-OWNER, folded under addendum 588; the row's cell reads *"YES — which clock closes a bar (venue session vs UTC midnight vs wall clock)"*): the question was answered on 2026-08-14 when Hussain ratified R-TB-3 (*"A decision at moment t may use, from any resolution, only bars whose close time is at or before t. A bar still open at t does not exist for that decision"*; which moment the stamp denotes is a property of the source, carried as `timestamp_convention`, and the alignment module refuses to guess) and R-TB-4 (completeness is declared, not inferred; bars beyond the trusted prefix must not be consumed). Addendum 588 read the question as settled by them, and addendum 768's RULINGS line says verbatim *"CL-62's clock question stands as ruled on 2026-08-14"*. The 2026-08-14 ratification carries no verbatim quote of his, so `tools/record_ruling.py` refuses to write the cell, the sitting keeps asking the question, and prod-e0's F35 build (CL-498, addendum 1038) listed it today as a row still asked though a RULINGS line says it stands ruled. What it affects: one register cell and the sitting's list; no code. Presented in plain terms. Recommendation: confirm, so the cell is written with his words.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** CL-62 CONFIRMED RULED, as it was on 2026-08-14, with this addendum carrying the quote the record route needs: a bar's close is its source's declared convention (`timestamp_convention` on the series' provenance), never the wall clock and never a guess; a bar still open at the decision moment does not exist for that decision (R-TB-3); completeness is declared and bars past the trusted prefix are not consumed (R-TB-4). Nothing changes in code or in any decision path; the row's cell moves from asked to ruled, dated by this note, and leaves the sitting's queue.
+
+LEFTOVERS: the 2026-08-14 ratification itself still carries no verbatim quote in its own addendum — `LIMIT — this addendum is the quoted record, cited from the cell`
+
+RULINGS: CL-62 RATIFIED by Hussain, *"yes"* (confirmed as ruled on 2026-08-14 by R-TB-3 and R-TB-4: a bar closes by its source's declared convention, never the wall clock, and an open bar does not exist for a decision); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
