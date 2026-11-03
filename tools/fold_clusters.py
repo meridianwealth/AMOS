@@ -266,7 +266,7 @@ CLUSTERS = (
                   "wrong in BOTH directions, the toll gate's bar is "
                   "break-even rather than edge, and `r_volume_spike` charges "
                   "cost on every bar of its hold rather than per trip",
-        rows=("06", "09", "14", "17", "152", "198", "207", "216", "217", "222", "223", "224", "229", "284", "306", "311", "329", "433", "439", "440", "442", "443", "455", "456", "491", "503"),
+        rows=("06", "09", "14", "17", "152", "198", "207", "216", "217", "222", "223", "224", "229", "284", "306", "311", "329", "433", "439", "440", "442", "443", "455", "456", "491", "503", "506"),
         files=("config/hunt_config.yaml",
                "adaptive_apex/execution/cost_registry.py",
                "scripts/run_specifications.py"),
@@ -600,7 +600,7 @@ CLUSTERS = (
                   "conforms to `FAULT_LOG_HEADER` before it lands, and "
                   "assigning it to a cluster is unaided manual judgement — so "
                   "the path from a found fault to buildable work has no owner",
-        rows=("117", "159", "166", "363", "380", "402"),
+        rows=("117", "159", "166", "363", "380", "402", "505"),
         files=("tools/fold_pending/L02_apply_fold.py",
                "tools/fold_pending/CL111_log_fault.py",
                "tools/fold_pending/CL112_log_fault.py",

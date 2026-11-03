@@ -1347,6 +1347,12 @@ FAULT_CLASS: Dict[str, str] = {
     # creation strategies at T2 whose instrument key matches no registered
     # schedule (CL-06's class)
     "CL-504": "K14",
+    # a cluster's mechanism text and the register row of its open work
+    # describe different defects (F26: CL-116's text, CL-465's row)
+    "CL-505": "K05",
+    # a library module names a script path, so the loops' import closure and
+    # the census that walks it disagree on what the loops run
+    "CL-506": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
