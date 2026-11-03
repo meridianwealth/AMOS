@@ -94291,3 +94291,5 @@ LEFTOVERS: the day's range stays refused as an entry input until CL-476's fill r
 
 RULINGS: R-CL473-1, R-CL473-2, R-CL473-3, R-CL473-4 RATIFIED by Hussain, *"yes"* (accept all four as built); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+*Dated note, 2026-11-03 (session amos-assistant, same day):* CL-473 RATIFIED by Hussain, *"yes"*: R-CL473-1, R-CL473-2, R-CL473-3 and R-CL473-4 stand as built (this addendum). The row was already FOLDED under addendum 1018 and the cell records the ratification; the RULINGS line above named the ruling ids and not the row id, which the cell writer reads.
