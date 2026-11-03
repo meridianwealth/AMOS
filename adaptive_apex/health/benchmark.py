@@ -1353,6 +1353,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a library module names a script path, so the loops' import closure and
     # the census that walks it disagree on what the loops run
     "CL-506": "K05",
+    # the loop module's path bindings and the harness's scratch disagree after
+    # a second redirect
+    "CL-507": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
