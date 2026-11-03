@@ -967,8 +967,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_BASELINE = 73   # 2026-11-03 by the F10 / CL-506 fold (prod-49, dated note under ledger addendum 1036; left since the pin: ; arrived: CL-505) MEASURED with id_registry.measure_pin at vault e0ab064 on HEAD's CL_DISPOSITION plus "506" only, and the arithmetic closes~~
 #: ~~UNFOLDED_CL_VAULT = "e0ab0642c7480b6abba0338213ca6911ec259f0d"~~   # its pin, struck 2026-11-03 by the F29 / CL-484 fold below
 #: ~~UNFOLDED_CL_BASELINE = 73~~   # 2026-11-03 by the F29 / CL-484 fold (prod-f7, ledger addendum 1033; -1 +1: CL-484 folded onto L68 CR-RESTATED-CACHES; CL-507 arrived since the pin, logged by prod-7a and not yet in repo HEAD's CL_DISPOSITION) MEASURED with id_registry.measure_pin at vault f173546 on repo HEAD 0b9b79e's CL_DISPOSITION plus "484" only, and the arithmetic closes
-UNFOLDED_CL_BASELINE = 71   # 2026-11-03 by the F22 / CL-464 + CL-507 fold (prod-7a, ledger addendum 1041; -2 +0 at the SAME pin: CL-464 folded onto L48 CR-HARNESS-HYGIENE, and CL-507, which the pin read as arrived OPEN, folded onto L48 too) MEASURED with id_registry.measure_pin at vault f173546 on HEAD's CL_DISPOSITION plus "464" and "507" only: left CL-464, CL-507, arrived none. The pin is kept: CL-508 to CL-514 arrived OPEN at later vault commits and are not this fold's to count
-UNFOLDED_CL_VAULT = "f173546af91aa5e72a31ae801238501fa6f11a6d"
+#: ~~UNFOLDED_CL_BASELINE = 71~~   # 2026-11-03 by the F22 / CL-464 + CL-507 fold (prod-7a, ledger addendum 1041; -2 +0 at the SAME pin: CL-464 folded onto L48 CR-HARNESS-HYGIENE, and CL-507, which the pin read as arrived OPEN, folded onto L48 too) MEASURED with id_registry.measure_pin at vault f173546 on HEAD's CL_DISPOSITION plus "464" and "507" only: left CL-464, CL-507, arrived none. The pin is kept: CL-508 to CL-514 arrived OPEN at later vault commits and are not this fold's to count
+#: ~~UNFOLDED_CL_VAULT = "f173546af91aa5e72a31ae801238501fa6f11a6d"~~   # its pin, struck 2026-11-03 by the F10 / CL-503 fold below
+UNFOLDED_CL_BASELINE = 77   # 2026-11-03 by the F10 / CL-503 fold (prod-49, dated note under ledger addendum 1036; left since the pin: CL-503; arrived: CL-508, CL-509, CL-510, CL-511, CL-512, CL-513, CL-514) MEASURED with id_registry.measure_pin at vault 9a0fbea on HEAD's CL_DISPOSITION plus "503" only, and the arithmetic closes
+UNFOLDED_CL_VAULT = "9a0fbeae7379a4a624756d02f6b7c6a4a922b760"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1908,6 +1910,7 @@ FOLDED_CL_IDS = frozenset({
     "456",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS - the kappa drift watch names when the re-run under 953 is due, records only (F10 / CL-456, prod-49, RULED in addendum 988)
     "491",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS - a first-run alert baseline is released after 24 h inside a flood budget; the digest names the shelf and the registration needs (F10 / CL-491, prod-49)
     "506",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS - kappa_estimate names no script, so no gate enters a loop closure; the worlds are a frozen copy pinned to the gate (F10 / CL-506, prod-49, 851852b6)
+    "503",    # L67 CR-COST-KNOWLEDGE-AND-BOUNDS - the hold route's judged rows carry their cost record; an unpriceable hold pass names its registration need (F10 / CL-503, prod-49, 91ff6263)
     "454",    # L10 CR-GOV-READINGS - a dated note's body is never a twin of the block above it (F44 / CL-454, prod-2f, 2026-10-29)
     "458",    # L92 CR-AGENT-LAW-HOOKS - each call the shell hook raises on is one absence-counter row (F121 / CL-458, prod-2f, 2026-10-29)
     "464",    # L48 CR-HARNESS-HYGIENE - the F22 gate's fence allows only each world's scratch, refuses a plant inside an allowed root, and counts a plant caught at its own site (F22 eleventh fold, prod-7a, 2026-11-03, addendum 1041)

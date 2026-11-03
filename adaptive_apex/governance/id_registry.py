@@ -2039,6 +2039,9 @@ CL_DISPOSITION: dict = {
     # F10 (2026-11-03, prod-49): CL-506 FIXED in 851852b6 - the drift watch named the
     # gate's script, pulling every mc_ script into the loops' closure; now a frozen copy
     "506": "CR-COST-KNOWLEDGE-AND-BOUNDS",
+    # F10 (2026-11-03, prod-49): CL-503 FIXED in 91ff6263 - the hold route's judged
+    # rows carry their cost record and an unpriceable hold pass names its need
+    "503": "CR-COST-KNOWLEDGE-AND-BOUNDS",
     "454": "CR-GOV-READINGS",
     "458": "CR-AGENT-LAW-HOOKS",
     # F22 eleventh fold (2026-11-03, prod-7a, addendum 1041): CL-464 FIXED - the
