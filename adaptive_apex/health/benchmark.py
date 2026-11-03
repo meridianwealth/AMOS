@@ -1356,6 +1356,26 @@ FAULT_CLASS: Dict[str, str] = {
     # the loop module's path bindings and the harness's scratch disagree after
     # a second redirect
     "CL-507": "K05",
+    # the gate is built and tested by hand with arguments, and the one caller
+    # that matters, the close, never reaches its measuring path
+    "CL-508": "K03",
+    # the plants are built and declared, and the close, the one caller that
+    # counts, never runs them
+    "CL-509": "K03",
+    # the gate and the assignments layer name different exceptions for the
+    # same refusal, and the gate's world reads the difference as a crash
+    "CL-510": "K05",
+    # the declared-key table is a slot the F86 build left for later
+    # declaration and nothing has filled it, so the mechanism that reads it
+    # has never acted
+    "CL-511": "K16",
+    # the shape map declares the family convention-less by design and the
+    # provenance gate reads the resulting refusal as a breach; two owners, one
+    # disagreement
+    "CL-512": "K05",
+    # the gate alone and the gate under the close give opposite verdicts on
+    # the same bytes
+    "CL-513": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
