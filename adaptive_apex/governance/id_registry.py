@@ -2285,6 +2285,7 @@ CL_DISPOSITION: dict = {
     "203": FOLDED_DONE,
     "522": FOLDED_DONE,   # F132: T2 parses each store once while it is unchanged (addendum 1074)
     "524": FOLDED_DONE,   # F132: T2's order path writes the one order-event journal (addendum 1074)
+    "504": FOLDED_DONE,   # F128: five T2 registrations as R-CL504-1 ruled, each spread a 99% bound (addendum 1077)
     # F129 TELEGRAM-ACTIVITY-FEED (2026-11-04, prod-18, addendum 1069): CL-514 FIXED as R-CL514-1 was ruled (1043) - an activity section
     # from the existing records, counts and words only; no register row
     "514": FOLDED_DONE,

@@ -997,8 +997,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "947bdb016d42dd006208fdd00d68fdc2cf90ce20"~~   # its pin, struck 2026-11-04 by the F132 fold below
 #: ~~UNFOLDED_CL_BASELINE = 100~~   # 2026-11-04 by the F132 / CL-522 + CL-524 fold (prod-8a, ledger addendum 1074; left since the pin: []; arrived: []) MEASURED with id_registry.measure_pin at vault a7a4c4d on HEAD's CL_DISPOSITION plus "522" and "524"
 #: ~~UNFOLDED_CL_VAULT = "a7a4c4d4020d449b1065af350606fd195155790a"~~   # its pin, struck 2026-11-04 by the F17 fold below
-UNFOLDED_CL_BASELINE = 102   # 2026-11-04 by the F17 fold (prod-92, ledger addendum 1078; left since the pin: 07, 50; arrived: 556, 557, 558, 559) MEASURED with id_registry.measure_pin at vault 0191cae on HEAD's CL_DISPOSITION plus "07", "50" and "555"
-UNFOLDED_CL_VAULT = "0191cae4031ddbcdee9dbd40a3e43922cb4ab996"
+#: ~~UNFOLDED_CL_BASELINE = 102~~   # 2026-11-04 by the F17 fold (prod-92, ledger addendum 1078; left since the pin: 07, 50; arrived: 556, 557, 558, 559) MEASURED with id_registry.measure_pin at vault 0191cae on HEAD's CL_DISPOSITION plus "07", "50" and "555"
+#: ~~UNFOLDED_CL_VAULT = "0191cae4031ddbcdee9dbd40a3e43922cb4ab996"~~   # its pin, struck 2026-11-04 by the F128 fold below
+UNFOLDED_CL_BASELINE = 101   # 2026-11-04 by the F128 / CL-504 fold (prod-e0, ledger addendum 1077; left since the pin: 504; arrived: none) MEASURED with tools/ratchet_pin.py at vault fae84c9 on HEAD's CL_DISPOSITION plus "504"
+UNFOLDED_CL_VAULT = "fae84c98d1b302779b8aa2bd88cf6b1279d5eaa3"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1461,6 +1463,7 @@ FOLDED_CL_IDS = frozenset({
     "545",    # L12 CR-FORWARD-EXPOSURE - a period's exposure word is read across its cycles; its score stays the last row's (F16, note under addendum 1067)
     "522",    # FOLDED_DONE (no register row) - T2 parses each store once while it is unchanged (F132, addendum 1074)
     "524",    # FOLDED_DONE (no register row) - T2's order path writes the one order-event journal (F132, addendum 1074)
+    "504",    # FOLDED_DONE (no register row) - five T2 registrations as R-CL504-1 ruled, each spread a 99% bound (F128, addendum 1077)
     "482",    # L31 CR-TRUSTED-PREFIX - T0 and T1 consume only the bars R-TB-4's record declares complete and name the exclusion on their rows (F43, addendum 1048)
     "465",    # FOLDED_DONE (no register row) - the order-race gate runs a Kraken-faithful venue and the no-echo venue at the bot's own K, CL-179's signature read KNOWN_CL179 and its gap named (F26, R-CL465-1, addendum 1039)
     "472",    # FOLDED_DONE (no register row) - the loop-stage parser folds once-bound module string constants, so a duplicate store basename resolves by its constant-named directory (F104, addendum 1032)
