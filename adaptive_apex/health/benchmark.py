@@ -1497,6 +1497,17 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-550": "K05",
     # the no-op proof's arms left their world after the aux feeds (F118)
     "CL-551": "K05",
+    # a measurement graded against a reference whose own age is unread: the
+    # check cannot tell drift from identity, and records neither
+    "CL-552": "K08",
+    # a stale measurement read as current: the reader selects the newest row
+    # and never asks how old the newest is
+    "CL-553": "K08",
+    # the proving work was designed per build before a daily runner existed;
+    # once the runner existed nothing re-read the drill against it, so the
+    # same full suite runs by hand many times a day beside the one run that is
+    # attributed
+    "CL-554": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -287,7 +287,7 @@ CLUSTERS = (
                   "wrong in BOTH directions, the toll gate's bar is "
                   "break-even rather than edge, and `r_volume_spike` charges "
                   "cost on every bar of its hold rather than per trip",
-        rows=("06", "09", "14", "17", "152", "198", "207", "216", "217", "222", "223", "224", "229", "284", "306", "311", "329", "433", "439", "440", "442", "443", "455", "456", "491", "503", "506", "529", "531"),
+        rows=("06", "09", "14", "17", "152", "198", "207", "216", "217", "222", "223", "224", "229", "284", "306", "311", "329", "433", "439", "440", "442", "443", "455", "456", "491", "503", "506", "529", "531", "553"),
         founded_on=("06", "09", "14", "17"),
         files=("config/hunt_config.yaml",
                "adaptive_apex/execution/cost_registry.py",
@@ -355,7 +355,7 @@ CLUSTERS = (
                   "in volume and have never reached a gate, and a timestamp "
                   "the estate minted itself is used where the DATA's own time "
                   "is owed (estate-wide, three loops)",
-        rows=("10", "16", "66", "72", "214", "327", "410", "416", "487", "518", "532"),
+        rows=("10", "16", "66", "72", "214", "327", "410", "416", "487", "518", "532", "552"),
         founded_on=("10", "16", "66", "72"),
         files=("adaptive_apex/data_vendors/market_data.py",
                "adaptive_apex/data_vendors/http_client.py",
@@ -1684,6 +1684,15 @@ CLUSTERS = (
         files=("adaptive_apex/contracts/order_tagging.py", "adaptive_apex/runtime/live_bot.py", "adaptive_apex/connectors/venue_telemetry.py"),
         tier=2,
         note="The parse can take the middle fields as the id, since the signal time and sequence are fixed from the right; its docstring calls itself the exact inverse. DECLINED PROPOSALS at intake — F101-SIZER-OMITS-DEPLOYED-FLAT: F101 is the sizer's netting of a fixed fee in T2; the tag's grammar shares only the file that calls it; F132-LOOP-SCHEDULER: F132 writes the journal; the tag's grammar is a contract defect the journal works around by carrying the id; F135-T2-UNKNOWN-ORDER: F135 is looking up an order whose existence is unknown; this is the tag grammar refusing a strategy's id, whichever order it is on; F23-TESTING-ENGINE-LOG: F23 added the fallback and is folded; the grammar is the contract's; F28-LIVE-PATH-RESIDUE: F28 is the live bot's order lifecycle and is folded; this is the tag contract.",
+    ),
+    Cluster(
+        key="F139-SUITE-TIME-ONE-RUNNER",
+        mechanism="the estate's proving work is repeated and serialised where its answer is already on record: every build owes a full suite twice by hand while the nightly promotion runs it daily and attributes it; the close's test step is serial and its base-side gates re-run verdicts of commits that cannot change; the only import-closure selector picks gates, never tests; no per-test duration is recorded",
+        rows=("554",),
+        founded_on=("554",),
+        files=("adaptive_apex/governance/handoff_check.py", "adaptive_apex/governance/release_gates.py", "scripts/run_module_selftest.py", "FIX_DRILL.md", "conftest.py"),
+        tier=2,
+        note="Opened 2026-11-04 by amos-assistant on Hussain's word in the assistant session (the modular-tests, one-runner ask and his \"yes\" to one fault with three builds). research/R-SUITE-TIME-modular-tests-one-runner.md carries the measurements and the break test B1 to B6. Build order: 3 (durations store and the close's -n) first so the other two are measured, then 1 (closure selection with its pre-registered recall replay), then 2 (the drill's words). DECLINED PROPOSALS at intake — F106-SEALED-SUITE: F106's mechanism is WHERE a run happens (a sealed export, two lanes, no live store written); this fault is HOW OFTEN and BY WHOM the same run happens and which tests a builder selects, which F106 does not touch and which stands whether or not the run is sealed; F118-RELEASE-GATE-CLEARING: F118 repairs individual stale gates so the promotion can pass; this fault is the repetition of passing work (the base side re-run, the full suite by hand) and the absence of test selection, not any gate's verdict; F119-S28-RELEASE-FLOW: F119's mechanism is the three code lines and how a commit is promoted and adopted; this fault changes nothing about promotion, it reads the nightly promotion as the one full-suite proof that already exists and removes the hand-run duplicates beside it; F22-HARNESS-HYGIENE: F22's mechanism is a harness that touches what it should not (git, live stores); this fault is a harness that repeats what it need not and measures nothing, a cost defect with no hygiene breach; F91-SESSION-ACCOUNTABILITY: F91 owns the close's RECORD (who closed, what was tagged); this fault is the close's COST and the builder's selection, which change no accountability field.",
     ),
 )
 
