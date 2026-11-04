@@ -394,7 +394,7 @@ CLUSTERS = (
                   "~47x-oversampled series, and forward evidence cannot tell "
                   "a QUIET strategy from a STUCK engine because the same \"no "
                   "trades\" reaches both",
-        rows=("08", "63", "480", "490", "501", "523", "525"),
+        rows=("08", "63", "480", "490", "501", "523", "525", "545"),
         founded_on=("08", "63"),
         files=("scripts/t1_paper_run.py",
                "adaptive_apex/runtime/live_lifecycle.py",
@@ -518,7 +518,7 @@ CLUSTERS = (
                   "through a YAML dumper and destroys every comment, and a "
                   "determinism test asserts exclusive ownership of a SHARED "
                   "global counter",
-        rows=("85", "86", "102", "112", "156", "201", "204", "215", "218", "233", "234", "236", "244", "288", "289", "290", "357", "358", "365", "366", "370", "371", "383", "391", "392", "417", "464", "507"),
+        rows=("85", "86", "102", "112", "156", "201", "204", "215", "218", "233", "234", "236", "244", "288", "289", "290", "357", "358", "365", "366", "370", "371", "383", "391", "392", "417", "464", "507", "546"),
         founded_on=("85", "86", "102", "112"),
         files=("adaptive_apex/governance/import_closure.py",
                "scripts/ibkr_probe_prepare.py",
@@ -1332,7 +1332,7 @@ CLUSTERS = (
     Cluster(
         key="F98-IN-PLACE-STORE-WRITES",
         mechanism="standing loops rewrite stores in place (truncate then write) while the daemon manager restarts them with a forced tree kill, so a restart, crash or power loss mid-write leaves a torn store",
-        rows=("336", "351", "438"),
+        rows=("336", "351", "438", "544"),
         founded_on=("336",),
         files=("adaptive_apex/runtime/durable_replace.py", "scripts/daemon_manager.py"),
         tier=2,

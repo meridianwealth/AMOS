@@ -1480,6 +1480,12 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-542": "K05",
     # a usage exit read as a RED verdict (F118)
     "CL-543": "K05",
+    # a store's torn tail stops a standing loop at startup
+    "CL-544": "K03",
+    # a forward reader's reduction hides the word that saw a bar
+    "CL-545": "K03",
+    # an absent record reads as a count of zero
+    "CL-546": "K03",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
