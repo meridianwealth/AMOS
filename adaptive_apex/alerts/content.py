@@ -100,6 +100,14 @@ def render_digest(lines: Sequence[str], *, data_day: str) -> str:
     return _cut(f"{head}\n{body}")
 
 
+def render_activity(lines: Sequence[str], *, data_day: Optional[str]) -> str:
+    """The activity section (F129, R-CL514-1), under the newest day any of its
+    records carries; each line carries its own record's day (`activity.section`)."""
+    head = f"<b>AMOS activity — newest record {html.escape(data_day or 'none')}</b>"
+    body = "\n".join("• " + html.escape(str(l)) for l in lines)
+    return _cut(f"{head}\n{body}")
+
+
 def split_message(text: str, limit: int = MAX_LEN) -> List[str]:
     """A long reply as several messages, each within Telegram's limit, split
     at a line break where one exists; nothing is dropped (the ASK tier's

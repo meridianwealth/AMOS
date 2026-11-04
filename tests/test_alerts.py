@@ -417,7 +417,10 @@ def test_cycle_first_run_baselines_sends_the_p0_and_the_digest_and_writes_the_he
     assert ("daemon:tester", "sent") in kinds
     assert ("digest:" + DAY, "digest") in kinds
     assert summ["digest"] == "sent" and summ["sent"] == 1
-    assert [m["silent"] for m in s.sent] == [False, True]
+    # the page, the digest, and the digest's second message (F129, R-CL514-1): the
+    # activity section, silent like the digest. Was [False, True] until 2026-11-04.
+    assert [m["silent"] for m in s.sent] == [False, True, True]
+    assert "AMOS activity" in s.sent[2]["text"] and summ["activity"] == "sent"
     hb = json.load(open(os.path.join(root, la.HEARTBEAT_REL)))
     assert hb["configured"] is True and hb["last_cycle_epoch"] == NOW and "pid" not in hb
     # second cycle an hour later: P0 repeats, digest not re-sent

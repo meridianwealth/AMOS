@@ -1137,6 +1137,22 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    'scripts/mc_f129_activity_feed.py': {
+        'DR.write_text(p, text)':
+            "the gate's planted estate, under the tempfile.mkdtemp root `run` removes in its finally; never a live store, never under artifacts/ (the record goes through write_record)",
+        'DR.write_text(p, "{not json")':
+            'I4 corrupts a record of the planted estate, in its mkdtemp root; never a live store',
+        'DR.write_text(p, keep)':
+            'I4 restores that record, in the same mkdtemp root; never a live store',
+        'shutil.move(p, hold)':
+            'I1 takes a record of the planted estate aside, in its mkdtemp root; never a live store',
+        'shutil.move(hold, p)':
+            'I1 puts it back, in the same mkdtemp root; never a live store',
+        'shutil.copytree(os.path.join(root, "data"), os.path.join(d, "data"))':
+            'I6 copies the planted estate into another mkdtemp root for a cycle; never a live store',
+        'shutil.copytree(os.path.join(root, "data"), os.path.join(d2, "data"))':
+            "I6's second copy, likewise",
+    },
     # prod-c5's F16 / CL-490 gate (2026-11-03). Read before declaring: its one
     # site is plant P2's truncated copy of one world's parity record, written
     # beside that record inside the world's tempfile.mkdtemp root (removed in

@@ -238,6 +238,33 @@ def cycle(root: str, *, now: float, day: str, hour: int, sender, configured: boo
                 ob.append(root, {**base, "kind": "failed", "result": str(res.get("error") or "send failed")[:200]})
                 summary["digest"] = "failed"
 
+    # the activity section (F129, R-CL514-1): the digest's second message, because the
+    # digest alone already reaches most of Telegram's limit and a cut would lose its tail.
+    # Its own row, so a failed section retries without re-sending the digest.
+    if hour >= queue.DIGEST_HOUR and not ob.activity_sent(ob.read(root), day):
+        from adaptive_apex.alerts import activity
+        act_lines, act_day = activity.section(root, day=day)
+        text = content.render_activity([ln.text for ln in act_lines], data_day=act_day)
+        base = {"at": now, "day": day, "key": f"digest:{day}:activity", "tier": rules.P2, "data_day": act_day}
+        bad = content.violations(text, secrets)
+        if bad:
+            ob.append(root, {**base, "kind": "failed", "result": "content refused: " + "; ".join(bad)})
+            summary["activity"] = "refused"
+        elif not configured:
+            if not any(r.get("key") == base["key"] and r.get("kind") == "unconfigured" for r in ob.read(root)):
+                ob.append(root, {**base, "kind": "unconfigured"})
+            summary["activity"] = "unconfigured"
+        else:
+            if summary["sent"] or summary["digest"] == "sent":
+                sleep(queue.RATE_GAP_S)
+            res = sender.send(text, silent=True)
+            if res.get("ok"):
+                ob.append(root, {**base, "kind": "activity", "message_id": res.get("message_id")})
+                summary["activity"] = "sent"
+            else:
+                ob.append(root, {**base, "kind": "failed", "result": str(res.get("error") or "send failed")[:200]})
+                summary["activity"] = "failed"
+
     # a rulings sitting left mid-answer for thirty minutes is abandoned: closed, one line to him (the batch is the
     # ratified K and no longer ratchets — ruling 2, addendum 665)
     try:

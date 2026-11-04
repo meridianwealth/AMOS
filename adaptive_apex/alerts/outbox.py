@@ -21,6 +21,8 @@ Row kinds (`KINDS`):
   ack          the operator acknowledged (button or /ack)
   mute         the operator muted the key until `muted_until` (P0 ignores it)
   digest       the day's digest went out (one per day)
+  activity     the day's activity section went out (one per day, F129), its own row so
+               a failed section retries without re-sending the digest
   unconfigured no token / chat id — recorded once per key per day, nothing sent
   pipe_red     the pipe has been down 30 minutes; a RED receipt was filed
 
@@ -38,7 +40,7 @@ OUTBOX_REL = os.path.join("data", "alerts", "outbox.jsonl")
 
 KINDS = ("queued", "sent", "repeat", "escalated", "failed", "deferred",
          "baseline", "resolved", "ack", "mute", "digest", "unconfigured",
-         "pipe_red")
+         "pipe_red", "activity")
 REQUIRED = ("kind", "at", "day", "key", "tier")
 
 
@@ -180,10 +182,14 @@ def digest_sent(rows: Iterable[dict], day: str) -> bool:
     return bool(rows_of_kind(rows, "digest", day))
 
 
+def activity_sent(rows: Iterable[dict], day: str) -> bool:
+    return bool(rows_of_kind(rows, "activity", day))
+
+
 def last_ok_send_at(rows: Iterable[dict]) -> Optional[float]:
     best: Optional[float] = None
     for r in rows:
-        if r.get("kind") in ("sent", "repeat", "escalated", "digest"):
+        if r.get("kind") in ("sent", "repeat", "escalated", "digest", "activity"):
             at = r.get("at")
             if at is not None and (best is None or at > best):
                 best = at
@@ -196,7 +202,7 @@ def first_failure_since_ok(rows: Iterable[dict]) -> Optional[float]:
     first: Optional[float] = None
     for r in rows:
         kind = r.get("kind")
-        if kind in ("sent", "repeat", "escalated", "digest"):
+        if kind in ("sent", "repeat", "escalated", "digest", "activity"):
             first = None
         elif kind == "failed" and first is None:
             first = r.get("at")

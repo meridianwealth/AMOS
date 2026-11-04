@@ -19,6 +19,8 @@ writes anything but an outbox row):
   /status           the daemon table (alive / down) and the alerts heartbeat age
   /tasks            the fix-class-I list — what waits on Hussain
   /digest           today's digest lines, on demand
+  /activity         what the live release is doing, from the records (F129): counts and
+                    the estate's words, each line dated by its own record
   /why <id>         a finding's own symptom / likely_cause / fix_class, by id
   /ack <key>        acknowledge an open alert (an outbox row)
   /mute <key> <24h|7d>   mute a P1 key (an outbox row; a P0 ignores it)
@@ -40,7 +42,7 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 API = "https://api.telegram.org/bot{token}/{method}"
 CALLBACK_MAX = 64
 TOKEN_KEY, CHAT_KEY = "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"
-READ_ONLY_COMMANDS = ("/status", "/tasks", "/digest", "/why", "/ack", "/mute", "/help")
+READ_ONLY_COMMANDS = ("/status", "/tasks", "/digest", "/activity", "/why", "/ack", "/mute", "/help")
 REFUSAL = ("read-only: this bot answers questions and takes acknowledgements and mutes. "
            "A state change is signed on the run-room path, never typed here.")
 
@@ -214,6 +216,11 @@ def handle(update: dict, *, root: str, now: float, day: str, chat_id: str,
         from .content import render_digest
         lines, data_day = digest(root, day=day, daemon_alive=daemon_alive)
         return Reply(render_digest(lines, data_day=data_day), html=True)
+    if cmd == "/activity":
+        from .activity import section
+        from .content import render_activity
+        lines, data_day = section(root, day=day)
+        return Reply(render_activity([ln.text for ln in lines], data_day=data_day), html=True)
     if cmd == "/why":
         return Reply(why_text(root, args[0] if args else ""))
     if cmd == "/ack":
