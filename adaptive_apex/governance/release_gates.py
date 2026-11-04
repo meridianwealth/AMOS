@@ -156,7 +156,7 @@ WORKERS = 4
 # still FAILS. Three is a ceiling from loaded measurements (some ran beside
 # other work): the first TIMEOUT under a three-times budget re-opens CL-423.
 # A budget is never widened to pass one run.
-# mc_cl416_clock_joins, mc_f100_vault_readers, mc_f109_adopt_authority and
+# mc_cl416_clock_joins, ~~mc_f100_vault_readers,~~ mc_f109_adopt_authority and
 # mc_f36_stage_report_notes added 2026-11-04 by session prod-f7 under addendum
 # 984's rule: each read TIMEOUT at the default in the promotion's run, and each
 # ran past it with no limit in a hermetic export of 1b1ddb4e, history carried,
@@ -167,7 +167,10 @@ WORKERS = 4
 # mc_f66b_scratch_and_sites added the same day on the same footing: GREEN, 2346.2 s, in a
 # hermetic export of 78e15506, eight gates at once. mc_hunt_by_shape ran 6316.7 s in that run,
 # past its 5170 s budget, and mc_f56_done_credit 5443.0 s against 5694 s: that run took no slots,
-# so it had eight budgeted gates beside each other, which the two-slot cap forbids. Neither budget moved.
+# so it ran ~~eight~~ several budgeted gates beside each other, which the two-slot cap forbids. Neither budget moved.
+# mc_f100_vault_readers STRUCK the same day: its 1467.5 s was the run that aborted at collection and tested
+# nothing, so that was no measurement of the gate. Repaired, it reached state S3 of its states and was stopped at
+# 14000 s under load, so its real runtime is unmeasured (CL-562's row) and it keeps the default, reading TIMEOUT.
 #: the first measurement day; each entry now carries its own date
 GATE_BUDGETS_MEASURED_ON = "2026-10-28"
 #: CL-423 (C): the multiple of the recorded measurement each budget is
@@ -189,7 +192,6 @@ GATE_BUDGETS_S = {
     "scripts/mc_cl410_series_clock.py": 13122,      # measured 4374 s, recorded 2026-10-28
     "scripts/mc_cl415_sibling_identity.py": 6341,   # measured 2113.5 s, recorded 2026-10-29
     "scripts/mc_executor.py": 3349,                 # measured 1116.1 s, recorded 2026-10-28
-    "scripts/mc_f100_vault_readers.py": 4403,       # measured 1467.5 s, recorded 2026-11-04
     "scripts/mc_f102_averaged_trading.py": 13005,   # measured 4334.8 s, recorded 2026-10-28
     "scripts/mc_f109_adopt_authority.py": 4112,     # measured 1370.5 s, recorded 2026-11-04
     "scripts/mc_f12_station.py": 9427,              # measured 3142.1 s, recorded 2026-10-28
