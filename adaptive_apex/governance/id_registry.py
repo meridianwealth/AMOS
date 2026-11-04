@@ -2276,6 +2276,8 @@ CL_DISPOSITION: dict = {
     # ruled (1046) - the occasion's statistic kept as built with its measured size domain, F59's gate
     # accepted RED on the ruled checks, F65's gate pins the over-size side; no register row
     "203": FOLDED_DONE,
+    "522": FOLDED_DONE,   # F132: T2 parses each store once while it is unchanged (addendum 1074)
+    "524": FOLDED_DONE,   # F132: T2's order path writes the one order-event journal (addendum 1074)
     # F129 TELEGRAM-ACTIVITY-FEED (2026-11-04, prod-18, addendum 1069): CL-514 FIXED as R-CL514-1 was ruled (1043) - an activity section
     # from the existing records, counts and words only; no register row
     "514": FOLDED_DONE,
