@@ -1517,6 +1517,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a loop's input has no refresher of its own, so its cadence is another
     # loop's (F132: the tester's bars)
     "CL-557": "K05",
+    # a derived feed computed from an input that stopped: the output keeps a
+    # live stamp and a live label while its basis is a two-month-old constant
+    "CL-558": "K08",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
