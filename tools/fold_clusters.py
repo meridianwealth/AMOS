@@ -1396,7 +1396,7 @@ CLUSTERS = (
     Cluster(
         key="F106-SEALED-SUITE",
         mechanism="the suite and the gates run where data/ is the live store and tests read or silently skip on live store content, so a test run is not isolated and a sandbox run hides tests",
-        rows=("378", "411", "412"),
+        rows=("378", "411", "412", "566"),
         founded_on=("378",),
         files=("conftest.py",),
         tier=2,
