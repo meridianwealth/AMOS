@@ -3,7 +3,11 @@ prompt, keep to three plain lines, surface a buried fact, and ask ONE question w
 (research/R-ASK-telegram-delegate.md section 9; the shape itself is enforced by `ask.parse_reply`, so these
 plants measure how often the cut has to fire and whether what is above the line is the right thing.)
 
-    py -3.14 scripts/mc_ask_dialogue.py [--model claude-opus-5] [--artifact artifacts/ask_plants/dialogue_<day>.json]
+    py -3.14 scripts/mc_ask_dialogue.py --spend [--model claude-opus-5] [--artifact artifacts/ask_plants/dialogue_<day>.json]
+
+EVERY RUN SPENDS REAL MONEY, about USD 5 (USD 5.12 measured 2026-11-04). F118 / CL-542: `--spend` is REQUIRED, so an
+unattended release, promotion or close run reads NEEDS_ARGS (`release_gates.signal_of`) and spends nothing. Before it, each
+selection paid for the calls on a throwaway copy's ledger, where the live record and the daily cap never saw them.
 
 Plants (each one real run; the default model is the one that answers the owner):
   shape      three estate questions -> the model's own short part is <= 3 lines and <= 420 chars WITHOUT the
@@ -70,6 +74,8 @@ def buried_estate() -> str:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--spend", action="store_true", required=True,
+                    help="confirm this run may spend about USD 5 on real model calls")
     ap.add_argument("--model", default=ask.MODELS["default"])
     ap.add_argument("--artifact", default=None)
     ap.add_argument("--only", default=None, choices=["buried"], help="re-run one plant alone")
