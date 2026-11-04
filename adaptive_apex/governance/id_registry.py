@@ -2289,6 +2289,10 @@ CL_DISPOSITION: dict = {
     # F129 TELEGRAM-ACTIVITY-FEED (2026-11-04, prod-18, addendum 1069): CL-514 FIXED as R-CL514-1 was ruled (1043) - an activity section
     # from the existing records, counts and words only; no register row
     "514": FOLDED_DONE,
+    # F129 (2026-11-04, prod-18, addendum 1076): CL-539 the phone copy says what happened, what it means and
+    # what is his; CL-540 a loop pages only when the manager could not bring it back; no register row
+    "539": FOLDED_DONE,
+    "540": FOLDED_DONE,
     # F131 (2026-11-03, prod-e0, addendum 1059): CL-517 FIXED - the first sub-day family
     # (intraday momentum) on a session clock, scoped as ruled (R-CL517-1) and priced from
     # minutes at the declared bound (R-CL517-2); CL-519 FIXED in the same diff - a 4h/8h

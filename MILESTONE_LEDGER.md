@@ -95763,3 +95763,34 @@ LEFTOVERS:
 - the shrinkage alternative of Gelman and of Jensen, Kelly and Pedersen is not built — `LIMIT — the method if the forward record re-opens addendum 621`
 - the station below the book point on the wider set — `CL-559`
 FILES: `adaptive_apex/research/pool_deflation.py`, `adaptive_apex/research/creation_score.py`, `adaptive_apex/research/hold_route.py`, `adaptive_apex/research/premium_stage.py`, `scripts/loop_background.py`, `scripts/mc_cl07_pool_deflation.py`, `tests/test_cl07_pool_deflation.py`, `research/R-F17-creation-feedback-circuit.md`, `artifacts/mc_cl07_pool_deflation/run_2026-11-04.json`, `adaptive_apex/research/family_convention.py`, `config/family_conventions.yaml`, `adaptive_apex/alerts/rules.py`, `scripts/measure_strategy_metrics.py`, `scripts/mc_cl50_convention_circuit.py`, `tests/test_cl50_convention_circuit.py`, `research/f17_measurements/`, `artifacts/mc_cl50_convention_circuit/run_2026-11-04.json`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `MILESTONE_LEDGER.md` (this addendum); vault `05-build/open-items.md` (rows CL-07, CL-50, CL-555, CL-559, L97).
+
+## Addendum 1076 — F129 / CL-539 + CL-540 FIXED: what reaches the phone, and when. A managed loop pages only when the manager could not bring it back, a failed read no longer makes a healthy loop a ghost, and every alert says what happened, what it means and what is his (session adaptive-apex-oneclick-prod-18, F129#2; 2026-11-04)
+
+**THE GAP.** Hussain, verbatim: *"alerts on telegram are gibberish. it shouldve said clearly it needs ibkr login"*, and *"all the self resolved ones why is it reporting to me if nothing's needed from me. it makes a real problem get missed"*. `adaptive_apex/alerts/rules.py` `daemons_down` paged on the first dead reading while its own body said the manager restarts the loop within five minutes. Every body was written for an engineering session. evidence@0d0a640fe5d0
+
+**THE BUILD (R3: what it does that the check does not require).**
+- `rules.daemon_persistence`: a loop reads as down to the page rule only after 660 s, two ensure cycles and a poll. Derived from `data/alerts/outbox.jsonl`: 122 daemon pages resolved on 2026-11-04, 118 inside that window. `daemons_down` is unchanged and pages what it is shown, so addendum 626's registration-is-the-alarm stands. A loop back sooner is a `self_healed` outbox row and a count in the digest.
+- `scripts/daemon_manager.py`: `_proc_create_time` separates a failed read (`UNREAD`) from a gone process and reads through psutil first, `_alive` never reads a failed read as dead, the walker never kills a process its pid record names, and each kill row now records the pid record it saw.
+- `adaptive_apex/alerts/wording.py` and `content.render_plain`: the phone copy. The rule's own lines stay unchanged as the engineering record. A census test fails on a rule with no wording.
+Build commit 33e433c0.
+
+**WHAT WAS NOT ESTABLISHED, and the row asked for it.** The cause of the ghost-kill bursts. `_proc_create_time` returned "not running" on a 10 s PowerShell timeout, which is a real hole in the code, but the probe took 1.15 to 1.75 s over 12 calls with about nine closes running, so today's load did not reproduce it. The bursts follow closes starting by about 20 minutes, on two bursts, and that is only a correlation. The kill rows now carry what the next one needs. Where this does not move the kill rate, that is the finding.
+
+**THE GATE.** `scripts/mc_cl540_daemon_pages.py`, pre-registered in its docstring: GREEN on seeds 20261104, 540, 7 and fresh 91234 at 300 worlds each. Plants at-once, timeout-dead and kill-named each RED. The replay keeps 4 of 122 real pages. A defect in the gate, found by running it: I1 first failed on its own arithmetic for which stops a poll could see. `scripts/mc_alerts.py` reads ALL SEVEN RED. **Its green plant was amended and is disclosed:** it counted one message on a green estate and now counts two silent messages, the digest and its section (R-F129-1). Its claim, no alert on a green estate, is unchanged. `research/R-CL539-CL540-what-reaches-the-phone.md` carries the rest.
+
+**R-CL540-1, self-resolved, provisional, IN FORCE AWAITING PRESENTATION:** the 660 s window. A real outage waits up to about 12 minutes to page; the kill switch and a stuck entry have no such window.
+
+**R-CL539-1, self-resolved, provisional, IN FORCE AWAITING PRESENTATION:** the key and the source come off the phone copy and stay on the outbox row. The row named this as the one preference to put to him.
+
+**Live only after a release carrying it is adopted.** Until then his phone reads as it did.
+
+RULINGS: none raised. R-CL540-1 and R-CL539-1 are self-resolved and provisional, routed to amos-assistant.
+
+**LEFTOVERS:**
+- `CL-530` the IBKR logout still pages nothing. This build gives such a rule plain words and does not add the rule.
+- `LIMIT — the cause of the ghost-kill bursts is not established; the next burst's kill rows will carry the pid record to read it`
+- `LIMIT — a failed process read holds back a restart for as long as it lasts, and such a loop neither restarts nor pages; on psutil that means an access refusal`
+- `LIMIT — a crash-looping loop that a poll happens to catch alive restarts the page clock, which delays a page and suppresses none`
+- `LIMIT — the plain words are judged by reading them, and whether he finds them clear is his to say`
+
+FILES: adaptive_apex/alerts/rules.py (daemon_persistence, digest); adaptive_apex/alerts/wording.py; adaptive_apex/alerts/content.py (render_plain); adaptive_apex/alerts/outbox.py (the self_healed kind); scripts/daemon_manager.py (_proc_create_time, _alive, clear_unmanaged); scripts/loop_alerts.py (cycle); scripts/mc_cl540_daemon_pages.py; scripts/mc_alerts.py (plant_green); tests/test_cl539_alert_wording.py; tests/test_cl540_daemon_pages.py; tests/test_alerts.py; research/R-CL539-CL540-what-reaches-the-phone.md; artifacts/cl540_daemon_pages/gate_seeds_20261104_540_7_91234.json.
