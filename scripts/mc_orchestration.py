@@ -290,7 +290,9 @@ def simulate(world: World, pol: Policy, rates: dict, rng: random.Random,
         pool.sort(key=lambda k: (remaining[k]["tier"], -remaining[k]["rows"]))
         return pool
 
-    while remaining and guard < 500:
+    # F118, a section 46.3 repair: a runaway guard, scaled with the world. At a fixed 500 the serial policy ran
+    # out of rounds at 102 of 131 live clusters, and I4 read that as a policy dropping work.
+    while remaining and guard < max(500, 50 * len(world.clusters)):
         guard += 1
         rounds += 1
 
