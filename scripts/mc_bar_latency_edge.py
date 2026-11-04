@@ -296,8 +296,13 @@ def part_real(run_on, workers):
     passes = [json.loads(l) for l in
               (REPO / "data" / "loop_state" / "bg_passes.jsonl")
               .read_text(encoding="utf-8").splitlines() if l.strip()]
-    cells = sorted({(r["family"], r["instrument"]) for r in passes
-                    if r.get("final_pass")})
+    every_cell = sorted({(r["family"], r["instrument"]) for r in passes
+                         if r.get("final_pass")})
+    # F118 / CL-468, a section 46.3 repair (artifacts/f118_stale_gates_repair_prediction_2026-11-04.md):
+    # the question here is what a fill delay does to a timing rule, so the leg reads the families GRIDS
+    # carries and names the rest. A hold (`buy_and_hold`, route hold-premium) has no timing to delay.
+    cells = [c for c in every_cell if c[0] in rs.GRIDS]
+    skipped = sorted(set(every_cell) - set(cells))
     intervals = sorted({str(r.get("interval")) for r in passes})
     costs, fams = loop_costs(sorted(set(syms) | {i for _, i in cells}), run_on)
     with ProcessPoolExecutor(max_workers=workers) as ex:
@@ -356,6 +361,7 @@ def part_real(run_on, workers):
             "intraday_summary": summ, "family_interval_medians": fam_summ,
             "absent": [b for b in intra if "absent" in b],
             "passing_cells": daily,
+            "skipped_not_timing": skipped,
             "passing_cells_summary": {
                 "cells": len(daily),
                 "d1_sharpe_positive": len(surv),
