@@ -1476,6 +1476,10 @@ FAULT_CLASS: Dict[str, str] = {
     # a fill priced from one feed is scored against another feed's closes, a
     # steady level apart
     "CL-541": "K05",
+    # a gate spends real money on a bare run, unseen by the live ledger (F118)
+    "CL-542": "K05",
+    # a usage exit read as a RED verdict (F118)
+    "CL-543": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
