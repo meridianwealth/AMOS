@@ -95606,3 +95606,16 @@ LEFTOVERS: R-CL525-1 is presented next as its own item — `RULING CL-525`
 
 RULINGS: CL-523 RATIFIED by Hussain on R-CL523-1, *"okay yes"* (addendum 1067: the paper twin follows R-CL521-3's hold, a too-late decision queued and never pretended, the next signal judged against the position the queue will leave, as built); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 1072 — F16 CL-525's self-resolved reading R-CL525-1 RATIFIED by Hussain: on a paper trade row `decided_on` keeps its name and its value, the fill bar, and `decision_bar` is added to carry the decision's own bar, as built under addendum 1067 (session amos-assistant presenting; 2026-11-04)
+
+**What was presented.** R-CL525-1, self-resolved by session prod-49 while building F16 / CL-523 and CL-525 (addendum 1067, repo 2adf8045), marked PROVISIONAL, IN FORCE, AWAITING PRESENTATION under addendum 718 and sent in the F16#4 hand-off: CL-525 found the paper twin stamping `decided_on` as the FILL bar; every trade-row reader reads it that way, so prod-49 kept the field's name and value and added `decision_bar`, which carries the decision's own bar. The alternative, renaming across the seven trade-row readers, gains nothing and risks breaking one. Break test: the seven readers read in code (the row's nineteen `decided_on` sites are mostly verdict and batch rows); behaviour does not change. Presented in plain terms. One yes-no.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-CL525-1 is RATIFIED in authority, no longer provisional; built as it stands under addendum 1067, nothing changes in code. (i) On a paper trade row `decided_on` is the FILL bar, by name and value, and every reader that reads it so is correct; (ii) `decision_bar` is the decision's own bar and is the field any reader wanting the decision time reads; (iii) a reader written after this date that reads `decided_on` as the decision time is a defect of that reader, not of the row; (iv) no recorded row moves by this act.
+
+LEFTOVERS: a glossary line naming the two fields' meanings belongs in the vault glossary's paper-twin terms, a one-line act for whichever session next touches it — `RULING CL-525`
+
+RULINGS: CL-525 RATIFIED by Hussain on R-CL525-1, *"yes"* (addendum 1067: `decided_on` keeps its name and value, the fill bar, and `decision_bar` is added, as built); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
