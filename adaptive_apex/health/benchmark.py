@@ -1529,6 +1529,10 @@ FAULT_CLASS: Dict[str, str] = {
     # a test's exact-equality reading of live samples goes red on a float
     # near-tie, read as another build's regression
     "CL-561": "K00:measured",
+    # a gate's pytest walked the temp folder and tested nothing (F118)
+    "CL-562": "K05",
+    # an adopt-authority gate's negatives read against the live ledger (F118)
+    "CL-563": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
