@@ -1511,6 +1511,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a displayed figure's scale changes by row date and the reader is not
     # told
     "CL-555": "K03",
+    # one unparseable store line stops the whole nightly at an unguarded reader
+    # (cause of the line not located)
+    "CL-556": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
