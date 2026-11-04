@@ -2299,6 +2299,7 @@ CL_DISPOSITION: dict = {
     # bar's close instant is one hour after its stamp
     "517": FOLDED_DONE,
     "519": FOLDED_DONE,
+    "554": FOLDED_DONE,   # F139: the test selector, the gate record and the durations store (prod-2f, addendum 1079)
 }
 
 

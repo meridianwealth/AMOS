@@ -1001,8 +1001,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "0191cae4031ddbcdee9dbd40a3e43922cb4ab996"~~   # its pin, struck 2026-11-04 by the F128 fold below
 #: ~~UNFOLDED_CL_BASELINE = 101~~   # 2026-11-04 by the F128 / CL-504 fold (prod-e0, ledger addendum 1077; left since the pin: 504; arrived: none) MEASURED with tools/ratchet_pin.py at vault fae84c9 on HEAD's CL_DISPOSITION plus "504"
 #: ~~UNFOLDED_CL_VAULT = "fae84c98d1b302779b8aa2bd88cf6b1279d5eaa3"~~   # its pin, struck 2026-11-04 by the F129 / CL-539 + CL-540 fold below
-UNFOLDED_CL_BASELINE = 100   # 2026-11-04 by the F129 / CL-539 + CL-540 fold (prod-18, ledger addendum 1076; left since the pin: CL-539, CL-540; arrived: CL-560) MEASURED with id_registry.measure_pin at vault ef267a6 on HEAD's CL_DISPOSITION plus "539" and "540" only
-UNFOLDED_CL_VAULT = "ef267a6fa915a91be119756960781ad2ddc2629c"
+#: ~~UNFOLDED_CL_BASELINE = 100~~   # 2026-11-04 by the F129 / CL-539 + CL-540 fold (prod-18, ledger addendum 1076; left since the pin: CL-539, CL-540; arrived: CL-560) MEASURED with id_registry.measure_pin at vault ef267a6 on HEAD's CL_DISPOSITION plus "539" and "540" only
+#: ~~UNFOLDED_CL_VAULT = "ef267a6fa915a91be119756960781ad2ddc2629c"~~   # its pin, struck 2026-11-04 by the F139 / CL-554 fold below
+UNFOLDED_CL_BASELINE = 100   # 2026-11-04 by the F139 / CL-554 fold (prod-2f, ledger addendum 1079; CL-554 FOLDED_DONE; arrived since the pin: CL-561) MEASURED with id_registry.measure_pin at vault b8c4529 on HEAD's CL_DISPOSITION plus "554" only
+UNFOLDED_CL_VAULT = "b8c4529a38e33f7dedecf7d7d25da5103ce0899a"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1450,6 +1452,7 @@ UNFOLDED_CL_VAULT = "ef267a6fa915a91be119756960781ad2ddc2629c"
 #: concurrent engineering write. If one is ever required, it is its own dated
 #: ruling and not a line edit here.
 FOLDED_CL_IDS = frozenset({
+    "554",    # F139 DONE (no register row) - a build owes the tests its change reaches, and the nightly is the one full-suite proof (prod-2f, addendum 1079)
     "539",    # FOLDED_DONE (no register row) - the phone copy says what happened, what it means and what is his (F129, addendum 1076)
     "540",    # FOLDED_DONE (no register row) - a loop pages only when the manager could not bring it back; a failed read is not a dead loop (F129, addendum 1076)
     "514",    # FOLDED_DONE (no register row) - an activity section on Telegram from the existing records, counts and words only, as R-CL514-1 was ruled (F129, addendum 1069)
