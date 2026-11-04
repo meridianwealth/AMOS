@@ -1634,7 +1634,7 @@ CLUSTERS = (
     Cluster(
         key="F132-LOOP-SCHEDULER",
         mechanism="the tester loop is one batch checklist on one clock: it sleeps a fixed interval after the work, its work is store re-reading that grows with the store, and its cadence is the live path's cadence and the delay bound's basis, so no sub-day order can be timed by its bar and no step can run on its own clock",
-        rows=("522", "524"),
+        rows=("522", "524", "557"),
         founded_on=("522", "524"),
         files=("scripts/loop_tester.py", "scripts/t2_live_run.py", "scripts/daemon_manager.py"),
         tier=2,

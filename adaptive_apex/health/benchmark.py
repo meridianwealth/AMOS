@@ -1514,6 +1514,9 @@ FAULT_CLASS: Dict[str, str] = {
     # one unparseable store line stops the whole nightly at an unguarded reader
     # (cause of the line not located)
     "CL-556": "K05",
+    # a loop's input has no refresher of its own, so its cadence is another
+    # loop's (F132: the tester's bars)
+    "CL-557": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
