@@ -240,6 +240,26 @@ def carried_problems(entries: Sequence, open_faults: Optional[Iterable[str]] = N
 
 
 # ------------------------------------------------------------ the gate record
+#: CL-526 (F118, 2026-11-04): the keys of one gate's run kept on the record
+#: for every selected gate that did not read GREEN, so a failed promotion is
+#: attributed from its OWN record: RED, TIMEOUT and ERROR read differently,
+#: and a TIMEOUT carries the budget it ran out.
+RUN_KEYS = ("verdict", "rc", "seconds", "budget_s", "slot_wait_s")
+
+
+def _runs(results: Mapping[str, Mapping]) -> Dict[str, dict]:
+    out = {}
+    for g, r in sorted((results or {}).items()):
+        r = r or {}
+        if r.get("verdict") == "GREEN":
+            continue
+        row = {k: r.get(k) for k in RUN_KEYS if k in r}
+        tail = r.get("tail") if r.get("tail") is not None else r.get("why")
+        row["tail"] = str(tail or "")[-MESSAGE_CHARS:]
+        out[g] = row
+    return out
+
+
 def _trim(not_passed: Mapping[str, Mapping]) -> Dict[str, dict]:
     return {k: {"outcome": v.get("outcome"), "message": str(v.get("message") or "")[:MESSAGE_CHARS]}
             for k, v in sorted(not_passed.items()) if v.get("outcome") in ("failed", "error")}
@@ -269,7 +289,13 @@ def gate_record(*, commit: str, tree: str, base: Optional[str], sealed: Mapping,
                "accepted": sorted(({"gate": a.get("gate"), "ruling": a.get("ruling")}
                                    for a in (mc.get("accepted") or [])), key=lambda a: str(a["gate"])),
                "accepted_entries": {g: (e or {}).get("ruling")
-                                    for g, e in sorted((mc.get("accepted_entries") or {}).items())}},
+                                    for g, e in sorted((mc.get("accepted_entries") or {}).items())},
+               # CL-526: each non-GREEN gate's own run, and the gates read STATE (CL-424)
+               # with the declared files the copy lacked
+               "runs": _runs(mc.get("results") or {}),
+               "state": {g: sorted(v) for g, v in sorted((mc.get("state") or {}).items())},
+               "history": (lambda h: None if h is None else {
+                   k: h.get(k) for k in ("commit", "clean", "error") if k in h})(mc.get("history"))},
         "replay": {"status": replay.get("status"), "against": replay.get("against"),
                    "changed": sorted(replay.get("changed") or {})},
         "carried": [{"node": e.get("node"), "fault": e.get("fault")} for e in carried],
