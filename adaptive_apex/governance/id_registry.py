@@ -1522,6 +1522,7 @@ CL_DISPOSITION: dict = {
     "49": "CR-LOOP-RECORD",
     "69": "CR-LOOP-RECORD",
     "87": "CR-LOOP-RECORD",
+    "502": "CR-LOOP-RECORD",   # F09: the hold judge writes the same record (prod-2f, addendum 1062)
     # F04 SHAPE-MAP-COVERAGE (2026-10-13, session -f2): `shape-family-map-2`
     # files the RULE's family (`shape_family_map.bind_rule`, `spawn(family=)`);
     # the closed set per theme (`research/theme_variants.py`,
