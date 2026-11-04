@@ -1448,6 +1448,9 @@ FAULT_CLASS: Dict[str, str] = {
     # an overcounted series: the same binance file counted twice and 655
     # non-series records counted as stale feeds
     "CL-532": "K08",
+    # a generator's uncommitted output lands on a HEAD that cannot read it
+    # (CL-505 build)
+    "CL-533": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

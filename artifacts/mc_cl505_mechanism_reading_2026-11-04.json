@@ -1,0 +1,188 @@
+{
+  "I6_hermetic": true,
+  "gate": "mc_cl505_mechanism_reading",
+  "live": {
+    "I5": false,
+    "clusters": 131,
+    "commits": 211,
+    "founded_on_mismatch": {
+      "F133-CATALOGUE-ADMITS-NON-SECURITIES": [
+        [
+          "527"
+        ],
+        [
+          "527",
+          "528"
+        ]
+      ]
+    },
+    "not_in_history": [],
+    "written_for_folded_oracle": [
+      "F09-LOOP-RECORD-UNTIMED",
+      "F10-LOOP-COST-INPUT",
+      "F100-VAULT-READERS-UNPINNED",
+      "F109-ADOPT-AUTHORITY",
+      "F12-ENSEMBLE-STATION",
+      "F131-INTRADAY-HORIZON",
+      "F14-VENDOR-FETCH-AND-TIME",
+      "F16-PAPER-AND-FORWARD-EVIDENCE",
+      "F21-GOVERNANCE-TOOLING",
+      "F27-FAULT-INTAKE",
+      "F45-CITATION-ARTIFACTS-PATH",
+      "F48-CITED-EVIDENCE-UNSTAGED",
+      "F72-FILL-CAPTURE-UNSCHEDULED",
+      "F74-STANDING-REDS-UNOWNED"
+    ],
+    "written_for_folded_tool": [
+      "F09-LOOP-RECORD-UNTIMED",
+      "F10-LOOP-COST-INPUT",
+      "F100-VAULT-READERS-UNPINNED",
+      "F109-ADOPT-AUTHORITY",
+      "F12-ENSEMBLE-STATION",
+      "F131-INTRADAY-HORIZON",
+      "F14-VENDOR-FETCH-AND-TIME",
+      "F16-PAPER-AND-FORWARD-EVIDENCE",
+      "F21-GOVERNANCE-TOOLING",
+      "F27-FAULT-INTAKE",
+      "F45-CITATION-ARTIFACTS-PATH",
+      "F48-CITED-EVIDENCE-UNSTAGED",
+      "F72-FILL-CAPTURE-UNSCHEDULED",
+      "F74-STANDING-REDS-UNOWNED"
+    ]
+  },
+  "planted": {
+    "11": {
+      "deterministic": true,
+      "shipped": {
+        "off": {
+          "I1": 0,
+          "I2": 0,
+          "I3": 0,
+          "I4": 0
+        },
+        "truth_words": {
+          "DESCRIBES_OPEN": 168,
+          "NO_OPEN_ROWS": 105,
+          "WRITTEN_FOR_FOLDED": 27
+        },
+        "worlds": 300
+      }
+    },
+    "20261104": {
+      "deterministic": true,
+      "shipped": {
+        "off": {
+          "I1": 0,
+          "I2": 0,
+          "I3": 0,
+          "I4": 0
+        },
+        "truth_words": {
+          "DESCRIBES_OPEN": 168,
+          "NO_OPEN_ROWS": 109,
+          "WRITTEN_FOR_FOLDED": 23
+        },
+        "worlds": 300
+      }
+    },
+    "505": {
+      "deterministic": true,
+      "shipped": {
+        "off": {
+          "I1": 0,
+          "I2": 0,
+          "I3": 0,
+          "I4": 0
+        },
+        "truth_words": {
+          "DESCRIBES_OPEN": 174,
+          "NO_OPEN_ROWS": 93,
+          "WRITTEN_FOR_FOLDED": 33
+        },
+        "worlds": 300
+      }
+    }
+  },
+  "plants": {
+    "P1": {
+      "off": {
+        "I1": 27,
+        "I2": 0,
+        "I3": 0,
+        "I4": 0
+      },
+      "red": true,
+      "truth_words": {
+        "DESCRIBES_OPEN": 168,
+        "NO_OPEN_ROWS": 105,
+        "WRITTEN_FOR_FOLDED": 27
+      },
+      "worlds": 300
+    },
+    "P2": {
+      "off": {
+        "I1": 0,
+        "I2": 149,
+        "I3": 0,
+        "I4": 0
+      },
+      "red": true,
+      "truth_words": {
+        "DESCRIBES_OPEN": 168,
+        "NO_OPEN_ROWS": 105,
+        "WRITTEN_FOR_FOLDED": 27
+      },
+      "worlds": 300
+    },
+    "P3": {
+      "off": {
+        "I1": 0,
+        "I2": 0,
+        "I3": 27,
+        "I4": 0
+      },
+      "red": true,
+      "truth_words": {
+        "DESCRIBES_OPEN": 168,
+        "NO_OPEN_ROWS": 105,
+        "WRITTEN_FOR_FOLDED": 27
+      },
+      "worlds": 300
+    },
+    "P4": {
+      "off": {
+        "I1": 0,
+        "I2": 195,
+        "I3": 0,
+        "I4": 0
+      },
+      "red": true,
+      "truth_words": {
+        "DESCRIBES_OPEN": 168,
+        "NO_OPEN_ROWS": 105,
+        "WRITTEN_FOR_FOLDED": 27
+      },
+      "worlds": 300
+    },
+    "P5": {
+      "off": {
+        "I1": 0,
+        "I2": 0,
+        "I3": 0,
+        "I4": 264
+      },
+      "red": true,
+      "truth_words": {
+        "DESCRIBES_OPEN": 19,
+        "NO_OPEN_ROWS": 17
+      },
+      "worlds": 300
+    }
+  },
+  "seeds": [
+    11,
+    505,
+    20261104
+  ],
+  "verdict": "RED - 3 seed(s), 5 plant(s) run"
+}

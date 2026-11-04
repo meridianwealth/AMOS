@@ -13,6 +13,7 @@ the reader: a hand reading found about half did and half did not
 from __future__ import annotations
 
 import ast
+import random
 import sys
 from pathlib import Path
 
@@ -23,6 +24,7 @@ sys.path.insert(0, str(REPO))
 
 import tools.fold_clusters as FC                        # noqa: E402
 from adaptive_apex.governance import fault_intake as FI  # noqa: E402
+from scripts.mc_cl505_mechanism_reading import oracle, world  # noqa: E402
 
 CLUSTERS_FILE = REPO / "tools" / "fold_clusters.py"
 
@@ -148,3 +150,70 @@ def test_a_join_that_moved_founded_on_is_refused(monkeypatch):
     monkeypatch.setattr(FI, "_cluster_founded", moved)
     with pytest.raises(FI.IntakeRefused, match="founded_on"):
         FI.add_to_cluster(src, "F27-FAULT-INTAKE", "9999")
+
+
+# ------------------------------------------------- the gate's worlds, by the door
+# I4 of `research/R-CL505-cluster-mechanism-reading.md`. It lives here and not
+# in the gate because no script but the door's own gate may import the door
+# (test_nothing_unattended_can_call_the_door, HC-39d).
+
+def _set_founded(src, key, rows):
+    for call in ast.walk(ast.parse(src)):
+        if isinstance(call, ast.Call) and getattr(call.func, "id", "") == "Cluster":
+            kw = {k.arg: k for k in call.keywords}
+            if ast.literal_eval(kw["key"].value) != key:
+                continue
+            lines = src.split("\n")
+            node = kw["founded_on"].value
+            li = node.lineno - 1
+            lit = ("(" + ", ".join(f'"{r}"' for r in rows)
+                   + ("," if len(rows) == 1 else "") + ")")
+            lines[li] = lines[li][:node.col_offset] + lit + lines[li][node.end_col_offset:]
+            return "\n".join(lines)
+    raise AssertionError("no founded_on")
+
+
+def _built_by_the_door(w, join):
+    """The founded_on the door leaves after the world's history. A multi-row
+    formation and a mechanism rewrite are the writer's acts, so `_set_founded`
+    plays them; every other join is `join`."""
+    key = f"F{w['n'] + 1}-WORLD"
+    src = "CLUSTERS = (\n)\n"
+    for ev in w["history"]:
+        if ev[0] == "form":
+            src = FI.add_cluster(src, {"key": key, "mechanism": "m",
+                                       "files": ["scripts/x.py"], "tier": 3},
+                                 ev[1][0])
+            for r in ev[1][1:]:
+                src = FI.add_to_cluster(src, key, r)
+            src = _set_founded(src, key, FI._cluster_rows(src)[key])
+        elif ev[0] == "join":
+            src = join(src, key, ev[1])
+        elif ev[0] == "rewrite":
+            src = _set_founded(src, key, FI._cluster_rows(src)[key])
+    return FI._cluster_rows(src)[key], FI._cluster_founded(src)[key]
+
+
+def _off(seed, n, join):
+    rng = random.Random(seed)
+    off = 0
+    for i in range(n):
+        w = world(rng, i)
+        rows, founded = _built_by_the_door(w, join)
+        assert tuple(rows) == tuple(w["ids"])
+        off += tuple(founded) != oracle(w["history"], w["live"])[1]
+    return off
+
+
+@pytest.mark.parametrize("seed", [11, 505])
+def test_the_door_leaves_founded_on_where_the_history_says(seed):
+    assert _off(seed, 60, FI.add_to_cluster) == 0
+
+
+def test_a_door_whose_join_moves_founded_on_reads_off_in_the_worlds():
+    """P5: the check above can fail. A join that moves founded_on past the
+    door's own readback disagrees with the history."""
+    def moved(src, key, local):
+        out = FI.add_to_cluster(src, key, local)
+        return _set_founded(out, key, FI._cluster_rows(out)[key])
+    assert _off(11, 60, moved) > 0

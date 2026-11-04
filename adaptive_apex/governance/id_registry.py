@@ -2170,6 +2170,10 @@ CL_DISPOSITION: dict = {
     # 868); CL-402 FOLDED onto L25 - the door tests' estate is one moment.
     "380": "CR-FAULT-INTAKE",
     "402": "CR-FAULT-INTAKE",
+    # F27 (2026-11-04, prod-c5, addendum 1061): CL-505 FIXED onto L34 - a
+    # cluster records the rows its mechanism was written for, and the views
+    # print each open row in its own words
+    "505": "CR-CLUSTER-STATUS",
     # F02 (2026-10-26, prod-49): CL-396 FIXED - g4 accounts every held-book
     # member once, names each unmeasured one with its cause and records the
     # unmeasured weight share; CL-408 FIXED - one serializer persists it from
