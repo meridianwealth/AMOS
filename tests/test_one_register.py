@@ -995,8 +995,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "e3c3a0ed5be46b786a3511b0dd301a4c6f120412"~~   # its pin, struck 2026-11-04 by the F16 / CL-545 fold below
 #: ~~UNFOLDED_CL_BASELINE = 102~~   # 2026-11-04 by the F16 / CL-545 fold (prod-49, note under ledger addendum 1067; left since the pin: CL-545; arrived: CL-552, CL-553, CL-554) MEASURED with id_registry.measure_pin at vault 947bdb0 on HEAD's CL_DISPOSITION plus "545" only, and the arithmetic closes
 #: ~~UNFOLDED_CL_VAULT = "947bdb016d42dd006208fdd00d68fdc2cf90ce20"~~   # its pin, struck 2026-11-04 by the F132 fold below
-UNFOLDED_CL_BASELINE = 100   # 2026-11-04 by the F132 / CL-522 + CL-524 fold (prod-8a, ledger addendum 1074; left since the pin: []; arrived: []) MEASURED with id_registry.measure_pin at vault a7a4c4d on HEAD's CL_DISPOSITION plus "522" and "524"
-UNFOLDED_CL_VAULT = "a7a4c4d4020d449b1065af350606fd195155790a"
+#: ~~UNFOLDED_CL_BASELINE = 100~~   # 2026-11-04 by the F132 / CL-522 + CL-524 fold (prod-8a, ledger addendum 1074; left since the pin: []; arrived: []) MEASURED with id_registry.measure_pin at vault a7a4c4d on HEAD's CL_DISPOSITION plus "522" and "524"
+#: ~~UNFOLDED_CL_VAULT = "a7a4c4d4020d449b1065af350606fd195155790a"~~   # its pin, struck 2026-11-04 by the F17 fold below
+UNFOLDED_CL_BASELINE = 102   # 2026-11-04 by the F17 fold (prod-92, ledger addendum 1078; left since the pin: 07, 50; arrived: 556, 557, 558, 559) MEASURED with id_registry.measure_pin at vault 0191cae on HEAD's CL_DISPOSITION plus "07", "50" and "555"
+UNFOLDED_CL_VAULT = "0191cae4031ddbcdee9dbd40a3e43922cb4ab996"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1463,6 +1465,9 @@ FOLDED_CL_IDS = frozenset({
     "465",    # FOLDED_DONE (no register row) - the order-race gate runs a Kraken-faithful venue and the no-echo venue at the bot's own K, CL-179's signature read KNOWN_CL179 and its gap named (F26, R-CL465-1, addendum 1039)
     "472",    # FOLDED_DONE (no register row) - the loop-stage parser folds once-bound module string constants, so a duplicate store basename resolves by its constant-named directory (F104, addendum 1032)
     "476",    # L96 CR-JUDGE-FILL - the creation judge prices each decision at the venue-executable fill, the next close where the series cannot; every judged row records the plan (F01, R-CL476-1)
+    "07",     # L97 CR-CREATION-FEEDBACK-CIRCUIT - the score reads the programme's count at the holdout's own length (F17, prod-92, 2026-11-04)
+    "50",     # L97 CR-CREATION-FEEDBACK-CIRCUIT - RULED R-CL50-1 (addendum 1075): one versioned convention record, a check that applies nothing
+    "555",    # L97 CR-CREATION-FEEDBACK-CIRCUIT - the displayed fit names its scope
     "484",    # L68 CR-RESTATED-CACHES - the premium stage's hold rows name the bytes they were judged on (F29's block at observe), and the reader names any judge that writes a judged row without one (F29, addendum 1033)
     "480",    # L12 CR-FORWARD-EXPOSURE - the forward stage records what each holder leg first consumed and reads every holder against today's cache in shadow, never re-judged (F16, R-CL480-1/2, addendum 1025)
     "481",    # L87 CR-PREMIUM-AND-BUCKET-ROUTE - a hold verdict chosen with hindsight stands as a record and does not nominate; the selection basis is recorded on every judged hold row (F15, addendum 1020)

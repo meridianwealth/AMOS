@@ -2173,6 +2173,13 @@ CL_DISPOSITION: dict = {
     # series cannot (`fill_convention.FillPlan`), and every judged row records the
     # plan and its gap to the paper twin's fill.
     "476": "CR-JUDGE-FILL",
+    # F17 (2026-11-04, prod-92, addendum 1078): CL-07 the creation score reads the
+    # programme's count from the pool at the holdout's own length; CL-50 RULED in
+    # addendum 1075, one versioned convention record and a check that applies
+    # nothing; CL-555 the displayed fit names its scope
+    "07": "CR-CREATION-FEEDBACK-CIRCUIT",
+    "50": "CR-CREATION-FEEDBACK-CIRCUIT",
+    "555": "CR-CREATION-FEEDBACK-CIRCUIT",
     # F27 FAULT-INTAKE (2026-10-26, prod-49): CL-380 FOLDED onto L25 - the door's
     # own gate reads GREEN on a healthy door again (RULED option a+, addendum
     # 868); CL-402 FOLDED onto L25 - the door tests' estate is one moment.

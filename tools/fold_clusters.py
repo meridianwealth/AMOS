@@ -321,7 +321,7 @@ CLUSTERS = (
                   "than the family's average; and experiment E1 was never "
                   "run, where the pooled fit wins and today's cited defaults "
                   "come LAST",
-        rows=("45", "51", "326", "361", "362"),
+        rows=("45", "51", "326", "361", "362", "559"),
         founded_on=("45", "51"),
         files=("adaptive_apex/research/spec_ensemble.py",
                "amos_creation_loop_v21.yaml"),

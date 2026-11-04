@@ -1520,6 +1520,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a derived feed computed from an input that stopped: the output keeps a
     # live stamp and a live label while its basis is a two-month-old constant
     "CL-558": "K08",
+    # a measurement against a ruled design choice, with no planted instance to
+    # catch
+    "CL-559": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
