@@ -1473,6 +1473,9 @@ FAULT_CLASS: Dict[str, str] = {
     # five-minute restart and for a dead loop, so it has never once meant what
     # its title says
     "CL-540": "K01",
+    # a fill priced from one feed is scored against another feed's closes, a
+    # steady level apart
+    "CL-541": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

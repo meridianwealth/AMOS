@@ -1625,7 +1625,7 @@ CLUSTERS = (
     Cluster(
         key="F131-INTRADAY-HORIZON",
         mechanism="the hunt runs daily rules on sub-day bars and scopes every newer family to 1d, and the judge prices a sub-day decision at the next close while the fill delay is unmeasured, so no intraday horizon has ever been tested or could pass",
-        rows=("517", "519", "520", "521"),
+        rows=("517", "519", "520", "521", "541"),
         founded_on=("517",),
         files=("adaptive_apex/research/family_scope.py", "adaptive_apex/research/theme_variants.py", "scripts/run_specifications.py", "adaptive_apex/research/fill_convention.py"),
         tier=2,
