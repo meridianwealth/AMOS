@@ -1508,6 +1508,9 @@ FAULT_CLASS: Dict[str, str] = {
     # same full suite runs by hand many times a day beside the one run that is
     # attributed
     "CL-554": "K00:design",
+    # a displayed figure's scale changes by row date and the reader is not
+    # told
+    "CL-555": "K03",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
