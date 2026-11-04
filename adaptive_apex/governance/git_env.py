@@ -174,6 +174,25 @@ def _git(args: List[str], cwd, env) -> str:
     return r.stdout
 
 
+def archive_tree(repo, commit: str, dest) -> Path:
+    """One commit's tree as plain files under `dest`, written by nothing but this
+    call: no worktree is registered, so nothing needs removing from any repository
+    (ARCH-06 section 28.F(iv); F118 / CL-478). For a gate that reads OLD code."""
+    import tarfile
+    dest = Path(dest)
+    dest.mkdir(parents=True, exist_ok=True)
+    p = subprocess.Popen(["git", "-C", str(repo), "archive", "--format=tar", commit],
+                         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=scrubbed())
+    try:
+        with tarfile.open(fileobj=p.stdout, mode="r|") as tar:
+            tar.extractall(dest, filter="data")
+    finally:
+        p.stdout.close()
+    if p.wait() != 0:
+        raise RuntimeError(f"git archive {commit} exited {p.returncode}")
+    return dest
+
+
 def private_clone(source, work) -> Path:
     """Give the copy at `work` its OWN repository at `work/.git`, cloned from
     `source` (a working tree). Returns the git dir. Refuses a `work` inside the

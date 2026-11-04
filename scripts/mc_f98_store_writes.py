@@ -66,6 +66,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
 from adaptive_apex.governance import gate_report  # noqa: E402
+from adaptive_apex.governance import git_env  # noqa: E402
 
 FIXED_SEEDS = (20261020, 7)
 PRE_FOLD = "2e89c1a689f7dad1d8f2fc97049be9da0f58f19c"
@@ -89,13 +90,12 @@ def arm_census():
     from adaptive_apex.governance import store_write_census as C
     live = C.census(REPO)
     wt = Path(tempfile.mkdtemp(prefix="f98-prefold-"))
-    shutil.rmtree(wt)
-    subprocess.run(["git", "-C", str(REPO), "worktree", "add", "--detach", str(wt), PRE_FOLD],
-                   capture_output=True, check=True)
+    # F118 / CL-478: the old code as plain files, never a worktree of this repository (28.F(iv))
     try:
+        git_env.archive_tree(REPO, PRE_FOLD, wt)
         old = C.census(wt)
     finally:
-        subprocess.run(["git", "-C", str(REPO), "worktree", "remove", "--force", str(wt)], capture_output=True)
+        shutil.rmtree(wt, ignore_errors=True)
     return {"live_findings": len(live["findings"]), "live_stale": len(live["stale"]),
             "live_sites": len(live["sites"]),
             "prefold_findings": len(old["findings"]),
