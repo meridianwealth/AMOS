@@ -66,6 +66,7 @@ string hashing. `--twice` diffs two runs byte for byte.
 from __future__ import annotations
 
 import argparse
+from dataclasses import replace as dc_replace
 import json
 import math
 import os
@@ -492,10 +493,22 @@ def writer_plants(seed: int) -> dict:
     return caught
 
 
+def _registry_as_of(read, day: str):
+    """F118 / CL-471, a section 46.3 repair (artifacts/f118_stale_gates_repair_prediction_2026-11-04.md): the
+    replay is AS OF its own date, so it reads the rows verified on or before it, as CL-443 did for
+    mc_f10_cost_input. `forward_judge.run_cycle` reads the live registry whole, which is right for the loop."""
+    def as_of(*a, **k):
+        v = read(*a, **k)
+        return dc_replace(v, live=[r for r in v.live if str(r.get("verified_on") or "")[:10] <= day])
+    return as_of
+
+
 def replay_leg() -> dict:
-    o = fj.run_cycle(REPO, on="2026-10-08",
-                     edge_check=fe.edge_check_from_stores(REPO, on="2026-10-08"),
-                     write=False)
+    from adaptive_apex.testing import forward_registry as fr
+    o = _with_patch(fr, "read", _registry_as_of(fr.read, "2026-10-08"),
+                    lambda: fj.run_cycle(REPO, on="2026-10-08",
+                                         edge_check=fe.edge_check_from_stores(REPO, on="2026-10-08"),
+                                         write=False))
     return {"counts": o["counts"], "events": o["events_written"],
             "not_askable": o["not_askable"],
             # F118 / R-F118-2 (ledger addendum 936): six, the void list as
