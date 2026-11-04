@@ -194,3 +194,11 @@ recorded in the addendum). Read §28.F in the vault's §28 note before claiming.
 A worktree is removed only through the estate's one tool, never by the plain
 git command. Sessions handed before 2026-10-28 finish in the shared tree, each
 by name.
+
+*Dated note, 2026-11-04 (F118 / CL-421, RULED by Hussain in ledger addendum 937, carried here as that ruling asked, session
+adaptive-apex-oneclick-prod-f7):* the close's check G reruns the gates `release_gates.select` picks for the fold's changed paths, at
+the fold's head and at its base. A gate RED on both is NAMED with its fault id and never blocks; a gate RED at the head and GREEN at the
+base is re-run against each selecting fold commit's parent (addendum 990), and FOLD blocks, NOT_FOLD names a peer's and does not block,
+UNATTRIBUTED blocks. A gate RED under a Hussain-ruled entry of `adaptive_apex/governance/accepted_reds.py` reads ACCEPTED on its ruled
+clauses only (addenda 979 and 1010). A close prints one line per finished gate and one per minute of waiting for a slot, so read its log
+before calling it hung; a close takes hours, and one started from a tool shell dies with that shell, so start it detached.
