@@ -90,11 +90,16 @@ def test_the_two_forms_are_disjoint_across_every_registered_schedule(registered)
     # *Dated 2026-10-19 (F82 / CL-300 (2026-10-19, ledger addendum of this date)).* Three more rows DECLARE the
     # third form: the crosses' v3, the fix of fault CL-300 named above - each v2's
     # USD figure moved to `commission_min_usd`. The invariant is unchanged.
+    # *Dated 2026-11-04 (F128 / CL-504).* Three more rows DECLARE the third form:
+    # the non-US equities of R-CL504-1, a rate floored at a minimum. Unchanged.
     assert sorted(b[0] for b in both) == [
+        "EQ_009150_KO_IBKR_TIERED_INTERIM_UNMEASURED@1",
+        "EQ_ABBN_SW_IBKR_TIERED_INTERIM_UNMEASURED@1",
+        "EQ_DPLM_LSE_IBKR_TIERED_INTERIM_UNMEASURED@1",
         "FX_CHFSGD_IBKR_INTERIM_UNMEASURED@3", "FX_CHFZAR_IBKR_INTERIM_UNMEASURED@3",
         "FX_EURUSD_IBKR_INTERIM_UNMEASURED@1", "FX_MXNZAR_IBKR_INTERIM_UNMEASURED@3",
         "ISUS_IBKR_MEASURED@3", "METAL_XAUUSD_IBKR_INTERIM_UNMEASURED@1"], (
-        f"a row other than the six declared ones carries both field groups: {both}")
+        f"a row other than the nine declared ones carries both field groups: {both}")
     for _name, form, _n, _p in both:
         assert form == base.NOTIONAL_MIN_FORM, (
             "a both-carrying row resolved to an inferred form, so the "
@@ -160,7 +165,10 @@ def test_the_counts_per_form_are_measured_not_assumed(registered):
     # spread point. The form is unchanged for the fifth time. The eleven
     # notional rows are unchanged: EURUSD and XAUUSD went to the MINIMUM form,
     # which the test above names.
-    assert len(by[base.PER_SHARE_FORM]) == 7, sorted(
+    # NINE per-share as of 2026-11-04 (F128 / CL-504): MCK.US and PSO.US v1 on the
+    # same leg. The form is unchanged for the sixth time; the three non-US rows
+    # went to the MINIMUM form, which the test above names.
+    assert len(by[base.PER_SHARE_FORM]) == 9, sorted(
         s.schedule_id for s in by[base.PER_SHARE_FORM])
 
 

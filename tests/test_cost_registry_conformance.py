@@ -534,7 +534,11 @@ def test_t6_production_registry_has_kraken_and_isus_schedules():
     # rate PLUS the USD 2.00 minimum. A CORRECTION: each v2 CLOSES 2026-10-19
     # where v3 opens and is retained, so a decision known before then still
     # resolves the figure it was charged.
-    assert len(schedules) == 24
+    # Twenty-nine as of 2026-11-04: MCK.US, PSO.US, ABBN.SW, DPLM.LSE and
+    # 009150.KO v1 (F128 / CL-504, R-CL504-1, ledger addendum 1044) - five FIRST
+    # versions, each interim, UNMEASURED and PROVISIONAL, each spread point a
+    # one-sided 99% bound; pins in tests/test_cost_registry_cl504.py.
+    assert len(schedules) == 29
     versioned = {(s.schedule_id, s.version) for s in schedules}
     assert versioned == {
         ("USEQ_SPY_IBKR_TIERED_INTERIM_UNMEASURED", "1"),
@@ -572,6 +576,12 @@ def test_t6_production_registry_has_kraken_and_isus_schedules():
         ("FX_CHFSGD_IBKR_INTERIM_UNMEASURED", "3"),
         ("FX_CHFZAR_IBKR_INTERIM_UNMEASURED", "3"),
         ("FX_MXNZAR_IBKR_INTERIM_UNMEASURED", "3"),
+        # F128 / CL-504 (2026-11-04): the five first versions of R-CL504-1.
+        ("USEQ_MCK_IBKR_TIERED_INTERIM_UNMEASURED", "1"),
+        ("USEQ_PSO_IBKR_TIERED_INTERIM_UNMEASURED", "1"),
+        ("EQ_ABBN_SW_IBKR_TIERED_INTERIM_UNMEASURED", "1"),
+        ("EQ_DPLM_LSE_IBKR_TIERED_INTERIM_UNMEASURED", "1"),
+        ("EQ_009150_KO_IBKR_TIERED_INTERIM_UNMEASURED", "1"),
     }
 
 

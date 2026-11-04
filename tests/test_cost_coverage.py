@@ -54,7 +54,10 @@ def test_the_targeted_and_registered_universes_are_DISJOINT():
     # next test's instruction applies ("update the numbers with the reason; do
     # not delete the test"): the intersection is pinned by name, so a fourth
     # meeting point cannot appear unnoticed.
-    assert len(registered) == 13
+    # *Dated 2026-11-04 (F128 / CL-504, R-CL504-1):* thirteen -> eighteen. Five
+    # creation passes T2 refused for want of a schedule. The meeting set below
+    # still reads by name, so this count moving tells nothing about it.
+    assert len(registered) == 18
     meet = {("SPY.US", "ibkr"), ("EURUSD.FOREX", "ibkr"), ("XAUUSD.FOREX", "ibkr")}
     assert targeted & registered == (meet & targeted), sorted(targeted & registered)
     assert (registered - meet) & targeted == set()

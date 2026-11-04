@@ -379,6 +379,25 @@ class CostSchedule:
     #: `account_conversion.leg`; a non-zero value there now raises.
     listing_currency: str = ""
 
+    #: A JURISDICTION'S SELL-SIDE TAX, in bps of the sale's value — `F128` /
+    #: `CL-504` (2026-11-04, R-CL504-1 (ii), ledger addendum 1044).
+    #:
+    #: **THE GAP THIS CLOSES:** `transaction_tax_bps` is charged on the BUY only
+    #: (UK SDRT), and the only sell-only leg the registry had is the per-share
+    #: form's `sell_regulatory_bps` (SEC Section 31). That is a VENUE-REGULATOR
+    #: fee read by the per-share adapter, and `PER_SHARE_FIELDS` holds it. On a
+    #: row priced on notional with a minimum (every non-US equity, the form
+    #: `G37` measured) it resolves as `VenueFeeFormAmbiguous`, checked before
+    #: building. So a tax a jurisdiction levies on the SELLER (Korea's
+    #: securities transaction tax plus rural special tax, 0.20% of a KOSPI sale
+    #: from 2026-01-01) could not be expressed at all. It is a tax, not a fee,
+    #: so it sits beside the buy-side tax in `price()`, never in an adapter
+    #: (`venue_fee_adapter_base`: "the BUY-side transaction tax is a
+    #: jurisdiction's, not a venue's"; the sell-side one is the same kind).
+    #: Left at 0.0 it changes nothing: every schedule that does not set it is
+    #: byte-identical in behaviour.
+    sell_transaction_tax_bps: float = 0.0
+
     @property
     def needs_share_price(self) -> bool:
         return (self.commission_per_share_usd > 0 or self.venue_per_share_usd > 0
@@ -513,7 +532,10 @@ class CostSchedule:
         # graded research and the reconciliation.
         impact = self.impact_point_bps(size_usd)
         custody = self.custody_annual_bps * (self.typical_hold_days / 365.0)
-        tax = self.transaction_tax_bps if side == "BUY" else 0.0
+        # `CL-504` (2026-11-04): a jurisdiction's tax on the SELLER is charged
+        # on the sell leg, as the buyer's is on the buy (both default 0.0).
+        tax = (self.transaction_tax_bps if side == "BUY"
+               else self.sell_transaction_tax_bps)
         tax += quote.sell_regulatory_bps
         return {
             "commission": Amount(quote.commission_bps),
@@ -659,6 +681,10 @@ LISTING_CURRENCY = {
     "CHFSGD.FOREX": "SGD", "CHFZAR.FOREX": "ZAR", "MXNZAR.FOREX": "ZAR",
     "EURUSD.FOREX": "USD", "XAUUSD.FOREX": "USD",
     "BTC-USD": "USD", "XRP-USD": "USD",
+    # `CL-504` (2026-11-04): the five R-CL504-1 registrations, each its
+    # listing's own currency (MCK and the Pearson ADR trade in USD on NYSE).
+    "MCK.US": "USD", "PSO.US": "USD", "ABBN.SW": "CHF", "DPLM.LSE": "GBP",
+    "009150.KO": "KRW",
 }
 
 
@@ -2749,6 +2775,213 @@ F12_SCHEDULES = (
 )
 
 
+# ------------------------------------- `F128` / `CL-504`: five T2 registrations
+# R-CL504-1 (ledger addendum 1044, Hussain: "yes", option B): the instruments
+# of five creation strategies that T2 refused for want of a schedule
+# (S-BG-14325 MCK.US, S-BG-15164 PSO.US, S-BG-8878 ABBN.SW, S-BG-12567
+# DPLM.LSE, S-BG-10385 009150.KO), registered on F12's footing (addendum 772):
+# interim, UNMEASURED, PROVISIONAL pending a quote. Korea's sell-side tax is
+# representable since `sell_transaction_tax_bps` (this act), so all five are
+# registered together, as (ii) allows. Research, sources graded, and the Monte
+# Carlo: `research/R-CL504-unpriced-t2-registrations.md`.
+#
+# PROVENANCE (R1), per component:
+#   spread POINT — DERIVED FROM DATA: `spread_estimate.roll_upper_bound_bps`,
+#     the one-sided 99% upper bound, on each name's own 15-minute closes over
+#     `CL504_ROLL_WINDOW` (committed as `tests/fixtures/<STEM>_15m_roll_window
+#     .csv`). Roll is UNIDENTIFIED on all five, so the point is a BOUND and not a
+#     measurement, as SPY's and gold's are.
+#   band — DERIVED FROM DATA: the sample sd of the same bound over five
+#     year-stepped one-year windows ending 2026-11-03 (F12's wider test).
+#   fee legs — PRIMARY: IBKR's published tiers already in this module and
+#     never re-typed. The US per-share constants of 2026-09-22 with the live
+#     one-tick floor (`US_TICK_USD`, Rule 612); `NON_US_EQUITY_TIERED` for SW,
+#     LSE and KO (rate and minimum, R-CL282-1 ratified, addendum 821).
+#   minimum, in USD — `commission_min_usd` is USD-named and `price()` takes
+#     `size_usd`, so each listing-currency minimum is converted and ROUNDED UP:
+#     CHF 1.50 at CHFUSD 1.2184 and GBP 1.00 at GBPUSD 1.34145 (DERIVED FROM
+#     DATA: the estate's cached daily closes of 2026-11-03), giving USD 1.85 and
+#     USD 1.35. KRW 4,000 at 1,400 KRW per USD gives USD 2.90. That rate is
+#     CHOSEN A PRIORI: no KRW series is cached and no primary close for the
+#     date was found. 1,400 is stronger for the won than every close reported
+#     for Nov 2025 to Jun 2026 (1,443 to 1,525, grade C press reports), so the
+#     USD minimum is overstated, not understated. A minimum moves only the
+#     at-notional term, never the dial's rate (`testing/cost_dial.py`).
+#   taxes — PRIMARY statute, read from the table's own `conditional` entries:
+#     UK SDRT 50 bps on the DPLM buy (Diploma PLC is incorporated in England
+#     and Wales, so the condition holds); Korea STT + rural special tax 20 bps
+#     on the 009150 sell (a listed common share, not an ETF, so the condition
+#     holds; 0.20% from 2026-01-01, PwC Worldwide Tax Summaries, last reviewed
+#     2026-06-04). Swiss transfer stamp duty: a stated gap, as F82 left it.
+CL504_REGISTERED = date(2026, 11, 4)
+CL504_ROLL_WINDOW = ("2025-11-03", "2026-11-03")      # end exclusive
+#: DERIVED FROM DATA (own simulation, grade D): `scripts/mc_cl504_bound_coverage.py`,
+#: 2026-11-04, seed 20261104, 1,000 reps a gated cell. The within-session autocorrelations
+#: and the momentum-allowed ceilings are derived from the committed fixtures and
+#: pinned in `tests/test_cost_registry_cl504.py`.
+CL504_COVERAGE_GAP = (
+    "BOUND COVERAGE, MEASURED (scripts/mc_cl504_bound_coverage.py, worlds "
+    "calibrated to each name's own 15m and overnight volatility): where "
+    "15-minute momentum is zero or negative, the bound covers the true spread "
+    "in at least 98.7% of worlds. At +0.02 momentum coverage is 0.92 to 0.97, so "
+    "there it can sit below the true spread about one time in seventeen; at "
+    "+0.05 it is 0.43 to 0.83. +0.02 IS NOT EXCLUDED: US mid-quote studies read this horizon "
+    "negative, but the five names' own within-session readings are near zero "
+    "within noise (DPLM.LSE alone is significantly negative). THE SIZE OF THAT "
+    "MISS is small: allowing +0.02 raises the ceiling by 0.8 to 1.7 bps, 5.05 "
+    "on 009150.KO. Not charged; the ruled figure is the plain bound.")
+#: (instrument_id, bound, band, raw Roll, closes, z) — the committed windows.
+CL504_ROLL_BOUNDS = (
+    ("MCK.US", 18.93, 2.97, 9.38, 6582, -0.76),
+    ("PSO.US", 18.86, 4.62, 11.96, 6491, -1.57),
+    ("ABBN.SW", 12.22, 5.42, 0.0, 8399, 0.37),
+    ("DPLM.LSE", 23.28, 4.91, 12.91, 8397, -1.03),
+    ("009150.KO", 52.99, 13.46, 0.0, 5881, 0.23),
+)
+CL504_MIN_USD = {"SW": 1.85, "LSE": 1.35, "KO": 2.90}
+
+_CL504_COMMON_GAPS = (
+    "Interim, unmeasured schedule — no IBKR fill and no quote record exists "
+    "for this instrument. The fee leg is IBKR's published tier as this module "
+    "already carries it; verify before any order.",
+    "THE SPREAD POINT IS A ONE-SIDED 99% UPPER BOUND, NOT A MEASUREMENT. Roll "
+    "(1984) on the estate's own 15-minute closes is UNIDENTIFIED over "
+    f"{CL504_ROLL_WINDOW[0]}..{CL504_ROLL_WINDOW[1]}: the bounce is below what "
+    "15-minute returns can resolve at this volatility, so the figure is the "
+    "largest spread the window does not reject and it overstates a quoted "
+    "spread, in the conservative direction. What closes it: ONE regular-hours "
+    "quote sample through scripts/ibkr_quote_spread.py, behind the gateway "
+    "login deferred 2026-09-23.",
+    CL504_COVERAGE_GAP,
+    "Exchange and clearing pass-through fees, slippage, market impact and "
+    "custody are not modelled (0.0, not measured at zero).",
+)
+
+
+def _cl504_bound(inst: str) -> tuple:
+    return next(r for r in CL504_ROLL_BOUNDS if r[0] == inst)
+
+
+def _cl504_basis(inst: str) -> str:
+    _i, bound, _band, raw, n, z = _cl504_bound(inst)
+    return (f"BASIS: Roll-15m one-sided 99% upper bound {bound} bps, window "
+            f"{CL504_ROLL_WINDOW[0]}..{CL504_ROLL_WINDOW[1]}, {n:,} closes, "
+            f"UNIDENTIFIED z {z:+.2f}, raw {raw} bps; band the sample sd of the "
+            "bound over five year-stepped windows.")
+
+
+def cl504_us_ibkr_interim(inst: str, extra_gaps: tuple = ()) -> CostSchedule:
+    """A US-listed name of R-CL504-1: the US builder's fee leg (per share, SEC
+    and FINRA on the sale), the bound for a point, a live one-tick floor."""
+    _i, bound, band, _raw, _n, _z = _cl504_bound(inst)
+    return us_equity_ibkr_tiered(
+        inst, bound, band, version="1",
+        effective_from=CL504_REGISTERED, recorded_at=CL504_REGISTERED,
+        spread_floor_tick_usd=US_TICK_USD,
+        unmeasured=("spread_cost", "slippage", "market_impact"),
+        base_gaps=_CL504_COMMON_GAPS,
+        extra_gaps=(_cl504_basis(inst),) + tuple(extra_gaps))
+
+
+def cl504_non_us_ibkr_interim(inst: str, exchange: str,
+                              extra_gaps: tuple = ()) -> CostSchedule:
+    """A non-US name of R-CL504-1 on the notional-with-minimum form (`G37`),
+    its rate from `NON_US_EQUITY_TIERED` and its taxes from that row's own
+    `conditional` entries, never re-typed (R-002)."""
+    _i, bound, band, _raw, _n, _z = _cl504_bound(inst)
+    fees = NON_US_EQUITY_TIERED[exchange]
+    if fees.per_share_local or fees.max_frac or fees.levies_bps_side:
+        raise CostRegistryMisuse(
+            f"{inst}: {exchange} carries a per-share rate, a maximum or a levy, "
+            "which the notional-with-minimum form does not read")
+    buy_tax = sum(bps for _n2, bps, side, _c in fees.conditional if side in ("BUY", "BOTH"))
+    sell_tax = sum(bps for _n2, bps, side, _c in fees.conditional if side in ("SELL", "BOTH"))
+    return CostSchedule(
+        schedule_id=f"EQ_{inst.split('.')[0]}_{exchange}_IBKR_TIERED_INTERIM_UNMEASURED",
+        version="1",
+        venue="ibkr",
+        account_class="retail_spot",
+        instrument_id=inst,
+        liquidity_role="taker",
+        effective_from=CL504_REGISTERED,
+        effective_to=None,
+        recorded_at=CL504_REGISTERED,
+        commission_bps=fees.rate_bps,
+        commission_flat_usd=0.0,
+        spread_bps=bound,
+        spread_spread_bps=band,
+        slippage_bps=0.0,
+        slippage_spread_bps=0.0,
+        impact_coefficient=0.0,
+        transaction_tax_bps=buy_tax,
+        fx_conversion_bps=0.0,
+        custody_annual_bps=0.0,
+        typical_hold_days=0.0,
+        stated_gaps=_CL504_COMMON_GAPS + (
+            _cl504_basis(inst),
+            f"FEE LEG: {fees.source}. The {fees.currency} {fees.min_local:,g} "
+            f"per-order minimum is carried as USD {CL504_MIN_USD[exchange]:.2f}, "
+            "a FLOOR, converted and rounded up (see the block comment); it "
+            "moves with the exchange rate and is exact only on the derivation "
+            "day.") + tuple(extra_gaps),
+        unmeasured_uncertainty=("spread_cost", "slippage", "market_impact"),
+        asset_class="equity",
+        commission_min_usd=CL504_MIN_USD[exchange],
+        sell_transaction_tax_bps=sell_tax,
+    )
+
+
+def mck_us_ibkr_interim() -> CostSchedule:
+    return cl504_us_ibkr_interim("MCK.US")
+
+
+def pso_us_ibkr_interim() -> CostSchedule:
+    return cl504_us_ibkr_interim("PSO.US", extra_gaps=(
+        "AMERICAN DEPOSITARY SHARES (one Pearson plc share each, JPMorgan Chase "
+        "Bank as depositary): the deposit agreement (SEC Form F-6, exhibit "
+        "99(a), 2024) lets the depositary charge holders up to USD 0.05 per ADS "
+        "a calendar year and up to USD 0.05 per ADS per cash distribution. A "
+        "HOLDING cost, not a trade cost, and NOT charged here: at USD 17.31 the "
+        "annual fee alone is up to about 29 bps a year of a held position.",))
+
+
+def abbn_sw_ibkr_interim() -> CostSchedule:
+    return cl504_non_us_ibkr_interim("ABBN.SW", "SW", extra_gaps=(
+        "SWISS TRANSFER STAMP DUTY is not charged: it falls on a trade through "
+        "a Swiss securities dealer, and whether one stands on this account's "
+        "route was not established (F82's declared gap, unchanged). Secondary "
+        "sources say IBKR charges none because it is not a Swiss dealer (grade "
+        "C, not relied on). If it applies, the domestic half-rate is 7.5 bps a "
+        "side.",))
+
+
+def dplm_lse_ibkr_interim() -> CostSchedule:
+    return cl504_non_us_ibkr_interim("DPLM.LSE", "LSE", extra_gaps=(
+        "UK SDRT 50 bps is charged on the BUY: Diploma PLC is a UK-incorporated "
+        "company, the table's condition.",))
+
+
+def kr_009150_ibkr_interim() -> CostSchedule:
+    return cl504_non_us_ibkr_interim("009150.KO", "KO", extra_gaps=(
+        "KOREA STT + RURAL SPECIAL TAX 20 bps is charged on the SELL "
+        "(`sell_transaction_tax_bps`): 0.05% securities transaction tax plus "
+        "0.15% special tax for rural development on a KOSPI share sold on or "
+        "after 2026-01-01 (PwC Worldwide Tax Summaries, Korea, last reviewed "
+        "2026-06-04). Samsung Electro-Mechanics common stock is not an ETF, "
+        "the table's condition. Whether a foreign holder is exempt was not "
+        "established; the conservative inclusion stands.",))
+
+
+#: The R-CL504-1 rows in registration order. (instrument_id, builder).
+CL504_SCHEDULES = (
+    ("MCK.US", mck_us_ibkr_interim),
+    ("PSO.US", pso_us_ibkr_interim),
+    ("ABBN.SW", abbn_sw_ibkr_interim),
+    ("DPLM.LSE", dplm_lse_ibkr_interim),
+    ("009150.KO", kr_009150_ibkr_interim),
+)
+
+
 #: MEASUREMENT TOLERANCES (2026-09-22, addendum 327) — how close a
 #: venue's measured figure must be to a registered one to read EQUAL in
 #: the daily drift check (execution/venue_fee_measure.py). They live HERE
@@ -3183,6 +3416,9 @@ def build_default_registry() -> CostRegistry:
     # first version is not a step; `tests/test_cost_registry_corrections.py`
     # proves the classification set is exactly the steps the registry holds.
     for _inst, build in F12_SCHEDULES:
+        reg.register(build())
+    # `F128` / `CL-504` (2026-11-04, R-CL504-1): five first versions, no step.
+    for _inst, build in CL504_SCHEDULES:
         reg.register(build())
     # `R-COST-CORRECTIONS` (2026-10-09): each CORRECTION step restated over its
     # old range, recorded when the correction was. Point-in-time lookups

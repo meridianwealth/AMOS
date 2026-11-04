@@ -180,9 +180,12 @@ def test_every_other_schedule_keeps_the_form_it_had():
     # F82 / CL-300 (2026-10-19, ledger addendum of this date): that fault row was this one. Each cross's v3
     # DECLARES the minimum through `commission_min_usd` - the invariant held
     # here - and every v1/v2 keeps the add form it was charged on.
+    # F128 / CL-504 (2026-11-04): ABBN.SW, DPLM.LSE and 009150.KO v1 are registered
+    # ON this form, each declaring its IBKR minimum through `commission_min_usd`.
     assert on_new == ["ISUS@ibkrv3", "CHFSGD.FOREX@ibkrv3",
                       "CHFZAR.FOREX@ibkrv3", "MXNZAR.FOREX@ibkrv3",
-                      "EURUSD.FOREX@ibkrv1", "XAUUSD.FOREX@ibkrv1"], (
+                      "EURUSD.FOREX@ibkrv1", "XAUUSD.FOREX@ibkrv1",
+                      "ABBN.SW@ibkrv1", "DPLM.LSE@ibkrv1", "009150.KO@ibkrv1"], (
         f"new form carries {on_new}")
     assert len(forms.get(NOTIONAL_FORM, [])) >= 8
     assert len(forms.get(PER_SHARE_FORM, [])) >= 4

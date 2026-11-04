@@ -83,10 +83,13 @@ def test_the_floor_is_the_rule_612_increment_and_is_a_schedule_field_not_a_globa
     # F12 (2026-10-16): SPY.US v1 carries the same live floor from its first
     # version — the registry's path as addendum 765 has it (no quote record:
     # the thin rule's bound, the tick floor beneath). Still a schedule field.
-    assert sorted(s.instrument_id for s in floored) == ["AMD.US", "CHRW.US", "SPY.US"]
+    # F128 / CL-504 (2026-11-04): MCK.US and PSO.US v1 likewise, the same path.
+    assert sorted(s.instrument_id for s in floored) == ["AMD.US", "CHRW.US", "MCK.US",
+                                                        "PSO.US", "SPY.US"]
     assert all(s.spread_floor_tick_usd == cr.US_TICK_USD for s in floored)
     assert {(s.instrument_id, s.version) for s in floored} == {
-        ("AMD.US", "2"), ("CHRW.US", "2"), ("SPY.US", "1")}
+        ("AMD.US", "2"), ("CHRW.US", "2"), ("MCK.US", "1"), ("PSO.US", "1"),
+        ("SPY.US", "1")}
 
 
 # ------------------------------------------------------------- the correction
@@ -118,7 +121,9 @@ def test_both_steps_are_classified_corrections_and_restated_on_the_day_the_regis
     # 21 -> 24 and 6 -> 9 on 2026-10-19 (F82 / CL-300 (2026-10-19, ledger addendum of this date)): the three fx crosses' v3,
     # each a CORRECTION restated over v2's range; the two US restatements below
     # are unchanged.
-    assert len(reg.schedules) == 24 and len(reg.corrections) == 9
+    # 24 -> 29 on 2026-11-04 (F128 / CL-504): five FIRST versions, so the
+    # corrections set is unchanged at nine.
+    assert len(reg.schedules) == 29 and len(reg.corrections) == 9
     restated = [s for s in reg.corrections if s.instrument_id in ("AMD.US", "CHRW.US")]
     assert len(restated) == 2
     for s in restated:

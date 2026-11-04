@@ -36,8 +36,14 @@ def _resolve(reg, inst, side, size, known_by=KNOWN, **kw):
                        share_price_usd=PRICE.get(inst), **kw)
 
 
-def _ibkr_instruments(reg):
-    return sorted({s.instrument_id for s in reg.schedules if s.venue == "ibkr"})
+def _ibkr_instruments(reg, on=KNOWN):
+    # *Dated 2026-11-04 (F128 / CL-504):* the sweeps below ask about a fixed date,
+    # so they read the rows in force by it. Five names first registered on
+    # 2026-11-04 raise `CostScheduleAbsent` here, correctly. What these sweeps
+    # assert is pinned for those five on their own date, in
+    # tests/test_cost_registry_cl504.py.
+    return sorted({s.instrument_id for s in reg.schedules
+                   if s.venue == "ibkr" and s.effective_from <= on})
 
 
 def _leg(side="BUY", size=5000.0, ccy="USD", cls="equity", account=None, **kw):
@@ -198,7 +204,7 @@ def test_I6_the_registry_reads_a_held_balance():
 
 def test_I8_a_lookup_known_before_the_record_charges_nothing_and_adds_no_gap():
     reg = build_default_registry()
-    for inst in _ibkr_instruments(reg) + ["BTC-USD"]:
+    for inst in _ibkr_instruments(reg, on=BEFORE) + ["BTC-USD"]:
         e = _resolve(reg, inst, "BUY", 1331.0, known_by=BEFORE)
         assert e.fx_conversion.bps == 0.0
         assert tuple(e.stated_gaps) == tuple(reg.row_for(e).stated_gaps), inst

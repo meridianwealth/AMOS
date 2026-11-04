@@ -244,11 +244,15 @@ def test_the_existing_fee_forms_did_not_move():
     for s in reg.schedules:
         forms.setdefault(resolve_form(s), []).append((s.instrument_id, s.version))
     assert len(forms[NOTIONAL_FORM]) == 11          # unchanged: the 11 rows HEAD held on it
-    assert len(forms[PER_SHARE_FORM]) == 7          # 6 + SPY v1
+    assert len(forms[PER_SHARE_FORM]) == 9          # 6 + SPY v1 + MCK and PSO v1 (CL-504, 2026-11-04)
     # F82 / CL-300 (2026-10-19, ledger addendum of this date): three NEW rows join the minimum form, the three crosses'
     # v3; every row this test was written over keeps its form (the 11 above).
-    assert sorted(forms[NOTIONAL_MIN_FORM]) == [("CHFSGD.FOREX", "3"),
+    # F128 / CL-504 (2026-11-04): three NEW rows join it, the non-US registrations.
+    assert sorted(forms[NOTIONAL_MIN_FORM]) == [("009150.KO", "1"),
+                                                ("ABBN.SW", "1"),
+                                                ("CHFSGD.FOREX", "3"),
                                                 ("CHFZAR.FOREX", "3"),
+                                                ("DPLM.LSE", "1"),
                                                 ("EURUSD.FOREX", "1"),
                                                 ("ISUS", "3"),
                                                 ("MXNZAR.FOREX", "3"),
