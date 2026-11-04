@@ -1526,6 +1526,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the selector read as covering what it does not, through a relative
     # import
     "CL-560": "K01",
+    # a test's exact-equality reading of live samples goes red on a float
+    # near-tie, read as another build's regression
+    "CL-561": "K00:measured",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
