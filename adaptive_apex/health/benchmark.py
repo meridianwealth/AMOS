@@ -1405,6 +1405,19 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-520": "K09",
     # the live order path's cadence, not a store
     "CL-521": "K00:venue",
+    # plantable: a telemetry store grown to N times its size must not raise
+    # the T2 station's wall time in proportion; the instance is the store, the
+    # oracle is the station's time against the store's size
+    "CL-522": "K03",
+    # plantable: a 15m series stepped by the twin with a declared delay of
+    # 3,660 s must fill no earlier than the first bar close at or after
+    # decision plus 3,660 s; the present engine fills at decision plus one bar
+    # and the plant reads it
+    "CL-523": "K03",
+    # plantable: an order sent through the T2 path in a planted estate must
+    # leave an intent and a fill row in the journal with a decision price and
+    # a bar close; today it leaves neither
+    "CL-524": "K03",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

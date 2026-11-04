@@ -367,7 +367,7 @@ CLUSTERS = (
                   "~47x-oversampled series, and forward evidence cannot tell "
                   "a QUIET strategy from a STUCK engine because the same \"no "
                   "trades\" reaches both",
-        rows=("08", "63", "480", "490", "501"),
+        rows=("08", "63", "480", "490", "501", "523"),
         files=("scripts/t1_paper_run.py",
                "adaptive_apex/runtime/live_lifecycle.py",
                "adaptive_apex/testing/evidence_sizing.py",
@@ -1490,6 +1490,14 @@ CLUSTERS = (
         files=("adaptive_apex/research/family_scope.py", "adaptive_apex/research/theme_variants.py", "scripts/run_specifications.py", "adaptive_apex/research/fill_convention.py"),
         tier=2,
         note="Opened 2026-11-03 by amos-assistant on Hussain's word in the assistant session (\"have we built the day trading and swing trading rules?\"; \"let's finish what the day trading rules are waiting on first and then adopt a live copy\"; \"let's do what can be done now\"). Held by amos-assistant for his hand. Two rulings: the venue, and whether an a-priori delay bound may stand in until 29 fills exist; the family research, the 1-minute fetch and the live-cadence check wait on neither. The measured delay itself waits on an adopted release and live-mode approval (F109, section 12). DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: F01 is the judge's fill convention and validation set, built (CL-476) so that a decision is priced at its venue's fill where the delay is bounded; this row is the absence of any sub-day family to judge and the venue decision, and it shares the judge only as the CONSUMER of the family, not the mechanism; F04-SHAPE-MAP-COVERAGE: F04 built the 1-to-10-day swing half of the frequency gap (CL-473) and is CLOSED; its families are scoped daily by design, and this row is the sub-day half with a venue decision and a fill-pricing dependency F04 never had; F125-FORWARD-AUX-REPLAY: F125 is the forward stage replaying an aux feed for the F04 non-price families; this row shares family_scope.py only as the file that scopes families to 1d, and its mechanism is a missing sub-day horizon in the hunt, not a forward replay; F16-PAPER-AND-FORWARD-EVIDENCE: F16 is the forward stage's evidence on holders; this row is upstream of any holder, the creation hunt's horizon, and shares no file with it; F63-EXECUTION-LATENCY-UNMEASURED: F63 built the delay measurer and it reads WAITS_ON_EXECUTION honestly; this row is the absence of the family and the venue decision, not a defect of the measurer.",
+    ),
+    Cluster(
+        key="F132-LOOP-SCHEDULER",
+        mechanism="the tester loop is one batch checklist on one clock: it sleeps a fixed interval after the work, its work is store re-reading that grows with the store, and its cadence is the live path's cadence and the delay bound's basis, so no sub-day order can be timed by its bar and no step can run on its own clock",
+        rows=("522", "524"),
+        files=("scripts/loop_tester.py", "scripts/t2_live_run.py", "scripts/daemon_manager.py"),
+        tier=2,
+        note="Opened 2026-11-04 by amos-assistant from the research Hussain asked for on CL-521 (one lean modular live loop, no second runner). Held for his hand. The scheduler design is CL-521's ruling; this cluster carries the measured defects of the present loop that any cadence change meets first. DECLINED PROPOSALS at intake — F101-SIZER-OMITS-DEPLOYED-FLAT: F101 is the sizer's netting of deployed flat capital in T2; this row changes no sizing input, only how many times the station parses the store that holds them; F102-FORWARD-AVERAGED-TRADING: F102 is the averaged paper engine's trading; this row is the T2 station's read pattern over telemetry and does not touch the engine; F116-RECEIPT-CHAIN-WATCH: F116 is the receipt chain's readiness and who is told when it refuses; this row is the tester loop's own wall time and never touches a receipt; F131-INTRADAY-HORIZON: F131 is the sub-day family and the judge's delay bound; this row is a cost inside the tester loop's T2 station that grows with a store, present with or without any sub-day family, and shares no file with F131; F16-PAPER-AND-FORWARD-EVIDENCE: F16 is the evidence the forward stage holds on holders; this row changes no evidence and no verdict, only how long the station takes to read the same rows; F50-PASS-CANNOT-BE-REVOKED: F50 is the forward judge's revocation route and what the tester cycle does with a falling score; this row is the T2 station's read cost over the telemetry store, which revokes nothing and decides nothing, and it shares the two loop files only as the place the reads happen.",
     ),
 )
 
