@@ -1422,6 +1422,8 @@ FAULT_CLASS: Dict[str, str] = {
     # must carry both; today the record carries only the fill bar under the
     # decision's name
     "CL-525": "K05",
+    # promotion record drops per-gate verdict kind and tail (F118)
+    "CL-526": "K05",
     # one fact - what CHF, EUR, BRL and ten more are - held by the holdings
     # snapshot (CASH, weight 0) and by the discovered universe (equity,
     # PASS-business+index, approved) that no longer say the same thing; the
