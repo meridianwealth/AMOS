@@ -1003,8 +1003,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "fae84c98d1b302779b8aa2bd88cf6b1279d5eaa3"~~   # its pin, struck 2026-11-04 by the F129 / CL-539 + CL-540 fold below
 #: ~~UNFOLDED_CL_BASELINE = 100~~   # 2026-11-04 by the F129 / CL-539 + CL-540 fold (prod-18, ledger addendum 1076; left since the pin: CL-539, CL-540; arrived: CL-560) MEASURED with id_registry.measure_pin at vault ef267a6 on HEAD's CL_DISPOSITION plus "539" and "540" only
 #: ~~UNFOLDED_CL_VAULT = "ef267a6fa915a91be119756960781ad2ddc2629c"~~   # its pin, struck 2026-11-04 by the F139 / CL-554 fold below
-UNFOLDED_CL_BASELINE = 100   # 2026-11-04 by the F139 / CL-554 fold (prod-2f, ledger addendum 1079; CL-554 FOLDED_DONE; arrived since the pin: CL-561) MEASURED with id_registry.measure_pin at vault b8c4529 on HEAD's CL_DISPOSITION plus "554" only
-UNFOLDED_CL_VAULT = "b8c4529a38e33f7dedecf7d7d25da5103ce0899a"
+#: ~~UNFOLDED_CL_BASELINE = 100   # 2026-11-04 by the F139 / CL-554 fold (prod-2f, ledger addendum 1079; CL-554 FOLDED_DONE; arrived since the pin: CL-561) MEASURED with id_registry.measure_pin at vault b8c4529 on HEAD's CL_DISPOSITION plus "554" only~~
+#: ~~UNFOLDED_CL_VAULT = "b8c4529a38e33f7dedecf7d7d25da5103ce0899a"~~   # its pin, struck 2026-11-04 by the F118 fold below
+UNFOLDED_CL_BASELINE = 77   # 2026-11-04 by the F118 fold (prod-f7, ledger addendum 1080; 27 rows FOLDED_DONE; arrived since the pin: 562, 565) MEASURED with id_registry.measure_pin at vault 9a19644 on HEAD's CL_DISPOSITION plus F118's rows only
+UNFOLDED_CL_VAULT = "9a19644493e3a10734211a305f548cc0acb19e10"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1452,6 +1454,33 @@ UNFOLDED_CL_VAULT = "b8c4529a38e33f7dedecf7d7d25da5103ce0899a"
 #: concurrent engineering write. If one is ever required, it is its own dated
 #: ruling and not a line edit here.
 FOLDED_CL_IDS = frozenset({
+    "421",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
+    "422",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
+    "423",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
+    "424",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
+    "425",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
+    "432",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
+    "436",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
+    "441",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
+    "444",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
+    "445",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
+    "449",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
+    "450",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
+    "461",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
+    "468",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
+    "470",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
+    "471",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
+    "477",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
+    "478",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
+    "515",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
+    "526",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
+    "535",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
+    "542",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
+    "543",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
+    "548",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
+    "549",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
+    "563",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
+    "564",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
     "554",    # F139 DONE (no register row) - a build owes the tests its change reaches, and the nightly is the one full-suite proof (prod-2f, addendum 1079)
     "539",    # FOLDED_DONE (no register row) - the phone copy says what happened, what it means and what is his (F129, addendum 1076)
     "540",    # FOLDED_DONE (no register row) - a loop pages only when the manager could not bring it back; a failed read is not a dead loop (F129, addendum 1076)
