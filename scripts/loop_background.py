@@ -1665,6 +1665,7 @@ def _reference_prices():
                 # Keys stay full instruments ("AUSD-USD") — the gate
                 # looks up sym with its vendor suffix stripped.
                 _REF_CACHE["prices"] = dict(raw.get("prices") or {})
+                _REF_CACHE["fetched_on"] = raw.get("fetched_on")  # CL-552: a refusal says its age
             except (OSError, ValueError):
                 pass
     return _REF_CACHE["prices"]
@@ -2933,6 +2934,16 @@ def main() -> None:
                     + ("ok" if _r.get("ok") else _r.get("error", "?")))
     except Exception as exc:                            # noqa: BLE001
         log(f"aux feed refresh unavailable: {type(exc).__name__}: {exc}")
+    # F14 / CL-552: the identity gate's reference ages by the day, at this same edge
+    try:
+        from adaptive_apex.data_vendors import kraken_reference as _KR
+        _kr = _KR.refresh_due(str(REPO), run_on)
+        if _kr.get("due"):
+            log(f"venue reference: {_kr.get('age_days')}d old -> "
+                + (f"{_kr.get('prices')} prices" if _kr.get("ok") else _kr.get("error", "?")))
+            _REF_CACHE.clear()
+    except Exception as exc:                            # noqa: BLE001
+        log(f"venue reference refresh unavailable: {type(exc).__name__}: {exc}")
 
     hunt = yaml.safe_load(HUNT_CONFIG.read_text(encoding="utf-8")) \
         if HUNT_CONFIG.exists() else {}
@@ -4391,6 +4402,8 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
         IDENTITY_MAX_RATIO, STALE_MAX_AGE_DAYS, _age_days)
     _age = _age_days(series[-1][0], run_on)
     _ref = _reference_prices().get(f"{sym.split('.')[0]}")
+    from adaptive_apex.data_vendors.kraken_reference import age_note as _age_note
+    _ref_note = _age_note(_REF_CACHE.get("fetched_on"), run_on) if _ref else ""
     # F03 `DATA-GATE-GATES-NOTHING` (CL-39, CL-40; addendum 665 sub-ruling
     # 1): station 1 DECIDES, through the checks whose authority carries the
     # ruling's three pieces of evidence (`config/data_gate_checks.yaml`). The
@@ -4407,7 +4420,7 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
         series=series, window_bars=floor,
         interval_seconds=INTERVAL_SECONDS.get(hunt_iv, 86400),
         reference_price=_ref, age_days=_age,
-        data_file=_tr.data_file, launch_date=TRUNCATE.get(sym))
+        data_file=_tr.data_file, launch_date=TRUNCATE.get(sym), reference_note=_ref_note)
     if _f03.error:
         # The gate could not build its context: the pre-F03 inline
         # refusals run exactly as before, so the loop is never less strict.
@@ -4423,7 +4436,7 @@ def prepare_instrument(spec: dict, *, cls: str, args, run_on: str,
                 mark(iv_key, f"gate: identity mismatch — cached "
                              f"{series[-1][1]:.6g} vs venue "
                              f"{_ref:.6g} "
-                             f"({_math.exp(_ratio):.0f}x apart): "
+                             f"({_math.exp(_ratio):.0f}x apart, {_ref_note}): "
                              "probable ticker collision")
                 return None
     elif _f03.refusal:

@@ -431,7 +431,7 @@ def finding(registry, name: str, value: Optional[float], measured: str,
 
 def decide(*, instrument: str, symbol: str, interval: str,
            dated_closes, window_bars: int, interval_seconds: int,
-           registry, sidecar=None, reference_price=None,
+           registry, sidecar=None, reference_price=None, reference_note="",
            age_days: Optional[int] = None,
            screening=None, repair_result=None,
            policy=None, sibling=None) -> Decision:
@@ -468,7 +468,7 @@ def decide(*, instrument: str, symbol: str, interval: str,
         found.append(finding(registry, "stale_age_days", float(age_days),
                              f"last bar {dated_closes[-1][0]} is {age_days}d old "
                              "(dead/wrong-entity vendor data)", interval))
-    ident = dd.identity(closes[-1] if closes else None, reference_price)
+    ident = dd.identity(closes[-1] if closes else None, reference_price, reference_note)
     found.append(finding(registry, "identity", ident.value,
                          ident.detail or ident.why, interval))
     if sibling is not None:

@@ -112,6 +112,20 @@ POLL_SECONDS = 60
 
 #: The dollar leg to divide out. UUP is the estate's dollar-index ETF.
 DEFLATOR = "UUP"
+#: F14 / CL-558: how old the dollar leg may be before a USD-deflated twin is refused. A weekend plus
+#: one holiday, the same reading `testing/forward_exposure` gives a non-crypto series. CHOSEN A PRIORI.
+#: Before this, `artifacts/asset_class_proxies.csv`, which nothing produces, froze UUP at 2026-08-21, so
+#: every tick was divided by one constant and half the call record was a scaled copy read as deflated.
+DEFLATOR_MAX_AGE_DAYS = 5
+
+
+def deflator_reading(usd: dict, today: str) -> tuple:
+    """(the leg's last bar, its age in days, whether a twin may be labelled from it)."""
+    if not usd:
+        return None, None, False
+    last = max(usd)
+    age = (datetime.fromisoformat(str(today)[:10]) - datetime.fromisoformat(str(last)[:10])).days
+    return last, age, age <= DEFLATOR_MAX_AGE_DAYS
 
 
 def should_record(*, polls: int, changed: bool, rolled: bool) -> bool:
@@ -222,6 +236,7 @@ def main() -> int:
               f"seed_gap_days", flush=True)
 
     pending: dict = {}          # sym -> (utc_date, [ticks])
+    refused_deflator_bar, refused_said = None, False
     last_state: dict = {}
     polls = 0
     print(f"  polling every {POLL_SECONDS}s -> {LOG.name}\n", flush=True)
@@ -244,11 +259,23 @@ def main() -> int:
         # stale — stated, not hidden.
         import scripts.run_specifications as _R
         _usd = _R.load_prices().get(DEFLATOR) or {}
-        _last_usd = _usd[max(_usd)] if _usd else None
-        for sym in list(live):
-            twin = f"{sym}/USD-DEFLATED"
-            if twin in hist and _last_usd:
-                live[twin] = live[sym] / _last_usd
+        _last_bar, _age, _fresh = deflator_reading(_usd, today)
+        if _fresh:
+            _last_usd = _usd[_last_bar]
+            for sym in list(live):
+                twin = f"{sym}/USD-DEFLATED"
+                if twin in hist:
+                    live[twin] = live[sym] / _last_usd
+        elif _last_bar != refused_deflator_bar or not refused_said:
+            # CL-558: a derived series whose input has stopped reads as refused, by name, once per
+            # stopped bar. It is a diagnostic: it has no `instrument` and no `as_of_bar`, so it is no call.
+            refused_deflator_bar, refused_said = _last_bar, True
+            print(f"  USD-deflated twins refused: {DEFLATOR} last bar {_last_bar}, {_age}d old", flush=True)
+            with LOG.open("a", encoding="utf-8") as _fh:
+                _fh.write(json.dumps({"recorded_at": now.isoformat(), "event": "deflator-stalled",
+                                      "deflator": DEFLATOR, "last_bar": _last_bar, "age_days": _age,
+                                      "twins_refused": sorted(s for s in hist if s.endswith("/USD-DEFLATED"))})
+                          + "\n")
 
         for sym, px in live.items():
             if sym not in hist:

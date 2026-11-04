@@ -227,7 +227,7 @@ def _gate_instrument(*, run_on: str, iv_key: str, symbol: str, spec: dict,
                     window_bars: int, interval_seconds: int,
                     reference_price: Optional[float], age_days: Optional[int],
                     data_file: Optional[str], launch_date: Optional[str],
-                    root: str = ".") -> InstrumentGate:
+                    root: str = ".", reference_note: str = "") -> InstrumentGate:
     try:
         ctx = context(run_on, root)
     except Exception as exc:
@@ -252,6 +252,7 @@ def _gate_instrument(*, run_on: str, iv_key: str, symbol: str, spec: dict,
         dated_closes=series, window_bars=window_bars,
         interval_seconds=interval_seconds, registry=ctx.registry,
         sidecar=_sidecar(root, data_file), reference_price=reference_price,
+        reference_note=reference_note,
         age_days=age_days, screening=scr, repair_result=repair_result,
         policy=ctx.policy,
         sibling=_sibling(root, symbol, interval, series))

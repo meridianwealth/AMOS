@@ -179,7 +179,7 @@ def resolution_starved(segment: Sequence[float]) -> bool:
 
 
 def identity(last_close: Optional[float],
-             reference: Optional[float]) -> Reading:
+             reference: Optional[float], reference_note: str = "") -> Reading:
     """Our last close against the venue's reference. Without a reference the
     identity half is a NAMED gap (addendum 226), never a pass."""
     if not reference or not last_close or reference <= 0 or last_close <= 0:
@@ -188,7 +188,7 @@ def identity(last_close: Optional[float],
     ratio = math.exp(abs(math.log(last_close / reference)))
     return Reading("identity", round(ratio, 6),
                    f"cached {last_close:.6g} vs venue {reference:.6g} "
-                   f"({ratio:.2f}x apart)")
+                   f"({ratio:.2f}x apart" + (f", {reference_note})" if reference_note else ")"))
 
 
 def staleness(sidecar: Optional[Mapping]) -> Reading:
