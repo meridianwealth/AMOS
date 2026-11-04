@@ -104,6 +104,10 @@ from typing import Callable, Dict, Iterable, List, Optional, Sequence, Set
 
 from adaptive_apex.governance import accepted_reds as AR
 from adaptive_apex.governance import git_env, repo_watch
+# F139 / CL-554: the pure import reader moved to its own small module, and these
+# names stay here: a test selector needs it without this module's gate names
+from adaptive_apex.governance.import_graph import (  # noqa: F401
+    _DOTTED, _parents, closure, gate_modules, module_file)
 # CL-423 (C): the cross-session slots, in their own module
 from adaptive_apex.governance.gate_slots import gate_slot, slot_dir  # noqa: F401
 
@@ -216,69 +220,7 @@ KNOWN = frozenset({GREEN, RED, TIMEOUT, ERROR, NO_SIGNAL, NEEDS_ARGS})
 #: The reading's words (CL-365 / CL-366). Only PASS and NONE adopt plainly.
 PASS, FAIL, INCOMPLETE, UNGATED, NONE = "PASS", "FAIL", "INCOMPLETE", "UNGATED", "NONE"
 
-_DOTTED = re.compile(r"^adaptive_apex(\.[A-Za-z_][A-Za-z0-9_]*)+$")
 _EXIT_MAIN = re.compile(r"(?:sys\.exit|SystemExit|exit)\(\s*main\(")
-
-
-# ------------------------------------------------------------ module paths
-def module_file(root: Path, dotted: str) -> Optional[str]:
-    """The repo-relative file of a dotted module, or None."""
-    parts = dotted.split(".")
-    f = root.joinpath(*parts).with_suffix(".py")
-    if f.is_file():
-        return "/".join(parts) + ".py"
-    init = root.joinpath(*parts, "__init__.py")
-    if init.is_file():
-        return "/".join(parts) + "/__init__.py"
-    return None
-
-
-def _parents(f: str) -> Set[str]:
-    """The package `__init__.py` files Python runs before module file `f`
-    (never the root `adaptive_apex/__init__.py`, as before)."""
-    parts = f.split("/")[:-1]
-    if f.endswith("/__init__.py"):
-        parts = parts[:-1]
-    return {"/".join(parts[:i]) + "/__init__.py" for i in range(2, len(parts) + 1)}
-
-
-def gate_modules(root: Path, src: str) -> Set[str]:
-    """The adaptive_apex module files a gate imports directly, the package
-    `__init__.py` files those imports run, and (CL-365) any `scripts/x.py` it
-    imports by its top-level name."""
-    try:
-        tree = ast.parse(src)
-    except SyntaxError:
-        return set()
-    out: Set[str] = set()
-
-    def add(dotted: str) -> None:
-        f = module_file(root, dotted)
-        if f:
-            out.add(f)
-
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Import):
-            for a in node.names:
-                if a.name == "adaptive_apex" or a.name.startswith("adaptive_apex."):
-                    add(a.name)
-                elif "." not in a.name and (root / "scripts" / f"{a.name}.py").is_file():
-                    out.add(f"scripts/{a.name}.py")
-        elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0 and (
-                node.module == "adaptive_apex" or node.module.startswith("adaptive_apex.")):
-            for a in node.names:
-                if module_file(root, f"{node.module}.{a.name}"):
-                    add(f"{node.module}.{a.name}")
-                else:
-                    add(node.module)
-        elif (isinstance(node, ast.ImportFrom) and node.module and node.level == 0
-              and "." not in node.module and (root / "scripts" / f"{node.module}.py").is_file()):
-            out.add(f"scripts/{node.module}.py")
-        elif isinstance(node, ast.Constant) and isinstance(node.value, str) and _DOTTED.match(node.value):
-            add(node.value)
-    out |= {p for m in list(out) if m.startswith("adaptive_apex/") for p in _parents(m)}
-    out = {m for m in out if (root / m).is_file()}
-    return {m for m in out if m != "adaptive_apex/__init__.py"}
 
 
 def _is_gate(path: str) -> bool:
@@ -295,17 +237,6 @@ def module_graph(root: Path) -> Dict[str, Set[str]]:
     for f in sorted(files):
         graph[f.relative_to(root).as_posix()] = gate_modules(root, f.read_text(encoding="utf-8", errors="replace"))
     return graph
-
-
-def closure(start: Iterable[str], graph: Dict[str, Set[str]]) -> Set[str]:
-    seen = set(start)
-    stack = list(seen)
-    while stack:
-        for d in graph.get(stack.pop(), ()):
-            if d not in seen:
-                seen.add(d)
-                stack.append(d)
-    return seen
 
 
 def gate_index(root: Path) -> Dict[str, Set[str]]:
