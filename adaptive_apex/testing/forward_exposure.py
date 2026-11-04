@@ -300,18 +300,63 @@ def exposure_of(period_row: Mapping) -> Optional[str]:
     return None
 
 
+#: The order a PERIOD's words are read in (`period_word`): seeing a bar outranks
+#: every word that did not, then the worst fault, then WAITING.
+PERIOD_WORD_ORDER = (ACTIVE, QUIET, STUCK, BLOCKED, STALE, WAITING)
+
+
+def period_word(words: Sequence[Optional[str]]) -> Optional[str]:
+    """The word that names a PERIOD from the words of its cycles (CL-545).
+
+    T1 writes a period row every cycle, and most cycles of a period see no new
+    bar, so the LAST word is usually the least informative. A period that saw a
+    bar was exposed, whatever the cycles after it read; one that saw none takes
+    its worst fault, which a later WAITING must not hide. None when no cycle
+    recorded a word (rows before 2026-10-07)."""
+    seen = {w for w in words if w is not None}
+    return next((w for w in PERIOD_WORD_ORDER if w in seen), None)
+
+
 def one_per_period(period_rows: Sequence[Mapping]) -> List[Mapping]:
     """The LAST period row per (strategy_id, period_end), in period order.
 
     T1 writes a period row every cycle, so a window of N "periods" over the
     raw rows is a window of N cycles — about N/46 data days. This is the
-    reduction `g3_resolution.step` already applies to its tick."""
+    reduction `g3_resolution.step` already applies to its tick.
+
+    [Dated amendment, 2026-11-04, F16 / CL-545.] The last row is right for a
+    SCORE and was wrong for the exposure WORD: on that date no strategy's
+    reduced record showed one exposed period, though 364 raw rows read ACTIVE
+    or QUIET. So the row kept is still the last, every other field untouched,
+    and its `exposure` is a COPY whose `status` (with `exposed` and `fault`)
+    is `period_word` over the period's cycles, `cycle_words` counting each word
+    and `last_status` keeping the word it replaced. Nothing recorded is
+    rewritten. "What is the state NOW" stays `latest_exposure`'s question."""
     last: Dict[Tuple[str, str], Mapping] = {}
+    words: Dict[Tuple[str, str], List[Optional[str]]] = {}
     for r in period_rows:
         if r.get("shape") != "period":
             continue
-        last[(str(r.get("strategy_id")), str(r.get("period_end")))] = r
-    return [last[k] for k in sorted(last, key=lambda k: (k[1], k[0]))]
+        key = (str(r.get("strategy_id")), str(r.get("period_end")))
+        last[key] = r
+        words.setdefault(key, []).append(exposure_of(r))
+    out: List[Mapping] = []
+    for k in sorted(last, key=lambda k: (k[1], k[0])):
+        word = period_word(words[k])
+        r = last[k]
+        if word is None:
+            out.append(r)
+            continue
+        counts: Dict[str, int] = {}
+        for w in words[k]:
+            if w is not None:
+                counts[w] = counts.get(w, 0) + 1
+        prior = r.get("exposure") if isinstance(r.get("exposure"), Mapping) else {}
+        out.append({**r, "exposure": {
+            **prior, "status": word, "exposed": word in EXPOSED,
+            "fault": word in FAULTS, "cycle_words": counts,
+            "last_status": exposure_of(r)}})
+    return out
 
 
 def accrual(statuses: Sequence[Optional[str]]) -> dict:
