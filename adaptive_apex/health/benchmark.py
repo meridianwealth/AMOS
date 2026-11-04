@@ -1523,6 +1523,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a measurement against a ruled design choice, with no planted instance to
     # catch
     "CL-559": "K00:design",
+    # the selector read as covering what it does not, through a relative
+    # import
+    "CL-560": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

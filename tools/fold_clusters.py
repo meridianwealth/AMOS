@@ -1688,7 +1688,7 @@ CLUSTERS = (
     Cluster(
         key="F139-SUITE-TIME-ONE-RUNNER",
         mechanism="the estate's proving work is repeated and serialised where its answer is already on record: every build owes a full suite twice by hand while the nightly promotion runs it daily and attributes it; the close's test step is serial and its base-side gates re-run verdicts of commits that cannot change; the only import-closure selector picks gates, never tests; no per-test duration is recorded",
-        rows=("554",),
+        rows=("554", "560"),
         founded_on=("554",),
         files=("adaptive_apex/governance/handoff_check.py", "adaptive_apex/governance/release_gates.py", "scripts/run_module_selftest.py", "FIX_DRILL.md", "conftest.py"),
         tier=2,
