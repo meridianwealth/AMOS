@@ -351,8 +351,14 @@ def arm_worlds(seed: int, n: int) -> dict:
             "examples": [r for r in rows if r.get("detail")][:3]}
 
 
+#: F118, a section 46.3 repair: the negatives were hand-read against the ledger of this gate's last commit. Five were
+#: RATIFIED later (addenda 893, 898 to 901), so the live ledger reads them UNBOUND, a correct reading of a record that moved.
+REAL_LEDGER_AT = "b05b0862880567e9b6de02abad1315b2ef4dd8b2"
+
+
 def arm_real() -> dict:
-    text = AA.committed_ledger(REPO)
+    text = subprocess.run(["git", "-C", str(REPO), "show", f"{REAL_LEDGER_AT}:MILESTONE_LEDGER.md"], capture_output=True,
+                          check=True, env=git_env.scrubbed()).stdout.decode("utf-8", "replace")
     _b, by_id, _a = AA.ruled_index(text)
     neg = {k: AA.resolve(k, ledger_text=text, release_id="r00000000-0000000", commit="").status for k in NEGATIVES}
     bind = AA.resolve("R-CL244-10", ledger_text=text, release_id="r20261017-556c49d",
