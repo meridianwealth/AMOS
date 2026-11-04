@@ -18,7 +18,10 @@ Invariants (candidate unless said):
       GREEN inside the window keeps it down
   G4  a rating-caused stand-down never lifts (the ruling's stated limit)
   G5  the replay equals the live loop at every sweep of every world
-  G6  the gate discriminates: on HEAD some loss reads wrongly open and no stand-down ever lifts
+  G6  the gate discriminates: on the OLD code some loss reads wrongly open and no stand-down ever lifts
+      (F118 / CL-461, a section 46.3 repair: the old code is PRE_BUILD, the commit before this build, never
+      HEAD, which IS the build once it has landed; prediction in
+      artifacts/f118_stale_gates_repair_prediction_2026-11-04.md)
 
 Run:  py -3.14 scripts/mc_cl265_cl270_rung.py [--worlds 40] [--seed 728] [--record artifacts/<dir>/gate.json]
 """
@@ -45,10 +48,11 @@ DAY = 86400.0
 T0 = 1_790_000_000.0
 LOSSES = ("del_rung", "torn_rung", "all_deleted", "rewind")
 OPEN = ("ASK", "ASK+FORWARD")
+PRE_BUILD = "2e634ccf6c8bd4268c785e4d07155dbebef902ef"  # the parent of 724987ff, CL-265 and CL-270's build
 
 
 def head_module():
-    src = subprocess.run(["git", "-C", str(HERE), "show", "HEAD:adaptive_apex/alerts/ask.py"],
+    src = subprocess.run(["git", "-C", str(HERE), "show", f"{PRE_BUILD}:adaptive_apex/alerts/ask.py"],
                          capture_output=True, check=True, env=git_env.scrubbed()).stdout
     d = tempfile.mkdtemp(prefix="mc_rung_head_")
     p = os.path.join(d, "ask_head.py")
@@ -202,7 +206,7 @@ def main(argv=None):
     fresh = random.SystemRandom().randrange(1, 2 ** 31)
     H = head_module()
     if hasattr(H, "step_rung"):
-        print("note: HEAD already carries step_rung; G6 then measures the committed build, not the old code",
+        print(f"note: {PRE_BUILD[:8]} carries step_rung; G6 then measures a build, not the old code",
               file=sys.stderr)
     cand, head = {}, {}
     for seed in (a.seed, fresh):

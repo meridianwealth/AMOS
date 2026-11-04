@@ -268,6 +268,11 @@ def run(seeds, trials, iters, srcs):
     return report
 
 
+#: F118 / CL-461, a section 46.3 repair: the "head" arm is the code before CL-240's build, never HEAD,
+#: which IS the build once it has landed (predicted before this repair, commit 229bee3c).
+PRE_BUILD = "5ae97db1211b95ef81f01f3f2e2ccdee06a4245a"  # the parent of e1a98b3b
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", default="240,237")
@@ -283,7 +288,7 @@ def main(argv=None):
     scratch = tempfile.mkdtemp(prefix="mc_cl240_src_")
     try:
         head_src = os.path.join(scratch, "store_floor_head.py")
-        blob = subprocess.run(["git", "-C", REPO, "show", f"HEAD:{REL}"],
+        blob = subprocess.run(["git", "-C", REPO, "show", f"{PRE_BUILD}:{REL}"],
                               capture_output=True, check=True).stdout
         with open(head_src, "wb") as fh:
             fh.write(blob)
