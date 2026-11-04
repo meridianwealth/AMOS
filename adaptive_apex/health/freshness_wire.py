@@ -49,7 +49,8 @@ def open_dated(readings) -> Dict[str, Tuple[int, int]]:
 def freshness_receipt(run_on: str, root: str = ".",
                       cache_dir: Optional[str] = None) -> CheckReceipt:
     cache_dir = cache_dir or os.path.join(root, "data", "cache")
-    readings = fr.scan(cache_dir) if os.path.isdir(cache_dir) else []
+    passed_over: dict = {}
+    readings = fr.scan(cache_dir, not_series=passed_over) if os.path.isdir(cache_dir) else []
     summary = fr.by_vendor(readings)
     line = fr.freshness_line(summary)
     opened = open_dated(readings)
@@ -71,6 +72,8 @@ def freshness_receipt(run_on: str, root: str = ".",
         run_on=run_on, checker="GROUNDED", component_no=50,
         component_label="Harness itself", question_id=QUESTION_ID,
         outcome=outcome, seed=None,
-        inputs_note=f"{len(readings)} sidecars under {cache_dir}; missing bars "
-                    "against each venue's calendar; per vendor",
+        inputs_note=f"{len(readings)} price-series sidecars under {cache_dir}; missing bars "
+                    "against each venue's calendar; per vendor"
+                    + ("; not series: " + ", ".join(f"{v} {k}" for k, v in sorted(passed_over.items()))
+                       if passed_over else ""),
         detail=detail)

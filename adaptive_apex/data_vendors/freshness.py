@@ -182,8 +182,21 @@ def assess(sidecar: dict, calendar=None) -> Freshness:
         f"{bars_per_day} bar(s) per day at {interval}")
 
 
-def scan(cache_dir: str = "data/cache", calendar=None) -> List[Freshness]:
-    """Every sidecar with a readable pair. Reads; decides nothing else."""
+def not_a_series(sidecar: dict) -> Optional[str]:
+    """Why this sidecar is no price series of its own, from its OWN record; None if it is one
+    (F14 / CL-532). A folder name is not read: the record says what the file is."""
+    if sidecar.get("endpoint"):
+        return f"a {sidecar['endpoint']} record"
+    if str(sidecar.get("role") or "").startswith("PRE-SAMPLE"):
+        return "a pre-sample block"
+    if sidecar.get("companion_of"):
+        return "a companion of a series already counted"
+    return None
+
+
+def scan(cache_dir: str = "data/cache", calendar=None, not_series: Optional[dict] = None) -> List[Freshness]:
+    """Every PRICE SERIES sidecar with a readable pair. Reads; decides nothing else.
+    `not_series`, when given, is filled with how many sidecars were passed over, and why."""
     out: List[Freshness] = []
     root = Path(cache_dir)
     if not root.is_dir():
@@ -193,6 +206,11 @@ def scan(cache_dir: str = "data/cache", calendar=None) -> List[Freshness]:
             from adaptive_apex.runtime.durable_replace import read_shared_text  # CL-351: shares delete
             sidecar = json.loads(read_shared_text(path, encoding="utf-8"))
         except Exception:
+            continue
+        why = not_a_series(sidecar)
+        if why is not None:
+            if not_series is not None:
+                not_series[why] = not_series.get(why, 0) + 1
             continue
         if "fetched_on" in sidecar and "last" in sidecar:
             out.append(assess(sidecar, calendar))
