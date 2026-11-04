@@ -266,7 +266,7 @@ CLUSTERS = (
                   "wrong in BOTH directions, the toll gate's bar is "
                   "break-even rather than edge, and `r_volume_spike` charges "
                   "cost on every bar of its hold rather than per trip",
-        rows=("06", "09", "14", "17", "152", "198", "207", "216", "217", "222", "223", "224", "229", "284", "306", "311", "329", "433", "439", "440", "442", "443", "455", "456", "491", "503", "506"),
+        rows=("06", "09", "14", "17", "152", "198", "207", "216", "217", "222", "223", "224", "229", "284", "306", "311", "329", "433", "439", "440", "442", "443", "455", "456", "491", "503", "506", "529", "531"),
         files=("config/hunt_config.yaml",
                "adaptive_apex/execution/cost_registry.py",
                "scripts/run_specifications.py"),
@@ -330,7 +330,7 @@ CLUSTERS = (
                   "in volume and have never reached a gate, and a timestamp "
                   "the estate minted itself is used where the DATA's own time "
                   "is owed (estate-wide, three loops)",
-        rows=("10", "16", "66", "72", "214", "327", "410", "416", "487", "518"),
+        rows=("10", "16", "66", "72", "214", "327", "410", "416", "487", "518", "532"),
         files=("adaptive_apex/data_vendors/market_data.py",
                "adaptive_apex/data_vendors/http_client.py",
                "adaptive_apex/data_vendors/response_taxonomy.py",
@@ -1025,7 +1025,7 @@ CLUSTERS = (
     Cluster(
         key="F72-FILL-CAPTURE-UNSCHEDULED",
         mechanism="the venue fill capture (`scripts/capture_venue_telemetry.py`) has no scheduled runner, so every reader of the captured fills (the book ladder in `adaptive_apex/testing/venue_book.py`) reads UNMEASURED",
-        rows=("227",),
+        rows=("227", "530"),
         files=("scripts/capture_venue_telemetry.py", "adaptive_apex/testing/venue_book.py"),
         tier=2,
         note="Logged from addendum 686's stated limit. Scheduling a venue-reading script needs the read-only keys in the daemon environment and the gateway login for IBKR; the Kraken half can run alone. DECLINED PROPOSALS at intake — F08-HUNT-BY-SHAPE: the hunt's shape allocation in the creation loop; shares only daemon_manager.py, no producer scheduling in its mechanism; F28-LIVE-PATH-RESIDUE: the live order path's lifecycle and account lock; this is an unscheduled fill-capture producer feeding the forward book, not order handling; F32-REGIME-LOOPS-NOT-RUNNING: names the two regime loops specifically and is folded (L24, CL-123); this producer is a forward-evidence capture, not a regime loop.",
@@ -1498,6 +1498,15 @@ CLUSTERS = (
         files=("scripts/loop_tester.py", "scripts/t2_live_run.py", "scripts/daemon_manager.py"),
         tier=2,
         note="Opened 2026-11-04 by amos-assistant from the research Hussain asked for on CL-521 (one lean modular live loop, no second runner). Held for his hand. The scheduler design is CL-521's ruling; this cluster carries the measured defects of the present loop that any cadence change meets first. DECLINED PROPOSALS at intake — F101-SIZER-OMITS-DEPLOYED-FLAT: F101 is the sizer's netting of deployed flat capital in T2; this row changes no sizing input, only how many times the station parses the store that holds them; F102-FORWARD-AVERAGED-TRADING: F102 is the averaged paper engine's trading; this row is the T2 station's read pattern over telemetry and does not touch the engine; F116-RECEIPT-CHAIN-WATCH: F116 is the receipt chain's readiness and who is told when it refuses; this row is the tester loop's own wall time and never touches a receipt; F131-INTRADAY-HORIZON: F131 is the sub-day family and the judge's delay bound; this row is a cost inside the tester loop's T2 station that grows with a store, present with or without any sub-day family, and shares no file with F131; F16-PAPER-AND-FORWARD-EVIDENCE: F16 is the evidence the forward stage holds on holders; this row changes no evidence and no verdict, only how long the station takes to read the same rows; F50-PASS-CANNOT-BE-REVOKED: F50 is the forward judge's revocation route and what the tester cycle does with a falling score; this row is the T2 station's read cost over the telemetry store, which revokes nothing and decides nothing, and it shares the two loop files only as the place the reads happen.",
+    ),
+    Cluster(
+        key="F133-CATALOGUE-ADMITS-NON-SECURITIES",
+        mechanism="the catalogue discovery admits a universe member from the SPELLING of a vendor symbol (a 1-to-6-letter ticker becomes a .US equity, a six-letter currency string becomes a FOREX pair) and never reads the row it came from (name, cusip, the two legs), so cash rows and self-pairs enter the universe as screened, approved instruments and only the data gate's staleness or variance refusal stops them, cell by cell",
+        rows=("527", "528"),
+        founded_on=("527",),
+        files=("adaptive_apex/prospecting/catalogue_discovery.py", "adaptive_apex/prospecting/sentinel.py"),
+        tier=2,
+        note="Opened 2026-11-04 by amos-assistant from session live-review's read-only review of the data feeds. Held by amos-assistant for Hussain's hand; nothing handed for building. Thirteen currencies filed as US equities and three self-pairs filed as FOREX members today; no judgement or paper position stands on any.",
     ),
 )
 

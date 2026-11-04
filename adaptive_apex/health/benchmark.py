@@ -1422,6 +1422,30 @@ FAULT_CLASS: Dict[str, str] = {
     # must carry both; today the record carries only the fill bar under the
     # decision's name
     "CL-525": "K05",
+    # one fact - what CHF, EUR, BRL and ten more are - held by the holdings
+    # snapshot (CASH, weight 0) and by the discovered universe (equity,
+    # PASS-business+index, approved) that no longer say the same thing; the
+    # discovery read the ticker string and never the row
+    "CL-527": "K05",
+    # a constant field admitted as an instrument: the series the universe
+    # names has one value, and the discovery never tested the one condition
+    # that makes it so
+    "CL-528": "K02",
+    # a condition the estate measures (T2 ABSENT refusal, the
+    # registration-needs list) reaches no owner: the alert rule excludes the
+    # T2 origin by design and the baseline rule silenced the only other
+    # channel
+    "CL-529": "K03",
+    # the capture's refusal (UNREACHABLE) cannot fire on the failure it exists
+    # for, because the layer beneath it answers every error with the success
+    # shape
+    "CL-530": "K01",
+    # a gate that cannot reject: the condition's own selector never selects,
+    # and its measure never ages
+    "CL-531": "K01",
+    # an overcounted series: the same binance file counted twice and 655
+    # non-series records counted as stale feeds
+    "CL-532": "K08",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
