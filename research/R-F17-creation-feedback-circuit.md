@@ -216,4 +216,34 @@ R-CL50-1 was RULED by Hussain, *"yes"*, option B (ledger addendum 1075). Built:
 - The creation failures feed the check as pooled data. They are not attributed one by one, because F28's dials compare live telemetry and a creation failure crosses none.
 - The check blocks one sweep for one family's read, once a year per family. The shipped step on real cached data and a copy of the pool took 2.6 s for `ma_cross` and 4.4 s for `stretch_reversion`, both QUIET at t 1.85 and t 1.24 on 2021-2025, and `log_corridor` read SHORT with no instrument in reach, its rows named.
 
+## 13. CL-559's break test: the station against the book, and what changed my recommendation
+
+Section 11 reported the station below the book as a separate issue, and I logged it as CL-559 with the recommendation "measure it per family at registered costs on the wider set". That recommendation had no break test when I first sent it, which it should have had. `research/f17_measurements/m11_station_breaktest.py`, pre-registered in its docstring, is that test. Its years include 2005-2008, so its figures differ slightly from section 11's 2009-2025.
+
+**The planted worlds: the statistic does its job.**
+
+| World | Reading |
+|---|---|
+| FLIP: A turns often with a higher gross return, B rarely, at a flat 20 bps | B ahead, t -35.3 |
+| FLIP: the same at a 2 bps charge | A ahead, t +20.3 |
+| HOLD: one charge read twice | identical, t -4.82 both times |
+| ABSENT: half the instruments have no schedule | reads on the 15 priced, counts 15 unpriced; none read at zero |
+
+**The real reading: the recommendation fails as worded.** `cell_cost.registry_cost` prices between 0 and 2 of the up to 25 instruments in each family, so **0 of 17 families can be read at registered costs**. The pre-registered rule says the recommendation is undercut in exactly this case. The rest of the wider set answers `CostScheduleAbsent`, correctly, and registering it is a set of separate rulings (CL-504's question), not something to do in order to measure this.
+
+**What the flat costs do show: the gap is mostly the charge.** Station minus book, family mean of per-bar Sharpe:
+
+| Round trip | Mean | Families negative, of 17 |
+|---|---|---|
+| 0 bps | +0.00042 | 8 |
+| 5 bps | -0.00006 | 10 |
+| 20 bps | -0.00156 | 12 |
+| 80 bps | -0.00744 | 13 |
+
+Before costs there is no overall gap. The station trades the grid's average turnover and the book point is often a slow member, so the gap grows with the charge. Three families are different before any cost: breakout (t -3.26) and ts_momentum (t -3.08) favour the book gross, and stretch_reversion (t +4.90) favours the station gross. RSI reversion (+3.89 at 0, -1.30 at 80) and martingale (+3.06 at 0, -7.49 at 80) change sign with the charge.
+
+**What this does not say.** It does not say 814 was wrong: 814 used registered costs on a reserved holdout, and this flat grid is what a family would pay at an assumed charge, on the current universe, with years shared across families so each t overstates. A per-family choice of object would re-open 814 on evidence chosen after seeing the split, on no reserved data.
+
+**Revised recommendation:** record it and leave addendum 814 standing. Re-read it, by the same script, when the registry prices at least 8 instruments in a family, which is the first point at which the question this finding asks can be answered.
+
 **Agreement:** on CL-07 the three legs agree on the scope (the programme's) and disagree on nothing the measurements did not settle. The code ran narrower than the vault and the research, and now does not. The research's own recommended instrument, registry-wide ONC, failed on the estate's measured data, and the plain pool variance failed the pre-registered simulation; the sum and the length-set variance are what survived. On CL-50 the legs disagree, and that is the finding: the VAULT (the v21 spec and the row) intends a circuit that re-fits on failure, while the RESEARCH (peer-reviewed, against one practitioner's unmeasured practice) and the estate's own measurement say re-fitting on recent results loses. The disagreement is an assumption the literature had already overturned, and the proposal keeps the spec's wire and counted trial and withholds its automatic application for Hussain's ruling.
