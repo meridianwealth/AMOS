@@ -65,6 +65,22 @@ the nomination's registration basis, every single-name row as `data`, and a
 basket row as `data_members`. It records and gates nothing: no decision
 reads it (research/R-CL484-premium-judged-bytes.md).
 
+WHEN AND IN WHICH RUN A HOLD WAS JUDGED — CL-502 (F09's record, second judge)
+============================================================================
+F09 (CL-69, CL-87, addendum 693) made the timing judge's every judgement a
+journaled event and every judged row carry `record` (`run_id`, `t_start`,
+`t_end`, `duration_s`, `data_as_of`); this stage wrote its rows to the SAME
+stores with neither, so a hold verdict could not be placed in a run or in
+time, a run killed mid-hold-judge left a registered batch and silence, and
+`judgement_record`, which keys every row on `batch_id`, raised on the first
+hold row. Each hold judgement now goes through `loop_record.Judgement` — the
+one class the timing judge's decorator also writes through — with the intent
+journaled BEFORE the nomination is registered, and its row carries
+`batch_id` (the pool's trial id) and `record`. `data_as_of` is the newest bar
+the judge read (the last holdout date). The hold SCREEN is a look, not a
+judgement: it is registered and resolved in one step with no row, and is not
+journaled (research/R-CL502-hold-run-record.md).
+
 DETERMINISM: `run_on` and `seed` are threaded; nothing reads a clock.
 """
 from __future__ import annotations
@@ -104,8 +120,13 @@ class PremiumStage:
                  asset_class_of: Optional[Callable[[str], str]] = None,
                  held_book_fn: Optional[Callable[[], Sequence[tuple]]] = None,
                  g4_clocks_fn: Optional[Callable[[str, dict], tuple]] = None,
-                 needs_path=None):
+                 needs_path=None, record_fn: Optional[Callable] = None):
         self.pool = Path(pool_path)
+        #: F09 / CL-502: the loop's run record (`loop_background._record`).
+        #: Each hold judgement is journaled write-ahead through it and its
+        #: row carries `record`, as the timing judge's do; None, or a record
+        #: not yet armed, journals nothing (`loop_record`'s arming rule).
+        self.record_fn = record_fn or (lambda: None)
         #: F10 / CL-503: the creation loop's registration-needs store
         #: (`cell_cost.REGISTRATION_NEEDS_BASENAME`). A single-name pass the
         #: order edge cannot price names its own unblock there, exactly as the
@@ -256,7 +277,6 @@ class PremiumStage:
 
     def _nominate_and_judge(self, *, sym, members, dev, held, held_dates, route,
                             dev_psr, basis, cost, bucket=None) -> Optional[dict]:
-        from adaptive_apex.research.trial_registry import resolve
         # CL-484: a single name carries its own block; a basket every member's.
         if len(members) > 1:
             data_members = {m: self._block_for(m) for m in members}
@@ -266,13 +286,46 @@ class PremiumStage:
         else:
             data_block = self._block_for(sym)
             reg_note = self._data_note(data_block)
+        # F09 / CL-502: the intent is journaled BEFORE the nomination is
+        # registered, so a run killed anywhere after it leaves a registered
+        # batch WITH its intent (recovered as abandoned at the next start),
+        # never a silent one. The id is the pool's own (`hr.trial_id`).
+        tid = (hr.basket_trial_id(bucket, self.cut_version, members,
+                                  HOLD_INTERVAL)
+               if len(members) > 1 else hr.trial_id(sym, HOLD_INTERVAL))
+        if tid in self._ids:
+            return {"sym": sym, "nominated": True, "duplicate": True}
+        from adaptive_apex.research.loop_record import Judgement
+        j = Judgement(self.record_fn(), {
+            "batch_id": tid, "strategy_id": tid, "family": hr.FAMILY,
+            "instrument": sym, "interval": HOLD_INTERVAL,
+            "data_as_of": held_dates[-1] if held_dates else None,
+            "bars": len(dev) + len(held), "route": route})
+        try:
+            return self._judge_nominated(
+                j, sym=sym, members=members, dev=dev, held=held,
+                held_dates=held_dates, route=route, dev_psr=dev_psr,
+                basis=basis, reg_note=reg_note, cost=cost, bucket=bucket,
+                data_block=None if len(members) > 1 else data_block,
+                data_members=data_members if len(members) > 1 else None)
+        except BaseException as exc:
+            j.raised(exc)
+            raise
+
+    def _judge_nominated(self, j, *, sym, members, dev, held, held_dates,
+                         route, dev_psr, basis, reg_note, cost, bucket,
+                         data_block, data_members) -> Optional[dict]:
+        from adaptive_apex.research.trial_registry import resolve
         nom = hr.register_nomination(
             self.pool, instrument=sym, bar_size=HOLD_INTERVAL, on=self.run_on,
             route=route, dev_psr=dev_psr, basis=basis + reg_note,
             members=members if len(members) > 1 else (),
             bucket=bucket, cut_version=self.cut_version)
         if nom is None:
+            j.ended(final_pass=None, judgement=None,
+                    not_judged="duplicate registration")
             return {"sym": sym, "nominated": True, "duplicate": True}
+        self._ids.add(nom.trial_id)
         self.counts["nominated"] += 1
         n_screens, var = self._screen_stats()
         held_map = dict(zip(held_dates, held))
@@ -287,8 +340,11 @@ class PremiumStage:
                 result_summary=(f"hold judge {judged['judgement']}; g2="
                                 f"{judged['g2_creation_score']:.4f}; final "
                                 f"{'PASS' if judged['final_pass'] else 'no'}")[:900])
+        j.ended(final_pass=judged["final_pass"],
+                judgement=judged.get("judgement"), route=route)
         row = {
-            "strategy_id": nom.trial_id, "family": hr.FAMILY,
+            "strategy_id": nom.trial_id, "batch_id": nom.trial_id,
+            "family": hr.FAMILY,
             "instrument": sym, "interval": HOLD_INTERVAL, "run_on": self.run_on,
             "route": route, "stage": VERSION, "nominator": hr.NOMINATOR,
             "dev_psr": dev_psr, "nomination_basis": basis,
@@ -312,6 +368,10 @@ class PremiumStage:
         # timing judge's own form (`cell_cost.cost_record`), so a reader of
         # passes by cost source sees the hold route and not an absence.
         row["cost"] = self._cost_block(cost, members)
+        # F09 / CL-502: WHEN and WHICH run, from the journal's own stamps.
+        _record = j.record()
+        if _record is not None:
+            row["record"] = _record
         if len(members) > 1:
             row.update({"members": list(members), "bucket": bucket,
                         "cut_version": self.cut_version,

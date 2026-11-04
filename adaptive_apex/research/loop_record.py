@@ -328,6 +328,65 @@ def recover(rows: List[dict], *, current_run_id: str, now_t: str,
     return out
 
 
+class Judgement:
+    """ONE judgement's journal: the intent before, the end or the raise
+    after, and the judged row's `record` block from the record's own stamps.
+
+    CL-502 (F09's second judge): the timing judge's decorator below and the
+    premium stage's hold judge (`premium_stage._nominate_and_judge`) both
+    write through this, so the creation loop's two judges cannot journal in
+    two shapes. `rec` None or unarmed writes nothing and `record()` returns
+    None — the ARMING rule of this module, unchanged."""
+
+    def __init__(self, rec: Optional["RunRecord"], ids: Mapping):
+        self.rec = rec if rec is not None and rec.armed else None
+        self.ids = dict(ids)
+        self.start: Dict[str, object] = {}
+        self.end: Dict[str, object] = {}
+        if self.rec is not None:
+            self.start = self.rec.event("judge_start", durable=True,
+                                        **self.ids) or {}
+
+    @property
+    def ref(self):
+        return self.start.get("seq")
+
+    def raised(self, exc: BaseException) -> None:
+        if self.rec is not None:
+            self.rec.event("judge_raised", severity="ERROR", durable=True,
+                           ref_seq=self.ref, batch_id=self.ids.get("batch_id"),
+                           strategy_id=self.ids.get("strategy_id"),
+                           **cause_record(exc, self.ids))
+
+    def ended(self, *, final_pass, judgement, **attrs) -> None:
+        """`final_pass` None is a judgement that returned no verdict (the
+        hold route's duplicate registration), never a guessed False."""
+        if self.rec is not None:
+            self.end = self.rec.event(
+                "judge_end", ref_seq=self.ref,
+                batch_id=self.ids.get("batch_id"),
+                strategy_id=self.ids.get("strategy_id"),
+                final_pass=None if final_pass is None else bool(final_pass),
+                judgement=judgement, **attrs) or {}
+
+    def record(self) -> Optional[Dict[str, object]]:
+        """WHEN and WHICH for the judged row: the run, the intent's seq it
+        joins to, and the duration from the record's own stamps — no second
+        clock read. None while unarmed."""
+        if self.rec is None:
+            return None
+        t0, t1 = self.start.get("t"), self.end.get("t")
+        dur = None
+        if t0 and t1:
+            try:
+                dur = (parse_t(t1) - parse_t(t0)).total_seconds()
+            except ValueError:
+                dur = None
+        return {"run_id": self.rec.run_id, "judge_start_seq": self.ref,
+                "t_start": t0, "t_end": t1, "duration_s": dur,
+                "data_as_of": self.ids.get("data_as_of")}
+
+
 def journaled_judge(record: Callable[[], Optional["RunRecord"]]):
     """Decorate the judge: intent before, end or raise after. The judge's own
     body, signature and return are untouched, and an exception still
@@ -339,41 +398,22 @@ def journaled_judge(record: Callable[[], Optional["RunRecord"]]):
             rec = record()
             if rec is None or not rec.armed:
                 return fn(sid, family, inst_key, series, *args, **kwargs)
-            ids = {"batch_id": f"BG-{sid}", "strategy_id": sid,
-                   "family": family, "instrument": inst_key,
-                   "interval": kwargs.get("interval", "1d"),
-                   "data_as_of": series[-1][0] if series else None,
-                   "bars": len(series)}
-            start = rec.event("judge_start", durable=True, **ids) or {}
-            ref = start.get("seq")
-            t0 = start.get("t")
+            j = Judgement(rec, {
+                "batch_id": f"BG-{sid}", "strategy_id": sid,
+                "family": family, "instrument": inst_key,
+                "interval": kwargs.get("interval", "1d"),
+                "data_as_of": series[-1][0] if series else None,
+                "bars": len(series)})
             try:
                 final, row = fn(sid, family, inst_key, series, *args,
                                 **kwargs)
             except BaseException as exc:
-                rec.event("judge_raised", severity="ERROR", durable=True,
-                          ref_seq=ref, batch_id=ids["batch_id"],
-                          strategy_id=sid, **cause_record(exc, ids))
+                j.raised(exc)
                 raise
-            end = rec.event("judge_end", ref_seq=ref,
-                            batch_id=ids["batch_id"], strategy_id=sid,
-                            final_pass=bool(final),
-                            judgement=(row or {}).get("judgement")) or {}
+            j.ended(final_pass=bool(final),
+                    judgement=(row or {}).get("judgement"))
             if isinstance(row, dict):
-                # WHEN and WHICH on the judged row itself: the run, the
-                # intent's seq it joins to, and the duration from the
-                # record's own stamps — no second clock read.
-                dur = None
-                if t0 and end.get("t"):
-                    try:
-                        dur = (parse_t(end["t"])
-                               - parse_t(t0)).total_seconds()
-                    except ValueError:
-                        dur = None
-                row["record"] = {"run_id": rec.run_id, "judge_start_seq": ref,
-                                 "t_start": t0, "t_end": end.get("t"),
-                                 "duration_s": dur,
-                                 "data_as_of": ids["data_as_of"]}
+                row["record"] = j.record()
             return final, row
         return judged
     return wrap

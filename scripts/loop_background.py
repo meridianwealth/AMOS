@@ -2979,7 +2979,10 @@ def main() -> None:
                                 g4_clocks_fn=_g4_daily_clocks,
                                 # F10 / CL-503: a hold pass T2 cannot price
                                 # names its registration, as a timing pass does
-                                needs_path=STATE / _cc_needs.REGISTRATION_NEEDS_BASENAME)
+                                needs_path=STATE / _cc_needs.REGISTRATION_NEEDS_BASENAME,
+                                # F09 / CL-502: a hold judgement is journaled
+                                # and its row carries `record`, as a timing one
+                                record_fn=_record)
     except Exception as exc:
         _PREMIUM = None
         log(f"premium stage UNAVAILABLE ({type(exc).__name__}: {exc}); this "

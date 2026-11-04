@@ -8,7 +8,9 @@
 
 Any "N failed in M judgements" figure about the creation loop is read here:
 `adaptive_apex/research/judgement_record.py` reconciles the trial pool, the
-judged-row files and the run journal, and never edits any of them.
+judged-row files and the run journal, and never edits any of them. Both
+judges are counted (CL-502): the timing judge's BG batches and the premium
+stage's hold judgements, split by judge beside the total.
 
 `--write` appends one RETROSPECTIVE `judge_abandoned` row per batch the log
 reading explains, each quoting its two log lines, through the journal's own
@@ -36,7 +38,9 @@ def paths():
     return {"pool": REPO / "data" / "trials" / "kc4_pool.jsonl",
             "passes": STATE / "bg_passes.jsonl",
             "failures": STATE / "bg_failures.jsonl",
-            "events": STATE / lr.EVENTS_BASENAME}
+            "events": STATE / lr.EVENTS_BASENAME,
+            # CL-502: a hold BASKET's judged row lives in the bucket record
+            "bucket_record": STATE / "bg_bucket_verdicts.jsonl"}
 
 
 def main(argv=None) -> int:
@@ -54,6 +58,8 @@ def main(argv=None) -> int:
         print(c["sentence"])
         print(f"  registered {c['registered']}; with a full row {c['with_row']}; "
               f"summary only {c['summary_only']}; open {c['open']}")
+        print(f"  by judge {c['by_judge']}; rows with no run record "
+              f"{c['rows_without_run_record']}")
         for b, r in sorted(rec.items()):
             if r["status"].startswith("OPEN"):
                 print(f"  {r['status']:<20} {b}  registered {r['registered']}")
