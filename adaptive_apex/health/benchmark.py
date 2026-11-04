@@ -1486,6 +1486,17 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-545": "K03",
     # an absent record reads as a count of zero
     "CL-546": "K03",
+    # a capped tail read misstates past funnel days as IDLE
+    "CL-547": "K05",
+    # a ruling-quote gate scores the live ledger against one text (F118)
+    "CL-548": "K05",
+    # a runaway guard smaller than the live cluster list (F118)
+    "CL-549": "K05",
+    # a gate's scratch-repo git failure read as a code RED, beyond CL-449
+    # (F118)
+    "CL-550": "K05",
+    # the no-op proof's arms left their world after the aux feeds (F118)
+    "CL-551": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
