@@ -190,9 +190,16 @@ def arm_sitting(OLD, led):
             "quote_changed": sorted(r for r in set(a) & set(b) if a[r].quote != b[r].quote)}
 
 
+#: F118, a section 46.3 repair, the CL-460 shape: Q3 and Q4 judge the ledger at the gate's last re-point (R-CL413-1,
+#: addendum 957), never the live one. Rulings transcribed since as dated notes are listed, never scored.
+LEDGER_AT = "64080cf9709dc954fcd4eaf2700c4450f757d6f5"
+
+
 def run(seeds, worlds):
     OLD = load_old()
-    led = (REPO / "MILESTONE_LEDGER.md").read_text(encoding="utf-8")
+    led = subprocess.run(["git", "show", f"{LEDGER_AT}:MILESTONE_LEDGER.md"], cwd=str(REPO), capture_output=True,
+                         check=True, env=git_env.scrubbed()).stdout.decode("utf-8", "replace")
+    live = (REPO / "MILESTONE_LEDGER.md").read_text(encoding="utf-8")
     plants = arm_plants(OLD, led)
     synth = {str(s): arm_synth(OLD, s, worlds) for s in seeds}
     hist = arm_history(OLD, led)
@@ -208,6 +215,7 @@ def run(seeds, worlds):
         not sit["only_old"] and tuple(sit["only_new"]) == RATIFIED_ADDS)
     return {"gate": "mc_cl382_ruling_quote", "seeds": list(seeds), "R24": R24, "invariants": inv,
             "plants": plants, "synth": synth, "history": hist, "sitting": sit,
+            "live_not_own": arm_history(OLD, live)["changed_not_own"],
             "verdict": ("GREEN" if all(inv.values()) else "RED") + f" ({sum(inv.values())} of {len(inv)} invariants)"}
 
 
