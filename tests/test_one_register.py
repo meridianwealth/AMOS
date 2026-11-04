@@ -1005,8 +1005,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "ef267a6fa915a91be119756960781ad2ddc2629c"~~   # its pin, struck 2026-11-04 by the F139 / CL-554 fold below
 #: ~~UNFOLDED_CL_BASELINE = 100   # 2026-11-04 by the F139 / CL-554 fold (prod-2f, ledger addendum 1079; CL-554 FOLDED_DONE; arrived since the pin: CL-561) MEASURED with id_registry.measure_pin at vault b8c4529 on HEAD's CL_DISPOSITION plus "554" only~~
 #: ~~UNFOLDED_CL_VAULT = "b8c4529a38e33f7dedecf7d7d25da5103ce0899a"~~   # its pin, struck 2026-11-04 by the F118 fold below
-UNFOLDED_CL_BASELINE = 77   # 2026-11-04 by the F118 fold (prod-f7, ledger addendum 1080; 27 rows FOLDED_DONE; arrived since the pin: 562, 565) MEASURED with id_registry.measure_pin at vault 9a19644 on HEAD's CL_DISPOSITION plus F118's rows only
-UNFOLDED_CL_VAULT = "9a19644493e3a10734211a305f548cc0acb19e10"
+#: ~~UNFOLDED_CL_BASELINE = 77~~   # 2026-11-04 by the F118 fold (prod-f7, ledger addendum 1080; 27 rows FOLDED_DONE; arrived since the pin: 562, 565) MEASURED with id_registry.measure_pin at vault 9a19644 on HEAD's CL_DISPOSITION plus F118's rows only
+#: ~~UNFOLDED_CL_VAULT = "9a19644493e3a10734211a305f548cc0acb19e10"~~   # its pin, struck 2026-11-04 by the F14 / CL-518 + CL-532 + CL-552 + CL-558 fold below
+UNFOLDED_CL_BASELINE = 73   # 2026-11-04 by the F14 / CL-518 + CL-532 + CL-552 + CL-558 fold (prod-18, ledger addendum 1081; left since the pin: CL-518, CL-532, CL-552, CL-558; arrived: none) MEASURED with id_registry.measure_pin at vault cf583bf on HEAD's CL_DISPOSITION plus the four rows only
+UNFOLDED_CL_VAULT = "cf583bf4d6e34c0970c4438b8d05ed51b16f6fd5"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1454,6 +1456,10 @@ UNFOLDED_CL_VAULT = "9a19644493e3a10734211a305f548cc0acb19e10"
 #: concurrent engineering write. If one is ever required, it is its own dated
 #: ruling and not a line edit here.
 FOLDED_CL_IDS = frozenset({
+    "518",    # FOLDED_DONE (no register row) - coarser bars are cut by the clock, never by position (F14, addendum 1081)
+    "532",    # FOLDED_DONE (no register row) - HC.freshness counts price series from each sidecar's own record (F14, addendum 1081)
+    "552",    # FOLDED_DONE (no register row) - the identity gate's reference refreshes and every refusal says its age (F14, addendum 1081)
+    "558",    # FOLDED_DONE (no register row) - a USD-deflated twin is refused by name when its dollar leg stops (F14, addendum 1081)
     "421",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
     "422",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
     "423",    # FOLDED_DONE (F118, prod-f7, addendum 1080)

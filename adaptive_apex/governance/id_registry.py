@@ -2293,6 +2293,12 @@ CL_DISPOSITION: dict = {
     # what is his; CL-540 a loop pages only when the manager could not bring it back; no register row
     "539": FOLDED_DONE,
     "540": FOLDED_DONE,
+    # F14 (2026-11-04, prod-18, addendum 1081): CL-518 coarser bars cut by the clock; CL-532 freshness counts series;
+    # CL-552 and CL-558 a stopped reference and deflator are not read as current; no register row
+    "518": FOLDED_DONE,
+    "532": FOLDED_DONE,
+    "552": FOLDED_DONE,
+    "558": FOLDED_DONE,
     # F131 (2026-11-03, prod-e0, addendum 1059): CL-517 FIXED - the first sub-day family
     # (intraday momentum) on a session clock, scoped as ruled (R-CL517-1) and priced from
     # minutes at the declared bound (R-CL517-2); CL-519 FIXED in the same diff - a 4h/8h
