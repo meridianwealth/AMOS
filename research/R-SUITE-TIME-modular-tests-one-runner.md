@@ -197,3 +197,18 @@ recent commits on this tree; and §1's own-store measurement is what makes the s
 worth having (a fiftieth of 11–18 min on the median change). They disagree on nothing;
 the simulation sharpens §5's B1 from a risk into a measured rate, and the build order in
 §4 stands with the recall replay moved ahead of any selected run being trusted.
+
+*Dated correction, 2026-11-04, same evening (prod-2f, the F139 builder, on reading §7.2):*
+the 2.1% median in §7.2 is LOW, and for a reason that is itself a finding.
+`release_gates.module_graph` does not read relative imports; prod-2f measured 132 of 723
+modules using them, and 23 of a 60-test dynamic sample loading modules no closure held.
+With relative imports read, the selector's median share is 19.3%, not 2.1%. The 47-of-60
+string-named class stands as measured, and prod-2f's shipped arm already reads
+`scripts/` and `tools/` strings a test names (the `adaptive_apex/` string form is being
+added). Its 200-commit recall replay (295 co-change events, ae245438) reads 0.9525 on
+imports plus test strings and 0.9661 with the name regex, against a proxy: the nightly's
+own failures gave zero events, so the nightly remains the one proof. The same
+relative-import gap is in the GATE selector (a change to `fee_ladder.py` selects 1 gate
+where 298 reach it); prod-2f is logging that through the door with a ruling for Hussain,
+because the fix grows the selected gate set about 2.5 times. §7.2's table is left as
+run; its script reads the graph the estate ships, which is the point.
