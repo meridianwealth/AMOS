@@ -80,16 +80,38 @@ def write_trade(path, *, strategy_id: str, decided_on: str,
                 shortfall: Mapping,
                 execution_delay_bars: float,
                 regime_at_decision: str, regime_realised: str,
-                venue_fees_bps: float) -> dict:
+                venue_fees_bps: float,
+                decision_bar: Optional[str] = None,
+                fill_timing: Optional[Mapping] = None) -> dict:
     """One trade's record, shortfall in all four Perold parts.
 
     `shortfall` maps EVERY part in `SHORTFALL_PARTS` to either a number
     or the pair ``{"not_applicable": "<reason>"}`` — a missing part is
     refused, because an absent decomposition silently becomes "zero
     cost" the first time anyone sums the columns.
+
+    **On a trade row `decided_on` is the FILL bar, and has been since the
+    first row** (F16 / CL-525, 2026-11-04): the paper twin wrote the bar its
+    order executed on under that name, and every reader of a trade row
+    (`scripts/t2_live_run.py`'s fills, quantities and flat-fee dates,
+    `forward_intake`'s window, the fx-notional and point-in-time gates)
+    reads it as the fill date. The name stays so no reader changes meaning.
+    `decision_bar` is the bar whose CLOSE the decision read, the stamp
+    Perold's delay part is measured from (`decision_price` is that close);
+    it must be strictly before the fill bar, or the row is refused — a
+    decision cannot share or follow the bar it fills on. `fill_timing`
+    (CL-523) states how a sub-day fill was timed: the delay in seconds, its
+    basis, and the decision, due and fill instants. Both are optional only
+    for the writers that predate them; the paper twin always passes
+    `decision_bar`.
     """
     if stage not in STAGES:
         raise StoreRefused(f"stage {stage!r} is not in {STAGES}")
+    if decision_bar is not None and not str(decision_bar) < str(decided_on):
+        raise StoreRefused(
+            f"per-trade: decision_bar {decision_bar!r} is not before the fill "
+            f"bar {decided_on!r}: a decision cannot share or follow the bar "
+            "its order fills on (T-R1's one bar of delay)")
     for part in SHORTFALL_PARTS:
         v = shortfall.get(part)
         if v is None:
@@ -113,6 +135,10 @@ def write_trade(path, *, strategy_id: str, decided_on: str,
            "regime_at_decision": regime_at_decision,
            "regime_realised": regime_realised,
            "venue_fees_bps": venue_fees_bps}
+    if decision_bar is not None:
+        row["decision_bar"] = decision_bar
+    if fill_timing is not None:
+        row["fill_timing"] = dict(fill_timing)
     _require(row, ("strategy_id", "decided_on", "order_route",
                    "regime_at_decision", "regime_realised"), "per-trade")
     _append(path, row)

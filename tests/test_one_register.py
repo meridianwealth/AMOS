@@ -987,8 +987,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "1b2aa4979f63b2650315b95dd92a5ffedd4586a9"~~   # its pin, struck 2026-11-04 by the F27 / CL-505 fold below
 #: ~~UNFOLDED_CL_BASELINE = 86~~   # 2026-11-04 by the F27 / CL-505 fold (prod-c5, ledger addendum 1061; CL-505 onto L34, CL-533 logged through the door into F21; CL-522 to CL-532 arrived from peers since the pin) MEASURED with id_registry.measure_pin at vault 0cf2170 on repo HEAD's CL_DISPOSITION plus "505" only, and the arithmetic closes
 #: ~~UNFOLDED_CL_VAULT = "0cf2170fcf5ccca5fd7c9cd4116d78b6ecb8dc85"~~   # its pin, struck 2026-11-04 by the F09 / CL-502 fold below
-UNFOLDED_CL_BASELINE = 85   # 2026-11-04 by the F09 / CL-502 fold (prod-2f, ledger addendum 1062; -1 +0: CL-502 folded onto L56 CR-LOOP-RECORD; nothing arrived since the pin) MEASURED with id_registry.measure_pin at vault becac2b on HEAD's CL_DISPOSITION plus "502" only
-UNFOLDED_CL_VAULT = "becac2b378e8b359fa708e244e706d6455937390"
+#: ~~UNFOLDED_CL_BASELINE = 85~~   # 2026-11-04 by the F09 / CL-502 fold (prod-2f, ledger addendum 1062; -1 +0: CL-502 folded onto L56 CR-LOOP-RECORD; nothing arrived since the pin) MEASURED with id_registry.measure_pin at vault becac2b on HEAD's CL_DISPOSITION plus "502" only
+#: ~~UNFOLDED_CL_VAULT = "becac2b378e8b359fa708e244e706d6455937390"~~   # its pin, struck 2026-11-04 by the F16 / CL-523 + CL-525 fold below
+UNFOLDED_CL_BASELINE = 84   # 2026-11-04 by the F16 / CL-523 + CL-525 fold (prod-49, ledger addendum 1067; left since the pin: CL-523, CL-525; arrived: CL-534) MEASURED with id_registry.measure_pin at vault aaecbea on HEAD's CL_DISPOSITION plus "523" and "525" only, and the arithmetic closes
+UNFOLDED_CL_VAULT = "aaecbeaa091b3176d8b52f6f27cb2da7e311959d"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1445,6 +1447,8 @@ FOLDED_CL_IDS = frozenset({
     "519",    # F131 DONE (no register row) - a 4h/8h bar closes one hour after its stamp in the judge's plan (prod-e0, addendum 1059)
     "490",    # L12 CR-FORWARD-EXPOSURE - T0's parity verdict covers every recorded signal, the print domain declared at 5 bp of price and named on every row (F16, R-CL490-2, addendum 1053)
     "501",    # L12 CR-FORWARD-EXPOSURE - an ambiguous judgement-day anchor is named with every candidate, and the history verdict is given only where they agree (F16, addendum 1051)
+    "523",    # L12 CR-FORWARD-EXPOSURE - a sub-day paper fill is timed in seconds from the judge's delay, at the first close at or after it (F16, R-CL521-2, addendum 1067)
+    "525",    # L12 CR-FORWARD-EXPOSURE - every paper trade row names the bar its decision read; decided_on stays the fill bar (F16, addendum 1067)
     "482",    # L31 CR-TRUSTED-PREFIX - T0 and T1 consume only the bars R-TB-4's record declares complete and name the exclusion on their rows (F43, addendum 1048)
     "465",    # FOLDED_DONE (no register row) - the order-race gate runs a Kraken-faithful venue and the no-echo venue at the bot's own K, CL-179's signature read KNOWN_CL179 and its gap named (F26, R-CL465-1, addendum 1039)
     "472",    # FOLDED_DONE (no register row) - the loop-stage parser folds once-bound module string constants, so a duplicate store basename resolves by its constant-named directory (F104, addendum 1032)

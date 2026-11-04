@@ -156,6 +156,12 @@ class Engine:
 #: (the gate's run 2 reads it passing every edge an executable judge passes),
 #: so it can only send the judge more candidates, never withhold an
 #: executable one; the judge's verdict is the one priced at the venue.
+#:
+#: [Dated note, 2026-11-04, F16 / CL-523:] `paper_twin` below is the twin's
+#: DAILY fill and its declaration is unchanged. A SUB-DAY step now fills at
+#: the first close of its own series at or after the decision's close instant
+#: plus `decision_delay_s` (the judge's delay owners), which is the next close
+#: only where the bar is longer than the delay (`t1_paper.FillDelay`).
 ENGINES = {
     "creation_judge": Engine(
         "creation_judge", VENUE_EXECUTABLE,
@@ -689,6 +695,29 @@ def declared_latency_s(venue: str, interval: str) -> Tuple[Optional[float], str]
         return None, f"no declared delay bound for venue {venue!r}"
     return b.seconds, (f"A PRIORI BOUND (R-CL517-2, dated {b.dated}): "
                        f"{b.seconds:.0f} s for {venue}, {b.basis}")
+
+
+def decision_delay_s(symbol: str, interval: str, delay_record: Optional[Mapping]
+                     ) -> Tuple[Optional[float], str, bool]:
+    """The delay a SUB-DAY decision on `symbol` is charged, and its basis:
+    the venue's MEASURED delay (`measured_latency_s`), else the declared
+    bound (`declared_latency_s`, R-CL517-2) — the two owners the creation
+    judge reads, in the judge's order (`scripts/loop_background.py`
+    `_judge_fill_plan`). (seconds or None, basis, bounded).
+
+    F16 / CL-523 (2026-11-04): the paper twin's sub-day fill reads this, so
+    the twin and the judge charge one delay from one owner. A daily decision
+    reads (None, why): the twin's daily fill is the next close, unchanged."""
+    if interval == "1d":
+        return None, "a daily decision: the twin fills it at the next close", False
+    venue = venue_of_symbol(symbol)
+    lat, basis = measured_latency_s(delay_record, venue or "?")
+    if lat is not None:
+        return lat, basis, False
+    b, bb = declared_latency_s(venue or "?", interval)
+    if b is None:
+        return None, f"{bb} (measured: {basis})", False
+    return b, f"{bb} (measured: {basis})", True
 
 
 def _plan_of(row: Mapping) -> Mapping:

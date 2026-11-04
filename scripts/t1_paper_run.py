@@ -60,6 +60,68 @@ VENUE_BY_CLASS = {"crypto": "kraken", "equity": "ibkr", "fx": "ibkr"}
 
 
 _CONSUMED_INDEX = None
+#: The execution-delay record the creation judge reads (`runtime/execution_delay.py`).
+DELAY_RECORD = REPO / "data" / "live" / "execution_delay.json"
+_DELAY_REC = {}
+
+
+def sub_day_delay(symbol, interval, series):
+    """F16 / CL-523: the `t1_paper.FillDelay` a SUB-DAY leg is stepped with,
+    or None for a daily leg (the engine as before). The seconds are the
+    judge's own (`fill_convention.decision_delay_s`: the venue's measured
+    delay, else R-CL517-2's declared bound); each bar's close instant is the
+    vendor's convention (`intraday_session.close_instant`). With no delay the
+    FillDelay carries None and the step keeps the next close, marked
+    UNBOUNDED against live on its state row. Raises only on a stamp the
+    clock cannot read; the caller blocks the leg by name."""
+    if interval == "1d":
+        return None
+    from adaptive_apex.research import fill_convention as fc
+    from adaptive_apex.research import intraday_session as isn
+    from adaptive_apex.testing.t1_paper import FillDelay
+    if "rec" not in _DELAY_REC:
+        rec = None
+        if DELAY_RECORD.exists():
+            from adaptive_apex.runtime.durable_replace import read_shared_text
+            rec = json.loads(read_shared_text(DELAY_RECORD))
+        _DELAY_REC["rec"] = rec
+    secs, basis, bounded = fc.decision_delay_s(symbol, interval, _DELAY_REC["rec"])
+    clock = isn.SessionClock(symbol)
+    close_at = {d: isn.close_instant(symbol, interval, d, clock) for d, _ in series}
+    return FillDelay(seconds=secs, basis=basis, bounded=bounded, close_at=close_at,
+                     closure=session_closures(clock, close_at))
+
+
+def session_closures(clock, close_at, *, reach_days=14):
+    """R-CL521-3: for each bar, (the close of the session it lies in, the next
+    session's open), only where the market really closes after it. Contiguous
+    trading days are one session (fx runs 17:00 to 17:00 from Monday to Friday,
+    so only Friday's close is a closure). A 24-hour UTC venue has none; a bar
+    outside every session, or a venue with no clock, is not named."""
+    import datetime as _dt
+    if clock.kind is None or clock.venue == "utc_day":
+        return {}
+    one = _dt.timedelta(days=1)
+    by_day, out = {}, {}
+    for d, t in close_at.items():
+        day = clock.day_of(t)
+        if day is None:
+            continue
+        if day not in by_day:
+            close, cur, nxt = clock.bounds(day)[1], day, None
+            for _ in range(reach_days):
+                cur = cur + one
+                b = clock.bounds(cur)
+                if b is None:
+                    continue
+                if b[0] <= close:
+                    close = b[1]
+                    continue
+                nxt = b[0]
+                break
+            by_day[day] = (close, nxt)
+        out[d] = by_day[day]
+    return out
 
 
 def _record_consumed(inst, interval, spec, fs, start_after, on) -> None:
@@ -201,10 +263,23 @@ def main() -> None:
             # the backtest, already judged; replaying it here would write
             # reconstructed trades into a decision-time store (addendum
             # 146).
+            # F16 / CL-523 (2026-11-04): a SUB-DAY leg fills at the first
+            # close at or after its decision's close plus the judge's own
+            # delay (measured, else R-CL517-2's bound), never the next 15m
+            # close a live order an hour late could not get. Daily: None.
+            try:
+                delay = sub_day_delay((spec or {}).get("symbol") or inst,
+                                      interval, fs.kept)
+            except Exception as exc:                    # noqa: BLE001
+                blocked[f"{sid}|{inst}|{interval}"] = (
+                    f"sub-day fill delay unreadable: {type(exc).__name__}: {exc}"[:300])
+                print(f"{sid:<14} {inst} BLOCKED: sub-day fill delay unreadable")
+                leg_status.append((key, BLOCKED, "sub-day fill delay unreadable"))
+                continue
             r = _step(STATE, TELEMETRY, strategy_id=key,
                            family=family, instrument=inst, params=params,
                            series=fs.kept, cost_side=cost_side,
-                           start_after=s["verified_on"])
+                           start_after=s["verified_on"], delay=delay)
             leg_results.append((key, r))
             leg_status.append((key,) + classify_leg_step(
                 r, as_of=args.fetched_on, asset_class=_cls))

@@ -834,6 +834,10 @@ CL_DISPOSITION: dict = {
     # restatement reading names every candidate and gives a history verdict
     # only where they agree (`holder_restatement.anchor_for` / `history_change`).
     "501": "CR-FORWARD-EXPOSURE",
+    # F16 (2026-11-04, prod-49, addendum 1067): the paper twin's sub-day fill is timed in
+    # seconds from the judge's delay, and every trade row names its decision bar
+    "523": "CR-FORWARD-EXPOSURE",
+    "525": "CR-FORWARD-EXPOSURE",
     # CL-490 (2026-11-03, session prod-c5, F16#3; RULED by Hussain as
     # R-CL490-1 addendum 1029 and R-CL490-2 addendum 1052; built under ledger
     # addendum 1053): T0's parity verdict covers every recorded signal, its
