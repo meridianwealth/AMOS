@@ -324,7 +324,10 @@ def test_the_loop_registers_after_the_budget_check_and_before_the_first_computat
     src = (REPO / "scripts" / "loop_background.py").read_text(encoding="utf-8")
     i_run = src.index("cells_run += 1")
     i_reg = src.index("_PRED_SEAM.register(")
-    i_cand = src.index("candidate = rs.GRIDS[family][1]")
+    # dated 2026-11-04 (F17 / CL-50, addendum 1078): the cell's candidate is now read
+    # through the convention record. The anchor's spelling followed it; the order this
+    # test holds did not move and is asserted unchanged below.
+    i_cand = src.index("candidate = _fc_record.convention(family, rs.GRIDS, _conventions()).candidate")
     assert i_run < i_reg < i_cand
     assert src.index("_PRED_SEAM = cp.CellPredictionSeam(") < i_run
     assert "judged=row)" in src and "_PRED_SEAM.sweep_summary(" in src
