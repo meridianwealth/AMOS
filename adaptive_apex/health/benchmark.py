@@ -1465,6 +1465,14 @@ FAULT_CLASS: Dict[str, str] = {
     # a contract's own grammar refuses every real value, hidden by a caller's
     # fallback (F132: the AMOS1 tag)
     "CL-538": "K05",
+    # no reader was designed for: the bodies are the rules' internal reasons
+    # rendered verbatim, and the one person the channel exists for is not an
+    # engineering session
+    "CL-539": "K00:design",
+    # a gate that cannot distinguish: the page fires on the same reading for a
+    # five-minute restart and for a dead loop, so it has never once meant what
+    # its title says
+    "CL-540": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -1607,7 +1607,7 @@ CLUSTERS = (
     Cluster(
         key="F129-TELEGRAM-ACTIVITY-FEED",
         mechanism="the estate measures what each standing loop did, where the hunt is looking and how the forward book stands, and the one channel the owner reads renders none of it: the digest and the bot carry conditions and counts of records, never the day's activity",
-        rows=("514",),
+        rows=("514", "539", "540"),
         founded_on=("514",),
         files=("adaptive_apex/alerts/rules.py", "adaptive_apex/alerts/telegram.py", "adaptive_apex/alerts/content.py"),
         tier=2,
