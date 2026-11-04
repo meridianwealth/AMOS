@@ -1167,8 +1167,21 @@ def surface() -> tuple:
 #: (`runtime/live_bot.py`, `scripts/t2_live_run.py`); no scenario places an
 #: order (#54). A first pass matched "thin" inside "nothing" (20 false hits)
 #: and was re-run by word. No decline changes.
-VERIFIED_ON = "2026-11-02"
+#: ~~VERIFIED_ON = "2026-11-02"~~ (struck 2026-11-04 by the note below)
+#:
+#: **2026-11-04 - `data_vendors/kraken_reference.py` arrived (F14 / CL-552, session prod-18, ledger
+#: addendum 1081). HARVEST NIL, re-read:** the 30 declines an AST read finds over both harnesses (struck
+#: text excluded; the last note's count was 35 by `classify`, and the gap is not reconciled, so every line
+#: of both harness files was also searched for a reference price, a venue reference, identity, a ticker,
+#: a collision and a snapshot) were searched by word for reference, identity, ticker, kraken, snapshot,
+#: collision, wrong, coin, fetch, stale, vendor and refresh. Hits, each read in context: C4-1's 'wrong' is
+#: a wrong field; line 1286's 'vendor' is the poller's API as a stressor; line 1463's 'staleness' is the FX
+#: resolution's bound in `runtime/sizing.py`. The line search's three hits are an import, a persisted
+#: session snapshot and a derived version identity. No decline claims the estate lacks a dated venue
+#: reference. The module only refreshes the snapshot the identity gate already read. No decline changes.
+VERIFIED_ON = "2026-11-04"
 VERIFIED_SURFACE = (
+    "data_vendors/kraken_reference.py",   # F14 / CL-552, the 2026-11-04 note above
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
     #: not because twelve capabilities arrived. The declines were re-read
