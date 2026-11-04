@@ -95369,6 +95369,7 @@ FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LI
 LEFTOVERS: `BUILD_ORDERS.md` is not regenerated, because it holds another session's uncommitted regeneration, so its blocks show the new lines at the next run of `tools/gen_build_orders.py` — `LIMIT — a generated view, and the briefs tell a window to run the cluster tool, which already prints them`
 LEFTOVERS: whoever rewrites a mechanism must update `founded_on` by hand, a duty in a comment — `LIMIT — none of 131 ever has, and the gate's I5 reads a rewrite that skipped it as a disagreement`
 LEFTOVERS: an uncommitted reorder of the F90 and F109 blocks sits in the working copy of `tools/fold_clusters.py`, nobody's so far, and makes each merge-forward there report CONFLICT — `LIMIT — amos-assistant is asking the holders, and it does not travel in a blob`
+
 ~~LEFTOVERS: a generator's uncommitted output can still land on a HEAD that cannot read it — `FAULT CL-533`~~
 LEFTOVERS: a generator's uncommitted output can still land on a HEAD that cannot read it — `CL-533`
 
@@ -95379,10 +95380,13 @@ FILES: tools/fold_clusters.py (Cluster.founded_on, CLUSTERS, row_fault, mechanis
 
 ~~LEFTOVERS: a hand-off close reads as stopped at the release export, and on F43's folder that is block-buffered output over a close still running gates eight hours later; F66, F98 and F103 show the symptom and their folders were not read — `FAULT CL-535`~~
 LEFTOVERS: a hand-off close reads as stopped at the release export, and on F43's folder that is block-buffered output over a close still running gates eight hours later. F66, F98 and F103 show the symptom and their folders were not read — `CL-535`
+
 ~~LEFTOVERS: an unparseable KC4 pool line stops the nightly at an unguarded reader, cause of the line not located — `FAULT CL-556`~~
 LEFTOVERS: an unparseable KC4 pool line stops the nightly at an unguarded reader, cause of the line not located — `CL-556`
 
 *Dated correction, 2026-11-04 (session adaptive-apex-oneclick-prod-c5):* three LEFTOVERS tags above read `FAULT CL-n`, which the close does not read as a tag, and one line held a semicolon, which it reads as two items. Each is struck in place; no claim changed.
+
+*Dated note, 2026-11-04 (session adaptive-apex-oneclick-prod-c5):* blank lines added before the struck LEFTOVERS lines above, because the close read each as a continuation of the item before it.
 
 ## Addendum 1062 — F09 / CL-502 FIXED onto L56 `CR-LOOP-RECORD` (session adaptive-apex-oneclick-prod-2f, F09#2, handed by Hussain, relayed by amos-assistant): the second judge now writes the same record as the first. A hold judgement is journaled write-ahead and its row says when and in which run. The one reader of "N failed in M judgements", which had raised KeyError on the live stores since 2026-10-29, reads again and counts both judges
 
