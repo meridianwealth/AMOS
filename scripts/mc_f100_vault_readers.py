@@ -313,7 +313,11 @@ def run(history: int, workers: int, source: Path) -> dict:
                     cwd=str(source)).split("\n")
         step = max(1, len(revs) // history)
         states += [(f"H{r[:7]}", r) for r in revs[1::step][:history]]
-    probes = _probes(tmp / "probes")
+    # F118, a section 46.3 repair: the probes sit BESIDE the repository. In a release export the repository is under
+    # the system temp folder too, so pytest's common ancestor was the temp folder itself, and a peer's folder vanishing
+    # during its listing aborted the whole collection: one nameless case, in every state.
+    probe_root = Path(tempfile.mkdtemp(prefix="mc_f100_probes_", dir=str(REPO.parent)))
+    probes = _probes(probe_root / "probes")
     files = FILES + [str(probes / PROBE_ROUTED), str(probes / PROBE_UNROUTED)]
     raw, conf, raw_flips = {}, {}, {}
     bt = tmp / "bt_serial"
@@ -365,6 +369,7 @@ def run(history: int, workers: int, source: Path) -> dict:
         print("P3", len(conf["P3/live"]), flush=True)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+        shutil.rmtree(probe_root, ignore_errors=True)
     raw["_raw_flips"] = raw_flips
     res = judge(conf, raw, FILES)
     res["vault_head"] = head
