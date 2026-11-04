@@ -65,6 +65,12 @@ WORLDS_PER_SEED = 60
 FORENSIC = Path(os.environ.get("LOCALAPPDATA", "")) / "Temp" / "claude" / \
     "C--dev-AdaptiveApex-Adaptive-Apex-OneClick-Prod" / \
     "7fa63f23-e72d-44d3-8086-05de7870677a" / "scratchpad"
+#: F118 / CL-432, a section 46.3 repair (prediction: artifacts/f118_f46_repair_prediction_2026-11-04.md,
+#: R-F118-1): the worlds' bases are the versions AS OF this vault commit, never the newest 60. The newest
+#: window moved past every over-wide row, so three plants and the residue leg lost every eligible world on
+#: unchanged code. f6226fc is the newest version carrying the stressor before this gate's own record; its
+#: child 6ca6d2e carries 0 over-wide rows (measured), which is why a pin there read residue 29 of 30.
+BASES_AS_OF = "f6226fcee051a53ce3a30f3c45eb020cfdfedbcd"
 REAL_CASES = (("open-items.MANGLED-BACKUP.md", "0037794"),
               ("open-items.MANGLED-2.md", "6f0f063"))
 
@@ -240,8 +246,9 @@ def _git(*a: str) -> str:
                           text=True, encoding="utf-8", errors="replace").stdout
 
 
-def history(register: str) -> List[str]:
-    return [h for h in _git("log", "--format=%h", "--", f"05-build/{register}").split()]
+def history(register: str, at: Optional[str] = None) -> List[str]:
+    return [h for h in _git("log", "--format=%h", *([at] if at else []),
+                            "--", f"05-build/{register}").split()]
 
 
 def show(rev: str, register: str) -> str:
@@ -543,11 +550,14 @@ def main(argv=None) -> int:
     ap.add_argument("--no-write", action="store_true")
     a = ap.parse_args(argv)
     fresh = a.fresh if a.fresh is not None else int(_dt.date.today().strftime("%Y%m%d"))
-    bases = [show(r, "open-items.md") for r in history("open-items.md")[:60]]
+    bases = [show(r, "open-items.md") for r in history("open-items.md", BASES_AS_OF)[:60]]
     # a world starts from a HEALTHY register — the twin's premise; a version
     # committed with an aligned table is history, not a base (leg `history`)
     bases = [b for b in bases if b and _fault_table(b)[0] is not None
              and RS.diagnose(b).verdict == RS.SOUND]
+    if not bases:           # CL-432: a pin the vault does not hold is named, never an empty draw
+        print(f"RED: no base at BASES_AS_OF {BASES_AS_OF}; the vault does not hold it")
+        return 1
     seeds = {str(s): run_seed(s, bases) for s in (*FIXED_SEEDS, fresh)}
     hist, real = leg_history(), leg_real()
     verdict, why = judge(seeds, hist, real)
