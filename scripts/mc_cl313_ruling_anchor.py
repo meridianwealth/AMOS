@@ -33,6 +33,8 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
+#: the commit that landed the hand labels (F35, addendum 795), the text they judged
+LABELS_LEDGER_AT = "d86eb2c680d56926038c964f5c22eaa24887ba29"
 
 from adaptive_apex.governance import git_env  # noqa: E402
 from adaptive_apex.alerts import rulings as RL  # noqa: E402
@@ -276,14 +278,23 @@ def world(seed: int, plant: str, tmp: Path) -> dict:
     # N3: the live ledger against the hand labels
     labels = {k: v for k, v in json.load(open(OUT / "note_labels.json", encoding="utf-8")).items() if not k.startswith("_")}
     live = (REPO / "MILESTONE_LEDGER.md").read_text(encoding="utf-8")
-    read = {}
-    for m in RR._ADDENDUM.finditer(live):
-        n, blk = int(m.group(1)), m.group(0)
-        if n < 500:
-            continue
-        for rec in RR.note_rulings(blk, n):
-            if rec.ids and not rec.partial:
-                read[f"{n}.n{rec.source[4:]}"] = sorted(rec.ids)
+
+    def notes_read(text: str) -> dict:
+        got = {}
+        for m in RR._ADDENDUM.finditer(text):
+            n, blk = int(m.group(1)), m.group(0)
+            if n < 500:
+                continue
+            for rec in RR.note_rulings(blk, n):
+                if rec.ids and not rec.partial:
+                    got[f"{n}.n{rec.source[4:]}"] = sorted(rec.ids)
+        return got
+    # F118 / CL-477, a section 46.3 repair, the CL-460 shape: a hand label judges ONE text, so N3 scores the
+    # ledger the labels were written against. Notes written since are LISTED below and never scored; a new
+    # label set is an append. Predicted before this repair, commit recorded in the F118 addendum.
+    read = notes_read(subprocess.run(["git", "-C", str(REPO), "show", f"{LABELS_LEDGER_AT}:MILESTONE_LEDGER.md"],
+                                     capture_output=True, check=True,
+                                     env=git_env.scrubbed()).stdout.decode("utf-8", "replace"))
     want = {k: sorted(v.split(" ")[0].split(":")[1].split(",")) for k, v in labels.items() if v.startswith("WHOLE")}
     fp = sorted(k for k in read if not labels.get(k, "").startswith("WHOLE") and k in labels)
     unlabelled = sorted(k for k in read if k not in labels)
@@ -291,7 +302,8 @@ def world(seed: int, plant: str, tmp: Path) -> dict:
     wrong = sorted(k for k in want if k in read and read[k] != want[k])
     prec = (len(read) - len(fp) - len(wrong) - len(unlabelled)) / max(1, len(read))
     rec_ = (len(want) - len(fn) - len(wrong)) / max(1, len(want))
-    res["N3_detail"] = {"read": len(read), "labelled_whole": len(want), "false_positive": fp,
+    res["N3_detail"] = {"live_unlabelled": sorted(k for k in notes_read(live) if k not in labels),
+                        "read": len(read), "labelled_whole": len(want), "false_positive": fp,
                         "unlabelled_read": unlabelled, "missed": fn, "wrong_rows": wrong,
                         "precision": round(prec, 3), "recall": round(rec_, 3)}
     res["N3"] = prec == 1.0 and not unlabelled
@@ -356,7 +368,7 @@ def world(seed: int, plant: str, tmp: Path) -> dict:
         r = subprocess.run([sys.executable, str(door), "--draft", str(p)], cwd=str(REPO),
                            capture_output=True, text=True, encoding="utf-8", errors="replace")
         out = (r.stdout or "") + (r.stderr or "")
-        codes = sorted(set(re.findall(r"\b(WHERE_NO_PATH|OWNER_MODULE\w*|CLUSTER_\w+|OWNER_UNNAMED|RULING_\w+|"
+        codes = sorted(set(re.findall(r"\b(WHERE_NO_PATH|OWNER_MODULE\w*|CLUSTER_\w+|OWNER_UNNAMED|OWNER_CONFLICT|RULING_\w+|"
                                       r"EVIDENCE_UNDATED|CELL_EMPTY|SHAPE|ROUND_TRIP|CLASS_\w+)\b", out)))
         return r.returncode, codes, out[-400:]
     if dr is None:
@@ -366,6 +378,9 @@ def world(seed: int, plant: str, tmp: Path) -> dict:
                    cluster="F22-HARNESS-HYGIENE", assign_to={"session": "gate", "handed_by": "gate"})
         rc1, codes1, out1 = dry_run(dr)
         rc2, codes2, out2 = dry_run(dr2)
+        if rc2 and "OWNER_CONFLICT" in codes2:
+            # F118 / CL-477: the cluster is OPEN on the live board, so by the door's own rule the row inherits
+            rc2, codes2, out2 = dry_run({k: v for k, v in dr2.items() if k != "assign_to"})
         res["D1_detail"] = {"refused_as_composed": rc1 == 1, "codes": codes1,
                             "conforms_filled": rc2 == 0, "filled_codes": codes2, "tail": out2 if rc2 else ""}
         res["D1"] = rc1 == 1 and "WHERE_NO_PATH" in codes1 and rc2 == 0
