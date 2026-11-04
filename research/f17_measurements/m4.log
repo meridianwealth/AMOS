@@ -1,0 +1,5 @@
+distinct screen keys 6922 sweep cells 3180
+sample 60 cells: effective 29 nominal 60 method ONC reason ''
+sample 150 cells: effective 48 nominal 150 method ONC reason ''
+sample 300 cells: effective 6 nominal 300 method ONC reason ''
+exit 0

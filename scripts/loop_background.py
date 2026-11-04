@@ -119,6 +119,7 @@ _PRED_SEAM = None
 #: prepared instrument, `sweep_end` once. None until main() builds it; a build
 #: failure logs and the sweep runs without the hold route, never a stop.
 _PREMIUM = None
+_CONVENTIONS = None
 #: F15 (CL-46): the member of each pending (family, bucket) quota row that
 #: carries the look, chosen by `presence.choose_quota_member` from the
 #: per-instrument presence detail. Empty = the sweep-order behaviour.
@@ -278,6 +279,21 @@ def hunt_plan(queues, run_on):
         f"{_tier_block.get('switchback_arm')}); family prior "
         f"{_family_block.get('state')}")
     return plan, cap, pending, bucket_of
+
+
+def _conventions():
+    """F17 / CL-50: the versions the record holds, read once per process. A record
+    that cannot be read is logged and reads as the book, version 1: every later
+    version exists only by Hussain's ruling, so the book is the safe reading."""
+    global _CONVENTIONS
+    if _CONVENTIONS is None:
+        try:
+            _CONVENTIONS = _fc_record.read_versions(REPO)
+        except Exception as exc:                        # noqa: BLE001
+            _CONVENTIONS = {}
+            log(f"family conventions UNREADABLE ({type(exc).__name__}: {exc}); "
+                "reading the book")
+    return _CONVENTIONS
 
 
 def _fade_report():
@@ -675,6 +691,7 @@ from adaptive_apex.research.regime_lag import (               # noqa: E402
 from adaptive_apex.research.robustness_gate import assemble, door_records   # noqa: E402
 from adaptive_apex.research.spawn import respawn, spawn       # noqa: E402
 from adaptive_apex.research.trial_clustering import cluster_trials  # noqa: E402
+from adaptive_apex.research import family_convention as _fc_record  # noqa: E402
 from adaptive_apex.research.trial_registry import (           # noqa: E402
     Trial, TrialType, read, register, resolve)
 from adaptive_apex.runtime.regime_estimator import (          # noqa: E402
@@ -1539,7 +1556,11 @@ def form_record(family: str) -> dict:
         except Exception:                               # noqa: BLE001
             return None
     fb = FORM_BASIS.get(family, {})
-    grid, cand = rs.GRIDS.get(family, ([], {}))
+    try:
+        _conv = _fc_record.convention(family, rs.GRIDS, _conventions())
+        grid, cand = list(_conv.grid), _conv.candidate
+    except _fc_record.FamilyConventionMisuse:
+        grid, cand = [], {}
     return _cf.record(family=family, effect=effect, e_common=E_COMMON,
                       e_fields=E_FIELDS.get(family, {}),
                       candidate_basis=fb.get("candidate"),
@@ -2112,7 +2133,8 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
             held_out_batch_id=batch_id, regime_label=held_label))
         pool_ids.add(batch_id)
 
-    grid, _ = rs.GRIDS[family]
+    _conv = _fc_record.convention(family, rs.GRIDS, _conventions())
+    grid = list(_conv.grid)
     resolved = {t.trial_id for t in read(POOL) if t.is_resolved}
     # CL-476 (R-CL476-1): the plan every return below is priced at; `_fpath`
     # is the same fills indexed by decision, for the trade-shaped readers.
@@ -2686,6 +2708,8 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         **g4_persisted_fields(g4),
         "g4_candidate_split": None if _g4_split is None else _g4_split.as_record(),
         "final_pass": final, "effective_trials": g2_n,
+        # F17 / CL-50: which version of the family convention this was built from
+        "convention_version": _conv.version,
         # F17 / CL-07: what `effective_trials` and g2 stood on, the inputs a
         # reader needs to re-read the score at another count, and today's cell
         # scope beside it. A row without `g2_scope` was written at cell scope.
@@ -2989,6 +3013,23 @@ def main() -> None:
     _tier_caps = ({a: v.get("tier_cells", {}) for a, v in _plan["arms"].items()}
                   if _plan else None)
     _tier_state, _deferred_by_tier = ha.new_tier_state(), {}
+    # F17 / CL-50 (R-CL50-1, addendum 1075): this sweep's share of the yearly
+    # check on the conventions, at most one family, a whole-family fade first. It
+    # writes its own record and, on a new proposal, one trial; it changes no
+    # convention. Guarded: it may never take a sweep down.
+    try:
+        # a family whose candidate is scoped per cell has no one book point to check
+        from adaptive_apex.research.family_scope import F04_FAMILIES as _conv_skip
+        _cv_row = _fc_record.step(
+            repo=REPO, run_on=run_on, grids=rs.GRIDS, single=rs.SINGLE,
+            warmup=rs.WARMUP, pool_path=POOL,
+            record_path=STATE / _fc_record.RECORD_NAME, fade=_fade_report(),
+            versions=_conventions(), skip=_conv_skip)
+        if _cv_row:
+            log(f"convention check: {_cv_row['family']} ({_cv_row['trigger']}) "
+                f"{_cv_row.get('state')} t={_cv_row.get('t')}")
+    except Exception as exc:                            # noqa: BLE001
+        log(f"convention check UNAVAILABLE ({type(exc).__name__}: {exc})")
     # F15 (CL-74, CL-75): the premium stage for this pass. Guarded.
     global _PREMIUM
     try:
@@ -3511,7 +3552,7 @@ def cross_rule_pool(*, run_on: str, sym: str, interval: str, data_date: str,
             params = scope.params if fam in fs.F04_FAMILIES else None
         try:
             cand = (fs.scoped_candidate(rs, fam, params) if fam in fs.F04_FAMILIES
-                    else dict(rs.GRIDS[fam][1]))
+                    else _fc_record.convention(fam, rs.GRIDS, _conventions()).candidate)
         except Exception as exc:                        # noqa: BLE001
             unseen.append((fam, f"no candidate: {type(exc).__name__}: {str(exc)[:120]}"))
             continue
@@ -3693,7 +3734,7 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             except Exception as exc:
                 log(f"  prediction register failed for {cell}: "
                     f"{type(exc).__name__}: {exc}")
-        candidate = rs.GRIDS[family][1]
+        candidate = _fc_record.convention(family, rs.GRIDS, _conventions()).candidate
         net = rs.single_returns({sym: series}, family, candidate,
                                 cost)
         dated = [(series[i][0], net[i - rs.WARMUP])

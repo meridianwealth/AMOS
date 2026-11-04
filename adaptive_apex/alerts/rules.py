@@ -639,6 +639,30 @@ def assignment_conditions(root: str) -> Tuple[List[Candidate], List[str]]:
     return out, []
 
 
+def convention_proposals(root: str) -> Tuple[List[Candidate], List[str]]:
+    """F17 / CL-50 (R-CL50-1, addendum 1075 (iv)): a marked convention proposal is a
+    line to Hussain until he rules on it. It has changed nothing; `applied` is false on
+    every row. It leaves the list when `config/family_conventions.yaml` names his answer."""
+    from adaptive_apex.research import family_convention as fc
+    source = os.path.join("data", "loop_state", fc.RECORD_NAME)
+    try:
+        rows = fc.read_record(os.path.join(root, source))
+        decided = fc.read_decided(root)
+    except Exception as exc:                            # noqa: BLE001
+        return [], [f"{source} or its config unreadable: {type(exc).__name__}"]
+    out = []
+    for r in fc.open_proposals(rows, decided):
+        pid = r["proposal_id"]
+        out.append(Candidate(
+            P1, f"convention_proposal:{pid}", pid, "CONVENTION PROPOSAL: YOUR RULING",
+            (f"{r.get('family')}: {r.get('best')} beat the current setting at t "
+             f"{r.get('t'):.2f} over {r.get('years')}.",
+             "Nothing has changed: the next spawn keeps the current setting until you "
+             "rule on this one convention."),
+            source, 50))
+    return out, []
+
+
 def evaluate(root: str = ".", *, now: float, day: str,
              daemon_alive: Optional[Dict[str, bool]] = None) -> Tuple[List[Candidate], List[str]]:
     """Every P0/P1 candidate on the record right now, plus the diagnostics —
@@ -660,7 +684,8 @@ def evaluate(root: str = ".", *, now: float, day: str,
                  cost_fidelity(root),
                  stale_traded_series(root), ruling_raised(root),
                  executor_faults(root, now=now), register_shape(root),
-                 assignment_conditions(root), receipt_chain(root)):
+                 assignment_conditions(root), receipt_chain(root),
+                 convention_proposals(root)):
         cands.extend(c); diags.extend(d)
     seen = set(); out = []
     for c in cands:                      # one candidate per key, first wins

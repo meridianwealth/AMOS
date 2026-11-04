@@ -144,12 +144,20 @@ def _assignment(c):
 
 
 #: The start of a candidate's key -> how it reads. Longest match wins.
+def _convention(c):
+    return (f"The yearly check on a rule family's default setting found a better one: {c.lines[0]}",
+            "Nothing has changed. The next attempt in that family keeps today's setting, and re-fitting "
+            "on recent results has measured worse than the book, so a mark here is a question, not a fix.",
+            "Yours: rule on this one setting, adopt or decline. It keeps paging until you answer.")
+
+
 WORDED: Dict[str, Callable] = {
     "kill_switch_unreadable:": _kill_unreadable, "kill_switch:": _kill, "stuck_entry:": _stuck,
     "daemon:": _daemon, "WO-": _order, "tester_station:": _station, "input:": _input, "t2:": _t2,
     "cost:REGISTER:": _register, "cost:": _cost, "fidelity:": _fidelity, "stale:": _stale,
     "addendum:": _ruling, "executor_fault:": _executor, "register_shape:": _register_shape,
     "receipt_chain:": _chain, "assignment:": _assignment,
+    "convention_proposal:": _convention,
 }
 
 

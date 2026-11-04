@@ -1,0 +1,38 @@
+aux_extreme ok
+bollinger_squeeze ok
+breakout ok
+dead_cat ok
+divergence ok
+hull_ma ok
+lead_lag fewer than 8 instruments
+ma_cross ok
+ma_crossover ok
+macd ok
+martingale_dca ok
+rsi_reversion ok
+seasonality ok
+stoch_rsi ok
+stretch_reversion ok
+ts_momentum ok
+vcp ok
+volume_spike ok
+aux_extreme STN (-2.5264, -0.0073, 17) YEAR3 moves 0
+bollinger_squeeze STN (-1.7793, -0.0042, 17) YEAR3 moves 0
+breakout STN (-2.4939, -0.0076, 17) YEAR3 moves 0
+dead_cat STN (-0.0188, -0.0001, 17) YEAR3 moves 0
+divergence STN (2.6503, 0.008, 17) YEAR3 moves 0
+hull_ma STN (-2.5226, -0.0045, 17) YEAR3 moves 0
+lead_lag skipped fewer than 8 instruments
+ma_cross STN (-0.3918, -0.0006, 17) YEAR3 moves 0
+ma_crossover STN (-1.7399, -0.0074, 17) YEAR3 moves 0
+macd STN (-3.0815, -0.0057, 17) YEAR3 moves 0
+martingale_dca STN (-4.3413, -0.0063, 17) YEAR3 moves 0
+rsi_reversion STN (2.6482, 0.0033, 17) YEAR3 moves 0
+seasonality STN (-0.3962, -0.0011, 17) YEAR3 moves 0
+stoch_rsi STN (1.1408, 0.0016, 17) YEAR3 moves 0
+stretch_reversion STN (5.1384, 0.012, 17) YEAR3 moves 0
+ts_momentum STN (-2.4006, -0.008, 17) YEAR3 moves 0
+vcp STN (-3.5596, -0.0107, 17) YEAR3 moves 0
+volume_spike STN (1.5077, 0.0132, 6) YEAR3 moves 0
+OVERALL {'STN': (-2.7329, -0.0021, 278), 'YEAR3': (None, 0.0, 278)} moves 0 family-years 278 per decade 0.0
+DONE

@@ -199,4 +199,21 @@ YEAR3 made no wrong move in any planted world. ROLL5 was tried after YEAR3's slo
 
 **Separate issue, not part of this ruling.** In the same run, the station's averaged position scored below the book point: -0.0021 per bar, about -0.03 annualised, t -2.73 over 278 family-years. It splits by family: stretch reversion (+5.1), divergence (+2.7) and RSI reversion (+2.6) favour the station, while macd (-3.1), vcp (-3.6), martingale (-4.3), breakout (-2.5) and momentum (-2.4) favour the book. This does not overturn addendum 814, which was measured at registered costs on a reserved holdout, while this is a flat cost on yearly scores. It is reported because it bears on what he ruled.
 
+## 12. Ruled and built
+
+R-CL50-1 was RULED by Hussain, *"yes"*, option B (ledger addendum 1075). Built:
+
+- `adaptive_apex/research/family_convention.py`: `convention()` is the one record the loop reads, version 1 being `GRIDS`, read rather than copied. `config/family_conventions.yaml` holds later versions, and the loader refuses one without a ruling. `step` is one sweep's share of the check, at most one family, a whole-family fade first, and it writes only its own record and, on a new proposal, one trial.
+- `scripts/loop_background.py` reads the convention at its four sites (the cell's candidate, the cross-rule pool, the judge's grid, the form record), runs `step` at sweep start, and each judged row carries `convention_version`.
+- `adaptive_apex/alerts/rules.py` `convention_proposals` raises the P1 line until the config names his answer.
+- The gate `scripts/mc_cl50_convention_circuit.py` plants a family edge through the real step, pool and alert rule, and shows the proposal raised and nothing applied. The shipped rule replayed over `research/f17_measurements/pooled_member_years.json` reproduces section 9 exactly: 4 moves in 278 family-years, 81% at 0.02 and 97% at 0.04.
+
+**Self-resolved, provisional, sent to amos-assistant, R-CL50-B1:** the spec's *"data after the convention's last use"* is read as data after the current version took effect. A live family's convention is used by every sweep, so the literal reading leaves no data at all and the check could never read anything. Break test: on the real scores this is the replay's own rule, and a shorter window after a move reads SHORT rather than marking on thin data.
+
+**Limits of the build, beyond section 11's gaps:**
+- Version 2 has never been read by a live run. If he rules one, `testing/averaged_position.py` and the other `GRIDS` readers outside the spawn path still read the book, and a forward row for a version-2 strategy must read its own frozen recipe. That work is owed at his first ruling, not before.
+- Instruments with fewer than 1,500 daily bars are not pooled.
+- The creation failures feed the check as pooled data. They are not attributed one by one, because F28's dials compare live telemetry and a creation failure crosses none.
+- The check blocks one sweep for one family's read, once a year per family. The shipped step on real cached data and a copy of the pool took 2.6 s for `ma_cross` and 4.4 s for `stretch_reversion`, both QUIET at t 1.85 and t 1.24 on 2021-2025, and `log_corridor` read SHORT with no instrument in reach, its rows named.
+
 **Agreement:** on CL-07 the three legs agree on the scope (the programme's) and disagree on nothing the measurements did not settle. The code ran narrower than the vault and the research, and now does not. The research's own recommended instrument, registry-wide ONC, failed on the estate's measured data, and the plain pool variance failed the pre-registered simulation; the sum and the length-set variance are what survived. On CL-50 the legs disagree, and that is the finding: the VAULT (the v21 spec and the row) intends a circuit that re-fits on failure, while the RESEARCH (peer-reviewed, against one practitioner's unmeasured practice) and the estate's own measurement say re-fitting on recent results loses. The disagreement is an assumption the literature had already overturned, and the proposal keeps the spec's wire and counted trial and withholds its automatic application for Hussain's ruling.

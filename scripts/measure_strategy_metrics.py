@@ -420,12 +420,15 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--measured-on", required=True)
     args = ap.parse_args()
-    g2 = {}
+    g2, g2_scope = {}, {}
     if PASSES.exists():
         for line in PASSES.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 r = json.loads(line)
                 g2[r.get("strategy_id")] = r.get("g2_creation_score")
+                # CL-555: a row before F17 / CL-07 carries no scope and was
+                # deflated against its own cell or route, not the programme
+                g2_scope[r.get("strategy_id")] = r.get("g2_scope") or "cell, before F17"
     out = {}
     sources = {}
     # CL-395: through the registry's one reader. A ruled-void id is "not
@@ -458,7 +461,8 @@ def main() -> None:
         fit = g2.get(sid)
         m["fit"] = round(float(fit), 3) if isinstance(fit, (int, float)) \
             else 0.0
-        m["fit_basis"] = ("judge g2_creation_score" if fit is not None
+        m["fit_basis"] = (f"judge g2_creation_score, {g2_scope.get(sid)} scope; the two "
+                          "scopes are not one scale (CL-555)" if fit is not None
                           else "never judged by the creation judge "
                                "(benchmark twin) — 0.0 stated, not scored")
         out[sid] = m
