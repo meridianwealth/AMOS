@@ -1456,6 +1456,15 @@ FAULT_CLASS: Dict[str, str] = {
     # a close's progress is block-buffered, so working reads as stalled at the
     # last flush
     "CL-535": "K05",
+    # a record's unknown state with no reader that resolves it (F132: T2's
+    # unanswered intents)
+    "CL-536": "K05",
+    # a harness's temporary estate with no cleanup and no watcher (F132
+    # intake: release inventory folders)
+    "CL-537": "K05",
+    # a contract's own grammar refuses every real value, hidden by a caller's
+    # fallback (F132: the AMOS1 tag)
+    "CL-538": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

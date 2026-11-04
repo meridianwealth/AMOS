@@ -1658,6 +1658,33 @@ CLUSTERS = (
         tier=2,
         note="latent until the first sub-day holder; logged by prod-49 in the F16 build (CL-523), which left the twin's own stale-queue rule recording pending_expired DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: F01's mechanism is the creation judge's validation and fill convention; this is a forward-stage READER of the paper twin's state rows, which the judge never reads; F16-PAPER-AND-FORWARD-EVIDENCE: the game plan logs a fault discovered in a build to its OWN cluster rather than holding the handed one open; its owner module is the CL-412 grader, not the twin, and F16's rows are the twin's fill and stamp.",
     ),
+    Cluster(
+        key="F135-T2-UNKNOWN-ORDER",
+        mechanism="T2's order path records an unknown order on the journal and holds its next order, but no T2 code looks the order up at the venue, and the IBKR adapter does not send the client id a lookup would need",
+        rows=("536",),
+        founded_on=("536",),
+        files=("scripts/t2_live_run.py", "adaptive_apex/execution/live_ibkr_adapter.py"),
+        tier=2,
+        note="Reuse `runtime/submit_resolution.py`; IBKR's cOID needs its own read of the venue's reference first. DECLINED PROPOSALS at intake — F132-LOOP-SCHEDULER: F132 is T2's read pattern and the journal's writer, both built; resolving an unknown order is a new mechanism and must not hold F132 open; F23-TESTING-ENGINE-LOG: F23 built the resolver for the live bot and is folded; this is the T2 path that never received it; F28-LIVE-PATH-RESIDUE: F28 is the live bot's path and is folded; this row is T2's; F63-EXECUTION-LATENCY-UNMEASURED: F63 measures how long a fill took; this is an order whose existence is unknown and has no fill to time; F79-VENUE-FILL-FIELDS: F79 is which fields a venue's fill carries; this is resolving an order with no known fill at all.",
+    ),
+    Cluster(
+        key="F137-RELEASE-TEMP-ESTATES",
+        mechanism="the release tool's temporary estate copies are never removed and nothing watches them",
+        rows=("537",),
+        founded_on=("537",),
+        files=("tools/release.py",),
+        tier=3,
+        note="Remove by unlinking junctions first (ARCH-06 section 28.F(iv) measured a delete through a junction). A running close may still be using the newest. DECLINED PROPOSALS at intake — F100-VAULT-READERS-UNPINNED: F100 is which vault a gate reads; this is the release tool's scratch folders never being removed; F105-MONEY-PATH-ROOT-ANCHOR: F105 is which live root may send an order; this shares only the release tool's file, and no order or root is involved; F106-SEALED-SUITE: F106 is the suite's two sealed lanes and their own temp handling; this is the release tool's inventory estate, a different builder; F132-LOOP-SCHEDULER: F132 is the tester loop's reads and the journal; this was owed by amos-assistant's request, not found in the build.",
+    ),
+    Cluster(
+        key="F138-ORDER-TAG-GRAMMAR",
+        mechanism="the AMOS1 tag splits on the separator its strategy ids contain, so it refuses every registered id and a caller's fallback hides that",
+        rows=("538",),
+        founded_on=("538",),
+        files=("adaptive_apex/contracts/order_tagging.py", "adaptive_apex/runtime/live_bot.py", "adaptive_apex/connectors/venue_telemetry.py"),
+        tier=2,
+        note="The parse can take the middle fields as the id, since the signal time and sequence are fixed from the right; its docstring calls itself the exact inverse. DECLINED PROPOSALS at intake — F101-SIZER-OMITS-DEPLOYED-FLAT: F101 is the sizer's netting of a fixed fee in T2; the tag's grammar shares only the file that calls it; F132-LOOP-SCHEDULER: F132 writes the journal; the tag's grammar is a contract defect the journal works around by carrying the id; F135-T2-UNKNOWN-ORDER: F135 is looking up an order whose existence is unknown; this is the tag grammar refusing a strategy's id, whichever order it is on; F23-TESTING-ENGINE-LOG: F23 added the fallback and is folded; the grammar is the contract's; F28-LIVE-PATH-RESIDUE: F28 is the live bot's order lifecycle and is folded; this is the tag contract.",
+    ),
 )
 
 
