@@ -1181,7 +1181,6 @@ def surface() -> tuple:
 #: reference. The module only refreshes the snapshot the identity gate already read. No decline changes.
 VERIFIED_ON = "2026-11-04"
 VERIFIED_SURFACE = (
-    "data_vendors/kraken_reference.py",   # F14 / CL-552, the 2026-11-04 note above
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
     #: not because twelve capabilities arrived. The declines were re-read
@@ -1251,6 +1250,7 @@ VERIFIED_SURFACE = (
     "data_vendors/index_membership.py",      # arrived 2026-08-24, harvest NIL
     "data_vendors/kraken_depth_adapter.py",
     "data_vendors/kraken_ohlc_fallback.py",    # arrived 2026-09-26, harvest NIL
+    "data_vendors/kraken_reference.py",   # F14 / CL-552, the 2026-11-04 note above
     "data_vendors/listing_reconciliation.py",  # arrived 2026-09-26, harvest NIL
     "data_vendors/market_data.py",           # arrived 2026-08-28, harvest NIL
     "data_vendors/onchain_adapter.py",
