@@ -69,6 +69,21 @@ THE GATE, PRE-REGISTERED (written before the first run):
   conditional rule; the module was changed to it; run 2 is below.
   The real series is REPORTED with every rule's Brier and no verdict.
 Exit 1 on RED.
+
+THE WORLDS' FIT, PINNED (F118 / CL-470, R-CL470-1, RULED by Hussain, ledger
+addendum 1013; a section 46.3 repair; prediction in
+artifacts/f118_shadow_repair_prediction_2026-11-04.md). The synthetic and
+shift worlds are fitted from `FIT_SERIES`, the funnel's daily states as they
+read on `FIT_AS_OF`, never from the wall clock's newest day. A re-fit moves both
+by a dated act under addendum 953, its world registered with the predicted
+verdict before any run reads it. The series is carried on the gate because the
+store CANNOT re-read it: `creation_funnel._tail_rows` caps at 4 MB, so an as-of
+read drifts as the ledger grows (the same date reads 16 IDLE days on 2026-11-04).
+The live funnel stays REPORTED and never gated.
+The shift world's stay-starving odds are RELATIVE to the fitted row: from day
+N_DAYS/2 the odds of LEAVING STARVING halve, which doubles the expected spell (a
+priori: a shift INTO deeper starvation at any fitted row). The old constant 0.6
+read as a shift OUT of starvation once the fitted row passed 0.6.
 """
 from __future__ import annotations
 
@@ -90,6 +105,23 @@ TOL_ABS = 0.02
 STATES = list(sp.STATES)
 H = sp.HORIZON_DAYS
 WINDOWS = (7, 14, sp.HISTORY_DAYS, 56)
+#: R-CL470-1: the pinned end date, the last day the gate read GREEN on this code.
+FIT_AS_OF = "2026-10-28"
+#: Derived from data: `sp.state_history(root, FIT_AS_OF, days=60)` over the two
+#: judgement ledgers as they stood on FIT_AS_OF (rows dated on or before it, then
+#: the reader's own 4 MB cap); first day 2026-08-30. Run-length, oldest first.
+#: STARVING row 0.909/0.045/0.045, the matrix ruling 1013 quotes.
+FIT_SERIES_RUNS = (("FLOWING", 9), ("IDLE", 1), ("FLOWING", 7), ("IDLE", 1),
+                   ("FLOWING", 22), ("STARVING", 20))
+FIT_SERIES = [state for state, n in FIT_SERIES_RUNS for _ in range(n)]
+#: R-CL470-1 (iii): enough days for the real branch to score any compared rule.
+REAL_DAYS_NEEDED = max(WINDOWS) + H + 2
+
+
+def shifted_stay(fitted_stay: float) -> float:
+    """R-CL470-1 (iv): the post-shift P(STARVING->STARVING): the odds of leaving
+    halve, so it is always a shift INTO deeper starvation."""
+    return 1.0 - (1.0 - fitted_stay) / 2.0
 
 
 def fit_matrix(series: Sequence[str]) -> Dict[str, Dict[str, float]]:
@@ -112,7 +144,7 @@ def step_matrix(m, k: int) -> Dict[str, Dict[str, float]]:
 
 
 def simulate(m, n: int, rng: random.Random, start: str,
-             shift_at: int = -1, sticky: float = 0.6) -> List[str]:
+             shift_at: int = -1, sticky: float = 0.0) -> List[str]:
     series = [start]
     cur = m
     for t in range(1, n):
@@ -207,19 +239,23 @@ def main() -> int:
     # ---- real, REPORTED
     import datetime as dt
     today = dt.date.today().isoformat()   # orchestration only: which days to replay
-    real = [h["state"] for h in sp.state_history(root, today, days=60) if h.get("state")]
-    report["real"] = {"n_days": len(real)}
-    if len(real) > max(WINDOWS) + H + 1:
+    real = [h["state"] for h in sp.state_history(root, today, days=REAL_DAYS_NEEDED)
+            if h.get("state")]
+    report["real"] = {"n_days": len(real), "reported_never_gated": True, "as_of": today,
+                      "state_mix": {k: real.count(k) for k in STATES}}
+    if len(real) >= REAL_DAYS_NEEDED:
         r = score_world(real)
         report["real"]["mean_brier"] = r["mean_brier"]
     else:
-        report["real"]["note"] = (f"{len(real)} measured days < {max(WINDOWS) + H + 1} "
+        report["real"]["note"] = (f"UNSCORED: {len(real)} measured days < {REAL_DAYS_NEEDED} "
                                   "needed to score any rule; REPORTED only")
-    m = fit_matrix(real) if len(real) > 2 else fit_matrix([sp.FLOWING, sp.FLOWING])
+    # R-CL470-1: the worlds stand on the pinned fit, never on the read above
+    m = fit_matrix(FIT_SERIES)
+    report["fit"] = {"as_of": FIT_AS_OF, "days": len(FIT_SERIES), "runs": FIT_SERIES_RUNS}
     report["fitted_matrix"] = m
 
     # ---- synthetic stationary
-    start = real[-1] if real else sp.FLOWING
+    start = FIT_SERIES[-1]
     syn = simulate(m, N_DAYS, rng, start)
     s = score_world(syn, m_true=m)
     bs = bootstrap_skill(s["_per"], shipped, rng)
@@ -248,7 +284,10 @@ def main() -> int:
     c = s["mean_brier"]["persistence"] >= s["mean_brier"][shipped] - TOL_ABS
 
     # ---- shift
-    sh = simulate(m, N_DAYS, rng, start, shift_at=N_DAYS // 2)
+    stay_after = shifted_stay(m[sp.STARVING][sp.STARVING])
+    report["shift_world"] = {"fitted_stay": m[sp.STARVING][sp.STARVING], "stay_after": stay_after,
+                             "basis": "a priori: the odds of leaving STARVING halve (R-CL470-1 iv)"}
+    sh = simulate(m, N_DAYS, rng, start, shift_at=N_DAYS // 2, sticky=stay_after)
     t = score_world(sh, m_true=m, shift_at=N_DAYS // 2)
     report["shift"] = {"n_days": t["n_days"], "mean_brier": t["mean_brier"],
                        "second_half_brier": t["second_half_brier"],
