@@ -164,6 +164,10 @@ WORKERS = 4
 # measurements, so generous rather than solo. mc_f50_forward_judge (811 s and
 # 875 s) and mc_f98_store_writes (597 s) also read TIMEOUT there but finished
 # under the default when timed, so they keep it: no budget is widened to pass one run.
+# mc_f66b_scratch_and_sites added the same day on the same footing: GREEN, 2346.2 s, in a
+# hermetic export of 78e15506, eight gates at once. mc_hunt_by_shape ran 6316.7 s in that run,
+# past its 5170 s budget, and mc_f56_done_credit 5443.0 s against 5694 s: that run took no slots,
+# so it had eight budgeted gates beside each other, which the two-slot cap forbids. Neither budget moved.
 #: the first measurement day; each entry now carries its own date
 GATE_BUDGETS_MEASURED_ON = "2026-10-28"
 #: CL-423 (C): the multiple of the recorded measurement each budget is
@@ -195,6 +199,7 @@ GATE_BUDGETS_S = {
     "scripts/mc_f36_stage_report_notes.py": 4725,   # measured 1574.7 s, recorded 2026-11-04
     "scripts/mc_f46_register_shape.py": 3218,       # measured 1072.5 s, recorded 2026-10-28
     "scripts/mc_f56_done_credit.py": 5694,          # measured 1898.0 s, recorded 2026-10-28
+    "scripts/mc_f66b_scratch_and_sites.py": 7039,   # measured 2346.2 s, recorded 2026-11-04
     "scripts/mc_hunt_by_shape.py": 5170,            # measured 1723.3 s, recorded 2026-10-28
 }
 DATE_FLAGS = ("--run-on", "--recorded-on", "--on", "--as-of")

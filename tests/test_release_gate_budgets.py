@@ -49,7 +49,8 @@ def test_the_nine_named_gates_get_their_declared_budget_and_every_other_gate_the
     # ~~16~~ -> 20, dated 2026-11-04 (session prod-f7): mc_cl416_clock_joins, mc_f100_vault_readers,
     # mc_f109_adopt_authority and mc_f36_stage_report_notes budgeted under addendum 984's rule on this
     # session's loaded measurements; criterion unchanged
-    assert len(named) == 20
+    # ~~20~~ -> 21, dated 2026-11-04 (session prod-f7): mc_f66b_scratch_and_sites on the same footing
+    assert len(named) == 21
     for g in named:
         assert seen[g] == G.GATE_BUDGETS_S[g] == out[g]["budget_s"] > G.TIMEOUT_S
     assert seen[other] == G.TIMEOUT_S == out[other]["budget_s"]
