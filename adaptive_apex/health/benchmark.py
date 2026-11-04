@@ -1418,6 +1418,10 @@ FAULT_CLASS: Dict[str, str] = {
     # leave an intent and a fill row in the journal with a decision price and
     # a bar close; today it leaves neither
     "CL-524": "K03",
+    # plantable: a planted trade row whose decision bar and fill bar differ
+    # must carry both; today the record carries only the fill bar under the
+    # decision's name
+    "CL-525": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
