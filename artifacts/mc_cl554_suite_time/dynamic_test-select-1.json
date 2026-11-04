@@ -1,0 +1,521 @@
+{
+ "arm": "all",
+ "data_misses": {
+  "tests/test_bar_completeness.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_cl219_cross_rule_kc4.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_cl259_adjusted_source.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_cl276_venue_fill_cost.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_component_health.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_cost_block_round_trip_unit.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_cost_model.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_cost_registry_pipeline_integration.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_crypto_screening.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_deflated_sharpe_and_gaps.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_estimator_provenance.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_execution_quality.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_f63_execution_delay.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_falsifier_gate.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_fix_blast.py": [
+   "artifacts/fix_blast/2026-10-03.json"
+  ],
+  "tests/test_health_diagnostics.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_health_materiality_quorum.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_health_red_receipt.py": [
+   "amos_health_checker_v10.yaml",
+   "amos_health_checker_v6_review.yaml",
+   "amos_health_checker_v7.yaml",
+   "amos_health_checker_v8.yaml"
+  ],
+  "tests/test_intraday_spread_profile.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_kraken_listing_feed.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_live_lifecycle_entry_ended.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_market_data_eodhd_intraday.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_power_gate.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_promotion_judge.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_reconciler_is_wired.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_reference_pack_is_present.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_regime_assess_seam.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_regime_estimator.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_regime_features.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_regime_filter.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_scenario_results_apex.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_scorecard_writer.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_session_calendar.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_single_history_channel.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_spec_parameters_govern.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_strategy_library.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_vendor_routing.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_volatility_and_ensemble.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ],
+  "tests/test_zero_impact_ceiling.py": [
+   "adaptive_apex/governance/git_env_planted_setters.json"
+  ]
+ },
+ "n": 60,
+ "python_misses": {
+  "tests/test_activity_stamps.py": [
+   "adaptive_apex/__init__.py"
+  ],
+  "tests/test_bar_completeness.py": [
+   "adaptive_apex/__init__.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_cell_prediction.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/execution/fee_ladder.py",
+   "adaptive_apex/execution/venue_fee_adapter_base.py",
+   "adaptive_apex/execution/venue_fee_notional.py",
+   "adaptive_apex/execution/venue_fee_notional_min.py",
+   "adaptive_apex/execution/venue_fee_per_share.py",
+   "adaptive_apex/series/cache_provenance.py"
+  ],
+  "tests/test_cl163_promotion_judge_check.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/execution/fee_ladder.py",
+   "adaptive_apex/execution/venue_fee_adapter_base.py",
+   "adaptive_apex/execution/venue_fee_notional.py",
+   "adaptive_apex/execution/venue_fee_notional_min.py",
+   "adaptive_apex/execution/venue_fee_per_share.py",
+   "adaptive_apex/health/checkers/productive.py"
+  ],
+  "tests/test_cl219_cross_rule_kc4.py": [
+   "adaptive_apex/__init__.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_cl226_inflight_poll.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/execution/fee_ladder.py",
+   "adaptive_apex/execution/venue_fee_adapter_base.py",
+   "adaptive_apex/execution/venue_fee_notional.py",
+   "adaptive_apex/execution/venue_fee_notional_min.py",
+   "adaptive_apex/execution/venue_fee_per_share.py"
+  ],
+  "tests/test_cl259_adjusted_source.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/execution/fee_ladder.py",
+   "adaptive_apex/execution/venue_fee_adapter_base.py",
+   "adaptive_apex/execution/venue_fee_notional.py",
+   "adaptive_apex/execution/venue_fee_notional_min.py",
+   "adaptive_apex/execution/venue_fee_per_share.py",
+   "scripts/__init__.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_cl267_cl268_bom_and_reread.py": [
+   "adaptive_apex/__init__.py"
+  ],
+  "tests/test_cl276_venue_fill_cost.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/execution/fee_ladder.py",
+   "adaptive_apex/execution/venue_fee_adapter_base.py",
+   "adaptive_apex/execution/venue_fee_notional.py",
+   "adaptive_apex/execution/venue_fee_notional_min.py",
+   "adaptive_apex/execution/venue_fee_per_share.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_cl496_wilder_seed.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/execution/fee_ladder.py",
+   "adaptive_apex/execution/venue_fee_adapter_base.py",
+   "adaptive_apex/execution/venue_fee_notional.py",
+   "adaptive_apex/execution/venue_fee_notional_min.py",
+   "adaptive_apex/execution/venue_fee_per_share.py"
+  ],
+  "tests/test_component_health.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/execution/fee_ladder.py",
+   "adaptive_apex/execution/venue_fee_adapter_base.py",
+   "adaptive_apex/execution/venue_fee_notional.py",
+   "adaptive_apex/execution/venue_fee_notional_min.py",
+   "adaptive_apex/execution/venue_fee_per_share.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_cost_block_round_trip_unit.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/execution/account_fee_state.py",
+   "adaptive_apex/execution/fee_ladder.py",
+   "adaptive_apex/execution/venue_fee_adapter_base.py",
+   "adaptive_apex/execution/venue_fee_measure.py",
+   "adaptive_apex/execution/venue_fee_notional.py",
+   "adaptive_apex/execution/venue_fee_notional_min.py",
+   "adaptive_apex/execution/venue_fee_per_share.py",
+   "adaptive_apex/health/__init__.py",
+   "adaptive_apex/research/robustness_gate.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_cost_model.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/execution/fee_ladder.py",
+   "adaptive_apex/execution/venue_fee_adapter_base.py",
+   "adaptive_apex/execution/venue_fee_notional.py",
+   "adaptive_apex/execution/venue_fee_notional_min.py",
+   "adaptive_apex/execution/venue_fee_per_share.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_cost_registry_pipeline_integration.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/execution/fee_ladder.py",
+   "adaptive_apex/execution/venue_fee_adapter_base.py",
+   "adaptive_apex/execution/venue_fee_notional.py",
+   "adaptive_apex/execution/venue_fee_notional_min.py",
+   "adaptive_apex/execution/venue_fee_per_share.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_crypto_screening.py": [
+   "adaptive_apex/__init__.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_daemon_code_held.py": [
+   "adaptive_apex/__init__.py"
+  ],
+  "tests/test_deflated_sharpe_and_gaps.py": [
+   "adaptive_apex/__init__.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_estimator_provenance.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/execution/fee_ladder.py",
+   "adaptive_apex/execution/venue_fee_adapter_base.py",
+   "adaptive_apex/execution/venue_fee_notional.py",
+   "adaptive_apex/execution/venue_fee_notional_min.py",
+   "adaptive_apex/execution/venue_fee_per_share.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_execution_quality.py": [
+   "adaptive_apex/__init__.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_f28_live_path_residue.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/execution/fee_ladder.py",
+   "adaptive_apex/execution/venue_fee_adapter_base.py",
+   "adaptive_apex/execution/venue_fee_notional.py",
+   "adaptive_apex/execution/venue_fee_notional_min.py",
+   "adaptive_apex/execution/venue_fee_per_share.py"
+  ],
+  "tests/test_f44_merged_correction.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/governance/orphan_exemptions.py",
+   "adaptive_apex/health/graphs.py",
+   "adaptive_apex/health/ledger.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_f45_citation_artifacts_path.py": [
+   "adaptive_apex/__init__.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_f63_execution_delay.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/execution/fee_ladder.py",
+   "adaptive_apex/execution/venue_fee_adapter_base.py",
+   "adaptive_apex/execution/venue_fee_notional.py",
+   "adaptive_apex/execution/venue_fee_notional_min.py",
+   "adaptive_apex/execution/venue_fee_per_share.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_f68_forward_cost_basis.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/execution/account_fee_state.py",
+   "adaptive_apex/execution/fee_ladder.py",
+   "adaptive_apex/execution/venue_fee_adapter_base.py",
+   "adaptive_apex/execution/venue_fee_notional.py",
+   "adaptive_apex/execution/venue_fee_notional_min.py",
+   "adaptive_apex/execution/venue_fee_per_share.py"
+  ],
+  "tests/test_falsifier_gate.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/health/ledger.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_fix_blast.py": [
+   "adaptive_apex/__init__.py"
+  ],
+  "tests/test_g5_lapse_is_a_decision.py": [
+   "adaptive_apex/__init__.py"
+  ],
+  "tests/test_health_alive_spacing.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/health/checkers/productive.py"
+  ],
+  "tests/test_health_baseline_integrity.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/health/checkers/productive.py"
+  ],
+  "tests/test_health_diagnostics.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/health/graphs.py",
+   "adaptive_apex/health/materiality.py",
+   "adaptive_apex/health/work_orders.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_health_freeze_board.py": [
+   "adaptive_apex/__init__.py"
+  ],
+  "tests/test_health_materiality_quorum.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/health/graphs.py",
+   "adaptive_apex/health/work_orders.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_health_red_receipt.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/execution/fee_ladder.py",
+   "adaptive_apex/execution/venue_fee_adapter_base.py",
+   "adaptive_apex/execution/venue_fee_notional.py",
+   "adaptive_apex/execution/venue_fee_notional_min.py",
+   "adaptive_apex/execution/venue_fee_per_share.py",
+   "adaptive_apex/health/authority.py",
+   "adaptive_apex/health/authority_gate.py",
+   "adaptive_apex/health/checkers/__init__.py",
+   "adaptive_apex/health/checkers/alive.py",
+   "adaptive_apex/health/checkers/productive.py",
+   "adaptive_apex/health/closure_chain.py",
+   "adaptive_apex/health/component_implementation.py",
+   "adaptive_apex/health/component_vetting.py",
+   "adaptive_apex/health/coverage_closure.py",
+   "adaptive_apex/health/data_need.py",
+   "adaptive_apex/health/false_alarms.py",
+   "adaptive_apex/health/finding_persistence.py",
+   "adaptive_apex/health/fix_loop.py",
+   "adaptive_apex/health/honesty.py",
+   "adaptive_apex/health/loop_stages.py",
+   "adaptive_apex/health/materiality.py",
+   "adaptive_apex/health/monitors.py",
+   "adaptive_apex/health/observability.py",
+   "adaptive_apex/health/opportunity_replay.py",
+   "adaptive_apex/health/order_freshness.py",
+   "adaptive_apex/health/order_retirement.py",
+   "adaptive_apex/health/predictive_signals.py",
+   "adaptive_apex/health/protocol_lens.py",
+   "adaptive_apex/health/receipt_findings.py",
+   "adaptive_apex/health/remediation_controller.py",
+   "adaptive_apex/health/remediation_v9.py",
+   "adaptive_apex/health/stage_plants.py",
+   "adaptive_apex/health/stage_probers.py",
+   "adaptive_apex/health/temporal.py",
+   "adaptive_apex/health/unverified_figures.py",
+   "adaptive_apex/health/vocabulary.py",
+   "adaptive_apex/health/work_orders.py"
+  ],
+  "tests/test_intraday_spread_profile.py": [
+   "adaptive_apex/__init__.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_kraken_listing_feed.py": [
+   "adaptive_apex/__init__.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_l_emitter_chaos.py": [
+   "adaptive_apex/__init__.py"
+  ],
+  "tests/test_l_emitter_vault_walk.py": [
+   "adaptive_apex/__init__.py"
+  ],
+  "tests/test_learner_loop_arg.py": [
+   "adaptive_apex/__init__.py"
+  ],
+  "tests/test_live_lifecycle_entry_ended.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/execution/fee_ladder.py",
+   "adaptive_apex/execution/venue_fee_adapter_base.py",
+   "adaptive_apex/execution/venue_fee_notional.py",
+   "adaptive_apex/execution/venue_fee_notional_min.py",
+   "adaptive_apex/execution/venue_fee_per_share.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_market_data_eodhd_intraday.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/data_vendors/http_client.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_power_gate.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/execution/fee_ladder.py",
+   "adaptive_apex/execution/venue_fee_adapter_base.py",
+   "adaptive_apex/execution/venue_fee_notional.py",
+   "adaptive_apex/execution/venue_fee_notional_min.py",
+   "adaptive_apex/execution/venue_fee_per_share.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_promotion_judge.py": [
+   "adaptive_apex/__init__.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_reconciler_is_wired.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/execution/fee_ladder.py",
+   "adaptive_apex/execution/venue_fee_adapter_base.py",
+   "adaptive_apex/execution/venue_fee_notional.py",
+   "adaptive_apex/execution/venue_fee_notional_min.py",
+   "adaptive_apex/execution/venue_fee_per_share.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_reference_pack_is_present.py": [
+   "adaptive_apex/__init__.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_regime_assess_seam.py": [
+   "adaptive_apex/__init__.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_regime_estimator.py": [
+   "adaptive_apex/__init__.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_regime_features.py": [
+   "adaptive_apex/__init__.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_regime_filter.py": [
+   "adaptive_apex/__init__.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_register_row_shape.py": [
+   "(no reading: timed out or died)"
+  ],
+  "tests/test_release_model.py": [
+   "adaptive_apex/__init__.py"
+  ],
+  "tests/test_ruling_anchor.py": [
+   "adaptive_apex/__init__.py"
+  ],
+  "tests/test_scenario_results_apex.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/execution/fee_ladder.py",
+   "adaptive_apex/execution/venue_fee_adapter_base.py",
+   "adaptive_apex/execution/venue_fee_notional.py",
+   "adaptive_apex/execution/venue_fee_notional_min.py",
+   "adaptive_apex/execution/venue_fee_per_share.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_scorecard_writer.py": [
+   "adaptive_apex/__init__.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_session_calendar.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/execution/fee_ladder.py",
+   "adaptive_apex/execution/venue_fee_adapter_base.py",
+   "adaptive_apex/execution/venue_fee_notional.py",
+   "adaptive_apex/execution/venue_fee_notional_min.py",
+   "adaptive_apex/execution/venue_fee_per_share.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_single_history_channel.py": [
+   "adaptive_apex/__init__.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_spec_parameters_govern.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/execution/fee_ladder.py",
+   "adaptive_apex/execution/venue_fee_adapter_base.py",
+   "adaptive_apex/execution/venue_fee_notional.py",
+   "adaptive_apex/execution/venue_fee_notional_min.py",
+   "adaptive_apex/execution/venue_fee_per_share.py",
+   "scripts/__init__.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_strategy_library.py": [
+   "adaptive_apex/__init__.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_vendor_routing.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/execution/fee_ladder.py",
+   "adaptive_apex/execution/venue_fee_adapter_base.py",
+   "adaptive_apex/execution/venue_fee_notional.py",
+   "adaptive_apex/execution/venue_fee_notional_min.py",
+   "adaptive_apex/execution/venue_fee_per_share.py",
+   "adaptive_apex/series/cache_provenance.py",
+   "scripts/__init__.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_volatility_and_ensemble.py": [
+   "adaptive_apex/__init__.py",
+   "tests/__init__.py"
+  ],
+  "tests/test_zero_impact_ceiling.py": [
+   "adaptive_apex/__init__.py",
+   "adaptive_apex/execution/fee_ladder.py",
+   "adaptive_apex/execution/venue_fee_adapter_base.py",
+   "adaptive_apex/execution/venue_fee_notional.py",
+   "adaptive_apex/execution/venue_fee_notional_min.py",
+   "adaptive_apex/execution/venue_fee_per_share.py",
+   "tests/__init__.py"
+  ]
+ },
+ "ran": 59,
+ "seed": 554,
+ "tests_with_data_miss": 39,
+ "tests_with_python_miss": 60
+}

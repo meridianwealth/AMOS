@@ -1,0 +1,27 @@
+{
+ "arm": "tests",
+ "data_misses": {
+  "tests/test_fix_blast.py": [
+   "artifacts/fix_blast/2026-10-03.json"
+  ],
+  "tests/test_health_red_receipt.py": [
+   "amos_health_checker_v10.yaml",
+   "amos_health_checker_v6_review.yaml",
+   "amos_health_checker_v7.yaml",
+   "amos_health_checker_v8.yaml"
+  ]
+ },
+ "n": 60,
+ "python_misses": {
+  "tests/test_register_row_shape.py": [
+   "(no reading: timed out or died)"
+  ],
+  "tests/test_ruling_anchor.py": [
+   "tools/fold_clusters.py"
+  ]
+ },
+ "ran": 59,
+ "seed": 554,
+ "tests_with_data_miss": 2,
+ "tests_with_python_miss": 2
+}

@@ -1,0 +1,167 @@
+"""A gate's GREEN on record, read instead of run again (F139 / CL-554).
+
+THE GAP. A close runs every selected gate on the head commit and again on the
+base commit, each in its own export over its own estate copy. A close that
+restarts runs all of it again, on commits that cannot change: a restart costs
+the whole wait (research/R-SUITE-TIME-modular-tests-one-runner.md §3 gap 3).
+
+THE KEY. (gate, commit, the gate file's digest at that commit, the run date if
+the gate takes one, the interpreter). The commit alone would read a stale
+verdict for a gate edited since (the note's B4), so the digest is in the key;
+line endings are normalised, because an export carries CRLF and git LF. A gate
+whose flags take a date is a function of that date, and the date is in the key.
+
+WHAT IS NEVER READ FROM THE RECORD, each found by break-testing the note's
+proposal:
+  * a verdict other than GREEN. A cached RED at the base would EXCUSE a head
+    RED as "red before this fold" (`read_fold_gates`), and the state it was red
+    on may have cleared since. A cached GREEN can only send a head RED on to the
+    per-commit attribution, which runs the gates for real: the safe direction.
+    A TIMEOUT says only how loaded the machine was.
+  * a gate that declares live state (`scripts/gate_state_manifest.json`): its
+    verdict is a function of files outside the commit, so the key would lie.
+  * a verdict older than its bound. Gates read a committed vault copy made when
+    they ran, which the key does not hold. The base is bounded loosely, because
+    a stale GREEN there can only cause a real rerun; the head is bounded tightly,
+    because a stale GREEN there would be believed.
+
+**LIMIT.** Only the close writes and reads this record. The nightly promotion
+and the release gate run the same gates and neither feeds it yet, so the first
+close on a commit still pays (the release tools are outside this build's claim).
+"""
+from __future__ import annotations
+
+import datetime as _dt
+import hashlib
+import json
+import sys
+from pathlib import Path
+from typing import Callable, Dict, Iterable, List, Optional, Tuple
+
+RECORD_REL = "data/governance/gate_verdicts.jsonl"
+#: Chosen a priori. The head's bound covers a close re-run after a restart; the
+#: base's covers closes that share a base over about two weeks, and a stale
+#: GREEN there is checked by attribution before it can pass anything wrongly.
+MAX_AGE_DAYS = {"head": 2, "base": 14}
+GREEN = "GREEN"
+
+
+def record_path(live=None) -> Path:
+    from adaptive_apex.governance import git_env
+    return Path(live if live is not None else git_env.live_repo()) / RECORD_REL
+
+
+def digest(blob: bytes) -> str:
+    return hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest()
+
+
+def python_id() -> str:
+    return ".".join(str(x) for x in sys.version_info[:3])
+
+
+def read(path=None) -> List[dict]:
+    p = Path(path) if path is not None else record_path()
+    if not p.is_file():
+        return []
+    out = []
+    with p.open(encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(r, dict) and r.get("gate"):
+                out.append(r)
+    return out
+
+
+def write(rows: Iterable[dict], path=None) -> bool:
+    """Append rows. Never raises: a record must not break the close it serves."""
+    try:
+        from adaptive_apex.governance import locked_append
+        p = Path(path) if path is not None else record_path()
+        p.parent.mkdir(parents=True, exist_ok=True)
+        for r in rows:
+            locked_append.append_line(p, json.dumps(r, sort_keys=True))
+        return True
+    except Exception:                                   # noqa: BLE001
+        return False
+
+
+def key_of(gate: str, commit: str, blob: bytes, date_flags, on: str,
+           python: Optional[str] = None) -> Tuple[str, str, str, Optional[str], str]:
+    return (gate, commit, digest(blob), on if date_flags else None, python or python_id())
+
+
+def _row_key(r: dict) -> tuple:
+    return (r.get("gate"), r.get("commit"), r.get("gate_digest"), r.get("date"), r.get("python"))
+
+
+def _age_days(earlier: str, on: str) -> Optional[int]:
+    try:
+        return (_dt.date.fromisoformat(on) - _dt.date.fromisoformat(earlier)).days
+    except (TypeError, ValueError):
+        return None
+
+
+def find(rows: Iterable[dict], key: tuple, on: str, side: str) -> Optional[dict]:
+    """The newest usable record for `key`, or None. Records newest last; a newer
+    non-GREEN on the same key cancels an older GREEN."""
+    limit = MAX_AGE_DAYS[side]
+    newest = None
+    for r in rows:
+        if _row_key(r) == key:
+            newest = r
+    if newest is None or newest.get("verdict") != GREEN:
+        return None
+    age = _age_days(newest.get("on"), on)
+    if age is None or age < 0 or age > limit:
+        return None
+    return newest
+
+
+def split(selection: dict, *, commit: str, on: str, side: str,
+          read_blob: Callable[[str, str], Optional[bytes]],
+          signal: Callable[[str], dict], declared: Iterable[str],
+          rows: Iterable[dict], python: Optional[str] = None) -> Tuple[dict, Dict[str, dict]]:
+    """(the selection still to run, {gate: its result read from the record}).
+
+    Pure but for its seams. A gate this cannot key (absent at the commit) stays
+    to be run, and the runner says what is wrong with it."""
+    rows = list(rows)
+    declared = set(declared)
+    todo: Dict[str, list] = {}
+    reused: Dict[str, dict] = {}
+    for gate, why in selection["gates"].items():
+        blob = None if gate in declared else read_blob(commit, gate)
+        hit = None
+        if blob is not None:
+            flags = signal(blob.decode("utf-8", errors="replace")).get("date_flags") or ()
+            hit = find(rows, key_of(gate, commit, blob, flags, on, python), on, side)
+        if hit is None:
+            todo[gate] = why
+        else:
+            reused[gate] = {"verdict": GREEN, "selected_for": why,
+                            "reused": {"on": hit.get("on"), "side_was": hit.get("side")},
+                            "seconds": 0, "rc": 0, "tail": "read from the gate-verdict record"}
+    return {**selection, "gates": todo}, reused
+
+
+def rows_for(results: Dict[str, dict], *, commit: str, on: str, side: str,
+             read_blob: Callable[[str, str], Optional[bytes]],
+             signal: Callable[[str], dict], python: Optional[str] = None) -> List[dict]:
+    """One record per gate that really ran. A reused result is not re-recorded,
+    so its age stays the age of the run that earned it."""
+    out = []
+    for gate, res in sorted(results.items()):
+        if res.get("reused"):
+            continue
+        blob = read_blob(commit, gate)
+        if blob is None:
+            continue
+        flags = signal(blob.decode("utf-8", errors="replace")).get("date_flags") or ()
+        g, c, d, dated, py = key_of(gate, commit, blob, flags, on, python)
+        out.append({"gate": g, "commit": c, "gate_digest": d, "date": dated, "python": py,
+                    "on": on, "side": side, "verdict": res.get("verdict"),
+                    "seconds": res.get("seconds")})
+    return out

@@ -59,6 +59,21 @@ def tests_importing(root: str, module_rel: str) -> list:
     return out
 
 
+def tests_reaching(root: str, module_rel: str) -> list:
+    """F139 / CL-554: every test whose import closure holds the module, the same
+    selector the close reads, plus the import-line scan it grew from. A test that
+    reaches the module through a second import used to read as untested."""
+    out = set(tests_importing(root, module_rel))
+    try:
+        from pathlib import Path
+        sys.path.insert(0, root)
+        from adaptive_apex.governance import test_select as TS
+        out |= set(TS.select(["adaptive_apex/" + module_rel], Path(root))["tests"])
+    except Exception as exc:                            # noqa: BLE001
+        print(f"closure not read ({type(exc).__name__}: {exc}); the import-line scan stands", flush=True)
+    return sorted(out)
+
+
 def slug(module_rel: str) -> str:
     return module_rel.replace("/", "_")[:-3] if module_rel.endswith(".py") \
         else module_rel.replace("/", "_")
@@ -72,7 +87,7 @@ def selftest(module_rel: str, run_on: str, *, root: str, out_dir: str,
     full = os.path.join(root, "adaptive_apex", module_rel)
     if ".." in module_rel or not module_rel.endswith(".py") or not os.path.isfile(full):
         raise SystemExit(f"module absent under adaptive_apex/: {module_rel}")
-    tests = tests_importing(root, module_rel)
+    tests = tests_reaching(root, module_rel)
     summary = {"module": "adaptive_apex/" + module_rel, "run_on": run_on,
                "tests": tests, "seed": None,
                "seed_note": "no seed is drawn — pytest runs the suite's own "
@@ -83,7 +98,10 @@ def selftest(module_rel: str, run_on: str, *, root: str, out_dir: str,
                         "detail": "no test file imports this module — "
                                   "untested, which is not a pass"})
     else:
-        argv = [python, "-m", "pytest", "-q", "-p", "no:cacheprovider"] + tests
+        argv = [python, "-m", "pytest", "-q", "-p", "no:cacheprovider"]
+        if len(tests) > 1:
+            argv += ["-n", "8", "--dist", "worksteal"]          # CL-554, as the close's run
+        argv += tests
         started = time.time()
         try:
             r = subprocess.run(argv, cwd=root, capture_output=True, text=True,
@@ -106,7 +124,7 @@ def selftest(module_rel: str, run_on: str, *, root: str, out_dir: str,
                         "failed": failed, "errors": errors,
                         "dur_s": round(time.time() - started, 2),
                         "tail": out[-600:],
-                        "detail": (f"{len(tests)} test file(s) importing the module: "
+                        "detail": (f"{len(tests)} test file(s) reaching the module: "
                                    f"{passed} passed, {failed} failed, {errors} errors"
                                    + (" — TIMED OUT" if timed_out else ""))})
     os.makedirs(out_dir, exist_ok=True)

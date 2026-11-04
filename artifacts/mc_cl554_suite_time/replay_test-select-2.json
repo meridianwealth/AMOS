@@ -1,0 +1,2442 @@
+{
+ "arm_by_rule": "tests",
+ "arms": {
+  "all": {
+   "hits": 282,
+   "lower": 0.9308490766518259,
+   "median_fraction": 0.2896341463414634,
+   "missed": [
+    {
+     "commit": "a1aa4cb768",
+     "test": "tests/test_cost_block_notional_basis.py"
+    },
+    {
+     "commit": "8a20f40e67",
+     "test": "tests/test_cl396_g4_accounting.py"
+    },
+    {
+     "commit": "064bd53e78",
+     "test": "tests/test_run_identity.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_capability_inventory.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_claude_md_makes_no_stale_claims.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_f05_spawn_route.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_register_row_reconciliation.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_register_size_conformance.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_section_references.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_sectiongraph_fence_awareness.py"
+    },
+    {
+     "commit": "0265d3be44",
+     "test": "tests/test_ibkr_cost_measurement.py"
+    },
+    {
+     "commit": "3f1e49206e",
+     "test": "tests/test_c3_reclassification.py"
+    },
+    {
+     "commit": "b0fe3f3704",
+     "test": "tests/test_data_profile.py"
+    }
+   ],
+   "n": 295,
+   "recall": 0.9559322033898305
+  },
+  "none": {
+   "hits": 273,
+   "lower": 0.8952204577316244,
+   "median_fraction": 0.14589235127478753,
+   "missed": [
+    {
+     "commit": "a1aa4cb768",
+     "test": "tests/test_cost_block_notional_basis.py"
+    },
+    {
+     "commit": "52dc43b1cb",
+     "test": "tests/test_shell_law.py"
+    },
+    {
+     "commit": "613883d477",
+     "test": "tests/test_cl439_major_second_read.py"
+    },
+    {
+     "commit": "613883d477",
+     "test": "tests/test_release_rows.py"
+    },
+    {
+     "commit": "4ad53b4cb4",
+     "test": "tests/test_f10_cost_knowledge_and_bounds.py"
+    },
+    {
+     "commit": "f868d85e69",
+     "test": "tests/test_release_gates.py"
+    },
+    {
+     "commit": "f868d85e69",
+     "test": "tests/test_suite_compare.py"
+    },
+    {
+     "commit": "8a20f40e67",
+     "test": "tests/test_cl396_g4_accounting.py"
+    },
+    {
+     "commit": "064bd53e78",
+     "test": "tests/test_run_identity.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_capability_inventory.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_claude_md_makes_no_stale_claims.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_f05_spawn_route.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_health_benchmark.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_register_row_reconciliation.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_register_size_conformance.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_section_references.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_sectiongraph_fence_awareness.py"
+    },
+    {
+     "commit": "0f2d6e1d61",
+     "test": "tests/test_weekly_probe.py"
+    },
+    {
+     "commit": "0265d3be44",
+     "test": "tests/test_ibkr_conid_resolution.py"
+    },
+    {
+     "commit": "0265d3be44",
+     "test": "tests/test_ibkr_cost_measurement.py"
+    },
+    {
+     "commit": "3f1e49206e",
+     "test": "tests/test_c3_reclassification.py"
+    },
+    {
+     "commit": "b0fe3f3704",
+     "test": "tests/test_data_profile.py"
+    }
+   ],
+   "n": 295,
+   "recall": 0.9254237288135593
+  },
+  "regex": {
+   "hits": 275,
+   "lower": 0.9030065569197946,
+   "median_fraction": 0.06376360808709176,
+   "missed": [
+    {
+     "commit": "fac591dedf",
+     "test": "tests/test_command_executor.py"
+    },
+    {
+     "commit": "fac591dedf",
+     "test": "tests/test_pending_expiry.py"
+    },
+    {
+     "commit": "7a79b2c85f",
+     "test": "tests/test_binance_series_provenance.py"
+    },
+    {
+     "commit": "6fea98bb6e",
+     "test": "tests/test_cl304_vault_route.py"
+    },
+    {
+     "commit": "6fea98bb6e",
+     "test": "tests/test_deploy_gate.py"
+    },
+    {
+     "commit": "6fea98bb6e",
+     "test": "tests/test_health_nightly_smoke.py"
+    },
+    {
+     "commit": "6fea98bb6e",
+     "test": "tests/test_health_order_freshness.py"
+    },
+    {
+     "commit": "6fea98bb6e",
+     "test": "tests/test_l_emitter.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_capability_inventory.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_claude_md_makes_no_stale_claims.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_f05_spawn_route.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_health_benchmark.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_register_row_reconciliation.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_register_size_conformance.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_section_references.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_sectiongraph_fence_awareness.py"
+    },
+    {
+     "commit": "4c2c6d8de1",
+     "test": "tests/test_health_wired_reach.py"
+    },
+    {
+     "commit": "0265d3be44",
+     "test": "tests/test_ibkr_cost_measurement.py"
+    },
+    {
+     "commit": "3f1e49206e",
+     "test": "tests/test_c3_reclassification.py"
+    },
+    {
+     "commit": "b0fe3f3704",
+     "test": "tests/test_data_profile.py"
+    }
+   ],
+   "n": 295,
+   "recall": 0.9322033898305084
+  },
+  "tests": {
+   "hits": 281,
+   "lower": 0.9268023037866133,
+   "median_fraction": 0.1927536231884058,
+   "missed": [
+    {
+     "commit": "a1aa4cb768",
+     "test": "tests/test_cost_block_notional_basis.py"
+    },
+    {
+     "commit": "52dc43b1cb",
+     "test": "tests/test_shell_law.py"
+    },
+    {
+     "commit": "8a20f40e67",
+     "test": "tests/test_cl396_g4_accounting.py"
+    },
+    {
+     "commit": "064bd53e78",
+     "test": "tests/test_run_identity.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_capability_inventory.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_claude_md_makes_no_stale_claims.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_f05_spawn_route.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_register_row_reconciliation.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_register_size_conformance.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_section_references.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_sectiongraph_fence_awareness.py"
+    },
+    {
+     "commit": "0265d3be44",
+     "test": "tests/test_ibkr_cost_measurement.py"
+    },
+    {
+     "commit": "3f1e49206e",
+     "test": "tests/test_c3_reclassification.py"
+    },
+    {
+     "commit": "b0fe3f3704",
+     "test": "tests/test_data_profile.py"
+    }
+   ],
+   "n": 295,
+   "recall": 0.9525423728813559
+  }
+ },
+ "co_change": {
+  "all": {
+   "hits": 282,
+   "lower": 0.9308490766518259,
+   "median_fraction": 0.2896341463414634,
+   "missed": [
+    {
+     "commit": "a1aa4cb768",
+     "test": "tests/test_cost_block_notional_basis.py"
+    },
+    {
+     "commit": "8a20f40e67",
+     "test": "tests/test_cl396_g4_accounting.py"
+    },
+    {
+     "commit": "064bd53e78",
+     "test": "tests/test_run_identity.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_capability_inventory.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_claude_md_makes_no_stale_claims.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_f05_spawn_route.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_register_row_reconciliation.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_register_size_conformance.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_section_references.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_sectiongraph_fence_awareness.py"
+    },
+    {
+     "commit": "0265d3be44",
+     "test": "tests/test_ibkr_cost_measurement.py"
+    },
+    {
+     "commit": "3f1e49206e",
+     "test": "tests/test_c3_reclassification.py"
+    },
+    {
+     "commit": "b0fe3f3704",
+     "test": "tests/test_data_profile.py"
+    }
+   ],
+   "n": 295,
+   "recall": 0.9559322033898305
+  },
+  "none": {
+   "hits": 273,
+   "lower": 0.8952204577316244,
+   "median_fraction": 0.14589235127478753,
+   "missed": [
+    {
+     "commit": "a1aa4cb768",
+     "test": "tests/test_cost_block_notional_basis.py"
+    },
+    {
+     "commit": "52dc43b1cb",
+     "test": "tests/test_shell_law.py"
+    },
+    {
+     "commit": "613883d477",
+     "test": "tests/test_cl439_major_second_read.py"
+    },
+    {
+     "commit": "613883d477",
+     "test": "tests/test_release_rows.py"
+    },
+    {
+     "commit": "4ad53b4cb4",
+     "test": "tests/test_f10_cost_knowledge_and_bounds.py"
+    },
+    {
+     "commit": "f868d85e69",
+     "test": "tests/test_release_gates.py"
+    },
+    {
+     "commit": "f868d85e69",
+     "test": "tests/test_suite_compare.py"
+    },
+    {
+     "commit": "8a20f40e67",
+     "test": "tests/test_cl396_g4_accounting.py"
+    },
+    {
+     "commit": "064bd53e78",
+     "test": "tests/test_run_identity.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_capability_inventory.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_claude_md_makes_no_stale_claims.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_f05_spawn_route.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_health_benchmark.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_register_row_reconciliation.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_register_size_conformance.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_section_references.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_sectiongraph_fence_awareness.py"
+    },
+    {
+     "commit": "0f2d6e1d61",
+     "test": "tests/test_weekly_probe.py"
+    },
+    {
+     "commit": "0265d3be44",
+     "test": "tests/test_ibkr_conid_resolution.py"
+    },
+    {
+     "commit": "0265d3be44",
+     "test": "tests/test_ibkr_cost_measurement.py"
+    },
+    {
+     "commit": "3f1e49206e",
+     "test": "tests/test_c3_reclassification.py"
+    },
+    {
+     "commit": "b0fe3f3704",
+     "test": "tests/test_data_profile.py"
+    }
+   ],
+   "n": 295,
+   "recall": 0.9254237288135593
+  },
+  "regex": {
+   "hits": 275,
+   "lower": 0.9030065569197946,
+   "median_fraction": 0.06376360808709176,
+   "missed": [
+    {
+     "commit": "fac591dedf",
+     "test": "tests/test_command_executor.py"
+    },
+    {
+     "commit": "fac591dedf",
+     "test": "tests/test_pending_expiry.py"
+    },
+    {
+     "commit": "7a79b2c85f",
+     "test": "tests/test_binance_series_provenance.py"
+    },
+    {
+     "commit": "6fea98bb6e",
+     "test": "tests/test_cl304_vault_route.py"
+    },
+    {
+     "commit": "6fea98bb6e",
+     "test": "tests/test_deploy_gate.py"
+    },
+    {
+     "commit": "6fea98bb6e",
+     "test": "tests/test_health_nightly_smoke.py"
+    },
+    {
+     "commit": "6fea98bb6e",
+     "test": "tests/test_health_order_freshness.py"
+    },
+    {
+     "commit": "6fea98bb6e",
+     "test": "tests/test_l_emitter.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_capability_inventory.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_claude_md_makes_no_stale_claims.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_f05_spawn_route.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_health_benchmark.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_register_row_reconciliation.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_register_size_conformance.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_section_references.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_sectiongraph_fence_awareness.py"
+    },
+    {
+     "commit": "4c2c6d8de1",
+     "test": "tests/test_health_wired_reach.py"
+    },
+    {
+     "commit": "0265d3be44",
+     "test": "tests/test_ibkr_cost_measurement.py"
+    },
+    {
+     "commit": "3f1e49206e",
+     "test": "tests/test_c3_reclassification.py"
+    },
+    {
+     "commit": "b0fe3f3704",
+     "test": "tests/test_data_profile.py"
+    }
+   ],
+   "n": 295,
+   "recall": 0.9322033898305084
+  },
+  "tests": {
+   "hits": 281,
+   "lower": 0.9268023037866133,
+   "median_fraction": 0.1927536231884058,
+   "missed": [
+    {
+     "commit": "a1aa4cb768",
+     "test": "tests/test_cost_block_notional_basis.py"
+    },
+    {
+     "commit": "52dc43b1cb",
+     "test": "tests/test_shell_law.py"
+    },
+    {
+     "commit": "8a20f40e67",
+     "test": "tests/test_cl396_g4_accounting.py"
+    },
+    {
+     "commit": "064bd53e78",
+     "test": "tests/test_run_identity.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_capability_inventory.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_claude_md_makes_no_stale_claims.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_f05_spawn_route.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_register_row_reconciliation.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_register_size_conformance.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_section_references.py"
+    },
+    {
+     "commit": "dbb40bf034",
+     "test": "tests/test_sectiongraph_fence_awareness.py"
+    },
+    {
+     "commit": "0265d3be44",
+     "test": "tests/test_ibkr_cost_measurement.py"
+    },
+    {
+     "commit": "3f1e49206e",
+     "test": "tests/test_c3_reclassification.py"
+    },
+    {
+     "commit": "b0fe3f3704",
+     "test": "tests/test_data_profile.py"
+    }
+   ],
+   "n": 295,
+   "recall": 0.9525423728813559
+  }
+ },
+ "commits": [
+  {
+   "commit": "dff146e480",
+   "fraction": {
+    "all": 0.2869,
+    "none": 0.1233,
+    "regex": 0.0228,
+    "tests": 0.1957
+   }
+  },
+  {
+   "commit": "265274b0e7",
+   "fraction": {
+    "all": 0.2962,
+    "none": 0.1327,
+    "regex": 0.0188,
+    "tests": 0.181
+   }
+  },
+  {
+   "commit": "65a9940011",
+   "fraction": {
+    "all": 0.3127,
+    "none": 0.1846,
+    "regex": 0.0836,
+    "tests": 0.2305
+   }
+  },
+  {
+   "commit": "5b472392de",
+   "fraction": {
+    "all": 1.0,
+    "none": 1.0,
+    "regex": 0.2388,
+    "tests": 1.0
+   }
+  },
+  {
+   "commit": "31a6942598",
+   "fraction": {
+    "all": 0.3039,
+    "none": 0.0719,
+    "regex": 0.0529,
+    "tests": 0.1126
+   }
+  },
+  {
+   "commit": "2f52e494d5",
+   "fraction": {
+    "all": 0.5061,
+    "none": 0.3551,
+    "regex": 0.0925,
+    "tests": 0.4531
+   }
+  },
+  {
+   "commit": "717eda2b25",
+   "fraction": {
+    "all": 0.3116,
+    "none": 0.1551,
+    "regex": 0.0694,
+    "tests": 0.2014
+   }
+  },
+  {
+   "commit": "fa71dd03a0",
+   "fraction": {
+    "all": 0.4871,
+    "none": 0.3361,
+    "regex": 0.0884,
+    "tests": 0.4381
+   }
+  },
+  {
+   "commit": "3b93b5c8ba",
+   "fraction": {
+    "all": 0.2844,
+    "none": 0.1633,
+    "regex": 0.0204,
+    "tests": 0.2027
+   }
+  },
+  {
+   "commit": "28d17145ba",
+   "fraction": {
+    "all": 0.3392,
+    "none": 0.1621,
+    "regex": 0.0736,
+    "tests": 0.2262
+   }
+  },
+  {
+   "commit": "812d79ccf7",
+   "fraction": {
+    "all": 0.2906,
+    "none": 0.1337,
+    "regex": 0.0191,
+    "tests": 0.1801
+   }
+  },
+  {
+   "commit": "2abd1139ac",
+   "fraction": {
+    "all": 0.485,
+    "none": 0.362,
+    "regex": 0.1025,
+    "tests": 0.4658
+   }
+  },
+  {
+   "commit": "6439fd08db",
+   "fraction": {
+    "all": 0.29,
+    "none": 0.1341,
+    "regex": 0.0192,
+    "tests": 0.1806
+   }
+  },
+  {
+   "commit": "afa0700f6e",
+   "fraction": {
+    "all": 0.3137,
+    "none": 0.1671,
+    "regex": 0.074,
+    "tests": 0.2288
+   }
+  },
+  {
+   "commit": "cce869abde",
+   "fraction": {
+    "all": 0.3956,
+    "none": 0.2129,
+    "regex": 0.1703,
+    "tests": 0.3214
+   }
+  },
+  {
+   "commit": "0b9b79e71e",
+   "fraction": {
+    "all": 0.2898,
+    "none": 0.1346,
+    "regex": 0.0192,
+    "tests": 0.1813
+   }
+  },
+  {
+   "commit": "bf1b54e5db",
+   "fraction": {
+    "all": 0.3091,
+    "none": 0.1566,
+    "regex": 0.0701,
+    "tests": 0.2033
+   }
+  },
+  {
+   "commit": "161655a0fa",
+   "fraction": {
+    "all": 0.2885,
+    "none": 0.0096,
+    "regex": 0.0069,
+    "tests": 0.0096
+   }
+  },
+  {
+   "commit": "f855346686",
+   "fraction": {
+    "all": 0.2898,
+    "none": 0.1346,
+    "regex": 0.0192,
+    "tests": 0.1813
+   }
+  },
+  {
+   "commit": "b3d66d39c4",
+   "fraction": {
+    "all": 0.3091,
+    "none": 0.1566,
+    "regex": 0.0701,
+    "tests": 0.2033
+   }
+  },
+  {
+   "commit": "3921836bed",
+   "fraction": {
+    "all": 0.2806,
+    "none": 0.0784,
+    "regex": 0.0206,
+    "tests": 0.1252
+   }
+  },
+  {
+   "commit": "851852b642",
+   "fraction": {
+    "all": 1.0,
+    "none": 1.0,
+    "regex": 0.0055,
+    "tests": 1.0
+   }
+  },
+  {
+   "commit": "dbb7c0685d",
+   "fraction": {
+    "all": 1.0,
+    "none": 0.1334,
+    "regex": 0.0193,
+    "tests": 0.1802
+   }
+  },
+  {
+   "commit": "b61804735b",
+   "fraction": {
+    "all": 1.0,
+    "none": 0.1994,
+    "regex": 0.1087,
+    "tests": 0.2435
+   }
+  },
+  {
+   "commit": "60c0688f86",
+   "fraction": {
+    "all": 0.2814,
+    "none": 0.0262,
+    "regex": 0.0028,
+    "tests": 0.0579
+   }
+  },
+  {
+   "commit": "b7c93701ec",
+   "fraction": {
+    "all": 0.3062,
+    "none": 0.1545,
+    "regex": 0.069,
+    "tests": 0.2014
+   }
+  },
+  {
+   "commit": "ea5ccea283",
+   "fraction": {
+    "all": 0.3062,
+    "none": 0.0069,
+    "regex": 0.0262,
+    "tests": 0.0317
+   }
+  },
+  {
+   "commit": "c242e1f633",
+   "fraction": {
+    "all": 0.5048,
+    "none": 0.3596,
+    "regex": 0.195,
+    "tests": 0.4606
+   }
+  },
+  {
+   "commit": "97c0b2fc03",
+   "fraction": {
+    "all": 0.403,
+    "none": 0.2036,
+    "regex": 0.1551,
+    "tests": 0.313
+   }
+  },
+  {
+   "commit": "34a5b3cb53",
+   "fraction": {
+    "all": 0.3412,
+    "none": 0.1775,
+    "regex": 0.1234,
+    "tests": 0.2413
+   }
+  },
+  {
+   "commit": "1150491676",
+   "fraction": {
+    "all": 1.0,
+    "none": 1.0,
+    "regex": 0.0875,
+    "tests": 1.0
+   }
+  },
+  {
+   "commit": "0e1ead1f4e",
+   "fraction": {
+    "all": 0.4979,
+    "none": 0.3519,
+    "regex": 0.1794,
+    "tests": 0.4548
+   }
+  },
+  {
+   "commit": "4b917e5acd",
+   "fraction": {
+    "all": 0.4011,
+    "none": 0.2242,
+    "regex": 0.1671,
+    "tests": 0.3301
+   }
+  },
+  {
+   "commit": "d3f34b5b91",
+   "fraction": {
+    "all": 0.3877,
+    "none": 0.219,
+    "regex": 0.113,
+    "tests": 0.2817
+   }
+  },
+  {
+   "commit": "f3f58aa43b",
+   "fraction": {
+    "all": 0.2863,
+    "none": 0.1341,
+    "regex": 0.0196,
+    "tests": 0.1816
+   }
+  },
+  {
+   "commit": "eb67b7417a",
+   "fraction": {
+    "all": 0.2853,
+    "none": 0.1329,
+    "regex": 0.0196,
+    "tests": 0.1804
+   }
+  },
+  {
+   "commit": "7502caa881",
+   "fraction": {
+    "all": 0.2843,
+    "none": 0.1317,
+    "regex": 0.0196,
+    "tests": 0.1793
+   }
+  },
+  {
+   "commit": "f3ad810cba",
+   "fraction": {
+    "all": 0.3165,
+    "none": 0.1569,
+    "regex": 0.0686,
+    "tests": 0.2073
+   }
+  },
+  {
+   "commit": "be9aaefacd",
+   "fraction": {
+    "all": 0.2759,
+    "none": 0.0742,
+    "regex": 0.0056,
+    "tests": 0.1218
+   }
+  },
+  {
+   "commit": "a389fcfe38",
+   "fraction": {
+    "all": 0.2983,
+    "none": 0.1891,
+    "regex": 0.021,
+    "tests": 0.2437
+   }
+  },
+  {
+   "commit": "bdbf770493",
+   "fraction": {
+    "all": 0.2843,
+    "none": 0.1317,
+    "regex": 0.0196,
+    "tests": 0.1793
+   }
+  },
+  {
+   "commit": "594cf63e2b",
+   "fraction": {
+    "all": 0.2749,
+    "none": 0.0196,
+    "regex": 0.0112,
+    "tests": 0.0631
+   }
+  },
+  {
+   "commit": "bbb7150c3e",
+   "fraction": {
+    "all": 0.2833,
+    "none": 0.1304,
+    "regex": 0.0196,
+    "tests": 0.1781
+   }
+  },
+  {
+   "commit": "700061d415",
+   "fraction": {
+    "all": 0.2837,
+    "none": 0.1573,
+    "regex": 0.0337,
+    "tests": 0.2037
+   }
+  },
+  {
+   "commit": "02bea7e674",
+   "fraction": {
+    "all": 1.0,
+    "none": 1.0,
+    "regex": 0.0042,
+    "tests": 1.0
+   }
+  },
+  {
+   "commit": "a1aa4cb768",
+   "fraction": {
+    "all": 0.0,
+    "none": 0.0,
+    "regex": 0.0014,
+    "tests": 0.0
+   }
+  },
+  {
+   "commit": "911d81a8a3",
+   "fraction": {
+    "all": 0.2935,
+    "none": 0.0688,
+    "regex": 0.0604,
+    "tests": 0.111
+   }
+  },
+  {
+   "commit": "dfd64fd2c9",
+   "fraction": {
+    "all": 0.2827,
+    "none": 0.1308,
+    "regex": 0.0197,
+    "tests": 0.1786
+   }
+  },
+  {
+   "commit": "afe2474faf",
+   "fraction": {
+    "all": 0.2743,
+    "none": 0.0084,
+    "regex": 0.007,
+    "tests": 0.0492
+   }
+  },
+  {
+   "commit": "0df82c6a8f",
+   "fraction": {
+    "all": 0.301,
+    "none": 0.1519,
+    "regex": 0.0689,
+    "tests": 0.1997
+   }
+  },
+  {
+   "commit": "b481c9d254",
+   "fraction": {
+    "all": 0.2743,
+    "none": 0.0197,
+    "regex": 0.0113,
+    "tests": 0.0633
+   }
+  },
+  {
+   "commit": "b5458a2a59",
+   "fraction": {
+    "all": 0.2743,
+    "none": 0.0084,
+    "regex": 0.007,
+    "tests": 0.0492
+   }
+  },
+  {
+   "commit": "5d80a454ac",
+   "fraction": {
+    "all": 0.2743,
+    "none": 0.0084,
+    "regex": 0.007,
+    "tests": 0.0492
+   }
+  },
+  {
+   "commit": "c51e6fe2b1",
+   "fraction": {
+    "all": 0.2732,
+    "none": 0.0183,
+    "regex": 0.0099,
+    "tests": 0.062
+   }
+  },
+  {
+   "commit": "ab9a913c04",
+   "fraction": {
+    "all": 0.2732,
+    "none": 0.0183,
+    "regex": 0.0099,
+    "tests": 0.062
+   }
+  },
+  {
+   "commit": "52dc43b1cb",
+   "fraction": {
+    "all": 0.2732,
+    "none": 0.0,
+    "regex": 0.0028,
+    "tests": 0.0
+   }
+  },
+  {
+   "commit": "29f9427f80",
+   "fraction": {
+    "all": 0.3183,
+    "none": 0.1732,
+    "regex": 0.093,
+    "tests": 0.2197
+   }
+  },
+  {
+   "commit": "48477fa7e2",
+   "fraction": {
+    "all": 0.2677,
+    "none": 0.0071,
+    "regex": 0.0071,
+    "tests": 0.0482
+   }
+  },
+  {
+   "commit": "5d1ced758c",
+   "fraction": {
+    "all": 0.2677,
+    "none": 0.017,
+    "regex": 0.0099,
+    "tests": 0.0609
+   }
+  },
+  {
+   "commit": "b8d2ac5bda",
+   "fraction": {
+    "all": 0.2677,
+    "none": 0.0071,
+    "regex": 0.0071,
+    "tests": 0.0482
+   }
+  },
+  {
+   "commit": "28de671e1b",
+   "fraction": {
+    "all": 0.2762,
+    "none": 0.1204,
+    "regex": 0.0198,
+    "tests": 0.1671
+   }
+  },
+  {
+   "commit": "436e28de66",
+   "fraction": {
+    "all": 0.296,
+    "none": 0.1459,
+    "regex": 0.0652,
+    "tests": 0.1926
+   }
+  },
+  {
+   "commit": "7835c3363d",
+   "fraction": {
+    "all": 0.296,
+    "none": 0.1459,
+    "regex": 0.0652,
+    "tests": 0.1926
+   }
+  },
+  {
+   "commit": "613883d477",
+   "fraction": {
+    "all": 0.2677,
+    "none": 0.153,
+    "regex": 0.0297,
+    "tests": 0.2082
+   }
+  },
+  {
+   "commit": "ec2b66683e",
+   "fraction": {
+    "all": 0.2663,
+    "none": 0.0184,
+    "regex": 0.0113,
+    "tests": 0.0623
+   }
+  },
+  {
+   "commit": "5823663825",
+   "fraction": {
+    "all": 0.2946,
+    "none": 0.1459,
+    "regex": 0.0652,
+    "tests": 0.1926
+   }
+  },
+  {
+   "commit": "4791ffc87a",
+   "fraction": {
+    "all": 1.0,
+    "none": 1.0,
+    "regex": 0.0014,
+    "tests": 1.0
+   }
+  },
+  {
+   "commit": "94c962f5fb",
+   "fraction": {
+    "all": 1.0,
+    "none": 1.0,
+    "regex": 0.1113,
+    "tests": 1.0
+   }
+  },
+  {
+   "commit": "858873fe09",
+   "fraction": {
+    "all": 0.2939,
+    "none": 0.1469,
+    "regex": 0.0656,
+    "tests": 0.194
+   }
+  },
+  {
+   "commit": "36b0a1952b",
+   "fraction": {
+    "all": 0.2929,
+    "none": 0.17,
+    "regex": 0.0771,
+    "tests": 0.2157
+   }
+  },
+  {
+   "commit": "4ad53b4cb4",
+   "fraction": {
+    "all": 0.0014,
+    "none": 0.0,
+    "regex": 0.0029,
+    "tests": 0.0014
+   }
+  },
+  {
+   "commit": "b666a896d5",
+   "fraction": {
+    "all": 0.2933,
+    "none": 0.1459,
+    "regex": 0.0644,
+    "tests": 0.1931
+   }
+  },
+  {
+   "commit": "f2b1f93689",
+   "fraction": {
+    "all": 0.2933,
+    "none": 0.1459,
+    "regex": 0.0644,
+    "tests": 0.1931
+   }
+  },
+  {
+   "commit": "2083857276",
+   "fraction": {
+    "all": 0.3119,
+    "none": 0.1688,
+    "regex": 0.0901,
+    "tests": 0.216
+   }
+  },
+  {
+   "commit": "c10a9752c9",
+   "fraction": {
+    "all": 0.2626,
+    "none": 0.0072,
+    "regex": 0.0072,
+    "tests": 0.0488
+   }
+  },
+  {
+   "commit": "691f0e93c7",
+   "fraction": {
+    "all": 0.3099,
+    "none": 0.2037,
+    "regex": 0.1004,
+    "tests": 0.2769
+   }
+  },
+  {
+   "commit": "f868d85e69",
+   "fraction": {
+    "all": 0.2615,
+    "none": 0.0029,
+    "regex": 0.0129,
+    "tests": 0.0115
+   }
+  },
+  {
+   "commit": "93458a09d2",
+   "fraction": {
+    "all": 0.3089,
+    "none": 0.1681,
+    "regex": 0.0905,
+    "tests": 0.2155
+   }
+  },
+  {
+   "commit": "e8f48334be",
+   "fraction": {
+    "all": 0.2899,
+    "none": 0.1464,
+    "regex": 0.0652,
+    "tests": 0.1928
+   }
+  },
+  {
+   "commit": "b29772d33f",
+   "fraction": {
+    "all": 0.2583,
+    "none": 0.0058,
+    "regex": 0.0029,
+    "tests": 0.0537
+   }
+  },
+  {
+   "commit": "d6ba1c5d28",
+   "fraction": {
+    "all": 1.0,
+    "none": 1.0,
+    "regex": 0.0058,
+    "tests": 1.0
+   }
+  },
+  {
+   "commit": "5f76f649d0",
+   "fraction": {
+    "all": 0.2818,
+    "none": 0.1401,
+    "regex": 0.0642,
+    "tests": 0.1854
+   }
+  },
+  {
+   "commit": "30462eacc2",
+   "fraction": {
+    "all": 0.2861,
+    "none": 0.181,
+    "regex": 0.0803,
+    "tests": 0.2555
+   }
+  },
+  {
+   "commit": "cf60a200c8",
+   "fraction": {
+    "all": 0.3016,
+    "none": 0.1654,
+    "regex": 0.0922,
+    "tests": 0.2108
+   }
+  },
+  {
+   "commit": "0bdf3e4ee8",
+   "fraction": {
+    "all": 0.3123,
+    "none": 0.0894,
+    "regex": 0.0117,
+    "tests": 0.1525
+   }
+  },
+  {
+   "commit": "de4fd39f2e",
+   "fraction": {
+    "all": 0.3416,
+    "none": 0.0367,
+    "regex": 0.0015,
+    "tests": 0.1114
+   }
+  },
+  {
+   "commit": "bea4bdc0a5",
+   "fraction": {
+    "all": 0.2977,
+    "none": 0.1613,
+    "regex": 0.0909,
+    "tests": 0.2067
+   }
+  },
+  {
+   "commit": "230ff0c0b5",
+   "fraction": {
+    "all": 0.3416,
+    "none": 0.0367,
+    "regex": 0.0909,
+    "tests": 0.1114
+   }
+  },
+  {
+   "commit": "83ce489cee",
+   "fraction": {
+    "all": 0.3407,
+    "none": 0.0382,
+    "regex": 0.091,
+    "tests": 0.1131
+   }
+  },
+  {
+   "commit": "0d98d7f067",
+   "fraction": {
+    "all": 0.2599,
+    "none": 0.1145,
+    "regex": 0.0191,
+    "tests": 0.1601
+   }
+  },
+  {
+   "commit": "debcaaf5af",
+   "fraction": {
+    "all": 0.2981,
+    "none": 0.185,
+    "regex": 0.1043,
+    "tests": 0.2276
+   }
+  },
+  {
+   "commit": "fac591dedf",
+   "fraction": {
+    "all": 1.0,
+    "none": 1.0,
+    "regex": 0.0029,
+    "tests": 1.0
+   }
+  },
+  {
+   "commit": "86a94f9753",
+   "fraction": {
+    "all": 0.324,
+    "none": 0.2209,
+    "regex": 0.0221,
+    "tests": 0.2784
+   }
+  },
+  {
+   "commit": "e06d997b9b",
+   "fraction": {
+    "all": 0.2577,
+    "none": 0.1134,
+    "regex": 0.0191,
+    "tests": 0.1591
+   }
+  },
+  {
+   "commit": "d5e289abaf",
+   "fraction": {
+    "all": 0.2773,
+    "none": 0.1372,
+    "regex": 0.0649,
+    "tests": 0.1829
+   }
+  },
+  {
+   "commit": "5621ae8492",
+   "fraction": {
+    "all": 0.2496,
+    "none": 0.0133,
+    "regex": 0.0015,
+    "tests": 0.0591
+   }
+  },
+  {
+   "commit": "6f199556cb",
+   "fraction": {
+    "all": 1.0,
+    "none": 1.0,
+    "regex": 0.1344,
+    "tests": 1.0
+   }
+  },
+  {
+   "commit": "8a20f40e67",
+   "fraction": {
+    "all": 0.0473,
+    "none": 0.0473,
+    "regex": 0.0487,
+    "tests": 0.0473
+   }
+  },
+  {
+   "commit": "e507a567b1",
+   "fraction": {
+    "all": 0.2762,
+    "none": 0.161,
+    "regex": 0.0783,
+    "tests": 0.2053
+   }
+  },
+  {
+   "commit": "6d301755be",
+   "fraction": {
+    "all": 0.2954,
+    "none": 0.1595,
+    "regex": 0.0916,
+    "tests": 0.2053
+   }
+  },
+  {
+   "commit": "a71831bcca",
+   "fraction": {
+    "all": 0.2762,
+    "none": 0.1359,
+    "regex": 0.065,
+    "tests": 0.1817
+   }
+  },
+  {
+   "commit": "a24eea815c",
+   "fraction": {
+    "all": 0.2574,
+    "none": 0.1124,
+    "regex": 0.0192,
+    "tests": 0.1583
+   }
+  },
+  {
+   "commit": "97cb0067e3",
+   "fraction": {
+    "all": 0.2756,
+    "none": 0.1363,
+    "regex": 0.0652,
+    "tests": 0.1822
+   }
+  },
+  {
+   "commit": "edd65fbda3",
+   "fraction": {
+    "all": 1.0,
+    "none": 1.0,
+    "regex": 0.0475,
+    "tests": 1.0
+   }
+  },
+  {
+   "commit": "8607558404",
+   "fraction": {
+    "all": 0.2734,
+    "none": 0.1352,
+    "regex": 0.0639,
+    "tests": 0.1813
+   }
+  },
+  {
+   "commit": "9f22a1b275",
+   "fraction": {
+    "all": 0.2452,
+    "none": 0.1308,
+    "regex": 0.0193,
+    "tests": 0.1753
+   }
+  },
+  {
+   "commit": "5d3eca7758",
+   "fraction": {
+    "all": 0.2734,
+    "none": 0.1352,
+    "regex": 0.0639,
+    "tests": 0.1813
+   }
+  },
+  {
+   "commit": "6cfa8fdeb3",
+   "fraction": {
+    "all": 0.2927,
+    "none": 0.159,
+    "regex": 0.0906,
+    "tests": 0.2051
+   }
+  },
+  {
+   "commit": "6763ef7bf3",
+   "fraction": {
+    "all": 1.0,
+    "none": 1.0,
+    "regex": 0.2292,
+    "tests": 1.0
+   }
+  },
+  {
+   "commit": "84323fb88b",
+   "fraction": {
+    "all": 0.2932,
+    "none": 0.1592,
+    "regex": 0.0908,
+    "tests": 0.2054
+   }
+  },
+  {
+   "commit": "5c95a0913f",
+   "fraction": {
+    "all": 0.2455,
+    "none": 0.0967,
+    "regex": 0.0149,
+    "tests": 0.1682
+   }
+  },
+  {
+   "commit": "096c389d5a",
+   "fraction": {
+    "all": 0.2455,
+    "none": 0.0521,
+    "regex": 0.0089,
+    "tests": 0.0982
+   }
+  },
+  {
+   "commit": "f222265bcb",
+   "fraction": {
+    "all": 0.3333,
+    "none": 0.0327,
+    "regex": 0.0015,
+    "tests": 0.1057
+   }
+  },
+  {
+   "commit": "5d3c4563be",
+   "fraction": {
+    "all": 0.3776,
+    "none": 0.1851,
+    "regex": 0.0731,
+    "tests": 0.309
+   }
+  },
+  {
+   "commit": "61c2b2a5c7",
+   "fraction": {
+    "all": 1.0,
+    "none": 1.0,
+    "regex": 0.0776,
+    "tests": 1.0
+   }
+  },
+  {
+   "commit": "91ca9ad2aa",
+   "fraction": {
+    "all": 0.2746,
+    "none": 0.1358,
+    "regex": 0.0642,
+    "tests": 0.1821
+   }
+  },
+  {
+   "commit": "8c1819b627",
+   "fraction": {
+    "all": 0.2526,
+    "none": 0.1046,
+    "regex": 0.0194,
+    "tests": 0.148
+   }
+  },
+  {
+   "commit": "167fdb404d",
+   "fraction": {
+    "all": 0.2765,
+    "none": 0.1809,
+    "regex": 0.0912,
+    "tests": 0.2496
+   }
+  },
+  {
+   "commit": "18fdebb54b",
+   "fraction": {
+    "all": 0.2436,
+    "none": 0.0404,
+    "regex": 0.0075,
+    "tests": 0.0837
+   }
+  },
+  {
+   "commit": "1b22dbb2f1",
+   "fraction": {
+    "all": 0.2904,
+    "none": 0.1976,
+    "regex": 0.1123,
+    "tests": 0.262
+   }
+  },
+  {
+   "commit": "ca4ac3a7a5",
+   "fraction": {
+    "all": 1.0,
+    "none": 1.0,
+    "regex": 0.0135,
+    "tests": 1.0
+   }
+  },
+  {
+   "commit": "ba878412ab",
+   "fraction": {
+    "all": 0.2913,
+    "none": 0.1547,
+    "regex": 0.0901,
+    "tests": 0.1982
+   }
+  },
+  {
+   "commit": "76dbb59a39",
+   "fraction": {
+    "all": 0.3053,
+    "none": 0.2361,
+    "regex": 0.1188,
+    "tests": 0.3008
+   }
+  },
+  {
+   "commit": "484c5a44de",
+   "fraction": {
+    "all": 1.0,
+    "none": 1.0,
+    "regex": 0.0964,
+    "tests": 1.0
+   }
+  },
+  {
+   "commit": "a77951a0c6",
+   "fraction": {
+    "all": 0.2413,
+    "none": 0.1267,
+    "regex": 0.0226,
+    "tests": 0.1704
+   }
+  },
+  {
+   "commit": "86c55db0fe",
+   "fraction": {
+    "all": 0.27,
+    "none": 0.1689,
+    "regex": 0.0739,
+    "tests": 0.2368
+   }
+  },
+  {
+   "commit": "44ba4690e9",
+   "fraction": {
+    "all": 0.4268,
+    "none": 0.3318,
+    "regex": 0.0015,
+    "tests": 0.4118
+   }
+  },
+  {
+   "commit": "064bd53e78",
+   "fraction": {
+    "all": 0.2971,
+    "none": 0.2293,
+    "regex": 0.1086,
+    "tests": 0.2926
+   }
+  },
+  {
+   "commit": "a44f3f78cd",
+   "fraction": {
+    "all": 0.2961,
+    "none": 0.1798,
+    "regex": 0.1103,
+    "tests": 0.2538
+   }
+  },
+  {
+   "commit": "7a79b2c85f",
+   "fraction": {
+    "all": 1.0,
+    "none": 1.0,
+    "regex": 0.0938,
+    "tests": 1.0
+   }
+  },
+  {
+   "commit": "f88c8bf75a",
+   "fraction": {
+    "all": 1.0,
+    "none": 1.0,
+    "regex": 0.0741,
+    "tests": 1.0
+   }
+  },
+  {
+   "commit": "6fea98bb6e",
+   "fraction": {
+    "all": 1.0,
+    "none": 1.0,
+    "regex": 0.1261,
+    "tests": 1.0
+   }
+  },
+  {
+   "commit": "120a97aa5c",
+   "fraction": {
+    "all": 0.2705,
+    "none": 0.1322,
+    "regex": 0.0638,
+    "tests": 0.1763
+   }
+  },
+  {
+   "commit": "95e251d2fe",
+   "fraction": {
+    "all": 0.2416,
+    "none": 0.1444,
+    "regex": 0.0319,
+    "tests": 0.2097
+   }
+  },
+  {
+   "commit": "48f896f3cc",
+   "fraction": {
+    "all": 0.2903,
+    "none": 0.1976,
+    "regex": 0.1125,
+    "tests": 0.2614
+   }
+  },
+  {
+   "commit": "dbb40bf034",
+   "fraction": {
+    "all": 0.312,
+    "none": 0.1629,
+    "regex": 0.105,
+    "tests": 0.2237
+   }
+  },
+  {
+   "commit": "32aa74d416",
+   "fraction": {
+    "all": 0.439,
+    "none": 0.3079,
+    "regex": 0.1402,
+    "tests": 0.4101
+   }
+  },
+  {
+   "commit": "bee899e8ae",
+   "fraction": {
+    "all": 0.2896,
+    "none": 0.1799,
+    "regex": 0.1021,
+    "tests": 0.2226
+   }
+  },
+  {
+   "commit": "d1eb7982b0",
+   "fraction": {
+    "all": 0.284,
+    "none": 0.1985,
+    "regex": 0.1069,
+    "tests": 0.258
+   }
+  },
+  {
+   "commit": "4c2c6d8de1",
+   "fraction": {
+    "all": 0.4855,
+    "none": 0.3568,
+    "regex": 0.1715,
+    "tests": 0.4609
+   }
+  },
+  {
+   "commit": "a873a14543",
+   "fraction": {
+    "all": 0.268,
+    "none": 0.1317,
+    "regex": 0.0628,
+    "tests": 0.1761
+   }
+  },
+  {
+   "commit": "707dded2e3",
+   "fraction": {
+    "all": 0.3354,
+    "none": 0.1363,
+    "regex": 0.0521,
+    "tests": 0.2052
+   }
+  },
+  {
+   "commit": "190cd306c3",
+   "fraction": {
+    "all": 0.2389,
+    "none": 0.0015,
+    "regex": 0.0015,
+    "tests": 0.0015
+   }
+  },
+  {
+   "commit": "421d9e6221",
+   "fraction": {
+    "all": 0.3451,
+    "none": 0.2301,
+    "regex": 0.1411,
+    "tests": 0.2853
+   }
+  },
+  {
+   "commit": "7efc2df325",
+   "fraction": {
+    "all": 0.2669,
+    "none": 0.1549,
+    "regex": 0.0721,
+    "tests": 0.1994
+   }
+  },
+  {
+   "commit": "1b431e32a5",
+   "fraction": {
+    "all": 0.2377,
+    "none": 0.0015,
+    "regex": 0.0015,
+    "tests": 0.046
+   }
+  },
+  {
+   "commit": "bb83e9a5b2",
+   "fraction": {
+    "all": 0.2577,
+    "none": 0.1457,
+    "regex": 0.0598,
+    "tests": 0.1902
+   }
+  },
+  {
+   "commit": "a8569bdf1a",
+   "fraction": {
+    "all": 0.2669,
+    "none": 0.1549,
+    "regex": 0.0721,
+    "tests": 0.1994
+   }
+  },
+  {
+   "commit": "0f2d6e1d61",
+   "fraction": {
+    "all": 0.2366,
+    "none": 0.0922,
+    "regex": 0.0123,
+    "tests": 0.1613
+   }
+  },
+  {
+   "commit": "b2eace5866",
+   "fraction": {
+    "all": 0.7708,
+    "none": 0.7277,
+    "regex": 0.3923,
+    "tests": 0.7708
+   }
+  },
+  {
+   "commit": "a2de8e6afc",
+   "fraction": {
+    "all": 0.2446,
+    "none": 0.1062,
+    "regex": 0.0185,
+    "tests": 0.1492
+   }
+  },
+  {
+   "commit": "0265d3be44",
+   "fraction": {
+    "all": 0.733,
+    "none": 0.6852,
+    "regex": 0.0031,
+    "tests": 0.733
+   }
+  },
+  {
+   "commit": "fb163d5b5c",
+   "fraction": {
+    "all": 0.2361,
+    "none": 0.1296,
+    "regex": 0.0216,
+    "tests": 0.1713
+   }
+  },
+  {
+   "commit": "a9887eefc5",
+   "fraction": {
+    "all": 0.7357,
+    "none": 0.6878,
+    "regex": 0.0835,
+    "tests": 0.7357
+   }
+  },
+  {
+   "commit": "02e236bcfd",
+   "fraction": {
+    "all": 0.2349,
+    "none": 0.1236,
+    "regex": 0.0155,
+    "tests": 0.1654
+   }
+  },
+  {
+   "commit": "0fcfb3c720",
+   "fraction": {
+    "all": 0.2349,
+    "none": 0.1236,
+    "regex": 0.0155,
+    "tests": 0.1654
+   }
+  },
+  {
+   "commit": "375f919114",
+   "fraction": {
+    "all": 0.7326,
+    "none": 0.6847,
+    "regex": 0.0696,
+    "tests": 0.7326
+   }
+  },
+  {
+   "commit": "2e89c1a689",
+   "fraction": {
+    "all": 0.2643,
+    "none": 0.1329,
+    "regex": 0.0634,
+    "tests": 0.1762
+   }
+  },
+  {
+   "commit": "2f9ca526a9",
+   "fraction": {
+    "all": 0.2442,
+    "none": 0.1329,
+    "regex": 0.0325,
+    "tests": 0.1747
+   }
+  },
+  {
+   "commit": "b1bf4774da",
+   "fraction": {
+    "all": 0.255,
+    "none": 0.1468,
+    "regex": 0.0603,
+    "tests": 0.1886
+   }
+  },
+  {
+   "commit": "0b9e654028",
+   "fraction": {
+    "all": 0.2442,
+    "none": 0.1329,
+    "regex": 0.0294,
+    "tests": 0.1747
+   }
+  },
+  {
+   "commit": "1b0aa1d65d",
+   "fraction": {
+    "all": 0.2349,
+    "none": 0.0015,
+    "regex": 0.0015,
+    "tests": 0.0464
+   }
+  },
+  {
+   "commit": "84c91fa5dd",
+   "fraction": {
+    "all": 0.2442,
+    "none": 0.1329,
+    "regex": 0.0294,
+    "tests": 0.1747
+   }
+  },
+  {
+   "commit": "5555970ebb",
+   "fraction": {
+    "all": 0.2349,
+    "none": 0.0015,
+    "regex": 0.0015,
+    "tests": 0.0464
+   }
+  },
+  {
+   "commit": "42a65a5ad6",
+   "fraction": {
+    "all": 0.2442,
+    "none": 0.1329,
+    "regex": 0.0294,
+    "tests": 0.1747
+   }
+  },
+  {
+   "commit": "05318191d6",
+   "fraction": {
+    "all": 0.2349,
+    "none": 0.0015,
+    "regex": 0.0015,
+    "tests": 0.0464
+   }
+  },
+  {
+   "commit": "7cf7e00ec7",
+   "fraction": {
+    "all": 0.2349,
+    "none": 0.0402,
+    "regex": 0.0062,
+    "tests": 0.085
+   }
+  },
+  {
+   "commit": "3193bf44d4",
+   "fraction": {
+    "all": 0.2442,
+    "none": 0.1329,
+    "regex": 0.0294,
+    "tests": 0.1747
+   }
+  },
+  {
+   "commit": "e33040a8df",
+   "fraction": {
+    "all": 0.2349,
+    "none": 0.0402,
+    "regex": 0.0077,
+    "tests": 0.085
+   }
+  },
+  {
+   "commit": "8318564440",
+   "fraction": {
+    "all": 0.3127,
+    "none": 0.195,
+    "regex": 0.1486,
+    "tests": 0.2508
+   }
+  },
+  {
+   "commit": "c00cef8528",
+   "fraction": {
+    "all": 0.2632,
+    "none": 0.1316,
+    "regex": 0.0619,
+    "tests": 0.1749
+   }
+  },
+  {
+   "commit": "1e09f73fb3",
+   "fraction": {
+    "all": 0.308,
+    "none": 0.031,
+    "regex": 0.0882,
+    "tests": 0.1053
+   }
+  },
+  {
+   "commit": "ef25a24eae",
+   "fraction": {
+    "all": 0.2632,
+    "none": 0.1316,
+    "regex": 0.0619,
+    "tests": 0.1749
+   }
+  },
+  {
+   "commit": "4a9b9c1ee7",
+   "fraction": {
+    "all": 0.3178,
+    "none": 0.0558,
+    "regex": 0.0868,
+    "tests": 0.1705
+   }
+  },
+  {
+   "commit": "afaa89b9cb",
+   "fraction": {
+    "all": 0.3364,
+    "none": 0.1969,
+    "regex": 0.0791,
+    "tests": 0.3023
+   }
+  },
+  {
+   "commit": "650adf9e47",
+   "fraction": {
+    "all": 0.2341,
+    "none": 0.0388,
+    "regex": 0.0062,
+    "tests": 0.0837
+   }
+  },
+  {
+   "commit": "5f771a265b",
+   "fraction": {
+    "all": 0.2837,
+    "none": 0.1783,
+    "regex": 0.1008,
+    "tests": 0.2186
+   }
+  },
+  {
+   "commit": "db4617f9ab",
+   "fraction": {
+    "all": 0.7294,
+    "none": 0.6812,
+    "regex": 0.1571,
+    "tests": 0.7294
+   }
+  },
+  {
+   "commit": "309522a75a",
+   "fraction": {
+    "all": 0.2659,
+    "none": 0.1337,
+    "regex": 0.0638,
+    "tests": 0.1773
+   }
+  },
+  {
+   "commit": "10fc612b22",
+   "fraction": {
+    "all": 0.2659,
+    "none": 0.1586,
+    "regex": 0.0684,
+    "tests": 0.1991
+   }
+  },
+  {
+   "commit": "7f95ee623c",
+   "fraction": {
+    "all": 0.2644,
+    "none": 0.1742,
+    "regex": 0.0824,
+    "tests": 0.2364
+   }
+  },
+  {
+   "commit": "6eb6343a74",
+   "fraction": {
+    "all": 0.2644,
+    "none": 0.1322,
+    "regex": 0.0622,
+    "tests": 0.1757
+   }
+  },
+  {
+   "commit": "184710233d",
+   "fraction": {
+    "all": 0.2352,
+    "none": 0.0016,
+    "regex": 0.0016,
+    "tests": 0.0452
+   }
+  },
+  {
+   "commit": "3f1e49206e",
+   "fraction": {
+    "all": 0.2741,
+    "none": 0.1651,
+    "regex": 0.081,
+    "tests": 0.2072
+   }
+  },
+  {
+   "commit": "d86eb2c680",
+   "fraction": {
+    "all": 0.2846,
+    "none": 0.1918,
+    "regex": 0.1038,
+    "tests": 0.2547
+   }
+  },
+  {
+   "commit": "7fc530fc01",
+   "fraction": {
+    "all": 0.3323,
+    "none": 0.1906,
+    "regex": 0.0724,
+    "tests": 0.2976
+   }
+  },
+  {
+   "commit": "2c2c6f8e03",
+   "fraction": {
+    "all": 0.788,
+    "none": 0.7405,
+    "regex": 0.2389,
+    "tests": 0.788
+   }
+  },
+  {
+   "commit": "dd743f3396",
+   "fraction": {
+    "all": 0.2358,
+    "none": 0.0016,
+    "regex": 0.0016,
+    "tests": 0.0475
+   }
+  },
+  {
+   "commit": "f272f27fab",
+   "fraction": {
+    "all": 0.2916,
+    "none": 0.1759,
+    "regex": 0.0761,
+    "tests": 0.2472
+   }
+  },
+  {
+   "commit": "2824a139c7",
+   "fraction": {
+    "all": 0.2846,
+    "none": 0.1622,
+    "regex": 0.1192,
+    "tests": 0.2035
+   }
+  },
+  {
+   "commit": "2ac5e37b58",
+   "fraction": {
+    "all": 0.2321,
+    "none": 0.0382,
+    "regex": 0.0048,
+    "tests": 0.0843
+   }
+  },
+  {
+   "commit": "556c49d72b",
+   "fraction": {
+    "all": 0.4274,
+    "none": 0.327,
+    "regex": 0.1435,
+    "tests": 0.4258
+   }
+  },
+  {
+   "commit": "b0fe3f3704",
+   "fraction": {
+    "all": 0.3936,
+    "none": 0.2832,
+    "regex": 0.1808,
+    "tests": 0.3824
+   }
+  },
+  {
+   "commit": "b282d31b87",
+   "fraction": {
+    "all": 0.2512,
+    "none": 0.048,
+    "regex": 0.048,
+    "tests": 0.0944
+   }
+  },
+  {
+   "commit": "3ced892e27",
+   "fraction": {
+    "all": 0.726,
+    "none": 0.6763,
+    "regex": 0.1651,
+    "tests": 0.726
+   }
+  },
+  {
+   "commit": "edf85ae02d",
+   "fraction": {
+    "all": 0.2596,
+    "none": 0.1538,
+    "regex": 0.0721,
+    "tests": 0.1971
+   }
+  },
+  {
+   "commit": "436a695ee1",
+   "fraction": {
+    "all": 0.2388,
+    "none": 0.0545,
+    "regex": 0.0176,
+    "tests": 0.101
+   }
+  },
+  {
+   "commit": "8b5605d7cf",
+   "fraction": {
+    "all": 0.25,
+    "none": 0.1442,
+    "regex": 0.0593,
+    "tests": 0.1875
+   }
+  },
+  {
+   "commit": "d021d01126",
+   "fraction": {
+    "all": 0.2292,
+    "none": 0.0016,
+    "regex": 0.0016,
+    "tests": 0.0481
+   }
+  },
+  {
+   "commit": "7dd4d9bd18",
+   "fraction": {
+    "all": 0.2804,
+    "none": 0.1122,
+    "regex": 0.0897,
+    "tests": 0.1587
+   }
+  }
+ ],
+ "nightly_events": 0,
+ "nightly_missed": [],
+ "prereg": "ae24543896da5e468581886380cb19eb2c6f3387",
+ "regex_retired_by_rule": true,
+ "selector_version": "test-select-2",
+ "shipped_n": 295,
+ "shipped_recall": 0.9661016949152542,
+ "shipped_union_hits": 285,
+ "start": "e9d17888cab02f72436ef5384cd91b53e3fa5fbb"
+}

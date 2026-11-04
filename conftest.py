@@ -38,6 +38,7 @@ from __future__ import annotations
 
 import os
 import sys
+import time
 
 import pytest
 
@@ -180,13 +181,37 @@ for _k in [k for k in os.environ if k not in _git_env.scrubbed(os.environ)]:
     os.environ.pop(_k, None)
 
 _REPO_WATCH: dict = {}
+#: F139 / CL-554: the controller's per-test timing (`governance/test_durations.py`).
+#: Under xdist the reports reach the controller interleaved, summed by node id.
+_DURATIONS: dict = {}
 
 
 def pytest_sessionstart(session):
     if hasattr(session.config, "workerinput"):          # an xdist worker: the controller watches
         return
-    from adaptive_apex.governance import repo_watch
+    from adaptive_apex.governance import repo_watch, test_durations
     _REPO_WATCH.update(repo_watch.start("pytest"))
+    _DURATIONS.update(collector=test_durations.Collector(), t0=time.time(),
+                      workers=session.config.getoption("numprocesses", None))
+
+
+def pytest_runtest_logreport(report):
+    c = _DURATIONS.get("collector")
+    if c is not None:
+        c.add(report.nodeid, report.duration)
+
+
+def _write_durations() -> None:
+    """Never raises, and a session that ran no test writes no row."""
+    c = _DURATIONS.get("collector")
+    if c is None or not c.seconds:
+        return
+    from adaptive_apex.governance import test_durations
+    now = time.time()
+    test_durations.write(c.row(t=now, wall_s=now - _DURATIONS["t0"],
+                               commit=test_durations.head_commit(),
+                               workers=_DURATIONS.get("workers"),
+                               lane=os.environ.get("AMOS_SUITE_LANE")))
 
 
 def pytest_sessionfinish(session, exitstatus):
@@ -195,6 +220,7 @@ def pytest_sessionfinish(session, exitstatus):
         return
     from adaptive_apex.governance import repo_watch
     repo_watch.finish(_REPO_WATCH)
+    _write_durations()
 
 
 # ============================================================================

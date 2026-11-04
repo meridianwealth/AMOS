@@ -1,0 +1,30 @@
+{
+ "arm": "tests",
+ "data_misses": {
+  "tests/test_closure_chain.py": [
+   "amos_health_checker_v10.yaml",
+   "amos_health_checker_v6_review.yaml",
+   "amos_health_checker_v7.yaml",
+   "amos_health_checker_v8.yaml"
+  ],
+  "tests/test_environment_pins.py": [
+   "requirements-dev.txt"
+  ],
+  "tests/test_f53_milestone_score.py": [
+   "artifacts/gate/m14_gate_run_2026-08-08.json"
+  ]
+ },
+ "n": 60,
+ "python_misses": {
+  "tests/test_health_benchmark.py": [
+   "adaptive_apex/governance/id_registry.py"
+  ],
+  "tests/test_health_monitors.py": [
+   "adaptive_apex/health/checkers/__init__.py"
+  ]
+ },
+ "ran": 60,
+ "seed": 554,
+ "tests_with_data_miss": 3,
+ "tests_with_python_miss": 2
+}

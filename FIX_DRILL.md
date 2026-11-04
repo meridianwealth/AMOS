@@ -35,7 +35,7 @@ verifies afterwards and reopens anything that does not hold. See step 22.)*
 | 15 | **TRIANGULATE** — where the three legs agree and, above all, where they DISAGREE | the note's `**Agreement:**` line ⛔ |
 | 16 | **BLIND READ** — on the top quarter of the queue, and on every row while `HC.fixloop.drift` is AMBER, a different session reads `fix_loop.py pack ROW` (it carries no diagnosis) and names the gap from one assigned perspective — `consumer`, `store` or `ruling`; a disagreement takes a second reader; two disagreements send the row to the sitting | `fix_loop.py read ROW --reader ID --perspective P --klass K.. --locus PATH --gap TEXT` (the reader's verb) ⛔ |
 | 17 | **BUILD THE GAP, NOT THE CHECK** (R3) — state what the mechanism does that the check does not require | the change |
-| 18 | **PROVE** — `fix_loop.py prove ROW --plant N --twin N --note research/R-…md` RUNS both tests; `scripts/fix_blast.py` (nothing else moved); the FULL suite, collected and passed recorded before and after | ⛔ refuses without 4, 11, a conforming note (2,4,5,6,7,9,10,13,15) and — where required — an agreeing blind read |
+| 18 | **PROVE** — `fix_loop.py prove ROW --plant N --twin N --note research/R-…md` RUNS both tests; `scripts/fix_blast.py` (nothing else moved); ~~the FULL suite, collected and passed recorded before and after~~ *(struck 2026-11-04, CL-554, Hussain's "yes" to `research/R-SUITE-TIME-modular-tests-one-runner.md` §4:)* the CLOSURE SET of `tools/suite_time.py` `select --base <your base> --run`, collected and passed recorded before and after, with the selector's version. The full suite is the nightly promotion's, on the committed head, and a failure there is attributed by ARCH-06 §28.D. You may still run the full suite; the drill no longer owes it | ⛔ refuses without 4, 11, a conforming note (2,4,5,6,7,9,10,13,15) and — where required — an agreeing blind read |
 | 19 | **RECORD** — an addendum with `RULINGS:` and `FILES.` seams, `tools/verify_citations.py` PASS, the register row's cells, `tools/register_order.py --write` | the addendum |
 | 20 | **COMMIT** — ~~explicit paths; the ledger staged WHOLE after proving the disk is a line superset of HEAD (CL-103); every check INSIDE the `&&` before `git commit` (a `grep -c` cannot be a gate: it exits 1 on zero)~~ *(struck 2026-10-09, ruling 3 under addendum 665:)* ONLY through `tools/safe_commit.py --session ID -F MSG <explicit paths>`, having claimed at build start with `tools/fold_claim.py claim`; a HEAD-plus-mine `--blob PATH=FILE --base SHA` for a file a peer also has uncommitted lines in; the ledger by naming `MILESTONE_LEDGER.md` with `--mine N` (the stager's CL-103 proof runs on the exact bytes committed). Never a plain `git commit`: `HC.governance.commit_route` names every commit without the route's trailer | the commit, carrying `Commit-Route: safe_commit` |
 | 21 | **LINK** | `fix_loop.py record ROW --commit SHA --addendum N` ⛔ (git must know the commit) |
@@ -75,7 +75,7 @@ build does with what it finds and does not finish.** Applies at steps 19 and
    needs; (b) the act is in none of the eight HALT classes of step 6, and an
    act you cannot classify is a HALT; (c) it changes no scenario, threshold,
    criterion or gate (R3); (d) it carries its own RED plant and GREEN twin and
-   runs in this build's `prove` and full suite; (e) it is still logged through
+   runs in this build's `prove` and closure set (step 18); (e) it is still logged through
    the fault door and marked FIXED in the same commit.
 2. **Everything else is a fault row, now,** through `tools/log_fault.py`. A
    leftover that needs Hussain is a row whose "Needs a ruling" cell says so —
@@ -129,8 +129,11 @@ session, by anyone.
    - **STILL OPEN IN THIS CLUSTER:** every row of the assigned cluster that
      is not folded, with its tag (`RULING CL-n`, `CL-n`, `LIMIT`), and every
      new fault row logged.
-   - **SUITE** — before and after, collected / passed / failed / skipped,
-     with any new failure named.
+   - **SUITE** — ~~before and after, collected / passed / failed / skipped,
+     with any new failure named.~~ *(struck 2026-11-04, CL-554, as step 18:)* the
+     closure set before and after, collected / passed / failed / skipped, with
+     any new failure named and the selector's version; and the newest nightly
+     promotion row by date and verdict, which is the one full-suite proof.
 3. **DONE means all of these hold:**
    - every row the session was assigned is folded;
    - `tools/fold_clusters.py --status` shows the cluster DONE, or names only

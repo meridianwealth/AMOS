@@ -220,17 +220,42 @@ def _own_head_copy(repo: Path, tf: str, text: str) -> Path:
     raise RuntimeError(f"no free HEAD-copy name for {tf}")
 
 
+#: F139 / CL-554: the close's parallel run. Chosen a priori: half the workers the
+#: nightly's full suite takes (`tools/release.py` SUITE_ARGV), because several
+#: closes run at once. A serial close is what made one take hours.
+CLOSE_WORKERS = 8
+#: Run only serially: what `tools/release.py` SUITE_ARGV deselects, for the same reason.
+SERIAL_ONLY = ("tests/test_l_metamorphic.py::test_same_inputs_build_byte_identical_l_except_seq",)
+
+
+def _parallel_args(tests: Sequence[str], workers: int) -> Optional[List[str]]:
+    """The xdist arguments, or None for a serial run. One file is not worth a
+    pool, and a run naming node ids is a re-run confirming reds, which stays serial
+    so that a red seen only under parallel load is cleared (the note's B5)."""
+    if workers <= 1 or len(tests) < 2 or any("::" in t for t in tests):
+        return None
+    out = ["-n", str(workers), "--dist", "worksteal"]
+    for node in SERIAL_ONLY:
+        if node.split("::")[0] in tests:
+            out += ["--deselect", node]
+    return out
+
+
 def run_pytest(tests: Sequence[str], repo: Path = REPO,
                rename: Optional[Dict[str, str]] = None,
-               env: Optional[Dict[str, str]] = None) -> Tuple[bool, str, List[str]]:
+               env: Optional[Dict[str, str]] = None,
+               workers: int = 0) -> Tuple[bool, str, List[str]]:
     """(passed, the summary line, the FAILED/ERROR node ids). `rename` maps a
     HEAD-copy path back to the file it stands for, so a node id names the real
     test. `env`, when given, is the run's whole environment (gate mode passes
-    one naming a committed vault copy)."""
+    one naming a committed vault copy). `workers` runs it under xdist (CL-554),
+    then any SERIAL_ONLY test it deselected, serially, on the same verdict."""
     # CL-340: -v prints each test's id BEFORE it runs, so a run that dies names
     # the test it died in; -rfE's summary lines are unchanged
+    par = _parallel_args(tests, workers)
+    tail_nodes = [n for n in SERIAL_ONLY if par and n.split("::")[0] in tests]
     r = subprocess.run([sys.executable, "-m", "pytest", "-v", "-rfE", "-p", "no:cacheprovider",
-                        *tests], cwd=str(repo), capture_output=True, text=True,
+                        *(par or []), *tests], cwd=str(repo), capture_output=True, text=True,
                        # CL-358: never a repository-locating git variable,
                        # inherited or given (the run is in a live worktree)
                        encoding="utf-8", errors="replace", env=git_env.scrubbed(env))
@@ -249,13 +274,19 @@ def run_pytest(tests: Sequence[str], repo: Path = REPO,
             failed.append(real(m.group(2)))
     if r.returncode != 0 and not failed and not _SUMMARY.search(tail):
         tail = _run_died(r.returncode, lines, r.stderr, real)
-    return r.returncode == 0, tail, failed
+    ok = r.returncode == 0
+    if tail_nodes:
+        ok2, tail2, failed2 = run_pytest(tail_nodes, repo, rename, env)
+        ok, tail, failed = ok and ok2, f"{tail}; then serially: {tail2}", failed + failed2
+    return ok, tail, failed
 
 
 #: a pytest summary line: what a run that ENDED prints last
 _SUMMARY = re.compile(r"\b\d+ (?:passed|failed|errors?|skipped|deselected|xfailed|xpassed|"
                       r"warnings?)\b|no tests ran|Interrupted")
 _TEST_LINE = re.compile(r"^(\S+::\S+)(?:\s+(PASSED|FAILED|ERROR|SKIPPED|XFAIL|XPASS)\b)?")
+#: CL-554: under xdist a line reads `[gw3] [ 12%] PASSED tests/x.py::y`
+_XDIST_LINE = re.compile(r"^\[gw\d+\](?: \[\s*\d+%\])? (PASSED|FAILED|ERROR|SKIPPED|XFAIL|XPASS) (\S+::\S+)")
 
 
 def _run_died(code: int, lines: List[str], stderr: str, real) -> str:
@@ -264,6 +295,10 @@ def _run_died(code: int, lines: List[str], stderr: str, real) -> str:
     the last test it started (or finished), and stderr's last lines."""
     where = "no test had started"
     for line in reversed(lines):
+        x = _XDIST_LINE.match(line.strip())
+        if x:
+            where = f"last test finished {real(x.group(2))} ({x.group(1)}) on one worker of a parallel run"
+            break
         m = _TEST_LINE.match(line.strip())
         if m:
             where = (f"last test finished {real(m.group(1))} ({m.group(2)})" if m.group(2)
@@ -396,7 +431,7 @@ def run_at_head(tests: Sequence[str], repo: Path = REPO) -> Tuple[bool, str, Lis
             return False, "a worktree of HEAD could not be made", []
         try:
             with _gate_vault() as env:
-                return run_pytest(list(tests), wt, env=env)
+                return run_pytest(list(tests), wt, env=env, workers=CLOSE_WORKERS)
         except VaultCopyFailed as exc:
             return False, f"a committed copy of the vault could not be made: {exc}", []
 
@@ -598,7 +633,11 @@ def owned_elsewhere(failed: Iterable[str], own_rows: Iterable[str],
 # ------------------------------------------------------------- selection
 def select_tests(files: Iterable[str], extra: Iterable[str] = (),
                  tests_dir: Optional[Path] = None) -> List[str]:
+    """The regex over test text, plus (CL-554) the import closure of the cluster's
+    files, `governance/test_select.py`. The regex stays ADDITIVE: the pre-registered
+    replay in `scripts/mc_cl554_suite_time.py` decides whether it may ever go."""
     tdir = tests_dir or (REPO / "tests")
+    files = list(files)
     pats = []
     for f in files:
         f = f.replace("\\", "/")
@@ -628,6 +667,13 @@ def select_tests(files: Iterable[str], extra: Iterable[str] = (),
             except OSError:
                 continue
     picked |= {t for t in extra if t}
+    if tests_dir is None and files:
+        try:
+            from adaptive_apex.governance import test_select as TS
+            picked |= set(TS.select(files, REPO)["tests"])
+        except Exception as exc:                        # noqa: BLE001
+            # the regex's selection stands, and the close says what it lost
+            print(f"  test selection: the closure could not be read ({type(exc).__name__}: {exc})", flush=True)
     return sorted(picked)
 
 
@@ -944,7 +990,7 @@ def _check_tests(files, sel, c, a, *, repo, at_head_f, tests_f, exists_f, open_r
                 made.append(repo / tmp)
                 rename[tmp.as_posix()] = tf
                 run[run.index(tf)] = tmp.as_posix()
-        res = (tests_f or (lambda ts: run_pytest(ts, repo, rename)))(run)
+        res = (tests_f or (lambda ts: run_pytest(ts, repo, rename, workers=CLOSE_WORKERS)))(run)
     finally:
         for m in made:
             try:
@@ -1256,6 +1302,7 @@ def run_fold_gates(rng: dict, selection: dict, on: str, repo: Path = REPO) -> Tu
     """Each side in its OWN hermetic export over its OWN estate copy, history
     carried (CL-425), never the live tree; the live repository is watched."""
     import datetime as _dt
+    from adaptive_apex.governance import gate_verdicts as GV
     from adaptive_apex.governance import release_gates as RG
     from adaptive_apex.governance import repo_watch
     from adaptive_apex.governance import sealed_suite as SS
@@ -1264,10 +1311,46 @@ def run_fold_gates(rng: dict, selection: dict, on: str, repo: Path = REPO) -> Tu
     with repo_watch.watched("fold_close_gates", repo):
         for side in ("head", "base"):
             commit = rng[side]
-            where = rt._hermetic_release(commit, _dt.date.fromisoformat(on), with_artifacts=True)
-            SS.carry_history(repo, where, commit)
-            out[side] = RG.run_gates(where, selection, python=sys.executable, on=on)
+            todo, reused = _gates_to_run(selection, commit, on, side, repo)
+            ran: dict = {}
+            if todo["gates"]:                               # all on record: not even an export
+                where = rt._hermetic_release(commit, _dt.date.fromisoformat(on), with_artifacts=True)
+                SS.carry_history(repo, where, commit)
+                ran = RG.run_gates(where, todo, python=sys.executable, on=on)
+                GV.write(GV.rows_for(ran, commit=commit, on=on, side=side,
+                                     read_blob=lambda c, g: _blob_at(c, g, repo),
+                                     signal=lambda t: RG.signal_of(t)))
+            out[side] = dict(sorted({**ran, **reused}.items()))
     return out["head"], out["base"]
+
+
+def _blob_at(commit: str, path: str, repo: Path = REPO) -> Optional[bytes]:
+    r = subprocess.run(["git", "show", f"{commit}:{path}"], cwd=str(repo), capture_output=True,
+                       env=git_env.scrubbed())
+    return r.stdout if r.returncode == 0 else None
+
+
+def _gates_to_run(selection: dict, commit: str, on: str, side: str,
+                  repo: Path = REPO) -> Tuple[dict, dict]:
+    """CL-554: split a side's gates into those to run and those whose GREEN is on
+    record for this commit (`governance/gate_verdicts.py`, which says what is never
+    read). A record that cannot be read runs every gate, which is today's cost."""
+    import json as _json
+    from adaptive_apex.governance import gate_verdicts as GV
+    from adaptive_apex.governance import release_gates as RG
+    try:
+        raw = _blob_at(commit, RG.GATE_STATE_MANIFEST, repo)
+        declared = {e["gate"] for e in _json.loads(raw)["entries"]} if raw else set()
+        todo, reused = GV.split(selection, commit=commit, on=on, side=side,
+                                read_blob=lambda c, g: _blob_at(c, g, repo),
+                                signal=lambda t: RG.signal_of(t), declared=declared, rows=GV.read())
+    except Exception as exc:                            # noqa: BLE001
+        print(f"  gate record: not read ({type(exc).__name__}: {exc}); running every gate", flush=True)
+        return selection, {}
+    if reused:
+        print(f"  gate record: {len(reused)} of {len(selection['gates'])} {side} gate(s) "
+              f"GREEN on record for {commit[:10]}, not re-run", flush=True)
+    return todo, reused
 
 
 def check_gates(a, *, repo: Path = REPO, on: Optional[str] = None, gates_f=None,
