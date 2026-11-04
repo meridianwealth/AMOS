@@ -106,3 +106,16 @@ def test_the_journal_day_is_the_events_own(tmp_path):
     line = next(ln for ln in A.section(str(tmp_path), day=G.DAY)[0] if ln.name == "orders")
     assert line.state == A.READ and line.day == "2026-02-03"
     assert json.dumps(line.text)
+
+
+def test_a_strategy_voided_by_ruling_never_reads_as_live(tmp_path):
+    """CL-395: the paper book line reads through the one registry reader."""
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / "void_evidence.yaml").write_text(
+        'voided:\n  - strategy_ids: [B]\n    ruled_on: "2026-10-09"\n    ruling: a ruling\n', encoding="utf-8")
+    reg = tmp_path / A.REGISTRY_REL
+    reg.parent.mkdir(parents=True)
+    reg.write_text(json.dumps({"strategy_id": "A", "verified_on": "2026-03-01"}) + "\n"
+                   + json.dumps({"strategy_id": "B", "verified_on": "2026-03-02"}) + "\n", encoding="utf-8")
+    line = next(ln for ln in A.section(str(tmp_path), day=G.DAY)[0] if ln.name == "admitted")
+    assert "1 strategies live" in line.text and "1 more void by ruling" in line.text

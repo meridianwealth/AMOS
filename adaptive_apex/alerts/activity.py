@@ -305,11 +305,15 @@ def _gaps(root: str) -> Tuple[str, Optional[str]]:
 
 
 def _admitted(root: str) -> Tuple[str, Optional[str]]:
-    rows = _jsonl(root, REGISTRY_REL)
-    if rows is None:
+    """Through the one registry reader, so a strategy voided by ruling never reads as
+    live (CL-395). That reader reads a missing file as empty, so absence is checked first."""
+    from adaptive_apex.testing import forward_registry as FR
+    if not os.path.exists(os.path.join(root, REGISTRY_REL)):
         raise _Absent(REGISTRY_REL)
-    day = _newest(r.get("verified_on") for r in rows)
-    return f"{len(rows)} strategies admitted to paper on the registry", day
+    view = FR.read(root)
+    day = _newest(r.get("verified_on") for r in list(view.live) + list(view.void))
+    return (f"{len(view.live)} strategies live on the paper registry"
+            + (f", {len(view.void)} more void by ruling" if view.void else "")), day
 
 
 def _last_per_strategy(rows: List[dict]) -> Dict[str, dict]:

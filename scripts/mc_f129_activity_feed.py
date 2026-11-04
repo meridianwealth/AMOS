@@ -136,7 +136,7 @@ def world(root, seed=FIXED_SEEDS[0]):
                     "hunt": "focus equity@1d", "cells": f"newest {n_cells} cells",
                     "prospecting": "targeting table 1 rows", "gaps": "MORE_HISTORY 41 cells on 5 instruments",
                     "release": "release r1, adopt 2026-10-01", "live_bot": "FLAT on BTC-USD",
-                    "orders": "1 events on the journal", "admitted": f"{n_paper} strategies admitted",
+                    "orders": "1 events on the journal", "admitted": f"{n_paper} strategies live",
                     "t0": f"PARITY_OK {n_paper}", "t1": f"{n_paper} in a position, {n_paper} paper trades",
                     "t2": f"HOLDING_AT_T1 {n_paper}", "exposure": f"QUIET {n_paper}", "learning": ""}
 

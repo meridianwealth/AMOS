@@ -65,14 +65,14 @@ more than before. Two provisional readings, section 9. **Not a stop.** Live only
 
 ## 7. Research, graded
 
-| Source | Grade | What it gives | How it was used |
+| Grade | Source | What it gives | How it was used |
 |---|---|---|---|
-| Ewaschuk, *My Philosophy on Alerting*, and the Google SRE monitoring chapter (`research/R-ALERTS-notifications.md`) | B (Google practitioners; sells nothing directly) | Pages must be urgent, important, actionable; alert on symptoms | Sets the requirement |
-| Ancker et al., BMC Medical Informatics and Decision Making 17:36, 2017 | A (observational) | Acceptance fell 10% per 5-point rise in repeated reminders, and with low information value | 210 of about 320 messages were one loop restarting |
-| Fitz et al., Computers in Human Behavior 101, 84-94, 2019 | A (one field experiment) | Batching helps; no notifications raised anxiety | The self-healed count goes to the digest rather than disappearing |
-| **Against:** Bainbridge, *Ironies of automation*, Automatica 19(6), 775-779, 1983 | A | The rare intervention needs a monitor who still knows the system's state; hiding routine failures can erode that | Why a self-healed restart is counted in the digest and not dropped |
-| Endsley, Human Factors 37(1), 32-64, 1995 | A | Awareness starts with perception of the right elements | Why each body opens with what happened, in words |
-| `R-CL251-1`, ratified | ruling | The kill switch pages on persistence | The pattern this reuses, in process, per root |
+| B | Ewaschuk, *My Philosophy on Alerting*, and the Google SRE monitoring chapter (`research/R-ALERTS-notifications.md`) (Google practitioners; sells nothing directly) | Pages must be urgent, important, actionable; alert on symptoms | Sets the requirement |
+| A | Ancker et al., BMC Medical Informatics and Decision Making 17:36, 2017 (observational) | Acceptance fell 10% per 5-point rise in repeated reminders, and with low information value | 210 of about 320 messages were one loop restarting |
+| A | Fitz et al., Computers in Human Behavior 101, 84-94, 2019 (one field experiment) | Batching helps; no notifications raised anxiety | The self-healed count goes to the digest rather than disappearing |
+| A | **Against:** Bainbridge, *Ironies of automation*, Automatica 19(6), 775-779, 1983 | The rare intervention needs a monitor who still knows the system's state; hiding routine failures can erode that | Why a self-healed restart is counted in the digest and not dropped |
+| A | Endsley, Human Factors 37(1), 32-64, 1995 | Awareness starts with perception of the right elements | Why each body opens with what happened, in words |
+| ruling | `R-CL251-1`, ratified | The kill switch pages on persistence | The pattern this reuses, in process, per root |
 
 The clinical settings are distant from a one-owner phone channel, so this gives direction and no number. The window comes
 from our own outbox.
