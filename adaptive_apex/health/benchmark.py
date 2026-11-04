@@ -1451,6 +1451,8 @@ FAULT_CLASS: Dict[str, str] = {
     # a generator's uncommitted output lands on a HEAD that cannot read it
     # (CL-505 build)
     "CL-533": "K05",
+    # a record shape one reader writes and the other reader does not read
+    "CL-534": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

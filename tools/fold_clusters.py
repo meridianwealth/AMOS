@@ -1649,6 +1649,15 @@ CLUSTERS = (
         tier=2,
         note="Opened 2026-11-04 by amos-assistant from session live-review's read-only review of the data feeds. Held by amos-assistant for Hussain's hand; nothing handed for building. Thirteen currencies filed as US equities and three self-pairs filed as FOREX members today; no judgement or paper position stands on any.",
     ),
+    Cluster(
+        key="F134-QUEUED-CARRY-UNGRADED",
+        mechanism="the carried-decision grader reads only a one-bar `pending`, so a sub-day twin's queued orders across a tester cycle reach no reader",
+        rows=("534",),
+        founded_on=("534",),
+        files=("adaptive_apex/testing/pending_carry.py",),
+        tier=2,
+        note="latent until the first sub-day holder; logged by prod-49 in the F16 build (CL-523), which left the twin's own stale-queue rule recording pending_expired DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: F01's mechanism is the creation judge's validation and fill convention; this is a forward-stage READER of the paper twin's state rows, which the judge never reads; F16-PAPER-AND-FORWARD-EVIDENCE: the game plan logs a fault discovered in a build to its OWN cluster rather than holding the handed one open; its owner module is the CL-412 grader, not the twin, and F16's rows are the twin's fill and stamp.",
+    ),
 )
 
 
