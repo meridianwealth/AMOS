@@ -1453,6 +1453,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-533": "K05",
     # a record shape one reader writes and the other reader does not read
     "CL-534": "K05",
+    # a close's progress is block-buffered, so working reads as stalled at the
+    # last flush
+    "CL-535": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
