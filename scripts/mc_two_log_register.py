@@ -38,6 +38,10 @@ import random
 import sys
 import tempfile
 import time
+from pathlib import Path
+
+# F118: a bare run has `scripts/` on the path, not the repo root, and `main`'s record write imports the package
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 #: R-24 (addendum 549)
 R24 = {
