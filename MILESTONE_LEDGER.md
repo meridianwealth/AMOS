@@ -95619,3 +95619,16 @@ LEFTOVERS: a glossary line naming the two fields' meanings belongs in the vault 
 
 RULINGS: CL-525 RATIFIED by Hussain on R-CL525-1, *"yes"* (addendum 1067: `decided_on` keeps its name and value, the fill bar, and `decision_bar` is added, as built); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 1073 — F16 CL-545's self-resolved reading R-CL545-1 RATIFIED by Hussain: a forward period that saw a bar and also a fault reads EXPOSED, the fault kept in the period's cycle words, so the family-fade trend keeps counting it, as built (session amos-assistant presenting; 2026-11-04)
+
+**What was presented.** R-CL545-1, self-resolved by session prod-49 while building F16 / CL-545 (the exposure reader's last-row reduction, logged 2026-11-04 by prod-18 into F16; repo half a6763cb4, vault cell 37283c0d with its dated note under addendum 1067), marked PROVISIONAL, IN FORCE, AWAITING PRESENTATION under addendum 718 and sent to the assistant: a forward period in which the strategy saw a market bar and also hit a fault was reduced to its last row and read as not exposed, so the family-fade trend (`adaptive_apex/testing/forward_exposure.py`'s consumers, `family_fade`) counted fewer periods than the strategy had. prod-49's reading: such a period reads EXPOSED, with the fault kept in `cycle_words`, so `family_fade` keeps its score; the alternative drops such periods from the trend. Break test: gate `scripts/mc_cl545_period_word.py` GREEN on 1,600 worlds, its plant RED, and `member_trends` changes for 0 of 49 members on the real store, so today the reading moves nothing and only stops the next fault from hiding a period. Presented in plain terms. One yes-no.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-CL545-1 is RATIFIED in authority, no longer provisional; built as it stands, nothing changes in code. (i) A forward period's exposure word is decided by whether the engine saw the market in that period, never by whether a fault also occurred in it; (ii) the fault stays on the period as a cycle word, so a reader of the period's record sees both; (iii) `family_fade` and every trend reader count such a period as exposed; (iv) the measured effect on the real store is nil today (0 of 49 members move), which is the finding and not a reason to doubt the rule: the rule is for the next fault.
+
+LEFTOVERS: none beyond prod-49's F16 close, which has not yet run — `RULING CL-545`
+
+RULINGS: CL-545 RATIFIED by Hussain on R-CL545-1, *"yes"* (a forward period that saw a bar and a fault reads EXPOSED with the fault kept in its cycle words, so the family-fade trend keeps counting it, as built); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
