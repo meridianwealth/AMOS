@@ -1,0 +1,161 @@
+"""What an alert says to the person reading it on a phone (F129 / CL-539).
+
+Hussain, 2026-11-04, verbatim: *"alerts on telegram are gibberish. it shouldve said clearly it
+needs ibkr login"*. Every rule's body was written for an engineering session. A page owes its
+reader three things: what happened, what it means, and the one act that is his, if any.
+
+This module is the phone copy and nothing else. It decides no tier and no condition, and it reads
+only the candidate `rules.py` built. The rule's own lines stay as they were: gates and tests read
+them, and they remain the engineering record. The key and the source are dropped from the phone
+copy and stay on the outbox row (R-CL539-1, the row's one stated preference: provisional).
+
+The "yours" line says plainly when nothing is his. A rule with no entry here renders its own lines
+under a mark saying so, and `tests/test_cl539_alert_wording.py` fails on any rule with no entry.
+"""
+from __future__ import annotations
+
+from typing import Callable, Dict, Tuple
+
+NOTHING = "Nothing is needed from you."
+ASK_SESSION = "Yours: ask a session to look at it. There is nothing to do from your phone."
+
+#: What stops when each standing loop stops, in words. A loop not listed reads the default.
+LOOP_MEANS: Dict[str, str] = {
+    "creation": "No new strategies are being tried until it is back.",
+    "tester": "The paper book is not being stepped or judged until it is back.",
+    "fabric": "The list of instruments to look at is not being refreshed.",
+    "alerts": "Telegram alerts are not being sent.",
+    "executor": "Commands signed in the run room are not being run.",
+    "fill_capture": "Fills at the venues are not being recorded.",
+    "venue_fees": "What the venues charge is not being measured.",
+    "regime": "The market regime reading is not being updated.",
+    "cross_asset": "The cross-asset regime reading is not being updated.",
+}
+LOOP_MEANS_DEFAULT = "Its measurements are not being updated."
+
+
+def _line(c, i: int) -> str:
+    return str(c.lines[i]) if len(c.lines) > i else ""
+
+
+def _kill_unreadable(c):
+    return ("Trading is stopped: the kill switch file is missing or cannot be read.",
+            "The live bot halts and cancels its orders while this stands.",
+            "Yours: ask a session to check the file. Writing it back on is a person's act.")
+
+
+def _kill(c):
+    return (f"Trading is stopped: the kill switch tripped ({c.source_id}).",
+            "All new live orders are halted.",
+            "Yours: re-arming is your signed act in the run room, once you know why it tripped.")
+
+
+def _stuck(c):
+    return ("A live order has been waiting too long with no fill: " + _line(c, 0).split(" (timeout")[0] + ".",
+            "It may still be open at the venue, and the system reads it as a quiet strategy.",
+            "Yours: check the order at the venue, or ask a session to.")
+
+
+def _daemon(c):
+    n = str(c.source_id)
+    return (f"The {n} loop has stopped, and the manager has not brought it back after more than ten minutes.",
+            LOOP_MEANS.get(n, LOOP_MEANS_DEFAULT), ASK_SESSION)
+
+
+def _order(c):
+    return ("A health check on the path to real orders is failing.",
+            "No order has been placed because of this alert. The fault is open until a session closes it.",
+            NOTHING + " A session works it from the run room's list.")
+
+
+def _station(c):
+    return (f"Paper testing keeps failing at one step: {c.source_id}.",
+            "The strategies behind that step are not moving forward until it passes.",
+            ASK_SESSION)
+
+
+def _input(c):
+    return ("A decision is waiting for your input: " + _line(c, 0), "Only your answer closes this.",
+            "Yours: answer it with /rulings, or in session.")
+
+
+def _t2(c):
+    state = str(c.title).replace("T2 VERDICT: ", "")
+    why = _line(c, 1)
+    return (f"Paper testing reached a verdict on {c.source_id}: {state}."
+            + (f" Reason on the record: {why}" if why else ""),
+            "It only says what the paper test decided. No live order follows from this message.",
+            NOTHING)
+
+
+def _cost(c):
+    return (f"What {c.source_id} really costs no longer matches what the system charges for it.",
+            "Results for that instrument are being judged on the wrong cost until the record changes.",
+            "Yours: a new cost figure needs your ruling, and it will be brought to you with the numbers.")
+
+
+def _register(c):
+    return (f"A strategy passed on {c.source_id}, but there is no cost record for it, so it cannot go further.",
+            "It waits at the final paper test until the instrument has a cost.",
+            "Yours: registering a cost needs your ruling, and it will be brought to you with the numbers.")
+
+
+def _fidelity(c):
+    return (f"Real fills on {c.source_id} disagree with the cost the system charges.",
+            "That strategy's cost figure looks wrong, measured on the venue's own fills.",
+            "Yours: changing the figure needs your ruling, and it will be brought to you.")
+
+
+def _stale(c):
+    return (f"Prices for {c.source_id}, which the system trades, have stopped updating. " + _line(c, 0),
+            "Decisions on that instrument are working from old prices.",
+            ASK_SESSION)
+
+
+def _ruling(c):
+    text = _line(c, 0).split(": ", 1)[-1]
+    return ("A decision has been raised for you: " + text,
+            "The work behind it waits for your answer.",
+            "Yours: the assistant session brings it to you one at a time.")
+
+
+def _executor(c):
+    return (f"A command signed in the run room failed to run ({c.source_id}).",
+            "That command did not do its work.",
+            ASK_SESSION)
+
+
+def _register_shape(c):
+    return (f"An editor changed the shape of the work register ({c.source_id}).",
+            "Sessions cannot read their list of open work until it is repaired. Keep that file closed in Obsidian.",
+            ASK_SESSION)
+
+
+def _chain(c):
+    return ("The record of fills and lessons is refusing new entries.",
+            "Nothing new is recorded in it until it is repaired, and the learned page reads empty.",
+            ASK_SESSION)
+
+
+def _assignment(c):
+    return (f"A build handed to a session is not finishing: {c.source_id}.",
+            "That work is not moving.",
+            "Yours: the assistant session raises it with you if it needs a decision.")
+
+
+#: The start of a candidate's key -> how it reads. Longest match wins.
+WORDED: Dict[str, Callable] = {
+    "kill_switch_unreadable:": _kill_unreadable, "kill_switch:": _kill, "stuck_entry:": _stuck,
+    "daemon:": _daemon, "WO-": _order, "tester_station:": _station, "input:": _input, "t2:": _t2,
+    "cost:REGISTER:": _register, "cost:": _cost, "fidelity:": _fidelity, "stale:": _stale,
+    "addendum:": _ruling, "executor_fault:": _executor, "register_shape:": _register_shape,
+    "receipt_chain:": _chain, "assignment:": _assignment,
+}
+
+
+def plain(c) -> Tuple[str, ...]:
+    """(what happened, what it means, what is yours), or the rule's own lines under a mark."""
+    for prefix in sorted(WORDED, key=len, reverse=True):
+        if c.key.startswith(prefix):
+            return tuple(WORDED[prefix](c))
+    return ("(not yet put in plain words)",) + tuple(str(x) for x in c.lines)

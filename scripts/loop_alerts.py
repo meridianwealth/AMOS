@@ -176,12 +176,18 @@ def _pipe_receipt(root: str, *, day: str, down_min: float) -> None:
 
 def cycle(root: str, *, now: float, day: str, hour: int, sender, configured: bool,
           sleep, secrets, poll: bool = True, poll_timeout_s: int = 20,
-          liveness=None, worker=None, plants: bool = True, allow_live_plants: bool = True) -> dict:
+          liveness=None, worker=None, plants: bool = True, allow_live_plants: bool = True,
+          page_after_s: float = rules.DAEMON_PAGE_AFTER_S) -> dict:
     rows = ob.read(root)
     states = ob.fold(rows)
     first_run = not rows
     alive = daemon_liveness(root) if liveness is None else liveness
-    cands, diags = rules.evaluate(root, now=now, day=day, daemon_alive=alive)
+    # F129 / CL-540: a loop the manager brings back is the digest's, never a page
+    shown, healed = rules.daemon_persistence(root, alive, now=now, after_s=page_after_s)
+    for name, down_s in healed:
+        ob.append(root, {"kind": "self_healed", "at": now, "day": day, "key": f"healed:daemon:{name}",
+                         "tier": rules.P2, "loop": name, "down_s": round(down_s)})
+    cands, diags = rules.evaluate(root, now=now, day=day, daemon_alive=shown)
     # F46 (CL-146): a last-known-good copy of each SOUND vault register, so the
     # rows written since the vault's last commit have a second source when an
     # editor re-renders it (a git checkout loses them). A damaged register is
@@ -201,8 +207,7 @@ def cycle(root: str, *, now: float, day: str, hour: int, sender, configured: boo
         # CL-491: the decision's own candidate first — a baseline release
         # carries the line saying how long the condition has stood.
         c = d.candidate if d.candidate is not None else by_key[d.key]
-        return content.render_alert(tier=c.tier, title=c.title, lines=c.lines, source=c.source,
-                                    key=c.key, data_day=day, count=d.count, escalated=(d.kind == "escalate"))
+        return content.render_plain(c, data_day=day, count=d.count, escalated=(d.kind == "escalate"))
 
     results = queue.dispatch(decs, root=root, sender=sender, render=render, now=now, day=day, sleep=sleep,
                              content_check=lambda t: content.violations(t, secrets), configured=configured,

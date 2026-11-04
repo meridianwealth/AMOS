@@ -314,10 +314,28 @@ def _read_pid(name: str):
         return None
 
 
+#: F129 / CL-540: "the read failed", which is not "the process is gone". Before this,
+#: a 10 s PowerShell timeout returned None and read as a dead loop: a healthy process
+#: then fell out of the managed set and could be killed as a ghost and paged as down.
+UNREAD = object()
+
+
 def _proc_create_time(pid: int):
-    """Process create-time (epoch) for PID, or None if it is not running.
-    Used to defeat PID reuse: a recycled PID has a newer create-time than
-    the record. Windows via CIM; POSIX via /proc."""
+    """Process create-time (epoch) for PID, None if it is not running, UNREAD if
+    the read itself failed. Used to defeat PID reuse: a recycled PID has a newer
+    create-time than the record. psutil first (no child process, no timeout, and
+    the UTC clock); else Windows via CIM; POSIX via /proc."""
+    try:
+        import psutil
+    except Exception:
+        psutil = None
+    if psutil is not None:
+        try:
+            return psutil.Process(int(pid)).create_time()
+        except psutil.NoSuchProcess:
+            return None
+        except Exception:
+            return UNREAD
     if os.name == "nt":
         try:
             out = subprocess.run(
@@ -330,7 +348,7 @@ def _proc_create_time(pid: int):
             s = out.stdout.strip()
             return int(s) if s else None
         except Exception:
-            return None
+            return UNREAD
     try:
         st = os.stat(f"/proc/{int(pid)}")
         return st.st_ctime
@@ -347,6 +365,8 @@ def _alive(rec: dict) -> bool:
     ct = _proc_create_time(pid)
     if ct is None:
         return False
+    if ct is UNREAD:                         # never restart or kill on a failed read
+        return True
     rec_ct = rec.get("create_time")
     if rec_ct is None:
         return True                          # legacy record: existence only
@@ -507,6 +527,7 @@ def start(name: str, quiet: bool = False) -> str:
     finally:
         fh.close()
     ct = _proc_create_time(proc.pid)
+    ct = None if ct is UNREAD else ct        # a legacy-shaped record: existence only
     record = {"pid": proc.pid, "script": argv[0], "log": log,
               "started_at": int(time.time()), "create_time": ct,
               "git_commit": _head_commit(),
@@ -708,8 +729,18 @@ def clear_unmanaged() -> list:
     cleared = []
     for pr, ident in ghosts:
         ok, why = PI.same_process(pr, _recheck(pr))
+        rec = _read_pid(ident.loop) or {}
         row = {"pid": pr.pid, "loop": ident.loop, "argv": list(pr.argv or ()),
-               "cwd": pr.cwd, "identity": ident.reason, "recheck": why}
+               "cwd": pr.cwd, "identity": ident.reason, "recheck": why,
+               # F129 / CL-540: why this process read as unowned, which the record
+               # did not keep when the first 38 kills were written
+               "pid_record": {"pid": rec.get("pid"), "create_time": rec.get("create_time")},
+               "proc_create_time": pr.create_time}
+        if rec.get("pid") == pr.pid:
+            # the record names this very process, and it runs this loop's script
+            # under this root: it is the loop, whatever the create-time read said
+            _record_kill(dict(row, action="skipped", recheck="the pid record names this process"))
+            continue
         if not ok:
             _record_kill(dict(row, action="skipped"))
             continue

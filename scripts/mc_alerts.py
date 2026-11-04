@@ -115,7 +115,8 @@ def plant_green(root):
     s = Sender(); c = Clock()
     summ = run_cycle(root, s, c, hour=9)
     alerts = [m for m in s.sent if not m["silent"]]
-    caught = not alerts and summ["digest"] == "sent" and len(s.sent) == 1
+    # 2 since F129 (R-F129-1): the digest and its activity section, both silent. No alert either way.
+    caught = not alerts and summ["digest"] == "sent" and summ["activity"] == "sent" and len(s.sent) == 2
     return caught, f"GREEN estate -> {len(alerts)} alert(s), digest {summ['digest']}"
 
 

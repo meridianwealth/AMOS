@@ -52,6 +52,7 @@ from __future__ import annotations
 import json
 import os
 import re
+from collections import Counter
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Sequence, Tuple
 
@@ -184,6 +185,44 @@ def daemons_down(daemon_alive: Optional[Dict[str, bool]]) -> Tuple[List[Candidat
                                   "this page says it did not"),
                                  "scripts/daemon_manager.py (pid files)", 49))
     return out, []
+
+
+#: F129 / CL-540. How long a managed loop must read down before it is paged: two of
+#: the scheduled ensure's five-minute cycles plus one notifier poll. DERIVED from
+#: `data/alerts/outbox.jsonl` on 2026-11-04: 122 daemon pages resolved, 118 of them
+#: inside this window, so it keeps a page for what the manager could not restart
+#: (scripts/mc_cl540_daemon_pages.py I6). Hussain, 2026-11-04: *"all the self resolved ones why is it
+#: reporting to me if nothing's needed from me. it makes a real problem get missed"*.
+DAEMON_PAGE_AFTER_S = 660
+_DOWN_SINCE: Dict[str, Dict[str, float]] = {}
+
+
+def daemon_persistence(root: str, daemon_alive: Optional[Dict[str, bool]], *, now: float,
+                       after_s: float = DAEMON_PAGE_AFTER_S
+                       ) -> Tuple[Optional[Dict[str, bool]], List[Tuple[str, float]]]:
+    """What the page rule may read, and which loops came back unpaged.
+
+    Returns `daemon_alive` with a loop reading down for less than `after_s` shown
+    alive, and (name, seconds down) for each loop that came back inside the window.
+    Kept per root in this process, like the kill switch's consecutive-bad count: a
+    notifier restart restarts the clock, which delays a page and suppresses none.
+    A crash-looping loop that a poll happens to catch alive also restarts the clock:
+    the same direction, and stated in research/R-CL539-CL540-what-reaches-the-phone.md."""
+    if daemon_alive is None:
+        return None, []
+    since = _DOWN_SINCE.setdefault(os.path.abspath(root), {})
+    shown: Dict[str, bool] = {}
+    healed: List[Tuple[str, float]] = []
+    for name, alive in daemon_alive.items():
+        if alive:
+            t0 = since.pop(name, None)
+            if t0 is not None and now - t0 < after_s:
+                healed.append((name, now - t0))
+            shown[name] = True
+        else:
+            t0 = since.setdefault(name, now)
+            shown[name] = now - t0 < after_s
+    return shown, healed
 
 
 # ---------------------------------------------------------------- P1 -------
@@ -730,6 +769,15 @@ def digest(root: str = ".", *, day: str, daemon_alive: Optional[Dict[str, bool]]
     if daemon_alive is not None:
         down = sorted(n for n, a in daemon_alive.items() if not a)
         lines.append("daemons: " + (f"{len(daemon_alive)} managed, all running" if not down else f"{len(down)} DOWN — {', '.join(down)}"))
+    # F129 / CL-540: what the estate healed itself goes here, never to the phone
+    try:
+        from . import outbox as _ob
+        back = Counter(str(r.get("loop")) for r in _ob.rows_of_kind(_ob.read(root), "self_healed", day))
+        if back:
+            lines.append(f"loops that stopped and came back by themselves on {day}: "
+                         + ", ".join(f"{k} {v}" for k, v in sorted(back.items())))
+    except Exception as e:                                  # noqa: BLE001
+        lines.append(f"self-healed loops: UNREAD ({e!r})"[:200])
     # F116 / CL-405: the receipt chain's word every day, ready or not, so a
     # chain left unanchored (no mirror) is seen before it is the one that refuses
     try:

@@ -410,8 +410,10 @@ def test_cycle_first_run_baselines_sends_the_p0_and_the_digest_and_writes_the_he
          "finding_ids": ["F-1"], "severity": 3.0, "origin_component_no": 46}]))
     la = _loop()
     s = FakeSender(); clk = Clock()
+    # page_after_s=0: this test is about the first run's order; the daemon page's own
+    # window (F129 / CL-540) is tests/test_cl540_daemon_pages.py
     summ = la.cycle(root, now=NOW, day=DAY, hour=9, sender=s, configured=True, sleep=clk.sleep, secrets=[],
-                    poll=False, liveness={"tester": False, "fabric": True})
+                    poll=False, liveness={"tester": False, "fabric": True}, page_after_s=0)
     kinds = [(r["key"], r["kind"]) for r in ob.read(root)]
     assert ("WO-2026-10-03-0001", "baseline") in kinds
     assert ("daemon:tester", "sent") in kinds
@@ -425,7 +427,7 @@ def test_cycle_first_run_baselines_sends_the_p0_and_the_digest_and_writes_the_he
     assert hb["configured"] is True and hb["last_cycle_epoch"] == NOW and "pid" not in hb
     # second cycle an hour later: P0 repeats, digest not re-sent
     summ2 = la.cycle(root, now=NOW + 3700, day=DAY, hour=10, sender=s, configured=True, sleep=clk.sleep, secrets=[],
-                     poll=False, liveness={"tester": False, "fabric": True})
+                     poll=False, liveness={"tester": False, "fabric": True}, page_after_s=0)
     assert summ2["digest"] is None and summ2["decisions"].get("escalate") == 1
 
 

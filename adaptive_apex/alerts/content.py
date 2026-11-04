@@ -90,6 +90,18 @@ def render_alert(*, tier: str, title: str, lines: Sequence[str], source: str, ke
     return _cut(f"{head}\n{body}\n{tail}")
 
 
+def render_plain(candidate, *, data_day: str, count: int = 1, escalated: bool = False) -> str:
+    """The phone copy (F129 / CL-539): what happened, what it means, what is his, in
+    words from `wording.plain`. The key and the source stay on the outbox row."""
+    from .wording import plain
+    mark = {"P0": "URGENT", "P1": "ATTENTION"}.get(str(candidate.tier), str(candidate.tier))
+    head = f"<b>{mark}{' — still not fixed' if escalated else ''}</b>"
+    if count > 1:
+        head += f" <i>(repeat {count})</i>"
+    body = "\n".join(html.escape(str(l)) for l in plain(candidate) if str(l).strip())
+    return _cut(f"{head}\n{body}\n<i>as of {html.escape(data_day)}</i>")
+
+
 def render_resolved(*, key: str, tier: str, data_day: str) -> str:
     return _cut(f"<i>{html.escape(tier)} resolved: {html.escape(key)} is no longer on the record (day {html.escape(data_day)})</i>")
 

@@ -23,6 +23,8 @@ Row kinds (`KINDS`):
   digest       the day's digest went out (one per day)
   activity     the day's activity section went out (one per day, F129), its own row so
                a failed section retries without re-sending the digest
+  self_healed  a managed loop read down and came back before any page was owed (CL-540);
+               recorded and counted in the digest, never sent
   unconfigured no token / chat id — recorded once per key per day, nothing sent
   pipe_red     the pipe has been down 30 minutes; a RED receipt was filed
 
@@ -40,7 +42,7 @@ OUTBOX_REL = os.path.join("data", "alerts", "outbox.jsonl")
 
 KINDS = ("queued", "sent", "repeat", "escalated", "failed", "deferred",
          "baseline", "resolved", "ack", "mute", "digest", "unconfigured",
-         "pipe_red", "activity")
+         "pipe_red", "activity", "self_healed")
 REQUIRED = ("kind", "at", "day", "key", "tier")
 
 
