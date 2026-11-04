@@ -124,9 +124,128 @@ def _fill_block(st: dict):
     filled = bool(st.get("filled")) or float(st.get("filled_quantity") or 0) > 0
     if not filled:
         return None
-    return {"filled": True, "avg_fill_price": st.get("avg_fill_price"),
-            "filled_quantity": st.get("filled_quantity"),
-            "fee": st.get("fee"), "status": st.get("status")}
+    blk = {"filled": True, "avg_fill_price": st.get("avg_fill_price"),
+           "filled_quantity": st.get("filled_quantity"),
+           "fee": st.get("fee"), "status": st.get("status")}
+    # F132 / CL-524: the VENUE's fill time where its status carries one
+    # (Kraken `closetm` as `close_time`; IBKR's last execution as `close_time`
+    # or `fill_ts`), kept for the order journal's FILL row. Absent, nothing
+    # is added: an untimed fill is recorded as untimed, never stamped.
+    for k in ("close_time", "fill_ts", "fill_time_basis"):
+        if st.get(k) not in (None, ""):
+            blk[k] = st.get(k)
+    return blk
+
+
+# ---- F132 / CL-524: the order-event journal, written by THIS path too ------
+
+def _epoch(value):
+    """A venue or bar time as epoch seconds, or None — the SAME reading as
+    `runtime/live_bot.LiveBot._epoch`, so the two journal writers agree:
+    float seconds as given, an IBKR epoch-millisecond value divided by 1000,
+    an ISO string read as UTC, anything else None (unknown, never a guess).
+    Restated rather than imported: importing the live bot brings its
+    `RuntimePipeline` into the tester loop's import closure, which the
+    store-write census then reads as the tester's own (measured 2026-11-04,
+    `tests/test_f98_store_writes.py`). `tests/test_f132_t2_reads_and_journal.py`
+    pins the two readings equal."""
+    if value is None or value == "":
+        return None
+    try:
+        v = float(value)
+        return v / 1000.0 if v > 1e11 else v
+    except (TypeError, ValueError):
+        pass
+    import datetime as _d
+    try:
+        dt = _d.datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=_d.timezone.utc)
+    return dt.timestamp()
+
+
+def _decision_bar(instrument: str, on, at_epoch=None) -> tuple:
+    """(day, close, close_epoch) of the newest cached daily bar on or before
+    `on` that had CLOSED by `at_epoch` (the send time): the bar the promotion
+    decision read, the Perold decision price and the bar close
+    `runtime/execution_delay` measures to the fill from. A row dated today on
+    a 24/7 or still-open venue is a bar still forming (CL-482), so it is never
+    the decision's bar; its close comes from `series_clock.anchor_close_utc`,
+    the series' ruled close. (None, None, None) where no closed bar is cached:
+    the intent then records no bar, and the delay reader counts the order as
+    decision-to-fill only."""
+    safe = instrument.replace("/", "-").replace(".", "_")
+    path = REPO / "data" / "cache" / f"{safe}_daily.csv"
+    if not path.exists():
+        return None, None, None
+    day = str(on)[:10]
+    cands = []
+    from adaptive_apex.runtime.durable_replace import read_shared_text  # CL-351: shares delete
+    for line in read_shared_text(path, encoding="utf-8").splitlines()[1:]:
+        d, _, v = line.partition(",")
+        if d[:10] <= day:
+            try:
+                px = float(v)
+            except ValueError:
+                continue
+            if px > 0:
+                cands.append((d[:10], px))
+    import datetime as _d
+    from adaptive_apex.series.series_clock import anchor_close_utc
+    for d, px in reversed(cands[-5:]):
+        close = anchor_close_utc(instrument, _d.date.fromisoformat(d)).timestamp()
+        if at_epoch is None or close <= float(at_epoch):
+            return d, px, close
+    return None, None, None
+
+
+def _order_identity(strategy_id: str, signal_epoch, send_epoch) -> tuple:
+    """(AMOS1 tag, venue client id), as `runtime/live_bot` makes them. The tag
+    carries the strategy where the tag grammar admits its id; a registered id
+    holds the tag's own separator, so it falls back to the bot's APEX tag and
+    the strategy rides on every journal row instead. The venue id digests the
+    tag, the strategy and the send time, so two strategies sent in one T2 run
+    at one bar close cannot share it (FIX's ClOrdID: unique per trading day)."""
+    import time as _t
+    from adaptive_apex.contracts.order_tagging import (
+        OrderTagMisuse, make_client_order_id)
+    from adaptive_apex.execution.venue_errors import venue_client_order_id
+    at = signal_epoch if signal_epoch is not None else send_epoch
+    compact = _t.strftime("%Y%m%dT%H%M%S", _t.gmtime(float(at or 0)))
+    try:
+        tag = make_client_order_id(strategy_id=strategy_id, signal_at_compact=compact)
+    except OrderTagMisuse:
+        tag = f"AMOS1-APEX-{compact}-1"
+    return tag, venue_client_order_id(f"{tag}|{strategy_id}|{send_epoch}")
+
+
+def _journal_fill(journal, blk: dict, *, venue_order_id, client_order_id,
+                  venue, strategy_id) -> None:
+    """One FILL row for a fill this path found, the venue's own time as origin.
+    Never raises: the order and its fill exist whether or not the row lands."""
+    if journal is None or not blk:
+        return
+    try:
+        when = _epoch(blk.get("close_time") or blk.get("fill_ts"))
+        _append_fill(journal, blk, when, venue_order_id, client_order_id, venue,
+                     strategy_id)
+    except Exception:                                       # noqa: BLE001
+        pass
+
+
+def _append_fill(journal, blk, when, venue_order_id, client_order_id, venue,
+                 strategy_id) -> None:
+    journal.append("FILL", ts_origin=when, durable=False,
+                   venue_order_id=str(venue_order_id) if venue_order_id else None,
+                   client_order_id=client_order_id, venue=venue, path="ENTRY",
+                   quantity=blk.get("filled_quantity"), price=blk.get("avg_fill_price"),
+                   fill_clock="venue",
+                   fill_time_basis=blk.get("fill_time_basis") or
+                   ("close_time" if when is not None else "absent"),
+                   status=str(blk.get("status")), strategy_id=strategy_id,
+                   sender="t2_live_run")
 
 
 def _await_fill(adapter, result: dict, *, wait_s: float = FILL_WAIT_S,
@@ -192,16 +311,40 @@ def _live_order(instrument: str, cls: str, notional_gbp: float,
         # CL-479: the order's session is read at the moment of sending. This
         # entry edge is where the clock is read; the body below is given it.
         from datetime import datetime, timezone
+        # F132 / CL-524: the one order-event journal every order path writes,
+        # in the live root this order is anchored to (F105). Opened before the
+        # order; an unopenable journal refuses the order (write-ahead or not
+        # at all, CL-70).
+        import time as _t
+        from adaptive_apex.runtime import order_event_log as oel
+        try:
+            journal = oel.OrderEventLog(str(money_path.paths("live").journal),
+                                        clock=_t.time, run_id=f"t2-{as_of}")
+        except Exception as exc:                            # noqa: BLE001
+            return {"state": "REFUSED", "why": "CL-524: the order journal could not be "
+                                               f"opened: {type(exc).__name__}: {str(exc)[:120]}"}
         return _live_order_held(build_live_adapter, LiveOrderRouter, venue,
                                 instrument, notional_gbp, strategy_id, as_of,
-                                send_time=datetime.now(timezone.utc))
+                                send_time=datetime.now(timezone.utc),
+                                journal=journal)
     finally:
         lock.release()
 
 
 def _live_order_held(build_live_adapter, LiveOrderRouter, venue, instrument,
-                     notional_gbp, strategy_id, as_of, send_time=None) -> dict:
-    """`_live_order`'s body, run while the account lock is held."""
+                     notional_gbp, strategy_id, as_of, send_time=None,
+                     journal=None) -> dict:
+    """`_live_order`'s body, run while the account lock is held.
+
+    F132 / CL-524 (2026-11-04): with a `journal` (an `OrderEventLog`, which
+    `_live_order` always passes), every order event goes on the ONE order-event
+    journal the live bot writes and `runtime/execution_delay` reads, in the
+    section 23 order: SUBMIT_INTENT, fsynced, BEFORE the order is sent, with
+    the decision bar's close and price (Perold's decision price), the arrival
+    quote and the client id; then SUBMIT_ACK, SUBMIT_REFUSED or SUBMIT_UNKNOWN
+    by the venue's refusal class; then FILL with the venue's own time where
+    the fill is found. An intent that cannot be written refuses the order.
+    `live_orders.jsonl` keeps its row: it is the cost reader's input."""
     from adaptive_apex.execution import auction_capacity, order_session
     # R-CL479-2 (addendum 1028): an after-close order to an opening auction
     # goes only within the auction size cap; over it, or unsized, REFUSED
@@ -224,13 +367,90 @@ def _live_order_held(build_live_adapter, LiveOrderRouter, venue, instrument,
             intent={"strategy_id": strategy_id, "stage": "T2-pilot",
                     "label": "IMPACT-FREE pilot (envelope v1)"},
             session=session)
-        result = adapter.submit_order(order)
+        tag = client_id = None
+        if journal is not None:
+            # An earlier T2 order of this strategy whose existence is UNKNOWN (a
+            # lost answer, or a death between the intent and the send) holds the
+            # next one: sending again could double it. Nothing here resolves it
+            # by client id yet (fault CL-536); it is read, and refused by name.
+            _jp = getattr(journal, "path", None)
+            if _jp:
+                from adaptive_apex.runtime import order_event_log as _oel
+                _stuck = [r for r in _oel.unanswered_intents(_oel.read(_jp).rows)
+                          if r.get("sender") == "t2_live_run"
+                          and r.get("strategy_id") == strategy_id]
+                if _stuck:
+                    return {"state": "REFUSED",
+                            "why": "CL-524: an earlier order of this strategy may exist "
+                                   "at the venue (client id "
+                                   f"{_stuck[-1].get('client_order_id')}, unanswered on the "
+                                   "order journal), so no second order is sent"}
+            send_epoch = send_time.timestamp() if send_time is not None else None
+            bar_day, bar_px, bar_close = _decision_bar(instrument, as_of,
+                                                       at_epoch=send_epoch)
+            tag, client_id = _order_identity(strategy_id, bar_close, send_epoch)
+            order["client_order_id"] = client_id
+            try:
+                journal.append("SUBMIT_INTENT", ts_origin=send_epoch, durable=True,
+                               decision_id=f"t2:{strategy_id}:{as_of}", tag=tag,
+                               client_order_id=client_id, symbol=instrument,
+                               quantity=qty, venue=venue, path="ENTRY", side="BUY",
+                               session=session.session, bar_close=bar_close,
+                               decision_bar=bar_day, decision_price=bar_px,
+                               reference_px=ref_px, reference_basis=ref_basis,
+                               clock_skew_s=None, strategy_id=strategy_id,
+                               notional_gbp=notional_gbp, sender="t2_live_run")
+            except Exception as exc:                        # noqa: BLE001
+                return {"state": "REFUSED",
+                        "why": "CL-524: the order intent could not be journaled, "
+                               f"so nothing was sent: {type(exc).__name__}: {str(exc)[:120]}"}
+        try:
+            result = adapter.submit_order(order)
+        except Exception as exc:
+            if journal is not None:
+                from adaptive_apex.execution.venue_errors import (
+                    RejectionClass, refusal_of)
+                ref = refusal_of(exc)
+                decided = ref.rejection_class in (RejectionClass.PERMANENT,
+                                                  RejectionClass.TRANSIENT)
+                try:
+                    journal.append("SUBMIT_REFUSED" if decided else "SUBMIT_UNKNOWN",
+                                   durable=False, decision_id=f"t2:{strategy_id}:{as_of}",
+                                   tag=tag, client_order_id=client_id, symbol=instrument,
+                                   venue=venue, rejection_class=ref.rejection_class.value,
+                                   reason=ref.detail, strategy_id=strategy_id,
+                                   sender="t2_live_run")
+                except Exception:                           # noqa: BLE001
+                    pass
+                if not decided:
+                    return {"state": "REFUSED",
+                            "why": f"SUBMIT_UNKNOWN ({ref.rejection_class.value}): the "
+                                   "order MAY exist at the venue; its intent is on the "
+                                   f"order journal under client id {client_id}: "
+                                   f"{type(exc).__name__}: {str(exc)[:120]}"}
+            raise
+        # From here the order EXISTS: a journal row that fails to write is
+        # lost to the journal, never turned into a refusal of a sent order.
+        try:
+            if journal is not None:
+                journal.append("SUBMIT_ACK", durable=False,
+                               decision_id=f"t2:{strategy_id}:{as_of}", tag=tag,
+                               client_order_id=client_id, symbol=instrument, venue=venue,
+                               venue_order_id=str((result or {}).get("order_id")),
+                               status=str((result or {}).get("status")),
+                               strategy_id=strategy_id, sender="t2_live_run")
+        except Exception:                                   # noqa: BLE001
+            pass
         # CL-276 (2026-10-15): the row carries what its realised cost needs —
         # the strategy, the side, the quote at submission and the fill, read
         # from the venue's own status — so `exchange_rate_wire.live_costs`
         # can compute it. A fill not found in the bounded wait is SAID, and
         # is counted by the reader, never read as zero.
         fill, fill_why = _await_fill(adapter, result)
+        if fill:
+            _journal_fill(journal, fill, venue_order_id=(result or {}).get("order_id"),
+                          client_order_id=client_id, venue=venue,
+                          strategy_id=strategy_id)
         with LIVE_ORDERS.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps({"as_of": as_of, "order": order,
                                  "result": result,
@@ -267,7 +487,7 @@ def _unsettled(rows: list) -> list:
     return out
 
 
-def _settle_held(adapter, rows: list, as_of: str) -> dict:
+def _settle_held(adapter, rows: list, as_of: str, journal=None) -> dict:
     """CL-493 (ruled in ledger addendum 1028, R-CL479-2 item iii): re-read
     every unsettled order at its venue and APPEND one settlement row per
     order whose outcome the venue now knows: its fill, or its end unfilled
@@ -314,6 +534,24 @@ def _settle_held(adapter, rows: list, as_of: str) -> dict:
         with LIVE_ORDERS.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(row, default=str) + "\n")
         written.append(row)
+        # F132 / CL-524: the settlement on the order journal too, joined by
+        # the venue order id (and the client id where the order carried one):
+        # a fill as FILL at the venue's time, an unfilled end as ORDER_STATUS,
+        # which `runtime/execution_delay` reads as a right-censored order.
+        _cid = (r.get("order") or {}).get("client_order_id")
+        _ven = (r.get("order") or {}).get("venue")
+        if blk:
+            _journal_fill(journal, blk, venue_order_id=oid, client_order_id=_cid,
+                          venue=_ven, strategy_id=r.get("strategy_id"))
+        elif journal is not None:
+            try:
+                journal.append("ORDER_STATUS", ts_origin=None, durable=False,
+                               venue_order_id=oid, client_order_id=_cid, venue=_ven,
+                               path="ENTRY", status=word or str(st.get("lifecycle")),
+                               filled_quantity=0.0, strategy_id=r.get("strategy_id"),
+                               sender="t2_live_run")
+            except Exception:                               # noqa: BLE001
+                pass
     return {"settled": [(w["settles"], w["outcome"]) for w in written],
             "pending": pending}
 
@@ -346,8 +584,16 @@ def _settle_queued(rows: list, as_of: str) -> dict:
         try:
             adapter = build_live_adapter(venue, {})
             adapter.connect()
+            import time as _t
+            from adaptive_apex.runtime import order_event_log as oel
+            try:
+                journal = oel.OrderEventLog(str(money_path.paths("live").journal),
+                                            clock=_t.time, run_id=f"t2-settle-{as_of}")
+            except Exception:                               # noqa: BLE001
+                journal = None      # settlement is read-only at the venue; it proceeds
             got = _settle_held(adapter, [r for r in rows if r.get("settles")
-                                         or (r.get("order") or {}).get("venue") == venue], as_of)
+                                         or (r.get("order") or {}).get("venue") == venue], as_of,
+                               journal=journal)
             out["settled"] += got["settled"]
             out["pending"] += got["pending"]
         except Exception as exc:                            # noqa: BLE001
@@ -387,6 +633,41 @@ from adaptive_apex.testing.cost_dial import (           # noqa: E402
 #: this does not touch (see cost_dial's module note).
 GBP_USD_A_PRIORI = 1.0
 PASSES = REPO / "data" / "loop_state" / "bg_passes.jsonl"
+
+#: F132 / CL-522 (2026-11-04): the parsed rows of each strict JSONL store,
+#: keyed by path and held with the file's (size, mtime_ns) at the parse.
+_ROWS: dict = {}
+
+
+def _jsonl_rows(path) -> list:
+    """Every row of the append-only JSONL store at `path`, PARSED ONCE while
+    the file is unchanged (F132 / CL-522).
+
+    Before this, each per-strategy reader re-read and re-parsed the whole
+    telemetry store: two full parses per registered strategy and up to two
+    more per budgeted one, so a T2 run on the store of 2026-11-04 took 49.9 s
+    and took 4.8 s after, its status byte-for-byte equal (measured back to back;
+    `research/R-F132-t2-reads-and-journal.md`). Every call still stats the
+    file, and any change of size or mtime re-parses it, so a reader sees
+    exactly the rows a fresh read would see, appends included: only the
+    parse is shared, never a snapshot older than the file. The limit, stated:
+    a rewrite to the SAME size inside the same mtime tick would be missed
+    (git's "racily clean" entry); these stores are append-only, so their size
+    only grows. Rows are shared between callers and never mutated by them.
+    Blank lines are skipped and a malformed line raises, as each reader did."""
+    p = pathlib.Path(path)
+    try:
+        st = p.stat()
+    except OSError:
+        return []
+    key = (st.st_size, st.st_mtime_ns)
+    hit = _ROWS.get(str(p))
+    if hit is not None and hit[0] == key:
+        return hit[1]
+    rows = [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines()
+            if l.strip()]
+    _ROWS[str(p)] = (key, rows)
+    return rows
 
 
 def _f28_breakeven_bps(sid: str) -> float | None:
@@ -444,8 +725,7 @@ def _delay_wait_reason(sid: str) -> "str | None":
 def _parity_streak_unbroken(sid: str) -> bool:
     if not PARITY.exists():
         return False
-    rows = [json.loads(l) for l in
-            PARITY.read_text(encoding="utf-8").splitlines() if l.strip()]
+    rows = _jsonl_rows(PARITY)
     mine = [r for r in rows if r["strategy_id"] == sid]
     return bool(mine) and all(r["verdict"] == "PARITY_OK" for r in mine)
 
@@ -463,10 +743,7 @@ def _paper_fills_bps(sid: str, since: "str | None" = None) -> list:
     if not TELEMETRY.exists():
         return []
     out = []
-    for line in TELEMETRY.read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        row = json.loads(line)
+    for row in _jsonl_rows(TELEMETRY):
         if row.get("strategy_id") != sid or row.get("shape") != "trade":
             continue
         if since and str(row.get("decided_on") or "")[:10] < since:
@@ -497,10 +774,7 @@ def _paper_fill_qtys(sid: str, since: "str | None" = None) -> list:
     if not TELEMETRY.exists():
         return []
     out = []
-    for line in TELEMETRY.read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        row = json.loads(line)
+    for row in _jsonl_rows(TELEMETRY):
         if row.get("strategy_id") != sid or row.get("shape") != "trade":
             continue
         if since and str(row.get("decided_on") or "")[:10] < since:
@@ -556,9 +830,7 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
     state_rows = []
     state_path = T1_STATE
     if state_path.exists():
-        state_rows = [json.loads(l) for l in
-                      state_path.read_text(encoding="utf-8").splitlines()
-                      if l.strip()]
+        state_rows = list(_jsonl_rows(state_path))
     # CL-244, addendum 717 ruling 3: the window starts at its newest restart
     from adaptive_apex.testing.window_restart import windowed as _windowed
     state_rows = _windowed(REPO, state_rows)
@@ -580,10 +852,7 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
         _keys = {leg_key(sid, inst, _legs) for inst in _legs}
         _fills = []
         if TELEMETRY.exists():
-            for _line in TELEMETRY.read_text(encoding="utf-8").splitlines():
-                if '"trade"' not in _line:
-                    continue
-                _r = json.loads(_line)
+            for _r in _jsonl_rows(TELEMETRY):
                 if (_r.get("shape") == "trade" and _r.get("stage") == "T1"
                         and _r.get("strategy_id") in _keys and _r.get("fills")):
                     _fills.append(str(_r.get("decided_on") or "")[:10])
@@ -598,9 +867,7 @@ def _budget_for(s: dict, cls: str, dial_bps: float,
     dd = (peak - eq[-1]) / peak if eq else 0.0
     tel_rows = []
     if TELEMETRY.exists():
-        tel_rows = [json.loads(l) for l in
-                    TELEMETRY.read_text(encoding="utf-8").splitlines()
-                    if l.strip()]
+        tel_rows = _jsonl_rows(TELEMETRY)
     exposure_now = latest_exposure(tel_rows, sid)
     # ADV from the stage-8 OHLCV cache, if this instrument has one
     adv = None
