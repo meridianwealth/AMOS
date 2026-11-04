@@ -149,3 +149,51 @@ unlabelled pytest row, so its share of a close is not separable from the gates. 
 hermetic lane's count moved from 10,161 (2026-10-23) to 11,415 (2026-11-04); the
 suite grows about a hundred tests a day, which is the reason the policy matters more
 than any one-off cut.
+
+## §7 Dated addition, 2026-11-04 (same day): the three legs this note was written without
+
+*Added by amos-assistant after `tests/test_r24_proposal_legs.py` named this note among the
+twelve without a graded source row, a simulation leg or an Agreement line (prod-18's
+suite, relayed the same evening). §1 to §6 are unchanged. Nothing here changes the
+proposal; it adds what the note owed under R-24 (c).*
+
+### §7.1 Sources, graded
+
+| Grade | Source | What it says | What it shapes here |
+|---|---|---|---|
+| A | Rothermel, G. and Harrold, M. J. (1996), "Analyzing Regression Test Selection Techniques", *IEEE Transactions on Software Engineering* 22(8), 529–551 | A selection technique is SAFE when it selects every test whose outcome the change can alter; safety is decided by which dependencies the technique can see, and a technique blind to a dependency class is unsafe on exactly that class | build (1) selects by import closure, which cannot see a test that reaches a module by a path string or a subprocess; §7.2 measures that class on our own tree, and it is why §4 pre-registers a recall replay before any selected run may stand in for the suite |
+| B | pytest documentation, "How to use the cache" and the `--durations` option (pytest 8 docs, the tool's own pages) | `-p no:cacheprovider` disables the last-failed and duration cache; `--durations=N` prints the slowest N phases per run and `--durations-min` the floor | build (3)'s durations store is pytest's own `--durations` output written to a record, not a new timer; §2 found every runner passes `-p no:cacheprovider`, so no durations have ever been kept |
+| B | pytest-xdist documentation, `--dist worksteal` (the plugin's own page) | work stealing rebalances tests across workers when per-test durations are unequal | §1's 11–18 min parallel figure already runs under it; the close's serial step is the one step that does not |
+
+### §7.2 Simulation: closure-based selection over 60 commit worlds
+
+`artifacts/suite_time/closure_selection_sim_2026-11-04.py`, output beside it. The
+selector of build (1) — a test file is selected when it changed itself or its import
+closure (`adaptive_apex/governance/release_gates.py` `module_graph`, `closure`,
+`gate_modules` applied to the test's text) meets the commit's changed `.py` files — was
+simulated over the last 60 commits touching code as worlds. 756 test files.
+
+| Reading | Value |
+|---|---|
+| Share of test files selected, median over 60 worlds | 2.1% |
+| p90 | 19.6% |
+| Maximum (bd2cd248, a cost-registry change, 12 files) | 67.2% |
+| Worlds selecting at most 10% of the suite | 52 of 60 |
+| Worlds with a test file that NAMES a changed file as text and is not selected (the class Rothermel and Harrold call unsafe) | 47 of 60, 153 test files in all |
+| Worlds containing a changed non-test file that no test file's closure reaches | 52 of 60 |
+
+What this says: on the median change the selector runs a fiftieth of the suite, which
+is the whole of the time saving; and on four worlds in five it leaves out at least one
+test that names the changed file without importing it, so the selector is not safe on
+this tree as it stands. That is the gap §4's recall replay is for: a selected run may
+stand in for the suite only once the replay reads the string-named class into the
+selection, or shows those tests do not fail on those changes. The 52 worlds whose
+change no test reaches are not a selector defect: they are modules no test imports,
+the census's own reading.
+
+**Agreement:** the three legs agree. The literature says import-closure selection is
+unsafe on dependencies it cannot see; the simulation finds that class in 47 of 60
+recent commits on this tree; and §1's own-store measurement is what makes the saving
+worth having (a fiftieth of 11–18 min on the median change). They disagree on nothing;
+the simulation sharpens §5's B1 from a risk into a measured rate, and the build order in
+§4 stands with the recall replay moved ahead of any selected run being trusted.
