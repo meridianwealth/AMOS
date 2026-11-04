@@ -682,6 +682,9 @@ def add_to_cluster(src: str, key: str, local: str) -> str:
     want[key] = tuple(before[key]) + (local,)
     if after != want:
         raise IntakeRefused("the cluster patch did not read back")
+    # CL-505: a join never moves what the mechanism was written for
+    if _cluster_founded(out) != _cluster_founded(src):
+        raise IntakeRefused("the join moved a cluster's founded_on")
     return out
 
 
@@ -709,6 +712,9 @@ def add_cluster(src: str, nc: dict, local: str) -> str:
              f"        key={q(nc['key'])},",
              f"        mechanism={q(nc['mechanism'])},",
              f'        rows=("{local}",),',
+             # CL-505: the rows the mechanism is written for; a later join
+             # appends to `rows` and leaves this, so the views can say so
+             f'        founded_on=("{local}",),',
              f"        files=({files}),",
              f"        tier={int(nc['tier'])},"]
     if nc.get("note"):
@@ -720,6 +726,19 @@ def add_cluster(src: str, nc: dict, local: str) -> str:
     want[nc["key"]] = (local,)
     if after != want:
         raise IntakeRefused("the new cluster did not read back")
+    if _cluster_founded(out).get(nc["key"]) != (local,):
+        raise IntakeRefused("the new cluster's founded_on did not read back")
+    return out
+
+
+def _cluster_founded(src: str) -> Dict[str, tuple]:
+    """CL-505: each cluster's `founded_on`, () where the call carries none."""
+    out = {}
+    for call in _clusters_node(src).elts:
+        kw = {k.arg: k.value for k in call.keywords}
+        out[ast.literal_eval(kw["key"])] = (
+            tuple(ast.literal_eval(kw["founded_on"])) if "founded_on" in kw
+            else ())
     return out
 
 

@@ -18,7 +18,8 @@ REPO = Path(r"C:\dev\AdaptiveApex\Adaptive_Apex_OneClick_Prod")
 sys.path.insert(0, str(REPO))
 
 from tools.fold_clusters import (  # noqa: E402
-    CLUSTERS, done_keys, folded_in, open_in, open_rows, rows_label)
+    CLUSTERS, done_keys, folded_in, mechanism_lines, one_read, open_in,
+    open_rows, rows_label)
 
 METHOD = """okay let's do it in the following manner: make sure we do proper graded research before implementation. Primary sources first: journal papers, the practitioner's own book or blog, interview transcripts. Read at least one source that argues the other way. Grade every finding — **A** peer-reviewed and replicated · **B** practitioner-measured but self-published by someone selling something (say what) · **C** marketing or anecdote · **E** worth pre-registering as an experiment. Decide on A; let B shape; never lean on C. Reconcile the three sources rather than rank them: the code shows what actually runs, the vault shows what was intended and ruled, the research shows what is known to work each can be missing something the others supply. Where they disagree, work out *why* (stale document, unbuilt intent, an assumption the literature has since overturned) and decide on the reconciled picture not only that we should be break testing the research and see if we can double down and improvise on what's out there. if we do have a solution proposal which we think would be more superior we should put the solution into monte carlo to test it and then also double check if it misses scenarios that the research covered. before adopting it: reused holdout, hindsight labels, small N per cell, uncounted trials, cost differences, a settled ruling it re-opens, an existing module it duplicates. Fix what breaks; drop the fix if it can't be made honest. Only after that we implement.
 
@@ -67,6 +68,18 @@ def folded_note(c) -> str:
             f"CL-{', CL-'.join(open_in(c, LIVE))}.\n")
 
 
+def mechanism_md(c) -> str:
+    """CL-505: the mechanism with the rows it was written for, then each open
+    row in its own words — the block printed only the mechanism, which for a
+    cluster whose founding rows are folded can describe none of the work."""
+    with one_read():
+        ml = mechanism_lines(c, LIVE, width=300)
+    if len(ml) == 1:
+        return ml[0]
+    return (ml[0] + f"\n\n**{ml[1]}**\n\n"
+            + "\n".join(f"- {line.strip()}" for line in ml[2:]))
+
+
 def block(n: int, c) -> str:
     if c.key in DONE:
         return f"""
@@ -93,7 +106,7 @@ under you.
 ## {n}. {c.key}
 **tier {c.tier} · {rows_label(c, LIVE)} · {'RUNS ALONE' if c.alone else 'can share a wave'}**
 {folded_note(c)}
-{c.mechanism[:300]}{'…' if len(c.mechanism) > 300 else ''}
+{mechanism_md(c)}
 {alone}
 <details><summary>paste this whole block into a fresh window</summary>
 
