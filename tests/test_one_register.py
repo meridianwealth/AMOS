@@ -989,8 +989,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "0cf2170fcf5ccca5fd7c9cd4116d78b6ecb8dc85"~~   # its pin, struck 2026-11-04 by the F09 / CL-502 fold below
 #: ~~UNFOLDED_CL_BASELINE = 85~~   # 2026-11-04 by the F09 / CL-502 fold (prod-2f, ledger addendum 1062; -1 +0: CL-502 folded onto L56 CR-LOOP-RECORD; nothing arrived since the pin) MEASURED with id_registry.measure_pin at vault becac2b on HEAD's CL_DISPOSITION plus "502" only
 #: ~~UNFOLDED_CL_VAULT = "becac2b378e8b359fa708e244e706d6455937390"~~   # its pin, struck 2026-11-04 by the F16 / CL-523 + CL-525 fold below
-UNFOLDED_CL_BASELINE = 84   # 2026-11-04 by the F16 / CL-523 + CL-525 fold (prod-49, ledger addendum 1067; left since the pin: CL-523, CL-525; arrived: CL-534) MEASURED with id_registry.measure_pin at vault aaecbea on HEAD's CL_DISPOSITION plus "523" and "525" only, and the arithmetic closes
-UNFOLDED_CL_VAULT = "aaecbeaa091b3176d8b52f6f27cb2da7e311959d"
+#: ~~UNFOLDED_CL_BASELINE = 84~~   # 2026-11-04 by the F16 / CL-523 + CL-525 fold (prod-49, ledger addendum 1067; left since the pin: CL-523, CL-525; arrived: CL-534) MEASURED with id_registry.measure_pin at vault aaecbea on HEAD's CL_DISPOSITION plus "523" and "525" only, and the arithmetic closes
+#: ~~UNFOLDED_CL_VAULT = "aaecbeaa091b3176d8b52f6f27cb2da7e311959d"~~   # its pin, struck 2026-11-04 by the F129 / CL-514 fold below
+UNFOLDED_CL_BASELINE = 100   # 2026-11-04 by the F129 / CL-514 fold (prod-18, ledger addendum 1069; left since the pin: CL-514; arrived: CL-535, 536, 537, 538, 539, 540, 541, 542, 543, 544, 545, 546, 547, 548, 549, 550, 551) MEASURED with id_registry.measure_pin at vault e3c3a0e on HEAD's CL_DISPOSITION plus "514" only
+UNFOLDED_CL_VAULT = "e3c3a0ed5be46b786a3511b0dd301a4c6f120412"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1438,6 +1440,7 @@ UNFOLDED_CL_VAULT = "aaecbeaa091b3176d8b52f6f27cb2da7e311959d"
 #: concurrent engineering write. If one is ever required, it is its own dated
 #: ruling and not a line edit here.
 FOLDED_CL_IDS = frozenset({
+    "514",    # FOLDED_DONE (no register row) - an activity section on Telegram from the existing records, counts and words only, as R-CL514-1 was ruled (F129, addendum 1069)
     "502",    # L56 CR-LOOP-RECORD - a hold judgement is journaled write-ahead, its row carries the record, and the one reader of the count reads both judges (F09, prod-2f, addendum 1062)
     "505",    # L34 CR-CLUSTER-STATUS - a cluster records the rows its mechanism was written for and the views print each open row in its own words (F27, addendum 1061)
     "485",    # FOLDED_DONE (no register row) - r_rsi's docstring names Cutler's RSI, the form its verdicts were judged on, pinned to the arithmetic (F124, R-CL485-1, addendum 1055)

@@ -95510,3 +95510,66 @@ LEFTOVERS: R-CL517-4 is presented next as its own item — `RULING CL-517`
 
 RULINGS: CL-517 RATIFIED by Hussain on R-CL517-3, *"yes"* (addendum 1059: the intraday momentum family admitted beyond the two-instrument first pass to the theme cap of eight, as built); R-CL517-4 presented next; none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 1069 — F129 / CL-514 BUILT: an activity section on Telegram from the existing records, under content rule 3 unchanged (R-CL514-1, addendum 1043); and the record of a repair Hussain ruled, three NUL store tails, a store-floor file and two vintage tails after the machine stop of 16:45 on 2026-11-04 (session adaptive-apex-oneclick-prod-18, F129#2; 2026-11-04)
+
+**THE GAP.** `adaptive_apex/alerts/rules.py` `digest` printed nothing of what the live release is doing, though every part is measured. Hussain, verbatim: *"i need telegram to tell me more about what live copy is doing, where its looking, forward testing results, how many strategies get created etc"*.
+
+**THE BUILD (R3: what it does that the check does not require).** `adaptive_apex/alerts/activity.py`: sixteen lines, one per record, each a count or the estate's own word, listed with what each stands on in `SOURCES` and in `research/R-F129-activity-feed.md` section 2. Beyond the plants: it says how far a stream is behind the digest day, so a stopped loop reads as stopped; it names a missing or unreadable record in place of a count; and it reads a forward period by the word that saw a bar. Delivered by `scripts/loop_alerts.py` once a day and by `/activity` (`adaptive_apex/alerts/telegram.py`). `adaptive_apex/alerts/outbox.py` gains the `activity` row kind. Build commit fd159e8c.
+
+**ONE REAL DAY'S SECTION, as rendered, 2026-11-04, after the repair below:**
+
+```
+AMOS activity — newest record 2026-11-04
+• live copy: release r20261028-c10a975, adopt 2026-10-29 (as of 2026-10-29)
+• live bot: FLAT on BTC-USD, 0 orders in its saved state (as of 2026-05-01)
+• live orders: ABSENT, no record at data/live/order_events.jsonl
+• strategies created: 0 new strategies passed, 10 failed, on 2026-11-03, the newest judged day (as of 2026-11-03)
+• creation funnel: FLOWING: 34 passes (hold-premium 34), 279 failures in the 7 days to 2026-11-03; last pass 2026-10-29; doors failed most: sample_sufficiency 268, kc3_fragility 100, kc1_risk_gate 97 (as of 2026-11-03)
+• all judgements: 6354 judgements registered, 57 passed, 6260 failed, 37 still open (as of 2026-11-03)
+• looking: hunt: plan of 2026-11-04, phase 2026-Q4: focus equity@1d, forex@1d; 30 arms, 28 in the shadow slice (as of 2026-11-04)
+• looking: cells: newest 3000 cells, from 2026-11-02 to 2026-11-04: 828 instruments; by bar 1d 657, no bar size 575, 15m 446, 1h 442, 8h 441, 4h 439 (as of 2026-11-04)
+• looking: prospecting: 957 looks recorded 2026-11-04; targeting table 79 rows, mode shadow, crypto 70, equity 9; first ASM.AS, PAXG-USD, ASML.AS, DSFIR.AS, XAUT-USD (as of 2026-11-04)
+• parked for data: AUX_FEED 512 cells on 456 instruments; CLEAN_SERIES 352 cells on 179 instruments; MORE_HISTORY 42496 cells on 964 instruments (as of 2026-11-04)
+• paper book: 49 strategies admitted to paper on the registry (as of 2026-10-29)
+• forward T0: PARITY_OK 47, DEFECT_DATA_REVISION 2 (as of 2026-11-04)
+• forward T1: 49 strategies stepping, 40 in a position, 35 paper trades in the 7 days to 2026-11-04 (as of 2026-11-04)
+• forward T2: REFUSED 38, HOLDING_AT_T1 9, VOID 2 (as of 2026-11-04)
+• forward periods: strategy-days in the 7 days to 2026-11-04: QUIET 129, STALE 50, ACTIVE 35 (as of 2026-11-04)
+• learning from failures: learned: allocator, data_gate, findings, judge, lessons, shadow; waiting: frontier, tier_budget (as of 2026-11-04)
+```
+
+Read beside it: the funnel's FLOWING sits next to a last pass five days before its window's end and all 34 passes hold-premium, which is why the route split and the date are on the line. The ACTIVE 35 and T1's 35 paper trades are two records agreeing.
+
+**THE GATE.** `scripts/mc_f129_activity_feed.py`, pre-registered in its docstring: GREEN on seeds 20261104, 7 and fresh 91234. The per-line plant R-CL514-1 (iii) asks for is I1: every record of every line is removed in turn, and `tests/test_f129_activity_feed.py` runs it, so a line added later is planted the day it lands. Plants RED: metric on I2, silent-zero on I1, clock on I3, last-row on I5. The canary is a value planted in every metric field of every store, and in `data/tester/strategy_metrics.json`, on the planted world only. **Three defects in the gate or the line were found by running it:** the clock plant could not fire while the world's planted day was the day of writing; I6 first counted an unrelated page; I1 showed the judgement record reads short when a judged-row file is missing, so the line now refuses that.
+
+**THE REPAIR, ruled by Hussain and relayed by amos-assistant; every act re-proved on the live file first.** The machine stopped at about 16:45 on 2026-11-04. Tails of NUL bytes followed, and the creation loop died at startup at `scripts/loop_background.py` `progress_done`: 10 `JSONDecodeError` lines in `data/loop_state/bg_run.log`, status STOPPED. evidence@eb62c28e6d3c
+
+First ruling, Hussain, *"yes."*: cut three tails at the first NUL, after proving all NUL beyond it and a newline before it; keep the removed bytes; write by durable replace; leave the restart to the scheduled ensure. Done 17:22.
+- `data/trials/kc4_pool.jsonl`: 6,720 bytes removed, 186,557 rows kept, newest intact row S-BG-22267 dated 2026-11-04.
+- `data/loop_state/bg_predictions.jsonl`: 3,509 bytes removed, 49,580 rows kept, newest intact row run_on 2026-11-04, cell BDRFY.US|aux_extreme|2026-11-03.
+- `data/loop_state/bg_progress.jsonl`: 455 bytes removed, 451,649 rows kept, newest intact row 2026-11-04T16:43:33.532Z, cell BAL-USD.CC@1h@binance.
+Kept beside each store as `<store>.nul-tail-2026-11-04`.
+
+Second ruling, Hussain, *"yes"*, to both, done 17:37. The harm he accepted: a rewind between 16:45 and the fresh floor goes unseen, with the evidence snapshot's row floor as the second line.
+- `.git/amos-live-stores/1e8b05291ab5/floors.json`: 1,413 bytes, all NUL. Kept as `floors.json.nul-2026-11-04` beside it, then removed. The guard's first fresh reading: 17:40, taken by the scheduled ensure, FIRST floors for all eight guarded stores across creation, tester and fabric, `kc4_pool.jsonl` at 116,969,205 bytes. `guard_not_judged.jsonl` held at 24 rows afterward, checked at 17:47.
+- `data/cache/vintages/BAND-USD_CC_daily.jsonl`: 758 bytes removed, 44 rows kept. `data/cache/vintages/BDX_US_daily.jsonl`: 1,340 bytes removed, 58 rows kept. Each kept as `<ledger>.nul-tail-2026-11-04`.
+
+The result: the creation loop started on the scheduled ensure at 17:25:32Z (run bg-20261104T172532Z-67944) and was registering trials by 17:28. **The second start Hussain asked to see has not happened as of this entry.** Nothing was started by hand. **What this could not recover:** whatever was being written at the stop. The scan read only the last 4 KB of text files changed in the last two days, so damage earlier in a file would not have shown. The cause of the stop is inferred from the timing, not read from a record.
+
+**R-F129-1, self-resolved, provisional, IN FORCE AWAITING PRESENTATION:** the section goes as the digest's second message, not as text inside it. The digest alone is 3,411 of Telegram's 4,096 characters and the section 1,921, so one message would cut off the digest's cost-needs lines. Break-tested in the note, section 9: its own outbox row means a failed section retries alone. Known gap: the watcher's digest alarm does not watch the section.
+
+RULINGS: none raised. R-CL514-1 is built as ruled, with R-F129-1 self-resolved and provisional, routed to amos-assistant. The two repair rulings above are recorded, already given.
+
+**LEFTOVERS:**
+- `CL-544` the missing NUL-tail guard in the readers, logged into F98.
+- `CL-545` the exposure reader's last-row reduction, logged into F16.
+- `CL-546` the run room's admitted 0 when the registry is absent, logged into F22.
+- `CL-539` the Telegram wording, joined to this cluster by the door and still open.
+- `CL-540` the P0 daemon pages, joined to this cluster by the door and still open.
+- `LIMIT — the metric canary plants only the keys it lists; a new metric key is safe because each line reads named keys, which the canary does not prove`
+- `LIMIT — whether Hussain keeps reading the section is unmeasured, and Ancker's finding says a daily summary that rarely changes is exposed to that`
+- `LIMIT — the watcher's digest alarm does not watch the section, so a section that never sends shows only in the outbox`
+- `LIMIT — strategy figures are the later separate build R-CL514-1 (ii) names, and no row is open for it yet`
+
+FILES: adaptive_apex/alerts/activity.py; adaptive_apex/alerts/content.py (render_activity); adaptive_apex/alerts/outbox.py (the activity kind, activity_sent); adaptive_apex/alerts/telegram.py (/activity); scripts/loop_alerts.py (cycle); scripts/mc_f129_activity_feed.py; tests/test_f129_activity_feed.py; tests/test_alerts.py (test_cycle_first_run_baselines_sends_the_p0_and_the_digest_and_writes_the_heartbeat, 29 collected before and after); adaptive_apex/governance/gate_report.py (NON_RECORD_SITES); research/R-F129-activity-feed.md; artifacts/f129_activity_feed/gate_seeds_20261104_7_91234.json.

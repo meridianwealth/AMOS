@@ -2273,6 +2273,9 @@ CL_DISPOSITION: dict = {
     # ruled (1046) - the occasion's statistic kept as built with its measured size domain, F59's gate
     # accepted RED on the ruled checks, F65's gate pins the over-size side; no register row
     "203": FOLDED_DONE,
+    # F129 TELEGRAM-ACTIVITY-FEED (2026-11-04, prod-18, addendum 1069): CL-514 FIXED as R-CL514-1 was ruled (1043) - an activity section
+    # from the existing records, counts and words only; no register row
+    "514": FOLDED_DONE,
     # F131 (2026-11-03, prod-e0, addendum 1059): CL-517 FIXED - the first sub-day family
     # (intraday momentum) on a session clock, scoped as ruled (R-CL517-1) and priced from
     # minutes at the declared bound (R-CL517-2); CL-519 FIXED in the same diff - a 4h/8h
