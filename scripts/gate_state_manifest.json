@@ -10,6 +10,18 @@
   {"gate": "scripts/mc_f10_cost_knowledge_and_bounds.py", "path": "data/cache/AIQUY_US_15m.csv", "fault": "CL-424",
    "why": "as above"},
   {"gate": "scripts/mc_f10_cost_knowledge_and_bounds.py", "path": "data/cache/ATEYY_US_15m.csv", "fault": "CL-424",
-   "why": "as above"}
+   "why": "as above"},
+  {"gate": "scripts/mc_joint_signal_replay.py", "path": "data/cache/CHFZAR_FOREX_15m.csv", "fault": "CL-424",
+   "why": "check_fx_dating reads the cross's 15-minute bars; absent, the read falls through to the vendor and raises on the missing key"},
+  {"gate": "scripts/mc_joint_signal_replay.py", "path": "data/cache/CHFSGD_FOREX_15m.csv", "fault": "CL-424",
+   "why": "check_fx_dating reads the cross's 15-minute bars; absent, the read falls through to the vendor and raises on the missing key"},
+  {"gate": "scripts/mc_joint_signal_replay_v2.py", "path": "data/cache/CHFZAR_FOREX_15m.csv", "fault": "CL-424",
+   "why": "as above"},
+  {"gate": "scripts/mc_joint_signal_replay_v2.py", "path": "data/cache/CHFSGD_FOREX_15m.csv", "fault": "CL-424",
+   "why": "as above"},
+  {"gate": "scripts/mc_cost_corrections.py", "path": "data/cache/CHFZAR_FOREX_15m.csv", "fault": "CL-424",
+   "why": "it runs mc_joint_signal_replay's main, as above"},
+  {"gate": "scripts/mc_cost_corrections.py", "path": "data/cache/CHFSGD_FOREX_15m.csv", "fault": "CL-424",
+   "why": "it runs mc_joint_signal_replay's main, as above"}
  ]
 }

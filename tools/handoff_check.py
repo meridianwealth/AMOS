@@ -45,7 +45,8 @@ def main(argv=None) -> int:
     ap.add_argument("--no-tests", action="store_true")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
-    sys.stdout.reconfigure(encoding="utf-8")
+    # F118 / CL-535: line-buffered, so a close redirected to a file shows its lines as they happen
+    sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
     on = _dt.date.today().isoformat()
     state = AS.load()
     if a.closed:

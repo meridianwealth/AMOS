@@ -17,7 +17,10 @@ from adaptive_apex.governance import release_gates as RG
 
 REPO = Path(__file__).resolve().parents[1]
 #: the measured set of 2026-10-28; lower it when an entry is removed, never raise it
-MAX_ENTRIES = 5
+#: (raised once, 2026-11-04, F118, session prod-f7: ruling 951's LEFTOVERS says "the manifest's first filling
+#: measures the other eleven", and five entries were that filling's start. The six added were measured: the
+#: gate RED on the copy, the two FX 15-minute files copied in, mc_joint_signal_replay running to its end.)
+MAX_ENTRIES = 11
 
 
 def _manifest():

@@ -755,6 +755,7 @@ def cmd_list(a) -> int:
 
 
 def main(argv=None) -> int:
+    sys.stdout.reconfigure(line_buffering=True)     # F118 / CL-535: never a silent file for hours
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build"); b.add_argument("--commit", default="HEAD"); b.add_argument("--on")

@@ -152,6 +152,14 @@ WORKERS = 4
 # still FAILS. Three is a ceiling from loaded measurements (some ran beside
 # other work): the first TIMEOUT under a three-times budget re-opens CL-423.
 # A budget is never widened to pass one run.
+# mc_cl416_clock_joins, mc_f100_vault_readers, mc_f109_adopt_authority and
+# mc_f36_stage_report_notes added 2026-11-04 by session prod-f7 under addendum
+# 984's rule: each read TIMEOUT at the default in the promotion's run, and each
+# ran past it with no limit in a hermetic export of 1b1ddb4e, history carried,
+# four gates at once while several peers' closes and suites ran. These are loaded
+# measurements, so generous rather than solo. mc_f50_forward_judge (811 s and
+# 875 s) and mc_f98_store_writes (597 s) also read TIMEOUT there but finished
+# under the default when timed, so they keep it: no budget is widened to pass one run.
 #: the first measurement day; each entry now carries its own date
 GATE_BUDGETS_MEASURED_ON = "2026-10-28"
 #: CL-423 (C): the multiple of the recorded measurement each budget is
@@ -167,16 +175,20 @@ GATE_BUDGETS_S = {
     "scripts/mc_adopt_under_cooldown.py": 8219,     # measured 2739.4 s, recorded 2026-10-28
     "scripts/mc_cl172_retire_option.py": 10996,     # measured 3665.2 s, recorded 2026-10-28
     "scripts/mc_cl242_sitting_reach.py": 3065,      # measured 1021.4 s, recorded 2026-10-28
+    "scripts/mc_cl416_clock_joins.py": 3020,        # measured 1006.5 s, recorded 2026-11-04
     "scripts/mc_cl404_receipt_chain_anchor.py": 3032,  # measured 1010.5 s, recorded 2026-10-29
     "scripts/mc_cl409_g4_intraday.py": 9403,        # measured 3134.1 s, recorded 2026-10-29
     "scripts/mc_cl410_series_clock.py": 13122,      # measured 4374 s, recorded 2026-10-28
     "scripts/mc_cl415_sibling_identity.py": 6341,   # measured 2113.5 s, recorded 2026-10-29
     "scripts/mc_executor.py": 3349,                 # measured 1116.1 s, recorded 2026-10-28
+    "scripts/mc_f100_vault_readers.py": 4403,       # measured 1467.5 s, recorded 2026-11-04
     "scripts/mc_f102_averaged_trading.py": 13005,   # measured 4334.8 s, recorded 2026-10-28
+    "scripts/mc_f109_adopt_authority.py": 4112,     # measured 1370.5 s, recorded 2026-11-04
     "scripts/mc_f12_station.py": 9427,              # measured 3142.1 s, recorded 2026-10-28
     "scripts/mc_f13_breadth.py": 3042,              # measured 1013.7 s, recorded 2026-10-28
     "scripts/mc_f21_commit_route.py": 2601,         # measured 867 s, recorded 2026-10-28
     "scripts/mc_f29_restated_caches.py": 6337,      # measured 2112.2 s, recorded 2026-10-28
+    "scripts/mc_f36_stage_report_notes.py": 4725,   # measured 1574.7 s, recorded 2026-11-04
     "scripts/mc_f46_register_shape.py": 3218,       # measured 1072.5 s, recorded 2026-10-28
     "scripts/mc_f56_done_credit.py": 5694,          # measured 1898.0 s, recorded 2026-10-28
     "scripts/mc_hunt_by_shape.py": 5170,            # measured 1723.3 s, recorded 2026-10-28
@@ -431,6 +443,11 @@ def _default_runner(argv: Sequence[str], cwd: str, timeout: int) -> dict:
 def read_run(r: dict) -> str:
     if r.get("rc") is None:
         return TIMEOUT
+    # F118 / CL-543: an argparse usage exit gave no verdict, so it is NEEDS_ARGS and never a RED. A gate
+    # that checks its own arguments after parsing (`ap.error`) is invisible to `signal_of`, which reads
+    # only `required=True`: mc_cl172_frozen_stop and mc_cl199_forward_stopout read RED that way.
+    if r.get("rc") == 2 and "usage:" in str(r.get("tail") or ""):
+        return NEEDS_ARGS
     if r.get("rc") == "error" or r.get("rc") == HARNESS_ERROR_RC:
         return ERROR
     return GREEN if r["rc"] == 0 else RED
@@ -484,6 +501,8 @@ def run_gates(release_root: Path, selection: dict, *, python: str, on: str,
             # CL-474: which clauses an accepted gate's RED is on, by its entry's own reader;
             # a runner that kept no output reads no clause, so the gate is not accepted
             extra["red_clauses"] = AR.red_clauses(g, out) if out is not None else None
+        # F118 / CL-535: one flushed line per finished gate, so a working close is told from a dead one
+        print(f"  gate {g}: {verdict} rc {r.get('rc')} in {r.get('seconds')} s", flush=True)
         return g, {"verdict": verdict, "argv": argv[1:], "selected_for": why,
                    "budget_s": budget, **extra, **r}
 

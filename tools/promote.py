@@ -215,6 +215,7 @@ def cmd_status(a) -> int:
 
 
 def main(argv=None) -> int:
+    sys.stdout.reconfigure(line_buffering=True)     # F118 / CL-535: never a silent file for hours
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
