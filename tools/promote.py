@@ -90,8 +90,21 @@ def build_record(live: Path, full: str, *, on: dt.date, python: str, workers: in
     print("  2/3 changed-module simulation gates ...", flush=True)
     if anc:
         where = TR._hermetic_release(full, on, with_artifacts=True)
+        # F118 / CL-425 (ledger addenda 938 and 956), the PROMOTION half: the
+        # gates run with the commit's own history carried, as the release
+        # build's and the close's exports do. Without it, every gate that reads
+        # history (`git show <old>:path`, ancestry, `git log`) read RED here for
+        # the export's missing `.git` alone: 26 of the 65 failing gates of the
+        # 2026-11-03 attempt. A carry that fails is recorded, and the gates run
+        # as before: it can only remove a no-`.git` RED, never add one.
+        try:
+            history = SS.carry_history(live, where, full)
+        except Exception as exc:                    # noqa: BLE001 - recorded, never swallowed silently
+            history = {"error": f"{type(exc).__name__}: {exc}"}
+        print(f"      history carried: {history.get('error') or ('clean' if history.get('clean') else 'DIRTY')}")
         mc = RG.gate_release(live, where, base_commit=anc, head_commit=full, python=python,
                              on=on.isoformat())
+        mc["history"] = history
     else:
         where, mc = None, {"status": "NONE", "note": "no anchor: nothing to diff against"}
     print(f"      {mc.get('status')} failing {mc.get('failing') or 'none'}")
