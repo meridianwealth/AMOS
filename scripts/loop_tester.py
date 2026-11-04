@@ -38,6 +38,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import contextlib
 import datetime as _dt
 import json
 import os
@@ -245,6 +246,34 @@ def intake_sweep(on: str) -> dict:
             "parked_settled": parked_new, "waiting": waiting}
 
 
+#: F132, step 1 of R-CL521-1's build order (addendum 1063 clause viii), the split
+#: of a cycle's work across its stations, which nothing recorded. `main` hands
+#: this the clock; every direct caller of `one_cycle` leaves it None and records
+#: no timing. It times the runner's own scheduling and no station reads it, so
+#: `one_cycle` and the modules it calls stay clock-free (F14).
+_TIMING_CLOCK = None
+#: When this cycle was due: the last cycle's end plus the interval. None for the
+#: first cycle, which nothing scheduled. Set by `main`.
+_SCHEDULED = None
+#: The stations that run AFTER the progress row is written (the receipts and the
+#: L render), carried to the next cycle's row as `previous_cycle_tail`.
+_TAIL: dict = {}
+
+
+@contextlib.contextmanager
+def _timed(timing: dict, name: str):
+    """Record `name`'s start and end in epoch seconds, whether or not it
+    raised. Without a clock it records nothing and an unmeasured station is
+    absent from the row, never a zero."""
+    clock = _TIMING_CLOCK
+    start = clock() if clock else None
+    try:
+        yield
+    finally:
+        if clock:
+            timing[name] = {"start": round(start, 3), "end": round(clock(), 3)}
+
+
 def run_stations(fetched_on: str) -> dict:
     out = {}
     for script, flag in (("t0_parity_run.py", "--fetched-on"),
@@ -265,12 +294,16 @@ def run_stations(fetched_on: str) -> dict:
                                health_root=str(REPO / "data" / "health"))
                 out[script] = {"rc": None, "tail": _why}
                 continue
-        proc = subprocess.run(
-            [sys.executable, str(REPO / "scripts" / script),
-             flag, fetched_on],
-            capture_output=True, text=True, cwd=str(REPO))
+        took: dict = {}
+        with _timed(took, "t"):
+            proc = subprocess.run(
+                [sys.executable, str(REPO / "scripts" / script),
+                 flag, fetched_on],
+                capture_output=True, text=True, cwd=str(REPO))
         out[script] = {"rc": proc.returncode,
                        "tail": (proc.stdout or proc.stderr)[-400:]}
+        if took:
+            out[script]["timing"] = took["t"]
     return out
 
 
@@ -312,7 +345,10 @@ def _stamp_cycle(on: str, recorded_at: str):
 
 
 def one_cycle(on: str, recorded_at: Optional[str] = None) -> dict:
-    sweep = intake_sweep(on)
+    timing: dict = {}
+    cycle_start = _TIMING_CLOCK() if _TIMING_CLOCK else None
+    with _timed(timing, "intake_sweep"):
+        sweep = intake_sweep(on)
     # Lineage probe (addendum 210) — guarded, never breaks the cycle.
     try:
         from adaptive_apex.health.lineage_probe import (
@@ -321,7 +357,11 @@ def one_cycle(on: str, recorded_at: Optional[str] = None) -> dict:
     except Exception:
         pass
     stations = run_stations(on)
-    learning = forward_learning(on)
+    for _script, _st in stations.items():
+        if "timing" in _st:
+            timing[_script] = _st.pop("timing")
+    with _timed(timing, "forward_learning"):
+        learning = forward_learning(on)
     row = {"cycle_on": on, "intake": sweep,
            "t0_rc": stations["t0_parity_run.py"]["rc"],
            "t1_rc": stations["t1_paper_run.py"]["rc"],
@@ -335,23 +375,25 @@ def one_cycle(on: str, recorded_at: Optional[str] = None) -> dict:
     # this cycle day; the result rides on this cycle's progress row. Reads
     # the progress LEDGER, so this cycle's own admissions count next cycle.
     # Guarded: resolution never breaks the cycle.
-    try:
-        from adaptive_apex.testing.lesson_resolution import append_resolutions
-        row["lesson_resolution"] = append_resolutions(str(REPO), on)
-    except Exception as exc:                                   # noqa: BLE001
-        row["lesson_resolution"] = {"error": str(exc)[:200]}
+    with _timed(timing, "lesson_resolution"):
+        try:
+            from adaptive_apex.testing.lesson_resolution import append_resolutions
+            row["lesson_resolution"] = append_resolutions(str(REPO), on)
+        except Exception as exc:                               # noqa: BLE001
+            row["lesson_resolution"] = {"error": str(exc)[:200]}
     # F57 (2026-10-09, fault CL-164): proxy fidelity, SHADOW. Each declared
     # research proxy is replayed through the real paper engine beside its
     # trade route and written to `data/tester/proxy_fidelity.jsonl`; nothing
     # reads that store to decide (ruling R-F57-1 holds the scoring series).
     # The trade route is fetched at most once per cycle day. Guarded: the
     # shadow never breaks the cycle, and a failure rides on the row.
-    try:
-        from scripts.measure_proxy_fidelity import measure_registry
-        row["proxy_fidelity"] = measure_registry(on)
-    except Exception as exc:                                   # noqa: BLE001
-        row["proxy_fidelity"] = {"error": f"{type(exc).__name__}: "
-                                          f"{str(exc)[:200]}"}
+    with _timed(timing, "proxy_fidelity"):
+        try:
+            from scripts.measure_proxy_fidelity import measure_registry
+            row["proxy_fidelity"] = measure_registry(on)
+        except Exception as exc:                               # noqa: BLE001
+            row["proxy_fidelity"] = {"error": f"{type(exc).__name__}: "
+                                              f"{str(exc)[:200]}"}
     # F16 (2026-11-02, fault CL-480): the holder restatement reading, SHADOW.
     # Every registered holder leg's forward record (first-consumed returns,
     # every recorded T0 signal) against today's cache, and its history anchor
@@ -359,37 +401,47 @@ def one_cycle(on: str, recorded_at: Optional[str] = None) -> dict:
     # to `data/tester/holder_restatements.jsonl` only when a reading changes;
     # decides nothing (ruling 643 (1): a pass's later life is the forward
     # stage's monitoring). Guarded: the shadow never breaks the cycle.
-    try:
-        from adaptive_apex.testing.holder_restatement import measure as _hr_measure
-        row["holder_restatement"] = _hr_measure(str(REPO), on)
-    except Exception as exc:                                   # noqa: BLE001
-        row["holder_restatement"] = {"error": f"{type(exc).__name__}: "
-                                              f"{str(exc)[:200]}"}
+    with _timed(timing, "holder_restatement"):
+        try:
+            from adaptive_apex.testing.holder_restatement import measure as _hr_measure
+            row["holder_restatement"] = _hr_measure(str(REPO), on)
+        except Exception as exc:                               # noqa: BLE001
+            row["holder_restatement"] = {"error": f"{type(exc).__name__}: "
+                                                  f"{str(exc)[:200]}"}
     # F14: stamped before the row is written, so a stamp failure can be
     # carried ON the row rather than discovered nowhere.
     if recorded_at:
         err = _stamp_cycle(on, recorded_at)
         if err:
             row["stamp_error"] = err
+    if _TIMING_CLOCK:
+        timing["cycle"] = {"scheduled": _SCHEDULED, "start": round(cycle_start, 3),
+                           "end": round(_TIMING_CLOCK(), 3)}
+        if _TAIL:
+            timing["previous_cycle_tail"] = dict(_TAIL)
+            _TAIL.clear()
+        row["timing"] = timing
     _progress(row)
     # The L emitter (charter D2/D3, ledger addendum 269): one emit per loop
     # pass at the collection point. Guarded — reporting never breaks the
     # cycle, and an absent charter repo is simply no emit.
-    try:
-        # G-03A: chain receipts for any new events BEFORE the emit reads
-        # the chain — receipts precede consequences. Guarded like the
-        # emit: a chain problem never breaks the cycle, it discloses in
-        # the next verify.
-        import receipt_events
-        receipt_events.run(os.path.dirname(
-            os.path.dirname(os.path.abspath(__file__))))
-    except Exception:
-        pass
-    try:
-        from adaptive_apex.reporting.l_emitter import render_l
-        render_l()
-    except Exception:
-        pass
+    with _timed(_TAIL, "receipt_events"):
+        try:
+            # G-03A: chain receipts for any new events BEFORE the emit reads
+            # the chain — receipts precede consequences. Guarded like the
+            # emit: a chain problem never breaks the cycle, it discloses in
+            # the next verify.
+            import receipt_events
+            receipt_events.run(os.path.dirname(
+                os.path.dirname(os.path.abspath(__file__))))
+        except Exception:
+            pass
+    with _timed(_TAIL, "l_render"):
+        try:
+            from adaptive_apex.reporting.l_emitter import render_l
+            render_l()
+        except Exception:
+            pass
     return row
 
 
@@ -418,6 +470,12 @@ def main(reach_root: Optional[str] = None) -> int:
     if _reach:
         from adaptive_apex.health.runtime_reach import arm, cycle_done
         arm("tester", f"tester-{int(time.time())}")
+    # F132: the station timing's clock, the runner's scheduling only; see
+    # `_TIMING_CLOCK`. Armed by a continuous run, so a single `--run-on` pass
+    # and every test that drives `main` write the row they always wrote.
+    global _TIMING_CLOCK, _SCHEDULED
+    if args.continuous:
+        _TIMING_CLOCK = time.time
     while True:
         # ONE clock read per cycle, here and nowhere else (F14). `one_cycle`
         # and every module it calls stay clock-free, which is why the stamp has
@@ -432,6 +490,7 @@ def main(reach_root: Optional[str] = None) -> int:
                          ensure_ascii=False))
         if not args.continuous:
             return 0
+        _SCHEDULED = round(time.time() + args.interval_seconds, 3)
         time.sleep(args.interval_seconds)
         # Scheduling clock, runner-side only (loop_background's pattern):
         # advance the data date when the calendar does.
