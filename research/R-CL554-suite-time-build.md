@@ -123,3 +123,17 @@ The same reader serves the GATE selector, which this build does not change (`rel
 The saving is not measured. The note's B6 is an inference, and the durations store has no history until this lands. The store and the gate record are what will measure it. The first close on any commit still pays in full, because the nightly and the release gate do not feed the gate record (their tools are outside this build). If sessions keep running the full suite by habit, nothing here stops them: the drill stopped owing it, and that is all.
 
 **Agreement (the line §2 promised; §5 became the build, so it is here):** the three legs agree that an import closure is a usable selection, and disagree in the place that mattered. The sources warned that static selection hides dependencies (Shi et al.), and the dynamic measurement (§4) found exactly that, at a scale the recall replay could not see, because the proxy's events sit close to their code. The simulated plants prove the mechanism's parts and say nothing about recall. So the figure to quote is 0.95 on a proxy, with its hole found by another route, and the nightly stays the proof.
+
+## 8. The regression this build shipped, found after landing
+
+The build landed at b12fbaad with `tests/test_health_nightly_smoke.py` red: the real nightly, in an estate copy, ran past its 840 s budget. The full suite before landing did not show it, on a less loaded hour. Three runs of that one test, alone, under the same evening's load:
+
+| Commit | Result |
+|---|---|
+| e4602f30, before this build | passed, 643 s |
+| 359d913e, with one index per process | failed at the 840 s budget, 863 s |
+| 359d913e, with the nightly back on the regex selection | passed, 531 s |
+
+**My first explanation was wrong and the measurement refuted it.** I said the cost was the 20 s index rebuilt once per cluster, and told amos-assistant so before proving it. Caching the index did not cure it. The larger cause is that the nightly's `handoff_check.verify` RUNS each open cluster's selected tests, so the closure's size landed on the nightly as well as on the close: the note's B2 hub cost, in a caller the proposal never named. The index cache stays, because it is real and tested.
+
+**What changed.** `select_tests(closure=False)` is the nightly's per-cluster look, `adaptive_apex/health/assignment_health.py` passes it, and that look selects as it did before this build. A close and a builder still owe the closure. **The live nightly was slowed between b12fbaad and the fix, and gave no wrong verdict by this route.** The one figure above for the fix beating the old commit is not a saving claim: one run under an uncontrolled load.

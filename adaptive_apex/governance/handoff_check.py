@@ -632,10 +632,13 @@ def owned_elsewhere(failed: Iterable[str], own_rows: Iterable[str],
 
 # ------------------------------------------------------------- selection
 def select_tests(files: Iterable[str], extra: Iterable[str] = (),
-                 tests_dir: Optional[Path] = None) -> List[str]:
+                 tests_dir: Optional[Path] = None, closure: bool = True) -> List[str]:
     """The regex over test text, plus (CL-554) the import closure of the cluster's
     files, `governance/test_select.py`. The regex stays ADDITIVE: the pre-registered
-    replay in `scripts/mc_cl554_suite_time.py` decides whether it may ever go."""
+    replay in `scripts/mc_cl554_suite_time.py` decides whether it may ever go.
+    `closure=False` is the nightly's per-cluster look (`health/assignment_health.py`):
+    it re-reads every open cluster's tests each night, and at the closure's size that
+    pushed the nightly past its budget. The close and the builder owe the closure."""
     tdir = tests_dir or (REPO / "tests")
     files = list(files)
     pats = []
@@ -667,10 +670,10 @@ def select_tests(files: Iterable[str], extra: Iterable[str] = (),
             except OSError:
                 continue
     picked |= {t for t in extra if t}
-    if tests_dir is None and files:
+    if closure and tests_dir is None and files:
         try:
             from adaptive_apex.governance import test_select as TS
-            picked |= set(TS.select(files, REPO)["tests"])
+            picked |= set(TS.select(files, index=TS.index_for(REPO))["tests"])
         except Exception as exc:                        # noqa: BLE001
             # the regex's selection stands, and the close says what it lost
             print(f"  test selection: the closure could not be read ({type(exc).__name__}: {exc})", flush=True)

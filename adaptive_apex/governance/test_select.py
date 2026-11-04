@@ -197,6 +197,21 @@ class Index:
         return {f for f, s in self.text.items() if p in s or base in s}
 
 
+_INDEXES: Dict[str, Index] = {}
+
+
+def index_for(root) -> Index:
+    """One Index per root per process. A build takes about 20 s and the nightly's
+    `handoff_check.verify` asks once per cluster, so without this the nightly's run
+    grew past its 840 s budget (found by `tests/test_health_nightly_smoke.py`). The
+    tree a process reads is the tree it started on; only a long-lived process would
+    care, and no standing loop imports this."""
+    key = str(Path(root))
+    if key not in _INDEXES:
+        _INDEXES[key] = Index(root)
+    return _INDEXES[key]
+
+
 def select(changed: Iterable[str], root=None, *, index: Optional[Index] = None) -> dict:
     """{tests, why, whole_suite, version}. A changed test selects itself; a path
     nothing reaches selects nothing and is listed under `unreached`."""

@@ -285,11 +285,40 @@ def test_a_red_is_confirmed_serially_at_head():
 
 def test_the_regex_stays_additive_and_a_closure_failure_keeps_it(monkeypatch, tmp_path):
     (tmp_path / "test_named.py").write_text("from adaptive_apex.pkg import leaf\n")
+    monkeypatch.setattr(TS, "index_for", lambda root: None)
     monkeypatch.setattr(TS, "select", lambda *a, **k: {"tests": ["tests/test_by_closure.py"]})
     got = HC.select_tests(["adaptive_apex/pkg/leaf.py"], extra=["tests/test_extra.py"])
     assert "tests/test_by_closure.py" in got and "tests/test_extra.py" in got
     monkeypatch.setattr(TS, "select", lambda *a, **k: (_ for _ in ()).throw(OSError("no")))
     assert "tests/test_extra.py" in HC.select_tests(["adaptive_apex/pkg/leaf.py"], extra=["tests/test_extra.py"])
+
+
+def test_the_nightlys_per_cluster_look_keeps_the_regex(monkeypatch):
+    """`tests/test_health_nightly_smoke.py` found this: the nightly runs each open
+    cluster's selected tests, so the closure's size landed on it as well as on the close."""
+    monkeypatch.setattr(TS, "select", lambda *a, **k: pytest.fail("the closure was read"))
+    assert "tests/test_extra.py" in HC.select_tests(["adaptive_apex/pkg/leaf.py"], extra=["tests/test_extra.py"],
+                                                    closure=False)
+    src = (REPO / "adaptive_apex" / "health" / "assignment_health.py").read_text(encoding="utf-8")
+    assert "closure=False" in src
+
+
+def test_the_close_builds_one_index_per_process(monkeypatch, tmp_path):
+    """The nightly's `handoff_check.verify` calls `select_tests` once per cluster, and
+    an index takes about 20 s: per call, it pushed the nightly past its budget."""
+    builds = []
+
+    class Fake:
+        def __init__(self, root):
+            builds.append(root)
+
+    monkeypatch.setattr(TS, "Index", Fake)
+    monkeypatch.setattr(TS, "_INDEXES", {})
+    monkeypatch.setattr(TS, "select", lambda *a, **k: {"tests": []})
+    for _ in range(3):
+        HC.select_tests(["adaptive_apex/pkg/leaf.py"])
+    assert len(builds) == 1
+    assert TS.index_for(tmp_path) is TS.index_for(tmp_path) and len(builds) == 2
 
 
 def test_the_self_test_reads_the_same_selector(mini, monkeypatch):
