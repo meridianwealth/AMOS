@@ -1533,6 +1533,10 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-562": "K05",
     # an adopt-authority gate's negatives read against the live ledger (F118)
     "CL-563": "K05",
+    # a gate's own import failure read as a code RED (F118)
+    "CL-564": "K05",
+    # a gate RED as built with no ruling accepting or repairing it (F118)
+    "CL-565": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
