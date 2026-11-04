@@ -249,8 +249,8 @@ def judge_hold(dev: Sequence[float], held: Sequence[float], *,
     zero, and a cost rate written outside the registry - R-002).
 
     `effective_trials` and `trial_sr_variance` are the caller's pool count —
-    every hold screen ever registered counts (Bailey & Lopez de Prado 2014;
-    Harvey, Liu & Zhu 2016)."""
+    the whole programme's since F17 / CL-07 (`pool_deflation`), every hold
+    screen among it (Bailey & Lopez de Prado 2014; Harvey, Liu & Zhu 2016)."""
     from adaptive_apex.research.creation_score import compute
     from adaptive_apex.research.deflated_sharpe import minimum_track_record_length
     from adaptive_apex.research.drawdown_limit import calculate

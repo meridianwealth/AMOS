@@ -2514,9 +2514,27 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
                     "reason": f"{type(exc).__name__}: {str(exc)[:300]}"}
 
     g2, g2_why = None, ""
+    # F17 / CL-07: R-CL-23's count is the programme's, s18's, read from the pool
+    # as of this judgement, and the variance is set at this holdout's own length
+    # (`pool_deflation`). The cell's own count and score stay on the row beside
+    # it. The score gates nothing (addendum 621), so no verdict moves. A pool
+    # that cannot be read falls back to the cell and says so.
+    from adaptive_apex.research import pool_deflation as _pd
+    g2_n, g2_var, _g2_pool, g2_cell = eff_n, var_sh, None, None
     try:
-        g2 = compute(held, effective_trials=eff_n,
-                     trial_sr_variance=var_sh)
+        _pr = _pd.read_pool(read(POOL), as_of=run_on, interval=interval)
+        g2_n = max(eff_n, _pr.effective_trials + eff_n
+                   - max(clustered.effective_trials, 2))
+        g2_var = _pr.variance_at(len(held))
+        _g2_pool = _pr.as_record(len(held))
+    except Exception as exc:                            # noqa: BLE001
+        _g2_pool = {"state": "RAISED", "scope": "cell",
+                    "reason": f"{type(exc).__name__}: {str(exc)[:300]}"}
+    try:
+        g2 = compute(held, effective_trials=g2_n,
+                     trial_sr_variance=g2_var)
+        g2_cell = compute(held, effective_trials=eff_n,
+                          trial_sr_variance=var_sh)
     except CreationScoreMisuse as exc:
         g2_why = str(exc)
     g3 = g3_predicted_retention(in_sample_score=m_dev,
@@ -2667,7 +2685,17 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         # on. A RECORD: `final` above is already formed and reads none of it.
         **g4_persisted_fields(g4),
         "g4_candidate_split": None if _g4_split is None else _g4_split.as_record(),
-        "final_pass": final, "effective_trials": eff_n,
+        "final_pass": final, "effective_trials": g2_n,
+        # F17 / CL-07: what `effective_trials` and g2 stood on, the inputs a
+        # reader needs to re-read the score at another count, and today's cell
+        # scope beside it. A row without `g2_scope` was written at cell scope.
+        "g2_scope": _g2_pool.get("scope"), "g2_pool": _g2_pool,
+        "cell_effective_trials": eff_n,
+        "g2_cell_score": g2_cell.deflated_sharpe if g2_cell else None,
+        "g2_inputs": ({"sharpe": g2.sharpe, "observations": g2.observations,
+                       "skewness": g2.skewness, "kurtosis": g2.kurtosis,
+                       "expected_max_sharpe": g2.expected_max_sharpe}
+                      if g2 else None),
         # F06 / CL-200: WHICH estimator produced `effective_trials` (R-CL-18
         # requires the choice logged) — `NOMINAL` where the clusterer fell
         # back to the nominal count — and the candidate's own measured

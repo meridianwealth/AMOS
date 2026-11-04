@@ -177,11 +177,12 @@ def compute(heldout_returns: Sequence[float], *,
             trial_sr_variance: float) -> CreationScore:
     """The creation score from a held-out return series and the pool's count.
 
-    `effective_trials` comes from `trial_clustering.cluster_trials` over the
-    KC4 registry — the CLUSTERED count, per R-CL-23, never the nominal one.
-    `trial_sr_variance` is the variance of Sharpe across those trials, which
-    the caller measures from the pool; there is no default, for `deflate`'s
-    own stated reason.
+    `effective_trials` is the CLUSTERED count over the KC4 registry, per
+    R-CL-23, never the nominal one. `trial_sr_variance` is the variance of
+    Sharpe a trial of THIS series' length would show; there is no default, for
+    `deflate`'s own stated reason. The standing callers take both from
+    `pool_deflation` (F17 / CL-07): this docstring said so from the start while
+    the judge passed one cell's grid, which is what CL-07 logged.
     """
     if effective_trials < 1:
         raise CreationScoreMisuse(

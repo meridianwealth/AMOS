@@ -327,10 +327,26 @@ class PremiumStage:
             return {"sym": sym, "nominated": True, "duplicate": True}
         self._ids.add(nom.trial_id)
         self.counts["nominated"] += 1
+        # F17 / CL-07: the programme's count, the same as every rule's. The
+        # running count of hold screens made a score depend on the order a
+        # sweep reached the instrument (11 up to 694 on 2026-10-29). It stays
+        # the fallback for a pool that cannot be read, and the row says which.
         n_screens, var = self._screen_stats()
+        route_n = max(n_screens, 2)
+        g2_n, g2_var, g2_pool = route_n, var, None
+        try:
+            from adaptive_apex.research.pool_deflation import read_pool
+            _pr = read_pool(self._pool_rows(), as_of=self.run_on,
+                            interval=HOLD_INTERVAL)
+            g2_n = max(route_n, _pr.effective_trials)
+            g2_var = _pr.variance_at(len(held))
+            g2_pool = _pr.as_record(len(held))
+        except Exception as exc:                        # noqa: BLE001
+            g2_pool = {"state": "RAISED", "scope": "route",
+                       "reason": f"{type(exc).__name__}: {str(exc)[:300]}"}
         held_map = dict(zip(held_dates, held))
-        judged = hr.judge_hold(dev, held, effective_trials=max(n_screens, 2),
-                               trial_sr_variance=var, seed=self.seed,
+        judged = hr.judge_hold(dev, held, effective_trials=g2_n,
+                               trial_sr_variance=g2_var, seed=self.seed,
                                round_trip_cost=cost,
                                held_map=held_map,
                                held_book=self.held_book_fn(),
@@ -348,7 +364,8 @@ class PremiumStage:
             "instrument": sym, "interval": HOLD_INTERVAL, "run_on": self.run_on,
             "route": route, "stage": VERSION, "nominator": hr.NOMINATOR,
             "dev_psr": dev_psr, "nomination_basis": basis,
-            "effective_trials": max(n_screens, 2),
+            "effective_trials": g2_n, "g2_scope": g2_pool.get("scope"),
+            "g2_pool": g2_pool, "cell_effective_trials": route_n,
             "holdout_first": held_dates[0] if held_dates else None,
             "holdout_note": ("the holdout is the instrument's last quarter at "
                              "nomination; a hold has no fitted parameters, so "
