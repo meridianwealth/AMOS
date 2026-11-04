@@ -60,7 +60,9 @@ def test_fifteen_minute_resamples_from_native_five_minute(tmp_path, monkeypatch)
 
     def fake_urlopen(req, timeout=0):
         seen.append(req.full_url)
-        return _canned([(1789603200 + 300 * i, float(i)) for i in range(9)])
+        # 2026-09-17 13:30 UTC, the open: since CL-518 a session venue's slots start
+        # there, and bars at midnight UTC would lie outside the session
+        return _canned([(1789651800 + 300 * i, float(i)) for i in range(9)])
     monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
     monkeypatch.setattr(md, "_EODHD_INTRADAY_START", "2026-09-16")
     bars = md.get_bars({"symbol": "AMD.US", "source": "eodhd"},

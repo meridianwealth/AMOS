@@ -1016,6 +1016,7 @@ INTERVALS = ("15m", "1h", "4h", "8h", "1d")
 #: Binance kline interval names for the fetchable grains; 4h/8h derive
 #: locally from 1h (a resample is not a fetch — same rule as weekly).
 _BINANCE_NATIVE = {"15m": "15m", "1h": "1h"}
+#: Cut from 1h by the CLOCK on read (F14 / CL-518, `series/clock_bars.py`), never by position.
 _RESAMPLE_FROM_1H = {"4h": 4, "8h": 8}
 
 
@@ -1030,9 +1031,15 @@ class IntradayUnavailable(MarketDataMisuse):
 #: maximum span per request (its documented limits: 1m 120 days, 5m 600
 #: days, 1h 7200 days). 15m is not native there; it resamples from 5m.
 _EODHD_NATIVE = {"1h": ("1h", 7200), "15m": ("5m", 600)}
-_EODHD_RESAMPLE = {"15m": 3}          # three 5m closes -> one 15m close
+_EODHD_RESAMPLE = {"15m": 3}          # the last 5m close of each 15m slot (`series/clock_bars.py`)
 #: Non-US intraday history begins here at the vendor (its own FAQ).
 _EODHD_INTRADAY_START = "2020-10-01"
+
+
+def _clock_cut_hours(symbol: str, hourly: list, interval: str) -> list:
+    """A 4h or 8h series from the 1h one, by the symbol's own clock (CL-518)."""
+    from adaptive_apex.series import clock_bars as _CB
+    return _CB.cut_for(symbol, hourly, span_minutes=60 * _RESAMPLE_FROM_1H[interval], step_minutes=60)
 
 
 def _eodhd_intraday(symbol: str, interval: str, *, fetched_on: str,
@@ -1045,8 +1052,7 @@ def _eodhd_intraday(symbol: str, interval: str, *, fetched_on: str,
     if interval in _RESAMPLE_FROM_1H:
         hourly = _eodhd_intraday(symbol, "1h", fetched_on=fetched_on,
                                  refresh=refresh, observed_at=observed_at)
-        k = _RESAMPLE_FROM_1H[interval]
-        return hourly[k - 1::k]
+        return _clock_cut_hours(symbol, hourly, interval)
     native, max_days = _EODHD_NATIVE[interval]
     safe = symbol.replace("/", "-").replace(".", "_")
     path = CACHE / f"{safe}_{interval}.csv"
@@ -1114,11 +1120,14 @@ def _eodhd_intraday(symbol: str, interval: str, *, fetched_on: str,
             f"{symbol}: EODHD served no {native} bars since "
             f"{_EODHD_INTRADAY_START}")
     if interval in _EODHD_RESAMPLE:
-        k = _EODHD_RESAMPLE[interval]
-        series = series[k - 1::k]
+        from adaptive_apex.series import clock_bars as _CB
+        series = _CB.cut_for(symbol, series, span_minutes=15, step_minutes=5)
+        if not series:
+            raise IntradayUnavailable(f"{symbol}: no {interval} slot closed in the {native} bars served")
     sidecar = {
         "symbol": symbol, "vendor": "eodhd-intraday",
         "native_interval": native, "interval": interval,
+        **({"cut": "clock-v1"} if interval in _EODHD_RESAMPLE else {}),
         "fetched_on": fetched_on, "bars": len(series),
         "first": series[0][0], "last": series[-1][0],
         "note": "disposable cache of an API fetch (addendum 132); "
@@ -1201,8 +1210,7 @@ def get_bars(spec: dict, *, interval: str, fetched_on: str,
     if interval in _RESAMPLE_FROM_1H:
         hourly = get_bars(spec, interval="1h", fetched_on=fetched_on,
                           refresh=refresh, observed_at=observed_at)
-        k = _RESAMPLE_FROM_1H[interval]
-        return hourly[k - 1::k]
+        return _clock_cut_hours(symbol, hourly, interval)
 
     safe = symbol.replace("/", "-").replace(".", "_")
     path = CACHE / f"{safe}_{interval}.csv"

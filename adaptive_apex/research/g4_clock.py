@@ -70,7 +70,7 @@ IDENTITY_MODULE = "adaptive_apex.series.sibling_identity"
 
 #: How a bar KEY relates to the bar's span, per creation-loop interval.
 #: 15m and 1h are native bars keyed by their start. 4h and 8h are NOT bars:
-#: `market_data` takes every k-th hourly close (`hourly[k - 1::k]`,
+#: `market_data` takes each clock slot's last hourly close (`series/clock_bars.py`,
 #: `_RESAMPLE_FROM_1H`), so the key is the start of the block's LAST hour and
 #: the return runs from the previous block's close to this one's. Pinned
 #: against `market_data._RESAMPLE_FROM_1H` by the tests.

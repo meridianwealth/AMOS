@@ -82,9 +82,11 @@ BAR_STEP = {"15m": _dt.timedelta(minutes=15), "1h": _dt.timedelta(hours=1),
 #: How long after its STAMP a cached bar closes, per vendor and interval —
 #: read from `data_vendors/market_data.py`, never assumed.
 #:   binance: the stamp is the kline's open; 15m and 1h are native, 4h and 8h
-#:     are every 4th / 8th 1h bar by position (`hourly[k - 1::k]`).
-#:   eodhd: 15m is every third NATIVE 5m bar by position, stamped with that
-#:     5m bar's start; 1h is native; 4h and 8h are positional cuts of 1h.
+#:     are the last 1h bar of each clock slot (`series/clock_bars.py`, CL-518).
+#:   eodhd: 15m is the last NATIVE 5m bar of each clock slot, stamped with that
+#:     5m bar's start; 1h is native; 4h and 8h are clock cuts of 1h. A 15m file
+#:     fetched before CL-518 is still every third 5m bar, and these offsets hold
+#:     of it too: its sidecar has no `cut` key until it is next fetched.
 CLOSE_AFTER_STAMP = {
     "binance": {"15m": _dt.timedelta(minutes=15), "1h": _dt.timedelta(hours=1),
                 "4h": _dt.timedelta(hours=1), "8h": _dt.timedelta(hours=1)},
