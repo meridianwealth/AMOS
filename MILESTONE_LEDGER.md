@@ -96273,3 +96273,18 @@ LEFTOVERS: the ratified provisionals read as open in the ruling queue until it r
 
 RULINGS: every self-resolved provisional on the ledger through addendum 1095 RATIFIED by Hussain as built, *"yes"*, on the assistant's question whether his acceptance covers the older ones not shown to him; none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); artifacts/provisionals_accepted_2026-11-06/candidates.json; artifacts/provisionals_accepted_2026-11-06/list_candidates.py; research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 1097 — CL-424's shrink-only manifest grows once by four entries, RULED by Hussain, for `mc_cl517_intraday_family.py`'s cache files; it stays shrink-only after that (session amos-assistant presenting prod-2f's question; 2026-11-06)
+
+**What was presented.** Every close works from a clean copy of the code, and `scripts/mc_cl517_intraday_family.py` reads four 15m cache files (SPY.US, AMD.US, BTC-USD.CC, EURUSD.FOREX) that `scripts/gate_state_manifest.json` does not declare, so it reads RED on every close for a missing file. Addendum 951's ruled words are "shrink-only", so declaring them needed his word. Proposal as put: (1) add these four files, each citing this measurement; (2) a one-off exception, the list staying shrink-only afterwards. He was told it has not been run through a real close, and that one of the four may already be carried.
+
+**Measured by prod-2f, in a scratch export of HEAD with no API key.** Bare: rc 1 in about 0.5 s, `MarketDataMisuse: EODHD_API_KEY not found`, matching the rc 1 at 0.4 to 0.5 s the closes recorded. With the four files and the gate's pre-registration file: GREEN in 33 s, all ten invariants. The close output keeps no tail, so this is a reproduction and not the real run's own text.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** CL-424's ruling is amended once: up to four (gate, path) entries may be added for this gate, the cap and `tests/test_gate_state_manifest.py` moving by that many in the same act, and a file the copy already carries owes no entry. The list stays shrink-only afterwards. Any further growth is a new question to him. The build is prod-2f's under F131.
+
+LEFTOVERS: the entries are not yet added and have not been read through a real close — `CL-424`
+
+RULINGS: CL-424 RULED by Hussain, *"yes"* (the gate-state manifest grows once by up to four entries for `mc_cl517_intraday_family.py` and stays shrink-only after that); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
