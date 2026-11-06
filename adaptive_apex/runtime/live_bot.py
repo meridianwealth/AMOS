@@ -957,7 +957,8 @@ class LiveBot:
             sync = self.account_sync.assess(
                 result, venue_positions=venue_positions,
                 local_positions=local_positions, venue_orders=venue_orders,
-                local_order_ids={str(o.get("order_id")) for o in local_orders})
+                local_order_ids={str(o.get("order_id")) for o in local_orders},
+                now=float(self.clock()) if self.clock is not None else None)
             repaired = self._apply_repairs(sync.repairs)
             picture_agrees = sync.agrees
             if repaired:

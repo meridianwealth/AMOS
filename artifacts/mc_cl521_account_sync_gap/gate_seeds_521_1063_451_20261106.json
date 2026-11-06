@@ -1,0 +1,22 @@
+{
+ "invariants": {
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": true,
+  "I5": true,
+  "I6": true,
+  "I7": true
+ },
+ "ran": {
+  "10s/real": 399,
+  "10s/transient": 399,
+  "30s/real": 428,
+  "30s/transient": 428,
+  "5s/real": 396,
+  "5s/transient": 396,
+  "60s/real": 377,
+  "60s/transient": 377
+ },
+ "transients_repaired_if_passes_counted": 826
+}

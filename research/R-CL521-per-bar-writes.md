@@ -93,3 +93,17 @@ Code against vault: `one_per_period`'s docstring describes every row before this
 ## Limits, stated
 
 Not live until a release carrying it is adopted, which is Hussain's act. The runner's wiring is proved by a source check only: no real cycle has run on it, so the first adopted cycle should be read against §Measurement. The rate of 61 a day counts period and bucket rows on the record's history, not a run of the new code. CL-521 stays OPEN: the scheduler, the order module, the watcher's heartbeat, the bound re-derived from drift, `account_sync`'s minimum time and retiring T2 `--live` are not built.
+
+## §8 Clause (vii): the minimum time between counted disagreements (dated 2026-11-06, same day)
+
+`research/R-CL521-live-loop-cadence.md` §11 (12), the blind read: *"`account_sync` K_MISSES = 2 counts RECONCILES, not seconds, and was measured at its own cadence (addendum 451); at a 5 s poll two misses can fall inside one in-flight transition and trigger a false repair."* R-CL521-1 (vii) offers a minimum time or a re-measure; this builds the minimum time, because a re-measure needs transition durations and no store records them.
+
+**The figure.** `MIN_COUNT_GAP_S = 55.0`, derived and not measured: K=2 was measured at one reconcile a minute (`scripts/mc_position_sync.py`, `adaptive_apex/run_live_loop.py` `RECONCILE_EVERY_CYCLES`, 12 cycles of 5 s), less one 5 s poll so today's path counts every pass as before. **It carries the meaning K=2 was measured with into seconds. It does not say how long a transition lasts.**
+
+**What it does.** A miss sooner than the gap after the last counted one holds the run; the gate stays held either way, because `agrees` reads the disagreement and not the run. No clock, every pass counts. `live_bot.reconcile` hands its threaded clock; `order_race_harness` runs with no clock, so every pass counts there as before.
+
+**The gate.** `scripts/mc_cl521_account_sync_gap.py`, on the shipped `AccountSync`, GREEN on seeds 521, 1063, 451 and fresh 20261106, 400 worlds a seed; four plants RED on their own invariants. Its I6 is the reason for the rule: with passes counted, 826 transients at the faster cadences repaired a picture that was about to agree. That count depends on the a priori 2 to 45 s lengths, so it shows the failure exists and estimates no rate.
+
+**The price.** A real disagreement at a fast cadence now waits up to 55 s plus a period to repair instead of one period, the same wait it has today. The gate stays held throughout, so no order goes out on the wrong picture.
+
+**Limits.** Nothing runs faster than a minute yet, so at today's cadence this changes nothing, and it is not live until a release carrying it is adopted. The stamp is in memory, as the run always was, so a restart forgets it.

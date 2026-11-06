@@ -62,6 +62,17 @@ from adaptive_apex.runtime.reconciler import (
 
 K_MISSES = 2
 
+#: R-CL521-1 clause (vii): the least time between two COUNTED disagreements of one
+#: identity. K_MISSES counts reconciles, and was measured at one reconcile a minute
+#: (`scripts/mc_position_sync.py`; `run_live_loop.RECONCILE_EVERY_CYCLES`, 12 cycles
+#: of 5 s). So K=2 has only ever meant two misses about a minute apart; at a faster
+#: reconcile, two could fall inside one in-flight transition and repair a picture
+#: that was about to agree. Derived from that cadence, less one 5 s poll so that
+#: today's path, whose passes are at least 60 s apart, counts every pass exactly as
+#: before. It is NOT a measurement of how long a transition lasts: no store records
+#: that. The gate is `scripts/mc_cl521_account_sync_gap.py`.
+MIN_COUNT_GAP_S = 55.0
+
 #: Verdict kinds that mean the picture DISAGREES with the venue.
 DISAGREE = frozenset({MISSING_AT_VENUE, MISSING_LOCALLY, QTY_MISMATCH,
                       UNIDENTIFIABLE, CASH_MISMATCH})
@@ -94,14 +105,31 @@ class SyncResult:
 class AccountSync:
     k_misses: int = K_MISSES
     runs: Dict[str, int] = field(default_factory=dict)
+    min_gap_s: float = MIN_COUNT_GAP_S
+    counted_at: Dict[str, float] = field(default_factory=dict)
+
+    def _count(self, identity: str, now: Optional[float]) -> int:
+        """The identity's run after this pass's disagreement. With no clock every
+        pass counts, as before. With one, a miss sooner than `min_gap_s` after the
+        last counted one holds the run where it is: the gate stays held either way,
+        because `agrees` reads the disagreement and not the run."""
+        n = self.runs.get(identity, 0)
+        at = self.counted_at.get(identity)
+        if now is not None and n > 0 and at is not None and now - at < self.min_gap_s:
+            return n
+        if now is not None:
+            self.counted_at[identity] = now
+        return n + 1
 
     def assess(self, report: dict, *, venue_positions: list, local_positions: list,
-               venue_orders: list, local_order_ids: set) -> SyncResult:
+               venue_orders: list, local_order_ids: set,
+               now: Optional[float] = None) -> SyncResult:
         verdicts = list(report.get("verdicts") or [])
         bad = [v for v in verdicts if v.get("kind") in DISAGREE]
         seen = {v["identity"] for v in bad}
         # a run is CONSECUTIVE: an identity that agreed this pass restarts at 0
-        self.runs = {i: self.runs.get(i, 0) + 1 for i in seen}
+        self.runs = {i: self._count(i, now) for i in seen}
+        self.counted_at = {i: t for i, t in self.counted_at.items() if i in seen}
         quarantined = sorted(i for i, n in self.runs.items() if n >= self.k_misses)
         vpos = {str(p.get("symbol")): float(p.get("quantity", 0.0)) for p in venue_positions}
         lpos = {str(p.get("symbol")): float(p.get("quantity", 0.0)) for p in local_positions}
