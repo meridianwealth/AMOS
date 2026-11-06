@@ -119,6 +119,24 @@ admissions:
       predict its last 30 minutes on a 15m series, held inside that one day; a
       horizon no listed variant reaches; the grid's confirm arm adds the
       published second signal (the half-hour before the hold also rose)
+  # CL-577 (2026-11-06, session prod-53): the rule programme's first admissions. Rule entry is engineering's by
+  # R-CL577-1 (ledger addendum 1091, Hussain), through addendum 533 R2 and R3 and CL-254's bar. Each entry's door
+  # record is under artifacts/rule_programme_2026-11-06/. Refused, with their reasons: config/rule_programme.yaml.
+  - family: opex_week
+    theme: seasonality
+    ruled: "2026-11-06"
+    ruling: "R-CL577-1, ledger addendum 1091"
+    tests: "whether US-listed equities earn more from the Friday before the third Friday to expiry (Stivers & Sun 2013), a window the turn-of-month rule cannot express"
+  - family: nr7_close
+    theme: momentum
+    ruled: "2026-11-06"
+    ruling: "R-CL577-1, ledger addendum 1091"
+    tests: "whether the narrowest bar of seven with an up close continues over the next few daily bars on listed equities; the first rule reading the range (R-CL571-1)"
+  - family: abnormal_drop
+    theme: short_term_reversal
+    ruled: "2026-11-06"
+    ruling: "R-CL577-1, ledger addendum 1091"
+    tests: "whether a daily fall below mean less 1.5 sd rebounds over three days on crypto (Caporale & Plastun 2020), the sign the largest coins' daily momentum argues against"
 
 # PARKED, 2026-10-19 -- R-F67-1, RULED by Hussain (ledger addendum 797, verbatim
 # "yes for both"): martingale_dca LEFT short_term_reversal's first pass above

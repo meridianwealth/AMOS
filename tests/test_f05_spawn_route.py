@@ -388,7 +388,7 @@ def test_plant_f_every_family_the_loop_spawns_resolves_under_the_judges_key():
     # v4 entry; the version pin moved with it, the resolution check did not.
     # mech-v6 (CL-517, 2026-11-03) added the sub-day family and changed no v4
     # or v5 entry; the pin moved again, the resolution check did not.
-    assert fm.MECHANISM_VERSION == "mech-v6"
+    assert fm.MECHANISM_VERSION == "mech-v7"  # v7 2026-11-06 (CL-577) changed no v4 entry either
     assert "mech-v4" in fm.PREVIOUS_MECHANISM_VERSIONS
     assert "mech-v5" in fm.PREVIOUS_MECHANISM_VERSIONS
     for fam, mech in MECH_V4.items():

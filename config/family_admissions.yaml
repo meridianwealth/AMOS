@@ -62,3 +62,9 @@ admissions:
   #      ruled 0.5; the screen leg UNMEASURED, no look yet;
   #      artifacts/cl517_intraday_2026-11-03/r2_breadth_intraday_momentum.json).
   - {family: intraday_momentum, basis: ruling, dated: "2026-11-03", authority: "R-CL517-3 (CL-517), ledger addendum of 2026-11-03 (session prod-e0)"}
+  # ---- CL-577 (2026-11-06): the rule programme's first admissions. Rule entry is engineering's by R-CL577-1
+  #      (ledger addendum 1091), which names no family, so each entry here cites its bench verdict and R2's
+  #      breadth reading. The screen leg is UNMEASURED, no look yet, as at CL-473 and CL-517.
+  - {family: opex_week, basis: ruling, dated: "2026-11-06", authority: "R-CL577-1, addendum 1091; bench breadth +0.606, artifacts/rule_programme_2026-11-06/bench/opex_week__equity__1d.json"}
+  - {family: nr7_close, basis: ruling, dated: "2026-11-06", authority: "R-CL577-1, addendum 1091; bench breadth +0.584, artifacts/rule_programme_2026-11-06/bench/nr7_close__equity__1d.json; venue_nr7_close.json 4.5%"}
+  - {family: abnormal_drop, basis: ruling, dated: "2026-11-06", authority: "R-CL577-1, addendum 1091; bench breadth +0.554, artifacts/rule_programme_2026-11-06/bench/abnormal_drop__crypto__1d.json"}

@@ -1,0 +1,269 @@
+{
+ "crypto": {
+  "ADA-USD.CC": {
+   "days": 702,
+   "differ": 7,
+   "first": "2024-11-16",
+   "last": "2026-11-04",
+   "our_entries": 53,
+   "venue_entries": 56
+  },
+  "ALGO-USD.CC": {
+   "days": 708,
+   "differ": 12,
+   "first": "2024-11-16",
+   "last": "2026-11-04",
+   "our_entries": 43,
+   "venue_entries": 41
+  },
+  "APT-USD.CC": {
+   "days": 0,
+   "differ": 0,
+   "first": null,
+   "last": null,
+   "our_entries": 0,
+   "venue_entries": 0
+  },
+  "ATOM-USD.CC": {
+   "days": 707,
+   "differ": 8,
+   "first": "2024-11-16",
+   "last": "2026-11-04",
+   "our_entries": 43,
+   "venue_entries": 43
+  },
+  "AVAX-USD.CC": {
+   "days": 708,
+   "differ": 6,
+   "first": "2024-11-16",
+   "last": "2026-11-04",
+   "our_entries": 55,
+   "venue_entries": 57
+  },
+  "BCH-USD.CC": {
+   "days": 701,
+   "differ": 9,
+   "first": "2024-11-16",
+   "last": "2026-11-04",
+   "our_entries": 45,
+   "venue_entries": 44
+  },
+  "BTC-USD.CC": {
+   "days": 688,
+   "differ": 1,
+   "first": "2024-11-16",
+   "last": "2026-11-05",
+   "our_entries": 60,
+   "venue_entries": 61
+  },
+  "DOT-USD.CC": {
+   "days": 706,
+   "differ": 8,
+   "first": "2024-11-16",
+   "last": "2026-11-04",
+   "our_entries": 51,
+   "venue_entries": 51
+  },
+  "ETC-USD.CC": {
+   "days": 710,
+   "differ": 20,
+   "first": "2024-11-16",
+   "last": "2026-11-04",
+   "our_entries": 63,
+   "venue_entries": 67
+  },
+  "ETH-USD.CC": {
+   "days": 701,
+   "differ": 5,
+   "first": "2024-11-16",
+   "last": "2026-11-05",
+   "our_entries": 68,
+   "venue_entries": 67
+  },
+  "KAS-USD.CC": {
+   "days": 0,
+   "differ": 0,
+   "first": null,
+   "last": null,
+   "our_entries": 0,
+   "venue_entries": 0
+  },
+  "LINK-USD.CC": {
+   "days": 708,
+   "differ": 7,
+   "first": "2024-11-16",
+   "last": "2026-11-04",
+   "our_entries": 61,
+   "venue_entries": 60
+  },
+  "LTC-USD.CC": {
+   "days": 695,
+   "differ": 6,
+   "first": "2024-11-16",
+   "last": "2026-11-04",
+   "our_entries": 66,
+   "venue_entries": 66
+  },
+  "NEAR-USD.CC": {
+   "days": 710,
+   "differ": 5,
+   "first": "2024-11-16",
+   "last": "2026-11-04",
+   "our_entries": 42,
+   "venue_entries": 43
+  },
+  "POL-USD.CC": {
+   "days": 0,
+   "differ": 0,
+   "first": null,
+   "last": null,
+   "our_entries": 0,
+   "venue_entries": 0
+  },
+  "SOL-USD.CC": {
+   "days": 706,
+   "differ": 4,
+   "first": "2024-11-16",
+   "last": "2026-11-04",
+   "our_entries": 50,
+   "venue_entries": 48
+  },
+  "TON-USD.CC": {
+   "days": 0,
+   "differ": 0,
+   "first": null,
+   "last": null,
+   "our_entries": 0,
+   "venue_entries": 0
+  },
+  "TRX-USD.CC": {
+   "days": 668,
+   "differ": 12,
+   "first": "2024-11-16",
+   "last": "2026-11-04",
+   "our_entries": 63,
+   "venue_entries": 67
+  },
+  "XLM-USD.CC": {
+   "days": 702,
+   "differ": 10,
+   "first": "2024-11-16",
+   "last": "2026-11-04",
+   "our_entries": 48,
+   "venue_entries": 54
+  },
+  "XRP-USD.CC": {
+   "days": 709,
+   "differ": 8,
+   "first": "2024-11-16",
+   "last": "2026-11-04",
+   "our_entries": 54,
+   "venue_entries": 56
+  }
+ },
+ "crypto_pooled": {
+  "differ": 128,
+  "share": 0.1453,
+  "venue_entries": 881
+ },
+ "equity": {
+  "AAPL": {
+   "days": 498,
+   "differ": 1,
+   "first": "2024-11-08",
+   "last": "2026-11-04",
+   "our_entries": 41,
+   "venue_entries": 40
+  },
+  "AMD": {
+   "days": 498,
+   "differ": 0,
+   "first": "2024-11-08",
+   "last": "2026-11-04",
+   "our_entries": 41,
+   "venue_entries": 41
+  },
+  "AZN": {
+   "days": 18,
+   "differ": 0,
+   "first": "2026-10-12",
+   "last": "2026-11-04",
+   "our_entries": 1,
+   "venue_entries": 1
+  },
+  "CHRW": {
+   "days": 498,
+   "differ": 1,
+   "first": "2024-11-08",
+   "last": "2026-11-04",
+   "our_entries": 32,
+   "venue_entries": 31
+  },
+  "JPM": {
+   "days": 498,
+   "differ": 2,
+   "first": "2024-11-08",
+   "last": "2026-11-04",
+   "our_entries": 41,
+   "venue_entries": 39
+  },
+  "KO": {
+   "days": 498,
+   "differ": 2,
+   "first": "2024-11-08",
+   "last": "2026-11-04",
+   "our_entries": 36,
+   "venue_entries": 34
+  },
+  "MSFT": {
+   "days": 498,
+   "differ": 1,
+   "first": "2024-11-08",
+   "last": "2026-11-04",
+   "our_entries": 26,
+   "venue_entries": 25
+  },
+  "SONY": {
+   "days": 498,
+   "differ": 2,
+   "first": "2024-11-08",
+   "last": "2026-11-04",
+   "our_entries": 36,
+   "venue_entries": 36
+  },
+  "SPY": {
+   "days": 498,
+   "differ": 4,
+   "first": "2024-11-08",
+   "last": "2026-11-04",
+   "our_entries": 51,
+   "venue_entries": 51
+  },
+  "UL": {
+   "days": 499,
+   "differ": 3,
+   "first": "2024-11-07",
+   "last": "2026-11-04",
+   "our_entries": 25,
+   "venue_entries": 22
+  },
+  "XOM": {
+   "days": 499,
+   "differ": 0,
+   "first": "2024-11-07",
+   "last": "2026-11-04",
+   "our_entries": 35,
+   "venue_entries": 35
+  }
+ },
+ "equity_pooled": {
+  "differ": 16,
+  "share": 0.0451,
+  "venue_entries": 355
+ },
+ "precedent": {
+  "refused_range_rule": 0.354,
+  "worst_admitted": 0.142
+ },
+ "rule": "nr7_close"
+}

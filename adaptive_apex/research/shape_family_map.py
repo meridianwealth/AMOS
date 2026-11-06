@@ -174,12 +174,18 @@ FAMILY_SHAPE = {
     # PRIORI from the shape's definition: the sign of the asset's own past
     # return (its first half-hour), continuation-signed.
     "intraday_momentum": "trend",
+    # CL-577 (2026-11-06), R-CL577-1, CHOSEN A PRIORI from each shape's definition: a calendar window; a break out of
+    # a contracted range; a move stretched from its own recent mean.
+    "opex_week": "calendar",
+    "nr7_close": "breakout",
+    "abnormal_drop": "stretch",
 }
 
 #: The provisional part of version 2, named so no reader takes it as ruled.
 PROVISIONAL_SHAPES = frozenset({"aux_trend", "lead_lag", "aux_extreme",
                                 "volume_spike", "vrp_timing", "low_vol_rank",
-                                "rsi2_trend", "intraday_momentum"})
+                                "rsi2_trend", "intraday_momentum",
+                                "opex_week", "nr7_close", "abnormal_drop"})
 
 #: Each shape's bias direction (the 2026-10-09 key ruling: version 2
 #: "records each shape's bias direction"). CHOSEN A PRIORI from each shape's
@@ -233,18 +239,23 @@ FAMILY_THEME = {
         "lead_lag",
         # CL-517 (2026-11-03): intraday time-series momentum, the theme's
         # sub-day end (R-CL517-3, PROVISIONAL)
-        "intraday_momentum")},
+        "intraday_momentum",
+        # CL-577 (2026-11-06): a break out of a contracted bar (R-CL577-1)
+        "nr7_close")},
     **{f: "short_term_reversal" for f in (
         "stretch_reversion", "rsi_reversion", "stoch_rsi", "log_corridor",
         "divergence", "dead_cat", "martingale_dca",
         # CL-473 (2026-11-02): a short-horizon reversal entry, the theme's
         # fast end (R-CL473-1, PROVISIONAL)
-        "rsi2_trend")},
+        "rsi2_trend",
+        # CL-577 (2026-11-06): a fall stretched from its own recent mean (R-CL577-1)
+        "abnormal_drop")},
     # ~~aux_extreme: short_term_reversal~~ -- moved 2026-10-13 by the B1
     # break test (see FAMILY_SHAPE): distinct from every capped theme's
     # positions, a market-state read like the VRP.
     "aux_extreme": "regime_fragility",
     "seasonality": "seasonality",
+    "opex_week": "seasonality",     # CL-577 (2026-11-06, R-CL577-1)
     "low_vol_rank": "low_risk", "vol_target": "low_risk",
     "volume_spike": "liquidity",
     "vrp_timing": "regime_fragility",

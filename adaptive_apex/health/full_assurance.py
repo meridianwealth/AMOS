@@ -698,6 +698,17 @@ def run_full_assurance(run_on: str, root: str = ".",
     guarded("size by evidence, the T2 budget evidence (item 11)",
             _size_by_evidence)
 
+    def _rule_programme():
+        # CL-577: which cells hold how many designed rules, and what a building session can pick up. A line and no
+        # receipt: the table is a work list, and grading it would make a coverage target into a bar.
+        from adaptive_apex.research import rule_programme as _rp
+        if not os.path.exists(os.path.join(str(root), _rp.REGISTER)):
+            v9_lines["rule_programme"] = "no register at this root"
+            return []
+        v9_lines["rule_programme"] = _rp.summary_line(_rp.load(str(root)))
+        return []
+    guarded("rule programme, designed rules per cell (CL-577)", _rule_programme)
+
     def _cost_drift():
         # 2026-09-22 (addendum 327): every measured venue cost (Kraken
         # TradeVolume and Ticker samples, IBKR what-if previews and quote
@@ -1032,6 +1043,8 @@ def run_full_assurance(run_on: str, root: str = ".",
         lines.append(f"COST SENSITIVITY (item 10): {v9_lines['cost_sensitivity']}")
     if "size_by_evidence" in v9_lines:
         lines.append(f"SIZE BY EVIDENCE (item 11): {v9_lines['size_by_evidence']}")
+    if "rule_programme" in v9_lines:
+        lines.append(f"RULE COVERAGE (CL-577): {v9_lines['rule_programme']}")
     if "closure_chain" in v9_lines:
         lines.append(f"CLOSURE CHAIN (item 4): {v9_lines['closure_chain']}")
     if "cost_drift" in v9_lines:

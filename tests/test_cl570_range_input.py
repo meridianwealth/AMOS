@@ -44,8 +44,9 @@ def test_a_scale_only_future_could_not_see_the_leak():
     assert "wide" in source
 
 
-def test_the_act_admits_no_family():
-    assert FS.RANGE_FAMILIES == ()
+def test_the_act_admitted_no_family_and_each_range_family_came_by_its_own_admission():
+    """Moved from "== ()" on 2026-11-06 (CL-577): nr7_close is the first, by its own dated admission."""
+    assert FS.RANGE_FAMILIES == ("nr7_close",)
 
 
 def test_a_rule_reading_the_range_must_be_a_range_family_with_a_dated_admission():

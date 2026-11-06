@@ -754,7 +754,11 @@ EFFECTS = (("trend", "ts_momentum"), ("value", "stretch_reversion"),
            # venue whose trading day the estate owns (R-CL517-3, self-resolved
            # and PROVISIONAL; `research/family_scope.INTRADAY_FAMILIES`,
            # `config/theme_variants.yaml`).
-           ("intraday_momentum", "intraday_momentum"))
+           ("intraday_momentum", "intraday_momentum"),
+           # CL-577 (2026-11-06, R-CL577-1): the programme's first admissions, each on its own cells
+           # (`research/rule_library.ADMITTED_SCOPE`, `config/rule_programme.yaml`).
+           ("opex_week", "opex_week"), ("nr7_close", "nr7_close"),
+           ("abnormal_drop", "abnormal_drop"))
 # R1 — BASIS for every figure: derived from data. Trips/bar measured
 # 2026-09-01 as position flips per bar of each family's GRID candidate
 # over six cached series (AMD, AAPL, MSFT, XOM, BTC, ETH), the same
@@ -777,7 +781,10 @@ TURNOVER = {"ts_momentum": 0.0176, "stretch_reversion": 0.0207,
             # bars, PER 15m BAR: AAPL 0.0405, AMD 0.0410, MSFT 0.0392, XOM
             # 0.0407, BTC 0.0102, ETH 0.0106; the median
             # (artifacts/cl517_intraday_2026-11-03/mechanics.json).
-            "intraday_momentum": 0.0399}
+            "intraday_momentum": 0.0399,
+            # CL-577 (2026-11-06): measured the same way, flips per bar of the candidate, the median over the
+            # names each is hunted on among the six (AMD, AAPL, MSFT, XOM; BTC, ETH), last 6,000 bars.
+            "opex_week": 0.0953, "nr7_close": 0.1314, "abnormal_drop": 0.0907}
 #: per-class declared cost interims, round-trip fraction
 #: `G09 CP-FABRIC-COST` (2026-10-02) — the published cost blocks, loaded ONCE
 #: per run and keyed by instrument.
@@ -1226,6 +1233,19 @@ KU_HYPS = {
     # CL-517 (2026-11-03), research/R-CL517-intraday-horizon.md. The window
     # is the furthest bar the signal reads: the previous trading day's close,
     # at most two days of 15m bars on a 24-hour venue.
+    # CL-577 (2026-11-06), research/R-CL577-rule-programme.md. Each grade is the literature's as read.
+    "opex_week": ("calendar", 21,
+                  "Stivers & Sun 2013 (JBF, grade A-, abstract): large stocks earn more in the week of the third "
+                  "Friday, through option hedging and falling implied volatility. Against: no peer-reviewed test "
+                  "found after 2010; CXO to 2022, 'variability swamps the averages'"),
+    "nr7_close": ("breakout", 7,
+                  "Crabel 1990 (book, not read): a narrow bar precedes a wide one. The close entry and exit are a "
+                  "practitioner's, read as a snippet (grade C). Against: that is a claim about range, and no grade "
+                  "A source says the range predicts direction; admitted for what it measures, not its evidence"),
+    "abnormal_drop": ("stretch", 63,
+                      "Caporale & Plastun 2020 (FMPM, grade A-, read): long after a day below mean less 1.5 sd, "
+                      "ETH 3.96% a trade, no cost charged. Against: direction chosen after the sample; Zaremba et "
+                      "al. 2021 read daily momentum, not reversal, on the largest coins"),
     "intraday_momentum": ("trend", 192,
                           "Gao, Han, Li & Zhou 2018 (JFE, grade A): the first "
                           "half-hour's return predicts the last half-hour's, "
@@ -1359,6 +1379,18 @@ E_FIELDS = {
                                "exit, as published)",
                    "E12_lookback": "trend=200 entry=10 exit_ma=5 candidate"},
     # CL-517 (2026-11-03), transcribed from the rule's own implementation.
+    # CL-577 (2026-11-06), transcribed from each rule's own implementation.
+    "opex_week": {"E9_entry": "at the close of the Friday before the week of the month's option expiry",
+                  "E10_exit": "flat at the close of expiry, the third Friday or the trading day before it "
+                              "when that is a US market holiday",
+                  "E12_lookback": "exit_offset=0 candidate; a calendar, no price lookback"},
+    "nr7_close": {"E9_entry": "the bar's high-low range is the narrowest of the last 7, with an up close; a "
+                              "bar with no range read gives no entry",
+                  "E10_exit": "a close above the prior bar's high",
+                  "E12_lookback": "n=7 candidate"},
+    "abnormal_drop": {"E9_entry": "a bar's log return below its prior 63-bar mean less 1.5 standard deviations",
+                      "E10_exit": "flat once 3 bars pass with no further such bar",
+                      "E12_lookback": "n=63 k=1.5 hold=3 candidate"},
     "intraday_momentum": {"E9_entry": "at the bar closing 30 minutes before "
                                       "the venue's day ends, when the day's "
                                       "first 30 minutes rose from the "
@@ -1490,6 +1522,18 @@ FORM_BASIS = {
         "primary source cited",
         "run_specifications.GRIDS comment (CL-473): Connors & Alvarez (2008) "
         "RSI(2) below 10 above the 200-day SMA, exit above the 5-day SMA")},
+    # CL-577 (2026-11-06): research/R-CL577-rule-programme.md and the pre-registration beside the bench.
+    "opex_week": {"candidate": (
+        "primary source cited",
+        "rule_library: Stivers & Sun (2013), the week of the third Friday; exit at expiry's close")},
+    "nr7_close": {"candidate": (
+        "primary source cited",
+        "rule_library: Crabel (1990) for the seven-bar narrow range; the close entry and exit are a practitioner's "
+        "form, read as a snippet")},
+    "abnormal_drop": {"candidate": (
+        "chosen a priori",
+        "rule_library: k 1.5 from Caporale & Plastun (2020) for ETH; the window of 63 and the hold of 3 chosen a "
+        "priori, since the paper closes the same day by fitted timing")},
     # CL-517 (2026-11-03): the paper was read; its eta(r1) is the candidate.
     "intraday_momentum": {"candidate": (
         "primary source cited",
@@ -3484,7 +3528,8 @@ def _f04_gate(*, run_on: str, family: str, sym: str, interval: str,
     st = _f04_state(run_on)
     if st.get("error"):
         return ("F04 unavailable: withheld" if family in fs.F04_FAMILIES
-                else fs.out_of_interval(family, interval))  # F89: not an F04 rule
+                else (fs.out_of_interval(family, interval)  # F89: not an F04 rule
+                      or fs.out_of_class(family, sym)))  # CL-576
     verdict = st["plan"].allowed(family)
     if not verdict.allowed:
         st["withheld"] += 1
@@ -3556,7 +3601,8 @@ def cross_rule_pool(*, run_on: str, sym: str, interval: str, data_date: str,
             continue                    # its own grid is the judge's pool already
         params = None
         if st.get("error"):
-            if fam in fs.F04_FAMILIES or fs.out_of_interval(fam, interval):
+            if (fam in fs.F04_FAMILIES or fs.out_of_interval(fam, interval)
+                    or fs.out_of_class(fam, sym)):
                 continue                # withheld, as the gate withholds it
         else:
             if not st["plan"].allowed(fam).allowed:

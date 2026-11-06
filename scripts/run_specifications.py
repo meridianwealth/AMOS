@@ -1700,6 +1700,13 @@ GRIDS = {
     "vol_target": ([{"N": n} for n in (20, 60, 120, 250)], {"N": 60}),
 }
 
+# CL-577 (F142, R-CL577-1): the rules the programme admitted live in their own module, each with its grid, scope
+# and source. Only the admitted ones reach these tables.
+from adaptive_apex.research import rule_library as _rule_library  # noqa: E402
+
+SINGLE.update(_rule_library.admitted_single())
+GRIDS.update(_rule_library.admitted_grids())
+
 
 def load_prices() -> dict:
     out = {}

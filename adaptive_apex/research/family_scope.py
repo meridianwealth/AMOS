@@ -64,7 +64,8 @@ from dataclasses import dataclass
 from datetime import date
 from typing import Dict, List, Mapping, Optional, Tuple
 
-from adaptive_apex.data_vendors.routing import CRYPTO, EQUITY, asset_class_of
+from adaptive_apex.data_vendors.routing import CRYPTO, EQUITY, FX, asset_class_of
+from adaptive_apex.research import rule_library as _rule_library
 
 #: CL-473 (F04, 2026-11-02): the swing-horizon family, scoped here so the
 #: loop's existing F04 path (the gate, the cross-rule pool, the withholding
@@ -101,9 +102,21 @@ INTRADAY_INTERVALS = ("15m",)
 #: bar's open, high and low through `series/range_input.py`. EMPTY BY RULING: neither act admits a family.
 #: Each owes its own dated admission under addendum 533 R2 and R3 and CL-254's bar, with the venue
 #: comparison repeated on its own names, and `tests/test_cl570_range_input.py` holds that.
-RANGE_FAMILIES = ()
+#: ~~EMPTY BY RULING~~ `nr7_close` is the first, by its own dated admission (CL-577, 2026-11-06): the venue
+#: comparison on its own names reads 4.5% on equities and refused it on crypto (14.53% against 14.2%).
+RANGE_FAMILIES = ("nr7_close",)
+#: CL-577 (F142, R-CL577-1): the families the rule programme admitted, each scoped by its own entry in
+#: `rule_library.ADMITTED_SCOPE`, riding the F04 path as the swing and intraday families do.
+PROGRAMME_FAMILIES = _rule_library.ADMITTED
 F04_FAMILIES = ("aux_trend", "lead_lag", "aux_extreme", "volume_spike",
-                "vrp_timing", "low_vol_rank") + SWING_FAMILIES + INTRADAY_FAMILIES + RANGE_FAMILIES
+                "vrp_timing", "low_vol_rank") + SWING_FAMILIES + INTRADAY_FAMILIES + PROGRAMME_FAMILIES
+#: CL-576 (F142, R-CL576-1, self-resolved under R-CL577-1, provisional): which asset class a family is NOT hunted
+#: on, whatever the F04 state could be built. Seasonality comes off FX: the sources on currencies read the turn of
+#: the month LOWER (Kumar 2018; a TOM anomaly reversed in the rand, 2024), so the equity window has no sign to test
+#: there, and 184 of the 717 FX quarters the clock reader can measure read a day off, 27 more mixed, which moves
+#: this window by the day it is about. It stays on crypto as a counted test: Kumar 2022 (Managerial Finance) reads
+#: it positive on three coins, 2015 to 2021, in an abstract. No judged pass stands on a removed cell.
+OUT_OF_CLASS = {"seasonality": (FX,)}
 #: F89 / CL-569 (R-F89-2, provisional): a calendar window is a DAILY bet, so its
 #: family is hunted on daily bars only. On a true calendar window the sub-day
 #: returns correlate 0.84 to 0.99 with the daily window on equities and crypto,
@@ -142,6 +155,16 @@ def out_of_interval(family: str, interval: str) -> Optional[str]:
     if family in DAILY_ONLY_FAMILIES and interval != "1d":
         return (f"{family} is a daily calendar window (CL-569); a {interval} "
                 "cell would be another look at the same bet")
+    return None
+
+
+def out_of_class(family: str, sym: str) -> Optional[str]:
+    """Why `family` may not run on this asset class, or None (CL-576). Holds whether or not the F04 state could
+    be built, as `out_of_interval` does."""
+    cls = asset_class_of(sym)
+    if cls in OUT_OF_CLASS.get(family, ()):
+        return (f"{family} is not hunted on {cls} (CL-576): the sources on that market read the window's sign "
+                "the other way, and its stamps sit a day off")
     return None
 
 
@@ -296,6 +319,9 @@ class ScopeContext:
         why = out_of_interval(family, interval)     # F89 / CL-569
         if why:
             return Scope(False, why)
+        why = out_of_class(family, sym)     # CL-576
+        if why:
+            return Scope(False, why)
         if family not in F04_FAMILIES:
             return Scope(True, "not an F04 family: unscoped, as before")
         if family in INTRADAY_FAMILIES:
@@ -314,6 +340,13 @@ class ScopeContext:
                 return Scope(False, f"{family}: {why}")
             return Scope(True, f"{family}: a {interval} cell; {why}",
                          {"symbol": sym, "interval": interval})
+        if family in PROGRAMME_FAMILIES:    # CL-577: the rule's own admitted cells, then the input it reads
+            why = _rule_library.scope_refusal(family, asset_class_of(sym), sym, interval)
+            if why:
+                return Scope(False, why)
+            if family not in RANGE_FAMILIES:
+                return Scope(True, f"{family}: an admitted cell (R-CL577-1)",
+                             {"symbol": sym, "interval": interval})
         if family in RANGE_FAMILIES:
             from adaptive_apex.series import range_input as _ri
             verdict = _ri.scope(sym, interval)

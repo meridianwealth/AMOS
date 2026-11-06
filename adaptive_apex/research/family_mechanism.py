@@ -23,7 +23,8 @@ from __future__ import annotations
 
 from typing import Tuple
 
-MECHANISM_VERSION = "mech-v6"  # v6 2026-11-03 (CL-517, R-CL517-3, self-resolved
+MECHANISM_VERSION = "mech-v7"  # v7 2026-11-06 (CL-577, R-CL577-1): opex_week, nr7_close and abnormal_drop.
+# ~~MECHANISM_VERSION = "mech-v6"~~  v6 2026-11-03 (CL-517, R-CL517-3, self-resolved
 # and PROVISIONAL, IN FORCE, AWAITING PRESENTATION): intraday_momentum added as
 # time_series. v1-v5 entries unchanged, byte for byte.
 #
@@ -49,7 +50,7 @@ MECHANISM_VERSION = "mech-v6"  # v6 2026-11-03 (CL-517, R-CL517-3, self-resolved
 # the cross_sectional shelf is no longer empty. v1's seventeen
 # time_series entries unchanged.
 PREVIOUS_MECHANISM_VERSIONS = ("mech-v1", "mech-v2", "mech-v3", "mech-v4",
-                               "mech-v5")
+                               "mech-v5", "mech-v6")
 
 #: Ruled once per family (gap-check D). Unlisted family -> no mechanism
 #: ruled -> multi refused, never guessed.
@@ -121,6 +122,11 @@ FAMILY_MECHANISM = {
     #: half-hour against its previous close) and ranks nothing within a set.
     #: Baskets stay REFUSED under R-CL-27.
     "intraday_momentum": "time_series",
+    #: mech-v7, 2026-11-06 (CL-577, R-CL577-1): each reads ONE instrument's own prices or a calendar and ranks
+    #: nothing within a set. Baskets stay REFUSED under R-CL-27.
+    "opex_week": "time_series",
+    "nr7_close": "time_series",
+    "abnormal_drop": "time_series",
 }
 
 

@@ -1,0 +1,235 @@
+{
+ "digest": "b5e7f4d709fc",
+ "ok": {
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": true,
+  "I5": true,
+  "I6": true,
+  "I7": true,
+  "I8": true
+ },
+ "result": {
+  "I1": {
+   "checked": 534,
+   "leak_caught_at": 48,
+   "moved": 0,
+   "per": {
+    "abnormal_drop|BTC-USD.CC": {
+     "checked": 81,
+     "first_moved": [],
+     "moved": 0,
+     "of_decision_bars": 322
+    },
+    "abnormal_drop|ETH-USD.CC": {
+     "checked": 85,
+     "first_moved": [],
+     "moved": 0,
+     "of_decision_bars": 337
+    },
+    "nr7_close|SPY.US": {
+     "checked": 91,
+     "first_moved": [],
+     "moved": 0,
+     "of_decision_bars": 451
+    },
+    "nr7_close|XOM.US": {
+     "checked": 97,
+     "first_moved": [],
+     "moved": 0,
+     "of_decision_bars": 385
+    },
+    "opex_week|AAPL.US": {
+     "checked": 90,
+     "first_moved": [],
+     "moved": 0,
+     "of_decision_bars": 359
+    },
+    "opex_week|SPY.US": {
+     "checked": 90,
+     "first_moved": [],
+     "moved": 0,
+     "of_decision_bars": 359
+    }
+   }
+  },
+  "I2": {
+   "abnormal_mismatch": 0,
+   "expiry_wrong": {},
+   "nr7_mismatch": 0
+  },
+  "I3": {
+   "states": {
+    "clean": "ADMIT",
+    "copy": "REFUSE_DUPLICATE",
+    "door": "REFUSE_DOOR",
+    "leak": "REFUSE_CAUSAL",
+    "no_breadth": "REFUSE_BREADTH",
+    "rare": "REFUSE_THIN",
+    "turner": "REFUSE_COST"
+   },
+   "turner_cost_sharpe": 16.17
+  },
+  "I4": {
+   "cases": 18,
+   "params": {
+    "interval": "1d",
+    "symbol": "SPY.US"
+   },
+   "wrong": {}
+  },
+  "I5": {
+   "admitted_on_record": true,
+   "line": "1 cells at the target of 2, 2 thin, 6 empty, 6 closed with a reason; owed: 0 bench, 8 research",
+   "owed": [
+    "RESEARCH 15m fx",
+    "RESEARCH 1h fx",
+    "RESEARCH 4h crypto",
+    "RESEARCH 4h fx",
+    "RESEARCH 8h crypto",
+    "RESEARCH 8h fx",
+    "RESEARCH 1d crypto",
+    "RESEARCH 1d fx"
+   ],
+   "refusal_needs_evidence": true,
+   "reproposal_refused": true
+  },
+  "I6": {
+   "abnormal_drop": {
+    "bar": 0.05,
+    "by_k_new": {
+     "0": {
+      "door_crit_z": 2.6613,
+      "fwer": 0.022,
+      "fwer_upper95": 0.0258,
+      "power_new_edge": null,
+      "power_old_edge": 0.3693
+     },
+     "1": {
+      "door_crit_z": 2.6828,
+      "fwer": 0.0187,
+      "fwer_upper95": 0.0223,
+      "power_new_edge": 0.3765,
+      "power_old_edge": 0.3683
+     }
+    },
+    "cell": "crypto 1d",
+    "clears": true,
+    "family": "abnormal_drop",
+    "k_old": 6,
+    "others": 9,
+    "power_price": 0.001,
+    "rho_new_old": 0.25,
+    "seed": 20261106,
+    "theme": "short_term_reversal",
+    "world": {
+     "edge_shift": 2.5,
+     "judged_share": 0.3,
+     "k_new": 1,
+     "k_old": 6,
+     "others": 9,
+     "reasks": 6,
+     "reps": 4000,
+     "rho_new_new": 0.37,
+     "rho_new_old": 0.25,
+     "rho_old": 0.45,
+     "rho_other": 0.2
+    }
+   },
+   "nr7_close": {
+    "bar": 0.05,
+    "by_k_new": {
+     "0": {
+      "door_crit_z": 2.7032,
+      "fwer": 0.0253,
+      "fwer_upper95": 0.0293,
+      "power_new_edge": null,
+      "power_old_edge": 0.378
+     },
+     "1": {
+      "door_crit_z": 2.7143,
+      "fwer": 0.0235,
+      "fwer_upper95": 0.0274,
+      "power_new_edge": 0.3755,
+      "power_old_edge": 0.361
+     }
+    },
+    "cell": "equity 1d",
+    "clears": true,
+    "family": "nr7_close",
+    "k_old": 8,
+    "others": 9,
+    "power_price": 0.017,
+    "rho_new_old": 0.25,
+    "seed": 20261106,
+    "theme": "momentum",
+    "world": {
+     "edge_shift": 2.5,
+     "judged_share": 0.3,
+     "k_new": 1,
+     "k_old": 8,
+     "others": 9,
+     "reasks": 6,
+     "reps": 4000,
+     "rho_new_new": 0.37,
+     "rho_new_old": 0.25,
+     "rho_old": 0.45,
+     "rho_other": 0.2
+    }
+   },
+   "opex_week": {
+    "bar": 0.05,
+    "by_k_new": {
+     "0": {
+      "door_crit_z": 2.6936,
+      "fwer": 0.0025,
+      "fwer_upper95": 0.0038,
+      "power_new_edge": null,
+      "power_old_edge": 0.3787
+     },
+     "1": {
+      "door_crit_z": 2.7236,
+      "fwer": 0.007,
+      "fwer_upper95": 0.0092,
+      "power_new_edge": 0.3625,
+      "power_old_edge": 0.3613
+     }
+    },
+    "cell": "equity 1d",
+    "clears": true,
+    "family": "opex_week",
+    "k_old": 1,
+    "others": 15,
+    "power_price": 0.0174,
+    "rho_new_old": 0.25,
+    "seed": 20261106,
+    "theme": "seasonality",
+    "world": {
+     "edge_shift": 2.5,
+     "judged_share": 0.3,
+     "k_new": 1,
+     "k_old": 1,
+     "others": 15,
+     "reasks": 6,
+     "reps": 4000,
+     "rho_new_new": 0.37,
+     "rho_new_old": 0.25,
+     "rho_old": 0.45,
+     "rho_other": 0.2
+    }
+   }
+  },
+  "I7": {
+   "got": [
+    "e76fd54f0148b1ac7d289d54a77a58d0343f1c96",
+    "c125ae77e6fab6f9e1258f35faa70c6a2b805ad2"
+   ],
+   "want": [
+    "e76fd54f0148b1ac7d289d54a77a58d0343f1c96",
+    "c125ae77e6fab6f9e1258f35faa70c6a2b805ad2"
+   ]
+  }
+ },
+ "verdict": "GREEN"
+}

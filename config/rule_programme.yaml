@@ -1,0 +1,232 @@
+# THE RULE PROGRAMME — every candidate rule and closed cell, read by
+# `adaptive_apex/research/rule_programme.py`. Printed by `tools/rule_programme.py`.
+#
+# RULED: CL-577, R-CL577-1, ledger addendum 1091 (Hussain, 2026-11-06), verbatim:
+# "i shouldnt be deciding these things. there have to be multiple rules and they
+# have to be well, researched,tested, break tested, simulated and added".
+# A rule's settings and which rule enters a family are engineering's, through
+# FIX_DRILL and the admission bar (addendum 533 R2 and R3, CL-254). A change to a
+# gate, a threshold or a bar stays Hussain's, and nothing in this file is one.
+#
+# WHAT AN ENTRY IS. "designed" is DECLARED by an entry naming the cell. An older
+# family that happens to trade at that speed does not count, because the coverage
+# note measured it does so by accident of its bar-count settings. A REFUSED entry
+# carries its reason, its evidence and what would reopen it; `structure` is what
+# stops a refused idea returning under a new name. The doors and their order are
+# `research/R-CL577-rule-programme.md` and `adaptive_apex/research/rule_bench.py`.
+#
+# Append and correct by dated edit. A REFUSED entry is changed only on its own
+# reopen_when, and says so.
+version: rule-programme-1
+ruling: "R-CL577-1, ledger addendum 1091"
+
+target_designed_per_cell: 2
+target_basis: >-
+  CHOSEN A PRIORI. "multiple rules" (addendum 1091) carries no number. Two is the
+  smallest multiple and addendum 533 R3's own first-pass count per theme, where its
+  simulation put family-wise power at its peak. It is a target for coverage, never
+  a gate on anything, and a building session may exceed it.
+
+closed_cells:
+  - market: equity
+    intervals: ["15m", "1h", "4h", "8h"]
+    dated: "2026-11-06"
+    reason: >-
+      No sub-day US spread is measured (no realtime entitlement on the account,
+      fault CL-286), R-CL517-1 admits a US name only on a measured spread, and
+      R-CL571-1 clause 5 refuses the range on an intraday equity bar. The published
+      sub-day equity edges are 3 to 10 bps a trade against 12 to 24 bps.
+    reopen_when: "CL-286 yields a measured quote spread for the names; then research is owed here"
+  - market: crypto
+    intervals: ["15m", "1h"]
+    dated: "2026-11-06"
+    reason: >-
+      At the registered 180 bps round trip a day-length hold cannot pay. Measured:
+      the clock window needs a gross Sharpe of 43 just to pay its turnover. No source
+      found any 1h crypto rule surviving even 10 bps (Bysik and Slepaczuk 2026, WP).
+      The hold such a bar would need is a daily rule's, and a day-span rule on these
+      bars read phi 0.92 with its daily form at 4h.
+    reopen_when: "a venue or tier whose registered crypto round trip is under 40 bps"
+
+candidates:
+  # ---- admitted before the programme existed, entered so the table reads them ----
+  - id: RP-rsi2
+    structure: "RSI(2) reversal under a trend filter"
+    family: rsi2_trend
+    theme: short_term_reversal
+    state: ADMITTED
+    dated: "2026-11-02"
+    markets: [equity]
+    intervals: ["1d"]
+    evidence: "R-CL473-1, ledger addendum 1018; research/R-CL473-swing-horizon.md"
+  - id: RP-intraday-momentum
+    structure: "first half-hour predicts the last half-hour"
+    family: intraday_momentum
+    theme: momentum
+    state: ADMITTED
+    dated: "2026-11-03"
+    markets: [fx]
+    intervals: ["15m"]
+    evidence: "R-CL517-1 and R-CL517-3, ledger addendum 1056; research/R-CL517-intraday-horizon.md"
+
+  # ---- wave 1 and 2, admitted ----------------------------------------------------
+  - id: RP-opex-week
+    structure: "the week of the third Friday"
+    family: opex_week
+    theme: seasonality
+    state: ADMITTED
+    dated: "2026-11-06"
+    markets: [equity]
+    intervals: ["1d"]
+    evidence: "bench opex_week__equity__1d (breadth +0.606, cost Sharpe 0.12), door record; research/R-CL577-rule-programme.md"
+  - id: RP-nr7-equity
+    structure: "narrowest bar of seven with an up close"
+    family: nr7_close
+    theme: momentum
+    state: ADMITTED
+    dated: "2026-11-06"
+    markets: [equity]
+    intervals: ["1d"]
+    evidence: "bench nr7_close__equity__1d (breadth +0.584, cost Sharpe 0.18), venue comparison 4.5%, door record; research/R-CL577-rule-programme.md"
+  - id: RP-abnormal-drop
+    structure: "a day below mean less 1.5 sd, held three days"
+    family: abnormal_drop
+    theme: short_term_reversal
+    state: ADMITTED
+    dated: "2026-11-06"
+    markets: [crypto]
+    intervals: ["1d"]
+    evidence: "bench abnormal_drop__crypto__1d (breadth +0.554, cost Sharpe 0.71), door record; research/R-CL577-rule-programme.md"
+
+  # ---- wave 1 and 2, refused by a door --------------------------------------------
+  - id: RP-nr7-crypto
+    structure: "narrowest bar of seven with an up close, on crypto"
+    state: REFUSED
+    dated: "2026-11-06"
+    markets: [crypto]
+    intervals: ["1d", "8h"]
+    reason: "1d: differs from Kraken's own bars on 14.53% of entry days over 16 coins, over the pre-registered 14.2%. 8h: needs a gross Sharpe of 3.53"
+    evidence: "venue_nr7_close.json; bench nr7_close__crypto__8h"
+    reopen_when: "a crypto list fixed before measuring, on evidence other than this comparison, reads at or under 14.2%"
+  - id: RP-donchian-ratchet
+    structure: "Donchian channel entry with a ratcheted midpoint exit"
+    state: REFUSED
+    dated: "2026-11-06"
+    markets: [crypto]
+    intervals: ["1d", "8h", "4h"]
+    reason: "1d: breadth +0.005, against 0.5. 8h and 4h: end-of-day position reads phi 0.92 with the daily form"
+    evidence: "bench donchian_ratchet__crypto__*"
+    reopen_when: "the crypto book changes so that a trend rule adds breadth, read at the next yearly breadth record"
+  - id: RP-ratchet-vote
+    structure: "majority vote of ratchets"
+    state: REFUSED
+    dated: "2026-11-06"
+    markets: [crypto]
+    intervals: ["1d"]
+    reason: "breadth +0.071, against 0.5. The vote itself is unpublished"
+    evidence: "bench ratchet_vote__crypto__1d"
+    reopen_when: "the donchian ratchet's own refusal reopens"
+  - id: RP-weekly-impulse
+    structure: "top-quintile weekly return with a multi-week hold"
+    state: REFUSED
+    dated: "2026-11-06"
+    markets: [crypto]
+    intervals: ["1d", "8h"]
+    reason: "1d: breadth -0.125. 8h: 2.5 trades a year"
+    evidence: "bench weekly_impulse__crypto__*"
+    reopen_when: "the crypto book changes so that a trend rule adds breadth"
+  - id: RP-clock-window
+    structure: "a fixed hour of day"
+    state: REFUSED
+    dated: "2026-11-06"
+    markets: [crypto, fx]
+    intervals: ["1h"]
+    reason: "needs a gross Sharpe of 43.4 on crypto and 17.0 on fx just to pay its turnover"
+    evidence: "bench clock_window__*__1h"
+    reopen_when: "a round trip under a tenth of the registered one on the market"
+  - id: RP-filter
+    structure: "Alexander filter rule"
+    state: REFUSED
+    dated: "2026-11-06"
+    markets: [fx]
+    intervals: ["1d", "8h", "4h"]
+    reason: "5%: 1.3 trades a year at 1d. 2%: breadth +0.062 at 1d, and phi 0.80 to 0.83 with its daily form at 8h and 4h. Wave 2's move of y is final for this structure on these cells"
+    evidence: "bench filter_rule__fx__*, filter_fast__fx__*"
+    reopen_when: "the fx book changes so that a trend rule adds breadth"
+  - id: RP-halloween
+    structure: "long November to April"
+    state: REFUSED
+    dated: "2026-11-06"
+    markets: [equity]
+    intervals: ["1d"]
+    reason: "1.1 trades a year, and breadth +0.18"
+    evidence: "bench halloween__equity__1d"
+    reopen_when: "the judge gains a way to read a one-trade-a-year rule across names as one test"
+  - id: RP-ibs
+    structure: "internal bar strength"
+    state: REFUSED
+    dated: "2026-11-06"
+    markets: [equity, crypto]
+    intervals: ["1d"]
+    reason: "breadth +0.311 on equities and +0.386 on crypto. Beside it, the one direct test at a next-open fill reads open-to-open Sharpe -0.27 to 0.36 (Pandey and Joshi 2023, a student preprint)"
+    evidence: "bench ibs__*__1d"
+    reopen_when: "the reversal theme's book shrinks enough for the delta to clear, read on a fresh bench"
+  - id: RP-keltner
+    structure: "a close above mean plus average true ranges"
+    state: REFUSED
+    dated: "2026-11-06"
+    markets: [equity, crypto]
+    intervals: ["1d"]
+    reason: "breadth +0.012 on equities. 2.2 trades a year on crypto. No independent test found"
+    evidence: "bench keltner_break__*__1d"
+    reopen_when: "a source tests it, or the book changes so that a trend rule adds breadth"
+  - id: RP-chandelier
+    structure: "momentum entry with a Chandelier exit"
+    state: REFUSED
+    dated: "2026-11-06"
+    markets: [crypto]
+    intervals: ["8h", "4h"]
+    reason: "22 bars: needs a gross Sharpe of 1.45 at 8h and 2.91 at 4h. 22 days: 1.15 and 2.37. Also breadth 0.07 to 0.30. Wave 2's move is final for this structure on these cells"
+    evidence: "bench chandelier__crypto__*, chandelier_days__crypto__*"
+    reopen_when: "a registered crypto round trip under 120 bps"
+
+  # ---- refused on the record before the programme, carried so they cannot return unnoticed ----
+  - id: RP-double-seven
+    structure: "Double 7s and other index short-lag reversal"
+    state: REFUSED
+    dated: "2026-11-02"
+    markets: [equity]
+    intervals: ["1d"]
+    reason: "breadth +0.182. Literature treats it and RSI(2) as one hypothesis; returned on 2026-11-06 under a new name and was refused again"
+    evidence: "research/R-CL473-swing-horizon.md section 3; research/R-INTRADAY-SWING-RULE-COVERAGE.md section 8.2"
+    reopen_when: "rsi2_trend leaves the book"
+  - id: RP-shock-rebound
+    structure: "rebound after an extreme one-bar fall, on equities"
+    state: REFUSED
+    dated: "2026-11-06"
+    markets: [equity]
+    intervals: ["1d"]
+    reason: "The rebound fell from 1.87% to 0.06% by 1987 to 1991 (Cox and Peterson, via a summary), and the edge sits in the first day"
+    evidence: "research/R-INTRADAY-SWING-RULE-COVERAGE.md section 8.2"
+    reopen_when: "a post-2000 test at a next-open fill"
+
+  # ---- blocked: the structure is worth a bench and something outside it is missing ----
+  - id: RP-xs-rank
+    structure: "cross-sectional rank held as single-instrument membership: 52-week high and 12-1 momentum"
+    state: BLOCKED
+    dated: "2026-11-06"
+    markets: [equity]
+    intervals: ["1d"]
+    blocked_on: >-
+      A point-in-time universe, and the paper twin: fault CL-486 (the forward replay
+      registers no membership, so a rank rule holds flat in paper). A rank rule's
+      forward record cannot exist until both are built.
+    evidence: "artifacts/multi_conventions_2026-11-06 (planted worlds, the assistant's measurement); lit note in research/R-CL577-rule-programme.md"
+  - id: RP-winner-rotation
+    structure: "rotation among a fixed list of large coins"
+    state: BLOCKED
+    dated: "2026-11-06"
+    markets: [crypto]
+    intervals: ["1d"]
+    blocked_on: "the multi-asset lane (no paper engine for it), and registered schedules for the list's coins"
+    evidence: "research/R-CL577-rule-programme.md; Grobys et al 2025 reads it negative after July 2020"

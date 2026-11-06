@@ -133,7 +133,7 @@ def test_the_grid_is_the_published_pair_and_the_family_is_registered():
     from adaptive_apex.research import shape_family_map as sfm
     assert ("intraday_momentum", NEW) in lb.EFFECTS
     assert NEW in lb.TURNOVER and NEW in lb.KU_HYPS and NEW in lb.E_FIELDS
-    assert fm.mechanism_of(NEW) == ("time_series", "mech-v6")
+    assert fm.mechanism_of(NEW) == ("time_series", fm.MECHANISM_VERSION)  # read from the owner since mech-v7
     assert sfm.FAMILY_SHAPE[NEW] == "trend" and sfm.FAMILY_THEME[NEW] == "momentum"
     assert NEW in sfm.PROVISIONAL_SHAPES
 
