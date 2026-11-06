@@ -1688,11 +1688,20 @@ CLUSTERS = (
     Cluster(
         key="F139-SUITE-TIME-ONE-RUNNER",
         mechanism="the estate's proving work is repeated and serialised where its answer is already on record: every build owes a full suite twice by hand while the nightly promotion runs it daily and attributes it; the close's test step is serial and its base-side gates re-run verdicts of commits that cannot change; the only import-closure selector picks gates, never tests; no per-test duration is recorded",
-        rows=("554", "560"),
+        rows=("554", "560", "574"),
         founded_on=("554",),
         files=("adaptive_apex/governance/handoff_check.py", "adaptive_apex/governance/release_gates.py", "scripts/run_module_selftest.py", "FIX_DRILL.md", "conftest.py"),
         tier=2,
         note="Opened 2026-11-04 by amos-assistant on Hussain's word in the assistant session (the modular-tests, one-runner ask and his \"yes\" to one fault with three builds). research/R-SUITE-TIME-modular-tests-one-runner.md carries the measurements and the break test B1 to B6. Build order: 3 (durations store and the close's -n) first so the other two are measured, then 1 (closure selection with its pre-registered recall replay), then 2 (the drill's words). DECLINED PROPOSALS at intake — F106-SEALED-SUITE: F106's mechanism is WHERE a run happens (a sealed export, two lanes, no live store written); this fault is HOW OFTEN and BY WHOM the same run happens and which tests a builder selects, which F106 does not touch and which stands whether or not the run is sealed; F118-RELEASE-GATE-CLEARING: F118 repairs individual stale gates so the promotion can pass; this fault is the repetition of passing work (the base side re-run, the full suite by hand) and the absence of test selection, not any gate's verdict; F119-S28-RELEASE-FLOW: F119's mechanism is the three code lines and how a commit is promoted and adopted; this fault changes nothing about promotion, it reads the nightly promotion as the one full-suite proof that already exists and removes the hand-run duplicates beside it; F22-HARNESS-HYGIENE: F22's mechanism is a harness that touches what it should not (git, live stores); this fault is a harness that repeats what it need not and measures nothing, a cost defect with no hygiene breach; F91-SESSION-ACCOUNTABILITY: F91 owns the close's RECORD (who closed, what was tagged); this fault is the close's COST and the builder's selection, which change no accountability field.",
+    ),
+    Cluster(
+        key="F140-CLOSE-COST",
+        mechanism="what a hand-off close costs and holds: the session it ties up, the gates it selects, and how often it runs them",
+        rows=("572", "573"),
+        founded_on=("572",),
+        files=("tools/handoff_check.py", "adaptive_apex/governance/handoff_check.py", "adaptive_apex/governance/release_gates.py", "adaptive_apex/governance/gate_slots.py", "adaptive_apex/governance/gate_verdicts.py", "adaptive_apex/governance/close_queue.py", "tools/close_queue.py"),
+        tier=2,
+        note="Hussain at the terminal, 2026-11-06, 'okay let's do it then', to the close queue, base only on a failing head, a cluster's own commits, per-gate records and quieter wait lines. DECLINED PROPOSALS at intake — F118-RELEASE-GATE-CLEARING: F118's mechanism is what the release gate reads and clears; this is what a close holds and costs its session; F129-TELEGRAM-ACTIVITY-FEED: F129's mechanism is what reaches the phone; the overlap is only that its close ran through the same file; F139-SUITE-TIME-ONE-RUNNER: F139's mechanism is the test runner and the selector; this is the close's own queue and gate selection.",
     ),
 )
 
