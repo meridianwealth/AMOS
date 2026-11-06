@@ -1440,8 +1440,9 @@ def r_seasonality(s, i, p, pos):
     CAUSAL: only `s[:i + 1]` and the calendar are read. The days left in the
     month are walked from the date, never from later bars, so the rule needs no
     symbol. The price of that, measured and accepted (R-F89-1): a holiday
-    among the month's last days makes the entry late (1.05% of window days on
-    the US calendar), never early. A venue trades weekends when its own last 16
+    among the month's last days makes the entry late (1.47% of window days on
+    the US calendar 2010-2020, 1.83% over 1993-2025, Good Friday counted), never
+    early. A venue trades weekends when its own last 16
     dates hold two Saturdays: chosen a priori, the fewest a seven-day venue
     always shows and a stray stamp does not.
 

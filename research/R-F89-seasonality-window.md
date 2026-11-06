@@ -181,3 +181,5 @@ days 2..d+1, or d bars on a sub-day cell. A row's birth form says which: `E9_ent
 the old rule and "the last trading day of the month" on the new. The loops run a release, so the new rule reaches them only
 once a release carrying it is adopted. Daily cells meet the corrected rule at their next re-ask, under the existing floor,
 each as a new counted trial.
+
+*Dated correction, 2026-11-06, same session (addendum 1090's note):* C3's calendar lacks Good Friday, which `us_market_holidays` omits by its own declared gap, so the 1.05% this build published understated the price. Measured with Good Friday added by an Easter computation, d=3: 7 of 477 window days missed, 1.47%, on the gate's span 2010-2020, and 28 of 1,533, 1.83%, over 1993-2025. Every miss is still a day -1 entered late, none is early, and the other-error count is 0. R-F89-1's direction and recommendation stand. Gate C3 still reads the calendar as it is, so its record keeps 1.05% and is not rewritten.

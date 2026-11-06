@@ -96205,6 +96205,8 @@ FILES: scripts/run_specifications.py (r_seasonality); scripts/loop_background.py
 
 *Dated note 2026-11-06, same session (prod-55), under addendum 1090: the commits.* The build landed as d4e94a4b and the dispositions as fc9377c8, the vault rows as aab6f2a. The close's cheap checks then read two defects of this record, corrected here: no commit cited, and one leftover's tag unread. CL-576 moved to F142-RULE-BREADTH (by amos-assistant), because its mechanism is where the family is hunted and not the window.
 
+*Dated note 2026-11-06, same session (prod-55), under addendum 1090: a figure corrected.* Reported by the F142 session (addendum 1100): C3's calendar lacks Good Friday, which `us_market_holidays` omits by its own declared gap, so the 1.05% this build published understated the price. Measured with Good Friday added by an Easter computation, d=3: 7 of 477 window days missed, 1.47%, on the gate's span 2010-2020, and 28 of 1,533, 1.83%, over 1993-2025. Every miss is still a day -1 entered late, none is early, and the other-error count is 0. R-F89-1's direction and recommendation stand. Gate C3 still reads the calendar as it is, so its record keeps 1.05% and is not rewritten.
+
 ## Addendum 1091 — F142 CL-577 RULED by Hussain: rule-level settings are not his to decide; every family carries multiple rules, each researched, tested, break-tested, simulated and added by the building sessions; the assistant presents and routes and does not build (session amos-assistant; 2026-11-06)
 
 **How it arose.** Presented with the settings of a second cs_momentum version as a yes or no, Hussain asked *"are you asking me to write a rule within a family?"* and was told yes.
