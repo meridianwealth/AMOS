@@ -127,7 +127,7 @@ def _trading_days(venue_open, start: _dt.date, end: _dt.date) -> int:
     return days
 
 
-def assess(sidecar: dict, calendar=None) -> Freshness:
+def assess(sidecar: dict, calendar=None, *, as_of=None) -> Freshness:
     """One sidecar to a freshness reading.
 
     `missing_bars=None` means UNMEASURABLE — an unreadable date or an
@@ -145,6 +145,14 @@ def assess(sidecar: dict, calendar=None) -> Freshness:
                          str(sidecar.get("fetched_on")),
                          str(sidecar.get("last")), None,
                          "UNMEASURABLE: fetched_on or last is unreadable")
+    query_day = fetched if as_of is None else _date(as_of)
+    if query_day is None:
+        return Freshness(symbol, vendor, interval, str(fetched), str(last),
+                         None, "UNMEASURABLE: explicit query day is unreadable")
+    if query_day < fetched:
+        return Freshness(
+            symbol, vendor, interval, str(fetched), str(last), None,
+            f"UNMEASURABLE: query day {query_day} precedes fetched_on {fetched}")
     seconds = INTERVAL_SECONDS.get(interval)
     if seconds is None:
         return Freshness(symbol, vendor, interval, str(fetched), str(last),
@@ -173,13 +181,19 @@ def assess(sidecar: dict, calendar=None) -> Freshness:
         except Exception:
             return day.weekday() < 5
 
-    open_days = _trading_days(venue_open, last, fetched)
+    open_days = _trading_days(venue_open, last, query_day)
     bars_per_day = max(1, 86400 // seconds)
     missing = open_days * bars_per_day
     return Freshness(
         symbol, vendor, interval, str(fetched), str(last), missing,
-        f"{open_days} trading day(s) between the newest bar and the fetch, "
-        f"{bars_per_day} bar(s) per day at {interval}")
+        f"{open_days} trading day(s) between the newest bar and query day "
+        f"{query_day} ({fetched_on_text(fetched)}), {bars_per_day} bar(s) "
+        f"per day at {interval}")
+
+
+def fetched_on_text(fetched: _dt.date) -> str:
+    """The provenance clause kept beside a query-day freshness result."""
+    return f"sidecar fetched_on {fetched}"
 
 
 def not_a_series(sidecar: dict) -> Optional[str]:
@@ -194,7 +208,8 @@ def not_a_series(sidecar: dict) -> Optional[str]:
     return None
 
 
-def scan(cache_dir: str = "data/cache", calendar=None, not_series: Optional[dict] = None) -> List[Freshness]:
+def scan(cache_dir: str = "data/cache", calendar=None,
+         not_series: Optional[dict] = None, *, as_of=None) -> List[Freshness]:
     """Every PRICE SERIES sidecar with a readable pair. Reads; decides nothing else.
     `not_series`, when given, is filled with how many sidecars were passed over, and why."""
     out: List[Freshness] = []
@@ -213,7 +228,7 @@ def scan(cache_dir: str = "data/cache", calendar=None, not_series: Optional[dict
                 not_series[why] = not_series.get(why, 0) + 1
             continue
         if "fetched_on" in sidecar and "last" in sidecar:
-            out.append(assess(sidecar, calendar))
+            out.append(assess(sidecar, calendar, as_of=as_of))
     return out
 
 

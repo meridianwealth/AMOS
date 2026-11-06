@@ -106,6 +106,21 @@ def test_a_current_series_is_not_stale():
     assert r.missing_bars == 0 and r.stale is False
 
 
+def test_an_abandoned_sidecar_ages_to_the_explicit_query_day():
+    """CL-531: `fetched_on` is provenance, not an immortal check day.
+
+    The same successful crypto fetch is current on its own day and stale when
+    queried three open days later.  The clock is threaded; this test never
+    reads today from the environment.
+    """
+    side = _side(last="2026-09-25", fetched_on="2026-09-25")
+    then = assess(side, as_of="2026-09-25")
+    later = assess(side, as_of="2026-09-28")
+    assert then.missing_bars == 0 and then.stale is False
+    assert later.missing_bars == 3 and later.stale is True
+    assert "query day 2026-09-28" in later.reason
+
+
 # --------------------------------------------------------------------------
 # UNMEASURABLE IS NEVER FRESH
 # --------------------------------------------------------------------------

@@ -80,7 +80,9 @@ def test_drift_reads_equal_drift_and_absent_against_the_real_registry(tmp_path):
                                     nonce=1, post=lambda u, d, h: {"error": [], "result": {
                                         "currency": "ZUSD", "volume": "1",
                                         "fees": {"XETHZUSD": {"fee": "0.2600"}}, "fees_maker": {}}})
-    v = vf.drift_vs_registry(equal + drift + absent, on=ON)
+    # This test isolates the comparison mechanism across historical rows;
+    # CL-553's query-age behavior is pinned separately below.
+    v = vf.drift_vs_registry(equal + drift + absent, on=ON, max_age_days=None)
     by = {(x["instrument"], x["run_on"]): x for x in v}
     assert by[("BTC-USD", ON)]["status"] == "EQUAL" and by[("BTC-USD", ON)]["registered_bps"] == 80.0
     d = by[("BTC-USD", "2026-09-23")]
@@ -104,11 +106,37 @@ def test_drift_reads_the_ibkr_preview_and_quote_ledgers(tmp_path):
     (tmp_path / vf.IBKR_SPREADS_BASENAME).write_text(json.dumps({
         "run_on": ON, "symbol": "AMD.US", "median_spread_bps": 0.18, "two_sided": 30, "samples": 30})
         + "\n", encoding="utf-8")
-    v = {x.get("kind"): x for x in vf.drift_vs_registry(vf.latest_measurements(root), on=ON)}
+    v = {x.get("kind"): x for x in vf.drift_vs_registry(
+        vf.latest_measurements(root), on=ON, max_age_days=None)}
     # the preview's 100 bps at USD 33 is the 1%-capped minimum the schedule prices too
     assert v["fee"]["status"] == "EQUAL" and abs(v["fee"]["registered_bps"] - 100.05) < 0.1
     # a 0.18-bps quoted spread against the registered one-tick 0.16: the same spread
     assert v["spread"]["status"] == "EQUAL"
+
+
+def test_a_measurement_older_than_one_daily_cadence_is_SKIPPED_and_dated():
+    """CL-553: an old value is not evidence of today's equality or drift."""
+    old = {"run_on": "2026-10-20", "venue": "ibkr", "instrument": "AMD.US",
+           "source": "quote sample", "measured": True,
+           "median_spread_bps": 0.18}
+    verdict = vf.drift_vs_registry([old], on="2026-11-06")[0]
+    assert verdict["status"] == "SKIPPED"
+    assert verdict["age_days"] == 17
+    assert "2026-10-20" in verdict["detail"]
+    line = vf._drift_text([verdict])
+    assert "SKIPPED=1" in line and "measured 2026-10-20" in line
+
+
+def test_today_and_one_day_old_are_inside_the_daily_measurement_cadence():
+    rows = [
+        {"run_on": day, "venue": "missing-venue", "instrument": "X",
+         "source": "plant", "measured": True}
+        for day in ("2026-11-06", "2026-11-05")]
+    got = vf.drift_vs_registry(rows, on="2026-11-06")
+    assert all(v["status"] != "SKIPPED" for v in got)
+    future = vf.drift_vs_registry([dict(rows[0], run_on="2026-11-07")],
+                                  on="2026-11-06")[0]
+    assert future["status"] == "SKIPPED" and future["age_days"] == -1
 
 
 def test_the_nightly_line_and_the_script_are_wired():

@@ -411,7 +411,10 @@ def i7():
         rows = v.latest_measurements(str(REPO / "data" / "health"))
     finally:
         v._rows = _all_rows
-    live = v.drift_vs_registry(rows, on=AS_OF)
+    # I7 is a fixed historical comparison replay.  CL-553's production query
+    # age is tested by mc_f10_late_inputs; do not turn these 2026-10-01 rows
+    # into SKIPPED before exercising the join/units/known-by mechanism.
+    live = v.drift_vs_registry(rows, on=AS_OF, max_age_days=None)
     reg_ids = {s.instrument_id for s in build_default_registry().schedules}
     false_absent = [x for x in live if x["status"] == "ABSENT"
                     and (x.get("registry_instrument") or x["instrument"]) in reg_ids]
@@ -423,10 +426,13 @@ def i7():
     prev = [r for r in rows if r.get("source") == "what-if preview" and r["instrument"] == "ISUS"]
     p1 = copy.deepcopy(prev[0])
     p1["raw"]["amount"]["commission"] = "3.00 ... 3.06 GBP"
-    moved = v.drift_vs_registry([p1], on=AS_OF)[0]["status"]
+    moved = v.drift_vs_registry([p1], on=AS_OF,
+                                max_age_days=None)[0]["status"]
     p2 = copy.deepcopy(prev[0]); p2["raw"] = {}
-    stripped = v.drift_vs_registry([p2], on=AS_OF)[0]["status"]
-    early = v.drift_vs_registry([prev[0]], on="2026-10-05")[0]
+    stripped = v.drift_vs_registry([p2], on=AS_OF,
+                                   max_age_days=None)[0]["status"]
+    early = v.drift_vs_registry([prev[0]], on="2026-10-05",
+                                max_age_days=None)[0]
     from adaptive_apex.execution.cost_registry import CostRegistry
     reg = build_default_registry()
     amb = CostRegistry()
@@ -436,7 +442,8 @@ def i7():
     twin.instrument_id = "CHFZAR.IDEALPRO"
     amb.register(twin)
     bare = next(r for r in rows if r["instrument"] == "CHFZAR")
-    ambiguous = v.drift_vs_registry([bare], on=AS_OF, registry=amb)[0]["status"]
+    ambiguous = v.drift_vs_registry([bare], on=AS_OF, registry=amb,
+                                    max_age_days=None)[0]["status"]
     return {"live_line": v.one_line(live), "false_absent": false_absent,
             "bare_symbols_read_absent": bare_absent, "isus_preview_rows": [
                 (x["status"], x.get("schedule"), x.get("measured_band"),

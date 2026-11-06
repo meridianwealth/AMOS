@@ -175,6 +175,30 @@ def test_p1_sources_open_money_path_order_input_task_t2_verdict_ruling(tmp_path)
     assert keys["addendum:7:rulings"] == "P1"
 
 
+def test_a_CC_sidecar_joins_the_bare_traded_symbol_and_uses_the_report_day(
+        tmp_path, monkeypatch):
+    """CL-531: vendor spelling and query time are both part of the join."""
+    from adaptive_apex import config as ap_config
+    from adaptive_apex.data_vendors import freshness as fr
+
+    seen = {}
+    monkeypatch.setattr(ap_config, "load_yaml", lambda path: {})
+    monkeypatch.setattr(ap_config, "get_traded_universe", lambda cfg: ["BTC-USD"])
+
+    def fake_scan(path, calendar=None, not_series=None, as_of=None):
+        seen["as_of"] = as_of
+        return [fr.Freshness("BTC-USD.CC", "vendor", "1d", "2026-09-25",
+                             "2026-09-25", 3,
+                             "3 trading days to query day 2026-09-28")]
+
+    monkeypatch.setattr(fr, "scan", fake_scan)
+    cands, diags = rules.stale_traded_series(str(tmp_path), day="2026-09-28")
+    assert diags == [] and seen["as_of"] == "2026-09-28"
+    assert [c.key for c in cands] == ["stale:BTC-USD.CC:1d"]
+    assert rules._traded_symbol_key("BTC-USD.CC") == "BTC-USD"
+    assert rules._traded_symbol_key("BRK.B.US") == "BRK.B.US"
+
+
 def test_digest_is_dated_by_the_datas_day_not_the_clock(tmp_path):
     """THE CLOCK PLANT: the report ran on 10-02; the digest composed on
     10-03 says 10-02."""

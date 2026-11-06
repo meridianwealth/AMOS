@@ -423,18 +423,28 @@ def cost_fidelity(root: str) -> Tuple[List[Candidate], List[str]]:
     return out, []
 
 
-def stale_traded_series(root: str) -> Tuple[List[Candidate], List[str]]:
+def _traded_symbol_key(symbol: str) -> str:
+    """The one vendor alias this join owns: a cache-only `.CC` suffix.
+
+    Exchange/listing suffixes such as `.US` and dots inside a symbol are
+    identities and are deliberately left untouched.
+    """
+    value = str(symbol).upper()
+    return value[:-3] if value.endswith(".CC") else value
+
+
+def stale_traded_series(root: str, *, day: str) -> Tuple[List[Candidate], List[str]]:
     try:
         from adaptive_apex.config import load_yaml, get_traded_universe
         from adaptive_apex.data_vendors import freshness as fr
         cfg = load_yaml(os.path.join(root, "config", "system.yaml"))
-        traded = set(get_traded_universe(cfg))
-        readings = fr.scan(os.path.join(root, "data", "cache"))
+        traded = {_traded_symbol_key(s) for s in get_traded_universe(cfg)}
+        readings = fr.scan(os.path.join(root, "data", "cache"), as_of=day)
     except Exception as e:
         return [], [f"freshness unreadable: {e!r}"]
     out = []
     for f in readings:
-        if f.symbol in traded and f.stale:
+        if _traded_symbol_key(f.symbol) in traded and f.stale:
             out.append(Candidate(P1, f"stale:{f.symbol}:{f.interval}", f.symbol, "TRADED SERIES STALE",
                                  (f"{f.symbol} {f.interval} via {f.vendor}: last bar {f.last_bar}, "
                                   f"missing {f.missing_bars} bar(s)", f.reason[:200]),
@@ -682,7 +692,7 @@ def evaluate(root: str = ".", *, now: float, day: str,
                  input_tasks(root), t2_verdicts(root),
                  cost_drift(root, day=day), cost_registration_needs(root, day=day),
                  cost_fidelity(root),
-                 stale_traded_series(root), ruling_raised(root),
+                 stale_traded_series(root, day=day), ruling_raised(root),
                  executor_faults(root, now=now), register_shape(root),
                  assignment_conditions(root), receipt_chain(root),
                  convention_proposals(root)):

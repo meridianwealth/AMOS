@@ -31,7 +31,7 @@ BARE_SPREAD = {"run_on": "2026-10-01", "venue": "ibkr", "instrument": "CHFZAR",
 
 
 def test_a_bare_symbol_joins_to_the_one_registry_id_at_its_venue():
-    got = v.drift_vs_registry([BARE_SPREAD], on=ON)[0]
+    got = v.drift_vs_registry([BARE_SPREAD], on=ON, max_age_days=None)[0]
     assert got["status"] == "EQUAL", got
     assert got["registry_instrument"] == "CHFZAR.FOREX"
 
@@ -45,12 +45,13 @@ def test_a_bare_symbol_two_ids_could_mean_is_REFUSED_not_guessed():
                               if s.instrument_id == "CHFZAR.FOREX" and s.effective_to is None))
     twin.instrument_id = "CHFZAR.IDEALPRO"
     amb.register(twin)
-    got = v.drift_vs_registry([BARE_SPREAD], on=ON, registry=amb)[0]
+    got = v.drift_vs_registry([BARE_SPREAD], on=ON, registry=amb,
+                              max_age_days=None)[0]
     assert got["status"] == "AMBIGUOUS" and "refused" in got["detail"]
 
 
 def test_the_ISUS_preview_lands_INSIDE_the_venues_band_against_the_correction():
-    got = v.drift_vs_registry([ISUS_ROW], on=ON)[0]
+    got = v.drift_vs_registry([ISUS_ROW], on=ON, max_age_days=None)[0]
     assert got["status"] == "EQUAL", got
     assert got["priced_currency"] == "GBP" and got["priced_amount"] == pytest.approx(10.03)
     assert got["measured_band"] == [1.00, 1.06]
@@ -60,13 +61,15 @@ def test_the_ISUS_preview_lands_INSIDE_the_venues_band_against_the_correction():
 def test_a_registry_figure_outside_the_band_is_DRIFT():
     row = copy.deepcopy(ISUS_ROW)
     row["raw"]["amount"]["commission"] = "3.00 ... 3.06 GBP"
-    assert v.drift_vs_registry([row], on=ON)[0]["status"] == "DRIFT"
+    assert v.drift_vs_registry([row], on=ON,
+                               max_age_days=None)[0]["status"] == "DRIFT"
 
 
 def test_known_by_the_measurement_day_would_read_the_superseded_v2():
     """Why `known_by` is the CHECK day: before the correction was recorded the
     same row resolves v2, the floor-as-an-add error G37 corrected."""
-    early = v.drift_vs_registry([ISUS_ROW], on="2026-10-05")[0]
+    early = v.drift_vs_registry([ISUS_ROW], on="2026-10-05",
+                                max_age_days=None)[0]
     assert early["status"] == "DRIFT"
     assert "INTERIM_UNMEASURED@2" in early["schedule"]
 
@@ -74,7 +77,7 @@ def test_known_by_the_measurement_day_would_read_the_superseded_v2():
 def test_a_row_whose_priced_amount_cannot_be_read_is_UNMEASURED_never_a_drift():
     row = copy.deepcopy(ISUS_ROW)
     row["raw"] = {}
-    got = v.drift_vs_registry([row], on=ON)[0]
+    got = v.drift_vs_registry([row], on=ON, max_age_days=None)[0]
     assert got["status"] == "UNMEASURED"
 
 
@@ -90,4 +93,5 @@ def test_a_Y08_row_with_bps_withheld_is_still_compared_in_money(tmp_path):
     (tmp_path / v.IBKR_PREVIEWS_BASENAME).write_text(json.dumps(row) + "\n", encoding="utf-8")
     rows = v.latest_measurements(str(tmp_path))
     assert len(rows) == 1 and rows[0]["ordered_amount"] == 10.03
-    assert v.drift_vs_registry(rows, on=ON)[0]["status"] == "EQUAL"
+    assert v.drift_vs_registry(rows, on=ON,
+                               max_age_days=None)[0]["status"] == "EQUAL"

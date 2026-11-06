@@ -39,6 +39,7 @@ are fetched by the caller and passed in; nothing reads a clock or the network.
 """
 from __future__ import annotations
 
+import math
 import statistics
 from dataclasses import dataclass
 from typing import Optional, Sequence, Tuple
@@ -263,11 +264,36 @@ def fold_samples(samples: Sequence[dict], *, interval_s: float) -> dict:
     chosen = min(range(len(samples)),
                  key=lambda i: (abs(spreads[i] - med), i))
     row = dict(samples[chosen])
-    distinct = sorted(set(spreads))
+    raw_distinct = len(set(spreads))
+    tick_sizes = []
+    tick_counts = []
+    for sample, spread in zip(samples, spreads):
+        try:
+            tick = float(sample.get("tick_size_bps"))
+        except (TypeError, ValueError):
+            tick = 0.0
+        if not math.isfinite(tick) or tick <= 0.0:
+            tick_counts = []
+            break
+        count = round(spread / tick)
+        if count < 1:
+            tick_counts = []
+            break
+        tick_sizes.append(tick)
+        tick_counts.append(count)
+    state_values = tick_counts if len(tick_counts) == len(spreads) else spreads
+    distinct = sorted(set(state_values))
     row["quoted_spread_bps_median"] = med
     row["samples_taken"] = len(samples)
     row["sample_interval_s"] = float(interval_s)
     row["quoted_spread_bps_samples"] = spreads
+    row["spread_distinct_bps_samples"] = raw_distinct
+    if len(tick_counts) == len(spreads):
+        row["quoted_spread_tick_samples"] = tick_counts
+        row["tick_size_bps_samples"] = tick_sizes
+        row["spread_state_unit"] = "venue tick states"
+    else:
+        row["spread_state_unit"] = "raw bps (tick size unavailable)"
     if len(distinct) >= 2:
         row["quoted_spread_width_bps"] = (max(spreads) - min(spreads)) / 2.0
         #: `G33 CP-RANGE-BIAS` (2026-10-03). How many of the samples DIFFER.
@@ -277,13 +303,14 @@ def fold_samples(samples: Sequence[dict], *, interval_s: float) -> dict:
         #: distinct values. NOT ONE ROW HAS THREE.** So every resolved width in
         #: the estate is half of ONE observed difference between two book
         #: states.
-        row["spread_distinct_samples"] = len(set(spreads))
+        row["spread_distinct_samples"] = len(set(state_values))
         row["spread_width_is_lower_bound"] = True
         row["spread_dispersion_basis"] = (
             f"derived from data: HALF THE OBSERVED RANGE over "
             f"{len(samples)} samples {float(interval_s):g}s apart "
             f"([{min(spreads):.6g}, {max(spreads):.6g}] bps), of which "
-            f"{len(set(spreads))} are DISTINCT. "
+            f"{len(set(state_values))} are DISTINCT in {row['spread_state_unit']}; "
+            f"the raw bps values contain {raw_distinct} distinct encodings. "
             f"A range at this n is a crude scale estimate and is "
             f"not a sigma claim. "
             f"**THIS IS A LOWER BOUND ON THE HALF-WIDTH, NOT AN ESTIMATE OF "
@@ -311,12 +338,13 @@ def fold_samples(samples: Sequence[dict], *, interval_s: float) -> dict:
         #: land here, and the distinct count is precisely WHY — a reader who
         #: sees only `samples_taken = 3` cannot tell three observations from
         #: one read three times.
-        row["spread_distinct_samples"] = len(set(spreads))
+        row["spread_distinct_samples"] = len(set(state_values))
         row["spread_width_is_lower_bound"] = False
         row["spread_dispersion_basis"] = (
             f"UNRESOLVED — all {len(samples)} samples, taken "
             f"{float(interval_s):g}s apart, read the same "
-            f"{distinct[0]:.6g} bps, so NO DISPERSION WAS OBSERVED. That is "
+            f"state {distinct[0]} in {row['spread_state_unit']}, so NO "
+            f"DISPERSION WAS OBSERVED. That is "
             f"an ABSENCE, not a measurement of zero: a width of 0 here would "
             f"read as certainty. G09's NOT SURE verdict needs samples spaced "
             f"far enough apart for the touch to move — sessions and days, not "

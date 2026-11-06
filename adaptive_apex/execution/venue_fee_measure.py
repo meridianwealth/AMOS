@@ -305,6 +305,12 @@ def latest_measurements(root: str = HEALTH_DATA_DIR) -> List[dict]:
 #: quoted in pence) is not, and stays UNMEASURED.
 USD_QUOTED_SUFFIXES = (".US",)
 
+#: The writer is scheduled once per 86,400 seconds.  A row may cross one
+#: schedule boundary while the next run is in progress; after that it has not
+#: measured the value being queried.  This is a cadence, not a market-value
+#: tolerance (CL-553).
+MEASUREMENT_MAX_AGE_DAYS = 1
+
 
 def _instrument_key(inst: str) -> str:
     return inst[:-3] if inst.upper().endswith(".CC") else inst
@@ -459,17 +465,31 @@ def _bps_verdict(r: dict, verdict: dict, *, reg: CostRegistry, inst: str, venue:
 
 
 def drift_vs_registry(rows: Sequence[dict], *, on: str,
-                      registry: Optional[CostRegistry] = None) -> List[dict]:
+                      registry: Optional[CostRegistry] = None,
+                      max_age_days: Optional[int] = MEASUREMENT_MAX_AGE_DAYS
+                      ) -> List[dict]:
     """Every measured row against the registry AS OF the measurement day,
     KNOWN BY the check day `on`. Never applies anything; names the act."""
     reg = registry or build_default_registry()
     known = date.fromisoformat(str(on)[:10])
+    if max_age_days is not None and max_age_days < 0:
+        raise ValueError("max_age_days must be non-negative or None")
     out = []
     for r in rows:
         venue = r["venue"]
         day = date.fromisoformat(str(r.get("run_on") or on)[:10])
+        age_days = (known - day).days
         verdict = {"venue": venue, "instrument": r["instrument"], "run_on": str(day),
-                   "source": r.get("source"), "measured": bool(r.get("measured"))}
+                   "source": r.get("source"), "measured": bool(r.get("measured")),
+                   "age_days": age_days}
+        if max_age_days is not None and (age_days < 0 or age_days > max_age_days):
+            why = (f"measurement {day} is {age_days} day(s) old at query day {known}"
+                   if age_days >= 0 else
+                   f"measurement {day} is {-age_days} day(s) after query day {known}")
+            verdict.update(status="SKIPPED", detail=why +
+                           f"; the daily cadence allows at most {max_age_days} day(s)")
+            out.append(verdict)
+            continue
         if not r.get("measured"):
             verdict.update(status="UNMEASURED", detail=r.get("note") or "no figure in the measurement")
             out.append(verdict)
@@ -536,16 +556,29 @@ def _drift_text(verdicts: Sequence[dict]) -> str:
     if not verdicts:
         return "nothing measured yet — scripts/venue_fee_measure.py (Kraken TradeVolume + Ticker), scripts/ibkr_cost_preview.py, scripts/ibkr_quote_spread.py"
     by_venue: Dict[str, Dict[str, int]] = {}
+    dates: Dict[str, List[str]] = {}
     for v in verdicts:
         by_venue.setdefault(v["venue"], {}).setdefault(v["status"], 0)
         by_venue[v["venue"]][v["status"]] += 1
-    parts = [f"{venue}: " + ", ".join(f"{k}={n}" for k, n in sorted(c.items()))
-             for venue, c in sorted(by_venue.items())]
-    drift = [f"{v['venue']}/{v['instrument']} {v.get('kind', '')} {v.get('measured_bps')} vs {v.get('registered_bps')}"
+        if v.get("run_on"):
+            dates.setdefault(v["venue"], []).append(str(v["run_on"])[:10])
+    parts = []
+    for venue, counts in sorted(by_venue.items()):
+        ds = sorted(set(dates.get(venue, ())))
+        date_text = (ds[0] if len(ds) == 1 else f"{ds[0]}..{ds[-1]}") if ds else "unknown"
+        parts.append(f"{venue}: " + ", ".join(
+            f"{k}={n}" for k, n in sorted(counts.items())) +
+            f" (measured {date_text})")
+    drift = [f"{v['venue']}/{v['instrument']}@{v.get('run_on')} {v.get('kind', '')} {v.get('measured_bps')} vs {v.get('registered_bps')}"
              for v in verdicts if v["status"] == "DRIFT"]
     if drift:
         parts.append("DRIFT: " + "; ".join(drift[:6]))
     absent = [f"{v['venue']}/{v['instrument']}" for v in verdicts if v["status"] == "ABSENT"]
     if absent:
         parts.append("ABSENT: " + ", ".join(absent[:6]))
+    skipped = [f"{v['venue']}/{v['instrument']} measured {v.get('run_on')} "
+               f"({v.get('age_days')}d old)"
+               for v in verdicts if v["status"] == "SKIPPED"]
+    if skipped:
+        parts.append("SKIPPED: " + "; ".join(skipped[:6]))
     return "; ".join(parts) + "; the registry changes by a dated commit, never here"

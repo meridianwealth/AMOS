@@ -32,6 +32,7 @@ from adaptive_apex.execution.per_instrument_cost import (
     depth_to_fill_bps,
     measure_instrument,
     quoted_spread_bps,
+    fold_samples,
 )
 
 #: Verbatim from `venue_fee_measure.kraken_trade_volume`, this account,
@@ -201,3 +202,35 @@ def test_the_basis_states_that_the_figure_is_TIER_BOUND():
         asks=[(101.0, 1.0)], tier=_tier(), run_on="2026-10-01")
     assert "true of that tier only" in rec["basis"]
     assert "double-charges the half-spread" in rec["basis"]
+
+
+def test_tick_states_do_not_split_when_the_mid_moves():
+    """CL-561: two one-tick books are one tradable spread state."""
+    samples = []
+    for spread, tick in ((0.04321885379, 0.04321885379),
+                         (0.04321325091, 0.04321325091),
+                         (1.7293483383, 0.04323370846)):
+        samples.append({
+            "quoted_spread_bps": spread,
+            "tick_size_bps": tick,
+            "half_spread_bps": spread / 2.0,
+            "all_in_round_trip_bps": 160.0 + spread,
+            "profile": {},
+            "fee_tier": {"taker_bps": 80.0},
+        })
+    row = fold_samples(samples, interval_s=1.2)
+    assert row["quoted_spread_tick_samples"] == [1, 1, 40]
+    assert row["spread_distinct_samples"] == 2
+    assert row["spread_distinct_bps_samples"] == 3
+    assert "venue tick states" in row["spread_dispersion_basis"]
+
+
+def test_missing_tick_metadata_keeps_the_explicit_raw_state_path():
+    samples = [{"quoted_spread_bps": x, "half_spread_bps": x / 2.0,
+                "all_in_round_trip_bps": 160.0 + x, "profile": {},
+                "fee_tier": {"taker_bps": 80.0}}
+               for x in (1.0, 1.0, 2.0)]
+    row = fold_samples(samples, interval_s=1.2)
+    assert row["spread_distinct_samples"] == 2
+    assert row["spread_state_unit"] == "raw bps (tick size unavailable)"
+    assert "quoted_spread_tick_samples" not in row
