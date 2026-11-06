@@ -96239,3 +96239,19 @@ LEFTOVERS: none of this is live until a release carrying it is adopted — `LIMI
 
 RULINGS: none given in this act. R-CL568-1 BUILT as ruled (addendum 1086), on the narrow reading above.
 FILES: adaptive_apex/research/fill_convention.py; adaptive_apex/testing/t1_paper.py; scripts/t1_paper_run.py; scripts/mc_cl521_judge_late_fill.py; tests/test_cl568_late_hour.py; research/R-CL521-judge-late-fill.md; artifacts/mc_cl521_judge_late_fill/gate_r_cl568_seeds_521_1064_1065_20261106.json; MILESTONE_LEDGER.md (this addendum); vault 05-build/open-items.md (CL-568's status).
+
+## Addendum 1095 — Hussain accepts as built the provisionals presented to him on 2026-11-06, named below; whether "all" reaches the older unpresented ones is put to him separately (session amos-assistant; 2026-11-06)
+
+**What was presented.** Asked *"any provisionals waiting on me?"*, the assistant named from a ledger search, stating it might be incomplete: R-CL521-J1, R-CL524-1, R-CL518-1, R-CL518-2, R-CL540-1, R-CL539-1, R-F129-1 and R-CL470-2; the older CL-76 (five screening rulings, including the 5% false-pass level), CL-59 (the rule for which replays count as evidence) and CL-97 (the form of the outlier policy, in shadow); and, as already reported to him and no longer needing a ruling under addendum 1091, R-F89-1, R-F89-2, R-CL571-2, R-CL571-3, R-CL570-2, R-CL570-3 and R-CL50-B1. He was told CL-76 and CL-59 had not been break-tested since they were raised, and that R-CL470-2 had not been described to him.
+
+**His ruling, verbatim:** *"accepting all the provisionals as built."*
+
+**Reading.** Each one named above is RATIFIED as built; its status moves from IN FORCE, AWAITING PRESENTATION to RATIFIED, and nothing else changes. CL-59's and CL-76's rows may carry other parts: this accepts what was built and answers nothing else they ask.
+
+**A correction, made after his word.** The assistant had told him about twelve. A later, rough search of the ledger finds up to 119 ids marked self-resolved or provisional with no ratification line, many of them false matches and some already ruled. Those were not shown to him, so this addendum does not ratify them; he is asked once whether "all" includes them. R-F57-1, raised under HALT class 7 and not self-resolved, is not within this acceptance either way.
+
+LEFTOVERS: whether "all" reaches the older provisionals not shown to him — `RULING CL-577`
+LEFTOVERS: the rough search has not been cleaned into a true list — `LIMIT — it is a text search, so a session asked to list them starts by reading each`
+
+RULINGS: R-CL521-J1, R-CL524-1, R-CL518-1, R-CL518-2, R-CL540-1, R-CL539-1, R-F129-1, R-CL470-2, R-F89-1, R-F89-2, R-CL571-2, R-CL571-3, R-CL570-2, R-CL570-3 and R-CL50-B1 RATIFIED by Hussain, *"accepting all the provisionals as built."*; CL-59, CL-76 and CL-97's built provisionals RATIFIED on the same words; none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
