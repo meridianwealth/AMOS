@@ -96060,7 +96060,7 @@ FILES: MILESTONE_LEDGER.md (this addendum); artifacts/range_input_equities_2026-
 
 LEFTOVERS: the measurement rests on one week of minutes and 25 trades on SPY — `LIMIT — it improves accuracy and moves no trade-level result beyond noise, so no decision rests on its size`
 LEFTOVERS: the nearest close on any bar, which also changes 15-minute bars, was chosen after seeing the data — `RULING CL-568`
-LEFTOVERS: the build of the carve-out in the judge and the paper twin — `BUILD F131`
+LEFTOVERS: the build of the carve-out in the judge and the paper twin — ~~BUILD F131~~ *(struck 2026-11-06, same day: a form the close does not read)* — `CL-568`
 
 RULINGS: CL-568 RULED by Hussain, *"yes"* (R-CL568-1: where the delay bound exceeds a one-hour bar by this small margin a decision is scored at the next close, the paper stage changes with the judge, the rest of the earlier fill ruling stands); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
