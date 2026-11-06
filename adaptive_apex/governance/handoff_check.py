@@ -1173,7 +1173,7 @@ def read_fold_gates(selected: Iterable[str], head: Dict[str, dict], base: Dict[s
     for g in selected:
         h = (head.get(g) or {}).get("verdict")
         b = (base.get(g) or {}).get("verdict")
-        absent_at_base = b == RG.ERROR and "absent" in str((base.get(g) or {}).get("why", ""))
+        absent_at_base = _is_absent(base.get(g))
         rid, add = accepted.get(g, (None, None))
         if rid is not None and add is None:
             unresolved.append(f"{g}: listed under {rid}, which the committed ledger does not "
@@ -1198,7 +1198,7 @@ def read_fold_gates(selected: Iterable[str], head: Dict[str, dict], base: Dict[s
             named.append(f"{g} ({h} at base and head; {fid or 'NO fault row names it'})")
         elif (attribution.get(g) or {}).get("verdict") == NOT_FOLD:
             fid = _owning_fault(g, rows)
-            peer.append(f"{g} ({h} at the fold's head, {b} at its base; no fold commit turns it "
+            peer.append(f"{g} ({h} at the fold's head, {'absent' if absent_at_base else b} at its base; no fold commit turns it "
                         f"failing against its own parent: {_attr_note(attribution[g])}; "
                         f"{fid or 'NO fault row names it'})")
         else:
@@ -1240,6 +1240,22 @@ def read_fold_gates(selected: Iterable[str], head: Dict[str, dict], base: Dict[s
 #: Known gap: a fold commit that is GREEN on its own parent and RED only with
 #: a LATER peer commit reads NOT_FOLD. PROVISIONAL, with the assistant (CL-105).
 FOLD, NOT_FOLD, UNATTRIBUTED = "FOLD", "NOT_FOLD", "UNATTRIBUTED"
+#: F118 / CL-567 (2026-11-06): a gate the commit does not hold. A gate peers added after a long fold's
+#: base read "new in the fold" and blocked its close unattributed, because a missing gate read as ERROR
+#: fell outside the set attributed. Attribution reads absence as absence: not failing, so a fold commit
+#: that ADDS a failing gate still reads FOLD, and one before the gate existed says nothing against it.
+ABSENT_AT_COMMIT = "ABSENT"
+
+
+def _is_absent(result: Optional[dict]) -> bool:
+    """A gate its export does not hold: `run_gates`' own ERROR for one, never a gate that errored."""
+    from adaptive_apex.governance import release_gates as RG
+    r = result or {}
+    return r.get("verdict") == RG.ERROR and "absent" in str(r.get("why", ""))
+
+
+def _pair_verdict(result: Optional[dict]) -> Optional[str]:
+    return ABSENT_AT_COMMIT if _is_absent(result) else (result or {}).get("verdict")
 
 
 def _attr_note(att: dict) -> str:
@@ -1296,8 +1312,8 @@ def attribute_fold_gates(rng: dict, gates: Iterable[str], on: str, repo: Path = 
         at_p, at_c = run_f(parent, gs), run_f(c, gs)
         for g in gs:
             pairs[g].append({"commit": c, "parent": parent,
-                             "at_parent": (at_p.get(g) or {}).get("verdict"),
-                             "at_commit": (at_c.get(g) or {}).get("verdict")})
+                             "at_parent": _pair_verdict(at_p.get(g)),
+                             "at_commit": _pair_verdict(at_c.get(g))})
     return {g: {"verdict": attribution_of(ps), "pairs": ps} for g, ps in pairs.items()}
 
 
@@ -1384,7 +1400,8 @@ def check_gates(a, *, repo: Path = REPO, on: Optional[str] = None, gates_f=None,
         accepted = accepted_reds(ledger_at_head(repo), mine) if mine else {}
     bad = [g for g in sorted(sel["gates"])
            if (head.get(g) or {}).get("verdict") in RG.FAILING
-           and (base.get(g) or {}).get("verdict") not in RG.FAILING | {None}
+           and ((base.get(g) or {}).get("verdict") not in RG.FAILING | {None}
+                or _is_absent(base.get(g)))                                     # CL-567
            and not ((head.get(g) or {}).get("verdict") == RG.RED and (accepted.get(g) or (None, None))[1]
                     and (g not in AR.ACCEPTED or AR.judge(g, head.get(g))[0]))]   # CL-474
     if attr_f is None and gates_f is None:
