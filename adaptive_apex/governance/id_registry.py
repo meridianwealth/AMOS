@@ -2302,6 +2302,9 @@ CL_DISPOSITION: dict = {
     # F04 (2026-11-06, prod-49, addendum 1092): CL-570, CL-571 the range input a rule reads; no family admitted; no register row
     "570": FOLDED_DONE,
     "571": FOLDED_DONE,
+    # F89 (2026-11-06, prod-55, addendum 1090): CL-299 the turn-of-month rule earns E15a's window; CL-569 in trading days and hunted on daily bars only; no register row
+    "299": FOLDED_DONE,
+    "569": FOLDED_DONE,
     # F140 (2026-11-06, prod-18): CL-572 the close queue; CL-573 check G runs what its reading uses, for this cluster's commits; no register row
     "572": FOLDED_DONE,
     "573": FOLDED_DONE,
