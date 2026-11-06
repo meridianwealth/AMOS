@@ -841,3 +841,4 @@ Assignment 2026-10-20: F83-FEE-LADDER-TEST-DATE (CL-283, a test hard-coded to a 
 - 2026-11-06 (amos-assistant), fifteenth line: Hussain, verbatim "give cl 577 to prod 53": F142 moved from prod-18 to live address prod-53, board name prod-2f; prod-8a told.
 - 2026-11-06 (amos-assistant), sixteenth line: two live sessions were named prod-53. The first hand went to the old one (board prod-2f); corrected to the newly started idle session, ref c92c8a, read from his pattern of naming fresh sessions; he is told.
 - 2026-11-06 (amos-assistant), seventeenth line: Hussain, verbatim "accepting all the provisionals as built.": addendum 1095; the older unshown ones put to him once.
+- 2026-11-06 (amos-assistant), eighteenth line: Hussain, verbatim "yes", over my recommendation no: every self-resolved provisional through addendum 1095 accepted as built, addendum 1096.
