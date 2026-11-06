@@ -183,3 +183,32 @@ def test_a_pin_holds_while_it_covers_the_fold_and_is_ignored_and_said_when_it_do
     assert newer != second
     rng = _range(r, at="0" * 40)
     assert second.startswith(rng["head"]) and "pin_ignored" in rng
+
+
+def test_the_raised_cap_leaves_a_closes_other_gates_their_workers(tmp_path):
+    """Ruled 2 to 4 on 2026-11-06 (dated note under addendum 984). The budgeted pool comes out of `WORKERS`, so at the
+    new cap it must not take a close's plain gates down to one worker."""
+    assert RG.BUDGETED_CONCURRENCY == 4 and RG.BUDGETED_PER_RUN == 2
+    (tmp_path / "scripts").mkdir()
+    src = "import sys\ndef main():\n    return 1\nsys.exit(main())\n"
+    budgeted = sorted(RG.GATE_BUDGETS_S)[:4]
+    names = budgeted + [f"scripts/mc_plain_{i}.py" for i in range(4)]
+    for g in names:
+        (tmp_path / g).write_text(src, encoding="utf-8")
+    import threading
+    import time
+    lock, now, most = threading.Lock(), set(), {"plain": 0}
+
+    def runner(argv, _cwd, _budget):
+        with lock:
+            now.add(argv[1])
+            most["plain"] = max(most["plain"], sum(g not in budgeted for g in now))
+        time.sleep(0.15)
+        with lock:
+            now.discard(argv[1])
+        return {"rc": 0, "seconds": 0.15}
+
+    with contextlib.redirect_stdout(None):
+        RG.run_gates(tmp_path, {"gates": {g: ["m"] for g in names}}, python="py", on="2026-11-06", runner=runner,
+                     slots=tmp_path / "slots")
+    assert most["plain"] == RG.WORKERS - RG.BUDGETED_PER_RUN

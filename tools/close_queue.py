@@ -150,12 +150,12 @@ def cmd_submit(a) -> int:
     try:
         row = CQ.submit(live / CQ.RECORD_REL, cluster=a.cluster, session=a.session,
                         owner=cur.session if cur else None, state=cur.state if cur else None,
-                        at_head=head, t=_now(), preflight=CQ.preflight_failures(verdict))
+                        at_head=a.at or head, t=_now(), preflight=CQ.preflight_failures(verdict))
     except CQ.QueueRefused as e:
         print(f"REFUSED: {e}")
         return 1
     ensure_runner(live)
-    print(f"QUEUED {row['id']}: {a.cluster} at {head[:10]}. This session may clear its context. "
+    print(f"QUEUED {row['id']}: {a.cluster} at {(a.at or head)[:10]}. This session may clear its context. "
           "amos-assistant reads the result from `tools/close_queue.py report`.")
     return 0
 
@@ -209,6 +209,8 @@ def main(argv=None) -> int:
     s = sub.add_parser("submit")
     s.add_argument("cluster")
     s.add_argument("--session", required=True)
+    s.add_argument("--at", help="the commit to read the gates at, spelled as the earlier close's record spells it, "
+                                "so a close restarted from a hand-run one keeps that run's GREEN gates")
     st = sub.add_parser("status")
     st.add_argument("--session")
     st.add_argument("--all", action="store_true", help="also closes already relayed")

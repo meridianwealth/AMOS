@@ -38,8 +38,8 @@ RECORD_REL = "data/governance/close_queue.jsonl"
 RUNS_REL = "data/governance/close_runs"
 RUNNER_LOCK_REL = "data/governance/close_queue.runner.lock"
 
-#: How many closes run at once. Decided by `scripts/mc_cl572_close_queue.py`'s pre-registered rule over
-#: the measured gate times; research/R-F140-close-cost.md section 5 carries the run.
+#: How many closes run at once. `scripts/mc_cl572_close_queue.py`'s pre-registered rule chose 2 at two gate slots and
+#: reads 1 at four; this stays 2 as a stated override, research/R-F140-close-cost.md section 5.
 CLOSE_SLOTS = 2
 #: A close that dies with no verdict runs at most this many times. Chosen a priori: one restart and one
 #: more covers a machine stop during a retry; a third death says the close itself is what is dying.

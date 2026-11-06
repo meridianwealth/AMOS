@@ -148,7 +148,7 @@ def test_plant_two_runs_sharing_the_slots_never_run_more_than_two_budgeted_gates
     run = _counting_runner(state)
     outs = []
     ts = [threading.Thread(target=lambda: outs.append(G.run_gates(
-        tmp_path / "rel", sel, python="py", on="2026-10-29", runner=run, workers=4, slots=slots)))
+        tmp_path / "rel", sel, python="py", on="2026-10-29", runner=run, workers=4, slots=slots, cap=2)))
         for _ in range(2)]
     for t in ts:
         t.start()
@@ -183,7 +183,7 @@ def test_plant_a_budgeted_gate_waits_while_another_process_holds_both_slots(tmp_
     state = {"now": set(), "max_budgeted": 0, "max_all": 0}
     try:
         out = G.run_gates(tmp_path / "rel", sel, python="py", on="2026-10-29",
-                          runner=_counting_runner(state, hold=0.1), workers=4, slots=slots)
+                          runner=_counting_runner(state, hold=0.1), workers=4, slots=slots, cap=2)
     finally:
         holder.wait(timeout=30)
     assert out[g]["slot_wait_s"] >= 1.5

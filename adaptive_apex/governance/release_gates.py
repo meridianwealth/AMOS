@@ -178,7 +178,14 @@ BUDGET_MULTIPLE = 3
 #: CL-423 (C): at most this many BUDGETED gates run at once, across sessions.
 #: The cap governs the gates' own load only: suites and builds beside them are
 #: outside it.
-BUDGETED_CONCURRENCY = 2
+#: ~~BUDGETED_CONCURRENCY = 2~~ raised 2026-11-06 by Hussain at prod-18's terminal, "yes" to 2 to 4, a dated note
+#: under ledger addendum 984 (F140). Chosen a priori from one reading: 64 logical cores at about 56% CPU and 37% of
+#: 127 GB in use, with at least eight closes running. Not measured under four budgeted gates, and the budgets are
+#: three times a SOLO run, so a timeout under this load is what to watch for. 2 reverts it.
+BUDGETED_CONCURRENCY = 4
+#: F140: how many budgeted gates ONE run may hold at once. Separate from the cap because the budgeted pool is taken
+#: out of `WORKERS`: at the cap's new value it would leave one worker for a close's other gates and slow them.
+BUDGETED_PER_RUN = 2
 #: seconds between attempts to take a free slot (chosen a priori: the shortest
 #: budgeted gate ran about 14 minutes, so a 2 s poll adds nothing material)
 SLOT_POLL_S = 2.0
@@ -466,7 +473,7 @@ def run_gates(release_root: Path, selection: dict, *, python: str, on: str,
     workers = max(1, workers)
     if budgeted and plain and workers > 1:
         # CL-423 (C): the budgeted gates' own pool; the rest share what is left
-        nb = max(1, min(cap, workers - 1, len(budgeted)))
+        nb = max(1, min(cap, BUDGETED_PER_RUN, workers - 1, len(budgeted)))
         with ThreadPoolExecutor(max_workers=nb) as eb, \
                 ThreadPoolExecutor(max_workers=workers - nb) as ep:
             futs = [eb.submit(one, t) for t in budgeted] + [ep.submit(one, t) for t in plain]

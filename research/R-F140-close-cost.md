@@ -104,3 +104,20 @@ The live proof is in the addendum: this cluster's own close, through the queue, 
   module, and it changes what a close proves, so it is CL-574 under F139, waiting on the replay.
 - The token and money figures given to Hussain before the build were estimates. Nothing here measures them after. The
   comparison is `tools/close_queue.py` usage and the same transcript count in a few weeks.
+
+
+## 8. Dated correction, 2026-11-06, same day: four gate slots
+
+Hussain, at this terminal, shown one reading of the machine (64 logical cores, about 56% CPU, 37% of 127 GB, at least eight closes running): *"yes"* to raising the budgeted cap from 2 to 4. Chosen a priori, grade E, and **not measured under four budgeted gates**. Budgets are three times a solo run, so a timeout under this load is what to watch. `BUDGETED_CONCURRENCY` reverts it. Each run still holds at most two (`BUDGETED_PER_RUN`), because the budgeted pool comes out of `WORKERS`, and at the cap's new value a close's other gates would have dropped to one worker.
+
+Section 5's sizing, re-run at four slots, grade D and still not a forecast:
+
+| Closes at once | p95, new (sd) | p95, old (sd) |
+|---|---:|---:|
+| 1 | 12.5 h (3.7) | 482 h (26) |
+| 2 | 7.4 h (1.2) | 242 h (28) |
+| 3 | 7.2 h (1.2) | 238 h (29) |
+
+**The pre-registered rule now reads 1, and `CLOSE_SLOTS` stays 2. That is a stated override, not the rule's answer.** Two beat one on 20 of 20 seeds by 5.1 h on average, while the rule asks the gain to clear twice the seed-to-seed sd (7.4 h), which is a poor test on seeds that are paired. I tried a paired version after seeing the result, it read 1 as well, and I reverted it rather than amend the rule again until it agreed. Nothing here says the rule is right to be ignored in general: the choice between 1 and 2 costs only machine load, which the reading above shows to be spare, so the override is cheap to undo.
+
+Section 5's sentence that the two gate slots are the constraint now reads four; they remain the constraint: a third close still buys nothing.
