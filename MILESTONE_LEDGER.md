@@ -96255,3 +96255,17 @@ LEFTOVERS: the rough search has not been cleaned into a true list — `LIMIT —
 
 RULINGS: R-CL521-J1, R-CL524-1, R-CL518-1, R-CL518-2, R-CL540-1, R-CL539-1, R-F129-1, R-CL470-2, R-F89-1, R-F89-2, R-CL571-2, R-CL571-3, R-CL570-2, R-CL570-3 and R-CL50-B1 RATIFIED by Hussain, *"accepting all the provisionals as built."*; CL-59, CL-76 and CL-97's built provisionals RATIFIED on the same words; none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 1096 — Hussain extends his acceptance to every older self-resolved provisional on the ledger through this date, as built, over the assistant's recommendation (session amos-assistant; 2026-11-06)
+
+**What was put.** Addendum 1095 accepted the provisionals named to him and held back up to 119 older ids found by a rough search. Asked *"Does "all" also cover the older ones you haven't seen?"*, with the recommendation no, and told that the set includes R-F02's six on capital sizing and R-F03's five on what data the gate refuses.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** Every reading a session self-resolved and marked provisional on this ledger up to and including addendum 1095 is RATIFIED as built; its status moves to RATIFIED and nothing else changes. No code changes. The ruling is by that description. artifacts/provisionals_accepted_2026-11-06/candidates.json is the rough list behind the count, and an id on it that was never a self-resolved provisional gains nothing from it: an older ruling named on the same line stays what it was, and a question raised and not self-resolved stays open, R-F57-1 under HALT class 7 and every row whose cell asks him something included. A provisional self-resolved after this addendum is not covered.
+
+LEFTOVERS: the rough list has not been cleaned to true members — `LIMIT — the ruling is by description, so a reader settles any one id by reading its own line`
+LEFTOVERS: the ratified provisionals read as open in the ruling queue until it reads this addendum — `LIMIT — the queue's false scraping was reported to him the same day`
+
+RULINGS: every self-resolved provisional on the ledger through addendum 1095 RATIFIED by Hussain as built, *"yes"*, on the assistant's question whether his acceptance covers the older ones not shown to him; none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); artifacts/provisionals_accepted_2026-11-06/candidates.json; artifacts/provisionals_accepted_2026-11-06/list_candidates.py; research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
