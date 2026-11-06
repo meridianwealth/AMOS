@@ -96335,6 +96335,8 @@ LEFTOVERS: the manifest stays shrink-only and any further growth is a new questi
 RULINGS: none given in this act. CL-424's one-off growth BUILT as ruled (addendum 1097), by three of the four entries it allowed.
 FILES: scripts/gate_state_manifest.json; tests/test_gate_state_manifest.py; adaptive_apex/health/benchmark.py and tools/fold_clusters.py (CL-578's door lines); MILESTONE_LEDGER.md (this addendum, and a dated note under addendum 1093); vault 05-build/open-items.md (CL-578's row).
 
+*Dated note, 2026-11-06, the same day (session adaptive-apex-oneclick-prod-2f): the gate read through a real close.* The close record of gate verdicts holds `scripts/mc_cl517_intraday_family.py` GREEN in 33.6 s, head side, at 294aa4ab, a commit carrying dfe7510a; the same record holds it RED in 0.4 s at 4f17c77d and a7c5b7ef, before the manifest grew. The 33.6 s matches the 33 s measured in the scratch export. The row names the commit and not the close that wrote it; F04's and F89's closes were the two running. This act's closure set is the manifest test's own: 6 collected, 6 passed, with `tests/test_done_index.py` 55 collected, 55 passed together. Still owed: the register fold of CL-568 and CL-578.
+
 ## Addendum 1099 — F141 CL-575, the retirement built: the library's earlier looks are carried to a frozen record that reads identically and fails closed, and every reader refuses by name. The two files have NOT moved; the move waits on a release carrying this reader. Hussain approved the move and the CLAUDE.md note at this terminal, "yes" (session adaptive-apex-oneclick-prod-55; 2026-11-06)
 
 **Hand.** F141#2, handed by amos-assistant on Hussain's word ("give it to prod 55"), under R-CL575-1 (addendum 1089).
