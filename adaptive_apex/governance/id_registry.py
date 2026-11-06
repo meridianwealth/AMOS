@@ -2299,6 +2299,9 @@ CL_DISPOSITION: dict = {
     "532": FOLDED_DONE,
     "552": FOLDED_DONE,
     "558": FOLDED_DONE,
+    # F04 (2026-11-06, prod-49, addendum 1092): CL-570, CL-571 the range input a rule reads; no family admitted; no register row
+    "570": FOLDED_DONE,
+    "571": FOLDED_DONE,
     # F140 (2026-11-06, prod-18): CL-572 the close queue; CL-573 check G runs what its reading uses, for this cluster's commits; no register row
     "572": FOLDED_DONE,
     "573": FOLDED_DONE,

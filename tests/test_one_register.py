@@ -1011,8 +1011,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "cf583bf4d6e34c0970c4438b8d05ed51b16f6fd5"~~   # its pin, struck 2026-11-06 by CL-567's fold below
 #: ~~UNFOLDED_CL_BASELINE = 74~~   # 2026-11-06 by the F118 / CL-567 fold (prod-f7, dated note under ledger addendum 1080; arrived since the pin: 566) MEASURED with id_registry.measure_pin at vault ced714f on HEAD's CL_DISPOSITION plus "567" only
 #: ~~UNFOLDED_CL_VAULT = "ced714fe902e62a50371448c720ff36663195e65"~~   # its pin, struck 2026-11-06 by the F140 / CL-572 + CL-573 fold below
-UNFOLDED_CL_BASELINE = 79   # 2026-11-06 by the F140 / CL-572 + CL-573 fold (prod-18; arrived since the pin: 568, 569, 570, 571, 574) MEASURED with id_registry.measure_pin at vault 74c89a3
-UNFOLDED_CL_VAULT = "74c89a3c32d18fb2d2bae1baac2f43d77359655b"
+#: ~~UNFOLDED_CL_BASELINE = 79~~   # 2026-11-06 by the F140 / CL-572 + CL-573 fold (prod-18; arrived since the pin: 568, 569, 570, 571, 574) MEASURED with id_registry.measure_pin at vault 74c89a3
+#: ~~UNFOLDED_CL_VAULT = "74c89a3c32d18fb2d2bae1baac2f43d77359655b"~~   # its pin, struck 2026-11-06 by the F04 / CL-570 + CL-571 fold below
+UNFOLDED_CL_BASELINE = 80   # 2026-11-06 by the F04 / CL-570 + CL-571 fold (prod-49, ledger addendum 1092; left since the pin: CL-570, CL-571; arrived: 575, 576, 577) MEASURED with id_registry.measure_pin at vault a2f9c8d
+UNFOLDED_CL_VAULT = "a2f9c8dff2fb9b36f0c873e6c60f47d48a5f3bf2"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1460,6 +1462,8 @@ UNFOLDED_CL_VAULT = "74c89a3c32d18fb2d2bae1baac2f43d77359655b"
 #: concurrent engineering write. If one is ever required, it is its own dated
 #: ruling and not a line edit here.
 FOLDED_CL_IDS = frozenset({
+    "570",    # FOLDED_DONE (no register row) - the range input on crypto, from the Binance companions (F04, addendum 1092)
+    "571",    # FOLDED_DONE (no register row) - the range input on listed equities, on the close scale (F04, addendum 1092)
     "567",    # FOLDED_DONE (F118, prod-f7, 2026-11-06, check G and a gate absent at the base)
     "518",    # FOLDED_DONE (no register row) - coarser bars are cut by the clock, never by position (F14, addendum 1081)
     "532",    # FOLDED_DONE (no register row) - HC.freshness counts price series from each sidecar's own record (F14, addendum 1081)
