@@ -102,9 +102,10 @@ E_FIELDS = {
                         "sweep pre-registered, not run",
     },
     "seasonality": {
-        "E9_entry": "first 3 trading days of each calendar month (E15a "
-                    "calendar convention; Lakonishok & Smidt 1988)",
-        "E10_exit": "after the d-th trading day of the month",
+        "E9_entry": "the last trading day of each calendar month, decided at "
+                    "the close before it (E15a calendar convention; "
+                    "Lakonishok & Smidt 1988; F89, CL-299)",
+        "E10_exit": "after the d-th trading day of the new month",
         "E12_lookback": "d=3 — the convention's candidate; sweep "
                         "pre-registered, not run",
     },

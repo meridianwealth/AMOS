@@ -1260,7 +1260,7 @@ CLUSTERS = (
     Cluster(
         key="F89-SEASONALITY-WINDOW",
         mechanism="`run_specifications.r_seasonality` — the turn-of-month rule holds days 2-4, not the convention's last day plus first three",
-        rows=("299", "569"),
+        rows=("299", "569", "576"),
         founded_on=("299",),
         files=("scripts/run_specifications.py",),
         tier=3,

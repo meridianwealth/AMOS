@@ -51,6 +51,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import datetime as _dt
 import hashlib
 import json
 import math
@@ -1426,12 +1427,54 @@ def r_rsi2_trend(s, i, p, pos):
 
 
 def r_seasonality(s, i, p, pos):
+    """The turn of the month, E15a family 8: the last trading day plus the
+    first d (F89, CL-299 and CL-569; `research/R-F89-seasonality-window.md`).
+
+    A day's return is earned by the position held at the PREVIOUS close, so to
+    earn days -1 and 1..d the rule is long at the close of the second-last
+    trading day and flat at the close of day d. Earlier it was long on days
+    1..d, which earned days 2..d+1, and it counted BARS, which on a sub-day
+    series is d bars and no calendar effect. Rows judged before this keep what
+    they tested; each birth's form names its window.
+
+    CAUSAL: only `s[:i + 1]` and the calendar are read. The days left in the
+    month are walked from the date, never from later bars, so the rule needs no
+    symbol. The price of that, measured and accepted (R-F89-1): a holiday
+    among the month's last days makes the entry late (1.05% of window days on
+    the US calendar), never early. A venue trades weekends when its own last 16
+    dates hold two Saturdays: chosen a priori, the fewest a seven-day venue
+    always shows and a stray stamp does not.
+
+    On a sub-day series the position is by the bar's DATE, because its last
+    bar of a day is not known at the bar. Sub-day cells are not hunted
+    (`family_scope.DAILY_ONLY_FAMILIES`); this is the unit for any other
+    caller."""
     d = p["d"]
     if i == 0:
         return 0
-    month = s[i][0][:7]
-    day = sum(1 for j in range(max(0, i - 25), i + 1) if s[j][0][:7] == month)
-    return 1 if day <= d else 0
+    stamp = s[i][0]
+    month = stamp[:7]
+    day, last, j = 0, None, i
+    while j >= 0 and s[j][0][:7] == month and day <= d:
+        if s[j][0][:10] != last:
+            day, last = day + 1, s[j][0][:10]
+        j -= 1
+    today = _dt.date.fromisoformat(stamp[:10])
+    left = 2                # any month keeps at least 2 trading days past the 24th
+    if today.day > 24:
+        seen, j = [], i
+        while j >= 0 and len(seen) < 16:
+            if not seen or seen[-1] != s[j][0][:10]:
+                seen.append(s[j][0][:10])
+            j -= 1
+        seven = sum(_dt.date.fromisoformat(x).weekday() == 5 for x in seen) >= 2
+        left, x = 0, today + _dt.timedelta(days=1)
+        while x.month == today.month:
+            left += seven or x.weekday() < 5
+            x += _dt.timedelta(days=1)
+    if len(stamp) > 10:
+        return 1 if left == 0 or day <= d else 0
+    return 1 if left <= 1 or day < d else 0
 
 
 def r_intraday_momentum(s, i, p, pos):

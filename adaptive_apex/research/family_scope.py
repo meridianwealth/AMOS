@@ -104,6 +104,14 @@ INTRADAY_INTERVALS = ("15m",)
 RANGE_FAMILIES = ()
 F04_FAMILIES = ("aux_trend", "lead_lag", "aux_extreme", "volume_spike",
                 "vrp_timing", "low_vol_rank") + SWING_FAMILIES + INTRADAY_FAMILIES + RANGE_FAMILIES
+#: F89 / CL-569 (R-F89-2, provisional): a calendar window is a DAILY bet, so its
+#: family is hunted on daily bars only. On a true calendar window the sub-day
+#: returns correlate 0.84 to 0.99 with the daily window on equities and crypto,
+#: on the same two turns a month and about a fifth of the history: each sub-day
+#: cell would be another look at one bet, not another bet. Derived from data,
+#: `research/R-F89-seasonality-window.md`. Not an F04 family: it reads no feed,
+#: and its other gates do not change.
+DAILY_ONLY_FAMILIES = ("seasonality",)
 STALE_DAYS = 7
 MIN_PEERS = 10
 VRP_INDEX = ("SPUS.US", "HLAL.US", "ISUS.LSE")
@@ -126,6 +134,15 @@ FEEDS = {
                    "the cross-asset loop (scripts/cross_asset_loop.py), "
                    "under the daemon manager"),
 }
+
+
+def out_of_interval(family: str, interval: str) -> Optional[str]:
+    """Why `family` may not run at `interval`, or None. Holds whether or not
+    the F04 state could be built, because the bound is not an F04 rule."""
+    if family in DAILY_ONLY_FAMILIES and interval != "1d":
+        return (f"{family} is a daily calendar window (CL-569); a {interval} "
+                "cell would be another look at the same bet")
+    return None
 
 
 @dataclass(frozen=True)
@@ -276,6 +293,9 @@ class ScopeContext:
     # -- the decision ----------------------------------------------------------
     def decide(self, family: str, sym: str, interval: str,
                data_date: str) -> Scope:
+        why = out_of_interval(family, interval)     # F89 / CL-569
+        if why:
+            return Scope(False, why)
         if family not in F04_FAMILIES:
             return Scope(True, "not an F04 family: unscoped, as before")
         if family in INTRADAY_FAMILIES:

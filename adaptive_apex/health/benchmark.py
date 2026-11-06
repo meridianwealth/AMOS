@@ -1563,6 +1563,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-574": "K00:design",
     # a retired input with live readers; a design gap no check can plant
     "CL-575": "K00:design",
+    # a family hunted beyond the asset class its cited effect was measured on
+    "CL-576": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

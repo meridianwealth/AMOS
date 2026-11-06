@@ -1243,14 +1243,16 @@ E_FIELDS = {
     "stretch_reversion": {"E9_entry": "close < SMA(20) - 2sd (E15a)",
                           "E10_exit": "close >= SMA(20)",
                           "E12_lookback": "N=20 k=2.0 candidate"},
-    "seasonality": {"E9_entry": "first 3 trading days of month (E15a)",
-                    "E10_exit": "after day 3",
-                    # F88 / CL-298: the form's E11 is the rule's (r_seasonality:
-                    # long while the bar's in-month count is <= d), never the
+    "seasonality": {"E9_entry": "the last trading day of the month (E15a): "
+                                "decided at the close before it",
+                    "E10_exit": "after trading day 3 of the new month",
+                    # F88 / CL-298: the form's E11 is the rule's, never the
                     # common "while entry holds" beside an E10 read as a time
                     # exit -- one of the form's four contradictions.
-                    "E11_holding": "while the bar's in-month trading-day "
-                                   "count is <= d; out the bar it passes d",
+                    # F89 / CL-299: the window is E15a's; the words changed
+                    # with the rule, so a birth's form names what it tested.
+                    "E11_holding": "the last trading day and the first d of "
+                                   "the new month; out at the close of day d",
                     "E12_lookback": "d=3 candidate"},
     "rsi_reversion": {"E9_entry": "Wilder RSI(14) < 30 (E15a)",
                       "E10_exit": "Wilder RSI(14) > 70",
@@ -1398,8 +1400,8 @@ FORM_BASIS = {
               "last-day-plus-first-three window (original papers not read "
               "directly, stated there)"),
         "E11": ("chosen a priori",
-                "the rule's own hold (run_specifications.r_seasonality): long "
-                "while the in-month trading-day count is <= d")},
+                "the rule's own hold (run_specifications.r_seasonality): E15a's "
+                "last trading day plus the first d, in trading days (F89)")},
     "rsi_reversion": {"candidate": (
         "primary source cited", _E15A.format("rsi_reversion")
         + "Wilder (1978), New Concepts in Technical Trading Systems: RSI(14) "
@@ -3478,7 +3480,7 @@ def _f04_gate(*, run_on: str, family: str, sym: str, interval: str,
     st = _f04_state(run_on)
     if st.get("error"):
         return ("F04 unavailable: withheld" if family in fs.F04_FAMILIES
-                else None)
+                else fs.out_of_interval(family, interval))  # F89: not an F04 rule
     verdict = st["plan"].allowed(family)
     if not verdict.allowed:
         st["withheld"] += 1
@@ -3550,7 +3552,7 @@ def cross_rule_pool(*, run_on: str, sym: str, interval: str, data_date: str,
             continue                    # its own grid is the judge's pool already
         params = None
         if st.get("error"):
-            if fam in fs.F04_FAMILIES:
+            if fam in fs.F04_FAMILIES or fs.out_of_interval(fam, interval):
                 continue                # withheld, as the gate withholds it
         else:
             if not st["plan"].allowed(fam).allowed:

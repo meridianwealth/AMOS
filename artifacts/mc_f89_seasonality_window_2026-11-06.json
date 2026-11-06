@@ -1,0 +1,131 @@
+{
+ "run_on": "2026-11-06",
+ "R24": {
+  "red": [
+   "V1 STATUS-QUO: the rule at the fold's base, holding days 2 to 4 (CL-299; C1 WINDOW, C2 CAPTURE, C9 POWER)",
+   "V2 BARS-AS-DAYS: the daily window right, sub-day bars counted as days (CL-569; C5 UNIT)",
+   "V3 LOOKAHEAD: finds the month's end by reading the bars after i (C4 CAUSAL)",
+   "V4 NO-LAST-DAY: enters at the last day's close, so days 1..d only (C1 WINDOW, C2 CAPTURE)",
+   "V5 NO-BOUND: seasonality left in scope on sub-day bars (CL-569; C6 SCOPE)",
+   "V6 WEEKDAYS-ONLY: a seven-day venue walked as Monday to Friday (C1 WINDOW)"
+  ],
+  "green": "the shipped rule and scope pass every check on both seed sets",
+  "twin": "C6 also holds every other family's scope unmoved on every interval; C7 holds the rule's turns at two a month",
+  "seeds": {
+   "fixed": [
+    89,
+    299
+   ],
+   "fresh": "derived from the run day"
+  }
+ },
+ "worlds": 200,
+ "E15a": "last trading day plus the first d, d in (1, 3, 5)",
+ "shipped_fixed": {
+  "checks": {
+   "C1_WINDOW": {},
+   "C2_CAPTURE": {},
+   "C4_CAUSAL": {},
+   "C5_UNIT": {},
+   "C7_TURNS": {},
+   "C8_FX_SHAPE": {},
+   "C9_POWER": {},
+   "C6_SCOPE": {}
+  },
+  "power": {
+   "paired_z_over_status_quo": 20.13,
+   "null_z": 0.0
+  }
+ },
+ "shipped_fresh": {
+  "checks": {
+   "C1_WINDOW": {},
+   "C2_CAPTURE": {},
+   "C4_CAUSAL": {},
+   "C5_UNIT": {},
+   "C7_TURNS": {},
+   "C8_FX_SHAPE": {},
+   "C9_POWER": {},
+   "C6_SCOPE": {}
+  },
+  "power": {
+   "paired_z_over_status_quo": 19.04,
+   "null_z": -0.49
+  }
+ },
+ "C3_HOLIDAY": {
+  "outside_the_allowed_miss": 0,
+  "missed_day_minus_1": 5,
+  "window_days": 478,
+  "share_of_window_days_missed": 0.0105
+ },
+ "plants": {
+  "V1_STATUS_QUO": {
+   "must_read_red": [
+    "C1_WINDOW",
+    "C2_CAPTURE"
+   ],
+   "red": [
+    "C1_WINDOW",
+    "C2_CAPTURE",
+    "C5_UNIT",
+    "C8_FX_SHAPE",
+    "C9_POWER"
+   ],
+   "fired": true
+  },
+  "V2_BARS_AS_DAYS": {
+   "must_read_red": [
+    "C5_UNIT"
+   ],
+   "red": [
+    "C5_UNIT"
+   ],
+   "fired": true
+  },
+  "V3_LOOKAHEAD": {
+   "must_read_red": [
+    "C4_CAUSAL"
+   ],
+   "red": [
+    "C4_CAUSAL",
+    "C5_UNIT"
+   ],
+   "fired": true
+  },
+  "V4_NO_LAST_DAY": {
+   "must_read_red": [
+    "C1_WINDOW",
+    "C2_CAPTURE"
+   ],
+   "red": [
+    "C1_WINDOW",
+    "C2_CAPTURE",
+    "C5_UNIT"
+   ],
+   "fired": true
+  },
+  "V6_WEEKDAYS_ONLY": {
+   "must_read_red": [
+    "C1_WINDOW"
+   ],
+   "red": [
+    "C1_WINDOW",
+    "C5_UNIT"
+   ],
+   "fired": true
+  },
+  "V5_NO_BOUND": {
+   "must_read_red": [
+    "C6_SCOPE"
+   ],
+   "red": [
+    "C6_SCOPE"
+   ],
+   "fired": true
+  }
+ },
+ "shipped_green": true,
+ "plants_all_fired": true,
+ "verdict": "GREEN"
+}

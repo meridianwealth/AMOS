@@ -96167,3 +96167,32 @@ FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LI
 
 RULINGS: none raised. Provisionals R-CL571-2, R-CL571-3, R-CL570-2 and R-CL570-3 self-resolved as above, sent to amos-assistant. No family admitted.
 FILES: adaptive_apex/series/range_input.py; adaptive_apex/research/family_scope.py; adaptive_apex/data_vendors/market_data.py; scripts/mc_cl570_range_input.py; scripts/fetch_us_listing_venues.py; tests/test_cl570_range_input.py; research/R-CL570-CL571-range-input.md; artifacts/cl570_range_input/mc_cl570_2026-11-06.json; artifacts/cl570_range_input/agreement_2026-11-06.json; adaptive_apex/governance/id_registry.py; tests/test_one_register.py; CLAUDE.md; MILESTONE_LEDGER.md (this addendum).
+
+## Addendum 1090 — F89 SEASONALITY-WINDOW: CL-299 and CL-569 FIXED. `r_seasonality` earns E15a's window, the last trading day plus the first d, in trading days, and the family is hunted on daily bars only. No judged row, trial or verdict is rewritten (session adaptive-apex-oneclick-prod-55; 2026-11-06)
+
+**Hand.** F89#2, handed by amos-assistant on Hussain's word ("give it to prod 55"), shared tree. Rows CL-299 and CL-569, both "Needs a ruling: no".
+
+**The replay, first, at the fold's base.** On a planted world with the edge on days -1, 1, 2 and 3, the rule at d=3 earned 0.50 of it, and the days it held were exactly {2, 3, 4}. It earned 0.00 of an edge on day 1 alone or day -1 alone.
+
+**The fix.**
+- `scripts/run_specifications.py` `r_seasonality`: long at the close of the second-last trading day, flat at the close of day d, so it earns days -1 and 1..d. The days left in the month come from the calendar and never from later bars, so the rule stays causal and needs no symbol.
+- `adaptive_apex/research/family_scope.py`: `DAILY_ONLY_FAMILIES` and `out_of_interval`, read at the top of `decide`. `scripts/loop_background.py` `_f04_gate` and `cross_rule_pool` read it on the F04-error path too, because the bound is not an F04 rule.
+- The form text in `scripts/loop_background.py` (`E_FIELDS`, `FORM_BASIS`) and `scripts/loop_kk_queue.py` now names the window, so a new birth's form says which window it tested. The grid is unchanged.
+
+**The sub-day question, answered by measurement.** A true calendar window on sub-day bars correlates 0.84 to 0.99 with the daily window on equities and crypto (0.77 to 0.78 on EURUSD), on the same two turns a month and about 72 months against about 400 on SPY: another look at one bet, not another bet. So it is bounded, and the rule still counts days for any other caller.
+
+**Gate.** `scripts/mc_f89_seasonality_window.py`, record `artifacts/mc_f89_seasonality_window_2026-11-06.json`: RED at the base, GREEN with the fix on fixed and fresh seeds. All six plants fire, V1 being the required window holding days 2 to 4. Paired z over the status quo is 20.13 and 19.04 on 200 worlds per seed set; null z is 0.0 and -0.49. Research: `research/R-F89-seasonality-window.md`, including what its sources do not support: two of them argue the effect is snooped or gone, and this fold claims only that the test is now the right test.
+
+**The record.** Earlier rows keep what they tested. Rows born before a release carrying this is adopted tested days 2..d+1, or d bars on a sub-day cell; `E9_entry` on the birth form tells them apart. Daily cells meet the corrected rule at their next re-ask under the existing floor, each a new counted trial (R-CL-22). The 107 sub-day rows stay in the pool.
+
+**Suite.** `tools/suite_time.py` select, test-select-3, 322 of 768 files, run on the working tree before the `decide` branch was written: 5,393 passed, 3 failed, 1 skipped, of 5,397 collected. Two failures were this fold's own tests awaiting that branch. The third, `tests/test_cl570_range_input.py::test_scope_branch_injects_the_rule_inputs_and_refuses_by_market`, ran while prod-05's lines were landing and passes on rerun. After the branch, the 12 test files that name the family or its scope: 276 passed, 0 failed. The closure set was not rerun whole after the branch and no closure baseline was taken before the edits; the close's run covers both. `tests/test_f89_seasonality_window.py` is new, 18 collected; no existing test was edited by this commit.
+
+**Claims.** `tools/fold_claim.py` refused a claim once CL-576 was logged into this cluster, because a YES row blocks it; `--no-ruling-check` was used because CL-299 and CL-569 need no ruling and the build does not touch CL-576. The `CL_DISPOSITION` entries, `FOLDED_CL_IDS` and the ratchet re-pin land in a later commit under a dated note here: the F10 and F04 builds hold those units.
+
+LEFTOVERS: a holiday among a month's last days makes the entry late on 1.05% of window days on the US calendar, never early — `LIMIT — R-F89-1, a measured price for keeping the rule free of a symbol`
+LEFTOVERS: a judged row carries no field naming the rule's form, so the old and new windows are told apart by the birth form — `LIMIT — by design, earlier rows are not rewritten`
+LEFTOVERS: seasonality is hunted on fx and crypto cells with no cited equity-side source, and an fx cross's stamps can place the window a day off — `RULING CL-576`
+LEFTOVERS: E15a cites Ariel (1987) for the four-day window and the search did not confirm it; the checklist already states the originals were not read — `LIMIT — the window rests on Lakonishok and Smidt and on McConnell and Xu, and the citation is ruled text`
+
+RULINGS: CL-299 and CL-569 need none. CL-576 raised, needs Hussain, not break-tested. R-F89-1 (the rule knows weekdays and the venue's own weekend stamps, not holidays) and R-F89-2 (seasonality hunted on daily bars only) self-resolved, researched and break-tested, IN FORCE, AWAITING PRESENTATION under addendum 718.
+FILES: scripts/run_specifications.py (r_seasonality); scripts/loop_background.py (E_FIELDS, FORM_BASIS, _f04_gate, cross_rule_pool); scripts/loop_kk_queue.py (E_FIELDS); adaptive_apex/research/family_scope.py (DAILY_ONLY_FAMILIES, out_of_interval, decide); adaptive_apex/health/benchmark.py (FAULT_CLASS, CL-576); tools/fold_clusters.py (F89 rows); scripts/mc_f89_seasonality_window.py (new); tests/test_f89_seasonality_window.py (new); research/R-F89-seasonality-window.md (new); artifacts/mc_f89_seasonality_window_2026-11-06.json (new); vault 05-build/open-items.md (aab6f2a).
