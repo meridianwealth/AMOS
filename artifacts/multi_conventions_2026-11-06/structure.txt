@@ -1,0 +1,10 @@
+approved with a suffix 700
+US approved with file 422 with >= 1260 bars 404 ending 2026-11 398
+US approved with file 422 with >= 2520 bars 363 ending 2026-11 359
+FOREX approved with file 157 with >= 1260 bars 157 ending 2026-11 157
+FOREX approved with file 157 with >= 2520 bars 156 ending 2026-11 156
+HK approved with file 21 with >= 1260 bars 15 ending 2026-11 15
+HK approved with file 21 with >= 2520 bars 6 ending 2026-11 6
+TO approved with file 24 with >= 1260 bars 24 ending 2026-11 24
+TO approved with file 24 with >= 2520 bars 24 ending 2026-11 24
+CC approved with file 0 >=1260 0
