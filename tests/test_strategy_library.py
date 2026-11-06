@@ -21,9 +21,8 @@ from adaptive_apex.research import strategy_library as sl
 
 pytestmark = pytest.mark.skipif(
     not sl.available(),
-    reason="strategy scorecard workbook absent or locked by an open Excel "
-           "session — the library is not transcribed, so there is nothing to "
-           "check against")
+    reason="the library is retired (R-CL575-1, ledger addendum 1089): its "
+           "readers refuse by name, pinned in tests/test_cl575_library_retired.py")
 
 
 # ═══════════════════════════════════════════ the workbook's shape

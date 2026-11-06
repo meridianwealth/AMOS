@@ -2386,6 +2386,8 @@ def code_hash():
 
 def main() -> int:
     global _COST
+    from adaptive_apex.research.library_retired import refuse
+    refuse("scripts/run_specifications.py")      # CL-575: no run starts from the library
     ap = argparse.ArgumentParser()
     ap.add_argument("--recorded-on", required=True)
     ap.add_argument("--dry-run", action="store_true",

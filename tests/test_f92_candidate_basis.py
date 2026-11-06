@@ -16,7 +16,8 @@ import pathlib
 
 import scripts.loop_background as lb
 
-LIB = pathlib.Path(lb.REPO) / "data" / "specifications" / "section_e_library_2026-08-25.json"
+# CL-575: the library is retired; the specifications these tests pin are kept for them.
+LIB = pathlib.Path(lb.REPO) / "tests" / "fixtures" / "library_specs_subset_2026-11-06.json"
 SPEC_OF = {"stoch_rsi": "S226", "divergence": "S266", "lead_lag": "S147"}
 
 

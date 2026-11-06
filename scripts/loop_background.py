@@ -3378,6 +3378,9 @@ def _f04_build(run_on: str) -> dict:
     from adaptive_apex.research import family_scope as fs
     from adaptive_apex.research import screening_stage as ss
     from adaptive_apex.research import theme_variants as tv
+    # CL-575: a lost record of the library's looks stops here, so the F04
+    # families are withheld by the state's error path and never count zero
+    fs.prior_library_looks(str(REPO))
     plan = tv.load(str(REPO))
     try:
         register = ss.read_register(str(REPO / ss.REGISTER))
@@ -3437,16 +3440,17 @@ def f04_prior_looks(family: str, inst_key: str) -> int:
     compared on this (family, instrument) before the hunt admitted the
     family, added to the cell's deflation count. Zero for every cell the
     library never looked at — measured 2026-10-13: lead_lag on ETH-USD (6),
-    aux_trend on BTC-USD (3), aux_extreme on GLD (6) among hunted cells. An
-    unreadable record counts nothing here and is logged, never guessed."""
-    if "table" not in _F04_PRIOR:
-        from adaptive_apex.research import family_scope as fs
-        try:
-            _F04_PRIOR["table"] = fs.prior_library_looks(str(REPO))
-        except Exception as exc:                        # noqa: BLE001
-            log(f"F04 prior library looks UNREADABLE ({exc}); not counted")
-            _F04_PRIOR["table"] = {}
+    aux_trend on BTC-USD (3), aux_extreme on GLD (6) among hunted cells.
+    ~~An unreadable record counts nothing here and is logged, never guessed.~~
+    *(struck 2026-11-06, CL-575: that read a lost record as no looks.)* A family
+    outside F04 has no entry and needs no read. For an F04 family a lost record
+    raises; `_f04_build` reads it first, so the sweep withholds the F04 families
+    with the reason on its record, and the count is never read as zero."""
     from adaptive_apex.research import family_scope as fs
+    if family not in fs.F04_FAMILIES:
+        return 0
+    if "table" not in _F04_PRIOR:
+        _F04_PRIOR["table"] = fs.prior_library_looks(str(REPO))
     return fs.prior_looks_for(_F04_PRIOR["table"], family, inst_key)
 
 

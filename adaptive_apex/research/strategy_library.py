@@ -68,10 +68,12 @@ from typing import Optional
 #: `data/specifications/section_e_library_2026-08-25.json`. So this points at
 #: the data its readers actually mean, and no live path changes.
 #:
-#: The 244 remain load-bearing rather than merely historical:
+#: ~~The 244 remain load-bearing rather than merely historical:
 #: `known_knowns_inventory` (R-EST-3s) routes them back into the loop as new
-#: spawns citing their `v1.7` id, which every archived row still carries.
-WORKBOOK = (pathlib.Path(__file__).resolve().parent.parent.parent
+#: spawns citing their `v1.7` id, which every archived row still carries.~~
+#: *(struck 2026-11-06, R-CL575-1, ledger addendum 1089: the library is retired.
+#: No code routed them: `research/known_knowns.py` holds its own inventory.)*
+WORKBOOK =(pathlib.Path(__file__).resolve().parent.parent.parent
             / "ARCHIVE_Strategy_Scorecard_v1.7_LLM_panel.xlsx")
 
 SHEET_SCORECARD = "v1.7 scorecard — all 244 rows"
@@ -143,6 +145,10 @@ RULED_DISPOSITIONS = ("RESOLVED", "REVISED")
 
 class StrategyLibraryUnavailable(Exception):
     """The workbook could not be read. NEVER a reason to fall back to a copy."""
+
+
+class StrategyLibraryRetired(StrategyLibraryUnavailable):
+    """R-CL575-1: the library is retired, so no reader starts anything from it."""
 
 
 @dataclass(frozen=True)
@@ -265,7 +271,7 @@ def available() -> bool:
     """Whether the workbook can be read right now.
 
     False when it is missing OR locked by an open Excel session. Callers skip;
-    they do not substitute a copy.
+    they do not substitute a copy. Always False since R-CL575-1: `_load` refuses.
     """
     try:
         _load()
@@ -275,19 +281,10 @@ def available() -> bool:
 
 
 def _load():
-    try:
-        import openpyxl
-    except ImportError as exc:  # pragma: no cover - environment dependent
-        raise StrategyLibraryUnavailable(
-            "openpyxl is not installed, so the strategy library cannot be "
-            "read. It is NOT transcribed into this module deliberately — a "
-            "second copy would drift from the workbook.") from exc
-    if not WORKBOOK.exists():
-        raise StrategyLibraryUnavailable(
-            f"{WORKBOOK.name} is not at the repo root. The library is the "
-            "source of truth for what strategies exist; without it this "
-            "module answers nothing rather than guessing.")
-    return openpyxl.load_workbook(WORKBOOK, read_only=True, data_only=True)
+    # CL-575, ruled 2026-11-06: nothing starts from the library, wherever the
+    # file sits, so every reader of this module stops here by name.
+    from adaptive_apex.research.library_retired import retired_message
+    raise StrategyLibraryRetired(retired_message("strategy_library"))
 
 
 def _rows(sheet_name: str, skip_header: bool = True):

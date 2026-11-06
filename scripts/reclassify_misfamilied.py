@@ -99,6 +99,8 @@ LEFT_ALONE = {
 
 
 def main() -> int:
+    from adaptive_apex.research.library_retired import refuse
+    refuse("scripts/reclassify_misfamilied.py")  # CL-575
     doc = json.loads(SPEC_FILE.read_text(encoding="utf-8"))
     by = {s["strategy_id"]: s for s in doc["specifications"]}
 

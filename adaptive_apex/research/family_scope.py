@@ -502,11 +502,11 @@ def register_sweep_series(rs, ctx: "ScopeContext") -> Dict[str, int]:
     return out
 
 
-#: The library's specification file and its measured records — the two
+#: ~~The library's specification file and its measured records — the two
 #: owners of what the library LOOKED AT (instrument, family) and how many
-#: configurations each look compared.
-LIBRARY_SPECS = os.path.join("data", "specifications",
-                             "section_e_library_2026-08-25.json")
+#: configurations each look compared.~~ *(struck 2026-11-06, CL-575, R-CL575-1:
+#: the library is retired and the looks are carried to one frozen record,
+#: `research/library_retired.py`.)*
 
 
 def prior_library_looks(root: str = ".") -> Dict[Tuple[str, str], List[Tuple[str, int]]]:
@@ -522,35 +522,17 @@ def prior_library_looks(root: str = ".") -> Dict[Tuple[str, str], List[Tuple[str
     not declared"). A strategy with no record is counted as ONE look, never
     zero — an absence of the count is not a count of none.
     """
-    import json
-    import re
-    path = os.path.join(root, LIBRARY_SPECS)
-    try:
-        with open(path, encoding="utf-8") as fh:
-            specs = json.load(fh)["specifications"]
-    except (OSError, ValueError, KeyError):
-        return {}
+    # CL-575 (R-CL575-1): read from the frozen record, which keeps every family
+    # so a later admission still finds its looks. A lost record RAISES
+    # `library_retired.LibraryLooksLost`; before this it read as no looks.
+    from adaptive_apex.research.library_retired import read_rows
     out: Dict[Tuple[str, str], List[Tuple[str, int]]] = {}
-    for spec in specs:
-        fam = spec.get("family")
+    for row in read_rows(root):
+        fam = row["family"]
         if fam not in F04_FAMILIES:
             continue
-        sid = str(spec.get("strategy_id") or spec.get("id") or "")
-        inst = spec.get("E_INSTRUMENT") or {}
-        names = inst.get("value") if isinstance(inst, dict) else inst
-        n = 1
-        rec = os.path.join(root, "data", "backtests", sid.lower(),
-                           "post_test.jsonl")
-        try:
-            with open(rec, encoding="utf-8") as fh:
-                rows = [ln for ln in fh if ln.strip()]
-            m = re.match(r"\s*(\d+)", str(json.loads(rows[-1])
-                                          ["measured"]["n_trials"]))
-            n = int(m.group(1)) if m else 1
-        except (OSError, ValueError, KeyError, IndexError):
-            pass
-        for name in names or ():
-            out.setdefault((fam, str(name).upper()), []).append((sid, n))
+        for name in row["instruments"]:
+            out.setdefault((fam, name), []).append((row["strategy_id"], row["n_trials"]))
     return out
 
 

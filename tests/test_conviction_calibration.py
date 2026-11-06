@@ -197,6 +197,8 @@ def test_the_committed_register_covers_the_whole_library():
     from scripts.build_conviction_register import REGISTER, load
     if not REGISTER.exists():
         pytest.skip("register not built")
+    if not sl.available():
+        pytest.skip("the library is retired (R-CL575-1): nothing to compare against")
     reg = load()
     assert len(reg) == len(sl.strategies())
     assert {e.strategy_id for e in reg.entries} == \

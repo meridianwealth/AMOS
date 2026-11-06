@@ -1,0 +1,24 @@
+{
+ "base": "491956ca",
+ "cases": {
+  "every_family": {
+   "cells": 217,
+   "families": 28,
+   "identical": true,
+   "looks": 2944,
+   "new_sha256": "f765d42a0c3c10768b9adc9fe5a71583f51c368d7cc2596aa6bdbd09ea1ee48b",
+   "old_sha256": "f765d42a0c3c10768b9adc9fe5a71583f51c368d7cc2596aa6bdbd09ea1ee48b"
+  },
+  "f04_today": {
+   "cells": 8,
+   "families": 8,
+   "identical": true,
+   "looks": 65,
+   "new_sha256": "88f9b569481c1f595ddeeda6d94eb589c1f503762fe216098c632ac356e334d7",
+   "old_sha256": "88f9b569481c1f595ddeeda6d94eb589c1f503762fe216098c632ac356e334d7"
+  }
+ },
+ "looks_total": 874,
+ "rows": 244,
+ "verdict": "IDENTICAL"
+}

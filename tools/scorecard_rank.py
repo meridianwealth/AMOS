@@ -474,6 +474,8 @@ def load(path: Path = WORKBOOK):
 
 
 def main() -> int:
+    from adaptive_apex.research.library_retired import refuse
+    refuse("tools/scorecard_rank.py")            # CL-575
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true",
                         help="apply the recompute to the workbook (default: verify only)")

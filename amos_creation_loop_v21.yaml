@@ -103,6 +103,9 @@ nodes:
   - id: known_knowns_inventory
     label: Published-effect inventory (known-knowns queue)
     grade: A
+    # Dated note 2026-11-06 (R-CL575-1, ledger addendum 1089; Hussain, "yes"): the file named on the next line is RETIRED and nothing
+    # starts from it. No code ever read this key; the inventory is research/known_knowns.py, and the library's earlier looks stay counted
+    # through research/library_retired.py. The line is kept as history.
     idea_inventory_file: ARCHIVE_Strategy_Scorecard_v1.7_LLM_panel.xlsx (sheet 'v1.7 scorecard — all 244 rows')
     rule: "a maintained list of published, replicated effects with citations (trend, carry, value, low-vol, seasonality, short-term reversal, volatility risk premium, breakout); feeds edge_screen's known-known tier. The archived 244 v1.7 rows are an IDEA inventory, not a queue: they re-enter only as new spawns citing their v1.7 id (R-EST-3s; comprehension Q3)"
 

@@ -1,0 +1,3315 @@
+{
+ "frozen_on": "2026-11-06",
+ "rows": [
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S053"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "IGF"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S134"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S136"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "TIP"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S201"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "R",
+    "E",
+    "S",
+    "O",
+    "L",
+    "V",
+    "E",
+    "D",
+    " ",
+    "(",
+    "H",
+    "U",
+    "S",
+    "S",
+    "A",
+    "I",
+    "N",
+    ",",
+    " ",
+    "2",
+    "0",
+    "2",
+    "6",
+    "-",
+    "0",
+    "7",
+    "-",
+    "3",
+    "1",
+    ",",
+    " ",
+    "S",
+    "E",
+    "C",
+    "T",
+    "I",
+    "O",
+    "N",
+    " ",
+    "B",
+    ")",
+    ":",
+    " ",
+    "V",
+    "A",
+    "L",
+    "U",
+    "E",
+    " ",
+    "C",
+    "O",
+    "M",
+    "P",
+    "O",
+    "S",
+    "I",
+    "T",
+    "E",
+    " ",
+    "=",
+    " ",
+    "P",
+    "/",
+    "B",
+    " ",
+    "(",
+    "P",
+    "R",
+    "I",
+    "C",
+    "E",
+    "-",
+    "T",
+    "O",
+    "-",
+    "B",
+    "O",
+    "O",
+    "K",
+    ")",
+    ",",
+    " ",
+    "S",
+    "I",
+    "N",
+    "G",
+    "L",
+    "E",
+    " ",
+    "M",
+    "E",
+    "T",
+    "R",
+    "I",
+    "C",
+    ",",
+    " ",
+    "N",
+    "O",
+    "T",
+    " ",
+    "A",
+    " ",
+    "B",
+    "L",
+    "E",
+    "N",
+    "D",
+    " ",
+    "-",
+    " ",
+    "R",
+    "A",
+    "T",
+    "I",
+    "O",
+    "N",
+    "A",
+    "L",
+    "E",
+    ":",
+    " ",
+    "B",
+    "A",
+    "L",
+    "A",
+    "N",
+    "C",
+    "E",
+    "-",
+    "S",
+    "H",
+    "E",
+    "E",
+    "T",
+    "-",
+    "A",
+    "N",
+    "C",
+    "H",
+    "O",
+    "R",
+    "E",
+    "D",
+    ",",
+    " ",
+    "D",
+    "O",
+    "E",
+    "S",
+    "N",
+    "'",
+    "T",
+    " ",
+    "C",
+    "O",
+    "R",
+    "R",
+    "E",
+    "L",
+    "A",
+    "T",
+    "E",
+    " ",
+    "W",
+    "I",
+    "T",
+    "H",
+    " ",
+    "P",
+    "R",
+    "I",
+    "C",
+    "E",
+    "-",
+    "B",
+    "A",
+    "S",
+    "E",
+    "D",
+    " ",
+    "M",
+    "O",
+    "M",
+    "E",
+    "N",
+    "T",
+    "U",
+    "M",
+    " ",
+    "T",
+    "H",
+    "E",
+    " ",
+    "W",
+    "A",
+    "Y",
+    " ",
+    "P",
+    "/"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S251"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S261"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S176"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "CEW"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S235"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S137"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S209"
+  },
+  {
+   "family": "lead_lag",
+   "instruments": [
+    "FXC"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 6,
+   "route_mentions": [
+    "lead_lag"
+   ],
+   "strategy_id": "S032"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "DBC"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S116"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S138"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S195"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S170"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "USO"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S182"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S203"
+  },
+  {
+   "family": "lead_lag",
+   "instruments": [
+    "FXA"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 6,
+   "route_mentions": [
+    "lead_lag"
+   ],
+   "strategy_id": "S015"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S072"
+  },
+  {
+   "family": "volume_spike",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 6,
+   "route_mentions": [
+    "volume_spike"
+   ],
+   "strategy_id": "S257"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "R",
+    "E",
+    "S",
+    "O",
+    "L",
+    "V",
+    "E",
+    "D",
+    " ",
+    "(",
+    "H",
+    "U",
+    "S",
+    "S",
+    "A",
+    "I",
+    "N",
+    ",",
+    " ",
+    "2",
+    "0",
+    "2",
+    "6",
+    "-",
+    "0",
+    "7",
+    "-",
+    "3",
+    "1",
+    ",",
+    " ",
+    "S",
+    "E",
+    "C",
+    "T",
+    "I",
+    "O",
+    "N",
+    " ",
+    "H",
+    ")",
+    ":",
+    " ",
+    "S",
+    "C",
+    "O",
+    "P",
+    "E",
+    "D",
+    " ",
+    "T",
+    "O",
+    " ",
+    "B",
+    "T",
+    "C",
+    "-",
+    "U",
+    "S",
+    "D",
+    " ",
+    "O",
+    "N",
+    "L",
+    "Y",
+    ".",
+    " ",
+    "M",
+    "A",
+    "J",
+    "O",
+    "R",
+    "S",
+    " ",
+    "E",
+    "X",
+    "T",
+    "E",
+    "N",
+    "S",
+    "I",
+    "O",
+    "N",
+    " ",
+    "(",
+    "'",
+    "E",
+    "T",
+    "H",
+    " ",
+    "E",
+    "T",
+    "C",
+    ".",
+    "'",
+    ")",
+    " ",
+    "E",
+    "X",
+    "P",
+    "L",
+    "I",
+    "C",
+    "I",
+    "T",
+    "L",
+    "Y",
+    " ",
+    "N",
+    "O",
+    "T",
+    " ",
+    "A",
+    "D",
+    "O",
+    "P",
+    "T",
+    "E",
+    "D",
+    " ",
+    "F",
+    "O",
+    "R",
+    " ",
+    "T",
+    "H",
+    "I",
+    "S",
+    " ",
+    "C",
+    "A",
+    "N",
+    "D",
+    "I",
+    "D",
+    "A",
+    "T",
+    "E",
+    ".",
+    " ",
+    "B",
+    "A",
+    "S",
+    "I",
+    "S",
+    ":",
+    " ",
+    "N",
+    "O",
+    " ",
+    "T",
+    "E",
+    "X",
+    "T",
+    "U",
+    "A",
+    "L",
+    " ",
+    "B",
+    "A",
+    "S",
+    "I",
+    "S",
+    " ",
+    "I",
+    "N",
+    " ",
+    "T",
+    "H",
+    "E",
+    " ",
+    "S",
+    "T",
+    "R",
+    "A",
+    "T",
+    "E",
+    "G",
+    "Y",
+    "'",
+    "S",
+    " ",
+    "O",
+    "W",
+    "N",
+    " ",
+    "S",
+    "P",
+    "E",
+    "C",
+    " ",
+    "F",
+    "O",
+    "R",
+    " ",
+    "A",
+    " ",
+    "M",
+    "U",
+    "L"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S267"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "GLD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S110"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S088"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "IWM"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S219"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "GLD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S112"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S081"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "TLT"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S105"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "CEW"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S043"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S082"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S084"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S057"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "EFA"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S062"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S196"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S051"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "QQQ"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S233"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S007"
+  },
+  {
+   "family": "event",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 9,
+   "route_mentions": [],
+   "strategy_id": "S130"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "TLT"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S175"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S269"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "URA"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S246"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S009"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S117"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S216"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "VYM"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S074"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S103"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "TIP"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S133"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S093"
+  },
+  {
+   "family": "divergence",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 4,
+   "route_mentions": [],
+   "strategy_id": "S266"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S028"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S273"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "FXF"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S228"
+  },
+  {
+   "family": "lead_lag",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 6,
+   "route_mentions": [
+    "lead_lag"
+   ],
+   "strategy_id": "S048"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S065"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S217"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S100"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "IPO"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S126"
+  },
+  {
+   "family": "event",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 9,
+   "route_mentions": [],
+   "strategy_id": "S129"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S189"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "PPLT",
+    "PALL"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S191"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "REMX"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S200"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "FXY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S142"
+  },
+  {
+   "family": "event",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 9,
+   "route_mentions": [],
+   "strategy_id": "S131"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S139"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S187"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "VTV"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S229"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S243"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "LIT"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S152"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "VTV"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S102"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S205"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S214"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S245"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S019"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S052"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S089"
+  },
+  {
+   "family": "aux_extreme",
+   "instruments": [
+    "GLD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 6,
+   "route_mentions": [
+    "aux_extreme"
+   ],
+   "strategy_id": "S114"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S262"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S264"
+  },
+  {
+   "family": "ratio",
+   "instruments": [
+    "BTC-USD",
+    "GLD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 9,
+   "route_mentions": [
+    "ratio"
+   ],
+   "strategy_id": "S020"
+  },
+  {
+   "family": "dead_cat",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 4,
+   "route_mentions": [],
+   "strategy_id": "S068"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "VTV"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S094"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S047"
+  },
+  {
+   "family": "event",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 9,
+   "route_mentions": [],
+   "strategy_id": "S128"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S275"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S183"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "VXX"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S249"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S066"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S067"
+  },
+  {
+   "family": "lead_lag",
+   "instruments": [
+    "ETH-USD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 6,
+   "route_mentions": [
+    "lead_lag"
+   ],
+   "strategy_id": "S147"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S274"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "DBC"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S035"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S173"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "VTV"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S197"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S017"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S215"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S259"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "XLF"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S037"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S260"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S104"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S038"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S056"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S111"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S180"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S010"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S080"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "TLT"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S239"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S119"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S073"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S078"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S202"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S108"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "VTV"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S008"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S027"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S059"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S060"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S177"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S221"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S230"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S265"
+  },
+  {
+   "family": "martingale_dca",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 4,
+   "route_mentions": [],
+   "strategy_id": "S268"
+  },
+  {
+   "family": "breakout",
+   "instruments": [],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S256"
+  },
+  {
+   "family": "breakout",
+   "instruments": [
+    "INDA"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 11,
+   "route_mentions": [],
+   "strategy_id": "S132"
+  },
+  {
+   "family": "breakout",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 11,
+   "route_mentions": [],
+   "strategy_id": "S143"
+  },
+  {
+   "family": "breakout",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 11,
+   "route_mentions": [],
+   "strategy_id": "MAF03"
+  },
+  {
+   "family": "breakout",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 11,
+   "route_mentions": [],
+   "strategy_id": "S148"
+  },
+  {
+   "family": "breakout",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 11,
+   "route_mentions": [],
+   "strategy_id": "S127"
+  },
+  {
+   "family": "bollinger_squeeze",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 8,
+   "route_mentions": [],
+   "strategy_id": "S022"
+  },
+  {
+   "family": "breakout",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S109"
+  },
+  {
+   "family": "breakout",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 11,
+   "route_mentions": [],
+   "strategy_id": "S179"
+  },
+  {
+   "family": "breakout",
+   "instruments": [
+    "USO"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 11,
+   "route_mentions": [],
+   "strategy_id": "S181"
+  },
+  {
+   "family": "breakout",
+   "instruments": [
+    "DBC"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 11,
+   "route_mentions": [],
+   "strategy_id": "S045"
+  },
+  {
+   "family": "breakout",
+   "instruments": [
+    "FXE"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 11,
+   "route_mentions": [],
+   "strategy_id": "S083"
+  },
+  {
+   "family": "breakout",
+   "instruments": [
+    "IPO"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S135"
+  },
+  {
+   "family": "breakout",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 11,
+   "route_mentions": [],
+   "strategy_id": "S192"
+  },
+  {
+   "family": "breakout",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 11,
+   "route_mentions": [],
+   "strategy_id": "S064"
+  },
+  {
+   "family": "breakout",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 11,
+   "route_mentions": [],
+   "strategy_id": "S206"
+  },
+  {
+   "family": "breakout",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 11,
+   "route_mentions": [],
+   "strategy_id": "S025"
+  },
+  {
+   "family": "log_corridor",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 6,
+   "route_mentions": [],
+   "strategy_id": "S271"
+  },
+  {
+   "family": "breakout",
+   "instruments": [
+    "KRBN"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 11,
+   "route_mentions": [],
+   "strategy_id": "S034"
+  },
+  {
+   "family": "aux_extreme",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 7,
+   "route_mentions": [
+    "aux_extreme"
+   ],
+   "strategy_id": "S178"
+  },
+  {
+   "family": "vcp",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 4,
+   "route_mentions": [],
+   "strategy_id": "S252"
+  },
+  {
+   "family": "breakout",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 11,
+   "route_mentions": [],
+   "strategy_id": "S122"
+  },
+  {
+   "family": "breakout",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S208"
+  },
+  {
+   "family": "breakout",
+   "instruments": [],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S061"
+  },
+  {
+   "family": "ma_cross",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 5,
+   "route_mentions": [],
+   "strategy_id": "MAF01"
+  },
+  {
+   "family": "ma_cross",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 5,
+   "route_mentions": [],
+   "strategy_id": "S155"
+  },
+  {
+   "family": "ma_cross",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 5,
+   "route_mentions": [],
+   "strategy_id": "MAF02"
+  },
+  {
+   "family": "ma_crossover",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 8,
+   "route_mentions": [],
+   "strategy_id": "S172"
+  },
+  {
+   "family": "ma_crossover",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 8,
+   "route_mentions": [],
+   "strategy_id": "S242"
+  },
+  {
+   "family": "hull_ma",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 4,
+   "route_mentions": [],
+   "strategy_id": "S125"
+  },
+  {
+   "family": "ma_crossover",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 8,
+   "route_mentions": [],
+   "strategy_id": "S171"
+  },
+  {
+   "family": "ma_cross",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S270"
+  },
+  {
+   "family": "ratio",
+   "instruments": [
+    "CPER",
+    "GLD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 9,
+   "route_mentions": [
+    "ratio"
+   ],
+   "strategy_id": "S049"
+  },
+  {
+   "family": "ratio",
+   "instruments": [
+    "GLD",
+    "SLV"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 9,
+   "route_mentions": [
+    "ratio"
+   ],
+   "strategy_id": "S115"
+  },
+  {
+   "family": "stoch_rsi",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 4,
+   "route_mentions": [],
+   "strategy_id": "S226"
+  },
+  {
+   "family": "rsi_reversion",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 9,
+   "route_mentions": [],
+   "strategy_id": "S055"
+  },
+  {
+   "family": "rsi_reversion",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 9,
+   "route_mentions": [],
+   "strategy_id": "S199"
+  },
+  {
+   "family": "seasonality",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 3,
+   "route_mentions": [],
+   "strategy_id": "S031"
+  },
+  {
+   "family": "seasonality",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S272"
+  },
+  {
+   "family": "seasonality",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S237"
+  },
+  {
+   "family": "seasonality",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 3,
+   "route_mentions": [],
+   "strategy_id": "S095"
+  },
+  {
+   "family": "seasonality",
+   "instruments": [
+    "UUP"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 3,
+   "route_mentions": [],
+   "strategy_id": "S026"
+  },
+  {
+   "family": "stretch_reversion",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 9,
+   "route_mentions": [],
+   "strategy_id": "S258"
+  },
+  {
+   "family": "stretch_reversion",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 9,
+   "route_mentions": [],
+   "strategy_id": "S231"
+  },
+  {
+   "family": "stretch_reversion",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 9,
+   "route_mentions": [],
+   "strategy_id": "S250"
+  },
+  {
+   "family": "stretch_reversion",
+   "instruments": [
+    "PPLT",
+    "PALL"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 9,
+   "route_mentions": [],
+   "strategy_id": "S190"
+  },
+  {
+   "family": "stretch_reversion",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S255"
+  },
+  {
+   "family": "ratio",
+   "instruments": [
+    "GLD",
+    "SLV"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 9,
+   "route_mentions": [
+    "ratio"
+   ],
+   "strategy_id": "S194"
+  },
+  {
+   "family": "stretch_reversion",
+   "instruments": [
+    "SLV"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 9,
+   "route_mentions": [],
+   "strategy_id": "S218"
+  },
+  {
+   "family": "stretch_reversion",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S018"
+  },
+  {
+   "family": "stretch_reversion",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 9,
+   "route_mentions": [],
+   "strategy_id": "S030"
+  },
+  {
+   "family": "stretch_reversion",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S063"
+  },
+  {
+   "family": "stretch_reversion",
+   "instruments": [
+    "VXX"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S263"
+  },
+  {
+   "family": "stretch_reversion",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 9,
+   "route_mentions": [],
+   "strategy_id": "S021"
+  },
+  {
+   "family": "stretch_reversion",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 9,
+   "route_mentions": [],
+   "strategy_id": "S223"
+  },
+  {
+   "family": "stretch_reversion",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 9,
+   "route_mentions": [],
+   "strategy_id": "S002"
+  },
+  {
+   "family": "stretch_reversion",
+   "instruments": [
+    "GLD"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S113"
+  },
+  {
+   "family": "stretch_reversion",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S012"
+  },
+  {
+   "family": "stretch_reversion",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 9,
+   "route_mentions": [],
+   "strategy_id": "S123"
+  },
+  {
+   "family": "stretch_reversion",
+   "instruments": [
+    "EEM"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S092"
+  },
+  {
+   "family": "threshold_macro",
+   "instruments": [
+    "VXX"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [
+    "threshold_macro"
+   ],
+   "strategy_id": "S248"
+  },
+  {
+   "family": "ts_momentum",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 4,
+   "route_mentions": [],
+   "strategy_id": "S198"
+  },
+  {
+   "family": "ma_cross",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 5,
+   "route_mentions": [],
+   "strategy_id": "S211"
+  },
+  {
+   "family": "ts_momentum",
+   "instruments": [
+    "QQQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 4,
+   "route_mentions": [],
+   "strategy_id": "S234"
+  },
+  {
+   "family": "breakout",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 11,
+   "route_mentions": [],
+   "strategy_id": "S168"
+  },
+  {
+   "family": "ts_momentum",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 4,
+   "route_mentions": [],
+   "strategy_id": "S006"
+  },
+  {
+   "family": "ts_momentum",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 4,
+   "route_mentions": [],
+   "strategy_id": "S156"
+  },
+  {
+   "family": "aux_trend",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 3,
+   "route_mentions": [
+    "aux_trend"
+   ],
+   "strategy_id": "S276"
+  },
+  {
+   "family": "ts_momentum",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 4,
+   "route_mentions": [],
+   "strategy_id": "S227"
+  },
+  {
+   "family": "ts_momentum",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 4,
+   "route_mentions": [],
+   "strategy_id": "S204"
+  },
+  {
+   "family": "ts_momentum",
+   "instruments": [
+    "DBC"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 4,
+   "route_mentions": [],
+   "strategy_id": "S220"
+  },
+  {
+   "family": "ts_momentum",
+   "instruments": [
+    "DBC"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 4,
+   "route_mentions": [],
+   "strategy_id": "S044"
+  },
+  {
+   "family": "ts_momentum",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 4,
+   "route_mentions": [],
+   "strategy_id": "S188"
+  },
+  {
+   "family": "ts_momentum",
+   "instruments": [
+    "TLT"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 4,
+   "route_mentions": [],
+   "strategy_id": "S238"
+  },
+  {
+   "family": "ts_momentum",
+   "instruments": [
+    "UUP"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 4,
+   "route_mentions": [],
+   "strategy_id": "S244"
+  },
+  {
+   "family": "ts_momentum",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 4,
+   "route_mentions": [],
+   "strategy_id": "S144"
+  },
+  {
+   "family": "ts_momentum",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 4,
+   "route_mentions": [],
+   "strategy_id": "S140"
+  },
+  {
+   "family": "ts_momentum",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 4,
+   "route_mentions": [],
+   "strategy_id": "S236"
+  },
+  {
+   "family": "ts_momentum",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 4,
+   "route_mentions": [],
+   "strategy_id": "S013"
+  },
+  {
+   "family": "ts_momentum",
+   "instruments": [
+    "KRBN"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 4,
+   "route_mentions": [],
+   "strategy_id": "S033"
+  },
+  {
+   "family": "ts_momentum",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 4,
+   "route_mentions": [],
+   "strategy_id": "S001"
+  },
+  {
+   "family": "ts_momentum",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 4,
+   "route_mentions": [],
+   "strategy_id": "S232"
+  },
+  {
+   "family": "ts_momentum",
+   "instruments": [],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S158"
+  },
+  {
+   "family": "ts_momentum",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 4,
+   "route_mentions": [],
+   "strategy_id": "S090"
+  },
+  {
+   "family": "ts_momentum",
+   "instruments": [
+    "BTC-USD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 4,
+   "route_mentions": [],
+   "strategy_id": "S163"
+  },
+  {
+   "family": "vol_target",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 4,
+   "route_mentions": [
+    "vol_target"
+   ],
+   "strategy_id": "S240"
+  },
+  {
+   "family": "low_vol",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ",
+    "QQQ",
+    "IWM",
+    "XLK",
+    "XLP",
+    "XLV",
+    "GLD",
+    "TLT"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 9,
+   "route_mentions": [
+    "low_vol"
+   ],
+   "strategy_id": "S098"
+  },
+  {
+   "family": "xs_momentum",
+   "instruments": [
+    "XLV"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S120"
+  },
+  {
+   "family": "macd",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 4,
+   "route_mentions": [],
+   "strategy_id": "S166"
+  },
+  {
+   "family": "xs_momentum",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S169"
+  },
+  {
+   "family": "low_vol",
+   "instruments": [
+    "EFA",
+    "GLD",
+    "GSG",
+    "IEF",
+    "IWM",
+    "QQQ",
+    "SPY",
+    "TLT",
+    "VNQ",
+    "XLK",
+    "XLP",
+    "XLV"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 9,
+   "route_mentions": [
+    "low_vol"
+   ],
+   "strategy_id": "S154"
+  },
+  {
+   "family": "xs_momentum",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S193"
+  },
+  {
+   "family": "xs_momentum",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S141"
+  },
+  {
+   "family": "xs_momentum",
+   "instruments": [
+    "XLP"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S046"
+  },
+  {
+   "family": "xs_momentum",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S086"
+  },
+  {
+   "family": "xs_momentum",
+   "instruments": [
+    "R",
+    "E",
+    "S",
+    "O",
+    "L",
+    "V",
+    "E",
+    "D",
+    " ",
+    "(",
+    "H",
+    "U",
+    "S",
+    "S",
+    "A",
+    "I",
+    "N",
+    ",",
+    " ",
+    "2",
+    "0",
+    "2",
+    "6",
+    "-",
+    "0",
+    "7",
+    "-",
+    "3",
+    "1",
+    ",",
+    " ",
+    "S",
+    "E",
+    "C",
+    "T",
+    "I",
+    "O",
+    "N",
+    " ",
+    "C",
+    ")",
+    ":",
+    " ",
+    "L",
+    "O",
+    "N",
+    "G",
+    "-",
+    "O",
+    "N",
+    "L",
+    "Y",
+    " ",
+    "R",
+    "O",
+    "T",
+    "A",
+    "T",
+    "I",
+    "O",
+    "N",
+    " ",
+    "A",
+    "M",
+    "O",
+    "N",
+    "G",
+    " ",
+    "F",
+    "A",
+    "C",
+    "T",
+    "O",
+    "R",
+    " ",
+    "E",
+    "X",
+    "P",
+    "O",
+    "S",
+    "U",
+    "R",
+    "E",
+    "S",
+    " ",
+    "(",
+    "N",
+    "O",
+    " ",
+    "S",
+    "Y",
+    "N",
+    "T",
+    "H",
+    "E",
+    "T",
+    "I",
+    "C",
+    " ",
+    "L",
+    "O",
+    "N",
+    "G",
+    "-",
+    "S",
+    "H",
+    "O",
+    "R",
+    "T",
+    ")",
+    ";",
+    " ",
+    "F",
+    "A",
+    "C",
+    "T",
+    "O",
+    "R",
+    " ",
+    "S",
+    "L",
+    "E",
+    "E",
+    "V",
+    "E",
+    "S",
+    " ",
+    "B",
+    "U",
+    "I",
+    "L",
+    "T",
+    " ",
+    "I",
+    "N",
+    "-",
+    "H",
+    "O",
+    "U",
+    "S",
+    "E",
+    " ",
+    "F",
+    "R",
+    "O",
+    "M",
+    " ",
+    "T",
+    "H",
+    "E",
+    " ",
+    "S",
+    "&",
+    "P",
+    " ",
+    "5",
+    "0",
+    "0",
+    " ",
+    "P",
+    "O",
+    "I",
+    "N",
+    "T",
+    "-",
+    "I",
+    "N",
+    "-",
+    "T",
+    "I",
+    "M",
+    "E",
+    " ",
+    "U",
+    "N",
+    "I",
+    "V",
+    "E",
+    "R",
+    "S",
+    "E",
+    " ",
+    "(",
+    "S",
+    "E",
+    "C",
+    "T",
+    "I",
+    "O",
+    "N",
+    " ",
+    "A",
+    ")",
+    ",",
+    " ",
+    "N",
+    "O",
+    "T",
+    " ",
+    "N"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S099"
+  },
+  {
+   "family": "xs_momentum",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 6,
+   "route_mentions": [],
+   "strategy_id": "S212"
+  },
+  {
+   "family": "xs_momentum",
+   "instruments": [
+    "XLK",
+    "XLP",
+    "XLV",
+    "QQQ",
+    "IWM",
+    "VNQ",
+    "EFA",
+    "SPY",
+    "VUG"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 6,
+   "route_mentions": [],
+   "strategy_id": "S124"
+  },
+  {
+   "family": "xs_momentum",
+   "instruments": [
+    "XLK",
+    "XLP",
+    "XLV",
+    "QQQ",
+    "IWM",
+    "VNQ",
+    "EFA",
+    "SPY",
+    "VUG"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 6,
+   "route_mentions": [],
+   "strategy_id": "S213"
+  },
+  {
+   "family": "breakout",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 11,
+   "route_mentions": [],
+   "strategy_id": "S167"
+  },
+  {
+   "family": "xs_momentum",
+   "instruments": [
+    "XLP",
+    "XLV",
+    "TLT",
+    "GLD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 6,
+   "route_mentions": [],
+   "strategy_id": "S070"
+  },
+  {
+   "family": "xs_momentum",
+   "instruments": [
+    "VUG"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S029"
+  },
+  {
+   "family": "xs_momentum",
+   "instruments": [
+    "VNQ"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S174"
+  },
+  {
+   "family": "xs_momentum",
+   "instruments": [
+    "CEW"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S079"
+  },
+  {
+   "family": "xs_momentum",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S085"
+  },
+  {
+   "family": "aux_xs",
+   "instruments": [
+    "ETH-USD",
+    "SOL-USD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 3,
+   "route_mentions": [],
+   "strategy_id": "S146"
+  },
+  {
+   "family": "xs_momentum",
+   "instruments": [
+    "IWM"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S101"
+  },
+  {
+   "family": "xs_momentum",
+   "instruments": [
+    "VTV"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S097"
+  },
+  {
+   "family": "xs_momentum",
+   "instruments": [
+    "BTC-USD",
+    "ETH-USD",
+    "SOL-USD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 6,
+   "route_mentions": [],
+   "strategy_id": "S075"
+  },
+  {
+   "family": "xs_momentum",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 6,
+   "route_mentions": [],
+   "strategy_id": "S157"
+  },
+  {
+   "family": "xs_momentum",
+   "instruments": [
+    "BTC-USD",
+    "ETH-USD",
+    "SOL-USD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 6,
+   "route_mentions": [],
+   "strategy_id": "S069"
+  },
+  {
+   "family": "xs_momentum",
+   "instruments": [
+    "BTC-USD",
+    "ETH-USD",
+    "SOL-USD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 6,
+   "route_mentions": [],
+   "strategy_id": "S004"
+  },
+  {
+   "family": "xs_momentum",
+   "instruments": [
+    "BTC-USD",
+    "ETH-USD",
+    "SOL-USD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 6,
+   "route_mentions": [],
+   "strategy_id": "S036"
+  },
+  {
+   "family": "xs_momentum",
+   "instruments": [
+    "BTC-USD",
+    "ETH-USD",
+    "SOL-USD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 6,
+   "route_mentions": [],
+   "strategy_id": "S011"
+  },
+  {
+   "family": "xs_momentum",
+   "instruments": [
+    "BTC-USD",
+    "ETH-USD",
+    "SOL-USD"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 6,
+   "route_mentions": [],
+   "strategy_id": "S145"
+  },
+  {
+   "family": "stretch_reversion",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 9,
+   "route_mentions": [],
+   "strategy_id": "MAF04"
+  },
+  {
+   "family": "stretch_reversion",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 9,
+   "route_mentions": [],
+   "strategy_id": "MAF05"
+  },
+  {
+   "family": "aux_extreme",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 6,
+   "route_mentions": [
+    "aux_extreme"
+   ],
+   "strategy_id": "S023"
+  },
+  {
+   "family": "aux_extreme",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 6,
+   "route_mentions": [
+    "aux_extreme"
+   ],
+   "strategy_id": "S024"
+  },
+  {
+   "family": "breakout",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 11,
+   "route_mentions": [],
+   "strategy_id": "S076"
+  },
+  {
+   "family": "ma_cross",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 5,
+   "route_mentions": [],
+   "strategy_id": "S096"
+  },
+  {
+   "family": "aux_extreme",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 7,
+   "route_mentions": [
+    "aux_extreme"
+   ],
+   "strategy_id": "S162"
+  },
+  {
+   "family": "vol_target",
+   "instruments": [
+    "SPY",
+    "EFA",
+    "IEF",
+    "GSG",
+    "VNQ"
+   ],
+   "n_basis": "post_test last row, measured.n_trials",
+   "n_trials": 5,
+   "route_mentions": [
+    "vol_target"
+   ],
+   "strategy_id": "S207"
+  },
+  {
+   "family": "(no mechanism named)",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S054"
+  },
+  {
+   "family": "event",
+   "instruments": [
+    "SPY"
+   ],
+   "n_basis": "no post-test record: counted as one look, never zero",
+   "n_trials": 1,
+   "route_mentions": [],
+   "strategy_id": "S210"
+  }
+ ],
+ "rows_sha256": "b654a0f4fe5e4a5571b55b2875639ac5fdfd9f3b39c1571afedaa867d839657f",
+ "ruling": "R-CL575-1 (ledger addendum 1089)",
+ "schema": "library-looks-1",
+ "source": "data/specifications/section_e_library_2026-08-25.json",
+ "source_sha256": "07bf0988fc3963a8ec60bc45c0548265074dd7fe9a7b574fa0370b1b3ce114b0"
+}

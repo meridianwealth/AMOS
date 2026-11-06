@@ -319,21 +319,19 @@ def p1_reconcile(on: str) -> dict:
 # ---------------------------------------------------------------- P2
 
 #: Library strategies per candidate route, from
-#: data/specifications/section_e_library_2026-08-25.json (read live below).
+#: the Section E library, as frozen by CL-575 (read below).
 ROUTE_FAMILIES = ("aux_trend", "aux_extreme", "volume_spike", "lead_lag",
                   "low_vol", "vol_target", "ratio", "threshold_macro")
 
 
 def p2_prior_looks() -> dict:
-    spec = json.loads((REPO / "data" / "specifications"
-                       / "section_e_library_2026-08-25.json").read_text(
-                           encoding="utf-8"))
+    # CL-575: the same reading, carried on the frozen record's `route_mentions`
+    from adaptive_apex.research.library_retired import read_rows
     by_fam = {}
-    for s in spec["specifications"]:
-        txt = json.dumps(s)
+    for s in read_rows(str(REPO)):
         for f in ROUTE_FAMILIES:
-            if f'"{f}"' in txt:
-                by_fam.setdefault(f, set()).add(s.get("id") or s.get("strategy_id"))
+            if f in s["route_mentions"]:
+                by_fam.setdefault(f, set()).add(s["strategy_id"])
     ids = {sid for v in by_fam.values() for sid in v if sid}
     pool_rows = {}
     screens = []

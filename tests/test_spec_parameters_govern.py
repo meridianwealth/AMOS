@@ -27,8 +27,9 @@ import pathlib
 import pytest
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-SPEC_FILE = (REPO / "data" / "specifications"
-             / "section_e_library_2026-08-25.json")
+# CL-575: the library is retired; these specifications are kept for these tests.
+SPEC_FILE = (REPO / "tests" / "fixtures"
+             / "library_specs_subset_2026-11-06.json")
 
 
 @pytest.fixture(scope="module")

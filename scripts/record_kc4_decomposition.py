@@ -82,6 +82,8 @@ def data_hash() -> str:
 
 
 def main() -> int:
+    from adaptive_apex.research.library_retired import refuse
+    refuse("scripts/record_kc4_decomposition.py")  # CL-575
     on = sys.argv[1] if len(sys.argv) > 1 else "2026-08-26"
     specs = json.loads((REPO / "data" / "specifications"
                         / "section_e_library_2026-08-25.json")

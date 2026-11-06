@@ -78,6 +78,8 @@ REALLY_NEEDS = {
 
 
 def main() -> int:
+    from adaptive_apex.research.library_retired import refuse
+    refuse("scripts/audit_data_blockers.py")     # CL-575
     doc = json.loads(SPEC_FILE.read_text(encoding="utf-8"))
     have = set(R.load_prices())
 

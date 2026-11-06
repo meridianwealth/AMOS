@@ -1570,6 +1570,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-577": "K00:design",
     # a gate's verdict read its environment, not its code
     "CL-578": "K05",
+    # a gate invariant left behind by a ruled admission reads RED on correct behaviour
+    "CL-579": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
