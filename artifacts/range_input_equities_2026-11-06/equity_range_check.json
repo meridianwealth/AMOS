@@ -1,0 +1,38 @@
+{
+ "files": 90,
+ "bars": 270000,
+ "bars_unsound": 0,
+ "bars_zero_range": 5828,
+ "bars_where_adjusted_close_differs_from_raw": 244915,
+ "names_with_any_adjustment": 85,
+ "naive_vs_one_scale": {
+  "close above 20-day mean + 1.5 ATR": {
+   "differ": 55911,
+   "entry_days": 69350,
+   "share": 0.8062,
+   "worst_name": "IEF",
+   "worst_share": 0.986
+  },
+  "close below 20-day mean - 1.5 ATR": {
+   "differ": 32636,
+   "entry_days": 42631,
+   "share": 0.7655,
+   "worst_name": "KO",
+   "worst_share": 0.986
+  },
+  "close in bottom fifth of the day's range": {
+   "differ": 177908,
+   "entry_days": 53807,
+   "share": 3.3064,
+   "worst_name": "AIQUY",
+   "worst_share": 5.089
+  },
+  "narrowest range of 7, up close": {
+   "differ": 465,
+   "entry_days": 22139,
+   "share": 0.021,
+   "worst_name": "WIT",
+   "worst_share": 0.222
+  }
+ }
+}

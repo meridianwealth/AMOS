@@ -1,0 +1,90 @@
+{
+ "CHFSGD": {
+  "first_15m": "2020-10-11T23:10",
+  "last_15m": "2026-11-05T02:00",
+  "days": 1360,
+  "days_with_a_close_outside": 191,
+  "share": 0.1404,
+  "closes": 123410,
+  "closes_outside": 400,
+  "worst_bps": 68.6,
+  "median_range_over_15m_close_range": 1.312
+ },
+ "CHFZAR": {
+  "first_15m": "2020-10-11T23:10",
+  "last_15m": "2026-11-05T02:15",
+  "days": 1307,
+  "days_with_a_close_outside": 93,
+  "share": 0.0712,
+  "closes": 118368,
+  "closes_outside": 193,
+  "worst_bps": 27.0,
+  "median_range_over_15m_close_range": 1.185
+ },
+ "EURUSD": {
+  "first_15m": "2020-10-11T23:10",
+  "last_15m": "2026-11-06T01:50",
+  "days": 1467,
+  "days_with_a_close_outside": 590,
+  "share": 0.4022,
+  "closes": 133073,
+  "closes_outside": 1251,
+  "worst_bps": 63.3,
+  "median_range_over_15m_close_range": 1.121
+ },
+ "MXNZAR": {
+  "first_15m": "2020-10-11T23:10",
+  "last_15m": "2026-11-04T00:00",
+  "days": 1365,
+  "days_with_a_close_outside": 285,
+  "share": 0.2088,
+  "closes": 123481,
+  "closes_outside": 1170,
+  "worst_bps": 162.0,
+  "median_range_over_15m_close_range": 1.316
+ },
+ "USDCHF": {
+  "first_15m": "2020-10-11T23:10",
+  "last_15m": "2026-11-06T02:00",
+  "days": 1426,
+  "days_with_a_close_outside": 48,
+  "share": 0.0337,
+  "closes": 129534,
+  "closes_outside": 138,
+  "worst_bps": 56.0,
+  "median_range_over_15m_close_range": 1.141
+ },
+ "USDMXN": {
+  "first_15m": "2020-10-11T23:10",
+  "last_15m": "2026-11-06T02:20",
+  "days": 1458,
+  "days_with_a_close_outside": 143,
+  "share": 0.0981,
+  "closes": 132751,
+  "closes_outside": 343,
+  "worst_bps": 14.7,
+  "median_range_over_15m_close_range": 1.161
+ },
+ "USDSGD": {
+  "first_15m": "2020-10-11T23:10",
+  "last_15m": "2026-11-06T02:30",
+  "days": 1458,
+  "days_with_a_close_outside": 86,
+  "share": 0.059,
+  "closes": 132975,
+  "closes_outside": 171,
+  "worst_bps": 9.1,
+  "median_range_over_15m_close_range": 1.195
+ },
+ "USDZAR": {
+  "first_15m": "2020-10-11T23:10",
+  "last_15m": "2026-11-06T02:20",
+  "days": 1445,
+  "days_with_a_close_outside": 110,
+  "share": 0.0761,
+  "closes": 131121,
+  "closes_outside": 271,
+  "worst_bps": 36.7,
+  "median_range_over_15m_close_range": 1.25
+ }
+}

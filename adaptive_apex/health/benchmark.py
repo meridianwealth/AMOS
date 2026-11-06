@@ -1550,6 +1550,9 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-473's second element re-opened on crypto: rules read closes only, a
     # design gap no check can plant
     "CL-570": "K00:design",
+    # CL-570's question on equities: rules read closes only, a design gap no
+    # check can plant
+    "CL-571": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

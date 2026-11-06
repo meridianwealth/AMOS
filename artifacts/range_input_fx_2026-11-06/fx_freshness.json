@@ -1,0 +1,33 @@
+{
+ "observed_utc": "2026-11-06T14:25:50.830920+00:00",
+ "EURUSD": {
+  "realtime_age_s": 51,
+  "realtime_close": 1.1135857105255,
+  "intraday_1m_age_min": 867,
+  "intraday_1m_http": 200,
+  "intraday_5m_age_min": 746,
+  "intraday_5m_http": 200,
+  "broker_bid": "1.11329",
+  "broker_ask": "1.11330"
+ },
+ "USDZAR": {
+  "realtime_age_s": 51,
+  "realtime_close": 16.571390151978,
+  "intraday_1m_age_min": 867,
+  "intraday_1m_http": 200,
+  "intraday_5m_age_min": 716,
+  "intraday_5m_http": 200,
+  "broker_bid": "16.57835",
+  "broker_ask": "16.58000"
+ },
+ "CHFZAR": {
+  "realtime_age_s": 51,
+  "realtime_close": 20.177499771118164,
+  "intraday_1m_age_min": 867,
+  "intraday_1m_http": 200,
+  "intraday_5m_age_min": 741,
+  "intraday_5m_http": 200,
+  "broker_bid": "20.17959",
+  "broker_ask": "20.18122"
+ }
+}

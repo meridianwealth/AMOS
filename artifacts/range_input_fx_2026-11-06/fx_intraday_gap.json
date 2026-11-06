@@ -1,0 +1,190 @@
+{
+ "EURUSD": {
+  "both": 8151,
+  "first": "2026-07-05T23:15:00+00:00",
+  "level_gap_bps_median": 3.06,
+  "level_gap_p95": 8.18,
+  "return_sd_broker_bps": 3.36,
+  "return_gap_mean_abs_bps": 3.03,
+  "corr_by_vendor_lag": {
+   "-2": 0.102,
+   "-1": 0.754,
+   "0": 0.102,
+   "1": -0.011,
+   "2": -0.001
+  }
+ },
+ "USDCHF": {
+  "both": 8180,
+  "first": "2026-07-05T23:30:00+00:00",
+  "level_gap_bps_median": 2.32,
+  "level_gap_p95": 9.61,
+  "return_sd_broker_bps": 4.48,
+  "return_gap_mean_abs_bps": 4.2,
+  "corr_by_vendor_lag": {
+   "-2": 0.116,
+   "-1": 0.778,
+   "0": 0.061,
+   "1": 0.012,
+   "2": -0.003
+  }
+ },
+ "USDMXN": {
+  "both": 8179,
+  "first": "2026-07-05T23:15:00+00:00",
+  "level_gap_bps_median": 3.35,
+  "level_gap_p95": 11.91,
+  "return_sd_broker_bps": 5.65,
+  "return_gap_mean_abs_bps": 4.87,
+  "corr_by_vendor_lag": {
+   "-2": 0.075,
+   "-1": 0.661,
+   "0": 0.179,
+   "1": 0.021,
+   "2": -0.009
+  }
+ },
+ "USDSGD": {
+  "both": 8228,
+  "first": "2026-07-05T23:30:00+00:00",
+  "level_gap_bps_median": 1.18,
+  "level_gap_p95": 4.57,
+  "return_sd_broker_bps": 2.01,
+  "return_gap_mean_abs_bps": 1.96,
+  "corr_by_vendor_lag": {
+   "-2": 0.05,
+   "-1": 0.73,
+   "0": 0.064,
+   "1": -0.001,
+   "2": -0.004
+  }
+ },
+ "USDZAR": {
+  "both": 8146,
+  "first": "2026-07-05T23:30:00+00:00",
+  "level_gap_bps_median": 3.54,
+  "level_gap_p95": 13.27,
+  "return_sd_broker_bps": 6.45,
+  "return_gap_mean_abs_bps": 5.92,
+  "corr_by_vendor_lag": {
+   "-2": 0.037,
+   "-1": 0.725,
+   "0": 0.138,
+   "1": -0.022,
+   "2": 0.017
+  }
+ },
+ "CHFZAR": {
+  "both": 8067,
+  "first": "2026-07-05T23:30:00+00:00",
+  "level_gap_bps_median": 2.78,
+  "level_gap_p95": 11.49,
+  "return_sd_broker_bps": 5.66,
+  "return_gap_mean_abs_bps": 5.23,
+  "corr_by_vendor_lag": {
+   "-2": 0.112,
+   "-1": 0.714,
+   "0": 0.152,
+   "1": 0.002,
+   "2": 0.021
+  }
+ },
+ "rules": {
+  "20-bar high | next bar | 1": {
+   "n": 5786,
+   "mean_bps": -0.04,
+   "t": -0.4,
+   "mean_abs": 4.8
+  },
+  "20-bar high | next bar | 4": {
+   "n": 5786,
+   "mean_bps": -0.07,
+   "t": -0.7,
+   "mean_abs": 5.0
+  },
+  "20-bar high | signal bar | 1": {
+   "n": 5786,
+   "mean_bps": -0.18,
+   "t": -1.8,
+   "mean_abs": 4.78
+  },
+  "20-bar high | signal bar | 4": {
+   "n": 5786,
+   "mean_bps": -0.28,
+   "t": -2.7,
+   "mean_abs": 5.04
+  },
+  "20-bar low | next bar | 1": {
+   "n": 5590,
+   "mean_bps": 0.07,
+   "t": 0.8,
+   "mean_abs": 4.4
+  },
+  "20-bar low | next bar | 4": {
+   "n": 5590,
+   "mean_bps": 0.15,
+   "t": 1.6,
+   "mean_abs": 4.72
+  },
+  "20-bar low | signal bar | 1": {
+   "n": 5590,
+   "mean_bps": 0.26,
+   "t": 2.8,
+   "mean_abs": 4.47
+  },
+  "20-bar low | signal bar | 4": {
+   "n": 5590,
+   "mean_bps": 0.51,
+   "t": 5.4,
+   "mean_abs": 4.85
+  },
+  "3 falls | next bar | 1": {
+   "n": 4280,
+   "mean_bps": 0.08,
+   "t": 0.8,
+   "mean_abs": 4.53
+  },
+  "3 falls | next bar | 4": {
+   "n": 4280,
+   "mean_bps": 0.17,
+   "t": 1.5,
+   "mean_abs": 4.84
+  },
+  "3 falls | signal bar | 1": {
+   "n": 4280,
+   "mean_bps": 0.27,
+   "t": 2.5,
+   "mean_abs": 4.64
+  },
+  "3 falls | signal bar | 4": {
+   "n": 4280,
+   "mean_bps": 0.44,
+   "t": 4.0,
+   "mean_abs": 4.91
+  },
+  "3 rises | next bar | 1": {
+   "n": 4662,
+   "mean_bps": -0.03,
+   "t": -0.3,
+   "mean_abs": 4.55
+  },
+  "3 rises | next bar | 4": {
+   "n": 4662,
+   "mean_bps": 0.07,
+   "t": 0.6,
+   "mean_abs": 4.93
+  },
+  "3 rises | signal bar | 1": {
+   "n": 4662,
+   "mean_bps": -0.15,
+   "t": -1.4,
+   "mean_abs": 4.63
+  },
+  "3 rises | signal bar | 4": {
+   "n": 4662,
+   "mean_bps": -0.24,
+   "t": -2.1,
+   "mean_abs": 4.98
+  }
+ }
+}
