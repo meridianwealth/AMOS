@@ -1009,8 +1009,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "9a19644493e3a10734211a305f548cc0acb19e10"~~   # its pin, struck 2026-11-04 by the F14 / CL-518 + CL-532 + CL-552 + CL-558 fold below
 #: ~~UNFOLDED_CL_BASELINE = 73   # 2026-11-04 by the F14 / CL-518 + CL-532 + CL-552 + CL-558 fold (prod-18, ledger addendum 1081; left since the pin: CL-518, CL-532, CL-552, CL-558; arrived: none) MEASURED with id_registry.measure_pin at vault cf583bf on HEAD's CL_DISPOSITION plus the four rows only~~
 #: ~~UNFOLDED_CL_VAULT = "cf583bf4d6e34c0970c4438b8d05ed51b16f6fd5"~~   # its pin, struck 2026-11-06 by CL-567's fold below
-UNFOLDED_CL_BASELINE = 74   # 2026-11-06 by the F118 / CL-567 fold (prod-f7, dated note under ledger addendum 1080; arrived since the pin: 566) MEASURED with id_registry.measure_pin at vault ced714f on HEAD's CL_DISPOSITION plus "567" only
-UNFOLDED_CL_VAULT = "ced714fe902e62a50371448c720ff36663195e65"
+#: ~~UNFOLDED_CL_BASELINE = 74~~   # 2026-11-06 by the F118 / CL-567 fold (prod-f7, dated note under ledger addendum 1080; arrived since the pin: 566) MEASURED with id_registry.measure_pin at vault ced714f on HEAD's CL_DISPOSITION plus "567" only
+#: ~~UNFOLDED_CL_VAULT = "ced714fe902e62a50371448c720ff36663195e65"~~   # its pin, struck 2026-11-06 by the F140 / CL-572 + CL-573 fold below
+UNFOLDED_CL_BASELINE = 79   # 2026-11-06 by the F140 / CL-572 + CL-573 fold (prod-18; arrived since the pin: 568, 569, 570, 571, 574) MEASURED with id_registry.measure_pin at vault 74c89a3
+UNFOLDED_CL_VAULT = "74c89a3c32d18fb2d2bae1baac2f43d77359655b"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1463,6 +1465,8 @@ FOLDED_CL_IDS = frozenset({
     "532",    # FOLDED_DONE (no register row) - HC.freshness counts price series from each sidecar's own record (F14, addendum 1081)
     "552",    # FOLDED_DONE (no register row) - the identity gate's reference refreshes and every refusal says its age (F14, addendum 1081)
     "558",    # FOLDED_DONE (no register row) - a USD-deflated twin is refused by name when its dollar leg stops (F14, addendum 1081)
+    "572",    # FOLDED_DONE (no register row) - a session submits its close and is free (F140)
+    "573",    # FOLDED_DONE (no register row) - check G runs what its reading uses, for this cluster's commits (F140)
     "421",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
     "422",    # FOLDED_DONE (F118, prod-f7, addendum 1080)
     "423",    # FOLDED_DONE (F118, prod-f7, addendum 1080)

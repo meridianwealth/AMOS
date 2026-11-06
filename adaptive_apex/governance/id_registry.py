@@ -2299,6 +2299,9 @@ CL_DISPOSITION: dict = {
     "532": FOLDED_DONE,
     "552": FOLDED_DONE,
     "558": FOLDED_DONE,
+    # F140 (2026-11-06, prod-18): CL-572 the close queue; CL-573 check G runs what its reading uses, for this cluster's commits; no register row
+    "572": FOLDED_DONE,
+    "573": FOLDED_DONE,
     # F131 (2026-11-03, prod-e0, addendum 1059): CL-517 FIXED - the first sub-day family
     # (intraday momentum) on a session clock, scoped as ruled (R-CL517-1) and priced from
     # minutes at the declared bound (R-CL517-2); CL-519 FIXED in the same diff - a 4h/8h
