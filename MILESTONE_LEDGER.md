@@ -96064,3 +96064,33 @@ LEFTOVERS: the build of the carve-out in the judge and the paper twin — ~~BUIL
 
 RULINGS: CL-568 RULED by Hussain, *"yes"* (R-CL568-1: where the delay bound exceeds a one-hour bar by this small margin a decision is scored at the next close, the paper stage changes with the judge, the rest of the earlier fill ruling stands); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 1087 — F131 CL-521 clause (vii) BUILT: account_sync can count two disagreements of one identity only when at least 55 s apart, so K_MISSES keeps the meaning it was measured with at any reconcile cadence; it is off until the scheduler's order module turns it on, so today's path is unchanged; the scheduler is not built and the row stays OPEN (session adaptive-apex-oneclick-prod-2f; 2026-11-06)
+
+**A correction to a commit message.** cfa09980 landed this code citing "ledger addendum 1085". That number is another session's (F04 / CL-571). This addendum, 1087, is the record of that commit: my land script checked that the number existed, not whose it was, so it skipped this append and the commit went in without its addendum. The commit is not rewritten.
+
+**The hand.** F131-INTRADAY-HORIZON#4, CL-521 only, as in addendum 1084, with the claim taken the same way and for the same reason: `--no-ruling-check`, because the cluster reads ruling-blocked by CL-568, which asks only which close prices a late decision. No live order, no loop start, no release act. Clause (vii) of R-CL521-1 comes before the order module runs at seconds and does not depend on prod-8a's open feed question.
+
+**The gap (R3).** `research/R-CL521-live-loop-cadence.md` section 11, the blind read: *"`account_sync` K_MISSES = 2 counts RECONCILES, not seconds"*. Today, at a faster reconcile, two misses could fall inside one in-flight transition and repair a picture that was about to agree.
+
+**What was built.** `adaptive_apex/runtime/account_sync.py` `MIN_COUNT_GAP_S`, with `AccountSync(clock=...)` and `assess` taking `now`. A miss sooner than the gap holds the run. **It is off by default: the scheduler's order module turns it on through `LiveBot`'s existing `account_sync` argument.** **What the mechanism does that the check does not require:** the gate stays held on every disagreeing pass whether or not it counted, the gap is per identity, and an agreeing pass restarts the run and its clock.
+
+**The figure (R1).** 55.0 s, DERIVED and not measured: K=2 was measured at one reconcile a minute (`scripts/mc_position_sync.py`; `adaptive_apex/run_live_loop.py` `RECONCILE_EVERY_CYCLES`, 12 cycles of 5 s), less one 5 s poll so today's path counts every pass as before. It does not say how long a transition lasts, because no store records that. So this is the minimum-time branch of clause (vii) and not its re-measure branch.
+
+**Gate.** `scripts/mc_cl521_account_sync_gap.py`, pre-registered in its docstring, on the shipped `AccountSync`: GREEN on seeds 521, 1063, 451 and fresh 20261106, 400 worlds a seed; all four plants RED on their own invariants. With passes counted as before, 826 transients at the faster cadences repaired a picture about to agree; that count depends on lengths chosen a priori, so it shows the failure exists and estimates no rate. `scripts/mc_f23_testing_engine.py` and `scripts/mc_f28_live_path.py` read GREEN unedited on the first form.
+
+**A regression of this act, found by the closure set and fixed.** cfa09980's form had `adaptive_apex/runtime/live_bot.py` `reconcile` hand its threaded clock. `tests/test_f63_execution_delay.py` `test_the_real_bot_puts_both_ends_of_the_delay_on_the_journal` went red: 1 failed, 1,053 passed, 1 skipped. Its clock counts calls, so its two reconciles fell inside 55 s and the fill never reached the journal. **HEAD read red from cfa09980 until the commit carrying this addendum.** The test stands unedited. The wire was the fault: a bot's clock is not promised to be elapsed time, and today's path has no need of the gap, so `live_bot.py` is back to its bytes before cfa09980.
+
+**The price, once it is on.** A real disagreement at a fast cadence waits up to 55 s plus a period to repair instead of one period, about the wait it has today, with the gate held throughout.
+
+**Research.** `research/R-CL521-per-bar-writes.md` section 8.
+
+**Tests.** `tests/test_cl521_account_sync_gap.py` 9 collected, 9 passed. No existing test or gate was edited. The closure set of the form landed here, 49 of 766 files, test-select-3, against cfa09980~1: 1,057 collected, 1,056 passed, 1 skipped. `tests/test_f63_execution_delay.py` 12 collected, 12 passed. `scripts/mc_cl226_inflight_poll.py` is re-run in full after this commit and its reading is the dated note under this addendum.
+
+LEFTOVERS: the minimum time is off until the scheduler's order module passes AccountSync(clock=...), and that module must pass one that stands for elapsed time — `CL-521`
+LEFTOVERS: the scheduler of R-CL521-1 (order module, the watcher's heartbeat, the bound re-derived from drift, T2 --live retired, run_live_loop's decision input) is not built, and CL-521 stays OPEN for it — `CL-521`
+LEFTOVERS: how long an in-flight transition really lasts is not on any store, so the gap is derived and clause (vii)'s re-measure branch stays unmeasured until the order journal holds fills at seconds — `LIMIT — needs live fills, which are Hussain's to enable`
+LEFTOVERS: none of this is live until a release carrying it is adopted — `LIMIT — adoption is Hussain's act, F109`
+
+RULINGS: none given in this act. R-CL521-1 clause (vii) BUILT as ruled (addendum 1063), by its minimum-time branch.
+FILES: adaptive_apex/runtime/account_sync.py; adaptive_apex/runtime/live_bot.py (restored); scripts/mc_cl521_account_sync_gap.py; tests/test_cl521_account_sync_gap.py; research/R-CL521-per-bar-writes.md (section 8); artifacts/mc_cl521_account_sync_gap/gate_seeds_521_1063_451_20261106.json; MILESTONE_LEDGER.md (this addendum).

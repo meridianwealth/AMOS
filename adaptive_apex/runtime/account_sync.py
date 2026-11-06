@@ -53,7 +53,7 @@ PROVENANCE (R1)
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional
+from typing import Callable, Dict, List, Optional
 
 from adaptive_apex.runtime.reconciler import (
     CASH_MISMATCH, MISSING_AT_VENUE, MISSING_LOCALLY, QTY_MISMATCH,
@@ -71,6 +71,14 @@ K_MISSES = 2
 #: today's path, whose passes are at least 60 s apart, counts every pass exactly as
 #: before. It is NOT a measurement of how long a transition lasts: no store records
 #: that. The gate is `scripts/mc_cl521_account_sync_gap.py`.
+#:
+#: **Off until something runs faster.** `AccountSync.clock` is None by default, so
+#: today's runner counts every pass and nothing about it changes. The scheduler's
+#: order module, which R-CL521-1 (vii) says this must precede, passes
+#: `AccountSync(clock=...)` through `LiveBot`'s `account_sync` argument. Handing the
+#: bot's own clock in from `reconcile` was tried and refuted: a clock that does not
+#: stand for elapsed time, as in `tests/test_f63_execution_delay.py`, then holds a
+#: repair the runner's minute would have allowed.
 MIN_COUNT_GAP_S = 55.0
 
 #: Verdict kinds that mean the picture DISAGREES with the venue.
@@ -107,6 +115,7 @@ class AccountSync:
     runs: Dict[str, int] = field(default_factory=dict)
     min_gap_s: float = MIN_COUNT_GAP_S
     counted_at: Dict[str, float] = field(default_factory=dict)
+    clock: Optional[Callable[[], float]] = None
 
     def _count(self, identity: str, now: Optional[float]) -> int:
         """The identity's run after this pass's disagreement. With no clock every
@@ -124,6 +133,8 @@ class AccountSync:
     def assess(self, report: dict, *, venue_positions: list, local_positions: list,
                venue_orders: list, local_order_ids: set,
                now: Optional[float] = None) -> SyncResult:
+        if now is None and self.clock is not None:
+            now = float(self.clock())
         verdicts = list(report.get("verdicts") or [])
         bad = [v for v in verdicts if v.get("kind") in DISAGREE]
         seen = {v["identity"] for v in bad}

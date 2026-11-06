@@ -65,6 +65,23 @@ def test_a_cleared_run_counts_again_at_once():
     assert _bad(s, 1.0).runs[SYM] == 1
 
 
+def test_an_injected_clock_is_what_turns_the_gap_on():
+    t = iter((0.0, 5.0, 60.0))
+    s = sync.AccountSync(clock=lambda: next(t))
+    assert not _bad(s, None).repairs
+    assert not _bad(s, None).repairs
+    assert _bad(s, None).repairs
+
+
+def test_a_bot_built_as_today_counts_every_pass_whatever_its_own_clock_reads():
+    """Today's runner hands `LiveBot` a clock and no `account_sync`. The bot's clock
+    must not reach the count, so today's path is unchanged byte for byte."""
+    from adaptive_apex.runtime.live_bot import LiveBot
+    import inspect
+    assert sync.AccountSync().clock is None
+    assert "now=" not in inspect.getsource(LiveBot.reconcile)
+
+
 def test_the_gap_is_per_identity():
     s = sync.AccountSync()
     _bad(s, 0.0)
