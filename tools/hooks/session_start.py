@@ -173,6 +173,7 @@ def compose(event: dict, *, project: str, vault=None, env=None, sessions_dir=Non
         unread.append(f"the board ({type(e).__name__}: {e})")
     try:                                    # F140 / CL-572: what a cleared session's closes came to
         from adaptive_apex.governance import close_queue as CQ
+        parts.append(CQ.ROUTE_LINE)
         parts += CQ.session_lines(CQ.fold(CQ.read(CQ.record_path(cwd))), session)
     except Exception as e:                  # noqa: BLE001
         unread.append(f"the close queue ({type(e).__name__}: {e})")

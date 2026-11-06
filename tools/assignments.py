@@ -134,6 +134,8 @@ def main(argv=None) -> int:
             print(f"HANDED {a.cluster} -> {a.session} ({on}, by {a.by}); rows {row['rows'] or 'none open'}"
                   + (f"; CLOSE-ONLY, built by {row['built_by']} (handed {row['built_on']})"
                      if row.get("close_only") else ""))
+            from adaptive_apex.governance.close_queue import ROUTE_LINE
+            print(ROUTE_LINE)
         elif a.cmd in ("rebind", "bind"):
             tree = _toplevel(a.tree)
             AS.bind(a.session, tree, by=a.by, on=on, why=a.why,

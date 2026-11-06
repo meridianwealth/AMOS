@@ -1,6 +1,7 @@
 """F140 / CL-572: a session submits its close and is free; the close runs, and its result waits on a record."""
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 import time
@@ -210,3 +211,45 @@ def test_the_gate_holds_and_every_plant_turns_it_red():
                   "record-at-side-end", "line-every-minute"):
         r = subprocess.run([sys.executable, str(gate), "--seed", "5", "--plant", plant], capture_output=True, text=True, cwd=REPO)
         assert r.returncode == 1, f"{plant} did not go RED: {r.stdout[-400:]}"
+
+
+# ---- routing: a new session is told by default (Hussain, 2026-11-06, "put the routing in now") --------------
+def _hand_run(env_extra):
+    env = {**os.environ, "PYTHONUTF8": "1", **env_extra}
+    env.pop(CQ.RUNNER_ENV, None) if not env_extra else None
+    return subprocess.run([sys.executable, str(REPO / "tools/handoff_check.py"), "F-NO-SUCH", "--close", "--session", "s"],
+                          capture_output=True, text=True, cwd=REPO, env=env, encoding="utf-8").stdout
+
+
+def test_a_close_run_by_hand_is_told_about_the_queue_and_still_runs():
+    out = _hand_run({})
+    assert out.startswith("NOTE:") and "tools/close_queue.py submit" in out
+    assert "HANDOFF CHECK" in out or "REFUSED" in out, "the note stops nothing"
+
+
+def test_the_runners_own_close_is_not_told_and_the_note_is_never_read_as_a_verdict():
+    assert "NOTE:" not in _hand_run({CQ.RUNNER_ENV: "job"})
+    assert CQ.read_outcome("NOTE: " + CQ.ROUTE_LINE + "\n")[0] == CQ.DIED
+
+
+def test_the_runner_marks_its_closes(tmp_path):
+    tool = _tool()
+    _submit(tmp_path / CQ.RECORD_REL)
+    code = f"import os; print('CLOSED x' if os.environ.get({CQ.RUNNER_ENV!r}) else 'REFUSED no mark')"
+    tool.run_runner(tmp_path, poll=0.05, argv_for=lambda j: [sys.executable, "-c", code])
+    assert next(iter(CQ.fold(CQ.read(tmp_path / CQ.RECORD_REL)).values())).outcome == CQ.CLOSED
+
+
+def test_every_new_session_hears_it_from_the_hook_within_its_budget(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("session_start_hook", REPO / "tools/hooks/session_start.py")
+    hook = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(hook)
+    out = hook.compose({"cwd": str(REPO), "session_id": "x"}, project=str(REPO), env={}, sessions_dir=tmp_path)
+    assert CQ.ROUTE_LINE in out
+
+
+def test_the_drill_names_the_queue_at_the_step_that_says_how_to_close():
+    drill = (REPO / "FIX_DRILL.md").read_text(encoding="utf-8")
+    step = drill[drill.index("**DONE is verified, not declared.**"):drill.index("It checks six")]
+    assert "`tools/close_queue.py submit <cluster> --session <s>`" in step

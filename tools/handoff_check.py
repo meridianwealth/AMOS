@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import datetime as _dt
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -50,6 +51,11 @@ def main(argv=None) -> int:
     # F118 / CL-535: line-buffered, so a close redirected to a file shows its lines as they happen
     sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
     on = _dt.date.today().isoformat()
+    if a.close:         # F140: told, never stopped, so a close still works if the queue does not
+        from adaptive_apex.governance import close_queue as CQ
+        if not os.environ.get(CQ.RUNNER_ENV):
+            print(f"NOTE: this close is off the queue, holds this session and competes for gate slots. {CQ.ROUTE_LINE}",
+                  flush=True)
     state = AS.load()
     if a.closed:
         bad = 0

@@ -50,6 +50,12 @@ CLOSED, NOT_CLOSED, ALREADY, REFUSED, DIED = "CLOSED", "NOT_CLOSED", "ALREADY", 
 ACTIVE = (QUEUED, RUNNING)
 #: At most this many characters of one failing check are kept on the record; the output file has the rest.
 LINE_ROOM = 900
+#: The one wording of how a cluster is closed: the session-start hook, the hand-out and a hand-run close all print
+#: this, so a new session is told by default and no copy can drift (Hussain, 2026-11-06, "put the routing in now").
+ROUTE_LINE = ("TO CLOSE A CLUSTER: last, after the addendum and the hand-off report, run "
+              "`py -3.14 tools/close_queue.py submit <cluster> --session <name>`. It returns at once, and the session may clear.")
+#: The runner sets this for its closes, so only a close started by hand is told about the queue.
+RUNNER_ENV = "AMOS_CLOSE_QUEUE_JOB"
 
 
 class QueueRefused(Exception):

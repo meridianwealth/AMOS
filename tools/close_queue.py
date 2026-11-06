@@ -114,7 +114,8 @@ def run_runner(live: Path | None = None, poll: float = POLL_S, argv_for=None) ->
                  "--session", job.session] + (["--gates-at", job.at_head] if job.at_head else []))
         with open(out, "ab") as sink:
             child = subprocess.Popen(argv, cwd=str(REPO), stdin=subprocess.DEVNULL, stdout=sink,
-                                     stderr=subprocess.STDOUT, env={**os.environ, "PYTHONUTF8": "1"})
+                                     stderr=subprocess.STDOUT,
+                                     env={**os.environ, "PYTHONUTF8": "1", CQ.RUNNER_ENV: job.id})
         children[child.pid] = child
         return {"pid": child.pid, "create_time": _create_time(child.pid), "output": str(out)}
 

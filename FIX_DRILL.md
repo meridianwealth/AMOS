@@ -161,8 +161,10 @@ built as F91 / CL-305, `research/R-F91-session-accountability.md`).*
    assignment is closed. The door (`tools/log_fault.py`) writes it inherited;
    with no OPEN assignment, the draft must name `assign_to`, or the door
    refuses the row. There are no orphan rows.
-3. **DONE is verified, not declared.** Before reporting done, the session runs
-   `tools/handoff_check.py <cluster> --close --session <s>`. It checks six
+3. **DONE is verified, not declared.** Before reporting done, the session ~~runs
+   tools/handoff_check.py <cluster> --close --session <s>~~ submits
+   `tools/close_queue.py submit <cluster> --session <s>`, which runs that close
+   *(struck and corrected 2026-11-06, Hussain, F140, addendum 1088's note)*. It checks six
    things:
    - every row is folded;
    - the board reads DONE;
