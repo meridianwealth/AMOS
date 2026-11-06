@@ -2335,6 +2335,7 @@ CL_DISPOSITION: dict = {
     "549": FOLDED_DONE,
     "563": FOLDED_DONE,
     "564": FOLDED_DONE,
+    "567": FOLDED_DONE,   # F118 (2026-11-06, prod-f7): check G attributes a gate absent at the fold's base
 }
 
 
