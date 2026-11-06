@@ -1540,6 +1540,8 @@ FAULT_CLASS: Dict[str, str] = {
     # a check that reads a condition it does not own (a live store's mtime) as
     # proof of one it does (its own write), so it fails on a healthy estate
     "CL-566": "K01",
+    # a gate absent at a fold's base read as the fold's own (F118)
+    "CL-567": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
