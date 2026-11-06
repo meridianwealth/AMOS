@@ -1544,6 +1544,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-567": "K05",
     # a ruled rule's stated ground fails outside the case it was measured on
     "CL-568": "K05",
+    # seasonality counts bars as days on sub-day series (the CL-299 window, a
+    # second unit error)
+    "CL-569": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
