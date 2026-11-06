@@ -331,6 +331,38 @@ INTRADAY_SESSION = ("an intraday bar on a session venue: its next open is not "
 SESSION_BOUNDARY = ("an intraday decision whose next bar is in the next "
                     "session: that session's open is not recorded")
 NOT_PLANNED = "no fill plan was built for this call"
+#: R-CL521-2 (Hussain, ledger addendum 1064): the rule's own words on a record.
+LATE_RULE = ("R-CL521-2: a delay longer than its bar fills at the first close "
+             "of the same series at or after the decision's close plus the "
+             "delay; R-CL521-3: past the session's close an entry is not "
+             "taken and an exit carries to the next session's first close at "
+             "or after its open plus the delay")
+#: A decision whose delay fits inside its next bar, where an EARLIER decision's
+#: late fill lands on that bar's close: both fill there, on an irregular bar.
+LATE_SAME_BAR = "an earlier decision's late fill lands on this bar's close"
+#: The ONE declared word for R-CL521-2 and R-CL521-3 in the judge: "same_series"
+#: as ruled; "next_close" reverts every such decision to the shipped fallback.
+LATE_FILL_POLICY = "same_series"
+LATE_FILL_POLICIES = ("same_series", "next_close")
+
+
+@dataclass(frozen=True)
+class Retimed:
+    """A rule's decided path carried to where its decisions FILL.
+
+    `positions[j]` reads as a decided position always has: held from the close
+    of bar j+1, so every reader's formula stands unchanged. `refused` are the
+    entries R-CL521-3 did not take, `carried` the exits it carried, each a
+    decision bar index. `moved` counts a fill that lands on the close an
+    earlier fill already took. One position per bar cannot show two orders on
+    one close, and netting them would drop the round trip's cost the paper twin
+    charges (measured: 13 of 474 fills on SPY's 1h series, the only difference
+    from the twin), so the later order goes to the next close, a bar past the
+    rule's first close, and pays its leg there."""
+    positions: Mapping[int, object]
+    refused: Tuple[int, ...] = ()
+    carried: Tuple[int, ...] = ()
+    moved: int = 0
 
 
 def venue_class_for(symbol: str) -> str:
@@ -374,11 +406,68 @@ class FillPlan:
     latency_s: Optional[float] = None
     latency_basis: str = ""
     inputs: Tuple[Tuple[str, str], ...] = ()
+    #: R-CL521-2/3, by DECISION bar k and empty on every plan neither touches:
+    #: the bar at whose close (or inside which) decision k fills, None where
+    #: the series ends first; whether its delay runs past its session's close;
+    #: that session's close, for the record of an entry not taken.
+    fill_bar: Tuple[Optional[int], ...] = ()
+    past_close: Tuple[bool, ...] = ()
+    session_close: Tuple[Optional[str], ...] = ()
 
     def __post_init__(self):
         n = len(self.inner)
         if len(self.executable) != n or len(self.reasons) != n:
             raise FillConventionUndefined("a plan's columns differ in length")
+        if self.fill_bar and not (len(self.fill_bar) == len(self.past_close)
+                                  == len(self.session_close) == n):
+            raise FillConventionUndefined("a plan's late columns differ in length")
+
+    def retimed(self, decided: Mapping[int, object]) -> Retimed:
+        """The rule's decided path at its fills. On a plan with no late column
+        it is the path itself, so every plan R-CL521 does not touch prices
+        float for float as it did.
+
+        The walk is the paper twin's (`testing/t1_paper.py` `_decide`), read
+        against what the queue will leave and not what the rule last said: a
+        refused entry is asked again at the next bar while the signal stands,
+        and an exit is only ever an exit of something the queue holds. Nothing
+        here reads a price, so no future value can reach a decision."""
+        if not self.fill_bar:
+            return Retimed(positions=decided)
+        fills: Dict[int, object] = {}
+        refused, carried = [], []
+        moved, intended, last = 0, 0, 0
+        for k in sorted(decided):
+            v = decided[k]
+            if bool(v) == bool(intended):
+                continue
+            late = k < len(self.past_close) and self.past_close[k]
+            if late and v:
+                refused.append(k)
+                continue
+            if late:
+                carried.append(k)
+            intended = v
+            f = self.fill_bar[k] if k < len(self.fill_bar) else None
+            if f is None:
+                continue                # the series ends before it fills
+            if f <= last:
+                f = last + 1
+                moved += 1
+                if f >= len(self.inner):
+                    continue            # no close left to carry it to
+            fills[f], last = v, f
+        held, out = 0, {}
+        for j in range(len(self.inner) - 1):
+            if j + 1 in fills:
+                held = fills[j + 1]
+            if j in decided:
+                out[j] = held
+        last_key = len(self.inner) - 1
+        if last_key in decided:
+            out[last_key] = held
+        return Retimed(positions=out, refused=tuple(refused),
+                       carried=tuple(carried), moved=moved)
 
     @property
     def n_executable(self) -> int:
@@ -452,6 +541,12 @@ class FillPlan:
             "latency_basis": self.latency_basis,
             "inputs": dict(self.inputs),
         }
+        if self.fill_bar:
+            rec["late_rule"] = LATE_RULE
+            rec["decisions_past_close"] = sum(self.past_close)
+            rec["decisions_past_their_bar"] = sum(
+                1 for k, f in enumerate(self.fill_bar[:-1])
+                if f is None or f != k + 1)
         if dates is not None and holdout_from is not None:
             rec["holdout"] = self.counts_between(dates, holdout_from, "~")
         return rec
@@ -480,7 +575,8 @@ def plan_fills(series: Sequence[Tuple[str, float]], *, venue_class: str,
                why_no_inputs: str = "",
                inputs: Sequence[Tuple[str, str]] = (),
                session_day: Optional[Mapping[str, object]] = None,
-               bounded: bool = False) -> FillPlan:
+               bounded: bool = False,
+               closure: Optional[Mapping[str, tuple]] = None) -> FillPlan:
     """The judge's fills for one series, bar by bar (R-CL476-1).
 
     SESSION: a decision on bar j-1 executes at bar j's OPEN, ``opens[date]``,
@@ -507,6 +603,16 @@ def plan_fills(series: Sequence[Tuple[str, float]], *, venue_class: str,
     `bounded` (R-CL517-2): `latency_s` is the venue's DECLARED bound, not a
     measurement, and the plan's target is CLOSE_PLUS_BOUND, so every record
     names what its fills stood on.
+
+    `closure` (R-CL521-2 and R-CL521-3, Hussain, ledger addenda 1064 and 1065)
+    maps a bar's stamp to (its session's close, the next session's open), only
+    where the market really closes, and {} for a venue that never does
+    (`intraday_session.session_closures`). Given, on a SUB-DAY bar: a delay
+    longer than the bar fills at the first close of the SAME series at or after
+    the decision's close plus the delay, from the series alone, so no finer bar
+    is needed; a delay running past the session's close is held (`retimed`).
+    Not given, and for a daily bar, nothing changes. Those plans carry the late
+    columns and `FillPlan.retimed` turns a rule's path into its fills.
     """
     closes = [c for _, c in series]
     dates = [d for d, _ in series]
@@ -514,17 +620,21 @@ def plan_fills(series: Sequence[Tuple[str, float]], *, venue_class: str,
     target = NEXT_OPEN if venue_class == SESSION else CLOSE_PLUS_LATENCY
     if venue_class not in (SESSION, CONTINUOUS):
         raise FillConventionUndefined(f"venue class {venue_class!r}")
+    if LATE_FILL_POLICY not in LATE_FILL_POLICIES:
+        raise FillConventionUndefined(f"LATE_FILL_POLICY {LATE_FILL_POLICY!r}")
+    late = (closure if interval != "1d" and LATE_FILL_POLICY == "same_series"
+            else None)
     common = dict(venue_class=venue_class, target=target,
                   latency_s=latency_s, latency_basis=latency_basis,
                   inputs=tuple(inputs))
     if venue_class == SESSION:
         if interval != "1d":
-            if (latency_s is None or not close_utc or not fine
-                    or not session_day):
+            if (latency_s is None or not close_utc or not session_day
+                    or not (fine or late is not None)):
                 return next_close_plan(closes, reason=INTRADAY_SESSION, **common)
             common["target"] = CLOSE_PLUS_BOUND if bounded else CLOSE_PLUS_LATENCY
-            return _latency_plan(series, close_utc, fine, latency_s, common,
-                                 session_day=session_day)
+            return _latency_plan(series, close_utc, fine or (), latency_s, common,
+                                 session_day=session_day, late=late)
         if not opens:
             return next_close_plan(closes, reason=why_no_inputs or NO_OPEN,
                                    **common)
@@ -547,22 +657,75 @@ def plan_fills(series: Sequence[Tuple[str, float]], *, venue_class: str,
     if latency_s is None:
         return next_close_plan(closes, reason=why_no_inputs or NO_LATENCY,
                                **common)
-    if not close_utc or not fine:
+    if not close_utc or not (fine or late is not None):
         return next_close_plan(closes, reason=why_no_inputs or NO_FINE,
                                **common)
-    return _latency_plan(series, close_utc, fine, latency_s, common)
+    return _latency_plan(series, close_utc, fine or (), latency_s, common,
+                         late=late)
+
+
+def session_closures(clock, close_at, *, reach_days=14):
+    """R-CL521-3: for each bar, (the close of the session it lies in, the next
+    session's open), only where the market really closes after it. Contiguous
+    trading days are one session (fx runs 17:00 to 17:00 from Monday to Friday,
+    so only Friday's close is a closure). A 24-hour UTC venue has none; a bar
+    outside every session, or a venue with no clock, is not named. Read by the
+    paper twin (`scripts/t1_paper_run.py`) and the judge
+    (`scripts/loop_background.py`), so the two hold the same decisions."""
+    if clock.kind is None or clock.venue == "utc_day":
+        return {}
+    one = _dt.timedelta(days=1)
+    by_day, out = {}, {}
+    for d, t in close_at.items():
+        day = clock.day_of(t)
+        if day is None:
+            continue
+        if day not in by_day:
+            close, cur, nxt = clock.bounds(day)[1], day, None
+            for _ in range(reach_days):
+                cur = cur + one
+                b = clock.bounds(cur)
+                if b is None:
+                    continue
+                if b[0] <= close:
+                    close = b[1]
+                    continue
+                nxt = b[0]
+                break
+            by_day[day] = (close, nxt)
+        out[d] = by_day[day]
+    return out
+
+
+def _first_close_at(times: Sequence, after: int, due: _dt.datetime) -> Optional[int]:
+    """The first bar after `after` whose close instant is at or after `due`."""
+    for f in range(after + 1, len(times)):
+        if times[f] is not None and times[f] >= due:
+            return f
+    return None
 
 
 def _latency_plan(series, close_utc, fine, latency_s, common, *,
-                  session_day: Optional[Mapping[str, object]] = None) -> FillPlan:
+                  session_day: Optional[Mapping[str, object]] = None,
+                  late: Optional[Mapping[str, tuple]] = None) -> FillPlan:
     """A decision on bar j-1 executes at the first fine close at or after its
     close instant plus the delay, provided that fine close lies inside bar j;
-    with `session_day`, only where bars j-1 and j share a trading day."""
+    with `session_day`, only where bars j-1 and j share a trading day.
+
+    With `late` (R-CL521-2/3; see `plan_fills`), a decision whose delay ends
+    past bar j fills at the first close of this series at or after it, and one
+    whose delay ends past its session's close is marked to be held. A MISSING
+    fine bar inside bar j is a data gap, not a long delay, and stays NO_FINE."""
     closes = [c for _, c in series]
     dates = [d for d, _ in series]
     n = len(series)
     lat = _dt.timedelta(seconds=float(latency_s))
     inner, ex, why = [None], [False], [""]
+    times = [close_utc.get(d) for d in dates]
+    fill_bar: List[Optional[int]] = list(range(1, n)) + [None]
+    past = [False] * n
+    sess: List[Optional[str]] = [None] * n
+    late_fills = set()
     k = 0
     for j in range(1, n):
         t0, t1 = close_utc.get(dates[j - 1]), close_utc.get(dates[j])
@@ -571,6 +734,25 @@ def _latency_plan(series, close_utc, fine, latency_s, common, *,
             ex.append(False)
             why.append(NO_CLOCK)
             continue
+        if late is not None:
+            due = t0 + lat
+            shut = late.get(dates[j - 1])
+            f = _first_close_at(times, j - 1, due) if due > t1 else j
+            over = shut is not None and (
+                due > shut[0] or (f is not None and times[f] > shut[0]))
+            if over or due > t1:
+                if over:
+                    past[j - 1] = True
+                    sess[j - 1] = shut[0].strftime("%Y-%m-%dT%H:%M:%SZ")
+                    f = (None if shut[1] is None
+                         else _first_close_at(times, j - 1, shut[1] + lat))
+                fill_bar[j - 1] = f
+                if f is not None:
+                    late_fills.add(f)
+                inner.append(closes[j])
+                ex.append(True)
+                why.append("")
+                continue
         if session_day is not None:
             d0, d1 = session_day.get(dates[j - 1]), session_day.get(dates[j])
             if d0 is None or d1 is None or d0 != d1:
@@ -589,6 +771,13 @@ def _latency_plan(series, close_utc, fine, latency_s, common, *,
             inner.append(closes[j])
             ex.append(False)
             why.append(NO_FINE)
+    if any(past) or any(f is None or f != i + 1
+                        for i, f in enumerate(fill_bar[:-1])):
+        for f in late_fills:
+            if f < len(inner) and ex[f] and inner[f] != closes[f]:
+                inner[f], ex[f], why[f] = closes[f], False, LATE_SAME_BAR
+        common = dict(common, fill_bar=tuple(fill_bar), past_close=tuple(past),
+                      session_close=tuple(sess))
     return FillPlan(inner=tuple(inner), executable=tuple(ex),
                     reasons=tuple(why), **common)
 
@@ -664,8 +853,10 @@ class DelayBound:
 #:     minute is the coarsest bar any fill here is priced from.
 #: Consequence, measured and recorded (research/R-CL517-intraday-horizon.md):
 #: a bound of an hour is longer than a 15m or a 1h bar, so no finer bar lies
-#: inside the next bar and those decisions fall back to the next close
-#: (NO_FINE) by the ruling's own clause; on 4h and 8h bars it prices.
+#: inside the next bar ~~and those decisions fall back to the next close
+#: (NO_FINE) by the ruling's own clause~~ (struck 2026-11-06: R-CL521-2, addendum
+#: 1064, prices them at the first close of the same series at or after the
+#: bound; `plan_fills`); on 4h and 8h bars it prices.
 DELAY_BOUNDS = {
     "ibkr": DelayBound(3660.0, "2026-11-03",
                        "the live loop's measured poll interval 3,600 s plus an "
@@ -1007,6 +1198,7 @@ def judged_record(series: Sequence, rule: Callable, params: Mapping,
     closes = [c for _, c in series]
     pos = positions_for(rule, series, params, warmup)
     same = convention_returns(series, pos, closes, cost, warmup)
+    held = plan.retimed(pos) if plan is not None else None
     twin = executable_returns(
         series, pos, next_close_plan(closes, venue_class=SESSION,
                                      target=NEXT_CLOSE, reason="the twin"),
@@ -1019,7 +1211,8 @@ def judged_record(series: Sequence, rule: Callable, params: Mapping,
         rec["plan"] = {"convention": SAME_CLOSE, "reason": NOT_PLANNED}
     else:
         judged = plan.convention()
-        dated = {judged: executable_returns(series, pos, plan, cost, warmup),
+        dated = {judged: executable_returns(series, held.positions, plan, cost,
+                                            warmup),
                  SAME_CLOSE: same}
         if judged != NEXT_CLOSE:
             dated[NEXT_CLOSE] = twin
@@ -1034,6 +1227,16 @@ def judged_record(series: Sequence, rule: Callable, params: Mapping,
                            "twin's own fill: judge and twin read the same "
                            "returns")
         rec["plan"] = plan.as_record([d for d, _ in series], holdout_from)
+        if plan.fill_bar:
+            # R-CL521-3 (ii) and (iii): the count over the whole series and,
+            # for the verdict's own window, each entry with its three instants
+            rec["plan"]["unfillable_entries"] = len(held.refused)
+            rec["plan"]["carried_exits"] = len(held.carried)
+            rec["plan"]["fills_moved_one_close"] = held.moved
+            rec["plan"]["unfillable_in_holdout"] = [
+                {"decision_bar": series[k][0], "delay_s": plan.latency_s,
+                 "session_close_utc": plan.session_close[k]}
+                for k in held.refused if series[k][0] >= holdout_from]
     rec["engines"] = {e.name: {"convention": e.convention, "source": e.source}
                       for e in ENGINES.values()}
     rec["live_by_venue_class"] = dict(LIVE_BY_VENUE_CLASS)

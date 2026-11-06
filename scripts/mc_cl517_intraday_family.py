@@ -581,8 +581,12 @@ def i5_plan(plant, seed):
     m = _minute_world(days, rng, drift=0.0)
     s = _clock_15m(m)
     plan = _plan_for("SPY.US", s, m, 60.0)
-    boundary = sum(1 for r in plan.reasons if r == fc.SESSION_BOUNDARY)
-    other = {r for r in plan.reasons[1:] if r and r != fc.SESSION_BOUNDARY}
+    # ~~boundary = sum(1 for r in plan.reasons if r == fc.SESSION_BOUNDARY)~~
+    # struck 2026-11-06, CL-521: R-CL521-3 (Hussain, ledger addendum 1065) retires
+    # that fallback, so a decision at the session's end is marked held instead.
+    # The check is re-pointed to the ruling: still one per session boundary.
+    boundary = sum(plan.past_close)
+    other = {r for r in plan.reasons[1:] if r}
     nolat_s = fc.plan_fills(s, venue_class=fc.SESSION, interval="15m")
     nolat_c = fc.plan_fills(s, venue_class=fc.CONTINUOUS, interval="15m")
     saved = dict(isn.CLOSE_AFTER_STAMP["eodhd"])
@@ -593,7 +597,7 @@ def i5_plan(plant, seed):
         four_ok = cu["2026-10-05 07:00"] == _dt.datetime(2026, 10, 5, 8, 0, tzinfo=UTC)
     finally:
         isn.CLOSE_AFTER_STAMP["eodhd"].update(saved)
-    ok = (boundary == len(days) - 1 and not other and plan.n_executable == len(s) - 1 - boundary
+    ok = (boundary == len(days) - 1 and not other and plan.n_executable == len(s) - 1
           and set(nolat_s.reasons[1:]) == {fc.INTRADAY_SESSION}
           and set(nolat_c.reasons[1:]) == {fc.NO_LATENCY} and four_ok)
     return ok, {"bars": len(s), "days": len(days), "executable": plan.n_executable,
@@ -804,7 +808,12 @@ def i9_bound(plant, seed):
             fc.DELAY_BOUNDS["ibkr"] = fc.DelayBound(900.0, "plant", "under the poll")
         four_ok = p4.target == fc.CLOSE_PLUS_BOUND and p4.n_executable > 0
         r15 = set(p15.reasons[1:])
-        fifteen_ok = p15.n_executable == 0 and r15 <= {fc.NO_FINE, fc.SESSION_BOUNDARY}
+        # ~~fifteen_ok = p15.n_executable == 0 and r15 <= {fc.NO_FINE, fc.SESSION_BOUNDARY}~~
+        # struck 2026-11-06, CL-521: that clause pinned the fallback R-CL521-2
+        # (Hussain, ledger addendum 1064) retires, and it is re-pointed to the
+        # ruling, never to a build's convenience: a 15m decision under an hour's
+        # bound now fills at the same series' close, carried by the late column.
+        fifteen_ok = bool(p15.fill_bar) and p15.n_executable > 0 and r15 <= {"", fc.NO_FINE}
         revert_ok = (p4r.n_executable == 0 and p4r.inner == p4n.inner
                      and p4r.executable == p4n.executable
                      and p4r.reasons == p4n.reasons)

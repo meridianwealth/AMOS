@@ -1542,6 +1542,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-566": "K01",
     # a gate absent at a fold's base read as the fold's own (F118)
     "CL-567": "K05",
+    # a ruled rule's stated ground fails outside the case it was measured on
+    "CL-568": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

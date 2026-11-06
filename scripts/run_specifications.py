@@ -1727,7 +1727,9 @@ def single_returns(per, family, params, cost, fills=None) -> list:
         for i in range(WARMUP, len(s)):
             pos = fn(s, i, params, pos)
             seq[i] = pos
-        positions[t] = seq
+        # R-CL521-2/3: a decision that fills later than its next bar, or not at
+        # all, is carried to where it fills (no plan it does not touch moves)
+        positions[t] = fills[t].retimed(seq).positions if fills and t in fills else seq
     out = []
     for i in range(WARMUP, n_bars):
         day, k = 0.0, 0
@@ -1949,7 +1951,7 @@ def dated_single(per, ticker, family, params, cost):
             if WARMUP + j < len(s)}
 
 
-def trades_for(per, ticker, family, params, cost, fill_path=None):
+def trades_for(per, ticker, family, params, cost, fill_path=None, plan=None):
     """A closed-trade ledger for ONE instrument, for `evaluate_kill_criteria`.
 
     **WHY BUILD A LEDGER INSTEAD OF COMPUTING KC2 AND KC3 FROM THE RETURNS.**
@@ -1978,6 +1980,10 @@ def trades_for(per, ticker, family, params, cost, fill_path=None):
     the series' own closes; the path ends at its last priced fill (a
     trailing None is a decision not yet executable), and an open position is
     closed there. Without it, the closes, unchanged.
+
+    `plan` (R-CL521-2/3) is the plan that path came from: a decision that fills
+    later than its next bar opens or closes its trade where it fills, and an
+    entry R-CL521-3 did not take makes no trade.
     """
     s = per[ticker]
     fn = SINGLE[family]
@@ -1989,9 +1995,16 @@ def trades_for(per, ticker, family, params, cost, fill_path=None):
         if len(px) > len(s) or any(p is None or p <= 0 for p in px):
             raise ValueError("trades_for: a fill path must be priced on every "
                              "decision it covers and no longer than the series")
+    decided = None
+    if plan is not None and plan.fill_bar:
+        walk, seq = 0, {}
+        for i in range(WARMUP, len(s)):
+            walk = fn(s, i, params, walk)
+            seq[i] = walk
+        decided = plan.retimed(seq).positions
     pos, trades, entry = 0, [], None
     for i in range(WARMUP, len(px)):
-        nxt = fn(s, i, params, pos)
+        nxt = decided.get(i, 0) if decided is not None else fn(s, i, params, pos)
         if nxt and not pos:
             entry = i
         elif pos and not nxt and entry is not None:

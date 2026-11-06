@@ -91852,6 +91852,20 @@ LEFTOVERS: the release's own suite run is now redundant to the gate — `LIMIT �
 RULINGS: CL-425 (suite half) RULED by Hussain, *"yes"* (the gate's suite runs in the history-carrying twin export; the adoptable release stays non-git); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line); CLAUDE.md (dated note on the CL-244 pointer, to follow with the build).
 
+## Addendum 957 — F35 R-CL413-1 RATIFIED by Hussain: a WHOLE ruling sentence is read as a ruling on its own id even when another sentence of the same RULINGS segment says something is self-resolved, provisional or owed; an id-less qualifier still refuses the segment; the reading binds only its own quote (session amos-assistant presenting prod-e0's provisional; 2026-10-28)
+
+**What was presented.** R-CL413-1, self-resolved and break-tested by prod-e0 under addendum 948 (build e8f48334, `ruling_record.whole_reading` and its three consumers; F35 CLOSED this day at ae5ddc7a). The reading: a whole ruling sentence rules its own id; the other sentences' ids are never read; a qualifier naming no id ("The second half is still owed.") refuses the whole segment; the reading binds only its own quote, never the addendum's first quote (CL-384's fallback, F111, unruled, untouched). Harm: 10 of 156 ruled segments refused by the old whole-segment reading; measured, 0 rows waited on the sitting and none could authorise an adopt, so the harm was prospective. Options: (1) as built; (2) keep the whole-segment refusal; (3) the naive sentence fix, which would read R-F21-2..6 and R-F91-8 (provisionals) and CL-342 (unruled) as ruled, and CL-15 inside R-CL-15. Break test: gate `scripts/mc_cl413_partial_scope.py` GREEN 8 of 8 on seeds 20261028, 413 and fresh 271028 with byte-identical reruns, five plants each RED; of five arms the only one admitting zero false ids (IDSEG 5,400, CLAUSE 13,200, no-guard 5,400; OLD refuses 4,200 held-out positives); on the ledger it newly admits exactly the 7 hand-labelled readings, is monotone on all 146 previously accepted, leaves open-row contradictions unchanged, and moves no ruling's addendum or quote (R-F21-1 stays 775's). Known gap, fail-closed: a partial word inside the ruled sentence itself still refuses (850's "replay owed", 722). Recommendation: (1).
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** R-CL413-1 RATIFIED as built; no code change. The register, the sitting and the adopt authority read rulings through `whole_reading`; CL-384's first-quote fallback remains F111's open question.
+
+LEFTOVERS: a partial word inside the ruled sentence itself still refuses the segment — `LIMIT — fail-closed by design, so re-word the sentence`
+LEFTOVERS: the addendum-first-quote fallback is untouched — `CL-384`
+
+RULINGS: R-CL413-1 RATIFIED by Hussain, *"yes"* (the whole-sentence ruling reading, as built); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
 ## Addendum 958 — F03 `DATA-GATE-GATES-NOTHING`: CL-415 FIXED and folded onto L53 `CR-DATA-GATE` — **a symbol's daily file and its own 1h file are read quarter by quarter as one instrument or two, on LEVELS where both carry the same unit and on the variance ratio of their log ratio where the daily file may be adjusted; the row's class was two classes, the identity half is 22 crypto collisions plus an equity ticker reuse no row had found, and the JPY crosses are the same instrument, rounded** (session adaptive-apex-oneclick-prod-c5; F03 handed by Hussain in session; built and landed 2026-10-28)
 
 **The gap, named before the build (R3).** CL-415: *"nothing refuses or names the pair."* Station 1 judged one file per hunt interval against itself; `series_clock` read the pair UNRELATED and stopped, because a correlation can say "unrelated" and never "a different instrument".
@@ -92032,20 +92046,6 @@ FILES: `scripts/mc_cl430_daily_join.py`, `tests/test_cl430_daily_join.py`, `rese
 - No decision code changed: the pre-registered rule chose the shipped arm.
 
 LEFTOVERS: none beyond this addendum's block — its first line closes with this note, and the other three stand as tagged.
-
-## Addendum 957 — F35 R-CL413-1 RATIFIED by Hussain: a WHOLE ruling sentence is read as a ruling on its own id even when another sentence of the same RULINGS segment says something is self-resolved, provisional or owed; an id-less qualifier still refuses the segment; the reading binds only its own quote (session amos-assistant presenting prod-e0's provisional; 2026-10-28)
-
-**What was presented.** R-CL413-1, self-resolved and break-tested by prod-e0 under addendum 948 (build e8f48334, `ruling_record.whole_reading` and its three consumers; F35 CLOSED this day at ae5ddc7a). The reading: a whole ruling sentence rules its own id; the other sentences' ids are never read; a qualifier naming no id ("The second half is still owed.") refuses the whole segment; the reading binds only its own quote, never the addendum's first quote (CL-384's fallback, F111, unruled, untouched). Harm: 10 of 156 ruled segments refused by the old whole-segment reading; measured, 0 rows waited on the sitting and none could authorise an adopt, so the harm was prospective. Options: (1) as built; (2) keep the whole-segment refusal; (3) the naive sentence fix, which would read R-F21-2..6 and R-F91-8 (provisionals) and CL-342 (unruled) as ruled, and CL-15 inside R-CL-15. Break test: gate `scripts/mc_cl413_partial_scope.py` GREEN 8 of 8 on seeds 20261028, 413 and fresh 271028 with byte-identical reruns, five plants each RED; of five arms the only one admitting zero false ids (IDSEG 5,400, CLAUSE 13,200, no-guard 5,400; OLD refuses 4,200 held-out positives); on the ledger it newly admits exactly the 7 hand-labelled readings, is monotone on all 146 previously accepted, leaves open-row contradictions unchanged, and moves no ruling's addendum or quote (R-F21-1 stays 775's). Known gap, fail-closed: a partial word inside the ruled sentence itself still refuses (850's "replay owed", 722). Recommendation: (1).
-
-**His ruling, verbatim:** *"yes"*.
-
-**Reading.** R-CL413-1 RATIFIED as built; no code change. The register, the sitting and the adopt authority read rulings through `whole_reading`; CL-384's first-quote fallback remains F111's open question.
-
-LEFTOVERS: a partial word inside the ruled sentence itself still refuses the segment — `LIMIT — fail-closed by design, so re-word the sentence`
-LEFTOVERS: the addendum-first-quote fallback is untouched — `CL-384`
-
-RULINGS: R-CL413-1 RATIFIED by Hussain, *"yes"* (the whole-sentence ruling reading, as built); none self-resolved.
-FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
 
 ## Addendum 960 — F119 R-F119-1 RATIFIED by Hussain: the assistant session is bound to the integration checkout under the role "assistant" for the governance record only — MILESTONE_LEDGER.md, research/, FIX_DRILL.md, CLAUDE.md — and a commit under that role touching any other path is refused (session amos-assistant presenting prod-2f's provisional; 2026-10-28)
 
@@ -92290,6 +92290,20 @@ LEFTOVERS: the declared decisions are as of run day 2026-10-28 and the gate's I6
 RULINGS: none self-resolved. RAISED for Hussain: BTC-USD's rule now reads P2 on its registered break world 1.0142 (presented, not applied); CL-439 Needs a ruling YES (whether to measure the traded majors' books).
 FILES: adaptive_apex/execution/kappa_estimate.py; adaptive_apex/research/cell_cost.py; adaptive_apex/prospecting/cost_coverage.py; adaptive_apex/execution/venue_fee_measure.py; tests/test_cl433_walk_charge.py; scripts/mc_cl216_cost_notional_basis.py; scripts/mc_f10_cost_knowledge_and_bounds.py; tests/test_f10_cost_knowledge_and_bounds.py; artifacts/cl433_btc_break_world_registration_2026-10-28.md; research/R-CL433-per-pair-walk-charge.md; adaptive_apex/governance/id_registry.py; tests/test_one_register.py; adaptive_apex/health/benchmark.py; tools/fold_clusters.py; MILESTONE_LEDGER.md (this addendum); vault 05-build/open-items.md
 
+## Addendum 970 — F10 CL-439 RULED by Hussain: the per-instrument book measurer extends to the three traded Kraken majors, READ-ONLY, publishing each read as EVIDENCE and charging from a major's own book only once a second read agrees (G32's two-read rule); BTC's break-world P2 reading is noted and the charge stays P3 as ruled (session amos-assistant presenting prod-e0's question; 2026-10-28)
+
+**What was presented.** CL-439 (F10, logged by prod-e0 in its CL-433 build, addendum 969): the kappa collector measures BTC, ETH and SOL, but `scripts/measure_per_instrument_cost.py` reads books only for the prospecting targets, all minors, so the per-pair charge ruled under 965 and its dated note reaches no live instrument — 0 of 133 live charges moved; BTC is charged its registry schedule (180.00 bps all-in at USD 5,000), ETH and SOL the matched interim 193.66 bps, a median of 105 minors' figures, about 30 bps above their own fee plus spread, in the conservative direction. Options: (1) extend the measurer to the three majors and charge from their own books at once (a ~30 bps drop for ETH and SOL, permissive, on one read); (2) leave it; (3) extend the measurer, publish the reads as evidence only, and charge from them once a second read agrees, then (1) on the agreeing read. Break test: none — no major's book has been measured, which is the finding; (3) is the measurement and cannot move a decision on its own. Known gap: BTC stays registry-priced under every option. Also presented and settled as moot: BTC's rule reads P2 on its registered break world 1.0142 (54 of 54, 27 of 27, worst keep 0.9563; prediction fixed beforehand in `artifacts/cl433_btc_break_world_registration_2026-10-28.md`); prod-e0 recommends keeping P3 while BTC is registry-priced. Recommendation: (3).
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** CL-439 RULED, option (3): under F10, the measurer's targets gain BTC-USD, ETH-USD and SOL-USD; each read is published to the measured-block record as EVIDENCE with its date and never charged until a second read on a later day agrees within the record's own band, at which point the instrument's charge becomes its own touch plus the ruled walk share (P3 for BTC and ETH, P1 for SOL per 965's note) by the registry's schedule precedence (a registered schedule still outranks a measured block, so BTC stays registry-priced). The first charging read comes back to the assistant as a line in the hand-off, not as a new ruling. BTC's P2 reading stands on the record and moves nothing: the charge is P3 as ruled until a BTC touch block exists.
+
+LEFTOVERS: no major's book is measured yet, so the ruling's first effect is a measurement, not a charge — `LIMIT — the second agreeing read is the trigger`
+LEFTOVERS: BTC stays registry-priced whatever the measurement reads — `LIMIT — a registered schedule outranks a measured block by the registry's rule`
+
+RULINGS: CL-439 RULED by Hussain, *"yes"* (measure the majors' books read-only, publish as evidence, charge only once a second read agrees); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
 ## Addendum 971 — F91 `SESSION-ACCOUNTABILITY`: CL-437 FIXED and folded onto `L72 CR-SESSION-ACCOUNTABILITY` — **a claim on a proven append-only record is recorded, never exclusive, so a session holding the ledger no longer makes a peer's claim wait or refuses its addendum commit** (session adaptive-apex-oneclick-prod-18; 2026-10-28)
 
 **The hand.** CL-437 was logged through the door by amos-assistant (repo 2d321d64, vault 0136950) and inherited F91's assignment. Hussain's word, relayed verbatim by amos-assistant: "yes", to "prod-18 builds CL-437 under F91 now?".
@@ -92353,20 +92367,6 @@ SUITE: `tests/test_wave_claims.py`, `tests/test_commit_guard.py`, `tests/test_co
 FILES: `adaptive_apex/governance/fold_claims.py`, `tests/test_cl437_append_record_claims.py`, `research/R-CL437-append-record-claims.md`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`; vault `05-build/open-items.md` (the CL-437 row, and the CL-441 row).
 
 *Dated note 2026-10-28 (prod-18), the after-suite this addendum promised.* Full suite at HEAD ddd605d1, in the live tree with peers committing (parallel `-n 8`), with this addendum's fold (858873fe) landed: **10,977 collected, 10,965 passed, 4 failed, 8 skipped**. None of the four is this fold's. `test_r24_proposal_legs` is the note count at 10 (addendum 947's LEFTOVERS; R-CL437 conforms). `test_health_nightly_smoke` is its timeout under load. `test_creation_reads_cost_block`'s DEARER case passes run alone. `test_health_loop_stages`'s live case reads `runs.jsonl` as ambiguous: two stores share the name, the backup's under the governance data folder and the run room's. Neither store is this fold's.
-
-## Addendum 970 — F10 CL-439 RULED by Hussain: the per-instrument book measurer extends to the three traded Kraken majors, READ-ONLY, publishing each read as EVIDENCE and charging from a major's own book only once a second read agrees (G32's two-read rule); BTC's break-world P2 reading is noted and the charge stays P3 as ruled (session amos-assistant presenting prod-e0's question; 2026-10-28)
-
-**What was presented.** CL-439 (F10, logged by prod-e0 in its CL-433 build, addendum 969): the kappa collector measures BTC, ETH and SOL, but `scripts/measure_per_instrument_cost.py` reads books only for the prospecting targets, all minors, so the per-pair charge ruled under 965 and its dated note reaches no live instrument — 0 of 133 live charges moved; BTC is charged its registry schedule (180.00 bps all-in at USD 5,000), ETH and SOL the matched interim 193.66 bps, a median of 105 minors' figures, about 30 bps above their own fee plus spread, in the conservative direction. Options: (1) extend the measurer to the three majors and charge from their own books at once (a ~30 bps drop for ETH and SOL, permissive, on one read); (2) leave it; (3) extend the measurer, publish the reads as evidence only, and charge from them once a second read agrees, then (1) on the agreeing read. Break test: none — no major's book has been measured, which is the finding; (3) is the measurement and cannot move a decision on its own. Known gap: BTC stays registry-priced under every option. Also presented and settled as moot: BTC's rule reads P2 on its registered break world 1.0142 (54 of 54, 27 of 27, worst keep 0.9563; prediction fixed beforehand in `artifacts/cl433_btc_break_world_registration_2026-10-28.md`); prod-e0 recommends keeping P3 while BTC is registry-priced. Recommendation: (3).
-
-**His ruling, verbatim:** *"yes"*.
-
-**Reading.** CL-439 RULED, option (3): under F10, the measurer's targets gain BTC-USD, ETH-USD and SOL-USD; each read is published to the measured-block record as EVIDENCE with its date and never charged until a second read on a later day agrees within the record's own band, at which point the instrument's charge becomes its own touch plus the ruled walk share (P3 for BTC and ETH, P1 for SOL per 965's note) by the registry's schedule precedence (a registered schedule still outranks a measured block, so BTC stays registry-priced). The first charging read comes back to the assistant as a line in the hand-off, not as a new ruling. BTC's P2 reading stands on the record and moves nothing: the charge is P3 as ruled until a BTC touch block exists.
-
-LEFTOVERS: no major's book is measured yet, so the ruling's first effect is a measurement, not a charge — `LIMIT — the second agreeing read is the trigger`
-LEFTOVERS: BTC stays registry-priced whatever the measurement reads — `LIMIT — a registered schedule outranks a measured block by the registry's rule`
-
-RULINGS: CL-439 RULED by Hussain, *"yes"* (measure the majors' books read-only, publish as evidence, charge only once a second read agrees); none self-resolved.
-FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
 
 ## Addendum 973 — F104 INSTALLED by Hussain's own acts: the first backup copy to D: with its restore drill (OK, 1,648 files, no push), the scheduled task "AMOS Nightly Backup" registered (05:30, PT3H, S4U), and CL-434 (A) done, the health nightly's ExecutionTimeLimit raised to PT3H (session amos-assistant, recording the operator's acts; 2026-10-28)
 
@@ -92565,6 +92565,55 @@ SUITE: the checks a new health question meets (`tests/test_health_detector_chang
 
 FILES: `adaptive_apex/health/nightly_task.py`, `tests/test_nightly_task.py`, `research/R-CL434-nightly-task-result.md`, `scripts/run_health_checker.py`, `scripts/run_health_watcher.py`, `adaptive_apex/health/full_assurance.py`, `adaptive_apex/health/detector_changes.py`, `amos_health_checker_v10.yaml`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`; vault `05-build/open-items.md` (the L91 row and CL-434's Status cell).
 
+## Addendum 977 — F02 CL-435: g4 holds a held-book member's quarter that the IDENTITY reader calls another instrument, even where the clock reader calls it pairable — **CL-435 FIXED and folded onto L39 `CR-GATES-CAN-FAIL`; the three gates that timed out at F02's close are measured, two budgeted under CL-423's rule and the third (this session's own) made cheaper instead** (session adaptive-apex-oneclick-prod-49; both handed by Hussain, "yes" to "prod-49 builds CL-435 under F02?" and "yes" to "prod-49 measures the three timing-out gates and declares their budgets at twice measured runtime under CL-423's rule?", each relayed by amos-assistant; 2026-10-28)
+
+**The gap (R3, named before the build).** `g4_clock.member_clocks` read `series_clock.reading_for` alone. That reader decides a quarter by CORRELATION, so it calls a quarter pairable wherever the daily file co-moves with the 1h file, even when the daily file is another instrument there. CL-435 measured 17 such quarters on 10 symbols (prod-c5).
+- What the system did in its absence: g4 paired those returns as the member.
+- What this does that a check would not require:
+  - it also holds the first date after each contradicted run, whose return starts from the other instrument's close (the gap rule protects only the intraday windows);
+  - it names each held quarter on the member's record;
+  - it leaves a CANDIDATE's clock alone, because its series is the judged one, seam repair included, and station 1 records its identity.
+
+**Built (7eaab0dc):**
+- `adaptive_apex/research/g4_clock.py`: `identity_holds`, `clock_one(identity=...)` and `member_clocks`, which loads `sibling_identity.reading_for` lazily. A reader that raises or cannot load leaves the member unmeasured, named.
+- `tests/test_cl435_g4_identity.py`: 8 tests on planted readers, the three real shapes each against its unplanted twin. Break-tested: with `identity_holds` disabled, 5 fail. The 3 that pass are the failure-mode tests.
+- `scripts/mc_cl409_g4_intraday.py`: P-silent's wrapper forwards the new keyword. It reads GREEN on 3 seeds with every plant firing.
+- `research/R-CL435-g4-identity-hold.md`, which conforms to R24.
+
+**Measured through the real readers on the cache:**
+- COHR.US: paired 1253 -> 1063, held 190 (2021Q2, 2021Q4, 2022Q1);
+- UNI-USD.CC: 274 -> 0, unmeasured and named (2024Q3..2025Q1);
+- CYBER-USD.CC: 364 -> 0 (2024Q2, 2024Q3, 2025Q1, 2026Q2).
+- **Live leg:** the 6-member held book has 0 members and 0 dates newly held, as the row predicted.
+
+**Gate budgets (ec2b6668), under CL-423's rule (ledger addendum 950).** Measured with no limit, four workers, in the release gate's hermetic estate copy at 225bed62. All three read GREEN, so none becomes a fault row.
+- `scripts/mc_cl242_sitting_reach.py`: 1021.4 s, budget 2043 s.
+- `scripts/mc_f56_done_credit.py`: 1898.0 s, budget 3796 s.
+- `scripts/mc_cl430_daily_join.py`: 916.2 s. It takes a cheaper default run instead of a budget.
+  - Its VERDICT never read the M1 census (204 s) or the live leg. Its legs (I1, I2, the twin, determinism, the plants) now run at the registered seeds on 20 worlds each.
+  - `--evidence` is the registered decision run, unchanged, and only it writes records.
+  - Measured 298 s, GREEN.
+- `tests/test_release_gate_budgets.py`'s pinned count moves from 9 to 11 by a dated note. The criterion is unchanged.
+
+The three RED gates of the same close were re-pointed by prod-e0 (64080cf9, cd3ad9c1, 225bed62). Their cause was e8f48334's ratified reader, not this fold.
+
+**Fold:**
+- vault: CL-435's Status reads ~~OPEN~~ FIXED, folded onto L39;
+- `CL_DISPOSITION` and `FOLDED_CL_IDS` gain "435";
+- `UNFOLDED_CL_BASELINE` moves from 49 to 48, MEASURED with `tools/ratchet_pin.py` at vault 5293739 in a scratch clone of plain HEAD 436e28de plus these lines (left CL-435, arrived none). prod-e0's F10 fold landed first by agreement, and `tests/test_one_register.py` reads 19/19 there.
+
+RULINGS: none asked and none self-resolved. Both acts were ruled by Hussain in session ("yes", twice, relayed by amos-assistant).
+
+LEFTOVERS:
+- the identity reader reads the RAW daily file, so a seam-repaired member (CL-308's shape) could be held in quarters its repair fixed — `LIMIT — no such member in today's held book and the verdict is CL-415's own scope`
+- the release gate re-checks mc_cl430 on 20 worlds a seed, not 100 — `LIMIT — the 100-world registered evidence is the --evidence run and its records stand beside the prereg`
+- tests/test_health_loop_stages.py::test_live_the_three_loops_derive_and_read_each_other fails on live state: runs_projection reads two runs.jsonl stores, one under data/governance/backup created 19:33 today by another writer — `LIMIT — not in this fold's diff and routed to amos-assistant for its owner`
+
+SUITE: no full-suite run. Targeted, 132 collected, 132 passed: the release-gate and budget files plus the g4 and identity files (91 / 91 before this build). Census files, 153 collected, 151 passed. The 2 failures are the pre-existing R24 ratchet (10 notes, none of them this fold's) and the live loop-stages test above.
+
+FILES: `adaptive_apex/research/g4_clock.py`, `tests/test_cl435_g4_identity.py`, `research/R-CL435-g4-identity-hold.md`, `scripts/mc_cl409_g4_intraday.py`, `scripts/mc_cl430_daily_join.py`, `tests/test_cl430_daily_join.py`, `adaptive_apex/governance/release_gates.py`, `tests/test_release_gate_budgets.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `MILESTONE_LEDGER.md` (this addendum)
+
+
 ## Addendum 978 — F10 `LOOP-COST-INPUT`: CL-439, CL-442 and CL-443 FIXED and folded onto `L67 CR-COST-KNOWLEDGE-AND-BOUNDS` — **the traded majors' own Kraken books are measured read-only, a read is EVIDENCE until a read on a LATER day agrees within the record's own band, a standing loop takes that later read, and the F10 cost-input gate now reads as of its own date** (session adaptive-apex-oneclick-prod-e0; CL-439 RULED by Hussain in addendum 970, option 3, "yes", relayed by amos-assistant; CL-442 and CL-443 logged by this session into F10 and fixed under the leftovers rule; 2026-10-28)
 
 **What was ruled.** Addendum 970, option (3), "yes": extend `scripts/measure_per_instrument_cost.py` to BTC-USD, ETH-USD and SOL-USD, read-only. Publish each read as evidence, never charged until a second read on a later day agrees within the record's own band. Then the charge is the instrument's own touch plus the ruled walk share (P3 for BTC-USD and ETH-USD, P1 for SOL-USD). The registry still outranks a measured block, so BTC-USD stays registry-priced. The first charging read comes back as a hand-off line, not a new ruling.
@@ -92632,54 +92681,6 @@ SUITE: no full-suite run. Targeted runs:
 - the F10 gate's pins and the census tests: 86 + 87 passed.
 
 FILES: `adaptive_apex/prospecting/cost_coverage.py`, `scripts/measure_per_instrument_cost.py`, `scripts/loop_background.py`, `scripts/daemon_manager.py`, `scripts/mc_f10_cost_input.py`, `tests/test_cl439_major_second_read.py`, `tests/test_release_rows.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `MILESTONE_LEDGER.md` (this addendum)
-
-## Addendum 977 — F02 CL-435: g4 holds a held-book member's quarter that the IDENTITY reader calls another instrument, even where the clock reader calls it pairable — **CL-435 FIXED and folded onto L39 `CR-GATES-CAN-FAIL`; the three gates that timed out at F02's close are measured, two budgeted under CL-423's rule and the third (this session's own) made cheaper instead** (session adaptive-apex-oneclick-prod-49; both handed by Hussain, "yes" to "prod-49 builds CL-435 under F02?" and "yes" to "prod-49 measures the three timing-out gates and declares their budgets at twice measured runtime under CL-423's rule?", each relayed by amos-assistant; 2026-10-28)
-
-**The gap (R3, named before the build).** `g4_clock.member_clocks` read `series_clock.reading_for` alone. That reader decides a quarter by CORRELATION, so it calls a quarter pairable wherever the daily file co-moves with the 1h file, even when the daily file is another instrument there. CL-435 measured 17 such quarters on 10 symbols (prod-c5).
-- What the system did in its absence: g4 paired those returns as the member.
-- What this does that a check would not require:
-  - it also holds the first date after each contradicted run, whose return starts from the other instrument's close (the gap rule protects only the intraday windows);
-  - it names each held quarter on the member's record;
-  - it leaves a CANDIDATE's clock alone, because its series is the judged one, seam repair included, and station 1 records its identity.
-
-**Built (7eaab0dc):**
-- `adaptive_apex/research/g4_clock.py`: `identity_holds`, `clock_one(identity=...)` and `member_clocks`, which loads `sibling_identity.reading_for` lazily. A reader that raises or cannot load leaves the member unmeasured, named.
-- `tests/test_cl435_g4_identity.py`: 8 tests on planted readers, the three real shapes each against its unplanted twin. Break-tested: with `identity_holds` disabled, 5 fail. The 3 that pass are the failure-mode tests.
-- `scripts/mc_cl409_g4_intraday.py`: P-silent's wrapper forwards the new keyword. It reads GREEN on 3 seeds with every plant firing.
-- `research/R-CL435-g4-identity-hold.md`, which conforms to R24.
-
-**Measured through the real readers on the cache:**
-- COHR.US: paired 1253 -> 1063, held 190 (2021Q2, 2021Q4, 2022Q1);
-- UNI-USD.CC: 274 -> 0, unmeasured and named (2024Q3..2025Q1);
-- CYBER-USD.CC: 364 -> 0 (2024Q2, 2024Q3, 2025Q1, 2026Q2).
-- **Live leg:** the 6-member held book has 0 members and 0 dates newly held, as the row predicted.
-
-**Gate budgets (ec2b6668), under CL-423's rule (ledger addendum 950).** Measured with no limit, four workers, in the release gate's hermetic estate copy at 225bed62. All three read GREEN, so none becomes a fault row.
-- `scripts/mc_cl242_sitting_reach.py`: 1021.4 s, budget 2043 s.
-- `scripts/mc_f56_done_credit.py`: 1898.0 s, budget 3796 s.
-- `scripts/mc_cl430_daily_join.py`: 916.2 s. It takes a cheaper default run instead of a budget.
-  - Its VERDICT never read the M1 census (204 s) or the live leg. Its legs (I1, I2, the twin, determinism, the plants) now run at the registered seeds on 20 worlds each.
-  - `--evidence` is the registered decision run, unchanged, and only it writes records.
-  - Measured 298 s, GREEN.
-- `tests/test_release_gate_budgets.py`'s pinned count moves from 9 to 11 by a dated note. The criterion is unchanged.
-
-The three RED gates of the same close were re-pointed by prod-e0 (64080cf9, cd3ad9c1, 225bed62). Their cause was e8f48334's ratified reader, not this fold.
-
-**Fold:**
-- vault: CL-435's Status reads ~~OPEN~~ FIXED, folded onto L39;
-- `CL_DISPOSITION` and `FOLDED_CL_IDS` gain "435";
-- `UNFOLDED_CL_BASELINE` moves from 49 to 48, MEASURED with `tools/ratchet_pin.py` at vault 5293739 in a scratch clone of plain HEAD 436e28de plus these lines (left CL-435, arrived none). prod-e0's F10 fold landed first by agreement, and `tests/test_one_register.py` reads 19/19 there.
-
-RULINGS: none asked and none self-resolved. Both acts were ruled by Hussain in session ("yes", twice, relayed by amos-assistant).
-
-LEFTOVERS:
-- the identity reader reads the RAW daily file, so a seam-repaired member (CL-308's shape) could be held in quarters its repair fixed — `LIMIT — no such member in today's held book and the verdict is CL-415's own scope`
-- the release gate re-checks mc_cl430 on 20 worlds a seed, not 100 — `LIMIT — the 100-world registered evidence is the --evidence run and its records stand beside the prereg`
-- tests/test_health_loop_stages.py::test_live_the_three_loops_derive_and_read_each_other fails on live state: runs_projection reads two runs.jsonl stores, one under data/governance/backup created 19:33 today by another writer — `LIMIT — not in this fold's diff and routed to amos-assistant for its owner`
-
-SUITE: no full-suite run. Targeted, 132 collected, 132 passed: the release-gate and budget files plus the g4 and identity files (91 / 91 before this build). Census files, 153 collected, 151 passed. The 2 failures are the pre-existing R24 ratchet (10 notes, none of them this fold's) and the live loop-stages test above.
-
-FILES: `adaptive_apex/research/g4_clock.py`, `tests/test_cl435_g4_identity.py`, `research/R-CL435-g4-identity-hold.md`, `scripts/mc_cl409_g4_intraday.py`, `scripts/mc_cl430_daily_join.py`, `tests/test_cl430_daily_join.py`, `adaptive_apex/governance/release_gates.py`, `tests/test_release_gate_budgets.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `MILESTONE_LEDGER.md` (this addendum)
 
 ## Addendum 979 — F118 CL-444 RULED by Hussain: the fold-close check G NAMES a gate RED under a RATIFIED ruling by that ruling's id and does not block, held by a declared, dated list of (gate, ruling id); a self-resolved provisional or no ruling still blocks (session amos-assistant presenting prod-c5's question; 2026-10-28)
 
@@ -93892,7 +93893,6 @@ RULINGS: CL-475 RULED by Hussain, *"yes"* (option a, R-CL475-1: a daily budget a
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
 
 *Dated correction, 2026-11-02 (session amos-assistant, same day, on prod-2f's own correction):* the illustrative figure "about 550 family cells a day on today's counts" in this addendum's title and text is STALE: it is the R-A gate's measured table of 2026-09-17 (crypto@1d 424 + fx@1d 60 + equity@1d 83 = 567 at 16 families). The same ruled arithmetic (instruments x effects x 1 bar a day / the 21-bar floor) over the LIVE arm table in the loop's newest plan (tick 289, 2026-11-02) reads about 1,337 cells a day: equity@1d 563 instruments 589.8, crypto@1d 556 instruments 582.5, forex@1d 157 instruments 164.5, each at the loop's 22 effects; the equity universe grew from 109 to 563 names after September. The ruled FORMULA, the per-DAY enforcement, the waste-first order and the first-plant condition are unchanged, and the figure is restated on the loop's record each day by the ruling's own words, so no number is pinned here. Today's self-measured per-sweep budget is 224 at about 2 sweeps a day, for comparison. Put in front of Hussain the same day; a lower figure is option (b) with its own basis, not taken unless he says so.
-
 ## Addendum 1026 — F15 CL-481 RULED by Hussain, option (A): the 34 hold-premium passes admitted to paper on 2026-10-29, before the point-in-time selection rule of addendum 1020, STAY in paper as the forward test of the survivorship question; paper holds no capital, no learner reads their returns today, and nothing can carry a hold to live; prod-8a's R-CL481-1 (a survivor-only hold verdict stands as a record and nominates only when its instrument was admitted on or before its holdout began; no point-in-time screen is required before the hold screen) is accepted with it (session amos-assistant presenting prod-8a's hand-off; 2026-11-02)
 
 **What was presented.** CL-481 (F15-PREMIUM-AND-BUCKET-ROUTE, handed to prod-8a by Hussain on 2026-11-02; logged 2026-10-30 from the live-review session): every judged instrument is a current survivor, so the hold-premium route's passes measure survivorship by construction. prod-8a's build (addendum 1020, commit 11504916, vault a4fb3a2): `adaptive_apex/research/hold_selection.py` reads a single-name buy_and_hold pass POINT_IN_TIME only when its instrument's first universe record is on or before its holdout start, else HINDSIGHT, fail-closed; a HINDSIGHT single-name pass is held before screening as WAITS ON A POINT-IN-TIME SELECTION; baskets recorded and never gated; gate mc_cl481_hold_selection pre-registered and GREEN on three fixed seeds and a fresh one, 300 worlds each, 4 plants RED; on the live ledger the module and the oracle each hold 34. Two pre-registered point-in-time S&P 500 measurements under the CL-481 folder in artifacts: survivor selection raises nomination by 15.0 points (prod-49's backward run, credited); a point-in-time hold pass is NOT INFORMATIVE over five years (prod-8a's forward run: excess +0.111, CI −0.035 to +0.260; the estate's construction inflates it by +0.195). The one decision: the 34 single-name hold passes admitted to paper on 2026-10-29, before the rule, which the build does not move. (A) keep them in paper as the forward test of exactly this question, recommended: paper holds no capital and the forward stage reads no creation score; (B) void them, which needs a §46.3 repair of mc_cl395_void_reach's live leg first (pinned to exactly the two MXNZAR ids). Hussain asked whether leaving them affects any learner; prod-8a read the code and the live stores: no learner moves on these holds' returns today (the allocator's slot-score learner has no production caller; breadth, theme, hunt allocator, fabric router credits and the health learner receipts do not reach them); the forward judge can hold, demote or retire a hold but never promote it; a hold cannot reach live (T2 criterion (c) needs 30 of the strategy's own fills and a hold makes one or two; the live order is the operator's act); later recorded-only effects are a g4 novelty tilt against long-equity and BTC candidates once a hold's running score turns positive, and fewer decay lessons filed; two of the 34 had entered paper (BTC-USD on 10-31, BHP.AU on 11-02), 32 pending, 33 reading REFUSED at T2 for cost dial ABSENT. Two count defects found on the way, independent of the choice: the creation funnel reads FLOWING on hold passes while no timing strategy has passed since 2026-10-02 (the assistant verified on the pass ledger: 57 rows, last timing pass S-BG-18767 on 2026-10-02, 34 holds on 2026-10-29); and the milestone reader will read NOT_MET permanently in about two months because hold rows carry no g3 and never resolve. Both are to be logged through the door on Hussain's word. Presented in plain terms at Hussain's request.
@@ -94280,6 +94280,169 @@ LEFTOVERS: the thin-name gap fade goes to the creation loop as a hypothesis thro
 RULINGS: none self-resolved; built under R-CL479-2 (addendum 1028), as ruled.
 FILES: adaptive_apex/execution/auction_capacity.py (new); adaptive_apex/health/benchmark.py and tools/fold_clusters.py (door rows); adaptive_apex/runtime/live_bot.py; adaptive_apex/runtime/live_lifecycle.py; scripts/t2_live_run.py; adaptive_apex/testing/exchange_rate_wire.py; scripts/mc_cl479_close_safety.py (new); scripts/measure_cl479_gap_condition.py (new); tests/test_cl479_close_safety.py (new); research/R-CL479-equity-order-session.md; adaptive_apex/scenarios/decline_staleness.py; adaptive_apex/governance/id_registry.py; tests/test_one_register.py; MILESTONE_LEDGER.md
 
+## Addendum 1032 — F104 CL-472 FIXED (no register row, FOLDED_DONE): the loop-stage parser folds a module name bound ONCE to a string into its path chains, matches stores by whole path component, reads a one-part join as a bare name and resolves a chain only on a unique store, so the backup record and the executor's runs ledger (both runs.jsonl) are told apart and the live loop-stage test reads no ambiguity; any ambiguity left is named on every DOUBLE_LOOP receipt and the report line; the pre-registered gate is GREEN over 2,000 worlds with every plant caught; F104-NO-BACKUP is DONE (session adaptive-apex-oneclick-prod-2f; 2026-11-03)
+
+**The fault, re-verified.** On the live tree at HEAD d481aa8c, `loop_stages.derive` returned for the tester loop only: `adaptive_apex/reporting/runs_projection.py: runs.jsonl -> ['data/governance/backup/runs.jsonl', 'data/runs/runs.jsonl']`. The projection builds its directory as `os.path.join(root, "data", RUNS_DIRNAME)`. The parser read only literal parts, so the chain was "data" alone and the bare name could not resolve.
+
+**The gap (R3).** The reader was blind to the estate's common idiom: a directory or file named by a module constant. Before this, an ambiguous name was dropped into a list no receipt graded and no line printed. Only a live test noticed.
+
+**What was built.** In `adaptive_apex/health/loop_stages.py`:
+- `module_str_constants` folds a name bound once in the whole module to a string. Any second binding disqualifies it: an assignment, a parameter, an import alias, a for or with target, or global or nonlocal.
+- `path_ends_with` matches by whole path component.
+- A one-part join is a bare name.
+- An unknown middle part breaks the chain (`_trailing_known`).
+- A chain, or a directory, resolves only when exactly one store matches.
+- A remaining ambiguity is named on every DOUBLE_LOOP receipt's inputs note and on the report line. The colours are unchanged, so this is not a new detector.
+
+Of these five behaviours, the live test requires only the first.
+
+**Measured on the live tree, before and after.**
+- Loop stages: the only attribution change in the three loops is `data/runs/runs.jsonl` gaining `runs_projection.py` as a namer. The store is shared and owned by no loop, so no stage grade can move.
+- The parser's second consumer, `adaptive_apex/health/component_implementation.py`, which the row did not name, goes from 113 to 115 store links, two gained and none lost. ~~fix_loop.py~~ `adaptive_apex/health/fix_loop.py` *(re-spelled by strike 2026-11-03, the same hour: the bare name is two files)* and `adaptive_apex/health/fix_judgement.py` read `data/health/harness_ledger.jsonl` through a one-part join, and the pre-fold parser counted neither.
+
+**The gate.** `scripts/mc_cl472_store_name_resolution.py`, pre-registered in its docstring, 2,000 worlds, seed 472, seven idioms, against the pre-fold parser pinned at b2eace58:
+- Wrong attributions: 0 (pre-fold 292).
+- Knowable worlds not resolved: 0 (828).
+- Unknowable worlds not reported: 0 (314).
+- V5 live: no ambiguity and no attribution lost. V6: one-part joins named, 0 misses (pre-fold 285). V7 live: no component link lost.
+- Plants P1 to P5 all read RED.
+
+The first run was RED on 30 worlds, a real finding: a chain matching two stores named BOTH. It was fixed in the resolver, not the gate. Two gate amendments, each recorded in the docstring and in note section 6 with its reason:
+- (1) a mislabelled I7 world;
+- (2) V6 and V7 added for the second consumer, with P3 re-pointed there.
+
+No invariant was loosened.
+
+**Research.** `research/R-CL472-store-basename-resolution.md`. Graded sources:
+- Wegman and Zadeck, TOPLAS 1991 (A), and Kildall, POPL 1973 (A): fold only a single-definition constant.
+- Salis et al., PyCG, ICSE 2021 (A), the source that argues the other way: static Python name resolution reaches about 99% precision and about 70% recall, so a reader must report what it cannot resolve.
+- Livshits et al., CACM 2015 (A): be soundy and say what is skipped.
+
+The note carries all three legs, an Agreement line, and the six judgement sections. `fix_judgement.drill_note_gaps` reads no gaps.
+
+**Not done, by decision.** The backup record keeps its basename. It is the ruled F104 build's store, read by `WATCH.backup`, and with the reader fixed a rename is not needed.
+
+**Commits:**
+- repo: 60c0688f (the build, the gate, the note, the pins);
+- vault: e7c6604 (CL-472's Status cell, struck OPEN, FIXED).
+
+**Ratchet.** `UNFOLDED_CL_BASELINE` goes from 73 to 72 at vault e7c6604 (`tools/ratchet_pin.py`): CL-472 left and nothing arrived, so the arithmetic closes. `CL_DISPOSITION` gains "472" as FOLDED_DONE, and `FOLDED_CL_IDS` gains "472".
+
+**Tests.**
+- `tests/test_health_loop_stages.py`: 11 collected and 11 passed before (the live test failing at HEAD on this fault, in addendum 1031's full suite); 19 collected and 19 passed after, the 8 new tests named `test_cl472_*`.
+- `tests/test_component_implementation.py`: 20 passed.
+- `tests/test_one_register.py`, `tests/test_fault_intake.py` and `tests/test_health_benchmark.py`: 197 passed.
+- The git census, run on the gate, is clean.
+
+Full-suite numbers, before and after, follow in a dated note under this addendum.
+
+LEFTOVERS: a path built in another module and read by attribute (for example `_backup.RECORD_REL`), and an f-string path, are not folded — `LIMIT — they read ambiguous, never resolved, note section 11`
+LEFTOVERS: the backup record and the executor's runs ledger still share the basename runs.jsonl — `LIMIT — not needed once the reader resolves by directory, and renaming a ruled build's store is not this row's`
+
+RULINGS: none self-resolved; CL-472 reads Needs a ruling: no, and nothing here moves a number in a decision path.
+FILES: adaptive_apex/health/loop_stages.py; tests/test_health_loop_stages.py; scripts/mc_cl472_store_name_resolution.py (new); research/R-CL472-store-basename-resolution.md (new); adaptive_apex/governance/id_registry.py; tests/test_one_register.py; vault 05-build/open-items.md (one cell).
+
+*Dated note, 2026-11-03, same session (adaptive-apex-oneclick-prod-2f): the full-suite numbers this addendum promised, and the pin re-measured at landing.*
+
+**Full suite, before and after.**
+- **Before**, at HEAD d481aa8c, before any edit (parallel, 16 workers): 11,389 collected, 11,368 passed, 10 failed, 3 errors, 8 skipped. One failure was this fault's own test, `tests/test_health_loop_stages.py::test_live_the_three_loops_derive_and_read_each_other`.
+- **After** (parallel, 12 workers, `tests/test_l_metamorphic.py` deselected as in addendum 1031's run): 11,443 collected, 11,428 passed, 5 failed, 2 errors, 8 skipped. The first after-run, at 16 workers, never ran: collecting `tests/test_ruled_negation.py` hit a MemoryError, so its workers disagreed on what they had collected.
+
+**None of the five failures or two errors is this build's.** Each was read by its message, not its name:
+- `test_r24_proposal_legs`, `test_band_bound_is_declared` and `test_health_nightly_smoke` failed in the before-run too.
+- The two `test_adopt_authority` errors are git failing to write objects in their own scratch repositories ("failed to insert into database"). The before-run's `test_suite_compare` failure is the same class.
+- `test_git_env_census::test_git_env_pulls_no_script_into_the_loops_it_serves` and the loop-stage live test both fail on one cause: 97178eb2 (prod-49's F10 build) inflated every loop's import closure from 208 files to 929. This was bisected on clean HEAD exports: 7e1f7ae3 reads 208 and 97178eb2 reads 929. `kappa_estimate.py` names `scripts/mc_cl216_cost_notional_basis.py`, and that gate brings in every gate through `gate_report`.
+- The loop-stage test's new ambiguity is `register_shape.py: index.jsonl`, which the pre-fold parser reads identically. prod-49 took the fix as a leftover inside its own diff, logged FIXED through the door.
+
+**The pin, re-measured at landing.** HEAD moved under this fold: prod-49's b6180473 and prod-e0's dbb7c068 re-pinned. The fold's `UNFOLDED_CL_BASELINE` is therefore 74 to 73 at vault efcaffd. It was MEASURED with `id_registry.measure_pin` on HEAD's CL_DISPOSITION plus "472" only. prod-f7's uncommitted "484" was not counted. CL-472 left and nothing arrived. The 72 at e7c6604 stated above was the measurement on the older HEAD and is superseded by this one.
+- `tests/test_one_register.py` on HEAD plus this fold's two blobs, in a clean export: 19 collected, 19 passed.
+
+*Dated note, 2026-11-03, same session: the two live stores this addendum cites, data/health/harness_ledger.jsonl and data/runs/runs.jsonl, are held at evidence@c27e83443aa3 (tools/evidence_snapshot.py take --addendum 1032).*
+
+## Addendum 1034 — F26 / CL-465 RESEARCHED, BREAK-TESTED and PARKED for ruling as R-CL465-1: the order-race gate's RED is the builder's (a venue that cannot be asked by client id, a settle one reconcile below the account sync's K), a prepared change reads GREEN with all eight plants RED and the oracle byte-identical, but it moves the verdict and fails R-F118-1's clauses 1 and 2, so under §46.3 the gate stands as it is until Hussain rules; the row's own remedy, a Kraken-only venue, was REFUTED (it blinds two of the gate's three plants) (session adaptive-apex-oneclick-prod-8a; 2026-11-03)
+
+**Authority.** Cluster F26-ORDER-RACE-CLASSIFIER, handed at Hussain's terminal on 2026-11-03 ("Take cluster F26-ORDER-RACE-CLASSIFIER"). One row open, CL-465. Claimed at d481aa8cd (`tools/fold_claim.py`, `--from-forecast`).
+
+**Station 1.** `tools/fold_clusters.py --cluster F26-ORDER-RACE-CLASSIFIER` prints CL-116's mechanism (`_classify` reads `accepted_count >= 2`). That was fixed and folded in addendum 625; `_classify` reads `venue.overlapping_accepts` at HEAD. CL-465's register row is a different defect, and every figure in it reproduced exactly on the live tree. The stale cluster text is logged as CL-505 (below).
+
+**The gap, named (R3).** The harness's `ScriptedVenue` answers no `find_order_by_client_id` and echoes no `client_order_id`, both of which `live_kraken_adapter` returns. `SETTLE` runs one reconcile, where `account_sync` (addendum 615) repairs the picture only on the K_MISSES-th consecutive disagreement. So the gate judges the F23 bot on a venue it does not trade on, mid-repair. That gives 1,880 BLOCKED_FOREVER and 406 DIVERGED of 14,762 orderings to length 5, every one containing a lost submit. The only live-order race gate cannot read GREEN, and every release build fails on it.
+
+**Measured (worktrees `C:/t/w8h` plain HEAD and `C:/t/w8a` patched; the live tree's harness, gate and tests untouched).**
+- A Kraken-faithful venue is all CLEAN at K=1 and K=2: 14,762 of 14,762 and 3,000 of 3,000. F23's own gate run today on plain HEAD reads its Kraken arm 132,860 of 132,860 CLEAN at length 6. Its committed record's 673 DOUBLE_SEND is stale.
+- On the no-echo venue, all 1,880 + 378 blocks carry one signature, CL-179's recorded fail-closed case: one quarantined order still OPEN at the venue, accepted with its response lost, one pending unknown, the latch held.
+- **THE ROW'S REMEDY, BREAK-TESTED AND REFUTED in the form written.** On the Kraken venue the `forget_ambiguity` and `count_reconciler` plants read CLEAN at both K, because the id lookup answers every lost submit before either guard bears load. A Kraken-only gate would be blind to two of its three plants.
+
+**The prepared change** (`research/R-CL465-proposed-patch.diff`, applies cleanly to d481aa8c):
+- A `KrakenScriptedVenue` with the echo and a listing-row lookup.
+- `SETTLE = settle_for(account_sync.K_MISSES)`.
+- `fail_closed_foreign`, CL-179's exact signature, computed outside `_classify`.
+- BOTH venues gated. The Kraken rule is unchanged. On the no-echo venue the CL-179 signature reads KNOWN_CL179, counted and printed, and any other block is RED. The exception keys on the MODE judged.
+- Four new plants: strip_echo, forget_pending, never_repair, held_gate, plus short_settle.
+
+Results:
+- **GREEN, exit 0, byte-identical on a second run. `--all-plants` 8 of 8 RED.** The first run read `--plant-strip-echo` GREEN: the exception keyed on the venue the run ENDED on. That was a false invariant of the gate's own, found by running it and corrected.
+- The oracle's source sha256 is `0bde3e68b8fc...514eb` before and after.
+- `tests/test_order_race_harness.py`: 24 passed before, 36 after. One FINDING pin was retired with a dated note and replaced, and the settle pin reads the K-derived length.
+- The four peer test files read 100 passed both sides.
+- The five peer gates (F23, F28, forward-exposure, CL-226, exception-handling) exit 0 both sides. Output is byte-identical except one F28 wall-clock line.
+- Known gap: under a planted held gate, 1,564 of 14,762 no-echo orderings (10.6%) are excused because they also carry a genuine CL-179 case. The Kraken mode reads the same defect RED.
+
+**Classification — HALT.** §46.3: *"Where the verdict moves, the change is not a repair ... the scenario is left as it stands until that ruling is given."* R-F118-1 (RATIFIED, addendum 939) admits a RED-to-GREEN gate change as a repair only when all four clauses hold. **Clause 1 fails**: the gate was built RED (447) and has never read GREEN, and its DIVERGED class was RED before F23 for real reasons. **Clause 2 fails as written**: F23 changed the bot, not the builder's world. Clauses 3 and 4 hold. The row's own cell, "Needs a ruling: no", was written a day after 939 without applying it, a contradiction between two owners (R4 (a)). The cell now reads **YES — R-CL465-1** (vault 285f02ec, old text struck), and the sitting's reader classes it OWED.
+
+**Research.** `research/R-CL465-order-race-venue-fidelity.md`: route, differential, gap, classification, pre-mortem, three legs, reconciliation, break test. Sources:
+- A: Kraken AddOrder and OpenOrders (`cl_ord_id` on the request and on the listing).
+- A: Lu et al. 2008 (small-depth bugs).
+- A: Bailis et al. 2012, the contrary leg: a check judged only after settling is blind to transients. Met by counting DOUBLE_SEND on the history and bounding the settle by a ruled K.
+- B: FoundationDB's harsher-world testing.
+- B, cited and not quoted: Spadini et al. 2019.
+
+The prediction is `artifacts/cl465_order_race_repair_prediction_2026-11-03.md`, committed strictly before any change (ed23190b).
+
+**Logged through the door.** CL-505 (K05, F27-FAULT-INTAKE, held by amos-assistant): a cluster's `mechanism` text is written once and never re-read when the door joins a row whose mechanism differs.
+
+LEFTOVERS:
+- RULING CL-465 — the prepared change waits on R-CL465-1
+- CL-505 — the stale cluster mechanism text that misdirected station 1
+- F23's committed record carries a stale 673 Kraken DOUBLE_SEND that today's run reads 0 — `LIMIT — a gate record rewritten by F23's own next run, not a defect claim`
+- a second Kraken venue model exists in the prepared change beside F23's own — `LIMIT — pinned to agree on every ordering to length 4 in the prepared tests, and moving F23 onto it is outside this diff`
+- a submit the venue never received is outside the race alphabet — `LIMIT — exercised end to end by F23's faults arena, whose pre-accept EService:Unavailable is AMBIGUOUS on submit`
+- Kraken's refusal of a second OPEN order under one cl_ord_id is not modelled — `LIMIT — unreachable by the bot's own ids, and leaving it out can only over-report a double send`
+- the CL-179 exception excuses a second cause on 10.6% of no-echo orderings — `LIMIT — measured, and the Kraken mode reads the same defect RED`
+
+RULINGS: R-CL465-1 RAISED for Hussain through amos-assistant (HALT class, §46.3 and §51: adopt the prepared two-venue gate as a ruled amendment, recommended; or the refuted Kraken-only form; or settle-only, still RED; or leave RED); none self-resolved.
+
+FILES: research/R-CL465-order-race-venue-fidelity.md; research/R-CL465-proposed-patch.diff; artifacts/cl465_order_race_repair_prediction_2026-11-03.md; tools/fold_pending/F26_cl465_apply.py (repo ed23190b); vault 05-build/open-items.md (CL-465 cell, vault 285f02ec; CL-505 row); adaptive_apex/health/benchmark.py and tools/fold_clusters.py (the door's CL-505 entries).
+
+*Dated note, 2026-11-03, same day (session adaptive-apex-oneclick-prod-8a): R-CL465-1 RULED and BUILT, and CL-465 FOLDED.* Hussain ruled option (1), verbatim *"yes"* (addendum 1039, commit 88163a06, relayed by amos-assistant and read in HEAD before acting). The prepared change landed as one commit, **161655a0**: `research/R-CL465-proposed-patch.diff` applied unchanged, plus the ruling's one addition — `KNOWN_GAP`, named in every run's output and in the gate's record, closing with CL-179's fix and never by loosening the gate — and one test that re-measures the figure it names. `_classify` is byte-identical (sha256 pin). R-F118-1 is not amended.
+
+**Re-run against the prediction** (`artifacts/cl465_order_race_repair_prediction_2026-11-03.md`, committed first in ed23190b), live tree:
+- **AGREES on every line**: kraken 12 / 14,762 / 3,000 CLEAN; no_echo 12 CLEAN, 12,882 CLEAN + 1,880 KNOWN_CL179, 2,622 CLEAN + 378 KNOWN_CL179.
+- VERDICT GREEN, exit 0, identical on a second run, and eight of eight plants RED.
+- The record is `artifacts/mc_order_races_cl465.json`.
+- **Departures, both from the ruling and none in a count:** the KNOWN_GAP line, and 37 tests where the prediction said 36.
+
+**The release gate's reading**, through its own functions (`release_gates.signal_of`, `_default_runner`, `read_run`):
+- Before (HEAD d481aa8c): signal RUN, rc 1, **RED**.
+- After: signal RUN, rc 0, **GREEN**.
+- For a change to the harness and the gate it selects exactly six gates: this one, F23, F28, forward-exposure, CL-226 and exception-handling. All six exit 0 with the change.
+
+At HEAD 161655a0 in a clean worktree, the harness and peer tests read 137 passed and the gate exits 0.
+
+**The fold.**
+- `id_registry.CL_DISPOSITION["465"] = FOLDED_DONE` (no register row, the CL-472 precedent), with `"465"` in `FOLDED_CL_IDS`.
+- `UNFOLDED_CL_BASELINE` 73 → 72, MEASURED at the same pin (vault efcaffd5) with HEAD's dispositions plus "465" only: 73 without, 72 with, "465" in the set.
+- The vault row: Status FIXED, disposed FOLDED_DONE. The ruling cell gains a dated RULED disposition citing 1039, which the sitting's reader classes RULED. `tools/record_ruling.py` refuses this cell because its lead is the struck "no" before **YES**; the cell was written by `tools/fold_pending/F26_cl465_fold.py` with the same proofs.
+
+**CL-505** (the stale cluster-mechanism row) is carried into HEAD by prod-49 with its own CL-503/504/506 rows, at prod-49's request and on this session's yes, so the fault ids land in order.
+
+LEFTOVERS:
+- the CL-179 exception excuses a second cause on 10.6% of no-echo orderings — `LIMIT — ruled in 1039 to stay named in the gate's output until CL-179's fix`
+- CL-505 — the stale cluster mechanism text that misdirected station 1
+
+RULINGS: R-CL465-1 RULED by Hussain, *"yes"* (addendum 1039), and BUILT in 161655a0; none self-resolved.
+
+FILES: adaptive_apex/runtime/order_race_harness.py; scripts/mc_order_races.py; tests/test_order_race_harness.py; artifacts/mc_order_races_cl465.json (161655a0); adaptive_apex/governance/id_registry.py; tests/test_one_register.py; tools/fold_pending/F26_cl465_fold.py; vault 05-build/open-items.md (CL-465 Status and ruling cells).
+
 ## Addendum 1035 — F04 R-CL473-1, R-CL473-2, R-CL473-3 and R-CL473-4 RATIFIED by Hussain: the swing-horizon admission stands as built (RSI(2) with the trend filter admitted on daily equity cells only; the day's range refused as an entry input until CL-476's fill ruling and a range history; mech-v5 time_series label); no behaviour changes (session amos-assistant presenting prod-c5's F04 provisionals; 2026-11-03)
 
 **What was presented.** The four self-resolved provisionals of addendum 1018 (F04-SHAPE-MAP-COVERAGE, prod-c5, CL-473, built and the cluster CLOSED at a3738fd4 on 2026-11-03), IN FORCE, AWAITING PRESENTATION under addendum 718 and Hussain's in-session delegation of 2026-11-02; `research/R-CL473-swing-horizon.md` §6. Presented together as one decision in four parts, in plain terms, with the offer to split any part: (1) R-CL473-1, admit `rsi2_trend` only (Connors and Alvarez's RSI(2) with the 200-day trend filter as an element whose OFF arm is in the grid), five other swing candidates refused on evidence (Double 7s at +0.182 effective bets against addendum 533 R2's 0.5, built and removed; cumulative RSI(2) and %b near-duplicates at phi 0.59 to 0.71; TD Setup 9 with no published exit; Turtle Soup needing an intraday stop), I6 pre-registered at CL-254's 0.05 bar, ADMIT on both seeds; (2) R-CL473-2, no rule may read the day's range as an entry input, because on 344 of 971 days (35%) on eight US names' 15-minute series the IBS entry is unknowable at the 15:45 MOC cutoff, re-opening when CL-476 rules a fill whose decision bar ends before the cutoff and a range history exists; (3) R-CL473-3, daily bars and equities only (crypto excluded per Zaremba 2021, FX per Hsu, Taylor and Wang 2016; gate I4, the wide plant RED); (4) R-CL473-4, mech-v5, `rsi2_trend` is time_series, baskets refused, the test_f05 version pins moved by function identity. What the build affects: only what the creation loop may try next; no live or paper strategy, no judged result. Harm if wrong: a wasted research slot; the fences in (2) and (3) only remove options. Break test: each gated before the build (the breadth test, the range measurement, the scope plant, 30 tests). Known gap: whether RSI(2) earns anything here is unknown until the loop runs it. Recommendation: accept all four.
@@ -94378,85 +94541,6 @@ LEFTOVERS: beyond the eighth phase look the gate is silent and the split freezes
 RULINGS: CL-48 and CL-53 RATIFIED by Hussain, *"yes"* (R-F07-1, R-F07-2, R-F07-3 accepted as built); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
 
-## Addendum 1032 — F104 CL-472 FIXED (no register row, FOLDED_DONE): the loop-stage parser folds a module name bound ONCE to a string into its path chains, matches stores by whole path component, reads a one-part join as a bare name and resolves a chain only on a unique store, so the backup record and the executor's runs ledger (both runs.jsonl) are told apart and the live loop-stage test reads no ambiguity; any ambiguity left is named on every DOUBLE_LOOP receipt and the report line; the pre-registered gate is GREEN over 2,000 worlds with every plant caught; F104-NO-BACKUP is DONE (session adaptive-apex-oneclick-prod-2f; 2026-11-03)
-
-**The fault, re-verified.** On the live tree at HEAD d481aa8c, `loop_stages.derive` returned for the tester loop only: `adaptive_apex/reporting/runs_projection.py: runs.jsonl -> ['data/governance/backup/runs.jsonl', 'data/runs/runs.jsonl']`. The projection builds its directory as `os.path.join(root, "data", RUNS_DIRNAME)`. The parser read only literal parts, so the chain was "data" alone and the bare name could not resolve.
-
-**The gap (R3).** The reader was blind to the estate's common idiom: a directory or file named by a module constant. Before this, an ambiguous name was dropped into a list no receipt graded and no line printed. Only a live test noticed.
-
-**What was built.** In `adaptive_apex/health/loop_stages.py`:
-- `module_str_constants` folds a name bound once in the whole module to a string. Any second binding disqualifies it: an assignment, a parameter, an import alias, a for or with target, or global or nonlocal.
-- `path_ends_with` matches by whole path component.
-- A one-part join is a bare name.
-- An unknown middle part breaks the chain (`_trailing_known`).
-- A chain, or a directory, resolves only when exactly one store matches.
-- A remaining ambiguity is named on every DOUBLE_LOOP receipt's inputs note and on the report line. The colours are unchanged, so this is not a new detector.
-
-Of these five behaviours, the live test requires only the first.
-
-**Measured on the live tree, before and after.**
-- Loop stages: the only attribution change in the three loops is `data/runs/runs.jsonl` gaining `runs_projection.py` as a namer. The store is shared and owned by no loop, so no stage grade can move.
-- The parser's second consumer, `adaptive_apex/health/component_implementation.py`, which the row did not name, goes from 113 to 115 store links, two gained and none lost. ~~fix_loop.py~~ `adaptive_apex/health/fix_loop.py` *(re-spelled by strike 2026-11-03, the same hour: the bare name is two files)* and `adaptive_apex/health/fix_judgement.py` read `data/health/harness_ledger.jsonl` through a one-part join, and the pre-fold parser counted neither.
-
-**The gate.** `scripts/mc_cl472_store_name_resolution.py`, pre-registered in its docstring, 2,000 worlds, seed 472, seven idioms, against the pre-fold parser pinned at b2eace58:
-- Wrong attributions: 0 (pre-fold 292).
-- Knowable worlds not resolved: 0 (828).
-- Unknowable worlds not reported: 0 (314).
-- V5 live: no ambiguity and no attribution lost. V6: one-part joins named, 0 misses (pre-fold 285). V7 live: no component link lost.
-- Plants P1 to P5 all read RED.
-
-The first run was RED on 30 worlds, a real finding: a chain matching two stores named BOTH. It was fixed in the resolver, not the gate. Two gate amendments, each recorded in the docstring and in note section 6 with its reason:
-- (1) a mislabelled I7 world;
-- (2) V6 and V7 added for the second consumer, with P3 re-pointed there.
-
-No invariant was loosened.
-
-**Research.** `research/R-CL472-store-basename-resolution.md`. Graded sources:
-- Wegman and Zadeck, TOPLAS 1991 (A), and Kildall, POPL 1973 (A): fold only a single-definition constant.
-- Salis et al., PyCG, ICSE 2021 (A), the source that argues the other way: static Python name resolution reaches about 99% precision and about 70% recall, so a reader must report what it cannot resolve.
-- Livshits et al., CACM 2015 (A): be soundy and say what is skipped.
-
-The note carries all three legs, an Agreement line, and the six judgement sections. `fix_judgement.drill_note_gaps` reads no gaps.
-
-**Not done, by decision.** The backup record keeps its basename. It is the ruled F104 build's store, read by `WATCH.backup`, and with the reader fixed a rename is not needed.
-
-**Commits:**
-- repo: 60c0688f (the build, the gate, the note, the pins);
-- vault: e7c6604 (CL-472's Status cell, struck OPEN, FIXED).
-
-**Ratchet.** `UNFOLDED_CL_BASELINE` goes from 73 to 72 at vault e7c6604 (`tools/ratchet_pin.py`): CL-472 left and nothing arrived, so the arithmetic closes. `CL_DISPOSITION` gains "472" as FOLDED_DONE, and `FOLDED_CL_IDS` gains "472".
-
-**Tests.**
-- `tests/test_health_loop_stages.py`: 11 collected and 11 passed before (the live test failing at HEAD on this fault, in addendum 1031's full suite); 19 collected and 19 passed after, the 8 new tests named `test_cl472_*`.
-- `tests/test_component_implementation.py`: 20 passed.
-- `tests/test_one_register.py`, `tests/test_fault_intake.py` and `tests/test_health_benchmark.py`: 197 passed.
-- The git census, run on the gate, is clean.
-
-Full-suite numbers, before and after, follow in a dated note under this addendum.
-
-LEFTOVERS: a path built in another module and read by attribute (for example `_backup.RECORD_REL`), and an f-string path, are not folded — `LIMIT — they read ambiguous, never resolved, note section 11`
-LEFTOVERS: the backup record and the executor's runs ledger still share the basename runs.jsonl — `LIMIT — not needed once the reader resolves by directory, and renaming a ruled build's store is not this row's`
-
-RULINGS: none self-resolved; CL-472 reads Needs a ruling: no, and nothing here moves a number in a decision path.
-FILES: adaptive_apex/health/loop_stages.py; tests/test_health_loop_stages.py; scripts/mc_cl472_store_name_resolution.py (new); research/R-CL472-store-basename-resolution.md (new); adaptive_apex/governance/id_registry.py; tests/test_one_register.py; vault 05-build/open-items.md (one cell).
-
-*Dated note, 2026-11-03, same session (adaptive-apex-oneclick-prod-2f): the full-suite numbers this addendum promised, and the pin re-measured at landing.*
-
-**Full suite, before and after.**
-- **Before**, at HEAD d481aa8c, before any edit (parallel, 16 workers): 11,389 collected, 11,368 passed, 10 failed, 3 errors, 8 skipped. One failure was this fault's own test, `tests/test_health_loop_stages.py::test_live_the_three_loops_derive_and_read_each_other`.
-- **After** (parallel, 12 workers, `tests/test_l_metamorphic.py` deselected as in addendum 1031's run): 11,443 collected, 11,428 passed, 5 failed, 2 errors, 8 skipped. The first after-run, at 16 workers, never ran: collecting `tests/test_ruled_negation.py` hit a MemoryError, so its workers disagreed on what they had collected.
-
-**None of the five failures or two errors is this build's.** Each was read by its message, not its name:
-- `test_r24_proposal_legs`, `test_band_bound_is_declared` and `test_health_nightly_smoke` failed in the before-run too.
-- The two `test_adopt_authority` errors are git failing to write objects in their own scratch repositories ("failed to insert into database"). The before-run's `test_suite_compare` failure is the same class.
-- `test_git_env_census::test_git_env_pulls_no_script_into_the_loops_it_serves` and the loop-stage live test both fail on one cause: 97178eb2 (prod-49's F10 build) inflated every loop's import closure from 208 files to 929. This was bisected on clean HEAD exports: 7e1f7ae3 reads 208 and 97178eb2 reads 929. `kappa_estimate.py` names `scripts/mc_cl216_cost_notional_basis.py`, and that gate brings in every gate through `gate_report`.
-- The loop-stage test's new ambiguity is `register_shape.py: index.jsonl`, which the pre-fold parser reads identically. prod-49 took the fix as a leftover inside its own diff, logged FIXED through the door.
-
-**The pin, re-measured at landing.** HEAD moved under this fold: prod-49's b6180473 and prod-e0's dbb7c068 re-pinned. The fold's `UNFOLDED_CL_BASELINE` is therefore 74 to 73 at vault efcaffd. It was MEASURED with `id_registry.measure_pin` on HEAD's CL_DISPOSITION plus "472" only. prod-f7's uncommitted "484" was not counted. CL-472 left and nothing arrived. The 72 at e7c6604 stated above was the measurement on the older HEAD and is superseded by this one.
-- `tests/test_one_register.py` on HEAD plus this fold's two blobs, in a clean export: 19 collected, 19 passed.
-
-*Dated note, 2026-11-03, same session: the two live stores this addendum cites, data/health/harness_ledger.jsonl and data/runs/runs.jsonl, are held at evidence@c27e83443aa3 (tools/evidence_snapshot.py take --addendum 1032).*
-
 ## Addendum 1039 — F26 CL-465 RULED by Hussain, option (1): the live-order race gate `scripts/mc_order_races.py` is AMENDED by ruling under §46.3 — it runs BOTH venue shapes at the bot's own reconcile count K read from `account_sync` (a Kraken-faithful venue with echo and lookup by client order id, RED on any non-CLEAN ordering; a no-echo venue, the IBKR shape, where only a block carrying CL-179's exact recorded fail-closed signature is counted and printed as KNOWN_CL179 and any other block is RED), the oracle `_classify` byte-identical and pinned by sha256; prod-8a lands the prepared patch as one commit and re-runs the gate against its written prediction (session amos-assistant presenting prod-8a's R-CL465-1; 2026-11-03)
 
 **What was presented.** CL-465 (F26-ORDER-RACE-CLASSIFIER, handed to prod-8a by Hussain at its terminal on 2026-11-03; HALT class, §46.3 / §51): the live-order race gate has never read GREEN, so every release build fails on it and a real race would hide inside the same RED. prod-8a's research (`research/R-CL465-order-race-venue-fidelity.md`; records ed23190b): the gate's pretend venue cannot be looked up by client order id while the real Kraken adapter can, and the gate checks after one reconcile while the bot repairs its picture only on the second disagreement (K = 2), so on correct code it reports 1,880 "blocked forever" and 406 "diverged" orderings of 14,762. A corrected gate reads GREEN, but the ratified test for a gate repair (R-F118-1, addendum 939) does not admit the move: its clause 1 fails because the gate was never GREEN, and clause 2 as written because F23 changed the bot and not the builder's world; so the gate stays until Hussain rules. Options: (1) adopt the prepared change as a ruled amendment, both venues at the bot's K read from account_sync, the no-echo venue excusing only CL-179's exact signature as KNOWN_CL179, the oracle unchanged and hash-pinned, eight plants RED, five neighbouring gates unmoved, recommended; (2) the row's literal remedy, Kraken venue only, REFUTED because the id lookup answers every lost submit first and blinds two of the gate's three plants (forget_ambiguity and count_reconciler read CLEAN); (3) fix the settle only, still RED with the 1,880 blocks remaining; (4) leave it RED. Break test of (1): Kraken mode 14,762 of 14,762 and 3,000 of 3,000 CLEAN, agreeing with F23's own run at length 6 (132,860 of 132,860); every moved ordering contains a lost submit; all 2,258 no-echo blocks carry the one CL-179 signature; `--all-plants` 8 of 8 RED, its first run catching a false invariant of prod-8a's own (the exception keyed on the venue the run ended on, now on the mode judged); deterministic, byte-identical on a second run; peer gates F23, F28, forward-exposure, CL-226 and exception-handling unchanged in exit code and output but one F28 wall-clock line. Known gap: under a planted held gate, 1,564 of 14,762 no-echo orderings (10.6%) are excused because they also carry a genuine CL-179 case; the Kraken mode reads the same defect RED, and the gap closes with CL-179's own fix. What the build affects: the gate and the release gate that reads it; no bot code. Evidence: the research note, `research/R-CL465-proposed-patch.diff` (applies cleanly), `artifacts/cl465_order_race_repair_prediction_2026-11-03.md`. Presented in plain terms. Recommendation: (1).
@@ -94484,90 +94568,6 @@ LEFTOVERS: the build of this repair waits on Hussain's hand of F126 — `RULING 
 
 RULINGS: CL-489 RULED by Hussain, *"yes"* (option 1, R-CL489-1: J1-1's breach is an order EXECUTED while shut, a 46.3 repair read from the order's declared session; a queued market-on-open order scores clean; the build waits on the hand of F126); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
-
-## Addendum 1034 — F26 / CL-465 RESEARCHED, BREAK-TESTED and PARKED for ruling as R-CL465-1: the order-race gate's RED is the builder's (a venue that cannot be asked by client id, a settle one reconcile below the account sync's K), a prepared change reads GREEN with all eight plants RED and the oracle byte-identical, but it moves the verdict and fails R-F118-1's clauses 1 and 2, so under §46.3 the gate stands as it is until Hussain rules; the row's own remedy, a Kraken-only venue, was REFUTED (it blinds two of the gate's three plants) (session adaptive-apex-oneclick-prod-8a; 2026-11-03)
-
-**Authority.** Cluster F26-ORDER-RACE-CLASSIFIER, handed at Hussain's terminal on 2026-11-03 ("Take cluster F26-ORDER-RACE-CLASSIFIER"). One row open, CL-465. Claimed at d481aa8cd (`tools/fold_claim.py`, `--from-forecast`).
-
-**Station 1.** `tools/fold_clusters.py --cluster F26-ORDER-RACE-CLASSIFIER` prints CL-116's mechanism (`_classify` reads `accepted_count >= 2`). That was fixed and folded in addendum 625; `_classify` reads `venue.overlapping_accepts` at HEAD. CL-465's register row is a different defect, and every figure in it reproduced exactly on the live tree. The stale cluster text is logged as CL-505 (below).
-
-**The gap, named (R3).** The harness's `ScriptedVenue` answers no `find_order_by_client_id` and echoes no `client_order_id`, both of which `live_kraken_adapter` returns. `SETTLE` runs one reconcile, where `account_sync` (addendum 615) repairs the picture only on the K_MISSES-th consecutive disagreement. So the gate judges the F23 bot on a venue it does not trade on, mid-repair. That gives 1,880 BLOCKED_FOREVER and 406 DIVERGED of 14,762 orderings to length 5, every one containing a lost submit. The only live-order race gate cannot read GREEN, and every release build fails on it.
-
-**Measured (worktrees `C:/t/w8h` plain HEAD and `C:/t/w8a` patched; the live tree's harness, gate and tests untouched).**
-- A Kraken-faithful venue is all CLEAN at K=1 and K=2: 14,762 of 14,762 and 3,000 of 3,000. F23's own gate run today on plain HEAD reads its Kraken arm 132,860 of 132,860 CLEAN at length 6. Its committed record's 673 DOUBLE_SEND is stale.
-- On the no-echo venue, all 1,880 + 378 blocks carry one signature, CL-179's recorded fail-closed case: one quarantined order still OPEN at the venue, accepted with its response lost, one pending unknown, the latch held.
-- **THE ROW'S REMEDY, BREAK-TESTED AND REFUTED in the form written.** On the Kraken venue the `forget_ambiguity` and `count_reconciler` plants read CLEAN at both K, because the id lookup answers every lost submit before either guard bears load. A Kraken-only gate would be blind to two of its three plants.
-
-**The prepared change** (`research/R-CL465-proposed-patch.diff`, applies cleanly to d481aa8c):
-- A `KrakenScriptedVenue` with the echo and a listing-row lookup.
-- `SETTLE = settle_for(account_sync.K_MISSES)`.
-- `fail_closed_foreign`, CL-179's exact signature, computed outside `_classify`.
-- BOTH venues gated. The Kraken rule is unchanged. On the no-echo venue the CL-179 signature reads KNOWN_CL179, counted and printed, and any other block is RED. The exception keys on the MODE judged.
-- Four new plants: strip_echo, forget_pending, never_repair, held_gate, plus short_settle.
-
-Results:
-- **GREEN, exit 0, byte-identical on a second run. `--all-plants` 8 of 8 RED.** The first run read `--plant-strip-echo` GREEN: the exception keyed on the venue the run ENDED on. That was a false invariant of the gate's own, found by running it and corrected.
-- The oracle's source sha256 is `0bde3e68b8fc...514eb` before and after.
-- `tests/test_order_race_harness.py`: 24 passed before, 36 after. One FINDING pin was retired with a dated note and replaced, and the settle pin reads the K-derived length.
-- The four peer test files read 100 passed both sides.
-- The five peer gates (F23, F28, forward-exposure, CL-226, exception-handling) exit 0 both sides. Output is byte-identical except one F28 wall-clock line.
-- Known gap: under a planted held gate, 1,564 of 14,762 no-echo orderings (10.6%) are excused because they also carry a genuine CL-179 case. The Kraken mode reads the same defect RED.
-
-**Classification — HALT.** §46.3: *"Where the verdict moves, the change is not a repair ... the scenario is left as it stands until that ruling is given."* R-F118-1 (RATIFIED, addendum 939) admits a RED-to-GREEN gate change as a repair only when all four clauses hold. **Clause 1 fails**: the gate was built RED (447) and has never read GREEN, and its DIVERGED class was RED before F23 for real reasons. **Clause 2 fails as written**: F23 changed the bot, not the builder's world. Clauses 3 and 4 hold. The row's own cell, "Needs a ruling: no", was written a day after 939 without applying it, a contradiction between two owners (R4 (a)). The cell now reads **YES — R-CL465-1** (vault 285f02ec, old text struck), and the sitting's reader classes it OWED.
-
-**Research.** `research/R-CL465-order-race-venue-fidelity.md`: route, differential, gap, classification, pre-mortem, three legs, reconciliation, break test. Sources:
-- A: Kraken AddOrder and OpenOrders (`cl_ord_id` on the request and on the listing).
-- A: Lu et al. 2008 (small-depth bugs).
-- A: Bailis et al. 2012, the contrary leg: a check judged only after settling is blind to transients. Met by counting DOUBLE_SEND on the history and bounding the settle by a ruled K.
-- B: FoundationDB's harsher-world testing.
-- B, cited and not quoted: Spadini et al. 2019.
-
-The prediction is `artifacts/cl465_order_race_repair_prediction_2026-11-03.md`, committed strictly before any change (ed23190b).
-
-**Logged through the door.** CL-505 (K05, F27-FAULT-INTAKE, held by amos-assistant): a cluster's `mechanism` text is written once and never re-read when the door joins a row whose mechanism differs.
-
-LEFTOVERS:
-- RULING CL-465 — the prepared change waits on R-CL465-1
-- CL-505 — the stale cluster mechanism text that misdirected station 1
-- F23's committed record carries a stale 673 Kraken DOUBLE_SEND that today's run reads 0 — `LIMIT — a gate record rewritten by F23's own next run, not a defect claim`
-- a second Kraken venue model exists in the prepared change beside F23's own — `LIMIT — pinned to agree on every ordering to length 4 in the prepared tests, and moving F23 onto it is outside this diff`
-- a submit the venue never received is outside the race alphabet — `LIMIT — exercised end to end by F23's faults arena, whose pre-accept EService:Unavailable is AMBIGUOUS on submit`
-- Kraken's refusal of a second OPEN order under one cl_ord_id is not modelled — `LIMIT — unreachable by the bot's own ids, and leaving it out can only over-report a double send`
-- the CL-179 exception excuses a second cause on 10.6% of no-echo orderings — `LIMIT — measured, and the Kraken mode reads the same defect RED`
-
-RULINGS: R-CL465-1 RAISED for Hussain through amos-assistant (HALT class, §46.3 and §51: adopt the prepared two-venue gate as a ruled amendment, recommended; or the refuted Kraken-only form; or settle-only, still RED; or leave RED); none self-resolved.
-
-FILES: research/R-CL465-order-race-venue-fidelity.md; research/R-CL465-proposed-patch.diff; artifacts/cl465_order_race_repair_prediction_2026-11-03.md; tools/fold_pending/F26_cl465_apply.py (repo ed23190b); vault 05-build/open-items.md (CL-465 cell, vault 285f02ec; CL-505 row); adaptive_apex/health/benchmark.py and tools/fold_clusters.py (the door's CL-505 entries).
-
-*Dated note, 2026-11-03, same day (session adaptive-apex-oneclick-prod-8a): R-CL465-1 RULED and BUILT, and CL-465 FOLDED.* Hussain ruled option (1), verbatim *"yes"* (addendum 1039, commit 88163a06, relayed by amos-assistant and read in HEAD before acting). The prepared change landed as one commit, **161655a0**: `research/R-CL465-proposed-patch.diff` applied unchanged, plus the ruling's one addition — `KNOWN_GAP`, named in every run's output and in the gate's record, closing with CL-179's fix and never by loosening the gate — and one test that re-measures the figure it names. `_classify` is byte-identical (sha256 pin). R-F118-1 is not amended.
-
-**Re-run against the prediction** (`artifacts/cl465_order_race_repair_prediction_2026-11-03.md`, committed first in ed23190b), live tree:
-- **AGREES on every line**: kraken 12 / 14,762 / 3,000 CLEAN; no_echo 12 CLEAN, 12,882 CLEAN + 1,880 KNOWN_CL179, 2,622 CLEAN + 378 KNOWN_CL179.
-- VERDICT GREEN, exit 0, identical on a second run, and eight of eight plants RED.
-- The record is `artifacts/mc_order_races_cl465.json`.
-- **Departures, both from the ruling and none in a count:** the KNOWN_GAP line, and 37 tests where the prediction said 36.
-
-**The release gate's reading**, through its own functions (`release_gates.signal_of`, `_default_runner`, `read_run`):
-- Before (HEAD d481aa8c): signal RUN, rc 1, **RED**.
-- After: signal RUN, rc 0, **GREEN**.
-- For a change to the harness and the gate it selects exactly six gates: this one, F23, F28, forward-exposure, CL-226 and exception-handling. All six exit 0 with the change.
-
-At HEAD 161655a0 in a clean worktree, the harness and peer tests read 137 passed and the gate exits 0.
-
-**The fold.**
-- `id_registry.CL_DISPOSITION["465"] = FOLDED_DONE` (no register row, the CL-472 precedent), with `"465"` in `FOLDED_CL_IDS`.
-- `UNFOLDED_CL_BASELINE` 73 → 72, MEASURED at the same pin (vault efcaffd5) with HEAD's dispositions plus "465" only: 73 without, 72 with, "465" in the set.
-- The vault row: Status FIXED, disposed FOLDED_DONE. The ruling cell gains a dated RULED disposition citing 1039, which the sitting's reader classes RULED. `tools/record_ruling.py` refuses this cell because its lead is the struck "no" before **YES**; the cell was written by `tools/fold_pending/F26_cl465_fold.py` with the same proofs.
-
-**CL-505** (the stale cluster-mechanism row) is carried into HEAD by prod-49 with its own CL-503/504/506 rows, at prod-49's request and on this session's yes, so the fault ids land in order.
-
-LEFTOVERS:
-- the CL-179 exception excuses a second cause on 10.6% of no-echo orderings — `LIMIT — ruled in 1039 to stay named in the gate's output until CL-179's fix`
-- CL-505 — the stale cluster mechanism text that misdirected station 1
-
-RULINGS: R-CL465-1 RULED by Hussain, *"yes"* (addendum 1039), and BUILT in 161655a0; none self-resolved.
-
-FILES: adaptive_apex/runtime/order_race_harness.py; scripts/mc_order_races.py; tests/test_order_race_harness.py; artifacts/mc_order_races_cl465.json (161655a0); adaptive_apex/governance/id_registry.py; tests/test_one_register.py; tools/fold_pending/F26_cl465_fold.py; vault 05-build/open-items.md (CL-465 Status and ruling cells).
 
 ## Addendum 1041 — F22 `HARNESS-HYGIENE`: CL-464 FIXED and CL-507 found by its measurement and FIXED, both folded onto L48 `CR-HARNESS-HYGIENE` — **the F22 gate's fence allows only each world's own scratch, refuses to plant a target an allowed root contains, and counts a plant caught only at its own site; the loop sandbox moves every path again on a second call. The release gate's FENCE arm can now fire wherever it runs, and no longer writes planted files into the store tree it stands on** (session adaptive-apex-oneclick-prod-7a; F22 handed by Hussain in session; 2026-11-03)
 
@@ -95929,3 +95929,34 @@ RULINGS: none raised. R-CL518-1, R-CL518-2, R-CL552-1 and R-CL558-1 are self-res
 - `LIMIT — activity bars, which Clark and Lopez de Prado favour over any clock, are not built, and these series carry no volume`
 
 FILES: adaptive_apex/series/clock_bars.py; adaptive_apex/data_vendors/market_data.py (_clock_cut_hours, _eodhd_intraday, get_bars); adaptive_apex/research/intraday_session.py; adaptive_apex/research/g4_clock.py; adaptive_apex/data_vendors/freshness.py (not_a_series, scan); adaptive_apex/health/freshness_wire.py; adaptive_apex/data_vendors/kraken_reference.py; adaptive_apex/research/data_defects.py (identity); adaptive_apex/research/data_gate.py; adaptive_apex/research/creation_gate.py; scripts/loop_background.py; scripts/fetch_kraken_reference.py; scripts/regime_loop.py; scripts/mc_cl518_clock_bars.py; tests/test_cl518_clock_bars.py; tests/test_cl532_freshness_series.py; tests/test_cl552_cl558_stale_inputs.py; tests/test_market_data_eodhd_intraday.py; research/R-CL518-clock-bars.md; research/R-CL552-CL558-stale-inputs.md; artifacts/cl518_clock_bars/gate_seeds_20261104_518_7_91234.json.
+
+## Addendum 1082 — F131 CL-521 judge half BUILT, R-CL521-2 and R-CL521-3 in the creation judge: a sub-day decision whose delay is longer than its bar is judged at the first close of its own series at or after the delay, one running past its session's close is held; the scheduler of R-CL521-1 is not built and the row stays OPEN; CL-568 logged, the rule loses to the next close on a 1h bar (session adaptive-apex-oneclick-prod-2f; 2026-11-06)
+
+**The hand.** F131-INTRADAY-HORIZON#4, CL-521 only, on Hussain's word in the assistant session, verbatim *"give cl521 to a session"*, then *"give it to 2f"*, relayed by amos-assistant, who confirmed the judge half is inside the hand since 1064 and 1065 named prod-c5 only as the row's holder then. No live order, no loop start, no release act.
+
+**The gap (R3).** The paper twin took both rulings under CL-523 (addendum 1067) and the judge took neither: `adaptive_apex/research/fill_convention.py` `_latency_plan` ended in `why.append(NO_FINE)` and `why.append(SESSION_BOUNDARY)`, so a judged 15m row stood on a fill 15 minutes after its decision against a declared hour, on trades a day order could not make, and read `n_executable` 0, so R-CL517-2 (iii)'s promotion wait never applied to it. Missing: any way to carry a rule's decided path to where its decisions fill.
+
+**What was built.** `FillPlan.retimed` turns a rule's decided path into its fills, by the twin's own walk: an entry whose delay runs past the session's close is not taken and is asked again while its signal stands, an exit there carries to the first close at or after the next open plus the delay. `plan_fills` takes `closure` and carries `fill_bar`, `past_close` and `session_close`, needing no finer bar for a decision whose delay exceeds its bar; a plan neither ruling touches carries no such column and prices float for float as before (I3). `single_returns`, `trades_for`, `station_doors.build` and `judged_record` read the retimed path, so a verdict's trades and returns stand on one path; the judged row's `fill_convention.plan` block counts `unfillable_entries` and `carried_exits` per 1065 (ii) and (iii). `session_closures` moved to `fill_convention.py`, the twin's function kept as a pointer so the two cannot differ. `LATE_FILL_POLICY` reverts it in one word. A daily bar is untouched. **What the mechanism does that the check does not require:** the re-asked entry, both legs charged where two orders meet on one close, and reaching the ledger, the station and the record rather than only the plan.
+
+**Measured** (`scripts/measure_cl521_judge_late_fill.py`, record `artifacts/cl521_judge_late_fill_2026-11-06.json`, read-only on the live cache). Against the minute price at the bound, one week, mean |error| in bps, same series / next close: SPY 15m 6.62 / 12.73 (n=105, reproducing `research/R-CL521-ii-bound-pricing.md` to the digit), EURUSD 15m 3.45 / 5.54 (n=463), BTC 15m 0.00 / 25.37 (n=480). **At today's bound the intraday family cannot trade SPY at all:** 838 of 838 decided entries are not taken, every one decided in the session's last half hour with an hour's delay. That reads the bound, which the scheduler lowers, and never the edge. EURUSD 322 trades become 210, BTC is unchanged in count. **Rows re-priced: none.** R-CL476-1 is new judgements only, no row on the live stores carries a fill plan because the creation loop runs r20261028-c10a975, which predates CL-476, and no pass is sub-day; judged failures by interval on the store are 15m 318, 1h 788, 4h 913, 8h 647 (`data/loop_state/bg_failures.jsonl`, evidence@a26df89bf926). It reaches new judgements only once a release carrying it is adopted, which is Hussain's act.
+
+**A finding for Hussain, logged as CL-568, built as ruled.** On a 1h bar at IBKR's bound the rule LOSES to the next close, against 1064's stated ground of accuracy: SPY 1h 12.45 / 2.24 (n=25, paired t -4.46), EURUSD 1h 5.22 / 2.91 (n=110, t -4.98); the first 15m close reads 4.32 and 3.36. The bound is 60 s longer than the bar, so the first close at or after it is about 59 minutes late while the next close is 60 s early. 1064's measurement was 15m only and could not have seen this. Kraken's bound equals its 1h bar, so that series keeps the next close.
+
+**Gate.** `scripts/mc_cl521_judge_late_fill.py`, pre-registered in its docstring: GREEN on seeds 521, 1064, 1065 and fresh seed 20261106, 4 worlds a seed, venue and bar; all eight plants RED on their invariants, at one world. Three amendments are in the docstring and the note's §6, one a CHANGE OF SCOPE: I7 gates 15m and only records 1h, because the 1h result is CL-568, not something a gate may settle. **Two clauses of `scripts/mc_cl517_intraday_family.py` were re-pointed, by strike with the ruling cited, because each pinned the exact fallback 1064 and 1065 retire (`fifteen_ok`, and I5's `SESSION_BOUNDARY` count):** no scenario, threshold or criterion moved for the build's convenience, and that gate's plants `nowait`, `small` and `fourh` still read RED. `scripts/mc_cl476_fill_convention.py` and `scripts/mc_cl523_twin_delay.py` read GREEN unedited, and no existing test was edited.
+
+**Found by running it.** Compared with the shipped twin on real series, the judge matched trade for trade except where two orders met on one close, 13 pairs each on EURUSD 15m and SPY 1h, which the first form netted and so charged nothing where the twin charges a round trip: optimistic, the wrong way, and invisible on planted worlds. Fixed (below). BTC matched 292 of 292. A first placement of `session_closures` in `research/intraday_session.py` would have owed all 761 test files, because that module is in the test harness's import closure; moved before commit, and that file is byte-identical to HEAD.
+
+**PROVISIONAL R-CL521-J1, self-resolved, IN FORCE, AWAITING PRESENTATION.** Where two orders land on one close, the later goes to the next close, one bar past the ruling's first close, and pays its leg there. Alternatives: net them (rejected, drops the round trip's cost), or a second charge beside every reader's formula (four readers changed for a case at 13 of 474 fills). Break test: the cost matches the twin's, the side and order match the twin's (I2), the only departure is one close's timing on the counted fills, and `fills_moved_one_close` is on every row. Reversal: one branch in `retimed`.
+
+**Research.** `research/R-CL521-judge-late-fill.md`.
+
+**Tests.** `tests/test_cl521_judge_late_fill.py` 17 collected, 17 passed, with `tests/test_fill_convention.py`, `tests/test_cl517_intraday_family.py` and `tests/test_cl523_cl525_twin_delay.py` 107 collected, 107 passed. The closure set is 328 files, test-select-3, run after the commit under the machine's load; its result is the dated note under this addendum.
+
+LEFTOVERS: the scheduler of R-CL521-1 (order module, per-bar writes, the watcher's heartbeat, the bound re-derived from drift) is not built, and CL-521 stays OPEN for it — `CL-521`
+LEFTOVERS: on a 1h bar at a bound just over it the ruled rule is less accurate than the next close — `RULING CL-568`
+LEFTOVERS: the time-in-force of a live sub-day order stays unruled, named by R-CL521-3 clause (iv) — `RULING CL-521`
+LEFTOVERS: a judged row lists unfillable entries with their instants for the holdout and only counts the development window's, to keep the row small — `LIMIT — a measured size choice, the count is complete`
+LEFTOVERS: none of this is live until a release carrying it is adopted — `LIMIT — adoption is Hussain's act, F109`
+
+RULINGS: none given in this act. R-CL521-2 and R-CL521-3 BUILT in the judge as ruled (addenda 1064, 1065); CL-568 raised for Hussain with a ruling owed; R-CL521-J1 self-resolved PROVISIONAL, routed to amos-assistant under addendum 718.
+FILES: adaptive_apex/research/fill_convention.py; adaptive_apex/research/station_doors.py; scripts/run_specifications.py; scripts/loop_background.py; scripts/t1_paper_run.py; scripts/mc_cl517_intraday_family.py; scripts/mc_cl521_judge_late_fill.py; scripts/measure_cl521_judge_late_fill.py; tests/test_cl521_judge_late_fill.py; research/R-CL521-judge-late-fill.md; artifacts/cl521_judge_late_fill_2026-11-06.json; artifacts/mc_cl521_judge_late_fill/gate_seeds_521_1064_1065_20261106.json; adaptive_apex/health/benchmark.py and tools/fold_clusters.py (CL-568's door lines); MILESTONE_LEDGER.md (this addendum); vault 05-build/open-items.md (CL-568's row).

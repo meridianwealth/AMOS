@@ -1,0 +1,349 @@
+{
+ "R24": {
+  "green": [
+   "I1-I8 as built: 3 fixed seeds x 4 worlds x 3 venues x 2 bars"
+  ],
+  "red": [
+   "--plant-next-close: LATE_FILL_POLICY next_close, the judge before this build (I1)",
+   "--plant-early-fill: the late fill one bar early (I1)",
+   "--plant-entries-past-close: the past-close column dropped, so a too-late entry is taken (I5)",
+   "--plant-exit-refused: a too-late exit treated as an entry, never carried (I5)",
+   "--plant-peek: an entry cancelled when the path's next decisions leave it, a read of the future (I4)",
+   "--plant-trades-ignore-plan: trades_for walks the rule, not its fills (I6)",
+   "--plant-station-ignores: a station's members not retimed (I6)",
+   "--plant-no-closure: the loop hands no closures to the plan (I6)"
+  ],
+  "same_path": "the shipped plan_fills, retimed, single_returns, trades_for, station_doors.build, t1_paper.step_paper and _judge_fill_plan",
+  "seeds": {
+   "fixed": [
+    521,
+    1064,
+    1065
+   ],
+   "fresh": "--seed, the run day"
+  }
+ },
+ "detail": {
+  "I6_read": {
+   "1064/BTC-USD.CC/15m/0": {
+    "executable": 8639,
+    "late": true,
+    "opens": 521,
+    "station_gap": 0,
+    "target": "close_plus_bound",
+    "trades": 521
+   },
+   "1064/BTC-USD.CC/1h/0": {
+    "executable": 0,
+    "late": false,
+    "target": "close_plus_bound"
+   },
+   "1064/EURUSD.FOREX/15m/0": {
+    "executable": 6227,
+    "late": true,
+    "opens": 349,
+    "station_gap": 0,
+    "target": "close_plus_bound",
+    "trades": 349
+   },
+   "1064/EURUSD.FOREX/1h/0": {
+    "executable": 1556,
+    "late": true,
+    "opens": 76,
+    "station_gap": 0,
+    "target": "close_plus_bound",
+    "trades": 76
+   },
+   "1064/SPY.US/15m/0": {
+    "executable": 1637,
+    "late": true,
+    "opens": 79,
+    "station_gap": 0,
+    "target": "close_plus_bound",
+    "trades": 79
+   },
+   "1064/SPY.US/1h/0": {
+    "executable": 440,
+    "late": true,
+    "opens": 7,
+    "station_gap": 0,
+    "target": "close_plus_bound",
+    "trades": 7
+   },
+   "1065/BTC-USD.CC/15m/0": {
+    "executable": 8639,
+    "late": true,
+    "opens": 520,
+    "station_gap": 0,
+    "target": "close_plus_bound",
+    "trades": 520
+   },
+   "1065/BTC-USD.CC/1h/0": {
+    "executable": 0,
+    "late": false,
+    "target": "close_plus_bound"
+   },
+   "1065/EURUSD.FOREX/15m/0": {
+    "executable": 6227,
+    "late": true,
+    "opens": 361,
+    "station_gap": 0,
+    "target": "close_plus_bound",
+    "trades": 361
+   },
+   "1065/EURUSD.FOREX/1h/0": {
+    "executable": 1556,
+    "late": true,
+    "opens": 65,
+    "station_gap": 0,
+    "target": "close_plus_bound",
+    "trades": 65
+   },
+   "1065/SPY.US/15m/0": {
+    "executable": 1637,
+    "late": true,
+    "opens": 82,
+    "station_gap": 0,
+    "target": "close_plus_bound",
+    "trades": 82
+   },
+   "1065/SPY.US/1h/0": {
+    "executable": 440,
+    "late": true,
+    "opens": 12,
+    "station_gap": 0,
+    "target": "close_plus_bound",
+    "trades": 12
+   },
+   "20261106/BTC-USD.CC/15m/0": {
+    "executable": 8639,
+    "late": true,
+    "opens": 549,
+    "station_gap": 0,
+    "target": "close_plus_bound",
+    "trades": 549
+   },
+   "20261106/BTC-USD.CC/1h/0": {
+    "executable": 0,
+    "late": false,
+    "target": "close_plus_bound"
+   },
+   "20261106/EURUSD.FOREX/15m/0": {
+    "executable": 6227,
+    "late": true,
+    "opens": 369,
+    "station_gap": 0,
+    "target": "close_plus_bound",
+    "trades": 369
+   },
+   "20261106/EURUSD.FOREX/1h/0": {
+    "executable": 1556,
+    "late": true,
+    "opens": 84,
+    "station_gap": 0,
+    "target": "close_plus_bound",
+    "trades": 84
+   },
+   "20261106/SPY.US/15m/0": {
+    "executable": 1637,
+    "late": true,
+    "opens": 73,
+    "station_gap": 0,
+    "target": "close_plus_bound",
+    "trades": 73
+   },
+   "20261106/SPY.US/1h/0": {
+    "executable": 440,
+    "late": true,
+    "opens": 11,
+    "station_gap": 0,
+    "target": "close_plus_bound",
+    "trades": 11
+   },
+   "521/BTC-USD.CC/15m/0": {
+    "executable": 8639,
+    "late": true,
+    "opens": 539,
+    "station_gap": 0,
+    "target": "close_plus_bound",
+    "trades": 539
+   },
+   "521/BTC-USD.CC/1h/0": {
+    "executable": 0,
+    "late": false,
+    "target": "close_plus_bound"
+   },
+   "521/EURUSD.FOREX/15m/0": {
+    "executable": 6227,
+    "late": true,
+    "opens": 377,
+    "station_gap": 0,
+    "target": "close_plus_bound",
+    "trades": 377
+   },
+   "521/EURUSD.FOREX/1h/0": {
+    "executable": 1556,
+    "late": true,
+    "opens": 77,
+    "station_gap": 0,
+    "target": "close_plus_bound",
+    "trades": 77
+   },
+   "521/SPY.US/15m/0": {
+    "executable": 1637,
+    "late": true,
+    "opens": 82,
+    "station_gap": 0,
+    "target": "close_plus_bound",
+    "trades": 82
+   },
+   "521/SPY.US/1h/0": {
+    "executable": 440,
+    "late": true,
+    "opens": 13,
+    "station_gap": 0,
+    "target": "close_plus_bound",
+    "trades": 13
+   }
+  },
+  "I7_read": {
+   "1064/BTC-USD.CC/15m": {
+    "mean_gain_bps": 14.471,
+    "n": 34540,
+    "t": 96.88
+   },
+   "1064/BTC-USD.CC/1h": {
+    "mean_gain_bps": -31.967,
+    "n": 8632,
+    "t": -106.1
+   },
+   "1064/EURUSD.FOREX/15m": {
+    "mean_gain_bps": 14.315,
+    "n": 24652,
+    "t": 81.21
+   },
+   "1064/EURUSD.FOREX/1h": {
+    "mean_gain_bps": -31.668,
+    "n": 6124,
+    "t": -88.38
+   },
+   "1064/SPY.US/15m": {
+    "mean_gain_bps": 14.299,
+    "n": 5292,
+    "t": 37.19
+   },
+   "1064/SPY.US/1h": {
+    "mean_gain_bps": -31.426,
+    "n": 1260,
+    "t": -41.52
+   },
+   "1065/BTC-USD.CC/15m": {
+    "mean_gain_bps": 14.653,
+    "n": 34540,
+    "t": 97.2
+   },
+   "1065/BTC-USD.CC/1h": {
+    "mean_gain_bps": -32.4,
+    "n": 8632,
+    "t": -107.96
+   },
+   "1065/EURUSD.FOREX/15m": {
+    "mean_gain_bps": 14.709,
+    "n": 24652,
+    "t": 82.65
+   },
+   "1065/EURUSD.FOREX/1h": {
+    "mean_gain_bps": -32.211,
+    "n": 6124,
+    "t": -88.52
+   },
+   "1065/SPY.US/15m": {
+    "mean_gain_bps": 14.785,
+    "n": 5292,
+    "t": 37.44
+   },
+   "1065/SPY.US/1h": {
+    "mean_gain_bps": -33.15,
+    "n": 1260,
+    "t": -41.02
+   },
+   "20261106/BTC-USD.CC/15m": {
+    "mean_gain_bps": 14.71,
+    "n": 34540,
+    "t": 97.29
+   },
+   "20261106/BTC-USD.CC/1h": {
+    "mean_gain_bps": -31.468,
+    "n": 8632,
+    "t": -103.13
+   },
+   "20261106/EURUSD.FOREX/15m": {
+    "mean_gain_bps": 14.196,
+    "n": 24652,
+    "t": 80.08
+   },
+   "20261106/EURUSD.FOREX/1h": {
+    "mean_gain_bps": -31.697,
+    "n": 6124,
+    "t": -88.61
+   },
+   "20261106/SPY.US/15m": {
+    "mean_gain_bps": 14.353,
+    "n": 5292,
+    "t": 36.98
+   },
+   "20261106/SPY.US/1h": {
+    "mean_gain_bps": -31.957,
+    "n": 1260,
+    "t": -40.09
+   },
+   "521/BTC-USD.CC/15m": {
+    "mean_gain_bps": 14.651,
+    "n": 34540,
+    "t": 96.55
+   },
+   "521/BTC-USD.CC/1h": {
+    "mean_gain_bps": -31.885,
+    "n": 8632,
+    "t": -108.0
+   },
+   "521/EURUSD.FOREX/15m": {
+    "mean_gain_bps": 14.329,
+    "n": 24652,
+    "t": 80.65
+   },
+   "521/EURUSD.FOREX/1h": {
+    "mean_gain_bps": -31.658,
+    "n": 6124,
+    "t": -87.65
+   },
+   "521/SPY.US/15m": {
+    "mean_gain_bps": 14.49,
+    "n": 5292,
+    "t": 37.48
+   },
+   "521/SPY.US/1h": {
+    "mean_gain_bps": -31.309,
+    "n": 1260,
+    "t": -39.5
+   }
+  }
+ },
+ "invariants": {
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": true,
+  "I5": true,
+  "I6": true,
+  "I7": true,
+  "I8": true
+ },
+ "seeds": [
+  521,
+  1064,
+  1065,
+  20261106
+ ],
+ "worlds": 4
+}

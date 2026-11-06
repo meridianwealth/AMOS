@@ -93,35 +93,10 @@ def sub_day_delay(symbol, interval, series):
 
 
 def session_closures(clock, close_at, *, reach_days=14):
-    """R-CL521-3: for each bar, (the close of the session it lies in, the next
-    session's open), only where the market really closes after it. Contiguous
-    trading days are one session (fx runs 17:00 to 17:00 from Monday to Friday,
-    so only Friday's close is a closure). A 24-hour UTC venue has none; a bar
-    outside every session, or a venue with no clock, is not named."""
-    import datetime as _dt
-    if clock.kind is None or clock.venue == "utc_day":
-        return {}
-    one = _dt.timedelta(days=1)
-    by_day, out = {}, {}
-    for d, t in close_at.items():
-        day = clock.day_of(t)
-        if day is None:
-            continue
-        if day not in by_day:
-            close, cur, nxt = clock.bounds(day)[1], day, None
-            for _ in range(reach_days):
-                cur = cur + one
-                b = clock.bounds(cur)
-                if b is None:
-                    continue
-                if b[0] <= close:
-                    close = b[1]
-                    continue
-                nxt = b[0]
-                break
-            by_day[day] = (close, nxt)
-        out[d] = by_day[day]
-    return out
+    """R-CL521-3's closures. The owner is `fill_convention.session_closures`
+    since CL-521's judge half, which reads the same function."""
+    from adaptive_apex.research import fill_convention as fc
+    return fc.session_closures(clock, close_at, reach_days=reach_days)
 
 
 def _record_consumed(inst, interval, spec, fs, start_after, on) -> None:

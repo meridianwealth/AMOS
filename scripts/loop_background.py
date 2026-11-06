@@ -606,12 +606,11 @@ def _intraday_session_plan(sym, series, interval, run_on, lat, basis, inputs,
     from adaptive_apex.research import fill_convention as fc
     fine, src = _fine_for(sym, interval, run_on)
     close_utc, day = _intraday_close_instants(sym, series, interval)
-    if not fine:
-        return fc.plan_fills(series, venue_class=fc.SESSION, interval=interval,
-                             why_no_inputs=f"no finer bars: {src}")
+    from adaptive_apex.research import intraday_session as _isn
     return fc.plan_fills(series, venue_class=fc.SESSION, interval=interval,
                          close_utc=close_utc, fine=fine, latency_s=lat,
                          latency_basis=basis, session_day=day, bounded=bounded,
+                         closure=fc.session_closures(_isn.SessionClock(sym), close_utc),
                          inputs=inputs + (("fine", src),
                                           ("clock", "research/intraday_session.py")))
 
@@ -628,15 +627,12 @@ def _continuous_plan(sym, series, interval, run_on, lat, basis, inputs,
     safe = sym.replace("/", "-").replace(".", "_")
     if interval != "1d":
         fine, src = _fine_for(sym, interval, run_on)
-        if not fine:
-            return fc.plan_fills(series, venue_class=fc.CONTINUOUS, latency_s=lat,
-                                 latency_basis=basis, interval=interval,
-                                 why_no_inputs=f"no finer bars: {src}",
-                                 inputs=inputs, bounded=bounded)
         close_utc, _day = _intraday_close_instants(sym, series, interval)
+        from adaptive_apex.research import intraday_session as _isn
         return fc.plan_fills(series, venue_class=fc.CONTINUOUS, interval=interval,
                              close_utc=close_utc, fine=fine, latency_s=lat,
                              latency_basis=basis, bounded=bounded,
+                             closure=fc.session_closures(_isn.SessionClock(sym), close_utc),
                              inputs=inputs + (("fine", src),
                                               ("clock", "research/intraday_session.py")))
     if not (_md.CACHE / f"{safe}_1h.csv").exists():
@@ -2376,7 +2372,8 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     # first holdout bar.
     trades, closes = rs.trades_for(
         {inst_key: series[:dev_end_i]}, inst_key, family, candidate, cost,
-        fill_path=(_fpath[:dev_end_i - 1] if _fpath is not None else None))
+        fill_path=(_fpath[:dev_end_i - 1] if _fpath is not None else None),
+        plan=fill_plan)
     kc = evaluate_kill_criteria(candidate=sid, validator_asset=inst_key,
                                 trades=trades, closes=closes)
     if _sb is not None:
@@ -2627,7 +2624,8 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     # window. Never raises: a record may not take the judge down.
     try:
         _all_trades, _ = rs.trades_for({inst_key: series}, inst_key, family,
-                                       candidate, cost, fill_path=_fpath)
+                                       candidate, cost, fill_path=_fpath,
+                                        plan=fill_plan)
         _dates = [d for d, _ in series]
         _dv = _pp.trades_in_window(trades, _dates[:dev_end_i],
                                    first=dated[0][0], last=dev_end)

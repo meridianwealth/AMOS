@@ -126,6 +126,11 @@ def build(series: Sequence, fn: Callable, grid: Sequence[Mapping], *,
         split = (tuple(_a[warmup:]), tuple(_b[warmup:]))
     positions = {member_key(p): member_positions(series, fn, p, warmup)
                  for p in grid}
+    if fills is not None and fills.fill_bar:
+        # R-CL521-2/3: each member is carried to where its decisions fill
+        positions = {k: [fills.retimed(dict(enumerate(v, warmup))).positions[warmup + i]
+                         for i in range(len(v))]
+                     for k, v in positions.items()}
     # gross per member, label-filtered, on the judge's dates
     keep = [i for i, d in enumerate(dates) if d in labels]
     member_gross = {}

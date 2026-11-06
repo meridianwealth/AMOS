@@ -1,0 +1,312 @@
+{
+ "accuracy": {
+  "SPY.US/15m": {
+   "state": "MEASURED",
+   "bound_s": 3660.0,
+   "n": 105,
+   "mean_abs_same_series_bps": 6.62,
+   "mean_abs_next_close_bps": 12.73,
+   "gain_bps": 6.1,
+   "t": 5.94,
+   "mean_abs_first_15m_close_bps": null
+  },
+  "SPY.US/1h": {
+   "state": "MEASURED",
+   "bound_s": 3660.0,
+   "n": 25,
+   "mean_abs_same_series_bps": 12.45,
+   "mean_abs_next_close_bps": 2.24,
+   "gain_bps": -10.2,
+   "t": -4.46,
+   "mean_abs_first_15m_close_bps": 4.32
+  },
+  "EURUSD.FOREX/15m": {
+   "state": "MEASURED",
+   "bound_s": 3660.0,
+   "n": 463,
+   "mean_abs_same_series_bps": 3.45,
+   "mean_abs_next_close_bps": 5.54,
+   "gain_bps": 2.08,
+   "t": 8.96,
+   "mean_abs_first_15m_close_bps": null
+  },
+  "EURUSD.FOREX/1h": {
+   "state": "MEASURED",
+   "bound_s": 3660.0,
+   "n": 110,
+   "mean_abs_same_series_bps": 5.22,
+   "mean_abs_next_close_bps": 2.91,
+   "gain_bps": -2.31,
+   "t": -4.98,
+   "mean_abs_first_15m_close_bps": 3.36
+  },
+  "BTC-USD.CC/15m": {
+   "state": "MEASURED",
+   "bound_s": 3600.0,
+   "n": 480,
+   "mean_abs_same_series_bps": 0.0,
+   "mean_abs_next_close_bps": 25.37,
+   "gain_bps": 25.37,
+   "t": 19.72,
+   "mean_abs_first_15m_close_bps": null
+  },
+  "BTC-USD.CC/1h": {
+   "state": "NO_LATE_COLUMN",
+   "bound_s": 3600.0
+  }
+ },
+ "effect": {
+  "SPY.US/15m": {
+   "state": "MEASURED",
+   "bars": 39900,
+   "first": "2020-10-12 13:40",
+   "last": "2026-11-05 21:00",
+   "bound_s": 3660.0,
+   "late_column": true,
+   "decisions_past_close": 7618,
+   "decisions_past_their_bar": 39461,
+   "points": [
+    {
+     "family": "intraday_momentum",
+     "params": {
+      "open_min": 30,
+      "hold_min": 30,
+      "confirm": 0
+     },
+     "decided_entries": 839,
+     "trades_next_close": 839,
+     "trades_ruled": 0,
+     "unfillable_entries": 839,
+     "carried_exits": 0,
+     "fills_moved_one_close": 0,
+     "net_sum_next_close_bps": -1746.7,
+     "net_sum_ruled_bps": 0.0
+    },
+    {
+     "family": "intraday_momentum",
+     "params": {
+      "open_min": 30,
+      "hold_min": 30,
+      "confirm": 1
+     },
+     "decided_entries": 458,
+     "trades_next_close": 458,
+     "trades_ruled": 0,
+     "unfillable_entries": 458,
+     "carried_exits": 0,
+     "fills_moved_one_close": 0,
+     "net_sum_next_close_bps": -1116.3,
+     "net_sum_ruled_bps": 0.0
+    }
+   ]
+  },
+  "SPY.US/1h": {
+   "state": "MEASURED",
+   "bars": 11782,
+   "first": "2020-10-12 13:30",
+   "last": "2026-11-05 21:00",
+   "bound_s": 3660.0,
+   "late_column": true,
+   "decisions_past_close": 3040,
+   "decisions_past_their_bar": 10602,
+   "points": [
+    {
+     "family": "ma_cross",
+     "params": {
+      "N": 20
+     },
+     "decided_entries": 554,
+     "trades_next_close": 554,
+     "trades_ruled": 535,
+     "unfillable_entries": 151,
+     "carried_exits": 97,
+     "fills_moved_one_close": 13,
+     "net_sum_next_close_bps": 1563.9,
+     "net_sum_ruled_bps": 1443.3
+    },
+    {
+     "family": "ma_cross",
+     "params": {
+      "N": 100
+     },
+     "decided_entries": 249,
+     "trades_next_close": 249,
+     "trades_ruled": 237,
+     "unfillable_entries": 84,
+     "carried_exits": 53,
+     "fills_moved_one_close": 17,
+     "net_sum_next_close_bps": 1364.0,
+     "net_sum_ruled_bps": 570.6
+    }
+   ]
+  },
+  "EURUSD.FOREX/15m": {
+   "state": "MEASURED",
+   "bars": 143676,
+   "first": "2020-10-11 23:10",
+   "last": "2026-11-06 01:50",
+   "bound_s": 3660.0,
+   "late_column": true,
+   "decisions_past_close": 1576,
+   "decisions_past_their_bar": 142720,
+   "points": [
+    {
+     "family": "intraday_momentum",
+     "params": {
+      "open_min": 30,
+      "hold_min": 30,
+      "confirm": 0
+     },
+     "decided_entries": 323,
+     "trades_next_close": 323,
+     "trades_ruled": 230,
+     "unfillable_entries": 186,
+     "carried_exits": 0,
+     "fills_moved_one_close": 19,
+     "net_sum_next_close_bps": -467.2,
+     "net_sum_ruled_bps": -298.9
+    },
+    {
+     "family": "intraday_momentum",
+     "params": {
+      "open_min": 30,
+      "hold_min": 30,
+      "confirm": 1
+     },
+     "decided_entries": 135,
+     "trades_next_close": 135,
+     "trades_ruled": 92,
+     "unfillable_entries": 86,
+     "carried_exits": 0,
+     "fills_moved_one_close": 13,
+     "net_sum_next_close_bps": -308.0,
+     "net_sum_ruled_bps": -173.9
+    }
+   ]
+  },
+  "EURUSD.FOREX/1h": {
+   "state": "MEASURED",
+   "bars": 37416,
+   "first": "2020-10-11 23:00",
+   "last": "2026-11-06 02:00",
+   "bound_s": 3660.0,
+   "late_column": true,
+   "decisions_past_close": 632,
+   "decisions_past_their_bar": 36449,
+   "points": [
+    {
+     "family": "ma_cross",
+     "params": {
+      "N": 20
+     },
+     "decided_entries": 2132,
+     "trades_next_close": 2132,
+     "trades_ruled": 2124,
+     "unfillable_entries": 26,
+     "carried_exits": 22,
+     "fills_moved_one_close": 33,
+     "net_sum_next_close_bps": -5587.0,
+     "net_sum_ruled_bps": -5358.3
+    },
+    {
+     "family": "ma_cross",
+     "params": {
+      "N": 100
+     },
+     "decided_entries": 898,
+     "trades_next_close": 898,
+     "trades_ruled": 895,
+     "unfillable_entries": 6,
+     "carried_exits": 8,
+     "fills_moved_one_close": 11,
+     "net_sum_next_close_bps": -2527.4,
+     "net_sum_ruled_bps": -2401.0
+    }
+   ]
+  },
+  "BTC-USD.CC/15m": {
+   "state": "MEASURED",
+   "bars": 322675,
+   "first": "2017-08-17 04:00",
+   "last": "2026-11-05 05:45",
+   "bound_s": 3600.0,
+   "late_column": true,
+   "decisions_past_close": 0,
+   "decisions_past_their_bar": 322644,
+   "points": [
+    {
+     "family": "intraday_momentum",
+     "params": {
+      "open_min": 30,
+      "hold_min": 30,
+      "confirm": 0
+     },
+     "decided_entries": 1694,
+     "trades_next_close": 1694,
+     "trades_ruled": 1694,
+     "unfillable_entries": 0,
+     "carried_exits": 0,
+     "fills_moved_one_close": 0,
+     "net_sum_next_close_bps": -6917.2,
+     "net_sum_ruled_bps": -3140.8
+    },
+    {
+     "family": "intraday_momentum",
+     "params": {
+      "open_min": 30,
+      "hold_min": 30,
+      "confirm": 1
+     },
+     "decided_entries": 881,
+     "trades_next_close": 881,
+     "trades_ruled": 881,
+     "unfillable_entries": 0,
+     "carried_exits": 0,
+     "fills_moved_one_close": 0,
+     "net_sum_next_close_bps": -3000.0,
+     "net_sum_ruled_bps": -555.0
+    }
+   ]
+  },
+  "BTC-USD.CC/1h": {
+   "state": "MEASURED",
+   "bars": 80682,
+   "first": "2017-08-17 04:00",
+   "last": "2026-11-05 05:00",
+   "bound_s": 3600.0,
+   "late_column": false,
+   "decisions_past_close": 0,
+   "decisions_past_their_bar": 0,
+   "points": [
+    {
+     "family": "ma_cross",
+     "params": {
+      "N": 20
+     },
+     "decided_entries": 4900,
+     "trades_next_close": 4900,
+     "trades_ruled": 4900,
+     "unfillable_entries": 0,
+     "carried_exits": 0,
+     "fills_moved_one_close": 0,
+     "net_sum_next_close_bps": 19830.3,
+     "net_sum_ruled_bps": 19830.3
+    },
+    {
+     "family": "ma_cross",
+     "params": {
+      "N": 100
+     },
+     "decided_entries": 1903,
+     "trades_next_close": 1903,
+     "trades_ruled": 1903,
+     "unfillable_entries": 0,
+     "carried_exits": 0,
+     "fills_moved_one_close": 0,
+     "net_sum_next_close_bps": 31733.6,
+     "net_sum_ruled_bps": 31733.6
+    }
+   ]
+  }
+ }
+}
