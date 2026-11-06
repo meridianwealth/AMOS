@@ -226,7 +226,9 @@ def test_the_uniform_correction_is_ARITHMETICALLY_right_and_REFUTED_HERE():
 
     # (b) and the estate's own samples are NOT uniform, so it may not be used.
     #     Under uniformity the middle of three draws is itself uniform on
-    #     [min, max], so landing EXACTLY on an endpoint has probability zero.
+    #     [min, max], so landing on an endpoint has probability zero. CL-561:
+    #     a venue book's state is integer price ticks where the row carries
+    #     that unit; exact bps can move as the same ticks sit at a new mid.
     import json
     import os
     store = os.path.join("data", "health", "per_instrument_cost.jsonl")
@@ -241,7 +243,16 @@ def test_the_uniform_correction_is_ARITHMETICALLY_right_and_REFUTED_HERE():
         s = row.get("quoted_spread_bps_samples")
         if not s or row.get("quoted_spread_width_bps") is None:
             continue
-        vals = sorted(float(x) for x in s)
+        raw = [float(x) for x in s]
+        tick_sizes = row.get("tick_size_bps_samples")
+        if (isinstance(tick_sizes, list) and len(tick_sizes) == len(raw)
+                and all(float(t) > 0 for t in tick_sizes)):
+            vals = sorted(round(v / float(t))
+                          for v, t in zip(raw, tick_sizes))
+        elif row.get("tick_size_bps") is not None and float(row["tick_size_bps"]) > 0:
+            vals = sorted(round(v / float(row["tick_size_bps"])) for v in raw)
+        else:
+            vals = sorted(raw)
         if vals[-1] <= vals[0]:
             continue
         total += 1
@@ -250,8 +261,9 @@ def test_the_uniform_correction_is_ARITHMETICALLY_right_and_REFUTED_HERE():
     if total == 0:
         pytest.skip("no resolved widths in this environment")
     assert at_endpoint == total, (
-        f"{at_endpoint} of {total} resolved widths have their median exactly "
-        "at an endpoint; if that stops being ALL of them the samples have "
+        f"{at_endpoint} of {total} resolved widths have their median "
+        "at an endpoint in the row's declared state unit; if that stops "
+        "being ALL of them the samples have "
         "started to move and the distributional question reopens")
 
 
