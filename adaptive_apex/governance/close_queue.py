@@ -1,0 +1,229 @@
+"""The hand-off close queue: a session submits its close and is free (F140 / CL-572).
+
+THE GAP (R3). A close is a long job that needs nothing from the session that starts it, yet the
+session held it: it chose an output file, watched it, re-read a large context at every look, and lost
+the run at a restart. Nothing recorded what was waiting, nothing told anyone a close had ended, and a
+red had no route once the session had cleared. Hussain asked, 2026-11-06, for sessions to clear and take
+other work while the close runs, and approved this form ("okay let's do it then"):
+
+  * THE OWNER'S SUBMIT IS THE CLOSE (addendum 773 stands: the owning session closes its own assignment).
+    `tools/close_queue.py submit` refuses anyone else, and refuses a close the cheap checks already
+    fail while the session still has its context. The runner only carries the act out, through the same
+    `tools/handoff_check.py --close`, so nothing about what a close proves or writes changes here.
+  * A RED GOES THROUGH THE ASSISTANT BACK TO THE OWNER. The assignment stays OPEN and `report` names the
+    failing checks; the addendum carries the context a cleared session needs.
+
+WHAT THIS MODULE IS: one append-only record, `RECORD_REL`, and the fold over it. A job is QUEUED, RUNNING,
+DONE or CANCELED. Pure but for `read` and `write`; the clock and the process table are passed in.
+
+WHAT A KILL DOES. The verdict is read from the close's OUTPUT, never its exit code, so a runner that dies
+and a new one that finds the close still going lose nothing. A close whose process is gone with no verdict
+in its output DIED and goes back to the queue, at most `MAX_ATTEMPTS` runs in all, and then it is reported
+as DIED rather than retried for ever. Its finished gates are kept by `gate_verdicts`, so a retry on the same
+pinned commit does not run them again.
+
+**LIMITS.** A close started by hand is not on this record and takes gate slots beside it. Nothing wakes a
+reader when a close ends: the assistant reads `report`, and a session sees its own at its next start.
+Nothing restarts the runner after a machine stop until someone runs a command of the tool.
+"""
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Callable, Dict, Iterable, List, Optional, Tuple
+
+RECORD_REL = "data/governance/close_queue.jsonl"
+RUNS_REL = "data/governance/close_runs"
+RUNNER_LOCK_REL = "data/governance/close_queue.runner.lock"
+
+#: How many closes run at once. Decided by `scripts/mc_cl572_close_queue.py`'s pre-registered rule over
+#: the measured gate times; research/R-F140-close-cost.md section 5 carries the run.
+CLOSE_SLOTS = 2
+#: A close that dies with no verdict runs at most this many times. Chosen a priori: one restart and one
+#: more covers a machine stop during a retry; a third death says the close itself is what is dying.
+MAX_ATTEMPTS = 3
+
+QUEUED, RUNNING, DONE, CANCELED = "QUEUED", "RUNNING", "DONE", "CANCELED"
+CLOSED, NOT_CLOSED, ALREADY, REFUSED, DIED = "CLOSED", "NOT_CLOSED", "ALREADY", "REFUSED", "DIED"
+ACTIVE = (QUEUED, RUNNING)
+#: At most this many characters of one failing check are kept on the record; the output file has the rest.
+LINE_ROOM = 900
+
+
+class QueueRefused(Exception):
+    """Nothing was written; the message says why."""
+
+
+@dataclass
+class Job:
+    id: str
+    cluster: str
+    session: str
+    at_head: Optional[str]
+    submitted: str
+    state: str = QUEUED
+    attempts: int = 0
+    pid: Optional[int] = None
+    create_time: Optional[float] = None
+    output: Optional[str] = None
+    started: Optional[str] = None
+    outcome: Optional[str] = None
+    lines: List[str] = field(default_factory=list)
+    finished: Optional[str] = None
+    reported: bool = False
+    why: str = ""
+
+
+def record_path(root=None) -> Path:
+    from adaptive_apex.governance import live_root as LR
+    return Path(LR.live_root(root)) / RECORD_REL
+
+
+def read(path) -> List[dict]:
+    from adaptive_apex.runtime import durable_replace as DR
+    p = Path(path)
+    if not p.exists():
+        return []
+    out = []
+    for line in DR.read_shared_bytes(str(p)).decode("utf-8", errors="replace").splitlines():
+        s = line.strip().strip("\x00")      # a hard stop may leave a NUL tail; a torn row is not a job
+        if not s:
+            continue
+        try:
+            out.append(json.loads(s))
+        except ValueError:
+            continue
+    return out
+
+
+def write(path, row: dict) -> dict:
+    from adaptive_apex.governance.locked_append import append_line
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    append_line(str(p), json.dumps(row, sort_keys=True))
+    return row
+
+
+def fold(rows: Iterable[dict]) -> Dict[str, Job]:
+    """The jobs, oldest first, from the record alone."""
+    jobs: Dict[str, Job] = {}
+    for r in rows:
+        ev, jid = r.get("event"), r.get("id")
+        if ev == "submitted":
+            jobs[jid] = Job(id=jid, cluster=r["cluster"], session=r["session"],
+                            at_head=r.get("at_head"), submitted=r.get("t", ""))
+            continue
+        j = jobs.get(jid)
+        if j is None:
+            continue
+        if ev == "started":
+            j.state, j.attempts = RUNNING, j.attempts + 1
+            j.pid, j.create_time = r.get("pid"), r.get("create_time")
+            j.output, j.started = r.get("output"), r.get("t")
+        elif ev == "finished":
+            j.outcome, j.lines, j.finished = r.get("outcome"), r.get("lines") or [], r.get("t")
+            j.state = QUEUED if j.outcome == DIED and j.attempts < MAX_ATTEMPTS else DONE
+        elif ev == "canceled":
+            j.state, j.why = CANCELED, r.get("why", "")
+        elif ev == "reported":
+            j.reported = True
+    return jobs
+
+
+def active_for(jobs: Dict[str, Job], cluster: str) -> Optional[Job]:
+    return next((j for j in jobs.values() if j.cluster == cluster and j.state in ACTIVE), None)
+
+
+def preflight_failures(verdict: dict) -> List[str]:
+    """The checks that already fail from a verify run without tests or gates. T reads
+    NOT RUN there, by design, so it is left out unless nothing reaches the cluster's files."""
+    out = []
+    for k, (ok, why) in (verdict.get("checks") or {}).items():
+        if ok or (k == "T" and "NOT RUN" in str(why)):
+            continue
+        out.append(f"{k}: {why}")
+    return out or [m for m in verdict.get("missing") or [] if not verdict.get("checks")]
+
+
+def submit(path, *, cluster: str, session: str, owner: Optional[str], state: Optional[str],
+           at_head: str, t: str, preflight: Iterable[str]) -> dict:
+    """Queue the owner's close, or refuse and write nothing."""
+    from adaptive_apex.governance.locked_append import pair_lock
+    if owner != session:
+        raise QueueRefused(f"{cluster} is owned by {owner or 'nobody'}, not {session}: "
+                           "the owning session closes its own assignment")
+    if state != "OPEN":
+        raise QueueRefused(f"{cluster} has no OPEN assignment to close (it reads {state})")
+    bad = list(preflight)
+    if bad:
+        raise QueueRefused(f"{cluster} would fail its close now, nothing queued, so fix these while "
+                           "this session has its context:\n  " + "\n  ".join(bad))
+    with pair_lock(str(path)):
+        jobs = fold(read(path))
+        cur = active_for(jobs, cluster)
+        if cur is not None:
+            raise QueueRefused(f"{cluster} is already {cur.state} as {cur.id}")
+        jid = f"{cluster.split('-')[0]}-{t.replace(':', '').replace('-', '')}-{len(jobs) + 1}"
+        return write(path, {"event": "submitted", "id": jid, "cluster": cluster, "session": session,
+                            "at_head": at_head, "t": t})
+
+
+_VERDICTS: Tuple[Tuple[str, str], ...] = ((r"^CLOSED ", CLOSED), (r"^NOT CLOSED", NOT_CLOSED),
+                                          (r"^ALREADY ", ALREADY), (r"^REFUSED", REFUSED))
+
+
+def read_outcome(text: str) -> Tuple[str, List[str]]:
+    """(outcome, the lines a reader acts on) from a close's own output. The header and every failing
+    check; DIED when the close printed no verdict, whatever its exit code said."""
+    keep = [ln.strip()[:LINE_ROOM] for ln in text.splitlines()
+            if ln.startswith("HANDOFF CHECK ") or ln.startswith("  BAD ") or re.match(r"^(NOT CLOSED|REFUSED)", ln)]
+    for rx, word in _VERDICTS:
+        if re.search(rx, text, re.M):
+            return word, keep
+    return DIED, keep
+
+
+def tick(path, *, alive: Callable[[Job], bool], start: Callable[[Job], dict],
+         read_output: Callable[[Job], str], now: Callable[[], str], cap: int = CLOSE_SLOTS) -> List[Job]:
+    """One pass of the runner: settle every RUNNING close whose process has gone, then start
+    the oldest QUEUED ones up to `cap`. Returns the jobs still active."""
+    jobs = fold(read(path))
+    for j in jobs.values():
+        if j.state == RUNNING and not alive(j):
+            outcome, lines = read_outcome(read_output(j))
+            write(path, {"event": "finished", "id": j.id, "outcome": outcome, "lines": lines,
+                         "attempt": j.attempts, "t": now()})
+    jobs = fold(read(path))
+    running = sum(j.state == RUNNING for j in jobs.values())
+    for j in sorted((x for x in jobs.values() if x.state == QUEUED), key=lambda x: x.submitted):
+        if running >= cap:
+            break
+        write(path, {"event": "started", "id": j.id, **start(j), "t": now()})
+        running += 1
+    return [j for j in fold(read(path)).values() if j.state in ACTIVE]
+
+
+def report_lines(job: Job) -> List[str]:
+    """What the assistant relays for one finished close."""
+    head = f"{job.outcome} {job.cluster} (owner {job.session}, {job.id}, run {job.attempts})"
+    if job.outcome in (CLOSED, ALREADY):
+        return [head]
+    tail = {NOT_CLOSED: "the assignment stays OPEN: hand this back to the owner",
+            REFUSED: "the close refused itself: read the line above",
+            DIED: f"died with no verdict in {job.attempts} runs: read the output, then resubmit"}.get(job.outcome, "")
+    return [head, *[f"  {ln}" for ln in job.lines], f"  output: {job.output}", f"  {tail}"]
+
+
+def session_lines(jobs: Dict[str, Job], session: Optional[str], limit: int = 6) -> List[str]:
+    """One short line per close a session should know of at its start: running, or ended and not yet relayed."""
+    out = []
+    for j in jobs.values():
+        if session and j.session != session:
+            continue
+        if j.state in ACTIVE:
+            out.append(f"CLOSE QUEUE: {j.cluster} {j.state} ({j.id})")
+        elif j.state == DONE and not j.reported:
+            out.append(f"CLOSE QUEUE: {j.cluster} {j.outcome}; `tools/close_queue.py status` has the failing checks")
+    return out[-limit:]

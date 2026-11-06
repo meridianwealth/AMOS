@@ -393,7 +393,8 @@ def read_run(r: dict) -> str:
 
 def run_gates(release_root: Path, selection: dict, *, python: str, on: str,
               runner: Optional[Callable] = None, timeout: int = TIMEOUT_S, workers: int = WORKERS,
-              slots=None, cap: int = BUDGETED_CONCURRENCY) -> dict:
+              slots=None, cap: int = BUDGETED_CONCURRENCY,
+              on_result: Optional[Callable[[str, dict], None]] = None) -> dict:
     """Run each selected gate INSIDE the release and read the result.
 
     CL-423 (C): a BUDGETED gate runs only while it holds a cross-session slot
@@ -401,20 +402,34 @@ def run_gates(release_root: Path, selection: dict, *, python: str, on: str,
     have their own pool of at most `cap` workers, so a budgeted gate waiting
     for a slot never holds up the other gates; the total stays `workers`.
     With an injected `runner` and no `slots`, no slot is taken (a test seam,
-    like `attr_f`)."""
+    like `attr_f`).
+
+    F140 / CL-573: `on_result(gate, result)` is told each result as it is known, so the
+    caller can keep it past a kill. It may be called from a worker thread and it never
+    breaks the run."""
     run = runner or _default_runner
     if slots is None and runner is None:
         slots = slot_dir()
     results: Dict[str, dict] = {}
+
+    def tell(gate: str, result: dict) -> None:
+        if on_result is not None:
+            try:
+                on_result(gate, result)
+            except Exception as exc:                    # noqa: BLE001 - a record never stops a gate
+                print(f"  gate record: {gate} not written ({type(exc).__name__}: {exc})", flush=True)
+
     todo = []
     for g, why in selection["gates"].items():
         src_path = release_root / g
         if not src_path.is_file():
             results[g] = {"verdict": ERROR, "why": "selected but absent from the release", "selected_for": why}
+            tell(g, results[g])
             continue
         sig = signal_of(src_path.read_text(encoding="utf-8", errors="replace"))
         if sig["kind"] != "RUN":
             results[g] = {"verdict": sig["kind"], "why": sig["why"], "selected_for": why}
+            tell(g, results[g])
             continue
         argv = [python, g]
         for f in sig["date_flags"]:
@@ -441,8 +456,10 @@ def run_gates(release_root: Path, selection: dict, *, python: str, on: str,
             extra["red_clauses"] = AR.red_clauses(g, out) if out is not None else None
         # F118 / CL-535: one flushed line per finished gate, so a working close is told from a dead one
         print(f"  gate {g}: {verdict} rc {r.get('rc')} in {r.get('seconds')} s", flush=True)
-        return g, {"verdict": verdict, "argv": argv[1:], "selected_for": why,
-                   "budget_s": budget, **extra, **r}
+        res = {"verdict": verdict, "argv": argv[1:], "selected_for": why,
+               "budget_s": budget, **extra, **r}
+        tell(g, res)
+        return g, res
 
     budgeted = [t for t in todo if t[0] in GATE_BUDGETS_S]
     plain = [t for t in todo if t[0] not in GATE_BUDGETS_S]

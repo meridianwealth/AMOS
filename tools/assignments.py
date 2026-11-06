@@ -176,13 +176,20 @@ def main(argv=None) -> int:
                      "RULED_UNHELD after one run day"))
         elif a.cmd == "status":
             st = AS.load()
+            try:                # F140 / CL-572: a close on the queue; the record is a reading, never a stop
+                from adaptive_apex.governance import close_queue as _CQ
+                _jobs = _CQ.fold(_CQ.read(_CQ.record_path(REPO)))
+            except Exception:   # noqa: BLE001
+                _jobs = {}
             for c, hist in sorted(st.items()):
                 if a.cluster and c != a.cluster:
                     continue
                 x = hist[-1]
+                _q = next((j for j in _jobs.values() if j.cluster == c and j.state in ("QUEUED", "RUNNING")), None)
                 print(f"{x.key:40s} {x.state:9s} {x.session}  handed {x.handed_on} by "
                       f"{x.handed_by}; rows {x.rows}{'; added ' + str(x.added) if x.added else ''}"
                       f"{'; closed ' + x.closed_on if x.closed_on else ''}"
+                      f"{'; CLOSE ' + _q.state if _q else ''}"
                       f"{'; reopened x' + str(x.reopened) if x.reopened else ''}"
                       f"{'; moved to ' + x.moved_to if x.moved_to else ''}"
                       + "".join(f"; CL-{r} moved to {m.get('moved_to')}" for r, m in x.moved_out.items()))

@@ -1,0 +1,229 @@
+r"""Submit a hand-off close and be free: it runs detached, and its result waits on a record (F140 / CL-572).
+
+    py -3.14 tools/close_queue.py submit F91-SESSION-ACCOUNTABILITY --session ID   # the owner's act
+    py -3.14 tools/close_queue.py status [--session ID]                            # what is waiting, running, done
+    py -3.14 tools/close_queue.py report [--ack --by NAME]                         # finished, not yet relayed
+    py -3.14 tools/close_queue.py cancel JOB --by NAME --why TEXT                  # a queued close only
+
+`submit` runs the cheap checks now and refuses if they already fail, so a session fixes that while it
+still has its context; otherwise it records the close against the current commit and returns at once,
+and the session may clear. `tools/handoff_check.py --close` still does the closing, unchanged in what it
+proves. Every command but `cancel` starts the runner if work is waiting and none is alive, which is
+how the queue recovers after a machine stop. The module's docstring is the design:
+`adaptive_apex/governance/close_queue.py`.
+
+Exit 0 done, 1 refused, 2 misuse.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+if str(REPO) not in sys.path:                                  # pragma: no cover
+    sys.path.insert(0, str(REPO))
+
+from adaptive_apex.governance import close_queue as CQ          # noqa: E402
+
+POLL_S = 20.0
+
+
+def _now() -> str:
+    return _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _live() -> Path:
+    from adaptive_apex.governance import live_root as LR
+    return Path(LR.live_root(REPO))
+
+
+def _create_time(pid) -> float | None:
+    try:
+        import psutil
+        return psutil.Process(int(pid)).create_time()
+    except Exception:                                           # noqa: BLE001 - read as gone
+        return None
+
+
+def process_alive(job: CQ.Job) -> bool:
+    """The process the record names, and no other that later took its pid."""
+    if not job.pid:
+        return False
+    got = _create_time(job.pid)
+    if got is None:
+        return False
+    return job.create_time is None or abs(got - float(job.create_time)) < 2.0
+
+
+def _try_runner_lock(live: Path):
+    from adaptive_apex.governance.locked_append import _lock
+    p = live / CQ.RUNNER_LOCK_REL
+    p.parent.mkdir(parents=True, exist_ok=True)
+    fh = open(p, "a+b")
+    try:
+        _lock(fh)
+    except OSError:
+        fh.close()
+        return None
+    return fh
+
+
+def ensure_runner(live: Path | None = None) -> bool:
+    """Start the detached runner if work is waiting and no runner holds the lock. True if one was started."""
+    live = live or _live()
+    if not any(j.state in CQ.ACTIVE for j in CQ.fold(CQ.read(live / CQ.RECORD_REL)).values()):
+        return False
+    fh = _try_runner_lock(live)
+    if fh is None:
+        return False
+    fh.close()
+    script = str(Path(__file__).resolve())
+    if os.name == "nt":
+        # Start-Process leaves the shell's job object, which is what survives a session restart
+        cmd = (f"Start-Process -WindowStyle Hidden -WorkingDirectory '{REPO}' -FilePath '{sys.executable}' "
+               f"-ArgumentList '-u','{script}','run'")
+        subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", cmd], check=True,
+                       capture_output=True, timeout=120)
+    else:                                                       # pragma: no cover
+        subprocess.Popen([sys.executable, "-u", script, "run"], cwd=str(REPO), start_new_session=True,
+                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return True
+
+
+def run_runner(live: Path | None = None, poll: float = POLL_S, argv_for=None) -> int:
+    """The runner: holds the lock, runs closes up to the cap, and exits when none is left."""
+    live = live or _live()
+    fh = _try_runner_lock(live)
+    if fh is None:
+        print("a runner already holds the lock")
+        return 0
+    path = live / CQ.RECORD_REL
+    runs = live / CQ.RUNS_REL
+    runs.mkdir(parents=True, exist_ok=True)
+    children: dict = {}
+
+    def start(job: CQ.Job) -> dict:
+        out = runs / f"{job.id}-run{job.attempts + 1}.txt"
+        argv = (argv_for(job) if argv_for else
+                [sys.executable, "-u", str(REPO / "tools" / "handoff_check.py"), job.cluster, "--close",
+                 "--session", job.session] + (["--gates-at", job.at_head] if job.at_head else []))
+        with open(out, "ab") as sink:
+            child = subprocess.Popen(argv, cwd=str(REPO), stdin=subprocess.DEVNULL, stdout=sink,
+                                     stderr=subprocess.STDOUT, env={**os.environ, "PYTHONUTF8": "1"})
+        children[child.pid] = child
+        return {"pid": child.pid, "create_time": _create_time(child.pid), "output": str(out)}
+
+    def alive(job: CQ.Job) -> bool:
+        child = children.get(job.pid)
+        if child is not None and child.poll() is not None:      # ours and ended: its handle would read as alive
+            return False
+        return process_alive(job)
+
+    def read_output(job: CQ.Job) -> str:
+        from adaptive_apex.runtime import durable_replace as DR
+        try:
+            return DR.read_shared_bytes(str(job.output)).decode("utf-8", errors="replace")
+        except (OSError, TypeError, ValueError):
+            return ""
+
+    try:
+        while CQ.tick(path, alive=alive, start=start, read_output=read_output, now=_now):
+            time.sleep(poll)
+    finally:
+        fh.close()
+    return 0
+
+
+def cmd_submit(a) -> int:
+    from adaptive_apex.governance import assignments as AS
+    from adaptive_apex.governance import handoff_check as HC
+    live = _live()
+    cur = AS.current(a.cluster, state=AS.load())
+    verdict = HC.verify(a.cluster, run_tests=False, run_gates=False) if cur else {}
+    head = HC.head_commit()
+    try:
+        row = CQ.submit(live / CQ.RECORD_REL, cluster=a.cluster, session=a.session,
+                        owner=cur.session if cur else None, state=cur.state if cur else None,
+                        at_head=head, t=_now(), preflight=CQ.preflight_failures(verdict))
+    except CQ.QueueRefused as e:
+        print(f"REFUSED: {e}")
+        return 1
+    ensure_runner(live)
+    print(f"QUEUED {row['id']}: {a.cluster} at {head[:10]}. This session may clear its context. "
+          "amos-assistant reads the result from `tools/close_queue.py report`.")
+    return 0
+
+
+def cmd_status(a) -> int:
+    live = _live()
+    ensure_runner(live)
+    jobs = CQ.fold(CQ.read(live / CQ.RECORD_REL))
+    shown = [j for j in jobs.values() if not a.session or j.session == a.session]
+    for j in shown:
+        if j.state == CQ.DONE and j.reported and not a.all:
+            continue
+        print(f"{j.id:34s} {j.state:8s} {j.cluster} ({j.session}) run {j.attempts}"
+              + (f" {j.outcome}" if j.state == CQ.DONE else "") + (f" output {j.output}" if j.output else ""))
+        if j.state == CQ.DONE and j.outcome != CQ.CLOSED:
+            print("\n".join(f"    {ln}" for ln in j.lines))
+    return 0
+
+
+def cmd_report(a) -> int:
+    live = _live()
+    ensure_runner(live)
+    path = live / CQ.RECORD_REL
+    done = [j for j in CQ.fold(CQ.read(path)).values() if j.state == CQ.DONE and not j.reported]
+    for j in done:
+        print("\n".join(CQ.report_lines(j)))
+        if a.ack:
+            if not a.by:
+                print("REFUSED: --ack needs --by")
+                return 2
+            CQ.write(path, {"event": "reported", "id": j.id, "by": a.by, "t": _now()})
+    if not done:
+        print("no finished close waits to be relayed")
+    return 0
+
+
+def cmd_cancel(a) -> int:
+    path = _live() / CQ.RECORD_REL
+    j = CQ.fold(CQ.read(path)).get(a.job)
+    if j is None or j.state != CQ.QUEUED:
+        print(f"REFUSED: {a.job} is {j.state if j else 'unknown'}; only a QUEUED close can be canceled")
+        return 1
+    CQ.write(path, {"event": "canceled", "id": j.id, "by": a.by, "why": a.why, "t": _now()})
+    print(f"CANCELED {j.id}")
+    return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("submit")
+    s.add_argument("cluster")
+    s.add_argument("--session", required=True)
+    st = sub.add_parser("status")
+    st.add_argument("--session")
+    st.add_argument("--all", action="store_true", help="also closes already relayed")
+    r = sub.add_parser("report")
+    r.add_argument("--ack", action="store_true")
+    r.add_argument("--by")
+    c = sub.add_parser("cancel")
+    c.add_argument("job")
+    c.add_argument("--by", required=True)
+    c.add_argument("--why", required=True)
+    sub.add_parser("run", help="the detached runner; a command starts it, not a person")
+    a = ap.parse_args(argv)
+    sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
+    return {"submit": cmd_submit, "status": cmd_status, "report": cmd_report, "cancel": cmd_cancel,
+            "run": lambda _a: run_runner()}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

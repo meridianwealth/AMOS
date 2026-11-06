@@ -87,6 +87,7 @@ _TAG = re.compile(r"^(?:\*\*)?(FIXED CL-\d+|RULING CL-\d+|CL-\d+|LIMIT\s*[—–
 _TRAILING_TAG = re.compile(r"`(FIXED CL-\d+|RULING CL-\d+|CL-\d+|LIMIT\s*[—–-][^`]+|"
                            r"ROW\s+[^`\s]+)`\s*[.;]?\s*$", re.I)
 _CLID = re.compile(r"\bCL-(\d+)\b")
+_CLID_FULL = re.compile(r"\bCL-\d+\b")
 _TESTREF = re.compile(r"`?(tests/test_[A-Za-z0-9_]+\.py)`?")
 
 
@@ -1076,6 +1077,87 @@ def fold_range(session: str, since: str, repo: Path = REPO) -> dict:
             "head": head_commit(repo)}
 
 
+def own_commits(cluster: str, rows: Iterable[str], files: Iterable[str], commits: Sequence[dict],
+                others: Sequence[dict]) -> Tuple[List[str], List[dict]]:
+    """F140 / CL-573: which of a session's commits since the hand are THIS cluster's. Pure.
+
+    `fold_range` takes every commit the session made since the hand, so a session
+    holding several clusters reran the other clusters' gates in each close: on
+    2026-11-06, F91 selected 164 gates against 47 for its own commits, F109 285
+    against 2. A commit is set aside only on POSITIVE evidence that another close
+    answers for it: it names another cluster of this session whose close has not
+    yet happened or happened on or after that commit, and it does not name this
+    cluster or its rows, or touch its files. Anything else stays, so a commit naming
+    nothing, or naming a cluster nobody's close will read, is never lost.
+
+    `commits`: {"sha", "message", "paths", "day"}; `others`: {"cluster", "rows", "closed_on"}."""
+    own_rows, own_files = set(rows), set(files)
+    mine = cluster.split("-")[0]
+    keep: List[str] = []
+    aside: List[dict] = []
+    for c in commits:
+        named = set(_F_NUMBER.findall(c["message"]))
+        faults = set(_CLID_FULL.findall(c["message"]))
+        cover = None
+        if mine not in named and not (faults & own_rows) and not (set(c["paths"]) & own_files):
+            for o in others:
+                closes_later = o.get("closed_on") is None or str(o["closed_on"]) >= str(c["day"])
+                if closes_later and (o["cluster"].split("-")[0] in named or faults & set(o.get("rows") or ())):
+                    cover = o["cluster"]
+                    break
+        if cover:
+            aside.append({"commit": c["sha"], "covered_by": cover})
+        else:
+            keep.append(c["sha"])
+    return keep, aside
+
+
+def _commit_facts(sha: str, repo: Path) -> dict:
+    return {"sha": sha, "message": git("log", "-1", "--format=%B", sha, repo=repo).stdout,
+            "paths": git("show", "--name-only", "--format=", sha, repo=repo).stdout.split(),
+            "day": git("log", "-1", "--format=%cs", sha, repo=repo).stdout.strip()}
+
+
+def close_range(a, *, repo: Path = REPO, at: Optional[str] = None, state=None, clusters=None) -> dict:
+    """The range check G reads: this cluster's own commits (`own_commits`), and the
+    head PINNED to `at` when the close queue fixed one, so a close resumed after a
+    kill finds its gates' records under the same commit however far HEAD has moved.
+    A pin older than the fold's newest commit, or off this line, is ignored and said so:
+    the newest head is the safe reading. A close-only hand, and a narrowing that would
+    leave nothing, read the session's whole range as before."""
+    rng = fold_range(a.session, a.handed_on, repo)
+    if rng["commits"] and not getattr(a, "close_only", False):
+        state = state if state is not None else AS.load()
+        clusters = clusters if clusters is not None else cluster_table()
+        cc = clusters.get(a.cluster)
+        others = []
+        for key, hist in state.items():
+            x = hist[-1]
+            if key != a.cluster and x.session == a.session and x.state in ("OPEN", "CLOSED"):
+                others.append({"cluster": key, "rows": list(x.rows) + list(x.added),
+                               "closed_on": x.closed_on if x.state == "CLOSED" else None})
+        facts = [_commit_facts(c, repo) for c in rng["commits"]]
+        keep, aside = own_commits(a.cluster, list(a.rows) + list(a.added),
+                                  getattr(cc, "files", ()) or (), facts, others)
+        if keep and aside:
+            changed: set = set()
+            for f in facts:
+                if f["sha"] in keep:
+                    changed |= set(f["paths"])
+            rng.update(commits=keep, changed=sorted(changed), set_aside=aside,
+                       base=git("rev-parse", f"{keep[-1]}^", repo=repo).stdout.strip())
+    if at:
+        on_line = is_commit(at, repo) and is_ancestor(at, repo)
+        covers = on_line and all(
+            git("merge-base", "--is-ancestor", c, at, repo=repo).returncode == 0 for c in rng["commits"])
+        if covers:
+            rng["head"] = at
+            rng["pinned"] = at
+        else:
+            rng["pin_ignored"] = f"{at[:10]} is not on this line, or the fold has a commit after it"
+    return rng
+
+
 def _owning_fault(gate: str, rows: Dict[str, str]) -> Optional[str]:
     stem = Path(gate).stem
     hits = sorted(cid for cid, text in rows.items() if stem in text)
@@ -1317,28 +1399,56 @@ def attribute_fold_gates(rng: dict, gates: Iterable[str], on: str, repo: Path = 
     return {g: {"verdict": attribution_of(ps), "pairs": ps} for g, ps in pairs.items()}
 
 
+#: F140 / CL-573 (Hussain at the terminal, 2026-11-06, approving this reading of addendum 937):
+#: the base side runs only the gates failing at the head, because `read_fold_gates` and `check_gates`
+#: read a base verdict only for those. "all" reverts it in one word to every selected gate on both sides.
+BASE_RUNS = "failing"
+
+
+def _base_selection(selection: dict, head: Dict[str, dict]) -> dict:
+    """The selection the base side runs. A gate with no head result stays, so a missing
+    result is never read as a pass by having skipped its other side."""
+    from adaptive_apex.governance import release_gates as RG
+    if BASE_RUNS == "all":
+        return selection
+    gates = {g: w for g, w in selection["gates"].items()
+             if (head.get(g) or {}).get("verdict") in RG.FAILING or g not in head}
+    print(f"  base: {len(gates)} of {len(selection['gates'])} gate(s), those failing at the head", flush=True)
+    return {**selection, "gates": gates}
+
+
 def run_fold_gates(rng: dict, selection: dict, on: str, repo: Path = REPO) -> Tuple[dict, dict]:
     """Each side in its OWN hermetic export over its OWN estate copy, history
-    carried (CL-425), never the live tree; the live repository is watched."""
+    carried (CL-425), never the live tree; the live repository is watched.
+
+    F140 / CL-573: the head first, then the base for what failed there, and each gate's
+    record written as that gate ends, so a killed close keeps what it finished."""
     import datetime as _dt
     from adaptive_apex.governance import gate_verdicts as GV
     from adaptive_apex.governance import release_gates as RG
     from adaptive_apex.governance import repo_watch
     from adaptive_apex.governance import sealed_suite as SS
     rt = _tools_module("release")
-    out = {}
+    out: Dict[str, dict] = {}
+
+    def recorder(commit: str, side: str):
+        def write_one(gate: str, result: dict) -> None:
+            GV.write(GV.rows_for({gate: result}, commit=commit, on=on, side=side,
+                                 read_blob=lambda c, g: _blob_at(c, g, repo),
+                                 signal=lambda t: RG.signal_of(t)))
+        return write_one
+
     with repo_watch.watched("fold_close_gates", repo):
         for side in ("head", "base"):
             commit = rng[side]
-            todo, reused = _gates_to_run(selection, commit, on, side, repo)
+            sel = selection if side == "head" else _base_selection(selection, out["head"])
+            todo, reused = _gates_to_run(sel, commit, on, side, repo)
             ran: dict = {}
             if todo["gates"]:                               # all on record: not even an export
                 where = rt._hermetic_release(commit, _dt.date.fromisoformat(on), with_artifacts=True)
                 SS.carry_history(repo, where, commit)
-                ran = RG.run_gates(where, todo, python=sys.executable, on=on)
-                GV.write(GV.rows_for(ran, commit=commit, on=on, side=side,
-                                     read_blob=lambda c, g: _blob_at(c, g, repo),
-                                     signal=lambda t: RG.signal_of(t)))
+                ran = RG.run_gates(where, todo, python=sys.executable, on=on,
+                                   on_result=recorder(commit, side))
             out[side] = dict(sorted({**ran, **reused}.items()))
     return out["head"], out["base"]
 
@@ -1374,7 +1484,7 @@ def _gates_to_run(selection: dict, commit: str, on: str, side: str,
 
 def check_gates(a, *, repo: Path = REPO, on: Optional[str] = None, gates_f=None,
                 rows_f=None, range_f=None, index_f=None, accepted_f=None,
-                attr_f=None) -> Tuple[bool, str, dict]:
+                attr_f=None, at: Optional[str] = None) -> Tuple[bool, str, dict]:
     """Check G for the current assignment `a`. The CL-444 entries are resolved
     on the committed ledger only when a selected gate carries one. A gate the
     window reads as the fold's regression is attributed (CL-441) by `attr_f`,
@@ -1382,7 +1492,7 @@ def check_gates(a, *, repo: Path = REPO, on: Optional[str] = None, gates_f=None,
     injected `gates_f` and no `attr_f`, nothing is attributed and it blocks."""
     import datetime as _dt
     from adaptive_apex.governance import release_gates as RG
-    rng = (range_f or (lambda s, d: fold_range(s, d, repo)))(a.session, a.handed_on)
+    rng = (range_f(a.session, a.handed_on) if range_f else close_range(a, repo=repo, at=at))
     if not rng["commits"]:
         return (False, f"no commit by {a.session} since the hand ({a.handed_on}): "
                        "no fold to rerun the gates of", {"range": rng})
@@ -1409,6 +1519,11 @@ def check_gates(a, *, repo: Path = REPO, on: Optional[str] = None, gates_f=None,
     attribution = attr_f(rng, bad, on) if (bad and attr_f) else {}
     ok, why, detail = read_fold_gates(sel["gates"], head, base, (rows_f or open_fault_rows)(),
                                       accepted, attribution)
+    if rng.get("set_aside"):                                    # CL-573: what this close did not read, named
+        by = sorted({x["covered_by"] for x in rng["set_aside"]})
+        why += f"; {len(rng['set_aside'])} commit(s) set aside for their own close: {', '.join(by)}"
+    if rng.get("pin_ignored"):
+        why += f"; pin ignored: {rng['pin_ignored']}"
     return (ok, why, {"range": rng, "selection": sel, **detail})
 
 
@@ -1422,7 +1537,8 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
            at_head_f=None, tests_f=None, select_f=None, head: Optional[str] = None,
            run_tests: bool = True, exists_f=None, open_rows_f=None,
            head_rerun_f=None, claims_f=None, head_text_f=None, work_text_f=None,
-           head_run_f=None, run_gates: bool = False, gates_f=None, rows_f=None) -> dict:
+           head_run_f=None, run_gates: bool = False, gates_f=None, rows_f=None,
+           gates_at: Optional[str] = None) -> dict:
     """The six checks for `cluster`'s CURRENT assignment. Returns
     {passed, missing, checks: {X: (ok, detail)}, session, head, tests}."""
     state = state if state is not None else AS.load(root)
@@ -1514,7 +1630,7 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
     out["live_stores"] = stores
     # CL-421: G runs at --close only; None is "not run", never a pass
     if run_gates:
-        g_ok, g_why, out["gates"] = check_gates(a, repo=repo, gates_f=gates_f, rows_f=rows_f)
+        g_ok, g_why, out["gates"] = check_gates(a, repo=repo, gates_f=gates_f, rows_f=rows_f, at=gates_at)
         checks["G"] = (g_ok, g_why)
     out["excused"] = excused
     out["reds"] = reds                              # CL-337: {node id: reading}

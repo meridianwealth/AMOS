@@ -43,6 +43,8 @@ def main(argv=None) -> int:
     ap.add_argument("--closed", action="store_true",
                     help="re-verify every CLOSED assignment (read-only)")
     ap.add_argument("--no-tests", action="store_true")
+    ap.add_argument("--gates-at", help="F140: the commit check G reads as the fold's head; the close queue "
+                                       "fixes it at submission (ignored and said so if the fold has moved past it)")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     # F118 / CL-535: line-buffered, so a close redirected to a file shows its lines as they happen
@@ -62,7 +64,7 @@ def main(argv=None) -> int:
         ap.error("name a cluster, or --closed")
     # CL-421 (addendum 937): the fold's gates are rerun at --close only
     v = HC.verify(a.cluster, state=state, run_tests=not a.no_tests,
-                  run_gates=bool(a.close) and not a.no_tests)
+                  run_gates=bool(a.close) and not a.no_tests, gates_at=a.gates_at)
     print(json.dumps(v, indent=1, default=str) if a.json else "\n".join(HC.render(v)))
     if a.close:
         cur = AS.current(a.cluster, state=state)

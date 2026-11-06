@@ -229,7 +229,7 @@ def test_the_close_runs_only_what_is_not_on_record_and_merges_the_two(monkeypatc
     monkeypatch.setattr(SS, "carry_history", lambda *a: None)
     monkeypatch.setattr(GV, "write", lambda rows, path=None: True)
     monkeypatch.setattr(GV, "rows_for", lambda *a, **k: [])
-    monkeypatch.setattr(RG, "run_gates", lambda where, sel, python, on: {g: {"verdict": "RED"} for g in sel["gates"]})
+    monkeypatch.setattr(RG, "run_gates", lambda where, sel, python, on, **_kw: {g: {"verdict": "RED"} for g in sel["gates"]})
 
     def split(sel, commit, on, side, repo):
         if side == "base":

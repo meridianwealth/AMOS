@@ -34,6 +34,10 @@ from typing import Callable, List, Optional
 #: and a budgeted gate runs for tens of minutes, so one line a minute is
 #: visible within a glance at the close without flooding its log.
 WAIT_LINE_S = 60.0
+#: F140 / CL-572: a wait line prints only when the holders change, and otherwise this often, so a
+#: long wait still shows a live close without burying it: 2,118 of F16's 2,351 output lines were waits.
+#: Chosen a priori: the longest budgets run for hours and a holder change is what a reader acts on.
+WAIT_QUIET_S = 900.0
 
 
 def slot_dir(root=None) -> Path:
@@ -121,7 +125,8 @@ def _clear_holder(directory, i: int) -> None:
 @contextlib.contextmanager
 def gate_slot(directory, *, cap: int = 2, label: str = "",
               poll: float = 2.0, say: Optional[Callable[[str], None]] = None,
-              line_every: float = WAIT_LINE_S, clock: Callable[[], float] = time.monotonic):
+              line_every: float = WAIT_LINE_S, clock: Callable[[], float] = time.monotonic,
+              quiet_every: float = WAIT_QUIET_S):
     """Hold one of `cap` slots for the life of the block, waiting until one is
     free. A slot is an exclusive OS lock on one byte of its lock file (the
     estate's own primitive, `locked_append`), so the OS releases it when the
@@ -141,6 +146,7 @@ def gate_slot(directory, *, cap: int = 2, label: str = "",
     emit = say if say is not None else (lambda line: print(line, flush=True))
     t0 = clock()
     next_line = t0 + line_every
+    said, said_at = None, None      # F140 / CL-572: what the last wait line named, and when
     while True:
         for i in range(max(1, int(cap))):
             fh = open(d / f"slot-{i}.lock", "a+b")
@@ -162,6 +168,10 @@ def gate_slot(directory, *, cap: int = 2, label: str = "",
         now = clock()
         if now >= next_line:
             with contextlib.suppress(Exception):     # a line never stops the wait
-                emit(wait_line(d, cap=cap, label=label, waited_s=now - t0))
+                line = wait_line(d, cap=cap, label=label, waited_s=now - t0)
+                naming = line.split("; ", 1)[-1]     # the holders, without the seconds waited
+                if naming != said or said_at is None or now - said_at >= quiet_every:
+                    emit(line)
+                    said, said_at = naming, now
             next_line = now + line_every
         time.sleep(poll)
