@@ -14,6 +14,9 @@ family and shape named as a candidate below is a PROPOSAL for Hussain; admission
 addendum 533 R2's breadth test at build time, and a change to the shape map is a
 governance act (a new map version).
 
+**Corrected the same day by section 8, the break test Hussain asked for: where section 8
+disagrees with sections 0, 5 and the Agreement block, section 8 governs.**
+
 ## 0. The answer in short
 
 1. **The shape vocabulary is nearly complete for long-only spot.** Of some sixty rule
@@ -22,6 +25,8 @@ governance act (a new map version).
    - **Lead-lag** (the sign of ANOTHER series' past move). The map files `lead_lag` and
      `aux_trend` under `trend`, whose own definition is *"sign of the asset's own past
      return"*. Both sit there provisionally (R-F04-2). This misfit exists already.
+     *(2026-11-06, section 8.1: real in the words, no measured consequence; the proposal
+     to register a shape for it is withdrawn.)*
    - **A clock or session window** (a position keyed to the time of day). It fits
      `calendar` only if "calendar" may mean the clock; the map's words say *"position
      keyed to the calendar"*.
@@ -53,7 +58,7 @@ governance act (a new map version).
   range would use. `r_seasonality` reads only "the first d trading days of the month".
   The `event` family's rule (`event_window`) reads index changes only.
 - **Record.** The library (`data/specifications/section_e_library_2026-08-25.json`) holds
-  244 strategies; 106 carry no family. By my reading of their names about twenty of those
+  244 strategies; 106 carry no family. By my reading of their names ~~about twenty~~ about forty-four *(corrected 2026-11-06, section 8.6)* of those
   are swing or intraday RULES; the rest are allocation holds, fundamentals or data the
   estate does not hold. The judged record carries 2,666 intraday judgements (15m 318, 1h
   788, 4h 913, 8h 647) from the older families and no intraday pass.
@@ -267,7 +272,7 @@ a minute); intraday pairs (dies with a one-bar delay); market making, grids and 
 |---|---|---|---|
 | The sign of another series' past move | `lead_lag`, `aux_trend`; large-lead-small, industry-lead, US-lead | NO. `trend` is defined on the asset's OWN return | Register a twelfth shape, `lead_lag`, and move the two families to it |
 | A position keyed to the time of day or a session window | I3; overnight; day-of-week by hour | Only if `calendar` includes the clock | Widen `calendar`'s definition in the next map version; a separate shape adds nothing a family cannot |
-| A multi-bar open/high/low/close geometry | Candlesticks, Gartley, Wolfe wave, pitchfork, Fibonacci, Gann, pivots: about nine library strategies | NO | A shape `bar_pattern` would place them; the grade A evidence is that they do not pay. Register only to place the library |
+| A multi-bar open/high/low/close geometry | Candlesticks, Gartley, Wolfe wave, pitchfork, Fibonacci, Gann, pivots: ~~about nine~~ eight library strategies | NO | A shape `bar_pattern` would place them; the grade A evidence is that they do not pay. Register only to place the library |
 | A price rule whose reference resets each session | I1, I4, gap rules | YES: breakout, ma_cross, stretch, with a session anchor | No shape. One rule element: the anchor and the flat-at-close |
 | The sign switched by a second state (volume, news, liquidity, VIX) | Llorente et al., Chan, Zaremba et al., Nagel | YES, in a long-or-flat engine: each sign is its own rule with a gate | No shape. The gate is an element, on R-CL473-1's precedent (the trend filter) |
 | A calendar window whose direction a prior return sets | Month-end rebalancing flows (Harvey et al., WP) | YES: calendar plus a gate | No shape |
@@ -305,7 +310,7 @@ a minute); intraday pairs (dies with a one-bar delay); market making, grids and 
 - The placement measurement uses 13 US names and one grid point per family; the grid-hold
   table uses the same names. Non-US, FX and crypto daily series were not measured.
 - Prototypes are my descriptive forms, not any author's exact rule.
-- The count "about twenty of the 106" is my reading of strategy names, not a classifier.
+- The count "~~about twenty~~ about forty-four of the 106" is my reading of strategy names, not a classifier.
 - Nothing here estimates an edge. Every candidate is expected to face the same doors as
   any trial, and the intraday ones are expected to fail on cost until cheaper costs exist.
 
@@ -319,8 +324,89 @@ a minute); intraday pairs (dies with a one-bar delay); market making, grids and 
   or B contrary evidence for each on costs or decay; our own record (2,666 intraday
   judgements, no pass) sides with the contrary evidence for anything sub-day. The
   simulation cannot settle distinctness, which waits for the breadth test at build time.
-- **What is recommended, for Hussain:** in order, S1 and S3 (reversal structures the
-  reversal theme lacks, closes only), S5 (calendar keys, the cheapest), I1 (the one
-  session-anchored rule that decides at a close), then S4, S2, I3, I2, I4. Register
-  `lead_lag` as a shape and widen `calendar` to the clock in one map version. Leave
-  `bar_pattern` unregistered unless the library must be fully placed.
+- ~~**What was recommended, for Hussain:** in order, S1 and S3, then S5, then I1, then S4, S2, I3, I2, I4; register a lead-lag shape and widen calendar to the clock in one map version; leave a bar-pattern shape unregistered unless the library must be fully placed.~~ *(Struck 2026-11-06, same day: this was presented before it was break-tested. Section 8 is the break test and replaces it.)*
+
+## 8. Break test of the recommendations (2026-11-06, same day, after Hussain asked "have you break tested this?")
+
+**The honest status before this section:** sections 3, 4 and 6 tested my READING of the
+measurements. They did not test the recommendations, which the standing rule requires
+before a recommendation is presented. This section does that, read-only, and **where it
+disagrees with sections 0, 5 and the Agreement block above, this section governs.**
+
+**Result:** of nine candidate families, three are broken, two are weakened, three fail on
+cost as section 5 already said, and one reduces to a fault the estate had already logged.
+Both shape recommendations are withdrawn.
+
+### 8.1 The shape recommendations
+
+| Recommendation | Attack | Result |
+|---|---|---|
+| Register a twelfth shape for lead-lag and move two families to it | (1) Disposition: R-F04-2 and R-F04-3 were break-tested on 2026-10-13 (the dated note under the F04 addendum, `scripts/mc_f04_provisional.py`): *"lead_lag and aux_trend CONFIRMED as momentum by their positions"*. (2) A shape is not a label: `adaptive_apex/research/screen_core.py` gives each shape *"its own statistic and bar"*, and `SHAPE_BREAK_EVEN_BPS` carries a measured break-even for three shapes only, so a twelfth shape owes a screen statistic with measured power and false pass. (3) A route for new shapes already exists and I bypassed it: the unknown-unknowns finder's NONE lead, then `adaptive_apex/research/mechanism_proposer.py` (its NEW-SHAPE proposal), then governance, after two independent looks (`research/R-CL34-uu-new-shapes.md` section 7). (4) That note's contrary source: every new shape needs a HIGHER bar, not the same one. | **BROKEN as proposed.** The misfit is real in the definition's words and has no measured consequence: the two families behave as momentum. Withdrawn. |
+| Widen `calendar` to include the clock | The calendar rule already runs on sub-day bars, and there it is wrong (8.4). A clock meaning cannot be widened onto a rule that counts bars as days. | **WITHDRAWN** until 8.4 is fixed. |
+| Leave a bar-pattern shape unregistered | Count re-checked. | Stands. The library holds EIGHT such strategies with no family (S010, S104, S108, S119, S173, S189, S243, S259), not about nine. |
+
+### 8.2 The swing candidates
+
+| # | Attack | Result |
+|---|---|---|
+| S1 weekly loser rank | The de Groot abstract's 30 to 50 bps a week net is confirmed. What the abstract leaves out, from a grade B summary (CXO, sells research): the strategy is a long/short decile hedge rebalanced DAILY, net profit is limited to the largest 100 stocks, and the cost model assumes trades of about USD 1 million. No source reports a long-only net figure. Our registered all-in round trip at USD 5,000 reads 11.8 to 23.6 bps on four US names (8.5). The judge fills at the next open and the paper twin at the next close, and the first day after formation is where a reversal is largest. | **WEAKENED.** Still the one reversal structure with no family. The support is narrower than section 2 says, and it is not ready to hand: it owes a pre-registered admission simulation, as R-CL473's I6 was. |
+| S2 index short-lag reversal | R-CL473 already ruled on this hypothesis. Its source (Baltussen et al. 2019) is the admitted family's own mechanism; Double 7s, the same idea, was built and refused at breadth +0.18 against the 0.5 bar; R-CL473 section 1 says the literature treats these rules as ONE hypothesis. | **BROKEN.** A re-proposal of a refused candidate. Dropped. |
+| S3 rebound after an extreme fall | Cox and Peterson (secondary summary): the three-day rebound was 1.87% in 1963 to 1967 and 0.06% in 1987 to 1991, and it disappears after October 1987. The effect sits in the first days, which the estate's fills give up: R-CL473-2 says *"a one-day edge cannot survive the paper twin's next-close fill"*. The hourly Bitcoin arm contradicts R-CL473-3 (crypto excluded on grade A evidence) and faces a 180 bps round trip. | **BROKEN.** Dropped. |
+| S4 winners on high turnover | The published sort is TURNOVER, volume over shares outstanding. The constituent volume feed holds volume and price (2.8 million rows from 2010) and no shares outstanding. A volume proxy is not the published rule. The hold is a month, and the momentum theme already runs eleven variants. | **WEAKENED.** Blocked on a data field or on being a different rule. |
+| S5 calendar keys | The month-end and first-day leg is fault CL-299, logged 2026-10-16 and not yet folded: the rule earns trading days 2 to 4 where its form cites the last day plus the first three. I found the same thing independently and it is not new. Option-expiration week: 0.45% against 0.12% a week on 28 large caps, 1996 to 2008 (working version, secondary), against a 12 to 24 bps round trip, once a month; positive on paper, no test after 2008 found. Pre-holiday is insignificant after 1990. My pre-holiday prototype in 3.3 read the NEXT bar's date; that is harmless for an overlap count and would be a look-ahead in a rule (`us_market_holidays` exists for a real one). | **REDUCED** to: fold CL-299, and at most one option-expiration key by a dated admission. |
+
+### 8.3 The intraday candidates
+
+| # | Attack | Result |
+|---|---|---|
+| I1 session band breakout | Cost: the paper charges USD 0.0045 a share a side, which is under 1 bp a round trip at any SPY price above USD 90 (own arithmetic). Our registered SPY round trip is 11.83 bps at USD 5,000, more than ten times that. Data: the session's opening print is not held; SPY's 15m bars are stamped 13:35, 13:50 and so on, with no 13:30 print. Scope: a sub-day US equity cell is admitted only on a MEASURED spread, and none is measured (CL-286, Hussain's act). No long-only split is published. | **BROKEN today** on cost, and blocked on the measured-spread feed whatever the cost. |
+| I2, I3, I4 | Unchanged: each fails on its own published figures against EURUSD at 12.4 bps and Bitcoin at 180 bps a round trip. | **FAIL ON COST**, as section 5 said. |
+
+### 8.4 A fault the break test found
+
+**File and quote:** `scripts/run_specifications.py`, `r_seasonality`:
+`day = sum(1 for j in range(max(0, i - 25), i + 1) if s[j][0][:7] == month)` then
+`return 1 if day <= d else 0`. The count is of BARS in the month. On a sub-day series
+the rule is long for the first d bars of each month. Measured on SPY's cached 15m and 1h
+files with d = 3: exactly 3 bars a month in every month read (45 minutes, 3 hours), of
+about 553 and 168 bars a month. The judged record carries 107 sub-day seasonality
+judgements (15m 37, 1h 4, 4h 26, 8h 40), each a test of that. CL-299's row covers the
+daily off-by-one and does not name sub-day bars. Routed (R4): the rule has no docstring;
+the scope file bounds the F04, swing and intraday families and not this one; the ledger's
+only record is CL-299. Not yet logged through the door at the time of writing.
+
+### 8.5 Attacks that broke nothing
+
+- **"More families raise the bar for everything."** Refuted. The programme count reads
+  11,017 effective trials (`pool_deflation.read_pool` over the KC4 pool, 2026-11-06).
+  Adding 2,000 trials moves the expected-maximum scale by 0.9% and 10,000 by 3.4%, and
+  that score gates nothing (addendum 621). The cost of a new family is inside its theme's
+  cross-rule door, whose false pass was measured at eight variants; each admission owes
+  its own simulation.
+- **Registered round trips at USD 5,000, read from the registry on 2026-11-06** (the
+  figures the cost attacks above use): SPY.US 11.83, AMD.US 14.19, CHRW.US 21.27, MCK.US
+  23.63, EURUSD 12.40, CHFZAR 12.31, BTC-USD 180.00, ISUS 30.57 bps. Read the registry,
+  not this list, for any decision.
+- **R-CL473's "fastest daily settings hold 9 to 50 bars".** Its own measurement file reads
+  the three reversal candidates only; section 3.1 here reads every grid. Both are right
+  about what they measured. The sentence was wider than its measurement, and that is all.
+- **Calendar data.** The US holiday rules exist; an option-expiration week is arithmetic.
+
+### 8.6 What survives, and what is still untested
+
+- **Survives:** (1) folding CL-299, which is owned work and not a new family; (2) one
+  option-expiration key in the seasonality theme, which runs one variant today, on grade
+  A evidence that stops in 2008; (3) the weekly loser rank as a RESEARCH candidate, not a
+  build. Nothing intraday survives until measured US spreads exist.
+- **Still untested, and said so:** no candidate's returns were read, deliberately, so no
+  holdout is touched; the breadth test was not run; whether a weekly reversal survives a
+  skipped day is unverified; most literature figures remain abstracts and summaries; the
+  section 4 null is twelve worlds.
+- **My own counts corrected:** about forty-four of the library's 106 no-family strategies
+  read as trading rules by name, not about twenty; eight are bar patterns, not nine.
+
+**Agreement after the break test:** the literature, the estate's own prior rulings and
+the cost registry agree against seven of the nine candidates and against both shape
+changes. They leave one owned fault to fold, one calendar key, and one research
+candidate. Section 0's "nine rule classes have no family" stays true as a description of
+the map; as a list of things worth building it did not survive.
