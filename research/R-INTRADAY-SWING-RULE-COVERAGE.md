@@ -41,7 +41,7 @@ disagrees with sections 0, 5 and the Agreement block, section 8 governs.**
    hold 3 to 7 bars and close 47% to 79% of their trades inside one date (section 3). What the swing and
    intraday families added is rule STRUCTURE, not speed.
 4. **Data and cost block more than the map does.** Rules read closes only; the open, the
-   range and volume exist for 149 daily names and for no intraday series; every published
+   range and volume exist for 149 daily names ~~and for no intraday series~~ *(struck 2026-11-06, same day: false. The Binance companion folder under the series cache holds open, high, low and volume for 269 crypto pairs at 15m and at 1h, Bitcoin from 2017, refreshed 2026-11-05. Found when Hussain asked whether the check was thorough; ledger addendum 1083)*; every published
    intraday effect swept is 3 to 10 basis points a trade gross, at or under the registered
    round trips.
 
