@@ -402,7 +402,9 @@ def _check_pair(path, csv_p: pathlib.Path, side_p: pathlib.Path, text: str,
 #: the existing two-column close files and their 16 readers are untouched and
 #: no `*_{interval}.csv` glob can pick a companion up as a series. RESEARCH
 #: data only (Binance volume is not Kraken's); filled at each series' next
-#: refresh, since every fetch already pages the full history.
+#: refresh, since every fetch already pages the full history. Since
+#: R-CL570-1 (addendum 1083) a rule on crypto may read its finished open, high
+#: and low through `series/range_input.py`; the label stands for VOLUME.
 COMPANION_DIR = CACHE / "binance_ohlcv"
 
 
@@ -431,7 +433,8 @@ def _write_companion(symbol: str, interval: str, rows, *,
             "fields": "open,high,low,close,volume",
             "companion_of": f"{symbol.replace('/', '-').replace('.', '_')}_{interval}.csv",
             "note": "F03 companion (CL-39, ruled KEEP 2026-10-12); RESEARCH "
-                    "data only, Binance volume is not Kraken's"})
+                    "data only for volume, Binance volume is not Kraken's; "
+                    "open, high and low readable by a rule under R-CL570-1"})
     except Exception:
         pass
 

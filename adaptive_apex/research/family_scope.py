@@ -97,8 +97,13 @@ SWING_FAMILIES = ("rsi2_trend",)
 #:     `config/intraday_scope.yaml` (`research/intraday_scope.py`), never code.
 INTRADAY_FAMILIES = ("intraday_momentum",)
 INTRADAY_INTERVALS = ("15m",)
+#: CL-570, CL-571 (R-CL570-1, R-CL571-1, ledger addenda 1083 and 1085): the families that read a finished
+#: bar's open, high and low through `series/range_input.py`. EMPTY BY RULING: neither act admits a family.
+#: Each owes its own dated admission under addendum 533 R2 and R3 and CL-254's bar, with the venue
+#: comparison repeated on its own names, and `tests/test_cl570_range_input.py` holds that.
+RANGE_FAMILIES = ()
 F04_FAMILIES = ("aux_trend", "lead_lag", "aux_extreme", "volume_spike",
-                "vrp_timing", "low_vol_rank") + SWING_FAMILIES + INTRADAY_FAMILIES
+                "vrp_timing", "low_vol_rank") + SWING_FAMILIES + INTRADAY_FAMILIES + RANGE_FAMILIES
 STALE_DAYS = 7
 MIN_PEERS = 10
 VRP_INDEX = ("SPUS.US", "HLAL.US", "ISUS.LSE")
@@ -288,6 +293,13 @@ class ScopeContext:
             if state != "IN":
                 return Scope(False, f"{family}: {why}")
             return Scope(True, f"{family}: a {interval} cell; {why}",
+                         {"symbol": sym, "interval": interval})
+        if family in RANGE_FAMILIES:
+            from adaptive_apex.series import range_input as _ri
+            verdict = _ri.scope(sym, interval)
+            if not verdict.open:
+                return Scope(False, f"{family}: {verdict.reason}")
+            return Scope(True, f"{family}: {verdict.reason}",
                          {"symbol": sym, "interval": interval})
         if family in SWING_FAMILIES:
             if interval != "1d":

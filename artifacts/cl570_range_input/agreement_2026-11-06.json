@@ -1,0 +1,222 @@
+{
+ "as_of": "2026-11-06",
+ "crypto": {
+  "BTC-USD.CC": {
+   "bars": 720,
+   "reasons": {
+    "bar-not-finished": 1,
+    "close-nearer-the-day-before": 23,
+    "close-outside-the-range": 9,
+    "read": 687
+   }
+  },
+  "ETH-USD.CC": {
+   "bars": 720,
+   "reasons": {
+    "bar-not-finished": 1,
+    "close-nearer-the-day-before": 19,
+    "read": 700
+   }
+  },
+  "SOL-USD.CC": {
+   "bars": 720,
+   "reasons": {
+    "close-nearer-the-day-before": 13,
+    "read": 707
+   }
+  },
+  "XRP-USD.CC": {
+   "bars": 720,
+   "reasons": {
+    "close-nearer-the-day-before": 10,
+    "read": 710
+   }
+  }
+ },
+ "equity": {
+  "AMD.US": {
+   "bars": 3000,
+   "raw_range_vs_one_scale": {
+    "ibs": [
+     0,
+     618
+    ],
+    "keltner": [
+     0,
+     1218
+    ],
+    "nr7": [
+     0,
+     238
+    ]
+   },
+   "read": 2999,
+   "reader_vs_one_scale": {
+    "ibs": 0,
+    "keltner": 0,
+    "nr7": 0
+   }
+  },
+  "AZN.US": {
+   "bars": 3000,
+   "raw_range_vs_one_scale": {
+    "ibs": [
+     35,
+     36
+    ],
+    "keltner": [
+     35,
+     41
+    ],
+    "nr7": [
+     0,
+     11
+    ]
+   },
+   "read": 299,
+   "reader_vs_one_scale": {
+    "ibs": 0,
+    "keltner": 0,
+    "nr7": 0
+   }
+  },
+  "JPM.US": {
+   "bars": 3000,
+   "raw_range_vs_one_scale": {
+    "ibs": [
+     2291,
+     605
+    ],
+    "keltner": [
+     1103,
+     1173
+    ],
+    "nr7": [
+     4,
+     273
+    ]
+   },
+   "read": 3000,
+   "reader_vs_one_scale": {
+    "ibs": 0,
+    "keltner": 0,
+    "nr7": 0
+   }
+  },
+  "KO.US": {
+   "bars": 3000,
+   "raw_range_vs_one_scale": {
+    "ibs": [
+     2318,
+     607
+    ],
+    "keltner": [
+     976,
+     1021
+    ],
+    "nr7": [
+     12,
+     258
+    ]
+   },
+   "read": 3000,
+   "reader_vs_one_scale": {
+    "ibs": 0,
+    "keltner": 0,
+    "nr7": 0
+   }
+  },
+  "SONY.US": {
+   "bars": 3000,
+   "raw_range_vs_one_scale": {
+    "ibs": [
+     2274,
+     582
+    ],
+    "keltner": [
+     1281,
+     1504
+    ],
+    "nr7": [
+     3,
+     230
+    ]
+   },
+   "read": 3000,
+   "reader_vs_one_scale": {
+    "ibs": 0,
+    "keltner": 0,
+    "nr7": 0
+   }
+  },
+  "SPY.US": {
+   "bars": 3000,
+   "raw_range_vs_one_scale": {
+    "ibs": [
+     2351,
+     535
+    ],
+    "keltner": [
+     1282,
+     1378
+    ],
+    "nr7": [
+     1,
+     321
+    ]
+   },
+   "read": 3000,
+   "reader_vs_one_scale": {
+    "ibs": 0,
+    "keltner": 0,
+    "nr7": 0
+   }
+  },
+  "UL.US": {
+   "bars": 3000,
+   "raw_range_vs_one_scale": {
+    "ibs": [
+     1884,
+     660
+    ],
+    "keltner": [
+     1072,
+     1280
+    ],
+    "nr7": [
+     8,
+     244
+    ]
+   },
+   "read": 3000,
+   "reader_vs_one_scale": {
+    "ibs": 0,
+    "keltner": 0,
+    "nr7": 0
+   }
+  },
+  "XOM.US": {
+   "bars": 3000,
+   "raw_range_vs_one_scale": {
+    "ibs": [
+     2222,
+     664
+    ],
+    "keltner": [
+     996,
+     1091
+    ],
+    "nr7": [
+     2,
+     246
+    ]
+   },
+   "read": 3000,
+   "reader_vs_one_scale": {
+    "ibs": 0,
+    "keltner": 0,
+    "nr7": 0
+   }
+  }
+ }
+}
