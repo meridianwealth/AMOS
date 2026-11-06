@@ -1565,6 +1565,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-575": "K00:design",
     # a family hunted beyond the asset class its cited effect was measured on
     "CL-576": "K05",
+    # no standing programme adds rules per family; a design gap no check can
+    # plant
+    "CL-577": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -1712,6 +1712,15 @@ CLUSTERS = (
         tier=3,
         note="ruled by Hussain 2026-11-06: retire the library and mark it legend DECLINED PROPOSALS at intake — F04-SHAPE-MAP-COVERAGE: F04 is what rules a family may read; this retires a stale input file; F131-INTRADAY-HORIZON: F131 is the fill timing and scheduler; it has no relation to the library files; F14-VENDOR-FETCH-AND-TIME: F14 is vendor fetching and clocks; the library is not a vendor series.",
     ),
+    Cluster(
+        key="F142-RULE-BREADTH",
+        mechanism="`research/family_scope.py` and the admission files admit rules one by one on a person's word; no programme adds several researched rules per family and horizon",
+        rows=("577",),
+        founded_on=("577",),
+        files=("adaptive_apex/research/family_scope.py", "scripts/run_specifications.py", "config/family_admissions.yaml", "config/theme_variants.yaml"),
+        tier=2,
+        note="ruled by Hussain 2026-11-06 DECLINED PROPOSALS at intake — F04-SHAPE-MAP-COVERAGE: F04 builds the inputs and shape map a rule reads; this is the programme adding rules; F125-FORWARD-AUX-REPLAY: F125 replays auxiliary feeds in the forward stage; it adds no rules; F131-INTRADAY-HORIZON: F131 is fill timing and the scheduler for intraday; it adds no rules.",
+    ),
 )
 
 
