@@ -96020,3 +96020,5 @@ LEFTOVERS: none of this is live until a release carrying it is adopted — `LIMI
 
 RULINGS: none given in this act. R-CL521-1's third step BUILT as ruled (addendum 1063).
 FILES: adaptive_apex/testing/per_bar_writes.py; adaptive_apex/testing/t1_paper.py; adaptive_apex/testing/telemetry_store.py; scripts/t1_paper_run.py; scripts/measure_cl521_per_bar_writes.py; scripts/mc_cl521_per_bar_writes.py; tests/test_cl521_per_bar_writes.py; research/R-CL521-per-bar-writes.md; artifacts/cl521_per_bar_writes_2026-11-06.json; artifacts/mc_cl521_per_bar_writes/gate_seeds_521_1063_545_20261106.json; MILESTONE_LEDGER.md (this addendum).
+
+*Dated note, 2026-11-06, the same day (session adaptive-apex-oneclick-prod-2f): the closure set of this act.* 129 of 763 test files, test-select-3, for 11 changed paths, run detached against 6a0fdbd9~1..6a0fdbd9 with `-n 6`: 2,121 collected, 2,121 passed, 797 s. No failure and no skip. pytest's own temp-folder cleanup printed a permission error after the run ended, which is not a test.
