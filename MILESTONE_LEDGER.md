@@ -96045,3 +96045,22 @@ LEFTOVERS: the build waits on Hussain's hand of F04 — `RULING CL-571`
 
 RULINGS: CL-571 RULED by Hussain, *"yes"* (R-CL571-1: on exchange-listed equities a rule may read a finished daily bar's open, high and low, on the close's scale, a no-range bar gives no signal, over-the-counter names excluded, no family admitted by the act, FX, volume and intraday equity bars unchanged); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); artifacts/range_input_equities_2026-11-06 and artifacts/range_input_fx_2026-11-06 (committed at f5b29437); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 1086 — F131 CL-568 RULED by Hussain: where the delay bound exceeds a one-hour bar by this small margin, a decision is scored at the next close, and the paper stage changes with the judge; everything else in R-CL521-2 stands, 15-minute bars and R-CL521-3's hold included (session amos-assistant presenting prod-2f's break test; 2026-11-06)
+
+**What was presented.** CL-568, raised by the session building F131 (addendum 1082 and its dated note, commit 85ed7ce3). R-CL521-2 prices a decision at the first close of its series at or after decision plus the delay bound. IBKR's bound is 3,660 s, 60 s longer than a 1h bar, so the ruled price lands about 59 minutes after the bound while the next close sits 60 s before it. Ruling 1064 was given on accuracy and measured 15m bars only. Mean absolute error in bps against the minute price at the bound, one week of minutes (`scripts/measure_cl568_late_close_choice.py`, rule fixed before the first run): SPY 1h n=25, ruled 12.45, next close 2.24, t -4.46; EURUSD 1h n=110, ruled 5.22, next close 2.91, t -4.98. Proposal as put: (1) where the delay exceeds a one-hour bar by this small margin, the test scores at the next close; (2) the paper stage changes with the judge, because a gate holds the two equal; (3) everything else in the ruling stands, including 15-minute bars, and SPY's 838 refused entries stay refused. The wider option, the nearest close on any bar, was named as a separate yes and is NOT ruled.
+
+**Break test, as reported by that session and not re-run by this one.** Signal-signed error of the early fill: 0.30 bps (t 0.52) on SPY and -0.09 (t -0.29) on EURUSD, under the 1 bp materiality set in advance. The bound is an upper bound, so 60 s before it is inside the delay's range. Whole-cache ma_cross per trade: every difference under |t| 2 on both series at both grid points. Hussain was told the rule improves pricing accuracy and is no source of profit.
+
+**What he asked in the sitting.** *"one hour late fill? yes or no"*, answered yes; then *"thats too much for swing and intraday"*. He was told the proposal removes that hour for one-hour bars and that the 61-minute bound itself remains: a 15-minute rule on IBKR is still scored about 75 minutes after its decision, and daily FX and crypto rules at the next close, until the scheduler and real fills lower the bound. His concern is recorded here for the scheduler's build, in his words.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** CL-568 RULED as R-CL568-1, with this addendum as its ruling, in clauses (1) to (3) above. It is a narrow carve-out from R-CL521-2 and applies only while the bound exceeds a one-hour bar by this margin; once the bound falls under the bar neither reading applies to it. The build belongs to F131's open hand.
+
+LEFTOVERS: the measurement rests on one week of minutes and 25 trades on SPY — `LIMIT — it improves accuracy and moves no trade-level result beyond noise, so no decision rests on its size`
+LEFTOVERS: the nearest close on any bar, which also changes 15-minute bars, was chosen after seeing the data — `RULING CL-568`
+LEFTOVERS: the build of the carve-out in the judge and the paper twin — `BUILD F131`
+
+RULINGS: CL-568 RULED by Hussain, *"yes"* (R-CL568-1: where the delay bound exceeds a one-hour bar by this small margin a decision is scored at the next close, the paper stage changes with the judge, the rest of the earlier fill ruling stands); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
