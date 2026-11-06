@@ -1,0 +1,2062 @@
+{
+ "at_ibkr_bound": {
+  "SPY.US": {
+   "state": "MEASURED",
+   "bound_s": 3660.0,
+   "n": 25,
+   "A": {
+    "n": 25,
+    "mean_abs_bps": 12.45,
+    "signed_bps": -1.02,
+    "signed_t": -0.29
+   },
+   "B": {
+    "n": 25,
+    "mean_abs_bps": 2.24,
+    "signed_bps": 0.3,
+    "signed_t": 0.52,
+    "vs_A_bps": -10.2,
+    "vs_A_t": -4.46
+   },
+   "C": {
+    "n": 25,
+    "mean_abs_bps": 4.32,
+    "signed_bps": 0.6,
+    "signed_t": 0.55,
+    "vs_A_bps": -8.13,
+    "vs_A_t": -3.45
+   },
+   "D": {
+    "n": 25,
+    "mean_abs_bps": 2.24,
+    "signed_bps": 0.3,
+    "signed_t": 0.52,
+    "vs_A_bps": -10.2,
+    "vs_A_t": -4.46
+   },
+   "E": {
+    "n": 25,
+    "mean_abs_bps": 2.24,
+    "signed_bps": 0.3,
+    "signed_t": 0.52,
+    "vs_A_bps": -10.2,
+    "vs_A_t": -4.46
+   },
+   "B_vs_C": {
+    "bps": -2.08,
+    "t": -3.31
+   }
+  },
+  "EURUSD.FOREX": {
+   "state": "MEASURED",
+   "bound_s": 3660.0,
+   "n": 110,
+   "A": {
+    "n": 110,
+    "mean_abs_bps": 5.22,
+    "signed_bps": -0.71,
+    "signed_t": -1.06
+   },
+   "B": {
+    "n": 110,
+    "mean_abs_bps": 2.91,
+    "signed_bps": -0.09,
+    "signed_t": -0.29,
+    "vs_A_bps": -2.31,
+    "vs_A_t": -4.98
+   },
+   "C": {
+    "n": 110,
+    "mean_abs_bps": 3.36,
+    "signed_bps": -0.02,
+    "signed_t": -0.04,
+    "vs_A_bps": -1.85,
+    "vs_A_t": -4.24
+   },
+   "D": {
+    "n": 110,
+    "mean_abs_bps": 2.91,
+    "signed_bps": -0.09,
+    "signed_t": -0.29,
+    "vs_A_bps": -2.31,
+    "vs_A_t": -4.98
+   },
+   "E": {
+    "n": 110,
+    "mean_abs_bps": 2.91,
+    "signed_bps": -0.09,
+    "signed_t": -0.29,
+    "vs_A_bps": -2.31,
+    "vs_A_t": -4.98
+   },
+   "B_vs_C": {
+    "bps": -0.46,
+    "t": -1.75
+   }
+  },
+  "BTC-USD.CC": {
+   "state": "MEASURED",
+   "bound_s": 3660.0,
+   "n": 120,
+   "A": {
+    "n": 120,
+    "mean_abs_bps": 29.5,
+    "signed_bps": -1.91,
+    "signed_t": -0.47
+   },
+   "B": {
+    "n": 120,
+    "mean_abs_bps": 5.03,
+    "signed_bps": 0.34,
+    "signed_t": 0.56,
+    "vs_A_bps": -24.48,
+    "vs_A_t": -8.0
+   },
+   "C": {
+    "n": 120,
+    "mean_abs_bps": 13.93,
+    "signed_bps": -1.33,
+    "signed_t": -0.77,
+    "vs_A_bps": -15.57,
+    "vs_A_t": -5.53
+   },
+   "D": {
+    "n": 120,
+    "mean_abs_bps": 5.03,
+    "signed_bps": 0.34,
+    "signed_t": 0.56,
+    "vs_A_bps": -24.48,
+    "vs_A_t": -8.0
+   },
+   "E": {
+    "n": 120,
+    "mean_abs_bps": 5.03,
+    "signed_bps": 0.34,
+    "signed_t": 0.56,
+    "vs_A_bps": -24.48,
+    "vs_A_t": -8.0
+   },
+   "B_vs_C": {
+    "bps": -8.91,
+    "t": -7.58
+   }
+  }
+ },
+ "trades": {
+  "SPY.US": {
+   "state": "MEASURED",
+   "bars": 11782,
+   "first": "2020-10-12 13:30",
+   "last": "2026-11-05 21:00",
+   "points": [
+    {
+     "family": "ma_cross",
+     "params": {
+      "N": 20
+     },
+     "trades": 535,
+     "net_per_trade_A_bps": 0.96,
+     "net_per_trade_B_bps": 2.74,
+     "net_per_trade_C_bps": 1.3,
+     "net_per_trade_D_bps": 2.75,
+     "net_per_trade_E_bps": 2.75,
+     "B_minus_C_bps": 1.44,
+     "B_minus_C_t": 1.72,
+     "B_minus_A_bps": 1.78,
+     "B_minus_A_t": 1.2
+    },
+    {
+     "family": "ma_cross",
+     "params": {
+      "N": 100
+     },
+     "trades": 237,
+     "net_per_trade_A_bps": 1.28,
+     "net_per_trade_B_bps": 0.97,
+     "net_per_trade_C_bps": -1.09,
+     "net_per_trade_D_bps": 0.97,
+     "net_per_trade_E_bps": 0.97,
+     "B_minus_C_bps": 2.06,
+     "B_minus_C_t": 1.17,
+     "B_minus_A_bps": -0.31,
+     "B_minus_A_t": -0.12
+    }
+   ]
+  },
+  "EURUSD.FOREX": {
+   "state": "MEASURED",
+   "bars": 37416,
+   "first": "2020-10-11 23:00",
+   "last": "2026-11-06 02:00",
+   "points": [
+    {
+     "family": "ma_cross",
+     "params": {
+      "N": 20
+     },
+     "trades": 2124,
+     "net_per_trade_A_bps": -4.52,
+     "net_per_trade_B_bps": -4.57,
+     "net_per_trade_C_bps": -4.49,
+     "net_per_trade_D_bps": -4.64,
+     "net_per_trade_E_bps": -4.64,
+     "B_minus_C_bps": -0.08,
+     "B_minus_C_t": -0.51,
+     "B_minus_A_bps": -0.05,
+     "B_minus_A_t": -0.15
+    },
+    {
+     "family": "ma_cross",
+     "params": {
+      "N": 100
+     },
+     "trades": 894,
+     "net_per_trade_A_bps": -4.81,
+     "net_per_trade_B_bps": -4.73,
+     "net_per_trade_C_bps": -4.77,
+     "net_per_trade_D_bps": -4.72,
+     "net_per_trade_E_bps": -4.72,
+     "B_minus_C_bps": 0.04,
+     "B_minus_C_t": 0.17,
+     "B_minus_A_bps": 0.08,
+     "B_minus_A_t": 0.15
+    }
+   ]
+  },
+  "BTC-USD.CC": {
+   "state": "MEASURED",
+   "bars": 80682,
+   "first": "2017-08-17 04:00",
+   "last": "2026-11-05 05:00",
+   "points": [
+    {
+     "family": "ma_cross",
+     "params": {
+      "N": 20
+     },
+     "trades": 4899,
+     "net_per_trade_A_bps": 3.67,
+     "net_per_trade_B_bps": 1.98,
+     "net_per_trade_C_bps": 3.82,
+     "net_per_trade_D_bps": 1.98,
+     "net_per_trade_E_bps": 1.98,
+     "B_minus_C_bps": -1.84,
+     "B_minus_C_t": -2.31,
+     "B_minus_A_bps": -1.69,
+     "B_minus_A_t": -1.17
+    },
+    {
+     "family": "ma_cross",
+     "params": {
+      "N": 100
+     },
+     "trades": 1902,
+     "net_per_trade_A_bps": 12.66,
+     "net_per_trade_B_bps": 14.52,
+     "net_per_trade_C_bps": 14.95,
+     "net_per_trade_D_bps": 14.52,
+     "net_per_trade_E_bps": 14.52,
+     "B_minus_C_bps": -0.43,
+     "B_minus_C_t": -0.34,
+     "B_minus_A_bps": 1.86,
+     "B_minus_A_t": 0.89
+    }
+   ]
+  }
+ },
+ "sweep": {
+  "SPY.US": {
+   "1h": [
+    {
+     "state": "MEASURED",
+     "bound_s": 3660.0,
+     "n": 25,
+     "A": {
+      "n": 25,
+      "mean_abs_bps": 12.45,
+      "signed_bps": -1.02,
+      "signed_t": -0.29
+     },
+     "B": {
+      "n": 25,
+      "mean_abs_bps": 2.24,
+      "signed_bps": 0.3,
+      "signed_t": 0.52,
+      "vs_A_bps": -10.2,
+      "vs_A_t": -4.46
+     },
+     "C": {
+      "n": 25,
+      "mean_abs_bps": 4.32,
+      "signed_bps": 0.6,
+      "signed_t": 0.55,
+      "vs_A_bps": -8.13,
+      "vs_A_t": -3.45
+     },
+     "D": {
+      "n": 25,
+      "mean_abs_bps": 2.24,
+      "signed_bps": 0.3,
+      "signed_t": 0.52,
+      "vs_A_bps": -10.2,
+      "vs_A_t": -4.46
+     },
+     "E": {
+      "n": 25,
+      "mean_abs_bps": 2.24,
+      "signed_bps": 0.3,
+      "signed_t": 0.52,
+      "vs_A_bps": -10.2,
+      "vs_A_t": -4.46
+     },
+     "B_vs_C": {
+      "bps": -2.08,
+      "t": -3.31
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 3900.0,
+     "n": 25,
+     "A": {
+      "n": 25,
+      "mean_abs_bps": 12.54,
+      "signed_bps": -1.19,
+      "signed_t": -0.35
+     },
+     "B": {
+      "n": 25,
+      "mean_abs_bps": 4.07,
+      "signed_bps": 0.12,
+      "signed_t": 0.13,
+      "vs_A_bps": -8.46,
+      "vs_A_t": -4.09
+     },
+     "C": {
+      "n": 25,
+      "mean_abs_bps": 3.38,
+      "signed_bps": 0.42,
+      "signed_t": 0.42,
+      "vs_A_bps": -9.16,
+      "vs_A_t": -4.18
+     },
+     "D": {
+      "n": 25,
+      "mean_abs_bps": 4.07,
+      "signed_bps": 0.12,
+      "signed_t": 0.13,
+      "vs_A_bps": -8.46,
+      "vs_A_t": -4.09
+     },
+     "E": {
+      "n": 25,
+      "mean_abs_bps": 4.07,
+      "signed_bps": 0.12,
+      "signed_t": 0.13,
+      "vs_A_bps": -8.46,
+      "vs_A_t": -4.09
+     },
+     "B_vs_C": {
+      "bps": 0.69,
+      "t": 1.06
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 4500.0,
+     "n": 25,
+     "A": {
+      "n": 25,
+      "mean_abs_bps": 12.18,
+      "signed_bps": -1.62,
+      "signed_t": -0.48
+     },
+     "B": {
+      "n": 25,
+      "mean_abs_bps": 5.51,
+      "signed_bps": -0.31,
+      "signed_t": -0.22,
+      "vs_A_bps": -6.68,
+      "vs_A_t": -2.57
+     },
+     "C": {
+      "n": 25,
+      "mean_abs_bps": 5.02,
+      "signed_bps": -1.07,
+      "signed_t": -0.51,
+      "vs_A_bps": -7.16,
+      "vs_A_t": -4.31
+     },
+     "D": {
+      "n": 25,
+      "mean_abs_bps": 5.51,
+      "signed_bps": -0.31,
+      "signed_t": -0.22,
+      "vs_A_bps": -6.68,
+      "vs_A_t": -2.57
+     },
+     "E": {
+      "n": 25,
+      "mean_abs_bps": 7.89,
+      "signed_bps": -1.38,
+      "signed_t": -0.63,
+      "vs_A_bps": -4.29,
+      "vs_A_t": -1.76
+     },
+     "B_vs_C": {
+      "bps": 0.48,
+      "t": 0.22
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 5100.0,
+     "n": 25,
+     "A": {
+      "n": 25,
+      "mean_abs_bps": 7.99,
+      "signed_bps": -1.0,
+      "signed_t": -0.43
+     },
+     "B": {
+      "n": 25,
+      "mean_abs_bps": 11.12,
+      "signed_bps": 0.31,
+      "signed_t": 0.1,
+      "vs_A_bps": 3.13,
+      "vs_A_t": 1.32
+     },
+     "C": {
+      "n": 25,
+      "mean_abs_bps": 3.58,
+      "signed_bps": -1.38,
+      "signed_t": -1.33,
+      "vs_A_bps": -4.41,
+      "vs_A_t": -2.36
+     },
+     "D": {
+      "n": 25,
+      "mean_abs_bps": 11.12,
+      "signed_bps": 0.31,
+      "signed_t": 0.1,
+      "vs_A_bps": 3.13,
+      "vs_A_t": 1.32
+     },
+     "E": {
+      "n": 25,
+      "mean_abs_bps": 9.02,
+      "signed_bps": -0.76,
+      "signed_t": -0.33,
+      "vs_A_bps": 1.04,
+      "vs_A_t": 0.57
+     },
+     "B_vs_C": {
+      "bps": 7.54,
+      "t": 3.55
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 5700.0,
+     "n": 20,
+     "A": {
+      "n": 20,
+      "mean_abs_bps": 7.06,
+      "signed_bps": -0.58,
+      "signed_t": -0.27
+     },
+     "B": {
+      "n": 20,
+      "mean_abs_bps": 10.1,
+      "signed_bps": -0.28,
+      "signed_t": -0.09,
+      "vs_A_bps": 3.05,
+      "vs_A_t": 1.68
+     },
+     "C": {
+      "n": 20,
+      "mean_abs_bps": 4.35,
+      "signed_bps": -1.44,
+      "signed_t": -0.99,
+      "vs_A_bps": -2.7,
+      "vs_A_t": -1.54
+     },
+     "D": {
+      "n": 20,
+      "mean_abs_bps": 10.1,
+      "signed_bps": -0.28,
+      "signed_t": -0.09,
+      "vs_A_bps": 3.05,
+      "vs_A_t": 1.68
+     },
+     "E": {
+      "n": 20,
+      "mean_abs_bps": 7.06,
+      "signed_bps": -0.58,
+      "signed_t": -0.27,
+      "vs_A_bps": 0.0,
+      "vs_A_t": null
+     },
+     "B_vs_C": {
+      "bps": 5.75,
+      "t": 2.4
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 6300.0,
+     "n": 20,
+     "A": {
+      "n": 20,
+      "mean_abs_bps": 4.57,
+      "signed_bps": 0.36,
+      "signed_t": 0.24
+     },
+     "B": {
+      "n": 20,
+      "mean_abs_bps": 11.0,
+      "signed_bps": 0.65,
+      "signed_t": 0.2,
+      "vs_A_bps": 6.42,
+      "vs_A_t": 3.33
+     },
+     "C": {
+      "n": 20,
+      "mean_abs_bps": 1.93,
+      "signed_bps": 0.23,
+      "signed_t": 0.29,
+      "vs_A_bps": -2.65,
+      "vs_A_t": -3.25
+     },
+     "D": {
+      "n": 20,
+      "mean_abs_bps": 11.0,
+      "signed_bps": 0.65,
+      "signed_t": 0.2,
+      "vs_A_bps": 6.42,
+      "vs_A_t": 3.33
+     },
+     "E": {
+      "n": 20,
+      "mean_abs_bps": 4.57,
+      "signed_bps": 0.36,
+      "signed_t": 0.24,
+      "vs_A_bps": 0.0,
+      "vs_A_t": null
+     },
+     "B_vs_C": {
+      "bps": 9.07,
+      "t": 4.65
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 6900.0,
+     "n": 20,
+     "A": {
+      "n": 20,
+      "mean_abs_bps": 3.64,
+      "signed_bps": -0.42,
+      "signed_t": -0.42
+     },
+     "B": {
+      "n": 20,
+      "mean_abs_bps": 11.78,
+      "signed_bps": -0.13,
+      "signed_t": -0.04,
+      "vs_A_bps": 8.14,
+      "vs_A_t": 3.74
+     },
+     "C": {
+      "n": 20,
+      "mean_abs_bps": 2.56,
+      "signed_bps": 0.16,
+      "signed_t": 0.16,
+      "vs_A_bps": -1.09,
+      "vs_A_t": -1.46
+     },
+     "D": {
+      "n": 20,
+      "mean_abs_bps": 11.78,
+      "signed_bps": -0.13,
+      "signed_t": -0.04,
+      "vs_A_bps": 8.14,
+      "vs_A_t": 3.74
+     },
+     "E": {
+      "n": 20,
+      "mean_abs_bps": 3.64,
+      "signed_bps": -0.42,
+      "signed_t": -0.42,
+      "vs_A_bps": 0.0,
+      "vs_A_t": null
+     },
+     "B_vs_C": {
+      "bps": 9.22,
+      "t": 3.43
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 7140.0,
+     "n": 20,
+     "A": {
+      "n": 20,
+      "mean_abs_bps": 1.2,
+      "signed_bps": -0.05,
+      "signed_t": -0.15
+     },
+     "B": {
+      "n": 20,
+      "mean_abs_bps": 11.68,
+      "signed_bps": 0.24,
+      "signed_t": 0.06,
+      "vs_A_bps": 10.49,
+      "vs_A_t": 3.77
+     },
+     "C": {
+      "n": 20,
+      "mean_abs_bps": 3.18,
+      "signed_bps": -1.34,
+      "signed_t": -1.65,
+      "vs_A_bps": 1.98,
+      "vs_A_t": 4.09
+     },
+     "D": {
+      "n": 20,
+      "mean_abs_bps": 11.68,
+      "signed_bps": 0.24,
+      "signed_t": 0.06,
+      "vs_A_bps": 10.49,
+      "vs_A_t": 3.77
+     },
+     "E": {
+      "n": 20,
+      "mean_abs_bps": 1.2,
+      "signed_bps": -0.05,
+      "signed_t": -0.15,
+      "vs_A_bps": 0.0,
+      "vs_A_t": null
+     },
+     "B_vs_C": {
+      "bps": 8.51,
+      "t": 3.15
+     }
+    }
+   ],
+   "15m": [
+    {
+     "state": "MEASURED",
+     "bound_s": 960.0,
+     "n": 120,
+     "A": {
+      "n": 120,
+      "mean_abs_bps": 7.03,
+      "signed_bps": 0.28,
+      "signed_t": 0.32
+     },
+     "B": {
+      "n": 120,
+      "mean_abs_bps": 2.01,
+      "signed_bps": 0.16,
+      "signed_t": 0.6,
+      "vs_A_bps": -5.03,
+      "vs_A_t": -8.14
+     },
+     "D": {
+      "n": 120,
+      "mean_abs_bps": 2.01,
+      "signed_bps": 0.16,
+      "signed_t": 0.6,
+      "vs_A_bps": -5.03,
+      "vs_A_t": -8.14
+     },
+     "E": {
+      "n": 120,
+      "mean_abs_bps": 2.01,
+      "signed_bps": 0.16,
+      "signed_t": 0.6,
+      "vs_A_bps": -5.03,
+      "vs_A_t": -8.14
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 1200.0,
+     "n": 120,
+     "A": {
+      "n": 120,
+      "mean_abs_bps": 6.42,
+      "signed_bps": -0.03,
+      "signed_t": -0.04
+     },
+     "B": {
+      "n": 120,
+      "mean_abs_bps": 4.62,
+      "signed_bps": -0.16,
+      "signed_t": -0.29,
+      "vs_A_bps": -1.8,
+      "vs_A_t": -3.21
+     },
+     "D": {
+      "n": 120,
+      "mean_abs_bps": 4.62,
+      "signed_bps": -0.16,
+      "signed_t": -0.29,
+      "vs_A_bps": -1.8,
+      "vs_A_t": -3.21
+     },
+     "E": {
+      "n": 120,
+      "mean_abs_bps": 4.62,
+      "signed_bps": -0.16,
+      "signed_t": -0.29,
+      "vs_A_bps": -1.8,
+      "vs_A_t": -3.21
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 1500.0,
+     "n": 120,
+     "A": {
+      "n": 120,
+      "mean_abs_bps": 4.23,
+      "signed_bps": -0.01,
+      "signed_t": -0.02
+     },
+     "B": {
+      "n": 120,
+      "mean_abs_bps": 5.75,
+      "signed_bps": -0.14,
+      "signed_t": -0.2,
+      "vs_A_bps": 1.53,
+      "vs_A_t": 3.25
+     },
+     "D": {
+      "n": 120,
+      "mean_abs_bps": 5.75,
+      "signed_bps": -0.14,
+      "signed_t": -0.2,
+      "vs_A_bps": 1.53,
+      "vs_A_t": 3.25
+     },
+     "E": {
+      "n": 120,
+      "mean_abs_bps": 4.23,
+      "signed_bps": -0.01,
+      "signed_t": -0.02,
+      "vs_A_bps": 0.0,
+      "vs_A_t": null
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 2100.0,
+     "n": 115,
+     "A": {
+      "n": 115,
+      "mean_abs_bps": 6.19,
+      "signed_bps": 1.15,
+      "signed_t": 1.47
+     },
+     "B": {
+      "n": 115,
+      "mean_abs_bps": 8.98,
+      "signed_bps": 0.5,
+      "signed_t": 0.46,
+      "vs_A_bps": 2.79,
+      "vs_A_t": 3.26
+     },
+     "D": {
+      "n": 115,
+      "mean_abs_bps": 4.47,
+      "signed_bps": 0.99,
+      "signed_t": 1.86,
+      "vs_A_bps": -1.73,
+      "vs_A_t": -3.01
+     },
+     "E": {
+      "n": 115,
+      "mean_abs_bps": 4.47,
+      "signed_bps": 0.99,
+      "signed_t": 1.86,
+      "vs_A_bps": -1.73,
+      "vs_A_t": -3.01
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 2700.0,
+     "n": 115,
+     "A": {
+      "n": 115,
+      "mean_abs_bps": 0.02,
+      "signed_bps": -0.01,
+      "signed_t": -1.7
+     },
+     "B": {
+      "n": 115,
+      "mean_abs_bps": 10.31,
+      "signed_bps": -0.66,
+      "signed_t": -0.52,
+      "vs_A_bps": 10.3,
+      "vs_A_t": 12.35
+     },
+     "D": {
+      "n": 115,
+      "mean_abs_bps": 0.02,
+      "signed_bps": -0.01,
+      "signed_t": -1.7,
+      "vs_A_bps": 0.0,
+      "vs_A_t": null
+     },
+     "E": {
+      "n": 115,
+      "mean_abs_bps": 0.02,
+      "signed_bps": -0.01,
+      "signed_t": -1.7,
+      "vs_A_bps": 0.0,
+      "vs_A_t": null
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 3660.0,
+     "n": 105,
+     "A": {
+      "n": 105,
+      "mean_abs_bps": 6.62,
+      "signed_bps": -0.38,
+      "signed_t": -0.43
+     },
+     "B": {
+      "n": 105,
+      "mean_abs_bps": 12.73,
+      "signed_bps": -0.92,
+      "signed_t": -0.59,
+      "vs_A_bps": 6.1,
+      "vs_A_t": 5.94
+     },
+     "D": {
+      "n": 105,
+      "mean_abs_bps": 1.85,
+      "signed_bps": 0.16,
+      "signed_t": 0.59,
+      "vs_A_bps": -4.77,
+      "vs_A_t": -7.55
+     },
+     "E": {
+      "n": 105,
+      "mean_abs_bps": 1.85,
+      "signed_bps": 0.16,
+      "signed_t": 0.59,
+      "vs_A_bps": -4.77,
+      "vs_A_t": -7.55
+     }
+    }
+   ]
+  },
+  "EURUSD.FOREX": {
+   "1h": [
+    {
+     "state": "MEASURED",
+     "bound_s": 3660.0,
+     "n": 110,
+     "A": {
+      "n": 110,
+      "mean_abs_bps": 5.22,
+      "signed_bps": -0.71,
+      "signed_t": -1.06
+     },
+     "B": {
+      "n": 110,
+      "mean_abs_bps": 2.91,
+      "signed_bps": -0.09,
+      "signed_t": -0.29,
+      "vs_A_bps": -2.31,
+      "vs_A_t": -4.98
+     },
+     "C": {
+      "n": 110,
+      "mean_abs_bps": 3.36,
+      "signed_bps": -0.02,
+      "signed_t": -0.04,
+      "vs_A_bps": -1.85,
+      "vs_A_t": -4.24
+     },
+     "D": {
+      "n": 110,
+      "mean_abs_bps": 2.91,
+      "signed_bps": -0.09,
+      "signed_t": -0.29,
+      "vs_A_bps": -2.31,
+      "vs_A_t": -4.98
+     },
+     "E": {
+      "n": 110,
+      "mean_abs_bps": 2.91,
+      "signed_bps": -0.09,
+      "signed_t": -0.29,
+      "vs_A_bps": -2.31,
+      "vs_A_t": -4.98
+     },
+     "B_vs_C": {
+      "bps": -0.46,
+      "t": -1.75
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 3900.0,
+     "n": 110,
+     "A": {
+      "n": 110,
+      "mean_abs_bps": 5.16,
+      "signed_bps": -0.8,
+      "signed_t": -1.19
+     },
+     "B": {
+      "n": 110,
+      "mean_abs_bps": 3.26,
+      "signed_bps": -0.17,
+      "signed_t": -0.46,
+      "vs_A_bps": -1.9,
+      "vs_A_t": -4.21
+     },
+     "C": {
+      "n": 110,
+      "mean_abs_bps": 3.16,
+      "signed_bps": -0.1,
+      "signed_t": -0.3,
+      "vs_A_bps": -2.0,
+      "vs_A_t": -4.76
+     },
+     "D": {
+      "n": 110,
+      "mean_abs_bps": 3.26,
+      "signed_bps": -0.17,
+      "signed_t": -0.46,
+      "vs_A_bps": -1.9,
+      "vs_A_t": -4.21
+     },
+     "E": {
+      "n": 110,
+      "mean_abs_bps": 3.26,
+      "signed_bps": -0.17,
+      "signed_t": -0.46,
+      "vs_A_bps": -1.9,
+      "vs_A_t": -4.21
+     },
+     "B_vs_C": {
+      "bps": 0.1,
+      "t": 0.4
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 4500.0,
+     "n": 110,
+     "A": {
+      "n": 110,
+      "mean_abs_bps": 4.52,
+      "signed_bps": -0.57,
+      "signed_t": -0.96
+     },
+     "B": {
+      "n": 110,
+      "mean_abs_bps": 3.76,
+      "signed_bps": 0.06,
+      "signed_t": 0.14,
+      "vs_A_bps": -0.76,
+      "vs_A_t": -1.72
+     },
+     "C": {
+      "n": 110,
+      "mean_abs_bps": 2.98,
+      "signed_bps": -0.66,
+      "signed_t": -1.86,
+      "vs_A_bps": -1.54,
+      "vs_A_t": -4.3
+     },
+     "D": {
+      "n": 110,
+      "mean_abs_bps": 3.76,
+      "signed_bps": 0.06,
+      "signed_t": 0.14,
+      "vs_A_bps": -0.76,
+      "vs_A_t": -1.72
+     },
+     "E": {
+      "n": 110,
+      "mean_abs_bps": 3.76,
+      "signed_bps": 0.06,
+      "signed_t": 0.14,
+      "vs_A_bps": -0.76,
+      "vs_A_t": -1.72
+     },
+     "B_vs_C": {
+      "bps": 0.78,
+      "t": 2.39
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 5100.0,
+     "n": 110,
+     "A": {
+      "n": 110,
+      "mean_abs_bps": 4.01,
+      "signed_bps": -0.08,
+      "signed_t": -0.16
+     },
+     "B": {
+      "n": 110,
+      "mean_abs_bps": 4.75,
+      "signed_bps": 0.54,
+      "signed_t": 0.97,
+      "vs_A_bps": 0.74,
+      "vs_A_t": 1.84
+     },
+     "C": {
+      "n": 110,
+      "mean_abs_bps": 2.7,
+      "signed_bps": 0.07,
+      "signed_t": 0.22,
+      "vs_A_bps": -1.31,
+      "vs_A_t": -3.74
+     },
+     "D": {
+      "n": 110,
+      "mean_abs_bps": 4.75,
+      "signed_bps": 0.54,
+      "signed_t": 0.97,
+      "vs_A_bps": 0.74,
+      "vs_A_t": 1.84
+     },
+     "E": {
+      "n": 110,
+      "mean_abs_bps": 4.75,
+      "signed_bps": 0.54,
+      "signed_t": 0.97,
+      "vs_A_bps": 0.74,
+      "vs_A_t": 1.84
+     },
+     "B_vs_C": {
+      "bps": 2.05,
+      "t": 5.68
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 5700.0,
+     "n": 110,
+     "A": {
+      "n": 110,
+      "mean_abs_bps": 3.63,
+      "signed_bps": -0.01,
+      "signed_t": -0.01
+     },
+     "B": {
+      "n": 110,
+      "mean_abs_bps": 4.62,
+      "signed_bps": 0.62,
+      "signed_t": 1.11,
+      "vs_A_bps": 0.98,
+      "vs_A_t": 2.26
+     },
+     "C": {
+      "n": 110,
+      "mean_abs_bps": 2.67,
+      "signed_bps": 0.0,
+      "signed_t": 0.01,
+      "vs_A_bps": -0.96,
+      "vs_A_t": -3.07
+     },
+     "D": {
+      "n": 110,
+      "mean_abs_bps": 4.62,
+      "signed_bps": 0.62,
+      "signed_t": 1.11,
+      "vs_A_bps": 0.98,
+      "vs_A_t": 2.26
+     },
+     "E": {
+      "n": 110,
+      "mean_abs_bps": 3.71,
+      "signed_bps": -0.01,
+      "signed_t": -0.01,
+      "vs_A_bps": 0.08,
+      "vs_A_t": 1.42
+     },
+     "B_vs_C": {
+      "bps": 1.94,
+      "t": 5.34
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 6300.0,
+     "n": 110,
+     "A": {
+      "n": 110,
+      "mean_abs_bps": 3.13,
+      "signed_bps": -0.34,
+      "signed_t": -0.85
+     },
+     "B": {
+      "n": 110,
+      "mean_abs_bps": 5.1,
+      "signed_bps": 0.28,
+      "signed_t": 0.43,
+      "vs_A_bps": 1.97,
+      "vs_A_t": 4.05
+     },
+     "C": {
+      "n": 110,
+      "mean_abs_bps": 2.74,
+      "signed_bps": -0.28,
+      "signed_t": -0.84,
+      "vs_A_bps": -0.39,
+      "vs_A_t": -1.79
+     },
+     "D": {
+      "n": 110,
+      "mean_abs_bps": 5.1,
+      "signed_bps": 0.28,
+      "signed_t": 0.43,
+      "vs_A_bps": 1.97,
+      "vs_A_t": 4.05
+     },
+     "E": {
+      "n": 110,
+      "mean_abs_bps": 3.21,
+      "signed_bps": -0.34,
+      "signed_t": -0.84,
+      "vs_A_bps": 0.08,
+      "vs_A_t": 1.42
+     },
+     "B_vs_C": {
+      "bps": 2.36,
+      "t": 4.94
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 6900.0,
+     "n": 110,
+     "A": {
+      "n": 110,
+      "mean_abs_bps": 3.15,
+      "signed_bps": -0.41,
+      "signed_t": -1.17
+     },
+     "B": {
+      "n": 110,
+      "mean_abs_bps": 5.81,
+      "signed_bps": 0.22,
+      "signed_t": 0.3,
+      "vs_A_bps": 2.66,
+      "vs_A_t": 5.26
+     },
+     "C": {
+      "n": 110,
+      "mean_abs_bps": 2.84,
+      "signed_bps": -0.08,
+      "signed_t": -0.27,
+      "vs_A_bps": -0.31,
+      "vs_A_t": -1.49
+     },
+     "D": {
+      "n": 110,
+      "mean_abs_bps": 5.81,
+      "signed_bps": 0.22,
+      "signed_t": 0.3,
+      "vs_A_bps": 2.66,
+      "vs_A_t": 5.26
+     },
+     "E": {
+      "n": 110,
+      "mean_abs_bps": 3.23,
+      "signed_bps": -0.41,
+      "signed_t": -1.15,
+      "vs_A_bps": 0.08,
+      "vs_A_t": 1.42
+     },
+     "B_vs_C": {
+      "bps": 2.96,
+      "t": 5.73
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 7140.0,
+     "n": 110,
+     "A": {
+      "n": 110,
+      "mean_abs_bps": 2.71,
+      "signed_bps": -0.25,
+      "signed_t": -0.93
+     },
+     "B": {
+      "n": 110,
+      "mean_abs_bps": 5.88,
+      "signed_bps": 0.38,
+      "signed_t": 0.52,
+      "vs_A_bps": 3.17,
+      "vs_A_t": 6.77
+     },
+     "C": {
+      "n": 110,
+      "mean_abs_bps": 3.55,
+      "signed_bps": 0.36,
+      "signed_t": 0.84,
+      "vs_A_bps": 0.84,
+      "vs_A_t": 3.23
+     },
+     "D": {
+      "n": 110,
+      "mean_abs_bps": 5.88,
+      "signed_bps": 0.38,
+      "signed_t": 0.52,
+      "vs_A_bps": 3.17,
+      "vs_A_t": 6.77
+     },
+     "E": {
+      "n": 110,
+      "mean_abs_bps": 2.79,
+      "signed_bps": -0.25,
+      "signed_t": -0.9,
+      "vs_A_bps": 0.08,
+      "vs_A_t": 1.42
+     },
+     "B_vs_C": {
+      "bps": 2.33,
+      "t": 4.65
+     }
+    }
+   ],
+   "15m": [
+    {
+     "state": "MEASURED",
+     "bound_s": 960.0,
+     "n": 464,
+     "A": {
+      "n": 464,
+      "mean_abs_bps": 3.4,
+      "signed_bps": 0.14,
+      "signed_t": 0.68
+     },
+     "B": {
+      "n": 464,
+      "mean_abs_bps": 2.78,
+      "signed_bps": 0.25,
+      "signed_t": 1.86,
+      "vs_A_bps": -0.62,
+      "vs_A_t": -4.47
+     },
+     "D": {
+      "n": 464,
+      "mean_abs_bps": 2.78,
+      "signed_bps": 0.25,
+      "signed_t": 1.86,
+      "vs_A_bps": -0.62,
+      "vs_A_t": -4.47
+     },
+     "E": {
+      "n": 464,
+      "mean_abs_bps": 2.78,
+      "signed_bps": 0.25,
+      "signed_t": 1.86,
+      "vs_A_bps": -0.62,
+      "vs_A_t": -4.47
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 1200.0,
+     "n": 464,
+     "A": {
+      "n": 464,
+      "mean_abs_bps": 3.18,
+      "signed_bps": 0.2,
+      "signed_t": 1.06
+     },
+     "B": {
+      "n": 464,
+      "mean_abs_bps": 3.02,
+      "signed_bps": 0.31,
+      "signed_t": 1.93,
+      "vs_A_bps": -0.16,
+      "vs_A_t": -1.16
+     },
+     "D": {
+      "n": 464,
+      "mean_abs_bps": 3.02,
+      "signed_bps": 0.31,
+      "signed_t": 1.93,
+      "vs_A_bps": -0.16,
+      "vs_A_t": -1.16
+     },
+     "E": {
+      "n": 464,
+      "mean_abs_bps": 3.02,
+      "signed_bps": 0.31,
+      "signed_t": 1.93,
+      "vs_A_bps": -0.16,
+      "vs_A_t": -1.16
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 1500.0,
+     "n": 465,
+     "A": {
+      "n": 465,
+      "mean_abs_bps": 2.83,
+      "signed_bps": 0.19,
+      "signed_t": 1.2
+     },
+     "B": {
+      "n": 465,
+      "mean_abs_bps": 3.39,
+      "signed_bps": 0.31,
+      "signed_t": 1.56,
+      "vs_A_bps": 0.57,
+      "vs_A_t": 4.19
+     },
+     "D": {
+      "n": 465,
+      "mean_abs_bps": 3.39,
+      "signed_bps": 0.31,
+      "signed_t": 1.56,
+      "vs_A_bps": 0.57,
+      "vs_A_t": 4.19
+     },
+     "E": {
+      "n": 465,
+      "mean_abs_bps": 2.82,
+      "signed_bps": 0.19,
+      "signed_t": 1.23,
+      "vs_A_bps": -0.0,
+      "vs_A_t": -0.23
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 2100.0,
+     "n": 465,
+     "A": {
+      "n": 465,
+      "mean_abs_bps": 3.22,
+      "signed_bps": 0.36,
+      "signed_t": 1.83
+     },
+     "B": {
+      "n": 465,
+      "mean_abs_bps": 4.07,
+      "signed_bps": 0.26,
+      "signed_t": 1.08,
+      "vs_A_bps": 0.85,
+      "vs_A_t": 4.87
+     },
+     "D": {
+      "n": 465,
+      "mean_abs_bps": 3.04,
+      "signed_bps": 0.14,
+      "signed_t": 0.83,
+      "vs_A_bps": -0.18,
+      "vs_A_t": -1.32
+     },
+     "E": {
+      "n": 465,
+      "mean_abs_bps": 3.04,
+      "signed_bps": 0.14,
+      "signed_t": 0.81,
+      "vs_A_bps": -0.18,
+      "vs_A_t": -1.3
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 2700.0,
+     "n": 465,
+     "A": {
+      "n": 465,
+      "mean_abs_bps": 2.82,
+      "signed_bps": 0.3,
+      "signed_t": 2.05
+     },
+     "B": {
+      "n": 465,
+      "mean_abs_bps": 4.79,
+      "signed_bps": 0.2,
+      "signed_t": 0.7,
+      "vs_A_bps": 1.98,
+      "vs_A_t": 10.78
+     },
+     "D": {
+      "n": 465,
+      "mean_abs_bps": 2.81,
+      "signed_bps": 0.28,
+      "signed_t": 1.96,
+      "vs_A_bps": -0.0,
+      "vs_A_t": -0.12
+     },
+     "E": {
+      "n": 465,
+      "mean_abs_bps": 2.81,
+      "signed_bps": 0.29,
+      "signed_t": 2.05,
+      "vs_A_bps": -0.01,
+      "vs_A_t": -1.0
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 3660.0,
+     "n": 463,
+     "A": {
+      "n": 463,
+      "mean_abs_bps": 3.45,
+      "signed_bps": 0.16,
+      "signed_t": 0.75
+     },
+     "B": {
+      "n": 463,
+      "mean_abs_bps": 5.54,
+      "signed_bps": 0.47,
+      "signed_t": 1.4,
+      "vs_A_bps": 2.08,
+      "vs_A_t": 8.96
+     },
+     "D": {
+      "n": 463,
+      "mean_abs_bps": 2.83,
+      "signed_bps": 0.24,
+      "signed_t": 1.65,
+      "vs_A_bps": -0.62,
+      "vs_A_t": -4.48
+     },
+     "E": {
+      "n": 463,
+      "mean_abs_bps": 2.82,
+      "signed_bps": 0.24,
+      "signed_t": 1.67,
+      "vs_A_bps": -0.63,
+      "vs_A_t": -4.56
+     }
+    }
+   ]
+  },
+  "BTC-USD.CC": {
+   "1h": [
+    {
+     "state": "MEASURED",
+     "bound_s": 3660.0,
+     "n": 120,
+     "A": {
+      "n": 120,
+      "mean_abs_bps": 29.5,
+      "signed_bps": -1.91,
+      "signed_t": -0.47
+     },
+     "B": {
+      "n": 120,
+      "mean_abs_bps": 5.03,
+      "signed_bps": 0.34,
+      "signed_t": 0.56,
+      "vs_A_bps": -24.48,
+      "vs_A_t": -8.0
+     },
+     "C": {
+      "n": 120,
+      "mean_abs_bps": 13.93,
+      "signed_bps": -1.33,
+      "signed_t": -0.77,
+      "vs_A_bps": -15.57,
+      "vs_A_t": -5.53
+     },
+     "D": {
+      "n": 120,
+      "mean_abs_bps": 5.03,
+      "signed_bps": 0.34,
+      "signed_t": 0.56,
+      "vs_A_bps": -24.48,
+      "vs_A_t": -8.0
+     },
+     "E": {
+      "n": 120,
+      "mean_abs_bps": 5.03,
+      "signed_bps": 0.34,
+      "signed_t": 0.56,
+      "vs_A_bps": -24.48,
+      "vs_A_t": -8.0
+     },
+     "B_vs_C": {
+      "bps": -8.91,
+      "t": -7.58
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 3900.0,
+     "n": 120,
+     "A": {
+      "n": 120,
+      "mean_abs_bps": 28.04,
+      "signed_bps": -1.94,
+      "signed_t": -0.52
+     },
+     "B": {
+      "n": 120,
+      "mean_abs_bps": 10.35,
+      "signed_bps": 0.31,
+      "signed_t": 0.24,
+      "vs_A_bps": -17.69,
+      "vs_A_t": -7.16
+     },
+     "C": {
+      "n": 120,
+      "mean_abs_bps": 10.8,
+      "signed_bps": -1.37,
+      "signed_t": -0.99,
+      "vs_A_bps": -17.23,
+      "vs_A_t": -6.6
+     },
+     "D": {
+      "n": 120,
+      "mean_abs_bps": 10.35,
+      "signed_bps": 0.31,
+      "signed_t": 0.24,
+      "vs_A_bps": -17.69,
+      "vs_A_t": -7.16
+     },
+     "E": {
+      "n": 120,
+      "mean_abs_bps": 10.35,
+      "signed_bps": 0.31,
+      "signed_t": 0.24,
+      "vs_A_bps": -17.69,
+      "vs_A_t": -7.16
+     },
+     "B_vs_C": {
+      "bps": -0.46,
+      "t": -0.41
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 4500.0,
+     "n": 120,
+     "A": {
+      "n": 120,
+      "mean_abs_bps": 24.84,
+      "signed_bps": -0.57,
+      "signed_t": -0.16
+     },
+     "B": {
+      "n": 120,
+      "mean_abs_bps": 14.61,
+      "signed_bps": 1.67,
+      "signed_t": 0.94,
+      "vs_A_bps": -10.23,
+      "vs_A_t": -3.92
+     },
+     "C": {
+      "n": 120,
+      "mean_abs_bps": 0.0,
+      "signed_bps": 0.0,
+      "signed_t": null,
+      "vs_A_bps": -24.84,
+      "vs_A_t": -9.42
+     },
+     "D": {
+      "n": 120,
+      "mean_abs_bps": 14.61,
+      "signed_bps": 1.67,
+      "signed_t": 0.94,
+      "vs_A_bps": -10.23,
+      "vs_A_t": -3.92
+     },
+     "E": {
+      "n": 120,
+      "mean_abs_bps": 14.61,
+      "signed_bps": 1.67,
+      "signed_t": 0.94,
+      "vs_A_bps": -10.23,
+      "vs_A_t": -3.92
+     },
+     "B_vs_C": {
+      "bps": 14.61,
+      "t": 12.29
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 5100.0,
+     "n": 120,
+     "A": {
+      "n": 120,
+      "mean_abs_bps": 21.51,
+      "signed_bps": -0.2,
+      "signed_t": -0.07
+     },
+     "B": {
+      "n": 120,
+      "mean_abs_bps": 18.17,
+      "signed_bps": 2.03,
+      "signed_t": 0.89,
+      "vs_A_bps": -3.34,
+      "vs_A_t": -1.36
+     },
+     "C": {
+      "n": 120,
+      "mean_abs_bps": 8.6,
+      "signed_bps": 0.83,
+      "signed_t": 0.8,
+      "vs_A_bps": -12.91,
+      "vs_A_t": -5.4
+     },
+     "D": {
+      "n": 120,
+      "mean_abs_bps": 18.17,
+      "signed_bps": 2.03,
+      "signed_t": 0.89,
+      "vs_A_bps": -3.34,
+      "vs_A_t": -1.36
+     },
+     "E": {
+      "n": 120,
+      "mean_abs_bps": 18.17,
+      "signed_bps": 2.03,
+      "signed_t": 0.89,
+      "vs_A_bps": -3.34,
+      "vs_A_t": -1.36
+     },
+     "B_vs_C": {
+      "bps": 9.57,
+      "t": 6.16
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 5700.0,
+     "n": 120,
+     "A": {
+      "n": 120,
+      "mean_abs_bps": 17.22,
+      "signed_bps": -0.75,
+      "signed_t": -0.3
+     },
+     "B": {
+      "n": 120,
+      "mean_abs_bps": 22.94,
+      "signed_bps": 1.47,
+      "signed_t": 0.51,
+      "vs_A_bps": 5.72,
+      "vs_A_t": 2.56
+     },
+     "C": {
+      "n": 120,
+      "mean_abs_bps": 13.17,
+      "signed_bps": 0.71,
+      "signed_t": 0.37,
+      "vs_A_bps": -4.06,
+      "vs_A_t": -3.06
+     },
+     "D": {
+      "n": 120,
+      "mean_abs_bps": 22.94,
+      "signed_bps": 1.47,
+      "signed_t": 0.51,
+      "vs_A_bps": 5.72,
+      "vs_A_t": 2.56
+     },
+     "E": {
+      "n": 120,
+      "mean_abs_bps": 17.22,
+      "signed_bps": -0.75,
+      "signed_t": -0.3,
+      "vs_A_bps": 0.0,
+      "vs_A_t": null
+     },
+     "B_vs_C": {
+      "bps": 9.77,
+      "t": 5.12
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 6300.0,
+     "n": 120,
+     "A": {
+      "n": 120,
+      "mean_abs_bps": 12.53,
+      "signed_bps": -1.47,
+      "signed_t": -0.93
+     },
+     "B": {
+      "n": 120,
+      "mean_abs_bps": 28.18,
+      "signed_bps": 0.72,
+      "signed_t": 0.18,
+      "vs_A_bps": 15.65,
+      "vs_A_t": 5.36
+     },
+     "C": {
+      "n": 120,
+      "mean_abs_bps": 0.0,
+      "signed_bps": 0.0,
+      "signed_t": null,
+      "vs_A_bps": -12.53,
+      "vs_A_t": -11.44
+     },
+     "D": {
+      "n": 120,
+      "mean_abs_bps": 28.18,
+      "signed_bps": 0.72,
+      "signed_t": 0.18,
+      "vs_A_bps": 15.65,
+      "vs_A_t": 5.36
+     },
+     "E": {
+      "n": 120,
+      "mean_abs_bps": 12.53,
+      "signed_bps": -1.47,
+      "signed_t": -0.93,
+      "vs_A_bps": 0.0,
+      "vs_A_t": null
+     },
+     "B_vs_C": {
+      "bps": 28.18,
+      "t": 9.58
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 6900.0,
+     "n": 120,
+     "A": {
+      "n": 120,
+      "mean_abs_bps": 7.1,
+      "signed_bps": -0.06,
+      "signed_t": -0.07
+     },
+     "B": {
+      "n": 120,
+      "mean_abs_bps": 30.36,
+      "signed_bps": 2.14,
+      "signed_t": 0.54,
+      "vs_A_bps": 23.26,
+      "vs_A_t": 8.8
+     },
+     "C": {
+      "n": 120,
+      "mean_abs_bps": 7.1,
+      "signed_bps": -0.06,
+      "signed_t": -0.07,
+      "vs_A_bps": 0.0,
+      "vs_A_t": null
+     },
+     "D": {
+      "n": 120,
+      "mean_abs_bps": 30.36,
+      "signed_bps": 2.14,
+      "signed_t": 0.54,
+      "vs_A_bps": 23.26,
+      "vs_A_t": 8.8
+     },
+     "E": {
+      "n": 120,
+      "mean_abs_bps": 7.1,
+      "signed_bps": -0.06,
+      "signed_t": -0.07,
+      "vs_A_bps": 0.0,
+      "vs_A_t": null
+     },
+     "B_vs_C": {
+      "bps": 23.26,
+      "t": 8.8
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 7140.0,
+     "n": 120,
+     "A": {
+      "n": 120,
+      "mean_abs_bps": 2.88,
+      "signed_bps": 0.46,
+      "signed_t": 1.17
+     },
+     "B": {
+      "n": 120,
+      "mean_abs_bps": 31.0,
+      "signed_bps": 2.66,
+      "signed_t": 0.63,
+      "vs_A_bps": 28.12,
+      "vs_A_t": 9.25
+     },
+     "C": {
+      "n": 120,
+      "mean_abs_bps": 2.88,
+      "signed_bps": 0.46,
+      "signed_t": 1.17,
+      "vs_A_bps": 0.0,
+      "vs_A_t": null
+     },
+     "D": {
+      "n": 120,
+      "mean_abs_bps": 31.0,
+      "signed_bps": 2.66,
+      "signed_t": 0.63,
+      "vs_A_bps": 28.12,
+      "vs_A_t": 9.25
+     },
+     "E": {
+      "n": 120,
+      "mean_abs_bps": 2.88,
+      "signed_bps": 0.46,
+      "signed_t": 1.17,
+      "vs_A_bps": 0.0,
+      "vs_A_t": null
+     },
+     "B_vs_C": {
+      "bps": 28.12,
+      "t": 9.25
+     }
+    }
+   ],
+   "15m": [
+    {
+     "state": "MEASURED",
+     "bound_s": 960.0,
+     "n": 480,
+     "A": {
+      "n": 480,
+      "mean_abs_bps": 13.61,
+      "signed_bps": 0.76,
+      "signed_t": 0.82
+     },
+     "B": {
+      "n": 480,
+      "mean_abs_bps": 4.28,
+      "signed_bps": -0.46,
+      "signed_t": -1.67,
+      "vs_A_bps": -9.33,
+      "vs_A_t": -13.93
+     },
+     "D": {
+      "n": 480,
+      "mean_abs_bps": 4.28,
+      "signed_bps": -0.46,
+      "signed_t": -1.67,
+      "vs_A_bps": -9.33,
+      "vs_A_t": -13.93
+     },
+     "E": {
+      "n": 480,
+      "mean_abs_bps": 4.28,
+      "signed_bps": -0.46,
+      "signed_t": -1.67,
+      "vs_A_bps": -9.33,
+      "vs_A_t": -13.93
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 1200.0,
+     "n": 480,
+     "A": {
+      "n": 480,
+      "mean_abs_bps": 11.31,
+      "signed_bps": 0.65,
+      "signed_t": 0.86
+     },
+     "B": {
+      "n": 480,
+      "mean_abs_bps": 9.32,
+      "signed_bps": -0.57,
+      "signed_t": -0.93,
+      "vs_A_bps": -1.99,
+      "vs_A_t": -3.56
+     },
+     "D": {
+      "n": 480,
+      "mean_abs_bps": 9.32,
+      "signed_bps": -0.57,
+      "signed_t": -0.93,
+      "vs_A_bps": -1.99,
+      "vs_A_t": -3.56
+     },
+     "E": {
+      "n": 480,
+      "mean_abs_bps": 9.32,
+      "signed_bps": -0.57,
+      "signed_t": -0.93,
+      "vs_A_bps": -1.99,
+      "vs_A_t": -3.56
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 1500.0,
+     "n": 480,
+     "A": {
+      "n": 480,
+      "mean_abs_bps": 7.92,
+      "signed_bps": 1.12,
+      "signed_t": 2.07
+     },
+     "B": {
+      "n": 480,
+      "mean_abs_bps": 11.69,
+      "signed_bps": -0.1,
+      "signed_t": -0.12,
+      "vs_A_bps": 3.77,
+      "vs_A_t": 6.46
+     },
+     "D": {
+      "n": 480,
+      "mean_abs_bps": 11.69,
+      "signed_bps": -0.1,
+      "signed_t": -0.12,
+      "vs_A_bps": 3.77,
+      "vs_A_t": 6.46
+     },
+     "E": {
+      "n": 480,
+      "mean_abs_bps": 7.92,
+      "signed_bps": 1.12,
+      "signed_t": 2.07,
+      "vs_A_bps": 0.0,
+      "vs_A_t": null
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 2100.0,
+     "n": 480,
+     "A": {
+      "n": 480,
+      "mean_abs_bps": 11.31,
+      "signed_bps": 0.63,
+      "signed_t": 0.84
+     },
+     "B": {
+      "n": 480,
+      "mean_abs_bps": 17.46,
+      "signed_bps": -1.68,
+      "signed_t": -1.48,
+      "vs_A_bps": 6.15,
+      "vs_A_t": 7.24
+     },
+     "D": {
+      "n": 480,
+      "mean_abs_bps": 9.32,
+      "signed_bps": -0.48,
+      "signed_t": -0.78,
+      "vs_A_bps": -1.99,
+      "vs_A_t": -3.56
+     },
+     "E": {
+      "n": 480,
+      "mean_abs_bps": 9.32,
+      "signed_bps": -0.48,
+      "signed_t": -0.78,
+      "vs_A_bps": -1.99,
+      "vs_A_t": -3.56
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 2700.0,
+     "n": 480,
+     "A": {
+      "n": 480,
+      "mean_abs_bps": 0.0,
+      "signed_bps": 0.0,
+      "signed_t": null
+     },
+     "B": {
+      "n": 480,
+      "mean_abs_bps": 20.38,
+      "signed_bps": -2.32,
+      "signed_t": -1.69,
+      "vs_A_bps": 20.38,
+      "vs_A_t": 20.03
+     },
+     "D": {
+      "n": 480,
+      "mean_abs_bps": 0.0,
+      "signed_bps": 0.0,
+      "signed_t": null,
+      "vs_A_bps": 0.0,
+      "vs_A_t": null
+     },
+     "E": {
+      "n": 480,
+      "mean_abs_bps": 0.0,
+      "signed_bps": 0.0,
+      "signed_t": null,
+      "vs_A_bps": 0.0,
+      "vs_A_t": null
+     }
+    },
+    {
+     "state": "MEASURED",
+     "bound_s": 3660.0,
+     "n": 480,
+     "A": {
+      "n": 480,
+      "mean_abs_bps": 13.61,
+      "signed_bps": -1.35,
+      "signed_t": -1.46
+     },
+     "B": {
+      "n": 480,
+      "mean_abs_bps": 26.23,
+      "signed_bps": -2.08,
+      "signed_t": -1.17,
+      "vs_A_bps": 12.62,
+      "vs_A_t": 9.28
+     },
+     "D": {
+      "n": 480,
+      "mean_abs_bps": 4.28,
+      "signed_bps": 0.14,
+      "signed_t": 0.52,
+      "vs_A_bps": -9.33,
+      "vs_A_t": -13.93
+     },
+     "E": {
+      "n": 480,
+      "mean_abs_bps": 4.28,
+      "signed_bps": 0.14,
+      "signed_t": 0.52,
+      "vs_A_bps": -9.33,
+      "vs_A_t": -13.93
+     }
+    }
+   ]
+  }
+ },
+ "rule": {
+  "eligible": [
+   "B",
+   "C"
+  ],
+  "flatters": {
+   "B": [],
+   "C": []
+  },
+  "choice": "B"
+ },
+ "nearest_over_the_sweep": {
+  "E_beats_A": 17,
+  "E_loses_to_A": 0,
+  "tied": 13,
+  "one_fill": 12
+ }
+}

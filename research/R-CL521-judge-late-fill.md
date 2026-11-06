@@ -105,3 +105,22 @@ Code against vault: the twin had both rulings and the judge had neither, while t
 ## Limits, stated
 
 The rule is not yet live: the creation loop runs a release from before CL-476. The bound is a declared one, so the whole table moves when the scheduler lands; that is why the family's SPY zero is not a verdict. One week of minute truth in one volatility state. The `moved` one-close shift departs from the rule's first close by one bar on those fills. `unfillable_in_holdout` lists the holdout's entries with their instants; the development window's are counted and not listed, to keep the row small. R-CL521-3 clause (iv)'s named gap, the time-in-force of a live sub-day order, stands for the order module.
+
+## §7 CL-568's break test (dated 2026-11-06, the same day, after the commit)
+
+`scripts/measure_cl568_late_close_choice.py`, rule fixed in its docstring before the first run, read-only. Records: `artifacts/cl568_late_close_choice_2026-11-06.json` (the first run, kept) and `artifacts/cl568_late_close_choice_2026-11-06_amended.json` (the reading below). The amended run reproduces §5's figures to the digit.
+
+**My earlier recommendation, the first 15m close, does not survive.** Mean |error| in bps against the minute price at the bound, one week, IBKR's 3,660 s on a 1h bar, paired t against the ruled fill:
+
+| | n | A ruled | B next close | C first 15m | B against C |
+|---|---|---|---|---|---|
+| SPY.US | 25 | 12.45 | 2.24 (t -4.46) | 4.32 (t -3.45) | -2.08 (t -3.31) |
+| EURUSD.FOREX | 110 | 5.22 | 2.91 (t -4.98) | 3.36 (t -4.24) | -0.46 |
+
+Both are ELIGIBLE, neither FLATTERS, and the rule's CHOICE is **B**. The signal-signed error is 0.30 (t 0.52) and -0.09 (t -0.29) for B, so a fill 60 s before the bound does not read better than the price at the bound on either series. On whole-cache trades, B minus C and B minus A are under |t| 2 on both series at both grid points, so **the choice moves accuracy and no trade-level result we can distinguish from noise**.
+
+**The bound is an upper bound.** A fill 60 s before it is inside the delay's own range, not faster than the system can trade.
+
+**A reading made after seeing the data, not under the fixed rule.** The sweep suggests the ruling's words, not its bar, are what is at fault: the close NEAREST the bound beat the ruled fill at 17 of 42 measured bound and series pairs, lost at none, tied at 13, and was the same fill at 12. On a 15m bar at today's 3,660 s, where the ruled fill is 840 s late and a close sits 60 s early: SPY 6.62 against 1.85 (t -7.55), EURUSD 3.45 against 2.82 (t -4.56), BTC 13.61 against 4.28 (t -13.93). So 1064's measured win over the next close stands, and it was never tested against this close. The 42 are not independent: one week, the same decisions at each bound.
+
+**What breaks it, and limits.** One week of minutes, n=25 on SPY. The truth is the price AT the bound, and the bound is today's declared one: when the scheduler re-derives it under the bar, neither option applies to a 1h bar at all, so this is a choice for the interim. A SPY 1h file carries one after-hours bar a day (stamped 20:00 under EDT, 21:00 under EST); a decision on it is already past the session and fills at the next session's first close under every candidate, which is why amendment (1) leaves them out. Nothing here touches R-CL521-3: an entry whose delay runs past the close is held under every option, so SPY's 838 unfillable entries stay.

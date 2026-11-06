@@ -202,9 +202,7 @@ def main(argv=None) -> int:
             res["effect"][f"{sym}/{iv}"] = effect(cache, sym, iv)
     text = json.dumps(res, indent=1, default=str)
     from adaptive_apex.governance.gate_report import write_record
-    write_record(text.rstrip("
-") + "
-", Path(args.out))
+    write_record(text.rstrip(chr(10)) + chr(10), Path(args.out))
     print(text)
     return 0
 
