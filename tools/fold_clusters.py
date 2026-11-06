@@ -1703,6 +1703,15 @@ CLUSTERS = (
         tier=2,
         note="Hussain at the terminal, 2026-11-06, 'okay let's do it then', to the close queue, base only on a failing head, a cluster's own commits, per-gate records and quieter wait lines. DECLINED PROPOSALS at intake — F118-RELEASE-GATE-CLEARING: F118's mechanism is what the release gate reads and clears; this is what a close holds and costs its session; F129-TELEGRAM-ACTIVITY-FEED: F129's mechanism is what reaches the phone; the overlap is only that its close ran through the same file; F139-SUITE-TIME-ONE-RUNNER: F139's mechanism is the test runner and the selector; this is the close's own queue and gate selection.",
     ),
+    Cluster(
+        key="F141-LIBRARY-RETIRED",
+        mechanism="`research/family_scope.py` `prior_library_looks` and `research/strategy_library.py` bind to the retired 244-strategy library files",
+        rows=("575",),
+        founded_on=("575",),
+        files=("adaptive_apex/research/family_scope.py", "adaptive_apex/research/strategy_library.py", "scripts/loop_background.py"),
+        tier=3,
+        note="ruled by Hussain 2026-11-06: retire the library and mark it legend DECLINED PROPOSALS at intake — F04-SHAPE-MAP-COVERAGE: F04 is what rules a family may read; this retires a stale input file; F131-INTRADAY-HORIZON: F131 is the fill timing and scheduler; it has no relation to the library files; F14-VENDOR-FETCH-AND-TIME: F14 is vendor fetching and clocks; the library is not a vendor series.",
+    ),
 )
 
 

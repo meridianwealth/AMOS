@@ -1561,6 +1561,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-573": "K00:design",
     # design: the harness set counts imports that never run at conftest's load
     "CL-574": "K00:design",
+    # a retired input with live readers; a design gap no check can plant
+    "CL-575": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
