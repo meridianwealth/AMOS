@@ -69,6 +69,22 @@ AMENDMENTS, dated 2026-11-06, after the first run, none hidden:
      I7 stays GATED on 15m, the case R-CL521-2 was measured on. On 1h the rule is
      built as ruled and the contradiction with its stated ground goes to Hussain
      as its own fault row; this gate does not settle it.
+  4. Dated 2026-11-06, the same day, on a RULING and not for a build's convenience:
+     Hussain ruled that row (R-CL568-1, addendum 1086, "yes"): a bound over a one-hour
+     bar by at most 60 s is scored at the next close, and the rest of R-CL521-2
+     stands. I1 and I5 pinned exactly the case he changed, so on that case alone their
+     oracles now take the fill from `_priced`, a literal of the ruling kept apart from
+     the code. What is HELD past a close still reads the bound, unchanged. I2's twin
+     takes the plan's own `late_priced_s`. I9 is new: the hold is the same as before
+     the ruling, and a bound one second further over goes back to R-CL521-2, so the
+     carve-out cannot quietly grow. Plants late-hour-off, -wide, -hold are new.
+  5. Same day, I5 read RED at 4 worlds and GREEN at 1, on SPY 1h alone. Its oracle had
+     never modelled R-CL521-J1 (amendment 2): an exit carried to the next open plus the
+     bound and an entry now scored at the next close can land on ONE close, which
+     R-CL568-1 made reachable. The plan did as J1 rules, the exit there and the entry
+     one close on; I2 reads the twin doing the same. The oracle now moves the later
+     order as J1 says, and the entries-past-close and exit-refused plants still read
+     RED on it. The record is written under a new name, because the old one is kept.
 """
 from __future__ import annotations
 
@@ -107,7 +123,8 @@ UTC = dt.timezone.utc
 T0 = dt.datetime(2026, 6, 1, 0, 0, tzinfo=UTC)
 PLANTS = {"next-close": "I1", "early-fill": "I1", "entries-past-close": "I5",
           "exit-refused": "I5", "peek": "I4", "trades-ignore-plan": "I6",
-          "station-ignores": "I6", "no-closure": "I6"}
+          "station-ignores": "I6", "no-closure": "I6", "late-hour-off": "I1",
+          "late-hour-wide": "I9", "late-hour-hold": "I9"}
 
 R24 = {
     "red": ["--plant-next-close: LATE_FILL_POLICY next_close, the judge before this "
@@ -182,12 +199,42 @@ def _plan(sym, interval, series, close_at, clock, lat=BOUND):
                          bounded=True, closure=fc.session_closures(clock, close_at))
 
 
-def _i1_oracle(sym, series, close_at, clock, plan):
+def _priced(interval):
+    """R-CL568-1's words as a literal, apart from `fill_convention.pricing_delay_s`:
+    a one-hour bar with the bound over it by at most 60 s is scored at the next close."""
+    return dt.timedelta(seconds=3600.0 if interval == "1h" and 0 < BOUND - 3600.0 <= 60.0
+                        else BOUND)
+
+
+def _i9_late_hour(sym, interval, series, close_at, clock, plant):
+    """On a 1h bar: the hold equals the plan before R-CL568-1, and a bound one second
+    past the ruled margin is the plan before it, fill for fill."""
+    if interval != "1h":
+        return 0
+    n = len(series)
+    flat = lambda p: tuple(p.past_close) if p.past_close else (False,) * n
+    now = _plan(sym, interval, series, close_at, clock,
+                lat=3600.0 if plant == "late-hour-hold" else BOUND)
+    over = _plan(sym, interval, series, close_at, clock, lat=3661.0)
+    was = fc.LATE_HOUR_POLICY
+    fc.LATE_HOUR_POLICY = "as_ruled_1064"
+    try:
+        ruled = _plan(sym, interval, series, close_at, clock)
+        ruled_over = _plan(sym, interval, series, close_at, clock, lat=3661.0)
+    finally:
+        fc.LATE_HOUR_POLICY = was
+    bad = sum(a != b for a, b in zip(flat(now), flat(ruled)))
+    bad += sum(a != b for a, b in zip(over.fill_bar, ruled_over.fill_bar))
+    return bad
+
+
+def _i1_oracle(sym, series, close_at, clock, plan, interval):
     """From the instants alone. The session table here is read from
     `clock.bounds` day by day and merged where sessions touch, separately from
     the plan's `closure`."""
     times = [close_at[d] for d, _ in series]
     lat = dt.timedelta(seconds=BOUND)
+    priced = _priced(interval)
     bad = 0
     closes = None
     if clock.venue != "utc_day" and clock.kind is not None:
@@ -209,6 +256,9 @@ def _i1_oracle(sym, series, close_at, clock, plan):
                 want_past, due = True, (nxt + lat if nxt is not None else None)
                 want = (None if due is None else
                         next((f for f in range(k + 1, len(times)) if times[f] >= due), None))
+        if not want_past:                 # amendment 4: the hold above read the bound
+            want = next((f for f in range(k + 1, len(times))
+                         if times[f] >= times[k] + priced), None)
         got = plan.fill_bar[k] if plan.fill_bar else k + 1
         got_past = plan.past_close[k] if plan.past_close else False
         if got != want or got_past != want_past:
@@ -247,7 +297,8 @@ def _i2_twin(sym, series, close_at, clock, plan, decided, tmp, tag):
     tp._rule_signals = lambda fam, params, s: {d: sig.get(d) for d, _ in s}
     try:
         delay = tp.FillDelay(BOUND, "gate", True, close_at,
-                             fc.session_closures(clock, close_at))
+                             fc.session_closures(clock, close_at),
+                             price_seconds=plan.late_priced_s)
         r = tp.step_paper(Path(tmp) / f"{tag}_s.jsonl", Path(tmp) / f"{tag}_t.jsonl",
                           strategy_id="MC", family="mc", instrument=sym, params={},
                           series=series, cost_side=1e-9, start_after=series[0][0],
@@ -324,7 +375,7 @@ def _i4_causal(sym, interval, series, close_at, clock, rng, plant):
     return sum(1 for i in range(upto) if abs(a[i] - b[i]) > 1e-12)
 
 
-def _i5_after_close(series, close_at, clock, plan, decided):
+def _i5_after_close(series, close_at, clock, plan, decided, interval):
     """No entry from a decision past its close, and each carried exit lands at
     the first close at or after the next open plus the delay. Read off the
     retimed path's own transitions, against instants."""
@@ -357,10 +408,14 @@ def _i5_after_close(series, close_at, clock, plan, decided):
             continue
         if late:
             due = nxt + lat if nxt is not None else None
+        else:                             # amendment 4
+            due = times[k] + _priced(interval)
         intended = v
         f = (None if due is None else
              next((f for f in range(k + 1, len(times)) if times[f] >= due), None))
         if f is not None:
+            if queue and f <= queue[-1][0]:   # amendment 5: R-CL521-J1
+                f = queue[-1][0] + 1
             queue.append((f, bool(v)))
     if fills != queue:
         bad = 1 + abs(len(fills) - len(queue))
@@ -469,7 +524,7 @@ def _moved_world():
 
 
 def run(seeds, plant, n_worlds):
-    inv = {f"I{i}": True for i in range(1, 9)}
+    inv = {f"I{i}": True for i in range(1, 10)}
     detail = {}
     inv["I2"] = _moved_world()
     saved_policy = fc.LATE_FILL_POLICY
@@ -490,6 +545,12 @@ def run(seeds, plant, n_worlds):
                     d[k] = 0
         return saved_retimed(self, d)
 
+    saved_margin = fc.LATE_HOUR_MARGIN_S
+    saved_hour = fc.LATE_HOUR_POLICY
+    if plant == "late-hour-off":
+        fc.LATE_HOUR_POLICY = "as_ruled_1064"
+    elif plant == "late-hour-wide":
+        fc.LATE_HOUR_MARGIN_S = 120.0
     if plant == "next-close":
         fc.LATE_FILL_POLICY = "next_close"
     elif plant == "early-fill":
@@ -543,7 +604,7 @@ def run(seeds, plant, n_worlds):
                             key = f"{seed}/{sym}/{iv}/{w}"
                             decided = _path(rng, len(series))
                             if plan.fill_bar or plant == "next-close":
-                                bad = _i1_oracle(sym, series, close_at, clock, plan)
+                                bad = _i1_oracle(sym, series, close_at, clock, plan, iv)
                                 if bad:
                                     inv["I1"] = False
                                     detail.setdefault("I1", {})[key] = bad
@@ -553,10 +614,14 @@ def run(seeds, plant, n_worlds):
                                 if not ok2:
                                     inv["I2"] = False
                                     detail.setdefault("I2", {})[key] = d2
-                                bad5 = _i5_after_close(series, close_at, clock, plan, decided)
+                                bad5 = _i5_after_close(series, close_at, clock, plan, decided, iv)
                                 if bad5:
                                     inv["I5"] = False
                                     detail.setdefault("I5", {})[key] = bad5
+                            bad9 = _i9_late_hour(sym, iv, series, close_at, clock, plant)
+                            if bad9:
+                                inv["I9"] = False
+                                detail.setdefault("I9", {})[key] = bad9
                             if w == 0:
                                 bad4 = _i4_causal(sym, iv, series, close_at, clock, rng, plant)
                                 if bad4:
@@ -603,6 +668,8 @@ def run(seeds, plant, n_worlds):
                               and not word.fill_bar)
     finally:
         fc.LATE_FILL_POLICY = saved_policy
+        fc.LATE_HOUR_MARGIN_S = saved_margin
+        fc.LATE_HOUR_POLICY = saved_hour
         fc._first_close_at = saved_first
         fc.FillPlan.retimed = saved_retimed
         rs.trades_for = saved_trades
@@ -635,7 +702,7 @@ def main(argv=None) -> int:
             from adaptive_apex.governance.gate_report import write_record
             tag = "_".join(str(s) for s in seeds)
             out = write_record(json.dumps(res, indent=1, default=str, sort_keys=True) + "\n",
-                               OUT / f"gate_seeds_{tag}.json")
+                               OUT / f"gate_r_cl568_seeds_{tag}.json")
             print(f"record: {out}")
         return 0 if green else 1
     target = PLANTS[plant]

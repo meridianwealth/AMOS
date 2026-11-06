@@ -96210,3 +96210,28 @@ LEFTOVERS: the assistant's boundary reading in clause (iii) has not been shown t
 
 RULINGS: CL-577 RULED by Hussain, *"i shouldnt be deciding these things. there have to be multiple rules and they have to be well, researched,tested, break tested, simulated and added"* (R-CL577-1: rule settings and rule entry are engineering's through the method, the building sessions build, the assistant routes); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 1093 — F131 CL-568 FIXED, R-CL568-1 built in the judge and the paper twin: a delay bound over a one-hour bar by at most 60 s is scored at the next close, what is held past a session's close still reads the bound, and the rest of R-CL521-2 stands; the scheduler is not built and CL-521 stays OPEN (session adaptive-apex-oneclick-prod-2f; 2026-11-06)
+
+**The hand.** F131-INTRADAY-HORIZON#4. R-CL568-1 is Hussain's ruling, addendum 1086, verbatim *"yes"*, relayed by amos-assistant, who wrote: *"Build this under your F131 hand."* No live order, no loop start, no release act.
+
+**My reading of the ruling's words, confirmed by the assistant and not by him directly.** "This small margin" is read as narrowly as it was put to him: a 1h bar with 3,600 s < bound <= 3,660 s, the one case measured. A bound one second further over goes back to R-CL521-2. The wider idea, the close nearest the bound on any bar, is NOT ruled and is not built.
+
+**The gap (R3).** R-CL521-2 as built scored a 1h decision on an IBKR series about 59 minutes after its bound, while a close sat 60 s before it (`research/R-CL521-judge-late-fill.md` section 7). Nothing could price it otherwise while still holding on the bound.
+
+**What was built.** `adaptive_apex/research/fill_convention.py` `pricing_delay_s` is the one answer for the judge and the twin; `_latency_plan` takes `priced_s`; `adaptive_apex/testing/t1_paper.py` `FillDelay.price_seconds`; `scripts/t1_paper_run.py` `sub_day_delay` hands it over. `LATE_HOUR_POLICY` reverts it in one word, and the judged row and the state row each name it. **What the mechanism does that the check does not require:** the hold is computed from the bound before the price moves, so SPY's refused entries stay refused and a carried exit is unchanged, and the margin cannot grow unnoticed.
+
+**What this does not fix.** Hussain, in the sitting: *"thats too much for swing and intraday"*. A 15m rule on IBKR is still scored about 75 minutes after its decision. Only the scheduler and real fills lower the bound itself.
+
+**Gate.** `scripts/mc_cl521_judge_late_fill.py`, GREEN on seeds 521, 1064, 1065 and fresh 20261106, 4 worlds each, I1 to I9; all 11 plants RED on their targets at one world. `scripts/mc_cl523_twin_delay.py` GREEN unedited. **This gate was changed, and only on a ruling (amendments 4 and 5 in its docstring):** I1 and I5 pinned exactly the case he changed, so on that case alone their oracles take the fill from a literal of the ruling, and I9 is new. Amendment 5 is a gate defect found by running: I5 read RED at 4 worlds and GREEN at 1, because its oracle had never modelled R-CL521-J1, and R-CL568-1 made reachable a carried exit and an entry on one close. The plan did as J1 rules and I2 reads the twin doing the same; the two after-close plants still read RED on the amended oracle. No threshold moved.
+
+**Research.** `research/R-CL521-judge-late-fill.md` section 8.
+
+**Tests.** `tests/test_cl568_late_hour.py` 16 collected, 16 passed, with `tests/test_cl521_judge_late_fill.py`, `tests/test_cl523_cl525_twin_delay.py`, `tests/test_fill_convention.py` and `tests/test_cl517_intraday_family.py` 123 collected, 123 passed. No existing test was edited. The closure set runs after the commit; its result is the dated note under this addendum.
+
+LEFTOVERS: the scheduler of R-CL521-1 is not built, and CL-521 stays OPEN for it — `CL-521`
+LEFTOVERS: the rule rests on one week of minutes and 25 decisions on SPY, as addendum 1086 states — `LIMIT — it improves accuracy and moves no trade-level result beyond noise`
+LEFTOVERS: none of this is live until a release carrying it is adopted — `LIMIT — adoption is Hussain's act, F109`
+
+RULINGS: none given in this act. R-CL568-1 BUILT as ruled (addendum 1086), on the narrow reading above.
+FILES: adaptive_apex/research/fill_convention.py; adaptive_apex/testing/t1_paper.py; scripts/t1_paper_run.py; scripts/mc_cl521_judge_late_fill.py; tests/test_cl568_late_hour.py; research/R-CL521-judge-late-fill.md; artifacts/mc_cl521_judge_late_fill/gate_r_cl568_seeds_521_1064_1065_20261106.json; MILESTONE_LEDGER.md (this addendum); vault 05-build/open-items.md (CL-568's status).

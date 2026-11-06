@@ -140,6 +140,9 @@ class FillDelay:
     bounded: bool = False
     close_at: Mapping[str, _dt.datetime] = field(default_factory=dict)
     closure: Mapping[str, tuple] = field(default_factory=dict)
+    #: R-CL568-1: where given, the fill is due this long after the close, while what
+    #: is held past a session's close still reads `seconds`. None is `seconds`.
+    price_seconds: Optional[float] = None
 
     def record(self) -> dict:
         if self.seconds is None:
@@ -148,8 +151,11 @@ class FillDelay:
                     "against_live": ("UNBOUNDED: no delay was read, so a "
                                      "sub-day next-close fill may be better "
                                      "than any live fill (CL-523)")}
-        return {"rule": DELAYED_RULE, "delay_s": float(self.seconds),
-                "basis": self.basis, "bounded": bool(self.bounded)}
+        out = {"rule": DELAYED_RULE, "delay_s": float(self.seconds),
+               "basis": self.basis, "bounded": bool(self.bounded)}
+        if self.price_seconds is not None:
+            out["priced_at_s"] = float(self.price_seconds)
+        return out
 
 
 def _iso(t: _dt.datetime) -> str:
@@ -200,6 +206,9 @@ def _decide(kind: str, value, entering: bool, d: str, px: float,
         o["carried_overnight"] = True
         if c[1] is not None:
             o["due_at"] = _iso(c[1] + _dt.timedelta(seconds=float(delay.seconds)))
+    elif delay.price_seconds is not None:
+        o["due_at"] = _iso(_close_of(delay, d)
+                           + _dt.timedelta(seconds=float(delay.price_seconds)))
     orders.append(o)
 
 

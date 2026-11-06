@@ -343,6 +343,22 @@ LATE_SAME_BAR = "an earlier decision's late fill lands on this bar's close"
 #: The ONE declared word for R-CL521-2 and R-CL521-3 in the judge: "same_series"
 #: as ruled; "next_close" reverts every such decision to the shipped fallback.
 LATE_FILL_POLICY = "same_series"
+#: R-CL568-1 (addendum 1086, Hussain, "yes"): where the delay bound exceeds a one-hour
+#: bar by this small margin, a decision is SCORED at the next close. The rest of
+#: R-CL521-2 stands, and R-CL521-3 still reads the BOUND, so a decision whose bound
+#: runs past its session's close is held exactly as before. The margin is the 60 s
+#: the ruling was given on, IBKR's 3,660 s against a 3,600 s bar, read as narrowly as
+#: that: a bound further over goes back to R-CL521-2. It falls away when the scheduler
+#: brings the bound under the bar. Measured, one week of minutes, mean |error| in bps
+#: ruled / next close: SPY 12.45 / 2.24, EURUSD 5.22 / 2.91; no trade-level result
+#: moves beyond noise (`scripts/measure_cl568_late_close_choice.py`). "as_ruled_1064"
+#: reverts it.
+HOUR_BAR_S = 3600.0
+LATE_HOUR_MARGIN_S = 60.0
+LATE_HOUR_POLICY = "next_close"
+LATE_HOUR_POLICIES = ("next_close", "as_ruled_1064")
+LATE_HOUR_RULE = ("R-CL568-1: a delay bound over a one-hour bar by at most 60 s is "
+                  "scored at the next close; the bound still decides what is held")
 LATE_FILL_POLICIES = ("same_series", "next_close")
 
 
@@ -413,6 +429,7 @@ class FillPlan:
     fill_bar: Tuple[Optional[int], ...] = ()
     past_close: Tuple[bool, ...] = ()
     session_close: Tuple[Optional[str], ...] = ()
+    late_priced_s: Optional[float] = None   # R-CL568-1
 
     def __post_init__(self):
         n = len(self.inner)
@@ -543,6 +560,8 @@ class FillPlan:
         }
         if self.fill_bar:
             rec["late_rule"] = LATE_RULE
+        if self.late_priced_s is not None:
+            rec["late_hour_rule"] = LATE_HOUR_RULE
             rec["decisions_past_close"] = sum(self.past_close)
             rec["decisions_past_their_bar"] = sum(
                 1 for k, f in enumerate(self.fill_bar[:-1])
@@ -634,7 +653,8 @@ def plan_fills(series: Sequence[Tuple[str, float]], *, venue_class: str,
                 return next_close_plan(closes, reason=INTRADAY_SESSION, **common)
             common["target"] = CLOSE_PLUS_BOUND if bounded else CLOSE_PLUS_LATENCY
             return _latency_plan(series, close_utc, fine or (), latency_s, common,
-                                 session_day=session_day, late=late)
+                                 session_day=session_day, late=late,
+                                 priced_s=pricing_delay_s(interval, latency_s))
         if not opens:
             return next_close_plan(closes, reason=why_no_inputs or NO_OPEN,
                                    **common)
@@ -661,7 +681,7 @@ def plan_fills(series: Sequence[Tuple[str, float]], *, venue_class: str,
         return next_close_plan(closes, reason=why_no_inputs or NO_FINE,
                                **common)
     return _latency_plan(series, close_utc, fine or (), latency_s, common,
-                         late=late)
+                         late=late, priced_s=pricing_delay_s(interval, latency_s))
 
 
 def session_closures(clock, close_at, *, reach_days=14):
@@ -697,6 +717,18 @@ def session_closures(clock, close_at, *, reach_days=14):
     return out
 
 
+def pricing_delay_s(interval: str, delay_s: Optional[float]) -> Optional[float]:
+    """The delay a decision is SCORED at: the delay itself, but for R-CL568-1's case.
+    What is held past a session's close reads the delay itself, always. One answer
+    for the judge and the twin, which `scripts/mc_cl521_judge_late_fill.py` holds equal."""
+    if LATE_HOUR_POLICY not in LATE_HOUR_POLICIES:
+        raise FillConventionUndefined(f"LATE_HOUR_POLICY {LATE_HOUR_POLICY!r}")
+    if (delay_s is not None and interval == "1h" and LATE_HOUR_POLICY == "next_close"
+            and 0.0 < float(delay_s) - HOUR_BAR_S <= LATE_HOUR_MARGIN_S):
+        return HOUR_BAR_S
+    return delay_s
+
+
 def _first_close_at(times: Sequence, after: int, due: _dt.datetime) -> Optional[int]:
     """The first bar after `after` whose close instant is at or after `due`."""
     for f in range(after + 1, len(times)):
@@ -707,7 +739,8 @@ def _first_close_at(times: Sequence, after: int, due: _dt.datetime) -> Optional[
 
 def _latency_plan(series, close_utc, fine, latency_s, common, *,
                   session_day: Optional[Mapping[str, object]] = None,
-                  late: Optional[Mapping[str, tuple]] = None) -> FillPlan:
+                  late: Optional[Mapping[str, tuple]] = None,
+                  priced_s: Optional[float] = None) -> FillPlan:
     """A decision on bar j-1 executes at the first fine close at or after its
     close instant plus the delay, provided that fine close lies inside bar j;
     with `session_day`, only where bars j-1 and j share a trading day.
@@ -715,11 +748,19 @@ def _latency_plan(series, close_utc, fine, latency_s, common, *,
     With `late` (R-CL521-2/3; see `plan_fills`), a decision whose delay ends
     past bar j fills at the first close of this series at or after it, and one
     whose delay ends past its session's close is marked to be held. A MISSING
-    fine bar inside bar j is a data gap, not a long delay, and stays NO_FINE."""
+    fine bar inside bar j is a data gap, not a long delay, and stays NO_FINE.
+
+    `priced_s` (R-CL568-1): where it differs from the delay, the late fill is the
+    first close at or after the decision plus it; the hold still reads the delay."""
     closes = [c for _, c in series]
     dates = [d for d, _ in series]
     n = len(series)
     lat = _dt.timedelta(seconds=float(latency_s))
+    if late is None or priced_s is None or float(priced_s) == float(latency_s):
+        priced = lat
+    else:
+        priced = _dt.timedelta(seconds=float(priced_s))
+        common = dict(common, late_priced_s=float(priced_s))
     inner, ex, why = [None], [False], [""]
     times = [close_utc.get(d) for d in dates]
     fill_bar: List[Optional[int]] = list(range(1, n)) + [None]
@@ -738,8 +779,11 @@ def _latency_plan(series, close_utc, fine, latency_s, common, *,
             due = t0 + lat
             shut = late.get(dates[j - 1])
             f = _first_close_at(times, j - 1, due) if due > t1 else j
+            # R-CL521-3 reads the bound whatever R-CL568-1 does to the price
             over = shut is not None and (
                 due > shut[0] or (f is not None and times[f] > shut[0]))
+            if priced != lat:
+                f = _first_close_at(times, j - 1, t0 + priced) if t0 + priced > t1 else j
             if over or due > t1:
                 if over:
                     past[j - 1] = True

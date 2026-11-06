@@ -88,8 +88,10 @@ def sub_day_delay(symbol, interval, series):
     secs, basis, bounded = fc.decision_delay_s(symbol, interval, _DELAY_REC["rec"])
     clock = isn.SessionClock(symbol)
     close_at = {d: isn.close_instant(symbol, interval, d, clock) for d, _ in series}
+    priced = fc.pricing_delay_s(interval, secs)                   # R-CL568-1
     return FillDelay(seconds=secs, basis=basis, bounded=bounded, close_at=close_at,
-                     closure=session_closures(clock, close_at))
+                     closure=session_closures(clock, close_at),
+                     price_seconds=priced if priced != secs else None)
 
 
 def session_closures(clock, close_at, *, reach_days=14):
