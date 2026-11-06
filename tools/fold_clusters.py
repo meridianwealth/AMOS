@@ -1260,7 +1260,7 @@ CLUSTERS = (
     Cluster(
         key="F89-SEASONALITY-WINDOW",
         mechanism="`run_specifications.r_seasonality` — the turn-of-month rule holds days 2-4, not the convention's last day plus first three",
-        rows=("299", "569", "576"),
+        rows=("299", "569"),
         founded_on=("299",),
         files=("scripts/run_specifications.py",),
         tier=3,
@@ -1715,7 +1715,7 @@ CLUSTERS = (
     Cluster(
         key="F142-RULE-BREADTH",
         mechanism="`research/family_scope.py` and the admission files admit rules one by one on a person's word; no programme adds several researched rules per family and horizon",
-        rows=("577",),
+        rows=("577", "576"),
         founded_on=("577",),
         files=("adaptive_apex/research/family_scope.py", "scripts/run_specifications.py", "config/family_admissions.yaml", "config/theme_variants.yaml"),
         tier=2,
