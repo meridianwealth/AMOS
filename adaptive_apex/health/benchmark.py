@@ -1568,6 +1568,8 @@ FAULT_CLASS: Dict[str, str] = {
     # no standing programme adds rules per family; a design gap no check can
     # plant
     "CL-577": "K00:design",
+    # a gate's verdict read its environment, not its code
+    "CL-578": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

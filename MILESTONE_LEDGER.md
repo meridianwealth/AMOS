@@ -96244,6 +96244,8 @@ LEFTOVERS: none of this is live until a release carrying it is adopted — `LIMI
 RULINGS: none given in this act. R-CL568-1 BUILT as ruled (addendum 1086), on the narrow reading above.
 FILES: adaptive_apex/research/fill_convention.py; adaptive_apex/testing/t1_paper.py; scripts/t1_paper_run.py; scripts/mc_cl521_judge_late_fill.py; tests/test_cl568_late_hour.py; research/R-CL521-judge-late-fill.md; artifacts/mc_cl521_judge_late_fill/gate_r_cl568_seeds_521_1064_1065_20261106.json; MILESTONE_LEDGER.md (this addendum); vault 05-build/open-items.md (CL-568's status).
 
+*Dated note, 2026-11-06, the same day (session adaptive-apex-oneclick-prod-2f): the closure set of this act.* 349 of 769 test files, test-select-3, for 8 changed paths, run detached against 1bedb592~1..1bedb592 with `-n 6`: 5,844 collected, 5,841 passed, 2 failed, 1 skipped, 3,520 s. Neither red is this act's: both are in `tests/test_done_index.py` (`test_every_addendum_from_the_baseline_carries_rulings_and_files`, `test_the_structured_seam_era_has_TOTAL_forward_coverage_from_its_floor`) and name addendum 1094, another session's, read while it was being appended; both passed alone once its seam lines were on disk, 2 collected, 2 passed.
+
 ## Addendum 1095 — Hussain accepts as built the provisionals presented to him on 2026-11-06, named below; whether "all" reaches the older unpresented ones is put to him separately (session amos-assistant; 2026-11-06)
 
 **What was presented.** Asked *"any provisionals waiting on me?"*, the assistant named from a ledger search, stating it might be incomplete: R-CL521-J1, R-CL524-1, R-CL518-1, R-CL518-2, R-CL540-1, R-CL539-1, R-F129-1 and R-CL470-2; the older CL-76 (five screening rulings, including the 5% false-pass level), CL-59 (the rule for which replays count as evidence) and CL-97 (the form of the outlier policy, in shadow); and, as already reported to him and no longer needing a ruling under addendum 1091, R-F89-1, R-F89-2, R-CL571-2, R-CL571-3, R-CL570-2, R-CL570-3 and R-CL50-B1. He was told CL-76 and CL-59 had not been break-tested since they were raised, and that R-CL470-2 had not been described to him.
@@ -96288,3 +96290,23 @@ LEFTOVERS: the entries are not yet added and have not been read through a real c
 
 RULINGS: CL-424 RULED by Hussain, *"yes"* (the gate-state manifest grows once by up to four entries for `mc_cl517_intraday_family.py` and stays shrink-only after that); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 1098 — F131 CL-424's one-off growth BUILT and CL-578 logged: three entries for `mc_cl517_intraday_family.py` in the gate-state manifest, the cap and its test moved in the same act, the fourth file already carried; not yet read through a real close (session adaptive-apex-oneclick-prod-2f; 2026-11-06)
+
+**The hand.** Hussain's verbatim *"yes"*, addendum 1097, relayed by amos-assistant: the manifest grows once by up to four entries for this gate and stays shrink-only after that, and *"It's yours under F131."*
+
+**The fault, CL-578, logged through the door.** Every close read `scripts/mc_cl517_intraday_family.py` RED in about 0.5 s because its cached 15m series were not in the clean copy, so it tried to fetch with no key. A real RED from that gate could not be told from it. prod-8a named the likely cause; the measurement is in addendum 1097.
+
+**What was built.** `scripts/gate_state_manifest.json` carries SPY_US_15m, BTC-USD_CC_15m and EURUSD_FOREX_15m for this gate. **Three, not four:** `tools/release.py` `_copy_declared` copies every entry by path whoever declared it, and `data/cache/AMD_US_15m.csv` is already declared by `scripts/mc_f10_cost_knowledge_and_bounds.py`, and addendum 1097 says a file the copy already carries owes no entry. The price of that reading: if that F10 entry is ever removed, this gate reads RED rather than STATE for AMD. `tests/test_gate_state_manifest.py` `MAX_ENTRIES` moves 11 to 14, with its note. No gate, threshold or verdict kind changed.
+
+**Tests.** `tests/test_gate_state_manifest.py` 6 collected, 6 passed before the edit and 6 collected, 6 passed after it.
+
+**Not done, and owed.** (1) **The gate has not been read through a real close**, as he was told; the close comes after this commit and its reading is a dated note here. (2) CL-568 and CL-578 are not yet marked done in the register: the fold moves the ratchet in `tests/test_one_register.py`, which `codex-f10-20261106` holds under claim, so it waits for that claim. CL-568's row still reads OPEN until then, though addendum 1093 built it.
+
+LEFTOVERS: the gate has not been read through a real close — `CL-578`
+LEFTOVERS: the register fold of CL-568 and CL-578 waits on the ratchet claim another session holds — `CL-578`
+LEFTOVERS: this gate reads AMD through F10's manifest entry, so removing that entry would make it RED rather than STATE for that file — `LIMIT — addendum 1097's own wording, a carried file owes no entry`
+LEFTOVERS: the manifest stays shrink-only and any further growth is a new question to Hussain — `LIMIT — addendum 1097`
+
+RULINGS: none given in this act. CL-424's one-off growth BUILT as ruled (addendum 1097), by three of the four entries it allowed.
+FILES: scripts/gate_state_manifest.json; tests/test_gate_state_manifest.py; adaptive_apex/health/benchmark.py and tools/fold_clusters.py (CL-578's door lines); MILESTONE_LEDGER.md (this addendum, and a dated note under addendum 1093); vault 05-build/open-items.md (CL-578's row).

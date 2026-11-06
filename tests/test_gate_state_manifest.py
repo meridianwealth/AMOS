@@ -20,7 +20,10 @@ REPO = Path(__file__).resolve().parents[1]
 #: (raised once, 2026-11-04, F118, session prod-f7: ruling 951's LEFTOVERS says "the manifest's first filling
 #: measures the other eleven", and five entries were that filling's start. The six added were measured: the
 #: gate RED on the copy, the two FX 15-minute files copied in, mc_joint_signal_replay running to its end.)
-MAX_ENTRIES = 11
+#: (raised once more, 2026-11-06, F131, addendum 1097, RULED by Hussain, "yes": three entries for
+#: mc_cl517_intraday_family's 15m files, measured RED on the copy and GREEN with them. Any further growth is a
+#: new question to him.)
+MAX_ENTRIES = 14
 
 
 def _manifest():
