@@ -1,0 +1,166 @@
+{
+ "rows": {
+  "state": [
+   24856,
+   699
+  ],
+  "period": [
+   24855,
+   7577
+  ],
+  "bucket_fields": [
+   24775,
+   64
+  ]
+ },
+ "bytes": {
+  "state": [
+   4912871,
+   154170
+  ],
+  "telemetry": [
+   43258473,
+   9648428
+  ]
+ },
+ "what_kept_rows_moved": {
+  "state": [
+   [
+    "last_date",
+    650
+   ],
+   [
+    "equity",
+    398
+   ],
+   [
+    "pending",
+    107
+   ],
+   [
+    "held",
+    58
+   ],
+   [
+    "hold_px",
+    58
+   ]
+  ],
+  "period": [
+   [
+    "running_score",
+    6444
+   ],
+   [
+    "learning",
+    5121
+   ],
+   [
+    "exposure",
+    1392
+   ],
+   [
+    "period_end",
+    703
+   ],
+   [
+    "running_score_basis",
+    452
+   ]
+  ],
+  "bucket_fields": [
+   [
+    "membership_version",
+    15
+   ]
+  ]
+ },
+ "strategies": 49,
+ "legs": 49,
+ "monitors": {
+  "telemetry_rows": {
+   "station": "c37.telemetry_rows_per_day",
+   "same_chart_on": [
+    "c38",
+    "c40",
+    "c42"
+   ],
+   "baseline_last_10": [
+    639.0,
+    645.0,
+    1898.0,
+    2303.0,
+    2211.0,
+    2303.0,
+    2320.0,
+    2319.0,
+    2303.0,
+    2303.0
+   ],
+   "filtered_rows_a_day_median_14d": 61.42857142857143,
+   "days_read": [
+    "2026-10-23",
+    "2026-11-05"
+   ],
+   "today_as_written": "ChartVerdict(state='OUTSIDE', value=2303.0, n=33, tier='FIRM', centre=968.6212121212121, lo=540.2365246212121, hi=1397.0058996212122, mr_bar=161.046875)",
+   "judged_filtered": "ChartVerdict(state='OUTSIDE', value=61.42857142857143, n=34, tier='FIRM', centre=1007.8676470588235, lo=592.4643137254902, hi=1423.2709803921568, mr_bar=156.16666666666666)"
+  },
+  "c35.t1_state.jsonl": {
+   "spacings": 60,
+   "last_10": [
+    1.022,
+    0.983,
+    1.013,
+    1.012,
+    0.97,
+    1.013,
+    0.991,
+    0.991,
+    1.004,
+    1.016
+   ],
+   "deadline_days": 1.222
+  },
+  "c37.telemetry.jsonl": {
+   "spacings": 60,
+   "last_10": [
+    1.022,
+    0.983,
+    1.012,
+    1.012,
+    0.97,
+    1.013,
+    0.991,
+    0.991,
+    1.004,
+    1.016
+   ],
+   "deadline_days": 1.222
+  },
+  "c38.telemetry.jsonl": {
+   "spacings": 60,
+   "last_10": [
+    1.022,
+    0.983,
+    1.012,
+    1.012,
+    0.97,
+    1.013,
+    0.991,
+    0.991,
+    1.004,
+    1.016
+   ],
+   "deadline_days": 1.222
+  },
+  "t1_held_share": {
+   "whole_record": 0.522891857096878,
+   "as_if_switched_at_70pct_of_the_rows": 0.5266798979302524,
+   "rows_after_the_switch": [
+    7457,
+    236
+   ]
+  }
+ },
+ "reader_differences": {}
+}

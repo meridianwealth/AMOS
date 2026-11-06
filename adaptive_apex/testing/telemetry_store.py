@@ -151,8 +151,13 @@ def write_period(path, *, strategy_id: str, period_end: str, stage: str,
                  counterparty_act: str = "none observed",
                  learning: Optional[Mapping] = None,
                  exposure: Optional[Mapping] = None,
-                 running_score_basis: Optional[Mapping] = None) -> dict:
+                 running_score_basis: Optional[Mapping] = None,
+                 prior: Optional[Mapping] = None) -> dict:
     """One period's forward record.
+
+    `prior` (R-CL521-1 (viii), per-bar writes): the strategy's last period row.
+    Given, a row that repeats it is returned and not appended; see
+    `per_bar_writes.repeats_last`. Omitted, the row is always appended.
 
     `exposure` and `running_score_basis` (`L12 CR-FORWARD-EXPOSURE`,
     2026-10-07, faults CL-63 / CL-08) are optional and omitted when None, so
@@ -220,7 +225,9 @@ def write_period(path, *, strategy_id: str, period_end: str, stage: str,
         row["running_score_basis"] = dict(running_score_basis)
     _require(row, ("strategy_id", "period_end", "capacity_signal"),
              "per-period")
-    _append(path, row)
+    from adaptive_apex.testing.per_bar_writes import PERIOD, repeats_last
+    if not repeats_last(prior, row, PERIOD):
+        _append(path, row)
     return row
 
 

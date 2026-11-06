@@ -163,6 +163,10 @@ def main() -> None:
     t2_status = load_t2_status(T2_STATUS)
     previous_on = previous_tick_on(LOOP_PROGRESS, before=args.fetched_on,
                                    require=None)
+    # R-CL521-1 (viii), per-bar writes: read once, so a run compares against the
+    # store as it stood, and a run with nothing new appends nothing.
+    from adaptive_apex.testing import per_bar_writes as pbw
+    written = pbw.last_written(TELEMETRY)
     for s in strategies:
         sid, family = s["strategy_id"], s["family"]
         interval = s.get("interval") or "1d"
@@ -258,15 +262,17 @@ def main() -> None:
             leg_results.append((key, r))
             leg_status.append((key,) + classify_leg_step(
                 r, as_of=args.fetched_on, asset_class=_cls))
-            with TELEMETRY.open("a", encoding="utf-8") as fh:
-                fh.write(json.dumps({
-                    "shape": "bucket_fields", "strategy_id": key,
-                    "instrument": inst,
-                    "bucket_id": bucket_of.get(inst),
-                    "membership_version": bucket_version,
-                    "as_of": args.fetched_on,
-                    "basis": "T-R20: documentation contract",
-                }) + "\n")
+            bucket_row = {
+                "shape": "bucket_fields", "strategy_id": key,
+                "instrument": inst,
+                "bucket_id": bucket_of.get(inst),
+                "membership_version": bucket_version,
+                "as_of": args.fetched_on,
+                "basis": "T-R20: documentation contract",
+            }
+            if not pbw.repeats_last(written.get((pbw.BUCKET, key)), bucket_row, pbw.BUCKET):
+                with TELEMETRY.open("a", encoding="utf-8") as fh:
+                    fh.write(json.dumps(bucket_row) + "\n")
         exposure = period_exposure(leg_status, as_of=args.fetched_on)
         if not leg_results:
             # every leg blocked: held in the snapshot, not lost — and, from
@@ -338,7 +344,8 @@ def main() -> None:
                      running_score_basis=dict({
                          k: score_rec[k] for k in
                          ("n_points", "n_returns", "returns_per_year", "se",
-                          "rho1", "reason")}, tail_exclusion=tail_exclusion))
+                          "rho1", "reason")}, tail_exclusion=tail_exclusion),
+                     prior=written.get((pbw.PERIOD, sid)))
         # The RunningScoreLedger is per-process by design (in-memory); the
         # durable forward record is this period row, whose `learning`
         # block now carries the gate's result and the rate (item 14 S2).

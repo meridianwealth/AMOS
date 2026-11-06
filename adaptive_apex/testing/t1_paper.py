@@ -243,6 +243,9 @@ def _read_state(path, strategy_id) -> Optional[dict]:
     return latest
 
 
+from adaptive_apex.testing.per_bar_writes import STATE as STATE_SHAPE, repeats_last  # noqa: E402
+
+
 def _append(path, row) -> None:
     from adaptive_apex.governance.live_root import stamp_row
     row = stamp_row(row)  # CL-244, addendum 717 ruling 1: every record row carries the release id (ruling 3: on the window's own rows)
@@ -446,7 +449,8 @@ def step_paper(state_path, telemetry_path, *, strategy_id: str,
         snapshot["pending_expired"] = expired
     if delay is not None:
         snapshot["fill_rule"] = delay.record()     # CL-523: a sub-day step is marked
-    _append(state_path, snapshot)
+    if not repeats_last(prior, snapshot, STATE_SHAPE):  # R-CL521-1 (viii), per-bar writes
+        _append(state_path, snapshot)
     return {**snapshot, "trades": trades, "equity_points": rets}
 
 
@@ -611,7 +615,8 @@ def _step_paper_delayed(state_path, telemetry_path, *, strategy_id: str,
                 "fill_rule": delay.record()}
     if expired is not None:
         snapshot["pending_expired"] = expired
-    _append(state_path, snapshot)
+    if not repeats_last(prior, snapshot, STATE_SHAPE):  # R-CL521-1 (viii), per-bar writes
+        _append(state_path, snapshot)
     return {**snapshot, "trades": trades, "equity_points": rets}
 
 
@@ -762,7 +767,8 @@ def step_paper_averaged(state_path, telemetry_path, *, strategy_id: str,
         snapshot["pending_expired"] = expired
     if delay is not None:
         snapshot["fill_rule"] = delay.record()     # CL-523: a sub-day step is marked
-    _append(state_path, snapshot)
+    if not repeats_last(prior, snapshot, STATE_SHAPE):  # R-CL521-1 (viii), per-bar writes
+        _append(state_path, snapshot)
     return {**snapshot, "trades": trades, "equity_points": rets}
 
 
@@ -867,7 +873,8 @@ def _step_averaged_delayed(state_path, telemetry_path, *, strategy_id: str,
                 "object": "station", "fill_rule": delay.record()}
     if expired is not None:
         snapshot["pending_expired"] = expired
-    _append(state_path, snapshot)
+    if not repeats_last(prior, snapshot, STATE_SHAPE):  # R-CL521-1 (viii), per-bar writes
+        _append(state_path, snapshot)
     return {**snapshot, "trades": trades, "equity_points": rets}
 
 
