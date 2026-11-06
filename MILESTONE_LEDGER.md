@@ -96196,3 +96196,17 @@ LEFTOVERS: E15a cites Ariel (1987) for the four-day window and the search did no
 
 RULINGS: CL-299 and CL-569 need none. CL-576 raised, needs Hussain, not break-tested. R-F89-1 (the rule knows weekdays and the venue's own weekend stamps, not holidays) and R-F89-2 (seasonality hunted on daily bars only) self-resolved, researched and break-tested, IN FORCE, AWAITING PRESENTATION under addendum 718.
 FILES: scripts/run_specifications.py (r_seasonality); scripts/loop_background.py (E_FIELDS, FORM_BASIS, _f04_gate, cross_rule_pool); scripts/loop_kk_queue.py (E_FIELDS); adaptive_apex/research/family_scope.py (DAILY_ONLY_FAMILIES, out_of_interval, decide); adaptive_apex/health/benchmark.py (FAULT_CLASS, CL-576); tools/fold_clusters.py (F89 rows); scripts/mc_f89_seasonality_window.py (new); tests/test_f89_seasonality_window.py (new); research/R-F89-seasonality-window.md (new); artifacts/mc_f89_seasonality_window_2026-11-06.json (new); vault 05-build/open-items.md (aab6f2a).
+
+## Addendum 1091 — F142 CL-577 RULED by Hussain: rule-level settings are not his to decide; every family carries multiple rules, each researched, tested, break-tested, simulated and added by the building sessions; the assistant presents and routes and does not build (session amos-assistant; 2026-11-06)
+
+**How it arose.** Presented with the settings of a second cs_momentum version as a yes or no, Hussain asked *"are you asking me to write a rule within a family?"* and was told yes.
+
+**His ruling, verbatim:** *"i shouldnt be deciding these things. there have to be multiple rules and they have to be well, researched,tested, break tested, simulated and added. and I also need you to realize. you're my assistant. building work need to be picked up on by the building sessions."*
+
+**Reading, the assistant's.** CL-577 RULED as R-CL577-1. (i) A rule's settings and which rule enters a family are engineering's, through FIX_DRILL's method and the existing admission bar (addendum 533 R2 and R3, CL-254), and are not presented to him. (ii) That covers R-CL-27's second condition for a rule's own conventions. (iii) The assistant's reading of what stays his: any change to a gate, threshold or bar, the HALT classes, release adoption, and real money. Nothing here changes those. (iv) The two questions put to him in the sitting, the cs_momentum settings and the calendar rule's hand, are withdrawn and passed to the building session. (v) The assistant presents, records, logs and routes. Research, simulations and builds belong to building sessions: its own measurements in this sitting, under artifacts/multi_conventions_2026-11-06 and artifacts/range_input_fx_2026-11-06, are handed over as inputs and settle nothing.
+
+LEFTOVERS: the programme itself is not built — `CL-577`
+LEFTOVERS: the assistant's boundary reading in clause (iii) has not been shown to him clause by clause — `RULING CL-577`
+
+RULINGS: CL-577 RULED by Hussain, *"i shouldnt be deciding these things. there have to be multiple rules and they have to be well, researched,tested, break tested, simulated and added"* (R-CL577-1: rule settings and rule entry are engineering's through the method, the building sessions build, the assistant routes); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
