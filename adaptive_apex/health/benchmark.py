@@ -1547,6 +1547,9 @@ FAULT_CLASS: Dict[str, str] = {
     # seasonality counts bars as days on sub-day series (the CL-299 window, a
     # second unit error)
     "CL-569": "K05",
+    # CL-473's second element re-opened on crypto: rules read closes only, a
+    # design gap no check can plant
+    "CL-570": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

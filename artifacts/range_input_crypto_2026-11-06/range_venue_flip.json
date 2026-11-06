@@ -1,0 +1,506 @@
+{
+ "measured_on": "2026-11-06",
+ "venue": "Kraken public daily OHLC, last 720 days",
+ "per_pair": {
+  "BTC-USD": {
+   "vendor": {
+    "days": 720,
+    "first": "2024-11-16",
+    "last": "2026-11-05",
+    "rules": {
+     "CLOSE  20-day closing high (breakout)": {
+      "entry_days_venue": 83,
+      "entry_days_source": 80,
+      "differ": 3
+     },
+     "CLOSE  RSI(2) below 10 (the admitted swing rule's entry)": {
+      "entry_days_venue": 87,
+      "entry_days_source": 89,
+      "differ": 6
+     },
+     "CLOSE  three down closes": {
+      "entry_days_venue": 95,
+      "entry_days_source": 93,
+      "differ": 6
+     },
+     "RANGE  close above 20-day mean + 1.5 ATR (Keltner break)": {
+      "entry_days_venue": 111,
+      "entry_days_source": 113,
+      "differ": 2
+     },
+     "RANGE  close below 20-day mean - 1.5 ATR (Keltner stretch)": {
+      "entry_days_venue": 84,
+      "entry_days_source": 84,
+      "differ": 2
+     },
+     "RANGE  close in bottom fifth of the day's range (IBS<0.2)": {
+      "entry_days_venue": 110,
+      "entry_days_source": 115,
+      "differ": 11
+     },
+     "RANGE  narrowest range of 7 days, up close (NR7)": {
+      "entry_days_venue": 63,
+      "entry_days_source": 63,
+      "differ": 4
+     }
+    },
+    "median_gap_bps": {
+     "high": 2.01,
+     "low": 1.94,
+     "close": 1.66
+    },
+    "p95_gap_bps": {
+     "high": 8.1,
+     "low": 12.3,
+     "close": 8.6
+    }
+   },
+   "binance": {
+    "days": 719,
+    "first": "2024-11-16",
+    "last": "2026-11-04",
+    "rules": {
+     "CLOSE  20-day closing high (breakout)": {
+      "entry_days_venue": 83,
+      "entry_days_source": 83,
+      "differ": 0
+     },
+     "CLOSE  RSI(2) below 10 (the admitted swing rule's entry)": {
+      "entry_days_venue": 87,
+      "entry_days_source": 85,
+      "differ": 2
+     },
+     "CLOSE  three down closes": {
+      "entry_days_venue": 95,
+      "entry_days_source": 90,
+      "differ": 7
+     },
+     "RANGE  close above 20-day mean + 1.5 ATR (Keltner break)": {
+      "entry_days_venue": 111,
+      "entry_days_source": 109,
+      "differ": 2
+     },
+     "RANGE  close below 20-day mean - 1.5 ATR (Keltner stretch)": {
+      "entry_days_venue": 83,
+      "entry_days_source": 83,
+      "differ": 0
+     },
+     "RANGE  close in bottom fifth of the day's range (IBS<0.2)": {
+      "entry_days_venue": 109,
+      "entry_days_source": 106,
+      "differ": 13
+     },
+     "RANGE  narrowest range of 7 days, up close (NR7)": {
+      "entry_days_venue": 63,
+      "entry_days_source": 62,
+      "differ": 1
+     }
+    },
+    "median_gap_bps": {
+     "high": 4.8,
+     "low": 5.23,
+     "close": 4.21
+    },
+    "p95_gap_bps": {
+     "high": 17.3,
+     "low": 17.0,
+     "close": 14.7
+    }
+   }
+  },
+  "ETH-USD": {
+   "vendor": {
+    "days": 720,
+    "first": "2024-11-16",
+    "last": "2026-11-05",
+    "rules": {
+     "CLOSE  20-day closing high (breakout)": {
+      "entry_days_venue": 69,
+      "entry_days_source": 68,
+      "differ": 1
+     },
+     "CLOSE  RSI(2) below 10 (the admitted swing rule's entry)": {
+      "entry_days_venue": 89,
+      "entry_days_source": 90,
+      "differ": 3
+     },
+     "CLOSE  three down closes": {
+      "entry_days_venue": 76,
+      "entry_days_source": 72,
+      "differ": 4
+     },
+     "RANGE  close above 20-day mean + 1.5 ATR (Keltner break)": {
+      "entry_days_venue": 109,
+      "entry_days_source": 116,
+      "differ": 7
+     },
+     "RANGE  close below 20-day mean - 1.5 ATR (Keltner stretch)": {
+      "entry_days_venue": 117,
+      "entry_days_source": 125,
+      "differ": 8
+     },
+     "RANGE  close in bottom fifth of the day's range (IBS<0.2)": {
+      "entry_days_venue": 100,
+      "entry_days_source": 109,
+      "differ": 11
+     },
+     "RANGE  narrowest range of 7 days, up close (NR7)": {
+      "entry_days_venue": 69,
+      "entry_days_source": 69,
+      "differ": 6
+     }
+    },
+    "median_gap_bps": {
+     "high": 2.79,
+     "low": 4.29,
+     "close": 2.12
+    },
+    "p95_gap_bps": {
+     "high": 17.4,
+     "low": 25.4,
+     "close": 10.3
+    }
+   },
+   "binance": {
+    "days": 719,
+    "first": "2024-11-16",
+    "last": "2026-11-04",
+    "rules": {
+     "CLOSE  20-day closing high (breakout)": {
+      "entry_days_venue": 69,
+      "entry_days_source": 69,
+      "differ": 0
+     },
+     "CLOSE  RSI(2) below 10 (the admitted swing rule's entry)": {
+      "entry_days_venue": 89,
+      "entry_days_source": 87,
+      "differ": 2
+     },
+     "CLOSE  three down closes": {
+      "entry_days_venue": 76,
+      "entry_days_source": 75,
+      "differ": 1
+     },
+     "RANGE  close above 20-day mean + 1.5 ATR (Keltner break)": {
+      "entry_days_venue": 109,
+      "entry_days_source": 108,
+      "differ": 1
+     },
+     "RANGE  close below 20-day mean - 1.5 ATR (Keltner stretch)": {
+      "entry_days_venue": 117,
+      "entry_days_source": 119,
+      "differ": 4
+     },
+     "RANGE  close in bottom fifth of the day's range (IBS<0.2)": {
+      "entry_days_venue": 99,
+      "entry_days_source": 97,
+      "differ": 4
+     },
+     "RANGE  narrowest range of 7 days, up close (NR7)": {
+      "entry_days_venue": 69,
+      "entry_days_source": 70,
+      "differ": 3
+     }
+    },
+    "median_gap_bps": {
+     "high": 5.48,
+     "low": 5.59,
+     "close": 4.29
+    },
+    "p95_gap_bps": {
+     "high": 18.5,
+     "low": 17.3,
+     "close": 15.0
+    }
+   }
+  },
+  "XRP-USD": {
+   "vendor": {
+    "days": 720,
+    "first": "2024-11-16",
+    "last": "2026-11-05",
+    "rules": {
+     "CLOSE  20-day closing high (breakout)": {
+      "entry_days_venue": 48,
+      "entry_days_source": 49,
+      "differ": 1
+     },
+     "CLOSE  RSI(2) below 10 (the admitted swing rule's entry)": {
+      "entry_days_venue": 91,
+      "entry_days_source": 91,
+      "differ": 2
+     },
+     "CLOSE  three down closes": {
+      "entry_days_venue": 112,
+      "entry_days_source": 109,
+      "differ": 7
+     },
+     "RANGE  close above 20-day mean + 1.5 ATR (Keltner break)": {
+      "entry_days_venue": 61,
+      "entry_days_source": 68,
+      "differ": 7
+     },
+     "RANGE  close below 20-day mean - 1.5 ATR (Keltner stretch)": {
+      "entry_days_venue": 98,
+      "entry_days_source": 117,
+      "differ": 19
+     },
+     "RANGE  close in bottom fifth of the day's range (IBS<0.2)": {
+      "entry_days_venue": 116,
+      "entry_days_source": 153,
+      "differ": 39
+     },
+     "RANGE  narrowest range of 7 days, up close (NR7)": {
+      "entry_days_venue": 56,
+      "entry_days_source": 56,
+      "differ": 14
+     }
+    },
+    "median_gap_bps": {
+     "high": 12.74,
+     "low": 16.58,
+     "close": 3.97
+    },
+    "p95_gap_bps": {
+     "high": 53.9,
+     "low": 79.1,
+     "close": 19.7
+    }
+   },
+   "binance": {
+    "days": 719,
+    "first": "2024-11-16",
+    "last": "2026-11-04",
+    "rules": {
+     "CLOSE  20-day closing high (breakout)": {
+      "entry_days_venue": 48,
+      "entry_days_source": 49,
+      "differ": 1
+     },
+     "CLOSE  RSI(2) below 10 (the admitted swing rule's entry)": {
+      "entry_days_venue": 91,
+      "entry_days_source": 92,
+      "differ": 3
+     },
+     "CLOSE  three down closes": {
+      "entry_days_venue": 112,
+      "entry_days_source": 110,
+      "differ": 2
+     },
+     "RANGE  close above 20-day mean + 1.5 ATR (Keltner break)": {
+      "entry_days_venue": 61,
+      "entry_days_source": 60,
+      "differ": 3
+     },
+     "RANGE  close below 20-day mean - 1.5 ATR (Keltner stretch)": {
+      "entry_days_venue": 97,
+      "entry_days_source": 95,
+      "differ": 2
+     },
+     "RANGE  close in bottom fifth of the day's range (IBS<0.2)": {
+      "entry_days_venue": 115,
+      "entry_days_source": 116,
+      "differ": 11
+     },
+     "RANGE  narrowest range of 7 days, up close (NR7)": {
+      "entry_days_venue": 56,
+      "entry_days_source": 52,
+      "differ": 6
+     }
+    },
+    "median_gap_bps": {
+     "high": 5.36,
+     "low": 5.81,
+     "close": 4.36
+    },
+    "p95_gap_bps": {
+     "high": 18.8,
+     "low": 20.9,
+     "close": 15.0
+    }
+   }
+  },
+  "SOL-USD": {
+   "vendor": {
+    "days": 720,
+    "first": "2024-11-16",
+    "last": "2026-11-05",
+    "rules": {
+     "CLOSE  20-day closing high (breakout)": {
+      "entry_days_venue": 67,
+      "entry_days_source": 67,
+      "differ": 2
+     },
+     "CLOSE  RSI(2) below 10 (the admitted swing rule's entry)": {
+      "entry_days_venue": 100,
+      "entry_days_source": 104,
+      "differ": 6
+     },
+     "CLOSE  three down closes": {
+      "entry_days_venue": 96,
+      "entry_days_source": 100,
+      "differ": 8
+     },
+     "RANGE  close above 20-day mean + 1.5 ATR (Keltner break)": {
+      "entry_days_venue": 98,
+      "entry_days_source": 111,
+      "differ": 13
+     },
+     "RANGE  close below 20-day mean - 1.5 ATR (Keltner stretch)": {
+      "entry_days_venue": 121,
+      "entry_days_source": 132,
+      "differ": 11
+     },
+     "RANGE  close in bottom fifth of the day's range (IBS<0.2)": {
+      "entry_days_venue": 145,
+      "entry_days_source": 159,
+      "differ": 18
+     },
+     "RANGE  narrowest range of 7 days, up close (NR7)": {
+      "entry_days_venue": 51,
+      "entry_days_source": 55,
+      "differ": 6
+     }
+    },
+    "median_gap_bps": {
+     "high": 10.28,
+     "low": 14.06,
+     "close": 3.99
+    },
+    "p95_gap_bps": {
+     "high": 43.1,
+     "low": 66.5,
+     "close": 18.5
+    }
+   },
+   "binance": {
+    "days": 719,
+    "first": "2024-11-16",
+    "last": "2026-11-04",
+    "rules": {
+     "CLOSE  20-day closing high (breakout)": {
+      "entry_days_venue": 67,
+      "entry_days_source": 67,
+      "differ": 0
+     },
+     "CLOSE  RSI(2) below 10 (the admitted swing rule's entry)": {
+      "entry_days_venue": 100,
+      "entry_days_source": 103,
+      "differ": 5
+     },
+     "CLOSE  three down closes": {
+      "entry_days_venue": 96,
+      "entry_days_source": 95,
+      "differ": 1
+     },
+     "RANGE  close above 20-day mean + 1.5 ATR (Keltner break)": {
+      "entry_days_venue": 98,
+      "entry_days_source": 96,
+      "differ": 4
+     },
+     "RANGE  close below 20-day mean - 1.5 ATR (Keltner stretch)": {
+      "entry_days_venue": 120,
+      "entry_days_source": 119,
+      "differ": 3
+     },
+     "RANGE  close in bottom fifth of the day's range (IBS<0.2)": {
+      "entry_days_venue": 144,
+      "entry_days_source": 144,
+      "differ": 6
+     },
+     "RANGE  narrowest range of 7 days, up close (NR7)": {
+      "entry_days_venue": 51,
+      "entry_days_source": 52,
+      "differ": 3
+     }
+    },
+    "median_gap_bps": {
+     "high": 5.68,
+     "low": 5.56,
+     "close": 4.63
+    },
+    "p95_gap_bps": {
+     "high": 19.8,
+     "low": 17.1,
+     "close": 15.2
+    }
+   }
+  }
+ },
+ "pooled": {
+  "vendor": {
+   "CLOSE  20-day closing high (breakout)": {
+    "differ": 7,
+    "entry_days_venue": 267,
+    "share": 0.0262
+   },
+   "CLOSE  RSI(2) below 10 (the admitted swing rule's entry)": {
+    "differ": 17,
+    "entry_days_venue": 367,
+    "share": 0.0463
+   },
+   "CLOSE  three down closes": {
+    "differ": 25,
+    "entry_days_venue": 379,
+    "share": 0.066
+   },
+   "RANGE  close above 20-day mean + 1.5 ATR (Keltner break)": {
+    "differ": 29,
+    "entry_days_venue": 379,
+    "share": 0.0765
+   },
+   "RANGE  close below 20-day mean - 1.5 ATR (Keltner stretch)": {
+    "differ": 40,
+    "entry_days_venue": 420,
+    "share": 0.0952
+   },
+   "RANGE  close in bottom fifth of the day's range (IBS<0.2)": {
+    "differ": 79,
+    "entry_days_venue": 471,
+    "share": 0.1677
+   },
+   "RANGE  narrowest range of 7 days, up close (NR7)": {
+    "differ": 30,
+    "entry_days_venue": 239,
+    "share": 0.1255
+   }
+  },
+  "binance": {
+   "CLOSE  20-day closing high (breakout)": {
+    "differ": 1,
+    "entry_days_venue": 267,
+    "share": 0.0037
+   },
+   "CLOSE  RSI(2) below 10 (the admitted swing rule's entry)": {
+    "differ": 12,
+    "entry_days_venue": 367,
+    "share": 0.0327
+   },
+   "CLOSE  three down closes": {
+    "differ": 11,
+    "entry_days_venue": 379,
+    "share": 0.029
+   },
+   "RANGE  close above 20-day mean + 1.5 ATR (Keltner break)": {
+    "differ": 10,
+    "entry_days_venue": 379,
+    "share": 0.0264
+   },
+   "RANGE  close below 20-day mean - 1.5 ATR (Keltner stretch)": {
+    "differ": 9,
+    "entry_days_venue": 417,
+    "share": 0.0216
+   },
+   "RANGE  close in bottom fifth of the day's range (IBS<0.2)": {
+    "differ": 34,
+    "entry_days_venue": 467,
+    "share": 0.0728
+   },
+   "RANGE  narrowest range of 7 days, up close (NR7)": {
+    "differ": 13,
+    "entry_days_venue": 239,
+    "share": 0.0544
+   }
+  }
+ }
+}
