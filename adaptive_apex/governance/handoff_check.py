@@ -1573,10 +1573,21 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
     h_ok, h_why, declared = check_handoff(records, cluster, a.session, a.handed_on)
     if getattr(a, "close_only", False) and a.built_by:
         # addendum 7: a close-only hand reads the BUILD - the builder's report
-        # and the addendum it names - unless the cluster was built again later
-        b_ok, b_why, b_decl = check_handoff(records, cluster, a.built_by, a.built_on or "")
-        mine = [r for r in records if r.get("cluster") == cluster and r.get("session") == a.built_by
-                and str(r.get("on", "")) >= (a.built_on or "")
+        # and the addendum it names - unless the cluster was built again later.
+        # F144 / CL-583: the builder is RE-RESOLVED here over the hands before
+        # this one, by addendum 8's rule, because the stamp on the hand row was
+        # resolved when the hand was made and a builder who reported after it
+        # (section 28.F's report file) was unreachable. The stamp is the
+        # fallback, and a re-resolution that differs from it is named.
+        from types import SimpleNamespace as _NS
+        earlier = [x for x in ((state or {}).get(cluster) or []) if x.number < a.number]
+        built_by, built_on = AS.builder_from(earlier, records, cluster) or (a.built_by, a.built_on)
+        restamp = ("" if (built_by, built_on) == (a.built_by, a.built_on) else
+                   f"; the hand stamped {a.built_by} (handed {a.built_on}), re-resolved at "
+                   f"the close (F144 / CL-583)")
+        b_ok, b_why, b_decl = check_handoff(records, cluster, built_by, built_on or "")
+        builder = _NS(session=built_by, handed_on=built_on or "")
+        mine = [r for r in records if r.get("cluster") == cluster and AS.reports_hand(r, builder)
                 and all(str((r.get("sections") or {}).get(s, "")).strip() for s in AS.SECTIONS)]
         built = builder_addendum(ledger, cluster, mine[-1] if mine else None)
         later = [b for b in addendum_blocks(ledger)
@@ -1585,7 +1596,7 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
             out["close_only"] = (f"NOT applied: addendum {later[-1][0]} is headed by the cluster "
                                  f"after the builder's {built[0]} - the strict rule reads it")
         else:
-            out["close_only"] = f"built by {a.built_by} (handed {a.built_on})"
+            out["close_only"] = f"built by {built_by} (handed {built_on}){restamp}"
             block = built
             h_ok, h_why, declared = b_ok, f"close-only hand, the builder's {b_why}" if b_ok else \
                 f"close-only hand: {b_why}", b_decl

@@ -113,6 +113,9 @@ def main(argv=None) -> int:
     r.add_argument("cluster"); r.add_argument("--session", required=True)
     r.add_argument("--by", required=True); r.add_argument("--file", required=True, type=Path)
     r.add_argument("--on")
+    r.add_argument("--for-hand", dest="for_hand",
+                   help="the hand date of the reporter's own ordinary hand this report covers "
+                        "(F144 / CL-583); without it, addendum 8's on-or-after rule reads it")
     s = sub.add_parser("status"); s.add_argument("cluster", nargs="?")
     sub.add_parser("scoreboard")
     sub.add_parser("orphans", help="reports recorded under a key the close can never find (CL-452)")
@@ -161,8 +164,9 @@ def main(argv=None) -> int:
             body = json.loads(a.file.read_text(encoding="utf-8"))
             AS.record_handoff(a.cluster, a.session, on=on, by=a.by,
                               sections={k: body.get(k, "") for k in AS.SECTIONS},
-                              tests=body.get("tests") or [])
-            print(f"REPORT RECORDED {a.cluster} from {a.session} ({on})")
+                              tests=body.get("tests") or [], for_hand=a.for_hand)
+            print(f"REPORT RECORDED {a.cluster} from {a.session} ({on})"
+                  + (f" for its hand of {a.for_hand}" if a.for_hand else ""))
         elif a.cmd == "release":
             AS.close(a.cluster, by=a.by, on=on, verdict={"passed": False,
                      "missing": ["released unverified, deliberately"]}, why=a.why)

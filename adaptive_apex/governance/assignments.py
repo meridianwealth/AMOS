@@ -289,9 +289,11 @@ def hand(cluster: str, session: str, *, by: str, on: str, rows: Iterable[str],
 
     `close_only` (addendum 7) marks a hand whose only job is to close a build
     another session finished: the row carries the builder (`built_by`,
-    `built_on`) from the previous assignment, carried forward through an
-    earlier close-only hand, and the verifier reads that builder's report and
-    addendum. Refused when there is no previous assignment to have built it."""
+    `built_on`) as `builder_of` resolves it when the hand is made, and the
+    verifier reads that builder's report and addendum. The stamp is what the
+    hand believed then: the verifier re-resolves the builder at the close
+    (F144 / CL-583), so a builder who reports after the hand is still found.
+    Refused when there is no previous assignment to have built it."""
     if not cluster or not session or not by or not on:
         raise AssignmentRefused("a hand-out names the cluster, the session, who handed it and the date")
     from adaptive_apex.governance import sanction_ladder as LAD
@@ -363,14 +365,47 @@ def builder_of(cluster: str, root=None) -> Optional[tuple]:
     own session reported the build - a five-section record for the cluster
     on/after that hand - or the `built_by` a close-only hand already carries.
     A hand that reported nothing (a plain re-hand later released) is skipped."""
-    recs = [r for r in handoffs(root) if r.get("cluster") == cluster
+    return builder_from(load(root).get(cluster) or [], handoffs(root), cluster)
+
+
+def reports_hand(r: dict, a) -> bool:
+    """Whether hand-off record `r` reports the build of assignment `a`.
+
+    A record that names its hand (`for_hand`, F144 / CL-583) reports exactly
+    that hand. One that does not is read by addendum 8's rule: same session,
+    recorded on or after the hand date. That rule cannot tell two hands of
+    one session apart when the record post-dates both, which is why a record
+    may name its hand; the rule is unchanged where it does not."""
+    if r.get("session") != a.session:
+        return False
+    named = r.get("for_hand")
+    if named:
+        return str(named) == a.handed_on
+    return str(r.get("on", "")) >= a.handed_on
+
+
+def builder_from(assigns, records, cluster: str) -> Optional[tuple]:
+    """F144 / CL-583: addendum 8's builder over an explicit board history.
+
+    The NEWEST non-close-only assignment in `assigns` whose own session has a
+    five-section record reporting it. A close-only hand is never the builder,
+    even when its session reported (that is the closer's report), and its
+    carried `built_by` no longer ends the walk: the carry was computed when it
+    was made, so a builder who reported AFTER it (the 2026-11-09 F10 shape,
+    codex-f10-20261106 under section 28.F) was unreachable. The newest carry
+    is the fallback only, so no history that resolved before resolves to
+    nothing now."""
+    recs = [r for r in records if r.get("cluster") == cluster
             and all(str((r.get("sections") or {}).get(s, "")).strip() for s in SECTIONS)]
-    for a in reversed(load(root).get(cluster) or []):
-        if a.close_only and a.built_by:
-            return a.built_by, a.built_on
-        if any(r.get("session") == a.session and str(r.get("on", "")) >= a.handed_on for r in recs):
+    carried = None
+    for a in reversed(list(assigns)):
+        if a.close_only:
+            if carried is None and a.built_by:
+                carried = (a.built_by, a.built_on)
+            continue
+        if any(reports_hand(r, a) for r in recs):
             return a.session, a.handed_on
-    return None
+    return carried
 
 
 def add_row(cluster: str, row_id: str, *, by: str, on: str, root=None,
@@ -603,12 +638,18 @@ def handoff_key_check(cluster: str, *, known: Iterable[str]) -> Optional[str]:
 
 def record_handoff(cluster: str, session: str, *, on: str, sections: Dict[str, str],
                    by: str, tests: Iterable[str] = (), root=None,
-                   board: Optional[Iterable[str]] = None) -> dict:
+                   board: Optional[Iterable[str]] = None,
+                   for_hand: Optional[str] = None) -> dict:
     """The assistant's record that it RECEIVED the five-section report.
 
     *(2026-10-29, CL-452.)* The key must be a cluster on the board or a key
     in this ledger, else nothing is written and the refusal names the nearest
-    full key. `board` is the board's keys; by default the live board's."""
+    full key. `board` is the board's keys; by default the live board's.
+
+    *(F144 / CL-583.)* `for_hand` names the hand date of the reporting
+    session's own ordinary hand of this cluster that the report covers; it is
+    refused unless that hand exists. Optional: without it the record is read
+    by addendum 8's on-or-after rule, as every record before it is."""
     missing = [s for s in SECTIONS if not str(sections.get(s, "")).strip()]
     if missing:
         raise AssignmentRefused(f"the report lacks section(s) {missing}: each says "
@@ -617,11 +658,19 @@ def record_handoff(cluster: str, session: str, *, on: str, sections: Dict[str, s
     why = handoff_key_check(cluster, known=known)
     if why:
         raise AssignmentRefused(why)
+    if for_hand:
+        mine = [a.handed_on for a in load(root).get(cluster) or []
+                if a.session == session and not a.close_only]
+        if for_hand not in mine:
+            raise AssignmentRefused(f"{session} holds no ordinary hand of {cluster} dated "
+                                    f"{for_hand}; its hands: {mine or 'none'}")
     p = handoffs_path(root)
     p.parent.mkdir(parents=True, exist_ok=True)
     row = {"cluster": cluster, "session": session, "on": on, "by": by,
            "sections": {s: str(sections[s]) for s in SECTIONS},
            "tests": sorted(set(tests))}
+    if for_hand:
+        row["for_hand"] = for_hand
     append_line(str(p), json.dumps(row, sort_keys=True))
     return row
 
