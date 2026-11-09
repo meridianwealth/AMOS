@@ -96402,3 +96402,18 @@ FILES: adaptive_apex/research/rule_bench.py; adaptive_apex/research/rule_library
 
 *Dated note 2026-11-09, same session (prod-53), under addendum 1100: the commits, and one tag corrected.* The build is cee38277 and the fold 19daf1b2; the vault register is ad414cf. The F89 LEFTOVERS line's tag read with a semicolon inside it, which the close's parser splits on, so it read as untagged; the word holding the semicolon is struck and its corrected form follows it on the same line, and the words are otherwise unchanged.
 
+## Addendum 1101 — F119 CL-580 BUILT: a new hand or rebind may not bind a session to the shared tree; hands made up to 2026-11-09 finish where they are (session amos-assistant, on Hussain's word; 2026-11-09)
+
+**How it arose.** Hussain asked *"have we fixed the tree problem so each agents get their own tree?"* The answer was no: section 28.F's tools were built and unused, because hands made after the amendment, the assistant's own included, recorded the shared tree, and the binding check took that as valid. He said *"do it"* to new hands getting their own worktree, hands under way finishing where they are, and the gap being logged. He then asked for CL-580 to be finished in this session: *"finish cl-580 first here so i can start fresh with new session"*.
+
+**What changed (d220e9cc).** `adaptive_apex/governance/session_binding.py`: `SHARED_TREE_HANDS_UNTIL` is 2026-11-09, chosen a priori as the day of his word and the last day such a hand was made. `binds_the_shared_tree_late` marks an engineering hand or rebind dated after it that names the shared tree, and `check` refuses that session with the clause named. `is_shared_tree` reads the main tree from git itself. `tools/assignments.py`: the hand and rebind commands refuse writing such a binding, except a close-only hand or the assistant's governance role (R-F119-1). Seven tests in `tests/test_session_binding.py` cover a late hand refused, the cutoff day kept, a late rebind refused, a late hand to its own worktree allowed, the assistant kept, the shared tree read from git, and the command's refusals.
+
+**Checked.** Before commit, every session holding an open hand on the live board, and the assistant, read ALLOWED under the new rule, so no build under way is stopped. Tests: test_session_binding and test_worktrees went from 45 collected and 45 passed to 52 and 52. Closure set test-select-3: 102 of 771 test files, 1,797 collected, 1,796 passed, 1 skipped.
+
+**Not done here.** The row is not folded, because `id_registry.CL_DISPOSITION` and `tests/test_one_register.py`'s fold lists are claimed by codex-f10-20261106. No gate exercises the binding; its tests are its proof.
+
+LEFTOVERS: the register fold of CL-580 waits on codex-f10's claim — `CL-580`
+LEFTOVERS: a worktree carries no live store, so a session whose gates read live files must declare them, and growing the shrink-only manifest needs his word — `LIMIT — addendum 1097 shows the route, one ruling per growth`
+
+RULINGS: none asked; built on Hussain's "do it" of 2026-11-09, recorded here; none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/session_binding.py; tools/assignments.py; tests/test_session_binding.py (committed at d220e9cc); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
