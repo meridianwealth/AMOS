@@ -1021,8 +1021,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "ad414cf056d7787ae8bda9d7c7fef4703e1e2579"~~   # its pin, struck 2026-11-09 by the F119 / CL-580 fold below
 #: ~~UNFOLDED_CL_BASELINE = 80~~   # 2026-11-09 by the F119 / CL-580 fold (amos-assistant, ledger addendum 1101; left since the pin: CL-580; arrived: CL-580, CL-581, CL-582) MEASURED with tools/ratchet_pin.py at vault 48a6bee
 #: ~~UNFOLDED_CL_VAULT = "48a6bee3059f1348226d66368f94037d7e8e00b9"~~   # its pin, struck 2026-11-09 by the F10 / CL-529 + CL-531 + CL-553 + CL-561 fold below
-UNFOLDED_CL_BASELINE = 76   # 2026-11-09 by the F10 / CL-529 + CL-531 + CL-553 + CL-561 fold (prod-8a closing codex-f10-20261106's build, ledger addendum 1094; left since the pin: CL-529, CL-531, CL-553, CL-561; arrived: none) MEASURED with tools/ratchet_pin.py at vault 48a6bee
-UNFOLDED_CL_VAULT = "48a6bee3059f1348226d66368f94037d7e8e00b9"
+#: ~~UNFOLDED_CL_BASELINE = 76~~   # 2026-11-09 by the F10 / CL-529 + CL-531 + CL-553 + CL-561 fold (prod-8a closing codex-f10-20261106's build, ledger addendum 1094; left since the pin: CL-529, CL-531, CL-553, CL-561; arrived: none) MEASURED with tools/ratchet_pin.py at vault 48a6bee
+#: ~~UNFOLDED_CL_VAULT = "48a6bee3059f1348226d66368f94037d7e8e00b9"~~   # its pin, struck 2026-11-09 by the F144 / CL-583 fold below
+UNFOLDED_CL_BASELINE = 87   # 2026-11-09 by the F144 / CL-583 fold (prod-8a, ledger addendum 1102; left since the pin: none, CL-583 arrived and left after it; arrived: CL-584 to CL-594) MEASURED with tools/ratchet_pin.py at vault aaefd2a
+UNFOLDED_CL_VAULT = "aaefd2a0d3fae216e6afe7880a494dc88f8bb389"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1473,6 +1475,7 @@ FOLDED_CL_IDS = frozenset({
     "577",    # FOLDED_DONE (register row L98 carries the standing work) - the rule programme, its bench and three rules (F142, addendum 1100)
     "576",    # FOLDED_DONE (no register row) - seasonality off FX, on crypto and equities (F142, R-CL576-1, addendum 1100)
     "580",    # FOLDED_DONE (no register row) - a new hand or rebind may not bind the shared tree (F119, addendum 1101)
+    "583",    # FOLDED_DONE (no register row) - a close-only hand's carried builder no longer hides a later reporting builder (F144, addendum 1102)
     "529",    # FOLDED_DONE (onto L67) - T2-origin registration refusals reach the alert digest (F10, addendum 1094)
     "531",    # FOLDED_DONE (onto L67) - traded-series freshness measured at the report day (F10, addendum 1094)
     "553",    # FOLDED_DONE (onto L67) - a venue measurement past its cadence reads SKIPPED, not EQUAL (F10, addendum 1094)
