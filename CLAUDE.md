@@ -1581,3 +1581,5 @@ prod-f7):* one pointer, per this file's rules.
 | Question | Where the answer lives |
 |---|---|
 | **Where do the retired library's earlier looks stay counted, and what happens if that record is lost?** | `adaptive_apex/research/library_retired.py` over `data/specifications/library_looks_frozen_2026-11-06.json`, read by `family_scope.prior_library_looks`: every family's looks, so a family admitted later keeps its count. A lost or altered record RAISES, the F04 families are withheld, and it never reads as no looks. The gate is `scripts/mc_cl575_library_looks.py`. **The specification file and the workbook move to the legend folder only after a release carrying this reader is adopted**: an older release reads the file through the data junction and reads a missing file as zero looks. Read `research/R-CL575-library-retired.md` before moving either |
+
+*Dated note, 2026-11-06, same day (append; F140, a dated note under ledger addendum 984):* the F140 pointer above says two gate slots are the constraint. **There are now four, on Hussain's word; they are still the constraint**, and each run holds at most two. Read `research/R-F140-close-cost.md` section 8.
