@@ -873,7 +873,7 @@ CLUSTERS = (
     Cluster(
         key="F45-CITATION-ARTIFACTS-PATH",
         mechanism="`citation_check.unresolvable_paths` reports a span as naming no file whenever `resolve_code_path` (code roots only) returns None, so a tracked `.py` under `artifacts/` reads as missing",
-        rows=("145", "397"),
+        rows=("145", "397", "581"),
         founded_on=("145",),
         files=("adaptive_apex/governance/citation_check.py",),
         tier=3,
@@ -909,7 +909,7 @@ CLUSTERS = (
     Cluster(
         key="F49-SAME-DAY-RHO-PROXY",
         mechanism="the cross-asset panel's co-movement input is a one-day statistic, so a call built on it flickers",
-        rows=("149",),
+        rows=("149", "582"),
         founded_on=("149",),
         files=("adaptive_apex/runtime/cross_asset_panel.py",),
         tier=3,

@@ -1575,6 +1575,11 @@ FAULT_CLASS: Dict[str, str] = {
     # a post-amendment hand may bind to the shared tree; the isolation it
     # rules is opt-out
     "CL-580": "K00:design",
+    # design: the citation test and the ledger stager contradict on a struck
+    # citation
+    "CL-581": "K00:design",
+    # measured: a fresh-seed world fails I1
+    "CL-582": "K00:measured",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
