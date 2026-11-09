@@ -274,3 +274,17 @@ def test_keys_at_a_real_commit_are_stable_and_name_the_dated_gates(tmp_path):
     k1 = GC.keys_at(head, REPO, root=GC.tree_at(head, REPO, into=tmp_path), gates=gates)
     k2 = GC.keys_at(head, REPO, root=GC.tree_at(head, REPO, into=tmp_path), gates=gates)
     assert k1 == k2 and all(k1[g]["digest"] and k1[g]["dated"] for g in gates)
+
+
+def test_the_tree_cache_keeps_only_the_newest_trees(tmp_path):
+    """A tree is about 36 MB; without a bound the cache grows by two a close for ever."""
+    import os
+    for i in range(5):
+        d = tmp_path / f"sha{i}"
+        d.mkdir()
+        (d / ".complete").touch()
+        os.utime(d, (1000 + i, 1000 + i))
+    (tmp_path / "x.123.partial").mkdir()
+    os.utime(tmp_path / "x.123.partial", (1, 1))
+    assert GC.prune(tmp_path, keep=tmp_path / "sha0", n=2) == 3
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["sha0", "sha3", "sha4"]

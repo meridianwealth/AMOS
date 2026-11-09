@@ -142,7 +142,35 @@ def tree_at(commit: str, repo, into=None) -> Path:
         work.rename(done)
     except OSError:                                     # another process won the race: use its copy
         shutil.rmtree(work, ignore_errors=True)
+    prune(base, keep=done)
     return done
+
+
+#: how many commit trees the cache keeps (chosen a priori: a tree is about 36 MB, measured 2026-11-09; a close
+#: makes two and four closes run at once, so 24 holds a day of closes in under 1 GB)
+KEEP_TREES = 24
+
+
+def prune(base, keep=None, n: int = KEEP_TREES) -> int:
+    """Remove all but the `n` newest complete trees and any partial copy older than a day; never `keep`. A tree
+    is removed under a reader only if 24 newer trees are made during its scan (about 15 s), and the next
+    `tree_at` for it rebuilds it. Never raises; returns how many were removed."""
+    import time as _time
+    base = Path(base)
+    removed = 0
+    try:
+        trees = sorted((d for d in base.iterdir() if (d / ".complete").is_file()),
+                       key=lambda d: d.stat().st_mtime, reverse=True)
+        stale = [d for d in base.iterdir() if d.name.endswith(".partial")
+                 and _time.time() - d.stat().st_mtime > 86400]
+    except OSError:
+        return 0
+    for d in trees[n:] + stale:
+        if keep is not None and d == Path(keep):
+            continue
+        shutil.rmtree(d, ignore_errors=True)
+        removed += 1
+    return removed
 
 
 # ------------------------------------------------------------------ the reuse key
