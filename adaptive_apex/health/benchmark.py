@@ -1603,6 +1603,12 @@ FAULT_CLASS: Dict[str, str] = {
     # closes rerun unchanged gates and keep running after failing; replay
     # saves about 60% safely
     "CL-592": "K00:design",
+    # the loop's live-plant default and the tests'
+    # every-test-plants-its-own-estate intent are two owners of whether a test
+    # may spend a live run
+    "CL-593": "K05",
+    # the tool has no verb for a landed branch with no tree
+    "CL-594": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
