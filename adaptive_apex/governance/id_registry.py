@@ -2312,6 +2312,11 @@ CL_DISPOSITION: dict = {
     # F144 (2026-11-09, prod-8a, addendum 1102): CL-583 builder_of follows addendum 8's walk, so a
     # close-only hand's carried built_by no longer hides a builder who reported after it (commit cb461ef6)
     "583": FOLDED_DONE,
+    # F140 (2026-11-09, prod-6c, addendum 1103): CL-591 the gate selector reads every import form and the
+    # close indexes the head tree; CL-592 a GREEN is read on an equal closure digest, date-keyed for clock
+    # and live-store gates, recorded by promotion and attribution, G skipped once T failed (commit 9b48c0b8)
+    "591": FOLDED_DONE,
+    "592": FOLDED_DONE,
     # F10 (2026-11-09, prod-8a closing codex-f10-20261106's build, addendum 1094): CL-529 T2-origin
     # registration refusals reach the digest; CL-531 traded-series freshness at the report day;
     # CL-553 stale venue measurements read SKIPPED; CL-561 spread states in exchange ticks
