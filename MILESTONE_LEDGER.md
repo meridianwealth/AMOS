@@ -96417,3 +96417,5 @@ LEFTOVERS: a worktree carries no live store, so a session whose gates read live 
 
 RULINGS: none asked; built on Hussain's "do it" of 2026-11-09, recorded here; none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/session_binding.py; tools/assignments.py; tests/test_session_binding.py (committed at d220e9cc); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+*Dated note, 2026-11-09, same day (session amos-assistant): CL-580 FOLDED_DONE.* Once codex-f10 released its claims, Hussain said *"all claims released by codex so just mark cl 580 as done"*. The vault Status cell reads FIXED, FOLDED_DONE, no new register row, at vault 48a6bee. `CL_DISPOSITION` gains "580", and the register test's folded list gains it, with its ratchet re-pinned 78 to 80 at that vault commit (left: CL-580; arrived: CL-580, CL-581, CL-582), measured with `tools/ratchet_pin.py`, in 2b35cac6. test_one_register and test_id_registry: 37 collected, 37 passed, and no test function was added or removed. The leftover tagged `CL-580` above is cleared by this note.
