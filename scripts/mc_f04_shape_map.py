@@ -241,12 +241,46 @@ def _scope_ctx():
     return u, ctx
 
 
+def _intraday_oracle():
+    """CL-579 (F118, 2026-11-09, session adaptive-apex-oneclick-prod-21): the
+    sub-day family's bound, read INDEPENDENTLY of `family_scope.decide` from the
+    ruled scope file `config/intraday_scope.yaml` (R-CL517-1, ledger addendum
+    1056): a symbol is in scope when an `admitted` class's suffix matches and its
+    base is not excluded, or when an `admitted_on_measured_spread` class lists it
+    by name. Every other class (`declared_second`, an unlisted one) is out. I4
+    treated every non-daily cell of every F04 family as a leak, so the ruled
+    15m FX cells read RED on every run since CL-517."""
+    import yaml
+    with open(os.path.join(REPO, "config", "intraday_scope.yaml"), encoding="utf-8") as fh:
+        doc = yaml.safe_load(fh)
+    classes = doc.get("classes") or []
+
+    def inside(up):
+        base = up.split(".")[0][:3]
+        for c in classes:
+            m, st = c.get("match") or {}, c.get("state")
+            if not up.endswith(str(m.get("suffix", "")).upper()):
+                continue
+            if "base" in m and base not in m["base"]:
+                continue
+            if base in (m.get("exclude_base") or []):
+                continue
+            if st == "admitted":
+                return True
+            if st == "admitted_on_measured_spread":
+                return up in {str(n).upper() for n in c.get("measured_spread_names") or []}
+            return False
+        return False
+    return inside
+
+
 def i4_scope(plant):
     u, ctx = _scope_ctx()
     if plant == "universe_wide":
         ctx.decide = lambda family, sym, interval, data_date: fs.Scope(True, "planted")
     syms = sorted({s["symbol"] for v in u.values() for s in v})
     ivs = ("15m", "1h", "4h", "8h", "1d")
+    in_intraday = _intraday_oracle()
     runs, parks, bad = {}, {}, []
     for fam in fs.F04_FAMILIES:
         for sym in syms:
@@ -255,6 +289,10 @@ def i4_scope(plant):
                 if sc.applies:
                     runs.setdefault(fam, []).append(f"{sym}@{iv}")
                     up = sym.upper()
+                    if fam in fs.INTRADAY_FAMILIES:     # CL-579: its ruled bound, not the daily one
+                        if iv not in fs.INTRADAY_INTERVALS or not in_intraday(up):
+                            bad.append(f"{fam}:{sym}@{iv}")
+                        continue
                     wrong = (iv != "1d"
                              or (fam == "aux_trend" and not up.startswith("BTC-USD"))
                              or (fam == "lead_lag" and (not up.endswith(".CC") or up.startswith("BTC-USD")))

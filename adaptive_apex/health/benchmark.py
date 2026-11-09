@@ -1583,6 +1583,20 @@ FAULT_CLASS: Dict[str, str] = {
     # a close-only hand's carried built_by and a newer hand's own report are
     # two owners of who built it; the stale carried one wins
     "CL-583": "K05",
+    # a one-point grid reaches an ensemble that refuses it
+    "CL-584": "K05",
+    # a gate oracle fed a live ledger that grew
+    "CL-585": "K05",
+    # a pinned as-of date over a live book that grew
+    "CL-586": "K05",
+    # live-lane tests assume the live tree's own path
+    "CL-587": "K01",
+    # a pre-registered Monte Carlo rate bar without its noise
+    "CL-588": "K05",
+    # a time-exit pattern missed a reworded E10
+    "CL-589": "K05",
+    # an unconditional stdout reconfigure crashed a captured caller
+    "CL-590": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

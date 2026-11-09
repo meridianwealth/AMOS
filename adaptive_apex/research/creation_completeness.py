@@ -85,9 +85,12 @@ INCOMPLETE = "INCOMPLETE"
 GATES = False
 
 #: An E10 that ends a position on time or on a target, not on the entry
-#: condition ceasing. Read case-insensitively.
+#: condition ceasing. Read case-insensitively. F118 (2026-11-09, session
+#: adaptive-apex-oneclick-prod-21): "after trading day N" is a time exit too.
+#: F89 (d4e94a4b) worded seasonality's E10 that way, the pattern missed it, and
+#: `scripts/mc_f88_creation_form.py` P3 read RED on every seed that drew it.
 _TIME_OR_TARGET_EXIT = re.compile(
-    r"\b(fixed\s+\d+[- ]bar\s+hold|after\s+(day\s+)?\d+|after\s+\d+\s+"
+    r"\b(fixed\s+\d+[- ]bar\s+hold|after\s+(trading\s+)?(day\s+)?\d+|after\s+\d+\s+"
     r"trading\s+days|take[- ]profit|\d+\s*bars?\s+held|time\s+barrier)\b",
     re.I)
 #: An E11 that says the hold lasts while the entry holds.

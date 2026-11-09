@@ -755,7 +755,11 @@ def cmd_list(a) -> int:
 
 
 def main(argv=None) -> int:
-    sys.stdout.reconfigure(line_buffering=True)     # F118 / CL-535: never a silent file for hours
+    # F118 / CL-535: never a silent file for hours. Only a real text stream has
+    # `reconfigure`: a caller that captures `main` into a StringIO (the F109 gate,
+    # scripts/mc_f109_adopt_authority.py) crashed here (F118, 2026-11-09).
+    if callable(getattr(sys.stdout, "reconfigure", None)):
+        sys.stdout.reconfigure(line_buffering=True)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build"); b.add_argument("--commit", default="HEAD"); b.add_argument("--on")
