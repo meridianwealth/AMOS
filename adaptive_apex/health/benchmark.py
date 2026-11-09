@@ -1609,6 +1609,12 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-593": "K05",
     # the tool has no verb for a landed branch with no tree
     "CL-594": "K00:design",
+    # a gate needing both live data and git history fits no sealed lane
+    "CL-595": "K01",
+    # the sealed lane's injected guard counted as a loop load
+    "CL-596": "K01",
+    # a fixed subprocess timeout under promotion load
+    "CL-597": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

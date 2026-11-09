@@ -1508,7 +1508,7 @@ CLUSTERS = (
     Cluster(
         key="F118-RELEASE-GATE-CLEARING",
         mechanism="a release build's gate cannot reach PASS on code alone: gates go stale when a later fold changes what they reach and nothing reruns them, a gate's verdict rests on estate state no record declares, the mc gates run in an export with no repository history, nine gates outrun the per-gate budget, and the suite comparison never grades a failing new item",
-        rows=("421", "422", "423", "424", "425", "432", "436", "441", "444", "445", "449", "450", "461", "468", "469", "470", "471", "474", "477", "478", "515", "526", "535", "542", "543", "547", "548", "549", "550", "551", "562", "563", "564", "565", "567", "579", "585", "586", "587", "589", "590"),
+        rows=("421", "422", "423", "424", "425", "432", "436", "441", "444", "445", "449", "450", "461", "468", "469", "470", "471", "474", "477", "478", "515", "526", "535", "542", "543", "547", "548", "549", "550", "551", "562", "563", "564", "565", "567", "579", "585", "586", "587", "589", "590", "596", "597"),
         founded_on=("421", "422", "423", "424", "425"),
         files=("adaptive_apex/governance/release_gates.py", "adaptive_apex/governance/suite_compare.py", "adaptive_apex/governance/handoff_check.py", "tools/release.py"),
         tier=2,
@@ -1634,7 +1634,7 @@ CLUSTERS = (
     Cluster(
         key="F132-LOOP-SCHEDULER",
         mechanism="the tester loop is one batch checklist on one clock: it sleeps a fixed interval after the work, its work is store re-reading that grows with the store, and its cadence is the live path's cadence and the delay bound's basis, so no sub-day order can be timed by its bar and no step can run on its own clock",
-        rows=("522", "524", "557"),
+        rows=("522", "524", "557", "595"),
         founded_on=("522", "524"),
         files=("scripts/loop_tester.py", "scripts/t2_live_run.py", "scripts/daemon_manager.py"),
         tier=2,

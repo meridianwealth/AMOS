@@ -80,7 +80,55 @@
   {
    "node": "tests/test_l_metamorphic.py::test_a_loop_writing_between_the_two_builds_cannot_move_a_key",
    "fault": "CL-587"
+  },
+  {
+   "node": "tests/test_f132_t2_reads_and_journal.py::test_the_order_plants_turn_their_clause_red[cost-row]",
+   "fault": "CL-595"
+  },
+  {
+   "node": "tests/test_f132_t2_reads_and_journal.py::test_the_order_plants_turn_their_clause_red[double-send]",
+   "fault": "CL-595"
+  },
+  {
+   "node": "tests/test_f132_t2_reads_and_journal.py::test_the_order_plants_turn_their_clause_red[drop-fill]",
+   "fault": "CL-595"
+  },
+  {
+   "node": "tests/test_f132_t2_reads_and_journal.py::test_the_order_plants_turn_their_clause_red[forming-bar]",
+   "fault": "CL-595"
+  },
+  {
+   "node": "tests/test_f132_t2_reads_and_journal.py::test_the_order_plants_turn_their_clause_red[miss-as-fill]",
+   "fault": "CL-595"
+  },
+  {
+   "node": "tests/test_f132_t2_reads_and_journal.py::test_the_order_plants_turn_their_clause_red[no-bar]",
+   "fault": "CL-595"
+  },
+  {
+   "node": "tests/test_f132_t2_reads_and_journal.py::test_the_order_plants_turn_their_clause_red[send-before-intent]",
+   "fault": "CL-595"
+  },
+  {
+   "node": "tests/test_f132_t2_reads_and_journal.py::test_the_order_plants_turn_their_clause_red[silent-journal]",
+   "fault": "CL-595"
+  },
+  {
+   "node": "tests/test_f132_t2_reads_and_journal.py::test_the_order_plants_turn_their_clause_red[unknown-as-refused]",
+   "fault": "CL-595"
+  },
+  {
+   "node": "tests/test_f132_t2_reads_and_journal.py::test_the_order_worlds_hold_as_built",
+   "fault": "CL-595"
+  },
+  {
+   "node": "tests/test_import_closure.py::test_every_registered_loop_watches_every_file_it_loads",
+   "fault": "CL-596"
+  },
+  {
+   "node": "tests/test_health_nightly_smoke.py::test_the_real_nightly_runs_clean_in_an_estate_copy",
+   "fault": "CL-597"
   }
  ],
- "seeded": "2026-11-09, F118, session adaptive-apex-oneclick-prod-21: the FIRST promotion's set, each node read failing on promotion attempt 694423ee or in this session's runs at 117b3378, each fault OPEN at seeding. Not carried because fixed: mc_f88 (CL-589), mc_f109 (CL-590), mc_f04 (CL-579), the 11 live-store tests (declared in tests/live_state_tests.json), the citation and import-closure tests (pass at HEAD)."
+ "seeded": "2026-11-09, F118, session adaptive-apex-oneclick-prod-21: the FIRST promotion's set, each node read failing on promotion attempt 694423ee or in this session's runs at 117b3378, each fault OPEN at seeding. Not carried because fixed: mc_f88 (CL-589), mc_f109 (CL-590), mc_f04 (CL-579), the 11 live-store tests (declared in tests/live_state_tests.json), the citation test (passes at HEAD). Added the same day from the promote dry-run of 328c4d59 (record f0fde98ba4259370): the 10 F132 world tests (CL-595, they fit neither sealed lane), the import-closure test (CL-596, the sealed lane's guard counted as a loop load) and the nightly smoke (CL-597, a timeout under promotion load)."
 }
