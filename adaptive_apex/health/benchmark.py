@@ -1572,6 +1572,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-578": "K05",
     # a gate invariant left behind by a ruled admission reads RED on correct behaviour
     "CL-579": "K05",
+    # a post-amendment hand may bind to the shared tree; the isolation it
+    # rules is opt-out
+    "CL-580": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
