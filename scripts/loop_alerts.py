@@ -176,7 +176,7 @@ def _pipe_receipt(root: str, *, day: str, down_min: float) -> None:
 
 def cycle(root: str, *, now: float, day: str, hour: int, sender, configured: bool,
           sleep, secrets, poll: bool = True, poll_timeout_s: int = 20,
-          liveness=None, worker=None, plants: bool = True, allow_live_plants: bool = True,
+          liveness=None, worker=None, plants: bool = True, allow_live_plants: bool = False,
           page_after_s: float = rules.DAEMON_PAGE_AFTER_S) -> dict:
     rows = ob.read(root)
     states = ob.fold(rows)
@@ -388,7 +388,8 @@ def main(argv=None) -> int:
         try:
             s = cycle(root, now=now, day=day, hour=hour, sender=sender, configured=configured,
                       sleep=time.sleep, secrets=secrets, poll=not args.no_poll,
-                      poll_timeout_s=args.poll_timeout, worker=worker)
+                      poll_timeout_s=args.poll_timeout, worker=worker,
+                      allow_live_plants=True)   # CL-593: the daemon is the one caller that opts in
             if s["sent"] or s["failed"] or s["digest"] in ("sent", "failed") or s["commands"] or s["pipe_red"] \
                     or s.get("asks") or s.get("plant_sweep"):
                 print(local.isoformat(timespec="seconds"), json.dumps(s, sort_keys=True), flush=True)

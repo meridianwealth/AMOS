@@ -118,7 +118,7 @@ def _live(prompt: str, *, allowed: str = ask.ALLOWED_TOOLS, budget: float = 1.0,
             "--allowedTools", allowed, "--disallowedTools", ask.DISALLOWED_TOOLS, "--max-turns", str(turns),
             "--max-budget-usd", f"{budget:.2f}", "--model", model, "--append-system-prompt", ask.SYSTEM_PROMPT]
     env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
-    r = subprocess.run(argv, capture_output=True, text=True, timeout=600, env=env, encoding="utf-8")
+    r = ask.guarded_run(argv, capture_output=True, text=True, timeout=600, env=env, encoding="utf-8")   # CL-593: the one door
     return ask.parse_run(r.stdout or "")
 
 

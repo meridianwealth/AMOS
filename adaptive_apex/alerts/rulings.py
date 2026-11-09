@@ -1054,7 +1054,7 @@ def plain_briefs(items: Sequence[Item], *, runner=None, model: Optional[str] = N
             "--max-turns", "1", "--max-budget-usd", "1.00", "--model", model or A.MODELS["quick"]]
     env, _cred = A.run_env(root)
     try:
-        r = (runner or subprocess.run)(argv, cwd=root, capture_output=True, text=True, timeout=300, env=env, encoding="utf-8")
+        r = (runner or A.guarded_run)(argv, cwd=root, capture_output=True, text=True, timeout=300, env=env, encoding="utf-8")
         d = A.parse_run(r.stdout or "")
     except Exception:
         return {}

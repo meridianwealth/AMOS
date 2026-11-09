@@ -192,6 +192,48 @@ def is_claude_argv(argv: Sequence[str]) -> bool:
     return bool(argv) and os.path.basename(str(argv[0])).lower().startswith("claude")
 
 
+#: F145 / CL-593 (ledger addendum 1104). The ONE door through which this estate
+#: starts a real `claude -p`: `run_ask`, `AskWorker`, the ask tier's live plants
+#: and `rulings.plain_briefs` default to `guarded_run`, and an injected runner
+#: (every fake in the tests) never reaches it. Inside a test process it REFUSES,
+#: because on 2026-11-09 five tests and two gates spent 44 real runs a pass
+#: through the live plants (research/R-CL593-no-live-claude-in-tests.md). The
+#: test process is read from pytest's documented `PYTEST_CURRENT_TEST`, by
+#: PRESENCE only: pytest documents that its CONTENTS change between releases.
+#: `AMOS_NO_LIVE_CLAUDE` refuses the same way outside pytest (a harness may set
+#: it); `AMOS_ALLOW_LIVE_CLAUDE=1` is the one deliberate opt-in.
+ALLOW_LIVE_CLAUDE_ENV = "AMOS_ALLOW_LIVE_CLAUDE"
+REFUSE_LIVE_CLAUDE_ENV = "AMOS_NO_LIVE_CLAUDE"
+
+
+class LiveClaudeRefused(RuntimeError):
+    """A real `claude` run was asked for where none may start."""
+
+
+def live_claude_refusal(environ: Optional[dict] = None) -> Optional[str]:
+    """Why a real `claude` run may not start in this process, or None."""
+    e = os.environ if environ is None else environ
+    if e.get(ALLOW_LIVE_CLAUDE_ENV) == "1":
+        return None
+    if "PYTEST_CURRENT_TEST" in e:
+        return ("a test may not start a real claude run (CL-593): inject a runner, or set "
+                f"{ALLOW_LIVE_CLAUDE_ENV}=1 deliberately")
+    if e.get(REFUSE_LIVE_CLAUDE_ENV):
+        return f"{REFUSE_LIVE_CLAUDE_ENV} is set: no real claude run starts here (CL-593)"
+    return None
+
+
+def guarded_run(argv, **kw):
+    """`subprocess.run`, except that a claude argv refused by
+    `live_claude_refusal` raises LiveClaudeRefused and starts nothing.
+    `subprocess.run` is looked up at call time."""
+    if is_claude_argv(argv):
+        why = live_claude_refusal()
+        if why:
+            raise LiveClaudeRefused(why)
+    return subprocess.run(argv, **kw)
+
+
 def build_argv(prompt: str, *, model: str, vault_dir: Optional[str] = VAULT_DIR,
                run_budget: float = RUN_BUDGET_USD, max_turns: int = MAX_TURNS,
                resume: Optional[str] = None) -> List[str]:
@@ -444,7 +486,7 @@ def parse_run(stdout: str) -> dict:
     return {"is_error": True, "result": "", "error": "no JSON in the run's output"}
 
 
-def run_ask(root: str, text: str, *, now: float, day: str, runner=subprocess.run,
+def run_ask(root: str, text: str, *, now: float, day: str, runner=guarded_run,
             preruns: bool = True, model: Optional[str] = None, resume: Optional[str] = None,
             resume_ask_id: Optional[str] = None) -> AskResult:
     """One run. With `resume`, the text is the owner's answer to the pending
@@ -691,7 +733,7 @@ class AskWorker:
     is called with (AskResult) when a run finishes; `notify` with a short
     text at submit time."""
 
-    def __init__(self, root: str, *, runner=subprocess.run, post: Callable[[AskResult], None],
+    def __init__(self, root: str, *, runner=guarded_run, post: Callable[[AskResult], None],
                  notify: Callable[[str], None], clock: Callable[[], float], day_of: Callable[[float], str],
                  max_queue: int = 3) -> None:
         self.root = root; self.runner = runner; self.post = post; self.notify = notify
