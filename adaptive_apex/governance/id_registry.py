@@ -2309,6 +2309,14 @@ CL_DISPOSITION: dict = {
     # F119 (2026-11-09, amos-assistant, addendum 1101): CL-580 a new hand or rebind may not bind
     # its session to the shared tree (commit d220e9cc)
     "580": FOLDED_DONE,
+    # F10 (2026-11-09, prod-8a closing codex-f10-20261106's build, addendum 1094): CL-529 T2-origin
+    # registration refusals reach the digest; CL-531 traded-series freshness at the report day;
+    # CL-553 stale venue measurements read SKIPPED; CL-561 spread states in exchange ticks
+    # (commits a1feed3c, 760ad3dd); onto L67 CR-COST-KNOWLEDGE-AND-BOUNDS, no new register row
+    "529": FOLDED_DONE,
+    "531": FOLDED_DONE,
+    "553": FOLDED_DONE,
+    "561": FOLDED_DONE,
     # F89 (2026-11-06, prod-55, addendum 1090): CL-299 the turn-of-month rule earns E15a's window; CL-569 in trading days and hunted on daily bars only; no register row
     "299": FOLDED_DONE,
     "569": FOLDED_DONE,
