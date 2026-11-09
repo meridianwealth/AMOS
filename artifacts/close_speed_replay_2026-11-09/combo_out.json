@@ -1,0 +1,680 @@
+{
+ "P0+nightly feed": {
+  "saved_vs_today_h": 1.38,
+  "saved_vs_today_pct": 1.0,
+  "runs_avoided_vs_today": 44,
+  "hidden_green_over_fail": {},
+  "base_fail_reuse_that_would_excuse": 0,
+  "cases": [],
+  "excuse_cases": []
+ },
+ "P1 digest only": {
+  "saved_vs_today_h": 83.66,
+  "saved_vs_today_pct": 60.0,
+  "runs_avoided_vs_today": 1271,
+  "hidden_green_over_fail": {
+   "timeout/load": 7,
+   "code changed": 50
+  },
+  "base_fail_reuse_that_would_excuse": 0,
+  "cases": [
+   [
+    "timeout/load",
+    "scripts/mc_cl226_inflight_poll.py",
+    "reused close a7c5b7ef 2026-11-06",
+    "real head 4f17c77d 2026-11-06 TIMEOUT"
+   ],
+   [
+    "timeout/load",
+    "scripts/mc_cl460_label_drift.py",
+    "reused close 91bc640f 2026-11-06",
+    "real head 4f17c77d 2026-11-06 TIMEOUT"
+   ],
+   [
+    "timeout/load",
+    "scripts/mc_cl460_label_drift.py",
+    "reused close 91bc640f 2026-11-06",
+    "real head aa918a36 2026-11-06 TIMEOUT"
+   ],
+   [
+    "code changed",
+    "scripts/mc_f102_averaged_trading.py",
+    "reused close 4f17c77d 2026-11-06",
+    "real head 694423ee 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_f12_station.py",
+    "reused close 4f17c77d 2026-11-06",
+    "real head 694423ee 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_cl394_ruled_negation.py",
+    "reused close d481aa8c 2026-11-06",
+    "real head 694423ee 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_cl394_ruled_negation.py",
+    "reused close d481aa8c 2026-11-06",
+    "real head 694423ee 2026-11-07 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_cl394_ruled_negation.py",
+    "reused close d481aa8c 2026-11-06",
+    "real head 4f17c77d 2026-11-06 RED"
+   ],
+   [
+    "timeout/load",
+    "scripts/mc_cl460_label_drift.py",
+    "reused close 91bc640f 2026-11-06",
+    "real head 4f17c77d 2026-11-06 TIMEOUT"
+   ],
+   [
+    "code changed",
+    "scripts/mc_cl394_ruled_negation.py",
+    "reused close d481aa8c 2026-11-06",
+    "real head b3d3bbdf 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_f04_provisional.py",
+    "reused close 4f17c77d 2026-11-06",
+    "real head b3d3bbdf 2026-11-06 RED"
+   ],
+   [
+    "timeout/load",
+    "scripts/mc_cl226_inflight_poll.py",
+    "reused close a7c5b7ef 2026-11-06",
+    "real head 6cf43c20 2026-11-06 TIMEOUT"
+   ],
+   [
+    "code changed",
+    "scripts/mc_cl394_ruled_negation.py",
+    "reused close d481aa8c 2026-11-06",
+    "real head 6cf43c20 2026-11-06 RED"
+   ],
+   [
+    "timeout/load",
+    "scripts/mc_cl226_inflight_poll.py",
+    "reused close a7c5b7ef 2026-11-06",
+    "real base 2bdbb8ec 2026-11-06 TIMEOUT"
+   ],
+   [
+    "code changed",
+    "scripts/mc_cost_corrections.py",
+    "reused close 4f17c77d 2026-11-06",
+    "real base 2bdbb8ec 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_f14_fetch_and_time.py",
+    "reused close 4f17c77d 2026-11-06",
+    "real base 2bdbb8ec 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_f91_session_accountability.py",
+    "reused close 4f17c77d 2026-11-06",
+    "real base 2bdbb8ec 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_joint_signal_replay.py",
+    "reused close 4f17c77d 2026-11-06",
+    "real base 2bdbb8ec 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_joint_signal_replay_v2.py",
+    "reused close 4f17c77d 2026-11-06",
+    "real base 2bdbb8ec 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_cl394_ruled_negation.py",
+    "reused close d481aa8c 2026-11-06",
+    "real head 694423ee 2026-11-07 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_cl394_ruled_negation.py",
+    "reused close d481aa8c 2026-11-06",
+    "real head a27e128d 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_cl517_intraday_family.py",
+    "reused close 294aa4ab 2026-11-06",
+    "real head a27e128d 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_f04_provisional.py",
+    "reused close 4f17c77d 2026-11-06",
+    "real head a27e128d 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_s28f_worktree_tool.py",
+    "reused close 91bc640f 2026-11-06",
+    "real head a27e128d 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_cl400_live_store_head.py",
+    "reused close 91bc640f 2026-11-06",
+    "real base f90f81b7 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_cl452_handoff_key.py",
+    "reused close 91bc640f 2026-11-06",
+    "real base f90f81b7 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_f91_session_accountability.py",
+    "reused close 4f17c77d 2026-11-06",
+    "real base f90f81b7 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_fault_intake.py",
+    "reused close 91bc640f 2026-11-06",
+    "real base f90f81b7 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_alerts.py",
+    "reused close 2bdbb8ec 2026-11-06",
+    "real base 11f7e7be 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_cl285_presample_seam.py",
+    "reused close a7c5b7ef 2026-11-06",
+    "real base 32bfca73 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_cost_corrections.py",
+    "reused close 4f17c77d 2026-11-06",
+    "real base 32bfca73 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_f14_fetch_and_time.py",
+    "reused close 4f17c77d 2026-11-06",
+    "real base 32bfca73 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_f91_session_accountability.py",
+    "reused close 4f17c77d 2026-11-06",
+    "real base 32bfca73 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_joint_signal_replay.py",
+    "reused close 4f17c77d 2026-11-06",
+    "real base 32bfca73 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_joint_signal_replay_v2.py",
+    "reused close 4f17c77d 2026-11-06",
+    "real base 32bfca73 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_cl394_ruled_negation.py",
+    "reused close d481aa8c 2026-11-06",
+    "real base 42cb5bba 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_cl517_intraday_family.py",
+    "reused close 294aa4ab 2026-11-06",
+    "real base 42cb5bba 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_cl351_cache_pair_journal.py",
+    "reused close 2bdbb8ec 2026-11-06",
+    "real base c823b381 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_orchestration.py",
+    "reused close 32bfca73 2026-11-06",
+    "real base c823b381 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_cl394_ruled_negation.py",
+    "reused close d481aa8c 2026-11-06",
+    "real head aa918a36 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_f04_shape_map.py",
+    "reused close c823b381 2026-11-06",
+    "real head aa918a36 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_f49_windowed_rho.py",
+    "reused close 42cb5bba 2026-11-06",
+    "real head aa918a36 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_cl394_ruled_negation.py",
+    "reused close d481aa8c 2026-11-06",
+    "real head b3d3bbdf 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_cl517_intraday_family.py",
+    "reused close 294aa4ab 2026-11-06",
+    "real head b3d3bbdf 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_f04_provisional.py",
+    "reused close 4f17c77d 2026-11-06",
+    "real head b3d3bbdf 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_f04_shape_map.py",
+    "reused close c823b381 2026-11-06",
+    "real head b3d3bbdf 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_f49_windowed_rho.py",
+    "reused close 42cb5bba 2026-11-06",
+    "real head b3d3bbdf 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_ask_dialogue.py",
+    "reused close c823b381 2026-11-06",
+    "real base 2cda5148 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_cl285_presample_seam.py",
+    "reused close a7c5b7ef 2026-11-06",
+    "real base 2cda5148 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_cost_corrections.py",
+    "reused close 4f17c77d 2026-11-06",
+    "real base 2cda5148 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_f14_fetch_and_time.py",
+    "reused close 4f17c77d 2026-11-06",
+    "real base 2cda5148 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_f91_session_accountability.py",
+    "reused close 4f17c77d 2026-11-06",
+    "real base 2cda5148 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_joint_signal_replay.py",
+    "reused close 4f17c77d 2026-11-06",
+    "real base 2cda5148 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_joint_signal_replay_v2.py",
+    "reused close 4f17c77d 2026-11-06",
+    "real base 2cda5148 2026-11-06 RED"
+   ],
+   [
+    "code changed",
+    "scripts/mc_cl395_void_reach.py",
+    "reused close a7c5b7ef 2026-11-06",
+    "real base 36bc7ec8 2026-11-06 RED"
+   ],
+   [
+    "timeout/load",
+    "scripts/mc_cl460_label_drift.py",
+    "reused close 91bc640f 2026-11-06",
+    "real base 36bc7ec8 2026-11-06 TIMEOUT"
+   ],
+   [
+    "code changed",
+    "scripts/mc_f04_shape_map.py",
+    "reused close c823b381 2026-11-06",
+    "real base 36bc7ec8 2026-11-06 RED"
+   ]
+  ],
+  "excuse_cases": []
+ },
+ "P2 rg closure": {
+  "saved_vs_today_h": 49.74,
+  "saved_vs_today_pct": 35.7,
+  "runs_avoided_vs_today": 765,
+  "hidden_green_over_fail": {
+   "code changed": 1
+  },
+  "base_fail_reuse_that_would_excuse": 0,
+  "cases": [
+   [
+    "code changed",
+    "scripts/mc_s28f_worktree_tool.py",
+    "reused close 4f17c77d 2026-11-06",
+    "real head a27e128d 2026-11-06 RED"
+   ]
+  ],
+  "excuse_cases": []
+ },
+ "P2 rg +nightly": {
+  "saved_vs_today_h": 53.39,
+  "saved_vs_today_pct": 38.3,
+  "runs_avoided_vs_today": 885,
+  "hidden_green_over_fail": {
+   "code changed": 1
+  },
+  "base_fail_reuse_that_would_excuse": 0,
+  "cases": [
+   [
+    "code changed",
+    "scripts/mc_s28f_worktree_tool.py",
+    "reused close 4f17c77d 2026-11-06",
+    "real head a27e128d 2026-11-06 RED"
+   ]
+  ],
+  "excuse_cases": []
+ },
+ "P2 wide closure": {
+  "saved_vs_today_h": 40.22,
+  "saved_vs_today_pct": 28.8,
+  "runs_avoided_vs_today": 519,
+  "hidden_green_over_fail": {},
+  "base_fail_reuse_that_would_excuse": 0,
+  "cases": [],
+  "excuse_cases": []
+ },
+ "P2 wide +clock dated": {
+  "saved_vs_today_h": 39.85,
+  "saved_vs_today_pct": 28.6,
+  "runs_avoided_vs_today": 510,
+  "hidden_green_over_fail": {},
+  "base_fail_reuse_that_would_excuse": 0,
+  "cases": [],
+  "excuse_cases": []
+ },
+ "P2 wide +clock dated +nightly": {
+  "saved_vs_today_h": 46.6,
+  "saved_vs_today_pct": 33.4,
+  "runs_avoided_vs_today": 668,
+  "hidden_green_over_fail": {},
+  "base_fail_reuse_that_would_excuse": 0,
+  "cases": [],
+  "excuse_cases": []
+ },
+ "P2 wide +clock +live excluded +nightly": {
+  "saved_vs_today_h": 19.83,
+  "saved_vs_today_pct": 14.2,
+  "runs_avoided_vs_today": 404,
+  "hidden_green_over_fail": {},
+  "base_fail_reuse_that_would_excuse": 0,
+  "cases": [],
+  "excuse_cases": []
+ },
+ "P2 wide no age +nightly": {
+  "saved_vs_today_h": 46.74,
+  "saved_vs_today_pct": 33.5,
+  "runs_avoided_vs_today": 671,
+  "hidden_green_over_fail": {},
+  "base_fail_reuse_that_would_excuse": 0,
+  "cases": [],
+  "excuse_cases": []
+ },
+ "P2 wide +clock +nightly +P4b same commit": {
+  "saved_vs_today_h": 48.12,
+  "saved_vs_today_pct": 34.5,
+  "runs_avoided_vs_today": 685,
+  "hidden_green_over_fail": {},
+  "base_fail_reuse_that_would_excuse": 0,
+  "cases": [],
+  "excuse_cases": []
+ },
+ "P2 wide +clock +nightly +P4b closure": {
+  "saved_vs_today_h": 48.12,
+  "saved_vs_today_pct": 34.5,
+  "runs_avoided_vs_today": 685,
+  "hidden_green_over_fail": {},
+  "base_fail_reuse_that_would_excuse": 0,
+  "cases": [],
+  "excuse_cases": []
+ },
+ "P5": {
+  "slow_gates": [
+   "scripts/mc_adopt_under_cooldown.py",
+   "scripts/mc_cl172_retire_option.py",
+   "scripts/mc_cl409_g4_intraday.py",
+   "scripts/mc_cl410_series_clock.py",
+   "scripts/mc_f102_averaged_trading.py",
+   "scripts/mc_f12_station.py",
+   "scripts/mc_hunt_by_shape.py"
+  ],
+  "alone_saved_h": 57.01,
+  "alone_pct": 40.9,
+  "on_top_saved_h": 35.64,
+  "on_top_pct": 25.6,
+  "deferred_failures_on_top": [
+   [
+    "scripts/mc_cl410_series_clock.py",
+    "4f17c77d",
+    "head",
+    "2026-11-06",
+    "RED"
+   ],
+   [
+    "scripts/mc_f102_averaged_trading.py",
+    "694423ee",
+    "head",
+    "2026-11-06",
+    "RED"
+   ],
+   [
+    "scripts/mc_f12_station.py",
+    "694423ee",
+    "head",
+    "2026-11-06",
+    "RED"
+   ],
+   [
+    "scripts/mc_cl410_series_clock.py",
+    "6cf43c20",
+    "head",
+    "2026-11-06",
+    "RED"
+   ],
+   [
+    "scripts/mc_f102_averaged_trading.py",
+    "694423ee",
+    "head",
+    "2026-11-07",
+    "RED"
+   ],
+   [
+    "scripts/mc_f12_station.py",
+    "694423ee",
+    "head",
+    "2026-11-07",
+    "RED"
+   ],
+   [
+    "scripts/mc_cl410_series_clock.py",
+    "694423ee",
+    "head",
+    "2026-11-07",
+    "RED"
+   ],
+   [
+    "scripts/mc_cl410_series_clock.py",
+    "decf8787",
+    "base",
+    "2026-11-07",
+    "RED"
+   ],
+   [
+    "scripts/mc_cl410_series_clock.py",
+    "a7c5b7ef",
+    "head",
+    "2026-11-06",
+    "RED"
+   ],
+   [
+    "scripts/mc_cl410_series_clock.py",
+    "aa918a36",
+    "head",
+    "2026-11-06",
+    "RED"
+   ],
+   [
+    "scripts/mc_cl410_series_clock.py",
+    "b3d3bbdf",
+    "head",
+    "2026-11-06",
+    "RED"
+   ],
+   [
+    "scripts/mc_cl410_series_clock.py",
+    "42cb5bba",
+    "base",
+    "2026-11-06",
+    "RED"
+   ],
+   [
+    "scripts/mc_cl410_series_clock.py",
+    "36bc7ec8",
+    "base",
+    "2026-11-06",
+    "RED"
+   ],
+   [
+    "scripts/mc_cl410_series_clock.py",
+    "1bfefe2c",
+    "head",
+    "2026-11-09",
+    "RED"
+   ],
+   [
+    "scripts/mc_f102_averaged_trading.py",
+    "1bfefe2c",
+    "head",
+    "2026-11-09",
+    "RED"
+   ],
+   [
+    "scripts/mc_f12_station.py",
+    "1bfefe2c",
+    "head",
+    "2026-11-09",
+    "RED"
+   ]
+  ]
+ },
+ "per_close_group": {
+  "1535185e 2026-11-06": {
+   "today_h": 2.0,
+   "saved_h": 0.0,
+   "pct": 0.0,
+   "p5_more_h": 0.0
+  },
+  "1bfefe2c 2026-11-09": {
+   "today_h": 8.83,
+   "saved_h": 6.16,
+   "pct": 69.7,
+   "p5_more_h": 1.43
+  },
+  "294aa4ab 2026-11-06": {
+   "today_h": 3.01,
+   "saved_h": 0.62,
+   "pct": 20.7,
+   "p5_more_h": 0.0
+  },
+  "4f17c77d 2026-11-06": {
+   "today_h": 17.14,
+   "saved_h": 0.0,
+   "pct": 0.0,
+   "p5_more_h": 7.95
+  },
+  "694423ee 2026-11-06": {
+   "today_h": 13.85,
+   "saved_h": 0.85,
+   "pct": 6.2,
+   "p5_more_h": 6.22
+  },
+  "694423ee 2026-11-07": {
+   "today_h": 5.21,
+   "saved_h": 1.38,
+   "pct": 26.5,
+   "p5_more_h": 2.08
+  },
+  "6cf43c20 2026-11-06": {
+   "today_h": 11.58,
+   "saved_h": 9.48,
+   "pct": 81.9,
+   "p5_more_h": 0.8
+  },
+  "91bc640f 2026-11-06": {
+   "today_h": 0.96,
+   "saved_h": 0.0,
+   "pct": 0.0,
+   "p5_more_h": 0.0
+  },
+  "a27e128d 2026-11-06": {
+   "today_h": 10.64,
+   "saved_h": 3.13,
+   "pct": 29.4,
+   "p5_more_h": 3.74
+  },
+  "a7c5b7ef 2026-11-06": {
+   "today_h": 21.15,
+   "saved_h": 0.0,
+   "pct": 0.0,
+   "p5_more_h": 8.28
+  },
+  "aa918a36 2026-11-06": {
+   "today_h": 16.71,
+   "saved_h": 11.98,
+   "pct": 71.7,
+   "p5_more_h": 0.88
+  },
+  "b2c1a7e3 2026-11-09": {
+   "today_h": 6.24,
+   "saved_h": 2.49,
+   "pct": 39.9,
+   "p5_more_h": 1.29
+  },
+  "b3d3bbdf 2026-11-06": {
+   "today_h": 22.13,
+   "saved_h": 12.03,
+   "pct": 54.4,
+   "p5_more_h": 2.95
+  }
+ },
+ "_baseline": {
+  "total_h": 202.43,
+  "P0_dup_h": 13.84,
+  "P4a_h": 49.14,
+  "today_h": 139.44
+ }
+}

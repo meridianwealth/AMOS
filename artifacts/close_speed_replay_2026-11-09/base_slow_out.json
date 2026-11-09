@@ -1,0 +1,338 @@
+{
+ "base_rows": 1070,
+ "base_h": 72.46,
+ "unpaired_base_rows": 0,
+ "P4a_base_runs_of_gates_GREEN_at_head": 690,
+ "P4a_h": 49.14,
+ "P4a_note": "already in force since F140 (BASE_RUNS='failing'); these rows were run by closes on older code",
+ "P4b_reused_failing_base": 17,
+ "P4b_h": 1.52,
+ "P4b_breaks_(failing_reused_where_real_base_read_GREEN/other)": [],
+ "P5_slow_gates": {
+  "scripts/mc_adopt_under_cooldown.py": {
+   "runs": 6,
+   "mean_min": 64.5,
+   "h": 6.45,
+   "verdicts": {
+    "GREEN": 6
+   }
+  },
+  "scripts/mc_cl172_retire_option.py": {
+   "runs": 12,
+   "mean_min": 69.1,
+   "h": 13.81,
+   "verdicts": {
+    "GREEN": 12
+   }
+  },
+  "scripts/mc_cl409_g4_intraday.py": {
+   "runs": 13,
+   "mean_min": 37.3,
+   "h": 8.09,
+   "verdicts": {
+    "GREEN": 13
+   }
+  },
+  "scripts/mc_cl410_series_clock.py": {
+   "runs": 11,
+   "mean_min": 57.1,
+   "h": 10.46,
+   "verdicts": {
+    "RED": 11
+   }
+  },
+  "scripts/mc_f102_averaged_trading.py": {
+   "runs": 14,
+   "mean_min": 78.2,
+   "h": 18.24,
+   "verdicts": {
+    "GREEN": 11,
+    "RED": 3
+   }
+  },
+  "scripts/mc_f12_station.py": {
+   "runs": 13,
+   "mean_min": 58.0,
+   "h": 12.58,
+   "verdicts": {
+    "GREEN": 10,
+    "RED": 3
+   }
+  },
+  "scripts/mc_hunt_by_shape.py": {
+   "runs": 13,
+   "mean_min": 45.6,
+   "h": 9.89,
+   "verdicts": {
+    "GREEN": 13
+   }
+  }
+ },
+ "P5_h": 79.51,
+ "P5_pct": 39.3,
+ "P5_non_green_in_closes": [
+  [
+   "scripts/mc_cl410_series_clock.py",
+   "4f17c77d",
+   "head",
+   "2026-11-06",
+   "RED",
+   3312
+  ],
+  [
+   "scripts/mc_f102_averaged_trading.py",
+   "694423ee",
+   "head",
+   "2026-11-06",
+   "RED",
+   997
+  ],
+  [
+   "scripts/mc_f12_station.py",
+   "694423ee",
+   "head",
+   "2026-11-06",
+   "RED",
+   710
+  ],
+  [
+   "scripts/mc_cl410_series_clock.py",
+   "6cf43c20",
+   "head",
+   "2026-11-06",
+   "RED",
+   2896
+  ],
+  [
+   "scripts/mc_f102_averaged_trading.py",
+   "694423ee",
+   "head",
+   "2026-11-07",
+   "RED",
+   1140
+  ],
+  [
+   "scripts/mc_f12_station.py",
+   "694423ee",
+   "head",
+   "2026-11-07",
+   "RED",
+   802
+  ],
+  [
+   "scripts/mc_cl410_series_clock.py",
+   "694423ee",
+   "head",
+   "2026-11-07",
+   "RED",
+   2765
+  ],
+  [
+   "scripts/mc_cl410_series_clock.py",
+   "decf8787",
+   "base",
+   "2026-11-07",
+   "RED",
+   2796
+  ],
+  [
+   "scripts/mc_cl410_series_clock.py",
+   "a7c5b7ef",
+   "head",
+   "2026-11-06",
+   "RED",
+   4095
+  ],
+  [
+   "scripts/mc_cl410_series_clock.py",
+   "aa918a36",
+   "head",
+   "2026-11-06",
+   "RED",
+   3172
+  ],
+  [
+   "scripts/mc_cl410_series_clock.py",
+   "b3d3bbdf",
+   "head",
+   "2026-11-06",
+   "RED",
+   4059
+  ],
+  [
+   "scripts/mc_cl410_series_clock.py",
+   "42cb5bba",
+   "base",
+   "2026-11-06",
+   "RED",
+   4656
+  ],
+  [
+   "scripts/mc_cl410_series_clock.py",
+   "36bc7ec8",
+   "base",
+   "2026-11-06",
+   "RED",
+   4008
+  ],
+  [
+   "scripts/mc_cl410_series_clock.py",
+   "1bfefe2c",
+   "head",
+   "2026-11-09",
+   "RED",
+   3128
+  ],
+  [
+   "scripts/mc_f102_averaged_trading.py",
+   "1bfefe2c",
+   "head",
+   "2026-11-09",
+   "RED",
+   1181
+  ],
+  [
+   "scripts/mc_f12_station.py",
+   "1bfefe2c",
+   "head",
+   "2026-11-09",
+   "RED",
+   842
+  ],
+  [
+   "scripts/mc_cl410_series_clock.py",
+   "42cb5bba",
+   "base",
+   "2026-11-09",
+   "RED",
+   2776
+  ]
+ ],
+ "timeouts": {
+  "runs": 43,
+  "h": 10.76,
+  "by_gate": {
+   "scripts/mc_f100_vault_readers.py": 34,
+   "scripts/mc_cl226_inflight_poll.py": 3,
+   "scripts/mc_cl460_label_drift.py": 4,
+   "scripts/mc_fault_intake.py": 2
+  }
+ },
+ "same_commit_flips": {
+  "scripts/mc_cl285_presample_seam.py @ 694423ee": [
+   [
+    "close-head",
+    "2026-11-06",
+    "GREEN",
+    63.6
+   ],
+   [
+    "nightly",
+    "2026-11-07",
+    "RED",
+    91.3
+   ],
+   [
+    "nightly",
+    "2026-11-08",
+    "GREEN",
+    109.9
+   ],
+   [
+    "nightly",
+    "2026-11-09",
+    "GREEN",
+    90.2
+   ]
+  ],
+  "scripts/mc_cl460_label_drift.py @ 694423ee": [
+   [
+    "close-head",
+    "2026-11-06",
+    "GREEN",
+    585.5
+   ],
+   [
+    "close-head",
+    "2026-11-07",
+    "GREEN",
+    580.0
+   ],
+   [
+    "nightly",
+    "2026-11-07",
+    "GREEN",
+    792.5
+   ],
+   [
+    "nightly",
+    "2026-11-08",
+    "TIMEOUT",
+    900.6
+   ],
+   [
+    "nightly",
+    "2026-11-09",
+    "GREEN",
+    844.8
+   ]
+  ],
+  "scripts/mc_cl460_label_drift.py @ aa918a36": [
+   [
+    "close-head",
+    "2026-11-06",
+    "TIMEOUT",
+    900.6
+   ],
+   [
+    "close-head",
+    "2026-11-06",
+    "GREEN",
+    732.5
+   ]
+  ],
+  "scripts/mc_cl502_hold_run_record.py @ b3f44a3a": [
+   [
+    "nightly",
+    "2026-11-05",
+    "GREEN",
+    103.5
+   ],
+   [
+    "nightly",
+    "2026-11-06",
+    "TIMEOUT",
+    900.4
+   ]
+  ],
+  "scripts/mc_f49_windowed_rho.py @ b3f44a3a": [
+   [
+    "nightly",
+    "2026-11-05",
+    "GREEN",
+    4.3
+   ],
+   [
+    "nightly",
+    "2026-11-06",
+    "RED",
+    4.0
+   ]
+  ],
+  "scripts/mc_tiered_cost_pass_rate.py @ b3f44a3a": [
+   [
+    "nightly",
+    "2026-11-05",
+    "GREEN",
+    1.0
+   ],
+   [
+    "nightly",
+    "2026-11-06",
+    "RED",
+    0.9
+   ]
+  ]
+ },
+ "same_commit_keys_with_2plus_runs": 848
+}
