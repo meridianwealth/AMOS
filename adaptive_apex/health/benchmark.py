@@ -1618,6 +1618,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the shared index and the shared working copy are two owners of a landed
     # new file and disagree
     "CL-598": "K05",
+    # a finished close reaches no one, reds carry no cause, and the routing
+    # reaches new sessions only by message
+    "CL-599": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
