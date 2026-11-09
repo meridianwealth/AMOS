@@ -2306,6 +2306,9 @@ CL_DISPOSITION: dict = {
     # work); CL-576 seasonality off FX, as rule scope under R-CL577-1
     "577": FOLDED_DONE,
     "576": FOLDED_DONE,
+    # F119 (2026-11-09, amos-assistant, addendum 1101): CL-580 a new hand or rebind may not bind
+    # its session to the shared tree (commit d220e9cc)
+    "580": FOLDED_DONE,
     # F89 (2026-11-06, prod-55, addendum 1090): CL-299 the turn-of-month rule earns E15a's window; CL-569 in trading days and hunted on daily bars only; no register row
     "299": FOLDED_DONE,
     "569": FOLDED_DONE,

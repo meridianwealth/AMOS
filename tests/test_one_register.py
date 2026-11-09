@@ -1017,8 +1017,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "a2f9c8dff2fb9b36f0c873e6c60f47d48a5f3bf2"~~   # its pin, struck 2026-11-06 by the F89 / CL-299 + CL-569 fold below
 #: ~~UNFOLDED_CL_BASELINE = 78~~   # 2026-11-06 by the F89 / CL-299 + CL-569 fold (prod-55, ledger addendum 1090; left since the pin: CL-299, CL-569; arrived: none) MEASURED with tools/ratchet_pin.py at vault 293305d
 #: ~~UNFOLDED_CL_VAULT = "293305da1f30f9bca40c61d6a251356b8ac91f2e"~~   # its pin, struck 2026-11-09 by the F142 / CL-576 + CL-577 fold below
-UNFOLDED_CL_BASELINE = 78   # 2026-11-09 by the F142 / CL-576 + CL-577 fold (prod-53, ledger addendum 1100; left since the pin: CL-576, CL-577; arrived: CL-578, CL-579) MEASURED with tools/ratchet_pin.py at vault ad414cf
-UNFOLDED_CL_VAULT = "ad414cf056d7787ae8bda9d7c7fef4703e1e2579"
+#: ~~UNFOLDED_CL_BASELINE = 78~~   # 2026-11-09 by the F142 / CL-576 + CL-577 fold (prod-53, ledger addendum 1100; left since the pin: CL-576, CL-577; arrived: CL-578, CL-579) MEASURED with tools/ratchet_pin.py at vault ad414cf
+#: ~~UNFOLDED_CL_VAULT = "ad414cf056d7787ae8bda9d7c7fef4703e1e2579"~~   # its pin, struck 2026-11-09 by the F119 / CL-580 fold below
+UNFOLDED_CL_BASELINE = 80   # 2026-11-09 by the F119 / CL-580 fold (amos-assistant, ledger addendum 1101; left since the pin: CL-580; arrived: CL-580, CL-581, CL-582) MEASURED with tools/ratchet_pin.py at vault 48a6bee
+UNFOLDED_CL_VAULT = "48a6bee3059f1348226d66368f94037d7e8e00b9"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1468,6 +1470,7 @@ UNFOLDED_CL_VAULT = "ad414cf056d7787ae8bda9d7c7fef4703e1e2579"
 FOLDED_CL_IDS = frozenset({
     "577",    # FOLDED_DONE (register row L98 carries the standing work) - the rule programme, its bench and three rules (F142, addendum 1100)
     "576",    # FOLDED_DONE (no register row) - seasonality off FX, on crypto and equities (F142, R-CL576-1, addendum 1100)
+    "580",    # FOLDED_DONE (no register row) - a new hand or rebind may not bind the shared tree (F119, addendum 1101)
     "299",    # FOLDED_DONE (no register row) - r_seasonality earns E15a's window, the last trading day plus the first d (F89, addendum 1090)
     "569",    # FOLDED_DONE (no register row) - r_seasonality counts trading days and the family is hunted on daily bars only (F89, R-F89-2, addendum 1090)
     "570",    # FOLDED_DONE (no register row) - the range input on crypto, from the Binance companions (F04, addendum 1092)
