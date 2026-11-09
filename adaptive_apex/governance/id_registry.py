@@ -2317,6 +2317,9 @@ CL_DISPOSITION: dict = {
     # and live-store gates, recorded by promotion and attribution, G skipped once T failed (commit 9b48c0b8)
     "591": FOLDED_DONE,
     "592": FOLDED_DONE,
+    # F145 (2026-11-09, prod-8a, addendum 1104): CL-593 no test or gate starts a real claude run: the alerts
+    # cycle defaults to no live plants and ask.guarded_run refuses inside a test process (commit 6540ec45)
+    "593": FOLDED_DONE,
     # F10 (2026-11-09, prod-8a closing codex-f10-20261106's build, addendum 1094): CL-529 T2-origin
     # registration refusals reach the digest; CL-531 traded-series freshness at the report day;
     # CL-553 stale venue measurements read SKIPPED; CL-561 spread states in exchange ticks
