@@ -96476,3 +96476,35 @@ LEFTOVERS: flakiness is unmeasured, so a flaky GREEN read from the record is bel
 
 RULINGS: R-CL591-1, R-CL592-1, R-CL592-2 and R-CL592-3 self-resolved, researched and break-tested, IN FORCE, AWAITING PRESENTATION (addendum 718); each reverts in one word (`gate_closure.SELECTION`, `gate_closure.reads_live`, `gate_verdicts.FAILING_BASE_READ`, `handoff_check.FAIL_FAST`).
 FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/gate_closure.py; adaptive_apex/governance/gate_verdicts.py; adaptive_apex/governance/release_gates.py; adaptive_apex/governance/handoff_check.py; tests/test_cl591_cl592_close_cost.py; tests/test_fold_close_gates.py; scripts/mc_cl591_cl592_close_cost.py; research/R-CL591-CL592-close-selection-and-reuse.md; artifacts/cl591_cl592_close_cost_2026-11-09 (9b48c0b8, 8a86b099); adaptive_apex/governance/id_registry.py; tests/test_one_register.py (1fc7ce19); vault 05-build/open-items.md (9a5b6f1).
+
+## Addendum 1104 — F145 CL-593 BUILT and FOLDED: no test or gate starts a real `claude -p`. The alerts loop's `cycle` takes live plants only when the daemon asks for them, and every real run passes one door that refuses inside a test process (session adaptive-apex-oneclick-prod-8a; 2026-11-09)
+
+**Asked for.** Hussain said *"yes"* to CL-593 going to this session. amos-assistant split it out of F22 into F145-ALERT-TESTS-LIVE-PLANTS at 82eacc6e and asked for live plants to be opt-in, proved by an in-process probe, not a shim log.
+
+**The gap (R3).** `scripts/loop_alerts.py` `cycle` defaulted `allow_live_plants` to True. On a fresh estate the weekly sweep is due and the day budget is untouched, so `ask_plants._live` started four real `claude -p` runs, calling `subprocess.run` directly. Counted in-process before the fix: 20 a pass from five tests, 8 from `scripts/mc_alerts.py` and 16 from `scripts/mc_f129_activity_feed.py`, so 44 a pass. The gates run outside pytest, in closes and in the nightly promotion. Counted by amos-assistant from the transcript folders on 2026-11-09:
+
+| Where | Runs | Time |
+|---|---|---|
+| release export r20261109-1bfefe2 (the F89 and F04 closes) | 24 | 12:41 to 13:46 |
+| release export r20261109-b2c1a7e (the F142 close) | 8 | 14:31 to 14:33 |
+| release export r20261109-cb461ef (the F10 close) | 8 | 17:15 to 17:17 |
+| release export r20261109-328c4d5 (prod-21's promotion dry-run) | 24 | 18:15 to 20:24 |
+| prod-21's worktree | 28 | 16:52 to 17:01 |
+| prod-8a's worktree | 42 | 16:24 to 16:27 |
+
+None ran after 20:24. Two more paths would start a run the same way, though no caller was spending through them: `ask.run_ask` and `AskWorker`, and `rulings.plain_briefs`. What the mechanism does that no check requires: a future test that sets the flag on purpose, or calls a spawn site directly, still starts nothing.
+
+**What changed (6540ec45).** `cycle` now defaults `allow_live_plants` to False, and `main` is the one caller that passes True. That is a fail-safe default (Saltzer and Schroeder 1975, grade A), and it is what stops both gates, which no test-only guard could reach. `adaptive_apex/alerts/ask.py` `guarded_run` is the one door for a real run. `run_ask`, `AskWorker`, `ask_plants._live` and `rulings.plain_briefs` default to it, and an injected runner never reaches it. It refuses with `LiveClaudeRefused` inside a pytest process or when `AMOS_NO_LIVE_CLAUDE` is set; `AMOS_ALLOW_LIVE_CLAUDE=1` is the deliberate opt-in. It reads `PYTEST_CURRENT_TEST` by presence only, because pytest's documentation says its contents should not be relied on (grade A). Meszaros' "Test Logic in Production" argues the other way (grade B), which is why the default does the work and the door is only the second layer. Research and break-test: `research/R-CL593-no-live-claude-in-tests.md`. Rejected: `plants=False` at the five call sites (protects no sixth caller and neither gate), a conftest patch (tests only, and it selects the whole suite), and a PATH shim (measured blind).
+
+**The fold.** The vault Status cell reads FIXED, FOLDED_DONE, with no new register row (vault 2a261ef). `CL_DISPOSITION` gains "593" and the register test's folded list gains it, at 9b3d679d. The ratchet is re-pinned 85 to 87 at vault 2a261ef, measured with `tools/ratchet_pin.py`: CL-593 left, and CL-595, CL-596 and CL-597 arrived.
+
+**Found on the way (CL-598, cluster F119).** A file a worktree landing CREATES reaches the shared tree's index but never its working copy, so the shared tree shows it as an unstaged deletion. `adaptive_apex/governance/commit_guard.py` `sync_worktree` returns ABSENT and writes nothing for a path with no working-tree file. Six files read that way in the shared tree at 9b3d679d, from prod-8a, prod-6c and prod-21. A staging act there would delete them. The vault row landed at 80ab706. Its two repo door lines (`FAULT_CLASS` and the F119 cluster row) landed at 153310fe, after prod-21 released its F118 claim on both files for them.
+
+**SUITE.** New: `tests/test_cl593_no_live_claude_in_tests.py`, 10 tests. On a HEAD export 9 fail; the four plants fail because claude argvs reach an in-process `subprocess.run` probe, and the injected-runner twin passes on both. All 10 pass on the fix. The 31 alerts-related test files: 712 collected, 711 passed, 1 skipped before; 722, 721 and 1 after, with 0 claude argvs reaching the probe. The probe wrote per xdist worker to a file, and it was shown not blind by reading 8 on the unfixed code over `tests/test_cl540_daemon_pages.py`. Both gates: 0 calls after, verdicts unchanged. Closure set test-select-3 over 106 files: 1,838 collected, 1,823 passed, 14 failed, 1 skipped. The 14 failures are in three files whose tests start their own pytest, and the probe's `PYTEST_ADDOPTS` leaked into those children; the three files run without it read 175 passed. That makes 1,837 passed and 1 skipped. Fold: `test_one_register` and `test_id_registry`, 37 collected and 37 passed.
+
+LEFTOVERS: a new spawn site that calls `subprocess.run` directly is not seen by the spawn-site test, which pins the four known sites — `LIMIT — stated in the research note, section 4`
+LEFTOVERS: a gate run outside pytest that passes the live flag would spend, and no gate does — `LIMIT — by design, the opt-in is the daemon's`
+LEFTOVERS: a file a worktree landing creates reads as deleted in the shared tree — `CL-598`
+
+RULINGS: none asked. One design choice was made on the method, not a ruling: live plants are opt-in, with the daemon as the only caller that opts in, as amos-assistant's brief weighed it. Ruling e (weekly plants, live when the budget allows) stands for the daemon. None self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/alerts/ask.py; adaptive_apex/alerts/ask_plants.py; adaptive_apex/alerts/rulings.py; scripts/loop_alerts.py; tests/test_cl593_no_live_claude_in_tests.py; research/R-CL593-no-live-claude-in-tests.md (6540ec45); adaptive_apex/governance/id_registry.py; tests/test_one_register.py (9b3d679d); adaptive_apex/health/benchmark.py; tools/fold_clusters.py (153310fe); vault 05-build/open-items.md (2a261ef, 80ab706).
