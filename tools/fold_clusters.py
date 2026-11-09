@@ -1697,7 +1697,7 @@ CLUSTERS = (
     Cluster(
         key="F140-CLOSE-COST",
         mechanism="what a hand-off close costs and holds: the session it ties up, the gates it selects, and how often it runs them",
-        rows=("572", "573"),
+        rows=("572", "573", "591", "592"),
         founded_on=("572",),
         files=("tools/handoff_check.py", "adaptive_apex/governance/handoff_check.py", "adaptive_apex/governance/release_gates.py", "adaptive_apex/governance/gate_slots.py", "adaptive_apex/governance/gate_verdicts.py", "adaptive_apex/governance/close_queue.py", "tools/close_queue.py"),
         tier=2,

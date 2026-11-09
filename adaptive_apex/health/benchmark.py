@@ -1597,6 +1597,12 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-589": "K05",
     # an unconditional stdout reconfigure crashed a captured caller
     "CL-590": "K01",
+    # gate selection blind to import scripts.x; a close passed with two gates
+    # RED
+    "CL-591": "K05",
+    # closes rerun unchanged gates and keep running after failing; replay
+    # saves about 60% safely
+    "CL-592": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
