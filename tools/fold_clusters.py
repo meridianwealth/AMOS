@@ -518,7 +518,7 @@ CLUSTERS = (
                   "through a YAML dumper and destroys every comment, and a "
                   "determinism test asserts exclusive ownership of a SHARED "
                   "global counter",
-        rows=("85", "86", "102", "112", "156", "201", "204", "215", "218", "233", "234", "236", "244", "288", "289", "290", "357", "358", "365", "366", "370", "371", "383", "391", "392", "417", "464", "507", "546", "593"),
+        rows=("85", "86", "102", "112", "156", "201", "204", "215", "218", "233", "234", "236", "244", "288", "289", "290", "357", "358", "365", "366", "370", "371", "383", "391", "392", "417", "464", "507", "546"),
         founded_on=("85", "86", "102", "112"),
         files=("adaptive_apex/governance/import_closure.py",
                "scripts/ibkr_probe_prepare.py",
@@ -1729,6 +1729,15 @@ CLUSTERS = (
         files=("adaptive_apex/governance/assignments.py",),
         tier=2,
         note="split from F91 on 2026-11-09: Hussain handed CL-583 alone to prod-8a at its terminal, \"okay fix it here\"; F91's other rows stay with their holder",
+    ),
+    Cluster(
+        key="F145-ALERT-TESTS-LIVE-PLANTS",
+        mechanism="`scripts/loop_alerts.py` `cycle(configured=True)` runs the ask tier's live plants, real `claude -p` runs, when a test leaves plants on",
+        rows=("593",),
+        founded_on=("593",),
+        files=("tests/test_alerts.py", "tests/test_cl540_daemon_pages.py", "scripts/loop_alerts.py"),
+        tier=1,
+        note="split from F22 on 2026-11-09: Hussain gave CL-593 alone to prod-8a, \"yes\"; it spends real money each run; F22's other rows stay with their holder",
     ),
 )
 
