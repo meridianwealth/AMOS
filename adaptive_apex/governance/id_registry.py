@@ -2302,6 +2302,10 @@ CL_DISPOSITION: dict = {
     # F04 (2026-11-06, prod-49, addendum 1092): CL-570, CL-571 the range input a rule reads; no family admitted; no register row
     "570": FOLDED_DONE,
     "571": FOLDED_DONE,
+    # F142 (2026-11-06, prod-53, addendum 1100): CL-577 the rule programme stands (register row L98 carries its standing
+    # work); CL-576 seasonality off FX, as rule scope under R-CL577-1
+    "577": FOLDED_DONE,
+    "576": FOLDED_DONE,
     # F89 (2026-11-06, prod-55, addendum 1090): CL-299 the turn-of-month rule earns E15a's window; CL-569 in trading days and hunted on daily bars only; no register row
     "299": FOLDED_DONE,
     "569": FOLDED_DONE,
