@@ -1615,6 +1615,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-596": "K01",
     # a fixed subprocess timeout under promotion load
     "CL-597": "K01",
+    # the shared index and the shared working copy are two owners of a landed
+    # new file and disagree
+    "CL-598": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
