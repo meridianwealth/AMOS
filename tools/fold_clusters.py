@@ -1269,7 +1269,7 @@ CLUSTERS = (
     Cluster(
         key="F91-SESSION-ACCOUNTABILITY",
         mechanism="`adaptive_apex/governance/assignments.py` (to be built) - cluster OWNERSHIP and its hand-off: nothing records which session owns a cluster, verifies the hand-off's DONE conditions mechanically, or notices a row logged into a finished cluster with no owner",
-        rows=("305", "314", "315", "323", "324", "325", "335", "337", "338", "339", "340", "343", "344", "347", "350", "355", "356", "388", "400", "420", "431", "437", "452", "583"),
+        rows=("305", "314", "315", "323", "324", "325", "335", "337", "338", "339", "340", "343", "344", "347", "350", "355", "356", "388", "400", "420", "431", "437", "452"),
         founded_on=("305",),
         files=("adaptive_apex/governance/assignments.py", "adaptive_apex/governance/handoff_check.py", "tools/handoff_check.py", "tools/log_fault.py", "adaptive_apex/health/assignment_health.py"),
         tier=1,
@@ -1720,6 +1720,15 @@ CLUSTERS = (
         files=("adaptive_apex/research/family_scope.py", "scripts/run_specifications.py", "config/family_admissions.yaml", "config/theme_variants.yaml"),
         tier=2,
         note="ruled by Hussain 2026-11-06 DECLINED PROPOSALS at intake — F04-SHAPE-MAP-COVERAGE: F04 builds the inputs and shape map a rule reads; this is the programme adding rules; F125-FORWARD-AUX-REPLAY: F125 replays auxiliary feeds in the forward stage; it adds no rules; F131-INTRADAY-HORIZON: F131 is fill timing and the scheduler for intraday; it adds no rules.",
+    ),
+    Cluster(
+        key="F144-BUILDER-OF-CARRY",
+        mechanism="`governance/assignments.py` `builder_of` returns a close-only hand's carried built_by before an older assignment whose own session reported the build",
+        rows=("583",),
+        founded_on=("583",),
+        files=("adaptive_apex/governance/assignments.py",),
+        tier=2,
+        note="split from F91 on 2026-11-09: Hussain handed CL-583 alone to prod-8a at its terminal, \"okay fix it here\"; F91's other rows stay with their holder",
     ),
 )
 
