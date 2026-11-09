@@ -60,6 +60,19 @@ def _open_rows(cluster: str):
     return [f"CL-{r}" for r in c.rows if r in live]
 
 
+def _refuse_shared_tree(tree: str, close_only: bool = False, role: str = "engineering") -> None:
+    """CL-580 (F119; Hussain 2026-11-09, "do it"): a new engineering hand or
+    rebind names the session's OWN worktree, never the shared tree. A close-only
+    hand builds nothing and the assistant's governance role is R-F119-1's, so
+    neither is refused. The commit route refuses the same binding afterwards
+    (`session_binding.binds_the_shared_tree_late`); this stops it being written."""
+    from adaptive_apex.governance import session_binding as SB
+    if tree and not close_only and role == SB.ENGINEERING and SB.is_shared_tree(tree):
+        raise AS.AssignmentRefused(
+            f"{tree} is the shared tree: a new hand binds the session's own worktree "
+            "(28.F(v), CL-580). Make one with `py -3.14 tools/worktree.py add`, then pass its path")
+
+
 def _toplevel(path: str) -> str:
     """The git toplevel of `path`, as git reports it: a binding names a TREE,
     never a folder inside one. Refused when `path` is not in a git tree."""
@@ -124,6 +137,7 @@ def main(argv=None) -> int:
     try:
         if a.cmd == "hand":
             tree = _toplevel(a.tree) if a.tree else ""
+            _refuse_shared_tree(tree, a.close_only)
             row = AS.hand(a.cluster, a.session, by=a.by, on=on, rows=_open_rows(a.cluster), why=a.why,
                           close_only=a.close_only, tree=tree, line=_line())
             ln = row.get("line") or {}
@@ -138,6 +152,7 @@ def main(argv=None) -> int:
             print(ROUTE_LINE)
         elif a.cmd in ("rebind", "bind"):
             tree = _toplevel(a.tree)
+            _refuse_shared_tree(tree, role=getattr(a, "role", None) or "engineering")
             AS.bind(a.session, tree, by=a.by, on=on, why=a.why,
                     role=getattr(a, "role", None) or "engineering")
             print(f"BOUND {a.session} -> {tree} ({on}, by {a.by}"

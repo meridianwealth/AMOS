@@ -147,6 +147,54 @@ def test_a_rebind_moves_the_binding(world):
     assert not _chk(world, A, world["main"], events=ev).ok
 
 
+def test_cl580_a_hand_after_the_cutoff_to_the_shared_tree_is_refused(world):
+    late = "2026-11-10"
+    v = _chk(world, N, world["main"], events=[_hand(N, "F9", late, world["main"])])
+    assert not v.ok and "CL-580" in v.reason and SB.CLAUSE in v.message
+
+
+def test_cl580_a_hand_on_the_cutoff_day_to_the_shared_tree_finishes_where_it_is(world):
+    v = _chk(world, N, world["main"], events=[_hand(N, "F9", SB.SHARED_TREE_HANDS_UNTIL, world["main"])])
+    assert v.ok
+
+
+def test_cl580_a_late_rebind_to_the_shared_tree_is_refused(world):
+    rows = [_hand(N, "F9", POST, world["wa"]),
+            {"event": "bound", "session": N, "tree": str(world["main"]), "by": "t",
+             "on": "2026-11-10", "why": "moved back"}]
+    v = _chk(world, N, world["main"], events=rows)
+    assert not v.ok and "CL-580" in v.reason
+
+
+def test_cl580_a_late_hand_to_its_own_worktree_is_allowed(world):
+    v = _chk(world, N, world["wa"], events=[_hand(N, "F9", "2026-11-10", world["wa"])])
+    assert v.ok
+
+
+def test_cl580_the_assistant_keeps_the_shared_tree_after_the_cutoff(world):
+    rows = [{"event": "bound", "session": "amos-assistant", "tree": str(world["main"]), "by": "t",
+             "on": "2026-11-10", "why": "governance record", "role": SB.ASSISTANT}]
+    v = SB.check("amos-assistant", world["main"], events=rows, main_tree=world["main"],
+                 paths=["MILESTONE_LEDGER.md"])
+    assert v.ok
+
+
+def test_cl580_the_shared_tree_is_read_from_git(world):
+    assert SB.is_shared_tree(world["main"]) and SB.is_shared_tree(world["main"] / "sub")
+    assert not SB.is_shared_tree(world["wa"])
+
+
+def test_cl580_the_hand_command_refuses_the_shared_tree(world):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("assign_tool", Path(__file__).resolve().parents[1] / "tools" / "assignments.py")
+    tool = importlib.util.module_from_spec(spec); spec.loader.exec_module(tool)
+    with pytest.raises(AS.AssignmentRefused, match="CL-580"):
+        tool._refuse_shared_tree(str(world["main"]))
+    tool._refuse_shared_tree(str(world["main"]), close_only=True)
+    tool._refuse_shared_tree(str(world["main"]), role=SB.ASSISTANT)
+    tool._refuse_shared_tree(str(world["wa"]))
+
+
 def test_a_post_amendment_hand_without_a_tree_leaves_the_session_unbound(world):
     v = _chk(world, N, world["wa"], events=[_hand(N, "F7", POST)])
     assert not v.ok and "records no tree" in v.reason

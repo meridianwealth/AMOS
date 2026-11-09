@@ -59,6 +59,13 @@ ENGINEERING, ASSISTANT = "engineering", "assistant"
 ROLES = (ENGINEERING, ASSISTANT)
 #: The governance record the assistant's role may commit (measured, above).
 ASSISTANT_PATHS = ("MILESTONE_LEDGER.md", "CLAUDE.md", "FIX_DRILL.md", "research/")
+#: CL-580 (F119; Hussain 2026-11-09, "do it", ledger addendum of that date): an
+#: engineering hand or rebind dated AFTER this day may not bind its session to the
+#: SHARED tree. Hands from 2026-10-29 to this day recorded the shared tree as their
+#: tree, which 28.F(v) did not foresee, so every session committed in one checkout;
+#: those hands are under way and finish where they are, which is why the day itself
+#: is kept. Chosen a priori: the day of his word, the last day such a hand was made.
+SHARED_TREE_HANDS_UNTIL = "2026-11-09"
 
 
 def refusal(reason: str) -> str:
@@ -104,6 +111,23 @@ def bindings(events: Iterable[dict], main_tree) -> Dict[str, Binding]:
         if str(a.handed_on) <= AMENDMENT_ON:
             out[a.session] = Binding(a.session, str(main_tree), ENGINEERING, a.handed_on, "migration")
     return out
+
+
+def binds_the_shared_tree_late(b: Binding, main_tree) -> bool:
+    """CL-580: True for an ENGINEERING binding made by a hand or a rebind dated
+    after `SHARED_TREE_HANDS_UNTIL` that names the shared tree. A migration
+    binding is the 28.F(v) grandfather and the assistant's role is the
+    governance record (R-F119-1); neither is this."""
+    return (b.role == ENGINEERING and b.source in ("handed", "bound")
+            and canon(b.tree) == canon(main_tree) and str(b.on) > SHARED_TREE_HANDS_UNTIL)
+
+
+def is_shared_tree(path) -> bool:
+    """True when `path` is inside the repository's MAIN working tree, read from
+    git itself (the toplevel is the parent of the common git dir), never from a
+    configured path."""
+    top, common = where(path)
+    return top is not None and canon(top) == canon(Path(common).parent)
 
 
 def open_sessions(events: Iterable[dict]) -> set:
@@ -164,6 +188,11 @@ def check(session: Optional[str], cwd, *, events: Sequence[dict], main_tree,
                                   "cluster and its tree before it lands", tree=top)
         return Verdict(False, f"{session}'s hand records no tree and it holds no pre-amendment hand: "
                               "rebind it to its worktree (`tools/assignments.py rebind`)", tree=top)
+    if binds_the_shared_tree_late(b, main_tree):
+        return Verdict(False, f"{session} was bound to the shared tree on {b.on}, after "
+                              f"{SHARED_TREE_HANDS_UNTIL} (28.F(v), CL-580): a new hand binds the "
+                              "session's own worktree (`tools/worktree.py add`, then hand or rebind "
+                              "with that tree)", b, top)
     if canon(b.tree) != here:
         if others:
             return Verdict(False, f"this tree ({top}) is bound to {', '.join(others)}; {session} is "
