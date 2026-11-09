@@ -927,17 +927,16 @@ def _named_reds(ids, reds) -> str:
     return "; ".join(f"{n} [{READING_WORDS[reds[n]]}]" for n in ids)
 
 
-def _check_tests(files, sel, c, a, *, repo, at_head_f, tests_f, exists_f, open_rows_f,
-                 head_rerun_f=None, claims_f=None, head_text_f=None, work_text_f=None,
-                 head_run_f=None, state=None, clusters=None, excused_out=None,
-                 reds_out=None) -> Tuple[bool, str]:
-    excused_out = excused_out if excused_out is not None else {}
-    reds_out = reds_out if reds_out is not None else {}
+def _tests_static(files, sel, a, *, repo, at_head_f=None, exists_f=None, claims_f=None, head_text_f=None,
+                  work_text_f=None, with_head_blobs: bool = True):
+    """T's half that runs no test, moved verbatim out of `_check_tests` (F140 / CL-592 (f)) so the queue's
+    submit can refuse on it: ((False, why) or None, {peer-held cluster file: why}). In the record of
+    2026-11-06..09, two of five NOT CLOSED closes failed on exactly this, after hours of gates."""
     exists = exists_f or (lambda t: (repo / t).exists())
     missing = [t for t in sel if not exists(t)]
     if missing:
-        return False, (f"declared test file(s) that do not exist: {missing[:4]} - a wrong "
-                       f"name is named, never read as 'no tests ran'")
+        return (False, (f"declared test file(s) that do not exist: {missing[:4]} - a wrong "
+                        f"name is named, never read as 'no tests ran'")), {}
     same, differ = (at_head_f or (lambda fs: files_at_head(fs, repo)))(list(files))
     peer_files = {}
     if not same:
@@ -957,7 +956,27 @@ def _check_tests(files, sel, c, a, *, repo, at_head_f, tests_f, exists_f, open_r
             else:
                 bad.append(f"{f} ({kind}: {why})")
         if bad:
-            return False, f"not a reading at HEAD: cluster file(s) differ from HEAD - {'; '.join(bad[:3])}"
+            return (False, f"not a reading at HEAD: cluster file(s) differ from HEAD - "
+                           f"{'; '.join(bad[:3])}"), peer_files
+    if with_head_blobs and not peer_files:
+        _same, test_differ = (at_head_f or (lambda fs: files_at_head(fs, repo)))(list(sel))
+        for tf in test_differ:
+            if git("show", f"HEAD:{tf}", repo=repo).returncode != 0:
+                return (False, f"{tf} is not at HEAD at all (untracked or new)"), peer_files
+    return None, peer_files
+
+
+def _check_tests(files, sel, c, a, *, repo, at_head_f, tests_f, exists_f, open_rows_f,
+                 head_rerun_f=None, claims_f=None, head_text_f=None, work_text_f=None,
+                 head_run_f=None, state=None, clusters=None, excused_out=None,
+                 reds_out=None) -> Tuple[bool, str]:
+    excused_out = excused_out if excused_out is not None else {}
+    reds_out = reds_out if reds_out is not None else {}
+    failed_static, peer_files = _tests_static(files, sel, a, repo=repo, at_head_f=at_head_f, exists_f=exists_f,
+                                              claims_f=claims_f, head_text_f=head_text_f,
+                                              work_text_f=work_text_f, with_head_blobs=tests_f is None)
+    if failed_static is not None:
+        return failed_static
     if peer_files:
         # the live tree carries a peer's lines in this cluster's own files: they
         # could hide a red as well as cause one, so the reading IS at HEAD
@@ -1384,9 +1403,11 @@ def attribute_fold_gates(rng: dict, gates: Iterable[str], on: str, repo: Path = 
         def run_f(commit, gs):
             where = rt._hermetic_release(commit, _dt.date.fromisoformat(on), with_artifacts=True)
             SS.carry_history(repo, where, commit)
+            # F140 / CL-592 (c): the attribution's runs are written to the gate-verdict record (write-only)
+            rec = RG._record_writer(repo, where, commit, on, sys.executable, source="attribution")
             with repo_watch.watched("fold_close_attribution", repo):
                 return RG.run_gates(where, {"gates": {g: ["(CL-441 attribution)"] for g in gs}},
-                                    python=sys.executable, on=on)
+                                    python=sys.executable, on=on, on_result=rec)
     plan = fold_pairs(rng, gates, index if index is not None else RG.gate_index(repo), repo)
     pairs: Dict[str, List[dict]] = {g: [] for g in gates}
     for c, gs in plan.items():
@@ -1403,6 +1424,8 @@ def attribute_fold_gates(rng: dict, gates: Iterable[str], on: str, repo: Path = 
 #: the base side runs only the gates failing at the head, because `read_fold_gates` and `check_gates`
 #: read a base verdict only for those. "all" reverts it in one word to every selected gate on both sides.
 BASE_RUNS = "failing"
+#: F140 / CL-592 (e), R-CL592-3 (self-resolved, provisional): check G is skipped once another check failed.
+FAIL_FAST = True
 
 
 def _base_selection(selection: dict, head: Dict[str, dict]) -> dict:
@@ -1435,8 +1458,21 @@ def run_fold_gates(rng: dict, selection: dict, on: str, repo: Path = REPO) -> Tu
         def write_one(gate: str, result: dict) -> None:
             GV.write(GV.rows_for({gate: result}, commit=commit, on=on, side=side,
                                  read_blob=lambda c, g: _blob_at(c, g, repo),
-                                 signal=lambda t: RG.signal_of(t)))
+                                 signal=lambda t: RG.signal_of(t), keys=_closure_keys(commit, repo),
+                                 source="close"))
         return write_one
+
+    def guards(commit: str, side: str):
+        """F140 / CL-592 (c): one run per closure key across sessions; inside it, the record is read again,
+        so a gate a peer finished on the same bytes while this one waited is not run twice."""
+        def guard(gate: str):
+            k = _closure_keys(commit, repo).get(gate) or {}
+            return GV.in_flight(gate, k.get("digest"), on if k.get("dated") else None)
+
+        def before(gate: str):
+            _todo, again = _gates_to_run({"gates": {gate: ["(re-read)"]}}, commit, on, side, repo, quiet=True)
+            return again.get(gate)
+        return guard, before
 
     with repo_watch.watched("fold_close_gates", repo):
         for side in ("head", "base"):
@@ -1447,8 +1483,9 @@ def run_fold_gates(rng: dict, selection: dict, on: str, repo: Path = REPO) -> Tu
             if todo["gates"]:                               # all on record: not even an export
                 where = rt._hermetic_release(commit, _dt.date.fromisoformat(on), with_artifacts=True)
                 SS.carry_history(repo, where, commit)
+                guard, before = guards(commit, side)
                 ran = RG.run_gates(where, todo, python=sys.executable, on=on,
-                                   on_result=recorder(commit, side))
+                                   on_result=recorder(commit, side), guard=guard, before=before)
             out[side] = dict(sorted({**ran, **reused}.items()))
     return out["head"], out["base"]
 
@@ -1459,11 +1496,32 @@ def _blob_at(commit: str, path: str, repo: Path = REPO) -> Optional[bytes]:
     return r.stdout if r.returncode == 0 else None
 
 
+_KEYS: Dict[Tuple[str, str], dict] = {}
+
+
+def _closure_keys(commit: str, repo: Path = REPO) -> dict:
+    """F140 / CL-592 (a): `gate_closure.keys_at` for `commit`, or {} (the commit key only, as before).
+    Kept per (commit, repo) for the life of the process: a commit's bytes cannot change."""
+    k = (str(commit), str(repo))
+    if k in _KEYS:
+        return _KEYS[k]
+    try:
+        from adaptive_apex.governance import gate_closure as GC
+        _KEYS[k] = GC.keys_at(commit, repo)
+    except Exception as exc:                            # noqa: BLE001 - a key never stops a close
+        print(f"  gate record: no closure keys for {commit[:10]} ({type(exc).__name__}: {exc}); "
+              "the commit key only", flush=True)
+        _KEYS[k] = {}
+    return _KEYS[k]
+
+
 def _gates_to_run(selection: dict, commit: str, on: str, side: str,
-                  repo: Path = REPO) -> Tuple[dict, dict]:
+                  repo: Path = REPO, quiet: bool = False) -> Tuple[dict, dict]:
     """CL-554: split a side's gates into those to run and those whose GREEN is on
     record for this commit (`governance/gate_verdicts.py`, which says what is never
-    read). A record that cannot be read runs every gate, which is today's cost."""
+    read). A record that cannot be read runs every gate, which is today's cost.
+    F140 / CL-592: with the commit's closure keys, a GREEN on any commit with the same closure digest is read
+    too, and at the base a RED on the same base commit (R-CL592-2)."""
     import json as _json
     from adaptive_apex.governance import gate_verdicts as GV
     from adaptive_apex.governance import release_gates as RG
@@ -1472,14 +1530,29 @@ def _gates_to_run(selection: dict, commit: str, on: str, side: str,
         declared = {e["gate"] for e in _json.loads(raw)["entries"]} if raw else set()
         todo, reused = GV.split(selection, commit=commit, on=on, side=side,
                                 read_blob=lambda c, g: _blob_at(c, g, repo),
-                                signal=lambda t: RG.signal_of(t), declared=declared, rows=GV.read())
+                                signal=lambda t: RG.signal_of(t), declared=declared, rows=GV.read(),
+                                keys=_closure_keys(commit, repo))
     except Exception as exc:                            # noqa: BLE001
         print(f"  gate record: not read ({type(exc).__name__}: {exc}); running every gate", flush=True)
         return selection, {}
-    if reused:
-        print(f"  gate record: {len(reused)} of {len(selection['gates'])} {side} gate(s) "
-              f"GREEN on record for {commit[:10]}, not re-run", flush=True)
+    if reused and not quiet:
+        other = sum(1 for r in reused.values() if (r.get("reused") or {}).get("key") == "closure")
+        print(f"  gate record: {len(reused)} of {len(selection['gates'])} {side} gate(s) read from the "
+              f"record for {commit[:10]} ({other} by closure key), not re-run", flush=True)
     return todo, reused
+
+
+def _head_index(rng: dict, repo: Path = REPO) -> Dict[str, set]:
+    """The gate index of the fold's head commit (`gate_closure.tree_at`), or of the working copy when that
+    tree cannot be made (the reading before F140, said so)."""
+    from adaptive_apex.governance import gate_closure as GC
+    from adaptive_apex.governance import release_gates as RG
+    try:
+        return RG.gate_index(GC.tree_at(rng["head"], repo))
+    except Exception as exc:                            # noqa: BLE001
+        print(f"  gate index: head tree not made ({type(exc).__name__}: {exc}); read from the working copy",
+              flush=True)
+        return RG.gate_index(repo)
 
 
 def check_gates(a, *, repo: Path = REPO, on: Optional[str] = None, gates_f=None,
@@ -1496,7 +1569,8 @@ def check_gates(a, *, repo: Path = REPO, on: Optional[str] = None, gates_f=None,
     if not rng["commits"]:
         return (False, f"no commit by {a.session} since the hand ({a.handed_on}): "
                        "no fold to rerun the gates of", {"range": rng})
-    index = (index_f or (lambda: RG.gate_index(repo)))()
+    # F140 / CL-591: the head commit's OWN tree, never the live working copy, which carries peers' edits
+    index = (index_f or (lambda: _head_index(rng, repo)))()
     sel = RG.select(rng["changed"], index)
     if not sel["gates"]:
         return (True, f"no gate is selected by the fold's {len(rng['changed'])} changed "
@@ -1624,7 +1698,16 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
     if not sel:
         checks["T"] = (False, "no test reaches the cluster's files (an empty selection verifies nothing)")
     elif not run_tests:
-        checks["T"] = (False, f"{len(sel)} test file(s) selected, NOT RUN")
+        # F140 / CL-592 (f): what T can see without running a test is read now, so the queue's submit refuses
+        # it; otherwise T reads NOT RUN, which the submit leaves out by design
+        static = None
+        try:
+            static, _peers = _tests_static(files, sel, a, repo=repo, at_head_f=at_head_f, exists_f=exists_f,
+                                           claims_f=claims_f, head_text_f=head_text_f, work_text_f=work_text_f,
+                                           with_head_blobs=tests_f is None)
+        except Exception as exc:                        # noqa: BLE001 - a preflight never decides a close
+            print(f"  T static half not read ({type(exc).__name__}: {exc})", flush=True)
+        checks["T"] = static or (False, f"{len(sel)} test file(s) selected, NOT RUN")
     else:
         checks["T"] = _check_tests(files, sel, c, a, repo=repo, at_head_f=at_head_f,
                                    tests_f=tests_f, exists_f=exists_f,
@@ -1640,7 +1723,14 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
                              f"{', '.join(stores)}")
     out["live_stores"] = stores
     # CL-421: G runs at --close only; None is "not run", never a pass
-    if run_gates:
+    # F140 / CL-592 (e), R-CL592-3: G runs only when every other check passed, because the close's verdict is
+    # already NOT CLOSED and G cannot change it; in the record 4 of 5 NOT CLOSED closes ran G to the end after
+    # T had failed (38.2 h, 14.9 h, 2.0 h, 1.1 h). `FAIL_FAST = False` reverts it in one word.
+    already = [k for k, (ok, _w) in checks.items() if not ok]
+    if run_gates and FAIL_FAST and already:
+        checks["G"] = (False, f"NOT RUN: {', '.join(already)} already failed, so the close cannot pass; "
+                              "G runs when every other check passes")
+    elif run_gates:
         g_ok, g_why, out["gates"] = check_gates(a, repo=repo, gates_f=gates_f, rows_f=rows_f, at=gates_at)
         checks["G"] = (g_ok, g_why)
     out["excused"] = excused

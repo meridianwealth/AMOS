@@ -127,6 +127,9 @@ def test_d4_verify_never_runs_the_gates_unless_asked(tmp_path, monkeypatch):
     assert "G" not in HC.CHECKS and HC.CLOSE_CHECKS == HC.CHECKS + ("G",)
     import inspect
     assert inspect.signature(HC.verify).parameters["run_gates"].default is False
+    # F140 / CL-592 (e), 2026-11-09: every other check fails in this world, and fail-fast skips G then
+    # (`tests/test_cl591_cl592_close_cost.py` pins that); this half pins only that asking runs G
+    monkeypatch.setattr(HC, "FAIL_FAST", False)
     v = HC.verify(key, run_gates=True, **kw)
     assert called and v["checks"]["G"] == (False, "x") and "G: x" in v["missing"]
     assert list(v["checks"]) == list(HC.CLOSE_CHECKS)

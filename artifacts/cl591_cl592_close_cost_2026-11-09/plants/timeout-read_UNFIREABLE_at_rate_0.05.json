@@ -1,0 +1,26 @@
+{
+ "seed": 591592,
+ "plant": "timeout-read",
+ "verdict": "GREEN",
+ "I1_SELECT_REACH": {
+  "ok": true,
+  "misses": 0,
+  "e.g.": []
+ },
+ "I2_REUSE_SAFE": {
+  "ok": true,
+  "hidden_green": 0,
+  "false_base": 0,
+  "runs": 944,
+  "read": 736,
+  "read_share": 0.438
+ },
+ "I3_SHIPPED_TREE": {
+  "ok": true,
+  "why": []
+ },
+ "I4_FAIL_FAST": {
+  "ok": true,
+  "why": []
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "seed": 591592,
+ "plant": "base-any-commit",
+ "verdict": "RED",
+ "I1_SELECT_REACH": {
+  "ok": true,
+  "misses": 0,
+  "e.g.": []
+ },
+ "I2_REUSE_SAFE": {
+  "ok": false,
+  "hidden_green": 0,
+  "false_base": 429,
+  "runs": 265,
+  "read": 1415,
+  "read_share": 0.842
+ },
+ "I3_SHIPPED_TREE": {
+  "ok": true,
+  "why": []
+ },
+ "I4_FAIL_FAST": {
+  "ok": true,
+  "why": []
+ }
+}

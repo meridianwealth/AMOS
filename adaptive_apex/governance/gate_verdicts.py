@@ -25,12 +25,30 @@ proposal:
     a stale GREEN there can only cause a real rerun; the head is bounded tightly,
     because a stale GREEN there would be believed.
 
-**LIMIT.** Only the close writes and reads this record. The nightly promotion
+~~**LIMIT.** Only the close writes and reads this record. The nightly promotion
 and the release gate run the same gates and neither feeds it yet, so the first
-close on a commit still pays (the release tools are outside this build's claim).
+close on a commit still pays (the release tools are outside this build's claim).~~
+*(struck 2026-11-09, F140 / CL-592: `release_gates.gate_release`, which the nightly
+promotion and the release build both call, and the close's attribution now write
+here; they never READ it, so a promotion stays a run on its own commit's bytes.)*
+
+F140 / CL-592 (2026-11-09). THE CLOSURE KEY, beside the commit key above: a row
+carries `closure_digest` (`gate_closure.closure_digest`: the git blob ids of the
+gate, its wide import-and-string closure and the global inputs), and a GREEN is
+read on ANY commit whose digest is equal, because then every file the reader can
+see the gate load is byte-identical. A gate whose text reads the clock or names a
+live store carries the RUN DATE in its key (R-CL592-1). Replayed on the record:
+48.1 of 139.4 gate-hours, no recorded RED hidden; keying on the gate's own digest
+alone would have hidden 57 (artifacts/close_speed_replay_2026-11-09). Rows from
+before carry no digest and keep the commit key.
+A FAILING BASE is read too (R-CL592-2), and only this one: a RED written by a
+base side on the SAME base commit and the same closure key, within the base
+bound. The base commit's bytes cannot change, so it re-runs what cannot move
+except by flake; a TIMEOUT or ERROR is never read (load, not code).
 """
 from __future__ import annotations
 
+import contextlib
 import datetime as _dt
 import hashlib
 import json
@@ -120,38 +138,86 @@ def find(rows: Iterable[dict], key: tuple, on: str, side: str) -> Optional[dict]
     return newest
 
 
+#: R-CL592-2: the one failing verdict read from the record, and only for a base side
+FAILING_BASE_READ = frozenset({"RED"})
+
+
+def find_closure(rows: Iterable[dict], gate: str, digest: str, date: Optional[str], on: str, side: str,
+                 commit: str, python: Optional[str] = None) -> Optional[dict]:
+    """CL-592: the newest usable record for `gate` under closure key (digest, date, python) on ANY commit, or
+    None. The newest matching row decides, so a later failure on the same bytes cancels an earlier GREEN. A
+    failing row is usable only by a base side, on the same commit, written by a base side (R-CL592-2)."""
+    py = python or python_id()
+    newest = None
+    for r in rows:
+        if (r.get("gate") == gate and r.get("closure_digest") == digest and r.get("date") == date
+                and r.get("python") == py):
+            newest = r
+    if newest is None:
+        return None
+    age = _age_days(newest.get("on"), on)
+    if age is None or age < 0 or age > MAX_AGE_DAYS[side]:
+        return None
+    v = newest.get("verdict")
+    if v == GREEN:
+        return newest
+    if (v in FAILING_BASE_READ and side == "base" and newest.get("side") == "base"
+            and str(newest.get("commit", "")) and str(commit).startswith(str(newest.get("commit")))):
+        return newest
+    return None
+
+
+def _key_date(gate_key: Optional[dict], flags, on: str) -> Optional[str]:
+    return on if (flags or (gate_key or {}).get("dated")) else None
+
+
 def split(selection: dict, *, commit: str, on: str, side: str,
           read_blob: Callable[[str, str], Optional[bytes]],
           signal: Callable[[str], dict], declared: Iterable[str],
-          rows: Iterable[dict], python: Optional[str] = None) -> Tuple[dict, Dict[str, dict]]:
+          rows: Iterable[dict], python: Optional[str] = None,
+          keys: Optional[Dict[str, dict]] = None) -> Tuple[dict, Dict[str, dict]]:
     """(the selection still to run, {gate: its result read from the record}).
 
     Pure but for its seams. A gate this cannot key (absent at the commit) stays
-    to be run, and the runner says what is wrong with it."""
+    to be run, and the runner says what is wrong with it. `keys` is
+    `gate_closure.keys_at` for `commit`: with a gate's digest the closure key is
+    tried first, else (and for rows written before it) the commit key."""
     rows = list(rows)
     declared = set(declared)
+    keys = keys or {}
     todo: Dict[str, list] = {}
     reused: Dict[str, dict] = {}
     for gate, why in selection["gates"].items():
         blob = None if gate in declared else read_blob(commit, gate)
-        hit = None
+        hit, how = None, None
         if blob is not None:
             flags = signal(blob.decode("utf-8", errors="replace")).get("date_flags") or ()
-            hit = find(rows, key_of(gate, commit, blob, flags, on, python), on, side)
+            k = keys.get(gate)
+            if k and k.get("digest"):
+                hit = find_closure(rows, gate, k["digest"], _key_date(k, flags, on), on, side, commit, python)
+                how = "closure"
+            if hit is None and not (k and k.get("dated")):
+                hit, how = find(rows, key_of(gate, commit, blob, flags, on, python), on, side), "commit"
         if hit is None:
             todo[gate] = why
         else:
-            reused[gate] = {"verdict": GREEN, "selected_for": why,
-                            "reused": {"on": hit.get("on"), "side_was": hit.get("side")},
-                            "seconds": 0, "rc": 0, "tail": "read from the gate-verdict record"}
+            v = hit.get("verdict")
+            reused[gate] = {"verdict": v, "selected_for": why,
+                            "reused": {"on": hit.get("on"), "side_was": hit.get("side"),
+                                       "commit_was": hit.get("commit"), "key": how},
+                            "seconds": 0, "rc": 0 if v == GREEN else None,
+                            "tail": "read from the gate-verdict record"}
     return {**selection, "gates": todo}, reused
 
 
 def rows_for(results: Dict[str, dict], *, commit: str, on: str, side: str,
              read_blob: Callable[[str, str], Optional[bytes]],
-             signal: Callable[[str], dict], python: Optional[str] = None) -> List[dict]:
+             signal: Callable[[str], dict], python: Optional[str] = None,
+             keys: Optional[Dict[str, dict]] = None, source: Optional[str] = None) -> List[dict]:
     """One record per gate that really ran. A reused result is not re-recorded,
-    so its age stays the age of the run that earned it."""
+    so its age stays the age of the run that earned it. With `keys` a row also
+    carries its closure key; `source` names the writer (close, promotion, attribution)."""
+    keys = keys or {}
     out = []
     for gate, res in sorted(results.items()):
         if res.get("reused"):
@@ -160,8 +226,28 @@ def rows_for(results: Dict[str, dict], *, commit: str, on: str, side: str,
         if blob is None:
             continue
         flags = signal(blob.decode("utf-8", errors="replace")).get("date_flags") or ()
-        g, c, d, dated, py = key_of(gate, commit, blob, flags, on, python)
-        out.append({"gate": g, "commit": c, "gate_digest": d, "date": dated, "python": py,
-                    "on": on, "side": side, "verdict": res.get("verdict"),
-                    "seconds": res.get("seconds")})
+        k = keys.get(gate) or {}
+        g, c, d, _dated, py = key_of(gate, commit, blob, flags, on, python)
+        row = {"gate": g, "commit": c, "gate_digest": d, "date": _key_date(k, flags, on), "python": py,
+               "on": on, "side": side, "verdict": res.get("verdict"), "seconds": res.get("seconds")}
+        if k.get("digest"):
+            row["closure_digest"] = k["digest"]
+        if source:
+            row["source"] = source
+        out.append(row)
     return out
+
+
+@contextlib.contextmanager
+def in_flight(gate: str, digest: Optional[str], date: Optional[str], directory=None):
+    """CL-592 (c): one run at a time per closure key across sessions, so two closes on the same bytes do not
+    both run the gate; the second waits, then reads the first's record. A key-less gate is not held. The lock
+    is `gate_slots.gate_slot` with a cap of one, beside the live tree, freed by the OS if the holder dies."""
+    if not digest:
+        yield None
+        return
+    from adaptive_apex.governance import gate_slots as GS
+    base = Path(directory) if directory is not None else GS.slot_dir() / "inflight"
+    d = base / Path(gate).stem / hashlib.sha256(f"{digest}|{date}".encode()).hexdigest()[:16]
+    with GS.gate_slot(d, cap=1, label=f"{gate} (same bytes in flight)") as slot:
+        yield slot

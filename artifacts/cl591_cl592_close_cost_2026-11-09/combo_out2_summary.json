@@ -1,0 +1,235 @@
+{
+ "LIVE DATED wide +clock +nightly +P4b": {
+  "saved_vs_today_h": 47.3,
+  "saved_vs_today_pct": 33.6,
+  "runs_avoided_vs_today": 678,
+  "hidden_green_over_fail": {},
+  "base_fail_reuse_that_would_excuse": 0
+ },
+ "REF wide +clock +nightly +P4b": {
+  "saved_vs_today_h": 48.12,
+  "saved_vs_today_pct": 34.2,
+  "runs_avoided_vs_today": 685,
+  "hidden_green_over_fail": {},
+  "base_fail_reuse_that_would_excuse": 0
+ },
+ "P0+nightly feed": {
+  "saved_vs_today_h": 1.38,
+  "saved_vs_today_pct": 1.0,
+  "runs_avoided_vs_today": 44,
+  "hidden_green_over_fail": {},
+  "base_fail_reuse_that_would_excuse": 0
+ },
+ "P1 digest only": {
+  "saved_vs_today_h": 83.66,
+  "saved_vs_today_pct": 59.5,
+  "runs_avoided_vs_today": 1271,
+  "hidden_green_over_fail": {
+   "timeout/load": 7,
+   "code changed": 50
+  },
+  "base_fail_reuse_that_would_excuse": 0
+ },
+ "P2 rg closure": {
+  "saved_vs_today_h": 49.74,
+  "saved_vs_today_pct": 35.4,
+  "runs_avoided_vs_today": 765,
+  "hidden_green_over_fail": {
+   "code changed": 1
+  },
+  "base_fail_reuse_that_would_excuse": 0
+ },
+ "P2 rg +nightly": {
+  "saved_vs_today_h": 53.39,
+  "saved_vs_today_pct": 38.0,
+  "runs_avoided_vs_today": 885,
+  "hidden_green_over_fail": {
+   "code changed": 1
+  },
+  "base_fail_reuse_that_would_excuse": 0
+ },
+ "P2 wide closure": {
+  "saved_vs_today_h": 40.22,
+  "saved_vs_today_pct": 28.6,
+  "runs_avoided_vs_today": 519,
+  "hidden_green_over_fail": {},
+  "base_fail_reuse_that_would_excuse": 0
+ },
+ "P2 wide +clock dated": {
+  "saved_vs_today_h": 39.85,
+  "saved_vs_today_pct": 28.3,
+  "runs_avoided_vs_today": 510,
+  "hidden_green_over_fail": {},
+  "base_fail_reuse_that_would_excuse": 0
+ },
+ "P2 wide +clock dated +nightly": {
+  "saved_vs_today_h": 46.6,
+  "saved_vs_today_pct": 33.1,
+  "runs_avoided_vs_today": 668,
+  "hidden_green_over_fail": {},
+  "base_fail_reuse_that_would_excuse": 0
+ },
+ "P2 wide +clock +live excluded +nightly": {
+  "saved_vs_today_h": 19.83,
+  "saved_vs_today_pct": 14.1,
+  "runs_avoided_vs_today": 404,
+  "hidden_green_over_fail": {},
+  "base_fail_reuse_that_would_excuse": 0
+ },
+ "P2 wide no age +nightly": {
+  "saved_vs_today_h": 46.74,
+  "saved_vs_today_pct": 33.3,
+  "runs_avoided_vs_today": 671,
+  "hidden_green_over_fail": {},
+  "base_fail_reuse_that_would_excuse": 0
+ },
+ "P2 wide +clock +nightly +P4b same commit": {
+  "saved_vs_today_h": 48.12,
+  "saved_vs_today_pct": 34.2,
+  "runs_avoided_vs_today": 685,
+  "hidden_green_over_fail": {},
+  "base_fail_reuse_that_would_excuse": 0
+ },
+ "P2 wide +clock +nightly +P4b closure": {
+  "saved_vs_today_h": 48.12,
+  "saved_vs_today_pct": 34.2,
+  "runs_avoided_vs_today": 685,
+  "hidden_green_over_fail": {},
+  "base_fail_reuse_that_would_excuse": 0
+ },
+ "P5": {
+  "slow_gates": [
+   "scripts/mc_adopt_under_cooldown.py",
+   "scripts/mc_cl172_retire_option.py",
+   "scripts/mc_cl409_g4_intraday.py",
+   "scripts/mc_cl410_series_clock.py",
+   "scripts/mc_f102_averaged_trading.py",
+   "scripts/mc_f12_station.py",
+   "scripts/mc_hunt_by_shape.py"
+  ],
+  "alone_saved_h": 58.13,
+  "alone_pct": 41.4,
+  "on_top_saved_h": 36.77,
+  "on_top_pct": 26.2,
+  "deferred_failures_on_top": [
+   [
+    "scripts/mc_cl410_series_clock.py",
+    "4f17c77d",
+    "head",
+    "2026-11-06",
+    "RED"
+   ],
+   [
+    "scripts/mc_f102_averaged_trading.py",
+    "694423ee",
+    "head",
+    "2026-11-06",
+    "RED"
+   ],
+   [
+    "scripts/mc_f12_station.py",
+    "694423ee",
+    "head",
+    "2026-11-06",
+    "RED"
+   ],
+   [
+    "scripts/mc_cl410_series_clock.py",
+    "6cf43c20",
+    "head",
+    "2026-11-06",
+    "RED"
+   ],
+   [
+    "scripts/mc_f102_averaged_trading.py",
+    "694423ee",
+    "head",
+    "2026-11-07",
+    "RED"
+   ],
+   [
+    "scripts/mc_f12_station.py",
+    "694423ee",
+    "head",
+    "2026-11-07",
+    "RED"
+   ],
+   [
+    "scripts/mc_cl410_series_clock.py",
+    "694423ee",
+    "head",
+    "2026-11-07",
+    "RED"
+   ],
+   [
+    "scripts/mc_cl410_series_clock.py",
+    "decf8787",
+    "base",
+    "2026-11-07",
+    "RED"
+   ],
+   [
+    "scripts/mc_cl410_series_clock.py",
+    "a7c5b7ef",
+    "head",
+    "2026-11-06",
+    "RED"
+   ],
+   [
+    "scripts/mc_cl410_series_clock.py",
+    "aa918a36",
+    "head",
+    "2026-11-06",
+    "RED"
+   ],
+   [
+    "scripts/mc_cl410_series_clock.py",
+    "b3d3bbdf",
+    "head",
+    "2026-11-06",
+    "RED"
+   ],
+   [
+    "scripts/mc_cl410_series_clock.py",
+    "42cb5bba",
+    "base",
+    "2026-11-06",
+    "RED"
+   ],
+   [
+    "scripts/mc_cl410_series_clock.py",
+    "36bc7ec8",
+    "base",
+    "2026-11-06",
+    "RED"
+   ],
+   [
+    "scripts/mc_cl410_series_clock.py",
+    "1bfefe2c",
+    "head",
+    "2026-11-09",
+    "RED"
+   ],
+   [
+    "scripts/mc_f102_averaged_trading.py",
+    "1bfefe2c",
+    "head",
+    "2026-11-09",
+    "RED"
+   ],
+   [
+    "scripts/mc_f12_station.py",
+    "1bfefe2c",
+    "head",
+    "2026-11-09",
+    "RED"
+   ]
+  ]
+ },
+ "_baseline": {
+  "total_h": 203.55,
+  "P0_dup_h": 13.84,
+  "P4a_h": 49.14,
+  "today_h": 140.57
+ }
+}

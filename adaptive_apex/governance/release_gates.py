@@ -254,7 +254,14 @@ def module_graph(root: Path) -> Dict[str, Set[str]]:
 
 
 def gate_index(root: Path) -> Dict[str, Set[str]]:
-    """{scripts/mc_x.py: {module files it reaches, transitively}}."""
+    """{scripts/mc_x.py: {module files it reaches, transitively}}.
+
+    F140 / CL-591 (R-CL591-1, self-resolved): the closure is `gate_closure`'s import closure, which reads
+    `import scripts.x`, `from scripts import x`, `tools.x`, a sibling gate and a relative import as edges;
+    `gate_closure.SELECTION = "legacy"` reverts it to the reader below."""
+    from adaptive_apex.governance import gate_closure as GC
+    if GC.SELECTION == "imports":
+        return GC.gate_indices(root)["imports"]
     graph = module_graph(root)
     idx = {}
     for p in sorted((root / "scripts").glob(GATE_GLOB)):
@@ -270,9 +277,12 @@ def select(changed: Iterable[str], index: Dict[str, Set[str]]) -> dict:
     mods = [c for c in changed if c.endswith(".py") and (
         c.startswith("adaptive_apex/") or (c.startswith("scripts/") and "/" not in c[8:] and not _is_gate(c)))]
     triggers = [m for m in mods if m not in HARNESS]
+    # F140 / CL-591: any changed .py a gate's closure holds selects it (a tool, a sibling gate, a test
+    # helper), not only the listed modules; what is LISTED as ungated stays `triggers`
+    reach = {c for c in changed if c.endswith(".py") and c not in HARNESS} | set(triggers)
     gates: Dict[str, List[str]] = {}
     for g, imported in index.items():
-        why = sorted(set(triggers) & imported)
+        why = sorted(reach & imported)
         if g in changed:
             why = ["(the gate itself changed)"] + why
         if why:
@@ -401,7 +411,9 @@ def read_run(r: dict) -> str:
 def run_gates(release_root: Path, selection: dict, *, python: str, on: str,
               runner: Optional[Callable] = None, timeout: int = TIMEOUT_S, workers: int = WORKERS,
               slots=None, cap: int = BUDGETED_CONCURRENCY,
-              on_result: Optional[Callable[[str, dict], None]] = None) -> dict:
+              on_result: Optional[Callable[[str, dict], None]] = None,
+              guard: Optional[Callable[[str], object]] = None,
+              before: Optional[Callable[[str], Optional[dict]]] = None) -> dict:
     """Run each selected gate INSIDE the release and read the result.
 
     CL-423 (C): a BUDGETED gate runs only while it holds a cross-session slot
@@ -413,7 +425,12 @@ def run_gates(release_root: Path, selection: dict, *, python: str, on: str,
 
     F140 / CL-573: `on_result(gate, result)` is told each result as it is known, so the
     caller can keep it past a kill. It may be called from a worker thread and it never
-    breaks the run."""
+    breaks the run.
+
+    F140 / CL-592 (c): `guard(gate)` is a context manager held around a gate's run (the
+    close passes `gate_verdicts.in_flight`, one run per closure key across sessions), and
+    `before(gate)`, asked inside it, may return a result read from the record, which is
+    then used instead of running: a peer that ran the same bytes meanwhile is believed."""
     run = runner or _default_runner
     if slots is None and runner is None:
         slots = slot_dir()
@@ -444,6 +461,26 @@ def run_gates(release_root: Path, selection: dict, *, python: str, on: str,
         todo.append((g, argv, why))
 
     def one(item):
+        import contextlib as _cl
+        cm = _cl.nullcontext()
+        if guard is not None:
+            try:
+                cm = guard(item[0])
+            except Exception as exc:                    # noqa: BLE001 - a guard never stops a gate
+                print(f"  gate guard: {item[0]} not held ({type(exc).__name__}: {exc})", flush=True)
+        with cm:
+            if before is not None:
+                try:
+                    hit = before(item[0])
+                except Exception:                       # noqa: BLE001 - a record read never stops a gate
+                    hit = None
+                if hit is not None:
+                    print(f"  gate {item[0]}: {hit.get('verdict')} read from the record (same bytes ran meanwhile)",
+                          flush=True)
+                    return item[0], {**hit, "selected_for": item[2]}
+            return _run_one(item)
+
+    def _run_one(item):
         g, argv, why = item
         budget = GATE_BUDGETS_S.get(g, timeout)     # CL-423: the declared budget, else the default
         extra = {}
@@ -570,14 +607,42 @@ def changed_paths(live: Path, base: str, head: str) -> List[str]:
     return [l.strip() for l in out.splitlines() if l.strip()]
 
 
+def _record_writer(live: Path, release_root: Path, commit: str, on: str, python: str,
+                   source: str = "release_gate"):
+    """F140 / CL-592 (c): what the release gate and the nightly promotion run is written to the gate-verdict
+    record with its closure key, as each gate ends. Write-only: these runs never READ the record, so a
+    promotion stays a run on its own commit's bytes (ARCH-06 28.B). Never raises: None when the key cannot be
+    computed, and the run goes on unrecorded, as before."""
+    try:
+        from adaptive_apex.governance import gate_closure as GC
+        from adaptive_apex.governance import gate_verdicts as GV
+        keys = GC.keys_at(commit, live, root=release_root)
+        pid = subprocess.run([python, "-c", "import sys;print('.'.join(map(str,sys.version_info[:3])))"],
+                             capture_output=True, text=True, timeout=60).stdout.strip() or None
+
+        def read_blob(c: str, g: str) -> Optional[bytes]:
+            r = subprocess.run(["git", "-C", str(live), "show", f"{c}:{g}"], capture_output=True,
+                               env=git_env.scrubbed())
+            return r.stdout if r.returncode == 0 else None
+
+        def write_one(gate: str, result: dict) -> None:
+            GV.write(GV.rows_for({gate: result}, commit=commit, on=on, side="head", read_blob=read_blob,
+                                 signal=signal_of, python=pid, keys=keys, source=source))
+        return write_one
+    except Exception as exc:                            # noqa: BLE001 - a record never stops a release gate
+        print(f"  gate record: not kept for this run ({type(exc).__name__}: {exc})", flush=True)
+        return None
+
+
 def gate_release(live: Path, release_root: Path, *, base_commit: Optional[str], head_commit: str,
                  python: str, on: str, runner: Optional[Callable] = None) -> dict:
     """Ruling 1's clause for one candidate. No base (the first release): NONE."""
     if not base_commit:
         return {"status": "NONE", "note": "first release: no previous release to diff against"}
     sel = select(changed_paths(live, base_commit, head_commit), gate_index(release_root))
+    write_one = None if runner is not None else _record_writer(live, release_root, head_commit, on, python)
     with repo_watch.watched("release_gates", live):      # CL-358: report mode
-        res = run_gates(release_root, sel, python=python, on=on, runner=runner)
+        res = run_gates(release_root, sel, python=python, on=on, runner=runner, on_result=write_one)
     lacks = state_missing(release_root, declared_state(release_root))   # CL-424
     return {**reading(sel, res, lacks), "base": base_commit, "head": head_commit,
             "selection": sel, "results": res}
