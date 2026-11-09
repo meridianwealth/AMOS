@@ -1517,7 +1517,7 @@ CLUSTERS = (
     Cluster(
         key="F119-S28-RELEASE-FLOW",
         mechanism="ARCH-06 section 28 v1.7 integration and release flow: the live-ready line and its promotion gate, the session-to-tree binding and the route refusals naming 28.F, the one worktree tool, and the nightly readers that detect what one account cannot prevent",
-        rows=("426", "427", "428", "429", "580", "594", "598"),
+        rows=("426", "427", "428", "429", "580", "594"),
         founded_on=("426", "427", "428", "429"),
         files=("adaptive_apex/governance/promotion.py", "tools/promote.py", "tools/release.py", "adaptive_apex/governance/session_binding.py", "tools/assignments.py", "tools/safe_commit.py", "tools/fold_claim.py", "adaptive_apex/governance/live_root.py", "adaptive_apex/governance/worktrees.py", "tools/worktree.py", "adaptive_apex/health/release_promotion.py"),
         tier=1,
@@ -1697,7 +1697,7 @@ CLUSTERS = (
     Cluster(
         key="F140-CLOSE-COST",
         mechanism="what a hand-off close costs and holds: the session it ties up, the gates it selects, and how often it runs them",
-        rows=("572", "573", "591", "592", "599"),
+        rows=("572", "573", "591", "592", "599", "598"),
         founded_on=("572",),
         files=("tools/handoff_check.py", "adaptive_apex/governance/handoff_check.py", "adaptive_apex/governance/release_gates.py", "adaptive_apex/governance/gate_slots.py", "adaptive_apex/governance/gate_verdicts.py", "adaptive_apex/governance/close_queue.py", "tools/close_queue.py"),
         tier=2,
