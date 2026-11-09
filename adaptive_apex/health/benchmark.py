@@ -1580,6 +1580,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-581": "K00:design",
     # measured: a fresh-seed world fails I1
     "CL-582": "K00:measured",
+    # a close-only hand's carried built_by and a newer hand's own report are
+    # two owners of who built it; the stale carried one wins
+    "CL-583": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
