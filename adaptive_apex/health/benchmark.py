@@ -1688,6 +1688,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-625": "K00:design",
     # a plant whose drawn effect can fall under the gate's own line
     "CL-626": "K05",
+    # git-heavy gates fail under concurrent close load
+    "CL-627": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
