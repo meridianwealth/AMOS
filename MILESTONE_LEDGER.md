@@ -96600,3 +96600,16 @@ LEFTOVERS: a cause filtered by `test_select` names the first selected commit at 
 
 RULINGS: none.
 FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/red_cause.py; adaptive_apex/governance/red_cause_probe.py; tools/handoff_check.py; research/R-CL599-close-results-reach.md (c4e906a5); adaptive_apex/health/benchmark.py; tools/fold_clusters.py; adaptive_apex/governance/id_registry.py; tests/test_one_register.py (a206950b); vault 05-build/open-items.md (119ee0de). Tests: tests/test_f98_store_writes.py, tests/test_cl599_close_results.py, tests/test_cl572_close_queue.py and tests/test_cl539_alert_wording.py 110 passed; closure selection 1865 passed, 1 skipped; register tests 44 passed.
+
+## Addendum 1109 — F140 CL-602 BUILT and FOLDED: a recorded gate row's date has one owner again, so the CL-554 gate's date plant fires (session adaptive-apex-oneclick-prod-6c; 2026-11-10)
+
+F140's own close F140-20261110T010958Z-13 (pinned at cd072c0a) read NOT CLOSED, and its cause labels named one red [OWN]: `scripts/mc_cl554_suite_time.py`, red at head and green at base, turned by 9b48c0b8. prod-21 had seen the same RED with no cause. Reproduced at ce530a9d before changing anything: every invariant held ("11 invariant(s), failing: none"), and plant P4 ("key ignores date") DID NOT FIRE. My CL-592 had given the recorded row's date a second computation (`_key_date`) in `adaptive_apex/governance/gate_verdicts.py` `rows_for`, while `find` reads the date through `key_of`. P4 patches `key_of` alone, so under it the row was still written dated, the date-blind lookup simply missed it, and invariant I6 held for the wrong reason. The gate could no longer detect a date-blind key.
+
+**Built (82135c93).** `rows_for` takes the row's date from `key_of`'s own result, widened only by the closure key's `dated` flag, which is the same value as before for every input, so the date has one owner on both sides. The gate was not changed (R3). P4 reads RED on I6_date_keyed again, and the gate is GREEN. Logged through the door as CL-602, with its row and FIXED cell at vault 5c7d74f1, and folded in the same commit (ratchet 87 to 87 at vault 5c7d74f).
+
+**The rest of that close's labels, read rather than acted on:** [ENV] the F91 gate timeout, which is CL-600, fixed under addendum 1106; [ENV] the nightly smoke, CL-597; [UNKNOWN] six gates red at base and head, each carried with its own fault (CL-510, CL-585, CL-462/562, CL-511, CL-509); [UNKNOWN] `scripts/mc_commit_route.py`, selected by five commits from three sessions, to be watched on the resubmit.
+
+LEFTOVERS: `scripts/mc_commit_route.py` read red on the old pin with no single cause, to be read again on the resubmit — `LIMIT — the resubmit's labels decide it`
+
+RULINGS: none.
+FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/gate_verdicts.py; adaptive_apex/health/benchmark.py; tools/fold_clusters.py; adaptive_apex/governance/id_registry.py; tests/test_one_register.py (82135c93); vault 05-build/open-items.md (5c7d74f1). Tests: tests/test_cl554_suite_time.py, tests/test_cl591_cl592_close_cost.py and tests/test_fold_close_gates.py 86 passed; the closure selection for the gate_verdicts module 978 passed, 0 failed; register tests 44 passed.
