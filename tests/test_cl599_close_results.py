@@ -290,3 +290,27 @@ def test_a_head_worktree_reads_the_pinned_commit_and_is_removed_from_its_recorde
     assert HC.remove_head_worktree(repo, wt) is None
     assert not wt.exists() and not wt.parent.exists()
     assert HC.remove_head_worktree(repo, tmp_path / "elsewhere" / "wt") is None and tmp_path.exists()
+
+
+# ------------------------------------------------------------------ CL-600: the static half only when asked
+def _verify_calls_static(monkeypatch, **kw):
+    from adaptive_apex.governance import assignments as AS
+    from adaptive_apex.governance import handoff_check as HC
+    calls = []
+    monkeypatch.setattr(HC, "_tests_static", lambda *a, **k: calls.append(1) or (None, {}))
+    a = AS.Assignment(cluster="F1-X", session="S", handed_on="2026-11-01", handed_by="t", rows=[], number=1)
+    c = type("C", (), {"rows": [], "files": ["adaptive_apex/governance/red_cause.py"]})()
+    v = HC.verify("F1-X", state={"F1-X": [a]}, clusters={"F1-X": c}, open_rows=set(), known_cl=lambda x: True,
+                  ledger="", head="h", handoff_rows=[], select_f=lambda f, extra=(): ["tests/test_x.py"], **kw)
+    return calls, v
+
+
+def test_cl600_a_board_wide_verify_without_tests_never_runs_the_static_half(monkeypatch):
+    """The F91 gate verifies every cluster this way; the static half made it time out (77.7 s against 2.9 s)."""
+    calls, v = _verify_calls_static(monkeypatch, run_tests=False)
+    assert calls == [] and "NOT RUN" in v["checks"]["T"][1]
+
+
+def test_cl600_twin_the_submit_asks_for_the_static_half_and_gets_it(monkeypatch):
+    calls, _v = _verify_calls_static(monkeypatch, run_tests=False, static_tests=True)
+    assert calls == [1]

@@ -183,7 +183,7 @@ def cmd_submit(a) -> int:
     from adaptive_apex.governance import handoff_check as HC
     live = _live()
     cur = AS.current(a.cluster, state=AS.load())
-    verdict = HC.verify(a.cluster, run_tests=False, run_gates=False) if cur else {}
+    verdict = HC.verify(a.cluster, run_tests=False, run_gates=False, static_tests=True) if cur else {}
     head = HC.head_commit()
     try:
         row = CQ.submit(live / CQ.RECORD_REL, cluster=a.cluster, session=a.session,

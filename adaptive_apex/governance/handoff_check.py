@@ -1628,7 +1628,7 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
            run_tests: bool = True, exists_f=None, open_rows_f=None,
            head_rerun_f=None, claims_f=None, head_text_f=None, work_text_f=None,
            head_run_f=None, run_gates: bool = False, gates_f=None, rows_f=None,
-           gates_at: Optional[str] = None) -> dict:
+           gates_at: Optional[str] = None, static_tests: bool = False) -> dict:
     """The six checks for `cluster`'s CURRENT assignment. Returns
     {passed, missing, checks: {X: (ok, detail)}, session, head, tests}."""
     state = state if state is not None else AS.load(root)
@@ -1713,6 +1713,11 @@ def verify(cluster: str, *, root=None, repo: Path = REPO,
     reds: Dict[str, str] = {}
     if not sel:
         checks["T"] = (False, "no test reaches the cluster's files (an empty selection verifies nothing)")
+    elif not run_tests and not static_tests:
+        # F140 / CL-600: the cheap reading every board-wide reader relies on (the F91 gate verifies all ~95
+        # clusters this way); T's static half costs two git calls per selected test file, 77.7 s against 2.9 s
+        # for one cluster, measured 2026-11-10, so it runs only when a caller asks (`static_tests`)
+        checks["T"] = (False, f"{len(sel)} test file(s) selected, NOT RUN")
     elif not run_tests:
         # F140 / CL-592 (f): what T can see without running a test is read now, so the queue's submit refuses
         # it; otherwise T reads NOT RUN, which the submit leaves out by design
