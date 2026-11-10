@@ -19,15 +19,16 @@ def _split(tmp_path, on):
     return reused
 
 
-def test_by_default_an_undated_green_is_read_the_next_day_as_approved(tmp_path):
-    assert GV.CROSS_DAY_REUSE is True
-    assert "scripts/mc_a.py" in _split(tmp_path, "2026-11-02")
-
-
-def test_with_the_switch_off_no_green_crosses_a_day(tmp_path, monkeypatch):
-    monkeypatch.setattr(GV, "CROSS_DAY_REUSE", False)
+def test_as_ruled_no_green_crosses_a_day(tmp_path):
+    """R-CL604-1, Hussain "yes" (ledger addendum 1113)."""
+    assert GV.CROSS_DAY_REUSE is False
     assert "scripts/mc_a.py" not in _split(tmp_path, "2026-11-02")
     assert "scripts/mc_a.py" in _split(tmp_path, "2026-11-01")          # the same day still reads
+
+
+def test_twin_the_switch_set_back_restores_cross_day_reuse(tmp_path, monkeypatch):
+    monkeypatch.setattr(GV, "CROSS_DAY_REUSE", True)
+    assert "scripts/mc_a.py" in _split(tmp_path, "2026-11-02")
 
 
 def test_the_measurement_sees_a_cross_day_hidden_red_and_honours_the_newest_row():

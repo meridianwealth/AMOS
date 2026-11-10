@@ -1,0 +1,51 @@
+{
+ "heavy_s": 1800.0,
+ "heavy_gates": [
+  "scripts/mc_adopt_under_cooldown.py",
+  "scripts/mc_cl172_retire_option.py",
+  "scripts/mc_cl409_g4_intraday.py",
+  "scripts/mc_cl410_series_clock.py",
+  "scripts/mc_f102_averaged_trading.py",
+  "scripts/mc_f12_station.py",
+  "scripts/mc_hunt_by_shape.py"
+ ],
+ "closes": 19,
+ "closes_with_heavy": 7,
+ "options": {
+  "O0": {
+   "hours": 40.19,
+   "deferred": 0,
+   "deferred_gates": []
+  },
+  "O1": {
+   "hours": 0.0,
+   "deferred": 10,
+   "deferred_gates": [
+    "scripts/mc_cl410_series_clock.py",
+    "scripts/mc_cl410_series_clock.py",
+    "scripts/mc_f102_averaged_trading.py",
+    "scripts/mc_f12_station.py",
+    "scripts/mc_cl410_series_clock.py",
+    "scripts/mc_f12_station.py",
+    "scripts/mc_f102_averaged_trading.py",
+    "scripts/mc_cl410_series_clock.py",
+    "scripts/mc_f102_averaged_trading.py",
+    "scripts/mc_f12_station.py"
+   ]
+  },
+  "O2": {
+   "hours": 25.09,
+   "deferred": 4,
+   "deferred_gates": [
+    "scripts/mc_cl410_series_clock.py",
+    "scripts/mc_cl410_series_clock.py",
+    "scripts/mc_f102_averaged_trading.py",
+    "scripts/mc_f12_station.py"
+   ]
+  }
+ },
+ "o2_saving": 0.3757,
+ "recommendation": "O0",
+ "fails": [],
+ "verdict": "GREEN"
+}

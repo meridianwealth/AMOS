@@ -183,14 +183,26 @@ def test_another_commit_runs_again_and_a_dated_gate_only_reads_its_own_date(rec)
     b.b[("c2", "scripts/mc_a.py")] = b"x=1\n"
     assert not go(commit="c2")[1]
     later = go(on="2026-11-02")
-    assert "scripts/mc_d.py" in later[0]["gates"] and "scripts/mc_a.py" in later[1]
+    # R-CL604-1 (Hussain, ledger addendum 1113): no GREEN crosses a day, so the undated gate runs again too
+    assert "scripts/mc_d.py" in later[0]["gates"] and "scripts/mc_a.py" in later[0]["gates"]
 
 
 def test_a_gate_declaring_live_state_is_never_read(rec):
     assert "scripts/mc_s.py" in rec[1](declared=("scripts/mc_s.py",))[0]["gates"]
 
 
-def test_the_head_is_bounded_tighter_than_the_base(rec):
+def test_as_ruled_no_green_is_read_on_a_later_day_at_either_side(rec):
+    """R-CL604-1, Hussain "yes" (ledger addendum 1113): a GREEN is reused only on the day it was earned."""
+    _b, go, _p = rec
+    assert "scripts/mc_a.py" in go(on="2026-11-01", side="head")[1]
+    assert "scripts/mc_a.py" in go(on="2026-11-02", side="head")[0]["gates"]
+    assert "scripts/mc_a.py" in go(on="2026-11-02", side="base")[0]["gates"]
+
+
+def test_the_head_is_bounded_tighter_than_the_base(rec, monkeypatch):
+    """The age bounds of R-SUITE-TIME section 4, as they read with cross-day reuse set back on (the twin of the
+    ruling above): the head reads two days, the base fourteen."""
+    monkeypatch.setattr(GV, "CROSS_DAY_REUSE", True)
     _b, go, _p = rec
     assert "scripts/mc_a.py" in go(on="2026-11-03", side="head")[1]
     assert "scripts/mc_a.py" in go(on="2026-11-04", side="head")[0]["gates"]

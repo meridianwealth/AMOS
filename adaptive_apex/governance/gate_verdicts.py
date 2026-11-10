@@ -61,12 +61,12 @@ RECORD_REL = "data/governance/gate_verdicts.jsonl"
 #: base's covers closes that share a base over about two weeks, and a stale
 #: GREEN there is checked by attribution before it can pass anything wrongly.
 MAX_AGE_DAYS = {"head": 2, "base": 14}
-#: F140 / CL-604: whether a GREEN may be read on a later day than it was earned. True is the design approved under
-#: R-SUITE-TIME section 4 (cross-day reuse inside MAX_AGE_DAYS), pinned by the CL-554 gate's I6. Replayed on the
-#: record 2026-11-10 through this module's own lookup (`scripts/mc_cl604_cl606_reuse.py`): 7 hidden reds in 493
-#: reuses with True, 2 in 390 with False, at 2.5% more runs. Flipping it re-opens that approved design, so it is
-#: Hussain's to rule; False is the one word that applies it.
-CROSS_DAY_REUSE = True
+#: F140 / CL-604: whether a GREEN may be read on a later day than it was earned. RULED False by Hussain, "yes"
+#: (R-CL604-1, ledger addendum 1113): a gate's GREEN is reused only on the day it was earned. Replayed on the record
+#: 2026-11-10 through this module's own lookup (`scripts/mc_cl604_cl606_reuse.py`): 7 hidden reds in 493 reuses
+#: with cross-day reuse, 2 in 390 without, at 2.5% more runs. True restores the cross-day reuse approved under
+#: R-SUITE-TIME section 4, which that ruling replaced.
+CROSS_DAY_REUSE = False
 GREEN = "GREEN"
 
 

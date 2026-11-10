@@ -17,7 +17,9 @@ PLANTS, each on a small repository built here (no live store is read):
   P1 the closure stops at direct imports
   P2 the verdict key ignores the gate file's digest (the note's B4)
   P3 a RED is read from the record
-  P4 the key ignores the date of a dated gate
+  P4 a GREEN crosses a day (`gate_verdicts.CROSS_DAY_REUSE` set back to True). R-CL604-1 (Hussain, "yes",
+     ledger addendum 1113) replaced the plant "the key ignores the date of a dated gate": with no GREEN crossing a
+     day the date key decides nothing a lookup can see, so that plant could not fire
   P5 a gate declaring live state is read from the record
   P6 the durations collector overwrites a phase instead of summing
   P7 string edges dropped: a test running a script as a child is not selected
@@ -360,7 +362,9 @@ def check_record() -> dict:
         i4 = "scripts/mc_a.py" in reused
         i5 = "scripts/mc_r.py" not in reused
         _t, later = go(on="2026-11-02")
-        i6 = "scripts/mc_d.py" not in later and "scripts/mc_a.py" in later
+        # R-CL604-1 (ledger addendum 1113): no GREEN crosses a day, dated or not. Before it, an undated gate's GREEN
+        # was read the next day (R-SUITE-TIME section 4); this invariant pinned that, and the ruling changed it.
+        i6 = "scripts/mc_d.py" not in later and "scripts/mc_a.py" not in later
         _t, dec = go(declared=("scripts/mc_s.py",))
         i7 = "scripts/mc_s.py" not in dec
         blobs[("c1", "scripts/mc_a.py")] = b"x=2\n"
@@ -407,8 +411,8 @@ def plants() -> dict:
         return hit
     with mock.patch.object(GV, "find", find_any):
         out["P3 any verdict read"] = all_checks()
-    with mock.patch.object(GV, "key_of", lambda g, c, b, f, on, python=None: real_key(g, c, b, (), on, python)):
-        out["P4 key ignores date"] = all_checks()
+    with mock.patch.object(GV, "CROSS_DAY_REUSE", True):
+        out["P4 a GREEN crosses a day"] = all_checks()
     real_split = GV.split
     with mock.patch.object(GV, "split", lambda sel, **k: real_split(sel, **{**k, "declared": ()})):
         out["P5 state gate read"] = all_checks()
@@ -443,7 +447,7 @@ def main() -> int:
     bad = [k for k, v in healthy.items() if not v]
     print(f"CL-554 gate: {len(healthy)} invariant(s), failing: {bad or 'none'}")
     want_red = {"P1 closure direct only": "I1_transitive", "P2 key ignores digest": "I8_digest_keyed",
-                "P3 any verdict read": "I5_red_never", "P4 key ignores date": "I6_date_keyed",
+                "P3 any verdict read": "I5_red_never", "P4 a GREEN crosses a day": "I6_date_keyed",
                 "P5 state gate read": "I7_state_never", "P6 durations overwrite": "I11_interleaved_sum",
                 "P7 string edges dropped": "I2_string"}
     unfired = []
