@@ -1179,7 +1179,21 @@ def surface() -> tuple:
 #: resolution's bound in `runtime/sizing.py`. The line search's three hits are an import, a persisted
 #: session snapshot and a derived version identity. No decline claims the estate lacks a dated venue
 #: reference. The module only refreshes the snapshot the identity gate already read. No decline changes.
-VERIFIED_ON = "2026-11-04"
+#: ~~VERIFIED_ON = "2026-11-04"~~ (struck 2026-11-10 by the note below)
+#:
+#: **2026-11-10 — `runtime/bar_scheduler.py` and `runtime/publication_lag.py` arrived (F131 / CL-521,
+#: session prod-a1, commit f131a93e). HARVEST NIL, re-read:** `classify` over both harnesses' BUILDERS
+#: returns 6 non-RUN scenarios; the last note's AST read found 30, and the gap is still not reconciled,
+#: so every line of both harness files (struck text excluded) was also searched by word for a schedule,
+#: a cadence, a publication or publish, a heartbeat, a poll, a tick, a bar close, hourly, a retry, a lag,
+#: latency and a delay, and each decline-bearing hit was read in context. The only declines on these
+#: subjects are D4-1 and D4-3 (latency, `apex_harness_m11`): both are ORDER-GATED, their oracles opening
+#: on `order_size_gbp <= 0` (#54), and neither module places or sizes an order. H2-3's "the feed's own
+#: observed cadence" is a scored continuity check, not a decline. The 'schedule' hits are cost
+#: schedules; the 'tick' hits are the harness's own record clock. Both modules are pure: they say WHEN
+#: a held strategy's bar work is due and how late a source publishes; no scenario module or
+#: `runtime/pipeline.py` imports either. No decline changes.
+VERIFIED_ON = "2026-11-10"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -1352,6 +1366,7 @@ VERIFIED_SURFACE = (
     "runtime/ambiguity.py",
     "runtime/approval_ledger.py",
     "runtime/attribution.py",
+    "runtime/bar_scheduler.py",  # arrived 2026-11-10 (F131), harvest NIL: D4-1/D4-3 need an ORDER
     "runtime/book_monitor.py",
     "runtime/call_store.py",
     "runtime/candidate_values.py",
@@ -1411,6 +1426,7 @@ VERIFIED_SURFACE = (
     "runtime/prediction_ledger.py",
     "runtime/price_reconciliation.py",
     "runtime/process_identity.py",  # arrived 2026-10-13 (F69), harvest NIL: A5-3 is a duplicate RECORD, not a process
+    "runtime/publication_lag.py",  # arrived 2026-11-10 (F131), harvest NIL: a source's lag, no decline turns on it
     "runtime/rebalance.py",
     "runtime/reconcile.py",
     "runtime/reconcile_ledger.py",     # arrived 2026-09-30, harvest NIL (a record, not a capability)
