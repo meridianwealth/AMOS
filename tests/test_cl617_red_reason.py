@@ -59,3 +59,15 @@ def test_reds_without_a_reason_list_read_as_none():
     """A caller's own stub (tests_f) returns a plain list: no reasons, no error."""
     assert HC.red_reasons(["t.py::a"]) == {}
     assert HC.red_reasons(None) == {}
+
+
+def test_a_long_node_id_still_carries_its_reason(tmp_path):
+    """Found by running: close F148-20261110T174311Z-26 printed no reason for
+    six reds. pytest drops a short-summary line's "- <reason>" when the node id
+    alone fills the terminal width, and a piped run is 80 columns wide; every
+    R-24 node id there is longer than that."""
+    name = "test_" + "a_name_long_enough_to_fill_a_piped_terminal_line_" * 2
+    d = _scratch(tmp_path, f"def {name}():\n    assert 0, {MARK!r}\n")
+    ok, _tail, failed = HC.run_pytest(["test_probe.py"], d)
+    assert not ok and len(failed[0]) > 80
+    assert MARK in HC.red_reasons(failed)[failed[0]]

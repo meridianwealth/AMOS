@@ -259,7 +259,11 @@ def run_pytest(tests: Sequence[str], repo: Path = REPO,
                         *(par or []), *tests], cwd=str(repo), capture_output=True, text=True,
                        # CL-358: never a repository-locating git variable,
                        # inherited or given (the run is in a live worktree)
-                       encoding="utf-8", errors="replace", env=git_env.scrubbed(env))
+                       encoding="utf-8", errors="replace",
+                       # F140 / CL-628: pytest drops a short-summary line's "- <reason>" when
+                       # the node id alone fills the terminal; piped it is 80 columns wide,
+                       # so a long node id lost CL-617's reason. Wide enough for any node id.
+                       env=git_env.scrubbed(env, COLUMNS=str(PYTEST_COLUMNS)))
 
     def real(nid: str) -> str:
         for tmp, to in (rename or {}).items():
@@ -311,6 +315,10 @@ def red_reasons(failed) -> Dict[str, str]:
 #: exception's type and its first clause (a TimeoutExpired's command and
 #: seconds) while five reds stay readable on one BAD line.
 REASON_CHARS = 240
+#: F140 / CL-628, chosen a priori: a terminal width no node id in this estate
+#: reaches (the longest measured close red is under 200 characters), so pytest
+#: always has room to print a red's reason after its node id
+PYTEST_COLUMNS = 1000
 
 
 #: a pytest summary line: what a run that ENDED prints last
