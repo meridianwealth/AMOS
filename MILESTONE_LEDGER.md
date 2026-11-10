@@ -96554,3 +96554,34 @@ LEFTOVERS: none
 
 RULINGS: none.
 FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/handoff_check.py; tools/close_queue.py; tests/test_cl599_close_results.py (c169f6ae); adaptive_apex/health/benchmark.py; tools/fold_clusters.py (929e33d6); adaptive_apex/governance/id_registry.py; tests/test_one_register.py (7d854605); vault 05-build/open-items.md (62cfcbf1, c6ce57a2). Tests: tests/test_cl599_close_results.py, tests/test_cl572_close_queue.py and tests/test_f91_session_accountability.py 178 passed (2 added); register tests 44 passed.
+
+## Addendum 1107 — F118 gate clearing, this hand: three gates fixed, eleven tests declared live, ten faults logged, the first carried set seeded; no promotion yet, because the 2026-11-10 dry-run's hermetic lane read INCOMPLETE and eight newly selected gates failed under load (session adaptive-apex-oneclick-prod-21, worktree s/adaptive-apex-oneclick-prod-21; 2026-11-09 to 2026-11-10)
+
+**How it arose.** amos-assistant handed F118-RELEASE-GATE-CLEARING on Hussain's word ("give it to prod-21"). Every nightly promotion since 2026-11-06 failed; the newest attempt, at 694423ee, failed on 18 gates and 18 tests not carried by name. The loops still run r20261028-c10a975.
+
+**The gap, named (R3).** No commit is live-ready because (a) some reds were real defects, (b) some tests read live stores in a lane that has none, and (c) the first carried set had never been seeded, so every known failure counted against the promotion.
+
+**What changed.**
+- 117b3378: CL-589 FIXED — `adaptive_apex/research/creation_completeness.py` `_TIME_OR_TARGET_EXIT` reads "after trading day N" as a time exit (F89, d4e94a4b, worded seasonality's E10 so). `scripts/mc_f88_creation_form.py` went from RED on 6 of 20 seeds to GREEN on 20 of 20. CL-590 FIXED — `tools/release.py` `main` guards the CL-535 stdout reconfigure; a captured stdout crashed `scripts/mc_f109_adopt_authority.py`. `tests/test_f118_release_stdout.py`: the plant (HEAD's code) raises AttributeError, the twin stays line-buffered, 3 of 3. CL-579 — `scripts/mc_f04_shape_map.py` I4 reads the sub-day family's ruled bound from `config/intraday_scope.yaml` (R-CL517-1) independently. `tests/live_state_tests.json` declares 11 nodes that read live stores (F132 x10, F142 x1), on amos-assistant's word.
+- Measured in a hermetic estate-copy export of 117b3378 with history carried: mc_f04 GREEN 8 of 8 and its universe_wide plant RED; mc_f88 GREEN; mc_f109 GREEN 5 of 5.
+- 328c4d59 and 0c991845: `config/promotion_carried.json` seeded for the FIRST promotion — 32 entries, each by name with an OPEN fault id, `carried_problems` none. Shrink-only from the first promotion (28.B).
+- Vault 73a9c8b: register row L98's Item cell trimmed to the one-line limit, on amos-assistant's word, with a dated note in its Status cell naming F142 and addendum 1100 as the source; meaning unchanged.
+- Faults logged through the door (vault 73a9c8b, e7f80f1): CL-584 (F12, prod-2f: a release carrying cee38277 makes the live creation station raise on nr7_close cells, so adoption past it waits for the fix or for nr7_close to leave the hunt), CL-585 (mc_cl394, live-ledger drift), CL-586 (mc_f93, live T2 book against a pinned date), CL-587 (four sealed live-lane tests assume the live tree), CL-588 (F123: mc_cl490's J1 is a point bar on 200 worlds; RULING, raised by amos-assistant), CL-589, CL-590, CL-595 (F132, prod-8a: the F132 gate needs live data and git history, so it fits no sealed lane), CL-596 (test_import_closure counts the sealed lane's injected guard), CL-597 (the nightly smoke times out under promotion load).
+
+**The dry-runs.** 328c4d59 (2026-11-09, record f0fde98ba4259370): every failing gate was carried; 12 tests were not, and they became CL-595 to CL-597. **That run started 24 real paid ask-plant `claude -p` runs**, each capped at USD 1.00, because the promotion's export ran with the normal PATH. prod-8a fixed it as CL-593 (6540ec45, addendum 1104). From then on every run of mine put a logging fake claude first on PATH, and it logged 0 launches. 9bc9a793 (2026-11-10, record 653144ef5c9e0495, after prod-6c's wider gate selection in 9b48c0b8): FAIL. The hermetic lane read INCOMPLETE (no junit written), and 8 newly selected gates failed without a carried entry. Six of the eight TIMED OUT on gates that ran well inside budget the night before (mc_git_promotion GREEN in 296 s on 2026-11-09), so load is the measured cause, not the code. Two are RED: `scripts/mc_cl554_suite_time.py` (replay "nightly events 0") and `scripts/mc_f06_trial_slots.py` ("RED: 17 checks"); neither cause is located yet.
+
+**Findings.** A worktree carries no live store, so a gate that samples the live cache (mc_f04 samples 60 files of `data/cache`) cannot run in a worktree at all. Such a gate is measured only in an estate-copy export. The fake claude cannot reach a promotion started from another shell, because the promotion's children inherit the launching process's PATH.
+
+**Claim.** Taken with `--no-ruling-check`: the cluster is ruling-blocked by CL-565 (mc_cl404 H1), which this hand carries and does not touch.
+
+**Tests.** Closure set (hermetic lane) for 117b3378: 12,000 collected, 11,967 passed, 2 failed (r24 = CL-322; L98, since trimmed), 31 skipped. `tests/test_register_schema_conformance.py` and `tests/test_one_register.py` after the trim: 26 collected, 26 passed.
+
+LEFTOVERS: mc_cl554_suite_time RED on the widened selection, cause not located — `LIMIT — context full; handed to amos-assistant with the record's tail, to be logged through the door by the next session`
+LEFTOVERS: mc_f06_trial_slots RED on the widened selection, cause not located — `LIMIT — context full; handed to amos-assistant with the record's tail, to be logged through the door by the next session`
+LEFTOVERS: six gates and the hermetic lane timed out under load on the 2026-11-10 dry-run — `CL-597`
+LEFTOVERS: the nr7_close station refusal on any release carrying cee38277 — `CL-584`
+LEFTOVERS: mc_cl490's J1 point bar — `RULING CL-588`
+LEFTOVERS: the F132 gate fits no sealed lane — `CL-595`
+
+RULINGS: none asked by this hand; CL-588 is raised to Hussain by amos-assistant; none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/research/creation_completeness.py, tools/release.py, tests/test_f118_release_stdout.py, scripts/mc_f04_shape_map.py, tests/live_state_tests.json, adaptive_apex/health/benchmark.py, tools/fold_clusters.py (117b3378); config/promotion_carried.json (328c4d59, 0c991845); vault 05-build/open-items.md (73a9c8b, e7f80f1).
