@@ -4,6 +4,12 @@ r"""Submit a hand-off close and be free: it runs detached, and its result waits 
     py -3.14 tools/close_queue.py status [--session ID]                            # what is waiting, running, done
     py -3.14 tools/close_queue.py report [--ack --by NAME]                         # finished, not yet relayed
     py -3.14 tools/close_queue.py cancel JOB --by NAME --why TEXT                  # a queued close only
+    py -3.14 tools/close_queue.py wait --by NAME                                   # block until one finishes
+
+`wait` (F140 / CL-599) is the finish notice: it blocks, costing nothing, until a finished close no waiter has been
+woken for exists, prints its report, records `noticed` and exits. The assistant runs it in the background and is
+woken when it exits; `report --ack` still records the relay. Each close runs in a CLEAN worktree at its pinned
+commit (`handoff_check.HeadWorktree`), never in the shared tree, which a worktree landing can leave behind HEAD.
 
 `submit` runs the cheap checks now and refuses if they already fail, so a session fixes that while it
 still has its context; otherwise it records the close against the current commit and returns at once,
@@ -31,6 +37,9 @@ if str(REPO) not in sys.path:                                  # pragma: no cove
 from adaptive_apex.governance import close_queue as CQ          # noqa: E402
 
 POLL_S = 20.0
+#: How often `wait` reads the record. A priori: a close runs an hour or more, so a minute's lag is nothing, and a
+#: read costs no tokens because the waiting process is not a model.
+WAIT_POLL_S = 60.0
 
 
 def _now() -> str:
@@ -95,6 +104,28 @@ def ensure_runner(live: Path | None = None) -> bool:
     return True
 
 
+def clean_tree(commit: str):
+    """A clean worktree of the repository at `commit`, reaching the live stores as a release does
+    (`handoff_check.HeadWorktree`), left open for the close's life; its path, or None."""
+    from adaptive_apex.governance import handoff_check as HC
+    try:
+        wt = HC.HeadWorktree(REPO, commit).__enter__()
+    except Exception:                                           # noqa: BLE001 - recorded as DIED by the caller
+        return None
+    return str(wt) if wt is not None else None
+
+
+def drop_tree(job: CQ.Job) -> None:
+    """Remove a settled close's clean worktree from its RECORDED path: junctions first, never forced over one."""
+    from adaptive_apex.governance import handoff_check as HC
+    try:
+        left = HC.remove_head_worktree(REPO, Path(job.tree))
+        if left is not None:
+            print(f"{job.id}: its clean worktree {left} still holds a junction; left in place")
+    except Exception as exc:                                    # noqa: BLE001 - the verdict is already recorded
+        print(f"{job.id}: its clean worktree was not removed ({type(exc).__name__}: {exc})")
+
+
 def run_runner(live: Path | None = None, poll: float = POLL_S, argv_for=None) -> int:
     """The runner: holds the lock, runs closes up to the cap, and exits when none is left."""
     live = live or _live()
@@ -109,15 +140,22 @@ def run_runner(live: Path | None = None, poll: float = POLL_S, argv_for=None) ->
 
     def start(job: CQ.Job) -> dict:
         out = runs / f"{job.id}-run{job.attempts + 1}.txt"
+        tree = None if argv_for else clean_tree(job.at_head or "HEAD")
+        if not argv_for and tree is None:
+            # never fall back to the shared tree: that is the reading this replaces. The row reads DIED and retries.
+            with open(out, "ab") as sink:
+                sink.write(f"a clean worktree at {job.at_head or 'HEAD'} could not be made\n".encode("utf-8"))
+            return {"pid": None, "create_time": None, "output": str(out), "tree": None}
+        where = Path(tree) if tree else REPO
         argv = (argv_for(job) if argv_for else
-                [sys.executable, "-u", str(REPO / "tools" / "handoff_check.py"), job.cluster, "--close",
+                [sys.executable, "-u", str(where / "tools" / "handoff_check.py"), job.cluster, "--close",
                  "--session", job.session] + (["--gates-at", job.at_head] if job.at_head else []))
         with open(out, "ab") as sink:
-            child = subprocess.Popen(argv, cwd=str(REPO), stdin=subprocess.DEVNULL, stdout=sink,
+            child = subprocess.Popen(argv, cwd=str(where), stdin=subprocess.DEVNULL, stdout=sink,
                                      stderr=subprocess.STDOUT,
                                      env={**os.environ, "PYTHONUTF8": "1", CQ.RUNNER_ENV: job.id})
         children[child.pid] = child
-        return {"pid": child.pid, "create_time": _create_time(child.pid), "output": str(out)}
+        return {"pid": child.pid, "create_time": _create_time(child.pid), "output": str(out), "tree": tree}
 
     def alive(job: CQ.Job) -> bool:
         child = children.get(job.pid)
@@ -133,7 +171,7 @@ def run_runner(live: Path | None = None, poll: float = POLL_S, argv_for=None) ->
             return ""
 
     try:
-        while CQ.tick(path, alive=alive, start=start, read_output=read_output, now=_now):
+        while CQ.tick(path, alive=alive, start=start, read_output=read_output, now=_now, cleanup=drop_tree):
             time.sleep(poll)
     finally:
         fh.close()
@@ -175,13 +213,28 @@ def cmd_status(a) -> int:
     return 0
 
 
+def peer_drafts(live: Path, job: CQ.Job) -> list:
+    """Write the exact-node fault draft each PEER red owes beside the close's output, and return the lines that
+    name them. A draft is for a session to complete through the door; nothing is logged here."""
+    import json
+    from adaptive_apex.governance import red_cause as RC
+    out = []
+    for n, c in enumerate(x for x in job.causes if x.get("label") == RC.PEER):
+        p = live / CQ.RUNS_REL / f"{job.id}-peer{n + 1}.json"
+        if not p.exists():
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(json.dumps(RC.peer_draft(c, closer_cluster=job.cluster), indent=1), encoding="utf-8")
+        out.append(f"  PEER draft for {c.get('red')}: py -3.14 tools/log_fault.py --draft {p}  (fill each <decide>)")
+    return out
+
+
 def cmd_report(a) -> int:
     live = _live()
     ensure_runner(live)
     path = live / CQ.RECORD_REL
     done = [j for j in CQ.fold(CQ.read(path)).values() if j.state == CQ.DONE and not j.reported]
     for j in done:
-        print("\n".join(CQ.report_lines(j)))
+        print("\n".join(CQ.report_lines(j) + peer_drafts(live, j)))
         if a.ack:
             if not a.by:
                 print("REFUSED: --ack needs --by")
@@ -190,6 +243,41 @@ def cmd_report(a) -> int:
     if not done:
         print("no finished close waits to be relayed")
     return 0
+
+
+def cmd_wait(a, poll: float = WAIT_POLL_S, max_polls=None) -> int:
+    """Block until a finished close no waiter was woken for exists; print its report, record `noticed`, exit 0.
+    Exit 1 when another waiter holds the lock (one is enough), 3 when `max_polls` ran out (tests only)."""
+    from adaptive_apex.governance.locked_append import _lock
+    live = _live()
+    lp = live / CQ.WAITER_LOCK_REL
+    lp.parent.mkdir(parents=True, exist_ok=True)
+    fh = open(lp, "a+b")
+    try:
+        _lock(fh)
+    except OSError:
+        fh.close()
+        print("a waiter is already armed; its exit wakes whoever started it")
+        return 1
+    try:
+        path = live / CQ.RECORD_REL
+        n = 0
+        while True:
+            ensure_runner(live)
+            ready = CQ.unnoticed(CQ.fold(CQ.read(path)))
+            if ready:
+                for j in ready:
+                    print("\n".join(CQ.report_lines(j) + peer_drafts(live, j)))
+                    CQ.write(path, {"event": "noticed", "id": j.id, "by": a.by, "t": _now()})
+                print("RELAY these, then record it: py -3.14 tools/close_queue.py report --ack --by " + a.by
+                      + "  (and re-arm: py -3.14 tools/close_queue.py wait --by " + a.by + ")")
+                return 0
+            n += 1
+            if max_polls is not None and n >= max_polls:
+                return 3
+            time.sleep(poll)
+    finally:
+        fh.close()
 
 
 def cmd_cancel(a) -> int:
@@ -221,11 +309,13 @@ def main(argv=None) -> int:
     c.add_argument("job")
     c.add_argument("--by", required=True)
     c.add_argument("--why", required=True)
+    w = sub.add_parser("wait", help="block until a close finishes; run it in the background")
+    w.add_argument("--by", required=True)
     sub.add_parser("run", help="the detached runner; a command starts it, not a person")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
     return {"submit": cmd_submit, "status": cmd_status, "report": cmd_report, "cancel": cmd_cancel,
-            "run": lambda _a: run_runner()}[a.cmd](a)
+            "wait": cmd_wait, "run": lambda _a: run_runner()}[a.cmd](a)
 
 
 if __name__ == "__main__":

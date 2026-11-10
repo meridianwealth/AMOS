@@ -360,6 +360,10 @@ def claims_state(repo: Path = REPO):
     return FC.fold(FC.load(str(repo / FC.LEDGER_REL)))
 
 
+#: The temp-folder prefix of every `HeadWorktree`; `remove_head_worktree` deletes no other folder.
+HEAD_TREE_PREFIX = "handoff_head_"
+
+
 class HeadWorktree:
     """Addendum 6: a throwaway worktree of HEAD that reaches the LIVE stores
     the way a release does (CL-244): every path but `release.JUNCTIONS` is
@@ -368,15 +372,16 @@ class HeadWorktree:
     once no junction remains; a junction that will not go leaves the worktree
     in place, named in `left`, and is never force-removed over."""
 
-    def __init__(self, repo: Path = REPO):
-        self.repo, self.path, self.left = Path(repo), None, None
+    def __init__(self, repo: Path = REPO, commit: str = "HEAD"):
+        # F140 / CL-599: any commit, so the close queue can run a close at its PINNED commit
+        self.repo, self.commit, self.path, self.left = Path(repo), commit, None, None
 
     def __enter__(self) -> Optional[Path]:
         import tempfile
         from adaptive_apex.governance import release as RL
-        self._td = Path(tempfile.mkdtemp(prefix="handoff_head_"))
+        self._td = Path(tempfile.mkdtemp(prefix=HEAD_TREE_PREFIX))
         wt = self._td / "wt"
-        if git("worktree", "add", "--detach", "--no-checkout", str(wt), "HEAD",
+        if git("worktree", "add", "--detach", "--no-checkout", str(wt), self.commit,
                repo=self.repo).returncode != 0:
             return None
         self.path = wt
@@ -396,23 +401,34 @@ class HeadWorktree:
         return wt
 
     def __exit__(self, *exc) -> None:
-        import shutil
-        from adaptive_apex.governance import release as RL
-        wt = self.path
-        if wt is not None:
-            for j in RL.JUNCTIONS:
-                link = wt / j
-                try:
-                    if RL._is_junction(link):
-                        RL.remove_junction(link)
-                except Exception:                              # noqa: BLE001
-                    pass
-            if any(RL._is_junction(wt / j) for j in RL.JUNCTIONS):
-                self.left = wt                                 # never force over a junction
-                return
-            git("worktree", "remove", "--force", str(wt), repo=self.repo)
-        git("worktree", "prune", repo=self.repo)
-        shutil.rmtree(self._td, ignore_errors=True)
+        self.left = remove_head_worktree(self.repo, self.path, self._td)
+
+
+def remove_head_worktree(repo: Path, wt: Optional[Path], td: Optional[Path] = None) -> Optional[Path]:
+    """`HeadWorktree`'s cleanup, callable from a RECORDED path (F140 / CL-599: the close
+    queue's runner may die between a close's start and its end). Each junction goes FIRST
+    (the link only); the worktree goes only once none remains. Returns the worktree when a
+    junction would not go (left in place, never forced over), else None."""
+    import shutil
+    from adaptive_apex.governance import release as RL
+    repo = Path(repo)
+    wt = Path(wt) if wt is not None else None
+    td = Path(td) if td is not None else (wt.parent if wt is not None else None)
+    if wt is not None:
+        for j in RL.JUNCTIONS:
+            link = wt / j
+            try:
+                if RL._is_junction(link):
+                    RL.remove_junction(link)
+            except Exception:                              # noqa: BLE001
+                pass
+        if any(RL._is_junction(wt / j) for j in RL.JUNCTIONS):
+            return wt                                      # never force over a junction
+        git("worktree", "remove", "--force", str(wt), repo=repo)
+    git("worktree", "prune", repo=repo)
+    if td is not None and td.name.startswith(HEAD_TREE_PREFIX):   # only a folder this class made
+        shutil.rmtree(td, ignore_errors=True)
+    return None
 
 
 def _gate_vault():

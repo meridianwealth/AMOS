@@ -143,6 +143,13 @@ def _assignment(c):
             "Yours: the assistant session raises it with you if it needs a decision.")
 
 
+def _close_result(c):
+    return (f"A finished close did not close and no one has passed it on: {c.source_id}.",
+            "That build stays open until its owner sees why. Whether the cause is the owner's own work, "
+            "another session's or the machine is in the result.",
+            "Yours: ask the assistant session to pass it on. There is nothing to do from your phone.")
+
+
 #: The start of a candidate's key -> how it reads. Longest match wins.
 def _convention(c):
     return (f"The yearly check on a rule family's default setting found a better one: {c.lines[0]}",
@@ -157,7 +164,7 @@ WORDED: Dict[str, Callable] = {
     "cost:REGISTER:": _register, "cost:": _cost, "fidelity:": _fidelity, "stale:": _stale,
     "addendum:": _ruling, "executor_fault:": _executor, "register_shape:": _register_shape,
     "receipt_chain:": _chain, "assignment:": _assignment,
-    "convention_proposal:": _convention,
+    "convention_proposal:": _convention, "close_result:": _close_result,
 }
 
 

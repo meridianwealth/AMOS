@@ -673,6 +673,47 @@ def convention_proposals(root: str) -> Tuple[List[Candidate], List[str]]:
     return out, []
 
 
+#: F140 / CL-599: how long a finished NOT CLOSED or DIED close may wait unrelayed before it pages. A priori: the
+#: finish notice wakes an armed assistant within a minute, so an hour unrelayed means no waiter was armed; the
+#: record of 2026-11-06..09 had results waiting 2 h to 67 h.
+CLOSE_UNRELAYED_PAGE_S = 3600
+
+
+def _iso_epoch(t: str) -> Optional[float]:
+    import datetime as _dt
+    try:
+        return _dt.datetime.strptime(str(t), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=_dt.timezone.utc).timestamp()
+    except (TypeError, ValueError):
+        return None
+
+
+def close_results(root: str, *, now: float) -> Tuple[List[Candidate], List[str]]:
+    """F140 / CL-599: one P1 per finished close that did NOT close (NOT_CLOSED or DIED) and that nobody has relayed
+    `CLOSE_UNRELAYED_PAGE_S` after it finished. It is the backstop to the finish notice, not the route: a close
+    the assistant relayed (`report --ack`) leaves the list. A CLOSED one is a digest line, never a page."""
+    from adaptive_apex.governance import close_queue as CQ
+    source = CQ.RECORD_REL
+    try:
+        jobs = CQ.fold(CQ.read(os.path.join(root, source)))
+    except Exception as exc:                            # noqa: BLE001
+        return [], [f"{source} unreadable: {type(exc).__name__}"]
+    out = []
+    for j in jobs.values():
+        if j.state != CQ.DONE or j.reported or j.outcome not in (CQ.NOT_CLOSED, CQ.DIED):
+            continue
+        t = _iso_epoch(j.finished)
+        if t is None or now - t < CLOSE_UNRELAYED_PAGE_S:
+            continue
+        labels = Counter(str(c.get("label")) for c in j.causes)
+        out.append(Candidate(P1, f"close_result:{j.id}", j.cluster, f"CLOSE {j.outcome}, UNRELAYED",
+                             (f"{j.cluster} ({j.session}) finished {j.outcome} at {j.finished}",
+                              "causes: " + (", ".join(f"{k} {v}" for k, v in sorted(labels.items()))
+                                            if labels else "none recorded"),
+                              f"relay: tools/close_queue.py report"),
+                             source, 50))
+    return out, []
+
+
 def evaluate(root: str = ".", *, now: float, day: str,
              daemon_alive: Optional[Dict[str, bool]] = None) -> Tuple[List[Candidate], List[str]]:
     """Every P0/P1 candidate on the record right now, plus the diagnostics —
@@ -695,7 +736,7 @@ def evaluate(root: str = ".", *, now: float, day: str,
                  stale_traded_series(root, day=day), ruling_raised(root),
                  executor_faults(root, now=now), register_shape(root),
                  assignment_conditions(root), receipt_chain(root),
-                 convention_proposals(root)):
+                 convention_proposals(root), close_results(root, now=now)):
         cands.extend(c); diags.extend(d)
     seen = set(); out = []
     for c in cands:                      # one candidate per key, first wins
@@ -833,6 +874,17 @@ def digest(root: str = ".", *, day: str, daemon_alive: Optional[Dict[str, bool]]
         lines.append(f"assignments{tag} ({asg.get('run_on')}): "
                      + ("; ".join(f"{s}: {', '.join(v)}" for s, v in sorted(by.items()))
                         if by else f"{len(asg.get('checked') or [])} assigned, no condition"))
+    # F140 / CL-599: closes that finished CLOSED and are not yet relayed are a digest line, never a page
+    try:
+        from adaptive_apex.governance import close_queue as _CQ
+        _jobs = _CQ.fold(_CQ.read(os.path.join(root, _CQ.RECORD_REL))).values()
+        _closed = [j.cluster for j in _jobs if j.state == _CQ.DONE and not j.reported and j.outcome == _CQ.CLOSED]
+        _open = [j.cluster for j in _jobs if j.state in _CQ.ACTIVE]
+        if _closed or _open:
+            lines.append("closes: " + (f"CLOSED, not yet relayed: {', '.join(_closed)}" if _closed else "none closed unrelayed")
+                         + (f"; queued or running: {', '.join(_open)}" if _open else ""))
+    except Exception as e:                                  # noqa: BLE001
+        lines.append(f"closes: UNREAD ({e!r})"[:200])
     if candidates is not None:
         p0 = sum(1 for c in candidates if c.tier == P0); p1 = sum(1 for c in candidates if c.tier == P1)
         lines.append(f"open conditions: {p0} P0, {p1} P1")

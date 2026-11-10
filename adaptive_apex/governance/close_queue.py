@@ -22,9 +22,17 @@ in its output DIED and goes back to the queue, at most `MAX_ATTEMPTS` runs in al
 as DIED rather than retried for ever. Its finished gates are kept by `gate_verdicts`, so a retry on the same
 pinned commit does not run them again.
 
-**LIMITS.** A close started by hand is not on this record and takes gate slots beside it. Nothing wakes a
-reader when a close ends: the assistant reads `report`, and a session sees its own at its next start.
-Nothing restarts the runner after a machine stop until someone runs a command of the tool.
+WHAT A FINISH REACHES (F140 / CL-599). A `noticed` row is written by `tools/close_queue.py wait`, the finish
+notice: a process, not a model, that blocks until a finished close no waiter was woken for exists, prints its
+report and exits, so the assistant running it in the background is woken at no idle cost. `reported` is still the
+relay. A finished close unrelayed for long enough pages through the alerts layer (`alerts/rules.py`
+`close_results`), which is the backstop when no waiter is armed. Every red in a `finished` row carries its
+`causes` (`red_cause.py`: OWN, PEER, ENV or UNKNOWN), read from the close's own RED CAUSE lines; a cause never
+changes a verdict. A close runs in a clean worktree at its pinned commit, and the started row names it (`tree`)
+so a runner that died can still remove it.
+
+**LIMITS.** A close started by hand is not on this record and takes gate slots beside it. Nothing restarts the
+runner after a machine stop until someone runs a command of the tool, and `wait` is one such command.
 """
 from __future__ import annotations
 
@@ -56,6 +64,54 @@ ROUTE_LINE = ("TO CLOSE A CLUSTER: last, after the addendum and the hand-off rep
               "`py -3.14 tools/close_queue.py submit <cluster> --session <name>`. It returns at once, and the session may clear.")
 #: The runner sets this for its closes, so only a close started by hand is told about the queue.
 RUNNER_ENV = "AMOS_CLOSE_QUEUE_JOB"
+#: F140 / CL-599: the finish notice's lock; a `wait` holds it while it waits, so the hook can say whether one is armed.
+WAITER_LOCK_REL = "data/governance/close_queue.waiter.lock"
+#: The session that relays close results (CLAUDE.md, the 2026-10-15 correction: started as `claude -n amos-assistant`).
+ASSISTANT_SESSION = "amos-assistant"
+#: F140 / CL-599, Hussain 2026-11-09: "when i close all th tabs and launch nw sessions they should know about this".
+#: The ONE wording of the route an engineering session follows, printed by the session-start hook and named by
+#: FIX_DRILL.md, so a new session learns it from the system and no brief or copy can drift. Clauses, not commands.
+#: Kept short on purpose: the hook's 10,000-character budget drops section 28 clauses first, and before these lines
+#: every clause fit (measured 2026-11-10: 9,582 characters). Where a session works and lands is 28.F, printed there.
+ENGINEERING_ROUTE = (
+    ROUTE_LINE,
+    "WHAT COMES BACK: the assistant is woken when your close finishes and relays it. Each red carries a cause: "
+    "OWN is yours to fix; PEER (named, with a drafted fault row), ENV and UNKNOWN are not. No cause changes a verdict.",
+    "CLAUDE IN TESTS: a real `claude -p` is refused in code under pytest or AMOS_NO_LIVE_CLAUDE (CL-593); no shim is needed.",
+)
+
+
+def waiter_alive(live) -> bool:
+    """Whether a `tools/close_queue.py wait` holds the waiter lock right now. A lock this process can take is
+    released at once, so reading it never arms or disarms anything."""
+    from adaptive_apex.governance.locked_append import _lock
+    p = Path(live) / WAITER_LOCK_REL
+    if not p.exists():
+        return False
+    try:
+        fh = open(p, "a+b")
+    except OSError:
+        return True
+    try:
+        _lock(fh)
+    except OSError:
+        return True
+    finally:
+        fh.close()
+    return False
+
+
+def route_lines(session: Optional[str], live) -> List[str]:
+    """What the session-start hook prints about the close route for `session`."""
+    if session == ASSISTANT_SESSION:
+        armed = waiter_alive(live)
+        return [("CLOSE RESULTS: a finish notice is ARMED (a `tools/close_queue.py wait` holds its lock); its exit "
+                 "wakes the session that started it.") if armed else
+                ("CLOSE RESULTS: NO finish notice is armed in this session. The notice is "
+                 "`py -3.14 tools/close_queue.py wait --by amos-assistant`, run in the background: it costs nothing "
+                 "while it waits and its exit is the notice. Until one runs, a finished close reaches no one but the "
+                 "hourly backstop page.")]
+    return list(ENGINEERING_ROUTE)
 
 
 class QueueRefused(Exception):
@@ -80,6 +136,9 @@ class Job:
     finished: Optional[str] = None
     reported: bool = False
     why: str = ""
+    tree: Optional[str] = None
+    noticed: bool = False
+    causes: List[dict] = field(default_factory=list)
 
 
 def record_path(root=None) -> Path:
@@ -128,13 +187,17 @@ def fold(rows: Iterable[dict]) -> Dict[str, Job]:
             j.state, j.attempts = RUNNING, j.attempts + 1
             j.pid, j.create_time = r.get("pid"), r.get("create_time")
             j.output, j.started = r.get("output"), r.get("t")
+            j.tree = r.get("tree")
         elif ev == "finished":
             j.outcome, j.lines, j.finished = r.get("outcome"), r.get("lines") or [], r.get("t")
+            j.causes = r.get("causes") or []
             j.state = QUEUED if j.outcome == DIED and j.attempts < MAX_ATTEMPTS else DONE
         elif ev == "canceled":
             j.state, j.why = CANCELED, r.get("why", "")
         elif ev == "reported":
             j.reported = True
+        elif ev == "noticed":
+            j.noticed = True
     return jobs
 
 
@@ -191,16 +254,27 @@ def read_outcome(text: str) -> Tuple[str, List[str]]:
     return DIED, keep
 
 
+def read_causes(text: str) -> List[dict]:
+    """The RED CAUSE lines a close printed (`red_cause.parse`); [] when it printed none."""
+    from adaptive_apex.governance import red_cause as RC
+    return RC.parse(text)
+
+
 def tick(path, *, alive: Callable[[Job], bool], start: Callable[[Job], dict],
-         read_output: Callable[[Job], str], now: Callable[[], str], cap: int = CLOSE_SLOTS) -> List[Job]:
+         read_output: Callable[[Job], str], now: Callable[[], str], cap: int = CLOSE_SLOTS,
+         cleanup: Optional[Callable[[Job], None]] = None) -> List[Job]:
     """One pass of the runner: settle every RUNNING close whose process has gone, then start
-    the oldest QUEUED ones up to `cap`. Returns the jobs still active."""
+    the oldest QUEUED ones up to `cap`. Returns the jobs still active. `cleanup` removes a settled
+    close's clean tree (F140 / CL-599), after its row is written, so a failed removal loses no verdict."""
     jobs = fold(read(path))
     for j in jobs.values():
         if j.state == RUNNING and not alive(j):
-            outcome, lines = read_outcome(read_output(j))
+            text = read_output(j)
+            outcome, lines = read_outcome(text)
             write(path, {"event": "finished", "id": j.id, "outcome": outcome, "lines": lines,
-                         "attempt": j.attempts, "t": now()})
+                         "causes": read_causes(text), "attempt": j.attempts, "t": now()})
+            if cleanup is not None and j.tree:
+                cleanup(j)
     jobs = fold(read(path))
     running = sum(j.state == RUNNING for j in jobs.values())
     for j in sorted((x for x in jobs.values() if x.state == QUEUED), key=lambda x: x.submitted):
@@ -219,7 +293,18 @@ def report_lines(job: Job) -> List[str]:
     tail = {NOT_CLOSED: "the assignment stays OPEN: hand this back to the owner",
             REFUSED: "the close refused itself: read the line above",
             DIED: f"died with no verdict in {job.attempts} runs: read the output, then resubmit"}.get(job.outcome, "")
-    return [head, *[f"  {ln}" for ln in job.lines], f"  output: {job.output}", f"  {tail}"]
+    causes = [f"  cause {_cause_summary(c)}" for c in job.causes]
+    return [head, *[f"  {ln}" for ln in job.lines], *causes, f"  output: {job.output}", f"  {tail}"]
+
+
+def _cause_summary(c: dict) -> str:
+    from adaptive_apex.governance import red_cause as RC
+    return RC.summary(c)
+
+
+def unnoticed(jobs: Dict[str, Job]) -> List[Job]:
+    """Finished closes no waiter has yet been woken for and no one has relayed (F140 / CL-599)."""
+    return [j for j in jobs.values() if j.state == DONE and not j.reported and not j.noticed]
 
 
 def session_lines(jobs: Dict[str, Job], session: Optional[str], limit: int = 6) -> List[str]:

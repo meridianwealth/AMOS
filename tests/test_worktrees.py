@@ -227,6 +227,39 @@ def test_a_landing_from_a_worktree_goes_onto_the_working_line(estate):
     assert (estate["main"] / "a.txt").read_text(encoding="utf-8") == "2\n"
 
 
+def test_a_file_the_landing_creates_reaches_the_shared_tree(estate, capsys):
+    """F140 / CL-598: a created path came back ABSENT and read as deleted in the shared tree."""
+    p = _add(estate)
+    (p / "new").mkdir()
+    (p / "new" / "made.txt").write_text("made\n", encoding="utf-8", newline="\n")
+    assert _land(p, "new/made.txt") == 0
+    assert "shared tree new/made.txt: CREATED" in capsys.readouterr().out
+    assert (estate["main"] / "new" / "made.txt").read_bytes() == b"made\n"
+    assert _g(estate["main"], "status", "--porcelain") == ""
+
+
+def test_a_created_path_never_overwrites_other_bytes_in_the_shared_tree(estate, capsys):
+    p = _add(estate)
+    (estate["main"] / "d.txt").write_text("someone's draft\n", encoding="utf-8", newline="\n")
+    (p / "d.txt").write_text("landed\n", encoding="utf-8", newline="\n")
+    assert _land(p, "d.txt") == 0
+    assert "shared tree d.txt: PRESENT" in capsys.readouterr().out
+    assert (estate["main"] / "d.txt").read_text(encoding="utf-8") == "someone's draft\n"
+
+
+def test_a_deletion_removes_only_an_unchanged_shared_copy(estate, capsys):
+    p = _add(estate)
+    (p / "b.txt").unlink()
+    (p / "c.txt").unlink()
+    (estate["main"] / "c.txt").write_text("a peer's uncommitted edit\n", encoding="utf-8", newline="\n")
+    assert _land(p, "b.txt", "c.txt") == 0
+    out = capsys.readouterr().out
+    assert "shared tree b.txt: REMOVED" in out and "shared tree c.txt: KEPT" in out
+    assert not (estate["main"] / "b.txt").exists()
+    assert (estate["main"] / "c.txt").read_text(encoding="utf-8") == "a peer's uncommitted edit\n"
+    assert _g(estate["main"], "status", "--porcelain", "--", "b.txt") == ""
+
+
 def test_a_peer_change_since_the_trees_base_is_refused_naming_the_peer(estate, capsys):
     p = _add(estate)
     _peer_commit(estate, "a.txt", "peer\n", session="S-PEER")

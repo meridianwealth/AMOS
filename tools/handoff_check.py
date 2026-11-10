@@ -35,6 +35,17 @@ from adaptive_apex.governance import assignments as AS        # noqa: E402
 from adaptive_apex.governance import handoff_check as HC      # noqa: E402
 
 
+def print_causes(v: dict, cur) -> None:
+    """F140 / CL-599: one RED CAUSE line per red (OWN, PEER, ENV or UNKNOWN), BEFORE the verdict line, so the
+    queue's record carries it. It never changes the verdict, and a failure to locate is printed, never raised."""
+    try:
+        from adaptive_apex.governance import red_cause as RC
+        for c in RC.close_causes(v, closer=cur.session, handed_on=cur.handed_on, repo=HC.REPO):
+            print(RC.line(c))
+    except Exception as exc:                                    # noqa: BLE001 - attribution never decides a close
+        print(f"  red cause: not located ({type(exc).__name__}: {exc})")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -92,6 +103,7 @@ def main(argv=None) -> int:
                      "this re-verify no longer verifies - the nightly reopens it; nothing written"))
             return 0 if v["passed"] else 1
         if not v["passed"]:
+            print_causes(v, cur)
             print(f"NOT CLOSED: {a.cluster} stays OPEN to {cur.session} — finish what is listed above")
             return 1
         AS.close(a.cluster, by=a.session, on=on, verdict=v)

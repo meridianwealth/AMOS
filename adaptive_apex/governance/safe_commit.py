@@ -81,7 +81,7 @@ import shutil
 import subprocess
 import tempfile
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 
 from adaptive_apex.governance import fold_claims as FCL
 
@@ -431,15 +431,76 @@ def after_worktree_landing(repo: str, main, paths: List[str], new: str,
     r2 = git(repo, "merge", "--ff-only", new, check=False) if r.returncode == 0 else r
     lines.append(f"  this tree: {'fast-forwarded to ' + new[:9] if r2.returncode == 0 else 'NOT fast-forwarded: ' + (r2.stderr or r2.stdout).strip()[:200]}")
     for p in paths:
-        head_txt, text = texts.get(p, (None, None))
-        if text is None:
-            continue
-        res = CG.sync_worktree(str(main), p, head_txt, text)
-        lines.append(f"  shared tree {p}: {res.state}{' - ' + res.detail if res.detail else ''}")
+        state, detail = bring_shared_path(str(main), p, new, texts.get(p, (None, None)))
+        lines.append(f"  shared tree {p}: {state}{' - ' + detail if detail else ''}")
     err = sync_index(str(main), paths)
     if err:
         lines.append(f"  the shared tree's index was NOT re-synced ({err})")
     return lines
+
+
+def _checkout_bytes(main: str, rev_path: str) -> Optional[bytes]:
+    """The bytes git itself would check out for `rev:path` in `main` (its eol and
+    smudge filters applied), or None when the object does not exist."""
+    r = git(main, "cat-file", "--filters", rev_path, check=False, text=False)
+    return r.stdout if r.returncode == 0 else None
+
+
+def bring_shared_path(main: str, path: str, new: str, texts: tuple) -> Tuple[str, str]:
+    """F140 / CL-598: bring ONE landed path into the shared tree's working copy.
+
+    A landing from a worktree moves the branch the shared tree has checked out,
+    and `sync_index` then points the shared index at the new commit. Before this,
+    only a MODIFIED path was merged forward: a path the commit CREATED came back
+    ABSENT (`commit_guard.sync_worktree` has nothing to merge into), so the shared
+    tree read it as an unstaged deletion, and one `git add -A` there would have
+    deleted it from the working line. Measured 2026-11-09: 23 committed files were
+    missing from the shared tree that way.
+
+      CREATED   the commit added the path and the shared tree has no file there:
+                git's own checkout bytes are written, exclusively
+      CURRENT   the shared copy already equals the commit
+      PRESENT   the commit added the path and the shared tree already holds
+                OTHER bytes there: left as it is, never overwritten
+      REMOVED   the commit deleted the path and the shared copy is byte-identical
+                to what the commit deleted: removed, so nothing is lost
+      KEPT      the commit deleted the path and the shared copy differs from it:
+                left as it is (now untracked), so no one's uncommitted edit is lost
+      otherwise `commit_guard.sync_worktree`'s state for a modified path."""
+    from adaptive_apex.governance import commit_guard as CG
+    head_txt, text = texts
+    full = os.path.join(main, path)
+    after = _checkout_bytes(main, f"{new}:{path}")
+    before = _checkout_bytes(main, f"{new}^:{path}")
+    present = os.path.isfile(full)
+    if after is not None and before is None:
+        if not present:
+            os.makedirs(os.path.dirname(full) or ".", exist_ok=True)
+            try:
+                fd = os.open(full, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0))
+            except FileExistsError:
+                return "PRESENT", "a file appeared while landing; left as it is"
+            with os.fdopen(fd, "wb") as fh:
+                fh.write(after)
+            return "CREATED", ""
+        with open(full, "rb") as fh:
+            have = fh.read()
+        if have == after:
+            return "CURRENT", ""
+        return "PRESENT", "the shared tree holds other bytes at this new path; left as it is"
+    if after is None and before is not None:
+        if not present:
+            return "CURRENT", ""
+        with open(full, "rb") as fh:
+            have = fh.read()
+        if have == before:
+            os.remove(full)
+            return "REMOVED", ""
+        return "KEPT", "the shared copy differs from what the commit deleted; left as it is (untracked)"
+    if text is None:
+        return "SKIPPED", "no text to merge (binary or untracked source)"
+    res = CG.sync_worktree(main, path, head_txt, text)
+    return res.state, res.detail
 
 
 def land(repo: str, p: Plan, message: str, session: Optional[str] = None) -> str:
