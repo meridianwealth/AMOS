@@ -4,6 +4,15 @@ Pre-registration: `research/R-F12-station-build.md` §0, committed (cf839b3)
 before this gate first ran. Invariants S0-S5, D0, G1 and the B2 decision rule
 are read from there; the plants are §0.3's.
 
+AMENDED 2026-11-10 (F147 / CL-584, session adaptive-apex-oneclick-prod-3c,
+stated, not silent): F142 put a one-point family (`nr7_close`) into
+`EFFECTS`, and the gate raised `EnsembleMisuse` before any verdict on every
+promotion since. Its builds now vouch the family's registered grid
+(`registered=`, as the judge does), its hand-built B2 ensemble carries the
+station's own one-point statement, and a one-member station contributes no
+B2 row: the two weightings are one object there, so its difference is zero
+by construction and is not evidence. No invariant, threshold or plant moved.
+
     py -3.14 scripts/mc_f12_station.py --run-on 2026-10-20            # gate
     py -3.14 scripts/mc_f12_station.py --run-on 2026-10-20 --twice    # determinism
     py -3.14 scripts/mc_f12_station.py --run-on 2026-10-20 --all-plants
@@ -195,7 +204,8 @@ def invariants(run_on: str, cache_dir: str, seed: int) -> dict:
     per_cell = []
     for label, rule, series, labels, cost, grid, candidate in cells:
         fn = rs.SINGLE[rule]
-        b = sd.build(series, fn, grid, cost=cost, labels=labels, warmup=rs.WARMUP)
+        b = sd.build(series, fn, grid, cost=cost, labels=labels, warmup=rs.WARMUP,
+                     registered=rs.GRIDS[rule][0])  # F147 / CL-584
         st = b.station
         dates = list(st.dates)
         lr = list(b.logret)
@@ -228,7 +238,8 @@ def invariants(run_on: str, cache_dir: str, seed: int) -> dict:
         for d, _p in series[cut:]:
             px *= math.exp(rng.gauss(0.0, 0.03))
             noisy.append((d, px))
-        b2 = sd.build(noisy, fn, grid, cost=cost, labels=labels, warmup=rs.WARMUP)
+        b2 = sd.build(noisy, fn, grid, cost=cost, labels=labels, warmup=rs.WARMUP,
+                      registered=rs.GRIDS[rule][0])  # F147 / CL-584
         if b2.station.bets != st.bets:
             s3_bad += 1
         # S4 and B1's chaining count, on the development span's gross
@@ -281,10 +292,13 @@ def invariants(run_on: str, cache_dir: str, seed: int) -> dict:
         for wt in se.WEIGHTINGS:
             s_w = se.ensemble({k: list(v) for k, v in b.positions.items()},
                               dates=dates, logret=lr, cost=cost, bets=fit_bets,
-                              weighting=wt)
+                              weighting=wt, omitted=dict(st.omitted))
             filt = [s_w.net[i] for i in keep]
             vals[wt] = _sharpe(filt[n_fit:b.dev_n])
-        b2_rows.append(vals["bets"] - vals["members"])
+        # F147 / CL-584: on a one-member station the two weightings are one
+        # object, so the comparison is vacuous and is not a B2 row.
+        if len(st.members) > 1:
+            b2_rows.append(vals["bets"] - vals["members"])
         per_cell.append({"instrument": label, "family": rule, "cost": cost,
                          "members": len(st.members), "bets": len(st.bets),
                          "single_linkage_bets": len(b.single_linkage_bets),

@@ -57,6 +57,41 @@ from .holdout import boundary_for_dated
 #: point call apply one figure; a test pins the two equal.
 PLATEAU_MIN_BARS = 60
 
+#: F147 / CL-584 (R-CL584-1, self-resolved, provisional). The ONE statement a
+#: station carries when its family's pre-registered grid has one point.
+#: `spec_ensemble.ensemble` refuses one member with nothing omitted and names
+#: this route itself (*"state that via `omitted` reasons upstream"*); without
+#: it a one-point family (`nr7_close`, admitted by F142) raised
+#: `EnsembleMisuse` in the judge. Nothing was dropped: the station has every
+#: point of its grid, and by the ensemble's own S0 a one-member station IS
+#: that point's `single_returns` stream. The forward stage
+#: (`averaged_position`) reads this exact entry and no other, so the record
+#: is truthful about the call and still reproducible forward.
+ONE_POINT_KEY = "_"
+ONE_POINT_REASON = ("a one-point grid: the family's pre-registered sweep has "
+                    "one point, so nothing was omitted and the one-member "
+                    "station is that point")
+ONE_POINT_OMISSION = {ONE_POINT_KEY: ONE_POINT_REASON}
+
+
+def grid_omission(grid: Sequence[Mapping],
+                  registered: Optional[Sequence[Mapping]]) -> Dict[str, str]:
+    """The `omitted` statement a station over `grid` owes, or {}.
+
+    `registered` is the family's WHOLE pre-registered grid, supplied by the
+    caller that read it (the judge reads it from `family_convention`). The
+    one-point statement is made only when the grid IS that whole set and it
+    has one point. A caller that passes one point of a larger registered
+    grid gets {} and the ensemble's guard refuses it, as before: that is the
+    pick the guard exists to stop, and this never vouches for it. No
+    `registered` vouches for nothing."""
+    if registered is None or len(grid) != 1:
+        return {}
+    if sorted(member_key(p) for p in grid) != sorted(member_key(p)
+                                                    for p in registered):
+        return {}
+    return dict(ONE_POINT_OMISSION)
+
 
 def member_key(params: Mapping) -> str:
     """The judge's own key for a grid member (`k=v,...`, sorted)."""
@@ -109,13 +144,19 @@ class StationBuild:
 def build(series: Sequence, fn: Callable, grid: Sequence[Mapping], *,
           cost: float, labels: Mapping, warmup: int,
           weighting: str = se.WEIGHTING, line: float = se.MERGE_LINE,
-          merge_span: str = "development", fills=None) -> StationBuild:
+          merge_span: str = "development", fills=None,
+          registered: Optional[Sequence[Mapping]] = None) -> StationBuild:
     """Build the station over the family's whole pre-registered grid.
 
     The merge reads the members' GROSS label-filtered returns on the
     DEVELOPMENT span (ruled); `merge_span="full"` exists only for the gate's
     planted leak and is refused anywhere else by `scripts/mc_f12_station.py`'s
-    plant guard."""
+    plant guard.
+
+    `registered` (F147 / CL-584): the family's whole pre-registered grid, as
+    the caller read it. Where `grid` is that set and has one point, the
+    station states `ONE_POINT_OMISSION` (`grid_omission`); otherwise the
+    ensemble is called exactly as before."""
     if merge_span not in ("development", "full"):
         raise se.EnsembleMisuse(f"merge_span {merge_span!r}")
     dates = [series[i][0] for i in range(warmup, len(series))]
@@ -151,7 +192,8 @@ def build(series: Sequence, fn: Callable, grid: Sequence[Mapping], *,
     bets = se.merge_members(gross_span, line=line, linkage="complete")
     single = se.merge_members(gross_span, line=line, linkage="single")
     station = priced(se.ensemble(positions, dates=dates, logret=logret,
-                                 cost=cost, bets=bets, weighting=weighting),
+                                 cost=cost, bets=bets, weighting=weighting,
+                                 omitted=grid_omission(grid, registered)),
                      split)
     dated = tuple((dates[i], station.net[i]) for i in keep)
     dated_gross = tuple((dates[i], station.gross[i]) for i in keep)
@@ -203,6 +245,15 @@ def leave_one_bet_out(b: StationBuild, *, labels: Mapping,
     any neighbour's mean development return is negative."""
     st = b.station
     if len(st.bets) < 2:
+        if (ONE_POINT_KEY, ONE_POINT_REASON) in st.omitted:
+            # F147 / CL-584: the same verdict, its cause named. The door
+            # evaluates no unregistered point, so a one-point grid can never
+            # be read here; the gate stays CANNOT_EVALUATE. That such a family
+            # can never pass is fault CL-614, logged through the door.
+            return PlateauReading(None, "the family's pre-registered grid has "
+                                  "one point, so the station has no neighbour "
+                                  "to step to and no unregistered point is "
+                                  "evaluated", ())
         return PlateauReading(None, "the station has fewer than two merged "
                               "members, so it has no neighbour to step to", ())
     keep = [i for i, d in enumerate(st.dates) if d in labels]

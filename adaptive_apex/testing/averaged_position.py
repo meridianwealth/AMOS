@@ -101,6 +101,16 @@ def station_spec(family: str, judged_object: Mapping) -> dict:
             f"and the grid now reproduces {sorted(by_key)} — the object would "
             "not be the one that passed")
     omitted = judged_object.get("omitted") or []
+    # F147 / CL-584 (R-CL584-2, self-resolved, provisional): the one-point
+    # statement is a fact about the GRID, which the forward stage re-derives
+    # above and so repeats exactly; it is not a fact about the judged series.
+    # It is read only when the grid as re-derived has one point and the entry
+    # is the station module's own constant, verbatim; anything else is refused.
+    from adaptive_apex.research.station_doors import ONE_POINT_OMISSION
+    if (len(by_key) == 1
+            and [list(o) for o in omitted]
+            == [list(kv) for kv in ONE_POINT_OMISSION.items()]):
+        omitted = []
     if omitted:
         raise StationUnreproducible(
             f"{family}: the judged station omitted {omitted}; an omission is a "
@@ -158,7 +168,7 @@ def station_positions(family: str, spec: Mapping,
                           logret=sd.bar_logrets(series, rs.WARMUP), cost=0.0,
                           bets=st["bets"], weighting=st["weighting"],
                           omitted=({} if len(pos) > 1
-                                   else {"_": "a one-member grid"}))
+                                   else sd.ONE_POINT_OMISSION))
     return dict(zip(dates, station.positions))
 
 

@@ -2258,7 +2258,9 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     _sb = None
     if judged_object == "station":
         _sb = _sd.build(series, rs.SINGLE[family], grid, cost=cost,
-                        labels=labels, warmup=rs.WARMUP, fills=fill_plan)
+                        labels=labels, warmup=rs.WARMUP,
+                        registered=_conv.grid,  # F147 / CL-584
+                        fills=fill_plan)
         if ([d for d, _ in _sb.dated] != [d for d, _ in dated]
                 or _sb.dev_n != dev_n):
             raise RuntimeError(

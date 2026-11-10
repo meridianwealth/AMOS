@@ -226,7 +226,7 @@ def _cells(run_on, cache_dir):
 def _build(cell):
     label, rule, series, labels, cost, grid, candidate = cell
     b = sd.build(series, rs.SINGLE[rule], grid, cost=cost, labels=labels,
-                 warmup=rs.WARMUP)
+                 warmup=rs.WARMUP, registered=rs.GRIDS[rule][0])  # F147 / CL-584
     spec = ap.station_spec(rule, b.station.record())
     return b, spec
 

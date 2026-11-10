@@ -1,0 +1,1415 @@
+{
+ "R24": {
+  "green": [
+   "the same cells, the same seed, no flag: I1-I7 OK, exit 0."
+  ],
+  "red": [
+   "--plant-entry-charge-form: the kernel charges a buy's cost on the pre-cost gap. I1 RED: the averaged engine leaves step_paper on a 0/1 path; I2 RED: it leaves the independent scheme (b).",
+   "--plant-optimistic-fill: the kernel charges half the declared side cost. I2 RED: the engine's equity leaves the independent scheme (b) at the declared cost.",
+   "--plant-t0-rounds: the station's path is rounded to the nearest half. I3 RED: T0's signal is not the judged station's p-bar.",
+   "--plant-freeze-family-only: the T0 freeze compares the family alone. I4 RED: a drifted member set is not refused.",
+   "--plant-restate-deployed-bps: the partial-order flat excess reads zero. I5 RED: a 0.2 order is restated as if it were full.",
+   "--plant-forward-params-point: forward_params ignores the judged object. I6 RED: a station pass would trade its cited point.",
+   "--plant-held-book-point: held_book replays a station as its point. I7 RED: the replay does not read p-bar."
+  ],
+  "same_path": "`averaged_position.rebalance`, `averaged_position.station_positions`, `t0_parity.freeze_params`, `framework_deployment.partial_flat_excess_bps`, `averaged_position.forward_params` and `held_book.replay_daily_returns` are the shipped owners; each plant rebinds ONE of them at module level and restores it in a finally block, and plant and twin read the identical real cells at the identical seed.",
+  "seeds": {
+   "fixed": [
+    20261022
+   ],
+   "fresh": "--seed, run on the day"
+  }
+ },
+ "invariants": {
+  "E1": {
+   "a": {
+    "cells_passing": 42,
+    "median_orders_yr": 76.70126,
+    "median_shortfall_yr": -0.02381,
+    "median_te": 0.00275
+   },
+   "adopted_by_rule": null,
+   "b": {
+    "cells_passing": 58,
+    "median_orders_yr": 27.32698,
+    "median_shortfall_yr": -0.00732,
+    "median_te": 0.00243
+   },
+   "c": {
+    "cells_passing": 59,
+    "median_orders_yr": 27.32698,
+    "median_shortfall_yr": -0.00728,
+    "median_te": 0.00254
+   }
+  },
+  "E2": {
+   "biased_by_rule": true,
+   "cells_biased_over_5pct": 71,
+   "median_bias_bp_yr": 8.38,
+   "of": 135,
+   "rows": [
+    {
+     "bias_bp_yr": 166.33,
+     "cell": "AMD/ts_momentum",
+     "gross_bp_yr": 1254.115
+    },
+    {
+     "bias_bp_yr": 186.26,
+     "cell": "AMD/stretch_reversion",
+     "gross_bp_yr": -240.609
+    },
+    {
+     "bias_bp_yr": 91.989,
+     "cell": "AMD/seasonality",
+     "gross_bp_yr": 652.223
+    },
+    {
+     "bias_bp_yr": 247.311,
+     "cell": "AMD/rsi_reversion",
+     "gross_bp_yr": -185.947
+    },
+    {
+     "bias_bp_yr": 140.803,
+     "cell": "AMD/breakout",
+     "gross_bp_yr": 1781.681
+    },
+    {
+     "bias_bp_yr": 133.462,
+     "cell": "AMD/ma_cross",
+     "gross_bp_yr": 1884.258
+    },
+    {
+     "bias_bp_yr": 216.719,
+     "cell": "AMD/ma_crossover",
+     "gross_bp_yr": 1809.86
+    },
+    {
+     "bias_bp_yr": 165.337,
+     "cell": "AMD/stoch_rsi",
+     "gross_bp_yr": 755.657
+    },
+    {
+     "bias_bp_yr": 71.477,
+     "cell": "AMD/bollinger_squeeze",
+     "gross_bp_yr": 310.263
+    },
+    {
+     "bias_bp_yr": 84.074,
+     "cell": "AMD/macd",
+     "gross_bp_yr": 1048.95
+    },
+    {
+     "bias_bp_yr": 175.281,
+     "cell": "AMD/hull_ma",
+     "gross_bp_yr": 1343.446
+    },
+    {
+     "bias_bp_yr": 252.771,
+     "cell": "AMD/log_corridor",
+     "gross_bp_yr": 314.662
+    },
+    {
+     "bias_bp_yr": 115.732,
+     "cell": "AMD/vcp",
+     "gross_bp_yr": 244.299
+    },
+    {
+     "bias_bp_yr": 131.978,
+     "cell": "AMD/divergence",
+     "gross_bp_yr": -146.595
+    },
+    {
+     "bias_bp_yr": 141.563,
+     "cell": "AMD/dead_cat",
+     "gross_bp_yr": 1331.887
+    },
+    {
+     "bias_bp_yr": 214.88,
+     "cell": "AMD/martingale_dca",
+     "gross_bp_yr": 824.711
+    },
+    {
+     "bias_bp_yr": 40.793,
+     "cell": "AMD/aux_trend",
+     "gross_bp_yr": 669.623
+    },
+    {
+     "bias_bp_yr": 71.534,
+     "cell": "AMD/lead_lag",
+     "gross_bp_yr": 855.1
+    },
+    {
+     "bias_bp_yr": 3.796,
+     "cell": "AMD/aux_extreme",
+     "gross_bp_yr": -39.436
+    },
+    {
+     "bias_bp_yr": 26.74,
+     "cell": "AMD/volume_spike",
+     "gross_bp_yr": -80.897
+    },
+    {
+     "bias_bp_yr": 0.0,
+     "cell": "AMD/vrp_timing",
+     "gross_bp_yr": 0.0
+    },
+    {
+     "bias_bp_yr": 0.0,
+     "cell": "AMD/low_vol_rank",
+     "gross_bp_yr": 0.0
+    },
+    {
+     "bias_bp_yr": 86.244,
+     "cell": "AMD/rsi2_trend",
+     "gross_bp_yr": 384.937
+    },
+    {
+     "bias_bp_yr": 0.0,
+     "cell": "AMD/intraday_momentum",
+     "gross_bp_yr": 0.0
+    },
+    {
+     "bias_bp_yr": 29.444,
+     "cell": "AMD/opex_week",
+     "gross_bp_yr": 23.866
+    },
+    {
+     "bias_bp_yr": 0.0,
+     "cell": "AMD/nr7_close",
+     "gross_bp_yr": 0.0
+    },
+    {
+     "bias_bp_yr": 57.947,
+     "cell": "AMD/abnormal_drop",
+     "gross_bp_yr": 30.953
+    },
+    {
+     "bias_bp_yr": 246.133,
+     "cell": "BTC/ts_momentum",
+     "gross_bp_yr": 7653.526
+    },
+    {
+     "bias_bp_yr": 271.813,
+     "cell": "BTC/stretch_reversion",
+     "gross_bp_yr": -529.632
+    },
+    {
+     "bias_bp_yr": 90.869,
+     "cell": "BTC/seasonality",
+     "gross_bp_yr": 1586.053
+    },
+    {
+     "bias_bp_yr": 287.851,
+     "cell": "BTC/rsi_reversion",
+     "gross_bp_yr": -851.89
+    },
+    {
+     "bias_bp_yr": 206.564,
+     "cell": "BTC/breakout",
+     "gross_bp_yr": 7698.956
+    },
+    {
+     "bias_bp_yr": 191.477,
+     "cell": "BTC/ma_cross",
+     "gross_bp_yr": 7996.119
+    },
+    {
+     "bias_bp_yr": 299.369,
+     "cell": "BTC/ma_crossover",
+     "gross_bp_yr": 8152.155
+    },
+    {
+     "bias_bp_yr": 251.051,
+     "cell": "BTC/stoch_rsi",
+     "gross_bp_yr": 1250.378
+    },
+    {
+     "bias_bp_yr": 176.205,
+     "cell": "BTC/bollinger_squeeze",
+     "gross_bp_yr": 2634.797
+    },
+    {
+     "bias_bp_yr": 115.052,
+     "cell": "BTC/macd",
+     "gross_bp_yr": 8116.368
+    },
+    {
+     "bias_bp_yr": 243.418,
+     "cell": "BTC/hull_ma",
+     "gross_bp_yr": 8737.937
+    },
+    {
+     "bias_bp_yr": 317.666,
+     "cell": "BTC/log_corridor",
+     "gross_bp_yr": 1204.95
+    },
+    {
+     "bias_bp_yr": 162.708,
+     "cell": "BTC/vcp",
+     "gross_bp_yr": 1336.981
+    },
+    {
+     "bias_bp_yr": 160.967,
+     "cell": "BTC/divergence",
+     "gross_bp_yr": -921.905
+    },
+    {
+     "bias_bp_yr": 228.164,
+     "cell": "BTC/dead_cat",
+     "gross_bp_yr": 5956.022
+    },
+    {
+     "bias_bp_yr": 255.71,
+     "cell": "BTC/martingale_dca",
+     "gross_bp_yr": 3467.3
+    },
+    {
+     "bias_bp_yr": 145.423,
+     "cell": "BTC/aux_trend",
+     "gross_bp_yr": 7044.109
+    },
+    {
+     "bias_bp_yr": 210.538,
+     "cell": "BTC/lead_lag",
+     "gross_bp_yr": 7563.509
+    },
+    {
+     "bias_bp_yr": 45.91,
+     "cell": "BTC/aux_extreme",
+     "gross_bp_yr": 194.472
+    },
+    {
+     "bias_bp_yr": 119.062,
+     "cell": "BTC/volume_spike",
+     "gross_bp_yr": 169.65
+    },
+    {
+     "bias_bp_yr": 0.0,
+     "cell": "BTC/vrp_timing",
+     "gross_bp_yr": 0.0
+    },
+    {
+     "bias_bp_yr": 0.0,
+     "cell": "BTC/low_vol_rank",
+     "gross_bp_yr": 0.0
+    },
+    {
+     "bias_bp_yr": 177.187,
+     "cell": "BTC/rsi2_trend",
+     "gross_bp_yr": 334.862
+    },
+    {
+     "bias_bp_yr": 0.0,
+     "cell": "BTC/intraday_momentum",
+     "gross_bp_yr": 0.0
+    },
+    {
+     "bias_bp_yr": 31.119,
+     "cell": "BTC/opex_week",
+     "gross_bp_yr": -146.047
+    },
+    {
+     "bias_bp_yr": 0.0,
+     "cell": "BTC/nr7_close",
+     "gross_bp_yr": 0.0
+    },
+    {
+     "bias_bp_yr": 154.986,
+     "cell": "BTC/abnormal_drop",
+     "gross_bp_yr": 1235.135
+    },
+    {
+     "bias_bp_yr": 5.122,
+     "cell": "EURUSD/ts_momentum",
+     "gross_bp_yr": -9.82
+    },
+    {
+     "bias_bp_yr": 5.188,
+     "cell": "EURUSD/stretch_reversion",
+     "gross_bp_yr": -35.431
+    },
+    {
+     "bias_bp_yr": 1.897,
+     "cell": "EURUSD/seasonality",
+     "gross_bp_yr": 28.708
+    },
+    {
+     "bias_bp_yr": 6.492,
+     "cell": "EURUSD/rsi_reversion",
+     "gross_bp_yr": -21.515
+    },
+    {
+     "bias_bp_yr": 5.057,
+     "cell": "EURUSD/breakout",
+     "gross_bp_yr": 57.808
+    },
+    {
+     "bias_bp_yr": 3.291,
+     "cell": "EURUSD/ma_cross",
+     "gross_bp_yr": 2.174
+    },
+    {
+     "bias_bp_yr": 6.697,
+     "cell": "EURUSD/ma_crossover",
+     "gross_bp_yr": 27.543
+    },
+    {
+     "bias_bp_yr": 4.373,
+     "cell": "EURUSD/stoch_rsi",
+     "gross_bp_yr": 31.167
+    },
+    {
+     "bias_bp_yr": 1.409,
+     "cell": "EURUSD/bollinger_squeeze",
+     "gross_bp_yr": 17.639
+    },
+    {
+     "bias_bp_yr": 2.349,
+     "cell": "EURUSD/macd",
+     "gross_bp_yr": -83.419
+    },
+    {
+     "bias_bp_yr": 5.942,
+     "cell": "EURUSD/hull_ma",
+     "gross_bp_yr": -49.59
+    },
+    {
+     "bias_bp_yr": 5.72,
+     "cell": "EURUSD/log_corridor",
+     "gross_bp_yr": -74.105
+    },
+    {
+     "bias_bp_yr": 3.502,
+     "cell": "EURUSD/vcp",
+     "gross_bp_yr": -10.875
+    },
+    {
+     "bias_bp_yr": 3.814,
+     "cell": "EURUSD/divergence",
+     "gross_bp_yr": 3.335
+    },
+    {
+     "bias_bp_yr": 0.0,
+     "cell": "EURUSD/dead_cat",
+     "gross_bp_yr": 0.0
+    },
+    {
+     "bias_bp_yr": 2.129,
+     "cell": "EURUSD/martingale_dca",
+     "gross_bp_yr": -0.857
+    },
+    {
+     "bias_bp_yr": 0.81,
+     "cell": "EURUSD/aux_trend",
+     "gross_bp_yr": -49.681
+    },
+    {
+     "bias_bp_yr": 1.524,
+     "cell": "EURUSD/lead_lag",
+     "gross_bp_yr": -26.232
+    },
+    {
+     "bias_bp_yr": 0.126,
+     "cell": "EURUSD/aux_extreme",
+     "gross_bp_yr": 51.87
+    },
+    {
+     "bias_bp_yr": 1.189,
+     "cell": "EURUSD/volume_spike",
+     "gross_bp_yr": -25.636
+    },
+    {
+     "bias_bp_yr": 0.0,
+     "cell": "EURUSD/vrp_timing",
+     "gross_bp_yr": 0.0
+    },
+    {
+     "bias_bp_yr": 0.0,
+     "cell": "EURUSD/low_vol_rank",
+     "gross_bp_yr": 0.0
+    },
+    {
+     "bias_bp_yr": 2.216,
+     "cell": "EURUSD/rsi2_trend",
+     "gross_bp_yr": 12.791
+    },
+    {
+     "bias_bp_yr": 0.0,
+     "cell": "EURUSD/intraday_momentum",
+     "gross_bp_yr": 0.0
+    },
+    {
+     "bias_bp_yr": 0.593,
+     "cell": "EURUSD/opex_week",
+     "gross_bp_yr": -6.186
+    },
+    {
+     "bias_bp_yr": 0.0,
+     "cell": "EURUSD/nr7_close",
+     "gross_bp_yr": 0.0
+    },
+    {
+     "bias_bp_yr": 1.592,
+     "cell": "EURUSD/abnormal_drop",
+     "gross_bp_yr": -22.304
+    },
+    {
+     "bias_bp_yr": 12.026,
+     "cell": "SPY/ts_momentum",
+     "gross_bp_yr": 838.879
+    },
+    {
+     "bias_bp_yr": 14.811,
+     "cell": "SPY/stretch_reversion",
+     "gross_bp_yr": 342.366
+    },
+    {
+     "bias_bp_yr": 7.139,
+     "cell": "SPY/seasonality",
+     "gross_bp_yr": 325.3
+    },
+    {
+     "bias_bp_yr": 23.641,
+     "cell": "SPY/rsi_reversion",
+     "gross_bp_yr": 453.226
+    },
+    {
+     "bias_bp_yr": 11.066,
+     "cell": "SPY/breakout",
+     "gross_bp_yr": 384.742
+    },
+    {
+     "bias_bp_yr": 9.485,
+     "cell": "SPY/ma_cross",
+     "gross_bp_yr": 703.987
+    },
+    {
+     "bias_bp_yr": 19.09,
+     "cell": "SPY/ma_crossover",
+     "gross_bp_yr": 653.281
+    },
+    {
+     "bias_bp_yr": 15.507,
+     "cell": "SPY/stoch_rsi",
+     "gross_bp_yr": 625.129
+    },
+    {
+     "bias_bp_yr": 3.304,
+     "cell": "SPY/bollinger_squeeze",
+     "gross_bp_yr": 40.078
+    },
+    {
+     "bias_bp_yr": 7.035,
+     "cell": "SPY/macd",
+     "gross_bp_yr": 286.397
+    },
+    {
+     "bias_bp_yr": 16.517,
+     "cell": "SPY/hull_ma",
+     "gross_bp_yr": 208.169
+    },
+    {
+     "bias_bp_yr": 15.173,
+     "cell": "SPY/log_corridor",
+     "gross_bp_yr": 683.879
+    },
+    {
+     "bias_bp_yr": 8.458,
+     "cell": "SPY/vcp",
+     "gross_bp_yr": 92.801
+    },
+    {
+     "bias_bp_yr": 14.278,
+     "cell": "SPY/divergence",
+     "gross_bp_yr": 311.303
+    },
+    {
+     "bias_bp_yr": 10.794,
+     "cell": "SPY/dead_cat",
+     "gross_bp_yr": 86.817
+    },
+    {
+     "bias_bp_yr": 13.016,
+     "cell": "SPY/martingale_dca",
+     "gross_bp_yr": 800.213
+    },
+    {
+     "bias_bp_yr": 4.246,
+     "cell": "SPY/aux_trend",
+     "gross_bp_yr": 529.016
+    },
+    {
+     "bias_bp_yr": 6.098,
+     "cell": "SPY/lead_lag",
+     "gross_bp_yr": 465.226
+    },
+    {
+     "bias_bp_yr": 0.505,
+     "cell": "SPY/aux_extreme",
+     "gross_bp_yr": -7.866
+    },
+    {
+     "bias_bp_yr": 5.879,
+     "cell": "SPY/volume_spike",
+     "gross_bp_yr": -39.145
+    },
+    {
+     "bias_bp_yr": 0.0,
+     "cell": "SPY/vrp_timing",
+     "gross_bp_yr": 0.0
+    },
+    {
+     "bias_bp_yr": 0.0,
+     "cell": "SPY/low_vol_rank",
+     "gross_bp_yr": 0.0
+    },
+    {
+     "bias_bp_yr": 10.621,
+     "cell": "SPY/rsi2_trend",
+     "gross_bp_yr": 485.209
+    },
+    {
+     "bias_bp_yr": 0.0,
+     "cell": "SPY/intraday_momentum",
+     "gross_bp_yr": 0.0
+    },
+    {
+     "bias_bp_yr": 1.472,
+     "cell": "SPY/opex_week",
+     "gross_bp_yr": 276.764
+    },
+    {
+     "bias_bp_yr": 0.0,
+     "cell": "SPY/nr7_close",
+     "gross_bp_yr": 0.0
+    },
+    {
+     "bias_bp_yr": 10.462,
+     "cell": "SPY/abnormal_drop",
+     "gross_bp_yr": 338.574
+    },
+    {
+     "bias_bp_yr": 9.698,
+     "cell": "XAUUSD/ts_momentum",
+     "gross_bp_yr": 470.895
+    },
+    {
+     "bias_bp_yr": 8.38,
+     "cell": "XAUUSD/stretch_reversion",
+     "gross_bp_yr": 185.025
+    },
+    {
+     "bias_bp_yr": 5.401,
+     "cell": "XAUUSD/seasonality",
+     "gross_bp_yr": 189.677
+    },
+    {
+     "bias_bp_yr": 14.719,
+     "cell": "XAUUSD/rsi_reversion",
+     "gross_bp_yr": 272.362
+    },
+    {
+     "bias_bp_yr": 10.405,
+     "cell": "XAUUSD/breakout",
+     "gross_bp_yr": 274.863
+    },
+    {
+     "bias_bp_yr": 7.082,
+     "cell": "XAUUSD/ma_cross",
+     "gross_bp_yr": 388.963
+    },
+    {
+     "bias_bp_yr": 12.828,
+     "cell": "XAUUSD/ma_crossover",
+     "gross_bp_yr": 430.669
+    },
+    {
+     "bias_bp_yr": 10.999,
+     "cell": "XAUUSD/stoch_rsi",
+     "gross_bp_yr": 161.071
+    },
+    {
+     "bias_bp_yr": 6.408,
+     "cell": "XAUUSD/bollinger_squeeze",
+     "gross_bp_yr": 168.907
+    },
+    {
+     "bias_bp_yr": 5.488,
+     "cell": "XAUUSD/macd",
+     "gross_bp_yr": 515.626
+    },
+    {
+     "bias_bp_yr": 12.057,
+     "cell": "XAUUSD/hull_ma",
+     "gross_bp_yr": 486.394
+    },
+    {
+     "bias_bp_yr": 11.921,
+     "cell": "XAUUSD/log_corridor",
+     "gross_bp_yr": 273.887
+    },
+    {
+     "bias_bp_yr": 6.927,
+     "cell": "XAUUSD/vcp",
+     "gross_bp_yr": 64.489
+    },
+    {
+     "bias_bp_yr": 6.603,
+     "cell": "XAUUSD/divergence",
+     "gross_bp_yr": 141.188
+    },
+    {
+     "bias_bp_yr": 3.134,
+     "cell": "XAUUSD/dead_cat",
+     "gross_bp_yr": -26.982
+    },
+    {
+     "bias_bp_yr": 7.94,
+     "cell": "XAUUSD/martingale_dca",
+     "gross_bp_yr": 496.37
+    },
+    {
+     "bias_bp_yr": 3.961,
+     "cell": "XAUUSD/aux_trend",
+     "gross_bp_yr": 321.822
+    },
+    {
+     "bias_bp_yr": 5.226,
+     "cell": "XAUUSD/lead_lag",
+     "gross_bp_yr": 8.89
+    },
+    {
+     "bias_bp_yr": 0.552,
+     "cell": "XAUUSD/aux_extreme",
+     "gross_bp_yr": -10.783
+    },
+    {
+     "bias_bp_yr": 3.215,
+     "cell": "XAUUSD/volume_spike",
+     "gross_bp_yr": 54.62
+    },
+    {
+     "bias_bp_yr": 0.0,
+     "cell": "XAUUSD/vrp_timing",
+     "gross_bp_yr": 0.0
+    },
+    {
+     "bias_bp_yr": 0.0,
+     "cell": "XAUUSD/low_vol_rank",
+     "gross_bp_yr": 0.0
+    },
+    {
+     "bias_bp_yr": 4.453,
+     "cell": "XAUUSD/rsi2_trend",
+     "gross_bp_yr": 57.735
+    },
+    {
+     "bias_bp_yr": 0.0,
+     "cell": "XAUUSD/intraday_momentum",
+     "gross_bp_yr": 0.0
+    },
+    {
+     "bias_bp_yr": 1.39,
+     "cell": "XAUUSD/opex_week",
+     "gross_bp_yr": -68.308
+    },
+    {
+     "bias_bp_yr": 0.0,
+     "cell": "XAUUSD/nr7_close",
+     "gross_bp_yr": 0.0
+    },
+    {
+     "bias_bp_yr": 4.04,
+     "cell": "XAUUSD/abnormal_drop",
+     "gross_bp_yr": 45.91
+    }
+   ]
+  },
+  "E3": {
+   "cells_with_positive_advantage_and_extra_orders": 44,
+   "flat_fee_cells": 108,
+   "median_break_even_usd": 4552.5,
+   "rows": [
+    {
+     "advantage_yr": 0.04518,
+     "break_even_usd": 929.0,
+     "cell": "AMD/ts_momentum",
+     "extra_orders_yr": 20.99
+    },
+    {
+     "advantage_yr": 0.00899,
+     "break_even_usd": 2837.0,
+     "cell": "AMD/stretch_reversion",
+     "extra_orders_yr": 12.75
+    },
+    {
+     "advantage_yr": 0.01276,
+     "break_even_usd": 3767.0,
+     "cell": "AMD/seasonality",
+     "extra_orders_yr": 24.03
+    },
+    {
+     "advantage_yr": 0.02814,
+     "break_even_usd": 2892.0,
+     "cell": "AMD/rsi_reversion",
+     "extra_orders_yr": 40.69
+    },
+    {
+     "advantage_yr": -0.0232,
+     "break_even_usd": null,
+     "cell": "AMD/breakout",
+     "extra_orders_yr": 8.43
+    },
+    {
+     "advantage_yr": -0.00326,
+     "break_even_usd": null,
+     "cell": "AMD/ma_cross",
+     "extra_orders_yr": 32.15
+    },
+    {
+     "advantage_yr": 0.08148,
+     "break_even_usd": 1032.0,
+     "cell": "AMD/ma_crossover",
+     "extra_orders_yr": 42.03
+    },
+    {
+     "advantage_yr": -0.00531,
+     "break_even_usd": null,
+     "cell": "AMD/stoch_rsi",
+     "extra_orders_yr": 19.73
+    },
+    {
+     "advantage_yr": -0.01384,
+     "break_even_usd": null,
+     "cell": "AMD/bollinger_squeeze",
+     "extra_orders_yr": 2.87
+    },
+    {
+     "advantage_yr": -0.02775,
+     "break_even_usd": null,
+     "cell": "AMD/macd",
+     "extra_orders_yr": 51.44
+    },
+    {
+     "advantage_yr": -0.00085,
+     "break_even_usd": null,
+     "cell": "AMD/hull_ma",
+     "extra_orders_yr": 65.53
+    },
+    {
+     "advantage_yr": 0.01604,
+     "break_even_usd": 518.0,
+     "cell": "AMD/log_corridor",
+     "extra_orders_yr": 4.16
+    },
+    {
+     "advantage_yr": 0.03643,
+     "break_even_usd": 1388.0,
+     "cell": "AMD/vcp",
+     "extra_orders_yr": 25.29
+    },
+    {
+     "advantage_yr": -0.00894,
+     "break_even_usd": null,
+     "cell": "AMD/divergence",
+     "extra_orders_yr": 5.69
+    },
+    {
+     "advantage_yr": 0.07745,
+     "break_even_usd": 268.0,
+     "cell": "AMD/dead_cat",
+     "extra_orders_yr": 10.38
+    },
+    {
+     "advantage_yr": 0.06847,
+     "break_even_usd": null,
+     "cell": "AMD/martingale_dca",
+     "extra_orders_yr": -64.81
+    },
+    {
+     "advantage_yr": 0.02036,
+     "break_even_usd": 1656.0,
+     "cell": "AMD/aux_trend",
+     "extra_orders_yr": 16.86
+    },
+    {
+     "advantage_yr": -0.02809,
+     "break_even_usd": null,
+     "cell": "AMD/lead_lag",
+     "extra_orders_yr": 18.39
+    },
+    {
+     "advantage_yr": 0.00441,
+     "break_even_usd": 1634.0,
+     "cell": "AMD/aux_extreme",
+     "extra_orders_yr": 3.6
+    },
+    {
+     "advantage_yr": 0.00339,
+     "break_even_usd": 1845.0,
+     "cell": "AMD/volume_spike",
+     "extra_orders_yr": 3.13
+    },
+    {
+     "advantage_yr": 0.0,
+     "break_even_usd": null,
+     "cell": "AMD/vrp_timing",
+     "extra_orders_yr": 0.0
+    },
+    {
+     "advantage_yr": 0.0,
+     "break_even_usd": null,
+     "cell": "AMD/low_vol_rank",
+     "extra_orders_yr": 0.0
+    },
+    {
+     "advantage_yr": -0.00937,
+     "break_even_usd": null,
+     "cell": "AMD/rsi2_trend",
+     "extra_orders_yr": 18.31
+    },
+    {
+     "advantage_yr": 0.0,
+     "break_even_usd": null,
+     "cell": "AMD/intraday_momentum",
+     "extra_orders_yr": 0.0
+    },
+    {
+     "advantage_yr": -0.00938,
+     "break_even_usd": null,
+     "cell": "AMD/opex_week",
+     "extra_orders_yr": 11.97
+    },
+    {
+     "advantage_yr": 0.0,
+     "break_even_usd": null,
+     "cell": "AMD/nr7_close",
+     "extra_orders_yr": 0.0
+    },
+    {
+     "advantage_yr": -0.00094,
+     "break_even_usd": null,
+     "cell": "AMD/abnormal_drop",
+     "extra_orders_yr": 15.43
+    },
+    {
+     "advantage_yr": 0.00503,
+     "break_even_usd": 10771.0,
+     "cell": "EURUSD/ts_momentum",
+     "extra_orders_yr": 27.1
+    },
+    {
+     "advantage_yr": -0.00029,
+     "break_even_usd": null,
+     "cell": "EURUSD/stretch_reversion",
+     "extra_orders_yr": 13.89
+    },
+    {
+     "advantage_yr": 0.00207,
+     "break_even_usd": 22125.0,
+     "cell": "EURUSD/seasonality",
+     "extra_orders_yr": 22.94
+    },
+    {
+     "advantage_yr": 0.007,
+     "break_even_usd": 11120.0,
+     "cell": "EURUSD/rsi_reversion",
+     "extra_orders_yr": 38.94
+    },
+    {
+     "advantage_yr": 0.00338,
+     "break_even_usd": 4722.0,
+     "cell": "EURUSD/breakout",
+     "extra_orders_yr": 7.98
+    },
+    {
+     "advantage_yr": -0.00049,
+     "break_even_usd": null,
+     "cell": "EURUSD/ma_cross",
+     "extra_orders_yr": 33.08
+    },
+    {
+     "advantage_yr": 0.00394,
+     "break_even_usd": 22313.0,
+     "cell": "EURUSD/ma_crossover",
+     "extra_orders_yr": 43.94
+    },
+    {
+     "advantage_yr": -0.00412,
+     "break_even_usd": null,
+     "cell": "EURUSD/stoch_rsi",
+     "extra_orders_yr": 19.67
+    },
+    {
+     "advantage_yr": 0.00753,
+     "break_even_usd": 601.0,
+     "cell": "EURUSD/bollinger_squeeze",
+     "extra_orders_yr": 2.26
+    },
+    {
+     "advantage_yr": -0.00171,
+     "break_even_usd": null,
+     "cell": "EURUSD/macd",
+     "extra_orders_yr": 52.78
+    },
+    {
+     "advantage_yr": 0.00027,
+     "break_even_usd": 511100.0,
+     "cell": "EURUSD/hull_ma",
+     "extra_orders_yr": 67.98
+    },
+    {
+     "advantage_yr": -0.00098,
+     "break_even_usd": null,
+     "cell": "EURUSD/log_corridor",
+     "extra_orders_yr": 4.15
+    },
+    {
+     "advantage_yr": -0.00656,
+     "break_even_usd": null,
+     "cell": "EURUSD/vcp",
+     "extra_orders_yr": 26.0
+    },
+    {
+     "advantage_yr": 0.00438,
+     "break_even_usd": 2734.0,
+     "cell": "EURUSD/divergence",
+     "extra_orders_yr": 5.99
+    },
+    {
+     "advantage_yr": 0.0,
+     "break_even_usd": null,
+     "cell": "EURUSD/dead_cat",
+     "extra_orders_yr": 0.0
+    },
+    {
+     "advantage_yr": -0.00922,
+     "break_even_usd": null,
+     "cell": "EURUSD/martingale_dca",
+     "extra_orders_yr": 45.51
+    },
+    {
+     "advantage_yr": 0.00184,
+     "break_even_usd": 18095.0,
+     "cell": "EURUSD/aux_trend",
+     "extra_orders_yr": 16.69
+    },
+    {
+     "advantage_yr": 0.00357,
+     "break_even_usd": 10078.0,
+     "cell": "EURUSD/lead_lag",
+     "extra_orders_yr": 17.97
+    },
+    {
+     "advantage_yr": 0.00095,
+     "break_even_usd": 7247.0,
+     "cell": "EURUSD/aux_extreme",
+     "extra_orders_yr": 3.43
+    },
+    {
+     "advantage_yr": -0.00228,
+     "break_even_usd": null,
+     "cell": "EURUSD/volume_spike",
+     "extra_orders_yr": 4.42
+    },
+    {
+     "advantage_yr": 0.0,
+     "break_even_usd": null,
+     "cell": "EURUSD/vrp_timing",
+     "extra_orders_yr": 0.0
+    },
+    {
+     "advantage_yr": 0.0,
+     "break_even_usd": null,
+     "cell": "EURUSD/low_vol_rank",
+     "extra_orders_yr": 0.0
+    },
+    {
+     "advantage_yr": -0.00255,
+     "break_even_usd": null,
+     "cell": "EURUSD/rsi2_trend",
+     "extra_orders_yr": 19.54
+    },
+    {
+     "advantage_yr": 0.0,
+     "break_even_usd": null,
+     "cell": "EURUSD/intraday_momentum",
+     "extra_orders_yr": 0.0
+    },
+    {
+     "advantage_yr": 0.00161,
+     "break_even_usd": 14259.0,
+     "cell": "EURUSD/opex_week",
+     "extra_orders_yr": 11.44
+    },
+    {
+     "advantage_yr": 0.0,
+     "break_even_usd": null,
+     "cell": "EURUSD/nr7_close",
+     "extra_orders_yr": 0.0
+    },
+    {
+     "advantage_yr": 0.00054,
+     "break_even_usd": 68944.0,
+     "cell": "EURUSD/abnormal_drop",
+     "extra_orders_yr": 18.58
+    },
+    {
+     "advantage_yr": -0.01312,
+     "break_even_usd": null,
+     "cell": "SPY/ts_momentum",
+     "extra_orders_yr": 20.92
+    },
+    {
+     "advantage_yr": -0.01151,
+     "break_even_usd": null,
+     "cell": "SPY/stretch_reversion",
+     "extra_orders_yr": 11.52
+    },
+    {
+     "advantage_yr": -0.00241,
+     "break_even_usd": null,
+     "cell": "SPY/seasonality",
+     "extra_orders_yr": 24.07
+    },
+    {
+     "advantage_yr": -0.01217,
+     "break_even_usd": null,
+     "cell": "SPY/rsi_reversion",
+     "extra_orders_yr": 37.14
+    },
+    {
+     "advantage_yr": -0.00789,
+     "break_even_usd": null,
+     "cell": "SPY/breakout",
+     "extra_orders_yr": 8.22
+    },
+    {
+     "advantage_yr": -0.01414,
+     "break_even_usd": null,
+     "cell": "SPY/ma_cross",
+     "extra_orders_yr": 31.8
+    },
+    {
+     "advantage_yr": -0.02713,
+     "break_even_usd": null,
+     "cell": "SPY/ma_crossover",
+     "extra_orders_yr": 40.47
+    },
+    {
+     "advantage_yr": 0.00185,
+     "break_even_usd": 21957.0,
+     "cell": "SPY/stoch_rsi",
+     "extra_orders_yr": 20.28
+    },
+    {
+     "advantage_yr": 0.00358,
+     "break_even_usd": 1468.0,
+     "cell": "SPY/bollinger_squeeze",
+     "extra_orders_yr": 2.63
+    },
+    {
+     "advantage_yr": -0.00936,
+     "break_even_usd": null,
+     "cell": "SPY/macd",
+     "extra_orders_yr": 54.86
+    },
+    {
+     "advantage_yr": 0.00382,
+     "break_even_usd": 35399.0,
+     "cell": "SPY/hull_ma",
+     "extra_orders_yr": 67.63
+    },
+    {
+     "advantage_yr": -0.00371,
+     "break_even_usd": null,
+     "cell": "SPY/log_corridor",
+     "extra_orders_yr": 4.06
+    },
+    {
+     "advantage_yr": -0.00361,
+     "break_even_usd": null,
+     "cell": "SPY/vcp",
+     "extra_orders_yr": 30.18
+    },
+    {
+     "advantage_yr": 0.00796,
+     "break_even_usd": 929.0,
+     "cell": "SPY/divergence",
+     "extra_orders_yr": 3.7
+    },
+    {
+     "advantage_yr": 0.01028,
+     "break_even_usd": 202.0,
+     "cell": "SPY/dead_cat",
+     "extra_orders_yr": 1.04
+    },
+    {
+     "advantage_yr": -0.01988,
+     "break_even_usd": null,
+     "cell": "SPY/martingale_dca",
+     "extra_orders_yr": 62.65
+    },
+    {
+     "advantage_yr": -0.00456,
+     "break_even_usd": null,
+     "cell": "SPY/aux_trend",
+     "extra_orders_yr": 18.45
+    },
+    {
+     "advantage_yr": 0.00036,
+     "break_even_usd": 110447.0,
+     "cell": "SPY/lead_lag",
+     "extra_orders_yr": 20.13
+    },
+    {
+     "advantage_yr": -0.0001,
+     "break_even_usd": null,
+     "cell": "SPY/aux_extreme",
+     "extra_orders_yr": 3.94
+    },
+    {
+     "advantage_yr": 0.00339,
+     "break_even_usd": 2052.0,
+     "cell": "SPY/volume_spike",
+     "extra_orders_yr": 3.48
+    },
+    {
+     "advantage_yr": 0.0,
+     "break_even_usd": null,
+     "cell": "SPY/vrp_timing",
+     "extra_orders_yr": 0.0
+    },
+    {
+     "advantage_yr": 0.0,
+     "break_even_usd": null,
+     "cell": "SPY/low_vol_rank",
+     "extra_orders_yr": 0.0
+    },
+    {
+     "advantage_yr": -0.00655,
+     "break_even_usd": null,
+     "cell": "SPY/rsi2_trend",
+     "extra_orders_yr": 10.51
+    },
+    {
+     "advantage_yr": 0.0,
+     "break_even_usd": null,
+     "cell": "SPY/intraday_momentum",
+     "extra_orders_yr": 0.0
+    },
+    {
+     "advantage_yr": -0.00107,
+     "break_even_usd": null,
+     "cell": "SPY/opex_week",
+     "extra_orders_yr": 11.97
+    },
+    {
+     "advantage_yr": 0.0,
+     "break_even_usd": null,
+     "cell": "SPY/nr7_close",
+     "extra_orders_yr": 0.0
+    },
+    {
+     "advantage_yr": -0.01342,
+     "break_even_usd": null,
+     "cell": "SPY/abnormal_drop",
+     "extra_orders_yr": 22.08
+    },
+    {
+     "advantage_yr": -0.00599,
+     "break_even_usd": null,
+     "cell": "XAUUSD/ts_momentum",
+     "extra_orders_yr": 25.74
+    },
+    {
+     "advantage_yr": -0.00389,
+     "break_even_usd": null,
+     "cell": "XAUUSD/stretch_reversion",
+     "extra_orders_yr": 11.84
+    },
+    {
+     "advantage_yr": -0.00024,
+     "break_even_usd": null,
+     "cell": "XAUUSD/seasonality",
+     "extra_orders_yr": 22.23
+    },
+    {
+     "advantage_yr": 0.00265,
+     "break_even_usd": 31284.0,
+     "cell": "XAUUSD/rsi_reversion",
+     "extra_orders_yr": 41.47
+    },
+    {
+     "advantage_yr": 0.00382,
+     "break_even_usd": 4383.0,
+     "cell": "XAUUSD/breakout",
+     "extra_orders_yr": 8.38
+    },
+    {
+     "advantage_yr": -0.00829,
+     "break_even_usd": null,
+     "cell": "XAUUSD/ma_cross",
+     "extra_orders_yr": 35.23
+    },
+    {
+     "advantage_yr": -0.01405,
+     "break_even_usd": null,
+     "cell": "XAUUSD/ma_crossover",
+     "extra_orders_yr": 44.92
+    },
+    {
+     "advantage_yr": 0.01284,
+     "break_even_usd": 3120.0,
+     "cell": "XAUUSD/stoch_rsi",
+     "extra_orders_yr": 20.04
+    },
+    {
+     "advantage_yr": 0.01108,
+     "break_even_usd": 470.0,
+     "cell": "XAUUSD/bollinger_squeeze",
+     "extra_orders_yr": 2.6
+    },
+    {
+     "advantage_yr": -0.00026,
+     "break_even_usd": null,
+     "cell": "XAUUSD/macd",
+     "extra_orders_yr": 52.76
+    },
+    {
+     "advantage_yr": 0.00225,
+     "break_even_usd": 58245.0,
+     "cell": "XAUUSD/hull_ma",
+     "extra_orders_yr": 65.55
+    },
+    {
+     "advantage_yr": 0.00682,
+     "break_even_usd": 1149.0,
+     "cell": "XAUUSD/log_corridor",
+     "extra_orders_yr": 3.92
+    },
+    {
+     "advantage_yr": 7e-05,
+     "break_even_usd": 765261.0,
+     "cell": "XAUUSD/vcp",
+     "extra_orders_yr": 26.54
+    },
+    {
+     "advantage_yr": -0.00105,
+     "break_even_usd": null,
+     "cell": "XAUUSD/divergence",
+     "extra_orders_yr": 5.16
+    },
+    {
+     "advantage_yr": 0.00243,
+     "break_even_usd": 340.0,
+     "cell": "XAUUSD/dead_cat",
+     "extra_orders_yr": 0.41
+    },
+    {
+     "advantage_yr": -0.00639,
+     "break_even_usd": null,
+     "cell": "XAUUSD/martingale_dca",
+     "extra_orders_yr": 41.29
+    },
+    {
+     "advantage_yr": 0.00274,
+     "break_even_usd": 14056.0,
+     "cell": "XAUUSD/aux_trend",
+     "extra_orders_yr": 19.29
+    },
+    {
+     "advantage_yr": 0.00781,
+     "break_even_usd": 4763.0,
+     "cell": "XAUUSD/lead_lag",
+     "extra_orders_yr": 18.59
+    },
+    {
+     "advantage_yr": -9e-05,
+     "break_even_usd": null,
+     "cell": "XAUUSD/aux_extreme",
+     "extra_orders_yr": 3.33
+    },
+    {
+     "advantage_yr": 0.00193,
+     "break_even_usd": 4790.0,
+     "cell": "XAUUSD/volume_spike",
+     "extra_orders_yr": 4.62
+    },
+    {
+     "advantage_yr": 0.0,
+     "break_even_usd": null,
+     "cell": "XAUUSD/vrp_timing",
+     "extra_orders_yr": 0.0
+    },
+    {
+     "advantage_yr": 0.0,
+     "break_even_usd": null,
+     "cell": "XAUUSD/low_vol_rank",
+     "extra_orders_yr": 0.0
+    },
+    {
+     "advantage_yr": 0.00395,
+     "break_even_usd": 8262.0,
+     "cell": "XAUUSD/rsi2_trend",
+     "extra_orders_yr": 16.3
+    },
+    {
+     "advantage_yr": 0.0,
+     "break_even_usd": null,
+     "cell": "XAUUSD/intraday_momentum",
+     "extra_orders_yr": 0.0
+    },
+    {
+     "advantage_yr": -0.00037,
+     "break_even_usd": null,
+     "cell": "XAUUSD/opex_week",
+     "extra_orders_yr": 11.09
+    },
+    {
+     "advantage_yr": 0.0,
+     "break_even_usd": null,
+     "cell": "XAUUSD/nr7_close",
+     "extra_orders_yr": 0.0
+    },
+    {
+     "advantage_yr": 0.00214,
+     "break_even_usd": 17425.0,
+     "cell": "XAUUSD/abnormal_drop",
+     "extra_orders_yr": 18.67
+    }
+   ]
+  },
+  "E4": {
+   "median_episodes_1y": 4,
+   "median_orders_1y": 29,
+   "median_rt_equivalents_1y": 4.0,
+   "share_orders_reach_30": 0.496,
+   "share_rt_equiv_reach_30": 0.059
+  },
+  "E5": {
+   "median_netting_saving_share": 0.0,
+   "opposite_turn_bars": 8697
+  },
+  "cells": 135,
+  "failed": [],
+  "notes": {
+   "I1": 0,
+   "I2": 0,
+   "I3": 0,
+   "I4": 0,
+   "I5": 0,
+   "I6": 0,
+   "I7": 0
+  },
+  "skipped": [],
+  "worst": {
+   "I1_rel": 1.89e-13,
+   "I2_rel": 0.0
+  }
+ },
+ "planted": [],
+ "run_on": "2026-11-10",
+ "seed": 20261022,
+ "verdict": "GREEN"
+}
