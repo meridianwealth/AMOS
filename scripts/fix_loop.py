@@ -8,6 +8,15 @@
     python scripts/fix_loop.py prove    ROW --plant TESTNODE --twin TESTNODE --note research/R-....md
     python scripts/fix_loop.py record   ROW --commit SHA [--addendum N]
     python scripts/fix_loop.py read     ROW --reader ID --perspective consumer|store|ruling --klass K.. --locus PATH --gap TEXT
+    python scripts/fix_loop.py progress CLUSTER --step N --next TEXT [--file P ...] [--commit SHA ...] [--evidence TEXT]
+    python scripts/fix_loop.py show     [CLUSTER]           # where this session's open hands are (or one cluster's)
+    python scripts/fix_loop.py dead-holders                 # claims whose session the registry shows not running
+
+`progress`, `show` and `dead-holders` are F148 / CL-615's: a board HAND's
+progress in the same builder log (`fix_loop.hand_event`), opened by the board,
+so a compaction, a restart or a re-hand resumes where the build was. The
+session is `--session` or AMOS_SESSION; the stores are the LIVE tree's, read
+from a linked worktree through `live_root`.
 
 `read` is the BLIND READER's verb, not the builder's: a different session reads
 `pack` (which carries no diagnosis), names the gap from one assigned
@@ -63,8 +72,18 @@ def main(argv=None) -> int:
     rd.add_argument("--perspective", required=True); rd.add_argument("--klass", required=True)
     rd.add_argument("--locus", required=True); rd.add_argument("--gap", required=True)
     r = sub.add_parser("record"); r.add_argument("row"); r.add_argument("--commit", required=True); r.add_argument("--addendum")
+    pg = sub.add_parser("progress"); pg.add_argument("cluster"); pg.add_argument("--step", type=int, required=True)
+    pg.add_argument("--next", required=True); pg.add_argument("--file", action="append", default=[])
+    pg.add_argument("--commit", action="append", default=[]); pg.add_argument("--evidence")
+    pg.add_argument("--session", default=os.environ.get("AMOS_SESSION"))
+    sh = sub.add_parser("show"); sh.add_argument("cluster", nargs="?")
+    sh.add_argument("--session", default=os.environ.get("AMOS_SESSION"))
+    sub.add_parser("dead-holders")
     a = ap.parse_args(argv)
-    today = _dt.date.today().isoformat()          # THE ONE CLOCK READ
+    now = _dt.datetime.now(_dt.timezone.utc)      # THE ONE CLOCK READ
+    today = now.date().isoformat()
+    if a.cmd in ("progress", "show", "dead-holders"):
+        return _spine(a, today, now.strftime("%H:%M:%SZ"))
     if a.cmd == "queue":
         rows = fl.load(HEALTH)
         items = [x for x in fl.queue(rows, today) if a.role in ("all", x["role"])][: a.top]
@@ -118,6 +137,46 @@ def main(argv=None) -> int:
                                addendum=a.addendum)
     except ValueError as exc:
         print(f"REFUSED: {exc}"); return 2
+    print(json.dumps(e, sort_keys=True))
+    return 0
+
+
+def _spine(a, today: str, at: str) -> int:
+    """F148 / CL-615: the hand-progress verbs, on the LIVE tree's stores."""
+    from adaptive_apex.governance import assignments as AS
+    from adaptive_apex.governance import build_progress as BP
+    from adaptive_apex.governance import live_root as LR
+    live = LR.live_root(REPO)
+    health = os.path.join(str(live), "data", "health")
+    board = AS._rows(AS.ledger_path())
+    if a.cmd == "dead-holders":
+        from adaptive_apex.governance import fold_claims as FC
+        from adaptive_apex.governance import shell_law as SL
+        st = FC.fold(FC.load(os.path.join(str(live), FC.LEDGER_REL)))
+        found = BP.dead_holders(st.active.values(), BP.registry_names(SL.SESSIONS_DIR, BP.pid_alive))
+        for d in found:
+            print(f"{d['state']:6} {d['session']:40} {d['cluster']:34} {len(d['units'])} unit(s)")
+        print(f"{len(found)} claim(s) whose holder the session registry does not show running; "
+              "nothing was released")
+        return 0
+    if not a.session:
+        print("REFUSED: no session (pass --session or set AMOS_SESSION)"); return 2
+    if a.cmd == "show":
+        views = ([fl.hand_progress(fl._rows(fl.loop_paths(health)[1]), board, a.cluster)] if a.cluster
+                 else fl.open_hand_progress(health, board, a.session))
+        print(fl.progress_block(views, budget=10**6) if views else f"{a.session} holds no open hand")
+        return 0
+    try:
+        e = fl.hand_event(health, board, cluster=a.cluster, session=a.session, verb="progressed",
+                          on=today, at=at, step=a.step, next=a.next, files=a.file,
+                          commits=a.commit, evidence=a.evidence)
+    except ValueError as exc:
+        print(f"REFUSED: {exc}"); return 2
+    try:                                    # the status line's cache; the record is already written
+        BP.write_status(live, a.session, hand=f"{a.cluster}#{e['inst']}", step=e["step"],
+                        next=e["next"], progress_on=f"{today} {at}")
+    except Exception as exc:                # noqa: BLE001 - named, never silent
+        print(f"(status cache not written: {type(exc).__name__}: {exc})")
     print(json.dumps(e, sort_keys=True))
     return 0
 

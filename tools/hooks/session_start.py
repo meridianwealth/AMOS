@@ -123,6 +123,20 @@ def binding(session, cwd: str):
     return lines, unread
 
 
+def progress_lines(session: str, cwd: str) -> str:
+    """F148 / CL-615: the session's open hands' progress from the fix loop's
+    builder log, inside `fix_loop.PROGRESS_BUDGET`, placed BEFORE the rules so
+    `fit` drops section 28 clauses and cuts the tail long before it reaches
+    it. It writes nothing, as addendum 940's reading requires of this script:
+    the status line's cache is written by the progress verb alone."""
+    from adaptive_apex.governance import assignments as AS, live_root
+    from adaptive_apex.health import fix_loop as fl
+    live = live_root.live_root(cwd)
+    views = fl.open_hand_progress(os.path.join(str(live), "data", "health"),
+                                  AS._rows(AS.ledger_path()), session)
+    return fl.progress_block(views) if views else "BUILD PROGRESS: no open hand on the board"
+
+
 def fit(out: str) -> str:
     """`out` within BUDGET: whole trailing clauses of the section 28 block are
     dropped and named, never a clause cut mid-sentence; only if that is not
@@ -171,6 +185,11 @@ def compose(event: dict, *, project: str, vault=None, env=None, sessions_dir=Non
         unread += u
     except Exception as e:                  # noqa: BLE001 - named, never silent
         unread.append(f"the board ({type(e).__name__}: {e})")
+    if session:
+        try:                                # F148 / CL-615: where each open hand's build WAS
+            parts += ["", progress_lines(session, cwd)]
+        except Exception as e:              # noqa: BLE001
+            unread.append(f"the builder log's progress ({type(e).__name__}: {e})")
     try:                                    # F140 / CL-572: what a cleared session's closes came to
         from adaptive_apex.governance import close_queue as CQ
         from adaptive_apex.governance import live_root as _LR

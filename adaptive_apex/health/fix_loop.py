@@ -195,6 +195,8 @@ def fold(checker_events: List[dict], agent_events: List[dict]) -> Dict[str, dict
             if e.get("proof"):
                 r["closed_proof"][inst] = e.get("proof")
     for e in agent_events:
+        if is_hand_row(e.get("row")):
+            continue                         # F148 / CL-615: a board hand's row, read by `hand_progress`
         r = _row(canon_row(e.get("row")))
         v, inst = e.get("verb"), int(e.get("inst") or 0)
         if e.get("who") != "agent" or v not in AGENT_VERBS:
@@ -679,3 +681,148 @@ def agent_event(health_root: str, *, row: str, verb: str, on: str, **fields) -> 
     _cp, ap = loop_paths(health_root)
     append_line(ap, json.dumps(e, sort_keys=True))
     return e
+
+
+# --------------------------------------------------------------------------
+# F148 / CL-615: a board HAND's progress, in the same builder log
+# --------------------------------------------------------------------------
+#
+# The log above was designed for the builder's account (`agent_events.jsonl`)
+# and had never been written (measured 2026-11-10: the file did not exist):
+# its verbs accept only an `FX-` row the checker opened from a health work
+# order, and every build since 2026-10-05 has been a board hand of CL rows.
+# So a hand gets a row of its own here — `H-<cluster>` — OPENED BY THE BOARD
+# (`tools/assignments.py`'s `handed` event, read when the record is read), so
+# "the agent never opens a row" still holds: the board plays the checker's
+# part. One record, not a second (CL-615's bundle, item 1). The nightly's
+# `fold` skips these rows; `hand_progress` reads them.
+#
+# What it records: where the build IS — a FIX_DRILL step and the next act,
+# with the files, commits and evidence in flight — so a compaction, a restart
+# or a re-hand resumes there instead of re-deriving it (R-CL615 §Gap).
+
+HAND_PREFIX = "H-"
+#: the agent's verbs on a hand row. The drill's judgement verbs (diagnosed,
+#: contracted, proved, recorded) stay on the checker's FX rows: their audit
+#: (`fix_judgement.check_agent_event`) reads a health queue row a CL build has
+#: not got. Stated out of scope here, not silently absent.
+HAND_VERBS = ("taken", "progressed")
+#: FIX_DRILL.md's steps table, 1..23 — held equal to the table by
+#: tests/test_cl615_continuity_spine.py, never re-counted by hand.
+DRILL_STEPS = 23
+#: a priori: one line a reader acts on; longer is a paragraph nobody re-reads
+NEXT_CHARS = 300
+#: a priori: the default room a hook gives the block — under half of the
+#: documented 10,000-character hook output cap, so the start hook's rules and
+#: section 28 keep the rest (R-CL615 pre-mortem 2)
+PROGRESS_BUDGET = 4000
+
+
+def hand_row(cluster: str) -> str:
+    return HAND_PREFIX + str(cluster)
+
+
+def is_hand_row(rid) -> bool:
+    return str(rid or "").startswith(HAND_PREFIX)
+
+
+def _board_current(board_events, cluster: str):
+    from adaptive_apex.governance import assignments as AS
+    hist = AS.fold(board_events).get(cluster) or []
+    return (hist[-1] if hist else None), hist
+
+
+def hand_event(health_root: str, board_events, *, cluster: str, session: str, verb: str,
+               on: str, at: Optional[str] = None, **fields) -> dict:
+    """Append one agent event on a board hand's row: refused unless the board
+    reads `cluster` OPEN and held by `session`. `progressed` carries `step`
+    (a FIX_DRILL step) and `next` (the next act, one line), optionally
+    `files`, `commits` and `evidence`. `on` and `at` are the caller's clock,
+    read once at the edge (Standing rules: determinism)."""
+    if verb not in HAND_VERBS:
+        raise ValueError(f"a hand row's verbs are {HAND_VERBS}; {verb!r} is not one of them")
+    cur, _hist = _board_current(board_events, cluster)
+    if cur is None or cur.state != "OPEN":
+        raise ValueError(f"{cluster} has no OPEN hand on the board; only the board opens a hand row")
+    if cur.session != session:
+        raise ValueError(f"{cur.session} holds {cur.key}, not {session}")
+    e = {"row": hand_row(cluster), "who": "agent", "verb": verb, "inst": cur.number,
+         "session": session, "on": on}
+    if at:
+        e["at"] = at
+    if verb == "progressed":
+        step, nxt = fields.get("step"), str(fields.get("next") or "").strip()
+        if not isinstance(step, int) or isinstance(step, bool) or not 1 <= step <= DRILL_STEPS:
+            raise ValueError(f"step must be a FIX_DRILL step, 1..{DRILL_STEPS}")
+        if not nxt:
+            raise ValueError("next must name the next act, in one line")
+        e.update(step=step, next=nxt[:NEXT_CHARS])
+        for k in ("files", "commits"):
+            if fields.get(k):
+                e[k] = [str(x) for x in fields[k]]
+        if fields.get("evidence"):
+            e["evidence"] = str(fields["evidence"])
+    _cp, ap = loop_paths(health_root)
+    os.makedirs(os.path.dirname(ap), exist_ok=True)
+    append_line(ap, json.dumps(e, sort_keys=True))
+    return e
+
+
+def hand_progress(agent_events, board_events, cluster: str) -> dict:
+    """The current hand of `cluster` and where its build is: `latest` is the
+    newest `progressed` of THIS instance (None when none), `previous` the last
+    one of the instance before — so a re-handed session starts where the last
+    one stopped, and says it is someone else's account."""
+    cur, hist = _board_current(board_events, cluster)
+    row = hand_row(cluster)
+    by_inst: Dict[int, List[dict]] = defaultdict(list)
+    for e in agent_events:
+        if e.get("row") == row and e.get("who") == "agent" and e.get("verb") == "progressed":
+            by_inst[int(e.get("inst") or 0)].append(e)
+    n = cur.number if cur else 0
+    prev = next((by_inst[i][-1] for i in range(n - 1, 0, -1) if by_inst.get(i)), None)
+    return {"key": cur.key if cur else f"{cluster}#0", "session": cur.session if cur else None,
+            "state": cur.state if cur else "ABSENT", "latest": (by_inst.get(n) or [None])[-1],
+            "previous": prev, "count": len(by_inst.get(n) or [])}
+
+
+def open_hand_progress(health_root: str, board_events, session: str) -> List[dict]:
+    """`hand_progress` for every OPEN hand `session` holds on the board."""
+    from adaptive_apex.governance import assignments as AS
+    agent = _rows(loop_paths(health_root)[1])
+    keys = [c for c, h in sorted(AS.fold(board_events).items())
+            if h and h[-1].state == "OPEN" and h[-1].session == session]
+    return [hand_progress(agent, board_events, c) for c in keys]
+
+
+def _one(e: dict) -> List[str]:
+    out = [f"  at FIX_DRILL step {e.get('step')} ({e.get('on')}{' ' + e['at'] if e.get('at') else ''}, "
+           f"{e.get('session')}); NEXT: {e.get('next')}"]
+    if e.get("files"):
+        out.append("  files in flight: " + ", ".join(e["files"]))
+    if e.get("commits"):
+        out.append("  commits: " + ", ".join(e["commits"]))
+    if e.get("evidence"):
+        out.append("  evidence: " + e["evidence"])
+    return out
+
+
+def progress_block(views: List[dict], budget: int = PROGRESS_BUDGET) -> str:
+    """The text the hooks carry: each open hand's latest progress, or a line
+    saying none was recorded, cut to `budget` (the cut said)."""
+    lines = ["BUILD PROGRESS (the fix loop's builder log, F148 / CL-615): where each open hand's "
+             "build was, as its builder recorded it"]
+    for v in views:
+        lines.append(f"{v['key']} (held by {v['session']}; {v['count']} progress row(s)):")
+        if v.get("latest"):
+            lines += _one(v["latest"])
+        else:
+            lines.append("  NO PROGRESS RECORDED for this hand")
+        if v.get("previous") and not v.get("latest"):
+            lines.append("  the previous hand stopped here:")
+            lines += _one(v["previous"])
+    text = "\n".join(lines)
+    if len(text) > budget:
+        tail = "\n... (cut at the hook's budget; read the builder log for the rest)"
+        text = text[: budget - len(tail)].rstrip() + tail
+    return text
