@@ -197,7 +197,10 @@ REPLAYS: Dict[str, Replay] = {r.replay_id: r for r in (
            "LOCUS is a file the fix changed, reaches the bar Hussain sets",
            "MILESTONE_LEDGER.md, the CL-616 amendment under addendum 1122 (541c3144); "
            "research/R-CLAUDE-CODE-FEATURES-2026-11-10.md section 12",
-           rule="wilson", bar=None),
+           # The bar: 0.60, set by Hussain ("a", ledger note under addendum 1122, 454f8fd1) from the measured
+           # distribution, and the value section 12's simulation used before any model was run. No model
+           # cleared it on 2026-11-10, so the blind reader stays ADVISORY ONLY; a new model version re-runs.
+           rule="wilson", bar=0.60),
 )}
 
 

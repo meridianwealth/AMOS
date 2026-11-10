@@ -304,7 +304,8 @@ def _wq(k, n=30, model=EXACT):
     return _qual("blind_reader", model=model, passed=tuple([True] * k + [False] * (n - k)))
 
 
-def test_plant_a_wilson_replay_with_no_bar_qualifies_no_one():
+def test_plant_a_wilson_replay_with_no_bar_qualifies_no_one(monkeypatch):
+    monkeypatch.setitem(AR.REPLAYS, "RP-BLIND-2", dataclasses.replace(AR.REPLAYS["RP-BLIND-2"], bar=None))
     with pytest.raises(AR.RoleRefused, match="ADVISORY ONLY"):
         AR.assign("blind_reader", EXACT, quals=(_wq(30),))
 
@@ -327,4 +328,12 @@ def test_the_retired_two_case_replay_no_longer_qualifies_the_blind_reader():
 
 def test_a_wilson_record_is_described_by_its_bound_and_the_bar_never_as_not_qualified():
     s = AR.describe(_wq(20))
-    assert "20 of 30" in s and "Wilson 95% lower 0.488" in s and "ADVISORY ONLY" in s and "NOT qualified" not in s
+    assert "20 of 30" in s and "Wilson 95% lower 0.488" in s and "below the bar 0.6" in s and "NOT qualified" not in s
+
+
+def test_the_ruled_bar_is_060_and_no_measured_model_clears_it():
+    # Hussain, "a" (454f8fd1): bar 0.60. Measured 2026-11-10: opus 22/30 (0.556), sonnet 20/30, haiku 16/30.
+    assert AR.REPLAYS["RP-BLIND-2"].bar == 0.60
+    for m in ("claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"):
+        with pytest.raises(AR.RoleRefused, match="below the bar"):
+            AR.assign("blind_reader", m)
