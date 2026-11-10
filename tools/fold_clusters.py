@@ -1751,7 +1751,7 @@ CLUSTERS = (
     Cluster(
         key="F147-NR7-SINGLE-VARIANT",
         mechanism="`research/station_doors.py` calls the ensemble with no `omitted` reasons, so a family with a one-point grid (nr7_close, admitted under CL-577) raises EnsembleMisuse in the creation station",
-        rows=("584",),
+        rows=("584", "614"),
         founded_on=("584",),
         files=("adaptive_apex/research/station_doors.py", "scripts/run_specifications.py"),
         tier=1,
