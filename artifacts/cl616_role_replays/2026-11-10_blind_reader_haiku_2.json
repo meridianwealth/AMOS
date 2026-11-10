@@ -1,0 +1,56 @@
+{
+ "agent_role": "blind_reader",
+ "cases": [
+  {
+   "case": "CL-506",
+   "commit": "dbb7c0685dd09ecaf91d72c67f16f7f0a96b7c07",
+   "cost_usd": 0.01888088,
+   "detail": {
+    "agree": false,
+    "locus_match": false,
+    "read": {
+     "gap": "the closure walk counts every module an import statement reaches, with no check that a standing loop executes it, so the 208\u2192929 jump is read as loop reach and the census tests in tests/test_git_env_census.py go RED without anything bounding the growth.",
+     "klass": "K05",
+     "locus": "adaptive_apex/governance/import_closure.py"
+    },
+    "why": "LOCUS is not the fix's file"
+   },
+   "model_ids": [
+    "claude-haiku-5-5"
+   ],
+   "passed": false,
+   "reply": "KLASS: K05\nLOCUS: adaptive_apex/governance/import_closure.py\nGAP: the closure walk counts every module an import statement reaches, with no check that a standing loop executes it, so the 208\u2192929 jump is read as loop reach and the census tests in tests/test_git_env_census.py go RED without anything bounding the growth.",
+   "returncode": 0,
+   "session_id": "5aea3e0f-0e56-4aa2-aac3-0fe3419938cf"
+  },
+  {
+   "case": "CL-600",
+   "commit": "929e33d6c6a715fca41a7b7f9775a3165378c6ab",
+   "cost_usd": 0.05160749,
+   "detail": {
+    "agree": false,
+    "locus_match": true,
+    "read": {
+     "gap": "select_tests` re-reads every `tests/test_*.py` and rebuilds the closure index on each call, and `real_record` reaches it once per cluster via `verify` with the default `closure=True`, so the board-wide pass costs clusters \u00d7 test files, where the nightly's `closure=False` path avoids it.",
+     "klass": "K00:per-cluster-test-selection-rescans",
+     "locus": "adaptive_apex/governance/handoff_check.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "reply": "KLASS: K00:per-cluster-test-selection-rescans\nLOCUS: adaptive_apex/governance/handoff_check.py\nGAP: `select_tests` re-reads every `tests/test_*.py` and rebuilds the closure index on each call, and `real_record` reaches it once per cluster via `verify` with the default `closure=True`, so the board-wide pass costs clusters \u00d7 test files, where the nightly's `closure=False` path avoids it.",
+   "returncode": 0,
+   "session_id": "359daea1-44cc-4fb1-97ce-1872e52e5138"
+  }
+ ],
+ "cost_usd": 0.070488,
+ "model_ids": [
+  "claude-haiku-5-5"
+ ],
+ "model_requested": "haiku",
+ "on": "2026-11-10",
+ "replay_id": "RP-BLIND-1"
+}

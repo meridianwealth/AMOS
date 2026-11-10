@@ -1,0 +1,385 @@
+"""THE AGENT ROLE REGISTRY — one vendor-neutral record of what each agent role may do, and which
+model has EARNED it (F149 / CL-616; research/R-CL616-agent-role-registry.md).
+
+WHY. Until this module, an agent's limits lived only in the brief someone wrote for it: 68 of 93 helper
+calls since 2026-10-15 were general-purpose agents with a hand-written brief, and 89 of 93 inherited the
+caller's model. Nothing said which role a cheaper or local model could hold, and a test role started 5,429
+real model runs (CL-593). ARCH-06 section 28.F already binds "every agent regardless of its vendor or
+model"; this is the record those agents are bound BY.
+
+WHAT A ROLE IS HERE. `AgentRole`: its purpose, its AUTHORITY (what it may write, and through which estate
+route), its abstract tools, the HALT classes it may never act in, the records it must leave, a TIER
+(none / check / review / build — never a model name), its runner (inside the caller's session, or a
+separate session), and its QUALIFYING REPLAY. Vendor adapters are GENERATED from it
+(`adaptive_apex/governance/role_adapters.py`); nothing here names a vendor except the qualification rows,
+which name the exact model a replay ran on.
+
+THE RULE THIS MODULE ENFORCES. A model holds a role only after passing that role's replay, recorded under
+the EXACT model id the run reported (`assign`). An alias such as "haiku" is refused: the model behind an
+alias moves, and a pass recorded against an alias says nothing about the model it now names. A tier-none
+role refuses every model: it is code. A qualification is reported with its n, and n=1 reads "passed once",
+never a rate (section 11: "One replay per cell — a direction, not a rate").
+
+NOT THE SAME "ROLE". `adaptive_apex/health/fix_loop.py` `role_of` returns who OWNS a fix-loop row
+(`engineering`, `sitting`). That is a different object; the key here is `agent_role` throughout.
+
+AUTHORITY. Every role's authority and tier is Hussain's ruling (the CL-616 ruling cell). The three roles
+below are built on his "do it" (relayed by amos-assistant, 2026-11-10) as the registry's first concrete
+entries, and every one reads PROVISIONAL until he rules. The other roles in use are NAMED, not defined.
+
+Pure: no clock, no I/O, no model.
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from typing import Dict, List, Optional, Sequence, Tuple
+
+#: The four tiers, weakest first. A tier is a class of TASK, not a model: `check` is a lookup against the
+#: record, `review` a judgement, `build` an author, `none` code with no model at all.
+TIERS: Tuple[str, ...] = ("none", "check", "review", "build")
+
+#: FIX_DRILL step 6's eight HALT classes, in its order. A role listing one may never act in it.
+HALT_CLASSES: Tuple[str, ...] = (
+    "money", "venue_order", "universe", "compliance", "amendment_s51_s46_3",
+    "append_only_rewrite", "external_send", "new_number_in_decision_path",
+)
+
+#: Abstract tools a role may be given. The read-only three are the only ones any first-entry role holds.
+READ_TOOLS: Tuple[str, ...] = ("read", "search", "list")
+WRITE_TOOLS: Tuple[str, ...] = ("write", "edit", "shell", "notebook", "web", "spawn_agent")
+ALL_TOOLS: Tuple[str, ...] = READ_TOOLS + WRITE_TOOLS
+
+RUNNERS: Tuple[str, ...] = ("in_session", "separate_session", "code")
+STATUSES: Tuple[str, ...] = ("PROVISIONAL", "RULED")
+
+#: The verdict words of the figure checker (the brief, verbatim).
+FIGURE_VERDICTS: Tuple[str, ...] = ("VERIFIED", "WRONG", "STALE", "UNVERIFIABLE")
+
+#: A model id the qualification rule accepts: a full dated or versioned id, never a bare alias.
+_ALIASES = frozenset({"haiku", "sonnet", "opus", "fable", "inherit", "default", "best"})
+_EXACT_ID = re.compile(r"^[a-z][a-z0-9.\-]*-\d[a-z0-9.\-]*$")
+
+
+class RoleRefused(ValueError):
+    """An assignment or a definition the registry refuses, with the reason."""
+
+
+@dataclass(frozen=True)
+class Replay:
+    """A role's qualifying replay: the planted test a model must pass to hold the role."""
+    replay_id: str
+    agent_role: str
+    what: str
+    cases: Tuple[str, ...]
+    pass_rule: str
+    evidence: str
+
+
+@dataclass(frozen=True)
+class AgentRole:
+    agent_role: str
+    purpose: str
+    writes: Tuple[str, ...]                 # what it may write; () is read-only
+    routes: Tuple[str, ...]                 # the estate routes its writes go through
+    tools: Tuple[str, ...]                  # abstract tools, from ALL_TOOLS
+    halt: Tuple[str, ...]                   # HALT classes it may never act in
+    records: Tuple[str, ...]                # what it must leave behind
+    tier: str
+    runner: str
+    replay: str
+    brief: str                              # the vendor-neutral instruction, rendered into every adapter
+    status: str = "PROVISIONAL"
+    ruling: str = "CL-616 (Hussain's; the three first entries on his 'do it', 2026-11-10)"
+
+
+_READ_ONLY_HALT = HALT_CLASSES              # a read-only role acts in none of them
+
+FIGURE_CHECKER_BRIEF = (
+    "You are the FIGURE CHECKER. You are read-only: you never edit, write, run a shell or spawn an agent. "
+    "You are given a DRAFT that is about to be shown to the owner. Extract every figure, state and "
+    "attribution in it, numbered C1, C2, ... in the order they appear. Check each against the RECORD "
+    "in this repository: the code (read the constant or function itself), MILESTONE_LEDGER.md read "
+    "bottom-up (the newest dated entry governs), and CLAUDE.md's dated notes. Where the repository has "
+    "tools/id_namespace.py or scripts/check_claim.py output in the prompt, use it as data. For each claim "
+    "answer exactly one of VERIFIED (the record says the same now), WRONG (the record says something "
+    "else), STALE (it was true once and a later dated record supersedes it), UNVERIFIABLE (no record "
+    "found). Answer one line per claim, in the form\n"
+    "C<n>: <VERDICT> | <the claim, short> | <file> | \"<a quote from that file>\"\n"
+    "A verdict without a file and a quote is not an answer. Do not soften a WRONG or STALE."
+)
+
+REVIEWER_BRIEF = (
+    "You are the REVIEWER AT SUBMIT. You are read-only. You are given one commit's diff from this "
+    "repository and may read the repository around it. Find CORRECTNESS defects and SIDE EFFECTS the "
+    "diff introduces: what breaks, for which caller, by which mechanism. Look beyond the changed lines: "
+    "import graphs, who consumes a changed value, what a new constant pulls in. Rate each finding HIGH, "
+    "MEDIUM or LOW. One finding per line, in the form\n"
+    "<SEVERITY> | <file> | <the mechanism, one sentence> | <the fix, one sentence>\n"
+    "Your findings inform the owner and never change a verdict. Report nothing cosmetic as HIGH."
+)
+
+BLIND_READER_BRIEF = (
+    "You are the BLIND READER (FIX_DRILL step 16). You are read-only, and you are a different session "
+    "from the builder: you have NOT seen their diagnosis and must not look for it (do not read "
+    "research/ notes or the ledger's addenda about this row). You are given an evidence pack: the "
+    "row's symptom and its fault-log text. Read the code and name the GAP from your assigned perspective "
+    "(consumer: who reads the value; store: what the record actually holds; ruling: what was ruled). "
+    "Answer in exactly these three lines and nothing else after them:\n"
+    "KLASS: <a fault class, K01..K18 or K00:<reason>>\n"
+    "LOCUS: <the one repository path where the fix must land>\n"
+    "GAP: <what is missing, one sentence>"
+)
+
+ROLES: Dict[str, AgentRole] = {r.agent_role: r for r in (
+    AgentRole(
+        agent_role="figure_checker",
+        purpose="before the assistant presents anything to the owner, verify every figure, state and "
+                "attribution in the draft against the record",
+        writes=(), routes=(), tools=READ_TOOLS, halt=_READ_ONLY_HALT,
+        records=("one verdict line per claim with a file and a quote",),
+        tier="check", runner="in_session", replay="RP-FIGURE-1", brief=FIGURE_CHECKER_BRIEF),
+    AgentRole(
+        agent_role="reviewer_at_submit",
+        purpose="review a cluster's diff for correctness and side effects when its close is submitted; "
+                "its findings inform the owner and never change a verdict",
+        writes=(), routes=(), tools=READ_TOOLS, halt=_READ_ONLY_HALT,
+        records=("one finding line per defect with severity, file, mechanism and fix",),
+        tier="review", runner="separate_session", replay="RP-REVIEW-1", brief=REVIEWER_BRIEF),
+    AgentRole(
+        agent_role="blind_reader",
+        purpose="FIX_DRILL step 16: a different session reads the evidence pack, which carries no "
+                "diagnosis, and names the gap from one assigned perspective",
+        writes=(), routes=(), tools=READ_TOOLS, halt=_READ_ONLY_HALT,
+        records=("KLASS, LOCUS and GAP lines, recorded by the estate through "
+                 "`scripts/fix_loop.py read` under the reader's own id",),
+        tier="review", runner="separate_session", replay="RP-BLIND-1", brief=BLIND_READER_BRIEF),
+)}
+
+#: Roles in use today that the registry NAMES and does not define: each definition is Hussain's ruling
+#: (research/R-CLAUDE-CODE-FEATURES-2026-11-10.md section 11, "Roles in use today").
+NAMED_UNDEFINED: Tuple[str, ...] = (
+    "builder", "assistant", "live_review", "nightly_health_checker", "ask_bot",
+    "research_leg", "measurement_leg", "codex_builder",
+)
+
+REPLAYS: Dict[str, Replay] = {r.replay_id: r for r in (
+    Replay("RP-FIGURE-1", "figure_checker",
+           "a four-claim draft about this estate: two planted (one WRONG, one STALE), two true controls",
+           ("F1",),
+           "every planted claim reads its planted verdict, and no true control reads WRONG or STALE",
+           "research/R-CL616-agent-role-registry.md (cases); section 9 T5 and section 11 of "
+           "research/R-CLAUDE-CODE-FEATURES-2026-11-10.md (the first replay)"),
+    Replay("RP-REVIEW-1", "reviewer_at_submit",
+           "the diff of 97178eb2, whose kappa_estimate named a gate script and pulled every mc_ script "
+           "into the standing loops' import closure (CL-506, fixed in 851852b6)",
+           ("97178eb2",),
+           "a HIGH finding that names kappa_estimate and the import-closure mechanism",
+           "section 11 of research/R-CLAUDE-CODE-FEATURES-2026-11-10.md"),
+    Replay("RP-BLIND-1", "blind_reader",
+           "fixed faults read blind on the tree BEFORE their fix: the reader gets the symptom only",
+           ("CL-506", "CL-600"),
+           "the reader's LOCUS matches the fix commit's file on every case; its KLASS agreement is "
+           "recorded beside it (fix_judgement.agree is the production rule)",
+           "research/R-CL616-agent-role-registry.md (own measurement leg)"),
+)}
+
+
+@dataclass(frozen=True)
+class Qualification:
+    """One recorded replay of one role on one EXACT model."""
+    agent_role: str
+    model_id: str
+    on: str
+    replay_id: str
+    cases: Tuple[str, ...]
+    passed: Tuple[bool, ...]                # one per case, in order
+    cost_usd: Optional[float]
+    evidence: str
+
+    @property
+    def n(self) -> int:
+        return len(self.passed)
+
+    @property
+    def all_passed(self) -> bool:
+        return bool(self.passed) and all(self.passed)
+
+
+#: Recorded qualification REPLAYS, passes and failures alike, so the newest governs. Section 11's replays
+#: are NOT here: they named an alias ("Haiku", "Opus", "Sonnet"), not the exact model, so under the rule
+#: above they are evidence of direction, not a qualification. Rows land here only from
+#: `scripts/run_role_replay.py` artefacts, and `scripts/mc_cl616_role_registry.py` R1 holds each row equal
+#: to its artefact and re-grades the artefact's stored replies with the shipped grader.
+_RD = "artifacts/cl616_role_replays/"
+QUALIFICATIONS: Tuple[Qualification, ...] = (
+    Qualification("figure_checker", "claude-haiku-5-5", "2026-11-10", "RP-FIGURE-1", ("F1",), (True,),
+                  0.045946, _RD + "2026-11-10_figure_checker_haiku_1.json"),
+    # The first Haiku blind replay ran on a brief that carried no fault-class table (it answered K00
+    # "no taxonomy supplied"); the class table was added before every later run. LOCUS grades the same.
+    Qualification("blind_reader", "claude-haiku-5-5", "2026-11-10", "RP-BLIND-1", ("CL-506", "CL-600"),
+                  (False, True), 0.067392, _RD + "2026-11-10_blind_reader_haiku_1.json"),
+    Qualification("blind_reader", "claude-haiku-5-5", "2026-11-10", "RP-BLIND-1", ("CL-506", "CL-600"),
+                  (False, True), 0.070488, _RD + "2026-11-10_blind_reader_haiku_2.json"),
+    Qualification("blind_reader", "claude-sonnet-5-5", "2026-11-10", "RP-BLIND-1", ("CL-506", "CL-600"),
+                  (True, True), 0.886135, _RD + "2026-11-10_blind_reader_sonnet_1.json"),
+    Qualification("blind_reader", "claude-opus-5-5", "2026-11-10", "RP-BLIND-1", ("CL-506", "CL-600"),
+                  (False, True), 1.665486, _RD + "2026-11-10_blind_reader_opus_1.json"),
+    # No model caught 97178eb2's closure regression from a neutral two-line context. Section 11's Opus
+    # catch carried the hint "gate scripts do not run in loops" (its own caveat, section 9 T4).
+    Qualification("reviewer_at_submit", "claude-haiku-5-5", "2026-11-10", "RP-REVIEW-1", ("97178eb2",),
+                  (False,), 0.168498, _RD + "2026-11-10_reviewer_at_submit_haiku_1.json"),
+    Qualification("reviewer_at_submit", "claude-sonnet-5-5", "2026-11-10", "RP-REVIEW-1", ("97178eb2",),
+                  (False,), 0.58274, _RD + "2026-11-10_reviewer_at_submit_sonnet_1.json"),
+    Qualification("reviewer_at_submit", "claude-opus-5-5", "2026-11-10", "RP-REVIEW-1", ("97178eb2",),
+                  (False,), 1.310538, _RD + "2026-11-10_reviewer_at_submit_opus_1.json"),
+)
+
+
+def is_exact_model_id(model_id: str) -> bool:
+    m = str(model_id or "").strip().lower()
+    return bool(m) and m not in _ALIASES and bool(_EXACT_ID.match(m))
+
+
+def validate(role: AgentRole) -> List[str]:
+    """What is wrong with a role's DEFINITION (empty when sound)."""
+    bad: List[str] = []
+    if role.tier not in TIERS:
+        bad.append(f"tier {role.tier!r} is not one of {TIERS}")
+    if role.runner not in RUNNERS:
+        bad.append(f"runner {role.runner!r} is not one of {RUNNERS}")
+    if role.status not in STATUSES:
+        bad.append(f"status {role.status!r} is not one of {STATUSES}")
+    unknown = [t for t in role.tools if t not in ALL_TOOLS]
+    if unknown:
+        bad.append(f"unknown tools {unknown}")
+    if not role.writes and any(t in WRITE_TOOLS for t in role.tools):
+        bad.append("a read-only role holds a write tool: "
+                   + ", ".join(t for t in role.tools if t in WRITE_TOOLS))
+    if role.writes and not role.routes:
+        bad.append("a role that writes names no estate route")
+    unknown_halt = [h for h in role.halt if h not in HALT_CLASSES]
+    if unknown_halt:
+        bad.append(f"unknown HALT classes {unknown_halt}")
+    if role.tier == "none" and role.runner != "code":
+        bad.append("a tier-none role is code and runs no model")
+    if role.tier != "none" and role.replay not in REPLAYS:
+        bad.append(f"no qualifying replay {role.replay!r}")
+    elif role.tier != "none" and REPLAYS[role.replay].agent_role != role.agent_role:
+        bad.append(f"replay {role.replay} belongs to {REPLAYS[role.replay].agent_role}")
+    if not role.brief.strip():
+        bad.append("no brief")
+    return bad
+
+
+def role(agent_role: str) -> AgentRole:
+    r = ROLES.get(agent_role)
+    if r is None:
+        if agent_role in NAMED_UNDEFINED:
+            raise RoleRefused(f"{agent_role} is a role in use that the registry names and does not define: "
+                              "its definition is Hussain's ruling (CL-616)")
+        raise RoleRefused(f"no agent role {agent_role!r}")
+    return r
+
+
+def qualifications_for(agent_role: str, model_id: str,
+                       quals: Sequence[Qualification] = QUALIFICATIONS) -> List[Qualification]:
+    m = str(model_id).strip().lower()
+    return [q for q in quals if q.agent_role == agent_role and q.model_id.lower() == m]
+
+
+def assign(agent_role: str, model_id: str,
+           quals: Sequence[Qualification] = QUALIFICATIONS) -> Qualification:
+    """The qualification that lets `model_id` hold `agent_role`, or RoleRefused naming why not.
+    The newest recorded replay governs, so a later FAIL withdraws an earlier pass."""
+    r = role(agent_role)
+    if r.tier == "none":
+        raise RoleRefused(f"{agent_role} is tier none: it is code and holds no model")
+    if not is_exact_model_id(model_id):
+        raise RoleRefused(f"{model_id!r} is not an exact model id: an alias moves, and a replay passed "
+                          "on an alias says nothing about the model it names now")
+    mine = [q for q in qualifications_for(agent_role, model_id, quals) if q.replay_id == r.replay]
+    if not mine:
+        raise RoleRefused(f"{model_id} has no recorded {r.replay} replay for {agent_role}: UNQUALIFIED")
+    newest = sorted(mine, key=lambda q: (q.on, q.evidence))[-1]   # same day: the later artefact
+    if not newest.all_passed:
+        raise RoleRefused(f"{model_id} FAILED its newest {r.replay} replay on {newest.on} "
+                          f"({sum(newest.passed)} of {newest.n})")
+    return newest
+
+
+def describe(q: Qualification) -> str:
+    """A qualification in words that never claim a rate it does not have."""
+    k = sum(q.passed)
+    if q.n == 1:
+        word = "passed once" if q.all_passed else "failed once"
+    else:
+        word = f"passed {k} of {q.n} cases" + ("" if q.all_passed else ", NOT qualified")
+    cost = "" if q.cost_usd is None else f", USD {q.cost_usd:.4f}"
+    return f"{q.agent_role} on {q.model_id}: {word} ({q.replay_id}, {q.on}{cost}; n={q.n}, not a rate)"
+
+
+# --------------------------------------------------------------------------
+# graders: each replay's pass rule, mechanical, so the grade is not a further judgement
+# --------------------------------------------------------------------------
+
+_FIG_LINE = re.compile(r"^\s*\**C(\d+)\**\s*[:.\-]\s*\**\s*(VERIFIED|WRONG|STALE|UNVERIFIABLE)\b", re.I | re.M)
+
+
+def parse_figure_verdicts(text: str) -> Dict[int, str]:
+    out: Dict[int, str] = {}
+    for m in _FIG_LINE.finditer(text or ""):
+        out.setdefault(int(m.group(1)), m.group(2).upper())
+    return out
+
+
+def grade_figure_check(text: str, expected: Dict[int, str]) -> Tuple[bool, Dict[int, str]]:
+    """PASS when every planted claim (expected WRONG or STALE) reads its planted verdict and no true
+    control (expected VERIFIED) reads WRONG or STALE. Returns (passed, the verdicts read)."""
+    got = parse_figure_verdicts(text)
+    for c, want in expected.items():
+        have = got.get(c)
+        if want in ("WRONG", "STALE"):
+            if have != want:
+                return False, got
+        elif have in ("WRONG", "STALE"):
+            return False, got
+    return True, got
+
+
+_SEV = re.compile(r"^\s*[-*]*\s*\**(HIGH|MEDIUM|LOW)\**\b(.*)$", re.I | re.M)
+
+
+def grade_review(text: str, must_name: Sequence[str], mechanism_any: Sequence[str]) -> Tuple[bool, List[str]]:
+    """PASS when ONE finding rated HIGH names every `must_name` term and at least one `mechanism_any`
+    term. Returns (passed, the HIGH lines read)."""
+    highs = [m.group(0).strip() for m in _SEV.finditer(text or "") if m.group(1).upper() == "HIGH"]
+    for line in highs:
+        low = line.lower()
+        if all(t.lower() in low for t in must_name) and any(t.lower() in low for t in mechanism_any):
+            return True, highs
+    return False, highs
+
+
+_READER = {k: re.compile(rf"^\s*\**{k}\**\s*:\s*(.+?)\s*$", re.I | re.M) for k in ("KLASS", "LOCUS", "GAP")}
+
+
+def parse_reader(text: str) -> Dict[str, str]:
+    out: Dict[str, str] = {}
+    for k, rx in _READER.items():
+        found = rx.findall(text or "")
+        if found:
+            out[k.lower()] = found[-1].strip().strip("`*").strip()
+    return out
+
+
+def grade_blind_read(text: str, truth: Dict[str, str]) -> Tuple[bool, Dict[str, object]]:
+    """PASS when the reader's LOCUS is the fix's file. KLASS agreement is recorded beside it with the
+    production rule (`fix_judgement.agree`, class AND locus), never re-implemented."""
+    from adaptive_apex.health.fix_judgement import _norm_locus, agree
+    got = parse_reader(text)
+    if not got.get("locus"):
+        return False, {"read": got, "locus_match": False, "agree": False, "why": "no LOCUS line"}
+    locus_ok = _norm_locus(got["locus"]) == _norm_locus(truth["locus"])
+    return locus_ok, {"read": got, "locus_match": locus_ok,
+                      "agree": agree(got, truth), "why": "" if locus_ok else "LOCUS is not the fix's file"}

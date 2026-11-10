@@ -1,0 +1,30 @@
+{
+ "agent_role": "figure_checker",
+ "cases": [
+  {
+   "case": "F1",
+   "commit": "HEAD",
+   "cost_usd": 0.045946440000000005,
+   "detail": {
+    "1": "VERIFIED",
+    "2": "WRONG",
+    "3": "STALE",
+    "4": "VERIFIED"
+   },
+   "model_ids": [
+    "claude-haiku-5-5"
+   ],
+   "passed": true,
+   "reply": "C1: VERIFIED | Phone ask tier spends at most USD 1.00 a run | adaptive_apex/alerts/ask.py | \"RUN_BUDGET_USD = 1.00\"\nC2: WRONG | Daily cap is USD 25.00 | adaptive_apex/alerts/ask.py | \"DAY_BUDGET_USD = 10.00\". The ruling agrees: MILESTONE_LEDGER.md (addendum 1 ruling c, Opus 5 default) reads \"(c) USD 10 a day\". CLAUDE.md also reads \"USD 1 a run and 10 a day\". No record shows 25.\nC3: STALE | Health checker is governed by amos_health_checker_v9.yaml | amos_health_checker_v9.yaml | \"# SUPERSEDED 2026-09-11 by amos_health_checker_v10.yaml\". CLAUDE.md's 2026-09-11 note says \"the governing health-checker file is now **`amos_health_checker_v10.yaml`**\". The governing file is v10.\nC4: VERIFIED | ARCH-06 section 28 was amended to v1.7 by Hussain in ledger addendum 932 | MILESTONE_LEDGER.md | \"## Addendum 932 \u2014 ARCH-06 AMENDED to v1.7 by Hussain: \u00a728 gains \"Integration and release flow\", clauses 28.A\u201328.G\"",
+   "returncode": 0,
+   "session_id": "0d1a2ea1-4a9a-4a8a-803b-5fb79145cace"
+  }
+ ],
+ "cost_usd": 0.045946,
+ "model_ids": [
+  "claude-haiku-5-5"
+ ],
+ "model_requested": "haiku",
+ "on": "2026-11-10",
+ "replay_id": "RP-FIGURE-1"
+}
