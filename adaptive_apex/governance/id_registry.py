@@ -2341,6 +2341,9 @@ CL_DISPOSITION: dict = {
     "611": FOLDED_DONE,
     # F140 (2026-11-10, prod-6c, addendum 1115): CL-604 no gate GREEN crosses a day, RULED R-CL604-1 (1d778110)
     "604": FOLDED_DONE,
+    # F140 (2026-11-10, prod-6c, addendum 1117): CL-607 RULED R-CL607-1, no thinning: the heavy-gate replay is the
+    # built and verified work, and the ruling closes the question with no change in code
+    "607": FOLDED_DONE,
     # F146 (2026-11-10, prod-8a, addendum 1111): CL-603 citation containment is lexical, so a tracked file
     # under a junctioned artifacts/ resolves in a close worktree and a release (commit c9d47ddf)
     "603": FOLDED_DONE,

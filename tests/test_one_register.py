@@ -1041,8 +1041,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "bc0334f4a4860d3018e0a6845aaf907cdb3bb1ee"~~   # its pin, struck 2026-11-10 by the F140 / CL-606 + CL-608..611 fold below
 #: ~~UNFOLDED_CL_BASELINE = 91~~   # 2026-11-10 by the F140 / CL-606 + CL-608..611 fold (prod-6c, ledger addendum 1112; left since the pin: CL-606, CL-608, CL-609, CL-610, CL-611; arrived: CL-612) MEASURED with tools/ratchet_pin.py at vault c8285e8
 #: ~~UNFOLDED_CL_VAULT = "c8285e8532a341a53a8a0e525d31d6ad45400a70"~~   # its pin, struck 2026-11-10 by the F140 / CL-604 fold below
-UNFOLDED_CL_BASELINE = 90   # 2026-11-10 by the F140 / CL-604 fold (prod-6c, ledger addendum 1115; left since the pin: CL-604; arrived: none) MEASURED with tools/ratchet_pin.py at vault f7e938a
-UNFOLDED_CL_VAULT = "f7e938abfb4218e498b490e14bc4b5412bfcc9f2"
+#: ~~UNFOLDED_CL_BASELINE = 90~~   # 2026-11-10 by the F140 / CL-604 fold (prod-6c, ledger addendum 1115; left since the pin: CL-604; arrived: none) MEASURED with tools/ratchet_pin.py at vault f7e938a
+#: ~~UNFOLDED_CL_VAULT = "f7e938abfb4218e498b490e14bc4b5412bfcc9f2"~~   # its pin, struck 2026-11-10 by the F140 / CL-607 fold below
+UNFOLDED_CL_BASELINE = 89   # 2026-11-10 by the F140 / CL-607 fold (prod-6c, ledger addendum 1117; left since the pin: CL-607; arrived: none) MEASURED with tools/ratchet_pin.py at vault 9aa0126
+UNFOLDED_CL_VAULT = "9aa012625278ae592fdcc4bb1e387c18274c89ff"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1507,6 +1509,7 @@ FOLDED_CL_IDS = frozenset({
     "610",    # FOLDED_DONE (no register row) - a red the close's linked layout makes reads ENV (F140, addendum 1112)
     "611",    # FOLDED_DONE (no register row) - the ruled one-time re-run of a close failed on others' reds (F140, addendum 1112)
     "604",    # FOLDED_DONE (no register row) - no gate GREEN crosses a day, RULED R-CL604-1 (F140, addendum 1115)
+    "607",    # FOLDED_DONE (no register row) - closes keep every selected gate, RULED R-CL607-1, no code (F140, addendum 1117)
     "603",    # FOLDED_DONE (no register row) - citation containment is lexical, so a junctioned artifacts/ file resolves (F146, addendum 1111)
     "593",    # FOLDED_DONE (no register row) - no test or gate starts a real claude run (F145, addendum 1104)
     "529",    # FOLDED_DONE (onto L67) - T2-origin registration refusals reach the alert digest (F10, addendum 1094)
