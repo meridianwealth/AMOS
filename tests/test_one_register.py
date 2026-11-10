@@ -1051,7 +1051,7 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "2e0f7bf59b58ff9c66d16a972b325f4c58027547"~~   # its pin, struck 2026-11-10 by the F147 / CL-584 fold below
 #: ~~UNFOLDED_CL_BASELINE = 94~~   # 2026-11-10 by the F147 / CL-584 fold (prod-3c, ledger addendum 1119; left since the pin: CL-584; arrived: CL-618, CL-619, CL-620, CL-621) MEASURED with tools/ratchet_pin.py at vault bd9e161
 #: ~~UNFOLDED_CL_VAULT = "bd9e16175868bcefe9a490e4c2981d57bf0cd71c"~~   # its pin, struck 2026-11-10 by the F147 / CL-614 fold below
-#: ~~UNFOLDED_CL_BASELINE = 94~~   # 2026-11-10 by the F147 / CL-614 fold (prod-3c, ledger addendum 1123; left since the pin: CL-614; arrived: CL-622) MEASURED with tools/ratchet_pin.py at vault f3a06ba
+#: ~~UNFOLDED_CL_BASELINE = 94~~   # 2026-11-10 by the F147 / CL-614 fold (prod-3c, ledger ~~addendum 1123~~ addendum 1124, corrected 2026-11-10: 1123 is prod-db's F150; left since the pin: CL-614; arrived: CL-622) MEASURED with tools/ratchet_pin.py at vault f3a06ba
 #: ~~UNFOLDED_CL_VAULT = "f3a06ba2eec47b9542655e970afa651343c877de"~~   # its pin, struck 2026-11-10 by the F148 / CL-615 fold below
 #: ~~UNFOLDED_CL_BASELINE = 94~~   # 2026-11-10 by the F148 / CL-615 fold (prod-6c, ledger addendum 1121; left since the pin: CL-615; arrived: CL-623) MEASURED with tools/ratchet_pin.py at vault 9d1e02d
 #: ~~UNFOLDED_CL_VAULT = "9d1e02d8bb8b8d037bd29ef17a522a00614d0098"~~   # its pin, struck 2026-11-10 by the F150 / CL-620 + CL-621 fold below
@@ -1525,7 +1525,7 @@ FOLDED_CL_IDS = frozenset({
     "617",    # FOLDED_DONE (no register row) - a close keeps each red's reason beside its node in the run file (F140, addendum 1120)
     "615",    # FOLDED_DONE (no register row) - a board hand's progress in the builder log, carried across compaction and restart (F148, addendum 1121)
     "584",    # FOLDED_DONE (no register row) - a one-point registered grid builds a station, a pick is still refused (F147, addendum 1119)
-    "614",    # FOLDED_DONE (no register row) - NR4 refused by the breadth door, nr7_close paused from 2026-11-10 data (F147, addendum 1123)
+    "614",    # FOLDED_DONE (no register row) - NR4 refused by the breadth door, nr7_close paused from 2026-11-10 data (F147, ~~addendum 1123~~ addendum 1124, corrected 2026-11-10: 1123 is prod-db's F150)
     "620",    # FOLDED_DONE (no register row) - the write-before-read trap refused at the tool call (F150, addendum 1123)
     "621",    # FOLDED_DONE (no register row) - the ledger and registers copied per change, a loss pages (F150, addendum 1123)
     "603",    # FOLDED_DONE (no register row) - citation containment is lexical, so a junctioned artifacts/ file resolves (F146, addendum 1111)

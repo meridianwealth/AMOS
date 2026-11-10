@@ -97106,3 +97106,55 @@ FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/write_trap.
 - Sensitivity: one retry of the same form by the same session within 14 days puts it on rung 1 (claims refused until its addendum explains), and two retries put it on rung 2.
 Verdict: the recommendation stands. Counting costs nothing on the measured record, and it bites only on a repeated trap in one session, which is the pattern the memory notes failed to stop (two of the three incidents ran with the trap already named in the session's own note).
 A correction of a premise: a single refused probe is rung 0 (*"rung 0 the refusal row itself (act stopped and named, no cost)"*, addendum 943), not rung 1. A probe costs a session nothing on the ladder unless the same session is refused again within 14 days.
+
+## Addendum 1124 — F147 CL-584 FOLDED; CL-614 resolved by measurement: NR4 refused by the breadth door, so nr7_close stays one point and is paused from data day 2026-11-10; CL-622 logged into F142 (session adaptive-apex-oneclick-prod-3c; 2026-11-10)
+
+**Asked for.** amos-assistant resumed F147-NR7-SINGLE-VARIANT with three steps: fold CL-584, build CL-614 by the method, then the addendum, hand-off and close. Hussain, at this terminal, said *"all 3"*. Worktree `wt-adaptive-apex-oneclick-prod-3c`, the session's own (28.F).
+
+**CL-584 folded.**
+- Vault Status cell at bd9e161.
+- `CL_DISPOSITION` and `FOLDED_CL_IDS` carry 584, and the ratchet pin moves 91 to 94 at vault bd9e161 (25ddded8).
+- `tests/test_one_register.py` and `tests/test_id_registry.py`: 37 collected, 37 passed.
+
+**CL-614: the gap, and the route measured.** A one-point grid gives the plateau door no neighbour, so gate 1 reads CANNOT_EVALUATE on every nr7_close cell, while each cell still spends a counted look. The route the row named was a second registered point: Crabel's NR4, the only other look-back with a source (grade B). The pre-registration (`research/R-CL614-nr4-second-point.md` section 7) was committed at 78172f6c, before any number was read. It fixed four clauses and the decision rule.
+
+**Measured,** `scripts/mc_cl614_nr4_point.py` on the live cache read-only, seeds 20261106, 614 and 20261110, records under `artifacts/mc_cl614_nr4_point/`:
+- **P1, RED:** NR4 is refused by addendum 533 R2's breadth door, median delta +0.468 against 0.5. Its other doors clear: causality 0 of 212 cuts moved, cost Sharpe 0.218, largest excess overlap 0.043.
+- **P2, GREEN:** the two points stay two bets, gross correlation 0.715 to 0.773 against the merge line 0.95.
+- **P3, GREEN:** the plateau door evaluates on all four instruments.
+- **P4, GREEN:** CL-254's door clears at k_new 2, upper bound 0.0299 against 0.05.
+- **Plants:** `merged`, `one_point` and `nodoor` each read RED on their clause.
+- **The twin of P1**, added after P1 first read RED, because a clause never seen to pass proves nothing: benching NR7 itself through the same harness reads ADMIT at +0.584 and cost Sharpe 0.18, the 2026-11-06 admission to the digit. The refusal is a measurement, not a harness fault.
+
+**Built (e514d39f), by the rule fixed in advance.**
+- The grid stays at one point.
+- `rule_library.PAUSED` names nr7_close from data day 2026-11-10, with its reason and what reopens it.
+- `family_scope.ScopeContext.decide` refuses a paused family's cells before their cell scope, so no look is spent.
+- The admission stands: `ADMITTED`, `config/family_admissions.yaml` and the programme register are unchanged. Deleting the entry reverts it.
+- The pause reads the data day the scope already receives, never the clock, so a cell on earlier data is decided as before. The CL-577 gate, which reads 2026-11-06, is GREEN at e514d39f, 8 of 8 (`tools/worktree.py gate`).
+- **What it does that the check does not require:** every pause must name its day and what reopens it, and the gate shows the route to reopening.
+
+**Corrected, my own.** CL-614's row (logged by this session, 3cdba642) and addendum 1119 said *"only taking nr7_close out of the hunt meanwhile would be Hussain's"*. That was written before R-CL577-1 was read clause by clause. Clause (i) makes rule entry engineering's, and clause (iii)'s list of what stays his (gates, thresholds, bars, HALT classes, adoption, real money) names no hunt pause. The step skipped was drill step 9, RECONCILE. `config/family_admissions.yaml` keeps removal from `EFFECTS` a governance act; the pause removes nothing, and it is flagged to him as near that line.
+
+**CL-614 folded.**
+- Vault cell FIXED at f3a06ba.
+- `CL_DISPOSITION` and `FOLDED_CL_IDS` carry 614, and the ratchet stays 94 at vault f3a06ba (left CL-614, arrived CL-622) (7eb6afd3).
+
+**Found, not fixed: CL-622** (repo 5165f24e, vault f3a06ba). `rule_programme.coverage` still counts the paused nr7_close, so daily equities read FULL. Changing that moves the CL-577 gate's I5, so it went through the door into F142-RULE-BREADTH, owner prod-53.
+
+**SUITE.**
+- `tests/test_cl614_nr7_pause.py`, new: 5 collected, 5 passed. At HEAD 78172f6c the plant and the every-pause test failed and the three twins passed.
+- Closure set test-select-3, 362 of 789 files, 4 changed paths: 5,798 collected, 5,779 passed, 2 skipped, 17 failed.
+  - Sixteen were my own `PYTEST_ADDOPTS` basetemp leaking into child pytest runs (*"basetemp must not be empty ... config source: via PYTEST_ADDOPTS"*). All sixteen passed on a re-run without it.
+  - The seventeenth is `test_health_nightly_smoke`, *"timed out after 840 seconds"*, CL-597.
+- Register tests after each fold: 37 collected, 37 passed.
+- `tests/test_r24_proposal_legs.py` and `tests/test_r24_two_way.py`: 8 collected, 7 passed. The one red is the nonconforming-note count, red at HEAD on 21 peer notes (CL-322); this note is not among them. The gate's `R24` was first written as a string, which the conformance reader cannot read; it is now the declaration dict, conforming.
+
+*Numbering, corrected before this addendum was committed:* it was first written as 1123, which is prod-db's F150 addendum (755073c3). My retry loop checked for a collision against its own unsynced copy of the ledger, so it could not see one. prod-db reported it. The fold commit 7eb6afd3 had already cited "addendum 1123" in two comments, in `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py`; both are struck and corrected to 1124 in place.
+
+LEFTOVERS: the programme's coverage counts a paused family as designed, so daily equities read FULL — `CL-622`
+LEFTOVERS: the nightly smoke test's timeout under load — `CL-597`
+LEFTOVERS: nr7_close reopens only when a second registered point clears the bench and CL-254's door — `LIMIT — by the pre-registered rule, no other sourced look-back exists`
+
+RULINGS: none asked. Self-resolved, researched and break-tested, IN FORCE, AWAITING PRESENTATION (addendum 718): R-CL614-1 (an admitted family whose every cell can never pass gate 1 is paused from a dated data day with its reason and what reopens it, its admission standing; nr7_close from 2026-11-10), flagged as near `config/family_admissions.yaml`'s *"removal from `EFFECTS` is a governance act"*.
+FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/research/rule_library.py; adaptive_apex/research/family_scope.py; scripts/mc_cl614_nr4_point.py; tests/test_cl614_nr7_pause.py; research/R-CL614-nr4-second-point.md; artifacts/mc_cl614_nr4_point/gate_2026-11-10_seed20261106.json (e514d39f); adaptive_apex/health/benchmark.py; tools/fold_clusters.py (5165f24e); adaptive_apex/governance/id_registry.py; tests/test_one_register.py (25ddded8, 7eb6afd3); vault 05-build/open-items.md (bd9e161, f3a06ba).

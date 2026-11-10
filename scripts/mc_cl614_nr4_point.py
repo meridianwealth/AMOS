@@ -34,8 +34,16 @@ import sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 
-R24 = ("R24: P2 and P3 can fail by the merge (the two points one bet) and pass with two bets; P4 can fail by the "
-       "door (the nodoor plant) and pass under it; P1 can refuse by any bench door. Each clause has a RED plant.")
+R24 = {
+    "red": ["merged: the merge line set to 0.0, so the two points merge into one bet; P2 and P3 must read RED",
+            "one_point: the grid back to ({n: 7},); P2 and P3 must read RED",
+            "nodoor: the critical value of an undeflated single test; P4 must read RED"],
+    "green": ["twin_nr7: n = 7 benched through the same harness must read ADMIT on P1, reproducing the "
+              "2026-11-06 admission (+0.584)"],
+    "same_path": "every plant and the twin run the one `run` path, through `run_rule_bench.bench_family`, "
+                 "`station_doors.build` and `rule_bench.family_false_pass`, on the same cache and instruments",
+    "seeds": {"fixed": [20261106, 614], "fresh": "the run day, as --seed (20261110 on 2026-11-10)"},
+}
 
 GRID = ({"n": 4}, {"n": 7})
 SEEDS = (20261106, 614)
