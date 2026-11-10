@@ -97226,3 +97226,43 @@ LEFTOVERS: the 30-case bound is weakest on the rare classes (17 of 30 are K05) �
 
 RULINGS: none asked. The bar, CL-618 and the spend were ruled before this addendum and are built as ruled. The SZZ step for the reviewer is held for Hussain's word under CL-616.
 FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/role_cases.py; adaptive_apex/governance/agent_roles.py; adaptive_apex/governance/blind_read_runner.py; adaptive_apex/health/fix_judgement.py; scripts/run_role_replay.py; scripts/mc_cl616_role_registry.py; tests/test_cl616_role_cases.py; tests/test_cl616_role_registry.py; tests/test_fix_judgement.py; research/R-CL616-agent-role-registry.md; artifacts/cl616_role_replays (the cases file and six RP-BLIND-2 records); vault 83c287ae (CL-618 Status).
+
+## Addendum 1126 — F139 hand #2: CL-560's leftover, CL-574 and CL-623 BUILT; CL-625 logged (session adaptive-apex-oneclick-prod-0d; 2026-11-10)
+
+**The hand.** F139-SUITE-TIME-ONE-RUNNER #2 (CL-560, CL-574, CL-623). Hussain's words in the assistant session: *"release it from 2f and give it to the session ive just launched"*. It was relayed by amos-assistant, and Hussain said *"go"* at this terminal. Worked and landed only from the worktree `wt-adaptive-apex-oneclick-prod-0d` (section 28.F). Research note, with route, differential, sources, the pre-registration (committed first, d26e88ed), the results and the break test: `research/R-F139-selector-reach.md`.
+
+**CL-560: half settled before this hand, the other half built.**
+- **Settled, as the hand said.** The gate selector reads relative imports (`adaptive_apex/governance/gate_closure.py`, R-CL591-1, addendum 1103). A change to `adaptive_apex/execution/fee_ladder.py` selects 326 gates where it selected 1. Addendum 1116 rules no thinning.
+- **The gap, found at R4 step 4 (who consumes the value).** `tools/promote.py` `_modules_of`, the §28.D attribution of every failing test and gate to the changed modules it reaches, still used the level-0 reader. It attributed 1 of the 326 gates that reach `fee_ladder.py`, and 29 of 326 for `adaptive_apex/health/ledger.py`.
+- **Built.** It now reads `test_select.Index.reach`, the closure that SELECTS the node (a test also reaches the harness). Both modules read 327 of 327.
+
+**CL-623 (built).** `adaptive_apex/governance/test_select.py` resolves a dotted import or a path string below `tools/`, `scripts/` or `tests/` at any depth, and scans `tools/**`. A change to `tools/hooks/pre_tool_use.py` selects 7 tests where it selected none: the two importers, and five that name it in a string. What the mechanism does that the check does not require: any package depth, under all three roots, for both imports and strings.
+
+**CL-574 (built).**
+- **The rule.** The harness is conftest's every import, then every import of the modules conftest imports (conftest calls their functions), then import-time edges only. `HARNESS_RULE = "one-hop"`, and `"static"` reverts it in one word. That is 14 modules where the static closure read 80.
+- **H1, the probe.** It ran in four configurations: hermetic, live, unset, and xdist with two workers. Each process recorded what it loaded at exit. The one-hop rule missed nothing in any of them. The import-time-only arm missed 3, among them `locked_append.py`, which `repo_watch` loads inside a function conftest calls, so it was refused.
+- **H2, CL-554's replay.** It ran at test-select-4: 200 co-change commits and, new, 9 nightly events, so N = 304. The narrowed harness lost 0 events the static one hits. Shipped recall is 0.9671. Commits selecting the whole suite fell from 17 to 9.
+- **H4, the dynamic sample.** It shows no new miss: 1 against 2 before.
+- **The effect.** `adaptive_apex/data_vendors/market_data.py` selects 636 of 793 test files instead of all of them.
+
+**Gates.** `scripts/mc_f139_selector_reach.py` is GREEN, with 4 of 4 plants RED: the subpackage resolver removed, the static harness, an import-time-only harness, and level-0 attribution. `scripts/mc_cl554_suite_time.py` is GREEN at test-select-4, 7 of 7 plants RED.
+
+**Found by running, not by reading.**
+- The probe's first run deselected its own tests in the live lane, because that lane keeps only declared tests. The second run declared them for every lane, and the hermetic lane deselected them instead. Both were defects of the gate, recorded in the note's §7.1, and neither changed a rule.
+- The commit route refused the gate's in-place and record writes into its own scratch copy. They are now exclusive creates.
+
+**Corrections of my own.** My first draft of the note's §7.1 named the wrong probe records (an `_r2` that did not yet exist, and `_r1` as the every-lane run). It was corrected before commit, against the folder's listing.
+
+**SUITE (closure set, `tools/suite_time.py`, 69 test files).**
+- **Before, test-select-3 at 05e51ea8.** 1065 collected, 1063 passed, 1 failed (`test_health_nightly_smoke`, CL-597), and 1 error (`test_adopt_authority`'s twin, a `git add` failing in its own temporary folder). These figures exclude this hand's 7 new tests.
+- **After, test-select-4 at e9657313's content.** 1072 collected, 1071 passed, 1 failed: the same smoke test, CL-597. The error did not recur.
+- **New tests.** `tests/test_f139_selector_reach.py`: 7 collected, 7 passed. Its 4 plants were RED and its 3 twins GREEN at 05e51ea8, before the fix.
+
+LEFTOVERS: CL-554's pre-registered rule 3 now reads retire the regex and the close still runs it additively — `CL-625`
+LEFTOVERS: a gate's reuse key reads `test_select.scan`, which now resolves tools subpackages, so gates reaching one re-key once and run instead of reuse — `LIMIT — the safe direction, recorded in the note's section 8`
+LEFTOVERS: the Python and pytest documentation in the note's source table was read as known, not re-fetched this session — `LIMIT — stated in the note's section 4a`
+
+RULINGS: none raised. Self-resolved, researched and break-tested, IN FORCE, AWAITING PRESENTATION (addendum 718):
+- R-CL574-1: the test selector's harness reads conftest's imports plus one hop, then import-time edges (`HARNESS_RULE = "one-hop"`), chosen by the rule pre-registered at d26e88ed (H1 to H4). `"static"` reverts it.
+
+FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/test_select.py; tools/promote.py; scripts/mc_cl554_suite_time.py; scripts/mc_f139_selector_reach.py; tests/test_f139_selector_reach.py; research/R-F139-selector-reach.md (d26e88ed, e9657313); artifacts/mc_cl554_suite_time/replay_test-select-4.json; artifacts/mc_cl554_suite_time/dynamic_test-select-4.json; the probe records under artifacts/mc_f139_selector_reach/ (e9657313); door lines 0caf0d8a (adaptive_apex/health/benchmark.py, tools/fold_clusters.py); vault 3a1152a3 (05-build/open-items.md, CL-625).
