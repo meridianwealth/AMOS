@@ -97017,3 +97017,15 @@ RULINGS: CL-616 (each role's authority and tier, the replay each must pass, the 
 FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/agent_roles.py; adaptive_apex/governance/role_adapters.py; adaptive_apex/governance/blind_read_runner.py; tools/agent_roles.py; scripts/run_role_replay.py; scripts/mc_cl616_role_registry.py; tests/test_cl616_role_registry.py; research/R-CL616-agent-role-registry.md; artifacts/cl616_role_replays (8 artefacts); door lines 5848863b (adaptive_apex/health/benchmark.py, tools/fold_clusters.py); vault e0fc7f65 (05-build/open-items.md, CL-618 and CL-619).
 
 *Dated note, 2026-11-10 (session amos-assistant) — CL-616 RULED.* CL-616 RULED by Hussain in the assistant session, *"recommendation taken"*, on option (b) as presented: the three read-only roles stand with their tiers and qualifying replays — figure checker at tier check (claude-haiku-5-5 qualified, 4 of 4), blind reader at tier review (claude-sonnet-5-5 qualified, 2 of 2) — and reviewer_at_submit stands as ADVISORY ONLY until a model passes RP-REVIEW-1 from a neutral context, its findings carrying no weight in a close until then. The eight roles named but undefined are presented one by one as each is defined. R-CL616-1 and R-CL616-2 are presented next.
+
+*Dated note, 2026-11-10, same day (session adaptive-apex-oneclick-prod-3d), the CL-618 break-test amos-assistant asked for:* option (a), where a K00 read agrees on the K00 prefix plus the file, **fails**.
+- On the eight recorded blind reads it raises agreement from 0 to 4, and one of the four is false: haiku_1's "K00: no taxonomy supplied" counts as agreeing with a K00:design builder.
+- It also turns every K00 row into file-only agreement: 133 of 617 `FAULT_CLASS` rows (21.6%).
+- The register's K00 reasons are a closed set of four: design 91, measured 25, venue 16, prose 1.
+- Option (d) kept exact matching and put those four reasons in the blind prompt. It was run live on 4 reads (claude-haiku-5-5 and claude-sonnet-5-5 on CL-506 and CL-600, USD 0.94, from a scratch script, no code change) and agreed on 0 of 4:
+  - Haiku: K00:design and `adaptive_apex/health/full_assurance.py` on CL-506; K00:design and `scripts/mc_f91_session_accountability.py` on CL-600.
+  - Sonnet: K00:design and `adaptive_apex/governance/import_closure.py` on CL-506; K00:measured and the right file on CL-600.
+- Across all twelve reads, the file was right on 6 and the class never matched exactly with the right file.
+- The revised recommendation is (b): agreement on the file, with the class recorded beside it. That is the rule R-CL616-2 already applies.
+- **Also measured:** with that one-line prompt change, Sonnet missed CL-506, which it had passed, and Haiku missed CL-600, which it had passed twice. Run-to-run variance is as large as the gap between models, so a 2-of-2 qualification is fragile. A repeats-per-case replay rule was offered under CL-616. These four reads are not RP-BLIND-1 records, because their prompt differs.
+- Sent to amos-assistant the same turn.
