@@ -201,3 +201,20 @@ Method, read from the record: R-24 (vault health-checker-closure-build-order §1
 - **N4 Close relay latency:** M: median 9.4 h. **UP**: the assistant's waiter re-arm (item 7 of section 7).
 
 **Correction:** sections 1, 3 and 7 assumed sessions run with permissions skipped; leg M-a found none in 26 days. Deny rules bind in auto mode regardless, so the managed file's deny rules already apply to every work session once installed.
+
+## 11. Role definitions and model tiers (2026-11-10, on Hussain's ask: vendor-neutral roles, cheaper models for small checks)
+
+**Model-tier replays (X), same plants, same brief, only the model changed:**
+
+| Task | Opus (inherited) | Sonnet | Haiku |
+|---|---|---|---|
+| Figure check against the record (4 claims, 2 planted) | all caught | not run | **all caught**, 42 s, and it read the F119 ratification that landed after the first run |
+| Blind review of 97178eb2 (the closure regression CL-506 fixed) | **HIGH, exact mechanism**, the shipped fix | MEDIUM, the right file, the wrong mechanism (missed the loop closure) | **missed** (three cosmetic findings) |
+
+Reading: a check against the record is a lookup task and holds at the smallest tier; an adversarial review is a judgement task and degrades sharply by tier. One replay per cell — a direction, not a rate.
+
+**The largest token sink found was not an agent:** 5,429 headless dontAsk runs since 2026-10-15, all four ask-plant prompts (~1,355 each), on Sonnet, ~1.16 billion input tokens (mostly cache) and 9 million output — tests and gates starting real `claude -p` runs. The live alerts loop sweeps correctly (11 rows a week, `data/alerts/ask_plants.jsonl`). Already measured and fixed as CL-593 / F145 (`research/R-CL593-no-live-claude-in-tests.md`, closed 2026-11-10). In role terms: a role that should have NO model spawned one.
+
+**Roles in use today (from the board, ledger and transcripts):** builder; assistant (router, presenter); live review; blind reader / adversarial break-tester; figure checker; nightly health checker (code, no model); ask-bot (phone, read-only, Opus by ruling); research and measurement legs; one Codex builder. Each is defined today only by a hand-written brief (65 of 89 helper calls were general-purpose with a brief). Authority is already vendor-neutral where it matters: the commit route, the claim route, the close queue and the fault door are Python that any agent must pass; the Claude hooks are extras. ARCH-06 §28.F: "These rules apply to every agent regardless of its vendor or model".
+
+**Proposal (for a ruling, not built):** one role registry in the repo as the single source — per role: purpose, authority (what it may write and through which route), tools, HALT classes, the records it must leave, a model TIER (none / check / review / build) rather than a model name, and a QUALIFYING REPLAY (its planted test). Vendor adapters are GENERATED from it, never hand-edited: `.claude/agents/*.md` for Claude, `AGENTS.md` sections for Codex, a system-prompt and runner config for a local or hybrid model. A model is assigned to a role only after it passes that role's replay, so a cheaper or local model earns a tier by measurement. Default tiers from the table above: check roles on Haiku; review, adversarial and build roles on the strongest model; test and gate roles on none.
