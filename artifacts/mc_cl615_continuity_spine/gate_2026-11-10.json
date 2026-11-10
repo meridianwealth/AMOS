@@ -1,0 +1,46 @@
+{
+ "R24": "S hooks/statusline docs; M registry and start-hook measurements; X this simulation",
+ "seed": 615,
+ "worlds": 4000,
+ "dead": {
+  "shipped": {
+   "worlds": 4000,
+   "wrong_world": 0,
+   "wrong_dead": 0,
+   "running": 5600,
+   "missed_dead": 0,
+   "gone": 5579,
+   "unread_as_dead": 0
+  },
+  "newest_entry": {
+   "worlds": 4000,
+   "wrong_world": 1163,
+   "wrong_dead": 1388,
+   "running": 5600,
+   "missed_dead": 0,
+   "gone": 5579,
+   "unread_as_dead": 0
+  },
+  "name_only": {
+   "worlds": 4000,
+   "wrong_world": 2009,
+   "wrong_dead": 0,
+   "running": 5600,
+   "missed_dead": 2748,
+   "gone": 5579,
+   "unread_as_dead": 0
+  }
+ },
+ "budget": {
+  "worlds": 1000,
+  "ok": 1000,
+  "worst_len": 9774,
+  "budget": 9700
+ },
+ "plants": {
+  "adaptive-apex-oneclick-prod-2f": "DEAD",
+  "blind": "UNREAD"
+ },
+ "fails": [],
+ "verdict": "GREEN"
+}

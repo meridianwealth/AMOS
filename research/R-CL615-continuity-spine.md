@@ -124,15 +124,15 @@ not redone.
 
 ## Sources (graded)
 
-| # | Grade | Source | Says | Use |
+| Grade | # | Source | Says | Use |
 |---|---|---|---|---|
-| A1 | A (vendor primary, fetched 2026-11-10 via claude-code-guide) | code.claude.com/docs/en/hooks | PreCompact: *"Claude Code uses its stdout as instructions for the compaction summary. Keep that stdout under 10,000 characters per hook."* Matchers `manual`, `auto`; exit 2 blocks compaction | Mechanism 2 |
-| A2 | A | same | SessionEnd: *"default timeout of 1.5 seconds. It applies when you exit, run `/clear`, or switch sessions with interactive `/resume`"*; the per-hook `timeout` raises it (to 60 s); reasons `clear`, `resume`, `logout`, `prompt_input_exit`, `other`. Kill or crash: NOT FOUND | Mechanism 4; the 1.5 s constraint in the brief is a DEFAULT, not a ceiling |
-| A3 | A | code.claude.com/docs/en/statusline | stdin carries `session_name`, `workspace.git_worktree`, `context_window.used_percentage`, `exceeds_200k_tokens`; debounced at 300 ms. *"If your organization sets `allowManagedHooksOnly` ... your custom status line disappears without warning"* | Mechanism 3; it must be in the managed fold |
-| A4 | A | hooks page | SessionStart sources include `compact`; plain stdout capped at 10,000 characters; over the cap, a 2,000-character preview | Mechanism 2's budget |
-| B1 | B (Anthropic engineering, self-published; sells the product) | "Effective harnesses for long-running agents" (claude-progress.txt read at start), as cited in R-CLAUDE-CODE-FEATURES §10 N2 | A progress file the agent writes and reads at the start of every context | The pattern; graded B because it is the vendor describing its own harness |
-| B2 | B, argues the other way | the same docs: compaction keeps a summary, and `/compact` takes custom instructions | The vendor's summariser already carries "where it was"; a second record duplicates it | Answered by M: 49 of 151 compactions were followed by no re-read, and the summariser's output is unseen by any other session, so it cannot serve a re-hand |
-| UNVERIFIED | — | `shell_law.declared_session` relies on a documented `session_title` in hook input; today's docs read found the session name ONLY in the status line's JSON | Disagreement recorded, not resolved here: the hooks keep the registry fallback, which the estate measured on 2026-10-28 |
+| A | A1 (vendor primary, read 2026-11-10 via claude-code-guide) | code.claude.com/docs/en/hooks | PreCompact: *"Claude Code uses its stdout as instructions for the compaction summary. Keep that stdout under 10,000 characters per hook."* Matchers `manual`, `auto`; exit 2 blocks compaction | Mechanism 2 |
+| A | A2 | same | SessionEnd: *"default timeout of 1.5 seconds. It applies when you exit, run `/clear`, or switch sessions with interactive `/resume`"*; the per-hook `timeout` raises it (to 60 s); reasons `clear`, `resume`, `logout`, `prompt_input_exit`, `other`. Kill or crash: NOT FOUND | Mechanism 4; the 1.5 s constraint in the brief is a DEFAULT, not a ceiling |
+| A | A3 | code.claude.com/docs/en/statusline | stdin carries `session_name`, `workspace.git_worktree`, `context_window.used_percentage`, `exceeds_200k_tokens`; debounced at 300 ms. *"If your organization sets `allowManagedHooksOnly` ... your custom status line disappears without warning"* | Mechanism 3; it must be in the managed fold |
+| A | A4 | hooks page | SessionStart sources include `compact`; plain stdout capped at 10,000 characters; over the cap, a 2,000-character preview | Mechanism 2's budget |
+| B | B1 (Anthropic engineering, self-published; sells the product) | "Effective harnesses for long-running agents" (claude-progress.txt read at start), as cited in R-CLAUDE-CODE-FEATURES §10 N2 | A progress file the agent writes and reads at the start of every context | The pattern; graded B because it is the vendor describing its own harness |
+| B | B2 (argues the other way) | the same docs: compaction keeps a summary, and `/compact` takes custom instructions | The vendor's summariser already carries "where it was"; a second record duplicates it | Answered by M: 49 of 151 compactions were followed by no re-read, and the summariser's output is unseen by any other session, so it cannot serve a re-hand |
+| — | UNVERIFIED | `shell_law.declared_session` relies on a documented `session_title` in hook input; today's docs read found the session name ONLY in the status line's JSON | Disagreement recorded, not resolved here: the hooks keep the registry fallback, which the estate measured on 2026-10-28 |
 
 ## Measured on this tree (2026-11-10)
 
@@ -183,8 +183,71 @@ not redone.
   extends who may open a fix-loop row, from "the checker" to "the checker or the
   board". Researched and break-tested before it is presented.
 
-## Simulation, break-test, agreement
+## Simulation (2026-11-10, built at 56aad24a)
 
-To be filled when built: the plants (an empty record; a compaction that drops
-progress; a same-name restart read as dead; a cap overflow) and the gate
-`scripts/mc_cl615_continuity_spine.py`.
+The gate is `scripts/mc_cl615_continuity_spine.py`, and its criteria D1–D3, B1 and
+PLANTS were fixed in its docstring before the first run. Seed 615 and a fresh seed,
+9151, both read GREEN. The record is
+`artifacts/mc_cl615_continuity_spine/gate_2026-11-10.json`.
+
+| Arm (4,000 worlds) | Worlds wrong | Running read DEAD | Gone read not-DEAD |
+|---|---|---|---|
+| shipped (`registry_names` over a real folder, then `dead_holders`) | **0** | 0 | 0 |
+| newest_entry (only the newest registry entry per name) | 1,163 | 1,388 | 0 |
+| name_only (dead = no registry file names it) | 2,009 | 0 | 2,748 |
+
+B1: across 1,000 worlds of 1 to 4 hands, with fields up to 5,000 characters, every
+NEXT line that `progress_block` emitted survived `fit`. The longest start output was
+9,774 characters: the 9,700 budget plus `fit`'s own cut marker, still under the
+documented 10,000.
+
+**The gate's own invariant, tested (memory note "test the gate's own claimed
+invariant").** I planted a "last entry read decides" liveness rule in place of
+`registry_names`, and D1 read RED: 166 running holders called DEAD in 500 worlds.
+The PLANTS clause did NOT catch that mutation, because the plant's restart
+happens to list its live entry last. So D1 carries this property, not PLANTS,
+and that is stated here rather than discovered later.
+
+The first form of the shipped arm re-derived `registry_names`' rule in memory,
+which is the "simulate on the shipped path" trap. It was replaced before the
+recorded run by the real function over a temporary folder.
+
+## Break-test
+
+- **Reused holdout / hindsight labels / small N / uncounted trials / cost
+  differences:** none apply. Nothing here is fitted to data, and every figure
+  is chosen a priori with its reason in the code.
+- **A settled ruling it re-opens:** addendum 940 says the start hook *"writes
+  nothing"*. The first draft wrote the status cache from the start hook, and
+  that write was removed. The test
+  `test_the_start_hook_puts_progress_before_the_rules_and_writes_nothing`
+  holds it.
+- **The start hook's own budget:** on this session's start, the progress block
+  displaced §28 clauses 28.G, 28.E, 28.C and 28.B, each named in the output.
+  28.D and 28.F, which bind a session's own acts, are kept by `DROP_ORDER`.
+  This is a real cost, stated: a compaction re-injection now carries less of
+  §28 and more of where the build was.
+- **A module it duplicates:** none. `tools/capability_inventory.py` finds no
+  status line, PreCompact or progress record, and the progress record IS the
+  existing builder log, revived.
+- **A reused pid:** `pid_alive` cannot tell a reused pid from the original,
+  because tasklist does not print a start time. It reads LIVE, the
+  conservative direction: a claim is left held, never freed wrongly.
+- **SessionEnd releasing claims:** rejected. 83 restarts over 11 names were
+  measured (§10), and releasing on exit would hand a mid-build session's files
+  to a peer at every restart. Provisional R-CL615-2.
+
+## Agreement
+
+**Agreement:**
+- **S and M agree** that the progress was lost: the docs give the summariser no
+  estate instruction, and 49 of 151 compactions were never re-read. **M and X
+  agree** that the record and the hooks carry it: the live start output keeps
+  both hands' NEXT lines, and B1 holds on 1,000 worlds.
+- **They DISAGREE on SessionEnd.** S makes it look like the place to free
+  claims, while M says kills, crashes and restarts dominate. So it records the
+  end only, and the registry reading is the backstop, with X's 0 wrong-dead
+  against 1,163 to 2,009 for the alternatives.
+- **S disagrees with the estate's own record** on `session_title`: today's read
+  of the docs finds the session name only in the status line's JSON. The hooks
+  keep the registry fallback measured on 2026-10-28.
