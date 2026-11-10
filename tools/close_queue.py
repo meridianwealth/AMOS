@@ -6,6 +6,13 @@ r"""Submit a hand-off close and be free: it runs detached, and its result waits 
     py -3.14 tools/close_queue.py cancel JOB --by NAME --why TEXT                  # a queued close only
     py -3.14 tools/close_queue.py wait --by NAME                                   # block until one finishes
 
+THE RUNNER'S OWN CODE (F140 / CL-608). The runner always launches from the MAIN tree (`live_root`), never from the
+tree of whichever session ran a command, and it watches the source files it loaded. When they change on disk it asks
+`deploy_gate.restart_decision`, the standing loops' own rule: it hands over to a fresh runner only onto COMMITTED code
+whose preflight is clean, and otherwise keeps the code it loaded (DEFER) and records why once in the deploy-decisions
+record under the name `close_queue_runner`. A hand-over releases the lock, starts the successor and exits; closes
+already running are separate processes, and the successor settles them from the record by pid and start time.
+
 `wait` (F140 / CL-599) is the finish notice: it blocks, costing nothing, until a finished close no waiter has been
 woken for exists, prints its report, records `noticed` and exits. The assistant runs it in the background and is
 woken when it exits; `report --ack` still records the relay. Each close runs in a CLEAN worktree at its pinned
@@ -37,6 +44,9 @@ if str(REPO) not in sys.path:                                  # pragma: no cove
 from adaptive_apex.governance import close_queue as CQ          # noqa: E402
 
 POLL_S = 20.0
+#: The name the runner's restart decisions carry in `deploy_gate`'s record (CL-608). Not a managed loop, so
+#: `HC.daemon_code`, which reads only `daemon_manager.LOOPS`, never grades it.
+RUNNER_LOOP = "close_queue_runner"
 #: How often `wait` reads the record. A priori: a close runs an hour or more, so a minute's lag is nothing, and a
 #: read costs no tokens because the waiting process is not a model.
 WAIT_POLL_S = 60.0
@@ -91,17 +101,90 @@ def ensure_runner(live: Path | None = None) -> bool:
     if fh is None:
         return False
     fh.close()
-    script = str(Path(__file__).resolve())
+    # CL-608: the runner is the MAIN tree's code, whichever tree ran the command, so "its own new code" is the
+    # working line's, brought into the main tree by every landing (CL-598)
+    home = Path(live)
+    script = str(home / "tools" / "close_queue.py")
+    if not Path(script).is_file():                              # a live root with no checkout: as before
+        home, script = REPO, str(Path(__file__).resolve())
+    launch(home, script)
+    return True
+
+
+def launch(home: Path, script: str) -> None:
     if os.name == "nt":
         # Start-Process leaves the shell's job object, which is what survives a session restart
-        cmd = (f"Start-Process -WindowStyle Hidden -WorkingDirectory '{REPO}' -FilePath '{sys.executable}' "
+        cmd = (f"Start-Process -WindowStyle Hidden -WorkingDirectory '{home}' -FilePath '{sys.executable}' "
                f"-ArgumentList '-u','{script}','run'")
         subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", cmd], check=True,
                        capture_output=True, timeout=120)
     else:                                                       # pragma: no cover
-        subprocess.Popen([sys.executable, "-u", script, "run"], cwd=str(REPO), start_new_session=True,
+        subprocess.Popen([sys.executable, "-u", script, "run"], cwd=str(home), start_new_session=True,
                          stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    return True
+
+
+def loaded_sources(root: Path, modules=None) -> list:
+    """The repository-relative .py files this process loaded from `root`, plus this script: the runner's code."""
+    root = Path(root).resolve()
+    out = set()
+    for m in list((modules if modules is not None else sys.modules).values()):
+        f = getattr(m, "__file__", None)
+        if not f or not str(f).endswith(".py"):
+            continue
+        try:
+            out.add(Path(f).resolve().relative_to(root).as_posix())
+        except ValueError:
+            continue
+    try:
+        out.add(Path(__file__).resolve().relative_to(root).as_posix())
+    except ValueError:
+        pass
+    return sorted(out)
+
+
+def _digest(root: Path, rel: str) -> str:
+    import hashlib
+    try:
+        return hashlib.sha256((Path(root) / rel).read_bytes()).hexdigest()
+    except OSError:
+        return "ABSENT"
+
+
+def watch(root: Path, known: dict, modules=None) -> dict:
+    """`known` ({file: digest when first seen loaded}) widened by every file loaded since: a module imported
+    lazily (handoff_check, red_cause) is watched from the moment the runner loaded it, as the bytes it loaded."""
+    for rel in loaded_sources(root, modules):
+        if rel not in known:
+            known[rel] = _digest(root, rel)
+    return known
+
+
+def fingerprint(root: Path, rels, digests=None) -> str:
+    """One digest over `rels`' per-file digests (as given, or as on disk now); a missing file is its absence."""
+    import hashlib
+    h = hashlib.sha256()
+    for rel in sorted(rels):
+        h.update(rel.encode("utf-8") + b"|" + (digests[rel] if digests else _digest(root, rel)).encode("ascii"))
+    return h.hexdigest()
+
+
+def code_decision(root: Path, known: dict, launch_commit, record: bool = True, record_root=None):
+    """None while every file the runner loaded is unchanged on disk; else `deploy_gate`'s Decision for a running
+    loop over those files, recorded once per (action, on-disk fingerprint)."""
+    from adaptive_apex.governance import deploy_gate as DG
+    rels = sorted(known)
+    if all(_digest(root, r) == known[r] for r in rels):
+        return None
+    d = DG.restart_decision(str(root), RUNNER_LOOP, rels, launch_commit)
+    if record:
+        try:
+            head = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True,
+                                  text=True).stdout.strip()
+            DG.record(str(record_root or _live()), d, head=head, fp_running=fingerprint(root, rels, known),
+                      fp_disk=fingerprint(root, rels))
+        except Exception:                                       # noqa: BLE001 - a record never stops the runner
+            pass
+    return d
 
 
 def clean_tree(commit: str):
@@ -126,7 +209,8 @@ def drop_tree(job: CQ.Job) -> None:
         print(f"{job.id}: its clean worktree was not removed ({type(exc).__name__}: {exc})")
 
 
-def run_runner(live: Path | None = None, poll: float = POLL_S, argv_for=None) -> int:
+def run_runner(live: Path | None = None, poll: float = POLL_S, argv_for=None, watch_code: bool = True,
+               successor=None) -> int:
     """The runner: holds the lock, runs closes up to the cap, and exits when none is left."""
     live = live or _live()
     fh = _try_runner_lock(live)
@@ -137,6 +221,13 @@ def run_runner(live: Path | None = None, poll: float = POLL_S, argv_for=None) ->
     runs = live / CQ.RUNS_REL
     runs.mkdir(parents=True, exist_ok=True)
     children: dict = {}
+    # CL-608: what this process loaded, as it was on disk at start, and the commit it launched on
+    known = watch(REPO, {})
+    try:                                                        # the commit it launched on, for the preflight
+        launch_commit = subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True,
+                                       text=True).stdout.strip() or None
+    except Exception:                                           # noqa: BLE001 - never stops the runner
+        launch_commit = None
 
     def start(job: CQ.Job) -> dict:
         out = runs / f"{job.id}-run{job.attempts + 1}.txt"
@@ -170,11 +261,23 @@ def run_runner(live: Path | None = None, poll: float = POLL_S, argv_for=None) ->
         except (OSError, TypeError, ValueError):
             return ""
 
+    handover = False
     try:
         while CQ.tick(path, alive=alive, start=start, read_output=read_output, now=_now, cleanup=drop_tree):
+            d = code_decision(REPO, watch(REPO, known), launch_commit, record_root=live) if watch_code else None
+            if d is not None and d.action in ("RESTART", "NOT_JUDGED"):
+                handover = True
+                break
             time.sleep(poll)
     finally:
         fh.close()
+    if handover:
+        # the lock is released above; the successor takes it, loads the new code and settles our closes
+        print(f"runner: handing over to the code now on disk ({d.action}: {d.note})")
+        try:
+            (successor or ensure_runner)(live)
+        except Exception as exc:                                # noqa: BLE001 - the next command starts one
+            print(f"runner: the successor did not start ({type(exc).__name__}: {exc}); the next command starts one")
     return 0
 
 

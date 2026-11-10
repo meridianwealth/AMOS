@@ -183,7 +183,8 @@ def test_a_clean_tree_that_cannot_be_made_reads_DIED_and_never_runs_in_the_share
     monkeypatch.setattr(TCQ.subprocess, "Popen", lambda *a, **k: spawned.append(a))
     assert TCQ.run_runner(tmp_path, poll=0) == 0
     j = CQ.fold(CQ.read(path))["F1-x-1"]
-    assert (j.state, j.outcome, j.attempts) == (CQ.DONE, CQ.DIED, CQ.MAX_ATTEMPTS) and spawned == []
+    closes = [a for a in spawned if any("handoff_check" in str(x) for x in (a[0] if a else []))]
+    assert (j.state, j.outcome, j.attempts) == (CQ.DONE, CQ.DIED, CQ.MAX_ATTEMPTS) and closes == []
     assert "could not be made" in Path(j.output).read_text(encoding="utf-8")
 
 
