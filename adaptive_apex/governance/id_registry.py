@@ -2359,6 +2359,12 @@ CL_DISPOSITION: dict = {
     # breadth door, so nr7_close stays one point and is paused from data day 2026-11-10, its admission standing
     # (commit e514d39f; R-CL614-1 provisional)
     "614": FOLDED_DONE,
+    # F150 (2026-11-10, prod-db, addendum 1123): CL-620 the write-before-read trap is refused at the tool call,
+    # read on the Python a call runs (shell, Write and Edit of a .py file); CL-621 the ledger and the vault
+    # registers are copied on every change and a loss pages (f6b1a25e, 9904a536; R-CL620-1, R-CL620-2,
+    # R-CL621-1 provisional)
+    "620": FOLDED_DONE,
+    "621": FOLDED_DONE,
     # F119 (2026-11-10, prod-8a, addendum 1118): CL-594 every session branch has an exit through the one
     # worktree tool (a landed one is cleared, an unlanded one parked, never deleted); CL-605 one gate runs in
     # an estate copy at a snapshot of a session's tree (tools/worktree.py gate; commit b8eacb1c)
