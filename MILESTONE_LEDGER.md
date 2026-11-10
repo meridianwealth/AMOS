@@ -96768,3 +96768,51 @@ LEFTOVERS: the nightly smoke test times out under concurrent load, and passed in
 
 RULINGS: CL-607 folded as RULED in addendum 1116 (R-CL607-1); none raised; the self-resolved provisionals of addendum 1112 stand, IN FORCE, AWAITING PRESENTATION.
 FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/id_registry.py; tests/test_one_register.py (ecd750c1); vault 05-build/open-items.md (9aa01262). Tests: register tests 44 passed.
+
+## Addendum 1118 — F119 CL-594 and CL-605 BUILT and FOLDED: every session branch has an exit through the one worktree tool, and one gate runs in an estate copy from a session's own tree (session adaptive-apex-oneclick-prod-8a; 2026-11-10)
+
+**Asked for.** amos-assistant handed F119-S28-RELEASE-FLOW to this session on Hussain's word, the session with the best context of the one-tree build. It quoted his method verbatim: graded research first, Monte Carlo on anything better, a break test against the brief's list, and self-resolved rulings marked. CL-598 was already FIXED by prod-6c and is not part of this hand. Research, sources graded, every trial and the break tests: `research/R-CL594-CL605-tree-lifecycle-and-gate-copy.md`.
+
+**CL-594 (b8eacb1c).**
+- **The gap, named before the build.** The fault was not an edge case. `remove` deleted a tree and KEPT its `s/<session>` branch every time, so that session's next `add` was refused for good. `remove` and `rebind` refuse a tree git does not know, so no verb could leave the state.
+- **Found by reading the route, same class, built here under R3.** A tree whose branch holds a commit made past the route is told to "move them onto the working line by the route, and re-create the tree". But `remove` refused those commits, so that advice could not be followed with the tool either.
+- **Built.** Every state now has an exit through the tool, and none loses a commit:
+  - A LANDED branch (an ancestor of the working line, or patch-equivalent there by `git cherry`) goes with its tree on `remove`. It is cleared by `add` before a new tree is made, and by a new `clear` verb with no tree made. Each is a compare-and-swap on the sha read.
+  - An UNLANDED branch is refused as before, unless `--park` MOVES it to `refs/parked/s/<session>/<date>-<sha12>` in one ref transaction. It is never deleted.
+  - A tree whose folder was deleted by hand keeps its unlanded branch and says so.
+  - `list` names every branch no tree holds, and every parked ref, each with its exit. These are lines, never findings, so the nightly bound-trees grade does not move.
+- **Gate `scripts/mc_cl594_cl605_tree_lifecycle.py`.** Random walks over the tool's acts and the hand acts that made CL-594, then an exit by the tool alone.
+  - Trial 1: GREEN 8 of 8. But a mutant (`add` refusing an existing branch) also read GREEN, because walks rarely ended in CL-594's own state.
+  - The worlds were amended before any record, and T9 (coverage of that state) was added.
+  - Trial 2, recorded: **GREEN 9 of 9.** The built tool reached a fresh tree on 48 of 48 worlds, 33 of them in CL-594's state and 19 of those unlanded. It lost no commit, and its 49 refusals moved nothing. The tool at the base commit was stuck on 48 of 48.
+  - The other mutants: a clear that deletes an unlanded branch reads RED on T2. `remove` keeping a landed branch is equivalent at the gate's level, because `add` now clears it, and is pinned by a unit test.
+
+**CL-605 (b8eacb1c).**
+- **The gap.** A worktree has no link onto the live stores (28.F), so a gate that samples the live cache could not run there. Nothing ran one gate anywhere else; addendum 1108 measured mc_f04 by a hand-built export.
+- **The lead from the brief, tested.**
+  - `HeadWorktree` junctions onto the LIVE stores. A gate run there writes them, and `tools/worktree.py list` already reads such trees as 28.F findings, so it was rejected.
+  - `sealed_suite`'s live lane refuses the `artifacts/` writes almost every gate makes, so it was rejected too.
+  - **Built: the close's own harness on an estate copy, reused, not copied.** `adaptive_apex/governance/gate_copy.py` snapshots the tree's working state, edits and untracked files included, as an unreferenced commit made in a private index; no ref moves. It then runs `_hermetic_release` with artifacts, `carry_history` and `release_gates.run_gates` under `repo_watch`, exactly as `run_fold_gates` does, and removes the copy, junctions first and only when each points inside it.
+  - The CLI is `tools/worktree.py gate GATE ...`. It is report-only: no gate verdict is recorded.
+- **Measured.**
+  - E2e trial 1 was RED, and is recorded: the plant lacked `sys.exit(main())`, and the twin claim "a worktree sees no cache" was false, because it sees its 1 tracked file.
+  - E2e trial 2 was **GREEN** in 87 s. The plant, carried only by the snapshot, saw 8,276 cache files through the copy and 1 in the worktree. Nothing reached the live tree, the refs were unchanged, and the copy was removed.
+  - The row's own case: **`mc_f04_shape_map` run from this worktree through the verb read GREEN 8 of 8** in 10 min 46 s (27 s copy, 17 s export, 568 s gate).
+
+**The fold.** The vault Status cells read FIXED, FOLDED_DONE, with no new register row (vault e1ae76a8, a HEAD-plus-mine blob holding the two cells only). `CL_DISPOSITION` gains "594" and "605", and the folded list gains both, at e65a03ff.
+
+**SUITE.**
+- `tests/test_cl594_cl605_tree_lifecycle.py`, new: 17 collected, 17 passed.
+- `test_worktrees` and `test_agent_law`: 26 collected, 26 passed, before and after.
+- Closure set test-select-3 (33 files) plus the census tests: 469 collected, 468 passed, 1 failed. The failure was `test_health_nightly_smoke`'s 840 s timeout while two estate copies ran. It passed serially in 775 s; that is the known fault CL-597.
+- After the write-site declaration in `gate_report.NON_RECORD_SITES`, the gate-report and census-key tests plus the new file: 90 collected, 90 passed.
+- `test_one_register` after the fold: 19 collected, 19 passed; the unfolded ratchet re-pinned 89 to 87 at vault e1ae76a, measured with `tools/ratchet_pin.py` (left since the pin: CL-594, CL-605; arrived: none).
+
+LEFTOVERS: CLAUDE.md carries no pointer yet for the new `tools/worktree.py` gate and clear verbs, and a CLAUDE.md edit is Hussain's, offered in session — `LIMIT — offered to Hussain, not made`
+LEFTOVERS: a parked ref is kept with no expiry, because an expiry would be a deletion — `LIMIT — R-CL594-2, provisional`
+LEFTOVERS: each gate-verb run copies the estate afresh (about 45 s before the gate starts) and reads the stores as copied, not as the close will read them later — `LIMIT — stated in the research note`
+LEFTOVERS: the nightly smoke test ran 775 s against its 840 s limit, serially — `CL-597`
+LEFTOVERS: the close's own estate copies are still left in the temp folder, while this tool removes its own — `CL-537`
+
+RULINGS: none asked. Self-resolved, researched and break-tested, IN FORCE, AWAITING PRESENTATION (addendum 718): R-CL594-1 (landed means an ancestor of the working line or patch-equivalent there, never git's own test against HEAD), R-CL594-2 (an unlanded session branch is never deleted by the tool; `--park` moves it under `refs/parked/`, kept indefinitely), R-CL594-3 (orphan branches and parked refs are lines of `list`, not findings of the nightly bound-trees question), R-CL605-1 (a session-run gate reading is report-only and never recorded where a close could reuse it), R-CL605-2 (the snapshot carries untracked non-ignored files, and the copy is removed after each run unless `--keep`).
+FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/worktrees.py; adaptive_apex/governance/gate_copy.py; adaptive_apex/governance/gate_report.py; tools/worktree.py; scripts/mc_cl594_cl605_tree_lifecycle.py; tests/test_cl594_cl605_tree_lifecycle.py; research/R-CL594-CL605-tree-lifecycle-and-gate-copy.md; artifacts/mc_cl594_cl605_tree_lifecycle/run_2026-11-10.json; artifacts/mc_cl594_cl605_tree_lifecycle/e2e_2026-11-10.json; artifacts/mc_cl594_cl605_tree_lifecycle/e2e_2026-11-10_trial2.json (b8eacb1c); adaptive_apex/governance/id_registry.py; tests/test_one_register.py (e65a03ff); vault 05-build/open-items.md (e1ae76a8).
