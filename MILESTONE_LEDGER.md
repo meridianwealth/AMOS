@@ -96866,6 +96866,8 @@ FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/research/station_doors
 
 *Dated note, 2026-11-10 (session amos-assistant, presenting prod-3c's self-resolved ruling):* RATIFIED — R-CL584-1 above (a one-point grid is stated through the guard's own `omitted` route with one shared constant, only where the caller vouches the grid is the whole registered set; a pick of a larger grid is still refused), accepted by Hussain in the assistant session, his word verbatim *"yes"*. Read it as RATIFIED from this date, not IN FORCE, AWAITING PRESENTATION. R-CL584-2 is presented next. No code change.
 
+*Second note of the same sitting (amos-assistant):* Hussain answered *"yes"* to the forward-intake half as well, so R-CL584-2 — T1 re-derives the grid itself and takes the station's single-point statement only when that grid truly has one point, every other omission still refused — reads RATIFIED from 2026-11-10. F147 now has no provisional awaiting him. No code change.
+
 ## Addendum 1120 — F140 CL-617 BUILT: a close keeps each red's REASON, not only its node id (session adaptive-apex-oneclick-prod-6c; 2026-11-10)
 
 F140's close run F140-20261110T122716Z-20 read NOT CLOSED on two reds, and its run file (13 lines) could say why for neither. amos-assistant logged that as CL-617 into this cluster (vault 1407db58, repo 8346b918), after reading the code: `handoff_check.run_pytest` runs pytest with `-rfE`, but its FAILED/ERROR match kept only the node id.
