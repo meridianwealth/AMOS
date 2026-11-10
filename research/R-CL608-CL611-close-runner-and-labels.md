@@ -137,3 +137,46 @@ pinned at 3c34bf0) still reads PEER at vault ad414cf, prod-53, F142-RULE-BREADTH
 not a layout red. CL-601's census red (head c4e906a5's parent) now reads PEER at code commit **8c6ff884**, "refined
 from the selected commit 8d99d74de8 over 2 unselected commits", in 12 probes: the true commit, where the prior label
 named the fold commit.
+
+## CL-611 — the ruled re-run
+
+RULED by Hussain 2026-11-10 ("yes", "for both", ledger addendum 1110) on the proposal and break test in
+`research/R-CL599-close-results-reach.md` section 6. Built to that ruling's conditions, no wider.
+
+### Sources, graded
+
+| Source | Grade | What it says here |
+|---|---|---|
+| Haben et al. (2023), Chromium CI (graded in CL-599's fault row) | A- | **the caution:** labelling failures flaky and re-running them excused about 76% of fault-triggering failures. The re-run here excuses nothing: it is a full close, judged the same way, so a real red reads red again |
+| Luo et al., *An Empirical Analysis of Flaky Tests*, FSE 2014 | A | re-running is the common practice for non-deterministic failures; a re-run tells a flake from a fault only when its result is judged, which the close does |
+| GitHub merge queue and Zuul documentation (CL-599's fault row) | B (vendors' own products) | a change removed for another change's failure is re-queued once that change is out of the way. The shape adopted: cause cleared, then re-queue once |
+
+### The build
+
+`close_queue.rerun_eligible` is the ruling as a pure function, refusing each excluded case by name. A close is
+eligible when:
+- it read NOT CLOSED;
+- its only failing checks were T and G;
+- every cause reads PEER or ENV;
+- it is not itself a re-run, has not been re-run, and has no later submission of its cluster;
+- it finished inside `RERUN_WINDOW_S`.
+
+The runner checks each eligible close at most every `RERUN_CHECK_S`. `cleared_head` then reads every red at the
+current head: a test by a clean probe, a gate only by a GREEN the gate-verdict record holds (no gate is run). When
+all are green, `close_queue.rerun` queues the one re-run pinned to that head, attributed to the runner under the
+ruling. The runner stays alive while a re-run is pending, and `ensure_runner` starts one for a pending re-run alone.
+
+### Break test
+
+| Hazard | Reading |
+|---|---|
+| a wrong PEER label re-runs an owner's red | the re-run is a full close and reads the red red again; at most once |
+| a re-run picks up code the owner did not submit | it does, by the ruling's own design: that is what was ruled |
+| an ENV red that is a slow leak | it must read green on a fresh probe first; then at most once |
+| the cost of polling | one check per close per half hour, a probe per red, inside a 72 h window |
+| a settled ruling re-opened | addendum 773 is amended only for this case, by addendum 1110's ruling |
+| an existing module duplicated | none: probes are `red_cause_probe`'s, gate reads are `handoff_check._gates_to_run`'s |
+
+**Self-resolved (provisional, IN FORCE, AWAITING PRESENTATION):** R-CL611-1, `RERUN_WINDOW_S` = 72 h; R-CL611-2,
+`RERUN_CHECK_S` = 30 min; R-CL611-3, a gate red clears only by a recorded GREEN at the head (the re-run check never
+runs a gate). Each is a priori, with its reasoning beside the constant.

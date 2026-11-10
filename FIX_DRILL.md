@@ -219,3 +219,10 @@ before calling it hung; a close takes hours, and one started from a tool shell d
 5. **Claude in tests needs no precaution of yours:** a real `claude -p` is refused in code under pytest or with AMOS_NO_LIVE_CLAUDE set (CL-593); AMOS_ALLOW_LIVE_CLAUDE=1 is the one deliberate opt-in.
 
 **What is NOT built, stated:** one automatic re-run when every red is PEER or ENV and its named cause has cleared. Only the owner may submit today (addendum 773), so it is a proposal with its break test in `research/R-CL599-close-results-reach.md`, not a behaviour.
+
+*Dated correction, 2026-11-10, same day (F140 / CL-611; RULED by Hussain at prod-6c's terminal, "yes" then "for both", ledger addendum 1110):* the 2026-11-10 addition above says the automatic re-run is NOT built. **It is now built.** The runner re-queues a NOT CLOSED close ONCE, re-pinned to the current head, when all of these hold:
+- the close failed only on its tests and gates;
+- every red reads PEER or ENV;
+- every red is green again at the head (a clean probe for a test, a recorded GREEN for a gate).
+
+It never re-runs a re-run. It stops once the owner submits again, or three days after the close finished. The re-run is the runner's act under the ruling, recorded with `rerun_of`; every other submit is still the owner's (addendum 773). Step 4 above is unchanged: OWN and UNKNOWN reds are still the owner's to act on, and nothing excuses a red.

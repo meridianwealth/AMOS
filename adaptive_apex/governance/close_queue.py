@@ -137,6 +137,7 @@ class Job:
     reported: bool = False
     why: str = ""
     tree: Optional[str] = None
+    rerun_of: Optional[str] = None
     noticed: bool = False
     causes: List[dict] = field(default_factory=list)
 
@@ -178,7 +179,7 @@ def fold(rows: Iterable[dict]) -> Dict[str, Job]:
         ev, jid = r.get("event"), r.get("id")
         if ev == "submitted":
             jobs[jid] = Job(id=jid, cluster=r["cluster"], session=r["session"],
-                            at_head=r.get("at_head"), submitted=r.get("t", ""))
+                            at_head=r.get("at_head"), submitted=r.get("t", ""), rerun_of=r.get("rerun_of"))
             continue
         j = jobs.get(jid)
         if j is None:
@@ -285,9 +286,77 @@ def tick(path, *, alive: Callable[[Job], bool], start: Callable[[Job], dict],
     return [j for j in fold(read(path)).values() if j.state in ACTIVE]
 
 
+# ------------------------------------------------------------------ CL-611: the ruled re-run
+#: RULED by Hussain 2026-11-10 at prod-6c's terminal ("yes", "for both"; ledger addendum 1110), from
+#: research/R-CL599-close-results-reach.md section 6: a NOT CLOSED close whose every red is PEER or ENV is re-queued
+#: ONCE, re-pinned to the current head, when each red's cause has cleared. It amends addendum 773's owner-only
+#: submit for this case only. The labels which may re-run:
+RERUN_LABELS = ("PEER", "ENV")
+#: The checks whose reds carry causes. A close that failed any other check (rows, board, addendum, leftovers,
+#: hand-off) is the owner's to finish and is never re-run.
+RERUN_CHECKS = ("T", "G")
+#: How long after a close finished the runner keeps looking for its causes to clear. A priori: three days covers a
+#: peer's fix landing over a weekend; past it, the owner resubmits by hand as before (R-CL611-1).
+RERUN_WINDOW_S = 72 * 3600
+#: How often the runner re-reads one close's causes. A priori: a probe is about 20 s a red, and a peer's fix lands
+#: on the scale of hours, so every half hour bounds the cost (R-CL611-2).
+RERUN_CHECK_S = 1800
+
+
+def _epoch(t: Optional[str]) -> Optional[float]:
+    import datetime as _dt
+    try:
+        return _dt.datetime.strptime(str(t), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=_dt.timezone.utc).timestamp()
+    except (TypeError, ValueError):
+        return None
+
+
+def rerun_eligible(job: Job, jobs: Dict[str, Job], now: float) -> Tuple[bool, str]:
+    """Whether `job` may be re-run by the runner, by the ruled conditions; (False, why) otherwise. Pure: `now` is
+    passed in. The causes clearing is the caller's to test (it runs probes)."""
+    if job.state != DONE or job.outcome != NOT_CLOSED:
+        return False, "only a NOT CLOSED close is re-run"
+    if job.rerun_of:
+        return False, "a re-run is never re-run"
+    if any(j.rerun_of == job.id for j in jobs.values()):
+        return False, "already re-run once"
+    if any(j.cluster == job.cluster and j.submitted > job.submitted for j in jobs.values() if j.id != job.id):
+        return False, "the cluster was submitted again since"
+    t = _epoch(job.finished)
+    if t is None or now - t > RERUN_WINDOW_S:
+        return False, "outside the re-run window"
+    bad = sorted({ln.split()[1] for ln in job.lines if ln.startswith("BAD ") and len(ln.split()) > 1})
+    if not bad or any(b not in RERUN_CHECKS for b in bad):
+        return False, f"failing checks {bad} are not only the tests and the gates"
+    if not job.causes:
+        return False, "no red carries a cause"
+    other = sorted({str(c.get("label")) for c in job.causes} - set(RERUN_LABELS))
+    if other:
+        return False, f"a red reads {', '.join(other)}: the owner's to act on"
+    return True, ""
+
+
+def pending_reruns(jobs: Dict[str, Job], now: float) -> List[Job]:
+    return [j for j in jobs.values() if rerun_eligible(j, jobs, now)[0]]
+
+
+def rerun(path, job: Job, *, head: str, t: str) -> dict:
+    """Queue the one re-run of `job`, pinned to `head`, as the runner's act under the CL-611 ruling."""
+    from adaptive_apex.governance.locked_append import pair_lock
+    with pair_lock(str(path)):
+        jobs = fold(read(path))
+        ok, why = rerun_eligible(job, jobs, _epoch(t) or 0.0)
+        if not ok:
+            raise QueueRefused(f"{job.id} is not re-run: {why}")
+        jid = f"{job.cluster.split('-')[0]}-{t.replace(':', '').replace('-', '')}-{len(jobs) + 1}"
+        return write(path, {"event": "submitted", "id": jid, "cluster": job.cluster, "session": job.session,
+                            "at_head": head, "t": t, "rerun_of": job.id, "by": "runner (CL-611, addendum 1110)"})
+
+
 def report_lines(job: Job) -> List[str]:
     """What the assistant relays for one finished close."""
-    head = f"{job.outcome} {job.cluster} (owner {job.session}, {job.id}, run {job.attempts})"
+    head = (f"{job.outcome} {job.cluster} (owner {job.session}, {job.id}, run {job.attempts}"
+            + (f", the ruled re-run of {job.rerun_of}" if job.rerun_of else "") + ")")
     if job.outcome in (CLOSED, ALREADY):
         return [head]
     tail = {NOT_CLOSED: "the assignment stays OPEN: hand this back to the owner",

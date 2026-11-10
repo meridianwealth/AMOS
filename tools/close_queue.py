@@ -95,7 +95,8 @@ def _try_runner_lock(live: Path):
 def ensure_runner(live: Path | None = None) -> bool:
     """Start the detached runner if work is waiting and no runner holds the lock. True if one was started."""
     live = live or _live()
-    if not any(j.state in CQ.ACTIVE for j in CQ.fold(CQ.read(live / CQ.RECORD_REL)).values()):
+    jobs = CQ.fold(CQ.read(live / CQ.RECORD_REL))
+    if not any(j.state in CQ.ACTIVE for j in jobs.values()) and not CQ.pending_reruns(jobs, time.time()):
         return False
     fh = _try_runner_lock(live)
     if fh is None:
@@ -209,8 +210,39 @@ def drop_tree(job: CQ.Job) -> None:
         print(f"{job.id}: its clean worktree was not removed ({type(exc).__name__}: {exc})")
 
 
+def cleared_head(job: CQ.Job, repo: Path = REPO):
+    """CL-611: the current head when EVERY red of `job` is green there, else None. A test red is probed in a clean
+    worktree at the head over a saved vault at the vault's head; a gate red is cleared only by a GREEN the
+    gate-verdict record holds for the head (no gate is run here). Any red that cannot be read keeps the job waiting."""
+    from adaptive_apex.governance import red_cause_probe as RP
+    from adaptive_apex.governance import vault_path as VP
+    head = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True,
+                          text=True).stdout.strip()
+    if not head:
+        return None
+    probe = None
+    for c in job.causes:
+        red = str(c.get("red") or "")
+        if c.get("kind") == "gate":
+            from adaptive_apex.governance import handoff_check as HC
+            import datetime as _dt
+            _todo, reused = HC._gates_to_run({"gates": {red: ["(CL-611 re-run check)"]}}, head,
+                                             _dt.date.today().isoformat(), "head", repo, quiet=True)
+            if (reused.get(red) or {}).get("verdict") != "GREEN":
+                return None
+            continue
+        if probe is None:
+            vroot = VP.vault_root()
+            vhead = subprocess.run(["git", "-C", str(vroot), "rev-parse", "HEAD"], capture_output=True,
+                                   text=True).stdout.strip()
+            probe = (RP.default_probe(repo, vroot), vhead)
+        if probe[0](red, head, probe[1]) is not False:
+            return None
+    return head
+
+
 def run_runner(live: Path | None = None, poll: float = POLL_S, argv_for=None, watch_code: bool = True,
-               successor=None) -> int:
+               successor=None, cleared=None, clock=time.time) -> int:
     """The runner: holds the lock, runs closes up to the cap, and exits when none is left."""
     live = live or _live()
     fh = _try_runner_lock(live)
@@ -262,8 +294,31 @@ def run_runner(live: Path | None = None, poll: float = POLL_S, argv_for=None, wa
             return ""
 
     handover = False
+    checked: dict = {}
+
+    def reruns() -> bool:
+        """CL-611: queue the ruled re-run of each eligible close whose causes have cleared; True while any waits."""
+        now = clock()
+        pending = CQ.pending_reruns(CQ.fold(CQ.read(path)), now)
+        for j in pending:
+            if now - checked.get(j.id, -CQ.RERUN_CHECK_S) < CQ.RERUN_CHECK_S:
+                continue
+            checked[j.id] = now
+            try:
+                head = (cleared or cleared_head)(j)
+                if head:
+                    row = CQ.rerun(path, j, head=head, t=_now())
+                    print(f"runner: {j.id}'s causes cleared at {head[:10]}; queued its ruled re-run {row['id']}")
+            except Exception as exc:                            # noqa: BLE001 - a re-run never stops the runner
+                print(f"runner: {j.id}'s re-run check did not complete ({type(exc).__name__}: {exc})")
+        return bool(pending)
+
     try:
-        while CQ.tick(path, alive=alive, start=start, read_output=read_output, now=_now, cleanup=drop_tree):
+        while True:
+            active = CQ.tick(path, alive=alive, start=start, read_output=read_output, now=_now, cleanup=drop_tree)
+            waiting = reruns()                                  # every pass, busy or not (CL-611)
+            if not active and not waiting:
+                break
             d = code_decision(REPO, watch(REPO, known), launch_commit, record_root=live) if watch_code else None
             if d is not None and d.action in ("RESTART", "NOT_JUDGED"):
                 handover = True
