@@ -1656,6 +1656,12 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-612": "K05",
     # a sealed lane killed at an implicit default limit
     "CL-613": "K01",
+    # continuity spine absent: no per-hand progress record carried across
+    # compaction, restart and re-hand
+    "CL-615": "K17",
+    # role registry absent: roles live only in briefs, no tier, no qualifying
+    # replay
+    "CL-616": "K17",
     # a missing design: a one-point grid admitted without a neighbour for the
     # plateau door
     "CL-614": "K00:design",

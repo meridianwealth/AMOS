@@ -1757,6 +1757,24 @@ CLUSTERS = (
         tier=1,
         note="split from F12 on 2026-11-10: Hussain gave CL-584 alone to prod-3c on his word yes; a release carrying cee38277 makes the live station raise on nr7_close cells",
     ),
+    Cluster(
+        key="F148-CONTINUITY-SPINE",
+        mechanism="a build's state is held only in a session's context, so compaction, restart and re-hand lose it; one per-hand progress record, re-injected by PreCompact and SessionStart(compact), shown by a status line, and a session-end record that frees a dead session's claims",
+        rows=("615",),
+        founded_on=("615",),
+        files=("tools/hooks/session_start.py", "adaptive_apex/health/fix_loop.py", "adaptive_apex/governance/assignments.py", ".claude/settings.json"),
+        tier=2,
+        note="Hussain 2026-11-10 'yes' to the ratchet's bundle 1, relayed by amos-assistant; revive the fix loop's AGENT_LOG rather than add a second record DECLINED PROPOSALS at intake — F119-S28-RELEASE-FLOW: F119 binds a session to its tree and lands its commits; this records where a build is, not which tree it may write; F121-AGENT-LAW-HOOKS: F121 refuses forbidden shell forms and sanctions them; this carries a build's progress across compaction, restart and re-hand, and refuses nothing; F140-CLOSE-COST: F140 is the close queue's cost and isolation; this touches the start hook only to re-inject progress, not the close route.",
+    ),
+    Cluster(
+        key="F149-AGENT-ROLE-REGISTRY",
+        mechanism="roles exist only as briefs; one vendor-neutral role registry (authority, route, tools, HALT classes, required records, model tier, qualifying replay) with generated adapters for Claude, Codex and a local model",
+        rows=("616",),
+        founded_on=("616",),
+        files=("adaptive_apex/governance/assignments.py", "AGENTS.md", ".claude/agents"),
+        tier=2,
+        note="Hussain 2026-11-10 'yes' to logging and handing it; held for his named session DECLINED PROPOSALS at intake — F119-S28-RELEASE-FLOW: F119 binds a session to a tree; this declares what a role may do and at which model tier, whichever tree it runs in; F121-AGENT-LAW-HOOKS: F121 enforces forbidden shell forms for every session alike; this defines per-role authority, tools and model tiers, vendor-neutral; F144-BUILDER-OF-CARRY: F144 is who builds a carried row; this is the registry of roles and their qualifying tests, not the carry route.",
+    ),
 )
 
 
