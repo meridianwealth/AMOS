@@ -372,9 +372,12 @@ class HeadWorktree:
     once no junction remains; a junction that will not go leaves the worktree
     in place, named in `left`, and is never force-removed over."""
 
-    def __init__(self, repo: Path = REPO, commit: str = "HEAD"):
-        # F140 / CL-599: any commit, so the close queue can run a close at its PINNED commit
+    def __init__(self, repo: Path = REPO, commit: str = "HEAD", link: bool = True):
+        # F140 / CL-599: any commit, so the close queue can run a close at its PINNED commit.
+        # CL-610: `link=False` checks out EVERY path, data/ and artifacts/ included, and links nothing, so a red
+        # can be read once without the layout a release (and a close) reads the live stores through
         self.repo, self.commit, self.path, self.left = Path(repo), commit, None, None
+        self.link = link
 
     def __enter__(self) -> Optional[Path]:
         import tempfile
@@ -387,7 +390,7 @@ class HeadWorktree:
         self.path = wt
         git("read-tree", "HEAD", repo=wt)
         keep = [p for p in git("ls-files", repo=wt).stdout.splitlines()
-                if p.split("/", 1)[0] not in RL.JUNCTIONS]
+                if not self.link or p.split("/", 1)[0] not in RL.JUNCTIONS]
         # NUL-separated bytes: a text-mode pipe on Windows turns "\n" into "\r\n",
         # and every path but the last would arrive with a stray "\r"
         r = subprocess.run(["git", "checkout-index", "-f", "-z", "--stdin"], cwd=str(wt),
@@ -395,7 +398,7 @@ class HeadWorktree:
         if r.returncode != 0:
             raise RuntimeError("checkout-index failed: "
                                + r.stderr.decode("utf-8", errors="replace")[:300])
-        for j in RL.JUNCTIONS:
+        for j in (RL.JUNCTIONS if self.link else ()):
             if (self.repo / j).is_dir():
                 RL.make_junction(wt / j, self.repo / j)
         return wt

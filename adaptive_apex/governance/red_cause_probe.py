@@ -59,15 +59,16 @@ def cluster_of_from(state) -> Callable[[str, int], Optional[str]]:
     return cluster_of
 
 
-def default_probe(repo, vault) -> Callable[[str, str, str], Optional[bool]]:
-    """Run one node in a clean worktree at a code commit over a saved vault at a vault commit."""
+def default_probe(repo, vault, link: bool = True) -> Callable[[str, str, str], Optional[bool]]:
+    """Run one node in a clean worktree at a code commit over a saved vault at a vault commit; with `link=False`
+    in an unlinked one, data/ and artifacts/ checked out rather than joined onto the live stores (CL-610)."""
     from pathlib import Path
     from adaptive_apex.governance import handoff_check as HC
     from adaptive_apex.governance import vault_path as VP
 
     def probe(node: str, code: str, vsha: str) -> Optional[bool]:
         try:
-            with HC.HeadWorktree(Path(repo), code) as wt:
+            with HC.HeadWorktree(Path(repo), code, link=link) as wt:
                 if wt is None:
                     return None
                 with VP.gate_environment(source=vault, rev=vsha) as env:
@@ -81,8 +82,23 @@ def default_probe(repo, vault) -> Callable[[str, str, str], Optional[bool]]:
     return probe
 
 
+def between_of(repo) -> Callable[[str, str], List[Event]]:
+    """CL-609: the unfiltered first-parent code commits after `a` up to and including `b`, oldest first."""
+    def between(a: str, b: str) -> List[Event]:
+        out = []
+        rows = _git(repo, "log", "--first-parent", "--reverse",
+                    "--format=%H%x1f%ct%x1f%(trailers:key=Commit-Session,valueonly,separator=%x2c)", f"{a}..{b}")
+        for ln in rows.splitlines():
+            parts = ln.split("\x1f")
+            if len(parts) >= 3:
+                out.append(Event("code", parts[0], int(parts[1] or 0), parts[2].strip().split(",")[0].strip() or None))
+        return out
+    return between
+
+
 def close_causes(v: dict, *, closer: str, handed_on: str, repo, vault=None, state=None, vault_head: Optional[str] = None,
                  probe: Optional[Callable[[str, str, str], Optional[bool]]] = None,
+                 layout_probe: Optional[Callable[[str, str, str], Optional[bool]]] = None,
                  select_tests: Optional[Callable[[Sequence[str]], Iterable[str]]] = None,
                  log: Callable[[str], None] = print) -> List[Cause]:
     """The causes of a NOT CLOSED close's reds, from its own verdict `v` (`handoff_check.verify`). Test reds are the
@@ -106,6 +122,7 @@ def close_causes(v: dict, *, closer: str, handed_on: str, repo, vault=None, stat
             select_tests = lambda paths: TS.select(list(paths), repo)["tests"]  # noqa: E731
         paths_of = {e.sha: _git(repo, "show", "--name-only", "--format=", e.sha).split() for e in code_ev}
         run = probe or default_probe(repo, vroot)
+        unlinked = layout_probe or (default_probe(repo, vroot, link=False) if probe is None else None)
         for node in reds[:MAX_REDS]:
             f = node.split("::")[0]
             mine = [e for e in code_ev if f in set(select_tests(paths_of.get(e.sha) or []))]
@@ -116,7 +133,7 @@ def close_causes(v: dict, *, closer: str, handed_on: str, repo, vault=None, stat
             log(f"  red cause: locating {node} over {len(events)} commit(s) ({len(mine)} code, "
                 f"{len(vault_ev)} vault)")
             out.append(locate_test_red(node, closer=closer, before=(cb, vb), events=events, probe=run,
-                                       cluster_of=cluster_of))
+                                       cluster_of=cluster_of, layout_probe=unlinked, between=between_of(repo)))
         for node in reds[MAX_REDS:]:
             out.append(Cause(node, "test", UNKNOWN, f"not located: over the {MAX_REDS}-red budget"))
     g = v.get("gates") or {}

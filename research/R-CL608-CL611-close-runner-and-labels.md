@@ -56,3 +56,84 @@ Python. So the build REUSES that module and adds nothing to the rule, and the ru
 **Self-resolved (provisional, IN FORCE, AWAITING PRESENTATION):** R-CL608-1, the runner launches from the main tree,
 not from the calling session's tree. Basis: a priori, from the gap (a worktree can be stale or removed) and the
 estate's own rule that loops run committed code; reverts by launching from `REPO` in `ensure_runner`.
+
+## CL-610 and CL-609 — a cause label names the commit that really turned the red
+
+### The gaps, named before the build
+
+* **CL-610.** The close and every probe run in a LINKED tree: `data/` and `artifacts/` are junctions onto the live
+  stores, as a release reads them. A red that layout itself makes is red at every state the search probes, so it read
+  UNKNOWN ("already red at the window's start"), not ENV. CL-603 was this case: `citation_check` followed the junction
+  and read a tracked file as MISSING.
+* **CL-609.** The timeline keeps only the code commits `test_select` selects for the red test (An and Yoo's
+  coverage filter, adopted in R-CL599 section 2). When the true commit is outside that selection, the search lands on
+  the first SELECTED commit after it. On CL-601 that was F140's fold commit 8d99d74d for its code commit 8c6ff884, the
+  same session. **Measured here, the general case is worse:** the prior arm named a WRONG SESSION on 49.1% of
+  simulated unselected worlds at flake 0, not merely the next commit.
+
+### Sources, graded (additions to R-CL599 section 2)
+
+| Source | Grade | What it says here |
+|---|---|---|
+| An and Yoo, ESEC/FSE 2021 IVR (re-read for this row) | A- | the coverage filter shrinks bisection's space, and is applied to search, not to blame: a filtered search finds a range, and naming one commit inside it is a further step. The prior label skipped that step |
+| Henderson et al., *Flake Aware Culprit Finding*, ICST 2023 | A- | culprit finding confirms the located pair; the refinement here re-runs its pair too |
+| Git documentation, `git bisect` | A (the tool's own specification) | bisection assumes one transition between a known-good and a known-bad state; the refinement satisfies that by construction (its state 0 is the located green state and its last is the located red) |
+| The estate's own rule, "indistinguishable states: hold only" | the record's | where the data cannot tell two candidates apart, hold; never pick. Shaped the fall-back when the refinement cannot run |
+
+### The build
+
+* `find_turn` takes a `layout` probe. When the head reads red in the linked tree, the node runs once more at the same
+  commits in an UNLINKED clean tree (`HeadWorktree(link=False)`: every path checked out, data and artifacts
+  included, nothing joined to the live stores). Green there reads ENV, naming the layout.
+* `refine_code_turn`: after the search lands on a code commit, bisect the unfiltered first-parent commits between the
+  last green state and it, holding the vault where the search found it, and confirm the pair. Its budget is
+  `REFINE_PROBES` = 8, on top of `MAX_PROBES`.
+* When the refinement cannot run or does not reproduce, the label HOLDS. One session across every candidate names
+  that session with no commit; several read UNKNOWN with the candidates. It never names an unproven commit.
+
+### Monte Carlo — three trials, every one counted
+
+`scripts/mc_cl599_close_results.py` gained P5 (layout) and P6 (unselected), registered in its docstring before
+the first run, judged against a PRIOR arm (the label before these rows).
+
+| Trial | Result | What it showed |
+|---|---|---|
+| 1 | RED on P6 | refinement shared `MAX_PROBES` and was skipped on most worlds, falling back to the unproven commit: accuracy 0.735, wrong-PEER 12.5% at flake 0 |
+| 2 | RED on the new kinds' probe bound only | with its own budget and the hold, P5 and P6 pass; the bound registered as `MAX_PROBES` no longer described the design |
+| 3 | GREEN | the bound amended to the declared cost `MAX_PROBES + REFINE_PROBES`, stated in the gate's docstring; P5 and P6 unchanged |
+
+Trial 3, 800 worlds per cell (artifact under the cl599_close_results folder in artifacts/, dated 2026-11-10):
+
+| | layout, ENV read | unselected, true commit | unselected, wrong-PEER |
+|---|---|---|---|
+| shipped, flake 0 | 1.000 | 1.000 | 0.000 |
+| prior, flake 0 | 0.000 | 0.000 | 0.491 |
+| shipped, flake 0.02 | 0.978 | 0.777 | 0.001 |
+| shipped, flake 0.10 | 0.896 | 0.250 | 0.010 |
+
+At 2% flake the lost accuracy goes to holds, not to wrong names (wrong-PEER 0.1%). Cost: at most 22 probes a red,
+about 7 minutes at the measured 20 s a probe, plus one unlinked probe.
+
+### Break test
+
+| Hazard | Reading |
+|---|---|
+| a red that needs a live store reads ENV | it is red in the linked tree and the unlinked tree lacks the store: it may read ENV, and it IS environmental (the live store); the label never excuses, R-F91-7 |
+| a code red the unlinked tree hides | only if the code's behaviour depends on the junction itself, which is the layout cause by definition |
+| two causes in one refined range | bisection's own premise; the confirming re-run catches a non-reproducing pair and the label holds |
+| reused holdout, hindsight labels | the worlds are generated; the real replays (below) pin the vault at the close's time |
+| small N per cell | 800 per cell, with Wilson bounds on wrong-PEER |
+| uncounted trials | three, all in the table above |
+| cost differences | stated: 22 probes at most |
+| a settled ruling re-opened | none; R-F91-7 stands |
+| an existing module duplicated | none: `HeadWorktree` gained a parameter, `test_select` and `git log` are reused |
+
+**Self-resolved (provisional, IN FORCE, AWAITING PRESENTATION):** R-CL609-1, `REFINE_PROBES` = 8, a priori from
+log2(64) + 2 and the trial-1 measurement; R-CL609-2, an unprovable refinement HOLDS (one session named without a
+commit, or UNKNOWN); R-CL610-1, one unlinked probe at the head, never a second search in that layout.
+
+**Real replays on the built code (not simulated), 2026-11-10.** F10's register red of 2026-11-09 (head cb461ef6, vault
+pinned at 3c34bf0) still reads PEER at vault ad414cf, prod-53, F142-RULE-BREADTH; its unlinked probe read red, so it is
+not a layout red. CL-601's census red (head c4e906a5's parent) now reads PEER at code commit **8c6ff884**, "refined
+from the selected commit 8d99d74de8 over 2 unselected commits", in 12 probes: the true commit, where the prior label
+named the fold commit.

@@ -62,6 +62,10 @@ MAX_REDS = 4
 #: At most this many probes per red (a priori: 2 endpoint probes + ceil(log2 n) + 2 confirming re-runs covers a
 #: window of 1,000 commits in 14; a probe is one test node in a fresh worktree, under a minute to a few minutes).
 MAX_PROBES = 14
+#: CL-609: probes for refining a located code commit over the commits the test filter left out, on top of
+#: MAX_PROBES. A priori: log2(64) + 2 confirming runs; the CL-599 gate's first P6 run (2026-11-10) showed that
+#: sharing MAX_PROBES left too few, and the label fell back to an unproven commit (wrong-PEER 12.5% at flake 0).
+REFINE_PROBES = 8
 
 
 @dataclass(frozen=True)
@@ -109,7 +113,8 @@ def probes_needed(n: int) -> int:
     return 2 + (math.ceil(math.log2(n)) if n > 1 else 0) + 2
 
 
-def find_turn(n: int, red_at: Callable[[int], Optional[bool]], max_probes: int = MAX_PROBES) -> dict:
+def find_turn(n: int, red_at: Callable[[int], Optional[bool]], max_probes: int = MAX_PROBES,
+              layout: Optional[Callable[[int], Optional[bool]]] = None) -> dict:
     """Locate the first state that reads red among states 0..n, where state 0 is the window's start and state n
     the head. `red_at(i)` is True (red), False (green) or None (the probe could not run). Returns {"turn": k,
     "probes": [...]} with k in 1..n, or {"label": ENV|UNKNOWN, "why": ..., "probes": [...]}."""
@@ -127,6 +132,16 @@ def find_turn(n: int, red_at: Callable[[int], Optional[bool]], max_probes: int =
         return {"label": ENV, "why": "green on a clean probe at the same commits: the red came from what the "
                                      "close read beyond them (a live store, an unsaved vault edit) or a flake",
                 "probes": probes}
+    if layout is not None:
+        # CL-610: the close and every probe above run in a LINKED tree (data/ and artifacts/ joined onto the live
+        # stores, as a release reads them). One run of the head state in an UNLINKED clean tree tells a red that
+        # layout makes from one the code makes; green there is ENV, never a turn to look for
+        lr = layout(n)
+        probes.append(f"{n}:unlinked {'red' if lr else 'green' if lr is False else 'no run'}")
+        if lr is False:
+            return {"label": ENV, "why": "red in the close's linked tree and green in an unlinked clean tree at the "
+                                         "same commits: the layout (data/ and artifacts/ joined onto the live "
+                                         "stores) causes it, not a commit", "probes": probes}
     if n < 1:
         return {"label": UNKNOWN, "why": "no commit in the window to locate a turn in", "probes": probes}
     if probes_needed(n) > max_probes:
@@ -161,18 +176,80 @@ def label_event(e: Event, closer: str, cluster_of: Callable[[str, int], Optional
                   + (f" ({cluster_of(e.session, e.t)})" if cluster_of(e.session, e.t) else ""))
 
 
+def refine_code_turn(node: str, prev_code: str, e: Event, vault: str, *,
+                     between: Callable[[str, str], Sequence[Event]],
+                     probe: Callable[[str, str, str], Optional[bool]], budget: int = REFINE_PROBES
+                     ) -> Tuple[Optional[Event], List[str], str, List[Event]]:
+    """CL-609: the timeline holds only the code commits `test_select` selects, so the located code event is the
+    first SELECTED commit at or after the true one (8d99d74d named for 8c6ff884 on CL-601). Bisect the UNFILTERED
+    first-parent commits after `prev_code` up to `e` (state 0 green and the last state red, both already read),
+    with the vault held where the turn found it, and confirm the pair. Returns (event, probes, note); the note says
+    why the refinement could not run or did not reproduce. The event is None when it did not: the caller then
+    holds rather than names an unproven commit (the CL-599 gate's P6)."""
+    cands = list(between(prev_code, e.sha))
+    if len(cands) <= 1:
+        return e, [], "", cands
+    m = len(cands)
+    need = (math.ceil(math.log2(m)) if m > 1 else 0) + 2
+    if need > budget:
+        return None, [], f"not refined: {m} unselected commits need {need} probes, over the budget", cands
+    probes: List[str] = []
+
+    def red(j: int) -> Optional[bool]:
+        code = prev_code if j == 0 else cands[j - 1].sha
+        r = probe(node, code, vault)
+        probes.append(f"refine {j}:{'red' if r else 'green' if r is False else 'no run'}")
+        return r
+    lo, hi = 0, m
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        r = red(mid)
+        if r is None:
+            return None, probes, f"not refined: the probe at commit {mid} of {m} could not run", cands
+        lo, hi = (lo, mid) if r else (mid, hi)
+    if red(lo) is not False or red(hi) is not True:
+        return None, probes, "not refined: the refined turn did not reproduce on the confirming re-run", cands
+    found = cands[hi - 1]
+    note = "" if found.sha == e.sha else f"; refined from the selected commit {e.sha[:10]} over {m} unselected commits"
+    return found, probes, note, cands
+
+
 def locate_test_red(node: str, *, closer: str, before: Tuple[str, str], events: Sequence[Event],
                     probe: Callable[[str, str, str], Optional[bool]],
-                    cluster_of: Callable[[str, int], Optional[str]], max_probes: int = MAX_PROBES) -> Cause:
-    """One failing test node's cause. `probe(node, code_sha, vault_sha)` runs the node at that state."""
+                    cluster_of: Callable[[str, int], Optional[str]], max_probes: int = MAX_PROBES,
+                    layout_probe: Optional[Callable[[str, str, str], Optional[bool]]] = None,
+                    between: Optional[Callable[[str, str], Sequence[Event]]] = None) -> Cause:
+    """One failing test node's cause. `probe(node, code_sha, vault_sha)` runs the node at that state in the close's
+    linked layout; `layout_probe` runs it in an unlinked clean tree (CL-610); `between(a, b)` lists the unfiltered
+    first-parent code commits after a up to b, oldest first (CL-609)."""
     states = [state_at(before, events, i) for i in range(len(events) + 1)]
-    r = find_turn(len(events), lambda i: probe(node, *states[i]), max_probes)
+    r = find_turn(len(events), lambda i: probe(node, *states[i]), max_probes,
+                  layout=(lambda i: layout_probe(node, *states[i])) if layout_probe else None)
     if "turn" not in r:
         return Cause(node, "test", r["label"], r["why"], probes=r["probes"])
-    e = events[r["turn"] - 1]
+    k = r["turn"]
+    e, probes, note = events[k - 1], list(r["probes"]), ""
+    if e.repo == "code" and between is not None:
+        found, more, note, cands = refine_code_turn(node, states[k - 1][0], e, states[k][1], between=between,
+                                                    probe=probe)
+        probes += more
+        if found is None:
+            # hold, never guess: one session across every candidate names the session, not a commit
+            who = {c.session for c in cands}
+            names = [c.sha[:10] for c in cands]
+            if len(who) == 1 and None not in who:
+                s = next(iter(who))
+                lab = OWN if s == closer else PEER
+                return Cause(node, "test", lab, f"turned red by one of {len(cands)} code commits, all by {s}; "
+                                                f"{note}", repo="code", session=s,
+                             cluster=cluster_of(s, e.t), candidates=names, probes=probes)
+            return Cause(node, "test", UNKNOWN, f"turned red by one of {len(cands)} code commits by "
+                                                f"{', '.join(sorted(str(x) for x in who))}; {note}",
+                         repo="code", candidates=names, probes=probes)
+        e = found
     label, why = label_event(e, closer, cluster_of)
-    return Cause(node, "test", label, why, commit=e.sha, repo=e.repo, session=e.session,
-                 cluster=cluster_of(e.session, e.t) if e.session else None, probes=r["probes"])
+    return Cause(node, "test", label, why + note, commit=e.sha, repo=e.repo, session=e.session,
+                 cluster=cluster_of(e.session, e.t) if e.session else None, probes=probes)
 
 
 # ------------------------------------------------------------------ gates (pure: no new runs)

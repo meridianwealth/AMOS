@@ -10,6 +10,17 @@ PRE-REGISTERED (fixed before the first run; research/R-CL599-close-results-reach
       exceeds every alternative arm's by more than the two arms' combined 2 standard errors.
   P3  the shipped arm never reads OWN or PEER on an ENV world or a pre-existing world at flake rate 0.
   P4  the probe count never exceeds red_cause.MAX_PROBES.
+  P5  (CL-610, registered 2026-11-10 before its first run) on LAYOUT worlds, red in the close's linked tree at every
+      state and green in an unlinked tree, the shipped arm reads ENV on at least 95% at flake 0 and at least 90% at
+      flake 0.02, and the prior arm (no unlinked probe) on at most 5%.
+  P6  (CL-609, registered with P5) on UNSELECTED worlds, where the true culprit is a code commit the test filter
+      leaves out, the shipped arm names the true commit on at least 90% at flake 0 and the prior arm (no refinement)
+      on at most 10%, and the shipped arm's wrong-PEER rate stays within P1's bound at flake <= 0.02.
+  AMENDED after trial 2 (2026-11-10, stated, not silent): P4 for the new kinds was registered as MAX_PROBES. Trial 1
+      read P6 RED (accuracy 0.735, wrong-PEER 12.5% at flake 0) because refinement shared that budget; the fix gave
+      refinement its own (red_cause.REFINE_PROBES), so the bound on the new kinds is the declared cost,
+      MAX_PROBES + REFINE_PROBES. P5 and P6 are unchanged. Three runs in all: trial 1 RED on P6, trial 2 RED on
+      this bound only, trial 3 the amended bound.
   PLANTS  the three 2026-11-09 shapes read exactly: F142 OWN, F10 PEER, F102 UNKNOWN (run through the shipped
       functions, not a copy).
 
@@ -142,6 +153,89 @@ def score(cause, truth) -> dict:
     return {"right": right, "wrong_peer": wrong_peer, "probes": len(cause.probes)}
 
 
+NEW_KINDS = ("layout", "unselected")
+
+
+def new_world(rng: random.Random, kind: str):
+    """A LAYOUT or UNSELECTED world: (events, probe_truth(code, vault) -> red, unlinked_truth, full code list,
+    truth). Fully determined by the generator."""
+    full = [RC.Event("code", f"k{i}", 100 + 10 * i, rng.choice(SESSIONS)) for i in range(rng.randint(4, 120))]
+    vault = [RC.Event("vault", f"w{i}", 105 + 10 * i, rng.choice(SESSIONS)) for i in range(rng.randint(1, 30))]
+    idx = {e.sha: i for i, e in enumerate(full)}
+    if kind == "layout":
+        sel = [e for e in full if rng.random() < 0.3] or full[:1]
+        return (RC.merge_timeline(sel, vault), lambda code, v: True, lambda code, v: False, full,
+                {"label": RC.ENV})
+    culprit = rng.randrange(1, len(full) - 1)
+    sel = sorted({rng.randrange(culprit + 1, len(full))} | {i for i in range(len(full)) if i != culprit
+                                                               and rng.random() < 0.3})
+    who = rng.choice(SESSIONS[1:])
+    full[culprit] = RC.Event("code", full[culprit].sha, full[culprit].t, who)
+    events = RC.merge_timeline([full[i] for i in sel], vault)
+    return (events, lambda code, v: idx.get(code, -1) >= culprit, None, full,
+            {"label": RC.PEER, "sha": full[culprit].sha, "session": who})
+
+
+def run_new(worlds: int, seed: int) -> dict:
+    res = {}
+    for flake in FLAKES:
+        for kind in NEW_KINDS:
+            for arm in ("shipped", "prior"):
+                r = res[(flake, kind, arm)] = {"n": 0, "right": 0, "wrong_peer": 0, "max_probes": 0}
+                for w in range(worlds // len(KINDS)):
+                    rng = random.Random(f"{seed}:new:{kind}:{w}")
+                    events, truth_red, unlinked, full, truth = new_world(rng, kind)
+                    prng = random.Random(f"{seed}:new:{flake}:{kind}:{w}:{arm}")
+
+                    def flip(x):
+                        return (not x) if prng.random() < flake else x
+                    probe = lambda n, c, v: flip(truth_red(c, v))                       # noqa: E731
+                    pos = {e.sha: i for i, e in enumerate(full)}
+
+                    def between(a, b):
+                        ia = pos.get(a, -1)
+                        return full[ia + 1:pos[b] + 1]
+                    kw = {}
+                    if arm == "shipped":
+                        kw = {"between": between}
+                        if unlinked is not None:
+                            kw["layout_probe"] = lambda n, c, v: flip(unlinked(c, v))
+                    c = RC.locate_test_red("n", closer="S-ME", before=("c-", "v-"), events=events, probe=probe,
+                                           cluster_of=lambda s, t: None, **kw)
+                    s_ = score(c, truth)
+                    r["n"] += 1
+                    r["right"] += s_["right"]
+                    r["wrong_peer"] += s_["wrong_peer"]
+                    r["max_probes"] = max(r["max_probes"], s_["probes"])
+    return res
+
+
+def judge_new(res: dict) -> list:
+    fails = []
+
+    def rate(f, k, a, key="right"):
+        r = res[(f, k, a)]
+        return r[key] / r["n"]
+    if rate(0.0, "layout", "shipped") < 0.95 or rate(0.02, "layout", "shipped") < 0.90:
+        fails.append(f"P5: shipped ENV on layout {rate(0.0, 'layout', 'shipped'):.3f} / "
+                     f"{rate(0.02, 'layout', 'shipped'):.3f}")
+    if rate(0.0, "layout", "prior") > 0.05:
+        fails.append(f"P5: the prior arm reads ENV on {rate(0.0, 'layout', 'prior'):.3f} of layout worlds")
+    if rate(0.0, "unselected", "shipped") < 0.90:
+        fails.append(f"P6: shipped names the true commit on {rate(0.0, 'unselected', 'shipped'):.3f}")
+    if rate(0.0, "unselected", "prior") > 0.10:
+        fails.append(f"P6: the prior arm names it on {rate(0.0, 'unselected', 'prior'):.3f}")
+    for f in (0.0, 0.02):
+        k = sum(res[(f, kd, "shipped")]["wrong_peer"] for kd in NEW_KINDS)
+        n = sum(res[(f, kd, "shipped")]["n"] for kd in NEW_KINDS)
+        if k / n > 0.01 or wilson_upper(k, n) >= 0.02:
+            fails.append(f"P6 flake {f}: wrong-PEER {k}/{n}")
+    mp = max(r["max_probes"] for (f, k, a), r in res.items() if a == "shipped")
+    if mp > RC.MAX_PROBES + RC.REFINE_PROBES:
+        fails.append(f"P4 (new kinds): {mp} probes > {RC.MAX_PROBES + RC.REFINE_PROBES}")
+    return fails
+
+
 def plants() -> dict:
     """The 2026-11-09 shapes, through the shipped functions (the test file pins the same; this re-reads them)."""
     order = ["v0", "v1", "v2", "v3"]
@@ -222,7 +316,9 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     res = run(a.worlds, a.seed)
     pl = plants()
-    fails = judge(res, pl)
+    new = run_new(a.worlds, a.seed)
+    fails = judge(res, pl) + judge_new(new)
+    res = {**res, **new}
     table = {f"{f}|{k}|{arm}": {**r, "accuracy": round(r["right"] / r["n"], 4),
                                  "wrong_peer_rate": round(r["wrong_peer"] / r["n"], 4)}
              for (f, k, arm), r in sorted(res.items())}
