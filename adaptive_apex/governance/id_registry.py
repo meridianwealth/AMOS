@@ -2331,6 +2331,9 @@ CL_DISPOSITION: dict = {
     # F140 (2026-11-10, prod-6c, addendum 1109): CL-602 a recorded gate row takes its date from key_of, so the
     # date has one owner and the CL-554 gate's date plant fires again
     "602": FOLDED_DONE,
+    # F146 (2026-11-10, prod-8a, addendum 1110): CL-603 citation containment is lexical, so a tracked file
+    # under a junctioned artifacts/ resolves in a close worktree and a release (commit c9d47ddf)
+    "603": FOLDED_DONE,
     # F145 (2026-11-09, prod-8a, addendum 1104): CL-593 no test or gate starts a real claude run: the alerts
     # cycle defaults to no live plants and ask.guarded_run refuses inside a test process (commit 6540ec45)
     "593": FOLDED_DONE,
