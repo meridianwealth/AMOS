@@ -97160,3 +97160,69 @@ LEFTOVERS: nr7_close reopens only when a second registered point clears the benc
 
 RULINGS: none asked. Self-resolved, researched and break-tested, IN FORCE, AWAITING PRESENTATION (addendum 718): R-CL614-1 (an admitted family whose every cell can never pass gate 1 is paused from a dated data day with its reason and what reopens it, its admission standing; nr7_close from 2026-11-10), flagged as near `config/family_admissions.yaml`'s *"removal from `EFFECTS` is a governance act"*.
 FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/research/rule_library.py; adaptive_apex/research/family_scope.py; scripts/mc_cl614_nr4_point.py; tests/test_cl614_nr7_pause.py; research/R-CL614-nr4-second-point.md; artifacts/mc_cl614_nr4_point/gate_2026-11-10_seed20261106.json (e514d39f); adaptive_apex/health/benchmark.py; tools/fold_clusters.py (5165f24e); adaptive_apex/governance/id_registry.py; tests/test_one_register.py (25ddded8, 7eb6afd3); vault 05-build/open-items.md (bd9e161, f3a06ba).
+
+## Addendum 1125 — F149 CL-616 amended BUILT and MEASURED: the blind reader requalified on 30 history cases, no model clears the ruled bar of 0.60, the role stays ADVISORY ONLY; CL-618 FIXED (session adaptive-apex-oneclick-prod-3d; 2026-11-10)
+
+**The rulings built.** All under addendum 1122, relayed by amos-assistant:
+- **CL-616 amended** (541c3144): a judgement role qualifies on about 30 fixed-fault history cases, each run once. A model holds it only when the Wilson 95% lower bound clears a bar Hussain sets.
+- **The spend:** approved at about USD 39 (4514a817), then staged with a 5-case pilot and a stop above about USD 49 (21489faf).
+- **CL-618:** RULED (b), agreement on the file (7f6ce407).
+- **R-CL616-1 and R-CL616-2:** RATIFIED.
+- **The bar:** set at 0.60, his word "a" (454f8fd1).
+
+**The claim.** Taken by Hussain at this terminal with `--no-ruling-check`, because the block is circular. CL-616 stayed queued for the bar, and the bar could only be set from this build's measurement. CL-618 had already cleared. amos-assistant is logging the claim tool's partial-ruling gap.
+
+**Built (19007f01, then f4c3efd1 for the bar).**
+- `adaptive_apex/governance/role_cases.py`: the history cases.
+  - A case is a FIXED, BUILT or DONE register row (FOLDED_DONE included) whose fix commit changes the module its Where cell names.
+  - The answer is the fix's non-test Python files, less bookkeeping.
+  - The reader's tree is a `git archive` of the fix's PARENT with `STRIP` removed: the ledger, research/, artifacts/, tests/, every .md, and the cluster, class and disposition tables.
+  - A case whose id survives in the remaining code, or whose redacted pack names an answer stem, is excluded.
+  - A stratified, seeded draw, and `wilson_lower`.
+- `agent_roles.py`:
+  - `Replay.rule` and `Replay.bar`, and RP-BLIND-2;
+  - `assign` applies the bound, and refuses ADVISORY ONLY while no bar is set;
+  - `standing`, and `describe` stating the bound.
+  - RP-BLIND-1 is retired for qualification, and its records are kept.
+- `scripts/run_role_replay.py`:
+  - `--draw`, with the cases recorded write-once;
+  - the stripped export;
+  - `--first` and `--continue-from` for the staged pilot;
+  - `--max-usd`, and the turn count per read.
+- **CL-618:** `fix_judgement.agree` now compares the locus only, and `class_agrees` is recorded beside it. The drift test's fixture now disagrees by file, as the ruling requires. Its count before and after the edit: 58 collected and 58 passed, then 60 and 60 with the two CL-618 tests.
+
+**Measured: blindness.**
+- Before each fix, the case's own id was already in MILESTONE_LEDGER.md for 44 of 85 clean cases and in research/ for 65.
+- With those stripped, all 35 cases that still leaked leaked through tests/, 29 only there, because FIX_DRILL step 12 writes the plant first. So tests/ is stripped too.
+- The pool: 95 candidates, 93 known to git, 71 eligible, 70 after excluding CL-506 and CL-600 as reused.
+
+**Measured: the requalification** (artifacts/cl616_role_replays; seed 616; 30 cases: K05 17, K00:design 5, K07 2, K14 2, K03 2, K00:venue 1, K00:measured 1).
+- The pilot, 5 cases each: haiku 4 of 5 at USD 0.011 a read, sonnet 5 of 5 at 0.151, opus 5 of 5 at 0.308. It re-estimated the total at USD 14.09, under the stop, so the run continued.
+- Actual spend: USD 16.73.
+- **claude-opus-5-5:** 22 of 30, Wilson lower 0.556.
+- **claude-sonnet-5-5:** 20 of 30, lower 0.488.
+- **claude-haiku-5-5:** 16 of 30, lower 0.361.
+- Opus's CL-440 hit the 20-turn cap with no answer and counts as a FAIL. Without it: 22 of 29, 0.578.
+- All three missed CL-439 and CL-522.
+- **At the ruled bar of 0.60 no model qualifies. The blind reader stays ADVISORY ONLY, like reviewer_at_submit**, and re-qualifies on a new model version.
+- The 2-case RP-BLIND-1 ordering (Sonnet ahead of Opus) did not survive 30 cases.
+
+**SUITE.**
+- `tests/test_cl616_role_registry.py`, `tests/test_cl616_role_cases.py`, `tests/test_fix_judgement.py` and `tests/test_fix_loop.py`: 83 collected, 83 passed after the bar.
+- `scripts/mc_cl616_role_registry.py`: every clause HOLDS, including P7 (no bar, and at the bar) and R1/R2 re-grading every record, the RP-BLIND-2 ones against the cases file.
+- Census and R-24 tests: 160 passed, 2 failed, neither this build's:
+  - `test_protocol_lens`, already fixed at 80f9ab94, which this tree had not synced at the time;
+  - CL-322's count.
+- Closure set test-select-3, 67 of 793 files for 9 changed paths: 779 collected, 777 passed, 2 failed:
+  - `test_health_nightly_smoke`: CL-597.
+  - `test_health_order_freshness::test_a_locator_whose_files_did_not_move_is_fresh_and_one_whose_file_moved_is_stale`: passes alone (1 passed), and failed only in the parallel run while peers were committing. It is not this build's.
+
+LEFTOVERS: no model clears RP-BLIND-2's bar, so the blind reader is advisory until a new model version re-qualifies — `LIMIT — RULED (bar 0.60, 454f8fd1)`
+LEFTOVERS: the reviewer's regression set: the history records only 7 fault-introducing commits; SZZ could supply up to 85 — `RULING CL-616`
+LEFTOVERS: the close route starts no blind read — `CL-619`
+LEFTOVERS: CL-618 is FIXED (vault 83c287ae) and not FOLDED: CL_DISPOSITION and FOLDED_CL_IDS are in adaptive_apex/governance/id_registry.py, outside this claim — `LIMIT — the fold is the next act on this cluster, by the route`
+LEFTOVERS: test_health_order_freshness reads red under a parallel run while HEAD moves, and green alone — `LIMIT — measured once, not this build's; offered to amos-assistant to log`
+LEFTOVERS: the 30-case bound is weakest on the rare classes (17 of 30 are K05) — `LIMIT — a measured price of drawing from one register`
+
+RULINGS: none asked. The bar, CL-618 and the spend were ruled before this addendum and are built as ruled. The SZZ step for the reviewer is held for Hussain's word under CL-616.
+FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/role_cases.py; adaptive_apex/governance/agent_roles.py; adaptive_apex/governance/blind_read_runner.py; adaptive_apex/health/fix_judgement.py; scripts/run_role_replay.py; scripts/mc_cl616_role_registry.py; tests/test_cl616_role_cases.py; tests/test_cl616_role_registry.py; tests/test_fix_judgement.py; research/R-CL616-agent-role-registry.md; artifacts/cl616_role_replays (the cases file and six RP-BLIND-2 records); vault 83c287ae (CL-618 Status).
