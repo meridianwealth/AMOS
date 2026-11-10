@@ -1690,6 +1690,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-626": "K05",
     # git-heavy gates fail under concurrent close load
     "CL-627": "K01",
+    # CL-617's reason capture lost to pytest's terminal-width truncation on
+    # long node ids
+    "CL-628": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
