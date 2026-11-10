@@ -188,6 +188,15 @@ LOOPS = {
     "probe_weekly": (["scripts/weekly_probe.py", "--on", LAUNCH_DATE,
                       "--continuous", "--interval-seconds", "604800"],
                      "data/tester/probe_weekly_run.log"),
+    # F150 / CL-621 (2026-11-10): the shared-file watcher. A copy of the
+    # ledger and every vault register on each change, and a loss event when
+    # one empties or loses lines (paged P1 by `alerts/rules.py`
+    # `shared_file_loss`). Registered here because registration IS the alarm:
+    # if it stops, `daemons_down` pages P0. Takes no date: it reads its clock
+    # once per poll at the edge. 1 s is `shared_watch.POLL_S` (its R1 note).
+    "shared_watch": (["scripts/loop_shared_watch.py", "--continuous",
+                      "--interval-seconds", "1"],
+                     "data/governance/shared_watch/run.log"),
 }
 
 
@@ -601,7 +610,7 @@ def _cim_python() -> list:
             ["powershell", "-NoProfile", "-Command",
              "Get-CimInstance Win32_Process -Filter \"Name='python.exe' OR Name='pythonw.exe'\" "
              "| Where-Object { $_.CommandLine -match "
-             "'loop_tester\\.py|loop_background\\.py|loop_fabric\\.py|loop_executor\\.py|cost_sensitivity_weekly\\.py|venue_fee_measure\\.py|loop_alerts\\.py|regime_loop\\.py|cross_asset_loop\\.py|capture_venue_telemetry\\.py|measure_kraken_kappa\\.py|measure_per_instrument_cost\\.py|weekly_probe\\.py' } "
+             "'loop_tester\\.py|loop_background\\.py|loop_fabric\\.py|loop_executor\\.py|cost_sensitivity_weekly\\.py|venue_fee_measure\\.py|loop_alerts\\.py|regime_loop\\.py|cross_asset_loop\\.py|capture_venue_telemetry\\.py|measure_kraken_kappa\\.py|measure_per_instrument_cost\\.py|weekly_probe\\.py|loop_shared_watch\\.py' } "
              "| ForEach-Object { \"$($_.ProcessId)`t$($_.CommandLine)\" }"],
             capture_output=True, text=True, timeout=15)
     except Exception:

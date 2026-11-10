@@ -78,7 +78,45 @@ RULES = {
     "protected_ref": ("never move, delete or force a protected ref by hand (`live-ready`, a `live/` tag, "
                       "a proof pin); the line moves only through `tools/promote.py`",
                       "ARCH-06 §28.A(ii) and `repo_watch.PROTECTED_REFS`"),
+    "write_before_read": ("never open a file for WRITING before reading the same file "
+                          "(`open(p, 'w').write(f(open(p).read()))`, or a `with open(p, 'w')` that reads p): "
+                          "read into a variable first, then write; for a shared file use "
+                          "`adaptive_apex/runtime/durable_replace.py`",
+                          "F150 / CL-620: opening for write TRUNCATES before the read, so the file is "
+                          "destroyed every time; it emptied id_registry.py and the vault register "
+                          "three times in five days (addenda 1097, 1111, 1112)"),
 }
+
+#: F150 / CL-620. The write-before-read rule is judged by
+#: `write_trap.scan_call` on the Python a call will run (shell, Write, Edit),
+#: not by this module's command tokenizer. It REFUSES from its landing, with
+#: no report-only week (R-CL620-1, provisional): the replay over 69,273 tool
+#: calls refused the three real incidents and nothing else, and the act it
+#: stops destroys a file.
+TRAP_RULE = "write_before_read"
+TRAP_LANDED_ON = "2026-11-10"
+
+
+def trap_judgement(tool: str, tool_input: dict, *, on: str, read_file=None) -> "Judgement":
+    """The write-before-read rule as a Judgement: one Match per trap. Empty
+    before TRAP_LANDED_ON (a replay of an older day judges by that day's law).
+    `read_file` is the caller's reader for an Edit's file (`write_trap.scan_call`)."""
+    from adaptive_apex.governance import write_trap
+    out = Judgement()
+    if on < TRAP_LANDED_ON:
+        return out
+    for t in write_trap.scan_call(tool, tool_input, read_file=read_file):
+        out.matches.append(Match(TRAP_RULE, f"[{t.source} line {t.line}] {t.snippet}"[:SEGMENT_CHARS],
+                                 (tool_input or {}).get("file_path")))
+    return out
+
+
+def mode_for(j: "Judgement", on: str) -> str:
+    """REFUSE when any match is the trap rule (it refuses from landing), else
+    the ruled week's mode for the day."""
+    if any(m.rule == TRAP_RULE for m in j.matches) and on >= TRAP_LANDED_ON:
+        return REFUSE
+    return mode_on(on)
 
 _SEP = re.compile(r"(\|\||&&|;|\||\n|\r|\(|\)|\{|\}|`)")
 _ENV_ASSIGN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=")

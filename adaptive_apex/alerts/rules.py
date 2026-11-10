@@ -567,6 +567,33 @@ def register_shape(root: str, *, vault=None) -> Tuple[List[Candidate], List[str]
     return out, diags
 
 
+def shared_file_loss(root: str) -> Tuple[List[Candidate], List[str]]:
+    """F150 / CL-621: the ledger or a vault register EMPTIED or LOST LINES,
+    as the shared-file watcher recorded it (`governance/shared_watch.py`
+    `open_events`, which closes an event once a later copy has the lines
+    back). P1, self-resolved and provisional (R-CL621-1): the cheapest
+    recovery is a person restoring from the copy before the loss while no
+    other session has written over it, and the nightly arrives hours late.
+    Keyed on the file and the copy before the loss, so one loss is one alert."""
+    try:
+        from adaptive_apex.governance import shared_watch as SW
+        events = SW.open_events(root)
+    except Exception as e:
+        return [], [f"shared-file watch unreadable: {e!r}"]
+    out = []
+    for e in events:
+        out.append(Candidate(
+            P1, f"shared_file:{e.get('file')}:{e.get('copy_before')}", str(e.get("file")),
+            f"SHARED FILE {e.get('kind')}",
+            (f"{e.get('path')} went from {e.get('lines_before')} to {e.get('lines_after')} lines "
+             f"at {e.get('at')}",
+             f"the copy before the loss is {SW.STORE_REL}/{e.get('file')}/{e.get('copy_before')} "
+             f"(gzip); compare it with the file before restoring anything",
+             "do NOT `git checkout` the file: every uncommitted edit since its last commit is lost"),
+            f"{SW.STORE_REL}/events.jsonl", 50))
+    return out, []
+
+
 #: F116 / CL-405 — what the operator does about each refusal cause. Read from
 #: the module's own refusal texts and tools; no repair here is automatic, by
 #: `receipts.py`'s rule that repair is an operator act.
@@ -734,7 +761,7 @@ def evaluate(root: str = ".", *, now: float, day: str,
                  cost_drift(root, day=day), cost_registration_needs(root, day=day),
                  cost_fidelity(root),
                  stale_traded_series(root, day=day), ruling_raised(root),
-                 executor_faults(root, now=now), register_shape(root),
+                 executor_faults(root, now=now), register_shape(root), shared_file_loss(root),
                  assignment_conditions(root), receipt_chain(root),
                  convention_proposals(root), close_results(root, now=now)):
         cands.extend(c); diags.extend(d)

@@ -1,6 +1,9 @@
 """The PreToolUse hook on the shell tools (R-LAW-2, ledger addendum 941; F121 /
 CL-447). Claude Code runs it before every Bash and PowerShell call with the
 call as JSON on stdin; the judgement is `adaptive_apex/governance/shell_law.py`.
+Since F150 / CL-620 it also refuses the write-before-read trap in the Python a
+call runs (`adaptive_apex/governance/write_trap.py`), and judges a Write or
+Edit of a `.py` file once the settings' matcher sends those tools here.
 
     exit 0, nothing printed      no forbidden form, or report-only (recorded)
     exit 2, the clause on stderr a forbidden form from ENFORCE_FROM: the call
@@ -25,6 +28,15 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+
+#: The tools this hook judges. The shell tools carry the seven git and kill
+#: rules and the write-before-read trap; the file tools carry the trap only,
+#: and only for a `.py` path (F150 / CL-620: one incident was a script written
+#: with the Write tool and run five seconds later). A file tool reaches this
+#: script only once the project settings' matcher names it — that change is
+#: Hussain's word at the building terminal (addendum 980 precedent).
+SHELL_TOOLS = ("Bash", "PowerShell")
+FILE_TOOLS = ("Write", "Edit", "MultiEdit")
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -36,6 +48,25 @@ def _toplevel(cwd: str):
                            text=True, env=git_env.scrubbed(), timeout=10)
         return r.stdout.strip() or None
     except Exception:                       # noqa: BLE001 - the tree is evidence, never a gate
+        return None
+
+
+#: An Edit's file is read to place the edit (`write_trap.scan_edit`); a
+#: larger file is read as a fragment instead. Chosen a priori: ten times the
+#: largest .py file in the tree on 2026-11-10 is under this.
+READ_LIMIT_BYTES = 4_000_000
+
+
+def _read_source(path: str, cwd: str):
+    """The file an Edit targets, as it is now, or None. Never raises: a file
+    that cannot be read is judged by the edit's own text."""
+    try:
+        p = Path(path) if os.path.isabs(path) else Path(cwd) / path
+        if p.stat().st_size > READ_LIMIT_BYTES:
+            return None
+        with open(p, encoding="utf-8") as fh:   # universal newlines, as an Edit's old string is
+            return fh.read()
+    except (OSError, UnicodeDecodeError, ValueError):
         return None
 
 
@@ -55,22 +86,32 @@ def decide(event: dict, *, now: _dt.datetime, project: str, env=None, sessions_d
     from adaptive_apex.governance import live_root, shell_law as SL
     env = os.environ if env is None else env
     sessions_dir = SL.SESSIONS_DIR if sessions_dir is None else sessions_dir
-    if event.get("tool_name") not in ("Bash", "PowerShell"):
+    tool = event.get("tool_name")
+    if tool not in SHELL_TOOLS + FILE_TOOLS:
         return 0, "", []
+    tool_input = event.get("tool_input") or {}
+    if tool in FILE_TOOLS and not str(tool_input.get("file_path") or "").lower().endswith((".py", ".pyw")):
+        return 0, "", []                    # only a Python file can run the trap (CL-620)
     live = str(live_root.live_root(str(ROOT))) if estate is None else str(estate)
     if not in_estate(project, live):
         return 0, "", []
-    command = str((event.get("tool_input") or {}).get("command") or "")
+    at = now.astimezone(_dt.timezone.utc).isoformat(timespec="seconds")
     cwd = str(event.get("cwd") or project)
-    j = SL.judge(command, cwd, live=live)
+    if tool in SHELL_TOOLS:
+        command = str(tool_input.get("command") or "")
+        j = SL.judge(command, cwd, live=live)
+    else:                                   # the written source is hashed, never kept
+        command = str(tool_input.get("content") or tool_input.get("new_string") or "")
+        j = SL.Judgement()
+    j.matches.extend(SL.trap_judgement(tool, tool_input, on=at[:10],
+                                       read_file=lambda p: _read_source(p, cwd)).matches)
     if not j.matches:
         return 0, "", []
-    at = now.astimezone(_dt.timezone.utc).isoformat(timespec="seconds")
-    mode = SL.mode_on(at[:10])
+    mode = SL.mode_for(j, at[:10])
     session, source = SL.declared_session(event, env, sessions_dir=sessions_dir)
     rows = SL.rows_for(j, command=command, mode=mode, at=at, session=session,
                        session_id=event.get("session_id"), tree=_toplevel(cwd), cwd=cwd,
-                       tool=event.get("tool_name"), session_source=source)
+                       tool=tool, session_source=source)
     try:
         SL.append_rows(live, rows)
     except Exception:                       # noqa: BLE001 - a lost row never unblocks a refusal

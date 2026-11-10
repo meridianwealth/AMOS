@@ -104,6 +104,7 @@ def test_every_loop_script_names_the_stamp():
         "kappa_collector": ["scripts/measure_kraken_kappa.py"],
         "major_cost": ["scripts/measure_per_instrument_cost.py"],    # F10 / CL-442
         "probe_weekly": ["scripts/weekly_probe.py"],
+        "shared_watch": ["adaptive_apex/governance/shared_watch.py"],  # F150 / CL-621
     }
     missing = [n for n in loops if n not in via]
     assert not missing, f"loops with no declared record writer here: {missing}"

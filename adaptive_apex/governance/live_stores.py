@@ -279,6 +279,11 @@ AFTER_CENSUS_PREFIX: Tuple[Tuple[str, str, str], ...] = (
     ("data/governance/register_snapshots/", M,
      "written by `governance/register_shape.py` (DEFAULT_STORE): the last-known-good copies "
      "`tools/register_shape.py --repair` restores from - a memory the repair reads"),
+    ("data/governance/shared_watch/", M,
+     "written by `governance/shared_watch.py` from the standing loop `scripts/loop_shared_watch.py` "
+     "(F150 / CL-621): a compressed copy of the ledger and each vault register on every change, "
+     "their index, the loss events `alerts/rules.py` shared_file_loss pages on, and a heartbeat - "
+     "a memory a person restores from"),
     ("data/health/release_inventory/", L,
      "the path inventory's raw event lines and loop logs, one folder per release run "
      "(`tools/release.py inventory`, CL-244); the summary is the write-once record under "

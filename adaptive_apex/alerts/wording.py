@@ -131,6 +131,13 @@ def _register_shape(c):
             ASK_SESSION)
 
 
+def _shared_file(c):
+    return (f"A shared record lost content: {c.source_id} ({c.title.split()[-1].lower().replace('_', ' ')}).",
+            "Any session's unsaved additions to it since the last copy may be gone. A copy from before the "
+            "loss is kept.",
+            ASK_SESSION)
+
+
 def _chain(c):
     return ("The record of fills and lessons is refusing new entries.",
             "Nothing new is recorded in it until it is repaired, and the learned page reads empty.",
@@ -163,6 +170,7 @@ WORDED: Dict[str, Callable] = {
     "daemon:": _daemon, "WO-": _order, "tester_station:": _station, "input:": _input, "t2:": _t2,
     "cost:REGISTER:": _register, "cost:": _cost, "fidelity:": _fidelity, "stale:": _stale,
     "addendum:": _ruling, "executor_fault:": _executor, "register_shape:": _register_shape,
+    "shared_file:": _shared_file,
     "receipt_chain:": _chain, "assignment:": _assignment,
     "convention_proposal:": _convention, "close_result:": _close_result,
 }
