@@ -96707,3 +96707,29 @@ LEFTOVERS: none — `LIMIT — a record only`
 
 RULINGS: R-CL608-1, R-CL609-1, R-CL609-2, R-CL610-1, R-CL611-1, R-CL611-2 and R-CL611-3 RATIFIED by Hussain, *"yes"*; none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 1115 — F140 CL-604 BUILT and FOLDED as RULED (R-CL604-1): no gate GREEN crosses a day; and CL-607's thinning options, replayed for presentation (session adaptive-apex-oneclick-prod-6c; 2026-11-10)
+
+**CL-604, as RULED in addendum 1113 (Hussain, "yes"), commit 1d778110.**
+- `gate_verdicts.CROSS_DAY_REUSE` is False: a gate's GREEN is reused only on the day it was earned.
+- The CL-554 gate's invariant I6 now reads "no GREEN crosses a day". Its plant P4 is re-aimed at the switch, because with no GREEN crossing a day the old date-key plant could not fire.
+- `test_cl554_suite_time`'s two tests that pinned cross-day reuse now assert the ruling, with the old age bounds kept as the switch-on twin.
+- Each changed check names the ruling, which is R3's route.
+- Folded at 6f1182dc, with the cell at vault f7e938ab; the ratchet moves 91 to 90 at f7e938a.
+
+**CL-607, options for Hussain** (`scripts/mc_cl607_heavy_gates.py`, artifact under the cl607_heavy_gates folder in artifacts/). The replay covers every queued close's own fold (19 closes, 7 of which selected a heavy gate, a gate averaging 30 minutes or more):
+
+| Option | Heavy gate-hours run at close | Reds left to the nightly instead of the close |
+|---|---|---|
+| O0, today: every selected gate runs at close | 40.2 | 0 |
+| O1, heavy gates never run at close (the nightly promotion runs them) | 0 | up to 10, in 3 gates |
+| O2, a heavy gate runs at close only when the fold touches it or a module it imports directly | 25.1 (saves 38%) | up to 4, in the same 3 gates |
+
+The deferred reds are an UPPER bound: the record does not attribute them, and a red already present before the fold loses nothing by waiting a day. **The pre-registered rule recommends O0, no thinning.** O2 falls short of the 40% saving it required and defers reds. The gate's first run read the transitive import closure as "direct", so O2 saved 0%. That was found by reading its own output, fixed, and the check now runs on the real index. The choice is CL-560's ruling, presented by amos-assistant.
+
+LEFTOVERS: whether and how a close thins its heavy gates — `RULING CL-560`
+LEFTOVERS: CL-607 waits on that ruling — `CL-607`
+LEFTOVERS: the nightly smoke timeout under load — `CL-597`
+
+RULINGS: CL-607's options for CL-560, recommendation O0; none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/gate_verdicts.py; scripts/mc_cl554_suite_time.py; tests/test_cl554_suite_time.py; tests/test_cl604_cl606_reuse.py; scripts/mc_cl607_heavy_gates.py; tests/test_cl607_heavy_gates.py (1d778110); adaptive_apex/governance/id_registry.py; tests/test_one_register.py (6f1182dc); vault 05-build/open-items.md (f7e938ab). Tests: the gate-verdict suites 90 collected and passed (one added); test_cl607_heavy_gates 2 passed; register tests 44 passed; the CL-554 gate GREEN.
