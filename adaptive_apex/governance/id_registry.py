@@ -2351,6 +2351,10 @@ CL_DISPOSITION: dict = {
     # station, stated through the ensemble's own `omitted` route, and a pick of a larger grid is still refused
     # (commit c1e13eb7; R-CL584-1 and R-CL584-2 RATIFIED)
     "584": FOLDED_DONE,
+    # F147 (2026-11-10, prod-3c, addendum 1123): CL-614 the one sourced second point (NR4) was refused by the
+    # breadth door, so nr7_close stays one point and is paused from data day 2026-11-10, its admission standing
+    # (commit e514d39f; R-CL614-1 provisional)
+    "614": FOLDED_DONE,
     # F119 (2026-11-10, prod-8a, addendum 1118): CL-594 every session branch has an exit through the one
     # worktree tool (a landed one is cleared, an unlanded one parked, never deleted); CL-605 one gate runs in
     # an estate copy at a snapshot of a session's tree (tools/worktree.py gate; commit b8eacb1c)

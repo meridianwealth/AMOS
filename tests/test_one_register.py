@@ -1049,8 +1049,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "e1ae76a8ff6efdbeb7f8665ec7ea057cbdf7e7cd"~~   # its pin, struck 2026-11-10 by the F140 / CL-617 fold below
 #: ~~UNFOLDED_CL_BASELINE = 91~~   # 2026-11-10 by the F140 / CL-617 fold (prod-6c, ledger addendum 1120; left since the pin: CL-617; arrived: CL-613, CL-614, CL-615, CL-616, CL-617) MEASURED with tools/ratchet_pin.py at vault 2e0f7bf
 #: ~~UNFOLDED_CL_VAULT = "2e0f7bf59b58ff9c66d16a972b325f4c58027547"~~   # its pin, struck 2026-11-10 by the F147 / CL-584 fold below
-UNFOLDED_CL_BASELINE = 94   # 2026-11-10 by the F147 / CL-584 fold (prod-3c, ledger addendum 1119; left since the pin: CL-584; arrived: CL-618, CL-619, CL-620, CL-621) MEASURED with tools/ratchet_pin.py at vault bd9e161
-UNFOLDED_CL_VAULT = "bd9e16175868bcefe9a490e4c2981d57bf0cd71c"
+#: ~~UNFOLDED_CL_BASELINE = 94~~   # 2026-11-10 by the F147 / CL-584 fold (prod-3c, ledger addendum 1119; left since the pin: CL-584; arrived: CL-618, CL-619, CL-620, CL-621) MEASURED with tools/ratchet_pin.py at vault bd9e161
+#: ~~UNFOLDED_CL_VAULT = "bd9e16175868bcefe9a490e4c2981d57bf0cd71c"~~   # its pin, struck 2026-11-10 by the F147 / CL-614 fold below
+UNFOLDED_CL_BASELINE = 94   # 2026-11-10 by the F147 / CL-614 fold (prod-3c, ledger addendum 1123; left since the pin: CL-614; arrived: CL-622) MEASURED with tools/ratchet_pin.py at vault f3a06ba
+UNFOLDED_CL_VAULT = "f3a06ba2eec47b9542655e970afa651343c877de"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1518,6 +1520,7 @@ FOLDED_CL_IDS = frozenset({
     "607",    # FOLDED_DONE (no register row) - closes keep every selected gate, RULED R-CL607-1, no code (F140, addendum 1117)
     "617",    # FOLDED_DONE (no register row) - a close keeps each red's reason beside its node in the run file (F140, addendum 1120)
     "584",    # FOLDED_DONE (no register row) - a one-point registered grid builds a station, a pick is still refused (F147, addendum 1119)
+    "614",    # FOLDED_DONE (no register row) - NR4 refused by the breadth door, nr7_close paused from 2026-11-10 data (F147, addendum 1123)
     "603",    # FOLDED_DONE (no register row) - citation containment is lexical, so a junctioned artifacts/ file resolves (F146, addendum 1111)
     "594",    # FOLDED_DONE (no register row) - every session branch has an exit through the one worktree tool (F119, addendum 1118)
     "605",    # FOLDED_DONE (no register row) - one gate runs in an estate copy from a session's tree (F119, addendum 1118)
