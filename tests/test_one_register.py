@@ -1027,8 +1027,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "aaefd2a0d3fae216e6afe7880a494dc88f8bb389"~~   # its pin, struck 2026-11-09 by the F140 / CL-591 + CL-592 fold below
 #: ~~UNFOLDED_CL_BASELINE = 85~~   # 2026-11-09 by the F140 / CL-591 + CL-592 fold (prod-6c, ledger addendum 1103; left since the pin: CL-591, CL-592; arrived: none) MEASURED with tools/ratchet_pin.py at vault 9a5b6f1
 #: ~~UNFOLDED_CL_VAULT = "9a5b6f1def765599e734b36006e402f1ebb1fd0d"~~   # its pin, struck 2026-11-09 by the F145 / CL-593 fold below
-UNFOLDED_CL_BASELINE = 87   # 2026-11-09 by the F145 / CL-593 fold (prod-8a, ledger addendum 1104; left since the pin: CL-593; arrived: CL-595, CL-596, CL-597) MEASURED with tools/ratchet_pin.py at vault 2a261ef
-UNFOLDED_CL_VAULT = "2a261ef9ddc623905a5a592edf33a7d8f5c55a5e"
+#: ~~UNFOLDED_CL_BASELINE = 87~~   # 2026-11-09 by the F145 / CL-593 fold (prod-8a, ledger addendum 1104; left since the pin: CL-593; arrived: CL-595, CL-596, CL-597) MEASURED with tools/ratchet_pin.py at vault 2a261ef
+#: ~~UNFOLDED_CL_VAULT = "2a261ef9ddc623905a5a592edf33a7d8f5c55a5e"~~   # its pin, struck 2026-11-10 by the F140 / CL-598 + CL-599 fold below
+UNFOLDED_CL_BASELINE = 87   # 2026-11-10 by the F140 / CL-598 + CL-599 fold (prod-6c, ledger addendum 1105; left since the pin: none, CL-598 and CL-599 arrived and left after it; arrived: none) MEASURED with tools/ratchet_pin.py at vault 49f9b23
+UNFOLDED_CL_VAULT = "49f9b235daf1e2d5ed389c90daaa79021772e1ac"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1482,6 +1484,8 @@ FOLDED_CL_IDS = frozenset({
     "583",    # FOLDED_DONE (no register row) - a close-only hand's carried builder no longer hides a later reporting builder (F144, addendum 1102)
     "591",    # FOLDED_DONE (no register row) - the gate selector reads every import form (F140, addendum 1103)
     "592",    # FOLDED_DONE (no register row) - a close reads a GREEN on an unchanged closure and stops G after T fails (F140, addendum 1103)
+    "598",    # FOLDED_DONE (no register row) - a worktree landing writes created paths into the shared tree (F140, addendum 1105)
+    "599",    # FOLDED_DONE (no register row) - a finished close reaches the assistant and every red carries its cause (F140, addendum 1105)
     "593",    # FOLDED_DONE (no register row) - no test or gate starts a real claude run (F145, addendum 1104)
     "529",    # FOLDED_DONE (onto L67) - T2-origin registration refusals reach the alert digest (F10, addendum 1094)
     "531",    # FOLDED_DONE (onto L67) - traded-series freshness measured at the report day (F10, addendum 1094)

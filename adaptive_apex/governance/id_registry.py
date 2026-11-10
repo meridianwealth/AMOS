@@ -2317,6 +2317,11 @@ CL_DISPOSITION: dict = {
     # and live-store gates, recorded by promotion and attribution, G skipped once T failed (commit 9b48c0b8)
     "591": FOLDED_DONE,
     "592": FOLDED_DONE,
+    # F140 (2026-11-10, prod-6c): CL-598 a worktree landing writes the paths it creates into the shared tree and
+    # removes unchanged deleted ones; CL-599 a finished close wakes the assistant, every red carries its cause,
+    # a close runs in a clean tree at its pin, and the route reaches a new session at its start (commit 8c6ff884)
+    "598": FOLDED_DONE,
+    "599": FOLDED_DONE,
     # F145 (2026-11-09, prod-8a, addendum 1104): CL-593 no test or gate starts a real claude run: the alerts
     # cycle defaults to no live plants and ask.guarded_run refuses inside a test process (commit 6540ec45)
     "593": FOLDED_DONE,
