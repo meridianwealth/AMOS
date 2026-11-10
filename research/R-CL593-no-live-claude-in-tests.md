@@ -110,3 +110,17 @@ small, and it refuses rather than fakes.
   HEAD export) 9 fail. The four plants fail for the measured reason (4 runs
   reach the probe; the ask runner is reached; the rulings brief is reached).
   The twin with an injected runner passes on both. On the fix, all 10 pass.
+
+## 6. Legs, in the conformance checker's form (dated addition, 2026-11-10)
+
+Added so `tools/r24_conformance.py` can read the legs section 2 already
+carried as bullets. No claim changed.
+
+| Grade | Source |
+|---|---|
+| A | Saltzer and Schroeder, *The Protection of Information in Computer Systems*, Proc. IEEE 63(9), 1975: fail-safe defaults |
+| A | pytest documentation, "Detect if running from within a pytest run": `PYTEST_CURRENT_TEST`, presence only |
+| A | Python `subprocess` documentation, Security Considerations: batch files and argument escaping |
+| B | Meszaros, *xUnit Test Patterns* (2007), "Test Logic in Production": argues the other way |
+
+**Agreement:** the three legs agree. The literature says the default must be the safe one. Our own measurement, in-process on 2026-11-09, found 44 real runs a pass with the default on and 0 with it off. The plants show the same 0 on the shipped path. The one disagreement is Meszaros against the pytest-aware door. It is reconciled in section 2: the door is the second layer, not the mechanism.

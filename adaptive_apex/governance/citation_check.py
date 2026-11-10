@@ -93,6 +93,7 @@ to decide that again.
 
 from __future__ import annotations
 
+import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -350,15 +351,24 @@ def _git_lines(root: Path, *args: str, stdin: str = "") -> Optional[list]:
 
 
 def _evidence_rel(tok: str, root: Path) -> Optional[str]:
-    """`tok` as a repo-relative file on disk, never one outside the repo."""
+    """`tok` as a repo-relative file on disk, never one outside the repo.
+
+    F146 / CL-603 (ledger addendum 1110): containment is LEXICAL. The path is
+    normalised (`..` and `.` folded) and must stay under the root by its own
+    spelling; links are never followed for that test. `resolve()` was used
+    before and follows a junction OUT of the tree, so in a tree whose
+    `artifacts/` is a junction (every clean close worktree since CL-599, and
+    every release) a tracked, present file read MISSING. Presence is then
+    asked of the file itself, through any link, which is what a clone of the
+    tree carries."""
     if "/" not in tok:
         return None
-    f = (root / tok)
-    try:
-        rel = f.resolve().relative_to(root.resolve()).as_posix()
-    except ValueError:
-        return None                    # `../` escapes the repo: not ours
-    return rel if f.is_file() else None
+    base = os.path.normcase(os.path.normpath(os.path.abspath(str(root))))
+    full = os.path.normpath(os.path.join(base, tok))
+    if os.path.normcase(full) == base or not os.path.normcase(full).startswith(base + os.sep):
+        return None                    # `../`, or an absolute token: outside the repo, not ours
+    rel = os.path.relpath(full, base).replace(os.sep, "/")
+    return rel if os.path.isfile(full) else None
 
 
 def path_states(text: str, repo_root: Optional[Path] = None) -> tuple:
