@@ -393,6 +393,36 @@ ADMITTED_SCOPE: Dict[str, dict] = {
 }
 ADMITTED: Tuple[str, ...] = tuple(ADMITTED_SCOPE)
 
+#: Admitted families the creation loop does NOT hunt, from a dated data day on (F147 / CL-614, R-CL614-1,
+#: self-resolved under R-CL577-1, ledger addendum of 2026-11-10). The admission stands and its evidence is still
+#: true; what stopped is the hunt. A family stays here only while every cell of it can never pass gate 1, and
+#: leaves by deleting its entry, which is the one-word revert. Keyed on the DATA day the scope reads, never a
+#: clock (the determinism rule): a cell on data before `from` is decided as before.
+#: `nr7_close`: its grid has one point, so the plateau door (R-CL-15 door 2) reads CANNOT_EVALUATE on every
+#: cell and gate 1 cannot pass; the one second point with a primary basis, Crabel's NR4, was benched on
+#: 2026-11-10 and REFUSED by addendum 533 R2's breadth (+0.468 against 0.5), `scripts/mc_cl614_nr4_point.py`,
+#: research/R-CL614-nr4-second-point.md.
+PAUSED: Dict[str, dict] = {
+    "nr7_close": {
+        "from": "2026-11-10",
+        "why": "nr7_close's grid has one point, so gate 1's plateau door can never evaluate it and no cell can "
+               "pass (CL-614); its one sourced second point, NR4, was refused by the breadth door (+0.468 under "
+               "0.5)",
+        "reopen_when": "a second registered point clears the rule bench and CL-254's door "
+                       "(scripts/mc_cl614_nr4_point.py shows the route)",
+    },
+}
+
+
+def pause_reason(family: str, data_date: str) -> Optional[str]:
+    """Why an admitted family is not hunted on this data day, or None. Read by `family_scope.ScopeContext.decide`
+    before the family's cell scope, so a paused family spends no look."""
+    entry = PAUSED.get(family)
+    if entry is None or not data_date or str(data_date)[:10] < entry["from"]:
+        return None
+    return (f"{family} is paused from {entry['from']} (R-CL614-1): {entry['why']}; "
+            f"reopens when {entry['reopen_when']}")
+
 
 def scope_refusal(family: str, market: Optional[str], symbol: str, interval: str) -> Optional[str]:
     """Why an admitted programme family may not run on this cell, or None."""

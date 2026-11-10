@@ -341,6 +341,9 @@ class ScopeContext:
             return Scope(True, f"{family}: a {interval} cell; {why}",
                          {"symbol": sym, "interval": interval})
         if family in PROGRAMME_FAMILIES:    # CL-577: the rule's own admitted cells, then the input it reads
+            why = _rule_library.pause_reason(family, data_date)    # CL-614: a paused family spends no look
+            if why:
+                return Scope(False, why)
             why = _rule_library.scope_refusal(family, asset_class_of(sym), sym, interval)
             if why:
                 return Scope(False, why)
