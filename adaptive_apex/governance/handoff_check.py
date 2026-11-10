@@ -268,18 +268,49 @@ def run_pytest(tests: Sequence[str], repo: Path = REPO,
 
     lines = r.stdout.strip().splitlines()
     tail = (lines or [""])[-1].strip().strip("=").strip()
-    failed = []
+    failed = Reds()
     for line in lines:
-        m = re.match(r"^(FAILED|ERROR) (\S+)", line)
+        m = re.match(r"^(FAILED|ERROR) (\S+)(?: - (.*))?$", line)
         if m:
-            failed.append(real(m.group(2)))
+            node = real(m.group(2))
+            failed.append(node)
+            if m.group(3) and node not in failed.reasons:     # F140 / CL-617: pytest's own why
+                failed.reasons[node] = m.group(3).strip()
     if r.returncode != 0 and not failed and not _SUMMARY.search(tail):
         tail = _run_died(r.returncode, lines, r.stderr, real)
     ok = r.returncode == 0
     if tail_nodes:
         ok2, tail2, failed2 = run_pytest(tail_nodes, repo, rename, env)
-        ok, tail, failed = ok and ok2, f"{tail}; then serially: {tail2}", failed + failed2
+        merged = Reds(failed + failed2)
+        merged.reasons.update(red_reasons(failed2))
+        merged.reasons.update(red_reasons(failed))
+        ok, tail, failed = ok and ok2, f"{tail}; then serially: {tail2}", merged
     return ok, tail, failed
+
+
+class Reds(list):
+    """F140 / CL-617: the FAILED/ERROR node ids, a plain list to every caller,
+    carrying `reasons` — pytest's own "- <reason>" from its -rfE summary, per
+    node. Before this, the match kept only the node and the run file could not
+    say why a test was red; both reds of 2026-11-10's F140 close (run
+    F140-20261110T122716Z-20) ended in a guess for that reason."""
+
+    def __init__(self, *a):
+        super().__init__(*a)
+        self.reasons: Dict[str, str] = {}
+
+
+def red_reasons(failed) -> Dict[str, str]:
+    """{node: reason} from a `run_pytest` result's third element; {} for a
+    plain list (a caller's stub) or None, never an error."""
+    return dict(getattr(failed, "reasons", None) or {})
+
+
+#: F140 / CL-617, chosen a priori: one red's reason in the run file, cut. A
+#: pytest short-summary reason is one line already; 240 characters keeps an
+#: exception's type and its first clause (a TimeoutExpired's command and
+#: seconds) while five reds stay readable on one BAD line.
+REASON_CHARS = 240
 
 
 #: a pytest summary line: what a run that ENDED prints last
@@ -942,8 +973,17 @@ READING_WORDS = {
 }
 
 
-def _named_reds(ids, reds) -> str:
-    return "; ".join(f"{n} [{READING_WORDS[reds[n]]}]" for n in ids)
+def _named_reds(ids, reds, reasons=None) -> str:
+    """Each red with its reading and, F140 / CL-617, pytest's reason when the
+    run kept one (cut at REASON_CHARS, the cut said)."""
+    reasons = reasons or {}
+
+    def why(n):
+        w = reasons.get(n)
+        if not w:
+            return ""
+        return " - " + (w if len(w) <= REASON_CHARS else w[: REASON_CHARS - 3] + "...")
+    return "; ".join(f"{n} [{READING_WORDS[reds[n]]}]{why(n)}" for n in ids)
 
 
 def _tests_static(files, sel, a, *, repo, at_head_f=None, exists_f=None, claims_f=None, head_text_f=None,
@@ -1007,13 +1047,14 @@ def _check_tests(files, sel, c, a, *, repo, at_head_f, tests_f, exists_f, open_r
         if not failed:
             return False, f"{len(sel)} file(s): {tail}{note}"
         reds_out.update({n: "HEAD_WORKTREE" for n in failed})
+        why_red = red_reasons(failed)                         # F140 / CL-617
         excused, refused, unowned = _judge_reds(failed, c, a, open_rows_f=open_rows_f,
                                                 state=state, clusters=clusters)
         excused_out.update(excused)
         if unowned:
             why = "; ".join(f"{n}: " + ", ".join(refused[n]) for n in unowned if n in refused)
             return False, (f"{len(unowned)} failing test(s) at HEAD: "
-                           f"{_named_reds(unowned, reds_out)}{note}"
+                           f"{_named_reds(unowned, reds_out, why_red)}{note}"
                            + (f"; excuse REFUSED - {why}" if why else ""))
         return True, (f"{len(sel)} file(s) pass at HEAD but for {len(excused)} red(s) another "
                       f"OPEN fault owns (R-F91-7): "
@@ -1041,6 +1082,7 @@ def _check_tests(files, sel, c, a, *, repo, at_head_f, tests_f, exists_f, open_r
                 pass
     ok, tail = res[0], res[1]
     failed = list(res[2]) if len(res) > 2 else []
+    why_red = red_reasons(res[2]) if len(res) > 2 else {}     # F140 / CL-617: kept before any filter
     note = (f"; read at HEAD's version: {test_differ[:3]}" if test_differ else "")
     if ok:
         return True, f"{len(sel)} file(s): {tail}{note}"
@@ -1067,7 +1109,7 @@ def _check_tests(files, sel, c, a, *, repo, at_head_f, tests_f, exists_f, open_r
     if unowned:
         why = "; ".join(f"{n}: " + ", ".join(refused[n]) for n in unowned if n in refused)
         return False, (f"{len(unowned)} failing test(s) of this cluster's selection: "
-                       f"{_named_reds(unowned, reds_out)}{note}"
+                       f"{_named_reds(unowned, reds_out, why_red)}{note}"
                        + (f"; excuse REFUSED - {why}" if why else ""))
     return True, (f"{len(sel)} file(s) pass but for {len(excused)} red(s) another OPEN fault "
                   f"owns (R-F91-7): "
