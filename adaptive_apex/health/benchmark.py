@@ -1683,6 +1683,9 @@ FAULT_CLASS: Dict[str, str] = {
     # design: a permission-rule path filter is project-relative, so the trap
     # hook misses scratch files
     "CL-624": "K00:design",
+    # a pre-registered retirement rule fired and the close was not changed to
+    # follow it
+    "CL-625": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
