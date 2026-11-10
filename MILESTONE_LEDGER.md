@@ -96865,3 +96865,21 @@ RULINGS: none asked. Self-resolved, researched and break-tested, IN FORCE, AWAIT
 FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/research/station_doors.py; adaptive_apex/testing/averaged_position.py; scripts/loop_background.py; scripts/mc_f12_station.py; scripts/mc_f102_averaged_trading.py; scripts/mc_cl584_one_point_station.py; tests/test_cl584_one_point_station.py; research/R-CL584-one-point-station.md; artifacts/mc_cl584_one_point_station/gate_2026-11-10.json; artifacts/mc_cl584_one_point_station/mc_f12_station_2026-11-10.json; artifacts/mc_cl584_one_point_station/mc_f102_averaged_trading_2026-11-10.json (c1e13eb7); adaptive_apex/health/benchmark.py; tools/fold_clusters.py (3cdba642); vault 05-build/open-items.md (7e126b85).
 
 *Dated note, 2026-11-10 (session amos-assistant, presenting prod-3c's self-resolved ruling):* RATIFIED — R-CL584-1 above (a one-point grid is stated through the guard's own `omitted` route with one shared constant, only where the caller vouches the grid is the whole registered set; a pick of a larger grid is still refused), accepted by Hussain in the assistant session, his word verbatim *"yes"*. Read it as RATIFIED from this date, not IN FORCE, AWAITING PRESENTATION. R-CL584-2 is presented next. No code change.
+
+## Addendum 1120 — F140 CL-617 BUILT: a close keeps each red's REASON, not only its node id (session adaptive-apex-oneclick-prod-6c; 2026-11-10)
+
+F140's close run F140-20261110T122716Z-20 read NOT CLOSED on two reds, and its run file (13 lines) could say why for neither. amos-assistant logged that as CL-617 into this cluster (vault 1407db58, repo 8346b918), after reading the code: `handoff_check.run_pytest` runs pytest with `-rfE`, but its FAILED/ERROR match kept only the node id.
+
+**Gap (R3).** Missing: pytest's own reason for each red, between the run and the run file. Today, in its absence, a red reaches the record as a bare node id and a reading word, and the cause is re-run by hand or guessed. Both of today's reds were: the nightly smoke test (I re-ran it: passes alone in the shared tree in 613.9 s of its own 840 s timeout, so CL-597's TimeoutExpired is likely but unprovable from the record) and prod-8a's prunable-tree test (no cause could be named).
+
+**Built (f78ec8c1).** `run_pytest`'s match keeps the `- <reason>` text on `Reds`, a list subclass, so every caller still receives the same node ids and the 3-tuple is unchanged (eight callers, two of them tests, read by name). `red_reasons` reads it back, `{}` for a plain list or None. Both BAD T messages, the HEAD-worktree reading and the cluster-selection reading, print each red's reason beside its reading word, cut at `REASON_CHARS` = 240, chosen a priori (one pytest short-summary line keeps an exception's type and first clause; five reds stay readable on one line). The reasons are taken BEFORE the HEAD re-run filters the list, so a red kept as HEAD_AND_LIVE carries the reason its own run printed. A serial tail's reasons merge with the parallel run's.
+
+**What it does that the check does not require:** an excused red's reason is not printed (out of scope here), but every unowned red now carries the text R4's form requires of a defect claim: its file and its quote.
+
+**Plants and twin:** `tests/test_cl617_red_reason.py`: 5 red and 1 green at 8346b918 (the green one is the unchanged-format twin), 6 passed after.
+**Suite:** the closure set of the two changed files (`tools/suite_time.py select --paths ... --run`, xdist): 813 collected, 813 passed after. Before: not run as a separate baseline; the selection at the base is the same set less the 6 new tests.
+
+LEFTOVERS: none
+
+RULINGS: none asked, none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/handoff_check.py; tests/test_cl617_red_reason.py (f78ec8c1); vault 05-build/open-items.md (CL-617's Status cell).
