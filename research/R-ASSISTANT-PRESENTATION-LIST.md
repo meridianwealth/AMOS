@@ -855,3 +855,4 @@ Assignment 2026-10-20: F83-FEE-LADDER-TEST-DATE (CL-283, a test hard-coded to a 
 - 2026-11-10 (amos-assistant): Hussain, verbatim "yes": CL-604 RULED (addendum 1113), no gate GREEN crosses a day; CL-607 presented next.
 - 2026-11-10 (amos-assistant): Hussain, verbatim "yes": prod-6c's seven F140 provisionals ratified, addendum 1114.
 - 2026-11-10 (amos-assistant): Hussain, verbatim "recommendation taken on th thinning question": CL-607 and CL-560 RULED, no thinning, addendum 1116.
+- 2026-11-10 (amos-assistant): before a context clear, at Hussain's ask, the state was saved to memory (project_assistant_handover_2026_11_10): F119 built by prod-8a (addendum 1118, hand-off recorded), F131 scheduler core by prod-a1 (f131a93e), F147 in progress with prod-3c, F140 submitted by prod-6c, F118 with prod-21; the Claude Code feature research is running to scratchpad cc_features.md.
