@@ -96733,3 +96733,16 @@ LEFTOVERS: the nightly smoke timeout under load — `CL-597`
 
 RULINGS: CL-607's options for CL-560, recommendation O0; none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/gate_verdicts.py; scripts/mc_cl554_suite_time.py; tests/test_cl554_suite_time.py; tests/test_cl604_cl606_reuse.py; scripts/mc_cl607_heavy_gates.py; tests/test_cl607_heavy_gates.py (1d778110); adaptive_apex/governance/id_registry.py; tests/test_one_register.py (6f1182dc); vault 05-build/open-items.md (f7e938ab). Tests: the gate-verdict suites 90 collected and passed (one added); test_cl607_heavy_gates 2 passed; register tests 44 passed; the CL-554 gate GREEN.
+
+## Addendum 1116 — F140 CL-607 and CL-560 RULED by Hussain: closes keep running every selected gate, heavy ones included; no thinning (session amos-assistant presenting prod-6c's measurement; 2026-11-10)
+
+**What was presented.** prod-6c's replay of every queued close's own fold (scripts/mc_cl607_heavy_gates.py, addendum 1115 at 90c92b68): 19 closes, 7 of which selected a heavy gate (a mean of 30 min or more). Options: O0, today, every selected gate runs at close, 40.2 heavy gate-hours, 0 reds deferred; O1, heavy gates never at close and caught by the nightly, 0 h, up to 10 reds deferred; O2, a heavy gate at close only when the fold touches it or a module it imports directly, 25.1 h (38% saved), up to 4 reds deferred. All deferred reds come from three gates (mc_cl410_series_clock, mc_f102_averaged_trading, mc_f12_station). The rule pre-registered before the run required 40% saved and no red deferred, which no thinning met. Recommendation: O0.
+
+**His ruling, verbatim:** *"recommendation taken on th thinning question"*.
+
+**Reading.** CL-607 RULED as R-CL607-1: option O0, closes run every selected gate; no thinning. CL-560's open question, whether and how to thin the gate set, is settled the same way; its relative-import half was already built as R-CL591-1. Nothing changes in code.
+
+LEFTOVERS: none — `LIMIT — the ruling keeps today's behaviour`
+
+RULINGS: CL-607 RULED by Hussain, *"recommendation taken on th thinning question"* (R-CL607-1: closes keep running every selected gate; no thinning); CL-560 RULED by the same words (no thinning); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
