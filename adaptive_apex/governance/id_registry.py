@@ -2331,6 +2331,14 @@ CL_DISPOSITION: dict = {
     # F140 (2026-11-10, prod-6c, addendum 1109): CL-602 a recorded gate row takes its date from key_of, so the
     # date has one owner and the CL-554 gate's date plant fires again
     "602": FOLDED_DONE,
+    # F140 (2026-11-10, prod-6c, addendum 1112): CL-606 reuse's hidden reds measured on the shipped lookup; CL-608 the
+    # close runner restarts onto its own committed code; CL-609 and CL-610 a cause label names the real commit and
+    # reads a layout red ENV; CL-611 the ruled one-time re-run (b1177ca3, dbb92a0d, c413fb5b, bfa73b68)
+    "606": FOLDED_DONE,
+    "608": FOLDED_DONE,
+    "609": FOLDED_DONE,
+    "610": FOLDED_DONE,
+    "611": FOLDED_DONE,
     # F146 (2026-11-10, prod-8a, addendum 1111): CL-603 citation containment is lexical, so a tracked file
     # under a junctioned artifacts/ resolves in a close worktree and a release (commit c9d47ddf)
     "603": FOLDED_DONE,

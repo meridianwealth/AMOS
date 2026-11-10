@@ -1037,8 +1037,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "119ee0dee1631465d374359125267139140366a1"~~   # its pin, struck 2026-11-10 by the F140 / CL-602 fold below
 #: ~~UNFOLDED_CL_BASELINE = 87~~   # 2026-11-10 by the F140 / CL-602 fold (prod-6c, ledger addendum 1109; left since the pin: none, CL-602 arrived and left after it; arrived: none) MEASURED with tools/ratchet_pin.py at vault 5c7d74f
 #: ~~UNFOLDED_CL_VAULT = "5c7d74f119ac721ae885ff6d9fb63ef0b4692328"~~   # its pin, struck 2026-11-10 by the F146 / CL-603 fold below
-UNFOLDED_CL_BASELINE = 95   # 2026-11-10 by the F146 / CL-603 fold (prod-8a, ledger addendum 1111; left since the pin: none, CL-603 arrived and left after it; arrived: CL-604 to CL-611) MEASURED with tools/ratchet_pin.py at vault bc0334f
-UNFOLDED_CL_VAULT = "bc0334f4a4860d3018e0a6845aaf907cdb3bb1ee"
+#: ~~UNFOLDED_CL_BASELINE = 95~~   # 2026-11-10 by the F146 / CL-603 fold (prod-8a, ledger addendum 1111; left since the pin: none, CL-603 arrived and left after it; arrived: CL-604 to CL-611) MEASURED with tools/ratchet_pin.py at vault bc0334f
+#: ~~UNFOLDED_CL_VAULT = "bc0334f4a4860d3018e0a6845aaf907cdb3bb1ee"~~   # its pin, struck 2026-11-10 by the F140 / CL-606 + CL-608..611 fold below
+UNFOLDED_CL_BASELINE = 91   # 2026-11-10 by the F140 / CL-606 + CL-608..611 fold (prod-6c, ledger addendum 1112; left since the pin: CL-606, CL-608, CL-609, CL-610, CL-611; arrived: CL-612) MEASURED with tools/ratchet_pin.py at vault c8285e8
+UNFOLDED_CL_VAULT = "c8285e8532a341a53a8a0e525d31d6ad45400a70"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1497,6 +1499,11 @@ FOLDED_CL_IDS = frozenset({
     "600",    # FOLDED_DONE (no register row) - verify without tests skips T's static half unless the submit asks (F140, addendum 1106)
     "601",    # FOLDED_DONE (no register row) - red_cause is pure; the close's probe no longer reaches two standing loops (F140, addendum 1108)
     "602",    # FOLDED_DONE (no register row) - a recorded gate row's date has one owner; the CL-554 date plant fires (F140, addendum 1109)
+    "606",    # FOLDED_DONE (no register row) - reuse's hidden reds measured on the shipped lookup (F140, addendum 1112)
+    "608",    # FOLDED_DONE (no register row) - the close runner restarts onto its own committed code (F140, addendum 1112)
+    "609",    # FOLDED_DONE (no register row) - a cause label is refined to the commit that really turned the red (F140, addendum 1112)
+    "610",    # FOLDED_DONE (no register row) - a red the close's linked layout makes reads ENV (F140, addendum 1112)
+    "611",    # FOLDED_DONE (no register row) - the ruled one-time re-run of a close failed on others' reds (F140, addendum 1112)
     "603",    # FOLDED_DONE (no register row) - citation containment is lexical, so a junctioned artifacts/ file resolves (F146, addendum 1111)
     "593",    # FOLDED_DONE (no register row) - no test or gate starts a real claude run (F145, addendum 1104)
     "529",    # FOLDED_DONE (onto L67) - T2-origin registration refusals reach the alert digest (F10, addendum 1094)
