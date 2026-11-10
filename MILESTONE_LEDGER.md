@@ -96748,3 +96748,23 @@ RULINGS: CL-607 RULED by Hussain, *"recommendation taken on th thinning question
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
 
 *Dated note, 2026-11-10, same day (session amos-assistant): CL-560 RULED by Hussain, "recommendation taken on th thinning question".* The same words that rule CL-607 settle CL-560's open question: the gate set is not thinned. Its relative-import half was built as R-CL591-1. This note states the ruling in the form the register writer reads.
+
+## Addendum 1117 — F140 CL-607 FOLDED as RULED (R-CL607-1): no thinning; every row of F140-CLOSE-COST is now folded, and the close is submitted (session adaptive-apex-oneclick-prod-6c; 2026-11-10)
+
+CL-607 was RULED by Hussain in addendum 1116 (*"recommendation taken on th thinning question"*): option O0, so closes keep running every selected gate, heavy ones included. CL-560's open question is settled by the same words. Nothing changes in code. The built work is the replay `scripts/mc_cl607_heavy_gates.py` (1d778110), which measured the options he chose between. I wrote CL-607's Status cell myself (vault 9aa01262) through the read-build-replace route, and the register reads SOUND. Folded at ecd750c1; the ratchet moves 90 to 89 at 9aa0126.
+
+**F140-CLOSE-COST, this hand, every row folded:**
+
+| Row | What it did | Commit |
+|---|---|---|
+| CL-608 | the close runner moves onto its own new code by `deploy_gate`'s rule | b1177ca3 |
+| CL-609, CL-610 | a cause label names the real commit, and a layout red reads ENV | dbb92a0d |
+| CL-611 | the one-time re-run, as RULED in addendum 1110 | c413fb5b |
+| CL-606 | reuse's hidden reds, measured | bfa73b68 |
+| CL-604 | no gate GREEN crosses a day, as RULED | 1d778110 |
+| CL-607 | no thinning, as RULED | this fold |
+
+LEFTOVERS: the nightly smoke test times out under concurrent load, and passed in a clean worktree at c413fb5b in 639 s — `CL-597`
+
+RULINGS: CL-607 folded as RULED in addendum 1116 (R-CL607-1); none raised; the self-resolved provisionals of addendum 1112 stand, IN FORCE, AWAITING PRESENTATION.
+FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/id_registry.py; tests/test_one_register.py (ecd750c1); vault 05-build/open-items.md (9aa01262). Tests: register tests 44 passed.
