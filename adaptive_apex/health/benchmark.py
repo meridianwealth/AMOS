@@ -1678,6 +1678,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-619": "K03",
     # a missing design: coverage reads no pause of an admitted family
     "CL-622": "K00:design",
+    # design: the closure selector's tools graph is one folder deep
+    "CL-623": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
