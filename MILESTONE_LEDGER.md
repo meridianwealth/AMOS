@@ -97039,3 +97039,59 @@ FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/agent_roles
 *Spend approved in the same sitting (amos-assistant relaying):* Hussain, *"recommendation taken"*, on the blind reader's 30-case qualification runs: all three models (claude-haiku-5-5, claude-sonnet-5-5, claude-opus-5-5), about USD 39 at the day's measured cost per read (Haiku ~1.20, Sonnet ~12.80, Opus ~25), once per model version; the USD 14 Haiku-and-Sonnet option was the alternative. prod-3d runs them after the build and brings the distribution for the bar.
 
 *Two more answers in the same sitting (amos-assistant relaying):* Hussain, *"yes for both"*. (1) R-CL616-2 reads RATIFIED from 2026-11-10: the blind reader is graded on the fix's file, with class agreement recorded beside it and not required — the same rule as CL-618's option (b). (2) The qualification spend is staged: prod-3d first runs 5 of the 30 cases on each model as a pilot, re-estimates the total from those real per-read costs, and stops and reports through amos-assistant if the estimate exceeds USD 39 by more than 25%. The pre-run estimate's basis: 8 recorded reads on 2 cases, honest range about USD 25 to 60.
+
+## Addendum 1123 — F150 CL-620 and CL-621 BUILT: the write-before-read trap is refused at the tool call, and the ledger and the vault registers are copied on every change with a page on any loss (session adaptive-apex-oneclick-prod-db; 2026-11-10)
+
+**The hand.** F150-SHARED-FILE-INTEGRITY (CL-620, CL-621), on Hussain's words in the assistant session, *"3 and 4 to prod-db"*, relayed by amos-assistant. Hussain said *"okay"* at this terminal to start the build, and *"yes"* to the settings change that lets the hook see Write and Edit (the addendum 980 precedent). Worked and landed only from the session's own worktree, `wt-adaptive-apex-oneclick-prod-db` (section 28.F).
+
+**The gap, named before the build (R3).** (a) Nothing refused, before it ran, Python that opens a file for writing and reads the same file in one statement or one `with`. The shell law reads seven git and kill forms and drops heredoc bodies as data, and the Write tool reached no hook. Three incidents in five days: 2026-11-06 `id_registry.py` (addendum 1097), and 2026-11-10 09:50 and 11:15, the vault register (addenda 1111 and 1112). (b) Nothing copied the shared records per change. The newest copy before the 11:15 emptying was the alerts loop's 09:58:56 shape snapshot, which copies SOUND registers only and never the ledger. What the mechanism does that a check would not require: it judges the Python a call will RUN, so a quotation is never refused; it sees every writer (Obsidian, Codex, a crashed script), not only the trap; and the copy from before a loss is pinned while the loss stands.
+
+**Built (f6b1a25e; settings 9904a536, on top of prod-6c's a8334b7c, none of its lines changed).**
+- `adaptive_apex/governance/write_trap.py`. It parses the Python in a call: heredoc and here-string bodies, `-c` arguments, a Write of a `.py` file, and an Edit placed in its own file as it will be after the edit. It finds the strict form as a property of the syntax tree. Source that does not parse never runs, because Python compiles a whole script first, so it is never refused. Only an Edit that cannot be placed falls back to a code-only line reading.
+- `adaptive_apex/governance/shell_law.py` gains the rule `write_before_read` (TRAP_LANDED_ON 2026-11-10), `trap_judgement` and `mode_for`. `tools/hooks/pre_tool_use.py` judges it for Bash and PowerShell, and for Write and Edit of a `.py` path.
+- `.claude/settings.json` gains two PreToolUse handlers, matcher Write with `"if": "Write(**/*.py)"` and matcher Edit with `"if": "Edit(**/*.py)"`, so a non-Python write starts no process. The managed-file fold is prepared at `C:/t/f121/managed/managed-settings.F150.json`, beside amos-assistant's copy, which was left untouched. It is not installed.
+- `adaptive_apex/governance/shared_watch.py` and `scripts/loop_shared_watch.py`, registered in `scripts/daemon_manager.py` `LOOPS` as `shared_watch` and in the ghost pattern. They keep a gzip copy of every new content of the ledger and each site register under the shared_watch folder in `data/governance/` (class M in `live_stores`). An emptying, a lost line or a vanished file, re-read after a settle, is one event row. `adaptive_apex/alerts/rules.py` `shared_file_loss` pages P1 until a later copy has the lines back, worded in `adaptive_apex/alerts/wording.py`. A restart starts from the loop's own last copy, so a loss while the loop was down is seen.
+
+**Measured.**
+- A replay over 69,273 transcript calls (Bash 59,103, PowerShell 241, Write 4,522, Edit 5,407): 3 of 3 incidents refused and 0 other calls. The first regex detector refused 5 quoting calls on the same corpus.
+- The base hook (926e9213) passes all three incidents with exit 0.
+- The hook process costs a median of 203 to 216 ms per Write and 305 ms per Bash call, measured in this worktree.
+- Line losses over history: the register fell 4 times in 599 commits, all deliberate retirements on 2026-09-24 (addendum 398). The ledger fell once in 797 commits since 2026-10-01: 134 lines inside an unrelated I06 commit, df8d333b.
+
+**Simulated.** `scripts/mc_f150_write_trap.py`: 2,000 generated calls a seed, each with a healthy twin drawn from the same parameters. GREEN on seeds 20261110 and 20261111 and a fresh seed 7: 0 misses and 0 false refusals. Three plants go RED: the regex detector (667 missed, 525 twins refused), dropping heredoc bodies (511 missed), and judging the shell alone (1,353 missed).
+
+**Found by running, not by reading.**
+- The first fragment fallback refused a markdown heredoc that only quoted the trap. A whole program is now judged by its tree alone.
+- `python -c "...;..."` was split on `;` inside the quotes and missed. It now uses the shell law's quote-aware split.
+- The gate's own first run counted the rule's stated limit as 7.5% misses: its generator read `Path(v)` against a write to `os.path.join(root, v)`. The rule did not change; the generator was corrected.
+
+**Corrections of my own.**
+- The closure run showed `tests/test_release_rows.py` red. The new loop declared no stamped writer, so `shared_watch._append` now stamps the release. The test's `via` map names it, edited by function identity, with 6 tests collected before and after.
+- The research note first failed the R24 note-shape check: no bare grade cell and no `Agreement:` line. Both fixed.
+
+**The live check of the file-tool filter, not yet made.** After 9904a536 I wrote a `.py` file holding the trap into my scratchpad as a deliberate probe, and it was NOT refused. No row reached the refusal record, and `shell_law.trap_judgement` on the same input does refuse it. The hook therefore never ran for that Write. The likely cause is that this session took its hook set at startup, before the change; that is UNVERIFIED. Whether `"if": "Write(**/*.py)"` matches an absolute Windows path remains unmeasured until a session started after 9904a536 makes the same probe.
+
+**The fix loop.** `scripts/fix_loop.py take CL-620` and `take CL-621` both refused: *"not a live row in the queue (state absent); only the checker opens rows"*. The fix-loop verbs wait for the nightly to open the rows.
+
+**SUITE.**
+- Closure set (`tools/suite_time.py`, test-select-3, 208 files for 11 changed paths): 3,357 collected, 3,351 passed, 4 failed, 1 error, 1 skipped.
+- Own reds, fixed and re-run: `test_release_rows`, and the R24 note shape for this note. Those files and the new tests: 25 passed.
+- Not this build's:
+  - `test_protocol_lens` K17: amos-assistant f80319bd, fixed at 80f9ab94; `test_one_register` and `test_protocol_lens` now pass 30 of 30.
+  - `test_r24_proposal_legs`: 21 research notes non-conforming before this build.
+  - `test_health_nightly_smoke`: a timeout at 840 s; the duration store records 851 s at base 926e9213.
+  - `test_backup`: passes alone; in the parallel run it failed in git's push to a temp remote.
+- New: `tests/test_cl620_write_trap.py` 9 collected, 9 passed (f6b1a25e's message says "10 passed": wrong, it holds nine); `tests/test_cl621_shared_watch.py` 8 collected, 8 passed.
+
+LEFTOVERS: the closure selector selects no test for a module under tools/hooks — `CL-623`
+LEFTOVERS: an alias (q = p) or a helper that reads the path is not refused by the strict rule — `LIMIT — by design, the watcher is its backstop`
+LEFTOVERS: the watcher runs only once a release carrying it is adopted — `LIMIT — the release model, adoption is Hussain's`
+LEFTOVERS: the managed-settings fold is prepared and not installed — `LIMIT — R-LAW-3's elevated write is Hussain's act`
+LEFTOVERS: whether the Write and Edit if filter fires on an absolute Windows path needs one probe from a session started after 9904a536, as this session's probe could not see it — `LIMIT — hooks taken at session start, amos-assistant asked to probe`
+
+RULINGS: none raised. Self-resolved, researched and break-tested, IN FORCE, AWAITING PRESENTATION (addendum 718):
+- R-CL620-1: the write-before-read rule refuses from its landing, with no report-only week.
+- R-CL620-2: a trap refusal is a `shell_refusal` row, so the sanction ladder counts it.
+- R-CL621-1: an open shared-file loss pages P1.
+
+FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/write_trap.py; adaptive_apex/governance/shell_law.py; tools/hooks/pre_tool_use.py; .claude/settings.json; adaptive_apex/governance/shared_watch.py; scripts/loop_shared_watch.py; scripts/daemon_manager.py; adaptive_apex/governance/live_stores.py; adaptive_apex/alerts/rules.py; adaptive_apex/alerts/wording.py; scripts/mc_f150_write_trap.py; tests/test_cl620_write_trap.py; tests/test_cl621_shared_watch.py; tests/test_release_rows.py; research/R-F150-shared-file-integrity.md; door lines 05e51ea8 (adaptive_apex/health/benchmark.py, tools/fold_clusters.py); vault ada8d6d0 (05-build/open-items.md, CL-623).
