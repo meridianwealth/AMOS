@@ -853,3 +853,4 @@ Assignment 2026-10-20: F83-FEE-LADDER-TEST-DATE (CL-283, a test hard-coded to a 
 - 2026-11-09 (amos-assistant): Hussain, verbatim "lets give close speed build to 6c": F140-CLOSE-COST moved from prod-8a to prod-6c in its own worktree C:/dev/AdaptiveApex/wt-adaptive-apex-oneclick-prod-6c; prod-8a keeps F144 only.
 - 2026-11-10 (amos-assistant): CL-584 split into F147 and handed to prod-3c in its own worktree on Hussain's yes; F131 released from prod-2f (not running) and handed to prod-a1 in its own worktree, Hussain verbatim "give f131 to a1"; prod-6c's 11:15 register truncation broadcast to prod-21 and prod-8a.
 - 2026-11-10 (amos-assistant): Hussain, verbatim "yes": CL-604 RULED (addendum 1113), no gate GREEN crosses a day; CL-607 presented next.
+- 2026-11-10 (amos-assistant): Hussain, verbatim "yes": prod-6c's seven F140 provisionals ratified, addendum 1114.
