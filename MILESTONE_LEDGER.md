@@ -96895,3 +96895,55 @@ LEFTOVERS: none
 
 RULINGS: none asked, none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/handoff_check.py; tests/test_cl617_red_reason.py (f78ec8c1); vault 05-build/open-items.md (CL-617's Status cell).
+
+## Addendum 1121 — F148 CL-615 BUILT, NOT YET WIRED: a build's progress lives in the fix loop's builder log, outside any session's context (session adaptive-apex-oneclick-prod-6c; 2026-11-10)
+
+Handed by amos-assistant on Hussain's "yes" in the assistant session, 2026-11-10 (board: F148-CONTINUITY-SPINE#1). Research note: `research/R-CL615-continuity-spine.md` (R-24 conforming).
+
+**Gap (R3).**
+- **Missing:** a durable per-hand record of where a build is, plus readers at compaction, at restart and in a status line, plus a detector for a holder whose session is gone.
+- **What the system did instead:** the compaction summary carried whatever the summariser chose. The start hook re-injected identity and rules only: 9,486 bytes, the same at startup and at compaction. A dead session's claims stayed HELD until a person noticed. prod-2f has held three F131 files since 2026-11-06 and is absent from the session registry today.
+- **Differential:** the builder log (`AGENT_LOG`, `agent_events.jsonl`) did not exist on disk because NO session could write it, not for want of discipline. `fix_loop.agent_event` refuses any row the checker did not open: *"only the checker opens rows"*. The checker opens FX rows from health work orders, while every build since 2026-10-05 is a board hand of CL rows.
+
+**Built (56aad24a code, 7a129e8f gate and note).**
+- **The record, revived, not a second one.** `fix_loop.hand_event` / `hand_progress` / `progress_block` write and read a board hand's `H-<cluster>` row in the same builder log.
+  - The board's `handed` event opens the row, so "the agent never opens a row" still holds.
+  - Verbs are `taken` and `progressed`: a FIX_DRILL step 1..23, held equal to FIX_DRILL's table by a test, plus the next act and the files, commits and evidence in flight.
+  - The nightly `fold` skips these rows.
+  - A re-hand starts empty and names where the previous hand stopped.
+  - The drill's judgement verbs stay on FX rows. That is stated, not silently absent.
+- **Commands:** `scripts/fix_loop.py progress`, `show` and `dead-holders`, on the LIVE tree's stores from a worktree.
+- **Hooks:**
+  - `tools/hooks/pre_compact.py` gives the compaction summary the progress block, verbatim.
+  - The start hook prints the block BEFORE the rules, so its budget drops §28 clauses first. It still writes nothing (addendum 940).
+  - `tools/hooks/statusline.py` reads one cache file (342 ms measured).
+  - `tools/hooks/session_end.py` records the end in the cache and releases nothing.
+- **Readers:** `adaptive_apex/governance/build_progress.py` holds the status cache and the dead-holder reading (`registry_names`, `dead_holders`). A name with ANY live registry entry is LIVE, an unreadable one UNREAD, never DEAD. It REPORTS only.
+- **Live now through existing wiring:** the start hook's progress block. On this session's start it displaced §28 clauses 28.G, 28.E, 28.C and 28.B, each named in the output; 28.D and 28.F are kept. Stated as the cost.
+- **Inert until wired:** PreCompact, SessionEnd and the status line.
+
+**Gate:** `scripts/mc_cl615_continuity_spine.py`, pre-registered, GREEN on seeds 615 and 9151.
+- Shipped arm: 0 of 4,000 worlds wrong. `newest_entry`: 1,163. `name_only`: 2,009.
+- B1: 1,000 of 1,000 worlds kept every NEXT line.
+- A planted "last entry decides" liveness rule reads RED on D1. The PLANTS clause alone does not catch that mutation, which the note states.
+- Record: `artifacts/mc_cl615_continuity_spine/gate_2026-11-10.json`.
+
+**Tests:**
+- `tests/test_cl615_continuity_spine.py`: 23 passed. The record plants were red at f80319bd.
+- Closure set of the eight changed files: 719 collected, 719 passed.
+- Census tests: 114 passed, 1 failed. The failure is `test_r24_proposal_legs`' nonconforming-note count, red at HEAD on peer notes (CL-322). This note conforms and does not add to it.
+
+**My own corrections, by drill step:**
+- Step 14: the first draft wrote the status cache from the start hook, which breaks addendum 940's *"writes nothing"*. Removed before commit, and a test holds it.
+- Step 13: the gate's first shipped arm re-derived `registry_names` in memory; it was replaced by the real function before the recorded run.
+- Step 12: the hook tests were written after the hooks. Only the record's plants were run red on HEAD first.
+
+LEFTOVERS: wiring PreCompact, SessionEnd and statusLine into .claude/settings.json waits for Hussain's word at this terminal (draft C:/t/f148/settings.proposed.json) — `LIMIT — a settings change is his word at the terminal, addendum 980`
+LEFTOVERS: the managed-file fold of the same three for R-LAW-3 (draft C:/t/f148/managed/managed-settings.json) — `LIMIT — handed to amos-assistant to present with R-LAW-3`
+LEFTOVERS: freeing prod-2f's dead F131 claim, which dead-holders reports and nothing frees — `LIMIT — a release of another session's claim is a separate act, R-CL615-2`
+LEFTOVERS: 21 peer research notes lack an R-24 leg or an Agreement line — `CL-322`
+
+RULINGS: none asked. Self-resolved, researched and break-tested, IN FORCE, AWAITING PRESENTATION (addendum 718):
+- R-CL615-1: a board hand opens its own row in the fix loop's builder log. Who may open a row widens from the checker to the checker or the board, and the agent still opens none.
+- R-CL615-2: session end records the end and never frees a claim. Freeing a dead holder's claims is a separate act on the `dead-holders` report, because restarts under one name are routine.
+FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/health/fix_loop.py; adaptive_apex/governance/build_progress.py; scripts/fix_loop.py; tools/hooks/session_start.py; tools/hooks/pre_compact.py; tools/hooks/statusline.py; tools/hooks/session_end.py; tests/test_cl615_continuity_spine.py (56aad24a); scripts/mc_cl615_continuity_spine.py; artifacts/mc_cl615_continuity_spine/gate_2026-11-10.json; research/R-CL615-continuity-spine.md (7a129e8f).
