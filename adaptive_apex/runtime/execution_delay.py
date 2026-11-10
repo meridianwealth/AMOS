@@ -132,13 +132,41 @@ class ExecutionDelayMisuse(Exception):
 
 # ---------------------------------------------------------------------- bounds
 
+#: Up to this n the CDF is summed exactly as before (bit-identical results);
+#: above it `math.comb(n, i) * p ** i` overflows a float (found 2026-11-10 by
+#: F131's scheduler gate at n of a few thousand ticks), so terms are summed in
+#: log space. R1: 1000 is chosen a priori, below the first n (about 1,030 at
+#: p = 0.9) where the exact form raises.
+EXACT_MAX_N = 1000
+
+
+def _log_term(i: int, n: int, lp: float, lq: float) -> float:
+    return (math.lgamma(n + 1) - math.lgamma(i + 1) - math.lgamma(n - i + 1)
+            + i * lp + (n - i) * lq)
+
+
 def _binom_cdf(k: int, n: int, p: float) -> float:
-    """P(Binomial(n, p) <= k), exactly."""
+    """P(Binomial(n, p) <= k): exactly for n <= EXACT_MAX_N, in log space above."""
     if k < 0:
         return 0.0
     if k >= n:
         return 1.0
-    return sum(math.comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(k + 1))
+    if n <= EXACT_MAX_N:
+        return sum(math.comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(k + 1))
+    lp, lq = math.log(p), math.log1p(-p)
+    return min(1.0, math.fsum(math.exp(_log_term(i, n, lp, lq)) for i in range(k + 1)))
+
+
+def _first_rank(n: int, p: float, test) -> Optional[int]:
+    """Walk k = 1..n with the running P(Bin(n, p) <= k-1), O(n), for large n;
+    the first k for which `test(cdf)` holds."""
+    lp, lq = math.log(p), math.log1p(-p)
+    acc = 0.0
+    for k in range(1, n + 1):
+        acc = min(1.0, acc + math.exp(_log_term(k - 1, n, lp, lq)))
+        if test(acc):
+            return k
+    return None
 
 
 @lru_cache(maxsize=4096)
@@ -147,6 +175,8 @@ def upper_bound_rank(n: int, q: float, confidence: float = CONFIDENCE) -> Option
     `confidence` UPPER bound on the q-quantile: P(Bin(n, q) <= k-1) >=
     confidence. None when even the sample maximum is not enough."""
     _check_q(q, confidence)
+    if n > EXACT_MAX_N:
+        return _first_rank(n, q, lambda cdf: cdf >= confidence)
     for k in range(1, n + 1):
         if _binom_cdf(k - 1, n, q) >= confidence:
             return k
@@ -159,6 +189,13 @@ def lower_bound_rank(n: int, q: float, confidence: float = CONFIDENCE) -> Option
     `confidence` LOWER bound on the q-quantile: P(Bin(n, q) >= k) >=
     confidence. None when even the sample minimum is not enough."""
     _check_q(q, confidence)
+    if n > EXACT_MAX_N:
+        # the largest k with 1 - P(<= k-1) >= c is one below the first k with
+        # 1 - P(<= k-1) < c, the CDF being non-decreasing in k
+        first = _first_rank(n, q, lambda cdf: 1.0 - cdf < confidence)
+        if first is None:
+            return n
+        return first - 1 if first > 1 else None
     for k in range(n, 0, -1):
         if 1.0 - _binom_cdf(k - 1, n, q) >= confidence:
             return k
