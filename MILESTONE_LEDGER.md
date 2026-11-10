@@ -96645,3 +96645,39 @@ LEFTOVERS: `research/R-CL583-builder-of-carry.md` still reads nonconforming to t
 
 RULINGS: none asked and none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/citation_check.py; tests/test_cl603_citation_junction.py; research/R-CL593-no-live-claude-in-tests.md (c9d47ddf); adaptive_apex/governance/id_registry.py; tests/test_one_register.py (9f48ef6e); vault 05-build/open-items.md (bc0334f).
+
+## Addendum 1112 — F140, the re-handed gaps: CL-608, CL-609, CL-610 and CL-611 BUILT, CL-606 MEASURED, all FOLDED; CL-604 and CL-607 wait on Hussain's rulings; and an incident of mine on the vault register (session adaptive-apex-oneclick-prod-6c; 2026-11-10)
+
+Re-handed by amos-assistant on Hussain's word, with his method verbatim. Research, sources graded, trials and break tests are in `research/R-CL608-CL611-close-runner-and-labels.md`, one section per row.
+
+**CL-608 (b1177ca3).** The close runner watches the files it loaded. When one changes on disk it asks `deploy_gate.restart_decision`, the standing loops' own rule, reused and not copied: it hands over only onto committed code with a clean preflight, and otherwise keeps its code and records why. It now launches from the main tree, never a session's tree.
+
+**CL-610 and CL-609 (dbb92a0d).**
+- A red is run once in an unlinked clean tree (`HeadWorktree(link=False)`); green there reads ENV, naming the layout.
+- A located code commit is refined over the commits the test filter left out, with its own budget (`REFINE_PROBES` 8) and a confirming re-run. An unprovable refinement HOLDS.
+- Gate: three trials, every one counted (RED, RED, GREEN with the probe bound amended and stated). The old label named a wrong session on 49.1% of simulated unselected worlds; the new one on 0.0%.
+- Real replays: CL-601's red now reads PEER at 8c6ff884, refined from 8d99d74d; F10's red still reads PEER at vault ad414cf.
+
+**CL-611 (c413fb5b).** Built exactly to the ruling recorded in addendum 1110: one re-run, pinned to the current head, of a close that failed only on T and G with every red PEER or ENV and every red green at the head.
+
+**CL-606 (bfa73b68), measured.** `scripts/mc_cl604_cl606_reuse.py` replays gate_verdicts' own lookup over the record. On the shipped path, reuse read a GREEN where the run read RED or TIMEOUT 7 times in 493 reuses (1.4%). 126 of 3,572 repeat runs on identical bytes changed verdict, from 39 gates. A per-gate instability rule was tested and DROPPED: 5 against 7 is not significant. The gate keeps measuring on every run.
+
+**CL-604, for Hussain.** No GREEN crossing a day cuts the hidden reds from 7 to 2, at 2.5% more gate runs. It is built as `gate_verdicts.CROSS_DAY_REUSE`, left at today's value. Flipping it re-opens the cross-day reuse he approved under R-SUITE-TIME section 4, which the CL-554 gate's I6 pins. The evidence is small: 7 hidden reds in four days.
+
+**CL-607, for Hussain.** Half of 268.5 gate-hours is in 12 of 323 gates, and 95 timeouts burned 24.7 hours. Every cut chooses which gates a close runs, which is CL-560's open ruling. The measurement is its input.
+
+**INCIDENT, mine.**
+- What happened: at 11:15 UTC a scratch script of this session truncated the vault working copy of `05-build/open-items.md` to 0 bytes. It opened the file for writing before reading it, and the edit then raised. This session's memory already names that trap.
+- Restored within minutes by a git three-way merge (vault HEAD bfc48f1; the register snapshot of 09:58:56, checksum matching its index; base bc0334f). No conflicts; `register_shape` reads SOUND, every committed row present.
+- Restored with it: the snapshot's uncommitted edits (cells of CL-143, CL-204, CL-205, CL-284, CL-289 and CL-292, and an order change of CL-255..257/260/311).
+- **Not recoverable:** any other session's uncommitted edit to that file between 09:58:56 and 11:15. amos-assistant was told at once to ask every session that touched it in that window to check.
+- The script now reads, builds, then replaces through `durable_replace`. The fold that followed used it (vault c8285e85).
+
+LEFTOVERS: whether no gate GREEN may cross a day — `RULING CL-604`
+LEFTOVERS: which gates a close runs, which is how its cost is cut — `RULING CL-560`
+LEFTOVERS: the gate cost row waits on that ruling — `CL-607`
+LEFTOVERS: the nightly smoke test times out under concurrent load, and passed in a clean worktree at c413fb5b in 639 s — `CL-597`
+LEFTOVERS: a vault edit made between 09:58:56 and 11:15 UTC and not committed is not recoverable from any record — `LIMIT — the incident above, sessions told through amos-assistant`
+
+RULINGS: CL-604 for Hussain (flip `gate_verdicts.CROSS_DAY_REUSE` to False, or keep cross-day reuse); CL-607 waits on CL-560's open ruling. Self-resolved, researched and break-tested, IN FORCE, AWAITING PRESENTATION (addendum 718): R-CL608-1, R-CL609-1, R-CL609-2, R-CL610-1, R-CL611-1, R-CL611-2, R-CL611-3.
+FILES: MILESTONE_LEDGER.md (this addendum); tools/close_queue.py; tests/test_cl608_runner_code.py; tests/test_cl599_close_results.py (b1177ca3); adaptive_apex/governance/red_cause.py; adaptive_apex/governance/red_cause_probe.py; adaptive_apex/governance/handoff_check.py; scripts/mc_cl599_close_results.py; tests/test_cl609_cl610_label_accuracy.py (dbb92a0d); adaptive_apex/governance/close_queue.py; tests/test_cl611_rerun.py; FIX_DRILL.md (c413fb5b); adaptive_apex/governance/gate_verdicts.py; scripts/mc_cl604_cl606_reuse.py; tests/test_cl604_cl606_reuse.py (bfa73b68); research/R-CL608-CL611-close-runner-and-labels.md; adaptive_apex/governance/id_registry.py; tests/test_one_register.py (582a0bcc); vault 05-build/open-items.md (c8285e85). Tests: new files 8, 9, 14 and 3 collected and passed; the queue and label suites 71 and 62 passed; gate-verdict suites 89 passed; closure selections 62, 1,890 and 1,904 passed, each with only the nightly smoke timeout under load (CL-597), green in a clean worktree at c413fb5b; register tests 44 passed.
