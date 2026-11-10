@@ -1234,6 +1234,25 @@ NON_RECORD_SITES = {
         'with open(p, "w", encoding="utf-8", newline="\\n") as fh:':
             "a scratch repository file or scratch store under the world's tempfile.mkdtemp root",
     },
+    # prod-8a's F119 CL-594 / CL-605 gate (2026-11-10). Read before declaring: `_write` writes a scratch
+    # repository file under a world's tempfile.mkdtemp root (removed after every world) and, in `--e2e` only,
+    # the planted gate as an UNTRACKED file in the session's own worktree `scripts/`, deleted in a finally
+    # after the run; `prior_module` writes the base commit's worktrees.py into its own tempfile.mkdtemp
+    # folder. None of the three is a record; the records go through write_record.
+    'scripts/mc_cl594_cl605_tree_lifecycle.py': {
+        'with open(p, "w", encoding="utf-8", newline="\\n") as fh:':
+            "a scratch repository file under a world's tempfile.mkdtemp root, or the --e2e plant, untracked in "
+            "the session's own worktree and deleted after the run",
+        'path.write_bytes(src)':
+            "P0's module, the base commit's worktrees.py, into its own tempfile.mkdtemp folder",
+        # the two below are TEXT of the e2e plant (a string), run only by `--e2e`: inside the ESTATE COPY, where
+        # `data/` and `artifacts/` are the copy's, and once directly in the session's own worktree (the twin),
+        # whose two files `e2e` deletes straight after; the run asserts neither reaches the live tree
+        '(root / "data" / "governance" / "plant_cl605_e2e.txt").write_text("written by the CL-605 plant\\n")':
+            "the e2e plant's own write, inside the estate copy or the session's worktree, never the live tree",
+        '(root / "artifacts" / "plant_cl605_e2e.txt").write_text("written by the CL-605 plant\\n")':
+            "the e2e plant's own write, inside the estate copy or the session's worktree, never the live tree",
+    },
     # prod-2f's F121 gate (2026-10-28). Read before declaring: the one site
     # writes the scratch live tree's first tracked file under the seed's own
     # tempfile.mkdtemp root (`estate`, removed after every seed); the hook's

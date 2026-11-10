@@ -1,0 +1,300 @@
+{
+ "gate": "mc_cl594_cl605_tree_lifecycle",
+ "seeds": [
+  20261110,
+  594
+ ],
+ "worlds_per_seed": 24,
+ "walk": 7,
+ "R24": {
+  "red": [
+   "P0 stuck on a world whose branch outlived its tree (T4)",
+   "a snapshot never carries an ignored file; the copy remover refuses an outside junction (T7, T8)"
+  ],
+  "green": [
+   "P1 reaches a fresh tree from every world, loses no commit, and a refusal changes nothing (T1, T2, T3)"
+  ],
+  "same_path": "worlds drive governance/worktrees.py and tools/safe_commit.py main in a scratch repository; P0 is the same module read from the base commit",
+  "seeds": {
+   "fixed": [
+    20261110,
+    594
+   ],
+   "fresh": "--seed N, any integer"
+  }
+ },
+ "invariants": {
+  "T1 P1 reaches the goal from every world": true,
+  "T2 P1 loses no commit's change": true,
+  "T3 a refusal by P1 changes nothing": true,
+  "T4 P0 stuck somewhere, and P1 never worse than P0": true,
+  "T5 the audit's findings are the same under P0 and P1": true,
+  "T6 the same seed twice gives the same counts": true,
+  "T7 a snapshot carries edits and untracked files, not ignored ones, and moves nothing": true,
+  "T8 the copy remover refuses an outside junction and removes a clean copy": true,
+  "T9 a quarter of the worlds reach CL-594's state, two of them unlanded": true
+ },
+ "P1": {
+  "20261110": {
+   "worlds": 24,
+   "goal": 24,
+   "stuck": [],
+   "stuck_walks": [],
+   "lost": [],
+   "refusal_moved": [],
+   "audit_differs": 0,
+   "commits_made": 18,
+   "refusals": {
+    "clear": 4,
+    "add_park": 21,
+    "clear_park": 11,
+    "add": 5,
+    "remove_park": 2,
+    "remove": 2
+   },
+   "cl594_state": 17,
+   "cl594_state_unlanded": 9
+  },
+  "594": {
+   "worlds": 24,
+   "goal": 24,
+   "stuck": [],
+   "stuck_walks": [],
+   "lost": [],
+   "refusal_moved": [],
+   "audit_differs": 0,
+   "commits_made": 29,
+   "refusals": {
+    "clear": 9,
+    "add_park": 15,
+    "clear_park": 10,
+    "add": 14,
+    "remove": 1
+   },
+   "cl594_state": 16,
+   "cl594_state_unlanded": 10
+  }
+ },
+ "P0": {
+  "20261110": {
+   "worlds": 24,
+   "goal": 0,
+   "stuck": [
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): C:/Users/info/AppData/Local/Temp/mc-cl594-c_bi8klt/wt-S-A's branch holds 2 commit(s) the working li",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): C:/Users/info/AppData/Local/Temp/mc-cl594-o5lx_2wp/wt-S-A's branch holds 1 commit(s) the working li",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): C:/Users/info/AppData/Local/Temp/mc-cl594-wxi0xxud/wt-S-A's branch holds 1 commit(s) the working li"
+   ],
+   "stuck_walks": [
+    [
+     "land",
+     "own_commit",
+     "clear",
+     "remove_park",
+     "add_park",
+     "add_park",
+     "peer",
+     "add_park",
+     "hand_rmtree",
+     "hand_prune"
+    ],
+    [
+     "hand_prune",
+     "clear_park",
+     "land",
+     "remove_park",
+     "own_commit",
+     "clear_park",
+     "own_commit",
+     "add_park",
+     "own_commit",
+     "hand_rmtree",
+     "hand_prune"
+    ],
+    [
+     "add_park",
+     "relanded",
+     "clear_park",
+     "add_park",
+     "relanded",
+     "peer",
+     "hand_prune"
+    ],
+    [
+     "hand_prune",
+     "untracked",
+     "add",
+     "clear",
+     "remove_park",
+     "land",
+     "untracked",
+     "add_park",
+     "hand_rmtree",
+     "hand_prune"
+    ],
+    [
+     "land",
+     "remove_park",
+     "remove_park",
+     "clear_park",
+     "own_commit",
+     "own_commit",
+     "remove",
+     "add_park",
+     "own_commit",
+     "hand_rmtree",
+     "hand_prune"
+    ]
+   ],
+   "lost": [],
+   "refusal_moved": [],
+   "audit_differs": 0,
+   "commits_made": 10,
+   "refusals": {
+    "remove_park": 4,
+    "add_park": 36,
+    "add": 8,
+    "remove": 2
+   },
+   "cl594_state": 19,
+   "cl594_state_unlanded": 4
+  },
+  "594": {
+   "worlds": 24,
+   "goal": 0,
+   "stuck": [
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): C:/Users/info/AppData/Local/Temp/mc-cl594-co2gu3gi/wt-S-A's branch holds 1 commit(s) the working li",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): C:/Users/info/AppData/Local/Temp/mc-cl594-fehre28h/wt-S-A's branch holds 3 commit(s) the working li",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): C:/Users/info/AppData/Local/Temp/mc-cl594-_3srlyi5/wt-S-A's branch holds 3 commit(s) the working li",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first",
+    "stuck: REFUSED under ARCH-06 §28.F(iv) (v1.7, ledger addendum 932): branch s/S-A already exists: a tree for S-A was made before; rebind or remove it first"
+   ],
+   "stuck_walks": [
+    [
+     "untracked",
+     "land",
+     "land",
+     "relanded",
+     "own_commit",
+     "clear",
+     "own_commit",
+     "add_park",
+     "hand_rmtree",
+     "hand_prune"
+    ],
+    [
+     "remove_park",
+     "land",
+     "untracked",
+     "clear_park",
+     "land",
+     "hand_prune",
+     "hand_rmtree",
+     "add_park",
+     "own_commit",
+     "hand_rmtree",
+     "hand_prune"
+    ],
+    [
+     "untracked",
+     "clear",
+     "hand_rmtree",
+     "relanded",
+     "land",
+     "relanded",
+     "relanded"
+    ],
+    [
+     "clear_park",
+     "add",
+     "own_commit",
+     "own_commit",
+     "clear",
+     "peer",
+     "hand_rmtree",
+     "add_park",
+     "hand_rmtree",
+     "hand_prune"
+    ],
+    [
+     "add",
+     "peer",
+     "remove",
+     "own_commit",
+     "remove",
+     "add",
+     "relanded",
+     "add_park",
+     "own_commit",
+     "hand_rmtree",
+     "hand_prune"
+    ]
+   ],
+   "lost": [],
+   "refusal_moved": [],
+   "audit_differs": 0,
+   "commits_made": 25,
+   "refusals": {
+    "add_park": 24,
+    "add": 18,
+    "remove_park": 4,
+    "remove": 1
+   },
+   "cl594_state": 20,
+   "cl594_state_unlanded": 7
+  }
+ },
+ "snapshot": {
+  "clean_reads_head": true,
+  "edit_carried": true,
+  "untracked_carried": true,
+  "ignored_left_out": true,
+  "no_ref_moved": true,
+  "status_unchanged": true
+ },
+ "copy_remover": {
+  "plant_refused": true,
+  "outside_survived": true,
+  "twin_removed": true
+ },
+ "verdict": "GREEN (9 of 9 invariants)"
+}
