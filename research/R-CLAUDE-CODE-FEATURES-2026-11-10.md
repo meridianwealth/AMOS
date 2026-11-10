@@ -153,3 +153,20 @@ From the hooks documentation (code.claude.com/docs/en/hooks, fetched today; I re
 3. **The presentation checker for the assistant (#3).** Kind B is the most frequent error (5 wrong or stale figures, two of them told to Hussain), and this catches it at the point where a wrong figure costs a ruling.
 
 Also owed, though not features: the hook heartbeat (#4), before anyone trusts the 0 refusals, and the 28.H draft (R-LAW-5).
+
+## 9. Break-test, 2026-11-10 afternoon (amos-assistant, after Hussain asked for a final, break-tested list)
+
+Merges the 11:23 external list and the vault list above. Each claim below was run, not argued.
+
+| Test | Method | Result |
+|---|---|---|
+| T1. Does the shell law see anything? | `shell_law.judge` replayed over every Bash/PowerShell call since 2026-10-28 (13,347, from the project transcripts) | 4 matches: 3 before the hook landed, 1 its own planted probe (recorded). No forbidden form was attempted after landing, so the empty record is quiet, not dead. The heartbeat (#4) drops to LOW. |
+| T2. Would a write-before-read rule catch kind A? | A strict detector (`open(X, "w").write(...open(X).read()...)` in one statement or one `with` block) over 58,805 shell calls plus 2,546 Write and 4,641 Edit `.py` bodies across 48 project folders | 3 of 3 incidents caught: 2026-11-06 16:01 (shell heredoc), 2026-11-10 09:50 (shell), 2026-11-10 11:15 (a Write-tool script run 5 s later, so the matcher MUST include Write and Edit). 5 false hits in ~66,000 calls, all text QUOTING the trap (fix scripts, a memory note, an addendum, this note). The broad form `open(p,"w").write(f())` occurs 902 times and cannot be refused by pattern. |
+| T3. Cost of a hook per tool call | Timed in bash with a valid event, rows before = after = 5 | Existing PreToolUse hook 478 to 857 ms per shell call today; bare Python 90 to 1,608 ms under today's load. A second (PostToolUse) process per call roughly doubles it. Replaced by a file watcher (no per-call cost; also sees Obsidian and Codex writes). |
+| T4. Blind review before submit | A fresh agent given only `git show 97178eb2` and two lines of repo context | Found the real regression as its HIGH finding (script path in `kappa_estimate` pulled the gate into the loops' closure) and proposed the fix CL-506 actually shipped. Caveat: the context said gate scripts do not run in loops. One replay, not a rate. ~146k tokens, 2 min. |
+| T5. Presentation checker | A fresh read-only agent given a 4-claim draft (1 planted wrong, 1 planted stale, 2 "true" controls) | Caught both plants, and found both controls WRONG too: CLAUDE.md is 1,591 lines (my PowerShell count skipped blank lines) and the refusal record holds 5 rows. ~127k tokens, 35 s. |
+| T6. Mechanisms, against the docs (fetched today) | claude-code-guide agent | Deny rules "block in every mode, including `bypassPermissions`" (permission-modes) — this CONTRADICTS the 2026-10-29 note under addendum 942 ("a bypass session skips the deny rules"); a live probe was refused by the auto-mode classifier, so the docs are the only grade. Subagents run inside the caller's session ("Only its summary returns to the parent"), so a subagent cannot be step 16's "different session". `/fewer-permission-prompts` writes allow rules, and "Allow rules have no effect in `bypassPermissions`": inert here. CLAUDE.md loads whole at launch, target "under 200 lines"; `@imports` load with it. A `ConfigChange` hook can block config edits; `managed-settings.d` drop-ins exist. |
+
+**My own act on the record:** T3's first run (PowerShell 5.1 piping into the live hook) wrote three `shell_hook_error` rows to `data/governance/shell_refusals.jsonl` at 12:50:09 to 12:50:10. They are my probe, not a live fault, and the record is append-only, so they stay.
+
+**Corrections to my 11:23 list:** item 4 ("turn the shell law from report-only to blocking") was already true since 2026-11-04; item 8 is inert under bypass; item 1 (a method skill) breaks FIX_DRILL's "one copy" rule unless it only points.
