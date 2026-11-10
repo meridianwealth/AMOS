@@ -2325,7 +2325,7 @@ CL_DISPOSITION: dict = {
     # F140 (2026-11-10, prod-6c, addendum 1106): CL-600 verify without tests runs T's static half only when the
     # submit asks, so the board-wide F91 gate is fast again (commit c169f6ae)
     "600": FOLDED_DONE,
-    # F140 (2026-11-10, prod-6c, addendum 1107): CL-601 red_cause is pure and its probe lives in red_cause_probe,
+    # F140 (2026-11-10, prod-6c, addendum 1108): CL-601 red_cause is pure and its probe lives in red_cause_probe,
     # so the alerts and executor loops no longer reach the close's machinery (commit c4e906a5)
     "601": FOLDED_DONE,
     # F145 (2026-11-09, prod-8a, addendum 1104): CL-593 no test or gate starts a real claude run: the alerts

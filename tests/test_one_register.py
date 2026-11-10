@@ -1033,7 +1033,7 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "49f9b235daf1e2d5ed389c90daaa79021772e1ac"~~   # its pin, struck 2026-11-10 by the F140 / CL-600 fold below
 #: ~~UNFOLDED_CL_BASELINE = 87~~   # 2026-11-10 by the F140 / CL-600 fold (prod-6c, ledger addendum 1106; left since the pin: none, CL-600 arrived and left after it; arrived: none) MEASURED with tools/ratchet_pin.py at vault c6ce57a
 #: ~~UNFOLDED_CL_VAULT = "c6ce57a2fa3a2e50b34d474ded43559857958e6f"~~   # its pin, struck 2026-11-10 by the F140 / CL-601 fold below
-UNFOLDED_CL_BASELINE = 87   # 2026-11-10 by the F140 / CL-601 fold (prod-6c, ledger addendum 1107; left since the pin: none, CL-601 arrived and left after it; arrived: none) MEASURED with tools/ratchet_pin.py at vault 119ee0d
+UNFOLDED_CL_BASELINE = 87   # 2026-11-10 by the F140 / CL-601 fold (prod-6c, ledger addendum 1108; left since the pin: none, CL-601 arrived and left after it; arrived: none) MEASURED with tools/ratchet_pin.py at vault 119ee0d
 UNFOLDED_CL_VAULT = "119ee0dee1631465d374359125267139140366a1"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -1491,7 +1491,7 @@ FOLDED_CL_IDS = frozenset({
     "598",    # FOLDED_DONE (no register row) - a worktree landing writes created paths into the shared tree (F140, addendum 1105)
     "599",    # FOLDED_DONE (no register row) - a finished close reaches the assistant and every red carries its cause (F140, addendum 1105)
     "600",    # FOLDED_DONE (no register row) - verify without tests skips T's static half unless the submit asks (F140, addendum 1106)
-    "601",    # FOLDED_DONE (no register row) - red_cause is pure; the close's probe no longer reaches two standing loops (F140, addendum 1107)
+    "601",    # FOLDED_DONE (no register row) - red_cause is pure; the close's probe no longer reaches two standing loops (F140, addendum 1108)
     "593",    # FOLDED_DONE (no register row) - no test or gate starts a real claude run (F145, addendum 1104)
     "529",    # FOLDED_DONE (onto L67) - T2-origin registration refusals reach the alert digest (F10, addendum 1094)
     "531",    # FOLDED_DONE (onto L67) - traded-series freshness measured at the report day (F10, addendum 1094)
