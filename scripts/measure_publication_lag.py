@@ -43,6 +43,12 @@ def poll_kraken(now: _dt.datetime) -> pl.Sighting:
     # each row: [time (bar START, s), o, h, l, c, vwap, volume, count]; the
     # last row is the candle still forming, so it is not a closed bar
     closes = tuple(_dt.datetime.fromtimestamp(int(x[0]) + 60, UTC) for x in rows[:-1])
+    # Our clock and Kraken's differ by about a second: on 2026-11-10 a bar
+    # closing 11:50:00 came back finished at 11:49:59.15 by our clock, and the
+    # reader rightly refused it. A row is counted closed only once its close
+    # is at or before OUR poll instant; an early one is seen at the next poll,
+    # which overstates the lag by at most the skew (the safe direction).
+    closes = tuple(c for c in closes if c <= now)
     return pl.Sighting("kraken_ohlc", "XBTUSD", "1m", now, closes[-30:])
 
 
@@ -62,6 +68,11 @@ def main(argv=None) -> int:
         except Exception as e:           # recorded, never silent
             errors.append({"at": now.isoformat(), "error": repr(e)[:200]})
         time.sleep(a.every)
+    # the raw sightings first, so a failed summary cannot lose the run
+    from adaptive_apex.governance.gate_report import write_record
+    write_record(json.dumps([{"polled_at": s.polled_at.isoformat(),
+                              "closes": [c.isoformat() for c in s.closes]}
+                             for s in sightings]) + "\n", a.out + ".raw.json")
     summ = pl.summarise(sightings)
     lags = pl.observed_lags(sightings)
     out = {"source": a.source, "polls": len(sightings), "errors": errors,
@@ -70,7 +81,6 @@ def main(argv=None) -> int:
            "last_poll": sightings[-1].polled_at.isoformat() if sightings else None,
            "observed_lags_s": lags.get(a.source, []),
            "summary": {k: v.as_dict() for k, v in summ.items()}}
-    from adaptive_apex.governance.gate_report import write_record
     write_record(json.dumps(out, indent=1) + "\n", a.out)
     print(json.dumps(out["summary"]))
     return 0
