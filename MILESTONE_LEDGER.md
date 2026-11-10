@@ -96613,3 +96613,14 @@ LEFTOVERS: `scripts/mc_commit_route.py` read red on the old pin with no single c
 
 RULINGS: none.
 FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/gate_verdicts.py; adaptive_apex/health/benchmark.py; tools/fold_clusters.py; adaptive_apex/governance/id_registry.py; tests/test_one_register.py (82135c93); vault 05-build/open-items.md (5c7d74f1). Tests: tests/test_cl554_suite_time.py, tests/test_cl591_cl592_close_cost.py and tests/test_fold_close_gates.py 86 passed; the closure selection for the gate_verdicts module 978 passed, 0 failed; register tests 44 passed.
+
+## Addendum 1110 — RULED by Hussain at prod-6c's terminal: the CLAUDE.md close-route pointer, and a one-time automatic re-run of a close whose every red is PEER or ENV (F140 / CL-599, CL-611; 2026-11-10)
+
+Presented at this terminal after F140-20261110T083556Z-17 read CLOSED: (1) the CLAUDE.md pointer for "I submitted a close and cleared — how does the result come back, and is a red mine?"; (2) the proposal in `research/R-CL599-close-results-reach.md` section 6, which re-queues a NOT CLOSED close ONCE, re-pinned to the current head, when every red is PEER or ENV and each one's named cause has cleared, with its break test. Hussain, verbatim: *"yes"*, then, asked whether that covered both, *"for both"*.
+
+**Applied.** The pointer is appended to CLAUDE.md with this commit. The re-run is a build, not yet a behaviour: it is logged through the door as CL-611 in F140-CLOSE-COST, owned by this session (vault a0550b26, door lines 3929ccfe), and it changes addendum 773's owner-only submit by this ruling, for that one case only. It is held to the proposal's conditions as presented: (a) every red PEER or ENV; (b) each PEER's exact-node fault row FIXED, or the node green at the current head on a clean probe; (c) each ENV node green on a fresh clean probe; at most once per close.
+
+LEFTOVERS: the re-run is ruled and not built — `CL-611`
+
+RULINGS: CL-611 RULED by Hussain 2026-11-10 ("yes", "for both"): a one-time automatic re-run of a NOT CLOSED close whose every red is PEER or ENV and whose causes have cleared, re-pinned to the current head (research/R-CL599-close-results-reach.md section 6). The CLAUDE.md pointer: approved by Hussain, the same words.
+FILES: MILESTONE_LEDGER.md (this addendum); CLAUDE.md (this commit); adaptive_apex/health/benchmark.py; tools/fold_clusters.py (3929ccfe); vault 05-build/open-items.md (a0550b26). Tests: test_claude_md_makes_no_stale_claims and the addendum-reading tests, recorded in this commit's message.
