@@ -96694,3 +96694,16 @@ LEFTOVERS: the flip and the I6 update are not yet built — `CL-604`
 
 RULINGS: CL-604 RULED by Hussain, *"yes"* (R-CL604-1: a gate's GREEN is reused only on the day it was earned; no GREEN crosses a day); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+## Addendum 1114 — Hussain accepts prod-6c's seven F140 provisionals as built: R-CL608-1, R-CL609-1, R-CL609-2, R-CL610-1, R-CL611-1, R-CL611-2 and R-CL611-3 (session amos-assistant; 2026-11-10)
+
+**What was presented.** The seven self-resolved readings of addendum 1112, each researched and break-tested by prod-6c (research/R-CL608-CL611-close-runner-and-labels.md), shown to him in plain terms. R-CL608-1: the runner launches from the main tree, never a session's worktree. R-CL609-1: a commit search tries at most 8 probes. R-CL609-2: an unprovable refinement names the session without a commit, or reads UNKNOWN, and never guesses. R-CL610-1: one unlinked probe at the head, never a second search in that layout. R-CL611-1: a re-run only within 72 hours. R-CL611-2: the cleared-cause check every 30 minutes. R-CL611-3: a gate red clears only by a recorded GREEN at the head. He was told none touches money or a pass mark, and that 5 to 7 only set the timing of the re-run he ruled under CL-611.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** All seven are RATIFIED as built; their status moves from IN FORCE, AWAITING PRESENTATION to RATIFIED, and nothing else changes.
+
+LEFTOVERS: none — `LIMIT — a record only`
+
+RULINGS: R-CL608-1, R-CL609-1, R-CL609-2, R-CL610-1, R-CL611-1, R-CL611-2 and R-CL611-3 RATIFIED by Hussain, *"yes"*; none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
