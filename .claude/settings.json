@@ -36,7 +36,6 @@
         "hooks": [
           {
             "type": "command",
-            "if": "Write(**/*.py)",
             "command": "py",
             "args": [
               "-3.14",
@@ -51,7 +50,6 @@
         "hooks": [
           {
             "type": "command",
-            "if": "Edit(**/*.py)",
             "command": "py",
             "args": [
               "-3.14",
