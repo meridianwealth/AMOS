@@ -1676,6 +1676,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-618": "K00:design",
     # the blind reader runner is built and no standing route calls it
     "CL-619": "K03",
+    # a missing design: coverage reads no pause of an admitted family
+    "CL-622": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
