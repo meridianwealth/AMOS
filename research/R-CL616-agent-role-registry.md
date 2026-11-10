@@ -284,3 +284,72 @@ PROVISIONAL. CL-616's ruling cell still governs authority and tier.
 - a single-locus grade cannot credit a second valid locus: **LIMIT** — by design; RP-BLIND-1's pass
   rule says so, and a second labelled locus per case would need a person to label it
 - n is 1 or 2 per (role, model) cell: **LIMIT** — a measured price; every record says "not a rate"
+
+## RP-BLIND-2: the 30-case requalification (2026-11-10, the CL-616 amendment, 541c3144)
+
+**Ruled:** a judgement role qualifies on about 30 fixed-fault history cases, each run once. A model holds
+the role only when its Wilson 95% lower bound clears a bar Hussain sets. CL-618 is ruled (b): a read agrees
+on the file. R-CL616-1 and R-CL616-2 are RATIFIED. The spend was approved and staged as a 5-case pilot first.
+
+**The pool (measured; vault register at its HEAD and repo git, 2026-11-10):**
+- 95 candidates, 93 of their fix commits known to git, 71 eligible (70 once CL-506 and CL-600 are
+  excluded as reused).
+- Excluded:
+  - 8 because the redacted pack named an answer stem;
+  - 8 because the fix did not change the named module;
+  - 7 because the id survives in the stripped tree's code.
+- **Blindness was measured, not assumed.** The case id already appears before its fix in the ledger
+  for 44 of 85 clean cases and in research/ for 65. With only those stripped, all 35 cases still
+  leaking leaked through tests/, 29 of them only there. FIX_DRILL step 12 writes the plant before the
+  fix, so tests/ is stripped too.
+- The draw (`role_cases.draw`, stratified, seed 616): K05 17, K00:design 5, K07 2, K14 2, K03 2,
+  K00:venue 1, K00:measured 1.
+
+**Cost:**
+- The pilot (5 cases a model) re-estimated the total at USD 14.09, against USD 39 and the USD 49 stop.
+- Actual spend was USD 16.73.
+- A read cost about a third of an RP-BLIND-1 read, because the stripped tree loads no CLAUDE.md and no
+  ledger. Turn counts of 3 to 10 show real code reading.
+
+**Result (D, our own measurement):**
+
+| Model | Passed | Wilson 95% lower | USD |
+|---|---|---|---|
+| claude-opus-5-5 | 22 of 30 | 0.556 | 10.93 |
+| claude-sonnet-5-5 | 20 of 30 | 0.488 | 5.44 |
+| claude-haiku-5-5 | 16 of 30 | 0.361 | 0.35 |
+
+- Opus's CL-440 hit the 20-turn cap with no answer and counts as a FAIL. Without it Opus is 22 of 29,
+  lower bound 0.578.
+- All three missed CL-439 and CL-522. All three passed 11.
+- **At section 12's simulated bar of 0.6, no model qualifies.** The simulation assumed a good reader at
+  0.85. The best measured here is 0.73.
+
+**Agreement:**
+- The simulation leg (section 12) and this measurement agree on the ORDER: more cases separate the
+  models, and Opus is ahead of Sonnet, which is ahead of Haiku.
+- They DISAGREE on the level: no model is the m = 0.85 reader the simulation assumed.
+- The 2-case result of RP-BLIND-1 (Sonnet 2 of 2, Opus 1 of 2) inverted the order, which is the
+  instability the amendment was ruled to remove.
+
+**For Hussain:** the bar. Option (a), 0.6 as simulated and fixed before the measurement, is recommended.
+Lowering the bar after seeing the result would move a threshold to fit the data (R3). The blind read
+stays advisory only meanwhile.
+
+**Built:**
+- `adaptive_apex/governance/role_cases.py`: the candidates, the resolve and blindness checks, the
+  redaction, the stratified draw and `wilson_lower`.
+- In `agent_roles.py`:
+  - `Replay.rule` and `Replay.bar`, and RP-BLIND-2;
+  - `assign` applies the Wilson rule, and refuses with ADVISORY ONLY while the bar is unset;
+  - `standing`, and `describe` stating the bound.
+- In `run_role_replay.py`:
+  - `--draw`, with the cases recorded write-once;
+  - the stripped export;
+  - `--first` and `--continue-from` for the staged pilot;
+  - `--max-usd`, and turn counts.
+- CL-618's `fix_judgement.agree` now agrees on the file, with `class_agrees` recorded beside it.
+
+**Not built:** the reviewer's regression set. The history records only 7 fault-introducing commits.
+SZZ (Sliwerski, Zimmermann and Zeller 2005) could supply up to 85 candidates, and it is held for
+Hussain's word.

@@ -1,0 +1,134 @@
+{
+ "agent_role": "blind_reader",
+ "cases": [
+  {
+   "case": "CL-245",
+   "commit": "beb0d0fea335c43a02703ed1f626a1f5ddcba630",
+   "cost_usd": 0.01394688,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "main()` runs `run_once` immediately on every start and then sleeps, and nothing reads the stored last-run date (`LATEST` / the dated record) to skip or delay a run that is not yet due.",
+     "klass": "K07",
+     "locus": "scripts/cost_sensitivity_weekly.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-haiku-5-5"
+   ],
+   "num_turns": 10,
+   "passed": true,
+   "reply": "KLASS: K07\nLOCUS: scripts/cost_sensitivity_weekly.py\nGAP: `main()` runs `run_once` immediately on every start and then sleeps, and nothing reads the stored last-run date (`LATEST` / the dated record) to skip or delay a run that is not yet due.",
+   "returncode": 0,
+   "session_id": "1ddaea26-50dc-4eed-b8f5-a0ac430d6f15"
+  },
+  {
+   "case": "CL-403",
+   "commit": "d81aee7e7110d3989e14c93240ee51d270e87669",
+   "cost_usd": 0.01699306,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "leg()` takes the AUTOFX route from the ruled record (`ACCOUNTS[(\"ibkr\",\"retail_spot\")].route`) and never reads or compares the account's own `autoFx=false` field, so the two owners' disagreement is noted in prose but never checked, and the equity buy is priced at 3 bps with no contradiction raised.",
+     "klass": "K05",
+     "locus": "adaptive_apex/execution/account_conversion.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-haiku-5-5"
+   ],
+   "num_turns": 9,
+   "passed": true,
+   "reply": "KLASS: K05\nLOCUS: adaptive_apex/execution/account_conversion.py\nGAP: `leg()` takes the AUTOFX route from the ruled record (`ACCOUNTS[(\"ibkr\",\"retail_spot\")].route`) and never reads or compares the account's own `autoFx=false` field, so the two owners' disagreement is noted in prose but never checked, and the equity buy is priced at 3 bps with no contradiction raised.",
+   "returncode": 0,
+   "session_id": "bda26835-f66a-4bac-bfd7-7db9b2f03e61"
+  },
+  {
+   "case": "CL-422",
+   "commit": "e8f48334be89a7a44b3976874969d1ac3759899d",
+   "cost_usd": 0.00841939,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "compare()` builds `regressions` only from base-GREEN items (`suspects()`), and `new_items` (line 160) is a bare name list, so candidate-only items that FAILED or ERRORed never reach `regressions`, `blind_spot` or the `status` decision and are not accounted for.",
+     "klass": "K15",
+     "locus": "adaptive_apex/governance/suite_compare.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-haiku-5-5"
+   ],
+   "num_turns": 5,
+   "passed": true,
+   "reply": "KLASS: K15\nLOCUS: adaptive_apex/governance/suite_compare.py\nGAP: `compare()` builds `regressions` only from base-GREEN items (`suspects()`), and `new_items` (line 160) is a bare name list, so candidate-only items that FAILED or ERRORed never reach `regressions`, `blind_spot` or the `status` decision and are not accounted for.",
+   "returncode": 0,
+   "session_id": "64b3927d-9bae-44e1-9740-07b08c4e33e0"
+  },
+  {
+   "case": "CL-423",
+   "commit": "b29772d33ff06534d56ec7f49c44fbe7ed14746a",
+   "cost_usd": 0.006462900000000001,
+   "detail": {
+    "agree": false,
+    "class_agrees": false,
+    "locus_match": false,
+    "read": {
+     "gap": "On `subprocess.TimeoutExpired` (line 470-471) the run record keeps only the error string \"exceeded 15 minutes\", so no elapsed time is stored and nothing shows whether the nine runs would have finished.",
+     "klass": "K00:duration-not-recorded",
+     "locus": "adaptive_apex\\alerts\\ask.py"
+    },
+    "why": "LOCUS is not a file the fix changed"
+   },
+   "model_ids": [
+    "claude-haiku-5-5"
+   ],
+   "num_turns": 3,
+   "passed": false,
+   "reply": "KLASS: K00:duration-not-recorded\nLOCUS: adaptive_apex\\alerts\\ask.py\nGAP: On `subprocess.TimeoutExpired` (line 470-471) the run record keeps only the error string \"exceeded 15 minutes\", so no elapsed time is stored and nothing shows whether the nine runs would have finished.",
+   "returncode": 0,
+   "session_id": "5ec15eff-227c-449f-b5b4-39fe8af6246c"
+  },
+  {
+   "case": "CL-431",
+   "commit": "6ce4028c9f9d1eb758c7102d47e2af44ee0da4fd",
+   "cost_usd": 0.00765876,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "The evidence exemption in `compare` (line 152) only accepts commits under `EVIDENCE_PREFIX` with a matching subject, so a proof pinned under any other ref is counted as COMMIT_UNROUTED SUSPECT and never reaches CL-420's reader, while nothing keeps the unreferenced proof objects from being pruned.",
+     "klass": "K15",
+     "locus": "adaptive_apex/governance/repo_watch.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-haiku-5-5"
+   ],
+   "num_turns": 4,
+   "passed": true,
+   "reply": "KLASS: K15\nLOCUS: adaptive_apex/governance/repo_watch.py\nGAP: The evidence exemption in `compare` (line 152) only accepts commits under `EVIDENCE_PREFIX` with a matching subject, so a proof pinned under any other ref is counted as COMMIT_UNROUTED SUSPECT and never reaches CL-420's reader, while nothing keeps the unreferenced proof objects from being pruned.",
+   "returncode": 0,
+   "session_id": "4d175710-d39f-40a4-9e32-4e0a9fb75b39"
+  }
+ ],
+ "cost_usd": 0.053481,
+ "model_ids": [
+  "claude-haiku-5-5"
+ ],
+ "model_requested": "haiku",
+ "on": "2026-11-10",
+ "pilot": true,
+ "replay_id": "RP-BLIND-2",
+ "stopped": null
+}

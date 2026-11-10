@@ -71,8 +71,9 @@ BLIND_CASES = {
 }
 
 
-def export(commit: str, dest: str) -> str:
-    """`git archive` of one commit into `dest`, with its `.claude/` folder removed."""
+def export(commit: str, dest: str, strip: bool = False) -> str:
+    """`git archive` of one commit into `dest`, with its `.claude/` folder removed; with `strip`, every
+    record file `role_cases.strip_this` names is removed too (the history cases' blindness)."""
     tar_path = dest + ".tar"
     subprocess.run(["git", "archive", "--format=tar", f"--output={tar_path}", commit], cwd=REPO,
                    check=True, env=scrubbed())
@@ -80,7 +81,51 @@ def export(commit: str, dest: str) -> str:
         tf.extractall(dest)
     os.remove(tar_path)
     shutil.rmtree(os.path.join(dest, ".claude"), ignore_errors=True)
+    if strip:
+        from adaptive_apex.governance.role_cases import strip_this
+        for root, _dirs, files in os.walk(dest):
+            for f in files:
+                full = os.path.join(root, f)
+                if strip_this(os.path.relpath(full, dest)):
+                    os.remove(full)
     return dest
+
+
+#: RP-BLIND-2's draw: seed and size chosen a priori (n=30 is the ruling's "about 30"; the seed is the row
+#: number). CL-506 and CL-600 are excluded because every model has already read them (RP-BLIND-1).
+DRAW_SEED = 616
+DRAW_N = 30
+DRAW_EXCLUDE = frozenset({"CL-506", "CL-600"})
+CASES_FILE = os.path.join(OUT_DIR, f"RP-BLIND-2_cases_seed{DRAW_SEED}.json")
+
+
+def _git(args):
+    r = subprocess.run(["git"] + list(args), cwd=REPO, capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", env=scrubbed())
+    return r.returncode, r.stdout
+
+
+def draw_history_cases() -> dict:
+    """The pool and the draw, from the vault register at its HEAD and FAULT_CLASS (read, never copied)."""
+    from adaptive_apex.governance import role_cases as RC
+    from adaptive_apex.governance.vault_path import vault_root
+    from adaptive_apex.health.benchmark import FAULT_CLASS
+    vault = str(vault_root())
+    r = subprocess.run(["git", "-C", vault, "rev-parse", "HEAD"], capture_output=True, text=True, env=scrubbed())
+    vhead = r.stdout.strip()
+    reg = subprocess.run(["git", "-C", vault, "show", "HEAD:05-build/open-items.md"], capture_output=True,
+                         text=True, encoding="utf-8", env=scrubbed()).stdout
+    cands = RC.candidates(reg, FAULT_CLASS)
+    res = [c for c in (RC.resolve(x, _git) for x in cands) if c]
+    pool = [c for c in res if c.cl not in DRAW_EXCLUDE]
+    drawn = RC.draw(pool, DRAW_N, DRAW_SEED)
+    from collections import Counter
+    return {"replay_id": "RP-BLIND-2", "seed": DRAW_SEED, "n": DRAW_N, "excluded": sorted(DRAW_EXCLUDE),
+            "vault_head": vhead, "candidates": len(cands), "known_to_git": len(res),
+            "why_not": dict(Counter(c.why or "ELIGIBLE" for c in res)),
+            "eligible_by_class": dict(Counter(c.klass for c in pool if c.eligible)),
+            "strip": list(RC.STRIP) + ["*.md"],
+            "cases": [c.as_dict() for c in drawn]}
 
 
 def cases_for(role: str):
@@ -93,10 +138,15 @@ def cases_for(role: str):
         return [("97178eb2", "97178eb2", prompt,
                  lambda t: AR.grade_review(t, ["kappa_estimate"], ["closure", "import"]))]
     if role == "blind_reader":
+        if not os.path.exists(CASES_FILE):
+            raise SystemExit(f"no drawn cases: run with --draw first ({os.path.relpath(CASES_FILE, REPO)})")
+        with open(CASES_FILE, encoding="utf-8") as fh:
+            drawn = json.load(fh)["cases"]
         out = []
-        for cid, c in BLIND_CASES.items():
-            out.append((cid, c["commit"], BR.blind_prompt(c["pack"], "consumer"),
-                        (lambda truth: (lambda t: AR.grade_blind_read(t, truth)))(c["truth"])))
+        for c in drawn:
+            truth = {"klass": c["klass"], "locus": c["loci"][0], "loci": c["loci"]}
+            out.append((c["cl"], c["parent"], BR.blind_prompt({"row": c["cl"], "symptom": c["pack"]}, "consumer"),
+                        (lambda tr: (lambda t: AR.grade_blind_read(t, tr)))(truth)))
         return out
     raise SystemExit(f"no replay cases for {role}")
 
@@ -108,22 +158,54 @@ def main(argv=None) -> int:
     ap.add_argument("--on", required=True, help="the run date, YYYY-MM-DD")
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--budget", type=float, default=BR.RUN_BUDGET_USD, help="USD cap per case run")
+    ap.add_argument("--max-usd", type=float, default=None,
+                    help="stop starting cases once the run has spent this much; the record says so")
+    ap.add_argument("--draw", action="store_true", help="draw RP-BLIND-2's cases and record them; no model")
+    ap.add_argument("--first", type=int, default=None, help="run only the first N cases (the staged pilot)")
+    ap.add_argument("--continue-from", default=None,
+                    help="a pilot artefact: carry its rows and run the cases it did not reach")
     a = ap.parse_args(argv)
+    if a.draw:
+        from adaptive_apex.governance.gate_report import write_record
+        rec = draw_history_cases()
+        write_record(json.dumps(rec, indent=1, sort_keys=True) + "\n", CASES_FILE)
+        print(f"wrote {os.path.relpath(CASES_FILE, REPO)}: {len(rec['cases'])} cases from "
+              f"{sum(rec['eligible_by_class'].values())} eligible; {rec['why_not']}")
+        return 0
     role = AR.role(a.role)
     cases = cases_for(a.role)
+    carried = []
+    if a.continue_from:
+        with open(a.continue_from, encoding="utf-8") as fh:
+            prev = json.load(fh)
+        if prev.get("agent_role") != a.role or prev.get("replay_id") != role.replay:
+            raise SystemExit("the pilot artefact is for another role or replay")
+        carried = [dict(r, carried_from=os.path.relpath(a.continue_from, REPO).replace("\\", "/"))
+                   for r in prev["cases"]]
+        done = {r["case"] for r in carried}
+        cases = [c for c in cases if c[0] not in done]
+    if a.first is not None:
+        cases = cases[: a.first]
     if not a.live:
         for cid, commit, prompt, _ in cases:
             print(f"{cid} at {commit}: {len(prompt)} prompt characters")
         print("not run: pass --live to start real runs")
         return 0
     rows = []
+    stopped = None
     base = tempfile.mkdtemp(prefix="cl616_")
     try:
         for cid, commit, prompt, grade in cases:
-            work = export(commit, os.path.join(base, cid.replace(":", "_")))
+            spent = sum(r["cost_usd"] or 0.0 for r in rows)
+            if a.max_usd is not None and spent >= a.max_usd:
+                stopped = f"stopped after {len(rows)} of {len(cases)} cases: USD {spent:.2f} reached --max-usd {a.max_usd}"
+                print(stopped)
+                break
+            work = export(commit, os.path.join(base, cid.replace(":", "_")), strip=(role.replay == "RP-BLIND-2"))
             r = BR.run_role(role, prompt, model=a.model, cwd=work, run_budget=a.budget)
             passed, detail = grade(r.text)
             rows.append({"case": cid, "commit": commit, "returncode": r.returncode, "passed": bool(passed),
+                         "num_turns": r.raw.get("num_turns"),
                          "detail": detail, "cost_usd": r.cost_usd, "model_ids": r.model_ids,
                          "session_id": r.session_id, "reply": r.text})
             print(f"{cid}: {'PASS' if passed else 'FAIL'} cost={r.cost_usd} models={r.model_ids}")
@@ -135,14 +217,15 @@ def main(argv=None) -> int:
     while os.path.exists(os.path.join(OUT_DIR, f"{stem}_{k}.json")):
         k += 1
     path = os.path.join(OUT_DIR, f"{stem}_{k}.json")
-    ids = sorted({m for row in rows for m in row["model_ids"]})
+    ids = sorted({m for row in carried + rows for m in row["model_ids"]})
     rec = {"agent_role": a.role, "replay_id": role.replay, "on": a.on, "model_requested": a.model,
-           "model_ids": ids, "cases": rows,
-           "cost_usd": round(sum(r["cost_usd"] or 0.0 for r in rows), 6)}
+           "model_ids": ids, "cases": carried + rows, "stopped": stopped,
+           "pilot": a.first is not None,
+           "cost_usd": round(sum(r["cost_usd"] or 0.0 for r in carried + rows), 6)}
     from adaptive_apex.governance.gate_report import write_record
     write_record(json.dumps(rec, indent=1, sort_keys=True) + "\n", path)   # write-once under artifacts
     print(f"wrote {os.path.relpath(path, REPO)}; exact ids {ids}; "
-          f"{sum(r['passed'] for r in rows)} of {len(rows)} passed")
+          f"{sum(r['passed'] for r in carried + rows)} of {len(carried + rows)} passed")
     return 0
 
 

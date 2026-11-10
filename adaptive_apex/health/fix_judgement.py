@@ -97,10 +97,23 @@ def _norm_locus(p: str) -> str:
 
 
 def agree(a: dict, b: dict) -> bool:
-    """Same fault class and same locus — mechanical, so the verdict is not a
-    third judgement."""
-    return (str(a.get("klass", "")).upper() == str(b.get("klass", "")).upper()
-            and _norm_locus(a.get("locus")) == _norm_locus(b.get("locus")) != "")
+    """Same locus — mechanical, so the verdict is not a third judgement.
+
+    ~~Same fault class and same locus~~ *(struck 2026-11-10, CL-618 RULED by
+    Hussain, option (b), "cl 618 yes", ledger 7f6ce407):* a blind read agrees
+    on the FILE; its class is recorded beside it (`class_agrees`), and a class
+    difference alone sends a row to no second reader. Measured before the
+    ruling (MILESTONE_LEDGER.md, the dated note under addendum 1122): across 12
+    blind reads of two fixed faults the file was right on 6, and the exact
+    class matched with the right file on none, because readers do not share
+    the choice between the K00 reasons."""
+    return _norm_locus(a.get("locus")) == _norm_locus(b.get("locus")) != ""
+
+
+def class_agrees(a: dict, b: dict) -> bool:
+    """The fault class, recorded beside the agreement and never required for it
+    (CL-618)."""
+    return str(a.get("klass", "")).upper() == str(b.get("klass", "")).upper() != ""
 
 
 def load_reads(health_root: str) -> Dict[str, Dict[int, List[dict]]]:

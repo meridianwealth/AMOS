@@ -1,0 +1,514 @@
+{
+ "candidates": 96,
+ "cases": [
+  {
+   "cl": "CL-245",
+   "eligible": true,
+   "fix_commit": "7df092f8",
+   "klass": "K00:design",
+   "leaks": [],
+   "loci": [
+    "adaptive_apex/governance/gate_report.py",
+    "scripts/cost_sensitivity_weekly.py",
+    "scripts/mc_cl245_weekly_cadence.py"
+   ],
+   "pack": "[..] calls [..] at once on every start and only then calls [..]. Nothing reads when the last run was before running, even though [..] writes its summary to [..] and a latest copy (:176, :178). The daemon manager starts the job with [..] and no budget, so each start re-judges for up to [..] (:51) with 8 workers",
+   "parent": "beb0d0fea335c43a02703ed1f626a1f5ddcba630",
+   "where_module": "scripts/cost_sensitivity_weekly.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-403",
+   "eligible": true,
+   "fix_commit": "4791ffc8",
+   "klass": "K00:venue",
+   "leaks": [],
+   "loci": [
+    "adaptive_apex/execution/account_conversion.py",
+    "scripts/mc_f93_fx_conversion.py"
+   ],
+   "pack": "an equity buy is charged 3 bps at every size (ruling 908); a buy of CHFSGD, CHFZAR, MXNZAR, EURUSD or XAUUSD is charged max(USD 2.00, 0.20 bps), which is 4.00 bps at the creation notional of USD 5,000, 15.03 bps at GBP 1,000 and 0.20 bps above USD 100,000",
+   "parent": "d81aee7e7110d3989e14c93240ee51d270e87669",
+   "where_module": "adaptive_apex/execution/account_conversion.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-422",
+   "eligible": true,
+   "fix_commit": "4516d55d",
+   "klass": "K07",
+   "leaks": [],
+   "loci": [
+    "adaptive_apex/governance/suite_compare.py"
+   ],
+   "pack": "On r20261027-21e165f (built 2026-10-27 from 21e165fb, gate FAIL, not adopted) the comparison recorded 1127 new items; 20 of them failed in the candidate and appear in neither [..] nor [..], so the verdict could not move on them, and 122 base items not GREEN at base were blind",
+   "parent": "e8f48334be89a7a44b3976874969d1ac3759899d",
+   "where_module": "adaptive_apex/governance/suite_compare.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-423",
+   "eligible": true,
+   "fix_commit": "172f9f00",
+   "klass": "K05",
+   "leaks": [],
+   "loci": [
+    "adaptive_apex/governance/release_gates.py"
+   ],
+   "pack": "On r20261027-21e165f (built 2026-10-27 from 21e165fb, gate FAIL, not adopted) all nine read TIMEOUT at 900.3 to 900.6 s; re-run in a private clone with a .git at HEAD and the committed vault copy, all nine timed out again at 900.2 to 900.4 s. No run measured how long any of them takes to finish",
+   "parent": "b29772d33ff06534d56ec7f49c44fbe7ed14746a",
+   "where_module": "adaptive_apex/governance/release_gates.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-431",
+   "eligible": true,
+   "fix_commit": "d6ba1c5d",
+   "klass": "K05",
+   "leaks": [],
+   "loci": [
+    "adaptive_apex/governance/handoff_check.py",
+    "adaptive_apex/governance/proof_commits.py",
+    "adaptive_apex/governance/repo_watch.py",
+    "tools/pin_proof.py"
+   ],
+   "pack": "addendum 925's three proofs (7acd139e, 93d4e619, d9e2930f) are on no ref and in no reflog (measured: [..] 0, [..] 0). Git documents that gc calls [..] (gc.pruneExpire) and that [..] runs past about 6,700 loose objects (this repository holds 2,791 loose). Once pruned, CL-420's proof reader never runs on them: the token is not a commit and A reads the addendum on its landed commits alone, silently. Pinning a proof under a ref would keep it, but [..] reads a new commit on an unlisted ref as COMMIT_UNROUTED SUSPECT, so the pin needs that reader's rule too",
+   "parent": "6ce4028c9f9d1eb758c7102d47e2af44ee0da4fd",
+   "where_module": "adaptive_apex/governance/handoff_check.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-434",
+   "eligible": true,
+   "fix_commit": "d81aee7e",
+   "klass": "K00:measured",
+   "leaks": [],
+   "loci": [
+    "adaptive_apex/health/detector_changes.py",
+    "adaptive_apex/health/full_assurance.py",
+    "adaptive_apex/health/nightly_task.py",
+    "scripts/run_health_checker.py",
+    "scripts/run_health_watcher.py"
+   ],
+   "pack": "the nightly completes in practice (2026-10-28: 383 receipts appended, the CODE line written) because killing cmd.exe at the limit does not take the python child with it; nothing reads the task's result, so a night the scheduler DOES cut short (a different OS behaviour, or a change in how the task is started) would end the run mid-step with no receipt saying so",
+   "parent": "09bed2fc8671f7d9b9e2ea00bff8ab2e2aed142d",
+   "where_module": "scripts/run_health_checker.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-439",
+   "eligible": true,
+   "fix_commit": "9e0702c6",
+   "klass": "K14",
+   "leaks": [],
+   "loci": [
+    "adaptive_apex/prospecting/cost_coverage.py",
+    "scripts/loop_background.py",
+    "scripts/measure_per_instrument_cost.py"
+   ],
+   "pack": "On 2026-10-28 [..] holds 264 rows (run days 2026-10-01 and 2026-10-03) and none for BTC-USD, ETH-USD or SOL-USD; the creation loop charges BTC-USD.CC its registry schedule (180.00 bps all-in at USD 5,000) and ETH-USD.CC and SOL-USD.CC the MATCHED interim of 193.66 bps (the median of 105 venue-measured minors, floored at 160.00); every touch block is a minor without a kappa bound, so the per-pair P3 decision for ETH-USD and BTC-USD moves 0 of 133 live charges",
+   "parent": "94c962f5fb95025271030dd074717f427a91b2b9",
+   "where_module": "scripts/measure_per_instrument_cost.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-440",
+   "eligible": true,
+   "fix_commit": "68f58a58",
+   "klass": "K05",
+   "leaks": [],
+   "loci": [
+    "adaptive_apex/execution/kappa_estimate.py",
+    "adaptive_apex/execution/venue_fee_measure.py",
+    "adaptive_apex/prospecting/cost_coverage.py",
+    "adaptive_apex/research/cell_cost.py"
+   ],
+   "pack": "Before 68f58a58 on 2026-10-28: [..] returned 0.0 on the live store (36,351 rows) and [..] returned 0.8319; no caller in the tree passed the raw store (the gates call [..] themselves), so no decision read the 0.0",
+   "parent": "2d321d64475a9a06db078406a77d8cdcbcea9312",
+   "where_module": "adaptive_apex/execution/kappa_estimate.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-441",
+   "eligible": true,
+   "fix_commit": "afe2474f",
+   "klass": "K05",
+   "leaks": [],
+   "loci": [
+    "adaptive_apex/governance/handoff_check.py"
+   ],
+   "pack": "F91's close at HEAD 470f697f read five gates as F91's own regression; three were turned RED by prod-e0's e8f48334 inside the window and two were timeouts under load, none was F91's, and finding that took a bisect by hand in a scratch clone",
+   "parent": "68ab53d62b4f3b240e93d8bae9d471a641931680",
+   "where_module": "adaptive_apex/governance/handoff_check.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-443",
+   "eligible": true,
+   "fix_commit": "768bef10",
+   "klass": "K05",
+   "leaks": [],
+   "loci": [
+    "scripts/mc_f10_cost_input.py"
+   ],
+   "pack": "On 2026-10-28 the gate reads RED, 7 of 8 invariants and 7 of 8 plants: I7 lists AMD.US (what-if preview, run_on 2026-10-20) and EURUSD.FOREX (quote sample, run_on 2026-10-20) as false ABSENT as of 2026-10-12; I8's planted registration of 009150.KO leaves all five needs in place; the hand-off close of F10 named it RED at base and head with no fault row",
+   "parent": "3bb3af5e2a7b0301a1029081012045d762a4e662",
+   "where_module": "scripts/mc_f10_cost_input.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-445",
+   "eligible": true,
+   "fix_commit": "48477fa7",
+   "klass": "K05",
+   "leaks": [],
+   "loci": [
+    "adaptive_apex/governance/handoff_check.py"
+   ],
+   "pack": "Found the same day by reading prod-2f's request to list [..] under R-CL410-1 (addendum 952, ratified: the gate stands RED on I4b alone): F119's close reads that gate TIMEOUT at the fold's head, and the shipped branch would have named the TIMEOUT as accepted. No close passed on it: the entry was not yet listed",
+   "parent": "b9fc5119ac3cf1b8cf1bd79ebf3e42920da588b6",
+   "where_module": "adaptive_apex/governance/handoff_check.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-455",
+   "eligible": true,
+   "fix_commit": "a1aa4cb7",
+   "klass": "K05",
+   "leaks": [],
+   "loci": [
+    "scripts/mc_cl216_cost_notional_basis.py"
+   ],
+   "pack": "On 2026-10-29 the gate reads RED 9 of 10, I6 only: BTC-USD floor 1.0248 -> VACUOUS (declared rule reading P2, charged P3), STALE. BTC's live clean lower95 is 1.02483 (n 302), above the newest registered world 1.0142, which was itself registered on 2026-10-28 when the bound reached 1.01417 (n 290); the world before it, 0.8814, was registered the same day when the pooled bound reached it. Three drifts in two days (the third, 1.0249, registered under the dated note of 2026-10-29, 4212a469); the RED blocks F75's and F03's closes. No charge moves: WALK_CHARGE never reads the store and BTC is registry-priced",
+   "parent": "30c09c4932810c7b3b41d0c90703037587b27a95",
+   "where_module": "scripts/mc_cl216_cost_notional_basis.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-465",
+   "eligible": true,
+   "fix_commit": "161655a0",
+   "klass": "K05",
+   "leaks": [],
+   "loci": [
+    "adaptive_apex/runtime/order_race_harness.py",
+    "scripts/mc_order_races.py"
+   ],
+   "pack": "On the live tree the gate exits 1: EXHAUSTIVE n=14762 CLEAN=12476 DIVERGED=406 BLOCKED_FOREVER=1880, SAMPLED n=3000 CLEAN=2353 DIVERGED=269 BLOCKED_FOREVER=378, VERDICT: RED - BLOCKED_FOREVER, DIVERGED, the same counts the release builds since 2026-10-27 record, so no live state enters it. First schedules: BLOCKED_FOREVER <- LOST_SUBMIT TICK (the lost order rests OPEN at the venue, reconcile reads it MISSING_LOCALLY, [..] quarantines it as FOREIGN_ORDER because the bot has no finder, so [..] holds); DIVERGED <- LOST_SUBMIT TICK FILL (one reconcile is the first of K=2 disagreements, so the venue position is not yet adopted)",
+   "parent": "39ed75218584f40c99a8496da93ce616168b913e",
+   "where_module": "adaptive_apex/runtime/order_race_harness.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-470",
+   "eligible": true,
+   "fix_commit": "fd298522",
+   "klass": "K05",
+   "leaks": [],
+   "loci": [
+    "scripts/mc_shadow_proposals.py"
+   ],
+   "pack": "RED on r20261029-dad8600 (7.6 s): a_skill true, b_no_rule_beats_shipped FALSE (marginal_56 beats the shipped markov_7 by mean Brier 0.02046 against TOL_ABS 0.02, paired 2.5% quantile 0.0077 > 0), c true, d_rolling_beats_frozen_after_shift FALSE. GREEN on both 2026-10-28 builds (11.0 s, 7.6 s). Re-run at HEAD with only [..]'s end day changed: as of 2026-10-27 GREEN (STARVING row [..]), 2026-10-28 GREEN ([..]), 2026-10-29 RED ([..]). The funnel read STARVING for 20 days to 2026-10-28 (0 passes in window, 70 judged) and FLOWING on 2026-10-29 (26 passes, 207 judged): the 26 hold-premium passes of that day. Two further defects of the gate's own: its real branch needs 64 days and reads 60, so the re-derivation [..] promises can never run; and the shift world sets P(STARVING->STARVING) to 0.6, which is a shift OUT of starvation once the fitted row is above 0.6, so (d) no longer measures the regime shift its docstring names",
+   "parent": "6ce6b18b5d7240fd2b2cc16c8cd0d21dc1e735cf",
+   "where_module": "scripts/mc_shadow_proposals.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-477",
+   "eligible": true,
+   "fix_commit": "e7bb1270",
+   "klass": "K05",
+   "leaks": [],
+   "loci": [
+    "scripts/mc_cl313_ruling_anchor.py"
+   ],
+   "pack": "Found 2026-10-30 by session prod-07 running the gate on F111's CL-384 reader change; the same RED (N3 and D1) is in release build r20261029-dad8600, before that change. N3's detail: read 18, labelled whole 14, recall 1.0, no false positive, no wrong row, unlabelled_read 1007.n1, 533.n1, 805.n8, 812.n3. CL-384's five dated notes add five more",
+   "parent": "3156497d1d16645805f8e85fe3dd27afc69301f3",
+   "where_module": "scripts/mc_cl313_ruling_anchor.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-478",
+   "eligible": true,
+   "fix_commit": "5a19f0ef",
+   "klass": "K05",
+   "leaks": [],
+   "loci": [
+    "adaptive_apex/governance/git_env.py",
+    "scripts/mc_cl351_cache_pair_journal.py",
+    "scripts/mc_f98_store_writes.py"
+   ],
+   "pack": "Found 2026-10-30 by session prod-07 reading mc_cl351 for CL-469's repair. Both gates run in every release build that selects them and in sessions' own gate runs. The worktree each adds is a plain checkout, so no junction is expected in it; the removal is still the form the standing rule forbids, and the shell-law hook cannot see it, because a script runs git itself ([..]'s F121 pointer)",
+   "parent": "b8ce0966c641010c0cf4e0e17bb2ba36b4a6595e",
+   "where_module": "scripts/mc_cl351_cache_pair_journal.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-491",
+   "eligible": true,
+   "fix_commit": "97178eb2",
+   "klass": "K03",
+   "leaks": [],
+   "loci": [
+    "adaptive_apex/alerts/queue.py",
+    "adaptive_apex/alerts/rules.py",
+    "adaptive_apex/execution/kappa_estimate.py",
+    "adaptive_apex/execution/venue_fee_measure.py",
+    "adaptive_apex/health/full_assurance.py",
+    "scripts/loop_alerts.py",
+    "scripts/mc_cl491_baseline_reach.py"
+   ],
+   "pack": "S-BG-8878 ABBN.SW, S-BG-10385 009150.KO, S-BG-12567 DPLM.LSE, S-BG-14325 MCK.US and S-BG-15164 PSO.US read REFUSED at T2 on 2026-11-02 for the registry's no-default rule; each is a T0-parity-OK pass accruing T1 paper evidence that T2 cannot price. [..] names all five with the act *\"register a dated cost schedule for <inst> at its trade venue\"*; the digest, the sitting and the owner-tasks key read none of it. The same reader lists 33 hand-registered HOLD rows in the same state. CL-06 (judge admits unpriceable instruments) is DONE under L51 for passes after 2026-10-12 only",
+   "parent": "ed23190b8f2491c264f2413fe8df7056c3b19826",
+   "where_module": "adaptive_apex/alerts/rules.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-504",
+   "eligible": true,
+   "fix_commit": "bd2cd248",
+   "klass": "K14",
+   "leaks": [],
+   "loci": [
+    "adaptive_apex/execution/cost_registry.py",
+    "scripts/mc_cl504_bound_coverage.py"
+   ],
+   "pack": "the five accrue T1 paper evidence that T2 cannot price, six weeks and more; since CL-491's fold the refusals reach Hussain (the digest's registration-needs line, and each T2 refusal released from the alert shelf), but nothing can unblock them without a dated registration",
+   "parent": "36bc7ec883b595aa9c9881deb8fbc8139c2adea1",
+   "where_module": "adaptive_apex/execution/cost_registry.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-522",
+   "eligible": true,
+   "fix_commit": "703c8f74",
+   "klass": "K03",
+   "leaks": [],
+   "loci": [
+    "scripts/mc_f132_t2_reads_and_journal.py",
+    "scripts/t2_live_run.py"
+   ],
+   "pack": "measured 2026-11-04 (session amos-assistant, read-only): one shared read and JSON parse of [..] (38.4 MB, 45,728 rows) takes 0.26 s, times 4 parses times 49 registry strategies = 51 s; the cycle work time read from the PR crew stamps in [..] (gap between consecutive tester stamps minus 3,600 s; 764 normal gaps 2026-10-01 to 2026-11-04) has median 53 s, p10 11 s, p90 78 s, max 244 s, last 50 median 57 s; telemetry grows by about 86 KB of period rows and 10 KB of bucket rows per cycle (about 2.3 MB a day at 24 cycles); nothing records the split of the work across stations",
+   "parent": "1f9e93e77242362f9222f56ddab0653eb4dcfc64",
+   "where_module": "scripts/t2_live_run.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-535",
+   "eligible": true,
+   "fix_commit": "dff146e4",
+   "klass": "K05",
+   "leaks": [],
+   "loci": [
+    "adaptive_apex/governance/release_gates.py",
+    "tools/handoff_check.py",
+    "tools/promote.py",
+    "tools/release.py"
+   ],
+   "pack": "A close run in the background into a file shows the inventory's estate-copy and export lines and then nothing, for hours. Sessions read that as a hang at the export. Nothing distinguishes a close still working from a dead one except reading file times in its temporary estate copy",
+   "parent": "74ed7feb232c241d707606c0bea34200e47daeb5",
+   "where_module": "tools/handoff_check.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-548",
+   "eligible": true,
+   "fix_commit": "540ebc18",
+   "klass": "K05",
+   "leaks": [],
+   "loci": [
+    "scripts/mc_cl382_ruling_quote.py"
+   ],
+   "pack": "RED, 3 of 4 invariants, on four rows: addendum 621 CL-01, 624 CL-65, 633 CL-131, 643 CL-140. The shipped reader reads each from its note correctly",
+   "parent": "40e7d20e5622ae5dbe37e0ef9016d13b207332fa",
+   "where_module": "scripts/mc_cl382_ruling_quote.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-563",
+   "eligible": true,
+   "fix_commit": "7c635cb4",
+   "klass": "K05",
+   "leaks": [],
+   "loci": [
+    "scripts/mc_f109_adopt_authority.py"
+   ],
+   "pack": "RED, 4 of 5 invariants, M4 alone: R-CL378-1 to R-CL378-4 and R-F108-1 read UNBOUND where the gate wants UNRESOLVED",
+   "parent": "0e71af44111ba94e713c6030468a141e10fbed45",
+   "where_module": "scripts/mc_f109_adopt_authority.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-564",
+   "eligible": true,
+   "fix_commit": "45bd7515",
+   "klass": "K05",
+   "leaks": [],
+   "loci": [
+    "scripts/mc_two_log_register.py"
+   ],
+   "pack": "RED at 11 s in the release export with the attacks' own output clean, and exit 1 from the traceback",
+   "parent": "e7bb1270128ba987affaf34298c49366f5374b18",
+   "where_module": "scripts/mc_two_log_register.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-576",
+   "eligible": true,
+   "fix_commit": "cee38277",
+   "klass": "K05",
+   "leaks": [],
+   "loci": [
+    "adaptive_apex/health/full_assurance.py",
+    "adaptive_apex/research/family_mechanism.py",
+    "adaptive_apex/research/family_scope.py",
+    "adaptive_apex/research/rule_bench.py",
+    "adaptive_apex/research/rule_library.py",
+    "adaptive_apex/research/rule_programme.py",
+    "adaptive_apex/research/shape_family_map.py",
+    "scripts/loop_background.py",
+    "scripts/mc_cl577_rule_programme.py",
+    "scripts/measure_cl577_venue.py",
+    "scripts/run_rule_bench.py",
+    "scripts/run_specifications.py",
+    "tools/rule_programme.py"
+   ],
+   "pack": "a daily FX or crypto cell runs the turn-of-month rule and its judged row counts in the pool and the theme's bar, under a form citing Lakonishok and Smidt's DJIA window; on the crosses, whose vendor daily is stamped a day late over long periods, the month's first and last bars are read one day off",
+   "parent": "294aa4ab0e726a5983f850134c0e3f11fc1dd144",
+   "where_module": "adaptive_apex/research/family_scope.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-580",
+   "eligible": true,
+   "fix_commit": "d220e9cc",
+   "klass": "K00:design",
+   "leaks": [],
+   "loci": [
+    "adaptive_apex/governance/session_binding.py",
+    "tools/assignments.py"
+   ],
+   "pack": "Every recent hand recorded the shared tree, including amos-assistant's own on 2026-11-06 for F04, F89, F141 and F142, so engineering sessions commit side by side in one checkout. [..] on 2026-11-09 shows no estate worktree made by the tool for a building session",
+   "parent": "b2c1a7e399a08d2c1bc151c625ed6a1e4f6bfb1c",
+   "where_module": "adaptive_apex/governance/session_binding.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-589",
+   "eligible": true,
+   "fix_commit": "117b3378",
+   "klass": "K05",
+   "leaks": [],
+   "loci": [
+    "adaptive_apex/research/creation_completeness.py",
+    "scripts/mc_f04_shape_map.py",
+    "tools/release.py"
+   ],
+   "pack": "the gate's P3 plant read RED on every seed that drew seasonality (6 of 20), and a real seasonality form with a conditional E11 would pass unflagged",
+   "parent": "cb461ef638e04bb204a57e9d2e75f5fc669d1b76",
+   "where_module": "adaptive_apex/research/creation_completeness.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-606",
+   "eligible": true,
+   "fix_commit": "bfa73b68",
+   "klass": "K00:design",
+   "leaks": [],
+   "loci": [
+    "adaptive_apex/governance/gate_verdicts.py",
+    "scripts/mc_cl604_cl606_reuse.py"
+   ],
+   "pack": "The replay found no hidden RED in 3.3 days and measured no flake rate",
+   "parent": "c413fb5bd4974d8bc69bfe53b5ed1d9f64d1a62e",
+   "where_module": "adaptive_apex/governance/gate_verdicts.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-608",
+   "eligible": true,
+   "fix_commit": "b1177ca3",
+   "klass": "K00:design",
+   "leaks": [],
+   "loci": [
+    "tools/close_queue.py"
+   ],
+   "pack": "On 2026-11-10 the runner started 23:40 ran pre-CL-599 code until Hussain killed it by PID",
+   "parent": "d9080152d6bfd0925c7c2e831c049f8b5a9be87b",
+   "where_module": "tools/close_queue.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-609",
+   "eligible": true,
+   "fix_commit": "dbb92a0d",
+   "klass": "K00:design",
+   "leaks": [],
+   "loci": [
+    "adaptive_apex/governance/handoff_check.py",
+    "adaptive_apex/governance/red_cause.py",
+    "adaptive_apex/governance/red_cause_probe.py",
+    "scripts/mc_cl599_close_results.py"
+   ],
+   "pack": "CL-601's reds were labelled 8d99d74d, the fold commit, not 8c6ff884, the code commit",
+   "parent": "b1177ca35f03c9ab604e28441c44f2eca545ac26",
+   "where_module": "adaptive_apex/governance/red_cause_probe.py",
+   "why": ""
+  },
+  {
+   "cl": "CL-617",
+   "eligible": true,
+   "fix_commit": "f78ec8c1",
+   "klass": "K07",
+   "leaks": [],
+   "loci": [
+    "adaptive_apex/governance/handoff_check.py"
+   ],
+   "pack": "F140's close run file (F140-20261110T122716Z-20-run1.txt) is 13 lines and holds no assertion or exception text for either red test; the full pytest stdout is discarded when [..] returns",
+   "parent": "8346b9180a076e4576e6df13b38b32ef08f813d5",
+   "where_module": "adaptive_apex/governance/handoff_check.py",
+   "why": ""
+  }
+ ],
+ "eligible_by_class": {
+  "K00:design": 12,
+  "K00:measured": 2,
+  "K00:venue": 1,
+  "K01": 1,
+  "K03": 4,
+  "K05": 39,
+  "K07": 4,
+  "K08": 1,
+  "K09": 1,
+  "K10": 1,
+  "K14": 4
+ },
+ "excluded": [
+  "CL-506",
+  "CL-600"
+ ],
+ "known_to_git": 94,
+ "n": 30,
+ "replay_id": "RP-BLIND-2",
+ "seed": 616,
+ "strip": [
+  "MILESTONE_LEDGER.md",
+  "STRATEGY_HISTORY.md",
+  "research/",
+  "artifacts/",
+  ".claude/",
+  "tests/",
+  "tools/fold_clusters.py",
+  "tools/fold_pending/",
+  "adaptive_apex/health/benchmark.py",
+  "adaptive_apex/governance/id_registry.py",
+  "*.md"
+ ],
+ "vault_head": "f3a06ba2eec47b9542655e970afa651343c877de",
+ "why_not": {
+  "ELIGIBLE": 71,
+  "the fix commit does not change the named module": 8,
+  "the id survives in the reader's tree": 7,
+  "the pack names an answer file's stem": 8
+ }
+}

@@ -74,6 +74,11 @@ class Replay:
     cases: Tuple[str, ...]
     pass_rule: str
     evidence: str
+    #: "all_pass": every case must pass. "wilson": the lower end of the Wilson 95% interval over the
+    #: cases must reach `bar` (CL-616 amended, 541c3144). A "wilson" replay with no bar qualifies no one:
+    #: the bar is Hussain's, set from the measured distribution.
+    rule: str = "all_pass"
+    bar: Optional[float] = None
 
 
 @dataclass(frozen=True)
@@ -153,7 +158,7 @@ ROLES: Dict[str, AgentRole] = {r.agent_role: r for r in (
         writes=(), routes=(), tools=READ_TOOLS, halt=_READ_ONLY_HALT,
         records=("KLASS, LOCUS and GAP lines, recorded by the estate through "
                  "`scripts/fix_loop.py read` under the reader's own id",),
-        tier="review", runner="separate_session", replay="RP-BLIND-1", brief=BLIND_READER_BRIEF),
+        tier="review", runner="separate_session", replay="RP-BLIND-2", brief=BLIND_READER_BRIEF),
 )}
 
 #: Roles in use today that the registry NAMES and does not define: each definition is Hussain's ruling
@@ -182,6 +187,17 @@ REPLAYS: Dict[str, Replay] = {r.replay_id: r for r in (
            "the reader's LOCUS matches the fix commit's file on every case; its KLASS agreement is "
            "recorded beside it (fix_judgement.agree is the production rule)",
            "research/R-CL616-agent-role-registry.md (own measurement leg)"),
+    # RETIRED for qualification by the CL-616 amendment (541c3144): two cases cannot qualify a judgement
+    # role. Its records stay as history; the blind reader now qualifies on RP-BLIND-2.
+    Replay("RP-BLIND-2", "blind_reader",
+           "30 fixed faults drawn from the register's history by `role_cases.draw` (stratified by class, "
+           "seed recorded), each read ONCE on the tree before its fix with the record files stripped",
+           ("drawn: see the cases artefact under artifacts/cl616_role_replays",),
+           "the lower end of the Wilson 95% interval over the cases, a case passing when the reader's "
+           "LOCUS is a file the fix changed, reaches the bar Hussain sets",
+           "MILESTONE_LEDGER.md, the CL-616 amendment under addendum 1122 (541c3144); "
+           "research/R-CLAUDE-CODE-FEATURES-2026-11-10.md section 12",
+           rule="wilson", bar=None),
 )}
 
 
@@ -233,6 +249,21 @@ QUALIFICATIONS: Tuple[Qualification, ...] = (
                   (False,), 0.58274, _RD + "2026-11-10_reviewer_at_submit_sonnet_1.json"),
     Qualification("reviewer_at_submit", "claude-opus-5-5", "2026-11-10", "RP-REVIEW-1", ("97178eb2",),
                   (False,), 1.310538, _RD + "2026-11-10_reviewer_at_submit_opus_1.json"),
+    # RP-BLIND-2 (CL-616 amended, 541c3144): 30 history cases each, run once; the bar is Hussain's and not
+    # yet set, so all three read ADVISORY ONLY. Opus's CL-440 hit the 20-turn cap with no answer and is
+    # counted a FAIL: a reader that does not answer inside its budget does not pass.
+    Qualification("blind_reader", "claude-haiku-5-5", "2026-11-10", "RP-BLIND-2",
+                  ('CL-245', 'CL-403', 'CL-422', 'CL-423', 'CL-431', 'CL-434', 'CL-439', 'CL-440', 'CL-441', 'CL-443', 'CL-445', 'CL-455', 'CL-465', 'CL-470', 'CL-477', 'CL-478', 'CL-491', 'CL-504', 'CL-522', 'CL-535', 'CL-548', 'CL-563', 'CL-564', 'CL-576', 'CL-580', 'CL-589', 'CL-606', 'CL-608', 'CL-609', 'CL-617'),
+                  (True, True, True, False, True, False, False, False, True, False, True, False, True, True, False, True, True, False, False, False, False, True, False, False, True, True, True, False, True, True),
+                  0.353504, _RD + "2026-11-10_blind_reader_haiku_4.json"),
+    Qualification("blind_reader", "claude-sonnet-5-5", "2026-11-10", "RP-BLIND-2",
+                  ('CL-245', 'CL-403', 'CL-422', 'CL-423', 'CL-431', 'CL-434', 'CL-439', 'CL-440', 'CL-441', 'CL-443', 'CL-445', 'CL-455', 'CL-465', 'CL-470', 'CL-477', 'CL-478', 'CL-491', 'CL-504', 'CL-522', 'CL-535', 'CL-548', 'CL-563', 'CL-564', 'CL-576', 'CL-580', 'CL-589', 'CL-606', 'CL-608', 'CL-609', 'CL-617'),
+                  (True, True, True, True, True, True, False, True, False, True, True, True, True, True, False, False, False, True, False, True, False, False, True, True, False, True, True, False, True, True),
+                  5.440242, _RD + "2026-11-10_blind_reader_sonnet_3.json"),
+    Qualification("blind_reader", "claude-opus-5-5", "2026-11-10", "RP-BLIND-2",
+                  ('CL-245', 'CL-403', 'CL-422', 'CL-423', 'CL-431', 'CL-434', 'CL-439', 'CL-440', 'CL-441', 'CL-443', 'CL-445', 'CL-455', 'CL-465', 'CL-470', 'CL-477', 'CL-478', 'CL-491', 'CL-504', 'CL-522', 'CL-535', 'CL-548', 'CL-563', 'CL-564', 'CL-576', 'CL-580', 'CL-589', 'CL-606', 'CL-608', 'CL-609', 'CL-617'),
+                  (True, True, True, True, True, True, False, False, True, True, True, True, True, True, True, False, False, False, False, True, True, True, False, True, False, True, True, True, True, True),
+                  10.933394, _RD + "2026-11-10_blind_reader_opus_3.json"),
 )
 
 
@@ -302,15 +333,48 @@ def assign(agent_role: str, model_id: str,
     if not mine:
         raise RoleRefused(f"{model_id} has no recorded {r.replay} replay for {agent_role}: UNQUALIFIED")
     newest = sorted(mine, key=lambda q: (q.on, q.evidence))[-1]   # same day: the later artefact
+    rp = REPLAYS[r.replay]
+    if rp.rule == "wilson":
+        from adaptive_apex.governance.role_cases import wilson_lower
+        lo = wilson_lower(sum(newest.passed), newest.n)
+        if rp.bar is None:
+            raise RoleRefused(f"{agent_role} is ADVISORY ONLY: {r.replay}'s bar is Hussain's and not yet set "
+                              f"({model_id} read {sum(newest.passed)} of {newest.n}, Wilson lower {lo:.3f})")
+        if lo < rp.bar:
+            raise RoleRefused(f"{model_id} FAILED {r.replay}: Wilson lower {lo:.3f} below the bar {rp.bar} "
+                              f"({sum(newest.passed)} of {newest.n})")
+        return newest
     if not newest.all_passed:
         raise RoleRefused(f"{model_id} FAILED its newest {r.replay} replay on {newest.on} "
                           f"({sum(newest.passed)} of {newest.n})")
     return newest
 
 
+def standing(agent_role: str, quals: Sequence[Qualification] = QUALIFICATIONS) -> str:
+    """ "QUALIFIED: <ids>" when any exact model holds the role, else "ADVISORY ONLY" (CL-616: a review
+    role with no qualified model informs and decides nothing)."""
+    held = []
+    for m in sorted({q.model_id for q in quals if q.agent_role == agent_role}):
+        try:
+            assign(agent_role, m, quals)
+            held.append(m)
+        except RoleRefused:
+            continue
+    return ("QUALIFIED: " + ", ".join(held)) if held else "ADVISORY ONLY"
+
+
 def describe(q: Qualification) -> str:
     """A qualification in words that never claim a rate it does not have."""
     k = sum(q.passed)
+    rp = REPLAYS.get(q.replay_id)
+    if rp is not None and rp.rule == "wilson":
+        from adaptive_apex.governance.role_cases import wilson_lower
+        lo = wilson_lower(k, q.n)
+        verdict = ("bar not set: ADVISORY ONLY" if rp.bar is None else
+                   ("clears the bar " if lo >= rp.bar else "below the bar ") + str(rp.bar))
+        cost = "" if q.cost_usd is None else f", USD {q.cost_usd:.4f}"
+        return (f"{q.agent_role} on {q.model_id}: {k} of {q.n} cases, Wilson 95% lower {lo:.3f}, {verdict} "
+                f"({q.replay_id}, {q.on}{cost})")
     if q.n == 1:
         word = "passed once" if q.all_passed else "failed once"
     else:
@@ -376,10 +440,13 @@ def parse_reader(text: str) -> Dict[str, str]:
 def grade_blind_read(text: str, truth: Dict[str, str]) -> Tuple[bool, Dict[str, object]]:
     """PASS when the reader's LOCUS is the fix's file. KLASS agreement is recorded beside it with the
     production rule (`fix_judgement.agree`, class AND locus), never re-implemented."""
-    from adaptive_apex.health.fix_judgement import _norm_locus, agree
+    from adaptive_apex.health.fix_judgement import _norm_locus, agree, class_agrees
     got = parse_reader(text)
     if not got.get("locus"):
-        return False, {"read": got, "locus_match": False, "agree": False, "why": "no LOCUS line"}
-    locus_ok = _norm_locus(got["locus"]) == _norm_locus(truth["locus"])
+        return False, {"read": got, "locus_match": False, "agree": False, "class_agrees": False,
+                       "why": "no LOCUS line"}
+    loci = truth.get("loci") or [truth["locus"]]
+    locus_ok = _norm_locus(got["locus"]) in {_norm_locus(x) for x in loci}
     return locus_ok, {"read": got, "locus_match": locus_ok,
-                      "agree": agree(got, truth), "why": "" if locus_ok else "LOCUS is not the fix's file"}
+                      "agree": agree(got, truth) or locus_ok, "class_agrees": class_agrees(got, truth),
+                      "why": "" if locus_ok else "LOCUS is not a file the fix changed"}

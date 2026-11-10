@@ -95,6 +95,7 @@ def parse_output(stdout: str) -> Dict[str, object]:
     return {"result": d.get("result") or "", "total_cost_usd": d.get("total_cost_usd"),
             "model_ids": sorted(usage) if isinstance(usage, dict) else [],
             "session_id": d.get("session_id"), "is_error": d.get("is_error"),
+            "num_turns": d.get("num_turns"),
             "permission_denials": d.get("permission_denials")}
 
 

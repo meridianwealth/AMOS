@@ -178,7 +178,9 @@ def _drift_root(tmp_path, n_agree, n_disagree):
         ev_a.append({"row": row, "who": "agent", "verb": "diagnosed", "inst": 1, "on": day,
                      "klass": "K06", "locus": "a.jsonl"})
         ev_r.append({"row": row, "who": "reader", "verb": "read", "inst": 1, "on": day,
-                     "klass": "K06" if i < n_agree else "K03", "locus": "a.jsonl",
+                     # CL-618 (RULED 2026-11-10): agreement is on the file, so a
+                     # disagreeing read names another file (was: another class)
+                     "klass": "K06", "locus": "a.jsonl" if i < n_agree else "b.jsonl",
                      "perspective": "store", "reader_id": "r"})
     from test_fix_loop import _w
     _w(h / "fix_loop" / "checker_events.jsonl", ev_c)
@@ -220,3 +222,16 @@ def test_the_drill_audit_reads_the_record_not_the_agents_account(tmp_path):
     fl.agent_event(str(h2), row=ROW, verb="recorded", on="2026-10-01", commit="abc123")
     rs2 = {r.question_id: r for r in fl.checker_step("2026-10-01", str(h2))[0]}
     assert rs2["HC.fixloop.drill"].outcome == "GREEN", rs2["HC.fixloop.drill"].detail
+
+
+def test_cl618_plant_a_read_with_the_right_file_and_another_class_agrees():
+    """CL-618 RULED (b): the file decides agreement; the class is recorded beside it."""
+    d = {"klass": "K00:design", "locus": "adaptive_apex/x.py"}
+    r = {"klass": "K00:measured", "locus": "./adaptive_apex/X.py"}
+    assert fj.agree(d, r) and not fj.class_agrees(d, r)
+
+
+def test_cl618_twin_a_read_naming_another_file_disagrees_whatever_its_class():
+    d = {"klass": "K05", "locus": "adaptive_apex/x.py"}
+    assert not fj.agree(d, {"klass": "K05", "locus": "adaptive_apex/y.py"})
+    assert not fj.agree(d, {"klass": "K05", "locus": ""})

@@ -44,12 +44,14 @@ R24 = {
         "P4: a hand edit to a generated Claude adapter is not named by check",
         "P5: a blind read with no LOCUS line grades PASS",
         "P6: a one-case qualification is described as a rate",
+        "P7: a Wilson replay qualifies with no bar set, or below the bar",
     ],
     "green": [
         "P1: the same exact model with its own role's passing replay is assigned",
         "P2: the shipped read-only role allows exactly Read, Grep, Glob and denies every write tool",
         "P4: a fresh rendering checks clean",
         "P5: a blind read naming the fix's file grades PASS",
+        "P7: 24 of 30 qualifies at a bar of 0.6",
         "R1/R2: every recorded replay re-grades, through the shipped grader, to its stored grade",
     ],
     "same_path": "every plant and twin calls the shipped functions (agent_roles.assign, validate, "
@@ -87,6 +89,11 @@ def regrade(rec: dict) -> list:
             ok = AR.grade_figure_check(reply, RR.FIGURE_EXPECTED)[0]
         elif role == "reviewer_at_submit":
             ok = AR.grade_review(reply, ["kappa_estimate"], ["closure", "import"])[0]
+        elif rec.get("replay_id") == "RP-BLIND-2":
+            with open(RR.CASES_FILE, encoding="utf-8") as fh:
+                drawn = {x["cl"]: x for x in json.load(fh)["cases"]}
+            d = drawn[c["case"]]
+            ok = AR.grade_blind_read(reply, {"klass": d["klass"], "locus": d["loci"][0], "loci": d["loci"]})[0]
         else:
             ok = AR.grade_blind_read(reply, RR.BLIND_CASES[c["case"]]["truth"])[0]
         out.append(bool(ok))
@@ -102,9 +109,22 @@ def main(argv=None) -> int:
             fails.append(name)
 
     br = "blind_reader"
-    clause("P1 plant", _refuses(lambda: AR.assign(br, EXACT, quals=())))
-    clause("P1 twin", not _refuses(lambda: AR.assign(br, EXACT, quals=(_q(br, EXACT, (True, True)),))))
+    fc = "figure_checker"                      # an all-pass replay; the blind reader's is Wilson-ruled
+    clause("P1 plant", _refuses(lambda: AR.assign(fc, EXACT, quals=())))
+    clause("P1 twin", not _refuses(lambda: AR.assign(fc, EXACT, quals=(_q(fc, EXACT, (True,)),))))
     clause("P1 other-replay plant", _refuses(lambda: AR.assign(br, EXACT, quals=(_q(br, EXACT, (True,), "RP-FIGURE-1"),))))
+    # P7 (CL-616 amended, 541c3144): a Wilson replay with no bar qualifies no one; with a bar it qualifies
+    # at and only at the bar, through the shipped `assign` and `role_cases.wilson_lower`
+    clause("P7 plant (no bar)", _refuses(lambda: AR.assign(br, EXACT, quals=(_q(br, EXACT, (True,) * 30),))))
+    saved = AR.REPLAYS["RP-BLIND-2"]
+    try:
+        AR.REPLAYS["RP-BLIND-2"] = dataclasses.replace(saved, bar=0.6)
+        clause("P7 twin (24 of 30 at bar 0.6)",
+               not _refuses(lambda: AR.assign(br, EXACT, quals=(_q(br, EXACT, (True,) * 24 + (False,) * 6),))))
+        clause("P7 plant (21 of 30 at bar 0.6)",
+               _refuses(lambda: AR.assign(br, EXACT, quals=(_q(br, EXACT, (True,) * 21 + (False,) * 9),))))
+    finally:
+        AR.REPLAYS["RP-BLIND-2"] = saved
 
     allowed, denied = RA.claude_tools(AR.ROLES["reviewer_at_submit"])
     clause("P2 twin", allowed == ["Read", "Grep", "Glob"]
@@ -131,7 +151,7 @@ def main(argv=None) -> int:
     clause("P5 plant", not AR.grade_blind_read("KLASS: K05\nGAP: g", truth)[0])
     clause("P5 twin", AR.grade_blind_read(f"KLASS: K05\nLOCUS: {truth['locus']}\nGAP: g", truth)[0])
 
-    s = AR.describe(_q(br, EXACT, (True,)))
+    s = AR.describe(_q(fc, EXACT, (True,)))   # all-pass wording; a Wilson record states its bound
     clause("P6", "passed once" in s and "not a rate" in s and "%" not in s, s)
 
     recs = {}
@@ -145,6 +165,8 @@ def main(argv=None) -> int:
               and regrade(rec) == list(q.passed))
         clause(f"R1 {q.agent_role} on {q.model_id}", ok, q.evidence)
     for path, rec in recs.items():
+        if "agent_role" not in rec:            # the drawn-cases record, not a replay
+            continue
         stored = [c["passed"] for c in rec["cases"]]
         clause(f"R2 {path}", regrade(rec) == stored, f"stored {stored}")
 

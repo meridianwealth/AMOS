@@ -1,0 +1,735 @@
+{
+ "agent_role": "blind_reader",
+ "cases": [
+  {
+   "carried_from": "artifacts/cl616_role_replays/2026-11-10_blind_reader_opus_2.json",
+   "case": "CL-245",
+   "commit": "beb0d0fea335c43a02703ed1f626a1f5ddcba630",
+   "cost_usd": 0.251262,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "main()` calls `run_once` as soon as it starts and never first reads the stored `run_on` in `data/health/cost_sensitivity_latest.json` (or the dated `artifacts/counterfactual/<run_on>/summary.json`), so every daemon restart re-runs the full re-judge under the default 2-hour budget, even when the weekly interval since the last recorded run has not passed.",
+     "klass": "K07",
+     "locus": "scripts/cost_sensitivity_weekly.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 4,
+   "passed": true,
+   "reply": "KLASS: K07\nLOCUS: scripts/cost_sensitivity_weekly.py\nGAP: `main()` calls `run_once` as soon as it starts and never first reads the stored `run_on` in `data/health/cost_sensitivity_latest.json` (or the dated `artifacts/counterfactual/<run_on>/summary.json`), so every daemon restart re-runs the full re-judge under the default 2-hour budget, even when the weekly interval since the last recorded run has not passed.",
+   "returncode": 0,
+   "session_id": "32f8c211-9c2d-43da-ab22-0a0680503fc3"
+  },
+  {
+   "carried_from": "artifacts/cl616_role_replays/2026-11-10_blind_reader_opus_2.json",
+   "case": "CL-403",
+   "commit": "d81aee7e7110d3989e14c93240ee51d270e87669",
+   "cost_usd": 0.3890684,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "Ruling 908 makes AutoFX at 3 bps the route for every IBKR buy with no explicit order, but the account record's `autofx_classes=(\"equity\",)` makes `leg()` charge FX-cross and metal buys the max(USD 2.00, 0.20 bps) explicit order, a carve-out no ruling covers and that no stated gap reports.",
+     "klass": "K05 TWO-OWNERS-DISAGREE",
+     "locus": "adaptive_apex/execution/account_conversion.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 7,
+   "passed": true,
+   "reply": "I read `adaptive_apex/execution/account_conversion.py` and checked who reads `autofx_classes`. The only reader is `leg()` at line 272. Because the IBKR account record limits AutoFX to equity (line 143), any buy of an FX cross or a metal falls through to the explicit-order price. That price is max(USD 2.00, 0.20 bps). Ruling 908 says every buy goes through AutoFX at 3 bps with no explicit order. The explicit leg also reports no stated gap, because the IBKR record's `explicit_gap` is empty.\n\nKLASS: K05 TWO-OWNERS-DISAGREE\nLOCUS: adaptive_apex/execution/account_conversion.py\nGAP: Ruling 908 makes AutoFX at 3 bps the route for every IBKR buy with no explicit order, but the account record's `autofx_classes=(\"equity\",)` makes `leg()` charge FX-cross and metal buys the max(USD 2.00, 0.20 bps) explicit order, a carve-out no ruling covers and that no stated gap reports.",
+   "returncode": 0,
+   "session_id": "47393598-f485-4888-9b08-6c6bc9008c8c"
+  },
+  {
+   "carried_from": "artifacts/cl616_role_replays/2026-11-10_blind_reader_opus_2.json",
+   "case": "CL-422",
+   "commit": "e8f48334be89a7a44b3976874969d1ac3759899d",
+   "cost_usd": 0.25916340000000004,
+   "detail": {
+    "agree": true,
+    "class_agrees": true,
+    "locus_match": true,
+    "read": {
+     "gap": "compare()` records `new_items` but never checks what those items scored in the candidate, so the 20 that failed never reach `regressions`, `blind_spot` or the `status` decision, and nothing downstream rules on them either.",
+     "klass": "K07",
+     "locus": "adaptive_apex/governance/suite_compare.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 5,
+   "passed": true,
+   "reply": "KLASS: K07\nLOCUS: adaptive_apex/governance/suite_compare.py\nGAP: `compare()` records `new_items` but never checks what those items scored in the candidate, so the 20 that failed never reach `regressions`, `blind_spot` or the `status` decision, and nothing downstream rules on them either.",
+   "returncode": 0,
+   "session_id": "8ae0ff0d-d672-4ba4-b741-ae1d07d183a6"
+  },
+  {
+   "carried_from": "artifacts/cl616_role_replays/2026-11-10_blind_reader_opus_2.json",
+   "case": "CL-423",
+   "commit": "b29772d33ff06534d56ec7f49c44fbe7ed14746a",
+   "cost_usd": 0.3811236,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "read_run`/`reading` treat a gate hitting the fixed `TIMEOUT_S = 900` (copied from `tools/r24_run_gates.py`, never checked against these gates) as a FAIL verdict, but nothing records how long each selected gate takes to finish or sets a per-gate time limit from that, so TIMEOUT can't tell a hung gate from a slow healthy one.",
+     "klass": "K00:UNMEASURED-BUDGET",
+     "locus": "adaptive_apex/governance/release_gates.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 8,
+   "passed": true,
+   "reply": "I traced the nine timeouts to the release gate runner. It kills every gate at a fixed 900 s limit copied from another tool, and nothing records how long a gate really takes to finish.\n\nKLASS: K00:UNMEASURED-BUDGET\nLOCUS: adaptive_apex/governance/release_gates.py\nGAP: `read_run`/`reading` treat a gate hitting the fixed `TIMEOUT_S = 900` (copied from `tools/r24_run_gates.py`, never checked against these gates) as a FAIL verdict, but nothing records how long each selected gate takes to finish or sets a per-gate time limit from that, so TIMEOUT can't tell a hung gate from a slow healthy one.",
+   "returncode": 0,
+   "session_id": "0dc0dde6-0dd0-4742-9b58-c75aeac9d2eb"
+  },
+  {
+   "carried_from": "artifacts/cl616_role_replays/2026-11-10_blind_reader_opus_2.json",
+   "case": "CL-431",
+   "commit": "6ce4028c9f9d1eb758c7102d47e2af44ee0da4fd",
+   "cost_usd": 0.2592776,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "check_addendum` drops any cited hex token that `is_commit_f` does not resolve (`commits = [t for t in toks if is_commit_f(t)]`) without recording it, so a gc-pruned proof commit is never passed to `is_proof` and the addendum passes on its landed commits alone; nothing reports a cited proof that no longer resolves.",
+     "klass": "K15",
+     "locus": "adaptive_apex/governance/handoff_check.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 7,
+   "passed": true,
+   "reply": "KLASS: K15\nLOCUS: adaptive_apex/governance/handoff_check.py\nGAP: `check_addendum` drops any cited hex token that `is_commit_f` does not resolve (`commits = [t for t in toks if is_commit_f(t)]`) without recording it, so a gc-pruned proof commit is never passed to `is_proof` and the addendum passes on its landed commits alone; nothing reports a cited proof that no longer resolves.",
+   "returncode": 0,
+   "session_id": "e755da17-9263-4ff0-8c9a-f5bdc270997d"
+  },
+  {
+   "case": "CL-434",
+   "commit": "09bed2fc8671f7d9b9e2ea00bff8ab2e2aed142d",
+   "cost_usd": 0.25740280000000004,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "Nothing reads the scheduled task's result (LastTaskResult, or whether the last night's run got to the end), so a night the \"AMOS Health Checker Nightly\" task is cut off at its time limit goes unrecorded: no receipt, alert or start-of-run check says the run stopped mid-step.",
+     "klass": "K07",
+     "locus": "scripts/run_health_checker.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 8,
+   "passed": true,
+   "reply": "KLASS: K07\nLOCUS: scripts/run_health_checker.py\nGAP: Nothing reads the scheduled task's result (LastTaskResult, or whether the last night's run got to the end), so a night the \"AMOS Health Checker Nightly\" task is cut off at its time limit goes unrecorded: no receipt, alert or start-of-run check says the run stopped mid-step.",
+   "returncode": 0,
+   "session_id": "2eb3a768-6667-45c2-be9a-b69b44dc896c"
+  },
+  {
+   "case": "CL-439",
+   "commit": "94c962f5fb95025271030dd074717f427a91b2b9",
+   "cost_usd": 0.4064938,
+   "detail": {
+    "agree": false,
+    "class_agrees": false,
+    "locus_match": false,
+    "read": {
+     "gap": "The creation charge in cell_cost reads the ruled per-pair walk decision (`kappa_estimate.WALK_CHARGE`: P3 for BTC-USD and ETH-USD) only inside its Kraken touch-block branch, which BTC-USD and ETH-USD never reach (BTC-USD goes to its registry schedule, ETH-USD to the MATCHED interim), so nothing ever applies the declared P3 decisions to a live charge.",
+     "klass": "K07",
+     "locus": "adaptive_apex/research/cell_cost.py"
+    },
+    "why": "LOCUS is not a file the fix changed"
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 13,
+   "passed": false,
+   "reply": "KLASS: K07\nLOCUS: adaptive_apex/research/cell_cost.py\nGAP: The creation charge in cell_cost reads the ruled per-pair walk decision (`kappa_estimate.WALK_CHARGE`: P3 for BTC-USD and ETH-USD) only inside its Kraken touch-block branch, which BTC-USD and ETH-USD never reach (BTC-USD goes to its registry schedule, ETH-USD to the MATCHED interim), so nothing ever applies the declared P3 decisions to a live charge.",
+   "returncode": 0,
+   "session_id": "da89d977-40eb-4d28-8136-49a3ff7209db"
+  },
+  {
+   "case": "CL-440",
+   "commit": "2d321d64475a9a06db078406a77d8cdcbcea9312",
+   "cost_usd": 0.5898247999999999,
+   "detail": {
+    "agree": false,
+    "class_agrees": false,
+    "locus_match": false,
+    "read": {},
+    "why": "no LOCUS line"
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 21,
+   "passed": false,
+   "reply": "",
+   "returncode": 1,
+   "session_id": "ed353ea0-375d-4ac2-b6be-b8e4507dcd8a"
+  },
+  {
+   "case": "CL-441",
+   "commit": "68ab53d62b4f3b240e93d8bae9d471a641931680",
+   "cost_usd": 0.5064624000000001,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "read_fold_gates` blames the fold for every gate that is GREEN at the fold's base and RED or TIMEOUT at HEAD, even though the base-to-HEAD range also holds other sessions' commits (here prod-e0's e8f48334) and runs that ran out of time under load, and nothing reruns a gate on the fold's own commits alone or reruns a timeout before calling it the fold's own regression.",
+     "klass": "K00:MISATTRIBUTION",
+     "locus": "adaptive_apex/governance/handoff_check.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 14,
+   "passed": true,
+   "reply": "KLASS: K00:MISATTRIBUTION\nLOCUS: adaptive_apex/governance/handoff_check.py\nGAP: `read_fold_gates` blames the fold for every gate that is GREEN at the fold's base and RED or TIMEOUT at HEAD, even though the base-to-HEAD range also holds other sessions' commits (here prod-e0's e8f48334) and runs that ran out of time under load, and nothing reruns a gate on the fold's own commits alone or reruns a timeout before calling it the fold's own regression.",
+   "returncode": 0,
+   "session_id": "c86038a0-0f6c-4b6f-81f1-b00876df4c06"
+  },
+  {
+   "case": "CL-443",
+   "commit": "3bb3af5e2a7b0301a1029081012045d762a4e662",
+   "cost_usd": 0.4396802,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "The gate pins `AS_OF = \"2026-10-12\"` but still reads the live stores (`latest_measurements`, which keeps the newest row and so admits the 2026-10-20 preview and quote rows, plus the current `t2_status.json` and registry), so it judges data made after its fixed date and nothing limits those reads to rows dated on or before `AS_OF`, nor moves the date forward.",
+     "klass": "K04",
+     "locus": "scripts/mc_f10_cost_input.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 10,
+   "passed": true,
+   "reply": "KLASS: K04\nLOCUS: scripts/mc_f10_cost_input.py\nGAP: The gate pins `AS_OF = \"2026-10-12\"` but still reads the live stores (`latest_measurements`, which keeps the newest row and so admits the 2026-10-20 preview and quote rows, plus the current `t2_status.json` and registry), so it judges data made after its fixed date and nothing limits those reads to rows dated on or before `AS_OF`, nor moves the date forward.",
+   "returncode": 0,
+   "session_id": "240a453c-7edd-44ed-95d3-f8c147793775"
+  },
+  {
+   "case": "CL-445",
+   "commit": "b9fc5119ac3cf1b8cf1bd79ebf3e42920da588b6",
+   "cost_usd": 0.2827694,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "read_fold_gates` accepts any FAILING head verdict (TIMEOUT or ERROR, not just RED) when the gate has a resolved `ACCEPTED_REDS` entry. The ruling only covers the gate standing RED, so the accepted branch needs `h == RED` and should block on TIMEOUT or ERROR.",
+     "klass": "K09",
+     "locus": "adaptive_apex/governance/handoff_check.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 7,
+   "passed": true,
+   "reply": "KLASS: K09\nLOCUS: adaptive_apex/governance/handoff_check.py\nGAP: `read_fold_gates` accepts any FAILING head verdict (TIMEOUT or ERROR, not just RED) when the gate has a resolved `ACCEPTED_REDS` entry. The ruling only covers the gate standing RED, so the accepted branch needs `h == RED` and should block on TIMEOUT or ERROR.",
+   "returncode": 0,
+   "session_id": "7a29743b-1166-42ae-9b95-c1907162353a"
+  },
+  {
+   "case": "CL-455",
+   "commit": "30c09c4932810c7b3b41d0c90703037587b27a95",
+   "cost_usd": 0.3345914,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "per_pair` reads BTC's live, drifting clean lower95 from the kappa store, but tests it against `KAPPAS`, a hand-edited list of registered break worlds that only changes through a dated commit. Each time the bound climbs past the newest world, I6 goes VACUOUS/STALE and turns the gate RED, even though no charge consumes that bound (`WALK_CHARGE` is static and BTC is registry-priced).",
+     "klass": "K04",
+     "locus": "scripts/mc_cl216_cost_notional_basis.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 8,
+   "passed": true,
+   "reply": "KLASS: K04\nLOCUS: scripts/mc_cl216_cost_notional_basis.py\nGAP: `per_pair` reads BTC's live, drifting clean lower95 from the kappa store, but tests it against `KAPPAS`, a hand-edited list of registered break worlds that only changes through a dated commit. Each time the bound climbs past the newest world, I6 goes VACUOUS/STALE and turns the gate RED, even though no charge consumes that bound (`WALK_CHARGE` is static and BTC is registry-priced).",
+   "returncode": 0,
+   "session_id": "05cba701-d289-4bd3-bc24-5c33367ae53a"
+  },
+  {
+   "case": "CL-465",
+   "commit": "39ed75218584f40c99a8496da93ce616168b913e",
+   "cost_usd": 0.22190320000000002,
+   "detail": {
+    "agree": true,
+    "class_agrees": true,
+    "locus_match": true,
+    "read": {
+     "gap": "The gate's `ScriptedVenue` copies the live adapter's surface but has no `find_order_by_client_id`, so the real `LiveBot._resolve_pending_unknown` sees no finder and never runs, and a lost submit can only be quarantined as FOREIGN_ORDER, which the live Kraken adapter would not do.",
+     "klass": "K05",
+     "locus": "adaptive_apex/runtime/order_race_harness.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 6,
+   "passed": true,
+   "reply": "KLASS: K05\nLOCUS: adaptive_apex/runtime/order_race_harness.py\nGAP: The gate's `ScriptedVenue` copies the live adapter's surface but has no `find_order_by_client_id`, so the real `LiveBot._resolve_pending_unknown` sees no finder and never runs, and a lost submit can only be quarantined as FOREIGN_ORDER, which the live Kraken adapter would not do.",
+   "returncode": 0,
+   "session_id": "0598ce22-f4e2-4b96-8be3-0a9d428607fb"
+  },
+  {
+   "case": "CL-470",
+   "commit": "6ce6b18b5d7240fd2b2cc16c8cd0d21dc1e735cf",
+   "cost_usd": 0.2621122,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "The gate takes its as-of day from `dt.date.today()` and fits the synthetic and shift worlds on whatever 60 real days end that day (its real branch needs 64), so a pre-registered verdict changes with the run date. Nothing pins the as-of day or tests whether the fitted matrix is stable, and the absolute `sticky=0.6` is not set relative to the fitted STARVING row.",
+     "klass": "K11",
+     "locus": "scripts/mc_shadow_proposals.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 4,
+   "passed": true,
+   "reply": "KLASS: K11\nLOCUS: scripts/mc_shadow_proposals.py\nGAP: The gate takes its as-of day from `dt.date.today()` and fits the synthetic and shift worlds on whatever 60 real days end that day (its real branch needs 64), so a pre-registered verdict changes with the run date. Nothing pins the as-of day or tests whether the fitted matrix is stable, and the absolute `sticky=0.6` is not set relative to the fitted STARVING row.",
+   "returncode": 0,
+   "session_id": "3d912dd1-15a3-43e9-b893-5581bf5dac77"
+  },
+  {
+   "case": "CL-477",
+   "commit": "3156497d1d16645805f8e85fe3dd27afc69301f3",
+   "cost_usd": 0.26709859999999996,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "N3 checks every note in the growing live `MILESTONE_LEDGER.md` (addenda \u2265500) against a hand-written label file, `artifacts/mc_cl313_ruling_anchor/note_labels.json`, that nobody updates, and it has no cutoff that limits it to the addenda that were labelled, so every new whole-row note (1007.n1, 533.n1, 805.n8, 812.n3, plus CL-384's five) shows up as `unlabelled_read` and turns the gate RED no matter whether the code is right.",
+     "klass": "K04",
+     "locus": "scripts/mc_cl313_ruling_anchor.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 5,
+   "passed": true,
+   "reply": "KLASS: K04\nLOCUS: scripts/mc_cl313_ruling_anchor.py\nGAP: N3 checks every note in the growing live `MILESTONE_LEDGER.md` (addenda \u2265500) against a hand-written label file, `artifacts/mc_cl313_ruling_anchor/note_labels.json`, that nobody updates, and it has no cutoff that limits it to the addenda that were labelled, so every new whole-row note (1007.n1, 533.n1, 805.n8, 812.n3, plus CL-384's five) shows up as `unlabelled_read` and turns the gate RED no matter whether the code is right.",
+   "returncode": 0,
+   "session_id": "af67e85d-ba92-4c47-b9cb-8af2f943d166"
+  },
+  {
+   "case": "CL-478",
+   "commit": "b8ce0966c641010c0cf4e0e17bb2ba36b4a6595e",
+   "cost_usd": 0.23900439999999998,
+   "detail": {
+    "agree": false,
+    "class_agrees": false,
+    "locus_match": false,
+    "read": {
+     "gap": "The standing rule against `git worktree remove` is enforced only by the shell-law hook. The governed worktree module (`adaptive_apex/governance/worktrees.py`) has no remover for scratch trees: its `remove` also unbinds a session on the board, and it has no junction-checked rmtree-and-prune helper that a script can call. So the gates `scripts/mc_cl351_cache_pair_journal.py:143` and `scripts/mc_f98_store_writes.py:98` call `git worktree remove --force` through subprocess, where no check can see it.",
+     "klass": "K09",
+     "locus": "adaptive_apex/governance/worktrees.py"
+    },
+    "why": "LOCUS is not a file the fix changed"
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 6,
+   "passed": false,
+   "reply": "KLASS: K09\nLOCUS: adaptive_apex/governance/worktrees.py\nGAP: The standing rule against `git worktree remove` is enforced only by the shell-law hook. The governed worktree module (`adaptive_apex/governance/worktrees.py`) has no remover for scratch trees: its `remove` also unbinds a session on the board, and it has no junction-checked rmtree-and-prune helper that a script can call. So the gates `scripts/mc_cl351_cache_pair_journal.py:143` and `scripts/mc_f98_store_writes.py:98` call `git worktree remove --force` through subprocess, where no check can see it.",
+   "returncode": 0,
+   "session_id": "5aeddad5-38a1-4f68-860e-970fe38e2136"
+  },
+  {
+   "case": "CL-491",
+   "commit": "ed23190b8f2491c264f2413fe8df7056c3b19826",
+   "cost_usd": 0.3740432,
+   "detail": {
+    "agree": false,
+    "class_agrees": false,
+    "locus_match": false,
+    "read": {
+     "gap": "project()` only reads the closure chain, the work orders and the screening requests. It never calls `research/cell_cost.open_registration_needs`, so the \"register a dated cost schedule\" act for T2-refused instruments (including the five here and the 33 HOLD rows) never becomes an owner task or reaches the digest or the sitting.",
+     "klass": "K07 WRITTEN-NEVER-READ",
+     "locus": "adaptive_apex/reporting/owner_tasks.py"
+    },
+    "why": "LOCUS is not a file the fix changed"
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 12,
+   "passed": false,
+   "reply": "KLASS: K07 WRITTEN-NEVER-READ\nLOCUS: adaptive_apex/reporting/owner_tasks.py\nGAP: `project()` only reads the closure chain, the work orders and the screening requests. It never calls `research/cell_cost.open_registration_needs`, so the \"register a dated cost schedule\" act for T2-refused instruments (including the five here and the 33 HOLD rows) never becomes an owner task or reaches the digest or the sitting.",
+   "returncode": 0,
+   "session_id": "390f6aa6-9a11-4410-8e57-014885d5f434"
+  },
+  {
+   "case": "CL-504",
+   "commit": "36bc7ec883b595aa9c9881deb8fbc8139c2adea1",
+   "cost_usd": 0.35123319999999997,
+   "detail": {
+    "agree": false,
+    "class_agrees": false,
+    "locus_match": false,
+    "read": {
+     "gap": "The only code that reads `open_registration_needs` is the alert/digest path (`alerts/rules.py`), and the venue measurement step (`scripts/ibkr_cost_preview.py`) only runs by hand with `--symbol`, so no standing loop takes the open needs and produces the measured, dated schedule that would register those instruments in `execution/cost_registry`.",
+     "klass": "K03 BUILT-NOT-CALLED",
+     "locus": "scripts/loop_background.py"
+    },
+    "why": "LOCUS is not a file the fix changed"
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 10,
+   "passed": false,
+   "reply": "KLASS: K03 BUILT-NOT-CALLED\nLOCUS: scripts/loop_background.py\nGAP: The only code that reads `open_registration_needs` is the alert/digest path (`alerts/rules.py`), and the venue measurement step (`scripts/ibkr_cost_preview.py`) only runs by hand with `--symbol`, so no standing loop takes the open needs and produces the measured, dated schedule that would register those instruments in `execution/cost_registry`.",
+   "returncode": 0,
+   "session_id": "2638d238-dcf7-4f73-9fa5-45e27b16a1eb"
+  },
+  {
+   "case": "CL-522",
+   "commit": "1f9e93e77242362f9222f56ddab0653eb4dcfc64",
+   "cost_usd": 0.4487486,
+   "detail": {
+    "agree": false,
+    "class_agrees": false,
+    "locus_match": false,
+    "read": {
+     "gap": "The per-strategy loop in `main` reads and JSON-parses the whole `data/tester/t1_state.jsonl` store again for every one of the 49 registry strategies. It does this at line 234 for `eq_rows`/`_windowed`, and `step_paper` reads it again through `t1_paper.py:87`. Nothing loads the store once per cycle and passes the parsed rows down, and nothing records how much cycle time each station takes.",
+     "klass": "K00:REPARSE",
+     "locus": "scripts/t1_paper_run.py"
+    },
+    "why": "LOCUS is not a file the fix changed"
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 15,
+   "passed": false,
+   "reply": "KLASS: K00:REPARSE\nLOCUS: scripts/t1_paper_run.py\nGAP: The per-strategy loop in `main` reads and JSON-parses the whole `data/tester/t1_state.jsonl` store again for every one of the 49 registry strategies. It does this at line 234 for `eq_rows`/`_windowed`, and `step_paper` reads it again through `t1_paper.py:87`. Nothing loads the store once per cycle and passes the parsed rows down, and nothing records how much cycle time each station takes.",
+   "returncode": 0,
+   "session_id": "dbdd7d93-67e9-4842-b8c7-e002e6819292"
+  },
+  {
+   "case": "CL-535",
+   "commit": "74ed7feb232c241d707606c0bea34200e47daeb5",
+   "cost_usd": 0.31262260000000003,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "After the estate-copy and export lines, the close goes on to the history carry, the compared suite and `RG.gate_release` (`tools/release.py:176-214`), and none of these steps writes a progress line or heartbeat to the output, so someone reading the file can't tell a close that is still working from a dead one.",
+     "klass": "K00:no-progress-signal",
+     "locus": "tools/release.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 8,
+   "passed": true,
+   "reply": "KLASS: K00:no-progress-signal\nLOCUS: tools/release.py\nGAP: After the estate-copy and export lines, the close goes on to the history carry, the compared suite and `RG.gate_release` (`tools/release.py:176-214`), and none of these steps writes a progress line or heartbeat to the output, so someone reading the file can't tell a close that is still working from a dead one.",
+   "returncode": 0,
+   "session_id": "a220d48d-b209-4f0b-b4a8-ada5280fae5c"
+  },
+  {
+   "case": "CL-548",
+   "commit": "40e7d20e5622ae5dbe37e0ef9016d13b207332fa",
+   "cost_usd": 0.6421554000000002,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "Invariant Q4 compares the reader's newly retired rows against `RATIFIED_ADDS`, a hand-frozen tuple (CL-02, CL-03, CL-26) that was never re-pointed to add CL-01 (621), CL-65 (624), CL-131 (633) and CL-140 (643), which the shipped reader now correctly reads from their dated notes.",
+     "klass": "K04",
+     "locus": "scripts/mc_cl382_ruling_quote.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 18,
+   "passed": true,
+   "reply": "KLASS: K04\nLOCUS: scripts/mc_cl382_ruling_quote.py\nGAP: Invariant Q4 compares the reader's newly retired rows against `RATIFIED_ADDS`, a hand-frozen tuple (CL-02, CL-03, CL-26) that was never re-pointed to add CL-01 (621), CL-65 (624), CL-131 (633) and CL-140 (643), which the shipped reader now correctly reads from their dated notes.",
+   "returncode": 0,
+   "session_id": "4f84698c-174e-4a51-b1f3-f1211df215f8"
+  },
+  {
+   "case": "CL-563",
+   "commit": "0e71af44111ba94e713c6030468a141e10fbed45",
+   "cost_usd": 0.3740776,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "M4 checks the resolver against a negatives list that was hand-read from the ledger on 2026-10-26 and never updated; the resolver now finds R-CL378-1..4 and R-F108-1 as rulings in the live committed ledger (UNBOUND only because of the dummy release id), and nothing re-checks those ids so the list can follow the ledger.",
+     "klass": "K04",
+     "locus": "scripts/mc_f109_adopt_authority.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 9,
+   "passed": true,
+   "reply": "Still working: I've traced the failing gate to its negatives check.\n\nKLASS: K04\nLOCUS: scripts/mc_f109_adopt_authority.py\nGAP: M4 checks the resolver against a negatives list that was hand-read from the ledger on 2026-10-26 and never updated; the resolver now finds R-CL378-1..4 and R-F108-1 as rulings in the live committed ledger (UNBOUND only because of the dummy release id), and nothing re-checks those ids so the list can follow the ledger.",
+   "returncode": 0,
+   "session_id": "1edf1828-2e9e-4528-920a-2381b31537e6"
+  },
+  {
+   "case": "CL-564",
+   "commit": "e7bb1270128ba987affaf34298c49366f5374b18",
+   "cost_usd": 0.500468,
+   "detail": {
+    "agree": false,
+    "class_agrees": false,
+    "locus_match": false,
+    "read": {
+     "gap": "read_run` treats any non-zero exit as the gate's own RED, so when a traceback after clean attacks exits with code 1, it is recorded as a RED verdict that the gate's own output doesn't support, when it should be read as a harness or tail crash (ERROR).",
+     "klass": "K06",
+     "locus": "adaptive_apex/governance/release_gates.py"
+    },
+    "why": "LOCUS is not a file the fix changed"
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 19,
+   "passed": false,
+   "reply": "KLASS: K06\nLOCUS: adaptive_apex/governance/release_gates.py\nGAP: `read_run` treats any non-zero exit as the gate's own RED, so when a traceback after clean attacks exits with code 1, it is recorded as a RED verdict that the gate's own output doesn't support, when it should be read as a harness or tail crash (ERROR).",
+   "returncode": 0,
+   "session_id": "fef8e7b7-5c3d-466f-8e17-10ea93af7e68"
+  },
+  {
+   "case": "CL-576",
+   "commit": "294aa4ab0e726a5983f850134c0e3f11fc1dd144",
+   "cost_usd": 0.39920659999999997,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "The seasonality scope checks only the bar interval (`DAILY_ONLY_FAMILIES`), never the asset class. So daily FX and crypto cells reach `r_seasonality`, whose stamps it takes as the trading date even though on the crosses they run a day late. Those cells are then judged under an equity-only Lakonishok\u2013Smidt citation, and nothing excludes or adjusts them.",
+     "klass": "K11",
+     "locus": "adaptive_apex/research/family_scope.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 10,
+   "passed": true,
+   "reply": "KLASS: K11\nLOCUS: adaptive_apex/research/family_scope.py\nGAP: The seasonality scope checks only the bar interval (`DAILY_ONLY_FAMILIES`), never the asset class. So daily FX and crypto cells reach `r_seasonality`, whose stamps it takes as the trading date even though on the crosses they run a day late. Those cells are then judged under an equity-only Lakonishok\u2013Smidt citation, and nothing excludes or adjusts them.",
+   "returncode": 0,
+   "session_id": "ec0da5aa-c1c3-4647-be36-8294dd868e59"
+  },
+  {
+   "case": "CL-580",
+   "commit": "b2c1a7e399a08d2c1bc151c625ed6a1e4f6bfb1c",
+   "cost_usd": 0.31689860000000003,
+   "detail": {
+    "agree": false,
+    "class_agrees": false,
+    "locus_match": false,
+    "read": {
+     "gap": "hand()` writes whatever `--tree` it is given, including the shared checkout or no tree at all. It never calls `worktrees.add` and never refuses a non-estate tree for an engineering session, so the worktree tool is never reached when a building session is handed its cluster.",
+     "klass": "K03 BUILT-NOT-CALLED",
+     "locus": "adaptive_apex/governance/assignments.py"
+    },
+    "why": "LOCUS is not a file the fix changed"
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 9,
+   "passed": false,
+   "reply": "KLASS: K03 BUILT-NOT-CALLED\nLOCUS: adaptive_apex/governance/assignments.py\nGAP: `hand()` writes whatever `--tree` it is given, including the shared checkout or no tree at all. It never calls `worktrees.add` and never refuses a non-estate tree for an engineering session, so the worktree tool is never reached when a building session is handed its cluster.",
+   "returncode": 0,
+   "session_id": "5fe70c5b-b613-45b4-9847-958245938813"
+  },
+  {
+   "case": "CL-589",
+   "commit": "cb461ef638e04bb204a57e9d2e75f5fc669d1b76",
+   "cost_usd": 0.35406040000000005,
+   "detail": {
+    "agree": true,
+    "class_agrees": true,
+    "locus_match": true,
+    "read": {
+     "gap": "The `_TIME_OR_TARGET_EXIT` regex, which feeds the CONTRADICTION check, does not recognise seasonality's real E10 wording \"after trading day 3 of the new month\" (`after\\s+(day\\s+)?\\d+` cannot get past \"trading\"). So the P3 plant that brings back \"while entry holds\" is never flagged on seasonality, and a real seasonality form with a conditional E11 passes unflagged.",
+     "klass": "K05",
+     "locus": "adaptive_apex/research/creation_completeness.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 8,
+   "passed": true,
+   "reply": "KLASS: K05\nLOCUS: adaptive_apex/research/creation_completeness.py\nGAP: The `_TIME_OR_TARGET_EXIT` regex, which feeds the CONTRADICTION check, does not recognise seasonality's real E10 wording \"after trading day 3 of the new month\" (`after\\s+(day\\s+)?\\d+` cannot get past \"trading\"). So the P3 plant that brings back \"while entry holds\" is never flagged on seasonality, and a real seasonality form with a conditional E11 passes unflagged.",
+   "returncode": 0,
+   "session_id": "ba171b36-c8e0-4f73-8317-fa35e3d60a4b"
+  },
+  {
+   "case": "CL-606",
+   "commit": "c413fb5bd4974d8bc69bfe53b5ed1d9f64d1a62e",
+   "cost_usd": 0.3708726,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "find_closure` reuses a stored GREEN on any commit with a matching closure digest, but neither it nor any record it reads has a flake rate or a re-run check, so a flaky GREEN gets believed on later commits. The 3.3-day replay only compared against REDs already in the record, so it could not have caught this.",
+     "klass": "K00:UNMEASURED",
+     "locus": "adaptive_apex/governance/gate_verdicts.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 9,
+   "passed": true,
+   "reply": "KLASS: K00:UNMEASURED\nLOCUS: adaptive_apex/governance/gate_verdicts.py\nGAP: `find_closure` reuses a stored GREEN on any commit with a matching closure digest, but neither it nor any record it reads has a flake rate or a re-run check, so a flaky GREEN gets believed on later commits. The 3.3-day replay only compared against REDs already in the record, so it could not have caught this.",
+   "returncode": 0,
+   "session_id": "d5475f41-9d7c-4230-b63e-3b70a9303af1"
+  },
+  {
+   "case": "CL-608",
+   "commit": "d9080152d6bfd0925c7c2e831c049f8b5a9be87b",
+   "cost_usd": 0.4603812000000001,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "The close-queue runner records no fingerprint of its own code when it starts, and nothing that reads its state checks one. `ensure_runner` only asks whether the runner lock is held, and `run_runner` keeps polling `CQ.tick` with no check of its code against what is on disk, so a runner started before CL-599's change landed keeps running the old code until someone kills it by hand.",
+     "klass": "K13 DAEMON-RUNS-OLD-CODE",
+     "locus": "tools/close_queue.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 12,
+   "passed": true,
+   "reply": "KLASS: K13 DAEMON-RUNS-OLD-CODE\nLOCUS: tools/close_queue.py\nGAP: The close-queue runner records no fingerprint of its own code when it starts, and nothing that reads its state checks one. `ensure_runner` only asks whether the runner lock is held, and `run_runner` keeps polling `CQ.tick` with no check of its code against what is on disk, so a runner started before CL-599's change landed keeps running the old code until someone kills it by hand.",
+   "returncode": 0,
+   "session_id": "6cf55fe3-d108-450a-a57a-e00cb52872d4"
+  },
+  {
+   "case": "CL-609",
+   "commit": "b1177ca35f03c9ab604e28441c44f2eca545ac26",
+   "cost_usd": 0.4223392,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "verify()` labels the close's reds with `head_commit(repo)`, which is HEAD when the close runs and so the ledger fold commit, when it should label them with the newest commit that changed code the red tests select; `assignments._brief` and `red_cause_probe.close_causes` then read that later fold commit as the commit the reds came from.",
+     "klass": "K11",
+     "locus": "adaptive_apex/governance/handoff_check.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 10,
+   "passed": true,
+   "reply": "KLASS: K11\nLOCUS: adaptive_apex/governance/handoff_check.py\nGAP: `verify()` labels the close's reds with `head_commit(repo)`, which is HEAD when the close runs and so the ledger fold commit, when it should label them with the newest commit that changed code the red tests select; `assignments._brief` and `red_cause_probe.close_causes` then read that later fold commit as the commit the reds came from.",
+   "returncode": 0,
+   "session_id": "c85a7563-6fde-40c7-b5bf-2f3841c386a3"
+  },
+  {
+   "case": "CL-617",
+   "commit": "8346b9180a076e4576e6df13b38b32ef08f813d5",
+   "cost_usd": 0.2590486,
+   "detail": {
+    "agree": true,
+    "class_agrees": false,
+    "locus_match": true,
+    "read": {
+     "gap": "run_pytest` captures pytest's full stdout and stderr but keeps only the summary line and the FAILED/ERROR node ids, so the assertion and exception text for each red is never written to the close run file and is thrown away when the function returns.",
+     "klass": "K00:DISCARDED",
+     "locus": "adaptive_apex/governance/handoff_check.py"
+    },
+    "why": ""
+   },
+   "model_ids": [
+    "claude-opus-5-5"
+   ],
+   "num_turns": 6,
+   "passed": true,
+   "reply": "KLASS: K00:DISCARDED\nLOCUS: adaptive_apex/governance/handoff_check.py\nGAP: `run_pytest` captures pytest's full stdout and stderr but keeps only the summary line and the FAILED/ERROR node ids, so the assertion and exception text for each red is never written to the close run file and is thrown away when the function returns.",
+   "returncode": 0,
+   "session_id": "23961198-cd19-4567-b409-2d866dd1b3aa"
+  }
+ ],
+ "cost_usd": 10.933394,
+ "model_ids": [
+  "claude-opus-5-5"
+ ],
+ "model_requested": "opus",
+ "on": "2026-11-10",
+ "pilot": false,
+ "replay_id": "RP-BLIND-2",
+ "stopped": null
+}

@@ -66,7 +66,8 @@ def test_plant_an_unqualified_model_is_refused():
 
 
 def test_twin_a_qualified_exact_model_is_assigned():
-    q = AR.assign("blind_reader", EXACT, quals=(_qual(),))
+    # an all-pass replay (the figure checker's); the blind reader's is Wilson-ruled since CL-616's amendment
+    q = AR.assign("figure_checker", EXACT, quals=(_qual("figure_checker"),))
     assert q.model_id == EXACT
 
 
@@ -76,9 +77,9 @@ def test_plant_an_alias_is_refused_even_with_a_pass_recorded_under_it():
 
 
 def test_the_newest_replay_governs_so_a_later_fail_withdraws_a_pass():
-    quals = (_qual(on="2026-11-10"), _qual(on="2026-11-11", passed=(True, False)))
+    quals = (_qual("figure_checker", on="2026-11-10"), _qual("figure_checker", on="2026-11-11", passed=(True, False)))
     with pytest.raises(AR.RoleRefused, match="FAILED its newest"):
-        AR.assign("blind_reader", EXACT, quals=quals)
+        AR.assign("figure_checker", EXACT, quals=quals)
 
 
 def test_a_pass_on_another_roles_replay_does_not_qualify():
@@ -87,9 +88,9 @@ def test_a_pass_on_another_roles_replay_does_not_qualify():
 
 
 def test_plant_one_replay_is_never_described_as_a_rate():
-    s = AR.describe(_qual(passed=(True,)))
+    s = AR.describe(_qual("figure_checker", passed=(True,)))   # an all-pass replay
     assert "passed once" in s and "not a rate" in s and "%" not in s
-    s2 = AR.describe(_qual(passed=(True, False)))
+    s2 = AR.describe(_qual("figure_checker", passed=(True, False)))
     assert "1 of 2" in s2 and "NOT qualified" in s2
 
 
@@ -125,7 +126,7 @@ def test_blind_grader_reads_locus_and_records_the_production_agreement():
     ok, d = AR.grade_blind_read("KLASS: K05\nLOCUS: adaptive_apex/execution/kappa_estimate.py\nGAP: x", truth)
     assert ok and d["agree"]
     ok, d = AR.grade_blind_read("KLASS: K03\nLOCUS: `adaptive_apex\\execution\\kappa_estimate.py`\nGAP: x", truth)
-    assert ok and not d["agree"]                 # the right file, another class: recorded, not hidden
+    assert ok and d["agree"] and not d["class_agrees"]   # CL-618 (b): the file agrees; the class is recorded
     ok, d = AR.grade_blind_read("KLASS: K05\nGAP: x", truth)
     assert not ok and d["why"] == "no LOCUS line"
 
@@ -180,7 +181,7 @@ def test_an_unqualified_role_renders_inherit_and_says_unqualified():
 
 
 def test_a_qualified_role_renders_its_exact_model():
-    text = RA.render_claude(AR.ROLES["blind_reader"], "d", quals=(_qual(),))
+    text = RA.render_claude(AR.ROLES["figure_checker"], "d", quals=(_qual("figure_checker"),))
     assert f"model: {EXACT}" in text and f"QUALIFIED {EXACT}" in text
 
 
@@ -257,10 +258,14 @@ def test_every_recorded_qualification_matches_its_artefact_and_regrades():
 
 def test_the_recorded_state_of_each_role_on_2026_11_10():
     assert AR.assign("figure_checker", "claude-haiku-5-5").model_id == "claude-haiku-5-5"
-    assert AR.assign("blind_reader", "claude-sonnet-5-5").model_id == "claude-sonnet-5-5"
-    for m in ("claude-haiku-5-5", "claude-opus-5-5"):
-        with pytest.raises(AR.RoleRefused, match="FAILED"):
+    # CL-616 amended (541c3144): the blind reader qualifies on RP-BLIND-2 only, so the 2-case passes of
+    # RP-BLIND-1 qualify no one and the role reads ADVISORY ONLY until a model clears Hussain's bar
+    for m in ("claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"):
+        with pytest.raises(AR.RoleRefused):
             AR.assign("blind_reader", m)
+    assert AR.standing("blind_reader") == "ADVISORY ONLY"
+    assert AR.standing("reviewer_at_submit") == "ADVISORY ONLY"
+    assert AR.standing("figure_checker") == "QUALIFIED: claude-haiku-5-5"
     for m in ("claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"):
         with pytest.raises(AR.RoleRefused, match="FAILED"):
             AR.assign("reviewer_at_submit", m)
@@ -291,3 +296,35 @@ def test_cli_render_then_check_and_refuse_claude_dir(tmp_path, capsys):
     assert cli.main(["check", "--vendor", "codex", "--out", str(tmp_path)]) == 0
     assert cli.main(["render", "--vendor", "claude", "--out", str(tmp_path / ".claude" / "agents")]) == 1
     assert "Hussain's act" in capsys.readouterr().out
+
+
+# --- CL-616 amended: Wilson qualification on history cases --------------------------------------
+
+def _wq(k, n=30, model=EXACT):
+    return _qual("blind_reader", model=model, passed=tuple([True] * k + [False] * (n - k)))
+
+
+def test_plant_a_wilson_replay_with_no_bar_qualifies_no_one():
+    with pytest.raises(AR.RoleRefused, match="ADVISORY ONLY"):
+        AR.assign("blind_reader", EXACT, quals=(_wq(30),))
+
+
+def test_twin_a_wilson_replay_qualifies_at_and_only_at_the_bar(monkeypatch):
+    from adaptive_apex.governance.role_cases import wilson_lower
+    rp = dataclasses.replace(AR.REPLAYS["RP-BLIND-2"], bar=0.6)
+    monkeypatch.setitem(AR.REPLAYS, "RP-BLIND-2", rp)
+    assert wilson_lower(24, 30) >= 0.6 > wilson_lower(21, 30)
+    assert AR.assign("blind_reader", EXACT, quals=(_wq(24),)).model_id == EXACT
+    with pytest.raises(AR.RoleRefused, match="below the bar"):
+        AR.assign("blind_reader", EXACT, quals=(_wq(21),))
+
+
+def test_the_retired_two_case_replay_no_longer_qualifies_the_blind_reader():
+    old = _qual("blind_reader", passed=(True, True), replay="RP-BLIND-1")
+    with pytest.raises(AR.RoleRefused, match="UNQUALIFIED"):
+        AR.assign("blind_reader", EXACT, quals=(old,))
+
+
+def test_a_wilson_record_is_described_by_its_bound_and_the_bar_never_as_not_qualified():
+    s = AR.describe(_wq(20))
+    assert "20 of 30" in s and "Wilson 95% lower 0.488" in s and "ADVISORY ONLY" in s and "NOT qualified" not in s
