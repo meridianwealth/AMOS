@@ -321,7 +321,7 @@ CLUSTERS = (
                   "than the family's average; and experiment E1 was never "
                   "run, where the pooled fit wins and today's cited defaults "
                   "come LAST",
-        rows=("45", "51", "326", "361", "362", "559", "584"),
+        rows=("45", "51", "326", "361", "362", "559"),
         founded_on=("45", "51"),
         files=("adaptive_apex/research/spec_ensemble.py",
                "amos_creation_loop_v21.yaml"),
@@ -1747,6 +1747,15 @@ CLUSTERS = (
         files=("adaptive_apex/governance/citation_check.py",),
         tier=1,
         note="split from F45 on 2026-11-10: Hussain gave CL-603 alone to prod-8a on his word yes; every close selecting test_f45_citation_artifacts_path fails until it lands",
+    ),
+    Cluster(
+        key="F147-NR7-SINGLE-VARIANT",
+        mechanism="`research/station_doors.py` calls the ensemble with no `omitted` reasons, so a family with a one-point grid (nr7_close, admitted under CL-577) raises EnsembleMisuse in the creation station",
+        rows=("584",),
+        founded_on=("584",),
+        files=("adaptive_apex/research/station_doors.py", "scripts/run_specifications.py"),
+        tier=1,
+        note="split from F12 on 2026-11-10: Hussain gave CL-584 alone to prod-3c on his word yes; a release carrying cee38277 makes the live station raise on nr7_close cells",
     ),
 )
 
