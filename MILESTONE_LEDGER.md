@@ -96483,6 +96483,8 @@ FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/gate_closur
 
 *Next in the same sitting (amos-assistant):* Hussain asked whether the stated gap — a lucky GREEN reused — is caught by the nightly; the answer given, from `release_gates._record_writer` ("these runs never READ the record"): the nightly promotion re-runs every gate it selects on its own bytes, so a reused lucky pass is re-tested within a day, and a gate that flakes GREEN again is caught by no single run. He then answered *"yes"*: R-CL592-1 (a gate whose text reads the clock or names a live store carries the run date in its reuse key) reads RATIFIED from 2026-11-10. No code change.
 
+*Third answer of the sitting (amos-assistant relaying):* R-CL592-2 is RATIFIED from 2026-11-10 — Hussain, *"yes"*. Only a RED is read back as already failing, only from the base side, only on the same base commit and closure key; a TIMEOUT or ERROR is load and re-runs (`gate_verdicts.FAILING_BASE_READ` reverts it). R-CL592-3 follows. No code change.
+
 ## Addendum 1104 — F145 CL-593 BUILT and FOLDED: no test or gate starts a real `claude -p`. The alerts loop's `cycle` takes live plants only when the daemon asks for them, and every real run passes one door that refuses inside a test process (session adaptive-apex-oneclick-prod-8a; 2026-11-09)
 
 **Asked for.** Hussain said *"yes"* to CL-593 going to this session. amos-assistant split it out of F22 into F145-ALERT-TESTS-LIVE-PLANTS at 82eacc6e and asked for live plants to be opt-in, proved by an in-process probe, not a shim log.
