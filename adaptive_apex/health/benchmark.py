@@ -1629,6 +1629,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-601": "K00:design",
     # a second owner of the row date blinded the gate's date plant
     "CL-602": "K00:design",
+    # a resolve()-based containment check misreads a junctioned folder as
+    # outside the tree
+    "CL-603": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
