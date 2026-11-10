@@ -1045,8 +1045,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "f7e938abfb4218e498b490e14bc4b5412bfcc9f2"~~   # its pin, struck 2026-11-10 by the F140 / CL-607 fold below
 #: ~~UNFOLDED_CL_BASELINE = 89~~   # 2026-11-10 by the F140 / CL-607 fold (prod-6c, ledger addendum 1117; left since the pin: CL-607; arrived: none) MEASURED with tools/ratchet_pin.py at vault 9aa0126
 #: ~~UNFOLDED_CL_VAULT = "9aa012625278ae592fdcc4bb1e387c18274c89ff"~~   # its pin, struck 2026-11-10 by the F119 / CL-594 + CL-605 fold below
-UNFOLDED_CL_BASELINE = 87   # 2026-11-10 by the F119 / CL-594 + CL-605 fold (prod-8a, ledger addendum 1118; left since the pin: CL-594, CL-605; arrived: none) MEASURED with tools/ratchet_pin.py at vault e1ae76a
-UNFOLDED_CL_VAULT = "e1ae76a8ff6efdbeb7f8665ec7ea057cbdf7e7cd"
+#: ~~UNFOLDED_CL_BASELINE = 87~~   # 2026-11-10 by the F119 / CL-594 + CL-605 fold (prod-8a, ledger addendum 1118; left since the pin: CL-594, CL-605; arrived: none) MEASURED with tools/ratchet_pin.py at vault e1ae76a
+#: ~~UNFOLDED_CL_VAULT = "e1ae76a8ff6efdbeb7f8665ec7ea057cbdf7e7cd"~~   # its pin, struck 2026-11-10 by the F140 / CL-617 fold below
+UNFOLDED_CL_BASELINE = 91   # 2026-11-10 by the F140 / CL-617 fold (prod-6c, ledger addendum 1120; left since the pin: CL-617; arrived: CL-613, CL-614, CL-615, CL-616, CL-617) MEASURED with tools/ratchet_pin.py at vault 2e0f7bf
+UNFOLDED_CL_VAULT = "2e0f7bf59b58ff9c66d16a972b325f4c58027547"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1512,6 +1514,7 @@ FOLDED_CL_IDS = frozenset({
     "611",    # FOLDED_DONE (no register row) - the ruled one-time re-run of a close failed on others' reds (F140, addendum 1112)
     "604",    # FOLDED_DONE (no register row) - no gate GREEN crosses a day, RULED R-CL604-1 (F140, addendum 1115)
     "607",    # FOLDED_DONE (no register row) - closes keep every selected gate, RULED R-CL607-1, no code (F140, addendum 1117)
+    "617",    # FOLDED_DONE (no register row) - a close keeps each red's reason beside its node in the run file (F140, addendum 1120)
     "603",    # FOLDED_DONE (no register row) - citation containment is lexical, so a junctioned artifacts/ file resolves (F146, addendum 1111)
     "594",    # FOLDED_DONE (no register row) - every session branch has an exit through the one worktree tool (F119, addendum 1118)
     "605",    # FOLDED_DONE (no register row) - one gate runs in an estate copy from a session's tree (F119, addendum 1118)

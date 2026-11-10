@@ -2344,6 +2344,9 @@ CL_DISPOSITION: dict = {
     # F140 (2026-11-10, prod-6c, addendum 1117): CL-607 RULED R-CL607-1, no thinning: the heavy-gate replay is the
     # built and verified work, and the ruling closes the question with no change in code
     "607": FOLDED_DONE,
+    # F140 (2026-11-10, prod-6c, addendum 1120): CL-617 a close keeps each red's reason, pytest's own
+    # "- <reason>", beside its node in the run file (commit f78ec8c1)
+    "617": FOLDED_DONE,
     # F119 (2026-11-10, prod-8a, addendum 1118): CL-594 every session branch has an exit through the one
     # worktree tool (a landed one is cleared, an unlanded one parked, never deleted); CL-605 one gate runs in
     # an estate copy at a snapshot of a session's tree (tools/worktree.py gate; commit b8eacb1c)
