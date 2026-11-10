@@ -1686,6 +1686,8 @@ FAULT_CLASS: Dict[str, str] = {
     # a pre-registered retirement rule fired and the close was not changed to
     # follow it
     "CL-625": "K00:design",
+    # a plant whose drawn effect can fall under the gate's own line
+    "CL-626": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
