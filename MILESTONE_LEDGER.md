@@ -96746,3 +96746,5 @@ LEFTOVERS: none — `LIMIT — the ruling keeps today's behaviour`
 
 RULINGS: CL-607 RULED by Hussain, *"recommendation taken on th thinning question"* (R-CL607-1: closes keep running every selected gate; no thinning); CL-560 RULED by the same words (no thinning); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
+
+*Dated note, 2026-11-10, same day (session amos-assistant): CL-560 RULED by Hussain, "recommendation taken on th thinning question".* The same words that rule CL-607 settle CL-560's open question: the gate set is not thinned. Its relative-import half was built as R-CL591-1. This note states the ruling in the form the register writer reads.
