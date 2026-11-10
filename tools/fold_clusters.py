@@ -1778,7 +1778,7 @@ CLUSTERS = (
     Cluster(
         key="F150-SHARED-FILE-INTEGRITY",
         mechanism="a session's own script can empty or shrink a shared record and nothing stops or snapshots it in time: refuse the strict write-before-read form at the tool call (shell, Write and Edit), and watch the register and ledger for any change with a snapshot per change",
-        rows=("620", "621"),
+        rows=("620", "621", "624"),
         founded_on=("620",),
         files=("adaptive_apex/governance/shell_law.py", "tools/hooks/pre_tool_use.py", "adaptive_apex/governance/register_shape.py"),
         tier=2,

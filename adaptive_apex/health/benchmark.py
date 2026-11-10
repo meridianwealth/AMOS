@@ -1680,6 +1680,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-622": "K00:design",
     # design: the closure selector's tools graph is one folder deep
     "CL-623": "K00:design",
+    # design: a permission-rule path filter is project-relative, so the trap
+    # hook misses scratch files
+    "CL-624": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
