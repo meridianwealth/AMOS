@@ -1508,7 +1508,7 @@ CLUSTERS = (
     Cluster(
         key="F118-RELEASE-GATE-CLEARING",
         mechanism="a release build's gate cannot reach PASS on code alone: gates go stale when a later fold changes what they reach and nothing reruns them, a gate's verdict rests on estate state no record declares, the mc gates run in an export with no repository history, nine gates outrun the per-gate budget, and the suite comparison never grades a failing new item",
-        rows=("421", "422", "423", "424", "425", "432", "436", "441", "444", "445", "449", "450", "461", "468", "469", "470", "471", "474", "477", "478", "515", "526", "535", "542", "543", "547", "548", "549", "550", "551", "562", "563", "564", "565", "567", "579", "585", "586", "587", "589", "590", "596", "597"),
+        rows=("421", "422", "423", "424", "425", "432", "436", "441", "444", "445", "449", "450", "461", "468", "469", "470", "471", "474", "477", "478", "515", "526", "535", "542", "543", "547", "548", "549", "550", "551", "562", "563", "564", "565", "567", "579", "585", "586", "587", "589", "590", "596", "597", "612"),
         founded_on=("421", "422", "423", "424", "425"),
         files=("adaptive_apex/governance/release_gates.py", "adaptive_apex/governance/suite_compare.py", "adaptive_apex/governance/handoff_check.py", "tools/release.py"),
         tier=2,

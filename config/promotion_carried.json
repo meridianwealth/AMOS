@@ -128,7 +128,11 @@
   {
    "node": "tests/test_health_nightly_smoke.py::test_the_real_nightly_runs_clean_in_an_estate_copy",
    "fault": "CL-597"
+  },
+  {
+   "node": "gate:scripts/mc_f06_trial_slots.py",
+   "fault": "CL-612"
   }
  ],
- "seeded": "2026-11-09, F118, session adaptive-apex-oneclick-prod-21: the FIRST promotion's set, each node read failing on promotion attempt 694423ee or in this session's runs at 117b3378, each fault OPEN at seeding. Not carried because fixed: mc_f88 (CL-589), mc_f109 (CL-590), mc_f04 (CL-579), the 11 live-store tests (declared in tests/live_state_tests.json), the citation test (passes at HEAD). Added the same day from the promote dry-run of 328c4d59 (record f0fde98ba4259370): the 10 F132 world tests (CL-595, they fit neither sealed lane), the import-closure test (CL-596, the sealed lane's guard counted as a loop load) and the nightly smoke (CL-597, a timeout under promotion load)."
+ "seeded": "2026-11-09, F118, session adaptive-apex-oneclick-prod-21: the FIRST promotion's set, each node read failing on promotion attempt 694423ee or in this session's runs at 117b3378, each fault OPEN at seeding. Not carried because fixed: mc_f88 (CL-589), mc_f109 (CL-590), mc_f04 (CL-579), the 11 live-store tests (declared in tests/live_state_tests.json), the citation test (passes at HEAD). Added the same day from the promote dry-run of 328c4d59 (record f0fde98ba4259370): the 10 F132 world tests (CL-595, they fit neither sealed lane), the import-closure test (CL-596, the sealed lane's guard counted as a loop load) and the nightly smoke (CL-597, a timeout under promotion load). Added 2026-11-10 from the dry-run of 9bc9a793 (record 653144ef5c9e0495): mc_f06_trial_slots (CL-612, its E twin reuses CL-551's unisolated harness). Not carried: mc_cl554 (F140's, fixed as CL-602), mc_f91 (CL-600, fixed), and five gates that TIMED OUT under overnight load on that run only."
 }

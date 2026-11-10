@@ -1652,6 +1652,8 @@ FAULT_CLASS: Dict[str, str] = {
     # a close that failed only on others' reds waits on its owner to resubmit
     # after the cause clears
     "CL-611": "K00:design",
+    # a twin reusing an unisolated loop harness
+    "CL-612": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
