@@ -2347,6 +2347,10 @@ CL_DISPOSITION: dict = {
     # F140 (2026-11-10, prod-6c, addendum 1120): CL-617 a close keeps each red's reason, pytest's own
     # "- <reason>", beside its node in the run file (commit f78ec8c1)
     "617": FOLDED_DONE,
+    # F147 (2026-11-10, prod-3c, addendum 1119): CL-584 a family whose registered grid has ONE point builds a
+    # station, stated through the ensemble's own `omitted` route, and a pick of a larger grid is still refused
+    # (commit c1e13eb7; R-CL584-1 and R-CL584-2 RATIFIED)
+    "584": FOLDED_DONE,
     # F119 (2026-11-10, prod-8a, addendum 1118): CL-594 every session branch has an exit through the one
     # worktree tool (a landed one is cleared, an unlanded one parked, never deleted); CL-605 one gate runs in
     # an estate copy at a snapshot of a session's tree (tools/worktree.py gate; commit b8eacb1c)
