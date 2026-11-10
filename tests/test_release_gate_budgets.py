@@ -51,7 +51,9 @@ def test_the_nine_named_gates_get_their_declared_budget_and_every_other_gate_the
     # session's loaded measurements; criterion unchanged
     # ~~20~~ -> 21, dated 2026-11-04 (session prod-f7): mc_f66b_scratch_and_sites on the same footing
     # ~~21~~ -> 20, the same day: mc_f100_vault_readers struck, its measurement was of a run that tested nothing
-    assert len(named) == 20
+    # ~~20~~ -> 21, dated 2026-11-10 (session prod-21, F118): mc_uu_finder budgeted under addendum 984's rule
+    # on this session's solo measurement (1160 s); criterion unchanged
+    assert len(named) == 21
     for g in named:
         assert seen[g] == G.GATE_BUDGETS_S[g] == out[g]["budget_s"] > G.TIMEOUT_S
     assert seen[other] == G.TIMEOUT_S == out[other]["budget_s"]

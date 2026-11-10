@@ -141,6 +141,12 @@ WORKERS = 4
 # limit on HEAD 77ae5af5's code in a hermetic estate copy, GREEN (4 seeds, 20 of
 # 20 plants RED, live leg RAN), 2113.5 s, while two of this session's solo gate
 # timings and a peer's hand-off close ran beside it.
+# mc_uu_finder added 2026-11-10 by session prod-21 (F118) under addendum 984's rule: it read
+# TIMEOUT at the 900 s default on the promote dry-runs of 9bc9a793 and 0dd3c2c4; run alone with
+# no limit in a hermetic estate copy of 906ad2af with history carried, GREEN (exit 0), 1160 s.
+# Five other gates that timed out on the same dry-run ran alone well under 900 s (mc_f45 131 s,
+# mc_commit_route 166 s, mc_f48 220 s, mc_s28f_worktree_tool 277 s, mc_cl594_cl605 499 s): their
+# TIMEOUT was load, and they keep the default.
 # mc_cl404_receipt_chain_anchor and mc_cl409_g4_intraday added 2026-10-29 by
 # session prod-07 under addendum 984's rule: each read TIMEOUT at the 900 s
 # default in release build r20261029-dad8600. Run alone, serially, with no
@@ -210,6 +216,7 @@ GATE_BUDGETS_S = {
     "scripts/mc_f56_done_credit.py": 5694,          # measured 1898.0 s, recorded 2026-10-28
     "scripts/mc_f66b_scratch_and_sites.py": 7039,   # measured 2346.2 s, recorded 2026-11-04
     "scripts/mc_hunt_by_shape.py": 5170,            # measured 1723.3 s, recorded 2026-10-28
+    "scripts/mc_uu_finder.py": 3480,                # measured 1160 s, recorded 2026-11-10
 }
 DATE_FLAGS = ("--run-on", "--recorded-on", "--on", "--as-of")
 
