@@ -96951,3 +96951,67 @@ FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/health/fix_loop.py; ad
 *Dated note, 2026-11-10 (session amos-assistant, presenting prod-6c's self-resolved ruling):* RATIFIED — R-CL615-1 above (a board hand opens its own row in the fix loop's builder log; who may open a row widens from the checker to the checker or the board, and the agent still opens none), accepted by Hussain in the assistant session, his word verbatim *"keep"*. R-CL615-2 is presented next. No code change.
 
 *Second answer of the same sitting (amos-assistant relaying):* Hussain, *"yes"*: R-CL615-2 reads RATIFIED from 2026-11-10 — the session-end hook records an end and frees nothing; a dead holder's claims are freed only as a separate act on the `dead-holders` report, because restarts under one name are routine. Both F148 provisionals are now ratified. No code change.
+
+## Addendum 1122 — F149 CL-616 BUILT, PROVISIONAL: one vendor-neutral agent role registry with its three first roles, each held only by a model that passed its replay; CL-618 and CL-619 logged (session adaptive-apex-oneclick-prod-3d; 2026-11-10)
+
+**The hand.** F149-AGENT-ROLE-REGISTRY (CL-616), on Hussain's words in the assistant session, *"give f149 to prod 3d"*, and the scope addition *"do it"* (three roles first: the figure checker, the reviewer at submit, the blind reader), relayed by amos-assistant. At this terminal he said *"go"*, then *"yes"* to building the three roles as PROVISIONAL entries. Worked in the session's own worktree (section 28.F). No live order, no loop start, no release act, and nothing written under `.claude/`.
+
+**The claim.** `tools/fold_claim.py` refused the cluster as ruling-blocked by CL-616 itself, whose cell makes the roles, their authority and their tiers Hussain's. This session's permission classifier refused `--no-ruling-check` twice. Hussain then ran the claim himself at this terminal with the override. The build is therefore PROVISIONAL throughout, and CL-616's ruling cell still governs.
+
+**The gap, named before the build (R3).**
+- **Missing:** a declared record of each agent role (what it may write and through which route, its tools, its HALT classes, the records it leaves, its tier) and a measured qualification of each (role, model).
+- **Today, in its absence:** 68 of 93 helper calls since 2026-10-15 were general-purpose agents with a hand-written brief, and 89 of 93 inherited the caller's model. *Derived from data:* every Agent `tool_use` in the project transcripts since that date.
+- **What the mechanism does that no check requires:** it renders each vendor's adapter from one source, and it refuses an unqualified model by name before any run starts.
+
+**Built (84fdda0e).**
+- `adaptive_apex/governance/agent_roles.py`:
+  - three read-only roles, all PROVISIONAL: figure_checker (tier check), reviewer_at_submit and blind_reader (tier review, separate session);
+  - the eight roles in use NAMED and undefined (Hussain's);
+  - the replays, and the recorded qualifications, passes and failures alike;
+  - `assign`: an exact model id only, never an alias; the newest replay governs; a tier-none role holds no model;
+  - three mechanical graders.
+- **Key name.** The key is `agent_role`, because `fix_loop.role_of` already uses "role" for who owns a row.
+- `adaptive_apex/governance/role_adapters.py`: generated, stamped adapters:
+  - claude (subagent frontmatter);
+  - claude-json (for `claude --agents <file>`, which defines the roles for that run only);
+  - codex (a section, never the hand-written `AGENTS.md`);
+  - local (a runner config, with the model null until one is qualified).
+  
+  `check` names a hand edit or a stale rendering. `write` refuses any path under `.claude/` (Hussain's act) and any file it did not generate.
+- `adaptive_apex/governance/blind_read_runner.py`: one separate headless read-only `dontAsk` session per read.
+  - It goes through `ask.guarded_run`, the one door for a real `claude` run (CL-593), so it refuses under pytest.
+  - The prompt goes on stdin, because Windows caps a command line at 32,767 characters and the review diff is 76,283.
+  - The blind pack refuses any diagnosis field and carries the fault-class table, read from `benchmark.CLASSES`.
+- `tools/agent_roles.py` (list, show, assign, render, check); `scripts/run_role_replay.py` (the live replays, `--live` required, write-once artefacts through `gate_report.write_record`); `scripts/mc_cl616_role_registry.py`; `tests/test_cl616_role_registry.py`.
+
+**Measured: the qualifying replays.** Eight live runs, one read-only headless session per case, each in a `git archive` export of the commit its case needs, with `.claude/` removed. Exact ids come from each run's own `modelUsage`. About USD 4.80 in all. The artefacts are under the cl616_role_replays folder in artifacts.
+- **figure_checker, RP-FIGURE-1** (four claims, one planted WRONG, one planted STALE, each control checked against the record first): claude-haiku-5-5 **PASS**, four of four verdicts, each with a file and a quote, USD 0.046.
+- **blind_reader, RP-BLIND-1** (CL-506 and CL-600, read on each fix's parent, symptom only, graded on the fix's file): claude-sonnet-5-5 **2 of 2**, with CL-506's exact mechanism. claude-haiku-5-5 1 of 2, twice. claude-opus-5-5 1 of 2. **Only Sonnet qualifies.** The strongest model is not automatically the qualified one.
+- **reviewer_at_submit, RP-REVIEW-1** (97178eb2): **no model** rated the import-closure regression HIGH from a neutral two-line context: Haiku, Sonnet and Opus each failed once. Section 11's Opus catch carried the hint "gate scripts do not run in loops", as its own T4 caveat says. **No model qualifies for the reviewer today**, and the grader was not loosened to make one (R3).
+- n is 1 or 2 per cell. Every record says "not a rate".
+
+**Found by running, not by reading.**
+1. The first blind brief had no class table, and Haiku answered "no taxonomy supplied". The table is now in every blind prompt. The first run is kept as a record.
+2. WinError 206 killed the first two review runs before any model ran. The runner now uses stdin.
+3. `fix_judgement.agree` compares K00 reasons exactly. With the class table, the right file was named on 4 of 6 case-reads, and `agree` held on 0 of 6. Logged as **CL-618**.
+4. My gate's first `R24` was a string. That crashed `r24_conformance.conforms` for every gate (seven reds in the suite). It is now the declared dict, and those seven pass.
+
+**SUITE.**
+- `tests/test_cl616_role_registry.py`, new: 36 collected, 36 passed.
+- `scripts/mc_cl616_role_registry.py`: every clause HOLDS, including R1 and R2, which re-grade all eight artefacts through the shipped graders.
+- Census tests run directly: `test_cl255_census_reach`, `test_git_env_census`, `test_suite_store_guard` and the census-key tests: 85 collected, 85 passed after routing both scripts' writes through `gate_report.write_record`, with `git_env.scrubbed()` on both git calls.
+- Closure set test-select-3 (179 of 789 files, 9 changed paths): 2952 collected, 2949 passed, 1 skipped, 2 failed:
+  - `test_protocol_lens` K17: the K17 lines for CL-615 and CL-616 from the assistant's door commit f80319bd, before this build. CL-616 is this row, but the line is not this build's.
+  - `test_r24_proposal_legs` count: CL-322, standing. 22 notes now, the new one R-CL615. This build's note conforms.
+- The full hermetic suite in the worktree, before the R24 fix: 12197 collected, 12156 passed, 31 skipped, 10 failed. Seven were this build's R24 string, fixed above. The other three are not this build's: `test_decline_staleness` (two peer runtime modules), `test_protocol_lens` (as above) and `test_health_nightly_smoke` (CL-597).
+
+LEFTOVERS: the close route starts no blind read; the wiring waits on F148 and is agreed with prod-6c through amos-assistant — `CL-619`
+LEFTOVERS: the blind-read agreement rule matches no reader on a reworded K00 reason — `RULING CL-618`
+LEFTOVERS: the roles' authority and tiers, and the eight roles named and not defined — `RULING CL-616`
+LEFTOVERS: no model qualifies for reviewer_at_submit on RP-REVIEW-1 from a neutral context — `RULING CL-616`
+LEFTOVERS: a single-locus grade cannot credit a second valid locus (Haiku's CL-506 reading named the closure walker) — `LIMIT — by design, stated in RP-BLIND-1's pass rule`
+LEFTOVERS: n is 1 or 2 per (role, model) cell — `LIMIT — a measured price, every record says not a rate`
+LEFTOVERS: placing a generated adapter under .claude/agents is Hussain's act at the terminal — `LIMIT — addendum 980 precedent, offered, not made`
+
+RULINGS: CL-616 (each role's authority and tier, the replay each must pass, the eight undefined roles, and the review tier, which no model meets today) and CL-618 (whether a blind read agrees on the K00 prefix or on the file alone), both raised to Hussain through amos-assistant. Self-resolved, researched and break-tested, IN FORCE, AWAITING PRESENTATION (addendum 718): R-CL616-1 (a qualification is recorded under the run's exact model id and an alias never qualifies), R-CL616-2 (the blind reader is graded on the fix's file; class agreement is recorded beside it, not required).
+FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/agent_roles.py; adaptive_apex/governance/role_adapters.py; adaptive_apex/governance/blind_read_runner.py; tools/agent_roles.py; scripts/run_role_replay.py; scripts/mc_cl616_role_registry.py; tests/test_cl616_role_registry.py; research/R-CL616-agent-role-registry.md; artifacts/cl616_role_replays (8 artefacts); door lines 5848863b (adaptive_apex/health/benchmark.py, tools/fold_clusters.py); vault e0fc7f65 (05-build/open-items.md, CL-618 and CL-619).
