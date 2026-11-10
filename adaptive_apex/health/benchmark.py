@@ -1665,6 +1665,8 @@ FAULT_CLASS: Dict[str, str] = {
     # a missing design: a one-point grid admitted without a neighbour for the
     # plateau door
     "CL-614": "K00:design",
+    # close run discards pytest's own failure reason; only node ids are kept
+    "CL-617": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
