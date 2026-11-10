@@ -1624,6 +1624,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a submission preflight placed on the shared verify path; board-wide
     # readers paid its git calls
     "CL-600": "K00:design",
+    # a pure reader module imported the close's probe, pulling the gate
+    # machinery into two loops' closure
+    "CL-601": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
