@@ -170,3 +170,34 @@ Merges the 11:23 external list and the vault list above. Each claim below was ru
 **My own act on the record:** T3's first run (PowerShell 5.1 piping into the live hook) wrote three `shell_hook_error` rows to `data/governance/shell_refusals.jsonl` at 12:50:09 to 12:50:10. They are my probe, not a live fault, and the record is append-only, so they stay.
 
 **Corrections to my 11:23 list:** item 4 ("turn the shell law from report-only to blocking") was already true since 2026-11-04; item 8 is inert under bypass; item 1 (a method skill) breaks FIX_DRILL's "one copy" rule unless it only points.
+
+## 10. The dropped items, re-run as a three-way ratchet (2026-11-10, on Hussain's ask)
+
+Method, read from the record: R-24 (vault health-checker-closure-build-order §19, addendum 549) and CPB-39f — every verdict is a two-way ratchet (it may move up or down, never silently), and it moves only on three bearings: **S** a graded source, **M** our own measurement, **X** a simulation or replay. A bearing that disagrees is printed as the finding. Lenses (Hussain's): workflow transformation, context preservation, systems followed, clusters solved systematically. Evidence: leg S (claude-code-guide, docs and Anthropic engineering posts, graded A/B), leg M-a (session transcripts since 2026-10-15, scratch leg2a), leg M-b (board, close queue, fix-loop records, scratch leg2b), leg X (run by me, this note's section 9 plus below).
+
+**Measurements that changed the frame (M):** 108 work sessions, ALL in auto mode (none bypass; 5,429 dontAsk headless runs); 151 auto-compactions in 66 sessions, 49 with no context re-read before the session ended; 83 restarts over 11 names (prod-8a 14 ids); 206 hands, 56 of 97 clusters re-handed, 96 hands with no hand-off report, 90 of 160 close events were releases not closes; dead sessions held claims 1.5 to 3.2 days; close results relayed a median 9.4 h after finishing; the drill's fix_loop builder log (`agent_events.jsonl`) has never been written and its blind-read verbs never run (17 reads, all 2026-10-06); 41 commits hand-built with commit-tree/update-ref outside the route; 1 Skill call and 0 Workflow calls in 26 days; 774k characters of assistant briefs.
+
+**Simulations (X):** the SessionStart hook re-injects the same 9,486 bytes at compaction as at startup — identity, rules, close route, and nothing of where the build was; a separate read-only headless session (`claude -p --permission-mode default --allowedTools Read,Grep,Glob`) ran from a scratch folder, found a planted bug, 4.8 s, USD 0.005 on haiku; the board and queue readers take 0.5 to 0.9 s, so a status line must read a cache.
+
+| Dropped item | S | M | X | Ratchet |
+|---|---|---|---|---|
+| Method skill | A: invoked skills re-attach after compaction (5,000 tokens each); preloadable into subagents | method lives only in addendum 411 and memory; 1 skill call; 151 compactions | method text located; no loadable file | **UP** — a pointer skill that loads 411 verbatim and FIX_DRILL's order, never a copy |
+| Close-out pointer skill | A: as above | 96 of 206 hands no hand-off; reopen causes T 21, A 6, L 4 | — | **UP**, folded into the method skill |
+| Blind reader | A: a subagent is not a separate session; `claude -p` with dontAsk is | 0 pack/read since 10-06; ~2–3 reads in the ledger | headless read-only run worked | **UP, transformed**: the close runner starts the blind read as a headless read-only session |
+| Status line | A: session_name, worktree, context_window, cost fields | 151 auto-compactions against the method's "never auto-compact" | readers too slow, cache needed | **UP** |
+| `/fewer-permission-prompts` | A: allow rules inert only in bypass | sessions are in auto: 33 rejects, 29 classifier denials, a 3.9 h human wait | — | **UP to a probe** (third bearing missing): run it, review every proposed rule with Hussain |
+| Shell-law heartbeat | A: silent hooks leave no attachment | transcripts: 2 PreToolUse events | replay: 0 forbidden forms attempted | **DISAGREEMENT** (quiet or dead?) — the heartbeat is the third bearing; **UP, tiny** |
+| Stop hook for hand-off | A: fires every turn | 96 hands without hand-off is real | — | **STAYS DROPPED** as a mechanism; the gap moves to the progress record below |
+| Workflow for the method | A/B: resumable only in the same session; ~15x tokens; coding "fewer truly parallelizable tasks" | 0 uses; the loss is continuity across restarts, which a workflow does not carry | — | **STAYS DROPPED** for the drill; fine for research fan-outs on his opt-in |
+| Role agent definitions | A: memory, skills, worktree frontmatter | 89 Agent calls, 65 hand-briefed general-purpose | — | **UP for the assistant's recurring helpers** (checker, measurement leg, source leg); builder role no |
+| Status artifact / cloud routines | — | — | — | **STAYS DROPPED** (external send) |
+| Codex reader | — | — | — | unchanged: Hussain's ruling |
+| Shell law to blocking | — | 41 hand-built commits around the route | — | done; **UP as an extension**: refuse commit-tree/update-ref on the live repo and the vault, pointing at safe_commit |
+
+**New from the legs:**
+- **N1 PreCompact plus a compact-aware SessionStart:** A: PreCompact's stdout becomes the summary's instructions (under 10,000 characters); M: 151 compactions, 49 lost; X: today's re-injection carries no progress. **UP, highest.**
+- **N2 One per-hand progress record:** B: Anthropic's long-running harness ("claude-progress.txt", read at start); M: 56% of clusters re-handed and the fix-loop builder log never written. **UP**: revive the existing `agent_events` design rather than adding a second record.
+- **N3 Dead-session detection:** A: SessionEnd exists with a 1.5 s budget; M: claims held 1.5–3.2 days. **UP, conditional** on a write that fits the budget (Python start alone measured up to 1.6 s under load).
+- **N4 Close relay latency:** M: median 9.4 h. **UP**: the assistant's waiter re-arm (item 7 of section 7).
+
+**Correction:** sections 1, 3 and 7 assumed sessions run with permissions skipped; leg M-a found none in 26 days. Deny rules bind in auto mode regardless, so the managed file's deny rules already apply to every work session once installed.
