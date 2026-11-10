@@ -1658,19 +1658,19 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-613": "K01",
     # continuity spine absent: no per-hand progress record carried across
     # compaction, restart and re-hand
-    "CL-615": "K17",
+    "CL-615": "K00:design",  # K00:design, not K17: no external protocol item names it (reclassed 2026-11-10, amos-assistant)
     # role registry absent: roles live only in briefs, no tier, no qualifying
     # replay
-    "CL-616": "K17",
+    "CL-616": "K00:design",  # K00:design, not K17: no external protocol item names it (reclassed 2026-11-10, amos-assistant)
     # a missing design: a one-point grid admitted without a neighbour for the
     # plateau door
     "CL-614": "K00:design",
     # close run discards pytest's own failure reason; only node ids are kept
     "CL-617": "K07",
     # write-before-read trap not refused at the tool call
-    "CL-620": "K17",
+    "CL-620": "K00:design",  # K00:design, not K17: no external protocol item names it (reclassed 2026-11-10, amos-assistant)
     # no per-change snapshot of the register and ledger
-    "CL-621": "K17",
+    "CL-621": "K00:design",  # K00:design, not K17: no external protocol item names it (reclassed 2026-11-10, amos-assistant)
     # the agreement rule compares free-text K00 reasons exactly; measured 0 of
     # 6 agreeing reads on known faults
     "CL-618": "K00:design",
