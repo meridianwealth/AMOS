@@ -1649,6 +1649,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-609": "K00:design",
     # A red caused by the close's own clean-worktree layout reads UNKNOWN, not
     "CL-610": "K00:design",
+    # a close that failed only on others' reds waits on its owner to resubmit
+    # after the cause clears
+    "CL-611": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
