@@ -198,3 +198,8 @@ CL-605 end-to-end (`--e2e`, a REAL estate copy):
 
 Live repository, 2026-11-10: five `s/*` branches, every one held by a tree, so no orphan exists today. The
 state arises at each removal, as it did on 2026-11-09.
+
+**Agreement:** the three legs agree on both mechanisms.
+- CL-594: git's documentation (A) says a deleted branch takes its reflog and its unreachable commits with it, and that a ref keeps every commit it reaches. The simulation shows the clear-and-park design losing no commit on 48 of 48 worlds, and the deleting mutant losing two. The live repository showed the state arising at each removal.
+- CL-605: the flaky-test literature (A) says a test must not write shared state. The e2e measurement shows the copy-run leaving the live tree untouched, and mc_f04 running there at all.
+- Where they disagree: on fidelity. The B source warns that a copy can pass where production fails, and the measurement cannot rule that out, because the copy is the stores as copied. That disagreement is stated as a limit and answered by matching the close, which reads a copy too, never by claiming parity with the live stores.
