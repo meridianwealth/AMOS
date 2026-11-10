@@ -1654,6 +1654,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-611": "K00:design",
     # a twin reusing an unisolated loop harness
     "CL-612": "K05",
+    # a sealed lane killed at an implicit default limit
+    "CL-613": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

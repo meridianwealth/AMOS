@@ -74,7 +74,18 @@ def _modules_of(root: Path, graph):
     return one
 
 
-def build_record(live: Path, full: str, *, on: dt.date, python: str, workers: int, keep: bool) -> dict:
+#: F118 (2026-11-10, session adaptive-apex-oneclick-prod-21; fault CL-613): the sealed suite's
+#: per-lane limit, passed explicitly. Without it the lane took `sealed_suite.run`'s default of
+#: 3600 s. DERIVED FROM DATA: at 625d5818 the hermetic lane RAN alone in 1,627 s (12,085
+#: collected), and inside the promotion of the same commit, with a peer's close and four gate
+#: slots beside it, its last three workers were stopped at 3,606 s, so the lane read INCOMPLETE
+#: and refused the promotion with no verdict (the dry-runs of 9bc9a793 and 625d5818). 7200 s is
+#: chosen a priori as about 4.4x the measured alone time: a limit, never a pass mark.
+SEALED_TIMEOUT_S = 7200
+
+
+def build_record(live: Path, full: str, *, on: dt.date, python: str, workers: int, keep: bool,
+                 sealed_timeout: float = SEALED_TIMEOUT_S) -> dict:
     from adaptive_apex.governance import release as R
     from adaptive_apex.governance import release_gates as RG
     from adaptive_apex.governance import sealed_suite as SS
@@ -83,7 +94,8 @@ def build_record(live: Path, full: str, *, on: dt.date, python: str, workers: in
     anc, source = P.anchor(live, live)
     print(f"  anchor: {source} {str(anc)[:12]}")
     print("  1/3 sealed suite, both lanes ...", flush=True)
-    sealed = SS.run(live, full, python=python, workers=workers, on=on, keep=keep)
+    sealed = SS.run(live, full, python=python, workers=workers, on=on, keep=keep,
+                    timeout=sealed_timeout)
     sealed_digest = hashlib.sha256(P.canonical(json.loads(json.dumps(sealed, default=str)))).hexdigest()
     for lane, r in sealed["lanes"].items():
         print(f"      {lane}: {r['status']} {r.get('counts')}")
@@ -162,7 +174,8 @@ def _run(a, live: Path, on: dt.date, full: str) -> int:
     elif lp:
         rec = {"commit": full, "tree": P.tree_of(live, full), "note": "not built: lineage refused first"}
     else:
-        rec = build_record(live, full, on=on, python=a.python, workers=a.workers, keep=a.keep)
+        rec = build_record(live, full, on=on, python=a.python, workers=a.workers, keep=a.keep,
+                           sealed_timeout=a.sealed_timeout)
     from adaptive_apex.governance import handoff_check as HC
     try:
         open_faults = set(HC.open_fault_rows())
@@ -227,6 +240,8 @@ def main(argv=None) -> int:
     r.add_argument("--out", help="with --dry-run: write the record here")
     r.add_argument("--workers", type=int, default=16)
     r.add_argument("--keep", action="store_true")
+    r.add_argument("--sealed-timeout", type=float, default=SEALED_TIMEOUT_S,
+                   help="seconds each sealed-suite lane may run (default %(default)s; CL-613)")
     r.add_argument("--python", default=sys.executable)
     r.set_defaults(fn=cmd_run)
     s = sub.add_parser("status")
