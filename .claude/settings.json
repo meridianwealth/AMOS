@@ -7,7 +7,10 @@
           {
             "type": "command",
             "command": "py",
-            "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/tools/hooks/session_start.py"],
+            "args": [
+              "-3.14",
+              "${CLAUDE_PROJECT_DIR}/tools/hooks/session_start.py"
+            ],
             "timeout": 30
           }
         ]
@@ -20,11 +23,49 @@
           {
             "type": "command",
             "command": "py",
-            "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/tools/hooks/pre_tool_use.py"],
+            "args": [
+              "-3.14",
+              "${CLAUDE_PROJECT_DIR}/tools/hooks/pre_tool_use.py"
+            ],
             "timeout": 30
           }
         ]
       }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "manual|auto",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py",
+            "args": [
+              "-3.14",
+              "${CLAUDE_PROJECT_DIR}/tools/hooks/pre_compact.py"
+            ],
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py",
+            "args": [
+              "-3.14",
+              "${CLAUDE_PROJECT_DIR}/tools/hooks/session_end.py"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
     ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "py -3.14 \"${CLAUDE_PROJECT_DIR}/tools/hooks/statusline.py\""
   }
 }
