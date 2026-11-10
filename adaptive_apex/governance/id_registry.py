@@ -2359,6 +2359,13 @@ CL_DISPOSITION: dict = {
     # breadth door, so nr7_close stays one point and is paused from data day 2026-11-10, its admission standing
     # (commit e514d39f; R-CL614-1 provisional)
     "614": FOLDED_DONE,
+    # F139 hand #2 (2026-11-10, prod-0d, addendum 1126): CL-560 the 28.D attribution reads the closure that
+    # selects (gate selection was R-CL591-1, thinning RULED no in addendum 1116); CL-574 the test harness is
+    # conftest's imports plus one hop, then import-time edges (R-CL574-1 provisional); CL-623 tools
+    # subpackages resolve at any depth (commit e9657313)
+    "560": FOLDED_DONE,
+    "574": FOLDED_DONE,
+    "623": FOLDED_DONE,
     # F150 (2026-11-10, prod-db, addendum 1123): CL-620 the write-before-read trap is refused at the tool call,
     # read on the Python a call runs (shell, Write and Edit of a .py file); CL-621 the ledger and the vault
     # registers are copied on every change and a loss pages (f6b1a25e, 9904a536; R-CL620-1, R-CL620-2,

@@ -1055,8 +1055,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "f3a06ba2eec47b9542655e970afa651343c877de"~~   # its pin, struck 2026-11-10 by the F148 / CL-615 fold below
 #: ~~UNFOLDED_CL_BASELINE = 94~~   # 2026-11-10 by the F148 / CL-615 fold (prod-6c, ledger addendum 1121; left since the pin: CL-615; arrived: CL-623) MEASURED with tools/ratchet_pin.py at vault 9d1e02d
 #: ~~UNFOLDED_CL_VAULT = "9d1e02d8bb8b8d037bd29ef17a522a00614d0098"~~   # its pin, struck 2026-11-10 by the F150 / CL-620 + CL-621 fold below
-UNFOLDED_CL_BASELINE = 92   # 2026-11-10 by the F150 / CL-620 + CL-621 fold (prod-db, ledger addendum 1123; left since the pin: CL-620, CL-621; arrived: none) MEASURED with tools/ratchet_pin.py at vault 9397ba7
-UNFOLDED_CL_VAULT = "9397ba75366c2b39e743a9a92b967dae3c5e5bec"
+#: ~~UNFOLDED_CL_BASELINE = 92   # 2026-11-10 by the F150 / CL-620 + CL-621 fold (prod-db, ledger addendum 1123; left since the pin: CL-620, CL-621; arrived: none) MEASURED with tools/ratchet_pin.py at vault 9397ba7~~
+#: ~~UNFOLDED_CL_VAULT = "9397ba75366c2b39e743a9a92b967dae3c5e5bec"~~   # its pin, struck 2026-11-10 by the F139 hand #2 fold below
+UNFOLDED_CL_BASELINE = 91   # 2026-11-10 by the F139 hand #2 fold (prod-0d, ledger addendum 1126; left since the pin: CL-560, CL-574, CL-623; arrived: CL-624, CL-625) MEASURED with tools/ratchet_pin.py at vault 93156ba
+UNFOLDED_CL_VAULT = "93156ba3903dfde0ca599047d85f81409807a451"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1526,6 +1528,9 @@ FOLDED_CL_IDS = frozenset({
     "615",    # FOLDED_DONE (no register row) - a board hand's progress in the builder log, carried across compaction and restart (F148, addendum 1121)
     "584",    # FOLDED_DONE (no register row) - a one-point registered grid builds a station, a pick is still refused (F147, addendum 1119)
     "614",    # FOLDED_DONE (no register row) - NR4 refused by the breadth door, nr7_close paused from 2026-11-10 data (F147, ~~addendum 1123~~ addendum 1124, corrected 2026-11-10: 1123 is prod-db's F150)
+    "560",    # FOLDED_DONE (no register row) - 28.D attribution through the selecting closure; selection R-CL591-1, no thinning (F139, addendum 1126)
+    "574",    # FOLDED_DONE (no register row) - the test harness is conftest's imports plus one hop, then import-time edges (F139, addendum 1126)
+    "623",    # FOLDED_DONE (no register row) - a module below a tools subpackage selects its tests (F139, addendum 1126)
     "620",    # FOLDED_DONE (no register row) - the write-before-read trap refused at the tool call (F150, addendum 1123)
     "621",    # FOLDED_DONE (no register row) - the ledger and registers copied per change, a loss pages (F150, addendum 1123)
     "603",    # FOLDED_DONE (no register row) - citation containment is lexical, so a junctioned artifacts/ file resolves (F146, addendum 1111)
