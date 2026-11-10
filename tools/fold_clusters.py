@@ -873,7 +873,7 @@ CLUSTERS = (
     Cluster(
         key="F45-CITATION-ARTIFACTS-PATH",
         mechanism="`citation_check.unresolvable_paths` reports a span as naming no file whenever `resolve_code_path` (code roots only) returns None, so a tracked `.py` under `artifacts/` reads as missing",
-        rows=("145", "397", "581", "603"),
+        rows=("145", "397", "581"),
         founded_on=("145",),
         files=("adaptive_apex/governance/citation_check.py",),
         tier=3,
@@ -1738,6 +1738,15 @@ CLUSTERS = (
         files=("tests/test_alerts.py", "tests/test_cl540_daemon_pages.py", "scripts/loop_alerts.py"),
         tier=1,
         note="split from F22 on 2026-11-09: Hussain gave CL-593 alone to prod-8a, \"yes\"; it spends real money each run; F22's other rows stay with their holder",
+    ),
+    Cluster(
+        key="F146-CITATION-JUNCTION-RESOLVE",
+        mechanism="`governance/citation_check.py` `_evidence_rel` checks containment with resolve(), which follows a junctioned artifacts/ out of the tree, so a tracked file reads MISSING in a clean close worktree or a release",
+        rows=("603",),
+        founded_on=("603",),
+        files=("adaptive_apex/governance/citation_check.py",),
+        tier=1,
+        note="split from F45 on 2026-11-10: Hussain gave CL-603 alone to prod-8a on his word yes; every close selecting test_f45_citation_artifacts_path fails until it lands",
     ),
 )
 
