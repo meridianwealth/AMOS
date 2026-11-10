@@ -2322,6 +2322,9 @@ CL_DISPOSITION: dict = {
     # a close runs in a clean tree at its pin, and the route reaches a new session at its start (commit 8c6ff884)
     "598": FOLDED_DONE,
     "599": FOLDED_DONE,
+    # F140 (2026-11-10, prod-6c, addendum 1106): CL-600 verify without tests runs T's static half only when the
+    # submit asks, so the board-wide F91 gate is fast again (commit c169f6ae)
+    "600": FOLDED_DONE,
     # F145 (2026-11-09, prod-8a, addendum 1104): CL-593 no test or gate starts a real claude run: the alerts
     # cycle defaults to no live plants and ask.guarded_run refuses inside a test process (commit 6540ec45)
     "593": FOLDED_DONE,
