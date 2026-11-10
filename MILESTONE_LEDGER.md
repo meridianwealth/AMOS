@@ -96681,3 +96681,16 @@ LEFTOVERS: a vault edit made between 09:58:56 and 11:15 UTC and not committed is
 
 RULINGS: CL-604 for Hussain (flip `gate_verdicts.CROSS_DAY_REUSE` to False, or keep cross-day reuse); CL-607 waits on CL-560's open ruling. Self-resolved, researched and break-tested, IN FORCE, AWAITING PRESENTATION (addendum 718): R-CL608-1, R-CL609-1, R-CL609-2, R-CL610-1, R-CL611-1, R-CL611-2, R-CL611-3.
 FILES: MILESTONE_LEDGER.md (this addendum); tools/close_queue.py; tests/test_cl608_runner_code.py; tests/test_cl599_close_results.py (b1177ca3); adaptive_apex/governance/red_cause.py; adaptive_apex/governance/red_cause_probe.py; adaptive_apex/governance/handoff_check.py; scripts/mc_cl599_close_results.py; tests/test_cl609_cl610_label_accuracy.py (dbb92a0d); adaptive_apex/governance/close_queue.py; tests/test_cl611_rerun.py; FIX_DRILL.md (c413fb5b); adaptive_apex/governance/gate_verdicts.py; scripts/mc_cl604_cl606_reuse.py; tests/test_cl604_cl606_reuse.py (bfa73b68); research/R-CL608-CL611-close-runner-and-labels.md; adaptive_apex/governance/id_registry.py; tests/test_one_register.py (582a0bcc); vault 05-build/open-items.md (c8285e85). Tests: new files 8, 9, 14 and 3 collected and passed; the queue and label suites 71 and 62 passed; gate-verdict suites 89 passed; closure selections 62, 1,890 and 1,904 passed, each with only the nightly smoke timeout under load (CL-597), green in a clean worktree at c413fb5b; register tests 44 passed.
+
+## Addendum 1113 — F140 CL-604 RULED by Hussain: a gate's GREEN is reused only on the day it was earned; no GREEN crosses a day (session amos-assistant presenting prod-6c's measurement; 2026-11-10)
+
+**What was presented.** Today a close reuses a gate's GREEN on unchanged code even when it was earned on an earlier day, as allowed under R-SUITE-TIME section 4. On four days of records, measured by prod-6c (addendum 1112, bfa73b68), that reuse hid 7 real reds in 493 reused GREENs, about 1.4%, usually from live data or the date changing overnight. Proposal as put: (1) a GREEN is reused only on the day it was earned; (2) everything else about reuse stays. Same-day only measured 2 hidden reds against 7, at about 2.5% more gate runs. He was told the evidence is four days and the remaining 2 are unexplained.
+
+**His ruling, verbatim:** *"yes"*.
+
+**Reading.** CL-604 RULED as R-CL604-1. `adaptive_apex/governance/gate_verdicts.py` `CROSS_DAY_REUSE` becomes False. This re-opens R-SUITE-TIME section 4's cross-day reuse by his word. CL-554's gate invariant I6, which pins cross-day reuse, is updated in the same build as the ruled consequence, with that build naming it (R3's route for a check is satisfied by this ruling). The build is prod-6c's under F140.
+
+LEFTOVERS: the flip and the I6 update are not yet built — `CL-604`
+
+RULINGS: CL-604 RULED by Hussain, *"yes"* (R-CL604-1: a gate's GREEN is reused only on the day it was earned; no GREEN crosses a day); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); research/R-ASSISTANT-PRESENTATION-LIST.md (dated line).
