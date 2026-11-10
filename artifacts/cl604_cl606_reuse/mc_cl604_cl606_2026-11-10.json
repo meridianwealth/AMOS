@@ -1,0 +1,37 @@
+{
+ "record_rows": 4568,
+ "arms": {
+  "current": {
+   "reused": 493,
+   "hidden": 7,
+   "runs": 4075,
+   "hidden_rate": 0.0142,
+   "hidden_upper": 0.02902
+  },
+  "dated_all": {
+   "reused": 390,
+   "hidden": 2,
+   "runs": 4178,
+   "hidden_rate": 0.00513,
+   "hidden_upper": 0.0185
+  },
+  "unstable": {
+   "reused": 421,
+   "hidden": 5,
+   "runs": 4147,
+   "hidden_rate": 0.01188,
+   "hidden_upper": 0.0275
+  },
+  "both": {
+   "reused": 326,
+   "hidden": 1,
+   "runs": 4242,
+   "hidden_rate": 0.00307,
+   "hidden_upper": 0.01717
+  }
+ },
+ "fails": [
+  "M3: newest-row plant read {'reused': 1, 'hidden': 1, 'runs': 2, 'hidden_rate': 1.0, 'hidden_upper': 1.0}"
+ ],
+ "verdict": "RED"
+}

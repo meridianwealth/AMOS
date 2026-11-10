@@ -61,6 +61,12 @@ RECORD_REL = "data/governance/gate_verdicts.jsonl"
 #: base's covers closes that share a base over about two weeks, and a stale
 #: GREEN there is checked by attribution before it can pass anything wrongly.
 MAX_AGE_DAYS = {"head": 2, "base": 14}
+#: F140 / CL-604: whether a GREEN may be read on a later day than it was earned. True is the design approved under
+#: R-SUITE-TIME section 4 (cross-day reuse inside MAX_AGE_DAYS), pinned by the CL-554 gate's I6. Replayed on the
+#: record 2026-11-10 through this module's own lookup (`scripts/mc_cl604_cl606_reuse.py`): 7 hidden reds in 493
+#: reuses with True, 2 in 390 with False, at 2.5% more runs. Flipping it re-opens that approved design, so it is
+#: Hussain's to rule; False is the one word that applies it.
+CROSS_DAY_REUSE = True
 GREEN = "GREEN"
 
 
@@ -198,6 +204,8 @@ def split(selection: dict, *, commit: str, on: str, side: str,
                 how = "closure"
             if hit is None and not (k and k.get("dated")):
                 hit, how = find(rows, key_of(gate, commit, blob, flags, on, python), on, side), "commit"
+        if hit is not None and not CROSS_DAY_REUSE and hit.get("verdict") == GREEN and hit.get("on") != on:
+            hit = None                  # CL-604, when ruled: no GREEN crosses a day
         if hit is None:
             todo[gate] = why
         else:

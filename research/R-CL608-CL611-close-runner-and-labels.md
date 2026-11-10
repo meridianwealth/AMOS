@@ -180,3 +180,53 @@ ruling. The runner stays alive while a re-run is pending, and `ensure_runner` st
 **Self-resolved (provisional, IN FORCE, AWAITING PRESENTATION):** R-CL611-1, `RERUN_WINDOW_S` = 72 h; R-CL611-2,
 `RERUN_CHECK_S` = 30 min; R-CL611-3, a gate red clears only by a recorded GREEN at the head (the re-run check never
 runs a gate). Each is a priori, with its reasoning beside the constant.
+
+## CL-604, CL-606 and CL-607 — what reuse hides, and what the close costs
+
+### Measured on the record (`data/governance/gate_verdicts.jsonl`, 4,563 rows, 2026-11-06..10)
+
+* **Identical bytes do not give identical verdicts.** 3,572 repeat runs of one gate on one closure digest; 126 changed
+  verdict (3.5%), from 39 gates; 31 went GREEN then RED. Static "dated" marking does not predict it: cross-day flips
+  were 7 of 225 for dated gates and 14 of 327 for undated.
+* **CL-604's literal fix, a closure scan, is too blunt.** Scanning each gate's import closure for clock and
+  live-store reads marks 337 of 365 gates dated, against 166 by the gate's own text (a median gate imports 120 modules,
+  24 of which read the clock or a live path somewhere, mostly for timestamps).
+* **What the shipped lookup actually hides** (`scripts/mc_cl604_cl606_reuse.py`, replaying `gate_verdicts.find` and
+  `find_closure` row by row over the rows before each, so no arm sees its own outcome):
+
+| Arm | Reused | Hidden reds | Rate | Runs |
+|---|---|---|---|---|
+| current (shipped) | 493 | 7 | 1.4% | 4,075 |
+| no GREEN crosses a day (`CROSS_DAY_REUSE = False`) | 390 | 2 | 0.5% | 4,178 (+2.5%) |
+| a gate that ever flipped on identical bytes is never reused | 421 | 5 | 1.2% | 4,147 |
+| both | 326 | 1 | 0.3% | 4,242 |
+
+* **Where the gate-hours go:** 268.5 gate-hours on the record; half of it in 12 of 323 gates (the heaviest,
+  `mc_f102_averaged_trading`, 71 minutes a run); 95 timeouts burned 24.7 hours and gave no verdict.
+
+### Sources, graded
+
+| Source | Grade | What it says here |
+|---|---|---|
+| Luo et al., FSE 2014; Parry et al., *A Survey of Flaky Tests*, TOSEM 2021 | A | flakiness is a property measured from a test's own rerun history; a history-based rule is the standard detector. Shaped the instability arm |
+| Haben et al. 2023 | A- | **argues the other way** on excusing flaky reds; neither arm here excuses anything, both only run more |
+| Micco, Google Testing Blog, 2016 | B (Google's own account of its infrastructure) | about 16% of tests show some flakiness; consistent with 39 of 323 gates flipping here |
+
+### Trials, every one counted, and the decisions
+
+1. The replay was first registered to ADOPT the instability rule (Q1..Q4). Trial 1 used a simplified lookup and
+   overstated the shipped arm (90 hidden). Trial 2 replayed the shipped lookup: the instability rule's 5 against
+   7 is not significant, and day-keying did better. **The instability rule is dropped** (the method: drop the fix
+   if it cannot be made honest).
+2. Day-keying (`CROSS_DAY_REUSE = False`) is the best single arm, 7 to 2 hidden at 2.5% more runs, but it
+   re-opens the cross-day reuse approved under R-SUITE-TIME section 4, which the CL-554 gate's I6 pins. Under R3 a
+   check is never changed in the act of a build, and a settled ruling is not re-opened by engineering. **So the
+   switch is BUILT with today's default, and the flip is Hussain's to rule.** The evidence is the table above,
+   with its limit: N is small (7 hidden in four days).
+3. CL-606 asked for a measurement. The replay gate now keeps making it, judged only on whether the measurement
+   works (M1 a record exists, M2 it sees a planted cross-day hidden red, M3 it honours the newest-row cancel). The
+   first form of M3 expected no hidden red, which was false: running it showed the second row of that plant IS a
+   hidden red, and the check was corrected before any verdict was read.
+4. CL-607's cost cannot be cut without choosing which gates a close runs. That is exactly CL-560's open ruling
+   ("widen the selector as measured, or widen it and thin the set by another rule"). The measurement above, half
+   the time in 12 gates and 24.7 hours in timeouts, is the input to that ruling, not a reason to pre-empt it.
