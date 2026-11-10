@@ -1667,6 +1667,11 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-614": "K00:design",
     # close run discards pytest's own failure reason; only node ids are kept
     "CL-617": "K07",
+    # the agreement rule compares free-text K00 reasons exactly; measured 0 of
+    # 6 agreeing reads on known faults
+    "CL-618": "K00:design",
+    # the blind reader runner is built and no standing route calls it
+    "CL-619": "K03",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
