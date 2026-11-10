@@ -1632,6 +1632,23 @@ FAULT_CLASS: Dict[str, str] = {
     # a resolve()-based containment check misreads a junctioned folder as
     # outside the tree
     "CL-603": "K00:design",
+    # A reused GREEN can be stale when live data or the clock is read inside a
+    "CL-604": "K00:design",
+    # A session in its own worktree cannot run a gate that reads the live
+    # cache
+    "CL-605": "K00:design",
+    # Whether a reused GREEN ever hid a flaky red is unmeasured: the reuse
+    # poli
+    "CL-606": "K00:design",
+    # The wider gate selection runs about twice the gates per close, adding up
+    "CL-607": "K00:design",
+    # The close queue's runner keeps the code it started with until it exits,
+    # s
+    "CL-608": "K00:design",
+    # A red's PEER label can name the fold commit next to the code commit that
+    "CL-609": "K00:design",
+    # A red caused by the close's own clean-worktree layout reads UNKNOWN, not
+    "CL-610": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
