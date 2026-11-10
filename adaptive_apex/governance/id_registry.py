@@ -2328,6 +2328,9 @@ CL_DISPOSITION: dict = {
     # F140 (2026-11-10, prod-6c, addendum 1108): CL-601 red_cause is pure and its probe lives in red_cause_probe,
     # so the alerts and executor loops no longer reach the close's machinery (commit c4e906a5)
     "601": FOLDED_DONE,
+    # F140 (2026-11-10, prod-6c, addendum 1109): CL-602 a recorded gate row takes its date from key_of, so the
+    # date has one owner and the CL-554 gate's date plant fires again
+    "602": FOLDED_DONE,
     # F145 (2026-11-09, prod-8a, addendum 1104): CL-593 no test or gate starts a real claude run: the alerts
     # cycle defaults to no live plants and ask.guarded_run refuses inside a test process (commit 6540ec45)
     "593": FOLDED_DONE,

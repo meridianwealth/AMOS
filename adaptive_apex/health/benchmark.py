@@ -1627,6 +1627,8 @@ FAULT_CLASS: Dict[str, str] = {
     # a pure reader module imported the close's probe, pulling the gate
     # machinery into two loops' closure
     "CL-601": "K00:design",
+    # a second owner of the row date blinded the gate's date plant
+    "CL-602": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

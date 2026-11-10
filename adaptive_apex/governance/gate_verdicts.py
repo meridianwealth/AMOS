@@ -227,8 +227,11 @@ def rows_for(results: Dict[str, dict], *, commit: str, on: str, side: str,
             continue
         flags = signal(blob.decode("utf-8", errors="replace")).get("date_flags") or ()
         k = keys.get(gate) or {}
-        g, c, d, _dated, py = key_of(gate, commit, blob, flags, on, python)
-        row = {"gate": g, "commit": c, "gate_digest": d, "date": _key_date(k, flags, on), "python": py,
+        g, c, d, dated, py = key_of(gate, commit, blob, flags, on, python)
+        # F140 / CL-602: the row's date is key_of's own, widened only by the closure key's `dated`, so the date has
+        # ONE owner on the write side as on the read side (`find`); with a second computation here the CL-554
+        # gate's date plant (P4) could no longer fire
+        row = {"gate": g, "commit": c, "gate_digest": d, "date": dated or (on if k.get("dated") else None), "python": py,
                "on": on, "side": side, "verdict": res.get("verdict"), "seconds": res.get("seconds")}
         if k.get("digest"):
             row["closure_digest"] = k["digest"]
