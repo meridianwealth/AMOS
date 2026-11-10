@@ -1775,6 +1775,15 @@ CLUSTERS = (
         tier=2,
         note="Hussain 2026-11-10 'yes' to logging and handing it; held for his named session DECLINED PROPOSALS at intake — F119-S28-RELEASE-FLOW: F119 binds a session to a tree; this declares what a role may do and at which model tier, whichever tree it runs in; F121-AGENT-LAW-HOOKS: F121 enforces forbidden shell forms for every session alike; this defines per-role authority, tools and model tiers, vendor-neutral; F144-BUILDER-OF-CARRY: F144 is who builds a carried row; this is the registry of roles and their qualifying tests, not the carry route.",
     ),
+    Cluster(
+        key="F150-SHARED-FILE-INTEGRITY",
+        mechanism="a session's own script can empty or shrink a shared record and nothing stops or snapshots it in time: refuse the strict write-before-read form at the tool call (shell, Write and Edit), and watch the register and ledger for any change with a snapshot per change",
+        rows=("620", "621"),
+        founded_on=("620",),
+        files=("adaptive_apex/governance/shell_law.py", "tools/hooks/pre_tool_use.py", "adaptive_apex/governance/register_shape.py"),
+        tier=2,
+        note="Hussain 2026-11-10 '3 and 4 to prod-db' (items 3 and 4 of the Claude Code feature list) DECLINED PROPOSALS at intake — F121-AGENT-LAW-HOOKS: F121 refuses the standing rules' forbidden git and kill forms and sanctions them; this protects a shared file's CONTENT from a session's own script, reads Write and Edit script bodies, and adds a per-change watcher and snapshot.",
+    ),
 )
 
 

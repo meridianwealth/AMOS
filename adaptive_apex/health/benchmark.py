@@ -1667,6 +1667,10 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-614": "K00:design",
     # close run discards pytest's own failure reason; only node ids are kept
     "CL-617": "K07",
+    # write-before-read trap not refused at the tool call
+    "CL-620": "K17",
+    # no per-change snapshot of the register and ledger
+    "CL-621": "K17",
     # the agreement rule compares free-text K00 reasons exactly; measured 0 of
     # 6 agreeing reads on known faults
     "CL-618": "K00:design",
