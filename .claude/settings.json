@@ -30,6 +30,36 @@
             "timeout": 30
           }
         ]
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Write(**/*.py)",
+            "command": "py",
+            "args": [
+              "-3.14",
+              "${CLAUDE_PROJECT_DIR}/tools/hooks/pre_tool_use.py"
+            ],
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Edit(**/*.py)",
+            "command": "py",
+            "args": [
+              "-3.14",
+              "${CLAUDE_PROJECT_DIR}/tools/hooks/pre_tool_use.py"
+            ],
+            "timeout": 30
+          }
+        ]
       }
     ],
     "PreCompact": [
