@@ -1,0 +1,139 @@
+"""The impure half of `red_cause`: the git readers, the clean-tree probe, the board lookup and `close_causes`
+(F140 / CL-599). Imported only by the close itself (`tools/handoff_check.py`), never by anything a standing loop
+reaches, so `red_cause` stays pure for the alerts layer (see its docstring)."""
+from __future__ import annotations
+
+from typing import Callable, Iterable, List, Optional, Sequence, Tuple
+
+from adaptive_apex.governance.red_cause import (MAX_REDS, UNKNOWN, Cause, Event, gate_causes, locate_test_red,
+                                                merge_timeline)
+
+
+# ------------------------------------------------------------------ the estate's readers (impure)
+def _git(repo, *args: str) -> str:
+    import subprocess
+    from adaptive_apex.governance import git_env
+    r = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", env=git_env.scrubbed())
+    return r.stdout if r.returncode == 0 else ""
+
+
+def day_start(day: str) -> int:
+    """Epoch seconds of `day` (YYYY-MM-DD) at 00:00 UTC. From the date, never from a clock."""
+    import datetime as _dt
+    return int(_dt.datetime.fromisoformat(day).replace(tzinfo=_dt.timezone.utc).timestamp())
+
+
+def history(repo, head: str, t0: int, label: str) -> Tuple[Optional[str], List[Event]]:
+    """(the newest first-parent commit before t0, the first-parent commits at or after t0, oldest first)."""
+    rows = _git(repo, "log", "--first-parent", "--reverse",
+                "--format=%H%x1f%ct%x1f%(trailers:key=Commit-Session,valueonly,separator=%x2c)", head)
+    before, events = None, []
+    for ln in rows.splitlines():
+        parts = ln.split("\x1f")
+        if len(parts) < 3:
+            continue
+        sha, t, who = parts[0], int(parts[1] or 0), parts[2].strip().split(",")[0].strip() or None
+        if t < t0:
+            before = sha
+        else:
+            events.append(Event(label, sha, t, who))
+    return before, events
+
+
+def cluster_of_from(state) -> Callable[[str, int], Optional[str]]:
+    """The cluster a session held at an instant, from the board: handed on or before that day and not closed
+    before it. The newest such hand wins; None when the board records none."""
+    import datetime as _dt
+
+    def cluster_of(session: str, t: int) -> Optional[str]:
+        day = _dt.datetime.fromtimestamp(t, _dt.timezone.utc).date().isoformat()
+        best = None
+        for key, hist in (state or {}).items():
+            for x in hist:
+                if x.session == session and (x.handed_on or "") <= day and (
+                        x.state == "OPEN" or (x.closed_on or "9999") >= day):
+                    if best is None or (x.handed_on or "") >= best[0]:
+                        best = (x.handed_on or "", key)
+        return best[1] if best else None
+    return cluster_of
+
+
+def default_probe(repo, vault) -> Callable[[str, str, str], Optional[bool]]:
+    """Run one node in a clean worktree at a code commit over a saved vault at a vault commit."""
+    from pathlib import Path
+    from adaptive_apex.governance import handoff_check as HC
+    from adaptive_apex.governance import vault_path as VP
+
+    def probe(node: str, code: str, vsha: str) -> Optional[bool]:
+        try:
+            with HC.HeadWorktree(Path(repo), code) as wt:
+                if wt is None:
+                    return None
+                with VP.gate_environment(source=vault, rev=vsha) as env:
+                    ok, _tail, failed = HC.run_pytest([node], wt, env=env)
+        except Exception:                                   # noqa: BLE001 - a probe that cannot run says so
+            return None
+        if ok:
+            return False
+        f = node.split("::")[0]
+        return True if any(x == node or x == f for x in failed) else None
+    return probe
+
+
+def close_causes(v: dict, *, closer: str, handed_on: str, repo, vault=None, state=None, vault_head: Optional[str] = None,
+                 probe: Optional[Callable[[str, str, str], Optional[bool]]] = None,
+                 select_tests: Optional[Callable[[Sequence[str]], Iterable[str]]] = None,
+                 log: Callable[[str], None] = print) -> List[Cause]:
+    """The causes of a NOT CLOSED close's reds, from its own verdict `v` (`handoff_check.verify`). Test reds are the
+    unexcused node ids of `v["reds"]`, at most `MAX_REDS`; gate reds come from `v["gates"]`. Never raises past a
+    red: a red whose location failed reads UNKNOWN with the reason."""
+    from adaptive_apex.governance import assignments as AS
+    from adaptive_apex.governance import vault_path as VP
+    state = state if state is not None else AS.load()
+    cluster_of = cluster_of_from(state)
+    out: List[Cause] = []
+    reds = [n for n in (v.get("reds") or {}) if n not in (v.get("excused") or {})]
+    if reds:
+        head = v.get("head") or _git(repo, "rev-parse", "HEAD").strip()
+        vroot = vault if vault is not None else VP.vault_root()
+        vhead = vault_head or _git(vroot, "rev-parse", "HEAD").strip()   # a replay pins the vault as it was
+        t0 = day_start(handed_on)
+        cb, code_ev = history(repo, head, t0, "code")
+        vb, vault_ev = history(vroot, vhead, t0, "vault")
+        if select_tests is None:
+            from adaptive_apex.governance import test_select as TS
+            select_tests = lambda paths: TS.select(list(paths), repo)["tests"]  # noqa: E731
+        paths_of = {e.sha: _git(repo, "show", "--name-only", "--format=", e.sha).split() for e in code_ev}
+        run = probe or default_probe(repo, vroot)
+        for node in reds[:MAX_REDS]:
+            f = node.split("::")[0]
+            mine = [e for e in code_ev if f in set(select_tests(paths_of.get(e.sha) or []))]
+            events = merge_timeline(mine, vault_ev)
+            if cb is None or vb is None:
+                out.append(Cause(node, "test", UNKNOWN, "no commit before the hand-out day to start the window at"))
+                continue
+            log(f"  red cause: locating {node} over {len(events)} commit(s) ({len(mine)} code, "
+                f"{len(vault_ev)} vault)")
+            out.append(locate_test_red(node, closer=closer, before=(cb, vb), events=events, probe=run,
+                                       cluster_of=cluster_of))
+        for node in reds[MAX_REDS:]:
+            out.append(Cause(node, "test", UNKNOWN, f"not located: over the {MAX_REDS}-red budget"))
+    g = v.get("gates") or {}
+    if g.get("blocks") or g.get("named") or g.get("peer"):
+        rng = g.get("range") or {}
+        own = set(rng.get("commits") or [])
+        between = [s for s in _git(repo, "rev-list", "--first-parent", f"{rng.get('base')}..{rng.get('head')}")
+                   .split() if s not in own] if rng.get("base") and rng.get("head") else []
+        facts = []
+        for s in between:
+            meta = _git(repo, "log", "-1", "--format=%ct%x1f%(trailers:key=Commit-Session,valueonly,separator=%x2c)",
+                        s).strip().split("\x1f")
+            facts.append({"sha": s, "t": int(meta[0] or 0) if meta and meta[0] else 0,
+                          "session": (meta[1].split(",")[0].strip() if len(meta) > 1 else "") or None,
+                          "paths": _git(repo, "show", "--name-only", "--format=", s).split()})
+        from adaptive_apex.governance import release_gates as RG
+        index = RG.gate_index(repo)
+        out += gate_causes(g, closer=closer, commits=facts, cluster_of=cluster_of,
+                           selects=lambda paths, gate: gate in RG.select(list(paths), index)["gates"])
+    return out

@@ -51,7 +51,7 @@ F10 it was that peer's. The turning commit was in the VAULT.
 
 **Culprit finding over ONE merged timeline** of code first-parent commits and vault commits, ordered by commit time,
 from the hand-out day to the head; each probe runs the one red node in a clean worktree at the code commit over a
-saved vault at the vault commit (`red_cause.default_probe`); the head is probed first (green reads ENV), the window's
+saved vault at the vault commit (`red_cause_probe.default_probe`); the head is probed first (green reads ENV), the window's
 start next (red reads UNKNOWN: older than the close), then bisection, then the located pair re-run once.
 
 `scripts/mc_cl599_close_results.py`, pre-registered in its docstring before the first run (P1 wrong-PEER at most 1%

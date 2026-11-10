@@ -40,7 +40,8 @@ def print_causes(v: dict, cur) -> None:
     queue's record carries it. It never changes the verdict, and a failure to locate is printed, never raised."""
     try:
         from adaptive_apex.governance import red_cause as RC
-        for c in RC.close_causes(v, closer=cur.session, handed_on=cur.handed_on, repo=HC.REPO):
+        from adaptive_apex.governance import red_cause_probe as RP
+        for c in RP.close_causes(v, closer=cur.session, handed_on=cur.handed_on, repo=HC.REPO):
             print(RC.line(c))
     except Exception as exc:                                    # noqa: BLE001 - attribution never decides a close
         print(f"  red cause: not located ({type(exc).__name__}: {exc})")
