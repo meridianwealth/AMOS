@@ -158,3 +158,84 @@ new version (H2) also reads CL-623's added edges, because they change the versio
 ## 7. Results
 
 *(Appended after the runs. Nothing above this line changes after commit.)*
+
+### 7.1 H1, the probe
+
+Records are under the F139 selector-reach folder in `artifacts/`, at test-select-4. The gate reads
+the newest numbered run (`_r3`), and the unnumbered file is kept. `_r1`, `_r2` and `_r3` read
+identically, as in the table below. `_r2` and `_r3` re-ran the probe after its own writes were moved
+to exclusive creates, which the commit route's record-writer census required.
+- **The first run** (the unnumbered file) was a defect of the gate, not of the selector. The live
+  lane keeps only DECLARED tests, so it deselected both probe tests (rc 5) and loaded less.
+- **The second run** declared them for every lane, and the hermetic and xdist runs deselected them
+  instead. `gate_report` kept the first record (CL-205), so this run exists only in its scratch
+  output. It is stated here so the count of trials is whole.
+- **`_r1`** declares them for the live lane alone. Every configuration ran both tests (rc 1, one
+  planted failure). The xdist run wrote 3 process records (controller and two workers).
+
+| Configuration | Harness modules loaded | Missed by one-hop | static | import-time |
+|---|---|---|---|---|
+| hermetic | 10 | 0 | 0 | 3 |
+| live | 10 | 0 | 0 | 3 |
+| unset | 10 | 0 | 0 | 3 |
+| xdist2 | 10 | 0 | 0 | 3 |
+
+In the probe's copy, the arm sizes are one-hop 14, static 37 (no `scripts/` or `tools/` in the
+copy) and import-time 8. **Admissible: one-hop and static. Import-time is refused**, because it
+misses `locked_append.py` and two others that functions conftest calls import. The copy loads the
+same 10 modules the in-place run of §5 loaded (11 there, counting `adaptive_apex/__init__.py`,
+which is a whole-suite file), so the copy is faithful on this measure.
+
+### 7.2 H2, the replay
+
+`replay_test-select-4.json` uses CL-554's own events. There are 200 co-change commits and, new
+since test-select-3, 9 nightly events from the promotion chain, for N = 304.
+- **Harness lost events, one-hop against static: 0.**
+- Shipped recall is 0.9671, against 0.9661 at test-select-3. The arm alone reads 0.9572.
+- Commits whose change selected the whole suite fell from 17 under the static harness to 9 under
+  one-hop.
+- H2 PASSES, and by H3 one-hop ships.
+
+### 7.3 H4, the dynamic sample
+
+At test-select-4 the sample's Python misses are 1 test (`test_health_benchmark.py`), against 2 at
+test-select-3. It has no new miss. Data misses are 1, against 3.
+
+### 7.4 The fixes, on this tree
+
+| Reading | Before | After |
+|---|---|---|
+| gates attributed to `fee_ladder.py` / reaching it | 1 / 326 | 327 / 327 |
+| gates attributed to `health/ledger.py` / reaching it | 29 / 326 | 327 / 327 |
+| tests a change to `tools/hooks/pre_tool_use.py` selects | 0 | 7 (the two importers, and five that name the file in a string) |
+| harness modules | 80 | 14 |
+| tests `data_vendors/market_data.py` selects | all 793 (harness) | 636 |
+
+Gates: `scripts/mc_f139_selector_reach.py` GREEN, 4 of 4 plants RED. `scripts/mc_cl554_suite_time.py`
+GREEN at test-select-4, 7 of 7 plants RED.
+
+## 8. Break test (drill step 14)
+
+- **Reused holdout.** H2 reads CL-554's pre-registered events unchanged, and H-A2 was chosen in §6
+  before the replay ran. The only figure carried over is the ratified 0.95.
+- **Hindsight labels.** None. The probe and the replay read code and history, not outcomes chosen
+  after the fact.
+- **Small N.** N is 304 events. "Zero lost" is structural: an event lost by narrowing is one the
+  static harness selected only through the whole suite. The 9 nightly events are the first real
+  failures this selector has met.
+- **Uncounted trials.** H-A1 and H-A2 were each measured once. The two broken probe runs are
+  recorded and changed no rule.
+- **A settled ruling re-opened.** None. Addendum 1116's "no thinning" governs GATES at a close.
+  CL-574 narrows the harness of the TEST selector, which the drill's step 18 reads, and it selects a
+  superset wherever H1 sees a load.
+- **A module duplicated.** None. Attribution reuses `test_select.Index`, which `gate_closure`
+  already builds on, and the harness reuses `direct_edges`.
+- **Found by the break test.** A gate's reuse key (`gate_closure.closure_digest`) reads `TS.scan`,
+  which now resolves `tools/**`. Keys of gates that reach a tools subpackage change once, so a
+  stored GREEN reads as unreusable once. That is the safe direction, and it is recorded, not fixed.
+
+**Agreement:** code (what runs), vault (CL-560's ruling, and CL-574's "waits on the replay F139
+owns") and research (static RTS needs a dynamic check) agree on the shape. The legs DISAGREE in one
+place: CL-554's rule 3 now reads "retire the regex" (9 nightly events, none missed, lower bound
+above 0.90), while the close still runs the regex additively. That is a separate act on
+`handoff_check`, logged as a fault rather than taken here.

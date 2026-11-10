@@ -139,6 +139,13 @@ def replay_one(ev):
             res[arm] = {"selected": len(sel["tests"]), "of": sel["of"],
                         "hit": sorted(t for t in ev["tests"] if t in set(sel["tests"])),
                         "whole": bool(sel["whole_suite"])}
+        # F139 / CL-574 (R-F139 §6, H2): the shipped arm read again under the STATIC harness, so a
+        # narrowed harness can be checked for the events it loses
+        idx = TS.Index(td, TS.ARM, scanned=sc)
+        idx.harness = TS.harness(Path(td), idx.imports, idx.text, rule="static", graph=idx.graph)
+        sel = TS.select(ev["changed"], index=idx)
+        res["static_harness"] = {"hit": sorted(t for t in ev["tests"] if t in set(sel["tests"])),
+                                 "whole": bool(sel["whole_suite"]), "selected": len(sel["tests"])}
         rx = _regex(ev["changed"], td)
         of = res["all"]["of"]
         res["regex"] = {"selected": len(rx), "of": of, "hit": sorted(t for t in ev["tests"] if t in rx),
@@ -222,10 +229,16 @@ def run_replay() -> dict:
     rec = {"selector_version": TS.VERSION, "prereg": PREREG_COMMIT, "start": START,
            "arms": arms, "arm_by_rule": arm, "regex_retired_by_rule": retire,
            "nightly_events": sum(len(e["tests"]) for e in night), "nightly_missed": missed_n,
+           "harness_rule": TS.HARNESS_RULE,
+           "harness_lost_events": [{"commit": r["commit"][:10], "test": t} for r in res_c + res_n
+                                   for t in r["arms"]["static_harness"]["hit"] if t not in r["arms"][TS.ARM]["hit"]],
+           "harness_whole_suite_commits": {
+               "static": sum(1 for r in res_c if r["arms"]["static_harness"]["whole"]),
+               TS.HARNESS_RULE: sum(1 for r in res_c if r["arms"][TS.ARM]["whole"])},
            "co_change": read_arms(res_c), "shipped_union_hits": union, "shipped_n": total,
            "shipped_recall": union / total if total else None,
            "commits": [{"commit": r["commit"][:10],
-                        "fraction": {a: round(r["arms"][a]["selected"] / max(1, r["arms"][a]["of"]), 4)
+                        "fraction": {a: round(r["arms"][a]["selected"] / max(1, r["arms"][TS.ARM]["of"]), 4)
                                      for a in r["arms"]}} for r in res_c]}
     return rec
 

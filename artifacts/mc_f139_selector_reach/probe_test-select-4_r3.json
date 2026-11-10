@@ -1,0 +1,182 @@
+{
+ "admissible": {
+  "import-time": false,
+  "one-hop": true,
+  "static": true
+ },
+ "arms": {
+  "import-time": [
+   "adaptive_apex/governance/__init__.py",
+   "adaptive_apex/governance/authority.py",
+   "adaptive_apex/governance/gate_evidence.py",
+   "adaptive_apex/governance/git_env.py",
+   "adaptive_apex/governance/live_root.py",
+   "adaptive_apex/governance/suite_lanes.py",
+   "adaptive_apex/governance/suite_store_guard.py",
+   "conftest.py"
+  ],
+  "one-hop": [
+   "adaptive_apex/governance/__init__.py",
+   "adaptive_apex/governance/authority.py",
+   "adaptive_apex/governance/gate_evidence.py",
+   "adaptive_apex/governance/git_env.py",
+   "adaptive_apex/governance/live_root.py",
+   "adaptive_apex/governance/locked_append.py",
+   "adaptive_apex/governance/proof_commits.py",
+   "adaptive_apex/governance/repo_watch.py",
+   "adaptive_apex/governance/suite_lanes.py",
+   "adaptive_apex/governance/suite_store_guard.py",
+   "adaptive_apex/governance/test_durations.py",
+   "adaptive_apex/runtime/__init__.py",
+   "adaptive_apex/runtime/durable_replace.py",
+   "conftest.py"
+  ],
+  "static": [
+   "adaptive_apex/compliance/__init__.py",
+   "adaptive_apex/compliance/crypto_screening.py",
+   "adaptive_apex/compliance/eligibility_registry.py",
+   "adaptive_apex/compliance/purification.py",
+   "adaptive_apex/compliance/sharia.py",
+   "adaptive_apex/compliance/universe.py",
+   "adaptive_apex/config.py",
+   "adaptive_apex/execution/__init__.py",
+   "adaptive_apex/execution/account_conversion.py",
+   "adaptive_apex/execution/account_fee_state.py",
+   "adaptive_apex/execution/cost_registry.py",
+   "adaptive_apex/execution/cost_schedule_config.py",
+   "adaptive_apex/execution/fee_ladder.py",
+   "adaptive_apex/execution/kappa_estimate.py",
+   "adaptive_apex/execution/per_instrument_cost.py",
+   "adaptive_apex/execution/venue_fee_adapter_base.py",
+   "adaptive_apex/execution/venue_fee_factory.py",
+   "adaptive_apex/execution/venue_fee_measure.py",
+   "adaptive_apex/execution/venue_fee_notional.py",
+   "adaptive_apex/execution/venue_fee_notional_min.py",
+   "adaptive_apex/execution/venue_fee_per_share.py",
+   "adaptive_apex/governance/__init__.py",
+   "adaptive_apex/governance/authority.py",
+   "adaptive_apex/governance/gate_evidence.py",
+   "adaptive_apex/governance/git_env.py",
+   "adaptive_apex/governance/live_root.py",
+   "adaptive_apex/governance/locked_append.py",
+   "adaptive_apex/governance/proof_commits.py",
+   "adaptive_apex/governance/repo_watch.py",
+   "adaptive_apex/governance/suite_lanes.py",
+   "adaptive_apex/governance/suite_store_guard.py",
+   "adaptive_apex/governance/test_durations.py",
+   "adaptive_apex/health/__init__.py",
+   "adaptive_apex/runtime/__init__.py",
+   "adaptive_apex/runtime/config_resolution.py",
+   "adaptive_apex/runtime/durable_replace.py",
+   "conftest.py"
+  ]
+ },
+ "configs": {
+  "hermetic": {
+   "loaded": [
+    "adaptive_apex/governance/__init__.py",
+    "adaptive_apex/governance/authority.py",
+    "adaptive_apex/governance/gate_evidence.py",
+    "adaptive_apex/governance/git_env.py",
+    "adaptive_apex/governance/live_root.py",
+    "adaptive_apex/governance/locked_append.py",
+    "adaptive_apex/governance/repo_watch.py",
+    "adaptive_apex/governance/suite_lanes.py",
+    "adaptive_apex/governance/suite_store_guard.py",
+    "adaptive_apex/governance/test_durations.py"
+   ],
+   "missed_by": {
+    "import-time": [
+     "adaptive_apex/governance/locked_append.py",
+     "adaptive_apex/governance/repo_watch.py",
+     "adaptive_apex/governance/test_durations.py"
+    ],
+    "one-hop": [],
+    "static": []
+   },
+   "processes": 1,
+   "rc": 1,
+   "summary": "1 failed, 1 passed in 0.20s"
+  },
+  "live": {
+   "loaded": [
+    "adaptive_apex/governance/__init__.py",
+    "adaptive_apex/governance/authority.py",
+    "adaptive_apex/governance/gate_evidence.py",
+    "adaptive_apex/governance/git_env.py",
+    "adaptive_apex/governance/live_root.py",
+    "adaptive_apex/governance/locked_append.py",
+    "adaptive_apex/governance/repo_watch.py",
+    "adaptive_apex/governance/suite_lanes.py",
+    "adaptive_apex/governance/suite_store_guard.py",
+    "adaptive_apex/governance/test_durations.py"
+   ],
+   "missed_by": {
+    "import-time": [
+     "adaptive_apex/governance/locked_append.py",
+     "adaptive_apex/governance/repo_watch.py",
+     "adaptive_apex/governance/test_durations.py"
+    ],
+    "one-hop": [],
+    "static": []
+   },
+   "processes": 1,
+   "rc": 1,
+   "summary": "1 failed, 1 passed in 0.21s"
+  },
+  "unset": {
+   "loaded": [
+    "adaptive_apex/governance/__init__.py",
+    "adaptive_apex/governance/authority.py",
+    "adaptive_apex/governance/gate_evidence.py",
+    "adaptive_apex/governance/git_env.py",
+    "adaptive_apex/governance/live_root.py",
+    "adaptive_apex/governance/locked_append.py",
+    "adaptive_apex/governance/repo_watch.py",
+    "adaptive_apex/governance/suite_lanes.py",
+    "adaptive_apex/governance/suite_store_guard.py",
+    "adaptive_apex/governance/test_durations.py"
+   ],
+   "missed_by": {
+    "import-time": [
+     "adaptive_apex/governance/locked_append.py",
+     "adaptive_apex/governance/repo_watch.py",
+     "adaptive_apex/governance/test_durations.py"
+    ],
+    "one-hop": [],
+    "static": []
+   },
+   "processes": 1,
+   "rc": 1,
+   "summary": "1 failed, 1 passed in 0.07s"
+  },
+  "xdist2": {
+   "loaded": [
+    "adaptive_apex/governance/__init__.py",
+    "adaptive_apex/governance/authority.py",
+    "adaptive_apex/governance/gate_evidence.py",
+    "adaptive_apex/governance/git_env.py",
+    "adaptive_apex/governance/live_root.py",
+    "adaptive_apex/governance/locked_append.py",
+    "adaptive_apex/governance/repo_watch.py",
+    "adaptive_apex/governance/suite_lanes.py",
+    "adaptive_apex/governance/suite_store_guard.py",
+    "adaptive_apex/governance/test_durations.py"
+   ],
+   "missed_by": {
+    "import-time": [
+     "adaptive_apex/governance/locked_append.py",
+     "adaptive_apex/governance/repo_watch.py",
+     "adaptive_apex/governance/test_durations.py"
+    ],
+    "one-hop": [],
+    "static": []
+   },
+   "processes": 3,
+   "rc": 1,
+   "summary": "1 failed, 1 passed in 1.09s"
+  }
+ },
+ "prereg": "d26e88edfaef9a9c9f00c7061d6c1f3f02e2bb3e",
+ "selector_version": "test-select-4"
+}

@@ -1,0 +1,20 @@
+{
+ "arm": "tests",
+ "data_misses": {
+  "tests/test_cost_band_registration.py": [
+   "legacy/data_root/market_events_2026-04-12.jsonl",
+   "legacy/data_root/market_events_2026-04-13.jsonl",
+   "legacy/data_root/market_events_2026-04-17.jsonl"
+  ]
+ },
+ "n": 60,
+ "python_misses": {
+  "tests/test_health_benchmark.py": [
+   "adaptive_apex/governance/id_registry.py"
+  ]
+ },
+ "ran": 60,
+ "seed": 554,
+ "tests_with_data_miss": 1,
+ "tests_with_python_miss": 1
+}

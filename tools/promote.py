@@ -60,17 +60,23 @@ def _tools_release():
     return mod
 
 
-def _modules_of(root: Path, graph):
-    """node -> the repo-relative module files its test file or gate reaches."""
-    from adaptive_apex.governance import release_gates as RG
+def _modules_of(root: Path, index=None):
+    """node -> the repo-relative files its test file or gate reaches.
+
+    F139 / CL-560's leftover (`research/R-F139-selector-reach.md`): the reach is the closure
+    that SELECTS the node, `test_select.Index.reach` (every import form, relative imports
+    included; a test's own string edges and the harness). It was the level-0 reader
+    `release_gates.gate_modules`, which saw 1 of the 326 gates reaching
+    `adaptive_apex/execution/fee_ladder.py` through a package's relative import, so §28.D
+    named no owner for the other 325."""
+    from adaptive_apex.governance import test_select as TS
+    idx = index if index is not None else TS.Index(root)
 
     def one(node: str):
         f = node[len(P.GATE_PREFIX):] if node.startswith(P.GATE_PREFIX) else node.split("::")[0]
-        p = root / f
-        if not p.is_file():
+        if not (root / f).is_file():
             return []
-        direct = RG.gate_modules(root, p.read_text(encoding="utf-8", errors="replace"))
-        return sorted(RG.closure(direct, graph) | {f})
+        return sorted(idx.reach(f) | {f})
     return one
 
 
@@ -142,7 +148,7 @@ def build_record(live: Path, full: str, *, on: dt.date, python: str, workers: in
     if failing and anc:
         root = where or cand
         rec["attributions"] = P.attribute(failing, RG.changed_paths(live, anc, full),
-                                          _modules_of(root, RG.module_graph(root)))
+                                          _modules_of(root))
     rec["sealed_record_sha256"] = sealed_digest
     if problem:
         rec["carried_problem"] = problem
