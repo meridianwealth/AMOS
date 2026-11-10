@@ -353,7 +353,7 @@ def _git_lines(root: Path, *args: str, stdin: str = "") -> Optional[list]:
 def _evidence_rel(tok: str, root: Path) -> Optional[str]:
     """`tok` as a repo-relative file on disk, never one outside the repo.
 
-    F146 / CL-603 (ledger addendum 1110): containment is LEXICAL. The path is
+    F146 / CL-603 (ledger addendum 1111): containment is LEXICAL. The path is
     normalised (`..` and `.` folded) and must stay under the root by its own
     spelling; links are never followed for that test. `resolve()` was used
     before and follows a junction OUT of the tree, so in a tree whose
