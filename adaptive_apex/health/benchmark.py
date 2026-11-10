@@ -1621,6 +1621,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a finished close reaches no one, reds carry no cause, and the routing
     # reaches new sessions only by message
     "CL-599": "K00:design",
+    # a submission preflight placed on the shared verify path; board-wide
+    # readers paid its git calls
+    "CL-600": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
