@@ -96818,3 +96818,48 @@ RULINGS: none asked. Self-resolved, researched and break-tested, IN FORCE, AWAIT
 FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/worktrees.py; adaptive_apex/governance/gate_copy.py; adaptive_apex/governance/gate_report.py; tools/worktree.py; scripts/mc_cl594_cl605_tree_lifecycle.py; tests/test_cl594_cl605_tree_lifecycle.py; research/R-CL594-CL605-tree-lifecycle-and-gate-copy.md; artifacts/mc_cl594_cl605_tree_lifecycle/run_2026-11-10.json; artifacts/mc_cl594_cl605_tree_lifecycle/e2e_2026-11-10.json; artifacts/mc_cl594_cl605_tree_lifecycle/e2e_2026-11-10_trial2.json (b8eacb1c); adaptive_apex/governance/id_registry.py; tests/test_one_register.py (e65a03ff); vault 05-build/open-items.md (e1ae76a8).
 
 *Dated note, 2026-11-10 (session adaptive-apex-oneclick-prod-8a):* RATIFIED — the five self-resolved rulings above, R-CL594-1, R-CL594-2, R-CL594-3, R-CL605-1 and R-CL605-2, were accepted by Hussain at this session's terminal, in his words: *"provisional rulings accepted"*. Read each as RATIFIED from this date, not IN FORCE, AWAITING PRESENTATION. No code changes; the build at b8eacb1c stands as built.
+
+## Addendum 1119 — F147 CL-584 BUILT: a one-point grid builds a station and a pick is still refused; CL-614 logged, a one-point family can never pass gate 1 (session adaptive-apex-oneclick-prod-3c; 2026-11-10)
+
+**Asked for.** amos-assistant handed F147-NR7-SINGLE-VARIANT (CL-584, split from F12 at 16c0de9a) to this session on Hussain's "yes", with his method verbatim: graded research first, a source arguing the other way, reconcile code, vault and research, Monte Carlo on any better design, the break-test list, self-resolved rulings marked. The worktree is the session's own (28.F). Research, graded sources, pre-registration, trials and break test: `research/R-CL584-one-point-station.md`.
+
+**The gap, named before the build.** `station_doors.build` called `spec_ensemble.ensemble` with no `omitted`. The ensemble refuses one member with nothing omitted and names the route itself: *"state that via `omitted` reasons upstream"*. F142 (cee38277) admitted `nr7_close` with a one-point grid, the only one of 33. Any release carrying cee38277 would have raised `EnsembleMisuse` in the creation judge on every nr7_close cell, and `scripts/mc_f12_station.py` and `scripts/mc_f102_averaged_trading.py` raised before any verdict on every promotion since.
+
+**Found by reading the code, R4 clause (a).** Three owners gave three answers about a one-member station. `averaged_position.station_positions` already stated its own wording for one. `averaged_position.station_spec` refused any recorded omission, so a one-point station that passed creation would have been refused at the forward stage. The judge stated nothing.
+
+**Built (c1e13eb7).**
+- `station_doors.build` takes `registered=`, the family's whole grid as the caller read it. `grid_omission` states `ONE_POINT_OMISSION` only when the grid IS that set and has one point. One point of a larger grid gets nothing, and the guard refuses it as before. The guard is unchanged.
+- The judge passes its `family_convention` grid. Both gates pass `GRIDS`.
+- `station_spec` reads that exact statement, verbatim, and only when its own re-derived grid has one point. It refuses every other omission as before. `station_positions` uses the shared constant.
+- The plateau door names the one-point cause. Its verdict is unchanged, CANNOT_EVALUATE.
+- `mc_f12_station`'s first run after the build still raised, at its OWN hand-built B2 ensemble, a second call site found by running it. That call now carries the station's statement. A one-member station adds no B2 row, because its two weightings are one object and the difference is zero by construction. This is stated in the gate's docstring; no invariant, threshold or plant moved.
+- Why not the other routes. Judging a one-point family as the candidate object would fork the ruled object (addendum 814) by grid size and leave both gates crashing. A second grid point changes the admitted object and owes F142's bench again. That is CL-614, below.
+
+**Measured.**
+- Gate `scripts/mc_cl584_one_point_station.py`, pre-registered in the note before its first run:
+  - Trial 1 crashed before any verdict: `low_vol` is in `GRIDS` with no single-instrument rule. The draw was amended to `rs.SINGLE` families, stated; no clause moved.
+  - Trial 2 **GREEN**: I1 to I6 held on 240 of 240 worlds. Plants P1 (vouch by length alone), P2 (no vouch) and P3 (statement dropped from the record) each read RED. Two trials in all.
+- On the live cache through `--cache-dir`, 2026-11-10:
+  - `mc_f12_station` **GREEN**: S0 to S5, D0 and G1 on 135 cells. B2 n=130, mean -0.00302, t -1.46, adopt_bets False, so the ruled weighting is unchanged.
+  - `mc_f102_averaged_trading` **GREEN**: I1 to I7 on 135 cells.
+
+**What the build does not move, logged as CL-614 (3cdba642; vault 7e126b85).** The plateau door evaluates no unregistered point. So a one-point family reads CANNOT_EVALUATE on every cell, and `robustness_gate`'s rule keeps the gate from passing. With the crash fixed, nr7_close is hunted, consumes counted looks, and can never pass.
+- The route is a second registered point: Crabel 1990 states NR4 and NR7 (grade B).
+- That changes the admitted object, so it owes F142's bench and CL-254's door again on the new station. It is engineering's under R-CL577-1. Only taking nr7_close out of the hunt meanwhile would be Hussain's.
+- The A-grade source against: range persistence (Parkinson 1980; Chou 2005, CARR) says a narrow range forecasts a narrow one. That bears on whether the rule earns anything, and is carried to CL-614.
+
+**SUITE.**
+- `tests/test_cl584_one_point_station.py`, new: 9 collected, 9 passed.
+- Station tests (test_f12_station, test_f102_averaged_trading, test_cl521_judge_late_fill, test_fill_convention): 116 collected, 116 passed before; with the new file, 125 collected, 125 passed after.
+- Closure set test-select-3 (360 files, 9 changed paths): 5779 collected, 5775 passed, 2 skipped, 2 failed.
+  - `test_health_nightly_smoke`'s timeout: CL-597, not re-run.
+  - `test_r24_proposal_legs`' nonconforming-note count: red at HEAD on 21 peer notes, CL-322. This note conforms and left the list.
+- One `test_fill_convention` pin reads the judge's call text. The new argument was placed before `fills=fill_plan)` so the pin stands unchanged.
+
+LEFTOVERS: CL-614, a one-point family can never pass gate 1; the second registered point and its re-admission are this cluster's next build — `CL-614`
+LEFTOVERS: CL-584 is BUILT and not yet FOLDED: its vault Status cell and the CL_DISPOSITION and folded entries wait for the fold, which this session did not reach before its context ran short — `LIMIT — handed to amos-assistant`
+LEFTOVERS: the nightly smoke test's timeout under concurrent load — `CL-597`
+LEFTOVERS: 21 peer research notes lack an R-24 leg or an Agreement line — `CL-322`
+
+RULINGS: none asked. Self-resolved, researched and break-tested, IN FORCE, AWAITING PRESENTATION (addendum 718): R-CL584-1 (a one-point grid is stated through the guard's own route, `omitted`, with one shared constant, only where the caller vouches the grid is the family's whole registered set), R-CL584-2 (the forward intake reads that exact statement as a fact about the grid it re-derives, only on a one-point grid, and refuses every other omission as before).
+FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/research/station_doors.py; adaptive_apex/testing/averaged_position.py; scripts/loop_background.py; scripts/mc_f12_station.py; scripts/mc_f102_averaged_trading.py; scripts/mc_cl584_one_point_station.py; tests/test_cl584_one_point_station.py; research/R-CL584-one-point-station.md; artifacts/mc_cl584_one_point_station/gate_2026-11-10.json; artifacts/mc_cl584_one_point_station/mc_f12_station_2026-11-10.json; artifacts/mc_cl584_one_point_station/mc_f102_averaged_trading_2026-11-10.json (c1e13eb7); adaptive_apex/health/benchmark.py; tools/fold_clusters.py (3cdba642); vault 05-build/open-items.md (7e126b85).
