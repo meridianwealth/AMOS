@@ -31,6 +31,7 @@ working tree, the same answer every control record uses (ARCH-06 §28.F).
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import sys
 from pathlib import Path
@@ -114,6 +115,41 @@ def render(root=None) -> str:
     )
 
 
+def _session_name():
+    """The session running this tool: AMOS_SESSION, else the declared name of
+    the Claude Code session in this process's chain (the skill runs the tool
+    from inside it); None when neither is known."""
+    name = os.environ.get("AMOS_SESSION")
+    if name:
+        return name
+    from adaptive_apex.governance import session_identity as SI
+    r = SI.live_reading(None)
+    o = r.observed
+    return o.name if o is not None and o.declared else None
+
+
+def dispatch_block(root=None, session=None) -> str:
+    """F160 / CL-658 (R-CL658-2, PROVISIONAL): the session's dispatched hand,
+    announced where a cleared session is certain to look. The SessionStart
+    hook does not run on /clear (R-LAW-1 ruled its matchers startup, resume and
+    compact), so a dispatched session that begins with this skill reads its
+    next cluster HERE. Empty when the session holds no dispatched hand; one
+    line naming the failure when it cannot be read, never a stop."""
+    try:
+        from adaptive_apex.governance import assignments as AS
+        from adaptive_apex.governance import dispatcher as DSP
+        from adaptive_apex.governance.live_root import live_root
+        session = session or _session_name()
+        lines = DSP.start_lines(AS._rows(AS.ledger_path()), session,
+                                DSP.read_rows(DSP.batch_path(live_root(root))))
+    except Exception as e:  # noqa: BLE001 - the method above stands; this is named, never silent
+        return f"\n=== YOUR NEXT CLUSTER — could not read the dispatcher ({type(e).__name__}: {e}) ===\n"
+    if not lines:
+        return ""
+    return ("\n=== YOUR NEXT CLUSTER — the dispatcher's hand (F160 / CL-658), read now ===\n\n"
+            + "\n".join(lines) + "\n")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true", help="read both records, print nothing")
@@ -133,6 +169,7 @@ def main(argv=None) -> int:
         return 2
     if not a.check:
         print(text, end="")
+        print(dispatch_block(a.root), end="")
     return 0
 
 

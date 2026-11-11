@@ -1,0 +1,506 @@
+"""THE LIVE DISPATCHER — the next cluster of an APPROVED batch for a free
+session, and the one-act hand (F160 / CL-658; research
+`research/R-LIVE-DISPATCHER.md`, the build's own note
+`research/R-CL658-live-dispatcher.md`).
+
+Hussain, in the assistant session, 2026-11-11: *"okay give it to A10 to build
+it"*, after the research note measured what a dispatcher is worth. Its finding
+governs the shape of this module:
+
+  * the PICK is the next approved cluster in `tools/fold_clusters.py --waves`
+    build order (`build_waves`, flattened), **regardless of conflict** — a
+    ready-first pick measured -2.3% and starved clusters (C4 fails), so it is
+    not built here;
+  * conflict is NOT decided at hand time: the claim taken at build start
+    (`adaptive_apex/governance/fold_claims.py` `decide`) is the truth and
+    waits or yields. The advisor only FORECASTS whether that claim would wait
+    now, so the session knows to research while it does (option B);
+  * the value is the HAND IN ONE ACT — worktree, hand with tree, binding —
+    so Hussain's part shrinks to `/clear` (-8.5% to -11.6% makespan at
+    0.75 to 1.0 h hand latency, D).
+
+TWO DESIGN CHOICES ARE HUSSAIN'S AND UNANSWERED. Both are built as the stated
+defaults and are PROVISIONAL (R-CL658-1 and R-CL658-2 in the build's note):
+
+  R-CL658-1 the approved batch's FORM: a dated, ordered list of cluster keys
+            with his word quoted verbatim, appended to `BATCH_REL` by the
+            assistant alone (`write_batch` refuses any other Claude Code
+            session). The dispatcher NEVER hands outside the current batch.
+  R-CL658-2 what STARTS a session: `/clear`, then the session begins with
+            /build-method, whose tool (`tools/build_method.py`) prints
+            `start_lines` ("YOUR NEXT CLUSTER ..."). The SessionStart hook
+            prints the same line at startup, resume and compact only: it does
+            NOT run on /clear, because R-LAW-1 ruled its matchers to be those
+            three, and adding `clear` is a ruling and a `.claude` write.
+
+What it does NOT do, stated: it never writes the claims ledger (the session
+claims at build start), never decides a conflict, never hands a cluster that
+is OPEN to anyone, never folds anything (stage c, "the close does the fold",
+is not built), and never forecasts touch sets (stage d).
+
+Determinism: no clock is read in here; every date is a parameter.
+"""
+from __future__ import annotations
+
+import json
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+
+REPO = Path(__file__).resolve().parents[2]
+
+#: The approved batches: one JSON row per act, append-only. A live store, kept
+#: out of git like its neighbours (the assignments board and the claims ledger).
+BATCH_REL = os.path.join("data", "governance", "dispatch", "batches.jsonl")
+#: The words every dispatched hand carries in its `why`, so the start hook and
+#: the nightly can tell a dispatched hand from a hand typed by the assistant.
+DISPATCH_TAG = "dispatched from batch"
+#: Who may write a batch (R-CL658-1, PROVISIONAL). Hussain's own terminal (no
+#: Claude Code session in the process chain) is allowed, as `actor_refusal` is.
+BATCH_WRITER = "amos-assistant"
+RESEARCH_ONLY = "RESEARCH ONLY to station 3 (ruling-blocked)"
+
+
+class DispatchRefused(Exception):
+    """A dispatcher act the record does not allow; the words say why."""
+
+
+# --------------------------------------------------------------------------
+# the approved batch (R-CL658-1, provisional)
+# --------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class Batch:
+    batch_id: str
+    on: str
+    clusters: Tuple[str, ...]
+    quote: str
+    by: str
+    why: str = ""
+
+
+def batch_path(root=None) -> Path:
+    return Path(root or REPO) / BATCH_REL
+
+
+def read_rows(path) -> List[dict]:
+    p = Path(path)
+    if not p.exists():
+        return []
+    out = []
+    with open(p, encoding="utf-8") as fh:
+        for i, line in enumerate(fh):
+            line = line.strip().strip("\x00")
+            if not line:
+                continue
+            try:
+                out.append(json.loads(line))
+            except ValueError as exc:     # a torn row is named, never skipped silently
+                raise DispatchRefused(f"{p}: row {i + 1} is not JSON ({exc})") from exc
+    return out
+
+
+def batches(rows: Iterable[dict]) -> Dict[str, Batch]:
+    """{batch_id: Batch} of every approved batch not later withdrawn."""
+    out: Dict[str, Batch] = {}
+    for r in rows:
+        if r.get("event") == "approved":
+            out[r["batch_id"]] = Batch(r["batch_id"], r["on"], tuple(r["clusters"]),
+                                       r["quote"], r["by"], r.get("why", ""))
+        elif r.get("event") == "withdrawn":
+            out.pop(r.get("batch_id"), None)
+    return out
+
+
+def current_batch(rows: Iterable[dict]) -> Optional[Batch]:
+    """The NEWEST approved batch still standing, in ledger order, or None.
+    One batch governs at a time: a new approval supersedes the last."""
+    rows = list(rows)
+    live = batches(rows)
+    for r in reversed(rows):
+        if r.get("event") == "approved" and r.get("batch_id") in live:
+            return live[r["batch_id"]]
+    return None
+
+
+def batch_refusal(*, batch_id: str, on: str, clusters: Sequence[str], quote: str,
+                  by: str, actor: Optional[str], known: Iterable[str],
+                  existing: Iterable[str]) -> Optional[str]:
+    """Pure: why a batch row may not be written, or None. `actor` is the
+    OBSERVED Claude Code session running the act (None from Hussain's own
+    terminal); `known` the board's cluster keys; `existing` batch ids."""
+    if actor is not None and actor != BATCH_WRITER:
+        return (f"a batch is written by {BATCH_WRITER} alone (R-CL658-1, provisional); "
+                f"this act runs in the session named {actor!r}")
+    if by != BATCH_WRITER and actor is not None:
+        return f"--by must be {BATCH_WRITER}"
+    if not batch_id or not on or not (quote or "").strip():
+        return "a batch names its id, its date and Hussain's word VERBATIM (the quote)"
+    if batch_id in set(existing):
+        return f"batch {batch_id!r} already exists: a batch is never rewritten, approve a new one"
+    if not clusters:
+        return "a batch names at least one cluster"
+    dup = sorted({c for c in clusters if list(clusters).count(c) > 1})
+    if dup:
+        return f"a cluster appears twice: {', '.join(dup)}"
+    unknown = [c for c in clusters if c not in set(known)]
+    if unknown:
+        return f"not on the board (tools/fold_clusters.py): {', '.join(unknown)}"
+    return None
+
+
+def write_batch(path, *, batch_id: str, on: str, clusters: Sequence[str], quote: str,
+                by: str, actor: Optional[str], known: Iterable[str], why: str = "") -> dict:
+    from adaptive_apex.governance.locked_append import pair_lock
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with pair_lock(str(p)):
+        rows = read_rows(p)
+        why_not = batch_refusal(batch_id=batch_id, on=on, clusters=clusters, quote=quote, by=by,
+                                actor=actor, known=known,
+                                existing=[r.get("batch_id") for r in rows])
+        if why_not:
+            raise DispatchRefused(why_not)
+        row = {"event": "approved", "batch_id": batch_id, "on": on, "clusters": list(clusters),
+               "quote": quote, "by": by}
+        if why:
+            row["why"] = why
+        with open(p, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+        return row
+
+
+def withdraw_batch(path, *, batch_id: str, on: str, by: str, why: str,
+                   actor: Optional[str]) -> dict:
+    from adaptive_apex.governance.locked_append import pair_lock
+    if actor is not None and actor != BATCH_WRITER:
+        raise DispatchRefused(f"a batch is withdrawn by {BATCH_WRITER} alone (R-CL658-1, provisional)")
+    if not (why or "").strip():
+        raise DispatchRefused("a withdrawal says why")
+    p = Path(path)
+    with pair_lock(str(p)):
+        if batch_id not in batches(read_rows(p)):
+            raise DispatchRefused(f"no standing batch {batch_id!r}")
+        row = {"event": "withdrawn", "batch_id": batch_id, "on": on, "by": by, "why": why}
+        with open(p, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+        return row
+
+
+# --------------------------------------------------------------------------
+# is the session free
+# --------------------------------------------------------------------------
+
+def freedom(session: str, state: dict, jobs: dict) -> Tuple[bool, str]:
+    """(free, why) for `session`. `state` is `assignments.fold`'s; `jobs` is
+    `close_queue.fold`'s. A session is FREE when every OPEN hand it holds has
+    its close submitted and not yet come back red: the queue event is what
+    frees a session (the research's design, section 3)."""
+    from adaptive_apex.governance import close_queue as CQ
+    busy = []
+    for key, hist in sorted(state.items()):
+        a = hist[-1] if hist else None
+        if a is None or a.state != "OPEN" or a.session != session:
+            continue
+        mine = [j for j in jobs.values() if j.cluster == key]
+        live = next((j for j in mine if j.state in CQ.ACTIVE), None)
+        if live is not None:
+            continue
+        last = max(mine, key=lambda j: j.submitted or "", default=None)
+        if last is not None and last.state == CQ.DONE and last.outcome in (CQ.CLOSED, CQ.ALREADY):
+            continue                     # closed; the board catches up at the close's own write
+        busy.append(key + (f" (its close came back {last.outcome}: the owner acts on it)"
+                           if last is not None and last.state == CQ.DONE else
+                           " (no close submitted)"))
+    if busy:
+        return False, f"{session} still holds {', '.join(busy)}"
+    return True, f"{session} holds no open hand without a submitted close"
+
+
+# --------------------------------------------------------------------------
+# the pick: the next approved cluster in --waves order
+# --------------------------------------------------------------------------
+
+@dataclass
+class Pick:
+    cluster: Optional[str]
+    wave: Optional[int] = None
+    research_only: bool = False
+    blocked_by: List[str] = field(default_factory=list)
+    skipped: List[Tuple[str, str]] = field(default_factory=list)
+    why: str = ""
+
+
+def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
+              blocked: Dict[str, List[str]], finished: Iterable[str],
+              held: Dict[str, str], known: Iterable[str]) -> Pick:
+    """Pure. The first cluster of `batch` in build-wave order that is on the
+    board, not finished, not OPEN to any session (`held`: key -> session) and
+    READY. When no batch cluster is ready, the first ruling-blocked one is
+    offered RESEARCH ONLY (stations 1-3, the research's section 3). Never a
+    cluster outside the batch. `waves` is `build_waves` as lists of keys."""
+    if batch is None:
+        return Pick(None, why="no approved batch stands: the dispatcher hands nothing outside one")
+    finished, known = set(finished), set(known)
+    rank = {k: (n, i) for n, w in enumerate(waves, 1) for i, k in enumerate(w)}
+    skipped: List[Tuple[str, str]] = []
+    ready: List[Tuple[Tuple[int, int], str]] = []
+    research: List[str] = []
+    for pos, key in enumerate(batch.clusters):
+        if key not in known:
+            skipped.append((key, "not on the board"))
+        elif key in finished:
+            skipped.append((key, "done"))
+        elif key in held:
+            skipped.append((key, f"OPEN to {held[key]}"))
+        elif key in blocked:
+            research.append(key)
+        elif key in rank:
+            ready.append((rank[key], key))
+        else:
+            skipped.append((key, "not in the build waves (no open row)"))
+    if ready:
+        (wave, _), key = min(ready)
+        return Pick(key, wave=wave, skipped=skipped,
+                    why=f"the first approved cluster in build order (wave {wave})")
+    if research:
+        key = research[0]
+        return Pick(key, research_only=True, blocked_by=list(blocked[key]), skipped=skipped,
+                    why=f"no approved cluster is ready; {RESEARCH_ONLY} by "
+                        f"{', '.join(blocked[key])}")
+    return Pick(None, skipped=skipped, why=f"batch {batch.batch_id} has nothing left to hand")
+
+
+# --------------------------------------------------------------------------
+# the claim forecast: would its build-start claim wait NOW
+# --------------------------------------------------------------------------
+
+def _base(unit: str) -> str:
+    path, sep, name = unit.partition("::")
+    return os.path.basename(path.replace("\\", "/")) + (sep + name if sep else "")
+
+
+@dataclass
+class Forecast:
+    verb: str                                  # claim | wait | yield
+    holders: List[str] = field(default_factory=list)
+    bookkeeping: List[str] = field(default_factory=list)
+    note: str = ("a FORECAST at basename level from the cluster's open rows; the claim "
+                 "taken at build start (tools/fold_claim.py) is the truth")
+
+
+def forecast(claims_state, session: str, cluster: str, units: Iterable[str],
+             bookkeeping: Iterable[str]) -> Forecast:
+    """Pure. `fold_claims.decide` against the claims held NOW, with both sides
+    reduced to basenames: `claim_units` names files by basename and the
+    claims ledger by repo path. A basename shared by two files reads as a
+    collision, the conservative direction. `bookkeeping` names the fold's
+    shared files, whose holders the fold (not the build) will wait on."""
+    from adaptive_apex.governance import fold_claims as FC
+    st = FC.State(waiting=dict(claims_state.waiting))
+    for k, h in claims_state.active.items():
+        st.active[k] = FC.Holding(h.session, h.cluster, {_base(u) for u in h.units}, h.alone,
+                                  seq=h.seq)
+    want = {_base(u) for u in units}
+    d = FC.decide(st, session, cluster, want)
+    books = {os.path.basename(b) for b in bookkeeping}
+    bk = sorted({f"{h.session}/{h.cluster} on {_base(u)}"
+                 for h in claims_state.active.values()
+                 if (h.session, h.cluster) != (session, cluster)
+                 for u in h.units if _base(u).partition("::")[0] in books})
+    return Forecast(d.verb, ["/".join(x) for x in d.holders], bk)
+
+
+# --------------------------------------------------------------------------
+# what the start hook prints (R-CL658-2, provisional)
+# --------------------------------------------------------------------------
+
+def dispatched_hands(events: Iterable[dict], session: str) -> List[dict]:
+    """The `handed` rows of `session`'s OPEN hands that the dispatcher wrote."""
+    from adaptive_apex.governance import assignments as AS
+    evs = list(events)
+    state = AS.fold(evs)
+    out = []
+    for key, hist in sorted(state.items()):
+        a = hist[-1] if hist else None
+        if a is None or a.state != "OPEN" or a.session != session:
+            continue
+        row = next((e for e in reversed(evs) if e.get("event") == "handed"
+                    and e.get("cluster") == key and e.get("session") == session), None)
+        if row is not None and DISPATCH_TAG in (row.get("why") or ""):
+            out.append(row)
+    return out
+
+
+def start_lines(events: Iterable[dict], session: Optional[str],
+                batch_rows: Iterable[dict] = ()) -> List[str]:
+    """`YOUR NEXT CLUSTER` lines for every dispatched OPEN hand of `session`,
+    else nothing: a session typed its hand in by the assistant reads its hands
+    on the OPEN HANDS line, as before. Clauses, not commands (addendum 940)."""
+    if not session:
+        return []
+    live = batches(batch_rows)
+    out = []
+    for row in dispatched_hands(events, session):
+        why = row.get("why") or ""
+        bid = why.split(DISPATCH_TAG, 1)[1].strip().split(",")[0].strip() if DISPATCH_TAG in why else ""
+        b = live.get(bid)
+        word = f' (Hussain, {b.on}: "{b.quote}")' if b else ""
+        out.append(f"YOUR NEXT CLUSTER: {row['cluster']}, rows {', '.join(row.get('rows') or []) or 'none open'}"
+                   f", dispatched {row.get('on')} {DISPATCH_TAG} {bid}{word}"
+                   + (f"; {RESEARCH_ONLY}" if RESEARCH_ONLY in why else "")
+                   + f"; tree {row.get('tree') or 'NOT RECORDED'}. It begins with the /build-method skill; "
+                     "the claim taken at build start decides any wait, and research runs while it waits.")
+    return out
+
+
+# --------------------------------------------------------------------------
+# the world as read now (IO), and the one-act hand
+# --------------------------------------------------------------------------
+
+@dataclass
+class Reading:
+    session: str
+    free: bool
+    free_why: str
+    batch: Optional[Batch]
+    pick: Pick
+    rows: List[str] = field(default_factory=list)
+    forecast: Optional[Forecast] = None
+    unread: List[str] = field(default_factory=list)
+
+
+def waves_view(fc, live_rows=None):
+    """(build waves, ruling-blocked, the sitting's read error or None) — the
+    two-layer view `--waves` prints. CL-645 (F27, session A4, in flight on
+    2026-11-11) names it `fold_clusters.next_view`; read there once it exists,
+    so the dispatcher and `--status` cannot order the waves differently, and
+    computed the same way here until then."""
+    nv = getattr(fc, "next_view", None)
+    if callable(nv):
+        return nv()
+    try:
+        qids, err = fc.ruling_queue_ids(), None
+    except Exception as exc:          # noqa: BLE001 - returned and named by the caller
+        qids, err = set(), exc
+    blocked = fc.ruling_blocked(qids, live_rows)
+    return fc.build_waves(set(blocked)), blocked, err
+
+
+def read_world(session: str, *, live=None, assign_root=None) -> Reading:
+    """Everything `next` needs, read once, from the live records: the batch,
+    the board, the close queue, the claims, the waves and the sitting."""
+    from adaptive_apex.governance import assignments as AS
+    from adaptive_apex.governance import close_queue as CQ
+    from adaptive_apex.governance import fold_claims as FC
+    from adaptive_apex.governance import handoff_check as H
+    from adaptive_apex.governance import live_root as LR
+    live = Path(live) if live is not None else Path(LR.live_root(REPO))
+    fc = H._tools_module("fold_clusters")
+    unread: List[str] = []
+    events = AS._rows(AS.ledger_path(assign_root))
+    state = AS.fold(events)
+    try:
+        jobs = CQ.fold(CQ.read(CQ.record_path(live)))
+    except Exception as exc:          # noqa: BLE001 - named: freedom then reads every hand busy
+        jobs = {}
+        unread.append(f"the close queue ({type(exc).__name__}: {exc})")
+    free, why = freedom(session, state, jobs)
+    batch = current_batch(read_rows(batch_path(live)))
+    with fc.one_read():
+        live_rows = fc.open_rows()
+        finished = fc.done_keys()
+        B, blocked, err = waves_view(fc, live_rows)
+        if err is not None:
+            unread.append(f"the rulings sitting ({type(err).__name__}: {err}): readiness UNVERIFIED")
+        waves = [[c.key for c in w] for w in B]
+    held = {k: h[-1].session for k, h in state.items() if h and h[-1].state == "OPEN"}
+    table = {c.key: c for c in fc.CLUSTERS}
+    pick = pick_next(batch, waves, blocked=blocked, finished=finished, held=held, known=table)
+    out = Reading(session, free, why, batch, pick, unread=unread)
+    if pick.cluster:
+        c = table[pick.cluster]
+        out.rows = [f"CL-{r}" for r in fc.open_in(c, live_rows)]
+        claims = FC.fold(FC.load(str(live / FC.LEDGER_REL)))
+        bk = set(fc.SHARED_WRITES) | {"tools/fold_clusters.py", "adaptive_apex/health/benchmark.py"}
+        out.forecast = forecast(claims, session, pick.cluster, fc.claim_units(c),
+                                [b for b in bk if not b.startswith("vault:") and b.endswith(".py")])
+    return out
+
+
+def hand_why(batch: Batch, pick: Pick) -> str:
+    return (f"{DISPATCH_TAG} {batch.batch_id}, {pick.why}"
+            + (f"; {RESEARCH_ONLY}" if pick.research_only else ""))
+
+
+def dispatch(session: str, *, by: str, on: str, main, live=None, assign_root=None,
+             line: Optional[dict] = None, reading: Optional[Reading] = None) -> dict:
+    """THE ONE ACT: the session's own worktree (added, or the bound one
+    synced), then the hand with its tree, citing the batch. Refused when the
+    session is not free, no batch stands, or nothing in it is left to hand.
+    Returns what was done, for the tool to print."""
+    from adaptive_apex.governance import assignments as AS
+    from adaptive_apex.governance import session_binding as SB
+    from adaptive_apex.governance import worktrees as WT
+    r = reading or read_world(session, live=live, assign_root=assign_root)
+    if not r.free:
+        raise DispatchRefused(f"not free: {r.free_why}")
+    if r.batch is None or not r.pick.cluster:
+        raise DispatchRefused(r.pick.why)
+    if r.pick.cluster not in r.batch.clusters:      # belt and braces: never outside the batch
+        raise DispatchRefused(f"{r.pick.cluster} is not in batch {r.batch.batch_id}")
+    done = []
+    b = SB.bindings(AS._rows(AS.ledger_path(assign_root)), main).get(session)
+    own = bool(b is not None and b.tree and b.source in ("handed", "bound")
+               and os.path.isdir(b.tree) and not SB.is_shared_tree(b.tree))
+    if own:
+        tree = b.tree
+        ok, words = WT.sync(main, tree)
+        done.append(f"tree {tree} kept (bound {b.on}); sync: {'fast-forwarded' if ok else 'NOT synced - ' + words[-200:]}")
+    elif b is not None and b.tree and b.source in ("handed", "bound") and not os.path.isdir(b.tree):
+        raise DispatchRefused(f"{session} is bound to {b.tree}, which is gone: "
+                              "clear it with tools/worktree.py first")
+    else:
+        notes: list = []
+        try:
+            tree = str(WT.add(main, session, by=by, on=on, root=assign_root, notes=notes,
+                              why=f"{DISPATCH_TAG} {r.batch.batch_id}: own tree for {r.pick.cluster} (28.F)"))
+        except WT.WorktreeRefused as exc:
+            raise DispatchRefused(f"no tree for {session}, nothing handed: {exc}") from exc
+        done.append(f"tree {tree} ADDED and bound" + (f" ({'; '.join(notes)})" if notes else ""))
+    row = AS.hand(r.pick.cluster, session, by=by, on=on, rows=r.rows, root=assign_root,
+                  why=hand_why(r.batch, r.pick), tree=tree, line=line)
+    done.append(f"HANDED {r.pick.cluster} -> {session} ({on}, by {by}); rows {row['rows'] or 'none open'}")
+    return {"cluster": r.pick.cluster, "tree": tree, "row": row, "done": done, "reading": r}
+
+
+def render(r: Reading) -> List[str]:
+    """The advisor's words, for `tools/dispatch.py next`."""
+    out = [f"SESSION {r.session}: {'FREE' if r.free else 'NOT FREE'} - {r.free_why}"]
+    if r.batch is None:
+        out.append("BATCH: none stands - the dispatcher hands nothing (R-CL658-1, provisional)")
+    else:
+        out.append(f'BATCH {r.batch.batch_id} ({r.batch.on}, {len(r.batch.clusters)} cluster(s)): '
+                   f'Hussain: "{r.batch.quote}"')
+    for k, why in r.pick.skipped:
+        out.append(f"  skipped {k}: {why}")
+    if r.pick.cluster:
+        out.append(f"NEXT: {r.pick.cluster}"
+                   + (f" (wave {r.pick.wave})" if r.pick.wave else "")
+                   + f", rows {', '.join(r.rows) or 'none open'} - {r.pick.why}")
+        f = r.forecast
+        if f is not None:
+            if f.verb == "claim":
+                out.append("  CLAIM FORECAST: would be granted now")
+            else:
+                out.append(f"  CLAIM FORECAST: would {f.verb.upper()} on {', '.join(f.holders)} - "
+                           "the session researches (stations 1-6) while it waits")
+            if f.bookkeeping:
+                out.append(f"  FOLD FORECAST: the bookkeeping files are held by {'; '.join(f.bookkeeping)}")
+            out.append(f"  ({f.note})")
+    else:
+        out.append(f"NEXT: nothing - {r.pick.why}")
+    for u in r.unread:
+        out.append(f"COULD NOT READ: {u}")
+    return out

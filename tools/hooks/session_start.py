@@ -173,6 +173,17 @@ def progress_lines(session: str, cwd: str) -> str:
     return fl.progress_block(views) if views else "BUILD PROGRESS: no open hand on the board"
 
 
+def dispatch_lines(session: str, cwd: str) -> list:
+    """F160 / CL-658: "YOUR NEXT CLUSTER" for each OPEN hand the dispatcher
+    wrote (`tools/dispatch.py hand`), with the batch's quoted word; nothing
+    for a hand the assistant typed. Read-only, like the rest of this script."""
+    from adaptive_apex.governance import assignments as AS, live_root
+    from adaptive_apex.governance import dispatcher as DSP
+    live = live_root.live_root(cwd)
+    return DSP.start_lines(AS._rows(AS.ledger_path()), session,
+                           DSP.read_rows(DSP.batch_path(live)))
+
+
 def fit(out: str) -> str:
     """`out` within BUDGET: whole trailing clauses of the section 28 block are
     dropped and named, never a clause cut mid-sentence; only if that is not
@@ -232,6 +243,11 @@ def compose(event: dict, *, project: str, vault=None, env=None, sessions_dir=Non
             parts += ["", progress_lines(session, cwd)]
         except Exception as e:              # noqa: BLE001
             unread.append(f"the builder log's progress ({type(e).__name__}: {e})")
+    if session:
+        try:                                # F160 / CL-658: a dispatched hand, announced (R-CL658-2, provisional)
+            parts += dispatch_lines(session, cwd)
+        except Exception as e:              # noqa: BLE001
+            unread.append(f"the dispatcher's batch ({type(e).__name__}: {e})")
     try:                                    # F154 / CL-646: the method skill and addendum 1134's route
         parts += session_route_lines(session)
     except Exception as e:                  # noqa: BLE001
