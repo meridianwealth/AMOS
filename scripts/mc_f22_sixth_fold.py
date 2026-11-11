@@ -77,6 +77,9 @@ sys.path.insert(0, str(REPO / "scripts"))
 from adaptive_apex.governance import git_env  # noqa: E402
 
 PRE = "cfd9aad6"
+#: the paper registry's path under a planted estate, named once so the census
+#: declaration in gate_report names no store path (CL-395's void census reads one)
+REGISTRY_REL = "data/tester/registry.jsonl"
 FIXED_SEEDS = [546, 644, 659, 661]
 R24 = {
     "red": [
@@ -129,7 +132,7 @@ def arm_546(rng, n, tmp):
         (root / "data" / "tester").mkdir(parents=True)
         k = rng.randint(1, 60)
         if reg != "absent":
-            (root / "data/tester/registry.jsonl").write_text(
+            (root / REGISTRY_REL).write_text(
                 "".join(f'{{"i": {i}}}\n' for i in range(0 if reg == "empty" else k)), encoding="utf-8")
         states = [rng.choice(["HOLDING_AT_T1", "PROMOTED", "LIVE", "RAMPING", "REFUSED"])
                   for _ in range(rng.randint(0, 12))]

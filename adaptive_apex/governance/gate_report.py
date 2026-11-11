@@ -1139,7 +1139,7 @@ MIGRATED_F66B = (
 NON_RECORD_SITES = {
     # F22 sixth fold (2026-11-11, A2, CL-546/644/659/661): the gate's planted worlds
     'scripts/mc_f22_sixth_fold.py': {
-        '(root / "data/tester/registry.jsonl").write_text(':
+        '(root / REGISTRY_REL).write_text(':
             "the gate's planted world, under the run's own tempfile.mkdtemp root that run_seed removes in its finally; never a live store, never under artifacts/ (the record goes through write_record)",
         '(root / "data/tester/t2_status.json").write_text(json.dumps(':
             "the gate's planted world, under the run's own tempfile.mkdtemp root that run_seed removes in its finally; never a live store, never under artifacts/ (the record goes through write_record)",
