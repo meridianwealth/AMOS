@@ -2369,6 +2369,9 @@ CL_DISPOSITION: dict = {
     "560": FOLDED_DONE,
     "574": FOLDED_DONE,
     "623": FOLDED_DONE,
+    # F139 (2026-11-11, prod-0d, addendum 1128): CL-625 the close selects by the closure alone, CL-554 rule 3
+    # having retired the regex, and the nightly's per-cluster look takes the tests one step out (commit a7123a7b)
+    "625": FOLDED_DONE,
     # F150 (2026-11-10, prod-db, addendum 1123): CL-620 the write-before-read trap is refused at the tool call,
     # read on the Python a call runs (shell, Write and Edit of a .py file); CL-621 the ledger and the vault
     # registers are copied on every change and a loss pages (f6b1a25e, 9904a536; R-CL620-1, R-CL620-2,

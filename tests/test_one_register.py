@@ -1059,8 +1059,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "9397ba75366c2b39e743a9a92b967dae3c5e5bec"~~   # its pin, struck 2026-11-10 by the F139 hand #2 fold below
 #: ~~UNFOLDED_CL_BASELINE = 91~~   # 2026-11-10 by the F139 hand #2 fold (prod-0d, ledger addendum 1126; left since the pin: CL-560, CL-574, CL-623; arrived: CL-624, CL-625) MEASURED with tools/ratchet_pin.py at vault 93156ba
 #: ~~UNFOLDED_CL_VAULT = "93156ba3903dfde0ca599047d85f81409807a451"~~   # its pin, struck 2026-11-11 by the F140 / CL-628 fold below
-UNFOLDED_CL_BASELINE = 94   # 2026-11-11 by the F140 / CL-628 fold (prod-6c, a note under ledger addendum 1120; left since the pin: CL-628; arrived: CL-626, CL-627, CL-628, CL-629) MEASURED with tools/ratchet_pin.py at vault a3f97dd
-UNFOLDED_CL_VAULT = "a3f97dd4cd3a0356a91e21661c0c0c3a6eff8a57"
+#: ~~UNFOLDED_CL_BASELINE = 94   # 2026-11-11 by the F140 / CL-628 fold (prod-6c, a note under ledger addendum 1120; left since the pin: CL-628; arrived: CL-626, CL-627, CL-628, CL-629) MEASURED with tools/ratchet_pin.py at vault a3f97dd~~
+#: ~~UNFOLDED_CL_VAULT = "a3f97dd4cd3a0356a91e21661c0c0c3a6eff8a57"~~   # its pin, struck 2026-11-11 by the F139 / CL-625 fold below
+UNFOLDED_CL_BASELINE = 93   # 2026-11-11 by the F139 / CL-625 fold (prod-0d, ledger addendum 1128; left since the pin: CL-625; arrived: none) MEASURED with tools/ratchet_pin.py at vault a96cbc0
+UNFOLDED_CL_VAULT = "a96cbc0f4f0329d6ae446e4c2cacbdd80610d835"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1534,6 +1536,7 @@ FOLDED_CL_IDS = frozenset({
     "560",    # FOLDED_DONE (no register row) - 28.D attribution through the selecting closure; selection R-CL591-1, no thinning (F139, addendum 1126)
     "574",    # FOLDED_DONE (no register row) - the test harness is conftest's imports plus one hop, then import-time edges (F139, addendum 1126)
     "623",    # FOLDED_DONE (no register row) - a module below a tools subpackage selects its tests (F139, addendum 1126)
+    "625",    # FOLDED_DONE (no register row) - the close selects by the closure, the regex retired by CL-554 rule 3; the nightly looks one step out (F139, addendum 1128)
     "620",    # FOLDED_DONE (no register row) - the write-before-read trap refused at the tool call (F150, addendum 1123)
     "621",    # FOLDED_DONE (no register row) - the ledger and registers copied per change, a loss pages (F150, addendum 1123)
     "603",    # FOLDED_DONE (no register row) - citation containment is lexical, so a junctioned artifacts/ file resolves (F146, addendum 1111)
