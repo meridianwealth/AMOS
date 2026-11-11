@@ -1625,7 +1625,7 @@ CLUSTERS = (
     Cluster(
         key="F131-INTRADAY-HORIZON",
         mechanism="the hunt runs daily rules on sub-day bars and scopes every newer family to 1d, and the judge prices a sub-day decision at the next close while the fill delay is unmeasured, so no intraday horizon has ever been tested or could pass",
-        rows=("517", "519", "520", "521", "541", "568", "578", "629"),
+        rows=("517", "519", "568", "578"),
         founded_on=("517",),
         files=("adaptive_apex/research/family_scope.py", "adaptive_apex/research/theme_variants.py", "scripts/run_specifications.py", "adaptive_apex/research/fill_convention.py"),
         tier=2,
@@ -1783,6 +1783,15 @@ CLUSTERS = (
         files=("adaptive_apex/governance/shell_law.py", "tools/hooks/pre_tool_use.py", "adaptive_apex/governance/register_shape.py"),
         tier=2,
         note="Hussain 2026-11-10 '3 and 4 to prod-db' (items 3 and 4 of the Claude Code feature list) DECLINED PROPOSALS at intake — F121-AGENT-LAW-HOOKS: F121 refuses the standing rules' forbidden git and kill forms and sanctions them; this protects a shared file's CONTENT from a session's own script, reads Write and Edit script bodies, and adds a per-change watcher and snapshot.",
+    ),
+    Cluster(
+        key="F153-BROKER-BAR-CUTOVER",
+        mechanism="a live sub-day decision is still taken on the tester's hourly cycle from EODHD's bars and priced in the judge under a declared delay bound, where R-CL629-1 rules it reads its executing broker's own bars on a scheduler timed by that feed's measured publication lag; so the broker bar readers, the cutover to one scheduler process, the derived bound and the re-judgement under it are unbuilt",
+        rows=("629", "521", "520", "541"),
+        founded_on=("629",),
+        files=("adaptive_apex/runtime/bar_scheduler.py", "adaptive_apex/runtime/publication_lag.py", "adaptive_apex/research/fill_convention.py", "scripts/daemon_manager.py", "scripts/t2_live_run.py"),
+        tier=2,
+        note="Opened 2026-11-11 by adaptive-apex-oneclick-prod-a1, a re-clustering out of F131-INTRADAY-HORIZON on R-CL629-1 (ledger addendum 1129): F131 built the intraday family, the bar scheduler and the publication-lag measurement; what remains is the live cutover R-CL629-1 (v) names, a different mechanism, opened with no owner named. CL-521 carries the unruled time-in-force of a live sub-day order (R-CL521-3 (iv)). DECLINED PROPOSALS at intake — F131-INTRADAY-HORIZON: F131 is the sub-day family and its judge pricing in research; this is the LIVE path's bars, cadence and bound after R-CL629-1, which moves the live loop and not the hunt; F132-LOOP-SCHEDULER: F132 is the tester loop's single clock and its store re-reading; this cluster consumes a scheduler for the live sub-day path only, and the tester's own cadence stays F132's; F63-EXECUTION-LATENCY-UNMEASURED: F63 measures accept-to-fill from the order journal; this is the data feed's publication lag and the broker's own bars, which F63 does not read.",
     ),
     Cluster(
         key="F151-HOOK-UPKEEP",
