@@ -276,3 +276,44 @@ def test_the_order_worlds_hold_as_built(tmp_path):
     for s in range(40):
         ok, _ = gate.order_world(random.Random(s), tmp_path, None, head)
         assert all(ok.values()), (s, ok)
+
+
+# --------------------------------------------------------------- CL-595 (F132)
+# The gate ran in neither lane of the sealed suite: the order world and the
+# oracle read the live cache file, which the hermetic lane lacks, and J6's head
+# arm read `git show 87d58a96:`, which the live lane's history-less export
+# cannot answer. Both inputs are now frozen beside the gate.
+
+def test_the_order_world_needs_no_live_cache_and_no_git_history(tmp_path, monkeypatch):
+    """THE PLANT: no repository cache in reach and git unable to answer. On the
+    commit before CL-595 this raised FileNotFoundError (the cache) or compiled
+    an empty head module (the history)."""
+    def no_git(*a, **k):
+        raise AssertionError("the gate asked git")
+    monkeypatch.setattr(gate.subprocess, "run", no_git)
+    monkeypatch.setattr(gate, "REPO", tmp_path / "no-such-repo")
+    head = gate._head_module()
+    assert hasattr(head, "_await_fill")
+    ok, _ = gate.order_world(random.Random(3), tmp_path, None, head)
+    assert all(ok.values()), ok
+    assert t2.REPO != gate.CACHE_ROOT              # restored after the world
+
+
+def test_the_frozen_head_source_is_the_commits_file_where_history_exists():
+    """THE TWIN: where git can answer, the frozen copy is that commit's file."""
+    import subprocess
+    from adaptive_apex.governance.git_env import scrubbed
+    got = subprocess.run(["git", "-C", str(gate.REPO), "show",
+                          f"{gate.HEAD_COMMIT}:scripts/t2_live_run.py"],
+                         capture_output=True, text=True, encoding="utf-8", env=scrubbed())
+    if got.returncode != 0 or not got.stdout:
+        pytest.skip("no git history here (a sealed export); the pin alone holds")
+    assert got.stdout.replace("\r\n", "\n") == gate.head_source()
+
+
+def test_a_frozen_head_source_that_drifts_from_its_pin_is_refused(tmp_path, monkeypatch):
+    bad = tmp_path / "head.txt"
+    bad.write_text(gate.head_source() + "\n# drift\n", encoding="utf-8")
+    monkeypatch.setattr(gate, "HEAD_SOURCE", bad)
+    with pytest.raises(RuntimeError, match="is not the pin"):
+        gate._head_module()

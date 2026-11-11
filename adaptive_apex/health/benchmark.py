@@ -1749,6 +1749,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-652": "K05",
     # the serial-only byte-identical L test is reached by no gate's run
     "CL-653": "K03",
+    # bar_scheduler's FX daily close (session clock, 21:00 UTC) vs R-TB-4's
+    # (venue calendar daily_bar_close, 00:00 UTC)
+    "CL-654": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

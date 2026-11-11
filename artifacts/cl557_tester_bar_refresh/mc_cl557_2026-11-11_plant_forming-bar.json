@@ -1,0 +1,66 @@
+{
+ "gate": "mc_cl557_tester_bar_refresh",
+ "seeds": [
+  20261111,
+  20261112
+ ],
+ "plant": "forming-bar",
+ "worlds": 4,
+ "invariants": {
+  "I1": false,
+  "I2": true,
+  "I3": true,
+  "I4": true,
+  "I5": true,
+  "I6": false,
+  "I7": true
+ },
+ "detail": {
+  "fresh_violations": 458,
+  "needless": 0,
+  "double": 0,
+  "deferred_asked": 0
+ },
+ "stale_share": {
+  "refresher_median": 0.092,
+  "baseline_median": 0.267
+ },
+ "stale_hours_past_publication": {
+  "refresher": {
+   "median": 5.416,
+   "p90": 15.22
+  },
+  "baseline": {
+   "median": 6.347,
+   "p90": 20.25
+  }
+ },
+ "noclock_stale_share": {
+  "refresher_median": 0.0,
+  "baseline_median": 0.0
+ },
+ "better_worlds": 4,
+ "sign_p": 0.0625,
+ "asks_per_leg_day": {
+  "crypto": {
+   "median": 0.357,
+   "max": 1.36
+  },
+  "fx": {
+   "median": 1.0,
+   "max": 3.14
+  },
+  "us": {
+   "median": 0.786,
+   "max": 3.79
+  },
+  "session": {
+   "median": 5.071,
+   "max": 7.14
+  },
+  "noclock": {
+   "median": 22.286,
+   "max": 22.64
+  }
+ }
+}

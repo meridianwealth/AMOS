@@ -104,6 +104,26 @@ PLANTS = ("stale-memo", "per-call", "send-before-intent", "no-bar", "drop-fill",
 INSTRUMENT = "BTC-USD.CC"       # a 24/7 leg: the session resolver never refuses it
 VENUE = "kraken"
 
+# CL-595 (2026-11-11, F132's second fold): the gate's two inputs from outside
+# its commit are FROZEN beside it, so it runs in either lane of the sealed
+# suite. Before, the order world and the oracle read the live cache file
+# `data/cache/BTC-USD_CC_daily.csv` (absent from the hermetic lane) and J6
+# read the pre-F132 runner with `git show 87d58a96:` (unanswerable in the live
+# lane's export, which carries no history, so the head module compiled empty).
+# The BTC slice is the live cache's rows 2026-10-20..2026-11-06 as they stood
+# on 2026-11-11 (the order world sends on 2026-11-02..04 and the decision bar
+# looks back five rows); the head source is that commit's file byte for byte,
+# pinned by the sha256 of its text with line endings normalised (the checkout
+# converts them: core.autocrlf), and checked against git where history exists.
+FIXTURES = REPO / "scripts" / "fixtures" / "mc_f132"
+#: a read-only repository root holding only the slice, so the shipped
+#: `_decision_bar` reads it in place and the gate writes nothing to stage it
+CACHE_ROOT = FIXTURES / "root"
+CACHE_SLICE = CACHE_ROOT / "data" / "cache" / "BTC-USD_CC_daily.csv"
+HEAD_SOURCE = FIXTURES / "t2_live_run_87d58a96.py.txt"
+HEAD_COMMIT = "87d58a96"
+HEAD_SHA256 = "fc4aeaf0391a755ad7a672f13d09c1dafef218be3abd202b92774c34473f012a"
+
 
 # ------------------------------------------------------------------ the oracle
 # The readers as they stood before F132 (scripts/t2_live_run.py at 87d58a96),
@@ -170,7 +190,8 @@ def oracle_bar(instrument, on, send_epoch):
     from adaptive_apex.series.series_clock import anchor_close_utc
     safe = instrument.replace("/", "-").replace(".", "_")
     best = (None, None, None)
-    with open(REPO / "data" / "cache" / f"{safe}_daily.csv", encoding="utf-8") as fh:
+    assert safe == "BTC-USD_CC", f"the frozen slice is BTC-USD.CC's, not {instrument}"
+    with open(CACHE_SLICE, encoding="utf-8") as fh:
         rows = list(csv.reader(fh))[1:]
     for r in rows:
         if r and r[0][:10] <= on:
@@ -376,12 +397,21 @@ class _LateJournal:
         return self.inner.append(kind, **f)
 
 
+def head_source() -> str:
+    """The pre-F132 runner's text, from the frozen copy, refused unless it
+    matches its pin (CL-595: never an empty compile)."""
+    import hashlib
+    # `read_text` opens in universal-newline mode, so a CRLF checkout reads as LF
+    src = HEAD_SOURCE.read_text(encoding="utf-8")
+    got = hashlib.sha256(src.encode("utf-8")).hexdigest()
+    if got != HEAD_SHA256:
+        raise RuntimeError(f"{HEAD_SOURCE.name}: sha256 {got} is not the pin {HEAD_SHA256}")
+    return src
+
+
 def _head_module():
     """`scripts/t2_live_run.py` as committed BEFORE F132, for J6."""
-    from adaptive_apex.governance.git_env import scrubbed
-    src = subprocess.run(["git", "-C", str(REPO), "show", "87d58a96:scripts/t2_live_run.py"],
-                         capture_output=True, text=True, encoding="utf-8",
-                         env=scrubbed()).stdout
+    src = head_source()
     m = types.ModuleType("t2_head")
     m.__file__ = str(REPO / "scripts" / "t2_live_run.py")
     exec(compile(src, m.__file__, "exec"), m.__dict__)
@@ -410,6 +440,12 @@ def order_world(rng, tmp, plant, head):
     if plant == "silent-journal" and broken:
         journal = _SilentJournal()
     saved = (t2.LIVE_ORDERS, t2._await_fill, t2._decision_bar, t2._journal_fill)
+    saved_repo = t2.REPO
+    # CL-595: `_decision_bar` reads REPO/data/cache; inside the order world it
+    # reads the frozen slice in place under CACHE_ROOT, which the held order
+    # path never writes: `LIVE_ORDERS`, its one REPO-derived write, is
+    # redirected to the world's temp folder below.
+    t2.REPO = CACHE_ROOT
     saved2 = (t2._fill_block, t2._reference_quote, venue_errors.refusal_of)
     if plant == "unknown-as-refused":
         _rf = venue_errors.refusal_of
@@ -465,6 +501,7 @@ def order_world(rng, tmp, plant, head):
                 oel.unanswered_intents = real
     finally:
         t2.LIVE_ORDERS, t2._await_fill, t2._decision_bar, t2._journal_fill = saved
+        t2.REPO = saved_repo
         t2._fill_block, t2._reference_quote, venue_errors.refusal_of = saved2
     ok = {k: True for k in ("J1", "J2", "J3", "J4", "J5", "J6", "J7")}
     rows = oel.read(str(jp)).rows

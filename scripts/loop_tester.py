@@ -258,6 +258,12 @@ _SCHEDULED = None
 #: The stations that run AFTER the progress row is written (the receipts and the
 #: L render), carried to the next cycle's row as `previous_cycle_tail`.
 _TAIL: dict = {}
+#: F132 / CL-557: this cycle's ORCHESTRATION instant (UTC), from `main`'s one
+#: clock read, handed to the bar refresher so it can ask the vendor for a bar
+#: that has CLOSED since the newest one the cache holds
+#: (`adaptive_apex/testing/bar_refresh.py`). None — every direct caller of
+#: `one_cycle` — skips the refresher: no vendor is asked and the row is as before.
+_CYCLE_NOW = None
 
 
 @contextlib.contextmanager
@@ -356,6 +362,19 @@ def one_cycle(on: str, recorded_at: Optional[str] = None) -> dict:
         record_cycle("tester.loop", on, TESTER_READS, TESTER_WRITES)
     except Exception:
         pass
+    # F132 / CL-557: the tester's OWN refresher, BEFORE the stations read the
+    # cache. Until 2026-11-11 a closed bar reached T0, T1 and T2 only when the
+    # creation loop's sweep happened to rewrite its file. One ask per leg whose
+    # venue has closed a bar the cache does not hold, through the vendor memory
+    # both loops share. Guarded: a refresh never breaks the cycle.
+    refresh = None
+    if _CYCLE_NOW is not None:
+        with _timed(timing, "bar_refresh"):
+            try:
+                from adaptive_apex.testing.bar_refresh import refresh_due
+                refresh = refresh_due(str(REPO), _CYCLE_NOW)
+            except Exception as exc:                           # noqa: BLE001
+                refresh = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
     stations = run_stations(on)
     for _script, _st in stations.items():
         if "timing" in _st:
@@ -368,6 +387,8 @@ def one_cycle(on: str, recorded_at: Optional[str] = None) -> dict:
            "t2_rc": stations["t2_live_run.py"]["rc"],
            "station_tails": stations,
            "forward_learning": learning}
+    if refresh is not None:
+        row["bar_refresh"] = refresh
     # F5 (2026-09-20, charter build order addendum 21): lesson resolution -
     # the lessons whose cause's rule now holds on a later record (a
     # scorecard row regenerated, a later parity day OK) get one row each on
@@ -473,16 +494,24 @@ def main(reach_root: Optional[str] = None) -> int:
     # F132: the station timing's clock, the runner's scheduling only; see
     # `_TIMING_CLOCK`. Armed by a continuous run, so a single `--run-on` pass
     # and every test that drives `main` write the row they always wrote.
-    global _TIMING_CLOCK, _SCHEDULED
+    global _TIMING_CLOCK, _SCHEDULED, _CYCLE_NOW
     if args.continuous:
         _TIMING_CLOCK = time.time
     while True:
         # ONE clock read per cycle, here and nowhere else (F14). `one_cycle`
         # and every module it calls stay clock-free, which is why the stamp has
         # to be supplied rather than filled.
-        recorded_at = _dt.datetime.now().replace(microsecond=0).isoformat(
-            timespec="seconds")
-        row = one_cycle(on, recorded_at=recorded_at)
+        # CL-557: the same read, as UTC, is the bar refresher's instant.
+        _now = _dt.datetime.now(_dt.timezone.utc)
+        _CYCLE_NOW = _now
+        recorded_at = _now.astimezone().replace(
+            tzinfo=None, microsecond=0).isoformat(timespec="seconds")
+        try:
+            row = one_cycle(on, recorded_at=recorded_at)
+        finally:
+            # held for one cycle only, so no later caller of `one_cycle` in
+            # this process (a test) inherits an instant and asks a vendor
+            _CYCLE_NOW = None
         if _reach:
             cycle_done(on, reach_root)
         print(json.dumps({k: row[k] for k in
