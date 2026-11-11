@@ -228,6 +228,64 @@ CLOSE_WORKERS = 8
 #: Run only serially: what `tools/release.py` SUITE_ARGV deselects, for the same reason.
 SERIAL_ONLY = ("tests/test_l_metamorphic.py::test_same_inputs_build_byte_identical_l_except_seq",)
 
+#: F155 / CL-648: pytest's own code for "No tests were collected"
+#: (docs.pytest.org, Exit codes, code 5). A failure by default, and it stays one
+#: unless the run's own lane report says the LANE deselected every collected test.
+EXIT_NO_TESTS = 5
+#: The variable the conftest writes its lane report to (`sealed_suite.LANE_REPORT_ENV`,
+#: the same literal; not imported, because that module pulls in the release).
+LANE_REPORT_ENV = "AMOS_SUITE_LANE_REPORT"
+
+
+def _read_lane_report(path: Path) -> Optional[dict]:
+    """The conftest's lane report for one run (`suite_lanes.write_report`), or
+    None where none was written (no conftest loaded, or a torn file)."""
+    import json
+    try:
+        with open(path, encoding="utf-8") as fh:
+            rep = json.load(fh)
+    except (OSError, ValueError):
+        return None
+    return rep if isinstance(rep, dict) else None
+
+
+#: F155 / CL-648: xdist's worker identity. A child pytest that inherits it
+#: believes it is a worker: the conftest then writes no lane report unless the
+#: name reads gw0 (found by running the plants under -n 8, where each inherited
+#: gwN and the lane went unexplained). The child is its own run, never a worker.
+XDIST_WORKER_ENV = ("PYTEST_XDIST_WORKER", "PYTEST_XDIST_WORKER_COUNT", "PYTEST_XDIST_TESTRUNUID")
+
+
+def _child_env(env: Optional[Dict[str, str]], lane_file: Path) -> Dict[str, str]:
+    """The close's pytest child environment: CL-358's scrubbed git variables,
+    CL-628's terminal width, this run's own lane report, and no inherited
+    xdist worker identity."""
+    out = git_env.scrubbed(env, COLUMNS=str(PYTEST_COLUMNS), **{LANE_REPORT_ENV: str(lane_file)})
+    for k in XDIST_WORKER_ENV:
+        out.pop(k, None)
+    return out
+
+
+def lane_explains_empty(report: Optional[dict]) -> str:
+    """F155 / CL-648: why a run that collected nothing is NOT a failure, or ""
+    when it is one. Only one case is explained: the conftest collected tests and
+    its lane deselected EVERY one of them by name (`suite_lanes.partition`),
+    which is a deliberate empty selection, not a missing test. Anything else that
+    collects nothing (an empty file, a deselection by any other means, no report)
+    keeps pytest's default and fails."""
+    from adaptive_apex.governance import suite_lanes as LN
+    if not report:
+        return ""
+    lane = report.get("lane")
+    collected = [str(n) for n in (report.get("collected_names") or [])]
+    dropped = set(str(n) for n in (report.get("deselected_names") or []))
+    if lane == LN.ALL or lane not in LN.LANES or not collected:
+        return ""
+    if not set(collected) <= dropped:
+        return ""
+    return (f"none ran here: lane {lane} deselected all {len(collected)} collected test(s) "
+            f"by name ({LN.MANIFEST.as_posix()}); they run in the other lane")
+
 
 def _parallel_args(tests: Sequence[str], workers: int) -> Optional[List[str]]:
     """The xdist arguments, or None for a serial run. One file is not worth a
@@ -245,25 +303,35 @@ def _parallel_args(tests: Sequence[str], workers: int) -> Optional[List[str]]:
 def run_pytest(tests: Sequence[str], repo: Path = REPO,
                rename: Optional[Dict[str, str]] = None,
                env: Optional[Dict[str, str]] = None,
-               workers: int = 0) -> Tuple[bool, str, List[str]]:
+               workers: int = 0, empty_ok: bool = False) -> Tuple[bool, str, List[str]]:
     """(passed, the summary line, the FAILED/ERROR node ids). `rename` maps a
     HEAD-copy path back to the file it stands for, so a node id names the real
     test. `env`, when given, is the run's whole environment (gate mode passes
     one naming a committed vault copy). `workers` runs it under xdist (CL-554),
-    then any SERIAL_ONLY test it deselected, serially, on the same verdict."""
+    then any SERIAL_ONLY test it deselected, serially, on the same verdict.
+    F155 / CL-648: a run that collected nothing because its LANE deselected
+    every test by name says so; it passes only with `empty_ok` (the serial
+    tail, after a run that verified the rest), and otherwise fails as R-F91-3
+    rules. The ids the lane did not run are on the result's `not_run`."""
     # CL-340: -v prints each test's id BEFORE it runs, so a run that dies names
     # the test it died in; -rfE's summary lines are unchanged
     par = _parallel_args(tests, workers)
     tail_nodes = [n for n in SERIAL_ONLY if par and n.split("::")[0] in tests]
-    r = subprocess.run([sys.executable, "-m", "pytest", "-v", "-rfE", "-p", "no:cacheprovider",
-                        *(par or []), *tests], cwd=str(repo), capture_output=True, text=True,
-                       # CL-358: never a repository-locating git variable,
-                       # inherited or given (the run is in a live worktree)
-                       encoding="utf-8", errors="replace",
-                       # F140 / CL-628: pytest drops a short-summary line's "- <reason>" when
-                       # the node id alone fills the terminal; piped it is 80 columns wide,
-                       # so a long node id lost CL-617's reason. Wide enough for any node id.
-                       env=git_env.scrubbed(env, COLUMNS=str(PYTEST_COLUMNS)))
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix="amos_close_lane_") as lane_dir:
+        # F155 / CL-648: the conftest says which lane it ran and what that lane
+        # deselected, into this run's own file (never an outer runner's)
+        lane_file = Path(lane_dir) / "lane.json"
+        r = subprocess.run([sys.executable, "-m", "pytest", "-v", "-rfE", "-p", "no:cacheprovider",
+                            *(par or []), *tests], cwd=str(repo), capture_output=True, text=True,
+                           # CL-358: never a repository-locating git variable,
+                           # inherited or given (the run is in a live worktree)
+                           encoding="utf-8", errors="replace",
+                           # F140 / CL-628: pytest drops a short-summary line's "- <reason>" when
+                           # the node id alone fills the terminal; piped it is 80 columns wide,
+                           # so a long node id lost CL-617's reason. Wide enough for any node id.
+                           env=_child_env(env, lane_file))
+        lane_report = _read_lane_report(lane_file)
 
     def real(nid: str) -> str:
         for tmp, to in (rename or {}).items():
@@ -280,14 +348,28 @@ def run_pytest(tests: Sequence[str], repo: Path = REPO,
             failed.append(node)
             if m.group(3) and node not in failed.reasons:     # F140 / CL-617: pytest's own why
                 failed.reasons[node] = m.group(3).strip()
+    # F155 / CL-648: what the lane deselected was NOT RUN, which is neither a
+    # pass nor a red; a re-run that reads it must never count it as cleared
+    if lane_report and lane_report.get("lane") != "all":
+        failed.not_run = [real(str(n)) for n in (lane_report.get("deselected_names") or [])]
     if r.returncode != 0 and not failed and not _SUMMARY.search(tail):
         tail = _run_died(r.returncode, lines, r.stderr, real)
     ok = r.returncode == 0
+    if r.returncode == EXIT_NO_TESTS and not failed:
+        why = lane_explains_empty(lane_report)
+        if why and empty_ok:
+            ok, tail = True, f"{tail} ({why})"
+        elif why:
+            # R-F91-3: a run that verifies nothing fails; it now says why
+            tail = f"{tail} ({why}; a run in which no test ran verifies nothing, R-F91-3)"
     if tail_nodes:
-        ok2, tail2, failed2 = run_pytest(tail_nodes, repo, rename, env)
+        # F155 / CL-648: the tail follows a run that verified the rest of the
+        # selection, so its lane deselecting it is not a failure (empty_ok)
+        ok2, tail2, failed2 = run_pytest(tail_nodes, repo, rename, env, empty_ok=True)
         merged = Reds(failed + failed2)
         merged.reasons.update(red_reasons(failed2))
         merged.reasons.update(red_reasons(failed))
+        merged.not_run = list(not_run_of(failed)) + list(not_run_of(failed2))
         ok, tail, failed = ok and ok2, f"{tail}; then serially: {tail2}", merged
     return ok, tail, failed
 
@@ -302,6 +384,24 @@ class Reds(list):
     def __init__(self, *a):
         super().__init__(*a)
         self.reasons: Dict[str, str] = {}
+        #: F155 / CL-648: the collected node ids the run's LANE deselected by
+        #: name - not run, so neither passed nor red
+        self.not_run: List[str] = []
+
+
+def not_run_of(failed) -> List[str]:
+    """F155 / CL-648: the node ids a `run_pytest` result's lane did not run;
+    [] for a plain list (a caller's stub) or None, never an error."""
+    return list(getattr(failed, "not_run", None) or [])
+
+
+def _was_not_run(node: str, not_run: Sequence[str]) -> bool:
+    """Is a requested node id (a test, a function id covering its parameters,
+    or a file) among the ids the lane did not run?"""
+    for u in not_run:
+        if u == node or u.split("[", 1)[0] == node or u.split("::")[0] == node:
+            return True
+    return False
 
 
 def red_reasons(failed) -> Dict[str, str]:
@@ -514,7 +614,11 @@ def rerun_at_head(node_ids: Sequence[str], repo: Path = REPO) -> List[str]:
             return list(node_ids)                   # no saved vault: nothing is cleared
         if not _ok and not failed:
             return list(node_ids)                   # a run that names nothing clears nothing
-        return [n for n in node_ids if any(n == f or f == n.split("::")[0] for f in failed)]
+        # F155 / CL-648: a red its lane did not run at HEAD is not cleared by
+        # that run (a live-state red re-run in a hermetic worktree is deselected)
+        unrun = not_run_of(failed)
+        return [n for n in node_ids
+                if _was_not_run(n, unrun) or any(n == f or f == n.split("::")[0] for f in failed)]
 
 
 def open_fault_rows(vault: Optional[Path] = None) -> Dict[str, str]:
