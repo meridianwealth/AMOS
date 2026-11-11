@@ -1,0 +1,42 @@
+{
+  "gate": "mc_cl544_nul_tail_readers",
+  "plant": null,
+  "seeds": [
+    20261111,
+    544,
+    98,
+    20261111111
+  ],
+  "worlds": 1600,
+  "worlds_by_damage": {
+    "nul_interior": 345,
+    "none": 325,
+    "torn_tail": 271,
+    "nul_mid_row": 328,
+    "nul_boundary": 331
+  },
+  "torn_glue_losses": 170,
+  "violations": {},
+  "examples": [],
+  "verdict": "GREEN",
+  "R24": {
+    "red": [
+      "--plant-raise: json.loads on every line unguarded, the pre-fold loop readers (I1)",
+      "--plant-drop-line: a line holding a NUL dropped whole, record_resolvers' first form (I3: the row glued onto the NUL run is lost)",
+      "--plant-cut: everything from the first NUL dropped, the manual cut of addendum 1069 read as a reader (I3 and I4 on an interior run)",
+      "--plant-scan: an unparsable piece searched for an object at every brace, the 'recover more' design considered and rejected (I2: it returns rows never written)"
+    ],
+    "green": [
+      "I1-I5 as built: 3 fixed seeds x 400 worlds, damage and appends drawn per world"
+    ],
+    "same_path": "the shipped jsonl_rows.read_rows over real files in a temp folder; each plant replaces only the reader",
+    "seeds": {
+      "fixed": [
+        20261111,
+        544,
+        98
+      ],
+      "fresh": "--seed, the run day"
+    }
+  }
+}

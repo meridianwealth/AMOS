@@ -252,8 +252,8 @@ def one_pass(root: Path, now: _dt.datetime, fetch, clock, sleep, *,
              live_act: bool = False, send=None, closes: Optional[dict] = None) -> dict:
     """One wake: what was due, what it decided, and when to wake next."""
     reg = root.joinpath(*REGISTRY)
-    rows = [json.loads(l) for l in reg.read_text(encoding="utf-8").splitlines()
-            if l.strip()] if reg.exists() else []
+    from adaptive_apex.governance import jsonl_rows as _jr  # CL-544: a crash's NUL tail is not a row
+    rows = _jr.rows(reg)
     # F03 (CL-40's ruling, addendum 665, "void them"): a ruled-void strategy is
     # out of the forward book, here as in `scripts/t1_paper_run.py`
     from adaptive_apex.testing.forward_holds import voided as _voided
