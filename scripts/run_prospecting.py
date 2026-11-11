@@ -218,7 +218,18 @@ def main() -> int:
               for cls in ("commodities", "forex", "equities_singles")
               for s in _merged.get(cls, [])}
     from adaptive_apex.prospecting.screening_gate import (
-        discovered_aware, hand_ruled_screener)
+        discovered_aware, rebase_misattributed, universe_screener)
+    # F156 / CL-652: commodities and forex are screened from the TWO files,
+    # not their merge, so a discovered approval names discovery (231 under
+    # 229) and only what addenda 136-137 named reads as ratified; the
+    # standing approvals that said otherwise are corrected in place, with
+    # no bucket, screening date or window moved.
+    _ruled = universe_screener(_hand, _discovered,
+                               pass_valid_until=valid_until)
+    _rebased = rebase_misattributed(buckets, _ruled, on=on)
+    if _rebased:
+        print(f"screening basis corrected (CL-652): {len(_rebased)} "
+              "approvals no ruling named had read as ratified")
     gate = ScreenOnTouchGate(buckets, {
         "equity": discovered_aware(
             equity_screener_v1(pass_valid_until=valid_until), _notes,
@@ -226,10 +237,8 @@ def main() -> int:
         "crypto": crypto_screener_v1(pass_valid_until=valid_until,
                                      review_queue_path=REPO / "data" /
                                      "compliance" / "review_queue.jsonl"),
-        "commodity": hand_ruled_screener(_notes,
-                                         pass_valid_until=valid_until),
-        "forex": hand_ruled_screener(_notes,
-                                     pass_valid_until=valid_until),
+        "commodity": _ruled,
+        "forex": _ruled,
     })
 
     snapshot = build_universe_v1(version=f"u-{on}", taken_on=on,

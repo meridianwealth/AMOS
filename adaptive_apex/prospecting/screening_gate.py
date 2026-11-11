@@ -195,27 +195,76 @@ class ScreenOnTouchGate:
         return verdict
 
 
-def hand_ruled_screener(hand_entries: Mapping[str, str],
-                        pass_valid_until: str) -> Screener:
-    """The ratified-hand-ruling route (commodities + forex, addendum 228).
+#: F156 / CL-652 — the forex and commodity instruments addenda 136-137 NAMED,
+#: spelled as the hand file spells them. The dated ledger entries are the
+#: owner (the §8 amendment: the ledger, never a note, records a ratification)
+#: and this is a frozen copy of a past act, held against them by
+#: tests/test_cl652_screen_basis.py: the ten forex pairs are the register's
+#: ten `kind: ratification` rows (addendum 137, "All ten pairs ratified
+#: PASS"); the metals are the four spot series addendum 136 names by metal
+#: and the trade instruments addendum 137 names by ticker. SGLN is named
+#: there too and is absent here only because the universe carries no LSE
+#: route for it. PSLV, SPPP and GLTR are named at 137 although their
+#: hand-file notes say they entered the FILE by delegated admission 229
+#: (addendum 230): both are true, of the verdict and of the membership.
+#: An instrument outside this set is never called ratified by name.
+RATIFIED_136_137 = frozenset({
+    "EURUSD.FOREX", "GBPUSD.FOREX", "USDJPY.FOREX", "USDCHF.FOREX",
+    "AUDUSD.FOREX", "NZDUSD.FOREX", "USDCAD.FOREX", "EURGBP.FOREX",
+    "USDSGD.FOREX", "USDZAR.FOREX",
+    "XAUUSD.FOREX", "XAGUSD.FOREX", "XPTUSD.FOREX", "XPDUSD.FOREX",
+    "GLD.US", "SLV.US", "PPLT.US", "PALL.US", "PHYS.US", "PSLV.US",
+    "SPPP.US", "CEF.US", "GLTR.US",
+})
 
-    ``hand_entries`` maps symbol -> the hand file's screening note. The
-    twenty commodity/forex instruments were screened and RATIFIED at
-    addenda 136-137 (the dated ledger entries — the governing record per
-    the §8 amendment); the hand file carries the note per instrument.
-    A note beginning "PASS" approves with the note as basis; anything
-    else — including a symbol absent from the hand file — stays PENDING,
-    fail-closed. Same deference pattern as equity_screener_v1 (certified
-    index board): the screen decides, and here the ruled record IS the
-    screen."""
+_RATIFIED_BASIS = "hand-ruled screening (addenda 136-137, ratified)"
+_DELEGATED_BASIS = ("delegated admission (addendum 229) under the class rule "
+                    "of addendum 137, not among the instruments addenda "
+                    "136-137 ratified by name")
+_DISCOVERED_BASIS = ("catalogue discovery (addendum 231) under delegated "
+                     "admission (addendum 229) and the class rule of "
+                     "addendum 137, not ratified by name")
+
+
+def hand_ruled_screener(hand_entries: Mapping[str, str],
+                        pass_valid_until: str, *,
+                        discovered: Optional[Mapping[str, str]] = None,
+                        ) -> Screener:
+    """The commodity and forex route (addendum 228), each approval naming
+    the ruling that covers THAT instrument (F156 / CL-652).
+
+    ``hand_entries`` maps symbol -> its universe-file screening note. A note
+    beginning "PASS" approves; anything else, including a symbol absent
+    from the map, stays PENDING, fail-closed. The screen decides, and the
+    BASIS says which record decided it:
+
+    * a symbol in ``RATIFIED_136_137``: the ratified hand ruling, verbatim
+      as before;
+    * a symbol in ``discovered`` (symbol -> the discovered entry's own
+      note): catalogue discovery (addendum 231) under delegated admission
+      (addendum 229), with that entry's note;
+    * any other PASS: delegated admission (addendum 229). This is the only
+      thing a caller passing notes alone can be told truthfully, so an
+      un-updated caller can never stamp a ratification again.
+
+    Before this fold every PASS read "ratified at addenda 136-137", which
+    named 23 of the instruments it approved."""
+    disc = dict(discovered or {})
+
     def screen(instrument: str, venue: str, on: str) -> ScreenVerdict:
         note = str(hand_entries.get(instrument, ""))
         if note.startswith("PASS"):
+            if instrument in RATIFIED_136_137:
+                basis = f"{_RATIFIED_BASIS}: {note}"
+            elif instrument in disc:
+                own = str(disc[instrument] or "").strip()
+                basis = f"{_DISCOVERED_BASIS}: {note}" + (
+                    f"; {own}" if own else "")
+            else:
+                basis = f"{_DELEGATED_BASIS}: {note}"
             return ScreenVerdict(
                 instrument=instrument, venue=venue, bucket=APPROVED,
-                basis=(f"hand-ruled screening (addenda 136-137, "
-                       f"ratified): {note}"),
-                screened_on=on, valid_until=pass_valid_until)
+                basis=basis, screened_on=on, valid_until=pass_valid_until)
         return ScreenVerdict(
             instrument=instrument, venue=venue, bucket=PENDING,
             basis=(f"no ratified hand ruling for {instrument!r} — "
@@ -223,6 +272,76 @@ def hand_ruled_screener(hand_entries: Mapping[str, str],
                    "acts, never defaults"),
             screened_on=on)
     return screen
+
+
+#: The universe-file classes whose PASS notes this route reads.
+UNIVERSE_NOTE_CLASSES = ("commodities", "forex")
+
+
+def _entries(universe: Optional[Mapping], classes) -> dict:
+    out = {}
+    for cls in classes:
+        for s in (universe or {}).get(cls) or ():
+            if isinstance(s, dict) and s.get("symbol"):
+                out[str(s["symbol"])] = s
+    return out
+
+
+def universe_screener(hand: Mapping, discovered: Optional[Mapping],
+                      pass_valid_until: str) -> Screener:
+    """The prospecting tick's commodity and forex screener, built from the
+    TWO universe files rather than their merge (F156 / CL-652): the hand
+    file senior on any collision (the addendum-210 precedent the merge
+    already follows), and every symbol only the discovered file carries
+    approved under discovery's own basis and its entry's own note."""
+    hand_e = _entries(hand, UNIVERSE_NOTE_CLASSES)
+    disc_e = {k: v for k, v in
+              _entries(discovered, UNIVERSE_NOTE_CLASSES).items()
+              if k not in hand_e}
+    notes = {k: str(v.get("screening", ""))
+             for k, v in {**disc_e, **hand_e}.items()}
+    return hand_ruled_screener(
+        notes, pass_valid_until,
+        discovered={k: str(v.get("note", "")) for k, v in disc_e.items()})
+
+
+def rebase_misattributed(buckets: ScreeningBuckets, screener: Screener, *,
+                         on: str) -> list:
+    """Correct the STANDING approvals that claim a ratification no ruling
+    gave (F156 / CL-652), moving nothing a decision reads.
+
+    An APPROVED verdict passes the gate untouched until its window closes
+    (step 2 of the lookup order), so a fixed screener alone would leave
+    every misattributed row stating "ratified" until the quarter ends. Each
+    APPROVED row whose basis carries the ratified prefix while its
+    instrument is outside ``RATIFIED_136_137`` is rewritten with the basis
+    ``screener`` gives it today; bucket, ``screened_on`` and
+    ``valid_until`` are kept, so no window opens or extends, and the prior
+    text is kept inside the new basis. An instrument the screener no longer
+    approves (in neither universe file today) KEEPS its approval to its own
+    expiry, since withdrawal is a different act (`catalogue_discovery.
+    withdraw_refused`); its basis says the note's source was not re-read.
+    Returns the instruments corrected; a second call corrects nothing."""
+    moved = []
+    for v in buckets.all_verdicts():
+        if (v.bucket != APPROVED or v.instrument in RATIFIED_136_137
+                or not v.basis.startswith(_RATIFIED_BASIS)):
+            continue
+        now = screener(v.instrument, v.venue, on)
+        if now.bucket == APPROVED:
+            head = now.basis
+        else:
+            head = (f"approved {v.screened_on} on a PASS note in the "
+                    "universe files; not among the instruments addenda "
+                    "136-137 ratified by name, and in neither universe "
+                    "file today, so the note's source was not re-read")
+        buckets.put(ScreenVerdict(
+            instrument=v.instrument, venue=v.venue, bucket=v.bucket,
+            basis=(f"{head} [basis corrected {on}, F156 / CL-652; prior "
+                   f"basis read: {v.basis}]"),
+            screened_on=v.screened_on, valid_until=v.valid_until))
+        moved.append(v.instrument)
+    return sorted(set(moved))
 
 
 def discovered_aware(base: Screener, notes: Mapping[str, str],
