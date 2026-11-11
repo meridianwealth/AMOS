@@ -97383,3 +97383,16 @@ LEFTOVERS: the time-in-force of a live sub-day order — `RULING CL-521`
 
 RULINGS: CL-629 RULED by Hussain, *"live trading loop shouldnt actually be trading on eodhd's bar. we should be training and testing on eodhd but when live. our trades should be on bars same as our broker"* (R-CL629-1: a live decision reads its executing broker's own bars, EODHD stays the train-and-test feed, the delay bound derives from the broker feed's measured lag); none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); vault 05-build/open-items.md (CL-629's ruling cell, by `tools/record_ruling.py`).
+
+## Addendum 1130 — ADOPTION PRE-AUTHORISED by Hussain: interim release r20261111-b88fad4 (commit b88fad4a), on three conditions (session amos-assistant; 2026-11-11)
+
+**Asked.** Hussain, 2026-11-10 in the assistant session: *"i mean an interim release. primarily i just want the day trading and swing trading rules folded in"*, then *"release now"* after being told that F131's day-trading code changes no loop's behaviour until the CL-629 cutover, while F142's swing rules (CL-576, CL-577) take effect. prod-8a built release **r20261111-b88fad4** from commit **b88fad4a** with `tools/release.py build --commit b88fad4a --unpromoted` (live-ready ABSENT), gates included, then verify and inventory.
+
+**Presented (verbatim).** "Do you pre-authorise adoption of r20261111-b88fad4 on those three conditions?" The conditions: (1) `tools/release.py verify` passes; (2) the inventory's one-pass dry run of each loop from the release runs clean; (3) the release's gates and suite show no NEW failure beyond the ones already known and named by an open fault row.
+
+**His word, verbatim:** *"yes"* (2026-11-11).
+
+**Reading, the assistant's.** This addendum is the adoption authority F109 requires for **r20261111-b88fad4** only (commit b88fad4a), as an INTERIM adoption (`--interim`: the release is unpromoted and its gate reads FAIL, as every release since 2026-10-20 has). prod-8a adopts it citing this addendum only when all three conditions hold on its report; if any fails, nothing is adopted and the result goes back to him. Read as named, not new: CL-630 (the Wilson text match in test_46_7; exact node in its row, vault e966903c). NOT named by any fault row, so it fails condition (3) unless he accepts it: `tests/test_health_benchmark.py::test_every_logged_fault_has_a_class_and_no_class_is_invented`, red at b88fad4a only because CL-629's and CL-630's class lines landed after it (4fd58857). If it appears, the assistant brings it to him rather than reading it as named. No other release is authorised by this addendum.
+
+RULINGS: adoption of r20261111-b88fad4 pre-authorised by Hussain, *"yes"*, on the three conditions above; F109's authority for that release only.
+FILES: MILESTONE_LEDGER.md (this addendum).
