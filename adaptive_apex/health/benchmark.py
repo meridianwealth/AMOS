@@ -1736,6 +1736,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-647": "K00:prose",
     # the close's serial list and the lane manifest disagree on one node
     "CL-648": "K05",
+    # Session-Observed trailer written by the commit route, read by no nightly
+    "CL-649": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
