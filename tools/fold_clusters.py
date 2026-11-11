@@ -1814,7 +1814,7 @@ CLUSTERS = (
     Cluster(
         key="F154-SESSION-ROUTING-LINES",
         mechanism="how a session learns to work comes from the start hook and FIX_DRILL, not briefs; two lines are missing: invoke /build-method at a build's start, and bring every ask for Hussain to amos-assistant (addendum 1134)",
-        rows=("646",),
+        rows=("646", "647"),
         founded_on=("646",),
         files=("tools/hooks/session_start.py", "FIX_DRILL.md"),
         tier=3,

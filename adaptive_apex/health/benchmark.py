@@ -1732,6 +1732,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-645": "K05",
     # the start hook omits the build-method and ask-routing lines
     "CL-646": "K00:design",
+    # a start text that omitted part of a clause; nothing a store can show
+    "CL-647": "K00:prose",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
