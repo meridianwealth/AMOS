@@ -73,22 +73,10 @@ BLIND_CASES = {
 
 def export(commit: str, dest: str, strip: bool = False) -> str:
     """`git archive` of one commit into `dest`, with its `.claude/` folder removed; with `strip`, every
-    record file `role_cases.strip_this` names is removed too (the history cases' blindness)."""
-    tar_path = dest + ".tar"
-    subprocess.run(["git", "archive", "--format=tar", f"--output={tar_path}", commit], cwd=REPO,
-                   check=True, env=scrubbed())
-    with tarfile.open(tar_path) as tf:
-        tf.extractall(dest)
-    os.remove(tar_path)
-    shutil.rmtree(os.path.join(dest, ".claude"), ignore_errors=True)
-    if strip:
-        from adaptive_apex.governance.role_cases import strip_this
-        for root, _dirs, files in os.walk(dest):
-            for f in files:
-                full = os.path.join(root, f)
-                if strip_this(os.path.relpath(full, dest)):
-                    os.remove(full)
-    return dest
+    record file `role_cases.strip_this` names is removed too (the history cases' blindness). One copy:
+    `blind_close.export_tree`, which the close's blind read (CL-619) uses as well."""
+    from adaptive_apex.governance.blind_close import export_tree
+    return export_tree(commit, dest, repo=REPO, strip=strip)
 
 
 #: RP-BLIND-2's draw: seed and size chosen a priori (n=30 is the ruling's "about 30"; the seed is the row

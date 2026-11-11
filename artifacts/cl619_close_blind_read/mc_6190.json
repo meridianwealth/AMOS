@@ -1,0 +1,71 @@
+{
+ "R24": {
+  "red": [
+   "P1: a close with a folded, readable row and a ruled model starts no read",
+   "P2: a read with no model ruled spends (the runner is called)",
+   "P3: a read's record omits its fix commit, or a read naming another file grades PASS",
+   "P4: a read starts although the day's cap is reached",
+   "P5: a pack carrying a diagnosis field reaches the runner"
+  ],
+  "green": [
+   "P1: the shipped run_close reads the readable row once and records the grade",
+   "P2: the shipped policy (READ_MODEL None) calls no runner and records NOT RUN with its reason",
+   "P3: the shipped record carries the fix commit and a wrong file grades FAIL",
+   "P4: the shipped cap records NOT RUN with the day's cap named",
+   "P5: blind_prompt refuses the pack"
+  ]
+ },
+ "seed": 6190,
+ "I1": {
+  "holds": true,
+  "p": 0.6,
+  "peek_rate": 0.147,
+  "fixed30_rate": 0.0172,
+  "se": 0.0056,
+  "trials": 4000
+ },
+ "I2": {
+  "holds": true,
+  "opus_point": 0.7333,
+  "grid": {
+   "30": {
+    "need": 24,
+    "false_at_bar": 0.0172,
+    "power_at_opus": 0.2751
+   },
+   "60": {
+    "need": 44,
+    "false_at_bar": 0.0221,
+    "power_at_opus": 0.5668
+   },
+   "100": {
+    "need": 70,
+    "false_at_bar": 0.0248,
+    "power_at_opus": 0.8082
+   },
+   "150": {
+    "need": 102,
+    "false_at_bar": 0.0265,
+    "power_at_opus": 0.9396
+   }
+  },
+  "smallest_block_80pct": 100
+ },
+ "I3": {
+  "holds": true,
+  "green": {
+   "P1": true,
+   "P2": true,
+   "P3": true,
+   "P4": true,
+   "P5": true
+  },
+  "plants_read_red": {
+   "P1": true,
+   "P2": true,
+   "P3": true,
+   "P4": true,
+   "P5": true
+  }
+ }
+}

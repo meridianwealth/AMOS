@@ -21,8 +21,9 @@ the review replay's diff alone is 76,283 (it failed with WinError 206 on 2026-11
 THE BLIND PACK. `blind_prompt` refuses a pack carrying any diagnosis field (klass, locus, gap,
 alternatives, contract, diagnosis), so the reader stays blind by construction, not by instruction.
 
-THE WIRING into the close runner (`adaptive_apex/governance/close_queue.py`) is NOT here: prod-6c owns
-that area and is on F148, and the step is agreed through amos-assistant after F148 lands.
+THE CALLER (F149 / CL-619, 2026-11-11): `adaptive_apex/governance/blind_close.py`, started for every
+finished close by `tools/close_queue.py`'s runner through `tools/blind_read.py close`. It plans each
+folded row as a blind history case and reads it here, advisory, once a model is ruled for it (R-CL619-1).
 
 No clock is read: the date is a parameter.
 """

@@ -124,6 +124,40 @@ def launch(home: Path, script: str) -> None:
                          stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
+def launch_blind_read(home: Path, job_id: str) -> None:
+    """F149 / CL-619: start `tools/blind_read.py close JOB` detached, so a read that takes minutes never holds
+    the runner. The read is idempotent on its own record, so a second start writes nothing. Under pytest, or with
+    AMOS_NO_LIVE_CLAUDE set, nothing is started (CL-593's rule): a test injects its own starter."""
+    if os.environ.get("PYTEST_CURRENT_TEST") or os.environ.get("AMOS_NO_LIVE_CLAUDE"):
+        return
+    script = str(home / "tools" / "blind_read.py")
+    if os.name == "nt":
+        cmd = (f"Start-Process -WindowStyle Hidden -WorkingDirectory '{home}' -FilePath '{sys.executable}' "
+               f"-ArgumentList '-u','{script}','close','{job_id}'")
+        subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", cmd], check=True,
+                       capture_output=True, timeout=120)
+    else:                                                       # pragma: no cover
+        subprocess.Popen([sys.executable, "-u", script, "close", job_id], cwd=str(home), start_new_session=True,
+                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def start_blind_reads(live: Path, launched: set, starter=None) -> list:
+    """F149 / CL-619: start the blind read of every finished close that is due one (`blind_close.due`); returns
+    the job ids started. A failure to start is printed and retried on the next pass, never raised."""
+    from adaptive_apex.governance import blind_close as BC
+    jobs = CQ.fold(CQ.read(live / CQ.RECORD_REL)).values()
+    out = []
+    for j in BC.due(jobs, BC.read_record(live / BC.RECORD_REL), launched):
+        try:
+            (starter or (lambda jid: launch_blind_read(REPO, jid)))(j.id)
+        except Exception as exc:                                # noqa: BLE001 - a read never stops the runner
+            print(f"runner: {j.id}'s blind read did not start ({type(exc).__name__}: {exc})")
+            continue
+        launched.add(j.id)
+        out.append(j.id)
+    return out
+
+
 def loaded_sources(root: Path, modules=None) -> list:
     """The repository-relative .py files this process loaded from `root`, plus this script: the runner's code."""
     root = Path(root).resolve()
@@ -242,7 +276,7 @@ def cleared_head(job: CQ.Job, repo: Path = REPO):
 
 
 def run_runner(live: Path | None = None, poll: float = POLL_S, argv_for=None, watch_code: bool = True,
-               successor=None, cleared=None, clock=time.time) -> int:
+               successor=None, cleared=None, clock=time.time, blind_starter=None) -> int:
     """The runner: holds the lock, runs closes up to the cap, and exits when none is left."""
     live = live or _live()
     fh = _try_runner_lock(live)
@@ -295,6 +329,7 @@ def run_runner(live: Path | None = None, poll: float = POLL_S, argv_for=None, wa
 
     handover = False
     checked: dict = {}
+    blind_launched: set = set()                                 # F149 / CL-619: reads this runner started
 
     def reruns() -> bool:
         """CL-611: queue the ruled re-run of each eligible close whose causes have cleared; True while any waits."""
@@ -317,6 +352,10 @@ def run_runner(live: Path | None = None, poll: float = POLL_S, argv_for=None, wa
         while True:
             active = CQ.tick(path, alive=alive, start=start, read_output=read_output, now=_now, cleanup=drop_tree)
             waiting = reruns()                                  # every pass, busy or not (CL-611)
+            try:                                                # every pass (CL-619); never stops a close
+                start_blind_reads(live, blind_launched, blind_starter)
+            except Exception as exc:                            # noqa: BLE001
+                print(f"runner: the blind-read pass did not complete ({type(exc).__name__}: {exc})")
             if not active and not waiting:
                 break
             d = code_decision(REPO, watch(REPO, known), launch_commit, record_root=live) if watch_code else None
@@ -398,8 +437,10 @@ def cmd_report(a) -> int:
     ensure_runner(live)
     path = live / CQ.RECORD_REL
     done = [j for j in CQ.fold(CQ.read(path)).values() if j.state == CQ.DONE and not j.reported]
+    from adaptive_apex.governance import blind_close as BC
+    blind = BC.read_record(live / BC.RECORD_REL)
     for j in done:
-        print("\n".join(CQ.report_lines(j) + peer_drafts(live, j)))
+        print("\n".join(CQ.report_lines(j) + peer_drafts(live, j) + BC.report_lines(blind, j.id)))
         if a.ack:
             if not a.by:
                 print("REFUSED: --ack needs --by")
