@@ -2435,6 +2435,9 @@ CL_DISPOSITION: dict = {
     # F157 (2026-11-11, A5, addendum 1148): CL-653 the serial-only set has one owner (suite_lanes.SERIAL_ONLY,
     # each entry's measured basis) and every runner that keeps an entry out of its pool runs it serially after (d52245c4)
     "653": FOLDED_DONE,
+    # F135 (2026-11-11, A8, addendum 1152): CL-536 T2 asks the venue by client id about every order whose
+    # existence is unknown, books what it holds and lifts the hold on what is absent; IBKR orders carry cOID (7b9af242)
+    "536": FOLDED_DONE,
     # F119 (2026-11-11, A1, addendum 1143): CL-643 a name Claude Code generated binds no hand: the start hook
     # declines it and every act written under a session name asks who runs it (14d23e60, a037151a); CL-649
     # the nightly reads Session-Observed against Commit-Session, HC.governance.session_identity (037c56ee)

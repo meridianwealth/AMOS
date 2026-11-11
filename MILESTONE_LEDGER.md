@@ -98143,3 +98143,56 @@ LEFTOVERS:
 - LIMIT — a raw edit of the batch store is not prevented, only the writer refuses
 
 FILES. `adaptive_apex/governance/dispatcher.py`, `tools/dispatch.py`, `tools/hooks/session_start.py`, `tools/build_method.py`, `scripts/mc_live_dispatcher.py`, `tests/test_cl658_live_dispatcher.py`, `research/R-CL658-live-dispatcher.md`, `artifacts/live_dispatcher_2026-11-11/base.json` and five sibling records, `MILESTONE_LEDGER.md` (this addendum). Build commit 2c408339. The vault row CL-658 and its door lines are amos-assistant's to commit after CL-657; the fold (CL_DISPOSITION and FOLDED_CL_IDS for 658, the vault cell) follows that, under this addendum.
+
+## Addendum 1152 — F135-T2-UNKNOWN-ORDER: CL-536 FIXED — T2 asks the venue by client id about every order whose existence is unknown, books what it holds and lifts the hold on what is absent, never re-sending; IBKR orders carry cOID; R-CL536-1 provisional (session A8, worktree wt-A8; 2026-11-11)
+
+**Handed.** Hussain pasted "Take cluster F135-T2-UNKNOWN-ORDER" at A8's terminal on 2026-11-11, with the standing brief and addendum 411's build method. amos-assistant recorded the hand to A8, tree wt-A8, row CL-536.
+
+**The defect, with its file and quote (R4).** `scripts/t2_live_run.py` `_live_order_held` at 48ae51a3: *"Nothing here resolves it by client id yet (fault CL-536); it is read, and refused by name."* `adaptive_apex/execution/live_ibkr_adapter.py` `submit_order` sent `conid`, `orderType`, `side`, `quantity` and `tif` only, so an IBKR order carried no client id to look it up by. The routing's steps returned nothing that explains the absence (clause (b)). R-CL521-1 (iii), addendum 1063, already rules the mechanism: *"a timed-out SUBMIT goes to `submit_resolution` (lookup by client id), never dropped or re-sent"*. The defect is that intent unbuilt on the T2 path. Our own stores: `data/live/` holds no order journal and `data/tester/` no `live_orders.jsonl` (2026-11-11), so the fault is latent; `--live` is the operator's act.
+
+**The gap (R3).** What was missing: a step that asks the venue, by client id, about every T2 order whose existence is unknown and turns the answer into a booked order or a lifted hold; and an IBKR order carrying that id. What the system did in its absence: it refused the strategy's next order indefinitely, with no alarm, and an order that DID reach the venue stayed out of T2's book and its cost reader.
+
+**What was built.**
+- `adaptive_apex/runtime/t2_unknown_orders.py` (new): `pending` reads the unanswered T2 intents and counts each one's empty lookups once per T2 run; `resolve_one` and `resolve_all` ask the finder, journal a `LOOKUP` row, and take `submit_resolution.resolve`'s verdict unchanged. An existing order already ended with nothing filled is RESOLVED_ABSENT with its venue id (the live bot's rule). A verdict whose row did not land still holds. `LookupUndecidable` is a failed lookup, never absent. It does not import the live bot, which would bring its pipeline into the tester's closure (F132's measured reason).
+- `adaptive_apex/runtime/order_event_log.py`: one new kind, `LOOKUP`, which answers nothing.
+- `scripts/t2_live_run.py`: `_resolve_unknown` runs before the hold, which now holds only what is still unknown, with the lookup's reason. `_resolve_queued` resolves every venue's unknown T2 orders each live cycle, before settlement and whether or not the strategy sends again. `_book_adopted` writes an adopted order to `live_orders.jsonl` once per venue order id, so settlement and the cost reader see it. Kraken's engine deadline is sent when the clock is verified (`_venue_clock`, `venue_guard.ClockCheck`). The clock is now a parameter of `_live_order_held`, read at `_live_order`'s edge. The status file carries `unknown_order_resolution`.
+- `adaptive_apex/execution/live_ibkr_adapter.py`: every order carries `cOID` (refused over IBKR's 64 characters). `find_order_by_client_id` reads the executions over 7 days (`order_ref`), then the session's orders list. A session order of the instrument that carries no reference raises `LookupUndecidable`, because IBKR's 2.41.0 schema declares no `order_ref` on that list while its v1.0 page says it carries one.
+- `adaptive_apex/runtime/live_bot.py`: the finder is given the instrument where it takes it, and an undecidable answer is remembered, so the whole-picture reconcile still answers it. Without this, IBKR gaining a finder would have made the live bot's picture fallback unreachable on IBKR.
+- `adaptive_apex/scenarios/decline_staleness.py`: the new module was harvested and found NIL (A5-3 is order-gated, #54); a dated note was added and VERIFIED_ON struck.
+
+**What it does that the check does not require.** It books an adopted order for settlement and cost; resolves every venue's unknown T2 orders even when the strategy no longer sends; keeps every lookup on the journal; proves absence by Kraken's deadline where the clock allows; and keeps the live bot's IBKR fallback reachable.
+
+**Research** (`research/R-CL536-t2-unknown-order.md`). Graded:
+- A, Kraken's client-order-id, listing and deadline specifications (via R-F23 §2).
+- A, IBKR's IB REST API 2.41.0 OpenAPI, fetched and parsed today.
+- A, Mohan, Lindsay & Obermarck 1986 (in-doubt resolution by inquiry, presumed abort).
+- A, Gray & Lamport 2006 (blocking on an unknown decision).
+- A, Akkoyunlu, Ekanadham & Huber 1975 (two generals).
+- B, Helland 2012.
+- B, arguing the other way: Stripe's idempotent retries (Stripe sells payments), refuted here because Kraken does not deduplicate a closed order and no IBKR duplicate-cOID rejection is documented.
+- B, arguing the other way: NautilusTrader #4215.
+- C, forum advice on IBKR's cached list.
+- E, whether this account's IBKR list carries `order_ref`, settled by the first real order's LOOKUP row.
+
+The break test's seven items are in §8; none breaks. Reconciliation: IBKR's schema and IBKR's page disagree, and the design depends on neither.
+
+**Simulation** (`scripts/mc_cl536_t2_unknown_order.py`, pre-registered in its docstring; the REAL T2 order body, resolver and IBKR finder over a simulated venue). GREEN on U1 to U5 over fixed seeds 135, 536 and 1135 (450 worlds) and fresh seed 20261111 (600 in all). Kraken with the deadline sent reached a verdict in one run in 158 of 165 worlds. Without it, and on IBKR, the median was 3 runs; the IBKR maximum was 11, held safely. Every plant turns its clause RED:
+- per-lookup-count (U2)
+- undecidable-empty (U5)
+- no-book (U3)
+- unverified-deadline (U2)
+- resend-unknown (U1)
+- ended-adopted (U2)
+
+The before arm (no lookup) reads the fault: 132 existing orders never booked and 318 holds never lifted. **Five defects of the gate were found by running it and are recorded in its docstring and the note's §7.** The worst: the first GREEN tested no IBKR order at all, because EURUSD.FOREX has no listing declared at ibkr. It was found by reading 178 "unresolvable" worlds, not the verdict.
+
+**Tests.** `tests/test_cl536_t2_unknown_order.py`, 20 new: plants and twins on the order path, the resolver and the IBKR adapter. **12 of the 20 fail on HEAD's T2 and IBKR code** (run with only the new module supplied); the 8 that pass there exercise the new module alone or are healthy twins. Closure set (`tools/suite_time.py`, test-select-4, 82 files), each run in an export without history or live stores, so both sides fail alike on live-state tests: before, on 48ae51a3, 1579 collected, 1564 passed, 9 failed, 3 skipped, 3 setup errors; after, 1599 collected (the 20 new), 1585 passed, the SAME 9 failed (each reads git history or a live store, which no export carries), 3 skipped, 2 setup errors; no new red. The full suite in wt-A8, started before the first edit, stalled in its serial tail at 99% and has not finished; it is not reported as a result. `tests/test_one_register.py` and `tests/test_id_registry.py` after the fold: 37 collected, 37 passed. `scripts/mc_f132_t2_reads_and_journal.py` GREEN with its double-send plant RED, and `scripts/mc_f23_testing_engine.py` GREEN 12 of 12 with its 5 plants RED, on the changed code.
+
+RULINGS: none owed. R-CL536-1 SELF-RESOLVED, PROVISIONAL (in force, awaiting presentation; sent to amos-assistant): T2 sends Kraken's engine deadline (`submit_resolution.DEADLINE_SECONDS`, 10 s) on its own orders only when its clock is verified against the venue's within `venue_guard`'s 1 s, as the live bot does; options (a) keep it, recommended: proven absence at the next run in 158 of 165 worlds; (b) drop it: absence taken on three empty runs; break test: no false absence in 600 worlds, and the unverified-deadline plant goes RED.
+
+LEFTOVERS:
+- FIXED CL-536 — T2 resolves an unknown order by client id, books what the venue holds, and IBKR orders carry the client id
+- LIMIT — whether this account's IBKR session list carries order_ref is unmeasured until the first real IBKR order (the note's E row), and until then an unreferenced IBKR order of the same instrument holds a T2 unknown until a session roll
+- LIMIT — the three per-line JSONL reads in `scripts/t2_live_run.py` that a NUL tail breaks (CL-544, A7's F98 build) and this build's re-read of `live_orders.jsonl` beside them move to A7's `jsonl_rows` once it is at HEAD; agreed with A7 (option b), and it was not at HEAD when this landed
+
+FILES: `adaptive_apex/runtime/t2_unknown_orders.py`, `adaptive_apex/runtime/order_event_log.py`, `adaptive_apex/runtime/live_bot.py`, `adaptive_apex/execution/live_ibkr_adapter.py`, `scripts/t2_live_run.py`, `adaptive_apex/scenarios/decline_staleness.py`, `scripts/mc_cl536_t2_unknown_order.py`, `tests/test_cl536_t2_unknown_order.py`, `research/R-CL536-t2-unknown-order.md`, the gate record under the CL-536 gate's folder in `artifacts/`, `MILESTONE_LEDGER.md` (this addendum). Build commit 7b9af242; vault cell a491389, its addendum number corrected by strike at 3a00fc8 (this addendum was appended as 1151 and renumbered 1152 before it landed, because A10 landed its own 1151 first); the fold (CL_DISPOSITION and FOLDED_CL_IDS for 536, the ratchet repin, the vault cell) follows in its own commit, recorded under this addendum.
