@@ -97475,3 +97475,14 @@ FILES: MILESTONE_LEDGER.md (this addendum); tools/build_method.py; tests/test_bu
 
 RULINGS: CL-634 RULED by Hussain, *"a"* and *"a"*: the six read-only allow rules above are accepted, and `--no-ruling-check` stays his typed act.
 FILES: MILESTONE_LEDGER.md (this addendum).
+
+## Addendum 1134 — RULED by Hussain: every session brings what it needs from him to amos-assistant, and his word relayed by amos-assistant counts for Claude Code settings and skill writes (amends addendum 980's "word at the terminal"; session amos-assistant; 2026-11-11)
+
+**His instruction, verbatim:** *"everytime sessions need something from me can you tell them to bring it to you so you can present to me cleanly"*.
+
+**Presented, because it touches a standing rule.** Since addendum 980, writing `.claude/settings.json` (and, by the same reading, `.claude/skills` and `.claude/agents`) waited for Hussain's word at the BUILDING session's own terminal; a relayed hand was not enough. Asked: should his word given to amos-assistant, relayed with his exact words, count for those writes too? **His word, verbatim:** *"yes"*.
+
+**Reading, the assistant's.** (1) Every engineering session brings anything it needs from Hussain (a ruling, a word, a spend, a Claude Code settings, skill or agent write, a typed override's command) to amos-assistant in the CL-167 shape (plain terms, options, recommendation, break test), not to him at its own terminal. (2) For a `.claude/` settings, skill or agent write, his word given to amos-assistant and relayed with his exact words and the addendum or note that records it is sufficient authority; the session cites that record in its commit. (3) Unchanged: acts the tools themselves refuse from a session (the auto-mode classifier's refusal of `--no-ruling-check`, kept his typed act by addendum 1133; a release adopt) still need his own command, which amos-assistant hands him as a `!` line. Addendum 980 is amended by this addendum, not struck.
+
+RULINGS: RULED by Hussain, *"yes"*: his word relayed by amos-assistant counts for Claude Code settings, skill and agent writes, and every session routes what it needs from him through amos-assistant.
+FILES: MILESTONE_LEDGER.md (this addendum).
