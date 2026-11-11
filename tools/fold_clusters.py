@@ -1652,7 +1652,7 @@ CLUSTERS = (
     Cluster(
         key="F134-QUEUED-CARRY-UNGRADED",
         mechanism="the carried-decision grader reads only a one-bar `pending`, so a sub-day twin's queued orders across a tester cycle reach no reader",
-        rows=("534",),
+        rows=("534", "651"),
         founded_on=("534",),
         files=("adaptive_apex/testing/pending_carry.py",),
         tier=2,

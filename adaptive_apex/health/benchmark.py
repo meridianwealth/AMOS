@@ -1741,6 +1741,9 @@ FAULT_CLASS: Dict[str, str] = {
     # GROUNDED reads a vendor-suffixed crypto citation against a screen store
     # keyed on the plain pair
     "CL-650": "K05",
+    # CL-534 leftover: delayed twin's conversion dropped a carried decision
+    # with no expiry record
+    "CL-651": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
