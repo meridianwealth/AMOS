@@ -1087,8 +1087,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "a6857e50aa22bff65ab639cd63cb47c2182d5ad9"~~   # its pin, struck 2026-11-11 by the F155 / CL-648 fold below
 #: ~~UNFOLDED_CL_BASELINE = 99   # 2026-11-11 by the F155 / CL-648 fold (A10, ledger addendum 1144; left since the pin: CL-648; arrived: CL-655) MEASURED with tools/ratchet_pin.py at vault 32e8082~~
 #: ~~UNFOLDED_CL_VAULT = "32e8082b1a35428b7be4fb5cace6df47c67f95ad"~~   # its pin, struck 2026-11-11 by the F125 / CL-486 fold below
-UNFOLDED_CL_BASELINE = 98   # 2026-11-11 by the F125 / CL-486 fold (A3, ledger addendum 1146; left since the pin: CL-486; arrived: none) MEASURED with tools/ratchet_pin.py at vault 5154ccf
-UNFOLDED_CL_VAULT = "5154ccfef9b1e6c8cba276ed77df82525cb91406"
+#: ~~UNFOLDED_CL_BASELINE = 98   # 2026-11-11 by the F125 / CL-486 fold (A3, ledger addendum 1146; left since the pin: CL-486; arrived: none) MEASURED with tools/ratchet_pin.py at vault 5154ccf~~   # struck 2026-11-11 by the F119 / CL-643 + CL-649 fold below
+#: ~~UNFOLDED_CL_VAULT = "5154ccfef9b1e6c8cba276ed77df82525cb91406"~~   # its pin, struck 2026-11-11 by the F119 / CL-643 + CL-649 fold below
+UNFOLDED_CL_BASELINE = 97   # 2026-11-11 by the F119 / CL-643 + CL-649 fold (A1, ledger addendum 1143; left since the pin: CL-643, CL-649; arrived: CL-656) MEASURED with tools/ratchet_pin.py at vault a39ff5a
+UNFOLDED_CL_VAULT = "a39ff5a4afc564121a66187f1acfd294a63e22f1"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1586,6 +1588,8 @@ FOLDED_CL_IDS = frozenset({
     "595",    # FOLDED_DONE (no register row) - the F132 gate runs in either sealed lane on frozen inputs (F132, addendum 1145)
     "648",    # FOLDED_DONE (no register row) - the close reads its lane's own report, a lane-deselected tail is not a red (F155, addendum 1144)
     "486",    # FOLDED_DONE (no register row) - the forward replay reads the scoped params and registered inputs the judge used, and blocks a stale input (F125, addendum 1146)
+    "643",    # FOLDED_DONE (no register row) - a generated session name binds no hand; every act written under a session name asks who runs it (F119, addendum 1143)
+    "649",    # FOLDED_DONE (no register row) - the nightly reads Session-Observed against Commit-Session (F119, addendum 1143)
     "603",    # FOLDED_DONE (no register row) - citation containment is lexical, so a junctioned artifacts/ file resolves (F146, addendum 1111)
     "594",    # FOLDED_DONE (no register row) - every session branch has an exit through the one worktree tool (F119, addendum 1118)
     "605",    # FOLDED_DONE (no register row) - one gate runs in an estate copy from a session's tree (F119, addendum 1118)
