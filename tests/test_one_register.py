@@ -1092,10 +1092,12 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_BASELINE = 97   # 2026-11-11 by the F119 / CL-643 + CL-649 fold (A1, ledger addendum 1143; left since the pin: CL-643, CL-649; arrived: CL-656) MEASURED with tools/ratchet_pin.py at vault a39ff5a~~
 #: ~~UNFOLDED_CL_BASELINE = 96   # 2026-11-11 by the F153 / CL-541 + CL-654 fold (A6; left since the pin: CL-541, CL-654; arrived: CL-657) MEASURED with tools/ratchet_pin.py at vault 01df20c~~   # struck 2026-11-11 by the F157 / CL-653 fold below
 #: ~~UNFOLDED_CL_VAULT = "01df20cadd0231df78664534c9bc330659becf57"~~   # its pin, struck 2026-11-11 by the F157 / CL-653 fold below
-#: ~~UNFOLDED_CL_BASELINE = 97   # 2026-11-11 by the F157 / CL-653 fold (A5, ledger addendum 1148; left since the pin: CL-653; arrived: CL-658, CL-659) MEASURED with tools/ratchet_pin.py at vault 2f278c8~~   # struck 2026-11-11 by the F135 / CL-536 fold below
+#: ~~UNFOLDED_CL_BASELINE = 97   # 2026-11-11 by the F157 / CL-653 fold (A5, ~~ledger addendum 1148~~ ledger addendum 1150; left since the pin: CL-653; arrived: CL-658, CL-659) MEASURED with tools/ratchet_pin.py at vault 2f278c8~~   # struck 2026-11-11 by the F135 / CL-536 fold below
 #: ~~UNFOLDED_CL_VAULT = "2f278c882ae8b4fad02704744d0048361ba3e33e"~~   # its pin, struck 2026-11-11 by the F135 / CL-536 fold below
-UNFOLDED_CL_BASELINE = 98   # 2026-11-11 by the F135 / CL-536 fold (A8, ledger addendum 1152; left since the pin: CL-536; arrived: CL-660, CL-661) MEASURED with tools/ratchet_pin.py at vault a491389
-UNFOLDED_CL_VAULT = "a491389ac41f7b3cc7f6230cd5ce9bf21951fd79"
+#: ~~UNFOLDED_CL_BASELINE = 98   # 2026-11-11 by the F135 / CL-536 fold (A8, ledger addendum 1152; left since the pin: CL-536; arrived: CL-660, CL-661) MEASURED with tools/ratchet_pin.py at vault a491389~~   # struck 2026-11-11 by the F91 / CL-639 + CL-640 fold below
+#: ~~UNFOLDED_CL_VAULT = "a491389ac41f7b3cc7f6230cd5ce9bf21951fd79"~~   # its pin, struck 2026-11-11 by the F91 / CL-639 + CL-640 fold below
+UNFOLDED_CL_BASELINE = 96   # 2026-11-11 by the F91 / CL-639 + CL-640 fold (A2, ledger addendum 1153; left since the pin: CL-639, CL-640; arrived: none) MEASURED with tools/ratchet_pin.py at vault e3c81f0
+UNFOLDED_CL_VAULT = "e3c81f0807016f01fb02d1e6c478be5c13f7d1b4"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1597,8 +1599,10 @@ FOLDED_CL_IDS = frozenset({
     "486",    # FOLDED_DONE (no register row) - the forward replay reads the scoped params and registered inputs the judge used, and blocks a stale input (F125, addendum 1146)
     "643",    # FOLDED_DONE (no register row) - a generated session name binds no hand; every act written under a session name asks who runs it (F119, addendum 1143)
     "649",    # FOLDED_DONE (no register row) - the nightly reads Session-Observed against Commit-Session (F119, addendum 1143)
-    "653",    # FOLDED_DONE (no register row) - a serial-only test is run serially by every runner that keeps it out of its pool (F157, addendum 1148)
+    "653",    # FOLDED_DONE (no register row) - a serial-only test is run serially by every runner that keeps it out of its pool (F157, ~~addendum 1148~~ addendum 1150)
     "536",    # FOLDED_DONE (no register row) - T2 resolves an unknown order by client id and IBKR orders carry cOID (F135, addendum 1152)
+    "639",    # FOLDED_DONE (no register row) - a part ruled to wait on the build's own measurement no longer blocks its claim (F91, addendum 1153)
+    "640",    # FOLDED_DONE (no register row) - a claim on a module constant guards it in either spelling (F91, addendum 1153)
     "603",    # FOLDED_DONE (no register row) - citation containment is lexical, so a junctioned artifacts/ file resolves (F146, addendum 1111)
     "594",    # FOLDED_DONE (no register row) - every session branch has an exit through the one worktree tool (F119, addendum 1118)
     "605",    # FOLDED_DONE (no register row) - one gate runs in an estate copy from a session's tree (F119, addendum 1118)

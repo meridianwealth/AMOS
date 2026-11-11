@@ -2432,12 +2432,17 @@ CL_DISPOSITION: dict = {
     # F125 (2026-11-11, A3, addendum 1146): CL-486 the forward replay reads the params the scope injected and
     # the inputs the judge registered, point and station, and blocks a leg whose input is absent or stale (0e571f0d)
     "486": FOLDED_DONE,
-    # F157 (2026-11-11, A5, addendum 1148): CL-653 the serial-only set has one owner (suite_lanes.SERIAL_ONLY,
+    # F157 (2026-11-11, A5, ~~addendum 1148~~ addendum 1150, corrected the same day: A6 took 1148): CL-653 the serial-only set has one owner (suite_lanes.SERIAL_ONLY,
     # each entry's measured basis) and every runner that keeps an entry out of its pool runs it serially after (d52245c4)
     "653": FOLDED_DONE,
     # F135 (2026-11-11, A8, addendum 1152): CL-536 T2 asks the venue by client id about every order whose
     # existence is unknown, books what it holds and lifts the hold on what is absent; IBKR orders carry cOID (7b9af242)
     "536": FOLDED_DONE,
+    # F91 (2026-11-11, A2, addendum 1153): CL-639 a row ruled in part whose open part waits on the build's own
+    # measurement no longer blocks that build's claim (claim_readiness); CL-640 a claim on a module constant
+    # guards it in either spelling (fold_claims.name_key) (f5ee32d6)
+    "639": FOLDED_DONE,
+    "640": FOLDED_DONE,
     # F119 (2026-11-11, A1, addendum 1143): CL-643 a name Claude Code generated binds no hand: the start hook
     # declines it and every act written under a session name asks who runs it (14d23e60, a037151a); CL-649
     # the nightly reads Session-Observed against Commit-Session, HC.governance.session_identity (037c56ee)
