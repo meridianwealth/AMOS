@@ -1,0 +1,58 @@
+{
+ "digest": "e53cc9e9f777",
+ "ok": {
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": true,
+  "I5": true,
+  "I6": true,
+  "I7": true
+ },
+ "result": {
+  "I1": {
+   "counter_examples": 0,
+   "first": [],
+   "worlds": 400
+  },
+  "I2": {
+   "differing": 0,
+   "worlds": 400
+  },
+  "I3": {
+   "counter_examples": 0,
+   "draws": 400,
+   "first": []
+  },
+  "I4": {
+   "counter_examples": 0,
+   "first": [],
+   "held_on_short_cells": 1272
+  },
+  "I5": {
+   "designed": [
+    "opex_week",
+    "rsi2_trend"
+   ],
+   "designed_2026_11_06": [
+    "nr7_close",
+    "opex_week",
+    "rsi2_trend"
+   ],
+   "held": [
+    "nr7_close"
+   ],
+   "held_2026_11_10": [
+    "nr7_close"
+   ],
+   "line": "1 cells at the target of 2, 2 thin, 6 empty, 6 closed with a reason; owed: 0 bench, 8 research; hunted as of 2026-11-10, 1 held (nr7_close)",
+   "state": "FULL",
+   "unwired": {}
+  },
+  "I6": {
+   "every_pause_applied_by_the_hunt": true,
+   "stray_pause_refused": true
+  }
+ },
+ "verdict": "GREEN"
+}

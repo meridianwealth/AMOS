@@ -705,7 +705,11 @@ def run_full_assurance(run_on: str, root: str = ".",
         if not os.path.exists(os.path.join(str(root), _rp.REGISTER)):
             v9_lines["rule_programme"] = "no register at this root"
             return []
-        v9_lines["rule_programme"] = _rp.summary_line(_rp.load(str(root)))
+        # CL-622: count only what the hunt runs on the run day (a dated pause, a missing owner), read from their
+        # owners through `hunt_holds`; the run day stands in for the data day, at most one bar early.
+        prog = _rp.load(str(root))
+        holds = _rp.hunt_holds(prog, run_on, root=str(root))
+        v9_lines["rule_programme"] = _rp.summary_line(prog, holds, run_on)
         return []
     guarded("rule programme, designed rules per cell (CL-577)", _rule_programme)
 

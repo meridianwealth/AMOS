@@ -17,6 +17,11 @@ from who is actually hunted; `owed` turns the table into the work a building ses
 new permission or a measured spread turns into owed work with no one remembering. A refusal must name what
 would change it, so it can be revisited on new grounds and never on none.
 
+**WHAT IS COUNTED (CL-622).** A rule counts for a cell only where it is ADMITTED there AND hunted on the day
+asked: `hunt_holds` reads the dated pause and the wiring from their owners, and `coverage` lists a held rule on
+its cell beside the designed ones, never among them. Without holds the fold is the admitted one, and the nightly
+line says the hunt state was not read.
+
 **WHAT IT NEVER DOES.** It admits nothing by itself. The families a loop may run are still
 `config/family_admissions.yaml`, `config/theme_variants.yaml` and `family_scope`; `wiring_gaps` reads them and
 names what is missing. No bar here gates a strategy.
@@ -192,12 +197,16 @@ class Cell:
     refused: Tuple[str, ...]
     closed_reason: str = ""
     reopen_when: str = ""
+    #: (family, why) for each family admitted on this cell that the hunt does not run on the day asked (CL-622).
+    #: Never counted in `designed`.
+    held: Tuple[Tuple[str, str], ...] = ()
 
     def as_dict(self) -> dict:
         return {"interval": self.interval, "market": self.market, "state": self.state,
                 "designed": list(self.designed), "open": list(self.open_candidates),
                 "blocked": list(self.blocked_candidates), "refused": list(self.refused),
-                "closed_reason": self.closed_reason, "reopen_when": self.reopen_when}
+                "closed_reason": self.closed_reason, "reopen_when": self.reopen_when,
+                "held": [{"family": f, "why": w} for f, w in self.held]}
 
 
 def _closed_for(prog: Programme, interval: str, market: str) -> Optional[ClosedCell]:
@@ -207,14 +216,34 @@ def _closed_for(prog: Programme, interval: str, market: str) -> Optional[ClosedC
     return None
 
 
-def coverage(prog: Programme) -> Tuple[Cell, ...]:
+def _check_holds(prog: Programme, holds: Optional[Mapping[str, str]]) -> Mapping[str, str]:
+    if not holds:
+        return {}
+    admitted = {c.family or c.id for c in prog.candidates if c.state == ADMITTED}
+    stray = sorted(set(holds) - admitted)
+    if stray:
+        raise ProgrammeMisuse(f"holds name {stray}, which no ADMITTED candidate carries: a hold is a reason an "
+                              "admitted rule is not hunted, and these are not admitted")
+    return holds
+
+
+def coverage(prog: Programme, holds: Optional[Mapping[str, str]] = None) -> Tuple[Cell, ...]:
     """One row per (interval, market). A cell is CLOSED only by a dated entry naming what reopens it; a closed
-    cell holding an admitted rule still reads what it holds."""
+    cell holding an admitted rule still reads what it holds.
+
+    `holds` (CL-622) maps an admitted family to why the hunt does not run it on the day asked, as `hunt_holds`
+    builds it. A held family is listed on its cells in `held` and is NOT counted in `designed`, so a cell reads
+    FULL only on rules the hunt runs (Clarke, de Silva and Thorley 2002: a forecast counts only as far as it
+    reaches positions). None or empty holds nothing: the admitted fold, for a caller that read no hunt state, and
+    `summary_line` says so."""
+    holds = _check_holds(prog, holds)
     out = []
     for iv in INTERVALS:
         for m in MARKETS:
             here = [c for c in prog.candidates if iv in c.intervals and m in c.markets]
-            designed = tuple(sorted(c.family or c.id for c in here if c.state == ADMITTED))
+            admitted = sorted(c.family or c.id for c in here if c.state == ADMITTED)
+            designed = tuple(f for f in admitted if f not in holds)
+            held = tuple((f, str(holds[f])) for f in admitted if f in holds)
             closed = _closed_for(prog, iv, m)
             if len(designed) >= prog.target:
                 state = FULL
@@ -227,7 +256,7 @@ def coverage(prog: Programme) -> Tuple[Cell, ...]:
                             blocked_candidates=tuple(sorted(c.id for c in here if c.state == BLOCKED)),
                             refused=tuple(sorted(c.id for c in here if c.state == REFUSED)),
                             closed_reason=closed.reason if closed else "",
-                            reopen_when=closed.reopen_when if closed else ""))
+                            reopen_when=closed.reopen_when if closed else "", held=held))
     return tuple(out)
 
 
@@ -239,37 +268,80 @@ class Owed:
     detail: str
 
 
-def owed(prog: Programme) -> Tuple[Owed, ...]:
+def owed(prog: Programme, holds: Optional[Mapping[str, str]] = None) -> Tuple[Owed, ...]:
     """What a building session can start. A short cell with an OPEN candidate owes the bench; a short cell with
     none owes research, and it says so rather than reading as finished. A closed cell owes nothing until the fact
-    named in its `reopen_when` is true, and a person or the nightly reads that, not this."""
+    named in its `reopen_when` is true, and a person or the nightly reads that, not this. A short cell holding an
+    admitted rule the hunt does not run (CL-622) names it and why, so the work says which rule would refill the
+    cell and on what."""
     out = []
-    for cell in coverage(prog):
+    for cell in coverage(prog, holds):
         if cell.state not in (THIN, EMPTY):
             continue
         short = prog.target - len(cell.designed)
+        not_hunted = ("; held, not hunted: " + "; ".join(f"{f} ({w})" for f, w in cell.held)
+                      if cell.held else "")
         if cell.open_candidates:
             out.append(Owed("BENCH", cell.interval, cell.market,
-                            f"short by {short}; bench {', '.join(cell.open_candidates)}"))
+                            f"short by {short}; bench {', '.join(cell.open_candidates)}{not_hunted}"))
         else:
             tried = f"; refused so far: {', '.join(cell.refused)}" if cell.refused else ""
             held = (f"; blocked: {', '.join(cell.blocked_candidates)}"
                     if cell.blocked_candidates else "")
             out.append(Owed("RESEARCH", cell.interval, cell.market,
-                            f"short by {short}; no open candidate{held}{tried}"))
+                            f"short by {short}; no open candidate{held}{tried}{not_hunted}"))
     return tuple(out)
 
 
-def summary_line(prog: Programme) -> str:
-    """The nightly's one line: the table's counts in words, never a score."""
-    cells = coverage(prog)
+def summary_line(prog: Programme, holds: Optional[Mapping[str, str]] = None,
+                 as_of: Optional[str] = None) -> str:
+    """The nightly's one line: the table's counts in words, never a score. It says which day the hunt state was
+    read for, or that it was not read, so an admitted fold is never mistaken for a hunted one (CL-622)."""
+    cells = coverage(prog, holds)
     word = {s: [c for c in cells if c.state == s] for s in (FULL, THIN, EMPTY, CLOSED)}
-    work = owed(prog)
+    work = owed(prog, holds)
     bench = sum(1 for o in work if o.act == "BENCH")
     research = sum(1 for o in work if o.act == "RESEARCH")
+    if holds is None:
+        hunt = "; hunt state not read (every admitted rule counted)"
+    else:
+        names = sorted(holds)
+        hunt = (f"; hunted as of {as_of or 'an unnamed day'}, {len(names)} held"
+                + (f" ({', '.join(names)})" if names else ""))
     return (f"{len(word[FULL])} cells at the target of {prog.target}, {len(word[THIN])} thin, "
             f"{len(word[EMPTY])} empty, {len(word[CLOSED])} closed with a reason; owed: {bench} bench, "
-            f"{research} research")
+            f"{research} research{hunt}")
+
+
+# ------------------------------------------------------------------------------------ the hunt state
+def hunt_holds(prog: Programme, as_of: str, root: str = ".", wiring: bool = True) -> Dict[str, str]:
+    """Every ADMITTED family the hunt does not run on data day `as_of`, with the hunt's own reason (CL-622).
+
+    Two causes, each read from its one owner and never copied: a dated pause (`rule_library.pause_reason`, which
+    `family_scope.ScopeContext.decide` applies on the hunt's path) and a missing owner (`wiring_gaps`, every table
+    rule entry spans). `as_of` is a DATA day, passed in, never the clock. A pause naming a family the hunt does not
+    read the pause for is refused, so the coverage and the hunt cannot disagree about one family. `wiring=False`
+    reads the pause alone."""
+    from adaptive_apex.research import family_scope as fs
+    from adaptive_apex.research import rule_library as rl
+    stray = sorted(f for f in rl.PAUSED if f not in fs.PROGRAMME_FAMILIES)
+    if stray:
+        raise ProgrammeMisuse(f"rule_library.PAUSED names {stray}, which family_scope does not read the pause for "
+                              "(it reads it for PROGRAMME_FAMILIES only): the hunt would still run them")
+    _date(as_of, "as_of")
+    out: Dict[str, str] = {}
+    for c in prog.candidates:
+        if c.state != ADMITTED:
+            continue
+        family = c.family or c.id
+        why = rl.pause_reason(family, as_of)
+        if why is None and wiring:
+            gaps = wiring_gaps(family, root)
+            if gaps:
+                why = "not hunted: missing from " + ", ".join(gaps)
+        if why:
+            out[family] = why
+    return out
 
 
 # -------------------------------------------------------------------------------- the wiring read
@@ -315,4 +387,5 @@ def wiring_gaps(family: str, root: str = ".") -> List[str]:
 
 
 __all__ = ["ADMITTED", "BLOCKED", "OPEN", "REFUSED", "Candidate", "Cell", "Owed", "Programme",
-           "ProgrammeMisuse", "coverage", "load", "owed", "programme_from", "summary_line", "wiring_gaps"]
+           "ProgrammeMisuse", "coverage", "hunt_holds", "load", "owed", "programme_from", "summary_line",
+           "wiring_gaps"]
