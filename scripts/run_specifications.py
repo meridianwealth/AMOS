@@ -566,7 +566,47 @@ def r_aux_extreme(s, i, p, pos):
     return pos
 
 
+#: F158 / CL-655: the VRP paths `_vrp_path` holds, keyed by `id(s)` through
+#: `_series_slot`. Each entry holds its series, and per VIX column name the
+#: VIX dict and the path built from the two of them.
 _VRP_CACHE: dict = {}
+
+#: F158 / CL-655: how many distinct series `_vrp_path` keeps. CHOSEN A
+#: PRIORI, on `EMA_CACHE_SERIES`' reasoning: one judge walk reads one series,
+#: and the family's scope admits three indices, so a handful covers every hit
+#: the cache exists for. A miss recomputes the same path, so the number
+#: decides nothing and only bounds memory in a standing loop.
+VRP_CACHE_SERIES = 32
+
+
+def _series_slot(cache, s, limit):
+    """The per-series slot of an id-keyed derived-value cache: a dict served
+    ONLY for the same list object, with its length and both endpoints
+    unchanged. Anything else gets a fresh slot.
+
+    **CL-297's rule, in one place.** `_ema` and `_vrp_path` both derive a
+    whole path from a series and read it once per bar, so each needs a
+    cache. Each cache must also be keyed on the SERIES and not on an address
+    or a span. An entry keeps a reference to its series, so the id cannot be
+    recycled while the entry lives (Python's `id()`: *"Two objects with
+    non-overlapping lifetimes may have the same id() value"*). It is served
+    only to that object. Two different series of one span, or an id reused
+    after a free, therefore never share a slot. At most `limit` series are
+    kept, oldest out first.
+
+    **The limit, stated:** an interior bar rewritten IN PLACE in a list
+    already cached is not seen. No caller in the tree does that; every reader
+    builds a new list. A per-call digest would see it, at O(len) on every bar
+    (`research/R-CL655-vrp-path-key.md` section 7, D2)."""
+    ent = cache.get(id(s))
+    if (ent is None or ent[0] is not s or ent[1] != len(s)
+            or (s and (ent[2] != s[0] or ent[3] != s[-1]))):
+        ent = (s, len(s), s[0] if s else None, s[-1] if s else None, {})
+        cache.pop(id(s), None)
+        while len(cache) >= limit:
+            cache.pop(next(iter(cache)))
+        cache[id(s)] = ent
+    return ent[4]
 
 
 def _vrp_path(s, p):
@@ -574,13 +614,31 @@ def _vrp_path(s, p):
     Tauchen & Zhou 2009, eq. 2's units). RV_t is the sum of the last 21
     squared daily log returns x 100^2 of THIS instrument — coarser than BTZ's
     five-minute realised variance, and stated. The VIX is the PREVIOUS day's:
-    it closes after the instrument's own close."""
-    key = (s[0][0], s[-1][0], len(s), p.get("vix", "vix"))
-    hit = _VRP_CACHE.get(key)
-    if hit is not None:
-        return hit
-    aux = load_aux()
+    it closes after the instrument's own close.
+
+    **F158 / CL-655 (session A9, 2026-11-11): THE CACHE HOLDS WHAT THE PATH
+    WAS COMPUTED FROM.** It was keyed on `(first date, last date, bar count,
+    VIX name)`. Two indices cut to one window share that key: SPUS.US and
+    HLAL.US on 2019-12-18..2026-11-10 have 1,733 bars each on identical
+    dates. The second was then served the first's realised variance, which
+    was wrong on 1,712 of 1,733 bars and flipped 61 of 1,481 positions.
+
+    The path is now served only for the same series OBJECT (`_series_slot`)
+    and the same VIX dict OBJECT that the store holds now. `register_aux`
+    stores a copy, and a renewal of the store from its files (F14 / CL-10)
+    builds new dicts and drops every registered series. Either one is
+    therefore a miss, even where nobody cleared the cache. A hit reads the
+    store as it stands and never stats its files (`load_aux` costs ~115 us a
+    call, more than the rule's own bar). A miss calls `load_aux`, as before.
+    **The limit:** a VIX dict edited IN PLACE is not seen. The store's
+    writers never do that."""
     name = p.get("vix", "vix")
+    slot = _series_slot(_VRP_CACHE, s, VRP_CACHE_SERIES)
+    hit = slot.get(name)
+    if hit is not None and hit[0] is _AUX.get(name):
+        return hit[1]
+    aux = load_aux()
+    vix_ser = aux.get(name)
     sq = [0.0] + [(100.0 * math.log(s[j][1] / s[j - 1][1])) ** 2
                   for j in range(1, len(s))]
     out = [None] * len(s)
@@ -594,7 +652,7 @@ def _vrp_path(s, p):
         vix = _aux_before(name, s[j][0], aux)
         if vix is not None and vix > 0:
             out[j] = vix * vix / 12.0 - acc
-    _VRP_CACHE[key] = out
+    slot[name] = (vix_ser, out)
     return out
 
 
@@ -1165,17 +1223,11 @@ def _ema(s, i, n, cache={}):
     cannot see:** an interior bar rewritten in place in a list already cached
     — no caller in the tree does that; every reader builds a new list. The
     cache keeps at most `EMA_CACHE_SERIES` series, oldest out first, so a
-    standing loop no longer grows it with every series it ever sees.
+    standing loop no longer grows it with every series it ever sees. The
+    rule lives in `_series_slot`, shared with `_vrp_path` since F158 / CL-655.
     """
-    ent = cache.get(id(s))
-    if (ent is None or ent[0] is not s or ent[1] != len(s)
-            or (s and (ent[2] != s[0] or ent[3] != s[-1]))):
-        ent = (s, len(s), s[0] if s else None, s[-1] if s else None, {})
-        cache.pop(id(s), None)
-        while len(cache) >= EMA_CACHE_SERIES:
-            cache.pop(next(iter(cache)))
-        cache[id(s)] = ent
-    got = ent[4].get(n)
+    slot = _series_slot(cache, s, EMA_CACHE_SERIES)
+    got = slot.get(n)
     if got is None:
         vals = [None] * len(s)
         if len(s) >= n:
@@ -1184,7 +1236,7 @@ def _ema(s, i, n, cache={}):
             a = 2.0 / (n + 1.0)
             for j in range(n, len(s)):
                 vals[j] = a * s[j][1] + (1 - a) * vals[j - 1]
-        ent[4][n] = vals
+        slot[n] = vals
         got = vals
     return got[i] if i < len(got) else None
 
