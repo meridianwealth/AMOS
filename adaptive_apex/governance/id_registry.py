@@ -2454,6 +2454,12 @@ CL_DISPOSITION: dict = {
     # F156 (2026-11-11, A8, addendum 1161): CL-652 a forex or commodity approval names the ruling that covers
     # that instrument, and the standing register is corrected with no bucket moved (21292434)
     "652": FOLDED_DONE,
+    # F149 (2026-11-11, A1, addendum 1162): CL-618 a blind read agrees on the file, the class recorded beside it
+    # (prod-3d, 19007f01); CL-619 the close starts a separate-session blind read, advisory (1c33b09a); CL-630 the
+    # §46.7 guard reads code, with a shrink-only exemption (prod-3d, 67207523; vault 96375c83)
+    "618": FOLDED_DONE,
+    "619": FOLDED_DONE,
+    "630": FOLDED_DONE,
     # F91 (2026-11-11, A2, addendum 1153): CL-639 a row ruled in part whose open part waits on the build's own
     # measurement no longer blocks that build's claim (claim_readiness); CL-640 a claim on a module constant
     # guards it in either spelling (fold_claims.name_key) (f5ee32d6)

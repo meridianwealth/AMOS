@@ -1112,8 +1112,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "d018edf4b87c9b2c28cc9fa76ffc7c85f7a233bc"~~   # its pin, struck 2026-11-11 by the F109 / CL-463 fold below
 #: ~~UNFOLDED_CL_BASELINE = 87   # 2026-11-11 by the F109 / CL-463 + CL-665 fold (A4, ledger addendum 1160; left since the pin: CL-463, CL-665; arrived: CL-664, CL-665) MEASURED with tools/ratchet_pin.py at vault d29bbc3~~   # struck 2026-11-11 by the F156 / CL-652 fold below
 #: ~~UNFOLDED_CL_VAULT = "d29bbc38ba35e20bb02809210fba3a117e28f16c"~~   # its pin, struck 2026-11-11 by the F156 / CL-652 fold below
-UNFOLDED_CL_BASELINE = 86   # 2026-11-11 by the F156 / CL-652 fold (A8, ledger addendum 1161; left since the pin: CL-652; arrived: none) MEASURED with tools/ratchet_pin.py at vault fc92bb3
-UNFOLDED_CL_VAULT = "fc92bb348c02e5708356abfacf1393b9e764d878"
+#: ~~UNFOLDED_CL_BASELINE = 86   # 2026-11-11 by the F156 / CL-652 fold (A8, ledger addendum 1161; left since the pin: CL-652; arrived: none) MEASURED with tools/ratchet_pin.py at vault fc92bb3~~   # struck 2026-11-11 by the F149 / CL-618 + CL-619 + CL-630 fold below
+#: ~~UNFOLDED_CL_VAULT = "fc92bb348c02e5708356abfacf1393b9e764d878"~~   # its pin, struck 2026-11-11 by the F149 / CL-618 + CL-619 + CL-630 fold below
+UNFOLDED_CL_BASELINE = 83   # 2026-11-11 by the F149 / CL-618 + CL-619 + CL-630 fold (A1, ledger addendum 1162; left since the pin: CL-618, CL-619, CL-630; arrived: none) MEASURED with tools/ratchet_pin.py at vault 96375c8
+UNFOLDED_CL_VAULT = "96375c831c2d1d6038ab71e8925a315ec1620ff7"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1618,6 +1620,9 @@ FOLDED_CL_IDS = frozenset({
     "653",    # FOLDED_DONE (no register row) - a serial-only test is run serially by every runner that keeps it out of its pool (F157, ~~addendum 1148~~ addendum 1150)
     "536",    # FOLDED_DONE (no register row) - T2 resolves an unknown order by client id and IBKR orders carry cOID (F135, addendum 1152)
     "652",    # FOLDED_DONE (no register row) - a forex or commodity approval names the ruling that covers it (F156, addendum 1161)
+    "618",    # FOLDED_DONE (no register row) - a blind read agrees on the file, its class recorded beside it (F149, addendum 1162)
+    "619",    # FOLDED_DONE (no register row) - the close starts a separate-session blind read, advisory (F149, addendum 1162)
+    "630",    # FOLDED_DONE (no register row) - the §46.7 guard reads code, with a shrink-only exemption under CL-630 (F149, addendum 1162)
     "639",    # FOLDED_DONE (no register row) - a part ruled to wait on the build's own measurement no longer blocks its claim (F91, addendum 1153)
     "640",    # FOLDED_DONE (no register row) - a claim on a module constant guards it in either spelling (F91, addendum 1153)
     "658",    # FOLDED_DONE (no register row) - a free session is handed the next approved cluster in --waves order, the tree and the hand in one act (F160, addendum 1151)
