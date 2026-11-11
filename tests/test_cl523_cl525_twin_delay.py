@@ -350,3 +350,38 @@ def test_the_runner_hands_a_delay_to_sub_day_legs_only(tmp_path, monkeypatch):
     assert d.close_at[s[0][0]] == dt.datetime(2026, 11, 3, 14, 45, tzinfo=UTC)
     src = open(run.__file__, encoding="utf-8").read()
     assert "start_after=s[\"verified_on\"], delay=delay)" in src
+
+
+# ─────────── CL-534's leftover: a one-bar decision converted to the queue
+
+
+def _converted(tmp_path, signals, resume_from):
+    """One-bar life to bar 21 (an entry decided on its close), then the first
+    DELAYED step, its close instants built from the window it is handed — as
+    `scripts/t1_paper_run.sub_day_delay` builds them."""
+    s = _series(60, 15)
+    signals["fn"] = lambda k: k >= 21
+    first = _step(tmp_path, s[:22])
+    assert first["pending"] == "enter"
+    window = s[:1] + s[resume_from:]
+    delay = tp.FillDelay(3660.0, "b", True, _close_at(window, 15))
+    return s, first, _step(tmp_path, window, delay=delay)
+
+
+def test_plant_a_converted_decision_outside_the_window_is_expired_on_the_record(tmp_path, signals):
+    """RED on 91c0a6a0: `_load_orders` returned no order when the decision bar
+    was not in the window's close instants, so the carried decision vanished
+    with no `pending_expired`, where the one-bar path records the same case
+    as a window-only expiry (found by `scripts/mc_cl534_queued_carry.py`)."""
+    s, first, resumed = _converted(tmp_path, signals, 30)
+    exp = resumed.get("pending_expired")
+    assert exp, "the dropped decision must be on the record"
+    assert exp["decided_after"] == first["last_date"]
+    assert exp["last_in_series"] is False
+    assert exp["pending"] == "enter"
+
+
+def test_twin_a_converted_decision_inside_the_window_joins_the_queue(tmp_path, signals):
+    s, first, resumed = _converted(tmp_path, signals, 15)
+    assert "pending_expired" not in resumed
+    assert resumed["trades"] and resumed["trades"][0]["date"] > s[22][0]

@@ -485,6 +485,25 @@ def _load_orders(prior: Optional[Mapping], key: str, last: Optional[str],
     return [_order(key, value, last, closes.get(last, 0.0), delay)]
 
 
+def _conversion_lost(prior: Optional[Mapping], last: Optional[str],
+                     closes: Mapping[str, float], delay: FillDelay) -> Optional[dict]:
+    """CL-534's leftover (session A7, 2026-11-11): the one-bar decision
+    `_load_orders` could not convert because its bar is not in this window's
+    close instants. It cannot fill and is dropped, as the one-bar path drops it
+    (`_carried_is_stale`: the bar is not in the series handed in), and this is
+    the record of that drop. Before, it vanished with none
+    (`scripts/mc_cl534_queued_carry.py`, I8)."""
+    if (not prior or prior.get("pending_orders") is not None
+            or prior.get("pending") is None or not last or last in delay.close_at):
+        return None
+    return {"pending_orders": [], "pending": prior["pending"],
+            "decided_after": last, "last_in_series": last in closes,
+            "reason": ("a decision carried in from a next-close step is "
+                       "converted to a queued order only when its bar is in "
+                       f"the window handed in; {last!r} is not, so it is "
+                       "DROPPED on the record, as the one-bar path drops it")}
+
+
 def _stale_queue(orders, last, closes, dates, i, d) -> Optional[dict]:
     """`G14`'s rule (`_carried_is_stale`) on a carried QUEUE: the first bar a
     resuming call processes must be the series' next bar after `last`, or
@@ -516,8 +535,12 @@ def _step_paper_delayed(state_path, telemetry_path, *, strategy_id: str,
     (`pending_orders`); a new signal is compared with the position the queue
     will leave, so no order is sent twice. A queue carried into a call obeys
     `G14`'s rule. Where the delay is shorter than the bar this is exactly
-    `step_paper` (the gate's twin, I1). `pending` stays None on this path:
-    `pending_carry` grades one-bar carries and is not handed a queue."""
+    `step_paper` (the gate's twin, I1). `pending` stays None on this path.
+    ~~`pending_carry` grades one-bar carries and is not handed a queue.~~
+    *(Struck 2026-11-11, F134 / CL-534, session A7:)* `pending_carry` grades
+    every order of the queue carried across a call as one token, and a
+    one-bar decision this path cannot convert is recorded as expired
+    (`_conversion_lost`), never dropped silently."""
     signals = _rule_signals(family, params, series)
     dates = [d for d, _ in series]
     closes = dict(series)
@@ -528,6 +551,7 @@ def _step_paper_delayed(state_path, telemetry_path, *, strategy_id: str,
     last = prior["last_date"] if prior else None
     orders = _load_orders(prior, "side", last, closes, delay)
     carried = bool(orders)
+    lost = _conversion_lost(prior, last, closes, delay)     # CL-534's leftover
     expired: Optional[dict] = None
     unfillable: List[dict] = []
 
@@ -537,6 +561,10 @@ def _step_paper_delayed(state_path, telemetry_path, *, strategy_id: str,
             continue
         if last is not None and d <= last:
             continue
+        if lost is not None:
+            expired = dict(lost, would_execute_on=d,
+                           previous_bar_in_series=dates[i - 1] if i > 0 else None)
+            lost = None
         if carried:
             stale = _stale_queue(orders, last, closes, dates, i, d)
             if stale is not None:
@@ -806,6 +834,7 @@ def _step_averaged_delayed(state_path, telemetry_path, *, strategy_id: str,
     last = prior["last_date"] if prior else None
     orders = _load_orders(prior, "target", last, closes, delay)
     carried = bool(orders)
+    lost = _conversion_lost(prior, last, closes, delay)     # CL-534's leftover
     expired: Optional[dict] = None
     unfillable: List[dict] = []
 
@@ -815,6 +844,10 @@ def _step_averaged_delayed(state_path, telemetry_path, *, strategy_id: str,
             continue
         if last is not None and d <= last:
             continue
+        if lost is not None:
+            expired = dict(lost, would_execute_on=d,
+                           previous_bar_in_series=dates[i - 1] if i > 0 else None)
+            lost = None
         if carried:
             stale = _stale_queue(orders, last, closes, dates, i, d)
             if stale is not None:
