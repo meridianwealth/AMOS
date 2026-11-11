@@ -2424,6 +2424,9 @@ CL_DISPOSITION: dict = {
     "557": FOLDED_DONE,   # F132: the tester asks the vendor for its own closed bars (addendum 1145)
     "595": FOLDED_DONE,   # F132: the F132 gate runs in either sealed lane on frozen inputs (addendum 1145)
     "648": FOLDED_DONE,   # F155: the close reads its lane's own report; a lane-deselected tail is not a red (addendum 1144)
+    # F125 (2026-11-11, A3, addendum 1146): CL-486 the forward replay reads the params the scope injected and
+    # the inputs the judge registered, point and station, and blocks a leg whose input is absent or stale (0e571f0d)
+    "486": FOLDED_DONE,
     # F119 (2026-11-10, prod-8a, addendum 1118): CL-594 every session branch has an exit through the one
     # worktree tool (a landed one is cleared, an unlanded one parked, never deleted); CL-605 one gate runs in
     # an estate copy at a snapshot of a session's tree (tools/worktree.py gate; commit b8eacb1c)
