@@ -334,6 +334,16 @@ class LiveIBKRAdapter(LiveAdapterBase):
                 }
             ]
         }
+        # F135 / CL-536: the venue's client order id, so an order whose answer
+        # was lost can be looked up (`find_order_by_client_id`). IBKR: "must be
+        # unique for a 24 hour span ... no longer than 64 characters" (IB REST
+        # API 2.41.0, `singleOrderSubmissionRequest.cOID`); the estate's id is
+        # 32 hex characters and digests the send time. Absent, nothing is sent.
+        if order_request.get("client_order_id"):
+            cid = str(order_request["client_order_id"])
+            if len(cid) > 64:
+                raise ValueError(f"IBKR cOID {cid!r} exceeds 64 characters")
+            payload["orders"][0]["cOID"] = cid
 
         resp = self.market.place_order(account_id=account_id, order=payload)
         resp = self._resolve_order_confirmations(resp)
@@ -615,6 +625,76 @@ class LiveIBKRAdapter(LiveAdapterBase):
                   "commission_raw": e["commission_raw"], "raw": e}
                  for e in st["executions"]]
         return {"order_id": str(order_id), "broker": "ibkr", "status": st, "fills": fills}
+
+    def find_order_by_client_id(self, client_order_id: str,
+                                symbol: str | None = None) -> dict | None:
+        """F135 / CL-536: the venue's answer to "does an order with this cOID
+        exist?", in the estate's status shape, or None when the venue answered
+        and holds none.
+
+        IBKR offers no lookup by cOID, so two reads are joined:
+
+          * the account's EXECUTIONS over the venue's maximum of 7 days
+            (`/iserver/account/trades`, whose `order_ref` is "the client-
+            provided customer order identifier. Specified via cOID") — every
+            order that traded at all;
+          * the SESSION'S ORDERS (`/iserver/account/orders`: "currently
+            working, or were filled/cancelled in the current brokerage
+            session") — an order that rests unfilled.
+
+        **The orders list is not documented to carry the reference** (the
+        2.41.0 schema lists no `order_ref` on it; IBKR's v1.0 page is quoted
+        as carrying it). So a session order of the same instrument that
+        carries neither `order_ref` nor `cOID` might be ours and raises
+        `LookupUndecidable`, never None: could not tell is not absent. With
+        no instrument given, every unreferenced order is such a row.
+
+        A failed read RAISES (the caller reads it as a failed lookup)."""
+        from adaptive_apex.runtime.t2_unknown_orders import LookupUndecidable
+        cid = str(client_order_id)
+        execs = self.state.fills_recent(days=7) or []
+        hits = [e for e in execs if isinstance(e, dict)
+                and str(e.get("order_ref") or "") == cid]
+        if hits:
+            oid = str(hits[0].get("order_id") or hits[0].get("orderId") or "")
+            row, outcome = self._lookup_order(oid)
+            if outcome != "found":
+                # The status row is gone (an earlier brokerage session): the
+                # executions are the venue's record of what traded. The order
+                # may have traded more than these show, so its word is not
+                # FILLED; the fill it carries is the executions' own.
+                row = {"order_ref": cid}
+            st = normalize_ibkr_order(oid, row, execs)
+            if outcome != "found" and st["executions"]:
+                size = sum(e["size"] or 0.0 for e in st["executions"])
+                notional = sum((e["size"] or 0.0) * (e["price"] or 0.0)
+                               for e in st["executions"])
+                st["filled_quantity"] = size
+                st["avg_fill_price"] = (notional / size) if size else 0.0
+                st["status_why"] = (f"status row unavailable ({outcome}); filled "
+                                    "quantity read from the executions")
+            st["client_order_id"] = cid
+            return st
+        orders = self.state._orders() or []
+        conid = self.symbol_to_conid.get(str(symbol)) if symbol is not None else None
+        unreferenced = []
+        for o in orders:
+            if not isinstance(o, dict):
+                continue
+            ref = o.get("order_ref", o.get("cOID"))
+            if ref is not None and str(ref) == cid:
+                oid = str(o.get("orderId") or o.get("order_id") or "")
+                st = normalize_ibkr_order(oid, o, execs)
+                st["client_order_id"] = cid
+                return st
+            if ref is None and (conid is None or str(o.get("conid")) == str(conid)):
+                unreferenced.append(str(o.get("orderId") or o.get("order_id") or "?"))
+        if unreferenced:
+            raise LookupUndecidable(
+                f"{len(unreferenced)} session order(s) of this instrument carry no "
+                f"client reference ({', '.join(unreferenced[:5])}), so cOID {cid} "
+                "cannot be ruled out")
+        return None
 
     def poll_order(self, order_id: str) -> dict:
         """The in-flight poll's read (`runtime/inflight_poll.py`). Two GETs a

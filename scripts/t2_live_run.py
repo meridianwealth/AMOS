@@ -280,6 +280,144 @@ def _await_fill(adapter, result: dict, *, wait_s: float = FILL_WAIT_S,
         sleep(poll_s)
 
 
+def _venue_clock(adapter, clock) -> tuple:
+    """F135 / CL-536: (verified, skew_s) of OUR clock against the venue's, by
+    `runtime/venue_guard.ClockCheck`, the live bot's own rule. A venue with no
+    clock read is unverified, which leaves `submit_resolution` its
+    confirmations and never its deadline proof."""
+    from adaptive_apex.runtime.venue_guard import ClockCheck
+    read = getattr(adapter, "server_time", None)
+    if read is None or clock is None:
+        return False, None
+    try:
+        venue_s = float(read())
+    except Exception:                                       # noqa: BLE001
+        return False, None
+    chk = ClockCheck()
+    chk.observe(venue_s, float(clock()))
+    return chk.verified, chk.last_skew_s
+
+
+def _book_adopted(outcome, as_of: str) -> "dict | None":
+    """F135 / CL-536: an unknown T2 order the venue turned out to hold goes
+    into `live_orders.jsonl` as the order row it would have been, marked
+    `adopted`, so settlement reads its fill and the cost reader its cost. Once
+    per venue order id: a run that died between this row and the journal's
+    RESOLVED row finds the row here and writes no second one."""
+    oid = outcome.venue_order_id
+    if not oid:
+        return None
+    if LIVE_ORDERS.exists():
+        for line in LIVE_ORDERS.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            res = r.get("result") if isinstance(r.get("result"), dict) else {}
+            if str(res.get("order_id")) == str(oid):
+                return r
+    it = outcome.intent
+    found = outcome.found or {}
+    fill = _fill_block(found)
+    row = {"as_of": as_of,
+           "order": {"symbol": it.get("symbol"), "venue": it.get("venue"),
+                     "side": "BUY", "quantity": it.get("quantity"),
+                     "session": it.get("session"),
+                     "client_order_id": outcome.client_order_id},
+           "result": {"order_id": str(oid), "status": found.get("status")},
+           "strategy_id": outcome.strategy_id, "side": "buy",
+           "notional_gbp": it.get("notional_gbp"),
+           "reference_px": it.get("reference_px"),
+           "reference_basis": it.get("reference_basis"),
+           "fill": fill,
+           "fill_why": ("from the venue's answer to the client-id lookup" if fill
+                        else None),
+           "adopted": {"client_order_id": outcome.client_order_id,
+                       "decision_id": it.get("decision_id"),
+                       "basis": outcome.basis}}
+    LIVE_ORDERS.parent.mkdir(parents=True, exist_ok=True)
+    with LIVE_ORDERS.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(row, default=str) + "\n")
+    return row
+
+
+def _resolve_unknown(adapter, journal, as_of: str, *, clock, strategy_id=None,
+                     venue=None) -> list:
+    """F135 / CL-536: ask the venue, by client id, for every T2 order whose
+    existence is unknown (`runtime/t2_unknown_orders`), book what it holds,
+    journal the rest. Runs under the venue account's lock, which the caller
+    holds. Never raises: a failure leaves the orders unknown, which holds."""
+    from adaptive_apex.runtime import order_event_log as oel
+    from adaptive_apex.runtime import t2_unknown_orders as tuo
+    path = getattr(journal, "path", None)
+    if journal is None or not path:
+        return []
+    try:
+        rows = oel.read(path).rows
+        if not tuo.pending(rows, strategy_id=strategy_id, venue=venue):
+            return []
+        verified, _skew = _venue_clock(adapter, clock)
+        outcomes = tuo.resolve_all(
+            rows, finder=getattr(adapter, "find_order_by_client_id", None),
+            journal=journal, run_id=getattr(journal, "run_id", None) or f"t2-{as_of}",
+            now=float(clock()) if clock is not None else None,
+            clock_verified=verified, strategy_id=strategy_id, venue=venue)
+    except Exception:                                       # noqa: BLE001
+        return []
+    for o in outcomes:
+        if o.adopted:
+            try:
+                _book_adopted(o, as_of)
+            except Exception:                               # noqa: BLE001
+                pass    # the journal says ADOPTED; the next run re-books it
+    return outcomes
+
+
+def _resolve_queued(as_of: str) -> dict:
+    """F135 / CL-536: `_resolve_unknown` at each venue that has an unknown T2
+    order, every live cycle, whether or not its strategy sends again: an order
+    that reached the venue is a position, and it is booked even when its
+    strategy has since stopped passing. Under each venue account's lock (F105);
+    read-only at the venue. Returns each venue's outcomes or its refusal."""
+    from adaptive_apex.execution.live_factory import build_live_adapter
+    from adaptive_apex.runtime import account_lock, money_path
+    from adaptive_apex.runtime import order_event_log as oel
+    from adaptive_apex.runtime import t2_unknown_orders as tuo
+    import time as _t
+    out = {"resolved": [], "held": []}
+    gate = money_path.live_root_verdict()
+    if not gate["ok"]:
+        out["refused"] = f"F105: {gate['reason']}"
+        return out
+    jpath = str(money_path.paths("live").journal)
+    try:
+        todo = tuo.pending(oel.read(jpath).rows)
+    except Exception as exc:                                # noqa: BLE001
+        out["refused"] = f"the order journal could not be read: {type(exc).__name__}"
+        return out
+    for venue in sorted({r.get("venue") for r in todo} - {None, ""}):
+        lock = account_lock.AccountLock(venue, lock_dir=str(money_path.paths("live").lock_dir))
+        try:
+            lock.acquire(started=as_of, entry_point="t2_live_run.resolve")
+        except account_lock.AccountLockHeld as exc:
+            out.setdefault("refused_venues", {})[venue] = str(exc)[:160]
+            continue
+        try:
+            adapter = build_live_adapter(venue, {})
+            adapter.connect()
+            journal = oel.OrderEventLog(jpath, clock=_t.time, run_id=f"t2-resolve-{as_of}")
+            for o in _resolve_unknown(adapter, journal, as_of, clock=_t.time, venue=venue):
+                (out["held"] if o.holds else out["resolved"]).append(
+                    (o.client_order_id, o.verdict, o.basis))
+        except Exception as exc:                            # noqa: BLE001
+            out.setdefault("refused_venues", {})[venue] = f"{type(exc).__name__}: {str(exc)[:160]}"
+        finally:
+            lock.release()
+    return out
+
+
 def _live_order(instrument: str, cls: str, notional_gbp: float,
                 strategy_id: str, as_of: str) -> dict:
     """The wired order edge: existing factory -> adapter -> submit_order.
@@ -326,14 +464,14 @@ def _live_order(instrument: str, cls: str, notional_gbp: float,
         return _live_order_held(build_live_adapter, LiveOrderRouter, venue,
                                 instrument, notional_gbp, strategy_id, as_of,
                                 send_time=datetime.now(timezone.utc),
-                                journal=journal)
+                                journal=journal, clock=_t.time)
     finally:
         lock.release()
 
 
 def _live_order_held(build_live_adapter, LiveOrderRouter, venue, instrument,
                      notional_gbp, strategy_id, as_of, send_time=None,
-                     journal=None) -> dict:
+                     journal=None, clock=None) -> dict:
     """`_live_order`'s body, run while the account lock is held.
 
     F132 / CL-524 (2026-11-04): with a `journal` (an `OrderEventLog`, which
@@ -344,6 +482,11 @@ def _live_order_held(build_live_adapter, LiveOrderRouter, venue, instrument,
     quote and the client id; then SUBMIT_ACK, SUBMIT_REFUSED or SUBMIT_UNKNOWN
     by the venue's refusal class; then FILL with the venue's own time where
     the fill is found. An intent that cannot be written refuses the order.
+
+    F135 / CL-536: `clock` (epoch seconds, read at `_live_order`'s edge) is
+    the time the client-id lookup is judged at and the engine deadline is
+    sent from. Without it no deadline is sent and an unknown order's absence
+    is taken only on confirmations, never proven.
     `live_orders.jsonl` keeps its row: it is the cost reader's input."""
     from adaptive_apex.execution import auction_capacity, order_session
     # R-CL479-2 (addendum 1028): an after-close order to an opening auction
@@ -371,27 +514,47 @@ def _live_order_held(build_live_adapter, LiveOrderRouter, venue, instrument,
         if journal is not None:
             # An earlier T2 order of this strategy whose existence is UNKNOWN (a
             # lost answer, or a death between the intent and the send) holds the
-            # next one: sending again could double it. Nothing here resolves it
-            # by client id yet (fault CL-536); it is read, and refused by name.
+            # next one: sending again could double it. F135 / CL-536: it is
+            # first asked for at the venue by client id; what is still unknown
+            # after that holds, refused by name with the lookup's reason.
             _jp = getattr(journal, "path", None)
             if _jp:
                 from adaptive_apex.runtime import order_event_log as _oel
-                _stuck = [r for r in _oel.unanswered_intents(_oel.read(_jp).rows)
-                          if r.get("sender") == "t2_live_run"
-                          and r.get("strategy_id") == strategy_id]
+                from adaptive_apex.runtime import t2_unknown_orders as _tuo
+                _outs = _resolve_unknown(adapter, journal, as_of, clock=clock,
+                                         strategy_id=strategy_id)
+                _stuck = _tuo.pending(_oel.read(_jp).rows, strategy_id=strategy_id)
                 if _stuck:
+                    _cid = _stuck[-1].get("client_order_id")
+                    _why = next((o.basis for o in _outs if o.client_order_id == _cid),
+                                "not asked in this run")
                     return {"state": "REFUSED",
                             "why": "CL-524: an earlier order of this strategy may exist "
-                                   "at the venue (client id "
-                                   f"{_stuck[-1].get('client_order_id')}, unanswered on the "
-                                   "order journal), so no second order is sent"}
+                                   f"at the venue (client id {_cid}, unanswered on the "
+                                   "order journal), so no second order is sent; "
+                                   f"CL-536 lookup: {_why}",
+                            "unknown_orders": [[o.client_order_id, o.verdict, o.basis]
+                                               for o in _outs]}
             send_epoch = send_time.timestamp() if send_time is not None else None
             bar_day, bar_px, bar_close = _decision_bar(instrument, as_of,
                                                        at_epoch=send_epoch)
             tag, client_id = _order_identity(strategy_id, bar_close, send_epoch)
             order["client_order_id"] = client_id
+            # F135 / CL-536: the engine deadline that turns a lost answer into a
+            # PROVEN absence (`runtime/submit_resolution`), sent only where the
+            # venue has a clock to verify ours against and ours agrees with it,
+            # as the live bot does; otherwise none, and absence is taken only
+            # on confirmations.
+            deadline = None
+            if clock is not None and getattr(adapter, "server_time", None) is not None:
+                from adaptive_apex.runtime import submit_resolution as _sr
+                _ok, _ = _venue_clock(adapter, clock)
+                if _ok:
+                    deadline = float(clock()) + _sr.DEADLINE_SECONDS
+                    order["deadline_epoch"] = deadline
             try:
                 journal.append("SUBMIT_INTENT", ts_origin=send_epoch, durable=True,
+                               deadline=deadline,
                                decision_id=f"t2:{strategy_id}:{as_of}", tag=tag,
                                client_order_id=client_id, symbol=instrument,
                                quantity=qty, venue=venue, path="ENTRY", side="BUY",
@@ -1035,6 +1198,14 @@ def main() -> int:
     # CL-493: a queued order's outcome, re-read at its venue in live mode
     # (the dry run sends nothing and reads nothing), appended, then read.
     _settlement = None
+    # F135 / CL-536: every T2 order whose existence is unknown is asked for at
+    # its venue first, so an order that reached the venue is booked (and then
+    # settled below) whether or not its strategy sends again.
+    _resolution = _resolve_queued(args.as_of) if args.live else None
+    if _resolution and _resolution.get("resolved"):
+        _live_rows = ([json.loads(l) for l in
+                       LIVE_ORDERS.read_text(encoding="utf-8").splitlines()
+                       if l.strip()] if LIVE_ORDERS.exists() else [])
     if args.live and _unsettled(_live_rows):
         _settlement = _settle_queued(_live_rows, args.as_of)
         _live_rows = [json.loads(l) for l in
@@ -1280,7 +1451,9 @@ def main() -> int:
                                              "book": book},
                                "exchange_rates": exchange_rates,
                                "live_rows_without_shortfall": _live_without,
-                               "live_settlement": _settlement},
+                               "live_settlement": _settlement,
+                               # F135 / CL-536: what the client-id lookups found
+                               "unknown_order_resolution": _resolution},
                               sort_keys=True)), indent=2)
     for sid, st in status.items():
         print(f"{sid:<14} {st['state']}: {st.get('why', st.get('dry_order'))}")

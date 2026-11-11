@@ -85,11 +85,12 @@ RECONCILE = "RECONCILE"
 QUARANTINE = "QUARANTINE"
 VENUE_GUARD = "VENUE_GUARD"              # mode, clock, dead-man, outage side
 RESTART = "RESTART"
+LOOKUP = "LOOKUP"                        # an unknown order asked for by client id (CL-536)
 
 KINDS = frozenset({DECISION, SUBMIT_INTENT, SUBMIT_ACK, SUBMIT_REFUSED,
                    SUBMIT_UNKNOWN, RESOLVED_ADOPTED, RESOLVED_ABSENT,
                    ORDER_STATUS, CANCEL_REQUEST, CANCEL_RESULT, RECONCILE,
-                   QUARANTINE, VENUE_GUARD, RESTART, FILL})
+                   QUARANTINE, VENUE_GUARD, RESTART, FILL, LOOKUP})
 
 #: An intent is ANSWERED by any of these carrying the same client id.
 ANSWERS = frozenset({SUBMIT_ACK, SUBMIT_REFUSED, RESOLVED_ADOPTED, RESOLVED_ABSENT})

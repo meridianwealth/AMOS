@@ -1200,6 +1200,17 @@ def surface() -> tuple:
 #: a decline. The module READS a venue's public or gateway bars and refuses a dishonest read by name; it
 #: places, sizes and cancels nothing, so D4-1/D4-3 (order-gated, #54) stay closed. No scenario module or
 #: `runtime/pipeline.py` imports it. No decline changes.
+#: ~~VERIFIED_ON = "2026-11-11"~~ (struck 2026-11-11, same day, by the note below)
+#:
+#: **2026-11-11 — `runtime/t2_unknown_orders.py` arrived (F135 / CL-536, session A8). HARVEST NIL,
+#: re-read:** both harness files searched by word for client order id, client id, unknown, ambiguous,
+#: lookup, resend, duplicate and reconcile (90 hits), each decline-bearing hit read in context. The one
+#: decline on the subject is A5-3 (a duplicate record must not produce a SECOND ORDER): ORDER-GATED,
+#: its oracle opening on `order_size_gbp > 0` (#54), and this module places, sizes and re-sends nothing;
+#: it asks a venue by client id about an order T2 already sent. The unknown-order scenarios (G1-4, B1's
+#: in-flight order, D3-3's AMBIGUOUS) are SCORED on the live bot's own path, which this fold leaves
+#: as it was apart from giving IBKR a finder (an undecidable answer still falls back to the picture).
+#: No scenario module or `runtime/pipeline.py` imports the module. No decline changes.
 VERIFIED_ON = "2026-11-11"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
@@ -1455,6 +1466,7 @@ VERIFIED_SURFACE = (
     "runtime/source_health.py",
     "runtime/spread_monitor.py",
     "runtime/submit_resolution.py",      # arrived 2026-10-07 (F23), harvest NIL
+    "runtime/t2_unknown_orders.py",      # arrived 2026-11-11 (F135), harvest NIL: it places no ORDER
     "runtime/trade_lifecycle.py",
     "runtime/trade_recorder.py",
     "runtime/tradeability.py",

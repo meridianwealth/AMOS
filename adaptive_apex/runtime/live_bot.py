@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import inspect
+
 from adaptive_apex.compliance.universe import InstrumentSpec
 from adaptive_apex.execution.live_adapter_base import LiveAdapterBase
 from adaptive_apex.execution.live_order_router import LiveOrderRouter
@@ -43,6 +45,7 @@ from adaptive_apex.runtime.account_sync import (
     TAKE_VENUE_QTY, AccountSync, book_invariant)
 from adaptive_apex.runtime.order_rejection import RejectionClass, RejectionLedger
 from adaptive_apex.runtime import submit_resolution as sr
+from adaptive_apex.runtime.t2_unknown_orders import LookupUndecidable
 from adaptive_apex.runtime.inflight_poll import is_answer
 # L23 (CL-121): the one judgement of a partial fill (B3-3) and its tolerance
 from adaptive_apex.runtime.partial_position import (
@@ -984,9 +987,12 @@ class LiveBot:
                 if q not in {r.identity for r in repaired}]
             book_error = self._book_error()
             agrees = picture_agrees and book_error is None
-            if agrees and self.pending_unknown and getattr(
-                    self.adapter, "find_order_by_client_id", None) is None:
-                # A venue that cannot be asked BY ID is answered by its whole
+            if agrees and self.pending_unknown and (getattr(
+                    self.adapter, "find_order_by_client_id", None) is None
+                    or all(p.get("undecidable") for p in self.pending_unknown.values())):
+                # A venue that cannot be asked BY ID (or, F135 / CL-536, whose
+                # lookup by id could not decide for every unknown order) is
+                # answered by its whole
                 # picture: every position and every open order it holds now
                 # agrees with ours, so an unknown order either filled into a
                 # position we have adopted or does not exist. Named as such.
@@ -1201,7 +1207,19 @@ class LiveBot:
             p = self.pending_unknown[cid]
             found, failed = None, False
             try:
-                found = finder(cid)
+                # F135 / CL-536: a finder that takes the instrument is given
+                # it (IBKR's, which can only rule out OTHER instruments'
+                # unreferenced orders); one that cannot decide raises
+                # `LookupUndecidable`, remembered so the full picture can
+                # still answer at reconcile, as it did before IBKR had one.
+                if "symbol" in inspect.signature(finder).parameters:
+                    found = finder(cid, symbol=p.get("symbol"))
+                else:
+                    found = finder(cid)
+                p["undecidable"] = False
+            except LookupUndecidable:
+                failed = True
+                p["undecidable"] = True
             except Exception:  # noqa: BLE001 — could not ask is not absent
                 failed = True
             if found is None and not failed:
