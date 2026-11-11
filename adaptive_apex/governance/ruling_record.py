@@ -114,6 +114,15 @@ so ids come only from ruled, partial-free sentences, an id-less qualifier
 sentence refuses (the anaphor guard), and `_CL_ID` no longer reads `CL-15`
 inside `R-CL-15`. Residual, fail-closed: a partial word in the ruled sentence
 itself (850's "replay owed", 722's ruled content). R-CL413-1, provisional.
+
+CL-638 (2026-11-11, session A8; `research/R-CL638-partly-ruled-row.md`)
+=======================================================================
+A row recorded `--still-open` under addendum N could never take N's LATER ruling of the open part:
+`build_cell` left every cell citing N unchanged, and `ledger_rules` bound N's FIRST ruling (CL-616:
+1122's three notes, "recommendation taken", "yes", "a"). `newest_ruling` reads the last whole ruling
+of the row in N's block, a candidate only if its own words, his quotes set aside, neither defer nor
+stay partial; `plan` passes `closes_open` for that pick alone, and `build_cell` then appends it to a
+cited cell that still reads OWED. `ledger_rules` and `ruled_rows` are unchanged.
 """
 from __future__ import annotations
 
@@ -552,6 +561,56 @@ def ledger_rules(ledger_text: str, row: str, *, addendum: Optional[int] = None,
     return out
 
 
+def newest_ruling(block: str, n: int, row: str) -> Optional[LedgerRuling]:
+    """CL-638 (F35, session A8; `research/R-CL638-partly-ruled-row.md`): the NEWEST record in addendum
+    `n`'s block that rules `row` WHOLE, by position in the block. `ledger_rules` binds the FIRST, which
+    is right for the reading the CL-382 / CL-394 / CL-413 gates freeze and wrong for one question only:
+    whether a later note under the same addendum has ruled the part a `--still-open` write left open.
+    The candidates are `ledger_rules`' own binding (a RULINGS segment, with CL-384's note precedence)
+    and every structured note that rules the row and is not partial; the one placed last wins. The
+    ledger is appended under one lock (`tools/fold_pending/append_addendum.py`), so block order is a
+    total order of when each was recorded: the last-writer register of Shapiro et al. (2011), on a
+    timestamp that cannot tie. A partial note is never a candidate.
+
+    A candidate must also CLOSE in its own words: its whole text, with his quoted words set aside
+    (CL-313: a quotation is his, never the record's claim), carries no deferral (`_DEFERRED`, CL-500)
+    and no partial or still-open word (`_PARTIAL`). Found by this fold's break test on the real 1122:
+    without its last note, the newest was "RULED, amended", whose body says "the bar itself is set by
+    Hussain when prod-3d brings the result", and the note reader (head and 300 body characters) reads
+    it whole. Excluding it leaves the row OWED and on his queue, which is the fail-closed direction."""
+    starts = [m.start() for m in _NOTE_START.finditer(block)]
+
+    def note_text(k: int) -> str:
+        return block[starts[k - 1]: starts[k] if k < len(starts) else len(block)]
+
+    def closes(text: str) -> bool:
+        own = _QUOTE.sub(" ", text)
+        return not (_DEFERRED.search(own) or _PARTIAL.search(own))
+
+    first = ledger_rules(block, row, addendum=n)
+    cands: List[Tuple[int, LedgerRuling]] = []
+    if first and first[0].quote and not first[0].quote_refused:
+        h = first[0]
+        k = int(h.source[4:]) if h.source.startswith("NOTE") and h.source[4:].isdigit() else 0
+        if h.source == "RULINGS":
+            pos, text = block.find(h.segment), h.segment
+        else:
+            pos, text = (starts[k - 1], note_text(k)) if 0 < k <= len(starts) else (-1, h.segment)
+        if closes(text):
+            cands.append((pos, h))
+    for rec in note_rulings(block, n):
+        if rec.partial or row.upper() not in rec.ids or not rec.quote:          # type: ignore[attr-defined]
+            continue
+        k = int(rec.source[4:])
+        if not closes(note_text(k)):
+            continue
+        cands.append((starts[k - 1], LedgerRuling(n, row.upper(), rec.segment, rec.quote, date=rec.date,
+                                                  source=rec.source)))
+    if not cands:
+        return None
+    return max(cands, key=lambda c: c[0])[1]
+
+
 def _segment_date(seg: str) -> str:
     m = re.search(r"\b(?:ruled|ratified)\s+by\s+Hussain\s+(?:in session\s+)?(\d{4}-\d{2}-\d{2})", seg, re.I)
     return m.group(1) if m else ""
@@ -844,10 +903,23 @@ def _short(q: str, n: int = QUOTE_MAX) -> str:
     return cut + "…"
 
 
+def carries_quote(cell: str, quote: str) -> bool:
+    """Whether the cell's live (unstruck) text already carries this quote as the writer writes it."""
+    return f'"{_short(quote)}"' in _STRUCK.sub(" ", cell or "")
+
+
 def build_cell(cell: str, *, addendum: int, quote: str, on: str, by: str,
-               still_open: str = "", history: Callable[[], Sequence[str]] = lambda: ()) -> str:
+               still_open: str = "", history: Callable[[], Sequence[str]] = lambda: (),
+               closes_open: bool = False) -> str:
     if _cited(cell, addendum):
-        return cell
+        # CL-638: a cell citing N that still reads OWED is the writer's own `--still-open` form. A later
+        # WHOLE ruling under the same N that CLOSES in its own words (`closes_open`: `plan` passes it
+        # only for `newest_ruling`'s pick), with a quote the cell does not carry, closes the open part:
+        # the note is appended and the newest disposition governs (`rulings.ruling_cell`). Anything
+        # else citing N is left exactly as before, which keeps every re-run a no-op.
+        from adaptive_apex.alerts.rulings import OWED, ruling_cell
+        if not closes_open or still_open or ruling_cell(cell)[0] != OWED or carries_quote(cell, quote):
+            return cell
     base = recover_lead(cell, history).rstrip()
     note = (f' *Dated note {on} (Hussain, via {by}):* RULED (ledger addendum {int(addendum)}): '
             f'"{_short(quote)}"')
@@ -961,6 +1033,7 @@ def plan(repo: str, vault: str, addendum: int, rows: Sequence[str], *, on: str, 
         raise RulingRefused(f"addendum {addendum} is not in the ledger on disk")
     quote = verbatim_quote(block)
     dated = on
+    closers: set = set()                         #: rows whose newest ruling in N closes in its own words (CL-638)
     if "rulings_check" not in _skip:
         for r in rows:
             hits = ledger_rules(ledger_text, r, addendum=addendum, allow_partial=bool(still_open))
@@ -980,6 +1053,11 @@ def plan(repo: str, vault: str, addendum: int, rows: Sequence[str], *, on: str, 
             # the record that rules THIS row supplies the quote and the date: a note's own (CL-313)
             quote = hits[0].quote or quote
             dated = hits[0].date or dated
+            if not still_open:                       # CL-638: the NEWEST whole ruling of the row in N
+                nw = newest_ruling(block, int(addendum), r)
+                if nw is not None and nw.quote:
+                    quote, dated = nw.quote, nw.date or dated
+                    closers.add(r)
     if not quote:
         raise RulingRefused(f"addendum {addendum} quotes no ruling verbatim (*\"...\"*)")
     head, htext = head_text(vault)
@@ -1012,7 +1090,8 @@ def plan(repo: str, vault: str, addendum: int, rows: Sequence[str], *, on: str, 
                 f'"{_short(quote)}".')
         else:
             after = build_cell(before, addendum=addendum, quote=quote, on=on, by=by,
-                               still_open=still_open, history=history_cells(vault, r))
+                               still_open=still_open, history=history_cells(vault, r),
+                               closes_open=r in closers)
         p.cells[r] = (before, after)
         wl[wi] = set_cell(wline, after)
         hl[hi] = set_cell(hline, after)

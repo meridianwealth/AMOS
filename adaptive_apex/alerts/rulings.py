@@ -244,11 +244,13 @@ def ledger_contradictions(repo: str, vault: Optional[str] = None) -> List[dict]:
       CL-45 / CL-51 as option (D) while the choice after it is still his (amos-assistant,
       2026-10-17), and no wording guard can tell the two apart.
     Both owners are named, and a reader resolves it (R4 clause (a))."""
-    from adaptive_apex.governance.ruling_record import ruled_rows
+    from adaptive_apex.governance.ruling_record import addendum_block, carries_quote, newest_ruling, ruled_rows
     path = os.path.join(repo, "MILESTONE_LEDGER.md")
     if not os.path.exists(path):
         return []
-    ruled = ruled_rows(open(path, encoding="utf-8", errors="replace").read())
+    text = open(path, encoding="utf-8", errors="replace").read()
+    ruled = ruled_rows(text)
+    cells = {c[0].strip("| *"): c[7] for c in _fault_rows(vault or DEFAULT_VAULT)}
     out = []
     for r in routing(vault):
         if r["open"] and r["class"] != RULED and r["id"] in ruled:
@@ -257,7 +259,12 @@ def ledger_contradictions(repo: str, vault: Optional[str] = None) -> List[dict]:
             # says part is still open (the writer's `--still-open` form, 767's option (D) on
             # CL-45 / CL-51): a step ruled and acknowledged is not a contradiction (2026-10-19)
             if re.search(rf"\baddendum\s+{int(lr.addendum)}\b", r["clause"]):
-                continue
+                # CL-638: ... unless a LATER whole ruling of the row under the same addendum is one the
+                # cell does not carry: then the open part was ruled and the cell is stale (CL-616, 1122)
+                nw = newest_ruling(addendum_block(text, lr.addendum) or "", lr.addendum, r["id"])
+                if nw is None or carries_quote(cells.get(r["id"], ""), nw.quote):
+                    continue
+                lr = nw
             out.append({"id": r["id"], "cell": r["class"], "addendum": lr.addendum,
                         "segment": clean(lr.segment, 160), "quote": clean(lr.quote, 80)})
     return out
