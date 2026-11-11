@@ -97580,3 +97580,34 @@ FILES: tools/hooks/session_start.py; tests/test_session_start_hook.py; FIX_DRILL
 LEFTOVERS:
 - FIXED CL-647 — `fit` cut a text that fit only without its notice at the budget, losing 28.F's tail, fixed in this diff with plant and twin above
 - LIMIT — the start text now drops 28.E, and 28.C with open hands, at today's sizes. A larger budget or shorter clauses would be a separate row
+
+## Addendum 1138 — F133 CL-527 and CL-528 BUILT: catalogue admission reads the ROW, not the spelling. A holdings line is admitted only on a security identifier's own check digit, a US spelling only where the venue lists it as a common stock, a forex pair only where its two currencies differ, and every approval discovery gave a symbol it now refuses is withdrawn (session A5, worktree wt-A5; 2026-11-11)
+
+Handed by Hussain at A5's terminal ("Take cluster F133-CATALOGUE-ADMITS-NON-SECURITIES"); the hand was recorded by amos-assistant as F133#2, tree wt-A5.
+
+**The gap.** `adaptive_apex/prospecting/catalogue_discovery.py` admitted a 1-to-6-letter holdings ticker as a `.US` equity and any six-letter pair of ruled currencies as a FOREX pair. It read only the spelling. The SPWO snapshot's thirteen `CASH<ccy>` lines became AUD.US ... TWD.US with `PASS-business+index`, and USDUSD, EUREUR and GBPGBP became members. Three of the thirteen are live vendor series of unrelated issuers: HKD.US (AMTD Digital), SAR.US (Saratoga Investment, a lender) and JPY.US (an ETF), each last-barred 2026-11-10. So no staleness check could stop them. The approvals sat in `data/prospecting/screen_buckets.json` until 2026-12-31 and fed the synced universe, so fixing discovery alone would have left them hunted.
+
+**What was built.**
+- `identifier_kind` and `holding_refusal`: a holdings row is a security only when its identifier passes a CUSIP, SEDOL, ISIN or FIGI check digit. SEC Rule 6c-11(a)(1) defines portfolio holdings as "the securities, assets or other positions held", so a cash line is lawful in the file and is not a company any board certified.
+- The venue listing (`data/cache/catalogue_us_listing.json`) witnesses every US spelling: anything filed as other than Common Stock, or absent, is refused. `listing_witnesses` allows absence to refuse only when the listing is as new as the holdings.
+- `pair_refusal`: base equals quote is refused.
+- `withdraw_refused`: each refused symbol's APPROVED verdict moves to PENDING with the refusal as its dated basis. Hand-file and equity-table symbols are protected. `scripts/run_prospecting.py` calls it before the buckets are saved and the synced universe is written.
+- Every refusal is a named record in the discovery report. Tickers-only snapshots (HLAL, UMMA) are named as rowless.
+
+**Measured on this tree, live stores, 2026-11-11.** Equities 466 to 451: the thirteen currencies, KVUE.US (last bar 2026-10-30) and DFKUY.US (no vendor series) are refused, and none is added. Forex 51 to 48. SPWO 379 rows: SEDOL 206, CUSIP 160, none 13. SPUS 219: CUSIP 217, FIGI 1, none 1 (a CVR never admitted). No real security is refused. On a scratch copy of the register, 18 approvals withdraw, the synced equities_singles go 700 to 682, and a second pass withdraws none.
+
+**Simulation.** `scripts/mc_cl527_catalogue_admission.py`, 300 worlds, the shipped functions, check digits from an independent reference. GREEN at seed 20261111 (0 of 4,398 real securities refused) and at fresh seed 7319 (0 of 4,428). Three plants RED: `--plant-spelling-only` lets 694 of 1,030 non-security rows in, so the listing leg alone misses two thirds; `--plant-self-pair` lets in 1,223 of 1,223; `--plant-stale-listing` refuses 96 of 96. The gate's first run found that a mistyped FIGI can be a valid ISIN (prefix BB). The anchor test now asks that a string fail its own standard. Research, graded sources, reconciliation and break test: `research/R-CL527-CL528-catalogue-admission.md`.
+
+**Tests.** `tests/test_catalogue_discovery.py` went from 7 to 13 collected, 13 passed. Five new nodes were RED on 91c0a6a0; the twin `test_cl527_twin_securities_with_valid_identifiers_still_admit` is GREEN on both.
+
+**Effect on the loops.** The next prospecting tick rewrites the discovered file without the eighteen and withdraws their approvals. The synced file drops them, and the creation loop stops hunting them at its next sweep start. Counted trials stay counted: one judged trial on SAR.US (S-BG-15370, failed, 2026-09-24). No pass and no paper position ever stood on any of them. Nothing is live until a release carrying 2d6c033c is adopted.
+
+RULINGS: three PROVISIONALS, self-resolved under Hussain's delegation, break-tested, IN FORCE, AWAITING PRESENTATION, sent to amos-assistant. R-CL527-1: a holdings row whose identifier passes no security check digit is not admitted, and discovery's approval of it is withdrawn (an application of addenda 229 and 236, fail-closed). R-CL527-2: a US spelling the venue listing (fetched on or after the holdings) files as other than Common Stock, or does not list, is not admitted; today this removes two real certified names, KVUE.US and DFKUY.US. R-CL527-3: the CL-527 row's question is answered no; a member retired for a defect gets no departure row, the withdrawn verdict is its dated record, and earlier universe snapshots stay as written. R-CL528-1: a pair whose base equals its quote is not admitted, and its approval is withdrawn.
+FILES: adaptive_apex/prospecting/catalogue_discovery.py; scripts/run_prospecting.py; tests/test_catalogue_discovery.py; scripts/mc_cl527_catalogue_admission.py; research/R-CL527-CL528-catalogue-admission.md (2d6c033c); MILESTONE_LEDGER.md (this addendum); vault 05-build/open-items.md (CL-527 and CL-528 cells; the CL-652 row); adaptive_apex/health/benchmark.py and tools/fold_clusters.py (the door's CL-652 lines).
+
+LEFTOVERS:
+- CL-652 — logged through the door. A discovered forex pair or watchlist metal is approved with the hand file's "ratified" basis, because the tick screens both classes with `hand_ruled_screener` over the merged notes. New cluster F156, held by amos-assistant
+- LIMIT — `adaptive_apex/prospecting/departures.py` has no caller, so KVUE.US's genuine delisting is recorded only as the withdrawn verdict, not as a DEPARTED transition. Wiring the departure path is CL-481's territory, not this fold's
+- LIMIT — non-US spellings (.AS, .TSE ...) have no venue listing to witness them. The identifier rule still reads their rows, but their identity check stays a named gap
+- LIMIT — the parked cells and data-gap open items already recorded for the eighteen stay in their stores as history. No new park follows once they leave the universe
+- LIMIT — the fx pairs that sit under equities_singles in the synced file are known, and since F10 they are charged by instrument class; untouched here
