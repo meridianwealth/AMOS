@@ -2429,6 +2429,26 @@ def build_waves(blocked: set, gate_tiers: bool = True) -> list:
     return out
 
 
+def next_view(live: set = None):
+    """(build waves, ruling-blocked {cluster: rows}, the sitting's read error
+    or None) — the ONE computation of "what is safe to start together".
+
+    F27 / CL-645: `--status` packed its "NEXT, by wave" with the legacy
+    `waves()`, which packs ruling-blocked clusters in, while `--waves` read the
+    two-layer `build_waves()` Hussain approved on 2026-10-09; on 2026-11-11 the
+    two views named different wave-1 sets at one HEAD. Both now read this.
+    `waves()` itself is untouched: the three gates measured on it call it
+    directly and it stays the `--waves --legacy` view. An unreadable sitting
+    is returned, never swallowed: every caller must say readiness is
+    UNVERIFIED rather than call a cluster safe."""
+    try:
+        qids, err = ruling_queue_ids(), None
+    except Exception as exc:                           # said by the caller, never swallowed
+        qids, err = set(), exc
+    blocked = ruling_blocked(qids, live)
+    return build_waves(set(blocked)), blocked, err
+
+
 def research_layer(blocked: dict) -> list:
     """The RESEARCH layer: every live cluster, claim-free, with the stations
     it may work now. Research claims no EXISTING code file: its writes are new
@@ -2721,17 +2741,33 @@ def main(argv=None) -> int:
         if not finished:
             print("  (none yet)")
         print()
-        print("NEXT, by wave — everything in wave 1 is safe together:")
-        for n, w in enumerate(waves(), 1):
+        # F27 / CL-645: the same two-layer answer `--waves` gives (`next_view`),
+        # never the legacy `waves()`, which packed ruling-blocked clusters in
+        # and read "BLOCKED ON A RULING" from a note's prose (CL-159's defect).
+        B, rblocked, sitting_err = next_view(live_now)
+        if sitting_err is not None:
+            print(f"!! THE RULINGS SITTING IS UNREADABLE ({sitting_err}) — readiness "
+                  "is UNVERIFIED;\n!! every cluster is shown as ready. Do not take a "
+                  "claim on this reading.")
+        print("NEXT, by build wave — READY clusters only (the two-layer view, the "
+              "same as --waves); everything in build wave 1 is safe together:")
+        for n, w in enumerate(B, 1):
             if n > 2:
-                print(f"  ... {sum(len(open_in(x, live_now)) for ww in waves()[2:] for x in ww)}"
-                      f" open rows in {len(waves()) - 2} later waves")
+                print(f"  ... {sum(len(open_in(x, live_now)) for ww in B[2:] for x in ww)}"
+                      f" open rows in {len(B) - 2} later build waves")
                 break
             for c in w:
                 flag = "  [ALONE]" if c.alone else ""
-                blocked = "  BLOCKED ON A RULING" if "BLOCKED ON A RULING"                     in c.note else ""
-                print(f"  wave {n}  {c.key:32s} tier {c.tier} "
-                      f"{rows_label(c, live_now)}{flag}{blocked}{owner_label(c.key)}")
+                print(f"  build wave {n}  {c.key:32s} tier {c.tier} "
+                      f"{rows_label(c, live_now)}{flag}{owner_label(c.key)}")
+        if not B:
+            print("  (no cluster is ready)")
+        print()
+        print("RULING-BLOCKED — research to station 3 only, no build claim:")
+        for k in sorted(rblocked):
+            print(f"  {k:32s} held by {', '.join(rblocked[k])}{owner_label(k)}")
+        if not rblocked:
+            print("  (none)")
         print()
         print("WAITING ON THE OWNER — open rows of live clusters that the "
               "rulings sitting holds:")
@@ -2967,11 +3003,7 @@ def main(argv=None) -> int:
         return 0
 
     if args.waves and not args.legacy:
-        try:
-            qids, sitting_err = ruling_queue_ids(), None
-        except Exception as exc:                       # pragma: no cover
-            qids, sitting_err = set(), exc
-        blocked = ruling_blocked(qids, live_now)
+        B, blocked, sitting_err = next_view(live_now)     # CL-645: one computation
         print("TWO LAYERS — research runs on EVERY cluster now; a build takes "
               "a claim only\nwhen its cluster is READY (no open row in the "
               "rulings queue). Re-run after\nany ruling or fold: both layers "
@@ -2993,7 +3025,6 @@ def main(argv=None) -> int:
                 print(f"        ruling-blocked by {', '.join(hits)} — stops "
                       "after station 3")
         print()
-        B = build_waves(set(blocked))
         for n, w in enumerate(B, 1):
             rows = sum(len(open_in(c, live_now)) for c in w)
             print(f"BUILD WAVE {n}  —  {len(w)} cluster(s), {rows} open fault "

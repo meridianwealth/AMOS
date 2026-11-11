@@ -177,13 +177,33 @@ _RULING_NEGATED = re.compile(
     r"\b(?:not|no|never|without)\s+(?:\w+\s+){0,2}?(?:ruling|call|decision)\b|\bneeds? none\b", re.I)
 
 
-def ruling_cell(cell: str) -> Tuple[str, str]:
-    """(class, the clause that decided it) for one `Needs a ruling` cell — see the block above."""
+def _lead_parts(cell: str) -> Tuple[str, str, list]:
+    """(lead, head, dispositions) of one cell: struck text dropped, markup
+    stripped, split at its dated dispositions. The ONE normalisation every
+    reader of the cell's lead uses (CL-641)."""
     live = re.sub(r"[*`_]+", "", _STRUCK.sub(" ", cell or "")).strip()
     parts = _DISPOSITION.split(live)
     head, dispositions = parts[0], parts[1:]
-    lead = re.sub(r"^\W+", "", head).strip()
-    if re.match(r"yes\b", lead, re.I):
+    return re.sub(r"^\W+", "", head).strip(), head, dispositions
+
+
+def yes_lead(cell: str) -> bool:
+    """Whether the cell's LIVE lead is YES, read as the sitting reads it.
+
+    CL-641 (F27, 2026-11-11): three owners read this — the door, the sitting
+    and the ruling recorder (`governance/ruling_record._lead_ok`) — and the
+    recorder disagreed with the sitting on a colon lead (`**YES**:`) and a struck
+    lead (`~~no~~ **YES** — ...`, live on CL-203 and CL-465): the sitting routed
+    each to Hussain as owed and the recorder could not write his answer. A row
+    the sitting routes must be recordable, so the recorder asks this, and the
+    door (the writer) writes only leads this accepts."""
+    return bool(re.match(r"yes\b", _lead_parts(cell)[0], re.I))
+
+
+def ruling_cell(cell: str) -> Tuple[str, str]:
+    """(class, the clause that decided it) for one `Needs a ruling` cell — see the block above."""
+    lead, head, dispositions = _lead_parts(cell)
+    if yes_lead(cell):
         for seg in reversed(dispositions):                  # the NEWEST disposition that speaks governs
             own = _QUOTED.sub('"…"', seg)                   # classed on the cell's OWN words, never his
             if _PROVISIONAL_WORD.search(own):

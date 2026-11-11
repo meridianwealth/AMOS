@@ -127,7 +127,10 @@ def binding(session, cwd: str):
     events = AS._rows(AS.ledger_path())
     b = SB.bindings(events, main).get(session)
     if b is None:
-        lines.append(f"SESSION {session}: bound to no tree on the board (ARCH-06 28.F(i))")
+        # F27 / CL-642: this is read ONCE, at startup; A6 and A7 read it as live
+        # after the board had bound them and asked to be rebound
+        lines.append(f"SESSION {session}: bound to no tree on the board at startup (ARCH-06 28.F(i)); "
+                     f"re-read now: py -3.14 tools/assignments.py binding --session {session}")
     else:
         lines.append(f"SESSION {session}: bound to {b.tree} ({b.source}); "
                      f"you are in {cwd} - a commit or claim from any other tree is refused (28.F(ii))")

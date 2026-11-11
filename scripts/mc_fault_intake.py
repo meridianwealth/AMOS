@@ -76,11 +76,17 @@ R24 = {
         "the OLD route under the race (id read at session start) must produce "
         "at least one duplicate id — the plant that proves the race leg can see "
         "a collision at all",
+        "--cl657 P1, P2, P3 (added 2026-11-11, CL-657): a per-tree lock with per-tree "
+        "keys, a shared lock with per-tree keys, and a per-tree lock with shared keys, "
+        "each raced by real processes from separate planted worktrees - each must "
+        "issue a duplicate cluster number",
     ],
     "green": [
         "the healthy twin of every plant passes and is written",
         "N concurrent door processes: N distinct contiguous ids, every "
         "pre-existing line byte-identical, every new id in its cluster",
+        "--cl657 T: the fixed door (one lock at the live root, the taken set from "
+        "the shared board inside it) issues no duplicate and one contiguous run",
     ],
     "same_path": "tools/log_fault.run over copies of the same three real files; "
                  "plant and twin differ only by the planted defect",
@@ -860,15 +866,145 @@ def cl363_run(record: bool = True) -> dict:
                                  CL363_RECORD_DIR / f"run_{day}.json")
     return out
 
+# ---------------------------------------------------------------- CL-657 leg
+# CL-657 (F27, 2026-11-11, session A4): do concurrent doors in SEPARATE
+# worktrees ever issue one cluster number twice? R24 PRE-REGISTERED before the
+# first run of this leg:
+#   C1  NO DUPLICATE: under the fixed door (one lock at the live root; the
+#       taken set read from the shared board INSIDE it), no world issues one
+#       number twice. Zero, not "rare": a lock that serialises lets none by.
+#   C2  CONTIGUOUS: the fixed door's numbers in a world are one run above the
+#       planted base, nothing skipped, nothing reused.
+#   C3  PLANT P1 per-tree lock + per-tree keys (the base's shape) duplicates
+#       in at least one world per seed, or the leg cannot see the fault.
+#   C4  PLANT P2 shared lock + per-tree keys duplicates: the lock alone is not
+#       the fix (each tree reads its own file).
+#   C5  PLANT P3 per-tree lock + shared keys duplicates: a shared read outside
+#       a common lock races (Bishop and Dilger 1996, check-then-use).
+# Real OS processes, each in its own planted worktree folder with its own
+# clusters file, one planted board shared by all - the estate's real shape.
+CL657_WORLDS, CL657_PROCS, CL657_BASE = 6, 4, 500
+
+CL657_WORKER = """
+import sys, time
+from pathlib import Path
+sys.path.insert(0, {repo!r})
+from adaptive_apex.governance import fault_intake as FI
+from adaptive_apex.governance import assignments as AS
+arm, tree, live, board = {arm!r}, Path({tree!r}), Path({live!r}), Path({board!r})
+mine = tree / "clusters.py"
+lock = (live if arm in ("T", "P2") else tree) / "door.md.lock"
+with FI.door_lock(lock):
+    src = mine.read_text(encoding="utf-8")
+    taken = (FI.shared_cluster_numbers(assign_root=board, live_clusters=None)
+             if arm in ("T", "P3") else set())
+    n = FI.next_cluster_number(list(FI._cluster_rows(src)), taken=taken)
+    time.sleep({think!r})
+    key = "F%d-%s" % (n, {who!r})
+    mine.write_text(FI.add_cluster(src, {{"key": key, "mechanism": "m", "files": ["a.py"],
+                                        "tier": 3}}, str(n), taken=taken), encoding="utf-8")
+    AS.hand(key, {who!r}, by="mc_fault_intake --cl657", on={day!r}, rows=[], root=board)
+print(n)
+"""
+
+CL657_SEED_SRC = """CLUSTERS = (
+    Cluster(
+        key="F%d-PLANTED-BASE",
+        mechanism="m",
+        rows=("1",),
+        founded_on=("1",),
+        files=("a.py",),
+        tier=3,
+    ),
+)
+"""
+
+
+def cl657_world(arm: str, rng, tmp: Path) -> list:
+    import subprocess
+    live = tmp / "live"
+    board = live / "board"
+    live.mkdir(parents=True)
+    procs = []
+    for k in range(CL657_PROCS):
+        tree = tmp / f"wt-{k}"
+        tree.mkdir()
+        (tree / "clusters.py").write_text(CL657_SEED_SRC % CL657_BASE, encoding="utf-8")
+        code = CL657_WORKER.format(repo=str(REPO), arm=arm, tree=str(tree), live=str(live),
+                                   board=str(board), think=round(rng.uniform(0.05, 0.25), 3),
+                                   who=f"S{k}", day=PLANT_DAY)
+        procs.append(subprocess.Popen([sys.executable, "-c", code], cwd=str(REPO),
+                                      stdout=subprocess.PIPE, stderr=subprocess.PIPE))
+    out = []
+    for pr in procs:
+        o, e = pr.communicate(timeout=180)
+        if pr.returncode != 0:
+            raise RuntimeError(f"cl657 worker failed: {e.decode('utf-8', 'replace')[-400:]}")
+        out.append(int(o.decode().strip().splitlines()[-1]))
+    return out
+
+
+def cl657_seed(seed: int) -> dict:
+    import random
+    import tempfile
+    rng = random.Random(seed)
+    res = {}
+    for arm in ("T", "P1", "P2", "P3"):
+        dup, contiguous, issued = 0, 0, []
+        for _ in range(CL657_WORLDS):
+            with tempfile.TemporaryDirectory(prefix="mc657_") as d:
+                nums = cl657_world(arm, rng, Path(d))
+            issued.append(sorted(nums))
+            dup += len(set(nums)) < len(nums)
+            contiguous += sorted(nums) == list(range(CL657_BASE + 1, CL657_BASE + 1 + CL657_PROCS))
+        res[arm] = {"duplicate_worlds": dup, "contiguous_worlds": contiguous,
+                    "worlds": CL657_WORLDS, "issued": issued}
+    return res
+
+
+def cl657_run(seeds, record: bool = True) -> dict:
+    out = {"leg": "CL-657", "seeds": {}, "worlds": CL657_WORLDS, "procs": CL657_PROCS}
+    bad = []
+    for s in seeds:
+        r = cl657_seed(s)
+        why = []
+        if r["T"]["duplicate_worlds"]:
+            why.append(f"C1: the fixed door duplicated in {r['T']['duplicate_worlds']} world(s)")
+        if r["T"]["contiguous_worlds"] != r["T"]["worlds"]:
+            why.append("C2: the fixed door's numbers were not one contiguous run")
+        for arm, inv in (("P1", "C3"), ("P2", "C4"), ("P3", "C5")):
+            if r[arm]["duplicate_worlds"] == 0:
+                why.append(f"{inv}: plant {arm} issued no duplicate - the leg cannot see the fault")
+        out["seeds"][str(s)] = {"result": r, "red": why}
+        bad += [f"seed {s}: {w}" for w in why]
+    out["verdict"] = "RED: " + "; ".join(bad) if bad else (
+        f"GREEN: on {len(seeds)} seed(s) x {CL657_WORLDS} worlds x {CL657_PROCS} processes the "
+        f"fixed door issued no duplicate; all three plants duplicated")
+    if record:
+        from adaptive_apex.governance import gate_report
+        gate_report.write_record(json.dumps(out, indent=1, sort_keys=True),
+                                 REPO / "artifacts" / "mc_fault_intake_cl657.json")
+    return out
+
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int)
     ap.add_argument("--no-write", action="store_true")
+    ap.add_argument("--cl657", action="store_true",
+                    help="the CL-657 leg only (one cluster-number space across worktrees)")
     ap.add_argument("--cl363", action="store_true",
                     help="the CL-363 legs only (one register read per door call)")
     args = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
+    if args.cl657:
+        seeds = [args.seed] if args.seed is not None else list(R24["seeds"]["fixed"])
+        out = cl657_run(seeds, record=not args.no_write)
+        for s, v in out["seeds"].items():
+            print(f"  seed {s}: " + ", ".join(f"{k} dup {x['duplicate_worlds']}/{x['worlds']}"
+                                              for k, x in v["result"].items()))
+        print(out["verdict"])
+        return 0 if out["verdict"].startswith("GREEN") else 1
     if args.cl363:
         out = cl363_run(record=not args.no_write)
         for k, v in out["invariants"].items():

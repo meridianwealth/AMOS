@@ -42,6 +42,18 @@ the door appends `row_added`. If it has none, the draft names one,
 `handed`. With neither, the door REFUSES (OWNER_UNNAMED). The event is written
 LAST in the door's act, and a failure restores the three files.
 
+THE HAND'S TREE (F27 / CL-642, ARCH-06 §28.F(i)). `assign_to` may carry
+`"tree"`: the session's own worktree, resolved to its toplevel and refused if
+it is the shared tree (OWNER_TREE, CL-580). Without it the door carries the
+session's own engineering binding from the board, and records the line
+(28.D) as `tools/assignments.py hand` does; with no binding it records none
+and says so. A hand without a tree never unbinds a session.
+
+ONE NUMBER SPACE (F27 / CL-657). The door's lock lives under the LIVE root,
+and a new cluster's number is checked, inside that lock, against every
+number the board records (withdrawn and renumbered ones included) and the
+live tree's `tools/fold_clusters.py`, not only the running tree's copy.
+
 The library, its rules and their provenance: `adaptive_apex/governance/fault_intake.py`.
 """
 
@@ -91,6 +103,31 @@ def owner_problems(d, *, assign_root=None) -> list:
             AS.owner_check(key, d.assign_to, assign_root)]
 
 
+def _live_clusters(clusters: Path):
+    """CL-657: the live tree's `fold_clusters.py`, read only when the door runs
+    on the REAL tree file (a planted estate stays hermetic, CL-380)."""
+    if Path(clusters).resolve() != CLUSTERS.resolve():
+        return None
+    from adaptive_apex.governance import live_root as LR
+    return LR.live_root(REPO) / "tools" / "fold_clusters.py"
+
+
+def _taken(clusters: Path, assign_root) -> set:
+    return FI.shared_cluster_numbers(assign_root=assign_root,
+                                     live_clusters=_live_clusters(clusters))
+
+
+def _hand_line(clusters: Path):
+    """ARCH-06 28.D: the line as read at this hand, as `tools/assignments.py
+    hand` records it — only on the real tree (a planted estate has no line)."""
+    if _live_clusters(clusters) is None:
+        return None
+    from adaptive_apex.governance import live_root as LR
+    from adaptive_apex.governance import promotion as P
+    live = LR.live_root(REPO)
+    return P.read_line(live, live)
+
+
 def run(draft_path: Path, write: bool, *, vault: Path = None,
         benchmark: Path = BENCHMARK, clusters: Path = CLUSTERS,
         lock: Path = LOCK, quiet: bool = False, on: str = None,
@@ -109,8 +146,20 @@ def run(draft_path: Path, write: bool, *, vault: Path = None,
     keys = FI._cluster_rows(clusters.read_text(encoding="utf-8"))
     # CL-363: proposed ONCE - validated and printed from the same answer
     props = FI.propose_clusters(d.where)
-    probs = FI.validate(d, cluster_keys=list(keys), proposals=props)
+    # CL-657: a PREVIEW of the numbers other trees issued; re-read inside the lock
+    probs = FI.validate(d, cluster_keys=list(keys), proposals=props,
+                        taken_numbers=_taken(clusters, assign_root))
     probs += owner_problems(d, assign_root=assign_root)
+    # CL-642: the tree the door's hand will record, resolved BEFORE any write
+    hand_tree, tree_why = "", ""
+    if d.assign_to:
+        from adaptive_apex.governance import assignments as _AS
+        try:
+            hand_tree, tree_why = _AS.door_tree(d.assign_to["session"],
+                                                str(d.assign_to.get("tree") or ""),
+                                                root=assign_root)
+        except _AS.AssignmentRefused as exc:
+            probs.append(FI.Problem("OWNER_TREE", str(exc)))
     for p in probs:
         say(f"  {p}")
     fatal = [p for p in probs if p.fatal]
@@ -137,9 +186,11 @@ def run(draft_path: Path, write: bool, *, vault: Path = None,
         new_bench = FI.add_fault_class(originals[benchmark].decode("utf-8"),
                                        cl_id, d.fault_class.strip(), d.class_comment)
         csrc = originals[clusters].decode("utf-8")
+        # CL-657: every number any tree issued, read INSIDE the shared lock
         new_clusters = (FI.add_to_cluster(csrc, d.cluster, local) if d.cluster
                         else FI.add_cluster(csrc, FI.note_with_declines(
-                            d.new_cluster, d.not_joined), local))
+                            d.new_cluster, d.not_joined), local,
+                            taken=_taken(clusters, assign_root)))
         for p in originals:
             if p.stat().st_mtime_ns != mtimes[p]:
                 raise FI.IntakeRefused(f"{p.name} changed while the door held its "
@@ -159,7 +210,8 @@ def run(draft_path: Path, write: bool, *, vault: Path = None,
                 AS.hand(key, d.assign_to["session"], by=d.assign_to["handed_by"], on=on,
                         rows=[cl_id], root=assign_root,
                         why=f"named at the door with {cl_id}",
-                        logged_by=logged_by, logger_session_id=logger_id)
+                        logged_by=logged_by, logger_session_id=logger_id,
+                        tree=hand_tree, line=_hand_line(clusters))
                 owner = d.assign_to["session"]
             else:
                 owner = AS.add_row(key, cl_id, by="tools/log_fault.py", on=on,
@@ -169,6 +221,8 @@ def run(draft_path: Path, write: bool, *, vault: Path = None,
             for p in written:
                 p.write_bytes(originals[p])
             raise
+    if d.assign_to:
+        say(f"HAND (28.F(i), CL-642): tree {hand_tree or '-'} ({tree_why})")
     say(f"LOGGED {cl_id} at {vault.name}:{at + 1}; FAULT_CLASS {d.fault_class}; "
         f"cluster {key}, owned by {owner}. OPEN, no disposition. "
         f"Stage the three files by explicit path after `git diff` on each.")

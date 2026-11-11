@@ -869,8 +869,14 @@ def find_row(text: str, row: str) -> Tuple[int, str]:
 def _lead_ok(cell: str) -> bool:
     """The cell leads with YES — bold or not, with a clause or bare (CL-45's cell is the one word;
     the sitting strips the stars before it reads the lead, so the writer accepts what the sitting
-    accepts; found 2026-10-19 by the first live run, which refused CL-45 and CL-51)."""
-    return bool(re.match(r"(?:\*\*)?YES(?:\*\*)?(?=\s|$)", cell.strip()))
+    accepts; found 2026-10-19 by the first live run, which refused CL-45 and CL-51).
+
+    CL-641 (F27, 2026-11-11): the regex that restated that contract was narrower than the sitting —
+    it refused `**YES**:` (CL-616, CL-618) and a struck lead `~~no~~ **YES** — ...` (CL-203,
+    CL-465, live), each routed to Hussain and unrecordable. The contract is now the sitting's own
+    predicate, so the two cannot drift again."""
+    from adaptive_apex.alerts.rulings import yes_lead
+    return yes_lead(cell)
 
 
 def _cited(cell: str, n: int) -> bool:

@@ -117,6 +117,9 @@ def main(argv=None) -> int:
                    help="the hand date of the reporter's own ordinary hand this report covers "
                         "(F144 / CL-583); without it, addendum 8's on-or-after rule reads it")
     s = sub.add_parser("status"); s.add_argument("cluster", nargs="?")
+    bi = sub.add_parser("binding", help="a session's binding as the routes read it NOW "
+                        "(F27 / CL-642: the session-start line is a snapshot taken at startup)")
+    bi.add_argument("--session", required=True)
     sub.add_parser("scoreboard")
     sub.add_parser("orphans", help="reports recorded under a key the close can never find (CL-452)")
     rl = sub.add_parser("release")
@@ -203,6 +206,19 @@ def main(argv=None) -> int:
                   + (f"held by {owner}" if owner else
                      "NO OPEN ASSIGNMENT HOLDS IT - hand it now, or the nightly names it "
                      "RULED_UNHELD after one run day"))
+        elif a.cmd == "binding":
+            # CL-642: A6 and A7 read "bound to no tree" from their session-start
+            # snapshot, taken before their binding existed, and asked to be
+            # rebound; the routes read the board live and had them bound.
+            from adaptive_apex.governance import live_root as LR
+            from adaptive_apex.governance import session_binding as SB
+            b = SB.bindings(AS._rows(AS.ledger_path()), LR.live_root(REPO)).get(a.session)
+            if b is None or not b.tree:
+                print(f"{a.session}: bound to NO tree on the board now (ARCH-06 28.F(i)); "
+                      "a commit or claim is refused until a hand with --tree or a rebind")
+                return 1
+            print(f"{a.session}: bound to {b.tree} ({b.source} {b.on}, role {b.role}) - "
+                  "read from the board now, as safe_commit and fold_claim read it")
         elif a.cmd == "status":
             st = AS.load()
             try:                # F140 / CL-572: a close on the queue; the record is a reading, never a stop

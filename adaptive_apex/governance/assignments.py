@@ -360,6 +360,45 @@ def unbind(session: str, tree: str, *, by: str, on: str, why: str, root=None) ->
                           "by": by, "why": why, "on": on})
 
 
+def door_tree(session: str, given: str = "", *, root=None, main_tree=None) -> tuple:
+    """(tree, why) the fault door records on the `handed` row it writes for
+    `session` (F27 / CL-642; ARCH-06 §28.F(i): "the hand records the TREE the
+    session works in").
+
+    * a tree GIVEN in the draft's `assign_to` is resolved to its git toplevel
+      and, for an engineering hand, refused if it is the shared tree (CL-580,
+      the same rule `tools/assignments.py hand` applies);
+    * else the session's own ENGINEERING binding on the board is carried
+      onto the hand, so the hand is self-describing — never the assistant's
+      governance binding and never a shared-tree migration binding, either of
+      which would rebind the session ENGINEERING to the shared tree;
+    * else no tree, said in `why` — a fault for a cluster held for Hussain
+      must stay loggable, and a binding is never invented.
+
+    It never UNbinds: `session_binding.bindings` already keeps a binding
+    across a hand with no tree. That was CL-642's routing finding: the
+    sessions that read "bound to no tree" had read their session-start
+    snapshot, taken before either their binding or the door's hand existed."""
+    from adaptive_apex.governance import live_root as _LR
+    from adaptive_apex.governance import session_binding as SB
+    if given:
+        top, _ = SB.where(given)
+        if top is None:
+            raise AssignmentRefused(f"{given} is not inside a git working tree")
+        if SB.is_shared_tree(top):
+            raise AssignmentRefused(
+                f"{top} is the shared tree: a new hand binds the session's own worktree "
+                "(28.F(v), CL-580). Make one with `py -3.14 tools/worktree.py add`, then name it")
+        return top, "given in the draft"
+    main = main_tree if main_tree is not None else _LR.live_root(REPO)
+    b = SB.bindings(_rows(ledger_path(root)), main).get(session)
+    if b is not None and b.tree and b.role == SB.ENGINEERING and b.source != "migration" \
+            and not SB.is_shared_tree(b.tree):
+        return b.tree, f"carried from {session}'s {b.source} binding of {b.on}"
+    return "", (f"NOT RECORDED: {session} has no engineering worktree binding on the board; "
+                "bind it (`tools/assignments.py rebind`) before it lands")
+
+
 def builder_of(cluster: str, root=None) -> Optional[tuple]:
     """Addendum 8: (session, hand date) of the NEWEST earlier assignment whose
     own session reported the build - a five-section record for the cluster

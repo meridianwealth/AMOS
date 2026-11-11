@@ -71,7 +71,7 @@ import re
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 from adaptive_apex.governance.id_registry import FAULT_LOG_HEADER, _cells
 
@@ -196,7 +196,23 @@ class Problem:
 #: ends `.md.lock` so `.gitignore`'s `*.md.lock` (the locked-append sidecars,
 #: I53) keeps it out of every commit. It serialises door against door; a writer
 #: that skips the door is caught by the mtime guard, which refuses.
-DOOR_LOCK = REPO / "data" / "fault_intake" / "fault_log.md.lock"
+#: CL-657 (F27, 2026-11-11): the lock lives under the LIVE root, never the
+#: running tree's — since ARCH-06 §28.F every session works in its own
+#: worktree, a worktree's `data/` is its own folder, and a LockFileEx lock is a
+#: lock on ONE file, so a repo-relative lock was one lock per tree and two
+#: doors in two trees never waited on each other.
+DOOR_LOCK_REL = Path("data") / "fault_intake" / "fault_log.md.lock"
+
+
+def door_lock_path(repo: Path = REPO) -> Path:
+    """The one door lock every tree shares: under the live root (a linked
+    worktree answers its repository's main tree; `live_root` is the one
+    resolver)."""
+    from adaptive_apex.governance import live_root as _LR
+    return _LR.live_root(repo) / DOOR_LOCK_REL
+
+
+DOOR_LOCK = door_lock_path()
 
 
 @__import__("contextlib").contextmanager
@@ -266,7 +282,8 @@ NOT_JOINED_MIN_CHARS = 20
 
 def validate(d: FaultDraft, *, repo: Path = REPO,
              cluster_keys: Optional[Sequence[str]] = None,
-             proposals: Optional[Sequence[tuple]] = None) -> List[Problem]:
+             proposals: Optional[Sequence[tuple]] = None,
+             taken_numbers: Iterable[int] = ()) -> List[Problem]:
     """Every reason the row would land unreadable by one of its consumers.
 
     `proposals` is the door's cluster proposals for this Where cell; when not
@@ -324,10 +341,17 @@ def validate(d: FaultDraft, *, repo: Path = REPO,
     # and WATCHES (CL-499; measured: CL-43's "no for the record; **YES**
     # later, if ..." was queued by the old substring).
     nr = (d.needs_ruling or "").strip()
-    if not (re.match(r"no\b", nr) or nr.startswith("**YES**")):
+    # CL-641 (F27, 2026-11-11): `**YES**` must be followed by whitespace or end
+    # the cell. The door accepted `**YES**:`, which the recorder
+    # (`ruling_record._lead_ok`) refused, so CL-616's and CL-618's answers could
+    # not be written until each cell was re-spelled by hand. The door is the one
+    # WRITER and stays strict (RFC 9413 s.5.1); the READERS share one predicate,
+    # `alerts/rulings.yes_lead`, which every canonical lead satisfies.
+    if not (re.match(r"no\b", nr) or re.match(r"\*\*YES\*\*(?=\s|$)", nr)):
         out.append(Problem("RULING_CELL",
-                           "`needs_ruling` must lead with `no` or `**YES**` — "
-                           "the rulings sitting reads nothing else"))
+                           "`needs_ruling` must lead with `no` or `**YES**` followed "
+                           "by a space (e.g. `**YES** — ...`) — the rulings sitting "
+                           "and the ruling recorder read nothing else"))
     elif nr.startswith("no") and "YES" in nr.upper():
         out.append(Problem("RULING_AMBIGUOUS",
                            "a `no` cell containing 'yes' is read as an OWED "
@@ -356,6 +380,8 @@ def validate(d: FaultDraft, *, repo: Path = REPO,
 
     # the cluster: `fold_clusters --check` fails while an open row is unmapped
     keys = set(cluster_keys if cluster_keys is not None else _cluster_keys())
+    # CL-657: numbers issued in OTHER trees, read from the shared records
+    taken = {int(n) for n in taken_numbers}
     if bool(d.cluster) == bool(d.new_cluster):
         out.append(Problem("CLUSTER_CHOICE",
                            "give exactly one of `cluster` (an existing key) or "
@@ -373,8 +399,8 @@ def validate(d: FaultDraft, *, repo: Path = REPO,
         elif cluster_number(nc["key"]) is None:
             out.append(Problem("NEW_CLUSTER_KEY",
                                f"{nc['key']!r} is not F<n>-<NAME> — "
-                               f"use F{next_cluster_number(keys)}-<NAME>"))
-        elif cluster_number(nc["key"]) in {cluster_number(k) for k in keys}:
+                               f"use F{next_cluster_number(keys, taken)}-<NAME>"))
+        elif cluster_number(nc["key"]) in {cluster_number(k) for k in keys} | taken:
             # Found 2026-10-07 by its first other user: the exact-key test let
             # a SECOND F33 in (`F33-SALTED-HASH-SEEDS` beside
             # `F33-CROSS-ASSET-PANEL-OWNERS`). A cluster NUMBER is an id like
@@ -382,7 +408,7 @@ def validate(d: FaultDraft, *, repo: Path = REPO,
             out.append(Problem("NEW_CLUSTER_NUMBER_TAKEN",
                                f"F{cluster_number(nc['key'])} is taken — the "
                                f"next free cluster number is "
-                               f"F{next_cluster_number(keys)}"))
+                               f"F{next_cluster_number(keys, taken)}"))
         elif nc.get("tier") not in (1, 2, 3):
             out.append(Problem("NEW_CLUSTER_TIER", "tier must be 1, 2 or 3"))
 
@@ -438,9 +464,37 @@ def cluster_number(key: str) -> Optional[int]:
     return int(m.group(1)) if m else None
 
 
-def next_cluster_number(keys) -> int:
+def next_cluster_number(keys, taken: Iterable[int] = ()) -> int:
+    """The next free cluster number: one above every number in `keys` (this
+    tree's clusters) and in `taken` (every number issued anywhere, CL-657)."""
     nums = [n for n in (cluster_number(k) for k in keys) if n is not None]
+    nums += [int(n) for n in taken]
     return (max(nums) if nums else 0) + 1
+
+
+def shared_cluster_numbers(*, assign_root=None, live_clusters: Optional[Path] = None) -> set:
+    """CL-657 (F27): every cluster number issued in ANY tree, read from the two
+    records every tree reaches — the board (`assignments.jsonl`, a live store:
+    every cluster the door creates is handed there in the same act, and a
+    withdrawn or renumbered one stays there, so an issued number is never
+    reissued) and the live tree's own `tools/fold_clusters.py` (clusters that
+    were landed or written by hand). A tree's own file is the caller's to add.
+    Read INSIDE the door's lock; outside it the set is only a preview.
+    What it cannot see: a cluster written by hand into another worktree and
+    neither landed nor handed — named, a LIMIT."""
+    from adaptive_apex.governance import assignments as AS
+    out = set()
+    for e in AS._rows(AS.ledger_path(assign_root)):
+        for v in e.values():
+            if isinstance(v, str):
+                n = cluster_number(v)
+                if n is not None:
+                    out.add(n)
+    if live_clusters is not None and Path(live_clusters).exists():
+        out |= {n for n in (cluster_number(k) for k in
+                            _cluster_rows(Path(live_clusters).read_text(encoding="utf-8")))
+                if n is not None}
+    return out
 
 
 def _resolves(p: str, repo: Path) -> bool:
@@ -688,16 +742,18 @@ def add_to_cluster(src: str, key: str, local: str) -> str:
     return out
 
 
-def add_cluster(src: str, nc: dict, local: str) -> str:
-    """`fold_clusters.py` source with a new `Cluster(...)` at the end of CLUSTERS."""
+def add_cluster(src: str, nc: dict, local: str, taken: Iterable[int] = ()) -> str:
+    """`fold_clusters.py` source with a new `Cluster(...)` at the end of CLUSTERS.
+    `taken` is `shared_cluster_numbers` read inside the door's lock (CL-657)."""
     before = _cluster_rows(src)
+    taken = {int(n) for n in taken}
     if nc["key"] in before:
         raise IntakeRefused(f"cluster {nc['key']!r} exists")
     # re-checked here, INSIDE the door's lock, so two doors cannot take one
     # number between their validations
-    if cluster_number(nc["key"]) in {cluster_number(k) for k in before}:
+    if cluster_number(nc["key"]) in {cluster_number(k) for k in before} | taken:
         raise IntakeRefused(f"cluster number F{cluster_number(nc['key'])} is "
-                            f"taken; next free is F{next_cluster_number(before)}")
+                            f"taken; next free is F{next_cluster_number(before, taken)}")
     tup = _clusters_node(src)
     lines = src.split("\n")
     close = tup.end_lineno - 1

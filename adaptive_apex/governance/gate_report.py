@@ -1798,6 +1798,11 @@ NON_RECORD_SITES = {
             'a copied estate and drafts inside a tempfile.TemporaryDirectory (_estate takes tmp)',
         'd.write_text(json.dumps(HEALTHY if twin else dict(HEALTHY, **over)),':
             'a copied estate and drafts inside a tempfile.TemporaryDirectory (_estate takes tmp)',
+        # F27 / CL-657 (2026-11-11): the --cl657 race leg's planted worktrees
+        'mine.write_text(FI.add_cluster(src, {{"key": key, "mechanism": "m", "files": ["a.py"],':
+            "a planted worktree's clusters file inside a tempfile.TemporaryDirectory (cl657_world)",
+        '(tree / "clusters.py").write_text(CL657_SEED_SRC % CL657_BASE, encoding="utf-8")':
+            "a planted worktree's clusters file inside a tempfile.TemporaryDirectory (cl657_world)",
         'd.write_text(json.dumps(HEALTHY), encoding="utf-8")':
             'a copied estate and drafts inside a tempfile.TemporaryDirectory (_estate takes tmp)',
         'e["vault"].write_bytes(e["vault"].read_bytes() + b"\\r\\n")':
