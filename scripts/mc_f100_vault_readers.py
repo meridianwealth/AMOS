@@ -210,8 +210,7 @@ def _serial(home: Path, nodes: dict, gate_vault, planted: str, bt: Path) -> dict
     a flip is the state's and not the machine's load (research note §9)."""
     res = {}
     for k, node in nodes.items():
-        r = subprocess.run([sys.executable, "-m", "pytest", node, "-q", "-p", "no:cacheprovider",
-                            "--basetemp", str(bt)], cwd=str(REPO),
+        r = subprocess.run(_pytest_cmd([node], basetemp=bt), cwd=str(REPO),
                            env=_env(home, gate_vault, planted), capture_output=True, text=True,
                            encoding="utf-8", errors="replace")
         tail = (r.stdout.strip().splitlines() or [""])[-1]
@@ -222,21 +221,57 @@ def _serial(home: Path, nodes: dict, gate_vault, planted: str, bt: Path) -> dict
     return res
 
 
-def _run(home: Path, files, out: Path, gate_vault, workers: int, planted: str) -> dict:
-    env = _env(home, gate_vault, planted)
-    subprocess.run([sys.executable, "-m", "pytest", *files, "-q", "-p", "no:cacheprovider",
-                    "-n", str(workers), "--basetemp", str(out.parent / ("bt_" + out.stem)),
-                    "--junitxml", str(out)], cwd=str(REPO), env=env,
-                   capture_output=True, text=True, encoding="utf-8", errors="replace")
-    res = {}
+class VoidRun(Exception):
+    """CL-462: a pytest run that tested nothing. It is never judged: I1 to I7 read on it would be a
+    verdict about no test at all, which is how this gate read RED in every release build."""
+
+
+def _pytest_cmd(args, *, repo: Path = REPO, basetemp: Path, workers: int = 0, junit: Path = None) -> list:
+    """The ONE argv every pytest this gate spawns is built from (CL-462).
+
+    `--confcutdir` is the repository. With no ini file pytest's confcutdir defaults to its rootdir, the
+    common ancestor of the invocation directory and every argument (`_pytest/config/__init__.py`), and
+    `Session.collect` lists each directory from the confcutdir down to every argument, then lstats each
+    sibling it does not want (`_pytest.pathlib.samefile_nofollow`, Windows). With the probes beside the
+    repository that listed the repository's PARENT: system temp in a release export (38,700 entries, other
+    processes deleting them), the worktrees' folder in the live tree. Pinned, nothing above the repository
+    is listed; the probes, outside it, are walked only through the gate's own folders. rootdir is NOT
+    pinned, so the junit keys `_file_of` and `_node` parse are unchanged: research note
+    `research/R-CL462-collection-boundary.md` measured that pinning rootdir empties the probes' classname."""
+    cmd = [sys.executable, "-m", "pytest", *args, "-q", "-p", "no:cacheprovider",
+           "--confcutdir", str(repo), "--basetemp", str(basetemp)]
+    if workers:
+        cmd += ["-n", str(workers)]
+    if junit is not None:
+        cmd += ["--junitxml", str(junit)]
+    return cmd
+
+
+def _read_junit(out: Path) -> dict:
+    """The outcomes of one run, or VoidRun when it tested nothing: no junit, the nameless session-level
+    case (CL-462's signature, a collection error before any test), or no test case at all."""
     if not out.exists():
-        return res
+        raise VoidRun(f"{out.name}: no junit written")
+    res = {}
     for tc in ET.parse(out).getroot().iter("testcase"):
+        if not tc.get("classname") and not tc.get("name"):
+            msg = " ".join((ch.get("message") or "") for ch in tc)[:300]
+            raise VoidRun(f"{out.name}: session-level collection error: {msg}")
         key = f"{tc.get('classname')}::{tc.get('name')}"
         bad = any(ch.tag in ("failure", "error") for ch in tc)
         skip = any(ch.tag == "skipped" for ch in tc)
         res[key] = "SKIP" if skip else ("FAIL" if bad else "PASS")
+    if not res:
+        raise VoidRun(f"{out.name}: no test case")
     return res
+
+
+def _run(home: Path, files, out: Path, gate_vault, workers: int, planted: str) -> dict:
+    env = _env(home, gate_vault, planted)
+    subprocess.run(_pytest_cmd(files, basetemp=out.parent / ("bt_" + out.stem), workers=workers, junit=out),
+                   cwd=str(REPO), env=env,
+                   capture_output=True, text=True, encoding="utf-8", errors="replace")
+    return _read_junit(out)
 
 
 def _file_of(key: str) -> str:
@@ -385,7 +420,14 @@ def main(argv=None) -> int:
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--record", action="store_true")
     a = ap.parse_args(argv)
-    res = run(a.history, a.workers, VP.vault_root())
+    try:
+        res = run(a.history, a.workers, VP.vault_root())
+    except VoidRun as exc:
+        # CL-462: the gate's own harness failed before any check was evaluated - the ruled exit
+        # (release_gates.HARNESS_ERROR_RC, CL-449) reads ERROR, which still fails; never a RED.
+        from adaptive_apex.governance.release_gates import HARNESS_ERROR_RC
+        print(f"HARNESS ERROR (CL-462): {exc}", flush=True)
+        return HARNESS_ERROR_RC
     text = json.dumps(res, indent=1, sort_keys=True)
     print(text)
     if a.record:
