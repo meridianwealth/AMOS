@@ -1106,8 +1106,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "ae13bbd33f41691df46095fdda721689c7e131c1"~~   # its pin, struck 2026-11-11 by the F106 / CL-566 + CL-660 fold below
 #: ~~UNFOLDED_CL_BASELINE = 88~~   # 2026-11-11 by the F106 / CL-566 + CL-660 fold (A9, ledger addendum 1156; left since the pin: CL-566, CL-660; arrived: none) MEASURED with tools/ratchet_pin.py at vault c376187
 #: ~~UNFOLDED_CL_VAULT = "c3761873c927cb5137fae26dfbded8a7aaa047c2"~~   # its pin, struck 2026-11-11 by the F100 / CL-462 fold below
-UNFOLDED_CL_BASELINE = 87   # 2026-11-11 by the F100 / CL-462 fold (A5, ledger addendum 1157; left since the pin: CL-462; arrived: none) MEASURED with tools/ratchet_pin.py at vault 4a215ca
-UNFOLDED_CL_VAULT = "4a215ca9ab1f6dfe214b7f888f39e99864d35c18"
+#: ~~UNFOLDED_CL_BASELINE = 87   # 2026-11-11 by the F100 / CL-462 fold (A5, ledger addendum 1157; left since the pin: CL-462; arrived: none) MEASURED with tools/ratchet_pin.py at vault 4a215ca~~   # struck 2026-11-11 by the F142 / CL-622 + CL-662 fold below
+#: ~~UNFOLDED_CL_VAULT = "4a215ca9ab1f6dfe214b7f888f39e99864d35c18"~~   # its pin, struck 2026-11-11 by the F142 / CL-622 + CL-662 fold below
+UNFOLDED_CL_BASELINE = 87   # 2026-11-11 by the F142 / CL-622 + CL-662 fold (A3, ledger addendum 1158; left since the pin: CL-622, CL-662; arrived: CL-662, CL-663) MEASURED with tools/ratchet_pin.py at vault d018edf
+UNFOLDED_CL_VAULT = "d018edf4b87c9b2c28cc9fa76ffc7c85f7a233bc"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1620,6 +1622,8 @@ FOLDED_CL_IDS = frozenset({
     "657",    # FOLDED_DONE (no register row) - one cluster-number space and door lock across worktrees (F27, addendum 1154)
     "656",    # FOLDED_DONE (no register row) - the commit, claim and close routes refuse a second live session under one name (F159, addendum 1149)
     "462",    # FOLDED_DONE (no register row) - the F100 gate's pytest lists only folders it owns; a void run exits the harness code (F100, addendum 1157)
+    "622",    # FOLDED_DONE (no register row) - the rule programme's coverage counts only rules the hunt runs on the day asked (F142, addendum 1158)
+    "662",    # FOLDED_DONE (no register row) - the breadth tool's theme map and admission book read the hunt pause; R5's record as ruled (F142, addendum 1158)
     "603",    # FOLDED_DONE (no register row) - citation containment is lexical, so a junctioned artifacts/ file resolves (F146, addendum 1111)
     "594",    # FOLDED_DONE (no register row) - every session branch has an exit through the one worktree tool (F119, addendum 1118)
     "605",    # FOLDED_DONE (no register row) - one gate runs in an estate copy from a session's tree (F119, addendum 1118)

@@ -2465,6 +2465,11 @@ CL_DISPOSITION: dict = {
     # F100 (2026-11-11, A5, addendum 1157): CL-462 every pytest the vault-readers gate spawns pins
     # --confcutdir to the repository, and a run that tested nothing exits the ruled harness code (97dbb742)
     "462": FOLDED_DONE,
+    # F142 (2026-11-11, A3, addendum 1158): CL-622 the rule programme's coverage counts a rule only where the
+    # hunt runs it on the day asked (0d095cbd); CL-662 the breadth tool's theme map and admission book read the
+    # hunt pause, R5's record as ruled (12856a7f; vault d018edf4)
+    "622": FOLDED_DONE,
+    "662": FOLDED_DONE,
     # F119 (2026-11-11, A1, addendum 1143): CL-643 a name Claude Code generated binds no hand: the start hook
     # declines it and every act written under a session name asks who runs it (14d23e60, a037151a); CL-649
     # the nightly reads Session-Observed against Commit-Session, HC.governance.session_identity (037c56ee)
