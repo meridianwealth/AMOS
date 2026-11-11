@@ -2421,6 +2421,8 @@ CL_DISPOSITION: dict = {
     # screen verdict through G34's declared suffix (build commit 847a9cf7)
     "556": FOLDED_DONE,
     "650": FOLDED_DONE,
+    "557": FOLDED_DONE,   # F132: the tester asks the vendor for its own closed bars (addendum 1145)
+    "595": FOLDED_DONE,   # F132: the F132 gate runs in either sealed lane on frozen inputs (addendum 1145)
     # F119 (2026-11-10, prod-8a, addendum 1118): CL-594 every session branch has an exit through the one
     # worktree tool (a landed one is cleared, an unlanded one parked, never deleted); CL-605 one gate runs in
     # an estate copy at a snapshot of a session's tree (tools/worktree.py gate; commit b8eacb1c)
