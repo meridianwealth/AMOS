@@ -2389,6 +2389,12 @@ CL_DISPOSITION: dict = {
     # F150 (2026-11-11, prod-db, addendum 1136): CL-624 the Write and Edit trap handlers drop their `if` filter,
     # so a .py file written outside the project is judged; probe-proven from a session started after it (4130af0e)
     "624": FOLDED_DONE,
+    # F151 (2026-11-11, A7, addendum 1135): CL-632 the close finish notice re-arms itself as an asyncRewake hook
+    # in the assistant session (43ce8638); CL-633 the PreToolUse hook leaves a heartbeat that the liveness reader
+    # sets against the transcripts (43ce8638); CL-634 the six read-only allow rules ruled in addendum 1133 (5bdc73e4)
+    "632": FOLDED_DONE,
+    "633": FOLDED_DONE,
+    "634": FOLDED_DONE,
     # F119 (2026-11-10, prod-8a, addendum 1118): CL-594 every session branch has an exit through the one
     # worktree tool (a landed one is cleared, an unlanded one parked, never deleted); CL-605 one gate runs in
     # an estate copy at a snapshot of a session's tree (tools/worktree.py gate; commit b8eacb1c)
