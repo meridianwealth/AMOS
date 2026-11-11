@@ -197,3 +197,163 @@ def draw(cases: Sequence[HistoryCase], n: int, seed: int) -> List[HistoryCase]:
     for k in sorted(pool):
         out += rng.sample(pool[k], quota[k])
     return sorted(out, key=lambda c: c.cl)
+
+
+# ------------------------------------------------------------------ the reviewer's cases: SZZ (CL-616)
+#
+# CL-616 RULED by Hussain, "a" (ledger note under addendum 1125, 0036a0c2): the reviewer's qualification
+# cases come from SZZ (Sliwerski, Zimmermann and Zeller 2005, "When do changes induce fixes?", MSR): the
+# lines a fix REMOVES or changes are blamed at the fix's parent, and the commits that wrote them are the
+# candidate fault-introducing changes. Three conditions, as ruled:
+#   * code-removing fixes only. A fix that only ADDS lines has nothing to blame (measured in the break-test
+#     the ruling rests on: 0 of 1 recovered for an append-only fix), so it yields no case and says so;
+#   * a bulk-commit filter. A candidate that changed more than `BULK_FILES` files is a sync, a re-render
+#     or a WIP dump, not a change a reviewer is shown (the break-test's one wrong top candidate was one);
+#   * every case with more than one candidate is HAND-CHECKED before it enters the set. `reviewer_set`
+#     admits a multi-candidate case only through a recorded hand-check naming the commit, never by rank.
+# The reviewer stays ADVISORY ONLY until a model qualifies; its qualification spend is Hussain's own ask.
+
+#: A candidate that changed MORE than this many files is bulk. DERIVED FROM DATA: Tukey's far-out fence,
+#: Q3 + 3 x IQR, over the files changed by every non-merge commit reachable from 67207523 (2,297 commits,
+#: measured 2026-11-11: Q1 1, median 2, Q3 5, p95 18, p99 69, max 2,424), so 5 + 3 x 4 = 17.
+BULK_FILES = 17
+
+#: A removed line that carries no word, or is only an import, is not blamed: it survives any rewrite of the
+#: work around it, so its author is not the change that introduced a fault. The same rule as
+#: `done_index._TRIVIAL` (B-SZZ's measured false-survive mode), held equal by a test.
+_TRIVIAL_LINE = re.compile(r"^\s*(?:$|[^\w]*$|import\s|from\s+\S+\s+import\s)")
+_HUNK = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+\d+(?:,\d+)? @@")
+_FULL_SHA = re.compile(r"^[0-9a-f]{40}$")
+
+
+@dataclass(frozen=True)
+class ReviewerCase:
+    """One fixed fault read for the reviewer: the candidates SZZ blames, and whether the case can enter."""
+    cl: str
+    klass: str
+    fix_commit: str
+    parent: str
+    removed: Tuple[Tuple[str, int], ...] = ()          # (file at the parent, substantive lines removed)
+    candidates: Tuple[Tuple[str, int], ...] = ()       # (commit, blamed lines), most lines first
+    bulk: Tuple[Tuple[str, int], ...] = ()             # (commit, files it changed), dropped as bulk
+    status: str = ""                                   # NO_REMOVAL / NONE / SINGLE / HAND_CHECK
+    why: str = ""
+
+    def as_dict(self) -> dict:
+        return asdict(self)
+
+
+def removed_lines(fix_commit: str, loci: Sequence[str], git: Git) -> Dict[str, List[int]]:
+    """Parent-side line numbers of the SUBSTANTIVE lines the fix removed or changed in `loci`, by the file's
+    path at the parent. Whitespace-only changes are ignored (`-w`), and a file the fix created removes
+    nothing."""
+    if not loci:
+        return {}
+    rc, out = git(["show", "-U0", "-w", "--no-color", "--format=", fix_commit, "--", *loci])
+    if rc != 0:
+        return {}
+    found: Dict[str, List[int]] = {}
+    path: Optional[str] = None
+    line_no = 0
+    for row in out.splitlines():
+        if row.startswith("--- "):
+            src = row[4:].strip()
+            path = None if src == "/dev/null" else (src[2:] if src.startswith("a/") else src)
+            continue
+        if row.startswith("+++ "):
+            continue
+        m = _HUNK.match(row)
+        if m:
+            line_no = int(m.group(1))
+            continue
+        if path and row.startswith("-"):
+            if not _TRIVIAL_LINE.match(row[1:]):
+                found.setdefault(path, []).append(line_no)
+            line_no += 1
+    return {k: v for k, v in found.items() if v}
+
+
+def _blame(parent: str, path: str, lines: Sequence[int], git: Git) -> Dict[str, int]:
+    counts: Dict[str, int] = {}
+    args = ["blame", "-w", "-M", "--porcelain"]
+    for n in lines:
+        args += ["-L", f"{n},{n}"]
+    rc, out = git(args + [parent, "--", path])
+    if rc != 0:
+        return counts
+    # Porcelain prints one header per blamed line: four fields for the first line of a group, three for
+    # the rest, so every header is one line.
+    for row in out.splitlines():
+        parts = row.split(" ")
+        if not row.startswith("\t") and _FULL_SHA.match(parts[0]) and len(parts) in (3, 4):
+            counts[parts[0]] = counts.get(parts[0], 0) + 1
+    return counts
+
+
+def szz(case: HistoryCase, git: Git) -> ReviewerCase:
+    """The SZZ reading of one resolved history case (`resolve`'s output, eligible or not: the reviewer
+    reads the INTRODUCING change, not the tree before the fix, so the blind reader's exclusions do not
+    apply here)."""
+    base = dict(cl=case.cl, klass=case.klass, fix_commit=case.fix_commit, parent=case.parent)
+    removed = removed_lines(case.fix_commit, case.loci, git)
+    if not removed:
+        return ReviewerCase(**base, status="NO_REMOVAL",
+                            why="the fix removes no substantive line, so SZZ has nothing to blame")
+    blamed: Dict[str, int] = {}
+    for path, lines in sorted(removed.items()):
+        for sha, n in _blame(case.parent, path, lines, git).items():
+            blamed[sha] = blamed.get(sha, 0) + n
+    kept, bulk = [], []
+    for sha, n in blamed.items():
+        rc, files = git(["show", "--name-only", "--format=", sha])
+        size = len([f for f in files.splitlines() if f.strip()]) if rc == 0 else 0
+        if size > BULK_FILES:
+            bulk.append((sha, size))
+        else:
+            kept.append((sha, n))
+    kept.sort(key=lambda t: (-t[1], t[0]))
+    bulk.sort(key=lambda t: (-t[1], t[0]))
+    base.update(removed=tuple(sorted((p, len(v)) for p, v in removed.items())),
+                candidates=tuple(kept), bulk=tuple(bulk))
+    if not kept:
+        return ReviewerCase(**base, status="NONE",
+                            why="every blamed commit is bulk" if bulk else "no removed line could be blamed")
+    if len(kept) == 1 and not bulk:
+        return ReviewerCase(**base, status="SINGLE")
+    # More than one commit was BLAMED, so the case is multi-candidate even when the bulk filter left one:
+    # measured 2026-11-11, four cases (CL-421, CL-424, CL-461, CL-584) kept a single small commit only
+    # because a larger one was dropped, and nothing shows the small one is the cause. The filter ranks;
+    # it never decides.
+    return ReviewerCase(**base, status="HAND_CHECK",
+                        why=f"{len(kept)} candidate(s) kept and {len(bulk)} dropped as bulk: a person names "
+                            "the introducing commit before it enters")
+
+
+def reviewer_set(cases: Sequence[ReviewerCase],
+                 hand_checks: Dict[str, Optional[str]]) -> List[Tuple[str, Tuple[str, ...]]]:
+    """(introducing commit, the fault ids it introduced) for every commit that may enter the reviewer's
+    qualification set, one entry per COMMIT: several faults often share one fix and so one introducer, and
+    counting the same diff twice would count one trial as two.
+
+    A SINGLE case enters with its one candidate. A HAND_CHECK case enters ONLY through `hand_checks`, whose
+    value is the commit a person named (it must be one of the case's candidates) or None for a case the
+    person rejected; an unchecked HAND_CHECK case never enters, whatever its ranking. A hand-check naming a
+    commit that is not a candidate raises: it is a different case, not this one."""
+    out: List[Tuple[str, str]] = []
+    for c in sorted(cases, key=lambda c: c.cl):
+        if c.status == "SINGLE":
+            out.append((c.cl, c.candidates[0][0]))
+        elif c.status == "HAND_CHECK" and c.cl in hand_checks:
+            chosen = hand_checks[c.cl]
+            if chosen is None:
+                continue
+            shas = [s for s, _ in c.candidates]
+            hits = [s for s in shas if s.startswith(chosen)]
+            if len(hits) != 1:
+                raise ValueError(f"{c.cl}: the hand-check names {chosen}, which is not exactly one of its "
+                                 f"candidates {shas}")
+            out.append((c.cl, hits[0]))
+    merged: Dict[str, List[str]] = {}
+    for cl, sha in out:
+        merged.setdefault(sha, []).append(cl)
+    return sorted((sha, tuple(cls)) for sha, cls in merged.items())
