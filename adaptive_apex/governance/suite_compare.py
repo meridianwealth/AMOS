@@ -196,7 +196,7 @@ def run_compared(base_root, cand_root, python: str, argv: Sequence[str], *,
                  env: Optional[Mapping[str, str]] = None, vault: Optional[str] = None,
                  data_root: Optional[str] = None, retry_cap: int = 200,
                  deny_network: bool = True, quarantine: Iterable[str] = (),
-                 guard_stores: bool = True) -> dict:
+                 guard_stores: bool = True, serial: Sequence[str] = ()) -> dict:
     """Both sides in this one call, then one same-run retry of the suspects
     on each side. More than `retry_cap` suspects is not retried item by item
     (an environment-sized difference is not flakiness): they stand, named.
@@ -209,8 +209,13 @@ def run_compared(base_root, cand_root, python: str, argv: Sequence[str], *,
     `guard_stores` (CL-378, F106) arms the live-store write guard the same
     way, so neither side's tests can write the `data/` and `artifacts/` both
     sides reach through junctions onto the live tree; the base's own conftest
-    predates the guard, so only the gate can arm it there."""
+    predates the guard, so only the gate can arm it there.
+    `serial` (F157 / CL-653) names tests kept OUT of each side's parallel pool
+    and run serially on that side afterwards, on the same verdict: their
+    outcomes join the side's before the comparison, and a serial suspect is
+    retried serially. A deselection with no such tail read PASS vacuously."""
     env = dict(env if env is not None else os.environ)
+    serial = [str(n) for n in serial]
     argv = list(argv)
     plugin_dir = None
     plugins = ([GUARD_PLUGIN] if deny_network else []) + ([STORE_GUARD_PLUGIN] if guard_stores else [])
@@ -226,26 +231,84 @@ def run_compared(base_root, cand_root, python: str, argv: Sequence[str], *,
     stores = "guarded" if guard_stores else "open"
     fp_b = fingerprint(base_root, python, vault=vault, data_root=data_root, network=net, stores=stores)
     fp_c = fingerprint(cand_root, python, vault=vault, data_root=data_root, network=net, stores=stores)
-    b = run_side(base_root, python, argv, env=env)
-    c = run_side(cand_root, python, argv, env=env)
+    pool = [*argv, *[x for n in serial for x in ("--deselect", n)]]
+    b = run_side(base_root, python, pool, env=env)
+    c = run_side(cand_root, python, pool, env=env)
+    tails = {}
+    if serial:
+        b, tails["base"] = _with_tail(b, run_side(base_root, python, [*_serial_argv(argv), *serial], env=env))
+        c, tails["candidate"] = _with_tail(c, run_side(cand_root, python, [*_serial_argv(argv), *serial], env=env))
     br = cr = None
     sus = suspects(b["outcomes"] or {}, c["outcomes"] or {}) if b["outcomes"] and c["outcomes"] else []
     if sus and len(sus) <= retry_cap and fp_b == fp_c:
-        br = run_side(base_root, python, [*_retry_argv(argv), *sus], env=env)["outcomes"]
+        br = _retry(base_root, python, argv, sus, serial, env)
         # only items PRESENT at candidate: one id pytest cannot find makes it
         # refuse the whole batch (measured: one MISSING item voided every retry)
         present = [k for k in sus if k in c["outcomes"]]
-        cr = run_side(cand_root, python, [*_retry_argv(argv), *present], env=env)["outcomes"] if present else {}
+        cr = _retry(cand_root, python, argv, present, serial, env) if present else {}
     res = compare(b["outcomes"], c["outcomes"], base_fp=fp_b, cand_fp=fp_c,
                   base_retry=br, cand_retry=cr, quarantine=quarantine)
     res["runs"] = {"base": {k: b[k] for k in ("collected", "exit", "seconds")},
                    "candidate": {k: c[k] for k in ("collected", "exit", "seconds")},
-                   "retried": len(sus) if br is not None else 0, "suspects": len(sus)}
+                   "retried": len(sus) if br is not None else 0, "suspects": len(sus),
+                   "serial": {"nodes": serial, **tails}}
     res["candidate_outcomes"] = c["outcomes"]
     if plugin_dir:
         import shutil
         shutil.rmtree(plugin_dir, ignore_errors=True)
     return res
+
+
+def _serial_argv(argv: Sequence[str]) -> List[str]:
+    """F157 / CL-653: the side's own options with the test paths, the worker
+    pool and every deselection dropped: the serial tail runs the named items
+    in one process."""
+    out, a, i = [], list(_retry_argv(argv)), 0
+    while i < len(a):
+        if a[i] in ("-n", "--dist", "--deselect"):
+            i += 2
+            continue
+        out.append(a[i])
+        i += 1
+    return out
+
+
+def _with_tail(side: dict, tail: dict):
+    """(the side with its serial tail's outcomes joined, the tail's record).
+    A tail that wrote no result file voids the side (INCOMPLETE, never PASS),
+    except pytest's usage error for an id it cannot find (exit 4): an older
+    base that lacks a newer serial test measures nothing for it, which the
+    comparison reads as a NEW item, never a pass."""
+    rec = {k: tail[k] for k in ("collected", "exit", "seconds")}
+    if side.get("outcomes") is None:
+        return side, rec
+    toc = tail.get("outcomes")
+    if toc is None and tail.get("exit") != 4:
+        return dict(side, outcomes=None, collected=None), dict(rec, voided=True)
+    joined = {**side["outcomes"], **(toc or {})}
+    return dict(side, outcomes=joined, collected=len(joined)), rec
+
+
+def _retry(root, python: str, argv: Sequence[str], items: Sequence[str],
+           serial: Sequence[str], env) -> Optional[Dict[str, str]]:
+    """One same-run retry of `items`: the pool's in its own options, a
+    serial-only item serially (F157 / CL-653: the pool's options carry no
+    deselection, but a serial item retried in the pool is the condition it was
+    kept out of). None when no retry wrote a result file."""
+    ser = set(serial)
+    pool_items = [k for k in items if k not in ser]
+    ser_items = [k for k in items if k in ser]
+    got: List[Optional[Dict[str, str]]] = []
+    if pool_items:
+        got.append(run_side(root, python, [*_retry_argv(argv), *pool_items], env=env)["outcomes"])
+    if ser_items:
+        got.append(run_side(root, python, [*_serial_argv(argv), *ser_items], env=env)["outcomes"])
+    if all(g is None for g in got):
+        return None
+    out: Dict[str, str] = {}
+    for g in got:
+        out.update(g or {})
+    return out
 
 
 #: The plugin module name the gate puts on both sides' PYTHONPATH.

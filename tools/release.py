@@ -75,12 +75,16 @@ sys.path.insert(0, str(REPO))
 from adaptive_apex.governance import live_root as LR      # noqa: E402
 from adaptive_apex.governance import release as R          # noqa: E402
 from adaptive_apex.governance import git_env as _git_env  # noqa: E402
+from adaptive_apex.governance import suite_lanes as _LN    # noqa: E402
 
-#: The suite exactly as the estate runs it (CLAUDE.md, memory: xdist, one
-#: metamorphic test deselected because it is run serially).
+#: The suite exactly as the estate runs it (CLAUDE.md, memory: xdist).
+#: ~~one metamorphic test deselected because it is run serially~~ - struck
+#: 2026-11-11, F157 / CL-653: that `--deselect` literal had no tail, so the
+#: compared suite never ran the test and read PASS without it. The serial-only
+#: set is `suite_lanes.SERIAL_ONLY` (one owner, each entry's measured basis);
+#: every run below keeps it out of the pool and runs it serially after.
 SUITE_ARGV = ["-m", "pytest", "tests/", "-q", "-p", "no:cacheprovider", "-n", "16",
-              "--dist", "worksteal", "-rfE",
-              "--deselect", "tests/test_l_metamorphic.py::test_same_inputs_build_byte_identical_l_except_seq"]
+              "--dist", "worksteal", "-rfE"]
 INVENTORY_RECORD_DIR = os.path.join("artifacts", "release_inventory")
 #: What a loop's ONE-PASS form needs that its standing form implies: the venue
 #: fee loop under `--continuous` measures everything, and without it exits 2
@@ -111,19 +115,31 @@ def run_suite(root: Path, *, python: str) -> dict:
     """The suite inside `root`. Returns counts, the failing nodes, seconds."""
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONIOENCODING="utf-8")
     t0 = time.monotonic()
-    out = subprocess.run([python, *SUITE_ARGV], cwd=str(root), capture_output=True,
-                         text=True, env=env, encoding="utf-8", errors="replace")
+    out = subprocess.run([python, *SUITE_ARGV, *_LN.parallel_deselect()], cwd=str(root),
+                         capture_output=True, text=True, env=env, encoding="utf-8", errors="replace")
+    # F157 / CL-653: the serial-only tests, run serially after the pool, on the
+    # same verdict - before, deselected here and run by nothing after
+    tail = subprocess.run([python, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-rfE",
+                           *_LN.serial_nodes()], cwd=str(root), capture_output=True,
+                          text=True, env=env, encoding="utf-8", errors="replace")
     seconds = time.monotonic() - t0
     text = out.stdout + "\n" + out.stderr
-    failed = sorted({m.group(1) for m in re.finditer(r"^(?:FAILED|ERROR) (\S+)", text, flags=re.M)})
+    ttext = tail.stdout + "\n" + tail.stderr
+    failed = sorted({m.group(1) for t in (text, ttext)
+                     for m in re.finditer(r"^(?:FAILED|ERROR) (\S+)", t, flags=re.M)})
     counts = {"passed": 0, "failed": 0, "skipped": 0, "errors": 0}
     for key in counts:
-        m = re.search(rf"(\d+) {key}", text)
-        if m:
-            counts[key] = int(m.group(1))
+        for t in (text, ttext):
+            m = re.search(rf"(\d+) {key}", t)
+            if m:
+                counts[key] += int(m.group(1))
     m = re.search(r"collected (\d+) items", text)
+    # a tail that did not pass makes the run's exit non-zero, never a pass
+    code = out.returncode if tail.returncode == 0 else (out.returncode or tail.returncode)
     return {"collected": int(m.group(1)) if m else None, **counts,
-            "failed_names": failed, "seconds": round(seconds), "exit": out.returncode,
+            "failed_names": failed, "seconds": round(seconds), "exit": code,
+            "serial": {"nodes": list(_LN.serial_nodes()), "exit": tail.returncode,
+                       "tail": ttext[-600:]},
             "tail": text[-1500:]}
 
 
@@ -280,7 +296,7 @@ def _compared_suite(live: Path, release_root: Path, base_commit: str, *, python:
     # named reason is refused and named
     q = SC.load_quarantine(release_root)
     out = SC.run_compared(base_dir, release_root, python, SUITE_ARGV, env=env,
-                          quarantine=q["accepted"])
+                          quarantine=q["accepted"], serial=_LN.serial_nodes())
     out["quarantine"] = q
     out["base_root"] = str(base_dir)
     out["base_history"] = base_history

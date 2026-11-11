@@ -225,8 +225,11 @@ def _own_head_copy(repo: Path, tf: str, text: str) -> Path:
 #: nightly's full suite takes (`tools/release.py` SUITE_ARGV), because several
 #: closes run at once. A serial close is what made one take hours.
 CLOSE_WORKERS = 8
-#: Run only serially: what `tools/release.py` SUITE_ARGV deselects, for the same reason.
-SERIAL_ONLY = ("tests/test_l_metamorphic.py::test_same_inputs_build_byte_identical_l_except_seq",)
+#: Run only serially. F157 / CL-653: read from the ONE owner,
+#: `suite_lanes.SERIAL_ONLY`, which carries each entry's measured basis; this
+#: was a hand copy of `tools/release.py`'s literal before.
+from adaptive_apex.governance.suite_lanes import serial_nodes as _serial_nodes  # noqa: E402
+SERIAL_ONLY = _serial_nodes()
 
 #: F155 / CL-648: pytest's own code for "No tests were collected"
 #: (docs.pytest.org, Exit codes, code 5). A failure by default, and it stays one

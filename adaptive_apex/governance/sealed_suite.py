@@ -272,8 +272,19 @@ def lane_argv(work: Path, lane: str, workers: int, extra: Sequence[str] = ()) ->
     a = [*BASE_ARGV, "tests/", "--basetemp", str(work / "tmp" / lane / "bt"),
          "--junitxml", str(work / f"junit_{lane}.xml")]
     if workers > 1:
-        a += ["-n", str(workers), "--dist", "worksteal"]
+        # F157 / CL-653: the serial-only tests stay out of the pool in EVERY
+        # lane alike (so the two lanes' collections still partition one
+        # collection) and the lane that keeps one runs it after (`serial_argv`)
+        a += ["-n", str(workers), "--dist", "worksteal", *LN.parallel_deselect()]
     return a + list(extra)
+
+
+def serial_argv(work: Path, lane: str, nodes: Sequence[str]) -> List[str]:
+    """F157 / CL-653: the lane's serial tail - the serial-only tests this lane
+    keeps, in one process, with their own result file. Before this the promotion
+    ran them inside the 16-worker pool they were deselected from elsewhere."""
+    return [*BASE_ARGV, "--basetemp", str(work / "tmp" / lane / "bt_serial"),
+            "--junitxml", str(work / f"junit_{lane}_serial.xml"), *nodes]
 
 
 def fence_record(work: Path, lane: str = "") -> List[dict]:
@@ -395,6 +406,16 @@ def run(live, commit: str = "HEAD", *, work=None, python: Optional[str] = None,
                 env = environment(work, root, vault, lane)
                 run_ = _pytest(root, python, lane_argv(work, lane, workers, extra), env, timeout)
                 oc = outcomes(work / f"junit_{lane}.xml")
+                serial = (LN.serial_tail(lane, LN.load(root)) if workers > 1 else [])
+                if serial:
+                    # its own lane report, so the pool's (which the partition
+                    # check reads) is never overwritten by the tail's
+                    tenv = dict(env, **{LANE_REPORT_ENV: str(work / f"lane_{lane}_serial.json")})
+                    run_["serial"] = _pytest(root, python, serial_argv(work, lane, serial), tenv, timeout)
+                    soc = outcomes(work / f"junit_{lane}_serial.xml")
+                    run_["serial"]["nodes"] = serial
+                    # a tail with no result file voids the lane: INCOMPLETE, never RAN
+                    oc = None if (oc is None or soc is None) else {**oc, **soc}
                 rep_p = work / f"lane_{lane}.json"
                 rep = json.loads(rep_p.read_text(encoding="utf-8")) if rep_p.is_file() else None
                 rec["lanes"][lane] = {

@@ -137,3 +137,67 @@ def write_report(path, payload: dict) -> None:
     own work folder. An ordinary run never calls this."""
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(payload, fh)
+
+
+# ------------------------------------------------------------ serial-only tests
+#: F157 / CL-653 (2026-11-11, session A5): the tests a runner must NOT run inside
+#: its parallel pool, each with its MEASURED basis (R1). This is the ONE owner:
+#: `tools/release.py` (the compared suite), `sealed_suite` (both lanes, so the
+#: nightly promotion) and `handoff_check` (the close) all read it, and each runner
+#: that deselects an entry from its parallel run runs it SERIALLY afterwards, in
+#: the same lane, on the same verdict (`serial_tail`). Before this the set was
+#: two hand copies (a `--deselect` literal in `tools/release.py` and
+#: `handoff_check.SERIAL_ONLY`) and the sealed lanes knew of neither: the
+#: compared suite deselected the test and ran nothing after it, so it read PASS
+#: vacuously, while the promotion ran it inside the 16-worker pool it was excluded
+#: from. A deselection with no tail is a quarantine with no exit, which the
+#: literature finds is where tests are lost (Kim et al., FSE 2021: 41% of
+#: disabled tests never return). `serial_census` refuses an entry with no basis or
+#: naming no collected test, so the set cannot rot silently either.
+SERIAL_ONLY: Dict[str, dict] = {
+    "tests/test_l_metamorphic.py::test_same_inputs_build_byte_identical_l_except_seq": {
+        "basis": "derived from data",
+        "measured": ("2026-11-11, session A5, CL-653: 48 runs, 8 at a time in the live tree, "
+                     "while a 16-worker full suite ran: 9 failed, every one a MemoryError inside "
+                     "tests/frozen_stores.py holding a whole store (data/trials/kc4_pool.jsonl "
+                     "122.6 MB, data/loop_state/bg_progress.jsonl 94.8 MB), with the machine's "
+                     "commit charge at 218,757 of 225,437 MB; all 39 that completed were "
+                     "byte-identical, as was the promotion's parallel live lane on 2026-11-11. "
+                     "The hazard is memory under concurrent load, never the determinism it pins."),
+    },
+}
+
+
+def serial_nodes() -> Tuple[str, ...]:
+    """The serial-only node ids, in a fixed order."""
+    return tuple(sorted(SERIAL_ONLY))
+
+
+def parallel_deselect(nodes: Iterable[str] = None) -> List[str]:
+    """`--deselect` arguments that keep the serial-only tests out of a parallel pool."""
+    out: List[str] = []
+    for n in (serial_nodes() if nodes is None else nodes):
+        out += ["--deselect", n]
+    return out
+
+
+def serial_tail(lane: str, manifest: Mapping[str, dict], nodes: Iterable[str] = None) -> List[str]:
+    """The serial-only nodes `lane` KEEPS, which a runner owes a serial run after
+    its parallel pool. A node the lane deselects is not owed here: the other lane
+    runs it (hermetic and live are a partition)."""
+    return [n for n in (serial_nodes() if nodes is None else nodes)
+            if lane == ALL or lane_of(n, manifest) == lane]
+
+
+def serial_census(collected: Iterable[str], table: Mapping[str, dict] = None) -> List[str]:
+    """Every reason the serial-only table is not sound against this collection."""
+    coll = {c.replace("\\", "/") for c in collected}
+    have = coll | {_base(c) for c in coll}
+    out = []
+    for k, v in sorted((SERIAL_ONLY if table is None else table).items()):
+        if not (isinstance(v, dict) and str(v.get("basis") or "").strip()
+                and str(v.get("measured") or "").strip()):
+            out.append(f"{k}: no basis or no measurement (R1)")
+        if k not in have:
+            out.append(f"{k}: names no collected test (renamed or deleted? remove the entry)")
+    return out
