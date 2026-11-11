@@ -2400,6 +2400,11 @@ CL_DISPOSITION: dict = {
     # CL-647 its budget cut counts the clause notice before the text is said to fit (commit d89358cd)
     "646": FOLDED_DONE,
     "647": FOLDED_DONE,
+    # F133 (2026-11-11, A5, addendum 1138): CL-527 catalogue admission reads the holdings ROW (a security
+    # identifier's own check digit) and the venue listing for a US spelling, and withdraws the approvals it
+    # refuses; CL-528 a pair whose base equals its quote is refused (2d6c033c; R-CL527-1..3, R-CL528-1 RATIFIED)
+    "527": FOLDED_DONE,
+    "528": FOLDED_DONE,
     # F119 (2026-11-10, prod-8a, addendum 1118): CL-594 every session branch has an exit through the one
     # worktree tool (a landed one is cleared, an unlanded one parked, never deleted); CL-605 one gate runs in
     # an estate copy at a snapshot of a session's tree (tools/worktree.py gate; commit b8eacb1c)

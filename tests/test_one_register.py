@@ -1071,7 +1071,9 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "83ccdca786ff1d034c863c660aba511a31443014"~~   # its pin, struck 2026-11-11 by the F151 / CL-632..634 fold below
 #: ~~UNFOLDED_CL_BASELINE = 103   # 2026-11-11 by the F151 / CL-632, CL-633, CL-634 fold (A7, ledger addendum 1135; left since the pin: CL-632, CL-633, CL-634; arrived: CL-646) MEASURED with tools/ratchet_pin.py at vault ab718e9~~
 #: ~~UNFOLDED_CL_VAULT = "ab718e906460cbb442734d87628966192c70af3e"~~   # its pin, struck 2026-11-11 by the F154 / CL-646 + CL-647 fold below
-UNFOLDED_CL_BASELINE = 108   # 2026-11-11 by the F154 / CL-646 + CL-647 fold (A6, ledger addendum 1137; left since the pin: CL-646, and CL-647 logged and folded inside the window; arrived: CL-648, CL-649, CL-650, CL-651, CL-652, CL-653) MEASURED with tools/ratchet_pin.py at vault 6354542
+#: ~~UNFOLDED_CL_BASELINE = 108   # 2026-11-11 by the F154 / CL-646 + CL-647 fold (A6, ledger addendum 1137; left since the pin: CL-646, and CL-647 logged and folded inside the window; arrived: CL-648, CL-649, CL-650, CL-651, CL-652, CL-653) MEASURED with tools/ratchet_pin.py at vault 6354542~~
+#: ~~UNFOLDED_CL_VAULT = "63545421f97788d6daa33fc2be0ec426353e2672"~~   # its pin, struck 2026-11-11 by the F133 / CL-527, CL-528 fold below
+UNFOLDED_CL_BASELINE = 106   # 2026-11-11 by the F133 / CL-527, CL-528 fold (A5, ledger addendum 1138; left since the pin: CL-527, CL-528; arrived: none) MEASURED with tools/ratchet_pin.py at vault 6354542
 UNFOLDED_CL_VAULT = "63545421f97788d6daa33fc2be0ec426353e2672"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -1558,6 +1560,8 @@ FOLDED_CL_IDS = frozenset({
     "634",    # FOLDED_DONE (no register row) - the six read-only allow rules ruled in addendum 1133 are written (F151, addendum 1135)
     "646",    # FOLDED_DONE (no register row) - the start hook tells a session the method skill and the ask route of addendum 1134 (F154, addendum 1137)
     "647",    # FOLDED_DONE (no register row) - the start hook counts its clause notice before the text is said to fit (F154, addendum 1137)
+    "527",    # FOLDED_DONE (no register row) - catalogue admission reads the holdings row and the venue listing (F133, addendum 1138)
+    "528",    # FOLDED_DONE (no register row) - a forex pair whose base equals its quote is refused (F133, addendum 1138)
     "603",    # FOLDED_DONE (no register row) - citation containment is lexical, so a junctioned artifacts/ file resolves (F146, addendum 1111)
     "594",    # FOLDED_DONE (no register row) - every session branch has an exit through the one worktree tool (F119, addendum 1118)
     "605",    # FOLDED_DONE (no register row) - one gate runs in an estate copy from a session's tree (F119, addendum 1118)
