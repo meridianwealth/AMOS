@@ -97505,9 +97505,17 @@ FILES: MILESTONE_LEDGER.md (this addendum).
 
 LEFTOVERS: twenty-five live stores untracked and not ignored in the live tree (data/governance among them), found while adding this build's store — `CL-636`
 LEFTOVERS: the .gitignore splice adds a blank line on a CRLF working copy, removed by hand from this build's diff — `CL-637`
-LEFTOVERS: whether Claude Code accepts asyncRewake on Stop is not documented; amos-assistant reads it after its next restart (waiter_alive true with no wait of its own) — `LIMIT — undocumented by the vendor; the SessionStart arm and CL-599's hourly page cover a Stop that is refused`
-LEFTOVERS: an idle assistant session is not re-armed between a 12-hour arm's end and its next turn or start — `LIMIT — by design, the hook timeout Claude Code enforces; CL-599's hourly page covers the window`
 
+~~LEFTOVERS: whether Claude Code accepts asyncRewake on Stop is not documented; amos-assistant reads it after its next restart (waiter_alive true with no wait of its own) — `LIMIT — undocumented by the vendor; the SessionStart arm and CL-599's hourly page cover a Stop that is refused`~~ *(struck 2026-11-11, corrected on the next line: see the dated note below)*
+
+LEFTOVERS: whether Claude Code accepts asyncRewake on Stop is not documented, and amos-assistant reads it after its next restart (waiter_alive true with no wait of its own) — `LIMIT — undocumented by the vendor, the SessionStart arm and CL-599's hourly page cover a Stop that is refused`
+
+~~LEFTOVERS: an idle assistant session is not re-armed between a 12-hour arm's end and its next turn or start — `LIMIT — by design, the hook timeout Claude Code enforces; CL-599's hourly page covers the window`~~ *(struck 2026-11-11, corrected on the next line: see the dated note below)*
+
+LEFTOVERS: an idle assistant session is not re-armed between a 12-hour arm's end and its next turn or start — `LIMIT — by design, the hook timeout Claude Code enforces, and CL-599's hourly page covers the window`
+
+
+*Dated note, 2026-11-11 (session A7, the author):* two LIMIT lines of the LEFTOVERS block above carried semicolons, and the close (`adaptive_apex/governance/handoff_check.py` `leftovers_lines`) splits a LEFTOVERS line on a semicolon, so F151's submit refused with 4 untagged lines. Each line is struck whole, so it no longer opens with the marker, and restated below it with commas. No claim changed.
 RULINGS: Hussain at A7's terminal: "do it" (the two hook entries) and "yes" (the six allow rules of addendum 1133, which ruled CL-634); none self-resolved but R-F151-1 (provisional): `ARM_DEADLINE_S` 12 h less two minutes and `HEARTBEAT_FROM` 2026-11-12, both chosen a priori and stated.
 FILES: repo 43ce8638 (the build), 5bdc73e4 (the allow rules), c415e0e7 (CL-636 and CL-637 door lines); vault 28e68450 (their rows); adaptive_apex/governance/hook_liveness.py; tools/hooks/pre_tool_use.py; tools/hooks/close_rearm.py; tools/close_queue.py; tools/agent_law.py; .claude/settings.json; .gitignore; scripts/mc_f151_hook_upkeep.py; tests/test_hook_liveness.py; tests/test_stop_hook_rearm.py; research/R-F151-hook-upkeep.md; artifacts/f151_hook_upkeep/ (the two gate records); outside the repo, C:\t\f121\managed\build_managed_f151.py and managed-settings.F151.json.
 
