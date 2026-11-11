@@ -1693,6 +1693,11 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-617's reason capture lost to pytest's terminal-width truncation on
     # long node ids
     "CL-628": "K07",
+    # a declared delay bound omits the data source's publication lag
+    "CL-629": "K05",
+    # two owners disagree: the §46.7 guard's text match and the role
+    # registry's Wilson bound
+    "CL-630": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
