@@ -1708,6 +1708,20 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-634": "K00:design",
     # the build method has no loadable home
     "CL-635": "K00:design",
+    # a partly ruled row cannot be closed; struck text still reads as open
+    "CL-638": "K00:design",
+    # a ruling the build must produce blocks the build
+    "CL-639": "K00:design",
+    # two owners disagree on the claim's name form
+    "CL-640": "K05",
+    # the door and the ruling writer disagree on the YES lead
+    "CL-641": "K05",
+    # the door's hand drops the worktree binding
+    "CL-642": "K00:design",
+    # generated session names collide with board names
+    "CL-643": "K00:design",
+    # a test reads a moving HEAD
+    "CL-644": "K00:design",
     # plant an E store born after the block was written; the block must carry
     # it without a session running the generator
     "CL-636": "K05",
