@@ -1856,6 +1856,15 @@ CLUSTERS = (
         tier=3,
         note="latent on today's three VRP indices; found in the F125 / CL-486 build DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: F01 is the judge's validation set and fill convention; this is a cache key inside one rule; F04-SHAPE-MAP-COVERAGE: F04 maps rules to shapes, themes and scope; this is a derived-path cache that ignores the series' prices; F10-LOOP-COST-INPUT: F10 is the cost a cell is charged; this touches no cost.",
     ),
+    Cluster(
+        key="F159-S28F-OBSERVED-REFUSALS",
+        mechanism="whether the commit and claim routes REFUSE, rather than only detect, the 28.F(iii) acts the observed acting session now makes visible: another declared name, two live sessions under one name",
+        rows=("656",),
+        founded_on=("656",),
+        files=("adaptive_apex/governance/session_binding.py", "adaptive_apex/governance/session_identity.py"),
+        tier=3,
+        note="logged 2026-11-11 by A1 at amos-assistant's word from the F119 / CL-643 build; needs a ruled amendment of ARCH-06 28.F(iii) before any build DECLINED PROPOSALS at intake — F119-S28-RELEASE-FLOW: F119 built the observation and the detections as 28.F(iii) stands; this row is the ruling question of amending 28.F(iii), kept out of F119 at amos-assistant's word.",
+    ),
 )
 
 

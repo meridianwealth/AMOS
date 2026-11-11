@@ -1755,6 +1755,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a cache key omits the series' identity, so two series share one cached
     # path
     "CL-655": "K14",
+    # 28.F(iii) detections the routes could now refuse, awaiting a ruled
+    # amendment
+    "CL-656": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
