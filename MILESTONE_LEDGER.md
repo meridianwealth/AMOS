@@ -98259,11 +98259,20 @@ Anything else BLOCKS, so the failure direction is the old refusal. A deferred ro
 
 **Leftovers.**
 
-LEFTOVERS: a deferral written outside the grammar (CL-45's "option (D) is the step") still blocks the claim until the ruling is recorded as "<part> still open, set by him after <the measurement>"; the refusal prints that form — `LIMIT — stated in claim_readiness's docstring and the research note`
+~~LEFTOVERS: a deferral written outside the grammar (CL-45's "option (D) is the step") still blocks the claim until the ruling is recorded as "<part> still open, set by him after <the measurement>"; the refusal prints that form — `LIMIT — stated in claim_readiness's docstring and the research note`~~
 
-LEFTOVERS: the claim tool cannot see a build that SETS the deferred value; the drill's HALT class on a new number in a decision path is the guard — `LIMIT — FIX_DRILL step 6`
+LEFTOVERS: a deferral written outside the grammar (CL-45's "option (D) is the step") still blocks the claim until the ruling is recorded as "<part> still open, set by him after <the measurement>", and the refusal prints that form — `LIMIT — stated in claim_readiness's docstring and the research note`
 
-LEFTOVERS: whether a bar deferred to a build's measurement must have its value recorded before the result is read (Kerr 1998, Nosek 2018) is a question on the shape of Hussain's rulings, sent to amos-assistant as an untested recommendation — `RULING — amos-assistant`
+~~LEFTOVERS: the claim tool cannot see a build that SETS the deferred value; the drill's HALT class on a new number in a decision path is the guard — `LIMIT — FIX_DRILL step 6`~~
+
+LEFTOVERS: the claim tool cannot see a build that SETS the deferred value, and the drill's HALT class on a new number in a decision path is the guard — `LIMIT — FIX_DRILL step 6`
+
+~~LEFTOVERS: whether a bar deferred to a build's measurement must have its value recorded before the result is read (Kerr 1998, Nosek 2018) is a question on the shape of Hussain's rulings, sent to amos-assistant as an untested recommendation — `RULING — amos-assistant`~~
+
+LEFTOVERS: whether a bar deferred to a build's measurement must have its value recorded before the result is read (Kerr 1998, Nosek 2018) is a question on the shape of Hussain's rulings, sent to amos-assistant as an untested recommendation — `LIMIT — a recommendation with amos-assistant, no fault row`
+
+
+*Dated correction, 2026-11-11, same day (session A2, this addendum's author): the three LEFTOVERS lines above as first written carried a semicolon, on which the close splits an item, and one carried a tag form the close does not read (`tools/handoff_check.py` check L). Each is struck whole and restated on the line after it without a semicolon and with a LIMIT tag. No claim changed.*
 
 RULINGS: none given; none self-resolved; no provisional taken. One untested recommendation sent to amos-assistant: a deferred bar's value is recorded before its measurement is read.
 
