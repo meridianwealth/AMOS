@@ -98196,3 +98196,82 @@ LEFTOVERS:
 - LIMIT — the three per-line JSONL reads in `scripts/t2_live_run.py` that a NUL tail breaks (CL-544, A7's F98 build) and this build's re-read of `live_orders.jsonl` beside them move to A7's `jsonl_rows` once it is at HEAD; agreed with A7 (option b), and it was not at HEAD when this landed
 
 FILES: `adaptive_apex/runtime/t2_unknown_orders.py`, `adaptive_apex/runtime/order_event_log.py`, `adaptive_apex/runtime/live_bot.py`, `adaptive_apex/execution/live_ibkr_adapter.py`, `scripts/t2_live_run.py`, `adaptive_apex/scenarios/decline_staleness.py`, `scripts/mc_cl536_t2_unknown_order.py`, `tests/test_cl536_t2_unknown_order.py`, `research/R-CL536-t2-unknown-order.md`, the gate record under the CL-536 gate's folder in `artifacts/`, `MILESTONE_LEDGER.md` (this addendum). Build commit 7b9af242; vault cell a491389, its addendum number corrected by strike at 3a00fc8 (this addendum was appended as 1151 and renumbered 1152 before it landed, because A10 landed its own 1151 first); the fold (CL_DISPOSITION and FOLDED_CL_IDS for 536, the ratchet repin, the vault cell) follows in its own commit, recorded under this addendum.
+
+## Addendum 1153 — F91-SESSION-ACCOUNTABILITY's two open rows: CL-639 FIXED (a row ruled in part, whose open part waits on the build's own measurement, no longer blocks that build's claim) and CL-640 FIXED (a claim on a module constant guards it in either spelling) (session A2, worktree wt-A2; 2026-11-11)
+
+Hand: F91-SESSION-ACCOUNTABILITY#7, recorded to A2 with tree wt-A2 by amos-assistant on Hussain's paste at A2's terminal ("Take cluster F91-SESSION-ACCOUNTABILITY"). The previous holder, prod-18, had gone and held no claims. Built under addendum 411's method. Research note: `research/R-CL639-CL640-claim-route.md`.
+
+**CL-640, the gap (R3).** `fold_claims.touched_symbols` names an edited module constant `module::NAME`. A claim spelled `path::NAME` was granted, shown HELD, and then compared to that name as a string. So it refused no peer's edit, and it refused its own holder's edit as outside the claim. Measured on the live claims ledger (1,932 rows): 1,029 distinct named claims; 595 used `module::`, 312 named a def or class, and **106 named a module-level binding bare and guarded nothing**. Among the 106: `CL_DISPOSITION` 21 times, `FOLDED_CL_IDS` 17, `UNFOLDED_CL_BASELINE` 17, `CLUSTERS` 9, `FAULT_CLASS` 9, `UNFOLDED_CL_VAULT` 9. These are the shared fold constants that claims exist to protect.
+
+**CL-640, what was built.**
+- `fold_claims.name_key` gives every name one key. `NAME` and `module::NAME` are one binding: Python binds a def, a class and an assignment in one module namespace (Language Reference 4.2.1, "If a name is bound at the module level, it is a global variable"). A pseudo-name such as `module::<expr>` is never aliased.
+- `overlap` (so `decide`) and `check_commit` compare by that key.
+- `canonical_units` stores every named claim in the form the commit route reads, and NOTES a name the file does not bind. The claim tool calls it.
+- In use the same day: A2's own fold-unit claims, typed bare, were stored as `module::` units.
+
+**CL-639, the gap (R3).** `tools/fold_claim.py` refused a claim for every cluster with an open row in the rulings sitting. The sitting reads a row ruled IN PART as OWED, which is right for Hussain's queue. So a row whose ruling was given, and whose one open part Hussain sets from a measurement the cluster's own build makes, blocked the build that makes it. The case: CL-616 at vault 1686501, *"RULED (ledger addendum 1122): 'recommendation taken'; the qualification bar for judgement roles still open (Hussain sets it on the 30-case requalification ...)"*. F149's claim was refused and Hussain typed the override (addendum 1125). That override stays his (addendum 1133), so the block itself had to stop being circular.
+
+**CL-639, what was built.** `adaptive_apex/governance/claim_readiness.py` `read_block`, called by the claim tool for each blocking row. A row reads DEFERRED_TO_BUILD only when all of these hold:
+- the sitting reads the row OWED;
+- its newest dated disposition says RULED, read on its own words with his quotation masked;
+- that disposition cites an addendum the ledger holds;
+- EVERY clause that leaves something open carries, in the same clause, a deferral to him later AND a measurement noun. A deferral is `ruling_record._DEFERRED` (the estate's one reading of "set by him after", CL-500) or "Hussain sets it on/after the ...".
+
+Anything else BLOCKS, so the failure direction is the old refusal. A deferred row is NOT taken off his queue. A granted claim records `deferred` (row → open clause) on the claims ledger, and the tool prints "set nothing it leaves open". A refusal now prints why each row blocks, and the wording that would record a deferral.
+
+**Measured on the record.**
+- Transcripts: 36 distinct ruling-blocked refusals, 2026-10-14 to 2026-11-10.
+- Vault history: 781 distinct (row, cell) states across 652 commits of the register, 135 read OWED, 6 ever partly ruled (CL-140, CL-45, CL-48, CL-51, CL-521, CL-616).
+- **The reader releases exactly one state, CL-616's circular one; zero false releases on the record.**
+- CL-45 and CL-51 were also circular, by their ruling, but their prose ("option (D) is the step") never says so. They still block: a false BLOCK, the old behaviour.
+
+**The gate.** `scripts/mc_cl639_cl640_claims.py`, pre-registered, R24 declared.
+- Trial 1, fixed seeds 639 and 640 at 1,000 worlds each:
+  - N1, N2 and N3 all 0;
+  - D1: 0 false releases of 769 and 746 negatives;
+  - D2: recall 1.00, which is grammar recall by construction;
+  - D3: the record as labelled;
+  - D4: the any-deferral arm false-releases 61% and 59% (se about 1.8%).
+- Fresh seed 20261111: GREEN.
+- Plants: `name_key` as identity reads RED on N1 (35, 38), N2 (18, 15) and N3 (36, 51); `_MEASUREMENT` matching all reads RED on D1 (105 of 387, 116 of 366).
+- One amendment, found by the commit route rather than by a clause: the gate's `--out` wrote through a plain file write, which the record-writer census refuses, so it now goes through `gate_report.write_record`.
+
+**Research, graded (note §Research).**
+- Grade A, supporting: Coffman, Elphick & Shoshani 1971 (circular wait); the Python Language Reference (one namespace per module); Gray, Lorie, Putzolu & Traiger 1975/76 (a lock names one resource one way).
+- Grade A, ARGUING THE OTHER WAY: Kerr 1998 and Nosek et al. 2018 (a criterion set after its results invites HARKing), and Arkes & Blumer 1985 and Staw 1976 (a prior build biases the later decision).
+- Both counter-findings are carried as limits, and as one untested recommendation for Hussain: record a deferred bar's value before its measurement is read.
+
+**Break test.**
+- The reader was written from the six partial cells (in-sample); the 775 other states are the out-of-sample read.
+- The circularity labels are by reading; a wrong label errs to BLOCK.
+- N = 6 real partial cells.
+- One trial.
+- No cost difference.
+- No settled ruling re-opened: 1133, Q1 of `research/R-WAVE-CLAIMS.md`, CL-500 and the sitting's classes are unchanged.
+- No duplicate: it reuses `rulings._fault_rows`, `ruling_cell`, `_ledger_addenda` and `ruling_record._DEFERRED`.
+
+**The fold.**
+- Vault Status cells FIXED, FOLDED_DONE, with no new register row (vault e3c81f0).
+- `CL_DISPOSITION` gains "639" and "640", and the register test's folded list gains both, at 5d30fcf1.
+- The ratchet is re-pinned 98 to 96 at vault e3c81f0 (left since the pin: CL-639, CL-640; arrived: none), measured with `tools/ratchet_pin.py`.
+- At A5's request this commit also carries three comment-only strikes of A5's fold comments, "addendum 1148" restated as 1150 (A6 took 1148); no value changed.
+- Coordination: A7 narrowed its whole-file claim on `fold_claims.py` to `load`. The fold constants went to A6, then A5, then A8, before this fold.
+
+**Leftovers.**
+
+LEFTOVERS: a deferral written outside the grammar (CL-45's "option (D) is the step") still blocks the claim until the ruling is recorded as "<part> still open, set by him after <the measurement>"; the refusal prints that form — `LIMIT — stated in claim_readiness's docstring and the research note`
+
+LEFTOVERS: the claim tool cannot see a build that SETS the deferred value; the drill's HALT class on a new number in a decision path is the guard — `LIMIT — FIX_DRILL step 6`
+
+LEFTOVERS: whether a bar deferred to a build's measurement must have its value recorded before the result is read (Kerr 1998, Nosek 2018) is a question on the shape of Hussain's rulings, sent to amos-assistant as an untested recommendation — `RULING — amos-assistant`
+
+RULINGS: none given; none self-resolved; no provisional taken. One untested recommendation sent to amos-assistant: a deferred bar's value is recorded before its measurement is read.
+
+FILES: adaptive_apex/governance/fold_claims.py; adaptive_apex/governance/claim_readiness.py; tools/fold_claim.py; tests/test_cl639_cl640_claims.py; scripts/mc_cl639_cl640_claims.py; research/R-CL639-CL640-claim-route.md (all f5ee32d6); vault 05-build/open-items.md (e3c81f0, the two Status cells); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (5d30fcf1); MILESTONE_LEDGER.md (this addendum).
+
+SUITE.
+- Before (wt-A2 at dd96c089, the full suite, parallel): the run reached 12,558 results (12,517 passed, 7 failed, 2 errors, 32 skipped) and then hung at 99% for over an hour on its last tests; it was stopped by PID (its own xdist tree) and never printed a summary, so its collected count is not known; which tests those nine reds were is not known, because the run printed no summary, so they are not attributed here.
+- After (wt-A2, the closure set by explicit paths, test-select-4, 169 files plus the new test file): 2,701 collected, 2,699 passed, 1 failed, 1 skipped. The failure is `tests/test_health_nightly_smoke.py::test_the_real_nightly_runs_clean_in_an_estate_copy`, the nightly's timeout, which touches no changed file (CL-597).
+- The cluster's own tests: `tests/test_cl639_cl640_claims.py` 19 collected, 19 passed.
+- The neighbouring claim and commit tests (`test_wave_claims`, `test_f91_session_accountability`, `test_cl437_append_record_claims`, `test_cl615_continuity_spine`): 210 passed with the new file.
+- No existing test file was edited except `tests/test_one_register.py`'s fold literals.
