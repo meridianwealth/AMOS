@@ -97355,3 +97355,31 @@ RULINGS: none raised. Self-resolved, researched and break-tested, IN FORCE, AWAI
 - R-CL625-1: the nightly's per-cluster look takes the tests one step out (`NIGHTLY_ARM = "direct"`), chosen by the rule pre-registered at 01744ddb. The close's change follows CL-554's own rule 3 and is no new ruling.
 
 FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/handoff_check.py; adaptive_apex/governance/test_select.py; adaptive_apex/health/assignment_health.py; scripts/mc_f139_selector_reach.py; tests/test_f139_selector_reach.py; research/R-F139-selector-reach.md (01744ddb, a7123a7b); the nightly-arm record under artifacts/mc_f139_selector_reach/ (a7123a7b); vault a96cbc0f (05-build/open-items.md, CL-625); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (the fold).
+
+## Addendum 1129 — F131 CL-629 RULED by Hussain at prod-a1's terminal: the live loop trades on the broker's own bars, and EODHD stays the feed the estate trains and tests on; so the sub-day delay falls when the live bar loop reads Kraken's bars for crypto and IBKR's for FX and US shares, each once its lag is measured (session adaptive-apex-oneclick-prod-a1 presenting its own research; 2026-11-11)
+
+**What was presented.** CL-629 (F131-INTRADAY-HORIZON, logged under addendum 1127, Needs a ruling YES): the live loop's intraday bars come from EODHD, which publishes them in one batch a day, 5 to 29 hours after the bar (prod-8a's probe, 2026-11-04/05). So no scheduler can bring an intraday decision under an hour on that feed, and the declared delay bound, which omits the lag, prices intraday decisions earlier than the feed allows. Kraken's own 1-minute bars were measured the same night at a median 1.83 s after their close, with a 95% upper bound on the p90 of 3.65 s (35 bars; addendum 1127). The proposal was put in plain terms, in five items:
+1. Crypto: the live loop reads Kraken's own bars.
+2. FX: it reads IBKR's own bars through the gateway, once their lag is measured on a logged-in session; until then FX holders stay hourly.
+3. US shares: the same, once the free realtime feed of R-CL286-1 is live.
+4. EODHD intraday stays the research feed: history, backtests and the judge.
+5. Daily strategies, judged records and live mode are unchanged; the cutover to the scheduler is its own build.
+
+Break test: the measurement and the 24-world simulation of addendum 1127. The alternative, EODHD's real-time door, was 51 s old on one read and gives a last price, not bars. One known gap: the live and research feeds differ, which the proxy-fidelity record and the sibling-identity check measure. One separate issue, not decided: the time-in-force of a live sub-day order. Recommendation: yes.
+
+**His ruling, verbatim:** *"live trading loop shouldnt actually be trading on eodhd's bar. we should be training and testing on eodhd but when live. our trades should be on bars same as our broker"*.
+
+**Reading.** CL-629 RULED as R-CL629-1, with this addendum as its ruling. The session read his words as agreeing with items 1 to 4 and said so at his terminal in the same exchange.
+- (i) A live decision reads the bars of the broker that executes it: Kraken's own bars for a Kraken-routed strategy, IBKR's own bars for an IBKR-routed one. Never EODHD's.
+- (ii) EODHD stays the feed the estate trains and tests on: history, backtests, the creation judge and the paper twin's research record. This act changes none of them.
+- (iii) The live bar loop's due time and the delay bound are derived from the broker feed's MEASURED publication lag (`adaptive_apex/runtime/publication_lag.py`, `adaptive_apex/runtime/bar_scheduler.py`). Kraken's is measured. IBKR's FX bars are measured on the first logged-in gateway session, and its US bars once the realtime entitlement of R-CL286-1 is live. Until a venue's lag is measured, its holders stay on the hourly cycle, and an unmeasured lag is never read as zero.
+- (iv) The judged and the traded series now differ by design. Their gap is measured per strategy by the proxy-fidelity record (`adaptive_apex/testing/proxy_fidelity.py`), and their identity by the sibling-identity check.
+- (v) The build is CL-629's own and is engineering's, in F131: the broker bar readers, the cutover of the live path from the tester's hourly cycle to one scheduler process, and the derived bound wired in place of the declared one for measured venues. Nothing in this act moves an order or money, and live mode stays off.
+- (vi) The time-in-force of a live sub-day order stays unruled, as R-CL521-3 (iv) names.
+
+LEFTOVERS: the broker bar readers, the cutover to one scheduler process and the derived bound wired into the judge are CL-629's build — `CL-629`
+LEFTOVERS: IBKR's bar lag waits on a logged-in gateway session, and its US bars on the realtime entitlement — `LIMIT — those venues stay hourly until measured, by clause (iii)`
+LEFTOVERS: the time-in-force of a live sub-day order — `RULING CL-521`
+
+RULINGS: CL-629 RULED by Hussain, *"live trading loop shouldnt actually be trading on eodhd's bar. we should be training and testing on eodhd but when live. our trades should be on bars same as our broker"* (R-CL629-1: a live decision reads its executing broker's own bars, EODHD stays the train-and-test feed, the delay bound derives from the broker feed's measured lag); none self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); vault 05-build/open-items.md (CL-629's ruling cell, by `tools/record_ruling.py`).
