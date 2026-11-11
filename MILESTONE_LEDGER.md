@@ -98721,3 +98721,75 @@ LEFTOVERS: a read graded against a wrong fix records a right reader as FAIL unti
 
 RULINGS: R-CL619-1 and R-CL619-2 raised to Hussain through amos-assistant under CL-616, with their options, recommendations and break test (`research/R-CL619-close-blind-read.md` sections 8, 9 and 11). CL-616's SZZ spot-check and reviewer spend were already his, and are routed again. No provisional was self-resolved: the build ships the blank bracket.
 FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (the fold, 3b317039); adaptive_apex/governance/blind_close.py; adaptive_apex/governance/blind_read_runner.py; tools/blind_read.py; tools/close_queue.py; scripts/run_role_replay.py; scripts/mc_cl619_close_blind_read.py; tests/test_cl619_close_blind_read.py; research/R-CL619-close-blind-read.md; artifacts/cl619_close_blind_read (mc_619.json, mc_6190.json); vault 96375c83 (CL-619 and CL-630 Status).
+
+## Addendum 1163 — F22 `HARNESS-HYGIENE`, sixth fold: CL-546, CL-644, CL-659 and CL-661 FIXED and folded — **an absent paper registry or T2 status reads ABSENT on the run room's tier line, never 0; a git that cannot answer names WHY, and runs in the estate's one git environment; the store freeze serves every store from a disk snapshot, so its memory is one copy chunk where it was the stores whole, and a text read through it is now what an unfrozen read returns; the pre-sample re-judge driver removes its scratch and restores the loop module however the run ends. CL-644's own mechanism was refuted, and the original failure text is unrecoverable** (session A2, worktree wt-A2; F22 handed by Hussain at the terminal, recorded by amos-assistant; 2026-11-11)
+
+**Authority.** All four rows read Needs a ruling: no. The hand was recorded by amos-assistant on 2026-11-11 (F22-HARNESS-HYGIENE, prod-7a gone, no claims held). The claim was taken at cfd9aad69, narrowed to the eight files edited. A9's `tests/test_f70_data_acts.py` was left alone and CL-661's tests went in a new file.
+
+**The gap, named (R3), per row** (research note `research/R-F22-sixth-fold.md` §4):
+- **CL-546:** `_tiers` read `_count_lines(...) or 0` and `_read_json(...) or {}`. A missing paper registry read "admitted 0", and a missing T2 status read "holding at T1 0 · promoted past T2 0". The second shape was not named by the row and is fixed beside it.
+- **CL-644:** `order_freshness.head_commit` and `files_changed_since` turned every way git can fail to answer into a bare None, and the test asserted on it with no message. The calls also inherited the caller's GIT_* environment.
+- **CL-659:** `frozen_stores` held every served store whole, plus one decoded copy per text open. A text read through it also kept CRLF where an unfrozen read translates newlines; the plant found this.
+- **CL-661:** `run_presample_rejudge.run` made its scratch with `mkdtemp` and never removed it. It also left the loop module bound into that scratch.
+
+**CL-644 routed (R4), and refuted.** The row's mechanism was *"its did-not-move locator compares against a HEAD another session advances mid-run"*. The test passes a private repository by argument; `conftest.py` strips every GIT_* variable, and a run with `GIT_DIR` set to the live git dir passed; 360 stressed runs (24 processes × 15 under a 16-worker suite) were green. amos-assistant confirms no close recorded the failure text, and prod-3d's worktree is gone, so **the original failure text is unrecoverable** (clause (b): silence is not an explanation). The defect that survives is the one the code shows: the cause is dropped. **What each build does that its check does not require:**
+- CL-644: git's own words reach the nightly's UNMEASURED reason, and a decoy GIT_DIR can no longer name another repository.
+- CL-659: frozen text reads equal unfrozen ones.
+- CL-661: the module is restored even when the run raises.
+- CL-546: the T2 figures are fixed beside the registry.
+
+**Built:**
+- `adaptive_apex/reporting/l_emitter.py` `_tiers`: each figure reads from its own record, or reads `ABSENT` naming the record. An empty registry is still a true 0.
+- `adaptive_apex/health/order_freshness.py`:
+  - `_git` runs `git_env.scrubbed()` and returns (process, why).
+  - `head_reading` and `files_changed_reading` return the value and the reason.
+  - `head_commit` and `files_changed_since` keep their signatures and return values.
+  - `freshness_of`'s UNMEASURED reason carries git's words.
+- `tests/frozen_stores.py`:
+  - `_snapshot` copies a store on its first read, in `CHUNK` (1 MiB) pieces through the real `open`, into a folder the freeze owns (`Freeze.snapshot_dir`).
+  - Every read is a real file object on that copy, opened with the caller's own arguments (utf-8 still the default).
+  - `getsize` reads the copy.
+  - The folder is removed on exit.
+- `scripts/run_presample_rejudge.py`:
+  - `run` holds the scratch in a `TemporaryDirectory` for the run.
+  - The body moved to `_run`.
+  - Every moved binding, POOL, mark and the station-1 shim are restored from the module's own objects.
+- `tests/test_health_order_freshness.py`: the locator test reads `head_reading` and asserts with git's reason.
+
+**Measured on this tree:**
+- **CL-659, the real metamorphic pair**, `build_l` twice in one freeze, read-only on the live `data/`, one process per run:
+  - Python peak 1,182,782,913 to 1,183,413,302 bytes under HEAD's freeze, 433,123,356 to 433,615,301 under the fold's (−63%).
+  - Process peak commit 1.694 to 1.697 GB, against 1.115 to 1.118 GB (−34%).
+  - 0 bypasses.
+  - Byte-identical on 17 of 18 fold runs and 8 of 8 HEAD runs. The one mismatch, run 1, came before keys were recorded; runs 4 to 28 recorded no differing key. Both builds read one snapshot per store by construction, so a mismatch can only come from an input outside `data/`, an exposure HEAD's freeze shares. It is recorded as one unexplained event, not as a pass.
+- **CL-661:** 547 `f70_presample_*` folders were in the user's temp folder, among about 120,000 leaked scratch folders under 25 harness prefixes. That wider class is logged as CL-664.
+
+**Gate.** `scripts/mc_f22_sixth_fold.py` (R24 conforming; I1 to I6 fixed in its docstring before the first run). Every world runs through the fold's code and through cfd9aad6's copy of the same file.
+- **GREEN:** 312 worlds on the fixed seeds 546, 644, 659 and 661, and 78 on fresh seed 20261111.
+- **Plants:** every planted world reads RED on the pre-fold code (A546 77 of 77, A644 87 of 87, A659 24 of 24, A661 96 of 96), and every twin reads GREEN.
+- **One of the gate's own invariants was wrong, found by running it.** A659's first bound, "peak under one eighth of the store", failed 13 of 30 worlds. The fold's peak is a constant of about 2.4 MB, while the pre-fold peak was 1.0 to 6.0 times the store. The bound is restated as four copy chunks and struck in place in the docstring; no world's reading changed.
+- **Records:** the run records are under the gate's own folder in `artifacts/`, dated 2026-11-11.
+
+**Research** (`research/R-F22-sixth-fold.md` §7, graded):
+- **A:** Luo et al. FSE 2014; Silva, Teixeira & d'Amorim ICSME 2020 (Shaker: memory and CPU stress expose load-only flakiness); Gyori et al. ISSTA 2015 (state-polluting tests); Codd SIGMOD Record 1986 (a missing value is a mark, never a domain value); Python's `tempfile` and `io` documentation.
+- **B, the other way:** Micco, Google Testing Blog 2016 (re-run and quarantine at scale; Google sells cloud and CI services, the post nothing directly), and the 2026 arXiv replication of Shaker on Python (not peer-reviewed; stress no better than re-runs).
+- **Reconciled:** the estate already re-probes (`red_cause`), which is Micco's approach. A re-probe cannot say WHY, so CL-644 makes the red say it, and claims no reproduction.
+
+**Plant first.** On HEAD cfd9aad6, `tests/test_f22_sixth_fold.py` ran 11 plants RED and 2 twins GREEN. One twin's own bug was fixed first: a text-mode append writes CRLF on Windows. After the build, all 13 pass.
+
+**Landed.** Build c86d3ad1. The CL-664 door lines: vault 4836df1, repo 7e96c3bf (carried by A4, because this tree's base was behind). The fold lines and the vault Status cells: see the dated note under this addendum.
+
+**Tests.**
+- **Suite before**, full, in wt-A2 at cfd9aad6: 12,744 collected, 12,710 passed, 3 failed, 31 skipped. The three are `test_cl395_void_reach` (a peer's `scripts/loop_bars.py`), `test_r24_proposal_legs` (27 notes, CL-322) and `test_health_nightly_smoke` (a timeout).
+- **After**, the closure set `test-select-4`, 324 of 815 files for the 9 changed paths: 5,372 collected, 5,367 passed, 2 failed (the same `test_r24_proposal_legs` and `test_health_nightly_smoke`), 2 skipped, 1 error. The error was `test_release_model`'s scratch `git add` under load; it passes alone, 1 passed.
+- **Plants:** `tests/test_f22_sixth_fold.py` 13 collected, 13 passed.
+- **On the synced head 21292434:** the four touched test files plus `test_health_benchmark`, 156 collected, 156 passed.
+- **The census tests** after `NON_RECORD_SITES` declared the gate's eight planted-world writes (artifact records, CL-255, CL-303, CL-390, F66b, `gate_report`, `commit_guard`): 141 collected, 141 passed.
+
+LEFTOVERS: about 120,000 scratch folders from 25 other harness prefixes stay in the temp folder, found by this build's measurement and logged through the door — `CL-664`
+LEFTOVERS: CL-644's red was not reproduced and its original text is unrecoverable, so the fix makes the next one name its cause rather than claiming this one was found — `LIMIT — measured 0 in 360 stressed runs, research note section 3`
+LEFTOVERS: one of 18 metamorphic pairs under the new freeze mismatched before keys were recorded, and none of the 17 since — `LIMIT — an input outside data/ both freezes share, research note section 9`
+LEFTOVERS: a store handle a reader leaves open inside the freeze keeps its snapshot file after the freeze ends — `LIMIT — one file per leaked handle, removed best-effort, none left by the real build_l in 21 runs`
+
+RULINGS: none asked and none self-resolved; CL-546, CL-644, CL-659 and CL-661 read Needs a ruling: no, CL-664 is logged as Needs a ruling: no, and no criterion of any check moved (the metamorphic test, the freeze tests and the locator test assert what they asserted; the locator test now says why when it fails).
+FILES: adaptive_apex/governance/gate_report.py (NON_RECORD_SITES for the gate); adaptive_apex/reporting/l_emitter.py; adaptive_apex/health/order_freshness.py; tests/frozen_stores.py; scripts/run_presample_rejudge.py; tests/test_health_order_freshness.py; tests/test_f22_sixth_fold.py (new); scripts/mc_f22_sixth_fold.py (new); research/R-F22-sixth-fold.md (new); artifacts/mc_f22_sixth_fold/run_2026-11-11_seeds_546-644-659-661.json (new); artifacts/mc_f22_sixth_fold/run_2026-11-11_seeds_20261111.json (new); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (the fold); adaptive_apex/health/benchmark.py and tools/fold_clusters.py (the door's CL-664 lines); vault 05-build/open-items.md (the four Status cells; the door's CL-664 row); MILESTONE_LEDGER.md (this addendum).
