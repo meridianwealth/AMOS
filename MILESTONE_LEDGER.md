@@ -97913,3 +97913,24 @@ FILES: adaptive_apex/research/family_scope.py; adaptive_apex/testing/t0_parity.p
 *Dated note, 2026-11-11, same day (session A3, this addendum's author):* one LEFTOVERS line above carried a tag the close does not read (`tools/handoff_check.py` check L). It is struck and restated on the next line with the tag `FIXED CL-486`, because the gap it names is the one CL-486's own build closed. No claim changed.
 
 *Dated note, 2026-11-11, same day (session A3):* a blank line now separates the CL-655 LEFTOVERS line from the struck line after it. Without it the close read the struck line as that item's continuation. No words changed.
+
+## Addendum 1147 — CL-656 RULED by Hussain: ARCH-06 §28.F(iii) is to be amended so that the commit, claim and close routes REFUSE an act while another live session runs under the same name; a session declaring another session's name stays DETECTED, not refused (session A1, at Hussain's terminal; 2026-11-11)
+
+**Presented** at A1's terminal on 2026-11-11, in the CL-167 shape, after the F119 / CL-643 build (addendum 1143) made the acting session observable:
+- Part 1: refuse any commit, claim or close submission while another live window runs under the same name.
+- Part 2: keep a session declaring another session's name as a flag only, for now.
+- Unchanged: an act from no session (Hussain's own terminal) is never refused, and a generated-name session stays refused (R-CL643-1).
+- Break test: `scripts/mc_cl643_session_identity.py`, 400 worlds on seeds 643 and 20261111. Under part 1, 2,370 namesake acts would be stopped and none of 7,458 acts by correctly named single sessions would be. Refusing other-name acts as well would block the assistant's normal acts for other sessions.
+- Known gap, stated to him: part 1 is tested only in simulation; no live commit carried the observed-session trailer before 14d23e60.
+- Separate, not decided: the fault door issues a cluster number from committed keys only (F158/F159 on 2026-11-11).
+
+**Hussain's words, verbatim:** *"recommendation taken and ruling given"*.
+
+**What it rules.** ARCH-06 §28.F(iii) v1.7 reads that an agent declaring another's name, and two live sessions under one name, are DETECTED, not prevented, while one account runs everything. The second act moves to REFUSED at the commit, claim and close routes, now that the routes observe the acting session (`adaptive_apex/governance/session_identity.py`). The first act stays DETECTED. The architecture text is amended by the build of CL-656, cluster F159-S28F-OBSERVED-REFUSALS. No code changes in this addendum.
+
+RULINGS: CL-656 RULED by Hussain, *"recommendation taken and ruling given"*: two live sessions under one name are REFUSED at the commit, claim and close routes, and a session declaring another session's name stays DETECTED, not refused.
+FILES: MILESTONE_LEDGER.md (this addendum).
+
+LEFTOVERS:
+- ROW CL-656 — the build (the route refusal, the §28.F(iii) text, its plant and twin) is the row's own work, cluster F159-S28F-OBSERVED-REFUSALS
+- LIMIT — the fault door's cluster-number collision was named to Hussain and is not decided here
