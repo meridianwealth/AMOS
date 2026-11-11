@@ -142,3 +142,33 @@ def test_cl560_twin_a_direct_import_is_attributed_and_an_unreached_one_is_not(tm
                         ["adaptive_apex/pkg/direct.py"], one)
     assert att == {P.P.GATE_PREFIX + "scripts/mc_dir.py": ["adaptive_apex/pkg/direct.py"],
                    P.P.GATE_PREFIX + "scripts/mc_rel.py": []}, att
+
+
+# ------------------------------------------------------------------ CL-625
+# `tests/test_cost_block_publication.py` names `scripts/loop_background.py` only in its docstring;
+# `tests/test_cell_cost.py` imports it. Read on the live tree's own index (built once per process).
+_LOOP = "scripts/loop_background.py"
+_PROSE_ONLY = "tests/test_cost_block_publication.py"
+_IMPORTER = "tests/test_cell_cost.py"
+
+
+def test_cl625_the_close_no_longer_selects_a_test_that_only_names_the_file_in_prose():
+    from adaptive_apex.governance import handoff_check as HC
+    got = HC.select_tests([_LOOP])
+    assert _PROSE_ONLY not in got
+    assert _IMPORTER in got
+
+
+def test_cl625_the_nightlys_look_selects_one_step_out_not_by_prose():
+    from adaptive_apex.governance import handoff_check as HC
+    got = HC.select_tests([_LOOP], closure=False)
+    assert _PROSE_ONLY not in got
+    assert _IMPORTER in got
+    assert len(got) < len(HC.select_tests([_LOOP]))       # one step, not the closure
+
+
+def test_cl625_twin_an_importer_and_the_extra_tests_are_selected_by_both_looks():
+    from adaptive_apex.governance import handoff_check as HC
+    for closure in (True, False):
+        got = HC.select_tests([_LOOP], extra=["tests/test_extra_named.py"], closure=closure)
+        assert _IMPORTER in got and "tests/test_extra_named.py" in got

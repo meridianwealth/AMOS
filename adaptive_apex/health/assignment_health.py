@@ -501,7 +501,7 @@ def assignments_receipts(run_on: str, repo: str = ".", shadow: bool = True,
         result = assess(run_on, state=state, clusters=clusters, open_rows=open_now,
                         verify_f=lambda c: HC.verify(c, state=state, clusters=clusters,
                                                      open_rows=open_now, run_tests=run_tests,
-                                                     # CL-554: the regex alone, as before the closure
+                                                     # CL-625: the tests one step out (handoff_check NIGHTLY_ARM), not the closure
                                                      select_f=lambda fs, extra=(): HC.select_tests(
                                                          fs, extra=extra, closure=False)),
                         progress_f=lambda c, rows, s, u: sorted(_signals(c, rows, s, u)[0]),

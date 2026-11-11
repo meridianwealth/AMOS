@@ -315,6 +315,24 @@ class Index:
         return {f for f, s in self.text.items() if p in s or base in s}
 
 
+def direct(changed: Iterable[str], index: Index) -> List[str]:
+    """The tests ONE step from a changed file (F139 / CL-625, arm N1 of
+    `research/R-F139-selector-reach.md` §9.3): a changed test itself; a test whose own
+    import or string edges name a changed `.py`; a test whose text names a changed
+    non-Python file. No closure is taken, so the set stays the size of the nightly's
+    budget. Measured at 01744ddb over 146 clusters: 2,759 test files, against the
+    retired regex's 2,777, losing no test that imports or names a cluster file."""
+    out: Set[str] = set()
+    for c in {_posix(x) for x in changed}:
+        if c in index.closures:
+            out.add(c)
+        if c.endswith(".py"):
+            out |= {t for t in index.tests if c in index.graph.get(t, ())}
+        else:
+            out |= {t for t in index.mentions(c) if t in index.closures}
+    return sorted(out)
+
+
 _INDEXES: Dict[str, Index] = {}
 
 

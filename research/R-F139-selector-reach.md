@@ -283,3 +283,42 @@ by a matcher the rule has retired.
 Otherwise N0 stays for the nightly and is renamed, in code and docstring, a budget SAMPLER rather than
 the selector of record. The close's change, closure only with the regex retired, follows rule 3
 whichever way this goes.
+
+### 9.4 Results
+
+*(Appended after the measurement; §9.1 to §9.3 are unchanged since 01744ddb.)*
+
+**The rule's measurement.** `scripts/mc_f139_selector_reach.py --nightly`, record `nightly_test-select-4_r1`
+under the F139 selector-reach folder in `artifacts/`, over 146 clusters:
+- (i) Budget: N1 selects 2,767 test files against N0's 2,785, so it holds.
+- (ii) Reach: no test that imports or names a cluster file directly is lost, so it holds.
+- **N1 ships**, as `handoff_check.NIGHTLY_ARM = "direct"`, and `"regex"` reverts it. A read-only
+  run at 01744ddb, before the new tests existed, gave 2,759 against 2,777, the same verdict.
+
+**The close.** `handoff_check.REGEX_RETIRED = True` makes the close and the builder select by the closure
+alone, and `False` puts the regex back beside it. The regex survives as `_regex_tests`, in two places: the
+fallback when the index cannot be read, and the arm a mini `tests_dir` is measured with (CL-554's gate
+and the F91 plants).
+
+**Gate.** `scripts/mc_f139_selector_reach.py` is GREEN with 6 invariants and 6 of 6 plants RED. The new
+plants are P5 (the regex beside the closure) and P6 (the nightly by regex), against invariants I5 and I6
+on the live tree's index: `scripts/loop_background.py`, whose test `test_cost_block_publication.py`
+names it only in a docstring, against `test_cell_cost.py`, which imports it.
+
+**Plants on HEAD.** `tests/test_f139_selector_reach.py`'s CL-625 plants were run in an export of HEAD
+01744ddb, with only the new test file added. Both read RED, on the prose-only assertion. The twin and
+the earlier seven read GREEN.
+
+**Break test.**
+- **A settled ruling re-opened:** none. Addendum 1116 governs GATES, and rule 3 is CL-554's own
+  pre-registration.
+- **Small N:** 146 clusters is the whole population, not a sample. The 12 regex-only matches were
+  each read by hand.
+- **Duplication:** `direct` reads the one `Index`, and no second reader is added.
+- **The price:** a test that names a file only in prose, and is broken by a change to that file's
+  CONTENT, is no longer run by the close. Such a test reads the file as text, which is the case
+  `test_select`'s string edges already carry when the name is a string constant. A comment or a
+  docstring is not one.
+
+**Agreement:** the code (the regex adds only prose matches), the rule (CL-554 §2 rule 3, on 9 nightly
+events) and the hand reading agree. They disagree nowhere found.

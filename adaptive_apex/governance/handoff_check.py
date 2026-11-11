@@ -690,16 +690,20 @@ def owned_elsewhere(failed: Iterable[str], own_rows: Iterable[str],
 
 
 # ------------------------------------------------------------- selection
-def select_tests(files: Iterable[str], extra: Iterable[str] = (),
-                 tests_dir: Optional[Path] = None, closure: bool = True) -> List[str]:
-    """The regex over test text, plus (CL-554) the import closure of the cluster's
-    files, `governance/test_select.py`. The regex stays ADDITIVE: the pre-registered
-    replay in `scripts/mc_cl554_suite_time.py` decides whether it may ever go.
-    `closure=False` is the nightly's per-cluster look (`health/assignment_health.py`):
-    it re-reads every open cluster's tests each night, and at the closure's size that
-    pushed the nightly past its budget. The close and the builder owe the closure."""
-    tdir = tests_dir or (REPO / "tests")
-    files = list(files)
+#: F139 / CL-625: CL-554's pre-registered rule 3 read "retire the regex" at test-select-4 (9 nightly events,
+#: none missed; `research/R-F139-selector-reach.md` §9), and every test the regex added beyond the closure,
+#: read by hand on 146 clusters, was a file named in a comment, a docstring or a label. The close selects by
+#: the closure alone; False puts the regex back beside it.
+REGEX_RETIRED = True
+#: CL-625: the nightly's per-cluster look (`closure=False`). "direct" is arm N1 of §9.3, chosen by its
+#: pre-registered rule (budget 2,759 against the regex's 2,777, no direct test lost); "regex" reverts.
+NIGHTLY_ARMS = ("direct", "regex")
+NIGHTLY_ARM = "direct"
+
+
+def _regex_tests(files: List[str], tdir: Path) -> set:
+    """The regex over test text: the selector before CL-554, kept as the fallback when the closure
+    cannot be read, and as the arm a mini tests folder (`tests_dir`) is measured with."""
     pats = []
     for f in files:
         f = f.replace("\\", "/")
@@ -728,15 +732,35 @@ def select_tests(files: Iterable[str], extra: Iterable[str] = (),
                     picked.add(f"tests/{p.name}")
             except OSError:
                 continue
-    picked |= {t for t in extra if t}
-    if closure and tests_dir is None and files:
+    return picked
+
+
+def select_tests(files: Iterable[str], extra: Iterable[str] = (),
+                 tests_dir: Optional[Path] = None, closure: bool = True) -> List[str]:
+    """The tests a cluster's files reach, plus `extra`.
+
+    The close and the builder (`closure=True`): the import closure of
+    `governance/test_select.py` (CL-554). Since CL-625 the regex is RETIRED there by
+    CL-554's own rule 3 (`REGEX_RETIRED`), and is read only when the closure cannot be.
+    The nightly's per-cluster look (`closure=False`, `health/assignment_health.py`) runs
+    what it selects for every open cluster each night, so it takes `NIGHTLY_ARM`: the
+    tests one step from a file (`test_select.direct`), the size of the regex it replaced.
+    A mini `tests_dir` is read by the regex alone, as the gates measure it."""
+    tdir = tests_dir or (REPO / "tests")
+    files = list(files)
+    if tests_dir is None and files and (closure or NIGHTLY_ARM == "direct"):
         try:
             from adaptive_apex.governance import test_select as TS
-            picked |= set(TS.select(files, index=TS.index_for(REPO))["tests"])
+            idx = TS.index_for(REPO)
+            got = set(TS.select(files, index=idx)["tests"]) if closure else set(TS.direct(files, idx))
+            if closure and not REGEX_RETIRED:
+                got |= _regex_tests(files, tdir)
+            return sorted(got | {t for t in extra if t})
         except Exception as exc:                        # noqa: BLE001
-            # the regex's selection stands, and the close says what it lost
-            print(f"  test selection: the closure could not be read ({type(exc).__name__}: {exc})", flush=True)
-    return sorted(picked)
+            # the regex stands in, and the close says what it lost
+            print(f"  test selection: the closure could not be read ({type(exc).__name__}: {exc}); "
+                  f"the regex stands in", flush=True)
+    return sorted(_regex_tests(files, tdir) | {t for t in extra if t})
 
 
 # -------------------------------------------------------------- addenda

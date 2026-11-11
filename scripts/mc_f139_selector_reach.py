@@ -5,6 +5,7 @@ R24: the harness arms and rules H1 to H4 were committed BEFORE any probe or repl
 
     py -3.14 scripts/mc_f139_selector_reach.py            # the gate: invariants, plants, the records on file
     py -3.14 scripts/mc_f139_selector_reach.py --probe    # H1: what a pytest session loads, four configurations
+    py -3.14 scripts/mc_f139_selector_reach.py --nightly  # CL-625 §9.3: the nightly look's arms over every cluster
 
 H1's probe copies `conftest.py`, `adaptive_apex/` and the `tests/` support files into a scratch folder.
 It plants one passing and one failing test and runs pytest there with a plugin that records, at
@@ -18,11 +19,15 @@ INVARIANTS, each on a small repository built here (no live store is read):
   I2 a module only a called function reaches two hops out is not harness (CL-574)
   I3 what conftest and its called modules load is harness (the CL-574 twin)
   I4 a failing node is attributed through a relative import (CL-560's leftover)
+  I5 the close does not select a test that names a changed file only in prose (CL-625)
+  I6 the nightly's look selects one step out, not by prose and not the closure (CL-625)
 PLANTS:
   P1 the subpackage resolver removed (CL-623's fault)   -> I1 RED
   P2 HARNESS_RULE = "static" (CL-574's fault)            -> I2 RED
   P3 the harness reads import-time edges only (H-A1)     -> I3 RED
   P4 attribution through the level-0 reader              -> I4 RED
+  P5 REGEX_RETIRED = False (the regex beside the closure) -> I5 RED
+  P6 NIGHTLY_ARM = "regex"                               -> I6 RED
 """
 from __future__ import annotations
 
@@ -207,6 +212,13 @@ def all_checks(modules_of=None) -> dict:
         P = _promote()
         one = (modules_of or P._modules_of)(r4)
         res["I4_attributed"] = "adaptive_apex/pkg/back.py" in one(P.P.GATE_PREFIX + "scripts/mc_rel.py")
+    # CL-625, on the live tree's own index: a docstring-only mention against an importer
+    from adaptive_apex.governance import handoff_check as HC
+    loop, prose, imp = "scripts/loop_background.py", "tests/test_cost_block_publication.py", "tests/test_cell_cost.py"
+    close = HC.select_tests([loop])
+    night = HC.select_tests([loop], closure=False)
+    res["I5_close_by_reach"] = prose not in close and imp in close
+    res["I6_nightly_direct"] = prose not in night and imp in night and len(night) < len(close)
     return res
 
 
@@ -238,7 +250,38 @@ def plants() -> dict:
         out["P3 import-time only"] = all_checks()
     assert TS.harness is real
     out["P4 level-0 attribution"] = all_checks(modules_of=_old_modules_of)
+    from adaptive_apex.governance import handoff_check as HC
+    with mock.patch.object(HC, "REGEX_RETIRED", False):
+        out["P5 regex beside the closure"] = all_checks()
+    with mock.patch.object(HC, "NIGHTLY_ARM", "regex"):
+        out["P6 nightly by regex"] = all_checks()
     return out
+
+
+# ------------------------------------------------------------- CL-625, the nightly arms (§9.3)
+def nightly_arms(root: Path = REPO) -> dict:
+    """N0 (the regex) against N1 (`test_select.direct`) over every cluster with files."""
+    from adaptive_apex.governance import handoff_check as HC
+    spec = importlib.util.spec_from_file_location("amos_fold_clusters_mc_f139", root / "tools" / "fold_clusters.py")
+    FC = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = FC
+    spec.loader.exec_module(FC)
+    idx = TS.index_for(root)
+    n0 = n1 = 0
+    lost, per = [], []
+    for c in FC.CLUSTERS:
+        files = list(getattr(c, "files", ()) or ())
+        if not files:
+            continue
+        r0 = set(HC._regex_tests(files, root / "tests"))
+        r1 = set(TS.direct(files, idx))
+        reach = set(TS.select(files, index=idx)["tests"])
+        n0, n1 = n0 + len(r0), n1 + len(r1)
+        lost += [[c.key, t] for t in sorted((r0 & reach) - r1) if any(f in idx.graph.get(t, ()) for f in files)]
+        per.append([c.key, len(r0), len(r1)])
+    return {"selector_version": TS.VERSION, "clusters": len(per), "N0_total": n0, "N1_total": n1,
+            "budget_ok": n1 <= n0, "direct_lost": lost, "reach_ok": not lost, "per_cluster": per,
+            "prereg": "research/R-F139-selector-reach.md section 9.3, commit 01744ddb"}
 
 
 # ------------------------------------------------------------- the records
@@ -265,6 +308,15 @@ def read_records() -> list:
             why.append(f"H2: the narrowed harness loses {len(lost)} event(s) the static one hits")
         if (rec.get("shipped_recall") or 0) < 0.95:
             why.append(f"H2: shipped recall {rec.get('shipped_recall')} is below 0.95")
+    nr = sorted(RECORD_DIR.glob(f"nightly_{TS.VERSION}_r*.json"), key=lambda q: int(q.stem.rsplit("_r", 1)[1]))
+    if not nr:
+        why.append("no CL-625 nightly-arm measurement on record for this selector version: run --nightly")
+    else:
+        rec = json.loads(nr[-1].read_text(encoding="utf-8"))
+        from adaptive_apex.governance import handoff_check as HC
+        chosen = "direct" if (rec.get("budget_ok") and rec.get("reach_ok")) else "regex"
+        if chosen != HC.NIGHTLY_ARM:
+            why.append(f"CL-625: the rule picks the nightly arm {chosen!r}, the close ships {HC.NIGHTLY_ARM!r}")
     d = CL554_RECORDS / f"dynamic_{TS.VERSION}.json"
     d0 = CL554_RECORDS / "dynamic_test-select-3.json"
     if not d.is_file():
@@ -281,8 +333,15 @@ def read_records() -> list:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--probe", action="store_true")
+    ap.add_argument("--nightly", action="store_true")
     a = ap.parse_args()
     from adaptive_apex.governance.gate_report import write_record
+    if a.nightly:
+        rec = nightly_arms()
+        k = 1 + max([int(q.stem.rsplit("_r", 1)[1]) for q in RECORD_DIR.glob(f"nightly_{TS.VERSION}_r*.json")] or [0])
+        write_record(json.dumps(rec, indent=1, sort_keys=True) + "\n", RECORD_DIR / f"nightly_{TS.VERSION}_r{k}.json")
+        print({k_: v for k_, v in rec.items() if k_ != "per_cluster"})
+        return 0
     if a.probe:
         rec = probe()
         # one numbered record per run, never overwritten; the newest is read. The unnumbered
@@ -299,7 +358,8 @@ def main() -> int:
     bad = [k for k, v in healthy.items() if not v]
     print(f"F139 selector-reach gate: {len(healthy)} invariant(s), failing: {bad or 'none'}")
     want = {"P1 subpackage resolver removed": "I1_subpackage", "P2 static harness": "I2_not_harness",
-            "P3 import-time only": "I3_harness", "P4 level-0 attribution": "I4_attributed"}
+            "P3 import-time only": "I3_harness", "P4 level-0 attribution": "I4_attributed",
+            "P5 regex beside the closure": "I5_close_by_reach", "P6 nightly by regex": "I6_nightly_direct"}
     unfired = []
     for name, res in plants().items():
         red = [k for k, v in res.items() if not v]
