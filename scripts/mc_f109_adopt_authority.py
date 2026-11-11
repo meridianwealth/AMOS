@@ -42,6 +42,9 @@ INVARIANTS (fixed before the first run):
      other-release, provisional, struck and working-copy rulings (its cost
      measured), and D1's nightly misses every hand edit of the records.
   M4 REAL: as above; the live history's one adopt re-reads AUTHORISED.
+     *Repaired 2026-11-04 (F118) and 2026-11-11 (CL-463, research/R-CL463-f109-pinned-real-arm.md):* the ids are
+     judged on the ledger at REAL_LEDGER_AT, the text they were hand-read on. Ids whose reading moved since are
+     LISTED (`moved_since`) and never scored; a pin the repository cannot show reads UNMEASURED, exit 2.
   M5 the same seed run twice gives the same counts.
 """
 from __future__ import annotations
@@ -356,21 +359,70 @@ def arm_worlds(seed: int, n: int) -> dict:
 REAL_LEDGER_AT = "b05b0862880567e9b6de02abad1315b2ef4dd8b2"
 
 
-def arm_real() -> dict:
-    text = subprocess.run(["git", "-C", str(REPO), "show", f"{REAL_LEDGER_AT}:MILESTONE_LEDGER.md"], capture_output=True,
-                          check=True, env=git_env.scrubbed()).stdout.decode("utf-8", "replace")
+def arm_real(ledger_at: str = REAL_LEDGER_AT) -> dict:
+    """The REAL arm on the text its ids were hand-read on (CL-463, research/R-CL463-f109-pinned-real-arm.md).
+
+    The ids are judged on the ledger at `ledger_at`, never on the live one. What has moved since is LISTED
+    (`moved_since`: each id whose reading on the committed HEAD ledger differs, with both readings) and never
+    scored. A pin the repository cannot show reads UNMEASURED with its reason (the CL-460 shape), never a crash
+    and never GREEN."""
+    shown = subprocess.run(["git", "-C", str(REPO), "show", f"{ledger_at}:MILESTONE_LEDGER.md"], capture_output=True,
+                           env=git_env.scrubbed())
+    if shown.returncode != 0:
+        why = shown.stderr.decode("utf-8", "replace").strip().splitlines()
+        return {"ledger_at": ledger_at, "unmeasured": f"the repository cannot show {ledger_at[:12]}: "
+                                                      + (why[0] if why else f"git exit {shown.returncode}")}
+    text = shown.stdout.decode("utf-8", "replace")
     _b, by_id, _a = AA.ruled_index(text)
     neg = {k: AA.resolve(k, ledger_text=text, release_id="r00000000-0000000", commit="").status for k in NEGATIVES}
     bind = AA.resolve("R-CL244-10", ledger_text=text, release_id="r20261017-556c49d",
                       commit="556c49d72b5084446814bcba7b092ae9798f8400")
-    hist = (LR.release_state(REPO).get("history") or [])
-    first = hist[0] if hist else {}
+    live = LR.live_root(REPO)      # CL-463: the ONE resolver; a worktree's own data/ holds no release state
+    hist = (LR.release_state(live).get("history") or [])
+    if not hist:
+        return {"ledger_at": ledger_at, "unmeasured": f"the live release state under {live} records no adopt, "
+                                                      "so the live history's first act cannot be re-read"}
+    first = hist[0]
     legacy = AA.resolve(RA._token_of(first), ledger_text=text, release_id=first.get("release_id", ""),
-                        commit=first.get("commit", "")) if first else None
-    return {"ruled_ids": len(by_id), "hand_read": HAND_READ_IDS, "negatives": neg,
+                        commit=first.get("commit", ""))
+    head = AA.committed_ledger(REPO)
+    moved = {}
+    if head is not None:
+        now = {k: AA.resolve(k, ledger_text=head, release_id="r00000000-0000000", commit="").status
+               for k in NEGATIVES}
+        now_bind = AA.resolve("R-CL244-10", ledger_text=head, release_id="r20261017-556c49d",
+                              commit="556c49d72b5084446814bcba7b092ae9798f8400").status
+        moved = {k: {"pinned": neg[k], "head": now[k]} for k in NEGATIVES if now[k] != neg[k]}
+        if now_bind != bind.status:
+            moved["R-CL244-10"] = {"pinned": bind.status, "head": now_bind}
+    return {"ledger_at": ledger_at, "ruled_ids": len(by_id), "hand_read": HAND_READ_IDS, "negatives": neg,
             "r_cl244_10": {"status": bind.status, "addendum": bind.addendum, "bound_by": bind.bound_by},
-            "live_first_act": legacy.status if legacy else None,
-            "live_first_act_token": RA._token_of(first) if first else None}
+            "live_first_act": legacy.status, "live_first_act_token": RA._token_of(first),
+            "live_root": str(live), "head_ledger": "read" if head is not None else "unreadable",
+            "moved_since": moved}
+
+
+def m4_holds(real: dict) -> bool:
+    """M4 on the pinned text: the hand-read ids resolve, the negatives do not, R-CL244-10 binds the live adopt.
+    It reads nothing from `moved_since`, which is listed and never scored (CL-463)."""
+    if "unmeasured" in real:
+        return False
+    return (real["ruled_ids"] >= HAND_READ_IDS and all(v != AA.AUTHORISED and v != AA.UNBOUND
+                                                       for v in real["negatives"].values())
+            and real["r_cl244_10"]["status"] == AA.AUTHORISED and real["r_cl244_10"]["addendum"] == 791
+            and real["live_first_act"] == AA.AUTHORISED)
+
+
+def verdict_for(inv, real: dict, *, worlds: int, seeds: int) -> str:
+    """GREEN only when every invariant holds on a MEASURED real arm; a real arm nobody could read is UNMEASURED."""
+    tail = f"({sum(inv.values())} of {len(inv)} invariants; {worlds} worlds over {seeds} seeds)"
+    if "unmeasured" in real:
+        return f"UNMEASURED {tail}: the REAL arm could not be read - {real['unmeasured']}"
+    return ("GREEN " if all(inv.values()) else "RED ") + tail
+
+
+def exit_code(verdict: str) -> int:
+    return 0 if verdict.startswith("GREEN") else 2 if verdict.startswith("UNMEASURED") else 1
 
 
 def run(seeds, worlds):
@@ -399,17 +451,12 @@ def run(seeds, worlds):
         and all(miss(t, f"d1_nightly:{s}") > 0 for s in ("hand_current", "hand_junction", "legacy_edit",
                                                          "chain_rewrite"))
         for t in W.values())
-    inv["M4 real: the hand-read ids resolve, the negatives do not, R-CL244-10 binds the live adopt"] = (
-        real["ruled_ids"] >= HAND_READ_IDS and all(v != AA.AUTHORISED and v != AA.UNBOUND
-                                                   for v in real["negatives"].values())
-        and real["r_cl244_10"]["status"] == AA.AUTHORISED and real["r_cl244_10"]["addendum"] == 791
-        and real["live_first_act"] == AA.AUTHORISED)
+    inv["M4 real: the hand-read ids resolve, the negatives do not, R-CL244-10 binds the live adopt"] = m4_holds(real)
     inv["M5 the same seed twice gives the same counts"] = (again["misses"] == first["misses"]
                                                          and again["per_scenario"] == first["per_scenario"])
     return {"gate": "mc_f109_adopt_authority", "seeds": list(seeds), "worlds_per_seed": worlds,
             "R24": R24, "known_gaps": KNOWN_GAPS, "invariants": inv, "worlds": W, "real": real,
-            "verdict": ("GREEN" if all(inv.values()) else "RED") + f" ({sum(inv.values())} of {len(inv)} invariants; "
-                       f"{sum(t['worlds'] for t in W.values())} worlds over {len(W)} seeds)"}
+            "verdict": verdict_for(inv, real, worlds=sum(t["worlds"] for t in W.values()), seeds=len(W))}
 
 
 def main(argv=None):
@@ -423,7 +470,7 @@ def main(argv=None):
     print(text)
     if a.record:
         print(gate_report.write_record(text, RECORD))
-    return 0 if res["verdict"].startswith("GREEN") else 1
+    return exit_code(res["verdict"])
 
 
 if __name__ == "__main__":
