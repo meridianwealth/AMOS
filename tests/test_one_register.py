@@ -1096,7 +1096,9 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "2f278c882ae8b4fad02704744d0048361ba3e33e"~~   # its pin, struck 2026-11-11 by the F135 / CL-536 fold below
 #: ~~UNFOLDED_CL_BASELINE = 98   # 2026-11-11 by the F135 / CL-536 fold (A8, ledger addendum 1152; left since the pin: CL-536; arrived: CL-660, CL-661) MEASURED with tools/ratchet_pin.py at vault a491389~~   # struck 2026-11-11 by the F91 / CL-639 + CL-640 fold below
 #: ~~UNFOLDED_CL_VAULT = "a491389ac41f7b3cc7f6230cd5ce9bf21951fd79"~~   # its pin, struck 2026-11-11 by the F91 / CL-639 + CL-640 fold below
-UNFOLDED_CL_BASELINE = 96   # 2026-11-11 by the F91 / CL-639 + CL-640 fold (A2, ledger addendum 1153; left since the pin: CL-639, CL-640; arrived: none) MEASURED with tools/ratchet_pin.py at vault e3c81f0
+#: ~~UNFOLDED_CL_BASELINE = 96   # 2026-11-11 by the F91 / CL-639 + CL-640 fold (A2, ledger addendum 1153; left since the pin: CL-639, CL-640; arrived: none) MEASURED with tools/ratchet_pin.py at vault e3c81f0~~
+#: ~~UNFOLDED_CL_VAULT = "e3c81f0807016f01fb02d1e6c478be5c13f7d1b4"~~   # its pin, struck 2026-11-11 by the F160 / CL-658 fold below
+UNFOLDED_CL_BASELINE = 95   # 2026-11-11 by the F160 / CL-658 fold (A10, ledger addendum 1151; left since the pin: CL-658; arrived: none) MEASURED with tools/ratchet_pin.py at vault e3c81f0
 UNFOLDED_CL_VAULT = "e3c81f0807016f01fb02d1e6c478be5c13f7d1b4"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -1603,6 +1605,7 @@ FOLDED_CL_IDS = frozenset({
     "536",    # FOLDED_DONE (no register row) - T2 resolves an unknown order by client id and IBKR orders carry cOID (F135, addendum 1152)
     "639",    # FOLDED_DONE (no register row) - a part ruled to wait on the build's own measurement no longer blocks its claim (F91, addendum 1153)
     "640",    # FOLDED_DONE (no register row) - a claim on a module constant guards it in either spelling (F91, addendum 1153)
+    "658",    # FOLDED_DONE (no register row) - a free session is handed the next approved cluster in --waves order, the tree and the hand in one act (F160, addendum 1151)
     "603",    # FOLDED_DONE (no register row) - citation containment is lexical, so a junctioned artifacts/ file resolves (F146, addendum 1111)
     "594",    # FOLDED_DONE (no register row) - every session branch has an exit through the one worktree tool (F119, addendum 1118)
     "605",    # FOLDED_DONE (no register row) - one gate runs in an estate copy from a session's tree (F119, addendum 1118)

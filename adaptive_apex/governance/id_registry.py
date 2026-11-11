@@ -2443,6 +2443,9 @@ CL_DISPOSITION: dict = {
     # guards it in either spelling (fold_claims.name_key) (f5ee32d6)
     "639": FOLDED_DONE,
     "640": FOLDED_DONE,
+    # F160 (2026-11-11, A10, addendum 1151): CL-658 a free session is handed the next cluster of an approved
+    # batch in --waves order, and the worktree and the hand with its tree are one act (tools/dispatch.py) (2c408339)
+    "658": FOLDED_DONE,
     # F119 (2026-11-11, A1, addendum 1143): CL-643 a name Claude Code generated binds no hand: the start hook
     # declines it and every act written under a session name asks who runs it (14d23e60, a037151a); CL-649
     # the nightly reads Session-Observed against Commit-Session, HC.governance.session_identity (037c56ee)
