@@ -133,9 +133,17 @@ def main() -> None:
     ap.add_argument("--fetched-on", required=True)
     args = ap.parse_args()
 
-    strategies = [json.loads(l) for l in
-                  REG.read_text(encoding="utf-8").splitlines()
-                  if l.strip()]
+    from adaptive_apex.governance import jsonl_rows as _jr  # CL-544: a crash's NUL tail is not a row
+
+    def _store_rows(p):
+        # The old read raised on a missing file; so does this.
+        got = _jr.read_rows(p)
+        if not got.exists:
+            raise FileNotFoundError(2, "No such file or directory", str(p))
+        _jr.tell(got)
+        return list(got.rows)
+
+    strategies = _store_rows(REG)
     # F03 (CL-40's MXNZAR ruling, addendum 665, "void them"): a ruled-void
     # strategy is out of the forward book — `config/void_evidence.yaml`.
     from adaptive_apex.testing.forward_holds import voided as _voided
@@ -156,12 +164,9 @@ def main() -> None:
     # per-process by design; the durable record is the period row.
     ledger = RunningScoreLedger()
     creation_of = {}
-    if PASSES.exists():
-        for line in PASSES.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                _r = json.loads(line)
-                creation_of[_r.get("strategy_id")] = (
-                    _r.get("g2_creation_score"), _r.get("run_on"))
+    for _r in _jr.rows(PASSES):
+        creation_of[_r.get("strategy_id")] = (
+            _r.get("g2_creation_score"), _r.get("run_on"))
     t2_status = load_t2_status(T2_STATUS)
     previous_on = previous_tick_on(LOOP_PROGRESS, before=args.fetched_on,
                                    require=None)
@@ -299,9 +304,7 @@ def main() -> None:
         r = leg_results[-1][1]
         # CL-244, addendum 717 ruling 3: the window starts at its newest restart
         from adaptive_apex.testing.window_restart import windowed as _windowed
-        eq_rows = _windowed(REPO, [json.loads(l) for l in
-                                   STATE.read_text(encoding="utf-8").splitlines()
-                                   if l.strip()])
+        eq_rows = _windowed(REPO, _store_rows(STATE))
         leg_keys = {k for k, _ in leg_results}
         # `L12 CR-FORWARD-EXPOSURE` (2026-10-07, fault CL-08). This fed EVERY
         # state row — a snapshot per loop cycle, ~46 a data day — to

@@ -185,14 +185,12 @@ class HarnessLedger:
         if not os.path.exists(self.path):
             return []
         out: List[CheckReceipt] = []
-        with open(self.path, encoding="utf-8") as fh:
-            for line in fh:
-                line = line.strip()
-                if line:
-                    rec, extras = receipt_from_row(json.loads(line))
-                    for k in extras:
-                        self.unknown_keys[k] = self.unknown_keys.get(k, 0) + 1
-                    out.append(rec)
+        from adaptive_apex.governance import jsonl_rows as _jr
+        for row in _jr.rows(self.path):
+            rec, extras = receipt_from_row(row)
+            for k in extras:
+                self.unknown_keys[k] = self.unknown_keys.get(k, 0) + 1
+            out.append(rec)
         return out
 
     def receipts_for(self, component_no: int) -> List[CheckReceipt]:

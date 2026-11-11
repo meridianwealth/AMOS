@@ -105,22 +105,24 @@ def read_intake(path) -> tuple:
     if not p.exists():
         return ()
     rows = []
-    for i, line in enumerate(p.read_text(encoding="utf-8").splitlines()):
+    from adaptive_apex.governance import jsonl_rows as _jr
+    # per line, so `i` keeps meaning the line's index in the file
+    for i, line in enumerate(p.read_bytes().splitlines()):
         if not line.strip():
             continue
-        row = json.loads(line)
-        missing = set(INTAKE_FIELDS) - set(row)
-        if missing:
-            raise DecayMonitorMisuse(
-                f"intake row {i} is missing {sorted(missing)}. Every field "
-                "appears in every row carrying null where unmeasured; an "
-                "omitted field cannot be told from an unasked question.")
-        if row["kind"] not in ("REAL", "PLACEBO", "PLACEHOLDER"):
-            raise DecayMonitorMisuse(
-                f"intake row {i} has kind {row['kind']!r}. An input that does "
-                "not declare itself REAL or PLACEHOLDER is how synthetic "
-                "data becomes real by sitting still.")
-        rows.append(row)
+        for row in _jr.rows_from_text(line, f"{p} line {i + 1}"):
+            missing = set(INTAKE_FIELDS) - set(row)
+            if missing:
+                raise DecayMonitorMisuse(
+                    f"intake row {i} is missing {sorted(missing)}. Every field "
+                    "appears in every row carrying null where unmeasured; an "
+                    "omitted field cannot be told from an unasked question.")
+            if row["kind"] not in ("REAL", "PLACEBO", "PLACEHOLDER"):
+                raise DecayMonitorMisuse(
+                    f"intake row {i} has kind {row['kind']!r}. An input that does "
+                    "not declare itself REAL or PLACEHOLDER is how synthetic "
+                    "data becomes real by sitting still.")
+            rows.append(row)
     return tuple(rows)
 
 
@@ -140,8 +142,8 @@ def _processed_ids(ledger_path) -> set:
     p = Path(ledger_path)
     if not p.exists():
         return set()
-    return {json.loads(l)["telemetry_id"]
-            for l in p.read_text(encoding="utf-8").splitlines() if l.strip()}
+    from adaptive_apex.governance import jsonl_rows as _jr
+    return {row["telemetry_id"] for row in _jr.rows(p)}
 
 
 def run_monitor(*, intake_path, processed_path, lessons_path,
@@ -208,10 +210,8 @@ def _fold_lessons(lessons_path) -> dict:
     folded: dict = {}
     if not p.exists():
         return folded
-    for line in p.read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        row = json.loads(line)
+    from adaptive_apex.governance import jsonl_rows as _jr
+    for row in _jr.rows(p):
         if row.get("event") == "RESOLUTION":
             base = folded.get(row["lesson_id"])
             if base is not None:

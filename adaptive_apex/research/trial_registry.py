@@ -569,10 +569,8 @@ def read(path) -> tuple:
     if not p.exists():
         return ()
     folded: dict = {}
-    for line in p.read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        row = json.loads(line)
+    from adaptive_apex.governance import jsonl_rows as _jr
+    for row in _jr.rows(p):
         missing = set(RECORD_FIELDS) - set(row)
         if missing:
             raise TrialRegistryMisuse(

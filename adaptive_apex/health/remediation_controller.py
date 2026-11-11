@@ -271,19 +271,15 @@ class ShadowLedger:
         self.entries = {}
         if not os.path.exists(self.path):
             return self
-        with open(self.path, encoding="utf-8") as fh:
-            for line in fh:
-                line = line.strip()
-                if not line:
-                    continue
-                r = json.loads(line)
-                e = self.entries.setdefault(r["entry_key"], ShadowEntry(r["entry_key"]))
-                e.total_scored += 1
-                if r.get("counterfactual_correct"):
-                    e.total_correct += 1
-                e.consecutive_correct = int(r.get("consecutive", 0))
-                e.required = int(r.get("required", EARN_CONSECUTIVE))
-                e.live_authority = False      # v0: never live, whatever a row says
+        from adaptive_apex.governance import jsonl_rows as _jr
+        for r in _jr.rows(self.path):
+            e = self.entries.setdefault(r["entry_key"], ShadowEntry(r["entry_key"]))
+            e.total_scored += 1
+            if r.get("counterfactual_correct"):
+                e.total_correct += 1
+            e.consecutive_correct = int(r.get("consecutive", 0))
+            e.required = int(r.get("required", EARN_CONSECUTIVE))
+            e.live_authority = False      # v0: never live, whatever a row says
         return self
 
     def would_apply(self, fix_class: str, deterministic: bool,

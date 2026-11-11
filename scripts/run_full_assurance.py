@@ -36,13 +36,11 @@ def _maybe_quarterly_kill_drill(run_on: str) -> None:
     import json as _json
     store = os.path.join(_ROOT, "data", "health", "adversarial_runs.jsonl")
     last = None
+    from adaptive_apex.governance import jsonl_rows as _jr  # CL-544: a crash's NUL tail is not a row
     try:
-        with open(store, encoding="utf-8") as fh:
-            for line in fh:
-                if line.strip():
-                    row = _json.loads(line)
-                    if row.get("clazz") == "kill_drill":
-                        last = row.get("run_on")
+        for row in _jr.rows(store):
+            if row.get("clazz") == "kill_drill":
+                last = row.get("run_on")
     except OSError:
         pass
     if last is not None:

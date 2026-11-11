@@ -244,11 +244,10 @@ def _read_state(path, strategy_id) -> Optional[dict]:
     p = pathlib.Path(path)
     latest = None
     if p.exists():
-        for line in p.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                row = json.loads(line)
-                if row["strategy_id"] == strategy_id:
-                    latest = row      # append-only; last snapshot wins
+        from adaptive_apex.governance import jsonl_rows as _jr
+        for row in _jr.rows(p):
+            if row["strategy_id"] == strategy_id:
+                latest = row      # append-only; last snapshot wins
     return latest
 
 

@@ -140,13 +140,11 @@ class EstateStageProber:
         self.registry: Dict[str, List[dict]] = {}
         rpath = os.path.join(root, "data/tester/registry.jsonl")
         if os.path.exists(rpath):
-            with open(rpath, encoding="utf-8") as fh:
-                for line in fh:
-                    if line.strip():
-                        row = json.loads(line)
-                        if row.get("instrument"):
-                            self.registry.setdefault(
-                                row["instrument"], []).append(row)
+            from adaptive_apex.governance import jsonl_rows as _jr
+            for row in _jr.rows(rpath):
+                if row.get("instrument"):
+                    self.registry.setdefault(
+                        row["instrument"], []).append(row)
 
     # -- helpers -----------------------------------------------------------
 

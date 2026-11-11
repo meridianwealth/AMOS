@@ -162,8 +162,8 @@ def _ledger_rows(root: str = HEALTH_DATA_DIR) -> List[dict]:
     path = os.path.join(root, LEDGER_BASENAME)
     if not os.path.exists(path):
         return []
-    with open(path, encoding="utf-8") as fh:
-        return [json.loads(line) for line in fh if line.strip()]
+    from adaptive_apex.governance import jsonl_rows as _jr
+    return _jr.rows(path)
 
 
 def rungs(venue: str, instrument: str, *,

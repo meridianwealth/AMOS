@@ -82,16 +82,16 @@ def measure_table_k(pool_path, state_path, on: str) -> int:
     per_day = {}
     k, basis = 40, "fallback: consumption ledger unreadable -> ruled static 40"
     try:
+        from adaptive_apex.governance import jsonl_rows as _jr  # CL-544: a crash's NUL tail is not a row
         with open(pool_path, encoding="utf-8") as fh:
-            for line in fh:
-                if '"REGISTERED"' not in line:
-                    continue
-                r = _json.loads(line)
-                day = str(r.get("date", ""))[:10]
-                ibs = str(r.get("instrument_bar_size") or "")
-                inst = ibs.split(".", 1)[0].split(" ", 1)[0]
-                if day and inst:
-                    per_day.setdefault(day, set()).add(inst)
+            _reg = _jr.rows_from_lines(
+                (line for line in fh if '"REGISTERED"' in line), str(pool_path))
+        for r in _reg:
+            day = str(r.get("date", ""))[:10]
+            ibs = str(r.get("instrument_bar_size") or "")
+            inst = ibs.split(".", 1)[0].split(" ", 1)[0]
+            if day and inst:
+                per_day.setdefault(day, set()).add(inst)
         window = [len(v) for d, v in sorted(per_day.items())[-7:]]
         if window:
             p75 = sorted(window)[min(len(window) - 1,

@@ -81,11 +81,10 @@ def known_symbols(buckets_path: str = "data/prospecting/screen_buckets.json",
 def queued_symbols(queue_path: str = QUEUE_PATH) -> Set[str]:
     if not os.path.exists(queue_path):
         return set()
+    from adaptive_apex.governance import jsonl_rows as _jr
     out = set()
-    with open(queue_path, encoding="utf-8") as fh:
-        for line in fh:
-            if line.strip():
-                out.add(json.loads(line).get("symbol"))
+    for row in _jr.rows(queue_path):
+        out.add(row.get("symbol"))
     return out
 
 

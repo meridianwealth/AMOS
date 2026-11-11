@@ -360,9 +360,8 @@ def read_shape(path, shape: str) -> tuple:
     if not p.exists():
         return ()
     out = []
-    for line in p.read_text(encoding="utf-8").splitlines():
-        if line.strip():
-            row = json.loads(line)
-            if row.get("shape") == shape:
-                out.append(row)
+    from adaptive_apex.governance import jsonl_rows as _jr
+    for row in _jr.rows(p):
+        if row.get("shape") == shape:
+            out.append(row)
     return tuple(out)

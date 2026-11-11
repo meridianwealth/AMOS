@@ -40,11 +40,8 @@ CACHE = REPO / "data" / "cache"
 
 
 def _jsonl(path) -> list:
-    p = pathlib.Path(path)
-    if not p.exists():
-        return []
-    return [json.loads(l) for l in
-            p.read_text(encoding="utf-8").splitlines() if l.strip()]
+    from adaptive_apex.governance import jsonl_rows as _jr  # CL-544: a crash's NUL tail is not a row
+    return _jr.rows(pathlib.Path(path))
 
 
 def live_score(telemetry_rows, strategy_id: str) -> Optional[float]:

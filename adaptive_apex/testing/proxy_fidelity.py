@@ -181,8 +181,12 @@ def shadow_score(series: Sequence[Tuple[str, float]], *, strategy_id: str,
                           family=family, instrument=instrument,
                           params=params, series=series, cost_side=cost_side,
                           start_after=start_after)
-        rows = [json.loads(l) for l in
-                state.read_text(encoding="utf-8").splitlines() if l.strip()]
+        from adaptive_apex.governance import jsonl_rows as _jr
+        got = _jr.read_rows(state)
+        if not got.exists:             # the old read_text raised here; keep it
+            raise FileNotFoundError(2, "No such file or directory", str(state))
+        _jr.tell(got)
+        rows = list(got.rows)
     rec = running_score_record(rows, strategy_id)
     return {"score": rec.get("score"), "n_points": rec.get("n_points"),
             "se": rec.get("se"), "reason": rec.get("reason"),
@@ -312,10 +316,8 @@ def append_once(path, row: Mapping) -> bool:
            row.get("reason"))
     last = None
     if p.exists():
-        for line in p.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            r = json.loads(line)
+        from adaptive_apex.governance import jsonl_rows as _jr
+        for r in _jr.rows(p):
             if (r.get("strategy_id"), r.get("as_of")) == key:
                 last = r
     if last is not None and (

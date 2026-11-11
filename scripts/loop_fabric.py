@@ -54,12 +54,10 @@ def _ticked(on: str) -> bool:
     """A day is ticked if this loop ran it OR the fabric ledger already
     carries the day's sentinel rows (a hand-run tick counts — the ledger
     is the truth, this loop's progress file is only its own diary)."""
-    if PROGRESS.exists():
-        for line in PROGRESS.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                row = json.loads(line)
-                if row.get("cycle_on") == on and row.get("full_tick"):
-                    return True
+    from adaptive_apex.governance import jsonl_rows as _jr  # CL-544: a crash's NUL tail is not a row
+    for row in _jr.rows(PROGRESS):
+        if row.get("cycle_on") == on and row.get("full_tick"):
+            return True
     ledger = REPO / "data" / "prospecting" / "fabric_ledger.jsonl"
     if ledger.exists():
         needle = f'"{on}-sentinel'

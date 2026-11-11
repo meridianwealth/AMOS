@@ -248,12 +248,10 @@ def analyze_creation_learning(run_on: str, root: str = ".",
     regs = []
     path = _os.path.join(root, "data/trials/kc4_pool.jsonl")
     if _os.path.exists(path):
-        with open(path, encoding="utf-8") as fh:
-            for line in fh:
-                if line.strip():
-                    r = _json.loads(line)
-                    if str(r.get("event", "")).startswith("REGISTERED"):
-                        regs.append(r)
+        from adaptive_apex.governance import jsonl_rows as _jr
+        for r in _jr.rows(path):
+            if str(r.get("event", "")).startswith("REGISTERED"):
+                regs.append(r)
     receipts: List[CheckReceipt] = []
     stats: Dict[str, object] = {}
     if not regs:

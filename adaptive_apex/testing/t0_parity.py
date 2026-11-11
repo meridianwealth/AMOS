@@ -335,8 +335,8 @@ def _read_jsonl(path) -> list:
     p = pathlib.Path(path)
     if not p.exists():
         return []
-    return [json.loads(l) for l in
-            p.read_text(encoding="utf-8").splitlines() if l.strip()]
+    from adaptive_apex.governance import jsonl_rows as _jr
+    return _jr.rows(p)
 
 
 def _append(path, row) -> None:

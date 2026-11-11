@@ -209,13 +209,8 @@ def read(strategy_id: str, root: Optional[pathlib.Path] = None) -> list:
     target = path_for(strategy_id, root)
     if not target.exists():
         return []
-    out = []
-    with open(target, encoding="utf-8") as handle:
-        for line in handle:
-            line = line.strip()
-            if line:
-                out.append(json.loads(line))
-    return out
+    from adaptive_apex.governance import jsonl_rows as _jr
+    return _jr.rows(target)
 
 
 def recorded_ids(root: Optional[pathlib.Path] = None) -> set:

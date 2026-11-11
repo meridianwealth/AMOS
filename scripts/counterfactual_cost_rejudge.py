@@ -90,16 +90,18 @@ def candidate_cells(cost_rt_bps: float, effects):
     fam_to_eff = {}
     for eff, fam in effects:
         fam_to_eff.setdefault(fam, eff)
-    with open(REPO / "data" / "loop_state" / "bg_failures.jsonl", encoding="utf-8") as fh:
-        for line in fh:
-            if not line.strip():
-                continue
-            f = json.loads(line)
-            if not f["instrument"].endswith(".CC"):
-                continue
-            eff = fam_to_eff.get(f["family"])
-            if eff:
-                cells.add((f["instrument"], eff, str(f.get("interval") or "1d")))
+    from adaptive_apex.governance import jsonl_rows as _jr  # CL-544: a crash's NUL tail is not a row
+    _fail_path = REPO / "data" / "loop_state" / "bg_failures.jsonl"
+    _got = _jr.read_rows(_fail_path)
+    if not _got.exists:
+        raise FileNotFoundError(2, "No such file or directory", str(_fail_path))
+    _jr.tell(_got)
+    for f in _got.rows:
+        if not f["instrument"].endswith(".CC"):
+            continue
+        eff = fam_to_eff.get(f["family"])
+        if eff:
+            cells.add((f["instrument"], eff, str(f.get("interval") or "1d")))
     return sorted(cells)
 
 # ----------------------------------------------------------------- worker

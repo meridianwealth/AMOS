@@ -60,7 +60,8 @@ def lanes(root: str = ".") -> List[Dict[str, object]]:
     tel_p = os.path.join(root, "data", "tester", "telemetry.jsonl")
     if not os.path.exists(reg_p):
         return []
-    registry = [json.loads(l) for l in open(reg_p, encoding="utf-8") if l.strip()]
+    from adaptive_apex.governance import jsonl_rows as _jr
+    registry = _jr.rows(reg_p)
     try:
         from adaptive_apex.testing.forward_holds import voided
         void = voided(root)
@@ -69,17 +70,13 @@ def lanes(root: str = ".") -> List[Dict[str, object]]:
     paper: Dict[str, str] = {}
     if os.path.exists(tel_p):
         with open(tel_p, encoding="utf-8", errors="replace") as fh:
-            for line in fh:
-                if '"period"' not in line:
-                    continue
-                try:
-                    r = json.loads(line)
-                except ValueError:
-                    continue
-                if r.get("shape") == "period" and r.get("stage") == "T1":
-                    sid, pe = str(r.get("strategy_id")), str(r.get("period_end") or "")
-                    if pe > paper.get(sid, ""):
-                        paper[sid] = pe
+            period_lines = [line for line in fh if '"period"' in line]
+        for r in _jr.rows_from_lines(
+                period_lines, f"{tel_p} (lines carrying 'period')"):
+            if r.get("shape") == "period" and r.get("stage") == "T1":
+                sid, pe = str(r.get("strategy_id")), str(r.get("period_end") or "")
+                if pe > paper.get(sid, ""):
+                    paper[sid] = pe
     out = []
     for s in registry:
         sid = str(s.get("strategy_id"))

@@ -519,8 +519,8 @@ def main(argv=None) -> int:
     if argv is None:
         argv = sys.argv[1:]
     if "--score" in argv:
-        rows = [json.loads(l) for l in LOG.open(encoding="utf-8")] \
-            if LOG.exists() else []
+        from adaptive_apex.governance import jsonl_rows as _jr  # CL-544
+        rows = _jr.rows(LOG)
         # F33: scored PER DEFINITION, never pooled across two panels; F40:
         # and per ESTIMATOR VERSION within a definition, never pooled across
         # two models. Every pair present on the log is scored, plus the

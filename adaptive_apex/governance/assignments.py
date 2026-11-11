@@ -134,12 +134,8 @@ def handoffs_path(root=None) -> Path:
 def _rows(path: Path) -> List[dict]:
     if not path.exists():
         return []
-    out = []
-    for line in path.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if line:
-            out.append(json.loads(line))
-    return out
+    from adaptive_apex.governance import jsonl_rows as _jr
+    return _jr.rows(path)
 
 
 @dataclass

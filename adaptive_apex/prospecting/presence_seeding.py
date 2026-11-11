@@ -61,10 +61,8 @@ def recut_from_bg_progress(path, *, recut_on: str) -> Tuple[PresenceRecord, ...]
     snapshot = "sha256:" + hashlib.sha256(raw).hexdigest()[:16]
 
     counts: dict = {}
-    for line in raw.decode("utf-8").splitlines():
-        if not line.strip():
-            continue
-        row = json.loads(line)
+    from adaptive_apex.governance import jsonl_rows as _jr
+    for row in _jr.rows_from_text(raw, str(p)):
         cell = row.get("cell", "")
         outcome = row.get("outcome", "")
         parts = cell.split("|")
@@ -131,12 +129,10 @@ def legacy_field_inventory(backtests_dir) -> Mapping[str, int]:
     legacy post-test rows WITHOUT reading their values. If only performance
     quantities exist, the pre-registration rules the tier unrecuttable and
     the finding is this inventory."""
+    from adaptive_apex.governance import jsonl_rows as _jr
     fields: dict = {}
     for path in sorted(Path(backtests_dir).glob("*/post_test.jsonl")):
-        for line in path.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            row = json.loads(line)
+        for row in _jr.rows(path):
             for key in (row.get("measured") or {}):
                 fields[key] = fields.get(key, 0) + 1
     return fields

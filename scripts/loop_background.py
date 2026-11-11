@@ -1680,11 +1680,10 @@ def needs_reask(prior_ask_dates, series_dates, floor):
 
 
 def progress_done():
+    from adaptive_apex.governance import jsonl_rows as _jr  # CL-544: a crash's NUL tail is not a row
     done = set()
-    if PROGRESS.exists():
-        for line in PROGRESS.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                done.add(json.loads(line)["cell"])
+    for row in _jr.rows(PROGRESS):
+        done.add(row["cell"])
     return done
 
 

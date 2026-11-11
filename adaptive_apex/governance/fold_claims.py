@@ -236,13 +236,8 @@ class State:
 def load(path: str) -> List[dict]:
     if not os.path.exists(path):
         return []
-    rows = []
-    with open(path, encoding="utf-8") as fh:
-        for line in fh:
-            line = line.strip()
-            if line:
-                rows.append(json.loads(line))
-    return rows
+    from adaptive_apex.governance import jsonl_rows as _jr
+    return _jr.rows(path)
 
 
 def fold(rows: List[dict]) -> State:

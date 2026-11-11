@@ -33,75 +33,17 @@ from __future__ import annotations
 
 import json
 import os
-from dataclasses import dataclass
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, Optional, Tuple
 
 from .checkers.grounded import RecordView
 
 
-@dataclass(frozen=True)
-class Unreadable:
-    """One line of a row store that is not a row."""
-    line: int          #: 1-based line number in the file as read
-    kind: str          #: NUL, TORN_TAIL or UNPARSABLE
-
-    def __str__(self) -> str:
-        return f"line {self.line} {self.kind}"
-
-
-@dataclass(frozen=True)
-class RowRead:
-    """Every row that parsed, and every line that did not, by name."""
-    path: str
-    exists: bool
-    rows: Tuple[dict, ...]
-    unreadable: Tuple[Unreadable, ...]
-
-    def describe(self, limit: int = 3) -> str:
-        """`path: n unreadable row(s) (line 4 NUL, ...)`, or '' if none."""
-        if not self.unreadable:
-            return ""
-        shown = ", ".join(map(str, self.unreadable[:limit]))
-        more = f", +{len(self.unreadable) - limit} more" if len(self.unreadable) > limit else ""
-        return f"{self.path}: {len(self.unreadable)} unreadable row(s) ({shown}{more})"
-
-
-def _scan(path: str) -> Tuple[List[dict], List[Unreadable]]:
-    rows: List[dict] = []
-    bad: List[Unreadable] = []
-    with open(path, "rb") as fh:
-        for lineno, raw in enumerate(fh, 1):
-            body = raw.strip()
-            if not body:
-                continue
-            if body.startswith(b"\x00") or not body.strip(b"\x00"):
-                bad.append(Unreadable(lineno, "NUL"))
-                continue
-            try:
-                obj = json.loads(body)
-            except ValueError:            # JSONDecodeError and UnicodeDecodeError
-                bad.append(Unreadable(
-                    lineno, "TORN_TAIL" if not raw.endswith(b"\n") else "UNPARSABLE"))
-                continue
-            if isinstance(obj, dict):
-                rows.append(obj)
-            else:
-                bad.append(Unreadable(lineno, "UNPARSABLE"))
-    return rows, bad
-
-
-def read_rows(path: str) -> RowRead:
-    """Read a JSON-lines store without ever raising on its content.
-
-    A torn final line is read once more before it is reported: an appender
-    may be mid-write. An unreadable file (OSError) is still raised: that is
-    not a line of the store, and the caller's step guard names it."""
-    if not os.path.exists(path):
-        return RowRead(path, False, (), ())
-    rows, bad = _scan(path)
-    if bad and bad[-1].kind == "TORN_TAIL":
-        rows, bad = _scan(path)
-    return RowRead(path, True, tuple(rows), tuple(bad))
+# CL-544 (F98, 2026-11-11): ONE reader of a row store, shared with the
+# standing loops. It splits a line on NUL runs, so a row a restarted loop
+# appended straight after a hard stop's NUL tail is kept, not dropped with the
+# NULs. Same names, same fields, same kinds as the CL-556 reader it replaces.
+from adaptive_apex.governance.jsonl_rows import (  # noqa: E402,F401
+    RowRead, Unreadable, read_rows)
 
 
 class StoreResolver:

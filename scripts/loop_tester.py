@@ -144,27 +144,18 @@ def _progress(row: dict) -> None:
 
 
 def _registry_ids() -> set:
-    if not REGISTRY.exists():
-        return set()
-    return {json.loads(l)["strategy_id"]
-            for l in REGISTRY.read_text(encoding="utf-8").splitlines()
-            if l.strip()}
+    from adaptive_apex.governance import jsonl_rows as _jr  # CL-544: a crash's NUL tail is not a row
+    return {r["strategy_id"] for r in _jr.rows(REGISTRY)}
 
 
 def _registry_keys() -> set:
-    if not REGISTRY.exists():
-        return set()
-    return {(json.loads(l).get("family"), json.loads(l).get("instrument"))
-            for l in REGISTRY.read_text(encoding="utf-8").splitlines()
-            if l.strip()}
+    from adaptive_apex.governance import jsonl_rows as _jr  # CL-544: a crash's NUL tail is not a row
+    return {(r.get("family"), r.get("instrument")) for r in _jr.rows(REGISTRY)}
 
 
 def _settled_park_ids() -> set:
-    if not SETTLED_PARKS.exists():
-        return set()
-    return {json.loads(l)["strategy_id"]
-            for l in SETTLED_PARKS.read_text(encoding="utf-8").splitlines()
-            if l.strip()}
+    from adaptive_apex.governance import jsonl_rows as _jr  # CL-544: a crash's NUL tail is not a row
+    return {r["strategy_id"] for r in _jr.rows(SETTLED_PARKS)}
 
 
 def _settle_park(sid: str, on: str, why: str) -> None:
@@ -184,11 +175,9 @@ def intake_sweep(on: str) -> dict:
     known = _registry_ids()
     keys = _registry_keys()
     settled = _settled_park_ids()
+    from adaptive_apex.governance import jsonl_rows as _jr  # CL-544: a crash's NUL tail is not a row
     if PASSES.exists():
-        for line in PASSES.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            row = json.loads(line)
+        for row in _jr.rows(PASSES):
             sid = row.get("strategy_id")
             if not sid or sid in known:
                 continue

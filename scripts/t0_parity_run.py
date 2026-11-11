@@ -49,9 +49,12 @@ def main() -> None:
     ap.add_argument("--fetched-on", required=True)
     args = ap.parse_args()
 
-    strategies = [json.loads(l) for l in
-                  REG.read_text(encoding="utf-8").splitlines()
-                  if l.strip()]
+    from adaptive_apex.governance import jsonl_rows as _jr  # CL-544: a crash's NUL tail is not a row
+    _got = _jr.read_rows(REG)
+    if not _got.exists:
+        raise FileNotFoundError(2, "No such file or directory", str(REG))
+    _jr.tell(_got)
+    strategies = list(_got.rows)
     # F03 (CL-40's MXNZAR ruling, addendum 665, "void them"): a ruled-void
     # strategy is out of the forward book — `config/void_evidence.yaml`.
     from adaptive_apex.testing.forward_holds import voided as _voided

@@ -216,8 +216,8 @@ def append_rows(rows: Sequence[dict], root: str = HEALTH_DATA_DIR) -> str:
 def _rows(path: str) -> List[dict]:
     if not os.path.exists(path):
         return []
-    with open(path, encoding="utf-8") as fh:
-        return [json.loads(l) for l in fh if l.strip()]
+    from adaptive_apex.governance import jsonl_rows as _jr
+    return _jr.rows(path)
 
 
 def latest_measurements(root: str = HEALTH_DATA_DIR) -> List[dict]:

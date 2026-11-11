@@ -274,13 +274,9 @@ class FindingStore:
         if not os.path.exists(self.path):
             return []
         out: List[Finding] = []
-        with open(self.path, encoding="utf-8") as fh:
-            for line in fh:
-                line = line.strip()
-                if not line:
-                    continue
-                raw = json.loads(line)
-                loc = raw.pop("locator", None)
-                out.append(Finding(
-                    locator=Locator(**loc) if loc else None, **raw))
+        from adaptive_apex.governance import jsonl_rows as _jr
+        for raw in _jr.rows(self.path):
+            loc = raw.pop("locator", None)
+            out.append(Finding(
+                locator=Locator(**loc) if loc else None, **raw))
         return out

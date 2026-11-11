@@ -42,8 +42,8 @@ def _append_jsonl(path: str, row: Dict[str, object]) -> None:
 def _read_jsonl(path: str) -> List[Dict[str, object]]:
     if not os.path.exists(path):
         return []
-    with io.open(path, encoding="utf-8") as f:
-        return [json.loads(line) for line in f]
+    from adaptive_apex.governance import jsonl_rows as _jr
+    return _jr.rows(path)
 
 
 # --------------------------------------------------------------------------

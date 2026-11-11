@@ -101,12 +101,11 @@ class TTCLedger:
     def records(self) -> List[TTCRecord]:
         if not os.path.exists(self.path):
             return []
+        from adaptive_apex.governance import jsonl_rows as _jr
         out = []
-        with io.open(self.path, encoding="utf-8") as f:
-            for line in f:
-                raw = json.loads(line)
-                raw.pop("run_on", None)
-                out.append(TTCRecord(**raw))
+        for raw in _jr.rows(self.path):
+            raw.pop("run_on", None)
+            out.append(TTCRecord(**raw))
         return out
 
 
@@ -200,8 +199,8 @@ class CalibrationLedger:
     def rows(self) -> List[Dict[str, object]]:
         if not os.path.exists(self.path):
             return []
-        with io.open(self.path, encoding="utf-8") as f:
-            return [json.loads(line) for line in f]
+        from adaptive_apex.governance import jsonl_rows as _jr
+        return _jr.rows(self.path)
 
     def open_predictions(self) -> List[str]:
         """Registered but never scored — the honesty surface."""

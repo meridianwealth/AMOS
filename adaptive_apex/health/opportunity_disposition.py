@@ -89,8 +89,8 @@ def _read_rows(path: str) -> List[dict]:
     p = Path(path)
     if not p.is_file():
         return []
-    return [json.loads(line) for line in
-            p.read_text(encoding="utf-8").splitlines() if line.strip()]
+    from adaptive_apex.governance import jsonl_rows as _jr
+    return _jr.rows(p)
 
 
 def nights(rows: Iterable[dict]) -> Dict[str, List[dict]]:

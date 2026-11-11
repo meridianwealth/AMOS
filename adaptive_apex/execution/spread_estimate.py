@@ -973,7 +973,10 @@ def quote_rth_window_summary(records: Iterable[dict], *, symbol: str,
 
 
 def quote_rth_summary_from_jsonl(path: str, **kw) -> QuoteSpreadSummary:
-    import json
-    with open(path, encoding="utf-8") as fh:
-        rows = [json.loads(l) for l in fh if l.strip()]
+    from adaptive_apex.governance import jsonl_rows as _jr
+    got = _jr.read_rows(path)
+    if not got.exists:                 # the old open() raised here; keep it
+        raise FileNotFoundError(2, "No such file or directory", path)
+    _jr.tell(got)
+    rows = list(got.rows)
     return quote_rth_summary(rows, **kw)

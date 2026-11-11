@@ -258,22 +258,25 @@ class LineageRecorder:
         rows: List[Tuple[int, dict]] = []
         dropped: Set[int] = set()
         self.void_problems, self.voided = [], 0
+        from adaptive_apex.governance import jsonl_rows as _jr
         for n, line in enumerate(raw, 1):
             if not line.strip():
                 continue
-            row = json.loads(line.decode("utf-8"))
-            v = row.get(self.VOID_KEY) if isinstance(row, dict) else None
-            if v is None:
-                rows.append((n, row))
-                continue
-            ranges = list(v.get("lines") or [])
-            if not ranges or self._digest(raw, ranges) != v.get("sha256"):
-                self.void_problems.append(
-                    f"void at line {n} ({v.get('rule')!r}) does not verify: "
-                    "its lines changed or lie outside the ledger; NOT applied")
-                continue
-            for r in ranges:
-                dropped.update(range(int(r[0]), int(r[1]) + 1))
+            # a line keeps its number n (the void ranges and _digest count
+            # raw lines); a NUL run inside it splits into its row pieces
+            for row in _jr.rows_from_text(line, f"{self.path} line {n}"):
+                v = row.get(self.VOID_KEY)
+                if v is None:
+                    rows.append((n, row))
+                    continue
+                ranges = list(v.get("lines") or [])
+                if not ranges or self._digest(raw, ranges) != v.get("sha256"):
+                    self.void_problems.append(
+                        f"void at line {n} ({v.get('rule')!r}) does not verify: "
+                        "its lines changed or lie outside the ledger; NOT applied")
+                    continue
+                for r in ranges:
+                    dropped.update(range(int(r[0]), int(r[1]) + 1))
         out = [LineageEvent(**r) for n, r in rows if n not in dropped]
         self.voided = sum(1 for n, _ in rows if n in dropped)
         return out

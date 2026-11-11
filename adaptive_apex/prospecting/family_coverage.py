@@ -51,10 +51,8 @@ def coverage_matrix(bg_progress_path, *, bucket_of: Mapping[str, str]
         raise CoverageMisuse(f"{p}: no cell ledger — a matrix from "
                              "nothing claims coverage of nothing")
     out: dict = {}
-    for line in p.read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        row = json.loads(line)
+    from adaptive_apex.governance import jsonl_rows as _jr
+    for row in _jr.rows(p):
         cell = row.get("cell", "")
         outcome = row.get("outcome", "")
         parts = cell.split("|")

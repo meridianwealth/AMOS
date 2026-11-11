@@ -353,9 +353,9 @@ def admit(registry_path, strategy: VerifiedStrategy) -> bool:
     p = pathlib.Path(registry_path)
     existing = set()
     if p.exists():
-        for line in p.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                existing.add(json.loads(line)["strategy_id"])
+        from adaptive_apex.governance import jsonl_rows as _jr
+        for row in _jr.rows(p):
+            existing.add(row["strategy_id"])
     if strategy.strategy_id in existing:
         return False
     p.parent.mkdir(parents=True, exist_ok=True)

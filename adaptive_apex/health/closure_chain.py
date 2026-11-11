@@ -139,13 +139,8 @@ class ChainMisuse(Exception):
 def _rows(path: str) -> List[dict]:
     if not os.path.exists(path):
         return []
-    out = []
-    with open(path, encoding="utf-8") as fh:
-        for line in fh:
-            line = line.strip()
-            if line:
-                out.append(json.loads(line))
-    return out
+    from adaptive_apex.governance import jsonl_rows as _jr
+    return _jr.rows(path)
 
 
 def _append(path: str, row: dict) -> None:

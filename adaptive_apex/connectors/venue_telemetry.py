@@ -321,10 +321,9 @@ def hold_unattributed(path, fills: Sequence[VenueFill], *,
     p = Path(path)
     seen = set()
     if p.exists():
-        for line in p.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                row = json.loads(line)
-                seen.add((row["venue"], row["fill_id"]))
+        from adaptive_apex.governance import jsonl_rows as _jr
+        for row in _jr.rows(p):
+            seen.add((row["venue"], row["fill_id"]))
     written = 0
     p.parent.mkdir(parents=True, exist_ok=True)
     with p.open("a", encoding="utf-8") as fh:
