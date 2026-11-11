@@ -2451,6 +2451,9 @@ CL_DISPOSITION: dict = {
     # F135 (2026-11-11, A8, addendum 1152): CL-536 T2 asks the venue by client id about every order whose
     # existence is unknown, books what it holds and lifts the hold on what is absent; IBKR orders carry cOID (7b9af242)
     "536": FOLDED_DONE,
+    # F156 (2026-11-11, A8, addendum 1161): CL-652 a forex or commodity approval names the ruling that covers
+    # that instrument, and the standing register is corrected with no bucket moved (21292434)
+    "652": FOLDED_DONE,
     # F91 (2026-11-11, A2, addendum 1153): CL-639 a row ruled in part whose open part waits on the build's own
     # measurement no longer blocks that build's claim (claim_readiness); CL-640 a claim on a module constant
     # guards it in either spelling (fold_claims.name_key) (f5ee32d6)

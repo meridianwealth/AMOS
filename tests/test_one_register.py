@@ -1110,8 +1110,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "4a215ca9ab1f6dfe214b7f888f39e99864d35c18"~~   # its pin, struck 2026-11-11 by the F142 / CL-622 + CL-662 fold below
 #: ~~UNFOLDED_CL_BASELINE = 87~~   # 2026-11-11 by the F142 / CL-622 + CL-662 fold (A3, ledger addendum 1158; left since the pin: CL-622, CL-662; arrived: CL-662, CL-663) MEASURED with tools/ratchet_pin.py at vault d018edf
 #: ~~UNFOLDED_CL_VAULT = "d018edf4b87c9b2c28cc9fa76ffc7c85f7a233bc"~~   # its pin, struck 2026-11-11 by the F109 / CL-463 fold below
-UNFOLDED_CL_BASELINE = 87   # 2026-11-11 by the F109 / CL-463 + CL-665 fold (A4, ledger addendum 1160; left since the pin: CL-463, CL-665; arrived: CL-664, CL-665) MEASURED with tools/ratchet_pin.py at vault d29bbc3
-UNFOLDED_CL_VAULT = "d29bbc38ba35e20bb02809210fba3a117e28f16c"
+#: ~~UNFOLDED_CL_BASELINE = 87   # 2026-11-11 by the F109 / CL-463 + CL-665 fold (A4, ledger addendum 1160; left since the pin: CL-463, CL-665; arrived: CL-664, CL-665) MEASURED with tools/ratchet_pin.py at vault d29bbc3~~   # struck 2026-11-11 by the F156 / CL-652 fold below
+#: ~~UNFOLDED_CL_VAULT = "d29bbc38ba35e20bb02809210fba3a117e28f16c"~~   # its pin, struck 2026-11-11 by the F156 / CL-652 fold below
+UNFOLDED_CL_BASELINE = 86   # 2026-11-11 by the F156 / CL-652 fold (A8, ledger addendum 1161; left since the pin: CL-652; arrived: none) MEASURED with tools/ratchet_pin.py at vault fc92bb3
+UNFOLDED_CL_VAULT = "fc92bb348c02e5708356abfacf1393b9e764d878"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1615,6 +1617,7 @@ FOLDED_CL_IDS = frozenset({
     "649",    # FOLDED_DONE (no register row) - the nightly reads Session-Observed against Commit-Session (F119, addendum 1143)
     "653",    # FOLDED_DONE (no register row) - a serial-only test is run serially by every runner that keeps it out of its pool (F157, ~~addendum 1148~~ addendum 1150)
     "536",    # FOLDED_DONE (no register row) - T2 resolves an unknown order by client id and IBKR orders carry cOID (F135, addendum 1152)
+    "652",    # FOLDED_DONE (no register row) - a forex or commodity approval names the ruling that covers it (F156, addendum 1161)
     "639",    # FOLDED_DONE (no register row) - a part ruled to wait on the build's own measurement no longer blocks its claim (F91, addendum 1153)
     "640",    # FOLDED_DONE (no register row) - a claim on a module constant guards it in either spelling (F91, addendum 1153)
     "658",    # FOLDED_DONE (no register row) - a free session is handed the next approved cluster in --waves order, the tree and the hand in one act (F160, addendum 1151)

@@ -98603,3 +98603,67 @@ LEFTOVERS:
 - LIMIT — a resolver regression that shows only on text written after the pin is invisible to the real arm, and the WORLDS arm and HC.release.authority carry it
 
 FILES. `scripts/mc_f109_adopt_authority.py`, `tests/test_cl463_f109_pinned_real.py`, `research/R-CL463-f109-pinned-real-arm.md`, `artifacts/mc_f109_adopt_authority/cl463_mutants_2026-11-11.json`, `artifacts/mc_f109_adopt_authority/cl463_before_wtA4_2026-11-11.json`, `artifacts/mc_f109_adopt_authority/cl463_after_wtA4_2026-11-11.json`, `adaptive_apex/health/benchmark.py`, `tools/fold_clusters.py`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `MILESTONE_LEDGER.md` (this addendum). Build 39491a58. Vault: CL-463 Status cell FIXED at c64c0e3d. CL-665 was logged through the door with its Status cell FIXED and landed at d29bbc38, behind A2's CL-664 (vault 4836df1). CL-664's repo door lines (FAULT_CLASS and the F161 cluster) were carried by A4 for A2 at 7e96c3bf, because A2's tree could not sync. The fold commits with this addendum: CL_DISPOSITION for 463 and 665 onto L85 CR-ADOPT-AUTHORITY, FOLDED_CL_IDS gaining both, and the unfolded ratchet repinned 87 to 87 at vault d29bbc3, MEASURED with tools/ratchet_pin.py (left since the pin d018edf: CL-463, CL-665; arrived: CL-664, CL-665).
+
+## Addendum 1161 — F156-DISCOVERED-BASIS-MISATTRIBUTED: CL-652 FIXED — a forex or commodity approval names the ruling that covers THAT instrument (ratified at addenda 136-137 only for the 23 they named, catalogue discovery 231 under 229, or delegated admission 229), and the standing register is corrected in place with no bucket moved; R-CL652-1 and R-CL652-2 provisional (session A8, worktree wt-A8; 2026-11-11)
+
+**Handed.** Hussain pasted "Take cluster F156-DISCOVERED-BASIS-MISATTRIBUTED" at A8's terminal on 2026-11-11, with the standing brief and addendum 411's build method. amos-assistant recorded the hand to A8, tree wt-A8, row CL-652. A5 found the row in the F133 build (addendum 1138).
+
+**The defect, with its file and quote (R4).** `adaptive_apex/prospecting/screening_gate.py` `hand_ruled_screener` at 6ccff80d stamped every PASS *"hand-ruled screening (addenda 136-137, ratified): {note}"*. `scripts/run_prospecting.py` `main` fed it notes built *"for s in _merged.get(cls, [])"*, which is the hand file and the discovered file merged. Measured on `data/prospecting/screen_buckets.json` (1,279 verdicts, read 2026-11-11): 151 APPROVED rows carried that prefix for an instrument addenda 136-137 never named:
+- 55 current-quarter discovered rows (51 forex, 4 watchlist metals);
+- 22 hand-file rows admitted at addendum 230 (18 forex, 4 metals);
+- 74 expired September rows of an earlier discovery pass.
+
+The row named the first group. The other two share the mechanism and are folded here (R3: build the gap). Why: a stale docstring ("the twenty ... RATIFIED") and an unbuilt intent. Addendum 229 asks *"Admissions executed under this ruling carry 'delegated admission (addendum 229)' in their basis"*, and the screener never did.
+
+**R4 (a), recorded as a finding.**
+- Addendum 137 names PSLV, SPPP and GLTR as PASS, while their hand-file notes say they entered the file by delegated admission 229 (addendum 230). Both are true, of the verdict and of the membership.
+- The screening register holds the ten forex `kind: ratification` rows but no row for GLD, SLV or the four spot series that 136-137 named. So the register alone cannot own "named at 136-137". Reading it at the tick would have mislabelled six ratified instruments.
+
+**The gap (R3).** Missing: a basis derived per instrument from the record that produced the approval, and a correction of the standing rows. In its absence:
+- every forex and commodity PASS read as ratified;
+- an APPROVED row is served from cache until its window closes, so even a fixed screener would have left the false text standing until 2026-12-31.
+
+The approvals themselves are correct. Addendum 229 delegates admission with the screens deciding, and addendum 137's class rules decide each one. AAOIFI SS 1 makes spot-currency permissibility a class rule; it was read as the source arguing the other way.
+
+**What was built** (commit 21292434).
+- `adaptive_apex/prospecting/screening_gate.py`:
+  - `RATIFIED_136_137`, the 23 instruments the two addenda named (10 forex, 4 spot metals, 9 trade instruments). It is a frozen copy of a past act, held against the ledger's text and the register's ten ratification rows by test.
+  - `hand_ruled_screener` keeps the ratified basis verbatim for those 23. It names "catalogue discovery (addendum 231) under delegated admission (addendum 229) and the class rule of addendum 137", with the discovered entry's own note, for a symbol passed in `discovered`. Any other PASS reads "delegated admission (addendum 229)", so a caller passing notes alone can no longer stamp a ratification.
+  - `universe_screener` builds the screener from the two universe files, hand senior.
+  - `rebase_misattributed` rewrites each misattributed APPROVED row's basis. It keeps bucket, `screened_on` and `valid_until` and quotes the prior basis. An instrument in neither file today keeps its approval to its own expiry, its basis saying the note's source was not re-read; withdrawal remains F133's act.
+- `scripts/run_prospecting.py` `main` wires both, after F133's withdrawal and before the gate.
+
+**What it does that the check does not require.** It corrects the standing register now, not at the quarter's end. It carries each discovered entry's own provenance (currency set and snapshot; issuer documents). It labels the hand file's addendum-230 admissions as delegated. It makes the old call shape safe by default.
+
+**Measured on our stores** (derived from data; a copy of the live register with both live universe files, read only):
+- 0 of 1,279 rows moved a bucket, a screening date or a window;
+- 151 bases were corrected: 55 discovered, 22 delegated, 74 expired;
+- afterwards the ratified prefix stands on exactly the 23;
+- a second pass corrects nothing;
+- a fresh screen of all 100 universe forex and commodity symbols is APPROVED as before.
+
+**Research** (`research/R-CL652-screen-basis.md`). Graded:
+- A, Buneman, Khanna & Tan 2001 (why- versus where-provenance).
+- A, W3C PROV-DM / PROV-N 2013 (attribution and derivation are separate relations).
+- A, IFSB-10 2009 (a Shariah compliance review checks operations against the pronouncements on record).
+- A, arguing the other way: AAOIFI Shari'ah Standard No. 1 (a class rule; the label does not decide permissibility). Reconciled: it makes the approvals right, not the record's claim of who ruled.
+
+No B or C source was needed, and no figure or threshold moves, so no simulation is owed (step 13). The seven-item break test is in §8 of the note; nothing breaks.
+
+**Tests.**
+- `tests/test_cl652_screen_basis.py`, 12 new. The plant is RED on 6ccff80d on the fault itself, and its twin is green on both sides.
+- Closure set (`tools/suite_time.py` select over the two changed modules), run in wt-A8:
+  - before, on 6ccff80d: 6707 collected, 6704 passed, 1 failed, 2 skipped;
+  - after: 6719 collected (the 12 new), 6716 passed, the SAME 1 failed, 2 skipped, with no new red. The one failure is `test_health_nightly_smoke.py::test_the_real_nightly_runs_clean_in_an_estate_copy`, a subprocess timeout under the machine's load, and `tools/known_failures.py` lists nothing.
+- Landed after syncing over A7's `measure_table_k` commit 87bb1072. Re-applied cleanly, and the cluster's three test files passed 29 of 29 on the synced tree.
+- `tests/test_one_register.py` and `tests/test_id_registry.py` after the fold: 37 collected, 37 passed.
+
+RULINGS: none owed. R-CL652-1 SELF-RESOLVED, PROVISIONAL (in force, awaiting presentation; sent to amos-assistant). The question: correct the standing approvals' basis in place, or let them stand to their windows. (a) In place, keeping bucket, screening date and window and quoting the prior text. Recommended: the register stops stating a false ratification now, not on 2027-01-01. (b) Leave the 77 current-quarter rows false until 2026-12-31. Break test: 0 of 1,279 decision fields moved, the second pass is a no-op, the store round-trips. R-CL652-2 SELF-RESOLVED, PROVISIONAL. PSLV, SPPP and GLTR read ratified because the screen basis follows the verdict addendum 137 named, while their hand-file notes stay as written. (a) As built, recommended. (b) Read them as delegated, which understates a ratification the ledger records.
+
+LEFTOVERS:
+- FIXED CL-652 — a forex or commodity approval names the ruling that covers that instrument, and the standing register is corrected with no bucket moved
+- LIMIT — a ratification after addendum 137 is not read by this route: its instruments read as delegated until a named set and its test are added, which understates and never overstates
+- LIMIT — the fail-closed PENDING basis still reads "commodity/forex admissions are ruling acts, never defaults", which addendum 229 has made stale. It is text on a PENDING row only and moves nothing, and it is left as written
+- LIMIT — the fix reaches the standing loops only from the release that carries 21292434 (the CL-244 release model)
+
+FILES: `adaptive_apex/prospecting/screening_gate.py`, `scripts/run_prospecting.py`, `tests/test_cl652_screen_basis.py`, `research/R-CL652-screen-basis.md`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `MILESTONE_LEDGER.md` (this addendum). Build commit 21292434; vault cell fc92bb3. The fold (CL_DISPOSITION "652" FOLDED_DONE, FOLDED_CL_IDS gains it, the unfolded ratchet repinned 87 to 86, MEASURED with tools/ratchet_pin.py at vault fc92bb3; left since the pin: CL-652; arrived: none) lands with this addendum.
