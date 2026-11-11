@@ -98716,8 +98716,14 @@ LEFTOVERS: which model the close's blind read runs on, if any, R-CL619-1 (a blan
 LEFTOVERS: requalify the blind reader on a fixed block of the first 100 forward reads of one exact model, looked at once, R-CL619-2 — `RULING CL-616`
 LEFTOVERS: the SZZ hand-check spot-check of 8 ids (seed 616) has no result yet, and the reviewer's qualification spend of about USD 61 waits on it — `RULING CL-616`
 LEFTOVERS: the eight roles named and not defined are presented one by one as each is defined — `RULING CL-616`
-LEFTOVERS: a reader's pack is the row's redacted today cell, which the building session often wrote, so a model reading text from its own family is not excluded — LIMIT
-LEFTOVERS: a read graded against a wrong fix records a right reader as FAIL until the row is re-fixed — LIMIT
+
+~~LEFTOVERS: a reader's pack is the row's redacted today cell, which the building session often wrote, so a model reading text from its own family is not excluded — LIMIT~~
+~~LEFTOVERS: a read graded against a wrong fix records a right reader as FAIL until the row is re-fixed — LIMIT~~
+
+*Dated correction, 2026-11-11, same hour (session A1): the two struck lines above carried LIMIT as a bare trailing word, which the close's LEFTOVERS reader does not take as a tag; re-spelled below in its trailing form, the claims unchanged.*
+
+LEFTOVERS: a reader's pack is the row's redacted today cell, which the building session often wrote — `LIMIT — a model reading text from its own family is not excluded`
+LEFTOVERS: a read graded against a wrong fix records a right reader as FAIL — `LIMIT — the label holds until the row is re-fixed`
 
 RULINGS: R-CL619-1 and R-CL619-2 raised to Hussain through amos-assistant under CL-616, with their options, recommendations and break test (`research/R-CL619-close-blind-read.md` sections 8, 9 and 11). CL-616's SZZ spot-check and reviewer spend were already his, and are routed again. No provisional was self-resolved: the build ships the blank bracket.
 FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (the fold, 3b317039); adaptive_apex/governance/blind_close.py; adaptive_apex/governance/blind_read_runner.py; tools/blind_read.py; tools/close_queue.py; scripts/run_role_replay.py; scripts/mc_cl619_close_blind_read.py; tests/test_cl619_close_blind_read.py; research/R-CL619-close-blind-read.md; artifacts/cl619_close_blind_read (mc_619.json, mc_6190.json); vault 96375c83 (CL-619 and CL-630 Status).
