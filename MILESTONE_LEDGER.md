@@ -98470,3 +98470,49 @@ LEFTOVERS:
 - CL-661 — the presample re-judge driver leaves one scratch folder in the system temp folder per run (542 measured), logged OPEN to F22-HARNESS-HYGIENE, owned by prod-7a, outside this build's diff
 - LIMIT — PEP 578's edge stays open: a write made in C with no audit event, or by a non-Python child, is seen by neither the fence nor the guard; the f70 run is pure Python and its one child is on the read-only list, so nothing here exercises it
 - LIMIT — no fix_loop verbs were run for CL-566: it is a fault row, not a health work order, and the proof is the plants, the twin and the gate above
+
+## Addendum 1159 — F98-IN-PLACE-STORE-WRITES: CL-544 FIXED — a hard stop's NUL tail no longer stops a standing loop's reader. One crash-tolerant reader is shared by every loop, and a census keeps it so. The census caught a new loop's reader on the day that loop landed (session A7, worktree wt-A7; 2026-11-11)
+
+**Handed.** Hussain pasted the F98 brief at A7's terminal on 2026-11-11. amos-assistant recorded the hand to A7, tree wt-A7, row CL-544 (prod-49, the prior holder, held no claims). The number is 1159 because A5's 1157 and A3's 1158 are cited by landed commits (18a23105, cb4d2add) but not yet in the ledger.
+
+**The gap (R3).** A hard machine stop leaves NUL bytes where a store's last appended rows were. NTFS zero-fills from the valid data length to the end of the file after a crash (OSR 2015). Pillai et al., OSDI 2014, call this a size-atomicity violation. Every standing-loop reader that parsed each line raised `JSONDecodeError` at the first NUL, so after the stops of 2026-11-04 and 2026-11-05 the creation loop crash-looped at startup until a person cut the store (addendum 1069; about 22 hours the second time). The write census's own limits named a single append as "not power-loss-safe". Nobody had built the READ half. The census measured **56 per-line `json.loads` sites in 41 files across `LOOPS`, none guarded**, against the 3 the row names. CL-556's reader (A4, addendum 1141) covered the nightly only, and it dropped a whole line starting with NULs: the row a restarted loop appends straight onto the NUL run goes with it.
+
+**The build (0ed2d5ce, 87bb1072).**
+- `adaptive_apex/governance/jsonl_rows.py` reads a store as a crash leaves it. It splits each line on NUL runs, which is safe because RFC 8259 §7 means JSON text never holds a raw NUL, so the glued row is KEPT. Crash residue (a NUL run, the fragment it cut, a torn last line) is read past and named once on stderr. A whole newline-ended line of non-JSON still RAISES from `rows()` (`UnparsableRow`, a JSONDecodeError), as `json.loads` did. RFC 9413's intolerance is already ruled here by CL-50's broken-pool rule, which reads it as RAISED. `read_rows` never raises. `record_resolvers.read_rows` now IS this reader.
+- `adaptive_apex/governance/store_read_census.py` reaches every per-line `json.loads` that any member of `LOOPS` reaches (`store_write_census.loop_reach`, the one walker). Each site is GUARDED or DECLARED with its reason. A declaration that has gone stale fails.
+- 53 store reads in 38 files moved to the reader. Four parses were declared not to read a store: three vendor HTTP pages in `market_data.py` and one in-memory parse in `benchmark.py`.
+- **Found by running the census on sync:** `scripts/loop_bars.py` `one_pass`, in A6's bar loop, which landed earlier the same day, read its registry unguarded. Migrated in 0ed2d5ce.
+
+What the mechanism does that the check does not require: it keeps the glued row, covers every loop and not just the three named readers, names every loss, and refuses the next unguarded reader by name.
+
+**Evidence.**
+- Gate `scripts/mc_cl544_nul_tail_readers.py`, run through the shipped reader over real files. It reads GREEN on 1,200 worlds (seeds 20261111, 544, 98) and 1,600 (fresh seed 20261111111). There are six damage models: none, NUL at a row boundary (the measured case, 7 of 7 kept tails), NUL from mid-row, an interior run, a torn tail, and a garbled line. Each is followed by 0 to 3 appends.
+- All five plants read RED:
+  - `--plant-raise`: I1 in 1,005 worlds.
+  - `--plant-drop-line` (CL-556's first form): I3 and I4 in 246 worlds each.
+  - `--plant-cut` (the manual cut): I4 426, I3 351.
+  - `--plant-scan`: I2 162. This is the "recover more" design, which finds an object at every brace. It FABRICATES rows and is dropped.
+  - `--plant-lenient`: I6 328, garbage skipped in silence.
+- The records are under `artifacts/cl544_nul_tail_readers/`.
+- Plants and twins: `tests/test_cl544_nul_tail_readers.py` (16 tests). The KC4 pool and `progress_done` plants raised the live error, `Expecting value: line 1 column 1 (char 0)`, on the pre-fold code, and read every row after it.
+- Research and measurement: `research/R-CL544-nul-tail-readers.md`.
+
+**Found by running.** The first form tolerated every unreadable line, and `tests/test_cl50_convention_circuit.py` `test_a_broken_pool_is_a_raised_row_and_is_retried` failed on it. That produced the residue-versus-garbage split above, simulated as I6.
+
+**THE TEST FILES EDITED.** None edited, one new: `tests/test_cl544_nul_tail_readers.py`, 16 collected.
+
+SUITE.
+- **Before:** the full suite was started at the shared tree's HEAD 4d43b2d4 and gave no report I can cite. `tools/known_failures.py` declares none.
+- **After:** the closure set (`tools/suite_time.py select --paths`, test-select-4, 673 of 807 files for the 45 changed paths) gave 10,816 collected, 10,786 passed, 26 skipped, 2 failed, 2 errors. The two failures are `test_r24_proposal_legs` (the 26 older notes; this note conforms) and `test_health_nightly_smoke` (the 840 s timeout, CL-597). The two errors are git object-database permission and index failures inside temp repositories (`test_repo_watch`, `test_release_model`), the environmental reds of addendum 1144.
+- **Subagent runs during the migration:** 3,101 collected, 3,079 passed; and 2,323 collected, 2,309 passed (the one failure there was the CL-50 finding above).
+- **One window to record:** 0ed2d5ce landed the reader and the census pin without the 39 migrated files, because the route took only the created files. HEAD's census test read red until 87bb1072 landed them, about a minute later.
+
+RULINGS: one self-resolved provisional, IN FORCE, AWAITING PRESENTATION — **R-CL544-1**: a standing loop reads past a hard stop's crash residue, names it on stderr and nightly, and keeps working. Before, it stopped until a person cut the store. The cut itself stays a person's act (a HALT class: rewriting an append-only store), and standing leave to cut was NOT taken; this writes nothing. Recommendation: adopt. Break test: the research note's seven items. The rows the residue destroyed are lost identically under the cut Hussain approved twice; a re-run cell is counted in the KC4 pool; no settled ruling is re-opened. Sent to amos-assistant.
+
+LEFTOVERS:
+- `scripts/t2_live_run.py`'s three store reads (`_jsonl_rows`, two in main) — PENDING — declared in `DECLARED_SITES` while A6 holds the file; A6 releases it after its F153 landing, and A7 swaps them and deletes the two entries in one commit
+- a torn non-NUL fragment glued by a later append is one UNPARSABLE line and still stops a strict reader — LIMIT — needs a killed multi-call append, which the write census keeps out of the loops; counted by the gate (`torn_glue_losses`)
+- the residue stays in the store and `row_integrity` names it nightly until a person cuts it — LIMIT — the cut is a HALT class and is not taken
+- five module-level `import json` left unused by the function-level migration (`account_fee_state`, `forward_lane`, `opportunity_disposition`, `family_coverage`, `presence_seeding`) — LIMIT — removing them edits outside the claimed functions; harmless
+
+FILES. `adaptive_apex/governance/jsonl_rows.py`, `adaptive_apex/governance/store_read_census.py`, `adaptive_apex/health/record_resolvers.py`, the 37 migrated reader files listed in 87bb1072, `scripts/loop_bars.py`, `scripts/mc_cl544_nul_tail_readers.py`, `tests/test_cl544_nul_tail_readers.py`, `research/R-CL544-nul-tail-readers.md`, `artifacts/cl544_nul_tail_readers/mc_cl544_2026-11-11.json`, `artifacts/cl544_nul_tail_readers/mc_cl544_2026-11-11_fresh.json`, `MILESTONE_LEDGER.md` (this addendum). Build commits 0ed2d5ce and 87bb1072.
