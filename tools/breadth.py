@@ -96,11 +96,19 @@ def _plan():
     return tv.load(REPO)
 
 
-def cmd_coverage(_a) -> int:
+def paused_as_of(as_of: str) -> dict:
+    """The families the hunt pauses on data day `as_of`, with the hunt's reason (CL-662), read from the pause's one
+    owner through `rule_programme.hunt_holds` (the pause only: the theme map and the admission book read EFFECTS,
+    not the programme's wiring). Never the clock: the day is passed in."""
+    from adaptive_apex.research import rule_programme as rp
+    return rp.hunt_holds(rp.load(REPO), as_of, root=REPO, wiring=False)
+
+
+def cmd_coverage(a) -> int:
     perm = tc.permissions_from(REPO)
-    cov = tc.coverage(perm, _effects(), _plan(), tc.parked_families(REPO))
+    cov = tc.coverage(perm, _effects(), _plan(), tc.parked_families(REPO), paused=paused_as_of(a.as_of))
     print(f"THEME COVERAGE ({tc.COVERAGE_VERSION}, vocabulary "
-          f"{tc.sfm.THEME_VOCABULARY_VERSION})")
+          f"{tc.sfm.THEME_VOCABULARY_VERSION}; hunt pause read as of {a.as_of})")
     print(f"  permitted instruments {sorted(perm.instruments)}; signed "
           f"{list(perm.signed_classes)}; gate refuses {list(perm.gate_prohibited)}")
     print(f"  data held {sorted(perm.data)}; cross-section "
@@ -169,15 +177,18 @@ def _reference_streams(families, before=None, through=None, source=None):
     return out
 
 
-def _hunted_book():
+def _hunted_book(paused=None):
+    """EFFECTS the theme plan runs, less any family the hunt pauses (CL-662) when `paused` is given. R5's yearly
+    record (`measure_record`) calls it with no pause, so its population stays exactly as ruled (addendum 533 R5;
+    route (a), 2026-11-11): a paused family leaving the record could read as a never-fall FALL."""
     plan = _plan()
-    return [f for f in _effects() if plan.allowed(f).allowed]
+    return [f for f in _effects() if plan.allowed(f).allowed and f not in (paused or {})]
 
 
 def cmd_admit(a) -> int:
     from adaptive_apex.research import trial_registry as tr
     fam = a.family
-    book = [f for f in _hunted_book() if f != fam]
+    book = [f for f in _hunted_book(paused=paused_as_of(a.as_of)) if f != fam]
     deltas, notes = [], {}
     for label, (st, um) in _reference_streams(book + [fam]).items():
         if fam not in st:
@@ -378,10 +389,14 @@ def cmd_record(a) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("coverage")
+    p = sub.add_parser("coverage")
+    p.add_argument("--as-of", default=_dt.date.today().isoformat(),
+                   help="the data day the hunt pause is read for (default today, read here and passed in)")
     sub.add_parser("check")
     p = sub.add_parser("admit")
     p.add_argument("family")
+    p.add_argument("--as-of", default=_dt.date.today().isoformat(),
+                   help="the data day the hunt pause is read for; a paused family leaves the reference book")
     p = sub.add_parser("record")
     p.add_argument("--as-of", required=True)
     p.add_argument("--write", action="store_true")

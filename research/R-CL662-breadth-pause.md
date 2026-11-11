@@ -84,3 +84,43 @@ the pause: I4 RED), `state_blind` (a paused-only theme reads REACHABLE_NO_FAMILY
 GREEN on I2. Seeds 20261111 and 662; fresh, the run day. 400 worlds a seed.
 
 **Decision rule.** Adopt only if every invariant is GREEN on both seeds and every plant RED on its invariant.
+
+## 8. Result (2026-11-11, after the pre-registration was committed at fedf5b7b)
+
+Measured on this tree, `scripts/mc_cl662_breadth_pause.py`, records under `artifacts/mc_cl662_breadth_pause/`:
+GREEN 6 of 6 on seeds 20261111 (digest e1aaa6c11d1f) and 662 (af11d09d3696); the fresh seed is the run day,
+20261111. Plants: `run_paused` RED on I1 (1,266 counter-examples) and I5, and on I3 by its vacuity guard (no
+paused-only theme left to read); `record_paused` RED on I4; `state_blind` RED on I3 (184). Twin `no_pause` GREEN.
+`tests/test_cl662_breadth_pause.py` 7 collected, 7 passed (six failed at HEAD fedf5b7b, the R5 twin passed);
+with `tests/test_f13_breadth_and_theme.py`, 45 passed. `tools/breadth.py coverage` now prints momentum's runs
+without nr7_close and *"paused ['nr7_close']"*. R5's record book is unchanged and still carries nr7_close.
+
+## 9. Break test, before adopting
+
+- **Reused holdout, hindsight labels, uncounted trials.** None: no return is read and no look is taken.
+- **Small N per cell.** Identities, not statistics; one counter-example refuses.
+- **Cost differences.** None.
+- **A settled ruling it re-opens.** R5's record population is left exactly as ruled (route (a)), pinned by I4 and
+  a test. R2's breadth door keeps its rule and bar; its reference book loses a family the hunt does not take,
+  which is today without effect, because the scope-bound nr7_close was never replayed there.
+- **An existing module it duplicates.** The pause is read through `rule_programme.hunt_holds`, the CL-622 owner;
+  `theme_coverage` gains a bucket and no second reading of the pause.
+- **What broke.** The first sketch passed the pause into `_hunted_book` everywhere, which would have moved R5's
+  record. The default stays unpaused, and only the theme map and the admission door pass it.
+
+## 10. Reconciliation: code, vault, research
+
+The code read no pause on these readers; the vault rules the pause (R-CL614-1) and R5's record (addendum 533 R5);
+the research says an untaken bet adds no breadth. Reconciled: the two readers that describe or admit read the
+pause, and the ruled record stays as it was.
+
+## 11. The three legs
+
+**Agreement:** the research (an untaken bet adds no breadth), the measurement (nr7_close paused and listed as
+run) and the code's own `parked` docstring, which has no place for a pause, agree on the theme map and the
+admission book. They DISAGREE on R5's record, where breadth theory would drop the family and the ruled
+never-fall record would then read a FALL; the record is left as ruled, and Hussain is told the question exists.
+
+## 12. Rulings
+
+None asked. Route (a), amos-assistant 2026-11-11: R5's record keeps its ruled population, the status quo.

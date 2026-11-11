@@ -1,0 +1,40 @@
+{
+ "digest": "af11d09d3696",
+ "ok": {
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": true,
+  "I5": true,
+  "I6": true
+ },
+ "result": {
+  "I1": {
+   "counter_examples": 0,
+   "worlds": 400
+  },
+  "I2": {
+   "differing": 0,
+   "worlds": 400
+  },
+  "I3": {
+   "counter_examples": 0,
+   "paused_only_themes": 199
+  },
+  "I4": {
+   "book_equals_head": true,
+   "nr7_close_in_record_book": true,
+   "record_calls_unpaused_book": true
+  },
+  "I5": {
+   "momentum_paused": [
+    "nr7_close"
+   ],
+   "paused_2026_11_06": [],
+   "paused_2026_11_11": [
+    "nr7_close"
+   ]
+  }
+ },
+ "verdict": "GREEN"
+}

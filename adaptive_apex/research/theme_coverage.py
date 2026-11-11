@@ -111,6 +111,9 @@ UNREACHABLE = "UNREACHABLE"
 REACHABLE_NO_FAMILY = "REACHABLE_NO_FAMILY"
 LIVE = "LIVE"
 LIVE_PARKED = "LIVE_PARKED"
+#: CL-662: every family the plan runs on this theme is paused by the hunt (`rule_library.PAUSED`, read through
+#: `rule_programme.hunt_holds`). Not LIVE: a paused family takes no bet.
+LIVE_PAUSED = "LIVE_PAUSED"
 UNMEASURED = "UNMEASURED"
 
 
@@ -401,6 +404,8 @@ class ThemeCoverage:
     vocabulary_act_owed: bool
     existence: str
     long_leg: Mapping[str, str]
+    #: (family, why) for each family the plan runs here that the hunt pauses on the day asked (CL-662).
+    families_paused: Tuple[Tuple[str, str], ...] = ()
 
     def as_dict(self) -> dict:
         return {"theme": self.theme, "in_vocabulary": self.in_vocabulary,
@@ -411,14 +416,19 @@ class ThemeCoverage:
                 "families_withheld": list(self.families_withheld),
                 "families_parked": list(self.families_parked),
                 "vocabulary_act_owed": self.vocabulary_act_owed,
-                "existence": self.existence, "long_leg": dict(self.long_leg)}
+                "existence": self.existence, "long_leg": dict(self.long_leg),
+                "families_paused": [{"family": f, "why": w} for f, w in self.families_paused]}
 
 
 def coverage(perm: Permissions, hunted_families: Sequence[str], plan=None,
-             parked: Iterable[str] = ()) -> Dict[str, ThemeCoverage]:
+             parked: Iterable[str] = (),
+             paused: Optional[Mapping[str, str]] = None) -> Dict[str, ThemeCoverage]:
     """The map, per vocabulary name. `plan` is a `theme_variants.ThemePlan`
     (None = every hunted family runs); `parked` names families whose every
-    cell is parked on its data."""
+    cell is parked on its data; `paused` (CL-662) maps a family the hunt
+    pauses on the day asked to the hunt's reason, as
+    `rule_programme.hunt_holds` reads it. A paused family is listed in
+    `families_paused` and is neither live nor parked; None reads as before."""
     names = tuple(sfm.THEMES) + tuple(sfm.OUT_OF_MANDATE_THEMES)
     missing = [t for t in names if t not in THEME_REQUIREMENTS]
     if missing:
@@ -426,6 +436,7 @@ def coverage(perm: Permissions, hunted_families: Sequence[str], plan=None,
             f"no requirements recorded for {missing}: every vocabulary name "
             f"({sfm.THEME_VOCABULARY_VERSION}) carries its requirements here")
     parked = set(parked)
+    paused = dict(paused or {})
     out: Dict[str, ThemeCoverage] = {}
     for theme in names:
         req = THEME_REQUIREMENTS[theme]
@@ -433,6 +444,8 @@ def coverage(perm: Permissions, hunted_families: Sequence[str], plan=None,
         reach = tuple(n for n, b in blocked.items() if not b)
         fams = [f for f in hunted_families if sfm.FAMILY_THEME.get(f) == theme]
         run = [f for f in fams if plan is None or plan.allowed(f).allowed]
+        paused_here = tuple((f, str(paused[f])) for f in run if f in paused)
+        run = [f for f in run if f not in paused]
         live = tuple(f for f in run if f not in parked)
         held = tuple(f for f in run if f in parked)
         withheld = tuple(f for f in fams if f not in run)
@@ -445,6 +458,8 @@ def coverage(perm: Permissions, hunted_families: Sequence[str], plan=None,
             state = LIVE
         elif held:
             state = LIVE_PARKED
+        elif paused_here:
+            state = LIVE_PAUSED
         else:
             state = REACHABLE_NO_FAMILY
         out[theme] = ThemeCoverage(
@@ -455,7 +470,8 @@ def coverage(perm: Permissions, hunted_families: Sequence[str], plan=None,
             families_parked=held,
             vocabulary_act_owed=(not in_vocab and bool(reach)),
             existence=req.existence,
-            long_leg={r.name: r.long_leg for r in req.routes})
+            long_leg={r.name: r.long_leg for r in req.routes},
+            families_paused=paused_here)
     return out
 
 
@@ -489,10 +505,12 @@ def summary_lines(cov: Mapping[str, ThemeCoverage]) -> Tuple[str, ...]:
     lines = []
     for theme, c in cov.items():
         tail = ""
-        if c.families_live or c.families_parked:
+        if c.families_live or c.families_parked or c.families_paused:
             tail = f" runs {list(c.families_live)}"
             if c.families_parked:
                 tail += f" parked {list(c.families_parked)}"
+            if c.families_paused:
+                tail += f" paused {[f for f, _w in c.families_paused]}"
         if c.vocabulary_act_owed:
             tail += (f" — a VOCABULARY ACT IS OWED: route(s) "
                      f"{list(c.reachable_routes)} within today's permissions")
