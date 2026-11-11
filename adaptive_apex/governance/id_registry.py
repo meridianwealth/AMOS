@@ -2400,6 +2400,9 @@ CL_DISPOSITION: dict = {
     # CL-647 its budget cut counts the clause notice before the text is said to fit (commit d89358cd)
     "646": FOLDED_DONE,
     "647": FOLDED_DONE,
+    # F35 (2026-11-11, A8, addendum 1140): CL-638 the record route closes the open part of a partly ruled row
+    # with the addendum's newest whole ruling that closes in its own words (commit b905c605)
+    "638": FOLDED_DONE,
     # F133 (2026-11-11, A5, addendum 1138): CL-527 catalogue admission reads the holdings ROW (a security
     # identifier's own check digit) and the venue listing for a US spelling, and withdraws the approvals it
     # refuses; CL-528 a pair whose base equals its quote is refused (2d6c033c; R-CL527-1..3, R-CL528-1 RATIFIED)

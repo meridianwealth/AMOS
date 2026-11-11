@@ -1073,8 +1073,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "ab718e906460cbb442734d87628966192c70af3e"~~   # its pin, struck 2026-11-11 by the F154 / CL-646 + CL-647 fold below
 #: ~~UNFOLDED_CL_BASELINE = 108   # 2026-11-11 by the F154 / CL-646 + CL-647 fold (A6, ledger addendum 1137; left since the pin: CL-646, and CL-647 logged and folded inside the window; arrived: CL-648, CL-649, CL-650, CL-651, CL-652, CL-653) MEASURED with tools/ratchet_pin.py at vault 6354542~~
 #: ~~UNFOLDED_CL_VAULT = "63545421f97788d6daa33fc2be0ec426353e2672"~~   # its pin, struck 2026-11-11 by the F133 / CL-527, CL-528 fold below
-UNFOLDED_CL_BASELINE = 106   # 2026-11-11 by the F133 / CL-527, CL-528 fold (A5, ledger addendum 1138; left since the pin: CL-527, CL-528; arrived: none) MEASURED with tools/ratchet_pin.py at vault 6354542
-UNFOLDED_CL_VAULT = "63545421f97788d6daa33fc2be0ec426353e2672"
+#: ~~UNFOLDED_CL_BASELINE = 106   # 2026-11-11 by the F133 / CL-527, CL-528 fold (A5, ledger addendum 1138; left since the pin: CL-527, CL-528; arrived: none) MEASURED with tools/ratchet_pin.py at vault 6354542~~
+#: ~~UNFOLDED_CL_VAULT = "63545421f97788d6daa33fc2be0ec426353e2672"~~   # its pin, struck 2026-11-11 by the F35 / CL-638 fold below
+UNFOLDED_CL_BASELINE = 105   # 2026-11-11 by the F35 / CL-638 fold (A8, ledger addendum 1140; left since the pin: CL-638; arrived: none) MEASURED with tools/ratchet_pin.py at vault 32102cd
+UNFOLDED_CL_VAULT = "32102cde9bcb18ea587a90bcaf477e798dca732a"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1560,6 +1562,7 @@ FOLDED_CL_IDS = frozenset({
     "634",    # FOLDED_DONE (no register row) - the six read-only allow rules ruled in addendum 1133 are written (F151, addendum 1135)
     "646",    # FOLDED_DONE (no register row) - the start hook tells a session the method skill and the ask route of addendum 1134 (F154, addendum 1137)
     "647",    # FOLDED_DONE (no register row) - the start hook counts its clause notice before the text is said to fit (F154, addendum 1137)
+    "638",    # FOLDED_DONE (no register row) - the record route closes the open part of a partly ruled row with the addendum's newest closing ruling (F35, addendum 1140)
     "527",    # FOLDED_DONE (no register row) - catalogue admission reads the holdings row and the venue listing (F133, addendum 1138)
     "528",    # FOLDED_DONE (no register row) - a forex pair whose base equals its quote is refused (F133, addendum 1138)
     "603",    # FOLDED_DONE (no register row) - citation containment is lexical, so a junctioned artifacts/ file resolves (F146, addendum 1111)
