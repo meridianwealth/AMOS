@@ -1055,7 +1055,7 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "f3a06ba2eec47b9542655e970afa651343c877de"~~   # its pin, struck 2026-11-10 by the F148 / CL-615 fold below
 #: ~~UNFOLDED_CL_BASELINE = 94~~   # 2026-11-10 by the F148 / CL-615 fold (prod-6c, ledger addendum 1121; left since the pin: CL-615; arrived: CL-623) MEASURED with tools/ratchet_pin.py at vault 9d1e02d
 #: ~~UNFOLDED_CL_VAULT = "9d1e02d8bb8b8d037bd29ef17a522a00614d0098"~~   # its pin, struck 2026-11-10 by the F150 / CL-620 + CL-621 fold below
-#: ~~UNFOLDED_CL_BASELINE = 92   # 2026-11-10 by the F150 / CL-620 + CL-621 fold (prod-db, ledger addendum 1123; left since the pin: CL-620, CL-621; arrived: none) MEASURED with tools/ratchet_pin.py at vault 9397ba7~~
+#: ~~UNFOLDED_CL_BASELINE = 92   # 2026-11-10 by the F150 / CL-620 + CL-621 fold (prod-db, ledger addendum 1136; left since the pin: CL-620, CL-621; arrived: none) MEASURED with tools/ratchet_pin.py at vault 9397ba7~~
 #: ~~UNFOLDED_CL_VAULT = "9397ba75366c2b39e743a9a92b967dae3c5e5bec"~~   # its pin, struck 2026-11-10 by the F139 hand #2 fold below
 #: ~~UNFOLDED_CL_BASELINE = 91~~   # 2026-11-10 by the F139 hand #2 fold (prod-0d, ledger addendum 1126; left since the pin: CL-560, CL-574, CL-623; arrived: CL-624, CL-625) MEASURED with tools/ratchet_pin.py at vault 93156ba
 #: ~~UNFOLDED_CL_VAULT = "93156ba3903dfde0ca599047d85f81409807a451"~~   # its pin, struck 2026-11-11 by the F140 / CL-628 fold below
@@ -1065,8 +1065,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "a96cbc0f4f0329d6ae446e4c2cacbdd80610d835"~~   # its pin, struck 2026-11-11 by the F131 / CL-568 + CL-578 fold below
 #: ~~UNFOLDED_CL_BASELINE = 97   # 2026-11-11 by the F131 / CL-568 + CL-578 fold (prod-a1, F131 closing addendum; left since the pin: CL-568, CL-578; arrived: CL-630, CL-631, CL-632, CL-633, CL-634, CL-635) MEASURED with tools/ratchet_pin.py at vault 874fc2c~~
 #: ~~UNFOLDED_CL_VAULT = "874fc2cce588739b546650b2c27d1c65d8262c3a"~~   # its pin, struck 2026-11-11 by the F152 / CL-635 fold below
-UNFOLDED_CL_BASELINE = 98   # 2026-11-11 by the F152 / CL-635 fold (A6, ledger addendum 1132; left since the pin: CL-635; arrived: CL-636, CL-637) MEASURED with tools/ratchet_pin.py at vault 28e6845
-UNFOLDED_CL_VAULT = "28e6845084322cf8e08172f5aa1cde766aa67137"
+#: ~~UNFOLDED_CL_BASELINE = 98   # 2026-11-11 by the F152 / CL-635 fold (A6, ledger addendum 1132; left since the pin: CL-635; arrived: CL-636, CL-637) MEASURED with tools/ratchet_pin.py at vault 28e6845~~
+#: ~~UNFOLDED_CL_VAULT = "28e6845084322cf8e08172f5aa1cde766aa67137"~~   # its pin, struck 2026-11-11 by the F150 / CL-624 fold below
+UNFOLDED_CL_BASELINE = 105   # 2026-11-11 by the F150 / CL-624 fold (prod-db, ledger addendum 1136; left since the pin: CL-624; arrived: CL-638, CL-639, CL-640, CL-641, CL-642, CL-643, CL-644, CL-645) MEASURED with tools/ratchet_pin.py at vault 83ccdca
+UNFOLDED_CL_VAULT = "83ccdca786ff1d034c863c660aba511a31443014"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1544,8 +1546,9 @@ FOLDED_CL_IDS = frozenset({
     "635",    # FOLDED_DONE (no register row) - the build method is a pointer skill that reads addendum 411 and FIX_DRILL's order at invocation (F152, addendum 1132)
     "568",    # FOLDED_DONE (no register row) - a bound over a one-hour bar by at most 60 s scores at the next close, R-CL568-1 (F131, addendum 1093)
     "578",    # FOLDED_DONE (no register row) - the intraday gate carries its declared state and reads GREEN in a clean copy (F131, addendum 1097)
-    "620",    # FOLDED_DONE (no register row) - the write-before-read trap refused at the tool call (F150, addendum 1123)
-    "621",    # FOLDED_DONE (no register row) - the ledger and registers copied per change, a loss pages (F150, addendum 1123)
+    "620",    # FOLDED_DONE (no register row) - the write-before-read trap refused at the tool call (F150, addendum 1136)
+    "621",    # FOLDED_DONE (no register row) - the ledger and registers copied per change, a loss pages (F150, addendum 1136)
+    "624",    # FOLDED_DONE (no register row) - the Write and Edit trap handlers judge a .py file outside the project too (F150, addendum 1136)
     "603",    # FOLDED_DONE (no register row) - citation containment is lexical, so a junctioned artifacts/ file resolves (F146, addendum 1111)
     "594",    # FOLDED_DONE (no register row) - every session branch has an exit through the one worktree tool (F119, addendum 1118)
     "605",    # FOLDED_DONE (no register row) - one gate runs in an estate copy from a session's tree (F119, addendum 1118)

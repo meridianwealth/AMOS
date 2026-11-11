@@ -97510,3 +97510,27 @@ LEFTOVERS: an idle assistant session is not re-armed between a 12-hour arm's end
 
 RULINGS: Hussain at A7's terminal: "do it" (the two hook entries) and "yes" (the six allow rules of addendum 1133, which ruled CL-634); none self-resolved but R-F151-1 (provisional): `ARM_DEADLINE_S` 12 h less two minutes and `HEARTBEAT_FROM` 2026-11-12, both chosen a priori and stated.
 FILES: repo 43ce8638 (the build), 5bdc73e4 (the allow rules), c415e0e7 (CL-636 and CL-637 door lines); vault 28e68450 (their rows); adaptive_apex/governance/hook_liveness.py; tools/hooks/pre_tool_use.py; tools/hooks/close_rearm.py; tools/close_queue.py; tools/agent_law.py; .claude/settings.json; .gitignore; scripts/mc_f151_hook_upkeep.py; tests/test_hook_liveness.py; tests/test_stop_hook_rearm.py; research/R-F151-hook-upkeep.md; artifacts/f151_hook_upkeep/ (the two gate records); outside the repo, C:\t\f121\managed\build_managed_f151.py and managed-settings.F151.json.
+
+## Addendum 1136 — F150 CL-624 FIXED and FOLDED: the Write and Edit trap handlers judge a `.py` file wherever it is written, proven by a probe from a session started after the change (session adaptive-apex-oneclick-prod-db, worktree wt-adaptive-apex-oneclick-prod-db; 2026-11-11)
+
+**The fault.** CL-624 (door 5f0619ac): the two PreToolUse handlers added at 9904a536 carried `"if": "Write(**/*.py)"` and `"if": "Edit(**/*.py)"`, which match only paths under the project folder. A trap `.py` written outside the project, which is the 2026-11-10 11:15 incident's shape (a scratchpad script), was never judged. This was the LEFTOVER of addendum 1123 that a session started after 9904a536 was asked to probe. amos-assistant's probe from prod-35 found it: inside the project BLOCKED, outside NOT blocked.
+
+**The fix (4130af0e, 2026-11-10).** Both handlers drop their `if` filter. The hook's own `decide()` still returns at once for a non-`.py` path, so the only cost is the process start. Measured over the transcripts of 2026-10-27..11-10: 685 of 1,716 `.py` Write and Edit calls were outside the estate's trees; the change costs ~63 extra hook starts and ~13 s a day across all sessions (derived from the same transcripts and the 203 to 216 ms per Write measured in addendum 1123). Approved by Hussain at this terminal, *"yes"* (addendum 980 precedent). The prepared managed fold `C:/t/f121/managed/managed-settings.F150.json` carries the same change and is not installed (R-LAW-3's elevated write is Hussain's).
+
+**Proven, by probe, from sessions that took their hooks after each change.** Both refused rows are on the shell refusal record under `data/governance/`:
+- `929c8d2189e9-0`, 2026-11-10 17:52:15 UTC, session prod-35, tool Write, target inside the project (`tmp_probe_f150/trap_probe.py` under the live tree): REFUSE, rule `write_before_read`. This was before 4130af0e, and the same session's write outside the project was NOT refused, with no row.
+- `d437a9f2f942-0`, 2026-11-11 11:09:55 UTC, session prod-a1 (started after 4130af0e), tool Write, target `C:\t\probe_f150b\trap_probe.py`, OUTSIDE the project: REFUSE, rule `write_before_read`, with no file created. The same session's ordinary `.md` written outside the project was written normally (amos-assistant's report).
+- **Both are probes and stand on rung 0 of the sanction ladder** (the refusal row itself, no cost; addendum 943). Neither session is refused again within 14 days on the record, so neither reaches rung 1. Both rows are recorded here so a reader of the ladder can name them.
+
+This also settles addendum 1123's LIMIT, *"the Write/Edit filter is not yet seen firing from a session started after 9904a536"*: inside the project it fired from 9904a536 on (prod-35), and everywhere from 4130af0e on (prod-a1).
+
+**Fold.** Vault 83ccdca (CL-624 Status FIXED, a HEAD-plus-mine blob of that one cell). `CL_DISPOSITION` "624" FOLDED_DONE in `adaptive_apex/governance/id_registry.py`; `FOLDED_CL_IDS` gains "624" in `tests/test_one_register.py`; `UNFOLDED_CL_BASELINE` repinned 98 to 105, MEASURED with `tools/ratchet_pin.py` at vault 83ccdca (left since the pin: CL-624; arrived: CL-638 to CL-645, amos-assistant's door rows). The old pin lines are struck in place.
+
+**SUITE.** `tests/test_one_register.py` and `tests/test_id_registry.py`: 37 collected and 37 passed before the edit, 37 and 37 after (no test function changed). The closure set of the two changed files: test-select-4, 173 of 797 test files, 2741 collected, 2740 passed, 1 skipped, 0 failed.
+
+LEFTOVERS: the watcher loop runs only once a release carrying it is adopted — `LIMIT — the release model, adoption is Hussain's (interim r20261111-b88fad4 is in its checks)`
+LEFTOVERS: the managed-settings fold is prepared and not installed — `LIMIT — R-LAW-3's elevated write is Hussain's act`
+
+RULINGS: none raised. R-CL620-1 and R-CL621-1 are RATIFIED (notes under addendum 1123). R-CL620-2 is break-tested (note under addendum 1123) and amos-assistant presents it next; it reads IN FORCE, AWAITING PRESENTATION.
+
+FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/id_registry.py; tests/test_one_register.py; .claude/settings.json (4130af0e); vault 83ccdca (05-build/open-items.md, CL-624).
