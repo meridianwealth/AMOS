@@ -24,6 +24,9 @@ THE MECHANISM.
     (`observed`). Liveness is the pid AND its creation time, which the
     registry records as `procStart` (a Windows FILETIME, measured equal to
     the process's own creation time), so a reused pid is not the session.
+  * Two live sessions under one declared name: the commit, claim and close
+    routes REFUSE the act (CL-656, RULED by Hussain, ledger addendum 1147),
+    the acts that name a recipient only detect it.
   * The route REFUSES an act whose observed session has no declared name —
     28.F(ii) "by a session with no hand": hands are by declared name (28.F(i)),
     so a generated name holds none (R-CL643-1, provisional). It DETECTS,
@@ -300,9 +303,17 @@ class Reading:
 
 
 def reading(session: Optional[str], entries: Sequence[Entry], chain: Optional[Sequence[int]],
-            alive_f: Callable[[Entry], bool] = is_alive, unread: Iterable[str] = ()) -> Reading:
+            alive_f: Callable[[Entry], bool] = is_alive, unread: Iterable[str] = (),
+            refuse_namesakes: bool = False) -> Reading:
     """The route's reading for an act declared as `session` (see the module
-    docstring for what refuses and what is only detected)."""
+    docstring for what refuses and what is only detected).
+
+    `refuse_namesakes` (CL-656, RULED by Hussain in ledger addendum 1147,
+    *"recommendation taken and ruling given"*): the commit, claim and close
+    routes REFUSE an act while another live session runs under the acting
+    session's own declared name. Off for the acts that name a recipient
+    (`session_binding.actor_refusal`), which the ruling does not reach. A
+    session declaring ANOTHER name stays DETECTED under either setting."""
     r = Reading(session, unread=list(unread))
     if chain is None:
         r.unread.append("the process table")
@@ -326,6 +337,12 @@ def reading(session: Optional[str], entries: Sequence[Entry], chain: Optional[Se
                             f"- 28.F(iii): detected, not prevented")
         return r
     others = namesakes(o.name, entries, alive_f, besides=o)
+    if others and refuse_namesakes:
+        r.refusal = (f"REFUSED under {CLAUSE}, as amended by ledger addendum 1147 (CL-656): "
+                     f"{len(others)} other live session(s) also run as {o.name!r} (pid "
+                     f"{', '.join(str(e.pid) for e in others)}). Two windows under one name collide on "
+                     f"claims, commits and closes: close one, or /rename it, then act")
+        return r
     if others:
         r.detections.append(f"{len(others)} other live session(s) also run as {o.name!r} "
                             f"(pid {', '.join(str(e.pid) for e in others)}) - two windows under one "
@@ -335,7 +352,7 @@ def reading(session: Optional[str], entries: Sequence[Entry], chain: Optional[Se
 
 
 def live_reading(session: Optional[str], *, env=None, sessions_dir: str = SESSIONS_DIR,
-                 pid: Optional[int] = None) -> Reading:
+                 pid: Optional[int] = None, refuse_namesakes: bool = False) -> Reading:
     """`reading` against this machine, for the act this process is running."""
     env = os.environ if env is None else env
     if env.get("PYTEST_CURRENT_TEST") and not env.get(LIVE_UNDER_TEST):
@@ -343,4 +360,4 @@ def live_reading(session: Optional[str], *, env=None, sessions_dir: str = SESSIO
     entries, unread = read_registry(sessions_dir)
     table = process_table()
     chain = ancestors(os.getpid() if pid is None else pid, table) if table else None
-    return reading(session, entries, chain, unread=unread)
+    return reading(session, entries, chain, unread=unread, refuse_namesakes=refuse_namesakes)

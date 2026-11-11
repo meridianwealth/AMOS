@@ -24,8 +24,9 @@ THE ARMS.
 THE MEASURES (pre-registered; a fail is RED):
   Q1 every act by a GENERATED session is refused under cl643 (the incident class; legacy refuses none)
   Q2 no act by a declared session declaring its own name, with no live namesake, is refused or detected
-  Q3 every act declaring ANOTHER name, and every act under a name two live sessions hold, is detected, never
-     refused (28.F(iii) stays detection)
+  Q3 every act declaring ANOTHER name is detected, never refused (28.F(iii) stays detection for it);
+  Q3b every act under a name another live session also holds is REFUSED on the route (CL-656, RULED by Hussain
+     in ledger addendum 1147, amending 28.F(iii); before that ruling Q3 required detection here)
   Q4 no stale entry on a reused pid is ever the observed session
   Q5 no act from no session is refused (an unobserved act is allowed and named)
   Q6 the hook binds no generated name (declared_session returns None for every generated entry)
@@ -157,7 +158,8 @@ def run(seed: int, worlds: int, arm: str) -> dict:
             if arm == "legacy":
                 refused, detected, obs = False, False, None
             else:
-                r = SI.reading(a["declared"], entries, SI.ancestors(a["leaf"], table), alive_f)
+                r = SI.reading(a["declared"], entries, SI.ancestors(a["leaf"], table), alive_f,
+                               refuse_namesakes=True)          # the route's setting (CL-656)
                 refused, detected, obs = bool(r.refusal), bool(r.detections), r.observed
             if obs is not None and obs in stale:
                 c["stale_observed"] += 1
@@ -185,8 +187,8 @@ def judge(c: dict) -> list:
         f.append(f"Q2: {c['clean_flagged']} of {c['clean_acts']} clean acts refused or detected")
     if c["other_detected"] != c["other_acts"] or c["other_refused"]:
         f.append(f"Q3: other-name acts {c['other_detected']}/{c['other_acts']} detected, {c['other_refused']} refused")
-    if c["dup_detected"] != c["dup_acts"] or c["dup_refused"]:
-        f.append(f"Q3: namesake acts {c['dup_detected']}/{c['dup_acts']} detected, {c['dup_refused']} refused")
+    if c["dup_refused"] != c["dup_acts"]:
+        f.append(f"Q3b: namesake acts {c['dup_refused']}/{c['dup_acts']} refused (CL-656, addendum 1147)")
     if c["stale_observed"]:
         f.append(f"Q4: a stale entry on a reused pid was observed {c['stale_observed']} times")
     if c["none_refused"]:

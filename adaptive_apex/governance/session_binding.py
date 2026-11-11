@@ -243,10 +243,13 @@ def route_refusal(session: Optional[str], repo, *, paths=None, estate_root=None,
         return None
     # F119 / CL-643: WHO runs the act, observed from its own process ancestry
     # (`session_identity`): a session whose name Claude Code generated holds no
-    # hand and is refused; another declared name, or two live sessions under
-    # one name, is DETECTED and printed, never refused (28.F(iii))
+    # hand and is refused; another declared name is DETECTED and printed, never
+    # refused (28.F(iii)); two live sessions under one name were detected too
+    # until CL-656 (below)
     from adaptive_apex.governance import session_identity as SI
-    r = identity if identity is not None else SI.live_reading(session)
+    # CL-656 (ruled, addendum 1147): this route also REFUSES while another live
+    # session runs under the acting session's own name
+    r = identity if identity is not None else SI.live_reading(session, refuse_namesakes=True)
     if r.refusal:
         return r.refusal
     for d in r.detections:

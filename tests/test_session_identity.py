@@ -301,3 +301,47 @@ def test_the_actor_check_reads_no_tree_and_no_other_name():
     assert SB.actor_refusal(identity=r) is None
     assert SB.actor_refusal(identity=_generated_reading()) is not None
     assert SB.actor_refusal(identity=SI.reading(None, es, [9, 8], _alive((100, 1000)))) is None
+
+
+# ------------------------------------------------- CL-656 (RULED, ledger addendum 1147)
+# Hussain: "recommendation taken and ruling given" - the commit, claim and close
+# routes REFUSE an act while another live session runs under the same name; a
+# session declaring ANOTHER name stays detected only.
+def _namesake_reading(**kw):
+    es = _entries(_e(100, "A1", sid="s1"), _e(300, "A1", sid="s2"))
+    return SI.reading("A1", es, [9, 100], _alive((100, 1000), (300, 1000)), **kw)
+
+
+def test_plant_cl656_the_route_refuses_a_second_live_window_under_the_name():
+    r = _namesake_reading(refuse_namesakes=True)
+    assert r.word == "REFUSED" and "addendum 1147 (CL-656)" in r.refusal and "pid 300" in r.refusal
+
+
+def test_plant_cl656_route_refusal_asks_for_the_namesake_refusal(monkeypatch):
+    """The commit, claim and close routes' one call turns the refusal ON."""
+    seen = {}
+
+    def fake(session, **kw):
+        seen.update(kw)
+        return _namesake_reading(**kw)
+    monkeypatch.setattr(SI, "live_reading", fake)
+    why = SB.route_refusal("A1", str(ROOT), events=[])
+    assert seen.get("refuse_namesakes") is True and why is not None and "CL-656" in why
+
+
+def test_twin_cl656_one_live_session_under_the_name_agrees():
+    es = _entries(_e(100, "A1", sid="s1"), _e(300, "A1", sid="s2"))
+    r = SI.reading("A1", es, [9, 100], _alive((100, 1000)), refuse_namesakes=True)   # 300 is gone
+    assert r.word == "AGREES"
+
+
+def test_twin_cl656_another_declared_name_stays_detected_on_the_route():
+    es = _entries(_e(100, "A1"), _e(200, "A8"))
+    r = SI.reading("A8", es, [9, 100], _alive((100, 1000), (200, 1000)), refuse_namesakes=True)
+    assert r.word == "DETECTED" and r.refusal is None
+
+
+def test_twin_cl656_acts_naming_a_recipient_do_not_refuse_a_namesake(monkeypatch):
+    """hand, bind, rebind, report and worktree add are outside the ruling."""
+    monkeypatch.setattr(SI, "live_reading", lambda session=None, **kw: _namesake_reading(**kw))
+    assert SB.actor_refusal() is None

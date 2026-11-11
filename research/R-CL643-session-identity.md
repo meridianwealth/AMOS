@@ -152,3 +152,13 @@ to Hussain as a recommendation.
   this cluster) and built as `HC.governance.session_identity` (`adaptive_apex/health/release_promotion.py`
   `identity_receipt`), born in shadow, registered as F119c in `adaptive_apex/health/detector_changes.py`. Live
   reading 2026-11-11: 430 routed commits in a week, all before the trailer existed, all unobserved, no finding.
+
+## CL-656 — the namesake refusal, as ruled (2026-11-11, ledger addendum 1147)
+
+Hussain, after the CL-167-shape presentation at A1's terminal: *"recommendation taken and ruling given"*. Two live sessions under one declared name are REFUSED at the commit, claim and close routes. A session declaring another session's name stays DETECTED.
+
+**Built:** `session_identity.reading` takes `refuse_namesakes`. `session_binding.route_refusal`, the one call of the commit, claim and close routes, turns it on. `session_binding.actor_refusal` (hand, bind, rebind, report, worktree add) does not, because those acts name a recipient and the ruling does not reach them.
+
+**Re-scored:** `scripts/mc_cl643_session_identity.py`, Q3 split by the ruling. Q3 keeps other-name acts as detection; Q3b requires namesake acts to be refused. Seeds 643 and 20261111 are both GREEN: 2,370 and 2,463 namesake acts all refused, 7,458 and 7,648 clean acts flagged none. The legacy arm is RED on Q3b. Changing Q3 is not the check bending to the build: the ruling amended the specification it encodes, and the pre-ruling form is stated in the gate's own docstring.
+
+**Agreement:** the vault's 28.F(iii) never listed two sessions under one name among its detections; it lists *"an agent declaring another's name from that agent's own tree"*. So the amendment adds a refusal and leaves that clause standing, which is what the ruling says.
