@@ -1774,6 +1774,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-662": "K00:design",
     # judged params re-derived, not stored, at paper admission
     "CL-663": "K00:design",
+    # a harness leaves its scratch folder behind (plant: a gate run that
+    # leaves a prefixed folder in a fenced temp root)
+    "CL-664": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

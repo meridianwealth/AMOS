@@ -1874,6 +1874,15 @@ CLUSTERS = (
         tier=1,
         note="research/R-LIVE-DISPATCHER.md; Hussain 2026-11-11: \"okay give it to A10 to build it\" DECLINED PROPOSALS at intake — F119-S28-RELEASE-FLOW: binds a session to its tree and refuses foreign acts; it never chooses which cluster a free session takes next; F121-AGENT-LAW-HOOKS: reads shell commands for forbidden forms and sanctions them; no scheduling or handing of work; F148-CONTINUITY-SPINE: carries a build's progress across compaction; it records where a hand is, not which hand comes next.",
     ),
+    Cluster(
+        key="F161-TEMP-SCRATCH-LITTER",
+        mechanism="harnesses and gates make scratch folders under the system temp folder with mkdtemp and never remove them, so the shared temp folder grows without bound",
+        rows=("664",),
+        founded_on=("664",),
+        files=("conftest.py",),
+        tier=3,
+        note="found by F22's sixth fold (CL-661 fixed one driver); a suite-scoped temp root plus a census of mkdtemp without cleanup is the likely shape, not researched here DECLINED PROPOSALS at intake — F106-SEALED-SUITE: F106 seals which STORES a suite run may write and which tests read live state; leaked temp scratch is outside every store and is not a sealing question; F139-SUITE-TIME-ONE-RUNNER: F139 selects and times tests; it shares conftest.py only because conftest loads its plugin, and nothing here is about selection or time; F22-HARNESS-HYGIENE: F22's mechanism is a harness contaminating what it MEASURES; this one measures nothing wrong and only leaves disk litter, across about 25 harnesses, and the game plan logs a discovered fault to its own cluster.",
+    ),
 )
 
 
