@@ -674,6 +674,28 @@ def run_cycle(repo, *, on: str,
             if e["event_id"] not in seen:
                 new_events.append(e)
                 seen.add(e["event_id"])
+    # F153 / CL-520 (RULED, note under addendum 1148): a pass whose re-run
+    # under the measured or derived delay did not survive is RETIRED here, by
+    # this one writer, keyed so the cause acts once; its effect is R-F50-2's
+    # (T2 refuses it, T1 keeps stepping as an observation).
+    from adaptive_apex.research.rejudge_bound import STORE as _RB_STORE, retire_causes
+    _rb = retire_causes(_jsonl(repo.joinpath(*_RB_STORE)))
+    for row in registry:
+        sid = row["strategy_id"]
+        cause = _rb.get(sid)
+        st = states.get(sid, StageState())
+        if cause is None or st.retired:
+            continue
+        e = {"event_id": event_id("retire", sid, cause), "event": "retire",
+             "strategy_id": sid, "on": on, "stage_before": st.stage,
+             "stage_after": "retired", "cause_ref": cause,
+             "channels_fired": ["bound_rejudge"],
+             "reason": "the re-run under the measured or derived delay did not pass "
+                       "(R-CL517-2 (iv), CL-520 ruled)",
+             "judge": JUDGE_VERSION}
+        if e["event_id"] not in seen:
+            new_events.append(e)
+            seen.add(e["event_id"])
     if write and new_events:
         events_path.parent.mkdir(parents=True, exist_ok=True)
         with events_path.open("a", encoding="utf-8") as fh:

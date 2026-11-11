@@ -429,7 +429,45 @@ def scheduler_bound(venue: str, root=None) -> DerivedBound:
     hit = _BOUND_CACHE.get(key)
     if hit is not None and hit[0] == mt:
         return hit[1]
-    up, n = decision_delay_bound(read_ticks(p, venue))
+    ticks = read_ticks(p, venue)
+    up, n = decision_delay_bound(ticks)
     b = derived_bound(venue, up, n=n)
+    if b.seconds is not None:
+        # F153 / CL-520 (RULED, note under addendum 1148): the drift re-check
+        # compares two bounds on |ln b_new - ln b_old| > 1.96 sqrt(s_old^2 +
+        # s_new^2); s, the bootstrap sd of ln(bound) at this n, rides on the
+        # basis so every row priced on this bound carries it.
+        sd = ln_bound_sd([t.close_to_decision_s for t in ticks
+                          if t.close_to_decision_s is not None])
+        b = DerivedBound(b.venue, b.seconds, b.parts,
+                         b.basis + (f"; n {n}; ln-sd {sd:.4f}" if sd is not None else f"; n {n}"))
     _BOUND_CACHE[key] = (mt, b)
     return b
+
+
+#: Bootstrap of the bound's own sampling spread. R1: 200 resamples and a
+#: fixed seed, chosen a priori (the determinism rule: the same store gives the
+#: same figure); the same resampling `scripts/mc_cl520_rejudge_policy.py` P1
+#: was pre-registered on.
+LN_SD_RESAMPLES = 200
+LN_SD_SEED = 520
+
+
+def ln_bound_sd(delays: Sequence[float]) -> Optional[float]:
+    """The bootstrap standard deviation of ln(the p90 upper bound), or None."""
+    import math
+    import random
+    xs = [max(0.0, float(d)) for d in delays]
+    if quantile_upper_bound(xs, DRIFT_QUANTILE) is None:
+        return None
+    rng = random.Random(LN_SD_SEED)
+    logs = []
+    for _ in range(LN_SD_RESAMPLES):
+        r = [xs[rng.randrange(len(xs))] for _ in xs]
+        up = quantile_upper_bound(r, DRIFT_QUANTILE)
+        if up is not None and up > 0:
+            logs.append(math.log(up))
+    if len(logs) < 2:
+        return None
+    m = sum(logs) / len(logs)
+    return (sum((v - m) ** 2 for v in logs) / (len(logs) - 1)) ** 0.5
