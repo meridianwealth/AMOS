@@ -97585,6 +97585,12 @@ LEFTOVERS:
 - FIXED CL-647 — `fit` cut a text that fit only without its notice at the budget, losing 28.F's tail, fixed in this diff with plant and twin above
 - LIMIT — the start text now drops 28.E, and 28.C with open hands, at today's sizes. A larger budget or shorter clauses would be a separate row
 
+*Dated note, 2026-11-11, same day (session A6, this addendum's author): the closure set this addendum said was still running.* test-select-4, 173 files for `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py`, started before the sync onto a258f856, -n 16. Result: 4 failed, 2,741 passed, 1 skipped, 2 errors in 1:40:16. Named in the captured tail:
+- `tests/test_health_nightly_smoke.py` `test_the_real_nightly_runs_clean_in_an_estate_copy`: a subprocess timeout under a 16-way run.
+- ERROR `tests/test_cl594_cl605_tree_lifecycle.py` `test_add_with_park_keeps_every_commit_under_refs_parked`: permission denied on a temporary git config.
+- ERROR `tests/test_adopt_authority.py` `test_plant_each_contradiction_reads_amber[stamp-digest its build recorded]`: a temporary-folder git add, the same setup error addendum 1128 records.
+The other three failures' names fell outside the captured tail, so they are UNREAD here, not cleared. None of the named ones imports the two changed files' fold literals. The close (queued, relayed by amos-assistant) re-runs the selection and is the reading that counts.
+
 ## Addendum 1138 — F133 CL-527 and CL-528 BUILT: catalogue admission reads the ROW, not the spelling. A holdings line is admitted only on a security identifier's own check digit, a US spelling only where the venue lists it as a common stock, a forex pair only where its two currencies differ, and every approval discovery gave a symbol it now refuses is withdrawn (session A5, worktree wt-A5; 2026-11-11)
 
 Handed by Hussain at A5's terminal ("Take cluster F133-CATALOGUE-ADMITS-NON-SECURITIES"); the hand was recorded by amos-assistant as F133#2, tree wt-A5.
@@ -97934,3 +97940,95 @@ FILES: MILESTONE_LEDGER.md (this addendum).
 LEFTOVERS:
 - ROW CL-656 — the build (the route refusal, the §28.F(iii) text, its plant and twin) is the row's own work, cluster F159-S28F-OBSERVED-REFUSALS
 - LIMIT — the fault door's cluster-number collision was named to Hussain and is not decided here
+
+## Addendum 1148 — F153 CL-629 broker bar readers and the DERIVED bound BUILT, CL-541 BUILT and FOLDED: a live decision's bars are read from its executing broker and refused by name when dishonest; once the live bar loop has decided often enough, its own measured close-to-decision delay replaces the a-priori bound; and a fill taken from the minute feed carries only that feed's return onto the bar feed's level. CL-521's time-in-force was break-tested on all three options for Hussain and is not ruled (session A6, worktree wt-A6; 2026-11-11)
+
+**The hand.** F153-BROKER-BAR-CUTOVER (CL-629, CL-521, CL-520 and CL-541), recorded to A6 by amos-assistant on Hussain's word, *"A6 now has f153"*. The method is addendum 411's, verbatim through the `build-method` skill. No order is sent, no loop is started and no release act is taken.
+
+**The gap (R3), per row.**
+- CL-629 / R-CL629-1 (addendum 1129). Three things were missing: a reader of the EXECUTING broker's own bars, a store of the live bar loop's decisions, and the bound derived from that store. Today every sub-day decision is priced at the a-priori 3,600 or 3,660 s, and that bound's own basis omits the feed's publication lag.
+- CL-541. The minute feed's LEVEL was placed between two of the bar feed's closes. That charged or credited a steady gap, measured on EURUSD at a median 2.74 bps, as if it were return.
+- CL-520. Nothing re-runs the rows priced under the bound, and only a measured execution delay could make a row due.
+
+**Built** (repo commits 86775ac6 and 9483a973):
+- `adaptive_apex/runtime/broker_bars.py` reads Kraken's public OHLC and IBKR's gateway history through one reader.
+  - A bar counts as closed only once OUR clock has passed its close. Kraken's forming candle is dropped, and so is a bar the venue calls finished early.
+  - It refuses by name, never an empty list, on: an unknown symbol or bar size; a venue error; a transport failure; a malformed answer; a wrong `barLength`; DELAYED data (`mktDataDelay` other than 0). The last matters because IBKR's US bars are delayed on this account.
+  - `sighting` turns a read into a `publication_lag.Sighting`, so the lag is measured from the reader that decides.
+  - IBKR conids are DECLARED, never guessed: EURUSD 12087792, read off the gateway's own answer.
+- `adaptive_apex/runtime/bar_scheduler.py` gains the tick store (`TICK_STORE` under `data/loop_state/`), `read_ticks` and `scheduler_bound`.
+  - `scheduler_bound` is the 95% upper bound on the p90 of the loop's MEASURED close-to-decision delay, per venue, plus accept-to-fill.
+  - It is None, naming the missing part, below 29 decisions or without a store, and is cached on the store's mtime.
+- `adaptive_apex/research/fill_convention.py` (`fill-convention-3`):
+  - `declared_latency_s` returns the DERIVED bound where one exists, else the declared bound as before; its basis names both. `DERIVED_BOUND_POLICY` "declared" reverts this. The judge (`scripts/loop_background.py`) and the twin (`decision_delay_s`) read it unchanged.
+  - CL-541: `FINE_ANCHOR_POLICY` "ratio" prices a fine fill as fine(t) times the PERSISTENT close/fine level: the causal median over the last `ANCHOR_WINDOW` = 20 anchor instants up to and including bar j-1 (R1: a priori; the median's breakdown point is half the window). Without an anchor it falls back as `NO_ANCHOR`. "level" reverts.
+  - CL-654 (logged by A2 into this cluster): `bar_closes` times a DAILY bar by F132's `bar_refresh.daily_close`, the later of the venue clock's close and R-TB-4's session close, called rather than copied. EURUSD's daily bar is due at 00:00 UTC, not 21:00; SPY's is unchanged.
+  - `bound_rejudges_due` lists a row priced on the a-priori bound once a derived bound exists (R-CL520-1, below).
+- `scripts/measure_publication_lag.py` gains `--source ibkr_history` through the same reader.
+
+**What the mechanism does that the check does not require:**
+- The reader refuses delayed data and any bar our clock has not passed.
+- The bound refuses to exist below 29 decisions and is never shared between venues.
+- The anchor bounds a moving basis's error by the basis CHANGE over the delay window.
+
+**Measured.**
+- IBKR's EURUSD 1-minute bars, through the gateway, AUTHENTICATED at 15:00:24Z: 45 closed bars first seen a median 3.60 s after their close, 95% upper bound on the p90 7.10 s, 376 polls 15:02 to 15:47Z with no error, resolution 7.6 s (a 5 s poll plus about 2.2 s of gateway travel, overstating); record `artifacts/f153_publication_lag/ibkr_history_eurusd_2026-11-11.json` with its raw sightings. So R-CL629-1 (iii)'s condition for IBKR FX is met for EURUSD: one pair, one bar size, 45 minutes of a London-New York afternoon.
+- Kraken's lag stands from addendum 1127: median 1.83 s, p90 upper 3.65 s.
+- EODHD's is F132's `bar_refresh.lag_summaries` (A2) and is not measured twice.
+
+**Gate** `scripts/mc_f153_broker_bars.py`, pre-registered: GREEN on seeds 153, 541, 629 and 20261111 (fresh).
+- I1: a constant gap is exact.
+- I2, the moving basis Putniņš 2013 (grade A) raises against any splice: the anchor's median error is 0.63 to 0.69 bps against the level policy's 2.78 to 2.92.
+- I5, transient noise on the closes over an exact fine price: the shipped fill's median error is 0.44 to 0.65 bps against 1.97 to 2.04 for the one-instant anchor (plant P3, RED).
+- I3: the derived bound covers the true p90 on 94 to 96.5% of worlds.
+- I4: no venue bleed.
+- Plants: P1 (the level policy carries the gap), P2 (a plain sample p90 covers only 28 to 36% of worlds at n of 29 to 40) and P3 are all RED.
+- Three trials were counted, each record kept. Trial 1 was RED on I2 from the gate's own tolerance (amendment 1). Trial 2 was GREEN, but amendment 2 is a DESIGN change, below; trial 3 is GREEN.
+
+**CL-521 time-in-force, presented and not ruled.** Recommended to amos-assistant: IOC with a 10 s deadline. Hussain leans to option 2 (DAY limit) and asked *"break test all 3 as i think option 2 holds"*. So `scripts/mc_cl521_tif.py` was pre-registered and run on our own BTC, EURUSD and SPY minute and 15m series at the twin's delay. It was GREEN on seeds 521, 1065 and 20261111 over two trials; trial 1 was RED on a gate-direction check, amended, and its record is kept.
+- In a mean-reverting world the limit wins, so the gate is not rigged against it.
+- On real data DAY holds only on EURUSD with front-of-queue fills (unmeasured) and on SPY at the registry's upper-bound spread. It loses on BTC everywhere.
+- Adverse selection is negative for limits everywhere (-0.4 to -15 bps).
+- GTC's worst 1% on SPY is -130 to -177 bps against IOC's -47 to -63.
+- The result went to amos-assistant in plain terms (`research/R-CL521-tif.md`). Nothing is built on time-in-force.
+
+**A red this build caused and fixed, and what it taught.** At 86775ac6 the anchor carried the ratio at ONE instant, close[j-1] / fine(close j-1). `tools/worktree.py gate` read `scripts/mc_cl476_fill_convention.py` RED at that commit and GREEN at its parent ce0392a1. The cause: cl476's world puts TRANSIENT observation noise on the closes over an exact fine price, and a one-instant ratio imports that noise into every fill (I8: the plan stops agreeing with the executable judge; I9: a seam creates an edge). This is the scenario the A-graded counter-source names (Putniņš: feeds whose noise differs), and this build's own gate did not cover it.
+- The fix is the trailing-median level (9483a973), and gate amendment 2 adds the world as I5.
+- cl476 now reads GREEN in the live tree on the shipped code: four seeds, every invariant, six plants each RED, live leg RAN, prereg sha1 90e25be4.
+- The harness read at 9483a973: the same commit read RED once (rc 1, 240.7 s) and then GREEN on a kept re-run (rc 0, 169.1 s, every seed, six plants RED), so the first reading did not reproduce; its cause is not established.
+- In a worktree, cl476's I8/I9 read RED whatever the policy, because a worktree has no live data. Only the harness or the live tree reads it.
+- LEARN (step 23): drill step 13's clause "check it misses no scenario the research covered" was run against the literature and not against the estate's existing gates on the same function. Here an existing gate held the counter-case.
+
+**Research.** `research/R-F153-broker-bar-cutover.md`.
+- A: Hasbrouck 1995. Putniņš 2013, arguing the other way.
+- A, on latency: Ding, Hanna and Hendershott 2014; Bartlett and McCrary 2019. Their milliseconds do not bear on bar-close decisions.
+- A, on re-scoring: Bailey and López de Prado 2014; Harvey and Liu 2015; White 2000. Gelman and Loken 2013, arguing the other way.
+- A, on TIF: Harris and Hasbrouck 1996 for limits; Foucault, Kadan and Kandel 2005 against.
+- B: Kraken's OHLC and AddOrder docs (Kraken documents its own API); IBKR's docs (search extracts only, the pages returned 403).
+- C: back-adjustment guides from backtest vendors, not leaned on.
+
+**A test fixture changed, by function identity.** `tests/test_cl517_intraday_family.py` `test_a_session_intraday_bar_is_priced_inside_its_session_and_falls_back_at_the_boundary`: its planted minute world started one minute after each bar's close, so it had no anchor. It now carries the minute AT each close, as a real minute store keys every minute by its close. Its assertions are unchanged, and it collected 25 tests before and after the edit. The decline re-check for the new runtime module: `adaptive_apex/scenarios/decline_staleness.py`, HARVEST NIL.
+
+**SUITE.** Closure set (test-select-4), in wt-A6:
+- Before: 386 files, 6,279 collected, 6,277 passed, 2 skipped.
+- After (at 86775ac6's code): 388 files, 6,301 collected, 6,298 passed, 1 failed, 2 skipped. The failure was `tests/test_environment_pins.py` `test_every_third_party_import_is_declared`, on this build's `import urllib3`, fixed before the commit (46 passed with `tests/test_f153_broker_bars.py`).
+- After the amendment: `tests/test_f153_broker_bars.py`, `tests/test_cl517_intraday_family.py` and `tests/test_fill_convention.py`, 87 passed; with `tests/test_f131_bar_scheduler.py` and `tests/test_cl557_tester_bar_refresh.py`, 47 passed.
+- `tests/test_f153_broker_bars.py`: 16 collected, 16 passed (new).
+- `tests/test_one_register.py` and `tests/test_id_registry.py`: 37 collected, 37 passed with the fold.
+
+**Fold.** CL-541 and CL-654 FIXED:
+- vault e927fbc and 01df20c, the latter carrying CL-541's dated amendment;
+- CL_DISPOSITION "541" and "654" FOLDED_DONE, and both added to FOLDED_CL_IDS;
+- the unfolded ratchet goes 97 to 96, MEASURED with `tools/ratchet_pin.py` at vault 01df20c (left CL-541 and CL-654; arrived CL-657, A4's door row).
+
+LEFTOVERS: the scheduler PROCESS, a shadow tick recorder driving `bar_scheduler.due` over the broker reader for Kraken-routed sub-day holders, with its LOOPS registration and the bar modules moved off the tester — `CL-629`
+LEFTOVERS: CL-520's re-run runner, which takes `bound_rejudges_due` and re-judges each row under the measured or derived delay, recording before and after and retiring a pass that does not survive — `CL-520`
+LEFTOVERS: the order module, T2 --live retired, run_live_loop's decision input and account_sync's cadence — `RULING CL-521`
+LEFTOVERS: the time-in-force of a live sub-day order, break-tested on three options and with Hussain — `RULING CL-521`
+LEFTOVERS: IBKR conids for symbols other than EURUSD are refused until read from the gateway and declared — `LIMIT — named in broker_bars.IBKR_CONID, read at the cutover`
+
+RULINGS: none given. Self-resolved, researched and break-tested, IN FORCE, AWAITING PRESENTATION (addendum 718):
+- R-CL520-1: a bound DERIVED from the live bar loop's own decisions supersedes the a-priori bound a row was priced on, so R-CL517-2 (iv)'s re-run is owed for that row as well. It is retire-only, and a re-score under a figure fixed in code beforehand adds no model to N (Bailey and López de Prado; White).
+- CL-521's time-in-force was RAISED with a three-option break-test; Hussain leans to option 2.
+
+FILES: adaptive_apex/runtime/broker_bars.py (86775ac6, 9483a973); adaptive_apex/runtime/bar_scheduler.py; adaptive_apex/research/fill_convention.py; adaptive_apex/scenarios/decline_staleness.py; scripts/measure_publication_lag.py; scripts/mc_f153_broker_bars.py; scripts/mc_cl521_tif.py; tests/test_f153_broker_bars.py; tests/test_cl517_intraday_family.py; research/R-F153-broker-bar-cutover.md; research/R-CL521-tif.md; artifacts/mc_f153_broker_bars/; artifacts/mc_cl521_tif/; artifacts/f153_publication_lag/; adaptive_apex/governance/id_registry.py and tests/test_one_register.py (the fold); vault 05-build/open-items.md (CL-541); MILESTONE_LEDGER.md (this addendum).

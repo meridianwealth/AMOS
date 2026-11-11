@@ -2416,6 +2416,11 @@ CL_DISPOSITION: dict = {
     # delayed twin records a converted decision whose bar left the window as expired (6077058a)
     "534": FOLDED_DONE,
     "651": FOLDED_DONE,
+    # F153 (2026-11-11, A6): CL-541 a fine fill is carried onto the judged series' level by the fine feed's
+    # return over the delay window, never priced at the other feed's level (86775ac6, vault e927fbc)
+    "541": FOLDED_DONE,
+    # CL-654 a daily bar is due when R-TB-4 holds it, by bar_refresh.daily_close (9483a973, vault 01df20c)
+    "654": FOLDED_DONE,
     # F20 (2026-11-11, A4, addendum 1141): CL-556 one unreadable line in a store GROUNDED reads is named, never
     # raised and never an accusation, and the step cannot end the nightly; CL-650 a .CC citation reads its plain
     # screen verdict through G34's declared suffix (build commit 847a9cf7)
