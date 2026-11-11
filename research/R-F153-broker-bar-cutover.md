@@ -183,3 +183,44 @@ Each is in the addendum's LEFTOVERS.
   The reconciled picture is the ratio anchor.
 - The declared-bound basis was a stale document in R4's sense. It named the
   poll and omitted the publication lag.
+
+## 11. Second round, same day: the loop, the order module, and two corrections
+
+**The reader, amended.** `broker_bars._closed` now drops the venue's LAST entry always, as well as any bar our clock has not passed.
+- The loop's own plant found the gap. Just after a close, Kraken's last entry can be the bar that has just ended, and Kraken documents that entry as *"not-yet-committed"* (B). The first reader counted it closed as soon as our clock passed its close, so a decision could read a bar still taking prints.
+- The IBKR lag measured at 15:02 to 15:47 used the looser rule. It is re-measured under the strict rule in `artifacts/f153_publication_lag/ibkr_history_eurusd_2026-11-11_strict.json`, and that is the record `scripts/loop_bars.py` reads.
+- Kraken's 1127 measurement already dropped the last row, so it stands.
+
+**The loop.** `scripts/loop_bars.py` is registered in `scripts/daemon_manager.py` LOOPS as `bar_loop`, `--continuous`, and named in the ghost walker's pattern.
+- It decides each SUB-DAY holder on its broker's bars, using the twin's own registered family rule, at bar close plus the measured median lag.
+- It retries until the bar shows, or records MISSING.
+- It writes `bar_scheduler.TICK_STORE`.
+- With no sub-day holder (all 49 held strategies are daily today), it writes an hourly heartbeat.
+- A cold start's first firing is late (775 s in the smoke run) and stays in the record. Including restarts in the derived bound is the conservative reading.
+- `--root` is taken literally: `live_root` maps a worktree onto the live tree, and the first smoke run wrote three files there. Those files were removed: one heartbeat row, its lock and a state file, all created by that run.
+
+**The order module, CL-521 RULED** (note under addendum 1065, *"recommendation taken"*). `adaptive_apex/runtime/bar_orders.py`:
+- A marketable IOC with the engine deadline at decision plus 10 s (`submit_resolution.DEADLINE_SECONDS`, the constant the live bot already sends).
+- `LiveOrderRouter` carries an explicit `tif` and refuses one that would override a market-on-open session.
+- The Kraken adapter sends `timeinforce` IOC, refusing any other TIF it does not send.
+- The preflight (the operator's `--live`, the T2 gate's READY state, the kill switch's settled reading, the F105 live root) holds every order with every reason.
+- Every due order is sent before any is polled. The intent is journaled before its send. A lost answer is resolved by client id through `submit_resolution`, never re-sent.
+- The registered loop runs in SHADOW, so it never sends. That matches T2's own rule that `--live` is the operator's act.
+- **Limit, carried:** whether Kraken accepts `timeinforce=IOC` on a MARKET order rests on Kraken's docs (B) and is not verified against the venue. A refusal would read SUBMIT_REFUSED and fill nothing. Check it with a `validate` request on the first authorised live session, before any sub-day strategy goes live.
+
+**R-CL520-1, break-tested at Hussain's request** (`research/R-CL520-rejudge-policy.md`; `scripts/mc_cl520_rejudge_policy.py` GREEN, 2 trials).
+- P1 (re-check on a material delay move) fires on noise 19 to 24% of the time at n of 29, and 3 to 4% at n of 100.
+- P2 (promotion) holds in no version. Base rate, not holdout reuse, breaks it: re-testing about 19,500 failed nulls at 2.5% promotes about 2.5% of them, even on fresh data.
+- As-built is blind to later drift.
+- Recommended: as-built, plus P1 retire-only at both bounds of at least 100 decisions (grade E, to pre-register), and no promotion.
+- CL-520's runner waits for Hussain's choice.
+
+## 12. The graded sources, grade first (the conformance reader's form of §6)
+
+| Grade | Source | Used for |
+|---|---|---|
+| A | Hasbrouck 1995, *J. Finance* | returns transfer between feeds, levels do not |
+| A | Putniņš 2013, *J. Empirical Finance* (argues the other way) | feeds' noise differs: gate I5, the trailing-median level |
+| A | Bailey & López de Prado 2014; White 2000 | a re-score under a pre-fixed figure adds no model |
+| B | Kraken REST OHLC and AddOrder docs (Kraken documents its own API) | the last entry is not committed; IOC, deadline |
+| B | IBKR Client Portal docs, search extracts (IBKR documents its own API) | history bar, period, delayed data |

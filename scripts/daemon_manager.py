@@ -143,6 +143,17 @@ LOOPS = {
                "data/loop_state/regime_run.log"),
     "cross_asset": (["scripts/cross_asset_loop.py"],
                     "data/loop_state/cross_asset_run.log"),
+    # F153 / CL-629 (2026-11-11): the LIVE BAR LOOP, in SHADOW. R-CL629-1
+    # (addendum 1129) rules that a live decision reads its executing broker's
+    # own bars, due at bar close plus that feed's MEASURED publication lag, and
+    # R-CL521-1 (i) (addendum 1063) that the live path is one scheduler in one
+    # process, registered here. It reads Kraken's and IBKR's bars for every
+    # SUB-DAY holder, decides with the registered family rule and records each
+    # tick under data/loop_state/; it places NO order (the order module waits
+    # on CL-521's time-in-force ruling). With no sub-day holder it writes an
+    # hourly heartbeat, so a silent store is a dead loop.
+    "bar_loop": (["scripts/loop_bars.py", "--continuous"],
+                 "data/loop_state/bar_loop_run.log"),
     # F72 / CL-227 (2026-10-15): the venue fill capture. It ran in no loop,
     # so the HELD store stopped at 2026-08-28 while the venue held four later
     # fills, and the book ladder (CL-65 decision 1, L = 30%) read UNMEASURED
@@ -610,7 +621,7 @@ def _cim_python() -> list:
             ["powershell", "-NoProfile", "-Command",
              "Get-CimInstance Win32_Process -Filter \"Name='python.exe' OR Name='pythonw.exe'\" "
              "| Where-Object { $_.CommandLine -match "
-             "'loop_tester\\.py|loop_background\\.py|loop_fabric\\.py|loop_executor\\.py|cost_sensitivity_weekly\\.py|venue_fee_measure\\.py|loop_alerts\\.py|regime_loop\\.py|cross_asset_loop\\.py|capture_venue_telemetry\\.py|measure_kraken_kappa\\.py|measure_per_instrument_cost\\.py|weekly_probe\\.py|loop_shared_watch\\.py' } "
+             "'loop_tester\\.py|loop_background\\.py|loop_fabric\\.py|loop_executor\\.py|cost_sensitivity_weekly\\.py|venue_fee_measure\\.py|loop_alerts\\.py|regime_loop\\.py|cross_asset_loop\\.py|capture_venue_telemetry\\.py|measure_kraken_kappa\\.py|measure_per_instrument_cost\\.py|weekly_probe\\.py|loop_shared_watch\\.py|loop_bars\\.py' } "
              "| ForEach-Object { \"$($_.ProcessId)`t$($_.CommandLine)\" }"],
             capture_output=True, text=True, timeout=15)
     except Exception:

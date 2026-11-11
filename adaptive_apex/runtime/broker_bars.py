@@ -11,9 +11,11 @@ the judge, the paper twin's research record or the creation loop.
 What this module does:
 
 * `read_bars` — the CLOSED bars a broker shows now for one symbol and bar
-  size, newest last. A bar is closed only once its close instant is at or
-  before OUR read instant: the in-progress candle every venue returns last is
-  dropped, and so is one our clock has not yet passed (Kraken returned a bar
+  size, newest last. A bar is closed only once the venue shows a later one
+  AND its close instant is at or before OUR read instant: the venue's last
+  entry is always dropped (Kraken: "not-yet-committed"; amended 2026-11-11
+  when the loop's own test showed a just-closed last entry read as final),
+  and so is one our clock has not yet passed (Kraken returned a bar
   as finished about 1 s before its close by our clock on 2026-11-10; counting
   it later overstates the lag by at most the skew, the safe direction).
 * A read that cannot be honest is REFUSED by name (`BrokerBarsUnavailable`),
@@ -55,10 +57,13 @@ INTERVAL_MIN = {"1m": 1, "5m": 5, "15m": 15, "1h": 60, "4h": 240}
 #: IBKR's own bar strings for the same sizes (Client Portal Web API, the
 #: `bar` parameter of /iserver/marketdata/history).
 IBKR_BAR = {"1m": "1min", "5m": "5min", "15m": "15min", "1h": "1h", "4h": "4h"}
-#: How far back an IBKR read asks: enough for the newest closed bar plus the
-#: scheduler's 4-day lookback is NOT needed (it fires on the newest bar only);
-#: R1, chosen a priori: two bars' span, floored at the venue's smallest period.
-IBKR_PERIOD = {"1m": "1h", "5m": "1d", "15m": "1d", "1h": "2d", "4h": "1w"}
+#: How far back an IBKR read asks. R1, derived from the rules' own need: every
+#: registered family rule warms up over `run_specifications.WARMUP` = 252 bars
+#: before its first position, so each period holds at least that many bars of
+#: a 24/5 FX session (1m: 1,440 a day, capped by the venue at 1,000 points;
+#: 5m: 576 in 2 days; 15m: about 480 in a week; 1h: about 500 in a month;
+#: 4h: about 780 in six months). `loop_bars` refuses a series still short.
+IBKR_PERIOD = {"1m": "1d", "5m": "2d", "15m": "1w", "1h": "1m", "4h": "6m"}
 
 #: Kraken's own spelling of the estate's crypto bases (Kraken REST docs: the
 #: legacy X-prefixed asset codes; XBT is Kraken's code for bitcoin).
@@ -135,7 +140,12 @@ def kraken_pair(symbol: str) -> str:
 
 
 def _closed(rows: Sequence[Bar], now: _dt.datetime) -> Tuple[Tuple[Bar, ...], int]:
-    keep = tuple(b for b in rows if b.close_at <= now)
+    """The bars the venue has FINISHED: never its last entry, which Kraken
+    documents as "the current, not-yet-committed timeframe" and IBKR returns
+    as the bar still forming, even when that entry's close has passed by our
+    clock (a bar just closed may still take late prints); and never a bar our
+    clock has not passed. A bar is closed once the venue shows a LATER one."""
+    keep = tuple(b for b in rows[:-1] if b.close_at <= now)
     return keep, len(rows) - len(keep)
 
 

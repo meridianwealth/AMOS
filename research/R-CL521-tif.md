@@ -169,3 +169,16 @@ fails on BTC, and on SPY at a realistic spread.
 IOC is never dominated in the tail. Whether a DAY limit is worth it on EURUSD is
 a question for a measurement of queue position: real resting orders on a paper
 account, logging fill rates. A week of minute closes cannot settle it.
+
+## Graded sources, grade first, and the three legs (added 2026-11-11 by A6 for the conformance reader)
+
+| Grade | Source | Used for |
+|---|---|---|
+| A | Harris & Hasbrouck 1996, *JFQA* | the case FOR resting limits (the mean-reverting plant P4) |
+| A | Foucault, Kadan & Kandel 2005, *RFS* (argues the other way) | resting orders are options picked off on gaps |
+| B | Kraken AddOrder docs (Kraken documents its own API) | GTC is the default; IOC; the 2-60 s deadline |
+| B | IBKR order-type docs (IBKR documents its own API) | every order a DAY order unless specified |
+
+Own measurement: the shortfall, adverse selection and staleness figures are measured on our own stores, the BTC, EURUSD and SPY 1-minute and 15m cache files of one week; the spreads are the cost registry's where registered, else a priori and named.
+
+**Agreement:** the literature (both sides), the venues' own documents and the simulation on our own series agree that a resting order wins only where the market reverts and the queue favours it. They disagree on whether that holds for us: our series reverted on EURUSD only under a front-of-queue assumption nobody has measured. So the measurement decides, IOC, and a paper-account resting log is the honest way to reopen it.

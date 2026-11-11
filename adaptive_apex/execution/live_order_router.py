@@ -16,6 +16,20 @@ class LiveOrderRouter:
     """
 
     @staticmethod
+    def _apply_tif(order: dict, tif) -> dict:
+        """F153 / CL-521 (RULED, ledger note under addendum 1065): a caller may
+        name the order's time-in-force, which the venue adapter sends; a live
+        sub-day order is a marketable IOC. An explicit tif never overrides a
+        market-on-open session: that order exists only for the auction."""
+        if tif is None:
+            return order
+        if order.get("tif") == "OPG":
+            raise ValueError(f"tif {tif!r} refused: the session is market-on-open "
+                             f"({order.get('session_reason')})")
+        order["tif"] = str(tif)
+        return order
+
+    @staticmethod
     def _apply_session(order: dict, session) -> dict:
         from adaptive_apex.execution.order_session import REFUSED
         if session is None or not hasattr(session, "fields"):
@@ -34,15 +48,16 @@ class LiveOrderRouter:
         intent: dict,
         *,
         session,
+        tif=None,
     ) -> dict:
-        return self._apply_session({
+        return self._apply_tif(self._apply_session({
             "symbol": symbol,
             "venue": venue,
             "side": "BUY",
             "quantity": float(quantity),
             "order_type": "MKT",
             "intent": intent,
-        }, session)
+        }, session), tif)
 
     def build_exit_order(
         self,
@@ -52,12 +67,13 @@ class LiveOrderRouter:
         reason: str,
         *,
         session,
+        tif=None,
     ) -> dict:
-        return self._apply_session({
+        return self._apply_tif(self._apply_session({
             "symbol": symbol,
             "venue": venue,
             "side": "SELL",
             "quantity": float(quantity),
             "order_type": "MKT",
             "exit_reason": reason,
-        }, session)
+        }, session), tif)

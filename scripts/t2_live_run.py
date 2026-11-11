@@ -1424,7 +1424,19 @@ def main() -> int:
         order = {"strategy_id": sid, "instrument": legs_of(s)[0],
                  "notional_gbp": envelope["pilot_notional_gbp"],
                  "label": "IMPACT-FREE pilot (envelope v1)"}
-        if args.live:
+        if args.live and (s.get("interval") or "1d") != "1d":
+            # F153 / CL-521 (RULED, note under addendum 1065) and R-CL521-1 (vi):
+            # a SUB-DAY strategy's orders are the bar loop's order module's
+            # (`adaptive_apex/runtime/bar_orders.py`, IOC with a 10 s deadline,
+            # sent at its bar close plus its broker feed's measured lag). T2's
+            # hourly --live is retired for them; daily strategies are unchanged
+            # (R-CL629-1). An order T2 sent before this still resolves above.
+            status[sid] = {"state": "REFUSED",
+                           "why": "sub-day orders are the bar loop's order module "
+                                  "(R-CL521-1 (vi), CL-521 ruled; "
+                                  "adaptive_apex/runtime/bar_orders.py)",
+                           "pool": pool_report, "cost": cost_report}
+        elif args.live:
             status[sid] = _live_order(legs_of(s)[0], cls,
                                       envelope["pilot_notional_gbp"],
                                       sid, args.as_of)

@@ -1211,6 +1211,14 @@ def surface() -> tuple:
 #: in-flight order, D3-3's AMBIGUOUS) are SCORED on the live bot's own path, which this fold leaves
 #: as it was apart from giving IBKR a finder (an undecidable answer still falls back to the picture).
 #: No scenario module or `runtime/pipeline.py` imports the module. No decline changes.
+#: **2026-11-11 — `runtime/bar_orders.py` arrived (F153 / CL-521, RULED IOC, session A6). HARVEST NIL,
+#: re-read:** unlike `broker_bars` this module DOES send orders, through an adapter its caller injects: a
+#: marketable IOC with a 10 s engine deadline, preflighted on the operator's --live, the T2 gate, the kill
+#: switch and the F105 live root, journaled before the send, a lost answer resolved by client id. The only
+#: declines on order subjects are D4-1 and D4-3 (latency, `apex_harness_m11`), ORDER-GATED on the HARNESS's
+#: own order size (#54, the oracle opening on `order_size_gbp <= 0`), which this module does not change; no
+#: scenario module or `runtime/pipeline.py` imports it, and the registered loop that calls it runs in
+#: shadow. No decline changes.
 VERIFIED_ON = "2026-11-11"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
@@ -1384,6 +1392,7 @@ VERIFIED_SURFACE = (
     "runtime/ambiguity.py",
     "runtime/approval_ledger.py",
     "runtime/attribution.py",
+    "runtime/bar_orders.py",  # arrived 2026-11-11 (F153, CL-521 IOC), harvest NIL: order-gated D4 need the HARNESS's size
     "runtime/bar_scheduler.py",  # arrived 2026-11-10 (F131), harvest NIL: D4-1/D4-3 need an ORDER
     "runtime/book_monitor.py",
     "runtime/broker_bars.py",  # arrived 2026-11-11 (F153), harvest NIL: it reads bars, places no ORDER

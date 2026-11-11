@@ -309,6 +309,17 @@ class LiveKrakenAdapter(LiveAdapterBase):
         if validate_only:
             payload["validate"] = "true"
 
+        # F153 / CL-521 (RULED, ledger note under addendum 1065): a live
+        # sub-day order is a marketable IOC with the engine deadline below;
+        # Kraken's own default when timeinforce is omitted is GTC, which the
+        # break-test refused (research/R-CL521-tif.md). Only IOC and GTC are
+        # sent; anything else is refused rather than guessed.
+        tif = order_request.get("tif")
+        if tif is not None:
+            if str(tif).upper() not in {"IOC", "GTC"}:
+                raise ValueError(f"Kraken timeinforce {tif!r} is not sent by this adapter")
+            payload["timeinforce"] = str(tif).upper()
+
         # F23: the venue client id and the engine deadline (module docstring).
         # Both optional, so every older caller is unchanged.
         if order_request.get("client_order_id"):
