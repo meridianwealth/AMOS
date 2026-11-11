@@ -1769,6 +1769,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-660": "K01",
     # scratch written per run, never read or removed (found by CL-566's fence)
     "CL-661": "K07",
+    # a missing design: the breadth tool's hunted book reads no pause of an
+    # admitted family
+    "CL-662": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
