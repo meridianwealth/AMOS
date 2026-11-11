@@ -1838,6 +1838,15 @@ CLUSTERS = (
         tier=3,
         note="Found by A5 in the F133 build (CL-527, CL-528), logged under the leftovers rule (addendum 700); held by amos-assistant for Hussain's hand. DECLINED PROPOSALS at intake — F133-CATALOGUE-ADMITS-NON-SECURITIES: F133 is about WHICH instruments discovery admits (it read the spelling, not the row); this is about the BASIS an admitted, legitimate instrument is approved under, a screener-wiring mechanism in the prospecting tick that F133 does not touch.",
     ),
+    Cluster(
+        key="F157-SERIAL-TEST-UNGATED",
+        mechanism="a test deselected from the release gate's parallel run for parallel safety is run serially by no lane that grades it",
+        rows=("653",),
+        founded_on=("653",),
+        files=("tools/release.py", "adaptive_apex/governance/sealed_suite.py"),
+        tier=2,
+        note="found by A10 while building F155 / CL-648, 2026-11-11; held by amos-assistant for Hussain's hand; logged as F156-SERIAL-TEST-UNGATED and renumbered F157 the same hour because A5's F156-DISCOVERED-BASIS-MISATTRIBUTED landed first DECLINED PROPOSALS at intake — F100-VAULT-READERS-UNPINNED: vault paths, not test selection; F105-MONEY-PATH-ROOT-ANCHOR: root anchoring of money-path readers, not test selection; F118-RELEASE-GATE-CLEARING: its mechanism is a gate that cannot reach PASS; this is a test no gate runs, which reads PASS vacuously; F119-S28-RELEASE-FLOW: its mechanism is the line, the promotion and the tree binding; this is which tests a gate's argv runs; F139-SUITE-TIME-ONE-RUNNER: its mechanism is proving work repeated or serialised; this is a test that a speed-up deselected and no lane then runs, a coverage loss rather than a cost.",
+    ),
 )
 
 

@@ -1747,6 +1747,8 @@ FAULT_CLASS: Dict[str, str] = {
     # a discovered forex/commodity approval states the hand file's ratified
     # basis
     "CL-652": "K05",
+    # the serial-only byte-identical L test is reached by no gate's run
+    "CL-653": "K03",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
