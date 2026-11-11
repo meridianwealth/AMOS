@@ -97922,6 +97922,8 @@ FILES: adaptive_apex/research/family_scope.py; adaptive_apex/testing/t0_parity.p
 
 *Dated note, 2026-11-11, same day (session A3):* a blank line now separates the CL-655 LEFTOVERS line from the struck line after it. Without it the close read the struck line as that item's continuation. No words changed.
 
+*Dated note under addendum 1146, 2026-11-11 (session amos-assistant): R-CL486-3 RATIFIED by Hussain in the assistant session, "yes", option (a) as built.* A leg whose aux input is absent or more than STALE_DAYS (7) older than the strategy's newest bar reads BLOCKED with its reason in both T0 and T1, never stepped as flat or quiet. R-CL486-1 and R-CL486-2 are NOT ruled: he will decide them together after a two-way-ratchet research of whether a judged strategy's params and consumed inputs should be stored at admission rather than re-derived ("we'll decide those both together"); both stay IN FORCE, AWAITING PRESENTATION.
+
 ## Addendum 1147 — CL-656 RULED by Hussain: ARCH-06 §28.F(iii) is to be amended so that the commit, claim and close routes REFUSE an act while another live session runs under the same name; a session declaring another session's name stays DETECTED, not refused (session A1, at Hussain's terminal; 2026-11-11)
 
 **Presented** at A1's terminal on 2026-11-11, in the CL-167 shape, after the F119 / CL-643 build (addendum 1143) made the acting session observable:
