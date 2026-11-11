@@ -91,6 +91,8 @@ HOOKS = ("pre-commit", "commit-msg", "post-commit")
 ROUTE_TRAILER_KEY = "Commit-Route"
 ROUTE_TRAILER_VALUE = "safe_commit"
 ROUTE_TRAILER = f"{ROUTE_TRAILER_KEY}: {ROUTE_TRAILER_VALUE}"
+#: F119 / CL-643: the session the route OBSERVED running the commit.
+OBSERVED_TRAILER_KEY = "Session-Observed"
 _TRAILER_LINE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]*:\s")
 
 
@@ -127,6 +129,37 @@ def with_session_trailer(message: str, session: Optional[str]) -> str:
     if any(ln.startswith(f"{SESSION_TRAILER_KEY}:") for ln in text.splitlines()):
         return text + "\n"
     line = f"{SESSION_TRAILER_KEY}: {session}"
+    paras = text.split("\n\n")
+    last = paras[-1].splitlines() if paras else []
+    if len(paras) > 1 and last and all(_TRAILER_LINE.match(ln) for ln in last):
+        paras[-1] = "\n".join(last + [line])
+        return "\n\n".join(paras) + "\n"
+    return (text + "\n\n" if text else "") + line + "\n"
+
+
+def observed_trailer(session: Optional[str]) -> Optional[str]:
+    """F119 / CL-643: `Session-Observed: <name> (<source>, pid N)` for the
+    Claude Code session whose process tree runs this commit
+    (`session_identity`), or None when no session is observed — an act from a
+    plain terminal, or under pytest — so an absent trailer means UNOBSERVED.
+    Beside `Commit-Session` (what was declared) it is what a reader of the
+    history compares under ARCH-06 §28.F(iii)."""
+    try:
+        from adaptive_apex.governance import session_identity as SI
+        r = SI.live_reading(session)
+    except Exception:                       # noqa: BLE001 - the trailer never blocks a commit
+        return None
+    return r.trailer() if r.observed is not None else None
+
+
+def with_observed_trailer(message: str, line: Optional[str]) -> str:
+    """`message` carrying `line` once as the last line of its trailer block;
+    unchanged without a line or when an observed trailer is already there."""
+    if not line:
+        return message
+    text = (message or "").replace("\r\n", "\n").rstrip("\n")
+    if any(ln.startswith(f"{OBSERVED_TRAILER_KEY}:") for ln in text.splitlines()):
+        return text + "\n"
     paras = text.split("\n\n")
     last = paras[-1].splitlines() if paras else []
     if len(paras) > 1 and last and all(_TRAILER_LINE.match(ln) for ln in last):
@@ -521,7 +554,8 @@ def land(repo: str, p: Plan, message: str, session: Optional[str] = None) -> str
                     f"{pp.mode},{pp.blob},{pp.path}", env=env)
         msg = os.path.join(tmp, "MSG")
         with open(msg, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(with_route_trailer(with_session_trailer(message, session)))
+            fh.write(with_route_trailer(with_observed_trailer(with_session_trailer(message, session),
+                                                              observed_trailer(session))))
         # `git hook run` executes a hook the way `git commit` would (on
         # Windows, through git's own shell), with the PRIVATE index in env.
         if "pre-commit" in hooks:

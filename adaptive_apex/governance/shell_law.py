@@ -552,29 +552,23 @@ def declared_session(event: dict, env=None, sessions_dir: str = SESSIONS_DIR) ->
     3. `AMOS_SESSION`, the routes' own default.
 
     None when none answers. A declared name is not an identity: one account
-    runs every session (ARCH-06 §28.G), and the row says where it was read."""
+    runs every session (ARCH-06 §28.G), and the row says where it was read.
+
+    F119 / CL-643: step 2 takes a registry name only when the registry does
+    not record it as GENERATED (`nameSource` other than "user"; measured
+    "derived" for a session started without -n). A generated name is the
+    project folder plus two characters and has been another session's board
+    name; it binds nothing, and the source then reads `generated (<name>)`
+    so the record still says what Claude Code called the session. The
+    reading is `session_identity.declared`, the one owner."""
+    from adaptive_apex.governance import session_identity as SI
     env = os.environ if env is None else env
-    t = event.get("session_title")
-    if t:
-        return str(t), "session_title"
-    sid = event.get("session_id")
-    if sid:
-        try:
-            for name in os.listdir(sessions_dir):
-                if not name.endswith(".json"):
-                    continue
-                try:
-                    with open(os.path.join(sessions_dir, name), encoding="utf-8") as fh:
-                        d = json.load(fh)
-                except (OSError, ValueError):
-                    continue
-                if isinstance(d, dict) and d.get("sessionId") == sid and d.get("name"):
-                    return str(d["name"]), "session_registry"
-        except OSError:
-            pass
-    if env.get("AMOS_SESSION"):
-        return str(env["AMOS_SESSION"]), "AMOS_SESSION"
-    return None, "none"
+    entries = SI.read_registry(sessions_dir)[0] if (event or {}).get("session_id") \
+        and not (event or {}).get("session_title") else []
+    name, source, generated = SI.declared(event or {}, env, entries)
+    if name is None and generated:
+        return None, f"generated ({generated})"
+    return name, source
 
 
 # ------------------------------------------------------------------ the record

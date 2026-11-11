@@ -1,0 +1,206 @@
+"""F119 / CL-643 — a session's declared name read against the Claude Code
+session that actually runs the act (`adaptive_apex/governance/session_identity.py`).
+
+Each PLANT reproduces what the code did before the fix and must read the
+fault; each TWIN is the same path, healthy. The incident replayed is the one
+the fault row records: on 2026-11-11 a fresh session's GENERATED name was
+adaptive-apex-oneclick-prod-21, a board name holding open hands."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from adaptive_apex.governance import session_identity as SI
+from adaptive_apex.governance import session_binding as SB
+from adaptive_apex.governance import shell_law as SL
+from adaptive_apex.governance import safe_commit as SC
+
+ROOT = Path(__file__).resolve().parents[1]
+GEN = "adaptive-apex-oneclick-prod-21"
+
+
+def _reg(tmp_path, *entries):
+    reg = tmp_path / "sessions"
+    reg.mkdir(exist_ok=True)
+    for d in entries:
+        (reg / f"{d['pid']}.json").write_text(json.dumps(d), encoding="utf-8")
+    return reg
+
+
+def _e(pid, name, source="user", sid=None, start=1000):
+    return {"pid": pid, "name": name, "nameSource": source, "sessionId": sid or f"sid-{pid}",
+            "procStart": start}
+
+
+def _alive(*pids_starts):
+    live = dict(pids_starts)
+    return lambda e: e.pid in live and (e.proc_start is None or live[e.pid] == e.proc_start)
+
+
+# ------------------------------------------------------------ the declared name
+def test_plant_a_generated_registry_name_is_not_a_declared_name(tmp_path):
+    """PLANT: the fault. Before CL-643 a generated name was returned as the
+    session's declared name, binding it to another session's board name."""
+    reg = _reg(tmp_path, _e(11, GEN, "derived", sid="sid-fresh"))
+    name, source = SL.declared_session({"session_id": "sid-fresh"}, {}, str(reg))
+    assert name is None
+    assert source == f"generated ({GEN})"
+
+
+def test_twin_a_name_someone_set_is_declared(tmp_path):
+    reg = _reg(tmp_path, _e(12, "A1", "user", sid="sid-a1"))
+    assert SL.declared_session({"session_id": "sid-a1"}, {}, str(reg)) == ("A1", "session_registry")
+
+
+def test_a_generated_name_still_yields_to_AMOS_SESSION_and_the_title(tmp_path):
+    reg = _reg(tmp_path, _e(13, GEN, "derived", sid="sid-g"))
+    assert SL.declared_session({"session_id": "sid-g"}, {"AMOS_SESSION": "A3"}, str(reg)) \
+        == ("A3", "AMOS_SESSION")
+    assert SL.declared_session({"session_id": "sid-g", "session_title": "A4"}, {}, str(reg)) \
+        == ("A4", "session_title")
+
+
+def test_an_entry_recording_no_source_is_the_older_shape_and_reads_declared(tmp_path):
+    reg = tmp_path / "sessions"
+    reg.mkdir()
+    (reg / "1.json").write_text(json.dumps({"sessionId": "sid-1", "name": "prod-zz"}), encoding="utf-8")
+    assert SL.declared_session({"session_id": "sid-1"}, {}, str(reg)) == ("prod-zz", "session_registry")
+    e = SI.read_registry(str(reg))[0][0]
+    assert e.declared and e.source_word == "source unrecorded"
+
+
+# ------------------------------------------------------------- the registry read
+def test_the_registry_reads_a_file_with_bytes_after_its_object_and_names_it(tmp_path):
+    reg = tmp_path / "sessions"
+    reg.mkdir()
+    (reg / "5.json").write_text(json.dumps(_e(5, "A5")) + '"tail"}', encoding="utf-8")
+    (reg / "6.json").write_text("{torn", encoding="utf-8")
+    entries, unread = SI.read_registry(str(reg))
+    assert [e.name for e in entries] == ["A5"]
+    assert any(u.startswith("5.json: bytes after") for u in unread)
+    assert any(u.startswith("6.json (") for u in unread)
+
+
+def test_an_unreadable_registry_is_named(tmp_path):
+    entries, unread = SI.read_registry(str(tmp_path / "absent"))
+    assert entries == [] and unread and "session registry" in unread[0]
+
+
+# ------------------------------------------------------------ liveness and ancestry
+def test_a_reused_pid_is_not_the_session():
+    e = SI.Entry("7.json", 7, "A7", "user", "sid-7", 1000)
+    assert SI.is_alive(e, lambda pid: 1000)
+    assert not SI.is_alive(e, lambda pid: 2000)          # same pid, another process
+    assert not SI.is_alive(e, lambda pid: None)          # gone
+
+
+def test_ancestry_is_nearest_first_and_cycle_safe():
+    assert SI.ancestors(4, {4: 3, 3: 2, 2: 1}) == [4, 3, 2]
+    assert SI.ancestors(1, {1: 2, 2: 1}) == [1, 2]
+
+
+# ------------------------------------------------------------------ the reading
+def _entries(*ds):
+    return [SI.Entry(f"{d['pid']}.json", d["pid"], d["name"], d.get("nameSource"), d["sessionId"],
+                     d["procStart"]) for d in ds]
+
+
+def test_plant_the_incident_a_generated_session_acting_as_a_board_name_is_refused():
+    """PLANT: the 2026-11-11 incident. The act runs under a session whose name
+    Claude Code generated and declares that name, which is a board name."""
+    es = _entries(_e(100, GEN, "derived"), _e(200, "A2"))
+    r = SI.reading(GEN, es, [9, 8, 100, 1], _alive((100, 1000), (200, 1000)))
+    assert r.word == "REFUSED"
+    assert "generated name is not a declared one" in r.refusal and "R-CL643-1" in r.refusal
+    assert "claude -n" in r.refusal
+
+
+def test_twin_a_declared_session_acting_as_itself_agrees():
+    es = _entries(_e(100, "A1"), _e(200, "A2"))
+    r = SI.reading("A1", es, [9, 100, 1], _alive((100, 1000), (200, 1000)))
+    assert r.word == "AGREES" and r.refusal is None and r.detections == []
+    assert r.trailer() == "Session-Observed: A1 (declared, pid 100)"
+
+
+def test_another_declared_name_is_detected_never_refused():
+    es = _entries(_e(100, "A1"), _e(200, "A8"))
+    r = SI.reading("A8", es, [9, 100], _alive((100, 1000), (200, 1000)))
+    assert r.word == "DETECTED" and r.refusal is None
+    assert "28.F(iii)" in r.detections[0] and "pid 200" in r.detections[0]
+
+
+def test_two_live_sessions_under_one_name_are_detected():
+    es = _entries(_e(100, "A1", sid="s1"), _e(300, "A1", sid="s2"))
+    r = SI.reading("A1", es, [9, 100], _alive((100, 1000), (300, 1000)))
+    assert r.word == "DETECTED" and r.refusal is None
+    assert "1 other live session(s) also run as 'A1'" in r.detections[0]
+
+
+def test_a_dead_namesake_is_not_a_collision():
+    es = _entries(_e(100, "A1", sid="s1"), _e(300, "A1", sid="s2"))
+    r = SI.reading("A1", es, [9, 100], _alive((100, 1000)))
+    assert r.word == "AGREES"
+
+
+def test_an_act_with_no_session_ancestor_is_unobserved_and_allowed():
+    es = _entries(_e(100, "A1"))
+    r = SI.reading("A1", es, [9, 8, 1], _alive((100, 1000)))
+    assert r.word == "UNOBSERVED" and r.refusal is None
+    assert r.trailer() == "Session-Observed: unobserved"
+
+
+def test_an_unread_process_table_is_unobserved_and_named():
+    r = SI.reading("A1", _entries(_e(100, "A1")), None)
+    assert r.word == "UNOBSERVED" and "the process table" in r.unread
+
+
+def test_a_stale_entry_on_a_reused_pid_observes_nothing():
+    es = _entries(_e(100, GEN, "derived", start=1000))
+    r = SI.reading(GEN, es, [9, 100], _alive((100, 5555)))
+    assert r.word == "UNOBSERVED"
+
+
+def test_the_live_reading_is_unobserved_under_pytest_by_design(monkeypatch):
+    monkeypatch.delenv(SI.LIVE_UNDER_TEST, raising=False)
+    r = SI.live_reading("A1")
+    assert r.observed is None and r.unread == ["the live reading (under pytest, by design)"]
+
+
+def test_the_live_reading_reads_this_machine_when_asked(monkeypatch, tmp_path):
+    monkeypatch.setenv(SI.LIVE_UNDER_TEST, "1")
+    reg = _reg(tmp_path, _e(1, "nobody", start=1))
+    r = SI.live_reading("A1", sessions_dir=str(reg))
+    assert r.refusal is None                            # pid 1's entry is not this process's ancestor
+
+
+# ------------------------------------------------------------------ the routes
+def test_the_route_refuses_on_the_reading_before_it_reads_the_board():
+    es = _entries(_e(100, GEN, "derived"))
+    r = SI.reading(GEN, es, [9, 100], _alive((100, 1000)))
+    why = SB.route_refusal(GEN, str(ROOT), events=[], identity=r)
+    assert why == r.refusal
+
+
+def test_the_route_prints_a_detection_and_still_reads_the_board(capsys):
+    es = _entries(_e(100, "A1"), _e(200, "A8"))
+    r = SI.reading("A8", es, [9, 100], _alive((100, 1000), (200, 1000)))
+    why = SB.route_refusal("A8", str(ROOT), events=[], identity=r)
+    assert why is not None and "no hand on the board" in why    # the board's own refusal
+    assert "SESSION IDENTITY: declared 'A8'" in capsys.readouterr().err
+
+
+def test_the_observed_trailer_sits_in_the_trailer_block_once():
+    m = SC.with_session_trailer("subject\n\nbody", "A1")
+    m = SC.with_observed_trailer(m, "Session-Observed: A1 (declared, pid 1)")
+    m2 = SC.with_observed_trailer(m, "Session-Observed: A1 (declared, pid 1)")
+    assert m == m2
+    out = SC.with_route_trailer(m)
+    assert out.endswith("Commit-Route: safe_commit\nCommit-Session: A1\nSession-Observed: A1 (declared, pid 1)\n")
+    assert SC.with_observed_trailer("x", None) == "x"
+
+
+def test_no_observed_trailer_is_stamped_under_pytest(monkeypatch):
+    monkeypatch.delenv(SI.LIVE_UNDER_TEST, raising=False)
+    assert SC.observed_trailer("A1") is None

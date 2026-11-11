@@ -223,3 +223,40 @@ def test_twin_a_text_under_the_budget_carries_no_notice(world, monkeypatch):
     full = _compose(world)
     monkeypatch.setattr(H, "BUDGET", len(full))
     assert _compose(world) == full and "not shown" not in full
+
+
+# ------------------------------------------------- F119 / CL-643 (session A1)
+def _live_entry(reg, pid, name, sid, source="user"):
+    from adaptive_apex.governance import session_identity as SI
+    reg.mkdir(exist_ok=True)
+    (reg / f"{pid}.json").write_text(json.dumps({"pid": pid, "name": name, "nameSource": source,
+                                                 "sessionId": sid,
+                                                 "procStart": SI.creation_time(pid)}), encoding="utf-8")
+
+
+def test_plant_a_generated_name_is_printed_no_binding_and_no_hands(world):
+    """PLANT (CL-643): a fresh session whose GENERATED name is a board name
+    holding a hand was printed that hand. It now reads as undeclared."""
+    reg = world["tmp"] / "reg"
+    _live_entry(reg, os.getpid(), "S-A", "sid-fresh", source="derived")
+    out = H.compose({"source": "startup", "cwd": str(world["proj"]), "session_id": "sid-fresh"},
+                    project=str(world["proj"]), vault=world["vault"], env={}, sessions_dir=str(reg))
+    assert "SESSION: no declared name" in out
+    assert "F1-X" not in out
+
+
+def test_twin_a_declared_name_is_printed_its_hands(world):
+    reg = world["tmp"] / "reg"
+    _live_entry(reg, os.getpid(), "S-A", "sid-a")
+    out = H.compose({"source": "startup", "cwd": str(world["proj"]), "session_id": "sid-a"},
+                    project=str(world["proj"]), vault=world["vault"], env={}, sessions_dir=str(reg))
+    assert "OPEN HANDS: F1-X" in out and "NAME COLLISION" not in out
+
+
+def test_a_second_live_window_under_the_name_is_printed_a_collision(world):
+    reg = world["tmp"] / "reg"
+    _live_entry(reg, os.getpid(), "S-A", "sid-a")
+    _live_entry(reg, os.getppid(), "S-A", "sid-b")
+    out = H.compose({"source": "startup", "cwd": str(world["proj"]), "session_id": "sid-a"},
+                    project=str(world["proj"]), vault=world["vault"], env={}, sessions_dir=str(reg))
+    assert f"NAME COLLISION: 1 other live session(s) also run as S-A (pid {os.getppid()})" in out

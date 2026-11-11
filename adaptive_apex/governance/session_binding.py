@@ -45,6 +45,7 @@ from __future__ import annotations
 
 import os
 import subprocess
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
@@ -222,7 +223,7 @@ def check_here(session: Optional[str], cwd, *, paths=None, root=None) -> Verdict
 
 
 def route_refusal(session: Optional[str], repo, *, paths=None, estate_root=None,
-                  events: Optional[Sequence[dict]] = None) -> Optional[str]:
+                  events: Optional[Sequence[dict]] = None, identity=None) -> Optional[str]:
     """The commit route's and the claim route's one call: None when the act
     may proceed, else the refusal text (naming the clause).
 
@@ -240,6 +241,16 @@ def route_refusal(session: Optional[str], repo, *, paths=None, estate_root=None,
     top, common = where(repo)
     if top is None or canon(common) != canon(Path(est_main) / ".git"):
         return None
+    # F119 / CL-643: WHO runs the act, observed from its own process ancestry
+    # (`session_identity`): a session whose name Claude Code generated holds no
+    # hand and is refused; another declared name, or two live sessions under
+    # one name, is DETECTED and printed, never refused (28.F(iii))
+    from adaptive_apex.governance import session_identity as SI
+    r = identity if identity is not None else SI.live_reading(session)
+    if r.refusal:
+        return r.refusal
+    for d in r.detections:
+        print(f"SESSION IDENTITY: {d}", file=sys.stderr)
     evs = list(events) if events is not None else AS._rows(AS.ledger_path())
     v = check(session, repo, events=evs, main_tree=est_main, paths=paths)
     return None if v.ok else v.message

@@ -138,6 +138,27 @@ def binding(session, cwd: str):
     return lines, unread
 
 
+def collision_lines(event: dict, session, sessions_dir=None) -> list:
+    """F119 / CL-643: one line when ANOTHER live Claude Code session runs under
+    this session's declared name (two windows, or two resumes, under one name),
+    else nothing, so the start text spends no budget on a healthy start. A
+    generated name never reaches here: `shell_law.declared_session` declines
+    it, and `binding` then prints that no name is declared."""
+    if not session:
+        return []
+    from adaptive_apex.governance import session_identity as SI
+    from adaptive_apex.governance import shell_law as SL
+    entries, _ = SI.read_registry(SL.SESSIONS_DIR if sessions_dir is None else sessions_dir)
+    own = [e for e in entries if e.session_id and e.session_id == event.get("session_id")]
+    others = SI.namesakes(session, entries, besides=own[0] if own else None)
+    others = [e for e in others if not own or e.session_id != own[0].session_id]
+    if not others:
+        return []
+    return [f"NAME COLLISION: {len(others)} other live session(s) also run as {session} "
+            f"(pid {', '.join(str(e.pid) for e in others)}); claims, commits and hands under one name "
+            f"collide - close or /rename one (CL-643, 28.F(iii))"]
+
+
 def progress_lines(session: str, cwd: str) -> str:
     """F148 / CL-615: the session's open hands' progress from the fix loop's
     builder log, inside `fix_loop.PROGRESS_BUDGET`, placed BEFORE the rules so
@@ -202,6 +223,10 @@ def compose(event: dict, *, project: str, vault=None, env=None, sessions_dir=Non
         unread += u
     except Exception as e:                  # noqa: BLE001 - named, never silent
         unread.append(f"the board ({type(e).__name__}: {e})")
+    try:                                    # F119 / CL-643: two live sessions under this name
+        parts += collision_lines(event, session, sessions_dir)
+    except Exception as e:                  # noqa: BLE001
+        unread.append(f"the session registry ({type(e).__name__}: {e})")
     if session:
         try:                                # F148 / CL-615: where each open hand's build WAS
             parts += ["", progress_lines(session, cwd)]
