@@ -1700,6 +1700,14 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-630": "K05",
     # a live-cache oracle pinned to a file a refetch rewrote
     "CL-631": "K05",
+    # the finish notice is not re-armed automatically
+    "CL-632": "K00:design",
+    # no liveness record for the PreToolUse hook
+    "CL-633": "K00:design",
+    # no reviewed allowlist for routine estate tools under auto mode
+    "CL-634": "K00:design",
+    # the build method has no loadable home
+    "CL-635": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

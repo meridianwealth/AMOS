@@ -1784,6 +1784,24 @@ CLUSTERS = (
         tier=2,
         note="Hussain 2026-11-10 '3 and 4 to prod-db' (items 3 and 4 of the Claude Code feature list) DECLINED PROPOSALS at intake — F121-AGENT-LAW-HOOKS: F121 refuses the standing rules' forbidden git and kill forms and sanctions them; this protects a shared file's CONTENT from a session's own script, reads Write and Edit script bodies, and adds a per-change watcher and snapshot.",
     ),
+    Cluster(
+        key="F151-HOOK-UPKEEP",
+        mechanism="the estate's session hooks need upkeep that is done by hand or not at all: the close finish notice is re-armed by memory, nothing records that the PreToolUse hook RAN (only that it erred), and routine estate tools hit auto-mode classifier denials that push acts to Hussain",
+        rows=("632", "633", "634"),
+        founded_on=("632",),
+        files=("adaptive_apex/governance/close_queue.py", "tools/hooks/pre_tool_use.py", "tools/hooks/session_start.py", ".claude/settings.json"),
+        tier=3,
+        note="Hussain 2026-11-11 'yes' to items 9 and 11 of the Claude Code feature list for A7 DECLINED PROPOSALS at intake — F121-AGENT-LAW-HOOKS: F121 refuses forbidden shell forms and sanctions them; this re-arms a notice and records hook liveness, refusing nothing; F140-CLOSE-COST: F140 is the close's cost, isolation and red labelling; this is re-arming the assistant's finish notice, a session-hook upkeep act, not how a close runs; F148-CONTINUITY-SPINE: F148 carries a build's progress across compaction; this keeps the close notice armed and the hooks observable, not build progress.",
+    ),
+    Cluster(
+        key="F152-METHOD-SKILL",
+        mechanism="the build method is carried by briefs and memory, not by anything a session loads; a pointer skill loads addendum 411 verbatim and FIX_DRILL's order on invocation and survives compaction, restating neither",
+        rows=("635",),
+        founded_on=("635",),
+        files=("FIX_DRILL.md", "MILESTONE_LEDGER.md", ".claude/skills"),
+        tier=3,
+        note="Hussain 2026-11-11 'I've launched A6 for item 8' DECLINED PROPOSALS at intake — F118-RELEASE-GATE-CLEARING: F118 clears release gates; this gives the build method a loadable home, touching FIX_DRILL only by pointing at it; F139-SUITE-TIME-ONE-RUNNER: F139 is test selection and suite time; this is how a session loads the method, not which tests run; F140-CLOSE-COST: F140 is the close route's cost; this is a pointer skill for the method, not the close.",
+    ),
 )
 
 
