@@ -339,7 +339,7 @@ class ScopeContext:
             if state != "IN":
                 return Scope(False, f"{family}: {why}")
             return Scope(True, f"{family}: a {interval} cell; {why}",
-                         {"symbol": sym, "interval": interval})
+                         cell_params(family, sym, interval))
         if family in PROGRAMME_FAMILIES:    # CL-577: the rule's own admitted cells, then the input it reads
             why = _rule_library.pause_reason(family, data_date)    # CL-614: a paused family spends no look
             if why:
@@ -349,14 +349,14 @@ class ScopeContext:
                 return Scope(False, why)
             if family not in RANGE_FAMILIES:
                 return Scope(True, f"{family}: an admitted cell (R-CL577-1)",
-                             {"symbol": sym, "interval": interval})
+                             cell_params(family, sym, interval))
         if family in RANGE_FAMILIES:
             from adaptive_apex.series import range_input as _ri
             verdict = _ri.scope(sym, interval)
             if not verdict.open:
                 return Scope(False, f"{family}: {verdict.reason}")
             return Scope(True, f"{family}: {verdict.reason}",
-                         {"symbol": sym, "interval": interval})
+                         cell_params(family, sym, interval))
         if family in SWING_FAMILIES:
             if interval != "1d":
                 return Scope(False, f"{family} is a daily swing rule (CL-473); "
@@ -374,7 +374,7 @@ class ScopeContext:
             if not sym.upper().startswith("BTC-USD"):
                 return Scope(False, "aux_trend reads BITCOIN hash rate: "
                                     "Bitcoin only")
-            return self._fresh(family, data_date, {"series": "hash-rate"})
+            return self._fresh(family, data_date, cell_params(family, sym, interval))
         if family == "lead_lag":
             if cls != CRYPTO or sym.upper().startswith("BTC-USD"):
                 return Scope(False, "lead_lag: a crypto follower of Bitcoin "
@@ -387,12 +387,12 @@ class ScopeContext:
                     f"data/cache/{_stem(LEADER)}_daily.csv",
                     "the market-data cache (eodhd daily)"))
             return Scope(True, f"leader {LEADER} from the estate's cache",
-                         {"leader": LEADER})
+                         cell_params(family, sym, interval))
         if family == "aux_extreme":
             if cls != EQUITY or not sym.upper().endswith(".US"):
                 return Scope(False, "aux_extreme reads NYSE breadth (TRIN): "
                                     "US-listed equities only")
-            return self._fresh(family, data_date, {"series": "trin"})
+            return self._fresh(family, data_date, cell_params(family, sym, interval))
         if family == "volume_spike":
             vol = self.volume(sym)
             if not vol:
@@ -404,12 +404,12 @@ class ScopeContext:
                     f"vol.{sym}", last, f"data/cache/{_stem(sym)}_ohlcv.csv",
                     "data_vendors/aux_feeds.py (produce_own_volume) over the "
                     "market-data cache (eodhd OHLCV)"))
-            return Scope(True, "own daily volume", {"ticker": sym})
+            return Scope(True, "own daily volume", cell_params(family, sym, interval))
         if family == "vrp_timing":
             if sym.upper() not in VRP_INDEX:
                 return Scope(False, f"vrp_timing: a US equity index that "
                                     f"passes the screen only {VRP_INDEX}")
-            return self._fresh(family, data_date, {})
+            return self._fresh(family, data_date, cell_params(family, sym, interval))
         if family == "low_vol_rank":
             if sym not in self.pass_equities:
                 return Scope(False, "low_vol_rank: a Sharia-PASS equity only")
@@ -417,7 +417,7 @@ class ScopeContext:
                 return Scope(False, f"low_vol_rank: {len(self.pass_equities)} "
                                     f"PASS peers < {MIN_PEERS}")
             return Scope(True, f"ranked among {len(self.pass_equities)} PASS "
-                               "equities", {"ticker": sym})
+                               "equities", cell_params(family, sym, interval))
         raise AssertionError(family)
 
     def _fresh(self, family: str, data_date: str, params) -> Scope:
@@ -536,6 +536,168 @@ def register_sweep_series(rs, ctx: "ScopeContext") -> Dict[str, int]:
             rs.register_aux(f"lvrank.{sym}.{n}", m)
         out[f"lvrank.*.{n}"] = len(member)
     return out
+
+
+#: CL-486 (F125, 2026-11-11): the families whose rule reads a series OTHER than
+#: the price it trades, from the rules' auxiliary store. The first four read a
+#: series the judge REGISTERS before judging (`register_sweep_series`, the gate's
+#: per-cell volume); the last two read a column of the aux files `load_aux`
+#: already holds, and are listed because the forward's freshness refusal covers
+#: them too.
+AUX_FED_FAMILIES = ("vrp_timing", "lead_lag", "low_vol_rank", "volume_spike",
+                    "aux_trend", "aux_extreme")
+
+
+def cell_params(family: str, sym: str, interval: str) -> Optional[dict]:
+    """The overrides the scope injects into `family`'s candidate on the cell
+    (sym, interval), or None for a family the scope does not parameterise.
+
+    CL-486 (F125, 2026-11-11). ONE owner, read by `ScopeContext.decide` (the
+    creation gate, which merges them through `apply_grid`) and by the forward
+    stage (`averaged_position.forward_params`, through `scoped_candidate`), so a
+    frozen strategy replays the point the judge ran and a later scope edit
+    cannot reach one path and not the other — Breck et al. (2019)'s *"different
+    code paths used for generation of training and serving data"*. A pure
+    function of the cell: whether the cell is IN scope is `decide`'s question,
+    never this one's."""
+    if (family in INTRADAY_FAMILIES or family in PROGRAMME_FAMILIES
+            or family in RANGE_FAMILIES):        # decide's own order
+        return {"symbol": sym, "interval": interval}
+    if family == "aux_trend":
+        return {"series": "hash-rate"}
+    if family == "aux_extreme":
+        return {"series": "trin"}
+    if family == "lead_lag":
+        return {"leader": LEADER}
+    if family in ("volume_spike", "low_vol_rank"):
+        return {"ticker": sym}
+    if family == "vrp_timing":
+        return {}
+    return None
+
+
+@dataclass(frozen=True)
+class RuleInput:
+    """One auxiliary series a frozen rule reads: its store name, its rows (a
+    date -> value map, or None for a file-fed column read as it stands), its
+    newest date, and — when it could not be built — why, with its producer."""
+    name: str
+    rows: Optional[Mapping]
+    last: str
+    producer: str
+    absent: Optional[str] = None
+    register: bool = True
+
+
+def forward_peers(root: str) -> Tuple[str, ...]:
+    """The PASS single-company peers the low-volatility ranking is built over,
+    from the same owners the creation loop reads: the merged universe
+    (`prospecting/universe_files.load_universe`, the loop's own merge order)
+    and the screening register (`screening_stage.read_register`). TODAY's set:
+    for the dates the forward trades it is the point-in-time set; a change to
+    an earlier date's membership is a restatement T0 names (R-CL486-2)."""
+    from adaptive_apex.prospecting.universe_files import load_universe
+    from adaptive_apex.research import screening_stage as ss
+    try:
+        register = ss.read_register(os.path.join(root, ss.REGISTER))
+    except Exception:                                   # noqa: BLE001
+        register = {}
+    return pass_equities(load_universe(root), register)
+
+
+def rule_inputs(family: str, params: Mapping, *, root: str,
+                aux: Optional[Mapping] = None,
+                peers: Optional[Tuple[str, ...]] = None) -> Tuple[RuleInput, ...]:
+    """CL-486: the auxiliary series `family`'s rule reads under its FROZEN
+    `params`, built by the producers the sweep uses (`ScopeContext`,
+    `live_vix`), named by the params themselves — the ticker, the leader, the
+    window — so the forward reads exactly what the judge registered for the
+    cell. Never raises: an input that cannot be built is returned with
+    `absent` set and its producer named. Empty for a family that reads no aux
+    series. `aux` is the store as `load_aux` holds it (for the file-fed
+    columns); `peers` overrides `forward_peers` (a test seam)."""
+    if family not in AUX_FED_FAMILIES:
+        return ()
+    p = dict(params or {})
+    ctx = ScopeContext(root=root, pass_equities=(), aux=aux or {}, vix={})
+    out: List[RuleInput] = []
+
+    def _input(name, rows, producer, register=True):
+        rows = dict(rows or {})
+        last = max(rows) if rows else ""
+        out.append(RuleInput(name, rows if register else None, last, producer,
+                             None if rows else "no rows", register))
+
+    try:
+        if family == "volume_spike":
+            t = str(p.get("ticker") or "")
+            _input(f"vol.{t}", ctx.volume(t) if t else {},
+                   f"data/cache/{_stem(t)}_ohlcv.csv (the market-data cache, "
+                   "eodhd OHLCV; aux_feeds.produce_own_volume)")
+        elif family == "lead_lag":
+            lead = str(p.get("leader") or "")
+            rows = read_closes(os.path.join(root, "data", "cache",
+                                            f"{_stem(lead)}_daily.csv")) if lead else []
+            _input(f"px.{lead}", dict(rows),
+                   f"data/cache/{_stem(lead)}_daily.csv (the market-data cache)")
+        elif family == "vrp_timing":
+            _input(str(p.get("vix", "vix")), live_vix(root),
+                   FEEDS["vrp_timing"][1] + " (" + FEEDS["vrp_timing"][2] + ")")
+        elif family == "low_vol_rank":
+            t, n, q = str(p.get("ticker") or ""), p.get("N"), p.get("q")
+            pe = tuple(sorted(peers if peers is not None else forward_peers(root)))
+            if not t or n is None or q is None:
+                rows = {}
+            elif len(pe) < MIN_PEERS:
+                out.append(RuleInput(f"lvrank.{t}.{n}", None, "", "the PASS peers",
+                                     f"{len(pe)} PASS peers < {MIN_PEERS}"))
+                return tuple(out)
+            else:
+                rows = ScopeContext(root=root, pass_equities=pe, aux={},
+                                    vix={}).low_vol_n(n, q).get(t, {})
+            _input(f"lvrank.{t}.{n}", rows,
+                   "family_scope.low_vol_membership over the PASS peers' "
+                   "cached daily closes")
+        else:                                   # aux_trend, aux_extreme: file-fed
+            name = str(p.get("series") or "")
+            _input(name, (aux or {}).get(name, {}),
+                   FEEDS[family][1] + " (" + FEEDS[family][2] + ")",
+                   register=False)
+    except Exception as exc:                            # noqa: BLE001
+        out.append(RuleInput(f"{family}.inputs", None, "", "family_scope.rule_inputs",
+                             f"unreadable: {type(exc).__name__}: {exc}"[:200]))
+    return tuple(out)
+
+
+def input_block(inputs, last_bar: str) -> Optional[str]:
+    """Why a forward step on a series ending `last_bar` may not run, or None.
+
+    An input that is absent, or whose newest date is more than `STALE_DAYS`
+    calendar days before the series' newest bar, would make the rule hold its
+    last reading or flat — a QUIET period that is really a missing input
+    (CL-480's indistinguishable shape). The sweep PARKS such a cell; the
+    forward BLOCKS the leg, named. `STALE_DAYS` is the scope's own bound, read,
+    never a second number (R-CL486-3)."""
+    for x in inputs:
+        if x.absent:
+            return f"{x.name} absent ({x.absent}); producer: {x.producer}"[:300]
+        if last_bar and _days(x.last, last_bar) > STALE_DAYS:
+            return (f"{x.name} stale: last {x.last}, series to {last_bar[:10]} "
+                    f"(> {STALE_DAYS} days); producer: {x.producer}")[:300]
+    return None
+
+
+def register_rule_inputs(rs, inputs) -> Dict[str, object]:
+    """Put each REGISTERED input into the rules' auxiliary store, exactly as the
+    sweep does (`rs.register_aux`), and return the stored objects by name so a
+    caller can check they survived (`load_aux` renews the store when an aux
+    file changes, which would drop them)."""
+    stored = {}
+    for x in inputs:
+        if x.register and x.rows:
+            rs.register_aux(x.name, x.rows)
+            stored[x.name] = rs.load_aux().get(x.name)
+    return stored
 
 
 #: ~~The library's specification file and its measured records — the two

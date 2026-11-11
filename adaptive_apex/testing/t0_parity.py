@@ -222,11 +222,113 @@ def _rule_signals(family: str, params: Mapping,
         return {d: 1 for d, _ in series}
     import scripts.run_specifications as rs
     fn = rs.SINGLE[family]
-    pos, out = 0, {}
-    for i in range(rs.WARMUP, len(series)):
-        pos = fn(series, i, params, pos)
-        out[series[i][0]] = int(bool(pos))
+
+    def _run():
+        pos, out = 0, {}
+        for i in range(rs.WARMUP, len(series)):
+            pos = fn(series, i, params, pos)
+            out[series[i][0]] = int(bool(pos))
+        return out
+
+    # CL-486 (F125, 2026-11-11): an aux-fed rule reads the series the judge
+    # REGISTERED for it, built by the same producers and named by its frozen
+    # params (`family_scope.rule_inputs`). Absence is the runners' to refuse
+    # (`forward_input_block`); here an input that exists is registered, and one
+    # that does not leaves the rule as it always was.
+    return with_inputs(family, [params], _run)
+
+
+def with_inputs(family: str, points: Sequence, compute):
+    """Register the aux inputs every point in `points` reads, run `compute()`,
+    and return its answer — once the store is shown to still hold what was
+    registered. `load_aux` renews the store when an aux file changes (F14),
+    which drops a registered series, so a dropped input means `compute` read a
+    different store: re-register and recompute once, then refuse. A family that
+    reads no aux series registers nothing and runs as it always did. Used by
+    `_rule_signals` (a point) and `averaged_position.station_positions` (every
+    member)."""
+    stored = {}
+    for p in points:
+        stored.update(_register_inputs(family, p))
+    out = compute()
+    if stored and not _inputs_survived(stored):
+        stored = {}
+        for p in points:
+            stored.update(_register_inputs(family, p))
+        out = compute()
+        if not _inputs_survived(stored):
+            raise ParityDefect(
+                f"{family}: the registered aux inputs {sorted(stored)} were "
+                "dropped from the rules' store twice while the rule ran (an aux "
+                "file refreshed under it); no signal is recorded on a rule "
+                "that read a different store from the one registered")
     return out
+
+
+#: CL-486: where the forward reads the inputs from. None = the tree the rules
+#: module lives in (`run_specifications.REPO`, whose `data/` a release
+#: junctions onto the live tree) — the root the creation loop reads them from.
+AUX_ROOT: Optional[str] = None
+
+
+def _aux_root() -> str:
+    if AUX_ROOT is not None:
+        return AUX_ROOT
+    import scripts.run_specifications as rs
+    return str(rs.REPO)
+
+
+def _inputs(family: str, params: Mapping):
+    from adaptive_apex.research import family_scope as fs
+    if family not in fs.AUX_FED_FAMILIES:
+        return ()
+    import scripts.run_specifications as rs
+    return fs.rule_inputs(family, params, root=_aux_root(), aux=rs.load_aux())
+
+
+def _register_inputs(family: str, params: Mapping) -> dict:
+    from adaptive_apex.research import family_scope as fs
+    import scripts.run_specifications as rs
+    return fs.register_rule_inputs(rs, _inputs(family, params))
+
+
+def _inputs_survived(stored: Mapping) -> bool:
+    import scripts.run_specifications as rs
+    aux = rs.load_aux()
+    # an input read back as None was dropped between its registration and
+    # the read-back itself: never a survival
+    return all(obj is not None and aux.get(name) is obj
+               for name, obj in stored.items())
+
+
+def forward_input_block(family: str, params: Mapping,
+                        series: Sequence) -> Optional[str]:
+    """CL-486 (R-CL486-3): why a forward leg of `family` may not be stepped on
+    `series`, or None. A rule input that is absent, or older than the scope's
+    `STALE_DAYS` against the series' newest bar, would replay as a held or
+    flat position — a QUIET period that is really a missing input. Both daily
+    runners read this BEFORE the step and block the leg by name, the way an
+    unreachable series is blocked. Never raises: an unreadable input is a
+    block naming why."""
+    from adaptive_apex.research import family_scope as fs
+    from adaptive_apex.testing.averaged_position import STATION_KEY, is_station
+    if family not in fs.AUX_FED_FAMILIES:
+        return None
+    series = list(series)
+    if not series:
+        return None
+    # a station's members each read their own inputs (an lvrank window each)
+    points = (list((params or {})[STATION_KEY].get("member_params") or [])
+              if is_station(params) else [params])
+    why = None
+    try:
+        for p in points:
+            why = fs.input_block(_inputs(family, p), str(series[-1][0]))
+            if why:
+                break
+    except Exception as exc:                            # noqa: BLE001
+        why = f"rule inputs unreadable: {type(exc).__name__}: {exc}"[:300]
+    return f"rule input: {why}" if why else None
 
 
 def _read_jsonl(path) -> list:

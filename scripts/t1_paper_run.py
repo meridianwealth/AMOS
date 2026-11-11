@@ -236,6 +236,16 @@ def main() -> None:
             # `scripts/mc_cl482_forward_trusted_prefix.py`. Never raises.
             fs = consumable(series, (spec or {}).get("symbol") or inst, interval)
             tail_exclusion[key] = fs.record()
+            # CL-486 (F125, R-CL486-3): an aux-fed rule whose input is absent
+            # or stale would step as held or flat — a QUIET leg that is really
+            # a missing input. Blocked by name before anything is consumed.
+            from adaptive_apex.testing.t0_parity import forward_input_block
+            _why = forward_input_block(family, params, fs.kept)
+            if _why:
+                blocked[f"{sid}|{inst}|{interval}"] = _why
+                print(f"{sid:<14} {inst} BLOCKED: {_why[:100]}")
+                leg_status.append((key, BLOCKED, _why[:200]))
+                continue
             # F16 / CL-480: record what this step consumes BEFORE it steps
             # (`_record_consumed` above; guarded, never stops the step).
             _record_consumed(inst, interval, spec, fs, s["verified_on"],

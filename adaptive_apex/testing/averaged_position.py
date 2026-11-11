@@ -77,7 +77,8 @@ def is_station_object(judged_object: Optional[Mapping]) -> bool:
             and judged_object.get("kind") == STATION_KIND)
 
 
-def station_spec(family: str, judged_object: Mapping) -> dict:
+def station_spec(family: str, judged_object: Mapping,
+                 over: Optional[Mapping] = None) -> dict:
     """The frozen params block for a station pass: `{STATION_KEY: {...}}`.
 
     Re-derives every member's parameters from the family's pre-registered grid
@@ -92,7 +93,15 @@ def station_spec(family: str, judged_object: Mapping) -> dict:
     from adaptive_apex.research.station_doors import member_key
     if family not in rs.GRIDS:
         raise StationUnreproducible(f"{family}: no pre-registered grid")
-    grid = rs.GRIDS[family][0]
+    # CL-486 (F125): a SCOPED family's station was built over the grid the
+    # cell's scope set (`apply_grid`), so its members are re-derived from that
+    # grid (`family_scope.scoped_grid` with the cell's `over`); unscoped, a
+    # `volume_spike` member keyed ticker=ADBE.US could never match.
+    if over is not None:
+        from adaptive_apex.research import family_scope as _fs
+        grid = _fs.scoped_grid(rs, family, over)
+    else:
+        grid = rs.GRIDS[family][0]
     by_key = {member_key(p): dict(p) for p in grid}
     members = [str(m) for m in judged_object.get("members") or []]
     if sorted(members) != sorted(by_key):
@@ -142,11 +151,23 @@ def forward_params(strategy: Mapping) -> dict:
     family's cited grid point, or nothing for buy-and-hold."""
     family = str(strategy.get("family") or "")
     obj = strategy.get("judged_object")
+    # CL-486 (F125, 2026-11-11): a SCOPED family runs the point the judge ran —
+    # the cell's injected params (`family_scope.cell_params`, the gate's own
+    # function) merged into the candidate, or into every station member.
+    # Before this the forward ran `volume_spike` on SPY's volume and
+    # `low_vol_rank` on no ticker, and refused every scoped station. A family
+    # the scope does not parameterise gets None and runs what it always ran.
+    from adaptive_apex.research import family_scope as _fs
+    over = (None if family == "buy_and_hold" else
+            _fs.cell_params(family, str(strategy.get("instrument") or ""),
+                            str(strategy.get("interval") or "1d")))
     if is_station_object(obj):
-        return station_spec(family, obj)
+        return station_spec(family, obj, over=over)
     if family == "buy_and_hold":
         return {}
     import scripts.run_specifications as rs
+    if over is not None:
+        return _fs.scoped_candidate(rs, family, over)
     return rs.GRIDS[family][1]
 
 
@@ -161,8 +182,13 @@ def station_positions(family: str, spec: Mapping,
     series = list(series)
     if len(series) <= rs.WARMUP:
         return {}
-    pos = {k: sd.member_positions(series, fn, p, rs.WARMUP)
-           for k, p in zip(st["members"], st["member_params"])}
+    # CL-486 (F125): each member reads the aux series the judge registered for
+    # it, named by its own params (an lvrank member per window), registered
+    # before the walk exactly as `t0_parity._rule_signals` does for a point
+    from adaptive_apex.testing.t0_parity import with_inputs
+    pos = with_inputs(family, st["member_params"], lambda: {
+        k: sd.member_positions(series, fn, p, rs.WARMUP)
+        for k, p in zip(st["members"], st["member_params"])})
     dates = [series[i][0] for i in range(rs.WARMUP, len(series))]
     station = se.ensemble(pos, dates=dates,
                           logret=sd.bar_logrets(series, rs.WARMUP), cost=0.0,

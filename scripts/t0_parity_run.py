@@ -95,6 +95,15 @@ def main() -> None:
             # forming newest bar is held back, NAMED on the row, and checked
             # once it completes (`forward_series.consumable`; never raises).
             fs = consumable(series, (spec or {}).get("symbol") or inst, interval)
+            # CL-486 (F125, R-CL486-3): an aux-fed rule whose input is absent
+            # or stale would record a held or flat signal it never decided.
+            # Blocked by name, as an unreachable series is.
+            from adaptive_apex.testing.t0_parity import forward_input_block
+            _why = forward_input_block(family, params, fs.kept)
+            if _why:
+                blocked[f"{sid}|{inst}|{interval}"] = _why
+                print(f"{sid:<14} {inst} BLOCKED: {_why[:100]}")
+                continue
             try:
                 r = run_parity(PARITY, FROZEN, strategy_id=key,
                                family=family, instrument=inst,

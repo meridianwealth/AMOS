@@ -1162,6 +1162,14 @@ NON_RECORD_SITES = {
         'tmp.write_text("".join(_j.dumps(r) + "\\n" for r in rows[ok[-1]:]), encoding="utf-8")':
             "plant P2's truncated parity copy beside one world's temp parity record, unlinked after the call; never data/tester/",
     },
+    # A3's F125 / CL-486 gate (2026-11-11). Read before declaring: its one site
+    # writes a planted cache CSV inside one world's tempfile.TemporaryDirectory
+    # (removed when the world ends), or inside the I4 perturbation's own
+    # TemporaryDirectory; the record goes through write_record.
+    'scripts/mc_cl486_forward_aux_replay.py': {
+        'with open(path, "w", newline="", encoding="utf-8") as fh:':
+            "one world's planted cache CSV under its TemporaryDirectory, removed after the world; never data/cache/",
+    },
     # prod-c5's F43 / CL-482 gate (2026-11-03). Read before declaring: its two
     # sites write one world's planted cache file and sidecar inside that
     # world's tempfile.mkdtemp root (removed in run_world's finally); the
