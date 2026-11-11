@@ -1057,8 +1057,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "9d1e02d8bb8b8d037bd29ef17a522a00614d0098"~~   # its pin, struck 2026-11-10 by the F150 / CL-620 + CL-621 fold below
 #: ~~UNFOLDED_CL_BASELINE = 92   # 2026-11-10 by the F150 / CL-620 + CL-621 fold (prod-db, ledger addendum 1123; left since the pin: CL-620, CL-621; arrived: none) MEASURED with tools/ratchet_pin.py at vault 9397ba7~~
 #: ~~UNFOLDED_CL_VAULT = "9397ba75366c2b39e743a9a92b967dae3c5e5bec"~~   # its pin, struck 2026-11-10 by the F139 hand #2 fold below
-UNFOLDED_CL_BASELINE = 91   # 2026-11-10 by the F139 hand #2 fold (prod-0d, ledger addendum 1126; left since the pin: CL-560, CL-574, CL-623; arrived: CL-624, CL-625) MEASURED with tools/ratchet_pin.py at vault 93156ba
-UNFOLDED_CL_VAULT = "93156ba3903dfde0ca599047d85f81409807a451"
+#: ~~UNFOLDED_CL_BASELINE = 91~~   # 2026-11-10 by the F139 hand #2 fold (prod-0d, ledger addendum 1126; left since the pin: CL-560, CL-574, CL-623; arrived: CL-624, CL-625) MEASURED with tools/ratchet_pin.py at vault 93156ba
+#: ~~UNFOLDED_CL_VAULT = "93156ba3903dfde0ca599047d85f81409807a451"~~   # its pin, struck 2026-11-11 by the F140 / CL-628 fold below
+UNFOLDED_CL_BASELINE = 94   # 2026-11-11 by the F140 / CL-628 fold (prod-6c, a note under ledger addendum 1120; left since the pin: CL-628; arrived: CL-626, CL-627, CL-628, CL-629) MEASURED with tools/ratchet_pin.py at vault a3f97dd
+UNFOLDED_CL_VAULT = "a3f97dd4cd3a0356a91e21661c0c0c3a6eff8a57"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1525,6 +1527,7 @@ FOLDED_CL_IDS = frozenset({
     "604",    # FOLDED_DONE (no register row) - no gate GREEN crosses a day, RULED R-CL604-1 (F140, addendum 1115)
     "607",    # FOLDED_DONE (no register row) - closes keep every selected gate, RULED R-CL607-1, no code (F140, addendum 1117)
     "617",    # FOLDED_DONE (no register row) - a close keeps each red's reason beside its node in the run file (F140, addendum 1120)
+    "628",    # FOLDED_DONE (no register row) - a red with a long node id keeps its reason too (F140, a note under addendum 1120)
     "615",    # FOLDED_DONE (no register row) - a board hand's progress in the builder log, carried across compaction and restart (F148, addendum 1121)
     "584",    # FOLDED_DONE (no register row) - a one-point registered grid builds a station, a pick is still refused (F147, addendum 1119)
     "614",    # FOLDED_DONE (no register row) - NR4 refused by the breadth door, nr7_close paused from 2026-11-10 data (F147, ~~addendum 1123~~ addendum 1124, corrected 2026-11-10: 1123 is prod-db's F150)

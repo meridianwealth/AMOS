@@ -2347,6 +2347,9 @@ CL_DISPOSITION: dict = {
     # F140 (2026-11-10, prod-6c, addendum 1120): CL-617 a close keeps each red's reason, pytest's own
     # "- <reason>", beside its node in the run file (commit f78ec8c1)
     "617": FOLDED_DONE,
+    # F140 (2026-11-11, prod-6c, a note under addendum 1120): CL-628 the child pytest gets a 1000-column terminal,
+    # so a red with a long node id keeps its reason (commit 4473ff73)
+    "628": FOLDED_DONE,
     # F148 (2026-11-10, prod-6c, addendum 1121): CL-615 a board hand's progress lives in the fix loop's builder
     # log, carried by PreCompact, the start hook and a status line; dead holders reported, never freed
     # (56aad24a, 7a129e8f, a8334b7c; R-CL615-1 and R-CL615-2 RATIFIED)
