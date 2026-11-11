@@ -1114,8 +1114,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "d29bbc38ba35e20bb02809210fba3a117e28f16c"~~   # its pin, struck 2026-11-11 by the F156 / CL-652 fold below
 #: ~~UNFOLDED_CL_BASELINE = 86   # 2026-11-11 by the F156 / CL-652 fold (A8, ledger addendum 1161; left since the pin: CL-652; arrived: none) MEASURED with tools/ratchet_pin.py at vault fc92bb3~~   # struck 2026-11-11 by the F149 / CL-618 + CL-619 + CL-630 fold below
 #: ~~UNFOLDED_CL_VAULT = "fc92bb348c02e5708356abfacf1393b9e764d878"~~   # its pin, struck 2026-11-11 by the F149 / CL-618 + CL-619 + CL-630 fold below
-UNFOLDED_CL_BASELINE = 83   # 2026-11-11 by the F149 / CL-618 + CL-619 + CL-630 fold (A1, ledger addendum 1162; left since the pin: CL-618, CL-619, CL-630; arrived: none) MEASURED with tools/ratchet_pin.py at vault 96375c8
-UNFOLDED_CL_VAULT = "96375c831c2d1d6038ab71e8925a315ec1620ff7"
+#: ~~UNFOLDED_CL_BASELINE = 83~~   # 2026-11-11 by the F149 / CL-618 + CL-619 + CL-630 fold (A1, ledger addendum 1162; left since the pin: CL-618, CL-619, CL-630; arrived: none) MEASURED with tools/ratchet_pin.py at vault 96375c8
+#: ~~UNFOLDED_CL_VAULT = "96375c831c2d1d6038ab71e8925a315ec1620ff7"~~   # its pin, struck 2026-11-11 by the F22 / CL-546, CL-644, CL-659, CL-661 fold below
+UNFOLDED_CL_BASELINE = 79   # 2026-11-11 by the F22 / CL-546 + CL-644 + CL-659 + CL-661 fold (A2, ledger addendum 1163; left since the pin: CL-546, CL-644, CL-659, CL-661; arrived: none) MEASURED with tools/ratchet_pin.py at vault ae4639e
+UNFOLDED_CL_VAULT = "ae4639edfb944264dd5d22afd216a448042af57a"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1630,6 +1632,10 @@ FOLDED_CL_IDS = frozenset({
     "642",    # FOLDED_DONE (no register row) - the door's hand records its tree and line (F27, addendum 1154)
     "645",    # FOLDED_DONE (no register row) - one build-wave computation behind --status and --waves (F27, addendum 1154)
     "657",    # FOLDED_DONE (no register row) - one cluster-number space and door lock across worktrees (F27, addendum 1154)
+    "546",    # FOLDED_DONE (no register row) - an absent paper registry or T2 status reads ABSENT on the tier line, never 0 (F22, addendum 1163)
+    "644",    # FOLDED_DONE (no register row) - a git that cannot answer names why, in the one git environment (F22, addendum 1163)
+    "659",    # FOLDED_DONE (no register row) - the store freeze serves stores from a disk snapshot, memory one chunk (F22, addendum 1163)
+    "661",    # FOLDED_DONE (no register row) - the pre-sample driver removes its scratch and restores the loop module (F22, addendum 1163)
     "656",    # FOLDED_DONE (no register row) - the commit, claim and close routes refuse a second live session under one name (F159, addendum 1149)
     "462",    # FOLDED_DONE (no register row) - the F100 gate's pytest lists only folders it owns; a void run exits the harness code (F100, addendum 1157)
     "622",    # FOLDED_DONE (no register row) - the rule programme's coverage counts only rules the hunt runs on the day asked (F142, addendum 1158)

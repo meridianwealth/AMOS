@@ -2475,6 +2475,14 @@ CL_DISPOSITION: dict = {
     "642": FOLDED_DONE,
     "645": FOLDED_DONE,
     "657": FOLDED_DONE,
+    # F22 (2026-11-11, A2, addendum 1163): CL-546 an absent paper registry or T2 status reads ABSENT on
+    # the tier line, never 0; CL-644 a git that cannot answer names why, in the one git environment;
+    # CL-659 the store freeze serves stores from a disk snapshot; CL-661 the pre-sample driver removes
+    # its scratch and restores the loop module (c86d3ad1)
+    "546": FOLDED_DONE,
+    "644": FOLDED_DONE,
+    "659": FOLDED_DONE,
+    "661": FOLDED_DONE,
     # F159 (2026-11-11, A1, addendum 1149): CL-656 the commit, claim and close routes refuse an act while
     # another live session runs under the same name, as ruled in addendum 1147 (2154f378; vault 914e2f7a)
     "656": FOLDED_DONE,
