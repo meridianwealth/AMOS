@@ -1708,6 +1708,12 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-634": "K00:design",
     # the build method has no loadable home
     "CL-635": "K00:design",
+    # plant an E store born after the block was written; the block must carry
+    # it without a session running the generator
+    "CL-636": "K05",
+    # plant a CRLF .gitignore; a splice must leave every byte outside the
+    # block identical
+    "CL-637": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
