@@ -1571,7 +1571,7 @@ CLUSTERS = (
     Cluster(
         key="F125-FORWARD-AUX-REPLAY",
         mechanism="the forward replay runs aux-fed rules without the series the creation judge registered for them",
-        rows=("486",),
+        rows=("486", "663"),
         founded_on=("486",),
         files=("adaptive_apex/testing/t0_parity.py", "adaptive_apex/research/family_scope.py"),
         tier=2,
