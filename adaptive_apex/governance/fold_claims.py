@@ -132,17 +132,68 @@ def validate_units(units: Iterable[str]) -> List[str]:
     return out
 
 
+def name_key(name: Optional[str]) -> Optional[str]:
+    """CL-640 (F91, 2026-11-11): the ONE key a claimed or touched name is
+    compared by. ``module::NAME`` and ``NAME`` are one binding: Python binds a
+    def, a class and an assignment in the same module namespace ("If a name is
+    bound at the module level, it is a global variable", Language Reference
+    4.2.1), so the two spellings can never name two things a commit could edit
+    apart. `touched_symbols` spells a constant ``module::NAME``; a claim spelled
+    ``path::NAME`` was granted and then matched nothing, so it refused no peer
+    and refused its own holder (106 of 1,029 named claims on the live ledger,
+    research/R-CL639-CL640-claim-route.md). A pseudo-name (``module::<expr>``)
+    is a statement class, not a binding, and is never aliased."""
+    if name and name.startswith("module::"):
+        rest = name[len("module::"):]
+        if rest.isidentifier():
+            return rest
+    return name
+
+
+def canonical_units(units: Iterable[str], source_of) -> Tuple[List[str], List[str]]:
+    """CL-640: (units, notes). A named unit on a Python file is spelled the way
+    `touched_symbols` names what a commit edits: a module-level binding as
+    ``path::module::NAME``, a def or class as ``path::NAME``. ``source_of(path)``
+    returns the file's text or None (absent, not Python): such a unit is kept as
+    given. A name the file does not bind is kept and NOTED — it guards that name
+    once it is created (a new helper), never silently nothing."""
+    out, notes = [], []
+    for u in units:
+        p, n = split_unit(u)
+        src = source_of(p) if (n and p.endswith(".py")) else None
+        if src is None or n in (IMPORTS, DOCSTRING):
+            out.append(unit(p, n))
+            continue
+        try:
+            names = toplevel_names(src)
+        except SyntaxError:
+            out.append(unit(p, n))
+            notes.append(f"{unit(p, n)}: the file does not parse; the name is kept as given")
+            continue
+        key = name_key(n)
+        if key in names:
+            out.append(unit(p, key))
+        elif f"module::{key}" in names:
+            out.append(unit(p, f"module::{key}"))
+        else:
+            out.append(unit(p, n))
+            notes.append(f"{unit(p, n)}: not a top-level name of the file now; it guards "
+                         "that name only once the name is created")
+    return sorted(set(out)), notes
+
+
 def overlap(a: Iterable[str], b: Iterable[str]) -> Set[str]:
     """The units of `a` that collide with `b`: the same unit, or a whole file
     against any part of it. A proven append-only record collides with nothing
-    (CL-437)."""
+    (CL-437). Names compare by `name_key` (CL-640)."""
     bs = {split_unit(x) for x in b}
-    bs = {(p, n) for p, n in bs if not proven_append_record(p)}
+    bs = {(p, name_key(n)) for p, n in bs if not proven_append_record(p)}
     whole_b = {p for p, n in bs if n is None}
     parts_b = {p for p, n in bs}
     hit = set()
     for x in a:
         p, n = split_unit(x)
+        n = name_key(n)
         if proven_append_record(p):
             continue
         if (p, n) in bs or p in whole_b or (n is None and p in parts_b):
@@ -256,8 +307,13 @@ def decide(st: State, session: str, cluster: str, want: Iterable[str],
 
 def claim(ledger: str, session: str, cluster: str, want: Iterable[str], *,
           on: str, head: str = "", researched_at: str = "",
-          alone: bool = False) -> Decision:
-    """Read-decide-append under one lock. Returns what was recorded."""
+          alone: bool = False, deferred: Optional[Dict[str, str]] = None) -> Decision:
+    """Read-decide-append under one lock. Returns what was recorded.
+
+    `deferred` (CL-639): {row: its open clause} for each ruling-blocked row the
+    claim was granted past because its open part waits on this build's
+    measurement (`claim_readiness`); written on the granted row so the record
+    says which owed parts the build ran under."""
     want = sorted({norm_unit(u) for u in want})
     bad = validate_units(want)
     if bad:
@@ -270,6 +326,8 @@ def claim(ledger: str, session: str, cluster: str, want: Iterable[str], *,
                "units": d.units, "on": on}
         if d.verb == "claim":
             row.update(head=head, researched_at=researched_at, alone=alone)
+            if deferred:
+                row["deferred"] = dict(sorted(deferred.items()))
         else:
             row["holders"] = d.holders
         if d.verb == "wait" and st.waiting.get(k, {}).get("holders") == d.holders \
@@ -395,7 +453,11 @@ def check_commit(st: State, session: Optional[str], path: str,
     record is refused only for want of a session (CL-437).
     """
     path = norm_path(path)
-    held = st.holdings_on(path)
+    # CL-640: every name compares by its one key, whichever spelling claimed it
+    held = [(h, name_key(n)) for h, n in st.holdings_on(path)]
+    if touched is not None:
+        touched = {name_key(t) for t in touched}
+    new = {name_key(t) for t in new}
     if not held:
         return []
     if session is None:

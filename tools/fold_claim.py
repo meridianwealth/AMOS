@@ -76,6 +76,20 @@ def _forecast_units(c, repo: str):
     return units, unresolved
 
 
+def _block_cells(ids, repo: str):
+    """({row id: its Needs-a-ruling cell}, the ledger's addendum numbers) for the
+    rows blocking a claim, read by the sitting's own row split (CL-639)."""
+    from adaptive_apex.alerts import rulings as RL
+    from adaptive_apex.governance.vault_path import vault_root
+    want = set(ids)
+    cells = {}
+    for c in RL._fault_rows(str(vault_root())):
+        cid = c[0].strip("| *")
+        if cid in want:
+            cells[cid] = c[7]
+    return cells, RL._ledger_addenda(repo)
+
+
 def _print_reverify(repo: str, units, since: str) -> None:
     paths = sorted({FCL.split_unit(u)[0] for u in units})
     mine = {FCL.split_unit(u) for u in units}
@@ -179,6 +193,7 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None) -> int
     # claim
     c = _cluster(a.cluster)
     alone = a.alone or bool(c and c.alone)
+    deferred = {}                     # CL-639: rows whose open part waits on this build
     if not a.no_ruling_check and c is not None:
         from tools import fold_clusters as FC
         try:
@@ -189,9 +204,27 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None) -> int
             return 1
         hits = FC.ruling_blocked(qids).get(c.key)
         if hits:
-            print(f"REFUSED: {c.key} is ruling-blocked by {', '.join(hits)} — "
-                  "a blocked cluster holds no claim; research it to station 3")
-            return 1
+            # CL-639 (F91): a row ruled in part, whose open part waits on a
+            # measurement THIS build makes, does not block it (claim_readiness)
+            from adaptive_apex.governance import claim_readiness as CR
+            try:
+                cells, held = _block_cells(hits, repo)
+            except Exception as exc:                   # pragma: no cover
+                cells, held = {}, None
+                print(f"  (the blocking rows' cells are unreadable: {exc}; every one blocks)")
+            reads = [CR.read_block(h, cells.get(h), held) for h in hits]
+            blocking = [r.row for r in reads if r.verdict == CR.BLOCKS]
+            deferred = {r.row: r.clause for r in reads if r.verdict == CR.DEFERRED_TO_BUILD}
+            if blocking:
+                print(f"REFUSED: {c.key} is ruling-blocked by {', '.join(blocking)} — "
+                      "a blocked cluster holds no claim; research it to station 3")
+                for r in reads:
+                    if r.verdict == CR.BLOCKS:
+                        print(f"  {r.row}: {r.clause}")
+                print("  (if a row's open part waits on a measurement this build makes, "
+                      "the record must say so: \"<the part> still open, set by him after "
+                      "<the measurement>\" — tools/record_ruling.py --still-open)")
+                return 1
     want = [FCL.norm_unit(u) for u in a.file + a.fn]
     if a.from_forecast:
         if c is None:
@@ -204,11 +237,24 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None) -> int
     if not want:
         print("REFUSED: nothing to claim — pass --file / --fn or --from-forecast")
         return 1
+    # CL-640 (F91): spell every named unit the way the commit route names
+    # what a commit edits, so a claim on a constant guards it
+    def _src(p):
+        f = os.path.join(repo, p)
+        try:
+            with open(f, encoding="utf-8") as fh:
+                return fh.read()
+        except OSError:
+            return None
+    want, notes = FCL.canonical_units(want, _src)
+    for n in notes:
+        print(f"  NOTE {n}")
     key = c.key if c else a.cluster
     head = SC.rev(repo, "HEAD")
     try:
         d = FCL.claim(ledger, a.session, key, want, on=today, head=head,
-                      researched_at=a.researched_at or "", alone=alone)
+                      researched_at=a.researched_at or "", alone=alone,
+                      deferred=deferred)
     except ValueError as exc:
         print(f"REFUSED: {exc}")
         return 1
@@ -216,6 +262,11 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None) -> int
         print(f"CLAIMED {a.session}/{key} at {head[:9]}:")
         for u in d.units:
             print(f"    {u}")
+        for row, why in sorted(deferred.items()):
+            print(f"  DEFERRED TO THIS BUILD {row} (ruled in part; still owed to Hussain "
+                  f"after the measurement): {why}")
+            print("    build and measure; set nothing it leaves open — the open part "
+                  "goes to amos-assistant with the measurement")
         _print_reverify(repo, d.units, a.researched_at or "")
         return 0
     print(f"{d.verb.upper()}: {d.reason}")
