@@ -124,3 +124,125 @@ def test_hand_file_wins_and_writer_is_idempotent(tmp_path):
     assert write_discovered(out, path, on="2026-09-10") is False  # no churn
     text = open(path, encoding="utf-8").read()
     assert "MACHINE-WRITTEN" in text and "hand" in text.lower()
+
+
+# --- F133 / CL-527, CL-528: admission reads the ROW, not the spelling ------
+
+SPWO_REL = "data/cache/catalogue_certified_spwo.json"
+LISTING_REL = "data/cache/catalogue_us_listing.json"
+
+
+def _holdings_snapshot(rows, verified_on="2026-09-18"):
+    return {"board": "S&P Developed ex-US Shariah via SPWO", "fund": "SPWO",
+            "verified_on": verified_on, "fetched_on": verified_on,
+            "tickers": [r["routed"] for r in rows], "holdings": rows}
+
+
+def _row(ticker, name, cusip, weight, routed=None):
+    return {"ticker": ticker, "routed": routed or ticker, "name": name,
+            "cusip": cusip, "weight_pct": weight}
+
+
+def test_cl527_plant_cash_rows_of_a_holdings_file_never_become_equities(tmp_path):
+    """PLANT (RED on 91c0a6a0): the fund's own row says SWISS FRANC,
+    identifier CASHCHF, weight 0.0. Admission spelled it CHF.US."""
+    _snap(tmp_path, SPWO_REL, _holdings_snapshot([
+        _row("TSM", "Taiwan Semiconductor Manufacturing Co Ltd",
+             "874039100", 20.81),
+        _row("CHF", "SWISS FRANC", "CASHCHF", 0.0),
+        _row("CAD", "CANADIAN DOLLAR", "CASHCAD", -0.02),
+        _row("HKD", "HONG KONG DOLLAR", "CASHHKD", 0.0)]))
+    out, report = discover(HAND, root=str(tmp_path))
+    syms = {e["symbol"] for e in out["equities_singles"]}
+    assert syms == {"TSM.US"}
+    refused = {r["symbol"]: r for r in report["equities_refused"]}
+    assert set(refused) == {"CHF.US", "CAD.US", "HKD.US"}
+    assert "CASHCHF" in refused["CHF.US"]["reason"]
+    assert refused["CHF.US"]["row_name"] == "SWISS FRANC"
+
+
+def test_cl527_twin_securities_with_valid_identifiers_still_admit(tmp_path):
+    """TWIN (GREEN on 91c0a6a0 and after): a CUSIP, a SEDOL, an ISIN and a
+    FIGI, each with a correct check digit, are securities and admit."""
+    _snap(tmp_path, SPWO_REL, _holdings_snapshot([
+        _row("MSFT", "Microsoft Corp", "594918104", 9.58),
+        _row("ASML NA", "ASML Holding NV", "B929F46", 3.14,
+             routed="AMS:ASML"),
+        _row("NVDA", "NVIDIA Corp", "US67066G1040", 13.7),
+        _row("IBM", "International Business Machines", "BBG000BLNNH6", 1.0)]))
+    out, report = discover(HAND, root=str(tmp_path))
+    syms = {e["symbol"] for e in out["equities_singles"]}
+    assert syms == {"MSFT.US", "ASML.AS", "NVDA.US", "IBM.US"}
+    assert not report.get("equities_refused")
+
+
+def test_cl528_plant_a_pair_of_one_currency_is_not_a_pair(tmp_path):
+    """PLANT (RED on 91c0a6a0): USDUSD is a constant 1.0 the vendor lists."""
+    hand = dict(HAND, forex=HAND["forex"] + [
+        {"symbol": "GBPUSD.FOREX", "screening": "PASS-ratified-spot-conditions"}])
+    _snap(tmp_path, FOREX_CATALOGUE, {
+        "fetched_on": "2026-09-09",
+        "pairs": ["USDUSD", "EUREUR", "GBPGBP", "EURGBP"]})
+    out, report = discover(hand, root=str(tmp_path))
+    assert [e["symbol"] for e in out["forex"]] == ["EURGBP.FOREX"]
+    assert sorted(r["symbol"] for r in report["forex_refused"]) == [
+        "EUREUR.FOREX", "GBPGBP.FOREX", "USDUSD.FOREX"]
+
+
+def test_cl527_venue_listing_witnesses_the_us_spelling(tmp_path):
+    """The vendor's US listing (fetched after the snapshot) must name the
+    spelling as a common stock: an ETF under the ticker, or no listing at
+    all, refuses with the reading named."""
+    _snap(tmp_path, SPWO_REL, _holdings_snapshot([
+        _row("MSFT", "Microsoft Corp", "594918104", 9.58),
+        _row("JPYX", "Some Real Co", "037833100", 1.0),
+        _row("GONE", "Delisted Co", "68389X105", 0.5)]))
+    _snap(tmp_path, LISTING_REL, {"fetched_on": "2026-11-06", "venues": {
+        "MSFT": {"exchange": "NASDAQ", "type": "Common Stock"},
+        "JPYX": {"exchange": "NASDAQ", "type": "ETF"}}})
+    out, report = discover(HAND, root=str(tmp_path))
+    assert {e["symbol"] for e in out["equities_singles"]} == {"MSFT.US"}
+    refused = {r["symbol"]: r["reason"] for r in report["equities_refused"]}
+    assert "ETF" in refused["JPYX.US"]
+    assert "not in the venue listing" in refused["GONE.US"]
+
+
+def test_cl527_a_listing_older_than_the_snapshot_witnesses_nothing(tmp_path):
+    """A listing fetched BEFORE the holdings date cannot speak for a name
+    listed since: absence there is unwitnessed (named), never a refusal."""
+    _snap(tmp_path, SPWO_REL, _holdings_snapshot([
+        _row("NEWCO", "New Listing Inc", "037833100", 1.0)]))
+    _snap(tmp_path, LISTING_REL, {"fetched_on": "2026-08-01", "venues": {}})
+    out, report = discover(HAND, root=str(tmp_path))
+    assert {e["symbol"] for e in out["equities_singles"]} == {"NEWCO.US"}
+    assert "NEWCO.US" in report["equities_listing_unwitnessed"]
+
+
+def test_cl527_withdraw_moves_only_discovery_approvals_of_refused_symbols():
+    from adaptive_apex.prospecting.catalogue_discovery import withdraw_refused
+    from adaptive_apex.prospecting.screening_gate import (
+        APPROVED, PENDING, ScreeningBuckets, ScreenVerdict)
+    b = ScreeningBuckets()
+    for inst, basis in (
+            ("CHF.US", "catalogue discovery (addendum 231): PASS-business+index"),
+            ("USDUSD.FOREX", "hand-ruled screening (addenda 136-137, "
+                             "ratified): PASS-ratified-spot-conditions"),
+            ("NVDA.US", "equity_screen v1: DJIM/S&P Shariah member")):
+        b.put(ScreenVerdict(instrument=inst, venue="ibkr", bucket=APPROVED,
+                            basis=basis, screened_on="2026-10-01",
+                            valid_until="2026-12-31"))
+    report = {"equities_refused": [
+                  {"symbol": "CHF.US", "reason": "cash row"},
+                  {"symbol": "NVDA.US", "reason": "planted"}],
+              "forex_refused": [{"symbol": "USDUSD.FOREX",
+                                 "reason": "base equals quote"}]}
+    moved = withdraw_refused(b, report, on="2026-11-11",
+                             protected={"NVDA.US"},
+                             valid_until="2026-12-31")
+    assert sorted(moved) == ["CHF.US", "USDUSD.FOREX"]
+    assert b.get("CHF.US", "ibkr").bucket == PENDING
+    assert "cash row" in b.get("CHF.US", "ibkr").basis
+    assert b.get("NVDA.US", "ibkr").bucket == APPROVED
+    assert withdraw_refused(b, report, on="2026-11-12",
+                            protected={"NVDA.US"},
+                            valid_until="2026-12-31") == []

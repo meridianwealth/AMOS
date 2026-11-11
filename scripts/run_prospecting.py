@@ -196,6 +196,23 @@ def main() -> int:
         print("discovery gaps:", "; ".join(_disc_report["gaps"]))
     print("discovery:",
           {k: len(v) for k, v in _discovered.items() if v} or "none new")
+    # F133 / CL-527, CL-528: a symbol discovery now REFUSES (a cash row of
+    # a holdings file, a self-pair, a spelling the venue does not list as an
+    # equity) loses the approval an earlier pass gave it, so the synced
+    # universe drops it this tick instead of when the approval expires. A
+    # hand-file or equity-table approval rests on a ruling and is untouched.
+    from adaptive_apex.prospecting.catalogue_discovery import (
+        withdraw_refused as _withdraw)
+    _withdrawn = _withdraw(
+        buckets, _disc_report, on=on, valid_until=valid_until,
+        protected={str(s.get("symbol")) for v in _hand.values()
+                   for s in (v or []) if isinstance(s, dict)}
+        | {row[0] for row in _ETABLE})
+    _refused_n = (len(_disc_report.get("equities_refused") or [])
+                  + len(_disc_report.get("forex_refused") or []))
+    if _refused_n or _withdrawn:
+        print(f"discovery refused {_refused_n}; approvals withdrawn: "
+              f"{', '.join(_withdrawn) or 'none'}")
 
     _notes = {str(s.get("symbol")): str(s.get("screening", ""))
               for cls in ("commodities", "forex", "equities_singles")

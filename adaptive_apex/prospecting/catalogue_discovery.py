@@ -89,6 +89,186 @@ COMMODITY_WATCHLIST: Tuple[Tuple[str, str], ...] = (
 )
 
 
+# ------------------------------------------- F133 / CL-527, CL-528: the ROW
+#
+# THE GAP (R3, named): admission read only the SPELLING of a vendor symbol
+# (a 1-to-6-letter ticker became a .US equity, a six-letter string a FOREX
+# pair) and never the row it came from. A fund's holdings file is not a list
+# of securities: SEC Rule 6c-11(a)(1) defines portfolio holdings as "the
+# securities, assets or other positions held", and (c)(1)(i) asks only for a
+# "CUSIP or other identifier" per line (grade A, the rule's own text), so
+# the SPWO file's thirteen CASH<ccy> lines are lawful rows that are not
+# companies any board certified. What ran in the absence: CHF.US, HKD.US,
+# SAR.US ... entered as PASS-business+index, and three of them (HKD.US,
+# SAR.US, JPY.US) resolve to LIVE vendor series of unrelated issuers, so no
+# staleness check ever stopped them. research/R-CL527-CL528-catalogue-
+# admission.md carries the sources, the measurement and the break test.
+#
+# WHAT THIS DOES THAT THE CHECK DOES NOT REQUIRE: every refusal is a record
+# with its reason and the row's own words; a refused symbol's earlier
+# discovery approval is WITHDRAWN from the screening register
+# (`withdraw_refused`), so the synced universe and the creation loop drop it
+# on their next pass instead of hunting it until the approval expires; and
+# the venue's own listing is read as a witness for every US spelling, so a
+# ticker that resolves to an ETF or to nothing is refused with the reading.
+
+#: The US venue listing record (`scripts/fetch_us_listing_venues.py`).
+US_LISTING = "data/cache/catalogue_us_listing.json"
+
+#: The vendor listing types that are an equity single. Chosen a priori from
+#: the listing's own vocabulary (measured 2026-11-11: FUND, Common Stock,
+#: ETF, Mutual Fund, Preferred Stock, Warrant, Unit, Notes, INDEX, BOND,
+#: ETC); a certified index's constituent is an issuer's common stock, and
+#: the vendor files ADRs under Common Stock too (333 of 346 admitted .US
+#: names read Common Stock; the rest are the refusals this fold names).
+EQUITY_LISTING_TYPES = frozenset({"Common Stock"})
+
+
+def _char_value(c: str) -> int:
+    """CUSIP/SEDOL/ISIN/FIGI character values: 0-9 as themselves, A=10 ... Z=35."""
+    return int(c) if c.isdigit() else ord(c) - 55
+
+
+def _cusip_ok(x: str) -> bool:
+    """CUSIP (ANSI X9.6): 8 characters + a modulus-10 double-add-double
+    check digit over the character values (letters A=10; * @ # = 36-38)."""
+    if len(x) != 9 or not x[8].isdigit():
+        return False
+    total = 0
+    for i, c in enumerate(x[:8]):
+        if c.isdigit() or ("A" <= c <= "Z"):
+            v = _char_value(c)
+        elif c in "*@#":
+            v = 36 + "*@#".index(c)
+        else:
+            return False
+        if i % 2 == 1:
+            v *= 2
+        total += v // 10 + v % 10
+    return (10 - total % 10) % 10 == int(x[8])
+
+
+def _sedol_ok(x: str) -> bool:
+    """SEDOL (LSEG): 6 characters, no vowels, weights 1 3 1 7 3 9, check
+    digit (10 - weighted sum mod 10) mod 10."""
+    if len(x) != 7 or not x[6].isdigit():
+        return False
+    if any(c in "AEIOU" or not (c.isdigit() or "A" <= c <= "Z") for c in x[:6]):
+        return False
+    total = sum(_char_value(c) * w for c, w in zip(x[:6], (1, 3, 1, 7, 3, 9)))
+    return (10 - total % 10) % 10 == int(x[6])
+
+
+def _isin_ok(x: str) -> bool:
+    """ISIN (ISO 6166): two-letter country prefix, nine alphanumerics, and a
+    Luhn check digit over the string with letters expanded to their values."""
+    if len(x) != 12 or not x[:2].isalpha() or not x[-1].isdigit():
+        return False
+    if not all(c.isdigit() or "A" <= c <= "Z" for c in x):
+        return False
+    digits = "".join(str(_char_value(c)) for c in x)
+    total = 0
+    for i, d in enumerate(reversed(digits)):
+        n = int(d)
+        if i % 2 == 1:
+            n *= 2
+            n = n // 10 + n % 10
+        total += n
+    return total % 10 == 0
+
+
+def _figi_ok(x: str) -> bool:
+    """FIGI (OMG FIGI 1.0): 12 characters, no vowels, 'G' third, and a
+    modified Luhn over the character values with every second character
+    from the left doubled and the digits of each product summed."""
+    if len(x) != 12 or x[2] != "G" or not x[-1].isdigit():
+        return False
+    if not all(c.isdigit() or "A" <= c <= "Z" for c in x):
+        return False
+    if any(c in "AEIOU" for c in x[:11]):
+        return False
+    total = 0
+    for i, c in enumerate(x[:11]):
+        v = _char_value(c)
+        if i % 2 == 1:
+            v *= 2
+        total += sum(int(d) for d in str(v))
+    return (10 - total % 10) % 10 == int(x[11])
+
+
+def identifier_kind(identifier: str) -> Optional[str]:
+    """Which security-identifier standard ``identifier`` satisfies by its
+    OWN check digit: 'CUSIP', 'SEDOL', 'ISIN', 'FIGI', or None. A cash or
+    currency line (CASHCHF), a contingent right (003654100CVR) and a blank
+    satisfy none."""
+    x = (identifier or "").strip().upper()
+    if _figi_ok(x):
+        return "FIGI"
+    if _isin_ok(x):
+        return "ISIN"
+    if _cusip_ok(x):
+        return "CUSIP"
+    if _sedol_ok(x):
+        return "SEDOL"
+    return None
+
+
+def holding_refusal(row: Mapping) -> Optional[str]:
+    """Why a holdings ROW is not a security, read from the row itself, or
+    None when its identifier is a security's by its own check digit."""
+    ident = str(row.get("cusip") or "").strip()
+    if identifier_kind(ident) is not None:
+        return None
+    return (f"holdings row is not a security: identifier {ident or '(blank)'!r}"
+            " satisfies no security-identifier check digit (CUSIP, SEDOL,"
+            f" ISIN, FIGI); the row names it {str(row.get('name') or '')!r},"
+            f" weight {row.get('weight_pct')!r}")
+
+
+def pair_refusal(pair: str) -> Optional[str]:
+    """CL-528: why a six-letter vendor pair is not an exchange rate, or None.
+    A currency against itself is a constant 1.0 (USDUSD 1h: 35,956 bars,
+    one distinct value)."""
+    if len(pair) == 6 and pair[:3] == pair[3:]:
+        return (f"base equals quote ({pair[:3]}): a constant 1.0, not an "
+                "exchange rate")
+    return None
+
+
+def listing_witnesses(listed_on: str, verified_on: str) -> bool:
+    """A venue listing can testify that a spelling is NOT listed only when
+    it was fetched on or after the holdings date: an older list cannot
+    speak for a name listed since."""
+    return bool(listed_on) and bool(verified_on) and listed_on >= verified_on
+
+
+def withdraw_refused(buckets, report: Mapping, *, on: str,
+                     protected: set, valid_until: str) -> List[str]:
+    """Move every refused symbol's APPROVED verdict to PENDING, with the
+    refusal as its basis, unless the symbol is ``protected`` (the hand file
+    or the equity table: those approvals rest on a ruling, not on
+    discovery). Returns the symbols moved; a second call moves nothing."""
+    from adaptive_apex.prospecting.screening_gate import (
+        APPROVED, PENDING, ScreenVerdict)
+    moved: List[str] = []
+    for key in ("equities_refused", "forex_refused"):
+        for r in report.get(key) or ():
+            sym = str(r.get("symbol"))
+            if sym in protected:
+                continue
+            for v in buckets.all_verdicts():
+                if v.instrument != sym or v.bucket != APPROVED:
+                    continue
+                buckets.put(ScreenVerdict(
+                    instrument=sym, venue=v.venue, bucket=PENDING,
+                    basis=(f"withdrawn {on} by catalogue discovery (F133 / "
+                           f"CL-527, CL-528): {r.get('reason')}; prior "
+                           f"approval was: {v.basis}"),
+                    screened_on=on, valid_until=valid_until))
+                moved.append(sym)
+    return sorted(set(moved))
+
+
 def _load_json(root: str, rel: str) -> Optional[dict]:
     p = os.path.join(root, rel)
     if not os.path.exists(p):
@@ -137,11 +317,16 @@ def discover(hand: Mapping, root: str = ".",
     else:
         ccys = _ruled_currencies(hand)
         added = []
+        fx_refused: List[dict] = []
         taken = set()
         for pair in sorted(set(map(str, fx.get("pairs", [])))):
             if len(pair) != 6 or pair[:3] not in ccys or pair[3:] not in ccys:
                 continue     # a new currency is a new admission act
             sym = f"{pair}.FOREX"
+            why = pair_refusal(pair)
+            if why is not None:
+                fx_refused.append({"symbol": sym, "reason": why})
+                continue
             reverse = f"{pair[3:]}{pair[:3]}.FOREX"
             if sym in have or sym in taken:
                 continue
@@ -159,6 +344,7 @@ def discover(hand: Mapping, root: str = ".",
                          "strategies only — carry monetisation fails")})
             added.append(sym)
         report["forex_added"] = added
+        report["forex_refused"] = fx_refused
         report["forex_currency_set"] = sorted(ccys)
 
     # Certified-index snapshots, MULTI-BOARD (extended 2026-09-09,
@@ -191,9 +377,67 @@ def discover(hand: Mapping, root: str = ".",
         plain = _re.compile(r"^[A-Z]{1,6}$")
         regions: Dict[str, str] = {}
         unrouted = []
+        refused: Dict[str, dict] = {}
+        listing = _load_json(root, US_LISTING)
+        venues = (listing or {}).get("venues") or {}
+        listed_on = str((listing or {}).get("fetched_on") or "")
+        unwitnessed: List[str] = []
         for board, s in snaps:
             snap_dates.append(str(s.get("verified_on")))
+            # F133 / CL-527: a snapshot that carries its rows is read row by
+            # row; a non-security row is refused by its own record. A
+            # tickers-only snapshot (the hand-verified top-25 stubs) has no
+            # row to read, and the report names it.
+            rows = s.get("holdings")
+            bad = set()
+            if isinstance(rows, list):
+                for r in rows:
+                    why = holding_refusal(r)
+                    if why is None:
+                        continue
+                    t = str(r.get("routed") or r.get("ticker") or "")
+                    bad.add(t)
+                    if plain.match(t):
+                        sym = f"{t}.US"
+                    else:
+                        sym = (route_listing(t) or (t, ""))[0]
+                    refused.setdefault(sym, {
+                        "symbol": sym, "reason": why, "board": board,
+                        "row_name": str(r.get("name") or ""),
+                        "row_identifier": str(r.get("cusip") or "")})
+            else:
+                report.setdefault("equities_rowless_snapshots", []).append(
+                    board)
+            verified = str(s.get("verified_on") or "")
             for t in set(map(str, s.get("tickers", []))):
+                if t in bad:
+                    continue
+                if plain.match(t) and listing is not None:
+                    # The venue's own listing witnesses the US spelling, and
+                    # only when it was fetched on or after the holdings date
+                    # (an older list cannot speak for a newer listing).
+                    entry = venues.get(t)
+                    if entry is None and listing_witnesses(listed_on,
+                                                           verified):
+                        refused.setdefault(f"{t}.US", {
+                            "symbol": f"{t}.US", "board": board,
+                            "reason": (f"not in the venue listing fetched "
+                                       f"{listed_on} (holdings dated "
+                                       f"{verified}): no US listing under "
+                                       "this spelling")})
+                        continue
+                    if entry is not None and str(entry.get("type")) \
+                            not in EQUITY_LISTING_TYPES:
+                        refused.setdefault(f"{t}.US", {
+                            "symbol": f"{t}.US", "board": board,
+                            "reason": (f"the venue listing fetched "
+                                       f"{listed_on} files {t} as "
+                                       f"{entry.get('type')!r} on "
+                                       f"{entry.get('exchange')}, not an "
+                                       "equity single")})
+                        continue
+                    if entry is None:
+                        unwitnessed.append(f"{t}.US")
                 if plain.match(t):
                     sym = f"{t}.US"
                     boards_of.setdefault(sym, []).append(board)
@@ -228,6 +472,13 @@ def discover(hand: Mapping, root: str = ".",
         report["equities_added"] = added
         report["equities_boards"] = len(snaps)
         report["equities_unrouted_waiting"] = sorted(set(unrouted))
+        report["equities_refused"] = [refused[k] for k in sorted(refused)
+                                      if k not in boards_of]
+        report["equities_listing_unwitnessed"] = sorted(set(unwitnessed))
+        if listing is None:
+            report["gaps"].append(
+                f"equities: no venue listing at {US_LISTING} - every US "
+                "spelling is admitted UNWITNESSED (identity not read)")
 
     added = []
     for sym, basis in COMMODITY_WATCHLIST:
