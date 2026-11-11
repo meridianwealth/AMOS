@@ -837,21 +837,27 @@ def _f28_breakeven_bps(sid: str) -> float | None:
     """The strategy's F28 cost dial from its creation pass row — gross
     capture per round trip, the cost at which net capture is zero
     (`creation_feedback.f28_block`). None where no pass row carries one:
-    a gap, never a zero."""
-    if not PASSES.exists():
-        return None
-    for line in PASSES.read_text(encoding="utf-8").splitlines():
+    a gap, never a zero. F153 / CL-520: a T1 re-entrant's row is its re-run's,
+    on the failures ledger, read through `testing/reentry.reentrant_row`."""
+    row = None
+    for line in (PASSES.read_text(encoding="utf-8").splitlines()
+                 if PASSES.exists() else ()):
         if not line.strip():
             continue
         try:
-            row = json.loads(line)
+            got = json.loads(line)
         except json.JSONDecodeError:
             continue
-        if row.get("strategy_id") == sid:
-            f28 = row.get("f28") or {}
-            v = f28.get("cost_dial_bps")
-            return float(v) if v is not None else None
-    return None
+        if got.get("strategy_id") == sid:
+            row = got
+            break
+    if row is None:
+        from adaptive_apex.testing.reentry import reentrant_row
+        row = reentrant_row(REPO, sid)
+    if row is None:
+        return None
+    v = (row.get("f28") or {}).get("cost_dial_bps")
+    return float(v) if v is not None else None
 
 
 def _delay_wait_reason(sid: str) -> "str | None":
@@ -861,10 +867,9 @@ def _delay_wait_reason(sid: str) -> "str | None":
     (`fill_convention.delay_wait_reason`); None where it was not, or where
     the venue's delay is now measured, or where no pass row exists."""
     from adaptive_apex.research import fill_convention as fc
-    if not PASSES.exists():
-        return None
     row = None
-    for line in PASSES.read_text(encoding="utf-8").splitlines():
+    for line in (PASSES.read_text(encoding="utf-8").splitlines()
+                 if PASSES.exists() else ()):
         if f'"{sid}"' not in line:
             continue
         try:
@@ -873,6 +878,10 @@ def _delay_wait_reason(sid: str) -> "str | None":
             continue
         if got.get("strategy_id") == sid:
             row = got
+    if row is None:
+        # F153 / CL-520: a T1 re-entrant's judged row is its re-run's
+        from adaptive_apex.testing.reentry import reentrant_row
+        row = reentrant_row(REPO, sid)
     if row is None:
         return None
     rec = None

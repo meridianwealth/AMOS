@@ -149,9 +149,11 @@ LOOPS = {
     # R-CL521-1 (i) (addendum 1063) that the live path is one scheduler in one
     # process, registered here. It reads Kraken's and IBKR's bars for every
     # SUB-DAY holder, decides with the registered family rule and records each
-    # tick under data/loop_state/; it places NO order (the order module waits
-    # on CL-521's time-in-force ruling). With no sub-day holder it writes an
-    # hourly heartbeat, so a silent store is a dead loop.
+    # tick under data/loop_state/. Registered WITHOUT --live, so its order
+    # module (CL-521's IOC, ruled under addendum 1065) records every intent
+    # HELD and sends nothing; sending is the operator's act (addendum 1155).
+    # With no sub-day holder it writes an hourly heartbeat, so a silent store
+    # is a dead loop.
     "bar_loop": (["scripts/loop_bars.py", "--continuous"],
                  "data/loop_state/bar_loop_run.log"),
     # F72 / CL-227 (2026-10-15): the venue fill capture. It ran in no loop,

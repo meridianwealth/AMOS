@@ -230,6 +230,14 @@ def intake_sweep(on: str) -> dict:
                 admitted.append(sid)
                 known.add(sid)
                 keys.add(key)
+    # F153 / CL-520 (RULED, note under ledger addendum 1155): a T1 re-entrant
+    # enters through its OWN admission record, verified against the ledgers,
+    # never through the passes ledger; its verdict of record stays FAILED.
+    from adaptive_apex.testing import reentry as _re
+    _ri = _re.intake(REPO, known=known, registry_path=REGISTRY, pool_path=POOL, on=on)
+    admitted += _ri["admitted"]
+    halted += [f"T1 re-entry refused: {why}" for why in _ri["refused"]]
+    waiting += _ri["waiting"]
     return {"admitted": admitted, "halted": halted,
             "duplicates_surfaced": duplicates,
             "parked_settled": parked_new, "waiting": waiting}

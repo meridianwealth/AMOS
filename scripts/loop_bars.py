@@ -29,8 +29,16 @@ What it does, per wake:
    the venue, the decision and the broker's close. That store is what
    `bar_scheduler.scheduler_bound` derives the delay bound from.
 
-What it does NOT do: place, size or cancel an order (the ORDER module waits
-on CL-521's time-in-force ruling), touch the tester's cadence, or read EODHD.
+5. Hands each decision change to the ORDER module
+   (`adaptive_apex/runtime/bar_orders.py`, CL-521's time-in-force RULED in the
+   note under addendum 1065: a marketable IOC with a 10 s deadline). The
+   registered loop runs in SHADOW: every intent is recorded HELD and nothing is
+   sent; only `--live`, the operator's act, sends, through the live root, the
+   venue account lock and the one order journal (ledger addendum 1155).
+
+What it does NOT do: touch the tester's cadence, read EODHD, or step the
+paper twin, the parity check or the promotion decision, which stay on the
+tester's cycle and write per bar (R-CL521-1 (viii), F132).
 The wall clock is read here, in the runner, and handed to the pure functions
 as `now` (the determinism rule).
 """

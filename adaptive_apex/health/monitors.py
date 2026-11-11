@@ -1520,8 +1520,16 @@ def c33(ctx):  # feed verification: registry rows verified against the
     if reg:
         unverified = [r for r in reg if not r.get("spec_hash")
                       or not r.get("verified_on")]
+        # F153 / CL-520 (ruled under addendum 1155): a T1 re-entrant's
+        # authority is its OWN admission record, not the passes ledger; it is
+        # verified only where that record names it, and its status says FAILED
+        # of record. Any other status that is not "passed" still disagrees.
+        from adaptive_apex.testing.reentry import REENTRY_STATUS, STORE as _RE_STORE
+        _adm = {str(a.get("strategy_id")) for a in (ctx.jsonl("/".join(_RE_STORE)) or [])}
         unpassed = [r for r in reg
-                    if r.get("scorecard_status") != "passed"]
+                    if r.get("scorecard_status") != "passed"
+                    and not (r.get("scorecard_status") == REENTRY_STATUS
+                             and str(r.get("strategy_id")) in _adm)]
         if unverified:
             problems.append(f"{len(unverified)}/{len(reg)} registry rows "
                             "without spec hash + verification date")

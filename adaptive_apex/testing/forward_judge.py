@@ -617,7 +617,11 @@ def run_cycle(repo, *, on: str,
     from adaptive_apex.testing.forward_registry import read as _read_registry
     _view = _read_registry(repo)
     registry = _view.live
-    passes = _jsonl(repo / "data" / "loop_state" / "bg_passes.jsonl")
+    # F153 / CL-520: the passes ledger, plus each T1 re-entrant's own judged
+    # row (`testing/reentry.py`), so a re-entrant is judged under the R-CL-16
+    # limit its re-run recorded rather than read as ABSENT and never stopped.
+    from adaptive_apex.testing.reentry import creation_rows_at
+    passes = creation_rows_at(repo)
     profiles, _ = profiles_from_passes(passes)
     created = creation_limits(passes)
     lessons, closed = _lessons_by_strategy(

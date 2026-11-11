@@ -486,7 +486,10 @@ def measure(repo, run_on: str, *, write: bool = True) -> dict:
     reg = [s for s in _jsonl(p("data/tester/registry.jsonl"))
            if s.get("strategy_id") not in void]
     passes = {}
-    for r in _jsonl(p("data/loop_state/bg_passes.jsonl")):
+    # F153 / CL-520: a T1 re-entrant's judged row is in the failures ledger;
+    # the one reader adds it, so its consumed vintage is read like any holder's.
+    from adaptive_apex.testing.reentry import creation_rows_at
+    for r in creation_rows_at(repo):
         passes.setdefault(r.get("strategy_id"), r)
     parity: Dict[str, Dict[str, object]] = {}
     for r in _jsonl(p("data/tester/t0_parity.jsonl")):

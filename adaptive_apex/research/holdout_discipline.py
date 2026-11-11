@@ -129,7 +129,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Optional, Sequence
+from typing import Mapping, Optional, Sequence
 
 #: The verdict of record is the cell's FIRST judgement, by store order.
 #: Addendum 642: *"the first holdout read of a cell is the verdict of
@@ -155,6 +155,18 @@ RETRY_ALLOWED = "RETRY_ALLOWED"
 #: 642's floor, which is about *"a later read of the SAME held-out data"*,
 #: does not reach it: `clamp` lets its verdict stand in both directions.
 PRESAMPLE_RETRY = "PRESAMPLE_RETRY"
+#: F153 / CL-520 (R-CL517-2 (iv), ledger addendum 1057; RULED by Hussain in
+#: the notes under addenda 1148 and 1155): a cell judged under the a-priori
+#: delay bound, or under a derived bound that has since drifted, is RE-RUN on
+#: the SAME consumed window with ONLY the delay changed. That is a later read
+#: of the same held-out data, so 642's floor holds in full: `clamp` treats it
+#: like any re-read, and a FAIL of record stays FAILED whatever the judge
+#: computes. What the judge computed before the clamp is still READ
+#: (`computed_final`), because the ruling sends a failed cell that would have
+#: passed to T1 forward paper through its own admission record, never to the
+#: pass ledger. Each re-run is a counted look (the live KC4 pool, and the
+#: cell's own count below).
+BOUND_REJUDGE = "BOUND_REJUDGE"
 #: Something the decision needs is missing. **Unknown is not zero and it is
 #: not "fine"** — the same rule `selection_overfit.holdout_reads` follows for
 #: the prior count, and the rule whose absence let the "read once" note sit
@@ -162,12 +174,16 @@ PRESAMPLE_RETRY = "PRESAMPLE_RETRY"
 UNDECIDABLE = "UNDECIDABLE"
 
 DECISIONS = (FIRST_READ, PASS_STANDS, FAIL_OF_RECORD_STANDS,
-             RETRY_ALLOWED, UNDECIDABLE, PRESAMPLE_RETRY)
+             RETRY_ALLOWED, UNDECIDABLE, PRESAMPLE_RETRY, BOUND_REJUDGE)
 
 #: Decisions on which the caller may run the judge.
-MAY_JUDGE = (FIRST_READ, RETRY_ALLOWED, PRESAMPLE_RETRY)
+MAY_JUDGE = (FIRST_READ, RETRY_ALLOWED, PRESAMPLE_RETRY, BOUND_REJUDGE)
 #: Decisions whose look is a COUNTED trial beyond the first (643 (3), CL-41 (i)).
-COUNTED_RETRIES = (RETRY_ALLOWED, PRESAMPLE_RETRY)
+COUNTED_RETRIES = (RETRY_ALLOWED, PRESAMPLE_RETRY, BOUND_REJUDGE)
+
+#: The clamp note's own first word when it lowered a computed pass. `clamp`
+#: writes it and `computed_final` reads it, so the two cannot drift.
+CLAMPED_MARK = "CLAMPED to the verdict of record"
 
 
 class HoldoutDisciplineMisuse(Exception):
@@ -523,7 +539,7 @@ def clamp(decision: HoldoutDecision, final: bool) -> tuple:
         return final, ""
     if final and decision.verdict_of_record is False:
         return False, (
-            "CLAMPED to the verdict of record: this cell FAILED its first "
+            CLAMPED_MARK + ": this cell FAILED its first "
             f"holdout read ({decision.verdict_of_record_on}) and a later "
             "read of the same held-out data cannot grant it a pass "
             f"(CL-140 (a), addendum 642). The gate read "
@@ -600,3 +616,46 @@ def presample_decision(prior: Sequence[PriorRead], *, block_first: str,
         verdict_of_record_on=None if rec is None else rec.run_on,
         reads_before=len(prior),
         counted_retries=sum(1 for p in prior if p.counted_retry))
+
+
+def bound_rejudge_decision(prior: Sequence[PriorRead], *, of_strategy: str,
+                           kind: str, figure_basis: str) -> HoldoutDecision:
+    """CL-520's re-run, decided from the cell's own record.
+
+    `prior` is this cell's earlier judgements in store order; the FIRST is the
+    verdict of record (642). The re-run reads the same held-out data as that
+    record, so it is never a fresh look in 643 (2)'s sense and `clamp` keeps
+    a FAIL of record failed; a PASS of record may be taken away (642's own
+    words), which is the retire-only half of the ruling. Refused
+    (UNDECIDABLE) where the record is empty, since then there is nothing to
+    re-run, or where the record does not say whether it passed."""
+    rec = prior[0] if prior else None
+    if rec is None or rec.passed is None:
+        return HoldoutDecision(
+            UNDECIDABLE, f"CL-520 re-run of {of_strategy}: no verdict of record "
+            "on the stores for this cell, so there is nothing to re-run")
+    return HoldoutDecision(
+        BOUND_REJUDGE,
+        f"CL-520 {kind} re-run of {of_strategy} on its own consumed window, "
+        f"only the delay changed, now {figure_basis[:160]}; a later read of "
+        "the same held-out data (642's floor holds: a FAIL of record stays "
+        "FAILED); counted",
+        verdict_of_record=rec.passed, verdict_of_record_on=rec.run_on,
+        reads_before=len(prior),
+        counted_retries=sum(1 for p in prior if p.counted_retry))
+
+
+def computed_final(row: Mapping) -> Optional[bool]:
+    """What the judge COMPUTED for a judged row before 642's clamp: the
+    recorded `final_pass`, or True where the clamp note says it lowered a
+    computed pass. None for a row that carries no `final_pass`.
+
+    Read from the record the judge already writes (`holdout_discipline` with
+    its `clamp_note`), so nothing about the judge changes to supply it."""
+    if not isinstance(row, Mapping) or "final_pass" not in row:
+        return None
+    if bool(row.get("final_pass")):
+        return True
+    hd = row.get("holdout_discipline")
+    note = str((hd or {}).get("clamp_note") or "") if isinstance(hd, Mapping) else ""
+    return note.startswith(CLAMPED_MARK)
