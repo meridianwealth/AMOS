@@ -518,7 +518,7 @@ CLUSTERS = (
                   "through a YAML dumper and destroys every comment, and a "
                   "determinism test asserts exclusive ownership of a SHARED "
                   "global counter",
-        rows=("85", "86", "102", "112", "156", "201", "204", "215", "218", "233", "234", "236", "244", "288", "289", "290", "357", "358", "365", "366", "370", "371", "383", "391", "392", "417", "464", "507", "546", "644", "659"),
+        rows=("85", "86", "102", "112", "156", "201", "204", "215", "218", "233", "234", "236", "244", "288", "289", "290", "357", "358", "365", "366", "370", "371", "383", "391", "392", "417", "464", "507", "546", "644", "659", "661"),
         founded_on=("85", "86", "102", "112"),
         files=("adaptive_apex/governance/import_closure.py",
                "scripts/ibkr_probe_prepare.py",
@@ -1396,7 +1396,7 @@ CLUSTERS = (
     Cluster(
         key="F106-SEALED-SUITE",
         mechanism="the suite and the gates run where data/ is the live store and tests read or silently skip on live store content, so a test run is not isolated and a sandbox run hides tests",
-        rows=("378", "411", "412", "566"),
+        rows=("378", "411", "412", "566", "660"),
         founded_on=("378",),
         files=("conftest.py",),
         tier=2,

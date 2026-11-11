@@ -1764,6 +1764,11 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-658": "K00:design",
     # a harness's memory footprint, not a plantable record defect
     "CL-659": "K00:design",
+    # a refusal that hangs tempfile cannot fail the test (F106, found by
+    # CL-566's build)
+    "CL-660": "K01",
+    # scratch written per run, never read or removed (found by CL-566's fence)
+    "CL-661": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
