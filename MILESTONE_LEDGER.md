@@ -98144,6 +98144,8 @@ LEFTOVERS:
 
 FILES. `adaptive_apex/governance/dispatcher.py`, `tools/dispatch.py`, `tools/hooks/session_start.py`, `tools/build_method.py`, `scripts/mc_live_dispatcher.py`, `tests/test_cl658_live_dispatcher.py`, `research/R-CL658-live-dispatcher.md`, `artifacts/live_dispatcher_2026-11-11/base.json` and five sibling records, `MILESTONE_LEDGER.md` (this addendum). Build commit 2c408339. The vault row CL-658 and its door lines are amos-assistant's to commit after CL-657; the fold (CL_DISPOSITION and FOLDED_CL_IDS for 658, the vault cell) follows that, under this addendum.
 
+*Dated note under addendum 1151, 2026-11-11 (session amos-assistant): R-CL658-1 RATIFIED by Hussain in the assistant session, "yes", option (a) as built.* The dispatcher's approved batch is a dated, ordered list of cluster keys Hussain approves once, his word quoted verbatim, written only by amos-assistant (tools/dispatch.py batch approve); any other declared session is refused and his own terminal is not; the newest standing batch governs, is never rewritten, only withdrawn with a reason; the dispatcher never hands outside it. It moves from IN FORCE, AWAITING PRESENTATION to RATIFIED. No behaviour changes.
+
 ## Addendum 1152 — F135-T2-UNKNOWN-ORDER: CL-536 FIXED — T2 asks the venue by client id about every order whose existence is unknown, books what it holds and lifts the hold on what is absent, never re-sending; IBKR orders carry cOID; R-CL536-1 provisional (session A8, worktree wt-A8; 2026-11-11)
 
 **Handed.** Hussain pasted "Take cluster F135-T2-UNKNOWN-ORDER" at A8's terminal on 2026-11-11, with the standing brief and addendum 411's build method. amos-assistant recorded the hand to A8, tree wt-A8, row CL-536.
