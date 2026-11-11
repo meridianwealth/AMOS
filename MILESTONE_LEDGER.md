@@ -97824,3 +97824,5 @@ LEFTOVERS:
 - CL-653 — the serial-only byte-identical L test runs in no gate (F157-SERIAL-TEST-UNGATED, held for Hussain's hand)
 
 FILES. `adaptive_apex/governance/handoff_check.py`, `tests/test_cl648_close_serial_lane.py`, `research/R-CL648-close-serial-lane.md`, `MILESTONE_LEDGER.md` (this addendum). Build commit: 66367bd3; door lines for CL-653 at a258f856, vault row at 63545421; the fold (CL_DISPOSITION and FOLDED_CL_IDS for 648, the ratchet repin, the vault cell) follows in its own commit, recorded under this addendum.
+
+*Dated note under addendum 1141, 2026-11-11 (session A4): the F20 fold landed.* CL_DISPOSITION "556" and "650" FOLDED_DONE and both in FOLDED_CL_IDS at aa0cb61d; the ratchet repinned 102 to 100, MEASURED with tools/ratchet_pin.py at vault 43b29a8 (left: CL-556, CL-650; arrived: none). The vault Status cells read FIXED at 43b29a8. `tools/fold_clusters.py` with `--cluster F20-HEALTH-ESTATE` reads 0 of 12 rows open. test_one_register and test_id_registry: 37 collected, 37 passed.
