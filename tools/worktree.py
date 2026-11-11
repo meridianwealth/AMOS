@@ -77,6 +77,13 @@ def main(argv=None) -> int:
     on = getattr(a, "on", None) or _dt.date.today().isoformat()
     try:
         if a.cmd == "add":
+            # F119 / CL-643: the session MAKING the tree must have a declared
+            # name; --session names the session it is made for
+            from adaptive_apex.governance import session_binding as _SB
+            why_not = _SB.actor_refusal()
+            if why_not:
+                print(why_not)
+                return 1
             notes: list = []
             p = WT.add(main_tree, a.session, by=a.by, on=on, why=a.why, path=a.path, park=a.park, notes=notes)
             for n in notes:

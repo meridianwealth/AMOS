@@ -254,3 +254,20 @@ def route_refusal(session: Optional[str], repo, *, paths=None, estate_root=None,
     evs = list(events) if events is not None else AS._rows(AS.ledger_path())
     v = check(session, repo, events=evs, main_tree=est_main, paths=paths)
     return None if v.ok else v.message
+
+
+def actor_refusal(*, identity=None) -> Optional[str]:
+    """F119 / CL-643 (Hussain, via amos-assistant, 2026-11-11: "make sure the
+    build is properly routed"): the refusal for an act whose `--session` names
+    the RECIPIENT, not the actor — `assignments.py hand`, `bind`, `rebind` and
+    `report` (recorded by the assistant for another session) and
+    `worktree.py add` (made for the session it binds). Only the ACTOR is
+    checked: the Claude Code session running the act must have a declared
+    name (R-CL643-1, RATIFIED by Hussain 2026-11-11). The tree check of
+    `route_refusal` does not apply — it would read the recipient's binding —
+    and another declared name is not a finding here, because acting for
+    another session is what these commands are for. None when allowed,
+    including an act from no Claude Code session (Hussain's own terminal)."""
+    from adaptive_apex.governance import session_identity as SI
+    r = identity if identity is not None else SI.live_reading(None)
+    return r.refusal

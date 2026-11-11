@@ -204,3 +204,100 @@ def test_the_observed_trailer_sits_in_the_trailer_block_once():
 def test_no_observed_trailer_is_stamped_under_pytest(monkeypatch):
     monkeypatch.delenv(SI.LIVE_UNDER_TEST, raising=False)
     assert SC.observed_trailer("A1") is None
+
+
+# ---------------------------------------- every act written under a session name (CL-643, 2026-11-11)
+# Hussain, via amos-assistant: "can we also make sure the build is properly routed as well".
+import importlib.util as _ilu
+
+
+def _tool(name):
+    spec = _ilu.spec_from_file_location(f"_tool_{name}", ROOT / "tools" / f"{name}.py")
+    mod = _ilu.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+class _Reached(Exception):
+    """The act passed its identity check and reached what it writes."""
+
+
+def _generated_reading(session=None):
+    es = _entries(_e(100, GEN, "derived"))
+    return SI.reading(session, es, [9, 100], _alive((100, 1000)))
+
+
+def _declared_reading(session=None):
+    es = _entries(_e(100, "A1"))
+    return SI.reading(session, es, [9, 100], _alive((100, 1000)))
+
+
+@pytest.fixture
+def generated(monkeypatch):
+    monkeypatch.setattr(SI, "live_reading", lambda session=None, **kw: _generated_reading(session))
+
+
+@pytest.fixture
+def declared(monkeypatch):
+    monkeypatch.setattr(SI, "live_reading", lambda session=None, **kw: _declared_reading(session))
+
+
+def test_plant_a_generated_session_cannot_submit_a_close(generated, monkeypatch, capsys):
+    cq = _tool("close_queue")
+    monkeypatch.setattr(cq.CQ, "submit", lambda *a, **k: (_ for _ in ()).throw(_Reached()))
+    assert cq.main(["submit", "F119-S28-RELEASE-FLOW", "--session", GEN]) == 1
+    assert "generated name is not a declared one" in capsys.readouterr().out
+
+
+def test_twin_a_declared_session_reaches_the_close_queue(declared, monkeypatch):
+    cq = _tool("close_queue")
+    monkeypatch.setattr(SB, "route_refusal", lambda *a, **k: None)     # the board is the route's own test
+    monkeypatch.setattr(cq, "_live", lambda: (_ for _ in ()).throw(_Reached()))
+    with pytest.raises(_Reached):
+        cq.main(["submit", "F119-S28-RELEASE-FLOW", "--session", "A1"])
+
+
+@pytest.mark.parametrize("argv", [
+    ["hand", "F1-X", "--session", "A2", "--by", "x"],
+    ["rebind", "--session", "A2", "--by", "x", "--tree", ".", "--why", "w"],
+    ["bind", "--session", "A2", "--role", "assistant", "--by", "x", "--tree", ".", "--why", "w"],
+    ["report", "F1-X", "--session", "A2", "--by", "x", "--file", "r.json"],
+])
+def test_plant_a_generated_session_cannot_hand_bind_or_report(generated, monkeypatch, capsys, argv):
+    asg = _tool("assignments")
+    for fn in ("hand", "bind", "record_handoff"):
+        monkeypatch.setattr(asg.AS, fn, lambda *a, **k: (_ for _ in ()).throw(_Reached()))
+    rc = asg.main(argv)                         # a parse error is a failure: a plant never skips
+    assert rc == 1 and "generated name is not a declared one" in capsys.readouterr().out
+
+
+def test_twin_a_declared_session_hands_for_another(declared, monkeypatch):
+    asg = _tool("assignments")
+    monkeypatch.setattr(asg.AS, "hand", lambda *a, **k: (_ for _ in ()).throw(_Reached()))
+    monkeypatch.setattr(asg, "_open_rows", lambda c: [])
+    with pytest.raises(_Reached):
+        asg.main(["hand", "F1-X", "--session", "A2", "--by", "amos-assistant"])
+
+
+def test_plant_a_generated_session_cannot_make_a_worktree(generated, monkeypatch, capsys):
+    wt = _tool("worktree")
+    monkeypatch.setattr(wt.WT, "add", lambda *a, **k: (_ for _ in ()).throw(_Reached()))
+    assert wt.main(["add", "A2", "--by", "x", "--why", "w"]) == 1
+    assert "generated name is not a declared one" in capsys.readouterr().out
+
+
+def test_twin_a_declared_session_makes_a_worktree_for_another(declared, monkeypatch):
+    wt = _tool("worktree")
+    monkeypatch.setattr(wt.WT, "add", lambda *a, **k: (_ for _ in ()).throw(_Reached()))
+    with pytest.raises(_Reached):
+        wt.main(["add", "A2", "--by", "amos-assistant", "--why", "w"])
+
+
+def test_the_actor_check_reads_no_tree_and_no_other_name():
+    """Acting FOR another session is what hand, report and worktree add are
+    for: a declared actor naming another session is allowed outright."""
+    es = _entries(_e(100, "amos-assistant"), _e(200, "A2"))
+    r = SI.reading(None, es, [9, 100], _alive((100, 1000), (200, 1000)))
+    assert SB.actor_refusal(identity=r) is None
+    assert SB.actor_refusal(identity=_generated_reading()) is not None
+    assert SB.actor_refusal(identity=SI.reading(None, es, [9, 8], _alive((100, 1000)))) is None

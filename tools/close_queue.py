@@ -338,6 +338,13 @@ def run_runner(live: Path | None = None, poll: float = POLL_S, argv_for=None, wa
 
 def cmd_submit(a) -> int:
     from adaptive_apex.governance import assignments as AS
+    # F119 / CL-643 (Hussain via amos-assistant, 2026-11-11): a close is submitted under
+    # the submitting session's own name, so it asks the commit and claim routes' one call
+    from adaptive_apex.governance import session_binding as SB
+    why_not = SB.route_refusal(a.session, os.getcwd())
+    if why_not:
+        print(why_not)
+        return 1
     from adaptive_apex.governance import handoff_check as HC
     live = _live()
     cur = AS.current(a.cluster, state=AS.load())

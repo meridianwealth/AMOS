@@ -137,6 +137,14 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     on = getattr(a, "on", None) or _dt.date.today().isoformat()
+    if a.cmd in ("hand", "rebind", "bind", "report"):
+        # F119 / CL-643: the session RUNNING the act must have a declared name;
+        # --session names the recipient, so only the actor is checked
+        from adaptive_apex.governance import session_binding as _SB
+        why_not = _SB.actor_refusal()
+        if why_not:
+            print(why_not)
+            return 1
     try:
         if a.cmd == "hand":
             tree = _toplevel(a.tree) if a.tree else ""
