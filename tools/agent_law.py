@@ -10,6 +10,11 @@ session-start hook presented, and whether a session's first act cited a clause
 calls ran UNJUDGED because the PreToolUse hook raised, by exception type. The
 hook fails open, so a broken day reads here and never as a quiet one.
 
+`liveness --on DAY` (F151 / CL-633) reads whether the PreToolUse hook RAN: its
+heartbeat against every estate transcript's shell and file calls that day, per
+session and hour (`adaptive_apex/governance/hook_liveness.py`). DEAD or PARTIAL
+names the silent hours; it exits 1 on either, 0 otherwise.
+
 `refusals` lists every row of the shell law's record by rule, session and
 mode, with each row's matched segment and id, so a person can ADJUDICATE the
 report-only week: addendum 941 judges it on zero ordinary acts refused, and
@@ -138,6 +143,9 @@ def main(argv=None) -> int:
     r.add_argument("--session", default="")
     e = sub.add_parser("errors")
     e.add_argument("--since", default="")
+    lv = sub.add_parser("liveness")
+    lv.add_argument("--on", required=True, help="the UTC day to read, YYYY-MM-DD")
+    lv.add_argument("--projects", default=os.path.join(os.path.expanduser("~"), ".claude", "projects"))
     w = sub.add_parser("week")
     w.add_argument("--since", required=True)
     w.add_argument("--until", default="")
@@ -159,6 +167,15 @@ def main(argv=None) -> int:
         for (on, err), n in sorted(by.items()):
             print(f"  {on}  {n:5d}  {err}")
         return 0
+    if a.cmd == "liveness":
+        from adaptive_apex.governance import hook_liveness as HL
+        from tools.hooks.pre_tool_use import in_estate
+        live = live_root.live_root()
+        r = HL.read_day(day=a.on, live=live, projects_root=a.projects,
+                        in_estate=lambda cwd: in_estate(cwd, str(live)),
+                        error_rows=SL.read_hook_errors(live, since=a.on))
+        print("\n".join(HL.lines(r)))
+        return 1 if r.verdict in (HL.DEAD, HL.PARTIAL) else 0
     res = week(a.transcripts, since=a.since, until=a.until)
     print(json.dumps({k: v for k, v in res.items() if k != "by_session"}, indent=1))
     return 0

@@ -1,0 +1,167 @@
+{
+ "seed": 151,
+ "worlds": 3000,
+ "fails": [],
+ "table": {
+  "class_dead|day_any": {
+   "n": 600,
+   "verdicts": {
+    "LIVE": 580,
+    "DEAD": 20
+   },
+   "class_named": 22,
+   "with_file": 598,
+   "named_with_file": 20,
+   "live_with_file": 578
+  },
+  "class_dead|same_hour": {
+   "n": 600,
+   "verdicts": {
+    "PARTIAL": 577,
+    "DEAD": 21,
+    "LIVE": 2
+   },
+   "class_named": 301,
+   "with_file": 598,
+   "named_with_file": 299,
+   "live_with_file": 0
+  },
+  "class_dead|shipped": {
+   "n": 600,
+   "verdicts": {
+    "PARTIAL": 578,
+    "DEAD": 20,
+    "LIVE": 2
+   },
+   "class_named": 600,
+   "with_file": 598,
+   "named_with_file": 598,
+   "live_with_file": 0
+  },
+  "dead|day_any": {
+   "n": 600,
+   "verdicts": {
+    "DEAD": 600
+   },
+   "class_named": 0,
+   "with_file": 0,
+   "named_with_file": 0,
+   "live_with_file": 0
+  },
+  "dead|same_hour": {
+   "n": 600,
+   "verdicts": {
+    "DEAD": 600
+   },
+   "class_named": 0,
+   "with_file": 0,
+   "named_with_file": 0,
+   "live_with_file": 0
+  },
+  "dead|shipped": {
+   "n": 600,
+   "verdicts": {
+    "DEAD": 600
+   },
+   "class_named": 0,
+   "with_file": 0,
+   "named_with_file": 0,
+   "live_with_file": 0
+  },
+  "erroring|day_any": {
+   "n": 600,
+   "verdicts": {
+    "LIVE": 600
+   },
+   "class_named": 0,
+   "with_file": 0,
+   "named_with_file": 0,
+   "live_with_file": 0
+  },
+  "erroring|same_hour": {
+   "n": 600,
+   "verdicts": {
+    "LIVE": 304,
+    "PARTIAL": 295,
+    "DEAD": 1
+   },
+   "class_named": 0,
+   "with_file": 0,
+   "named_with_file": 0,
+   "live_with_file": 0
+  },
+  "erroring|shipped": {
+   "n": 600,
+   "verdicts": {
+    "LIVE": 600
+   },
+   "class_named": 0,
+   "with_file": 0,
+   "named_with_file": 0,
+   "live_with_file": 0
+  },
+  "live|day_any": {
+   "n": 600,
+   "verdicts": {
+    "LIVE": 600
+   },
+   "class_named": 0,
+   "with_file": 0,
+   "named_with_file": 0,
+   "live_with_file": 0
+  },
+  "live|same_hour": {
+   "n": 600,
+   "verdicts": {
+    "LIVE": 160,
+    "PARTIAL": 439,
+    "DEAD": 1
+   },
+   "class_named": 0,
+   "with_file": 0,
+   "named_with_file": 0,
+   "live_with_file": 0
+  },
+  "live|shipped": {
+   "n": 600,
+   "verdicts": {
+    "LIVE": 600
+   },
+   "class_named": 0,
+   "with_file": 0,
+   "named_with_file": 0,
+   "live_with_file": 0
+  },
+  "quiet|day_any": {
+   "n": 600,
+   "verdicts": {
+    "UNMEASURED": 600
+   },
+   "class_named": 0,
+   "with_file": 0,
+   "named_with_file": 0,
+   "live_with_file": 0
+  },
+  "quiet|same_hour": {
+   "n": 600,
+   "verdicts": {
+    "UNMEASURED": 600
+   },
+   "class_named": 0,
+   "with_file": 0,
+   "named_with_file": 0,
+   "live_with_file": 0
+  },
+  "quiet|shipped": {
+   "n": 600,
+   "verdicts": {
+    "UNMEASURED": 600
+   },
+   "class_named": 0,
+   "with_file": 0,
+   "named_with_file": 0,
+   "live_with_file": 0
+  }
+ },
+ "verdict": "GREEN"
+}

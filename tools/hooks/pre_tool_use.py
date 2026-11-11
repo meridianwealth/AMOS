@@ -79,10 +79,27 @@ def in_estate(project: str, estate: str) -> bool:
     return SL._canon(live_root.live_root(project)) == SL._canon(estate)
 
 
+def heartbeat(live, event: dict, *, now: _dt.datetime, marker_dir=None) -> None:
+    """F151 / CL-633: record that the hook RAN for this call, once per session,
+    hour and tool class (`adaptive_apex/governance/hook_liveness.py`). Called
+    before anything is judged, so a call the judgement then skips still beats.
+    Its own failure is swallowed and never stops the judgement: a lost beat
+    reads as a silent hour in the liveness reader, which is the alarm."""
+    try:
+        from adaptive_apex.governance import hook_liveness as HL
+        if HL.beat(live, tool=event.get("tool_name"), session_id=event.get("session_id"), now=now,
+                   marker_dir=marker_dir) is not None:
+            HL.prune_markers(before_hour=(now - _dt.timedelta(days=1)).astimezone(_dt.timezone.utc)
+                             .strftime("%Y-%m-%dT%H"), marker_dir=marker_dir)
+    except Exception:                       # noqa: BLE001 - the reader sees the silent hour
+        pass
+
+
 def decide(event: dict, *, now: _dt.datetime, project: str, env=None, sessions_dir=None,
-           estate=None) -> tuple:
-    """(exit code, stderr text, rows written). Pure but for the record append.
-    `estate` is the estate's live tree, by default the one this script is in."""
+           estate=None, marker_dir=None) -> tuple:
+    """(exit code, stderr text, rows written). Pure but for the record appends.
+    `estate` is the estate's live tree, by default the one this script is in.
+    Every call inside the estate beats first (F151 / CL-633)."""
     from adaptive_apex.governance import live_root, shell_law as SL
     env = os.environ if env is None else env
     sessions_dir = SL.SESSIONS_DIR if sessions_dir is None else sessions_dir
@@ -90,11 +107,12 @@ def decide(event: dict, *, now: _dt.datetime, project: str, env=None, sessions_d
     if tool not in SHELL_TOOLS + FILE_TOOLS:
         return 0, "", []
     tool_input = event.get("tool_input") or {}
-    if tool in FILE_TOOLS and not str(tool_input.get("file_path") or "").lower().endswith((".py", ".pyw")):
-        return 0, "", []                    # only a Python file can run the trap (CL-620)
     live = str(live_root.live_root(str(ROOT))) if estate is None else str(estate)
     if not in_estate(project, live):
         return 0, "", []
+    heartbeat(live, event, now=now, marker_dir=marker_dir)
+    if tool in FILE_TOOLS and not str(tool_input.get("file_path") or "").lower().endswith((".py", ".pyw")):
+        return 0, "", []                    # only a Python file can run the trap (CL-620)
     at = now.astimezone(_dt.timezone.utc).isoformat(timespec="seconds")
     cwd = str(event.get("cwd") or project)
     if tool in SHELL_TOOLS:

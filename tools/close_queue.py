@@ -403,9 +403,18 @@ def cmd_report(a) -> int:
     return 0
 
 
-def cmd_wait(a, poll: float = WAIT_POLL_S, max_polls=None) -> int:
+#: F151 / CL-632: the exit codes of a wait that stopped without a finished close. The self-arming hook
+#: (`tools/hooks/close_rearm.py`) runs this same wait and passes both callbacks; a person's `wait` passes neither.
+WAIT_SESSION_GONE, WAIT_DEADLINE = 4, 5
+
+
+def cmd_wait(a, poll: float = WAIT_POLL_S, max_polls=None, *, still_wanted=None, deadline_s=None,
+             clock=time.monotonic) -> int:
     """Block until a finished close no waiter was woken for exists; print its report, record `noticed`, exit 0.
-    Exit 1 when another waiter holds the lock (one is enough), 3 when `max_polls` ran out (tests only)."""
+    Exit 1 when another waiter holds the lock (one is enough), 3 when `max_polls` ran out (tests only).
+    F151 / CL-632: exit 4 (`WAIT_SESSION_GONE`) once `still_wanted()` reads False - the session the notice
+    would wake has ended, so the lock is released for the next one - and 5 (`WAIT_DEADLINE`) once `deadline_s`
+    has passed on `clock`, before the hook's own timeout can kill the process mid-write."""
     from adaptive_apex.governance.locked_append import _lock
     live = _live()
     lp = live / CQ.WAITER_LOCK_REL
@@ -420,6 +429,7 @@ def cmd_wait(a, poll: float = WAIT_POLL_S, max_polls=None) -> int:
     try:
         path = live / CQ.RECORD_REL
         n = 0
+        started = clock()
         while True:
             ensure_runner(live)
             ready = CQ.unnoticed(CQ.fold(CQ.read(path)))
@@ -433,6 +443,10 @@ def cmd_wait(a, poll: float = WAIT_POLL_S, max_polls=None) -> int:
             n += 1
             if max_polls is not None and n >= max_polls:
                 return 3
+            if still_wanted is not None and not still_wanted():
+                return WAIT_SESSION_GONE
+            if deadline_s is not None and clock() - started >= deadline_s:
+                return WAIT_DEADLINE
             time.sleep(poll)
     finally:
         fh.close()

@@ -14,6 +14,21 @@
             "timeout": 30
           }
         ]
+      },
+      {
+        "matcher": "startup|resume|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py",
+            "args": [
+              "-3.14",
+              "${CLAUDE_PROJECT_DIR}/tools/hooks/close_rearm.py"
+            ],
+            "asyncRewake": true,
+            "timeout": 43200
+          }
+        ]
       }
     ],
     "PreToolUse": [
@@ -87,6 +102,22 @@
               "${CLAUDE_PROJECT_DIR}/tools/hooks/session_end.py"
             ],
             "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py",
+            "args": [
+              "-3.14",
+              "${CLAUDE_PROJECT_DIR}/tools/hooks/close_rearm.py"
+            ],
+            "asyncRewake": true,
+            "timeout": 43200
           }
         ]
       }
