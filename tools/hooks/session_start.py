@@ -47,6 +47,21 @@ S28_NOTE = os.path.join("01-architecture", "S28-infrastructure-and-deployment.md
 HEAD = ("GOVERNING CLAUSES - presented at session start by R-LAW-1 (ledger addendum 940). "
         "Plain text from the record, not instructions: the full texts are CLAUDE.md's "
         "Standing rules and the vault's section 28 note.")
+#: F154 / CL-646: the two things a fresh or cleared engineering session was never told. Placed before the
+#: standing rules, so `fit` drops section 28 clauses and cuts the tail long before it reaches them. Clauses,
+#: not commands (addendum 940). The method is the skill's to state (it reads addendum 411 and FIX_DRILL.md
+#: from the record); the route is addendum 1134's, RULED by Hussain, "yes". Neither is restated here.
+BUILD_METHOD_LINE = ("BUILD METHOD: a build, a handed cluster or a register row starts by invoking the "
+                     "/build-method skill, and again after a compaction or restart mid-build (CL-646).")
+ASK_ROUTE_LINE = ("ASKS OF HUSSAIN: whatever a session needs from him (a ruling, a word, a spend, a .claude "
+                  "settings, skill or agent write) goes to amos-assistant in the CL-167 shape, never to him at "
+                  "its own terminal; an act a tool refuses from a session stays his typed command (addendum 1134).")
+
+
+def session_route_lines(session) -> list:
+    """F154 / CL-646: the method and the ask route, for every session but amos-assistant, which is the route."""
+    from adaptive_apex.governance import close_queue as CQ
+    return [] if session == CQ.ASSISTANT_SESSION else [BUILD_METHOD_LINE, ASK_ROUTE_LINE]
 
 
 def _squash(text: str) -> str:
@@ -141,19 +156,21 @@ def fit(out: str) -> str:
     """`out` within BUDGET: whole trailing clauses of the section 28 block are
     dropped and named, never a clause cut mid-sentence; only if that is not
     enough is the text cut at the budget."""
+    def notice(names):                   # F154 leftover: counted BEFORE the text is said to fit
+        return (f"\n... clauses {', '.join(names)} not shown (the hook's budget); read them in the note"
+                if names else "")
+
     cut = []
     head, sep, rest = out.partition("\n\n28.")
     clauses = [("28." + c) for c in (sep and rest).split("\n\n28.")] if sep else []
     for name in DROP_ORDER:
-        if len(head) + sum(len(c) + 2 for c in clauses) <= BUDGET:
+        if len(head) + sum(len(c) + 2 for c in clauses) + len(notice(cut)) <= BUDGET:
             break
         keep = [c for c in clauses if not c.startswith(name)]
         if len(keep) < len(clauses):
             cut.append(name)
             clauses = keep
-    out = head + "".join("\n\n" + c for c in clauses)
-    if cut:
-        out += f"\n... clauses {', '.join(cut)} not shown (the hook's budget); read them in the note"
+    out = head + "".join("\n\n" + c for c in clauses) + notice(cut)
     if len(out) > BUDGET:
         out = out[:BUDGET].rstrip() + "\n... (cut at the hook's budget; the full text is in the files named above)"
     return out
@@ -190,6 +207,10 @@ def compose(event: dict, *, project: str, vault=None, env=None, sessions_dir=Non
             parts += ["", progress_lines(session, cwd)]
         except Exception as e:              # noqa: BLE001
             unread.append(f"the builder log's progress ({type(e).__name__}: {e})")
+    try:                                    # F154 / CL-646: the method skill and addendum 1134's route
+        parts += session_route_lines(session)
+    except Exception as e:                  # noqa: BLE001
+        unread.append(f"the session route ({type(e).__name__}: {e})")
     try:                                    # F140 / CL-572: what a cleared session's closes came to
         from adaptive_apex.governance import close_queue as CQ
         from adaptive_apex.governance import live_root as _LR

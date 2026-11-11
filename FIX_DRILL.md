@@ -226,3 +226,8 @@ before calling it hung; a close takes hours, and one started from a tool shell d
 - every red is green again at the head (a clean probe for a test, a recorded GREEN for a gate).
 
 It never re-runs a re-run. It stops once the owner submits again, or three days after the close finished. The re-run is the runner's act under the ruling, recorded with `rerun_of`; every other submit is still the owner's (addendum 773). Step 4 above is unchanged: OWN and UNKNOWN reds are still the owner's to act on, and nothing excuses a red.
+
+*Dated addition, 2026-11-11 (F154 / CL-646, session A6; the route RULED by Hussain in ledger addendum 1134, "yes", which is cited here and not restated):* **two things a fresh or cleared session is now told at its start.** The session-start hook prints both, from `tools/hooks/session_start.py`'s `BUILD_METHOD_LINE` and `ASK_ROUTE_LINE`, to every session but amos-assistant; the wording lives there once and this note names it.
+
+1. **Every build begins with the `/build-method` skill**, and so does a build resumed after a compaction or a restart. The skill reads addendum 411 and this file's step table from the record at that moment (CL-635), so it is the method's one reading and no brief needs to carry it.
+2. **What a session needs from Hussain goes to amos-assistant, in the CL-167 shape**, never to him at the session's own terminal. Addendum 1134 sets what that covers: a ruling, a word, a spend, a `.claude` settings, skill or agent write. It also sets what stays his own typed act. This step amends nothing in the steps above. Step 6's parking and the blank-bracket HALT are unchanged; only the door the ask goes through is named.

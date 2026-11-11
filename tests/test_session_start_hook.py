@@ -167,3 +167,59 @@ def test_twin_a_quiet_day_prints_no_failing_line(tmp_path):
     SL.append_rows(tmp_path, [SL.hook_error_row(at="2026-10-28T23:00:00+00:00", error="RuntimeError")])
     assert H.hook_errors_line(tmp_path, "2026-10-29") is None
     assert H.hook_errors_line(tmp_path / "absent", "2026-10-29") is None
+
+
+# ------------------------------------------------------------------ F154 / CL-646: what a fresh session is told
+def _session_route_lines(out):
+    return [ln for ln in out.split("\n") if ln.startswith(("BUILD METHOD:", "ASKS OF HUSSAIN:"))]
+
+
+def test_a_fresh_engineering_session_is_told_the_method_and_where_its_asks_go(world):
+    """The plant: before F154 a fresh session's start text carried the close route and neither line, so a
+    session cleared mid-programme learnt neither the method skill nor addendum 1134's route."""
+    for event in ({"session_title": "S-A"}, {}):                 # a named session, and an unnamed one
+        out = _compose(world, event=event)
+        assert H.BUILD_METHOD_LINE in out and H.ASK_ROUTE_LINE in out
+        assert "/build-method" in H.BUILD_METHOD_LINE
+        assert "amos-assistant" in H.ASK_ROUTE_LINE and "CL-167" in H.ASK_ROUTE_LINE and "1134" in H.ASK_ROUTE_LINE
+        assert len(out) <= H.CAP
+
+
+def test_twin_the_assistant_is_not_told_to_bring_its_asks_to_itself(world):
+    from adaptive_apex.governance import close_queue as CQ
+    out = _compose(world, event={"session_title": CQ.ASSISTANT_SESSION})
+    assert _session_route_lines(out) == []
+
+
+def test_the_two_lines_stand_before_anything_the_budget_cuts(world, monkeypatch):
+    full = _compose(world)
+    monkeypatch.setattr(H, "BUDGET", full.find("STANDING RULES") + 40)   # past every 28 clause and most rules
+    out = _compose(world)
+    assert H.BUILD_METHOD_LINE in out and H.ASK_ROUTE_LINE in out
+    assert out.index(H.ASK_ROUTE_LINE) < out.index("STANDING RULES")
+
+
+def test_the_real_start_text_carries_both_lines_under_the_cap():
+    out = H.compose({"cwd": str(REPO)}, project=str(REPO), env={"AMOS_SESSION": "S-F154-probe"})
+    assert H.BUILD_METHOD_LINE in out and H.ASK_ROUTE_LINE in out and len(out) <= H.CAP
+
+
+def test_a_dropped_clause_notice_is_counted_before_the_text_is_said_to_fit(world, monkeypatch):
+    """F154 leftover: `fit` judged the text to fit WITHOUT the "not shown" notice it then appended, so a text
+    landing within the notice's length of the budget was cut at the budget, the notice and 28.F's tail with
+    it (measured 2026-11-11 on an unnamed session: 10,424 raw, 9,680 after two clauses, over 9,700 with the
+    notice)."""
+    full = _compose(world)
+    g = len(full) - full.index("\n\n28.G")                      # the last clause, with its separator
+    monkeypatch.setattr(H, "BUDGET", len(full) - g + 10)        # fits without the notice, not with it
+    out = _compose(world)
+    assert "cut at the hook's budget" not in out
+    assert out.rstrip().endswith("read them in the note") and "28.G" in out.split("not shown")[0]
+    assert "28.F  ONE SESSION, ONE TREE. " + "f " * 299 + "f" in out   # 28.F whole, never cut mid-clause
+    assert len(out) <= H.BUDGET
+
+
+def test_twin_a_text_under_the_budget_carries_no_notice(world, monkeypatch):
+    full = _compose(world)
+    monkeypatch.setattr(H, "BUDGET", len(full))
+    assert _compose(world) == full and "not shown" not in full
