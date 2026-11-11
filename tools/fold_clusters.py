@@ -1811,6 +1811,15 @@ CLUSTERS = (
         tier=3,
         note="Hussain 2026-11-11 'I've launched A6 for item 8' DECLINED PROPOSALS at intake — F118-RELEASE-GATE-CLEARING: F118 clears release gates; this gives the build method a loadable home, touching FIX_DRILL only by pointing at it; F139-SUITE-TIME-ONE-RUNNER: F139 is test selection and suite time; this is how a session loads the method, not which tests run; F140-CLOSE-COST: F140 is the close route's cost; this is a pointer skill for the method, not the close.",
     ),
+    Cluster(
+        key="F154-SESSION-ROUTING-LINES",
+        mechanism="how a session learns to work comes from the start hook and FIX_DRILL, not briefs; two lines are missing: invoke /build-method at a build's start, and bring every ask for Hussain to amos-assistant (addendum 1134)",
+        rows=("646",),
+        founded_on=("646",),
+        files=("tools/hooks/session_start.py", "FIX_DRILL.md"),
+        tier=3,
+        note="Hussain 2026-11-11 'yes' to A6 building it DECLINED PROPOSALS at intake — F118-RELEASE-GATE-CLEARING: F118 clears release gates; this only adds a dated routing note to FIX_DRILL and a start-hook line; F119-S28-RELEASE-FLOW: F119 binds a session to its tree; this tells a bound session how to route asks and load the method; F140-CLOSE-COST: F140 is the close route's cost and isolation; this adds two routing lines a session reads at start, not how a close runs.",
+    ),
 )
 
 

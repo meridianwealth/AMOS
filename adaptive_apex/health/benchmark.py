@@ -1730,6 +1730,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-637": "K05",
     # the status view and --waves pack waves differently
     "CL-645": "K05",
+    # the start hook omits the build-method and ask-routing lines
+    "CL-646": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
