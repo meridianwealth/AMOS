@@ -98032,3 +98032,38 @@ RULINGS: none given. Self-resolved, researched and break-tested, IN FORCE, AWAIT
 - CL-521's time-in-force was RAISED with a three-option break-test; Hussain leans to option 2.
 
 FILES: adaptive_apex/runtime/broker_bars.py (86775ac6, 9483a973); adaptive_apex/runtime/bar_scheduler.py; adaptive_apex/research/fill_convention.py; adaptive_apex/scenarios/decline_staleness.py; scripts/measure_publication_lag.py; scripts/mc_f153_broker_bars.py; scripts/mc_cl521_tif.py; tests/test_f153_broker_bars.py; tests/test_cl517_intraday_family.py; research/R-F153-broker-bar-cutover.md; research/R-CL521-tif.md; artifacts/mc_f153_broker_bars/; artifacts/mc_cl521_tif/; artifacts/f153_publication_lag/; adaptive_apex/governance/id_registry.py and tests/test_one_register.py (the fold); vault 05-build/open-items.md (CL-541); MILESTONE_LEDGER.md (this addendum).
+
+## Addendum 1149 — F159 CL-656 BUILT as ruled: the commit, claim and close routes refuse an act while another live session runs under the same name, and ARCH-06 §28.F(iii) carries the amendment (session A1, worktree wt-A1; 2026-11-11)
+
+Hand: F159-S28F-OBSERVED-REFUSALS, recorded to A1 on tree wt-A1 by amos-assistant on Hussain's *"yes give it"*. Ruling: ledger addendum 1147, *"recommendation taken and ruling given"*. Research: `research/R-CL643-session-identity.md`, its CL-656 section.
+
+**The gap.** Since the CL-643 build (addendum 1143) the routes could observe the acting session, but a second live window under the same declared name was only printed, so two windows could still commit, claim and submit closes as one session.
+
+**What was built** (commit 2154f378):
+- `adaptive_apex/governance/session_identity.py` `reading` takes `refuse_namesakes`. When it is on, an act whose observed session shares its declared name with another LIVE session is REFUSED, naming the other pid. The live check is the pid plus its creation time, so a dead window or a reused pid is no namesake.
+- `adaptive_apex/governance/session_binding.py` `route_refusal`, the one call of the commit, claim and close routes, turns it on.
+- `actor_refusal` (assignments `hand`, `bind`, `rebind`, `report`, and `worktree add`) does not turn it on. Those acts name a recipient, and the ruling names only the commit, claim and close routes.
+- A session declaring another session's name stays DETECTED in every setting, as ruled.
+
+**The architecture text** (vault 914e2f7a): a dated line under ARCH-06 §28.F(iii) in the §28 note records the amendment, citing this ruling. The version pin is not moved; a version bump is Hussain's act and is not asked here.
+
+**Measured.** The session-start text drops the same §28 clauses with and without the two-line amendment: for A9, 28.G, 28.E, 28.C and 28.B (9,215 against 9,440 characters); for A1, which holds a hand, also 28.A. So the line costs no clause. Measured in process with the HEAD vault note and with the amended one.
+
+**Re-scored** (`scripts/mc_cl643_session_identity.py`, Q3 split by the ruling; the pre-ruling form is stated in the gate's own docstring):
+- Seed 643: 2,370 namesake acts all refused; 1,781 other-name acts all detected and none refused; 0 of 7,458 clean acts flagged. GREEN.
+- Fresh seed 20261111: 2,463 namesake acts refused, 1,879 other-name acts detected, 0 of 7,648 clean acts flagged. GREEN.
+- The legacy arm is RED on Q3b.
+
+**Tests.** `tests/test_session_identity.py` goes from 32 to 37 tests, appended by function:
+- the plants `test_plant_cl656_the_route_refuses_a_second_live_window_under_the_name` and `test_plant_cl656_route_refusal_asks_for_the_namesake_refusal`, both of which fail on HEAD's code (no `refuse_namesakes` exists there);
+- three twins: a single live session agrees, another declared name stays detected on the route, and the acts naming a recipient do not refuse a namesake.
+- With `test_session_binding`, `test_cl572_close_queue` and `test_worktrees`: 121 collected, 121 passed.
+
+**Fold.** The `CL_DISPOSITION` "656" entry, `FOLDED_CL_IDS` and the ratchet land in a later commit with a dated note under this addendum.
+
+RULINGS: none raised. CL-656 is RULED (addendum 1147); this builds it.
+FILES: adaptive_apex/governance/session_identity.py; adaptive_apex/governance/session_binding.py; tests/test_session_identity.py; scripts/mc_cl643_session_identity.py; research/R-CL643-session-identity.md (2154f378); vault 01-architecture/S28-infrastructure-and-deployment.md (914e2f7a); MILESTONE_LEDGER.md (this addendum).
+
+LEFTOVERS:
+- LIMIT — the namesake refusal reads Claude Code's live registry, so two windows of which one has not yet written its registry entry are not seen until it does
+- LIMIT — the start hook's NAME COLLISION line still says close or rename one and does not say acts are refused, because the hook file was held by A10 at build time
