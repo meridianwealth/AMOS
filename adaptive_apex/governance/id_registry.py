@@ -2501,6 +2501,9 @@ CL_DISPOSITION: dict = {
     # hunt pause, R5's record as ruled (12856a7f; vault d018edf4)
     "622": FOLDED_DONE,
     "662": FOLDED_DONE,
+    # F158 (2026-11-11, A9, addendum 1165): CL-655 the VRP path cache serves a path only for the series and
+    # the VIX dict it was computed from, through _series_slot, shared with _ema (74b4e29d; vault c7104693)
+    "655": FOLDED_DONE,
     # F119 (2026-11-11, A1, addendum 1143): CL-643 a name Claude Code generated binds no hand: the start hook
     # declines it and every act written under a session name asks who runs it (14d23e60, a037151a); CL-649
     # the nightly reads Session-Observed against Commit-Session, HC.governance.session_identity (037c56ee)
