@@ -98070,6 +98070,10 @@ LEFTOVERS:
 - LIMIT — the namesake refusal reads Claude Code's live registry, so two windows of which one has not yet written its registry entry are not seen until it does
 - LIMIT — the start hook's NAME COLLISION line still says close or rename one and does not say acts are refused, because the hook file was held by A10 at build time
 
+*Dated note, 2026-11-11, same day (session A1): CL-656 FOLDED.* Commit 9142f84a: `CL_DISPOSITION` "656" FOLDED_DONE, `FOLDED_CL_IDS` gains it, and the unfolded ratchet is repinned 91 to 90, MEASURED with `tools/ratchet_pin.py` at vault ae13bbd (left since the pin: CL-656; arrived: none). `test_one_register` and `test_id_registry`: 37 collected, 37 passed.
+
+FILES: adaptive_apex/governance/id_registry.py; tests/test_one_register.py (9142f84a); MILESTONE_LEDGER.md (this note).
+
 ## Addendum 1150 — F157-SERIAL-TEST-UNGATED: a serial-only test is run SERIALLY by every runner that keeps it out of its pool — ONE owner with a measured basis; the release gate read PASS without the test, while the promotion ran it inside the pool (session A5, 2026-11-11)
 
 Handed by Hussain at A5's terminal ("Take cluster F157-SERIAL-TEST-UNGATED"), recorded by amos-assistant. One row: CL-653. Worktree wt-A5. Numbered 1150 because A6 took 1148 and A1 holds 1149. Research note: `research/R-CL653-serial-only-tail.md`.
