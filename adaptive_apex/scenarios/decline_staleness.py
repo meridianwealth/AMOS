@@ -1193,7 +1193,14 @@ def surface() -> tuple:
 #: schedules; the 'tick' hits are the harness's own record clock. Both modules are pure: they say WHEN
 #: a held strategy's bar work is due and how late a source publishes; no scenario module or
 #: `runtime/pipeline.py` imports either. No decline changes.
-VERIFIED_ON = "2026-11-10"
+#: **2026-11-11 — `runtime/broker_bars.py` arrived (F153 / CL-629, session A6). HARVEST NIL, re-read:**
+#: both harness files searched by word for broker, own bars, OHLC, delayed and feed, each hit read in
+#: context: the broker hits are `PaperBrokerSimulator`'s realised cost and `LiveOrder`'s cumulative
+#: fills, and the one feed hit is H2-3's continuity check on the feed's own cadence, a scored check, not
+#: a decline. The module READS a venue's public or gateway bars and refuses a dishonest read by name; it
+#: places, sizes and cancels nothing, so D4-1/D4-3 (order-gated, #54) stay closed. No scenario module or
+#: `runtime/pipeline.py` imports it. No decline changes.
+VERIFIED_ON = "2026-11-11"
 VERIFIED_SURFACE = (
     #: ═══════ `data_vendors/` ENTERS THE SURFACE, 2026-08-21 ═══════
     #: Twelve modules become visible at once because the DIRECTORY was added,
@@ -1368,6 +1375,7 @@ VERIFIED_SURFACE = (
     "runtime/attribution.py",
     "runtime/bar_scheduler.py",  # arrived 2026-11-10 (F131), harvest NIL: D4-1/D4-3 need an ORDER
     "runtime/book_monitor.py",
+    "runtime/broker_bars.py",  # arrived 2026-11-11 (F153), harvest NIL: it reads bars, places no ORDER
     "runtime/call_store.py",
     "runtime/candidate_values.py",
     "runtime/capital_state.py",

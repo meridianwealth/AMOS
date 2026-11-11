@@ -191,7 +191,9 @@ def test_a_session_intraday_bar_is_priced_inside_its_session_and_falls_back_at_t
     clock = isn.SessionClock("SPY.US")
     close_utc = {d: isn.close_instant("SPY.US", "15m", d, clock) for d, _ in s}
     day = {d: clock.day_of(t) for d, t in close_utc.items()}
-    fine = sorted((t + dt.timedelta(minutes=k), 100.0) for t in close_utc.values() for k in range(1, 15))
+    fine = sorted((t + dt.timedelta(minutes=k), 100.0) for t in close_utc.values() for k in range(0, 15))
+    # F153 / CL-541: the minute AT each bar's close is the anchor a fine fill
+    # is carried from, and a real minute store keys every minute by its close
     plan = fc.plan_fills(s, venue_class=fc.SESSION, interval="15m", close_utc=close_utc,
                          fine=fine, latency_s=60.0, session_day=day)
     assert plan.target == fc.CLOSE_PLUS_LATENCY

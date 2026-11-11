@@ -364,3 +364,67 @@ def derived_bound(venue: str, close_to_decision_upper_s: Optional[float],
                         f"(95% upper bound on the p90 of {n if n is not None else '?'} "
                         f"scheduled decisions, lag, drift and retries included) + "
                         f"accept-to-fill {acc[0]:.0f} s ({acc[1]})")
+
+
+# -- the tick store and the bound it derives (F153 / CL-629, R-CL629-1 (iii)) --
+
+#: Where the live bar loop appends one `TickRecord` row per module run, each
+#: row carrying the `venue` whose broker bars it read. Under the live tree's
+#: `data/loop_state/`, which the store-liveness census walks.
+TICK_STORE = ("data", "loop_state", "bar_ticks.jsonl")
+
+_BOUND_CACHE: Dict[Tuple[str, str], Tuple[float, DerivedBound]] = {}
+
+
+def tick_from_row(row: Mapping) -> TickRecord:
+    def t(k):
+        v = row.get(k)
+        return None if v is None else _aware(_dt.datetime.fromisoformat(str(v)))
+    return TickRecord(module=str(row["module"]), strategy_id=str(row["strategy_id"]),
+                      scheduled=t("scheduled"), started=t("started"), ended=t("ended"),
+                      bar_close=t("bar_close"), decided=t("decided"),
+                      attempts=int(row.get("attempts") or 0))
+
+
+def read_ticks(path, venue: Optional[str] = None) -> List[TickRecord]:
+    """The tick rows of one store, optionally for one venue; a malformed row
+    is skipped and never read as a fast decision."""
+    from pathlib import Path
+    import json
+    p = Path(path)
+    if not p.exists():
+        return []
+    from adaptive_apex.runtime.durable_replace import read_shared_text
+    out = []
+    for line in read_shared_text(p).splitlines():
+        try:
+            row = json.loads(line)
+            if venue is not None and row.get("venue") != venue:
+                continue
+            out.append(tick_from_row(row))
+        except (ValueError, KeyError, TypeError, SchedulerMisuse):
+            continue
+    return out
+
+
+def scheduler_bound(venue: str, root=None) -> DerivedBound:
+    """R-CL521-1 (v) and R-CL629-1 (iii): the delay bound DERIVED from the live
+    bar loop's own measured close-to-decision delays for `venue` plus its
+    accept-to-fill. seconds None (with the missing part named) while the store
+    is absent or holds fewer decisions than the bound needs; the declared bound
+    stands until then. Cached on the store's mtime."""
+    from pathlib import Path
+    from adaptive_apex.governance.live_root import live_root
+    p = Path(live_root(root)).joinpath(*TICK_STORE)
+    try:
+        mt = p.stat().st_mtime
+    except OSError:
+        return derived_bound(venue, None, n=0)
+    key = (str(p), venue)
+    hit = _BOUND_CACHE.get(key)
+    if hit is not None and hit[0] == mt:
+        return hit[1]
+    up, n = decision_delay_bound(read_ticks(p, venue))
+    b = derived_bound(venue, up, n=n)
+    _BOUND_CACHE[key] = (mt, b)
+    return b

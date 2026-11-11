@@ -94,7 +94,7 @@ from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 #: The record's schema version. Bumped on any change to a key's meaning.
 #: 2: the judge prices at the venue-executable fill (R-CL476-1) and the block
 #: names the plan its verdict stood on.
-VERSION = "fill-convention-2"
+VERSION = "fill-convention-3"
 
 #: The ruling the judge's fill rests on (ledger addendum 1019).
 RULING = "R-CL476-1"
@@ -360,6 +360,19 @@ LATE_HOUR_POLICIES = ("next_close", "as_ruled_1064")
 LATE_HOUR_RULE = ("R-CL568-1: a delay bound over a one-hour bar by at most 60 s is "
                   "scored at the next close; the bound still decides what is held")
 LATE_FILL_POLICIES = ("same_series", "next_close")
+
+#: F153 / CL-541: a fill taken from the FINE feed is carried onto the judged
+#: series' own level by the fine feed's RETURN over the delay window: fill =
+#: close[j-1] * fine(t) / fine(close instant of j-1), so no leg is priced at
+#: the other feed's level. Measured (research/R-CL521-ii-bound-pricing.md
+#: section 1): EURUSD's 15m bar close sat a median +2.74 bps above the minute
+#: close at the same instant on 99.4% of 469 bars, which a fill priced at the
+#: minute level charged or credited as return wherever only one leg fell back.
+#: A fine feed with no close AT the anchor instant cannot be carried and falls
+#: back (`NO_ANCHOR`). "level" reverts to the minute level, as before.
+FINE_ANCHOR_POLICY = "ratio"
+FINE_ANCHOR_POLICIES = ("ratio", "level")
+NO_ANCHOR = "no fine close at the decision bar's own close to carry the fill from"
 
 
 @dataclass(frozen=True)
@@ -768,6 +781,9 @@ def _latency_plan(series, close_utc, fine, latency_s, common, *,
     sess: List[Optional[str]] = [None] * n
     late_fills = set()
     k = 0
+    if FINE_ANCHOR_POLICY not in FINE_ANCHOR_POLICIES:
+        raise FillConventionUndefined(f"FINE_ANCHOR_POLICY {FINE_ANCHOR_POLICY!r}")
+    fine_at = {t: v for t, v in fine}
     for j in range(1, n):
         t0, t1 = close_utc.get(dates[j - 1]), close_utc.get(dates[j])
         if t0 is None or t1 is None or t1 <= t0:
@@ -808,7 +824,16 @@ def _latency_plan(series, close_utc, fine, latency_s, common, *,
         while k < len(fine) and fine[k][0] < target_t:
             k += 1
         if k < len(fine) and fine[k][0] <= t1 and fine[k][1] > 0:
-            inner.append(float(fine[k][1]))
+            if FINE_ANCHOR_POLICY == "ratio":
+                anchor = fine_at.get(t0)
+                if anchor is None or not anchor > 0:
+                    inner.append(closes[j])
+                    ex.append(False)
+                    why.append(NO_ANCHOR)
+                    continue
+                inner.append(float(closes[j - 1]) * float(fine[k][1]) / float(anchor))
+            else:
+                inner.append(float(fine[k][1]))
             ex.append(True)
             why.append("")
         else:
@@ -917,19 +942,46 @@ DELAY_BOUND_POLICY = "bound"
 DELAY_BOUND_POLICIES = ("bound", "next_close")
 
 
+#: F153 / CL-629 (R-CL629-1 (iii), R-CL521-1 (v)): once the live bar loop has
+#: decided enough times on a venue's OWN bars for a bound
+#: (`bar_scheduler.scheduler_bound`: the 95% upper bound on the p90 of its
+#: measured close-to-decision delay plus accept-to-fill), that DERIVED bound
+#: replaces the declared one for the venue; until then the declared bound
+#: stands, and an unmeasured part is never read as zero. "declared" reverts.
+DERIVED_BOUND_POLICY = "derived"
+DERIVED_BOUND_POLICIES = ("derived", "declared")
+
+
+def derived_latency_s(venue: str, root=None) -> Tuple[Optional[float], str]:
+    """The live bar loop's derived bound for `venue`, or (None, why)."""
+    if DERIVED_BOUND_POLICY not in DERIVED_BOUND_POLICIES:
+        raise FillConventionUndefined(f"DERIVED_BOUND_POLICY {DERIVED_BOUND_POLICY!r}")
+    if DERIVED_BOUND_POLICY == "declared":
+        return None, "DERIVED_BOUND_POLICY declared: the derived bound is reverted"
+    from adaptive_apex.runtime.bar_scheduler import scheduler_bound
+    b = scheduler_bound(venue, root)
+    return b.seconds, (f"DERIVED BOUND (R-CL629-1 (iii)): {b.basis}" if b.seconds is not None
+                       else b.basis)
+
+
 def declared_latency_s(venue: str, interval: str) -> Tuple[Optional[float], str]:
-    """The declared bound for a SUB-DAY decision on `venue`, or (None, why)."""
+    """The bound for a SUB-DAY decision on `venue`, or (None, why): the bound
+    DERIVED from the live bar loop's own decisions where one exists
+    (`derived_latency_s`), else the declared one."""
     if interval == "1d":
         return None, "a daily decision: the bound is for sub-day decisions only"
     if DELAY_BOUND_POLICY not in DELAY_BOUND_POLICIES:
         raise FillConventionUndefined(f"DELAY_BOUND_POLICY {DELAY_BOUND_POLICY!r}")
     if DELAY_BOUND_POLICY == "next_close":
         return None, "DELAY_BOUND_POLICY next_close: the bound is reverted"
+    d, dwhy = derived_latency_s(venue)
+    if d is not None:
+        return d, dwhy
     b = DELAY_BOUNDS.get(venue)
     if b is None:
         return None, f"no declared delay bound for venue {venue!r}"
     return b.seconds, (f"A PRIORI BOUND (R-CL517-2, dated {b.dated}): "
-                       f"{b.seconds:.0f} s for {venue}, {b.basis}")
+                       f"{b.seconds:.0f} s for {venue}, {b.basis}; derived: {dwhy}")
 
 
 def decision_delay_s(symbol: str, interval: str, delay_record: Optional[Mapping]
@@ -1001,6 +1053,14 @@ def bound_rejudges_due(rows: Sequence[Mapping], delay_record: Optional[Mapping]
             continue
         venue = venue_of_symbol(str(r.get("instrument") or ""))
         lat, why = measured_latency_s(delay_record, venue or "?")
+        if lat is None:
+            # F153 / CL-520 (R-CL520-1, provisional): a bound DERIVED from the
+            # live bar loop's own decisions supersedes the a-priori one a row
+            # was priced on, so that row owes its re-run too. Retire-only.
+            stood = str(_plan_of(r).get("latency_basis") or "")
+            d, dwhy = derived_latency_s(venue or "?")
+            if d is not None and not stood.startswith("DERIVED BOUND"):
+                lat, why = d, dwhy
         if lat is not None:
             due.append({"strategy_id": r.get("strategy_id"),
                         "instrument": r.get("instrument"),

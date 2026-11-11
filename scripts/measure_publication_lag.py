@@ -9,7 +9,12 @@ MEASURED publication lag of its source. This polls one source every
 returns it last, the CL-83 shape), then summarises through the shipped
 `publication_lag.summarise`. Read-only, public endpoints, no key.
 
-Sources: `kraken_ohlc` (Kraken REST OHLC, XBTUSD, 1-minute bars). EODHD's
+Sources: `kraken_ohlc` (Kraken REST OHLC, XBTUSD, 1-minute bars) and, since
+F153 / CL-629 (R-CL629-1 (iii): IBKR's FX bars are measured on the first
+logged-in gateway session), `ibkr_history` (the gateway's own
+/iserver/marketdata/history, EURUSD 1-minute bars), both read through
+`adaptive_apex/runtime/broker_bars.py`, the reader the live bar loop decides
+on, so the lag measured is the lag of what is consumed. EODHD's
 intraday is not polled here: prod-8a's probe (C:/t/br/lag_probe.jsonl,
 2026-11-04/05) already shows it is published once a day, hours after the
 bar; the research note section 2 carries it.
@@ -52,9 +57,27 @@ def poll_kraken(now: _dt.datetime) -> pl.Sighting:
     return pl.Sighting("kraken_ohlc", "XBTUSD", "1m", now, closes[-30:])
 
 
+def poll_ibkr(now: _dt.datetime, base: str) -> pl.Sighting:
+    import warnings
+    import requests
+    # the local gateway's self-signed certificate; quiet its warning without
+    # importing an undeclared package (the environment census, F108)
+    warnings.filterwarnings("ignore", message="Unverified HTTPS request")
+    from adaptive_apex.runtime import broker_bars as bb
+    s = requests.Session()
+    s.verify = False                 # the local gateway's self-signed certificate
+
+    def fetch(url, params):
+        r = s.get(url, params=params, timeout=15)
+        r.raise_for_status()
+        return r.json()
+    return bb.sighting(bb.ibkr_bars("EURUSD.FOREX", "1m", now, fetch, base=base))
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--source", default="kraken_ohlc", choices=["kraken_ohlc"])
+    ap.add_argument("--source", default="kraken_ohlc", choices=["kraken_ohlc", "ibkr_history"])
+    ap.add_argument("--gateway", default="https://localhost:5000")
     ap.add_argument("--minutes", type=float, default=40.0)
     ap.add_argument("--every", type=float, default=2.0)
     ap.add_argument("--out", required=True)
@@ -64,7 +87,8 @@ def main(argv=None) -> int:
     while time.time() < end:
         now = _dt.datetime.now(UTC)      # a measurement script, not a decision path
         try:
-            sightings.append(poll_kraken(now))
+            sightings.append(poll_kraken(now) if a.source == "kraken_ohlc"
+                             else poll_ibkr(now, a.gateway))
         except Exception as e:           # recorded, never silent
             errors.append({"at": now.isoformat(), "error": repr(e)[:200]})
         time.sleep(a.every)
