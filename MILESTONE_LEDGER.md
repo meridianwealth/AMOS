@@ -98856,3 +98856,42 @@ LEFTOVERS: the admission path ran on real data only vacuously, since no real row
 RULINGS: CL-520 RULED by Hussain, "yes" (note under addendum 1155), built here. R-CL521-4 self-resolved, provisional, IN FORCE, AWAITING PRESENTATION, sent to amos-assistant (addendum 718). None other.
 
 FILES: adaptive_apex/research/holdout_discipline.py; adaptive_apex/testing/reentry.py; adaptive_apex/testing/forward_judge.py; adaptive_apex/testing/holder_restatement.py; adaptive_apex/health/monitors.py; scripts/run_bound_rejudge.py; scripts/t2_live_run.py; scripts/loop_tester.py; scripts/loop_bars.py; scripts/daemon_manager.py; scripts/mc_cl520_rerun.py; tests/test_f153_rerun.py; research/R-CL520-rerun-admission.md; artifacts/mc_cl520_rerun/; adaptive_apex/governance/id_registry.py; tests/test_one_register.py; adaptive_apex/health/benchmark.py; tools/fold_clusters.py; MILESTONE_LEDGER.md (this addendum).
+
+## Addendum 1165 — F158-VRP-PATH-CACHE-KEY: CL-655 FIXED — the variance-risk-premium path cache serves a path only for the series object and the VIX dict it was computed from, bounded, through one helper `_series_slot` that `_ema` now shares (session A9, worktree wt-A9; 2026-11-11)
+
+Handed by Hussain at A9's terminal on 2026-11-11 ("Take cluster F158-VRP-PATH-CACHE-KEY"), and recorded to A9 with tree wt-A9 by amos-assistant. One row, CL-655, logged by A3 from the F125 / CL-486 build (addendum 1146). Pre-registration at 3b5ca4bc, build at 74b4e29d, fold at 40d6e9b0, vault Status cell at c7104693.
+
+**Station 1 restated the row.** The row says the three VRP indices *"have different first dates and calendars, so no two cells collide"*. That holds for the whole files only. SPUS.US and HLAL.US share one calendar: cut to their common window (2019-12-18 to 2026-11-10), they have 1,733 bars each on identical dates and so the same span key. Measured on the live caches (`research/R-CL655-vrp-path-key.md` §8 A), HEAD served HLAL SPUS's path, wrong on 1,712 of 1,733 bars and moving 61 of 1,481 positions; the fix reads 0 and 0. The record holds no `vrp_timing` judgement (failures 0, passes 0, pool 0, 7 parked at `VARIANT_CAP`), so nothing recorded stood on a wrong path, and nothing is restated.
+
+**Built (R3: the mechanism, not the check).**
+- `run_specifications._series_slot(cache, s, limit)` is CL-297's identity rule in ONE place. An entry holds its series and is served only to that object, with its length and both endpoints unchanged. `_ema` and `_vrp_path` both read it, where `_ema` had carried the rule inline.
+- `_vrp_path` keys each slot by VIX column name and holds the VIX dict it was built from. A hit must be the dict the store holds now, read from the module's `_AUX` without a stat (`load_aux` costs ~115 us a call, measured). A miss calls `load_aux`, as before.
+- That also closes what the row did not name. A renewal of the aux store from its files (F14 / CL-10) builds new dicts and drops registered series, and before this fold nothing cleared the cache on a renewal.
+- `VRP_CACHE_SERIES` = 32 bounds the cache, chosen a priori on `EMA_CACHE_SERIES`' reasoning. A miss recomputes the same path, so the number decides nothing.
+- `register_aux` still clears the cache, which the forward relies on (addendum 1146).
+
+**Evidence.**
+- **Literature (A):** Michie 1968 and Acar, Blelloch & Harper 2003 (a memo key must cover its inputs); the Python `id()` specification. **Against (A):** Feldman 1979 and Mokhov, Mitchell & Peyton Jones 2018 (a proxy key is sound only where the proxy cannot coincide); here the span coincides, measured.
+- **Gate** `scripts/mc_cl655_vrp_path_key.py`, pre-registered at 3b5ca4bc: GREEN on seeds 20261111, 655 and 31111 (30 worlds × 8 scenarios). Plants span_key RED on I1, no_vix_identity RED on I1 (S4 only), unbounded RED on I4.
+- **Decision:** the pre-registered rule chose D1 (identity) over D2 (a content key, exact even on an in-place rewrite, but +34% on the walk and ~20× per hit).
+- **The gate's own checks, false on first form, two found by running:** the walk-cost world hardly reaches the cache (1,355 of 1,481 bars are held), so a per-hit cost was added; the unit bound-plant passed on HEAD because 52 series of one span collapse to one key there.
+- **Plants on HEAD's code:** the three plants fail on an assertion and the three twins pass.
+
+**Suite.**
+- **Baseline,** full suite in wt-A9 before any code edit (synced to 87bb1072, fast-forwarded to 3b5ca4bc mid-run, a research note only): about 12,759 collected, 12,720 passed, 2 failed, 35 skipped, 2 xfailed. The counts are from the progress lines, because a temp-folder teardown error ate the summary line. Neither failure touches this cluster:
+  - `test_r24_proposal_legs`: 30 notes nonconforming against a baseline of 2, none of them this one;
+  - `test_health_nightly_smoke`'s timeout.
+  `tools/known_failures.py` declares none.
+- **After,** the closure set (test-select-4, 408 of 820 files for the three changed paths): 6,678 collected, 6,676 passed, 2 skipped, 0 failed.
+- **Fold:** `test_one_register` and `test_id_registry` 37 collected, 37 passed.
+- **New file:** `tests/test_cl655_vrp_path_key.py` 10 collected, 10 passed. No existing test file was edited but `tests/test_one_register.py`'s fold lines.
+
+LEFTOVERS: an interior bar of a cached series rewritten in place is not seen by the identity key, a limit D2 would close at +34% on the walk — `LIMIT — no caller mutates a cached list in place, every reader builds a new list, stated in _series_slot's docstring and the note's section 5`
+
+LEFTOVERS: a VIX dict edited in place is not seen — `LIMIT — register_aux stores a copy and load_aux builds new dicts, stated in _vrp_path's docstring`
+
+LEFTOVERS: a store renewal from changed aux files drops every registered series, which a tester process can meet mid-replay when the creation loop writes data/aux — `LIMIT — t0_parity.with_inputs already detects a dropped input and raises a ParityDefect (addendum 1146), the creation loop writes data/aux before it registers, and the VRP cache now misses on a renewal`
+
+RULINGS: none owed. No HALT class applies. `VRP_CACHE_SERIES` sizes a cache and decides nothing, and D1 over D2 was settled by a rule fixed before the run (`research/R-CL655-vrp-path-key.md` §4, §7, §12).
+
+FILES: scripts/run_specifications.py; scripts/mc_cl655_vrp_path_key.py; tests/test_cl655_vrp_path_key.py; research/R-CL655-vrp-path-key.md; the gate's six records under the mc_cl655_vrp_path_key folder of artifacts (all 74b4e29d; the note pre-registered at 3b5ca4bc); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (40d6e9b0: CL_DISPOSITION "655" FOLDED_DONE, FOLDED_CL_IDS, the ratchet 77 to 76 MEASURED with tools/ratchet_pin.py at vault c710469); vault 05-build/open-items.md (c7104693, the CL-655 Status cell); MILESTONE_LEDGER.md (this addendum).
