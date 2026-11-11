@@ -2403,6 +2403,9 @@ CL_DISPOSITION: dict = {
     # F35 (2026-11-11, A8, addendum 1140): CL-638 the record route closes the open part of a partly ruled row
     # with the addendum's newest whole ruling that closes in its own words (commit b905c605)
     "638": FOLDED_DONE,
+    # F72 (2026-11-11, A9, addendum 1139): CL-530 an IBKR read the gateway refused raises instead of reading
+    # empty; the gateway's session word is recorded and paged; refuted past OK runs voided by evidence (8bf8c42e)
+    "530": FOLDED_DONE,
     # F133 (2026-11-11, A5, addendum 1138): CL-527 catalogue admission reads the holdings ROW (a security
     # identifier's own check digit) and the venue listing for a US spelling, and withdraws the approvals it
     # refuses; CL-528 a pair whose base equals its quote is refused (2d6c033c; R-CL527-1..3, R-CL528-1 RATIFIED)
