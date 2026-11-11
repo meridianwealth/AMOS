@@ -2372,6 +2372,11 @@ CL_DISPOSITION: dict = {
     # F139 (2026-11-11, prod-0d, addendum 1128): CL-625 the close selects by the closure alone, CL-554 rule 3
     # having retired the regex, and the nightly's per-cluster look takes the tests one step out (commit a7123a7b)
     "625": FOLDED_DONE,
+    # F131 (2026-11-11, prod-a1, F131 closing addendum): CL-568 a bound over a one-hour bar by at most 60 s is
+    # scored at the next close (R-CL568-1, built by prod-2f, addendum 1093); CL-578 the intraday gate carries
+    # its declared state and reads GREEN in a clean copy (addendum 1097)
+    "568": FOLDED_DONE,
+    "578": FOLDED_DONE,
     # F150 (2026-11-10, prod-db, addendum 1123): CL-620 the write-before-read trap is refused at the tool call,
     # read on the Python a call runs (shell, Write and Edit of a .py file); CL-621 the ledger and the vault
     # registers are copied on every change and a loss pages (f6b1a25e, 9904a536; R-CL620-1, R-CL620-2,
