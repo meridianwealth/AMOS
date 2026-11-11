@@ -93,6 +93,8 @@ Five amendments, each recorded in the gate's docstring with the trial that force
 - a source that re-publishes a closed bar: a restatement is F29 and CL-480's, not a lag;
 - venue halts.
 
+**Kraken measured (D), 2026-11-10 23:54 to 11-11 00:29 UTC**, `scripts/measure_publication_lag.py`, 1,000 polls at about 2 s with 1 error, record `artifacts/f131_publication_lag/kraken_ohlc_2026-11-11.json` (raw sightings beside it): 35 closed 1-minute XBTUSD bars first seen a median 1.83 s after their close (min 0.37 s, max 3.65 s); the 95% upper bound on the p90 is 3.65 s. Each figure includes up to one poll gap (about 2 s) and our clock's roughly 1 s skew against Kraken's, both in the overstating direction. Against EODHD intraday's 5 to 29 hours, a scheduler on Kraken's own bars would decide a crypto bar within seconds of its close. One run of 35 minutes, one pair, one bar size, at night: the record names those limits, and the scheduler re-measures from its own tick record once it runs. The first run (45 minutes, 11:48 to 12:33) crashed at its summary on the skew above and saved nothing; it is counted, not reported.
+
 The planted lag distribution is lognormal. A batch source like EODHD intraday is not lognormal and is not planted: its lag is hours, and the measurement in section 2 says so without a gate.
 
 ## 7. The ruling owed: which source the live bar loop reads
