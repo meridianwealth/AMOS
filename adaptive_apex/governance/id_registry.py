@@ -2446,6 +2446,13 @@ CL_DISPOSITION: dict = {
     # F160 (2026-11-11, A10, addendum 1151): CL-658 a free session is handed the next cluster of an approved
     # batch in --waves order, and the worktree and the hand with its tree are one act (tools/dispatch.py) (2c408339)
     "658": FOLDED_DONE,
+    # F27 (2026-11-11, A4, addendum 1154): CL-641 one YES-lead predicate for every reader of the ruling
+    # cell; CL-642 the door's hand records its tree and line; CL-645 one build-wave computation behind
+    # --status and --waves; CL-657 one cluster-number space and door lock across worktrees (b53f3d9c)
+    "641": FOLDED_DONE,
+    "642": FOLDED_DONE,
+    "645": FOLDED_DONE,
+    "657": FOLDED_DONE,
     # F119 (2026-11-11, A1, addendum 1143): CL-643 a name Claude Code generated binds no hand: the start hook
     # declines it and every act written under a session name asks who runs it (14d23e60, a037151a); CL-649
     # the nightly reads Session-Observed against Commit-Session, HC.governance.session_identity (037c56ee)
