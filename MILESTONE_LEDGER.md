@@ -97319,3 +97319,39 @@ LEFTOVERS: the time-in-force of a live sub-day order stays unruled — `RULING C
 
 RULINGS: none given in this act. R-CL521-1 clauses (ii) and (v) BUILT as ruled (addendum 1063); CL-629 RAISED for Hussain (the bar source the live loop reads per venue; addendum 818); no self-resolved ruling.
 FILES: adaptive_apex/runtime/bar_scheduler.py; adaptive_apex/runtime/publication_lag.py; adaptive_apex/runtime/execution_delay.py; adaptive_apex/scenarios/decline_staleness.py; scripts/mc_f131_bar_scheduler.py; scripts/measure_publication_lag.py; tests/test_f131_bar_scheduler.py; research/R-F131-bar-scheduler.md; artifacts/mc_f131_bar_scheduler/gate_seeds_131_521_1063_20261110.json; artifacts/mc_f131_bar_scheduler/gate_seeds_131_521_1063_20261110_a4.json; artifacts/mc_f131_bar_scheduler/gate_seeds_131_521_1063_20261110_a5.json; artifacts/f131_publication_lag/kraken_ohlc_2026-11-11.json; artifacts/f131_publication_lag/kraken_ohlc_2026-11-11.raw.json; vault 05-build/open-items.md (CL-629's row, vault 39b98e44); MILESTONE_LEDGER.md (this addendum). CL-629's two door lines, in the health benchmark's fault classes and the cluster table, are written in this session's worktree and land when CL-629 is ruled: the claim route refuses every F131 claim while it is ruling-blocked, and no override was used.
+
+## Addendum 1128 — F139 CL-625 BUILT: the close follows CL-554's rule 3 and selects by the closure alone; the nightly's per-cluster look takes the tests one step out (session adaptive-apex-oneclick-prod-0d; 2026-11-11)
+
+**Asked for.** CL-625 was logged into F139 by this hand's own build (addendum 1126). Hussain at this terminal: *"yes build cl625 here"*. Worked and landed from `wt-adaptive-apex-oneclick-prod-0d`. `handoff_check.py` was held by prod-6c until its CL-628 line landed at 4473ff73, and amos-assistant relayed the release. Research note: `research/R-F139-selector-reach.md` §9. Its pre-registration (§9.3) was committed at 01744ddb, before the nightly arm was measured.
+
+**The gap, named before the build (R3).** CL-554's rule 3 reads "retire the regex" at test-select-4, on 9 nightly events with none missed (addendum 1126). Nothing acted on it.
+- The close unioned the regex's picks with the closure's.
+- The nightly's per-cluster look (`adaptive_apex/health/assignment_health.py`, `closure=False`) read the regex ALONE. It runs what it selects, so a retired matcher chose the nightly's tests.
+
+**Measured before building (8a6c5729, 146 clusters with files).**
+- **What the close would lose.** Dropping the regex loses 30 test-cluster pairs, which are 12 distinct (test, file) matches. Each was read by hand: every one names the file in a comment, a docstring or a label, and none is a dependency the test executes.
+- **Cost.** The regex took 37.0 s over all clusters. The closure took 15.2 s to build its index once, plus 1.0 s to select. The nightly's real cost is SIZE: a median of 10 test files per cluster for the regex, against 201 for the closure.
+
+**Built (a7123a7b).**
+- **The close.** `adaptive_apex/governance/handoff_check.py` `select_tests` selects by the closure alone (`REGEX_RETIRED = True`; False reverts). The regex survives as `_regex_tests`: the fallback when the index cannot be read, and the arm a mini `tests_dir` is measured with.
+- **The nightly.** Its look takes `adaptive_apex/governance/test_select.py` `direct`, the tests one step from a file (`NIGHTLY_ARM = "direct"`; "regex" reverts). The rule chose it: 2,767 test files against the regex's 2,785, and no test that imports or names a cluster file directly is lost. The record is under the F139 selector-reach folder in `artifacts/`.
+- **What the mechanism does that the check does not require.** The nightly no longer runs prose-matched tests at all. Its selection is the import graph's, at the same budget.
+- **Gate.** `scripts/mc_f139_selector_reach.py` is GREEN, 6 invariants, 6 of 6 plants RED. The new P5 (the regex beside the closure) and P6 (the nightly by regex) are read on the live tree's index: `scripts/loop_background.py`, against the prose-only `tests/test_cost_block_publication.py` and the importer `tests/test_cell_cost.py`.
+
+**Not edited, stated.** `tests/test_cl554_suite_time.py`'s `test_the_regex_stays_additive_and_a_closure_failure_keeps_it` and `test_the_nightlys_per_cluster_look_keeps_the_regex` still pass, and neither was edited. Their names now describe the retired behaviour; their assertions (the closure's picks and `extra` survive, the fallback keeps `extra`, the nightly reads no closure) hold for the new one.
+
+**SUITE.**
+- **Plants.** `tests/test_f139_selector_reach.py` went from 7 to 10 collected, 10 passed. The two CL-625 plants read RED, on the prose-only assertion, in an export of HEAD 01744ddb; the twin read GREEN.
+- **Closure set, 69 files.**
+  - Before, in the shared tree on HEAD's bytes: 1077 collected, 1076 passed, 1 error (`test_adopt_authority`'s temporary-folder `git add`, the same setup error seen at 05e51ea8).
+  - After, in this worktree: 1076 collected, 1076 passed.
+  - The difference is 4 declared live-state tests that the worktree's hermetic lane deselects, plus the 3 new tests. Per-file collection was compared to show this.
+- **Register.** `tests/test_one_register.py` and `tests/test_id_registry.py`: 37 collected, 37 passed.
+
+LEFTOVERS: two CL-554 tests keep names that describe the retired regex behaviour while their assertions hold — `LIMIT — renaming another fold's test is not this build's diff, and nothing they assert is false`
+LEFTOVERS: a test that reads a changed file as TEXT and names it only in a comment is no longer selected by the close — `LIMIT — measured price, none found among 146 clusters, the nightly promotion is the backstop`
+
+RULINGS: none raised. Self-resolved, researched and break-tested, IN FORCE, AWAITING PRESENTATION (addendum 718):
+- R-CL625-1: the nightly's per-cluster look takes the tests one step out (`NIGHTLY_ARM = "direct"`), chosen by the rule pre-registered at 01744ddb. The close's change follows CL-554's own rule 3 and is no new ruling.
+
+FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/handoff_check.py; adaptive_apex/governance/test_select.py; adaptive_apex/health/assignment_health.py; scripts/mc_f139_selector_reach.py; tests/test_f139_selector_reach.py; research/R-F139-selector-reach.md (01744ddb, a7123a7b); the nightly-arm record under artifacts/mc_f139_selector_reach/ (a7123a7b); vault a96cbc0f (05-build/open-items.md, CL-625); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (the fold).
