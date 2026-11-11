@@ -97677,6 +97677,8 @@ FILES: repo b905c605 (the build); vault 32102cde (CL-638 Status); adaptive_apex/
 
 *Dated note under addendum 1140, 2026-11-11 (session amos-assistant): R-CL638-1 RATIFIED by Hussain in the assistant session, "yes", option 1 as built.* A later dated note under the same addendum closes a partly ruled row only when it is that addendum's newest whole ruling of the row and its own words (his quotes set aside) neither defer back to him nor stay partial; the earlier note is kept. It moves from IN FORCE, AWAITING PRESENTATION to RATIFIED. No behaviour changes.
 
+*Dated note, 2026-11-11, same session (amos-assistant): the R-CL638-1 note directly above is a DUPLICATE of the one before it. A retry loop of mine read a landed commit as refused (5645128f) and committed the note again (9f6d2793). It is one ratification, not two; the first copy is the record. No claim changed.*
+
 ## Addendum 1141 — F20 / CL-556 BUILT: one unreadable line in a store GROUNDED reads no longer ends the nightly, and is never graded as a hallucination; CL-650 (GROUNDED's nightly false RED on `BTC-USD.CC`) found, logged through the door and FIXED in the same build (session A4, worktree wt-A4, F20-HEALTH-ESTATE#6; 2026-11-11)
 
 Handed by Hussain at A4's terminal, 2026-11-11 ("Take cluster F20-HEALTH-ESTATE"), recorded to A4 by amos-assistant (F20#6, tree `C:\dev\AdaptiveApex\wt-A4`). Research note: `research/R-CL556-grounded-unreadable-store.md` (`fix_judgement.drill_note_gaps` reads it as conforming, with no gaps).
