@@ -1728,6 +1728,8 @@ FAULT_CLASS: Dict[str, str] = {
     # plant a CRLF .gitignore; a splice must leave every byte outside the
     # block identical
     "CL-637": "K05",
+    # the status view and --waves pack waves differently
+    "CL-645": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
