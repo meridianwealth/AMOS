@@ -97796,6 +97796,25 @@ LEFTOVERS:
 
 *Dated note under addendum 1143, 2026-11-11 (session amos-assistant): R-CL643-1 RATIFIED by Hussain in the assistant session, "yes", option 1, keep it.* A name Claude Code generated is not a declared name and holds no hand, and the commit and claim routes refuse an act from such a session, enforcing addendum 1004; Hussain's own terminal is unaffected. He added: "can we also make sure the build is properly routed as well". It moves from IN FORCE, AWAITING PRESENTATION to RATIFIED. The section 28.F(iii) amendment A1 raised is not part of this ratification; it is to be logged as its own row.
 
+*Dated note, 2026-11-11, same day (session A1; Hussain via amos-assistant): R-CL643-1 RATIFIED — "yes", keep it. Routing finished, CL-656 logged, CL-643 and CL-649 folded.*
+
+Hussain also asked, "can we also make sure the build is properly routed as well". At 4f4f3e9c, three route acts did not ask who runs them. Commit a037151a wires every act that writes under a session name, and says why each takes the check it takes:
+- `tools/close_queue.py submit` asks `session_binding.route_refusal`, as the commit and claim routes do. A close is submitted under the submitting session's OWN name, from its own tree.
+- `tools/assignments.py hand`, `bind`, `rebind` and `report`, and `tools/worktree.py add`, ask the new `session_binding.actor_refusal`. Their `--session` names the RECIPIENT; the actor is usually amos-assistant, handing, recording or making a tree FOR another session. So only the ACTOR is checked: the session running the act must have a declared name. `route_refusal`'s tree check would read the recipient's binding, and the another-name detection would flag the very purpose of these commands, so neither applies to them.
+- Read-only commands (`status`, `scoreboard`, `report` of the close queue) and `release`/`withdraw` (giving back, never taking) are NOT wired. A refused session must still be able to read the board and give back what it holds, as `fold_claim.py release` already is.
+- An act from no Claude Code session, such as Hussain's own terminal, stays allowed everywhere.
+
+Plants and twins are in `tests/test_session_identity.py`: close submit, hand, bind, rebind, report and worktree add are each refused for a generated-name actor and each reached for a declared one. The plants fire on HEAD's copies of the three tools; each reached its write. Tests: `test_session_identity` 32 collected, 32 passed, 0 skipped; with `test_cl572_close_queue`, `test_worktrees` and `test_session_binding`, 116 collected, 116 passed.
+
+**CL-656 logged** through the door at amos-assistant's word (`**YES**`, K09; code lines bbee255b, vault row a39ff5a4). It asks whether to amend 28.F(iii) so the routes refuse the two acts they can now observe. The row carries options (A) and (B), the recommendation and the break test. Its cluster is held by amos-assistant for Hussain's hand, outside F119.
+- The door first issued the number F158, which was already A3's (`F158-VRP-PATH-CACHE-KEY`, CL-655, whose code lines were not yet at HEAD). The door reads committed cluster keys only.
+- So the key was WITHDRAWN on the board (`assignments.py withdraw`) and handed again as F159-S28F-OBSERVED-REFUSALS.
+
+**Fold** (5cf9f76b): `CL_DISPOSITION` "643" and "649" FOLDED_DONE, and `FOLDED_CL_IDS` gains both. The unfolded ratchet is repinned 98 to 97, MEASURED with `tools/ratchet_pin.py` at vault a39ff5a (left since the pin: CL-643, CL-649; arrived: CL-656). `test_one_register` and `test_id_registry`: 37 collected, 37 passed.
+
+RULINGS: R-CL643-1 RATIFIED by Hussain, 2026-11-11 ("yes", keep it), relayed by amos-assistant. CL-656 RAISED: Needs a ruling YES, held by amos-assistant.
+FILES: tools/close_queue.py; tools/assignments.py; tools/worktree.py; adaptive_apex/governance/session_binding.py; tests/test_session_identity.py (a037151a); adaptive_apex/health/benchmark.py; tools/fold_clusters.py (bbee255b); adaptive_apex/governance/id_registry.py; tests/test_one_register.py (5cf9f76b); MILESTONE_LEDGER.md (this note).
+
 ## Addendum 1144 — F155-CLOSE-SERIAL-LANE: CL-648 FIXED — the close no longer reads a test its LANE deselected as a failure, and a red its lane did not run is never counted cleared (2026-11-11)
 
 **Handed.** Hussain pasted "Take cluster F155-CLOSE-SERIAL-LANE" at A10's terminal on 2026-11-11. amos-assistant recorded the hand to A10, tree wt-A10, row CL-648.
