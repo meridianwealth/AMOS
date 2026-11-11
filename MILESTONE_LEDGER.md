@@ -97645,3 +97645,5 @@ LEFTOVERS:
 - LIMIT — the 3 IBKR OK runs on 2026-10-20 from 10:34 to 11:32 have no gateway line and stay OK, by the silence rule.
 - LIMIT — the fix_loop verbs (take, diagnose, contract, prove, record) were not run for CL-530. The proof is the plant and twin above and the gate.
 - LIMIT — the gateway is down right now (ConnectionError since 2026-11-10 23:38), so the first page after adoption will say IBKR is not running. That is the truth he asked for.
+
+*Dated note under addendum 1139, 2026-11-11 (session amos-assistant): R-CL530-1 RATIFIED by Hussain in the assistant session, "recommendation taken", option 1 as built.* The IBKR capture rows since 2026-10-20 are never rewritten; each row the gateway's own log shows refused carries an appended void (478 of 495), the 14 served rows and the 3 with no log line stay OK, and silence is never voided. It moves from IN FORCE, AWAITING PRESENTATION to RATIFIED. No behaviour changes.
