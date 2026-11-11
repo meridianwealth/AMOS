@@ -1,4 +1,14 @@
 {
+  "permissions": {
+    "allow": [
+      "Bash(py -3.14 tools/fold_clusters.py --status)",
+      "Bash(py -3.14 tools/assignments.py status:*)",
+      "Bash(py -3.14 tools/close_queue.py status:*)",
+      "Bash(py -3.14 tools/fold_claim.py status:*)",
+      "Bash(py -3.14 tools/capability_inventory.py --check:*)",
+      "Bash(py -3.14 tools/agent_law.py:*)"
+    ]
+  },
   "hooks": {
     "SessionStart": [
       {

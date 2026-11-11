@@ -148,3 +148,20 @@ def test_the_project_settings_carry_the_one_entry_on_both_events():
         found = [e for e in d["hooks"].get(event, []) if RA.HOOK_ENTRY in e.get("hooks", [])]
         assert len(found) == 1, event
         assert found[0].get("matcher") == matcher
+
+
+#: CL-634, RULED by Hussain in ledger addendum 1133 ("a", "a"): exactly these six read-only commands are allowed,
+#: written at A7's terminal on his "yes"; the ruling-check override stays his typed act, so no rule may name it.
+RULED_ALLOW = ["Bash(py -3.14 tools/fold_clusters.py --status)",
+               "Bash(py -3.14 tools/assignments.py status:*)",
+               "Bash(py -3.14 tools/close_queue.py status:*)",
+               "Bash(py -3.14 tools/fold_claim.py status:*)",
+               "Bash(py -3.14 tools/capability_inventory.py --check:*)",
+               "Bash(py -3.14 tools/agent_law.py:*)"]
+
+
+def test_the_project_allow_rules_are_exactly_the_six_ruled_in_1133():
+    d = json.loads((Path(__file__).resolve().parents[1] / ".claude" / "settings.json").read_text(encoding="utf-8"))
+    allow = d.get("permissions", {}).get("allow", [])
+    assert allow == RULED_ALLOW
+    assert not any("ruling-check" in r or "claim" in r.split("fold_claim.py", 1)[-1][:7] for r in allow)
