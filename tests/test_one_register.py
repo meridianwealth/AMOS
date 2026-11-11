@@ -1100,7 +1100,9 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "e3c81f0807016f01fb02d1e6c478be5c13f7d1b4"~~   # its pin, struck 2026-11-11 by the F160 / CL-658 fold below
 #: ~~UNFOLDED_CL_BASELINE = 95~~   # 2026-11-11 by the F160 / CL-658 fold (A10, ledger addendum 1151; left since the pin: CL-658; arrived: none) MEASURED with tools/ratchet_pin.py at vault e3c81f0
 #: ~~UNFOLDED_CL_VAULT = "e3c81f0807016f01fb02d1e6c478be5c13f7d1b4"~~   # its pin, struck 2026-11-11 by the F27 / CL-641, CL-642, CL-645, CL-657 fold below
-UNFOLDED_CL_BASELINE = 91   # 2026-11-11 by the F27 / CL-641 + CL-642 + CL-645 + CL-657 fold (A4, ledger addendum 1154; left since the pin: CL-641, CL-642, CL-645, CL-657; arrived: none) MEASURED with tools/ratchet_pin.py at vault ae13bbd
+#: ~~UNFOLDED_CL_BASELINE = 91   # 2026-11-11 by the F27 / CL-641 + CL-642 + CL-645 + CL-657 fold (A4, ledger addendum 1154; left since the pin: CL-641, CL-642, CL-645, CL-657; arrived: none) MEASURED with tools/ratchet_pin.py at vault ae13bbd~~   # struck 2026-11-11 by the F159 / CL-656 fold below
+#: ~~UNFOLDED_CL_VAULT = "ae13bbd33f41691df46095fdda721689c7e131c1"~~   # its pin, struck 2026-11-11 by the F159 / CL-656 fold below
+UNFOLDED_CL_BASELINE = 90   # 2026-11-11 by the F159 / CL-656 fold (A1, ledger addendum 1149; left since the pin: CL-656; arrived: none) MEASURED with tools/ratchet_pin.py at vault ae13bbd
 UNFOLDED_CL_VAULT = "ae13bbd33f41691df46095fdda721689c7e131c1"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -1612,6 +1614,7 @@ FOLDED_CL_IDS = frozenset({
     "642",    # FOLDED_DONE (no register row) - the door's hand records its tree and line (F27, addendum 1154)
     "645",    # FOLDED_DONE (no register row) - one build-wave computation behind --status and --waves (F27, addendum 1154)
     "657",    # FOLDED_DONE (no register row) - one cluster-number space and door lock across worktrees (F27, addendum 1154)
+    "656",    # FOLDED_DONE (no register row) - the commit, claim and close routes refuse a second live session under one name (F159, addendum 1149)
     "603",    # FOLDED_DONE (no register row) - citation containment is lexical, so a junctioned artifacts/ file resolves (F146, addendum 1111)
     "594",    # FOLDED_DONE (no register row) - every session branch has an exit through the one worktree tool (F119, addendum 1118)
     "605",    # FOLDED_DONE (no register row) - one gate runs in an estate copy from a session's tree (F119, addendum 1118)
