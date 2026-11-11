@@ -2462,6 +2462,9 @@ CL_DISPOSITION: dict = {
     # F159 (2026-11-11, A1, addendum 1149): CL-656 the commit, claim and close routes refuse an act while
     # another live session runs under the same name, as ruled in addendum 1147 (2154f378; vault 914e2f7a)
     "656": FOLDED_DONE,
+    # F100 (2026-11-11, A5, addendum 1157): CL-462 every pytest the vault-readers gate spawns pins
+    # --confcutdir to the repository, and a run that tested nothing exits the ruled harness code (97dbb742)
+    "462": FOLDED_DONE,
     # F119 (2026-11-11, A1, addendum 1143): CL-643 a name Claude Code generated binds no hand: the start hook
     # declines it and every act written under a session name asks who runs it (14d23e60, a037151a); CL-649
     # the nightly reads Session-Observed against Commit-Session, HC.governance.session_identity (037c56ee)
