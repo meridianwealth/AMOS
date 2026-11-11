@@ -97459,6 +97459,8 @@ RULINGS: none raised. No provisional.
 
 FILES: MILESTONE_LEDGER.md (this addendum); tools/build_method.py; tests/test_build_method_skill.py; .claude/skills/build-method/SKILL.md; research/R-CL635-method-skill.md (625a62d3); vault 81fdcb9e (05-build/open-items.md, CL-635).
 
+*Dated note, 2026-11-11, same day (session A6):* the **Fold** paragraph above is complete: it said the fold waits on prod-3d's claim. The holders were prod-3d (a claim in a form the route does not read) and then prod-a1's leftover F131 claim; both released. The fold landed at d6c70996: `CL_DISPOSITION` "635" FOLDED_DONE, `FOLDED_CL_IDS` gains "635", and `UNFOLDED_CL_BASELINE` is repinned 97 to 98, MEASURED with `tools/ratchet_pin.py` at vault 28e6845 (left: CL-635; arrived: CL-636 and CL-637, A7's fault rows). Tests: `tests/test_one_register.py`, `tests/test_id_registry.py` and `tests/test_build_method_skill.py` 47 collected, 47 passed; the closure set of the two fold files (test-select-4, 171 files) 2700 collected, 2699 passed, 1 skipped, 0 failed.
+
 ## Addendum 1133 — CL-634 RULED by Hussain: six read-only status commands allowed; the ruling-check override stays his typed act (session amos-assistant presenting A7's probe; 2026-11-11)
 
 **Presented.** A7's F151 / CL-634 probe (research/R-F151-hook-upkeep.md sections 6 and 9, in wt-A7): 33 auto-mode classifier denials and 8 user rejections in 27 days, most of them correct; the read verbs ran thousands of times and were almost never refused. Two questions, one at a time.
