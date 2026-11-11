@@ -127,3 +127,90 @@ on a non-programme family accepted: I6 RED). Twin: `no_holds` must read GREEN on
 
 **Decision rule.** Adopt only if every invariant reads GREEN on both fixed seeds and the fresh one, every plant
 reads RED on its named invariant, and the CL-577 gate reads GREEN unchanged afterwards.
+
+## 8. Result (2026-11-11, after the pre-registration was committed at 6ccff80d)
+
+Measured on this tree, the gate `scripts/mc_cl622_hunted_coverage.py`, records under
+`artifacts/mc_cl622_hunted_coverage/`, build commit 0d095cbd:
+
+- **GREEN 7 of 7** on seeds 20261111 (digest e53cc9e9f777) and 622 (b641e2e24c06). The fresh seed is the run day,
+  20261111, which is also the first fixed seed today. Run again through `tools/worktree.py gate --commit 0d095cbd`
+  with the live cache: GREEN 7 of 7, the same digest.
+- **I1:** 400 worlds a seed, 0 counter-examples. **I3:** 400 draws, 0. **I4:** 1,272 held families on short cells,
+  every one named with its reason in its owed line.
+- **I5, the shipped register:** as of 2026-11-10 daily equities read designed `opex_week, rsi2_trend`, held
+  `nr7_close` with R-CL614-1's reason, state FULL; as of 2026-11-06 nr7_close counts; every admitted family is in
+  every owner.
+- **Plants:** `count_held` RED on I1 (1,535 counter-examples), I4 and I5; `clock` RED on I3 (194) and I5;
+  `silent` RED on I4 (1,272) and I5; `stray_pause` RED on I6. **Twin** `no_holds` GREEN, 6 of 6.
+- **The CL-577 gate, unedited, at 0d095cbd with the live cache:** GREEN 8 of 8 (digest b10e5eac5612). Its I5
+  still reads daily equities FULL, as section 1 predicted. Run from the bare worktree it reads RED on I1 (0 bars
+  checked) and I4 (the range input's listing record); both are the worktree lacking the cache, not this change.
+- **Tests:** `tests/test_cl622_hunted_coverage.py` 10 collected, 10 passed; at HEAD 9142f84a nine failed and the
+  one twin passed.
+
+**The tool's reading today** (`tools/rule_programme.py coverage`): *"1 cells at the target of 2, 2 thin, 6
+empty, 6 closed with a reason; owed: 0 bench, 8 research; hunted as of 2026-11-11, 1 held (nr7_close)"*. No
+cell's state moved; the designed list and the line did.
+
+## 9. Break test, before adopting
+
+- **Reused holdout.** None read. The gate reads registers and pauses, never a return.
+- **Hindsight labels.** The invariants and plants were committed before the first run (6ccff80d). Nothing was
+  tuned after.
+- **Small N per cell.** Not a statistical claim: every invariant is an identity, checked on 400 seeded worlds a
+  seed and on the shipped register, so one counter-example is enough to refuse.
+- **Uncounted trials.** No look is taken on any cell. Coverage spends nothing.
+- **Cost differences.** None. No figure here is priced.
+- **A settled ruling it re-opens.** R-CL614-1 (the pause) is read, not changed: its owner stays
+  `rule_library.PAUSED` and deleting the entry still reverts it, now in the coverage too. R-CL577-1 makes a
+  rule's entry engineering's; this changes what the work list counts, not what enters. The target of 2 and its
+  basis are unchanged. `config/family_admissions.yaml`'s *"removal from EFFECTS is a governance act"* is not
+  touched: an unwired family is reported held, never removed.
+- **An existing module it duplicates.** `tools/capability_inventory.py --check hunted` names 18 modules; none
+  folds admitted rules by cell. The pause is read through `pause_reason` and the wiring through `wiring_gaps`,
+  both existing; no second copy of either fact was written. **What broke on the break test, and was fixed:** the
+  first design read the pause for every admitted family, but `family_scope` applies the pause to
+  `PROGRAMME_FAMILIES` only, so a pause on rsi2_trend would have read held in the coverage while the hunt kept
+  running it. `hunt_holds` now refuses that pause (I6).
+- **Found while break-testing, outside this diff: CL-662.** `tools/breadth.py`'s hunted book (EFFECTS less the
+  theme plan) reads no pause either: `tools/breadth.py coverage` lists nr7_close among momentum's running families.
+  Its third reader writes R5's write-once yearly record, where a family leaving can read as a never-fall FALL, so
+  it is logged into this cluster with that one question marked for a ruling, not built here.
+
+## 10. Reconciliation: code, vault, research
+
+- **Code** ran the admitted fold while its own docstring promised *"who is actually hunted"*. It now does what
+  its docstring says.
+- **Vault.** The CL-622 row and addendum 1124 said the fix would move the CL-577 gate's I5. They were wrong for
+  a stale reason: they reasoned about a two-rule cell and never printed the table, which held three. **The cause
+  was step 1 of R4 skipped** (our own data before reasoning), recorded so the next row is held to it.
+- **Research** (A): breadth is the bets actually taken, and a forecast counts only as far as it reaches
+  positions. That is what the code now counts. The B source's caution (counts are a poor breadth measure) agrees
+  with the module's own rule that the table is a work list and never a score, and asks for nothing more.
+
+## 11. The three legs
+
+**Agreement:** the research (Grinold; Clarke, de Silva and Thorley: an untaken bet adds nothing), our measurement
+(nr7_close is refused on every cell by the scope from 2026-11-10, and the table listed it as designed) and the
+code's own docstring agree that a paused rule must not count. They DISAGREE in one place: the vault row predicted a
+cell-state change, and the measurement shows none today, because rsi2_trend fills the cell. The disagreement is
+the row's arithmetic, not the mechanism.
+
+## 12. Rulings
+
+None asked and none self-resolved in this build: what the work list counts is engineering's under R-CL577-1. CL-662
+carries one question for Hussain (whether a hunt pause takes a family out of R5's yearly breadth record), marked
+on its own row.
+
+## 13. The graded sources in the R24 reader's form
+
+Section 6's table, unchanged in content, with the grade in the first column, which is the form `tools/r24_conformance.py` reads. Section 6 stays as pre-registered at 6ccff80d.
+
+| Grade | Source | What it says, and what it bears on |
+|---|---|---|
+| A | Grinold (1989) *The Fundamental Law of Active Management*, JPM; Grinold & Kahn (1999), *Active Portfolio Management* (peer-reviewed, the basis of a replicated literature) | Breadth is the number of independent bets actually taken. A rule that takes no bet adds nothing to breadth. |
+| A | Clarke, de Silva & Thorley (2002), *Portfolio Constraints and the Fundamental Law*, FAJ 58(5) (peer-reviewed; extended by the same authors 2006, JOIM, and applied 2005, FAJ) | *"The transfer coefficient turns out to be a simple scaling factor in the generalized fundamental law"*: a forecast counts only to the degree it reaches positions. A paused rule has a transfer of zero; counting it is counting a forecast that never reaches a position. |
+| B | Michaud, Esch & Michaud (2020), *Estimation Error and the Fundamental Law: Is Quant Fundamentally Flawed?*, J. Investing (New Frontier Advisors sells resampled-efficiency optimisation, which the paper's conclusion favours. A published reply disputes its setup.) | **Argues the other way:** a count of bets is an unreliable measure of breadth under estimation error. Bears on this build as a limit: a coverage COUNT is a work list and never a breadth measurement, so it must stay ungraded and ungating, as the module already rules. It does not argue for counting an unhunted rule. |
+| A | Rahman, Querel, Rigby & Adams (2016), *Feature toggles: practitioner practices and a case study*, MSR '16 (peer-reviewed; the dead-toggle finding repeated by later MSR studies on Chromium, 2023) | A switched-off feature whose inventory still reads it as live is a known, measured form of technical debt. The register keeping an ADMITTED state while the hunt pauses it is exactly that shape, so the reader must show the switch. |
+| E | — | Whether a held rule should count as a fraction of a designed rule. Not pre-registered: no source gives a fraction, and A says zero. |
