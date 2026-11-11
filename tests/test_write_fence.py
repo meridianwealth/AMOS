@@ -352,3 +352,54 @@ def test_twin_an_identity_match_alone_does_not_open_the_fence(roots, monkeypatch
     target = write_fence._norm(_admin_share(scratch) + _B + "x")
     assert write_fence._respelt(target, (write_fence._norm(scratch),)) is None
     assert not (live / "store.json").exists()
+
+
+# CL-660 (F106, found by CL-566's build): a refused `tempfile` call must FAIL,
+# not retry. On Windows `tempfile` reads a PermissionError at its mkdir/open as
+# a name collision and retries up to TMP_MAX (2147483647), so before the fix a
+# fenced mkdtemp outside the roots never returned. Each plant runs in a child
+# with a timeout, so a regression reads RED instead of hanging the suite.
+_TEMPFILE_CHILD = r"""
+import sys, tempfile
+sys.path.insert(0, sys.argv[1])
+from adaptive_apex.research import write_fence as wf
+root, target, call = sys.argv[2:5]
+wf.arm([root])
+try:
+    made = {"mkdtemp": lambda: tempfile.mkdtemp(dir=target),
+            "mkstemp": lambda: tempfile.mkstemp(dir=target),
+            "named": lambda: tempfile.NamedTemporaryFile(dir=target, delete=False).name,
+           }[call]()
+    rep = wf.disarm()
+    print("MADE", rep["allowed"], len(rep["refused"]))
+except PermissionError:
+    rep = wf.disarm()
+    print("REFUSED", len(rep["refused"]), rep["refused"][0][0])
+"""
+
+
+def _tempfile_child(root, target, call):
+    r = subprocess.run([sys.executable, "-c", _TEMPFILE_CHILD, str(REPO), str(root),
+                        str(target), call], capture_output=True, text=True, timeout=60)
+    return r.stdout.split()
+
+
+@pytest.mark.parametrize("call", ["mkdtemp", "mkstemp", "named"])
+def test_plant_cl660_a_refused_tempfile_call_fails_at_once(roots, call):
+    scratch, live = roots
+    out = _tempfile_child(scratch, live, call)          # mkdtemp, mkstemp: timed out on the fault
+    assert out[:2] == ["REFUSED", "1"], out
+    # NamedTemporaryFile was already refused at once: `io.open` audits the
+    # FOLDER path in write mode before tempfile's name loop begins
+    assert out[2] == {"mkdtemp": "tempfile.mkdtemp", "mkstemp": "tempfile.mkstemp",
+                      "named": "open"}[call], out
+    assert list(live.iterdir()) == []                   # nothing landed
+
+
+@pytest.mark.parametrize("call", ["mkdtemp", "mkstemp", "named"])
+def test_twin_cl660_a_tempfile_call_inside_the_roots_is_allowed_and_counted_once(roots, call):
+    scratch, _live = roots
+    out = _tempfile_child(scratch, scratch, call)
+    # the fix adds no count: mkdtemp and mkstemp are one write each, and
+    # NamedTemporaryFile two (the folder-path open event and the file)
+    assert out == ["MADE", {"named": "2"}.get(call, "1"), "0"], out

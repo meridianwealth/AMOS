@@ -375,3 +375,62 @@ def test_the_unprefixed_reading_strips_only_a_spelling_naming_the_same_file():
     assert SG._unprefixed(L + "UNC\\srv\\sh\\x") == "\\\\srv\\sh\\x"           # never a relative UNC\...
     for kept in (L + "C:\\a.\\b", L + "C:\\a\\..\\b", L + "C:\\a\\b ", L + "Volume{0}\\a"):
         assert SG._unprefixed(kept) == kept, kept
+
+
+# CL-660 (F106, found by CL-566's build): a refused `tempfile` call must FAIL,
+# not retry. Under the guard a temporary FILE in a store (mkstemp,
+# NamedTemporaryFile, TemporaryFile) met a LiveStoreWrite, a PermissionError,
+# which `tempfile` on Windows reads as a name collision and retries up to
+# TMP_MAX (2147483647): the test hung instead of failing. A temporary FOLDER
+# stays allowed by the folder rule. Each plant runs in a child with a timeout.
+_TEMPFILE_CHILD = r"""
+import sys, tempfile
+sys.path.insert(0, sys.argv[1])
+from adaptive_apex.governance import suite_store_guard as G
+root, target, call = sys.argv[2:5]
+G.install(roots=[root])
+try:
+    made = {"mkdtemp": lambda: tempfile.mkdtemp(dir=target),
+            "mkstemp": lambda: tempfile.mkstemp(dir=target),
+            "named": lambda: tempfile.NamedTemporaryFile(dir=target, delete=False).name,
+            "temporary": lambda: tempfile.TemporaryFile(dir=target),
+           }[call]()
+    print("MADE", len(G.state()["refused"]))
+except PermissionError:
+    st = G.state()
+    print("REFUSED", len(st["refused"]), st["refused"][0][1])
+"""
+
+
+def _guard_child(tmp_path, call, inside=True):
+    root = tmp_path / "estate" / "data"
+    root.mkdir(parents=True)
+    target = root if inside else tmp_path
+    env = dict(os.environ, PYTEST_CURRENT_TEST="child::t (call)")
+    env.pop("AMOS_SUITE_STORE_GUARD", None)
+    env.pop(SG.ENV_LANE_ROOTS, None)
+    r = subprocess.run([sys.executable, "-c", _TEMPFILE_CHILD,
+                        str(Path(SG.__file__).parents[2]), str(root), str(target), call],
+                       env=env, capture_output=True, text=True, timeout=60)
+    return r.stdout.split(), root
+
+
+@pytest.mark.parametrize("call", ["mkstemp", "named", "temporary"])
+def test_plant_cl660_a_temporary_file_in_a_store_fails_at_once(tmp_path, call):
+    out, root = _guard_child(tmp_path, call)           # mkstemp: timed out on the fault
+    # NamedTemporaryFile and TemporaryFile were already refused at once: `io.open`
+    # audits the FOLDER path in write mode before tempfile's name loop begins
+    assert out == ["REFUSED", "1", {"mkstemp": "tempfile.mkstemp"}.get(call, "open")], out
+    assert list(root.iterdir()) == []
+
+
+def test_twin_cl660_a_temporary_folder_in_a_store_is_still_the_folder_rules(tmp_path):
+    out, root = _guard_child(tmp_path, "mkdtemp")
+    assert out == ["MADE", "0"], out
+    assert len(list(root.iterdir())) == 1
+
+
+@pytest.mark.parametrize("call", ["mkstemp", "named", "temporary"])
+def test_twin_cl660_a_temporary_file_outside_every_store_is_allowed(tmp_path, call):
+    out, _root = _guard_child(tmp_path, call, inside=False)
+    assert out == ["MADE", "0"], out

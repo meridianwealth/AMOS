@@ -323,6 +323,17 @@ def _hook(event, args):
             g = None if p is None or isinstance(p, int) else _guarded(st, p)
             if g is not None:
                 _refuse(st, event, p, g)
+        elif event == "tempfile.mkstemp":
+            # CL-660 (F106, 2026-11-11): tempfile audits each candidate name
+            # OUTSIDE the loop that, on Windows, reads a PermissionError as a
+            # name collision and retries up to TMP_MAX (2147483647 there), so
+            # a LiveStoreWrite at the `os.open` inside it hung the test. The
+            # name is refused here and the call ends. `tempfile.mkdtemp` is
+            # left to the folder rule below: a folder is allowed.
+            p = args[0]
+            g = None if p is None or isinstance(p, int) else _guarded(st, p)
+            if g is not None:
+                _refuse(st, event, p, g)
         elif event == "os.mkdir":
             p = args[0]
             # a folder carries no content; counted, never refused (`_coordination`)

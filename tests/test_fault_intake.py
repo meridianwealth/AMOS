@@ -379,12 +379,19 @@ def test_nothing_unattended_can_call_the_door():
     assert offenders == []
 
 
-def test_the_audit_reads_every_existing_row_and_rewrites_none():
+def test_the_audit_reads_every_existing_row_and_rewrites_none(tmp_path):
     if not VAULT_LOG.exists():
         pytest.skip("the vault is not on this machine")
-    before = VAULT_LOG.read_bytes()
-    a = FI.audit_existing()
-    assert VAULT_LOG.read_bytes() == before
+    from adaptive_apex.research import write_fence
+    # CL-566's mechanism (F106): "rewrites none" is proved by THIS process's
+    # own writes, never by the live register's bytes, which every session's
+    # door, ruling writer and register tool change while the audit runs.
+    write_fence.arm([tmp_path])
+    try:
+        a = FI.audit_existing()
+    finally:
+        fenced = write_fence.disarm()
+    assert fenced["refused"] == [] and fenced["unmediated"] == [], fenced
     assert set(FI.tally(a)) <= {"SHAPE", "WHERE_NO_PATH", "EVIDENCE_UNDATED",
                                 "RULING_CELL", "RULING_AMBIGUOUS", "OWNER_UNKNOWN",
                                 "CELL_EMPTY", "CLASS_UNKNOWN", "CLASS_K00_REASON",

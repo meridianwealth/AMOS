@@ -262,11 +262,12 @@ def _daily(start, n, sd, seed, base=50.0):
     return out
 
 
-def test_the_presample_rejudge_runs_the_loops_judge_counted_and_writes_where_it_writes(tmp_path):
+def test_the_presample_rejudge_runs_the_loops_judge_counted_and_writes_where_it_writes(tmp_path, monkeypatch):
     """End to end through the REAL loop module, every store in tmp: one look,
     registered in the pool before the judge reads the block, PRESAMPLE_RETRY on
     the row and never clamped, and a second look at the same block refused."""
     import sys
+    import tempfile
     from adaptive_apex.research import holdout_discipline as hd
     from adaptive_apex.research import presample_rejudge as pr
     from adaptive_apex.research.trial_registry import read as read_pool
@@ -274,30 +275,46 @@ def test_the_presample_rejudge_runs_the_loops_judge_counted_and_writes_where_it_
     sys.path.insert(0, str(root / "scripts"))
     import run_presample_rejudge as drv
 
-    live = [root / "data" / "loop_state" / f for f in ("bg_passes.jsonl", "bg_failures.jsonl")]
-    live += [root / "data" / "trials" / "kc4_pool.jsonl"]
-    before = {str(p): (p.stat().st_mtime_ns if p.exists() else None) for p in live}
+    from adaptive_apex.governance import suite_store_guard as guard
+    from adaptive_apex.research import write_fence
 
-    lb = _fresh_loop()
-    loop_series = [b for b in _daily("2024-03-04", 700, 0.012, 21) if b[0] <= "2026-10-09"]
-    block_series = _daily("1992-01-02", 2000, 0.012, 22)
-    lb.get_bars = lambda spec, interval="1d", fetched_on=None, refresh=False: loop_series
-    lb.cost_blocks_for = lambda on: {}
-    lb.cost_blocks_error = lambda on: None
-    lb._reference_prices = lambda: {}
-    blk = ps.Block("PLANT.LSE", loop_series[0][0], block_series, "2026-10-13",
-                   "close", ps.ELIGIBLE, 7.9, 0.0)
-    prior = [{"instrument": "PLANT.LSE", "family": "stoch_rsi", "interval": "1d",
-              "run_on": "2026-09-18", "final_pass": False, "strategy_id": "S-T-1"}]
-    t = {"strategy_id": "S-T-1", "instrument": "PLANT.LSE", "family": "stoch_rsi",
-         "near_miss": True, "calendar_multiple": 1.2, "block": blk,
-         "prior_rows": prior, "skip": None}
-    pool = tmp_path / "pool.jsonl"
-    passes, fails = tmp_path / "passes.jsonl", tmp_path / "fails.jsonl"
-    res = drv.run("2026-10-13", targets=[t], pool=str(pool), passes=str(passes),
-                  failures=str(fails), state_dir=str(tmp_path), progress=[],
-                  universe={"PLANT.LSE": ("equities_singles", {"symbol": "PLANT.LSE"})},
-                  lb=lb)
+    # CL-566 (F106): the run's writes are proved by THIS process's own audited
+    # writes, never by a live store's mtime. A standing loop appending to the
+    # pool moved the mtime with no write of ours (a false red), and in a
+    # worktree the three paths did not exist, so None == None proved nothing.
+    # Two claims, two owners. NO LIVE WRITE is the store guard's (CL-378, the
+    # ruled owner; conftest arms it over the main tree's stores too, F119).
+    # EVERY STORE IN TMP, this docstring's claim, is the write fence's: it
+    # refuses and records any write outside the run's root, the system temp
+    # folder included. The driver's own scratch (`tempfile.mkdtemp`) is part
+    # of the run, so it lands under this root.
+    assert guard.armed()
+    guard_refusals = guard.refused_count()
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
+    write_fence.arm([tmp_path])
+    try:
+        lb = _fresh_loop()
+        loop_series = [b for b in _daily("2024-03-04", 700, 0.012, 21) if b[0] <= "2026-10-09"]
+        block_series = _daily("1992-01-02", 2000, 0.012, 22)
+        lb.get_bars = lambda spec, interval="1d", fetched_on=None, refresh=False: loop_series
+        lb.cost_blocks_for = lambda on: {}
+        lb.cost_blocks_error = lambda on: None
+        lb._reference_prices = lambda: {}
+        blk = ps.Block("PLANT.LSE", loop_series[0][0], block_series, "2026-10-13",
+                       "close", ps.ELIGIBLE, 7.9, 0.0)
+        prior = [{"instrument": "PLANT.LSE", "family": "stoch_rsi", "interval": "1d",
+                  "run_on": "2026-09-18", "final_pass": False, "strategy_id": "S-T-1"}]
+        t = {"strategy_id": "S-T-1", "instrument": "PLANT.LSE", "family": "stoch_rsi",
+             "near_miss": True, "calendar_multiple": 1.2, "block": blk,
+             "prior_rows": prior, "skip": None}
+        pool = tmp_path / "pool.jsonl"
+        passes, fails = tmp_path / "passes.jsonl", tmp_path / "fails.jsonl"
+        res = drv.run("2026-10-13", targets=[t], pool=str(pool), passes=str(passes),
+                      failures=str(fails), state_dir=str(tmp_path), progress=[],
+                      universe={"PLANT.LSE": ("equities_singles", {"symbol": "PLANT.LSE"})},
+                      lb=lb)
+    finally:
+        fenced = write_fence.disarm()
     assert len(res) == 1 and res[0]["result"] in ("PASS", "FAIL"), res[0].get("why")
     ids = {tr.trial_id for tr in read_pool(str(pool))}
     assert "S-T-1-PRE" in ids and "BG-S-T-1-PRE" in ids          # counted, twice over
@@ -311,9 +328,12 @@ def test_the_presample_rejudge_runs_the_loops_judge_counted_and_writes_where_it_
     assert row["cost"]["source"] and row["cost"]["round_trip_bps"] > 0
     # one look per cell per block
     assert pr.already_presampled(prior + written)
-    # the live stores were never touched
-    after = {str(p): (p.stat().st_mtime_ns if p.exists() else None) for p in live}
-    assert after == before
+    # no live write: the guard refused nothing in this run (CL-378, CL-566)
+    assert guard.refused_count() == guard_refusals
+    # every store in tmp: nothing written outside the run's own root, and no
+    # child process the fence cannot see into (CL-566)
+    assert fenced["refused"] == [] and fenced["unmediated"] == [], fenced
+    assert fenced["allowed"] > 0          # the fence saw the run's own writes
 
 
 def test_a_pass_of_record_and_a_block_reaching_the_boundary_are_refused():

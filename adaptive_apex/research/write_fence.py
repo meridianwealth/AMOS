@@ -322,8 +322,35 @@ def _coordination_write(event: str, args, p: str) -> bool:
     return False
 
 
+#: CL-660 (F106, 2026-11-11): `tempfile` audits each candidate name BEFORE its
+#: mkdir or open, and outside the loop that, on Windows, reads a PermissionError
+#: as a name collision and retries up to TMP_MAX (2147483647 there, measured on
+#: CPython 3.14). A refusal raised at the `os.mkdir` or `os.open` inside that
+#: loop therefore never ended the call: a fenced `mkdtemp` or `mkstemp` outside
+#: the roots hung. The name is judged here instead, by the ordinary rule; an
+#: allowed name is not counted, because the write that follows it is.
+_TEMPFILE_EVENTS = ("tempfile.mkdtemp", "tempfile.mkstemp")
+
+
+def _tempfile_name(event: str, args) -> None:
+    try:
+        p = _norm(args[0])
+    except (TypeError, ValueError, IndexError):
+        return
+    roots = _STATE["roots"]
+    if p in _DEVICES or _inside(p, roots) or _respelt(p, roots) is not None:
+        return
+    with _LOCK:
+        _STATE["refused"].append((event, p))
+    raise PermissionError(f"write fence (CL-85): {event} outside the allowed "
+                          f"roots refused: {p}")
+
+
 def _hook(event: str, args) -> None:
     if not _STATE["armed"]:
+        return
+    if event in _TEMPFILE_EVENTS:
+        _tempfile_name(event, args)
         return
     if event == "subprocess.Popen":
         # A child is NOT mediated (PEP 578). One on `pool_witness`'s measured
