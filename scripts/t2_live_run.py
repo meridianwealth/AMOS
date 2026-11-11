@@ -827,8 +827,8 @@ def _jsonl_rows(path) -> list:
     hit = _ROWS.get(str(p))
     if hit is not None and hit[0] == key:
         return hit[1]
-    rows = [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines()
-            if l.strip()]
+    from adaptive_apex.governance import jsonl_rows as _jr  # CL-544: a crash's NUL tail is not a row
+    rows = _jr.rows_from_text(p.read_text(encoding="utf-8"), str(p))
     _ROWS[str(p)] = (key, rows)
     return rows
 
@@ -1201,9 +1201,8 @@ def main() -> int:
     # shortfall number are counted, never read as zero.
     from adaptive_apex.testing.exchange_rate_wire import (
         live_costs, live_shortfalls, measure as measure_exchange_rates)
-    _live_rows = ([json.loads(l) for l in
-                   LIVE_ORDERS.read_text(encoding="utf-8").splitlines()
-                   if l.strip()] if LIVE_ORDERS.exists() else [])
+    from adaptive_apex.governance import jsonl_rows as _jr  # CL-544: a crash's NUL tail is not a row
+    _live_rows = _jr.rows(LIVE_ORDERS)
     # CL-493: a queued order's outcome, re-read at its venue in live mode
     # (the dry run sends nothing and reads nothing), appended, then read.
     _settlement = None
@@ -1212,13 +1211,12 @@ def main() -> int:
     # settled below) whether or not its strategy sends again.
     _resolution = _resolve_queued(args.as_of) if args.live else None
     if _resolution and _resolution.get("resolved"):
-        _live_rows = ([json.loads(l) for l in
-                       LIVE_ORDERS.read_text(encoding="utf-8").splitlines()
-                       if l.strip()] if LIVE_ORDERS.exists() else [])
+        _live_rows = _jr.rows(LIVE_ORDERS)
     if args.live and _unsettled(_live_rows):
         _settlement = _settle_queued(_live_rows, args.as_of)
-        _live_rows = [json.loads(l) for l in
-                      LIVE_ORDERS.read_text(encoding="utf-8").splitlines() if l.strip()]
+        if not LIVE_ORDERS.exists():        # read_text raised here before; keep that
+            raise FileNotFoundError(2, "No such file or directory", str(LIVE_ORDERS))
+        _live_rows = _jr.rows(LIVE_ORDERS)
     _live_by_sid, _live_without = live_shortfalls(_live_rows)
     # CL-276 (2026-10-15): the same costs with each missing one's reason, for
     # T2's venue fidelity reading below — one input, never a second parse.

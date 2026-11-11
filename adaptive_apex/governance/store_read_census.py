@@ -57,13 +57,6 @@ DECLARED_SITES: Dict[Tuple[str, str, str], str] = {
         "one HTTP response body per page of a vendor fetch, not a line of a store",
     ("adaptive_apex/data_vendors/market_data.py", "_eodhd_intraday", "json.loads(r.read())"):
         "one HTTP response body per page of a vendor fetch, not a line of a store",
-    # PENDING, not exempt: A8 holds scripts/t2_live_run.py for F135 and moves
-    # these reads to jsonl_rows when it lands (A8 to A7, 2026-11-11, option b).
-    # That commit deletes these two entries, or this census reads them STALE.
-    ("scripts/t2_live_run.py", "_jsonl_rows", "json.loads(l)"):
-        "PENDING F135 (A8): a store read, moved to jsonl_rows in A8's landing",
-    ("scripts/t2_live_run.py", "main", "json.loads(l)"):
-        "PENDING F135 (A8): two store reads, moved to jsonl_rows in A8's landing",
 }
 
 _LOOPS = (ast.For, ast.AsyncFor, ast.While, ast.ListComp, ast.SetComp,
