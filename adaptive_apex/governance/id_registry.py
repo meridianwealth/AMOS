@@ -2411,6 +2411,11 @@ CL_DISPOSITION: dict = {
     # refuses; CL-528 a pair whose base equals its quote is refused (2d6c033c; R-CL527-1..3, R-CL528-1 RATIFIED)
     "527": FOLDED_DONE,
     "528": FOLDED_DONE,
+    # F134 (2026-11-11, A7, addendum 1142): CL-534 the carried-decision reader grades every order a delayed
+    # twin carries across a call as one token, from the consumed-bars record and the trade rows; CL-651 the
+    # delayed twin records a converted decision whose bar left the window as expired (6077058a)
+    "534": FOLDED_DONE,
+    "651": FOLDED_DONE,
     # F119 (2026-11-10, prod-8a, addendum 1118): CL-594 every session branch has an exit through the one
     # worktree tool (a landed one is cleared, an unlanded one parked, never deleted); CL-605 one gate runs in
     # an estate copy at a snapshot of a session's tree (tools/worktree.py gate; commit b8eacb1c)
