@@ -97458,3 +97458,14 @@ LEFTOVERS: nothing makes a brief say to invoke the skill in place of pasting the
 RULINGS: none raised. No provisional.
 
 FILES: MILESTONE_LEDGER.md (this addendum); tools/build_method.py; tests/test_build_method_skill.py; .claude/skills/build-method/SKILL.md; research/R-CL635-method-skill.md (625a62d3); vault 81fdcb9e (05-build/open-items.md, CL-635).
+
+## Addendum 1133 — CL-634 RULED by Hussain: six read-only status commands allowed; the ruling-check override stays his typed act (session amos-assistant presenting A7's probe; 2026-11-11)
+
+**Presented.** A7's F151 / CL-634 probe (research/R-F151-hook-upkeep.md sections 6 and 9, in wt-A7): 33 auto-mode classifier denials and 8 user rejections in 27 days, most of them correct; the read verbs ran thousands of times and were almost never refused. Two questions, one at a time.
+
+**1. Allow rules.** Proposed, each narrow and read-only: `Bash(py -3.14 tools/fold_clusters.py --status)`, `Bash(py -3.14 tools/assignments.py status:*)`, `Bash(py -3.14 tools/close_queue.py status:*)`, `Bash(py -3.14 tools/fold_claim.py status:*)`, `Bash(py -3.14 tools/capability_inventory.py --check:*)`, `Bash(py -3.14 tools/agent_law.py:*)`. Excluded on purpose: the ruling-check override, release adopt, kills, close cancel and report --ack, and scratch paths, because an allow rule skips the classifier entirely. **His word, verbatim:** *"a"* (accept all six). The settings write is his word at A7's terminal (addendum 980).
+
+**2. The ruling-check override** (`tools/fold_claim.py --no-ruling-check`, 12 of the 33 denials). Options: (a) it stays his typed act; (b) a session may run it only when a recorded ledger yes names that cluster and override, built as a check in the claim tool; (c) allow it outright (not recommended). **His word, verbatim:** *"a"* — it stays his typed act. The assistant noted that most of these blocks were circular (a partly ruled row blocking its own build), a claim-tool gap to be logged; (b) is the upgrade if the need recurs after that.
+
+RULINGS: CL-634 RULED by Hussain, *"a"* and *"a"*: the six read-only allow rules above are accepted, and `--no-ruling-check` stays his typed act.
+FILES: MILESTONE_LEDGER.md (this addendum).
