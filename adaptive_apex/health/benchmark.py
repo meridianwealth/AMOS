@@ -1744,6 +1744,9 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-534 leftover: delayed twin's conversion dropped a carried decision
     # with no expiry record
     "CL-651": "K05",
+    # a discovered forex/commodity approval states the hand file's ratified
+    # basis
+    "CL-652": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

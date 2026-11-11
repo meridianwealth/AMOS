@@ -1829,6 +1829,15 @@ CLUSTERS = (
         tier=1,
         note="found by close F131-20261111T112249Z-38, 2026-11-11 DECLINED PROPOSALS at intake — F106-SEALED-SUITE: the manifest entry is correct; the defect is the close reading a lane-deselected node as a failure; F118-RELEASE-GATE-CLEARING: its session prod-21 was deleted 2026-11-11 and its rows are promotion-gate reds, not the close's T check; F129-TELEGRAM-ACTIVITY-FEED: shares the module only by the close-results page, a different mechanism.",
     ),
+    Cluster(
+        key="F156-DISCOVERED-BASIS-MISATTRIBUTED",
+        mechanism="the prospecting tick screens forex and commodities with the hand-ruled screener over the MERGED notes, so a catalogue-discovered approval carries the ratified hand ruling's basis",
+        rows=("652",),
+        founded_on=("652",),
+        files=("scripts/run_prospecting.py", "adaptive_apex/prospecting/screening_gate.py"),
+        tier=3,
+        note="Found by A5 in the F133 build (CL-527, CL-528), logged under the leftovers rule (addendum 700); held by amos-assistant for Hussain's hand. DECLINED PROPOSALS at intake — F133-CATALOGUE-ADMITS-NON-SECURITIES: F133 is about WHICH instruments discovery admits (it read the spelling, not the row); this is about the BASIS an admitted, legitimate instrument is approved under, a screener-wiring mechanism in the prospecting tick that F133 does not touch.",
+    ),
 )
 
 
