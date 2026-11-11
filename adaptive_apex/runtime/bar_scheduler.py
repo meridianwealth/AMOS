@@ -188,10 +188,15 @@ def bar_closes(symbol: str, interval: str, start: _dt.datetime,
     day = start.date() - _dt.timedelta(days=2)
     last = end.date() + _dt.timedelta(days=2)
     if interval == DAILY:
+        # F153 / CL-654: a daily bar is due when it may be HELD, the later of
+        # the venue clock's close and R-TB-4's session close, by the one owner
+        # of that rule (F132's `bar_refresh.daily_close`); spot fx's 17:00 New
+        # York close would otherwise fire three hours before 00:00 UTC.
+        from adaptive_apex.testing.bar_refresh import daily_close
         while day <= last:
-            b = clock.bounds(day)
-            if b is not None and start < b[1] <= end:
-                out.append(b[1])
+            c = daily_close(symbol, day, clock)
+            if c is not None and start < c <= end:
+                out.append(c)
             day += _dt.timedelta(days=1)
         return sorted(set(out))
     step = BAR_STEP.get(interval)

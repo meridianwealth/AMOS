@@ -88,6 +88,7 @@ from __future__ import annotations
 
 import datetime as _dt
 import math
+import statistics
 from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
@@ -370,8 +371,19 @@ LATE_FILL_POLICIES = ("same_series", "next_close")
 #: minute level charged or credited as return wherever only one leg fell back.
 #: A fine feed with no close AT the anchor instant cannot be carried and falls
 #: back (`NO_ANCHOR`). "level" reverts to the minute level, as before.
+#: AMENDED 2026-11-11, same day (session A6): the first form carried the ratio
+#: at ONE instant, close[j-1] / fine(close j-1), which imports that close's
+#: TRANSIENT noise into the fill; `scripts/mc_cl476_fill_convention.py` (a
+#: world whose closes carry observation noise over an exact fine price) read
+#: I8/I9 RED on it. The level carried is now the MEDIAN of close / fine over
+#: the last `ANCHOR_WINDOW` anchor instants up to and including bar j-1
+#: (causal): a persistent offset is removed, a transient one is diluted rather
+#: than imported (Putnins 2013: feeds whose noise differs). R1: 20, chosen a
+#: priori, one trading day of 1h bars and a week of 15m sessions' worth of
+#: closes; the median's breakdown point is half the window.
 FINE_ANCHOR_POLICY = "ratio"
 FINE_ANCHOR_POLICIES = ("ratio", "level")
+ANCHOR_WINDOW = 20
 NO_ANCHOR = "no fine close at the decision bar's own close to carry the fill from"
 
 
@@ -784,6 +796,17 @@ def _latency_plan(series, close_utc, fine, latency_s, common, *,
     if FINE_ANCHOR_POLICY not in FINE_ANCHOR_POLICIES:
         raise FillConventionUndefined(f"FINE_ANCHOR_POLICY {FINE_ANCHOR_POLICY!r}")
     fine_at = {t: v for t, v in fine}
+    # the persistent close/fine level as of each bar, from that bar's own and
+    # earlier anchors only (causal); None where no anchor has been seen
+    anchor_level: List[Optional[float]] = []
+    ratios: List[float] = []
+    for i in range(n):
+        ti = close_utc.get(dates[i])
+        f = fine_at.get(ti) if ti is not None else None
+        if f is not None and f > 0 and closes[i] > 0:
+            ratios.append(float(closes[i]) / float(f))
+            del ratios[:-ANCHOR_WINDOW]
+        anchor_level.append(statistics.median(ratios) if ratios else None)
     for j in range(1, n):
         t0, t1 = close_utc.get(dates[j - 1]), close_utc.get(dates[j])
         if t0 is None or t1 is None or t1 <= t0:
@@ -825,13 +848,13 @@ def _latency_plan(series, close_utc, fine, latency_s, common, *,
             k += 1
         if k < len(fine) and fine[k][0] <= t1 and fine[k][1] > 0:
             if FINE_ANCHOR_POLICY == "ratio":
-                anchor = fine_at.get(t0)
-                if anchor is None or not anchor > 0:
+                level = anchor_level[j - 1]
+                if level is None:
                     inner.append(closes[j])
                     ex.append(False)
                     why.append(NO_ANCHOR)
                     continue
-                inner.append(float(closes[j - 1]) * float(fine[k][1]) / float(anchor))
+                inner.append(float(fine[k][1]) * level)
             else:
                 inner.append(float(fine[k][1]))
             ex.append(True)

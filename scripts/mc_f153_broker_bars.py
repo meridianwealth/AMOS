@@ -28,6 +28,20 @@ I3  DERIVED BOUND COVERAGE. Close-to-decision delays lognormal (median 2 to
     drifting past ~1 bp broke the slack. The bound is now that exact log
     change. The mechanism did not change. Trial 1's record is kept beside the
     gate's record (the _trial1_RED file).
+    AMENDMENT 2 (design, after trial 2 GREEN): the shipped instantaneous
+    anchor turned `scripts/mc_cl476_fill_convention.py` RED (I8/I9) at commit
+    86775ac6, a scenario this gate did not cover: closes carrying TRANSIENT
+    observation noise over an exact fine price, where a one-instant ratio
+    imports the close's noise into the fill. The level is now the median of
+    close/fine over the last ANCHOR_WINDOW anchors. I2's per-leg bound held
+    only for the one-instant design and is replaced by its median clause
+    alone; I5 and plant P3 are added. Trials 1 and 2 are counted; trial 2's
+    record is kept as _trial2.
+I5  TRANSIENT CLOSE NOISE (the cl476 world). Bar closes = latent price times
+    exp(e), e iid N(0, 3 bps); fine = latent: the shipped fill's median
+    absolute error against the latent executable price is at most half the
+    noise sd. PLANT P3: ANCHOR_WINDOW = 1 (the one-instant anchor) has a
+    median error at least twice the shipped one.
 I4  NO VENUE BLEED. A store holding only kraken rows derives nothing for ibkr.
 """
 
@@ -121,13 +135,42 @@ def run(seed):
         for k, (a, t, l) in enumerate(zip(anch[0::2], truth[0::2], lvl[0::2])):
             j = 2 * k + 1
             m0 = 15 * (j - 1)
-            dgap = abs(math.log((1 - gap[m0 + 5] / 1e4) / (1 - gap[m0] / 1e4)))
-            i2 &= abs(a - t) <= dgap + 1e-12
             errs_r.append(abs(a - t))
             errs_l.append(abs(l - t))
     med = lambda xs: sorted(xs)[len(xs) // 2]
     res["I2"] = i2 and med(errs_l) >= 4 * med(errs_r)
     res["I2_median_bps"] = {"ratio": med(errs_r) * 1e4, "level": med(errs_l) * 1e4}
+    # I5 / P3: transient close noise over an exact fine price
+    def noisy_fill_errs(window):
+        old = fc.ANCHOR_WINDOW
+        fc.ANCHOR_WINDOW = window
+        errs = []
+        try:
+            r3 = random.Random(seed * 7 + 5)
+            for _ in range(WORLDS // 4):
+                t0 = dt.datetime(2026, 10, 27, 0, 0, tzinfo=UTC)
+                n = 40
+                px = [1.1]
+                for _m in range(n * 15):
+                    px.append(px[-1] * math.exp(r3.gauss(0, 2e-4)))
+                stamps = [f"b{i}" for i in range(n)]
+                cu = {st: t0 + dt.timedelta(minutes=15 * i) for i, st in enumerate(stamps)}
+                closes = [px[15 * i] * math.exp(r3.gauss(0, 3e-4)) for i in range(n)]
+                fine = [(t0 + dt.timedelta(minutes=m), px[m]) for m in range(len(px))]
+                plan = fc.plan_fills(list(zip(stamps, closes)), venue_class=fc.CONTINUOUS,
+                                     interval="15m", close_utc=cu, fine=fine,
+                                     latency_s=300.0, latency_basis="gate")
+                for j in range(fc.ANCHOR_WINDOW + 1, n):
+                    if plan.executable[j]:
+                        errs.append(abs(math.log(plan.inner[j] / px[15 * (j - 1) + 5])))
+        finally:
+            fc.ANCHOR_WINDOW = old
+        return sorted(errs)[len(errs) // 2]
+    e_ship = noisy_fill_errs(fc.ANCHOR_WINDOW)
+    e_one = noisy_fill_errs(1)
+    res["I5_median_bps"] = {"shipped": e_ship * 1e4, "one_instant": e_one * 1e4}
+    res["I5"] = e_ship * 1e4 <= 1.5
+    res["P3_red"] = e_one >= 2 * e_ship
     # I3 / P2
     cover = cover_plain = small_ok = 0
     nw = 0
@@ -164,7 +207,7 @@ def run(seed):
             for i in range(80)) + "\n", encoding="utf-8")
         res["I4"] = (bs.scheduler_bound("kraken", d).seconds is not None
                      and bs.scheduler_bound("ibkr", d).seconds is None)
-    res["GREEN"] = all(res[k] for k in ("I1", "I2", "I3", "I4", "P1_red", "P2_red"))
+    res["GREEN"] = all(res[k] for k in ("I1", "I2", "I3", "I4", "I5", "P1_red", "P2_red", "P3_red"))
     return res
 
 

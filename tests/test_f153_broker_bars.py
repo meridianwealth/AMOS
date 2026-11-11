@@ -206,3 +206,17 @@ def test_cl520_a_row_priced_on_the_declared_bound_is_due_once_a_bound_is_derived
     assert len(due) == 1 and due[0]["measured_latency_s"] == 4.2
     row["fill_convention"]["plan"]["latency_basis"] = "DERIVED BOUND (R-CL629-1 (iii))"
     assert fc.bound_rejudges_due([row], None) == []
+
+
+# -- CL-654: a daily bar is due when R-TB-4 lets it be held --------------------
+
+def test_plant_a_daily_fx_bar_is_never_due_before_r_tb_4_holds_it():
+    span = (dt.datetime(2026, 11, 9, 12, tzinfo=UTC), dt.datetime(2026, 11, 11, 12, tzinfo=UTC))
+    closes = bs.bar_closes("EURUSD.FOREX", "1d", *span)
+    # the session clock alone says 21:00 UTC (17:00 New York); R-TB-4 holds to 00:00
+    assert closes and all(c.hour == 0 and c.minute == 0 for c in closes)
+
+
+def test_twin_a_session_equity_daily_bar_keeps_its_session_close():
+    span = (dt.datetime(2026, 11, 9, 12, tzinfo=UTC), dt.datetime(2026, 11, 11, 12, tzinfo=UTC))
+    assert [c.hour for c in bs.bar_closes("SPY.US", "1d", *span)] == [21, 21]
