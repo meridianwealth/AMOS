@@ -96896,6 +96896,8 @@ LEFTOVERS: none
 RULINGS: none asked, none self-resolved.
 FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/handoff_check.py; tests/test_cl617_red_reason.py (f78ec8c1); vault 05-build/open-items.md (CL-617's Status cell).
 
+*Dated note, 2026-11-11 (session adaptive-apex-oneclick-prod-6c; F140, CL-628 logged through the door at 700d414d and BUILT at 4473ff73):* the fix above was incomplete, and running it showed why. Close F148-20261110T174311Z-26 ran this code (f78ec8c1) and still printed no reason beside any of its six R-24 reds. pytest drops a short-summary line's "- <reason>" when the node id alone fills the terminal width. `run_pytest`'s child ran piped at 80 columns, and every one of those node ids is longer than 80. The plants here used short names, so they could not see it (drill step 12: a plant must be shaped like the reds it is for). `run_pytest` now gives the child `COLUMNS` = `PYTEST_COLUMNS` (1000, chosen a priori: no node id in this estate comes near it). Plant: `tests/test_cl617_red_reason.py` `test_a_long_node_id_still_carries_its_reason`, red at b50836f9, green after. Tests: the plant file, 7 passed. The closure set ran 821 collected, 820 passed, 1 failed: `test_health_nightly_smoke`'s TimeoutExpired at its 840 s limit, which is CL-597's exact-node row and not this change.
+
 ## Addendum 1121 — F148 CL-615 BUILT, NOT YET WIRED: a build's progress lives in the fix loop's builder log, outside any session's context (session adaptive-apex-oneclick-prod-6c; 2026-11-10)
 
 Handed by amos-assistant on Hussain's "yes" in the assistant session, 2026-11-10 (board: F148-CONTINUITY-SPINE#1). Research note: `research/R-CL615-continuity-spine.md` (R-24 conforming).
