@@ -78,14 +78,14 @@ the one act never hands into the shared tree; it adds the session's own worktree
 
 ## Research, graded
 
-| # | Source | Finding | Grade |
+| Grade | # | Source | Finding |
 |---|---|---|---|
-| 1 | Graham, *Bounds on multiprocessing timing anomalies*, SIAM J. Appl. Math. 17 (1969) | list scheduling: any idle machine takes the next task of a fixed priority list; makespan within (2 − 1/m) of optimal, with no barrier | A |
-| 2 | Valiant, *A bridging model for parallel computation*, CACM 33 (1990) | a barrier makes every superstep wait for its slowest member: the cost the research measured as −42% | A |
-| 3 | Blumofe and Leiserson, *Scheduling multithreaded computations by work stealing*, JACM 46 (1999) | idle workers PULL work; provably efficient. The dispatcher's "a free session pulls the next approved cluster" | A |
-| 4 | **Contrary:** Smith, *Various optimizers for single-stage production*, Naval Res. Logistics Q. 3 (1956), and the starvation and aging treatment in Silberschatz et al., *Operating System Concepts* | a smarter pick (shortest or ready first) beats first-come on mean flow time; a priority pick starves without aging | A. It argues the other way and was tested: on MAKESPAN the research measured −2.3% only, and starvation. Our port found no gain either (D 20.5 h vs M_fast 20.2 h) |
-| 5 | Anderson, *Kanban* (Blue Hole Press, 2010) | a pull system works only with an explicit, written policy of what may be pulled | B. The author sells Kanban training and consulting. It shaped R-CL658-1: the batch is the written pull policy |
-| 6 | Claude Code hooks reference, as read in `research/R-F121-agent-law-hooks.md` (2026-10-28) | SessionStart matchers include `clear`; the estate wired and ruled three, not `clear` | A for what runs; the ruling is R-LAW-1 |
+| A | 1 | Graham, *Bounds on multiprocessing timing anomalies*, SIAM J. Appl. Math. 17 (1969) | list scheduling: any idle machine takes the next task of a fixed priority list; makespan within (2 − 1/m) of optimal, with no barrier |
+| A | 2 | Valiant, *A bridging model for parallel computation*, CACM 33 (1990) | a barrier makes every superstep wait for its slowest member: the cost the research measured as −42% |
+| A | 3 | Blumofe and Leiserson, *Scheduling multithreaded computations by work stealing*, JACM 46 (1999) | idle workers PULL work; provably efficient. The dispatcher's "a free session pulls the next approved cluster" |
+| A | 4 | **Contrary:** Smith, *Various optimizers for single-stage production*, Naval Res. Logistics Q. 3 (1956), and the starvation and aging treatment in Silberschatz et al., *Operating System Concepts* | a smarter pick (shortest or ready first) beats first-come on mean flow time; a priority pick starves without aging (It argues the other way and was tested: on MAKESPAN the research measured −2.3% only, and starvation. Our port found no gain either (D 20.5 h vs M_fast 20.2 h)) |
+| B | 5 | Anderson, *Kanban* (Blue Hole Press, 2010) | a pull system works only with an explicit, written policy of what may be pulled (The author sells Kanban training and consulting. It shaped R-CL658-1: the batch is the written pull policy) |
+| A | 6 | Claude Code hooks reference, as read in `research/R-F121-agent-law-hooks.md` (2026-10-28) | SessionStart matchers include `clear`; the estate wired and ruled three, not `clear` (for what runs; the ruling is R-LAW-1) |
 
 ## Reconciliation
 
@@ -169,3 +169,16 @@ startup, resume and compact.
 - The forecast is at basename level, conservative on a shared basename, and is never a decision.
 - Nothing re-picks a session whose claim waits; the dead-holder sweep of the research's section 3 is not built here.
 - Stages (c) and (d) are not built.
+
+## Dated note, 2026-11-11 — R-CL658-2 RULED option (b)
+
+Hussain ruled R-CL658-2 in the assistant session, "yes to both", option (b), against this note's recommendation (a)
+(ledger note under addendum 1151, 6d1c4bc1), and said "yes" at A10's terminal to A10 making the settings write.
+`.claude/settings.json`'s session-start entry now carries `startup|resume|compact|clear`; the close-rearm entry keeps
+R-LAW-1's three, because the dispatch line does not need it. After /clear the start hook prints YOUR NEXT CLUSTER by
+itself; `tools/build_method.py` still prints the same line where every build begins. The pin moved with it:
+`test_the_start_hook_runs_on_clear_so_a_cleared_session_reads_its_hand` (the session-start entry has `clear`) and
+`test_twin_the_rearm_hook_keeps_r_law_1s_three_matchers` replace the test that pinned its absence. Expected and
+not a defect: `repo_watch` fingerprints the hook settings and will read the change as HOOKS_CHANGED on the next run.
+The Gap, Classification and Agreement sections above are left as written: they record what was true and recommended
+before the ruling.

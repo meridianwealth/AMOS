@@ -26,12 +26,12 @@ defaults and are PROVISIONAL (R-CL658-1 and R-CL658-2 in the build's note):
             with his word quoted verbatim, appended to `BATCH_REL` by the
             assistant alone (`write_batch` refuses any other Claude Code
             session). The dispatcher NEVER hands outside the current batch.
-  R-CL658-2 what STARTS a session: `/clear`, then the session begins with
-            /build-method, whose tool (`tools/build_method.py`) prints
-            `start_lines` ("YOUR NEXT CLUSTER ..."). The SessionStart hook
-            prints the same line at startup, resume and compact only: it does
-            NOT run on /clear, because R-LAW-1 ruled its matchers to be those
-            three, and adding `clear` is a ruling and a `.claude` write.
+  R-CL658-2 what STARTS a session: RULED by Hussain 2026-11-11, option
+            (b), "yes to both" (ledger note under addendum 1151): `/clear`,
+            and the SessionStart hook, whose matchers gained `clear`, prints
+            `start_lines` ("YOUR NEXT CLUSTER ..."). The /build-method
+            skill's tool (`tools/build_method.py`) prints the same line, so a
+            session that begins there reads it too.
 
 What it does NOT do, stated: it never writes the claims ledger (the session
 claims at build start), never decides a conflict, never hands a cluster that

@@ -129,11 +129,11 @@ def _session_name():
 
 
 def dispatch_block(root=None, session=None) -> str:
-    """F160 / CL-658 (R-CL658-2, PROVISIONAL): the session's dispatched hand,
-    announced where a cleared session is certain to look. The SessionStart
-    hook does not run on /clear (R-LAW-1 ruled its matchers startup, resume and
-    compact), so a dispatched session that begins with this skill reads its
-    next cluster HERE. Empty when the session holds no dispatched hand; one
+    """F160 / CL-658 (R-CL658-2, RULED option (b), ledger note under 1151):
+    the session's dispatched hand, beside the method. The SessionStart hook
+    prints it after /clear (its matchers gained `clear`); this is the same
+    line where every build begins, so a session that missed the start text
+    still reads its next cluster. Empty when the session holds no dispatched hand; one
     line naming the failure when it cannot be read, never a stop."""
     try:
         from adaptive_apex.governance import assignments as AS

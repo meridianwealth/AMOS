@@ -11,9 +11,9 @@ session, and the hand in one act.
 `next` writes nothing. `hand` hands ONLY the cluster `next` names, ONLY from
 the current approved batch, ONLY to a free session (every open hand of it has
 a submitted close). A batch is written by amos-assistant alone (R-CL658-1,
-PROVISIONAL); after the hand, the session is cleared and begins with
-/build-method, whose tool prints "YOUR NEXT CLUSTER" (R-CL658-2, PROVISIONAL;
-the start hook does not run on /clear). Module:
+PROVISIONAL); after the hand, the session is cleared and its start hook
+prints "YOUR NEXT CLUSTER" (R-CL658-2, RULED option (b): the hook runs on
+/clear); /build-method's tool prints the same line. Module:
 `adaptive_apex/governance/dispatcher.py`. The date is read once, here at the
 edge, unless `--on` gives it.
 """
@@ -87,8 +87,8 @@ def main(argv=None) -> int:
                 print(line)
             from adaptive_apex.governance.close_queue import ROUTE_LINE
             print(ROUTE_LINE)
-            print(f"NEXT FOR {a.session}: /clear it, then /build-method; the skill prints "
-                  "YOUR NEXT CLUSTER (R-CL658-2, provisional)")
+            print(f"NEXT FOR {a.session}: /clear it; its start hook prints YOUR NEXT CLUSTER "
+                  "(R-CL658-2, ruled option (b))")
             return 0
         if a.bcmd == "show":
             rows = D.read_rows(path)

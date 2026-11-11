@@ -459,9 +459,8 @@ def test_the_gate_runs_on_the_shipped_pick_and_its_plants_fire_on_a_small_world(
 
 # ------------------------------------------------------------ /clear then /build-method (R-CL658-2)
 def test_the_method_skill_announces_a_dispatched_hand_after_a_clear(tmp_path, monkeypatch):
-    """The SessionStart hook does not run on /clear (R-LAW-1's matchers are
-    startup, resume and compact), so the dispatched hand is printed by the
-    tool the /build-method skill runs."""
+    """The dispatched hand is also printed by the tool the /build-method skill
+    runs, beside the start hook's line (R-CL658-2, ruled option (b))."""
     from tools import build_method as BM
     board = tmp_path / "board"
     monkeypatch.setattr(AS, "ledger_path", lambda root=None: AS.store_dir(board) / AS.LEDGER_NAME)
@@ -473,14 +472,26 @@ def test_the_method_skill_announces_a_dispatched_hand_after_a_clear(tmp_path, mo
     assert BM.dispatch_block(session="A4") == ""
 
 
-def test_twin_the_hooks_ruled_matchers_do_not_include_clear():
-    """Pins the reason the skill carries the announcement: if `clear` is ever
-    added to the SessionStart matchers (a ruling, R-LAW-1), this fails and the
-    double announcement is reviewed deliberately."""
+def _session_start_matchers():
     cfg = json.loads((Path(__file__).resolve().parents[1] / ".claude" / "settings.json")
                      .read_text(encoding="utf-8"))
-    matchers = [m["matcher"] for m in cfg["hooks"]["SessionStart"]]
-    assert matchers and all("clear" not in m.split("|") for m in matchers)
+    return {m["hooks"][0]["args"][-1].rsplit("/", 1)[-1]: m["matcher"].split("|")
+            for m in cfg["hooks"]["SessionStart"]}
+
+
+def test_the_start_hook_runs_on_clear_so_a_cleared_session_reads_its_hand():
+    """R-CL658-2, RULED by Hussain 2026-11-11, option (b), "yes to both" (ledger
+    note under addendum 1151, 6d1c4bc1): the start hook's matchers gain `clear`,
+    so after /clear the hook prints YOUR NEXT CLUSTER by itself."""
+    m = _session_start_matchers()
+    assert set(m["session_start.py"]) == {"startup", "resume", "compact", "clear"}
+
+
+def test_twin_the_rearm_hook_keeps_r_law_1s_three_matchers():
+    """The ruling moved the session-start hook only; the close-rearm hook keeps
+    R-LAW-1's three, because the dispatch line does not need it."""
+    m = _session_start_matchers()
+    assert set(m["close_rearm.py"]) == {"startup", "resume", "compact"}
 
 
 def test_a_dispatcher_it_cannot_read_is_named_and_the_method_still_prints(monkeypatch, capsys):
