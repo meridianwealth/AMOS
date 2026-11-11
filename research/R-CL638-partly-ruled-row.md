@@ -72,12 +72,12 @@ Assume this fold failed within a month. The likely causes:
 
 ## Research, graded
 
-| Source | Grade | Finding used |
+| Grade | Source | Finding used |
 |---|---|---|
-| Shapiro, Preguiça, Baquero, Zawirski, *Conflict-free Replicated Data Types*, SSS 2011; and Preguiça, Baquero, Shapiro, *CRDTs: an overview* (2018) | **A** | A last-writer-wins register keeps only the value no later write supersedes. It is correct **only under a total order of writes**, and it **discards concurrent updates**. That is the source arguing the other way: newest-wins silently loses information. |
-| Snodgrass & Ahn, *A Taxonomy of Time in Databases*, SIGMOD 1985 | **A** | Under transaction time, a correction is appended and the past state is kept rather than overwritten. The cell keeps the earlier still-open disposition visible and appends the closing one. |
-| Harkema, Dowling, Thornblade, Chapman, *ConText*, J. Biomed. Inform. 2009 (already the basis of CL-394 and CL-413 in this module) | **A** | A qualifier's scope is its own clause or sentence, and quoted speech is another speaker's. Applied here: a closing note's own words, with his quotes set aside, decide whether it closes. |
-| Fowler, *Event Sourcing* (bliki) | **B**, selling consulting and books | The current state is the fold of the event log in order. It shaped the framing and decides nothing. |
+| A | Shapiro, Preguiça, Baquero, Zawirski, *Conflict-free Replicated Data Types*, SSS 2011; and Preguiça, Baquero, Shapiro, *CRDTs: an overview* (2018) | A last-writer-wins register keeps only the value no later write supersedes. It is correct **only under a total order of writes**, and it **discards concurrent updates**. That is the source arguing the other way: newest-wins silently loses information. |
+| A | Snodgrass & Ahn, *A Taxonomy of Time in Databases*, SIGMOD 1985 | Under transaction time, a correction is appended and the past state is kept rather than overwritten. The cell keeps the earlier still-open disposition visible and appends the closing one. |
+| A | Harkema, Dowling, Thornblade, Chapman, *ConText*, J. Biomed. Inform. 2009 (already the basis of CL-394 and CL-413 in this module) | A qualifier's scope is its own clause or sentence, and quoted speech is another speaker's. Applied here: a closing note's own words, with his quotes set aside, decide whether it closes. |
+| B | Fowler, *Event Sourcing* (bliki), self-published by a practitioner selling consulting and books | The current state is the fold of the event log in order. It shaped the framing and decides nothing. |
 
 Decided on A. The ledger is appended under one lock (`tools/fold_pending/append_addendum.py`), so
 position in a block is a total order with no ties. LWW's precondition holds and its lost-update
