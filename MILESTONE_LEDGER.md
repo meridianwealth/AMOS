@@ -97845,8 +97845,16 @@ Hand: F132-LOOP-SCHEDULER#4, recorded to A2 by amos-assistant on Hussain's paste
 
 **Leftovers.**
 LEFTOVERS: bar_scheduler times an FX daily bar by the session clock (21:00 UTC) while R-TB-4 holds it from 00:00 UTC, logged through the door into F153 (repo 50873ba9, vault 1709637) — `CL-654`
-LEFTOVERS: five tester legs on venues with no calendar (.KO, .SW, .PA, .AS) pay the day rule's extra asks and R-TB-4 withholds their final bar until those venues are registered — LIMIT (L04, CL-182)
-LEFTOVERS: the refresher starts asking at a bar's close and does not yet wait the measured median publication lag, which is the scheduler's use of the lag and belongs to F153 — LIMIT (R-CL521-1 (ii))
+
+~~LEFTOVERS: five tester legs on venues with no calendar (.KO, .SW, .PA, .AS) pay the day rule's extra asks and R-TB-4 withholds their final bar until those venues are registered — LIMIT (L04, CL-182)~~
+
+LEFTOVERS: five tester legs on venues with no calendar (.KO, .SW, .PA, .AS) pay the day rule's extra asks and R-TB-4 withholds their final bar until those venues are registered — `LIMIT — owned by register row L04 (CL-182)`
+
+~~LEFTOVERS: the refresher starts asking at a bar's close and does not yet wait the measured median publication lag, which is the scheduler's use of the lag and belongs to F153 — LIMIT (R-CL521-1 (ii))~~
+
+LEFTOVERS: the refresher starts asking at a bar's close and does not yet wait the measured median publication lag, which is the scheduler's use of the lag and belongs to F153 — `LIMIT — R-CL521-1 (ii), F153`
+
+*Dated correction, 2026-11-11, same day (session A2, the addendum's author): the two LEFTOVERS lines above struck whole carried their LIMIT tag unbackticked, so `tools/handoff_check.py` read them as untagged (a trailing tag must be backticked). Restated with the tag backticked; no claim changed.*
 
 RULINGS: none given; none self-resolved; no provisional taken.
 
