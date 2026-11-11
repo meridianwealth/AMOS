@@ -97737,3 +97737,53 @@ LEFTOVERS: no live sub-day holder exists, so the live lane exercises none of thi
 
 RULINGS: none raised and none self-resolved. R-CL521-3 (addendum 1065) and R-CL523-1 (addendum 1067) are read, not changed.
 FILES: adaptive_apex/testing/pending_carry.py; adaptive_apex/testing/t1_paper.py; tests/test_pending_carry.py; tests/test_cl523_cl525_twin_delay.py; scripts/mc_cl534_queued_carry.py; research/R-CL534-queued-carry.md; artifacts/mc_cl534_queued_carry/preregistration.md (91c0a6a0); artifacts/mc_cl534_queued_carry/run_2026-11-11.json; adaptive_apex/health/benchmark.py and tools/fold_clusters.py (30dc51c6, CL-651's door lines); vault 5b5aa1b2 (CL-651's row) and b122c13a (the two rows' cells); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (a9e28a7e); MILESTONE_LEDGER.md (this addendum).
+
+## Addendum 1143 — F119 CL-643 FIXED and CL-649 LOGGED and FIXED: a session's name counts only where someone set it, the commit and claim routes observe WHO runs them, and the nightly reads the observation back (session A1, worktree wt-A1; 2026-11-11)
+
+Hand: F119-S28-RELEASE-FLOW#4, recorded to A1 by amos-assistant on Hussain's pasted brief at A1's terminal, 2026-11-11 (rows CL-643; CL-649 logged into the cluster during the build). Research: `research/R-CL643-session-identity.md`.
+
+**The gap.** `adaptive_apex/governance/shell_law.py` `declared_session` took a session's name from Claude Code's session registry whatever the registry said about its source: *"if isinstance(d, dict) and d.get("sessionId") == sid and d.get("name"): return str(d["name"]), "session_registry""* (as at 8dc7cfa0). A session started without `-n` has a GENERATED name (registry `nameSource` "derived": the project folder plus two hex characters), and the routes read only the `--session` typed. So a fresh session whose generated name was a board name was printed that name's binding and hands at start and could land under them (the fault row's 2026-11-11 incident), and two windows under one name were invisible. Addendum 1004's explicit names were the rule; nothing enforced them.
+
+**What was built** (commit 14d23e60):
+- `adaptive_apex/governance/session_identity.py` is new. It reads the registry, tolerating a file with bytes after its object and naming it. It walks the act's own process ancestry to the nearest LIVE registry entry. Liveness is the pid AND its creation time, measured equal to the registry's `procStart`, so a reused pid is not the session.
+- `shell_law.declared_session` delegates to it. A name the registry records as generated is not declared and returns `(None, "generated (<name>)")`. An entry recording no source is the older shape and still reads declared, named "source unrecorded".
+- `session_binding.route_refusal` (the commit and claim routes' one call) refuses an act whose observed session carries a generated name: **R-CL643-1, self-resolved, PROVISIONAL**, read as 28.F(ii)'s *"by a session with no hand"* under 28.F(i). It PRINTS, never refuses, another declared name and a second live session under one name, which 28.F(iii) classes *"DETECTED, not prevented"*. An act with no Claude Code ancestor (Hussain's own terminal) is UNOBSERVED and allowed.
+- `adaptive_apex/governance/safe_commit.py` stamps `Session-Observed: <name> (<source>, pid N)` beside `Commit-Session` when a session is observed. 14d23e60's own message carries `Session-Observed: A1 (declared, pid 18948)`.
+- `tools/hooks/session_start.py` `collision_lines` prints NAME COLLISION only when another live session runs under the name. A6 released the hook after F154 and warned that the start text is near its budget.
+
+**CL-649, logged through the door during the build and built** (door lines 7680094e, vault row 888758c3, build 037c56ee). The new trailer was read by nothing. `adaptive_apex/health/release_promotion.py` `identity_receipt` asks `HC.governance.session_identity` over a week of history, wired at step 6zj2 of `scripts/run_health_checker.py`, registered as F119c in `adaptive_apex/health/detector_changes.py`, named in `amos_health_checker_v10.yaml`, born in SHADOW. It reads AMBER when a routed commit was landed by a generated-name session or declared another name than the one observed. Live reading on 2026-11-11: 430 routed commits, all made before the trailer existed, all unobserved, no finding.
+
+**Measured on this tree.**
+- Registry, 2026-11-11: 13 entries, 12 live. Eleven are "user"-named; the one dead entry is "derived" (a `claude -p` run).
+- The board: 19 prod-XX names, 16 holding OPEN hands. A fresh unnamed start lands on one with probability 16/256 = 6.25%.
+- Ancestry from a tool call to its session: six hops.
+- One reading costs 56 ms.
+
+**Simulation.** `scripts/mc_cl643_session_identity.py`, R24 literal, 400 worlds, fixed seed 643 and fresh seed 20261111, both GREEN.
+- The legacy arm reads RED: 2,007 of 2,007 generated-session acts let through, and 555 of 555 generated names bound.
+- cl643: every generated-session act refused. 0 of 7,458 clean acts flagged. Every other-name and namesake act detected and none refused. No reused-pid entry ever observed. 0 of 1,859 acts from no session refused.
+- Kleppmann's pause between check and act is not simulated; it is stated as a limit.
+
+**Tests.**
+- `tests/test_session_identity.py` is new, 22 tests, with the plant for the incident and its twin. The plant reproduces on HEAD's own `declared_session`, which returns the generated name.
+- `tests/test_session_start_hook.py` goes from 17 to 20, appended by function.
+- `tests/test_release_promotion_identity.py` is new, 6 tests.
+- Closure set (`tools/suite_time.py select` by paths): 2,594 collected, 2,589 passed, 1 skipped, 3 failed, 1 error, run before 037c56ee:
+  - `test_cl505_mechanism_reading` reran GREEN; it ran across a sync.
+  - `test_commit_guard`'s error reran GREEN; it was a temp-folder git permission error.
+  - `test_question_proof` read the CL-649 question unwired; it is GREEN at 037c56ee.
+  - `test_health_nightly_smoke` timed out, which it also did on the shared tree's baseline.
+- CL-649's estate checks: 73 collected, 72 passed, 1 failed. `test_r24_proposal_legs` counts 23 notes against its 22 because a PEER's note, `research/R-CL638-partly-ruled-row.md` (arrived in the sync), has no graded row. Not this fold's.
+- Baseline before any edit (the shared tree at session start, full suite): 12,553 collected, 12,515 passed, 31 skipped, 5 failed, 2 errors.
+
+**Fold.** The `CL_DISPOSITION` "643" and "649" entries, `FOLDED_CL_IDS` and the unfolded ratchet land in a later commit with a dated note under this addendum. `adaptive_apex/governance/id_registry.py` is queued on the board.
+
+RULINGS: R-CL643-1 PROVISIONAL (self-resolved, break-tested by the gate's Q1/Q2/Q5): a name Claude Code generated holds no hand, so the commit and claim routes refuse an act whose observed session carries one. Routed to amos-assistant. RAISED, not built: with the acting session now observable, refusing the two acts 28.F(iii) only detects would amend 28.F(iii), which is Hussain's.
+FILES: adaptive_apex/governance/session_identity.py; adaptive_apex/governance/shell_law.py; adaptive_apex/governance/session_binding.py; adaptive_apex/governance/safe_commit.py; tools/hooks/session_start.py; tests/test_session_identity.py; tests/test_session_start_hook.py; scripts/mc_cl643_session_identity.py; research/R-CL643-session-identity.md (14d23e60); adaptive_apex/health/benchmark.py; tools/fold_clusters.py (7680094e); adaptive_apex/health/release_promotion.py; adaptive_apex/health/detector_changes.py; tests/test_release_promotion_identity.py; amos_health_checker_v10.yaml; scripts/run_health_checker.py (037c56ee); MILESTONE_LEDGER.md (this addendum).
+
+LEFTOVERS:
+- FIXED CL-649 — the Session-Observed trailer was read by no nightly, logged through the door and built in this fold (037c56ee)
+- LIMIT — an act from a process outside a session's process tree reads UNOBSERVED and is allowed, stated in the module and the note
+- LIMIT — the observation is a snapshot per act, so a session that pauses between check and act is not caught (Kleppmann), stated
+- RULING CL-643 — promoting 28.F(iii)'s two detections to refusals is an amendment, raised to Hussain through amos-assistant
+- CL-638 — research/R-CL638-partly-ruled-row.md lacks a graded source row and reds test_r24_proposal_legs, told to amos-assistant
