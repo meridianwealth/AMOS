@@ -98069,3 +98069,48 @@ FILES: adaptive_apex/governance/session_identity.py; adaptive_apex/governance/se
 LEFTOVERS:
 - LIMIT — the namesake refusal reads Claude Code's live registry, so two windows of which one has not yet written its registry entry are not seen until it does
 - LIMIT — the start hook's NAME COLLISION line still says close or rename one and does not say acts are refused, because the hook file was held by A10 at build time
+
+## Addendum 1150 — F157-SERIAL-TEST-UNGATED: a serial-only test is run SERIALLY by every runner that keeps it out of its pool — ONE owner with a measured basis; the release gate read PASS without the test, while the promotion ran it inside the pool (session A5, 2026-11-11)
+
+Handed by Hussain at A5's terminal ("Take cluster F157-SERIAL-TEST-UNGATED"), recorded by amos-assistant. One row: CL-653. Worktree wt-A5. Numbered 1150 because A6 took 1148 and A1 holds 1149. Research note: `research/R-CL653-serial-only-tail.md`.
+
+**THE ROW, CORRECTED BY MEASUREMENT (R4 clause a).** CL-653 says the byte-identical L test *"runs in NO gate"*. Half of that is true.
+- `tools/release.py` kept it out of the compared suite with a bare `--deselect` and ran nothing after. Reproduced on HEAD's code: a candidate whose serial test FAILS reads **PASS**, and the test is absent from its outcomes.
+- But the nightly promotion's sealed LIVE lane ran it. It passed on all 12 promotion attempts on record, and again at dd96c089 (23.7 s) — inside the 16-worker pool the other runners exclude it from.
+- So the set had two hand copies (`tools/release.py`'s literal and `handoff_check.SERIAL_ONLY`), and a third runner that knew neither. Two owners contradicting is the finding, not a question of which one is right.
+
+**WHY IT IS SERIAL-ONLY, MEASURED FOR THE FIRST TIME.** The literal arrived in 3ced892e with the basis *"memory: xdist"*, which states nothing. Measured 2026-11-11:
+- 48 runs, 8 at a time in the live tree, while a 16-worker full suite ran.
+- 9 failed, **every one a `MemoryError`** inside `tests/frozen_stores.py`, which holds whole stores in memory (`kc4_pool.jsonl` 122.6 MB, `bg_progress.jsonl` 94.8 MB).
+- The machine's commit charge stood at 218,757 of 225,437 MB.
+- All 39 completed runs were byte-identical.
+
+The hazard is memory under concurrent load, never the determinism the test pins. So the serial status stands. Gruber et al. (ICST 2021, A) put about 170 reruns between a passing test and confidence it is not flaky, so the promotion's 13 parallel passes do not argue it away.
+
+**THE BUILD (d52245c4).**
+- `adaptive_apex/governance/suite_lanes.py` `SERIAL_ONLY` is the one owner. Each entry carries its measured basis (R1). `serial_census` refuses an entry with no basis or naming no collected test. `serial_tail` owes the tail only in the lane that keeps the test, so it composes with §28.F's partition.
+- `adaptive_apex/governance/suite_compare.py` `run_compared(serial=...)` keeps the set out of each side's pool and runs it serially on that side. Its outcomes join the side's before the comparison. A serial suspect is retried serially. A tail with no result file voids its side (INCOMPLETE, never PASS). An id an older base cannot find (pytest exit 4) is a new item, never a void.
+- `tools/release.py`: the `--deselect` literal is struck in place. `run_suite` and `_compared_suite` read the owner.
+- `adaptive_apex/governance/sealed_suite.py` (so the nightly promotion): every lane keeps the set out of its pool, so the two lanes' collections still partition one collection. The lane that keeps an entry runs it after (`serial_argv`), with its own result file and lane report.
+- `adaptive_apex/governance/handoff_check.py` `SERIAL_ONLY` reads the owner.
+
+**What it does that the check does not require:** the basis and the census; the serial retry; the void on a silent tail; and a test refusing any runner's own `--deselect` literal. The literature's failure mode, a quarantine with no exit (Kim et al., ESEC/FSE 2021, A: 41% of disabled tests never return), is closed for this set.
+
+**PROVED.**
+- `tests/test_cl653_serial_only.py`: 11 collected, 11 passed. All 11 are red on an export of HEAD dd96c089.
+- Behavioural plant on HEAD's own `run_compared`: PASS over a failing serial test. Fixed: FAIL, naming it.
+- The real sealed live lane with the fixed runner, at dd96c089: the node is absent from the pool's junit and passed in the serial tail (24.5 s). Totals are identical to HEAD's runner: 185 collected, 180 passed, the same 5 failed. The lane report still lists the node as kept, so the partition is unchanged.
+- The 12 test files that exercise the changed modules: 185 of 186 passed. The one red, `test_vault_path::test_twin_a_committed_row_is_in_the_committed_copy` (a git object "Permission denied" under parallel load), passed alone.
+
+**FOLDED.**
+- Vault 2f278c88: the CL-653 Status cell FIXED and the CL-659 row. Vault 433355fa corrects the cell's addendum number to this one.
+- Repo bac4be44: CL_DISPOSITION "653" FOLDED_DONE and FOLDED_CL_IDS. The ratchet moves 96 to 97 on A6's dde03688, MEASURED with `tools/ratchet_pin.py` at vault 2f278c8 (left: CL-653; arrived: CL-658, CL-659).
+- The code comments in bac4be44 cite "addendum 1148" in error. A2 carries their in-place strikes in its fold commit, by agreement.
+
+LEFTOVERS: the metamorphic test's store freeze raises MemoryError when memory is short, a red that is memory and not determinism, which serial running lowers but cannot remove, logged through the door into F22-HARNESS-HYGIENE at de9a90ff and vault 2f278c88 — `CL-659`
+
+LEFTOVERS: the close still does not run this live-state test, because its clean worktree runs the hermetic lane by ARCH-06 §28.F and the live lane is reached only through the sealed export, which the nightly promotion now runs serially — `LIMIT — §28.F, ruled in addendum 932, unchanged by this build`
+
+RULINGS: none raised and none self-resolved. No number in a decision path moves. The serial set is a list of test ids with their measured basis. §28.F, R-F91-3 (CL-648) and R-CL244-12's quarantine are unchanged.
+
+FILES: adaptive_apex/governance/suite_lanes.py; adaptive_apex/governance/suite_compare.py; adaptive_apex/governance/sealed_suite.py; adaptive_apex/governance/handoff_check.py; tools/release.py; tests/test_cl653_serial_only.py; research/R-CL653-serial-only-tail.md (all d52245c4); adaptive_apex/health/benchmark.py and tools/fold_clusters.py (de9a90ff, CL-659's class and its F22 row); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (bac4be44); vault 05-build/open-items.md (2f278c88, 433355fa); MILESTONE_LEDGER.md (this addendum).
