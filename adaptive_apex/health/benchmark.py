@@ -1760,6 +1760,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-656": "K09",
     # the door's number and lock are per worktree, not shared
     "CL-657": "K00:design",
+    # no dispatch step between a close and the next hand
+    "CL-658": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

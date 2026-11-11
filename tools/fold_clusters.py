@@ -1865,6 +1865,15 @@ CLUSTERS = (
         tier=3,
         note="logged 2026-11-11 by A1 at amos-assistant's word from the F119 / CL-643 build; needs a ruled amendment of ARCH-06 28.F(iii) before any build DECLINED PROPOSALS at intake — F119-S28-RELEASE-FLOW: F119 built the observation and the detections as 28.F(iii) stands; this row is the ruling question of amending 28.F(iii), kept out of F119 at amos-assistant's word.",
     ),
+    Cluster(
+        key="F160-LIVE-DISPATCHER",
+        mechanism="a free session is handed the next cluster of Hussain's approved batch, in --waves order, with its worktree, in one act",
+        rows=("658",),
+        founded_on=("658",),
+        files=("tools/assignments.py", "tools/worktree.py", "tools/hooks/session_start.py", "tools/fold_clusters.py"),
+        tier=1,
+        note="research/R-LIVE-DISPATCHER.md; Hussain 2026-11-11: \"okay give it to A10 to build it\" DECLINED PROPOSALS at intake — F119-S28-RELEASE-FLOW: binds a session to its tree and refuses foreign acts; it never chooses which cluster a free session takes next; F121-AGENT-LAW-HOOKS: reads shell commands for forbidden forms and sanctions them; no scheduling or handing of work; F148-CONTINUITY-SPINE: carries a build's progress across compaction; it records where a hand is, not which hand comes next.",
+    ),
 )
 
 
