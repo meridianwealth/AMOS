@@ -1883,6 +1883,15 @@ CLUSTERS = (
         tier=3,
         note="found by F22's sixth fold (CL-661 fixed one driver); a suite-scoped temp root plus a census of mkdtemp without cleanup is the likely shape, not researched here DECLINED PROPOSALS at intake — F106-SEALED-SUITE: F106 seals which STORES a suite run may write and which tests read live state; leaked temp scratch is outside every store and is not a sealing question; F139-SUITE-TIME-ONE-RUNNER: F139 selects and times tests; it shares conftest.py only because conftest loads its plugin, and nothing here is about selection or time; F22-HARNESS-HYGIENE: F22's mechanism is a harness contaminating what it MEASURES; this one measures nothing wrong and only leaves disk litter, across about 25 harnesses, and the game plan logs a discovered fault to its own cluster.",
     ),
+    Cluster(
+        key="F162-REENTRANT-TIME-LIMIT",
+        mechanism="a T1 re-entrant's exit horizon, pre-registered then built",
+        rows=("666",),
+        founded_on=("666",),
+        files=("adaptive_apex/testing/reentry.py", "adaptive_apex/testing/forward_judge.py", "scripts/mc_cl520_t1_reentry.py"),
+        tier=3,
+        note="logged by A6 under the leftovers rule (addendum 700) from F153 / CL-520; held for Hussain's hand DECLINED PROPOSALS at intake — F118-RELEASE-GATE-CLEARING: its mechanism is the release and promotion gate's clearing of red gates, not a forward-paper exit horizon for a strategy; F50-PASS-CANNOT-BE-REVOKED: its mechanism is revoking a creation PASS by forward monitoring; a re-entrant is a FAILED cell with no pass to revoke, and the gap is a pre-registered exit horizon.",
+    ),
 )
 
 

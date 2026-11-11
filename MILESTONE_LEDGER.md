@@ -98801,3 +98801,58 @@ RULINGS: none asked and none self-resolved; CL-546, CL-644, CL-659 and CL-661 re
 FILES: adaptive_apex/governance/gate_report.py (NON_RECORD_SITES for the gate); adaptive_apex/reporting/l_emitter.py; adaptive_apex/health/order_freshness.py; tests/frozen_stores.py; scripts/run_presample_rejudge.py; tests/test_health_order_freshness.py; tests/test_f22_sixth_fold.py (new); scripts/mc_f22_sixth_fold.py (new); research/R-F22-sixth-fold.md (new); artifacts/mc_f22_sixth_fold/run_2026-11-11_seeds_546-644-659-661.json (new); artifacts/mc_f22_sixth_fold/run_2026-11-11_seeds_20261111.json (new); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (the fold); adaptive_apex/health/benchmark.py and tools/fold_clusters.py (the door's CL-664 lines); vault 05-build/open-items.md (the four Status cells; the door's CL-664 row); MILESTONE_LEDGER.md (this addendum).
 
 *Dated note, 2026-11-11, same day (session A2): LANDED.* Build c86d3ad1. Ledger addendum 06790ea9. The vault Status cells of CL-546, CL-644, CL-659 and CL-661 read FIXED at ae4639e, a HEAD-plus-mine blob over peers' uncommitted lines. Fold 642185f8: `CL_DISPOSITION` and `FOLDED_CL_IDS` gain "546", "644", "659" and "661", and the unfolded ratchet is repinned 83 to 79, MEASURED with `tools/ratchet_pin.py` at vault ae4639e (left since the pin: CL-546, CL-644, CL-659, CL-661; arrived: none); `test_one_register` and `test_id_registry` 37 collected, 37 passed. CL-664's door lines: vault 4836df1, repo 7e96c3bf (carried by A4). Nothing in the addendum above changed.
+
+## Addendum 1164 — F153 closing round: CL-520 FIXED (the counted re-run on the same consumed window with only the delay changed, and the T1 re-entry admission record T1's intake verifies), CL-521 and CL-629 FOLDED, R-CL521-4 self-resolved and provisional, CL-666 logged into F162 for the re-entrant's time limit (session A6, worktree wt-A6; 2026-11-11)
+
+**The hand.** F153-BROKER-BAR-CUTOVER, continued; Hussain at A6's terminal: *"take f153 and do it in the following manner"*, with addendum 411's method in full. The ruling this round builds is the note under addendum 1155 ("yes"): a row that failed on the a-priori delay and passes its counted re-check re-enters forward paper through its OWN admission record, which T1's intake reads and verifies; its verdict of record stays FAILED. No order is sent, no loop is started and no release act is taken.
+
+**Built** (repo 4fa37000; research `research/R-CL520-rerun-admission.md`):
+- `adaptive_apex/research/holdout_discipline.py`: `BOUND_REJUDGE`, a COUNTED look (`COUNTED_RETRIES`) on the same held-out data, so 642's clamp holds in full. `computed_final` reads what the judge computed before the clamp from the clamp note the judge already writes (`CLAMPED_MARK`), so nothing in `scripts/loop_background.py` changed.
+- `scripts/run_bound_rejudge.py` `--run`: each owed row is re-judged ONCE by the loop's own judge.
+  - It reads the SAME consumed window, proved by F29's digest; a window that does not reproduce is refused RESTATED before any spawn.
+  - ONLY the delay changes: the exact cost float the judge charged, the convention candidate, the original's shape and origin from its own pool row, and the station.
+  - Each re-run is spawned in the live pool before the judge reads.
+  - Outcomes go on the re-run store (`rejudge_bound.STORE`); a computed pass of an a-priori-priced failure writes one admission record.
+- `adaptive_apex/testing/reentry.py`:
+  - the admission store;
+  - `verify`, which re-derives every claim from the ledgers;
+  - `intake`, called by `scripts/loop_tester.py` `intake_sweep`;
+  - `creation_rows` and `reentrant_row`, the ONE reader through which the forward judge (R-CL-16's limit, which would otherwise read ABSENT), T2's F28 break-even and delay wait, and holder restatement see a re-entrant's row.
+  - A re-entrant's registry status says FAILED of record. Health c33 accepts it only where its record names it.
+- Stale text corrected: `scripts/loop_bars.py` and `scripts/daemon_manager.py` still said the order module waited on CL-521's TIF ruling (built in 1155).
+
+**Gate** `scripts/mc_cl520_rerun.py` (R24 pre-registered; the real loop judge on real rows in scratch estates):
+- Run 1 RED on I2 alone: a gate defect, and a RUNNER defect the gate exists to catch (the cost rebuilt from rounded bps moved `cost_speed_limit` in its 16th digit).
+- Run 2 GREEN; confirmation on four new rows GREEN (Kraken included); run 3, as committed, GREEN.
+- In the null world the re-run is bit-identical to the original in every door state, value and holdout Sharpe.
+- **Finding:** at a planted 60 s delay none of the eight rows computes a pass; they fail on doors the delay does not reach.
+- Records under `artifacts/mc_cl520_rerun/`. Their names carry 2026-11-12, which was this session's date error: every run was on 2026-11-11 (corrected by strike in the gate and the note).
+
+**R-CL521-4, self-resolved, PROVISIONAL, IN FORCE AWAITING PRESENTATION** (note section 12): CL-521 is built as its rulings require for every sub-day path.
+- The live decision and order step fire at bar close in `bar_loop`.
+- Parity, paper and promotion read EODHD (lag 5 to 29 hours, R-CL629-1 keeps training and testing there), so their bar-close-plus-lag is served by the tester's per-bar writes and F132's refresher.
+- The alternative (moving them into `bar_loop`) fires on vendor data that does not exist yet, CL-654's shape.
+- What re-opens it: a sub-day holder whose paper record lags its bar by more than one tester cycle.
+
+**Folded.** CL-520, CL-521 and CL-629 Status cells FIXED (vault 57249c1). `CL_DISPOSITION` and `FOLDED_CL_IDS` gain "520", "521" and "629". The unfolded ratchet is repinned 79 to 77, MEASURED with `tools/ratchet_pin.py` at vault 57249c1 (left since the pin: CL-520, CL-521, CL-629; arrived: CL-666).
+
+**Coordination.**
+- A7 released `scripts/loop_tester.py` (F98 landed, 87bb1072). This build's lines sit on that.
+- `scripts/t2_live_run.py`'s two store reads are handed back to F98's remainder at release (A7's message).
+- A2 holds `scripts/run_presample_rejudge.py` and `gate_report.NON_RECORD_SITES`; neither was edited. The runner assigns F70's one shim in its own text, and the gate's writes go through the store append and `gate_report.write_record`.
+
+**SUITE.**
+- Closure set (test-select-4, 408 files): 6,697 passed, 2 failed, 2 skipped.
+- `test_f22_station_one_hermetic` was mine, fixed (39 passed with `tests/test_f153_rerun.py`).
+- `test_health_nightly_smoke` was a 16-worker timeout; alone it reads 1 passed in 11:00.
+- After the fold: `test_one_register` and `test_id_registry` 37 passed; f153, fault-intake, fold-clusters and benchmark tests 264 passed.
+- `tests/test_f153_rerun.py`: 25 collected, 25 passed. It is a new file, so 0 collected before.
+
+LEFTOVERS: the re-entrant's time limit (recommendation (c), accepted under 1148) needs its own pre-registered run before it is built — `CL-666`
+LEFTOVERS: whether Kraken accepts timeinforce IOC on a market order, to verify with a validate request before any sub-day strategy goes live — `LIMIT — named in research/R-F153-broker-bar-cutover.md section 11, checked at the first authorised live session`
+LEFTOVERS: IBKR conids other than EURUSD are refused until read from the gateway and declared — `LIMIT — named in broker_bars.IBKR_CONID, declared at each sub-day admission`
+LEFTOVERS: the admission path ran on real data only vacuously, since no real row computed a pass at 60 s — `LIMIT — pinned by the plants in tests/test_f153_rerun.py, and the first real re-entrant exercises it`
+
+RULINGS: CL-520 RULED by Hussain, "yes" (note under addendum 1155), built here. R-CL521-4 self-resolved, provisional, IN FORCE, AWAITING PRESENTATION, sent to amos-assistant (addendum 718). None other.
+
+FILES: adaptive_apex/research/holdout_discipline.py; adaptive_apex/testing/reentry.py; adaptive_apex/testing/forward_judge.py; adaptive_apex/testing/holder_restatement.py; adaptive_apex/health/monitors.py; scripts/run_bound_rejudge.py; scripts/t2_live_run.py; scripts/loop_tester.py; scripts/loop_bars.py; scripts/daemon_manager.py; scripts/mc_cl520_rerun.py; tests/test_f153_rerun.py; research/R-CL520-rerun-admission.md; artifacts/mc_cl520_rerun/; adaptive_apex/governance/id_registry.py; tests/test_one_register.py; adaptive_apex/health/benchmark.py; tools/fold_clusters.py; MILESTONE_LEDGER.md (this addendum).

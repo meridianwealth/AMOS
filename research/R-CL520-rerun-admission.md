@@ -79,7 +79,7 @@ Measured on this tree, 2026-11-11, read-only, through `scripts/run_bound_rejudge
 
 ## 11. Results
 
-`scripts/mc_cl520_rerun.py`, R24 pre-registered in its docstring on 2026-11-12, before the first run. Records are under `artifacts/mc_cl520_rerun/`.
+`scripts/mc_cl520_rerun.py`, R24 pre-registered in its docstring on ~~2026-11-12~~ 2026-11-11, before the first run. Records are under `artifacts/mc_cl520_rerun/`.
 
 - **Run 1: RED on I2 alone** (I1, I3, I4 and P1 GREEN). Two causes, both stated as amendment 4 before run 2:
   - A **gate defect**: the Sharpe fallback looked for a reading named `venue_executable`, and a bound-priced row names its verdict's reading `close_plus_bound`.
@@ -109,3 +109,5 @@ Break-test of the reading:
 - The three legs agree on the mechanism. The literature (Dwork et al.) says a re-read of the same holdout is a look and must be limited. Our rulings (642, 643, 1155) clamp it and count it. Our gate shows the re-read changes only the delay, bit for bit.
 - They DISAGREE on how much the re-read costs. Roelofs et al. find holdout reuse cheap in practice, while Dwork et al. bound the worst case. The build takes the worst case for the verdict (never a pass) and the practice for the route (one counted look, then fresh forward data).
 - Our own measurement adds what neither paper says: on today's rows the route is nearly empty, because the delay is rarely the door that failed.
+
+*Dated correction, 2026-11-11 (session A6, after commit 4fa37000):* every gate run in section 11 was made on 2026-11-11 by the system clock. The date 2026-11-12 in this note, in the gate's docstring and in the record names under `artifacts/mc_cl520_rerun/` was this session's error. The records keep their names (append-only); the text is corrected by strike.

@@ -1116,8 +1116,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "fc92bb348c02e5708356abfacf1393b9e764d878"~~   # its pin, struck 2026-11-11 by the F149 / CL-618 + CL-619 + CL-630 fold below
 #: ~~UNFOLDED_CL_BASELINE = 83~~   # 2026-11-11 by the F149 / CL-618 + CL-619 + CL-630 fold (A1, ledger addendum 1162; left since the pin: CL-618, CL-619, CL-630; arrived: none) MEASURED with tools/ratchet_pin.py at vault 96375c8
 #: ~~UNFOLDED_CL_VAULT = "96375c831c2d1d6038ab71e8925a315ec1620ff7"~~   # its pin, struck 2026-11-11 by the F22 / CL-546, CL-644, CL-659, CL-661 fold below
-UNFOLDED_CL_BASELINE = 79   # 2026-11-11 by the F22 / CL-546 + CL-644 + CL-659 + CL-661 fold (A2, ledger addendum 1163; left since the pin: CL-546, CL-644, CL-659, CL-661; arrived: none) MEASURED with tools/ratchet_pin.py at vault ae4639e
-UNFOLDED_CL_VAULT = "ae4639edfb944264dd5d22afd216a448042af57a"
+#: ~~UNFOLDED_CL_BASELINE = 79~~   # 2026-11-11 by the F22 / CL-546 + CL-644 + CL-659 + CL-661 fold (A2, ledger addendum 1163; left since the pin: CL-546, CL-644, CL-659, CL-661; arrived: none) MEASURED with tools/ratchet_pin.py at vault ae4639e
+#: ~~UNFOLDED_CL_VAULT = "ae4639edfb944264dd5d22afd216a448042af57a"~~   # its pin, struck 2026-11-11 by the F153 / CL-520, CL-521, CL-629 fold below
+UNFOLDED_CL_BASELINE = 77   # 2026-11-11 by the F153 / CL-520 + CL-521 + CL-629 fold (A6, ledger addendum 1164; left since the pin: CL-520, CL-521, CL-629; arrived: CL-666) MEASURED with tools/ratchet_pin.py at vault 57249c1
+UNFOLDED_CL_VAULT = "57249c1a1598eca8030b2264480b726340c43ae1"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1611,6 +1613,9 @@ FOLDED_CL_IDS = frozenset({
     "651",    # FOLDED_DONE (no register row) - a converted decision whose bar left the window is recorded as expired (F134, addendum 1142)
     "541",    # FOLDED_DONE - a fine fill carries only the fine feed's return onto the judged level (F153, A6)
     "654",    # FOLDED_DONE - a daily bar is due when R-TB-4 holds it (F153, A6)
+    "520",    # FOLDED_DONE - the counted re-run on the same window, and the T1 re-entry admission record (F153, addendum 1164)
+    "521",    # FOLDED_DONE - the live bar loop's ruled IOC order module; T2 --live retired for sub-day (F153, addendum 1164)
+    "629",    # FOLDED_DONE - broker bar readers, the derived bound, the bar loop in shadow (F153, addendum 1164)
     "556",    # FOLDED_DONE (no register row) - GROUNDED names an unreadable store line, never raises on it nor accuses through it (F20, addendum 1141)
     "650",    # FOLDED_DONE (no register row) - GROUNDED reads a .CC citation through the declared crypto vendor suffix (F20, addendum 1141)
     "557",    # FOLDED_DONE (no register row) - the tester asks the vendor for its own closed bars (F132, addendum 1145)

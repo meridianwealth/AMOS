@@ -2434,6 +2434,13 @@ CL_DISPOSITION: dict = {
     "541": FOLDED_DONE,
     # CL-654 a daily bar is due when R-TB-4 holds it, by bar_refresh.daily_close (9483a973, vault 01df20c)
     "654": FOLDED_DONE,
+    # F153 (2026-11-11, A6, addendum 1164): CL-520 the counted re-run on the same consumed window with only
+    # the delay changed and the T1 re-entry admission record (949fc405, 4fa37000); CL-521 the live bar loop's
+    # ruled IOC order module, T2 --live retired for sub-day (3ca38e5e, 4845c66d; R-CL521-4 provisional);
+    # CL-629 broker bar readers, the derived bound and the bar loop in shadow (86775ac6, 9483a973, 3ca38e5e)
+    "520": FOLDED_DONE,
+    "521": FOLDED_DONE,
+    "629": FOLDED_DONE,
     # F20 (2026-11-11, A4, addendum 1141): CL-556 one unreadable line in a store GROUNDED reads is named, never
     # raised and never an accusation, and the step cannot end the nightly; CL-650 a .CC citation reads its plain
     # screen verdict through G34's declared suffix (build commit 847a9cf7)

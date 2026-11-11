@@ -10,7 +10,7 @@ KC4 pool a copy of the live one, and the loop module's own data paths are
 redirected by the runner (`research/loop_sandbox.redirect_loop_paths`), as
 F70's runner does. The cache is READ.
 
-R24 — PRE-REGISTERED 2026-11-12, before the first run (session A6). Rows: the
+R24 — PRE-REGISTERED ~~2026-11-12~~ 2026-11-11, before the first run (session A6). Rows: the
 four cheapest of the 17 a-priori-priced failures on the live ledger (8h and
 4h, two venues), chosen by their recorded judge duration only, before any
 re-run was seen. Two worlds, each a fresh scratch estate:
@@ -50,7 +50,7 @@ any grading of the four, each stated with what forced it:
      registers its batch and cluster trials too); the text says one
      REGISTERED episode per judged row, and the code now counts that.
   3. P1's plant assigned to an immutable cell; it now builds a replaced cell.
-  4. After run 1 (RED on I2 alone, 2026-11-12): (a) a GATE defect, the
+  4. After run 1 (RED on I2 alone, ~~2026-11-12~~ 2026-11-11): (a) a GATE defect, the
      Sharpe fallback looked for a reading named `venue_executable`, while a
      bound-priced row names its verdict's reading `close_plus_bound`; it now
      takes the FIRST reading, the one the row says the verdict stands on.
@@ -58,6 +58,13 @@ any grading of the four, each stated with what forced it:
      cost from the rounded `round_trip_bps` and moved `cost_speed_limit` in
      its last digit on two rows; the runner now charges the exact float the
      judge charged (`judged_object.cost`). The criterion is unchanged.
+
+Dated correction, 2026-11-11 (session A6, after commit 4fa37000): every run
+of this gate was made on 2026-11-11 by the system clock (`date -u`). The
+date 2026-11-12 written above, in this gate's committed record names
+and in the scratch trial date below was this
+session's error; the record files keep their names (append-only). The
+scratch trial date is inert: it dates trials in a mkdtemp pool only.
 """
 
 from __future__ import annotations
@@ -238,7 +245,7 @@ def main(argv=None) -> int:
     v, detail = grade(null, fast, plant)
     verdict = "GREEN" if all(v.values()) else "RED"
     summary = {"verdict": verdict, "checks": v, "detail": detail,
-               "pre_registered": "R24 in this file's docstring, 2026-11-12"}
+               "pre_registered": "R24 in this file's docstring, 2026-11-11"}
     from adaptive_apex.governance.gate_report import write_record
     write_record(json.dumps(summary, indent=1, default=str), out / "verdict.json")
     print(json.dumps(summary, indent=1, default=str)[:6000])

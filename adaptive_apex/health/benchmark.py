@@ -1780,6 +1780,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the F109 gate read live release state from its own tree, not the live
     # root
     "CL-665": "K05",
+    # CL-520's accepted recommendation (c), unbuilt pending its own
+    # pre-registered run
+    "CL-666": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
