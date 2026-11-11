@@ -468,7 +468,7 @@ CLUSTERS = (
                   "nothing, the cost-sensitivity pool check cannot tell its "
                   "own writes from the loop's, and the checker reads "
                   "architecture-to-code gaps and never the reverse",
-        rows=("20", "84", "88", "90", "91", "92", "163", "170", "312", "349", "556"),
+        rows=("20", "84", "88", "90", "91", "92", "163", "170", "312", "349", "556", "650"),
         founded_on=("20", "84", "88", "90", "91", "92"),
         files=("adaptive_apex/health/monitors.py",
                "adaptive_apex/health/plant_weekly.py",

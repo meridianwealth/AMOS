@@ -1738,6 +1738,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-648": "K05",
     # Session-Observed trailer written by the commit route, read by no nightly
     "CL-649": "K07",
+    # GROUNDED reads a vendor-suffixed crypto citation against a screen store
+    # keyed on the plain pair
+    "CL-650": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
