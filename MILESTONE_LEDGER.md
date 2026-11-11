@@ -97793,3 +97793,34 @@ LEFTOVERS:
 - LIMIT — the observation is a snapshot per act, so a session that pauses between check and act is not caught (Kleppmann), stated
 - RULING CL-643 — promoting 28.F(iii)'s two detections to refusals is an amendment, raised to Hussain through amos-assistant
 - CL-638 — research/R-CL638-partly-ruled-row.md lacks a graded source row and reds test_r24_proposal_legs, told to amos-assistant
+
+## Addendum 1144 — F155-CLOSE-SERIAL-LANE: CL-648 FIXED — the close no longer reads a test its LANE deselected as a failure, and a red its lane did not run is never counted cleared (2026-11-11)
+
+**Handed.** Hussain pasted "Take cluster F155-CLOSE-SERIAL-LANE" at A10's terminal on 2026-11-11. amos-assistant recorded the hand to A10, tree wt-A10, row CL-648.
+
+**The defect, with its file and quote (R4).** Close F131-20261111T112249Z-38, `data/governance/close_runs/F131-20261111T112249Z-38-run1.txt` line 4: *"BAD T 383 file(s): 6181 passed, 2 skipped, 1 warning in 1239.12s (0:20:39); then serially: 1 deselected in 0.21s"*. `handoff_check.SERIAL_ONLY` names `tests/test_l_metamorphic.py::test_same_inputs_build_byte_identical_l_except_seq`, which `tests/live_state_tests.json` also declares. A worktree close runs the hermetic lane (ARCH-06 §28.F, the conftest's default in a linked worktree), so the serial tail collected nothing, pytest exited 5, and T failed a close in which every test passed. Step 2 of the routing answered: the run's own docstring assumes the tail RUNS. Clause (a) applies: two correct owners, CL-554's SERIAL_ONLY (written when closes ran in the live tree, lane all, where the tail passed in 17 to 18 s on two records) and §28.F's hermetic worktree, never reconciled.
+
+**The gap (R3).** The close kept no account of what its lane did not run, so an exit 5 the lane caused read exactly like a broken run. Measured on HEAD 7680094e in wt-A10, two forms: the tail, `(False, '7 passed ...; then serially: 1 deselected')`, and a selection of the one all-live file (`tests/test_l_metamorphic.py` is the only one of the manifest's 68 files whose every test is declared), `(False, '3 deselected')`. A third form followed from the same absence: `rerun_at_head` treats any red missing from `failed` as cleared.
+
+**What was built** (`adaptive_apex/governance/handoff_check.py`, build commit 66367bd3):
+- Each pytest child gets its own lane report through the conftest's `AMOS_SUITE_LANE_REPORT`, read back by `_read_lane_report`. The close reads the conftest's own decision rather than recomputing the lane, which would have been a second copy of the worktree default.
+- `lane_explains_empty`: an exit 5 is explained only when the lane is hermetic or live and dropped EVERY collected test by name. An empty collection, a partial drop, lane `all` or no report keeps pytest's failure.
+- The serial tail passes when explained (`empty_ok`), because the parallel run already verified the rest of the selection. A whole selection the lane empties still FAILS, as R-F91-3 rules, now saying "none ran here: lane hermetic deselected all 3 ... R-F91-3" instead of a bare count.
+- Every result carries `not_run`, and `rerun_at_head` keeps any red its lane did not run at HEAD.
+- `_child_env` drops xdist's worker identity. **Found by running:** the plants passed alone and failed under `-n 8`, because each child inherited `PYTEST_XDIST_WORKER=gwN` and the conftest writes the report for gw0 only.
+
+**What it does that the check does not require.** It records what was NOT RUN on every result, which closes the false clear in the re-run path; it names the lane, the manifest and the ruling on an empty run; and it keeps R-F91-3's failure where nothing was verified.
+
+**Research** (`research/R-CL648-close-serial-lane.md`). pytest's exit codes (A, the tool's specification, reproduced twice here); Pants' `allow_empty_test_collection`, which excuses an empty run only by a deliberate opt-in (B, a practitioner tool, maintainers sell a hosted build service); the contrary CI view that an empty run proves nothing (C, used as the case to refute, and it shaped the twins); §28.F and R-F91-3 as the rulings. **Break test:** the first design excused EVERY lane-empty run, re-opening R-F91-3, and was narrowed to the tail; and the excused tail would have cleared a lane-unrun red in `rerun_at_head`, closed by `not_run`. No figure, threshold or policy number moves, so no `mc_` gate is owed. Replay over the 41 recorded close runs: only F131's run1 T changes (BAD to ok); no other BAD T rests on an exit 5.
+
+**Tests.** `tests/test_cl648_close_serial_lane.py`, 7 new: two plants (the founding tail, and the all-live file, both on the REAL conftest, hermetic), four twins (an empty run no lane explains stays BAD; the explanation rule's six cases; a lane-unrun red at HEAD is not cleared; node-id matching), the xdist env pin. Closure set (`tools/suite_time.py`, test-select-4, the 55 files reached): before, on base a258f856, **836 collected, 834 passed, 2 failed** (`test_f91_session_accountability`, a `git add` database insert failure under load that did not recur; `test_health_nightly_smoke`'s timeout, owned by open fault CL-597); after, **843 collected, 843 passed**.
+
+**Found and logged, not built (the leftovers rule).** The node that motivated SERIAL_ONLY is graded by NO gate: `tools/release.py` SUITE_ARGV deselects it in both sealed lanes and nothing runs it after, and the worktree close's hermetic lane deselects it as well. Logged as CL-653 through the door, cluster F157-SERIAL-TEST-UNGATED, held by amos-assistant for Hussain's hand (door lines a258f856, vault row 63545421). It was first written as F156-SERIAL-TEST-UNGATED and renumbered within the hour because A5's F156-DISCOVERED-BASIS-MISATTRIBUTED landed first (94b84a6d); the board record was moved with `tools/assignments.py withdraw`.
+
+RULINGS: none. No provisional ruling was taken: the serial tail's explained empty run is the existing rulings read together (§28.F runs the hermetic lane in a worktree; R-F91-3 fails a run that verified nothing, which the tail is not), and R-F91-3 is kept unchanged for a whole selection.
+
+LEFTOVERS:
+- FIXED CL-648 — the close's serial tail read a lane-deselected node as a failure
+- CL-653 — the serial-only byte-identical L test runs in no gate (F157-SERIAL-TEST-UNGATED, held for Hussain's hand)
+
+FILES. `adaptive_apex/governance/handoff_check.py`, `tests/test_cl648_close_serial_lane.py`, `research/R-CL648-close-serial-lane.md`, `MILESTONE_LEDGER.md` (this addendum). Build commit: 66367bd3; door lines for CL-653 at a258f856, vault row at 63545421; the fold (CL_DISPOSITION and FOLDED_CL_IDS for 648, the ratchet repin, the vault cell) follows in its own commit, recorded under this addendum.
