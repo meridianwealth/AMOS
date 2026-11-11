@@ -1069,8 +1069,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "28e6845084322cf8e08172f5aa1cde766aa67137"~~   # its pin, struck 2026-11-11 by the F150 / CL-624 fold below
 #: ~~UNFOLDED_CL_BASELINE = 105   # 2026-11-11 by the F150 / CL-624 fold (prod-db, ledger addendum 1136; left since the pin: CL-624; arrived: CL-638, CL-639, CL-640, CL-641, CL-642, CL-643, CL-644, CL-645) MEASURED with tools/ratchet_pin.py at vault 83ccdca~~
 #: ~~UNFOLDED_CL_VAULT = "83ccdca786ff1d034c863c660aba511a31443014"~~   # its pin, struck 2026-11-11 by the F151 / CL-632..634 fold below
-UNFOLDED_CL_BASELINE = 103   # 2026-11-11 by the F151 / CL-632, CL-633, CL-634 fold (A7, ledger addendum 1135; left since the pin: CL-632, CL-633, CL-634; arrived: CL-646) MEASURED with tools/ratchet_pin.py at vault ab718e9
-UNFOLDED_CL_VAULT = "ab718e906460cbb442734d87628966192c70af3e"
+#: ~~UNFOLDED_CL_BASELINE = 103   # 2026-11-11 by the F151 / CL-632, CL-633, CL-634 fold (A7, ledger addendum 1135; left since the pin: CL-632, CL-633, CL-634; arrived: CL-646) MEASURED with tools/ratchet_pin.py at vault ab718e9~~
+#: ~~UNFOLDED_CL_VAULT = "ab718e906460cbb442734d87628966192c70af3e"~~   # its pin, struck 2026-11-11 by the F154 / CL-646 + CL-647 fold below
+UNFOLDED_CL_BASELINE = 108   # 2026-11-11 by the F154 / CL-646 + CL-647 fold (A6, ledger addendum 1137; left since the pin: CL-646, and CL-647 logged and folded inside the window; arrived: CL-648, CL-649, CL-650, CL-651, CL-652, CL-653) MEASURED with tools/ratchet_pin.py at vault 6354542
+UNFOLDED_CL_VAULT = "63545421f97788d6daa33fc2be0ec426353e2672"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1554,6 +1556,8 @@ FOLDED_CL_IDS = frozenset({
     "632",    # FOLDED_DONE (no register row) - the close finish notice re-arms itself in the assistant session (F151, addendum 1135)
     "633",    # FOLDED_DONE (no register row) - the PreToolUse hook leaves a heartbeat the liveness reader checks (F151, addendum 1135)
     "634",    # FOLDED_DONE (no register row) - the six read-only allow rules ruled in addendum 1133 are written (F151, addendum 1135)
+    "646",    # FOLDED_DONE (no register row) - the start hook tells a session the method skill and the ask route of addendum 1134 (F154, addendum 1137)
+    "647",    # FOLDED_DONE (no register row) - the start hook counts its clause notice before the text is said to fit (F154, addendum 1137)
     "603",    # FOLDED_DONE (no register row) - citation containment is lexical, so a junctioned artifacts/ file resolves (F146, addendum 1111)
     "594",    # FOLDED_DONE (no register row) - every session branch has an exit through the one worktree tool (F119, addendum 1118)
     "605",    # FOLDED_DONE (no register row) - one gate runs in an estate copy from a session's tree (F119, addendum 1118)

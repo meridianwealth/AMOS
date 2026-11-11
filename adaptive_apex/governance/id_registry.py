@@ -2395,6 +2395,11 @@ CL_DISPOSITION: dict = {
     "632": FOLDED_DONE,
     "633": FOLDED_DONE,
     "634": FOLDED_DONE,
+    # F154 (2026-11-11, A6, addendum 1137): CL-646 the session-start hook tells every session but amos-assistant
+    # to start a build with /build-method and to bring its asks of Hussain to amos-assistant (addendum 1134);
+    # CL-647 its budget cut counts the clause notice before the text is said to fit (commit d89358cd)
+    "646": FOLDED_DONE,
+    "647": FOLDED_DONE,
     # F119 (2026-11-10, prod-8a, addendum 1118): CL-594 every session branch has an exit through the one
     # worktree tool (a landed one is cleared, an unlanded one parked, never deleted); CL-605 one gate runs in
     # an estate copy at a snapshot of a session's tree (tools/worktree.py gate; commit b8eacb1c)
