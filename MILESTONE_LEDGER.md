@@ -98516,3 +98516,55 @@ LEFTOVERS:
 - five module-level `import json` left unused by the function-level migration (`account_fee_state`, `forward_lane`, `opportunity_disposition`, `family_coverage`, `presence_seeding`) — LIMIT — removing them edits outside the claimed functions; harmless
 
 FILES. `adaptive_apex/governance/jsonl_rows.py`, `adaptive_apex/governance/store_read_census.py`, `adaptive_apex/health/record_resolvers.py`, the 37 migrated reader files listed in 87bb1072, `scripts/loop_bars.py`, `scripts/mc_cl544_nul_tail_readers.py`, `tests/test_cl544_nul_tail_readers.py`, `research/R-CL544-nul-tail-readers.md`, `artifacts/cl544_nul_tail_readers/mc_cl544_2026-11-11.json`, `artifacts/cl544_nul_tail_readers/mc_cl544_2026-11-11_fresh.json`, `MILESTONE_LEDGER.md` (this addendum). Build commits 0ed2d5ce and 87bb1072.
+
+## Addendum 1157 — F100-VAULT-READERS-UNPINNED: CL-462 FIXED — the vault-readers gate's pytest lists only folders it owns (confcutdir pinned to the repository), and a run that tested nothing exits the ruled harness code instead of reading RED (session A5, 2026-11-11)
+
+Hussain pasted "Take cluster F100-VAULT-READERS-UNPINNED" at A5's terminal. amos-assistant re-handed the cluster from prod-e0, which held no claims, to A5 on tree wt-A5. One open row: CL-462. Research note: `research/R-CL462-collection-boundary.md`.
+
+**THE ROW, NARROWED BY THE RECORD (R4 clause b).** F118's repair e3d0fa7c (CL-562, 2026-11-04) moved the gate's probes beside the repository. Its own message says the repaired gate was "NOT measured to the end". Since then the gate has read TIMEOUT in 75 of 77 recorded runs and RED in the other 2 (`data/governance/gate_verdicts.jsonl`, evidence@51254b3774fb), so its collection was never observed. Read in pytest 9.0.3's source on this machine:
+- With no ini file, confcutdir defaults to rootdir (`_pytest/config/__init__.py:1555-1559`).
+- rootdir is the common ancestor of cwd and every argument.
+- `Session.collect` lists every folder from the confcutdir down (`_pytest/main.py:912-914`).
+- Its prune then lstats each sibling it does not want (`samefile_nofollow`, Windows only, from pytest issues 11895 and 12050).
+
+So the repair moved the listed folder from system temp to the repository's parent, and bounded nothing. A sibling that vanishes there — a `wt-*` worktree, or another run's probe folder — still kills every state.
+
+**THE VAULT'S SUGGESTED REMEDY, OVERTURNED BY MEASUREMENT (R4 clause a).** The row proposes "an explicit rootdir ... or placing the probes inside the export". Neither holds:
+- **Pinning rootdir** gives the probes, which sit outside it, an empty junit classname. `_file_of` would then map them to a test file with an empty name, and P1 could never fire.
+- **Probes inside the repository** would be collected by a peer's `pytest tests/` in the live tree, and the gate would become the vanishing entry in their walk.
+
+So the build pins confcutdir alone. rootdir and the probes' place are unchanged, and every junit key is identical.
+
+**THE BUILD (97dbb742).** In `scripts/mc_f100_vault_readers.py`:
+- `_pytest_cmd` is the one argv for every pytest the gate spawns, both the parallel states and the serial confirmations. It passes `--confcutdir` as the repository.
+- `_read_junit` raises `VoidRun` when a run wrote no junit, carries the nameless session-level case, or has no test case.
+- `main` exits `release_gates.HARNESS_ERROR_RC` (CL-449, ruled: it reads ERROR, which still fails), never a RED about no test.
+- `judge`, I1 to I7 and P1 to P3 are byte-identical.
+
+**What it does that the check does not require:** it bounds the walk whatever the placement, live, worktree or export; the release check exercised only one. It also covers the serial confirmations, and it refuses to judge a void run.
+
+**MEASURED.**
+- Setup: an export of a383aeb7 plus this gate, placed directly under system temp (123,168 entries at the time). The gate's own 24 files and its two probes were collected with `--co`, 5 rounds per arm.
+  - Old argv: 5 of 5 rc 2, "no tests collected, 1 error".
+  - New argv: 5 of 5 collect 576 tests, in 9.5 to 12.0 s against 28.1 to 41.0 s.
+- Sibling search: every other pytest spawner (`scripts/mc_cl378_sealed_suite.py`, `scripts/mc_f139_selector_reach.py`, `tools/known_failures.py`, `tools/release.py`, `adaptive_apex/governance/handoff_check.py`, `adaptive_apex/governance/sealed_suite.py`) passes only arguments inside the repository with cwd at its root. The F100 gate was the only exposure.
+
+**SIMULATED.** `scripts/mc_cl462_collection_boundary.py` uses worlds in which one decoy directory, drawn at random, vanishes mid-collection at one level of the walk. Results:
+- GREEN 5 of 5 on seed 462 (40 worlds) and on fresh seed 20261111 (60 worlds).
+- Beside the repository: the old argv died in 10 of 10 and 11 of 11 worlds; the new in 0 of each.
+- Inside the repository, its tests folder or the gate's own probe folder, both argvs die alike: the residual below.
+
+**PROVED.** `tests/test_mc_f100_harness.py`: 5 collected, 5 passed. The plant fired on HEAD and the 4 twins failed there. With `tests/test_release_gate_budgets.py` and `tests/test_vault_path.py`: 40 collected, 40 passed (35 / 35 before). `scripts/fix_blast.py` from a383aeb7 to the working tree, run day 2026-11-11: 0 moved beyond noise, 0 appeared, 0 vanished, 0 set aside.
+
+**FOLDED.**
+- Vault 4a215ca9: CL-462's Status cell reads FIXED.
+- Repo 18a23105: CL_DISPOSITION "462" FOLDED_DONE and FOLDED_CL_IDS. The ratchet moves 88 to 87 on A9 2879a6c7, MEASURED with `tools/ratchet_pin.py` at vault 4a215ca (left: CL-462; arrived: none).
+- `tests/test_one_register.py` and `tests/test_id_registry.py`: 37 collected, 37 passed.
+
+LEFTOVERS: the gate still cannot finish inside the 900 s gate budget, so it reads TIMEOUT and I1 to I7 stay unread on the repaired gate — that runtime is the open row under F118, not this build's — `CL-562`
+
+LEFTOVERS: a directory vanishing inside the repository itself, its tests folder or the gate's own probe folder still kills collection in both argvs, because pytest's Windows prune lstats every sibling — measured in the boundary gate's worlds, every runner in the estate shares it, and no live-tree top-level or tests folder is removed during a run — `LIMIT — a measured price: upstream pytest behaviour, the walk is now bounded to folders the estate writes itself`
+
+RULINGS: none raised and none self-resolved. No number in a decision path moves. CL-449's HARNESS_ERROR_RC is reused as ruled, and I1 to I7 and P1 to P3 are unchanged.
+
+FILES: scripts/mc_f100_vault_readers.py; scripts/mc_cl462_collection_boundary.py; tests/test_mc_f100_harness.py; research/R-CL462-collection-boundary.md (all 97dbb742); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (18a23105); vault 05-build/open-items.md (4a215ca9); MILESTONE_LEDGER.md (this addendum).
