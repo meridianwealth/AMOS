@@ -1734,6 +1734,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-646": "K00:design",
     # a start text that omitted part of a clause; nothing a store can show
     "CL-647": "K00:prose",
+    # the close's serial list and the lane manifest disagree on one node
+    "CL-648": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

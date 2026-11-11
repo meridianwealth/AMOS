@@ -1820,6 +1820,15 @@ CLUSTERS = (
         tier=3,
         note="Hussain 2026-11-11 'yes' to A6 building it DECLINED PROPOSALS at intake — F118-RELEASE-GATE-CLEARING: F118 clears release gates; this only adds a dated routing note to FIX_DRILL and a start-hook line; F119-S28-RELEASE-FLOW: F119 binds a session to its tree; this tells a bound session how to route asks and load the method; F140-CLOSE-COST: F140 is the close route's cost and isolation; this adds two routing lines a session reads at start, not how a close runs.",
     ),
+    Cluster(
+        key="F155-CLOSE-SERIAL-LANE",
+        mechanism="the close's serial-only re-run reads a node the hermetic lane deselects as a failure",
+        rows=("648",),
+        founded_on=("648",),
+        files=("adaptive_apex/governance/handoff_check.py", "tests/live_state_tests.json"),
+        tier=1,
+        note="found by close F131-20261111T112249Z-38, 2026-11-11 DECLINED PROPOSALS at intake — F106-SEALED-SUITE: the manifest entry is correct; the defect is the close reading a lane-deselected node as a failure; F118-RELEASE-GATE-CLEARING: its session prod-21 was deleted 2026-11-11 and its rows are promotion-gate reds, not the close's T check; F129-TELEGRAM-ACTIVITY-FEED: shares the module only by the close-results page, a different mechanism.",
+    ),
 )
 
 
