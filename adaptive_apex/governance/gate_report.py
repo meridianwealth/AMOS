@@ -1137,6 +1137,25 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # F22 sixth fold (2026-11-11, A2, CL-546/644/659/661): the gate's planted worlds
+    'scripts/mc_f22_sixth_fold.py': {
+        '(root / "data/tester/registry.jsonl").write_text(':
+            "the gate's planted world, under the run's own tempfile.mkdtemp root that run_seed removes in its finally; never a live store, never under artifacts/ (the record goes through write_record)",
+        '(root / "data/tester/t2_status.json").write_text(json.dumps(':
+            "the gate's planted world, under the run's own tempfile.mkdtemp root that run_seed removes in its finally; never a live store, never under artifacts/ (the record goes through write_record)",
+        '(root / "data/tester/t2_status.json").write_text("{not json", encoding="utf-8")':
+            "the gate's planted world, under the run's own tempfile.mkdtemp root that run_seed removes in its finally; never a live store, never under artifacts/ (the record goes through write_record)",
+        '(decoy / "d.py").write_text("d = 1\\n")':
+            "the gate's planted world, under the run's own tempfile.mkdtemp root that run_seed removes in its finally; never a live store, never under artifacts/ (the record goes through write_record)",
+        '(repo / nm).write_text(f"{nm} = 0\\n")':
+            "the gate's planted world, under the run's own tempfile.mkdtemp root that run_seed removes in its finally; never a live store, never under artifacts/ (the record goes through write_record)",
+        '(repo / nm).write_text(f"{nm} = 1\\n")':
+            "the gate's planted world, under the run's own tempfile.mkdtemp root that run_seed removes in its finally; never a live store, never under artifacts/ (the record goes through write_record)",
+        'with open(f, "w", encoding="utf-8", newline="") as fh:':
+            "the gate's planted world, under the run's own tempfile.mkdtemp root that run_seed removes in its finally; never a live store, never under artifacts/ (the record goes through write_record)",
+        'with open(f, "rb+") as fh:':
+            "A659 truncates its planted store back to its first size between the fold's and the pre-fold's run, in the run's own mkdtemp root; never a live store",
+    },
     'scripts/mc_f129_activity_feed.py': {
         'DR.write_text(p, text)':
             "the gate's planted estate, under the tempfile.mkdtemp root `run` removes in its finally; never a live store, never under artifacts/ (the record goes through write_record)",

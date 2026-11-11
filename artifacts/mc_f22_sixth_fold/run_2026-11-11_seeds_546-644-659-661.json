@@ -1,0 +1,368 @@
+{
+ "verdict": "GREEN",
+ "invariant_fails": {
+  "I1": 0,
+  "I2": 0,
+  "I3": 0,
+  "I4": 0,
+  "I5": 0,
+  "I6": 0
+ },
+ "seeds": [
+  546,
+  644,
+  659,
+  661
+ ],
+ "tally": {
+  "546": {
+   "A546": {
+    "worlds": 24,
+    "fold_green": 24,
+    "pre_red": 17,
+    "planted": 17
+   },
+   "A644": {
+    "worlds": 24,
+    "fold_green": 24,
+    "pre_red": 22,
+    "planted": 22
+   },
+   "A659": {
+    "worlds": 6,
+    "fold_green": 6,
+    "pre_red": 6,
+    "planted": 6
+   },
+   "A661": {
+    "worlds": 24,
+    "fold_green": 24,
+    "pre_red": 24,
+    "planted": 24
+   }
+  },
+  "644": {
+   "A546": {
+    "worlds": 24,
+    "fold_green": 24,
+    "pre_red": 19,
+    "planted": 19
+   },
+   "A644": {
+    "worlds": 24,
+    "fold_green": 24,
+    "pre_red": 23,
+    "planted": 23
+   },
+   "A659": {
+    "worlds": 6,
+    "fold_green": 6,
+    "pre_red": 6,
+    "planted": 6
+   },
+   "A661": {
+    "worlds": 24,
+    "fold_green": 24,
+    "pre_red": 24,
+    "planted": 24
+   }
+  },
+  "659": {
+   "A546": {
+    "worlds": 24,
+    "fold_green": 24,
+    "pre_red": 21,
+    "planted": 21
+   },
+   "A644": {
+    "worlds": 24,
+    "fold_green": 24,
+    "pre_red": 23,
+    "planted": 23
+   },
+   "A659": {
+    "worlds": 6,
+    "fold_green": 6,
+    "pre_red": 6,
+    "planted": 6
+   },
+   "A661": {
+    "worlds": 24,
+    "fold_green": 24,
+    "pre_red": 24,
+    "planted": 24
+   }
+  },
+  "661": {
+   "A546": {
+    "worlds": 24,
+    "fold_green": 24,
+    "pre_red": 20,
+    "planted": 20
+   },
+   "A644": {
+    "worlds": 24,
+    "fold_green": 24,
+    "pre_red": 19,
+    "planted": 19
+   },
+   "A659": {
+    "worlds": 6,
+    "fold_green": 6,
+    "pre_red": 6,
+    "planted": 6
+   },
+   "A661": {
+    "worlds": 24,
+    "fold_green": 24,
+    "pre_red": 24,
+    "planted": 24
+   }
+  }
+ },
+ "r24": {
+  "red": [
+   "A546 pre-fold: an absent paper registry or T2 status reads as the count 0",
+   "A644 pre-fold: an injected git fault reads UNMEASURED with no cause, and an inherited GIT_DIR names a decoy repository's HEAD",
+   "A659 pre-fold: the freeze holds each store whole, plus a decoded copy per text open",
+   "A661 pre-fold: the driver leaves its loop scratch in the temp folder"
+  ],
+  "green": [
+   "A546 twin: present records, the empty registry a true 0",
+   "A644 twin: healthy repositories read their true verdict",
+   "A659 twin: LF stores read their first state through the freeze",
+   "A661 fold: no scratch left and the module restored, the run raising or not"
+  ],
+  "same_path": "each world runs the same module function twice, once from this tree and once from commit cfd9aad6's copy of the same file; the plant worlds differ from their twins only by the row's fault (an absent record, a git fault or decoy, a large store, a run's scratch)",
+  "seeds": {
+   "fixed": [
+    546,
+    644,
+    659,
+    661
+   ],
+   "fresh": "--seed N (the gate's run takes the run day's integer)"
+  }
+ },
+ "pre_fold": "cfd9aad6",
+ "a659_peaks": [
+  {
+   "mb": 37.0,
+   "eol": "LF",
+   "fold_peak_over_size": 0.064,
+   "pre_peak_over_size": 6.0
+  },
+  {
+   "mb": 37.0,
+   "eol": "CRLF",
+   "fold_peak_over_size": 0.064,
+   "pre_peak_over_size": 6.0
+  },
+  {
+   "mb": 38.0,
+   "eol": "CRLF",
+   "fold_peak_over_size": 0.062,
+   "pre_peak_over_size": 6.0
+  },
+  {
+   "mb": 19.0,
+   "eol": "CRLF",
+   "fold_peak_over_size": 0.124,
+   "pre_peak_over_size": 1.007
+  },
+  {
+   "mb": 33.0,
+   "eol": "CRLF",
+   "fold_peak_over_size": 0.072,
+   "pre_peak_over_size": 6.0
+  },
+  {
+   "mb": 7.0,
+   "eol": "LF",
+   "fold_peak_over_size": 0.338,
+   "pre_peak_over_size": 6.001
+  },
+  {
+   "mb": 15.0,
+   "eol": "CRLF",
+   "fold_peak_over_size": 0.158,
+   "pre_peak_over_size": 6.001
+  },
+  {
+   "mb": 37.0,
+   "eol": "CRLF",
+   "fold_peak_over_size": 0.064,
+   "pre_peak_over_size": 6.0
+  },
+  {
+   "mb": 26.0,
+   "eol": "LF",
+   "fold_peak_over_size": 0.091,
+   "pre_peak_over_size": 1.005
+  },
+  {
+   "mb": 5.0,
+   "eol": "CRLF",
+   "fold_peak_over_size": 0.473,
+   "pre_peak_over_size": 1.03
+  },
+  {
+   "mb": 19.0,
+   "eol": "LF",
+   "fold_peak_over_size": 0.124,
+   "pre_peak_over_size": 1.008
+  },
+  {
+   "mb": 15.0,
+   "eol": "LF",
+   "fold_peak_over_size": 0.158,
+   "pre_peak_over_size": 6.001
+  },
+  {
+   "mb": 32.0,
+   "eol": "CRLF",
+   "fold_peak_over_size": 0.074,
+   "pre_peak_over_size": 6.0
+  },
+  {
+   "mb": 40.0,
+   "eol": "CRLF",
+   "fold_peak_over_size": 0.059,
+   "pre_peak_over_size": 6.0
+  },
+  {
+   "mb": 14.0,
+   "eol": "CRLF",
+   "fold_peak_over_size": 0.169,
+   "pre_peak_over_size": 1.01
+  },
+  {
+   "mb": 36.0,
+   "eol": "CRLF",
+   "fold_peak_over_size": 0.066,
+   "pre_peak_over_size": 6.0
+  },
+  {
+   "mb": 18.0,
+   "eol": "CRLF",
+   "fold_peak_over_size": 0.131,
+   "pre_peak_over_size": 6.001
+  },
+  {
+   "mb": 14.0,
+   "eol": "LF",
+   "fold_peak_over_size": 0.169,
+   "pre_peak_over_size": 1.01
+  },
+  {
+   "mb": 12.0,
+   "eol": "LF",
+   "fold_peak_over_size": 0.197,
+   "pre_peak_over_size": 1.013
+  },
+  {
+   "mb": 24.0,
+   "eol": "LF",
+   "fold_peak_over_size": 0.099,
+   "pre_peak_over_size": 6.001
+  },
+  {
+   "mb": 9.0,
+   "eol": "CRLF",
+   "fold_peak_over_size": 0.263,
+   "pre_peak_over_size": 6.001
+  },
+  {
+   "mb": 21.0,
+   "eol": "LF",
+   "fold_peak_over_size": 0.113,
+   "pre_peak_over_size": 1.007
+  },
+  {
+   "mb": 31.0,
+   "eol": "LF",
+   "fold_peak_over_size": 0.076,
+   "pre_peak_over_size": 6.0
+  },
+  {
+   "mb": 26.0,
+   "eol": "CRLF",
+   "fold_peak_over_size": 0.091,
+   "pre_peak_over_size": 6.0
+  }
+ ],
+ "a644_modes": [
+  {
+   "mode": "cannot-start",
+   "fold_ok": true,
+   "pre_ok": false,
+   "pre_reason": "git could not compare a937c7f..62a272b for ['f1.py:4']"
+  },
+  {
+   "mode": "decoy",
+   "fold_ok": true,
+   "pre_ok": false,
+   "pre_reason": "git could not compare bf75586..52a39c9 for ['f0.py:3']"
+  },
+  {
+   "mode": "git-error",
+   "fold_ok": true,
+   "pre_ok": false,
+   "pre_reason": "git could not answer for HEAD: "
+  },
+  {
+   "mode": "cannot-start",
+   "fold_ok": true,
+   "pre_ok": false,
+   "pre_reason": "git could not compare 4910711..80aef7c for ['f0.py:5', 'f1.py:2']"
+  },
+  {
+   "mode": "cannot-start",
+   "fold_ok": true,
+   "pre_ok": false,
+   "pre_reason": "git could not compare 961587a..46db38b for ['f1.py:7', 'f0.py:1', 'f3.py:3']"
+  },
+  {
+   "mode": "timeout",
+   "fold_ok": true,
+   "pre_ok": false,
+   "pre_reason": "git could not answer for HEAD: "
+  },
+  {
+   "mode": "timeout",
+   "fold_ok": true,
+   "pre_ok": false,
+   "pre_reason": "git could not compare 091ea75..6fa4227 for ['f2.py:4']"
+  },
+  {
+   "mode": "timeout",
+   "fold_ok": true,
+   "pre_ok": false,
+   "pre_reason": "git could not answer for HEAD: "
+  },
+  {
+   "mode": "healthy",
+   "fold_ok": true,
+   "pre_ok": true,
+   "pre_reason": "a named file changed between 21142ff and 22de8e4"
+  },
+  {
+   "mode": "git-error",
+   "fold_ok": true,
+   "pre_ok": false,
+   "pre_reason": "git could not answer for HEAD: "
+  },
+  {
+   "mode": "cannot-start",
+   "fold_ok": true,
+   "pre_ok": false,
+   "pre_reason": "git could not compare fd7f9d7..a41977b for ['f2.py:6', 'f1.py:7', 'f0.py:9']"
+  },
+  {
+   "mode": "git-error",
+   "fold_ok": true,
+   "pre_ok": false,
+   "pre_reason": "git could not answer for HEAD: "
+  }
+ ]
+}

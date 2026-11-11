@@ -11,7 +11,8 @@ from pathlib import Path
 from adaptive_apex.governance import git_env
 from adaptive_apex.health.ledger import CheckReceipt
 from adaptive_apex.health.order_freshness import (files_changed_since, freshness_of,
-                                                  head_commit, mechanical_receipt_keeps)
+                                                  head_commit, head_reading,
+                                                  mechanical_receipt_keeps)
 from adaptive_apex.health.receipt_findings import mechanical_findings
 from adaptive_apex.health.work_orders import WIP_CAP, WorkOrder, WorkOrderQueue
 
@@ -36,12 +37,16 @@ def _repo(tmp_path: Path) -> Path:
 
 def test_a_locator_whose_files_did_not_move_is_fresh_and_one_whose_file_moved_is_stale(tmp_path):
     repo = _repo(tmp_path)
-    old = head_commit(str(repo))
+    # CL-644 (F22, 2026-11-11): when git cannot answer, the red says WHY (the
+    # machine could not start a process, or git timed out), so a red caused by
+    # the machine never reads as a wrong freshness verdict.
+    old, why = head_reading(str(repo))
+    assert old, why
     (repo / "a.py").write_text("x = 2\n")
     _git(repo, "add", "a.py")
     _git(repo, "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "-m", "two")
-    head = head_commit(str(repo))
-    assert head and head != old
+    head, why = head_reading(str(repo))
+    assert head and head != old, why
     assert files_changed_since(old, ["a.py:1"], str(repo)) is True
     assert files_changed_since(old, ["b.py:3"], str(repo)) is False
     assert freshness_of(old, ["a.py:1"], head, str(repo))[0] == "STALE"

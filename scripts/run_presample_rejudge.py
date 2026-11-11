@@ -106,26 +106,60 @@ def _shim_gate(lb):
     lb._cg = shim
 
 
+_UNSET = object()
+
+
 def run(as_of: str, *, limit: int = 0, targets=None, pool=None, passes=None,
         failures=None, state_dir=None, progress=None, universe=None,
         lb=None) -> list:
     """Judge each runnable target once. Every keyword exists so the gate and
     the tests drive the SAME path against scratch stores; production passes
-    none of them."""
+    none of them.
+
+    CL-661 (F22, 2026-11-11): the loop's scratch is the RUN's. It is made
+    under the temp folder for the run and removed when the run ends, however
+    it ends, and the loop module's rebinding (its paths, POOL, mark and the
+    station-1 shim) is undone, so a run leaves the module and the temp folder
+    as it found them. Before, every call (the test, the gate, a production
+    run) left one ``f70_presample_*`` folder behind: 542 were counted on
+    2026-11-11 and nothing read or removed them."""
     if lb is None:
         import loop_background as lb
+    from adaptive_apex.research.loop_sandbox import redirect_loop_paths
+    # the module's own bindings, as objects (the redirect's record holds
+    # strings, and a Path must come back a Path)
+    bound = dict(vars(lb))
+    saved = {name: getattr(lb, name, _UNSET) for name in ("POOL", "mark", "_cg")}
+    with tempfile.TemporaryDirectory(prefix="f70_presample_",
+                                     ignore_cleanup_errors=True) as scratch:
+        moved = redirect_loop_paths(lb, pathlib.Path(scratch))
+        try:
+            return _run(as_of, lb, limit=limit, targets=targets, pool=pool,
+                        passes=passes, failures=failures, state_dir=state_dir,
+                        progress=progress, universe=universe)
+        finally:
+            for name in moved:
+                setattr(lb, name, bound[name])
+            for name, value in saved.items():
+                if value is _UNSET:
+                    if hasattr(lb, name):
+                        delattr(lb, name)
+                else:
+                    setattr(lb, name, value)
+
+
+def _run(as_of, lb, *, limit, targets, pool, passes, failures, state_dir,
+         progress, universe) -> list:
+    """The body of `run`, inside the run's own scratch."""
     from adaptive_apex.governance.locked_append import append_line
     from adaptive_apex.research import cell_cost as ccm
     from adaptive_apex.research import required_depth as rd
-    from adaptive_apex.research.loop_sandbox import redirect_loop_paths
     from adaptive_apex.research.trial_registry import read as read_pool
 
     live_pool = str(pool or lb.POOL)
     live_passes = pathlib.Path(passes or REPO / pr.PASSES)
     live_failures = pathlib.Path(failures or REPO / pr.FAILURES)
     needs_dir = pathlib.Path(state_dir or REPO / "data" / "loop_state")
-    scratch = pathlib.Path(tempfile.mkdtemp(prefix="f70_presample_"))
-    redirect_loop_paths(lb, scratch)
     lb.POOL = live_pool                            # COUNTED: the live pool
     lb.mark = lambda *a, **k: None
     _shim_gate(lb)

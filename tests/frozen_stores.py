@@ -34,6 +34,20 @@ bound before the patch). The context manager yields a `Freeze` whose
 empty on a real `build_l`. The tripwire cannot see a stat a C extension makes
 — no audit event exists for stat (PEP 578's own list) — and says so.
 
+HOW IT HOLDS A STORE (CL-659, F22, 2026-11-11). ~~Every store it served was
+held WHOLE in memory, and every text open returned a fresh decoded copy.~~
+That made a 40 MB store cost 240 MB of Python memory over three opens
+(measured, `tests/test_f22_sixth_fold.py`), and under the machine's commit
+charge the determinism check failed with MemoryError: a red that was memory,
+not determinism (session A5, 9 of 48 runs). And a text read through it kept
+the bytes' CRLF, where the unfrozen read translates newlines. Now the first
+read of a store COPIES it, in fixed-size chunks through the real `open`, into
+a snapshot folder the freeze owns, and every read is served by a real file
+object opened on that snapshot with the caller's own arguments. The freeze's
+footprint is one chunk, the reader's own reads are what they would be
+unfrozen, and the folder is removed when the freeze ends (`Freeze.snapshot_dir`
+names it while it lasts).
+
 WHAT IT DOES NOT DO. It does not freeze the clock (the tests thread `now` in
 themselves), it does not touch writes, and it does not apply outside `data/`:
 code, tests and the charter are read normally.
@@ -44,11 +58,15 @@ import builtins
 import contextlib
 import io
 import os
+import shutil
 import sys
+import tempfile
 import threading
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(REPO, "data") + os.sep
+#: The copy chunk (CL-659): the most of a store the freeze holds at once.
+CHUNK = 1 << 20
 
 _TL = threading.local()            # set while the freeze itself does real I/O
 _TRIP = {"armed": None}            # the active Freeze, or None
@@ -71,8 +89,9 @@ class Freeze:
     """What one freeze saw: `bypassed` holds (event, path) for every data/
     read the freeze did not serve."""
 
-    def __init__(self):
+    def __init__(self, snapshot_dir=None):
         self.bypassed = []
+        self.snapshot_dir = snapshot_dir
 
 
 def _trip(event, args):
@@ -126,29 +145,37 @@ def frozen_stores():
             "exists": os.path.exists, "isfile": os.path.isfile,
             "isdir": os.path.isdir, "lexists": os.path.lexists,
             "mtime": os.path.getmtime, "size": os.path.getsize}
-    blobs, stats, answers, listings, entries = {}, {}, {}, {}, {}
-    fz = Freeze()
+    snaps, stats, answers, listings, entries = {}, {}, {}, {}, {}
+    with _real():
+        snapdir = tempfile.mkdtemp(prefix="frozen_stores_")
+    fz = Freeze(snapdir)
 
-    def _blob(path):
+    def _snapshot(path):
+        """The path of this store's copy as of its first read (CL-659)."""
         key = _key(path)
-        if key not in blobs:
-            with _real(), real["open"](key, "rb") as fh:
-                blobs[key] = fh.read()
-        return blobs[key]
+        if key not in snaps:
+            dest = os.path.join(snapdir, f"{len(snaps)}.store")
+            with _real(), real["open"](key, "rb") as src, real["open"](dest, "wb") as out:
+                while True:
+                    chunk = src.read(CHUNK)
+                    if not chunk:
+                        break
+                    out.write(chunk)
+            snaps[key] = dest
+        return snaps[key]
 
     def fake_open(file, mode="r", *args, **kwargs):
         if (not isinstance(file, int) and _is_store(file) and "r" in mode
                 and not any(c in mode for c in "+wax")):
             try:
-                data = _blob(file)
+                snap = _snapshot(file)
             except OSError:
                 with _real():
                     return real["open"](file, mode, *args, **kwargs)
-            if "b" in mode:
-                return io.BytesIO(data)
-            enc = kwargs.get("encoding") or (args[1] if len(args) > 1 else None) or "utf-8"
-            errs = kwargs.get("errors") or "strict"
-            return io.StringIO(data.decode(enc, errs))
+            if "b" not in mode and "encoding" not in kwargs and len(args) < 2:
+                kwargs["encoding"] = "utf-8"       # the freeze's own default, unchanged
+            with _real():
+                return real["open"](snap, mode, *args, **kwargs)
         return real["open"](file, mode, *args, **kwargs)
 
     def _frozen(store, fn, path, *a, **k):
@@ -192,7 +219,10 @@ def frozen_stores():
         return fake_stat(path).st_mtime if _is_store(path) else real["mtime"](path)
 
     def fake_size(path):
-        return len(_blob(path)) if _is_store(path) else real["size"](path)
+        if not _is_store(path):
+            return real["size"](path)
+        with _real():
+            return real["size"](_snapshot(path))
 
     if not _HOOKED[0]:
         sys.addaudithook(_trip)          # irremovable (PEP 578): armed by state
@@ -215,3 +245,6 @@ def frozen_stores():
         _TRIP["armed"] = None
         for mod, name, fn in saved:
             setattr(mod, name, fn)
+        # a reader that left its handle open keeps one copy until it closes;
+        # the rest of the folder still goes (tempfile's own best-effort rule)
+        shutil.rmtree(snapdir, ignore_errors=True)

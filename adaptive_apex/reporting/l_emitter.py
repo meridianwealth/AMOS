@@ -1460,15 +1460,26 @@ def _trials(root: str) -> Optional[dict]:
 
 
 def _tiers(root: str) -> dict:
-    reg = _count_lines(os.path.join(root, "data/tester/registry.jsonl")) or 0
-    t2 = _read_json(os.path.join(root, "data/tester/t2_status.json")) or {}
-    states = [s.get("state") for s in (t2.get("status") or {}).values()]
-    holding = sum(1 for s in states if s == "HOLDING_AT_T1")
-    promoted = sum(1 for s in states
-                   if s in ("PROMOTED", "LIVE", "RAMPING"))
+    # CL-546 (F22, 2026-11-11): an ABSENT record is never the count 0.
+    # `_count_lines` and `_read_json` return None for exactly that, and the
+    # `or 0` / `or {}` here turned a missing paper registry, or a missing T2
+    # status, into "admitted 0" / "holding at T1 0" on the page. Each figure
+    # now reads from its own record or says the record is absent, by name.
+    reg_path, t2_path = "data/tester/registry.jsonl", "data/tester/t2_status.json"
+    reg = _count_lines(os.path.join(root, reg_path))
+    t2 = _read_json(os.path.join(root, t2_path))
+    status = t2.get("status") if isinstance(t2, dict) else None
+    if isinstance(status, dict):
+        states = [s.get("state") for s in status.values() if isinstance(s, dict)]
+        holding = str(sum(1 for s in states if s == "HOLDING_AT_T1"))
+        promoted = str(sum(1 for s in states
+                           if s in ("PROMOTED", "LIVE", "RAMPING")))
+    else:
+        holding = promoted = f"ABSENT (no readable {t2_path})"
+    admitted = str(reg) if reg is not None else f"ABSENT (no {reg_path})"
     return {"split": "stations T0 parity -> T1 paper -> T2 gate (the "
                      "ruled tester ladder)",
-            "survival": f"admitted {reg} · holding at T1 {holding} · "
+            "survival": f"admitted {admitted} · holding at T1 {holding} · "
                         f"promoted past T2 {promoted}",
             "next": "n>=30 fill floor (T-R3) gates promotion — weeks of "
                     "paper accrual remain"}

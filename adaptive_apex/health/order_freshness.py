@@ -52,36 +52,68 @@ from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 NO_LOCATOR = ("full-assurance", "MIXED")
 
 
+def _git(args, repo_root: str, timeout: int):
+    """(completed process | None, why). CL-644 (F22, 2026-11-11): the reason
+    git could not answer is KEPT. Before, an OSError (a process the machine
+    could not start), a timeout or a non-zero exit all became a bare None,
+    so a red caused by the machine read as a wrong freshness verdict. And the
+    call runs in `git_env.scrubbed()`, the estate's one git environment
+    (CL-358): an inherited GIT_DIR overrides `cwd` and named another
+    repository's HEAD."""
+    from adaptive_apex.governance import git_env
+    try:
+        out = subprocess.run(["git", *args], cwd=repo_root, capture_output=True,
+                             text=True, timeout=timeout, env=git_env.scrubbed())
+    except subprocess.TimeoutExpired:
+        return None, f"git {args[0]} timed out after {timeout} s"
+    except OSError as exc:
+        return None, f"git {args[0]} could not start: {exc}"
+    return out, ""
+
+
+def _git_said(out) -> str:
+    tail = (out.stderr or "").strip().splitlines()
+    return f"exit {out.returncode}" + (f": {tail[-1][:200]}" if tail else "")
+
+
+def head_reading(repo_root: str = ".") -> Tuple[Optional[str], str]:
+    """(short HEAD, "") or (None, the reason git could not answer)."""
+    out, why = _git(["rev-parse", "--short", "HEAD"], repo_root, 20)
+    if out is None:
+        return None, why
+    if out.returncode != 0:
+        return None, f"git rev-parse {_git_said(out)}"
+    head = out.stdout.strip()
+    return (head, "") if head else (None, "git rev-parse printed nothing")
+
+
 def head_commit(repo_root: str = ".") -> Optional[str]:
     """The repo's short HEAD, or None when git cannot answer (then nothing
     is blocked and the receipt says freshness was unmeasured)."""
-    try:
-        out = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=repo_root,
-                             capture_output=True, text=True, timeout=20)
-    except (OSError, subprocess.TimeoutExpired):
-        return None
-    if out.returncode != 0:
-        return None
-    return out.stdout.strip() or None
+    return head_reading(repo_root)[0]
+
+
+def files_changed_reading(commit: str, files: Sequence[str], repo_root: str = ".",
+                          ) -> Tuple[Optional[bool], str]:
+    """(True/False, "") when git compared, or (None, the reason it could not)."""
+    paths = sorted({f.split(":")[0] for f in files if f})
+    if not paths:
+        return None, "the locator names no file"
+    out, why = _git(["diff", "--quiet", commit, "HEAD", "--", *paths], repo_root, 30)
+    if out is None:
+        return None, why
+    if out.returncode == 0:
+        return False, ""
+    if out.returncode == 1:
+        return True, ""
+    return None, f"git diff {_git_said(out)}"          # bad revision or other git error
 
 
 def files_changed_since(commit: str, files: Sequence[str], repo_root: str = ".",
                         ) -> Optional[bool]:
     """True when any named file changed between ``commit`` and HEAD; False
     when none did; None when git cannot say (unknown commit)."""
-    paths = sorted({f.split(":")[0] for f in files if f})
-    if not paths:
-        return None
-    try:
-        out = subprocess.run(["git", "diff", "--quiet", commit, "HEAD", "--", *paths],
-                             cwd=repo_root, capture_output=True, text=True, timeout=30)
-    except (OSError, subprocess.TimeoutExpired):
-        return None
-    if out.returncode == 0:
-        return False
-    if out.returncode == 1:
-        return True
-    return None          # bad revision or other git error
+    return files_changed_reading(commit, files, repo_root)[0]
 
 
 def freshness_of(locator_commit: str, files: Sequence[str], head: Optional[str],
@@ -93,9 +125,10 @@ def freshness_of(locator_commit: str, files: Sequence[str], head: Optional[str],
         return "UNMEASURED", "git could not answer for HEAD"
     if locator_commit == head:
         return "FRESH", f"generated at HEAD {head}"
-    changed = files_changed_since(locator_commit, files, repo_root)
+    changed, why = files_changed_reading(locator_commit, files, repo_root)
     if changed is None:
-        return "UNMEASURED", f"git could not compare {locator_commit}..{head} for {list(files)[:3]}"
+        return "UNMEASURED", (f"git could not compare {locator_commit}..{head} for "
+                              f"{list(files)[:3]}: {why}")
     if changed:
         return "STALE", f"a named file changed between {locator_commit} and {head}"
     return "FRESH", f"no named file changed between {locator_commit} and {head}"
