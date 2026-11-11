@@ -1758,6 +1758,8 @@ FAULT_CLASS: Dict[str, str] = {
     # 28.F(iii) detections the routes could now refuse, awaiting a ruled
     # amendment
     "CL-656": "K09",
+    # the door's number and lock are per worktree, not shared
+    "CL-657": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
