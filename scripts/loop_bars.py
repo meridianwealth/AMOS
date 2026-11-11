@@ -254,6 +254,11 @@ def one_pass(root: Path, now: _dt.datetime, fetch, clock, sleep, *,
     reg = root.joinpath(*REGISTRY)
     rows = [json.loads(l) for l in reg.read_text(encoding="utf-8").splitlines()
             if l.strip()] if reg.exists() else []
+    # F03 (CL-40's ruling, addendum 665, "void them"): a ruled-void strategy is
+    # out of the forward book, here as in `scripts/t1_paper_run.py`
+    from adaptive_apex.testing.forward_holds import voided as _voided
+    _void = _voided(str(root))
+    rows = [r for r in rows if r.get("strategy_id") not in _void]
     by_id = {str(r.get("strategy_id")): r for r in rows}
     holders, skipped = holders_from(rows)
     state_p = root.joinpath(*STATE)

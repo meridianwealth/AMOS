@@ -150,3 +150,13 @@ def test_plant_a_passed_preflight_reaches_the_sender_with_t2s_pilot_notional():
                   send=lambda p: sent.append(p) or [{"state": "FILLED"}])
     assert len(sent) == 1 and sent[0][0][1] == 25.0
     assert state["position"] == {"S-X|BTC-USD.CC": 1}
+
+
+def test_plant_a_ruled_void_sub_day_strategy_gets_no_decision(tmp_path, monkeypatch):
+    (tmp_path / "data" / "tester").mkdir(parents=True)
+    (tmp_path / "data" / "tester" / "registry.jsonl").write_text(json.dumps(_row("S-V")) + "\n")
+    import adaptive_apex.testing.forward_holds as fh
+    monkeypatch.setattr(fh, "voided", lambda root: {"S-V"})
+    clk = _Clock(CLOSE)
+    res = lb.one_pass(tmp_path, clk(), lambda u, p: {}, clk, clk.sleep)
+    assert res["holders"] == 0
