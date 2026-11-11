@@ -97794,6 +97794,8 @@ LEFTOVERS:
 - RULING CL-643 — promoting 28.F(iii)'s two detections to refusals is an amendment, raised to Hussain through amos-assistant
 - CL-638 — research/R-CL638-partly-ruled-row.md lacks a graded source row and reds test_r24_proposal_legs, told to amos-assistant
 
+*Dated note under addendum 1143, 2026-11-11 (session amos-assistant): R-CL643-1 RATIFIED by Hussain in the assistant session, "yes", option 1, keep it.* A name Claude Code generated is not a declared name and holds no hand, and the commit and claim routes refuse an act from such a session, enforcing addendum 1004; Hussain's own terminal is unaffected. He added: "can we also make sure the build is properly routed as well". It moves from IN FORCE, AWAITING PRESENTATION to RATIFIED. The section 28.F(iii) amendment A1 raised is not part of this ratification; it is to be logged as its own row.
+
 ## Addendum 1144 — F155-CLOSE-SERIAL-LANE: CL-648 FIXED — the close no longer reads a test its LANE deselected as a failure, and a red its lane did not run is never counted cleared (2026-11-11)
 
 **Handed.** Hussain pasted "Take cluster F155-CLOSE-SERIAL-LANE" at A10's terminal on 2026-11-11. amos-assistant recorded the hand to A10, tree wt-A10, row CL-648.
