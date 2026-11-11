@@ -2233,6 +2233,13 @@ CL_DISPOSITION: dict = {
     # near-miss differs in its first digit whatever that digit is (5621ae8)
     "406": "CR-ADOPT-AUTHORITY",
     "407": "CR-ADOPT-AUTHORITY",
+    # F109 (2026-11-11, A4, addendum 1160): CL-463 FIXED - the gate's REAL arm judges the ledger its negatives
+    # were hand-read on, LISTS what moved since and never scores it, reads UNMEASURED on a pin it cannot show,
+    # and reads the live adopt history through live_root (39491a58; vault c64c0e3d)
+    "463": "CR-ADOPT-AUTHORITY",
+    # F109 (2026-11-11, A4, addendum 1160): CL-665 FIXED inside the CL-463 diff (the leftovers rule) - the
+    # gate's REAL arm reads the live adopt history through live_root, so a worktree reads the live tree's (39491a58)
+    "665": "CR-ADOPT-AUTHORITY",
     # F14 (2026-10-28, prod-8a): CL-410 FIXED - a daily file's clock is read per
     # quarter against its own intraday at the ruled close, and `align` relabels
     # confirmed offsets and returns what it holds (adaptive_apex/series/series_clock.py)

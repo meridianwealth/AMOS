@@ -1108,8 +1108,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "c3761873c927cb5137fae26dfbded8a7aaa047c2"~~   # its pin, struck 2026-11-11 by the F100 / CL-462 fold below
 #: ~~UNFOLDED_CL_BASELINE = 87   # 2026-11-11 by the F100 / CL-462 fold (A5, ledger addendum 1157; left since the pin: CL-462; arrived: none) MEASURED with tools/ratchet_pin.py at vault 4a215ca~~   # struck 2026-11-11 by the F142 / CL-622 + CL-662 fold below
 #: ~~UNFOLDED_CL_VAULT = "4a215ca9ab1f6dfe214b7f888f39e99864d35c18"~~   # its pin, struck 2026-11-11 by the F142 / CL-622 + CL-662 fold below
-UNFOLDED_CL_BASELINE = 87   # 2026-11-11 by the F142 / CL-622 + CL-662 fold (A3, ledger addendum 1158; left since the pin: CL-622, CL-662; arrived: CL-662, CL-663) MEASURED with tools/ratchet_pin.py at vault d018edf
-UNFOLDED_CL_VAULT = "d018edf4b87c9b2c28cc9fa76ffc7c85f7a233bc"
+#: ~~UNFOLDED_CL_BASELINE = 87~~   # 2026-11-11 by the F142 / CL-622 + CL-662 fold (A3, ledger addendum 1158; left since the pin: CL-622, CL-662; arrived: CL-662, CL-663) MEASURED with tools/ratchet_pin.py at vault d018edf
+#: ~~UNFOLDED_CL_VAULT = "d018edf4b87c9b2c28cc9fa76ffc7c85f7a233bc"~~   # its pin, struck 2026-11-11 by the F109 / CL-463 fold below
+UNFOLDED_CL_BASELINE = 87   # 2026-11-11 by the F109 / CL-463 + CL-665 fold (A4, ledger addendum 1160; left since the pin: CL-463, CL-665; arrived: CL-664, CL-665) MEASURED with tools/ratchet_pin.py at vault d29bbc3
+UNFOLDED_CL_VAULT = "d29bbc38ba35e20bb02809210fba3a117e28f16c"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2157,6 +2159,8 @@ FOLDED_CL_IDS = frozenset({
     "487",    # F14 DONE (no register row) - which bar a daily OHLC row describes is read per quarter, and the range estimators read the rebuilt bars (prod-e0, addendum 1049)
     "406",    # L85 CR-ADOPT-AUTHORITY - the adopt authority reads negation through the clause reader alone; its own _NEG guard is gone (F109, prod-c5, 5621ae8)
     "407",    # L85 CR-ADOPT-AUTHORITY - the commit-prefix test's near-miss differs from the commit in its first digit whatever that digit is (F109, prod-c5, 5621ae8)
+    "463",    # L85 CR-ADOPT-AUTHORITY - the adopt gate's REAL arm judges its pinned ledger, lists what moved since, and reads the live history through live_root (F109, A4, addendum 1160)
+    "665",    # L85 CR-ADOPT-AUTHORITY - the adopt gate's REAL arm reads the live adopt history through live_root, not its own tree (F109, A4, addendum 1160)
     "410",    # L88 CR-SERIES-CLOCK - a daily file's clock is read per quarter at the ruled close, and align relabels confirmed offsets (F14, prod-8a)
     "415",    # L53 CR-DATA-GATE - a symbol's daily and 1h files read per quarter as one instrument or two (F03, prod-c5)
     "405",    # L89 CR-RECEIPT-CHAIN-WATCH - the chain's next append read by its own decision; a P1 while it would refuse (F116, prod-7a, 2026-10-28)

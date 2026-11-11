@@ -1426,7 +1426,7 @@ CLUSTERS = (
     Cluster(
         key="F109-ADOPT-AUTHORITY",
         mechanism="who may adopt is agreed, not enforced: --by is free text, the gate verdict is read from a mutable stamp in the release folder, and --interim bypasses it",
-        rows=("367", "406", "407", "463"),
+        rows=("367", "406", "407", "463", "665"),
         founded_on=("367",),
         files=("tools/release.py",),
         tier=2,

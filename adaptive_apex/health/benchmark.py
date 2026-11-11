@@ -1777,6 +1777,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a harness leaves its scratch folder behind (plant: a gate run that
     # leaves a prefixed folder in a fenced temp root)
     "CL-664": "K05",
+    # the F109 gate read live release state from its own tree, not the live
+    # root
+    "CL-665": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
