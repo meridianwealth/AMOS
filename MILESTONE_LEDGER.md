@@ -97536,3 +97536,39 @@ LEFTOVERS: the managed-settings fold is prepared and not installed — `LIMIT �
 RULINGS: none raised. R-CL620-1 and R-CL621-1 are RATIFIED (notes under addendum 1123). R-CL620-2 is break-tested (note under addendum 1123) and amos-assistant presents it next; it reads IN FORCE, AWAITING PRESENTATION.
 
 FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/id_registry.py; tests/test_one_register.py; .claude/settings.json (4130af0e); vault 83ccdca (05-build/open-items.md, CL-624).
+
+## Addendum 1137 — F154 CL-646 BUILT: the session-start hook tells every session but amos-assistant to start a build with the /build-method skill and to bring what it needs from Hussain to amos-assistant (addendum 1134); a defect in the hook's budget cut, found by building it, fixed in the same diff (session A6, worktree wt-A6; 2026-11-11)
+
+**The gap.** A fresh or cleared session was told the close route at its start and nothing else about how to work. The method skill (CL-635, addendum 1132) and addendum 1134's ask route reached a session only through amos-assistant's brief, and FIX_DRILL.md held no note of 1134. Measured at c2ed46ae: the start text for a fresh session A9 is 9,500 characters, with no line naming either. A6's F152 LEFTOVERS named the first half.
+
+**What was built** (commit d89358cd):
+- `tools/hooks/session_start.py` gains `BUILD_METHOD_LINE` and `ASK_ROUTE_LINE`, printed by `session_route_lines` to every session but amos-assistant, which is the route.
+- The lines go after the binding and before the close route and the standing rules, so `fit` drops section 28 clauses before it reaches them.
+- They are clauses, not commands (addendum 940). The ask line names what 1134 covers and that an act a tool refuses stays Hussain's typed command; it restates neither the method nor the ruling.
+- `FIX_DRILL.md` gains a dated addition, 2026-11-11. It names the two constants, cites 1134 and copies neither; step 6 and the blank-bracket HALT are unchanged. `tools/build_method.py`'s dated-rule index reads it once it is on the live tree.
+
+**LEFTOVER found and fixed in this diff.** The first after-run on an unnamed session ended "cut at the hook's budget". `fit` judged the text to fit without the "clauses … not shown" notice it appended afterwards. 10,424 raw characters came to 9,680 after two clauses were dropped, and the notice put that over the 9,700 budget. The final cut then took the notice and 28.F's tail, the clause the docstring promises is never cut mid-sentence. That predates this build: any text landing within the notice's length of the budget hit it. The notice is now counted before the fit test.
+
+**Measured cost, recorded and not resolved.** The start text, in characters, before and after (`compose` in process at wt-A6):
+- A9, fresh: 9,472 with 28.G not shown, then 9,597 with 28.G and 28.E not shown.
+- A6, two open hands: 9,603 with 28.G and 28.E not shown, then 9,634 with 28.C also not shown.
+- Unnamed: 9,631 with 28.G not shown, then 9,348 with 28.G, 28.E and 28.C not shown and every kept clause whole.
+- amos-assistant: unchanged.
+
+28.F and 28.D, the last two in `DROP_ORDER`, are kept at every size measured. A larger budget or shorter clauses would recover the rest; both are outside this row.
+
+**Tests.** `tests/test_session_start_hook.py` goes from 11 to 17 tests:
+- `test_a_fresh_engineering_session_is_told_the_method_and_where_its_asks_go` (plant, named and unnamed sessions) and its twin `test_twin_the_assistant_is_not_told_to_bring_its_asks_to_itself`.
+- `test_the_two_lines_stand_before_anything_the_budget_cuts` and `test_the_real_start_text_carries_both_lines_under_the_cap`.
+- The leftover's plant `test_a_dropped_clause_notice_is_counted_before_the_text_is_said_to_fit` and twin `test_twin_a_text_under_the_budget_carries_no_notice`.
+
+Both plants fail on HEAD's hook. The closure set (test-select-4, 14 files) is 336 collected and 336 passed.
+
+**Fold.** The `CL_DISPOSITION` "646" entry, `FOLDED_CL_IDS` and the unfolded ratchet land in a later commit with a dated note under this addendum. Both files are held by prod-db's F150 claim, and A6's claim on them is WAITING. The vault rows CL-646 and CL-647 read FIXED (vault 38cb820d). CL-647 is the leftover below, logged through the door (code edc6884f carries its `FAULT_CLASS` line and its place in the cluster).
+
+RULINGS: none raised. The route is RULED (addendum 1134); the build prints it.
+FILES: tools/hooks/session_start.py; tests/test_session_start_hook.py; FIX_DRILL.md; research/R-CL646-session-routing-lines.md (d89358cd); MILESTONE_LEDGER.md (this addendum); adaptive_apex/health/benchmark.py and tools/fold_clusters.py (edc6884f, the door's CL-647 lines); vault 38cb820d (05-build/open-items.md, CL-646 and CL-647).
+
+LEFTOVERS:
+- FIXED CL-647 — `fit` cut a text that fit only without its notice at the budget, losing 28.F's tail, fixed in this diff with plant and twin above
+- LIMIT — the start text now drops 28.E, and 28.C with open hands, at today's sizes. A larger budget or shorter clauses would be a separate row
