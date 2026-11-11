@@ -98667,3 +98667,57 @@ LEFTOVERS:
 - LIMIT — the fix reaches the standing loops only from the release that carries 21292434 (the CL-244 release model)
 
 FILES: `adaptive_apex/prospecting/screening_gate.py`, `scripts/run_prospecting.py`, `tests/test_cl652_screen_basis.py`, `research/R-CL652-screen-basis.md`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `MILESTONE_LEDGER.md` (this addendum). Build commit 21292434; vault cell fc92bb3. The fold (CL_DISPOSITION "652" FOLDED_DONE, FOLDED_CL_IDS gains it, the unfolded ratchet repinned 87 to 86, MEASURED with tools/ratchet_pin.py at vault fc92bb3; left since the pin: CL-652; arrived: none) lands with this addendum.
+
+## Addendum 1162 — F149 re-handed to A1: CL-619 BUILT, the close starts a separate-session blind read (advisory, and no model spend until Hussain rules one); CL-630 recorded and, with CL-618, folded; CL-616's open parts routed to Hussain (session A1; 2026-11-11)
+
+**The hand.** F149-AGENT-ROLE-REGISTRY was held by adaptive-apex-oneclick-prod-3d (F149#3), which ListAgents no longer shows; its worktree was clean at f9f604cd. Hussain pasted the F149 brief at A1's terminal, *"Take cluster F149-AGENT-ROLE-REGISTRY"*, and amos-assistant recorded the re-hand to A1 on tree wt-A1. It also confirmed that CL-619 was held only on F148 (addendum 1122's LEFTOVERS), not by Hussain. Worked and landed only from wt-A1 (section 28.F). No live order, no loop start, no release act, no model spend, and nothing written under `.claude/`.
+
+**CL-619, the gap, named before the build (R3).** `adaptive_apex/governance/blind_read_runner.py`, its own docstring before this build: *"THE WIRING into the close runner (`adaptive_apex/governance/close_queue.py`) is NOT here: prod-6c owns that area and is on F148, and the step is agreed through amos-assistant after F148 lands."* There were two gaps, and both were true:
+- (G1) the runner had no caller. `grep -rln blind_read_runner` found only the replay script, the gate and its test.
+- (G2) step 16 had no requirement or record for a CL build. `fix_judgement.reader_event` takes only the checker's live FX rows, and `adaptive_apex/health/fix_loop.py` says the judgement verbs "stay on the checker's FX rows ... a CL build has not got".
+
+What the system did without it: step 16 was skipped, or done by an in-session subagent. The reader store's newest row is dated 2026-10-06. What the mechanism does that a check would not require: every close yields FRESH, never-reused qualification cases graded against the fix that landed; every row it cannot read blind is recorded with its reason; and the spend is bounded per read, per close and per day.
+
+**Built.** Pre-registration first (a2d63b99, `research/R-CL619-close-blind-read.md` sections 1 to 7), then the build (1c33b09a):
+- `adaptive_apex/governance/blind_close.py`
+  - `plan` makes each row of the closing hand a blind history case through `role_cases.resolve`, reused unchanged: the parent of the fix, stripped, and EXCLUDED where the id survives.
+  - `run_close` and `read_case` read it through `blind_read_runner.run_role`, the one guarded door. The read is graded by `agent_roles.grade_blind_read` (CL-618's rule: the file agrees, the class is recorded beside it).
+  - The result is recorded as planned, intent, read and not_run rows in the blind reads record under the governance data folder. ADVISORY ONLY: no verdict moves, and `tally` assigns nothing.
+  - `READ_MODEL = None`: while no model is ruled, a readable row is recorded NOT RUN, "spend not ruled", and nothing starts.
+- `tools/blind_read.py` has `plan`, `close` and `status`.
+- `tools/close_queue.py`'s runner starts `tools/blind_read.py close JOB` detached, once, for every close that finished CLOSED or NOT_CLOSED from `READ_FROM`. It starts nothing under pytest or AMOS_NO_LIVE_CLAUDE, and a failure never stops a close. `report` prints the BLIND READ lines.
+- `scripts/run_role_replay.py`'s export now delegates to the one copy, `blind_close.export_tree`.
+
+**Measured (gate `scripts/mc_cl619_close_blind_read.py`, seeds 619 and 6190, every clause HOLDS):**
+- I1: checking a running Wilson bound after every forward read qualifies a reader whose true rate is the 0.60 bar in 14.8% of 4,000 runs. A fixed 30-case look qualifies it in 1.7%. So the tally never assigns a role.
+- I2: at Opus's measured 22/30 (0.733), the ruled 30-case block qualifies it only 27.5% of the time. 100 cases give 80.8%, with false qualification at the bar 2.5%.
+- I3: five plants read red, and their twins read green.
+- I4: on the real register, the nine hands closed 2026-11-10 and 11 give 26 rows: 16 READABLE, 8 EXCLUDED, 2 NOT_A_CASE. Every READABLE entry passes `role_cases.resolve` unchanged.
+- Cost per read, derived from the RP-BLIND-2 records: USD 0.36 Opus, 0.18 Sonnet, 0.012 Haiku. That is about USD 2.90 a day on Opus at the recent close rate.
+
+**Break-tested (note section 9), seven items.** Two edges were fixed:
+- A forward-read row must be excluded from any later history draw. This is written into R-CL619-2.
+- The tally reads each row's newest fix commit only.
+
+The store `fix_judgement.reader_event` was deliberately not reused: its verdicts gate `fix_loop.py prove`, and an advisory reader must not gate.
+
+**CL-630, recorded.** prod-3d built the ruled §46.3 repair at 67207523 (RULED (a), the dated note under addendum 1125) and wrote no addendum for it. It stands as built: `tests/test_46_7_not_satisfiable.py` 14 collected, 14 passed at 1c33b09a, with `blind_close.py` in the package and needing no exemption (pinned by `test_blind_close_needs_no_46_7_exemption`). prod-3d's two SZZ commits for CL-616 (6fbd151a, the case builder; f9f604cd, the reviewer's case record) also had no addendum. They are recorded here as prod-3d's own commit messages describe them.
+
+**Vault and fold.** CL-619 and CL-630 Status cells FIXED at vault 96375c83 (a HEAD-plus-mine blob); CL-618 was already FIXED at 83c287ae and never folded. The fold, 3b317039: CL_DISPOSITION "618", "619" and "630" FOLDED_DONE, FOLDED_CL_IDS gains the three, and the unfolded ratchet is repinned 86 to 83, MEASURED with tools/ratchet_pin.py at vault 96375c8 (left since the pin fc92bb3: CL-618, CL-619, CL-630; arrived: none). test_one_register and test_id_registry 37 collected, 37 passed.
+
+**Suite.**
+- Baseline, full suite on wt-A1 at 0ed2d5ce: 12,793 collected, 12,756 passed, 6 failed, 31 skipped. None of the six is this build's:
+  - four `tests/test_cl544_nul_tail_readers.py` nodes, A7's in-flight CL-544, which pass at 1c33b09a;
+  - `tests/test_r24_proposal_legs.py::test_the_nonconforming_note_count_only_falls_and_no_note_regresses`, CL-322, logged (30 notes; R-CL619 is not among them);
+  - `tests/test_health_nightly_smoke.py::test_the_real_nightly_runs_clean_in_an_estate_copy`, which timed out at 840 s under the parallel load.
+- Closure set (`tools/suite_time.py select`): 129 collected and 129 passed before (6 files, shared tree at HEAD). After: 168 collected and 168 passed, adding `tests/test_cl619_close_blind_read.py` (25) and `tests/test_46_7_not_satisfiable.py` (14).
+
+LEFTOVERS: which model the close's blind read runs on, if any, R-CL619-1 (a blank bracket, model spend) — `RULING CL-616`
+LEFTOVERS: requalify the blind reader on a fixed block of the first 100 forward reads of one exact model, looked at once, R-CL619-2 — `RULING CL-616`
+LEFTOVERS: the SZZ hand-check spot-check of 8 ids (seed 616) has no result yet, and the reviewer's qualification spend of about USD 61 waits on it — `RULING CL-616`
+LEFTOVERS: the eight roles named and not defined are presented one by one as each is defined — `RULING CL-616`
+LEFTOVERS: a reader's pack is the row's redacted today cell, which the building session often wrote, so a model reading text from its own family is not excluded — LIMIT
+LEFTOVERS: a read graded against a wrong fix records a right reader as FAIL until the row is re-fixed — LIMIT
+
+RULINGS: R-CL619-1 and R-CL619-2 raised to Hussain through amos-assistant under CL-616, with their options, recommendations and break test (`research/R-CL619-close-blind-read.md` sections 8, 9 and 11). CL-616's SZZ spot-check and reviewer spend were already his, and are routed again. No provisional was self-resolved: the build ships the blank bracket.
+FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (the fold, 3b317039); adaptive_apex/governance/blind_close.py; adaptive_apex/governance/blind_read_runner.py; tools/blind_read.py; tools/close_queue.py; scripts/run_role_replay.py; scripts/mc_cl619_close_blind_read.py; tests/test_cl619_close_blind_read.py; research/R-CL619-close-blind-read.md; artifacts/cl619_close_blind_read (mc_619.json, mc_6190.json); vault 96375c83 (CL-619 and CL-630 Status).
