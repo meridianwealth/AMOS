@@ -1762,6 +1762,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-657": "K00:design",
     # no dispatch step between a close and the next hand
     "CL-658": "K00:design",
+    # a harness's memory footprint, not a plantable record defect
+    "CL-659": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
