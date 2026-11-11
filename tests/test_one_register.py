@@ -1083,8 +1083,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "b122c13a5fab9471c69ffcc73dc04697b3c1f7b9"~~   # its pin, struck 2026-11-11 by the F20 / CL-556 + CL-650 fold below
 #: ~~UNFOLDED_CL_BASELINE = 100~~   # 2026-11-11 by the F20 / CL-556 + CL-650 fold (A4, ledger addendum 1141; left since the pin: CL-556, CL-650; arrived: none) MEASURED with tools/ratchet_pin.py at vault 43b29a8
 #: ~~UNFOLDED_CL_VAULT = "43b29a8d6a658ca4afb16bef6348e289170ed905"~~   # its pin, struck 2026-11-11 by the F132 / CL-557, CL-595 fold below
-UNFOLDED_CL_BASELINE = 99   # 2026-11-11 by the F132 / CL-557 + CL-595 fold (A2, ledger addendum 1145; left since the pin: CL-557, CL-595; arrived: CL-654) MEASURED with tools/ratchet_pin.py at vault a6857e5
-UNFOLDED_CL_VAULT = "a6857e50aa22bff65ab639cd63cb47c2182d5ad9"
+#: ~~UNFOLDED_CL_BASELINE = 99   # 2026-11-11 by the F132 / CL-557 + CL-595 fold (A2, ledger addendum 1145; left since the pin: CL-557, CL-595; arrived: CL-654) MEASURED with tools/ratchet_pin.py at vault a6857e5~~
+#: ~~UNFOLDED_CL_VAULT = "a6857e50aa22bff65ab639cd63cb47c2182d5ad9"~~   # its pin, struck 2026-11-11 by the F155 / CL-648 fold below
+UNFOLDED_CL_BASELINE = 99   # 2026-11-11 by the F155 / CL-648 fold (A10, ledger addendum 1144; left since the pin: CL-648; arrived: CL-655) MEASURED with tools/ratchet_pin.py at vault 32e8082
+UNFOLDED_CL_VAULT = "32e8082b1a35428b7be4fb5cace6df47c67f95ad"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1580,6 +1582,7 @@ FOLDED_CL_IDS = frozenset({
     "650",    # FOLDED_DONE (no register row) - GROUNDED reads a .CC citation through the declared crypto vendor suffix (F20, addendum 1141)
     "557",    # FOLDED_DONE (no register row) - the tester asks the vendor for its own closed bars (F132, addendum 1145)
     "595",    # FOLDED_DONE (no register row) - the F132 gate runs in either sealed lane on frozen inputs (F132, addendum 1145)
+    "648",    # FOLDED_DONE (no register row) - the close reads its lane's own report, a lane-deselected tail is not a red (F155, addendum 1144)
     "603",    # FOLDED_DONE (no register row) - citation containment is lexical, so a junctioned artifacts/ file resolves (F146, addendum 1111)
     "594",    # FOLDED_DONE (no register row) - every session branch has an exit through the one worktree tool (F119, addendum 1118)
     "605",    # FOLDED_DONE (no register row) - one gate runs in an estate copy from a session's tree (F119, addendum 1118)
