@@ -98403,3 +98403,18 @@ LEFTOVERS: IBKR conids other than EURUSD are refused until read from the gateway
 RULINGS: CL-521 RULED by Hussain, "recommendation taken" (note under addendum 1065, dea69b79): a live sub-day order is a marketable IOC with a 10 s engine deadline, nothing rests, a part fill is held at what filled, built here. R-CL520-1 NOT ruled: break-tested on his two proposals and returned to him. None self-resolved this round.
 
 FILES: adaptive_apex/runtime/broker_bars.py; adaptive_apex/runtime/bar_orders.py; adaptive_apex/execution/live_order_router.py; adaptive_apex/execution/live_kraken_adapter.py; adaptive_apex/scenarios/decline_staleness.py; scripts/loop_bars.py; scripts/daemon_manager.py; scripts/t2_live_run.py; scripts/mc_cl520_rejudge_policy.py; tests/test_f153_bar_loop.py; tests/test_f153_bar_orders.py; tests/test_release_rows.py; research/R-F153-broker-bar-cutover.md; research/R-CL521-tif.md; research/R-CL520-rejudge-policy.md; artifacts/mc_cl520_rejudge_policy/; artifacts/f153_publication_lag/; MILESTONE_LEDGER.md (this addendum).
+
+*Dated note, 2026-11-11, same day (session A6): CL-520 RULED and its first half BUILT (commit 949fc405).* Hussain, relayed by amos-assistant (ledger note under 1148, a383aeb7): *"A6's recommendation is sound. my point wasn't re entry for all failed strategies but ones which failed because of the delay we dont actually have"*.
+- Built: `adaptive_apex/research/rejudge_bound.py`, the three ruled kinds:
+  - CUTOVER, retire-only;
+  - DRIFT, retire-only, above |ln ratio| > 1.96 sqrt(s_old^2 + s_new^2) with both bounds on at least 100 decisions;
+  - T1_REENTRY, for a-priori-priced failures only.
+- The 100 floor is CONFIRMED on fresh seeds 1155 and 20261112: stationary fire 7/150 and 6/150 at n 100, upper CIs 0.093 and 0.085.
+- `bar_scheduler.scheduler_bound` writes n and the seeded ln-sd into its basis.
+- `forward_judge.run_cycle` turns a RETIRE outcome into the one retire event (channel bound_rejudge).
+- `scripts/run_bound_rejudge.py --list` reads the live stores: 0 owed today; 17 a-priori-priced failures; no venue has a figure.
+- Tests: `tests/test_f153_bound_rejudge.py` 12 passed; 201 passed across every file importing the three modules.
+
+NOT BUILT, and why. `--run` must re-judge on the SAME consumed window through the loop's judge, counted in the live pool, under a holdout-discipline decision of its own, as F70 has `PRESAMPLE_RETRY`. A re-run is a later read of the same held-out data, so addendum 642's clamp holds: a re-run can never make a failed cell a PASS. A T1 re-entrant is therefore not a pass row. It needs its own admission record, which T1's intake reads, and its verdict of record stays FAILED. That is the remaining work of CL-520. No row is owed until a venue has a measured or derived figure.
+
+LEFTOVERS: CL-520's --run (a counted re-judgement under its own holdout decision) and the T1 re-entry admission record with intake reading it — `CL-520`
