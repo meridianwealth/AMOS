@@ -148,7 +148,27 @@
   {
    "node": "gate:scripts/mc_s28f_worktree_tool.py",
    "fault": "CL-627"
+  },
+  {
+   "node": "gate:scripts/mc_f49_windowed_rho.py",
+   "fault": "CL-582"
+  },
+  {
+   "node": "tests/test_46_7_not_satisfiable.py::test_no_module_computes_a_precision_or_recall_figure",
+   "fault": "CL-630"
+  },
+  {
+   "node": "tests/test_backup.py::test_an_ordinary_change_passes_pushes_and_the_remote_matches",
+   "fault": "CL-550"
+  },
+  {
+   "node": "tests/test_commit_guard.py::test_cl309_a_blob_striking_a_recorded_line_lands_and_the_record_follows_head",
+   "fault": "CL-550"
+  },
+  {
+   "node": "tests/test_cl279_money_path_source.py::test_the_live_cache_reads_one_series_per_instrument_and_the_kept_stems_are_byte_identical",
+   "fault": "CL-631"
   }
  ],
- "seeded": "2026-11-09, F118, session adaptive-apex-oneclick-prod-21: the FIRST promotion's set, each node read failing on promotion attempt 694423ee or in this session's runs at 117b3378, each fault OPEN at seeding. Not carried because fixed: mc_f88 (CL-589), mc_f109 (CL-590), mc_f04 (CL-579), the 11 live-store tests (declared in tests/live_state_tests.json), the citation test (passes at HEAD). Added the same day from the promote dry-run of 328c4d59 (record f0fde98ba4259370): the 10 F132 world tests (CL-595, they fit neither sealed lane), the import-closure test (CL-596, the sealed lane's guard counted as a loop load) and the nightly smoke (CL-597, a timeout under promotion load). Added 2026-11-10 from the dry-run of 9bc9a793 (record 653144ef5c9e0495): mc_f06_trial_slots (CL-612, its E twin reuses CL-551's unisolated harness). Not carried: mc_cl554 (F140's, fixed as CL-602), mc_f91 (CL-600, fixed), and five gates that TIMED OUT under overnight load on that run only. Added 2026-11-10 from the dry-run of 0dd3c2c4 (record 2f2395a627666531): mc_f57 (CL-626, a plant drawn under the gate's own line on the fresh seed); mc_f21, mc_f66, mc_git_promotion (CL-550, git exit 128 in each gate's own scratch repository, cause not located); test_x07 (CL-386, the M11 harness writes artifacts/paper_test/). Not carried: test_decline_staleness (re-verified by prod-a1 at 3021bdb3, after that run's pin). Removed 2026-11-10: mc_f12_station and mc_f102_averaged_trading, CL-584 being closed (prod-2f's nr7_close fix at HEAD). 2026-11-10, later: mc_f21_commit_route and mc_git_promotion re-pointed from CL-550 to CL-627, which names them exactly; mc_s28f_worktree_tool added under CL-627 (red under F140's close load at base and head, GREEN alone in 277 s)."
+ "seeded": "2026-11-09, F118, session adaptive-apex-oneclick-prod-21: the FIRST promotion's set, each node read failing on promotion attempt 694423ee or in this session's runs at 117b3378, each fault OPEN at seeding. Not carried because fixed: mc_f88 (CL-589), mc_f109 (CL-590), mc_f04 (CL-579), the 11 live-store tests (declared in tests/live_state_tests.json), the citation test (passes at HEAD). Added the same day from the promote dry-run of 328c4d59 (record f0fde98ba4259370): the 10 F132 world tests (CL-595, they fit neither sealed lane), the import-closure test (CL-596, the sealed lane's guard counted as a loop load) and the nightly smoke (CL-597, a timeout under promotion load). Added 2026-11-10 from the dry-run of 9bc9a793 (record 653144ef5c9e0495): mc_f06_trial_slots (CL-612, its E twin reuses CL-551's unisolated harness). Not carried: mc_cl554 (F140's, fixed as CL-602), mc_f91 (CL-600, fixed), and five gates that TIMED OUT under overnight load on that run only. Added 2026-11-10 from the dry-run of 0dd3c2c4 (record 2f2395a627666531): mc_f57 (CL-626, a plant drawn under the gate's own line on the fresh seed); mc_f21, mc_f66, mc_git_promotion (CL-550, git exit 128 in each gate's own scratch repository, cause not located); test_x07 (CL-386, the M11 harness writes artifacts/paper_test/). Not carried: test_decline_staleness (re-verified by prod-a1 at 3021bdb3, after that run's pin). Removed 2026-11-10: mc_f12_station and mc_f102_averaged_trading, CL-584 being closed (prod-2f's nr7_close fix at HEAD). 2026-11-10, later: mc_f21_commit_route and mc_git_promotion re-pointed from CL-550 to CL-627, which names them exactly; mc_s28f_worktree_tool added under CL-627 (red under F140's close load at base and head, GREEN alone in 277 s). Added 2026-11-11 from the dry-run of 8a6c5729 (record cd515439d2a79329): mc_f49_windowed_rho (CL-582, a fresh-seed healthy world fails I1); test_46_7 (CL-630, F149's role modules mention Wilson); test_backup and test_commit_guard (CL-550, git 'Permission denied' writing objects in their own temp repositories); test_cl279's live J8 (CL-631, AMD_US_ohlcv refetched 2026-11-10)."
 }

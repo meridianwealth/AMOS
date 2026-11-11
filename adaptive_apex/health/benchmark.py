@@ -1698,6 +1698,8 @@ FAULT_CLASS: Dict[str, str] = {
     # two owners disagree: the §46.7 guard's text match and the role
     # registry's Wilson bound
     "CL-630": "K05",
+    # a live-cache oracle pinned to a file a refetch rewrote
+    "CL-631": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
