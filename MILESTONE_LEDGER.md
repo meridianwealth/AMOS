@@ -98334,3 +98334,70 @@ LEFTOVERS:
 - LIMIT — the hook's bound line is also a startup reading and says so only in the unbound case
 
 FILES. `adaptive_apex/alerts/rulings.py`, `adaptive_apex/governance/assignments.py`, `adaptive_apex/governance/fault_intake.py`, `adaptive_apex/governance/gate_report.py`, `adaptive_apex/governance/ruling_record.py`, `scripts/mc_fault_intake.py`, `tools/assignments.py`, `tools/fold_clusters.py`, `tools/hooks/session_start.py`, `tools/log_fault.py`, `tests/test_f27_door_and_views.py`, `research/R-F27-door-and-views.md`, `artifacts/mc_fault_intake_cl657.json`, `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py`, `MILESTONE_LEDGER.md` (this addendum). Build b53f3d9c; door lines for CL-657 at 6699d168, vault row at 0b9a345; Status cells FIXED at vault ae13bbd; the fold (CL_DISPOSITION and FOLDED_CL_IDS for 641, 642, 645, 657, the ratchet repinned 95 to 91 at vault ae13bbd, MEASURED with tools/ratchet_pin.py; left since the pin: CL-641, CL-642, CL-645, CL-657; arrived: none) commits with this addendum.
+
+## Addendum 1155 — F153 second round: the live bar loop BUILT and registered in shadow (CL-629), the order module BUILT as Hussain ruled CL-521 (a marketable IOC with a 10 s deadline), T2 --live retired for sub-day strategies; R-CL520-1's two alternatives break-tested for Hussain, so CL-520's runner waits on his choice (session A6, worktree wt-A6; 2026-11-11)
+
+**The hand.** F153-BROKER-BAR-CUTOVER, continued on Hussain's word relayed by amos-assistant: *"he expects handed clusters to be finished"*. No order is sent, no loop is started and no release act is taken.
+
+**Rulings this round.**
+- CL-521, time-in-force: RULED by Hussain, *"recommendation taken"* (ledger note under addendum 1065, dea69b79), after the three-option break-test he asked for (`scripts/mc_cl521_tif.py`, `research/R-CL521-tif.md`).
+- R-CL520-1: NOT ruled. He asked *"can we not just re check the delay itself and then even keep an option of promoting as well? breaktest both proposal"*, and the break-test went back to him (below).
+
+**Built** (repo commit 3ca38e5e, with the void-list fix and the T1 re-entry gate at 4845c66d):
+- **The reader, corrected.** `adaptive_apex/runtime/broker_bars.py` `_closed` drops the venue's LAST entry always, as well as a bar our clock has not passed.
+  - The loop's own plant found the gap: the first reader counted a just-closed last entry final, and Kraken documents that entry as *"not-yet-committed"*.
+  - IBKR's history period is lengthened to cover the rules' 252-bar warm-up.
+  - IBKR's lag is re-measured under the strict rule: 45 closed 1-minute EURUSD bars, 16:52 to 17:37Z, 373 polls with no error: median 11.05 s, 95% upper bound on the p90 14.78 s, against 3.60 s and 7.10 s under the loose rule, which understated the lag. `scripts/loop_bars.py` reads the strict record only; the loose one is kept as history.
+- **The loop (CL-629).** `scripts/loop_bars.py` is registered as `bar_loop` (`--continuous`) in `scripts/daemon_manager.py` LOOPS and named in the ghost walker's pattern.
+  - Each SUB-DAY holder is decided on its executing broker's bars, with the twin's own registered family rule (`t0_parity._rule_signals`), at bar close plus the feed's measured median lag (`bar_scheduler.due`). It retries until the bar shows, or records MISSING.
+  - It writes `bar_scheduler.TICK_STORE`, every row stamped with its release (`live_root.stamp_row`); that is the store the derived bound reads.
+  - With no sub-day holder (all 49 held strategies are daily today), it writes an hourly heartbeat.
+  - `--root` is taken literally. The first smoke run, without that, resolved the worktree onto the live tree and created three files in the live `data/loop_state/`: one heartbeat row, its lock and a state file. They were removed the same minute, and nothing else was touched.
+  - A real one-pass against Kraken on a scratch root decided on the broker's 16:45 bar and scheduled its next firing for 17:00:01.8, the close plus Kraken's measured 1.83 s.
+- **The order module (CL-521).** `adaptive_apex/runtime/bar_orders.py`:
+  - Decision changes become intents.
+  - The preflight holds every order with every reason: the operator's `--live`, the T2 gate's `READY_AWAITING_LIVE_FLAG`, the kill switch's settled reading, and the F105 live root.
+  - The request is IOC, with the engine deadline at decision plus `submit_resolution.DEADLINE_SECONDS` (10 s, the constant the live bot already sends).
+  - Every due order is sent before any is polled. The intent is journaled before its send, and an unwritable intent refuses the order. A lost answer is resolved by client id, never re-sent.
+  - `LiveOrderRouter` carries an explicit `tif` and refuses one that would override a market-on-open session. The Kraken adapter sends `timeinforce` IOC.
+  - The registered loop runs in SHADOW and records each intent HELD. `--live`, the operator's act, sends through the live root, the venue account lock and the one order journal, sized at T2's own pilot notional.
+- **T2.** `scripts/t2_live_run.py` main refuses `--live` for a SUB-DAY strategy and names the bar loop's order module (R-CL521-1 (vi)). Daily strategies keep T2's order edge (R-CL629-1). A8's `_resolve_queued` still resolves any order T2 sent before.
+
+**Break-test for Hussain, R-CL520-1** (`scripts/mc_cl520_rejudge_policy.py` GREEN on seeds 520, 1148 and 20261111; 2 trials, trial 1 crashed writing its record and was amended; `research/R-CL520-rejudge-policy.md`):
+- P1 (re-check when the measured delay moves materially) fires on noise 19-24% of the time at n near 29, failing the pre-registered 10%. At n of 100 the figure is 3-4%, catching 80-89% of 2x drifts.
+- P2 (promotion) holds in no version, counted or not. Base rate breaks it even on fresh data, and the KC4 pool raises the bar by only about 10%.
+- As-built is blind to later drift.
+- Recommended: as-built, plus a retire-only P1 at both bounds of at least 100 decisions (grade E, to pre-register), and no promotion on a re-check.
+
+**Hussain's second question on R-CL520-1, break-tested.** He said *"when i say pass i mean forward testing so it can prove its worth there"*, so promotion means RE-ENTRY TO T1 forward paper, never a pass. `scripts/mc_cl520_t1_reentry.py` is GREEN on 520, 1149 and 20261111, one trial; see `research/R-CL520-t1-reentry.md`.
+- Share of re-entrants that are real: 0.88-0.96 at a 10% base rate of real fast edges, 0.39-0.69 at 1%, 0.06-0.17 at 0.1%.
+- T1's forward judgement (a stated proxy of T-R14's ABSENT rule) retires only 2-3% of re-entered nulls in three years. Real ones survive 99.8-100%.
+- Capacity: no T1 cap is declared. Measured on our stores, 16 failed rows are bound-priced, and re-entry for those adds 0.06 to 1.2 slots.
+- A bypass of T1 and an uncounted re-check are both caught.
+- Recommended and sent to him: re-entry for the 16 rows, counted, plus P1 retire-only at 100 or more decisions, plus a time limit to pre-register first.
+
+**What the mechanism does that the check does not require:**
+- The loop refuses a short broker series rather than deciding on it.
+- The order module refuses a TIF the adapter does not send and an explicit TIF on a market-on-open session.
+- The preflight names every failing gate at once.
+
+**Pre-live check, carried.** Whether Kraken accepts `timeinforce=IOC` on a MARKET order rests on Kraken's docs (B) and is not verified against the venue. A refusal reads SUBMIT_REFUSED and fills nothing. Check it with a `validate` request on the first authorised live session.
+
+**SUITE.** Closure set (test-select-4) for this round, 277 files: 3 failed, 4,714 passed, 2 skipped, 4 errors at the first run.
+- Mine, fixed:
+  - `tests/test_release_rows.py` `test_every_loop_script_names_the_stamp`: the loop's rows are now stamped and its writer declared. The test function was edited by identity; 6 collected before and after.
+  - `tests/test_r24_proposal_legs.py`: my three notes are made conforming, falling from 28 to 27. Its residue is fault CL-322 (OPEN) and reads red at HEAD without my changes.
+- Not mine:
+  - `tests/test_x07_effective_n_reachability.py`, 4 errors: worktree-only. The worktree lacks `artifacts/paper_test`, so the guard refuses creating it. It passes in the live tree, 14 passed with r24's own tests.
+  - `tests/test_health_nightly_smoke.py`: a subprocess timeout under a 12-way run: run alone on the live tree, it reads 1 passed in 12:13, so it is a load timeout, not code.
+- After the fixes: the closure set re-run at 3ca38e5e's code (277 files): 4,720 passed, 2 failed, 2 skipped, 0 errors. The failures are r24 (CL-322, red at HEAD) and `tests/test_cl395_void_reach.py`, which found the bar loop reading the T1 registry without the ruled void list. That is fixed at 4845c66d, a plant is added, and test_cl395_void_reach plus test_f153_bar_loop read 27 passed.
+
+**Coordination.** A8 released `scripts/t2_live_run.py` and `adaptive_apex/scenarios/decline_staleness.py` after F135 landed (7b9af242, 4bf434e2). The decline re-check for `runtime/bar_orders.py` is HARVEST NIL: it sends orders, but D4-1 and D4-3 are order-gated on the harness's own size, and no scenario or the pipeline imports it. A7 lands its `jsonl_rows` lines in t2_live_run after this commit.
+
+LEFTOVERS: CL-520's runner waits on Hussain's choice between as-built, the recommended as-built plus retire-only P1, and anything else — `RULING CL-520`
+LEFTOVERS: whether Kraken accepts timeinforce IOC on a market order, to verify with a validate request before any sub-day strategy goes live — `LIMIT — named in research note section 11, checked at the first authorised live session`
+LEFTOVERS: IBKR conids other than EURUSD are refused until read from the gateway and declared — `LIMIT — named in broker_bars.IBKR_CONID, declared at each sub-day admission`
+
+RULINGS: CL-521 RULED by Hussain, "recommendation taken" (note under addendum 1065, dea69b79): a live sub-day order is a marketable IOC with a 10 s engine deadline, nothing rests, a part fill is held at what filled, built here. R-CL520-1 NOT ruled: break-tested on his two proposals and returned to him. None self-resolved this round.
+
+FILES: adaptive_apex/runtime/broker_bars.py; adaptive_apex/runtime/bar_orders.py; adaptive_apex/execution/live_order_router.py; adaptive_apex/execution/live_kraken_adapter.py; adaptive_apex/scenarios/decline_staleness.py; scripts/loop_bars.py; scripts/daemon_manager.py; scripts/t2_live_run.py; scripts/mc_cl520_rejudge_policy.py; tests/test_f153_bar_loop.py; tests/test_f153_bar_orders.py; tests/test_release_rows.py; research/R-F153-broker-bar-cutover.md; research/R-CL521-tif.md; research/R-CL520-rejudge-policy.md; artifacts/mc_cl520_rejudge_policy/; artifacts/f153_publication_lag/; MILESTONE_LEDGER.md (this addendum).
