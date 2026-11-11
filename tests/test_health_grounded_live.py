@@ -89,6 +89,8 @@ def test_the_nightly_grounds_the_live_emitters_not_a_constant():
               and n.args and isinstance(n.args[0], ast.Constant)]
     assert consts == [], "a Citation built from a literal record id is the constant back"
     names = [getattr(n.func, "id", "") for n in ast.walk(tree) if isinstance(n, ast.Call)]
-    assert names.count("grounded_receipts") == 1
+    # CL-556 (2026-11-11): the nightly reaches grounded_receipts through
+    # grounded_step, the step that cannot end the run; still exactly one call.
+    assert names.count("grounded_step") == 1 and names.count("grounded_receipts") == 0
     emitters = {e.name for e in live_emitters(str(REPO))}
     assert emitters == {"creation.passes", "creation.passes.kc4", "tester.registry"}

@@ -335,8 +335,12 @@ def main() -> int:
     # same resolvers; a hand-registered row is set aside by name. The
     # finding object is still not carried here: a RED receipt files through
     # the receipt inlet, as every other lens's does.
-    from adaptive_apex.health.grounded_live import grounded_receipts
-    _g_receipts, _g_findings = grounded_receipts(run_on, board)
+    # CL-556 (F20, 2026-11-11): the step cannot end the nightly. One NUL line
+    # in the KC4 pool raised out of here and every later step never ran;
+    # grounded_step names unreadable rows and turns anything still raised
+    # into one ERROR receipt.
+    from adaptive_apex.health.grounded_live import grounded_step
+    _g_receipts, _g_findings = grounded_step(run_on, board)
     receipts.extend(_g_receipts)
 
     # 3. ALIVE from the loops' own ledgers (age in days via mtime).
