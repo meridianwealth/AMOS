@@ -239,3 +239,47 @@ owns") and research (static RTS needs a dynamic check) agree on the shape. The l
 place: CL-554's rule 3 now reads "retire the regex" (9 nightly events, none missed, lower bound
 above 0.90), while the close still runs the regex additively. That is a separate act on
 `handoff_check`, logged as a fault rather than taken here.
+
+## 9. CL-625: following CL-554's rule 3 (Hussain at this terminal, 2026-11-10, "yes build cl625 here")
+
+### 9.1 Route and gap
+
+**The claim.** The FILE is `adaptive_apex/governance/handoff_check.py` `select_tests`, and the QUOTE
+is *"The regex stays ADDITIVE: the pre-registered replay in `scripts/mc_cl554_suite_time.py` decides
+whether it may ever go."* That replay now decides it: `regex_retired_by_rule` reads true at
+test-select-4 (§7.2).
+
+**The gap.** Nothing acts on the rule. The close still unions the regex's picks with the closure's.
+The nightly's per-cluster look (`adaptive_apex/health/assignment_health.py`, `closure=False`) reads the
+regex ALONE and RUNS what it selects (`run_tests` defaults to True), so the nightly's test set is chosen
+by a matcher the rule has retired.
+
+### 9.2 Measured before the rule below (read-only, on this tree at 8a6c5729, 146 clusters with files)
+
+- **Cost.** The regex picker took 37.0 s over all clusters. The closure took 15.2 s to build its index
+  once, plus 1.0 s to select for all clusters. Selection SIZE is the nightly's real cost: median 10 test
+  files per cluster for the regex, against 201 for the closure.
+- **What the close would lose.** Dropping the regex from the close loses 30 test-cluster pairs in 22
+  clusters, which are 12 distinct (test, file) matches. Every one, read by hand, is the file named in a
+  comment, a docstring or a label string: a struck list in `test_f47_held_book_series.py`, a node id
+  passed as data in `test_cl599_close_results.py`, and the rest prose. None is a dependency the test
+  executes.
+
+### 9.3 Pre-registration for the nightly's look (committed before it is measured)
+
+**Arms.**
+- **N0:** the regex alone, as today.
+- **N1:** the DIRECT arm. A test is selected when its own import or string edges (one step of the
+  shipped arm's graph, before closure) name a cluster file, plus the `extra` tests.
+
+**Rule, fixed now.** N1 replaces N0 only if BOTH hold, over every cluster with files in
+`tools/fold_clusters.py` at the measuring commit:
+- **(i) Budget.** N1's total selected test files is at most N0's total. Its cost is the run it causes,
+  and a total no larger cannot move the nightly past the budget N0 runs inside today.
+- **(ii) Reach.** Every (cluster, test) pair N0 picks AND the closure confirms reaches a cluster file
+  either is in N1, or the test reaches the file only transitively. That is, N1 loses no test that
+  imports or names a cluster file directly.
+
+Otherwise N0 stays for the nightly and is renamed, in code and docstring, a budget SAMPLER rather than
+the selector of record. The close's change, closure only with the regex retired, follows rule 3
+whichever way this goes.
