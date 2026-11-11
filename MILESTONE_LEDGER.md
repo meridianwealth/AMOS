@@ -98422,3 +98422,51 @@ NOT BUILT, and why. `--run` must re-judge on the SAME consumed window through th
 LEFTOVERS: CL-520's --run (a counted re-judgement under its own holdout decision) and the T1 re-entry admission record with intake reading it — `CL-520`
 
 *Dated note under addendum 1155, 2026-11-11 (session amos-assistant) — CL-520 RULED by Hussain in the assistant session, "yes": the T1 re-entry ADMISSION RECORD RULED, as A6 read it.* Addendum 642's clamp stands: a re-run of the same holdout never turns a failed cell into a PASS. A row that failed on the a-priori delay and passes its counted re-check under the derived bound re-enters forward paper through its OWN admission record, which T1's intake reads and verifies; the row's verdict of record stays FAILED. This widens T1 intake's authority to admit such a row, and only such a row, by his word.
+
+## Addendum 1156 — F106 CL-566 BUILT: a test proves ITS run wrote nowhere live by the run's own audited writes, never by a live store's mtime; and CL-660, found on the way: a guard or fence refusal hung tempfile on Windows instead of failing it (session A9; 2026-11-11)
+
+*Numbering note:* this addendum was first drafted as 1154, which the F27 fold (A4) had already cited at HEAD. It was then drafted as 1155, which A6's F153 addendum took on landing first. So this one is 1156. Two records written before the move cite 1154 or 1155 for this build: the vault commit f1ff8432's message, and that commit's status cells for CL-566 and CL-660. The cells were corrected by strike to 1155 in vault c3761873, and then to 1156 in the vault commit after this addendum's. The message stays as written.
+
+
+**The hand.** F106-SEALED-SUITE (open row CL-566), Hussain at A9's terminal on 2026-11-11 ("Take cluster F106-SEALED-SUITE ... solve any rulings you may need to solve on your own with proper research"). amos-assistant recorded it as F106#5, on worktree `wt-A9`. Worked and landed from that worktree only (section 28.F).
+
+**The gap (R3).** `tests/test_f70_data_acts.py`'s presample re-judge test proved it wrote nowhere live by reading three live stores' mtimes before and after its run. Two failures, both measured on this tree:
+- **A false red.** The creation loop (RUNNING, pid 46848) appends to the live trial pool during the run, so the mtime moved with no write of the test's own.
+- **A vacuous check.** In a worktree the three paths do not exist, so the reading was None == None and proved nothing.
+
+The second face was not in CL-566's own words. It matters more, because a worktree is now where every session builds.
+
+**What was built (commit cfd9aad6).**
+- The test splits its two claims across two owners. NO LIVE WRITE rests on `adaptive_apex/governance/suite_store_guard.py`, the ruled owner (CL-378, addendum 879); conftest also guards the main tree's stores from a worktree (F119). The test asserts the guard is armed and refused nothing in its run, as the row itself recommended. EVERY STORE IN TMP, the test's docstring claim, rests on `adaptive_apex/research/write_fence.py` (CL-85), armed with the run's tmp_path, with tempfile's default folder pointed there. The fence refuses and records any write outside the run's root, the system temp folder included.
+- A sibling instance in the same diff: `tests/test_fault_intake.py` byte-compared the LIVE vault register around a read-only audit. The register took 38 commits on this date alone. It now uses the same fence.
+- **CL-660, logged by this build through the door and fixed here.** On Windows, tempfile reads a PermissionError at its mkdir or open as a name collision and retries up to `TMP_MAX`, which is 2147483647 there. Both hooks refused INSIDE that loop, so a refusal hung the call instead of failing it: mkdtemp and mkstemp under the fence, mkstemp under the guard (its folder rule allows mkdtemp). Measured: the fenced re-judge made 177,857 refusals in 40 s and never finished. Both hooks now judge the candidate name at tempfile's own audit event, which fires before the attempt and outside the retry. NamedTemporaryFile and TemporaryFile were already refused at once, by io.open's folder-path event (measured; the first plants assumed otherwise and were corrected).
+
+**Research and proof.** `research/R-CL566-run-write-proof.md`:
+- A sources: Luo et al. FSE 2014, Gruber et al. ICST 2021, Bell and Kaiser ICSE 2014, PEP 578 and CPython's tempfile source.
+- The source arguing the other way is Gyori et al. ISSTA 2015 (PolDet), whose before/after STATE snapshot is the method retired here. It is reconciled by its sole-writer precondition, which the standing loops break by design.
+- B source: Google's *Software Engineering at Google* (practitioner; it promotes its own build tooling).
+
+Gate `scripts/mc_cl566_run_write_proof.py` (R24; I1-I3 pre-registered; it writes nothing):
+- Built arm GREEN: 0 false reds and 0 missed leaks over 360 worlds (seeds 566, 660, 1106), and over 480 with fresh seed 20261111.
+- `--arm before` RED: 16 false reds (every foreign world in the shared tree) and 169 missed leaks (every worktree leak, plus the temporary-file leak in the shared tree).
+- `--plant-wide-root` RED (219 missed). `--plant-ignore-children` RED (74 missed).
+- The gate's own I3 was wrong twice before it was right, and both were found by running it.
+
+**Tests.** The closure set is the whole suite (test-select-4: 809 of 809 files; the guard loads in conftest).
+- Collected: 12,780 at base 105ed905 (clean export) and 12,799 after. That is +19 new tests and none removed.
+- After, in this worktree's hermetic lane: 12,614 selected (185 declared live-state tests deselected), 12,581 passed, 2 failed, 31 skipped.
+- Neither red is this build's:
+  - `test_r24_proposal_legs` is red at base: 27 notes against a literal of 2, owned by fault CL-322. This build's note conforms and is not among them.
+  - `test_receipts_chain_lock::test_the_pre_fold_append_forks_it_in_the_same_arena` passes alone.
+- A first baseline run hung at 98% with idle workers and was stopped. The pass counts before the change were therefore not recorded; the reds after it were checked one by one.
+- The CL-660 plants timed out on HEAD's hooks and pass now. The CL-566 plants and twin pass, and the f70 test passes.
+
+RULINGS: none. CL-566's own ruling cell reads "no — the store guard is the ruled owner of a test's writes under data/ (CL-378, addendum 879); which of the two fixes is taken is engineering". The fix taken is the row's first, plus the fence for the docstring's wider claim. CL-660 and CL-661 were logged with "Needs a ruling: no".
+
+FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/suite_store_guard.py; adaptive_apex/research/write_fence.py; tests/test_f70_data_acts.py; tests/test_fault_intake.py; tests/test_suite_store_guard.py; tests/test_write_fence.py; tests/test_cl566_run_write_proof.py; scripts/mc_cl566_run_write_proof.py; research/R-CL566-run-write-proof.md (all cfd9aad6); adaptive_apex/health/benchmark.py and tools/fold_clusters.py (the door's half of CL-660 and CL-661, 105ed905); vault 32982918 (05-build/open-items.md, the two door rows) vault f1ff8432 (CL-566 and CL-660 FIXED) and vault c3761873 and the commit after it (their cells renumbered); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (the fold: CL_DISPOSITION and FOLDED_CL_IDS carry "566" and "660" onto CR-SEALED-SUITE, and the unfolded ratchet is repinned with tools/ratchet_pin.py).
+
+LEFTOVERS:
+- FIXED CL-660 — a guard or fence refusal hung tempfile on Windows (TMP_MAX 2147483647), found while fencing the re-judge, fixed in cfd9aad6 with its plants and twins
+- CL-661 — the presample re-judge driver leaves one scratch folder in the system temp folder per run (542 measured), logged OPEN to F22-HARNESS-HYGIENE, owned by prod-7a, outside this build's diff
+- LIMIT — PEP 578's edge stays open: a write made in C with no audit event, or by a non-Python child, is seen by neither the fence nor the guard; the f70 run is pure Python and its one child is on the read-only list, so nothing here exercises it
+- LIMIT — no fix_loop verbs were run for CL-566: it is a fault row, not a health work order, and the proof is the plants, the twin and the gate above

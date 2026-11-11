@@ -2151,6 +2151,12 @@ CL_DISPOSITION: dict = {
     # guard's own rule replaces it (fac591de)
     "411": "CR-SEALED-SUITE",
     "412": "CR-SEALED-SUITE",
+    # F106 (2026-11-11, A9, addendum 1156): CL-566 FIXED - the f70 re-judge test proves
+    # its run wrote nowhere live on the store guard and every store in tmp on the write
+    # fence, never on a live mtime. CL-660 FIXED - a guard or fence refusal no longer
+    # hangs tempfile on Windows; refused at tempfile's own audit event (cfd9aad6)
+    "566": "CR-SEALED-SUITE",
+    "660": "CR-SEALED-SUITE",
     # F50 (2026-10-26, prod-18): CL-395 FIXED - one registry reader applies the
     # ruled void list; T2 refuses a void id before pooling; a census holds every
     # reader (db63e00)

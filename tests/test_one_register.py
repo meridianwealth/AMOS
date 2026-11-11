@@ -1102,8 +1102,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "e3c81f0807016f01fb02d1e6c478be5c13f7d1b4"~~   # its pin, struck 2026-11-11 by the F27 / CL-641, CL-642, CL-645, CL-657 fold below
 #: ~~UNFOLDED_CL_BASELINE = 91   # 2026-11-11 by the F27 / CL-641 + CL-642 + CL-645 + CL-657 fold (A4, ledger addendum 1154; left since the pin: CL-641, CL-642, CL-645, CL-657; arrived: none) MEASURED with tools/ratchet_pin.py at vault ae13bbd~~   # struck 2026-11-11 by the F159 / CL-656 fold below
 #: ~~UNFOLDED_CL_VAULT = "ae13bbd33f41691df46095fdda721689c7e131c1"~~   # its pin, struck 2026-11-11 by the F159 / CL-656 fold below
-UNFOLDED_CL_BASELINE = 90   # 2026-11-11 by the F159 / CL-656 fold (A1, ledger addendum 1149; left since the pin: CL-656; arrived: none) MEASURED with tools/ratchet_pin.py at vault ae13bbd
-UNFOLDED_CL_VAULT = "ae13bbd33f41691df46095fdda721689c7e131c1"
+#: ~~UNFOLDED_CL_BASELINE = 90   # 2026-11-11 by the F159 / CL-656 fold (A1, ledger addendum 1149; left since the pin: CL-656; arrived: none) MEASURED with tools/ratchet_pin.py at vault ae13bbd~~   # struck 2026-11-11 by the F106 / CL-566 + CL-660 fold below
+#: ~~UNFOLDED_CL_VAULT = "ae13bbd33f41691df46095fdda721689c7e131c1"~~   # its pin, struck 2026-11-11 by the F106 / CL-566 + CL-660 fold below
+UNFOLDED_CL_BASELINE = 88   # 2026-11-11 by the F106 / CL-566 + CL-660 fold (A9, ledger addendum 1156; left since the pin: CL-566, CL-660; arrived: none) MEASURED with tools/ratchet_pin.py at vault c376187
+UNFOLDED_CL_VAULT = "c3761873c927cb5137fae26dfbded8a7aaa047c2"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2130,6 +2132,8 @@ FOLDED_CL_IDS = frozenset({
     "418",    # L52 CR-LIVE-STORES - the receipt chain's anchor imports no store-naming module, so the stage census reads the tester as observing (F58 / CL-418, prod-2f, 2026-10-27)
     "411",    # L84 CR-SEALED-SUITE - the test plants its charter; the sealed hermetic lane carries history and names every failure (F106, prod-18, addendum 925)
     "412",    # L84 CR-SEALED-SUITE - the tripwire's label refuted by the store; a per-event check of the guard's rule replaces it (F106, prod-18, addendum 925)
+    "566",    # L84 CR-SEALED-SUITE - the re-judge test proves its writes on the guard and the fence, never a live mtime (F106, A9, addendum 1156)
+    "660",    # L84 CR-SEALED-SUITE - a guard or fence refusal ends a tempfile call instead of hanging it (F106, A9, addendum 1156)
     "46",     # L87 CR-PREMIUM-AND-BUCKET-ROUTE - the quota look goes to the least-looked undecided member (F15, addendum 892)
     "74",     # L87 CR-PREMIUM-AND-BUCKET-ROUTE - a premium the sweep finds is nominated on the development window and judged as a hold (F15, addendum 892)
     "75",     # L87 CR-PREMIUM-AND-BUCKET-ROUTE - the bucket verdict, valid at 750 bars from N 6 to 184 (F15, addendum 892)
