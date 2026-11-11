@@ -65,7 +65,7 @@ from dataclasses import dataclass, asdict
 from datetime import datetime, timezone
 from typing import Mapping, Optional, Sequence
 
-from adaptive_apex.connectors.fill_capture import coverage_for
+from adaptive_apex.connectors.fill_capture import coverage_for, read_runs
 from adaptive_apex.runtime.capital_state import CapitalState
 from adaptive_apex.testing.capital_framework import (
     CapitalFrameworkBlank, limits_for)
@@ -186,7 +186,8 @@ def read_book(venue: str, as_of: str, *, fills: Optional[Sequence[dict]] = None,
                         "be priced without parsing prose")
     allf = venue_fills(venue) if fills is None else list(fills)
     if runs is None:
-        runs = _rows(RUNS) if fills is None else []
+        # F72 / CL-530: the voids applied, so a refuted OK run covers nothing
+        runs = read_runs(RUNS) if fills is None else []
     cov = coverage_for(venue, runs, allf)
     cover = cov.covered_on
     if not cov.covers(as_of):

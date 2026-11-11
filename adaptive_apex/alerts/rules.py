@@ -594,6 +594,55 @@ def shared_file_loss(root: str) -> Tuple[List[Candidate], List[str]]:
     return out, []
 
 
+def ibkr_session(root: str, *, now: float) -> Tuple[List[Candidate], List[str]]:
+    """F72 / CL-530: the IBKR gateway cannot be read — logged out, not running,
+    or answering errors — as the fill-capture loop RECORDED it
+    (`connectors/ibkr_session.py`; this rule asks the gateway nothing).
+    Hussain, 2026-11-04: *"i need the live loop to tell me when it needs a
+    login explicitly and directly as we dont know now for how long we've been
+    sitting idle"*. P1, keyed on the state and the instant it began, so one
+    episode is one alert and a login resolves it. A logged-out or stopped
+    gateway pages at once (it never recovers without him); an erroring one
+    only after it has stood `UNREAD_PAGE_AFTER_S` (CL-540's lesson). A record
+    older than `STALE_S` says nothing here: the daemon alarm owns a dead loop."""
+    try:
+        from adaptive_apex.connectors import ibkr_session as IBS
+        cur = IBS.current(IBS.read_rows(os.path.join(root, IBS.SESSION_REL)), now=now)
+    except Exception as e:
+        return [], [f"ibkr session record unreadable: {e!r}"]
+    if cur is None:
+        return [], ["ibkr session record: none yet (the fill-capture loop writes it)"]
+    if cur["age_s"] > IBS.STALE_S:
+        return [], [f"ibkr session record stale: newest row {cur['observed_at']}"]
+    if cur["state"] == IBS.AUTHENTICATED:
+        # the gray case: the gateway says logged in, the reads say otherwise
+        try:
+            from adaptive_apex.connectors import fill_capture as FC
+            bad = IBS.failing_reads(FC.read_rows(os.path.join(root, "data", "forward",
+                                                              "fill_capture_runs.jsonl")), now=now)
+        except Exception as e:
+            return [], [f"fill capture runs unreadable: {e!r}"]
+        if bad is None:
+            return [], []
+        hours = (now - IBS._epoch(bad["since"])) / 3600.0
+        return [Candidate(
+            P1, f"ibkr:{IBS.READS_FAILING}:{bad['since']}", IBS.READS_FAILING, "IBKR READS FAILING",
+            (f"the IBKR gateway reads AUTHENTICATED but its last {bad['n']} reads failed since "
+             f"{bad['since']} ({hours:.1f} h, {bad['error']})",
+             f"newest session reading {cur['observed_at']}",
+             "every IBKR read in that time records UNREACHABLE and covers nothing"),
+            "data/forward/fill_capture_runs.jsonl", 50)], []
+    if not IBS.page_due(cur):
+        return [], []
+    hours = cur["stood_s"] / 3600.0
+    return [Candidate(
+        P1, f"ibkr:{cur['state']}:{cur['since']}", cur["state"], f"IBKR {cur['state'].replace('_', ' ')}",
+        (f"the IBKR gateway has read {cur['state']} since {cur['since']} ({hours:.1f} h)",
+         f"newest reading {cur['observed_at']}, http {cur.get('http_status')}",
+         "every IBKR read in that time records UNREACHABLE and covers nothing"),
+        IBS.SESSION_REL, 50)], []
+
+
 #: F116 / CL-405 — what the operator does about each refusal cause. Read from
 #: the module's own refusal texts and tools; no repair here is automatic, by
 #: `receipts.py`'s rule that repair is an operator act.
@@ -763,7 +812,8 @@ def evaluate(root: str = ".", *, now: float, day: str,
                  stale_traded_series(root, day=day), ruling_raised(root),
                  executor_faults(root, now=now), register_shape(root), shared_file_loss(root),
                  assignment_conditions(root), receipt_chain(root),
-                 convention_proposals(root), close_results(root, now=now)):
+                 convention_proposals(root), close_results(root, now=now),
+                 ibkr_session(root, now=now)):
         cands.extend(c); diags.extend(d)
     seen = set(); out = []
     for c in cands:                      # one candidate per key, first wins

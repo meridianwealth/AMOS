@@ -43,6 +43,19 @@ COVERAGE (R-F72-2, provisional)
   over the account's whole history, so its lookback is unbounded and it has
   no holes.
 
+VOIDED RUNS (F72 / CL-530, R-CL530-1, provisional)
+--------------------------------------------------
+Until 2026-11-11 the IBKR fetcher could not fail: its provider answered a
+401 or a 500 with an empty list, so a run against a logged-out gateway was
+recorded OK. Those rows are never rewritten (the run record is append-only).
+A VOID is appended instead, one row per run, to the void record beside the
+runs (`fill_capture_voids.jsonl`), naming the run by (venue, captured_at) and
+carrying the venue's OWN answer to the call that run made (the gateway log's
+status for it). `read_runs` reads the runs with the voids applied: a voided OK
+run reads `VOIDED` and so covers nothing, which opens R-F72-3's hole over the
+hours the venue never served. A run with no matching evidence is never voided
+by inference (R4 clause b): `tools/capture_voids.py` lists it UNMATCHED.
+
 DETERMINISM: `captured_on` and `captured_at` are threaded in by the caller;
 nothing here reads a clock. The capture's fetchers are injected so every
 rule is testable without a venue.
@@ -56,6 +69,10 @@ from pathlib import Path
 from typing import Callable, Mapping, Optional, Sequence
 
 OK, UNREACHABLE, NO_CREDENTIALS = "OK", "UNREACHABLE", "NO_CREDENTIALS"
+#: A run whose OK the venue's own evidence refutes (CL-530); read-side only.
+VOIDED = "VOIDED"
+#: The void record's name, beside the runs file.
+VOIDS_NAME = "fill_capture_voids.jsonl"
 
 #: The venue-side lookback each fetcher can reach, in days. None = unbounded.
 #: IBKR: `/iserver/account/trades` with `days=7`, its documented maximum.
@@ -125,6 +142,30 @@ def read_rows(path) -> list:
             except json.JSONDecodeError:
                 continue
     return out
+
+
+def voids_path(runs_path) -> Path:
+    return Path(runs_path).with_name(VOIDS_NAME)
+
+
+def apply_voids(runs: Sequence[Mapping], voids: Sequence[Mapping]) -> list:
+    """`runs` with every OK row a void names read as VOIDED. Pure; the input
+    rows are not mutated. A void names (venue, captured_at) exactly."""
+    keys = {(str(v.get("venue", "")).lower(), str(v.get("captured_at", "")))
+            for v in voids if v.get("captured_at")}
+    out = []
+    for r in runs:
+        k = (str(r.get("venue", "")).lower(), str(r.get("captured_at", "")))
+        if r.get("status") == OK and k in keys:
+            r = {**r, "status": VOIDED, "voided_status": OK}
+        out.append(r)
+    return out
+
+
+def read_runs(runs_path) -> list:
+    """The run records with the void record applied — what every coverage
+    reader should read (`testing/venue_book.py` does)."""
+    return apply_voids(read_rows(runs_path), read_rows(voids_path(runs_path)))
 
 
 def append_run(path, run: CaptureRun) -> None:

@@ -18,6 +18,18 @@ venue's coverage: a cycle that ran and found nothing still covers its hour;
 a cycle that could not reach the venue covers nothing. Under `--continuous`
 the date and the instant are read from the clock once per cycle at the I/O
 boundary (orchestration, the manager's own pattern), never inside a rule.
+
+F72 / CL-530 (2026-11-11): the IBKR read now RAISES on a refused answer, so
+a logged-out gateway records UNREACHABLE (`NotAuthenticated`) and covers
+nothing. Each cycle, and every `KEEPALIVE_S` between cycles, the loop reads
+the gateway's own session word (`/iserver/auth/status`), records it to
+`data/forward/ibkr_session.jsonl` on a change and at least hourly
+(`connectors/ibkr_session.py`), and tickles ONLY while that word is
+AUTHENTICATED, so a login lasts instead of dying minutes after its browser
+page closes. The alert rule `ibkr_session` reads that record and tells the
+owner, in words, when the gateway needs him. It never logs in, never
+re-initialises a brokerage session (that can displace his other IBKR
+session), and never reads a tickle's answer as health.
 """
 
 from __future__ import annotations
@@ -27,11 +39,13 @@ import datetime as _dt
 import pathlib
 import sys
 import time as _time
+from typing import Optional
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
 from adaptive_apex import secret_env                                   # noqa: E402
 from adaptive_apex.connectors import fill_capture as fc                # noqa: E402
+from adaptive_apex.connectors import ibkr_session as ibs              # noqa: E402
 from adaptive_apex.connectors.venue_telemetry import (                 # noqa: E402
     attribute_fill, fetch_ibkr_fills, fetch_kraken_fills,
     fill_to_telemetry_row, hold_unattributed)
@@ -40,6 +54,7 @@ REPO = pathlib.Path(__file__).resolve().parents[1]
 TELEMETRY = REPO / "data" / "forward" / "telemetry.jsonl"
 HOLDING = REPO / "data" / "forward" / "fills_unattributed.jsonl"
 RUNS = REPO / "data" / "forward" / "fill_capture_runs.jsonl"
+SESSION = REPO / ibs.SESSION_REL
 
 KRAKEN_KEYS = ("KRAKEN_API_KEY", "KRAKEN_API_SECRET")
 
@@ -56,13 +71,56 @@ def _fetchers() -> tuple:
     def ibkr(_start):
         from adaptive_apex.connectors.ibkr_state_provider import (
             IBKRStateConfig, IBKRStateProvider)
-        gateway = secret_env.get("IBKR_GATEWAY_URL") or "https://localhost:5000"
-        provider = IBKRStateProvider(IBKRStateConfig(gateway_url=gateway))
+        provider = IBKRStateProvider(IBKRStateConfig(gateway_url=_gateway()))
         return fetch_ibkr_fills(provider)
 
     present = {"kraken": not secret_env.absent(KRAKEN_KEYS),
                "ibkr": True}            # the gateway login IS the credential
     return {"kraken": kraken, "ibkr": ibkr}, present
+
+
+def _gateway() -> str:
+    return secret_env.get("IBKR_GATEWAY_URL") or "https://localhost:5000"
+
+
+def _http():
+    import requests
+    s = requests.Session()
+    s.verify = False          # the local gateway's self-signed certificate
+    return s
+
+
+def session_poll(observed_at: str, *, http=None, base: Optional[str] = None,
+                 path=SESSION, keepalive: bool = True) -> "ibs.SessionReading":
+    """Read the gateway's session word, record it when due, and tickle only
+    while it reads AUTHENTICATED. Never raises."""
+    http = http or _http()
+    base = base or _gateway()
+    reading = ibs.read_session(http, base, observed_at=observed_at)
+    try:
+        ibs.note(path, reading)
+    except OSError as exc:                   # the record is not the venue
+        print(f"[fill_capture] ibkr session record not written: {type(exc).__name__}", flush=True)
+    if keepalive and reading.state == ibs.AUTHENTICATED:
+        ibs.tickle(http, base)
+    return reading
+
+
+def wait_with_keepalive(seconds: float, *, now_iso, sleep=_time.sleep,
+                        step: float = ibs.KEEPALIVE_S, poll=session_poll) -> int:
+    """Wait `seconds`, polling the gateway's session every `step`. Returns
+    the number of polls. A poll failure never ends the wait."""
+    polls, left = 0, float(seconds)
+    while left > 0:
+        nap = min(step, left)
+        sleep(nap)
+        left -= nap
+        try:
+            poll(now_iso())
+        except Exception as exc:
+            print(f"[fill_capture] session poll failed: {type(exc).__name__}", flush=True)
+        polls += 1
+    return polls
 
 
 def one_cycle(captured_on: str, captured_at: str, *, holding=HOLDING,
@@ -84,8 +142,11 @@ def one_cycle(captured_on: str, captured_at: str, *, holding=HOLDING,
             print(f"  {r.venue}: NO_CREDENTIALS — {'/'.join(KRAKEN_KEYS)} not in the "
                   "environment or .env; the venue was not asked")
         else:
-            print(f"  {r.venue}: UNREACHABLE — {r.error}"
-                  + (" (is the local gateway running?)" if r.venue == "ibkr" else ""))
+            hint = ""
+            if r.venue == "ibkr":
+                hint = (" (the gateway needs a login)" if r.error == "NotAuthenticated"
+                        else " (is the local gateway running?)")
+            print(f"  {r.venue}: UNREACHABLE — {r.error}{hint}")
     held_total = sum(r.n_read for r in recs if r.status == fc.OK)
     attributed = sum(r.n_attributed for r in recs)
     if held_total and not attributed:
@@ -113,12 +174,16 @@ def main(argv=None) -> int:
         return 0
     while True:
         try:
+            session_poll(captured_at)
+        except Exception as exc:                        # the loop outlives a poll
+            print(f"[fill_capture] session poll failed: {type(exc).__name__}", flush=True)
+        try:
             one_cycle(captured_on, captured_at)
         except Exception as exc:                        # the loop outlives a cycle
             print(f"[fill_capture] cycle {captured_on} failed: {type(exc).__name__}",
                   flush=True)
         print(f"[fill_capture] cycle {captured_on} done", flush=True)
-        _time.sleep(args.interval_seconds)
+        wait_with_keepalive(args.interval_seconds, now_iso=now_iso)
         captured_at = now_iso()
         captured_on = captured_at[:10]
 

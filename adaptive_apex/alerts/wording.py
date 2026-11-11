@@ -157,6 +157,28 @@ def _close_result(c):
             "Yours: ask the assistant session to pass it on. There is nothing to do from your phone.")
 
 
+def _ibkr(c):
+    since = str(c.lines[0]).split(" since ", 1)[-1] if c.lines else ""
+    if c.source_id == "GATEWAY_DOWN":
+        what = f"The IBKR gateway on this machine is not running (since {since})."
+        act = "Yours: start the IBKR gateway on this machine, then log in at its page, https://localhost:5000."
+    elif c.source_id == "NOT_AUTHENTICATED":
+        what = f"IBKR needs a login (logged out since {since})."
+        act = ("Yours: log in at the gateway's page, https://localhost:5000. The estate keeps it alive after "
+               "that; if IBKR ends the session, this page comes back.")
+    elif c.source_id == "READS_FAILING":
+        since = str(c.lines[0]).split(" since ", 1)[-1].split(" (", 1)[0] if c.lines else ""
+        what = f"The IBKR gateway says it is logged in, but reading the account fails (since {since})."
+        act = "Yours: log out and in again at https://localhost:5000; if it still fails, ask a session to look."
+    else:
+        what = f"The IBKR gateway is answering with errors (since {since})."
+        act = "Yours: log in again at https://localhost:5000; if it still errors, ask a session to look."
+    return (what,
+            "Nothing at IBKR is being read: fills, positions and orders there are not recorded, and those "
+            "hours cannot be counted as checked.",
+            act)
+
+
 #: The start of a candidate's key -> how it reads. Longest match wins.
 def _convention(c):
     return (f"The yearly check on a rule family's default setting found a better one: {c.lines[0]}",
@@ -173,6 +195,7 @@ WORDED: Dict[str, Callable] = {
     "shared_file:": _shared_file,
     "receipt_chain:": _chain, "assignment:": _assignment,
     "convention_proposal:": _convention, "close_result:": _close_result,
+    "ibkr:": _ibkr,
 }
 
 

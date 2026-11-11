@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 import requests
 
 from adaptive_apex.runtime.reconcile import BrokerStateProvider
+from adaptive_apex.connectors.ibkr_session import body_error, http_error
 
 def utc_now_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -62,6 +63,17 @@ class IBKRStateProvider(BrokerStateProvider):
     # EODHD's adapter carried before its own live sample-pull: a live
     # connectivity test is what actually confirms these paths and response
     # shapes, not this comment.
+    #
+    # F72 / CL-530 (2026-11-11): every read below RAISES on a failed answer
+    # (`ibkr_session.http_error`: 401/403 `NotAuthenticated`, 429/5xx
+    # TRANSIENT, other 4xx UNCLASSIFIED) instead of returning an empty list or
+    # a None summary. An empty answer from a logged-out gateway read as an
+    # account with no fills, positions or orders: the fill capture wrote IBKR
+    # OK over fifteen days of 401s, and the live reconcile would have compared
+    # our book against a picture the venue never gave. `LiveBot.reconcile`
+    # already catches a raised read and holds (RECONCILE_FAILED). A method
+    # with no account id configured still answers without asking: that is a
+    # read not made, not a read that failed.
     def _account_summary(self) -> Dict[str, Any]:
         # GET /portfolio/{accountId}/summary
         if not self.cfg.account_id:
@@ -69,8 +81,9 @@ class IBKRStateProvider(BrokerStateProvider):
         r = self.s.get(self._url(f"/v1/api/portfolio/{self.cfg.account_id}/summary"),
                         timeout=self.cfg.timeout_s)
         if r.status_code >= 400:
-            return {"equity": None, "cash": None, "currency": None}
+            raise http_error(r.status_code, "portfolio/summary")
         data = _safe_json(r) or {}
+        _raise_body(data, "portfolio/summary")
         equity = data.get("netliquidation", {}).get("amount")
         cash = data.get("totalcashvalue", {}).get("amount")
         currency = data.get("netliquidation", {}).get("currency")
@@ -88,15 +101,18 @@ class IBKRStateProvider(BrokerStateProvider):
             timeout=self.cfg.timeout_s,
         )
         if r.status_code >= 400:
-            return []
-        return _safe_json(r) or []
+            raise http_error(r.status_code, "portfolio/positions")
+        data = _safe_json(r) or []
+        _raise_body(data, "portfolio/positions")
+        return data
 
     def _orders(self) -> List[Dict[str, Any]]:
         # GET /iserver/account/orders
         r = self.s.get(self._url("/v1/api/iserver/account/orders"), timeout=self.cfg.timeout_s)
         if r.status_code >= 400:
-            return []
+            raise http_error(r.status_code, "iserver/account/orders")
         data = _safe_json(r) or {}
+        _raise_body(data, "iserver/account/orders")
         return data.get("orders", []) if isinstance(data, dict) else (data or [])
 
     def _fills_recent(self) -> List[Dict[str, Any]]:
@@ -113,8 +129,15 @@ class IBKRStateProvider(BrokerStateProvider):
         r = self.s.get(self._url("/v1/api/iserver/account/trades"),
                        params=params, timeout=self.cfg.timeout_s)
         if r.status_code >= 400:
-            return []
-        return _safe_json(r) or []
+            raise http_error(r.status_code, "iserver/account/trades")
+        data = _safe_json(r) or []
+        _raise_body(data, "iserver/account/trades")
+        return data
+
+def _raise_body(data: Any, endpoint: str) -> None:
+    err = body_error(data, endpoint)
+    if err is not None:
+        raise err
 
 def _safe_json(r: requests.Response) -> Any:
     try:
