@@ -97431,3 +97431,30 @@ LEFTOVERS: a 1-minute fill priced against the bar feed's level, moved to F153 �
 
 RULINGS: none given in this act; none self-resolved.
 FILES: tools/fold_clusters.py (f66fb606); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (c0a66c3b); vault 05-build/open-items.md (874fc2c, the CL-568 and CL-578 Status cells); the assignments ledger (four row_moved events); MILESTONE_LEDGER.md (this addendum).
+
+## Addendum 1132 — F152 CL-635 BUILT: the build method is now a POINTER skill, `.claude/skills/build-method/SKILL.md`, which reads addendum 411 and FIX_DRILL.md's order from the record at the moment it is invoked, holds no copy of either, and stops the invocation when either cannot be read (session A6, worktree wt-A6; 2026-11-11)
+
+**Asked for.** Hussain in the assistant session, *"I've launched A6 for item 8"*, relayed by amos-assistant. His word for writing under `.claude/skills/` was given at A6's terminal, *"yes"*, as addendum 980 requires. Research note: `research/R-CL635-method-skill.md`.
+
+**The gap, named before the build (R3).** No file a session LOADS carried the method. It lived in this ledger's addendum 411 and in the assistant's briefs, so a compacted or restarted session worked from whatever its summary kept. Measured 2026-11-10 (`research/R-CLAUDE-CODE-FEATURES-2026-11-10.md` §10, §12): 1 Skill call in 26 days, 151 auto-compactions with 49 never followed by a context re-read, and 774k characters of briefs. A hook was not the carrier because the SessionStart hook already re-injects its full budget at every compaction.
+
+**Built (625a62d3).**
+- `tools/build_method.py` prints addendum 411's block exactly as the ledger holds it (`ruling_record.addendum_block` over `live_root.ledger_path`, reused, not rewritten), then FIX_DRILL.md's step table exactly as written, then the first line and line number of each dated rule in the drill. If the ledger cannot be read, 411 is absent, its heading no longer names the build method, or the table is gone, it prints `BUILD METHOD UNREADABLE — STOP` with the cause and exits 2.
+- `.claude/skills/build-method/SKILL.md` injects that tool's output when invoked (`allowed-tools` pre-approves only that command). A non-zero exit aborts the whole invocation (Claude Code skills docs, grade A). After the injected text it lists WHERE each close-out act lives — the addendum and `tools/verify_citations.py`, `tools/safe_commit.py`, LEFTOVERS and the hand-off, `tools/handoff_check.py` with `--no-tests`, then `tools/close_queue.py submit` — and copies none of their arguments.
+- **What the mechanism does that the check does not require.** It reads at invocation, so an edit to the drill or a correction under 411 reaches the next session with no edit to the skill. And it refuses to hand a session anything when the record is unreadable, instead of leaving the session to its memory.
+
+**Measured.** The tool printed 140 lines, 14,060 bytes, on 94fbd730's records. A headless `claude -p --model haiku` session in wt-A6, given only `/build-method` and only that one command, quoted back addendum 411's heading and drill step 23. The abort on exit 2 was NOT observed live; it rests on the docs and the exit-code tests.
+
+**SUITE.**
+- `tests/test_build_method_skill.py`: 10 collected, 10 passed. Two tests hold that neither the skill nor the tool shares any 8-word run with addendum 411 or FIX_DRILL.md. A twin proves that check fires on a pasted line, and it caught one phrase of this build's own draft, which was reworded. Four tests stop on a missing ledger, an absent 411, a 411 that is not the method, and a drill with no table. One test reads the real records clean.
+- Closure set, test-select-4: 1 of 795 test files, the file above. The census tests that scan `tools/` or `.claude/` by walking rather than by import were run beside it: agent_law, capability inventory and routing, census reach, stale claims, environment pins, git_env census, import closure, vault path, cl593, cl608, 208 collected, 208 passed.
+
+**Fold.** The vault Status cell is FIXED at vault 81fdcb9e. The `CL_DISPOSITION` entry and the `test_one_register.py` ratchet are held by prod-3d's F149 claim at this writing; they land as a dated note under this addendum (numbered 1132: prod-a1 took 1131 minutes earlier) once released.
+
+LEFTOVERS: whether the copy Claude Code re-attaches after auto-compaction carries the injected output is not stated by the docs — `LIMIT — by design, a compacted session re-invokes the skill, which its description tells it to do`
+LEFTOVERS: no test bounds the tool's output against the 5,000 tokens a re-attached skill keeps, today about 14,000 characters — `LIMIT — measured price, under the budget at about 3,500 tokens, and the bound only matters if the re-attached copy carries the output`
+LEFTOVERS: nothing makes a brief say to invoke the skill in place of pasting the method — `LIMIT — by design, routing is the assistant's under the 2026-11-06 ruling`
+
+RULINGS: none raised. No provisional.
+
+FILES: MILESTONE_LEDGER.md (this addendum); tools/build_method.py; tests/test_build_method_skill.py; .claude/skills/build-method/SKILL.md; research/R-CL635-method-skill.md (625a62d3); vault 81fdcb9e (05-build/open-items.md, CL-635).
