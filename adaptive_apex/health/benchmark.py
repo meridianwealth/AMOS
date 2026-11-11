@@ -1752,6 +1752,9 @@ FAULT_CLASS: Dict[str, str] = {
     # bar_scheduler's FX daily close (session clock, 21:00 UTC) vs R-TB-4's
     # (venue calendar daily_bar_close, 00:00 UTC)
     "CL-654": "K05",
+    # a cache key omits the series' identity, so two series share one cached
+    # path
+    "CL-655": "K14",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -1847,6 +1847,15 @@ CLUSTERS = (
         tier=2,
         note="found by A10 while building F155 / CL-648, 2026-11-11; held by amos-assistant for Hussain's hand; logged as F156-SERIAL-TEST-UNGATED and renumbered F157 the same hour because A5's F156-DISCOVERED-BASIS-MISATTRIBUTED landed first DECLINED PROPOSALS at intake — F100-VAULT-READERS-UNPINNED: vault paths, not test selection; F105-MONEY-PATH-ROOT-ANCHOR: root anchoring of money-path readers, not test selection; F118-RELEASE-GATE-CLEARING: its mechanism is a gate that cannot reach PASS; this is a test no gate runs, which reads PASS vacuously; F119-S28-RELEASE-FLOW: its mechanism is the line, the promotion and the tree binding; this is which tests a gate's argv runs; F139-SUITE-TIME-ONE-RUNNER: its mechanism is proving work repeated or serialised; this is a test that a speed-up deselected and no lane then runs, a coverage loss rather than a cost.",
     ),
+    Cluster(
+        key="F158-VRP-PATH-CACHE-KEY",
+        mechanism="a rule-level cache keyed on a series' span rather than its identity, so two series of one span share a cached derived path",
+        rows=("655",),
+        founded_on=("655",),
+        files=("scripts/run_specifications.py",),
+        tier=3,
+        note="latent on today's three VRP indices; found in the F125 / CL-486 build DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: F01 is the judge's validation set and fill convention; this is a cache key inside one rule; F04-SHAPE-MAP-COVERAGE: F04 maps rules to shapes, themes and scope; this is a derived-path cache that ignores the series' prices; F10-LOOP-COST-INPUT: F10 is the cost a cell is charged; this touches no cost.",
+    ),
 )
 
 
