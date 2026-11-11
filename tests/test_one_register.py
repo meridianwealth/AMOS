@@ -1090,8 +1090,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_BASELINE = 98   # 2026-11-11 by the F125 / CL-486 fold (A3, ledger addendum 1146; left since the pin: CL-486; arrived: none) MEASURED with tools/ratchet_pin.py at vault 5154ccf~~   # struck 2026-11-11 by the F119 / CL-643 + CL-649 fold below
 #: ~~UNFOLDED_CL_VAULT = "5154ccfef9b1e6c8cba276ed77df82525cb91406"~~   # its pin, struck 2026-11-11 by the F119 / CL-643 + CL-649 fold below
 #: ~~UNFOLDED_CL_BASELINE = 97   # 2026-11-11 by the F119 / CL-643 + CL-649 fold (A1, ledger addendum 1143; left since the pin: CL-643, CL-649; arrived: CL-656) MEASURED with tools/ratchet_pin.py at vault a39ff5a~~
-UNFOLDED_CL_BASELINE = 96   # 2026-11-11 by the F153 / CL-541 + CL-654 fold (A6; left since the pin: CL-541, CL-654; arrived: CL-657) MEASURED with tools/ratchet_pin.py at vault 01df20c
-UNFOLDED_CL_VAULT = "01df20cadd0231df78664534c9bc330659becf57"
+#: ~~UNFOLDED_CL_BASELINE = 96   # 2026-11-11 by the F153 / CL-541 + CL-654 fold (A6; left since the pin: CL-541, CL-654; arrived: CL-657) MEASURED with tools/ratchet_pin.py at vault 01df20c~~   # struck 2026-11-11 by the F157 / CL-653 fold below
+#: ~~UNFOLDED_CL_VAULT = "01df20cadd0231df78664534c9bc330659becf57"~~   # its pin, struck 2026-11-11 by the F157 / CL-653 fold below
+UNFOLDED_CL_BASELINE = 97   # 2026-11-11 by the F157 / CL-653 fold (A5, ledger addendum 1148; left since the pin: CL-653; arrived: CL-658, CL-659) MEASURED with tools/ratchet_pin.py at vault 2f278c8
+UNFOLDED_CL_VAULT = "2f278c882ae8b4fad02704744d0048361ba3e33e"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1593,6 +1595,7 @@ FOLDED_CL_IDS = frozenset({
     "486",    # FOLDED_DONE (no register row) - the forward replay reads the scoped params and registered inputs the judge used, and blocks a stale input (F125, addendum 1146)
     "643",    # FOLDED_DONE (no register row) - a generated session name binds no hand; every act written under a session name asks who runs it (F119, addendum 1143)
     "649",    # FOLDED_DONE (no register row) - the nightly reads Session-Observed against Commit-Session (F119, addendum 1143)
+    "653",    # FOLDED_DONE (no register row) - a serial-only test is run serially by every runner that keeps it out of its pool (F157, addendum 1148)
     "603",    # FOLDED_DONE (no register row) - citation containment is lexical, so a junctioned artifacts/ file resolves (F146, addendum 1111)
     "594",    # FOLDED_DONE (no register row) - every session branch has an exit through the one worktree tool (F119, addendum 1118)
     "605",    # FOLDED_DONE (no register row) - one gate runs in an estate copy from a session's tree (F119, addendum 1118)
