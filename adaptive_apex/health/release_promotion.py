@@ -329,3 +329,98 @@ def trees_receipt(run_on: str, repo: str = ".", shadow: bool = False, events=Non
     return CheckReceipt(run_on=run_on, checker="CAPABILITY", component_no=COMPONENT[0],
                         component_label=COMPONENT[1], question_id=QUESTION_TREES, outcome=outcome,
                         seed=None, inputs_note=note, detail=detail)
+
+
+# ------------------------------------------------- the observed session (28.F(iii), CL-649)
+QUESTION_IDENTITY = "HC.governance.session_identity"
+#: Nights of history one reading covers: a week, so a night the nightly misses
+#: is read on the next (chosen a priori from the weekly adoption cadence, 28.E).
+IDENTITY_WINDOW_DAYS = 7
+_TRAILER = re.compile(r"^(Commit-Route|Commit-Session|Session-Observed):\s*(.*)$")
+_OBSERVED = re.compile(r"^(?P<name>.+?) \((?P<source>[^,]+), pid (?P<pid>\d+)\)$")
+
+
+def identity_findings(commits: Sequence[Tuple[str, str]]) -> Tuple[List[str], dict]:
+    """(findings, counts) over (sha, message) pairs: what the commit route
+    DECLARED (`Commit-Session`) against what it OBSERVED running the commit
+    (`Session-Observed`, F119 / CL-643). A finding is a commit whose observed
+    session carries a generated name (the route refuses that, so it landed
+    another way) or whose observed name is not the declared one (28.F(iii):
+    detected, not prevented). A routed commit with no observed trailer is
+    UNOBSERVED and counted, never a finding (a plain terminal, or a commit
+    made before the trailer existed)."""
+    out, n = [], {"routed": 0, "observed": 0, "unobserved": 0}
+    for sha, msg in commits:
+        paras = (msg or "").replace("\r\n", "\n").rstrip("\n").split("\n\n")
+        tr = {}
+        for ln in (paras[-1].splitlines() if len(paras) > 1 else []):
+            m = _TRAILER.match(ln)
+            if m:
+                tr[m.group(1)] = m.group(2).strip()
+        if tr.get("Commit-Route") != "safe_commit":
+            continue
+        n["routed"] += 1
+        obs = tr.get("Session-Observed")
+        if not obs or obs == "unobserved":
+            n["unobserved"] += 1
+            continue
+        n["observed"] += 1
+        m = _OBSERVED.match(obs)
+        if not m:
+            out.append(f"{sha[:10]}: Session-Observed unreadable ({obs[:60]})")
+            continue
+        if m.group("source").startswith("generated"):
+            out.append(f"{sha[:10]}: landed by a session with a generated name ({m.group('name')}, "
+                       f"pid {m.group('pid')})")
+        declared = tr.get("Commit-Session")
+        if declared and declared != m.group("name"):
+            out.append(f"{sha[:10]}: declared {declared} from the session named {m.group('name')} "
+                       f"(pid {m.group('pid')})")
+    return out, n
+
+
+def _commits_since(repo: str, since: str) -> List[Tuple[str, str]]:
+    from adaptive_apex.governance import git_env
+    r = subprocess.run(["git", "-C", repo, "log", f"--since={since}", "--format=%H%x00%B%x1e"],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace",
+                       env=git_env.scrubbed())
+    if r.returncode != 0:
+        raise RuntimeError((r.stderr or "git log failed").strip()[:200])
+    out = []
+    for rec in r.stdout.split("\x1e"):
+        rec = rec.strip("\n")
+        if "\x00" in rec:
+            sha, body = rec.split("\x00", 1)
+            out.append((sha.strip(), body))
+    return out
+
+
+def identity_receipt(run_on: str, repo: str = ".", shadow: bool = False,
+                     commits: Optional[Sequence[Tuple[str, str]]] = None) -> CheckReceipt:
+    """`HC.governance.session_identity` (ARCH-06 §28.F(iii) v1.7; F119 /
+    CL-649): over the last `IDENTITY_WINDOW_DAYS` of history, every routed
+    commit's declared session against the session the route observed running
+    it. AMBER on any finding, GREEN otherwise; ERROR when git cannot be read.
+    Born in SHADOW (H68). It refuses and rewrites nothing."""
+    note = (f"git log since {IDENTITY_WINDOW_DAYS} days before {run_on}: Commit-Session against "
+            "Session-Observed (adaptive_apex/governance/session_identity.py)")
+
+    def rec(outcome, detail):
+        return CheckReceipt(run_on=run_on, checker="CAPABILITY", component_no=COMPONENT[0],
+                            component_label=COMPONENT[1], question_id=QUESTION_IDENTITY,
+                            outcome=outcome, seed=None, inputs_note=note, detail=detail)
+    try:
+        if commits is None:
+            since = (_dt.date.fromisoformat(run_on) - _dt.timedelta(days=IDENTITY_WINDOW_DAYS)).isoformat()
+            commits = _commits_since(os.path.abspath(repo), since)
+        found, n = identity_findings(commits)
+    except Exception as exc:                     # a question never takes the nightly down
+        return rec("ERROR", f"{type(exc).__name__}: {str(exc)[:200]}")
+    body = f"{n['routed']} routed commit(s): {n['observed']} observed, {n['unobserved']} unobserved"
+    if not found:
+        return rec("GREEN", body)
+    detail = f"{len(found)} finding(s): " + "; ".join(found[:8]) + (" ..." if len(found) > 8 else "") + " || " + body
+    if shadow:
+        return rec("SKIPPED", "SHADOW — not adopted by the detector gate, so not raised; it would read AMBER: "
+                   + detail)
+    return rec("AMBER", detail)

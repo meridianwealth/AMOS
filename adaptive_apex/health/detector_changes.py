@@ -1136,6 +1136,33 @@ CHANGES: Tuple[Registered, ...] = (
                                     "recorded and read - shadow until the first "
                                     "is read on its night"),
         can_shadow=True),
+    Registered(
+        _c("F119c", "whether the session a routed commit declared is the session observed running it",
+           "CL-643 / CL-649 (ARCH-06 28.F(iii) v1.7, addendum 932): a session's "
+           "name was read from Claude Code's generated name and the routes "
+           "read only the declared --session, so a fresh session could land "
+           "under another's board name and two windows under one name were "
+           "invisible; the route now stamps Session-Observed, which nothing "
+           "read back",
+           "HC.governance.session_identity (AMBER when a routed commit was "
+           "landed by a session with a generated name, or declared another "
+           "name than the session observed running it)"),
+        ("HC.governance.session_identity",), (), 25,
+        (True, "tests/test_release_promotion_identity.py: a generated-name "
+               "landing and a declared-another-name landing each read AMBER; "
+               "the twin, declared and observed alike, GREEN; an unobserved "
+               "routed commit is counted, never a finding"),
+        (True, "the live reading of 2026-11-11 over a week of history: 430 "
+               "routed commits, all made before the trailer existed, all "
+               "unobserved, no finding"),
+        (True, "one receipt a night and one git log over seven days "
+               "(under a second)"),
+        adjacent_by_hand=(True, "scripts/mc_cl643_session_identity.py: the "
+                                "route reading behind the trailer, on fixed "
+                                "and fresh seeds"),
+        prospective_by_hand=(False, "no commit has yet carried the trailer - "
+                                    "shadow until the first is read on its night"),
+        can_shadow=True),
 )
 
 

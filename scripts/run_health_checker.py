@@ -673,6 +673,14 @@ def main() -> int:
     receipts.append(trees_receipt(
         run_on, ".", shadow="HC.governance.bound_trees" in in_shadow))
 
+    # 6zj2. F119 / CL-649 (ARCH-06 §28.F(iii) v1.7, addendum 932): every routed
+    # commit's declared session (Commit-Session) against the session the route
+    # observed running it (Session-Observed, CL-643), over a week of history.
+    # One git log. Born in shadow (H68).
+    from adaptive_apex.health.release_promotion import identity_receipt
+    receipts.append(identity_receipt(
+        run_on, ".", shadow="HC.governance.session_identity" in in_shadow))
+
     # 6zk. F120 / CL-434 (C) (RULED, addendum 954): THIS nightly's own
     # scheduled task — its limit, and the result of its last COMPLETED run as
     # the health watcher recorded it between nights (tonight's start has
