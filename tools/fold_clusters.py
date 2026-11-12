@@ -1892,6 +1892,15 @@ CLUSTERS = (
         tier=3,
         note="logged by A6 under the leftovers rule (addendum 700) from F153 / CL-520; held for Hussain's hand DECLINED PROPOSALS at intake — F118-RELEASE-GATE-CLEARING: its mechanism is the release and promotion gate's clearing of red gates, not a forward-paper exit horizon for a strategy; F50-PASS-CANNOT-BE-REVOKED: its mechanism is revoking a creation PASS by forward monitoring; a re-entrant is a FAILED cell with no pass to revoke, and the gap is a pre-registered exit horizon.",
     ),
+    Cluster(
+        key="F164-CLAUDE-MD-RESTRUCTURE",
+        mechanism="the always-loaded orientation file carries rules only; pointers live behind an on-demand lookup skill",
+        rows=("679",),
+        founded_on=("679",),
+        files=("CLAUDE.md", "tools/hooks/session_start.py"),
+        tier=2,
+        note="Hussain 2026-11-12, ledger note 6f7f115b; research/R-CLAUDE-MD-COMPRESSION.md DECLINED PROPOSALS at intake — F119-S28-RELEASE-FLOW: binds sessions to trees and refuses foreign acts; it does not decide what the orientation file carries; F121-AGENT-LAW-HOOKS: reads shell commands for forbidden forms; the start hook is shared only as the place a pointer is named; F140-CLOSE-COST: the close queue's cost and routing; shares the start hook only for its close-route line.",
+    ),
 )
 
 

@@ -1810,6 +1810,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-677": "K00:design",
     # the vault row and its class line are committed apart
     "CL-678": "K05",
+    # pointer state carried in the always-loaded orientation file
+    "CL-679": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
