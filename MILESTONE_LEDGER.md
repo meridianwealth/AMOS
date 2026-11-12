@@ -99095,3 +99095,45 @@ LEFTOVERS: the board's hand rows carry a date and no time — `LIMIT — the clo
 RULINGS: none owed. R-CL667-1 (addendum 1166) is unchanged: freedom is still the ruled reading, now with the close matched to its hand.
 
 FILES: adaptive_apex/governance/dispatcher.py; adaptive_apex/governance/close_queue.py; tools/close_queue.py; tests/test_cl667_dispatch_on_submit.py; research/R-CL667-dispatch-on-submit.md (all 555209a5); adaptive_apex/health/benchmark.py and tools/fold_clusters.py (37e5f2b7, the door's lines); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (df6136e5: CL_DISPOSITION "668" FOLDED_DONE, FOLDED_CL_IDS, the ratchet held at 76 with its pin moved to vault 4919207, MEASURED with tools/ratchet_pin.py); vault 05-build/open-items.md (445097a the CL-668 row, 4919207 its Status cell); MILESTONE_LEDGER.md (this addendum).
+
+## Addendum 1169 — F160-LIVE-DISPATCHER: CL-669 and CL-670 FIXED — the dispatcher's pick honours the two gates `--waves` prints: Hussain's tier gate, and ALONE as a wave to itself (session A10, worktree wt-A10; 2026-11-12)
+
+**Asked for.** amos-assistant found both while handing six sessions from batch B-1:
+- F141, F84 and F126 (tier 3, printed with `[tier gate: after tiers 1-2]`) were handed while F98, F58 and F21 were in flight;
+- F21-GOVERNANCE-TOOLING (`[ALONE]`) was handed beside five other builds.
+
+It asked whether either gate is load-bearing and said go. Both rows were logged through the door into F160 (vault f427e50, code fa3fe792), owned by A10. F160's queued close F160-20261112T130054Z-77 was cancelled with its reason, because it would have read the new rows unfolded.
+
+**Load-bearing, as answered to amos-assistant before the build.**
+- **The tier gate is.** It is Hussain's ruling, quoted at `tools/fold_clusters.py` `TIER_GATE`: *"yes so we do tier 1 and 2 first then tier 3s"*. Nothing enforced it once the dispatcher handed: `tools/fold_claim.py` reads no tier, and `pick_next` flattened `build_waves`, which only orders the gated tier later.
+- **ALONE is, for liveness, not safety.** The claim already makes an alone build wait on every holder. But `fold_claims.decide` reads ACTIVE holders only, so a WAITING alone claim held no new claimant back and could starve under continuous dispatch.
+
+**Built (ea06b2b1), pre-registered H10 and H11 at 13:05Z.**
+- **CL-669:** a gated-tier cluster is offered RESEARCH ONLY while any READY cluster of a tier it waits on is unfinished on the board, held or not. The reason names each one. This follows `build_waves`' reading that the gate gates builds only.
+- **CL-670:** while an ALONE cluster is building (its OPEN hand has no close of its own, `hand_busy`), nothing else is handed for build, only research. The ALONE cluster itself is handed at its turn: with no new hand made, the builds in flight finish and release their claims, and its claim is granted.
+- `freedom` and the new `building` share one per-hand reading, `hand_busy`, and `read_world` always passes the tiers, the ALONE set, the ready set and BUILDING (pinned by a test).
+
+**Pre-registration amended by the live check, before the commit.** H11 first said "hand ALONE only when nothing else is BUILDING". The live board read 55 BUILDING clusters, many of them stale hands of sessions long gone, against 2 claims held. F21 would never have been handed. A stale hand holds no claim, and the starvation came only from NEW hands, so the drain-while-building rule is the fix, and the amendment is dated in the note. The tier gate keeps the whole-board reading the ruling's words give ("until no tier-1 or tier-2 cluster is left"). A stale tier-1/2 hand therefore holds tier 3 back until it is finished or withdrawn, and the reason names it so the assistant can see it.
+
+**Live, read-only, after the build.** The shipped pick offers F110-LEARNED-GATE-CR007 RESEARCH ONLY, *"by the tier gate (Hussain 2026-10-06): tier 3 waits on F125, F138, F149, F160, F21, F58, F98 (tiers 1-2) unfinished"*. No build is handed until those finish. That is the ruling's own cost, and its size is now visible on every pick.
+
+**Suite.**
+- **Closure set** (test-select-4, 16 files for the two changed code paths):
+  - before, run on HEAD's bytes in wt-A10: 386 collected, 386 passed;
+  - after: 396 collected, 396 passed.
+- **New:** 10 H10 and H11 tests in `tests/test_cl667_dispatch_on_submit.py`, plants RED and twins GREEN.
+- **Fold:** `test_one_register` and `test_id_registry` 37 collected, 37 passed.
+- **Stated, against the standing rule on test edits:** while amending H11 I replaced five of my own UNCOMMITTED H11 tests with four, by cutting a span bounded by function names rather than function by function. 137 collected before that edit, 136 after.
+  - Removed: the first ALONE plant and twin, `alone_is_handed_once_nothing_else_builds`, `while_alone_builds_nothing_else`, `earlier_clusters_are_still_handed`.
+  - Added: the drain plant and twin, `alone_is_handed_at_its_turn_even_beside_builds_in_flight`, `once_alone_is_handed_back_builds_resume`.
+  - No committed test was touched.
+
+LEFTOVERS: a research-only hand held by the tier gate or by ALONE carries the words RESEARCH ONLY to station 3 (ruling-blocked) — `LIMIT — the tier gate is a ruling, the ALONE case is not, the pick's why names the real gate beside it, and the phrase is kept because start_lines matches it on existing hand rows`
+
+LEFTOVERS: the tier gate holds tier 3 behind any stale tier-1/2 hand until that hand is finished or withdrawn — `LIMIT — that is the ruling's own reading, and every research-only reason names the unfinished clusters so the assistant can withdraw a stale one`
+
+LEFTOVERS: the CL-658 gate scripts/mc_live_dispatcher.py simulates the pick without the gates — `LIMIT — it measures wave order and batch membership, which the gates leave unchanged, and the gates are pinned by their own plants and the read_world test`
+
+RULINGS: none owed. Whether to hold F21 and whether to recall F141, F84 and F126, handed against the gate before this fix, are Hussain's. amos-assistant is putting both to him.
+
+FILES: adaptive_apex/governance/dispatcher.py; tests/test_cl667_dispatch_on_submit.py; research/R-CL667-dispatch-on-submit.md (all ea06b2b1); adaptive_apex/health/benchmark.py and tools/fold_clusters.py (fa3fe792, the door's lines); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (c22177a3: CL_DISPOSITION "669" and "670" FOLDED_DONE, FOLDED_CL_IDS, the ratchet held at 76 with its pin moved to vault 483ab1c, MEASURED with tools/ratchet_pin.py); vault 05-build/open-items.md (f427e50 the rows, 483ab1c their Status cells); MILESTONE_LEDGER.md (this addendum).
