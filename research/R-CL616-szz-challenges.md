@@ -195,3 +195,36 @@ file and a key identifier. The same findings graded against the decoys give a ch
   A model is started only if its pilot-projected cost fits what remains of USD 55, because a partial set
   cannot qualify. `--futility` stops a model once even passing every remaining commit could not reach 0.60.
   The total never exceeds USD 55.
+
+## 8. RP-REVIEW-2 pilot: the grader failed its own discrimination test, and the spend stopped (written after)
+
+**The pilot.** The first 5 commits on each model, USD 8.65 of the USD 55 approved:
+- claude-haiku-5-5: 2 of 5 (USD 0.57)
+- claude-sonnet-5-5: 1 of 5 (USD 2.35)
+- claude-opus-5-5: 3 of 5 (USD 5.72)
+
+The records are `artifacts/cl616_role_replays/2026-11-12_reviewer_at_submit_*_1.json`.
+
+**Q2 fails.**
+- Pooled over the 15 reviews, the key passes 6 times (0.40) and the decoy 11 times (0.73).
+- A free re-analysis with a SYMMETRIC decoy (as many identifiers as the key, seed 616) still gives 8 against
+  the key's 6.
+- 12 of the 15 reviews name a key file at all.
+
+**What that means.** An identifier-and-file grader cannot tell "found the fault" from "flagged something else
+in the same file". By the pre-registration, no model can qualify on this grader. So the full runs, about USD 38,
+were not started: they would have paid to confirm a clause already failed.
+
+**The grader is also too strict.** On 03faa295, Opus named the right mechanism (`state_history`) in the library
+module where it lives. The fix changed the gate script instead, so the grade read FAIL.
+
+**Raised to Hussain (the reviewer's output format is part of the role's definition, CL-616).**
+- (a) **Line-anchored findings.** The brief asks for file and LINE RANGE in the diff. A commit passes when a
+  HIGH or MEDIUM finding's range overlaps the faulty lines in their own file or in the module the fault lives
+  in. The decoy is an equally sized random range among the commit's other added lines. The test is objective
+  and its baseline can be computed; a re-pilot costs about USD 9 of the USD 46 left.
+- (b) **A judge model** grades each review against the fix. This costs more, and a Claude judge grading Claude
+  reviews is the self-preference case (Panickssery 2024).
+- (c) **Stop.** The reviewer stays advisory.
+
+**Recommendation: (a).**

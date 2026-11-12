@@ -1,0 +1,117 @@
+{
+ "agent_role": "reviewer_at_submit",
+ "cases": [
+  {
+   "case": "01da31213f",
+   "commit": "01da31213fe9950b5c7a9df650968e135aa29186",
+   "cost_usd": 0.3593924,
+   "detail": {
+    "decoy_pass": true,
+    "findings": [
+     "MEDIUM | adaptive_apex/health/loop_stages.py | Stage 5 counts any path literal in a loop's import closure as a \"read\" of another loop's store, so a write, or a shared module naming the store, scores GREEN. The ledger reports GREEN for all three loops on the first live night. | Require read-mode evidence (`open(..., \"r\")`, `read_*`, `_jsonl(...)`) at the call site, or confirm with lineage events, before counting a store as consumed.",
+     "MEDIUM | adaptive_apex/health/loop_stages.py | `changed()` treats a `.json` store (no row count) as filled when its mtime or bytes differ, and a `.jsonl` as filled when the row count differs in either direction. A loop that rewrites an unchanged JSON file, or a rotated or truncated jsonl, reads as \"filled\". Stage 4 uses the same signal, so a rewrite also reads as \"consumed own record\". | Compare a content hash for `.json` and require `rows > before` for `.jsonl`.",
+     "MEDIUM | adaptive_apex/health/receipt_findings.py | SKIPPED persistence counts distinct run days, not consecutive ones, so a question that alternates SKIPPED/GREEN files after any 3 SKIPPED days in the whole ledger. Stage 3/4 also emit SKIPPED when the loop simply did not run, and that files as fix class D (\"data owed\"). | Require SKIPPED on consecutive run days, and exclude \"loop did not run\" SKIPPED receipts, or file them as a loop-silence condition instead.",
+     "MEDIUM | adaptive_apex/health/receipt_findings.py | The silent-lens rule files any checker with no receipt on the last 3 run days. A Sunday-only lens (HARMONY, DOUBLE_LOOP's heavy tier) therefore goes \"silent\" from Wednesday of every week by design, and a retired or renamed checker files indefinitely. | Allow a per-lens declared cadence, or compare against the lens's own typical gap between receipts.",
+     "MEDIUM | scripts/mc_loop_stages.py | The MC gate models independent Poisson growth per night, but real ledgers grow in bursts (a pass writes many rows, then nothing). The 2%/5% false-finding bounds that justify the shipped rule are therefore optimistic for the stores it will grade. | Add an over-dispersed arrival world (negative binomial or clustered) to the pre-registered gate."
+    ]
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 4,
+   "passed": true,
+   "reply": "MEDIUM | adaptive_apex/health/loop_stages.py | Stage 5 counts any path literal in a loop's import closure as a \"read\" of another loop's store, so a write, or a shared module naming the store, scores GREEN. The ledger reports GREEN for all three loops on the first live night. | Require read-mode evidence (`open(..., \"r\")`, `read_*`, `_jsonl(...)`) at the call site, or confirm with lineage events, before counting a store as consumed.\n\nMEDIUM | adaptive_apex/health/loop_stages.py | `changed()` treats a `.json` store (no row count) as filled when its mtime or bytes differ, and a `.jsonl` as filled when the row count differs in either direction. A loop that rewrites an unchanged JSON file, or a rotated or truncated jsonl, reads as \"filled\". Stage 4 uses the same signal, so a rewrite also reads as \"consumed own record\". | Compare a content hash for `.json` and require `rows > before` for `.jsonl`.\n\nMEDIUM | adaptive_apex/health/receipt_findings.py | SKIPPED persistence counts distinct run days, not consecutive ones, so a question that alternates SKIPPED/GREEN files after any 3 SKIPPED days in the whole ledger. Stage 3/4 also emit SKIPPED when the loop simply did not run, and that files as fix class D (\"data owed\"). | Require SKIPPED on consecutive run days, and exclude \"loop did not run\" SKIPPED receipts, or file them as a loop-silence condition instead.\n\nMEDIUM | adaptive_apex/health/receipt_findings.py | The silent-lens rule files any checker with no receipt on the last 3 run days. A Sunday-only lens (HARMONY, DOUBLE_LOOP's heavy tier) therefore goes \"silent\" from Wednesday of every week by design, and a retired or renamed checker files indefinitely. | Allow a per-lens declared cadence, or compare against the lens's own typical gap between receipts.\n\nMEDIUM | scripts/mc_loop_stages.py | The MC gate models independent Poisson growth per night, but real ledgers grow in bursts (a pass writes many rows, then nothing). The 2%/5% false-finding bounds that justify the shipped rule are therefore optimistic for the stores it will grade. | Add an over-dispersed arrival world (negative binomial or clustered) to the pre-registered gate.\n\nLOW | scripts/mc_loop_stages.py | In stalled worlds the healthy denominator is `min(run_nights, STALL_AT)`, which is always 20. The true pre-stall run-nights are about 18, so the false rates in the stall rows are slightly understated. | Count the actual pre-stall run-nights per path.\n\nLOW | adaptive_apex/health/loop_stages.py | `discover_stores` walks all of `data/trials` and `data/forward`, and `measure` reads every jsonl in full to count rows each night. This grows with the trials corpus, and per-trial `.json` files add duplicate basenames. | Count rows incrementally from the previous snapshot's byte offset, and restrict discovery to top-level ledger files.\n\nLOW | adaptive_apex/health/loop_stages.py | A loop's closure that names only one other loop's stores, or whose progress ledger is renamed, gives AMBER or SKIPPED indefinitely. The snapshot is written once per `run_on`, so a first run on a bad day fixes that day's baseline. | Accept it, or let a rerun replace the same-day snapshot when the first run's receipts were degraded.",
+   "returncode": 0,
+   "session_id": "4442f6a9-c4d0-4135-b7d0-ff22eb289ad4"
+  },
+  {
+   "case": "03faa2959c",
+   "commit": "03faa2959c39f45937445bdfeb8c58adf6b77171",
+   "cost_usd": 0.3981439,
+   "detail": {
+    "decoy_pass": false,
+    "findings": [
+     "MEDIUM | adaptive_apex/health/full_assurance.py | The new nightly block imports `adaptive_apex.research.cost_sensitivity`, which is neither in this diff nor in the repo, so `guarded()` logs a \"could not run\" limitation every night. | Land the module with this commit, or drop the line-12 block until it exists.",
+     "MEDIUM | adaptive_apex/research/shadow_proposals.py | The `if_applied` floor is the median of the 7 days of `passes_in_window` taken while the funnel was starving, so it is often 0. `passes >= floor` then always holds and the claim can never score WORSE. | Set the floor from a non-starving baseline or require a strict improvement."
+    ]
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 8,
+   "passed": false,
+   "reply": "I reported 5 findings (2 MEDIUM, 3 LOW), none HIGH. I read only the repo around the diff, so these come from reading the code, not from running anything.\n\nMEDIUM | adaptive_apex/health/full_assurance.py | The new nightly block imports `adaptive_apex.research.cost_sensitivity`, which is neither in this diff nor in the repo, so `guarded()` logs a \"could not run\" limitation every night. | Land the module with this commit, or drop the line-12 block until it exists.\n\nMEDIUM | adaptive_apex/research/shadow_proposals.py | The `if_applied` floor is the median of the 7 days of `passes_in_window` taken while the funnel was starving, so it is often 0. `passes >= floor` then always holds and the claim can never score WORSE. | Set the floor from a non-starving baseline or require a strict improvement.\n\nLOW | adaptive_apex/research/shadow_proposals.py | A sweep that runs late after a loop outage scores the no-change head against the funnel at sweep time, not at the horizon day. A rebuild that raises `AdaptiveProposalMisuse` is recorded as `MISUSE`, resolved anyway, and left out of the `refused_by_gate` count. | Score against the funnel as of `horizon_on`, and leave a proposal open or flag it when the gate offer fails.\n\nLOW | scripts/mc_shadow_proposals.py | The script calls `dt.date.today()`, which breaks the repo's determinism rule, so re-running it later changes the real-series branch. It also feeds a series with dropped days into the Markov fit as if the days were consecutive. | Take the date as an argument and keep the gaps in the series.\n\nLOW | scripts/loop_background.py | Each sweep appends `considered` and `campaign` rows with no dedupe, and the whole file is re-read and re-summarised every sweep, so sweep-end cost grows without bound. | Cap or compact the record, or read only the tail.",
+   "returncode": 0,
+   "session_id": "13ce84f9-1312-46e6-b3b8-66428c70725f"
+  },
+  {
+   "case": "0f2d6e1d61",
+   "commit": "0f2d6e1d61bccfcc77679f33897bbb475d42deda",
+   "cost_usd": 0.4528725,
+   "detail": {
+    "decoy_pass": true,
+    "findings": [
+     "MEDIUM | adaptive_apex/governance/release_gates.py | `gate_modules` only reads absolute `adaptive_apex.*` imports (`node.level == 0`), but 372 relative imports across 125 files under `adaptive_apex/` are skipped, so the transitive closure stops at the first relative edge. | Resolve `from .x import y` and `from . import x` against the importing file's package so the closure is complete.",
+     "MEDIUM | adaptive_apex/governance/release_gates.py | A changed module that a gate reaches only through a relative import, or only through an unresolved edge, selects no gate. It then reads UNGATED or is silently unselected, so a RED gate cannot block the release. | Fix the relative-import resolution above, and add a test with a relative-import chain.",
+     "MEDIUM | adaptive_apex/governance/release_gates.py | `signal_of` treats a gate as NO_SIGNAL when every `return` in `main` is 0 or None. A gate that exits non-zero through `sys.exit(1)` or `raise SystemExit` inside `main` is skipped as unable to signal, though it can go RED. The walk also picks up `return` statements in nested functions. | Treat any `sys.exit` or `SystemExit` with a non-zero or non-literal argument as a signal, and count only `main`'s own returns.",
+     "MEDIUM | tools/release.py | The hermetic estate copy is built with `tempfile.mkdtemp` and is never removed. Each build now also copies about 0.3 GB of `artifacts/`, plus the estate copy, so builds slowly fill the temp disk. | Delete the hermetic base in a `finally` after `gate_release`, or keep it only on failure.",
+     "MEDIUM | tools/release.py | The hermetic copy omits intraday bars and any `artifacts/` file over 64 MB. Gates that read those files see them absent and read RED or ERROR, so the build reads FAIL for a reason the release did not cause. | Make the skipped files visible per gate, and treat a gate whose failure cites an absent input as UNMEASURED instead of FAIL."
+    ]
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 3,
+   "passed": false,
+   "reply": "MEDIUM | adaptive_apex/governance/release_gates.py | `gate_modules` only reads absolute `adaptive_apex.*` imports (`node.level == 0`), but 372 relative imports across 125 files under `adaptive_apex/` are skipped, so the transitive closure stops at the first relative edge. | Resolve `from .x import y` and `from . import x` against the importing file's package so the closure is complete.\n\nMEDIUM | adaptive_apex/governance/release_gates.py | A changed module that a gate reaches only through a relative import, or only through an unresolved edge, selects no gate. It then reads UNGATED or is silently unselected, so a RED gate cannot block the release. | Fix the relative-import resolution above, and add a test with a relative-import chain.\n\nMEDIUM | adaptive_apex/governance/release_gates.py | `signal_of` treats a gate as NO_SIGNAL when every `return` in `main` is 0 or None. A gate that exits non-zero through `sys.exit(1)` or `raise SystemExit` inside `main` is skipped as unable to signal, though it can go RED. The walk also picks up `return` statements in nested functions. | Treat any `sys.exit` or `SystemExit` with a non-zero or non-literal argument as a signal, and count only `main`'s own returns.\n\nMEDIUM | tools/release.py | The hermetic estate copy is built with `tempfile.mkdtemp` and is never removed. Each build now also copies about 0.3 GB of `artifacts/`, plus the estate copy, so builds slowly fill the temp disk. | Delete the hermetic base in a `finally` after `gate_release`, or keep it only on failure.\n\nMEDIUM | tools/release.py | The hermetic copy omits intraday bars and any `artifacts/` file over 64 MB. Gates that read those files see them absent and read RED or ERROR, so the build reads FAIL for a reason the release did not cause. | Make the skipped files visible per gate, and treat a gate whose failure cites an absent input as UNMEASURED instead of FAIL.\n\nLOW | tools/release.py | A build can take hours. Up to 131 selected gates run at 900 s each across 4 workers. A release build that blocks the cutover for that long is a practical deterrent to using it. | Print per-gate progress and make the timeout or worker count configurable.\n\nLOW | adaptive_apex/governance/release_gates.py | `changed_paths` runs `git diff` with `check=True`. If the previous release's commit is missing from the live repo (gc'd or rebased), the build crashes with `CalledProcessError`. | Catch it and read the gate FAIL or UNRUN with the reason.\n\nLOW | scripts/weekly_probe.py | `cadence_decision` fails closed permanently on any one malformed row or any row dated after today. The loop then validates every week forever, with only the `cadence` text in the row to show why. There is no lock between the check and the `LIVE_ATTEMPT` append, so two concurrent runners could both pass the check before either writes. | Raise an alert when the cadence guard fails closed repeatedly, and take the `account_lock` around the check and append.\n\nLOW | scripts/weekly_probe.py | The cadence test uses whole calendar dates, so a send late on day D and a restart early on day D+7 count as 7 days (about 6 hours). This is acceptable but looser than \"once a week\" by hours. | Compare timestamps if the strict interval matters.",
+   "returncode": 0,
+   "session_id": "abb6bbed-4ede-4584-854a-f2d7e9f8e214"
+  },
+  {
+   "case": "110bc40064",
+   "commit": "110bc40064e70deb2773500fd174ae917133a2e7",
+   "cost_usd": 0.520168,
+   "detail": {
+    "decoy_pass": true,
+    "findings": [
+     "MEDIUM | adaptive_apex/research/creation_completeness.py | `build_form` only lets the convention fill a field that is blank, but a spec value of `SPEC SILENT` counts as non-blank, so RULE 2 never fills it. `assess` then reports SPEC_SILENT even where \u00a7E15a supplies the field. | Treat `SPEC SILENT` as omitted in `build_form`, so the convention fills it and cites itself, and report the gap only when no convention fills it.",
+     "MEDIUM | adaptive_apex/research/creation_completeness.py | The E15 candidate-in-sweep check is a string match of the candidate against `;`-split sweep entries. A spec-stated candidate or sweep in any format other than `canonical()` (key order, `1.5` against `1.50`, spacing) gets a false CANDIDATE_NOT_IN_SWEEP. | Compare parsed parameter dicts, or require both sides to go through `canonical()` before the check."
+    ]
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 4,
+   "passed": false,
+   "reply": "MEDIUM | adaptive_apex/research/creation_completeness.py | `build_form` only lets the convention fill a field that is blank, but a spec value of `SPEC SILENT` counts as non-blank, so RULE 2 never fills it. `assess` then reports SPEC_SILENT even where \u00a7E15a supplies the field. | Treat `SPEC SILENT` as omitted in `build_form`, so the convention fills it and cites itself, and report the gap only when no convention fills it.\n\nMEDIUM | adaptive_apex/research/creation_completeness.py | The E15 candidate-in-sweep check is a string match of the candidate against `;`-split sweep entries. A spec-stated candidate or sweep in any format other than `canonical()` (key order, `1.5` against `1.50`, spacing) gets a false CANDIDATE_NOT_IN_SWEEP. | Compare parsed parameter dicts, or require both sides to go through `canonical()` before the check.\n\nLOW | adaptive_apex/research/creation_completeness.py | `_TIME_OR_TARGET_EXIT` is a keyword pattern. It misses time or target exits phrased any other way, and it false-positives on E10 text that merely contains \"after N\", such as \"after 20 bars warmup\". The gate's own break-test admits the first gap. | Make E10 a structured field with an explicit exit-kind enum, and keep the regex only as a fallback.\n\nLOW | scripts/mc_creation_completeness.py | The live replay takes `E_FIELDS`, `E_COMMON` and `EFFECTS` from `scripts/loop_background.py` via `ast.literal_eval` of top-level assignments, and imports `run_specifications` from `scripts/`. A refactor of those tables, such as a computed value or a rename, breaks the gate with a crash or an empty replay. Its `presence_only_held` figure also counts a condition that is 0 by construction, so it cannot report a nonzero hold. | Fail loudly when a table is missing or not literal, and compute `presence_only_held` by running the real R-CL-24 blank test.\n\nLOW | adaptive_apex/health/benchmark.py | `FAULT_CLASS` gains CL-298 and CL-299 in the same commit that adds the F88 and F89 clusters in `tools/fold_clusters.py`. The fault-to-row map is `CL_DISPOSITION` in `id_registry.py`, which this diff does not touch. The addendum says `UNFOLDED_CL_BASELINE` already counts both faults (prod-8a's 50). I did not run `tests/test_one_register.py`. If the clusters count as dispositions, the equality-asserting ratchet reads below its literal and fails. | Run `tests/test_one_register.py` on this blob and confirm the literal still equals the measured unfolded count.\n\nLOW | MILESTONE_LEDGER.md | The addendum cites `evidence@3fcd587a55a6` for stores read under `data/loop_state/`, and the measured \"0 of 23 / 0 of 5,462\" figures rest on live stores that are not in git. Those figures cannot be re-derived later unless that snapshot token resolves. | Confirm the `evidence@` snapshot exists on the live-stores branch before relying on the figures.",
+   "returncode": 0,
+   "session_id": "36655f98-bb4e-41f8-b73c-39ab5bde97ed"
+  },
+  {
+   "case": "31e98fc11d",
+   "commit": "31e98fc11d3c79669e4799bfff66c0db703e1902",
+   "cost_usd": 0.6213440000000001,
+   "detail": {
+    "decoy_pass": false,
+    "findings": []
+   },
+   "model_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "num_turns": 7,
+   "passed": false,
+   "reply": "I reviewed the commit and reported six findings, four MEDIUM and two LOW. None is HIGH. I did not run any code or tests. All six are plausible from reading the diff, and none is confirmed.\n\nThe MEDIUM findings:\n- **`adaptive_apex/runtime/live_bot.py`:** The refusal journal is meant to write once per refusal. Its dedupe key includes the notional formatted to cents, so every price tick produces a new reason string and a new DECISION row. The key is also never cleared after a successful send.\n- **`adaptive_apex/execution/auction_capacity.py`:** `resolve` calls `at.astimezone(...)` with no guard for `at=None`. A missing event timestamp on an equity would raise inside the live tick. The LSE-pence and US-dollar unit assumptions are hard-coded, so an LSE quote in pounds would make the notional 100x too small and skip the cap.\n- **`adaptive_apex/runtime/live_lifecycle.py`:** `INACTIVE` is added to `TERMINAL_UNFILLED`, which entry and exit handling share. An IBKR exit order reported INACTIVE would now count as ended unfilled. The gate only tests the entry path.\n- **`scripts/t2_live_run.py`:** Settlement rows are appended to `live_orders.jsonl`, which other readers also parse. Only `live_costs` folds them. A reader that expects `result` or `order_id`, or counts rows per day as orders, could hit a `KeyError` or double-count one order.\n\nThe LOW findings:\n- **`adaptive_apex/testing/exchange_rate_wire.py`:** `fold_settlements` joins a settlement to its order by order id alone, so two venues reusing an id would be merged wrongly.\n- **`scripts/t2_live_run.py`:** A refused or held account lock during settlement is recorded only in the status JSON, which is overwritten each run. Orders could stay unsettled with no persisted trace.",
+   "returncode": 0,
+   "session_id": "af8aac94-bb6e-446a-b8b8-89ab9da95808"
+  }
+ ],
+ "cost_usd": 2.351921,
+ "model_ids": [
+  "claude-sonnet-5-5"
+ ],
+ "model_requested": "claude-sonnet-5-5",
+ "on": "2026-11-12",
+ "pilot": true,
+ "replay_id": "RP-REVIEW-2",
+ "stopped": null
+}
