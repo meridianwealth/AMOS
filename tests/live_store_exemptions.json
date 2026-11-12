@@ -41,22 +41,6 @@
     "artifacts/paper_test/"
    ]
   },
-  "tests/test_cache_pair_write.py::test_a_reader_under_the_lock_never_sees_a_half_pair": {
-   "faults": [
-    "CL-333"
-   ],
-   "stores": [
-    "data/cache/vintages/"
-   ]
-  },
-  "tests/test_cache_pair_write.py::test_the_csv_and_its_sidecar_are_published_inside_ONE_acquisition": {
-   "faults": [
-    "CL-333"
-   ],
-   "stores": [
-    "data/cache/vintages/"
-   ]
-  },
   "tests/test_cell_cost.py": {
    "faults": [
     "CL-387",
@@ -68,92 +52,12 @@
     "data/loop_state/bg_parked.jsonl"
    ]
   },
-  "tests/test_cl243_split_window.py::test_the_other_side_and_witness_parts_are_green_and_their_plants_red": {
-   "faults": [
-    "CL-333"
-   ],
-   "stores": [
-    "data/cache/vintages/"
-   ]
-  },
-  "tests/test_cl243_split_window.py::test_the_window_gate_is_green_and_its_twin_plant_red": {
-   "faults": [
-    "CL-333"
-   ],
-   "stores": [
-    "data/cache/vintages/"
-   ]
-  },
   "tests/test_domain_c_rulings.py::test_the_coarse_bucket_did_not_move": {
    "faults": [
     "CL-386"
    ],
    "stores": [
     "artifacts/paper_test/"
-   ]
-  },
-  "tests/test_f70_data_acts.py::test_a_block_is_cut_strictly_before_the_boundary_and_never_writes_the_loop_file": {
-   "faults": [
-    "CL-333"
-   ],
-   "stores": [
-    "data/cache/vintages/"
-   ]
-  },
-  "tests/test_f70_data_acts.py::test_a_short_an_empty_and_a_rebased_block_say_so": {
-   "faults": [
-    "CL-333"
-   ],
-   "stores": [
-    "data/cache/vintages/"
-   ]
-  },
-  "tests/test_f70_data_acts.py::test_a_us_daily_series_is_the_vendors_adjusted_close_and_is_never_touched": {
-   "faults": [
-    "CL-333"
-   ],
-   "stores": [
-    "data/cache/vintages/"
-   ]
-  },
-  "tests/test_f70_data_acts.py::test_the_data_layer_reads_records_from_the_cache_and_never_raises": {
-   "faults": [
-    "CL-333"
-   ],
-   "stores": [
-    "data/cache/vintages/"
-   ]
-  },
-  "tests/test_f70_data_acts.py::test_the_read_is_cache_only_and_absent_is_not_no_splits": {
-   "faults": [
-    "CL-333"
-   ],
-   "stores": [
-    "data/cache/vintages/"
-   ]
-  },
-  "tests/test_fx_candle.py::test_labelled_closes_label_the_vendor_before_the_build_and_never_fill_a_hole": {
-   "faults": [
-    "CL-333"
-   ],
-   "stores": [
-    "data/cache/vintages/"
-   ]
-  },
-  "tests/test_fx_candle.py::test_the_runner_builds_incrementally_within_its_budget_and_resumes": {
-   "faults": [
-    "CL-333"
-   ],
-   "stores": [
-    "data/cache/vintages/"
-   ]
-  },
-  "tests/test_fx_candle.py::test_the_store_round_trips_holes_and_clocks_and_reads_complete_by_default": {
-   "faults": [
-    "CL-333"
-   ],
-   "stores": [
-    "data/cache/vintages/"
    ]
   },
   "tests/test_gate_review.py::test_the_real_suite_today_triggers_no_review": {
@@ -266,22 +170,6 @@
    ],
    "stores": [
     "artifacts/paper_test/"
-   ]
-  },
-  "tests/test_market_data_eodhd_intraday.py::test_fifteen_minute_resamples_from_native_five_minute": {
-   "faults": [
-    "CL-333"
-   ],
-   "stores": [
-    "data/cache/vintages/"
-   ]
-  },
-  "tests/test_market_data_eodhd_intraday.py::test_non_crypto_intraday_now_fetches_from_eodhd_into_the_cache": {
-   "faults": [
-    "CL-333"
-   ],
-   "stores": [
-    "data/cache/vintages/"
    ]
   },
   "tests/test_paper_live_runner.py::test_integration_entry_then_exit_via_real_paper_bot": {

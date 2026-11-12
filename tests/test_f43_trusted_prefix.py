@@ -278,9 +278,41 @@ def test_the_fold_counts_what_the_rule_could_not_reach(tmp_path):
 
 # ───────────────────────────────────── the resolver, pinned BEHAVIOURALLY
 
-@pytest.mark.skipif(not CACHE.is_dir(),
-                    reason="data/cache is gitignored and disposable "
-                           "(addendum 132); skipped by absence only")
+#: The series the resolver pin reads. Its skip is keyed on THESE files, never
+#: on the cache folder: the folder also holds what other writers leave in it
+#: (the vintage ledgers under `vintages/`), and keyed on the folder the test
+#: ran and failed whenever another test had created it (CL-333, F96).
+_PINNED = (("BTC-USD.CC", "1d"), ("BTC-USD.CC", "1h"),
+           ("BTC-USD.CC", "15m"), ("AMD.US", "1d"))
+
+
+def _pinned_series_cached(cache_dir=None) -> bool:
+    """Does any series the resolver pin reads exist under `cache_dir`?"""
+    return any(tsx.resolve_cache_read(s, i, cache_dir=cache_dir).path is not None
+               for s, i in _PINNED)
+
+
+def test_cl333_plant_a_cache_folder_holding_only_vintages_is_no_series(tmp_path):
+    """RED on the old skip: a cache folder that exists and holds only the
+    vintage ledgers another test wrote is NOT a cached series, so the pin
+    must skip there, not run and fail."""
+    (tmp_path / "vintages").mkdir()
+    (tmp_path / "vintages" / "PLANT_US_daily.jsonl").write_text("{}\n", encoding="utf-8")
+    assert tmp_path.is_dir()                       # the old condition: run
+    assert not _pinned_series_cached(tmp_path)     # the new one: skip
+
+
+def test_cl333_twin_one_pinned_series_file_is_enough_to_run(tmp_path):
+    """GREEN twin: one of the pinned files present means the pin runs."""
+    (tmp_path / "amd_us_daily.csv").write_text("date,close\n2026-01-02,1\n",
+                                               encoding="utf-8")
+    assert _pinned_series_cached(tmp_path)
+
+
+@pytest.mark.skipif(not _pinned_series_cached(),
+                    reason="none of the series this pins is cached: data/cache "
+                           "is gitignored and disposable (addendum 132); "
+                           "skipped by the absence of its own files (CL-333)")
 def test_the_resolver_names_the_file_get_bars_actually_reads():
     """`safe_stem` restates `market_data`'s inline rule, so it is pinned
     against BEHAVIOUR rather than against source text: the file this names
@@ -290,8 +322,7 @@ def test_the_resolver_names_the_file_get_bars_actually_reads():
     from adaptive_apex.data_vendors import market_data as md
 
     checked = 0
-    for symbol, interval in (("BTC-USD.CC", "1d"), ("BTC-USD.CC", "1h"),
-                             ("BTC-USD.CC", "15m"), ("AMD.US", "1d")):
+    for symbol, interval in _PINNED:
         read = tsx.resolve_cache_read(symbol, interval)
         if read.path is None:
             continue

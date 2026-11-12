@@ -527,8 +527,21 @@ def read_sidecar(path) -> Optional[dict]:
 
 
 def vintage_path(path) -> pathlib.Path:
-    """Where a cache file's vintage ledger lives (`VINTAGES/<stem>.jsonl`)."""
-    return VINTAGES / (pathlib.Path(path).stem + ".jsonl")
+    """Where a cache file's vintage ledger lives: `vintages/<stem>.jsonl`
+    BESIDE THE FILE, in the file's own folder.
+
+    CL-483 (F96, 2026-11-12): it was `VINTAGES/<stem>.jsonl` whatever folder
+    the file was published to, so a publish into a test's temporary cache
+    appended to the live ledgers, and two files of one stem in different
+    folders (the loop's `X_daily.csv` beside the presample and fx-candle
+    stores' `X_daily.csv`) shared one ledger, each publish compared against
+    the other file (`research/R-F96-suite-writes-repo-cache.md` section 1).
+    For a file in the cache root this is `VINTAGES` exactly, so no live
+    series' ledger moves; the subfolder stores' ledgers start beside them.
+    The rows those stores already wrote into the root ledgers stay where they
+    are (append-only)."""
+    p = pathlib.Path(path)
+    return p.parent / "vintages" / (p.stem + ".jsonl")
 
 
 def read_vintages(path) -> list:

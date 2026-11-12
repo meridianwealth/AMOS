@@ -155,3 +155,90 @@ for f in P.glob('*_daily.csv'):
                    and (b.get('change') or {}).get('kind') == 'RESPANNED')
 print('presample RESPANNED at a switch', hit)
 ```
+
+## 6. Dated addition, 2026-11-12, same day — the build of M1 and M2 (amos-assistant's word; F96 re-tiered to 2, split at 05bc4b29)
+
+### Research, graded
+
+Sources cited from the literature as known, not re-read in this session.
+
+| Grade | Source | What it says, and how it is used here |
+|---|---|---|
+| A | Luo, Hariri, Eloussi, Marinov, "An empirical analysis of flaky tests", FSE 2014 | Test-order dependency is one of the leading root causes of flaky tests, and it comes from tests sharing state outside the test. CL-333 is a case of it. |
+| A | Gyori, Shi, Hariri, Marinov, "Reliable testing: detecting state-polluting tests to prevent test dependency", ISSTA 2015 | A *polluter* writes shared state that a *victim* reads. The fix belongs at the polluter, because a victim-side fix leaves the shared state dirty for the next victim. Here the polluters are the 14 vintage writers; the victim is the f43 pin. |
+| A | Shi, Lam, Oei, Xie, Marinov, "iFixFlakies", FSE 2019 | The polluter / victim / cleaner taxonomy. A victim's own guard is a legitimate second fix when the state it reads is legitimately absent on some trees. That is M2: the cache is gitignored and disposable. |
+| B | pytest documentation, `tmp_path` and `monkeypatch` (the pytest maintainers; they sell nothing) | A test writes under its own temporary directory. That works only if every path the code writes is derived from the redirected root, which is exactly what `VINTAGES` broke: a second global that `CACHE` did not move. |
+| A, argues the other way | Bell and Kaiser, "Unit test virtualization with VMVM", ICSE 2014 | Full per-test isolation costs time, and many test dependencies are benign. So the right fix is to derive the path from the file (cheap), not to isolate every test (which the suite's store guard already prices at an exemption list). |
+
+**Decision on A:** fix the polluter at its root. A ledger's location is derived from its own file, so a redirected cache carries its ledgers with it. Fix the victim's guard too (M2), as iFixFlakies allows.
+
+### Simulation
+
+Seeded worlds, 200 on seeds 0–199 and 200 on fresh seeds 1000–1199. Each world publishes two files of one stem (`X_daily.csv` in the cache root, `fx_candles/X_daily.csv` in a subfolder) through the REAL `market_data._publish`, in a random interleave of 4 to 30 publishes, each a re-publish or a one-bar extension of that file's own bars. A misread is a row whose change is anything other than SAME or EXTENDED. Code in appendix B.
+
+| Key | Seeds | Misread / compared rows | Worlds with a misread |
+|---|---|---|---|
+| old (one global folder, by stem) | 0–199 | 1,587 / 3,042 | 199 / 200 |
+| old | 1000–1199 | 1,556 / 3,100 | 197 / 200 |
+| new (beside the file) | 0–199 | 0 / 2,843 | 0 / 200 |
+| new | 1000–1199 | 0 / 2,903 | 0 / 200 |
+
+### Measured, after the build (wt-A3)
+
+- The 14 tests exempted under CL-333, run after the fix: 14 passed, and **nothing written** under the repo's `data/` or `artifacts/`. Their 14 entries are deleted from `tests/live_store_exemptions.json` (57 → 43), and the shrink-only pin in `tests/test_suite_store_guard.py` is lowered to 43.
+- `tests/test_cl483_vintage_location.py`: both plants were RED on the old `vintage_path` and the twin was GREEN; after the fix, 3 passed.
+- `tests/test_f43_trusted_prefix.py`: 17 collected before (all lanes); 19 after, 17 passed and 2 skipped on a cache folder holding only `vintages/`, with the resolver pin skipped by its own reason.
+
+### Break test (addendum 411's seven)
+
+- **Reused holdout, hindsight labels, small N, uncounted trials, cost differences:** not applicable. No strategy, threshold or figure in a decision path moves.
+- **A settled ruling it re-opens:** none found. Addendum 761 / F29 fixed the ledger's CONTENT; where it lives was never ruled. The location of the cache-root series' ledgers is unchanged (the twin pins it).
+- **An existing module it duplicates:** none. It is a one-function change, and ten callers' hand-patching of `VINTAGES` becomes redundant but stays harmless: each patches it to `<their cache>/vintages`, which is now what the derivation gives.
+- **Readers:** `holder_restatement` and `scripts/restated_trials.py` read the root series' ledgers, which do not move. No production code reads a subfolder store's ledger, so nothing loses history it reads.
+
+**Agreement:**
+- The literature, the own-store measurement and the simulation agree on the mechanism and the fix. A ledger shared across files by stem misreads about half of all compared rows once two files interleave: 51% in the simulation, against the 137-at-a-switch counts on the live ledgers. Deriving the location from the file removes it entirely, both in the simulation and in the plants.
+- They disagree on one point, and it is the station-4 ruling. The simulation starts from empty ledgers, but the live root ledgers already hold the other file's rows. Each live root ledger whose LAST row is a store's row will read one more misread at the next real publish, then be clean. Measured on the live ledgers, read-only, the same day: 2 root ledgers end on a store's row (CHFZAR_FOREX_daily and EURUSD_FOREX_daily, both on an `eodhd-intraday-1m` row), and 0 of the 252 presample-shared ledgers end on a presample block's row. So the fix's transitional cost is at most two misreadings, one in each of those ledgers, once.
+
+## Appendix B — the simulation (seeded; run from the worktree root)
+
+```python
+"""F96 / CL-483 simulation: seeded worlds, two files of one stem (a series
+in the cache root and a store in a subfolder) published in a random
+interleave through the REAL market_data._publish; count misread changes
+under the old key (one global folder) and the new (beside the file).
+A misread is any row whose change is not what that file's own previous
+publish implies: SAME/EXTENDED are the truth here (each file only ever
+re-publishes or extends its own bars)."""
+import datetime as dt, pathlib, random, sys, tempfile, collections
+sys.path.insert(0, '.')
+from adaptive_apex.data_vendors import market_data as md
+OLD = lambda p: md.VINTAGES / (pathlib.Path(p).stem + ".jsonl")
+NEW = md.vintage_path
+def text(first, n):
+    d0 = dt.date.fromisoformat(first)
+    return "date,value\n" + "".join(f"{d0+dt.timedelta(days=i)},{1+i/100:.4f}\n" for i in range(n))
+def world(seed, key):
+    rnd = random.Random(seed)
+    with tempfile.TemporaryDirectory() as d:
+        c = pathlib.Path(d); (c / "fx_candles").mkdir()
+        md.CACHE, md.VINTAGES = c, c / "vintages"; md.vintage_path = key
+        files = {"series": (c / "X_daily.csv", "2000-01-03", 300), "store": (c / "fx_candles" / "X_daily.csv", "2026-07-01", 5)}
+        n = {k: v[2] for k, v in files.items()}
+        bad = tot = 0
+        for _ in range(rnd.randint(4, 30)):
+            k = rnd.choice(list(files)); p, first, _ = files[k]
+            n[k] += rnd.choice((0, 0, 1))
+            md._publish(p, text(first, n[k]), {"symbol": "X", "vendor": k})
+            row = md.read_vintages(p)[-1]
+            kind = (row.get("change") or {}).get("kind")
+            if row.get("previous_digest") is not None:
+                tot += 1; bad += kind not in ("SAME", "EXTENDED")
+        return bad, tot
+for name, key in (("old", OLD), ("new", NEW)):
+    for seeds in (range(0, 200), range(1000, 1200)):
+        b = t = 0; worlds_bad = 0
+        for s in seeds:
+            x, y = world(s, key); b += x; t += y; worlds_bad += x > 0
+        print(name, f"seeds {seeds.start}-{seeds.stop-1}", "misread", b, "of", t, "compared rows; worlds with a misread", worlds_bad, "of 200")
+```

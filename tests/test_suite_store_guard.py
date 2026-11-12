@@ -279,7 +279,10 @@ def test_the_shipped_exemption_list_only_shrinks_and_every_entry_cites_its_fault
     #: MEASURED 2026-10-23 (CL-378): 57 entries - 41 tests (CL-386), 14 tests
     #: (CL-333) and two FILES (CL-387, CL-389: order-dependent, see the file's
     #: own scope line). May only fall: a fix deletes its entries and lowers this.
-    assert len(tests) <= 57
+    #: 2026-11-12 (F96 / CL-483, A3): 57 -> 43, the 14 CL-333 entries deleted;
+    #: their tests no longer write the repo's cache once a vintage ledger
+    #: lives beside its file (measured: 14 passed, nothing written).
+    assert len(tests) <= 43
     for k, v in tests.items():
         assert v["stores"] and v["faults"], k
         assert all(f.startswith("CL-") for f in v["faults"]), k
