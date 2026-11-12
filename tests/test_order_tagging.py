@@ -31,11 +31,16 @@ def test_a_foreign_id_parses_as_not_ours_never_an_error():
         assert parse_client_order_id(foreign) is None
 
 
-def test_a_separator_in_the_strategy_id_is_refused_at_make_time():
-    """A hyphenated id would shift every later field on parse, and the fill
-    would attribute to a strategy that does not exist."""
-    with pytest.raises(OrderTagMisuse, match="shifts every later"):
-        make_client_order_id(strategy_id="NEW-1",
+def test_a_separator_in_the_strategy_id_round_trips_verbatim():
+    """CL-538, 2026-11-12: this test asserted the refusal ("a hyphenated id
+    would shift every later field on parse"), which refused every registered
+    id. The premise was false: the tag is parsed from the right, where both
+    fields are fixed-format, so a hyphenated id comes back verbatim."""
+    tag = parse_client_order_id(make_client_order_id(
+        strategy_id="NEW-1", signal_at_compact="20260828T143000"))
+    assert tag.strategy_id == "NEW-1"
+    with pytest.raises(OrderTagMisuse, match="empty"):
+        make_client_order_id(strategy_id="",
                              signal_at_compact="20260828T143000")
 
 

@@ -24,17 +24,27 @@ THE TAG, AND WHAT RIDES IN IT
   has been None.
 * `sequence` — disambiguates multiple orders from one signal.
 
-**Strategy ids may not contain the separator.** Enforced at make-time, since
-a hyphenated id would shift every later field on parse. Parsing is the exact
-inverse of making, and the round trip is pinned by test.
+~~**Strategy ids may not contain the separator.** Enforced at make-time, since
+a hyphenated id would shift every later field on parse.~~ *(Struck 2026-11-12,
+CL-538: the premise was false and the rule refused every registered id, each
+of which holds the separator — `S-BG-0238`. The last two fields are
+fixed-format and can never hold the separator, so the tag is parsed FROM THE
+RIGHT and the id is everything between the scheme and them, verbatim.)* A
+strategy id may hold any printable character but whitespace; an empty one is
+refused. Parsing is the exact inverse of making, and the round trip is pinned
+by test (`tests/test_cl538_order_tag_grammar.py`).
 
 VENUE CONSTRAINTS, STATED NOT HIDDEN
 =====================================
 IBKR's `cOID` accepts strings of this shape. **Kraken's classic `userref` is
-a signed 32-bit integer and CANNOT carry this tag**; Kraken's newer
-`cl_ord_id` string field can. The deployment spec must use `cl_ord_id` on
-Kraken or maintain a userref->tag mapping of its own — recorded here so the
-constraint is discovered at design time, not at the first live fill.
+a signed 32-bit integer and CANNOT carry this tag**; ~~Kraken's newer
+`cl_ord_id` string field can.~~ *(Struck 2026-11-12, CL-538: it cannot —
+Kraken's free text is at most 18 characters, as `execution/venue_errors.py`
+`venue_client_order_id` records.)* So the TAG NEVER REACHES A VENUE: every
+runner sends the 32-hex digest of it and journals the pair before the send
+(CL-67, CL-70). A venue fill finds its strategy through that journal —
+`connectors/venue_telemetry.py` `read_journal_index` — and through this
+parser only where a venue echoes a literal tag.
 
 DETERMINISM
 ===========
@@ -54,6 +64,13 @@ SEPARATOR = "-"
 _COMPACT = re.compile(r"^\d{8}T\d{6}$")
 
 
+def _valid_strategy_id(strategy_id) -> bool:
+    """Non-empty, printable, no whitespace. The separator is allowed (CL-538)."""
+    return (isinstance(strategy_id, str) and bool(strategy_id)
+            and strategy_id.isprintable()
+            and not any(c.isspace() for c in strategy_id))
+
+
 class OrderTagMisuse(Exception):
     """A tag was built in a way that could not survive its round trip."""
 
@@ -70,12 +87,11 @@ class OrderTag:
 def make_client_order_id(*, strategy_id: str, signal_at_compact: str,
                          sequence: int = 1) -> str:
     """The tag the deployment spec puts on every order it places."""
-    if not strategy_id or SEPARATOR in strategy_id:
+    if not _valid_strategy_id(strategy_id):
         raise OrderTagMisuse(
-            f"strategy_id {strategy_id!r} is empty or contains "
-            f"{SEPARATOR!r}; a separator inside the id shifts every later "
-            "field on parse, and the fill would attribute to a strategy "
-            "that does not exist")
+            f"strategy_id {strategy_id!r} is empty or holds whitespace or a "
+            "control character; the tag must carry the id verbatim and "
+            "parse back to it")
     if not _COMPACT.match(signal_at_compact or ""):
         raise OrderTagMisuse(
             f"signal_at {signal_at_compact!r} is not YYYYMMDDTHHMMSS. The "
@@ -92,18 +108,22 @@ def parse_client_order_id(client_order_id: Optional[str]) -> Optional[OrderTag]:
     venues carry other systems' ids, and a mixed account is the normal case."""
     if not client_order_id:
         return None
-    parts = client_order_id.split(SEPARATOR)
-    if len(parts) < 4 or parts[0] != SCHEME:
+    head, sep, rest = client_order_id.partition(SEPARATOR)
+    if head != SCHEME or not sep:
         return None
-    scheme, *middle, signal_at, sequence = parts
-    strategy_id = SEPARATOR.join(middle)
-    if SEPARATOR in strategy_id or not _COMPACT.match(signal_at):
+    # From the right: the last two fields are fixed-format and never hold the
+    # separator, so the id is everything before them, verbatim (CL-538).
+    parts = rest.rsplit(SEPARATOR, 2)
+    if len(parts) != 3:
+        return None
+    strategy_id, signal_at, sequence = parts
+    if not _valid_strategy_id(strategy_id) or not _COMPACT.match(signal_at):
         return None
     try:
         seq = int(sequence)
     except ValueError:
         return None
-    if seq < 1 or not strategy_id:
+    if seq < 1 or str(seq) != sequence:
         return None
     return OrderTag(strategy_id=strategy_id, signal_at_compact=signal_at,
                     sequence=seq)

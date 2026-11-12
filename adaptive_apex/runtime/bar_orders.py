@@ -165,7 +165,10 @@ def send_all_then_poll(requests: Sequence[tuple], adapter, journal, *,
         cid = client_id_of(intent)
         req = dict(req, client_order_id=cid)
         try:
+            # CL-538: the strategy rides on the intent, verbatim, so a venue
+            # fill echoing `cid` finds it (`venue_telemetry.read_journal_index`).
             journal.append(oel.SUBMIT_INTENT, client_order_id=cid, symbol=intent.symbol,
+                           strategy_id=intent.strategy_id.split("|", 1)[0],
                            venue=intent.venue, sender="bar_loop", tif=ORDER_TIF,
                            bar_close=intent.bar_close.isoformat(), side=req.get("side"))
         except Exception as e:                       # write-ahead or not at all

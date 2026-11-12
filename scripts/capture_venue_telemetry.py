@@ -48,7 +48,7 @@ from adaptive_apex.connectors import fill_capture as fc                # noqa: E
 from adaptive_apex.connectors import ibkr_session as ibs              # noqa: E402
 from adaptive_apex.connectors.venue_telemetry import (                 # noqa: E402
     attribute_fill, fetch_ibkr_fills, fetch_kraken_fills,
-    fill_to_telemetry_row, hold_unattributed)
+    fill_to_telemetry_row, hold_unattributed, read_journal_index)
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
 TELEMETRY = REPO / "data" / "forward" / "telemetry.jsonl"
@@ -123,6 +123,29 @@ def wait_with_keepalive(seconds: float, *, now_iso, sleep=_time.sleep,
     return polls
 
 
+def journal_attributor(journal=None):
+    """The cycle's attributor (CL-538): a fill whose venue ref is the 32-hex
+    id a runner sent attributes through the live order journal, read once per
+    cycle, read-only. `journal` defaults to the money path's live journal, the
+    one T2 and the bar loop write (CL-524). An unreadable journal attributes
+    nothing beyond a literal tag and never stops the cycle."""
+    try:
+        if journal is None:
+            from adaptive_apex.runtime import money_path
+            journal = money_path.paths("live").journal
+        index = read_journal_index(journal)
+    except Exception as exc:                 # the journal is not the venue
+        print(f"[fill_capture] order journal not read: {type(exc).__name__}", flush=True)
+        index = None
+    if index is not None and index.unreadable_lines:
+        print(f"[fill_capture] order journal: {index.unreadable_lines} unreadable line(s) "
+              "skipped", flush=True)
+
+    def attribute(fill):
+        return attribute_fill(fill, journal=index)
+    return attribute
+
+
 def one_cycle(captured_on: str, captured_at: str, *, holding=HOLDING,
               telemetry=TELEMETRY, runs=RUNS, fetchers=None, present=None) -> list:
     if fetchers is None:
@@ -130,7 +153,7 @@ def one_cycle(captured_on: str, captured_at: str, *, holding=HOLDING,
     recs = fc.capture_once(
         captured_on=captured_on, captured_at=captured_at, fetchers=fetchers,
         credentials_present=present or {}, holding_path=holding,
-        telemetry_path=telemetry, runs_path=runs, attribute=attribute_fill,
+        telemetry_path=telemetry, runs_path=runs, attribute=journal_attributor(),
         to_telemetry_row=fill_to_telemetry_row, hold=hold_unattributed)
     print(f"venue telemetry capture (read-only) {captured_at}")
     for r in recs:

@@ -199,8 +199,10 @@ class LiveBot:
         # deadline. With no clock there is no deadline and no deadline
         # proof — `submit_resolution` then needs its confirmations.
         self.clock = clock
-        # `make_client_order_id` refuses a hyphen in the id.
-        self.strategy_id = str(strategy_id).replace("-", "")
+        # ~~`make_client_order_id` refuses a hyphen in the id.~~ (Struck
+        # 2026-11-12, CL-538: stripping it tagged S-BG-0238 as SBG0238, a
+        # strategy that does not exist. The tag now carries the id verbatim.)
+        self.strategy_id = str(strategy_id)
         # CL-67: the classifier existed (`order_rejection`) and only a
         # scenario harness called it. Counts per venue client id.
         self.rejections = RejectionLedger()

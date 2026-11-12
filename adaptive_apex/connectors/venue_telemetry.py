@@ -18,7 +18,9 @@ because `Telemetry.strategy_id` is what the router keys the F28 profile on.
 **Attribution is mechanical, through `contracts/order_tagging`:** where the
 venue echoes back a client order id, `attribute_fill` parses it, and a tag of
 the AMOS1 scheme yields the strategy id AND the signal timestamp — which is
-what finally makes `observed_delay` measurable. A ref that is not ours, or no
+what finally makes `observed_delay` measurable. *(Added 2026-11-12, CL-538:
+no venue echoes the tag; each echoes the 32-hex id the runner sent, so the
+id is resolved through the order journal, `read_journal_index`.)* A ref that is not ours, or no
 ref at all, leaves the fill unattributed and HELD as evidence, never
 converted: a fill assigned by guesswork would be forward evidence
 manufactured at the seam. Nothing in the loop has traded yet, so today every
@@ -226,22 +228,94 @@ def normalise_ibkr(trades: Sequence[Mapping]) -> tuple:
     return tuple(fills)
 
 
-def attribute_fill(fill: VenueFill) -> VenueFill:
+#: A venue id two journal rows tie to different strategies (CL-538): held.
+CONFLICT = ("<conflict>", None)
+
+
+class JournalIndex(dict):
+    """venue client order id -> (strategy_id, signal_at_compact), from the
+    order journal (CL-538). `CONFLICT` where rows disagree. `unreadable_lines`
+    counts the corrupt lines and the torn tail the journal reader named."""
+
+    unreadable_lines: int = 0
+
+
+def _row_identity(row: Mapping):
+    """(strategy_id, signal_at_compact) one journal row asserts, CONFLICT
+    where its own `strategy_id` and its tag disagree, None where it says
+    nothing. T2's rows carry `strategy_id`; the live bot's carry the tag."""
+    from adaptive_apex.contracts.order_tagging import parse_client_order_id
+
+    tag = parse_client_order_id(row.get("tag"))
+    named = row.get("strategy_id")
+    named = str(named) if named else None
+    if tag is not None and named is not None and tag.strategy_id != named:
+        return CONFLICT
+    sid = named or (tag.strategy_id if tag is not None else None)
+    if sid is None:
+        return None
+    return (sid, tag.signal_at_compact if tag is not None else None)
+
+
+def read_journal_index(path) -> JournalIndex:
+    """The order journal read back for attribution (CL-538). Read-only, via
+    `runtime/order_event_log.read`. Both venues echo the 32-hex id every
+    runner sends (`execution/venue_errors.venue_client_order_id`), never the
+    tag, so THIS is where a venue fill finds its strategy: the journal pairs
+    the id with the tag before the send (CL-70). A missing journal is an
+    empty index; a venue id two rows tie to different strategies is CONFLICT
+    and is held, never picked."""
+    from adaptive_apex.runtime import order_event_log as oel
+
+    index = JournalIndex()
+    result = oel.read(str(path))
+    index.unreadable_lines = len(result.corrupt_lines) + int(result.torn_tail)
+    for row in result.rows:
+        cid = row.get("client_order_id")
+        if not cid:
+            continue
+        ident = _row_identity(row)
+        if ident is None:
+            continue
+        have = index.get(str(cid))
+        if have is None:
+            index[str(cid)] = ident
+        elif have is CONFLICT or ident is CONFLICT or have[0] != ident[0]:
+            index[str(cid)] = CONFLICT
+        elif have[1] is None or ident[1] is None:
+            index[str(cid)] = (have[0], have[1] or ident[1])
+        elif have[1] != ident[1]:
+            index[str(cid)] = CONFLICT
+    return index
+
+
+def attribute_fill(fill: VenueFill, *,
+                   journal: Optional[Mapping] = None) -> VenueFill:
     """Attribution through the contract — mechanical, never guessed.
 
     Parses the fill's echoed client order id via `contracts/order_tagging`.
-    An AMOS1 tag attributes the fill and recovers the signal timestamp; any
-    other ref (or none) returns the fill unchanged, to be held.
+    An AMOS1 tag attributes the fill and recovers the signal timestamp. ~~any
+    other ref (or none) returns the fill unchanged, to be held.~~ *(Struck
+    2026-11-12, CL-538: no venue echoes the tag — each carries the 32-hex id
+    the runner sent — so this alone attributed nothing.)* A ref that is not a
+    tag is looked up in `journal` (`read_journal_index`); a ref the journal
+    does not carry, or ties to two strategies, returns the fill unchanged, to
+    be held.
     """
     from dataclasses import replace as _replace
 
     from adaptive_apex.contracts.order_tagging import parse_client_order_id
 
     tag = parse_client_order_id(fill.client_order_ref)
-    if tag is None:
+    if tag is not None:
+        return _replace(fill, strategy_id=tag.strategy_id,
+                        signal_at_compact=tag.signal_at_compact)
+    if journal is None or not fill.client_order_ref:
         return fill
-    return _replace(fill, strategy_id=tag.strategy_id,
-                    signal_at_compact=tag.signal_at_compact)
+    ident = journal.get(str(fill.client_order_ref))
+    if ident is None or ident == CONFLICT:
+        return fill
+    return _replace(fill, strategy_id=ident[0], signal_at_compact=ident[1])
 
 
 def delay_bars(*, signal_at_compact: str, executed_at_epoch: float,
