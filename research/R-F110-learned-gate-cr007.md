@@ -153,3 +153,13 @@ that is a dispatch decision, not research. It goes to amos-assistant as a findin
 addendum 886) and the stores agree that the 39 published rows are observations.
 **They DISAGREE on one premise:** the break test's B2 said three producers
 change something, and the stores show one, plus one derivable. The stores govern.
+
+*Dated addition, 2026-11-12, same day (amos-assistant, recording this note's
+hand-off):* **re-tiering is engineering, not a ruling.** The next build step
+re-tiers F110 from tier 3 to tier 2 in `tools/fold_clusters.py` on section 4's
+basis: undetectable by the health estate, which station 3's a-priori rule
+reads as tier 2. Re-check that basis first: confirm that still no `HC.`
+question reads the `learned` key. Under the tier rule as amended in bc799c87
+(a priority, not a block), F110 then builds at once from section 6. The
+re-tier edits `CLUSTERS`, so claim it first. At this note's writing A3 held
+it for F96, and amos-assistant was carrying CL-681's cluster line.
