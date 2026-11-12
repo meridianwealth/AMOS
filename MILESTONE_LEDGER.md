@@ -99385,3 +99385,9 @@ LEFTOVERS: the census is red on the working line now from A1's scripts/mc_cl616_
 RULINGS: none owed.
 
 FILES: adaptive_apex/governance/test_scanners.py; adaptive_apex/governance/handoff_check.py (`SCANNER_RULE`, `select_tests`); tests/test_cl677_scanner_selection.py (172cbc3a); adaptive_apex/governance/fault_order.py; tools/safe_commit.py (`main`, four lines); tests/test_cl678_fault_class_order.py; research/R-F140-rerun-pin-and-env-label.md (ab4d5f66); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (537aa548: CL_DISPOSITION "677" and "678" FOLDED_DONE, FOLDED_CL_IDS, the ratchet 80 to 79 with its pin moved to vault dbd4611, MEASURED with tools/ratchet_pin.py); vault 05-build/open-items.md (dbd4611, the two Status cells); MILESTONE_LEDGER.md (this addendum).
+
+*Dated note under addendum 1169, 2026-11-12 (session A10, worktree wt-A10): two additions to the dispatcher (e7dc6dc2).* Built as asked and ruled:
+- **The tier gate exemption:** Hussain RULED "yes for the tier gate" (amos-assistant's dated note under this addendum). It is built as a NAMED, DATED list, `dispatcher.TIER_GATE_EXEMPT` (F149-AGENT-ROLE-REGISTRY and F164-CLAUDE-MD-RESTRUCTURE, each citing that note), never a general rule.
+- **The report line:** a hand made at a submit now ends with `dispatcher.REPORT_HAND`, which tells the session to report the hand to amos-assistant so Hussain clears it, and never to ask at its own terminal (addendum 1134). A9 waited about three hours on F138 without it.
+- **Tests:** closure set (test-select-4, 17 files), before 416 collected and 416 passed, after 419 collected and 419 passed. Two assertions that read the last line were moved in place to the line before it. The plant (the list emptied, so a listed cluster still holds) is RED, and its twin is GREEN.
+- **F160's close:** F160-20261112T133146Z-79 is cancelled with its reason and resubmitted, so the close covers this commit.
