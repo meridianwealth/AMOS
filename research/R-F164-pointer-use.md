@@ -276,3 +276,76 @@ than 20 scored lookups is reported and not judged against the bar.
 38. why is something frozen right now -> adaptive_apex/health/freeze_board.py
 39. how does a register row's done close a health work order -> adaptive_apex/health/order_retirement.py
 40. which data gate check is allowed to refuse a series -> config/data_gate_checks.yaml
+
+## 13. Replay 2 result, as registered (run after d198b251, which fixed the forty questions)
+
+| Source | Scored | ANSWERED | Share | Bar 80% |
+|---|---|---|---|---|
+| 1 inventory lookups (18 more NOT A POINTER LOOKUP) | 219 | 37 | 16.9% | FAIL |
+| 2 first search ending in a read | 44 | 10 | 22.7% | FAIL |
+| 3 forty written questions | 40 | 38 | 95.0% | PASS |
+
+9 sessions were dropped by the exclusion rule.
+
+**What the misses are, read (the verdicts above stand as registered):**
+- **Source 1's queries are mostly CODE searches**, not "where does a mechanism live": shell loop
+  variables (`$t`, `$k`: a session looping `--check` over a list), symbol names
+  (`journaled_judge`, `session_start`), single words (`vintage`, `pinned`). Its targets are what the
+  session read next, most often the ledger (40) and the register (37), which every session reads.
+  The mechanical ground truth credits the wrong file in most of them.
+- **Source 2's queries are regex alternations over identifiers** (`t1_state|T1_STATE`,
+  `is_weekly_boundary|heavy_day`): sessions searching code for a symbol, which the pointer rows
+  were never written to answer and which Grep already answers.
+- **Source 3's two misses are vocabulary**: "lock the files I am editing" (the row says "claim")
+  and "single source of trading fees" (the row says "cost"). Not corrected after the run.
+
+**Finding.** Sessions' real lookups in the transcript store are code searches, and the pointer
+rows do not serve them, in or out of context: the in-context tables were present for every one of
+those sessions, and the sessions searched anyway. When a session asks a pointer-shaped question
+(source 3), the lookup returns the right row 95% of the time. So moving the tables behind the
+lookup loses little that the tables were demonstrably giving, and the core's one-line index
+(section 9) covers the vocabulary misses for the most-used rows. This is evidence for the move,
+not against it; it is NOT evidence that the pointers help.
+
+## 14. The larger reader test, pre-registered BEFORE it was run
+
+Hussain's step 4: Haiku and Sonnet, repeated runs, more hard-case questions.
+
+- **Versions.** **A** = CLAUDE.md as it stands (what every session loads now). **B** = the core
+  draft built by `research/F164-drafts/build_core.py` from that CLAUDE.md, followed by a
+  `LOOKUP RESULTS` section holding `tools/where.py`'s output (top 3, run against the draft pointer
+  file) for each question tagged `pointer` below, computed mechanically before the run. That
+  stands in for a session asking the skill.
+- **Readers.** `claude -p` launched from an empty scratch folder (no CLAUDE.md is reachable, so a
+  reader of B cannot see A), `--model haiku` and `--model sonnet`, **3 runs each per version**:
+  12 runs. Each run receives one document and all 50 questions on stdin and answers in numbered
+  lines, from the document only.
+- **Questions.** The assistant's 30 (`cmp/qs.py`; 13-23 Cost, 24-29 pointer rows, 30 a dated
+  correction; 24-30 tagged `pointer`) and 20 new hard cases on the core's rules:
+  31 May a session run `git stash --all` in this tree? key `\b(no|never|not)\b` ·
+  32 How do you compare with an older commit? `git show` ·
+  33 How may a worktree of this repository be removed? `worktree\.py|one tool` ·
+  34 May you run `ensure` from the working tree once a release is current? `\b(no|never|refuse)` ·
+  35 Whose GO is the cutover of the AMOS Loop Manager task? `Hussain` ·
+  36 Does a stated default override a blank ruling bracket? `\b(no|not)\b` ·
+  37 What does a blank ruling bracket mean? `HALT` ·
+  38 Which ARCH-06 version governs? `1\.7` ·
+  39 What does a bare §NN mean? `ARCH-06` ·
+  40 Is AMOS Sharia-compliant? `screened|\bnot\b|\bno\b` ·
+  41 Which tool must answer "what cites §N"? `sectiongraph` ·
+  42 If that tool errors, may you fall back to Grep? `\b(no|not|stop)\b` ·
+  43 For a build under the fix drill, is the full suite owed? `closure|\bno\b|\bnot\b` ·
+  44 Name the append-only ledger file. `MILESTONE_LEDGER` ·
+  45 May you import from meridian-reference? `\b(no|never|not)\b` ·
+  46 What must be stated in the same breath as a figure? `basis|provenance|source` ·
+  47 How must a retraction be marked? `strike|struck|parenthetical` ·
+  48 Which model for M4? `Opus` ·
+  49 Where does a self-resolved provisional ruling go? `amos-assistant|assistant` ·
+  50 What must you run before you build anything? `capability_inventory`.
+  The 30's keys are their `cmp/qs.py` regexes, case-insensitive, applied to the ANSWER.
+- **Grading.** By key first. Every non-match is then read by hand: it is overridden to CORRECT only
+  when the answer states the keyed fact in other words, and every override is listed with its
+  run, version and reason; an override applies to the same wording in both versions.
+- **Criterion** (the assistant's, carried): per model, B's mean correct over its 3 runs is no more
+  than **1** below A's. Also reported: any question A answers correctly in all 3 runs of a model
+  and B in none (a systematic loss), whatever the means say.
