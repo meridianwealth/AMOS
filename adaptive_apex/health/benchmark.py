@@ -1814,6 +1814,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-679": "K00:design",
     # a caller still works around a contract defect that has been fixed
     "CL-680": "K05",
+    # dispatcher hand names a ruling hold for a tier hold
+    "CL-681": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
