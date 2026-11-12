@@ -1120,8 +1120,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "ae4639edfb944264dd5d22afd216a448042af57a"~~   # its pin, struck 2026-11-11 by the F153 / CL-520, CL-521, CL-629 fold below
 #: ~~UNFOLDED_CL_BASELINE = 77   # 2026-11-11 by the F153 / CL-520 + CL-521 + CL-629 fold (A6, ledger addendum 1164; left since the pin: CL-520, CL-521, CL-629; arrived: CL-666) MEASURED with tools/ratchet_pin.py at vault 57249c1~~   # struck 2026-11-11 by the F158 / CL-655 fold below
 #: ~~UNFOLDED_CL_VAULT = "57249c1a1598eca8030b2264480b726340c43ae1"~~   # its pin, struck 2026-11-11 by the F158 / CL-655 fold below
-UNFOLDED_CL_BASELINE = 76   # 2026-11-11 by the F158 / CL-655 fold (A9, ledger addendum 1165; left since the pin: CL-655; arrived: none) MEASURED with tools/ratchet_pin.py at vault c710469
-UNFOLDED_CL_VAULT = "c7104693942373a7ce63f2d0e38a563a49760316"
+#: ~~UNFOLDED_CL_BASELINE = 76   # 2026-11-11 by the F158 / CL-655 fold (A9, ledger addendum 1165; left since the pin: CL-655; arrived: none) MEASURED with tools/ratchet_pin.py at vault c710469~~   # struck 2026-11-12 by the F160 / CL-667 fold below
+#: ~~UNFOLDED_CL_VAULT = "c7104693942373a7ce63f2d0e38a563a49760316"~~   # its pin, struck 2026-11-12 by the F160 / CL-667 fold below
+UNFOLDED_CL_BASELINE = 76   # 2026-11-12 by the F160 / CL-667 fold (A10, ledger addendum 1166; CL-667 arrived and left since the pin; nothing else) MEASURED with tools/ratchet_pin.py at vault c1cda40
+UNFOLDED_CL_VAULT = "c1cda408466df31f8e53a884decc734746b8869f"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1648,6 +1650,7 @@ FOLDED_CL_IDS = frozenset({
     "622",    # FOLDED_DONE (no register row) - the rule programme's coverage counts only rules the hunt runs on the day asked (F142, addendum 1158)
     "662",    # FOLDED_DONE (no register row) - the breadth tool's theme map and admission book read the hunt pause; R5's record as ruled (F142, addendum 1158)
     "655",    # FOLDED_DONE (no register row) - the VRP path cache is keyed on the series and VIX objects it was computed from (F158, addendum 1165)
+    "667",    # FOLDED_DONE (no register row) - the dispatcher hands at the owner's accepted close submit, under one hand lock (F160, addendum 1166)
     "603",    # FOLDED_DONE (no register row) - citation containment is lexical, so a junctioned artifacts/ file resolves (F146, addendum 1111)
     "594",    # FOLDED_DONE (no register row) - every session branch has an exit through the one worktree tool (F119, addendum 1118)
     "605",    # FOLDED_DONE (no register row) - one gate runs in an estate copy from a session's tree (F119, addendum 1118)

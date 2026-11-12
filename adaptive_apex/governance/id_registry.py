@@ -2504,6 +2504,9 @@ CL_DISPOSITION: dict = {
     # F158 (2026-11-11, A9, addendum 1165): CL-655 the VRP path cache serves a path only for the series and
     # the VIX dict it was computed from, through _series_slot, shared with _ema (74b4e29d; vault c7104693)
     "655": FOLDED_DONE,
+    # F160 (2026-11-12, A10, addendum 1166): CL-667 the dispatcher hands at the owner's accepted close submit,
+    # every hand under one hand_lock, and a red that comes back stays on its owner's start text (4d2095f3; vault c1cda40)
+    "667": FOLDED_DONE,
     # F119 (2026-11-11, A1, addendum 1143): CL-643 a name Claude Code generated binds no hand: the start hook
     # declines it and every act written under a session name asks who runs it (14d23e60, a037151a); CL-649
     # the nightly reads Session-Observed against Commit-Session, HC.governance.session_identity (037c56ee)
