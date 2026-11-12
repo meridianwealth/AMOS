@@ -1314,7 +1314,7 @@ CLUSTERS = (
     Cluster(
         key="F96-SUITE-WRITES-REPO-CACHE",
         mechanism="suite tests write into the repo's own cache folder, and a test that keys its skip on that folder's existence turns red by order",
-        rows=("333", "483"),
+        rows=("333", "483", "686"),
         founded_on=("333",),
         files=("tests/test_f43_trusted_prefix.py", "adaptive_apex/data_vendors/market_data.py"),
         tier=2,

@@ -1824,6 +1824,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-684": "K00:design",
     # no scheduled trading-outcome headline
     "CL-685": "K00:design",
+    # CL-483's residue: rows the fixed mechanism already wrote into the live
+    # vintage ledgers
+    "CL-686": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
