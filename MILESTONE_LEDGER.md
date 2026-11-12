@@ -99237,3 +99237,34 @@ LEFTOVERS: E1 adds one probe per red, and a bisection over first-parent commits 
 RULINGS: none owed.
 
 FILES: adaptive_apex/governance/red_cause_probe.py; tools/close_queue.py; tests/test_cl673_rerun_pin_and_env.py; research/R-F140-rerun-pin-and-env-label.md (86a323c8); adaptive_apex/governance/close_queue.py (bd47bcf2, `fold` only); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (b939c66f: CL_DISPOSITION "673", "674" and "675" FOLDED_DONE, FOLDED_CL_IDS, the ratchet 76 to 81 with its pin moved to vault 7cd42b9, MEASURED with tools/ratchet_pin.py); vault 05-build/open-items.md (da3800f the Status cells, 7cd42b9 their addendum number by strike); MILESTONE_LEDGER.md (this addendum).
+
+## Addendum 1172 — F149 CL-616: RP-REVIEW-2, the reviewer's qualification on the accepted 27 commits: a pilot of USD 8.65, the grader FAILED its own pre-registered discrimination test, the spend stopped, and line-anchored findings proposed (session A1; 2026-11-12)
+
+**The hand.** Hussain's rulings, in the dated notes under addendum 1170. *"a accepted"*: the 27-commit answer key. *"1"*: the reviewer qualification spend, up to USD 55, staged with a pilot first, read at the ruled bar 0.60. Worked on tree wt-A1.
+
+**Built (fb120d33, committed before any model ran).**
+- `role_cases.review_key` draws each introducing commit's answer key from the data alone: the files holding the lines it wrote that a later fix removed, the identifiers only on those lines, and decoys from its other lines.
+- `agent_roles` gains RP-REVIEW-2 (Wilson, bar 0.60), the reviewer's replay, and `grade_review_case`.
+- `scripts/run_role_replay.py` gains `--draw-review` and `--futility`.
+- The answer key: `artifacts/cl616_role_replays/RP-REVIEW-2_cases.json`, 27 commits.
+- Criteria Q1 to Q3: `research/R-CL616-szz-challenges.md` section 7.
+
+**The pilot (92579fba).** The first 5 commits on each model, USD 8.65:
+- claude-haiku-5-5: 2 of 5
+- claude-sonnet-5-5: 1 of 5
+- claude-opus-5-5: 3 of 5
+
+**Q2 FAILS.**
+- The decoy passes 11 of 15 reviews against the key's 6.
+- A symmetric decoy, re-graded on the paid replies at no cost, still passes 8.
+- 12 of the 15 reviews name a key file at all.
+
+The identifier grader cannot tell a found fault from a finding near it. **By the pre-registration no model can qualify on it**, so the full runs (about USD 38) were not started. The grader is also too strict. Opus named the right mechanism (`state_history`) in the module where it lives. The fix changed a different file, so the grade read FAIL.
+
+**Suite.** test_cl616_role_registry, test_cl616_role_cases and test_46_7_not_satisfiable: 85 collected, 85 passed. scripts/mc_cl616_role_registry.py: 0 clauses fail.
+
+LEFTOVERS: the reviewer's grader: line-anchored findings, a judge model, or stop, with USD 46.35 of the approved 55 unspent — `RULING CL-616`
+LEFTOVERS: the eight roles named and not defined are presented one by one as each is defined — `RULING CL-616`
+
+RULINGS: RP-REVIEW-2's grader is raised to Hussain through amos-assistant with three options and a recommendation, (a) line-anchored findings (research section 8). The spend stopped by the pre-registration, not by a ruling. No provisional was self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/role_cases.py; adaptive_apex/governance/agent_roles.py; scripts/run_role_replay.py; tests/test_cl616_role_registry.py; research/R-CL616-szz-challenges.md; artifacts/cl616_role_replays (RP-REVIEW-2's answer key and the three pilot records).
