@@ -254,3 +254,34 @@ file and a range of at most `REVIEW_MAX_RANGE` (30) lines that overlaps its faul
   Otherwise no model qualifies.
 - **Q3, spend.** Per-run cap USD 3.00, `--futility` on, a model started only if its pilot-projected cost fits,
   and USD 46.35 in all.
+
+## 10. RP-REVIEW-3 pilot: the grader now discriminates, and the reviewers do not find the fault; P1 fails, so the reviewer stays advisory (written after)
+
+**The pilot.** The first 5 commits on each model, USD 8.45:
+- claude-haiku-5-5: 0 of 5
+- claude-sonnet-5-5: 1 of 5
+- claude-opus-5-5: 1 of 5
+
+The records are `artifacts/cl616_role_replays/2026-11-12_reviewer_at_submit_*_2.json`.
+
+Pooled over the 15 reviews, the key passes 2 and the decoy 0. The difference is 1.52 standard errors against
+the 2 required, so **P1 FAILS**. By the pre-registration, and by Hussain's ruling, *"if it fails, the reviewer
+stays advisory"*, the full set was not run.
+
+Total reviewer spend: USD 17.10 of USD 55 (RP-REVIEW-2's pilot USD 8.65, this pilot USD 8.45).
+
+**What the result says, as distinct from RP-REVIEW-2's.** The decoy now never passes, so the line-anchored
+grader DOES separate a hit from a near miss. What fails is the reviews themselves. Three of the 15 replies held
+no parsed finding at all. The rest named real-looking defects elsewhere in the same commits, not the fault a
+later fix removed. Opus on 01da3121, for example, reported its new receipts never reaching the work-order path
+in full_assurance.py, while the key's lines were in loop_stages.py.
+
+Two readings fit the 15 reviews, and the data cannot separate them:
+- these models, reviewing a whole commit cold, rarely flag the one defect that was later fixed;
+- the later-fixed defect was often not visible in the introducing diff alone.
+
+The second reading is SZZ's own known limit (Rodríguez-Pérez 2020): many faults are found only by what they
+later break.
+
+**The reviewer at submit therefore stays ADVISORY ONLY.** Its findings inform the owner and never move a
+verdict, as ruled.

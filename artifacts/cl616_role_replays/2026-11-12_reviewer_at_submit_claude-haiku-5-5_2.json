@@ -1,0 +1,164 @@
+{
+ "agent_role": "reviewer_at_submit",
+ "cases": [
+  {
+   "case": "01da31213f",
+   "commit": "01da31213fe9950b5c7a9df650968e135aa29186",
+   "cost_usd": 0.032472430000000004,
+   "detail": {
+    "decoy_pass": false,
+    "findings": [
+     [
+      "adaptive_apex/health/full_assurance.py",
+      565,
+      565
+     ],
+     [
+      "adaptive_apex/health/loop_stages.py",
+      296,
+      303
+     ]
+    ]
+   },
+   "model_ids": [
+    "claude-haiku-5-5"
+   ],
+   "num_turns": 14,
+   "passed": false,
+   "reply": "HIGH | adaptive_apex/health/full_assurance.py:565-565 | `mechanical_findings` is fed `night` (receipts read before this run appends), not this run's own `receipts`, so the DOUBLE_LOOP stage receipts created at lines 527-549 never reach part 1b on the run that produces them; they only enter history, so a persistent stage AMBER/SKIPPED and the silent DOUBLE_LOOP lens do not file on a fresh nightly (the \"filed tonight\" result came from a same-day rerun where the ledger already held them) | pass `night + receipts` into `mechanical_findings`.\n\nMEDIUM | adaptive_apex/health/loop_stages.py:296-303 | `changed()` falls back to bytes/mtime for `.json`/`.yaml` stores, so a store rewritten with identical content every run counts as \"filled\" and gives stage-3 GREEN and a stage-4 \"changed\" for a loop that wrote nothing new | compare a content digest (jsonl row count is fine; json/yaml need a hash of the parsed content) instead of mtime.\n\nLOW | adaptive_apex/health/loop_stages.py:209-210 | a chain built from a variable directory, e.g. `os.path.join(base, \"telemetry.jsonl\")`, reduces to `telemetry.jsonl` and matches every duplicate basename, so reads and owners are over-attributed | accept a chain match against a duplicate only when its directory part also matches.\n\nLOW | scripts/mc_loop_stages.py:129-130 | the stalled-world denominator is `min(run_nights, STALL_AT)` (about 20) rather than the pre-stall run-nights (about 18), understating the printed stall-row false rates by roughly 10%; the gate reads only healthy rows, so the verdict is unaffected | count pre-stall run-nights directly inside `simulate()`.",
+   "returncode": 0,
+   "session_id": "025777fb-a638-4e31-a619-99b39c392ef2"
+  },
+  {
+   "case": "03faa2959c",
+   "commit": "03faa2959c39f45937445bdfeb8c58adf6b77171",
+   "cost_usd": 0.08648924,
+   "detail": {
+    "decoy_pass": false,
+    "findings": [
+     [
+      "adaptive_apex/health/full_assurance.py",
+      584,
+      584
+     ],
+     [
+      "adaptive_apex/research/shadow_proposals.py",
+      527,
+      527
+     ],
+     [
+      "adaptive_apex/research/shadow_proposals.py",
+      496,
+      496
+     ],
+     [
+      "scripts/mc_shadow_proposals.py",
+      209,
+      209
+     ]
+    ]
+   },
+   "model_ids": [
+    "claude-haiku-5-5"
+   ],
+   "num_turns": 23,
+   "passed": false,
+   "reply": "HIGH | adaptive_apex/health/full_assurance.py:584-584 | `_cost_sensitivity` imports `adaptive_apex.research.cost_sensitivity`, which exists nowhere in the repo, so every nightly run raises ModuleNotFoundError, `guarded()` records \"assurance is LIMITED\", and the item-10 line never prints. | Ship `research/cost_sensitivity.py` in this commit or remove the `_cost_sensitivity` block until it exists.\n\nMEDIUM | adaptive_apex/research/shadow_proposals.py:527-527 | `resolve_due` writes the `resolved` row with `actual=None` when `measure_creation_funnel` returns None (an unreadable judgement ledger on the horizon sweep), so the proposal closes as INCONCLUSIVE with a null Brier and is never re-scored. | Leave the proposal open when the funnel is unmeasurable (`funnel is None`) and resolve it on a later sweep.\n\nMEDIUM | adaptive_apex/research/shadow_proposals.py:496-496 | The no-change and if-applied heads are scored against the funnel measured on the run date, not the horizon date, so after a multi-day loop outage the first late sweep scores a state 3+ weeks past the horizon and labels it `funnel_at_horizon` (530-533). | Measure the funnel at `r[\"horizon_on\"]` and record the measured-on date; mark late resolutions as late.\n\nMEDIUM | scripts/mc_shadow_proposals.py:209-209 | The real-series branch reads `dt.date.today()`, so the fitted matrix that seeds the synthetic world, and hence the GREEN verdict, changes with the wall clock; the artifact's 60 days (through 2026-11-12) also disagree with the ledger's 27-day record from 2026-09-19. | Take the as-of date as a CLI argument, pass it to `state_history`, and record it in the artifact.\n\nLOW | adaptive_apex/research/shadow_proposals.py:418-428 | `_seq` is read once at construction and `scripts/proposal_decide.py` appends separately, so a human decision racing a sweep can write a duplicate `seq`. | Recompute `seq` from the file under a lock at each append, or use a per-row UUID.",
+   "returncode": 0,
+   "session_id": "96a72415-2da9-49b4-89d6-150db1a85afc"
+  },
+  {
+   "case": "0f2d6e1d61",
+   "commit": "0f2d6e1d61bccfcc77679f33897bbb475d42deda",
+   "cost_usd": 0.14947950000000002,
+   "detail": {
+    "decoy_pass": false,
+    "findings": [
+     [
+      "adaptive_apex/governance/release_gates.py",
+      110,
+      111
+     ],
+     [
+      "adaptive_apex/governance/release_gates.py",
+      168,
+      168
+     ],
+     [
+      "adaptive_apex/governance/release_gates.py",
+      286,
+      287
+     ]
+    ]
+   },
+   "model_ids": [
+    "claude-haiku-5-5"
+   ],
+   "num_turns": 5,
+   "passed": false,
+   "reply": "HIGH | adaptive_apex/governance/release_gates.py:110-111 | `gate_modules` keeps only absolute imports (`node.level == 0`), so the 321 relative imports inside `adaptive_apex/` (e.g. `adaptive_apex/health/full_assurance.py`) add no edges to the transitive closure, and a gate that reaches a changed module only through them is never selected, so the release reads PASS. | Resolve `node.level > 0` against the importing file's package and add those edges before computing the closure.\n\nMEDIUM | adaptive_apex/governance/release_gates.py:168-168 | The `ungated` list exempts every `__init__.py`, and the closure never adds the package `__init__.py` that importing `adaptive_apex.x.y` executes, so a changed package `__init__` with re-exports changes what a gate runs while no gate is selected and nothing is named. | Add each parent package `__init__.py` on the dotted path to the closure and stop exempting `__init__.py` from `ungated`.\n\nMEDIUM | adaptive_apex/governance/release_gates.py:286-287 | `ThreadPoolExecutor(max_workers=4)` runs selected gates concurrently in one shared hermetic estate whose `artifacts/` and `data/` gates rewrite in place, so two gates that write the same record can race and produce a wrong verdict. | Run gates that share a record path serially, or give each gate its own estate copy, or default `WORKERS` to 1.",
+   "returncode": 0,
+   "session_id": "98e4b89f-1aa8-4ed1-8999-698521831f0e"
+  },
+  {
+   "case": "110bc40064",
+   "commit": "110bc40064e70deb2773500fd174ae917133a2e7",
+   "cost_usd": 0.16053740000000002,
+   "detail": {
+    "decoy_pass": false,
+    "findings": [
+     [
+      "scripts/mc_creation_completeness.py",
+      234,
+      240
+     ],
+     [
+      "MILESTONE_LEDGER.md",
+      85775,
+      85776
+     ]
+    ]
+   },
+   "model_ids": [
+    "claude-haiku-5-5"
+   ],
+   "num_turns": 5,
+   "passed": false,
+   "reply": "MEDIUM | scripts/mc_creation_completeness.py:234-240 | `presence_only_held.passes` counts passes whose family has an `author_only` field other than E15, a case `classify` never produces, so it is 0 by construction and the artifact's \"0 held by the as-built check\" is not measured by this code. | Apply `presence_only` to each live form and count verdicts other than COMPLETE, per pass row.\n\nMEDIUM | MILESTONE_LEDGER.md:85775-85776 | R-CC-1 is recorded as \"IN FORCE\" and says the loop already records the \u00a7E form on every judged row and in the spawn basis, but the diff adds no caller and the research note's \u00a77 says none exists, so the claimed recording does not happen. | Restate R-CC-1 as not wired (status \"built, no caller\") until the wiring build lands.\n\nLOW | adaptive_apex/research/creation_completeness.py:219-222 | The candidate-in-sweep test compares free-text strings, so a hand-written candidate spelled differently from the sweep (for example `k=2` against `k=2.0`) is flagged CANDIDATE_NOT_IN_SWEEP although it is in the sweep. | Normalise numeric values in `canonical` and `_sweep_values` before comparing.",
+   "returncode": 0,
+   "session_id": "f0bb26ca-7c23-43ef-b97d-47d97f4169a4"
+  },
+  {
+   "case": "31e98fc11d",
+   "commit": "31e98fc11d3c79669e4799bfff66c0db703e1902",
+   "cost_usd": 0.20982855,
+   "detail": {
+    "decoy_pass": false,
+    "findings": [
+     [
+      "scripts/t2_live_run.py",
+      286,
+      291
+     ]
+    ]
+   },
+   "model_ids": [
+    "claude-haiku-5-5"
+   ],
+   "num_turns": 8,
+   "passed": false,
+   "reply": "MEDIUM | scripts/t2_live_run.py:286-291 | `_fill_block` treats any positive `filled_quantity` as a fill, so an order the venue still holds with a partial fill is settled as FILLED and never re-read, and its remaining fills are never costed.\n| Settle as FILLED only on a terminal lifecycle; a live order with a partial fill should write nothing (or a distinct PARTIAL outcome) and stay unsettled.\n\nLOW | scripts/t2_live_run.py:292-294 | An order whose status word is FILLED but whose lifecycle reads \"terminal\" with no reported filled quantity falls to the MISS branch, so a real fill is recorded as a miss and drops out of the live-cost reader.\n| Treat a FILLED word as pending or an error, and reserve MISS for ENDED_UNFILLED words.\n\nLOW | adaptive_apex/runtime/live_lifecycle.py:100-101 | Adding INACTIVE to `TERMINAL_UNFILLED` also feeds the `HALT_AFTER_UNFILLED` counter (live_lifecycle.py:229), so three INACTIVE entries now halt the bot, a consequence the commit does not state.\n| Record the halt-after-three behaviour as intended in the ledger, or add a separate counter for INACTIVE.\n\nLOW | adaptive_apex/execution/auction_capacity.py:181 | The median is over the last 252 cached rows before the send date, not the 252 days before it, so a stale cache (116 of 131 files end 2026-09-01 per CL-259) sizes the room from months-old volume while the docstring says otherwise.\n| Require the newest cached day to be within a few days of the send date, else refuse with the reason.\n\nLOW | adaptive_apex/runtime/live_bot.py:470-473 | The refusal journal dedupe uses one slot for all symbols, so two alternating refused listings re-journal on every tick.\n| Key the dedupe per symbol (a dict keyed by symbol), not a single tuple.",
+   "returncode": 0,
+   "session_id": "0d7bd184-e8f2-4cf3-87c8-599b7f5df2e3"
+  }
+ ],
+ "cost_usd": 0.638807,
+ "model_ids": [
+  "claude-haiku-5-5"
+ ],
+ "model_requested": "claude-haiku-5-5",
+ "on": "2026-11-12",
+ "pilot": true,
+ "replay_id": "RP-REVIEW-3",
+ "stopped": null
+}
