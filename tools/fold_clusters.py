@@ -1946,6 +1946,15 @@ CLUSTERS = (
         tier=2,
         note="Hussain 2026-11-12, ledger note 308d38dd: \"I will take your first, third and fourth advice\"; \"for now just keep it logged as faults\" DECLINED PROPOSALS at intake — F118-RELEASE-GATE-CLEARING: clears release-gate reds; it allocates no build capacity; F160-LIVE-DISPATCHER: dispatches the next approved cluster in wave and tier order; this adds a measured trading-pipeline basis and a capacity share, a different mechanism; F167-RESEARCH-CARRY: carries research across hand-overs; it does not decide what is built.",
     ),
+    Cluster(
+        key="F170-SHADOW-PROMOTION-NOT-APPLIED",
+        mechanism="the focus allocator ledgers a shadow promotion and no tick applies it, so the challenge cannot change the focus",
+        rows=("687",),
+        founded_on=("687",),
+        files=("adaptive_apex/prospecting/focus_allocator.py", "scripts/run_prospecting.py"),
+        tier=3,
+        note="found by A4 building F110 (CL-381), 2026-11-12: the research note's premise that promotions are changes was refuted on the ledger DECLINED PROPOSALS at intake — F156-DISCOVERED-BASIS-MISATTRIBUTED: F156 is which screening basis a catalogue-discovered approval carries; this is whether the focus allocator applies its own challenge result; they share only run_prospecting.py.",
+    ),
 )
 
 

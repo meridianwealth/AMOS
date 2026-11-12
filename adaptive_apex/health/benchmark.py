@@ -1827,6 +1827,8 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-483's residue: rows the fixed mechanism already wrote into the live
     # vintage ledgers
     "CL-686": "K05",
+    # a shadow promotion is recorded and nothing applies it
+    "CL-687": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
