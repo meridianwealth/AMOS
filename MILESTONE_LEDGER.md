@@ -99503,3 +99503,38 @@ FILES: adaptive_apex/contracts/order_tagging.py; adaptive_apex/connectors/venue_
 - **Tests, edited by function identity:** 13 functions retired by name, 9 of them tests (the H10 plant, twin and outside-the-batch case; the exemption plant and twin; the reads-built plant, twin and both unsubmitted cases), plus their helpers. 5 priority tests were added; the plant, a gate blocking tier 3 on an in-flight tier-2 build, is RED. The file went from 69 collected to 65. The closure set (17 files) went from 423 collected and 423 passed to 419 collected and 419 passed.
 - **Live, read-only, after the build:** the pick offers F117 RESEARCH ONLY, because F21-GOVERNANCE-TOOLING (ALONE) is open and building. While F21 builds, ALONE drains every build hand. That is now the binding constraint, and it is not the tier order.
 - **F160's close** F160-20261112T153351Z-82 is cancelled with its reason and resubmitted.
+
+## Addendum 1178 — F160-LIVE-DISPATCHER: the tier order becomes a PRIORITY, NOT A BLOCK, as Hussain ruled, and CL-681 FIXED — a build-order hold is never worded as a ruling hold (session A10, worktree wt-A10; 2026-11-12)
+
+**Asked for.** Hussain ruled the tier rule three times on 2026-11-12, each recorded in amos-assistant's dated notes under addendum 1169:
+- an exemption list;
+- built, not closed;
+- finally: *"it shouldnt block tier 3 till tier 1 and 2 are built ... tier 3 doesnt have to wait for 1 and 2 to finish building but tier 1 and 2 should be delegated first"*.
+
+This addendum records the last one as built, and CL-681, which A4 measured and logged into F160.
+
+**Built.**
+- **The priority order (bc799c88).** `dispatcher.pick_next` sorts ready clusters gated tier last, then by wave rank. Every approved tier-1/2 cluster free to hand goes first, and once none is left to hand, tier 3 is handed for BUILD at once, whatever is in flight. It supersedes the block of 2026-10-06 as built for CL-669 and both same-day refinements, which stay on the record under addendum 1169. `TIER_GATE_EXEMPT` is retired with its reason: nothing holds a tier-3 build back any more. ALONE and the ruling-blocked research path stay.
+- **CL-681 (d81ca782).** A research-only hand held by the build order now carries `dispatcher.ORDER_HOLD`, *"RESEARCH ONLY to station 3 (held by the build order, not by a ruling)"*, marked on `Pick.hold`. A ruling hold keeps `RESEARCH_ONLY`, and `start_lines` reads either. A4's F110 hand read "ruling-blocked" while its only row, CL-381, was ruled in addendum 886.
+
+**Test edits, by function identity, stated against the standing rule.** The ruling made nine committed tests assert the superseded block, and they were retired whole, by name, with their helpers (13 functions in all):
+- the H10 plant, twin and outside-the-batch case;
+- the exemption plant and twin;
+- the reads-built plant, twin, and both unsubmitted cases.
+
+Five priority tests were added. Their plant, a gate blocking tier 3 on an in-flight tier-2 build, is RED. The file went from 69 collected to 65, then 68 with CL-681's 3.
+
+**Suite.**
+- The priority order, closure set (test-select-4, 17 files): before 423 collected and 423 passed, after 419 collected and 419 passed.
+- CL-681: 419 to 422 collected, 422 passed.
+- Fold: `test_one_register` and `test_id_registry` 37 collected, 37 passed.
+
+**Live, read-only, after both builds.** The pick offers F117 research only, under `ORDER_HOLD`, because F21-GOVERNANCE-TOOLING (ALONE) is open and building. **ALONE is now the binding constraint, not the tier order.**
+
+LEFTOVERS: sessions already holding research-only tier-3 hands (A6 F141, A8 F126, A10 F45) learn they may build only by a message, because their hand rows carry the old words and the board is append-only — `ROUTED — amos-assistant sends the one-line message, with the ALONE question below`
+
+LEFTOVERS: while F21 (ALONE) builds, an existing tier-3 hand that starts building takes a claim that F21's alone claim must wait for — `ROUTED — Hussain's call through amos-assistant: let them build now (F21 waits on their claims), or hold them until F21 lands`
+
+RULINGS: none owed by this build. The question in the second leftover is Hussain's.
+
+FILES: adaptive_apex/governance/dispatcher.py and tests/test_cl667_dispatch_on_submit.py (bc799c88, d81ca782); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (b19c54f8: CL_DISPOSITION "681" FOLDED_DONE, FOLDED_CL_IDS, the ratchet held at 76 with its pin moved to vault 4a71807, MEASURED with tools/ratchet_pin.py); vault 05-build/open-items.md (4a71807, the CL-681 Status cell); MILESTONE_LEDGER.md (this addendum).
