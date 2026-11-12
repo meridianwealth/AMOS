@@ -99544,3 +99544,74 @@ RULINGS: none owed by this build. The question in the second leftover is Hussain
 FILES: adaptive_apex/governance/dispatcher.py and tests/test_cl667_dispatch_on_submit.py (bc799c88, d81ca782); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (b19c54f8: CL_DISPOSITION "681" FOLDED_DONE, FOLDED_CL_IDS, the ratchet held at 76 with its pin moved to vault 4a71807, MEASURED with tools/ratchet_pin.py); vault 05-build/open-items.md (4a71807, the CL-681 Status cell); MILESTONE_LEDGER.md (this addendum).
 
 *Dated note under addendum 1178, 2026-11-12 (session amos-assistant) — TRADING-FIRST DIRECTION given by Hussain in the assistant session, recorded at the ledger's end; it bears on no row of this addendum.* Asked for an honest view of the estate, the assistant advised (1) a capacity budget that sends most build capacity to the trading pipeline (creation yield, the paper book trading, net-of-cost edge, the path to a first live order), with governance and tooling on a smaller fixed share unless it blocks trading; (2) a pause on new process machinery unless it removes work; (3) delegating routine decisions to engineering, keeping the HALT classes and money for Hussain; (4) one weekly headline number: strategies with measured edge, and trades in paper. Hussain: "I will take your first, third and fourth advice. second one we'll look into it later". He also corrected the reading of the last two weeks: the process work was "boosting our tommorrow", and the close record bears it out (closes CLOSED per day: 3, 2, 1, 5 on 11-06..09; 17, 20 and 15+ on 11-10..12). The share, the delegated decision classes and the metric's exact definition come back to him for confirmation before they bind.
+
+## Addendum 1179 — F98-IN-PLACE-STORE-WRITES: CL-672 FIXED and CL-544 folded — a guarded line reader no longer loses the row a restarted loop glues onto a hard stop's NUL residue. The census no longer counts a `try` as safe on its own, and the order journal names crash residue apart from corruption (session A2, worktree wt-A2; 2026-11-12)
+
+**Handed.** F98-IN-PLACE-STORE-WRITES#7 was dispatched to A2 on 2026-11-12 from batch B-1, row CL-544. CL-544 already read FIXED (A7, addendum 1159; builds 0ed2d5ce, 87bb1072 and the remainder f2ca5601, which moved `scripts/t2_live_run.py`'s reads and is recorded here for the first time). No close had been submitted, and the hand had been released unverified three times. Verifying it found the residual below.
+
+**The gap (R3), found by verifying the fix.** CL-544's census counted a per-line `json.loads` inside a `try` that skips the line as GUARDED. On the text `{"a":1}`, NULs then `{"a":2}`, then `{"a":3}`, the shared reader keeps all three rows and the guarded form keeps rows 1 and 3, silently. Since R-CL544-1 the loop restarts ON the residue rather than after a person's cut, so the first row of every restart after a stop is glued to the NUL run. CL-544's own gate reads that drop RED (`--plant-drop-line`, I3/I4 in 246 of 1,200 worlds). The census and the gate contradicted each other on the same drop: R4 clause (a), the contradiction IS the finding. The census measured 136 sites, 132 GUARDED, 0 findings.
+
+Three consumers did worse than drop the row:
+- `runtime/order_event_log._last_seq` walked back past it, handing the next order event a used sequence number.
+- `t2_live_run._book_adopted` would write a second adopted row for one venue order.
+- `prospecting/fabric_ledger.read_all` and `series/provenance._iter_rows` RE-RAISE in their handler, so they still raised on a NUL line, as CL-544 misses.
+
+It was logged through the door as CL-672 (repository 182d5393, vault d5565a77), joined to F98. A read-only scan of the live data folder found no `.jsonl` store holding a NUL byte on 2026-11-12, so nothing is being lost today. The exposure is the next hard stop.
+
+**The build (2d833e06).**
+- `adaptive_apex/governance/jsonl_rows.py` `lines(source, path=None)`:
+  - A line with no NUL is yielded UNCHANGED, so on an undamaged store it is the identity and every reader behaves exactly as before.
+  - A line with a NUL is split by `parse_lines`' own rule and yields only its pieces that are JSON objects.
+  - It names the residue once per path when given one.
+- 105 loop readers were wrapped mechanically. A rewriter wrapped a loop's iterable only where the loop variable is the parsed value, and refused every other shape.
+- 6 were migrated by hand:
+  - `scripts/loop_fabric.py`, where `before` counts raw lines, so the skip comes before the split;
+  - `reporting/receipts.py`, whose torn check counts the list it walks;
+  - `close_queue.read` and `pool_witness.witness`;
+  - the two loops in `testing/intake.py`, once A3 released it, with the CL-663 block in `intake.verify` untouched.
+- The order journal:
+  - `ReadResult.residue_lines` names a NUL line as crash residue, not corruption.
+  - The glued intent is read with its checksum.
+  - `_last_seq` reads past it.
+  - `alerts/activity.py` counts residue in its unreadable figure.
+- `store_read_census`:
+  - A guarded parse is clean only inside a loop over `jsonl_rows.lines(...)`.
+  - A handler that re-raises is STRICT, not guarded, and is clean on the same footing.
+  - An alias rebound at module level by a def, class or assignment is not the module.
+  - 21 sites that do not read store lines are declared with reasons: whole documents per file, the benchmark's planters (which rewrite a COPY by position), a close's own printed output, and the reader itself.
+- After the build the census reads 136 sites, 0 findings, 0 stale.
+
+What the mechanism does that the check does not require:
+- one splitter for every loop's line readers;
+- residue named apart from corruption on the money-path journal;
+- a census that no longer reads "survives" as "correct";
+- no behaviour change on an undamaged store.
+
+**Found by running.** `scripts/t2_live_run.py` defines its own `_jsonl_rows` function. My import used the same alias, and the later def shadowed it, so every T2 run raised `'function' object has no attribute 'lines'` in eight tests of the first after-run. The census had passed it, because it read only the import. The alias there is now `_jsonl_lines_mod`, and the census refuses a shadowed alias (plant `test_census_plant_an_alias_shadowed_by_a_later_def_is_not_lines`).
+
+**Evidence.**
+- Gate `scripts/mc_cl544_nul_tail_readers.py` gains **I7**: the guarded reader through `lines` reads exactly `read_rows`' rows, world by world.
+- Shipped: GREEN on 1,200 worlds (seeds 20261111, 544, 98) and 1,600 on the fresh seed 20261112.
+- `--plant-guarded` reads RED, I7 in 246 worlds: exactly the glued-row worlds where `--plant-drop-line` fails.
+- Every older plant reproduces addendum 1159's counts: I1 1,005, I3/I4 246, cut 426/351, scan 162, lenient 328.
+- Records: the three mc_cl672 files dated 2026-11-12 under the CL-544 gate's artifacts folder.
+- Plants and twins: `tests/test_cl672_guarded_line_readers.py`, 15 tests.
+- Research: `research/R-CL672-guarded-line-readers.md`.
+
+**THE TEST FILES EDITED.** None existing; one new, `tests/test_cl672_guarded_line_readers.py`, 15 collected. The fold edited `tests/test_one_register.py` data lines only (FOLDED_CL_IDS and the struck-and-moved ratchet pin): 37 collected and 37 passed with `tests/test_id_registry.py`, before and after.
+
+SUITE.
+- Closure set (test-select-4, 717 of 831 files, for the 93 changed paths).
+- **Before:** an export of 182d5393 with no history and no live data: 11,670 collected, 11,398 passed, 170 failed, 102 skipped. Those reds are the export's missing history and data.
+- **After:** wt-A2 on the final tree: 11,581 collected, 11,551 passed, 2 failed, 28 skipped. Both failures were red before by the same reason: `test_health_nightly_smoke` (the 840 s timeout, CL-597) and `test_r24_proposal_legs` (36 older notes, none of this build's).
+- The first after-run carried 8 more reds, all the shadowed alias above, fixed and re-run: 309 of 309.
+- The collected counts differ because the export lacks the data and history some parametrised tests read.
+
+RULINGS: none owed by this build. R-CL544-1 (read past residue, name it, never cut) is applied to more readers, not changed.
+
+LEFTOVERS: `market_data.read_vintages` still skips a glued row, because its function went to A3's F96 build mid-build and it is declared PENDING in the census — `CL-483`
+LEFTOVERS: a guarded reader still skips a newline-ended line of garbage in silence, as each reader's own policy — `LIMIT — no crash leaves that line, and row_integrity names it nightly`
+LEFTOVERS: most migrated sites pass no path to lines, so they do not name residue on stderr themselves — `LIMIT — the nightly row_integrity names it, and read_rows callers in the same loops still say it`
+LEFTOVERS: two report scripts print the order journal's corrupt_lines and not its residue_lines — `LIMIT — scripts/mc_two_log_register.py and scripts/measure_execution_delay.py are reports read by no decision path`
+
+FILES. `adaptive_apex/governance/jsonl_rows.py`, `adaptive_apex/governance/store_read_census.py`, `adaptive_apex/runtime/order_event_log.py`, `adaptive_apex/alerts/activity.py`, the 81 reader files in 2d833e06, `scripts/mc_cl544_nul_tail_readers.py`, `tests/test_cl672_guarded_line_readers.py`, `research/R-CL672-guarded-line-readers.md`, the three mc_cl672 records under the CL-544 gate's artifacts folder (build 2d833e06); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (door 182d5393); `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (fold ac3243f1: CL_DISPOSITION "544" and "672" FOLDED_DONE, FOLDED_CL_IDS gains both, the ratchet 76 to 74 with its pin moved to vault 614c0d4, MEASURED with tools/ratchet_pin.py); vault `05-build/open-items.md` (the CL-672 row d5565a77, its Status cell 614c0d4); `MILESTONE_LEDGER.md` (this addendum).
