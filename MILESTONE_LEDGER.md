@@ -99197,3 +99197,43 @@ FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/role_cases.
 *Dated note under addendum 1170, 2026-11-12 (session amos-assistant) — CL-616 RULED by Hussain in the assistant session, "a accepted": the THIRD SZZ SPOT-CHECK passes and the 27-commit set is accepted.* The seed-71612 spot-check of method version 2 was line-matched independently by amos-assistant: all 8 HOLD (CL-436 7372335b 8 of 9 removed lines, CL-461 724987ff 3 of 4, CL-455 4ad53b4c 8 of 8, CL-594 6ce09c41 18 of 18, CL-613 6ce4028c 3 of 4, CL-445 b8d2ac5b 2 of 2, CL-465 6c3e754c 65 of 65, CL-583 650adf9e 14 of 18), each sharing files with its fix and predating its fault's logging. Option (a): the reviewer's answer key is the 34 admitted cases on 27 introducing commits, fewer than the earlier replay's 30, accepted; the 50 held cases are not hand-checked now. The reviewer's qualification spend is unblocked and is his next decision.
 
 *Dated note under addendum 1170, 2026-11-12 (session amos-assistant) — CL-616 RULED by Hussain in the assistant session, "1": the REVIEWER QUALIFICATION SPEND approved, up to USD 55, staged with a pilot first.* The reviewer at submit is replayed on the accepted answer key (34 cases, 27 introducing commits) across the candidate models, a pilot stage first so a clearly failing model stops early; the total spend may not exceed USD 55 (scaled from A1's about USD 61 for about 30 cases). Qualification reads the ruled bar (0.60, Wilson lower bound) on that set; the reviewer's findings stay advisory until a model qualifies.
+
+## Addendum 1171 — F140-CLOSE-COST: CL-673, CL-674 and CL-675 FIXED for tonight's closes — a red's probe ends at the pinned head, a ruled re-run starts at the working-line tip, and submit pins the tip (session A10, worktree wt-A10; 2026-11-12)
+
+**Asked for.** Hussain, through amos-assistant: *"yes let's log but fix it asap as well so when closes run tonight they run healthy"*. amos-assistant logged the three rows into F140 (door lines 642ebf50, vault 777971de) and handed them to A10 ahead of F45, which waits for its tier.
+
+**The gaps (R3), each with its file and quote (R4).**
+- **CL-674, the root.** `adaptive_apex/governance/red_cause.py` `find_turn` probes the window's last state first and reads green there as *"green on a clean probe at the same commits"*. But `red_cause_probe.close_causes` built the window from the commits that SELECT the test, so the last state was the newest SELECTING commit, not the pinned head.
+  - A test that reads files by glob (`tests/test_git_env_census.py` scans `scripts/`) is never selected by the commit that breaks it.
+  - F22 -67 and F155 -69 each record one probe (`73:green`, `75:green`) on a red that was real at their pin c1991be5.
+- **CL-673.** `tools/close_queue.py` `cleared_head` queued a re-run at the tip AS OF THE CHECK, and it waited for a slot: F133 -68 was queued 2026-11-11 21:09 at c1991be5 and was still running there the next day. The false ENVs made such reds eligible.
+- **CL-675.** `submit` pinned the submitting tree's HEAD: F158 -74 was pinned at 447d72eb, behind the working line.
+
+**Built (86a323c8, bd47bcf2), pre-registered E1 to E3 at 13:42Z in `research/R-F140-rerun-pin-and-env-label.md`.**
+- **E1:** `red_cause_probe.ending_at_head` appends the pinned head when the window does not end there, so ENV means green AT THE PIN. A red at the pin is located over every first-parent commit by `refine_code_turn` (CL-609).
+- **E2:** `repin_rerun` and `working_tip`: a ruled re-run (`rerun_of`) starts at the working-line tip, one `repinned` row records both commits, and `close_queue.fold` reads it (`fold` alone, claimed by function; A2 keeps `read` for F98).
+- **E3:** `submit_pin`:
+  - a tree behind the tip pins the TIP and says so;
+  - a tree holding commits the tip lacks is REFUSED, naming the sync, with nothing queued;
+  - `--at` stands.
+- **Kept:** a cause never changes a verdict (R-F91-7); the re-run cap and eligibility (CL-611).
+
+**Tonight, confirmed from the record.** `data/daemon/deploy_decisions.jsonl`: `close_queue_runner` RESTARTED onto 86a323c8 at 13:49:47Z and onto bd47bcf2 at 14:13:10Z. The queue runs on the fixed code.
+
+**Suite.**
+- Closure set for the two code paths (test-select-4, 10 files): before, run on HEAD's bytes, 309 collected and 309 passed; after, 328 collected and 328 passed. The 19 new are `tests/test_cl673_rerun_pin_and_env.py`'s plants and twins.
+- One regression, found by that run and fixed before the commit: `start` asked git for the tip on every job, and `test_cl599_close_results.py` patches `Popen` on the shared `subprocess` module. The tip is now asked only for a re-run.
+- The `fold` branch's own closure set (177 files): 2,939 collected, 2,937 passed, 1 skipped, and two that did not pass:
+  - `test_health_nightly_smoke`'s timeout, a baseline failure already named in addendum 1165;
+  - `test_release_promotion::test_shadow_turns_red_and_amber_into_skipped_with_the_reading`, which errored in the parallel run and passed alone (load).
+- Fold: `test_one_register` and `test_id_registry` 37 collected, 37 passed.
+
+**LEARN (drill step 23).** The vault Status cells first cited this addendum as 1170. A1's 1170 landed between my number check and my write. They are corrected in place by strike (vault 7cd42b9). The step skipped was the number check immediately before the commit, which the estate already knows from the addendum-collision pattern.
+
+LEFTOVERS: a re-run started at the tip can meet a new unrelated red there and spend its one re-run — `LIMIT — it reads the code as it is when it runs, which is what was asked, and the cap is the ruled CL-611 one`
+
+LEFTOVERS: E1 adds one probe per red, and a bisection over first-parent commits when the pinned head is red and no commit selected the test — `LIMIT — that is the case the false ENV hid, and refine_code_turn is bounded by its own probe budget`
+
+RULINGS: none owed.
+
+FILES: adaptive_apex/governance/red_cause_probe.py; tools/close_queue.py; tests/test_cl673_rerun_pin_and_env.py; research/R-F140-rerun-pin-and-env-label.md (86a323c8); adaptive_apex/governance/close_queue.py (bd47bcf2, `fold` only); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (b939c66f: CL_DISPOSITION "673", "674" and "675" FOLDED_DONE, FOLDED_CL_IDS, the ratchet 76 to 81 with its pin moved to vault 7cd42b9, MEASURED with tools/ratchet_pin.py); vault 05-build/open-items.md (da3800f the Status cells, 7cd42b9 their addendum number by strike); MILESTONE_LEDGER.md (this addendum).
