@@ -237,3 +237,115 @@ case for moving rests on cost, growth and the documented adherence guidance, not
 | A | Anthropic, Claude Code docs: memory (`code.claude.com/docs/en/memory.md`), skills (`.../skills.md`), hooks (`.../hooks.md`), sub-agents and headless; fetched 2026-11-12, quoted in section 4 | what loads when; skill auto-invocation by description; hook events, context injection and its 10,000-character cap |
 | B | R-CLAUDE-MD-COMPRESSION.md section 2 (the estate's own survey; learned compression and negation literature cited from memory) | why the core is structured, not compressed |
 | E | The act-time PreToolUse pointer (section 8, C) | worth pre-registering as the next experiment |
+
+## 11. Hooks, widened (Hussain 2026-11-12: "look more into hooks ... what competition is doing ... brainstorm against our estate ... see if the recommended order by A7 needs revision")
+
+### 11.1 Every Claude Code hook event (grade A; `code.claude.com/docs/en/hooks.md` and `hooks-guide.md`, fetched 2026-11-12)
+
+33 events are documented. A fork read the later reference sections verbatim; rows for the earlier
+ones (marked S) came back summarised and must be re-read against the page before any build relies
+on them. The ones that bear on this estate:
+
+| Event | Can block or change | Can add context | Bears on |
+|---|---|---|---|
+| SessionStart (S; startup, resume, clear, compact, fork) | no | yes | identity, rules after compaction (in use) |
+| UserPromptSubmit (S) | yes (block) | yes | the prompt pointer hook (section 7: 18/20) |
+| PreToolUse | allow, deny, ask, defer; rewrite input | yes, beside the result | shell law (in use); act-time pointers |
+| PostToolUse, PostToolUseFailure (S), PostToolBatch (S) | "block" adds a reason; cannot undo | yes | check an act's outcome after it ran |
+| Stop | "block" with a reason keeps Claude working | yes | refuse to end without a step; guard `stop_hook_active`; at most 8 forced continuations in a row; not fired on a user interrupt |
+| SubagentStart, SubagentStop | stop can block | yes | research legs, verifiers |
+| PreCompact, PostCompact | PreCompact can block; its stdout becomes the compaction instructions | no | what a compaction keeps |
+| InstructionsLoaded (S) | no | no | RECORDS which instruction files loaded and why: routing observability |
+| ConfigChange | can block a settings or skills change (not managed policy) | no | the open gap that hooks sit in files a session can edit (R-LAW-3) |
+| WorktreeCreate, WorktreeRemove | can fail the act | no | Claude Code's OWN worktree feature, not `git worktree` run through the shell |
+| SessionEnd | no | no | 1.5 s budget |
+
+Caps: injected text at most 10,000 characters (S). Timeouts: 600 s for command hooks by default,
+30 s on UserPromptSubmit (guide). Matching hooks run in parallel. Hook types: command, http,
+mcp_tool, **prompt** (a single-turn model judgement) and **agent** (experimental: a subagent with
+Read, Grep and Glob). Settings hooks also run inside subagents for tool events. Under `-p`, which
+events fire is not documented in general. Quoted: *"Command hooks execute shell commands with
+your full user permissions"*; *"a hook that returns permissionDecision: 'deny' blocks the tool
+even in bypassPermissions mode."*
+
+### 11.2 What other agent tools do (graded; URLs carried in the hand-off)
+
+| Grade | Tool or study | Rules routing | Hooks |
+|---|---|---|---|
+| A | Cursor | `.cursor/rules/*.mdc` in four modes: always, glob-attached, agent-requested by description, manual; nested `AGENTS.md`; keep each rule "under 500 lines" | about 20 events; preToolUse can deny or rewrite; `stop` continues the loop; fail-OPEN unless `failClosed` |
+| A | Codex CLI | `AGENTS.md` from root to working directory, nearest wins, cut at 32 KiB (later guidance silently dropped) | SessionStart, PreToolUse, PermissionRequest, PostToolUse, UserPromptSubmit, Stop; hooks TRUSTED BY HASH, a changed hook skipped until re-trusted |
+| A | Cline | `.clinerules/` with `paths:` globs | PreToolUse, PostToolUse, UserPromptSubmit; errors ignored by default |
+| A | Windsurf (Cascade) | rules `always_on`, `glob`, `model_decision`, `manual` | PreToolUse that can block |
+| A | Copilot agent | always-on instructions plus `applyTo` globs; nearest `AGENTS.md` | 8 events; synchronous; "keep under 5 s" |
+| A | Aider | a read-only conventions file | none; lint and test after every edit |
+| A (preprint) | AGENTS.md study, arXiv 2602.11988 | LLM-generated context files LOWERED success and raised cost 23%; developer-written ones helped slightly | — |
+| A (preprint) | IFScale, arXiv 2507.11538 | accuracy falls as simultaneous instructions grow (about 68% at 500), with a bias toward EARLIER instructions | — |
+| C | community hook collections; user issue reports | — | stop-until-tests-pass is the commonest pattern; hooks reported bypassed through another tool, and by an allow rule (unconfirmed by the vendor) |
+
+**Every vendor converges on one routing: a small always-on core, rules scoped by path or glob,
+rules the agent pulls by description, and manual ones.** None publishes a measurement of it.
+
+### 11.3 Brainstorm against the estate: where a hook replaces a rule a session must remember
+
+Each idea is grounded in a recorded miss, with its cost and noise, measured on this tree on
+2026-11-12.
+
+| Idea | Recorded miss it answers | Cost and noise | Verdict |
+|---|---|---|---|
+| **Path-scoped CLAUDE.md** in each module folder, carrying that folder's pointer rows, GENERATED from `POINTERS.md` and pinned equal by a test | the real lookups were code searches the tables in context did not serve (R-F164 section 13) | no hook code; loads only when a file there is touched (grade A: *"Files in subdirectories load on demand"*); a 40,000-character cap per file | **NEW: adopt after a load check** |
+| **InstructionsLoaded logging hook** | nothing records which instruction files a session actually received | one line per load; cannot block | **NEW: adopt first, it measures every other step** |
+| **Prompt pointer hook** (UserPromptSubmit) | section 7: 18/20 against 13/20 without it | 2,900-7,900 characters per prompt at `--limit 2` (amos-assistant's sample); 30 s timeout | **keep; cap at the top row and its corrections** |
+| **Stop gate on the hand-off** | `handoff_check.py` untouched by 42% of recent builders; `record_ruling.py` by 83% (section 5) | fires at every turn end; must guard `stop_hook_active`; a false block costs a turn | **E: experiment first** |
+| **Act-time PreToolUse context** on governed shell commands (commit, worktree, restart, `ensure`) | the shell-law record: 7 rows, 2 refused worktree removals | the estate's PreToolUse hook already parses every command | **E, narrowed to shell acts** |
+| **Hash-trusted hooks and a ConfigChange guard** | the hooks sit in files a session can edit (R-LAW-3's open gap) | a nightly hash check; ConfigChange blocks a session's settings or skills change | **NEW, governance: Hussain's** |
+| PostToolUse checking that a commit landed its files | 0 of 917 commits since 2026-10-29 lack the route's trailer | the route already refuses | **reject: the tool already enforces it** |
+| WorktreeRemove hook | — | fires only on Claude Code's own worktree feature | **reject: wrong layer; shell law covers it** |
+
+### 11.4 Two-way ratchet on the new ideas
+
+- **Path-scoped files.** *For:* native, deterministic, what every vendor converged on, no code.
+  *Against:* copies of `POINTERS.md` rows in many folders are R-002's duplication. *Answer:* each
+  is GENERATED from the one source and pinned equal by a test, as the register's `Order` column is
+  (`tools/register_order.py --write`). *Against:* a session asking "where is X" before touching any
+  file gets nothing from them. *Answer:* that is the prompt hook's job. **Holds.**
+- **Stop gate.** *For:* the commonest published pattern, aimed at the largest recorded miss.
+  *Against:* a build is many turns, and blocking each turn end after a commit would force checks
+  mid-build. *Answer:* gate only on the act that ends a build, a `close_queue submit` with no
+  `handoff_check` before it in the session. *Against:* the close already refuses on its own
+  checks. *Answer:* then the hook adds only the missed ruling record and hand-off message; that is
+  for measurement. **Moves to E.**
+- **Hooks as enforcement.** *For:* a PreToolUse deny holds even in bypass mode. *Against:* text
+  matching is evadable (reported bypasses through other tools), and several tools fail open.
+  *Answer:* hooks route and detect; refusals stay in the tools (`safe_commit`, `fold_claim`, the
+  close) and the nightly stays the audit. **Holds as stated.**
+
+### 11.5 The landing order, re-run
+
+| # | Step | Change against section 9 |
+|---|---|---|
+| 1 | the split, the structured core and the one-line index | unchanged |
+| 2 | the InstructionsLoaded logging hook | **NEW, moved to the front**: every later step needs its measurement |
+| 3 | the `where` skill and the prompt pointer hook, capped at the top row and its corrections | unchanged; the cap tightened on the 2,900-7,900-character measurement |
+| 4 | path-scoped CLAUDE.md per module folder, generated from `POINTERS.md` | **NEW**; replaces most of the act-time pointer idea |
+| 5 | the landing skill | unchanged |
+| 6 | the Stop gate and the shell-act pointers, each after its own experiment | narrowed |
+| 7 | hash-trusted hooks and a ConfigChange guard | **NEW, Hussain's**: the security of the routing itself |
+| 8 | role checklists, once A1's roles are ruled | unchanged |
+
+**Agreement:** the documented mechanics (A), the vendors' convergence (A) and our measurements agree
+that routing should be by MOMENT and by PATH, around a small always-on core. The hook experiment
+(section 7) and the build-method reach (section 4) say a deterministic trigger beats a skill the
+model must choose to call, and every vendor scopes rules by path. They disagree on one point:
+IFScale and the AGENTS.md study say long context files cost success, while our sandbox found
+today's whole file as accurate as the hooked core on ten tasks. The sandbox measured ten answers,
+not hours of work, so the literature is the better guide to cost over a build.
+
+**Sources for 11.2, as read by the survey fork on 2026-11-12:** cursor.com/docs/context/rules ·
+cursor.com/docs/agent/hooks · learn.chatgpt.com/docs/agent-configuration/agents-md ·
+learn.chatgpt.com/docs/hooks · aider.chat/docs/usage/conventions.html ·
+aider.chat/docs/usage/lint-test.html · docs.cline.bot/customization/cline-rules.md ·
+docs.cline.bot/sdk/plugins.md · docs.devin.ai/desktop/cascade/memories ·
+docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions ·
+docs.github.com/en/copilot/concepts/agents/cloud-agent/about-hooks · arxiv.org/abs/2602.11988 ·
+arxiv.org/abs/2507.11538 · code.claude.com/docs/en/hooks-guide. Not verified by the fork:
+Windsurf's old per-file limits and Copilot's full cloud-agent event subset.
