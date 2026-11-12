@@ -2521,6 +2521,10 @@ CL_DISPOSITION: dict = {
     "673": FOLDED_DONE,
     "674": FOLDED_DONE,
     "675": FOLDED_DONE,
+    # F125#2 (2026-11-12, A3, addendum 1173): CL-663 a point pass stores its judged params at admission (refused on a
+    # mismatch), the fallback reads the ruled convention version, T1 holds a leg on a T0-pin drift or a moved
+    # derivation, consumed aux inputs are recorded (10b4bb36; vault 3074e6b)
+    "663": FOLDED_DONE,
     # F119 (2026-11-11, A1, addendum 1143): CL-643 a name Claude Code generated binds no hand: the start hook
     # declines it and every act written under a session name asks who runs it (14d23e60, a037151a); CL-649
     # the nightly reads Session-Observed against Commit-Session, HC.governance.session_identity (037c56ee)

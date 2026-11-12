@@ -1128,8 +1128,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "4919207b258e458aaab04fa2ffd0254e3d302063"~~   # its pin, struck 2026-11-12 by the F160 / CL-669 + CL-670 fold below
 #: ~~UNFOLDED_CL_BASELINE = 76   # 2026-11-12 by the F160 / CL-669 + CL-670 fold (A10, ledger addendum 1169; CL-669 and CL-670 arrived and left since the pin; nothing else) MEASURED with tools/ratchet_pin.py at vault 483ab1c~~   # struck 2026-11-12 by the F140 / CL-673 + CL-674 + CL-675 fold below
 #: ~~UNFOLDED_CL_VAULT = "483ab1cba0e6e896186e88d97f6e96b72c4a559e"~~   # its pin, struck 2026-11-12 by the F140 / CL-673 + CL-674 + CL-675 fold below
-UNFOLDED_CL_BASELINE = 81   # 2026-11-12 by the F140 / CL-673 + CL-674 + CL-675 fold (A10, ledger addendum 1171; CL-673, CL-674 and CL-675 arrived and left since the pin; arrived: CL-671, CL-672, CL-676, CL-677, CL-678) MEASURED with tools/ratchet_pin.py at vault 7cd42b9
-UNFOLDED_CL_VAULT = "7cd42b95cdd4964ffb225a745dde2f9ce7213403"
+#: ~~UNFOLDED_CL_BASELINE = 81   # 2026-11-12 by the F140 / CL-673 + CL-674 + CL-675 fold (A10, ledger addendum 1171; CL-673, CL-674 and CL-675 arrived and left since the pin; arrived: CL-671, CL-672, CL-676, CL-677, CL-678) MEASURED with tools/ratchet_pin.py at vault 7cd42b9~~   # struck 2026-11-12 by the F125 / CL-663 fold below
+#: ~~UNFOLDED_CL_VAULT = "7cd42b95cdd4964ffb225a745dde2f9ce7213403"~~   # its pin, struck 2026-11-12 by the F125 / CL-663 fold below
+UNFOLDED_CL_BASELINE = 80   # 2026-11-12 by the F125 / CL-663 fold (A3, ledger addendum 1173; CL-663 left since the pin; nothing arrived) MEASURED with tools/ratchet_pin.py at vault 3074e6b
+UNFOLDED_CL_VAULT = "3074e6bcbac19c6f1e99e615cced54b4b104495f"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1663,6 +1665,7 @@ FOLDED_CL_IDS = frozenset({
     "673",    # FOLDED_DONE (no register row) - a ruled re-run starts at the working-line tip (F140, addendum 1171)
     "674",    # FOLDED_DONE (no register row) - a red's probe window ends at the pinned head (F140, addendum 1171)
     "675",    # FOLDED_DONE (no register row) - submit pins the working-line tip (F140, addendum 1171)
+    "663",    # FOLDED_DONE (no register row) - forward paper carries the judged params; consumed inputs recorded (F125, addendum 1173)
     "603",    # FOLDED_DONE (no register row) - citation containment is lexical, so a junctioned artifacts/ file resolves (F146, addendum 1111)
     "594",    # FOLDED_DONE (no register row) - every session branch has an exit through the one worktree tool (F119, addendum 1118)
     "605",    # FOLDED_DONE (no register row) - one gate runs in an estate copy from a session's tree (F119, addendum 1118)
