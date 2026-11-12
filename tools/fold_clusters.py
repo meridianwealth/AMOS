@@ -1800,7 +1800,7 @@ CLUSTERS = (
         founded_on=("616",),
         files=("adaptive_apex/governance/assignments.py", "AGENTS.md", ".claude/agents"),
         tier=2,
-        note="Hussain 2026-11-10 'yes' to logging and handing it; held for his named session DECLINED PROPOSALS at intake — F119-S28-RELEASE-FLOW: F119 binds a session to a tree; this declares what a role may do and at which model tier, whichever tree it runs in; F121-AGENT-LAW-HOOKS: F121 enforces forbidden shell forms for every session alike; this defines per-role authority, tools and model tiers, vendor-neutral; F144-BUILDER-OF-CARRY: F144 is who builds a carried row; this is the registry of roles and their qualifying tests, not the carry route.",
+        note="Hussain 2026-11-10 'yes' to logging and handing it; held for his named session. PARKED UNTIL STAGE 1 EXITS (Hussain 2026-11-12, ledger note of that date): agent passports, one OS-enforced identity per role (an AppContainer per daily role, the throwaway Hyper-V VM kept for the untrusted-code replay, and the rule that code an agent wrote never runs wider than its writer), research/R-AGENT-PASSPORTS.md; not expanded further now, to be taken up after Stage-1 exit. DECLINED PROPOSALS at intake — F119-S28-RELEASE-FLOW: F119 binds a session to a tree; this declares what a role may do and at which model tier, whichever tree it runs in; F121-AGENT-LAW-HOOKS: F121 enforces forbidden shell forms for every session alike; this defines per-role authority, tools and model tiers, vendor-neutral; F144-BUILDER-OF-CARRY: F144 is who builds a carried row; this is the registry of roles and their qualifying tests, not the carry route.",
     ),
     Cluster(
         key="F150-SHARED-FILE-INTEGRITY",
