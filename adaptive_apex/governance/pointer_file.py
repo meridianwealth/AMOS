@@ -121,17 +121,33 @@ def parse(text: str) -> Tuple[List[Row], List[Note]]:
     return rows, notes
 
 
-def notes_for(row: Row, notes: Sequence[Note]) -> List[Note]:
-    """Every dated note AFTER the row that names one of its artefacts or ids."""
+#: A note that corrects "the pointer above" names no file or id the row
+#: carries; it is linked by POSITION instead: it lies after the row and before
+#: the next pointer table. Found by the F164 experiment (a reader messaged a
+#: stale session name the next note had corrected).
+ABOVE = re.compile(r"\b(the|this) (pointer|row|table) above\b|\bthe pointer above\b", re.I)
+
+
+def notes_for(row: Row, notes: Sequence[Note], next_table_line: Optional[int] = None) -> List[Note]:
+    """Every dated note AFTER the row that names one of its artefacts or ids,
+    and every note between the row and the next table that corrects 'the
+    pointer above'."""
     keys = [a for a in row.artefacts if CODE_SUFFIX.search(a)] + list(row.ids)
     out = []
     for n in notes:
         if n.line <= row.line:
             continue
         flat = n.text.replace("\\", "/")
-        if any(re.search(r"(?<![\w-])" + re.escape(k) + r"(?![\w])", flat) for k in keys):
+        named = any(re.search(r"(?<![\w-])" + re.escape(k) + r"(?![\w])", flat) for k in keys)
+        adjacent = (next_table_line is None or n.line < next_table_line) and bool(ABOVE.search(flat))
+        if named or adjacent:
             out.append(n)
     return out
+
+
+def _next_table_line(row: Row, rows: Sequence[Row]) -> Optional[int]:
+    later = [r.line for r in rows if r.table > row.table]
+    return min(later) if later else None
 
 
 def _words(text: str) -> List[str]:
@@ -154,7 +170,7 @@ def search(text: str, query: str, *, limit: int = 5) -> List[Hit]:
     hits.sort(key=lambda h: (-h.score, h.row.line))
     hits = hits[:limit]
     for h in hits:
-        h.notes = notes_for(h.row, notes)
+        h.notes = notes_for(h.row, notes, _next_table_line(h.row, rows))
     return hits
 
 

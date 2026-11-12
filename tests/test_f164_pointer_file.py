@@ -113,3 +113,22 @@ def test_a_note_already_served_with_a_row_is_not_repeated_and_one_word_is_not_en
     assert all(n.date != "2026-10-05" for n in again)
     # "gadget" is the only word "unrelated gadget" shares with the 2026-10-07 note.
     assert pf.search_notes(SYNTH, "unrelated gadget", carried=()) == []
+
+
+def test_a_correction_of_the_pointer_above_is_served_by_position():
+    """PLANT (the F164 experiment's V2 miss): a note correcting 'the pointer
+    above' names no file or id the row carries; it must still be served with
+    the row, because it lies between that row and the next table."""
+    text = ("| Question | Where the answer lives |\n|---|---|\n"
+            "| **Who do I tell?** | session prod-35, by message |\n\n"
+            "*Dated correction, 2026-10-15 (append):* the pointer above names prod-35; "
+            "from 2026-10-16 the session is amos-assistant.\n\n"
+            "*Dated addition, 2026-10-16 (append):* next.\n\n"
+            "| Question | Where the answer lives |\n|---|---|\n"
+            "| **What else?** | elsewhere |\n\n"
+            "*Dated note, 2026-10-20 (append):* the pointer above is fine.\n")
+    hits = pf.search(text, "who do I tell", limit=1)
+    assert hits and "amos-assistant" in "\n".join(n.text for n in hits[0].notes)
+    # TWIN: the later 'pointer above' note sits after the NEXT table, so it
+    # belongs to that table's row, not to this one.
+    assert all("2026-10-20" != n.date for n in hits[0].notes)

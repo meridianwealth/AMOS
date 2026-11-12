@@ -33,6 +33,11 @@ def main(argv=None) -> int:
     ap.add_argument("--source", default=None)
     ap.add_argument("--limit", type=int, default=5)
     a = ap.parse_args(argv)
+    # The rows carry non-ASCII text (dashes, section signs); on a Windows pipe
+    # stdout is cp1252 and printing them crashed the skill's injected command
+    # (F164 experiment, research/R-F164B-routing.md section 7).
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     src = a.source or (POINTER_FILE if os.path.exists(POINTER_FILE) else FALLBACK)
     if not os.path.exists(src):
         print(f"POINTER SOURCE UNREADABLE: {src} does not exist. Stop and say so.")
