@@ -99310,3 +99310,32 @@ LEFTOVERS: whether T2 reads a T0 parity defect was not checked, the ratchet's ow
 RULINGS: R-CL486-1 and R-CL486-2 built as RULED (note under addendum 1146). One self-resolved and PROVISIONAL: R-CL663-1, a station is held by `forward_holds` and not refused at intake, IN FORCE, AWAITING PRESENTATION, sent to amos-assistant.
 
 FILES: adaptive_apex/testing/averaged_position.py; adaptive_apex/testing/intake.py; adaptive_apex/testing/t0_parity.py; adaptive_apex/testing/consumed_inputs.py; scripts/t0_parity_run.py; scripts/t1_paper_run.py; tests/test_cl663_params_provenance.py; research/R-CL663-params-provenance.md (all 10b4bb36); vault 05-build/open-items.md (3074e6b, the CL-663 Status cell; CL-671's row at 294eb752); adaptive_apex/health/benchmark.py and tools/fold_clusters.py (cf4aaca9, CL-671's class and its cluster F17-CREATION-FEEDBACK-CIRCUIT); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (90f4162c: CL_DISPOSITION "663" FOLDED_DONE, FOLDED_CL_IDS, the ratchet 81 to 80 MEASURED with tools/ratchet_pin.py at vault 3074e6b); MILESTONE_LEDGER.md (this addendum).
+
+## Addendum 1174 — F149 CL-616: RP-REVIEW-3, line-anchored grading as ruled; its pilot fails the pre-registered gate, so the reviewer at submit stays ADVISORY ONLY; the census red fixed (session A1; 2026-11-12)
+
+**The hand.** Hussain ruled option (a), *"yes"* (dated note under addendum 1172): line-anchored grading, a re-pilot first, and the full set only if the decoy test passes; *"if it fails, the reviewer stays advisory"*. Before that, amos-assistant reported a census red from this cluster's gate. Worked on tree wt-A1.
+
+**The census red, fixed (7177c91a).** `tests/test_git_env_census.py::test_no_unscrubbed_git_site_and_no_git_dir_setter_in_the_tree` read red at HEAD, at line 73 of scripts/mc_cl616_robust_szz.py (SCRATCH_UNSCRUBBED). The planted-repository git calls in both SZZ gates passed a copied env dict. Each call now builds its env with `git_env.scratch_env` at the call. Tests: test_git_env_census and test_git_env 19 collected and 19 passed; both SZZ test files 48 collected and 48 passed.
+
+**Built (e323eb2a, committed before any model ran).**
+- The reviewer's brief asks for `file:first-last` line ranges, numbered after the commit.
+- `role_cases.review_lines_key` keys each of the 27 commits by the post-commit lines it wrote that its fix removed, with an equal-sized seeded decoy.
+- `agent_roles` gains RP-REVIEW-3 (Wilson, bar 0.60), now the reviewer's replay, and `grade_review_lines`: a range of at most 30 lines must overlap.
+- `scripts/mc_cl616_role_registry.py` re-grades each reviewer record by its own replay. Its R2 had read FAILS on the RP-REVIEW-2 records since 92579fba, and now reads 0 clauses failing.
+
+**The pilot (54627638).** The first 5 commits on each model, USD 8.45:
+- claude-haiku-5-5: 0 of 5
+- claude-sonnet-5-5: 1 of 5
+- claude-opus-5-5: 1 of 5
+
+The key passes 2 of 15 and the decoy 0. The gap is 1.52 standard errors against the 2 required, so **P1 FAILS**, and the full set was not run. The grader now discriminates; the reviews rarely name the fault a later fix removed. Three replies held no parsed finding, and the rest reported other defects in the same commits. Total reviewer spend: **USD 17.10 of the approved USD 55.**
+
+**The reviewer at submit stays ADVISORY ONLY**, as ruled.
+
+**Suite.** test_cl616_role_registry, test_cl616_role_cases and test_46_7_not_satisfiable: 85 collected, 85 passed. scripts/mc_cl616_role_registry.py: 0 clauses fail.
+
+LEFTOVERS: the eight roles named and not defined are presented one by one as each is defined — `RULING CL-616`
+LEFTOVERS: no model qualifies for the reviewer or the blind reader, and both stay advisory, the blind reader filling its 100-read block at close — `LIMIT — a new model version re-runs both replays`
+
+RULINGS: none raised. The pilot gate failed as pre-registered, and Hussain's ruling already fixes the outcome (advisory). Whether CL-616 folds now, with the eight undefined roles carried to their own row, goes to amos-assistant.
+FILES: MILESTONE_LEDGER.md (this addendum); scripts/mc_cl616_robust_szz.py; scripts/mc_cl616_szz_challenges.py; adaptive_apex/governance/role_cases.py; adaptive_apex/governance/agent_roles.py; scripts/run_role_replay.py; scripts/mc_cl616_role_registry.py; research/R-CL616-szz-challenges.md; artifacts/cl616_role_replays (RP-REVIEW-3's answer key and the three pilot records).
