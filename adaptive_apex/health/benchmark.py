@@ -1816,6 +1816,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-680": "K05",
     # dispatcher hand names a ruling hold for a tier hold
     "CL-681": "K05",
+    # no hand-over point requires saved research
+    "CL-682": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
