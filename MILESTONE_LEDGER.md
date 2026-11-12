@@ -99635,3 +99635,48 @@ FILES. `adaptive_apex/governance/jsonl_rows.py`, `adaptive_apex/governance/store
 *Dated note under addendum 1179, 2026-11-12 (session amos-assistant) — F164 STEP 1 RULED by Hussain in the assistant session (CL-679; A7's research a0ae79f7 and 132c7d5c).* Asked whether to approve step 1 of A7's revised order (split CLAUDE.md into a short core of rules and an index file of pointers), after being told the accuracy tied (today's file 17/20, core plus skill plus prompt hook 18/20) and the core is about 7,500 tokens against about 46,000 (an estimate at four characters a token), he answered: "yes. for accuracy as long as it was the same it is a win because our token usage would be 7x less per session call". Built by A7 on F164. Engineering note recorded with the ruling: the core alone, without the prompt hook, measured 13/20 (V1), so the cut-over waits until the pointers are served; the prompt hook and the skill are step 3 and need his word for the .claude change.
 
 *Dated note under addendum 1179, 2026-11-12 (session amos-assistant) — F164 STEP 3 RULED by Hussain in the assistant session (CL-679; follows the step 1 note 0d3eed58).* Asked whether the per-prompt pointer hook (UserPromptSubmit) and the lookup skill should land together with the CLAUDE.md split, so that the cut-over scores like V2 (18/20) and not V1 (13/20), he answered: "yes". This is his word for the .claude change (the hook's wiring in .claude/settings.json and the where skill under .claude/skills), built by A7 on F164 and landed with step 1.
+
+## Addendum 1180 — F96-SUITE-WRITES-REPO-CACHE: CL-483 and CL-333 FIXED — a cache file's vintage ledger lives beside the FILE, so a test's temporary cache carries its own ledgers and the presample and fx-candle stores stop sharing the loop series' ledgers; the f43 resolver pin skips on its own series files; F96 split by mechanism into F96, F165, F166 and F169 (2026-11-12)
+
+Handed by the dispatcher on 2026-11-12 as research only to station 3, which was the tier gate's hold and not a ruling. Then amos-assistant gave the word: split the cluster as proposed, re-tier CL-483 to 2, build M1 and M2. Research note `research/R-F96-suite-writes-repo-cache.md` (00be3dd3; sections 6 and appendix B at 1a10eaf4). Station-1 notes on the five rows are at vault c74f769.
+
+**Station 1, re-verified 2026-11-12.** I ran the 57 exempted tests serially in wt-A3 (91 collected, 91 passed) and read the live stores read-only:
+- CL-333, CL-386, CL-387 and CL-389 are LIVE.
+- CL-483 is RESTATED, larger. Its test half has grown: 2,205 future-dated planted rows in the live vintage ledgers (298 on 2026-11-02) and 16 orphan ledgers. It also has a PRODUCTION half that the row did not name. The ledger was keyed on the file's STEM in one global folder, so the presample and fx-candle stores (cache subfolders, same stems) wrote into the loop series' own ledgers. That produced 137 RESPANNED readings at a switch between files across 80 presample-shared ledgers, plus 78 in EURUSD_FOREX_daily and 59 in CHFZAR_FOREX_daily.
+
+**The split.** One mechanism per cluster, by owner module (station 2), on amos-assistant's word:
+- F96 keeps M1 (`market_data.vintage_path`, CL-483) and M2 (the f43 skip, CL-333). Its owner file is corrected from `adaptive_apex/series/fingerprint.py` to `adaptive_apex/data_vendors/market_data.py`. It is re-tiered from 3 to 2 because CL-483 feeds a production record that the holder-restatement reader consumes and no HC question reads (05bc4b29).
+- F165-M11-HARNESS-PAPER-TEST-LOG takes CL-386.
+- F166-LOOP-STAGES-LIVE-ROOT takes CL-387 and CL-389.
+- Both new clusters are held by amos-assistant for Hussain's hand. The board moves were recorded with `tools/assignments.py move`.
+- CL-686 is logged through the door (vault 2a84d781, 6d5e59c6) and moved to its own cluster, F169-VINTAGE-LEDGER-RESIDUE (88225885), so this fold does not wait on its ruling.
+
+**Built (1a10eaf4).**
+- `market_data.vintage_path` derives the ledger folder from the file's own folder: `<file's folder>/vintages/<stem>.jsonl`. A cache-root series' ledger is exactly where it was, so no live series' ledger moves. `read_vintages` and `_record_vintage` both go through it.
+- `tests/test_f43_trusted_prefix.py` keys the resolver pin's skip on its own pinned series files (`_pinned_series_cached`), never on the cache folder.
+- The 14 CL-333 entries in `tests/live_store_exemptions.json` are deleted (57 to 43), and the shrink-only pin in `tests/test_suite_store_guard.py` is lowered to 43.
+
+**What it does that the check does not require.** It ends the production interleave, not only the suite's leak. Ten callers that hand-patched `VINTAGES` beside `CACHE` become redundant, though they stay harmless.
+
+**Evidence.**
+- `tests/test_cl483_vintage_location.py`: two plants RED on the old `vintage_path` and the twin GREEN; 3 passed after.
+- The f43 file: 17 collected before (all lanes), 19 after (17 passed, 2 skipped on a cache folder holding only `vintages/`).
+- The 14 formerly exempt tests: 14 passed, nothing written under the repo's `data/` or `artifacts/`.
+- Simulation over 400 seeded worlds through the real `_publish`. The old key misread 1,587 of 3,042 compared rows on seeds 0-199 (199 of 200 worlds) and 1,556 of 3,100 on 1000-1199. The new key misread 0 on both seed sets.
+- Measured transitional cost: at most two misreadings, once each. Only CHFZAR_FOREX_daily and EURUSD_FOREX_daily end on a store's row; 0 of the 252 presample-shared ledgers do.
+
+**Suite.**
+- The build's closure set (test-select-4, 835 of 835 files): 13,124 collected, 13,091 passed, 31 skipped, 2 failed.
+- `test_r24_proposal_legs` count is a standing red, about 40 notes against a baseline of 2. This fold's note conforms after section 6 and no longer adds to it.
+- `test_health_nightly_smoke` was a subprocess timeout under -n 12. It passes run alone: 1 collected, 1 passed in 518 s.
+- The fold's closure set (test-select-4, 190 of 838 files): 3,134 collected, 3,133 passed, 1 skipped, 0 failed.
+
+LEFTOVERS: the rows CL-483's mechanism already wrote into the live vintage ledgers, logged through the door — `FAULT CL-686`
+LEFTOVERS: the M11 harness's cwd-relative recorder appending to the live paper_test log, split to its own cluster — `FAULT CL-386`
+LEFTOVERS: the creation loop's REPO-rooted stores and cached gate context, split to their own cluster — `FAULT CL-387`
+LEFTOVERS: the order-dependent park-store write, split with CL-387 — `FAULT CL-389`
+LEFTOVERS: the location rule for a subfolder store's ledger — `PROVISIONAL R-CL483-1`
+
+RULINGS: one self-resolved and PROVISIONAL, R-CL483-1: a vintage ledger is keyed on its file's own folder, so the subfolder stores start their own ledgers and the root series' ledgers do not move. It is break-tested (400 worlds; transitional cost measured at two rows) and IN FORCE, AWAITING PRESENTATION, sent to amos-assistant. CL-686 needs a ruling (which append-only remedy clears the residue). Station 5 break-tests its three options before amos-assistant presents it.
+
+FILES: adaptive_apex/data_vendors/market_data.py; tests/test_cl483_vintage_location.py; tests/test_f43_trusted_prefix.py; tests/live_store_exemptions.json; tests/test_suite_store_guard.py; research/R-F96-suite-writes-repo-cache.md (00be3dd3, 1a10eaf4); tools/fold_clusters.py (05bc4b29, 6d5e59c6, 88225885); adaptive_apex/health/benchmark.py (6d5e59c6); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (e79f3986); vault 05-build/open-items.md (c74f769 station-1 notes, 2a84d781 CL-686's row, 32b3bd8 the FIXED Status cells).
