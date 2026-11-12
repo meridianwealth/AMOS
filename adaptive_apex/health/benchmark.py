@@ -1783,6 +1783,8 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-520's accepted recommendation (c), unbuilt pending its own
     # pre-registered run
     "CL-666": "K00:design",
+    # the hand is not taken at close submission
+    "CL-667": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
