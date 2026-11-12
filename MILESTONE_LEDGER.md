@@ -99456,3 +99456,36 @@ FILES: adaptive_apex/governance/live_stores.py; adaptive_apex/governance/gate_re
 - **Tests:** closure set (test-select-4, 17 files), before 419 collected and 419 passed, after 423 collected and 423 passed. The plant (a gate that reads "closed", so a submitted close still holds) is RED, and its twin is GREEN. An unhanded cluster, and one being built, still hold.
 - **Live, read-only:** F160, its close submitted, no longer holds tier 3. F138, F140, F17, F21 and F98 still do. F140 is this session's own: CL-676 waits on Hussain's design decisions (`research/R-CL676-close-does-the-fold.md`).
 - **F160's close** F160-20261112T152234Z-81 is cancelled with its reason and resubmitted, to cover this commit.
+
+## Addendum 1177 — F138-ORDER-TAG-GRAMMAR: CL-538 and CL-680 FIXED — the order tag carries a registered strategy id verbatim, a venue fill finds its strategy through the order journal, and no runner re-tags or strips an id (session A9, worktree wt-A9; 2026-11-12)
+
+**Asked for.** Dispatched from batch B-1 (Hussain, 2026-11-12: "approved and keep f85"). The cells cite "ledger addendum of this date": this is that addendum.
+
+**CL-538, the claim with its file and quote (R4).** `adaptive_apex/contracts/order_tagging.py` `make_client_order_id` refused any id holding `SEPARATOR` ("a separator inside the id shifts every later field on parse"), and every registered id holds it (`S-BG-0238`; the 15 ids in `data/tester/t2_status.json` read today, evidence@87d33e794549, carry `-`, four carry `.` as well).
+- **The routing found the row larger than written (step 4, who consumes).** Every runner digests the tag into a 32-hex venue id (`execution/venue_errors.py` `venue_client_order_id`, CL-67), and both venues get that digest. So a venue fill's echoed ref never parses as a tag at any grammar: fixing the separator alone attributes zero fills.
+- **Clause (a): the row and the code disagreed.** The row says the live bot falls back to AMOS1-APEX; `runtime/live_bot.py` stripped the hyphens and tagged `SBG0238`, a strategy that does not exist. The bar loop did the same.
+
+**Built (d24dfd3a).**
+- The tag is parsed from the right: the signal time and the sequence are fixed-format and never hold the separator, so any id round-trips verbatim. Only an empty, whitespace or control-character id is refused.
+- `connectors/venue_telemetry.py` `read_journal_index` maps the venue id to its strategy from the order journal (the row's `strategy_id`, else its tag). A venue id two rows tie to different strategies, or a row whose strategy and tag disagree, is HELD, never picked. `attribute_fill` takes the index, and `scripts/capture_venue_telemetry.py` builds it once per cycle from `money_path.paths("live").journal`. A missing or unreadable journal attributes nothing and never stops the cycle.
+- `live_bot` keeps the id verbatim. `runtime/bar_orders.py` journals the strategy on its SUBMIT_INTENT, which carried neither the tag nor the strategy.
+
+**CL-680 (logged through the door as this build's leftover, then fixed here; 6d6e2841).** `scripts/t2_live_run.py` kept the APEX fallback, which named APEX in the strategy's place for any id the contract refuses; it now raises and the order is refused before its intent is journaled. `scripts/loop_bars.py` tags the strategy verbatim through `_bar_client_id`. Both files were A2's (F98) during the build; A2 released the two functions.
+
+**Classification.** No delegation-interval stop: no order parameter moves; the venue id is still the 32-hex digest, now of the true tag; attribution is read-only telemetry. Research note `research/R-CL538-order-tag-grammar.md` (pre-registration P1–P8, graded sources, no simulation: no figure moves).
+
+**Suite.**
+- CL-538, closure set (test-select-4, 77 files): before 1,529 collected, 1,528 passed, 1 skipped; after 1,557 collected, 1,556 passed, 1 skipped. +28 is the new file.
+- CL-680, closure set (27 files), before on HEAD's bytes: 500 collected, 500 passed; after 504 collected, 504 passed.
+- New: `tests/test_cl538_order_tag_grammar.py`, 32 tests; plants RED on 22f84297 (P1–P6) and d24dfd3a (P7, P8), twins GREEN. `tests/test_order_tagging.py` 14 collected before and after: the refusal test was replaced by function identity, since it pinned the defect.
+- Folds: `test_one_register` and `test_id_registry` 37 collected, 37 passed, twice.
+
+LEFTOVERS: the live order journal does not exist yet, so the journal join is proven on planted journals only — `LIMIT — no order has been sent; the first live fill is its first real reading`
+
+LEFTOVERS: a journal row written before d24dfd3a by the live bot carries a stripped tag — `LIMIT — measured: no journal exists in the live tree, so no such row exists`
+
+LEFTOVERS: t2_live_run kept the APEX fallback and loop_bars stripped the hyphens — `FIXED CL-680`
+
+RULINGS: none owed.
+
+FILES: adaptive_apex/contracts/order_tagging.py; adaptive_apex/connectors/venue_telemetry.py; adaptive_apex/runtime/live_bot.py; adaptive_apex/runtime/bar_orders.py; scripts/capture_venue_telemetry.py; tests/test_order_tagging.py; tests/test_cl538_order_tag_grammar.py; research/R-CL538-order-tag-grammar.md (d24dfd3a); vault 05-build/open-items.md (72f94fd CL-538 cell; aaf0067 CL-680 row; 784c0f1 CL-680 cell); adaptive_apex/health/benchmark.py and tools/fold_clusters.py (79f64bc0, the door's halves); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (4cc38c1d: "538" FOLDED_DONE, ratchet 77 held, pin aaf0067; db3c2944: "680" FOLDED_DONE, ratchet 77 to 76, pin 784c0f1, both MEASURED with tools/ratchet_pin.py); scripts/t2_live_run.py, scripts/loop_bars.py (6d6e2841); MILESTONE_LEDGER.md (this addendum).
