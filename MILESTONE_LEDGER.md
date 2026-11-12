@@ -99426,11 +99426,23 @@ FILES: adaptive_apex/governance/test_scanners.py; adaptive_apex/governance/hando
 - **Both failures are A1's CL-616 work, named:** `scripts/mc_cl616_robust_szz.py:73` in `test_git_env_census`, and the R-CL616 notes in `test_r24_proposal_legs`' ratchet. After syncing onto 172cbc3a the git-env census passes.
 - **Fold:** `test_one_register` and `test_id_registry`, 37 collected, 37 passed.
 
-LEFTOVERS: the 103 UNCLASSIFIED files under data/ stay exposed to git clean -fd and named nightly — `LIMIT — ignoring one would classify it, a person's act by live_stores' own rule; most are close_runs outputs and aux csv files, and classifying them is a candidate fault row for whoever owns those writers`
+~~LEFTOVERS: the 103 UNCLASSIFIED files under data/ stay exposed to git clean -fd and named nightly — `LIMIT — ignoring one would classify it, a person's act by live_stores' own rule; most are close_runs outputs and aux csv files, and classifying them is a candidate fault row for whoever owns those writers`~~
 
-LEFTOVERS: the committed .gitignore block still lags the local exclude by the stores born since a session last regenerated it — `LIMIT — by CL-237's limit a daemon never writes a tracked file; the local exclude carries the difference and the receipt counts what it added each night`
+*(Struck 2026-11-12, same day: the close splits a tag on a semicolon and read the line above as untagged. Corrected below, without semicolons.)*
 
-LEFTOVERS: git clean -x and git stash --all still delete every ignored store — `LIMIT — no ignore file can stop either; both stay forbidden by the standing rule (CL-167) and detected by the floors and the snapshots`
+LEFTOVERS: the 103 UNCLASSIFIED files under data/ stay exposed to git clean -fd and named nightly — `LIMIT — ignoring one would classify it, a person's act by live_stores' own rule, and most are close_runs outputs and aux csv files whose writers' owners may classify them`
+
+~~LEFTOVERS: the committed .gitignore block still lags the local exclude by the stores born since a session last regenerated it — `LIMIT — by CL-237's limit a daemon never writes a tracked file; the local exclude carries the difference and the receipt counts what it added each night`~~
+
+*(Struck 2026-11-12, same day: the close splits a tag on a semicolon and read the line above as untagged. Corrected below, without semicolons.)*
+
+LEFTOVERS: the committed .gitignore block still lags the local exclude by the stores born since a session last regenerated it — `LIMIT — by CL-237's limit a daemon never writes a tracked file, so the local exclude carries the difference and the receipt counts what it added each night`
+
+~~LEFTOVERS: git clean -x and git stash --all still delete every ignored store — `LIMIT — no ignore file can stop either; both stay forbidden by the standing rule (CL-167) and detected by the floors and the snapshots`~~
+
+*(Struck 2026-11-12, same day: the close splits a tag on a semicolon and read the line above as untagged. Corrected below, without semicolons.)*
+
+LEFTOVERS: git clean -x and git stash --all still delete every ignored store — `LIMIT — no ignore file can stop either, both stay forbidden by the standing rule (CL-167) and detected by the floors and the snapshots`
 
 RULINGS: one self-resolved provisional, **R-CL636-1**. CL-237's limit *"the nightly does NOT write `.gitignore` itself: a tracked file written by a daemon is the CL-167 hazard in a new place"* does not reach git's untracked local exclude, so the nightly may write that. Researched (git's gitignore, git-clean and gitrepository-layout documentation, A) and break-tested (section 8 of the note). It is IN FORCE, AWAITING PRESENTATION, and is sent to amos-assistant. Reverted by removing one call in `nightly_drift`; the prefix lines need no ruling.
 
