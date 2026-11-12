@@ -41,6 +41,20 @@ def history(repo, head: str, t0: int, label: str) -> Tuple[Optional[str], List[E
     return before, events
 
 
+def ending_at_head(selected: Sequence[Event], code_ev: Sequence[Event]) -> List[Event]:
+    """CL-674 (`research/R-F140-rerun-pin-and-env-label.md` E1): the code commits a red's window walks, ending at
+    the PINNED HEAD. `selected` are the commits the test selector maps to the red's file; `code_ev` is every
+    first-parent commit of the window, oldest first, ending at the head. When the newest selected commit is not
+    the head, the head is appended: `find_turn` probes the window's LAST state first and reads green there as ENV
+    "at the same commits", which was false whenever the commit that broke the test selects nothing (a test that
+    reads files by glob, not import). With the head as the last event, ENV means green at the pinned commit, and a
+    red there is located over every first-parent commit by `refine_code_turn` (CL-609)."""
+    out = list(selected)
+    if code_ev and (not out or out[-1].sha != code_ev[-1].sha):
+        out.append(code_ev[-1])
+    return out
+
+
 def cluster_of_from(state) -> Callable[[str, int], Optional[str]]:
     """The cluster a session held at an instant, from the board: handed on or before that day and not closed
     before it. The newest such hand wins; None when the board records none."""
@@ -125,7 +139,8 @@ def close_causes(v: dict, *, closer: str, handed_on: str, repo, vault=None, stat
         unlinked = layout_probe or (default_probe(repo, vroot, link=False) if probe is None else None)
         for node in reds[:MAX_REDS]:
             f = node.split("::")[0]
-            mine = [e for e in code_ev if f in set(select_tests(paths_of.get(e.sha) or []))]
+            mine = ending_at_head([e for e in code_ev if f in set(select_tests(paths_of.get(e.sha) or []))],
+                                  code_ev)      # CL-674: the last state probed is the pinned head
             events = merge_timeline(mine, vault_ev)
             if cb is None or vb is None:
                 out.append(Cause(node, "test", UNKNOWN, "no commit before the hand-out day to start the window at"))

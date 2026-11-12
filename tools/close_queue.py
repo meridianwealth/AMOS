@@ -222,6 +222,37 @@ def code_decision(root: Path, known: dict, launch_commit, record: bool = True, r
     return d
 
 
+def working_tip(live: Path) -> str | None:
+    """The working line's tip: the main tree's HEAD (CL-673, CL-675). A worktree's own HEAD can be behind it."""
+    r = subprocess.run(["git", "-C", str(live), "rev-parse", "HEAD"], capture_output=True, text=True)
+    return r.stdout.strip() or None if r.returncode == 0 else None
+
+
+def _same_commit(a: str | None, b: str | None) -> bool:
+    return bool(a and b and (a.startswith(b) or b.startswith(a)))
+
+
+def repin_rerun(path: Path, job: CQ.Job, tip: str | None, now) -> str | None:
+    """CL-673 (`research/R-F140-rerun-pin-and-env-label.md` E2): the pin a ruled RE-RUN starts at. A re-run is
+    queued at the tip as of its causes' check and can wait hours for a slot, so it ran on a frozen commit while the
+    fixes it waited for landed after it (F133 -68 queued 21:09 at c1991be5, still running there the next day).
+    At its start the re-run moves to the working-line tip, one `repinned` row recording both commits; the re-run
+    cap, its eligibility and every verdict are untouched. A first close keeps its submitted pin. Returns the pin
+    to run at."""
+    if not job.rerun_of:
+        return job.at_head
+    pin = job.at_head
+    for r in CQ.read(path):                                     # a retried attempt starts from its last repin
+        if r.get("event") == "repinned" and r.get("id") == job.id and r.get("at_head"):
+            pin = r["at_head"]
+    if not tip or _same_commit(pin, tip):
+        return pin
+    CQ.write(path, {"event": "repinned", "id": job.id, "from": pin, "at_head": tip, "t": now(),
+                    "by": "runner (CL-673): a re-run runs at the working-line tip as of its start"})
+    print(f"runner: {job.id} (re-run of {job.rerun_of}) repinned from {str(pin)[:10]} to the tip {tip[:10]}")
+    return tip
+
+
 def clean_tree(commit: str):
     """A clean worktree of the repository at `commit`, reaching the live stores as a release does
     (`handoff_check.HeadWorktree`), left open for the close's life; its path, or None."""
@@ -297,16 +328,17 @@ def run_runner(live: Path | None = None, poll: float = POLL_S, argv_for=None, wa
 
     def start(job: CQ.Job) -> dict:
         out = runs / f"{job.id}-run{job.attempts + 1}.txt"
-        tree = None if argv_for else clean_tree(job.at_head or "HEAD")
+        pin = repin_rerun(path, job, working_tip(live) if job.rerun_of else None, _now)   # CL-673: a re-run starts at the tip
+        tree = None if argv_for else clean_tree(pin or "HEAD")
         if not argv_for and tree is None:
             # never fall back to the shared tree: that is the reading this replaces. The row reads DIED and retries.
             with open(out, "ab") as sink:
-                sink.write(f"a clean worktree at {job.at_head or 'HEAD'} could not be made\n".encode("utf-8"))
+                sink.write(f"a clean worktree at {pin or 'HEAD'} could not be made\n".encode("utf-8"))
             return {"pid": None, "create_time": None, "output": str(out), "tree": None}
         where = Path(tree) if tree else REPO
         argv = (argv_for(job) if argv_for else
                 [sys.executable, "-u", str(where / "tools" / "handoff_check.py"), job.cluster, "--close",
-                 "--session", job.session] + (["--gates-at", job.at_head] if job.at_head else []))
+                 "--session", job.session] + (["--gates-at", pin] if pin else []))
         with open(out, "ab") as sink:
             child = subprocess.Popen(argv, cwd=str(where), stdin=subprocess.DEVNULL, stdout=sink,
                                      stderr=subprocess.STDOUT,
@@ -375,6 +407,30 @@ def run_runner(live: Path | None = None, poll: float = POLL_S, argv_for=None, wa
     return 0
 
 
+def submit_pin(at: str | None, tree_head: str | None, tip: str | None, is_ancestor) -> tuple:
+    """CL-675 (`research/R-F140-rerun-pin-and-env-label.md` E3): (the commit a submitted close is pinned at, the
+    words to print or None), or (None, the refusal). A worktree's HEAD can be behind the working line, and the
+    close then read old code (F158 -74 pinned at 447d72eb). An explicit `--at` stands; a tree at the tip pins it; a
+    tree BEHIND the tip pins the TIP, since every commit it carries is on the tip already; a tree holding commits
+    the tip lacks is refused, because the tip would not carry them and the tree's HEAD is not the working line.
+    Pure: `is_ancestor(a, b)` is asked of git by the caller."""
+    if at:
+        return at, None
+    if not tip or not tree_head or _same_commit(tree_head, tip):
+        return tree_head or tip, None
+    if is_ancestor(tree_head, tip):
+        return tip, (f"pinned the working-line tip {tip[:10]}: this tree's HEAD {tree_head[:10]} is behind it, and "
+                     "every commit it carries is on the tip (CL-675)")
+    return None, (f"REFUSED: this tree's HEAD {tree_head[:10]} holds commits the working-line tip {tip[:10]} lacks, "
+                  "so neither is the code this close should read: land them through tools/safe_commit.py, or bring "
+                  "the tree up with tools/worktree.py sync, then submit again (CL-675). Nothing was queued.")
+
+
+def _is_ancestor(a: str, b: str) -> bool:
+    return subprocess.run(["git", "-C", str(REPO), "merge-base", "--is-ancestor", a, b],
+                          capture_output=True).returncode == 0
+
+
 def cmd_submit(a) -> int:
     from adaptive_apex.governance import assignments as AS
     # F119 / CL-643 (Hussain via amos-assistant, 2026-11-11): a close is submitted under
@@ -389,10 +445,19 @@ def cmd_submit(a) -> int:
     cur = AS.current(a.cluster, state=AS.load())
     verdict = HC.verify(a.cluster, run_tests=False, run_gates=False, static_tests=True) if cur else {}
     head = HC.head_commit()
+    tree_head = subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True,
+                               text=True).stdout.strip() or head
+    pin, said = submit_pin(a.at, tree_head, working_tip(live), _is_ancestor)   # CL-675
+    if pin is None:
+        print(said)
+        return 1
+    if said:
+        print(said)
+    head = pin
     try:
         row = CQ.submit(live / CQ.RECORD_REL, cluster=a.cluster, session=a.session,
                         owner=cur.session if cur else None, state=cur.state if cur else None,
-                        at_head=a.at or head, t=_now(), preflight=CQ.preflight_failures(verdict),
+                        at_head=head, t=_now(), preflight=CQ.preflight_failures(verdict),
                         hand=cur.key if cur else None)          # CL-668: the close names its hand
     except CQ.QueueRefused as e:
         print(f"REFUSED: {e}")
