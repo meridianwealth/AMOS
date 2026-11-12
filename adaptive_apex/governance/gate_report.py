@@ -1137,6 +1137,11 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # F149 RP-BUILD-1 (2026-11-12, A1, CL-616): the replay puts the fix's hidden tests into its own export
+    'scripts/run_build_replay.py': {
+        '(before / t).write_text(body, encoding="utf-8")':
+            "the fix commit's own test files written into the replay's tempfile.mkdtemp export of the tree before the fix, which validate removes in its finally; never a live store, never under artifacts/ (the cases record goes through write_record)",
+    },
     # F149 RP-BUILD-1 (2026-11-12, A1, CL-616): the build sandbox's seal probe
     'scripts/mc_build_sandbox.py': {
         'with open(path, "w") as fh:':
