@@ -1812,6 +1812,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-678": "K05",
     # pointer state carried in the always-loaded orientation file
     "CL-679": "K00:design",
+    # a caller still works around a contract defect that has been fixed
+    "CL-680": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

@@ -1679,7 +1679,7 @@ CLUSTERS = (
     Cluster(
         key="F138-ORDER-TAG-GRAMMAR",
         mechanism="the AMOS1 tag splits on the separator its strategy ids contain, so it refuses every registered id and a caller's fallback hides that",
-        rows=("538",),
+        rows=("538", "680"),
         founded_on=("538",),
         files=("adaptive_apex/contracts/order_tagging.py", "adaptive_apex/runtime/live_bot.py", "adaptive_apex/connectors/venue_telemetry.py"),
         tier=2,
