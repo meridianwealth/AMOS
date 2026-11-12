@@ -2507,6 +2507,9 @@ CL_DISPOSITION: dict = {
     # F160 (2026-11-12, A10, addendum 1166): CL-667 the dispatcher hands at the owner's accepted close submit,
     # every hand under one hand_lock, and a red that comes back stays on its owner's start text (4d2095f3; vault c1cda40)
     "667": FOLDED_DONE,
+    # F160 (2026-11-12, A10, addendum 1168): CL-668 a close belongs to ONE board hand: it names its hand at submit,
+    # and an older close is placed by its session and the hand's window, never by cluster key (555209a5; vault 4919207)
+    "668": FOLDED_DONE,
     # F119 (2026-11-11, A1, addendum 1143): CL-643 a name Claude Code generated binds no hand: the start hook
     # declines it and every act written under a session name asks who runs it (14d23e60, a037151a); CL-649
     # the nightly reads Session-Observed against Commit-Session, HC.governance.session_identity (037c56ee)
