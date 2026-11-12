@@ -1529,8 +1529,8 @@ CLUSTERS = (
         rows=("414", "418", "419"),
         founded_on=("414",),
         files=("adaptive_apex/health/loop_stages.py",),
-        tier=3,
-        note="found by F58 / CL-404 (2026-10-27). Removing receipts from EXCLUDED_DATA_DIRS moves H32 stage-3 grading for the tester and executor: measure the before and after on the live ledgers first",
+        tier=2,
+        note="re-tiered 3 -> 2 on 2026-11-12 (session A2, amos-assistant's word that re-tiering is engineering): undetectable by the health estate, which station 3's a-priori rule reads as tier 2 (research/R-F117-stage-census-receipts.md station 3: a stopped receipt chain is outside stage 3, store freshness and the CL-405 alert alike, and a false stage-5 GREEN is seen by no other question). Station 1 restated CL-414: three more nightly questions read EXCLUDED_DATA_DIRS (store_liveness, row_integrity, store_invariants), so a fold that edits the constant moves four questions and its claim must cover them. found by F58 / CL-404 (2026-10-27). Removing receipts from EXCLUDED_DATA_DIRS moves H32 stage-3 grading for the tester and executor: measure the before and after on the live ledgers first",
     ),
     Cluster(
         key="F118-RELEASE-GATE-CLEARING",
