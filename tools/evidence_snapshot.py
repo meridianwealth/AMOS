@@ -23,6 +23,9 @@
               it, tracked ones leaving, and ones born after the act that no
               rule ignores (CL-237); --write splices it into .gitignore,
               every line outside the block kept byte for byte
+    exclude   print what the nightly writes into git's LOCAL exclude file
+              (untracked, shared by every worktree, CL-636); --write writes
+              it now, from the live tree only
 
 Library: `adaptive_apex/governance/evidence_snapshot.py`,
 `adaptive_apex/governance/store_floor.py`,
@@ -78,6 +81,8 @@ def main(argv=None, repo: str = None) -> int:
     sub.add_parser("worklist")
     g = sub.add_parser("gitignore")
     g.add_argument("--write", action="store_true")
+    x = sub.add_parser("exclude")
+    x.add_argument("--write", action="store_true")
     a_ = ap.parse_args(argv)
 
     if a_.cmd == "take":
@@ -173,9 +178,34 @@ def main(argv=None, repo: str = None) -> int:
         if old_lines:
             print(f"REFUSED: the splice would drop {len(old_lines)} line(s) outside the block")
             return 1
+        # CL-637: a line-membership check cannot see an ADDED line; the bytes
+        # before and after the block must be the bytes that were there
+        if LS.GITIGNORE_BEGIN in text and LS.outside_block(new) != LS.outside_block(text):
+            print("REFUSED: the splice would change bytes outside the block")
+            return 1
         with open(gi, "w", encoding="utf-8", newline="") as fh:
             fh.write(new)
         print(f".gitignore: block of {len(paths)} path(s) written")
+        return 0
+    if a_.cmd == "exclude":
+        if not a_.write:
+            d = LS.drift(repo)
+            print(f"exposed now: {len(d['exposed'])}; the nightly would take each into "
+                  f"{LS.exclude_path(repo)}")
+            for p in d["exposed"]:
+                print(f"  {p}")
+            return 0
+        try:
+            w = LS.write_local_exclude(repo)
+        except RuntimeError as exc:
+            print(f"REFUSED: {exc}")
+            return 1
+        print(f"{w['exclude']}: block of {w['paths']} path(s); added {len(w['added'])}, "
+              f"dropped {len(w['dropped'])}")
+        for p in w["added"]:
+            print(f"  + {p}")
+        for p in w["dropped"]:
+            print(f"  - {p}")
         return 0
     return 2
 

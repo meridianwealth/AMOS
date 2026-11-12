@@ -1142,6 +1142,17 @@ NON_RECORD_SITES = {
         '(w.root / f).write_text(B(fault), encoding="utf-8", newline="\\n")':
             "the gate's planted git repository (a merge's conflict resolution), under its own tempfile.mkdtemp root that main removes in its finally; never a live store, never under artifacts/ (the records go through write_record)",
     },
+    # F58 third fold (2026-11-12, A4, CL-636/637): the gate's throwaway repositories
+    'scripts/mc_cl636_ignore_at_birth.py': {
+        'with open(os.path.join(tmp, ".gitignore"), "w", encoding="utf-8", newline="\\n") as fh:':
+            "the patterns under test, written into a throwaway git repository under its own tempfile.mkdtemp root that check_ignored removes in its finally; never a live store, never under artifacts/",
+        'with open(os.path.join(r, ".gitignore"), "w", encoding="utf-8", newline="\\n") as fh:':
+            "a planted repository's committed block, under k4's own tempfile.mkdtemp root removed in its finally; never a live store",
+        'with open(os.path.join(r, p), "w") as fh:':
+            "a planted store and a planted staying file in that same throwaway repository, removed with it",
+        'with open(ex, "w", encoding="utf-8", newline="") as fh:':
+            "the throwaway repository's own .git/info/exclude, seeded with hand lines before the writer runs; never the live repository's (the writer refuses a tree that is not its own live tree)",
+    },
     # F149 robust SZZ (2026-11-12, A1, CL-616): the gate's planted repository
     'scripts/mc_cl616_robust_szz.py': {
         'fp.write_text(body, encoding="utf-8", newline="\\n")':

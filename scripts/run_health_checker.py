@@ -216,20 +216,13 @@ def run_arch_light(run_on: str, receipts: list) -> None:
         if not _LS.is_live_tree("."):
             d_out, d_detail = "SKIPPED", "not the live tree: its data/ is not the estate's"
         else:
-            drift = _LS.drift(".")
-            hit = {k: v for k, v in drift.items() if v}
-            d_out = "AMBER" if hit else "GREEN"
-            d_detail = ("class table and tree agree" if not hit else "; ".join(
-                f"{k} {len(v)}: {', '.join(v[:3])}{' ...' if len(v) > 3 else ''}"
-                for k, v in hit.items()))
-            # 2026-10-15 (addendum 715's fault candidate 3): AFTER the read,
-            # record what is on disk tonight, so a D/E store deleted before a
-            # later night reads `lost` there instead of vanishing from the
-            # receipt. Out of the tree; a failure is said in the detail.
-            try:
-                _LS.note_seen(".", run_on)
-            except Exception as exc:
-                d_detail += f" (seen record not written: {type(exc).__name__}: {exc})"
+            # CL-636 (2026-11-12): PROTECT, then read. The night writes the
+            # generated block into git's local exclude (untracked), so a store
+            # born since is ignored without a person running the generator;
+            # the receipt then names only what is still exposed. After the
+            # read, `note_seen` records what is on disk (addendum 715's
+            # fault candidate 3), all inside `live_stores.nightly_drift`.
+            d_out, d_detail = _LS.nightly_drift(".", run_on)
     except Exception as exc:                                  # said, never silent
         d_out, d_detail = "ERROR", f"could not run: {type(exc).__name__}: {exc}"
     receipts.append(CheckReceipt(

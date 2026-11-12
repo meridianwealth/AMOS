@@ -1,0 +1,88 @@
+{
+ "K1_collateral": {
+  "fw_ignored_by_prefix_lines": [],
+  "fw_paths": 607
+ },
+ "K2_replay": {
+  "adopted_file_days": 32,
+  "adopted_max_days": 1,
+  "births_since_act": 3782,
+  "head_exposed_now": [
+   "data/aux/attempts.jsonl",
+   "data/aux/vintages.jsonl",
+   "data/daemon/major_cost.pid.json",
+   "data/daemon/shared_watch.pid.json",
+   "data/forward/fill_capture_voids.jsonl",
+   "data/governance/blind_reads.jsonl",
+   "data/governance/close_queue.jsonl",
+   "data/governance/dispatch/batches.jsonl",
+   "data/governance/gate_verdicts.jsonl",
+   "data/governance/promotion_acts.jsonl",
+   "data/governance/promotion_runs/2026-10-29.log",
+   "data/governance/promotion_runs/2026-10-30.log",
+   "data/governance/promotion_runs/2026-10-31.log",
+   "data/governance/promotion_runs/2026-11-01.log",
+   "data/governance/promotion_runs/2026-11-02.log",
+   "data/governance/promotion_runs/2026-11-03.log",
+   "data/governance/promotion_runs/2026-11-04.log",
+   "data/governance/promotion_runs/2026-11-05.log",
+   "data/governance/promotion_runs/2026-11-06.log",
+   "data/governance/promotion_runs/2026-11-07.log"
+  ],
+  "head_exposed_now_count": 154,
+  "head_file_days": 340,
+  "head_max_days": 15,
+  "protected_at_birth_by_prefix": 188,
+  "under_leaving_prefix": 188
+ },
+ "K3_splice": {
+  "636": {
+   "bad": 0,
+   "first_bad": [],
+   "texts": 200
+  },
+  "637": {
+   "bad": 0,
+   "first_bad": [],
+   "texts": 200
+  },
+  "90417": {
+   "bad": 0,
+   "first_bad": [],
+   "texts": 200
+  }
+ },
+ "K4_writer": {
+  "636": {
+   "bad": 0,
+   "first_bad": [],
+   "worlds": 4
+  },
+  "637": {
+   "bad": 0,
+   "first_bad": [],
+   "worlds": 4
+  },
+  "90417": {
+   "bad": 0,
+   "first_bad": [],
+   "worlds": 4
+  }
+ },
+ "checks": {
+  "K1_zero_collateral": true,
+  "K2a_at_most_one_night": true,
+  "K2b_prefix_births_at_birth": true,
+  "K2c_fewer_file_days": true,
+  "K3_splice_all_texts": true,
+  "K4_writer_all_worlds": true
+ },
+ "on": "2026-11-12",
+ "plants": [],
+ "seeds": [
+  636,
+  637,
+  90417
+ ],
+ "verdict": "GREEN - 6 of 6"
+}
