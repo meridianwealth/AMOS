@@ -1806,6 +1806,10 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-675": "K05",
     # builders, not the serialized close, write the fold records
     "CL-676": "K00:design",
+    # new scripts reach no scanning test in the closure
+    "CL-677": "K00:design",
+    # the vault row and its class line are committed apart
+    "CL-678": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
