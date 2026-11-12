@@ -726,3 +726,34 @@ def test_priority_alone_and_the_ruling_blocked_path_stay():
 
 def test_priority_the_named_exemption_list_is_retired():
     assert not hasattr(D, "TIER_GATE_EXEMPT")
+
+
+# ------------------------------------------------------------------ CL-681: an order hold is not a ruling hold
+def _alone_hold():
+    return D.pick_next(_batch(["T3-A"]), [["T2-A"], ["T3-A"]], blocked={}, finished=set(), held={"T2-A": "S"},
+                       known=set(TIERS), tiers=TIERS, alone={"T2-A"}, building={"T2-A"}, gate={3: (1, 2)})
+
+
+def _assert_order_hold_never_says_ruling(words):
+    assert "ruling-blocked" not in words and "not by a ruling" in words, words
+
+
+def test_cl681_plant_one_constant_for_both_holds_says_ruling_blocked():
+    with pytest.raises(AssertionError):
+        _assert_order_hold_never_says_ruling(f"no approved cluster may be built now; {D.RESEARCH_ONLY}")
+
+
+def test_cl681_twin_an_alone_hold_is_worded_as_the_build_order_everywhere():
+    p = _alone_hold()
+    assert p.research_only and p.hold == "order"
+    _assert_order_hold_never_says_ruling(p.why)
+    _assert_order_hold_never_says_ruling(D.hand_why(_batch(["T3-A"]), p))
+    rows = [{"event": "handed", "cluster": "T3-A", "session": "A1", "by": "t", "rows": [], "on": "2026-11-12",
+             "why": D.hand_why(_batch(["T3-A"]), p)}]
+    _assert_order_hold_never_says_ruling(D.start_lines(rows, "A1")[0])
+
+
+def test_cl681_a_ruling_hold_keeps_its_words():
+    p = D.pick_next(_batch(["T3-A"]), [], blocked={"T3-A": ["CL-1"]}, finished=set(), held={}, known=set(TIERS),
+                    tiers=TIERS, alone=set(), building=set(), gate={3: (1, 2)})
+    assert p.hold == "ruling" and D.RESEARCH_ONLY in D.hand_why(_batch(["T3-A"]), p)

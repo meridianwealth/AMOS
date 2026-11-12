@@ -69,6 +69,14 @@ DISPATCH_TAG = "dispatched from batch"
 #: Claude Code session in the process chain) is allowed, as `actor_refusal` is.
 BATCH_WRITER = "amos-assistant"
 RESEARCH_ONLY = "RESEARCH ONLY to station 3 (ruling-blocked)"
+#: CL-681: a hold that is NOT a ruling (ALONE's wave to itself; formerly the tier gate) has its own words, so a
+#: session is never sent looking for a ruling already given (R2). Hand rows written before carry RESEARCH_ONLY.
+ORDER_HOLD = "RESEARCH ONLY to station 3 (held by the build order, not by a ruling)"
+
+
+def hold_words(pick) -> str:
+    """The research-only words for `pick`: a ruling hold or a build-order hold (CL-681)."""
+    return ORDER_HOLD if getattr(pick, "hold", "ruling") == "order" else RESEARCH_ONLY
 
 
 class DispatchRefused(Exception):
@@ -300,6 +308,7 @@ class Pick:
     cluster: Optional[str]
     wave: Optional[int] = None
     research_only: bool = False
+    hold: str = "ruling"               # CL-681: "ruling" or "order", which words a research-only hand carries
     blocked_by: List[str] = field(default_factory=list)
     skipped: List[Tuple[str, str]] = field(default_factory=list)
     why: str = ""
@@ -377,8 +386,8 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
                         f"{', '.join(blocked[key])}")
     if held_back:
         key = min((rank[k], k) for k in held_back)[1]
-        return Pick(key, research_only=True, blocked_by=list(held_back[key]), skipped=skipped,
-                    why=f"no approved cluster may be built now; {RESEARCH_ONLY} by {held_back[key][0]}")
+        return Pick(key, research_only=True, hold="order", blocked_by=list(held_back[key]), skipped=skipped,
+                    why=f"no approved cluster may be built now; {ORDER_HOLD}: {held_back[key][0]}")
     return Pick(None, skipped=skipped, why=f"batch {batch.batch_id} has nothing left to hand")
 
 
@@ -459,7 +468,7 @@ def start_lines(events: Iterable[dict], session: Optional[str],
         word = f' (Hussain, {b.on}: "{b.quote}")' if b else ""
         out.append(f"YOUR NEXT CLUSTER: {row['cluster']}, rows {', '.join(row.get('rows') or []) or 'none open'}"
                    f", dispatched {row.get('on')} {DISPATCH_TAG} {bid}{word}"
-                   + (f"; {RESEARCH_ONLY}" if RESEARCH_ONLY in why else "")
+                   + next((f"; {w}" for w in (ORDER_HOLD, RESEARCH_ONLY) if w in why), "")
                    + f"; tree {row.get('tree') or 'NOT RECORDED'}. It begins with the /build-method skill; "
                      "the claim taken at build start decides any wait, and research runs while it waits.")
     return out
@@ -545,7 +554,7 @@ def read_world(session: str, *, live=None, assign_root=None) -> Reading:
 
 def hand_why(batch: Batch, pick: Pick) -> str:
     return (f"{DISPATCH_TAG} {batch.batch_id}, {pick.why}"
-            + (f"; {RESEARCH_ONLY}" if pick.research_only else ""))
+            + (f"; {hold_words(pick)}" if pick.research_only else ""))
 
 
 def dispatch(session: str, *, by: str, on: str, main, live=None, assign_root=None,
@@ -696,7 +705,7 @@ def hand_on_submit(session: str, *, owner: Optional[str], job_id: str, on: str, 
     pick = done["reading"].pick
     return unread + list(done["done"]) + [
         f"NEXT: {NEXT_STEP}: your next cluster is {done['cluster']}"
-        + (f" ({RESEARCH_ONLY})" if pick.research_only else "")
+        + (f" ({hold_words(pick)})" if pick.research_only else "")
         + f", in tree {done['tree']}; the start hook prints it as YOUR NEXT CLUSTER",
         REPORT_HAND]
 
