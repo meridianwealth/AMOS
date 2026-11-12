@@ -1796,6 +1796,8 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-486's skew on the creation side: a ruled convention version bypasses
     # the cell scope
     "CL-671": "K06",
+    # a crash-tolerant reader built and not called by the guarded line readers
+    "CL-672": "K03",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
