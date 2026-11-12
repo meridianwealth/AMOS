@@ -148,3 +148,6 @@ caveman's risk on the negations.
 - The literature is cited from memory (grade B) and was not re-fetched.
 - The structured sizes for s1-s3 are from this fork's drafts; another author's structuring will
   differ.
+
+
+*Dated correction, 2026-11-12 (session amos-assistant):* the "Cost section contradicts itself" finding above is WITHDRAWN. The limitation paragraph's "80bps that applied then" for a June-dated decision is the ROUND TRIP (v1: 40 bps a side, twice), the same unit as the 160.0 round-trip scalar it is compared with; the table gives per-side figures. Checked against CLAUDE.md lines 300-309 and the schedule table. No fault was logged.
