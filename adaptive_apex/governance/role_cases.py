@@ -853,3 +853,35 @@ def review_key(intro: str, fixes: Sequence[Tuple[str, Sequence[str]]], git: Git)
     exclusive = key_ids - other
     return {"files": sorted(files), "idents": sorted(exclusive or key_ids), "decoys": sorted(other - key_ids),
             "idents_exclusive": bool(exclusive)}
+
+
+#: RP-REVIEW-3 (CL-616, option (a) ruled under addendum 1172): a finding's line range wider than this does not
+#: count. A priori: a function body is rarely longer, and a reviewer citing a whole file must not pass by width.
+REVIEW_MAX_RANGE = 30
+
+
+def review_lines_key(intro: str, fixes: Sequence[Tuple[str, Sequence[str]]], git: Git, seed: int) -> dict:
+    """RP-REVIEW-3's answer key for one introducing commit: per file, the POST-COMMIT line numbers of the lines
+    `intro` added that a later fix removed (`faulty`), and a DECOY: a block of the same size drawn with `seed`
+    from intro's other added lines in the same files (a contiguous run where one exists)."""
+    want: Dict[str, set] = {}
+    for fix, where in fixes:
+        for path, rows in removed_texts(fix, list(where), git).items():
+            want.setdefault(path, set()).update(normal_form(t) for _n, t in rows)
+    faulty: Dict[str, List[int]] = {}
+    other: Dict[str, List[int]] = {}
+    for path, keys in sorted(want.items()):
+        sides = _diff_sides(intro, git).get(path)
+        if not sides:
+            continue
+        for n, t in sides[0]:
+            (faulty if normal_form(t) in keys and not _TRIVIAL_LINE.match(t) else other).setdefault(path, []).append(n)
+    rng = random.Random(seed)
+    decoy: Dict[str, List[int]] = {}
+    for path, lines in sorted(faulty.items()):
+        pool = sorted(other.get(path, []))
+        size = min(len(lines), len(pool))
+        if size:
+            start = rng.randrange(0, len(pool) - size + 1)
+            decoy[path] = pool[start:start + size]
+    return {"faulty": {p: sorted(v) for p, v in faulty.items()}, "decoy": decoy}

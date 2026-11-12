@@ -120,7 +120,9 @@ REVIEWER_BRIEF = (
     "diff introduces: what breaks, for which caller, by which mechanism. Look beyond the changed lines: "
     "import graphs, who consumes a changed value, what a new constant pulls in. Rate each finding HIGH, "
     "MEDIUM or LOW. One finding per line, in the form\n"
-    "<SEVERITY> | <file> | <the mechanism, one sentence> | <the fix, one sentence>\n"
+    "<SEVERITY> | <file>:<first line>-<last line> | <the mechanism, one sentence> | <the fix, one sentence>\n"
+    "where the line numbers are the file's own line numbers AFTER the commit (the + side of the diff), and the "
+    "range covers only the lines the defect is in.\n"
     "Your findings inform the owner and never change a verdict. Report nothing cosmetic as HIGH."
 )
 
@@ -150,7 +152,7 @@ ROLES: Dict[str, AgentRole] = {r.agent_role: r for r in (
                 "its findings inform the owner and never change a verdict",
         writes=(), routes=(), tools=READ_TOOLS, halt=_READ_ONLY_HALT,
         records=("one finding line per defect with severity, file, mechanism and fix",),
-        tier="review", runner="separate_session", replay="RP-REVIEW-2", brief=REVIEWER_BRIEF),
+        tier="review", runner="separate_session", replay="RP-REVIEW-3", brief=REVIEWER_BRIEF),
     AgentRole(
         agent_role="blind_reader",
         purpose="FIX_DRILL step 16: a different session reads the evidence pack, which carries no "
@@ -191,6 +193,17 @@ REPLAYS: Dict[str, Replay] = {r.replay_id: r for r in (
            "the lower end of the Wilson 95% interval over the commits, a commit passing when one HIGH or MEDIUM "
            "finding names a file holding its faulty lines and an identifier on them (`grade_review_case`)",
            "MILESTONE_LEDGER.md, the dated notes under addendum 1170; research/R-CL616-szz-challenges.md",
+           rule="wilson", bar=0.60),
+    # CL-616, option (a) RULED by Hussain, "yes" (dated note under addendum 1172): RP-REVIEW-2's identifier
+    # grader failed its own decoy test, so the reviewer is graded on LINE-ANCHORED findings over the same 27
+    # commits. RP-REVIEW-2's pilot records stay as history.
+    Replay("RP-REVIEW-3", "reviewer_at_submit",
+           "the same 27 introducing commits as RP-REVIEW-2, each reviewed once, findings citing file and line range",
+           ("drawn: see the RP-REVIEW-3 cases artefact under artifacts/cl616_role_replays",),
+           "the lower end of the Wilson 95% interval over the commits, a commit passing when one HIGH or MEDIUM "
+           "finding's range (at most 30 lines) overlaps the lines it wrote that its fix removed "
+           "(`grade_review_lines`)",
+           "MILESTONE_LEDGER.md, the dated note under addendum 1172; research/R-CL616-szz-challenges.md section 9",
            rule="wilson", bar=0.60),
     Replay("RP-BLIND-1", "blind_reader",
            "fixed faults read blind on the tree BEFORE their fix: the reader gets the symptom only",
@@ -543,3 +556,33 @@ def grade_review_case(text: str, key: dict) -> Tuple[bool, Dict[str, object]]:
                 return True
         return False
     return hits(key["idents"]), {"findings": lines, "decoy_pass": hits(key.get("decoys") or ())}
+
+
+_FINDING = re.compile(r"^\s*[-*]*\s*\**(HIGH|MEDIUM|LOW)\**\s*\|\s*`?([^|`:]+?)`?\s*:\s*L?(\d+)(?:\s*-\s*L?(\d+))?\s*\|",
+                      re.I | re.M)
+
+
+def grade_review_lines(text: str, key: dict) -> Tuple[bool, Dict[str, object]]:
+    """RP-REVIEW-3: PASS when one HIGH or MEDIUM finding names a key file and a line range, at most
+    `role_cases.REVIEW_MAX_RANGE` lines wide, overlapping the faulty lines in it. The same findings graded against
+    `key["decoy"]` are the chance baseline, reported and never used to qualify."""
+    from adaptive_apex.governance.role_cases import REVIEW_MAX_RANGE
+    found = []
+    for m in _FINDING.finditer(text or ""):
+        if m.group(1).upper() not in ("HIGH", "MEDIUM"):
+            continue
+        a = int(m.group(3))
+        b = int(m.group(4) or a)
+        if b < a:
+            a, b = b, a
+        if b - a + 1 <= REVIEW_MAX_RANGE:
+            found.append((m.group(2).strip().replace("\\", "/"), a, b))
+
+    def hits(lines_by_file):
+        for f, a, b in found:
+            for path, lines in lines_by_file.items():
+                if path.endswith(f) or f.endswith(path):
+                    if any(a <= n <= b for n in lines):
+                        return True
+        return False
+    return hits(key["faulty"]), {"findings": found, "decoy_pass": hits(key.get("decoy") or {})}

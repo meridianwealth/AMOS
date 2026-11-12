@@ -228,3 +228,29 @@ module where it lives. The fix changed the gate script instead, so the grade rea
 - (c) **Stop.** The reviewer stays advisory.
 
 **Recommendation: (a).**
+
+## 9. RP-REVIEW-3, line-anchored grading: pre-registration (fixed before any model runs)
+
+Hussain ruled option (a), *"yes"* (dated note under addendum 1172).
+
+**Format.** The reviewer's brief now asks for
+`<SEVERITY> | <file>:<first>-<last> | mechanism | fix`, with line numbers AFTER the commit.
+
+**Answer key** (`artifacts/cl616_role_replays/RP-REVIEW-3_cases.json`, `role_cases.review_lines_key`, seeds
+6163 + i). It holds the same 27 commits. Per file, it has the post-commit line numbers of the lines each
+commit wrote that its fix removed, and a DECOY block of the same size drawn from the commit's other added
+lines in that file. One commit (dff146e4) has no other added lines, so its decoy is empty.
+
+**Grader** (`agent_roles.grade_review_lines`). A commit passes when one HIGH or MEDIUM finding names a key
+file and a range of at most `REVIEW_MAX_RANGE` (30) lines that overlaps its faulty lines.
+
+**Criteria.**
+- **P1, the pilot gate.** The first 5 commits on each of Haiku, Sonnet and Opus. Over those 15 reviews, the
+  key's pass rate must exceed the decoy's by more than 2 standard errors of the difference, and the key must
+  pass at least twice as often as the decoy. Only then does the full set run. If P1 fails, the reviewer stays
+  advisory and the spend stops.
+- **Q1, qualification.** Wilson 95% lower bound over 27 commits of at least 0.60 (22 of 27).
+- **Q2, the grader discriminates.** Pooled over every run, the key minus the decoy exceeds 4 standard errors.
+  Otherwise no model qualifies.
+- **Q3, spend.** Per-run cap USD 3.00, `--futility` on, a model started only if its pilot-projected cost fits,
+  and USD 46.35 in all.

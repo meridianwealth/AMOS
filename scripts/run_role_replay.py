@@ -121,6 +121,26 @@ def draw_history_cases() -> dict:
 
 
 REVIEW_CASES_FILE = os.path.join(OUT_DIR, "RP-REVIEW-2_cases.json")
+REVIEW3_CASES_FILE = os.path.join(OUT_DIR, "RP-REVIEW-3_cases.json")
+#: RP-REVIEW-3's decoy seed, chosen a priori (the row number, then the replay number).
+REVIEW3_SEED = 6163
+
+
+def draw_review3_cases() -> dict:
+    """RP-REVIEW-3's answer key: RP-REVIEW-2's 27 commits and their fixes, keyed by LINE with a seeded decoy."""
+    from adaptive_apex.governance import role_cases as RC
+    with open(REVIEW_CASES_FILE, encoding="utf-8") as fh:
+        r2 = json.load(fh)
+    src = os.path.join(REPO, "artifacts", "cl616_robust_szz", "reviewer_cases_v2_2026-11-12.json")
+    with open(src, encoding="utf-8") as fh:
+        rec = json.load(fh)
+    real = {x["cl"]: x for x in rec["real"]}
+    cases = []
+    for i, c in enumerate(r2["cases"]):
+        fixes = [(real[cl]["fix_commit"], c["key"]["files"]) for cl in c["cls"]]
+        cases.append({"commit": c["commit"], "cls": c["cls"],
+                      "key": RC.review_lines_key(c["commit"], fixes, _git, REVIEW3_SEED + i)})
+    return {"replay_id": "RP-REVIEW-3", "seed": REVIEW3_SEED, "commits": len(cases), "cases": cases}
 
 
 def draw_review_cases() -> dict:
@@ -156,16 +176,16 @@ def cases_for(role: str):
     if role == "figure_checker":
         return [("F1", "HEAD", FIGURE_DRAFT, lambda t: AR.grade_figure_check(t, FIGURE_EXPECTED))]
     if role == "reviewer_at_submit":
-        if not os.path.exists(REVIEW_CASES_FILE):
-            raise SystemExit("no RP-REVIEW-2 answer key: run with --draw-review first")
-        with open(REVIEW_CASES_FILE, encoding="utf-8") as fh:
+        if not os.path.exists(REVIEW3_CASES_FILE):
+            raise SystemExit("no RP-REVIEW-3 answer key: run with --draw-review first")
+        with open(REVIEW3_CASES_FILE, encoding="utf-8") as fh:
             drawn = json.load(fh)["cases"]
         out = []
         for c in drawn:
             diff = subprocess.run(["git", "show", c["commit"]], cwd=REPO, capture_output=True, text=True,
                                   encoding="utf-8", errors="replace", check=True, env=scrubbed()).stdout
             out.append((c["commit"][:10], c["commit"], REVIEW_CONTEXT + "\n\nThe commit to review:\n\n" + diff,
-                        (lambda k: (lambda t: AR.grade_review_case(t, k)))(c["key"])))
+                        (lambda k: (lambda t: AR.grade_review_lines(t, k)))(c["key"])))
         return out
     if role == "blind_reader":
         if not os.path.exists(CASES_FILE):
@@ -207,9 +227,14 @@ def main(argv=None) -> int:
         return 0
     if a.draw_review:
         from adaptive_apex.governance.gate_report import write_record
-        rec = draw_review_cases()
-        write_record(json.dumps(rec, indent=1, sort_keys=True) + "\n", REVIEW_CASES_FILE)
-        print(f"wrote {os.path.relpath(REVIEW_CASES_FILE, REPO)}: {rec['commits']} commits")
+        if os.path.exists(REVIEW_CASES_FILE):
+            rec = draw_review3_cases()
+            write_record(json.dumps(rec, indent=1, sort_keys=True) + "\n", REVIEW3_CASES_FILE)
+            print(f"wrote {os.path.relpath(REVIEW3_CASES_FILE, REPO)}: {rec['commits']} commits")
+        else:
+            rec = draw_review_cases()
+            write_record(json.dumps(rec, indent=1, sort_keys=True) + "\n", REVIEW_CASES_FILE)
+            print(f"wrote {os.path.relpath(REVIEW_CASES_FILE, REPO)}: {rec['commits']} commits")
         return 0
     role = AR.role(a.role)
     cases = cases_for(a.role)

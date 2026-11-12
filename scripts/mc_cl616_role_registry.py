@@ -87,6 +87,13 @@ def regrade(rec: dict) -> list:
         role = rec["agent_role"]
         if role == "figure_checker":
             ok = AR.grade_figure_check(reply, RR.FIGURE_EXPECTED)[0]
+        elif role == "reviewer_at_submit" and rec.get("replay_id") in ("RP-REVIEW-2", "RP-REVIEW-3"):
+            # each record re-grades by ITS OWN replay's key and grader (CL-616, dated notes under 1170 and 1172)
+            path = RR.REVIEW_CASES_FILE if rec["replay_id"] == "RP-REVIEW-2" else RR.REVIEW3_CASES_FILE
+            with open(path, encoding="utf-8") as fh:
+                keys = {x["commit"][:10]: x["key"] for x in json.load(fh)["cases"]}
+            grade = AR.grade_review_case if rec["replay_id"] == "RP-REVIEW-2" else AR.grade_review_lines
+            ok = grade(reply, keys[c["case"]])[0]
         elif role == "reviewer_at_submit":
             ok = AR.grade_review(reply, ["kappa_estimate"], ["closure", "import"])[0]
         elif rec.get("replay_id") == "RP-BLIND-2":
