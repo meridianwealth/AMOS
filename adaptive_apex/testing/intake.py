@@ -117,6 +117,17 @@ class VerifiedStrategy:
     #: a point strategy, and then the key is not written at all (`admit`), so
     #: every point row is the row it always was.
     judged_object: Optional[dict] = None
+    #: CL-663 (R-CL486-1 as RULED, note under ledger addendum 1146): a POINT
+    #: pass's judged params, read from the ledger row's own `judged_object`
+    #: (`{"kind": "candidate", "params": ...}`, written since F12) and stored
+    #: on the registry row, after intake showed the forward's derivation
+    #: agrees with them; the forward reads them back
+    #: (`averaged_position.forward_params`). None for a station (its record is
+    #: `judged_object`) and for a pass row that predates F12, and then neither
+    #: key is written, so such a row is the row it always was.
+    judged_params: Optional[dict] = None
+    #: the pass row's `run_on`: the convention version the derivation reads.
+    judged_on: Optional[str] = None
 
 
 def spec_hash_from_pool(pool_path, strategy_id: str) -> str:
@@ -335,6 +346,37 @@ def verify(feed_row: dict, *, pool_path, passes_path, verified_on: str,
         _halt("the feed row's judged_object differs from the ledger row that "
               "passed this id. The ledger is the authority; a feed row that "
               "disagrees about WHAT was judged does not enter.")
+    # CL-663 (R-CL486-1 as RULED): the params the judge RAN are stored at
+    # admission and compared with what the forward would run; a mismatch is
+    # refused here, where it is a defect of the admission, rather than frozen
+    # by T0 as the strategy's truth on first sight (the ratchet's round 2(b)).
+    # A STATION is not checked here: its record is stored already (F102) and
+    # `forward_holds.hold_reason` HOLDS one whose members do not re-derive
+    # (AVERAGED_HOLD), lifting when they do — a second, harsher refusal here
+    # would duplicate that module (the break test's last item).
+    judged_params, judged_on = None, None
+    if isinstance(led_obj, dict) and led_obj.get("kind") == "candidate":
+        judged_params = dict(led_obj.get("params") or {})
+        judged_on = str(ledger_row.get("run_on") or "")[:10] or None
+        from adaptive_apex.testing.averaged_position import derived_params
+        cell = {"family": str(feed_row.get("family") or ledger_row.get("family") or ""),
+                "instrument": str(feed_row.get("instrument")
+                                  or ledger_row.get("instrument") or ""),
+                "interval": str(feed_row.get("interval") or "1d")}
+        try:
+            derived = derived_params(cell, on=judged_on or verified_on)
+        except Exception as exc:                        # noqa: BLE001
+            _halt(f"the forward cannot re-derive what the judge ran "
+                  f"({type(exc).__name__}: {str(exc)[:200]}); a strategy whose "
+                  "params the forward cannot reproduce does not enter")
+        import json as _json
+        if (_json.dumps(derived, sort_keys=True, default=str)
+                != _json.dumps(judged_params, sort_keys=True, default=str)):
+            _halt(f"the params the judge ran {judged_params} differ from the "
+                  f"forward's derivation {derived} for the same cell. A "
+                  "strategy admitted on params it was not judged on, or "
+                  "judged on params the estate cannot re-derive, does not "
+                  "enter (R-CL486-1)")
     spec_hash = spec_hash_from_pool(pool_path, sid)
     return VerifiedStrategy(
         strategy_id=sid, family=str(feed_row.get("family") or ""),
@@ -344,7 +386,8 @@ def verify(feed_row: dict, *, pool_path, passes_path, verified_on: str,
         source_batch=str(feed_row.get("batch_id") or ""),
         interval=str(feed_row.get("interval") or "1d"),
         instruments=tuple(feed_row.get("instruments") or ()),
-        judged_object=(dict(led_obj) if is_station_object(led_obj) else None))
+        judged_object=(dict(led_obj) if is_station_object(led_obj) else None),
+        judged_params=judged_params, judged_on=judged_on)
 
 
 def admit(registry_path, strategy: VerifiedStrategy) -> bool:
@@ -362,6 +405,9 @@ def admit(registry_path, strategy: VerifiedStrategy) -> bool:
     row = asdict(strategy)
     if row.get("judged_object") is None:
         row.pop("judged_object")      # F102: a point row is unchanged
+    for k in ("judged_params", "judged_on"):   # CL-663: written only when known
+        if row.get(k) is None:
+            row.pop(k, None)
     with p.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, ensure_ascii=False) + "\n")
     return True

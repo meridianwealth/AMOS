@@ -77,8 +77,61 @@ def is_station_object(judged_object: Optional[Mapping]) -> bool:
             and judged_object.get("kind") == STATION_KIND)
 
 
+#: CL-663 (R-CL486-1 as RULED, note under ledger addendum 1146): the key a
+#: point strategy's JUDGED params are stored under on its tester registry row,
+#: written once at admission (`intake.verify` / `admit`) from the judged row's
+#: own `judged_object.params`, after the forward's derivation was shown to
+#: agree with them. A station keeps its `judged_object` record (F102).
+JUDGED_PARAMS_KEY = "judged_params"
+#: The date the judge ran (the pass row's `run_on`), stored beside the params:
+#: the derivation reads the convention version IN FORCE then.
+JUDGED_ON_KEY = "judged_on"
+
+#: Where an admitted strategy's params come from — named on every reading so a
+#: fallback is never silent.
+BASIS_STATION = "station: the judged object's members, re-derived and checked"
+BASIS_STORED = "stored: the judged params recorded at admission"
+BASIS_DERIVED = ("derived (named fallback): re-derived from family, instrument "
+                 "and interval — a row admitted before the store")
+BASIS_NONE = "none: buy-and-hold"
+
+
+def _convention_versions() -> dict:
+    """The ruled convention versions (`config/family_conventions.yaml`), read
+    from the tree the rules module lives in, as the creation loop reads them.
+    A record that cannot be read reads as the book, version 1 — the creation
+    loop's own reading (`loop_background._conventions`)."""
+    try:
+        import scripts.run_specifications as rs
+        from adaptive_apex.research import family_convention as fc
+        return fc.read_versions(rs.REPO)
+    except Exception:                                   # noqa: BLE001
+        return {}
+
+
+def convention_as_of(family: str, on: Optional[str] = None,
+                     versions: Optional[Mapping] = None):
+    """The family's convention in force on `on` (None: the newest). CL-663:
+    the forward re-derives from the ruled VERSION, never `GRIDS` directly; a
+    version whose `effective` date is after `on` was not what the judge ran.
+    Version 1 is the book read from its pristine copy, so a cell's scope left
+    on `rs.GRIDS` in this process cannot leak into another strategy's
+    derivation."""
+    import scripts.run_specifications as rs
+    from adaptive_apex.research import family_convention as fc
+    from adaptive_apex.research import family_scope as _fs
+    vs = _convention_versions() if versions is None else versions
+    entries = list((vs or {}).get(family) or [])
+    if on:
+        entries = [e for e in entries if str(e.get("effective") or "") <= str(on)[:10]]
+    book = {family: (_fs._PRISTINE[family] if family in _fs._PRISTINE
+                     else rs.GRIDS[family])} if family in rs.GRIDS else {}
+    return fc.convention(family, book, {family: entries} if entries else {})
+
+
 def station_spec(family: str, judged_object: Mapping,
-                 over: Optional[Mapping] = None) -> dict:
+                 over: Optional[Mapping] = None,
+                 base_grid: Optional[Sequence[Mapping]] = None) -> dict:
     """The frozen params block for a station pass: `{STATION_KEY: {...}}`.
 
     Re-derives every member's parameters from the family's pre-registered grid
@@ -97,7 +150,11 @@ def station_spec(family: str, judged_object: Mapping,
     # cell's scope set (`apply_grid`), so its members are re-derived from that
     # grid (`family_scope.scoped_grid` with the cell's `over`); unscoped, a
     # `volume_spike` member keyed ticker=ADBE.US could never match.
-    if over is not None:
+    # CL-663: `base_grid` is the ruled convention version's grid
+    # (`convention_as_of`); None keeps the pre-fold reading exactly.
+    if base_grid is not None:
+        grid = [{**dict(g), **dict(over or {})} for g in base_grid]
+    elif over is not None:
         from adaptive_apex.research import family_scope as _fs
         grid = _fs.scoped_grid(rs, family, over)
     else:
@@ -141,14 +198,93 @@ def station_spec(family: str, judged_object: Mapping,
     }}
 
 
-def forward_params(strategy: Mapping) -> dict:
+def params_basis(strategy: Mapping) -> str:
+    """Which of the four sources `forward_params` reads for this row."""
+    family = str(strategy.get("family") or "")
+    if is_station_object(strategy.get("judged_object")):
+        return BASIS_STATION
+    if family == "buy_and_hold":
+        return BASIS_NONE
+    if isinstance(strategy.get(JUDGED_PARAMS_KEY), Mapping):
+        return BASIS_STORED
+    return BASIS_DERIVED
+
+
+def forward_params(strategy: Mapping, *,
+                   versions: Optional[Mapping] = None) -> dict:
     """The params block an ADMITTED strategy is run with — the one answer both
     daily runners (`scripts/t0_parity_run.py`, `scripts/t1_paper_run.py`) and
     the metrics replay read.
 
     A station pass (its registry row carries the judged object) runs its
-    station spec; every other strategy runs exactly what it always ran — the
-    family's cited grid point, or nothing for buy-and-hold."""
+    station spec. CL-663 (R-CL486-1 as RULED): a point strategy admitted since
+    the store runs the JUDGED params recorded on its row at admission, read
+    back verbatim; a row admitted before the store runs the re-derivation
+    (`derived_params`) as a NAMED fallback (`params_basis`). Buy-and-hold runs
+    nothing."""
+    if (not is_station_object(strategy.get("judged_object"))
+            and str(strategy.get("family") or "") != "buy_and_hold"
+            and isinstance(strategy.get(JUDGED_PARAMS_KEY), Mapping)):
+        return dict(strategy[JUDGED_PARAMS_KEY])
+    return derived_params(strategy, versions=versions)
+
+
+def _same(a, b) -> bool:
+    import json
+    return (json.dumps(a, sort_keys=True, default=str)
+            == json.dumps(b, sort_keys=True, default=str))
+
+
+def params_hold(strategy: Mapping, *, frozen: Optional[Mapping] = None,
+                versions: Optional[Mapping] = None) -> Optional[str]:
+    """CL-663 (R-CL486-1 as RULED): why T1 must HOLD this strategy's leg, or
+    None. Never raises — an unreadable derivation is a hold naming why.
+
+    1. THE T0 PIN. `frozen` is the leg's `t0_frozen` row (None before T0's
+       first sight). Params or spec hash that differ from the pin are the
+       drift T0 refuses as a `ParityDefect`; before this fold T1 kept stepping
+       on them (research/R-PAPER-PARAMS-PROVENANCE.md, F9).
+    2. THE DERIVATION MOVED. A row with stored judged params runs them, so a
+       later scope or convention edit cannot reach its runtime params — and
+       would otherwise be invisible. Where today's derivation (as of the judged
+       date) no longer equals the stored params, the leg is held and named:
+       the recorded object and the estate's reading of what that family runs
+       on that cell now disagree, and which is right is a question, not a
+       default."""
+    try:
+        params = forward_params(strategy, versions=versions)
+    except Exception as exc:                            # noqa: BLE001
+        return f"params unreadable: {type(exc).__name__}: {exc}"[:300]
+    if frozen is not None:
+        if not _same(dict(frozen.get("params") or {}), params):
+            return (f"params drifted from the T0 pin (frozen "
+                    f"{frozen.get('params')}, runtime {params})")[:300]
+        sh = strategy.get("spec_hash")
+        if sh is not None and frozen.get("spec_hash") not in (None, sh):
+            return (f"spec hash drifted from the T0 pin (frozen "
+                    f"{frozen.get('spec_hash')}, registry {sh})")[:300]
+    if params_basis(strategy) == BASIS_STORED:
+        try:
+            now = derived_params(strategy, versions=versions,
+                                 on=strategy.get(JUDGED_ON_KEY))
+        except Exception as exc:                        # noqa: BLE001
+            return (f"the derivation of the stored params is unreadable: "
+                    f"{type(exc).__name__}: {exc}")[:300]
+        if not _same(now, params):
+            return (f"the derivation moved since admission: stored judged "
+                    f"params {params}, derived now {now}")[:300]
+    return None
+
+
+def derived_params(strategy: Mapping, *, versions: Optional[Mapping] = None,
+                   on: Optional[str] = None) -> dict:
+    """The params re-derived from (family, instrument, interval): the family's
+    ruled convention VERSION in force on `on` (`convention_as_of`; CL-663 —
+    never `GRIDS` directly), with the cell's scope merged (CL-486,
+    `family_scope.cell_params`). A station's members are re-derived from that
+    version's grid and checked against its record. This is what intake
+    COMPARES the judged params with at admission, and the named fallback for
+    a row admitted before the store."""
     family = str(strategy.get("family") or "")
     obj = strategy.get("judged_object")
     # CL-486 (F125, 2026-11-11): a SCOPED family runs the point the judge ran —
@@ -161,14 +297,19 @@ def forward_params(strategy: Mapping) -> dict:
     over = (None if family == "buy_and_hold" else
             _fs.cell_params(family, str(strategy.get("instrument") or ""),
                             str(strategy.get("interval") or "1d")))
-    if is_station_object(obj):
-        return station_spec(family, obj, over=over)
-    if family == "buy_and_hold":
+    if family == "buy_and_hold" and not is_station_object(obj):
         return {}
-    import scripts.run_specifications as rs
-    if over is not None:
-        return _fs.scoped_candidate(rs, family, over)
-    return rs.GRIDS[family][1]
+    conv = convention_as_of(family, on, versions)
+    if is_station_object(obj):
+        return station_spec(family, obj, over=over,
+                            base_grid=(conv.grid if conv.version > 1 else None))
+    if conv.version == 1:
+        # the book, read exactly as before the fold (the same object for an
+        # unscoped family, the pristine copy plus the scope for a scoped one)
+        import scripts.run_specifications as rs
+        return (_fs.scoped_candidate(rs, family, over) if over is not None
+                else rs.GRIDS[family][1])
+    return {**dict(conv.candidate), **dict(over or {})}
 
 
 def station_positions(family: str, spec: Mapping,

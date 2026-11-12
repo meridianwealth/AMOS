@@ -331,6 +331,34 @@ def forward_input_block(family: str, params: Mapping,
     return f"rule input: {why}" if why else None
 
 
+def forward_inputs(family: str, params: Mapping) -> tuple:
+    """CL-663 (R-CL486-2 as RULED): every aux input a forward leg of `family`
+    reads under `params` — a station's members each read their own — as
+    `family_scope.RuleInput`s, de-duplicated by name. Built by the same call
+    the freshness block reads (`_inputs`), so the consumed-inputs record holds
+    exactly what the step consumed. Empty for a family that reads none."""
+    from adaptive_apex.research import family_scope as fs
+    from adaptive_apex.testing.averaged_position import STATION_KEY, is_station
+    if family not in fs.AUX_FED_FAMILIES:
+        return ()
+    points = (list((params or {})[STATION_KEY].get("member_params") or [])
+              if is_station(params) else [params])
+    seen, out = set(), []
+    for p in points:
+        for x in _inputs(family, p):
+            if x.name not in seen:
+                seen.add(x.name)
+                out.append(x)
+    return tuple(out)
+
+
+def frozen_index(frozen_path) -> dict:
+    """leg key -> its `t0_frozen` row. Read once per run by the T1 runner, which
+    holds a leg whose runtime params differ from the pin (CL-663)."""
+    return {r["strategy_id"]: r for r in _read_jsonl(frozen_path)
+            if r.get("strategy_id")}
+
+
 def _read_jsonl(path) -> list:
     p = pathlib.Path(path)
     if not p.exists():
@@ -376,8 +404,16 @@ def run_parity(parity_path, frozen_path, *, strategy_id: str,
                family: str, instrument: str, params: Mapping,
                spec_hash: str, series: Sequence,
                lessons_path=None, run_on: str = None,
-               tail_exclusion: Optional[Mapping] = None) -> dict:
+               tail_exclusion: Optional[Mapping] = None,
+               input_rewrites: Optional[Sequence[Mapping]] = None) -> dict:
     """One strategy's parity run on one series snapshot.
+
+    `input_rewrites` (CL-663, R-CL486-2 as RULED) is
+    `consumed_inputs.rewrites` for this leg's aux inputs: every consumed input
+    date whose value now differs from the value first consumed. Carried onto
+    the row, so a flip T0 calls a data revision can be read against the input
+    that moved (the peer set, VIX) rather than only the price. Shadow: it
+    changes no verdict. Omitted when empty, so every other row is unchanged.
 
     `tail_exclusion` (CL-482, 2026-11-03) is `forward_series.ForwardSeries.
     record()` for the series in hand: R-TB-4's exclusion of the incomplete
@@ -473,6 +509,8 @@ def run_parity(parity_path, frozen_path, *, strategy_id: str,
     row["domain"] = domain
     if tail_exclusion is not None:
         row["tail_exclusion"] = dict(tail_exclusion)
+    if input_rewrites:
+        row["input_rewrites"] = [dict(r) for r in input_rewrites][:50]
     if run_on:
         # WHEN THE CHECK RAN, as distinct from which data it covered. The
         # row carried only `data_date`, which conflated the two: a parity

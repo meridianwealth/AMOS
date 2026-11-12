@@ -44,6 +44,10 @@ LESSONS = REPO / "data" / "forward" / "lessons.jsonl"
 BLOCKED = REPO / "data" / "tester" / "blocked_snapshot.json"
 
 
+#: CL-663: the consumed-inputs index, read once per run.
+_CI_INDEX = None
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetched-on", required=True)
@@ -74,6 +78,13 @@ def main() -> None:
         except StationUnreproducible as exc:
             print(f"{sid:<14} DEFECT: {str(exc)[:120]}")
             continue
+        # CL-663 (R-CL486-1 as RULED): a stored row whose derivation moved
+        # since admission is named here; T1 HOLDS it (`params_hold`). T0 keeps
+        # checking the stored params, which are still what was judged.
+        from adaptive_apex.testing.averaged_position import params_hold
+        _moved = params_hold(s)
+        if _moved:
+            print(f"{sid:<14} PARAMS: {_moved[:120]}")
         for inst in legs_of(s):
             # SERIES_SPEC carries per-instrument field overrides for the
             # daily path — kept for 1d so the running book's series is
@@ -107,13 +118,30 @@ def main() -> None:
                 blocked[f"{sid}|{inst}|{interval}"] = _why
                 print(f"{sid:<14} {inst} BLOCKED: {_why[:100]}")
                 continue
+            # CL-663 (R-CL486-2 as RULED): the consumed inputs' rewrites, read
+            # only (T1 writes the record), so a revision is read against the
+            # input that moved. Never stops the check.
+            _rewrites = []
+            try:
+                from adaptive_apex.testing import consumed_inputs as _ci
+                from adaptive_apex.testing.t0_parity import forward_inputs
+                global _CI_INDEX
+                if _CI_INDEX is None:
+                    _CI_INDEX = _ci.consumed_index(REPO / _ci.STORE_CONSUMED)
+                _rewrites = _ci.rewrites(_CI_INDEX, forward_inputs(family, params),
+                                         start_after=s["verified_on"],
+                                         last_bar=str(fs.kept[-1][0]) if fs.kept else "")
+            except Exception as exc:                    # noqa: BLE001
+                print(f"{key:<14} input rewrites unread: {type(exc).__name__}: "
+                      f"{str(exc)[:80]}")
             try:
                 r = run_parity(PARITY, FROZEN, strategy_id=key,
                                family=family, instrument=inst,
                                params=params, spec_hash=s["spec_hash"],
                                series=fs.kept, lessons_path=LESSONS,
                                run_on=args.fetched_on,
-                               tail_exclusion=fs.record())
+                               tail_exclusion=fs.record(),
+                               input_rewrites=_rewrites)
                 print(f"{key:<14} {r['data_date']}  signal={r['signal']}  "
                       f"{r['verdict']}  streak={r['parity_streak']}"
                       + (f"  held back {fs.bars_excluded} incomplete bar(s)"

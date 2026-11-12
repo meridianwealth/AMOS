@@ -30,7 +30,7 @@ from adaptive_apex.testing.t1_paper import (                  # noqa: E402
     running_score_field, running_score_record, step_paper,
     step_paper_averaged)
 from adaptive_apex.testing.averaged_position import (         # noqa: E402
-    StationUnreproducible, forward_params, is_station)
+    StationUnreproducible, forward_params, is_station, params_hold)
 from adaptive_apex.testing.telemetry_store import (            # noqa: E402
     write_exposure, write_period)
 from adaptive_apex.testing.forward_exposure import (           # noqa: E402
@@ -128,6 +128,41 @@ def _record_consumed(inst, interval, spec, fs, start_after, on) -> None:
               f"{type(exc).__name__}: {str(exc)[:100]}")
 
 
+#: CL-663: the consumed-inputs record's indexes, read once per run.
+_CI_INDEX = None
+_CI_REWRITES = None
+
+
+def _record_inputs(family, params, fs, start_after, on, key) -> None:
+    """CL-663 (R-CL486-2 as RULED): the forward stage's FIRST-CONSUMED record
+    of the aux inputs a leg reads (`consumed_inputs`), the twin of
+    `_record_consumed` for prices, and the rewrites of a consumed date named
+    once. Never raises: the record must not stop a paper step."""
+    global _CI_INDEX, _CI_REWRITES
+    try:
+        from adaptive_apex.testing import consumed_inputs as _ci
+        from adaptive_apex.testing.t0_parity import forward_inputs
+        inputs = forward_inputs(family, params)
+        if not inputs:
+            return
+        if _CI_INDEX is None:
+            _CI_INDEX = _ci.consumed_index(REPO / _ci.STORE_CONSUMED)
+            _CI_REWRITES = _ci.rewrites_index(REPO / _ci.STORE_REWRITES)
+        last = str(fs.kept[-1][0]) if fs.kept else ""
+        found = _ci.rewrites(_CI_INDEX, inputs, start_after=start_after,
+                             last_bar=last)
+        if found:
+            _ci.record_rewrites(REPO / _ci.STORE_REWRITES, _CI_REWRITES, found,
+                                seen_on=on, strategy_id=key)
+            print(f"{key:<14} INPUT REWRITE: {_ci.summary(found)[:120]}")
+        _ci.record(REPO / _ci.STORE_CONSUMED, _CI_INDEX, inputs,
+                   start_after=start_after, last_bar=last, consumed_on=on,
+                   strategy_id=key)
+    except Exception as exc:                                # noqa: BLE001
+        print(f"consumed inputs record skipped for {key}: "
+              f"{type(exc).__name__}: {str(exc)[:100]}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetched-on", required=True)
@@ -174,6 +209,9 @@ def main() -> None:
     # store as it stood, and a run with nothing new appends nothing.
     from adaptive_apex.testing import per_bar_writes as pbw
     written = pbw.last_written(TELEMETRY)
+    # CL-663: the T0 pins, read once; a leg is held on a drift from its pin.
+    from adaptive_apex.testing.t0_parity import frozen_index as _frozen_index
+    _frozen = _frozen_index(REPO / "data" / "tester" / "t0_frozen.jsonl")
     for s in strategies:
         sid, family = s["strategy_id"], s["family"]
         interval = s.get("interval") or "1d"
@@ -251,6 +289,22 @@ def main() -> None:
                 print(f"{sid:<14} {inst} BLOCKED: {_why[:100]}")
                 leg_status.append((key, BLOCKED, _why[:200]))
                 continue
+            # CL-663 (R-CL486-1 as RULED): a leg whose runtime params differ
+            # from its T0 pin, or whose stored judged params the estate no
+            # longer re-derives, is HELD by name before anything is consumed.
+            # Before this, T0 refused the drift and T1 kept stepping on it.
+            _hold = params_hold(s, frozen=_frozen.get(key))
+            if _hold:
+                _hold = f"params hold: {_hold}"
+                blocked[f"{sid}|{inst}|{interval}"] = _hold[:300]
+                print(f"{sid:<14} {inst} BLOCKED: {_hold[:100]}")
+                leg_status.append((key, BLOCKED, _hold[:200]))
+                continue
+            # CL-663 (R-CL486-2 as RULED): the input values this step consumes,
+            # first write wins, and any consumed date rewritten since — shadow,
+            # guarded, never stops the step.
+            _record_inputs(family, params, fs, s["verified_on"],
+                           args.fetched_on, key)
             # F16 / CL-480: record what this step consumes BEFORE it steps
             # (`_record_consumed` above; guarded, never stops the step).
             _record_consumed(inst, interval, spec, fs, s["verified_on"],
