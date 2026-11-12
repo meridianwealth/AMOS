@@ -1919,6 +1919,15 @@ CLUSTERS = (
         tier=2,
         note="Hussain 2026-11-12, ledger note 6f7f115b; research/R-CLAUDE-MD-COMPRESSION.md DECLINED PROPOSALS at intake — F119-S28-RELEASE-FLOW: binds sessions to trees and refuses foreign acts; it does not decide what the orientation file carries; F121-AGENT-LAW-HOOKS: reads shell commands for forbidden forms; the start hook is shared only as the place a pointer is named; F140-CLOSE-COST: the close queue's cost and routing; shares the start hook only for its close-route line.",
     ),
+    Cluster(
+        key="F167-RESEARCH-CARRY",
+        mechanism="research done on a cluster is committed and logged at every hand-over point, and the next holder is shown it",
+        rows=("682",),
+        founded_on=("682",),
+        files=("tools/assignments.py", "adaptive_apex/governance/dispatcher.py", "tools/hooks/session_start.py", "FIX_DRILL.md"),
+        tier=2,
+        note="Hussain 2026-11-12: \"just log it as a fault for now as it needs proper research and breaktesting\" DECLINED PROPOSALS at intake — F119-S28-RELEASE-FLOW: binds a session to its tree and refuses foreign acts; it carries no research between holders; F121-AGENT-LAW-HOOKS: reads shell commands for forbidden forms; no hand-over content; F160-LIVE-DISPATCHER: decides WHICH cluster a free session gets next; this decides WHAT KNOWLEDGE travels with any hand-over, dispatched or manual.",
+    ),
 )
 
 
