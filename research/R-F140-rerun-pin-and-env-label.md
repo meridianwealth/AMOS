@@ -86,3 +86,42 @@ The +19 are `tests/test_cl673_rerun_pin_and_env.py`'s plants, twins and cases.
 **Agreement:** the code, the record and the request agree that a probe's "same commits" must mean the pinned
 commit, and that a re-run must read code from the moment it runs. They disagreed in one place, and the closure set
 settled it: the start path had to stay free of git for first closes.
+
+## CL-677 — the close does not run the tests that scan a new file's folder (pre-registered before the code)
+
+**Route.** `adaptive_apex/governance/test_select.py` selects a test when its import closure, or a file name
+written in its strings, meets a changed file. A census reads a folder BY GLOB, so a new `scripts/mc_*.py` meets no
+closure, and the close that adds it never runs the census.
+- A2's `mc_f22_sixth_fold.py` turned `test_git_env_census` red for every later close.
+- **Measured live today:** the same census is red on the working line from A1's new `scripts/mc_cl616_robust_szz.py:73`
+  (SCRATCH_UNSCRUBBED), reported to amos-assistant.
+
+**Measured candidate rules (wt-A10, 2026-11-12, a read-only prototype over the live tree):**
+- **any module in the closure that globs:** 92 files hold a resolvable scan. `git_env` and `citation_check` are
+  imported for other reasons, so this selects most of the suite. Rejected.
+- **one hop (the test or a module it imports directly):** 96 tests for a new `scripts/mc_*.py`. Rejected for the
+  same reason.
+- **FUNCTION-level:** a test's own code scans, or the test USES BY NAME a function of a module it imports
+  directly, and that function scans, itself or through a same-module call. This gives 28 test files for a new
+  `scripts/mc_*.py` (448 tests, about 165 s at `-n 12`), 34 for a new `adaptive_apex/` module and 16 for a new
+  `tools/` file. It includes `test_git_env_census`: `census` calls `tracked_sources`, whose fallback is
+  `rglob("*.py")` over `CENSUS_ROOTS`, resolved through the module constant.
+
+### Pre-registration E4
+
+* A scan is a `.glob(PAT)` or `.rglob(PAT)` call with a literal pattern. Its folders are the repository's top-level
+  folders named by any string in the same statement, or by a module-level constant that statement reads. A
+  function scans if it holds a scan or calls, by bare name, a same-module function that does.
+* A changed path under a scanned folder whose name matches the pattern selects the scanning test. `glob` matches one
+  level, `rglob` any depth.
+* The close adds these tests to the closure's selection (`handoff_check.select_tests`, the `closure=True` branch
+  only). `SCANNER_RULE` reverts the addition in one word. The selector and its VERSION are untouched, so no gate
+  record is invalidated.
+* An error reading the scanners prints one line, and the closure's selection stands.
+* *Plant:* in a scratch repository, a census module scanning `scripts/` and a test calling it; a NEW
+  `scripts/mc_x.py` selects nothing by the closure. *Twin:* the shipped rule selects the test.
+* *Also asserted:*
+  - a test importing the module without using the scanning function is NOT selected (the cost bound);
+  - a test that scans in its own code is selected;
+  - a file outside the scanned folder, or not matching the pattern, selects nothing.
+* *On the real tree:* a new `scripts/mc_*.py` selects `tests/test_git_env_census.py`.

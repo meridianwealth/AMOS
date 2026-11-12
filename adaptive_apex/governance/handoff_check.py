@@ -804,6 +804,9 @@ def owned_elsewhere(failed: Iterable[str], own_rows: Iterable[str],
 REGEX_RETIRED = True
 #: CL-625: the nightly's per-cluster look (`closure=False`). "direct" is arm N1 of §9.3, chosen by its
 #: pre-registered rule (budget 2,759 against the regex's 2,777, no direct test lost); "regex" reverts.
+#: F140 / CL-677: the close also runs every test that SCANS a changed file's folder by glob
+#: (`governance/test_scanners.py`), which no import closure reaches; False reverts it in one word.
+SCANNER_RULE = True
 NIGHTLY_ARMS = ("direct", "regex")
 NIGHTLY_ARM = "direct"
 
@@ -862,6 +865,13 @@ def select_tests(files: Iterable[str], extra: Iterable[str] = (),
             got = set(TS.select(files, index=idx)["tests"]) if closure else set(TS.direct(files, idx))
             if closure and not REGEX_RETIRED:
                 got |= _regex_tests(files, tdir)
+            if closure and SCANNER_RULE:
+                try:                                    # CL-677: the tests that scan a changed file's folder
+                    from adaptive_apex.governance import test_scanners as TSC
+                    got |= set(TSC.scanners(files, REPO))
+                except Exception as exc:                # noqa: BLE001 - the closure's selection stands
+                    print(f"  test selection: the folder scanners could not be read ({type(exc).__name__}: "
+                          f"{exc}); the closure's selection stands", flush=True)
             return sorted(got | {t for t in extra if t})
         except Exception as exc:                        # noqa: BLE001
             # the regex stands in, and the close says what it lost
