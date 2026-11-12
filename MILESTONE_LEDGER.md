@@ -99343,3 +99343,43 @@ FILES: MILESTONE_LEDGER.md (this addendum); scripts/mc_cl616_robust_szz.py; scri
 *Dated note under addendum 1174, 2026-11-12 (session amos-assistant) — CL-616 RULED by Hussain in the assistant session, "2 for 2": option (ii), CL-616 STAYS OPEN until all eight named-but-undefined roles are defined.* Everything else he ruled under CL-616 is built and measured (the registry and its three roles, the qualification bar, the blind reader's 100-read block, the robust SZZ, the reviewer replays). The reviewer at submit failed a fair line-anchored test (best 1 of 5; key 2 of 15, decoy 0) and stays ADVISORY ONLY, as he ruled. F149's close stays held; each of the eight role definitions is brought to him one by one, and CL-616 folds when the last is defined.
 
 *Dated note under addendum 1174, 2026-11-12 (session amos-assistant) — CL-616 RULED by Hussain in the assistant session: ROLES FROM THE ESTATE'S SCOPE FIRST.* Presented with A1's draft of undefined role 1 (the builder), he directed: "make sure we first establish the scope of our estate and tasks we'll require agents for and then research on the roles". The one-by-one role definitions are paused. First, from the record, the estate's scope and the inventory of tasks that need an agent; then the role set derived from that inventory (which may differ from the eight named roles); then research on each role. The builder draft is not ruled.
+
+## Addendum 1175 — F140-CLOSE-COST: CL-677 and CL-678 FIXED — the close runs the tests that scan a new file's folder, and a fault's class can no longer land before its vault row (session A10, worktree wt-A10; 2026-11-12)
+
+**Asked for.** Hussain, through amos-assistant: *"yes put it in f140 with A10's closed queue work"* (door lines d4394eff, vault 663ad1fb). Both were done ahead of CL-676 (stage c), by amos-assistant's order. The cells cite "ledger addendum of this date": this is that addendum.
+
+**CL-677, the gap (R3), with its file and quote (R4).** `adaptive_apex/governance/test_select.py` selects a test when its import closure, or a file name in its strings, meets a changed file. A census reads a folder BY GLOB and names no file, so a NEW `scripts/mc_*.py` selected nothing, and its own close never ran the census it broke.
+- A2's `mc_f22_sixth_fold.py` did this before.
+- **Measured live this afternoon:** `tests/test_git_env_census.py` is red on the working line from A1's new `scripts/mc_cl616_robust_szz.py:73`. A1's close could not have seen it, and I reported it to amos-assistant.
+
+**Built (172cbc3a).** `adaptive_apex/governance/test_scanners.py`, added to the close's selection in `handoff_check.select_tests`; `SCANNER_RULE` reverts it in one word.
+- A test scans a path when its own code globs the path's folder, or when it uses BY NAME a function of a module it imports that globs it, itself or through a same-module call. That is how `git_env.census` reaches `tracked_sources`' `rglob` over `CENSUS_ROOTS`.
+- Three rules were measured before building (pre-registration E4):
+  - any module in the closure: most of the suite;
+  - one import hop: 96 tests;
+  - function level: 28 test files for a new `scripts/mc_*.py`, about 165 s at `-n 12`.
+- **The selector and its VERSION are untouched,** so no gate record is invalidated.
+
+**CL-678, the gap.** The class census reads rows at the ratchet pin and classes against the vault it is given. The vault and the code are two repositories, so the door's two halves land as two commits:
+- vault row first is always green;
+- class first reads red to a close on the committed vault (F155 -49).
+
+**Built (ab4d5f66).** `adaptive_apex/governance/fault_order.py`, asked by `tools/safe_commit.py` on estate commits only: a commit that ADDS a FAULT_CLASS key whose row the vault's HEAD lacks is refused, naming the rows and the act (commit the vault row first). Keys are read from the dict's AST: 675 of 675, where a line regex read 613. An unreadable vault refuses nothing and says so (pre-registration E5).
+
+**Suite.**
+- CL-677, closure set (70 files):
+  - before, run on HEAD's bytes: 1,149 collected, 1,149 passed;
+  - after: 1,160 collected, 1,159 passed, 1 failed under load (`test_cl608_runner_code.py::test_a_committed_clean_change_restarts`, a git object write refused, passes alone).
+- CL-678, closure set (6 files): before 107 collected and 107 passed, after 116 collected and 116 passed.
+- New: 11 tests (`tests/test_cl677_scanner_selection.py`) and 9 tests (`tests/test_cl678_fault_class_order.py`), plants RED and twins GREEN.
+- Fold: `test_one_register` and `test_id_registry` 37 collected, 37 passed.
+
+LEFTOVERS: the scanner rule does not see a scan by os.walk, os.listdir or git ls-files alone, a pattern built at run time, or a scanning function reached through a second module — `LIMIT — each is a miss in the safe direction for selection, the nightly still runs every census, stated in test_scanners.py's docstring`
+
+LEFTOVERS: the drill's own closure-set command, tools/suite_time.py select, still reads the selector without the scanners — `LIMIT — the close and the builder's select_tests add them, which is where a missed census turned others red, and adding them to suite_time would change the selector's measured records`
+
+LEFTOVERS: the census is red on the working line now from A1's scripts/mc_cl616_robust_szz.py:73 — `ROUTED — reported to amos-assistant for A1 (F149), a one-line scrubbed-env fix like 40717a76`
+
+RULINGS: none owed.
+
+FILES: adaptive_apex/governance/test_scanners.py; adaptive_apex/governance/handoff_check.py (`SCANNER_RULE`, `select_tests`); tests/test_cl677_scanner_selection.py (172cbc3a); adaptive_apex/governance/fault_order.py; tools/safe_commit.py (`main`, four lines); tests/test_cl678_fault_class_order.py; research/R-F140-rerun-pin-and-env-label.md (ab4d5f66); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (537aa548: CL_DISPOSITION "677" and "678" FOLDED_DONE, FOLDED_CL_IDS, the ratchet 80 to 79 with its pin moved to vault dbd4611, MEASURED with tools/ratchet_pin.py); vault 05-build/open-items.md (dbd4611, the two Status cells); MILESTONE_LEDGER.md (this addendum).
