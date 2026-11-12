@@ -37,6 +37,7 @@ import json
 import os
 from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Optional, Tuple
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 OUTBOX_REL = os.path.join("data", "alerts", "outbox.jsonl")
 
@@ -86,7 +87,7 @@ def read_with_torn(root: str = ".") -> Tuple[List[dict], int]:
     rows: List[dict] = []
     torn = 0
     with open(p, encoding="utf-8") as fh:
-        for line in fh:
+        for line in _jsonl_rows.lines(fh):
             line = line.strip()
             if not line:
                 continue

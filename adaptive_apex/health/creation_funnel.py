@@ -51,6 +51,7 @@ import re
 from collections import Counter
 from datetime import date, timedelta
 from typing import Dict, List, Optional, Tuple
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 STARVE_WINDOW_DAYS = 7
 STARVE_JUDGED_FLOOR = 20
@@ -84,7 +85,7 @@ def _tail_rows(path: str, max_bytes: int = _TAIL_BYTES) -> Optional[List[dict]]:
     except OSError:
         return None
     out: List[dict] = []
-    for line in blob.decode("utf-8", errors="replace").splitlines():
+    for line in _jsonl_rows.lines(blob.decode("utf-8", errors="replace").splitlines()):
         line = line.strip()
         if not line:
             continue

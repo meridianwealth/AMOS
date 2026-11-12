@@ -58,6 +58,7 @@ from dataclasses import dataclass, field, asdict
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from adaptive_apex.governance.vault_path import vault_root as _vault_root
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 RULINGS_REL = os.path.join("data", "alerts", "rulings.jsonl")
 SITTING_REL = os.path.join("data", "alerts", "sitting.json")
@@ -1146,7 +1147,7 @@ def _read(repo: str, rel: str) -> List[dict]:
     if not os.path.exists(p):
         return []
     out = []
-    for line in open(p, encoding="utf-8"):
+    for line in _jsonl_rows.lines(open(p, encoding="utf-8")):
         line = line.strip()
         if line:
             try:

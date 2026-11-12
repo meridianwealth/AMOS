@@ -48,6 +48,7 @@ import json
 import os
 from dataclasses import dataclass
 from typing import Mapping, Optional
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 PASS = "PASS"
 FAIL = "FAIL"
@@ -120,7 +121,7 @@ def read_register(path: str) -> dict:
     if not os.path.exists(path):
         return out
     with open(path, encoding="utf-8") as fh:
-        for line in fh:
+        for line in _jsonl_rows.lines(fh):
             line = line.strip()
             if not line:
                 continue

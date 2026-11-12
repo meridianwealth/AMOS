@@ -57,6 +57,7 @@ import hashlib
 import json
 import math
 from typing import Dict, Iterable, List, Mapping, Optional, Sequence
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 #: The two stores (class E under `governance/live_stores.py`'s catch-all:
 #: append-only `.jsonl` evidence ledgers under data/).
@@ -422,7 +423,7 @@ def _jsonl(path) -> List[dict]:
     if not os.path.exists(path):
         return out
     with open(path, encoding="utf-8") as fh:
-        for ln in fh:
+        for ln in _jsonl_rows.lines(fh):
             ln = ln.strip()
             if ln:
                 try:

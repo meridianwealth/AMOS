@@ -89,6 +89,7 @@ from adaptive_apex.runtime.adaptive_proposal import (
     ADAPTIVE_PROPOSAL_REFUSED, AdaptiveProposalLedger, AdaptiveProposalMisuse)
 from adaptive_apex.runtime.candidate_values import CandidateLedger
 from adaptive_apex.runtime.prediction_ledger import PredictionLedger
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 RECORD_REL = "data/loop_state/bg_proposals.jsonl"
 
@@ -152,7 +153,7 @@ def _jsonl(path) -> List[dict]:
     if not p.exists():
         return []
     out = []
-    for line in p.read_text(encoding="utf-8").splitlines():
+    for line in _jsonl_rows.lines(p.read_text(encoding="utf-8").splitlines()):
         if not line.strip():
             continue
         try:

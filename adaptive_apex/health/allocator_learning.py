@@ -37,6 +37,7 @@ import subprocess
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from adaptive_apex.health.ledger import CheckReceipt
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 LEARNER = "allocator slot-score weights"
 COMPONENT_NO = 43
@@ -135,7 +136,7 @@ def analyze_allocator_learning(run_on: str, root: str = ".",
     tpath = os.path.join(root, TELEMETRY)
     if os.path.exists(tpath):
         with open(tpath, encoding="utf-8", errors="replace") as fh:
-            for line in fh:
+            for line in _jsonl_rows.lines(fh):
                 line = line.strip()
                 if line:
                     try:

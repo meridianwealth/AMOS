@@ -42,6 +42,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Dict, List, Mapping, Optional, Sequence
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 #: R1, the ruled bar (addendum 1075 (iii)).
 BAR_T = 3.0
@@ -243,7 +244,7 @@ def read_record(path) -> List[dict]:
         return []
     from adaptive_apex.runtime.durable_replace import read_shared_text
     out = []
-    for ln in read_shared_text(str(p)).splitlines():
+    for ln in _jsonl_rows.lines(read_shared_text(str(p)).splitlines()):
         if ln.strip():
             try:
                 out.append(json.loads(ln))

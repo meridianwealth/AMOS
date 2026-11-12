@@ -69,6 +69,7 @@ from typing import Dict, List, Mapping, Optional
 
 from adaptive_apex.research.loop_record import read_events
 from adaptive_apex.research.trial_registry import TrialType, read
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 PREFIX = "BG-"
 #: CL-502: the hold judge's trial ids (`hold_route.trial_id`,
@@ -118,7 +119,7 @@ def _rows(paths, *, kinds=None) -> Dict[str, dict]:
         if not p.exists():
             continue
         with p.open(encoding="utf-8") as fh:
-            for line in fh:
+            for line in _jsonl_rows.lines(fh):
                 if not line.strip():
                     continue
                 try:

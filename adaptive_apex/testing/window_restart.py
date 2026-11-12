@@ -37,6 +37,7 @@ from __future__ import annotations
 import json
 import os
 from typing import Dict, Iterable, List, Mapping, Optional
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 LEDGER_REL = os.path.join("data", "tester", "window_restarts.jsonl")
 
@@ -79,7 +80,7 @@ def rows(repo) -> List[dict]:
         return []
     out = []
     with open(p, encoding="utf-8") as fh:
-        for line in fh:
+        for line in _jsonl_rows.lines(fh):
             line = line.strip()
             if not line:
                 continue

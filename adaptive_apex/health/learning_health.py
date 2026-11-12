@@ -20,6 +20,7 @@ from dataclasses import dataclass
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from .ledger import CheckReceipt
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 #: The nine learners, verbatim from the spec.
 LEARNERS = (
@@ -360,7 +361,7 @@ def analyze_creation_learning(run_on: str, root: str = ".",
     ppath = _os.path.join(root, "data/loop_state/bg_hunt_allocation.jsonl")
     if _os.path.exists(ppath):
         with open(ppath, encoding="utf-8") as fh:
-            for line in fh:
+            for line in _jsonl_rows.lines(fh):
                 if line.strip():
                     try:
                         p = _json.loads(line)
@@ -469,7 +470,7 @@ def analyze_fabric_learning(run_on: str, root: str = ".",
         return receipts, stats
     rows = []
     with open(path, encoding="utf-8") as fh:
-        for line in fh:
+        for line in _jsonl_rows.lines(fh):
             if line.strip():
                 try:
                     rows.append(_json.loads(line))

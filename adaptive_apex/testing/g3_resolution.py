@@ -60,6 +60,7 @@ from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 from adaptive_apex.runtime.candidate_values import CandidateLedger
 from adaptive_apex.runtime.prediction_ledger import PredictionLedger
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 HORIZON_PERIODS = 63
 HORIZON_BASIS = ("63 T1 periods, chosen a priori, UNRULED: one quarter of "
@@ -167,7 +168,7 @@ def _jsonl(path) -> List[dict]:
     if not p.exists():
         return []
     rows = []
-    for line in p.read_text(encoding="utf-8").splitlines():
+    for line in _jsonl_rows.lines(p.read_text(encoding="utf-8").splitlines()):
         if line.strip():
             try:
                 rows.append(json.loads(line))

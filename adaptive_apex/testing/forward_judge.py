@@ -155,6 +155,7 @@ from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 from adaptive_apex.research.forward_feedback import ROUTE_DECAY
 from adaptive_apex.testing.promotion_judge import (
     PrecisionResult, Verdict, discriminate_decay, judge_promotion)
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 JUDGE_VERSION = "forward_judge v2 (F50 CL-199, 2026-10-09)"
 
@@ -541,7 +542,7 @@ def _jsonl(path) -> List[dict]:
     if not p.exists():
         return []
     out = []
-    for line in p.read_text(encoding="utf-8").splitlines():
+    for line in _jsonl_rows.lines(p.read_text(encoding="utf-8").splitlines()):
         if line.strip():
             try:
                 out.append(json.loads(line))

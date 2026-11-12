@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import json
 from typing import Dict, Mapping, Optional, Tuple
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 CHANGE_ONLY = "change_only"
 EVERY_CYCLE = "every_cycle"
@@ -84,7 +85,7 @@ def last_written(path) -> Dict[Tuple[str, str], dict]:
         text = read_shared_text(path)
     except OSError:
         return out
-    for line in text.splitlines():
+    for line in _jsonl_rows.lines(text.splitlines()):
         if '"shape"' not in line:
             continue
         try:

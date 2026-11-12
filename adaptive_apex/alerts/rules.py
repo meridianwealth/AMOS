@@ -55,6 +55,7 @@ import re
 from collections import Counter
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Sequence, Tuple
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 P0, P1, P2, P3 = "P0", "P1", "P2", "P3"
 STUCK_ENTRY_S = 4 * 3600
@@ -88,7 +89,7 @@ def _read_jsonl(p: str) -> Optional[List[dict]]:
         return None
     out: List[dict] = []
     with open(p, encoding="utf-8") as fh:
-        for line in fh:
+        for line in _jsonl_rows.lines(fh):
             line = line.strip()
             if not line:
                 continue
@@ -274,7 +275,7 @@ def tester_station_failing(root: str, *, n: int = STATION_FAILING_N
     # The WHOLE log (about 1,300 rows on 2026-10-19): a read window would cut a
     # long run short and slide its key every poll, re-paging the same failure.
     rows = []
-    for l in lines:
+    for l in _jsonl_rows.lines(lines):
         if l.strip():
             try:
                 rows.append(json.loads(l))

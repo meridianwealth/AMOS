@@ -121,6 +121,7 @@ from adaptive_apex.prospecting.family_coverage import (
     PHASE_QUOTA_CAP, coverage_matrix, quota_queue)
 from adaptive_apex.prospecting.focus_allocator import SHADOW_SLICE, TIER_SPLIT
 from adaptive_apex.research.tier_budget import OPENING_SPLIT
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 REASK_BARS = 21
 BARS_PER_DAY = {"1d": 1.0, "8h": 3.0, "4h": 6.0, "1h": 24.0, "15m": 96.0}
@@ -592,7 +593,7 @@ def read_plans(path) -> List[dict]:
     if not p.exists():
         return []
     out = []
-    for line in p.read_text(encoding="utf-8").splitlines():
+    for line in _jsonl_rows.lines(p.read_text(encoding="utf-8").splitlines()):
         if line.strip():
             try:
                 out.append(json.loads(line))

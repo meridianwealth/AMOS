@@ -47,6 +47,7 @@ import os
 from typing import Dict, List, Optional
 
 from adaptive_apex.governance.locked_append import append_line
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 JOURNAL_BASENAME = "nonce_journal.jsonl"
 FAULTS_BASENAME = "executor_faults.jsonl"
@@ -72,7 +73,7 @@ def _read_jsonl(path: str) -> List[dict]:
     except FileNotFoundError:
         return out
     with fh:
-        for line in fh:
+        for line in _jsonl_rows.lines(fh):
             line = line.strip()
             if not line:
                 continue

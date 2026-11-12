@@ -669,7 +669,7 @@ def _lessons():
         p = REPO / "data" / "forward" / "lessons.jsonl"
         _LESSONS = []
         if p.exists():
-            for l in p.read_text(encoding="utf-8").splitlines():
+            for l in _jsonl_rows.lines(p.read_text(encoding="utf-8").splitlines()):
                 if l.strip():
                     try:
                         _LESSONS.append(json.loads(l))
@@ -700,6 +700,7 @@ from adaptive_apex.strategy_testing.kill_criteria import (    # noqa: E402
 from adaptive_apex.research import spec_ensemble as _se       # noqa: E402
 from adaptive_apex.research import station_doors as _sd       # noqa: E402
 from adaptive_apex.research.holdout import boundary_for_dated
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 POOL = REPO / "data" / "trials" / "kc4_pool.jsonl"
 STATE = REPO / "data" / "loop_state"
@@ -952,7 +953,7 @@ def cost_blocks_for(as_of):
         measured = []
         if store.exists():
             with open(store, encoding="utf-8") as fh:
-                for line in fh:
+                for line in _jsonl_rows.lines(fh):
                     line = line.strip()
                     if line:
                         try:
@@ -1914,7 +1915,7 @@ def _prior_cell_reads():
             continue
         try:
             with f.open(encoding="utf-8") as fh:
-                for line in fh:
+                for line in _jsonl_rows.lines(fh):
                     if not line.strip():
                         continue
                     try:
@@ -1973,7 +1974,7 @@ def _prior_cell_rows():
             continue
         try:
             with f.open(encoding="utf-8") as fh:
-                for line in fh:
+                for line in _jsonl_rows.lines(fh):
                     if not line.strip():
                         continue
                     try:

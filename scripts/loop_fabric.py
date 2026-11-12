@@ -113,9 +113,13 @@ def _stamp_fabric_delta(before: int, recorded_at: str) -> Optional[str]:
             return None
         new_keys = []
         with FABRIC.open(encoding="utf-8", errors="replace") as fh:
-            for i, line in enumerate(fh):
+            # CL-672: `before` counts RAW lines (`_fabric_lines`), so the skip
+            # is taken on raw lines and only the rest is split on a NUL run
+            import itertools
+            from adaptive_apex.governance import jsonl_rows as _jsonl_rows
+            for line in _jsonl_rows.lines(itertools.islice(fh, before, None)):
                 line = line.strip()
-                if not line or i < before:
+                if not line:
                     continue
                 try:
                     eid = json.loads(line).get("entry_id")

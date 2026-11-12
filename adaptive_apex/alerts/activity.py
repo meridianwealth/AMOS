@@ -36,6 +36,7 @@ from collections import Counter
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from typing import Callable, Dict, List, Optional, Tuple
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 READ, ABSENT, UNREAD = "READ", "ABSENT", "UNREAD"
 
@@ -98,7 +99,7 @@ def _jsonl(root: str, rel: str) -> Optional[List[dict]]:
         return None
     out: List[dict] = []
     with open(p, encoding="utf-8") as fh:
-        for raw in fh:
+        for raw in _jsonl_rows.lines(fh):
             raw = raw.strip()
             if not raw:
                 continue
@@ -186,7 +187,9 @@ def _orders(root: str) -> Tuple[str, Optional[str]]:
     res = read(p)
     day = _newest(_event_day(r) for r in res.rows)
     kinds = Counter(str(r.get("kind")) for r in res.rows)
-    bad = len(res.corrupt_lines) + (1 if res.torn_tail else 0)
+    # CL-672: NUL residue is named apart from corruption, and still counted
+    bad = (len(res.corrupt_lines) + len(getattr(res, "residue_lines", ()))
+           + (1 if res.torn_tail else 0))
     return (f"{len(res.rows)} events on the journal" + (f" ({_counts(kinds)})" if kinds else "")
             + (f", {bad} lines unreadable" if bad else "")), day
 
@@ -364,7 +367,7 @@ def _exposure(root: str) -> Tuple[str, Optional[str]]:
         raise _Absent(TELEMETRY_REL)
     seen: Dict[Tuple[str, str], set] = {}
     with open(p, encoding="utf-8") as fh:
-        for raw in fh:
+        for raw in _jsonl_rows.lines(fh):
             if '"shape"' not in raw:
                 continue
             try:

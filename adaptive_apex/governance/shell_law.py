@@ -36,6 +36,7 @@ import shlex
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Iterable, List, Optional, Sequence, Tuple
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 CLAUSE = "R-LAW-2 (ledger addendum 941; ARCH-06 §28.F(iv) for worktree removal)"
 RECORD_REL = os.path.join("data", "governance", "shell_refusals.jsonl")
@@ -620,7 +621,7 @@ def read_hook_errors(live, *, since: str = "") -> List[dict]:
     except OSError:
         return []
     out = []
-    for line in text.splitlines():
+    for line in _jsonl_rows.lines(text.splitlines()):
         try:
             r = json.loads(line)
         except ValueError:
@@ -637,7 +638,7 @@ def read_rows(live) -> List[dict]:
     except OSError:
         return []
     out = []
-    for line in text.splitlines():
+    for line in _jsonl_rows.lines(text.splitlines()):
         try:
             r = json.loads(line)
         except ValueError:

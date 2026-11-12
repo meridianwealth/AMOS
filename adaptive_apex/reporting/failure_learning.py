@@ -30,6 +30,7 @@ from collections import Counter
 from typing import Dict, List, Optional
 
 from adaptive_apex.prospecting.phase_calendar import phase_of, phase_started_on
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 STATUSES = ("learned", "recorded_only", "waiting")
 #: Looks below which a zero-find arm is not yet called fruitless (a priori:
@@ -43,7 +44,7 @@ def _jsonl(path: str) -> Optional[List[dict]]:
     out: List[dict] = []
     try:
         with open(path, encoding="utf-8") as fh:
-            for line in fh:
+            for line in _jsonl_rows.lines(fh):
                 line = line.strip()
                 if not line:
                     continue

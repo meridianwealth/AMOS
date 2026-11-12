@@ -94,6 +94,7 @@ from adaptive_apex.prospecting.attention_index import SHRINKAGE_K
 from adaptive_apex.research.hansen_spa import KC4_SIGNIFICANCE_LEVEL
 from adaptive_apex.runtime.candidate_values import CandidateLedger
 from adaptive_apex.runtime.prediction_ledger import PredictionLedger
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 # ------------------------------------------------------------ vocabularies
 
@@ -434,7 +435,7 @@ def _jsonl(path) -> List[dict]:
     if not p.exists():
         return []
     out = []
-    for line in p.read_text(encoding="utf-8").splitlines():
+    for line in _jsonl_rows.lines(p.read_text(encoding="utf-8").splitlines()):
         if line.strip():
             try:
                 out.append(json.loads(line))

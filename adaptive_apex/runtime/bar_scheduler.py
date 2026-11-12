@@ -50,6 +50,7 @@ from adaptive_apex.research.intraday_session import (
     BAR_STEP, CONTINUOUS, SESSION, SessionClock)
 from adaptive_apex.runtime.execution_delay import quantile_upper_bound
 from adaptive_apex.runtime.publication_lag import MEASURED, LagSummary
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 UTC = _dt.timezone.utc
 VERSION = "bar-scheduler-1"
@@ -401,7 +402,7 @@ def read_ticks(path, venue: Optional[str] = None) -> List[TickRecord]:
         return []
     from adaptive_apex.runtime.durable_replace import read_shared_text
     out = []
-    for line in read_shared_text(p).splitlines():
+    for line in _jsonl_rows.lines(read_shared_text(p).splitlines()):
         try:
             row = json.loads(line)
             if venue is not None and row.get("venue") != venue:

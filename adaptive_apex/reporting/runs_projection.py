@@ -23,6 +23,7 @@ from __future__ import annotations
 import json
 import os
 from typing import Optional
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 RUNS_DIRNAME = "runs"
 RUNS_BASENAME = "runs.jsonl"
@@ -66,7 +67,7 @@ def read_rows(path: str):
             lines = [l for l in fh.read().split("\n") if l != ""]
     except OSError:
         return [], False
-    for line in lines:
+    for line in _jsonl_rows.lines(lines):
         try:
             rows.append(json.loads(line))
         except json.JSONDecodeError:

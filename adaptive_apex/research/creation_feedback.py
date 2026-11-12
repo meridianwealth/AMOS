@@ -49,6 +49,7 @@ from adaptive_apex.research.tier_budget import (
     TierBudgetMisuse, opening_split, re_rule)
 from adaptive_apex.testing.g3_resolution import (
     paper_daily_returns, shortfalls_by_family)
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 MIN_OBS_REGIME_CELL = 30
 MIN_OBS_BASIS = ("30 per regime cell, chosen a priori (the CLT rule of thumb, "
@@ -74,7 +75,7 @@ def _jsonl(path) -> List[dict]:
     if not p.exists():
         return []
     out = []
-    for line in p.read_text(encoding="utf-8").splitlines():
+    for line in _jsonl_rows.lines(p.read_text(encoding="utf-8").splitlines()):
         if line.strip():
             try:
                 out.append(json.loads(line))

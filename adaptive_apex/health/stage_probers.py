@@ -72,6 +72,7 @@ import os
 from typing import Dict, List, Optional, Set
 
 from .opportunity_replay import Opportunity, StageState
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 #: The trial-event slots a stage verdict is read from alone (regime, family).
 #: ``result_summary`` is not here: the backtest stage has a second record,
@@ -118,7 +119,7 @@ class EstateStageProber:
         self.slot_filled: Dict[str, int] = {f: 0 for f in JUDGED_SLOTS}
         if os.path.exists(kpath):
             with open(kpath, encoding="utf-8") as fh:
-                for line in fh:
+                for line in _jsonl_rows.lines(fh):
                     if not line.strip():
                         continue
                     try:

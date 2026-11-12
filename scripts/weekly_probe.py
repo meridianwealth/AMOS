@@ -54,6 +54,7 @@ import time
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 RUNS = REPO / "data" / "tester" / "probe_runs.jsonl"
 ARM = REPO / "data" / "governance" / "probe_authorisation.json"
@@ -131,7 +132,7 @@ def cadence_decision(runs_path, on: str) -> tuple:
     except (OSError, UnicodeDecodeError) as exc:
         return False, f"cadence: run record unreadable ({type(exc).__name__}); nothing sent"
     last = None
-    for n, line in enumerate(text.splitlines(), 1):
+    for n, line in enumerate(_jsonl_rows.lines(text.splitlines()), 1):
         if not line.strip():
             continue
         try:

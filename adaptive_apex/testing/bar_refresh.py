@@ -90,6 +90,7 @@ import json
 import os
 from dataclasses import dataclass
 from typing import Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 VERSION = "tester-bar-refresh-1"
 RECORD = os.path.join("data", "tester", "bar_refresh.jsonl")
@@ -265,7 +266,7 @@ def _registry_rows(root: str) -> List[dict]:
     rows = []
     if os.path.exists(path):
         with open(path, encoding="utf-8") as fh:
-            for line in fh:
+            for line in _jsonl_rows.lines(fh):
                 if line.strip():
                     try:
                         rows.append(json.loads(line))
@@ -424,7 +425,7 @@ def lag_summaries(root: str) -> dict:
     rows = []
     if os.path.exists(path):
         with open(path, encoding="utf-8") as fh:
-            for line in fh:
+            for line in _jsonl_rows.lines(fh):
                 try:
                     rows.append(json.loads(line))
                 except ValueError:

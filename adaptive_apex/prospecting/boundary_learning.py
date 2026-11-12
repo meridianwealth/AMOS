@@ -61,6 +61,7 @@ from adaptive_apex.prospecting.return_router import (
 from adaptive_apex.research.forward_feedback import ROUTE_DECAY
 from adaptive_apex.testing.g3_resolution import (
     HORIZON_PERIODS, paper_daily_returns)
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 MATURED_FILLS = 30
 MATURITY_BASIS = (f"matured = {HORIZON_PERIODS} distinct paper periods AND "
@@ -76,7 +77,7 @@ def _jsonl(path) -> List[dict]:
     if not p.exists():
         return []
     out = []
-    for line in p.read_text(encoding="utf-8").splitlines():
+    for line in _jsonl_rows.lines(p.read_text(encoding="utf-8").splitlines()):
         if line.strip():
             try:
                 out.append(json.loads(line))

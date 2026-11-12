@@ -38,12 +38,13 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from adaptive_apex.reporting import receipts
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 
 def _rows(path):
     try:
         with open(path, encoding="utf-8") as fh:
-            return [json.loads(l) for l in fh if l.strip()]
+            return [json.loads(l) for l in _jsonl_rows.lines(fh) if l.strip()]
     except (OSError, json.JSONDecodeError):
         return []
 

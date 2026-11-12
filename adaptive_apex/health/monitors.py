@@ -42,6 +42,7 @@ from .checkers.productive import (
     CHANGED, HELD, OUTSIDE, PROVISIONAL_FLOOR, STARVATION_RUN,
     UNMEASURED as P_UNMEASURED, judge, trailing_zero_run)
 from .question_bank import COMPONENTS
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 GREEN, AMBER, RED, SKIPPED = "GREEN", "AMBER", "RED", "SKIPPED"
 
@@ -182,7 +183,7 @@ class MonitorContext:
             n = 0
             try:
                 with open(p, encoding="utf-8") as fh:
-                    for line in fh:
+                    for line in _jsonl_rows.lines(fh):
                         if not line.strip():
                             continue
                         if where is None:
@@ -223,7 +224,7 @@ class MonitorContext:
             out = []
             try:
                 with open(p, encoding="utf-8") as fh:
-                    for line in fh:
+                    for line in _jsonl_rows.lines(fh):
                         line = line.strip()
                         if not line:
                             continue
@@ -285,14 +286,14 @@ class MonitorContext:
                                 buf.append(line)
                     if seen > limit:
                         self._truncated.add(rel)
-                    for line in buf:
+                    for line in _jsonl_rows.lines(buf):
                         try:
                             out.append(json.loads(line))
                         except json.JSONDecodeError:
                             continue
                 else:
                     with open(p, encoding="utf-8") as fh:
-                        for i, line in enumerate(fh):
+                        for i, line in enumerate(_jsonl_rows.lines(fh)):
                             if i >= limit:
                                 self._truncated.add(rel)
                                 break

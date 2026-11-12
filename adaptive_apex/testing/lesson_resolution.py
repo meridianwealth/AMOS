@@ -36,6 +36,7 @@ from __future__ import annotations
 import json
 import os
 from typing import Dict, Iterable, List, Optional, Sequence, Set
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 LESSONS = "data/forward/lessons.jsonl"
 RESOLUTIONS = "data/forward/lesson_resolutions.jsonl"
@@ -56,7 +57,7 @@ def _read(path: str) -> Optional[list]:
         return None
     out = []
     with open(path, encoding="utf-8", errors="replace") as fh:
-        for line in fh:
+        for line in _jsonl_rows.lines(fh):
             line = line.strip()
             if line:
                 try:

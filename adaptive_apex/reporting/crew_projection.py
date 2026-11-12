@@ -29,6 +29,7 @@ from adaptive_apex.health import CHECKERS
 from adaptive_apex.health.ledger import (CheckReceipt, LedgerMisuse, component_score,
                                          receipt_from_row)
 from adaptive_apex.health.question_bank import COMPONENTS
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 #: Crew -> the spec's loop label (question_bank.components[n].loop). The
 #: page's CREW table is the same partition under its own names: Look /
@@ -72,7 +73,7 @@ def _read_rows(path: str) -> Optional[list]:
     out = []
     try:
         with open(path, encoding="utf-8") as fh:
-            for line in fh:
+            for line in _jsonl_rows.lines(fh):
                 line = line.strip()
                 if not line:
                     continue
@@ -101,7 +102,7 @@ def _tail_rows(path: str, n: int = 40, window: int = 400_000) -> Optional[list]:
     except OSError:
         return None
     rows = []
-    for line in raw.splitlines():
+    for line in _jsonl_rows.lines(raw.splitlines()):
         line = line.strip()
         if not line:
             continue

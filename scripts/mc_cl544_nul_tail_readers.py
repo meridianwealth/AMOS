@@ -15,6 +15,10 @@ and then appended to by the restarted loop, does the shipped reader
       intolerance), and never on crash residue;
   I5  name the damage: a damaged world has at least one unreadable piece, and
       a healthy world reads exactly what was written with none named.
+  I7  (CL-672) a reader that parses each line itself inside a `try` that skips
+      the line, routed through `jsonl_rows.lines` (the form the loop readers
+      were migrated to), reads exactly the rows `read_rows` reads, world by
+      world: one rule, so the row glued onto a NUL run is kept there too.
 
 Damage models (drawn per world):
   none          healthy store
@@ -41,7 +45,7 @@ suffix of an object's text never parses as an object.
 
 Run:  py -3.14 scripts/mc_cl544_nul_tail_readers.py [--seed N]
         [--plant-raise | --plant-drop-line | --plant-cut | --plant-scan |
-         --plant-lenient] [--out PATH]
+         --plant-lenient | --plant-guarded] [--out PATH]
 Exit 0 = GREEN, 1 = RED.
 """
 from __future__ import annotations
@@ -61,7 +65,7 @@ from adaptive_apex.governance import jsonl_rows as JR  # noqa: E402
 
 WORLDS = 400
 DAMAGE = ("none", "nul_boundary", "nul_mid_row", "nul_interior", "torn_tail", "garbled")
-PLANTS = ("raise", "drop-line", "cut", "scan", "lenient")
+PLANTS = ("raise", "drop-line", "cut", "scan", "lenient", "guarded")
 
 R24 = {
     "red": ["--plant-raise: json.loads on every line unguarded, the pre-fold loop readers (I1)",
@@ -73,7 +77,10 @@ R24 = {
             "'recover more' design considered and rejected (I2: it returns rows never written)"],
     "red_strict": ["--plant-lenient: rows() never raises, so a whole line of garbage that no "
                    "crash leaves is skipped in silence by the loops (I6)"],
-    "green": ["I1-I6 as built: 3 fixed seeds x 400 worlds, damage and appends drawn per world"],
+    "red_guarded": ["--plant-guarded: the guarded per-line reader over plain lines, the form "
+                    "CL-544's census passed as GUARDED (I7: the row glued onto the NUL run is "
+                    "skipped with its line)"],
+    "green": ["I1-I7 as built: 3 fixed seeds x 400 worlds, damage and appends drawn per world"],
     "same_path": "the shipped jsonl_rows.read_rows over real files in a temp folder; each "
                  "plant replaces only the reader",
     "seeds": {"fixed": [20261111, 544, 98], "fresh": "--seed, the run day"},
@@ -215,7 +222,25 @@ def _plant_scan(path):
     return JR.RowRead(path, True, tuple(rows), got.unreadable)
 
 
-READERS = {None: JR.read_rows, "lenient": JR.read_rows, "raise": _plant_raise,
+def _guarded_rows(path, through_lines=True):
+    """CL-672: the guarded per-line reader the loops use, routed through
+    `jsonl_rows.lines` as migrated, or over plain lines as before (the plant)."""
+    out = []
+    with open(path, "rb") as fh:
+        src = fh.read().split(b"\n")
+    for line in (JR.lines(src) if through_lines else src):
+        if not line.strip():
+            continue
+        try:
+            obj = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(obj, dict):
+            out.append(obj)
+    return out
+
+
+READERS = {None: JR.read_rows, "guarded": JR.read_rows, "lenient": JR.read_rows, "raise": _plant_raise,
            "drop-line": _plant_drop_line, "cut": _plant_cut,
            "scan": _plant_scan}
 
@@ -254,6 +279,9 @@ def run_world(w, plant, folder):
             raised = True
         if raised != w["strict_raises"]:
             bad.append("I6")
+    if plant in (None, "guarded"):
+        if _guarded_rows(path, through_lines=plant is None) != list(JR.read_rows(path).rows):
+            bad.append("I7")
     return bad
 
 

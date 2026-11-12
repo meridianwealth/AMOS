@@ -52,6 +52,7 @@ from pathlib import Path
 from typing import Iterable, Optional, Sequence, Tuple
 
 from adaptive_apex.contracts.resolution import field_suffix, resolution_name
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 #: Sidecar naming. The FULL filename plus this suffix, so that two files
 #: sharing a stem with different extensions cannot share one sidecar.
@@ -636,7 +637,7 @@ def _iter_rows(data_path):
     if path.suffix.lower() in (".jsonl", ".ndjson"):
         from adaptive_apex.runtime.durable_replace import open_shared  # CL-351: shares delete
         with open_shared(str(path), "utf-8-sig") as f:
-            for number, line in enumerate(f, start=1):
+            for number, line in enumerate(_jsonl_rows.lines(f), start=1):
                 line = line.strip()
                 if not line:
                     continue

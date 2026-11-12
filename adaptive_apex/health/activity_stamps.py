@@ -73,6 +73,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Tuple
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 #: The one store, under the health data root (no loop owns it, so no loop
 #: can be graded by it as one of its own stores — the mirror guard
@@ -222,7 +223,7 @@ class StampLedger:
         out: List[ActivityStamp] = []
         skipped = 0
         with p.open(encoding="utf-8", errors="replace") as fh:
-            for line in fh:
+            for line in _jsonl_rows.lines(fh):
                 line = line.strip()
                 if not line:
                     continue

@@ -38,6 +38,7 @@ from __future__ import annotations
 import json
 import os
 from typing import Optional
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 REAL = "REAL"
 SEEN = "SEEN"
@@ -50,7 +51,7 @@ def _rows(path: str) -> list:
     out = []
     try:
         with open(path, encoding="utf-8", errors="replace") as fh:
-            for line in fh:
+            for line in _jsonl_rows.lines(fh):
                 line = line.strip()
                 if not line:
                     continue

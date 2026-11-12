@@ -69,6 +69,7 @@ from typing import Any, Mapping, Optional, Sequence
 
 from adaptive_apex.execution.venue_errors import READ, VenueError
 from adaptive_apex.runtime.order_rejection import RejectionClass
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 AUTHENTICATED = "AUTHENTICATED"
 NOT_AUTHENTICATED = "NOT_AUTHENTICATED"
@@ -192,7 +193,7 @@ def read_rows(path) -> list:
     if not p.exists():
         return []
     out = []
-    for line in p.read_text(encoding="utf-8").splitlines():
+    for line in _jsonl_rows.lines(p.read_text(encoding="utf-8").splitlines()):
         if line.strip():
             try:
                 out.append(json.loads(line))

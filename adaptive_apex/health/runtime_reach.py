@@ -126,6 +126,7 @@ import threading
 from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
 from . import HEALTH_DATA_DIR
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 #: The one store. Append-only, one row per flush.
 STORE_BASENAME = "runtime_reach.jsonl"
@@ -350,7 +351,7 @@ def read_store(health_root: str = HEALTH_DATA_DIR) -> List[dict]:
     if not os.path.exists(path):
         return []
     out: List[dict] = []
-    for line in io.open(path, encoding="utf-8", errors="replace"):
+    for line in _jsonl_rows.lines(io.open(path, encoding="utf-8", errors="replace")):
         line = line.strip()
         if not line:
             continue

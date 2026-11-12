@@ -83,6 +83,7 @@ from dataclasses import dataclass
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from .ledger import CheckReceipt
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 REFERENCE = os.path.join("config", "protocol_reference.yaml")
 REACH = os.path.join("data", "health", "reach.json")
@@ -174,7 +175,7 @@ def newest_receipt(root: str, question_id: str, before_run: Optional[str] = None
         return None
     found = None
     with open(path, encoding="utf-8", errors="replace") as fh:
-        for raw in fh:
+        for raw in _jsonl_rows.lines(fh):
             raw = raw.strip()
             if not raw or f'"{question_id}"' not in raw:
                 continue

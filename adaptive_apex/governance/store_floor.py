@@ -82,6 +82,7 @@ from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Optional, Tuple
 
 from adaptive_apex.governance import live_stores as LS
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 TAIL = 65536
 FLOORS = "floors.json"
@@ -370,7 +371,7 @@ def not_judged_rows(repo: str, root: Optional[str] = None) -> List[dict]:
         return []
     out = []
     with open(p, encoding="utf-8") as fh:
-        for ln in fh:
+        for ln in _jsonl_rows.lines(fh):
             if ln.strip():
                 try:
                     out.append(json.loads(ln))

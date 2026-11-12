@@ -93,6 +93,7 @@ from pathlib import Path
 from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from adaptive_apex.testing.containment import uniform_half_width
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 #: One-sided error of each claim (ABSENT and PRESENT are each a one-sided
 #: bound). 0.05 is the estate's convention for a single decision (T-R3's 95%,
@@ -352,7 +353,7 @@ def _jsonl(path) -> List[dict]:
     if not p.exists():
         return []
     out = []
-    for line in p.read_text(encoding="utf-8").splitlines():
+    for line in _jsonl_rows.lines(p.read_text(encoding="utf-8").splitlines()):
         if line.strip():
             try:
                 out.append(json.loads(line))

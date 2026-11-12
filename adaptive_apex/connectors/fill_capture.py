@@ -67,6 +67,7 @@ from dataclasses import dataclass, asdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable, Mapping, Optional, Sequence
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 OK, UNREACHABLE, NO_CREDENTIALS = "OK", "UNREACHABLE", "NO_CREDENTIALS"
 #: A run whose OK the venue's own evidence refutes (CL-530); read-side only.
@@ -135,7 +136,7 @@ def read_rows(path) -> list:
     if not p.exists():
         return []
     out = []
-    for line in p.read_text(encoding="utf-8").splitlines():
+    for line in _jsonl_rows.lines(p.read_text(encoding="utf-8").splitlines()):
         if line.strip():
             try:
                 out.append(json.loads(line))

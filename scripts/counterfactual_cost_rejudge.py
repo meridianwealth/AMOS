@@ -49,6 +49,7 @@ sys.path.insert(0, str(REPO / "scripts"))
 
 import yaml                                                    # noqa: E402
 from adaptive_apex.research.holdout import boundary_for_dated   # noqa: E402
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 TOLL = re.compile(r"toll gate: (-?[\d.]+)bps/trip < ([\d.]+)x cost (\d+)bps")
 
@@ -72,7 +73,7 @@ def _universe():
 def candidate_cells(cost_rt_bps: float, effects):
     best = {}
     with open(REPO / "data" / "loop_state" / "bg_progress.jsonl", encoding="utf-8") as fh:
-        for line in fh:
+        for line in _jsonl_rows.lines(fh):
             try:
                 r = json.loads(line)
             except json.JSONDecodeError:

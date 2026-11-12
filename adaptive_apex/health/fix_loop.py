@@ -89,6 +89,7 @@ from typing import Dict, List, Optional, Tuple
 from adaptive_apex.governance.locked_append import append_line
 
 from .ledger import CheckReceipt
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 LOOP_DIR = "fix_loop"
 CHECKER_LOG = "checker_events.jsonl"
@@ -145,7 +146,7 @@ def _rows(path: str) -> List[dict]:
     if not os.path.exists(path):
         return out
     with open(path, encoding="utf-8", errors="replace") as fh:
-        for line in fh:
+        for line in _jsonl_rows.lines(fh):
             if not line.endswith("\n"):
                 continue                      # an append in flight
             try:

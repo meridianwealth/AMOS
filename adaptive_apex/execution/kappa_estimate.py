@@ -70,6 +70,7 @@ from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 from adaptive_apex.execution.per_instrument_cost import depth_to_fill_bps
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 #: Where the collector appends one row per taker run. Append-only.
 KAPPA_STORE = os.path.join("data", "health", "kraken_kappa_samples.jsonl")
@@ -334,7 +335,7 @@ def read_store(path: str = KAPPA_STORE) -> List[dict]:
         return []
     out = []
     with open(path, encoding="utf-8") as fh:
-        for line in fh:
+        for line in _jsonl_rows.lines(fh):
             line = line.strip()
             if line:
                 try:

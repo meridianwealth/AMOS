@@ -75,6 +75,7 @@ import math
 import os
 from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Mapping, Optional, Sequence
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 DOOR = "sample_sufficiency"
 STORE = os.path.join("data", "loop_state", "bg_failures.jsonl")
@@ -255,7 +256,7 @@ def load_rows(path: str = STORE, root: str = ".") -> List[dict]:
     concurrent append) is skipped and COUNTED by the caller as rows - lines."""
     rows = []
     with open(os.path.join(root, path), encoding="utf-8") as fh:
-        for line in fh:
+        for line in _jsonl_rows.lines(fh):
             line = line.strip()
             if not line:
                 continue

@@ -42,6 +42,7 @@ from typing import Dict, Iterable, List, Mapping, Optional, Sequence
 
 from adaptive_apex.prospecting.fabric_ledger import (
     BUDGET_TYPES, FabricEntry, FabricEvent, FabricLedger)
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 _ZERO_COST = {k: 0.0 for k in BUDGET_TYPES}
 
@@ -57,7 +58,7 @@ def spawned_strategies(pool_path) -> List[dict]:
     if not p.exists():
         return []
     out: Dict[str, dict] = {}
-    for line in p.read_text(encoding="utf-8").splitlines():
+    for line in _jsonl_rows.lines(p.read_text(encoding="utf-8").splitlines()):
         if not line.strip():
             continue
         try:

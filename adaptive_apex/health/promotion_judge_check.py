@@ -86,6 +86,7 @@ from dataclasses import dataclass
 from datetime import date
 from typing import Callable, Dict, Iterable, List, Mapping, Optional, \
     Sequence, Tuple
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 GREEN, AMBER, RED, SKIPPED = "GREEN", "AMBER", "RED", "SKIPPED"
 
@@ -167,7 +168,7 @@ def stream_jsonl(path: str, keep: Callable[[dict], bool] = lambda r: True
         return None
     out: List[dict] = []
     with open(path, encoding="utf-8") as fh:
-        for line in fh:
+        for line in _jsonl_rows.lines(fh):
             line = line.strip()
             if not line:
                 continue

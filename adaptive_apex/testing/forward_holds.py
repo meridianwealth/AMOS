@@ -34,6 +34,7 @@ from __future__ import annotations
 import json
 import os
 from typing import Dict, Optional, Set
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 #: 3. **WAITS ON AVERAGED TRADING** (F12, CL-51 / CL-326, ruled in ledger
 #: addendum 814; R-F12-B4 (a), self-resolved and provisional). A creation pass
@@ -113,7 +114,7 @@ def file_request(*, instrument: str, status: str, strategy_id: str, on: str,
     the same instrument is named on the same request by the reader)."""
     p = os.path.join(root, SCREENING_REQUESTS)
     if os.path.exists(p):
-        for line in open(p, encoding="utf-8"):
+        for line in _jsonl_rows.lines(open(p, encoding="utf-8")):
             try:
                 if json.loads(line).get("instrument") == instrument:
                     return False
@@ -135,7 +136,7 @@ def requests(root: str = ".") -> list:
     if not os.path.exists(p):
         return []
     out = []
-    for line in open(p, encoding="utf-8"):
+    for line in _jsonl_rows.lines(open(p, encoding="utf-8")):
         try:
             out.append(json.loads(line))
         except ValueError:

@@ -85,6 +85,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 from adaptive_apex.governance.id_registry import (
     BUILD_DIR, DEFAULT_VAULT, ISSUANCE_SITES, RegisterShapeChanged, _cells,
     _is_rule_row, _parse_heading_site, _parse_table_site)
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 ALIGNED_MIN_LINES = 3
 ALIGNED_SHARE = 0.9
@@ -534,7 +535,7 @@ def _read_index(index: Path) -> List[dict]:
     if not index.is_file():
         return []
     rows = []
-    for line in index.read_text(encoding="utf-8").splitlines():
+    for line in _jsonl_rows.lines(index.read_text(encoding="utf-8").splitlines()):
         try:
             rows.append(json.loads(line))
         except ValueError:

@@ -16,7 +16,14 @@ the one walker) and finds every call to `json.loads` (or an alias of the json
 module's `loads`) that runs once per item of a loop or a comprehension. A site
 is a FINDING unless it is
   GUARDED   inside a `try` whose handler catches ValueError, JSONDecodeError,
-            Exception or everything: the site already survives a bad line
+            Exception or everything, AND inside a loop over
+            `jsonl_rows.lines(...)` (CL-672, 2026-11-12). A `try` alone
+            survives a bad line, but it skips the row a restarted loop
+            appended straight onto a NUL run along with the residue. CL-544's
+            gate reads that drop RED (I3, I7). A handler that RE-RAISES is
+            STRICT, not guarded, and is clean on the same footing through
+            `lines`. Two readers that refuse a garbage line by policy were
+            counted GUARDED before this, and raised on a NUL line.
   DECLARED  listed in `DECLARED_SITES` by (file, function, line text) with
             its reason: the items parsed are not lines of a store. A
             declaration whose site is gone is STALE and fails its test, so the
@@ -29,8 +36,10 @@ is and names what it cannot read. The pinning test asserts no findings.
 over-approximates what runs. It cannot see a parse reached through a callable
 passed in, `pandas.read_json(lines=True)`, or a whole-document `json.load` of
 a file (that is a document, which `durable_replace` writes whole). A GUARDED
-site survives but may stay silent about what it skipped; whether each one
-names its loss is not asked here.
+site may stay silent about a newline-ended line of GARBAGE it skipped. No
+crash leaves that line, and `row_integrity` names it nightly; whether each
+reader names it is not asked here. Crash residue reaches no guarded parse
+(CL-672).
 
 DETERMINISM: pure functions over files; no clock, no randomness.
 """
@@ -57,6 +66,43 @@ DECLARED_SITES: Dict[Tuple[str, str, str], str] = {
         "one HTTP response body per page of a vendor fetch, not a line of a store",
     ("adaptive_apex/data_vendors/market_data.py", "_eodhd_intraday", "json.loads(r.read())"):
         "one HTTP response body per page of a vendor fetch, not a line of a store",
+    ('adaptive_apex/data_vendors/freshness.py', 'scan', 'json.loads(read_shared_text(path, encoding="utf-8"))'):
+        'one whole JSON document per file in a loop over files, written whole (durable_replace), not a line of a row store (CL-672)',
+    ('adaptive_apex/health/data_need.py', 'scan', 'json.loads(read_shared_text(path, encoding="utf-8"))'):
+        'one whole JSON document per file in a loop over files, written whole (durable_replace), not a line of a row store (CL-672)',
+    ('adaptive_apex/research/cost_sensitivity.py', 'read_judged_artifacts', 'json.loads(s.read_text(encoding="utf-8"))'):
+        'one whole JSON document per file in a loop over files, written whole (durable_replace), not a line of a row store (CL-672)',
+    ('adaptive_apex/research/pool_witness.py', 'read_proofs', 'json.loads(p.read_text(encoding="utf-8"))'):
+        'one whole JSON document per file in a loop over files, written whole (durable_replace), not a line of a row store (CL-672)',
+    ('scripts/build_conviction_register.py', 'save', 'json.loads(REGISTER.read_text(encoding="utf-8"))'):
+        'one whole JSON document re-read in a retry loop, not a line of a row store (CL-672)',
+    ('scripts/cost_sensitivity_weekly.py', 'last_completed_run', 'json.loads(f.read_text(encoding="utf-8"))'):
+        'one whole JSON document per file in a loop over files, written whole (durable_replace), not a line of a row store (CL-672)',
+    ('scripts/loop_bars.py', 'lag_summaries', 'json.loads(p.read_text(encoding="utf-8"))'):
+        'one whole JSON document per file in a loop over files, written whole (durable_replace), not a line of a row store (CL-672)',
+    ('adaptive_apex/governance/session_identity.py', 'read_registry', 'json.loads(raw)'):
+        'one whole session .json file per registry entry, not a line of a row store (CL-672)',
+    ('adaptive_apex/governance/evidence_snapshot.py', 'read_consistent', 'json.loads(data.decode("utf-8") or "null")'):
+        'validates one whole non-.jsonl document per read attempt; a .jsonl store returns before this parse (CL-672)',
+    ('adaptive_apex/data_vendors/market_data.py', 'read_sidecar', 'json.loads(fh.read())'):
+        'one whole provenance sidecar per candidate path (pending, then committed), not a line of a store (CL-672)',
+    ('adaptive_apex/governance/red_cause.py', 'parse', 'json.loads(ln[len(CAUSE_PREFIX):])'):
+        'parses the CAUSE lines a close printed to its own output text, not a store on disk (CL-672)',
+    ('adaptive_apex/governance/jsonl_rows.py', 'parse_lines', 'json.loads(body)'):
+        'the crash-tolerant reader itself: each piece is already split off its NUL run (CL-544)',
+    ('adaptive_apex/governance/jsonl_rows.py', 'lines', 'json.loads(body)'):
+        'the crash-tolerant line splitter itself: each piece is already split off its NUL run (CL-672)',
+    ('adaptive_apex/health/benchmark.py', '_rows', 'json.loads(raw)'):
+        "the health benchmark's planter edits a COPY of the estate line by line and writes the raw lines back by position; splitting a NUL run would rewrite bytes it did not plant (CL-672)",
+    ('adaptive_apex/health/benchmark.py', 'plant_k13', 'json.loads(p.read_text(encoding="utf-8"))'):
+        'one whole daemon pid .json document per file, not a line of a row store (CL-672)',
+    ('adaptive_apex/health/benchmark.py', 'new_rows', 'json.loads(raw)'):
+        "the health benchmark's planter edits a COPY of the estate line by line and writes the raw lines back by position; splitting a NUL run would rewrite bytes it did not plant (CL-672)",
+    ('adaptive_apex/health/benchmark.py', 'make', 'json.loads(raw)'):
+        "the health benchmark's planter edits a COPY of the estate line by line and writes the raw lines back by position; splitting a NUL run would rewrite bytes it did not plant (CL-672)",
+    ("adaptive_apex/data_vendors/market_data.py", "read_vintages", "json.loads(line)"):
+        "PENDING (CL-672): a store line read, held by A3's F96 (CL-483) build of this "
+        "function; routed through jsonl_rows.lines there or after it lands, then this entry goes",
 }
 
 _LOOPS = (ast.For, ast.AsyncFor, ast.While, ast.ListComp, ast.SetComp,
@@ -71,6 +117,13 @@ class ReadSite:
     fn: str
     text: str
     guarded: bool
+    #: CL-672: the loop around the parse iterates `jsonl_rows.lines(...)`, so a
+    #: row glued onto a NUL run reaches it whole
+    via_lines: bool = False
+    #: CL-672: the handler catches the parse error and RAISES (a reader that
+    #: refuses a garbage line by policy); not a guard, but not a crash on NUL
+    #: residue either once the line comes through `jsonl_rows.lines`
+    strict: bool = False
 
 
 def _json_names(tree) -> Tuple[Set[str], Set[str]]:
@@ -86,6 +139,49 @@ def _json_names(tree) -> Tuple[Set[str], Set[str]]:
                 if a.name == "loads":
                     funcs.add(a.asname or "loads")
     return mods, funcs
+
+
+def _lines_names(tree) -> Tuple[Set[str], Set[str]]:
+    """(names bound to the jsonl_rows module, bare names bound to its `lines`)."""
+    mods, funcs = set(), set()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Import):
+            for a in n.names:
+                if a.name.endswith("jsonl_rows") and a.asname:
+                    mods.add(a.asname)
+        elif isinstance(n, ast.ImportFrom):
+            for a in n.names:
+                if a.name == "jsonl_rows":
+                    mods.add(a.asname or "jsonl_rows")
+                elif a.name == "lines" and (n.module or "").endswith("jsonl_rows"):
+                    funcs.add(a.asname or "lines")
+    # A name also bound at module level by a def, a class or an assignment is
+    # not the module when the loop runs (found by running: t2_live_run defines
+    # its own `_jsonl_rows`, which shadowed the import of the same name).
+    rebound = set()
+    for st in getattr(tree, "body", []):
+        if isinstance(st, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            rebound.add(st.name)
+        elif isinstance(st, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
+            tgts = st.targets if isinstance(st, ast.Assign) else [st.target]
+            for t in tgts:
+                rebound.update(x.id for x in ast.walk(t) if isinstance(x, ast.Name))
+    return mods - rebound, funcs - rebound
+
+
+def _is_lines(node, mods, funcs) -> bool:
+    """A call to `jsonl_rows.lines` anywhere in a loop's iterable (it may be
+    wrapped, as in `reversed(list(lines(tail)))`)."""
+    for n in ast.walk(node):
+        if not isinstance(n, ast.Call):
+            continue
+        f = n.func
+        if isinstance(f, ast.Attribute) and f.attr == "lines":
+            if isinstance(f.value, ast.Name) and f.value.id in mods:
+                return True
+        elif isinstance(f, ast.Name) and f.id in funcs:
+            return True
+    return False
 
 
 def _is_loads(call: ast.Call, mods, funcs) -> bool:
@@ -110,6 +206,7 @@ def read_sites(source: str, rel: str = "<src>") -> List[ReadSite]:
     """Every per-item `json.loads` in `source`, guarded or not."""
     tree = ast.parse(source)
     mods, funcs = _json_names(tree)
+    lmods, lfuncs = _lines_names(tree)
     parent: Dict[ast.AST, ast.AST] = {}
     for n in ast.walk(tree):
         for c in ast.iter_child_nodes(n):
@@ -119,15 +216,26 @@ def read_sites(source: str, rel: str = "<src>") -> List[ReadSite]:
     for n in ast.walk(tree):
         if not (isinstance(n, ast.Call) and _is_loads(n, mods, funcs)):
             continue
-        looped = guarded = False
+        looped = guarded = via = strict = False
         fn = "<module>"
         child, p = n, parent.get(n)
         while p is not None:
-            if isinstance(p, ast.Try) and child in p.body and any(
-                    _handler_catches(h) for h in p.handlers):
-                guarded = True
+            if isinstance(p, ast.Try) and child in p.body:
+                for h in p.handlers:
+                    if not _handler_catches(h):
+                        continue
+                    if any(isinstance(x, ast.Raise) for st in h.body for x in ast.walk(st)):
+                        strict = True       # CL-672: re-raising is not a guard
+                    else:
+                        guarded = True
             if isinstance(p, _LOOPS):
                 looped = True
+                if isinstance(p, (ast.For, ast.AsyncFor)):
+                    if child is not p.iter and _is_lines(p.iter, lmods, lfuncs):
+                        via = True
+                elif not isinstance(p, ast.While):
+                    if any(_is_lines(g.iter, lmods, lfuncs) for g in p.generators):
+                        via = True
             if isinstance(p, _FUNCS):
                 fn = getattr(p, "name", "<lambda>")
                 if not isinstance(p, ast.Lambda):
@@ -136,7 +244,7 @@ def read_sites(source: str, rel: str = "<src>") -> List[ReadSite]:
         if not looped:
             continue
         seg = ast.get_source_segment(source, n) or lines[n.lineno - 1].strip()
-        out.append(ReadSite(rel, n.lineno, fn, " ".join(seg.split()), guarded))
+        out.append(ReadSite(rel, n.lineno, fn, " ".join(seg.split()), guarded, via, strict))
     return out
 
 
@@ -167,9 +275,16 @@ def census(repo=REPO, loops: Optional[Dict[str, str]] = None) -> dict:
             if declared:
                 matched.add(key)
             sites.append({"file": s.file, "line": s.line, "fn": s.fn, "text": s.text,
-                          "guarded": s.guarded, "declared": declared,
+                          "guarded": s.guarded, "via_lines": s.via_lines,
+                          "strict": s.strict,
+                          "declared": declared,
                           "loops": sorted(by_file[rel])})
-    findings = [s for s in sites if not s["guarded"] and not s["declared"]]
+    # CL-672: a `try` that skips a line is not enough on its own. A row a
+    # restarted loop glues onto a NUL run fails its line and is skipped with
+    # it, so a guarded parse is clean only through `jsonl_rows.lines`.
+    # A STRICT parse (its handler re-raises) is clean on the same footing.
+    findings = [s for s in sites if not s["declared"]
+                and not ((s["guarded"] or s["strict"]) and s["via_lines"])]
     stale = sorted(set(DECLARED_SITES) - matched)
     return {"loops": sorted(loops), "sites": sites, "findings": findings,
             "stale": [list(k) for k in stale]}

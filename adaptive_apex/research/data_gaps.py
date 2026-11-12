@@ -48,6 +48,7 @@ from dataclasses import dataclass
 from typing import Dict, Iterable, List, Mapping, Optional
 
 from adaptive_apex.research import remedy_routes as rr
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 PARK_STORE = os.path.join("data", "loop_state", "bg_parked.jsonl")
 GAP_STATE = os.path.join("data", "loop_state", "bg_data_gap_state.json")
@@ -138,7 +139,7 @@ def _read(path: str) -> Iterable[dict]:
     if not os.path.exists(path):
         return
     with open(path, encoding="utf-8") as fh:
-        for line in fh:
+        for line in _jsonl_rows.lines(fh):
             line = line.strip()
             if line:
                 try:

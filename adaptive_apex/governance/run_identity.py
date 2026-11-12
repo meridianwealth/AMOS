@@ -74,6 +74,7 @@ import threading
 from typing import Dict, Iterable, List, Optional, Tuple
 
 from adaptive_apex.governance import live_root as LR
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 RUNS_SCHEMA = "run-identity-1"
 
@@ -368,7 +369,7 @@ def kept_blobs(sources_path: str) -> set:
     if not os.path.exists(sources_path):
         return out
     with open(sources_path, encoding="utf-8") as fh:
-        for line in fh:
+        for line in _jsonl_rows.lines(fh):
             try:
                 out.add(json.loads(line)["blob"])
             except (ValueError, KeyError, TypeError):
@@ -382,7 +383,7 @@ def source_bytes(sources_path: str, blob: str) -> Optional[bytes]:
     if not os.path.exists(sources_path):
         return None
     with open(sources_path, encoding="utf-8") as fh:
-        for line in fh:
+        for line in _jsonl_rows.lines(fh):
             try:
                 r = json.loads(line)
                 if r["blob"] == blob:
@@ -411,7 +412,7 @@ def read_runs(runs_path: str, *, store: Optional[str] = None
     if not os.path.exists(runs_path):
         return idents, claims
     with open(runs_path, encoding="utf-8") as fh:
-        for line in fh:
+        for line in _jsonl_rows.lines(fh):
             line = line.strip()
             if not line:
                 continue

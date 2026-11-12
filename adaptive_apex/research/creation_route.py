@@ -81,6 +81,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, Iterable, Mapping, Optional
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 ROUTE_VERSION = "route-v1"          # 2026-10-17, F05 (CL-42, CL-43)
 PREVIOUS_ROUTE_VERSIONS: tuple = ()
@@ -286,7 +287,7 @@ def fold_pool(path) -> dict:
 
     def _rows():
         with p.open("rb") as fh:
-            for raw in fh:
+            for raw in _jsonl_rows.lines(fh):
                 try:
                     yield json.loads(raw)
                 except ValueError:

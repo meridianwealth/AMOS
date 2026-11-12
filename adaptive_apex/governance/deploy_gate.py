@@ -61,6 +61,7 @@ import subprocess
 import symtable
 from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Optional
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 DECISIONS = os.path.join("data", "daemon", "deploy_decisions.jsonl")
 LAUNCH_CODE = os.path.join("data", "daemon", "launch_code")
@@ -237,7 +238,7 @@ def _last_row(path: str, loop: str) -> Optional[dict]:
         return None
     last = None
     with open(path, encoding="utf-8") as fh:
-        for line in fh:
+        for line in _jsonl_rows.lines(fh):
             try:
                 r = json.loads(line)
             except ValueError:

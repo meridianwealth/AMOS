@@ -490,8 +490,13 @@ def _text_of(data: bytes) -> str:
 
 def _rows_of_text(text: str):
     rows, torn = [], False
-    lines = [l for l in text.split("\n") if l != ""] or []
-    for i, line in enumerate(lines):
+    # CL-672: a NUL run is split off first, so the receipt a restarted writer
+    # glued onto it is read; `lines` is the identity on an undamaged chain,
+    # and the second pass below is that identity (the torn check counts the
+    # same list it walks).
+    from adaptive_apex.governance import jsonl_rows as _jsonl_rows
+    lines = list(_jsonl_rows.lines([l for l in text.split("\n") if l != ""]))
+    for i, line in enumerate(_jsonl_rows.lines(lines)):
         try:
             rows.append(json.loads(line))
         except json.JSONDecodeError:

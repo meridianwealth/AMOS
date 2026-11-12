@@ -56,6 +56,7 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 STORE_REL = os.path.join("data", "governance", "shared_watch")
 EVENTS = "events.jsonl"
@@ -195,7 +196,7 @@ def _rows(path: Path) -> List[dict]:
     except OSError:
         return []
     out = []
-    for line in text.splitlines():
+    for line in _jsonl_rows.lines(text.splitlines()):
         try:
             r = json.loads(line)
         except ValueError:

@@ -74,6 +74,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Dict, Mapping, Optional
 
 from adaptive_apex.data_vendors import response_taxonomy as T
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 STORE = os.path.join("data", "loop_state", "fetch_memory.jsonl")
 
@@ -242,7 +243,7 @@ class FetchMemory:
         self._probing: set = set()
         if self.path and os.path.exists(self.path):
             with open(self.path, encoding="utf-8") as fh:
-                for line in fh:
+                for line in _jsonl_rows.lines(fh):
                     line = line.strip()
                     if not line:
                         continue

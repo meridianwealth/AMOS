@@ -59,6 +59,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
 from typing import Mapping, Optional
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 
 class FabricLedgerMisuse(Exception):
@@ -263,7 +264,7 @@ class FabricLedger:
         if not p.exists():
             return []
         entries = []
-        for i, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+        for i, line in enumerate(_jsonl_rows.lines(p.read_text(encoding="utf-8").splitlines()), 1):
             if not line.strip():
                 continue
             try:

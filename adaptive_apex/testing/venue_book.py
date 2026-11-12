@@ -69,6 +69,7 @@ from adaptive_apex.connectors.fill_capture import coverage_for, read_runs
 from adaptive_apex.runtime.capital_state import CapitalState
 from adaptive_apex.testing.capital_framework import (
     CapitalFrameworkBlank, limits_for)
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 HELD = REPO / "data" / "forward" / "fills_unattributed.jsonl"
@@ -102,7 +103,7 @@ def _rows(path: pathlib.Path) -> list:
     if not path.exists():
         return []
     out = []
-    for line in path.read_text(encoding="utf-8").splitlines():
+    for line in _jsonl_rows.lines(path.read_text(encoding="utf-8").splitlines()):
         if line.strip():
             try:
                 out.append(json.loads(line))

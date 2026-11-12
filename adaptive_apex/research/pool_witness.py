@@ -190,7 +190,8 @@ def witness(path, before: PoolMark, *, isolation: Optional[Mapping] = None,
     end = tail.rfind(b"\n") + 1
     out["in_flight_bytes"] = len(tail) - end
     ids: List[str] = []
-    for raw in tail[:end].splitlines():
+    from adaptive_apex.governance import jsonl_rows as _jsonl_rows   # CL-672
+    for raw in _jsonl_rows.lines(tail[:end].splitlines()):
         if not raw.strip():
             continue
         out["appended_rows"] += 1

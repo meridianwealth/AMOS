@@ -39,6 +39,7 @@ from dataclasses import dataclass, field, asdict
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
 from . import HEALTH_DATA_DIR
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 LINEAGE_BASENAME = "lineage.jsonl"
 
@@ -231,7 +232,7 @@ class LineageRecorder:
         digest = self._digest(raw, ranges)
         if digest is None:
             raise ValueError(f"line ranges {ranges[:3]} lie outside the ledger")
-        for line in raw:
+        for line in _jsonl_rows.lines(raw):
             try:
                 prev = json.loads(line).get(self.VOID_KEY)
             except (ValueError, AttributeError):

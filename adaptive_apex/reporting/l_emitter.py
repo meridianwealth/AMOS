@@ -34,6 +34,7 @@ from typing import Optional
 
 from adaptive_apex.governance.vault_path import vault_root as _vault_root
 from adaptive_apex.reporting import receipts
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -184,7 +185,7 @@ def _tail_jsonl(path, n=300) -> Optional[list]:
         if start > 0:
             lines = lines[1:]
         rows = []
-        for line in lines:
+        for line in _jsonl_rows.lines(lines):
             line = line.strip()
             if line:
                 try:
@@ -207,7 +208,7 @@ def _paper_book(root: str) -> Optional[list]:
     latest = {}
     try:
         with open(path, encoding="utf-8") as fh:
-            for line in fh:
+            for line in _jsonl_rows.lines(fh):
                 line = line.strip()
                 if not line:
                     continue
@@ -1204,7 +1205,7 @@ def _paper_bar_series(root: str) -> Optional[dict]:
     out: dict = {}
     try:
         with open(path, encoding="utf-8") as fh:
-            for line in fh:
+            for line in _jsonl_rows.lines(fh):
                 if not line.strip():
                     continue
                 try:
@@ -2705,7 +2706,7 @@ def _stopouts(root: str) -> Optional[list]:
     hist = {}
     try:
         with open(path, encoding="utf-8") as fh:
-            for line in fh:
+            for line in _jsonl_rows.lines(fh):
                 line = line.strip()
                 if not line:
                     continue
@@ -2759,7 +2760,7 @@ def _lesson_resolutions(root: str) -> dict:
         return out
     try:
         with open(path, encoding="utf-8", errors="replace") as fh:
-            for line in fh:
+            for line in _jsonl_rows.lines(fh):
                 line = line.strip()
                 if not line:
                     continue
@@ -2810,7 +2811,7 @@ def _lessons(root: str, per_strategy: int = 5, window: int = 5000) -> Optional[d
     rows = []
     try:
         with open(path, encoding="utf-8", errors="replace") as fh:
-            for line in fh:
+            for line in _jsonl_rows.lines(fh):
                 line = line.strip()
                 if not line:
                     continue

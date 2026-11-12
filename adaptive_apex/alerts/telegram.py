@@ -38,6 +38,7 @@ import json
 import os
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 API = "https://api.telegram.org/bot{token}/{method}"
 CALLBACK_MAX = 64
@@ -574,7 +575,7 @@ def why_text(root: str, finding_id: str) -> str:
         return "findings ledger absent"
     hit = None
     with open(p, encoding="utf-8") as fh:
-        for line in fh:
+        for line in _jsonl_rows.lines(fh):
             try:
                 r = json.loads(line)
             except ValueError:

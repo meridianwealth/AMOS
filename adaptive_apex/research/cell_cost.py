@@ -110,6 +110,7 @@ from adaptive_apex.execution.kappa_estimate import walk_decision  # noqa: E402
 from adaptive_apex.prospecting.cost_coverage import (  # noqa: E402
     BLOCK_NOTIONAL_USD, REGISTRY,
 )
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 #: THE CREATION NOTIONAL. Every source below prices at this ONE size, so a
 #: registry figure, a venue measurement and an interim are comparable.
@@ -604,7 +605,7 @@ def quote_record(held: str, day: date, quote_ledger: Optional[str] = None,
         return None
     rows = []
     with open(path, encoding="utf-8") as fh:
-        for line in fh:
+        for line in _jsonl_rows.lines(fh):
             line = line.strip()
             if not line:
                 continue
@@ -1190,7 +1191,7 @@ def _jsonl(path: str) -> List[dict]:
         return []
     out = []
     with open(path, encoding="utf-8") as fh:
-        for line in fh:
+        for line in _jsonl_rows.lines(fh):
             line = line.strip()
             if line:
                 try:

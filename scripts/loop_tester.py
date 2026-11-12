@@ -94,7 +94,7 @@ def forward_learning(on: str) -> dict:
             profiles_from_passes, sync)
         out["intake"] = sync(REPO, intake_path=FORWARD_INTAKE)
         passes = [json.loads(l) for l in
-                  PASSES.read_text(encoding="utf-8").splitlines()
+                  _jsonl_rows.lines(PASSES.read_text(encoding="utf-8").splitlines())
                   if l.strip()] if PASSES.exists() else []
         profiles, prof_report = profiles_from_passes(passes)
         from adaptive_apex.research.decay_monitor import run_monitor
@@ -524,6 +524,7 @@ def main(reach_root: Optional[str] = None) -> int:
 
 
 from adaptive_apex.health import HEALTH_DATA_DIR
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 if __name__ == "__main__":
     raise SystemExit(main(reach_root=HEALTH_DATA_DIR))

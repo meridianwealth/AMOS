@@ -135,6 +135,7 @@ from typing import Callable, Dict, List, Mapping, NamedTuple, Optional, Sequence
 from adaptive_apex.series import adjusted_source
 from adaptive_apex.testing.asset_access import SIDE_COST_BY_CLASS, asset_class_of
 from adaptive_apex.testing.t0_parity import _rule_signals, research_symbol
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 
 def load_adjusted_source(instrument: str, cache_dir) -> "adjusted_source.AdjustedSource":
@@ -473,7 +474,7 @@ def load_held_book(repo) -> Tuple[list, dict]:
         if not p.exists():
             return []
         out = []
-        for l in p.read_text(encoding="utf-8").splitlines():
+        for l in _jsonl_rows.lines(p.read_text(encoding="utf-8").splitlines()):
             if l.strip():
                 try:
                     out.append(json.loads(l))

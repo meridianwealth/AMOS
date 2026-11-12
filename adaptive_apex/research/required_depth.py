@@ -64,6 +64,7 @@ from typing import Iterable, Mapping, Optional
 
 from adaptive_apex.research.deflated_sharpe import (
     _norm_cdf, _norm_ppf, expected_max_sharpe)
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 #: The door's one-sided 5% critical value (`mc_cl41_required_depth.Z_DOOR`).
 Z_DOOR = _norm_ppf(0.95)
@@ -210,7 +211,7 @@ def read_jsonl(path: str):
     if not os.path.exists(path):
         return
     with open(path, encoding="utf-8") as fh:
-        for line in fh:
+        for line in _jsonl_rows.lines(fh):
             line = line.strip()
             if line:
                 try:

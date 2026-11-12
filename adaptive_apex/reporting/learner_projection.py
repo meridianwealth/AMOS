@@ -37,6 +37,7 @@ import os
 from typing import Dict, List, Optional
 
 from adaptive_apex.health.learning_health import LEARNERS, lesson_word
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 #: The five questions in CR-015's order (contract: order is meaning).
 QUESTIONS = ("improving", "disciplined", "not_overfitting", "not_frozen",
@@ -91,7 +92,7 @@ def read_ledger(path: str) -> Optional[List[dict]]:
     rows: List[dict] = []
     try:
         with open(path, encoding="utf-8") as fh:
-            for line in fh:
+            for line in _jsonl_rows.lines(fh):
                 line = line.strip()
                 if not line:
                     continue

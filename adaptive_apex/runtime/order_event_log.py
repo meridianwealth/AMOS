@@ -113,12 +113,31 @@ class ReadResult:
     rows: List[dict] = field(default_factory=list)
     torn_tail: bool = False
     corrupt_lines: List[int] = field(default_factory=list)
+    #: CL-672: lines holding a hard stop's NUL run. Crash residue, not
+    #: corruption; a row written whole after the run is still in `rows`.
+    residue_lines: List[int] = field(default_factory=list)
+
+
+def _verified(raw: bytes):
+    """The row on `raw` with its checksum checked, or None."""
+    try:
+        row = json.loads(raw.decode("utf-8"))
+        sig = row.pop("sum", None)
+        return row if isinstance(row, dict) and sig == _checksum(row) else None
+    except (ValueError, UnicodeDecodeError, AttributeError):
+        return None
 
 
 def read(path: str) -> ReadResult:
     """Every intact row in order. A bad LAST line is a torn tail (a crash in
     the middle of a write); a bad line anywhere else is corruption and is
-    named by line number, never dropped in silence."""
+    named by line number, never dropped in silence.
+
+    CL-672: a line holding a NUL run (a hard stop's zero-filled region) is
+    named in `residue_lines` and split on the run by `jsonl_rows.lines`, so
+    the intent a restarted engine appended straight after the NULs is read,
+    checksum and all, instead of lost with the line."""
+    from adaptive_apex.governance import jsonl_rows as _jr
     out = ReadResult()
     if not os.path.exists(path):
         return out
@@ -127,13 +146,17 @@ def read(path: str) -> ReadResult:
     if lines and lines[-1] == b"":
         lines = lines[:-1]
     for i, raw in enumerate(lines, start=1):
-        ok = False
-        try:
-            row = json.loads(raw.decode("utf-8"))
-            sig = row.pop("sum", None)
-            ok = isinstance(row, dict) and sig == _checksum(row)
-        except (ValueError, UnicodeDecodeError, AttributeError):
-            row = None
+        if b"\x00" in raw:
+            out.residue_lines.append(i)
+            for piece in _jr.lines([raw]):
+                row = _verified(piece)
+                if row is not None:
+                    out.rows.append(row)
+                elif i not in out.corrupt_lines:
+                    out.corrupt_lines.append(i)     # an object whose checksum fails
+            continue
+        row = _verified(raw)
+        ok = row is not None
         if ok:
             out.rows.append(row)
         elif i == len(lines):
@@ -195,7 +218,10 @@ def _last_seq(path: str) -> int:
     with open(path, "rb") as fh:
         fh.seek(max(0, size - 65536))
         tail = fh.read().split(b"\n")
-    for raw in reversed(tail):
+    # CL-672: a row glued onto a NUL run is the newest row; skipping its line
+    # would hand the next event a sequence number already used.
+    from adaptive_apex.governance import jsonl_rows as _jr
+    for raw in reversed(list(_jr.lines(tail))):
         if not raw.strip():
             continue
         try:

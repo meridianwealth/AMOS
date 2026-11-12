@@ -307,7 +307,7 @@ def _book_adopted(outcome, as_of: str) -> "dict | None":
     if not oid:
         return None
     if LIVE_ORDERS.exists():
-        for line in LIVE_ORDERS.read_text(encoding="utf-8").splitlines():
+        for line in _jsonl_lines_mod.lines(LIVE_ORDERS.read_text(encoding="utf-8").splitlines()):
             if not line.strip():
                 continue
             try:
@@ -792,6 +792,7 @@ SIGNOFF_CLASS = {"equity": "spot_equity", "crypto": "spot_crypto",
 # price is REFUSED with the registry's own reason and the unblock named.
 from adaptive_apex.testing.cost_dial import (           # noqa: E402
     margin_bps, pool_dial, resolve_book)
+from adaptive_apex.governance import jsonl_rows as _jsonl_lines_mod  # CL-672 (t2 defines its own _jsonl_rows)
 
 #: Notional the size-dependent registry terms (flat commission, impact)
 #: are priced at for the status row: the envelope's pilot notional, GBP
@@ -844,8 +845,8 @@ def _f28_breakeven_bps(sid: str) -> float | None:
     a gap, never a zero. F153 / CL-520: a T1 re-entrant's row is its re-run's,
     on the failures ledger, read through `testing/reentry.reentrant_row`."""
     row = None
-    for line in (PASSES.read_text(encoding="utf-8").splitlines()
-                 if PASSES.exists() else ()):
+    for line in (_jsonl_lines_mod.lines(PASSES.read_text(encoding="utf-8").splitlines()
+                 if PASSES.exists() else ())):
         if not line.strip():
             continue
         try:
@@ -872,8 +873,8 @@ def _delay_wait_reason(sid: str) -> "str | None":
     the venue's delay is now measured, or where no pass row exists."""
     from adaptive_apex.research import fill_convention as fc
     row = None
-    for line in (PASSES.read_text(encoding="utf-8").splitlines()
-                 if PASSES.exists() else ()):
+    for line in (_jsonl_lines_mod.lines(PASSES.read_text(encoding="utf-8").splitlines()
+                 if PASSES.exists() else ())):
         if f'"{sid}"' not in line:
             continue
         try:

@@ -27,6 +27,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from typing import Optional
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 #: Basis carried onto every record that cites a phase.
 PHASE_BASIS = ("phase = calendar quarter; chosen a priori, UNRULED — matches "
@@ -74,7 +75,7 @@ def previous_tick_on(progress_path, *, before: str,
     if not p.exists():
         return None
     best: Optional[str] = None
-    for line in p.read_text(encoding="utf-8").splitlines():
+    for line in _jsonl_rows.lines(p.read_text(encoding="utf-8").splitlines()):
         if not line.strip():
             continue
         try:

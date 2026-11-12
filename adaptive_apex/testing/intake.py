@@ -68,6 +68,7 @@ import json
 import pathlib
 from dataclasses import asdict, dataclass
 from typing import Optional
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 
@@ -170,7 +171,7 @@ def _pass_rows(passes_path) -> list:
     if not p.exists():
         return []
     out = []
-    for line in p.read_text(encoding="utf-8").splitlines():
+    for line in _jsonl_rows.lines(p.read_text(encoding="utf-8").splitlines()):
         if line.strip():
             try:
                 out.append(json.loads(line))
@@ -192,7 +193,7 @@ def settled_parks(parks_path) -> set:
     if p is None or not p.exists():
         return set()
     out = set()
-    for line in p.read_text(encoding="utf-8").splitlines():
+    for line in _jsonl_rows.lines(p.read_text(encoding="utf-8").splitlines()):
         if line.strip():
             try:
                 out.add(str(json.loads(line).get("strategy_id")))

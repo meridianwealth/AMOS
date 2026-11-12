@@ -161,6 +161,7 @@ from adaptive_apex.runtime import cross_asset_regime as C  # noqa: E402
 from adaptive_apex.runtime import regime_exit as RX  # noqa: E402
 from adaptive_apex.runtime import regime_forecast as RF  # noqa: E402
 from adaptive_apex.runtime.parameter_store import ParameterStore  # noqa: E402
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 #: F33 / CL-130: the ONE panel, produced and contract-checked
 #: (`runtime/cross_asset_panel.py`). The retired proxy CSV is
@@ -390,7 +391,7 @@ def recorded_bars(log=None, *, requiring=(), definition=None,
         return set()
     newest = {}
     with p.open(encoding="utf-8") as fh:
-        for line in fh:
+        for line in _jsonl_rows.lines(fh):
             try:
                 row = json.loads(line)
             except ValueError:

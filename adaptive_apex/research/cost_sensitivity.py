@@ -72,6 +72,7 @@ import math
 import re
 from pathlib import Path
 from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 #: The crypto grid, RULED — addendum 293's item-10 text, verbatim:
 #: "crypto: 20/33/50/66/80/100/120/140/160/200 bps rt".
@@ -130,7 +131,7 @@ def fold_toll_rows(progress_lines: Iterable[str]) -> dict:
     at (what the row says, counted so a disagreement is visible)."""
     best: Dict[str, Dict[Tuple[str, str, str], float]] = {}
     priced_at: Dict[str, Dict[str, int]] = {}
-    for line in progress_lines:
+    for line in _jsonl_rows.lines(progress_lines):
         try:
             r = json.loads(line)
         except (json.JSONDecodeError, TypeError):
@@ -167,7 +168,7 @@ def fold_judged_rows(lines: Iterable[str], *, cleared_at_by_class: Mapping[str, 
     build's break-test: without these the curve undercounts at every
     cost below the recorded one, and fx / equity read zero."""
     out: Dict[str, Dict[Tuple[str, str, str], Tuple[Optional[float], float]]] = {}
-    for line in lines:
+    for line in _jsonl_rows.lines(lines):
         try:
             r = json.loads(line)
         except (json.JSONDecodeError, TypeError):
@@ -308,7 +309,7 @@ def read_judged_artifacts(root, *, run_on: str) -> Dict[str, dict]:
         rows = []
         rp = d / "rows.jsonl"
         if rp.exists():
-            for line in rp.read_text(encoding="utf-8").splitlines():
+            for line in _jsonl_rows.lines(rp.read_text(encoding="utf-8").splitlines()):
                 if line.strip():
                     try:
                         rows.append(json.loads(line))

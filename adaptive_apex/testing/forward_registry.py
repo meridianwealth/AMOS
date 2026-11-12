@@ -38,6 +38,7 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Mapping, Optional, Set
 
 from adaptive_apex.testing.forward_holds import VOID_CONFIG, voided
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 REGISTRY = os.path.join("data", "tester", "registry.jsonl")
 
@@ -74,7 +75,7 @@ def _rows(path: str) -> List[dict]:
         return []
     out = []
     with open(path, encoding="utf-8") as fh:
-        for line in fh:
+        for line in _jsonl_rows.lines(fh):
             line = line.strip()
             if not line:
                 continue

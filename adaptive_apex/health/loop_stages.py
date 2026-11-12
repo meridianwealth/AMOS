@@ -76,6 +76,7 @@ from collections import defaultdict
 from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple
 
 from .ledger import CheckReceipt
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 #: The three standing loops: entry scripts (the runners they subprocess
 #: included, as the learning-wire audit lists them), the data directories
@@ -402,7 +403,7 @@ def _jsonl(path: str) -> List[dict]:
         return []
     out = []
     with open(path, encoding="utf-8") as fh:
-        for line in fh:
+        for line in _jsonl_rows.lines(fh):
             if line.strip():
                 try:
                     out.append(json.loads(line))

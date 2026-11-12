@@ -52,6 +52,7 @@ import os
 import statistics
 from dataclasses import dataclass, field
 from typing import Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 VERSION = "intraday-scope-reader-1"
 CONFIG = os.path.join("config", "intraday_scope.yaml")
@@ -191,7 +192,7 @@ def judged_rows(paths: Iterable[str], family: str) -> List[dict]:
     for p in paths:
         if not os.path.exists(p):
             continue
-        for line in read_shared_text(p).splitlines():
+        for line in _jsonl_rows.lines(read_shared_text(p).splitlines()):
             if key not in line:
                 continue
             try:
@@ -277,7 +278,7 @@ def looks_by_class(scope: Scope, progress_path: str, family: str) -> Dict[str, i
     if not os.path.exists(progress_path):
         return out
     key = f'"family": "{family}"'
-    for line in read_shared_text(progress_path).splitlines():
+    for line in _jsonl_rows.lines(read_shared_text(progress_path).splitlines()):
         if key not in line:
             continue
         try:

@@ -68,6 +68,7 @@ import re
 import traceback
 from pathlib import Path
 from typing import Callable, Dict, Iterable, List, Mapping, Optional
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 EVENTS_BASENAME = "bg_events.jsonl"
 
@@ -245,7 +246,7 @@ def read_events(path) -> List[dict]:
         return []
     out = []
     with p.open(encoding="utf-8") as fh:
-        for line in fh:
+        for line in _jsonl_rows.lines(fh):
             if not line.strip():
                 continue
             try:

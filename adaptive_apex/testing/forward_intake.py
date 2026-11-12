@@ -64,6 +64,7 @@ from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 from adaptive_apex.research.family_fade import member_trends
 from adaptive_apex.research.forward_feedback import F28Profile
 from adaptive_apex.research.held_book import latest_declared_scores
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 SOURCE = "tester.T1"
 KIND = "REAL"
@@ -260,7 +261,7 @@ def _jsonl(path) -> List[dict]:
     if not p.exists():
         return []
     rows = []
-    for line in p.read_text(encoding="utf-8").splitlines():
+    for line in _jsonl_rows.lines(p.read_text(encoding="utf-8").splitlines()):
         if line.strip():
             try:
                 rows.append(json.loads(line))

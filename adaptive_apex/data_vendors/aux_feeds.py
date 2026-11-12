@@ -56,6 +56,7 @@ import os
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from typing import Callable, Dict, List, Mapping, Optional
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 DIR = os.path.join("data", "aux")
 VINTAGES = os.path.join(DIR, "vintages.jsonl")
@@ -334,7 +335,7 @@ def _last_attempt(root: str, name: str) -> Optional[datetime]:
         return None
     newest = None
     with open(p, encoding="utf-8") as fh:
-        for line in fh:
+        for line in _jsonl_rows.lines(fh):
             try:
                 row = json.loads(line)
             except ValueError:

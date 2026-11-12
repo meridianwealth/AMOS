@@ -157,7 +157,9 @@ def read(path) -> List[dict]:
     if not p.exists():
         return []
     out = []
-    for line in DR.read_shared_bytes(str(p)).decode("utf-8", errors="replace").splitlines():
+    from adaptive_apex.governance import jsonl_rows as _jsonl_rows   # CL-672
+    for line in _jsonl_rows.lines(
+            DR.read_shared_bytes(str(p)).decode("utf-8", errors="replace").splitlines()):
         s = line.strip().strip("\x00")      # a hard stop may leave a NUL tail; a torn row is not a job
         if not s:
             continue

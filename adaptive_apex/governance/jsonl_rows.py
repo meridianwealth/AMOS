@@ -63,7 +63,7 @@ import os
 import re
 import sys
 from dataclasses import dataclass
-from typing import Iterable, List, Optional, Set, Tuple
+from typing import Iterable, Iterator, List, Optional, Set, Tuple
 
 NUL = "NUL"
 TORN_TAIL = "TORN_TAIL"
@@ -206,6 +206,58 @@ def rows_from_text(text, path: str = "<text>", *, strict: bool = True) -> List[d
     """`rows` over text already in hand (str or bytes)."""
     data = text.encode("utf-8") if isinstance(text, str) else bytes(text)
     return _settle(parse_lines(data, path), strict)
+
+
+_NUL_RUN_STR = re.compile("\x00+")
+_TOLD_LINES: Set[str] = set()
+
+
+def lines(source: Iterable, path: Optional[str] = None) -> Iterator:
+    """The lines of a JSON-lines store with a hard stop's NUL residue split
+    off, for a reader that parses each line itself — F98 / CL-672.
+
+    A line holding no NUL is yielded UNCHANGED, so on an undamaged store this
+    is the identity and the reader behaves exactly as before. A line holding a
+    NUL run is split on it (`parse_lines`' own rule: JSON text never holds a
+    raw NUL, RFC 8259 §7) and only the pieces that parse as a JSON OBJECT are
+    yielded, stripped. The piece kept is the row a restarted loop appended
+    straight onto the NUL run; a reader that skipped the whole line in a
+    `try` lost it (CL-544's `--plant-drop-line`). A fragment the run cut is
+    dropped, as the reader's own `try` dropped the whole line before.
+
+    Garbage on a line with no NUL is passed through for the reader's own
+    handling: that is not crash residue, and each reader keeps its policy.
+    Yields the type it is given (str or bytes). With `path`, the first
+    residue met is named on stderr once per path per process; the nightly
+    `row_integrity` names it every night regardless."""
+    for raw in source:
+        if isinstance(raw, (bytes, bytearray)):
+            if b"\x00" not in raw:
+                yield raw
+                continue
+            pieces = _NUL_RUN.split(bytes(raw))
+        else:
+            if "\x00" not in raw:
+                yield raw
+                continue
+            pieces = _NUL_RUN_STR.split(raw)
+        if path is not None and path not in _TOLD_LINES:
+            _TOLD_LINES.add(path)
+            try:
+                print(f"jsonl_rows: {path}: NUL residue read past (a hard stop's "
+                      "zero-filled region)", file=sys.stderr, flush=True)
+            except (OSError, ValueError):
+                pass
+        for piece in pieces:
+            body = piece.strip()
+            if not body:
+                continue
+            try:
+                obj = json.loads(body)
+            except ValueError:                      # a fragment the NUL run cut
+                continue
+            if isinstance(obj, dict):
+                yield body
 
 
 def rows_from_lines(lines: Iterable, path: str = "<lines>", *,

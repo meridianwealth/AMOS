@@ -54,6 +54,7 @@ from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 from adaptive_apex.governance.vault_path import vault_root as _vault_root
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 ASKS_REL = os.path.join("data", "alerts", "asks.jsonl")
 DRAFTS_REL = os.path.join("data", "alerts", "drafts.jsonl")
@@ -373,7 +374,7 @@ def _read(root: str, rel: str) -> List[dict]:
         return []
     out = []
     with open(p, encoding="utf-8") as fh:
-        for line in fh:
+        for line in _jsonl_rows.lines(fh):
             line = line.strip()
             if line:
                 try:
@@ -478,7 +479,7 @@ def parse_run(stdout: str) -> dict:
         return json.loads(stdout)
     except ValueError:
         # stream or noise before the JSON: take the last line that parses
-        for line in reversed(stdout.strip().splitlines()):
+        for line in _jsonl_rows.lines(reversed(stdout.strip().splitlines())):
             try:
                 return json.loads(line)
             except ValueError:
