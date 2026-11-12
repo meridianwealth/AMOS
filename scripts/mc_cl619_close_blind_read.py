@@ -39,7 +39,7 @@ R24 = {
     ],
     "green": [
         "P1: the shipped run_close reads the readable row once and records the grade",
-        "P2: the shipped policy (READ_MODEL None) calls no runner and records NOT RUN with its reason",
+        "P2: with no model set, the shipped run_close calls no runner and records NOT RUN with its reason",
         "P3: the shipped record carries the fix commit and a wrong file grades FAIL",
         "P4: the shipped cap records NOT RUN with the day's cap named",
         "P5: blind_prompt refuses the pack",
@@ -152,7 +152,7 @@ def p1(run_close=None):
 
 
 def p2(run_close=None):
-    rows, calls = _close(model=BC.READ_MODEL, run_close=run_close)
+    rows, calls = _close(model=None, run_close=run_close)
     return calls == [] and any("spend not ruled" in r.get("why", "") for r in rows if r["event"] == "not_run")
 
 

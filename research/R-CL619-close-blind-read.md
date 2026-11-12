@@ -248,3 +248,18 @@ against peeking) supplies the fix: a larger block fixed in advance. That is R-CL
   judgement verbs stay on FX rows). Nothing in the literature is overturned. The one tension, a 30-case
   block against a 0.60 bar, is a sizing question the vault had no measurement for, and section 8 supplies
   it.
+
+## 14. The rulings, built (2026-11-12)
+
+- **R-CL619-1 RULED, "opus"** (dated note under addendum 1162). `blind_close.READ_MODEL` is
+  `claude-opus-5-5`, with the caps unchanged (2 reads a close, USD 5 a day). The read stays advisory.
+- **R-CL619-2 RULED, "yes but let's have a starting point with quick reads".**
+  - `agent_roles.REPLAYS` gains RP-BLIND-3, the first `FORWARD_BLOCK_N` (100) forward reads of one exact
+    model, at the same bar, 0.60. The blind reader's replay is now RP-BLIND-3.
+  - `agent_roles.forward_block` reads the block as FILLING, with no verdict at any n below 100, or COMPLETE,
+    with one look against the bar. Recording the look as a Qualification stays a session's act.
+  - Beside the block it prints the QUICK READ: RP-BLIND-2's history result (Opus 22/30) and the first 30
+    forward reads once they exist. It is marked informational, and it decides nothing.
+  - Forward-read rows are excluded from any later history draw (`blind_close.forward_read_cls`, read by
+    `scripts/run_role_replay.py`).
+  - `tools/blind_read.py status` prints the block and the quick read.

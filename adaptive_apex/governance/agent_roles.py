@@ -158,7 +158,7 @@ ROLES: Dict[str, AgentRole] = {r.agent_role: r for r in (
         writes=(), routes=(), tools=READ_TOOLS, halt=_READ_ONLY_HALT,
         records=("KLASS, LOCUS and GAP lines, recorded by the estate through "
                  "`scripts/fix_loop.py read` under the reader's own id",),
-        tier="review", runner="separate_session", replay="RP-BLIND-2", brief=BLIND_READER_BRIEF),
+        tier="review", runner="separate_session", replay="RP-BLIND-3", brief=BLIND_READER_BRIEF),
 )}
 
 #: Roles in use today that the registry NAMES and does not define: each definition is Hussain's ruling
@@ -201,7 +201,25 @@ REPLAYS: Dict[str, Replay] = {r.replay_id: r for r in (
            # distribution, and the value section 12's simulation used before any model was run. No model
            # cleared it on 2026-11-10, so the blind reader stays ADVISORY ONLY; a new model version re-runs.
            rule="wilson", bar=0.60),
+    # R-CL619-2 RULED by Hussain, "yes but let's have a starting point with quick reads" (dated note under
+    # addendum 1162): the blind reader qualifies on a FIXED BLOCK of its first FORWARD_BLOCK_N forward reads at
+    # close, one exact model id, looked at ONCE, amending the about-30 history cases. RP-BLIND-2 stays as the
+    # QUICK-READ starting point, printed beside the block and deciding nothing (`forward_block`).
+    Replay("RP-BLIND-3", "blind_reader",
+           "the first 100 forward blind reads at close of one exact model (adaptive_apex/governance/"
+           "blind_close.py), each a fresh fixed fault read once on the tree before its fix, looked at once",
+           ("forward: the blind reads record under the governance data folder",),
+           "the lower end of the Wilson 95% interval over the block, a read passing when its LOCUS is a file "
+           "the fix changed, reaches the bar; the block is looked at once, when it holds 100 reads",
+           "MILESTONE_LEDGER.md, R-CL619-2 under addendum 1162; research/R-CL619-close-blind-read.md section 8",
+           rule="wilson", bar=0.60),
 )}
+
+#: R-CL619-2: the block's size, and the quick read's (the interim benchmark, informational only). Chosen by the
+#: pre-registered simulation (scripts/mc_cl619_close_blind_read.py I2: the smallest block with 0.80 power at
+#: the measured 0.733) and ruled; the quick read is the size of the history replay it is compared with.
+FORWARD_BLOCK_N = 100
+QUICK_READ_N = 30
 
 
 @dataclass(frozen=True)
@@ -453,3 +471,47 @@ def grade_blind_read(text: str, truth: Dict[str, str]) -> Tuple[bool, Dict[str, 
     return locus_ok, {"read": got, "locus_match": locus_ok,
                       "agree": agree(got, truth) or locus_ok, "class_agrees": class_agrees(got, truth),
                       "why": "" if locus_ok else "LOCUS is not a file the fix changed"}
+
+
+def forward_block(reads: Sequence[dict], model_id: str,
+                  quals: Sequence[Qualification] = QUALIFICATIONS) -> dict:
+    """R-CL619-2: where `model_id`'s forward block stands. `reads` are the blind reads record's `read` rows in
+    record order. The block is the FIRST `FORWARD_BLOCK_N` rows read by this exact model, one per fault row,
+    each graded as recorded when it was read (a later re-fix never re-labels a block member). Until it holds
+    `FORWARD_BLOCK_N` it is FILLING and carries no verdict: a look before the block ends is the peeking the
+    block exists to prevent (Armitage, McPherson and Rowe 1969). COMPLETE reports the one look against the bar;
+    recording it as an RP-BLIND-3 Qualification is a session's act, never this function's.
+
+    The QUICK READ beside it is informational only and decides nothing: the history replay RP-BLIND-2 for
+    this model, and the first `QUICK_READ_N` forward reads once they exist."""
+    from adaptive_apex.governance.role_cases import wilson_lower
+    seen, block = set(), []
+    for r in reads:
+        if r.get("event") != "read" or str(r.get("model") or "").lower() != str(model_id).lower():
+            continue
+        if r.get("cl") in seen:
+            continue
+        seen.add(r.get("cl"))
+        block.append(bool(r.get("pass")))
+        if len(block) == FORWARD_BLOCK_N:
+            break
+    n, k = len(block), sum(block)
+    bar = REPLAYS["RP-BLIND-3"].bar
+    out = {"model": model_id, "n": n, "of": FORWARD_BLOCK_N, "bar": bar,
+           "status": "COMPLETE" if n == FORWARD_BLOCK_N else "FILLING"}
+    if n == FORWARD_BLOCK_N:
+        lo = wilson_lower(k, n)
+        out.update(k=k, lower=round(lo, 4),
+                   verdict=("clears the bar" if lo >= bar else "below the bar")
+                   + ": record it as an RP-BLIND-3 Qualification, citing the record")
+    hist = [q for q in qualifications_for("blind_reader", model_id, quals) if q.replay_id == "RP-BLIND-2"]
+    quick = {"informational": True}
+    if hist:
+        h = sorted(hist, key=lambda q: (q.on, q.evidence))[-1]
+        quick["history"] = {"k": sum(h.passed), "n": h.n, "lower": round(wilson_lower(sum(h.passed), h.n), 4),
+                            "replay": "RP-BLIND-2", "on": h.on}
+    if n >= QUICK_READ_N:
+        kq = sum(block[:QUICK_READ_N])
+        quick["forward"] = {"k": kq, "n": QUICK_READ_N, "lower": round(wilson_lower(kq, QUICK_READ_N), 4)}
+    out["quick_read"] = quick
+    return out

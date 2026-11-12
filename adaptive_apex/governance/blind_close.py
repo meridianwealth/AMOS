@@ -20,7 +20,7 @@ WHAT THIS DOES, BEYOND THE CHECK.
     pre-registered block (R-CL619-2), because a running bound that is checked after every read inflates
     the false-qualification rate (scripts/mc_cl619_close_blind_read.py I1).
 
-SPEND IS HUSSAIN'S. `READ_MODEL` is None until he rules it (R-CL619-1). With no model, `run_close` records
+SPEND IS HUSSAIN'S. `READ_MODEL` is the model he ruled (R-CL619-1, "opus"). With no model, `run_close` records
 each readable case as `NOT_RUN` with the reason and starts nothing. With a model, a read is bounded per run
 (`blind_read_runner.RUN_BUDGET_USD`), per close (`MAX_READS_PER_CLOSE`) and per day (`DAILY_USD_CAP`).
 
@@ -44,9 +44,10 @@ from adaptive_apex.governance import role_cases as RC
 
 RECORD_REL = "data/governance/blind_reads.jsonl"
 
-#: R-CL619-1, a BLANK BRACKET: the exact model id a close's blind read runs on. None means no read is run
-#: and no money is spent. Hussain's to rule (model spend), raised through amos-assistant on 2026-11-11.
-READ_MODEL: Optional[str] = None
+#: R-CL619-1 RULED by Hussain, "opus", option (a) (dated note under addendum 1162, 2026-11-12): the exact
+#: model id a close's blind read runs on, about USD 0.36 a read (RP-BLIND-2's measured cost). None would mean
+#: no read is run and no money is spent; the read stays ADVISORY either way.
+READ_MODEL: Optional[str] = "claude-opus-5-5"
 #: R-CL619-1: reads started for one close, at most. A priori: a hand folds one to four rows (the board,
 #: 2026-11-11), and the second read is where a perspective rotation first pays (Basili 1996).
 MAX_READS_PER_CLOSE = 2
@@ -154,6 +155,12 @@ def due(jobs: Iterable, rows: Sequence[dict], launched: Iterable[str] = ()) -> L
     seen = set(launched) | {r.get("job") for r in rows if r.get("event") == "planned"}
     return [j for j in jobs if getattr(j, "state", None) == "DONE" and getattr(j, "outcome", None) in OUTCOMES_READ
             and str(getattr(j, "finished", "") or "") >= READ_FROM and j.id not in seen]
+
+
+def forward_read_cls(rows: Sequence[dict]) -> set:
+    """Every fault row a forward read has read: R-CL619-2 excludes them from any later history draw, so one
+    case is never counted in two qualifications."""
+    return {r.get("cl") for r in rows if r.get("event") == "read" and r.get("cl")}
 
 
 def spent_on(rows: Sequence[dict], day: str) -> float:

@@ -305,15 +305,16 @@ def _wq(k, n=30, model=EXACT):
 
 
 def test_plant_a_wilson_replay_with_no_bar_qualifies_no_one(monkeypatch):
-    monkeypatch.setitem(AR.REPLAYS, "RP-BLIND-2", dataclasses.replace(AR.REPLAYS["RP-BLIND-2"], bar=None))
+    rid = AR.ROLES["blind_reader"].replay
+    monkeypatch.setitem(AR.REPLAYS, rid, dataclasses.replace(AR.REPLAYS[rid], bar=None))
     with pytest.raises(AR.RoleRefused, match="ADVISORY ONLY"):
         AR.assign("blind_reader", EXACT, quals=(_wq(30),))
 
 
 def test_twin_a_wilson_replay_qualifies_at_and_only_at_the_bar(monkeypatch):
     from adaptive_apex.governance.role_cases import wilson_lower
-    rp = dataclasses.replace(AR.REPLAYS["RP-BLIND-2"], bar=0.6)
-    monkeypatch.setitem(AR.REPLAYS, "RP-BLIND-2", rp)
+    rid = AR.ROLES["blind_reader"].replay
+    monkeypatch.setitem(AR.REPLAYS, rid, dataclasses.replace(AR.REPLAYS[rid], bar=0.6))
     assert wilson_lower(24, 30) >= 0.6 > wilson_lower(21, 30)
     assert AR.assign("blind_reader", EXACT, quals=(_wq(24),)).model_id == EXACT
     with pytest.raises(AR.RoleRefused, match="below the bar"):
@@ -333,7 +334,12 @@ def test_a_wilson_record_is_described_by_its_bound_and_the_bar_never_as_not_qual
 
 def test_the_ruled_bar_is_060_and_no_measured_model_clears_it():
     # Hussain, "a" (454f8fd1): bar 0.60. Measured 2026-11-10: opus 22/30 (0.556), sonnet 20/30, haiku 16/30.
-    assert AR.REPLAYS["RP-BLIND-2"].bar == 0.60
+    # R-CL619-2 (dated note under 1162): the role now qualifies on RP-BLIND-3, the 100-read forward block, at
+    # the same bar; RP-BLIND-2 is the quick-read starting point and qualifies no one.
+    assert AR.REPLAYS["RP-BLIND-2"].bar == AR.REPLAYS["RP-BLIND-3"].bar == 0.60
+    assert AR.ROLES["blind_reader"].replay == "RP-BLIND-3"
     for m in ("claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"):
-        with pytest.raises(AR.RoleRefused, match="below the bar"):
+        with pytest.raises(AR.RoleRefused, match="UNQUALIFIED"):
             AR.assign("blind_reader", m)
+
+

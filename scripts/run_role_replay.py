@@ -105,10 +105,14 @@ def draw_history_cases() -> dict:
                          text=True, encoding="utf-8", env=scrubbed()).stdout
     cands = RC.candidates(reg, FAULT_CLASS)
     res = [c for c in (RC.resolve(x, _git) for x in cands) if c]
-    pool = [c for c in res if c.cl not in DRAW_EXCLUDE]
+    # R-CL619-2: a row a forward read at close has read is never drawn again (one case, one qualification)
+    from adaptive_apex.governance import blind_close as BC
+    from adaptive_apex.governance.live_root import live_root
+    forward = BC.forward_read_cls(BC.read_record(live_root(REPO) / BC.RECORD_REL))
+    pool = [c for c in res if c.cl not in DRAW_EXCLUDE and c.cl not in forward]
     drawn = RC.draw(pool, DRAW_N, DRAW_SEED)
     from collections import Counter
-    return {"replay_id": "RP-BLIND-2", "seed": DRAW_SEED, "n": DRAW_N, "excluded": sorted(DRAW_EXCLUDE),
+    return {"replay_id": "RP-BLIND-2", "seed": DRAW_SEED, "n": DRAW_N, "excluded": sorted(DRAW_EXCLUDE), "excluded_forward": sorted(forward),
             "vault_head": vhead, "candidates": len(cands), "known_to_git": len(res),
             "why_not": dict(Counter(c.why or "ELIGIBLE" for c in res)),
             "eligible_by_class": dict(Counter(c.klass for c in pool if c.eligible)),

@@ -7,12 +7,12 @@
 `close` is started by `tools/close_queue.py`'s runner for every finished close (CLOSED or NOT_CLOSED), once.
 It reads the hand's rows from the board, the register from the vault's committed HEAD and the classes from
 `adaptive_apex/health/benchmark.py`, and hands them to `adaptive_apex/governance/blind_close.py`. While no
-model is ruled (R-CL619-1) it records each readable row as NOT RUN and spends nothing.
+model is ruled it records each readable row as NOT RUN and spends nothing; R-CL619-1 ruled Opus.
 
 `status` prints, per model, the forward reads that passed out of those graded, with the Wilson 95% lower bound
 beside them. **It assigns nothing**: a running bound checked after every read is not a qualification
-(research/R-CL619-close-blind-read.md section 8, I1). ADVISORY ONLY until a model clears the ruled bar on a
-pre-registered block.
+(research/R-CL619-close-blind-read.md section 8, I1). It also prints the RP-BLIND-3 block (R-CL619-2: the
+first 100 forward reads of one model, looked at once) and its quick read, informational only.
 
 Exit 0 done, 1 refused, 2 misuse.
 """
@@ -76,7 +76,7 @@ def cmd_plan(a) -> int:
     if hand is None:
         print(f"REFUSED: the board has no hand of {a.cluster}")
         return 1
-    print(f"{hand.key} ({hand.state}), {len(entries)} row(s); model ruled: {BC.READ_MODEL or 'NONE (R-CL619-1)'}")
+    print(f"{hand.key} ({hand.state}), {len(entries)} row(s); model ruled: {BC.READ_MODEL or 'NONE'} (R-CL619-1)")
     for e in entries:
         print(f"  {e['cl']}: {e['status']}" + (f" - {e['why']}" if e.get("why") else "")
               + (f" (fix {str(e.get('fix_commit'))[:10]})" if e.get("fix_commit") else ""))
@@ -104,12 +104,26 @@ def cmd_status(a) -> int:
     from adaptive_apex.governance.role_cases import wilson_lower
     rows = BC.read_record(_live() / BC.RECORD_REL)
     t = BC.tally(rows)
-    print(f"model ruled for the close's read: {BC.READ_MODEL or 'NONE (R-CL619-1)'}")
+    print(f"model ruled for the close's read: {BC.READ_MODEL or 'NONE'} (R-CL619-1)")
     if not t:
         print("no forward read graded yet")
     for m, (k, n) in sorted(t.items()):
         print(f"  {m}: {k}/{n} agree on the file; Wilson 95% lower {wilson_lower(k, n):.3f} "
               "(recorded, assigns nothing)")
+    from adaptive_apex.governance import agent_roles as AR
+    for m in sorted(set(t) | ({BC.READ_MODEL} if BC.READ_MODEL else set())):
+        b = AR.forward_block(rows, m)
+        line = f"  RP-BLIND-3 block, {m}: {b['status']} {b['n']}/{b['of']}"
+        if b["status"] == "COMPLETE":
+            line += f", {b['k']} agree, Wilson 95% lower {b['lower']:.3f}, {b['verdict']}"
+        print(line)
+        q = b["quick_read"]
+        bits = [f"history RP-BLIND-2 {q['history']['k']}/{q['history']['n']} (lower {q['history']['lower']:.3f})"
+                ] if "history" in q else []
+        if "forward" in q:
+            bits.append(f"first {q['forward']['n']} forward {q['forward']['k']}/{q['forward']['n']} "
+                        f"(lower {q['forward']['lower']:.3f})")
+        print("    quick read (informational only, decides nothing): " + ("; ".join(bits) or "none yet"))
     for d in BC.died(rows):
         print(f"  DIED: {d.get('job')} {d.get('cl')} on {d.get('model')} at {d.get('t')}")
     return 0

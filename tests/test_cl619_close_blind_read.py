@@ -121,8 +121,11 @@ def test_p2_no_model_spends_nothing_and_says_why(tmp_path):
     assert "spend not ruled" in nr["why"] and "R-CL619-1" in nr["why"]
 
 
-def test_shipped_policy_is_the_blank_bracket():
-    assert BC.READ_MODEL is None, "R-CL619-1 is Hussain's: no model may be set without his ruling"
+def test_shipped_policy_is_the_ruled_model():
+    # R-CL619-1 RULED by Hussain, "opus" (dated note under addendum 1162): an exact id, never an alias
+    from adaptive_apex.governance.agent_roles import is_exact_model_id
+    assert BC.READ_MODEL == "claude-opus-5-5" and is_exact_model_id(BC.READ_MODEL)
+    assert BC.MAX_READS_PER_CLOSE == 2 and BC.DAILY_USD_CAP == 5.00
 
 
 # --- P3: the record carries its fix, and a wrong file grades FAIL -----------------------------------------
@@ -295,7 +298,9 @@ def test_the_status_command_assigns_nothing(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(BR_TOOL, "_live", lambda: tmp_path)
     assert BR_TOOL.main(["status"]) == 0
     out = capsys.readouterr().out
-    assert "claude-opus-5-5: 1/1" in out and "assigns nothing" in out and "NONE (R-CL619-1)" in out
+    assert "claude-opus-5-5: 1/1" in out and "assigns nothing" in out
+    assert "RP-BLIND-3 block, claude-opus-5-5: FILLING 1/100" in out
+    assert "quick read (informational only, decides nothing): history RP-BLIND-2 22/30" in out
 
 
 def test_the_close_command_refuses_an_unfinished_close(tmp_path, monkeypatch, capsys):
@@ -310,3 +315,47 @@ def test_the_gate_holds_offline():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     assert mod.main(["--no-live", "--trials", "600"]) == 0
+
+
+# --- R-CL619-2: the 100-read block, looked at once, and its quick read ------------------------------------
+
+def _reads(n, model="claude-opus-5-5", passes=None, start=0):
+    passes = passes if passes is not None else [True] * n
+    return [{"event": "read", "cl": f"CL-{start + i}", "model": model, "pass": passes[i]} for i in range(n)]
+
+
+def test_plant_a_block_short_of_100_carries_no_verdict_however_good():
+    from adaptive_apex.governance import agent_roles as AR
+    b = AR.forward_block(_reads(99), "claude-opus-5-5")
+    assert b["status"] == "FILLING" and "verdict" not in b and "lower" not in b
+
+
+def test_twin_the_block_at_100_is_looked_at_once_against_the_bar():
+    from adaptive_apex.governance import agent_roles as AR
+    rows = _reads(100, passes=[True] * 75 + [False] * 25) + _reads(50, passes=[False] * 50, start=1000)
+    b = AR.forward_block(rows, "claude-opus-5-5")
+    assert b["status"] == "COMPLETE" and b["k"] == 75 and b["n"] == 100       # later reads never enter
+    assert b["verdict"].startswith("clears the bar") and b["lower"] >= 0.60
+    low = AR.forward_block(_reads(100, passes=[True] * 65 + [False] * 35), "claude-opus-5-5")
+    assert low["verdict"].startswith("below the bar")
+
+
+def test_the_block_counts_one_read_per_row_and_one_exact_model():
+    from adaptive_apex.governance import agent_roles as AR
+    rows = _reads(3) + _reads(3) + _reads(5, model="claude-sonnet-5-5")
+    assert AR.forward_block(rows, "claude-opus-5-5")["n"] == 3
+    assert AR.forward_block(rows, "claude-sonnet-5-5")["n"] == 5
+
+
+def test_the_quick_read_is_informational_and_reads_the_history_and_the_first_30():
+    from adaptive_apex.governance import agent_roles as AR
+    q = AR.forward_block(_reads(40, passes=[True] * 20 + [False] * 20), "claude-opus-5-5")["quick_read"]
+    assert q["informational"] is True
+    assert (q["history"]["k"], q["history"]["n"]) == (22, 30)
+    assert (q["forward"]["k"], q["forward"]["n"]) == (20, 30)
+
+
+def test_a_forward_read_row_is_excluded_from_a_later_history_draw():
+    assert BC.forward_read_cls([{"event": "read", "cl": "CL-5"}, {"event": "planned", "cl": "CL-6"}]) == {"CL-5"}
+    src = (REPO / "scripts" / "run_role_replay.py").read_text(encoding="utf-8")
+    assert "c.cl not in forward" in src

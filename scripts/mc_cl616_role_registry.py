@@ -115,17 +115,18 @@ def main(argv=None) -> int:
     clause("P1 other-replay plant", _refuses(lambda: AR.assign(br, EXACT, quals=(_q(br, EXACT, (True,), "RP-FIGURE-1"),))))
     # P7 (CL-616 amended, 541c3144): a Wilson replay with no bar qualifies no one; with a bar it qualifies
     # at and only at the bar, through the shipped `assign` and `role_cases.wilson_lower`
-    saved = AR.REPLAYS["RP-BLIND-2"]
+    rid = AR.ROLES[br].replay                  # R-CL619-2: RP-BLIND-3 since 2026-11-12
+    saved = AR.REPLAYS[rid]
     try:
-        AR.REPLAYS["RP-BLIND-2"] = dataclasses.replace(saved, bar=None)
+        AR.REPLAYS[rid] = dataclasses.replace(saved, bar=None)
         clause("P7 plant (no bar)", _refuses(lambda: AR.assign(br, EXACT, quals=(_q(br, EXACT, (True,) * 30),))))
-        AR.REPLAYS["RP-BLIND-2"] = dataclasses.replace(saved, bar=0.6)
+        AR.REPLAYS[rid] = dataclasses.replace(saved, bar=0.6)
         clause("P7 twin (24 of 30 at bar 0.6)",
                not _refuses(lambda: AR.assign(br, EXACT, quals=(_q(br, EXACT, (True,) * 24 + (False,) * 6),))))
         clause("P7 plant (21 of 30 at bar 0.6)",
                _refuses(lambda: AR.assign(br, EXACT, quals=(_q(br, EXACT, (True,) * 21 + (False,) * 9),))))
     finally:
-        AR.REPLAYS["RP-BLIND-2"] = saved
+        AR.REPLAYS[rid] = saved
 
     allowed, denied = RA.claude_tools(AR.ROLES["reviewer_at_submit"])
     clause("P2 twin", allowed == ["Read", "Grep", "Glob"]
