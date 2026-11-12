@@ -265,3 +265,75 @@ rule disagreed with the live board on two sessions. Running it found that, and t
 code that implements it. **What the board still cannot tell apart:** two hands of one cluster held by ONE session
 whose windows share a day. Such a close is read UNPLACED and busy. None exists on the live board today, and every
 close submitted from now on names its hand, so the case cannot arise for new closes.
+
+## Dated addition, 2026-11-12 — CL-669 (tier gate) and CL-670 (ALONE): the pick drops two gates `--waves` prints
+
+Reported by amos-assistant after it handed six sessions from batch B-1. F141, F84 and F126 (tier 3, printed with
+`[tier gate: after tiers 1-2]`) were handed while F98, F58 and F21 were in flight, and F21 (`[ALONE]`) was handed
+beside five other builds.
+
+**Route.**
+- The tier gate is Hussain's ruling, quoted at `tools/fold_clusters.py` `TIER_GATE`: *"yes so we do tier 1 and 2
+  first then tier 3s"*. Its docstring: *"Tier 3 is held back until no tier-1 or tier-2 cluster is left"*. Nothing
+  enforces it after a hand: `tools/fold_claim.py` reads no tier. `pick_next` flattens `build_waves`, which ORDERS the
+  gated tier later, so once tiers 1-2 are merely held, tier 3 is picked. Two owners of one ruling disagree (R4(a)).
+- ALONE is held for safety at claim time: `fold_claim.py` passes `alone` from the cluster, and `fold_claims.decide`
+  waits on every holder. But `decide` reads `st.active` only, so a WAITING claim holds no claimant back. An alone
+  claim is granted only at a moment no claim is held, and continuous dispatch may never leave one. That is a
+  liveness gap, not a safety gap.
+
+**Measured on the live board, 2026-11-12.** B-1's unfinished clusters:
+- tier 1: F21 (ALONE);
+- tier 2: F98, F138, F58;
+- tier 3: 23 clusters.
+
+Outside the batch, the READY tier-1/2 clusters are F160, F125 and F149, all three in flight. So the whole-board
+reading of the gate (the one `--waves` prints, which R-CL658-1 ratified the dispatcher to follow) deadlocks nothing
+today.
+
+### Pre-registration H10 and H11 (written before the code)
+
+* **H10 the tier gate.** A cluster of a gated tier (`TIER_GATE`) is never handed for BUILD while any READY cluster
+  of a tier it waits on is unfinished on the board, held or not. "Ready" means in the build waves: not done, not
+  ruling-blocked. Such a cluster is offered RESEARCH ONLY instead, naming the gate and the unfinished clusters. That
+  follows `build_waves`' own provisional reading, *"The tier gate gates BUILDS only"*. Ruling-blocked clusters are
+  offered first, as before. *Plant:* the shipped pick before this fix hands a tier-3 cluster while a tier-2 cluster
+  is held. *Twin:* the fixed pick offers it research only, and hands it for build once the tier-2 cluster is
+  finished.
+* **H11 ALONE, a wave to itself.** Let BUILDING be the clusters whose OPEN hand has no active or closed close of its
+  own (`closes_of`).
+  - An ALONE cluster is handed for build only when no other cluster is BUILDING.
+  - While an ALONE cluster is BUILDING, nothing else is handed for build; the next is offered research only.
+  - When the pick reaches an ALONE cluster that cannot yet be handed, nothing LATER in build order is handed for
+    build either (a barrier, so it cannot starve). Earlier clusters are handed as before.
+  *Plant:* the pre-fix pick hands an ALONE cluster beside a building one, and hands past it. *Twin:* the fixed pick
+  does neither.
+* **Kept:** never outside the batch (H8), never a cluster OPEN to anyone, wave order otherwise. A test pins that
+  `read_world` passes the tiers, the ALONE set, the ready set and BUILDING to the pick, so production cannot drop
+  the gate by default.
+* **Live check after the build (read-only):** what `next` would hand each free session now, reported.
+
+### H11 amended, 2026-11-12, after the pre-registered live check and before any commit
+
+**Live check (read-only).** The shipped pick reads research only, F110, *"by the tier gate ... tier 3 waits on
+F125, F138, F149, F160, ..."*. That is H10 working. But BUILDING, as H11 defined it (an OPEN hand with no close of
+its own), covers **55 clusters**, many of them stale hands of sessions long gone, while the claims ledger shows
+**2 claims held**. Under H11's first clause, "an ALONE cluster is handed only when nothing else is BUILDING", F21
+would never be handed. That clause measured the wrong thing.
+
+What guards ALONE is the CLAIM: `fold_claims.decide` makes an alone claim wait on every ACTIVE holder, and a stale
+hand holds no claim. The starvation came from one source only: NEW hands, whose new claims are granted while the
+alone claim waits.
+
+**H11 now reads:**
+* an ALONE cluster is handed for build when its turn in build order comes, whatever else is open;
+* while an ALONE cluster's hand is open and unfinished (`hand_busy`), nothing else is handed for build, only
+  research.
+
+The builds already in flight finish and release their claims, the alone claim is then granted, and the wait is
+bounded by those builds. The pass-it barrier is dropped, because the alone cluster is never skipped. *Plant:* the
+ungated pick hands a build while an ALONE cluster is building. *Twin:* the gated pick offers research only.
+
+**The tier gate keeps the whole-board reading.** A stale tier-1/2 hand gates tier 3 until it is finished or
+withdrawn. That is the ruling's own words ("until no tier-1 or tier-2 cluster is left"), and the research-only
+reason NAMES each one, so the assistant can see which hands are stale.

@@ -600,3 +600,86 @@ def test_h9_a_close_whose_session_held_no_fitting_hand_is_no_hands():
     st, jobs = _other_owner_world(close_session="prod-7a", close_t="2026-11-12T09:00:00Z")
     mine, unplaced = D.closes_of(st["F22-X"][-1], jobs, st["F22-X"])
     assert mine == [] and unplaced == []
+
+
+# ------------------------------------------------------------------ H10 / H11 (CL-669, CL-670): the gates --waves prints
+def _gated(batch_keys, waves, *, tiers, held=(), building=(), alone=(), finished=(), gates=True):
+    kw = dict(tiers=tiers, alone=set(alone), building=set(building), gate={3: (1, 2)}) if gates else {}
+    return D.pick_next(_batch(batch_keys), waves, blocked={}, finished=set(finished),
+                       held={k: "S-X" for k in held}, known=set(tiers), **kw)
+
+
+def _assert_no_tier3_build_while_tier2_unfinished(pick):
+    assert pick.cluster != "T3-A" or pick.research_only, pick
+
+
+def test_h10_plant_the_ungated_pick_hands_tier_3_while_tier_2_is_held():
+    p = _gated(["T2-A", "T3-A"], [["T2-A"], ["T3-A"]], tiers={"T2-A": 2, "T3-A": 3}, held=["T2-A"], gates=False)
+    with pytest.raises(AssertionError):
+        _assert_no_tier3_build_while_tier2_unfinished(p)
+
+
+def test_h10_twin_tier_3_is_research_only_while_tier_2_is_unfinished_and_names_it():
+    p = _gated(["T2-A", "T3-A"], [["T2-A"], ["T3-A"]], tiers={"T2-A": 2, "T3-A": 3}, held=["T2-A"],
+               building=["T2-A"])
+    _assert_no_tier3_build_while_tier2_unfinished(p)
+    assert p.cluster == "T3-A" and p.research_only and "tier gate" in p.why and "T2-A" in p.why
+
+
+def test_h10_a_tier_2_outside_the_batch_still_gates_and_once_finished_tier_3_is_built():
+    tiers = {"T2-OUT": 2, "T3-A": 3}
+    p = _gated(["T3-A"], [["T2-OUT"], ["T3-A"]], tiers=tiers)
+    assert p.research_only and "T2-OUT" in p.why
+    p = _gated(["T3-A"], [["T3-A"]], tiers=tiers, finished=["T2-OUT"])      # done: no longer in the waves
+    assert p.cluster == "T3-A" and not p.research_only
+
+
+def test_h10_a_ready_tier_2_is_handed_before_any_tier_3_research():
+    p = _gated(["T3-A", "T2-B"], [["T2-B"], ["T3-A"]], tiers={"T2-B": 2, "T3-A": 3})
+    assert p.cluster == "T2-B" and not p.research_only
+
+
+def _assert_nothing_built_beside_a_building_alone(pick):
+    assert pick.cluster is None or pick.research_only, pick
+
+
+def test_h11_plant_the_ungated_pick_hands_a_build_while_alone_is_building():
+    p = _gated(["C-1"], [["AL-1"], ["C-1"]], tiers={"AL-1": 1, "C-1": 1}, held=["AL-1"], gates=False)
+    with pytest.raises(AssertionError):
+        _assert_nothing_built_beside_a_building_alone(p)
+
+
+def test_h11_twin_while_alone_builds_nothing_else_is_handed_for_build():
+    p = _gated(["C-1"], [["AL-1"], ["C-1"]], tiers={"AL-1": 1, "C-1": 1}, held=["AL-1"], building=["AL-1"],
+               alone=["AL-1"])
+    _assert_nothing_built_beside_a_building_alone(p)
+    assert p.cluster == "C-1" and "ALONE and building" in p.why
+
+
+def test_h11_alone_is_handed_at_its_turn_even_beside_builds_in_flight():
+    """Its claim waits on them; the drain above means no new claimant arrives, so the wait is bounded."""
+    tiers = {"AL-1": 1, "B-1": 1}
+    p = _gated(["AL-1"], [["B-1"], ["AL-1"]], tiers=tiers, held=["B-1"], building=["B-1"], alone=["AL-1"])
+    assert p.cluster == "AL-1" and not p.research_only
+
+
+def test_h11_once_alone_is_handed_back_builds_resume():
+    tiers = {"AL-1": 1, "C-1": 1}
+    p = _gated(["C-1"], [["AL-1"], ["C-1"]], tiers=tiers, held=["AL-1"], alone=["AL-1"])   # AL-1's close queued
+    assert p.cluster == "C-1" and not p.research_only
+
+
+def test_h10_h11_building_is_read_per_hand():
+    events = [{"event": "handed", "cluster": k, "session": s, "by": "t", "rows": [], "on": "2026-11-12"}
+              for k, s in (("Q-1", "A1"), ("B-1", "A2"))]
+    jobs = {"j": _job("Q1-J", "Q-1", "A1", CQ.QUEUED)}
+    assert D.building(AS.fold(events), jobs) == {"B-1"}
+
+
+def test_h10_h11_read_world_always_passes_the_gates(monkeypatch):
+    import inspect
+    src = inspect.getsource(D.read_world)
+    call = src[src.index("pick = pick_next("):]
+    call = call[:call.index("\n    out = ")]
+    for kw in ("tiers=", "alone=", "building=building(state, jobs)", "gate="):
+        assert kw in call, kw

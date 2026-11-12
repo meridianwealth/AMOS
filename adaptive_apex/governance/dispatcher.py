@@ -248,30 +248,44 @@ def closes_of(a, jobs: dict, hist: Sequence = ()) -> Tuple[list, list]:
     return mine, unplaced
 
 
+def hand_busy(a, hist, jobs: dict) -> Optional[str]:
+    """None when OPEN hand `a` has a close of its own QUEUED, RUNNING or CLOSED (handed back), else the words
+    saying why it is still the session's work. The one per-hand reading behind `freedom` and `building`."""
+    from adaptive_apex.governance import close_queue as CQ
+    mine, unplaced = closes_of(a, jobs, hist)
+    if any(j.state in CQ.ACTIVE for j in mine):
+        return None
+    last = max(mine, key=lambda j: j.submitted or "", default=None)
+    if last is not None and last.state == CQ.DONE and last.outcome in (CQ.CLOSED, CQ.ALREADY):
+        return None                      # closed; the board catches up at the close's own write
+    if last is not None and last.state == CQ.DONE:
+        return f" (its close came back {last.outcome}: the owner acts on it)"
+    if unplaced:
+        return (f" (no close submitted for this hand; {', '.join(j.id for j in unplaced)} "
+                "cannot be placed against it, CL-668)")
+    return " (no close submitted for this hand)"
+
+
+def building(state: dict, jobs: dict) -> set:
+    """CL-670: the clusters whose OPEN hand is still being built (`hand_busy` is not None), whoever holds it."""
+    return {k for k, hist in state.items()
+            if hist and hist[-1].state == "OPEN" and hand_busy(hist[-1], hist, jobs) is not None}
+
+
 def freedom(session: str, state: dict, jobs: dict) -> Tuple[bool, str]:
     """(free, why) for `session`. `state` is `assignments.fold`'s; `jobs` is
     `close_queue.fold`'s. A session is FREE when every OPEN hand it holds has
     its close submitted and not yet come back red: the queue event is what
     frees a session (the research's design, section 3). A close counts for a
     hand only by `closes_of` (CL-668), never by cluster key alone."""
-    from adaptive_apex.governance import close_queue as CQ
     busy = []
     for key, hist in sorted(state.items()):
         a = hist[-1] if hist else None
         if a is None or a.state != "OPEN" or a.session != session:
             continue
-        mine, unplaced = closes_of(a, jobs, hist)
-        live = next((j for j in mine if j.state in CQ.ACTIVE), None)
-        if live is not None:
-            continue
-        last = max(mine, key=lambda j: j.submitted or "", default=None)
-        if last is not None and last.state == CQ.DONE and last.outcome in (CQ.CLOSED, CQ.ALREADY):
-            continue                     # closed; the board catches up at the close's own write
-        busy.append(a.key + (f" (its close came back {last.outcome}: the owner acts on it)"
-                             if last is not None and last.state == CQ.DONE else
-                             f" (no close submitted for this hand; {', '.join(j.id for j in unplaced)} "
-                             "cannot be placed against it, CL-668)" if unplaced else
-                             " (no close submitted for this hand)"))
+        why = hand_busy(a, hist, jobs)
+        if why is not None:
+            busy.append(a.key + why)
     if busy:
         return False, f"{session} still holds {', '.join(busy)}"
     return True, f"{session} holds no open hand without a submitted close"
@@ -293,15 +307,31 @@ class Pick:
 
 def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
               blocked: Dict[str, List[str]], finished: Iterable[str],
-              held: Dict[str, str], known: Iterable[str]) -> Pick:
+              held: Dict[str, str], known: Iterable[str],
+              tiers: Optional[Dict[str, int]] = None, alone: Iterable[str] = (),
+              building: Iterable[str] = (), gate: Optional[Dict[int, Sequence[int]]] = None) -> Pick:
     """Pure. The first cluster of `batch` in build-wave order that is on the
     board, not finished, not OPEN to any session (`held`: key -> session) and
     READY. When no batch cluster is ready, the first ruling-blocked one is
     offered RESEARCH ONLY (stations 1-3, the research's section 3). Never a
-    cluster outside the batch. `waves` is `build_waves` as lists of keys."""
+    cluster outside the batch. `waves` is `build_waves` as lists of keys.
+
+    The two gates `--waves` prints (CL-669, CL-670; `research/R-CL667-dispatch-on-submit.md` H10, H11), applied
+    when `tiers` is given (`read_world` always gives it, pinned by a test):
+      * TIER GATE (Hussain 2026-10-06, `fold_clusters.TIER_GATE`): a cluster of a gated tier is not handed for
+        BUILD while any READY cluster (in `waves`) of a tier it waits on is unfinished, held or not; it is offered
+        research only, naming them. The gate gates builds only, as `build_waves` reads the ruling.
+      * ALONE, a wave to itself: while an `alone` cluster is `building` (its OPEN hand has no close of its own
+        submitted), nothing else is handed for build, only research. The alone cluster itself is handed when its
+        turn comes: its CLAIM (`fold_claims.decide`) waits on every active holder, and with no NEW hand made the
+        builds in flight finish and release, so the wait is bounded. Gating its hand on "nothing else building"
+        was refuted by the live board: 55 open hands, many stale, against 2 claims held (H11 amended)."""
     if batch is None:
         return Pick(None, why="no approved batch stands: the dispatcher hands nothing outside one")
     finished, known = set(finished), set(known)
+    alone, building = set(alone), set(building)
+    gate = {} if tiers is None else dict(gate if gate is not None else {3: (1, 2)})
+    tiers = tiers or {}
     rank = {k: (n, i) for n, w in enumerate(waves, 1) for i, k in enumerate(w)}
     skipped: List[Tuple[str, str]] = []
     ready: List[Tuple[Tuple[int, int], str]] = []
@@ -319,8 +349,18 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
             ready.append((rank[key], key))
         else:
             skipped.append((key, "not in the build waves (no open row)"))
-    if ready:
-        (wave, _), key = min(ready)
+    held_back: Dict[str, List[str]] = {}
+    alone_building = sorted(k for k in building if k in alone)
+    for (wave, _), key in sorted(ready):
+        waits = gate.get(tiers.get(key, 0), ())
+        before = sorted(k for k in rank if k not in finished and k != key and tiers.get(k) in waits)
+        if before:
+            held_back[key] = [f"the tier gate (Hussain 2026-10-06): tier {tiers.get(key)} waits on "
+                              f"{', '.join(before)} (tiers {'-'.join(str(t) for t in waits)}) unfinished"]
+            continue
+        if alone_building:
+            held_back[key] = [f"{', '.join(alone_building)} is ALONE and building: a wave to itself"]
+            continue
         return Pick(key, wave=wave, skipped=skipped,
                     why=f"the first approved cluster in build order (wave {wave})")
     if research:
@@ -328,6 +368,10 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
         return Pick(key, research_only=True, blocked_by=list(blocked[key]), skipped=skipped,
                     why=f"no approved cluster is ready; {RESEARCH_ONLY} by "
                         f"{', '.join(blocked[key])}")
+    if held_back:
+        key = min((rank[k], k) for k in held_back)[1]
+        return Pick(key, research_only=True, blocked_by=list(held_back[key]), skipped=skipped,
+                    why=f"no approved cluster may be built now; {RESEARCH_ONLY} by {held_back[key][0]}")
     return Pick(None, skipped=skipped, why=f"batch {batch.batch_id} has nothing left to hand")
 
 
@@ -476,7 +520,11 @@ def read_world(session: str, *, live=None, assign_root=None) -> Reading:
         waves = [[c.key for c in w] for w in B]
     held = {k: h[-1].session for k, h in state.items() if h and h[-1].state == "OPEN"}
     table = {c.key: c for c in fc.CLUSTERS}
-    pick = pick_next(batch, waves, blocked=blocked, finished=finished, held=held, known=table)
+    # CL-669 / CL-670: the tier gate and ALONE, which `--waves` prints, are ALWAYS given here
+    pick = pick_next(batch, waves, blocked=blocked, finished=finished, held=held, known=table,
+                     tiers={k: c.tier for k, c in table.items()},
+                     alone={k for k, c in table.items() if c.alone},
+                     building=building(state, jobs), gate=dict(getattr(fc, "TIER_GATE", {3: (1, 2)})))
     out = Reading(session, free, why, batch, pick, unread=unread)
     if pick.cluster:
         c = table[pick.cluster]
