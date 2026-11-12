@@ -167,7 +167,7 @@ def _submit_tool(monkeypatch, *, refuse, order="shipped"):
     monkeypatch.setattr(SB, "route_refusal", lambda *a, **k: None)
     monkeypatch.setattr(HC, "verify", lambda *a, **k: {})
     monkeypatch.setattr(HC, "head_commit", lambda: "abc1234def")
-    monkeypatch.setattr(AS, "current", lambda *a, **k: SimpleNamespace(session="A1", state="OPEN"))
+    monkeypatch.setattr(AS, "current", lambda *a, **k: SimpleNamespace(session="A1", state="OPEN", key="F1-DONE#1"))
     monkeypatch.setattr(AS, "load", lambda *a, **k: {})
     monkeypatch.setattr(tool, "ensure_runner", lambda live=None: True)
     monkeypatch.setattr(tool, "_live", lambda: REPO)
@@ -218,7 +218,7 @@ def test_h3_twin_a_session_with_unsubmitted_work_is_not_handed_and_the_hand_is_n
     _hand(board, "F9-OTHER", "A1")
     lines = _submit(board, "A1", {"j": _job("j", "F1-DONE", "A1", CQ.QUEUED)}, ["F2-NEXT"])
     assert [r["cluster"] for r in _handed(board)] == ["F1-DONE", "F9-OTHER"]
-    assert lines[-1].startswith("NEXT: no new cluster") and "F9-OTHER (no close submitted)" in lines[-1]
+    assert lines[-1].startswith("NEXT: no new cluster") and "F9-OTHER#1 (no close submitted" in lines[-1]
 
 
 def test_h3_plant_a_dispatch_that_skips_the_freedom_read_hands_it_anyway(board):
@@ -454,3 +454,149 @@ def test_the_assistants_verb_takes_the_same_lock():
     hand = src[src.index('if a.cmd == "hand"'):src.index('if a.bcmd == "show"')]
     assert "with D.hand_lock(live):" in hand
     assert hand.index("with D.hand_lock(live):") < hand.index("D.read_world(") < hand.index("D.dispatch(")
+
+
+# ------------------------------------------------------------------ H9 (CL-668) a close belongs to ONE hand
+def _rehanded(close_t="2026-11-11T20:11:30Z", hand=None, outcome=CQ.CLOSED, state=CQ.DONE, second_on="2026-11-12"):
+    """The live world of 2026-11-12: F160 handed to A10, closed, handed to A10 again; no close for the re-hand."""
+    events = [{"event": "handed", "cluster": "F160-X", "session": "A10", "by": "t", "rows": [], "on": "2026-11-11"},
+              {"event": "closed", "cluster": "F160-X", "by": "t", "on": "2026-11-12"},   # as live: written at the finish
+              {"event": "handed", "cluster": "F160-X", "session": "A10", "by": "t", "rows": [], "on": second_on}]
+    jobs = {"j": CQ.Job("F160-J62", "F160-X", "A10", None, close_t, state=state, outcome=outcome, hand=hand)}
+    return AS.fold(events), jobs
+
+
+def _cluster_key_freedom(session, state, jobs):
+    """The plant: CL-658's rule as it shipped, a close matched to a hand by CLUSTER KEY."""
+    busy = []
+    for key, hist in state.items():
+        a = hist[-1]
+        if a.state != "OPEN" or a.session != session:
+            continue
+        mine = [j for j in jobs.values() if j.cluster == key]
+        if any(j.state in CQ.ACTIVE for j in mine):
+            continue
+        last = max(mine, key=lambda j: j.submitted or "", default=None)
+        if last is not None and last.state == CQ.DONE and last.outcome in (CQ.CLOSED, CQ.ALREADY):
+            continue
+        busy.append(key)
+    return not busy, ", ".join(busy)
+
+
+def _assert_rehand_is_busy(freedom_fn):
+    state, jobs = _rehanded()
+    free, why = freedom_fn("A10", state, jobs)
+    assert not free and "F160-X" in why, why
+
+
+def test_h9_plant_the_cluster_key_match_reads_a_rehanded_cluster_free():
+    with pytest.raises(AssertionError):
+        _assert_rehand_is_busy(_cluster_key_freedom)
+
+
+def test_h9_twin_the_shipped_rule_reads_the_rehanded_cluster_busy_and_names_the_hand():
+    _assert_rehand_is_busy(D.freedom)
+    free, why = D.freedom("A10", *_rehanded())
+    assert "F160-X#2" in why
+
+
+@pytest.mark.parametrize("hand, state, outcome, free", [
+    ("F160-X#2", CQ.QUEUED, None, True),
+    ("F160-X#2", CQ.RUNNING, None, True),
+    ("F160-X#2", CQ.DONE, CQ.CLOSED, True),
+    ("F160-X#2", CQ.DONE, CQ.NOT_CLOSED, False),
+    ("F160-X#1", CQ.QUEUED, None, False),          # a close of the EARLIER hand never frees the later one
+    ("F160-X#1", CQ.DONE, CQ.CLOSED, False),
+])
+def test_h9_a_close_naming_a_hand_counts_for_that_hand_only(hand, state, outcome, free):
+    st, jobs = _rehanded(close_t="2026-11-12T13:00:00Z", hand=hand, state=state, outcome=outcome)
+    assert D.freedom("A10", st, jobs)[0] is free
+
+
+@pytest.mark.parametrize("close_t, free", [
+    ("2026-11-13T09:00:00Z", True),     # after the re-hand's date: placed on it
+    ("2026-11-11T20:11:30Z", False),    # before it: the earlier hand's
+])
+def test_h9_an_older_unnamed_close_is_placed_by_date(close_t, free):
+    assert D.freedom("A10", *_rehanded(close_t=close_t))[0] is free
+
+
+def test_h9_a_same_day_unnamed_close_on_a_rehand_cannot_be_placed_and_reads_busy():
+    st, jobs = _rehanded(close_t="2026-11-12T08:00:00Z")
+    free, why = D.freedom("A10", st, jobs)
+    assert not free and "F160-J62" in why and "cannot be placed" in why and "CL-668" in why
+
+
+def test_h9_a_same_day_unnamed_close_on_a_first_hand_is_its_own():
+    events = [{"event": "handed", "cluster": "F1-X", "session": "A1", "by": "t", "rows": [], "on": "2026-11-12"}]
+    jobs = {"j": _job("F1-J1", "F1-X", "A1", CQ.QUEUED, t="2026-11-12T10:00:00Z")}
+    assert D.freedom("A1", AS.fold(events), jobs)[0] is True
+
+
+def test_h9_an_older_rerun_is_placed_as_its_original():
+    st, jobs = _rehanded()
+    jobs["r"] = CQ.Job("F160-J70", "F160-X", "A10", None, "2026-11-12T09:00:00Z", state=CQ.QUEUED,
+                       rerun_of="F160-J62")
+    assert D.freedom("A10", st, jobs)[0] is False      # the re-run of #1's close does not free #2
+
+
+def test_h9_a_red_from_the_earlier_hand_is_no_red_back_on_the_rehand():
+    st, jobs = _rehanded(outcome=CQ.NOT_CLOSED)
+    events = [{"event": "handed", "cluster": "F160-X", "session": "A10", "by": "t", "rows": [], "on": "2026-11-11"},
+              {"event": "closed", "cluster": "F160-X", "by": "t", "on": "2026-11-11"},
+              {"event": "handed", "cluster": "F160-X", "session": "A10", "by": "t", "rows": [], "on": "2026-11-12"}]
+    assert D.red_back_lines(events, jobs, "A10") == []
+    jobs["j"].hand = "F160-X#2"
+    assert D.red_back_lines(events, jobs, "A10")
+
+
+def test_h9_submit_records_the_hand_and_a_rerun_carries_it(tmp_path):
+    p = tmp_path / "q.jsonl"
+    row = CQ.submit(p, cluster="F1-X", session="A1", owner="A1", state="OPEN", at_head="abc", t="2026-11-12T10:00:00Z",
+                    preflight=[], hand="F1-X#3")
+    assert row["hand"] == "F1-X#3"
+    CQ.write(p, {"event": "finished", "id": row["id"], "outcome": CQ.NOT_CLOSED, "t": "2026-11-12T11:00:00Z",
+                 "lines": ["BAD T 1 test failed"], "causes": [{"label": "PEER"}]})
+    job = CQ.fold(CQ.read(p))[row["id"]]
+    assert job.hand == "F1-X#3"
+    job.state = CQ.DONE
+    rr = CQ.rerun(p, job, head="def", t="2026-11-12T11:30:00Z")
+    assert rr["hand"] == "F1-X#3" and CQ.fold(CQ.read(p))[rr["id"]].hand == "F1-X#3"
+
+
+def test_h9_the_tool_submits_the_owners_current_hand(monkeypatch, capsys):
+    cmd, calls = _submit_tool(monkeypatch, refuse=False)
+    seen = {}
+    monkeypatch.setattr(AS, "current", lambda *a, **k: SimpleNamespace(session="A1", state="OPEN", key="F1-DONE#4"))
+    monkeypatch.setattr(CQ, "submit", lambda *a, **k: seen.update(k) or {"id": "F1-J1"})
+    assert cmd(SimpleNamespace(cluster="F1-DONE", session="A1", at=None)) == 0
+    assert seen["hand"] == "F1-DONE#4"
+
+
+def _other_owner_world(close_session="A2", close_t="2026-11-11T20:41:24Z"):
+    """The live F22 world: #6 held by prod-7a and closed 2026-11-11, #7 handed to A2 the same day."""
+    events = [{"event": "handed", "cluster": "F22-X", "session": "prod-7a", "by": "t", "rows": [], "on": "2026-11-03"},
+              {"event": "closed", "cluster": "F22-X", "by": "t", "on": "2026-11-11"},
+              {"event": "handed", "cluster": "F22-X", "session": "A2", "by": "t", "rows": [], "on": "2026-11-11"}]
+    jobs = {"j": CQ.Job("F22-J64", "F22-X", close_session, None, close_t, state=CQ.QUEUED)}
+    return AS.fold(events), jobs
+
+
+def test_h9_a_same_day_unnamed_close_is_placed_by_its_owner_when_only_one_hand_fits():
+    assert D.freedom("A2", *_other_owner_world()) == (True, "A2 holds no open hand without a submitted close")
+
+
+def test_h9_plant_the_date_only_rule_reads_a_working_session_busy():
+    """The pre-registered rule (b) before its amendment: a same-day unnamed close on a re-hand is never placed."""
+    st, jobs = _other_owner_world()
+    a = st["F22-X"][-1]
+    day = jobs["j"].submitted[:10]
+    date_only_free = day > a.handed_on or (day == a.handed_on and a.number == 1)
+    with pytest.raises(AssertionError):
+        assert date_only_free, "A2's queued close must free it"
+
+
+def test_h9_a_close_whose_session_held_no_fitting_hand_is_no_hands():
+    st, jobs = _other_owner_world(close_session="prod-7a", close_t="2026-11-12T09:00:00Z")
+    mine, unplaced = D.closes_of(st["F22-X"][-1], jobs, st["F22-X"])
+    assert mine == [] and unplaced == []

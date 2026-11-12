@@ -201,27 +201,77 @@ def withdraw_batch(path, *, batch_id: str, on: str, by: str, why: str,
 # is the session free
 # --------------------------------------------------------------------------
 
+def _window_end(h) -> Optional[str]:
+    if h.state == "CLOSED":
+        return h.closed_on
+    if h.state == "WITHDRAWN":
+        return (h.events[-1] if h.events else {}).get("on")
+    return None
+
+
+def closes_of(a, jobs: dict, hist: Sequence = ()) -> Tuple[list, list]:
+    """CL-668: (the closes that belong to board hand `a`, the closes the record cannot place against it).
+    `hist` is the cluster's assignments in board order (`assignments.fold`'s list); without it only `a` is known.
+
+    A cluster can be handed more than once, so matching a close by cluster key reads an earlier hand's close as a
+    later hand's (F160#1's CLOSED close freed F160#2 on 2026-11-12, and the first live hand followed). The rule:
+      * a close naming a hand (`Job.hand`, written at submit since CL-668) belongs to that hand only;
+      * a close naming none (written before; a re-run is placed as its original) belongs to the ONE hand of its
+        cluster held by its own SESSION whose window, hand date to close or withdrawal date, contains its submit
+        date. `close_queue.submit` refuses all but the owner, and the board writes a close when it FINISHES, so
+        the true hand is always among those. Two such hands cannot be told apart, because the board's hand rows
+        carry a date and no time (261 of 261 on 2026-11-12). That close is returned UNPLACED and counts for no
+        hand (fail-closed: the session reads busy, and says why). None: it is no hand's."""
+    mine, unplaced = [], []
+    hands = list(hist) or [a]
+    by_id = {j.id: j for j in jobs.values()}
+    for j in jobs.values():
+        if j.cluster != a.cluster:
+            continue
+        if j.hand:
+            if j.hand == a.key:
+                mine.append(j)
+            continue
+        src, seen = j, set()
+        while src.rerun_of and src.rerun_of in by_id and src.id not in seen and not src.hand:
+            seen.add(src.id)
+            src = by_id[src.rerun_of]
+        if src.hand:
+            if src.hand == a.key:
+                mine.append(j)
+            continue
+        day = (src.submitted or "")[:10]
+        fits = [h for h in hands if h.session == src.session and h.handed_on <= day
+                and (_window_end(h) is None or day <= _window_end(h))]
+        if a in fits:
+            (mine if len(fits) == 1 else unplaced).append(j)
+    return mine, unplaced
+
+
 def freedom(session: str, state: dict, jobs: dict) -> Tuple[bool, str]:
     """(free, why) for `session`. `state` is `assignments.fold`'s; `jobs` is
     `close_queue.fold`'s. A session is FREE when every OPEN hand it holds has
     its close submitted and not yet come back red: the queue event is what
-    frees a session (the research's design, section 3)."""
+    frees a session (the research's design, section 3). A close counts for a
+    hand only by `closes_of` (CL-668), never by cluster key alone."""
     from adaptive_apex.governance import close_queue as CQ
     busy = []
     for key, hist in sorted(state.items()):
         a = hist[-1] if hist else None
         if a is None or a.state != "OPEN" or a.session != session:
             continue
-        mine = [j for j in jobs.values() if j.cluster == key]
+        mine, unplaced = closes_of(a, jobs, hist)
         live = next((j for j in mine if j.state in CQ.ACTIVE), None)
         if live is not None:
             continue
         last = max(mine, key=lambda j: j.submitted or "", default=None)
         if last is not None and last.state == CQ.DONE and last.outcome in (CQ.CLOSED, CQ.ALREADY):
             continue                     # closed; the board catches up at the close's own write
-        busy.append(key + (f" (its close came back {last.outcome}: the owner acts on it)"
-                           if last is not None and last.state == CQ.DONE else
-                           " (no close submitted)"))
+        busy.append(a.key + (f" (its close came back {last.outcome}: the owner acts on it)"
+                             if last is not None and last.state == CQ.DONE else
+                             f" (no close submitted for this hand; {', '.join(j.id for j in unplaced)} "
+                             "cannot be placed against it, CL-668)" if unplaced else
+                             " (no close submitted for this hand)"))
     if busy:
         return False, f"{session} still holds {', '.join(busy)}"
     return True, f"{session} holds no open hand without a submitted close"
@@ -538,7 +588,8 @@ def red_back_lines(events: Iterable[dict], jobs: dict, session: Optional[str]) -
     mine = sorted(k for k, h in state.items() if h and h[-1].state == "OPEN" and h[-1].session == session)
     out = []
     for key in mine:
-        last = max((j for j in jobs.values() if j.cluster == key), key=lambda j: j.submitted or "", default=None)
+        own, _unplaced = closes_of(state[key][-1], jobs, state[key])   # CL-668: this hand's closes only
+        last = max(own, key=lambda j: j.submitted or "", default=None)
         if last is None or last.state != CQ.DONE or last.outcome in (CQ.CLOSED, CQ.ALREADY):
             continue
         others = [k for k in mine if k != key]

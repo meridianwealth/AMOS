@@ -140,6 +140,10 @@ class Job:
     rerun_of: Optional[str] = None
     noticed: bool = False
     causes: List[dict] = field(default_factory=list)
+    #: CL-668: the board hand this close closes (`cluster#number`, the owner's current assignment at submit; a
+    #: re-run carries its original's). None on a row written before CL-668: `dispatcher.closes_of` places those
+    #: by date, and refuses the one case a date cannot settle.
+    hand: Optional[str] = None
 
 
 def record_path(root=None) -> Path:
@@ -179,7 +183,8 @@ def fold(rows: Iterable[dict]) -> Dict[str, Job]:
         ev, jid = r.get("event"), r.get("id")
         if ev == "submitted":
             jobs[jid] = Job(id=jid, cluster=r["cluster"], session=r["session"],
-                            at_head=r.get("at_head"), submitted=r.get("t", ""), rerun_of=r.get("rerun_of"))
+                            at_head=r.get("at_head"), submitted=r.get("t", ""), rerun_of=r.get("rerun_of"),
+                            hand=r.get("hand"))
             continue
         j = jobs.get(jid)
         if j is None:
@@ -218,8 +223,8 @@ def preflight_failures(verdict: dict) -> List[str]:
 
 
 def submit(path, *, cluster: str, session: str, owner: Optional[str], state: Optional[str],
-           at_head: str, t: str, preflight: Iterable[str]) -> dict:
-    """Queue the owner's close, or refuse and write nothing."""
+           at_head: str, t: str, preflight: Iterable[str], hand: Optional[str] = None) -> dict:
+    """Queue the owner's close, or refuse and write nothing. `hand` (CL-668) is the board hand it closes."""
     from adaptive_apex.governance.locked_append import pair_lock
     if owner != session:
         raise QueueRefused(f"{cluster} is owned by {owner or 'nobody'}, not {session}: "
@@ -236,8 +241,10 @@ def submit(path, *, cluster: str, session: str, owner: Optional[str], state: Opt
         if cur is not None:
             raise QueueRefused(f"{cluster} is already {cur.state} as {cur.id}")
         jid = f"{cluster.split('-')[0]}-{t.replace(':', '').replace('-', '')}-{len(jobs) + 1}"
-        return write(path, {"event": "submitted", "id": jid, "cluster": cluster, "session": session,
-                            "at_head": at_head, "t": t})
+        row = {"event": "submitted", "id": jid, "cluster": cluster, "session": session, "at_head": at_head, "t": t}
+        if hand:
+            row["hand"] = hand
+        return write(path, row)
 
 
 _VERDICTS: Tuple[Tuple[str, str], ...] = ((r"^CLOSED ", CLOSED), (r"^NOT CLOSED", NOT_CLOSED),
@@ -349,8 +356,11 @@ def rerun(path, job: Job, *, head: str, t: str) -> dict:
         if not ok:
             raise QueueRefused(f"{job.id} is not re-run: {why}")
         jid = f"{job.cluster.split('-')[0]}-{t.replace(':', '').replace('-', '')}-{len(jobs) + 1}"
-        return write(path, {"event": "submitted", "id": jid, "cluster": job.cluster, "session": job.session,
-                            "at_head": head, "t": t, "rerun_of": job.id, "by": "runner (CL-611, addendum 1110)"})
+        row = {"event": "submitted", "id": jid, "cluster": job.cluster, "session": job.session,
+               "at_head": head, "t": t, "rerun_of": job.id, "by": "runner (CL-611, addendum 1110)"}
+        if job.hand:
+            row["hand"] = job.hand          # CL-668: a re-run closes the hand its original closed
+        return write(path, row)
 
 
 def report_lines(job: Job) -> List[str]:

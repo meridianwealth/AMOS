@@ -392,7 +392,8 @@ def cmd_submit(a) -> int:
     try:
         row = CQ.submit(live / CQ.RECORD_REL, cluster=a.cluster, session=a.session,
                         owner=cur.session if cur else None, state=cur.state if cur else None,
-                        at_head=a.at or head, t=_now(), preflight=CQ.preflight_failures(verdict))
+                        at_head=a.at or head, t=_now(), preflight=CQ.preflight_failures(verdict),
+                        hand=cur.key if cur else None)          # CL-668: the close names its hand
     except CQ.QueueRefused as e:
         print(f"REFUSED: {e}")
         return 1

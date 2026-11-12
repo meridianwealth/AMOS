@@ -190,3 +190,78 @@ withholds further hands while the red stands.
   every hand to be by the assistant would mis-attribute it. None was found by search: an equality or membership test on a row's
   `by` across `adaptive_apex/`, `tools/` and `scripts/`. The search returned only `scripts/mc_f70_data_acts.py`'s
   split records, which are another record. That absence is recorded here as a search, not a guarantee.
+
+## Dated addition, 2026-11-12 — CL-668: freedom read a re-handed cluster's earlier close as the new hand's
+
+**What happened.** A10 resubmitted F155 on amos-assistant's word. Its submit made the dispatcher's first live hand,
+F98-IN-PLACE-STORE-WRITES#6, while A10 held F160-LIVE-DISPATCHER#2 with no close submitted. amos-assistant released
+the hand. The cause is quoted from `freedom`: `mine = [j for j in jobs.values() if j.cluster == key]`. F160#1's close
+F160-20261111T201130Z-62 (CLOSED, 2026-11-11) was read as #2's. The defect is CL-658's rule, which this build reused
+unchanged, and so `tools/dispatch.py hand` carried it too. `red_back_lines` repeated it.
+
+**The drill step that was skipped:** 14, small N per cell. H3's worlds held one hand per cluster, so a re-handed
+cluster never occurred in them. Pre-registration H3 claimed "the ruled `freedom` reading" without testing the rule's
+own premise, that one cluster has one hand. That is the CL-358 lesson again: test the gate's own claimed invariant.
+
+**What the board can and cannot tell apart (measured on the live board, 2026-11-12).** All 261 of 261 `handed`
+rows carry a date (`on`) and no time. A close's `submitted` time cannot be ordered against a hand on the same day:
+"hand #1 closed in the morning and #2 was handed in the afternoon" reads the same as "#2 was handed in the morning
+and closed in the afternoon".
+
+### Pre-registration H9 (written before the fix, 2026-11-12T12:26Z)
+
+* **H9 a close belongs to ONE hand.** A queue row submitted from now on records the hand it closes (`hand`, the
+  board's `cluster#number`, the owner's current assignment at submit; a CL-611 re-run carries its original's).
+  `freedom` and `red_back_lines` count a close for a hand only when:
+  (a) it names that hand; or
+  (b) it names no hand (an older row) and its submit date is AFTER the hand's date; or it names no hand, is dated
+      the SAME day, and the hand is the cluster's FIRST (nothing earlier can own it). An older re-run is placed as
+      its original is.
+  A close dated the same day as a later hand, naming no hand, CANNOT BE PLACED: it counts for no hand, and freedom
+  says so. That is fail-closed: a session it touches reads busy and the assistant hands by the verb.
+* *Plant (RED):* the cluster-key match, run through the same assertion on the exact live world (a re-handed
+  cluster, an older CLOSED close, no new close) reads FREE. *Twin (GREEN):* the shipped rule reads NOT FREE and
+  names the hand.
+* Also asserted: a hand-named close of the right hand frees (QUEUED, RUNNING, CLOSED); one naming another hand of
+  the same cluster does not; a same-day unnamed close is placed on a first hand and refused on a re-hand; a red from
+  the earlier hand is no RED BACK on the re-hand; `submit` writes `hand` and a re-run carries it.
+* Live check after the build: the three OPEN hands that read closed today (F10, F152, F160) are re-read by the
+  shipped rule, and each reading is reported, not chosen.
+
+### H9 amended, 2026-11-12, after the pre-registered live check and before any further code
+
+The live check refuted the date-only rule's cost. Of 20 sessions holding an open hand, three moved from FREE to
+busy: A10 (right) and A2 and A5 (wrong). A2's F22#7 has a close QUEUED and A5's F133#2 has one RUNNING, but both
+closes are dated the same day as their re-hand, or are re-runs of one, so the date rule could not place them.
+Fail-closed made two working sessions false-busy.
+
+The record holds two more facts, and both are now used:
+1. `close_queue.submit` refuses anyone but the hand's owner, so a close's SESSION owned the hand it closes.
+2. A close is submitted while its hand is OPEN, so its date falls in that hand's window: from its hand date to its
+   close (or withdrawal) date. The board's close is written when the close FINISHES. F160#1 reads closed_on
+   2026-11-12 for a close submitted 2026-11-11.
+
+**Rule (b) is replaced:** an unnamed close (a re-run placed as its original) belongs to the ONE hand of its cluster
+that was held by its own session and whose window contains its submit date. Two such hands = unplaced
+(fail-closed). None = it is no hand's. Re-read on the live board: F22#7's three closes (#6 was prod-7a's) and
+F133#2's two (#1 was amos-assistant's) are placed, and F160#2's two are not (they fall in #1's window). The same
+assertions as H9 stand, with the same-day tie built as a real tie: one session, two windows sharing the day.
+
+### CL-668 measured on this tree (live board and queue, read-only, 2026-11-12)
+
+| Rule | Sessions with an open hand | Freedom moved against the cluster-key rule | Unplaced closes on the live board |
+|---|---|---|---|
+| cluster key (CL-658, the plant) | 20 | — | — |
+| date only (H9 as first pre-registered) | 20 | A10 (right), A2 and A5 (wrong: each has a live close) | F10#8: 2, F22#7: 3, F133#2: 2 |
+| session and window (H9 amended, shipped) | 20 | A10 only | none |
+
+Under the shipped rule, F160#2 holds no placed close: its two closes fall in F160#1's window, from 2026-11-11 to
+the board's close on 2026-11-12. So A10 reads busy until this cluster's own close is submitted, which is the
+reading that would have prevented the F98 hand.
+
+**Agreement (CL-668).** The code and the record now agree that a close belongs to one hand. The record supplies
+two facts the first draft ignored: the owner-only submit and the close written at the finish. The pre-registered
+rule disagreed with the live board on two sessions. Running it found that, and the amendment is dated before the
+code that implements it. **What the board still cannot tell apart:** two hands of one cluster held by ONE session
+whose windows share a day. Such a close is read UNPLACED and busy. None exists on the live board today, and every
+close submitted from now on names its hand, so the case cannot arise for new closes.
