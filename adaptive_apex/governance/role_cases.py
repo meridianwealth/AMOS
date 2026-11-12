@@ -427,14 +427,18 @@ def removed_texts(fix_commit: str, loci: Sequence[str], git: Git) -> Dict[str, L
 BLAME_CONTEXT = 5
 
 
-def _blame_lines(rev: str, path: str, lines: Sequence[int], git: Git) -> List[Tuple[str, str, int, str]]:
-    """(commit, path at that commit, line number there, text) per asked line, through moves and copies."""
+def _blame_lines(rev: str, path: str, lines: Sequence[int], git: Git,
+                 copies: bool = True) -> List[Tuple[str, str, int, str]]:
+    """(commit, path at that commit, line number there, text) per asked line. With `copies` (version 1) git's
+    copy detection (-C -C) follows a line across files; version 2 blames within the file's own lineage (-M)
+    and follows a cross-file MOVE explicitly (`_moved_from`), because -C cannot tell a move from a copy
+    (research/R-CL616-szz-challenges.md section 1)."""
     rc, body = git(["show", f"{rev}:{path}"])
     if rc != 0:
         return []
     size = len(body.splitlines())
     want = set(lines)
-    args = ["blame", "-w", "-M", "-C", "-C", "--line-porcelain"]
+    args = ["blame", "-w", "-M"] + (["-C", "-C"] if copies else []) + ["--line-porcelain"]
     for n in sorted(want):
         args += ["-L", f"{max(1, n - BLAME_CONTEXT)},{min(size, n + BLAME_CONTEXT)}"]
     rc, out = git(args + [rev, "--", path])
@@ -522,6 +526,124 @@ def _resolved(hunk, r):
     if r == ("ADD",):
         return "NEW_FILE" if hunk["old_path"] is None else None
     return r
+
+
+#: The method's version: 1 as built at dff0f91e; 2 adds lineage (L1), the refactoring rename (L2), evidence weight
+#: (L3) and meta-changes (L4) (research/R-CL616-szz-challenges.md section 3).
+ROBUST_VERSION = 2
+#: L3: an automatic attribution needs at least this many removed lines blamed on its one candidate. A priori:
+#: one line is the CL-245 shape (a path line, incidental to the mechanism); two is the smallest number that is
+#: not one. The cost, cases held, is reported on the real record.
+MIN_EVIDENCE_LINES = 2
+#: L1: a move is certified by at least this many consecutive lines removed from one other file in the same order.
+#: A priori: three lines is the smallest block that a one-line coincidence ("return y") cannot form on its own;
+#: it replaces a length floor that the simulation showed rejects every short fault line (C2 at 2026-11-12).
+MOVE_BLOCK = 3
+_IDENT = re.compile(r"\b[A-Za-z_]\w*\b")
+_KEYWORDS = frozenset("and as assert async await break class continue def del elif else except False finally for "
+                      "from global if import in is lambda None nonlocal not or pass raise return True try while "
+                      "with yield self".split())
+
+
+def _diff_sides(sha: str, git: Git):
+    """{path: (added [(new line, text)], removed [(old line, text)])} for one commit, in diff order."""
+    rc, out = git(["show", "-U0", "--no-color", "--format=", sha])
+    sides = {}
+    if rc != 0:
+        return sides
+    old_path = new_path = None
+    o = n = 0
+    for row in out.splitlines():
+        if row.startswith("--- "):
+            src = row[4:].strip()
+            old_path = None if src == "/dev/null" else (src[2:] if src.startswith("a/") else src)
+            continue
+        if row.startswith("+++ "):
+            dst = row[4:].strip()
+            new_path = None if dst == "/dev/null" else (dst[2:] if dst.startswith("b/") else dst)
+            continue
+        m = _HUNK2.match(row)
+        if m:
+            o, n = int(m.group(1)), int(m.group(3))
+            continue
+        if row.startswith("+") and new_path:
+            sides.setdefault(new_path, ([], []))[0].append((n, row[1:]))
+            n += 1
+        elif row.startswith("-") and old_path:
+            sides.setdefault(old_path, ([], []))[1].append((o, row[1:]))
+            o += 1
+    return sides
+
+
+def _moved_from(sha: str, path: str, line: int, git: Git) -> Optional[Tuple[str, int, str, str]]:
+    """L1: where commit `sha` brought line `line` of `path` in by MOVING it from another file in the same commit.
+    A move is certified by a BLOCK: the line and its neighbours (at least `MOVE_BLOCK` consecutive lines, in
+    normal form) were removed, in the same order, from exactly ONE other file of the commit. A copy (the source
+    keeps its lines) or a genuine write has no such block. Returns (old path, old line, old text, "MOVE")."""
+    sides = _diff_sides(sha, git)
+    added = sides.get(path, ([], []))[0]
+    idx = next((j for j, (num, _t) in enumerate(added) if num == line), None)
+    if idx is None:
+        return None
+    nf = [normal_form(t) for _n, t in added]
+    hits = []
+    for other, (_a, removed) in sides.items():
+        if other == path:
+            continue
+        rf = [normal_form(t) for _n, t in removed]
+        for q, key in enumerate(rf):
+            if key != nf[idx]:
+                continue
+            lo = 0
+            while idx - lo - 1 >= 0 and q - lo - 1 >= 0 and nf[idx - lo - 1] == rf[q - lo - 1]:
+                lo += 1
+            hi = 0
+            while idx + hi + 1 < len(nf) and q + hi + 1 < len(rf) and nf[idx + hi + 1] == rf[q + hi + 1]:
+                hi += 1
+            if lo + hi + 1 >= MOVE_BLOCK:
+                hits.append((other, removed[q][0], removed[q][1], "MOVE"))
+    return hits[0] if len(hits) == 1 else None
+
+
+def renamed_pair(sha: str, prev, path: str, new: str, git: Git) -> bool:
+    """L2: `new` replaced `prev`'s line by a consistent RENAME of identifiers (a refactoring, RA-SZZ): the same
+    tokens apart from identifiers, each old name mapped to one new name, and every renamed old name GONE from the
+    file after the commit while its new name was ABSENT before. A wrong-variable bug (`x` -> an existing `w`)
+    fails the second test, because `w` already existed."""
+    old = prev[2]
+    so, sn = _IDENT.sub("@", old.strip()), _IDENT.sub("@", new.strip())
+    if re.sub(r"\s+", "", so) != re.sub(r"\s+", "", sn):
+        return False
+    to, tn = _IDENT.findall(old), _IDENT.findall(new)
+    if len(to) != len(tn):
+        return False
+    pairs = {}
+    for a, b in zip(to, tn):
+        if a in _KEYWORDS or b in _KEYWORDS:
+            if a != b:
+                return False
+            continue
+        if pairs.setdefault(a, b) != b:
+            return False
+    renamed = {a: b for a, b in pairs.items() if a != b}
+    if not renamed:
+        return False
+    rc1, before = git(["show", f"{sha}^:{prev[0]}"])
+    rc2, after = git(["show", f"{sha}:{path}"])
+    if rc1 or rc2:
+        return False
+
+    def word(w, t):
+        return re.search(rf"\b{re.escape(w)}\b", t) is not None
+    return all(not word(a, after) and not word(b, before) for a, b in renamed.items())
+
+
+def _is_merge(sha: str, git: Git, cache: dict) -> bool:
+    key = ("parents", sha)
+    if key not in cache:
+        rc, out = git(["rev-list", "--parents", "-n", "1", sha])
+        cache[key] = rc == 0 and len(out.split()) > 2
+    return cache[key]
 
 
 @dataclass(frozen=True)
@@ -616,12 +738,14 @@ def defers(msg: str, cl: str) -> bool:
 
 
 def szz_robust(cl: str, fix_commit: str, loci: Sequence[str], git: Git, *, logged_at: Optional[str] = None,
-               row_text: str = "", parent: Optional[str] = None, where: Sequence[str] = ()) -> RobustCase:
+               row_text: str = "", parent: Optional[str] = None, where: Sequence[str] = (),
+               version: int = None) -> RobustCase:
     """The robust SZZ reading of one fixed fault (research/R-CL616-robust-szz.md section 6). Each removed line is
     blamed through moves; a commit that only re-touched it cosmetically, that came after the fault was logged, or
     that names the fault as deferred, is walked past to the line it replaced; a commit that WROTE the line and is
     excluded leaves the line with no author. A bulk commit is flagged and kept. An attribution is made only when
     the one remaining candidate (or a candidate the fault row names) added every removed line blamed on it."""
+    version = ROBUST_VERSION if version is None else version
     if parent is None:
         rc, out = git(["rev-parse", fix_commit + "^"])
         parent = out.strip() if rc == 0 else ""
@@ -639,14 +763,19 @@ def szz_robust(cl: str, fix_commit: str, loci: Sequence[str], git: Git, *, logge
     excluded: Dict[str, str] = {}
     walked = 0
     for path, rows in sorted(removed.items()):
-        for sha, opath, oline, text in _blame_lines(parent, path, [n for n, _ in rows], git):
+        v2 = version >= 2
+        for sha, opath, oline, text in _blame_lines(parent, path, [n for n, _ in rows], git, copies=not v2):
             depth, final, src_text = 0, sha, text
             while depth < WALK_DEPTH:
                 meta = _meta(final, git, cache)
                 reason = ("LATE" if _after(meta["date"], logged_at) else
                           "DEFERRED" if defers(meta["msg"], cl) else None)
                 prev = _replaced_line(final, opath, oline, git)
-                cosmetic = prev is not None and cosmetic_pair(prev[2], src_text)
+                if v2 and prev is None:
+                    prev = _moved_from(final, opath, oline, git)          # L1: a move keeps its author
+                cosmetic = prev is not None and (cosmetic_pair(prev[2], src_text) or
+                                                 (v2 and len(prev) > 3 and prev[3] == "MOVE") or
+                                                 (v2 and renamed_pair(final, prev, opath, src_text, git)))
                 if not (reason or cosmetic):
                     break
                 if reason:
@@ -654,7 +783,7 @@ def szz_robust(cl: str, fix_commit: str, loci: Sequence[str], git: Git, *, logge
                 if prev is None:
                     final = None
                     break
-                back = _blame_lines(final + "^", prev[0], [prev[1]], git)
+                back = _blame_lines(final + "^", prev[0], [prev[1]], git, copies=not v2)
                 if not back:
                     final = None
                     break
@@ -683,6 +812,12 @@ def szz_robust(cl: str, fix_commit: str, loci: Sequence[str], git: Git, *, logge
     if top["bulk"]:
         return RobustCase(**base, status="BULK_BLOCKED",
                           why=f"the top candidate changed {top['files']} files (> {BULK_FILES}): a person reads it")
+    if version >= 2 and _is_merge(top["sha"], git, cache):
+        return RobustCase(**base, status="HAND_CHECK",
+                          why="the top candidate is a merge: a meta-change (MA-SZZ), never named automatically")
+    if len(cands) == 1 and version >= 2 and top["lines"] < MIN_EVIDENCE_LINES:
+        return RobustCase(**base, status="HAND_CHECK",
+                          why=f"{top['lines']} removed line(s) of evidence, fewer than {MIN_EVIDENCE_LINES}")
     if len(cands) == 1:
         if top["line_match"]:
             return RobustCase(**base, status="SINGLE", attributed=top["sha"],

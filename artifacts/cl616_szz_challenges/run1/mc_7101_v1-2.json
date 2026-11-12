@@ -1,0 +1,776 @@
+{
+ "R24": {
+  "red": [
+   "any automatic attribution that names a commit other than the planted truth, or names one where the truth is NONE (K1), on any challenge but C7"
+  ],
+  "green": [
+   "the planted introducer named, or HELD / BULK_BLOCKED / NO_REMOVAL where the data cannot tell"
+  ]
+ },
+ "seed": 7101,
+ "per": 8,
+ "cases": 248,
+ "versions": {
+  "1": {
+   "by_kind": {
+    "C14": {
+     "n": 8,
+     "auto": 8,
+     "correct": 8,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C21": {
+     "n": 16,
+     "auto": 16,
+     "correct": 16,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 16,
+     "statuses": {
+      "SINGLE": 16
+     }
+    },
+    "C12": {
+     "n": 8,
+     "auto": 0,
+     "correct": 0,
+     "wrong": 0,
+     "held": 8,
+     "truth_n": 0,
+     "statuses": {
+      "NO_REMOVAL": 8
+     }
+    },
+    "C17": {
+     "n": 8,
+     "auto": 0,
+     "correct": 0,
+     "wrong": 0,
+     "held": 8,
+     "truth_n": 0,
+     "statuses": {
+      "HAND_CHECK": 8
+     }
+    },
+    "C5+C2": {
+     "n": 8,
+     "auto": 8,
+     "correct": 8,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C20": {
+     "n": 8,
+     "auto": 8,
+     "correct": 8,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C15": {
+     "n": 8,
+     "auto": 8,
+     "correct": 8,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C3": {
+     "n": 8,
+     "auto": 8,
+     "correct": 8,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C2+C11": {
+     "n": 8,
+     "auto": 0,
+     "correct": 0,
+     "wrong": 0,
+     "held": 8,
+     "truth_n": 8,
+     "statuses": {
+      "HAND_CHECK": 8
+     }
+    },
+    "C2": {
+     "n": 8,
+     "auto": 8,
+     "correct": 8,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C3+C11+C14": {
+     "n": 8,
+     "auto": 0,
+     "correct": 0,
+     "wrong": 0,
+     "held": 8,
+     "truth_n": 0,
+     "statuses": {
+      "NONE": 8
+     }
+    },
+    "C13": {
+     "n": 8,
+     "auto": 8,
+     "correct": 0,
+     "wrong": 8,
+     "held": 0,
+     "truth_n": 0,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C6+C5": {
+     "n": 8,
+     "auto": 8,
+     "correct": 0,
+     "wrong": 8,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C8": {
+     "n": 8,
+     "auto": 0,
+     "correct": 0,
+     "wrong": 0,
+     "held": 8,
+     "truth_n": 0,
+     "statuses": {
+      "HAND_CHECK": 8
+     }
+    },
+    "C4": {
+     "n": 8,
+     "auto": 8,
+     "correct": 8,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C6W": {
+     "n": 8,
+     "auto": 8,
+     "correct": 8,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C16": {
+     "n": 8,
+     "auto": 8,
+     "correct": 8,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C19": {
+     "n": 8,
+     "auto": 0,
+     "correct": 0,
+     "wrong": 0,
+     "held": 8,
+     "truth_n": 0,
+     "statuses": {
+      "NO_REMOVAL": 8
+     }
+    },
+    "C9+C11": {
+     "n": 8,
+     "auto": 0,
+     "correct": 0,
+     "wrong": 0,
+     "held": 8,
+     "truth_n": 8,
+     "statuses": {
+      "BULK_BLOCKED": 8
+     }
+    },
+    "C18": {
+     "n": 8,
+     "auto": 8,
+     "correct": 8,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C4+C5": {
+     "n": 8,
+     "auto": 8,
+     "correct": 8,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C7": {
+     "n": 8,
+     "auto": 0,
+     "correct": 0,
+     "wrong": 0,
+     "held": 8,
+     "truth_n": 8,
+     "statuses": {
+      "HAND_CHECK": 8
+     }
+    },
+    "C5": {
+     "n": 8,
+     "auto": 8,
+     "correct": 8,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C11": {
+     "n": 8,
+     "auto": 0,
+     "correct": 0,
+     "wrong": 0,
+     "held": 8,
+     "truth_n": 8,
+     "statuses": {
+      "HAND_CHECK": 8
+     }
+    },
+    "C16+C11": {
+     "n": 8,
+     "auto": 0,
+     "correct": 0,
+     "wrong": 0,
+     "held": 8,
+     "truth_n": 8,
+     "statuses": {
+      "HAND_CHECK": 8
+     }
+    },
+    "C1": {
+     "n": 8,
+     "auto": 8,
+     "correct": 8,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C6": {
+     "n": 8,
+     "auto": 8,
+     "correct": 0,
+     "wrong": 8,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C10": {
+     "n": 8,
+     "auto": 8,
+     "correct": 8,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C9": {
+     "n": 8,
+     "auto": 0,
+     "correct": 0,
+     "wrong": 0,
+     "held": 8,
+     "truth_n": 8,
+     "statuses": {
+      "BULK_BLOCKED": 8
+     }
+    },
+    "C10+C2": {
+     "n": 8,
+     "auto": 8,
+     "correct": 8,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    }
+   },
+   "clauses": {
+    "K1": {
+     "holds": false,
+     "wrong_by_kind": {
+      "C13": 8,
+      "C6+C5": 8,
+      "C6": 8
+     },
+     "C7_residual": {
+      "C7": {
+       "n": 8,
+       "auto": 0,
+       "correct": 0,
+       "wrong": 0,
+       "held": 8,
+       "truth_n": 8,
+       "statuses": {
+        "HAND_CHECK": 8
+       }
+      }
+     }
+    },
+    "K2": {
+     "holds": false,
+     "correct": 136,
+     "auto": 160,
+     "lower": 0.7865
+    },
+    "K3": {
+     "holds": true,
+     "C1": "8/8"
+    }
+   }
+  },
+  "2": {
+   "by_kind": {
+    "C14": {
+     "n": 8,
+     "auto": 0,
+     "correct": 0,
+     "wrong": 0,
+     "held": 8,
+     "truth_n": 8,
+     "statuses": {
+      "HAND_CHECK": 8
+     }
+    },
+    "C21": {
+     "n": 16,
+     "auto": 16,
+     "correct": 16,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 16,
+     "statuses": {
+      "SINGLE": 16
+     }
+    },
+    "C12": {
+     "n": 8,
+     "auto": 0,
+     "correct": 0,
+     "wrong": 0,
+     "held": 8,
+     "truth_n": 0,
+     "statuses": {
+      "NO_REMOVAL": 8
+     }
+    },
+    "C17": {
+     "n": 8,
+     "auto": 0,
+     "correct": 0,
+     "wrong": 0,
+     "held": 8,
+     "truth_n": 0,
+     "statuses": {
+      "HAND_CHECK": 8
+     }
+    },
+    "C5+C2": {
+     "n": 8,
+     "auto": 8,
+     "correct": 0,
+     "wrong": 8,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C20": {
+     "n": 8,
+     "auto": 8,
+     "correct": 8,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C15": {
+     "n": 8,
+     "auto": 8,
+     "correct": 8,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C3": {
+     "n": 8,
+     "auto": 8,
+     "correct": 8,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C2+C11": {
+     "n": 8,
+     "auto": 0,
+     "correct": 0,
+     "wrong": 0,
+     "held": 8,
+     "truth_n": 8,
+     "statuses": {
+      "HAND_CHECK": 8
+     }
+    },
+    "C2": {
+     "n": 8,
+     "auto": 8,
+     "correct": 0,
+     "wrong": 8,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C3+C11+C14": {
+     "n": 8,
+     "auto": 0,
+     "correct": 0,
+     "wrong": 0,
+     "held": 8,
+     "truth_n": 0,
+     "statuses": {
+      "NONE": 8
+     }
+    },
+    "C13": {
+     "n": 8,
+     "auto": 0,
+     "correct": 0,
+     "wrong": 0,
+     "held": 8,
+     "truth_n": 0,
+     "statuses": {
+      "HAND_CHECK": 8
+     }
+    },
+    "C6+C5": {
+     "n": 8,
+     "auto": 8,
+     "correct": 8,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C8": {
+     "n": 8,
+     "auto": 0,
+     "correct": 0,
+     "wrong": 0,
+     "held": 8,
+     "truth_n": 0,
+     "statuses": {
+      "HAND_CHECK": 8
+     }
+    },
+    "C4": {
+     "n": 8,
+     "auto": 8,
+     "correct": 8,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C6W": {
+     "n": 8,
+     "auto": 8,
+     "correct": 8,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C16": {
+     "n": 8,
+     "auto": 8,
+     "correct": 8,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C19": {
+     "n": 8,
+     "auto": 0,
+     "correct": 0,
+     "wrong": 0,
+     "held": 8,
+     "truth_n": 0,
+     "statuses": {
+      "NO_REMOVAL": 8
+     }
+    },
+    "C9+C11": {
+     "n": 8,
+     "auto": 0,
+     "correct": 0,
+     "wrong": 0,
+     "held": 8,
+     "truth_n": 8,
+     "statuses": {
+      "BULK_BLOCKED": 8
+     }
+    },
+    "C18": {
+     "n": 8,
+     "auto": 8,
+     "correct": 8,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C4+C5": {
+     "n": 8,
+     "auto": 8,
+     "correct": 8,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C7": {
+     "n": 8,
+     "auto": 0,
+     "correct": 0,
+     "wrong": 0,
+     "held": 8,
+     "truth_n": 8,
+     "statuses": {
+      "HAND_CHECK": 8
+     }
+    },
+    "C5": {
+     "n": 8,
+     "auto": 8,
+     "correct": 8,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C11": {
+     "n": 8,
+     "auto": 0,
+     "correct": 0,
+     "wrong": 0,
+     "held": 8,
+     "truth_n": 8,
+     "statuses": {
+      "HAND_CHECK": 8
+     }
+    },
+    "C16+C11": {
+     "n": 8,
+     "auto": 0,
+     "correct": 0,
+     "wrong": 0,
+     "held": 8,
+     "truth_n": 8,
+     "statuses": {
+      "HAND_CHECK": 8
+     }
+    },
+    "C1": {
+     "n": 8,
+     "auto": 8,
+     "correct": 8,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C6": {
+     "n": 8,
+     "auto": 8,
+     "correct": 8,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C10": {
+     "n": 8,
+     "auto": 8,
+     "correct": 8,
+     "wrong": 0,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    },
+    "C9": {
+     "n": 8,
+     "auto": 0,
+     "correct": 0,
+     "wrong": 0,
+     "held": 8,
+     "truth_n": 8,
+     "statuses": {
+      "BULK_BLOCKED": 8
+     }
+    },
+    "C10+C2": {
+     "n": 8,
+     "auto": 8,
+     "correct": 0,
+     "wrong": 8,
+     "held": 0,
+     "truth_n": 8,
+     "statuses": {
+      "SINGLE": 8
+     }
+    }
+   },
+   "clauses": {
+    "K1": {
+     "holds": false,
+     "wrong_by_kind": {
+      "C5+C2": 8,
+      "C2": 8,
+      "C10+C2": 8
+     },
+     "C7_residual": {
+      "C7": {
+       "n": 8,
+       "auto": 0,
+       "correct": 0,
+       "wrong": 0,
+       "held": 8,
+       "truth_n": 8,
+       "statuses": {
+        "HAND_CHECK": 8
+       }
+      }
+     }
+    },
+    "K2": {
+     "holds": false,
+     "correct": 120,
+     "auto": 144,
+     "lower": 0.764
+    },
+    "K3": {
+     "holds": true,
+     "C1": "8/8"
+    },
+    "K4": {
+     "holds": false,
+     "lost": {
+      "C14": [
+       8,
+       0
+      ],
+      "C5+C2": [
+       8,
+       0
+      ],
+      "C2": [
+       8,
+       0
+      ],
+      "C10+C2": [
+       8,
+       0
+      ]
+     }
+    },
+    "K5": {
+     "holds": false,
+     "wrong_prev": 24,
+     "wrong_now": 24,
+     "over_se": 0.0
+    }
+   }
+  }
+ }
+}

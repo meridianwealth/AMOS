@@ -115,3 +115,55 @@ version of the method (v1 as shipped at dff0f91e, then v2 and every later fix) i
    answer, and the reviewer set's size is reported against the 30 it needs.
 3. **The planted challenges are only what we thought of.** That is stated as the simulation's limit. Real
    failures found later become new challenges in this set, never one-off patches.
+
+## 6. Results (written after the gate's runs)
+
+**Run 1** (`artifacts/cl616_szz_challenges/run1/`, seed 7101, versions 1 and 2 as first written).
+- Version 1 was WRONG on 24 cases: C6 (it named the rename), C6+C5, and C13 (it named the author of the
+  incidental line). It also held every LATE re-touch.
+- Version 2 fixed those, and broke the move. L1's 12-character floor rejected every short fault line, so C2,
+  C5+C2 and C10+C2 named the moving commit (24 WRONG).
+- One planter bug was also found. The late re-touch replaced every " + i", including the setup line; it was
+  corrected to the fault line alone.
+
+**The fix, re-run on the WHOLE set.** L1 now certifies a move by a BLOCK of at least `MOVE_BLOCK` (3)
+consecutive lines removed, in the same order, from exactly one other file in the same commit, with no length
+floor.
+
+**Run 2** (`mc_7101_v1-2.json` and `mc_7102_v1-2.json`). Every clause HOLDS for version 2 on both seeds:
+- **K1:** zero wrong automatic attributions on all 22 single challenges (C6W included) and all 8 combinations.
+- **K2:** 168 of 168, Wilson lower bound 0.978.
+- **K3:** C1 8 of 8.
+- **K4:** no regression beyond pre-registered abstentions.
+- **K5:** version 1's 24 wrong cases fall to 0.
+
+C6W, the wrong-variable bug that looks like a rename, was added in the build as L2's own break test, and it
+holds. CL-245's shape (C3+C11+C14) is held.
+
+**C7, the stated residual risk.** The planted semantic rewrite touched one of the two fault lines, so the case
+was held: there are two candidates. A rewrite of EVERY fault line would be attributed to the rewriter. By
+text alone it is indistinguishable from C1.
+
+Its exposure on the real record has an upper bound: 26 of the 29 automatically admitted introducing commits
+also removed lines somewhere. That bound is too crude to be reassuring. **The spot-check remains the guard for
+C7, and nothing else is.**
+
+**The real cases, version 2** (`artifacts/cl616_robust_szz/reviewer_cases_v2_2026-11-12.json`):
+- Readings: 34 SINGLE, 27 HAND_CHECK, 23 BULK_BLOCKED, 8 NO_REMOVAL, 1 NONE.
+- ADMITTED 34: 29 automatic, and 5 where the prior hand-check named the robust top candidate.
+- HELD 50, and OUT 9.
+- 27 distinct introducing commits.
+- Seven cases moved from ADMITTED to HELD, mostly under L3 (one line of evidence): CL-245, CL-439, CL-504,
+  CL-526, CL-542, CL-549, CL-563. CL-542 HELD in the second spot-check, so L3 holds some true cases. That is
+  the pre-registered price of the safe answer.
+- CL-245 reads HAND_CHECK: one removed line, which is fewer than 2.
+
+**The fresh spot-check, seed 71612 as pre-registered:** CL-436 (7372335b, hand agrees), CL-461 (724987ff, hand
+agrees), CL-455 (4ad53b4c), CL-594 (6ce09c41), CL-613 (6ce4028c), CL-445 (b8d2ac5b), CL-465 (6c3e754c),
+CL-583 (650adf9e, hand agrees). CL-436 and CL-583 also sat in the second spot-check, and held there. The draw
+is kept as pre-registered.
+
+**Limits.**
+- The challenges are the ones we thought of.
+- 27 introducing commits are fewer than the 30 the history replay used; the 50 HELD cases can add to them only
+  through new hand-checks.

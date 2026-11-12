@@ -193,7 +193,7 @@ def simulate(seed: int, per_kind: int):
         robust_cache = {}
 
         def robust(c):
-            r = RC.szz_robust(c["cl"], c["fix"], c["loci"], w.git, logged_at=c["logged_at"], row_text=c["row_text"])
+            r = RC.szz_robust(c["cl"], c["fix"], c["loci"], w.git, logged_at=c["logged_at"], row_text=c["row_text"], version=1)
             robust_cache[c["cl"]] = r
             return r.attributed
 
@@ -220,7 +220,7 @@ def _pooled(s, kinds):
     return corr, auto
 
 
-def real(per_case_out=None):
+def real(per_case_out=None, version=1):
     """Both methods over the reviewer's real cases, against the hand-checks and the spot-check."""
     rec = json.loads((REPO / "artifacts" / "cl616_role_replays" / "reviewer_szz_cases_2026-11-11.json")
                      .read_text(encoding="utf-8"))
@@ -251,7 +251,7 @@ def real(per_case_out=None):
         loci = [f for f in files.split() if f.endswith(".py") and not f.startswith("tests/")
                 and f not in RC.BOOKKEEPING]
         rb = RC.szz_robust(c["cl"], c["fix_commit"], loci, git, logged_at=logged, row_text=rows.get(c["cl"], ""),
-                           where=wheres.get(c["cl"], ()))
+                           where=wheres.get(c["cl"], ()), version=version)
         hand = rec["hand_checks"].get(c["cl"])
         out.append({"cl": c["cl"], "fix_commit": c["fix_commit"], "logged_at": logged, "as_built": c["status"],
                     "as_built_top": (c["candidates"][0][0] if c["candidates"] else None),

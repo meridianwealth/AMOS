@@ -37,7 +37,7 @@ def world():
 
 
 def _robust(w, c):
-    return RC.szz_robust(c["cl"], c["fix"], c["loci"], w.git, logged_at=c["logged_at"], row_text=c["row_text"])
+    return RC.szz_robust(c["cl"], c["fix"], c["loci"], w.git, logged_at=c["logged_at"], row_text=c["row_text"], version=1)
 
 
 def _as_built(w, c):
@@ -151,9 +151,9 @@ def test_the_gate_holds_on_a_small_world():
 def test_amendment_a2_a_fix_removing_nothing_in_the_named_module_abstains(world):
     g, w, c = world
     x = c["CLEAN"]
-    off = RC.szz_robust(x["cl"], x["fix"], x["loci"], w.git, logged_at=x["logged_at"], where=("elsewhere.py",))
+    off = RC.szz_robust(x["cl"], x["fix"], x["loci"], w.git, logged_at=x["logged_at"], where=("elsewhere.py",), version=1)
     assert off.status == "NO_REMOVAL" and "the row names" in off.why
-    on = RC.szz_robust(x["cl"], x["fix"], x["loci"], w.git, logged_at=x["logged_at"], where=tuple(x["loci"]))
+    on = RC.szz_robust(x["cl"], x["fix"], x["loci"], w.git, logged_at=x["logged_at"], where=tuple(x["loci"]), version=1)
     assert on.attributed == x["truth"]
 
 

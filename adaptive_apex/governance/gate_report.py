@@ -1137,6 +1137,11 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # F149 SZZ challenge set (2026-11-12, A1, CL-616): the conflict resolution written into the planted repository
+    'scripts/mc_cl616_szz_challenges.py': {
+        '(w.root / f).write_text(B(fault), encoding="utf-8", newline="\\n")':
+            "the gate's planted git repository (a merge's conflict resolution), under its own tempfile.mkdtemp root that main removes in its finally; never a live store, never under artifacts/ (the records go through write_record)",
+    },
     # F149 robust SZZ (2026-11-12, A1, CL-616): the gate's planted repository
     'scripts/mc_cl616_robust_szz.py': {
         'fp.write_text(body, encoding="utf-8", newline="\\n")':
