@@ -1134,7 +1134,7 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "3074e6bcbac19c6f1e99e615cced54b4b104495f"~~   # its pin, struck 2026-11-12 by the F140 / CL-677 + CL-678 fold below
 #: ~~UNFOLDED_CL_BASELINE = 79   # 2026-11-12 by the F140 / CL-677 + CL-678 fold (A10, ledger addendum of this date; left since the pin: CL-677, CL-678; arrived: CL-679) MEASURED with tools/ratchet_pin.py at vault dbd4611~~   # struck 2026-11-12 by the F58 / CL-636 + CL-637 fold below
 #: ~~UNFOLDED_CL_VAULT = "dbd4611034c684227be8fe917d1eb24ce7fc32d2"~~   # its pin, struck 2026-11-12 by the F58 / CL-636 + CL-637 fold below
-UNFOLDED_CL_BASELINE = 77   # 2026-11-12 by the F58 / CL-636 + CL-637 fold (A4, ledger addendum 1175; CL-636 and CL-637 left since the pin; nothing arrived) MEASURED with tools/ratchet_pin.py at vault dbd4611
+UNFOLDED_CL_BASELINE = 77   # 2026-11-12 by the F58 / CL-636 + CL-637 fold (A4, ledger addendum ~~1175~~ 1176 (1175 is A10's F140); CL-636 and CL-637 left since the pin; nothing arrived) MEASURED with tools/ratchet_pin.py at vault dbd4611
 UNFOLDED_CL_VAULT = "dbd4611034c684227be8fe917d1eb24ce7fc32d2"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -1671,8 +1671,8 @@ FOLDED_CL_IDS = frozenset({
     "675",    # FOLDED_DONE (no register row) - submit pins the working-line tip (F140, addendum 1171)
     "677",    # FOLDED_DONE (no register row) - the close runs the tests that scan a changed file's folder (F140)
     "678",    # FOLDED_DONE (no register row) - a fault's class may not land before its vault row (F140)
-    "636",    # FOLDED_DONE (no register row) - a live store born after the act is ignored at birth or by the next night (F58, addendum 1175)
-    "637",    # FOLDED_DONE (no register row) - the .gitignore splice keeps every byte outside its block on a CRLF copy (F58, addendum 1175)
+    "636",    # FOLDED_DONE (no register row) - a live store born after the act is ignored at birth or by the next night (F58, addendum ~~1175~~ 1176 (1175 is A10's F140))
+    "637",    # FOLDED_DONE (no register row) - the .gitignore splice keeps every byte outside its block on a CRLF copy (F58, addendum ~~1175~~ 1176 (1175 is A10's F140))
     "663",    # FOLDED_DONE (no register row) - forward paper carries the judged params; consumed inputs recorded (F125, addendum 1173)
     "603",    # FOLDED_DONE (no register row) - citation containment is lexical, so a junctioned artifacts/ file resolves (F146, addendum 1111)
     "594",    # FOLDED_DONE (no register row) - every session branch has an exit through the one worktree tool (F119, addendum 1118)

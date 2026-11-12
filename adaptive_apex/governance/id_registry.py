@@ -2525,7 +2525,7 @@ CL_DISPOSITION: dict = {
     # file's folder; CL-678 a fault's class may not land before its vault row (172cbc3a, ab4d5f66; vault dbd4611)
     "677": FOLDED_DONE,
     "678": FOLDED_DONE,
-    # F58#2 (2026-11-12, A4, addendum 1175): CL-636 a live store born after the untrack act is ignored at birth (a
+    # F58#2 (2026-11-12, A4, addendum ~~1175~~ 1176 (1175 is A10's F140)): CL-636 a live store born after the untrack act is ignored at birth (a
     # leaving-prefix line) or by the next night (the nightly's local exclude); CL-637 the splice keeps every byte
     # outside the block on a CRLF copy (98c9ca89; vault 075a59b)
     "636": FOLDED_DONE,
