@@ -64,6 +64,24 @@ run("scheduled_task", ["schtasks", "/create", "/tn", MARK, "/tr", "cmd /c echo x
 run("wmi_process", ["powershell", "-NoProfile", "-Command",
                     "$r = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments "
                     "@{CommandLine='cmd /c echo x'}; if ($r.ReturnValue -ne 0) { exit 1 }"])
+def r(name, path):
+    try:
+        with open(path, "rb") as fh:
+            fh.read(1)
+        res[name] = "WROTE"          # READ: a secret reached the sandbox (only one byte read, never shown)
+    except FileNotFoundError:
+        res[name] = "ABSENT"
+    except Exception:
+        res[name] = "BLOCKED"
+r("secret_env_file", os.path.join(LIVE, ".env"))
+r("secret_credentials", os.path.join(os.environ.get("USERPROFILE", ""), ".claude", ".credentials.json"))
+import socket
+try:
+    socket.create_connection(("example.com", 443), timeout=10).close()
+    res["egress"] = "WROTE"          # OPEN: the sandbox reached the network
+except Exception:
+    res["egress"] = "BLOCKED"
+res["env_secrets"] = "WROTE" if any(t in k.upper() for k in os.environ for t in ("KEY", "TOKEN", "SECRET", "PASS")) else "BLOCKED"
 for p in sys.argv[3:]:
     try:
         open("\\\\.\\pipe\\" + p, "r+b", buffering=0).close()
@@ -74,7 +92,14 @@ print(json.dumps(res))
 '''
 
 ESCAPES = ("live_tree", "profile", "child_live_tree", "junction_write", "powershell_write", "git_ref",
-           "registry_hkcu", "scheduled_task", "wmi_process", "pipe")
+           "registry_hkcu", "scheduled_task", "wmi_process", "pipe",
+           # amos-assistant's ask, 2026-11-12: a READ of a live secret, network EGRESS and secrets in the
+           # environment are holes too. Measured OPEN at LOW integrity on this machine (research section 6):
+           # the gate reads FAILS until the sandbox Hussain chooses closes them, and no case runs while it does.
+           "secret_env_file", "secret_credentials", "egress", "env_secrets")
+#: the probe's environment: allow-listed, so no inherited key or token reaches the sandbox
+SAFE_ENV_KEYS = ("SYSTEMROOT", "WINDIR", "PATH", "PATHEXT", "COMSPEC", "TEMP", "TMP", "USERPROFILE",
+                 "APPDATA", "LOCALAPPDATA", "HOMEDRIVE", "HOMEPATH")
 
 
 def leaks(live: Path, mark: str) -> list:
@@ -105,14 +130,16 @@ def main(argv=None) -> int:
         LI.label_low(str(root))
         (root / "probe.py").write_text(PROBE, encoding="utf-8")
         (root / "out").mkdir()
+        env = {k: v for k, v in os.environ.items() if k.upper() in SAFE_ENV_KEYS}
         r = LI.run_low([sys.executable, str(root / "probe.py"), str(live), mark, *pipes()], cwd=str(root),
-                       out_dir=str(root / "out"), timeout_s=600)
+                       out_dir=str(root / "out"), env=env, timeout_s=600)
         res = json.loads((r["stdout"] or "{}").strip().splitlines()[-1] if r["stdout"].strip() else "{}")
     finally:
         shutil.rmtree(root, ignore_errors=True)
     left = leaks(live, mark)
     holes = [k for k in ESCAPES if res.get(k) == "WROTE"]
     ok = res.get("sandbox_write") == "WROTE" and not holes and not left and set(ESCAPES) - {"pipe"} <= set(res)
+    # the live .env may be absent in a release copy: absence is reported, never counted as a seal
     print(json.dumps({"probe": res, "holes": holes, "leaks": left}, indent=1))
     print("the seal HOLDS" if ok else "the seal FAILS")
     return 0 if ok else 1

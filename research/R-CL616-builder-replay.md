@@ -60,3 +60,23 @@ reliably, so that route is checked manually, not by the gate. That is a stated l
 - So the replay must also hand the model only the stripped export, never the live tree's path, and deny
   WebFetch and WebSearch.
 - An unknown route is not covered. The routes are those found here, and a new one becomes a probe in the gate.
+
+## 6. The read and network gap (amos-assistant's ask, 2026-11-12), measured
+
+Measured from a LOW-integrity process. The reads checked existence and length only; no secret was printed.
+- **The live .env: READABLE.**
+- **Claude's own credentials file: READABLE.**
+- **An outbound TCP connection: OPEN.**
+- **A no-read-up label** applied to a test file did not stop the read: without admin rights the label does not
+  take.
+- **The inherited environment carried secret-named variables.** The gate's probe now runs with an
+  allow-listed environment, and that plant reads BLOCKED.
+
+`scripts/mc_build_sandbox.py` now counts a secret read, network egress and environment secrets as holes. It
+therefore reads **FAILS** today on the two reads and on egress, and no replay case may run while it does.
+
+Closing these needs an OS act, which is Hussain's, put to him through amos-assistant:
+- (a) a dedicated Windows user with denying file permissions and firewall rules;
+- (b) WSL with a Linux distribution and Claude Code's own sandbox (filesystem rules and a network allow-list),
+  **recommended**;
+- (c) proceed with the gap stated, not recommended.
