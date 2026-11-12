@@ -100,9 +100,6 @@ DECLARED_SITES: Dict[Tuple[str, str, str], str] = {
         "the health benchmark's planter edits a COPY of the estate line by line and writes the raw lines back by position; splitting a NUL run would rewrite bytes it did not plant (CL-672)",
     ('adaptive_apex/health/benchmark.py', 'make', 'json.loads(raw)'):
         "the health benchmark's planter edits a COPY of the estate line by line and writes the raw lines back by position; splitting a NUL run would rewrite bytes it did not plant (CL-672)",
-    ("adaptive_apex/data_vendors/market_data.py", "read_vintages", "json.loads(line)"):
-        "PENDING (CL-672): a store line read, held by A3's F96 (CL-483) build of this "
-        "function; routed through jsonl_rows.lines there or after it lands, then this entry goes",
 }
 
 _LOOPS = (ast.For, ast.AsyncFor, ast.While, ast.ListComp, ast.SetComp,

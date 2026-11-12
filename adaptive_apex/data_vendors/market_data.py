@@ -49,6 +49,7 @@ from typing import Optional
 
 from adaptive_apex.data_vendors import bar_completeness as _bc
 from adaptive_apex.governance.locked_append import pair_lock
+from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 CACHE = REPO / "data" / "cache"
@@ -550,7 +551,7 @@ def read_vintages(path) -> list:
     if not p.exists():
         return []
     out = []
-    for line in p.read_text(encoding="utf-8").splitlines():
+    for line in _jsonl_rows.lines(p.read_text(encoding="utf-8").splitlines()):
         if line.strip():
             try:
                 out.append(json.loads(line))
