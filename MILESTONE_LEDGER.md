@@ -98989,3 +98989,67 @@ LEFTOVERS: a test in a worktree created a pair-lock sidecar under that worktree'
 RULINGS: none owed. One reading is recorded as provisional and sent to amos-assistant under addendum 718's route. **R-CL667-1, IN FORCE, AWAITING PRESENTATION:** the brief's *"holds no other open hand"* is read as the ruled `freedom`, so an open hand whose close is QUEUED or RUNNING counts as handed back. Two triggers reading freedom differently would be the defect. It is break-tested both ways (`test_h3_twin_a_session_with_unsubmitted_work_is_not_handed_and_the_hand_is_named` and `test_h3_a_session_whose_other_hand_is_also_queued_is_free_and_handed`). The stricter reading is one word in `hand_on_submit`.
 
 FILES: adaptive_apex/governance/dispatcher.py; tools/close_queue.py; tools/dispatch.py; tools/hooks/session_start.py; tests/test_cl667_dispatch_on_submit.py; research/R-CL667-dispatch-on-submit.md (all 4d2095f3); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (09e4ae5f: CL_DISPOSITION "667" FOLDED_DONE, FOLDED_CL_IDS, the ratchet held at 76 with its pin moved to vault c1cda40, MEASURED with tools/ratchet_pin.py); vault 05-build/open-items.md (c1cda40, the CL-667 Status cell); MILESTONE_LEDGER.md (this addendum).
+
+## Addendum 1167 — F149 CL-616: R-CL619-1 and R-CL619-2 built as ruled; the robust SZZ BUILT after the seed-616 spot-check failed CL-403, the reviewer's cases re-derived, and a fresh spot-check of 8 drawn for Hussain (session A1; 2026-11-12)
+
+**The hand.** amos-assistant relayed Hussain's three rulings under addendum 1162 (2026-11-12) to A1, which holds F149 on tree wt-A1: R-CL619-1, *"opus"*; R-CL619-2, *"yes but let's have a starting point with quick reads"*; and the SZZ spot-check result with the build it asks for, *"let's do a thorough research on the missing bits and how we can improve on it. use proper research, simulation and break testing to create a robust SZZ"*. No live order, no loop start, no release act, and nothing written under `.claude/`. No model was run for this work.
+
+**R-CL619-1 and R-CL619-2, built (f9a3072a).**
+- `blind_close.READ_MODEL` is `claude-opus-5-5`. The caps are unchanged: 2 reads a close and USD 5 a day.
+- `agent_roles.REPLAYS` gains RP-BLIND-3, the first `FORWARD_BLOCK_N` (100) forward reads of one exact model at the bar 0.60, and the blind reader's replay is now RP-BLIND-3.
+- `agent_roles.forward_block` reads FILLING, with no verdict at any n below 100, or COMPLETE, with one look against the bar. Recording that look as a Qualification stays a session's act.
+- The quick read is printed beside the block and decides nothing: RP-BLIND-2's history (Opus 22/30) and the first 30 forward reads.
+- Forward-read rows are excluded from later history draws (`blind_close.forward_read_cls`, read by `scripts/run_role_replay.py`).
+- `scripts/mc_cl616_role_registry.py`'s P7 now patches the role's current replay. Patched by literal, it would have become a plant that could not fire.
+
+**The robust SZZ: the gap (R3), named before the build** (`research/R-CL616-robust-szz.md` sections 1 to 7, pre-registered at a53d93e8). Blame was right on CL-403: 6763ef7b wrote the removed lines. `role_cases.szz` removed it from the ranked list because it changed 21 files, more than BULK_FILES (17), and the hand-check picked edd65fbd. edd65fbd came after the fault was logged, and its own message defers the fault. Four mechanisms were missing:
+- a bulk commit was dropped rather than flagged;
+- no candidate was compared with the fault's logging date;
+- no candidate's message was read;
+- blame stopped at cosmetic re-touches and at moves between files.
+
+**Built (dff0f91e).** `role_cases.szz_robust`:
+- blames with `-M -C -C` and `BLAME_CONTEXT` 5 lines either side of each removed line, so a short line is followed through a move;
+- walks past a cosmetic re-touch (AG-SZZ), a commit after the logging date (LATE), and a commit naming the fault beside a deferral word (DEFERRED);
+- flags a bulk commit and never drops it (BULK_BLOCKED);
+- attributes automatically only a SINGLE remaining candidate whose own diff added the removed lines (line-match).
+
+Two amendments were forced by the real-data break test, and are stated as post-registration:
+- A1: a commit the row names ranks first and never attributes. 3 of 13 named readings were evidence, not cause (CL-450, CL-577, CL-625).
+- A2: only lines removed in the row's own Where modules are blamed (CL-560).
+
+`role_cases.robust_reviewer_set` re-derives the cases. A prior hand-check is never trusted against the robust reading. `gate_report.NON_RECORD_SITES` declares the gate's one write site, its planted scratch repository.
+
+**Measured** (`scripts/mc_cl616_robust_szz.py`). Planted worlds, 12 cases of each of ten kinds, seeds 6161 and 6162; every clause HOLDS on both, run 1 and run 2:
+- **Precision:** robust 84 of 84 (Wilson lower bound 0.956), against the as-built 24 of 84 (0.286), a gap of 14.5 standard errors.
+- **Per kind:** the as-built method is wrong on every DEFER, DEFER_AND_ADD, COSMETIC, MOVE and LATE case, and drops every BULK introducer.
+- **No true introducer excluded** on any kind. TWO_AUTHOR is never attributed.
+
+On the 93 real cases:
+- CL-403 reads BULK_BLOCKED on 6763ef7b. CL-589 (110bc400) and CL-590 (dff146e4) read SINGLE on the introducers Hussain verified, and CL-617 abstains.
+- LATE excluded 11 commits, among them no hand-accepted introducer except the refuted edd65fbd.
+- DEFERRED never fired: LATE catches a deferral first, and DEFERRED stays as the backstop.
+- Run 1's records are kept, not overwritten, under `artifacts/cl616_robust_szz/run1_pre_amendment/`.
+
+**Re-derived** (`scripts/run_robust_szz_rederive.py`, writing the robust reviewer-cases record under `artifacts/cl616_robust_szz/`):
+- 41 ADMITTED: 37 automatic, and 4 where the prior hand-check named the robust top candidate.
+- 43 HELD for a new hand-check: 24 BULK_BLOCKED, 14 HAND_CHECK, and 5 SINGLE cases a prior hand-check rejected.
+- 9 OUT.
+- 34 distinct introducing commits.
+
+**The fresh spot-check, seed 61612 as pre-registered:** CL-542 (98c35a96), CL-590 (dff146e4), CL-435 (83ce489c), CL-245 (b7ff7f92), CL-471 (35e0f1c5), CL-431 (aa920f55), CL-436 (7372335b, the hand-check agrees), CL-583 (650adf9e, the hand-check agrees). CL-590 also sat in the first spot-check; the draw is kept as pre-registered.
+
+**Suite.**
+- Closure set for the rulings' build: 168 collected and 168 passed before, 173 and 173 after.
+- Closure set for the robust SZZ: 203 collected and 203 passed before (HEAD), 218 and 218 after (adds `tests/test_cl616_robust_szz.py`, 15).
+- The census tests (the six files that read NON_RECORD_SITES): 148 collected, 148 passed.
+- `scripts/mc_cl616_role_registry.py`: 0 clauses fail. `scripts/mc_cl619_close_blind_read.py`: every clause HOLDS.
+
+LEFTOVERS: the fresh spot-check of 8 (seed 61612) has no result — `RULING CL-616`
+LEFTOVERS: 43 HELD cases need a new hand-check before they can enter, and the reviewer's qualification spend of about USD 61 waits on the spot-check — `RULING CL-616`
+LEFTOVERS: the eight roles named and not defined are presented one by one as each is defined — `RULING CL-616`
+LEFTOVERS: the simulation's worlds differ between seeds only in constants and order, so seed 6162 repeats 6161's numbers — `LIMIT — it shows the result is no accident of one draw of constants, not that it holds across different histories`
+LEFTOVERS: a fault caused by an absence still yields a candidate when its fix rewrites code in the named module — `LIMIT — the hand-check and the spot-check are the guard (Rodríguez-Pérez 2020)`
+
+RULINGS: R-CL619-1 and R-CL619-2 built as ruled. The robust SZZ's spot-check result, the new hand-checks and the reviewer spend go to Hussain through amos-assistant under CL-616. Amendments A1 and A2 are stated in research section 8, each with its real-data evidence. No provisional was self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/agent_roles.py; adaptive_apex/governance/blind_close.py; adaptive_apex/governance/role_cases.py; adaptive_apex/governance/gate_report.py; tools/blind_read.py; scripts/run_role_replay.py; scripts/mc_cl616_role_registry.py; scripts/mc_cl619_close_blind_read.py; scripts/mc_cl616_robust_szz.py; scripts/run_robust_szz_rederive.py; tests/test_cl616_role_registry.py; tests/test_cl619_close_blind_read.py; tests/test_cl616_robust_szz.py; research/R-CL619-close-blind-read.md; research/R-CL616-robust-szz.md; artifacts/cl616_robust_szz (the gate's records, run 1 kept, the re-derived cases).
