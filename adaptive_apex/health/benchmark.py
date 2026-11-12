@@ -1785,6 +1785,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-666": "K00:design",
     # the hand is not taken at close submission
     "CL-667": "K00:design",
+    # freedom reads an earlier hand's close as the re-handed hand's
+    "CL-668": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
