@@ -99531,9 +99531,13 @@ Five priority tests were added. Their plant, a gate blocking tier 3 on an in-fli
 
 **Live, read-only, after both builds.** The pick offers F117 research only, under `ORDER_HOLD`, because F21-GOVERNANCE-TOOLING (ALONE) is open and building. **ALONE is now the binding constraint, not the tier order.**
 
-LEFTOVERS: sessions already holding research-only tier-3 hands (A6 F141, A8 F126, A10 F45) learn they may build only by a message, because their hand rows carry the old words and the board is append-only — `ROUTED — amos-assistant sends the one-line message, with the ALONE question below`
+~~LEFTOVERS: sessions already holding research-only tier-3 hands (A6 F141, A8 F126, A10 F45) learn they may build only by a message, because their hand rows carry the old words and the board is append-only — `ROUTED — amos-assistant sends the one-line message, with the ALONE question below`~~
 
-LEFTOVERS: while F21 (ALONE) builds, an existing tier-3 hand that starts building takes a claim that F21's alone claim must wait for — `ROUTED — Hussain's call through amos-assistant: let them build now (F21 waits on their claims), or hold them until F21 lands`
+LEFTOVERS: sessions already holding research-only tier-3 hands (A6 F141, A8 F126, A10 F45) learn they may build only by a message — `LIMIT — their hand rows carry the old words and the board is append-only, so amos-assistant sends the one-line message`
+
+~~LEFTOVERS: while F21 (ALONE) builds, an existing tier-3 hand that starts building takes a claim that F21's alone claim must wait for — `ROUTED — Hussain's call through amos-assistant: let them build now (F21 waits on their claims), or hold them until F21 lands`~~
+
+LEFTOVERS: while F21 (ALONE) builds, an existing tier-3 hand that starts building takes a claim that F21's alone claim must wait for — `LIMIT — the drain stops NEW hands only, and whether existing hands build now or after F21 is Hussain's call, raised through amos-assistant`
 
 RULINGS: none owed by this build. The question in the second leftover is Hussain's.
 
