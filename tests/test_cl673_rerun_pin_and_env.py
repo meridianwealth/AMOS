@@ -92,7 +92,12 @@ def test_e2_twin_a_rerun_is_repinned_to_the_tip_and_the_record_says_so(tmp_path)
     rows = CQ.read(path)
     assert rows == [{"event": "repinned", "id": "F1-J2", "from": "c1991be5aaaa", "at_head": "40717a76bbbb",
                      "t": "2026-11-12T14:00:00Z", "by": rows[0]["by"]}]
-    assert CQ.fold(rows) == {}                                 # the record's jobs are untouched by the row
+    assert CQ.fold(rows) == {}                                 # a row with no submitted job creates none
+    CQ.write(path, {"event": "submitted", "id": "F1-J2", "cluster": "F1-X", "session": "A1",
+                    "at_head": "c1991be5aaaa", "t": "2026-11-11T21:09:00Z", "rerun_of": "F1-J1"})
+    CQ.write(path, rows[0])
+    assert CQ.fold(CQ.read(path))["F1-J2"].at_head == "40717a76bbbb"   # status and report read the repin
+    path.write_text("".join(__import__("json").dumps(r) + "\n" for r in rows), encoding="utf-8")
     assert tool.repin_rerun(path, job, "40717a76bbbb", lambda: "t") == "40717a76bbbb"
     assert len(CQ.read(path)) == 1                             # a retried attempt does not repin again
 

@@ -200,6 +200,9 @@ def fold(rows: Iterable[dict]) -> Dict[str, Job]:
             j.state = QUEUED if j.outcome == DIED and j.attempts < MAX_ATTEMPTS else DONE
         elif ev == "canceled":
             j.state, j.why = CANCELED, r.get("why", "")
+        elif ev == "repinned" and r.get("at_head"):
+            j.at_head = r["at_head"]        # CL-673: a ruled re-run runs at the tip as of its start
+
         elif ev == "reported":
             j.reported = True
         elif ev == "noticed":
