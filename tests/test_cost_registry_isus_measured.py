@@ -223,8 +223,14 @@ def test_the_sell_side_carries_no_invented_regulatory_term():
 
 def test_the_row_DECLARES_that_the_sell_side_is_unmeasured():
     """A gap that is not written down is indistinguishable from a
-    measurement of zero — the rule this registry was built on."""
-    gaps = isus_ibkr_measured().stated_gaps
+    measurement of zero — the rule this registry was built on.
+
+    Reads the declared TEXT whatever its shape (F114 / CL-399, a check
+    repair taken as its own act before the build): substring membership in
+    a tuple asks for an exact element, so the reading joins the sentences.
+    The four phrases read are unchanged."""
+    raw = isus_ibkr_measured().stated_gaps
+    gaps = raw if isinstance(raw, str) else " ".join(raw)
     assert "SELL side is UNMEASURED" in gaps
     assert "buy-side only" in gaps
     assert "0.06" in gaps, "the unmodelled band must be declared"
