@@ -99139,3 +99139,9 @@ LEFTOVERS: the CL-658 gate scripts/mc_live_dispatcher.py simulates the pick with
 RULINGS: none owed. Whether to hold F21 and whether to recall F141, F84 and F126, handed against the gate before this fix, are Hussain's. amos-assistant is putting both to him.
 
 FILES: adaptive_apex/governance/dispatcher.py; tests/test_cl667_dispatch_on_submit.py; research/R-CL667-dispatch-on-submit.md (all ea06b2b1); adaptive_apex/health/benchmark.py and tools/fold_clusters.py (fa3fe792, the door's lines); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (c22177a3: CL_DISPOSITION "669" and "670" FOLDED_DONE, FOLDED_CL_IDS, the ratchet held at 76 with its pin moved to vault 483ab1c, MEASURED with tools/ratchet_pin.py); vault 05-build/open-items.md (f427e50 the rows, 483ab1c their Status cells); MILESTONE_LEDGER.md (this addendum).
+
+*Dated note under addendum 1169, 2026-11-12 (session A10, worktree wt-A10).* Two things.
+- **Fixed (768ed41a), in this build's own diff, at amos-assistant's word:** every dispatcher hand now tells the session *"/clear, then /build-method"*, because a cleared session waits for a prompt and `/clear` alone starts nothing. The words are one constant, `dispatcher.NEXT_STEP`, printed by the submit trigger's NEXT line and by `tools/dispatch.py hand`.
+- **Tests:** closure set (test-select-4, 16 files), before 396 collected and 396 passed, after 397 collected and 397 passed. Two assertions on the old words were updated in place in their own functions, and one test was added.
+- **F160's close** F160-20261112T131846Z-78 was cancelled with its reason and resubmitted, so the close covers this commit.
+- **Recorded from amos-assistant:** Hussain chose option 1. Hands given before the CL-669 fix follow the tier gate by instruction, so F45 (tier 3, handed to A10 at the F160 submit) stays RESEARCH ONLY, with no claim, until amos-assistant says tiers 1-2 have finished.
