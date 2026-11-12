@@ -826,3 +826,30 @@ def szz_robust(cl: str, fix_commit: str, loci: Sequence[str], git: Git, *, logge
     return RobustCase(**base, status="HAND_CHECK",
                       why=f"{len(cands)} candidates: a person names the introducer"
                           + ("; the fault row names the first" if top["named"] else ""))
+
+
+def review_key(intro: str, fixes: Sequence[Tuple[str, Sequence[str]]], git: Git) -> dict:
+    """The reviewer's answer key for one introducing commit (CL-616, RP-REVIEW-2), from the data alone: the FAULTY
+    lines are the lines `intro` added that a later fix removed. `fixes` are (fix commit, the module(s) its fault
+    row names). Returns the files holding faulty lines, the identifiers on them (`idents`), and DECOY identifiers
+    from intro's other added lines in those files, which grade the same review as a chance baseline."""
+    files, faulty, other = set(), set(), set()
+    for fix, where in fixes:
+        for path, rows in removed_texts(fix, list(where), git).items():
+            added = _added(intro, path, git, {})
+            hit = [t for _n, t in rows if normal_form(t) in added]
+            if hit:
+                files.add(path)
+                faulty.update(normal_form(t) for t in hit)
+    def idents(lines):
+        return {t for ln in lines for t in _IDENT.findall(ln) if len(t) >= 4 and t not in _KEYWORDS}
+    key_ids = set()
+    rc, diff = git(["show", "-w", "--no-color", "--format=", intro, "--", *sorted(files)]) if files else (1, "")
+    for row in diff.splitlines():
+        if row.startswith("+") and not row.startswith("+++"):
+            ids = idents([row[1:]])
+            (key_ids if normal_form(row[1:]) in faulty else other).update(ids)
+    # each side keeps only identifiers the other lacks, so a common name ("path") grades neither
+    exclusive = key_ids - other
+    return {"files": sorted(files), "idents": sorted(exclusive or key_ids), "decoys": sorted(other - key_ids),
+            "idents_exclusive": bool(exclusive)}

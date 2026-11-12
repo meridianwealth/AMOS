@@ -120,15 +120,53 @@ def draw_history_cases() -> dict:
             "cases": [c.as_dict() for c in drawn]}
 
 
+REVIEW_CASES_FILE = os.path.join(OUT_DIR, "RP-REVIEW-2_cases.json")
+
+
+def draw_review_cases() -> dict:
+    """RP-REVIEW-2's answer key, from the accepted re-derivation (version 2): one entry per introducing commit with
+    the fixes it caused, keyed from the data by `role_cases.review_key`. Written before any model runs."""
+    from adaptive_apex.governance import role_cases as RC
+    src = os.path.join(REPO, "artifacts", "cl616_robust_szz", "reviewer_cases_v2_2026-11-12.json")
+    with open(src, encoding="utf-8") as fh:
+        rec = json.load(fh)
+    real = {x["cl"]: x for x in rec["real"]}
+    reg = subprocess.run(["git", "-C", str(__import__("adaptive_apex.governance.vault_path", fromlist=["x"]).vault_root()),
+                          "show", "HEAD:05-build/open-items.md"], capture_output=True, text=True, encoding="utf-8",
+                         errors="replace", env=scrubbed()).stdout
+    wheres = {}
+    for line in reg.splitlines():
+        m = RC._ROW.match(line)
+        if m:
+            cells = [c.strip() for c in line.strip().strip("|").split(" | ")]
+            wheres[m.group(1)] = RC._MODULE.findall(cells[2]) if len(cells) > 2 else []
+    by_commit = {}
+    for cl, v in sorted(rec["cases"].items()):
+        if v["state"] == "ADMITTED":
+            by_commit.setdefault(v["commit"], []).append(cl)
+    cases = []
+    for sha, cls in sorted(by_commit.items()):
+        key = RC.review_key(sha, [(real[cl]["fix_commit"], wheres.get(cl, [])) for cl in cls], _git)
+        cases.append({"commit": sha, "cls": cls, "key": key})
+    return {"replay_id": "RP-REVIEW-2", "source": os.path.relpath(src, REPO).replace("\\", "/"),
+            "commits": len(cases), "cases": cases}
+
+
 def cases_for(role: str):
     if role == "figure_checker":
         return [("F1", "HEAD", FIGURE_DRAFT, lambda t: AR.grade_figure_check(t, FIGURE_EXPECTED))]
     if role == "reviewer_at_submit":
-        diff = subprocess.run(["git", "show", "97178eb2"], cwd=REPO, capture_output=True, text=True,
-                              encoding="utf-8", errors="replace", check=True, env=scrubbed()).stdout
-        prompt = REVIEW_CONTEXT + "\n\nThe commit to review:\n\n" + diff
-        return [("97178eb2", "97178eb2", prompt,
-                 lambda t: AR.grade_review(t, ["kappa_estimate"], ["closure", "import"]))]
+        if not os.path.exists(REVIEW_CASES_FILE):
+            raise SystemExit("no RP-REVIEW-2 answer key: run with --draw-review first")
+        with open(REVIEW_CASES_FILE, encoding="utf-8") as fh:
+            drawn = json.load(fh)["cases"]
+        out = []
+        for c in drawn:
+            diff = subprocess.run(["git", "show", c["commit"]], cwd=REPO, capture_output=True, text=True,
+                                  encoding="utf-8", errors="replace", check=True, env=scrubbed()).stdout
+            out.append((c["commit"][:10], c["commit"], REVIEW_CONTEXT + "\n\nThe commit to review:\n\n" + diff,
+                        (lambda k: (lambda t: AR.grade_review_case(t, k)))(c["key"])))
+        return out
     if role == "blind_reader":
         if not os.path.exists(CASES_FILE):
             raise SystemExit(f"no drawn cases: run with --draw first ({os.path.relpath(CASES_FILE, REPO)})")
@@ -153,6 +191,9 @@ def main(argv=None) -> int:
     ap.add_argument("--max-usd", type=float, default=None,
                     help="stop starting cases once the run has spent this much; the record says so")
     ap.add_argument("--draw", action="store_true", help="draw RP-BLIND-2's cases and record them; no model")
+    ap.add_argument("--draw-review", action="store_true", help="write RP-REVIEW-2's answer key; no model")
+    ap.add_argument("--futility", action="store_true",
+                    help="stop once passing every remaining case could no longer clear the replay's bar")
     ap.add_argument("--first", type=int, default=None, help="run only the first N cases (the staged pilot)")
     ap.add_argument("--continue-from", default=None,
                     help="a pilot artefact: carry its rows and run the cases it did not reach")
@@ -164,8 +205,15 @@ def main(argv=None) -> int:
         print(f"wrote {os.path.relpath(CASES_FILE, REPO)}: {len(rec['cases'])} cases from "
               f"{sum(rec['eligible_by_class'].values())} eligible; {rec['why_not']}")
         return 0
+    if a.draw_review:
+        from adaptive_apex.governance.gate_report import write_record
+        rec = draw_review_cases()
+        write_record(json.dumps(rec, indent=1, sort_keys=True) + "\n", REVIEW_CASES_FILE)
+        print(f"wrote {os.path.relpath(REVIEW_CASES_FILE, REPO)}: {rec['commits']} commits")
+        return 0
     role = AR.role(a.role)
     cases = cases_for(a.role)
+    total_n = len(cases)
     carried = []
     if a.continue_from:
         with open(a.continue_from, encoding="utf-8") as fh:
@@ -189,6 +237,16 @@ def main(argv=None) -> int:
     try:
         for cid, commit, prompt, grade in cases:
             spent = sum(r["cost_usd"] or 0.0 for r in rows)
+            if a.futility:
+                done_rows = carried + rows
+                k_max = sum(r["passed"] for r in done_rows) + (total_n - len(done_rows))
+                bar = AR.REPLAYS[role.replay].bar
+                from adaptive_apex.governance.role_cases import wilson_lower
+                if bar is not None and wilson_lower(k_max, total_n) < bar:
+                    stopped = (f"futility after {len(done_rows)} of {total_n}: even passing every remaining case "
+                               f"gives {k_max} of {total_n}, Wilson lower {wilson_lower(k_max, total_n):.3f} < {bar}")
+                    print(stopped)
+                    break
             if a.max_usd is not None and spent >= a.max_usd:
                 stopped = f"stopped after {len(rows)} of {len(cases)} cases: USD {spent:.2f} reached --max-usd {a.max_usd}"
                 print(stopped)

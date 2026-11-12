@@ -266,8 +266,9 @@ def test_the_recorded_state_of_each_role_on_2026_11_10():
     assert AR.standing("blind_reader") == "ADVISORY ONLY"
     assert AR.standing("reviewer_at_submit") == "ADVISORY ONLY"
     assert AR.standing("figure_checker") == "QUALIFIED: claude-haiku-5-5"
+    # CL-616 (dated notes under 1170): the reviewer now qualifies on RP-REVIEW-2; RP-REVIEW-1's FAILs stay as history
     for m in ("claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"):
-        with pytest.raises(AR.RoleRefused, match="FAILED"):
+        with pytest.raises(AR.RoleRefused, match="FAILED|UNQUALIFIED"):
             AR.assign("reviewer_at_submit", m)
 
 

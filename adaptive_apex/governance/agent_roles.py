@@ -150,7 +150,7 @@ ROLES: Dict[str, AgentRole] = {r.agent_role: r for r in (
                 "its findings inform the owner and never change a verdict",
         writes=(), routes=(), tools=READ_TOOLS, halt=_READ_ONLY_HALT,
         records=("one finding line per defect with severity, file, mechanism and fix",),
-        tier="review", runner="separate_session", replay="RP-REVIEW-1", brief=REVIEWER_BRIEF),
+        tier="review", runner="separate_session", replay="RP-REVIEW-2", brief=REVIEWER_BRIEF),
     AgentRole(
         agent_role="blind_reader",
         purpose="FIX_DRILL step 16: a different session reads the evidence pack, which carries no "
@@ -181,6 +181,17 @@ REPLAYS: Dict[str, Replay] = {r.replay_id: r for r in (
            ("97178eb2",),
            "a HIGH finding that names kappa_estimate and the import-closure mechanism",
            "section 11 of research/R-CLAUDE-CODE-FEATURES-2026-11-10.md"),
+    # CL-616 (Hussain, "a accepted" and "1", dated notes under addendum 1170): the reviewer qualifies on the
+    # accepted answer key, 34 cases on 27 introducing commits re-derived by the robust SZZ version 2, one review
+    # per COMMIT, at the ruled bar.
+    Replay("RP-REVIEW-2", "reviewer_at_submit",
+           "the 27 introducing commits of the robust SZZ's admitted cases (artifacts/cl616_robust_szz, version 2), "
+           "each reviewed once from its own diff on the tree at that commit",
+           ("drawn: see the RP-REVIEW-2 cases artefact under artifacts/cl616_role_replays",),
+           "the lower end of the Wilson 95% interval over the commits, a commit passing when one HIGH or MEDIUM "
+           "finding names a file holding its faulty lines and an identifier on them (`grade_review_case`)",
+           "MILESTONE_LEDGER.md, the dated notes under addendum 1170; research/R-CL616-szz-challenges.md",
+           rule="wilson", bar=0.60),
     Replay("RP-BLIND-1", "blind_reader",
            "fixed faults read blind on the tree BEFORE their fix: the reader gets the symptom only",
            ("CL-506", "CL-600"),
@@ -515,3 +526,20 @@ def forward_block(reads: Sequence[dict], model_id: str,
         quick["forward"] = {"k": kq, "n": QUICK_READ_N, "lower": round(wilson_lower(kq, QUICK_READ_N), 4)}
     out["quick_read"] = quick
     return out
+
+
+def grade_review_case(text: str, key: dict) -> Tuple[bool, Dict[str, object]]:
+    """RP-REVIEW-2: PASS when one HIGH or MEDIUM finding names a file of `key["files"]` and an identifier of
+    `key["idents"]` (the lines the commit wrote that its fix later removed: `role_cases.review_key`). The same
+    findings are graded against `key["decoys"]` (the commit's other added identifiers in those files) as the chance
+    baseline, reported and never used to qualify."""
+    lines = [m.group(0).strip() for m in _SEV.finditer(text or "") if m.group(1).upper() in ("HIGH", "MEDIUM")]
+
+    def hits(ids):
+        for ln in lines:
+            low = ln.lower()
+            if any(f.lower() in low or f.rsplit("/", 1)[-1].lower() in low for f in key["files"]) and \
+                    any(re.search(rf"\b{re.escape(i)}\b", ln) for i in ids):
+                return True
+        return False
+    return hits(key["idents"]), {"findings": lines, "decoy_pass": hits(key.get("decoys") or ())}

@@ -167,3 +167,31 @@ is kept as pre-registered.
 - The challenges are the ones we thought of.
 - 27 introducing commits are fewer than the 30 the history replay used; the 50 HELD cases can add to them only
   through new hand-checks.
+
+## 7. RP-REVIEW-2, the reviewer's qualification: pre-registration (fixed before any model runs)
+
+Hussain, under addendum 1170: *"a accepted"* (27 commits), and *"1"*: up to USD 55, staged with a pilot first,
+the ruled bar of 0.60 (Wilson lower bound). His word says 34 cases. A review is ONE COMMIT, so the unit is the
+27 introducing commits: the earlier `reviewer_set` rule counts one trial per commit.
+
+**The answer key** (`artifacts/cl616_role_replays/RP-REVIEW-2_cases.json`, from `role_cases.review_key`, drawn
+from the data alone, with no hand-written terms):
+- The FAULTY lines are the lines each commit added that a later fix removed, in the module its row names.
+- The key holds the files with faulty lines and the identifiers found ONLY on faulty lines. Where a commit has
+  none of its own, all identifiers on its faulty lines are used: 2 of 27, marked `idents_exclusive` false.
+- The DECOYS are the identifiers found only on the commit's other added lines in those files.
+
+**The grader** (`agent_roles.grade_review_case`). A commit PASSES when one HIGH or MEDIUM finding names a key
+file and a key identifier. The same findings graded against the decoys give a chance baseline.
+
+**Criteria.**
+- **Q1, qualification.** A model qualifies when its Wilson 95% lower bound over the 27 commits is at least
+  0.60. That needs 22 of 27.
+- **Q2, the grader must discriminate.** Pooled over every model run, the pass rate must exceed the decoy pass
+  rate by more than 4 standard errors of the difference. If it does not, the grader cannot tell a found fault
+  from a finding near it, and no model qualifies on it.
+- **Q3, spend.** A pilot of the first 5 commits (sha order) on each of claude-haiku-5-5, claude-sonnet-5-5 and
+  claude-opus-5-5, with a per-run cap of USD 3.00. The full set then runs in the order Haiku, Sonnet, Opus.
+  A model is started only if its pilot-projected cost fits what remains of USD 55, because a partial set
+  cannot qualify. `--futility` stops a model once even passing every remaining commit could not reach 0.60.
+  The total never exceeds USD 55.
