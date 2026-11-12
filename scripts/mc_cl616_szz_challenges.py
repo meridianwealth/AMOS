@@ -44,8 +44,7 @@ INDISTINGUISHABLE = ("C7",)        # pre-registered: a semantic rewrite that kee
 
 class World(_base.World):
     def op(self, *args, ok=(0,)):
-        env = dict(self.env, GIT_AUTHOR_DATE=self.iso(), GIT_COMMITTER_DATE=self.iso())
-        rc, out = self._run(list(args), env=env)
+        rc, out = self._run(list(args), dated=True)
         assert rc in ok, (args, out)
         return rc
 

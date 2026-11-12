@@ -69,10 +69,13 @@ class World:
         self.env = scratch_env(root)
         self._run(["init", "-q", "-b", "main"])
 
-    def _run(self, args, env=None):
+    def _run(self, args, dated=False):
+        """Every git call in the planted repository takes its env from git_env.scratch_env (the census, CL-358);
+        `dated` stamps the world's own clock as the author and committer dates."""
+        dates = {"GIT_AUTHOR_DATE": self.iso(), "GIT_COMMITTER_DATE": self.iso()} if dated else {}
         r = subprocess.run(["git", "-c", "user.name=sim", "-c", "user.email=sim@x", "-c", "core.autocrlf=false",
                             *args], cwd=self.root, capture_output=True, text=True, encoding="utf-8",
-                           errors="replace", env=env or self.env)
+                           errors="replace", env=scratch_env(self.root, **dates))
         return r.returncode, r.stdout
 
     def git(self, args):
@@ -95,8 +98,7 @@ class World:
                 fp.parent.mkdir(parents=True, exist_ok=True)
                 fp.write_text(body, encoding="utf-8", newline="\n")
         self._run(["add", "-A"])
-        env = dict(self.env, GIT_AUTHOR_DATE=self.iso(), GIT_COMMITTER_DATE=self.iso())
-        rc, _ = self._run(["commit", "-q", "-m", msg], env=env)
+        rc, _ = self._run(["commit", "-q", "-m", msg], dated=True)
         assert rc == 0, msg
         return self._run(["rev-parse", "HEAD"])[1].strip()
 
