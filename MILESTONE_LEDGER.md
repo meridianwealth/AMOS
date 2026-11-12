@@ -99055,3 +99055,43 @@ RULINGS: R-CL619-1 and R-CL619-2 built as ruled. The robust SZZ's spot-check res
 FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/agent_roles.py; adaptive_apex/governance/blind_close.py; adaptive_apex/governance/role_cases.py; adaptive_apex/governance/gate_report.py; tools/blind_read.py; scripts/run_role_replay.py; scripts/mc_cl616_role_registry.py; scripts/mc_cl619_close_blind_read.py; scripts/mc_cl616_robust_szz.py; scripts/run_robust_szz_rederive.py; tests/test_cl616_role_registry.py; tests/test_cl619_close_blind_read.py; tests/test_cl616_robust_szz.py; research/R-CL619-close-blind-read.md; research/R-CL616-robust-szz.md; artifacts/cl616_robust_szz (the gate's records, run 1 kept, the re-derived cases).
 
 *Dated note under addendum 1167, 2026-11-12 (session amos-assistant) — CL-616 RULED by Hussain in the assistant session: the SECOND SZZ SPOT-CHECK and the challenge simulation.* The fresh spot-check (seed 61612) was line-matched independently by amos-assistant: 7 of 8 HOLD (CL-542, CL-590, CL-435, CL-471, CL-431, CL-436, CL-583); CL-245 FAILS: the fix removed one path line in gate_report.py, last written by 56a62aea after the fault was logged (rightly LATE), and the walk past it attributed b7ff7f92, which never touched that file, on a single line unrelated to the fault's mechanism. Hussain corrected the reading of the first check ("the first problem wasn't 1 in four because it was as bad. it was because the 8 we randomly found didnt all have named commits") and directed the root, not another sample: "run a simulation with multiple kinds of challenges SZZ can face when going through commits so rather than waiting for a problem through spot checks. lets build a simulation full of challenges it can face and then fix wherever it broke and then we do a spot check". The set is not accepted; the reviewer spend stays held.
+
+## Addendum 1168 — F160-LIVE-DISPATCHER: CL-668 FIXED — a close belongs to ONE board hand; the dispatcher's freedom matched closes by cluster key, read a re-handed cluster as handed back, and made the first live hand wrongly (session A10, worktree wt-A10; 2026-11-12)
+
+**What happened.** amos-assistant asked A10 to resubmit F155 and to HOLD F160. Under addendum 1166's code, the F155 resubmit (F155-20261112T122223Z-75) made the dispatcher's first live hand: F98-IN-PLACE-STORE-WRITES#6 to A10, while A10 held F160-LIVE-DISPATCHER#2 with no close submitted. A10 predicted it would read NOT FREE and was wrong. A10 reported it at once. amos-assistant released the hand to batch B-1 and said go on the fix. Logged through the door as CL-668 (vault 445097a, code 37e5f2b7), joined to F160, owned by A10.
+
+**The gap (R3), with its file and quote (R4).** `adaptive_apex/governance/dispatcher.py` `freedom`, CL-658's rule, which addendum 1166 reused unchanged: *`mine = [j for j in jobs.values() if j.cluster == key]`*. F160 was handed to A10 twice, and #1's close F160-20261111T201130Z-62 (CLOSED) was read as #2's. `red_back_lines` repeated the match, and `tools/dispatch.py hand` would have made the same hand.
+
+**Built (555209a5).**
+- `close_queue.submit` writes `hand` (the owner's current assignment, `cluster#number`) on every row from now on. `tools/close_queue.py` passes it, and a CL-611 re-run carries its original's.
+- `dispatcher.closes_of(a, jobs, hist)` counts a close for a hand only:
+  - when the close names that hand; or,
+  - for an older row naming none, when it falls to the ONE hand of its cluster that its own session held and whose window (hand date to close or withdrawal date) contains its submit date. A re-run is placed as its original. Two such hands read UNPLACED, and the session reads busy and says why.
+  - The evidence is the record's own: `submit` refuses anyone but the owner, and the board writes a close when it finishes.
+- `freedom` and `red_back_lines` both read `closes_of`, and freedom's words name the hand (`cluster#number`).
+- **What it does that the row's check does not require:** it closes the same defect in `red_back_lines` and in the assistant's verb, and it makes every new close carry its hand, so a placement is never inferred again.
+
+**What the board can and cannot tell apart, measured on the live board.** All 261 handed rows carry a date and no time. Two hands of one cluster held by ONE session whose windows share a day cannot be ordered. None exists live today, and every new close names its hand.
+
+**Evidence.**
+- **Pre-registered H9 at 12:26Z, before the fix.** The live check refuted its date-only rule: of 20 sessions with an open hand, it moved A10 (right) and A2 and A5 (wrong). A2's F22#7 had a close QUEUED and A5's F133#2 one RUNNING, both dated the same day as their re-hands.
+- **The amendment** (owner and window) was dated in the note before the code that builds it. Under the shipped rule, only A10 moves, and nothing on the live board is unplaced (`research/R-CL667-dispatch-on-submit.md`, CL-668 sections).
+- **Plants:** the cluster-key rule and the date-only rule, each RED through the same assertion as its twin.
+- **Before the F160 submit,** the shipped rule predicts A10 FREE once F160#2's close is queued, because F155#2's queued close is placed (F155#1 was amos-assistant's). So the F160 submit's auto-hand is the clean live test amos-assistant asked for.
+
+**Suite.**
+- Closure set (test-select-4, 176 of 826 files for the four changed paths):
+  - before, run on HEAD's bytes of the four files in wt-A10: 2,891 collected, 2,890 passed, 1 skipped;
+  - after: 2,910 collected, 2,909 passed, 1 skipped.
+  - The delta is the 19 new H9 tests in `tests/test_cl667_dispatch_on_submit.py`.
+- Fold: `test_one_register` and `test_id_registry` 37 collected, 37 passed.
+
+**LEARN (drill step 23).** The correction is of my own build, and the step skipped was 14, small N per cell. H3's worlds held one hand per cluster, so they never contained a re-handed cluster. The pre-registration called the reused rule "ruled" without testing its premise, which is the gate's-own-invariant lesson again. A human did not find this; the first live act did. So it becomes a benchmark planter class only if amos-assistant routes it so.
+
+LEFTOVERS: two hands of one cluster held by one session whose windows share a day cannot be ordered from the board, so an older close between them is read unplaced and the session busy — `LIMIT — none exists on the live board on 2026-11-12, every close submitted from now on names its hand, and the busy reading says which close and why`
+
+LEFTOVERS: the board's hand rows carry a date and no time — `LIMIT — the close now names its hand, so no reader needs the hand's time, stated in closes_of's docstring`
+
+RULINGS: none owed. R-CL667-1 (addendum 1166) is unchanged: freedom is still the ruled reading, now with the close matched to its hand.
+
+FILES: adaptive_apex/governance/dispatcher.py; adaptive_apex/governance/close_queue.py; tools/close_queue.py; tests/test_cl667_dispatch_on_submit.py; research/R-CL667-dispatch-on-submit.md (all 555209a5); adaptive_apex/health/benchmark.py and tools/fold_clusters.py (37e5f2b7, the door's lines); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (df6136e5: CL_DISPOSITION "668" FOLDED_DONE, FOLDED_CL_IDS, the ratchet held at 76 with its pin moved to vault 4919207, MEASURED with tools/ratchet_pin.py); vault 05-build/open-items.md (445097a the CL-668 row, 4919207 its Status cell); MILESTONE_LEDGER.md (this addendum).
