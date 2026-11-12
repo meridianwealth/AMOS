@@ -1137,6 +1137,15 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # F149 RP-BUILD-1 (2026-11-12, A1, CL-616): the build sandbox's seal probe
+    'scripts/mc_build_sandbox.py': {
+        'with open(path, "w") as fh:':
+            "the sandbox seal probe's own attempted writes: run at LOW integrity, every target outside the sandbox is refused by the OS (that refusal is what the gate measures), and the gate reads afterwards that nothing was left; never a live store, never under artifacts/",
+        'run("child_live_tree", [sys.executable, "-c", "open(%r, \'w\').write(\'x\')" % os.path.join(LIVE, MARK + "_child.txt")])':
+            "the sandbox seal probe's own attempted writes: run at LOW integrity, every target outside the sandbox is refused by the OS (that refusal is what the gate measures), and the gate reads afterwards that nothing was left; never a live store, never under artifacts/",
+        '(root / "probe.py").write_text(PROBE, encoding="utf-8")':
+            "the probe script written into the gate's own tempfile.mkdtemp sandbox, which main removes in its finally; never a live store, never under artifacts/",
+    },
     # F149 SZZ challenge set (2026-11-12, A1, CL-616): the conflict resolution written into the planted repository
     'scripts/mc_cl616_szz_challenges.py': {
         '(w.root / f).write_text(B(fault), encoding="utf-8", newline="\\n")':
