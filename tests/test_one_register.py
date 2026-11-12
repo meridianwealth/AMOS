@@ -1124,8 +1124,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "c7104693942373a7ce63f2d0e38a563a49760316"~~   # its pin, struck 2026-11-12 by the F160 / CL-667 fold below
 #: ~~UNFOLDED_CL_BASELINE = 76   # 2026-11-12 by the F160 / CL-667 fold (A10, ledger addendum 1166; CL-667 arrived and left since the pin; nothing else) MEASURED with tools/ratchet_pin.py at vault c1cda40~~   # struck 2026-11-12 by the F160 / CL-668 fold below
 #: ~~UNFOLDED_CL_VAULT = "c1cda408466df31f8e53a884decc734746b8869f"~~   # its pin, struck 2026-11-12 by the F160 / CL-668 fold below
-UNFOLDED_CL_BASELINE = 76   # 2026-11-12 by the F160 / CL-668 fold (A10, ledger addendum 1168; CL-668 arrived and left since the pin; nothing else) MEASURED with tools/ratchet_pin.py at vault 4919207
-UNFOLDED_CL_VAULT = "4919207b258e458aaab04fa2ffd0254e3d302063"
+#: ~~UNFOLDED_CL_BASELINE = 76   # 2026-11-12 by the F160 / CL-668 fold (A10, ledger addendum 1168; CL-668 arrived and left since the pin; nothing else) MEASURED with tools/ratchet_pin.py at vault 4919207~~   # struck 2026-11-12 by the F160 / CL-669 + CL-670 fold below
+#: ~~UNFOLDED_CL_VAULT = "4919207b258e458aaab04fa2ffd0254e3d302063"~~   # its pin, struck 2026-11-12 by the F160 / CL-669 + CL-670 fold below
+UNFOLDED_CL_BASELINE = 76   # 2026-11-12 by the F160 / CL-669 + CL-670 fold (A10, ledger addendum 1169; CL-669 and CL-670 arrived and left since the pin; nothing else) MEASURED with tools/ratchet_pin.py at vault 483ab1c
+UNFOLDED_CL_VAULT = "483ab1cba0e6e896186e88d97f6e96b72c4a559e"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1654,6 +1656,8 @@ FOLDED_CL_IDS = frozenset({
     "655",    # FOLDED_DONE (no register row) - the VRP path cache is keyed on the series and VIX objects it was computed from (F158, addendum 1165)
     "667",    # FOLDED_DONE (no register row) - the dispatcher hands at the owner's accepted close submit, under one hand lock (F160, addendum 1166)
     "668",    # FOLDED_DONE (no register row) - a close belongs to one board hand, never matched by cluster key (F160, addendum 1168)
+    "669",    # FOLDED_DONE (no register row) - the dispatcher's pick honours the ruled tier gate (F160, addendum 1169)
+    "670",    # FOLDED_DONE (no register row) - nothing else is built while an ALONE cluster builds (F160, addendum 1169)
     "603",    # FOLDED_DONE (no register row) - citation containment is lexical, so a junctioned artifacts/ file resolves (F146, addendum 1111)
     "594",    # FOLDED_DONE (no register row) - every session branch has an exit through the one worktree tool (F119, addendum 1118)
     "605",    # FOLDED_DONE (no register row) - one gate runs in an estate copy from a session's tree (F119, addendum 1118)

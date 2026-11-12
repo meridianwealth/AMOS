@@ -2510,6 +2510,11 @@ CL_DISPOSITION: dict = {
     # F160 (2026-11-12, A10, addendum 1168): CL-668 a close belongs to ONE board hand: it names its hand at submit,
     # and an older close is placed by its session and the hand's window, never by cluster key (555209a5; vault 4919207)
     "668": FOLDED_DONE,
+    # F160 (2026-11-12, A10, addendum 1169): CL-669 the pick honours the ruled tier gate (tier 3 is research only
+    # while a ready tier-1/2 cluster is unfinished); CL-670 nothing else is built while an ALONE cluster builds
+    # (ea06b2b1; vault 483ab1c)
+    "669": FOLDED_DONE,
+    "670": FOLDED_DONE,
     # F119 (2026-11-11, A1, addendum 1143): CL-643 a name Claude Code generated binds no hand: the start hook
     # declines it and every act written under a session name asks who runs it (14d23e60, a037151a); CL-649
     # the nightly reads Session-Observed against Commit-Session, HC.governance.session_identity (037c56ee)
