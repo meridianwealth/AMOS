@@ -98946,3 +98946,46 @@ LEFTOVERS: the full suite in wt-A3 hung at 98% and the hanging test was not iden
 
 RULINGS: none asked and none self-resolved. Route (a) under CL-662 was amos-assistant's routing: R5's yearly record keeps its ruled population, paused families included, the status quo; whether a hunt pause should ever take a family out of it is a question he is told exists, with no build waiting on it.
 FILES: MILESTONE_LEDGER.md (this addendum); research/R-CL622-hunted-coverage.md (6ccff80d, 8723df78); adaptive_apex/research/rule_programme.py; tools/rule_programme.py; adaptive_apex/health/full_assurance.py; scripts/mc_cl622_hunted_coverage.py; tests/test_cl622_hunted_coverage.py; artifacts/mc_cl622_hunted_coverage/gate_seed20261111.json; artifacts/mc_cl622_hunted_coverage/gate_seed622.json (0d095cbd); research/R-CL662-breadth-pause.md (fedf5b7b); adaptive_apex/research/theme_coverage.py; tools/breadth.py; scripts/mc_cl662_breadth_pause.py; tests/test_cl662_breadth_pause.py; artifacts/mc_cl662_breadth_pause/gate_seed20261111.json; artifacts/mc_cl662_breadth_pause/gate_seed662.json (12856a7f); adaptive_apex/health/benchmark.py; tools/fold_clusters.py (6e08e93a, 5d334b83); adaptive_apex/governance/id_registry.py; tests/test_one_register.py (cb4d2add); vault 05-build/open-items.md (23c3d677, b543f261, d018edf4).
+
+## Addendum 1166 — F160-LIVE-DISPATCHER: CL-667 FIXED — the dispatcher hands at the moment an owner's close is accepted, every hand holds one lock around its read and its act, and a red that comes back stays in front of its owner (session A10, worktree wt-A10; 2026-11-12)
+
+**Asked for.** Hussain in the assistant session, 2026-11-12: *"hand it to A10 to fix it as i need to test the dispatcher"*. amos-assistant recorded the hand (F160-LIVE-DISPATCHER#2, tree wt-A10) and the row it logged through the door, CL-667. Pre-registration H1 to H8 were written at 11:24Z before any code, in `research/R-CL667-dispatch-on-submit.md`. Build 4d2095f3, vault Status cell c1cda40, fold 09e4ae5f.
+
+**The gap (R3), with its file and quote (R4).** `tools/dispatch.py`'s own docstring: *"`hand` hands ONLY the cluster `next` names"*. That verb was the only caller of `dispatcher.dispatch`, and `tools/close_queue.py` `cmd_submit` called nothing in the dispatcher. A session that submitted and cleared read no next cluster until amos-assistant acted. That is the hand latency CL-658's measurement priced.
+
+**Built (4d2095f3).**
+- `tools/close_queue.py` `submit`, AFTER the queue row is written, calls `submit_hand` and through it `dispatcher.hand_on_submit`. A refused submit returns before it, so it hands nothing (H2).
+- The hand goes only to the cluster's OWNER, and only when the reading taken under the lock says the session is FREE. That is the ruled `freedom`: every other open hand has a QUEUED, RUNNING or CLOSED close (H3). It hands the current batch's next cluster by the unchanged `pick_next`, never outside the batch (R-CL658-1, H8). The hand is the existing one-act `dispatch`: own tree, the hand with its tree, the batch cited. It prints `NEXT: /clear, your next cluster is X`. With no batch, or nothing left, it prints who hands further work (H4).
+- `dispatcher.hand_lock`: ONE `pair_lock` held around the read and the hand, taken by the submit trigger and by the assistant's `tools/dispatch.py hand` alike (H5). `HAND_LOCK_TIMEOUT_S` = 300 s is CHOSEN A PRIORI. One hand into a scratch repository took 0.57 s. The estate's own checkout is not measured, and the note corrects its pre-registered wording on this. A timeout hands nothing.
+- `dispatcher.red_back_lines`, printed first by the start hook's `dispatch_lines`. For each OPEN hand whose newest close came back NOT_CLOSED, REFUSED or DIED, it prints a `RED BACK` line naming the job and the other hands, relayed or not (H6). `close_queue.session_lines` stops showing a red once the assistant has relayed it. That is how a session already on its next cluster would lose it. `freedom` already withholds any further hand while the red stands, and a resubmit or a CL-611 re-run clears the line.
+- `hand_on_submit` never raises. Whatever goes wrong (a worktree refusal, the sanction ladder's rung 2, an unreadable sitting, a lock timeout, an unimportable dispatcher) becomes one `NEXT: nothing handed` line, and the submit stands (H7). A generated or namesake session is still refused by `route_refusal` before any queue row (CL-643, CL-656), unchanged.
+- **What it does that the row's check does not require:** it serialises the assistant's verb too, and it keeps a relayed red in front of its owner.
+
+**Evidence.**
+- **Measured, real processes and the real lock** (the note's measured section):
+  - Without the hand lock, 40 of 40 concurrent runs violated the rule (N=6, M=3 and N=4, M=6). Hands lost: 100. Hands doubled: 0.
+  - With the lock, 0 of 20 runs violated it.
+  - The board's own lock in `assignments.hand` fences a double hand but drops the losing session's hand. That is the half of write skew the "against" source's answer did not cover, and it is why the lock is built and not argued.
+- **Literature:** Herlihy and Shavit (2020) ch. 2 and Kleppmann (2017) ch. 7, graded A. Against: Kleppmann (2016, blog), graded B; it sells the book and consulting.
+- **Against HEAD's code** (an export of eaaaec2d with the new test file): 30 of 32 tests fail. The 2 that pass are the H1 and H6 plants, which reproduce HEAD's behaviour.
+
+**Suite.**
+- **Closure set** (test-select-4, 16 of 826 files for the six changed paths):
+  - before, run on HEAD's bytes of the four edited files in wt-A10: 330 collected, 330 passed;
+  - after: 362 collected, 362 passed.
+  - The delta is the 32 new tests.
+- **New file** `tests/test_cl667_dispatch_on_submit.py`: 32 collected, 32 passed. With it, the CL-658 and CL-572 files: 107 collected, 107 passed, again after the sync to a53d93e8.
+- **Fold:** `test_one_register` and `test_id_registry` 37 collected, 37 passed. The fold adds data lines only.
+- The full suite was not run. Drill step 18 does not owe it.
+
+LEFTOVERS: the estate's own worktree add is not timed, so HAND_LOCK_TIMEOUT_S rests on a scratch measurement of 0.57 s and an a-priori margin — `LIMIT — a timeout hands nothing and the submit stands (H7), stated in the constant's comment and the note`
+
+LEFTOVERS: a session whose close comes back red holds two OPEN hands, and nothing stops it working the new cluster before the red — `LIMIT — the start text puts RED BACK first and freedom hands it nothing more, a clause not a refusal as R-LAW-1's start text is throughout`
+
+LEFTOVERS: a dispatched-at-submit hand's by field reads the dispatcher and the job, not amos-assistant — `LIMIT — no reader compares a hand's by, searched across adaptive_apex, tools and scripts and recorded in the note's Limits`
+
+LEFTOVERS: a test in a worktree created a pair-lock sidecar under that worktree's data folder and the suite store guard let it pass — `LIMIT — the guard exempts .rwlock sidecars by design (its own docstring), the test that did it was corrected before landing and the sidecar removed`
+
+RULINGS: none owed. One reading is recorded as provisional and sent to amos-assistant under addendum 718's route. **R-CL667-1, IN FORCE, AWAITING PRESENTATION:** the brief's *"holds no other open hand"* is read as the ruled `freedom`, so an open hand whose close is QUEUED or RUNNING counts as handed back. Two triggers reading freedom differently would be the defect. It is break-tested both ways (`test_h3_twin_a_session_with_unsubmitted_work_is_not_handed_and_the_hand_is_named` and `test_h3_a_session_whose_other_hand_is_also_queued_is_free_and_handed`). The stricter reading is one word in `hand_on_submit`.
+
+FILES: adaptive_apex/governance/dispatcher.py; tools/close_queue.py; tools/dispatch.py; tools/hooks/session_start.py; tests/test_cl667_dispatch_on_submit.py; research/R-CL667-dispatch-on-submit.md (all 4d2095f3); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (09e4ae5f: CL_DISPOSITION "667" FOLDED_DONE, FOLDED_CL_IDS, the ratchet held at 76 with its pin moved to vault c1cda40, MEASURED with tools/ratchet_pin.py); vault 05-build/open-items.md (c1cda40, the CL-667 Status cell); MILESTONE_LEDGER.md (this addendum).
