@@ -1456,9 +1456,9 @@ CLUSTERS = (
         mechanism="`adaptive_apex/reporting/l_emitter.py` `learned_gate` tests that five keys are non-empty where signed CR-007 requires five conditions (a parameter or label changed, citable window and n, a receipt, reproducible from the ledger)",
         rows=("381",),
         founded_on=("381",),
-        files=("adaptive_apex/reporting/l_emitter.py", "tests/test_l_emitter.py", "tests/test_receipts_chain.py"),
-        tier=3,
-        note="found by F22's CL-357 fold, 2026-10-23; a ruling first (Needs a ruling YES), then the gate and its two pins change together as one ruled act DECLINED PROPOSALS at intake — F22-HARNESS-HYGIENE: F22's mechanism is harnesses that contaminate what they measure; this is a published learning claim not held to its signed contract - CL-357's test repair shares only the file.",
+        files=("adaptive_apex/reporting/l_emitter.py", "tests/test_l_emitter.py", "tests/test_receipts_chain.py", "scripts/receipt_events.py"),
+        tier=2,
+        note="re-tiered 3 -> 2 on 2026-11-12 (session A4, amos-assistant's word that re-tiering is engineering): undetectable by the health estate, which station 3's a-priori rule reads as tier 2 (research/R-F110-learned-gate-cr007.md section 4, re-checked at build start: no HC. question reads the learned key); ruled in addendum 886, option (a). found by F22's CL-357 fold, 2026-10-23; a ruling first (Needs a ruling YES), then the gate and its two pins change together as one ruled act DECLINED PROPOSALS at intake — F22-HARNESS-HYGIENE: F22's mechanism is harnesses that contaminate what they measure; this is a published learning claim not held to its signed contract - CL-357's test repair shares only the file.",
     ),
     Cluster(
         key="F111-RULING-QUOTE-FALLBACK",
@@ -1886,7 +1886,7 @@ CLUSTERS = (
     Cluster(
         key="F160-LIVE-DISPATCHER",
         mechanism="a free session is handed the next cluster of Hussain's approved batch, in --waves order, with its worktree, in one act",
-        rows=("658", "667", "668", "669", "670"),
+        rows=("658", "667", "668", "669", "670", "681"),
         founded_on=("658",),
         files=("tools/assignments.py", "tools/worktree.py", "tools/hooks/session_start.py", "tools/fold_clusters.py"),
         tier=1,
