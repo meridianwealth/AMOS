@@ -2521,6 +2521,10 @@ CL_DISPOSITION: dict = {
     "673": FOLDED_DONE,
     "674": FOLDED_DONE,
     "675": FOLDED_DONE,
+    # F140 (2026-11-12, A10, ledger addendum of this date): CL-677 the close runs the tests that scan a changed
+    # file's folder; CL-678 a fault's class may not land before its vault row (172cbc3a, ab4d5f66; vault dbd4611)
+    "677": FOLDED_DONE,
+    "678": FOLDED_DONE,
     # F125#2 (2026-11-12, A3, addendum 1173): CL-663 a point pass stores its judged params at admission (refused on a
     # mismatch), the fallback reads the ruled convention version, T1 holds a leg on a T0-pin drift or a moved
     # derivation, consumed aux inputs are recorded (10b4bb36; vault 3074e6b)
