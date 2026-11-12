@@ -1787,6 +1787,12 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-667": "K00:design",
     # freedom reads an earlier hand's close as the re-handed hand's
     "CL-668": "K00:design",
+    # the dispatcher's pick ignores the ruled tier gate once earlier tiers are
+    # held
+    "CL-669": "K00:design",
+    # the dispatcher hands an alone cluster beside others and its waiting
+    # claim can starve
+    "CL-670": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
