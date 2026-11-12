@@ -303,6 +303,18 @@ def one_pass(root: Path, now: _dt.datetime, fetch, clock, sleep, *,
             "next_due_at": None if reading.next_due_at is None else reading.next_due_at.isoformat()}
 
 
+def _bar_client_id(it) -> str:
+    """The venue client id of one bar-loop order: the 32-hex digest of its
+    AMOS1 tag and bar close. The tag carries the strategy id VERBATIM, the
+    part of the holder key before `|` (CL-680: it stripped the hyphens, so the
+    tag named SBG0238, a strategy that does not exist)."""
+    from adaptive_apex.contracts.order_tagging import make_client_order_id
+    from adaptive_apex.execution.venue_errors import venue_client_order_id
+    tag = make_client_order_id(strategy_id=it.strategy_id.split("|", 1)[0],
+                               signal_at_compact=it.bar_close.strftime("%Y%m%dT%H%M%S"))
+    return venue_client_order_id(f"{tag}|{it.bar_close.isoformat()}")
+
+
 def _live_sender(decisions_close: Callable[[str], Optional[float]], clock_epoch=time.time):
     """The `--live` send: per venue, the money-path live root (F105), the
     venue account lock (CL-122), the ONE order journal (CL-524), the adapter
@@ -311,10 +323,8 @@ def _live_sender(decisions_close: Callable[[str], Optional[float]], clock_epoch=
     T2's own pilot notional over the broker close the decision read; the
     adapters' own caps stay in force."""
     def send(passed):
-        from adaptive_apex.contracts.order_tagging import make_client_order_id
         from adaptive_apex.execution import order_session
         from adaptive_apex.execution.live_factory import build_live_adapter
-        from adaptive_apex.execution.venue_errors import venue_client_order_id
         from adaptive_apex.runtime import account_lock, bar_orders as bo, money_path
         from adaptive_apex.runtime import order_event_log as oel
         rows = []
@@ -347,12 +357,8 @@ def _live_sender(decisions_close: Callable[[str], Optional[float]], clock_epoch=
                     sess = order_session.resolve(it.symbol, venue, _dt.datetime.now(UTC))
                     reqs.append((it, bo.order_request(it, float(notional) / float(px), sess)))
 
-                def cid(it):
-                    tag = make_client_order_id(strategy_id=it.strategy_id.split("|")[0].replace("-", ""),
-                                               signal_at_compact=it.bar_close.strftime("%Y%m%dT%H%M%S"))
-                    return venue_client_order_id(f"{tag}|{it.bar_close.isoformat()}")
                 outs = bo.send_all_then_poll(reqs, adapter, journal, clock=clock_epoch,
-                                             sleep=time.sleep, client_id_of=cid)
+                                             sleep=time.sleep, client_id_of=_bar_client_id)
                 rows += [o.as_dict() for o in outs]
             except Exception as e:                   # recorded, never silent
                 rows += [{"strategy_id": it.strategy_id, "state": "REFUSED",

@@ -203,21 +203,20 @@ def _decision_bar(instrument: str, on, at_epoch=None) -> tuple:
 
 def _order_identity(strategy_id: str, signal_epoch, send_epoch) -> tuple:
     """(AMOS1 tag, venue client id), as `runtime/live_bot` makes them. The tag
-    carries the strategy where the tag grammar admits its id; a registered id
-    holds the tag's own separator, so it falls back to the bot's APEX tag and
-    the strategy rides on every journal row instead. The venue id digests the
+    carries the strategy id verbatim (CL-538: the grammar admits a registered
+    id). ~~a registered id holds the tag's own separator, so it falls back to
+    the bot's APEX tag~~ (struck 2026-11-12, CL-680: since CL-538 that
+    fallback could not fire for a registered id, and for an id the contract
+    still refuses it named APEX in the strategy's place; that id now raises
+    `OrderTagMisuse` and the order is refused, never sent). The venue id digests the
     tag, the strategy and the send time, so two strategies sent in one T2 run
     at one bar close cannot share it (FIX's ClOrdID: unique per trading day)."""
     import time as _t
-    from adaptive_apex.contracts.order_tagging import (
-        OrderTagMisuse, make_client_order_id)
+    from adaptive_apex.contracts.order_tagging import make_client_order_id
     from adaptive_apex.execution.venue_errors import venue_client_order_id
     at = signal_epoch if signal_epoch is not None else send_epoch
     compact = _t.strftime("%Y%m%dT%H%M%S", _t.gmtime(float(at or 0)))
-    try:
-        tag = make_client_order_id(strategy_id=strategy_id, signal_at_compact=compact)
-    except OrderTagMisuse:
-        tag = f"AMOS1-APEX-{compact}-1"
+    tag = make_client_order_id(strategy_id=strategy_id, signal_at_compact=compact)
     return tag, venue_client_order_id(f"{tag}|{strategy_id}|{send_epoch}")
 
 
@@ -538,7 +537,12 @@ def _live_order_held(build_live_adapter, LiveOrderRouter, venue, instrument,
             send_epoch = send_time.timestamp() if send_time is not None else None
             bar_day, bar_px, bar_close = _decision_bar(instrument, as_of,
                                                        at_epoch=send_epoch)
-            tag, client_id = _order_identity(strategy_id, bar_close, send_epoch)
+            try:
+                tag, client_id = _order_identity(strategy_id, bar_close, send_epoch)
+            except Exception as exc:         # CL-680: refused, never re-tagged
+                return {"state": "REFUSED",
+                        "why": f"CL-680: the order tag refuses strategy id "
+                               f"{strategy_id!r}: {str(exc)[:160]}"}
             order["client_order_id"] = client_id
             # F135 / CL-536: the engine deadline that turns a lost answer into a
             # PROVEN absence (`runtime/submit_resolution`), sent only where the

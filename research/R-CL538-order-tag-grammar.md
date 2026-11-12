@@ -144,3 +144,20 @@ the journal reader is `order_event_log.read`, reused.
 **Agreement:** code, record and research agree that the venue's id is opaque and the journal is where a fill finds
 its strategy; they disagreed only where the contract's docstring was stale and where the row described the bot's
 fallback wrongly, and both are corrected by this build.
+
+## Dated addition, 2026-11-12 — CL-680: the two runners that still worked around the old grammar
+
+Logged through the door as a LEFTOVER of CL-538, because both files were claimed by A2 (F98) during the build; A2
+released the two functions the same afternoon, so it is fixed in this cluster rather than left.
+
+- **Gap.** `scripts/t2_live_run.py` `_order_identity` kept the AMOS1-APEX fallback: since CL-538 it could not fire
+  for a registered id, and for an id the contract still refuses it named APEX in the strategy's place, which is the
+  hiding this cluster exists to remove. `scripts/loop_bars.py` stripped the hyphens before tagging, so its tag
+  named `SBG0238`.
+- **Built.** T2 lets `OrderTagMisuse` raise and its caller refuses the order with the reason, before the intent is
+  journaled, so nothing is sent. The bar loop's id is one module function, `_bar_client_id`, tagging the strategy
+  part of the holder key verbatim. Classification: no order parameter moves; the venue id is still the 32-hex
+  digest, and for a hyphenated id it is now the digest of the true tag. Nothing recomputes it after the send.
+- **Plants.** P7 (T2 refuses an untaggable id; RED on d24dfd3a) with its twin (a registered id tags verbatim); P8
+  (the bar loop's id is the digest of the verbatim tag; RED on d24dfd3a) with its twin (an id without a hyphen).
+- **Agreement (CL-680).** The code now agrees with the contract in every runner: no caller re-tags or strips an id.

@@ -212,3 +212,54 @@ def test_p6_plant_a_bar_loop_fill_attributes_through_its_journal(tmp_path):
                           client_id_of=lambda i: "c" * 32)
     index = vt.read_journal_index(tmp_path / "j.jsonl")
     assert vt.attribute_fill(_fill("c" * 32), journal=index).strategy_id == "S-BG-0238"
+
+
+# ----------------------------------------------------- CL-680 (P7, P8)
+
+def _script(name):
+    import importlib.util
+    import pathlib
+    spec = importlib.util.spec_from_file_location(
+        f"{name}_cl680", pathlib.Path(__file__).resolve().parents[1] / "scripts" / f"{name}.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_p7_plant_t2_refuses_an_untaggable_id_instead_of_tagging_apex():
+    """RED on d24dfd3a: an id the contract refuses fell back to AMOS1-APEX,
+    a strategy the tag then named in its place."""
+    t2 = _script("t2_live_run")
+    with pytest.raises(OrderTagMisuse):
+        t2._order_identity("S BG", 1793664000.0, 1793688660.0)
+
+
+def test_p7_twin_t2_tags_a_registered_id_verbatim():
+    t2 = _script("t2_live_run")
+    tag, cid = t2._order_identity("S-BG-0238", 1793664000.0, 1793688660.0)
+    assert parse_client_order_id(tag).strategy_id == "S-BG-0238"
+    assert len(cid) == 32
+
+
+def test_p8_plant_the_bar_loop_tags_the_registered_id_verbatim():
+    """RED on d24dfd3a: the bar loop stripped the hyphens (SBG0238) before
+    digesting the tag into the venue id."""
+    import datetime as dt
+    from adaptive_apex.runtime import bar_orders as bo
+
+    lb = _script("loop_bars")
+    t = dt.datetime(2026, 11, 3, tzinfo=dt.timezone.utc)
+    it = bo.Intent("S-BG-0238|BTC-USD", "BTC-USD", "kraken", bo.ENTRY, t, t)
+    tag = make_client_order_id(strategy_id="S-BG-0238", signal_at_compact=SIG)
+    assert lb._bar_client_id(it) == venue_client_order_id(f"{tag}|{t.isoformat()}")
+
+
+def test_p8_twin_an_id_without_a_hyphen_keeps_its_venue_id():
+    import datetime as dt
+    from adaptive_apex.runtime import bar_orders as bo
+
+    lb = _script("loop_bars")
+    t = dt.datetime(2026, 11, 3, tzinfo=dt.timezone.utc)
+    it = bo.Intent("NEW1|BTC-USD", "BTC-USD", "kraken", bo.ENTRY, t, t)
+    tag = make_client_order_id(strategy_id="NEW1", signal_at_compact=SIG)
+    assert lb._bar_client_id(it) == venue_client_order_id(f"{tag}|{t.isoformat()}")
