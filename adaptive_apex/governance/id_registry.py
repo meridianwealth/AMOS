@@ -2547,6 +2547,11 @@ CL_DISPOSITION: dict = {
     # mismatch), the fallback reads the ruled convention version, T1 holds a leg on a T0-pin drift or a moved
     # derivation, consumed aux inputs are recorded (10b4bb36; vault 3074e6b)
     "663": FOLDED_DONE,
+    # F96 (2026-11-12, A3, addendum 1180): CL-483 a cache file's vintage ledger lives beside the FILE, so a temporary
+    # cache carries its own ledgers and the subfolder stores stop sharing the loop series' (1a10eaf4; the residue is
+    # CL-686); CL-333 the f43 resolver pin skips on its own series files, never the cache folder (1a10eaf4; vault 32b3bd8)
+    "483": FOLDED_DONE,
+    "333": FOLDED_DONE,
     # F119 (2026-11-11, A1, addendum 1143): CL-643 a name Claude Code generated binds no hand: the start hook
     # declines it and every act written under a session name asks who runs it (14d23e60, a037151a); CL-649
     # the nightly reads Session-Observed against Commit-Session, HC.governance.session_identity (037c56ee)

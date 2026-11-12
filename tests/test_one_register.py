@@ -1142,8 +1142,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "784c0f1caf3c2a1463b544bb41f053ffcce70a6a"~~   # its pin, struck 2026-11-12 by the F160 / CL-681 fold below
 #: ~~UNFOLDED_CL_BASELINE = 76   # 2026-11-12 by the F160 / CL-681 fold (A10, ledger addendum of this date; CL-681 arrived and left since the pin; nothing else) MEASURED with tools/ratchet_pin.py at vault 4a71807~~   # struck 2026-11-12 by the F98 / CL-544 + CL-672 fold below
 #: ~~UNFOLDED_CL_VAULT = "4a71807eeedd97c94f63b91bf14bcbd899664e6f"~~   # its pin, struck 2026-11-12 by the F98 / CL-544 + CL-672 fold below
-UNFOLDED_CL_BASELINE = 74   # 2026-11-12 by the F98 / CL-544 + CL-672 fold (A2, ledger addendum 1179; CL-544 and CL-672 left since the pin; nothing arrived) MEASURED with tools/ratchet_pin.py at vault 614c0d4
-UNFOLDED_CL_VAULT = "614c0d4dbff5155cf07e6da181025d0fa7493230"
+#: ~~UNFOLDED_CL_BASELINE = 74   # 2026-11-12 by the F98 / CL-544 + CL-672 fold (A2, ledger addendum 1179; CL-544 and CL-672 left since the pin; nothing arrived) MEASURED with tools/ratchet_pin.py at vault 614c0d4~~   # struck 2026-11-12 by the F96 / CL-333 + CL-483 fold below
+#: ~~UNFOLDED_CL_VAULT = "614c0d4dbff5155cf07e6da181025d0fa7493230"~~   # its pin, struck 2026-11-12 by the F96 / CL-333 + CL-483 fold below
+UNFOLDED_CL_BASELINE = 78   # 2026-11-12 by the F96 / CL-333 + CL-483 fold (A3, ledger addendum 1180; CL-333 and CL-483 left since the pin; arrived: CL-682, CL-683, CL-684, CL-685, CL-686, CL-687) MEASURED with tools/ratchet_pin.py at vault 91f1349
+UNFOLDED_CL_VAULT = "91f1349c252a72c746b6fe4d854fd72cf3304087"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1686,6 +1688,8 @@ FOLDED_CL_IDS = frozenset({
     "681",    # FOLDED_DONE (no register row) - a build-order hold is worded as one, never as a ruling hold (F160)
     "544",    # FOLDED_DONE (no register row) - a hard stop's NUL tail no longer stops a loop's reader (F98, addenda 1159 and 1179)
     "672",    # FOLDED_DONE (no register row) - a guarded line reader keeps the row glued onto NUL residue (F98, addendum 1179)
+    "483",    # FOLDED_DONE (no register row) - a vintage ledger lives beside its file (F96, addendum 1180)
+    "333",    # FOLDED_DONE (no register row) - the f43 pin skips on its own series files (F96, addendum 1180)
     "663",    # FOLDED_DONE (no register row) - forward paper carries the judged params; consumed inputs recorded (F125, addendum 1173)
     "603",    # FOLDED_DONE (no register row) - citation containment is lexical, so a junctioned artifacts/ file resolves (F146, addendum 1111)
     "594",    # FOLDED_DONE (no register row) - every session branch has an exit through the one worktree tool (F119, addendum 1118)
