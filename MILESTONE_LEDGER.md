@@ -99480,7 +99480,9 @@ FILES: adaptive_apex/governance/live_stores.py; adaptive_apex/governance/gate_re
 - New: `tests/test_cl538_order_tag_grammar.py`, 32 tests; plants RED on 22f84297 (P1–P6) and d24dfd3a (P7, P8), twins GREEN. `tests/test_order_tagging.py` 14 collected before and after: the refusal test was replaced by function identity, since it pinned the defect.
 - Folds: `test_one_register` and `test_id_registry` 37 collected, 37 passed, twice.
 
-LEFTOVERS: the live order journal does not exist yet, so the journal join is proven on planted journals only — `LIMIT — no order has been sent; the first live fill is its first real reading`
+~~LEFTOVERS: the live order journal does not exist yet, so the journal join is proven on planted journals only — LIMIT — no order has been sent; the first live fill is its first real reading~~ *(re-spelled 2026-11-12, same day: the close splits a tag on a semicolon, so the line is re-spelled below)*
+
+LEFTOVERS: the live order journal does not exist yet, so the journal join is proven on planted journals only — `LIMIT — no order has been sent, so the first live fill is its first real reading`
 
 LEFTOVERS: a journal row written before d24dfd3a by the live bot carries a stripped tag — `LIMIT — measured: no journal exists in the live tree, so no such row exists`
 
