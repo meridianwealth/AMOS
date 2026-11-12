@@ -106,7 +106,8 @@ def _assert_one_hand(lines, board, session, key):
     assert len(hands) == 1, lines
     assert hands[0]["why"].startswith(f"{D.DISPATCH_TAG} B-1"), hands[0]
     assert hands[0]["by"] == D.SUBMIT_BY.format(session=session, job="F1-J1")
-    assert lines[-1].startswith(f"NEXT: /clear, then /build-method: your next cluster is {key}"), lines
+    assert lines[-2].startswith(f"NEXT: /clear, then /build-method: your next cluster is {key}"), lines
+    assert lines[-1] == D.REPORT_HAND, lines
 
 
 def test_h1_twin_an_accepted_submit_hands_the_next_batch_cluster_in_the_same_act(board):
@@ -148,7 +149,7 @@ def test_h1_the_real_one_act_adds_the_sessions_own_tree_and_hands_with_it(board,
         hand = _handed(board)[-1]
         assert hand["cluster"] == "F2-NEXT" and Path(hand["tree"]).name == "wt-A7", lines
         assert Path(hand["tree"]).is_dir()
-        assert any("ADDED and bound" in ln for ln in lines) and lines[-1].startswith("NEXT: /clear, then /build-method"), lines
+        assert any("ADDED and bound" in ln for ln in lines) and lines[-2].startswith("NEXT: /clear, then /build-method"), lines
         assert took < D.HAND_LOCK_TIMEOUT_S / 10, f"one worktree add took {took:.1f}s; the lock's basis is broken"
     finally:
         for p in tmp_path.glob("wt-*"):
@@ -690,3 +691,34 @@ def test_both_hands_tell_a_cleared_session_to_start_with_the_build_method():
     assert D.NEXT_STEP == "/clear, then /build-method"
     src = (REPO / "tools" / "dispatch.py").read_text(encoding="utf-8")
     assert "{D.NEXT_STEP}" in src and "/clear it;" not in src
+
+
+def test_a_submit_hand_tells_the_session_to_bring_the_clear_to_the_assistant():
+    """A9 waited about three hours on F138 because its /clear ask went only to its terminal (amos-assistant)."""
+    assert "amos-assistant" in D.REPORT_HAND and "Hussain clears" in D.REPORT_HAND
+    assert "do not ask for the clear at this terminal" in D.REPORT_HAND
+
+
+def _assert_listed_releases_unlisted_holds(pick_fn):
+    tiers = {"F149-AGENT-ROLE-REGISTRY": 1, "T2-UNLISTED": 2, "T3-A": 3}
+    listed = pick_fn(["T3-A"], [["F149-AGENT-ROLE-REGISTRY"], ["T3-A"]], tiers)
+    assert listed.cluster == "T3-A" and not listed.research_only, listed
+    unlisted = pick_fn(["T3-A"], [["T2-UNLISTED"], ["T3-A"]], tiers)
+    assert unlisted.research_only and "T2-UNLISTED" in unlisted.why, unlisted
+
+
+def _pick(batch, waves, tiers):
+    return D.pick_next(_batch(batch), waves, blocked={}, finished=set(), held={}, known=set(tiers),
+                       tiers=tiers, alone=set(), building=set(), gate={3: (1, 2)})
+
+
+def test_tier_gate_exemption_plant_without_the_named_list_a_listed_cluster_still_holds(monkeypatch):
+    monkeypatch.setattr(D, "TIER_GATE_EXEMPT", {})
+    with pytest.raises(AssertionError):
+        _assert_listed_releases_unlisted_holds(_pick)
+
+
+def test_tier_gate_exemption_twin_a_listed_cluster_releases_and_an_unlisted_one_holds():
+    _assert_listed_releases_unlisted_holds(_pick)
+    assert set(D.TIER_GATE_EXEMPT) == {"F149-AGENT-ROLE-REGISTRY", "F164-CLAUDE-MD-RESTRUCTURE"}
+    assert all("addendum 1169" in v for v in D.TIER_GATE_EXEMPT.values())

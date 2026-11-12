@@ -353,7 +353,8 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
     alone_building = sorted(k for k in building if k in alone)
     for (wave, _), key in sorted(ready):
         waits = gate.get(tiers.get(key, 0), ())
-        before = sorted(k for k in rank if k not in finished and k != key and tiers.get(k) in waits)
+        before = sorted(k for k in rank if k not in finished and k != key and tiers.get(k) in waits
+                        and k not in TIER_GATE_EXEMPT)     # Hussain 2026-11-12, by name (note under 1169)
         if before:
             held_back[key] = [f"the tier gate (Hussain 2026-10-06): tier {tiers.get(key)} waits on "
                               f"{', '.join(before)} (tiers {'-'.join(str(t) for t in waits)}) unfinished"]
@@ -594,7 +595,20 @@ HAND_LOCK_TIMEOUT_S = 300.0
 HAND_LOCK_NAME = "hand.lock"
 #: What a session does after a hand, in the words every dispatcher line prints. A cleared session waits for a
 #: prompt, so `/clear` alone starts nothing (amos-assistant, 2026-11-12); `/build-method` is the first act.
+#: Tier-1/2 clusters that do NOT hold tier 3 back under the tier gate: a NAMED, DATED list, never a general rule.
+#: RULED by Hussain, 2026-11-12, "yes for the tier gate" (dated note under ledger addendum 1169, session
+#: amos-assistant): F149 stays open until all eight roles are defined, and F164 is a long, governed restructure.
+#: Every other unfinished tier-1/2 cluster still holds tier 3.
+TIER_GATE_EXEMPT = {
+    "F149-AGENT-ROLE-REGISTRY": "2026-11-12, dated note under addendum 1169",
+    "F164-CLAUDE-MD-RESTRUCTURE": "2026-11-12, dated note under addendum 1169",
+}
 NEXT_STEP = "/clear, then /build-method"
+#: The submit trigger's last line (amos-assistant, 2026-11-12): the clear is Hussain's act, asked through the
+#: assistant (addendum 1134), never at the session's own terminal. A9 waited about three hours on F138 because its
+#: ask went only to its terminal.
+REPORT_HAND = ("NEXT: report this hand to amos-assistant (SendMessage) so Hussain clears this session; "
+               "do not ask for the clear at this terminal (addendum 1134)")
 #: The `by` of a hand the submit trigger writes: the act is the dispatcher's, prompted by the owner's own submit.
 SUBMIT_BY = "dispatcher at {session}'s close submit {job}"
 
@@ -681,7 +695,8 @@ def hand_on_submit(session: str, *, owner: Optional[str], job_id: str, on: str, 
     return unread + list(done["done"]) + [
         f"NEXT: {NEXT_STEP}: your next cluster is {done['cluster']}"
         + (f" ({RESEARCH_ONLY})" if pick.research_only else "")
-        + f", in tree {done['tree']}; the start hook prints it as YOUR NEXT CLUSTER"]
+        + f", in tree {done['tree']}; the start hook prints it as YOUR NEXT CLUSTER",
+        REPORT_HAND]
 
 
 def render(r: Reading) -> List[str]:
