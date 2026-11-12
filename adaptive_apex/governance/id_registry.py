@@ -2515,6 +2515,12 @@ CL_DISPOSITION: dict = {
     # (ea06b2b1; vault 483ab1c)
     "669": FOLDED_DONE,
     "670": FOLDED_DONE,
+    # F140 (2026-11-12, A10, addendum 1171): CL-673 a ruled re-run starts at the working-line tip; CL-674 a red's
+    # probe window ends at the pinned head, so ENV means green at the pin; CL-675 submit pins the working-line tip
+    # (86a323c8, bd47bcf2; vault da3800f, 7cd42b9)
+    "673": FOLDED_DONE,
+    "674": FOLDED_DONE,
+    "675": FOLDED_DONE,
     # F119 (2026-11-11, A1, addendum 1143): CL-643 a name Claude Code generated binds no hand: the start hook
     # declines it and every act written under a session name asks who runs it (14d23e60, a037151a); CL-649
     # the nightly reads Session-Observed against Commit-Session, HC.governance.session_identity (037c56ee)
