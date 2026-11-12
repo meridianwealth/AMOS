@@ -353,8 +353,11 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
     alone_building = sorted(k for k in building if k in alone)
     for (wave, _), key in sorted(ready):
         waits = gate.get(tiers.get(key, 0), ())
+        # Hussain 2026-11-12 (notes under 1169): the gate reads BUILT, not CLOSED - a held cluster whose current
+        # hand has its close submitted (not `building`) no longer holds tier 3; an unhanded one, or one being built
+        # (again, after a red), still does - and the named exemptions never hold it
         before = sorted(k for k in rank if k not in finished and k != key and tiers.get(k) in waits
-                        and k not in TIER_GATE_EXEMPT)     # Hussain 2026-11-12, by name (note under 1169)
+                        and k not in TIER_GATE_EXEMPT and not (k in held and k not in building))
         if before:
             held_back[key] = [f"the tier gate (Hussain 2026-10-06): tier {tiers.get(key)} waits on "
                               f"{', '.join(before)} (tiers {'-'.join(str(t) for t in waits)}) unfinished"]

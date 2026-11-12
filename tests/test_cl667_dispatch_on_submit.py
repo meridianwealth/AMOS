@@ -722,3 +722,34 @@ def test_tier_gate_exemption_twin_a_listed_cluster_releases_and_an_unlisted_one_
     _assert_listed_releases_unlisted_holds(_pick)
     assert set(D.TIER_GATE_EXEMPT) == {"F149-AGENT-ROLE-REGISTRY", "F164-CLAUDE-MD-RESTRUCTURE"}
     assert all("addendum 1169" in v for v in D.TIER_GATE_EXEMPT.values())
+
+
+def _gate_pick(held, building, gate_reads_built=True):
+    tiers = {"T2-A": 2, "T3-A": 3}
+    p = D.pick_next(_batch(["T3-A"]), [["T2-A"], ["T3-A"]], blocked={}, finished=set(),
+                    held={k: "S-X" for k in held}, known=set(tiers), tiers=tiers, alone=set(),
+                    building=set(building) if gate_reads_built else set(held), gate={3: (1, 2)})
+    return p
+
+
+def _assert_submitted_close_releases_the_gate(pick_fn):
+    p = pick_fn(held=["T2-A"], building=[])                 # T2-A's close is submitted: built
+    assert p.cluster == "T3-A" and not p.research_only, p
+
+
+def test_tier_gate_reads_built_plant_a_submitted_close_still_holds_when_the_gate_reads_closed():
+    with pytest.raises(AssertionError):                   # the gate before the ruling: held means holding
+        _assert_submitted_close_releases_the_gate(lambda held, building: _gate_pick(held, building, False))
+
+
+def test_tier_gate_reads_built_twin_a_submitted_close_releases_the_gate():
+    _assert_submitted_close_releases_the_gate(_gate_pick)
+
+
+@pytest.mark.parametrize("held, building", [
+    (["T2-A"], ["T2-A"]),        # handed, no close submitted (or a red come back): still being built
+    ([], []),                    # not handed at all: unfinished
+])
+def test_tier_gate_reads_built_an_unsubmitted_build_still_holds(held, building):
+    p = _gate_pick(held, building)
+    assert p.research_only and "T2-A" in p.why, p
