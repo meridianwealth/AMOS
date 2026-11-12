@@ -99393,3 +99393,47 @@ FILES: adaptive_apex/governance/test_scanners.py; adaptive_apex/governance/hando
 - **The report line:** a hand made at a submit now ends with `dispatcher.REPORT_HAND`, which tells the session to report the hand to amos-assistant so Hussain clears it, and never to ask at its own terminal (addendum 1134). A9 waited about three hours on F138 without it.
 - **Tests:** closure set (test-select-4, 17 files), before 416 collected and 416 passed, after 419 collected and 419 passed. Two assertions that read the last line were moved in place to the line before it. The plant (the list emptied, so a listed cluster still holds) is RED, and its twin is GREEN.
 - **F160's close:** F160-20261112T133146Z-79 is cancelled with its reason and resubmitted, so the close covers this commit.
+
+## Addendum 1176 — F58-TRACKED-LIVE-STORES: CL-636 and CL-637 FIXED — a live store born after the untrack act is ignored at birth or by the next night, and the .gitignore generator keeps every byte outside its block on a CRLF copy (session A4, worktree wt-A4; 2026-11-12)
+
+**The hand.** F58-TRACKED-LIVE-STORES#2, rows CL-636 and CL-637, dispatched 2026-11-12 from batch B-1 (Hussain: "approved and keep f85"). Both rows were logged 2026-11-11 by A7 while building F151.
+
+**Route (R4).** The claim was "twenty-five live stores ... untracked and NOT ignored". On HEAD b7a988a3, `live_stores.drift` read **exposed 154**. CL-237's research note §6 declared the gap as "B has a lag ... the receipt names it the next night". By clause (c), that declaration explains why no mechanism exists, never how large the exposure is.
+- The record at step 5: work order **WO-2026-10-15-0002** (finding `F-MECH-ARCHITECTURE-ARCH.live_store_drift`) has been OPEN since 2026-10-15, with persistence escalated. The detector worked; the act it waits on had no actor.
+- Replayed on the live tree's own births since the act: **340 exposed file-days, the longest 15 days.** Among the exposed are the promotion chain, the shell-law refusal record, the close queue and the gate verdicts.
+- CL-637 was reproduced on the live `.gitignore`: one blank line after the end marker, and the 181-path block rewritten from CRLF to LF.
+
+**Built (98c9ca89).**
+- **(CL-636) Protection at birth.** `live_stores.leaving_prefixes`: each `AFTER_CENSUS_PREFIX` directory whose class leaves git is ONE line of the generated block. 188 of 188 births under them since the act are protected at birth. `git check-ignore` on 607 F/W paths ignores 0.
+- **(CL-636) Protection by the next night.** The nightly `ARCH.live_store_drift` now PROTECTS THEN READS (`live_stores.nightly_drift`). It writes the same block into git's untracked local exclude (`write_local_exclude`: `.git/info/exclude` under the common dir, read by `clean -fd`, `stash -u` and every worktree). Only leaving classes are written, and a path since classified to stay drops out. A worktree is refused, as is any change outside the block. The receipt then names only what is still exposed.
+- `tools/evidence_snapshot.py exclude [--write]` applies the same protection from a session.
+- **(CL-637)** `live_stores.outside_block` treats one CR LF or LF after the end marker as part of the block, and the block is written in the copy's own line ending. The tool refuses any change to the bytes outside the block, which its line-membership check could not see.
+- `gate_report.NON_RECORD_SITES` declares the gate's four throwaway-repository write sites.
+
+**Gate.** `scripts/mc_cl636_ignore_at_birth.py` reads **GREEN 6 of 6** on seeds 636, 637 and the fresh 90417, recorded under the CL-636 folder in `artifacts/`. The pre-registration (K1 to K5) is in the research note's sections 1 to 5, written before the first run.
+- `--plant-no-prefix` fails K2b.
+- `--plant-takes-staying` fails K4.
+- `--plant-lf-strip` fails K3 and K4. The K4 failure is the writer's own byte refusal firing.
+- Found by running: the first HEAD replay counted a store as protected if ANY `.gitignore` version had ever ignored it. A May version ignored all of `data/`. Corrected before the record: a version protects only on the days it is in force.
+
+**Applied to the live tree, same day.** `tools/evidence_snapshot.py exclude --write`, run from the live tree, added 20 paths to the local exclude. The prefix lines cover the other 134. Git's own hand lines were byte-identical, checked against a copy taken first. Drift read **exposed 154 → 0**, while unclassified 103 and stays_uncommitted 15 are named and left as they were, by design. The nightly keeps it so once a release carrying 98c9ca89 is adopted. Until then this one write stands, and any store born before the adoption is exposed until a session runs the tool again.
+
+**Suite.**
+- **New:** `tests/test_cl636_cl637_ignore_at_birth.py`, 16 tests. The plants failed on HEAD (11 failed, the 4 twins and table checks passed, before the worktree test was added); all 16 pass after.
+- **Closure set:** test-select-4, 230 files, plus 6 census files that glob `scripts/`.
+  - before, on an export of base b7a988a3: 3,981 collected, 3,927 passed, 16 skipped, 38 failed. The export carries no `.git` and no live stores. 36 of the 38 are that: no git working tree, a commit not found, a live store absent. The other 2 are the same two A1 reds read after. The collected counts differ by 3 rather than by the 16 new tests, and that is not explained here: parametrisations over live stores read a fixture-only `data/` in the export. The two runs agree on every non-environment failure;
+  - after: 3,984 collected, 3,981 passed, 1 skipped, 2 failed.
+- **Both failures are A1's CL-616 work, named:** `scripts/mc_cl616_robust_szz.py:73` in `test_git_env_census`, and the R-CL616 notes in `test_r24_proposal_legs`' ratchet. After syncing onto 172cbc3a the git-env census passes.
+- **Fold:** `test_one_register` and `test_id_registry`, 37 collected, 37 passed.
+
+LEFTOVERS: the 103 UNCLASSIFIED files under data/ stay exposed to git clean -fd and named nightly — `LIMIT — ignoring one would classify it, a person's act by live_stores' own rule; most are close_runs outputs and aux csv files, and classifying them is a candidate fault row for whoever owns those writers`
+
+LEFTOVERS: the committed .gitignore block still lags the local exclude by the stores born since a session last regenerated it — `LIMIT — by CL-237's limit a daemon never writes a tracked file; the local exclude carries the difference and the receipt counts what it added each night`
+
+LEFTOVERS: git clean -x and git stash --all still delete every ignored store — `LIMIT — no ignore file can stop either; both stay forbidden by the standing rule (CL-167) and detected by the floors and the snapshots`
+
+RULINGS: one self-resolved provisional, **R-CL636-1**. CL-237's limit *"the nightly does NOT write `.gitignore` itself: a tracked file written by a daemon is the CL-167 hazard in a new place"* does not reach git's untracked local exclude, so the nightly may write that. Researched (git's gitignore, git-clean and gitrepository-layout documentation, A) and break-tested (section 8 of the note). It is IN FORCE, AWAITING PRESENTATION, and is sent to amos-assistant. Reverted by removing one call in `nightly_drift`; the prefix lines need no ruling.
+
+FILES: adaptive_apex/governance/live_stores.py; adaptive_apex/governance/gate_report.py; tools/evidence_snapshot.py; scripts/run_health_checker.py; scripts/mc_cl636_ignore_at_birth.py; tests/test_cl636_cl637_ignore_at_birth.py; research/R-CL636-CL637-ignore-at-birth.md; artifacts/cl636_ignore_at_birth_2026-11-12/gate.json (all 98c9ca89); vault 05-build/open-items.md (075a59b, the two Status cells; b6ef5e59, their addendum citation struck from 1175 to 1176); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (22f84297, the fold on A10's 537aa548 after A10 released its whole-file claims: CL_DISPOSITION "636" and "637" FOLDED_DONE, FOLDED_CL_IDS, the ratchet 79 to 77 with its pin held at vault dbd4611, MEASURED with tools/ratchet_pin.py; d5038283 strikes the fold comments' addendum citation 1175 to 1176); MILESTONE_LEDGER.md (this addendum).
+
+*The number:* A10's F140 took addendum 1175 between my number check and my write. The vault cells and the fold comments cited 1175 and were corrected by strike (b6ef5e59, d5038283). Commit messages 98c9ca89, 075a59b and 22f84297 still say 1175; this addendum is their record.
