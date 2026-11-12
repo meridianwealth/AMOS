@@ -357,3 +357,337 @@ def reviewer_set(cases: Sequence[ReviewerCase],
     for cl, sha in out:
         merged.setdefault(sha, []).append(cl)
     return sorted((sha, tuple(cls)) for sha, cls in merged.items())
+
+
+# ------------------------------------------------------------------ robust SZZ (CL-616, the spot-check ruling)
+#
+# CL-616 RULED by Hussain (dated note under addendum 1162): the seed-616 spot-check held 3 of 4 named introducers
+# and failed CL-403. Blame was right (6763ef7b wrote the removed lines), but the bulk filter moved it out of the
+# ranked list, and a commit whose own message defers the fault ("pending CL-403") ranked in its place. "use proper
+# research, simulation and break testing to create a robust SZZ". research/R-CL616-robust-szz.md section 6 is the
+# method. `szz` above stays as built, as the comparison arm of the gate.
+
+#: Walk-past depth: how many cosmetic, late or deferring commits one line may be followed through. A priori:
+#: the simulation's deepest chain is 1, and 5 bounds a pathological history without cutting a real one short.
+WALK_DEPTH = 5
+_DEFER_WORD = re.compile(r"\b(pending|defer\w*|kept|keep\w*|deliberately|until)\b", re.I)
+_COMMENT_TAIL = re.compile(r"\s+#.*$")
+
+
+def normal_form(line: str) -> str:
+    """A line with whitespace and a trailing comment removed, and quote characters made one kind."""
+    t = _COMMENT_TAIL.sub("", line or "")
+    return re.sub(r"\s+", "", t).replace("'", '"')
+
+
+def cosmetic_pair(old: str, new: str) -> bool:
+    """Whether replacing `old` by `new` is cosmetic: equal normal forms, and a quote change only where neither
+    line holds both kinds of quote (swapping quotes in a line holding both changes what the string says: the
+    near-miss kind, research section 5, pre-mortem 2)."""
+    if normal_form(old) != normal_form(new):
+        return False
+    def code(s):
+        return _COMMENT_TAIL.sub("", s or "")
+    if code(old).replace(" ", "") == code(new).replace(" ", ""):
+        return True                                    # whitespace or a comment only
+    return not any("'" in code(x) and '"' in code(x) for x in (old, new))
+
+
+def removed_texts(fix_commit: str, loci: Sequence[str], git: Git) -> Dict[str, List[Tuple[int, str]]]:
+    """`removed_lines` with each line's text: (parent-side line number, text) per file."""
+    if not loci:
+        return {}
+    rc, out = git(["show", "-U0", "-w", "--no-color", "--format=", fix_commit, "--", *loci])
+    if rc != 0:
+        return {}
+    found: Dict[str, List[Tuple[int, str]]] = {}
+    path, line_no = None, 0
+    for row in out.splitlines():
+        if row.startswith("--- "):
+            src = row[4:].strip()
+            path = None if src == "/dev/null" else (src[2:] if src.startswith("a/") else src)
+            continue
+        if row.startswith("+++ "):
+            continue
+        m = _HUNK.match(row)
+        if m:
+            line_no = int(m.group(1))
+            continue
+        if path and row.startswith("-"):
+            if not _TRIVIAL_LINE.match(row[1:]):
+                found.setdefault(path, []).append((line_no, row[1:]))
+            line_no += 1
+    return {k: v for k, v in found.items() if v}
+
+
+#: Lines of context blamed on each side of a removed line. git's copy and move detection judges a CHUNK, and
+#: needs at least 40 alphanumeric characters for -C (its documented default): asked about one line, a short
+#: line moved with its function is never followed (measured in the gate's MOVE kind). A priori: 5 lines on
+#: each side covers a typical statement block; the answer kept is the asked line's alone.
+BLAME_CONTEXT = 5
+
+
+def _blame_lines(rev: str, path: str, lines: Sequence[int], git: Git) -> List[Tuple[str, str, int, str]]:
+    """(commit, path at that commit, line number there, text) per asked line, through moves and copies."""
+    rc, body = git(["show", f"{rev}:{path}"])
+    if rc != 0:
+        return []
+    size = len(body.splitlines())
+    want = set(lines)
+    args = ["blame", "-w", "-M", "-C", "-C", "--line-porcelain"]
+    for n in sorted(want):
+        args += ["-L", f"{max(1, n - BLAME_CONTEXT)},{min(size, n + BLAME_CONTEXT)}"]
+    rc, out = git(args + [rev, "--", path])
+    if rc != 0:
+        return []
+    got, seen, cur = [], set(), None
+    for row in out.splitlines():
+        parts = row.split(" ")
+        if not row.startswith("\t") and _FULL_SHA.match(parts[0]) and len(parts) in (3, 4):
+            cur = {"sha": parts[0], "orig": int(parts[1]), "final": int(parts[2])}
+        elif cur is not None and row.startswith("filename "):
+            cur["path"] = row[len("filename "):]
+        elif cur is not None and row.startswith("\t"):
+            if cur["final"] in want and cur["final"] not in seen:
+                seen.add(cur["final"])
+                got.append((cur["sha"], cur.get("path", path), cur["orig"], row[1:]))
+            cur = None
+    return got
+
+
+_HUNK2 = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
+
+
+def _replaced_line(sha: str, path: str, line: int, git: Git) -> Optional[Tuple[str, int, str]]:
+    """The line commit `sha` REPLACED to write line `line` of `path`: (old path, old line number, old text),
+    pairing the added and removed lines of one hunk by offset; None for a pure addition."""
+    r = _replaced_in(sha, path, line, git, ["--", path])
+    if r == "NEW_FILE":                                # created here, or renamed here: read the whole commit
+        r = _replaced_in(sha, path, line, git, [])
+    return None if r == "NEW_FILE" else r
+
+
+def _replaced_in(sha: str, path: str, line: int, git: Git, spec: List[str]):
+    rc, out = git(["show", "-U0", "-M", "--no-color", "--format=", sha, *spec])
+    if rc != 0:
+        return None
+    old_path = new_path = None
+    hunk = None
+
+    def hit(h):
+        if not h or h["new_path"] != path or not h["add"]:
+            return None
+        if not h["old_path"]:
+            return ("ADD",) if h["n0"] <= line < h["n0"] + len(h["add"]) else None
+        if not h["n0"] <= line < h["n0"] + len(h["add"]):
+            return None
+        if not h["rem"]:
+            return ("ADD",)
+        j = min(line - h["n0"], len(h["rem"]) - 1)
+        return h["old_path"], h["o0"] + j, h["rem"][j]
+
+    for row in out.splitlines():
+        if row.startswith("diff --git"):
+            r = hit(hunk)
+            if r:
+                return _resolved(hunk, r)
+            hunk = None
+            continue
+        if row.startswith("--- "):
+            src = row[4:].strip()
+            old_path = None if src == "/dev/null" else (src[2:] if src.startswith("a/") else src)
+            continue
+        if row.startswith("+++ "):
+            dst = row[4:].strip()
+            new_path = None if dst == "/dev/null" else (dst[2:] if dst.startswith("b/") else dst)
+            continue
+        m = _HUNK2.match(row)
+        if m:
+            r = hit(hunk)
+            if r:
+                return _resolved(hunk, r)
+            hunk = {"old_path": old_path, "new_path": new_path, "o0": int(m.group(1)), "n0": int(m.group(3)),
+                    "add": [], "rem": []}
+            continue
+        if hunk is not None and row.startswith("+"):
+            hunk["add"].append(row[1:])
+        elif hunk is not None and row.startswith("-"):
+            hunk["rem"].append(row[1:])
+    r = hit(hunk)
+    return _resolved(hunk, r) if r else None
+
+
+def _resolved(hunk, r):
+    """A hit in a hunk: the replaced line, None for a pure addition, or NEW_FILE when the file is new here."""
+    if r == ("ADD",):
+        return "NEW_FILE" if hunk["old_path"] is None else None
+    return r
+
+
+@dataclass(frozen=True)
+class RobustCase:
+    """One fixed fault read by the robust SZZ: every candidate with the evidence each rule read."""
+    cl: str
+    fix_commit: str
+    parent: str
+    status: str                       # NO_REMOVAL / NONE / SINGLE / BULK_BLOCKED / HAND_CHECK
+    attributed: Optional[str] = None  # the commit, for SINGLE only
+    candidates: Tuple[dict, ...] = ()  # ranked; each carries its rule readings
+    excluded: Tuple[dict, ...] = ()    # LATE or DEFERRED commits walked past, with the reason
+    walked: int = 0                    # cosmetic, late and deferring steps walked past
+    why: str = ""
+
+    def as_dict(self) -> dict:
+        return asdict(self)
+
+
+def robust_reviewer_set(cases: Sequence[RobustCase], hand: Dict[str, Optional[str]]) -> Dict[str, dict]:
+    """Re-derive the reviewer's cases from the robust readings (Hussain's ruling, dated note under 1162, step 5).
+    `hand` is each prior hand-check: the commit a person named, None for a case they rejected, absent when
+    never checked. One entry per case:
+      ADMITTED  (how "auto") a SINGLE whose one candidate added the removed lines, and no prior hand-check
+                rejected the case;
+      ADMITTED  (how "hand_agrees") a HAND_CHECK or BULK_BLOCKED case whose prior hand-check named the robust
+                top candidate, and that candidate added the removed lines;
+      HELD      every other case with candidates: it needs a NEW hand-check, and the reason says why;
+      OUT       NO_REMOVAL and NONE: nothing to attribute.
+    A prior hand-check is never trusted against the robust reading: where they differ the case is HELD."""
+    out: Dict[str, dict] = {}
+    for c in cases:
+        prior = hand.get(c.cl, "UNCHECKED") if c.cl in hand else "UNCHECKED"
+        top = c.candidates[0] if c.candidates else None
+        if c.status in ("NO_REMOVAL", "NONE"):
+            out[c.cl] = {"state": "OUT", "why": c.why or c.status}
+        elif c.status == "SINGLE":
+            if prior is None:
+                out[c.cl] = {"state": "HELD", "commit": c.attributed,
+                             "why": "a prior hand-check rejected the case; the robust reading attributes it"}
+            elif prior not in ("UNCHECKED",) and not c.attributed.startswith(prior):
+                out[c.cl] = {"state": "HELD", "commit": c.attributed,
+                             "why": f"the prior hand-check named {prior}; the robust reading names another"}
+            else:
+                out[c.cl] = {"state": "ADMITTED", "how": "auto", "commit": c.attributed}
+        elif prior not in ("UNCHECKED", None) and top and top["sha"].startswith(prior) and top["line_match"]:
+            out[c.cl] = {"state": "ADMITTED", "how": "hand_agrees", "commit": top["sha"], "status": c.status}
+        else:
+            why = ("never hand-checked" if prior == "UNCHECKED" else
+                   "the prior hand-check rejected it" if prior is None else
+                   f"the prior hand-check named {prior}, not the robust top candidate")
+            out[c.cl] = {"state": "HELD", "commit": top["sha"] if top else None, "status": c.status,
+                         "why": f"{c.status}: {why}"}
+    return out
+
+
+def _meta(sha: str, git: Git, cache: dict) -> dict:
+    if sha not in cache:
+        rc, out = git(["show", "-s", "--format=%cI%x00%B", sha])
+        date, _, msg = (out.partition("\x00") if rc == 0 else ("", "", ""))
+        rc, files = git(["show", "--name-only", "--format=", sha])
+        n = len([f for f in files.splitlines() if f.strip()]) if rc == 0 else 0
+        cache[sha] = {"date": date.strip(), "msg": msg, "files": n, "added": {}}
+    return cache[sha]
+
+
+def _added(sha: str, path: str, git: Git, cache: dict) -> set:
+    """The normal forms of the lines `sha` added to `path` (lazily, per file: a 2,000-file commit's whole diff
+    is never read)."""
+    meta = _meta(sha, git, cache)
+    if path not in meta["added"]:
+        rc, diff = git(["show", "-w", "-M", "--no-color", "--format=", sha, "--", path])
+        meta["added"][path] = {normal_form(r[1:]) for r in diff.splitlines()
+                               if r.startswith("+") and not r.startswith("+++")}
+    return meta["added"][path]
+
+
+def _after(date: str, logged_at: Optional[str]) -> bool:
+    if not logged_at or not date:
+        return False
+    from datetime import datetime
+    try:
+        return datetime.fromisoformat(date) > datetime.fromisoformat(logged_at)
+    except ValueError:
+        return False
+
+
+def defers(msg: str, cl: str) -> bool:
+    """Whether a commit message names fault `cl` beside a deferral word (it keeps the fault on purpose)."""
+    named = re.search(rf"(?<![\w-]){re.escape(cl)}(?!\d)", msg or "")
+    return bool(named) and bool(_DEFER_WORD.search(msg or ""))
+
+
+def szz_robust(cl: str, fix_commit: str, loci: Sequence[str], git: Git, *, logged_at: Optional[str] = None,
+               row_text: str = "", parent: Optional[str] = None, where: Sequence[str] = ()) -> RobustCase:
+    """The robust SZZ reading of one fixed fault (research/R-CL616-robust-szz.md section 6). Each removed line is
+    blamed through moves; a commit that only re-touched it cosmetically, that came after the fault was logged, or
+    that names the fault as deferred, is walked past to the line it replaced; a commit that WROTE the line and is
+    excluded leaves the line with no author. A bulk commit is flagged and kept. An attribution is made only when
+    the one remaining candidate (or a candidate the fault row names) added every removed line blamed on it."""
+    if parent is None:
+        rc, out = git(["rev-parse", fix_commit + "^"])
+        parent = out.strip() if rc == 0 else ""
+    # AMENDMENT A2 (research section 8, found by the real-data break test): blame only what the fix removed IN
+    # the modules the fault row names. A fix also edits its callers and tests; their removed lines are not the
+    # fault's own code (CL-560: the fault is in release_gates, the fix's removed lines are test_select's).
+    on_locus = [x for x in loci if x in set(where)] if where else list(loci)
+    removed = removed_texts(fix_commit, on_locus, git)
+    if not removed:
+        return RobustCase(cl, fix_commit, parent, "NO_REMOVAL",
+                          why=("the fix removes no substantive line in the module(s) the row names" if where else
+                               "the fix removes no substantive line, so SZZ has nothing to blame"))
+    cache: dict = {}
+    lines: Dict[str, List[str]] = {}
+    excluded: Dict[str, str] = {}
+    walked = 0
+    for path, rows in sorted(removed.items()):
+        for sha, opath, oline, text in _blame_lines(parent, path, [n for n, _ in rows], git):
+            depth, final, src_text = 0, sha, text
+            while depth < WALK_DEPTH:
+                meta = _meta(final, git, cache)
+                reason = ("LATE" if _after(meta["date"], logged_at) else
+                          "DEFERRED" if defers(meta["msg"], cl) else None)
+                prev = _replaced_line(final, opath, oline, git)
+                cosmetic = prev is not None and cosmetic_pair(prev[2], src_text)
+                if not (reason or cosmetic):
+                    break
+                if reason:
+                    excluded.setdefault(final, reason)
+                if prev is None:
+                    final = None
+                    break
+                back = _blame_lines(final + "^", prev[0], [prev[1]], git)
+                if not back:
+                    final = None
+                    break
+                final, opath, oline, src_text = back[0]
+                depth += 1
+                walked += 1
+            if final is not None and final not in excluded:
+                lines.setdefault(final, []).append((opath, src_text))   # the line as THIS commit wrote it
+    named = {m.group(0) for m in _SHA.finditer(row_text or "")}
+    cands = []
+    for sha, texts in lines.items():
+        meta = _meta(sha, git, cache)
+        cands.append({"sha": sha, "lines": len(texts), "files": meta["files"], "date": meta["date"],
+                      "bulk": meta["files"] > BULK_FILES,
+                      "named": any(sha.startswith(x) for x in named),
+                      "line_match": all(normal_form(t) in _added(sha, p, git, cache) for p, t in texts)})
+    cands.sort(key=lambda c: (not c["named"], -c["lines"], c["sha"]))
+    ex = tuple({"sha": s, "reason": r} for s, r in sorted(excluded.items()))
+    base = dict(cl=cl, fix_commit=fix_commit, parent=parent, candidates=tuple(cands), excluded=ex, walked=walked)
+    if not cands:
+        return RobustCase(**base, status="NONE", why="every blamed line leads to an excluded commit or no author")
+    top = cands[0]
+    # AMENDMENT A1 (research section 8): a commit id in the fault row ranks first and NEVER attributes on its own
+    # authority. Measured on the real rows: a row names a commit as evidence ("landed at", "measured at",
+    # "(commit X)") as often as as the cause, and 3 of 13 named readings were rejected by the hand-check.
+    if top["bulk"]:
+        return RobustCase(**base, status="BULK_BLOCKED",
+                          why=f"the top candidate changed {top['files']} files (> {BULK_FILES}): a person reads it")
+    if len(cands) == 1:
+        if top["line_match"]:
+            return RobustCase(**base, status="SINGLE", attributed=top["sha"],
+                              why="the fault row also names it" if top["named"] else "")
+        return RobustCase(**base, status="HAND_CHECK", why="the one candidate did not add the removed lines")
+    return RobustCase(**base, status="HAND_CHECK",
+                      why=f"{len(cands)} candidates: a person names the introducer"
+                          + ("; the fault row names the first" if top["named"] else ""))

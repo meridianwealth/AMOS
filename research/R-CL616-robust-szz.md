@@ -138,3 +138,76 @@ with no truth for one introducer).
 `random.Random(61612).sample(sorted(ids), 8)`.
 
 A clause passes only as written. A failed clause is reported failed, not re-worded.
+
+## 8. Results, and two amendments the real-data break test forced (written after the gate's first run)
+
+**Run 1, as pre-registered** (`artifacts/cl616_robust_szz/run1_pre_amendment/`). Every clause HOLDS on both seeds:
+- **S1:** robust precision 96 of 96, Wilson lower bound 0.962.
+- **S2:** the as-built method scores 24 of 84 (0.286), so the gap is 14.5 standard errors.
+- **S3:** the robust method is correct on every kind with one true introducer.
+- **S4:** TWO_AUTHOR is never attributed.
+- **S6:** no true introducer is excluded.
+- **S5:** on the real cases, CL-403 reads BULK_BLOCKED with 6763ef7b on top, line-match verified. edd65fbd and 6f199556 are walked past as LATE.
+
+Two fixes to the planter and the method came before the first complete run; neither moves a criterion.
+(1) The planted functions were lengthened, because `git blame -C` needs a moved block of 40 alphanumeric
+characters (git's documented default).
+(2) `_blame_lines` blames BLAME_CONTEXT = 5 lines either side of each removed line and keeps only the asked
+line's answer. Asked about one line, copy detection sees a one-line chunk and never follows a short line
+through a move. That holds for real code, not only the toy.
+
+**The real-data break test then failed two rules, and both are amended.**
+- **A1. NAMED cannot be made honest.** A row names a commit as evidence ("landed at", "measured at", "(commit
+  X)") as often as it names the cause: 3 of the 13 NAMED readings (CL-450, CL-577, CL-625) were commits the
+  hand-check had rejected as introducers. A cue-word list fitted to these same rows would be a hindsight
+  label. So a named commit now RANKS FIRST and never attributes on its own authority. The pre-registered
+  NAMED status is removed, and the NAMED kind now reads HAND_CHECK.
+- **A2. Blame only the named module.** CL-560's SINGLE attribution rested on lines the fix removed outside
+  the module its row names. The hand-check's reason: *"the fault is in release_gates; the fix's removed lines
+  are test_select's"*. `szz_robust` now blames only removed lines in the row's Where modules, and a fix that
+  removes nothing there reads NO_REMOVAL.
+- **Both were found on the same real cases they now read**, which is a hindsight risk. The fresh spot-check
+  below is their out-of-sample test.
+
+**Run 2, with the amendments** (`artifacts/cl616_robust_szz/mc_6161.json`, `mc_6162.json`, `real_6161.json`).
+Every clause HOLDS on both seeds:
+- **S1:** 84 of 84, Wilson lower bound 0.956.
+- **S2:** 14.5 standard errors.
+- **S3, S4 and S6** hold.
+- **S5:** CL-589 now reads SINGLE 110bc400 and CL-590 SINGLE dff146e4, the introducers Hussain verified.
+  CL-617 abstains (HAND_CHECK), and CL-403 is BULK_BLOCKED on 6763ef7b.
+
+**Real cases, run 2.** 93 cases read: 42 SINGLE, 24 BULK_BLOCKED, 18 HAND_CHECK, 8 NO_REMOVAL, 1 NONE.
+
+**S6 on real cases, per rule.**
+- LATE excluded 11 commits. The ONLY hand-accepted introducer among them is edd65fbd, the one Hussain's
+  spot-check refuted.
+- DEFERRED excluded none. A deferral that names the fault's id comes after the id exists, so LATE catches
+  it first. DEFERRED stays as the backstop for a deferral written between the id's issue and the row's
+  vault commit.
+- Six cases walked past at least one commit.
+
+**What the method still misses (stated, not hidden).**
+- A fault whose cause is an ABSENCE has no introducing change (Rodríguez-Pérez 2020). The method reads it
+  NONE or NO_REMOVAL only when the fix removes nothing in the module the row names. A fix that rewrites
+  surrounding code still yields a candidate. The hand-check and the spot-check are the guard.
+- The simulation's worlds differ between seeds only in constants and order, so seed 6162 repeats 6161's
+  numbers exactly. It shows the result is not an accident of one draw of constants, not that it holds across
+  different histories.
+
+## 9. The re-derivation and the fresh spot-check (step 5)
+
+`scripts/run_robust_szz_rederive.py --on 2026-11-12`, writing
+`artifacts/cl616_robust_szz/reviewer_cases_robust_2026-11-12.json` through `role_cases.robust_reviewer_set`.
+
+- **ADMITTED 41:** 37 automatic (SINGLE, line-match verified, no prior hand-check against it) and 4 where the
+  prior hand-check named the robust top candidate.
+- **HELD 43**, each needing a NEW hand-check: 24 BULK_BLOCKED, 14 HAND_CHECK, and 5 SINGLE cases a prior
+  hand-check had rejected.
+- **OUT 9.**
+- **34 distinct introducing commits** in the reviewer set (38 before).
+- **The fresh spot-check, seed 61612 as pre-registered:** CL-542 (98c35a96), CL-590 (dff146e4), CL-435
+  (83ce489c), CL-245 (b7ff7f92), CL-471 (35e0f1c5), CL-431 (aa920f55), CL-436 (7372335b, hand agrees),
+  CL-583 (650adf9e, hand agrees). CL-590 was in the first spot-check as well; the draw is kept as
+  pre-registered and not redrawn.
+- The result is Hussain's.

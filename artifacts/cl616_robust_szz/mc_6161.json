@@ -1,0 +1,477 @@
+{
+ "R24": {
+  "red": [
+   "BULK: the as-built filter drops the true introducer (it reads NONE or a wrong single)",
+   "DEFER: a commit naming the fault as deferred is attributed",
+   "LATE: a partial fix after the fault was logged is attributed",
+   "COSMETIC: a comment or quote re-touch is attributed in place of the author",
+   "MOVE: the commit that moved the function is attributed",
+   "TWO_AUTHOR: one of two writers is attributed automatically",
+   "NEAR_MISS: a quote swap that changes the string is walked past as cosmetic"
+  ],
+  "green": [
+   "CLEAN and NAMED: the planted introducer is attributed",
+   "BULK: the case reads BULK_BLOCKED with the true introducer on top, never a silent second choice",
+   "DEFER, DEFER_AND_ADD, LATE, COSMETIC, MOVE: walked back to the planted introducer",
+   "NEAR_MISS: the quote swap stays the introducer",
+   "TWO_AUTHOR: HAND_CHECK, no automatic attribution"
+  ]
+ },
+ "seed": 6161,
+ "per_kind": 12,
+ "S1": {
+  "holds": true,
+  "precision": 1.0,
+  "lower": 0.9563,
+  "correct": 84,
+  "auto": 84
+ },
+ "S2": {
+  "holds": true,
+  "robust": 1.0,
+  "as_built": 0.2857,
+  "as_built_correct": 24,
+  "as_built_auto": 84,
+  "diff_over_se": 14.49
+ },
+ "S3": {
+  "holds": true,
+  "by_kind": {
+   "CLEAN": {
+    "as_built": {
+     "auto": 12,
+     "correct": 12,
+     "n": 12
+    },
+    "robust": {
+     "auto": 12,
+     "correct": 12,
+     "n": 12
+    }
+   },
+   "BULK": {
+    "as_built": {
+     "auto": 0,
+     "correct": 0,
+     "n": 12
+    },
+    "robust": {
+     "auto": 0,
+     "correct": 0,
+     "n": 12
+    }
+   },
+   "DEFER": {
+    "as_built": {
+     "auto": 12,
+     "correct": 0,
+     "n": 12
+    },
+    "robust": {
+     "auto": 12,
+     "correct": 12,
+     "n": 12
+    }
+   },
+   "DEFER_AND_ADD": {
+    "as_built": {
+     "auto": 12,
+     "correct": 0,
+     "n": 12
+    },
+    "robust": {
+     "auto": 12,
+     "correct": 12,
+     "n": 12
+    }
+   },
+   "COSMETIC": {
+    "as_built": {
+     "auto": 12,
+     "correct": 0,
+     "n": 12
+    },
+    "robust": {
+     "auto": 12,
+     "correct": 12,
+     "n": 12
+    }
+   },
+   "NEAR_MISS": {
+    "as_built": {
+     "auto": 12,
+     "correct": 12,
+     "n": 12
+    },
+    "robust": {
+     "auto": 12,
+     "correct": 12,
+     "n": 12
+    }
+   },
+   "MOVE": {
+    "as_built": {
+     "auto": 12,
+     "correct": 0,
+     "n": 12
+    },
+    "robust": {
+     "auto": 12,
+     "correct": 12,
+     "n": 12
+    }
+   },
+   "LATE": {
+    "as_built": {
+     "auto": 12,
+     "correct": 0,
+     "n": 12
+    },
+    "robust": {
+     "auto": 12,
+     "correct": 12,
+     "n": 12
+    }
+   },
+   "NAMED": {
+    "as_built": {
+     "auto": 0,
+     "correct": 0,
+     "n": 12
+    },
+    "robust": {
+     "auto": 0,
+     "correct": 0,
+     "n": 12
+    }
+   },
+   "TWO_AUTHOR": {
+    "as_built": {
+     "auto": 0,
+     "correct": 0,
+     "n": 12
+    },
+    "robust": {
+     "auto": 0,
+     "correct": 0,
+     "n": 12
+    }
+   }
+  }
+ },
+ "S4": {
+  "holds": true,
+  "two_author_auto": 0
+ },
+ "S6": {
+  "holds": true,
+  "truth_excluded": {},
+  "robust_status_by_kind": {
+   "CLEAN": {
+    "SINGLE": 12
+   },
+   "NAMED": {
+    "HAND_CHECK": 12
+   },
+   "COSMETIC": {
+    "SINGLE": 12
+   },
+   "MOVE": {
+    "SINGLE": 12
+   },
+   "DEFER_AND_ADD": {
+    "SINGLE": 12
+   },
+   "DEFER": {
+    "SINGLE": 12
+   },
+   "LATE": {
+    "SINGLE": 12
+   },
+   "TWO_AUTHOR": {
+    "HAND_CHECK": 12
+   },
+   "BULK": {
+    "BULK_BLOCKED": 12
+   },
+   "NEAR_MISS": {
+    "SINGLE": 12
+   }
+  }
+ },
+ "S5": {
+  "holds": true,
+  "cl403_to_edd65fbd": false,
+  "spot_three_ok": true,
+  "spot": {
+   "CL-589": "SINGLE 110bc40064",
+   "CL-590": "SINGLE dff146e480",
+   "CL-617": "HAND_CHECK ",
+   "CL-403": "BULK_BLOCKED "
+  },
+  "hand_disagreements": [
+   {
+    "cl": "CL-359",
+    "hand": "8020622a",
+    "robust_status": "BULK_BLOCKED",
+    "robust_top": "599f5217f2",
+    "excluded": []
+   },
+   {
+    "cl": "CL-403",
+    "hand": "edd65fbd",
+    "robust_status": "BULK_BLOCKED",
+    "robust_top": "6763ef7bf3",
+    "excluded": [
+     [
+      "edd65fbda3",
+      "LATE"
+     ]
+    ]
+   },
+   {
+    "cl": "CL-421",
+    "hand": null,
+    "robust_status": "BULK_BLOCKED",
+    "robust_top": "47a300727c",
+    "excluded": []
+   },
+   {
+    "cl": "CL-424",
+    "hand": null,
+    "robust_status": "HAND_CHECK",
+    "robust_top": "0f2d6e1d61",
+    "excluded": []
+   },
+   {
+    "cl": "CL-440",
+    "hand": null,
+    "robust_status": "BULK_BLOCKED",
+    "robust_top": "b1624f6f9f",
+    "excluded": []
+   },
+   {
+    "cl": "CL-442",
+    "hand": null,
+    "robust_status": "HAND_CHECK",
+    "robust_top": "03d039c9e1",
+    "excluded": []
+   },
+   {
+    "cl": "CL-449",
+    "hand": null,
+    "robust_status": "BULK_BLOCKED",
+    "robust_top": "6fea98bb6e",
+    "excluded": []
+   },
+   {
+    "cl": "CL-450",
+    "hand": null,
+    "robust_status": "HAND_CHECK",
+    "robust_top": "b8d2ac5bda",
+    "excluded": []
+   },
+   {
+    "cl": "CL-457",
+    "hand": null,
+    "robust_status": "BULK_BLOCKED",
+    "robust_top": "599f5217f2",
+    "excluded": []
+   },
+   {
+    "cl": "CL-474",
+    "hand": null,
+    "robust_status": "HAND_CHECK",
+    "robust_top": "7f45746b03",
+    "excluded": [
+     [
+      "2f79d34667",
+      "LATE"
+     ]
+    ]
+   },
+   {
+    "cl": "CL-492",
+    "hand": null,
+    "robust_status": "BULK_BLOCKED",
+    "robust_top": "2b56a7602f",
+    "excluded": []
+   },
+   {
+    "cl": "CL-493",
+    "hand": null,
+    "robust_status": "HAND_CHECK",
+    "robust_top": "0c887a5d54",
+    "excluded": []
+   },
+   {
+    "cl": "CL-503",
+    "hand": null,
+    "robust_status": "HAND_CHECK",
+    "robust_top": "98b81884ec",
+    "excluded": [
+     [
+      "cce869abde",
+      "LATE"
+     ]
+    ]
+   },
+   {
+    "cl": "CL-522",
+    "hand": null,
+    "robust_status": "BULK_BLOCKED",
+    "robust_top": "d580002ebe",
+    "excluded": []
+   },
+   {
+    "cl": "CL-524",
+    "hand": null,
+    "robust_status": "BULK_BLOCKED",
+    "robust_top": "d580002ebe",
+    "excluded": []
+   },
+   {
+    "cl": "CL-529",
+    "hand": null,
+    "robust_status": "HAND_CHECK",
+    "robust_top": "25cbd04e0a",
+    "excluded": []
+   },
+   {
+    "cl": "CL-531",
+    "hand": "25cbd04e",
+    "robust_status": "BULK_BLOCKED",
+    "robust_top": "7cad5741b7",
+    "excluded": [
+     [
+      "b3574b620d",
+      "LATE"
+     ]
+    ]
+   },
+   {
+    "cl": "CL-553",
+    "hand": null,
+    "robust_status": "SINGLE",
+    "robust_top": "521e6f1b63",
+    "excluded": []
+   },
+   {
+    "cl": "CL-560",
+    "hand": null,
+    "robust_status": "SINGLE",
+    "robust_top": "6ce4028c9f",
+    "excluded": []
+   },
+   {
+    "cl": "CL-574",
+    "hand": null,
+    "robust_status": "SINGLE",
+    "robust_top": "b12fbaade4",
+    "excluded": []
+   },
+   {
+    "cl": "CL-576",
+    "hand": null,
+    "robust_status": "SINGLE",
+    "robust_top": "9486f3cc5b",
+    "excluded": []
+   },
+   {
+    "cl": "CL-577",
+    "hand": null,
+    "robust_status": "SINGLE",
+    "robust_top": "9486f3cc5b",
+    "excluded": []
+   },
+   {
+    "cl": "CL-584",
+    "hand": null,
+    "robust_status": "BULK_BLOCKED",
+    "robust_top": "4c2c6d8de1",
+    "excluded": []
+   },
+   {
+    "cl": "CL-591",
+    "hand": null,
+    "robust_status": "HAND_CHECK",
+    "robust_top": "b12fbaade4",
+    "excluded": []
+   },
+   {
+    "cl": "CL-592",
+    "hand": null,
+    "robust_status": "HAND_CHECK",
+    "robust_top": "b12fbaade4",
+    "excluded": []
+   },
+   {
+    "cl": "CL-593",
+    "hand": null,
+    "robust_status": "HAND_CHECK",
+    "robust_top": "ece0ecc438",
+    "excluded": []
+   },
+   {
+    "cl": "CL-599",
+    "hand": null,
+    "robust_status": "HAND_CHECK",
+    "robust_top": "42cb5bba02",
+    "excluded": []
+   },
+   {
+    "cl": "CL-604",
+    "hand": "b12fbaad",
+    "robust_status": "NONE",
+    "robust_top": null,
+    "excluded": [
+     [
+      "bfa73b684c",
+      "LATE"
+     ]
+    ]
+   },
+   {
+    "cl": "CL-611",
+    "hand": null,
+    "robust_status": "HAND_CHECK",
+    "robust_top": "42cb5bba02",
+    "excluded": [
+     [
+      "b1177ca35f",
+      "LATE"
+     ]
+    ]
+   },
+   {
+    "cl": "CL-617",
+    "hand": "b282d31b",
+    "robust_status": "HAND_CHECK",
+    "robust_top": "7cf7e00ec7",
+    "excluded": []
+   },
+   {
+    "cl": "CL-620",
+    "hand": null,
+    "robust_status": "BULK_BLOCKED",
+    "robust_top": "078c18798d",
+    "excluded": []
+   },
+   {
+    "cl": "CL-625",
+    "hand": null,
+    "robust_status": "HAND_CHECK",
+    "robust_top": "72a699875d",
+    "excluded": []
+   }
+  ],
+  "n_real": 93,
+  "robust_status": {
+   "BULK_BLOCKED": 24,
+   "HAND_CHECK": 18,
+   "NONE": 1,
+   "NO_REMOVAL": 8,
+   "SINGLE": 42
+  }
+ }
+}
