@@ -1793,6 +1793,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the dispatcher hands an alone cluster beside others and its waiting
     # claim can starve
     "CL-670": "K00:design",
+    # CL-486's skew on the creation side: a ruled convention version bypasses
+    # the cell scope
+    "CL-671": "K06",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
