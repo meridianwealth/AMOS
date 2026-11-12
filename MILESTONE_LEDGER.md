@@ -99145,3 +99145,51 @@ FILES: adaptive_apex/governance/dispatcher.py; tests/test_cl667_dispatch_on_subm
 - **Tests:** closure set (test-select-4, 16 files), before 396 collected and 396 passed, after 397 collected and 397 passed. Two assertions on the old words were updated in place in their own functions, and one test was added.
 - **F160's close** F160-20261112T131846Z-78 was cancelled with its reason and resubmitted, so the close covers this commit.
 - **Recorded from amos-assistant:** Hussain chose option 1. Hands given before the CL-669 fix follow the tier gate by instruction, so F45 (tier 3, handed to A10 at the F160 submit) stays RESEARCH ONLY, with no claim, until amos-assistant says tiers 1-2 have finished.
+
+## Addendum 1170 — F149 CL-616: the SZZ challenge set (22 challenges and 8 combinations planted with known truths) and method version 2, which makes no wrong automatic attribution on any of them; the real cases re-derived and a fresh spot-check drawn (session A1; 2026-11-12)
+
+**The hand.** amos-assistant relayed Hussain's word on the second spot-check, which was recorded under addendum 1167. Seed 61612 held 7 of 8 and failed CL-245. His ruling: *"run a simulation with multiple kinds of challenges SZZ can face when going through commits so rather than waiting for a problem through spot checks. lets build a simulation full of challenges it can face and then fix wherever it broke and then we do a spot check"*. Worked on tree wt-A1. No model was run, nothing was spent, and there was no live act.
+
+**Why CL-245 failed (route, R4).** `role_cases._blame_lines` blamed with git's copy detection, `-C -C`, which cannot tell a MOVE from a COPY. The 5-line context made a chunk long enough to match a commit in another file that shared the line. The walk past the LATE 56a62aea therefore crossed into b7ff7f92, on one line incidental to the mechanism.
+
+**The challenge set (`research/R-CL616-szz-challenges.md`, pre-registered at 862f1527).** 21 graded challenges and 8 combinations, each planted with a known truth, an introducer or NONE. C6W, the wrong-variable bug that looks like a rename, was added in the build as L2's own break test.
+
+**Method version 2 (`role_cases.szz_robust`, `ROBUST_VERSION` 2; version 1 kept behind `version=1`).**
+- L1, lineage: blame with `-w -M` only. A cross-file move is followed only when a block of at least `MOVE_BLOCK` (3) consecutive lines left exactly one other file in the same commit. A copy stops at the copying commit.
+- L2, a refactoring rename: the old name is gone after the commit and the new name was absent before it.
+- L3, evidence weight: an automatic attribution needs at least `MIN_EVIDENCE_LINES` (2) removed lines.
+- L4, meta-changes: a merge is never named automatically.
+
+**Measured (`scripts/mc_cl616_szz_challenges.py`).**
+- Run 1: version 1 was WRONG on 24 cases (C6, C6+C5, C13). Version 2 as first written broke the move (C2, C5+C2, C10+C2: 24 WRONG), because a 12-character floor rejected every short fault line. One planter bug was also corrected.
+- The block rule replaced the floor, and the WHOLE set was re-run.
+- Run 2, seeds 7101 and 7102: version 2 makes zero wrong automatic attributions on every challenge and combination, 168 of 168 correct (Wilson lower bound 0.978). C1 is 8 of 8, and K1 to K5 hold. CL-245's shape (C3+C11+C14) is held.
+- **C7, the residual risk, stated:** a semantic rewrite of EVERY fault line that keeps the bug is indistinguishable by text from an introduction, so it would be attributed to the rewriter. The spot-check is the only guard.
+
+**Re-derived** (`scripts/run_robust_szz_rederive.py --version 2`, writing `artifacts/cl616_robust_szz/reviewer_cases_v2_2026-11-12.json`):
+- 34 ADMITTED: 29 automatic, and 5 where the hand-check agrees.
+- 50 HELD and 9 OUT.
+- 27 introducing commits.
+- Seven cases moved from ADMITTED to HELD, mostly under L3: CL-245, CL-439, CL-504, CL-526, CL-542, CL-549, CL-563. CL-542 held in the second spot-check, so L3 holds some true cases. That is the pre-registered price of the safe answer.
+
+**The fresh spot-check, seed 71612 as pre-registered:** CL-436 (7372335b), CL-461 (724987ff), CL-455 (4ad53b4c), CL-594 (6ce09c41), CL-613 (6ce4028c), CL-445 (b8d2ac5b), CL-465 (6c3e754c), CL-583 (650adf9e).
+
+**Built (b6c74ca9).**
+- `adaptive_apex/governance/role_cases.py` (version 2)
+- `scripts/mc_cl616_szz_challenges.py`
+- `scripts/mc_cl616_robust_szz.py`: pinned to version 1, its pre-registration, with a versioned real-case reader
+- `scripts/run_robust_szz_rederive.py`: versioned
+- `tests/test_cl616_szz_challenges.py`
+- `tests/test_cl616_robust_szz.py`: pinned to version 1
+- `gate_report.NON_RECORD_SITES`: declares the planted-repository write
+
+**Suite.** Closure set: 225 collected and 225 passed before (HEAD), 258 collected and 258 passed after (adds 33).
+
+LEFTOVERS: the fresh spot-check of 8 (seed 71612) has no result — `RULING CL-616`
+LEFTOVERS: 27 introducing commits are fewer than 30, and the 50 HELD cases can add to them only through new hand-checks, and the reviewer's qualification spend stays held — `RULING CL-616`
+LEFTOVERS: the eight roles named and not defined are presented one by one as each is defined — `RULING CL-616`
+LEFTOVERS: a semantic rewrite of every fault line that keeps the bug is attributed to the rewriter (C7) — `LIMIT — indistinguishable by text, and the spot-check is its only guard`
+LEFTOVERS: the challenges are the ones we thought of — `LIMIT — a real failure found later becomes a new challenge in the set, never a one-off patch`
+
+RULINGS: the spot-check result and the route for the held cases go to Hussain through amos-assistant under CL-616. The method changes were built as pre-registered; one was fixed after run 1, as Hussain's "fix wherever it broke" asks, and re-run on the whole set. No provisional was self-resolved.
+FILES: MILESTONE_LEDGER.md (this addendum); adaptive_apex/governance/role_cases.py; adaptive_apex/governance/gate_report.py; research/R-CL616-szz-challenges.md; scripts/mc_cl616_szz_challenges.py; scripts/mc_cl616_robust_szz.py; scripts/run_robust_szz_rederive.py; tests/test_cl616_szz_challenges.py; tests/test_cl616_robust_szz.py; artifacts/cl616_szz_challenges (run 1 kept, run 2 for both seeds); artifacts/cl616_robust_szz (the version 2 re-derivation).
