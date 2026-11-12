@@ -610,31 +610,6 @@ def _gated(batch_keys, waves, *, tiers, held=(), building=(), alone=(), finished
                        held={k: "S-X" for k in held}, known=set(tiers), **kw)
 
 
-def _assert_no_tier3_build_while_tier2_unfinished(pick):
-    assert pick.cluster != "T3-A" or pick.research_only, pick
-
-
-def test_h10_plant_the_ungated_pick_hands_tier_3_while_tier_2_is_held():
-    p = _gated(["T2-A", "T3-A"], [["T2-A"], ["T3-A"]], tiers={"T2-A": 2, "T3-A": 3}, held=["T2-A"], gates=False)
-    with pytest.raises(AssertionError):
-        _assert_no_tier3_build_while_tier2_unfinished(p)
-
-
-def test_h10_twin_tier_3_is_research_only_while_tier_2_is_unfinished_and_names_it():
-    p = _gated(["T2-A", "T3-A"], [["T2-A"], ["T3-A"]], tiers={"T2-A": 2, "T3-A": 3}, held=["T2-A"],
-               building=["T2-A"])
-    _assert_no_tier3_build_while_tier2_unfinished(p)
-    assert p.cluster == "T3-A" and p.research_only and "tier gate" in p.why and "T2-A" in p.why
-
-
-def test_h10_a_tier_2_outside_the_batch_still_gates_and_once_finished_tier_3_is_built():
-    tiers = {"T2-OUT": 2, "T3-A": 3}
-    p = _gated(["T3-A"], [["T2-OUT"], ["T3-A"]], tiers=tiers)
-    assert p.research_only and "T2-OUT" in p.why
-    p = _gated(["T3-A"], [["T3-A"]], tiers=tiers, finished=["T2-OUT"])      # done: no longer in the waves
-    assert p.cluster == "T3-A" and not p.research_only
-
-
 def test_h10_a_ready_tier_2_is_handed_before_any_tier_3_research():
     p = _gated(["T3-A", "T2-B"], [["T2-B"], ["T3-A"]], tiers={"T2-B": 2, "T3-A": 3})
     assert p.cluster == "T2-B" and not p.research_only
@@ -699,57 +674,55 @@ def test_a_submit_hand_tells_the_session_to_bring_the_clear_to_the_assistant():
     assert "do not ask for the clear at this terminal" in D.REPORT_HAND
 
 
-def _assert_listed_releases_unlisted_holds(pick_fn):
-    tiers = {"F149-AGENT-ROLE-REGISTRY": 1, "T2-UNLISTED": 2, "T3-A": 3}
-    listed = pick_fn(["T3-A"], [["F149-AGENT-ROLE-REGISTRY"], ["T3-A"]], tiers)
-    assert listed.cluster == "T3-A" and not listed.research_only, listed
-    unlisted = pick_fn(["T3-A"], [["T2-UNLISTED"], ["T3-A"]], tiers)
-    assert unlisted.research_only and "T2-UNLISTED" in unlisted.why, unlisted
+
+# ------------------------------------------------------------------ the tier order is a PRIORITY, not a block
+# Hussain 2026-11-12 (dated note under addendum 1169): "tier 3 doesnt have to wait for 1 and 2 to finish building
+# but tier 1 and 2 should be delegated first". Supersedes the block of H10 and its two refinements of the same day.
+TIERS = {"T2-A": 2, "T2-B": 2, "T3-A": 3}
 
 
-def _pick(batch, waves, tiers):
-    return D.pick_next(_batch(batch), waves, blocked={}, finished=set(), held={}, known=set(tiers),
-                       tiers=tiers, alone=set(), building=set(), gate={3: (1, 2)})
+def _priority_pick(batch, waves, held=(), building=()):
+    return D.pick_next(_batch(batch), waves, blocked={}, finished=set(), held={k: "S-X" for k in held},
+                       known=set(TIERS), tiers=TIERS, alone=set(), building=set(building), gate={3: (1, 2)})
 
 
-def test_tier_gate_exemption_plant_without_the_named_list_a_listed_cluster_still_holds(monkeypatch):
-    monkeypatch.setattr(D, "TIER_GATE_EXEMPT", {})
-    with pytest.raises(AssertionError):
-        _assert_listed_releases_unlisted_holds(_pick)
-
-
-def test_tier_gate_exemption_twin_a_listed_cluster_releases_and_an_unlisted_one_holds():
-    _assert_listed_releases_unlisted_holds(_pick)
-    assert set(D.TIER_GATE_EXEMPT) == {"F149-AGENT-ROLE-REGISTRY", "F164-CLAUDE-MD-RESTRUCTURE"}
-    assert all("addendum 1169" in v for v in D.TIER_GATE_EXEMPT.values())
-
-
-def _gate_pick(held, building, gate_reads_built=True):
-    tiers = {"T2-A": 2, "T3-A": 3}
-    p = D.pick_next(_batch(["T3-A"]), [["T2-A"], ["T3-A"]], blocked={}, finished=set(),
-                    held={k: "S-X" for k in held}, known=set(tiers), tiers=tiers, alone=set(),
-                    building=set(building) if gate_reads_built else set(held), gate={3: (1, 2)})
+def _blocking_pick(batch, waves, held=(), building=()):
+    """The plant: the superseded gate, which held tier 3 while a tier-1/2 cluster was being built."""
+    p = _priority_pick(batch, waves, held, building)
+    if p.cluster and TIERS.get(p.cluster) == 3 and any(TIERS[k] < 3 for k in building):
+        return D.Pick(p.cluster, research_only=True, why="tier gate: waits on a tier-1/2 build")
     return p
 
 
-def _assert_submitted_close_releases_the_gate(pick_fn):
-    p = pick_fn(held=["T2-A"], building=[])                 # T2-A's close is submitted: built
+def _assert_tier_3_builds_while_tier_2_is_in_flight(pick_fn):
+    p = pick_fn(["T3-A"], [["T2-A"], ["T3-A"]], held=["T2-A"], building=["T2-A"])
     assert p.cluster == "T3-A" and not p.research_only, p
 
 
-def test_tier_gate_reads_built_plant_a_submitted_close_still_holds_when_the_gate_reads_closed():
-    with pytest.raises(AssertionError):                   # the gate before the ruling: held means holding
-        _assert_submitted_close_releases_the_gate(lambda held, building: _gate_pick(held, building, False))
+def test_priority_plant_a_gate_that_blocks_tier_3_on_an_in_flight_tier_2_build():
+    with pytest.raises(AssertionError):
+        _assert_tier_3_builds_while_tier_2_is_in_flight(_blocking_pick)
 
 
-def test_tier_gate_reads_built_twin_a_submitted_close_releases_the_gate():
-    _assert_submitted_close_releases_the_gate(_gate_pick)
+def test_priority_twin_tier_3_is_handed_to_build_once_no_tier_2_is_free():
+    _assert_tier_3_builds_while_tier_2_is_in_flight(_priority_pick)
+    p = _priority_pick(["T3-A"], [["T2-A"], ["T3-A"]], held=["T2-A"], building=["T2-A"])
+    assert "no tier-1/2 cluster is left to hand" in p.why
 
 
-@pytest.mark.parametrize("held, building", [
-    (["T2-A"], ["T2-A"]),        # handed, no close submitted (or a red come back): still being built
-    ([], []),                    # not handed at all: unfinished
-])
-def test_tier_gate_reads_built_an_unsubmitted_build_still_holds(held, building):
-    p = _gate_pick(held, building)
-    assert p.research_only and "T2-A" in p.why, p
+def test_priority_a_free_tier_2_is_handed_before_tier_3_whatever_the_order():
+    p = _priority_pick(["T3-A", "T2-B"], [["T3-A"], ["T2-B"]])          # tier 3 earlier in wave AND batch
+    assert p.cluster == "T2-B" and not p.research_only, p
+
+
+def test_priority_alone_and_the_ruling_blocked_path_stay():
+    p = D.pick_next(_batch(["T3-A"]), [["T2-A"], ["T3-A"]], blocked={}, finished=set(), held={"T2-A": "S"},
+                    known=set(TIERS), tiers=TIERS, alone={"T2-A"}, building={"T2-A"}, gate={3: (1, 2)})
+    assert p.research_only and "ALONE" in p.why
+    p = D.pick_next(_batch(["T3-A"]), [], blocked={"T3-A": ["CL-1"]}, finished=set(), held={},
+                    known=set(TIERS), tiers=TIERS, alone=set(), building=set(), gate={3: (1, 2)})
+    assert p.research_only and "CL-1" in p.why
+
+
+def test_priority_the_named_exemption_list_is_retired():
+    assert not hasattr(D, "TIER_GATE_EXEMPT")

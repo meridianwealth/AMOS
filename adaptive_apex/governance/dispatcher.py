@@ -351,22 +351,25 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
             skipped.append((key, "not in the build waves (no open row)"))
     held_back: Dict[str, List[str]] = {}
     alone_building = sorted(k for k in building if k in alone)
-    for (wave, _), key in sorted(ready):
-        waits = gate.get(tiers.get(key, 0), ())
-        # Hussain 2026-11-12 (notes under 1169): the gate reads BUILT, not CLOSED - a held cluster whose current
-        # hand has its close submitted (not `building`) no longer holds tier 3; an unhanded one, or one being built
-        # (again, after a red), still does - and the named exemptions never hold it
-        before = sorted(k for k in rank if k not in finished and k != key and tiers.get(k) in waits
-                        and k not in TIER_GATE_EXEMPT and not (k in held and k not in building))
-        if before:
-            held_back[key] = [f"the tier gate (Hussain 2026-10-06): tier {tiers.get(key)} waits on "
-                              f"{', '.join(before)} (tiers {'-'.join(str(t) for t in waits)}) unfinished"]
-            continue
+    # THE TIER ORDER IS A PRIORITY, NOT A BLOCK - RULED by Hussain 2026-11-12 (dated note under addendum 1169):
+    # "it shouldnt block tier 3 till tier 1 and 2 are built ... tier 3 doesnt have to wait for 1 and 2 to finish
+    # building but tier 1 and 2 should be delegated first". Every approved tier-1/2 cluster free to hand goes before
+    # any gated tier; once none is left to hand, the gated tier is handed for BUILD at once, whatever is in flight.
+    # It supersedes the block of 2026-10-06 as built for CL-669 and its two refinements of the same day.
+    def order(item):
+        (wave_i, pos), key_ = item
+        return (1 if tiers.get(key_, 0) in gate else 0, wave_i, pos)
+
+    for (wave, _), key in sorted(ready, key=order):
         if alone_building:
             held_back[key] = [f"{', '.join(alone_building)} is ALONE and building: a wave to itself"]
             continue
+        lower = tiers.get(key, 0) in gate and any(tiers.get(k, 0) not in gate for _r, k in ready)
         return Pick(key, wave=wave, skipped=skipped,
-                    why=f"the first approved cluster in build order (wave {wave})")
+                    why=f"the first approved cluster in build order (wave {wave})"
+                        + ("" if tiers.get(key, 0) not in gate or lower else
+                           f"; no tier-1/2 cluster is left to hand, so tier {tiers.get(key)} is handed to build "
+                           "(Hussain 2026-11-12: a priority, not a block)"))
     if research:
         key = research[0]
         return Pick(key, research_only=True, blocked_by=list(blocked[key]), skipped=skipped,
@@ -598,14 +601,10 @@ HAND_LOCK_TIMEOUT_S = 300.0
 HAND_LOCK_NAME = "hand.lock"
 #: What a session does after a hand, in the words every dispatcher line prints. A cleared session waits for a
 #: prompt, so `/clear` alone starts nothing (amos-assistant, 2026-11-12); `/build-method` is the first act.
-#: Tier-1/2 clusters that do NOT hold tier 3 back under the tier gate: a NAMED, DATED list, never a general rule.
-#: RULED by Hussain, 2026-11-12, "yes for the tier gate" (dated note under ledger addendum 1169, session
-#: amos-assistant): F149 stays open until all eight roles are defined, and F164 is a long, governed restructure.
-#: Every other unfinished tier-1/2 cluster still holds tier 3.
-TIER_GATE_EXEMPT = {
-    "F149-AGENT-ROLE-REGISTRY": "2026-11-12, dated note under addendum 1169",
-    "F164-CLAUDE-MD-RESTRUCTURE": "2026-11-12, dated note under addendum 1169",
-}
+#: RETIRED 2026-11-12: `TIER_GATE_EXEMPT`, the named, dated list (F149 and F164, with F140 ruled the same day) that
+#: let a tier-1/2 cluster stop holding tier 3. Hussain ruled the same day (dated note under addendum 1169) that the
+#: tier order is a PRIORITY, NOT A BLOCK: nothing holds a tier-3 build back any more, so an exemption from holding
+#: means nothing. The rulings that made the list stay on the record under addendum 1169.
 NEXT_STEP = "/clear, then /build-method"
 #: The submit trigger's last line (amos-assistant, 2026-11-12): the clear is Hussain's act, asked through the
 #: assistant (addendum 1134), never at the session's own terminal. A9 waited about three hours on F138 because its
