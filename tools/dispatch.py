@@ -78,11 +78,12 @@ def main(argv=None) -> int:
                 print(why_not)
                 return 1
             on = a.on or _dt.date.today().isoformat()
-            r = D.read_world(a.session, live=live)
-            for line in D.render(r):
-                print(line)
-            done = D.dispatch(a.session, by=a.by, on=on, main=live, live=live,
-                              line=_line(live), reading=r)
+            with D.hand_lock(live):      # CL-667: the read and the hand are one act
+                r = D.read_world(a.session, live=live)
+                for line in D.render(r):
+                    print(line)
+                done = D.dispatch(a.session, by=a.by, on=on, main=live, live=live,
+                                  line=_line(live), reading=r)
             for line in done["done"]:
                 print(line)
             from adaptive_apex.governance.close_queue import ROUTE_LINE

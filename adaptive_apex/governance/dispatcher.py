@@ -33,6 +33,15 @@ defaults and are PROVISIONAL (R-CL658-1 and R-CL658-2 in the build's note):
             skill's tool (`tools/build_method.py`) prints the same line, so a
             session that begins there reads it too.
 
+CL-667 (Hussain, 2026-11-12, "hand it to A10 to fix it as i need to test the
+dispatcher"; note `research/R-CL667-dispatch-on-submit.md`): the hand also
+runs at the moment an owner's close is accepted into the queue
+(`hand_on_submit`, called by `tools/close_queue.py submit`), and every hand,
+the assistant's verb included, holds `hand_lock` around its read and its act,
+so two at once never take the same premise. A red that comes back to a
+session already on its next cluster stays on its start text
+(`red_back_lines`).
+
 What it does NOT do, stated: it never writes the claims ledger (the session
 claims at build start), never decides a conflict, never hands a cluster that
 is OPEN to anyone, never folds anything (stage c, "the close does the fold",
@@ -473,6 +482,104 @@ def dispatch(session: str, *, by: str, on: str, main, live=None, assign_root=Non
                   why=hand_why(r.batch, r.pick), tree=tree, line=line)
     done.append(f"HANDED {r.pick.cluster} -> {session} ({on}, by {by}); rows {row['rows'] or 'none open'}")
     return {"cluster": r.pick.cluster, "tree": tree, "row": row, "done": done, "reading": r}
+
+
+# --------------------------------------------------------------------------
+# CL-667: one lock for every hand, and the hand at the owner's own submit
+# --------------------------------------------------------------------------
+
+#: How long a hand waits for another hand already in flight. CHOSEN A PRIORI (R1): one hand in a scratch repository
+#: measured 0.57 s, the estate's own worktree checkout is larger and NOT measured, and five minutes covers a slow
+#: checkout behind a slow sync (`research/R-CL667-dispatch-on-submit.md`, measured section). Not a decision-path
+#: number: on a timeout nothing is handed, the submit stands, and the assistant can hand with the verb.
+HAND_LOCK_TIMEOUT_S = 300.0
+HAND_LOCK_NAME = "hand.lock"
+#: The `by` of a hand the submit trigger writes: the act is the dispatcher's, prompted by the owner's own submit.
+SUBMIT_BY = "dispatcher at {session}'s close submit {job}"
+
+
+def hand_lock_path(live=None) -> Path:
+    return batch_path(live).with_name(HAND_LOCK_NAME)
+
+
+class _HandLock:
+    """The ONE lock every dispatcher hand takes around its read and its hand (CL-667): the assistant's verb and
+    the submit trigger alike. Without it, two hands read the same premise ("cluster C is free") and each acts
+    on it, which is write skew (`research/R-CL667-dispatch-on-submit.md`, Research). The board's own lock
+    in `assignments.hand` remains the fence: a late writer is refused, never doubled."""
+
+    def __init__(self, live=None, timeout: float = HAND_LOCK_TIMEOUT_S):
+        self.path, self.timeout, self._cm = hand_lock_path(live), timeout, None
+
+    def __enter__(self):
+        from adaptive_apex.governance.locked_append import pair_lock
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self._cm = pair_lock(str(self.path), timeout=self.timeout)
+        return self._cm.__enter__()
+
+    def __exit__(self, *exc):
+        return self._cm.__exit__(*exc)
+
+
+def hand_lock(live=None, timeout: float = HAND_LOCK_TIMEOUT_S) -> _HandLock:
+    return _HandLock(live, timeout)
+
+
+def red_back_lines(events: Iterable[dict], jobs: dict, session: Optional[str]) -> List[str]:
+    """CL-667, H6: for each OPEN hand of `session` whose NEWEST close came back without closing, one line,
+    WHETHER OR NOT the assistant has relayed it. A session handed new work at its submit still owns the red;
+    `close_queue.session_lines` stops printing a red once it is relayed, so this line is what keeps it in front
+    of the owner at every start until the close is resubmitted. Clauses, not commands (addendum 940)."""
+    from adaptive_apex.governance import assignments as AS
+    from adaptive_apex.governance import close_queue as CQ
+    if not session:
+        return []
+    state = AS.fold(list(events))
+    mine = sorted(k for k, h in state.items() if h and h[-1].state == "OPEN" and h[-1].session == session)
+    out = []
+    for key in mine:
+        last = max((j for j in jobs.values() if j.cluster == key), key=lambda j: j.submitted or "", default=None)
+        if last is None or last.state != CQ.DONE or last.outcome in (CQ.CLOSED, CQ.ALREADY):
+            continue
+        others = [k for k in mine if k != key]
+        out.append(f"RED BACK: {key}'s close {last.id} came back {last.outcome} "
+                   f"({'relayed' if last.reported else 'not yet relayed'}); the red is this session's, and is read "
+                   f"before {', '.join(others) if others else 'any other work'} - `tools/close_queue.py status "
+                   f"--session {session} --all` has the failing checks and each red's cause; an OWN red is fixed "
+                   "and the cluster resubmitted, PEER, ENV and UNKNOWN are not")
+    return out
+
+
+def hand_on_submit(session: str, *, owner: Optional[str], job_id: str, on: str, main, live=None,
+                   assign_root=None, line: Optional[dict] = None, read=None, act=None,
+                   timeout: float = HAND_LOCK_TIMEOUT_S) -> List[str]:
+    """CL-667: the hand at the moment the owner's close is ACCEPTED into the queue. Called by
+    `tools/close_queue.py submit` only after the queue row is written, so a refused submit never reaches it (H2).
+    It hands only when the reading, taken under the hand lock, says the session is FREE (`freedom`: every open
+    hand has an active or closed close, H3), and only the current batch's next cluster (`pick_next`, R-CL658-1, H8).
+    It never raises: whatever goes wrong is one `NEXT: nothing handed` line, and the submit stands (H7).
+    `read` and `act` default to `read_world` and `dispatch`; tests pass their own."""
+    if owner != session:
+        return [f"NEXT: nothing handed - {session} submitted a close owned by {owner or 'nobody'}; the dispatcher "
+                "hands only to the owner, at the owner's own submit"]
+    try:
+        with hand_lock(live, timeout):
+            r = (read or read_world)(session, live=live, assign_root=assign_root)
+            unread = [f"COULD NOT READ: {u}" for u in r.unread]
+            if not r.free:
+                return unread + [f"NEXT: no new cluster - {r.free_why}"]
+            if r.batch is None or not r.pick.cluster:
+                return unread + [f"NEXT: nothing handed - {r.pick.why}; amos-assistant hands any further work"]
+            done = (act or dispatch)(session, by=SUBMIT_BY.format(session=session, job=job_id), on=on,
+                                     main=main, live=live, assign_root=assign_root, line=line, reading=r)
+    except Exception as exc:              # noqa: BLE001 - H7: the submit stands, and the reason is printed
+        return [f"NEXT: nothing handed - {type(exc).__name__}: {exc}; the submit stands, and amos-assistant "
+                "can hand it with `tools/dispatch.py hand`"]
+    pick = done["reading"].pick
+    return unread + list(done["done"]) + [
+        f"NEXT: /clear, your next cluster is {done['cluster']}"
+        + (f" ({RESEARCH_ONLY})" if pick.research_only else "")
+        + f", in tree {done['tree']}; the start hook prints it as YOUR NEXT CLUSTER"]
 
 
 def render(r: Reading) -> List[str]:

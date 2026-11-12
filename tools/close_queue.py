@@ -399,7 +399,26 @@ def cmd_submit(a) -> int:
     ensure_runner(live)
     print(f"QUEUED {row['id']}: {a.cluster} at {(a.at or head)[:10]}. This session may clear its context. "
           "amos-assistant reads the result from `tools/close_queue.py report`.")
+    for ln in submit_hand(a.session, owner=cur.session if cur else None, job_id=row["id"], live=live):
+        print(ln)
     return 0
+
+
+def submit_hand(session: str, *, owner, job_id: str, live: Path) -> list:
+    """CL-667: the dispatcher's hand at an ACCEPTED submit, reached only after the queue row is written. It
+    never fails the submit: `dispatcher.hand_on_submit` turns every failure into one NEXT line, and an import
+    failure here is caught the same way."""
+    try:
+        from adaptive_apex.governance import dispatcher as DSP
+        try:
+            from adaptive_apex.governance import promotion as P
+            line = P.read_line(live, live)
+        except Exception:                                   # noqa: BLE001 - the hand records no line, as before 28.D
+            line = None
+        return DSP.hand_on_submit(session, owner=owner, job_id=job_id, on=_now()[:10], main=live, live=live,
+                                  line=line)
+    except Exception as exc:                                # noqa: BLE001 - H7: the submit stands
+        return [f"NEXT: nothing handed - {type(exc).__name__}: {exc}; the submit stands"]
 
 
 def cmd_status(a) -> int:

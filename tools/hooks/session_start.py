@@ -182,9 +182,12 @@ def dispatch_lines(session: str, cwd: str) -> list:
     for a hand the assistant typed. Read-only, like the rest of this script."""
     from adaptive_apex.governance import assignments as AS, live_root
     from adaptive_apex.governance import dispatcher as DSP
+    from adaptive_apex.governance import close_queue as CQ
     live = live_root.live_root(cwd)
-    return DSP.start_lines(AS._rows(AS.ledger_path()), session,
-                           DSP.read_rows(DSP.batch_path(live)))
+    events = AS._rows(AS.ledger_path())
+    # CL-667, H6: a red that came back to this session stays in front of it, relayed or not
+    reds = DSP.red_back_lines(events, CQ.fold(CQ.read(CQ.record_path(live))), session)
+    return reds + DSP.start_lines(events, session, DSP.read_rows(DSP.batch_path(live)))
 
 
 def fit(out: str) -> str:
