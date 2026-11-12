@@ -1798,6 +1798,12 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-671": "K06",
     # a crash-tolerant reader built and not called by the guarded line readers
     "CL-672": "K03",
+    # the re-run is not keyed to the fix of its red
+    "CL-673": "K00:design",
+    # the probe and the live tree disagree on the cause
+    "CL-674": "K05",
+    # the pin and the working line disagree
+    "CL-675": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
