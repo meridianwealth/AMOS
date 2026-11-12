@@ -1928,6 +1928,15 @@ CLUSTERS = (
         tier=2,
         note="Hussain 2026-11-12: \"just log it as a fault for now as it needs proper research and breaktesting\" DECLINED PROPOSALS at intake — F119-S28-RELEASE-FLOW: binds a session to its tree and refuses foreign acts; it carries no research between holders; F121-AGENT-LAW-HOOKS: reads shell commands for forbidden forms; no hand-over content; F160-LIVE-DISPATCHER: decides WHICH cluster a free session gets next; this decides WHAT KNOWLEDGE travels with any hand-over, dispatched or manual.",
     ),
+    Cluster(
+        key="F168-TRADING-FIRST",
+        mechanism="build capacity is allocated toward the trading pipeline on a measured basis, routine decisions are delegated by class, and one weekly headline reports edge and paper trades",
+        rows=("683", "684", "685"),
+        founded_on=("683",),
+        files=("adaptive_apex/governance/dispatcher.py", "tools/fold_clusters.py"),
+        tier=2,
+        note="Hussain 2026-11-12, ledger note 308d38dd: \"I will take your first, third and fourth advice\"; \"for now just keep it logged as faults\" DECLINED PROPOSALS at intake — F118-RELEASE-GATE-CLEARING: clears release-gate reds; it allocates no build capacity; F160-LIVE-DISPATCHER: dispatches the next approved cluster in wave and tier order; this adds a measured trading-pipeline basis and a capacity share, a different mechanism; F167-RESEARCH-CARRY: carries research across hand-overs; it does not decide what is built.",
+    ),
 )
 
 

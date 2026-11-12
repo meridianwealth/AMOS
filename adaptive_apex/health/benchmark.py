@@ -1818,6 +1818,12 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-681": "K05",
     # no hand-over point requires saved research
     "CL-682": "K00:design",
+    # no measured trading-blocker basis for allocation
+    "CL-683": "K00:design",
+    # no written delegated-decision classes
+    "CL-684": "K00:design",
+    # no scheduled trading-outcome headline
+    "CL-685": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
