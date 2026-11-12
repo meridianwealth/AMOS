@@ -1804,6 +1804,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-674": "K05",
     # the pin and the working line disagree
     "CL-675": "K05",
+    # builders, not the serialized close, write the fold records
+    "CL-676": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
