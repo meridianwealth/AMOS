@@ -106,7 +106,7 @@ def _assert_one_hand(lines, board, session, key):
     assert len(hands) == 1, lines
     assert hands[0]["why"].startswith(f"{D.DISPATCH_TAG} B-1"), hands[0]
     assert hands[0]["by"] == D.SUBMIT_BY.format(session=session, job="F1-J1")
-    assert lines[-1].startswith(f"NEXT: /clear, your next cluster is {key}"), lines
+    assert lines[-1].startswith(f"NEXT: /clear, then /build-method: your next cluster is {key}"), lines
 
 
 def test_h1_twin_an_accepted_submit_hands_the_next_batch_cluster_in_the_same_act(board):
@@ -148,7 +148,7 @@ def test_h1_the_real_one_act_adds_the_sessions_own_tree_and_hands_with_it(board,
         hand = _handed(board)[-1]
         assert hand["cluster"] == "F2-NEXT" and Path(hand["tree"]).name == "wt-A7", lines
         assert Path(hand["tree"]).is_dir()
-        assert any("ADDED and bound" in ln for ln in lines) and lines[-1].startswith("NEXT: /clear"), lines
+        assert any("ADDED and bound" in ln for ln in lines) and lines[-1].startswith("NEXT: /clear, then /build-method"), lines
         assert took < D.HAND_LOCK_TIMEOUT_S / 10, f"one worktree add took {took:.1f}s; the lock's basis is broken"
     finally:
         for p in tmp_path.glob("wt-*"):
@@ -683,3 +683,10 @@ def test_h10_h11_read_world_always_passes_the_gates(monkeypatch):
     call = call[:call.index("\n    out = ")]
     for kw in ("tiers=", "alone=", "building=building(state, jobs)", "gate="):
         assert kw in call, kw
+
+
+def test_both_hands_tell_a_cleared_session_to_start_with_the_build_method():
+    """A cleared session waits for a prompt (amos-assistant, 2026-11-12): /clear alone starts nothing."""
+    assert D.NEXT_STEP == "/clear, then /build-method"
+    src = (REPO / "tools" / "dispatch.py").read_text(encoding="utf-8")
+    assert "{D.NEXT_STEP}" in src and "/clear it;" not in src

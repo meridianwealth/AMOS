@@ -592,6 +592,9 @@ def dispatch(session: str, *, by: str, on: str, main, live=None, assign_root=Non
 #: number: on a timeout nothing is handed, the submit stands, and the assistant can hand with the verb.
 HAND_LOCK_TIMEOUT_S = 300.0
 HAND_LOCK_NAME = "hand.lock"
+#: What a session does after a hand, in the words every dispatcher line prints. A cleared session waits for a
+#: prompt, so `/clear` alone starts nothing (amos-assistant, 2026-11-12); `/build-method` is the first act.
+NEXT_STEP = "/clear, then /build-method"
 #: The `by` of a hand the submit trigger writes: the act is the dispatcher's, prompted by the owner's own submit.
 SUBMIT_BY = "dispatcher at {session}'s close submit {job}"
 
@@ -676,7 +679,7 @@ def hand_on_submit(session: str, *, owner: Optional[str], job_id: str, on: str, 
                 "can hand it with `tools/dispatch.py hand`"]
     pick = done["reading"].pick
     return unread + list(done["done"]) + [
-        f"NEXT: /clear, your next cluster is {done['cluster']}"
+        f"NEXT: {NEXT_STEP}: your next cluster is {done['cluster']}"
         + (f" ({RESEARCH_ONLY})" if pick.research_only else "")
         + f", in tree {done['tree']}; the start hook prints it as YOUR NEXT CLUSTER"]
 

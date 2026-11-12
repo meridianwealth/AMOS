@@ -88,7 +88,7 @@ def main(argv=None) -> int:
                 print(line)
             from adaptive_apex.governance.close_queue import ROUTE_LINE
             print(ROUTE_LINE)
-            print(f"NEXT FOR {a.session}: /clear it; its start hook prints YOUR NEXT CLUSTER "
+            print(f"NEXT FOR {a.session}: {D.NEXT_STEP}; its start hook prints YOUR NEXT CLUSTER "
                   "(R-CL658-2, ruled option (b))")
             return 0
         if a.bcmd == "show":
