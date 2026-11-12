@@ -349,3 +349,90 @@ Hussain's step 4: Haiku and Sonnet, repeated runs, more hard-case questions.
 - **Criterion** (the assistant's, carried): per model, B's mean correct over its 3 runs is no more
   than **1** below A's. Also reported: any question A answers correctly in all 3 runs of a model
   and B in none (a systematic loss), whatever the means say.
+
+## 15. Reader test result (12 runs, 2026-11-12), as registered
+
+Documents: A 185,319 characters (CLAUDE.md as it stands); B 60,020 (the core draft, 30,428, plus
+the lookup results for questions 24-30).
+
+| Model | A by key (3 runs) | B by key | A after hand read | B after hand read |
+|---|---|---|---|---|
+| Haiku | 44, 45, 42 | 43, 44, 45 | 49, 50, 49 (mean 49.33) | 49, 49, 49 (49.00) |
+| Sonnet | 44, 44, 44 | 44, 44, 44 | 49, 49, 49 (49.00) | 49, 49, 49 (49.00) |
+
+- **Hand overrides, all of one kind, applied to both versions alike:** questions 4, 7, 14, 15, 16,
+  22, 28 and 29 ask for a negation, and every keyed miss there is an answer beginning "No" that
+  states the keyed fact (for example 7: "No. A contradiction between two owners is the finding";
+  15: "No"; 29: "No ... seen, not blocked"). The keys were written to match document text.
+- **The one real miss is question 30** ("Was the stale count struck?", the F106 correction that
+  re-spelled a count in place rather than striking it). A answered it in 1 of 6 runs (the other 5
+  read it as the struck 784-edge figure, a different correction); B answered "not stated" in all 6.
+- **Criterion:** B within 1 of A for each model: Haiku 49.00 vs 49.33, Sonnet 49.00 vs 49.00.
+  **PASS.** Systematic loss (A right in all 3 runs of a model, B in none): **none**.
+- Pointer questions 24-29 were answered correctly by B in every run from the lookup output alone.
+
+**Gap the test found (built after the result, which stands as recorded):** a dated correction with
+no table of its own was reachable only when a query matched the row it corrects. Question 30's
+query matched no row, so the F106 correction was not returned, although it was in the pointer
+file. `pointer_file.search` now also ranks the dated notes themselves and returns a matching note
+that no returned row already carries.
+
+## 16. Sources, simulation and agreement (the three legs)
+
+### Graded sources
+
+| Grade | Source | What it bears on |
+|---|---|---|
+| A | Anthropic, Claude Code skills and memory: a skill's body loads only when invoked; CLAUDE.md and its `@`-imports load at session start (the mechanisms this estate runs on, observed in use: `.claude/skills/build-method`) | Moving tables behind a skill removes them from every session's start; an `@`-import would save nothing |
+| B | Kassner & Schütze 2020 (ACL), negated probes; Truong et al. 2023, "not naysayers" (cited from memory, via R-CLAUDE-MD-COMPRESSION section 2) | Negation is where a compressed rule loses meaning first, which is why the guard anchors every negation word and the reader test is weighted to negations |
+| B | Jiang et al. 2023 / 2024, LLMLingua family (cited from memory, as above) | Learned compression is weakest on exact detail before the question is known; not used |
+
+### Simulation
+
+The 7-of-28 cut-off of measure 2 (section 7) was simulated over **20,000 worlds** per usage rate:
+a pointer looked up on each of 28 active days with probability p, independently, and in a bursty
+variant (a two-state chain with the same long-run rate and day-to-day persistence 0.6). Seed 164.
+The whole simulation, run as written:
+
+```python
+import random
+def p_often(p, bursty, worlds=20000, days=28, cut=7, seed=164):
+    rng = random.Random(seed); hits = 0
+    for _ in range(worlds):
+        if not bursty:
+            n = sum(rng.random() < p for _ in range(days))
+        else:
+            # two-state chain with the same long-run rate p and day-to-day persistence 0.6
+            stay = 0.6; on = rng.random() < p; n = 0
+            for _ in range(days):
+                n += on
+                q = stay + (1 - stay) * p if on else (1 - stay) * p
+                on = rng.random() < q
+        hits += n >= cut
+    return hits / worlds
+for p in (0.10, 0.15, 0.20, 0.25, 0.30, 0.40):
+    print(p, round(p_often(p, False), 3), round(p_often(p, True), 3))
+```
+
+Share of worlds reading OFTEN-2:
+
+| p (true lookup rate per active day) | 0.10 | 0.15 | 0.20 | 0.25 | 0.30 | 0.40 |
+|---|---|---|---|---|---|---|
+| independent | 0.018 | 0.119 | 0.324 | 0.577 | 0.778 | 0.966 |
+| bursty | 0.123 | 0.238 | 0.372 | 0.502 | 0.628 | 0.816 |
+
+**A pointer used one day in four, the rule's own definition of OFTEN, is classified OFTEN in only
+50% to 58% of worlds;** one used one day in five, in about a third. Any single cut-off on 28 days is
+a coin flip near its line, so the tiering cannot decide full-row placement row by row.
+
+### Agreement
+
+**Agreement:** the three legs agree that moving the tables behind the lookup loses little. The
+graded source says where the saving is (the skill loads on demand); our own measurements say the
+real lookups on record were code searches that the in-context tables did not serve (section 13),
+and that a reader of the restructured core answers the hard-case questions as well as a reader of
+the whole file (section 15); the simulation says no 28-day cut-off can sort rows reliably near its
+line. **They disagree on one point:** measure 2 would keep 63 full rows in the core, while the
+simulation shows that set is half noise near the line and the reader test shows the core does not
+need them to answer correctly. That is why the recommendation keeps the often-used rows as ONE
+LINE each, where a misplacement costs a lookup and not a lost rule.

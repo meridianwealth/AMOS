@@ -1,0 +1,5085 @@
+{
+ "active_days": 39,
+ "all_sessions": [
+  {
+   "active_days": 39,
+   "date": "2026-08-05",
+   "edit_sessions": 2,
+   "line": 32,
+   "match_basis": "specific",
+   "matched_on": [
+    "05-build/milestone-plan.md"
+   ],
+   "question": "What to build, in what order, to what Definition of Done",
+   "sessions": 4,
+   "share": 0.1282,
+   "tier": "SOMETIMES",
+   "used_days": 5,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-08-05",
+   "edit_sessions": 125,
+   "line": 33,
+   "match_basis": "specific",
+   "matched_on": [
+    "05-build/open-items.md"
+   ],
+   "question": "What is blocking, and what is not mine to decide",
+   "sessions": 167,
+   "share": 0.7179,
+   "tier": "OFTEN",
+   "used_days": 28,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-08-05",
+   "edit_sessions": 8,
+   "line": 34,
+   "match_basis": "broad",
+   "matched_on": [
+    "01-architecture"
+   ],
+   "question": "What the architecture requires, by section",
+   "sessions": 23,
+   "share": 0.4872,
+   "tier": "OFTEN",
+   "used_days": 19,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-08-05",
+   "edit_sessions": 3,
+   "line": 35,
+   "match_basis": "broad",
+   "matched_on": [
+    "02-scenarios"
+   ],
+   "question": "Which scenarios exist, by domain, and how many",
+   "sessions": 5,
+   "share": 0.1282,
+   "tier": "SOMETIMES",
+   "used_days": 5,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-08-05",
+   "edit_sessions": 2,
+   "line": 36,
+   "match_basis": "broad",
+   "matched_on": [
+    "03-decisions"
+   ],
+   "question": "Why a rule exists — the ruling and its grounds",
+   "sessions": 14,
+   "share": 0.4103,
+   "tier": "OFTEN",
+   "used_days": 16,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-08-05",
+   "edit_sessions": 0,
+   "line": 37,
+   "match_basis": "specific",
+   "matched_on": [
+    "04-findings/00-findings-register.md"
+   ],
+   "question": "What defects are known",
+   "sessions": 15,
+   "share": 0.3333,
+   "tier": "OFTEN",
+   "used_days": 13,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-08-05",
+   "edit_sessions": 1,
+   "line": 38,
+   "match_basis": "specific",
+   "matched_on": [
+    "06-reference/glossary.md"
+   ],
+   "question": "What a term means",
+   "sessions": 4,
+   "share": 0.1282,
+   "tier": "SOMETIMES",
+   "used_days": 5,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-08-05",
+   "edit_sessions": 113,
+   "line": 39,
+   "match_basis": "hub-only",
+   "matched_on": [
+    "MILESTONE_LEDGER.md"
+   ],
+   "question": "What was built, when, and what it was verified against",
+   "sessions": 169,
+   "share": 0.8205,
+   "tier": "OFTEN",
+   "used_days": 32,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-08-05",
+   "edit_sessions": 7,
+   "line": 40,
+   "match_basis": "specific",
+   "matched_on": [
+    "STRATEGY_HISTORY.md"
+   ],
+   "question": "What each strategy did, and what each measurement showed",
+   "sessions": 11,
+   "share": 0.3077,
+   "tier": "OFTEN",
+   "used_days": 12,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-08-05",
+   "edit_sessions": 9,
+   "line": 41,
+   "match_basis": "hand",
+   "matched_on": [
+    "pytest tests/"
+   ],
+   "question": "Whether the suite passes, and how many tests there are",
+   "sessions": 160,
+   "share": 0.7436,
+   "tier": "OFTEN",
+   "used_days": 29,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-08-05",
+   "edit_sessions": 113,
+   "line": 42,
+   "match_basis": "hub-only",
+   "matched_on": [
+    "MILESTONE_LEDGER.md"
+   ],
+   "question": "Which milestone is in progress, and what is open on it",
+   "sessions": 169,
+   "share": 0.8205,
+   "tier": "OFTEN",
+   "used_days": 32,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-08-05",
+   "edit_sessions": 113,
+   "line": 43,
+   "match_basis": "hub-only",
+   "matched_on": [
+    "MILESTONE_LEDGER.md"
+   ],
+   "question": "Whether a Sharia decision is ratified",
+   "sessions": 169,
+   "share": 0.8205,
+   "tier": "OFTEN",
+   "used_days": 32,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-08-05",
+   "edit_sessions": 0,
+   "line": 44,
+   "match_basis": "specific",
+   "matched_on": [
+    "meridian-reference/README.md"
+   ],
+   "question": "Which milestone ports which reference file",
+   "sessions": 0,
+   "share": 0.0,
+   "tier": "NEVER",
+   "used_days": 0,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-08-05",
+   "edit_sessions": 43,
+   "line": 45,
+   "match_basis": "specific",
+   "matched_on": [
+    "tools/capability_inventory.py"
+   ],
+   "question": "Does this capability already exist?",
+   "sessions": 117,
+   "share": 0.7436,
+   "tier": "OFTEN",
+   "used_days": 29,
+   "vital": true
+  },
+  {
+   "active_days": 39,
+   "date": "2026-08-05",
+   "edit_sessions": 2,
+   "line": 46,
+   "match_basis": "specific",
+   "matched_on": [
+    "06-reference/strategy-run-order.md"
+   ],
+   "question": "What must be true before backtest, paper or live",
+   "sessions": 4,
+   "share": 0.1026,
+   "tier": "SOMETIMES",
+   "used_days": 4,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-08-05",
+   "edit_sessions": 5,
+   "line": 47,
+   "match_basis": "specific",
+   "matched_on": [
+    "Strategy-Intake-Feasibility-Checklist.md"
+   ],
+   "question": "What IS a strategy's rule, and what fills the gaps",
+   "sessions": 8,
+   "share": 0.1795,
+   "tier": "SOMETIMES",
+   "used_days": 7,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-08-05",
+   "edit_sessions": 27,
+   "line": 48,
+   "match_basis": "hub-only",
+   "matched_on": [
+    "scripts/run_specifications.py"
+   ],
+   "question": "How do I run the library backtest?",
+   "sessions": 49,
+   "share": 0.641,
+   "tier": "OFTEN",
+   "used_days": 25,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-08-05",
+   "edit_sessions": 6,
+   "line": 49,
+   "match_basis": "specific",
+   "matched_on": [
+    "post_test.jsonl"
+   ],
+   "question": "What did a strategy measure, and when?",
+   "sessions": 10,
+   "share": 0.2821,
+   "tier": "OFTEN",
+   "used_days": 11,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-08-05",
+   "edit_sessions": 10,
+   "line": 50,
+   "match_basis": "specific",
+   "matched_on": [
+    "scripts/cross_asset_loop.py",
+    "scripts/regime_loop.py"
+   ],
+   "question": "What regime is it, right now?",
+   "sessions": 14,
+   "share": 0.359,
+   "tier": "OFTEN",
+   "used_days": 14,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-08-05",
+   "edit_sessions": 3,
+   "line": 51,
+   "match_basis": "specific",
+   "matched_on": [
+    "compliance/crypto_screening.py"
+   ],
+   "question": "Is a crypto asset tradeable under §8?",
+   "sessions": 5,
+   "share": 0.1538,
+   "tier": "SOMETIMES",
+   "used_days": 6,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-08-05",
+   "edit_sessions": 2,
+   "line": 52,
+   "match_basis": "specific",
+   "matched_on": [
+    "research/monte_carlo.py"
+   ],
+   "question": "What could this strategy have DONE?",
+   "sessions": 6,
+   "share": 0.1795,
+   "tier": "SOMETIMES",
+   "used_days": 7,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-08-05",
+   "edit_sessions": 6,
+   "line": 53,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/research/hansen_spa.py"
+   ],
+   "question": "Why did KC4 kill it?",
+   "sessions": 7,
+   "share": 0.1282,
+   "tier": "SOMETIMES",
+   "used_days": 5,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-08-05",
+   "edit_sessions": 5,
+   "line": 54,
+   "match_basis": "hand",
+   "matched_on": [
+    "G6-2"
+   ],
+   "question": "What IS edge, formally?",
+   "sessions": 3,
+   "share": 0.0769,
+   "tier": "SOMETIMES",
+   "used_days": 3,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-03",
+   "edit_sessions": 71,
+   "line": 407,
+   "match_basis": "specific",
+   "matched_on": [
+    "scripts/loop_background.py",
+    "scripts/loop_fabric.py",
+    "scripts/loop_tester.py"
+   ],
+   "question": "Which runner is CURRENT for each loop, and is it alive?",
+   "sessions": 93,
+   "share": 0.7692,
+   "tier": "OFTEN",
+   "used_days": 30,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-03",
+   "edit_sessions": 43,
+   "line": 408,
+   "match_basis": "specific",
+   "matched_on": [
+    "tools/capability_inventory.py"
+   ],
+   "question": "Before claiming anything is MISSING or NOT RUNNING",
+   "sessions": 117,
+   "share": 0.7436,
+   "tier": "OFTEN",
+   "used_days": 29,
+   "vital": true
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-09",
+   "edit_sessions": 1,
+   "line": 417,
+   "match_basis": "specific",
+   "matched_on": [
+    "amos_health_checker_v8.yaml",
+    "tools/gen_health_build_md.py"
+   ],
+   "question": "What governs the health checker, and how is it built?",
+   "sessions": 0,
+   "share": 0.0,
+   "tier": "NEVER",
+   "used_days": 0,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-09",
+   "edit_sessions": 4,
+   "line": 418,
+   "match_basis": "specific",
+   "matched_on": [
+    "scripts/run_full_assurance.py"
+   ],
+   "question": "Is the estate healthy right now, one touch?",
+   "sessions": 16,
+   "share": 0.359,
+   "tier": "OFTEN",
+   "used_days": 14,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-09",
+   "edit_sessions": 4,
+   "line": 419,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/health/stage_probers.py",
+    "data/health/opportunity_list.json"
+   ],
+   "question": "Which ruled opportunities did the pipeline miss, and at which stage?",
+   "sessions": 9,
+   "share": 0.2564,
+   "tier": "OFTEN",
+   "used_days": 10,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-09",
+   "edit_sessions": 2,
+   "line": 420,
+   "match_basis": "hand",
+   "matched_on": [
+    "H38a"
+   ],
+   "question": "May the checker fix things itself?",
+   "sessions": 1,
+   "share": 0.0256,
+   "tier": "SOMETIMES",
+   "used_days": 1,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-09",
+   "edit_sessions": 12,
+   "line": 421,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/prospecting/catalogue_discovery.py",
+    "config/instrument_universe.yaml"
+   ],
+   "question": "How do instruments enter the universe now?",
+   "sessions": 28,
+   "share": 0.5641,
+   "tier": "OFTEN",
+   "used_days": 22,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-09",
+   "edit_sessions": 1,
+   "line": 422,
+   "match_basis": "specific",
+   "matched_on": [
+    "data/prospecting/table_k.json"
+   ],
+   "question": "How big is the targeting table, and why?",
+   "sessions": 1,
+   "share": 0.0256,
+   "tier": "SOMETIMES",
+   "used_days": 1,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-09",
+   "edit_sessions": 6,
+   "line": 423,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/prospecting/sentinel.py",
+    "scripts/fetch_kraken_reference.py"
+   ],
+   "question": "Is a cached series about the RIGHT asset, and current?",
+   "sessions": 10,
+   "share": 0.2308,
+   "tier": "SOMETIMES",
+   "used_days": 9,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-17",
+   "edit_sessions": 3,
+   "line": 481,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/health/creation_funnel.py"
+   ],
+   "question": "Is the creation funnel starving, and at which gate?",
+   "sessions": 10,
+   "share": 0.2051,
+   "tier": "SOMETIMES",
+   "used_days": 8,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-17",
+   "edit_sessions": 7,
+   "line": 482,
+   "match_basis": "specific",
+   "matched_on": [
+    "data/health/full_assurance_report.txt"
+   ],
+   "question": "What did the health checker grade tonight, from what?",
+   "sessions": 12,
+   "share": 0.4359,
+   "tier": "OFTEN",
+   "used_days": 17,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-17",
+   "edit_sessions": 0,
+   "line": 483,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/health/receipt_findings.py"
+   ],
+   "question": "Why did a RED/AMBER receipt become (or not become) a work order?",
+   "sessions": 6,
+   "share": 0.1282,
+   "tier": "SOMETIMES",
+   "used_days": 5,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-18",
+   "edit_sessions": 3,
+   "line": 490,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/research/cell_prediction.py",
+    "data/loop_state/bg_predictions.jsonl",
+    "scripts/mc_cell_prediction.py"
+   ],
+   "question": "What did the creation loop EXPECT of a cell before it ran, and was it right?",
+   "sessions": 8,
+   "share": 0.2564,
+   "tier": "OFTEN",
+   "used_days": 10,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-18",
+   "edit_sessions": 4,
+   "line": 497,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/health/loop_stages.py",
+    "adaptive_apex/health/receipt_findings.py",
+    "data/health/loop_stage_snapshots.jsonl",
+    "data/health/loop_stages.json"
+   ],
+   "question": "Is each loop FILLING its ledgers, learning from its OWN ledger, and learning from the OTHER loops' — tonight?",
+   "sessions": 18,
+   "share": 0.3846,
+   "tier": "OFTEN",
+   "used_days": 15,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-19",
+   "edit_sessions": 19,
+   "line": 515,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/testing/evidence_sizing.py",
+    "data/tester/t2_status.json",
+    "scripts/mc_size_by_evidence.py"
+   ],
+   "question": "How much capital does the EVIDENCE support for a strategy, and where is the 2x-Kelly bound?",
+   "sessions": 40,
+   "share": 0.6154,
+   "tier": "OFTEN",
+   "used_days": 24,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-19",
+   "edit_sessions": 7,
+   "line": 522,
+   "match_basis": "specific",
+   "matched_on": [
+    "data/runs/runs.jsonl",
+    "scripts/loop_executor.py",
+    "scripts/mc_executor.py"
+   ],
+   "question": "How is an operational command run from the run room, and what state is it in right now?",
+   "sessions": 15,
+   "share": 0.3333,
+   "tier": "OFTEN",
+   "used_days": 13,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-19",
+   "edit_sessions": 4,
+   "line": 529,
+   "match_basis": "specific",
+   "matched_on": [
+    "scripts/mc_command_args.py",
+    "scripts/run_component_check.py",
+    "scripts/run_module_selftest.py"
+   ],
+   "question": "Can a signed command carry a value, and what bounds it?",
+   "sessions": 8,
+   "share": 0.1538,
+   "tier": "SOMETIMES",
+   "used_days": 6,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-19",
+   "edit_sessions": 1,
+   "line": 536,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/health/learning_health.py",
+    "adaptive_apex/reporting/learner_projection.py",
+    "scripts/mc_learner_cards.py",
+    "scripts/run_learner_measurement.py"
+   ],
+   "question": "Is each learner getting smarter, per question, and which answers are UNMEASURED?",
+   "sessions": 6,
+   "share": 0.1282,
+   "tier": "SOMETIMES",
+   "used_days": 5,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-19",
+   "edit_sessions": 2,
+   "line": 543,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/reporting/failure_learning.py",
+    "scripts/mc_failure_learning.py"
+   ],
+   "question": "What did each loop DO with its failures, and did anything measurably change?",
+   "sessions": 6,
+   "share": 0.1282,
+   "tier": "SOMETIMES",
+   "used_days": 5,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-20",
+   "edit_sessions": 1,
+   "line": 550,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/reporting/crew_activity.py",
+    "scripts/mc_crew_activity.py"
+   ],
+   "question": "What did each crew actually DO, from its own ledger, and what does the crew page draw?",
+   "sessions": 4,
+   "share": 0.0769,
+   "tier": "SOMETIMES",
+   "used_days": 3,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-20",
+   "edit_sessions": 11,
+   "line": 557,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/reporting/l_emitter.py",
+    "adaptive_apex/reporting/owner_tasks.py",
+    "scripts/mc_owner_tasks.py"
+   ],
+   "question": "What waits on HUSSAIN right now, and why was the task list ever empty?",
+   "sessions": 26,
+   "share": 0.4359,
+   "tier": "OFTEN",
+   "used_days": 17,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-20",
+   "edit_sessions": 1,
+   "line": 564,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/reporting/part_coverage.py",
+    "scripts/mc_part_coverage.py"
+   ],
+   "question": "How many of the registry's parts does the health estate actually MEASURE?",
+   "sessions": 0,
+   "share": 0.0,
+   "tier": "NEVER",
+   "used_days": 0,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-20",
+   "edit_sessions": 9,
+   "line": 571,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/health/allocator_learning.py",
+    "adaptive_apex/reporting/learner_projection.py",
+    "data/tester/telemetry.jsonl",
+    "scripts/mc_allocator_learning.py"
+   ],
+   "question": "Is the ALLOCATOR's learner (slot-score weights) measured, and from what?",
+   "sessions": 17,
+   "share": 0.4103,
+   "tier": "OFTEN",
+   "used_days": 16,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-20",
+   "edit_sessions": 1,
+   "line": 578,
+   "match_basis": "specific",
+   "matched_on": [
+    "scripts/run_learner_measurement.py"
+   ],
+   "question": "How is a same-day learner measurement asked for from the run room?",
+   "sessions": 2,
+   "share": 0.0513,
+   "tier": "SOMETIMES",
+   "used_days": 2,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-20",
+   "edit_sessions": 3,
+   "line": 585,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/testing/lesson_resolution.py",
+    "data/forward/lesson_resolutions.jsonl",
+    "scripts/mc_lesson_resolution.py"
+   ],
+   "question": "Which filed lessons are CLOSED, and by what evidence?",
+   "sessions": 5,
+   "share": 0.1282,
+   "tier": "SOMETIMES",
+   "used_days": 5,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-22",
+   "edit_sessions": 15,
+   "line": 626,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/execution/spread_estimate.py",
+    "scripts/ibkr_cost_preview.py",
+    "scripts/ibkr_quote_spread.py"
+   ],
+   "question": "How do I measure a cost WITHOUT placing an order?",
+   "sessions": 22,
+   "share": 0.4359,
+   "tier": "OFTEN",
+   "used_days": 17,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-22",
+   "edit_sessions": 12,
+   "line": 639,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/execution/venue_fee_measure.py",
+    "scripts/venue_fee_measure.py"
+   ],
+   "question": "Does the registry still say what each venue actually charges THIS account?",
+   "sessions": 18,
+   "share": 0.4103,
+   "tier": "OFTEN",
+   "used_days": 16,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-22",
+   "edit_sessions": 0,
+   "line": 646,
+   "match_basis": "specific",
+   "matched_on": [
+    "research/R-F40-walker.md",
+    "verify/walk/census/census.json",
+    "verify/walk/mc_walk.js"
+   ],
+   "question": "What does the page actually say, and is any of it invented?",
+   "sessions": 0,
+   "share": 0.0,
+   "tier": "NEVER",
+   "used_days": 0,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-22",
+   "edit_sessions": 8,
+   "line": 647,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/reporting/metric_gate.py",
+    "data/tester/strategy_metrics.json",
+    "scripts/mc_metric_gate.py"
+   ],
+   "question": "May a figure from a series the estate distrusts be published?",
+   "sessions": 15,
+   "share": 0.4615,
+   "tier": "OFTEN",
+   "used_days": 18,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-23",
+   "edit_sessions": 1,
+   "line": 655,
+   "match_basis": "specific",
+   "matched_on": [
+    "05-build/cost-and-paper-build-order.md"
+   ],
+   "question": "What is READY to build right now, what is blocked, and on WHAT?",
+   "sessions": 4,
+   "share": 0.1282,
+   "tier": "SOMETIMES",
+   "used_days": 5,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-09-25",
+   "edit_sessions": 129,
+   "line": 673,
+   "match_basis": "specific",
+   "matched_on": [
+    "05-build/open-items.md",
+    "tools/done_index.py",
+    "tools/id_namespace.py",
+    "tools/register.py",
+    "tools/verify_citations.py"
+   ],
+   "question": "What is outstanding, what is MINE, what can I start RIGHT NOW, which track is it, and what does done mean?",
+   "sessions": 170,
+   "share": 0.7949,
+   "tier": "OFTEN",
+   "used_days": 31,
+   "vital": true
+  },
+  {
+   "active_days": 39,
+   "date": "2026-10-02",
+   "edit_sessions": 19,
+   "line": 726,
+   "match_basis": "specific",
+   "matched_on": [
+    "tools/register_order.py"
+   ],
+   "question": "In what ORDER, so each task compounds on the last?",
+   "sessions": 50,
+   "share": 0.641,
+   "tier": "OFTEN",
+   "used_days": 25,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-10-03",
+   "edit_sessions": 100,
+   "line": 734,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/health/benchmark.py",
+    "adaptive_apex/health/detector_changes.py",
+    "scripts/run_health_benchmark.py"
+   ],
+   "question": "Would the health checker catch the NEXT fault of each kind the fault log names — and which kinds does it still miss?",
+   "sessions": 148,
+   "share": 0.6667,
+   "tier": "OFTEN",
+   "used_days": 26,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-10-03",
+   "edit_sessions": 1,
+   "line": 735,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/health/authority_gate.py",
+    "adaptive_apex/health/freeze_board.py"
+   ],
+   "question": "Is anything FROZEN right now, and why?",
+   "sessions": 7,
+   "share": 0.1282,
+   "tier": "SOMETIMES",
+   "used_days": 5,
+   "vital": false
+  },
+  {
+   "active_days": 39,
+   "date": "2026-10-03",
+   "edit_sessions": 17,
+   "line": 742,
+   "match_basis": "specific",
+   "matched_on": [
+    "data/alerts/outbox.jsonl",
+    "scripts/loop_alerts.py",
+    "scripts/mc_alerts.py"
+   ],
+   "question": "Who is TOLD when something is wrong, and what was actually sent?",
+   "sessions": 32,
+   "share": 0.5385,
+   "tier": "OFTEN",
+   "used_days": 21,
+   "vital": false
+  },
+  {
+   "active_days": 37,
+   "date": "2026-10-05",
+   "edit_sessions": 39,
+   "line": 761,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/alerts/rulings.py",
+    "tools/rulings_tickets.py"
+   ],
+   "question": "What has Hussain RULED from his phone that no session has written into the ledger yet?",
+   "sessions": 126,
+   "share": 0.6757,
+   "tier": "OFTEN",
+   "used_days": 25,
+   "vital": false
+  },
+  {
+   "active_days": 37,
+   "date": "2026-10-05",
+   "edit_sessions": 124,
+   "line": 768,
+   "match_basis": "specific",
+   "matched_on": [
+    "05-build/fault-build-order.md",
+    "adaptive_apex/governance/id_registry.py",
+    "tools/id_namespace.py"
+   ],
+   "question": "How does a fault become a register row?",
+   "sessions": 162,
+   "share": 0.7297,
+   "tier": "OFTEN",
+   "used_days": 27,
+   "vital": true
+  },
+  {
+   "active_days": 37,
+   "date": "2026-10-05",
+   "edit_sessions": 9,
+   "line": 775,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/health/fix_judgement.py",
+    "adaptive_apex/health/fix_loop.py",
+    "scripts/fix_loop.py"
+   ],
+   "question": "I am taking a register row — how is it built, and who closes it?",
+   "sessions": 65,
+   "share": 0.5946,
+   "tier": "OFTEN",
+   "used_days": 22,
+   "vital": false
+  },
+  {
+   "active_days": 37,
+   "date": "2026-10-05",
+   "edit_sessions": 20,
+   "line": 782,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/alerts/rulings.py",
+    "adaptive_apex/health/governance_interval.py"
+   ],
+   "question": "Which self-resolved rulings wait on Hussain's confirm, how long, and can his sitting even SEE them?",
+   "sessions": 34,
+   "share": 0.6216,
+   "tier": "OFTEN",
+   "used_days": 23,
+   "vital": false
+  },
+  {
+   "active_days": 37,
+   "date": "2026-10-05",
+   "edit_sessions": 5,
+   "line": 789,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/health/cited_values.py"
+   ],
+   "question": "Does the ruling a constant cites actually STATE the value the code uses, and does each titled ruling id name the ruling it means?",
+   "sessions": 7,
+   "share": 0.1892,
+   "tier": "SOMETIMES",
+   "used_days": 7,
+   "vital": false
+  },
+  {
+   "active_days": 36,
+   "date": "2026-10-06",
+   "edit_sessions": 3,
+   "line": 796,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/governance/ledger_stage.py",
+    "tools/stage_ledger.py"
+   ],
+   "question": "How do I commit `MILESTONE_LEDGER.md` without dropping another session's addendum?",
+   "sessions": 17,
+   "share": 0.4444,
+   "tier": "OFTEN",
+   "used_days": 16,
+   "vital": false
+  },
+  {
+   "active_days": 35,
+   "date": "2026-10-07",
+   "edit_sessions": 5,
+   "line": 803,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/testing/forward_exposure.py",
+    "scripts/mc_forward_exposure.py"
+   ],
+   "question": "What does a forward score stand on, and did the engine even SEE the market that period?",
+   "sessions": 11,
+   "share": 0.2286,
+   "tier": "SOMETIMES",
+   "used_days": 8,
+   "vital": false
+  },
+  {
+   "active_days": 35,
+   "date": "2026-10-07",
+   "edit_sessions": 9,
+   "line": 810,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/execution/venue_errors.py",
+    "adaptive_apex/runtime/account_sync.py",
+    "adaptive_apex/runtime/order_event_log.py",
+    "adaptive_apex/runtime/submit_resolution.py",
+    "adaptive_apex/runtime/venue_guard.py",
+    "scripts/mc_f23_testing_engine.py"
+   ],
+   "question": "What does the live bot do when the venue refuses, loses an answer, disagrees with our book, or goes dark?",
+   "sessions": 23,
+   "share": 0.4857,
+   "tier": "OFTEN",
+   "used_days": 17,
+   "vital": false
+  },
+  {
+   "active_days": 35,
+   "date": "2026-10-07",
+   "edit_sessions": 8,
+   "line": 817,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/runtime/regime_forecast.py",
+    "scripts/cross_asset_loop.py",
+    "scripts/mc_f11_regime_modules.py"
+   ],
+   "question": "Does a regime forecast beat its baseline — and WHICH baseline?",
+   "sessions": 12,
+   "share": 0.3143,
+   "tier": "OFTEN",
+   "used_days": 11,
+   "vital": false
+  },
+  {
+   "active_days": 35,
+   "date": "2026-10-07",
+   "edit_sessions": 5,
+   "line": 840,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/research/deflated_sharpe.py",
+    "adaptive_apex/research/outlier_policy.py",
+    "adaptive_apex/research/sufficiency_attribution.py",
+    "config/outlier_policy.yaml",
+    "scripts/mc_f18_statistical_policy.py"
+   ],
+   "question": "Why did a strategy fail the MinTRL door, could more data have passed it, and may a bar or a P&L tail ever be excluded?",
+   "sessions": 11,
+   "share": 0.3143,
+   "tier": "OFTEN",
+   "used_days": 11,
+   "vital": false
+  },
+  {
+   "active_days": 35,
+   "date": "2026-10-07",
+   "edit_sessions": 14,
+   "line": 847,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/health/store_liveness.py",
+    "research/R-CL123-regime-loop-lifecycle.md",
+    "scripts/loop_alerts.py",
+    "scripts/mc_cl123_regime_loops.py"
+   ],
+   "question": "Is a standing loop actually RUNNING, and what notices when it stops?",
+   "sessions": 30,
+   "share": 0.5143,
+   "tier": "OFTEN",
+   "used_days": 18,
+   "vital": false
+  },
+  {
+   "active_days": 35,
+   "date": "2026-10-07",
+   "edit_sessions": 8,
+   "line": 854,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/runtime/account_lock.py",
+    "adaptive_apex/runtime/live_lifecycle.py",
+    "scripts/mc_f28_live_path.py"
+   ],
+   "question": "What does the live bot do with a SHORT fill, and what stops two live runners on one account?",
+   "sessions": 16,
+   "share": 0.3429,
+   "tier": "OFTEN",
+   "used_days": 12,
+   "vital": false
+  },
+  {
+   "active_days": 35,
+   "date": "2026-10-07",
+   "edit_sessions": 29,
+   "line": 862,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/governance/fault_intake.py",
+    "scripts/mc_fault_intake.py",
+    "tools/log_fault.py"
+   ],
+   "question": "I found a fault — how do I log it?",
+   "sessions": 127,
+   "share": 0.7143,
+   "tier": "OFTEN",
+   "used_days": 25,
+   "vital": false
+  },
+  {
+   "active_days": 34,
+   "date": "2026-10-08",
+   "edit_sessions": 3,
+   "line": 893,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/runtime/cross_asset_panel.py",
+    "scripts/mc_f33_cross_asset_panel.py"
+   ],
+   "question": "What does the cross-asset panel MEAN, who produces it, and what refuses a panel of another meaning?",
+   "sessions": 8,
+   "share": 0.2941,
+   "tier": "OFTEN",
+   "used_days": 10,
+   "vital": false
+  },
+  {
+   "active_days": 34,
+   "date": "2026-10-08",
+   "edit_sessions": 6,
+   "line": 900,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/research/family_collinearity.py",
+    "adaptive_apex/research/fit_arms.py",
+    "scripts/mc_family_collinearity.py",
+    "scripts/mc_fit_arms.py"
+   ],
+   "question": "Can I RECOMPUTE the figure this row cites, and is it structure or sampling?",
+   "sessions": 19,
+   "share": 0.4412,
+   "tier": "OFTEN",
+   "used_days": 15,
+   "vital": false
+  },
+  {
+   "active_days": 34,
+   "date": "2026-10-08",
+   "edit_sessions": 7,
+   "line": 901,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/governance/hypothesis_registry.py",
+    "adaptive_apex/series/cache_provenance.py",
+    "adaptive_apex/series/provenance.py"
+   ],
+   "question": "Is the series this loop is about to fit the series its own record describes?",
+   "sessions": 13,
+   "share": 0.3529,
+   "tier": "OFTEN",
+   "used_days": 12,
+   "vital": false
+  },
+  {
+   "active_days": 34,
+   "date": "2026-10-08",
+   "edit_sessions": 2,
+   "line": 908,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/research/sim_calibration.py",
+    "scripts/mc_live_edge_monitor.py"
+   ],
+   "question": "A simulation says its constant reproduces one of our measurements — is that checked, and in what statistic?",
+   "sessions": 6,
+   "share": 0.1471,
+   "tier": "SOMETIMES",
+   "used_days": 5,
+   "vital": false
+  },
+  {
+   "active_days": 34,
+   "date": "2026-10-08",
+   "edit_sessions": 5,
+   "line": 921,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/runtime/cross_asset_panel.py",
+    "research/R-F49-windowed-rho.md",
+    "scripts/mc_f49_windowed_rho.py"
+   ],
+   "question": "Why is the cross-asset co-movement input a five-row mean and not one day, and what refuses a panel that only claims to be?",
+   "sessions": 13,
+   "share": 0.3824,
+   "tier": "OFTEN",
+   "used_days": 13,
+   "vital": false
+  },
+  {
+   "active_days": 34,
+   "date": "2026-10-08",
+   "edit_sessions": 4,
+   "line": 928,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/health/milestone_score.py",
+    "scripts/mc_f53_milestone_score.py",
+    "scripts/score_milestone.py"
+   ],
+   "question": "How far is the CURRENT milestone, measure by measure, and which measures are not failing but UNMEASURED?",
+   "sessions": 7,
+   "share": 0.2353,
+   "tier": "SOMETIMES",
+   "used_days": 8,
+   "vital": false
+  },
+  {
+   "active_days": 33,
+   "date": "2026-10-09",
+   "edit_sessions": 15,
+   "line": 935,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/testing/proxy_fidelity.py",
+    "adaptive_apex/testing/t0_parity.py",
+    "data/tester/proxy_fidelity.jsonl",
+    "scripts/mc_f57_proxy_fidelity.py"
+   ],
+   "question": "A strategy is replayed on a series other than the one the account would hold — what is each series, and how far apart are they right now?",
+   "sessions": 36,
+   "share": 0.5455,
+   "tier": "OFTEN",
+   "used_days": 18,
+   "vital": false
+  },
+  {
+   "active_days": 33,
+   "date": "2026-10-09",
+   "edit_sessions": 7,
+   "line": 942,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/research/regime_proposals.py",
+    "research/R-F59-regime-threshold-proposals.md",
+    "scripts/mc_f59_regime_proposals.py",
+    "scripts/run_regime_proposals.py"
+   ],
+   "question": "Does the estate propose anything in D7's FIRST Stage-1 adaptation class, and on what evidence?",
+   "sessions": 8,
+   "share": 0.3333,
+   "tier": "OFTEN",
+   "used_days": 11,
+   "vital": false
+  },
+  {
+   "active_days": 33,
+   "date": "2026-10-09",
+   "edit_sessions": 12,
+   "line": 949,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/governance/register_shape.py",
+    "research/R-F46-register-shape.md",
+    "scripts/mc_f46_register_shape.py",
+    "tools/register_shape.py"
+   ],
+   "question": "Is a vault register's SHAPE sound, and how is a re-rendered one repaired without losing a row?",
+   "sessions": 85,
+   "share": 0.6364,
+   "tier": "OFTEN",
+   "used_days": 21,
+   "vital": false
+  },
+  {
+   "active_days": 33,
+   "date": "2026-10-09",
+   "edit_sessions": 37,
+   "line": 966,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/health/commit_route.py",
+    "scripts/mc_commit_route.py",
+    "tools/fold_claim.py"
+   ],
+   "question": "How do I claim what I edit and commit it, so no other session's work is reverted?",
+   "sessions": 166,
+   "share": 0.7879,
+   "tier": "OFTEN",
+   "used_days": 26,
+   "vital": false
+  },
+  {
+   "active_days": 33,
+   "date": "2026-10-09",
+   "edit_sessions": 12,
+   "line": 981,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/runtime/execution_delay.py",
+    "adaptive_apex/runtime/order_event_log.py",
+    "research/R-F63-execution-delay.md",
+    "scripts/mc_f63_execution_delay.py",
+    "scripts/measure_execution_delay.py"
+   ],
+   "question": "How fast do we trade — bar close to fill, per venue and leg — and may a sub-hour cell use the declared-horizon rule yet?",
+   "sessions": 22,
+   "share": 0.4848,
+   "tier": "OFTEN",
+   "used_days": 16,
+   "vital": false
+  },
+  {
+   "active_days": 33,
+   "date": "2026-10-09",
+   "edit_sessions": 1,
+   "line": 995,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/runtime/regime_estimator.py",
+    "research/R-F60-regime-estimation-window.md",
+    "scripts/mc_f60_regime_window.py"
+   ],
+   "question": "How far back does the causal regime labeller look, and which labeller made a stored label?",
+   "sessions": 9,
+   "share": 0.3333,
+   "tier": "OFTEN",
+   "used_days": 11,
+   "vital": false
+  },
+  {
+   "active_days": 32,
+   "date": "2026-10-12",
+   "edit_sessions": 8,
+   "line": 1007,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/testing/cost_dial.py",
+    "research/R-F10-loop-cost-input.md",
+    "scripts/mc_f10_cost_input.py"
+   ],
+   "question": "What is a creation cell CHARGED, and can the order edge price it?",
+   "sessions": 21,
+   "share": 0.4688,
+   "tier": "OFTEN",
+   "used_days": 15,
+   "vital": false
+  },
+  {
+   "active_days": 32,
+   "date": "2026-10-12",
+   "edit_sessions": 25,
+   "line": 1015,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/governance/evidence_snapshot.py",
+    "adaptive_apex/governance/live_stores.py",
+    "adaptive_apex/governance/store_floor.py",
+    "research/R-F58-live-stores-build.md",
+    "scripts/mc_f58_live_stores.py",
+    "tools/evidence_snapshot.py"
+   ],
+   "question": "Is a file under `data/` tracked by git, and where is a live store's history now?",
+   "sessions": 81,
+   "share": 0.625,
+   "tier": "OFTEN",
+   "used_days": 20,
+   "vital": false
+  },
+  {
+   "active_days": 32,
+   "date": "2026-10-12",
+   "edit_sessions": 27,
+   "line": 1032,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/research/creation_gate.py",
+    "adaptive_apex/research/data_gate.py",
+    "adaptive_apex/research/gate_authority.py",
+    "adaptive_apex/research/remedy_routes.py",
+    "adaptive_apex/series/seam_repair.py",
+    "adaptive_apex/testing/forward_holds.py",
+    "config/data_gate_checks.yaml",
+    "config/void_evidence.yaml",
+    "data/loop_state/bg_data_gap_state.json",
+    "data/loop_state/bg_parked.jsonl",
+    "research/R-F03-data-gate.md",
+    "scripts/mc_f03_data_gate.py",
+    "tools/data_gaps.py"
+   ],
+   "question": "May a data-gate check REFUSE a series, why did the creation loop park a cell, and what does each missing input cost?",
+   "sessions": 48,
+   "share": 0.6562,
+   "tier": "OFTEN",
+   "used_days": 21,
+   "vital": false
+  },
+  {
+   "active_days": 31,
+   "date": "2026-10-13",
+   "edit_sessions": 5,
+   "line": 1039,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/research/judgement_record.py",
+    "adaptive_apex/research/loop_record.py",
+    "adaptive_apex/research/performance_profile.py",
+    "scripts/mc_f09_loop_record.py",
+    "tools/judgement_record.py"
+   ],
+   "question": "When did the creation loop do something, in which run, to which strategy — and why is a held-out batch still open?",
+   "sessions": 15,
+   "share": 0.3226,
+   "tier": "OFTEN",
+   "used_days": 10,
+   "vital": false
+  },
+  {
+   "active_days": 31,
+   "date": "2026-10-13",
+   "edit_sessions": 24,
+   "line": 1046,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/research/family_scope.py",
+    "adaptive_apex/research/shape_family_map.py",
+    "adaptive_apex/research/theme_variants.py",
+    "config/theme_variants.yaml",
+    "research/R-F04-shape-map-coverage.md",
+    "scripts/mc_f04_shape_map.py"
+   ],
+   "question": "Which family is a strategy filed under, which variants of a theme may the creation loop run, and where may a non-price family be tried?",
+   "sessions": 37,
+   "share": 0.6452,
+   "tier": "OFTEN",
+   "used_days": 20,
+   "vital": false
+  },
+  {
+   "active_days": 31,
+   "date": "2026-10-13",
+   "edit_sessions": 21,
+   "line": 1053,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/data_vendors/split_records.py",
+    "adaptive_apex/series/presample.py",
+    "adaptive_apex/series/split_adjust.py",
+    "research/R-F70-data-gap-acts.md",
+    "scripts/mc_f70_data_acts.py",
+    "scripts/run_presample_rejudge.py",
+    "tools/data_acts.py",
+    "tools/data_gaps.py"
+   ],
+   "question": "Does a cached series carry a raw split, can a SHORT cell be re-judged on older history, and what does each data-gap open item's DATA act do?",
+   "sessions": 29,
+   "share": 0.3871,
+   "tier": "OFTEN",
+   "used_days": 12,
+   "vital": false
+  },
+  {
+   "active_days": 31,
+   "date": "2026-10-13",
+   "edit_sessions": 3,
+   "line": 1060,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/research/monte_carlo.py",
+    "adaptive_apex/testing/stopout_distance.py",
+    "research/R-F64-return-units.md",
+    "scripts/mc_f64_return_units.py"
+   ],
+   "question": "What UNIT does the R-CL-16 limit read, and who feeds it what?",
+   "sessions": 11,
+   "share": 0.2258,
+   "tier": "SOMETIMES",
+   "used_days": 7,
+   "vital": false
+  },
+  {
+   "active_days": 31,
+   "date": "2026-10-13",
+   "edit_sessions": 6,
+   "line": 1067,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/prospecting/cost_coverage.py",
+    "adaptive_apex/runtime/config_resolution.py",
+    "research/R-CL207-cost-block-round-trip.md",
+    "scripts/mc_cl207_cost_block_unit.py"
+   ],
+   "question": "What does a PUBLISHED cost block's round trip mean, and may a leg ever stand in for one?",
+   "sessions": 15,
+   "share": 0.2903,
+   "tier": "OFTEN",
+   "used_days": 9,
+   "vital": false
+  },
+  {
+   "active_days": 31,
+   "date": "2026-10-13",
+   "edit_sessions": 8,
+   "line": 1074,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/execution/per_instrument_cost.py",
+    "adaptive_apex/prospecting/cost_coverage.py",
+    "research/R-CL216-CL217-cost-notional-and-grids.md",
+    "scripts/mc_cl216_cost_notional_basis.py"
+   ],
+   "question": "At what SIZE is a published cost figure true, and is it the cost or only a floor?",
+   "sessions": 22,
+   "share": 0.3548,
+   "tier": "OFTEN",
+   "used_days": 11,
+   "vital": false
+  },
+  {
+   "active_days": 31,
+   "date": "2026-10-13",
+   "edit_sessions": 1,
+   "line": 1081,
+   "match_basis": "specific",
+   "matched_on": [
+    "research/R-LEFTOVER-ROUTE.md"
+   ],
+   "question": "I found something my build will not finish — fix it, log it, or leave it?",
+   "sessions": 2,
+   "share": 0.0645,
+   "tier": "SOMETIMES",
+   "used_days": 2,
+   "vital": false
+  },
+  {
+   "active_days": 31,
+   "date": "2026-10-13",
+   "edit_sessions": 15,
+   "line": 1089,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/research/breadth_admission.py",
+    "adaptive_apex/research/theme_coverage.py",
+    "config/family_admissions.yaml",
+    "research/R-F13-breadth-and-theme.md",
+    "scripts/mc_f13_breadth.py",
+    "tools/breadth.py"
+   ],
+   "question": "Which return sources can the estate reach, may a new family enter the hunt, and has breadth fallen?",
+   "sessions": 24,
+   "share": 0.4839,
+   "tier": "OFTEN",
+   "used_days": 15,
+   "vital": false
+  },
+  {
+   "active_days": 30,
+   "date": "2026-10-14",
+   "edit_sessions": 10,
+   "line": 1097,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/runtime/kill_switch.py",
+    "scripts/mc_cl230_kill_switch_missing_file.py",
+    "scripts/mc_cl251_switch_observers.py"
+   ],
+   "question": "What does the kill switch read when its file is missing or is not a switch, how is it re-armed, and how does anything else read it?",
+   "sessions": 13,
+   "share": 0.2,
+   "tier": "SOMETIMES",
+   "used_days": 6,
+   "vital": false
+  },
+  {
+   "active_days": 29,
+   "date": "2026-10-15",
+   "edit_sessions": 43,
+   "line": 1104,
+   "match_basis": "hand",
+   "matched_on": [
+    "Addendum 718",
+    "addendum 718"
+   ],
+   "question": "I self-resolved a provisional ruling — who do I tell, and do I keep building on it?",
+   "sessions": 32,
+   "share": 0.4828,
+   "tier": "OFTEN",
+   "used_days": 14,
+   "vital": false
+  },
+  {
+   "active_days": 28,
+   "date": "2026-10-16",
+   "edit_sessions": 6,
+   "line": 1146,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/connectors/fill_capture.py",
+    "adaptive_apex/testing/venue_book.py",
+    "research/R-F72-fill-capture-schedule.md",
+    "scripts/capture_venue_telemetry.py",
+    "scripts/mc_f72_fill_capture.py"
+   ],
+   "question": "Is the venue book MEASURED right now, and what COVERS it?",
+   "sessions": 13,
+   "share": 0.2857,
+   "tier": "OFTEN",
+   "used_days": 8,
+   "vital": false
+  },
+  {
+   "active_days": 28,
+   "date": "2026-10-16",
+   "edit_sessions": 11,
+   "line": 1153,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/research/held_book.py",
+    "adaptive_apex/series/adjusted_source.py",
+    "research/R-CL259-adjusted-source-freshness.md",
+    "scripts/mc_cl259_adjusted_source.py",
+    "scripts/measure_strategy_metrics.py"
+   ],
+   "question": "Which cached file does an ADJUSTED-series reader stand on, and did it pass over a newer one?",
+   "sessions": 21,
+   "share": 0.4286,
+   "tier": "OFTEN",
+   "used_days": 12,
+   "vital": false
+  },
+  {
+   "active_days": 28,
+   "date": "2026-10-16",
+   "edit_sessions": 12,
+   "line": 1159,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/execution/kappa_estimate.py",
+    "adaptive_apex/research/backtest_costs.py",
+    "research/R-F10-COST-KNOWLEDGE-AND-BOUNDS.md",
+    "scripts/mc_f10_cost_knowledge_and_bounds.py",
+    "scripts/measure_kraken_kappa.py"
+   ],
+   "question": "Does a backtest charge the corrected cost, what does creation charge an unregistered US equity, and has anyone measured the book walk a crypto sweep really pays?",
+   "sessions": 15,
+   "share": 0.3571,
+   "tier": "OFTEN",
+   "used_days": 10,
+   "vital": false
+  },
+  {
+   "active_days": 28,
+   "date": "2026-10-16",
+   "edit_sessions": 7,
+   "line": 1166,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/series/fingerprint.py",
+    "research/R-F29-restated-caches.md",
+    "scripts/mc_f29_restated_caches.py",
+    "scripts/restated_trials.py"
+   ],
+   "question": "Which BYTES did a judged trial stand on, is that still the series the loop reads, and where did the vendor move it?",
+   "sessions": 18,
+   "share": 0.4286,
+   "tier": "OFTEN",
+   "used_days": 12,
+   "vital": false
+  },
+  {
+   "active_days": 28,
+   "date": "2026-10-16",
+   "edit_sessions": 18,
+   "line": 1174,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/execution/cost_registry.py",
+    "adaptive_apex/execution/spread_estimate.py",
+    "research/R-F81-us-equity-spread-point.md",
+    "scripts/mc_f81_us_equity_spread_point.py"
+   ],
+   "question": "What spread does the registry charge a liquid US name, and why is it no longer one tick?",
+   "sessions": 34,
+   "share": 0.5714,
+   "tier": "OFTEN",
+   "used_days": 16,
+   "vital": false
+  },
+  {
+   "active_days": 28,
+   "date": "2026-10-16",
+   "edit_sessions": 6,
+   "line": 1182,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/governance/deploy_gate.py",
+    "research/R-F22-third-fold.md",
+    "scripts/mc_f22_third_fold.py"
+   ],
+   "question": "Why has a standing loop NOT restarted onto new code, and what code is it running?",
+   "sessions": 11,
+   "share": 0.3214,
+   "tier": "OFTEN",
+   "used_days": 9,
+   "vital": false
+  },
+  {
+   "active_days": 28,
+   "date": "2026-10-16",
+   "edit_sessions": 7,
+   "line": 1189,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/series/presample.py",
+    "research/R-CL285-presample-seam.md",
+    "scripts/mc_cl285_presample_seam.py",
+    "tools/data_acts.py"
+   ],
+   "question": "Is a pre-sample block still the series it precedes, now that the loop has refetched that series?",
+   "sessions": 8,
+   "share": 0.1429,
+   "tier": "SOMETIMES",
+   "used_days": 4,
+   "vital": false
+  },
+  {
+   "active_days": 27,
+   "date": "2026-10-17",
+   "edit_sessions": 4,
+   "line": 1239,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/governance/commit_guard.py",
+    "research/R-F21-commit-route.md"
+   ],
+   "question": "What does the commit route prove about the bytes it lands, and how is the vault committed?",
+   "sessions": 22,
+   "share": 0.4444,
+   "tier": "OFTEN",
+   "used_days": 12,
+   "vital": false
+  },
+  {
+   "active_days": 27,
+   "date": "2026-10-17",
+   "edit_sessions": 3,
+   "line": 1249,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/research/creation_route.py",
+    "research/R-F05-spawn-route-and-edge-map.md",
+    "scripts/mc_f05_spawn_route.py"
+   ],
+   "question": "HOW was a strategy born, which creation routes may reach the spawn door right now, and what does \"mechanism\" mean here?",
+   "sessions": 6,
+   "share": 0.2222,
+   "tier": "SOMETIMES",
+   "used_days": 6,
+   "vital": false
+  },
+  {
+   "active_days": 27,
+   "date": "2026-10-17",
+   "edit_sessions": 15,
+   "line": 1257,
+   "match_basis": "specific",
+   "matched_on": [
+    "RELEASE.json",
+    "adaptive_apex/governance/live_root.py",
+    "adaptive_apex/governance/release.py",
+    "adaptive_apex/prospecting/universe_files.py",
+    "research/R-CL244-release-model.md",
+    "scripts/mc_cl244_release_model.py"
+   ],
+   "question": "Which CODE do the standing loops run, from where, and how does a change reach them?",
+   "sessions": 48,
+   "share": 0.6296,
+   "tier": "OFTEN",
+   "used_days": 17,
+   "vital": false
+  },
+  {
+   "active_days": 25,
+   "date": "2026-10-19",
+   "edit_sessions": 121,
+   "line": 1270,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/governance/id_registry.py",
+    "adaptive_apex/health/full_assurance.py",
+    "adaptive_apex/health/order_retirement.py",
+    "research/R-F86-build-order-retirement.md",
+    "scripts/mc_f86_build_retirement.py",
+    "tools/order_keys.py"
+   ],
+   "question": "Can a register row's DONE retire a health work order, and what happens when the condition still fires?",
+   "sessions": 114,
+   "share": 0.68,
+   "tier": "OFTEN",
+   "used_days": 17,
+   "vital": false
+  },
+  {
+   "active_days": 25,
+   "date": "2026-10-19",
+   "edit_sessions": 4,
+   "line": 1277,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/health/spec_requirements.py",
+    "research/R-CL312-citation-site.md",
+    "scripts/mc_cl312_citation_site.py"
+   ],
+   "question": "What does a WIRED or MEASURED spec requirement actually stand on — a call, a key, or a sentence?",
+   "sessions": 8,
+   "share": 0.2,
+   "tier": "SOMETIMES",
+   "used_days": 5,
+   "vital": false
+  },
+  {
+   "active_days": 25,
+   "date": "2026-10-19",
+   "edit_sessions": 8,
+   "line": 1284,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/contracts/origin_time.py",
+    "adaptive_apex/data_vendors/aux_feeds.py",
+    "adaptive_apex/data_vendors/fetch_memory.py",
+    "adaptive_apex/data_vendors/http_client.py",
+    "adaptive_apex/data_vendors/response_taxonomy.py",
+    "adaptive_apex/runtime/data_integrity.py",
+    "adaptive_apex/runtime/session_calendar.py",
+    "research/R-F14-vendor-fetch-and-time.md",
+    "scripts/mc_f14_fetch_and_time.py"
+   ],
+   "question": "When may the creation loop ask a vendor again, what time is a market event's own, and who keeps the aux feeds current?",
+   "sessions": 20,
+   "share": 0.44,
+   "tier": "OFTEN",
+   "used_days": 11,
+   "vital": false
+  },
+  {
+   "active_days": 25,
+   "date": "2026-10-19",
+   "edit_sessions": 110,
+   "line": 1292,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/governance/ruling_record.py",
+    "research/R-CL313-ruling-anchor.md",
+    "scripts/mc_cl313_ruling_anchor.py",
+    "tools/fold_clusters.py",
+    "tools/record_ruling.py",
+    "tools/rulings_tickets.py"
+   ],
+   "question": "A ruling was GIVEN — did it reach its row, and does any ruling on the record have no owner at all?",
+   "sessions": 126,
+   "share": 0.68,
+   "tier": "OFTEN",
+   "used_days": 17,
+   "vital": false
+  },
+  {
+   "active_days": 25,
+   "date": "2026-10-19",
+   "edit_sessions": 16,
+   "line": 1299,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/execution/cost_registry.py",
+    "research/R-F82-non-us-equity-cost.md",
+    "scripts/mc_f82_non_us_equity_cost.py"
+   ],
+   "question": "What does creation charge an unregistered NON-US equity, and is the fx crosses' USD 2.00 an add or a floor?",
+   "sessions": 31,
+   "share": 0.56,
+   "tier": "OFTEN",
+   "used_days": 14,
+   "vital": false
+  },
+  {
+   "active_days": 22,
+   "date": "2026-10-22",
+   "edit_sessions": 29,
+   "line": 1305,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/data_vendors/market_data.py",
+    "adaptive_apex/governance/cache_reader_census.py",
+    "adaptive_apex/runtime/durable_replace.py",
+    "research/R-CL351-cache-pair-journal.md",
+    "scripts/mc_cl351_cache_pair_journal.py"
+   ],
+   "question": "How is a series cache pair written so a kill or a busy reader cannot tear it, and how may standing-loop code read the cache?",
+   "sessions": 50,
+   "share": 0.6818,
+   "tier": "OFTEN",
+   "used_days": 15,
+   "vital": false
+  },
+  {
+   "active_days": 22,
+   "date": "2026-10-22",
+   "edit_sessions": 9,
+   "line": 1312,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/governance/vault_path.py",
+    "research/R-F100-vault-readers.md",
+    "scripts/mc_f100_vault_readers.py",
+    "tests/test_vault_path.py"
+   ],
+   "question": "Where is the vault, and which vault did a run read: the live working copy or a saved one?",
+   "sessions": 36,
+   "share": 0.5455,
+   "tier": "OFTEN",
+   "used_days": 12,
+   "vital": false
+  },
+  {
+   "active_days": 21,
+   "date": "2026-10-23",
+   "edit_sessions": 17,
+   "line": 1318,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/governance/git_env.py",
+    "adaptive_apex/governance/release_gates.py",
+    "adaptive_apex/governance/repo_watch.py",
+    "research/R-CL358-git-isolation.md",
+    "scripts/mc_cl358_git_isolation.py",
+    "scripts/mc_cl365_366_release_reading.py",
+    "tests/test_git_env_census.py"
+   ],
+   "question": "How may a harness, test or gate run git, and how do I know it left the live repository alone?",
+   "sessions": 61,
+   "share": 0.6667,
+   "tier": "OFTEN",
+   "used_days": 14,
+   "vital": false
+  },
+  {
+   "active_days": 21,
+   "date": "2026-10-23",
+   "edit_sessions": 13,
+   "line": 1325,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/governance/locked_append.py",
+    "adaptive_apex/governance/run_identity.py",
+    "adaptive_apex/health/ledger.py",
+    "research/R-F107-code-identity.md",
+    "scripts/mc_f107_code_identity.py",
+    "tools/receipt_code.py"
+   ],
+   "question": "Which CODE wrote a health receipt — which commit or release, which uncommitted edits, and which writer?",
+   "sessions": 38,
+   "share": 0.5714,
+   "tier": "OFTEN",
+   "used_days": 12,
+   "vital": false
+  },
+  {
+   "active_days": 21,
+   "date": "2026-10-23",
+   "edit_sessions": 5,
+   "line": 1333,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/governance/backup.py",
+    "research/R-CL368-nightly-backup.md",
+    "scripts/mc_cl368_nightly_backup.py",
+    "scripts/register_backup_task.ps1",
+    "scripts/run_backup.py"
+   ],
+   "question": "Is the estate copied off its one disk, and what is refused before anything is published?",
+   "sessions": 8,
+   "share": 0.2857,
+   "tier": "OFTEN",
+   "used_days": 6,
+   "vital": false
+  },
+  {
+   "active_days": 21,
+   "date": "2026-10-23",
+   "edit_sessions": 13,
+   "line": 1340,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/governance/environment.py",
+    "adaptive_apex/governance/release.py",
+    "adaptive_apex/health/environment_pins.py",
+    "requirements.txt",
+    "research/R-F108-environment-pins.md",
+    "scripts/mc_f108_environment_pins.py",
+    "tools/environment.py"
+   ],
+   "question": "What interpreter and packages does a release run on, what pins them, and has either moved?",
+   "sessions": 22,
+   "share": 0.5714,
+   "tier": "OFTEN",
+   "used_days": 12,
+   "vital": false
+  },
+  {
+   "active_days": 21,
+   "date": "2026-10-23",
+   "edit_sessions": 25,
+   "line": 1347,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/governance/suite_lanes.py",
+    "adaptive_apex/governance/suite_store_guard.py",
+    "conftest.py",
+    "research/R-CL378-sealed-suite.md",
+    "scripts/mc_cl378_sealed_suite.py",
+    "tests/live_state_tests.json",
+    "tests/live_store_exemptions.json",
+    "tools/sealed_suite.py"
+   ],
+   "question": "May a test write a live store, which tests check LIVE STATE rather than code, and how do I run the suite sealed?",
+   "sessions": 52,
+   "share": 0.619,
+   "tier": "OFTEN",
+   "used_days": 13,
+   "vital": false
+  },
+  {
+   "active_days": 18,
+   "date": "2026-10-26",
+   "edit_sessions": 7,
+   "line": 1367,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/governance/adopt_authority.py",
+    "adaptive_apex/health/release_authority.py",
+    "data/governance/release_acts.jsonl",
+    "research/R-F109-adopt-authority.md",
+    "scripts/mc_f109_adopt_authority.py"
+   ],
+   "question": "Who may adopt or roll back the live code, on what authority, and was the gate verdict it stands on the one its build recorded?",
+   "sessions": 19,
+   "share": 0.6111,
+   "tier": "OFTEN",
+   "used_days": 11,
+   "vital": false
+  },
+  {
+   "active_days": 18,
+   "date": "2026-10-26",
+   "edit_sessions": 10,
+   "line": 1374,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/prospecting/presence.py",
+    "adaptive_apex/research/bucket_verdict.py",
+    "adaptive_apex/research/hold_route.py",
+    "adaptive_apex/research/premium_stage.py",
+    "research/R-F15-premium-and-bucket-route.md",
+    "scripts/mc_f15_premium_bucket_route.py"
+   ],
+   "question": "When the sweep finds that HOLDING beats every timing rule, what happens to that premium — and what does a bucket's pass mean?",
+   "sessions": 18,
+   "share": 0.4444,
+   "tier": "OFTEN",
+   "used_days": 8,
+   "vital": false
+  },
+  {
+   "active_days": 18,
+   "date": "2026-10-26",
+   "edit_sessions": 6,
+   "line": 1381,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/research/judge.py",
+    "research/R-CL396-g4-accounting.md",
+    "scripts/mc_cl396_g4_accounting.py",
+    "scripts/measure_series_clock.py"
+   ],
+   "question": "What does a judged row's g4 figure rest on, and which held-book members does it leave out?",
+   "sessions": 15,
+   "share": 0.4444,
+   "tier": "OFTEN",
+   "used_days": 8,
+   "vital": false
+  },
+  {
+   "active_days": 17,
+   "date": "2026-10-27",
+   "edit_sessions": 16,
+   "line": 1387,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/governance/sealed_suite.py",
+    "adaptive_apex/governance/suite_store_guard.py",
+    "adaptive_apex/testing/pending_carry.py",
+    "research/R-CL411-CL412-sealed-suite-residue.md",
+    "tests/live_state_tests.json",
+    "tools/sealed_suite.py"
+   ],
+   "question": "A test fails in a worktree or a sealed run and passes in the live tree — is it the code or the environment around it?",
+   "sessions": 31,
+   "share": 0.6471,
+   "tier": "OFTEN",
+   "used_days": 11,
+   "vital": false
+  },
+  {
+   "active_days": 17,
+   "date": "2026-10-27",
+   "edit_sessions": 4,
+   "line": 1402,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/research/g4_clock.py",
+    "research/R-CL409-g4-intraday.md",
+    "scripts/mc_cl409_g4_intraday.py"
+   ],
+   "question": "How does g4 pair an intraday or resampled candidate with a daily held book, and what does it hold rather than pair?",
+   "sessions": 10,
+   "share": 0.2941,
+   "tier": "OFTEN",
+   "used_days": 5,
+   "vital": false
+  },
+  {
+   "active_days": 16,
+   "date": "2026-10-28",
+   "edit_sessions": 2,
+   "line": 1413,
+   "match_basis": "specific",
+   "matched_on": [
+    "research/R-GIT-4-WORKTREE-SESSION-BINDING.md",
+    "research/R-GIT-MULTI-AGENT-AND-LIVE-PROMOTION.md"
+   ],
+   "question": "Which commit may a release be built from, who promotes it, which tree may THIS session commit from, and what is refused versus only detected?",
+   "sessions": 2,
+   "share": 0.0625,
+   "tier": "SOMETIMES",
+   "used_days": 1,
+   "vital": false
+  },
+  {
+   "active_days": 16,
+   "date": "2026-10-28",
+   "edit_sessions": 5,
+   "line": 1432,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/series/series_clock.py",
+    "research/R-CL410-series-clock.md",
+    "scripts/mc_cl410_series_clock.py"
+   ],
+   "question": "Which clock is a daily file on, in which period, and how are two series joined by date without pairing returns a day apart?",
+   "sessions": 14,
+   "share": 0.5,
+   "tier": "OFTEN",
+   "used_days": 8,
+   "vital": false
+  },
+  {
+   "active_days": 16,
+   "date": "2026-10-28",
+   "edit_sessions": 5,
+   "line": 1439,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/series/sibling_identity.py",
+    "research/R-CL415-sibling-identity.md",
+    "scripts/mc_cl415_sibling_identity.py",
+    "tools/sibling_identity.py"
+   ],
+   "question": "Are a symbol's daily file and its own 1h file the SAME instrument, quarter by quarter, and which one does the venue support?",
+   "sessions": 5,
+   "share": 0.125,
+   "tier": "SOMETIMES",
+   "used_days": 2,
+   "vital": false
+  },
+  {
+   "active_days": 16,
+   "date": "2026-10-28",
+   "edit_sessions": 6,
+   "line": 1446,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/reporting/receipts.py",
+    "research/R-CL405-receipt-chain-watch.md",
+    "scripts/mc_cl405_receipt_chain_watch.py",
+    "tools/receipt_anchor.py"
+   ],
+   "question": "Would the receipt chain take its next receipt, and who is told when it would not?",
+   "sessions": 8,
+   "share": 0.25,
+   "tier": "OFTEN",
+   "used_days": 4,
+   "vital": false
+  },
+  {
+   "active_days": 16,
+   "date": "2026-10-28",
+   "edit_sessions": 59,
+   "line": 1455,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/governance/promotion.py",
+    "adaptive_apex/governance/session_binding.py",
+    "adaptive_apex/governance/worktrees.py",
+    "adaptive_apex/health/release_promotion.py",
+    "research/R-F119-s28-release-flow.md",
+    "tools/assignments.py",
+    "tools/fold_claim.py",
+    "tools/promote.py",
+    "tools/worktree.py"
+   ],
+   "question": "Which commit is fit to run, and how does a session in its own worktree land?",
+   "sessions": 89,
+   "share": 0.6875,
+   "tier": "OFTEN",
+   "used_days": 11,
+   "vital": false
+  },
+  {
+   "active_days": 16,
+   "date": "2026-10-28",
+   "edit_sessions": 14,
+   "line": 1503,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/governance/sanction_ladder.py",
+    "adaptive_apex/governance/shell_law.py",
+    "claude/settings.json",
+    "research/R-F121-agent-law-hooks.md",
+    "scripts/mc_f121_agent_law.py",
+    "tools/agent_law.py",
+    "tools/hooks/pre_tool_use.py",
+    "tools/hooks/session_start.py"
+   ],
+   "question": "What do the estate's hooks show a session, what do they refuse, and what follows a refused act?",
+   "sessions": 20,
+   "share": 0.5,
+   "tier": "OFTEN",
+   "used_days": 8,
+   "vital": false
+  },
+  {
+   "active_days": 11,
+   "date": "2026-11-02",
+   "edit_sessions": 30,
+   "line": 1511,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/testing/holder_restatement.py",
+    "research/R-F16-holder-restatement.md",
+    "scripts/loop_tester.py",
+    "scripts/mc_f16_holder_restatement.py",
+    "scripts/t1_paper_run.py"
+   ],
+   "question": "Has the vendor restated a series a HELD strategy is being paper-tested on, and does its forward record still stand?",
+   "sessions": 30,
+   "share": 0.5455,
+   "tier": "OFTEN",
+   "used_days": 6,
+   "vital": false
+  },
+  {
+   "active_days": 11,
+   "date": "2026-11-02",
+   "edit_sessions": 67,
+   "line": 1519,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/research/fill_convention.py",
+    "adaptive_apex/runtime/execution_delay.py",
+    "research/R-CL476-fill-convention.md",
+    "scripts/loop_background.py",
+    "scripts/mc_cl476_fill_convention.py"
+   ],
+   "question": "At what price does the creation judge score a decision, and what did a judged row stand on?",
+   "sessions": 38,
+   "share": 0.8182,
+   "tier": "OFTEN",
+   "used_days": 9,
+   "vital": false
+  },
+  {
+   "active_days": 10,
+   "date": "2026-11-03",
+   "edit_sessions": 9,
+   "line": 1525,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/execution/kappa_estimate.py",
+    "scripts/mc_cl216_cost_notional_basis.py",
+    "tests/test_cl456_walk_drift.py"
+   ],
+   "question": "Has the kappa store moved away from the declared Kraken walk charge, and is the re-run under addendum 953 DUE?",
+   "sessions": 6,
+   "share": 0.3,
+   "tier": "OFTEN",
+   "used_days": 3,
+   "vital": false
+  },
+  {
+   "active_days": 10,
+   "date": "2026-11-03",
+   "edit_sessions": 3,
+   "line": 1526,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/alerts/queue.py",
+    "research/R-CL456-CL491-drift-and-reach.md",
+    "scripts/mc_cl491_baseline_reach.py"
+   ],
+   "question": "Did a condition the notifier saw on its first run ever reach Hussain?",
+   "sessions": 10,
+   "share": 0.4,
+   "tier": "OFTEN",
+   "used_days": 4,
+   "vital": false
+  },
+  {
+   "active_days": 9,
+   "date": "2026-11-04",
+   "edit_sessions": 16,
+   "line": 1532,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/research/fill_convention.py",
+    "adaptive_apex/testing/t1_paper.py",
+    "research/R-CL523-CL525-twin-delay.md",
+    "scripts/mc_cl523_twin_delay.py"
+   ],
+   "question": "How long after its decision does a paper fill happen, and which bar did the decision read?",
+   "sessions": 19,
+   "share": 0.5556,
+   "tier": "OFTEN",
+   "used_days": 5,
+   "vital": false
+  },
+  {
+   "active_days": 9,
+   "date": "2026-11-04",
+   "edit_sessions": 2,
+   "line": 1544,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/research/pool_deflation.py",
+    "research/R-F17-creation-feedback-circuit.md",
+    "scripts/mc_cl07_pool_deflation.py"
+   ],
+   "question": "How many tries is a creation score deflated against, and why is the bar so much higher than 2?",
+   "sessions": 3,
+   "share": 0.3333,
+   "tier": "OFTEN",
+   "used_days": 3,
+   "vital": false
+  },
+  {
+   "active_days": 9,
+   "date": "2026-11-04",
+   "edit_sessions": 3,
+   "line": 1545,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/research/family_convention.py",
+    "config/family_conventions.yaml",
+    "scripts/mc_cl50_convention_circuit.py"
+   ],
+   "question": "Where does the next spawn's family setting come from, and can a failure change it?",
+   "sessions": 9,
+   "share": 0.6667,
+   "tier": "OFTEN",
+   "used_days": 6,
+   "vital": false
+  },
+  {
+   "active_days": 9,
+   "date": "2026-11-04",
+   "edit_sessions": 5,
+   "line": 1551,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/alerts/activity.py",
+    "adaptive_apex/alerts/wording.py",
+    "research/R-CL539-CL540-what-reaches-the-phone.md",
+    "scripts/mc_cl540_daemon_pages.py",
+    "scripts/mc_f129_activity_feed.py"
+   ],
+   "question": "What does Telegram tell Hussain, in what words, and when does a stopped loop page him?",
+   "sessions": 13,
+   "share": 0.6667,
+   "tier": "OFTEN",
+   "used_days": 6,
+   "vital": false
+  },
+  {
+   "active_days": 9,
+   "date": "2026-11-04",
+   "edit_sessions": 15,
+   "line": 1559,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/governance/gate_verdicts.py",
+    "adaptive_apex/governance/test_durations.py",
+    "adaptive_apex/governance/test_select.py",
+    "research/R-CL554-suite-time-build.md",
+    "scripts/mc_cl554_suite_time.py",
+    "tools/suite_time.py"
+   ],
+   "question": "Which tests does my change owe, where does the suite's time go, and what may a close skip?",
+   "sessions": 53,
+   "share": 0.6667,
+   "tier": "OFTEN",
+   "used_days": 6,
+   "vital": false
+  },
+  {
+   "active_days": 9,
+   "date": "2026-11-04",
+   "edit_sessions": 9,
+   "line": 1565,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/governance/promotion.py",
+    "data/governance/promotion_acts.jsonl",
+    "research/R-F118-gate-clearing.md",
+    "scripts/mc_ask_dialogue.py"
+   ],
+   "question": "Why did a promotion attempt fail, gate by gate, and may I re-run a gate to find out?",
+   "sessions": 20,
+   "share": 0.6667,
+   "tier": "OFTEN",
+   "used_days": 6,
+   "vital": false
+  },
+  {
+   "active_days": 7,
+   "date": "2026-11-06",
+   "edit_sessions": 41,
+   "line": 1571,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/governance/close_queue.py",
+    "adaptive_apex/governance/handoff_check.py",
+    "research/R-F140-close-cost.md",
+    "scripts/mc_cl572_close_queue.py",
+    "tools/close_queue.py",
+    "tools/handoff_check.py"
+   ],
+   "question": "How does a session close a cluster without holding the close, and what does a close spend?",
+   "sessions": 54,
+   "share": 0.7143,
+   "tier": "OFTEN",
+   "used_days": 5,
+   "vital": false
+  },
+  {
+   "active_days": 7,
+   "date": "2026-11-06",
+   "edit_sessions": 15,
+   "line": 1577,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/research/family_scope.py",
+    "adaptive_apex/series/range_input.py",
+    "research/R-CL570-CL571-range-input.md",
+    "scripts/fetch_us_listing_venues.py",
+    "scripts/mc_cl570_range_input.py"
+   ],
+   "question": "May a rule read a bar's open, high and low, on which markets, and on what price scale?",
+   "sessions": 16,
+   "share": 0.7143,
+   "tier": "OFTEN",
+   "used_days": 5,
+   "vital": false
+  },
+  {
+   "active_days": 7,
+   "date": "2026-11-06",
+   "edit_sessions": 1,
+   "line": 1583,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/research/library_retired.py",
+    "data/specifications/library_looks_frozen_2026-11-06.json",
+    "research/R-CL575-library-retired.md",
+    "scripts/mc_cl575_library_looks.py"
+   ],
+   "question": "Where do the retired library's earlier looks stay counted, and what happens if that record is lost?",
+   "sessions": 4,
+   "share": 0.4286,
+   "tier": "OFTEN",
+   "used_days": 3,
+   "vital": false
+  },
+  {
+   "active_days": 3,
+   "date": "2026-11-10",
+   "edit_sessions": 11,
+   "line": 1591,
+   "match_basis": "specific",
+   "matched_on": [
+    "adaptive_apex/governance/close_queue.py",
+    "adaptive_apex/governance/red_cause.py",
+    "adaptive_apex/governance/red_cause_probe.py",
+    "research/R-CL599-close-results-reach.md",
+    "scripts/mc_cl599_close_results.py",
+    "tools/close_queue.py"
+   ],
+   "question": "I submitted a close and cleared — how does the result come back, and is a red mine?",
+   "sessions": 43,
+   "share": 1.0,
+   "tier": "OFTEN",
+   "used_days": 3,
+   "vital": false
+  }
+ ],
+ "entrypoints": {
+  "cli": 184,
+  "sdk-cli": 5316
+ },
+ "hub_rows": 3,
+ "interactive": [
+  {
+   "line": 32,
+   "sessions": 4,
+   "share": 0.1429,
+   "tier": "SOMETIMES",
+   "used_days": 5
+  },
+  {
+   "line": 33,
+   "sessions": 167,
+   "share": 0.8,
+   "tier": "OFTEN",
+   "used_days": 28
+  },
+  {
+   "line": 34,
+   "sessions": 23,
+   "share": 0.5429,
+   "tier": "OFTEN",
+   "used_days": 19
+  },
+  {
+   "line": 35,
+   "sessions": 5,
+   "share": 0.1429,
+   "tier": "SOMETIMES",
+   "used_days": 5
+  },
+  {
+   "line": 36,
+   "sessions": 14,
+   "share": 0.4571,
+   "tier": "OFTEN",
+   "used_days": 16
+  },
+  {
+   "line": 37,
+   "sessions": 15,
+   "share": 0.3714,
+   "tier": "OFTEN",
+   "used_days": 13
+  },
+  {
+   "line": 38,
+   "sessions": 4,
+   "share": 0.1429,
+   "tier": "SOMETIMES",
+   "used_days": 5
+  },
+  {
+   "line": 39,
+   "sessions": 169,
+   "share": 0.9143,
+   "tier": "OFTEN",
+   "used_days": 32
+  },
+  {
+   "line": 40,
+   "sessions": 11,
+   "share": 0.3429,
+   "tier": "OFTEN",
+   "used_days": 12
+  },
+  {
+   "line": 41,
+   "sessions": 160,
+   "share": 0.8286,
+   "tier": "OFTEN",
+   "used_days": 29
+  },
+  {
+   "line": 42,
+   "sessions": 169,
+   "share": 0.9143,
+   "tier": "OFTEN",
+   "used_days": 32
+  },
+  {
+   "line": 43,
+   "sessions": 169,
+   "share": 0.9143,
+   "tier": "OFTEN",
+   "used_days": 32
+  },
+  {
+   "line": 44,
+   "sessions": 0,
+   "share": 0.0,
+   "tier": "NEVER",
+   "used_days": 0
+  },
+  {
+   "line": 45,
+   "sessions": 117,
+   "share": 0.8286,
+   "tier": "OFTEN",
+   "used_days": 29
+  },
+  {
+   "line": 46,
+   "sessions": 4,
+   "share": 0.1143,
+   "tier": "SOMETIMES",
+   "used_days": 4
+  },
+  {
+   "line": 47,
+   "sessions": 8,
+   "share": 0.2,
+   "tier": "SOMETIMES",
+   "used_days": 7
+  },
+  {
+   "line": 48,
+   "sessions": 49,
+   "share": 0.7143,
+   "tier": "OFTEN",
+   "used_days": 25
+  },
+  {
+   "line": 49,
+   "sessions": 10,
+   "share": 0.3143,
+   "tier": "OFTEN",
+   "used_days": 11
+  },
+  {
+   "line": 50,
+   "sessions": 14,
+   "share": 0.4,
+   "tier": "OFTEN",
+   "used_days": 14
+  },
+  {
+   "line": 51,
+   "sessions": 5,
+   "share": 0.1714,
+   "tier": "SOMETIMES",
+   "used_days": 6
+  },
+  {
+   "line": 52,
+   "sessions": 6,
+   "share": 0.2,
+   "tier": "SOMETIMES",
+   "used_days": 7
+  },
+  {
+   "line": 53,
+   "sessions": 7,
+   "share": 0.1429,
+   "tier": "SOMETIMES",
+   "used_days": 5
+  },
+  {
+   "line": 54,
+   "sessions": 3,
+   "share": 0.0857,
+   "tier": "SOMETIMES",
+   "used_days": 3
+  },
+  {
+   "line": 407,
+   "sessions": 93,
+   "share": 0.8571,
+   "tier": "OFTEN",
+   "used_days": 30
+  },
+  {
+   "line": 408,
+   "sessions": 117,
+   "share": 0.8286,
+   "tier": "OFTEN",
+   "used_days": 29
+  },
+  {
+   "line": 417,
+   "sessions": 0,
+   "share": 0.0,
+   "tier": "NEVER",
+   "used_days": 0
+  },
+  {
+   "line": 418,
+   "sessions": 16,
+   "share": 0.4,
+   "tier": "OFTEN",
+   "used_days": 14
+  },
+  {
+   "line": 419,
+   "sessions": 9,
+   "share": 0.2857,
+   "tier": "OFTEN",
+   "used_days": 10
+  },
+  {
+   "line": 420,
+   "sessions": 1,
+   "share": 0.0286,
+   "tier": "SOMETIMES",
+   "used_days": 1
+  },
+  {
+   "line": 421,
+   "sessions": 28,
+   "share": 0.6286,
+   "tier": "OFTEN",
+   "used_days": 22
+  },
+  {
+   "line": 422,
+   "sessions": 1,
+   "share": 0.0286,
+   "tier": "SOMETIMES",
+   "used_days": 1
+  },
+  {
+   "line": 423,
+   "sessions": 10,
+   "share": 0.2571,
+   "tier": "OFTEN",
+   "used_days": 9
+  },
+  {
+   "line": 481,
+   "sessions": 10,
+   "share": 0.2286,
+   "tier": "SOMETIMES",
+   "used_days": 8
+  },
+  {
+   "line": 482,
+   "sessions": 12,
+   "share": 0.4857,
+   "tier": "OFTEN",
+   "used_days": 17
+  },
+  {
+   "line": 483,
+   "sessions": 6,
+   "share": 0.1429,
+   "tier": "SOMETIMES",
+   "used_days": 5
+  },
+  {
+   "line": 490,
+   "sessions": 8,
+   "share": 0.2857,
+   "tier": "OFTEN",
+   "used_days": 10
+  },
+  {
+   "line": 497,
+   "sessions": 18,
+   "share": 0.4286,
+   "tier": "OFTEN",
+   "used_days": 15
+  },
+  {
+   "line": 515,
+   "sessions": 40,
+   "share": 0.6857,
+   "tier": "OFTEN",
+   "used_days": 24
+  },
+  {
+   "line": 522,
+   "sessions": 15,
+   "share": 0.3714,
+   "tier": "OFTEN",
+   "used_days": 13
+  },
+  {
+   "line": 529,
+   "sessions": 8,
+   "share": 0.1714,
+   "tier": "SOMETIMES",
+   "used_days": 6
+  },
+  {
+   "line": 536,
+   "sessions": 6,
+   "share": 0.1429,
+   "tier": "SOMETIMES",
+   "used_days": 5
+  },
+  {
+   "line": 543,
+   "sessions": 6,
+   "share": 0.1429,
+   "tier": "SOMETIMES",
+   "used_days": 5
+  },
+  {
+   "line": 550,
+   "sessions": 4,
+   "share": 0.0857,
+   "tier": "SOMETIMES",
+   "used_days": 3
+  },
+  {
+   "line": 557,
+   "sessions": 26,
+   "share": 0.4857,
+   "tier": "OFTEN",
+   "used_days": 17
+  },
+  {
+   "line": 564,
+   "sessions": 0,
+   "share": 0.0,
+   "tier": "NEVER",
+   "used_days": 0
+  },
+  {
+   "line": 571,
+   "sessions": 17,
+   "share": 0.4571,
+   "tier": "OFTEN",
+   "used_days": 16
+  },
+  {
+   "line": 578,
+   "sessions": 2,
+   "share": 0.0571,
+   "tier": "SOMETIMES",
+   "used_days": 2
+  },
+  {
+   "line": 585,
+   "sessions": 5,
+   "share": 0.1429,
+   "tier": "SOMETIMES",
+   "used_days": 5
+  },
+  {
+   "line": 626,
+   "sessions": 22,
+   "share": 0.4857,
+   "tier": "OFTEN",
+   "used_days": 17
+  },
+  {
+   "line": 639,
+   "sessions": 18,
+   "share": 0.4571,
+   "tier": "OFTEN",
+   "used_days": 16
+  },
+  {
+   "line": 646,
+   "sessions": 0,
+   "share": 0.0,
+   "tier": "NEVER",
+   "used_days": 0
+  },
+  {
+   "line": 647,
+   "sessions": 15,
+   "share": 0.5143,
+   "tier": "OFTEN",
+   "used_days": 18
+  },
+  {
+   "line": 655,
+   "sessions": 4,
+   "share": 0.1429,
+   "tier": "SOMETIMES",
+   "used_days": 5
+  },
+  {
+   "line": 673,
+   "sessions": 170,
+   "share": 0.8857,
+   "tier": "OFTEN",
+   "used_days": 31
+  },
+  {
+   "line": 726,
+   "sessions": 50,
+   "share": 0.7143,
+   "tier": "OFTEN",
+   "used_days": 25
+  },
+  {
+   "line": 734,
+   "sessions": 148,
+   "share": 0.7429,
+   "tier": "OFTEN",
+   "used_days": 26
+  },
+  {
+   "line": 735,
+   "sessions": 7,
+   "share": 0.1429,
+   "tier": "SOMETIMES",
+   "used_days": 5
+  },
+  {
+   "line": 742,
+   "sessions": 32,
+   "share": 0.6,
+   "tier": "OFTEN",
+   "used_days": 21
+  },
+  {
+   "line": 761,
+   "sessions": 126,
+   "share": 0.7576,
+   "tier": "OFTEN",
+   "used_days": 25
+  },
+  {
+   "line": 768,
+   "sessions": 162,
+   "share": 0.8182,
+   "tier": "OFTEN",
+   "used_days": 27
+  },
+  {
+   "line": 775,
+   "sessions": 65,
+   "share": 0.6667,
+   "tier": "OFTEN",
+   "used_days": 22
+  },
+  {
+   "line": 782,
+   "sessions": 34,
+   "share": 0.697,
+   "tier": "OFTEN",
+   "used_days": 23
+  },
+  {
+   "line": 789,
+   "sessions": 7,
+   "share": 0.2121,
+   "tier": "SOMETIMES",
+   "used_days": 7
+  },
+  {
+   "line": 796,
+   "sessions": 17,
+   "share": 0.5,
+   "tier": "OFTEN",
+   "used_days": 16
+  },
+  {
+   "line": 803,
+   "sessions": 11,
+   "share": 0.2581,
+   "tier": "OFTEN",
+   "used_days": 8
+  },
+  {
+   "line": 810,
+   "sessions": 23,
+   "share": 0.5484,
+   "tier": "OFTEN",
+   "used_days": 17
+  },
+  {
+   "line": 817,
+   "sessions": 12,
+   "share": 0.3548,
+   "tier": "OFTEN",
+   "used_days": 11
+  },
+  {
+   "line": 840,
+   "sessions": 11,
+   "share": 0.3548,
+   "tier": "OFTEN",
+   "used_days": 11
+  },
+  {
+   "line": 847,
+   "sessions": 30,
+   "share": 0.5806,
+   "tier": "OFTEN",
+   "used_days": 18
+  },
+  {
+   "line": 854,
+   "sessions": 16,
+   "share": 0.3871,
+   "tier": "OFTEN",
+   "used_days": 12
+  },
+  {
+   "line": 862,
+   "sessions": 127,
+   "share": 0.8065,
+   "tier": "OFTEN",
+   "used_days": 25
+  },
+  {
+   "line": 893,
+   "sessions": 8,
+   "share": 0.3333,
+   "tier": "OFTEN",
+   "used_days": 10
+  },
+  {
+   "line": 900,
+   "sessions": 19,
+   "share": 0.5,
+   "tier": "OFTEN",
+   "used_days": 15
+  },
+  {
+   "line": 901,
+   "sessions": 13,
+   "share": 0.4,
+   "tier": "OFTEN",
+   "used_days": 12
+  },
+  {
+   "line": 908,
+   "sessions": 6,
+   "share": 0.1667,
+   "tier": "SOMETIMES",
+   "used_days": 5
+  },
+  {
+   "line": 921,
+   "sessions": 13,
+   "share": 0.4333,
+   "tier": "OFTEN",
+   "used_days": 13
+  },
+  {
+   "line": 928,
+   "sessions": 7,
+   "share": 0.2667,
+   "tier": "OFTEN",
+   "used_days": 8
+  },
+  {
+   "line": 935,
+   "sessions": 36,
+   "share": 0.6207,
+   "tier": "OFTEN",
+   "used_days": 18
+  },
+  {
+   "line": 942,
+   "sessions": 8,
+   "share": 0.3793,
+   "tier": "OFTEN",
+   "used_days": 11
+  },
+  {
+   "line": 949,
+   "sessions": 85,
+   "share": 0.7241,
+   "tier": "OFTEN",
+   "used_days": 21
+  },
+  {
+   "line": 966,
+   "sessions": 166,
+   "share": 0.8966,
+   "tier": "OFTEN",
+   "used_days": 26
+  },
+  {
+   "line": 981,
+   "sessions": 22,
+   "share": 0.5517,
+   "tier": "OFTEN",
+   "used_days": 16
+  },
+  {
+   "line": 995,
+   "sessions": 9,
+   "share": 0.3793,
+   "tier": "OFTEN",
+   "used_days": 11
+  },
+  {
+   "line": 1007,
+   "sessions": 21,
+   "share": 0.5357,
+   "tier": "OFTEN",
+   "used_days": 15
+  },
+  {
+   "line": 1015,
+   "sessions": 81,
+   "share": 0.7143,
+   "tier": "OFTEN",
+   "used_days": 20
+  },
+  {
+   "line": 1032,
+   "sessions": 48,
+   "share": 0.75,
+   "tier": "OFTEN",
+   "used_days": 21
+  },
+  {
+   "line": 1039,
+   "sessions": 15,
+   "share": 0.3704,
+   "tier": "OFTEN",
+   "used_days": 10
+  },
+  {
+   "line": 1046,
+   "sessions": 37,
+   "share": 0.7407,
+   "tier": "OFTEN",
+   "used_days": 20
+  },
+  {
+   "line": 1053,
+   "sessions": 29,
+   "share": 0.4444,
+   "tier": "OFTEN",
+   "used_days": 12
+  },
+  {
+   "line": 1060,
+   "sessions": 11,
+   "share": 0.2593,
+   "tier": "OFTEN",
+   "used_days": 7
+  },
+  {
+   "line": 1067,
+   "sessions": 15,
+   "share": 0.3333,
+   "tier": "OFTEN",
+   "used_days": 9
+  },
+  {
+   "line": 1074,
+   "sessions": 22,
+   "share": 0.4074,
+   "tier": "OFTEN",
+   "used_days": 11
+  },
+  {
+   "line": 1081,
+   "sessions": 2,
+   "share": 0.0741,
+   "tier": "SOMETIMES",
+   "used_days": 2
+  },
+  {
+   "line": 1089,
+   "sessions": 24,
+   "share": 0.5556,
+   "tier": "OFTEN",
+   "used_days": 15
+  },
+  {
+   "line": 1097,
+   "sessions": 13,
+   "share": 0.2308,
+   "tier": "SOMETIMES",
+   "used_days": 6
+  },
+  {
+   "line": 1104,
+   "sessions": 32,
+   "share": 0.56,
+   "tier": "OFTEN",
+   "used_days": 14
+  },
+  {
+   "line": 1146,
+   "sessions": 13,
+   "share": 0.3333,
+   "tier": "OFTEN",
+   "used_days": 8
+  },
+  {
+   "line": 1153,
+   "sessions": 21,
+   "share": 0.5,
+   "tier": "OFTEN",
+   "used_days": 12
+  },
+  {
+   "line": 1159,
+   "sessions": 15,
+   "share": 0.4167,
+   "tier": "OFTEN",
+   "used_days": 10
+  },
+  {
+   "line": 1166,
+   "sessions": 18,
+   "share": 0.5,
+   "tier": "OFTEN",
+   "used_days": 12
+  },
+  {
+   "line": 1174,
+   "sessions": 34,
+   "share": 0.6667,
+   "tier": "OFTEN",
+   "used_days": 16
+  },
+  {
+   "line": 1182,
+   "sessions": 11,
+   "share": 0.375,
+   "tier": "OFTEN",
+   "used_days": 9
+  },
+  {
+   "line": 1189,
+   "sessions": 8,
+   "share": 0.1667,
+   "tier": "SOMETIMES",
+   "used_days": 4
+  },
+  {
+   "line": 1239,
+   "sessions": 22,
+   "share": 0.5217,
+   "tier": "OFTEN",
+   "used_days": 12
+  },
+  {
+   "line": 1249,
+   "sessions": 6,
+   "share": 0.2609,
+   "tier": "OFTEN",
+   "used_days": 6
+  },
+  {
+   "line": 1257,
+   "sessions": 48,
+   "share": 0.7391,
+   "tier": "OFTEN",
+   "used_days": 17
+  },
+  {
+   "line": 1270,
+   "sessions": 114,
+   "share": 0.8095,
+   "tier": "OFTEN",
+   "used_days": 17
+  },
+  {
+   "line": 1277,
+   "sessions": 8,
+   "share": 0.2381,
+   "tier": "SOMETIMES",
+   "used_days": 5
+  },
+  {
+   "line": 1284,
+   "sessions": 20,
+   "share": 0.5238,
+   "tier": "OFTEN",
+   "used_days": 11
+  },
+  {
+   "line": 1292,
+   "sessions": 126,
+   "share": 0.8095,
+   "tier": "OFTEN",
+   "used_days": 17
+  },
+  {
+   "line": 1299,
+   "sessions": 31,
+   "share": 0.6667,
+   "tier": "OFTEN",
+   "used_days": 14
+  },
+  {
+   "line": 1305,
+   "sessions": 50,
+   "share": 0.8333,
+   "tier": "OFTEN",
+   "used_days": 15
+  },
+  {
+   "line": 1312,
+   "sessions": 36,
+   "share": 0.6667,
+   "tier": "OFTEN",
+   "used_days": 12
+  },
+  {
+   "line": 1318,
+   "sessions": 61,
+   "share": 0.8235,
+   "tier": "OFTEN",
+   "used_days": 14
+  },
+  {
+   "line": 1325,
+   "sessions": 38,
+   "share": 0.7059,
+   "tier": "OFTEN",
+   "used_days": 12
+  },
+  {
+   "line": 1333,
+   "sessions": 8,
+   "share": 0.3529,
+   "tier": "OFTEN",
+   "used_days": 6
+  },
+  {
+   "line": 1340,
+   "sessions": 22,
+   "share": 0.7059,
+   "tier": "OFTEN",
+   "used_days": 12
+  },
+  {
+   "line": 1347,
+   "sessions": 52,
+   "share": 0.7647,
+   "tier": "OFTEN",
+   "used_days": 13
+  },
+  {
+   "line": 1367,
+   "sessions": 19,
+   "share": 0.7857,
+   "tier": "OFTEN",
+   "used_days": 11
+  },
+  {
+   "line": 1374,
+   "sessions": 18,
+   "share": 0.5714,
+   "tier": "OFTEN",
+   "used_days": 8
+  },
+  {
+   "line": 1381,
+   "sessions": 15,
+   "share": 0.5714,
+   "tier": "OFTEN",
+   "used_days": 8
+  },
+  {
+   "line": 1387,
+   "sessions": 31,
+   "share": 0.8462,
+   "tier": "OFTEN",
+   "used_days": 11
+  },
+  {
+   "line": 1402,
+   "sessions": 10,
+   "share": 0.3846,
+   "tier": "OFTEN",
+   "used_days": 5
+  },
+  {
+   "line": 1413,
+   "sessions": 2,
+   "share": 0.0833,
+   "tier": "SOMETIMES",
+   "used_days": 1
+  },
+  {
+   "line": 1432,
+   "sessions": 14,
+   "share": 0.6667,
+   "tier": "OFTEN",
+   "used_days": 8
+  },
+  {
+   "line": 1439,
+   "sessions": 5,
+   "share": 0.1667,
+   "tier": "SOMETIMES",
+   "used_days": 2
+  },
+  {
+   "line": 1446,
+   "sessions": 8,
+   "share": 0.3333,
+   "tier": "OFTEN",
+   "used_days": 4
+  },
+  {
+   "line": 1455,
+   "sessions": 89,
+   "share": 0.9167,
+   "tier": "OFTEN",
+   "used_days": 11
+  },
+  {
+   "line": 1503,
+   "sessions": 20,
+   "share": 0.6667,
+   "tier": "OFTEN",
+   "used_days": 8
+  },
+  {
+   "line": 1511,
+   "sessions": 30,
+   "share": 0.6667,
+   "tier": "OFTEN",
+   "used_days": 6
+  },
+  {
+   "line": 1519,
+   "sessions": 38,
+   "share": 1.0,
+   "tier": "OFTEN",
+   "used_days": 9
+  },
+  {
+   "line": 1525,
+   "sessions": 6,
+   "share": 0.375,
+   "tier": "OFTEN",
+   "used_days": 3
+  },
+  {
+   "line": 1526,
+   "sessions": 10,
+   "share": 0.5,
+   "tier": "OFTEN",
+   "used_days": 4
+  },
+  {
+   "line": 1532,
+   "sessions": 19,
+   "share": 0.7143,
+   "tier": "OFTEN",
+   "used_days": 5
+  },
+  {
+   "line": 1544,
+   "sessions": 3,
+   "share": 0.4286,
+   "tier": "OFTEN",
+   "used_days": 3
+  },
+  {
+   "line": 1545,
+   "sessions": 9,
+   "share": 0.8571,
+   "tier": "OFTEN",
+   "used_days": 6
+  },
+  {
+   "line": 1551,
+   "sessions": 13,
+   "share": 0.8571,
+   "tier": "OFTEN",
+   "used_days": 6
+  },
+  {
+   "line": 1559,
+   "sessions": 53,
+   "share": 0.8571,
+   "tier": "OFTEN",
+   "used_days": 6
+  },
+  {
+   "line": 1565,
+   "sessions": 20,
+   "share": 0.8571,
+   "tier": "OFTEN",
+   "used_days": 6
+  },
+  {
+   "line": 1571,
+   "sessions": 54,
+   "share": 0.8333,
+   "tier": "OFTEN",
+   "used_days": 5
+  },
+  {
+   "line": 1577,
+   "sessions": 16,
+   "share": 0.8333,
+   "tier": "OFTEN",
+   "used_days": 5
+  },
+  {
+   "line": 1583,
+   "sessions": 4,
+   "share": 0.5,
+   "tier": "OFTEN",
+   "used_days": 3
+  },
+  {
+   "line": 1591,
+   "sessions": 43,
+   "share": 1.0,
+   "tier": "OFTEN",
+   "used_days": 3
+  }
+ ],
+ "interactive_sessions": 184,
+ "measure2": [
+  {
+   "builder_sessions": 2,
+   "line": 32,
+   "lookup_days": 1,
+   "lookup_sessions": 1,
+   "question": "What to build, in what order, to what Definition of Done",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 125,
+   "line": 33,
+   "lookup_days": 15,
+   "lookup_sessions": 36,
+   "question": "What is blocking, and what is not mine to decide",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 8,
+   "line": 34,
+   "lookup_days": 10,
+   "lookup_sessions": 11,
+   "question": "What the architecture requires, by section",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 3,
+   "line": 35,
+   "lookup_days": 2,
+   "lookup_sessions": 2,
+   "question": "Which scenarios exist, by domain, and how many",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 2,
+   "line": 36,
+   "lookup_days": 7,
+   "lookup_sessions": 8,
+   "question": "Why a rule exists — the ruling and its grounds",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 0,
+   "line": 37,
+   "lookup_days": 11,
+   "lookup_sessions": 13,
+   "question": "What defects are known",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 1,
+   "line": 38,
+   "lookup_days": 3,
+   "lookup_sessions": 2,
+   "question": "What a term means",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 113,
+   "line": 39,
+   "lookup_days": 15,
+   "lookup_sessions": 47,
+   "question": "What was built, when, and what it was verified against",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 7,
+   "line": 40,
+   "lookup_days": 5,
+   "lookup_sessions": 5,
+   "question": "What each strategy did, and what each measurement showed",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 9,
+   "line": 41,
+   "lookup_days": 19,
+   "lookup_sessions": 124,
+   "question": "Whether the suite passes, and how many tests there are",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 113,
+   "line": 42,
+   "lookup_days": 15,
+   "lookup_sessions": 47,
+   "question": "Which milestone is in progress, and what is open on it",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 113,
+   "line": 43,
+   "lookup_days": 15,
+   "lookup_sessions": 47,
+   "question": "Whether a Sharia decision is ratified",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 0,
+   "line": 44,
+   "lookup_days": 0,
+   "lookup_sessions": 0,
+   "question": "Which milestone ports which reference file",
+   "stays_in_core": false,
+   "tier": "NEVER-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 43,
+   "line": 45,
+   "lookup_days": 18,
+   "lookup_sessions": 59,
+   "question": "Does this capability already exist?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": true
+  },
+  {
+   "builder_sessions": 2,
+   "line": 46,
+   "lookup_days": 1,
+   "lookup_sessions": 1,
+   "question": "What must be true before backtest, paper or live",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 5,
+   "line": 47,
+   "lookup_days": 3,
+   "lookup_sessions": 3,
+   "question": "What IS a strategy's rule, and what fills the gaps",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 27,
+   "line": 48,
+   "lookup_days": 14,
+   "lookup_sessions": 19,
+   "question": "How do I run the library backtest?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 6,
+   "line": 49,
+   "lookup_days": 3,
+   "lookup_sessions": 3,
+   "question": "What did a strategy measure, and when?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 10,
+   "line": 50,
+   "lookup_days": 5,
+   "lookup_sessions": 5,
+   "question": "What regime is it, right now?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 3,
+   "line": 51,
+   "lookup_days": 1,
+   "lookup_sessions": 1,
+   "question": "Is a crypto asset tradeable under §8?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 2,
+   "line": 52,
+   "lookup_days": 3,
+   "lookup_sessions": 3,
+   "question": "What could this strategy have DONE?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 6,
+   "line": 53,
+   "lookup_days": 0,
+   "lookup_sessions": 0,
+   "question": "Why did KC4 kill it?",
+   "stays_in_core": false,
+   "tier": "NEVER-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 5,
+   "line": 54,
+   "lookup_days": 0,
+   "lookup_sessions": 0,
+   "question": "What IS edge, formally?",
+   "stays_in_core": false,
+   "tier": "NEVER-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 71,
+   "line": 407,
+   "lookup_days": 14,
+   "lookup_sessions": 23,
+   "question": "Which runner is CURRENT for each loop, and is it alive?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 43,
+   "line": 408,
+   "lookup_days": 18,
+   "lookup_sessions": 59,
+   "question": "Before claiming anything is MISSING or NOT RUNNING",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": true
+  },
+  {
+   "builder_sessions": 1,
+   "line": 417,
+   "lookup_days": 0,
+   "lookup_sessions": 0,
+   "question": "What governs the health checker, and how is it built?",
+   "stays_in_core": false,
+   "tier": "NEVER-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 4,
+   "line": 418,
+   "lookup_days": 7,
+   "lookup_sessions": 9,
+   "question": "Is the estate healthy right now, one touch?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 4,
+   "line": 419,
+   "lookup_days": 3,
+   "lookup_sessions": 3,
+   "question": "Which ruled opportunities did the pipeline miss, and at which stage?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 2,
+   "line": 420,
+   "lookup_days": 0,
+   "lookup_sessions": 0,
+   "question": "May the checker fix things itself?",
+   "stays_in_core": false,
+   "tier": "NEVER-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 12,
+   "line": 421,
+   "lookup_days": 11,
+   "lookup_sessions": 15,
+   "question": "How do instruments enter the universe now?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 1,
+   "line": 422,
+   "lookup_days": 0,
+   "lookup_sessions": 0,
+   "question": "How big is the targeting table, and why?",
+   "stays_in_core": false,
+   "tier": "NEVER-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 6,
+   "line": 423,
+   "lookup_days": 3,
+   "lookup_sessions": 3,
+   "question": "Is a cached series about the RIGHT asset, and current?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 3,
+   "line": 481,
+   "lookup_days": 6,
+   "lookup_sessions": 6,
+   "question": "Is the creation funnel starving, and at which gate?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 7,
+   "line": 482,
+   "lookup_days": 5,
+   "lookup_sessions": 5,
+   "question": "What did the health checker grade tonight, from what?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 0,
+   "line": 483,
+   "lookup_days": 2,
+   "lookup_sessions": 3,
+   "question": "Why did a RED/AMBER receipt become (or not become) a work order?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 3,
+   "line": 490,
+   "lookup_days": 3,
+   "lookup_sessions": 3,
+   "question": "What did the creation loop EXPECT of a cell before it ran, and was it right?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 4,
+   "line": 497,
+   "lookup_days": 9,
+   "lookup_sessions": 11,
+   "question": "Is each loop FILLING its ledgers, learning from its OWN ledger, and learning from the OTHER loops' — tonight?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 19,
+   "line": 515,
+   "lookup_days": 15,
+   "lookup_sessions": 20,
+   "question": "How much capital does the EVIDENCE support for a strategy, and where is the 2x-Kelly bound?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 7,
+   "line": 522,
+   "lookup_days": 6,
+   "lookup_sessions": 8,
+   "question": "How is an operational command run from the run room, and what state is it in right now?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 4,
+   "line": 529,
+   "lookup_days": 4,
+   "lookup_sessions": 4,
+   "question": "Can a signed command carry a value, and what bounds it?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 1,
+   "line": 536,
+   "lookup_days": 4,
+   "lookup_sessions": 5,
+   "question": "Is each learner getting smarter, per question, and which answers are UNMEASURED?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 2,
+   "line": 543,
+   "lookup_days": 4,
+   "lookup_sessions": 4,
+   "question": "What did each loop DO with its failures, and did anything measurably change?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 1,
+   "line": 550,
+   "lookup_days": 3,
+   "lookup_sessions": 3,
+   "question": "What did each crew actually DO, from its own ledger, and what does the crew page draw?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 11,
+   "line": 557,
+   "lookup_days": 11,
+   "lookup_sessions": 13,
+   "question": "What waits on HUSSAIN right now, and why was the task list ever empty?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 1,
+   "line": 564,
+   "lookup_days": 0,
+   "lookup_sessions": 0,
+   "question": "How many of the registry's parts does the health estate actually MEASURE?",
+   "stays_in_core": false,
+   "tier": "NEVER-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 9,
+   "line": 571,
+   "lookup_days": 6,
+   "lookup_sessions": 5,
+   "question": "Is the ALLOCATOR's learner (slot-score weights) measured, and from what?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 1,
+   "line": 578,
+   "lookup_days": 2,
+   "lookup_sessions": 2,
+   "question": "How is a same-day learner measurement asked for from the run room?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 3,
+   "line": 585,
+   "lookup_days": 3,
+   "lookup_sessions": 3,
+   "question": "Which filed lessons are CLOSED, and by what evidence?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 15,
+   "line": 626,
+   "lookup_days": 7,
+   "lookup_sessions": 9,
+   "question": "How do I measure a cost WITHOUT placing an order?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 12,
+   "line": 639,
+   "lookup_days": 6,
+   "lookup_sessions": 8,
+   "question": "Does the registry still say what each venue actually charges THIS account?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 0,
+   "line": 646,
+   "lookup_days": 0,
+   "lookup_sessions": 0,
+   "question": "What does the page actually say, and is any of it invented?",
+   "stays_in_core": false,
+   "tier": "NEVER-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 8,
+   "line": 647,
+   "lookup_days": 6,
+   "lookup_sessions": 5,
+   "question": "May a figure from a series the estate distrusts be published?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 1,
+   "line": 655,
+   "lookup_days": 4,
+   "lookup_sessions": 3,
+   "question": "What is READY to build right now, what is blocked, and on WHAT?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 129,
+   "line": 673,
+   "lookup_days": 13,
+   "lookup_sessions": 34,
+   "question": "What is outstanding, what is MINE, what can I start RIGHT NOW, which track is it, and what does done mean?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": true
+  },
+  {
+   "builder_sessions": 19,
+   "line": 726,
+   "lookup_days": 14,
+   "lookup_sessions": 27,
+   "question": "In what ORDER, so each task compounds on the last?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 100,
+   "line": 734,
+   "lookup_days": 15,
+   "lookup_sessions": 39,
+   "question": "Would the health checker catch the NEXT fault of each kind the fault log names — and which kinds does it still miss?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 1,
+   "line": 735,
+   "lookup_days": 2,
+   "lookup_sessions": 4,
+   "question": "Is anything FROZEN right now, and why?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 17,
+   "line": 742,
+   "lookup_days": 11,
+   "lookup_sessions": 14,
+   "question": "Who is TOLD when something is wrong, and what was actually sent?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 39,
+   "line": 761,
+   "lookup_days": 16,
+   "lookup_sessions": 73,
+   "question": "What has Hussain RULED from his phone that no session has written into the ledger yet?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 124,
+   "line": 768,
+   "lookup_days": 13,
+   "lookup_sessions": 33,
+   "question": "How does a fault become a register row?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": true
+  },
+  {
+   "builder_sessions": 9,
+   "line": 775,
+   "lookup_days": 15,
+   "lookup_sessions": 52,
+   "question": "I am taking a register row — how is it built, and who closes it?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 20,
+   "line": 782,
+   "lookup_days": 14,
+   "lookup_sessions": 17,
+   "question": "Which self-resolved rulings wait on Hussain's confirm, how long, and can his sitting even SEE them?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 5,
+   "line": 789,
+   "lookup_days": 3,
+   "lookup_sessions": 3,
+   "question": "Does the ruling a constant cites actually STATE the value the code uses, and does each titled ruling id name the ruling it means?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 3,
+   "line": 796,
+   "lookup_days": 11,
+   "lookup_sessions": 15,
+   "question": "How do I commit `MILESTONE_LEDGER.md` without dropping another session's addendum?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 5,
+   "line": 803,
+   "lookup_days": 5,
+   "lookup_sessions": 5,
+   "question": "What does a forward score stand on, and did the engine even SEE the market that period?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 9,
+   "line": 810,
+   "lookup_days": 8,
+   "lookup_sessions": 10,
+   "question": "What does the live bot do when the venue refuses, loses an answer, disagrees with our book, or goes dark?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 8,
+   "line": 817,
+   "lookup_days": 4,
+   "lookup_sessions": 5,
+   "question": "Does a regime forecast beat its baseline — and WHICH baseline?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 5,
+   "line": 840,
+   "lookup_days": 4,
+   "lookup_sessions": 4,
+   "question": "Why did a strategy fail the MinTRL door, could more data have passed it, and may a bar or a P&L tail ever be excluded?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 14,
+   "line": 847,
+   "lookup_days": 12,
+   "lookup_sessions": 14,
+   "question": "Is a standing loop actually RUNNING, and what notices when it stops?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 8,
+   "line": 854,
+   "lookup_days": 4,
+   "lookup_sessions": 4,
+   "question": "What does the live bot do with a SHORT fill, and what stops two live runners on one account?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 29,
+   "line": 862,
+   "lookup_days": 19,
+   "lookup_sessions": 85,
+   "question": "I found a fault — how do I log it?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 3,
+   "line": 893,
+   "lookup_days": 4,
+   "lookup_sessions": 4,
+   "question": "What does the cross-asset panel MEAN, who produces it, and what refuses a panel of another meaning?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 6,
+   "line": 900,
+   "lookup_days": 8,
+   "lookup_sessions": 10,
+   "question": "Can I RECOMPUTE the figure this row cites, and is it structure or sampling?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 7,
+   "line": 901,
+   "lookup_days": 7,
+   "lookup_sessions": 7,
+   "question": "Is the series this loop is about to fit the series its own record describes?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 2,
+   "line": 908,
+   "lookup_days": 2,
+   "lookup_sessions": 3,
+   "question": "A simulation says its constant reproduces one of our measurements — is that checked, and in what statistic?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 5,
+   "line": 921,
+   "lookup_days": 6,
+   "lookup_sessions": 6,
+   "question": "Why is the cross-asset co-movement input a five-row mean and not one day, and what refuses a panel that only claims to be?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 4,
+   "line": 928,
+   "lookup_days": 3,
+   "lookup_sessions": 3,
+   "question": "How far is the CURRENT milestone, measure by measure, and which measures are not failing but UNMEASURED?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 15,
+   "line": 935,
+   "lookup_days": 13,
+   "lookup_sessions": 22,
+   "question": "A strategy is replayed on a series other than the one the account would hold — what is each series, and how far apart are they right now?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 7,
+   "line": 942,
+   "lookup_days": 3,
+   "lookup_sessions": 2,
+   "question": "Does the estate propose anything in D7's FIRST Stage-1 adaptation class, and on what evidence?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 12,
+   "line": 949,
+   "lookup_days": 15,
+   "lookup_sessions": 58,
+   "question": "Is a vault register's SHAPE sound, and how is a re-rendered one repaired without losing a row?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 37,
+   "line": 966,
+   "lookup_days": 19,
+   "lookup_sessions": 105,
+   "question": "How do I claim what I edit and commit it, so no other session's work is reverted?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 12,
+   "line": 981,
+   "lookup_days": 6,
+   "lookup_sessions": 8,
+   "question": "How fast do we trade — bar close to fill, per venue and leg — and may a sub-hour cell use the declared-horizon rule yet?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 1,
+   "line": 995,
+   "lookup_days": 7,
+   "lookup_sessions": 6,
+   "question": "How far back does the causal regime labeller look, and which labeller made a stored label?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 8,
+   "line": 1007,
+   "lookup_days": 7,
+   "lookup_sessions": 11,
+   "question": "What is a creation cell CHARGED, and can the order edge price it?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 25,
+   "line": 1015,
+   "lookup_days": 16,
+   "lookup_sessions": 43,
+   "question": "Is a file under `data/` tracked by git, and where is a live store's history now?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 27,
+   "line": 1032,
+   "lookup_days": 10,
+   "lookup_sessions": 17,
+   "question": "May a data-gate check REFUSE a series, why did the creation loop park a cell, and what does each missing input cost?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 5,
+   "line": 1039,
+   "lookup_days": 7,
+   "lookup_sessions": 9,
+   "question": "When did the creation loop do something, in which run, to which strategy — and why is a held-out batch still open?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 24,
+   "line": 1046,
+   "lookup_days": 10,
+   "lookup_sessions": 13,
+   "question": "Which family is a strategy filed under, which variants of a theme may the creation loop run, and where may a non-price family be tried?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 21,
+   "line": 1053,
+   "lookup_days": 6,
+   "lookup_sessions": 8,
+   "question": "Does a cached series carry a raw split, can a SHORT cell be re-judged on older history, and what does each data-gap open item's DATA act do?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 3,
+   "line": 1060,
+   "lookup_days": 5,
+   "lookup_sessions": 5,
+   "question": "What UNIT does the R-CL-16 limit read, and who feeds it what?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 6,
+   "line": 1067,
+   "lookup_days": 4,
+   "lookup_sessions": 7,
+   "question": "What does a PUBLISHED cost block's round trip mean, and may a leg ever stand in for one?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 8,
+   "line": 1074,
+   "lookup_days": 8,
+   "lookup_sessions": 14,
+   "question": "At what SIZE is a published cost figure true, and is it the cost or only a floor?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 1,
+   "line": 1081,
+   "lookup_days": 1,
+   "lookup_sessions": 1,
+   "question": "I found something my build will not finish — fix it, log it, or leave it?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 15,
+   "line": 1089,
+   "lookup_days": 6,
+   "lookup_sessions": 8,
+   "question": "Which return sources can the estate reach, may a new family enter the hunt, and has breadth fallen?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 10,
+   "line": 1097,
+   "lookup_days": 2,
+   "lookup_sessions": 2,
+   "question": "What does the kill switch read when its file is missing or is not a switch, how is it re-armed, and how does anything else read it?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 43,
+   "line": 1104,
+   "lookup_days": 4,
+   "lookup_sessions": 8,
+   "question": "I self-resolved a provisional ruling — who do I tell, and do I keep building on it?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 6,
+   "line": 1146,
+   "lookup_days": 6,
+   "lookup_sessions": 9,
+   "question": "Is the venue book MEASURED right now, and what COVERS it?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 11,
+   "line": 1153,
+   "lookup_days": 11,
+   "lookup_sessions": 12,
+   "question": "Which cached file does an ADJUSTED-series reader stand on, and did it pass over a newer one?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 12,
+   "line": 1159,
+   "lookup_days": 5,
+   "lookup_sessions": 6,
+   "question": "Does a backtest charge the corrected cost, what does creation charge an unregistered US equity, and has anyone measured the book walk a crypto sweep really pays?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 7,
+   "line": 1166,
+   "lookup_days": 8,
+   "lookup_sessions": 13,
+   "question": "Which BYTES did a judged trial stand on, is that still the series the loop reads, and where did the vendor move it?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 18,
+   "line": 1174,
+   "lookup_days": 13,
+   "lookup_sessions": 20,
+   "question": "What spread does the registry charge a liquid US name, and why is it no longer one tick?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 6,
+   "line": 1182,
+   "lookup_days": 8,
+   "lookup_sessions": 7,
+   "question": "Why has a standing loop NOT restarted onto new code, and what code is it running?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 7,
+   "line": 1189,
+   "lookup_days": 4,
+   "lookup_sessions": 6,
+   "question": "Is a pre-sample block still the series it precedes, now that the loop has refetched that series?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 4,
+   "line": 1239,
+   "lookup_days": 12,
+   "lookup_sessions": 19,
+   "question": "What does the commit route prove about the bytes it lands, and how is the vault committed?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 3,
+   "line": 1249,
+   "lookup_days": 3,
+   "lookup_sessions": 3,
+   "question": "HOW was a strategy born, which creation routes may reach the spawn door right now, and what does \"mechanism\" mean here?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 15,
+   "line": 1257,
+   "lookup_days": 13,
+   "lookup_sessions": 35,
+   "question": "Which CODE do the standing loops run, from where, and how does a change reach them?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 121,
+   "line": 1270,
+   "lookup_days": 13,
+   "lookup_sessions": 26,
+   "question": "Can a register row's DONE retire a health work order, and what happens when the condition still fires?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 4,
+   "line": 1277,
+   "lookup_days": 5,
+   "lookup_sessions": 5,
+   "question": "What does a WIRED or MEASURED spec requirement actually stand on — a call, a key, or a sentence?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 8,
+   "line": 1284,
+   "lookup_days": 9,
+   "lookup_sessions": 14,
+   "question": "When may the creation loop ask a vendor again, what time is a market event's own, and who keeps the aux feeds current?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 110,
+   "line": 1292,
+   "lookup_days": 16,
+   "lookup_sessions": 49,
+   "question": "A ruling was GIVEN — did it reach its row, and does any ruling on the record have no owner at all?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 16,
+   "line": 1299,
+   "lookup_days": 13,
+   "lookup_sessions": 21,
+   "question": "What does creation charge an unregistered NON-US equity, and is the fx crosses' USD 2.00 an add or a floor?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 29,
+   "line": 1305,
+   "lookup_days": 15,
+   "lookup_sessions": 35,
+   "question": "How is a series cache pair written so a kill or a busy reader cannot tear it, and how may standing-loop code read the cache?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 9,
+   "line": 1312,
+   "lookup_days": 12,
+   "lookup_sessions": 27,
+   "question": "Where is the vault, and which vault did a run read: the live working copy or a saved one?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 17,
+   "line": 1318,
+   "lookup_days": 14,
+   "lookup_sessions": 45,
+   "question": "How may a harness, test or gate run git, and how do I know it left the live repository alone?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 13,
+   "line": 1325,
+   "lookup_days": 12,
+   "lookup_sessions": 29,
+   "question": "Which CODE wrote a health receipt — which commit or release, which uncommitted edits, and which writer?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 5,
+   "line": 1333,
+   "lookup_days": 3,
+   "lookup_sessions": 3,
+   "question": "Is the estate copied off its one disk, and what is refused before anything is published?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 13,
+   "line": 1340,
+   "lookup_days": 9,
+   "lookup_sessions": 15,
+   "question": "What interpreter and packages does a release run on, what pins them, and has either moved?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 25,
+   "line": 1347,
+   "lookup_days": 12,
+   "lookup_sessions": 29,
+   "question": "May a test write a live store, which tests check LIVE STATE rather than code, and how do I run the suite sealed?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 7,
+   "line": 1367,
+   "lookup_days": 8,
+   "lookup_sessions": 12,
+   "question": "Who may adopt or roll back the live code, on what authority, and was the gate verdict it stands on the one its build recorded?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 10,
+   "line": 1374,
+   "lookup_days": 5,
+   "lookup_sessions": 8,
+   "question": "When the sweep finds that HOLDING beats every timing rule, what happens to that premium — and what does a bucket's pass mean?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 6,
+   "line": 1381,
+   "lookup_days": 7,
+   "lookup_sessions": 10,
+   "question": "What does a judged row's g4 figure rest on, and which held-book members does it leave out?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 16,
+   "line": 1387,
+   "lookup_days": 11,
+   "lookup_sessions": 19,
+   "question": "A test fails in a worktree or a sealed run and passes in the live tree — is it the code or the environment around it?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 4,
+   "line": 1402,
+   "lookup_days": 4,
+   "lookup_sessions": 6,
+   "question": "How does g4 pair an intraday or resampled candidate with a daily held book, and what does it hold rather than pair?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 2,
+   "line": 1413,
+   "lookup_days": 0,
+   "lookup_sessions": 0,
+   "question": "Which commit may a release be built from, who promotes it, which tree may THIS session commit from, and what is refused versus only detected?",
+   "stays_in_core": false,
+   "tier": "NEVER-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 5,
+   "line": 1432,
+   "lookup_days": 7,
+   "lookup_sessions": 10,
+   "question": "Which clock is a daily file on, in which period, and how are two series joined by date without pairing returns a day apart?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 5,
+   "line": 1439,
+   "lookup_days": 1,
+   "lookup_sessions": 1,
+   "question": "Are a symbol's daily file and its own 1h file the SAME instrument, quarter by quarter, and which one does the venue support?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 6,
+   "line": 1446,
+   "lookup_days": 3,
+   "lookup_sessions": 4,
+   "question": "Would the receipt chain take its next receipt, and who is told when it would not?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 59,
+   "line": 1455,
+   "lookup_days": 11,
+   "lookup_sessions": 54,
+   "question": "Which commit is fit to run, and how does a session in its own worktree land?",
+   "stays_in_core": true,
+   "tier": "OFTEN-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 14,
+   "line": 1503,
+   "lookup_days": 4,
+   "lookup_sessions": 6,
+   "question": "What do the estate's hooks show a session, what do they refuse, and what follows a refused act?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 30,
+   "line": 1511,
+   "lookup_days": 5,
+   "lookup_sessions": 15,
+   "question": "Has the vendor restated a series a HELD strategy is being paper-tested on, and does its forward record still stand?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 67,
+   "line": 1519,
+   "lookup_days": 6,
+   "lookup_sessions": 11,
+   "question": "At what price does the creation judge score a decision, and what did a judged row stand on?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 9,
+   "line": 1525,
+   "lookup_days": 3,
+   "lookup_sessions": 4,
+   "question": "Has the kappa store moved away from the declared Kraken walk charge, and is the re-run under addendum 953 DUE?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 3,
+   "line": 1526,
+   "lookup_days": 4,
+   "lookup_sessions": 8,
+   "question": "Did a condition the notifier saw on its first run ever reach Hussain?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 16,
+   "line": 1532,
+   "lookup_days": 4,
+   "lookup_sessions": 10,
+   "question": "How long after its decision does a paper fill happen, and which bar did the decision read?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 2,
+   "line": 1544,
+   "lookup_days": 1,
+   "lookup_sessions": 1,
+   "question": "How many tries is a creation score deflated against, and why is the bar so much higher than 2?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 3,
+   "line": 1545,
+   "lookup_days": 5,
+   "lookup_sessions": 6,
+   "question": "Where does the next spawn's family setting come from, and can a failure change it?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 5,
+   "line": 1551,
+   "lookup_days": 5,
+   "lookup_sessions": 8,
+   "question": "What does Telegram tell Hussain, in what words, and when does a stopped loop page him?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 15,
+   "line": 1559,
+   "lookup_days": 6,
+   "lookup_sessions": 38,
+   "question": "Which tests does my change owe, where does the suite's time go, and what may a close skip?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 9,
+   "line": 1565,
+   "lookup_days": 6,
+   "lookup_sessions": 15,
+   "question": "Why did a promotion attempt fail, gate by gate, and may I re-run a gate to find out?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 41,
+   "line": 1571,
+   "lookup_days": 5,
+   "lookup_sessions": 32,
+   "question": "How does a session close a cluster without holding the close, and what does a close spend?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 15,
+   "line": 1577,
+   "lookup_days": 5,
+   "lookup_sessions": 9,
+   "question": "May a rule read a bar's open, high and low, on which markets, and on what price scale?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 1,
+   "line": 1583,
+   "lookup_days": 3,
+   "lookup_sessions": 3,
+   "question": "Where do the retired library's earlier looks stay counted, and what happens if that record is lost?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  },
+  {
+   "builder_sessions": 11,
+   "line": 1591,
+   "lookup_days": 3,
+   "lookup_sessions": 33,
+   "question": "I submitted a close and cleared — how does the result come back, and is a red mine?",
+   "stays_in_core": false,
+   "tier": "SOMETIMES-2",
+   "vital": false
+  }
+ ],
+ "measure2_rule": {
+  "often_days": 7,
+  "window_active_days": 28
+ },
+ "measure2_window": [
+  "2026-10-16",
+  "2026-11-12"
+ ],
+ "often_share": 0.25,
+ "pointer_rows": 143,
+ "rule": "research/R-F164-pointer-use.md sections 2-3",
+ "sessions": 5500,
+ "tables": 107,
+ "transcript_files": 5710,
+ "unreadable_records": 0,
+ "window": [
+  "2026-10-03",
+  "2026-11-12"
+ ]
+}
