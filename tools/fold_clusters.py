@@ -1314,7 +1314,7 @@ CLUSTERS = (
     Cluster(
         key="F96-SUITE-WRITES-REPO-CACHE",
         mechanism="suite tests write into the repo's own cache folder, and a test that keys its skip on that folder's existence turns red by order",
-        rows=("333", "483", "686"),
+        rows=("333", "483"),
         founded_on=("333",),
         files=("tests/test_f43_trusted_prefix.py", "adaptive_apex/data_vendors/market_data.py"),
         tier=2,
@@ -1337,6 +1337,15 @@ CLUSTERS = (
         files=("scripts/loop_background.py", "adaptive_apex/research/creation_gate.py", "adaptive_apex/research/data_gaps.py"),
         tier=3,
         note="Opened 2026-11-12 by A3, re-clustered out of F96-SUITE-WRITES-REPO-CACHE on amos-assistant's word (research/R-F96-suite-writes-repo-cache.md section 2, M4). Held by amos-assistant for Hussain's hand. A root parameter on the stages in the shape ScopeContext(root=...) already uses; _CTX keyed or cleared per root. Each fix shrinks tests/live_store_exemptions.json, which is the closing evidence.",
+    ),
+    Cluster(
+        key="F169-VINTAGE-LEDGER-RESIDUE",
+        mechanism="the live vintage ledgers still hold the rows CL-483's mechanism wrote before its fix (planted test rows, orphan ledgers, the subfolder stores' rows interleaved into the loop series' ledgers), and no reader tells them from real vintages",
+        rows=("686",),
+        founded_on=("686",),
+        files=("adaptive_apex/data_vendors/market_data.py",),
+        tier=2,
+        note="Opened 2026-11-12 by A3, out of F96-SUITE-WRITES-REPO-CACHE so the F96 fix can fold while this waits on Hussain's ruling (amos-assistant's word). Which append-only remedy clears the residue: (a) filter in read_vintages, (b) an appended VOID row per classified row, (c) freeze and restart. Station 5 break-tests all three on the live ledgers BEFORE he is asked: plant the classification against the census in research/R-F96-suite-writes-repo-cache.md section 1, and for each option measure what each reader then reads, what it misses, and whether a classification error is reversible.",
     ),
     Cluster(
         key="F97-SCORECARD-TRUNCATED",
