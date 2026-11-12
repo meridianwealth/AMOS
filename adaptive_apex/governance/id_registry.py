@@ -2533,6 +2533,8 @@ CL_DISPOSITION: dict = {
     # F138 (2026-11-12, A9, ledger addendum of this date): CL-538 the order tag carries a registered strategy id
     # verbatim (parsed from the right) and a venue fill attributes through the order journal (d24dfd3a; vault 72f94fd)
     "538": FOLDED_DONE,
+    # F138 (2026-11-12, A9, same addendum): CL-680 no runner re-tags or strips a strategy id (6d6e2841; vault 784c0f1)
+    "680": FOLDED_DONE,
     # F125#2 (2026-11-12, A3, addendum 1173): CL-663 a point pass stores its judged params at admission (refused on a
     # mismatch), the fallback reads the ruled convention version, T1 holds a leg on a T0-pin drift or a moved
     # derivation, consumed aux inputs are recorded (10b4bb36; vault 3074e6b)
