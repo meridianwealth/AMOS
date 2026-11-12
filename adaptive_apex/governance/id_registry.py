@@ -2538,6 +2538,11 @@ CL_DISPOSITION: dict = {
     # F160 (2026-11-12, A10, ledger addendum of this date): CL-681 a build-order hold is worded as one, never as a
     # ruling hold (d81ca782; vault 4a71807)
     "681": FOLDED_DONE,
+    # F98 (2026-11-12, A2, addendum 1179): CL-544 a hard stop's NUL tail no longer stops a loop's reader
+    # (A7, 0ed2d5ce, 87bb1072, f2ca5601); CL-672 a guarded line reader keeps the row glued onto that residue
+    # (2d833e06; vault 614c0d4)
+    "544": FOLDED_DONE,
+    "672": FOLDED_DONE,
     # F125#2 (2026-11-12, A3, addendum 1173): CL-663 a point pass stores its judged params at admission (refused on a
     # mismatch), the fallback reads the ruled convention version, T1 holds a leg on a T0-pin drift or a moved
     # derivation, consumed aux inputs are recorded (10b4bb36; vault 3074e6b)
