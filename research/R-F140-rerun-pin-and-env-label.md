@@ -125,3 +125,30 @@ closure, and the close that adds it never runs the census.
   - a test that scans in its own code is selected;
   - a file outside the scanned folder, or not matching the pattern, selects nothing.
 * *On the real tree:* a new `scripts/mc_*.py` selects `tests/test_git_env_census.py`.
+
+## CL-678 — a fault row's class lands before its vault row (pre-registered at 14:57Z, before the code)
+
+**Route.** `tests/test_health_benchmark.py` `test_every_logged_fault_has_a_class_and_no_class_is_invented` reads the
+vault's rows AT THE RATCHET PIN for "every row has a class". It reads the pin's rows and the vault it is given for
+"no class is invented". The vault and the code are two repositories, so the door's two halves can never land in one
+commit.
+- If the VAULT row lands first, the row is not at the pin and owes no class yet: green.
+- If the CODE class lands first, a close reading the committed vault sees a class for a row not in the log: red.
+  F155 -49 read exactly that (A3's CL-663 slip).
+
+**So the order is the whole defect, and it is decidable at the commit:** a code commit that adds a `FAULT_CLASS`
+key whose vault row is not COMMITTED in the vault is the only red-making act.
+
+### Pre-registration E5
+
+* `tools/safe_commit.py`, on an estate (code) commit only, adds the refusals of
+  `adaptive_apex/governance/fault_order.py` `class_order_reasons`.
+* For every key `"CL-n"` that the commit's `adaptive_apex/health/benchmark.py` adds to `FAULT_CLASS` against HEAD's,
+  the vault's HEAD must hold the row `| **CL-n** |`. Otherwise the commit is REFUSED, naming the rows and the act:
+  commit the vault row first.
+* A vault that cannot be read refuses nothing, and says so in one line (fail open). This is a commit-time order
+  check, and the census stays the backstop.
+* *Plant:* a class added for a row the vault has not committed passes the route today. *Twin:* refused, and passed
+  once the vault row is committed.
+* *Also asserted:* a commit not touching `benchmark.py` is never refused; a class removed or unchanged is never
+  refused; a vault commit (`--repo`) is never refused by this.

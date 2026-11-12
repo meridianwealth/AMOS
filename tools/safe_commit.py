@@ -204,6 +204,10 @@ def main(argv=None, repo: str = None) -> int:
     if not a.dry_run:
         p.reasons.extend(CG.pin_reasons(repo, a.session, planned))
     texts = {pp.path: pp.text for pp in p.paths if pp.source != "untrack"}
+    if estate:                                          # CL-678: a fault's class never lands before its vault row
+        from adaptive_apex.governance import fault_order as FO
+        head_bm = next((pp.head_text for pp in p.paths if pp.path == FO.BENCHMARK), None)
+        p.reasons.extend(FO.class_order_reasons(texts, head_bm))
     if CG.census_relevant(texts):
         p.reasons.extend(CG.census_regressions(repo, p.expected, texts))
     if a.dry_run:
