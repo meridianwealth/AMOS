@@ -1138,8 +1138,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "dbd4611034c684227be8fe917d1eb24ce7fc32d2"~~   # its pin, struck 2026-11-12 by the F138 / CL-538 fold below
 #: ~~UNFOLDED_CL_BASELINE = 77   # 2026-11-12 by the F138 / CL-538 fold (A9, ledger addendum of this date; since the old pin dbd4611: left CL-538, arrived CL-680) MEASURED with tools/ratchet_pin.py at vault aaf0067~~   # struck 2026-11-12 by the F138 / CL-680 fold below
 #: ~~UNFOLDED_CL_VAULT = "aaf0067d5e21b7f43774ced85a93eb86aaf0b1e3"~~   # its pin, struck 2026-11-12 by the F138 / CL-680 fold below
-UNFOLDED_CL_BASELINE = 76   # 2026-11-12 by the F138 / CL-680 fold (A9, ledger addendum of this date; since the pin aaf0067: left CL-680, nothing arrived) MEASURED with tools/ratchet_pin.py at vault 784c0f1
-UNFOLDED_CL_VAULT = "784c0f1caf3c2a1463b544bb41f053ffcce70a6a"
+#: ~~UNFOLDED_CL_BASELINE = 76   # 2026-11-12 by the F138 / CL-680 fold (A9, ledger addendum of this date; since the pin aaf0067: left CL-680, nothing arrived) MEASURED with tools/ratchet_pin.py at vault 784c0f1~~   # struck 2026-11-12 by the F160 / CL-681 fold below
+#: ~~UNFOLDED_CL_VAULT = "784c0f1caf3c2a1463b544bb41f053ffcce70a6a"~~   # its pin, struck 2026-11-12 by the F160 / CL-681 fold below
+UNFOLDED_CL_BASELINE = 76   # 2026-11-12 by the F160 / CL-681 fold (A10, ledger addendum of this date; CL-681 arrived and left since the pin; nothing else) MEASURED with tools/ratchet_pin.py at vault 4a71807
+UNFOLDED_CL_VAULT = "4a71807eeedd97c94f63b91bf14bcbd899664e6f"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1679,6 +1681,7 @@ FOLDED_CL_IDS = frozenset({
     "637",    # FOLDED_DONE (no register row) - the .gitignore splice keeps every byte outside its block on a CRLF copy (F58, addendum ~~1175~~ 1176 (1175 is A10's F140))
     "538",    # FOLDED_DONE (no register row) - the order tag carries a registered id and a venue fill attributes through the journal (F138, ledger addendum of this date)
     "680",    # FOLDED_DONE (no register row) - no runner re-tags or strips a strategy id (F138, ledger addendum of this date)
+    "681",    # FOLDED_DONE (no register row) - a build-order hold is worded as one, never as a ruling hold (F160)
     "663",    # FOLDED_DONE (no register row) - forward paper carries the judged params; consumed inputs recorded (F125, addendum 1173)
     "603",    # FOLDED_DONE (no register row) - citation containment is lexical, so a junctioned artifacts/ file resolves (F146, addendum 1111)
     "594",    # FOLDED_DONE (no register row) - every session branch has an exit through the one worktree tool (F119, addendum 1118)
