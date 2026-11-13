@@ -231,3 +231,89 @@ the bar's length. The CAPACITY in calendar months is not.
    a day. Re-entry is not live today: no venue has a delay figure, and no
    re-entrant exists. Recommendation: hold re-entry's admission until (2) is
    settled. Nothing needs stopping now.
+
+## 6. Asks 2 and 3 sent back (2026-11-13): the constraint named, measured, and the control re-derived
+
+*Dated addition, 2026-11-13, same day (session A3).* Hussain, via amos-assistant:
+- **Ask 1 is RULED (1)** (ledger d11fdeb3): a re-entrant's clock stops on
+  forward edge evidence, G6-2.
+- **Asks 2 and 3 were sent back**, the premise unchecked. Paper trading
+  declares no capacity limit, and the 4.9-slot bar in section 5's K2 was
+  CL-520's own C3, enforced by nothing and with no stated source. **Section
+  5's K2 is therefore withdrawn as a criterion.** Its slot counts stand only as
+  counts of how many re-entrants could sit in T1.
+
+**Which constraint a crowded T1 imposes, measured:**
+- **Compute and data: not binding** (measured on the live stores 2026-11-13):
+  - `data/tester/loop_progress.jsonl`: the T1 paper run takes a median 11.0 s
+    and at most 14.8 s per hourly cycle for 49 strategies (23 cycles on
+    2026-11-12), about 0.22 s per strategy.
+  - `data/tester/telemetry.jsonl`: grows about 0.23 MB a day for 47 ids, about
+    5 KB per strategy per day.
+  - 136 extra re-entrants (section 5's worst count) would add about 30 s a cycle
+    and 0.7 MB a day.
+- **Readability:** not measurable; judgement only.
+- **False confirmation at G6-2: binding, and it is THE constraint.**
+  - `testing/evidence_sizing.py` `_evidence_sizing` computes `edge_lower_95 =
+    m - Z_95 * se`, with `Z_95 = 1.959963984540054`: a FIXED-SAMPLE bound.
+  - `testing/scheduler.py` `allocate` re-asks it through
+    `eligibility_from_evidence` at every measured trigger, on all forward
+    returns as n grows.
+  - ARCH-06 §43 G6-2 says the bound is taken "over a **pre-registered**
+    window". The code departs from §43 here; under G1 the code changes.
+  - `allocate` has no production caller today (its docstring: "the future
+    production caller"; only `health/stage_plants.py` calls it). The defect is
+    not on the money path yet. It will be the day the allocator is wired.
+
+**Gate:** `scripts/mc_cl666_g62_false_confirmation.py`, pre-registered in its
+docstring. Two counted trials:
+- **Trial 1** (`artifacts/mc_cl666_reentrant_horizon/g62_trial1_2026-11-13.json`,
+  10 reps) is **RED**. Q2 failed on small N per cell: 269 to 329 nulls in the
+  b = 10% cells, with A1's point estimates 0.1 to 0.9%.
+- **Trial 2** (`g62_trial2_2026-11-13.json`, 40 reps, adding A2 = §43's single
+  look at a pre-registered window) was pre-registered before its run and is
+  **GREEN**.
+- The single-look control held: 510 of 20,000 hits, Wilson 0.0234 to 0.0278
+  against 0.025.
+
+**Trial 2, per-null rates within 60 months, three seeds x nine cells:**
+
+| Arm | Nulls falsely confirmed (drag 0.25) | Nulls falsely confirmed (zero drag) | Real re-entrants confirmed |
+|---|---|---|---|
+| A0 shipped, fixed bound re-asked daily | 12.3 to 15.9% | 20.1 to 24.0% | 61 to 70% |
+| A1 anytime-valid, normal mixture, one-sided 0.025 | 0 to 0.28% (upper ≤ 0.0081) | 0.30 to 0.74% (upper ≤ 0.0144) | 11 to 17% |
+| A2, one look at W = 504 | 0.7 to 1.6% | 1.8 to 3.2% | 14 to 24% |
+| A2, one look at W = 1260 | 0.2 to 1.1% | 1.5 to 3.1% | 36 to 45% |
+
+**What the trial decides:**
+- **Q1 holds:** false confirmation is the constraint.
+- **Q2 holds for A1 only.**
+- **A2's failure is the criterion's strictness, not leakage.** A2 fails Q2 at
+  zero drag alone. A single look at a fixed window sits AT 2.5% when the true
+  mean is exactly zero, so its Wilson upper bound cannot be held under 0.025.
+- **The rule, applied as registered:** A1 for re-entrants, with no cap and no
+  horizon.
+
+**Q4, counted on the book:** per 1,800 re-checked rows (90 days of accrual), at
+60 months.
+
+| Arm | False confirmations | Real confirmations |
+|---|---|---|
+| A0 | 0.65 to 4.4 | 0.75 to 81 |
+| A1 | 0 to 0.11 | 0.14 to 17 |
+| A2, W = 1260 | 0.01 to 0.56 | 0.45 to 49 |
+
+**Agreement:**
+- The literature (Armitage, McPherson & Rowe 1969; Howard et al. 2021, both A)
+  and the simulation agree. A fixed bound re-asked as n grows over-confirms
+  nulls about six to nine times the nominal 2.5%, and an anytime-valid bound
+  or a single pre-registered look restores it.
+- **Where they disagree with the code:** §43's "pre-registered window" against
+  the shipped re-asked bound.
+- **What the control costs:** fewer real confirmations within five years. A1
+  keeps about a fifth of the shipped arm's; the §43 single look at five years
+  keeps about three fifths, at nominal error.
+
+**The constraint is not specific to re-entrants.** Every forward holder is
+asked the same re-asked bound. That is logged as its own fault through the
+door, not built here.
