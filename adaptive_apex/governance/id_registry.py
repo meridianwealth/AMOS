@@ -2542,6 +2542,9 @@ CL_DISPOSITION: dict = {
     # F122 (2026-11-13, A8): CL-466 the PROVISIONAL label is off every sized basis, citing R-CL466-1
     # (ruled in addendum 1008); no mechanism changed (92ad88bb; vault 482b52a)
     "466": FOLDED_DONE,
+    # F79 (2026-11-13, A5): CL-277 a terminal IBKR stock fill's commission is read in the price's
+    # unit on the read T2 makes, or withheld with its reason (bc732042, 5fc2f30e; vault 3d629e3)
+    "277": FOLDED_DONE,
     # F140 (2026-11-12, A10, addendum 1171): CL-673 a ruled re-run starts at the working-line tip; CL-674 a red's
     # probe window ends at the pinned head, so ENV means green at the pin; CL-675 submit pins the working-line tip
     # (86a323c8, bd47bcf2; vault da3800f, 7cd42b9)
