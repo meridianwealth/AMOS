@@ -11,6 +11,8 @@ Covers:
 """
 from __future__ import annotations
 
+import tempfile
+
 from dataclasses import dataclass
 from typing import Iterator
 
@@ -366,7 +368,9 @@ def test_integration_entry_then_exit_via_real_paper_bot():
     bot = PaperBot(
         pipeline=_StubTradePipeline(),
         quantity=0.001,
-        recorder=TradeRecorder(output_dir="artifacts/paper_test"),
+        # F165 / CL-386: a folder of the test's own. `artifacts/paper_test` was
+        # cwd-relative, so in the live tree it appended to the live paper log.
+        recorder=TradeRecorder(output_dir=tempfile.mkdtemp(prefix="paper_runner_")),
     )
     instrument = _build_instrument()
 

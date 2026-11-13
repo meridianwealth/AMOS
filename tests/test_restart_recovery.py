@@ -14,6 +14,8 @@ pass G1-1 handsomely. These are the edges.
 
 from __future__ import annotations
 
+import tempfile
+
 import pytest
 
 from adaptive_apex.governance.authority import (
@@ -382,7 +384,8 @@ def _runner(warmup_bars=3, days=10):
     clock = iter(dates)
     runner = PaperLiveRunner(
         bot=PaperBot(quantity=0.001,
-                     recorder=TradeRecorder(output_dir="artifacts/paper_test")),
+                     # F165 / CL-386: never the cwd-relative live paper log.
+                     recorder=TradeRecorder(output_dir=tempfile.mkdtemp(prefix="restart_"))),
         enricher=_H2Enricher(), instrument=_instrument(),
         warmup_bars=warmup_bars, _clock=lambda: next(clock),
     )

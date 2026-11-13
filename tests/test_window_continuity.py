@@ -14,6 +14,8 @@ beside it, which is not what H2-3 asks for.
 
 from __future__ import annotations
 
+import tempfile
+
 import pytest
 
 from adaptive_apex.runtime.data_integrity import MIN_SPACINGS
@@ -125,7 +127,8 @@ def _runner(warmup_bars=2):
     clock = iter(dates)
     runner = PaperLiveRunner(
         bot=PaperBot(quantity=0.001,
-                     recorder=TradeRecorder(output_dir="artifacts/paper_test")),
+                     # F165 / CL-386: never the cwd-relative live paper log.
+                     recorder=TradeRecorder(output_dir=tempfile.mkdtemp(prefix="window_"))),
         enricher=_H2Enricher(), instrument=_instrument(),
         warmup_bars=warmup_bars, _clock=lambda: next(clock))
     return runner, dates, _H2Adapter

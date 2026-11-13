@@ -1882,26 +1882,40 @@ def _h2_drive(warmup_bars: int, dates: list, restore_from: dict = None):
     from adaptive_apex.runtime.paper_live_runner import PaperLiveRunner
     from adaptive_apex.runtime.trade_recorder import TradeRecorder
 
-    clock = iter(dates)
-    runner = PaperLiveRunner(
-        bot=PaperBot(quantity=0.001,
-                     recorder=TradeRecorder(output_dir="artifacts/paper_test")),
-        enricher=_H2Enricher(), instrument=_instrument(),
-        warmup_bars=warmup_bars, _clock=lambda: next(clock),
-    )
-    if restore_from is not None:
-        runner.restore_warmup(restore_from)
-    rows = []
-    for d in dates:
-        out = runner.tick(_H2Adapter(ts=f"{d}T08:00:00Z"))
-        rows.append({"date": d, "status": out.get("status"),
-                     "bars": runner._bars_evaluated,
-                     "warm": runner._bars_evaluated > warmup_bars,
-                     # Open item #51. Carried through so the record can say
-                     # WHY the signal was withheld rather than only that it
-                     # was — a withheld signal and an absent one look the same
-                     # in `signal_value` alone.
-                     "reason": out.get("reason")})
+    import shutil
+    import tempfile
+
+    # F165 / CL-386: the drive's paper trades are scenario PLANTS. They were
+    # recorded into the working directory's `artifacts/paper_test/`, which in
+    # the live tree is an append-only log (4.4 GB of planted rows by
+    # 2026-11-12), on every suite run AND every gate or emitter run of this
+    # harness. Nothing reads them back: the drive observes the runner, not its
+    # recorder. They now go to a folder of the drive's own, removed when the
+    # drive ends (the returned runner is read for its warm-up snapshot only).
+    record_dir = tempfile.mkdtemp(prefix="m11_h2_paper_")
+    try:
+        clock = iter(dates)
+        runner = PaperLiveRunner(
+            bot=PaperBot(quantity=0.001,
+                         recorder=TradeRecorder(output_dir=record_dir)),
+            enricher=_H2Enricher(), instrument=_instrument(),
+            warmup_bars=warmup_bars, _clock=lambda: next(clock),
+        )
+        if restore_from is not None:
+            runner.restore_warmup(restore_from)
+        rows = []
+        for d in dates:
+            out = runner.tick(_H2Adapter(ts=f"{d}T08:00:00Z"))
+            rows.append({"date": d, "status": out.get("status"),
+                         "bars": runner._bars_evaluated,
+                         "warm": runner._bars_evaluated > warmup_bars,
+                         # Open item #51. Carried through so the record can say
+                         # WHY the signal was withheld rather than only that it
+                         # was — a withheld signal and an absent one look the same
+                         # in `signal_value` alone.
+                         "reason": out.get("reason")})
+    finally:
+        shutil.rmtree(record_dir, ignore_errors=True)
     return rows, runner
 
 
