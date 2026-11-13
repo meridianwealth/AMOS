@@ -187,6 +187,26 @@ RAISE, DECLINE, NO_OCCASION, ABSENT = "RAISE", "DECLINE", "NO_OCCASION", "ABSENT
 #: fine; UNTESTABLE says the test has nothing to say. They are different
 #: claims and a reader must not be handed the wrong one.
 UNTESTABLE = "UNTESTABLE"
+#: A FIFTH status (F87 / CL-295, 2026-11-13): the whole history deviates but
+#: the bars the live labeller still holds do not. "No occasion" would hide
+#: that the whole-history statistic cleared; RAISE would name a value that is
+#: wrong going forward. Not milestone_score's STALE (a record's age).
+STALE_EVIDENCE = "STALE_EVIDENCE"
+
+#: THE OCCASION'S EVIDENCE WINDOW (F87 / CL-295, 2026-11-13). The live
+#: labeller sets each bar's threshold from its last `labeller_depth` bars
+#: (F60), so a hit labelled more than one depth ago was made by a threshold
+#: sample the labeller no longer holds. The occasion must hold on the WHOLE
+#: history (the power the floor above was derived for) AND on the last
+#: EVIDENCE_DEPTH labelled bars, and the restoring value is computed on those
+#: bars alone. IMPORTED, never restated: `labeller_depth(LABELLER_VERSION)`,
+#: so the window follows the labeller. Rule E of
+#: `scripts/mc_f87_occasion_window.py`, chosen there by the rule its note
+#: registered before the run (`research/R-CL295-occasion-evidence-window.md`
+#: §0.1): the depth window ALONE (rule B) opened an arm on 0.675 of unchanged
+#: worlds, a sliding window looked at every sweep; the conjunction opens none
+#: there and quiets the stale re-raise.
+EVIDENCE_DEPTH = labeller_depth(LABELLER_VERSION)
 
 _SLUG = re.compile(r"[^a-z0-9]+")
 
@@ -425,19 +445,26 @@ def drift(hits: Sequence[int]) -> dict:
 
 def restoring_quantile(series: Sequence[Mapping], target: float,
                        *, halvings: int = 24,
-                       lo: float = 0.02, hi: float = 0.98) -> Optional[float]:
+                       lo: float = 0.02, hi: float = 0.98,
+                       last: Optional[int] = None) -> Optional[float]:
     """The `vol_quantile` whose realised tail share equals `target` on
     THIS window, found by bisection on the live labeller itself.
 
     A fixed number of halvings, so the result is a pure function of the
     series and two runs agree to the bit. Monotone by construction: a
     lower quantile is a lower threshold, so the share can only rise.
+
+    `last` (F87 / CL-295): the share is read over the last `last` labelled
+    bars only — the labeller still runs over the WHOLE series, so every
+    bar's threshold is the one it really had. None reads every labelled bar.
     """
     if not 0.0 < target < 1.0:
         raise RegimeProposalMisuse(f"target share {target!r} outside (0,1)")
     for _ in range(int(halvings)):
         mid = (lo + hi) / 2.0
         _, h = hit_sequence(series, mid)
+        if last is not None:
+            h = h[-int(last):]
         if not h:
             return None
         if (sum(h) / len(h)) > target:
@@ -556,6 +583,83 @@ def classify_bucket(point: Optional[str], actual: Optional[str]) -> Tuple[str, s
             else (WORSE, ""))
 
 
+# ------------------------------------------- D7 §3.2: the computed arm
+
+#: D7 §3.2 (RATIFIED by Hussain, "ratified", ledger addendum 796; text in
+#: `research/R-ADOPT-UNDER-COOLDOWN.md` §8, landed in the vault's D7 note).
+#: This class's effect is COMPUTABLE from market data whatever value runs
+#: (§3.2 clause 1), so its arm is computed and NOTHING is adopted: the
+#: incumbent's and the proposal's hit sequences are both re-derived by the
+#: causal labeller over bars strictly after the proposal.
+#:
+#: The three numbers, registered before any arm opens and never changed for
+#: an arm (clause 2). WINDOW: 3,767 labelled bars — DERIVED in
+#: `scripts/mc_adopt_under_cooldown.derived_window`: the median measured hit
+#: inflation 24.3 (R-F59 §3.2), the declared share 0.30, the material move
+#: 0.10 (F59 §7, a priori), power 0.80 at the FIRST decision's spent alpha;
+#: named in addendum 796 item (2). `tests/test_f87_occasion_window.py` pins
+#: it equal to that gate's `W_REP`. COOLDOWN: equal to the window (§3.2
+#: clause 2, R-ADOPT-3). CRITERION: replication, below.
+ARM_WINDOW_BARS = 3767
+ARM_COOLDOWN_BARS = ARM_WINDOW_BARS
+#: The family alpha of §43's kill criterion (clause 3), imported.
+FAMILY_ALPHA = KC4_SIGNIFICANCE_LEVEL
+KEPT, REVERTED = "KEPT", "REVERTED"
+
+
+def spent_alpha(k: int, *, alpha: float = FAMILY_ALPHA) -> float:
+    """The k-th decision ever taken on the parameter, across every
+    instrument, is tested at alpha * 6 / (pi^2 k^2); the series sums to
+    alpha (§3.2 clause 3, R-ADOPT-2; the gate's `spent_alpha`, pinned equal).
+    """
+    if int(k) < 1:
+        raise RegimeProposalMisuse(f"decision index {k!r} must be 1 or more")
+    return alpha * 6.0 / (math.pi ** 2 * int(k) * int(k))
+
+
+def _lag1(xs: Sequence[float]) -> float:
+    n = len(xs)
+    m = sum(xs) / n
+    v = sum((x - m) ** 2 for x in xs)
+    if v <= 0:
+        return 0.0
+    return sum((xs[i] - m) * (xs[i + 1] - m) for i in range(n - 1)) / v
+
+
+def replication_keep(hits: Sequence[int], declared: float, *,
+                     proposes_lower: bool, alpha_k: float) -> dict:
+    """§3.2 clause 2's KEEP CRITERION: the deviation the proposal predicted
+    RECURS, one-sided, on the window's bars and no others. A proposal to
+    LOWER the quantile says the incumbent under-covers, so the incumbent's
+    share over the window must lie below the declared share; the variance is
+    inflated by the window's own lag-1 autocorrelation, (1+r)/(1-r).
+
+    Ported from `scripts/mc_adopt_under_cooldown.one_sided`, the criterion
+    the ratified gate ran (R-ADOPT-1); the test pins the verdict equal."""
+    n = len(hits)
+    if n == 0:
+        raise RegimeProposalMisuse("an empty window decides nothing")
+    mean = sum(hits) / n
+    var = sum((x - mean) ** 2 for x in hits) / n
+    out = {"n": n, "share": round(mean, 6), "declared_share": declared,
+           "alpha_k": alpha_k, "side": ("below" if proposes_lower else "above")}
+    if var <= 0:
+        return dict(out, kept=False, z=None, critical=None,
+                    why=("the window's hits never vary, so the criterion has "
+                         "no variance to test against; REVERTED rather than "
+                         "kept on an untestable window"))
+    r = min(max(_lag1(hits), 0.0), 0.999)
+    se = math.sqrt(var * (1 + r) / (1 - r) / n)
+    z = ((declared - mean) if proposes_lower else (mean - declared)) / se
+    crit = statistics.NormalDist().inv_cdf(1 - alpha_k)
+    return dict(out, kept=bool(z > crit), z=round(z, 6), lag1=round(r, 6),
+                critical=round(crit, 6),
+                why=(f"incumbent share {mean:.4f} over {n} bars against "
+                     f"declared {declared:.4f}, one-sided {out['side']}, "
+                     f"lag-1 {r:.3f}: z {z:.3f} against {crit:.3f} at the "
+                     f"spent alpha {alpha_k:.6f}"))
+
+
 # -------------------------------------------------------------- the probes
 
 def absent_parameters() -> List[dict]:
@@ -639,7 +743,36 @@ def probe_vol_quantile(instrument: str, series: Sequence[Mapping], *,
     if not cov["significant"]:
         return dict(seen, status=NO_OCCASION,
                     why=("no occasion: " + str(cov["why"])))
-    restoring = restoring_quantile(series, declared)
+    # F87 / CL-295: the deviation must also hold on the bars the labeller
+    # still holds, and the restoring value is read on those bars alone.
+    depth = EVIDENCE_DEPTH
+    last = depth if (depth is not None and len(hits) > depth) else None
+    recent = hits[-last:] if last else hits
+    cov_recent = coverage_test(recent, declared, alpha=alpha) if last else cov
+    seen["evidence_window"] = {
+        "bars": len(recent), "depth": depth, "first": ts[-len(recent)],
+        "whole_history": last is None,
+        "basis": (f"the last {depth} labelled bars, the live labeller "
+                  f"{LABELLER_VERSION}'s own threshold depth "
+                  "(`labeller_depth`, imported); F87 / CL-295")}
+    seen["coverage_recent"] = cov_recent
+    if cov_recent.get("untestable"):
+        return dict(seen, status=UNTESTABLE,
+                    why=("the whole history deviates, and on the labeller's "
+                         f"own last {len(recent)} bars " + str(cov_recent["why"])))
+    if not cov_recent["significant"]:
+        return dict(seen, status=STALE_EVIDENCE,
+                    why=(f"STALE EVIDENCE: the whole history deviates "
+                         f"(realised {cov['realised_share']:.4f}, adjusted LR "
+                         f"{cov['adjusted_lr']:.2f}) but the last "
+                         f"{len(recent)} labelled bars, the labeller's own "
+                         f"depth, do not (realised "
+                         f"{cov_recent['realised_share']:.4f}, "
+                         f"{cov_recent['why']}). The deviation sits in bars "
+                         "labelled by threshold samples the labeller no "
+                         "longer holds; a value restoring it would be wrong "
+                         "going forward, so nothing is proposed"))
+    restoring = restoring_quantile(series, declared, last=last)
     seen["restoring_value"] = (round(restoring, 6) if restoring is not None else None)
     if restoring is None:
         return dict(seen, status=DECLINE,
@@ -706,7 +839,11 @@ def probe_vol_quantile(instrument: str, series: Sequence[Mapping], *,
                f"{dft['second_half']}, so the cause is "
                + ("DRIFT" if (dft["change"] is not None and dft["change"] < -0.20)
                   else "LEVEL rather than drift") +
-               f". The value restoring the declared share is "
+               f". On the labeller's own last {len(recent)} labelled bars the "
+               f"share is {cov_recent['realised_share']:.2%} and the deviation "
+               f"holds there too (F87 / CL-295: evidence the labeller no "
+               f"longer holds does not raise). The value restoring the "
+               f"declared share ON THOSE BARS is "
                f"{restoring:.4f}, which stays at or above the median floor "
                f"{median_floor} ({MEDIAN_FLOOR_BASIS}). "
                "WHAT THIS PROPOSAL DOES NOT CLAIM: no downstream consumer "
@@ -813,8 +950,97 @@ class RegimeProposalSeam:
 
     def step(self, *, series_by_instrument: Mapping[str, Sequence[Mapping]]) -> dict:
         resolved = self.resolve_due(series_by_instrument)
+        decided = self.decide_arms(series_by_instrument)
         raised = self.raise_from(series_by_instrument=series_by_instrument)
-        return self.campaign_row(resolved=resolved, raised=raised)
+        return self.campaign_row(resolved=resolved, raised=raised,
+                                 decided=decided)
+
+    # ------------------------------------------------ D7 §3.2: the arm
+
+    def arm_decisions(self) -> Dict[str, dict]:
+        return {r["proposal_id"]: r for r in self.rows
+                if r.get("kind") == "arm_decided"}
+
+    def open_arms(self) -> List[str]:
+        done = self.arm_decisions()
+        return sorted(pid for pid, r in self.raised().items()
+                      if (r.get("arm") or {}).get("opened") and pid not in done)
+
+    def arm_blocker(self, instrument: Optional[str], parameter: str,
+                    series: Optional[Sequence[Mapping]]) -> Optional[str]:
+        """Why no arm may open for (instrument, parameter) now, or None.
+        One arm at a time; after a decision the instrument is held for the
+        registered cooldown, counted in bars after the decided window."""
+        for pid in self.open_arms():
+            r = self.raised()[pid]
+            if r.get("instrument") == instrument and r.get("parameter") == parameter:
+                return f"an arm is open for this instrument and parameter: {pid}"
+        last = [d for d in self.arm_decisions().values()
+                if d.get("instrument") == instrument
+                and d.get("parameter") == parameter]
+        if last:
+            d = max(last, key=lambda x: str(x.get("window_end") or ""))
+            end = str(d.get("window_end") or "")
+            after = sum(1 for b in (series or ()) if str(b.get("ts")) > end)
+            if after < ARM_COOLDOWN_BARS:
+                return (f"COOLDOWN: {after} of {ARM_COOLDOWN_BARS} bars since "
+                        f"{d['proposal_id']}'s window ended {end} (D7 §3.2 "
+                        "clause 2: the cooldown equals the window)")
+        return None
+
+    def decide_arms(self, series_by_instrument: Mapping[str, Sequence[Mapping]]
+                    ) -> List[dict]:
+        """Every open arm whose window has filled is KEPT or REVERTED by the
+        registered criterion alone, both arms on the record, no human act
+        (§3.2 clause 4). `k` counts every decision ever taken on the
+        parameter, across all instruments (clause 3). Nothing is applied: a
+        KEPT arm is a PROMOTION CANDIDATE and the released value stands."""
+        out = []
+        for pid in self.open_arms():
+            r = self.raised()[pid]
+            arm = r["arm"]
+            series = series_by_instrument.get(r.get("instrument"))
+            if not series:
+                continue
+            made_with = str(r.get("labeller_version") or "FILTERED-1")
+            after = str(arm["opened_after"])
+            w = int(arm["window_bars"])
+            ts0, h0 = hit_sequence(series, float(r["current_value"]), labeller=made_with)
+            fresh = [(t, h) for t, h in zip(ts0, h0) if str(t) > after]
+            if len(fresh) < w:
+                continue
+            ts1, h1 = hit_sequence(series, float(r["proposed_value"]), labeller=made_with)
+            fresh1 = [h for t, h in zip(ts1, h1) if str(t) > after][:w]
+            window = [h for _, h in fresh[:w]]
+            k = 1 + sum(1 for d in self.arm_decisions().values()
+                        if d.get("parameter") == r["parameter"])
+            a_k = spent_alpha(k)
+            crit = replication_keep(
+                window, float(r["declared_share"]),
+                proposes_lower=float(r["proposed_value"]) < float(r["current_value"]),
+                alpha_k=a_k)
+            verdict = KEPT if crit["kept"] else REVERTED
+            out.append(self._write({
+                "kind": "arm_decided", "proposal_id": pid,
+                "instrument": r.get("instrument"), "parameter": r["parameter"],
+                "tick": self.tick, "k": k, "alpha_k": round(a_k, 8),
+                "verdict": verdict, "promotion_candidate": verdict == KEPT,
+                "applied": False,
+                "window_bars": w, "window_start": fresh[0][0],
+                "window_end": fresh[w - 1][0],
+                "arms": {"incumbent": {"value": r["current_value"],
+                                       "share": crit["share"]},
+                         "proposed": {"value": r["proposed_value"],
+                                      "share": round(sum(fresh1) / len(fresh1), 6)}},
+                "criterion": crit, "labeller_version": made_with,
+                "basis": ("D7 §3.2 (addendum 796): computed arm, nothing "
+                          f"adopted; the {w} labelled bars strictly after "
+                          f"{after}; decision {k} on {r['parameter']} across "
+                          f"all instruments at alpha {FAMILY_ALPHA} spent as "
+                          "alpha*6/(pi^2 k^2). A KEPT arm is a promotion "
+                          "candidate only: promotion is application, A4 "
+                          "behind G6 or a separate dated act")}))
+        return out
 
     def resolve_due(self, series_by_instrument: Mapping[str, Sequence[Mapping]]
                     ) -> List[dict]:
@@ -950,6 +1176,10 @@ class RegimeProposalSeam:
                 "environment": ENVIRONMENT.value, "stage": STAGE,
                 "authority_held": AUTHORITY_HELD.value,
                 "instrument": instrument, "parameter": parameter,
+                # F87, 2026-11-13: the probe carried this since F60 but the
+                # raised row never did, so `_score` (and the arm) fell back
+                # to FILTERED-1 for every row raised under FILTERED-2.
+                "labeller_version": d.get("labeller_version"),
                 "current_value": d["current_value"],
                 "proposed_value": d["proposed_value"],
                 "proposed_config": d["proposed_config"],
@@ -966,13 +1196,40 @@ class RegimeProposalSeam:
                                 "counterparty; §25's their-route is declared "
                                 "unmeasurable for a labelling parameter, as "
                                 "line 8 declared it for a cell"),
-                "how_to_decide": ("python scripts/proposal_decide.py --id "
-                                  f"{pid} --disposition applied|refused --by "
-                                  "<name> --on <date> --note <the act>; and "
-                                  "applying it is a code change to "
-                                  "`filtered_labels`' default, which only "
-                                  "Hussain rules"),
+                # F87, 2026-11-13: this line named `proposal_decide.py` with
+                # no class, so the script read the UNIVERSE record and
+                # answered "never raised" for every RP- id (R4 clause (a)).
+                "how_to_decide": ("the ARM is decided mechanically (D7 §3.2, "
+                                  "addendum 796) after "
+                                  f"{ARM_WINDOW_BARS} bars; no human act "
+                                  "decides it. A KEPT arm is a promotion "
+                                  "candidate: python scripts/proposal_decide.py "
+                                  f"--class regime --id {pid} --disposition "
+                                  "promoted|declined --by <name> --on <date> "
+                                  "--note <the act>. Promotion is a code change "
+                                  "to `filtered_labels`' default: application, "
+                                  "A4 behind G6 or a separate dated act the "
+                                  "governance authority rules"),
             }
+            series = series_by_instrument.get(instrument)
+            blocker = self.arm_blocker(instrument, parameter, series)
+            if blocker is None and instrument is not None and d.get("last_labelled"):
+                row["arm"] = {
+                    "opened": True, "computed": True, "adopted": False,
+                    "opened_after": d["last_labelled"],
+                    "window_bars": ARM_WINDOW_BARS,
+                    "cooldown_bars": ARM_COOLDOWN_BARS,
+                    "criterion": "replication",
+                    "side": ("below" if d["proposed_value"] < d["current_value"]
+                             else "above"),
+                    "family": parameter, "family_alpha": FAMILY_ALPHA,
+                    "basis": ("D7 §3.2 (addendum 796): a computed arm; the "
+                              "three numbers are registered here, before the "
+                              "arm's first bar, and never changed for it")}
+            else:
+                row["arm"] = {"opened": False,
+                              "why": (blocker or "no instrument series to "
+                                      "compute an arm on")}
             self._write(row)
             raised.append(row)
             considered["raised"].append(pid)
@@ -980,12 +1237,15 @@ class RegimeProposalSeam:
         return raised
 
     def campaign_row(self, *, resolved: Sequence[Mapping],
-                     raised: Sequence[Mapping]) -> dict:
+                     raised: Sequence[Mapping],
+                     decided: Sequence[Mapping] = ()) -> dict:
         rep = summarise(self.rows)
         return self._write({"kind": "campaign", "tick": self.tick,
                             "tick_ordinal": self.tick_ordinal,
                             "resolved_now": [r["proposal_id"] for r in resolved],
                             "raised_now": [r["proposal_id"] for r in raised],
+                            "arms_decided_now": [r["proposal_id"] for r in decided],
+                            "arms": rep["arms"],
                             "totals": rep["totals"], "skill": rep["skill"],
                             "classes": rep["classes"]})
 
@@ -1013,7 +1273,20 @@ def summarise(rows: Sequence[Mapping]) -> dict:
         sk = (1.0 - (sum(m) / len(m)) / (sum(p) / len(p))) if m and sum(p) else None
         skill[head] = {"skill": (round(sk, 4) if sk is not None else None),
                        "n_scored": len(m)}
+    decided = [r for r in rows if r.get("kind") == "arm_decided"]
+    decided_ids = {r["proposal_id"] for r in decided}
+    promotions = [r for r in rows if r.get("kind") == "promotion"]
+    arms = {
+        "opened": sum(1 for r in raised if (r.get("arm") or {}).get("opened")),
+        "open": sum(1 for r in raised if (r.get("arm") or {}).get("opened")
+                    and r["proposal_id"] not in decided_ids),
+        "decided": len(decided),
+        "kept": sum(1 for r in decided if r.get("verdict") == KEPT),
+        "reverted": sum(1 for r in decided if r.get("verdict") == REVERTED),
+        "promoted": sum(1 for r in promotions if r.get("disposition") == PROMOTED),
+    }
     return {
+        "arms": arms,
         "totals": {
             "raised": len(raised), "open": len(open_ids),
             "resolved": len(resolved),
@@ -1049,3 +1322,74 @@ def record_report(record_path) -> dict:
     rep["last_considered"] = considered[-1] if considered else None
     rep["last_run_on"] = max((r.get("run_on") or "" for r in rows), default=None)
     return rep
+
+
+# ------------------------------------------------- promotion, the human act
+
+PROMOTED, DECLINED = "PROMOTED", "DECLINED"
+
+
+def decide_promotion(record_path, *, proposal_id: str, disposition: str,
+                     by: str, on: str, note: str) -> dict:
+    """D7 §3.2 clause 4: the arm is decided by the criterion alone; what is
+    left to a human is PROMOTION of a KEPT arm to the released copy, which is
+    application and stays A4 behind G6 or a separate dated act. This records
+    that act (`scripts/proposal_decide.py --class regime`). It applies
+    nothing: the act itself is the code change `--note` names.
+
+    REFUSED: an unknown id; an arm never opened or not yet decided; a
+    REVERTED arm (the criterion reverted it, and a human may not re-open
+    that); a second promotion decision; a blank name or note; a bad date."""
+    if disposition not in (PROMOTED, DECLINED):
+        raise RegimeProposalMisuse(
+            f"disposition must be {PROMOTED} or {DECLINED}, got {disposition!r}")
+    if not (by or "").strip():
+        raise RegimeProposalMisuse("--by is required: an unsigned decision is not one")
+    if not (note or "").strip():
+        raise RegimeProposalMisuse(
+            "--note is required: name the act (the ruling and the commit) or "
+            "the reason for declining")
+    day = _day(on).isoformat()
+    rows = _jsonl(record_path)
+    raised = {r["proposal_id"]: r for r in rows if r.get("kind") == "raised"}
+    if proposal_id not in raised:
+        raise RegimeProposalMisuse(f"{proposal_id}: never raised on {record_path}")
+    if not (raised[proposal_id].get("arm") or {}).get("opened"):
+        raise RegimeProposalMisuse(
+            f"{proposal_id}: no arm was opened for it, so there is no "
+            "decided arm to promote (D7 §3.2: promotion follows a KEPT arm)")
+    decided = {r["proposal_id"]: r for r in rows if r.get("kind") == "arm_decided"}
+    if proposal_id not in decided:
+        raise RegimeProposalMisuse(
+            f"{proposal_id}: its arm is still open; it is decided by the "
+            "criterion at its window's end, never by a human act")
+    if decided[proposal_id].get("verdict") != KEPT:
+        raise RegimeProposalMisuse(
+            f"{proposal_id}: its arm was {decided[proposal_id].get('verdict')} "
+            "by the registered criterion; only a KEPT arm is a promotion "
+            "candidate")
+    if any(r.get("kind") == "promotion" and r.get("proposal_id") == proposal_id
+           for r in rows):
+        raise RegimeProposalMisuse(
+            f"{proposal_id}: already decided; a second decision would "
+            "overwrite the one that is the evidence")
+    seq = max((int(r.get("seq", 0)) for r in rows), default=0) + 1
+    row = {"kind": "promotion", "seq": seq, "proposal_id": proposal_id,
+           "instrument": raised[proposal_id].get("instrument"),
+           "parameter": raised[proposal_id].get("parameter"),
+           "proposed_value": raised[proposal_id].get("proposed_value"),
+           "disposition": disposition, "by": by.strip(), "on": day,
+           "note": note.strip(), "run_on": day,
+           "basis": ("D7 §3.2 clause 4 (addendum 796): promotion of a KEPT "
+                     "arm is application, A4 behind G6 or a separate dated "
+                     "act; this row records the act, it applies nothing")}
+    _append(record_path, row)
+    return row
+
+
+def promotion_candidates(record_path) -> List[dict]:
+    """KEPT arms with no promotion decision yet."""
+    rows = _jsonl(record_path)
+    done = {r.get("proposal_id") for r in rows if r.get("kind") == "promotion"}
+    return [r for r in rows if r.get("kind") == "arm_decided"
+            and r.get("verdict") == KEPT and r["proposal_id"] not in done]

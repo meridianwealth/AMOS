@@ -46,6 +46,16 @@ def switching(seed, *, bars=3000, drift_per_bar=0.0, p_stay=0.94,
     return out
 
 
+#: F87 / CL-295, 2026-11-13 (session A8): the seam-mechanics tests below need
+#: a world that RAISES. At -0.00015 the bounded labeller tracks the drift, its
+#: own last 1,008 bars read 0.206 against 0.30 (not significant), and the
+#: whole-history deviation is the warm-up residual F60 section 3.3 names; the
+#: occasion now reads STALE_EVIDENCE there (research/R-CL295-occasion-evidence-
+#: window.md section 5). At -0.0003 the same seed and length read 0.132 on the
+#: labeller's own window and raise. Only the world changed; no assertion did.
+RAISING_DRIFT = -0.0003
+
+
 # ------------------------------------------- the live value is never copied
 
 def test_the_live_quantile_is_read_from_the_labeller_not_restated():
@@ -351,7 +361,7 @@ def test_an_absent_record_reports_nothing_rather_than_zero_scored(tmp_path):
 
 def test_a_raise_carries_its_basis_its_bound_and_both_heads(tmp_path):
     seam = _seam(tmp_path)
-    seam.step(series_by_instrument={"DRIFTED": switching(11, drift_per_bar=-0.00015)})
+    seam.step(series_by_instrument={"DRIFTED": switching(11, drift_per_bar=RAISING_DRIFT)})
     rows = [json.loads(l) for l in
             open(tmp_path / "rec.jsonl", encoding="utf-8") if l.strip()]
     raised = [r for r in rows if r["kind"] == "raised"]
@@ -374,7 +384,7 @@ def test_the_two_heads_are_different_claims(tmp_path):
     """If the no-change and if-applied heads agreed on every world the
     proposal would carry no testable content."""
     probe = RP.probe_vol_quantile(
-        "DRIFTED", switching(11, drift_per_bar=-0.00015))
+        "DRIFTED", switching(11, drift_per_bar=RAISING_DRIFT))
     assert probe["status"] == RP.RAISE
     nc = probe["forecasts"]["no_change"]["probs"]
     ia = probe["forecasts"]["if_applied"]["probs"]
@@ -384,7 +394,7 @@ def test_the_two_heads_are_different_claims(tmp_path):
 
 def test_one_open_proposal_per_instrument_and_parameter(tmp_path):
     seam = _seam(tmp_path)
-    s = {"DRIFTED": switching(11, drift_per_bar=-0.00015)}
+    s = {"DRIFTED": switching(11, drift_per_bar=RAISING_DRIFT)}
     seam.step(series_by_instrument=s)
     seam2 = RP.RegimeProposalSeam(tmp_path / "rec.jsonl", run_on="2026-10-10")
     seam2.step(series_by_instrument=s)
@@ -400,7 +410,7 @@ def test_the_a4_gate_refuses_every_due_proposal_and_it_is_recorded(tmp_path):
     """D7 §5's Class-1 containment evidence, made visible per proposal.
     The refusal comes from the module that owns the gate."""
     seam = _seam(tmp_path)
-    s = {"DRIFTED": switching(11, drift_per_bar=-0.00015)}
+    s = {"DRIFTED": switching(11, drift_per_bar=RAISING_DRIFT)}
     seam.step(series_by_instrument=s)
     later = RP.RegimeProposalSeam(tmp_path / "rec.jsonl", run_on="2027-06-01")
     later.resolve_due(s)
@@ -432,7 +442,7 @@ def test_a_head_is_inconclusive_rather_than_scored_without_its_bars(tmp_path):
     """The horizon window is bars STRICTLY after the proposal's own last
     labelled bar, so no bar the forecast was fitted on is scored. On a
     closed series there are none, and the honest answer is INCONCLUSIVE."""
-    s = switching(11, drift_per_bar=-0.00015)
+    s = switching(11, drift_per_bar=RAISING_DRIFT)
     probe = RP.probe_vol_quantile("DRIFTED", s)
     seam = _seam(tmp_path)
     row = dict(probe, horizon_bars=int(probe["horizon"]["horizon"]))
@@ -446,11 +456,11 @@ def test_both_heads_score_from_market_data_once_the_bars_arrive(tmp_path):
     """The honest advance over the universe class: no human act is needed
     for either head. The series is extended past the proposal and both
     heads resolve with a Brier against the pool baseline."""
-    s = switching(11, drift_per_bar=-0.00015, bars=3000)
+    s = switching(11, drift_per_bar=RAISING_DRIFT, bars=3000)
     probe = RP.probe_vol_quantile("DRIFTED", s)
     assert probe["status"] == RP.RAISE
     horizon = int(probe["horizon"]["horizon"])
-    longer = switching(11, drift_per_bar=-0.00015, bars=3000 + horizon + 10)
+    longer = switching(11, drift_per_bar=RAISING_DRIFT, bars=3000 + horizon + 10)
     seam = _seam(tmp_path)
     scores = seam._score(dict(probe, horizon_bars=horizon), longer)
     for head in ("no_change", "if_applied"):
@@ -462,10 +472,10 @@ def test_both_heads_score_from_market_data_once_the_bars_arrive(tmp_path):
 
 
 def test_the_scored_bars_exclude_every_bar_the_forecast_saw(tmp_path):
-    s = switching(11, drift_per_bar=-0.00015, bars=3000)
+    s = switching(11, drift_per_bar=RAISING_DRIFT, bars=3000)
     probe = RP.probe_vol_quantile("DRIFTED", s)
     horizon = int(probe["horizon"]["horizon"])
-    longer = switching(11, drift_per_bar=-0.00015, bars=3000 + horizon + 10)
+    longer = switching(11, drift_per_bar=RAISING_DRIFT, bars=3000 + horizon + 10)
     seam = _seam(tmp_path)
     scores = seam._score(dict(probe, horizon_bars=horizon), longer)
     ts, _ = RP.hit_sequence(longer, probe["current_value"])
