@@ -1184,8 +1184,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "3d629e312af25a681761c7f6276bf610436df1d2"~~   # its pin, struck 2026-11-13 by the F87 / CL-295 + CL-714 fold below
 #: ~~UNFOLDED_CL_BASELINE = 76   # 2026-11-13 by the F87 / CL-295 + CL-714 fold (A8; left since the pin 3d629e3: CL-295; arrived: CL-712, CL-713, and CL-714 logged and folded in this act) MEASURED with tools/ratchet_pin.py at vault a5b3ec5~~   # struck 2026-11-13 by the F80 / CL-280, CL-712 fold
 #: ~~UNFOLDED_CL_VAULT = "a5b3ec582d81bfb00150f589125efaf99e641341"~~   # its pin, struck 2026-11-13 by the F80 / CL-280, CL-712 fold below
-UNFOLDED_CL_BASELINE = 74   # 2026-11-13 by the F80 / CL-280, CL-712 fold (A9, ledger addendum 1201; left since the pin: CL-280, CL-712; arrived: none) MEASURED with tools/ratchet_pin.py at vault a35d754
-UNFOLDED_CL_VAULT = "a35d75486e1e4a87f73e381322d61aafe2ffb99c"
+#: ~~UNFOLDED_CL_BASELINE = 74   # 2026-11-13 by the F80 / CL-280, CL-712 fold (A9, ledger addendum 1201; left since the pin: CL-280, CL-712; arrived: none) MEASURED with tools/ratchet_pin.py at vault a35d754~~   # struck 2026-11-13 by the F179 / CL-709 fold below
+#: ~~UNFOLDED_CL_VAULT = "a35d75486e1e4a87f73e381322d61aafe2ffb99c"~~   # its pin, struck 2026-11-13 by the F179 / CL-709 fold below
+UNFOLDED_CL_BASELINE = 73   # 2026-11-13 by the F179 / CL-709 fold (A4, ledger addendum 1204; left since the pin a35d754: CL-709; arrived: none) MEASURED with tools/ratchet_pin.py at vault 4138db1
+UNFOLDED_CL_VAULT = "4138db19ef3f82878c459d0b08f6856a358d2e22"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1741,6 +1743,7 @@ FOLDED_CL_IDS = frozenset({
     "538",    # FOLDED_DONE (no register row) - the order tag carries a registered id and a venue fill attributes through the journal (F138, ledger addendum of this date)
     "494",    # FOLDED_DONE - the creation funnel measures the hunt and sets hold and bucket nominations apart (F127, addendum 1198)
     "495",    # FOLDED_DONE - the paper trail's due set is the g3 ledger's own predicate, g3_resolution.registers (F127, addendum 1198)
+    "709",    # FOLDED_DONE - the funnel's dated reads reach every row of their window, not a 4 MB tail (F179, addendum 1204)
     "680",    # FOLDED_DONE (no register row) - no runner re-tags or strips a strategy id (F138, ledger addendum of this date)
     "399",    # FOLDED_DONE (no register row) - a schedule's stated gaps are sentences, refused as one string (F114, ledger addendum 1183)
     "688",    # FOLDED_DONE (no register row) - the parameter set and the intraday profile refuse one string of gaps (F114, ledger addendum 1183)

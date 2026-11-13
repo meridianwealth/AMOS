@@ -2705,6 +2705,10 @@ CL_DISPOSITION: dict = {
     # predicate (g3_resolution.registers) (35ef28e0; vault 7da9be6)
     "494": FOLDED_DONE,
     "495": FOLDED_DONE,
+    # F179 (2026-11-13, A4, addendum 1204): CL-709 the funnel's dated reads read each judgement ledger
+    # whole (creation_funnel._ledger_rows); the byte tail bounds only the count-bounded cells read
+    # (472fafc7; vault 4138db1)
+    "709": FOLDED_DONE,
 }
 
 
