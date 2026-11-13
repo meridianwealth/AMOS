@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import datetime
+import hashlib
 import json
 import os
 import random
@@ -81,7 +82,10 @@ def new_repo(root):
 
 def commit_files(repo, files, parent=None, msg="world"):
     """A commit whose tree is `files` ({path: text}), built in a private index."""
-    idx = os.path.join(os.path.dirname(repo), "idx-" + str(abs(hash(msg)) % 10 ** 9))
+    # F21 / CL-134: a fixed digest, never the salted builtin hash(), so the
+    # index file is named the same in every process (PYTHONHASHSEED)
+    idx = os.path.join(os.path.dirname(repo),
+                       "idx-" + hashlib.sha256(msg.encode("utf-8")).hexdigest()[:12])
     env = {"GIT_INDEX_FILE": idx}
     git(repo, "read-tree", "--empty", env=env)
     for path, text in sorted(files.items()):

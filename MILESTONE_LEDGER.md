@@ -100292,3 +100292,58 @@ LEFTOVERS: none
 RULINGS: none asked.
 
 FILES. `tools/fold_clusters.py` (`next_view`, `deferred_held` new, `main`), `tests/test_cl707_deferred_board_view.py` (new), `tests/test_f27_door_and_views.py` (`test_twin_status_and_waves_name_the_same_build_waves` only), `research/R-CL703-deferred-to-occasion.md` (one section appended), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1194 — F22-HARNESS-HYGIENE: CL-698, CL-699 and CL-700 FIXED — the DONE index reads history once per graded revision, and two gates stop reading the live aux root (session A5, worktree wt-A5, 2026-11-13)
+
+**Handed.** F22-HARNESS-HYGIENE#9 was handed to A5 by amos-assistant on 2026-11-13 with rows CL-699 and CL-700. CL-698 moved in the same day from F21 (8e5f3566). CL-698 landed first and alone, because amos-assistant named it the day's bottleneck: closes F125 and F58 and the closure runs of A1, A7 and A10 had stalled on `tests/test_done_index.py`. Note `research/R-F22-cl698-cl700.md`.
+
+**CL-698 — one reading of history per graded revision (edba2e4d).**
+- **The cost, profiled:** a profile of one build over the live register (1,065 verdicts, 1,121 s under contention) put 733 s in 2,057 per-file `git log --since` walks. Uncached `rev-parse` took 95 s and `log -1` never-held checks 43 s.
+- **The fix:**
+  - `done_index._path_log` reads history once per revision (`--name-only --no-renames --diff-merges=combined`, 1.2 s for 2,645 commits, one merge). `_commits_since` and `_never_held` answer from it, and `_survives` reads each commit's full id once.
+  - `tests/test_done_index.py`'s `verdicts` fixture is module-scoped: one build per worker, not eight.
+- **Proved by equivalence on the shipped path:** one full build answered every question both ways. 2,057 since-questions and 2,016 never-held questions: **0 mismatches**. HEAD's module against the new one, same ledger text: **1,066 shared verdicts identical**. One build went **1,135 s to 288 s** under contention.
+
+**CL-699 and CL-700 — the gates run under a hermetic aux seam (b23b1235).**
+- **The fault:** since CL-486 the forward leg registers a rule's aux inputs from `t0_parity.AUX_ROOT` (None = the live tree), while the gates' judged legs register none. Beside a live cross-asset panel, which every close's estate copy carries, an aux-fed cell (vrp_timing) read RED. In a bare worktree it read GREEN.
+- **Reproduced hermetically:** the TRACKED frozen panel (`artifacts/cross_asset_panel.json`) was written as a live one into a temp root. `mc_cl584_one_point_station` I4 read bad 1 of 13 (world 12, vrp_timing). `mc_f102_averaged_trading` read I2 and I3 RED. With an empty root, both read GREEN.
+- **The seam:** `t0_parity.hermetic_aux()` points the root at an empty temp directory for the run, restores it on any exit and leaves no folder behind. Both gates run under it.
+
+**What the mechanisms do that the checks do not require:**
+1. The history index is keyed by revision, so a grading at an older revision reads that revision's history. It also speeds `tools/done_index.py` and the nightly.
+2. A census test reads every `scripts/mc_*.py` that reaches the forward leg (15). It requires each to pin the root (1 does, the cl486 gate) or to be declared price-only with a reason read from its source (12). So the next gate that draws from the full grid fails at its first test run, not in a close. Exactly 2 were exposed, the two rows.
+3. The CL-584 gate records each world's drawn family.
+
+**Found by running.**
+- **The aux store is process-wide:** `run_specifications.register_aux` leaves a forward's registration in the process-wide store. The CL-700 plant read GREEN when the CL-699 plant ran first, so the estate verdict was order-dependent as well as environment-dependent. A3's "1 of 24" is a floor, not a count. The tests reset the store around each test, and under the seam nothing is registered.
+- **I overwrote an existing note and restored it:** my first draft overwrote the earlier hand's `research/R-F22-harness-hygiene.md` (an existing note of the same name). It was restored byte-identical from HEAD (`git cat-file --filters`) before any commit, and this build's note has its own name.
+- **A discarded harness run:** the first old-versus-new harness loaded HEAD's module from the scratchpad with its `REPO_ROOT` there, so its git reads were empty. That run was discarded and the root pinned.
+
+**Evidence.**
+- **CL-698 plants:** RED on HEAD for the stated reason ("10 per-file --since walks"; `rev-parse` "5 == 1"). Twins: six per-file equivalence cases, one at an older revision, and one for a deleted path and a never-held one.
+- **CL-699 and CL-700 plants:** RED without the seam (I4 1; I2 and I3), and twins GREEN with it beside the same planted panel.
+- **The whole gates after the fix:** CL-584 at 240 worlds GREEN with P1 to P3 RED. F102 on 135 real cells GREEN, worst I1_rel 1.89e-13.
+
+**The fold (this commit).** `CL_DISPOSITION` gains "698", "699" and "700" as FOLDED_DONE, and `FOLDED_CL_IDS` gains all three. The unfolded ratchet moves 84 to 81, MEASURED with `tools/ratchet_pin.py` at vault 60ba40b (left since the pin: CL-698, CL-699, CL-700; arrived: none). The pin is unchanged. Run after the fold queue (A7, A8, A6, A2, A4, then A5) on a tree synced to 6703fa7d. `tests/test_one_register.py` and `tests/test_id_registry.py`: 37 collected, 37 passed.
+
+**CL-134 red in my own F21 gate, fixed here (amos-assistant relayed A2's finding, 2026-11-13).** `tests/test_cl134_salted_hash_seeds.py` named `scripts/mc_f21_ninth_fold.py:84`, which named a private index file with `hash(msg)`. That is the salted builtin, so the name differed per process. It now uses `hashlib.sha256(msg)` and its first 12 hex characters. The test read 1 failed, 14 passed before the fix, and 15 collected, 15 passed after (the focused set for that file is the CL-134 census alone). The F21 gate reads GREEN, 3 of 3. **It lands under the F22 claim, not F21's:** F21 was dispatched ALONE, so an F21 claim yields to any waiting holder (`fold_claims.decide`, `h.alone or alone`). It is F21's file, and F21's close is resubmitted at the head that carries it.
+
+**The vault cells cite the wrong addendum, corrected.** The three Status cells (5a3cdf0) were written citing "ledger addendum 1189" before the fold queue settled the order. A2 took 1189, and this addendum is 1194. The cells are corrected in place: the wrong number struck, with a dated note.
+
+**THE TEST FILES EDITED.** One existing file, `tests/test_done_index.py`, edited by function identity (`verdicts`): 49 collected before, 49 after. Two new files: `tests/test_cl698_done_index_cost.py` (10 collected) and `tests/test_cl699_hermetic_aux.py` (8 collected).
+
+SUITE. Focused set, under the rule of ledger note 20690e1e:
+- **CL-698:** 5 files, **118 collected, 118 passed**.
+- **CL-699 and CL-700:** 14 files, **190 collected (3 deselected by marker), 190 passed**.
+
+The full gate is the close's.
+
+RULINGS: none owed by this build. The focused-set rule of ledger note 20690e1e governs the pre-landing tests.
+
+LEFTOVERS: one DONE-index build still costs `blame`, one per (revision, file), about 21% of the old build, so a build is now minutes rather than seconds — `LIMIT — blame is the definition of survival (CL-101), each already cached, and the row's stall came from the eight-fold rebuild and the walks, both removed`
+
+LEFTOVERS: `run_specifications.register_aux` leaves each registration in the process-wide aux store for every later reader in the process — `LIMIT — measured here only as an order effect inside the two gates, which the seam removes; the runners register their own inputs before each judge, and no defect in them was measured`
+
+LEFTOVERS: a gate under the seam tests an aux-fed cell as parity of two flat paths, not against real inputs — `LIMIT — stated in hermetic_aux's docstring; a gate that wants real inputs registers them on both legs, as the cl486 gate does`
+
+FILES. `adaptive_apex/governance/done_index.py`, `tests/test_done_index.py` (`verdicts` only), `tests/test_cl698_done_index_cost.py` (new), `adaptive_apex/testing/t0_parity.py` (`hermetic_aux`, new), `scripts/mc_cl584_one_point_station.py`, `scripts/mc_f102_averaged_trading.py`, `tests/test_cl699_hermetic_aux.py` (new), `research/R-F22-cl698-cl700.md` (new), `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (the fold's data lines only), `MILESTONE_LEDGER.md` (this addendum), `scripts/mc_f21_ninth_fold.py` (`commit_files`, the CL-134 seed). Vault: `05-build/open-items.md`, the three Status cells (5a3cdf0) and their addendum-number correction.
