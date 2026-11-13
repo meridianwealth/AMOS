@@ -99806,3 +99806,79 @@ FILES: adaptive_apex/reporting/l_emitter.py; adaptive_apex/governance/gate_repor
 *Dated note under addendum 1182, 2026-11-13 (session amos-assistant) - CL-616 RULED by Hussain in the assistant session, "yes": role 2 of 7, THE COORDINATOR DEFINED as A1 researched it (research/R-CL616-role-2-coordinator.md section 5, wt-A1; held since the note under addendum 1174 until the hook design returned).* Presented as the first of three decisions (definition, tier, qualification), with the presenter's conflict stated (the role is amos-assistant's own): purpose, carry his words to the sessions and their asks to him one at a time, verified and grounded, record each ruling verbatim through the routes, route work to building sessions, never decide, research, simulate or build; writes only through its routes (ledger notes via safe_commit, ruling cells via record_ruling, hands via assignments, fault rows via the door, close relays and acks, its presentation list, messages), no code and no test; HALT on all eight classes as an actor, recording his word in any of them and never supplying it; records it must leave (each ruling with his exact words and the one question they answered, each presentation with its figure-checker verdicts, each relay with its record pointer); four checks before presenting (disposition, break-tested by its session, figure checker, one question per message); holder claude-opus-5-5 PROVISIONALLY, nothing that runs changes. The figure-checker record is stated as not yet produced until the one-week experiment is wired. Asked "do you ratify role 2's definition as written? (a) yes; (b) change something", Hussain answered: "yes". The TIER (review with a records flag, or a fifth tier coordinate) and the QUALIFICATION (RP-COORD-1 and its pass bar) are not ruled by this note.
 
 *Dated note under addendum 1182, 2026-11-13 (session amos-assistant) - CL-616 role 2: A COORDINATOR, NOT A REVIEWER, by Hussain in the assistant session.* Presented the tier ((a) review with a records flag, recommended; (b) a fifth tier, coordinate). He asked whether the recommendation was researched and break-tested, recalling research on how well a coordinator keeps things moving. Answered from the record: the definition was (research/R-CL616-role-2-coordinator.md sections 3 and 7); the tier was not (A1: "a definition choice and it is Hussain's"); amos-assistant's line that A1 measured no case where review misreads was RETRACTED as unchecked; role.tier is read today only by agent_roles.validate and tools/agent_roles.py's listing; the only research on record is Kim et al. 2025 (arXiv 2512.08296, B for deciding), on errors, not speed, and no note in research/ measures whether a coordinator keeps work moving. He then said: "i dont need just a reviewer, i need a coordinator". Read back to him as: a role whose job is keeping the work moving (tracking every open hand, claim, close and ruling; noticing and chasing stalls before he asks; sequencing so sessions are not idle behind a bottleneck; handing the next work the moment a session frees; bringing rulings the moment they are ready), with verification part of it, not the whole of it; so (1) a new fifth tier, coordinate, and (2) the definition ratified earlier today (6a2726de) EXTENDED with those active duties, measured in RP-COORD-1 by speed (ask-to-ruling time, idle hands, time a stall goes unnoticed) as well as errors, with research on coordination and throughput. Asked why it had been recommended against, amos-assistant answered: it treated the tier as a label and picked the no-code-change option without asking what he needs the role to do. Asked "is that what you mean?", Hussain answered: "okay. abd yes". Routed to A1 (F149): research coordination and throughput, draft the active duties and the coordinate tier, design the speed measures with a baseline, pre-register and break-test, and return them for his ruling. The tier and the extended duties are NOT ruled by this note; they return to him.
+## Addendum 1183 — F114 CL-399 and CL-688 FIXED: a declared gap is a sentence, and one string of them is refused at construction (2026-11-13, session A9, worktree wt-A9)
+
+**The fault (CL-399), with its file and quote.** `adaptive_apex/execution/cost_registry.py`
+declared `_ISUS_MEASURED_STATED_GAPS = (` as adjacent string literals in parentheses with no
+trailing comma, so it was ONE `str` of 1,025 characters, and every `tuple(...)` reader split it
+into characters. **Worse than the row said:** the live `data/tester/t2_status.json` carried, for
+`BH-ISUS-001`, a dial `stated_gaps` of 1,025 single characters (measured 2026-11-12, read by JSON;
+the other 14 dial entries hold 5 to 9 sentences; the store as it stood is evidence@9f21e3971ad2:data/tester/t2_status.json, re-read there on 2026-11-13: still 1,025 single characters). ISUS@2c, the restatement, carried the same
+characters plus one sentence, and a census over `schedules` alone misses it because corrections are
+a separate list.
+
+**Act 1, the check repair, its own commit before the build (R3): f7d543d0.**
+`tests/test_cost_registry_isus_measured.py`
+`test_the_row_DECLARES_that_the_sell_side_is_unmeasured` reads the declared text whatever its
+shape. The four phrases asserted are unchanged; 20 collected and 20 passed before and after.
+
+**Act 2, the build: e57bf3be** (vault: the CL-688 row 7447899, both Status cells 15a4d72). **The fold** is its own commit after this addendum's tests: `CL_DISPOSITION` "399" and "688" FOLDED_DONE, `FOLDED_CL_IDS` gains both, and the unfolded ratchet is re-pinned by measurement with tools/ratchet_pin.py at vault f45acc3, after the sync onto F21's head 98286774 (80 to 84: CL-399 and CL-688 left, CL-692 to CL-697 arrived from other sessions).
+- ISUS@3's declaration is six sentences. Joined by a space they reproduce the old string byte for
+  byte (sha256 pinned in `tests/test_cost_schedule_gap_shape.py`). No cost figure moves.
+- `adaptive_apex/contracts/declared_gaps.py` `shape_refusal` is the ONE rule: a tuple-typed field
+  must be a tuple, and each declared sentence a `str` of at least two non-blank characters (chosen
+  a priori; the shortest registered gap is 72 characters, derived from data over 29 schedules and 9
+  corrections). A refused value is never converted.
+- Three callers, each from `__post_init__`, each raising its own error: `CostSchedule` (all four
+  tuple fields, `SCHEDULE_TUPLE_FIELDS`), `ParameterSet`, `IntradaySpreadProfile` (its reasons and
+  its gaps). The last two are **CL-688**, logged through the door into F114 by mechanism during
+  this build and fixed here, because three copies of one rule would have failed the method's own
+  duplicate-module check.
+- **What the mechanism does that the check does not require (R3):** the plant asks that registered
+  rows hold sentences; the mechanism refuses the shape for every schedule, parameter set and profile
+  ever built, replaced or restated.
+
+**The simulation,** `scripts/mc_cl399_gap_shape.py`, 2,000 worlds a run drawn from the registry's
+own 85 gap sentences, seed 20261112: shipped, 0 faulty missed and 0 healthy refused, GREEN; plant
+no_guard, 2,000 missed, RED; plant type_only, exactly the 526 split-before worlds missed, RED;
+plant comma_dropped, the registry refuses to build naming ISUS@3, RED. Fresh seed 20261113 GREEN.
+The type_only plant is why an element check is needed: a container check, or a static checker,
+passes the 2c path every time. Its invariants were written with the gate and not committed ahead of
+its first run; nothing in it is a tuned figure.
+
+**Plant first, on the committed head.** The new test file against an export of f7d543d0's package:
+13 RED for their stated reasons, 2 GREEN (both twins). In the built tree: 15 of 15.
+
+**Tests, the closure set of `tools/suite_time.py` select.** Before (84ef6e465): 11,356 collected,
+11,329 passed, 26 skipped, 1 failed. After: 11,815 collected, 11,785 passed, 28 skipped, 2 failed.
+- `tests/test_r24_proposal_legs.py` `test_the_nonconforming_note_count_only_falls_and_no_note_regresses`:
+  red before and after, 40 notes then 39. Not this build's; this build's note conforms.
+- `tests/test_health_nightly_smoke.py` `test_the_real_nightly_runs_clean_in_an_estate_copy`:
+  TimeoutExpired at its 840 s budget, in the parallel run and again alone. **Attributed by
+  measurement, not argued:** the real nightly timed in two estate copies side by side took 915 s
+  with `cost_registry.py` at 84ef6e465 and 914 s with this build. The machine carried 121 python
+  processes. This is CL-597's fault (a fixed timeout under load), already logged; this is a data
+  point for it.
+- `tests/test_backup.py` errored once in the first parallel run (a git object write under load)
+  and passed alone and in the final run.
+
+**After the sync.** The build was proven on 84ef6e465 and landed on a newer head (synced onto 9f41c6de; the door's line in `adaptive_apex/health/benchmark.py` merged beside two peers' rows). On the synced tree the focused set passed 157 of 157 and the gate read GREEN; the full closure set was not repeated there, and the nightly promotion is the full-suite proof (drill step 18).
+
+**The honest limit.** The live T2 status keeps the 1,025 characters until a release carrying this
+build is adopted; it is a derived store rewritten each tester cycle.
+
+**LEARN (step 23).** A correction of my own: my first census read `reg.schedules` only and missed
+ISUS@2c. The step skipped was R4 step 2, the thing's own docstring: `row_for` says a reader of
+`schedules` alone misses a correction row.
+
+RULINGS: none outstanding. No provisional. CL-399 and CL-688 are in the delegation interval: no
+figure, threshold or decision path moves.
+
+FILES. `adaptive_apex/contracts/declared_gaps.py` (new), `adaptive_apex/execution/cost_registry.py`,
+`adaptive_apex/runtime/parameter_store.py`, `adaptive_apex/execution/intraday_spread_profile.py`,
+`adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (the door's CL-688 lines),
+`tests/test_cost_schedule_gap_shape.py` (new), `tests/test_cost_registry_isus_measured.py`
+(f7d543d0), `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (the fold), `scripts/mc_cl399_gap_shape.py` (new), `research/R-CL399-stated-gaps-shape.md` (new).
+
+LEFTOVERS:
+- none
