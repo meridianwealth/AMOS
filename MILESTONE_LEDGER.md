@@ -101263,3 +101263,6 @@ RULINGS: none outstanding.
 FILES. `adaptive_apex/research/loop_sandbox.py` (`station_one_stores`, `STATION_ONE_MODULES`, `_data_relative`), `tests/test_f166_stage_sandbox.py` (new), `tests/test_sweep_stages.py` and `tests/test_cell_cost.py` (`_loop_unregistered`, `_stage_sandbox`), `tests/live_store_exemptions.json`, `tests/test_suite_store_guard.py` (`test_the_shipped_exemption_list_only_shrinks_and_every_entry_cites_its_fault`), `research/R-F166-stage-sandbox.md` (new), `MILESTONE_LEDGER.md` (this addendum).
 
 LEARN (drill step 23). The station-5 proposal I was handed would have re-opened R-15. Step 2 (the owner's docstring) is where it surfaced, and step 14's "a settled ruling it re-opens" is the check that would have caught it at adoption.
+
+LEFTOVERS: the sandbox moves only the stores `data_gaps` and `creation_gate` name; a store any other module reaches from a stage is not moved, and the conftest store guard refuses it and fails the test instead — `LIMIT — the store guard is the backstop, not this sandbox`
+
