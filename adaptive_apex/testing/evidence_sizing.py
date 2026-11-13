@@ -116,6 +116,16 @@ FULL_KELLY_CAP = 1.0 / KELLY_FRACTION
 #: it is REPORTED beside the 2x-Kelly edge so a reader can compare).
 Z_95 = 1.959963984540054
 
+#: ARCH-06 §43 G6-2's PRE-REGISTERED window, in forward bars (one return per
+#: bar date, `forward_exposure.bar_path`). F178 / CL-704, RULED by Hussain,
+#: ledger addendum 1198 ("1 ratified"): 1,260 daily bars, chosen a priori as
+#: the five-year horizon CL-520 and CL-666 were measured on. The G6-2 bound is
+#: taken ONCE, over the first G62_WINDOW_BARS bars of the forward series;
+#: re-asking a fixed-sample bound as n grows confirmed 37 to 40% of no-edge
+#: holders within 60 months against 2.5%
+#: (research/R-CL666-reentrant-time-limit.md sections 6 and 7).
+G62_WINDOW_BARS = 1260
+
 #: Status vocabulary — every output carries exactly one.
 UNSIZED_BELOW_FLOOR = "UNSIZED_BELOW_FLOOR"
 NO_EVIDENCE = "NO_EVIDENCE"
@@ -167,6 +177,15 @@ class EvidenceSizing:
     netted_total: float = 0.0
     netted_steps: int = 0
     netted_basis: str = "no fixed-fee series supplied"
+    #: F178 / CL-704 (RULED, ledger addendum 1198): §43 G6-2's bound, taken
+    #: ONCE over the first `g62_window_bars` forward bars and never again.
+    #: None while the window is open, or when the window measured no edge
+    #: (status NO_EVIDENCE or below the floor inside it); `g62_basis` says
+    #: which. `edge_lower_95` above is the rolling figure, still reported,
+    #: and gates nothing.
+    g62_window_bars: int = G62_WINDOW_BARS
+    g62_lower_95: Optional[float] = None
+    g62_basis: str = "window not evaluated"
 
     def as_record(self) -> dict:
         return asdict(self)
@@ -307,6 +326,31 @@ def evidence_sizing(returns: Sequence[float], *,
 
 def _evidence_sizing(returns: Sequence[float], *,
                      floor: int = MIN_FORWARD_OBS) -> EvidenceSizing:
+    """The rolling record over every return, carrying §43 G6-2's single
+    look over the pre-registered window (F178 / CL-704). The window is
+    counted in BARS, flat ones included: it closes on the
+    G62_WINDOW_BARS-th forward bar whatever the strategy traded."""
+    from dataclasses import replace
+    rets = [float(x) for x in returns]
+    out = _rolling_evidence(rets, floor=floor)
+    w = G62_WINDOW_BARS
+    if len(rets) < w:
+        return replace(out, g62_basis=(
+            f"G6-2 window open: {len(rets)} of {w} pre-registered bars "
+            "(ARCH-06 §43; CL-704, ledger addendum 1198)"))
+    win = _rolling_evidence(rets[:w], floor=floor)
+    if win.status in (NO_EVIDENCE, UNSIZED_BELOW_FLOOR):
+        return replace(out, g62_basis=(
+            f"G6-2 window closed at {w} bars with status {win.status} "
+            f"({win.n_informative} informative): no bound to take"))
+    return replace(out, g62_lower_95=win.edge_lower_95, g62_basis=(
+        f"G6-2 taken once over the first {w} bars: lower 95% bound "
+        f"{win.edge_lower_95:.6f} on {win.n_informative} informative "
+        "(ARCH-06 §43; CL-704, ledger addendum 1198)"))
+
+
+def _rolling_evidence(returns: Sequence[float], *,
+                      floor: int = MIN_FORWARD_OBS) -> EvidenceSizing:
     if floor < 2:
         raise EnvelopeMisuse("a floor below 2 cannot estimate a variance")
     rets = [float(x) for x in returns]

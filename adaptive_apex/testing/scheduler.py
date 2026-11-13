@@ -69,20 +69,44 @@ def eligibility_from_evidence(evidence) -> "tuple[bool, str]":
     Returns (eligible, reason). No block, or a block without the bound, is
     INELIGIBLE with the reason — a figure nothing could prove wrong is not
     evidence (I38d's rule, applied where money is placed).
+
+    F178 / CL-704 (RULED by Hussain, ledger addendum 1198, "1 ratified"),
+    for every holder: (1) a holder whose evidence is not SIZED is refused,
+    so one below the ruled 30-observation floor never takes a slot it is
+    sized zero for; (2) the bound read is `g62_lower_95`, §43's single look
+    over the pre-registered window (`evidence_sizing.G62_WINDOW_BARS`), not
+    the rolling `edge_lower_95`, which re-asked as n grew confirmed 37 to
+    40% of no-edge holders within 60 months against 2.5%
+    (research/R-CL666-reentrant-time-limit.md section 7). A block without
+    the window field predates the ruling and is refused, never read through
+    the rolling figure.
     """
     if not isinstance(evidence, Mapping) or not evidence:
         return False, "no forward-evidence block: nothing could prove the edge wrong (G6-2 unmet)"
     status = str(evidence.get("status", ""))
     if status == "NO_EVIDENCE":
         return False, "evidence status NO_EVIDENCE"
-    lo = evidence.get("edge_lower_95")
+    if status == "UNSIZED_BELOW_FLOOR":
+        return False, ("below the ruled 30-observation floor: sized zero, so no slot "
+                       "(CL-704, ledger addendum 1198)")
+    if status != "SIZED":
+        return False, f"evidence status {status or 'absent'}: not sized, so no slot (G6-2 unmet)"
+    if "g62_lower_95" not in evidence:
+        return False, ("the evidence block carries no G6-2 window bound: written before "
+                       "CL-704, so the single look cannot be read (G6-2 unmet)")
+    lo = evidence.get("g62_lower_95")
+    if lo is None:
+        return False, ("G6-2 window not closed or measured no edge: "
+                       + str(evidence.get("g62_basis") or "no basis recorded"))
     try:
         lo_f = float(lo)
     except (TypeError, ValueError):
         return False, "the evidence block carries no lower 95% bound on edge (G6-2 unmet)"
     if not lo_f > 0.0:
-        return False, f"G6-2 unmet: lower 95% bound on net edge is {lo_f:+.4f}, not above zero"
-    return True, f"G6-2 met: lower 95% bound on net edge {lo_f:+.4f}"
+        return False, (f"G6-2 unmet: lower 95% bound on net edge over the pre-registered "
+                       f"window is {lo_f:+.4f}, not above zero")
+    return True, (f"G6-2 met: lower 95% bound on net edge {lo_f:+.4f} over the "
+                  "pre-registered window")
 
 
 @dataclass(frozen=True)

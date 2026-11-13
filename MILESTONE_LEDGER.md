@@ -100812,3 +100812,62 @@ LEFTOVERS: the survivorship bias of the 60-name panel is still unmeasured, carri
 RULINGS: none asked or given by this build. CL-247's ruling is addendum 1005's, and CL-246's two bars are owed to Hussain under addendum 1006, carried to amos-assistant with the table.
 
 FILES. `adaptive_apex/research/theme_coverage.py` (`VocabularyDecision`, `VOCABULARY_DECISIONS`, `_decision_for`, `accounting_delisted` new; `Permissions`, `ThemeCoverage`, `coverage`, `permissions_from`, `summary_lines`, docstring), `adaptive_apex/research/breadth_admission.py` (`SCREEN_LEG_MEASURED` new; `AdmissionVerdict.as_dict`), `scripts/mc_cl246_screen_leg.py` (new), `tests/test_cl247_vocabulary_decision.py` (new), `tests/test_cl246_screen_leg_measure.py` (new), `research/R-CL246-CL247-breadth-ruling-words.md` (new), `artifacts/cl246_screen_leg_2026-11-13/` (preregistration and the results of seeds 20261113, 20261114 and 7), `MILESTONE_LEDGER.md` (this addendum). Vault: `05-build/open-items.md`, the Status cells of CL-246 and CL-247.
+
+## Addendum 1203 — F178 CL-704 BUILT as ruled: §43 G6-2's bound is taken ONCE over a pre-registered 1,260-bar window, and the allocator refuses any holder that is not SIZED, so one below the 30-observation floor never takes a slot; no-edge holders are confirmed at about the nominal 2.5%, down from 37 to 40% (session A3, worktree wt-A3; 2026-11-13)
+
+**Asked for.** F178-G62-REPEATED-LOOK, row CL-704. A3 found it in F162 and logged it under the leftovers rule. Hussain RULED it in ledger addendum 1198, *"1 ratified"* (the assistant's note c5b971a5). The ruling has two parts, both for all holders:
+- `allocate` refuses any holder below the ruled 30-observation minimum.
+- The G6-2 bound is taken ONCE over a pre-registered 1,260-bar window, per §43. The 95% level, the sizing, the floor and the cost basis are unchanged.
+
+**Break-test before the ask** (338e4413; research/R-CL666-reentrant-time-limit.md §7).
+- The shipped `_evidence_sizing` then `eligibility_from_evidence` agreed bar-for-bar with the trial's A0 arithmetic: 0 disagreements.
+- It also showed a second gap: eligibility never read the status, so an UNSIZED_BELOW_FLOOR block with a positive bound was eligible.
+- Shipped, 37 to 40% of fresh no-edge holders were confirmed within 60 months, against G6-2's 2.5%.
+
+**Built.**
+- **`adaptive_apex/testing/evidence_sizing.py`:**
+  - `G62_WINDOW_BARS = 1260`. Provenance: RULED, addendum 1198, chosen a priori as the five-year horizon CL-520 and CL-666 were measured on.
+  - Every record carries `g62_lower_95`, `g62_window_bars` and `g62_basis`.
+  - The bound is taken over the first 1,260 forward bars. Flat bars count, since one return per bar date comes from `forward_exposure.bar_path`, and the bound is net of the fixed fee.
+  - It is None while the window is open, or when the window measured no edge. Later returns never move it.
+  - The rolling body moved, unchanged, to `_rolling_evidence`. `edge_lower_95` is still reported and gates nothing.
+- **`adaptive_apex/testing/scheduler.py` `eligibility_from_evidence`:**
+  - It refuses any status but SIZED, and below the floor says so.
+  - It reads `g62_lower_95`.
+  - It refuses a block without the field, never reading it through the rolling figure.
+
+**What the mechanism does that the check does not require (R3).**
+- The window figure is frozen, so a later streak can neither confirm nor un-confirm.
+- The refusal names its reason: window open, window measured nothing, or pre-ruling block.
+- The look is net of the same fixed fee the sizer nets.
+
+**Plants.** `tests/test_cl704_g62_single_look.py`, 12 tests:
+- **RED on HEAD 586d0d8d:** 11 of 12. The below-floor plant and the open-window plant failed for their own reasons, the rest on the absent field.
+- **GREEN on HEAD:** the twin (a SIZED block with a positive window bound is eligible).
+- **One fix of my own, in the test helper:** it stepped looks by 21 bars and so never asked at bar 1,260. It now always asks at the close. No check was moved.
+
+**Re-run on the built code**, as the ruling asked (`scripts/bt_cl704_real_path.py SEED --built`, seeds 704 and 20261113; research note §8):
+- Nulls, normal: 1.95% and 1.90%.
+- Nulls, t(3): 2.45% and 2.20%. The Wilson upper is at most 3.22% on 2,000 each.
+- Real edge, 0.001 a bar at sd 0.01: 95.4% confirmed.
+
+**Fixtures moved to the ruling, each edited inside its own function:**
+- **`tests/test_scheduler.py`:** two functions. The SIZED fixtures carry `g62_lower_95`, and one added assertion refuses a rolling bound alone. 11 collected before and after.
+- **`adaptive_apex/health/stage_plants.py`:** the twin's default evidence gains `g62_lower_95: 0.05`.
+- **`tests/test_f101_sizer_fixed_fee.py` `test_no_series_is_the_pre_build_sizer_field_for_field`:**
+  - It now also leaves out the `g62_` keys.
+  - It asserts that `netted_` and `g62_` are the ONLY keys the pre-build sizer lacks, so every pre-build field is still compared and any other drift still fails.
+  - 21 collected before and after.
+  - The F101 parity is fee-only; the new fields are orthogonal to it.
+
+**Suite.** Focused, by the rule at 20690e1e (own tests, the plants, `test_select.direct` of every changed path): 224 collected, 224 passed. A wider set of ten files, before the F101 edit, gave 119 passed.
+
+**Not on the money path.** `allocate` still has no production caller.
+
+LEFTOVERS: the stage plants carry no below-floor positive-bound probe, which tests/test_cl704_g62_single_look.py covers instead — `LIMIT — a new stage probe moves the health census, left for a checker build`
+
+LEFTOVERS: the G6-2 window starts where the holder's forward series starts, and a release whose replay shows the holder's decisions changed restarts that series (window_restart.windowed), so such a restart opens a fresh window — `LIMIT — the restart rule is addendum 717 ruling 3, not re-opened here`
+
+RULINGS: none owed. CL-704 was RULED by Hussain in ledger addendum 1198 before the build. No provisional was self-resolved.
+
+FILES: adaptive_apex/testing/evidence_sizing.py; adaptive_apex/testing/scheduler.py; adaptive_apex/health/stage_plants.py; tests/test_cl704_g62_single_look.py; tests/test_scheduler.py; tests/test_f101_sizer_fixed_fee.py; scripts/bt_cl704_real_path.py; research/R-CL666-reentrant-time-limit.md; MILESTONE_LEDGER.md (this addendum).

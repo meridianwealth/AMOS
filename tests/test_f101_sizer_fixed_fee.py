@@ -75,8 +75,13 @@ def test_no_series_is_the_pre_build_sizer_field_for_field():
     for n in (0, 1, 2, 29, 30, 31, 120):
         rets = [rng.gauss(0.0005, 0.01) * (rng.random() < 0.6) for _ in range(n)]
         new = ES.evidence_sizing(rets).as_record()
-        assert {k: v for k, v in new.items() if not k.startswith("netted_")} == \
-            old.evidence_sizing(rets).as_record()
+        was = old.evidence_sizing(rets).as_record()
+        # F178 / CL-704 (ledger addendum 1198) adds the g62_ single-look fields,
+        # orthogonal to the fee: every pre-build field still matches, and the
+        # only keys the pre-build sizer lacks are F101's netted_ and CL-704's g62_
+        assert all(k.startswith(("netted_", "g62_")) for k in set(new) - set(was))
+        assert {k: v for k, v in new.items()
+                if not k.startswith(("netted_", "g62_"))} == was
         assert new["netted_total"] == 0.0 and new["netted_basis"] == "no fixed-fee series supplied"
 
 

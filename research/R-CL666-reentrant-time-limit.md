@@ -380,3 +380,42 @@ A0 is the code.
 
 **Not on the money path:** `allocate` still has no production caller; the
 only caller is `health/stage_plants.py`.
+
+## 8. CL-704 BUILT and re-run on the built code (2026-11-13, session A3)
+
+*Dated addition, 2026-11-13 (session A3, F178).* The build is RULED by Hussain
+in ledger addendum 1198 ("1 ratified"); the assistant's relay is ledger note
+c5b971a5. Two parts:
+- **`evidence_sizing.py`:** `G62_WINDOW_BARS = 1260`, ruled. Every record
+  now carries `g62_lower_95`, the bound taken ONCE over the first 1,260
+  forward bars, counted as bars with flat ones included and net of the fixed
+  fee. It is None while the window is open. Later returns never move it. The
+  rolling `edge_lower_95` is still reported and gates nothing.
+- **`scheduler.py` `eligibility_from_evidence`:** refuses any status but
+  SIZED, so a holder below the 30-observation floor is refused. It reads
+  `g62_lower_95`. A block written before the field existed is refused, never
+  read through the rolling figure.
+
+**Re-run on the built code** (`scripts/bt_cl704_real_path.py SEED --built`,
+leg 3). The built functions were asked monthly from the floor, at the window
+close and 12 months past it. Results as false or true confirmations, Wilson
+95%:
+
+| Holders | seed 704 | seed 20261113 |
+|---|---|---|
+| null, normal, 2,000 | 1.95% [1.43, 2.65] | 1.90% [1.39, 2.60] |
+| null, t(3), 2,000 | 2.45% [1.86, 3.22] | 2.20% [1.64, 2.94] |
+| real edge 0.001/bar, sd 0.01, 500 | 95.4% | 95.4% |
+
+- **Shipped:** 37 to 40% of nulls confirmed (section 7).
+- **Built:** about G6-2's nominal 2.5%, as the ruling intended.
+- **The looks before the close cannot confirm**, because `g62_lower_95` is
+  None there. Monthly looks therefore lose nothing that daily looks would
+  find.
+
+**What the mechanism does that the check does not require (R3):**
+- The window figure is frozen, so a later loss streak cannot un-confirm a
+  holder and a later lucky streak cannot confirm one.
+- The basis names why a holder is refused: window open, window measured
+  nothing, or pre-ruling block.
+- The single look is net of the same fixed fee as the sizing.

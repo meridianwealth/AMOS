@@ -278,7 +278,8 @@ def _allocate(root: str, *, candidates=None, trigger="t2_gate_met", pins=(),
                   footprint=1.0)]
     if evidence is None:
         # the honest default: the twin's evidence record meets G6-2
-        evidence = {c.strategy_id: {"status": "SIZED", "edge_lower_95": 0.05, "n_informative": 40}
+        evidence = {c.strategy_id: {"status": "SIZED", "edge_lower_95": 0.05, "g62_lower_95": 0.05,
+                                     "n_informative": 40}
                     for c in cands}
     try:
         r = allocate(os.path.join(root, f"telemetry_{trigger}_{len(pins)}_{len(cands)}.jsonl"),

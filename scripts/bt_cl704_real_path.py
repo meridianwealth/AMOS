@@ -66,8 +66,36 @@ def leg2(rng, dist, N=4000):
         p, lo, hi = wilson(int(v.sum()), N)
         print(f"  {dist:6s} {k:28s} {p:.4f} [{lo:.4f},{hi:.4f}]")
 
+def leg3(rng, dist, N=2000, mu=0.0, step=21):
+    """After the F178 build: the BUILT evidence_sizing -> eligibility_from_evidence,
+    asked monthly from the floor, at the window close and 12 months past it. Before the
+    close every look is refused by construction (g62_lower_95 is None), so monthly looks
+    lose nothing that daily looks would find."""
+    from adaptive_apex.testing.evidence_sizing import evidence_sizing, G62_WINDOW_BARS
+    L = G62_WINDOW_BARS + 252
+    looks = sorted(set(range(FLOOR, L + 1, step)) | {G62_WINDOW_BARS, L})
+    hits = 0
+    for _ in range(N):
+        if dist == "normal":
+            r = rng.standard_normal(L) * 0.01 + mu
+        else:
+            r = rng.standard_t(3, L) / math.sqrt(3.0) * 0.01 + mu
+        r = list(r)
+        for k in looks:
+            if eligibility_from_evidence(evidence_sizing(r[:k]).as_record())[0]:
+                hits += 1
+                break
+    p, lo, hi = wilson(hits, N)
+    print(f"  leg3 built {dist:6s} mu={mu:<7} {p:.4f} [{lo:.4f},{hi:.4f}] of {N}")
+
+
 if __name__ == "__main__":
-    rng = np.random.default_rng(int(sys.argv[1]) if len(sys.argv) > 1 else 704)
-    leg1(rng)
-    for d in ("normal", "t3"):
-        leg2(rng, d)
+    rng = np.random.default_rng(int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 704)
+    if "--built" in sys.argv:
+        for d in ("normal", "t3"):
+            leg3(rng, d)
+        leg3(rng, "normal", N=500, mu=0.001)
+    else:
+        leg1(rng)
+        for d in ("normal", "t3"):
+            leg2(rng, d)
