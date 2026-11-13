@@ -247,3 +247,115 @@ has a twin).
 - **Duplicates: none.** `tools/capability_inventory.py --check coordinator` and `--check "stop hook"` find
   nothing.
 - **Evasion.** The hook keys on the session's declared name. Under another name it is silent.
+
+## 10. The coordinator as the role that KEEPS THE WORK MOVING (Hussain, 2026-11-13: "i dont need just a reviewer, i need a coordinator")
+
+Section 5's definition is RATIFIED (ledger 6a2726de). This section extends it and does not rewrite it.
+Sections 3 to 8 were about error containment. This section is about throughput, which Hussain added.
+
+### 10.1 Sources on what makes a coordinator speed work up, graded
+
+| Grade | Source | Finding | What it means here |
+|---|---|---|---|
+| A | Malone & Crowston 1994, "The interdisciplinary study of coordination", ACM Computing Surveys 26(1) | Coordination IS "managing dependencies among activities": shared resources, producer/consumer, simultaneity, task/subtask | The coordinator's work is the estate's dependencies: gate slots and claims (shared resources), a ruling a build waits on (producer/consumer), ALONE claims (simultaneity), clusters and rows (task/subtask) |
+| A | Little 1961 (L = lambda W); Kingman 1961, the heavy-traffic G/G/1 approximation, waiting time ~ rho/(1-rho) x variability x service time (formula cited from secondary copies, not the 1961 original) | Time in system is work in progress over throughput. Waiting grows without bound as a shared resource nears full use, and grows with variability | Hussain's attention and the gate slots are the two near-saturated servers. A ruling queue that grows makes every build behind it wait longer, so ready rulings go first |
+| A (preprint) | Kim et al. 2025, arXiv 2512.08296 | A central orchestrator gained 80.8% on parallelisable tasks and contained errors (4.4x against 17.2x). On SEQUENTIAL tasks every multi-agent variant lost 39-70% | The cost side. A coordinator that sits in a sequential path adds a hop, so it must stay OFF the path of work that needs no dependency managed |
+| A | Mark, Gudith & Klocke 2008, "The cost of interrupted work", CHI | Interrupted people finish FASTER, at the same quality, with more stress, frustration and time pressure | Chasing Hussain mid-task buys speed at a price he pays. Rulings come at his turn, one at a time (ruled), not pushed into whatever he is doing |
+| B (Anthropic, which sells Claude) | "How we built our multi-agent research system", 2025 | An orchestrator with parallel subagents beat a single agent by 90.2% on its own research eval, at about 15x the tokens of chat | Its 90% is QUALITY on independent research, not speed on dependent builds. Graded B, and its cost figure is the warning |
+| A (preprint) | Bartolucci & Vivo 2026, "Queue & AI: When Faster Tasks Slow Down the Workflow", arXiv 2605.27202 | Faster drafts can SLOW the system: errors that escape review return as rework, and under congestion reviewers check less | Speed bought by skipping section 5's checks is not speed. The verification duties stay, and the throughput duties are added to them |
+| B — **the other way** | Brooks 1975, *The Mythical Man-Month* (Brooks sold the book; the law is widely replicated in practice, not in trials) | "Adding manpower to a late software project makes it later": communication overhead grows with the people | More coordination messages are not more throughput. The measure must count the coordinator's own traffic as a cost |
+
+**Decided on A:** coordinate by managing the named dependencies, and keep the two saturated servers (Hussain's
+attention, the gate slots) from queuing. **Shaped by B:** count the coordinator's overhead. **Nothing on C.**
+
+### 10.2 What exists already (reconciliation; `tools/capability_inventory.py --check` per noun)
+
+| Duty | Machinery that exists | What is missing |
+|---|---|---|
+| Hand the next work when a session frees | `adaptive_apex/governance/dispatcher.py`: `pick_next`, the hand in one act, `hand_on_submit` at close submit (F160/CL-658, CL-667; measured -8.5% to -11.6% makespan) | Nothing. The coordinator WATCHES that it handed, and hands by its verb only when the dispatcher refuses or has no batch |
+| Know when a close finishes | `adaptive_apex/governance/close_queue.py` and the `wait` command of `tools/close_queue.py`: the finish notice wakes the assistant (CL-599) | Nothing |
+| Rows freed by a finished row | `tools/register_order.py --freed` | Nothing |
+| Rulings waiting on Hussain | `tools/rulings_tickets.py`, `adaptive_apex/alerts/rulings.py` | Nothing |
+| A claim held by a dead session | `adaptive_apex/governance/build_progress.py` `dead_holders` | Nothing |
+| **A hand that has gone SILENT, or a close running past its usual time** | **none found** (`stall`, `idle`: no reader of an open hand's last progress, last commit or close age) | **THE GAP.** Today Hussain notices. A stall reader over the board, the builder progress log, the close queue and the route's commits is the build this role needs |
+
+### 10.3 The active duties, an extension of section 5 (draft for Hussain)
+
+To section 5's purpose add: **keep the work moving.** Five duties, each reading the records, never memory:
+
+1. **TRACK.** Hold one current picture of every open hand, claim, close and ruling, read from the board, the
+   claims, the close queue and the register each time it acts.
+2. **CATCH STALLS FIRST.** Chase a hand silent past its threshold, a close past its usual time, or a session
+   bound with no hand, before Hussain asks. The thresholds come from each record's own history, not a guess.
+3. **KEEP HANDS FULL.** Confirm the dispatcher handed when a session freed. Hand by the verb only where it
+   could not. Never hand past the gate slots.
+4. **SEQUENCE AROUND THE BOTTLENECK.** Work that frees others goes first (`register_order --freed`). Nothing
+   is started that will only queue behind a full gate or an ALONE claim.
+5. **BRING RULINGS WHEN READY.** A break-tested ruling joins his queue the turn it arrives. It is presented at
+   his next turn, one at a time, ready rulings first.
+
+**Unchanged:** section 5's writes, HALT list, four checks and three records.
+**Added limit:** the coordinator does not sit between a session and work that needs no dependency managed
+(Kim et al.'s sequential cost).
+
+### 10.4 A fifth tier, `coordinate` (draft for `agent_roles.TIERS`)
+
+- **Why a fifth tier.** `review` is a judgement that writes nothing. `build` authors code. The coordinator
+  writes records through routes, and its decisions are about order and timing, not correctness. A role
+  forced into `review` would fail `validate` the moment it is given its writes.
+- **What `validate` would require of a `coordinate` role:**
+  - (a) it writes, and names a route for every write;
+  - (b) it holds no code-authoring tool: none of `notebook` or `spawn_agent`, and `write`/`edit` only on
+    record paths its routes name;
+  - (c) its HALT list is all eight classes (it records his word in any of them and never supplies it);
+  - (d) its runner is `separate_session`;
+  - (e) its replay carries SPEED measures beside its correctness cases.
+- **Built:** not yet; this is a draft for his ruling. It touches `validate`, which every role passes through.
+
+### 10.5 RP-COORD-1 extended with speed measures, and their baseline
+
+Measured on the coordinator's four transcripts, 2026-10-15 to 2026-11-12 (derived from data: 1,243 peer
+messages in, 1,369 sends out, 1,197 of Hussain's messages; regex-matched, labelled where stated):
+
+| Measure | Baseline | Basis and limit |
+|---|---|---|
+| S1 idle hand: a session's hand-off report to the coordinator's next hand to it | median 14 min, p75 227 min, p90 1,119 min (n=86); 217 reports with no hand within 24 h | Regex-matched, unlabelled. Many of the 217 had no work left or were handed by the dispatcher on the board, not by message, so the forward block reads the board |
+| S2 ask to hearing back: a session's ask naming an id, to the coordinator relaying a ruling on that id to it | median 53 min, p75 300 min, p90 1,378 min (n=333) | Matched by id. An id named in many messages inflates n; a direction, not a precise figure |
+| S3 stalls Hussain had to chase himself | **25 in 24 days, about 1.0 a day** | 32 matched; hand-labelled by A1, 25 genuine (for example "why is f22 taking so long?", "which sessions are idle"). A lower bound |
+| S4 the coordinator's own traffic to Hussain | the guard measure: messages to him per day | Not baselined yet. It keeps S3 from being met by flooding him |
+
+**Pre-registered here, before any forward data:**
+- **The block:** 14 days from the day the duties start.
+- **Passes when:** Hussain's own status chases (S3, labelled by someone other than A1) are at most **8**.
+  - Under today's rate, 8 or fewer has probability 0.046.
+  - Power is 0.69 if the true rate halves, and 0.97 if it falls 70%. Seven days was rejected: 0.29 power.
+- **And must not fail:** S1's median does not rise, S2's p75 falls, and S4 does not rise by more than a
+  third.
+
+### 10.6 Break test
+
+- **Reused holdout.** S3's rate and its labels come from the same transcripts whose chases prompted this
+  section. Fix: the forward block is the test, labelled by another reader.
+- **Hindsight labels.** One labeller knew the hypothesis. Fixed the same way.
+- **Small N.** 25 events. The Poisson threshold above is exact for that count; the per-duty effect cannot be
+  read.
+- **Goodhart.** S3 falls if the coordinator floods Hussain with status he did not ask for. S4 is the guard,
+  and Mark et al. say why it matters.
+- **Uncounted trials:** one chase pattern was tried. It matched 32 and 25 held.
+- **Cost differences.** A stall reader is code with no model, so it adds no spend. Chasing a session costs one
+  message in the coordinator's context, about 556,000 tokens a turn at today's size (section 9.2). Context
+  size is the coordinator's largest cost.
+- **Settled rulings re-opened: none.** Present-one-at-a-time stands (2026-10-12), and the dispatcher's
+  R-CL658 choices stand.
+- **Duplicates:** the hand, the finish notice, the freed list and the dead-holder list exist and are used.
+  Only the stall reader is new.
+- **Kim et al.'s sequential penalty** is the risk of the whole role. The limit in 10.3 is its answer, and the
+  forward S1 and S2 would show it if the answer fails.
+
+Sources for section 10:
+[Malone & Crowston 1994](https://crowston.syr.edu/sites/default/files/acmcs94.pdf) ·
+[Mark, Gudith & Klocke 2008](https://www.ics.uci.edu/~gmark/chi08-mark.pdf) ·
+[Kingman's formula (secondary)](https://en.wikipedia.org/wiki/Kingman%27s_formula) ·
+[Bartolucci & Vivo 2026](https://arxiv.org/abs/2605.27202) ·
+[Anthropic, multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) ·
+[Kim et al. 2025](https://arxiv.org/abs/2512.08296v1)

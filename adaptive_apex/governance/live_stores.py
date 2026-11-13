@@ -242,6 +242,21 @@ AFTER_CENSUS: Dict[str, Tuple[str, str]] = {
         "appended under its lock by `governance/shell_law.py` append_rows (from the PreToolUse hook "
         "`tools/hooks/pre_tool_use.py`); read by `governance/sanction_ladder.py` for the board's "
         "scoreboard, the claim and hand routes and the nightly F91 question (F121, CL-447)")),
+    # F149 / CL-616 role 2 (Hussain ruled "a", ledger c86eda07): the coordinator's
+    # checks at the act — one row per reply that ended on two or more decision
+    # asks and per bare "yes" after two open asks, report-only for a week and
+    # then the evidence blocking is presented with, so it is evidence.
+    "data/governance/coordinator_checks.jsonl": (E, (
+        "appended under its lock by `tools/hooks/coordinator_stop.py` (the coordinator session's Stop and "
+        "UserPromptSubmit hook); read by the person labelling the report-only week, whose rate is "
+        "presented before blocking is switched on (F149, CL-616)")),
+    # F149 / CL-616 role 2 (Hussain ruled "a", 2026-11-13): the one-week
+    # figure-check experiment on the coordinator's presentations — its
+    # verdicts and its spend, which the daily and week caps are read from.
+    "data/governance/figure_checks.jsonl": (E, (
+        "appended under its lock by `tools/hooks/coordinator_figure_check.py` (the coordinator session's "
+        "async Stop hook); read by `governance/coordinator_figure_check.py` admit for the caps before each "
+        "run, and by the person presenting the week's WRONG/STALE count and spend (F149, CL-616)")),
     # F121 / CL-447: whether the health benchmark and the blast are HELD — a
     # control the shell law reads; no writer exists, because who declares a
     # hold is Hussain's (the row's LEFTOVERS)

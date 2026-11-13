@@ -1,6 +1,7 @@
 """F149 / CL-616 role 2: the coordinator's checks at the act. Plants are the recorded incidents'
 shapes; each has a healthy twin on the same path."""
 import importlib.util
+import json
 from pathlib import Path
 
 from adaptive_apex.governance import coordinator_checks as CC
@@ -61,16 +62,59 @@ def test_hook_is_silent_for_every_other_session(tmp_path):
     assert not list(tmp_path.iterdir())
 
 
+def _rows(live):
+    p = live / "data" / "governance" / "coordinator_checks.jsonl"
+    return [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines()] if p.exists() else []
+
+
 def test_hook_blocks_then_grounds_then_resets(tmp_path):
+    """TWIN of the report-only plant: in BLOCK mode the same events block, then ground, and record."""
+    st, live = tmp_path / "state", tmp_path / "live"
+    kw = dict(session="amos-assistant", mode="block", live=live, at="2026-11-13T10:00:00+00:00", base=st)
     ev = {"hook_event_name": "Stop", "session_id": "s1", "last_assistant_message": TWO}
-    out = HOOK.handle(ev, session="amos-assistant", base=tmp_path)
+    out = HOOK.handle(ev, **kw)
     assert out["decision"] == "block"
-    again = HOOK.handle(dict(ev, stop_hook_active=True), session="amos-assistant", base=tmp_path)
+    again = HOOK.handle(dict(ev, stop_hook_active=True), **kw)
     assert again == {}
     up = {"hook_event_name": "UserPromptSubmit", "session_id": "s1", "prompt": "yes"}
-    note = HOOK.handle(up, session="amos-assistant", base=tmp_path)
+    note = HOOK.handle(up, **kw)
     assert "at most ONE" in note["hookSpecificOutput"]["additionalContext"]
-    assert HOOK.handle(up, session="amos-assistant", base=tmp_path) == {}  # reset by his message
+    assert HOOK.handle(up, **kw) == {}  # reset by his message
+    assert [(r["check"], r["act"], r["mode"]) for r in _rows(live)] == [
+        ("one_question", "blocked", "block"), ("bare_yes", "noted", "block")]
+
+
+def test_plant_report_only_never_blocks_never_adds_context_and_records_every_would_be(tmp_path):
+    """Hussain ruled "a" (ledger c86eda07): report-only for a week. The DEFAULT mode must never return a
+    block or added context on events that block in BLOCK mode, and must record each would-be act."""
+    st, live = tmp_path / "state", tmp_path / "live"
+    kw = dict(session="amos-assistant", live=live, at="2026-11-13T10:00:00+00:00", base=st)
+    ev = {"hook_event_name": "Stop", "session_id": "s1", "last_assistant_message": TWO}
+    assert HOOK.handle(ev, **kw) == {}
+    assert HOOK.handle(dict(ev, stop_hook_active=False), **kw) == {}
+    up = {"hook_event_name": "UserPromptSubmit", "session_id": "s1", "prompt": "yes"}
+    assert HOOK.handle(up, **kw) == {}
+    rows = _rows(live)
+    assert [(r["check"], r["act"], r["mode"]) for r in rows] == [
+        ("one_question", "would_block", "report"), ("one_question", "would_block", "report"),
+        ("bare_yes", "would_note", "report")]
+    first = rows[0]
+    assert first["n_asks"] == 2 and len(first["asks"]) == 2 and first["session_id"] == "s1"
+    assert first["at"] == "2026-11-13T10:00:00+00:00" and first["on"] == "2026-11-13"
+    assert "Who builds F164?" in first["decision_end"] and first["stops_seen"] == 1
+
+
+def test_mode_is_a_deliberate_argument_and_a_typo_reports():
+    assert HOOK.mode_of([]) == "report"
+    assert HOOK.mode_of(["--mode", "report"]) == "report"
+    assert HOOK.mode_of(["--mode", "Block"]) == "report"
+    assert HOOK.mode_of(["--mode"]) == "report"
+    assert HOOK.mode_of(["--mode", "block"]) == "block"
+
+
+def test_an_unknown_mode_passed_to_handle_reports(tmp_path):
+    ev = {"hook_event_name": "Stop", "session_id": "s3", "last_assistant_message": TWO}
+    assert HOOK.handle(ev, session="amos-assistant", mode="blok", base=tmp_path) == {}
 
 
 def test_hook_twin_single_ask_reply_is_silent_and_a_yes_passes(tmp_path):
