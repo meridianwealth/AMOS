@@ -1,0 +1,122 @@
+{
+ "I1_I2_I5": {
+  "360": {
+   "bad": 0,
+   "examples": [],
+   "kinds": {
+    "both_halves": 9,
+    "healthy": 7,
+    "inherited": 4,
+    "keyword": 3,
+    "signature": 4,
+    "syntax": 3
+   },
+   "worlds": 30
+  },
+  "453": {
+   "bad": 0,
+   "examples": [],
+   "kinds": {
+    "both_halves": 2,
+    "healthy": 4,
+    "inherited": 7,
+    "keyword": 9,
+    "signature": 4,
+    "syntax": 4
+   },
+   "worlds": 30
+  },
+  "533": {
+   "bad": 0,
+   "examples": [],
+   "kinds": {
+    "both_halves": 5,
+    "healthy": 5,
+    "inherited": 4,
+    "keyword": 5,
+    "signature": 8,
+    "syntax": 3
+   },
+   "worlds": 30
+  },
+  "20261113": {
+   "bad": 0,
+   "examples": [],
+   "kinds": {
+    "both_halves": 2,
+    "healthy": 6,
+    "inherited": 2,
+    "keyword": 9,
+    "signature": 5,
+    "syntax": 6
+   },
+   "worlds": 30
+  }
+ },
+ "I3": {
+  "360": {
+   "bad": 0,
+   "lost_by_interleaving": {
+    "after_rename": 0,
+    "before_reread": 0,
+    "in_window": 0
+   }
+  },
+  "453": {
+   "bad": 0,
+   "lost_by_interleaving": {
+    "after_rename": 0,
+    "before_reread": 0,
+    "in_window": 0
+   }
+  },
+  "533": {
+   "bad": 0,
+   "lost_by_interleaving": {
+    "after_rename": 0,
+    "before_reread": 0,
+    "in_window": 0
+   }
+  },
+  "20261113": {
+   "bad": 0,
+   "lost_by_interleaving": {
+    "after_rename": 0,
+    "before_reread": 0,
+    "in_window": 0
+   }
+  }
+ },
+ "I4": {
+  "360": {
+   "bad": 0,
+   "examples": []
+  },
+  "453": {
+   "bad": 0,
+   "examples": []
+  },
+  "533": {
+   "bad": 0,
+   "examples": []
+  },
+  "20261113": {
+   "bad": 0,
+   "examples": []
+  }
+ },
+ "checks": {
+  "I1_I2_I5_agrees_with_full_import": true,
+  "I3_window_append_survives": true,
+  "I4_refs": true
+ },
+ "on": "2026-11-13",
+ "plants": [],
+ "seeds": [
+  360,
+  453,
+  533,
+  20261113
+ ],
+ "verdict": "GREEN - 3 of 3"
+}

@@ -134,6 +134,9 @@ def main(argv=None, repo: str = None) -> int:
     ap.add_argument("--untrack-file", help="a file listing --untrack paths, one per line")
     ap.add_argument("--allow-revert", action="append", default=[],
                     help="SHA: a commit whose lines this commit deliberately drops")
+    ap.add_argument("--allow-import-break", action="append", default=[],
+                    help="PATH: a module this commit knowingly leaves failing to "
+                    "import in the landed tree (CL-533); recorded in the message")
     ap.add_argument("--repo", help="commit another repository (the vault) "
                     "through this route")
     ap.add_argument("paths", nargs="*")
@@ -210,6 +213,20 @@ def main(argv=None, repo: str = None) -> int:
         p.reasons.extend(FO.class_order_reasons(texts, head_bm))
     if CG.census_relevant(texts):
         p.reasons.extend(CG.census_regressions(repo, p.expected, texts))
+    if estate and not p.reasons:
+        # F21 / CL-533: the route proved the BYTES; this asks whether the tree
+        # they land in still IMPORTS the modules the commit touches. Skipped
+        # when the commit is already refused, and never a refusal when the
+        # check itself cannot run.
+        from adaptive_apex.governance import landed_imports as LI
+        try:
+            rd = LI.check(repo, p.expected, {pp.path: (pp.mode, pp.blob) for pp in p.paths})
+        except Exception as exc:                      # git or the export failed
+            rd = LI.Reading(LI.UNMEASURED, note=f"the import check could not run "
+                            f"({type(exc).__name__}: {str(exc)[:120]}); nothing refused")
+        for ln in LI.describe(rd):
+            print(ln)
+        p.reasons.extend(LI.reasons(rd, a.allow_import_break))
     if a.dry_run:
         # pinned whatever else this dry run reports: the pin is what was
         # REVIEWED, so a revert can be read here and named at the commit
@@ -225,6 +242,9 @@ def main(argv=None, repo: str = None) -> int:
     if a.allow_revert:
         message = (message.rstrip("\n") + "\n\nAcknowledged revert(s), named with "
                    "--allow-revert: " + ", ".join(a.allow_revert) + "\n")
+    if a.allow_import_break:
+        message = (message.rstrip("\n") + "\n\nAcknowledged import break(s), named with "
+                   "--allow-import-break: " + ", ".join(a.allow_import_break) + "\n")
     try:
         new = SC.land(repo, p, message, session=a.session)
     except SC.Refused as exc:

@@ -1,0 +1,104 @@
+{
+ "I1_I2_I5": {
+  "360": {
+   "bad": 2,
+   "examples": [
+    "signature: refused=False oracle newly failing=['adaptive_apex/m1.py', 'adaptive_apex/m2.py', 'adaptive_apex/m4.py', 'adaptive_apex/m5.py', 'tools/gen.py']",
+    "signature: refused=False oracle newly failing=['adaptive_apex/m0.py', 'adaptive_apex/m1.py', 'adaptive_apex/m2.py', 'adaptive_apex/m3.py', 'tools/gen.py']"
+   ],
+   "kinds": {
+    "both_halves": 5,
+    "healthy": 3,
+    "inherited": 1,
+    "keyword": 1,
+    "signature": 2
+   },
+   "worlds": 12
+  },
+  "453": {
+   "bad": 2,
+   "examples": [
+    "signature: refused=False oracle newly failing=['adaptive_apex/m1.py', 'adaptive_apex/m2.py', 'adaptive_apex/m4.py', 'tools/gen.py']",
+    "signature: refused=False oracle newly failing=['adaptive_apex/m1.py', 'adaptive_apex/m2.py', 'adaptive_apex/m3.py', 'adaptive_apex/m4.py', 'tools/gen.py']"
+   ],
+   "kinds": {
+    "healthy": 1,
+    "inherited": 4,
+    "keyword": 3,
+    "signature": 2,
+    "syntax": 2
+   },
+   "worlds": 12
+  },
+  "533": {
+   "bad": 2,
+   "examples": [
+    "signature: refused=False oracle newly failing=['adaptive_apex/m0.py', 'adaptive_apex/m1.py', 'adaptive_apex/m2.py', 'adaptive_apex/m3.py', 'adaptive_apex/m4.py', 'adaptive_apex/m5.py', 'tools/gen.py']",
+    "signature: refused=False oracle newly failing=['adaptive_apex/m0.py', 'adaptive_apex/m1.py', 'adaptive_apex/m2.py', 'adaptive_apex/m3.py', 'adaptive_apex/m4.py', 'adaptive_apex/m5.py', 'tools/gen.py']"
+   ],
+   "kinds": {
+    "both_halves": 2,
+    "healthy": 4,
+    "inherited": 1,
+    "keyword": 3,
+    "signature": 2
+   },
+   "worlds": 12
+  }
+ },
+ "I3": {
+  "360": {
+   "bad": 0,
+   "lost_by_interleaving": {
+    "after_rename": 0,
+    "before_reread": 0,
+    "in_window": 0
+   }
+  },
+  "453": {
+   "bad": 0,
+   "lost_by_interleaving": {
+    "after_rename": 0,
+    "before_reread": 0,
+    "in_window": 0
+   }
+  },
+  "533": {
+   "bad": 0,
+   "lost_by_interleaving": {
+    "after_rename": 0,
+    "before_reread": 0,
+    "in_window": 0
+   }
+  }
+ },
+ "I4": {
+  "360": {
+   "bad": 0,
+   "examples": []
+  },
+  "453": {
+   "bad": 0,
+   "examples": []
+  },
+  "533": {
+   "bad": 0,
+   "examples": []
+  }
+ },
+ "checks": {
+  "I1_I2_I5_agrees_with_full_import": false,
+  "I3_window_append_survives": true,
+  "I4_refs": true
+ },
+ "on": "2026-11-13",
+ "plants": [
+  "landed-only"
+ ],
+ "seeds": [
+  360,
+  453,
+  533
+ ],
+ "verdict": "RED - 2 of 3; FAILED ['I1_I2_I5_agrees_with_full_import']"
+}

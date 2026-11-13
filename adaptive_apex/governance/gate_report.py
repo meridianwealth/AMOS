@@ -1699,6 +1699,9 @@ NON_RECORD_SITES = {
             "a file inside the gate's own throwaway git repository (tempfile.mkdtemp, removed per world); the gate's record goes through gate_report.write_record",
     },
     'adaptive_apex/governance/commit_guard.py': {
+        # F21 / CL-453 (2026-11-13, A5): the appenders' own lock sidecar, opened to be LOCKED, never written
+        'with open(full + ".lock", "a+b") as lk:':
+            "the `<path>.lock` sidecar the ledger's appenders already open the same way (locked_append.append_line); opened in append mode only so it exists to be OS-locked, and nothing is written to it; never a record under artifacts/",
         'json.dump(rec, fh, indent=1)':
             "a merge input in its own tempfile.mkdtemp, the sync's temp file beside the working-tree file it replaces (durable_replace), or a pin / unsynced record under the repository's git directory; never a record under artifacts/",
         'json.dump({"session": session, "head": expected, "paths": entries}, fh,':

@@ -103,6 +103,11 @@ None of the three touches money, a venue order, the universe or compliance, make
     - **Newly failing modules: 0 in 80.** No module in any target set failed even at its commit. The four HEAD failures of the full import lie outside every target set.
     - The window does not reach 0cd79a38, whose positive was measured separately above. The replay therefore measures cost and the false-refusal rate (0 of 80). It does not measure recall: one real positive is on record, and it is caught.
 
+- **CL-533, the shipped function on the incident** (`landed_imports.check`, 2026-11-13, each commit replayed as a landing over its parent):
+  - 0cd79a38: REFUSED, 8 modules, 7.1 s. It names `tools/fold_clusters.py` and its importer `scripts/mc_cluster_status.py`, both with `TypeError: Cluster.__init__() got an unexpected keyword argument 'founded_on'`.
+  - 4481ef4f (the repair): CLEAN, 7 modules, 6.8 s. One module that also fails at its parent is printed as inherited and not refused.
+  - This build's own landing: CLEAN, 12 modules, 3.8 s. The textual pre-filter of §11 took the cost from about 8 s to about 4 s.
+
 ## 10. Simulation
 
 Pre-registered before the gate's first run. Bounds chosen a priori:
@@ -120,6 +125,15 @@ Invariants:
 
 Run on fixed seeds and a fresh seed.
 
+**Results, 2026-11-13** (`scripts/mc_f21_ninth_fold.py`):
+
+- **Healthy, fixed seeds 360, 453, 533 and fresh seed 20261113:** GREEN, 3 of 3 checks. 30 worlds a seed for the import arm; 12 merge-forwards a seed for the lock arm, with 0 lost at every interleaving.
+- **Plant `--plant-no-hint`:** RED on I4 only. The blob-shared prefix does not resolve, and the commit pair reads ABSENT.
+- **Plant `--plant-no-lock`:** RED on I3 only. The in-window append is lost 4 of 4 on every seed; the before-re-read and after-rename interleavings lose nothing, as RACED and ordinary appending predict.
+- **Plant `--plant-landed-only`:** RED on I1/I5 only. A signature change with unlanded importers is not refused, while the full-import oracle finds them.
+- **Scenarios the research covers that the gate checks:** a generator's output against an old definition (Uber's and Crystal's combined-state break), a definition change against unlanded importers, a syntax error, an inherited failure, both halves landed together, a lost update under an advisory lock, and both collision kinds git's abbreviation growth produces.
+- **Not covered:** a failure only when a function is called; a deleted module's importers (stated in the module); a writer that takes no lock at all.
+
 ## 11. Break-test before adopting
 
 - **Reused holdout, hindsight labels, small N per cell, uncounted trials:** none applies, because nothing statistical is judged. The replay's 150 commits are a recall measure of one check, and are reported as such.
@@ -133,10 +147,16 @@ Run on fixed seeds and a fresh seed.
   - **Cost.** The first design's reverse-importer graph parsed every library file, which is about 5.4 s of an 8 s check.
     - Fix: pre-filter by a textual match on the landed module's dotted name or file stem before the AST pass. Only a file whose text names a landed module can have an import-time edge to it.
     - The build measures the new cost and keeps the AST pass as the decider.
+  - **The export failed on small trees.** The gate's first run died with `git archive ... exited 141`: `tarfile` stops at the end-of-archive marker while git is still writing padding, and closing the pipe kills git. The 17 unit tests had passed, because the race needs a tree of a few files and unlucky timing. Fix: the pipe is drained before it is closed. Found by running the gate, not by reading the code.
+  - **A Windows text pipe changed a planted blob's id.** `hash-object --stdin` fed through a text-mode pipe writes CRLF, so the planted blob no longer shared its commit's prefix. The helpers now send bytes.
   - **I5 cannot be measured on history.** The 150-commit window holds no positive. I5 becomes a gate arm on planted definition changes instead, and it is stated as such, not claimed as a recall measurement.
 
 ## 12. Plant first
 
-PLANTS
+`tests/test_f21_ninth_fold.py`, 17 tests. The two collisions were found offline by pure hashing (`cl360 plant commit 10721` and `cl360 plant commit 11463` share `21a6f40`; the blob `cl360 blob 287769890` shares `22afc45` with the commit `cl360 plant target`, after 287,769,890 tries).
 
-**Agreement:** AGREEMENT
+- **CL-360.** Plant: `test_cl360_a_prefix_shared_with_a_blob_still_resolves_to_its_commit`, which also asserts inside the test that the pre-fix lookup (`git show <prefix>`) fails on that repository. Twin: `test_cl360_twin_an_unshared_prefix_resolves_as_before`.
+- **CL-453.** Plant: `test_cl453_an_append_in_the_merge_forward_window_survives`. Its construction was run on the pre-fix code in §9 and lost the line. Twin: `test_cl453_twin_no_append_merges_exactly_as_before`.
+- **CL-533.** Plant: `test_cl533_a_generated_keyword_the_landed_tree_cannot_take_is_refused`. Pre-fix, no code on the route imported anything, and the real incident commit landed. Twin: `test_cl533_twin_the_same_landing_carrying_both_halves_is_clean`.
+
+**Agreement:** the three legs agree on all three rows. Research says a combined tree must be checked before it lands, an advisory lock binds only writers that take it, and a short id is a prefix that ages. Our stores show each fault live: the 0cd79a38 span, the lost append in a temp repository, and git's own 7-to-8 growth. The simulation holds I1 to I5 on four seeds, and each plant breaks exactly its own invariant. Where they DISAGREE: the vault row for CL-360 named a comparison in the module that the code never made (a stale row, §8), and the replay could not measure recall on history because the window holds no positive (§11), so I5 rests on planted worlds and one real incident.

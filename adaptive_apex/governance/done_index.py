@@ -154,6 +154,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
+from . import git_env
 from .citation_check import resolve_code_path
 from .id_registry import DEFAULT_VAULT, build_index
 
@@ -336,6 +337,51 @@ def _blamed_commits(rel: str, rev: str) -> frozenset:
 def _survives(commit: str, rel: str, rev: str) -> bool:
     full = _git("rev-parse", "--verify", "--quiet", f"{commit}^{{commit}}")
     return bool(full) and full in _blamed_commits(rel, rev)
+
+
+#: **F21 / CL-360 (2026-11-13): A CITED SHORT HASH IS A PREFIX WITH A SHELF
+#: LIFE.** Git sizes its abbreviation to the object count (`core.abbrev`
+#: auto), so a 7-character citation unique when written can later match a
+#: second object. The named-commit path ran `git show <prefix>` with no type
+#: hint, which git refuses when ANY object (a blob, a tree) shares the prefix,
+#: and the refusal read as "names nothing", silently. A citation is now
+#: resolved ONCE, among COMMITS only (`^{commit}`), to its full id; one that
+#: two commits share reads AMBIGUOUS and the verdict says so; one this
+#: repository never held (the register cites vault commits) reads ABSENT and
+#: is skipped as before. research/R-F21-governance-tooling-ninth.md.
+REF_RESOLVED, REF_AMBIGUOUS, REF_ABSENT = "RESOLVED", "AMBIGUOUS", "ABSENT"
+_REF_CACHE: dict = {}
+
+
+def resolve_ref(ref: str, repo=None) -> tuple:
+    """(state, full commit id or None, candidate commit ids)."""
+    root = str(repo) if repo is not None else str(REPO_ROOT)
+    key = (root, ref)
+    if key in _REF_CACHE:
+        return _REF_CACHE[key]
+
+    def g(*args):
+        try:
+            return subprocess.run(["git", "-C", root, *args], text=True, encoding="utf-8",
+                                  errors="replace", capture_output=True, timeout=30,
+                                  env=git_env.scrubbed()).stdout.strip()
+        except Exception:                                      # pragma: no cover
+            return ""
+    full = g("rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}")
+    if full:
+        out = (REF_RESOLVED, full, (full,))
+    else:
+        cands = tuple(sorted(
+            oid for oid in g("rev-parse", f"--disambiguate={ref}").split()
+            if g("cat-file", "-t", oid) == "commit"))
+        if len(cands) >= 2:
+            out = (REF_AMBIGUOUS, None, cands)
+        elif len(cands) == 1:                                  # pragma: no cover
+            out = (REF_RESOLVED, cands[0], cands)
+        else:
+            out = (REF_ABSENT, None, ())
+    _REF_CACHE[key] = out
+    return out
 
 
 #: Path resolution is `citation_check.resolve_code_path`, not a second copy.
@@ -537,6 +583,7 @@ def _clear_caches() -> None:
     _BLAME_CACHE.clear()
     _TREE_CACHE.clear()
     _SUBJECT_CACHE.clear()
+    _REF_CACHE.clear()
 
 
 def _dirty() -> set:
@@ -570,6 +617,10 @@ def _commit_touches(commit: str, files: tuple,
                     rev: str = "HEAD") -> Optional[str]:
     """A named file the named commit touched AND still has a line in at
     `rev` (F21 / CL-101: a named commit that was reverted names nothing)."""
+    state, full, _cands = resolve_ref(commit)
+    if state != REF_RESOLVED:
+        return None
+    commit = full                       # CL-360: the id, never the prefix
     names = _git("show", "--name-only", "--format=", commit)
     if not names:
         return None
@@ -599,7 +650,15 @@ def verify_item(issuance, ledger: str, rev: str = "HEAD") -> DoneVerdict:
     row = " ".join(issuance.cells) if issuance.cells else issuance.text
     declared = declared_state(status)
 
+    # CL-360: a citation two commits share is NAMED, never read as silence.
+    ambiguous = [c for c in dict.fromkeys(COMMIT_REF.findall(row))
+                 if resolve_ref(c)[0] == REF_AMBIGUOUS]
+
     def verdict(state, claimed_on, addenda, files, commit, why, basis=""):
+        if ambiguous and basis != BASIS_NAMED:
+            why += (f". The row cites {', '.join(ambiguous)}, which is AMBIGUOUS: "
+                    f"more than one commit in this repository begins with it, "
+                    f"so it names none — cite more characters (CL-360)")
         return DoneVerdict(issuance.qualified, state, claimed_on, addenda,
                            files, commit, why, issuance.register,
                            issuance.line, declared=declared, basis=basis)

@@ -1,0 +1,95 @@
+{
+ "I1_I2_I5": {
+  "360": {
+   "bad": 0,
+   "examples": [],
+   "kinds": {
+    "both_halves": 5,
+    "healthy": 3,
+    "inherited": 1,
+    "keyword": 1,
+    "signature": 2
+   },
+   "worlds": 12
+  },
+  "453": {
+   "bad": 0,
+   "examples": [],
+   "kinds": {
+    "healthy": 1,
+    "inherited": 4,
+    "keyword": 3,
+    "signature": 2,
+    "syntax": 2
+   },
+   "worlds": 12
+  },
+  "533": {
+   "bad": 0,
+   "examples": [],
+   "kinds": {
+    "both_halves": 2,
+    "healthy": 4,
+    "inherited": 1,
+    "keyword": 3,
+    "signature": 2
+   },
+   "worlds": 12
+  }
+ },
+ "I3": {
+  "360": {
+   "bad": 4,
+   "lost_by_interleaving": {
+    "after_rename": 0,
+    "before_reread": 0,
+    "in_window": 4
+   }
+  },
+  "453": {
+   "bad": 4,
+   "lost_by_interleaving": {
+    "after_rename": 0,
+    "before_reread": 0,
+    "in_window": 4
+   }
+  },
+  "533": {
+   "bad": 4,
+   "lost_by_interleaving": {
+    "after_rename": 0,
+    "before_reread": 0,
+    "in_window": 4
+   }
+  }
+ },
+ "I4": {
+  "360": {
+   "bad": 0,
+   "examples": []
+  },
+  "453": {
+   "bad": 0,
+   "examples": []
+  },
+  "533": {
+   "bad": 0,
+   "examples": []
+  }
+ },
+ "checks": {
+  "I1_I2_I5_agrees_with_full_import": true,
+  "I3_window_append_survives": false,
+  "I4_refs": true
+ },
+ "on": "2026-11-13",
+ "plants": [
+  "no-lock"
+ ],
+ "seeds": [
+  360,
+  453,
+  533
+ ],
+ "verdict": "RED - 2 of 3; FAILED ['I3_window_append_survives']"
+}

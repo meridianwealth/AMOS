@@ -54,6 +54,7 @@ own diff is what a committer reads.
 from __future__ import annotations
 
 import collections
+import contextlib
 import difflib
 import hashlib
 import json
@@ -61,6 +62,7 @@ import os
 import re
 import subprocess
 import tempfile
+import time
 import types
 from dataclasses import asdict, dataclass
 from typing import Dict, Iterable, List, Optional, Tuple
@@ -214,7 +216,7 @@ def revert_evidence(repo: str, head: str, path: str, head_txt: Optional[str],
 @dataclass(frozen=True)
 class SyncResult:
     path: str
-    state: str     # CURRENT | MERGED | CONFLICT | UNVERIFIED | RACED | ABSENT | UNREADABLE
+    state: str     # CURRENT | MERGED | CONFLICT | UNVERIFIED | RACED | ABSENT | UNREADABLE | LOCKED
     detail: str = ""
 
 
@@ -227,8 +229,47 @@ def _added(base: List[str], side: List[str]) -> collections.Counter:
     return c
 
 
+#: F21 / CL-453 (2026-11-13): the files whose appenders ALWAYS take the
+#: `<path>.lock` sidecar (`locked_append.append_line`, the ledger's block and
+#: note writers). Any other file is locked only when its sidecar already
+#: exists, so a merge-forward leaves no lock file beside an ordinary source.
+ALWAYS_LOCKED = ("MILESTONE_LEDGER.md",)
+#: The ledger appenders' own bound (chosen a priori, research note §10).
+SYNC_LOCK_TIMEOUT_S = 60.0
+
+
+class _NoLock(Exception):
+    pass
+
+
+@contextlib.contextmanager
+def sidecar_lock(full: str, timeout: float = SYNC_LOCK_TIMEOUT_S, poll: float = 0.002):
+    """The appenders' own OS lock on `<full>.lock`, held for the block.
+    Raises `_NoLock` when it is not had in `timeout`; never proceeds unlocked."""
+    from adaptive_apex.governance.locked_append import _lock, _unlock
+    deadline = time.monotonic() + timeout
+    with open(full + ".lock", "a+b") as lk:
+        while True:
+            try:
+                _lock(lk)
+                break
+            except OSError:
+                if time.monotonic() > deadline:
+                    raise _NoLock(full)
+                time.sleep(poll)
+        try:
+            yield
+        finally:
+            _unlock(lk)
+
+
+def _wants_lock(full: str) -> bool:
+    return os.path.basename(full) in ALWAYS_LOCKED or os.path.isfile(full + ".lock")
+
+
 def sync_worktree(repo: str, path: str, base_txt: Optional[str],
-                  committed_txt: str) -> SyncResult:
+                  committed_txt: str, *,
+                  lock_timeout: float = SYNC_LOCK_TIMEOUT_S) -> SyncResult:
     """Merge a landed blob commit (`base_txt` -> `committed_txt`) into the
     working-tree file, keeping whatever the file holds that the commit did
     not touch (another session's uncommitted lines). `git merge-file`'s exit
@@ -295,15 +336,25 @@ def sync_worktree(repo: str, path: str, base_txt: Optional[str],
             return SyncResult(path, "UNVERIFIED",
                               f"the clean merge drops a line {name} added, e.g. "
                               f"{short[0][:60]!r}; left as it was")
-    with open(full, "rb") as fh:
-        if fh.read() != before:
-            return SyncResult(path, "RACED", "the file changed during the merge; "
-                              "left as the other writer made it")
-    out = merged.replace("\n", "\r\n") if crlf else merged
-    fd, tmpf = tempfile.mkstemp(prefix=".sync_", dir=os.path.dirname(full) or ".")
-    with os.fdopen(fd, "wb") as fh:
-        fh.write(out.encode("utf-8"))
-    DR.replace(tmpf, full)
+    # CL-453: the final compare, the write and the rename are ONE step against
+    # the file's appenders. Before this the compare held no lock, so a line
+    # appended under `<path>.lock` between it and the rename was replaced away
+    # while the result read MERGED (measured: research note §9).
+    try:
+        with (sidecar_lock(full, lock_timeout) if _wants_lock(full)
+              else contextlib.nullcontext()):
+            with open(full, "rb") as fh:
+                if fh.read() != before:
+                    return SyncResult(path, "RACED", "the file changed during the merge; "
+                                      "left as the other writer made it")
+            out = merged.replace("\n", "\r\n") if crlf else merged
+            fd, tmpf = tempfile.mkstemp(prefix=".sync_", dir=os.path.dirname(full) or ".")
+            with os.fdopen(fd, "wb") as fh:
+                fh.write(out.encode("utf-8"))
+            DR.replace(tmpf, full)
+    except _NoLock:
+        return SyncResult(path, "LOCKED", f"the append lock on {path} was not had in "
+                          f"{lock_timeout:g} s; left as it was, nothing written unlocked")
     return SyncResult(path, how)
 
 
