@@ -1206,8 +1206,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "4f1fa801c03dd3102e954a840ba7d59c332ba8a7"~~   # its pin, struck 2026-11-13 by the F166 / CL-387, CL-389 fold below
 #: ~~UNFOLDED_CL_BASELINE = 66   # 2026-11-13 by the F166 / CL-387, CL-389 fold (A7, ledger addendum 1215; left since the pin 4f1fa80: CL-387, CL-389; arrived: none) MEASURED with tools/ratchet_pin.py at vault 4f1fa80~~   # struck 2026-11-13 by the F137 / CL-537 fold below
 #: ~~UNFOLDED_CL_VAULT = "4f1fa801c03dd3102e954a840ba7d59c332ba8a7"~~   # its pin, struck 2026-11-13 by the F137 / CL-537 fold below
-UNFOLDED_CL_BASELINE = 65   # 2026-11-13 by the F137 / CL-537 fold (A3, ledger addendum 1216; left since the pin 4f1fa80: CL-537; arrived: none) MEASURED with tools/ratchet_pin.py at vault 8f8c706
-UNFOLDED_CL_VAULT = "8f8c706091b0fb191a33b9c373633bee2fe656c1"
+#: ~~UNFOLDED_CL_BASELINE = 65   # 2026-11-13 by the F137 / CL-537 fold (A3, ledger addendum 1216; left since the pin 4f1fa80: CL-537; arrived: none) MEASURED with tools/ratchet_pin.py at vault 8f8c706~~   # struck 2026-11-13 by the F170 / CL-687 fold below
+#: ~~UNFOLDED_CL_VAULT = "8f8c706091b0fb191a33b9c373633bee2fe656c1"~~   # its pin, struck 2026-11-13 by the F170 / CL-687 fold below
+UNFOLDED_CL_BASELINE = 64   # 2026-11-13 by the F170 / CL-687 fold (A8, ledger addendum 1217; left since the pin 8f8c706: CL-687; arrived: none) MEASURED with tools/ratchet_pin.py at vault 899a744
+UNFOLDED_CL_VAULT = "899a74462226b6922457f09562848139785ec539"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1755,6 +1757,7 @@ FOLDED_CL_IDS = frozenset({
     "389",    # FOLDED_DONE - the sandbox moves station 1's park store and drops its cached context (F166, addendum 1215, 732d4ed7)
     "682",    # FOLDED_DONE - a hand's committed research notes carried on the record, read at release and withdraw (F167, addendum 1213)
     "537",    # FOLDED_DONE - release estates owned, removed when their run ends, swept when the owner is dead (F137, addendum 1216)
+    "687",    # FOLDED_DONE - a shadow promotion is applied at the next allocating tick, read from the ledger (F170, addendum 1217)
     "277",    # FOLDED_DONE - an IBKR fill's commission read in the price's unit, or withheld with its reason (F79)
     "713",    # FOLDED_DONE - venue telemetry's fee in bps computed in one unit, or None (F79)
     "247",    # FOLDED_DONE - the coverage map carries a ruled vocabulary exclusion and re-asks when its premise fails (F76, addendum 1205)

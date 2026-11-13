@@ -2558,6 +2558,7 @@ CL_DISPOSITION: dict = {
     "389": FOLDED_DONE,
     "682": FOLDED_DONE,   # F167: a hand's committed research notes carried on the record; release/withdraw read them (addendum 1213)
     "537": FOLDED_DONE,   # F137: release estates owned, removed when their run ends, swept when the owner is dead (1a2f26db, addendum 1216; vault 8f8c706)
+    "687": FOLDED_DONE,   # F170: a shadow promotion is applied at the next allocating tick, read from the ledger (7b5b0979, addendum 1217; vault 899a744)
     # F79 (2026-11-13, A5): CL-713 venue telemetry's fee in bps in one unit, or None where the
     # unit is not established (d682950f; vault d98f5a8)
     "713": FOLDED_DONE,
