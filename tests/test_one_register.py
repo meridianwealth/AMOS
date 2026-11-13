@@ -1150,8 +1150,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "fd30564d48922f28c3d27adc19469a1a03e2ae62"~~   # its pin, struck 2026-11-13 by the F164 / CL-679 fold below
 #: ~~UNFOLDED_CL_BASELINE = 80   # 2026-11-13 by the F164 / CL-679 fold (A7, ledger addendum 1181; CL-679 left since the pin fd30564; arrived: CL-690, CL-691) MEASURED with tools/ratchet_pin.py at vault 4dcaf51~~   # struck 2026-11-13 by the F114 / CL-399 + CL-688 fold below
 #: ~~UNFOLDED_CL_VAULT = "4dcaf51086d261617c1a9d6ea5f229e89b49d334"~~   # its pin, struck 2026-11-13 by the F114 / CL-399 + CL-688 fold below
-UNFOLDED_CL_BASELINE = 84   # 2026-11-13 by the F114 / CL-399 + CL-688 fold (A9, ledger addendum 1183; CL-399 and CL-688 left since the pin 4dcaf51; arrived: CL-692, CL-693, CL-694, CL-695, CL-696, CL-697) MEASURED with tools/ratchet_pin.py at vault f45acc3
-UNFOLDED_CL_VAULT = "f45acc370e785775f6c60020e253ab303dc97f42"
+#: ~~UNFOLDED_CL_BASELINE = 84   # 2026-11-13 by the F114 / CL-399 + CL-688 fold (A9, ledger addendum 1183; CL-399 and CL-688 left since the pin 4dcaf51; arrived: CL-692, CL-693, CL-694, CL-695, CL-696, CL-697) MEASURED with tools/ratchet_pin.py at vault f45acc3~~   # struck 2026-11-13 by the F21 / CL-360 + CL-453 + CL-533 fold below
+#: ~~UNFOLDED_CL_VAULT = "f45acc370e785775f6c60020e253ab303dc97f42"~~   # its pin, struck 2026-11-13 by the F21 fold below
+UNFOLDED_CL_BASELINE = 85   # 2026-11-13 by the F21 / CL-360 + CL-453 + CL-533 fold (A5, ledger addendum 1184; CL-360, CL-453 and CL-533 left since the pin f45acc3; arrived: CL-698, CL-699, CL-700, CL-701) MEASURED with tools/ratchet_pin.py at vault 02e6d7b
+UNFOLDED_CL_VAULT = "02e6d7b38276c5038d59583d14b0c6660fb16d24"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1793,6 +1795,9 @@ FOLDED_CL_IDS = frozenset({
     "51",     # L80 CR-ENSEMBLE-STATION - the creation judge judges the station, merge at 0.95 on the development span (F12, addendum 843)
     "326",    # L80 CR-ENSEMBLE-STATION - one averaged position, c/2 x |change in p-bar| (F12, addendum 843)
     "348",    # L81 CR-FORWARD-AVERAGED-TRADING - the forward stage trades the averaged position (F102, addendum 848)
+    "360",    # FOLDED_DONE (no register row) - a cited short hash is resolved among commits and an ambiguous one named (F21, addendum 1184)
+    "453",    # FOLDED_DONE (no register row) - the merge-forward holds the appenders' lock through its rename (F21, addendum 1184)
+    "533",    # FOLDED_DONE (no register row) - the commit route imports the tree it is about to land (F21, addendum 1184)
     # F14 (prod-49, 2026-10-19, row L75 CR-VENDOR-FETCH-AND-TIME)
     "10", "16", "66", "72", "214",
     # F14 #2 (prod-49, 2026-10-19, row L77 CR-FX-ALIGNED-CANDLE)

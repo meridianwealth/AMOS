@@ -2601,6 +2601,12 @@ CL_DISPOSITION: dict = {
     # bar's close instant is one hour after its stamp
     "517": FOLDED_DONE,
     "519": FOLDED_DONE,
+    # F21 (2026-11-13, A5, addendum 1184): CL-360 a cited prefix is resolved among commits and an ambiguous one is
+    # named; CL-453 the merge-forward holds the appenders' lock through its rename; CL-533 the commit route imports
+    # the tree it lands (98286774; vault 02e6d7b)
+    "360": FOLDED_DONE,
+    "453": FOLDED_DONE,
+    "533": FOLDED_DONE,
     "554": FOLDED_DONE,   # F139: the test selector, the gate record and the durations store (prod-2f, addendum 1079)
     # F118 (2026-11-04, prod-f7, addendum 1080; prod-07's rows CL-436 to CL-450 with them): the release gate's reading, budgets,
     # slots and record, the promotion's history carry, and each stale gate's section 46.3 repair
