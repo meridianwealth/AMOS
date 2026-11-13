@@ -210,3 +210,19 @@ def test_proposal_decide_routes_the_regime_class_and_names_it(arm_record, tmp_pa
     assert rc == 2 and "REFUSED" in capsys.readouterr().out
     assert PD.main(["--class", "regime", "--record", str(path), "--list"]) == 0
     assert "KEPT" in capsys.readouterr().out
+
+
+def test_f59s_old_drifted_world_now_reads_stale_evidence_under_rule_e():
+    """DECLARED COST, not hidden (R-F87-1). F59's seam tests used seed 11 at
+    drift -0.00015 as "a world that raises". Its whole history deviates
+    (0.193), but its own last 1,008 labelled bars read 0.206, adjusted LR 2.34
+    against 3.84: partly F60's warm-up residual (stale) and partly a mild
+    current under-coverage that rule E does not raise at this length (its
+    measured power and latency cost). Those tests now take a stronger drift;
+    this pins what happened to the old world so the change stays visible."""
+    sys.path.insert(0, str(REPO / "tests"))
+    from test_f59_regime_proposals import switching
+    p = RP.probe_vol_quantile("DRIFTED", switching(11, drift_per_bar=-0.00015))
+    assert p["status"] == RP.STALE_EVIDENCE
+    assert p["coverage"]["significant"] and not p["coverage_recent"]["significant"]
+    assert p["coverage_recent"]["realised_share"] == pytest.approx(0.206349, abs=1e-6)
