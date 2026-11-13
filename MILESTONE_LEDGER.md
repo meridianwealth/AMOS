@@ -100636,9 +100636,9 @@ FILES. `adaptive_apex/governance/write_trap.py` (`_environments` new, `scan_tree
 
 **Fold.** CL_DISPOSITION "494" and "495" FOLDED_DONE, and FOLDED_CL_IDS gains both. Re-measured after syncing onto bc732042, on top of A2's F150 pin: the unfolded ratchet goes from 78 to 76 with its pin moved from vault 8455e49 to 3d629e3, MEASURED with tools/ratchet_pin.py (left since the pin: CL-494, CL-495; arrived: none).
 
-LEFTOVERS: the funnel's fixed 4 MB tail under-counts its own window as the ledger grows — `CL-709 — logged by the door into F179-FUNNEL-TAIL-WINDOW, owned by A4`
+LEFTOVERS: the funnel's fixed 4 MB tail under-counts its own window as the ledger grows — ~~`CL-709 — logged by the door into F179-FUNNEL-TAIL-WINDOW, owned by A4`~~ (corrected 2026-11-13: logged by the door into F179-FUNNEL-TAIL-WINDOW, owned by A4; the hand-off check reads only a bare tag) `CL-709`
 
-LEFTOVERS: the hold route writes its g3 prediction outside judge.g3_persisted_fields, so it is never resolved — `CL-710 — logged by the door into F180-G3-WRITER-OUTSIDE-SHAPE, owned by A4, research first since it feeds creation_feedback's sizing input`
+LEFTOVERS: the hold route writes its g3 prediction outside judge.g3_persisted_fields, so it is never resolved — ~~`CL-710 — logged by the door into F180-G3-WRITER-OUTSIDE-SHAPE, owned by A4, research first since it feeds creation_feedback's sizing input`~~ (corrected 2026-11-13: logged by the door into F180-G3-WRITER-OUTSIDE-SHAPE, owned by A4, research first since it feeds creation_feedback's sizing input; the hand-off check reads only a bare tag) `CL-710`
 
 LEFTOVERS: alerts/activity._created, reporting/crew_activity.make_parts and reporting/l_emitter._joints count hold passes among strategies passed — `LIMIT — true as worded, a hold nomination is a strategy that passed its judge and goes to intake, and none of the three claims to read the hunt`
 
