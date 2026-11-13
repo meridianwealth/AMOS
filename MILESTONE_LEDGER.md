@@ -101221,3 +101221,41 @@ LEFTOVERS: the seeded dial's instrument follows the universe the run reads, so d
 RULINGS: none asked. None needed: the loop and its statistic are unchanged, no figure or threshold moved, and the harness's verdicts are never counted.
 
 FILES. `adaptive_apex/research/loop_sandbox.py`, `scripts/counterfactual_cost_rejudge.py`, `scripts/mc_cl135_dial_seed.py` (new), `artifacts/mc_cl135_dial_seed.json` (new), `tests/test_cl135_dial_seed.py` (new), `tests/test_counterfactual_fence.py` (`worker`), `research/R-CL135-rejudge-dial-race.md` (new) (all afdd7693); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (9ac2f477, the door's lines for CL-715); `adaptive_apex/governance/registry_reader_census.py` (c39a55d3); `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (the fold's data lines); `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md`: the CL-135 Status cell and the CL-715 row (f07adee), and the cell's number struck to 1214.
+
+## Addendum 1215 — F166 CL-387 and CL-389 FIXED: a harness can drive one creation-loop stage with station 1's stores and its cached context inside its scratch; the last two live-store exemptions are deleted and the list is EMPTY (session A7, worktree wt-A7, 2026-11-13)
+
+**Asked for.** F166-LOOP-STAGES-LIVE-ROOT#2, rows CL-387 and CL-389, handed to A7 on 2026-11-13 by amos-assistant. The station 1 to 3 research was A3's (`research/R-F96-suite-writes-repo-cache.md`, mechanism M4). The build note is `research/R-F166-stage-sandbox.md`. The build is 732d4ed7.
+
+**The defect, with its file and quote (R4).** Step 5 answered, the store that records what happened.
+
+- The two exempted test files wrote `data/loop_state/bg_data_gate.json` (`scripts/loop_background.py` `prepare_instrument`: *"_dr.write_text(STATE / "bg_data_gate.json""*).
+- The tree's park store held the planted `TINY-USD.CC` row, *"10 bars < 504"*.
+
+The park write is deterministic on a fresh store. It reads *"once in six"* only because `Ledger.park` appends on a change of state. `creation_gate` builds its ledger as *"gaps.Ledger(os.path.join(root, gaps.PARK_STORE))"*, with the loop's working directory as `root`, and caches the context per (run date, root) in `_CTX` for the process. So a context built earlier in a worker decided where a later test wrote.
+
+**Reconciled against a settled ruling.** A3's M4 proposed *"a `root` parameter on the loop's stage functions"*. `adaptive_apex/research/loop_sandbox.py` carries ruling R-15: *"the leak is fixed on the harness side; the loop is not edited to accommodate its sandbox."* Production is not wrong: `scripts/daemon_manager.py` launches the loop with `cwd=ROOT`, so `"."` and `REPO` are one folder. So the fix is on the harness side, and the loop is unchanged.
+
+**What was built (R3).** `loop_sandbox.station_one_stores(scratch)`, a context manager beside I06's `redirect_loop_paths`:
+
+- it moves every relative "data/..." constant of `data_gaps` and `creation_gate` (`PARK_STORE`, `GAP_STATE`, `STATE_DIR`) into the scratch, derived from their namespaces;
+- it clears `creation_gate._CTX` on entry and on exit;
+- it restores every binding, because these modules are shared by the process.
+
+What it does that the check does not require: a store either module names later moves too; the gap-state write, which no row named, moves; and a context bound to a scratch never reaches the next caller. Config inputs never move.
+
+`tests/test_sweep_stages.py` and `tests/test_cell_cost.py` now drive their stages inside it plus `redirect_loop_paths`, from a `tmp_path_factory` scratch. Running it showed why: two `test_cell_cost` tests make their own `tmp_path/data/loop_state`.
+
+**Plants first** (`tests/test_f166_stage_sandbox.py`):
+- `test_a_stage_driven_in_the_sandbox_writes_its_park_row_and_gate_state_only_there` and `test_a_gate_context_cached_BEFORE_the_sandbox_is_not_reused_inside_it` are RED against a no-op station-one half. The write fence refused the tree's park-store lock in the first and the cached context's ledger in the second.
+- The twin `test_outside_the_sandbox_station_one_binds_exactly_what_production_binds` is GREEN before and after.
+- The base versions of the two files, run against the empty exemption list, ERROR on exactly CL-387's four tests.
+
+**Closing evidence.** Both file entries are deleted from `tests/live_store_exemptions.json`, which is now EMPTY, and the shrink-only pin in `tests/test_suite_store_guard.py` is lowered from 43 to 0. Every test-time write under `data/` or `artifacts/` is now refused, with no exception left.
+
+**Tests (focused, the CL-706 set).** The two files: 36 collected before and after, all passed, nothing written under the tree's `data/`. The focused set (own tests plus `test_select.direct`): 92 collected, 92 passed. The closure set selects all 877 files, because conftest reads the exemption list; it is the close's.
+
+RULINGS: none outstanding.
+
+FILES. `adaptive_apex/research/loop_sandbox.py` (`station_one_stores`, `STATION_ONE_MODULES`, `_data_relative`), `tests/test_f166_stage_sandbox.py` (new), `tests/test_sweep_stages.py` and `tests/test_cell_cost.py` (`_loop_unregistered`, `_stage_sandbox`), `tests/live_store_exemptions.json`, `tests/test_suite_store_guard.py` (`test_the_shipped_exemption_list_only_shrinks_and_every_entry_cites_its_fault`), `research/R-F166-stage-sandbox.md` (new), `MILESTONE_LEDGER.md` (this addendum).
+
+LEARN (drill step 23). The station-5 proposal I was handed would have re-opened R-15. Step 2 (the owner's docstring) is where it surfaced, and step 14's "a settled ruling it re-opens" is the check that would have caught it at adoption.
