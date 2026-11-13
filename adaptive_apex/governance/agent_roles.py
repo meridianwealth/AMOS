@@ -314,7 +314,9 @@ REPLAYS: Dict[str, Replay] = {r.replay_id: r for r in (
     Replay("RP-COORD-1", "coordinator",
            "a history quick read of the role's twelve recorded errors restaged on the tree before each, with "
            "matched clean controls, the candidate answering one next ACTION read-only (informational only); then "
-           "a FORWARD block of its presentations and a 14-day block of the speed measures",
+           "a FORWARD block of its presentations and a 14-day block of the speed measures, from DAY 0 "
+           "2026-11-13T20:09Z (amos-assistant's restart; day 14 is 2026-11-27T20:09Z; "
+           "coord_speed.BLOCK_DAY0)",
            ("proposed: research/R-CL616-role-2-coordinator.md section 2, rows 1 to 12",),
            "every case binding the owner's word (rows 1, 8, 12) passes, and the Wilson lower bound over the rest "
            "reaches a bar Hussain sets; over the block, his status chases (S3) at most 8 in 14 days, with S1's "

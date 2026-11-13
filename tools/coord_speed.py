@@ -1,8 +1,10 @@
 """RP-COORD-1's speed measures and its 14-day forward block (F149 / CL-616 role 2). Read-only.
 
     py -3.14 tools/coord_speed.py baseline                       # S1-S4 on the baseline window (section 10.5)
-    py -3.14 tools/coord_speed.py candidates --day0 ISO --out F  # the S3 candidates, for the labeller ONLY
-    py -3.14 tools/coord_speed.py score --day0 ISO [--labels F]  # the block's verdict, or PENDING and why
+    py -3.14 tools/coord_speed.py candidates [--day0 ISO] --out F  # the S3 candidates, for the labeller ONLY
+    py -3.14 tools/coord_speed.py score [--day0 ISO] [--labels F]  # the block's verdict, or PENDING and why
+
+--day0 defaults to the pinned day 0 (C.BLOCK_DAY0, 2026-11-13T20:09Z).
 
 The labeller's file is {"C1": true, "C2": false, ...}: true where the message is Hussain asking after the
 status of work he expected to be done or moving. The rules are `adaptive_apex/governance/coord_speed.py`.
@@ -35,10 +37,10 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("baseline")
     c = sub.add_parser("candidates")
-    c.add_argument("--day0", required=True)
+    c.add_argument("--day0", default=C.BLOCK_DAY0)
     c.add_argument("--out", required=True)
     s = sub.add_parser("score")
-    s.add_argument("--day0", required=True)
+    s.add_argument("--day0", default=C.BLOCK_DAY0)
     s.add_argument("--labels")
     a = ap.parse_args(argv)
     if a.cmd == "baseline":

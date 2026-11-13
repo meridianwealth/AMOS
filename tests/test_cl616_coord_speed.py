@@ -123,3 +123,9 @@ def test_the_baseline_window_is_the_one_that_produced_the_ruled_figures():
     assert (C.BASELINE_START, C.BASELINE_END) == ("2026-10-15T00:00:00Z", "2026-11-13T11:07:00Z")
     E = [ev("2026-11-13T11:06:21Z", "reply"), ev("2026-11-13T11:08:00Z", "reply")]
     assert len([e for e in C.baseline_window(E) if e.dir == "reply"]) == 1
+
+
+def test_day_0_is_pinned_to_the_coordinators_restart_and_the_registry_names_it():
+    from adaptive_apex.governance import agent_roles as AR
+    assert C.BLOCK_DAY0 == "2026-11-13T20:09:00Z"
+    assert "2026-11-13T20:09Z" in AR.REPLAYS["RP-COORD-1"].what

@@ -39,6 +39,10 @@ from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 # ------------------------------------------------------------------- the ruled and pre-registered figures
 BLOCK_DAYS = 14                 # section 10.5, ruled (a8038cde)
+#: DAY 0, the day the duties start: amos-assistant's restart, sent by it ("ROLE 2 DAY 0 = 2026-11-13T20:09Z",
+#: 2026-11-13) and checked against its new transcript's first event, 2026-11-13T20:09:07Z. Day 14 is
+#: 2026-11-27T20:09Z.
+BLOCK_DAY0 = "2026-11-13T20:09:00Z"
 S3_PASS_MAX = 8                 # "at most 8", ruled
 BASELINE = {                    # section 10.5's table, derived from data (2026-10-15 to 2026-11-12)
     "S1_median_min": 14.0,
