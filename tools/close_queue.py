@@ -431,6 +431,15 @@ def _is_ancestor(a: str, b: str) -> bool:
                           capture_output=True).returncode == 0
 
 
+def _submit_context(session):
+    """CL-692: the submitting session's context window, or None (his own terminal, or unreadable)."""
+    try:
+        from adaptive_apex.governance import clear_rule as CR
+        return CR.observed_context(session)
+    except Exception:                                   # noqa: BLE001 - a submit never fails on this
+        return None
+
+
 def cmd_submit(a) -> int:
     from adaptive_apex.governance import assignments as AS
     # F119 / CL-643 (Hussain via amos-assistant, 2026-11-11): a close is submitted under
@@ -462,6 +471,12 @@ def cmd_submit(a) -> int:
     except CQ.QueueRefused as e:
         print(f"REFUSED: {e}")
         return 1
+    ctx = _submit_context(a.session)                    # CL-692: the context window that now wants a clear
+    if ctx:
+        try:
+            CQ.write(live / CQ.RECORD_REL, {"event": "context", "id": row["id"], "context": ctx, "t": _now()})
+        except Exception:                               # noqa: BLE001 - a submit never fails on this
+            pass
     ensure_runner(live)
     print(f"QUEUED {row['id']}: {a.cluster} at {(a.at or head)[:10]}. This session may clear its context. "
           "amos-assistant reads the result from `tools/close_queue.py report`.")

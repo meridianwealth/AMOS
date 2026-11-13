@@ -187,7 +187,36 @@ def _convention(c):
             "Yours: rule on this one setting, adopt or decline. It keeps paging until you answer.")
 
 
+def _clear_submit(c):
+    return (f"{c.source_id} has finished its cluster and submitted it for its close: {c.lines[0]}.",
+            "That session holds its whole last build in its context. One cluster per context window is your "
+            "rule, so it waits for a clear before it starts the next.",
+            "Yours: /clear that session, then type /build-method. This goes away once it is cleared.")
+
+
+def _clear_refused(c):
+    return (f"A session was stopped from starting a second build without a clear, and no one has passed it on: "
+            f"{c.lines[0]}.",
+            "That session is waiting. Nothing it built is lost.",
+            "Yours: /clear that session, then type /build-method. The assistant session passes these on; this "
+            "page means it has not.")
+
+
+def _clear_switch(c):
+    return (f"A change to the clear switch was found that no ruling of yours authorises: {c.lines[0]}.",
+            f"It was ignored. {c.lines[1] if len(c.lines) > 1 else ''}".strip(),
+            "Yours: nothing, unless you meant to change the switch; then rule it to the assistant session.")
+
+
+def _clear_recorded(c):
+    return (f"With the clear switch OFF, a session started a second build in one context window: {c.lines[0]}.",
+            "Nothing was stopped, as you set it.",
+            "Yours: nothing. This is the list you asked for while the switch is OFF.")
+
+
 WORDED: Dict[str, Callable] = {
+    "clear_submit:": _clear_submit, "clear_refused:": _clear_refused, "clear_switch:": _clear_switch,
+    "clear_recorded:": _clear_recorded,
     "kill_switch_unreadable:": _kill_unreadable, "kill_switch:": _kill, "stuck_entry:": _stuck,
     "daemon:": _daemon, "WO-": _order, "tester_station:": _station, "input:": _input, "t2:": _t2,
     "cost:REGISTER:": _register, "cost:": _cost, "fidelity:": _fidelity, "stale:": _stale,

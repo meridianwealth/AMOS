@@ -834,6 +834,72 @@ def disk_space(root: str, *, now: float) -> Tuple[List[Candidate], List[str]]:
     return out, diags
 
 
+#: F172 / CL-692: how old a submit is before it is told to Hussain, so a burst of submits lands in one pass of the
+#: notifier. Chosen a priori (R1): two notifier polls; it delays a phone message by two minutes and decides nothing.
+SETTLE_S = 120
+
+
+def clear_rule(root: str, *, now: float, registry=None) -> Tuple[List[Candidate], List[str]]:
+    """F172 / CL-692 (RULED 2026-11-13, `research/R-CLEAR-PER-CLUSTER.md`):
+      * P1 `clear_submit:<job>`: a session submitted its close and is waiting for Hussain's /clear. Told from here,
+        not by waking the assistant (decision 3); held while the submitting session's live registry entry still
+        carries the context the submit recorded, so it resolves once the session is cleared or gone.
+      * P1 `clear_refused:<id>`: a second build refused in one context window, unacked by the assistant after
+        `CLOSE_UNRELAYED_PAGE_S` (the backstop to the assistant's relay, decision 1).
+      * P1 `clear_switch:<n>`: a row of the switch record that does not count (no authorising ruling, or torn).
+      * P2 `clear_recorded:<id>`: with the switch OFF, a second build recorded and not refused (the digest).
+    `registry` is `session_identity.read_registry`'s entries with liveness, for tests."""
+    from adaptive_apex.governance import clear_rule as CR
+    from adaptive_apex.governance import close_queue as CQ
+    out: List[Candidate] = []
+    diags: List[str] = []
+    ref_path = os.path.join(root, CR.REFUSALS_REL)
+    rows, torn = CR._read(ref_path)
+    if torn:
+        diags.append(f"{CR.REFUSALS_REL}: {len(torn)} line(s) not readable")
+    for r in CR.refusals(rows).values():
+        if r["acked"]:
+            continue
+        t = _iso_epoch(r.get("t"))
+        if r["event"] == "refused" and t is not None and now - t >= CLOSE_UNRELAYED_PAGE_S:
+            out.append(Candidate(P1, f"clear_refused:{r['id']}", r["session"], "CLEAR REFUSAL, UNRELAYED",
+                                 (f"{r['session']} was refused {r['cluster']} at {r['t']}: it already built "
+                                  f"{', '.join(r.get('built') or [])} in this context window",
+                                  "relay: tools/clear_rule.py ack " + r["id"]), CR.REFUSALS_REL, 50))
+        elif r["event"] == "recorded":
+            out.append(Candidate(P2, f"clear_recorded:{r['id']}", r["session"], "SECOND BUILD IN ONE CONTEXT",
+                                 (f"{r['session']} built {r['cluster']} after {', '.join(r.get('built') or [])} "
+                                  "in one context window, recorded because the switch is OFF",), CR.REFUSALS_REL, 50))
+    try:
+        from adaptive_apex.governance import adopt_authority as AA
+        sw = CR.switch_state(os.path.join(root, CR.SWITCH_REL), AA.committed_ledger(root))
+        for n, why in sw.invalid:
+            out.append(Candidate(P1, f"clear_switch:{n}", f"row {n}", "CLEAR SWITCH ROW NOT AUTHORISED",
+                                 (why, f"the switch reads {sw.state}"), CR.SWITCH_REL, 50))
+    except Exception as exc:                            # noqa: BLE001
+        diags.append(f"{CR.SWITCH_REL} unreadable: {type(exc).__name__}")
+    try:
+        if registry is None:
+            from adaptive_apex.governance import session_identity as SI
+            entries, _errs = SI.read_registry()
+            registry = [(e.name, e.session_id) for e in entries if SI.is_alive(e)]
+        live = {(name, sid) for name, sid in registry}
+        jobs = CQ.fold(CQ.read(os.path.join(root, CQ.RECORD_REL)))
+        ctx_of = {r.get("id"): r.get("context") for r in CQ.read(os.path.join(root, CQ.RECORD_REL))
+                  if r.get("event") in ("submitted", "context") and r.get("context")}
+    except Exception as exc:                            # noqa: BLE001
+        return out, diags + [f"submits unreadable: {type(exc).__name__}"]
+    for j in jobs.values():
+        ctx = ctx_of.get(j.id)
+        t = _iso_epoch(j.submitted)
+        if not ctx or j.rerun_of or t is None or now - t < SETTLE_S or (j.session, ctx) not in live:
+            continue
+        out.append(Candidate(P1, f"clear_submit:{j.id}", j.session, "SESSION WAITING FOR A CLEAR",
+                             (f"{j.session} submitted {j.cluster} at {j.submitted} and is waiting to be cleared",
+                              "act: /clear that session, then /build-method"), CQ.RECORD_REL, 50))
+    return out, diags
+
+
 def evaluate(root: str = ".", *, now: float, day: str,
              daemon_alive: Optional[Dict[str, bool]] = None) -> Tuple[List[Candidate], List[str]]:
     """Every P0/P1 candidate on the record right now, plus the diagnostics —
@@ -856,7 +922,7 @@ def evaluate(root: str = ".", *, now: float, day: str,
                  stale_traded_series(root, day=day), ruling_raised(root),
                  executor_faults(root, now=now), register_shape(root), shared_file_loss(root),
                  assignment_conditions(root), receipt_chain(root),
-                 convention_proposals(root), close_results(root, now=now),
+                 convention_proposals(root), close_results(root, now=now), clear_rule(root, now=now),
                  ibkr_session(root, now=now), disk_space(root, now=now)):
         cands.extend(c); diags.extend(d)
     seen = set(); out = []

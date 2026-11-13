@@ -187,6 +187,12 @@ def dispatch_lines(session: str, cwd: str) -> list:
     events = AS._rows(AS.ledger_path())
     # CL-667, H6: a red that came back to this session stays in front of it, relayed or not
     reds = DSP.red_back_lines(events, CQ.fold(CQ.read(CQ.record_path(live))), session)
+    # F172 / CL-692: this session's own refused second build, until the assistant has relayed it
+    from adaptive_apex.governance import clear_rule as CR
+    for r in CR.unacked_for(CR._read(os.path.join(str(live), CR.REFUSALS_REL))[0], session):
+        reds.append(f"CLEAR REFUSED: {r['cluster']} was refused at {r['t']} ({r['id']}) because this session "
+                    f"already built {', '.join(r.get('built') or [])} in one context window; it waits for "
+                    "Hussain's clear, asked through amos-assistant")
     return reds + DSP.start_lines(events, session, DSP.read_rows(DSP.batch_path(live)))
 
 

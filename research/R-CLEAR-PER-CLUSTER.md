@@ -315,3 +315,45 @@ it.
 2. The refusal wakes the assistant through the existing watch, with the hour's page as backstop. Recommended.
 3. Whether the assistant's context should be cleared on a standing rule, to cut every wake's cost (c). Its own
    decision; recommended.
+
+## 12. Pre-registration of the build (2026-11-13, after Hussain's ruling, before any code)
+
+RULED: *"A10's recommendation is accepted"* (amos-assistant's ledger note dba4b93c under addendum 1182), on all five
+decisions of sections 10 and 11.
+
+* **C1, one build per context.** `tools/fold_claim.py claim` reads the caller's OBSERVED session id
+  (`session_identity.live_reading`), writes it as `context` on the claim row (`fold_claims.claim`), and asks
+  `adaptive_apex/governance/clear_rule.py` `decide` before claiming. A BUILD claim, meaning one holding a unit
+  outside the record set, is refused when a granted build claim of the same context names another cluster.
+  - *Plants:* a second build in one context is refused; the same context after a compaction (the same id) is
+    refused.
+  - *Twins:* a new id is granted; the same cluster again is granted.
+* **C2, record-only claims.** A claim of record units alone is never counted and never refused. The record set: the
+  fold's shared files (`id_registry.py`, `test_one_register.py`, `fold_clusters.py`), `benchmark.py::FAULT_CLASS`,
+  the ledger, `CLAUDE.md`, `POINTERS.md`, `FIX_DRILL.md` and `research/*.md`.
+  - *Plants (section 9's three):* a door-only claim under a second cluster is GRANTED; a fold-only claim then a
+    build is GRANTED; a build after a build is REFUSED.
+* **C3, exemptions.** Each is granted:
+  - a returned red: the newest close of the cluster's current hand reads NOT CLOSED, DIED or REFUSED;
+  - an unobserved caller;
+  - a session whose board role is `assistant`.
+* **C4, the route.** The refusal row is written BEFORE the words print. The words name the session, the cluster
+  built and the act. `tools/clear_rule.py ack` marks a refusal relayed. The alert rule `clear_rule` pages P1
+  `clear_refused:<id>` for a refusal unacked after `CLOSE_UNRELAYED_PAGE_S`, with a WORDED entry. The start hook
+  prints the session's own unrelayed refusals.
+* **C5, the switch.**
+  - It is the fold of an append-only flip record. No valid flip means ON.
+  - A flip is valid only when `adopt_authority.resolve` authorises its token against the COMMITTED ledger, with
+    the binding name `CLEAR-SWITCH-<ON|OFF>` that the ruling's addendum must name.
+  - `tools/clear_rule.py flip` refuses an invalid token, and refuses any Claude Code session but amos-assistant.
+  - A hand-written or torn row is ignored at read and paged P1 `clear_switch:<n>`.
+  - With OFF, a second build is RECORDED, not refused, and listed P2 `clear_recorded:<id>` in the daily digest.
+* **C6, the submit to his phone.** `tools/close_queue.py submit` records the submitter's context on its row. The
+  alert rule pages P1 `clear_submit:<job>` once the submit is `SETTLE_S` (120 s, chosen a priori so a burst
+  lands in one pass) old, while the submitting session's live registry entry still carries that context. It
+  resolves when the session is cleared or gone. The assistant is not woken.
+* **C7, the replay gate** `scripts/mc_cl692_clear_rule.py` runs `decide` over the transcript store since 2026-11-09
+  and must reproduce section 9's counts: 5 engineering second builds refused, 0 record-only claims refused, the
+  assistant exempt.
+
+*Dated note, 2026-11-13, during the build:* C6 as built differs in one place from section 12. `tools/close_queue.py submit` writes the context as its OWN `context` row beside the `submitted` row, not as a field of it, so `adaptive_apex/governance/close_queue.py` is untouched; A9 held that module for F140. `close_queue.fold` ignores the row, and the alert rule reads a context from either. The pinned test is `test_c6_the_context_row_beside_a_submit_is_read_and_the_queue_ignores_it`. The replay gate's I3 was also amended on its first run, because the assistant's real claims were one build plus record-only claims; see the gate's docstring.

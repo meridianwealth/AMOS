@@ -336,8 +336,12 @@ def decide(st: State, session: str, cluster: str, want: Iterable[str],
 
 def claim(ledger: str, session: str, cluster: str, want: Iterable[str], *,
           on: str, head: str = "", researched_at: str = "",
-          alone: bool = False, deferred: Optional[Dict[str, str]] = None) -> Decision:
+          alone: bool = False, deferred: Optional[Dict[str, str]] = None,
+          context: Optional[str] = None) -> Decision:
     """Read-decide-append under one lock. Returns what was recorded.
+
+    `context` (F172 / CL-692): the calling Claude Code session's id, the context window the claim was made in,
+    written on the row so `clear_rule` can tell a second build in one window from a first.
 
     `deferred` (CL-639): {row: its open clause} for each ruling-blocked row the
     claim was granted past because its open part waits on this build's
@@ -353,6 +357,8 @@ def claim(ledger: str, session: str, cluster: str, want: Iterable[str], *,
         k = (session, cluster)
         row = {"verb": d.verb, "session": session, "cluster": cluster,
                "units": d.units, "on": on}
+        if context:
+            row["context"] = context
         if d.verb == "claim":
             row.update(head=head, researched_at=researched_at, alone=alone)
             if deferred:

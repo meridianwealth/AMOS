@@ -111,7 +111,9 @@ def _print_reverify(repo: str, units, since: str) -> None:
             print(f"      UNCOMMITTED in the tree: {mark(ch['uncommitted'])}")
 
 
-def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferred_ids=None) -> int:
+def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferred_ids=None, clear: dict = None) -> int:
+    """`clear` (F172 / CL-692): {context, role, red, ledger_text} for the one-build-per-context rule. Read live
+    when the claim goes to the live ledger; a caller passing its own ledger passes this too, or the rule is off."""
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except (AttributeError, ValueError):                       # pragma: no cover
@@ -138,6 +140,7 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
     # from a linked worktree, the main tree's — so every agent claims in one
     # ledger; `repo` stays the tree the claim is made FROM
     from adaptive_apex.governance import live_root as _LR
+    live_ledger = ledger is None
     ledger = ledger or os.path.join(str(_LR.live_root(repo)), FCL.LEDGER_REL)
     today = _dt.date.today().isoformat()          # THE ONE CLOCK READ
 
@@ -269,11 +272,40 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
     for n in notes:
         print(f"  NOTE {n}")
     key = c.key if c else a.cluster
+    # F172 / CL-692 (RULED 2026-11-13, research/R-CLEAR-PER-CLUSTER.md): one BUILD per context window. The
+    # live context is read only for the live ledger; a caller passing its own ledger (a test) injects it
+    from adaptive_apex.governance import clear_rule as CR
+    clear_home = os.path.join(os.path.dirname(os.path.dirname(ledger)), "clear_rule")
+    if clear is None and live_ledger:
+        clear = {"context": CR.observed_context(a.session),
+                 "role": CR.role_of(a.session, _LR.live_root(repo)),
+                 "red": CR.red_returned(key, _LR.live_root(repo)),
+                 "ledger_text": None}
+        try:
+            from adaptive_apex.governance import adopt_authority as _AA
+            clear["ledger_text"] = _AA.committed_ledger(repo)
+        except Exception:                                  # noqa: BLE001 - no valid flip reads ON
+            pass
+    context = (clear or {}).get("context")
+    if clear is not None:
+        sw = CR.switch_state(os.path.join(clear_home, "switch.jsonl"), clear.get("ledger_text"))
+        v = CR.decide(session=a.session, context=context, cluster=key, units=want,
+                      claim_rows=FCL.load(ledger), role=clear.get("role"),
+                      red_returned=bool(clear.get("red")), state=sw.state)
+        if v.kind in (CR.REFUSE, CR.RECORD):
+            row = CR.write_refusal(os.path.join(clear_home, "refusals.jsonl"), kind=v.kind, session=a.session,
+                                   context=context, cluster=key, built=v.built,
+                                   t=_dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+            if v.kind == CR.REFUSE:
+                print(v.why)
+                print(f"  recorded as {row['id']}; nothing was claimed")
+                return 4
+            print(f"  NOTE {v.why} ({row['id']})")
     head = SC.rev(repo, "HEAD")
     try:
         d = FCL.claim(ledger, a.session, key, want, on=today, head=head,
                       researched_at=a.researched_at or "", alone=alone,
-                      deferred=deferred)
+                      deferred=deferred, context=context)
     except ValueError as exc:
         print(f"REFUSED: {exc}")
         return 1
