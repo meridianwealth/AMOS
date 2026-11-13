@@ -599,7 +599,7 @@ def classify_bucket(point: Optional[str], actual: Optional[str]) -> Tuple[str, s
 #: 0.10 (F59 §7, a priori), power 0.80 at the FIRST decision's spent alpha;
 #: named in addendum 796 item (2). `tests/test_f87_occasion_window.py` pins
 #: it equal to that gate's `W_REP`. COOLDOWN: equal to the window (§3.2
-#: clause 2, R-ADOPT-3). CRITERION: replication, below.
+#: clause 2, ratified text). CRITERION: replication, below.
 ARM_WINDOW_BARS = 3767
 ARM_COOLDOWN_BARS = ARM_WINDOW_BARS
 #: The family alpha of §43's kill criterion (clause 3), imported.
@@ -610,7 +610,7 @@ KEPT, REVERTED = "KEPT", "REVERTED"
 def spent_alpha(k: int, *, alpha: float = FAMILY_ALPHA) -> float:
     """The k-th decision ever taken on the parameter, across every
     instrument, is tested at alpha * 6 / (pi^2 k^2); the series sums to
-    alpha (§3.2 clause 3, R-ADOPT-2; the gate's `spent_alpha`, pinned equal).
+    alpha (§3.2 clause 3, ratified text; the gate's `spent_alpha`, pinned equal).
     """
     if int(k) < 1:
         raise RegimeProposalMisuse(f"decision index {k!r} must be 1 or more")
@@ -635,7 +635,8 @@ def replication_keep(hits: Sequence[int], declared: float, *,
     inflated by the window's own lag-1 autocorrelation, (1+r)/(1-r).
 
     Ported from `scripts/mc_adopt_under_cooldown.one_sided`, the criterion
-    the ratified gate ran (R-ADOPT-1); the test pins the verdict equal."""
+    the ratified gate ran (§3.2 clause 2's keep criterion, ratified text);
+    the test pins the verdict equal."""
     n = len(hits)
     if n == 0:
         raise RegimeProposalMisuse("an empty window decides nothing")
