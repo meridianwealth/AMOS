@@ -232,3 +232,50 @@ update, and any future reader could be misled.
 **Not offered:** deleting rows; treating the 16 orphan ledgers as plants
 (they cannot be told from real history, so they are held under every
 option); voiding the 155 derived rows (they are true vintages).
+
+## 7. Dated addition, 2026-11-13 — RULED and built
+
+**R-CL686-1, RULED by Hussain 2026-11-13: "1"** (ledger 0266d802): a frozen,
+committed list of the residue rows (ledger, row, digest), read by the one
+door, `read_vintages`; no live record touched; a mistake is fixed by
+appending to the list. Not to be done: deleting rows, treating the 16 undated
+orphan ledgers as plants, voiding the 155 derived rows.
+
+**Built:**
+- `config/vintage_residue.jsonl` is the list. Each entry names a row by
+  ledger file name, its position AS RECORDED, its digest and its observation
+  stamp, so it can never strike another row, including a same-named ledger
+  in a test's temporary cache.
+- `tools/vintage_residue.py` writes the list: `classify` by the residue's own
+  signature (store vendor `eodhd-intraday-1m`; a first bar that is the
+  presample sibling's), never listing an orphan ledger or a derived row, and
+  idempotent. `restore` appends a restore entry and refuses a row that is not
+  listed.
+- `market_data.read_vintages` leaves listed rows out, through
+  `residue_listed`. `as_recorded=True` returns the ledger as written. The
+  writer's previous-row comparison reads through the same door.
+
+**Measured on the live tree, through the new door:** 831 rows listed in 85
+ledgers (754 store vendor, 77 presample), the exact figures section 1
+classified. A re-run lists nothing new. No root ledger now ends on residue:
+CHFZAR_FOREX_daily shows 39 of its 288 recorded rows and ends on an EODHD
+row. Holder anchors 147 of 147 and judged `vintage_record` 671 of 671 are
+unchanged. The 16 orphan ledgers (14,472 rows) stay readable and unlisted.
+
+**Plants** (`tests/test_cl686_vintage_residue.py`), 5 passed:
+- the plant: a listed store row LAST is read by no reader, the next publish
+  compares with the last true row, and the record keeps every row;
+- the twin: an unlisted ledger reads exactly as recorded;
+- a listing whose identity differs strikes nothing;
+- a restore brings the row back, appended;
+- an orphan ledger is never listed, and a re-run is idempotent.
+
+With the door's filter switched off, the plant and the restore test are RED
+and the three guards GREEN.
+
+**Stated limits:**
+- The list covers the residue that exists on 2026-11-13. A new residue class
+  is a dated `classify` re-run or a hand-appended entry, never a silent
+  re-classification.
+- Old releases read the ledgers raw until a release carrying this door is
+  adopted (section 4's old-writer arm).

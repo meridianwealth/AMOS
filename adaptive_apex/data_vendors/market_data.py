@@ -545,8 +545,57 @@ def vintage_path(path) -> pathlib.Path:
     return p.parent / "vintages" / (p.stem + ".jsonl")
 
 
-def read_vintages(path) -> list:
-    """Every vintage row of a cache file, oldest first; `[]` where none."""
+#: CL-686 (R-CL686-1, RULED by Hussain 2026-11-13, "1"; ledger 0266d802): the
+#: frozen, committed list of the rows the old shared-folder key (CL-483) wrote
+#: into other files' ledgers. Never a live store: a classification made once,
+#: by the residue's own signature (`tools/vintage_residue.py`), and corrected
+#: only by an appended `restore` entry. No ledger row is ever edited, voided or
+#: removed; `read_vintages(..., as_recorded=True)` still returns every row.
+RESIDUE_MANIFEST = pathlib.Path(__file__).resolve().parents[2] / "config" / "vintage_residue.jsonl"
+_RESIDUE_CACHE: dict = {}
+
+
+def residue_listed(ledger_name: str, manifest=None) -> frozenset:
+    """{(row, digest, observed_at)} listed as residue for one ledger file
+    name, restores applied in file order. A listing names the row's position
+    in the RECORD and its identity, so it can never strike a different row:
+    a ledger elsewhere (a test's temporary cache) whose row at that position
+    carries another digest or observation is untouched."""
+    m = pathlib.Path(manifest or RESIDUE_MANIFEST)
+    try:
+        stamp = m.stat().st_mtime_ns
+    except OSError:
+        return frozenset()
+    key = (str(m), stamp)
+    table = _RESIDUE_CACHE.get(key)
+    if table is None:
+        table = {}
+        for line in _jsonl_rows.lines(m.read_text(encoding="utf-8").splitlines()):
+            if not line.strip():
+                continue
+            try:
+                e = json.loads(line)
+            except ValueError:
+                continue
+            ident = (int(e["row"]), e.get("digest"), e.get("observed_at"))
+            s = table.setdefault(e["ledger"], set())
+            if e.get("restore"):
+                s.discard(ident)
+            else:
+                s.add(ident)
+        table = {k: frozenset(v) for k, v in table.items()}
+        _RESIDUE_CACHE.clear()
+        _RESIDUE_CACHE[key] = table
+    return table.get(ledger_name, frozenset())
+
+
+def read_vintages(path, *, as_recorded: bool = False) -> list:
+    """Every vintage row of a cache file, oldest first; `[]` where none.
+
+    The rows listed as CL-483 residue (`residue_listed`) are left out, so
+    every reader and the writer's own previous-row comparison see only the
+    file's own history (R-CL686-1). `as_recorded=True` returns the ledger
+    exactly as written, which is what the residue tool classifies."""
     p = vintage_path(path)
     if not p.exists():
         return []
@@ -557,7 +606,13 @@ def read_vintages(path) -> list:
                 out.append(json.loads(line))
             except ValueError:
                 continue
-    return out
+    if as_recorded:
+        return out
+    listed = residue_listed(p.name)
+    if not listed:
+        return out
+    return [r for i, r in enumerate(out)
+            if (i, r.get("digest"), r.get("observed_at")) not in listed]
 
 
 def vintage_record(path, digest: str) -> Optional[dict]:
