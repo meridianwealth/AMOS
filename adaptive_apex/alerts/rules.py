@@ -32,6 +32,11 @@ Tiers (addendum 536, rulings resolved 2026-10-03):
              THE RECEIPT CHAIN REFUSING its next append (F116 / CL-405, added
              2026-10-28 — R-CL405-1 provisional): `receipts.append_readiness`'s
              word, the append's own decision read without executing it.
+             THE LIVE DISK FILLING (F182 / CL-717, added 2026-11-13 —
+             R-CL717-1 provisional): `health/disk_watch.py`'s tier, P1 when a
+             volume the estate writes is under 5 % free or fills within 7
+             days while under 40 %, P0 under 3 % or within 24 h while under
+             20 % (the thresholds' provenance is that module's).
   P2 DIGEST  `digest()` — one message a day, from the nightly report's own words.
   P3 RECORD  everything else: never a candidate.
 
@@ -791,6 +796,44 @@ def close_results(root: str, *, now: float) -> Tuple[List[Candidate], List[str]]
     return out, []
 
 
+def disk_space(root: str, *, now: float) -> Tuple[List[Candidate], List[str]]:
+    """F182 / CL-717: a volume the estate writes to (the live root's, the temp
+    folder's) is filling, as `health/disk_watch.py` ASSESSED it from its own
+    record of `shutil.disk_usage` samples (the alerts loop writes them; this
+    rule reads, and samples nothing). Keyed on the volume and the tier, so one
+    episode is one alert, a P1 that worsens to P0 is a new page, and freeing
+    space above the gate resolves it. The page names the temp folder's release
+    estate census, names only, never sizes (a walk ran past 300 s)."""
+    try:
+        from adaptive_apex.health import disk_watch as DW
+        res = DW.assess(DW.read(root), now=now)
+    except Exception as e:                                  # noqa: BLE001
+        return [], [f"disk free record unreadable: {e!r}"[:200]]
+    if not res:
+        return [], ["disk free record: none yet (the alerts loop writes it)"]
+    out: List[Candidate] = []
+    diags = [r["diag"] for r in res.values() if r.get("diag")]
+    for v, r in sorted(res.items()):
+        if r.get("tier") not in (P0, P1):
+            continue
+        lines = [DW.describe(r), f"{r['tier']} because {r['reason']}"]
+        if "temp" in (r.get("roles") or []):
+            try:
+                from adaptive_apex.governance import estate_copies as EC
+                cen = EC.census()
+                n = sum(c["folders"] for c in cen.values())
+                if n:
+                    lines.append(f"temp folder holds {n} release estate folder(s): "
+                                 + ", ".join(f"{p.rstrip('-')} {c['folders']}" for p, c in sorted(cen.items()) if c["folders"])
+                                 + " (CL-537's family; tools/scratch_sweep.py removes the unowned, on Hussain's word)")
+            except Exception as e:                          # noqa: BLE001
+                lines.append(f"temp census unread: {e!r}"[:200])
+        lines.append("when it is full, every store append and every estate copy fails")
+        out.append(Candidate(r["tier"], f"disk:{v}:{r['tier']}", v, "LIVE DISK FILLING",
+                             tuple(lines), DW.STORE_REL, 50))
+    return out, diags
+
+
 def evaluate(root: str = ".", *, now: float, day: str,
              daemon_alive: Optional[Dict[str, bool]] = None) -> Tuple[List[Candidate], List[str]]:
     """Every P0/P1 candidate on the record right now, plus the diagnostics —
@@ -814,7 +857,7 @@ def evaluate(root: str = ".", *, now: float, day: str,
                  executor_faults(root, now=now), register_shape(root), shared_file_loss(root),
                  assignment_conditions(root), receipt_chain(root),
                  convention_proposals(root), close_results(root, now=now),
-                 ibkr_session(root, now=now)):
+                 ibkr_session(root, now=now), disk_space(root, now=now)):
         cands.extend(c); diags.extend(d)
     seen = set(); out = []
     for c in cands:                      # one candidate per key, first wins
@@ -963,6 +1006,18 @@ def digest(root: str = ".", *, day: str, daemon_alive: Optional[Dict[str, bool]]
                          + (f"; queued or running: {', '.join(_open)}" if _open else ""))
     except Exception as e:                                  # noqa: BLE001
         lines.append(f"closes: UNREAD ({e!r})"[:200])
+    # F182 / CL-717: the disk's free space and its fall every day, paging or not
+    try:
+        from adaptive_apex.health import disk_watch as _DW
+        _rows = _DW.read(root)
+        if _rows:
+            _at = max(float(r["at"]) for r in _rows if isinstance(r.get("at"), (int, float)))
+            for _r in _DW.assess(_rows, now=_at).values():
+                lines.append(_DW.describe(_r))
+        else:
+            lines.append("disk: no free-space record yet")
+    except Exception as e:                                  # noqa: BLE001
+        lines.append(f"disk: UNREAD ({e!r})"[:200])
     if candidates is not None:
         p0 = sum(1 for c in candidates if c.tier == P0); p1 = sum(1 for c in candidates if c.tier == P1)
         lines.append(f"open conditions: {p0} P0, {p1} P1")

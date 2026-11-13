@@ -187,7 +187,17 @@ def cycle(root: str, *, now: float, day: str, hour: int, sender, configured: boo
     for name, down_s in healed:
         ob.append(root, {"kind": "self_healed", "at": now, "day": day, "key": f"healed:daemon:{name}",
                          "tier": rules.P2, "loop": name, "down_s": round(down_s)})
+    # F182 / CL-717: sample the live disk's free space (one system call per
+    # volume, at most every 15 min) before the rules read the record
+    disk_err = None
+    try:
+        from adaptive_apex.health import disk_watch as _dw
+        _dw.observe(root, now=now)
+    except Exception as e:                                  # noqa: BLE001
+        disk_err = f"disk free sample failed: {e!r}"[:200]
     cands, diags = rules.evaluate(root, now=now, day=day, daemon_alive=shown)
+    if disk_err:
+        diags.append(disk_err)
     # F46 (CL-146): a last-known-good copy of each SOUND vault register, so the
     # rows written since the vault's last commit have a second source when an
     # editor re-renders it (a git checkout loses them). A damaged register is
