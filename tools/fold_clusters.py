@@ -1796,7 +1796,7 @@ CLUSTERS = (
     Cluster(
         key="F149-AGENT-ROLE-REGISTRY",
         mechanism="roles exist only as briefs; one vendor-neutral role registry (authority, route, tools, HALT classes, required records, model tier, qualifying replay) with generated adapters for Claude, Codex and a local model",
-        rows=("616", "618", "619", "630"),
+        rows=("616", "618", "619", "630", "690"),
         founded_on=("616",),
         files=("adaptive_apex/governance/assignments.py", "AGENTS.md", ".claude/agents"),
         tier=2,

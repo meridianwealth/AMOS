@@ -1834,6 +1834,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-688": "K05",
     # the stored G line is cut short and drops the blocking gates
     "CL-689": "K00:design",
+    # a pinned commit's gate and the live replay records disagree on which
+    # grader a record belongs to
+    "CL-690": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
