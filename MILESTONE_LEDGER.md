@@ -99940,9 +99940,18 @@ LIMIT — the fix_loop verbs (take, diagnose, contract, prove, record) were not 
 RULINGS: none owed by this build.
 
 LEFTOVERS: one done-index build takes about ten minutes, 600 s of 637 in `_tied_first_day`, and its tests rebuild it per test, so a closure run can stall on one worker — `CL-698`
-LEFTOVERS: the import check reads only what fails AT IMPORT; a failure only when a function is called is not seen — `LIMIT — the suite and the nightly promotion own call-time behaviour (ARCH-06 §28.D)`
-LEFTOVERS: a deleted module is not imported, so its importers are reached only through another landed module — `LIMIT — a deletion that breaks an unlanded importer is not refused; stated in the module's docstring`
-LEFTOVERS: a writer that takes neither lock (a plain editor save) can still race the merge-forward — `LIMIT — out of scope before this build too; the RACED compare still catches a change before the lock`
+~~LEFTOVERS: the import check reads only what fails AT IMPORT; a failure only when a function is called is not seen — `LIMIT — the suite and the nightly promotion own call-time behaviour (ARCH-06 §28.D)`~~ *(struck 2026-11-13 by A5: its "; " split the line for the close, re-spelled below without it)*
+
+LEFTOVERS: the import check reads only what fails AT IMPORT, so a failure only when a function is called is not seen — `LIMIT — the suite and the nightly promotion own call-time behaviour (ARCH-06 §28.D)`
+
+~~LEFTOVERS: a deleted module is not imported, so its importers are reached only through another landed module — `LIMIT — a deletion that breaks an unlanded importer is not refused; stated in the module's docstring`~~ *(struck 2026-11-13 by A5: its "; " split the line for the close, re-spelled below without it)*
+
+LEFTOVERS: a deleted module is not imported, so its importers are reached only through another landed module — `LIMIT — a deletion that breaks an unlanded importer is not refused, as the module's docstring states`
+
+~~LEFTOVERS: a writer that takes neither lock (a plain editor save) can still race the merge-forward — `LIMIT — out of scope before this build too; the RACED compare still catches a change before the lock`~~ *(struck 2026-11-13 by A5: its "; " split the line for the close, re-spelled below without it)*
+
+LEFTOVERS: a writer that takes neither lock (a plain editor save) can still race the merge-forward — `LIMIT — out of scope before this build too, and the RACED compare still catches a change made before the lock`
+
 
 FILES. `adaptive_apex/governance/done_index.py`, `adaptive_apex/governance/commit_guard.py`, `adaptive_apex/governance/landed_imports.py`, `tools/safe_commit.py`, `adaptive_apex/governance/gate_report.py`, `scripts/mc_f21_ninth_fold.py`, `tests/test_f21_ninth_fold.py`, `research/R-F21-governance-tooling-ninth.md`, the four gate records under the f21_ninth_fold_2026-11-13 artifacts folder, `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-698 through the door), `MILESTONE_LEDGER.md`; vault `05-build/open-items.md` (the CL-698 row, vault 70f20dd; its class and cluster lines ff5b16d7).
 
