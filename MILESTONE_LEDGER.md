@@ -100681,3 +100681,75 @@ LEFTOVERS: the book prices quantity x price in quote_ccy and does not read cost_
 RULINGS: none asked. One self-resolved provisional, R-CL280-1, sent to amos-assistant with its recommendation and break-test.
 
 FILES. `adaptive_apex/connectors/fill_backfill.py` (new), `adaptive_apex/connectors/fill_capture.py` (`coverage_for`, `read_backfills` new, docstring), `adaptive_apex/testing/venue_book.py` (`_instant` new, `_day`, `_SIDE` new, `read_book`), `adaptive_apex/connectors/venue_telemetry.py` (`hold_unattributed` only), `tools/ibkr_backfill.py` (new), `scripts/mc_f80_hole_backfill.py` (new), `artifacts/f80_hole_backfill/mc_f80_2026-11-13.json` (new), `tests/test_f80_capture_hole_backfill.py` (new), `research/R-CL280-hole-backfill.md` (new), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-712's door lines), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1202 — F87 CL-295 and CL-714 FIXED, and D7 §3.2 BUILT as ratified: F59's occasion reads the labeller's own memory as well as the whole history, a raise opens a computed arm decided by the registered criterion, and proposal_decide.py is the promotion route only (session A8, worktree wt-A8; 2026-11-13)
+
+**Asked for.** F87-OCCASION-STALE-EVIDENCE was handed to A8 by the dispatcher on 2026-11-13 from batch B-1b (Hussain, "yes"), for row CL-295. Addendum 796 (D7 §3.2 RATIFIED, "ratified") put five items under F87's hand:
+1. the amendment text into the vault's D7 note;
+2. the mechanical arm decision in F59;
+3. `scripts/proposal_decide.py` as the route to promotion only;
+4. CL-48 link 3, split by class;
+5. CL-295 itself.
+
+None of the five was built: the hand moved off prod-2f on 2026-10-19 and was not taken up again. All five are done here.
+
+**Built (7c543daa; D7 note at vault a59c6c9; CL-714's door row at vault 28ff69e and its lines at 6653ed20, landed after A9's CL-712 and A5's CL-713 in id order; Status cells at vault a5b3ec5; folded at 02d17913).**
+- **CL-295, the occasion's evidence window.** `regime_proposals.probe_vol_quantile` still tests coverage on the whole history. It now raises only if the deviation also holds on the last `EVIDENCE_DEPTH` labelled bars. That number is `labeller_depth(LABELLER_VERSION)`, imported and never restated; today it is 1,008. Otherwise the probe reads STALE_EVIDENCE, with both windows' statistics on the row. The restoring value is read on those last bars (`restoring_quantile(..., last=)`). This is rule E of the gate. It was chosen by the decision rule registered in `research/R-CL295-occasion-evidence-window.md` §0.1 before the full run.
+- **D7 §3.2, the computed arm.** Each raise opens an arm, at most one per instrument and parameter, and none inside a cooldown. Its three numbers are registered on the row before the arm's first bar:
+  - window `ARM_WINDOW_BARS` = 3,767, pinned equal to `mc_adopt_under_cooldown.W_REP`;
+  - the replication criterion (`replication_keep`, the gate's `one_sided` ported and pinned verdict-equal);
+  - cooldown equal to the window.
+  `decide_arms` keeps or reverts each arm when its window fills, by the criterion alone, at `spent_alpha(k)`. Here k counts every decision on the parameter across all instruments. Both arms' shares go on the row, and `applied` is always False.
+- **Promotion.** `decide_promotion` and `scripts/proposal_decide.py --class regime` record a human promotion decision. They refuse an arm that is open, REVERTED or never opened. The universe class (the default) is unchanged and is now documented as the promotion act. The vault's D7 note gains §3.2, verbatim from the ratified text, with its §51.10 record.
+- **CL-714 (logged through the door, K06, F87).** The raised row now carries `labeller_version`. Before this, `_score` fell back to FILTERED-1 for every row, against its own comment.
+- **The `how_to_decide` line** now names `--class regime`. Before this, every RP- id sent to `proposal_decide.py` read the universe record and was answered "never raised" (R4 clause (a); addendum 796 item (3)'s own surface).
+
+**What the mechanism does that the check does not require (R3).**
+- STALE_EVIDENCE is its own status, with both windows on the row, so "absorbed" and "no deviation" read differently.
+- Every raise names the value that is right on the labeller's own window.
+- The occasion's window follows the labeller's depth with no second edit.
+- The arm puts both arms, k and the spent alpha on the record, so a later promotion can be audited.
+
+**Measured.**
+- **Our stores** (the ten regime-loop instruments, FILTERED-2): HEAD raises five. Rule E raises only BTC-USD, at 0.552.
+  - ADA-USD and ETH-USD read 0.315 and 0.323 on their own last 1,008 bars, so the incumbent is right going forward. Those two are stale.
+  - AVAX-USD and LINK-USD are below 0.30 but not significant at an effective sample of 50-63. That is E's power cost, not staleness.
+- **Gate** `scripts/mc_f87_occasion_window.py` version 2: GREEN on seeds 7, 11 and 739933, 200 worlds a cell. The record is `artifacts/mc_f87_occasion_window.json` (sha1 290c7b3efedf); a second run was byte-identical, on the module after the build.
+  - Re-raise after absorption on stale worlds: A (HEAD) 0.555-0.575, E 0.020-0.055.
+  - Arms per unchanged world: B (depth only) 0.700-0.725, which is why B is inadmissible; E 0.000-0.020.
+  - Material power at the first decision: E 0.880-0.915, against a floor of 0.743 and A's 0.960-0.985.
+  - Latency: about 300 bars, against 0-52.
+  - Material overshoot ratchet: E 0.085-0.115, against A's 0.015-0.035. This is outside the registered admissibility rule, so it is recorded and was not tuned against.
+- **Version 1 of the gate was RED on its own design**, and both defects are on the record (note §0.1).
+  - Its stale plant compared the first proposal, which every rule makes while the drift is still running.
+  - Its admissibility rule did not count false occasions on healthy worlds.
+- **Plants.** `tests/test_f87_occasion_window.py`'s plant (a stale world looked at after absorption) was RED on HEAD 0828be04: it raised. Its twin (a material world) was GREEN before and after. The CL-714 plant is `test_a_raise_opens_a_computed_arm_with_its_numbers_registered`: HEAD has no `labeller_version` key.
+
+**Research (note §6).** Nine primary sources, graded A. Escanciano & Olmo (2010), Giacomini & Rossi (2010) and Leisch, Hornik & Kuan (2000) support a local evaluation window. **Pesaran & Timmermann (2007) and Clark & McCracken (2009) argue the other way**, and they are why rule B alone was not taken: E keeps the whole-history test as one conjunct. Escanciano & Pei (2012) warn that the unconditional test itself is inconsistent for empirical-quantile labellers on any window; that is a LEFTOVER.
+
+**Agreement:** the sources, the gate and our stores agree that evidence older than the labeller's memory must not raise a proposal. They disagree on how much of the long sample to keep. The conjunction settles that by keeping the long sample as a test, not as the estimate.
+
+**A test edit, declared.** `tests/test_f59_regime_proposals.py`'s DRIFTED world (drift -0.00015) is F60's warm-up residual: its own last 1,008 bars read 0.206, not significant. It now reads STALE_EVIDENCE. Seven seam tests that need a raising world take `RAISING_DRIFT = -0.0003`, edited inside those functions only, with a dated comment. No assertion changed, and the file still collects 41 tests before and after.
+
+**A correction of my own (drill step 23).** The arm's first scout read a material arm as REVERTED with the incumbent's share at 0.000. That was CL-714: the row lacked its labeller version. I found it by running the arm, not by reading. The skipped step was R4 step 5: I did not read a raised row on the store before building on its fields.
+
+**Folded (02d17913).** CL_DISPOSITION gains "295" and "714" FOLDED_DONE, and FOLDED_CL_IDS gains both. The unfolded ratchet goes from 75 to 76 with its pin moved to vault a5b3ec5, MEASURED with tools/ratchet_pin.py (left since the pin 3d629e3: CL-295; arrived: CL-712, CL-713, and CL-714, which was logged and folded in this act). The prior pin is struck in place. Register, id-registry and benchmark tests: 165 collected, 165 passed. The vault Status cells for CL-295 and CL-714 read FIXED, and CL-48 gains a dated note: link 3 is CLOSED for the market-data class and PENDING AN ADOPTION ENVIRONMENT for the universe class.
+
+**Suite.**
+- Before: the five regime and proposal files, 111 collected, 111 passed.
+- Focused, by the rule at 20690e1e: 26 files from `test_select.direct` of the changed paths plus my own tests, 712 collected, 712 passed.
+- After the arm tests were added: the same five files plus `tests/test_f87_occasion_window.py`, 121 collected, 121 passed.
+
+LEFTOVERS: the unconditional coverage test is inconsistent for historical-simulation quantiles on any window (Escanciano and Pei 2012) — `LIMIT — the test family is F59's ruled design and F65's measured size, not this row's window`
+LEFTOVERS: a weighted whole-plus-depth blend (Clark and McCracken 2009) is untried — `LIMIT — a grade-E candidate, pre-registrable on this gate's worlds`
+LEFTOVERS: rule E's material overshoot ratchet, 0.085-0.115 — `LIMIT — outside the registered admissibility rule, recorded and not tuned against`
+LEFTOVERS: F59's sweep runs under no schedule, so no arm opens on live data until it does — `CL-195`
+LEFTOVERS: the universe class's arm needs an adoption environment that does not exist — `LIMIT — CL-48 link 3 reads PENDING AN ADOPTION ENVIRONMENT, owed by a fenced creation-loop arm or a switchback`
+
+RULINGS: none asked. D7 §3.2 was RATIFIED by Hussain in addendum 796 before the build. Four PROVISIONALS were self-resolved and break-tested (note §10), IN FORCE AWAITING PRESENTATION under addendum 718:
+- **R-F87-1:** the occasion rule E.
+- **R-F87-2:** promotion needs a KEPT arm.
+- **R-F87-3:** a raise during an open arm or cooldown is scored but opens no second arm.
+- **R-F87-4:** a window whose hits never vary is REVERTED, as the ratified gate does.
+
+FILES: adaptive_apex/research/regime_proposals.py; scripts/proposal_decide.py; scripts/mc_f87_occasion_window.py; artifacts/mc_f87_occasion_window.json; tests/test_f87_occasion_window.py; tests/test_f59_regime_proposals.py; research/R-CL295-occasion-evidence-window.md; adaptive_apex/health/benchmark.py and tools/fold_clusters.py (CL-714's door lines); adaptive_apex/governance/id_registry.py; tests/test_one_register.py; vault 03-decisions/D7-shadow-adaptation.md; vault 05-build/open-items.md; MILESTONE_LEDGER.md (this addendum).
