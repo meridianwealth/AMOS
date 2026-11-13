@@ -100342,9 +100342,15 @@ RULINGS: none owed by this build. The focused-set rule of ledger note 20690e1e g
 
 LEFTOVERS: one DONE-index build still costs `blame`, one per (revision, file), about 21% of the old build, so a build is now minutes rather than seconds — `LIMIT — blame is the definition of survival (CL-101), each already cached, and the row's stall came from the eight-fold rebuild and the walks, both removed`
 
-LEFTOVERS: `run_specifications.register_aux` leaves each registration in the process-wide aux store for every later reader in the process — `LIMIT — measured here only as an order effect inside the two gates, which the seam removes; the runners register their own inputs before each judge, and no defect in them was measured`
+~~LEFTOVERS: `run_specifications.register_aux` leaves each registration in the process-wide aux store for every later reader in the process — `LIMIT — measured here only as an order effect inside the two gates, which the seam removes; the runners register their own inputs before each judge, and no defect in them was measured`~~
 
-LEFTOVERS: a gate under the seam tests an aux-fed cell as parity of two flat paths, not against real inputs — `LIMIT — stated in hermetic_aux's docstring; a gate that wants real inputs registers them on both legs, as the cl486 gate does`
+LEFTOVERS: `run_specifications.register_aux` leaves each registration in the process-wide aux store for every later reader in the process — `LIMIT — measured here only as an order effect inside the two gates, which the seam removes, and the runners register their own inputs before each judge, and no defect in them was measured`
+
+
+~~LEFTOVERS: a gate under the seam tests an aux-fed cell as parity of two flat paths, not against real inputs — `LIMIT — stated in hermetic_aux's docstring; a gate that wants real inputs registers them on both legs, as the cl486 gate does`~~
+
+LEFTOVERS: a gate under the seam tests an aux-fed cell as parity of two flat paths, not against real inputs — `LIMIT — stated in hermetic_aux's docstring, and a gate that wants real inputs registers them on both legs, as the cl486 gate does`
+
 
 FILES. `adaptive_apex/governance/done_index.py`, `tests/test_done_index.py` (`verdicts` only), `tests/test_cl698_done_index_cost.py` (new), `adaptive_apex/testing/t0_parity.py` (`hermetic_aux`, new), `scripts/mc_cl584_one_point_station.py`, `scripts/mc_f102_averaged_trading.py`, `tests/test_cl699_hermetic_aux.py` (new), `research/R-F22-cl698-cl700.md` (new), `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (the fold's data lines only), `MILESTONE_LEDGER.md` (this addendum), `scripts/mc_f21_ninth_fold.py` (`commit_files`, the CL-134 seed). Vault: `05-build/open-items.md`, the three Status cells (5a3cdf0) and their addendum-number correction.
 
