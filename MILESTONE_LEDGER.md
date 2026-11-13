@@ -100608,3 +100608,40 @@ LEFTOVERS: the trap still passes one path reached through a name bound twice, a 
 RULINGS: none asked.
 
 FILES. `adaptive_apex/governance/write_trap.py` (`_environments` new, `scan_tree`, the docstring's dated correction), `scripts/mc_cl708_write_trap_alias.py` (new), `tests/test_cl708_write_trap_alias.py` (new), `research/R-CL708-write-trap-alias.md` (new), `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION`), `tests/test_one_register.py` (`FOLDED_CL_IDS`, `UNFOLDED_CL_BASELINE`, `UNFOLDED_CL_VAULT`), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1198 — F127-HOLD-ROUTE-IN-PASS-READERS: CL-494 and CL-495 FIXED and folded — the creation funnel measures the hunt and sets premium nominations apart, and the paper trail's due set is the g3 ledger's own predicate (session A4, worktree wt-A4; 2026-11-13)
+
+**What landed.** Build 35ef28e0, door rows 874d59da (vault f5f2155), Status cells vault 7da9be6, fold (this addendum's commit).
+- **`adaptive_apex/research/creation_route.py`**: `NOMINATION_ROUTES` (hold-premium, bucket-verdict, each "nominated" in its own ruled basis, addendum 533 R4), `pass_kind(row)` (hunt, nomination or harness) and `unlisted_route(row)`. A row with no route predates route-v1 (2026-10-17), when the sweep was the one open door. It is read as the hunt and never given a route name.
+- **`adaptive_apex/health/creation_funnel.py`** `measure_creation_funnel`: every figure reads hunt rows only, on BOTH ledgers. The row recorded only the pass side, but the failures ledger held 170 hold rows too, which entered the judged count and the failing doors. Nominations are reported beside the hunt (`nomination_passes_in_window`, `nomination_judged_in_window`, `last_nomination_on`), and rows with a route outside route-v1 are counted. The last-pass date is bounded to the day measured: replaying 2026-10-15, HEAD named 2026-10-29 (days_since -18 in the plant).
+- **`adaptive_apex/testing/g3_resolution.py`** `registers(row)`: a final pass with a numeric g3. `build_ledger` and **`adaptive_apex/health/milestone_score.py`** `read_prl_trail` both read it, so the reader's "due" can never name a strategy the ledger cannot resolve. The reading names what it leaves out: live on 2026-11-13, *"34 paper strategies with a pass row carry no registrable g3 prediction and are never counted as due (hold-premium 34)"*.
+
+**What the mechanism does that the check does not require (R3).** One owner of hunt-or-nomination for every pass-ledger reader, not a private filter in the funnel. Nominations are printed, not dropped. The milestone's exclusion is visible on the score. The lookahead in the funnel's last-pass date is gone.
+
+**Route (R4).** Steps 1 and 5 answered: the pass ledger (57 rows, 34 hold-premium on 2026-10-29, newest hunt pass S-BG-18767 on 2026-10-02), and a replay of the record. **Clause (a) found a second owner:** `judge.g3_persisted_fields` (*"ONE place defines the persisted shape so the two writers (loop_background, calibration_run) cannot drift"*) has a third writer, `hold_route.judge_hold`, which writes *"g3_predicted_retention"*. So the holds DO carry a g3 prediction, and nothing can resolve it. The relay's fix (*"filter predicted to pass rows with a g3"*) would have copied the ledger's predicate and hidden that. It is logged as CL-710 and not built here: registering hold predictions feeds `creation_feedback`'s per-family shortfall, the pilot-sizing input (drill step 6).
+
+**Replay of the record** (`research/R-F127-hold-route-in-pass-readers.md` section 10; HEAD's funnel from `git show 4f4e1d6c` against the fix, every day 2026-10-02 to 2026-11-13, full files). Of 43 days: **7 moved FLOWING to STARVING (2026-10-29 to 2026-11-04)**, with the hunt judging 82 to 119 rows a day and 0 hunt passes. 7 read FLOWING in both (the last real hunt pass). None moved the other way.
+
+**Plants.** `tests/test_cl494_cl495_hold_route_readers.py`: 10 plants RED on HEAD 4f4e1d6c (the lookahead plant against HEAD's funnel copy) and 3 twins GREEN. The twins: a real hunt pass still reads FLOWING, a pre-route row is the hunt, and a creation pass past the horizon with no resolution still reads NOT_MET.
+
+**A test edited (S2, by function identity).** `tests/test_f53_milestone_score.py` `_prl` wrote a pass row with no `final_pass` and no `g3`, a row the ledger never registers, so two of its tests asserted the defect's premise. It now writes the live shape (`final_pass` True, `g3` 1.0; measured: 57 of 57 live pass rows carry final_pass, 23 of 23 sweep rows carry g3). No assertion changed. 23 collected before and after.
+
+**Found beside it, logged by the door, both owned by A4.**
+- **CL-709** (F179-FUNNEL-TAIL-WINDOW, K06): the funnel reads only the last 4 MB of each ledger. `bg_failures.jsonl` is 28 MB, so on 2026-11-13 the tail starts 2026-11-10 and counts 159 judged where the window holds 411.
+- **CL-710** (F180-G3-WRITER-OUTSIDE-SHAPE, K05): the third g3 writer above.
+
+**The audit of 16 pass-ledger readers** (section 11 of the note). Three report hold passes among "strategies passed": `alerts/activity._created`, `reporting/crew_activity.make_parts` and `reporting/l_emitter._joints`. Read at the consumer (R4 step 4), each is true as worded, so no row. `health/station_footprint`, suggested as affected, is not: hold rows carry no `record`.
+
+**Tests (focused, CL-706).** The build's new and changed tests and `test_select.direct` of each changed path, 9 files: **190 collected, 190 passed**. The fold: `test_one_register` and `test_id_registry`, 37 collected, 37 passed. `fold_clusters --check` OK.
+
+**Fold.** CL_DISPOSITION "494" and "495" FOLDED_DONE, and FOLDED_CL_IDS gains both. Re-measured after syncing onto bc732042, on top of A2's F150 pin: the unfolded ratchet goes from 78 to 76 with its pin moved from vault 8455e49 to 3d629e3, MEASURED with tools/ratchet_pin.py (left since the pin: CL-494, CL-495; arrived: none).
+
+LEFTOVERS: the funnel's fixed 4 MB tail under-counts its own window as the ledger grows — `CL-709 — logged by the door into F179-FUNNEL-TAIL-WINDOW, owned by A4`
+
+LEFTOVERS: the hold route writes its g3 prediction outside judge.g3_persisted_fields, so it is never resolved — `CL-710 — logged by the door into F180-G3-WRITER-OUTSIDE-SHAPE, owned by A4, research first since it feeds creation_feedback's sizing input`
+
+LEFTOVERS: alerts/activity._created, reporting/crew_activity.make_parts and reporting/l_emitter._joints count hold passes among strategies passed — `LIMIT — true as worded, a hold nomination is a strategy that passed its judge and goes to intake, and none of the three claims to read the hunt`
+
+RULINGS: none asked. None needed: which rows a health reader counts is engineering's, no figure, window or floor moved, and the one act that would touch a decision path (registering hold g3 predictions) is CL-710's, not taken.
+
+FILES: `adaptive_apex/research/creation_route.py`, `adaptive_apex/health/creation_funnel.py`, `adaptive_apex/health/milestone_score.py`, `adaptive_apex/testing/g3_resolution.py`, `tests/test_cl494_cl495_hold_route_readers.py` (new), `tests/test_f53_milestone_score.py` (`_prl`), `research/R-F127-hold-route-in-pass-readers.md` (new) (all 35ef28e0); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (874d59da, the door's lines for CL-709 and CL-710); `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (the fold's data lines); `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md`: rows CL-709 and CL-710 (f5f2155), and the CL-494 and CL-495 Status cells (7da9be6).

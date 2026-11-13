@@ -1176,8 +1176,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "d3aac96517c207c1bd10888ede07542dc89cecbe"~~   # its pin, struck 2026-11-13 by the F35 / CL-703, CL-707 fold below
 #: ~~UNFOLDED_CL_BASELINE = 78   # 2026-11-13 by the F35 / CL-703, CL-707 fold (A9, ledger addenda 1189 and 1195; left since the pin: CL-703, CL-707; arrived: none) MEASURED with tools/ratchet_pin.py at vault d3aac96~~   # struck 2026-11-13 by the F150 / CL-708 fold below
 #: ~~UNFOLDED_CL_VAULT = "d3aac96517c207c1bd10888ede07542dc89cecbe"~~   # its pin, struck 2026-11-13 by the F150 / CL-708 fold below
-UNFOLDED_CL_BASELINE = 78   # 2026-11-13 by the F150 / CL-708 fold (A2, ledger addendum 1196; left since the pin d3aac96: CL-708; arrived: CL-711) MEASURED with tools/ratchet_pin.py at vault 8455e49
-UNFOLDED_CL_VAULT = "8455e4900831584b181af8c2b05179ea794b02b6"
+#: ~~UNFOLDED_CL_BASELINE = 78   # 2026-11-13 by the F150 / CL-708 fold (A2, ledger addendum 1196; left since the pin d3aac96: CL-708; arrived: CL-711) MEASURED with tools/ratchet_pin.py at vault 8455e49~~   # struck 2026-11-13 by the F127 / CL-494 + CL-495 fold below
+#: ~~UNFOLDED_CL_VAULT = "8455e4900831584b181af8c2b05179ea794b02b6"~~   # its pin, struck 2026-11-13 by the F127 / CL-494 + CL-495 fold below
+UNFOLDED_CL_BASELINE = 76   # 2026-11-13 by the F127 / CL-494 + CL-495 fold (A4, ledger addendum 1198; left since the pin 8455e49: CL-494, CL-495; arrived: none) MEASURED with tools/ratchet_pin.py at vault 3d629e3
+UNFOLDED_CL_VAULT = "3d629e312af25a681761c7f6276bf610436df1d2"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1726,6 +1728,8 @@ FOLDED_CL_IDS = frozenset({
     "636",    # FOLDED_DONE (no register row) - a live store born after the act is ignored at birth or by the next night (F58, addendum ~~1175~~ 1176 (1175 is A10's F140))
     "637",    # FOLDED_DONE (no register row) - the .gitignore splice keeps every byte outside its block on a CRLF copy (F58, addendum ~~1175~~ 1176 (1175 is A10's F140))
     "538",    # FOLDED_DONE (no register row) - the order tag carries a registered id and a venue fill attributes through the journal (F138, ledger addendum of this date)
+    "494",    # FOLDED_DONE - the creation funnel measures the hunt and sets hold and bucket nominations apart (F127, addendum 1198)
+    "495",    # FOLDED_DONE - the paper trail's due set is the g3 ledger's own predicate, g3_resolution.registers (F127, addendum 1198)
     "680",    # FOLDED_DONE (no register row) - no runner re-tags or strips a strategy id (F138, ledger addendum of this date)
     "399",    # FOLDED_DONE (no register row) - a schedule's stated gaps are sentences, refused as one string (F114, ledger addendum 1183)
     "688",    # FOLDED_DONE (no register row) - the parameter set and the intraday profile refuse one string of gaps (F114, ledger addendum 1183)

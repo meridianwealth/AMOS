@@ -2688,6 +2688,11 @@ CL_DISPOSITION: dict = {
     # F150 (2026-11-13, A2, addendum 1196): CL-708 the write-before-read trap resolves the names the text
     # DETERMINES, so a source and destination bound to one path under two names is refused (b3ba5815)
     "708": FOLDED_DONE,
+    # F127 (2026-11-13, A4, addendum 1198): CL-494 the funnel measures the hunt and sets nominations
+    # apart (creation_route.pass_kind); CL-495 the paper trail's due set is the g3 ledger's own
+    # predicate (g3_resolution.registers) (35ef28e0; vault 7da9be6)
+    "494": FOLDED_DONE,
+    "495": FOLDED_DONE,
 }
 
 
