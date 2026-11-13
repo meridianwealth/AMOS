@@ -146,9 +146,17 @@ def _register_items(vault: str) -> Tuple[List[Item], Dict[str, int]]:
 #                             enter it is CL-105's ruling, Hussain's, and this reader does not take it
 #   anything else             UNREADABLE: QUEUED, saying so — a blank bracket means HALT, and a cell the
 #                             reader cannot read must not silently leave his queue
+#   YES ... RULED ...; DEFERRED to an occasion: X   (CL-703) DEFERRED: he ruled, and held the row's question
+#                             to a named later occasion. Not asked now (R2), never handed by the dispatcher
+#                             (`dispatcher.deferred_clusters`), WATCHED with its occasion (`deferred_watch`) so
+#                             the assistant raises it when the occasion comes. A part still open NOW beats it
 OWED, CONDITIONAL, RULED, PROVISIONAL, NOT_OWED, UNREADABLE = (
     "OWED", "CONDITIONAL", "RULED", "PROVISIONAL", "NOT_OWED", "UNREADABLE")
+DEFERRED = "DEFERRED"
 QUEUED_CLASSES = frozenset({OWED, PROVISIONAL, UNREADABLE})
+#: CL-703: the one spelling of the deferral, written by `ruling_record.build_cell` (`--deferred-to`) and read
+#: here. Case-sensitive on purpose: prose that merely says a thing was "deferred" is not this disposition
+DEFERRED_WORDS = "DEFERRED to an occasion:"
 _STRUCK = re.compile(r"~~.*?~~", re.S)
 _DISPOSITION = re.compile(r"\bDated (?:disposition|note|correction)\b", re.I)
 _CONDITION = re.compile(r"\b(only if|if|when|whenever|unless|once|later|until)\b", re.I)
@@ -207,10 +215,14 @@ def ruling_cell(cell: str) -> Tuple[str, str]:
     if yes_lead(cell):
         for seg in reversed(dispositions):                  # the NEWEST disposition that speaks governs
             own = _QUOTED.sub('"…"', seg)                   # classed on the cell's OWN words, never his
+            # CL-703: the occasion's own text is not read for a class word ("owed", "still open" may be in it)
+            own, deferral = own.partition(DEFERRED_WORDS)[0], DEFERRED_WORDS in own
             if _PROVISIONAL_WORD.search(own):
                 return PROVISIONAL, clean(seg, 200)
             if _RULED_WORD.search(own):
-                return (OWED if _STILL_OPEN.search(own) else RULED), clean(seg, 200)
+                if _STILL_OPEN.search(own):
+                    return OWED, clean(seg, 200)                # a part owed NOW is asked now
+                return (DEFERRED if deferral else RULED), clean(seg, 200)
         return OWED, clean(lead, 200)
     if re.match(r"no\b", lead, re.I):
         for clause in re.split(r"[;.]", head):
@@ -255,6 +267,26 @@ def conditional_watch(vault: Optional[str] = None) -> List[dict]:
     return [r for r in routing(vault) if r["open"] and r["class"] == CONDITIONAL]
 
 
+def deferred_ids(vault: Optional[str] = None) -> set:
+    """CL-703: the OPEN rows whose ruling holds the question to a named occasion (the dispatcher's read)."""
+    return {r["id"] for r in routing(vault) if r["open"] and r["class"] == DEFERRED}
+
+
+def deferred_watch(vault: Optional[str] = None) -> List[dict]:
+    """CL-703: the OPEN rows he ruled while holding their question to a named later occasion, each with that
+    occasion as the cell carries it. Neither asked (R2) nor handed (his hand was stood down): this list is
+    where they stay visible, so the assistant raises each when its occasion comes."""
+    cells = {c[0].strip("| *"): c[7] for c in _fault_rows(vault or DEFAULT_VAULT)}
+    out = []
+    for r in routing(vault):
+        if r["open"] and r["class"] == DEFERRED:
+            live = _STRUCK.sub(" ", cells.get(r["id"], ""))
+            occ = live.rpartition(DEFERRED_WORDS)[2]          # the NEWEST deferral governs, as in ruling_cell
+            occ = re.split(r"\*Dated\b", occ)[0].strip(" .")
+            out.append(dict(r, occasion=clean(occ, 240)))
+    return out
+
+
 def ledger_contradictions(repo: str, vault: Optional[str] = None) -> List[dict]:
     """OPEN fault rows whose Needs-a-ruling cell does not read RULED although a ledger
     addendum's RULINGS line names the row as ruled by Hussain, whole, with a verbatim quote
@@ -274,7 +306,8 @@ def ledger_contradictions(repo: str, vault: Optional[str] = None) -> List[dict]:
     cells = {c[0].strip("| *"): c[7] for c in _fault_rows(vault or DEFAULT_VAULT)}
     out = []
     for r in routing(vault):
-        if r["open"] and r["class"] != RULED and r["id"] in ruled:
+        # CL-703: a DEFERRED cell is a ruled cell (the question held to an occasion), never a contradiction
+        if r["open"] and r["class"] not in (RULED, DEFERRED) and r["id"] in ruled:
             lr = ruled[r["id"]]
             # the two owners AGREE when the cell's own newest disposition cites this addendum and
             # says part is still open (the writer's `--still-open` form, 767's option (D) on
@@ -803,7 +836,7 @@ def _carried_by_fault_log(text: str, carried: Optional[set]) -> bool:
 def _fault_log_carries(vault: Optional[str]) -> Optional[set]:
     """The fault rows a ledger raise may defer to: OPEN, and asked or watched by the fault-log reader."""
     try:
-        return {r["id"] for r in routing(vault) if r["open"] and (r["class"] in QUEUED_CLASSES or r["class"] == CONDITIONAL)}
+        return {r["id"] for r in routing(vault) if r["open"] and (r["class"] in QUEUED_CLASSES or r["class"] in (CONDITIONAL, DEFERRED))}  # CL-703: a deferred row is watched
     except Exception:
         return None
 

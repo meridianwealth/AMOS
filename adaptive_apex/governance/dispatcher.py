@@ -318,7 +318,8 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
               blocked: Dict[str, List[str]], finished: Iterable[str],
               held: Dict[str, str], known: Iterable[str],
               tiers: Optional[Dict[str, int]] = None, alone: Iterable[str] = (),
-              building: Iterable[str] = (), gate: Optional[Dict[int, Sequence[int]]] = None) -> Pick:
+              building: Iterable[str] = (), gate: Optional[Dict[int, Sequence[int]]] = None,
+              deferred: Optional[Dict[str, List[str]]] = None) -> Pick:
     """Pure. The first cluster of `batch` in build-wave order that is on the
     board, not finished, not OPEN to any session (`held`: key -> session) and
     READY. When no batch cluster is ready, the first ruling-blocked one is
@@ -334,11 +335,17 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
         submitted), nothing else is handed for build, only research. The alone cluster itself is handed when its
         turn comes: its CLAIM (`fold_claims.decide`) waits on every active holder, and with no NEW hand made the
         builds in flight finish and release, so the wait is bounded. Gating its hand on "nothing else building"
-        was refuted by the live board: 55 open hands, many stale, against 2 claims held (H11 amended)."""
+        was refuted by the live board: 55 open hands, many stale, against 2 claims held (H11 amended).
+
+    DEFERRED (CL-703): a cluster in `deferred` (key -> its rows, `deferred_clusters`) is one whose every open
+    row he ruled while holding its question to a named later occasion. It is skipped, for build AND for
+    research: research-only is the hand for a question waiting on him NOW, and this one he stood down
+    (R-CL221-1 (iv), addendum 1060). It comes back when the record changes, never on a reading of ours."""
     if batch is None:
         return Pick(None, why="no approved batch stands: the dispatcher hands nothing outside one")
     finished, known = set(finished), set(known)
     alone, building = set(alone), set(building)
+    deferred = dict(deferred or {})
     gate = {} if tiers is None else dict(gate if gate is not None else {3: (1, 2)})
     tiers = tiers or {}
     rank = {k: (n, i) for n, w in enumerate(waves, 1) for i, k in enumerate(w)}
@@ -352,6 +359,9 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
             skipped.append((key, "done"))
         elif key in held:
             skipped.append((key, f"OPEN to {held[key]}"))
+        elif key in deferred:
+            skipped.append((key, f"DEFERRED to an occasion by his ruling ({', '.join(deferred[key])}): "
+                                 "neither built nor researched until he takes it up again"))
         elif key in blocked:
             research.append(key)
         elif key in rank:
@@ -389,6 +399,18 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
         return Pick(key, research_only=True, hold="order", blocked_by=list(held_back[key]), skipped=skipped,
                     why=f"no approved cluster may be built now; {ORDER_HOLD}: {held_back[key][0]}")
     return Pick(None, skipped=skipped, why=f"batch {batch.batch_id} has nothing left to hand")
+
+
+def deferred_clusters(clusters, live, deferred_ids, open_in) -> Dict[str, List[str]]:
+    """Pure (CL-703). cluster key -> its open rows, for every cluster whose EVERY open row is DEFERRED
+    (`rulings.deferred_ids`). A cluster with any other open row is still handed: the deferral holds one
+    question, not the unrelated rows filed beside it, and its deferred row stays on `deferred_watch`."""
+    out: Dict[str, List[str]] = {}
+    for c in clusters:
+        rows = [f"CL-{r}" for r in open_in(c, live)]
+        if rows and all(r in deferred_ids for r in rows):
+            out[c.key] = rows
+    return out
 
 
 # --------------------------------------------------------------------------
@@ -534,13 +556,21 @@ def read_world(session: str, *, live=None, assign_root=None) -> Reading:
         if err is not None:
             unread.append(f"the rulings sitting ({type(err).__name__}: {err}): readiness UNVERIFIED")
         waves = [[c.key for c in w] for w in B]
+        try:                                                        # CL-703
+            from adaptive_apex.alerts import rulings as RL
+            deferred = deferred_clusters([c for c in fc.CLUSTERS if c.key not in finished], live_rows,
+                                         RL.deferred_ids(), fc.open_in)
+        except Exception as exc:          # noqa: BLE001 - named in `unread`, as the sitting is
+            deferred = {}
+            unread.append(f"the deferred rulings ({type(exc).__name__}: {exc}): a deferred cluster may be handed")
     held = {k: h[-1].session for k, h in state.items() if h and h[-1].state == "OPEN"}
     table = {c.key: c for c in fc.CLUSTERS}
     # CL-669 / CL-670: the tier gate and ALONE, which `--waves` prints, are ALWAYS given here
     pick = pick_next(batch, waves, blocked=blocked, finished=finished, held=held, known=table,
                      tiers={k: c.tier for k, c in table.items()},
                      alone={k for k, c in table.items() if c.alone},
-                     building=building(state, jobs), gate=dict(getattr(fc, "TIER_GATE", {3: (1, 2)})))
+                     building=building(state, jobs), gate=dict(getattr(fc, "TIER_GATE", {3: (1, 2)})),
+                     deferred=deferred)
     out = Reading(session, free, why, batch, pick, unread=unread)
     if pick.cluster:
         c = table[pick.cluster]

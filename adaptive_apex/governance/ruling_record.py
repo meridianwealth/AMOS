@@ -159,9 +159,17 @@ _PARTIAL = re.compile(
 #: what `ruled_rows` retires, which the CL-394 gate's N7 freezes, and a frozen check is never re-pointed in
 #: the same act as a build (R3). It acts at the two places a deferral can do harm instead: the WRITER refuses
 #: to record such a ruling whole (`plan`), and `rulings.record_gaps` lists a cell recorded whole before
+#: CL-703 (2026-11-13): the third form, a question put to him AGAIN at a named occasion. Addendum 1060 ruled
+#: CL-221 "yes" with "the futures eligibility question raised again by the assistant once the first strategies
+#: are promoted to T2 and Stage 1 is exited"; neither form above matched, the cell was recorded RULED whole and
+#: the dispatcher handed the cluster he had stood down. Measured on the whole ledger 2026-11-13 (repo 309cf184):
+#: this form matches one RULINGS sentence, 1060's; a looser "waits/held ... until" form matched three more that
+#: defer no row's question (836, 843, 1052), so it was not taken (research/R-CL703-deferred-to-occasion.md).
 _DEFERRED = re.compile(
     r"\b(?:set|decided|chosen|ruled|fixed|named)\s+by\s+(?:him|hussain)\s+(?:only\s+)?(?:after|once|when|later)\b"
-    r"|\b(?:his|hussain's)\s+to\s+(?:set|decide|rule|choose)\s+(?:after|once|when|later)\b", re.I)
+    r"|\b(?:his|hussain's)\s+to\s+(?:set|decide|rule|choose)\s+(?:after|once|when|later)\b"
+    r"|\b(?:raised|asked|put|brought|handed|taken\s+up)\s+(?:\w+\s+){0,5}?again\b[^.;]{0,120}?"
+    r"\b(?:once|when|after|at|until)\b", re.I)
 
 # ----------------------------------------------- CL-394: a verb its own clause negates
 _STRUCK = re.compile(r"~~.*?~~", re.S)
@@ -916,8 +924,15 @@ def carries_quote(cell: str, quote: str) -> bool:
 
 def build_cell(cell: str, *, addendum: int, quote: str, on: str, by: str,
                still_open: str = "", history: Callable[[], Sequence[str]] = lambda: (),
-               closes_open: bool = False) -> str:
-    if _cited(cell, addendum):
+               closes_open: bool = False, deferred_to: str = "") -> str:
+    if deferred_to and _cited(cell, addendum):
+        # CL-703: a cell recorded RULED whole from N before the DEFERRED state existed takes N's deferral as a
+        # newer disposition (the newest that speaks governs, `rulings.ruling_cell`); a cell already DEFERRED
+        # is left exactly as it is, which keeps every re-run a no-op
+        from adaptive_apex.alerts.rulings import DEFERRED, ruling_cell
+        if ruling_cell(cell)[0] == DEFERRED:
+            return cell
+    elif _cited(cell, addendum):
         # CL-638: a cell citing N that still reads OWED is the writer's own `--still-open` form. A later
         # WHOLE ruling under the same N that CLOSES in its own words (`closes_open`: `plan` passes it
         # only for `newest_ruling`'s pick), with a quote the cell does not carry, closes the open part:
@@ -931,6 +946,9 @@ def build_cell(cell: str, *, addendum: int, quote: str, on: str, by: str,
             f'"{_short(quote)}"')
     if still_open:
         note += f"; {still_open.strip().rstrip('.')}"
+    if deferred_to:
+        from adaptive_apex.alerts.rulings import DEFERRED_WORDS      # the reader owns the spelling (CL-703)
+        note += f"; {DEFERRED_WORDS} {deferred_to.strip().rstrip('.')}"
     cell = base + note + "."
     if "|" in note or "\n" in cell:
         raise RulingRefused("the note would break the row (a pipe or a newline)")
@@ -1008,6 +1026,7 @@ class Plan:
     skip: frozenset = frozenset()
     head_cells: Dict[str, str] = field(default_factory=dict)          #: row -> the cell at vault HEAD before
     on: str = ""                                                      #: the date the note carries
+    deferred_to: str = ""                                             #: CL-703: the occasion the question waits on
 
     @property
     def changed(self) -> List[str]:
@@ -1023,10 +1042,19 @@ class Plan:
 
 def plan(repo: str, vault: str, addendum: int, rows: Sequence[str], *, on: str, by: str,
          still_open: str = "", queue_fn=None, wc_text: Optional[str] = None,
-         ledger_text: Optional[str] = None, _skip=frozenset()) -> Plan:
-    """Steps (a)-(c). Raises RulingRefused; writes nothing. `_skip` is for the gate's plants."""
-    from adaptive_apex.alerts.rulings import OWED, RULED, ruling_cell
+         ledger_text: Optional[str] = None, _skip=frozenset(), deferred_to: str = "") -> Plan:
+    """Steps (a)-(c). Raises RulingRefused; writes nothing. `_skip` is for the gate's plants.
+
+    `deferred_to` (CL-703) records a ruling that holds the row's question to a named later occasion: the cell
+    reads DEFERRED, so the sitting does not ask it (R2) and the dispatcher does not hand its cluster."""
+    from adaptive_apex.alerts.rulings import DEFERRED, OWED, RULED, ruling_cell
     from adaptive_apex.governance import register_shape as RS
+
+    if still_open and deferred_to:
+        raise RulingRefused("--still-open and --deferred-to together: a part owed NOW is asked now; "
+                            "record one or the other")
+    if deferred_to and ("|" in deferred_to or "\n" in deferred_to):
+        raise RulingRefused("--deferred-to would break the row (a pipe or a newline)")
 
     rows = [r.strip().upper() for r in rows if r.strip()]
     if not rows or any(not re.fullmatch(r"CL-\d+", r) for r in rows):
@@ -1052,14 +1080,20 @@ def plan(repo: str, vault: str, addendum: int, rows: Sequence[str], *, on: str, 
                 raise RulingRefused(f"addendum {addendum} rules {r}, but no quote can be bound to it: "
                                     f"{hits[0].quote_refused} (CL-382); restate the ruling with its "
                                     "quote on the RULINGS line")
-            if not still_open and r in deferred_rulings(block):            # CL-500
+            if not still_open and not deferred_to and r in deferred_rulings(block):     # CL-500, CL-703
                 raise RulingRefused(f"addendum {addendum} rules {r} while deferring part of the decision back "
                                     f"to him ({deferred_rulings(block)[r][1][:140]}); record it with "
-                                    "--still-open naming what is deferred, so the row stays on his queue")
+                                    "--still-open naming what is deferred, so the row stays on his queue, or, "
+                                    "where the ruling holds the question to a named later occasion, with "
+                                    "--deferred-to naming the occasion, so it is neither asked nor handed "
+                                    "until then")
+            if deferred_to and r not in deferred_rulings(block):            # CL-703: the deferral is HIS
+                raise RulingRefused(f"--deferred-to: addendum {addendum}'s RULINGS line defers nothing of {r}; "
+                                    "a row is held from the dispatcher only on his ruling's own words")
             # the record that rules THIS row supplies the quote and the date: a note's own (CL-313)
             quote = hits[0].quote or quote
             dated = hits[0].date or dated
-            if not still_open:                       # CL-638: the NEWEST whole ruling of the row in N
+            if not still_open and not deferred_to:   # CL-638: the NEWEST whole ruling of the row in N
                 nw = newest_ruling(block, int(addendum), r)
                 if nw is not None and nw.quote:
                     quote, dated = nw.quote, nw.date or dated
@@ -1083,7 +1117,7 @@ def plan(repo: str, vault: str, addendum: int, rows: Sequence[str], *, on: str, 
                 break
     on = dated
     p = Plan(addendum=int(addendum), rows=rows, quote=quote, head=head, still_open=still_open,
-             skip=frozenset(_skip), on=on)
+             skip=frozenset(_skip), on=on, deferred_to=deferred_to)
     wl, hl = wc_text.split("\n"), htext.split("\n")
     for r in rows:
         wi, wline = find_row(wc_text, r)
@@ -1097,12 +1131,12 @@ def plan(repo: str, vault: str, addendum: int, rows: Sequence[str], *, on: str, 
         else:
             after = build_cell(before, addendum=addendum, quote=quote, on=on, by=by,
                                still_open=still_open, history=history_cells(vault, r),
-                               closes_open=r in closers)
+                               closes_open=r in closers, deferred_to=deferred_to)
         p.cells[r] = (before, after)
         wl[wi] = set_cell(wline, after)
         hl[hi] = set_cell(hline, after)
         cls, clause = ruling_cell(after)
-        want = OWED if still_open else RULED
+        want = OWED if still_open else DEFERRED if deferred_to else RULED
         if cls != want and "requeue_check" not in _skip:
             raise RulingRefused(f"{r}: the cell would read {cls}, not {want}: {clause}")
         if not still_open and not re.search(rf"\baddendum\s+{int(addendum)}\b", clause) \

@@ -111,7 +111,7 @@ def _print_reverify(repo: str, units, since: str) -> None:
             print(f"      UNCOMMITTED in the tree: {mark(ch['uncommitted'])}")
 
 
-def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None) -> int:
+def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferred_ids=None) -> int:
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except (AttributeError, ValueError):                       # pragma: no cover
@@ -201,6 +201,23 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None) -> int
         except Exception as exc:                       # pragma: no cover
             print(f"REFUSED: the rulings sitting is unreadable ({exc}); "
                   "readiness cannot be shown")
+            return 1
+        # CL-703: a cluster whose every open row he ruled while holding its question to a named later
+        # occasion holds no claim at all (his hand was stood down). The `queue_ids` seam is hermetic, so a
+        # caller that injects the queue and not `deferred_ids` reads no deferral.
+        try:
+            from adaptive_apex.alerts import rulings as RL
+            from adaptive_apex.governance.dispatcher import deferred_clusters
+            dids = (set(deferred_ids) if deferred_ids is not None
+                    else set() if queue_ids is not None else RL.deferred_ids())
+            occ = deferred_clusters([c], FC.open_rows(), dids, FC.open_in).get(c.key) if dids else None
+        except Exception as exc:                       # pragma: no cover
+            print(f"REFUSED: the deferred rulings are unreadable ({exc}); readiness cannot be shown")
+            return 1
+        if occ:
+            print(f"REFUSED: {c.key} is DEFERRED to an occasion by his ruling ({', '.join(occ)}): it holds no "
+                  "claim and is not researched until he takes it up again (tools/rulings_tickets.py lists "
+                  "the occasion)")
             return 1
         hits = FC.ruling_blocked(qids).get(c.key)
         if hits:

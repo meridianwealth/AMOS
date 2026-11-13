@@ -95,8 +95,23 @@ def _print_watch() -> None:
     print(f"\nconditional rulings WATCHED, not asked ({len(rows)}) — owed the moment the trigger holds:")
     for r in rows:
         print(f"  {r['id']}: {r['clause'][:150]}")
+    _print_deferred()
     _print_audit()
     _print_record_gaps()
+
+
+def _print_deferred() -> None:
+    """CL-703: the OPEN rows he ruled while holding their question to a named later occasion. Not asked and
+    not handed, so this listing is where they stay visible: the assistant raises each when its occasion comes."""
+    try:
+        rows = RL.deferred_watch()
+    except Exception as exc:                       # a fault log that cannot be read is said, never silent
+        print(f"\nrulings DEFERRED to an occasion: the fault log could not be read ({exc})")
+        return
+    print(f"\nrulings DEFERRED to an occasion ({len(rows)}) - ruled, not asked, not handed; raise each when its "
+          f"occasion comes:")
+    for r in rows:
+        print(f"  {r['id']}: {r['occasion'][:180]}")
 
 
 def _print_record_gaps() -> None:
@@ -109,7 +124,7 @@ def _print_record_gaps() -> None:
         return
     print(f"\nRULING CELL AND LEDGER DISAGREE ({len(rows)}) - STANDING_RULED: asked, though the ledger says it "
           f"stands ruled (an R2 re-ask: record it); DEFERRED_RECORDED_WHOLE: retired, though the ruling defers "
-          f"part to him (record it with --still-open):")
+          f"part to him (record it with --still-open, or --deferred-to for a named later occasion):")
     for x in rows:
         print(f"  {x['id']} {x['kind']} cell {x['cell']} addendum {x['addendum']}: {x['sentence'][:150]}")
 

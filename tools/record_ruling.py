@@ -8,6 +8,11 @@ r"""RECORD A RULING — once, from the ledger, everywhere it must be read (CL-30
                       flags the row (no session named)
     --still-open TEXT a PART of the row is ruled (e.g. "links 2 and 4 still open"):
                       the cell carries the text, and the row must STAY queued
+    --deferred-to TEXT (CL-703) the ruling holds the row's question to a named later
+                      occasion ("once the first strategies reach T2"): the cell reads
+                      DEFERRED, the row is neither asked nor handed, and it is listed
+                      with its occasion by tools/rulings_tickets.py. Refused unless the
+                      addendum's own RULINGS words defer the row. Nothing is assigned.
     --vault PATH      default: AMOS_VAULT or ~/Documents/AMOS-vault
 
 The assistant runs it in the same turn Hussain rules, after the addendum is on disk.
@@ -64,6 +69,7 @@ def main(argv=None) -> int:
     ap.add_argument("--by", help="who records it (the assistant session)")
     ap.add_argument("--on", help="the ruling's date, YYYY-MM-DD (never read from a clock)")
     ap.add_argument("--still-open", default="")
+    ap.add_argument("--deferred-to", default="", help="CL-703: the occasion his ruling holds the question to")
     from adaptive_apex.governance.vault_path import vault_root
     ap.add_argument("--vault", default=str(vault_root()))
     ap.add_argument("--repo", default=REPO)
@@ -104,7 +110,8 @@ def main(argv=None) -> int:
         ap.error("--addendum, --rows, --by, --on and one of --assign / --unassigned")
     rows = [r.strip() for r in a.rows.split(",") if r.strip()]
     try:
-        p = RR.plan(a.repo, a.vault, a.addendum, rows, on=a.on, by=a.by, still_open=a.still_open)
+        p = RR.plan(a.repo, a.vault, a.addendum, rows, on=a.on, by=a.by, still_open=a.still_open,
+                    deferred_to=a.deferred_to)
     except RR.RulingRefused as e:
         print(f"REFUSED: {e}")
         return 2
@@ -139,6 +146,9 @@ def main(argv=None) -> int:
     for r in p.rows:
         if a.still_open:
             print(f"  {r}: stays queued ({a.still_open}); not assigned")
+            continue
+        if a.deferred_to:                    # CL-703: his hand was stood down; assigning would hand it
+            print(f"  {r}: DEFERRED to an occasion ({a.deferred_to}); not asked, not handed, not assigned")
             continue
         try:
             res = RR.assign(r, addendum=p.addendum, by=a.by, on=a.on,

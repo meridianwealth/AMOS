@@ -1,0 +1,203 @@
+{
+ "R24": {
+  "red": [
+   "the occasion form removed from _DEFERRED: 'raised again ... once X' is not a deferral (L1, L2: CL-221)",
+   "the still-open precedence removed: a part owed now reads DEFERRED and leaves his queue (L1)",
+   "the dispatcher's DEFERRED skip removed: an all-deferred cluster is handed (L1, L2: F71)",
+   "a mixed cluster held: one deferred row holds the unrelated rows beside it (L1)",
+   "negation ignored in the ledger reader: 'not raised again once X' is a deferral (L1)"
+  ],
+  "green": [
+   "deferred_rulings, ruling_cell, deferred_watch, deferred_clusters and pick_next as shipped"
+  ],
+  "same_path": "both legs score the shipped names on a vault file, a ledger text and a batch; a plant replaces exactly one shipped name and nothing else",
+  "seeds": {
+   "fixed": [
+    7,
+    11
+   ],
+   "fresh": "the ordinal of --run-on"
+  }
+ },
+ "run_on": "2026-11-13",
+ "seeds": [
+  7,
+  11,
+  739933
+ ],
+ "n": 2000,
+ "green": {
+  "7": {
+   "L1": {
+    "n": 2000,
+    "misses": 0,
+    "kinds": []
+   },
+   "L2": {
+    "wrong": [],
+    "deferred_ids": [
+     "CL-221"
+    ]
+   }
+  },
+  "11": {
+   "L1": {
+    "n": 2000,
+    "misses": 0,
+    "kinds": []
+   },
+   "L2": {
+    "wrong": [],
+    "deferred_ids": [
+     "CL-221"
+    ]
+   }
+  },
+  "739933": {
+   "L1": {
+    "n": 2000,
+    "misses": 0,
+    "kinds": []
+   },
+   "L2": {
+    "wrong": [],
+    "deferred_ids": [
+     "CL-221"
+    ]
+   }
+  }
+ },
+ "plants": {
+  "occasion_form_removed": {
+   "7": {
+    "red": true,
+    "L1": [
+     "sentence:defer"
+    ],
+    "L2": [
+     "CL-221 not read as deferred in addendum 1060"
+    ]
+   },
+   "11": {
+    "red": true,
+    "L1": [
+     "sentence:defer"
+    ],
+    "L2": [
+     "CL-221 not read as deferred in addendum 1060"
+    ]
+   },
+   "739933": {
+    "red": true,
+    "L1": [
+     "sentence:defer"
+    ],
+    "L2": [
+     "CL-221 not read as deferred in addendum 1060"
+    ]
+   }
+  },
+  "still_open_precedence_removed": {
+   "7": {
+    "red": true,
+    "L1": [
+     "cell:deferred_open"
+    ],
+    "L2": []
+   },
+   "11": {
+    "red": true,
+    "L1": [
+     "cell:deferred_open"
+    ],
+    "L2": []
+   },
+   "739933": {
+    "red": true,
+    "L1": [
+     "cell:deferred_open"
+    ],
+    "L2": []
+   }
+  },
+  "dispatcher_skip_removed": {
+   "7": {
+    "red": true,
+    "L1": [
+     "dispatch:all"
+    ],
+    "L2": [
+     "the dispatcher handed F71-PERMISSION-OWNERS-DISAGREE"
+    ]
+   },
+   "11": {
+    "red": true,
+    "L1": [
+     "dispatch:all"
+    ],
+    "L2": [
+     "the dispatcher handed F71-PERMISSION-OWNERS-DISAGREE"
+    ]
+   },
+   "739933": {
+    "red": true,
+    "L1": [
+     "dispatch:all"
+    ],
+    "L2": [
+     "the dispatcher handed F71-PERMISSION-OWNERS-DISAGREE"
+    ]
+   }
+  },
+  "mixed_cluster_held": {
+   "7": {
+    "red": true,
+    "L1": [
+     "cluster:mixed",
+     "dispatch:mixed"
+    ],
+    "L2": []
+   },
+   "11": {
+    "red": true,
+    "L1": [
+     "cluster:mixed",
+     "dispatch:mixed"
+    ],
+    "L2": []
+   },
+   "739933": {
+    "red": true,
+    "L1": [
+     "cluster:mixed",
+     "dispatch:mixed"
+    ],
+    "L2": []
+   }
+  },
+  "negation_ignored": {
+   "7": {
+    "red": true,
+    "L1": [
+     "sentence:negated"
+    ],
+    "L2": []
+   },
+   "11": {
+    "red": true,
+    "L1": [
+     "sentence:negated"
+    ],
+    "L2": []
+   },
+   "739933": {
+    "red": true,
+    "L1": [
+     "sentence:negated"
+    ],
+    "L2": []
+   }
+  }
+ },
+ "verdict": "GREEN"
+}
