@@ -111,7 +111,12 @@ def _row_cost(r: Mapping) -> Tuple[Optional[float], str]:
     if not fill.get("filled"):
         return None, "the order did not fill"
     if _num(fill.get("fee")) is None:
-        return None, "the venue reported no fee for the fill"
+        # CL-277 (2026-11-13): an adapter that withheld the fee says why (the
+        # IBKR adapter: not terminal, executions short, a unit not declared);
+        # the reason travels so the count names the cause, not only the gap.
+        why = fill.get("fee_why")
+        return None, ("the venue reported no fee for the fill"
+                      + (f": {why}" if why else ""))
     if _num(r.get("reference_px")) is None:
         return None, "no reference quote was recorded at submission"
     try:

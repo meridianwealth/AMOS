@@ -69,9 +69,100 @@ class IBKRBar:
 # WHAT IS NEVER DONE: `order_time` is never read as the fill. Its zone is not
 # stated by the spec, so it is kept RAW (`order_time_raw`) and `open_time` is
 # None — a venue time with an undocumented zone is a record, not an epoch.
-# `fee` is None here: the per-execution `commission` is carried raw on
-# `executions` for CL-277 (cluster F79), which owns the venue's cost.
+# ~~`fee` is None here: the per-execution `commission` is carried raw on
+# `executions` for CL-277 (cluster F79), which owns the venue's cost.~~
+# *(Struck 2026-11-13, CL-277: the fee is read — see the block below.)*
 # ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# CL-277 (F79-VENUE-FILL-FIELDS, 2026-11-13): the fill's COMMISSION, read.
+#
+# THE GAP, NAMED (R3). The adapter never summed a fill's commission, and both
+# of T2's reads of a fill (`t2_live_run._await_fill` and the settlement
+# re-read) call `get_order_status`, which normalised with NO executions — so
+# every IBKR fill reached `exchange_rate_wire.live_costs` without a fee and
+# was counted, never priced. Note: `research/R-CL277-ibkr-fill-commission.md`.
+#
+# THE UNIT TRAP. `realised_fill_cost` takes the fee in the unit the PRICE is
+# in. IBKR prices an LSE line in pence and charges in pounds; the trades row
+# states no currency for `commission` (IB REST API 2.41.0: "Commissions
+# incurred by the execution", a bare string). Measured on the account's own
+# what-ifs (`data/health/ibkr_cost_previews.jsonl`): the commission is stated
+# in the LISTING currency (ISUS and SGLN in GBP, AMD.US in USD), and the price
+# is 1/100 of that money on the LSE lines (price x quantity / amount = 99.7 to
+# 99.8, the residual being ask against last) and 1/1 on AMD.US (1.001). So the
+# fee is the summed commission times the listing's declared price units per
+# unit of its money, and a listing with no declaration gets NO fee, with the
+# reason — never an assumed 1, which would read an LSE fill 100x too cheap.
+#
+# WITHHELD, WITH THE REASON, whenever the commission cannot be read WHOLE:
+# the order is not terminal (IBKR's tiered schedules charge a "Minimum per
+# order", so the executions so far are not the order's fee); the executions
+# read cover less than the filled quantity; any execution carries no number;
+# any execution is not a stock (`sec_type` STK: the listing-currency reading
+# was measured on stocks only — IBKR charges fx in USD, CL-330); the trades
+# read failed or held none of this order's executions.
+# ---------------------------------------------------------------------------
+
+#: Units of the venue's PRICE per unit of the money it charges commission in,
+#: per symbol as the order carries it. R1 — DERIVED FROM DATA, each from the
+#: account's own what-if rows in `data/health/ibkr_cost_previews.jsonl`
+#: (price x quantity / the venue's priced amount): ISUS 99.71..99.85 over five
+#: rows and SGLN 99.81 over one (pence: 100), AMD.US 1.001 over four (dollars:
+#: 1). STRATEGY_HISTORY §32 is the fill-side check: ISUS filled at 7681.00 on
+#: a GBP 76.81 trade. A symbol absent here has NO fee read (the reason says so).
+IBKR_PRICE_UNITS_PER_MONEY_UNIT = {
+    "ISUS": 100.0, "SGLN": 100.0, "SGLN.LSE": 100.0,
+    "AMD.US": 1.0,
+}
+#: The security types whose commission currency was measured as the listing's.
+_FEE_SEC_TYPES = frozenset({"STK"})
+#: The trades read's look-back for a fee, in days: the spec's maximum ("up to
+#: a maximum of 7 days prior"), so a fill settled on a later day than it
+#: executed still finds its executions. Chosen a priori as the venue's bound.
+FEE_TRADES_DAYS = 7
+
+
+def _fill_fee(word: str, filled: float, symbol, execs: list, read: bool) -> dict:
+    """`fee` (in the price's unit, as `realised_fill_cost` takes it), the
+    venue's own sum `fee_money`, the scale between them, and `fee_why` when
+    the fee is withheld. Pure."""
+    out = {"fee": None, "fee_money": None, "fee_price_units_per_money_unit": None,
+           "fee_basis": None, "fee_why": None}
+    if word not in _TERMINAL_WORDS:
+        out["fee_why"] = ("order not terminal: IBKR charges a minimum per ORDER, so the "
+                          "executions so far are not its commission")
+        return out
+    if not read:
+        out["fee_why"] = "the order's executions were not read, so its commission is unknown"
+        return out
+    if not execs:
+        out["fee_why"] = "no executions of this order on the trades read"
+        return out
+    bad = [e for e in execs if str(e.get("sec_type") or "").upper() not in _FEE_SEC_TYPES]
+    if bad:
+        out["fee_why"] = (f"sec_type {bad[0].get('sec_type')!r}: the commission's currency is "
+                          "measured for stocks (STK) only")
+        return out
+    nums = [_num(e.get("commission_raw")) for e in execs]
+    if any(n is None for n in nums):
+        out["fee_why"] = "an execution carries no commission number"
+        return out
+    covered = sum(e["size"] or 0.0 for e in execs)
+    if abs(covered - filled) > 1e-9 * max(1.0, abs(filled)):
+        out["fee_why"] = f"the executions read cover {covered:g} of {filled:g} filled"
+        return out
+    out["fee_money"] = sum(nums)
+    scale = IBKR_PRICE_UNITS_PER_MONEY_UNIT.get(str(symbol or ""))
+    if scale is None:
+        out["fee_why"] = (f"the price unit of {symbol!r} against the money its commission is "
+                          "charged in is not declared (IBKR_PRICE_UNITS_PER_MONEY_UNIT)")
+        return out
+    out["fee"] = out["fee_money"] * scale
+    out["fee_price_units_per_money_unit"] = scale
+    out["fee_basis"] = ("the executions' summed commission, in the listing currency, times "
+                        "the listing's price units per unit of that currency")
+    return out
 
 #: IBKR's order-status words (IB REST API 2.41.0 "Order Status Value"), lower-
 #: cased, to the estate's. An unmapped word reads UNKNOWN, never a guess.
@@ -150,6 +241,8 @@ def normalize_ibkr_order(order_id: str, row: dict, executions) -> dict:
                 "size": _num(e.get("size")),
                 "price": _num(e.get("price")),
                 "commission_raw": e.get("commission"),               # CL-277 reads this
+                "sec_type": e.get("sec_type"),
+                "symbol": e.get("symbol"),
                 "order_ref": e.get("order_ref"),
                 "exchange": e.get("exchange"),
                 "side": _side(e.get("side")),
@@ -175,6 +268,8 @@ def normalize_ibkr_order(order_id: str, row: dict, executions) -> dict:
     else:
         why = "no executions on record for this order"
 
+    symbol = row.get("symbol") or row.get("ticker") or next(
+        (e["symbol"] for e in execs if e.get("symbol")), None)
     out = dict(row)
     out.update({
         "order_id": str(order_id),
@@ -186,9 +281,8 @@ def normalize_ibkr_order(order_id: str, row: dict, executions) -> dict:
         "remaining_quantity": remaining if remaining is not None else 0.0,
         "avg_fill_price": avg,
         "notional_cost": (filled * avg) if filled and avg else 0.0,
-        "fee": None,
-        "fee_why": "IBKR's status carries no commission; each execution's `commission` "
-                   "is carried raw on `executions` — CL-277 (F79) owns the cost",
+        # ~~"fee": None, "fee_why": "... CL-277 (F79) owns the cost"~~ (CL-277, 2026-11-13)
+        **_fill_fee(word, filled, symbol, execs, isinstance(executions, list)),
         "open_time": None,
         "order_time_raw": row.get("order_time"),
         "close_time": close_time,
@@ -198,7 +292,7 @@ def normalize_ibkr_order(order_id: str, row: dict, executions) -> dict:
         "fill_time_share_weighted": weighted,
         "last_execution_time": last if last is not None else last_r,
         "executions": execs,
-        "symbol": row.get("symbol") or row.get("ticker"),
+        "symbol": symbol,
         "side": _side(row.get("side")),
         "order_type": row.get("order_type") or row.get("orderType") or row.get("origOrderType"),
         "client_order_id": row.get("order_ref") or row.get("cOID"),
@@ -561,6 +655,17 @@ class LiveIBKRAdapter(LiveAdapterBase):
             # No trades read here (`sync_order` makes it), so `close_time`
             # is None and says so.
             out = normalize_ibkr_order(str(order_id), row, None)
+            # CL-277 (2026-11-13): a TERMINAL order with a fill also reads its
+            # executions — ONE trades read, over the venue's 7-day bound — so
+            # T2's two fill reads carry the commission. A poll of an order not
+            # yet done stays the one read above. A failed trades read leaves
+            # the fee withheld with the venue's answer as its reason.
+            if out["status"] in _TERMINAL_WORDS and out["filled_quantity"] > 0:
+                execs, exec_outcome = self.fill_executions(str(order_id), days=FEE_TRADES_DAYS)
+                if exec_outcome == "found":
+                    out = normalize_ibkr_order(str(order_id), row, execs)
+                else:
+                    out["fee_why"] = f"executions not read: {exec_outcome}"
             out["status"] = status or "UNKNOWN"
             out["lifecycle"] = (
                 "terminal" if status.lower() in self.TERMINAL_ORDER_STATUSES
@@ -575,15 +680,22 @@ class LiveIBKRAdapter(LiveAdapterBase):
 
     # ------------------------------------------------- CL-228 (F63, 2026-10-15)
 
-    def fill_executions(self, order_id: str) -> tuple:
+    def fill_executions(self, order_id: str, days: int | None = None) -> tuple:
         """`(rows, outcome)`: this order's rows of `GET /iserver/account/
         trades` (the current day's executions — the ones a fill in flight can
         have), or `[]` with `lookup_failed: <reason>`. A failed read is never
         an empty list of executions: the caller records the fill UNTIMED with
-        the reason, not as having no executions."""
+        the reason, not as having no executions.
+
+        `days` (CL-277): the spec's "number of prior days prior to include in
+        response, up to a maximum of 7"; None asks for the current day only,
+        as before."""
         sess = self.state.s
+        path = "/v1/api/iserver/account/trades"
+        if days is not None:
+            path += f"?days={int(days)}"
         try:
-            r = sess.get(self.state._url("/v1/api/iserver/account/trades"),
+            r = sess.get(self.state._url(path),
                          timeout=self.state.cfg.timeout_s)
         except Exception as exc:                  # noqa: BLE001 — reported, not swallowed
             return [], f"lookup_failed: {type(exc).__name__}: {str(exc)[:120]}"

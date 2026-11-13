@@ -252,7 +252,11 @@ def test_the_normaliser_reads_ibkrs_documented_shapes():
     assert st["fill_time_share_weighted"] == pytest.approx(
         (0.4 * EXEC_1_MS + 0.6 * EXEC_2_MS) / 1000.0)
     assert st["open_time"] is None and st["order_time_raw"] == "260805100203"
-    assert st["fee"] is None and "CL-277" in st["fee_why"]
+    # ~~assert st["fee"] is None and "CL-277" in st["fee_why"]~~ — that pinned
+    # CL-277's gap; struck 2026-11-13 by its fix. These executions carry no
+    # `sec_type`, so the fee is withheld and says why
+    # (`tests/test_cl277_ibkr_fill_fee.py` pins the read itself).
+    assert st["fee"] is None and "sec_type" in st["fee_why"]
     assert [e["execution_id"] for e in st["executions"]] == ["a", "b"]
     assert st["executions"][0]["commission_raw"] == "3.00"
     assert is_answer(st)
@@ -342,8 +346,15 @@ def test_get_order_status_keeps_y01s_shape_and_gains_the_quantities(monkeypatch)
     assert st["status"] == "Filled" and st["lifecycle"] == "terminal"
     assert st["filled_quantity"] == 1.0 and st["avg_fill_price"] == 7681.0
     assert st["cum_fill"] == "1.0"                              # raw keys kept
-    assert len(gw.calls) - before == 1                          # no trades read here
-    assert "close_time" not in st or st["close_time"] is None
+    # ~~assert len(gw.calls) - before == 1  # no trades read here~~
+    # ~~assert "close_time" not in st or st["close_time"] is None~~
+    # Struck 2026-11-13 (CL-277): a TERMINAL fill now also reads its
+    # executions, once, for its commission — which also gives T2's FILL row
+    # the venue's own completion time. A poll of an order not yet done is
+    # still the one read (`tests/test_cl277_ibkr_fill_fee.py`).
+    assert len(gw.calls) - before == 2
+    assert gw.calls[-1].endswith("/iserver/account/trades?days=7")
+    assert st["close_time"] == pytest.approx(EXEC_1_MS / 1000.0)
 
 
 def test_the_fill_row_says_which_convention_stamped_it_and_the_ms_unit_never_leaks(tmp_path, monkeypatch):

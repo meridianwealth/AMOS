@@ -134,6 +134,12 @@ def _fill_block(st: dict):
     for k in ("close_time", "fill_ts", "fill_time_basis"):
         if st.get(k) not in (None, ""):
             blk[k] = st.get(k)
+    # CL-277 (2026-11-13): the fee's provenance travels with it — the venue's
+    # own sum in money and the unit scale where read, the reason where
+    # withheld — so the cost reader's count names why a fill has no cost.
+    for k in ("fee_money", "fee_price_units_per_money_unit", "fee_basis", "fee_why"):
+        if st.get(k) not in (None, ""):
+            blk[k] = st.get(k)
     return blk
 
 
