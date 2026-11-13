@@ -2561,6 +2561,7 @@ CL_DISPOSITION: dict = {
     "687": FOLDED_DONE,   # F170: a shadow promotion is applied at the next allocating tick, read from the ledger (7b5b0979, addendum 1221; vault 899a744)
     "711": FOLDED_DONE,   # F85: a schedule declares its spread statistic; the drift reader compares like with like (feb4119f, addendum 1219; vault 7b55694)
     "717": FOLDED_DONE,   # F182: the live disk's free space is sampled and a filling disk pages LIVE DISK FILLING (0070d78b, addendum 1218; vault 4f44ab6)
+    "701": FOLDED_DONE,   # F91: a waiting ALONE claim reserves its place; a new claimant waits behind it (24c2fdb5, addendum 1220; vault de88563)
     # F79 (2026-11-13, A5): CL-713 venue telemetry's fee in bps in one unit, or None where the
     # unit is not established (d682950f; vault d98f5a8)
     "713": FOLDED_DONE,
