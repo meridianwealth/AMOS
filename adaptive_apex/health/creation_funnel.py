@@ -46,6 +46,24 @@ PROVENANCE (R1)
   ~10 families); enough to rank gates, small enough to read per cycle.
 - `PASS_RATE_WINDOW_DAYS = 14` — CHOSEN A PRIORI: two starve windows, so
   the XmR series has something to drift over.
+- `_TAIL_BYTES = 4_000_000` — bounds ONLY the count-bounded read of the
+  newest `TAIL_CELLS` cells (F179 / CL-709, 2026-11-13). DERIVED FROM DATA:
+  `bg_progress.jsonl` rows average 206 bytes (470,163 rows in 96.9 MB on
+  2026-11-13), so 4 MB holds about 16,000 cells, five times the 3,000
+  asked. It no longer bounds a DATED read; see `_ledger_rows`.
+
+DATED READS ARE WHOLE-LEDGER (F179 / CL-709, 2026-11-13)
+=========================================================
+The judgement ledgers are read whole by `_ledger_rows`, never by a byte
+tail. A byte tail cut the 7-day window once `bg_failures.jsonl` passed
+4 MB: on 2026-11-13 (28 MB) the window began 10.3 MB from the end and the
+funnel counted 159 judged where the file held 411. Reading backwards until
+the date leaves the window is NOT a safe economy: `run_on` is not monotone
+in file order (303 inversions measured, a row dated 2022-01-16 written after
+one dated 2026-09-08), so a row's date says nothing about where it lies.
+The cost measured: 0.22 s to read and parse 28 MB. If that becomes material
+the remedy is an index of each segment's newest date, not a byte cap
+(research/R-F179-funnel-tail-window.md section 7).
 """
 
 from __future__ import annotations
@@ -73,11 +91,39 @@ _NUM = re.compile(r"[-\d.]+")
 _TAIL_BYTES = 4_000_000
 
 
+def _ledger_rows(path: str) -> Optional[List[dict]]:
+    """EVERY row of a judgement ledger, for a DATED read (F179 / CL-709).
+    ``None`` when the store is absent or unreadable — the callers must say
+    ABSENT, never zero. Malformed lines are skipped, as `_tail_rows` does.
+    Streams the file line by line; nothing is cached between calls, so a
+    long-running loop holds no copy of the ledger."""
+    out: List[dict] = []
+    try:
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            for line in _jsonl_rows.lines(fh):
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    row = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if isinstance(row, dict):
+                    out.append(row)
+    except OSError:
+        return None
+    return out
+
+
 def _tail_rows(path: str, max_bytes: int = _TAIL_BYTES) -> Optional[List[dict]]:
     """The newest rows of a JSONL file, reading at most ``max_bytes`` from
     the end. ``None`` when the store is absent or unreadable — the callers
     must say ABSENT, never zero. A partial first line (cut by the byte
-    window) is dropped; malformed lines are skipped."""
+    window) is dropped; malformed lines are skipped.
+
+    For a COUNT-bounded read only (the newest N rows). A dated window must
+    use `_ledger_rows`: a byte tail says nothing about which dates it
+    reaches (F179 / CL-709)."""
     try:
         size = os.path.getsize(path)
         with open(path, "rb") as fh:
@@ -132,8 +178,10 @@ def measure_creation_funnel(root: str, today: str, *,
     clock). Returns ``None`` when EITHER judgement ledger is unreadable —
     the store is absent and every caller must say so. Otherwise a dict
     whose every figure names the record it came from."""
-    passes = _tail_rows(os.path.join(root, PASSES_REL))
-    fails = _tail_rows(os.path.join(root, FAILURES_REL))
+    # F179 / CL-709: whole ledgers. Every figure below is a dated window or
+    # the newest pass ever; a byte tail reached neither once a ledger grew.
+    passes = _ledger_rows(os.path.join(root, PASSES_REL))
+    fails = _ledger_rows(os.path.join(root, FAILURES_REL))
     if passes is None or fails is None:
         # Either ledger unreadable => the funnel cannot be measured. A
         # dead passes file read as "zero passes" would be the fabricated

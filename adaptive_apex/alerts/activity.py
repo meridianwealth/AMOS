@@ -195,7 +195,12 @@ def _orders(root: str) -> Tuple[str, Optional[str]]:
 
 
 def _judged_rows(root: str) -> Tuple[List[dict], List[dict]]:
-    passes, failures = _tail(root, PASSES_REL), _tail(root, FAILURES_REL)
+    # F179 / CL-709: the judgement ledgers are read WHOLE. Their callers ask
+    # for the newest judged DAY and a dated window; a byte tail answers
+    # neither once a ledger grows, and `run_on` is not in file order.
+    from adaptive_apex.health.creation_funnel import _ledger_rows
+    passes = _ledger_rows(os.path.join(root, PASSES_REL))
+    failures = _ledger_rows(os.path.join(root, FAILURES_REL))
     if passes is None:
         raise _Absent(PASSES_REL)
     if failures is None:
@@ -222,13 +227,18 @@ def _funnel(root: str) -> Tuple[str, Optional[str]]:
     m = measure_creation_funnel(root, day, window_days=FUNNEL_WINDOW_DAYS)
     if m is None:
         raise _Absent(PASSES_REL)
-    routes = Counter(str(r.get("route") or "route unrecorded") for r in passes
-                     if _in_window(str(r.get("run_on"))[:10], day, FUNNEL_WINDOW_DAYS))
+    from adaptive_apex.research.creation_route import NOMINATION, pass_kind
+    # The funnel's figures are the HUNT's (F127, addendum 1198); a nomination is
+    # counted apart, by the funnel's own owner of the split, so the line never
+    # prints a hunt count beside a breakdown of passes it did not count.
+    routes = Counter(str(r.get("route")) for r in passes if pass_kind(r) == NOMINATION
+                     and _in_window(str(r.get("run_on"))[:10], day, FUNNEL_WINDOW_DAYS))
+    n_nom = m.get("nomination_passes_in_window") or 0
     doors = ", ".join(f"{d} {n}" for d, n in (m.get("failing_doors") or [])[:NAMED_MAX])
-    return (f"{m['state']}: {m['passes_in_window']} passes"
-            + (f" ({_counts(routes)})" if routes else "")
-            + f", {m['failures_in_window']} failures in the {FUNNEL_WINDOW_DAYS} days to {day}; "
-            + f"last pass {m.get('last_pass_on') or 'not on record'}"
+    return (f"{m['state']}: {m['passes_in_window']} hunt passes"
+            + f", {m['failures_in_window']} hunt failures in the {FUNNEL_WINDOW_DAYS} days to {day}; "
+            + f"last hunt pass {m.get('last_pass_on') or 'not on record'}"
+            + (f"; nominated: {n_nom} passes" + (f" ({_counts(routes)})" if routes else "") if n_nom else "")
             + (f"; doors failed most: {doors}" if doors else "")), day
 
 

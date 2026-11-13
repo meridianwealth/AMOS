@@ -258,11 +258,14 @@ def _creation_snapshot(root: str) -> Optional[Dict[str, object]]:
     """The watcher's day is the data's newest day — the same rule the
     funnel history uses everywhere else (no clock in a decision path).
     Returns None when the creation ledgers are absent."""
-    from .creation_funnel import measure_creation_funnel, _tail_rows, \
+    # F179 / CL-709: whole ledgers. The newest judged day is a max over
+    # dates, and `run_on` is not in file order, so a byte tail of
+    # replayed rows named a day years old.
+    from .creation_funnel import measure_creation_funnel, _ledger_rows, \
         PASSES_REL, FAILURES_REL
     days = []
     for rel in (PASSES_REL, FAILURES_REL):
-        for r in _tail_rows(os.path.join(root, rel)) or []:
+        for r in _ledger_rows(os.path.join(root, rel)) or []:
             d = str(r.get("run_on") or "")[:10]
             if d:
                 days.append(d)
