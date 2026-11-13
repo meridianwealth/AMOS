@@ -2552,6 +2552,7 @@ CL_DISPOSITION: dict = {
     # F79 (2026-11-13, A5): CL-277 a terminal IBKR stock fill's commission is read in the price's
     # unit on the read T2 makes, or withheld with its reason (bc732042, 5fc2f30e; vault 3d629e3)
     "277": FOLDED_DONE,
+    "682": FOLDED_DONE,   # F167: a hand's committed research notes carried on the record; release/withdraw read them (addendum 1213)
     # F79 (2026-11-13, A5): CL-713 venue telemetry's fee in bps in one unit, or None where the
     # unit is not established (d682950f; vault d98f5a8)
     "713": FOLDED_DONE,
