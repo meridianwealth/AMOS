@@ -1896,6 +1896,9 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-280 sibling: venue_book reads epoch/'buy' while the IBKR capture
     # holds trade_time string and B/S
     "CL-712": "K05",
+    # the fee's money and the notional's price unit, two owners of one fill's
+    # unit, divided as one
+    "CL-713": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
