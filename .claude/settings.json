@@ -87,20 +87,10 @@
       }
     ],
     "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "py",
-            "args": [
-              "-3.14",
-              "${CLAUDE_PROJECT_DIR}/tools/hooks/prompt_pointers.py"
-            ],
-            "timeout": 30
-          }
-        ]
-      }
-    ],
+  {"hooks": [{"type": "command", "command": "py", "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/tools/hooks/prompt_pointers.py"], "timeout": 30}]},
+  {"hooks": [{"type": "command", "command": "py", "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/tools/hooks/coordinator_stop.py", "--mode", "report"], "timeout": 30}]}
+]
+,
     "PreCompact": [
       {
         "matcher": "manual|auto",
@@ -133,21 +123,10 @@
       }
     ],
     "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "py",
-            "args": [
-              "-3.14",
-              "${CLAUDE_PROJECT_DIR}/tools/hooks/close_rearm.py"
-            ],
-            "asyncRewake": true,
-            "timeout": 43200
-          }
-        ]
-      }
-    ]
+  {"hooks": [{"type": "command", "command": "py", "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/tools/hooks/close_rearm.py"], "asyncRewake": true, "timeout": 43200}]},
+  {"hooks": [{"type": "command", "command": "py", "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/tools/hooks/coordinator_stop.py", "--mode", "report"], "timeout": 30}]},
+  {"hooks": [{"type": "command", "command": "py", "args": ["-3.14", "${CLAUDE_PROJECT_DIR}/tools/hooks/coordinator_figure_check.py"], "async": true}]}
+]
   },
   "statusLine": {
     "type": "command",
