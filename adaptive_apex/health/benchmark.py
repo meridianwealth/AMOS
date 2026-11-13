@@ -1904,6 +1904,8 @@ FAULT_CLASS: Dict[str, str] = {
     # class dial over the whole series vs the stale-share shadow over the dev
     # window only
     "CL-715": "K05",
+    # G6-2's single-look bound built (CL-704) but no production path reads it
+    "CL-716": "K03",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

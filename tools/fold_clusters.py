@@ -2045,6 +2045,15 @@ CLUSTERS = (
         tier=3,
         note="found by A4 under R4 clause (a) building CL-495 (F127), 2026-11-13; registering hold predictions feeds creation_feedback's sizing input, so research first DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: F01 is the judge's validation set, not where a prediction is persisted; F02-GATES-THAT-CANNOT-FAIL: F02 is gates that cannot reject; this gate can, the prediction is simply never resolved; F05-SPAWN-ROUTE-AND-EDGE-MAP: F05 is the spawn route and edge map, not the g3 record.",
     ),
+    Cluster(
+        key="F181-G62-GATES-NOTHING",
+        mechanism="the section 43 G6-2 edge bound is computed on every forward evidence block but no production decision reads it: the allocator that reads it has no caller, and the T2 gate tests no returns",
+        rows=("716",),
+        founded_on=("716",),
+        files=("adaptive_apex/testing/scheduler.py", "adaptive_apex/testing/promotion_judge.py", "adaptive_apex/testing/evidence_sizing.py"),
+        tier=3,
+        note="Logged by A3 at amos-assistant's request (2026-11-13) after F178 / CL-704 closed; raised by A6. Needs a ruling on WHERE G6-2 gates before any build. DECLINED PROPOSALS at intake — F101-SIZER-OMITS-DEPLOYED-FLAT: that mechanism is the sizer's fee basis; this is no reader of the edge bound; F122-SIZE-BY-EVIDENCE-RULING: that mechanism is the sizer label and its ruling (item 11); this is no reader of the edge bound; F16-PAPER-AND-FORWARD-EVIDENCE: that mechanism is the forward series itself (oversampling, quiet vs stuck); this is a consumer missing downstream of it; F178-G62-REPEATED-LOOK: that mechanism is how the bound is computed (repeated look), now fixed; this is that no decision reads the bound.",
+    ),
 )
 
 
