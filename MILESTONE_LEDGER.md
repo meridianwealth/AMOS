@@ -101216,7 +101216,7 @@ FILES. `adaptive_apex/health/fix_loop.py` (`hand_event`, `hand_progress`, `progr
 - Build, focused (CL-706): 29 files, **755 collected, 755 passed**.
 - Fold, focused: `test_one_register`, `test_id_registry`, `test_fold_clusters_open_work`, `test_health_benchmark` and `test_cl135_dial_seed`, **185 collected, 185 passed**.
 
-LEFTOVERS: the class dial reads the holdout while the stale-share shadow reads the dev window only — `CL-715 — logged by the door into F01-JUDGE-VALIDATION-SET, owned by A2`
+LEFTOVERS: the class dial reads the holdout while the stale-share shadow reads the dev window only — ~~CL-715 — logged by the door into F01-JUDGE-VALIDATION-SET, owned by A2~~ (re-tagged 2026-11-13: the hand-off check takes the id alone as the tag, and the row was logged by the door into F01-JUDGE-VALIDATION-SET, owned by A2) `CL-715`
 
 LEFTOVERS: scripts/mc_cost_wiring_proposal.py still measures a dial per worker — `LIMIT — a dated research gate of 2026-10-08 that nothing schedules, every dial it could measure is 0.0 today, and loop_sandbox.install_class_dials is the seam for it if it is ever re-run`
 
