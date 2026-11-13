@@ -100347,3 +100347,50 @@ LEFTOVERS: `run_specifications.register_aux` leaves each registration in the pro
 LEFTOVERS: a gate under the seam tests an aux-fed cell as parity of two flat paths, not against real inputs — `LIMIT — stated in hermetic_aux's docstring; a gate that wants real inputs registers them on both legs, as the cl486 gate does`
 
 FILES. `adaptive_apex/governance/done_index.py`, `tests/test_done_index.py` (`verdicts` only), `tests/test_cl698_done_index_cost.py` (new), `adaptive_apex/testing/t0_parity.py` (`hermetic_aux`, new), `scripts/mc_cl584_one_point_station.py`, `scripts/mc_f102_averaged_trading.py`, `tests/test_cl699_hermetic_aux.py` (new), `research/R-F22-cl698-cl700.md` (new), `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (the fold's data lines only), `MILESTONE_LEDGER.md` (this addendum), `scripts/mc_f21_ninth_fold.py` (`commit_files`, the CL-134 seed). Vault: `05-build/open-items.md`, the three Status cells (5a3cdf0) and their addendum-number correction.
+
+## Addendum 1197 — F122 CL-466 FIXED and folded: item 11's PROVISIONAL label is off every sized basis, which now cites R-CL466-1 (addendum 1008); no mechanism changed (session A8, worktree wt-A8; 2026-11-13)
+
+**Asked for.** F122-SIZE-BY-EVIDENCE-RULING, row CL-466, handed to A8 by the dispatcher on 2026-11-13 from batch B-1b (Hussain, "yes"). Hussain ruled the row in addendum 1008 (2026-10-30), *"yes"*, option (1), as R-CL466-1. Under that ruling, the measured growth trade is item 11's intent and the 30-observation floor stands beneath the shrink. The ruling handed the build three acts: take the label off, cite the ruling in the gate's docstring, and close the row. It said no mechanism changes.
+
+**What was still open, measured on HEAD 40a568f0.** The ruling was fourteen days old, and the label was still on three surfaces:
+- the T2 budget basis: `adaptive_apex/testing/budget_estimator.py`, constant `PROVISIONAL`, *"... awaits the ruling"*;
+- the envelope engine's sizing reason: `adaptive_apex/testing/dynamic_envelope.py`, *"PROVISIONAL (item 11, addendum 322)"*;
+- the nightly line SIZE BY EVIDENCE (item 11): `adaptive_apex/health/full_assurance.py`, *"PROVISIONAL (item 11 ruling open, addendum 322)"*.
+
+The accepted-RED half was already done. `adaptive_apex/governance/accepted_reds.py` carries `scripts/mc_size_by_evidence.py` under R-CL466-1, built by CL-474 (F118, addendum 1010).
+
+**Built (92ad88bb).**
+- One constant, `evidence_sizing.RULED_BASIS`, now names the ruling. It reads *"RULED (R-CL466-1, ledger addendum 1008): the shrink's measured growth trade is item 11's intent, and the 30-observation floor stands beneath it"*. It replaces the label on all three surfaces.
+- The gate's docstring gains a dated note. It says the RED is accepted on the ruling, the result above stays as measured, and the gate should be run pointed away from its committed record (the LIMIT from addendum 1008).
+- `evidence_sizing.py` and `budget_estimator.py` each gain a dated note.
+
+**What the build does that the check does not require (R3).** The ruling is named in one place, item 11's own module. A later amendment of the ruling then moves every sized basis at once, not three strings by hand.
+
+**Plants.** `tests/test_cl466_label_off.py` has four plants, all RED on HEAD 40a568f0, each for its own reason:
+- the constant is absent;
+- the budget basis carries the label;
+- the envelope reason carries the label;
+- the nightly line still reads "ruling open".
+
+Its twin is GREEN on HEAD and after the build. It checks the floor half of the ruling: 29 strong observations (shrink above 0.9) stay UNSIZED_BELOW_FLOOR, and 30 are sized.
+
+**A correction of my own, and the step skipped (drill step 23).**
+- **What happened.** I also reworded the below-floor record's basis (*"recorded for the ruling on whether the shrink supersedes the count"*). The focused set then failed `tests/test_f101_sizer_fixed_fee.py::test_no_series_is_the_pre_build_sizer_field_for_field`, which holds that record field for field against the pre-F101 source.
+- **The fix.** The rewording is reverted. That check was not moved, by R3.
+- **Why reverting is consistent with the ruling.** The ruling's hand covered sized bases, and a below-floor record is not one. The words stand; the ruling now answers the question they were recorded for, and `evidence_sizing.py`'s dated note says so.
+- **The step skipped.** R4 step 4 (who CONSUMES the value): I changed a string before reading what reads it.
+
+**Folded (256371bd).** CL_DISPOSITION gains "466" FOLDED_DONE, and FOLDED_CL_IDS gains it. The unfolded ratchet goes from 81 to 80 with its pin moved to vault 7ab4563, MEASURED with tools/ratchet_pin.py (left since the pin: CL-466; arrived: none); the prior pin is struck in place. Vault Status cell set to FIXED at 482b52a. That cell cites "ledger addendum 1192", a number taken before 1192 to 1196 went to A7, A6, A5, A2 and A4; it is renumbered to 1197 by strike in the vault.
+
+**Suite.**
+- `tests/test_evidence_sizing.py`: 11 collected, 11 passed before and after. Two assertions moved from the label to the ruling, each edited inside its own function.
+- Focused, by the rule at 20690e1e (own tests, gate, `test_select.direct` of the changed paths): 185 collected, 185 passed (1 deselected by the suite's own configuration).
+- The gate was not run, because it rewrites its committed record in place. Its RED is accepted.
+
+LEFTOVERS: the below-floor record still says it is kept "for the ruling on whether the shrink supersedes the count" — `LIMIT — tests/test_f101_sizer_fixed_fee.py holds it field for field against the pre-F101 source; the ruling is cited in evidence_sizing.py's dated note`
+
+LEFTOVERS: the gate rewrites its committed record in place when run — `LIMIT — carried from addendum 1008, now also in the gate's own docstring`
+
+RULINGS: none owed. CL-466 was RULED by Hussain in addendum 1008 (R-CL466-1, option 1) before the build. No provisional was self-resolved.
+
+FILES: adaptive_apex/testing/evidence_sizing.py; adaptive_apex/testing/budget_estimator.py; adaptive_apex/testing/dynamic_envelope.py; adaptive_apex/health/full_assurance.py; scripts/mc_size_by_evidence.py; tests/test_cl466_label_off.py; tests/test_evidence_sizing.py; adaptive_apex/governance/id_registry.py; tests/test_one_register.py; vault 05-build/open-items.md; MILESTONE_LEDGER.md (this addendum).
