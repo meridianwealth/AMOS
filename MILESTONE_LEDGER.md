@@ -101661,3 +101661,90 @@ FILES. `adaptive_apex/governance/fold_claims.py` (`fold`, `decide`, `claim`), `t
 
 *Dated note under addendum 1220, 2026-11-13 (session A2) — two LEFTOVERS tags re-spelled.* tools/handoff_check.py --no-tests read BAD L: the first two LEFTOVERS lines carried a semicolon inside their LIMIT tag, and the reader splits items on a semicolon. Each is struck in place with its words kept, and re-spelled on the next line with commas. Checked with handoff_check.leftovers_lines on this block: every item tagged.
 
+## Addendum 1221 — F170-SHADOW-PROMOTION-NOT-APPLIED: CL-687 FIXED and folded. The focus allocator applies a shadow promotion at the next allocating tick, as the spec says. The challenge's raw-yield comparator against the index's depletion is logged as CL-718 for a ruling (session A8, worktree wt-A8, 2026-11-13)
+
+**The hand.** F170-SHADOW-PROMOTION-NOT-APPLIED#2, row CL-687, was dispatched 2026-11-13 from batch B-2 (Hussain: "yes"). The register row reads `eng | no`.
+
+**Route (R4).** Step 3 answered: the provenance.
+- The spec (`amos_edge_prospecting_v4.yaml`, fabric.shadow_challenge) says a winning shadow patch *"is promoted at the next cadence tick"*.
+- `adaptive_apex/prospecting/focus_allocator.py` `allocate_attention` ledgered the SHADOW_PROMOTION, and `scripts/run_prospecting.py` only printed it. The next tick was top-k by the index again.
+- By G1 the code changes.
+- Step 4, who consumes the value:
+  - `failure_learning.shadow_line` said *"each loss promoted the shadow patch"*, a decision never made;
+  - `receipt_events.focus_set_changes` (CL-381) said a promotion is not a change. It gains a dated note: an APPLIED promotion is now a focus-set change it chains.
+
+**Measured on the live fabric ledger.** Derived from data, grouped by tick id.
+- 94 allocating ticks, 24 promotions.
+- Of the 24 promotions with a later tick, 0 entered that tick's focus and 22 still had the displaced patch there.
+- A4 counted 17 on 2026-11-12. 2026-09-09 alone holds five ticks, so a count by date differs from one by tick. That is recorded, not chosen between.
+- Replay of the fix: 24 of 24 would have entered, 22 into the displaced patch's slot and 2 into the weakest index slot.
+
+**Gap (R3).** No step turned a recorded promotion into a focus change, so the challenge could not correct the focus it challenges.
+
+**Built (7b5b0979).**
+- `focus_allocator.pending_promotion` reads, from the ledger the allocator is handed, the SHADOW_PROMOTION of the last tick that ALLOCATED. A frozen tick writes no focus and is not one. It takes 0.37 s on the live 76 MB ledger.
+- `allocate_attention` applies it:
+  - the promoted patch takes the displaced patch's slot, or the weakest index slot if the index already left that patch out;
+  - the focus size is unchanged;
+  - the governor authorises the slot like any other;
+  - its FOCUS_DECISION carries its own index and basis, and a reason naming the promotion's tick and both patches;
+  - the patch that gave way says so in its frontier note;
+  - an absent patch LAPSES on the record;
+  - an already-focused patch is noted and nothing moves.
+- `AllocationResult.applied` reports it, and `run_prospecting.py` prints it.
+- Untouched: slice 0.10, margin 0.20, the one-per-tick cap, and the comparator (the lowest-ranked focused patch).
+
+**What it does that the check does not require.**
+- The ledger is the carrier, so no caller can drop the promotion.
+- It survives a frozen tick.
+- It replaces and never widens the focus.
+- It goes through the governor.
+- It writes the reason CR-007's change producer chains.
+- It records lapses.
+
+**Tenure: one tick, PROVISIONAL (self-resolved).** The spec says when a promotion applies and is silent on how long it holds, so the index governs again from the tick after (G1: where the architecture is silent, existing behaviour stands).
+
+**Simulation.** `scripts/mc_f170_promotion_tenure.py`, record `artifacts/mc_f170_promotion_tenure.json`, GREEN.
+- Seeds: 7, 11 and 739933 (2026-11-13's ordinal). 60 worlds per kind per seed: healthy, crowded and depleted.
+- The plant `none` (the pre-fix allocator) is RED in 9 of 9 cells, with applied share 0.042 to 0.084.
+- `one_tick` (the build) applies 1.0 and loses nothing against `none`.
+- The shipped `allocate_attention` matched the mirror on 3,240 ticks, 0 mismatches.
+- No holding tenure reaches the pre-registered 0.05 materiality:
+  - `mvt_hold` is +0.018 to +0.027 hits over oracle, and raises the focus share on drained patches from 0.009-0.015 to 0.053-0.070;
+  - `rechallenge_hold` is +0.005 to +0.012.
+- Section 0 of the note discloses the plant criterion's correction and two world calibrations made after the first smoke runs. No policy or materiality figure moved.
+- LIMITs:
+  - the model's focus churns about 1.6-2.1 slots a tick against about 0.2 live;
+  - the worlds are stationary;
+  - hits are presence hits, not edge.
+
+**Found, logged and not built: CL-718.** The challenge promotes on RAW yield, while the index discounts yield by depletion (P-R24).
+- Every one of the 24 live promotions ranked 12th or lower by the index, and 18 ranked 31st or lower.
+- Example, 2026-11-12: forex/global/majors at depletion 0.014 won over equity/EU/staples at 0.381.
+- Two owners of one judgement (R4 clause a). The comparator is pre-registered (KC4-countable), so it is Hussain's to rule, never this build's (R3).
+- Door: vault 3fc472f3, repo 887ca5e0. FAULT_CLASS K05, cluster F183-SHADOW-COMPARATOR-DEPLETION, owned by A8. Ruling cell YES.
+
+**A correction of my own.** The research note's section 2 first said "21 of 24 rank 31-43 of 43". The recount from the per-tick ranks gives 18 ranked 31st or lower. It is corrected in place with a dated parenthetical, before any reader used it. The fault draft was where it was caught. The step skipped was R1's: the figure was written from memory of the rank list, not from the list.
+
+**Drill steps not run, and why.** `fix_loop.py prove`, contract and blind read (steps 11, 16 and 18) were not run. CL-687 is a fold row with no fix-loop row (`fix_loop.py take CL-687` reads *"not a live row in the queue"*). The plant and twin were run directly. The note carries every section the prove would read.
+
+**Tests (focused, CL-706).**
+- `test_select.direct` of the five changed paths plus the new test file: 13 files, 185 collected, 185 passed.
+- The plant `test_plant_a_promotion_enters_the_next_ticks_focus` was RED on ee485b97 for the right reason (the promoted patch was absent from the next focus). The twin is `test_twin_with_no_promotion_the_focus_is_top_k_by_index`. 8 tests are new.
+- Fold: `test_one_register` and `test_id_registry`, 37 collected, 37 passed.
+
+**Vault.** The CL-687 Status cell is FIXED at 899a7446.
+
+**Fold.**
+- 8c4e7425: CL_DISPOSITION "687" is FOLDED_DONE and FOLDED_CL_IDS gains it. The unfolded ratchet goes from 65 to 64, its pin moved from vault 8f8c706 to 899a744, MEASURED with tools/ratchet_pin.py (left since the pin: CL-687; arrived: none). The prior lines are struck in place.
+- Its comments cited "addendum 1217", which A4 took during the commit. They are corrected to 1221 in ec9904cd.
+
+LEFTOVERS: the tenure of an applied promotion is one tick, self-resolved, sent to amos-assistant with its break test — `LIMIT — measured: no holding tenure reaches the 0.05 materiality, gate GREEN on 3 seeds`
+
+LEFTOVERS: the challenge compares raw yield where the index discounts depletion (P-R5 against P-R24) — `RULING CL-718`
+
+LEFTOVERS: the MC's focus churns about ten times the live fabric's, and its worlds are stationary — `LIMIT — measured: stated in the note's sections 0 and 8, it bounds the tenure comparison only`
+
+RULINGS: one asked, CL-718 (the comparator), through the door's ruling cell and the hand-off. One provisional is self-resolved: the one-tick tenure, with the gate as its break test.
+
+FILES. `adaptive_apex/prospecting/focus_allocator.py` (`PendingPromotion`, `pending_promotion`, `_tick_of` new; `AllocationResult.applied`; `allocate_attention`; docstring), `scripts/run_prospecting.py` (`main`), `scripts/receipt_events.py` (docstring), `scripts/mc_f170_promotion_tenure.py` (new), `tests/test_f170_shadow_promotion_applied.py` (new, 8 tests), `artifacts/mc_f170_promotion_tenure.json` (new), `research/R-F170-shadow-promotion-applied.md` (new), all in 7b5b0979, the note's correction in this commit; `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (8c4e7425, ec9904cd); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (887ca5e0, CL-718's door lines); vault `05-build/open-items.md` (899a7446, 3fc472f3); `MILESTONE_LEDGER.md` (this addendum).
