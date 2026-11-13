@@ -100096,3 +100096,77 @@ LEFTOVERS: no reader of an occasion's arrival; the watch lists it and the assist
 RULINGS: none asked. R-CL221-1 is enforced as ruled (the futures question and F71's research held until the occasion), and CL-221's cell is recorded by the record route with that occasion.
 
 FILES. `adaptive_apex/alerts/rulings.py`, `adaptive_apex/governance/ruling_record.py`, `adaptive_apex/governance/dispatcher.py`, `tools/record_ruling.py`, `tools/fold_claim.py`, `tools/rulings_tickets.py`, `tests/test_cl703_deferred_to_occasion.py` (new), `scripts/mc_cl703_deferred_to_occasion.py` (new), `artifacts/mc_cl703_deferred_to_occasion/mc_cl703_2026-11-13.json` (new), `research/R-CL703-deferred-to-occasion.md` (new), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1191 — F117 CL-414 and CL-419 FIXED, and F169 CL-686 FIXED as ruled: the store censuses read the live receipt chain, a governance table is not a learning read, and CL-483's residue rows are listed once and read by no one (session A2, worktree wt-A2; 2026-11-13)
+
+**F117-STAGE-CENSUS-RECEIPTS** (tier 2 since 756100be; research note
+`research/R-F117-stage-census-receipts.md`, sections 1 to 5).
+
+- **CL-414 FIXED** (build 2562ac3b). The store censuses' exclusion now has
+  ONE reading, `loop_stages.census_walks` and `census_excludes`, and all four
+  censuses take it: `loop_stages`, `store_liveness`, `row_integrity` and
+  `store_invariants`. A file in one of `live_stores.FIXTURE_DIRS` that
+  `live_stores.leaves_git` calls live is censused; everything else in an
+  excluded folder stays out. The rule "anything that leaves git" was
+  refuted by measurement: it would admit 3,552 vintage ledgers and 16 pid
+  files. Measured on the live tree, each census gains exactly
+  `data/receipts/chain.jsonl` and loses nothing.
+- **CL-419 FIXED** (build 2562ac3b). `loop_stages.NOT_LEARNING_PREFIXES`
+  adds `adaptive_apex/governance/` to the observer layers, so a
+  classification table's store names are listed under `reads_observer` and
+  never counted as a learning read. Measured: today's learning reads are
+  unchanged, because no governance module in any closure names a loop store.
+  Before the fix, a planted import of `live_stores.py` added 8 to 14 phantom
+  reads per loop pair.
+- Plants in `tests/test_f117_stage_census.py`: two RED on HEAD, then 5 of 5.
+  Closure set (45 files, taken before the focused-set ruling of 20690e1e):
+  - before: 524 collected, 521 passed (the two plants, and cl134);
+  - after: 524 collected, 522 passed (cl134 and the nightly smoke test
+    failing).
+
+**F169-VINTAGE-LEDGER-RESIDUE**, R-CL686-1 RULED by Hussain 2026-11-13, "1"
+(ledger 0266d802). Research and break test:
+`research/R-CL686-vintage-ledger-residue.md`, sections 1 to 7, and
+`scripts/mc_cl686_vintage_residue.py`.
+
+- **CL-686 FIXED** (build 8ed902d0), as ruled.
+  - `config/vintage_residue.jsonl` lists 831 residue rows in 85 ledgers (754
+    store vendor, 77 presample). Each is named by its ledger, its row as
+    recorded, its digest and its observation stamp, and was written by
+    `tools/vintage_residue.py` from the residue's own signature.
+  - `market_data.read_vintages` leaves the listed rows out, and
+    `as_recorded=True` returns every row as written.
+  - No ledger row is edited, voided or removed. The 16 undated orphan
+    ledgers and the 155 derived rows are not listed.
+  - Through the door, no root ledger ends on residue, and the holder anchors
+    (147 of 147) and judged lookups (671 of 671) are unchanged.
+  - Plants in `tests/test_cl686_vintage_residue.py`: 5 passed. The plant and
+    the restore are RED with the door's filter off.
+  - Tests, focused: 481 collected, 481 passed. mc_cl686 is R24 GREEN.
+
+**An incident, recorded in full.** At 15:23 UTC a scratch script of this
+session emptied the vault working copy of `05-build/open-items.md`. It
+opened the destination for writing before reading the source, and the two
+were the same path. F150's `shared_watch` recorded it as EMPTIED (1,534 lines
+to 0) and had kept a copy from 15:21:41. The working copy was restored from
+HEAD within two minutes, and then the 11 uncommitted rows of other sessions
+(CL-143, CL-204, CL-205, CL-255, CL-256, CL-257, CL-260, CL-284, CL-289,
+CL-292, CL-311) were recovered by a three-way merge with no conflicts.
+Nothing was lost. The gap that let the act through is logged as CL-708 (F150, owned by A2; vault 317baed7, class and cluster 11c1b6bb): the
+write-trap refusal matches one name only, not a source and a destination
+bound to the same path. The step skipped was this session's own memory
+note, which names the trap.
+
+LEFTOVERS: the receipt chain is a SHARED store for the tester, so stage 3 grades it per store, not per loop — `LIMIT — measured: the chain's 57 rows are event-gated and store freshness, row integrity and store invariants now read it`
+LEFTOVERS: a classification table outside the observer and governance layers would still read as a learning read — `LIMIT — measured: every multi-loop store-naming module in today's three closures is a genuine reader`
+LEFTOVERS: test_health_nightly_smoke timed out after the F117 fix, also alone (866 s against 840 s) — `LIMIT — measured: the changed functions cost 0.05 s, the machine at 62% CPU with 211 python processes`
+LEFTOVERS: test_cl134_salted_hash_seeds names scripts/mc_f21_ninth_fold.py line 84 — `LIMIT — measured: red before this build, F21's landing`
+LEFTOVERS: old releases read the vintage ledgers raw until a release carrying the door is adopted — `LIMIT — measured: the break test's old-writer arm, which touches only the stored change no reader reads`
+LEFTOVERS: the write-trap refusal passes a source and destination bound to one path under two names — `CL-708`
+
+RULINGS: one ruling built, R-CL686-1 (Hussain 2026-11-13, "1", ledger 0266d802), with no self-resolution. None self-resolved for F117. None asked.
+
+FILES. `adaptive_apex/health/loop_stages.py`, `adaptive_apex/health/store_liveness.py`, `adaptive_apex/health/row_integrity.py`, `adaptive_apex/health/store_invariants.py`, `tests/test_f117_stage_census.py`, `research/R-F117-stage-census-receipts.md` (79cd2131, 2562ac3b), `scripts/measure_f117_stage_census.py` (79cd2131), `tools/fold_clusters.py` (756100be, the re-tier); `adaptive_apex/data_vendors/market_data.py`, `tools/vintage_residue.py`, `config/vintage_residue.jsonl`, `tests/test_cl686_vintage_residue.py`, `research/R-CL686-vintage-ledger-residue.md`, `scripts/measure_cl686_vintage_residue.py`, `scripts/mc_cl686_vintage_residue.py` (30315369, 8ed902d0); `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (fold af361c58: CL_DISPOSITION "414", "419" and "686" FOLDED_DONE, FOLDED_CL_IDS gains all three, the ratchet pin re-measured with tools/ratchet_pin.py); vault `05-build/open-items.md` (01a4e1d6 and 26ebee5d station-1 notes, 68515575 the F117 Status cells, a1117b9a and 90fb5e1a the CL-686 Status cell and the 1186-to-1189 correction); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (11c1b6bb, CL-708's door lines; af361c58 also carries A9's CL-707 door lines at amos-assistant's word); `MILESTONE_LEDGER.md` (this addendum).
+
+Evidence: the live stores this addendum cites (the receipt chain, the vintage ledgers) are held at evidence@c0acf1f2e17b.
+Numbering: this addendum was drafted as 1186, then 1189; 1186 is A7's, 1187 A8's, 1188 A6's, 1189 A9's and 1190 A4's. The vault cells that cited the earlier numbers are corrected by strike (a1117b9a, 90fb5e1a).
