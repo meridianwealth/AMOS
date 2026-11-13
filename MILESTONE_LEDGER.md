@@ -100247,3 +100247,26 @@ LEFTOVERS: the sampler's realtime p90 takes int(0.9(n-1)) while quote_rth_summar
 RULINGS: none asked. None needed: the count rule was engineering's, and no registered figure moves.
 
 FILES. `adaptive_apex/execution/spread_estimate.py`, `adaptive_apex/execution/quote_windows.py`, `scripts/ibkr_quote_spread.py`, `scripts/mc_cl287_quote_session_count.py` (new), `tests/test_cl287_quote_session_count.py` (new), `artifacts/mc_cl287_quote_session_count/mc_cl287_2026-11-13.json` (new), `research/R-CL287-quote-sampler-session.md` (new), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1193 — F141 CL-575 FIXED and folded: the library's two files moved into the legend folder, the last step of R-CL575-1, once the adopted release counts the earlier looks from the frozen record; the freezer, the last entry point that read the source, refuses by the ruling (session A6, worktree wt-A6; 2026-11-13)
+
+**Hand.** F141#3, handed by amos-assistant from batch B-1 (Hussain, 2026-11-12: "approved and keep f85"), under R-CL575-1 (addendum 1089). Addendum 1099 built the reader and held the move.
+
+**Why the move could go now.** Addendum 1099 held it because the running release returned an empty table on `OSError`. `releases/current` is now a junction onto r20261111-b88fad4, adopted 2026-11-11. That release's `family_scope.prior_library_looks` reads `library_retired.read_rows`, which raises `LibraryLooksLost`, and a grep of its `adaptive_apex/`, `scripts/` and `tools/` finds the old JSON named only by the five runners that refuse by name and in one comment. The legend rule is lifted for this one move on Hussain's "yes" (addendum 1099), and for nothing else.
+
+**The gap.** `scripts/freeze_library_looks.py` was the last entry point that opened the source. Its `--write` and `--prove` raised FileNotFoundError on the missing path (measured on HEAD d931b7e7), naming no ruling. Pointing it at the legend folder instead would have made the legend folder a reference.
+
+**What landed.**
+- Build c660e4e2: `data/specifications/section_e_library_2026-08-25.json` and `ARCHIVE_Strategy_Scorecard_v1.7_LLM_panel.xlsx` moved to `legend/library_retired_2026-11-13/` (git renames, 100%). In the shared tree both old copies were REMOVED by the route and both new ones CREATED. `scripts/freeze_library_looks.py` `main` refuses by the ruling before it reads anything; `table_digest` stays importable for the gate. `research/R-CL575-library-retired.md` gains a dated section covering the route, the differential, the gap, the classification, the pre-mortem, the own measurement and the agreement.
+- Vault 60ba40b: CL-575's Status cell reads FIXED (HEAD-plus-mine blob).
+- Fold 6703fa7d: `CL_DISPOSITION` "575" is FOLDED_DONE, and `FOLDED_CL_IDS` gains it. The unfolded ratchet moves from 85 to 84, MEASURED with `tools/ratchet_pin.py` at vault 60ba40b (left since the pin: CL-575; arrived: none).
+
+**Proof.** The plants are in `tests/test_cl575_library_moved.py`. Four were RED on HEAD d931b7e7 (the freezer raised FileNotFoundError and LibraryLooksLost instead of refusing; neither file had moved). The twin's digest half was green on HEAD, and after the move the F04 table still hashes to the gate's pin 88f9b569 with the source gone. The gate `scripts/mc_cl575_library_looks.py` reads GREEN on the moved tree, all five plants fired. Focused set (CL-706): 137 collected, 96 passed, 41 skipped, 0 failed. Of the skips, 19 are new, all with the reason "strategy scorecard workbook not present": 8 in test_scorecard_ranking, 5 in test_counterparty_column_excluded, 5 in test_dissent_shadow_excluded, 1 in test_scorecard_traceability. Addendum 1099 estimated about 26, and Hussain approved the skips on that estimate. The other 22 were already skipping under the 2026-11-06 retirement. Fold: test_one_register and test_id_registry 37 collected, 37 passed, the same as at the F17 fold; `tools/fold_clusters.py` --check OK. No test was deleted.
+
+**Learn.** The fold queue: amos-assistant asked me to release the fold units after my fold had already landed, because the message was read after the commit. A fold taken inside a build's own claim jumps the queue the assistant runs. Next time I claim fold units only when the assistant says it is my turn.
+
+LEFTOVERS: five dead scripts under `legacy/one_shot_scripts/` still name the old JSON path; they are outside every census and run nowhere — `LIMIT — the legacy folder is archived code, left as it stands`
+LEFTOVERS: whether F67's open library fidelity rows still earn their build — `RULING CL-575`
+
+RULINGS: CL-575 built as R-CL575-1 was ruled (addendum 1089), with the move approved by Hussain at the prod-55 terminal, "yes" (addendum 1099). None self-resolved.
+FILES: `legend/library_retired_2026-11-13/section_e_library_2026-08-25.json` (moved); `legend/library_retired_2026-11-13/ARCHIVE_Strategy_Scorecard_v1.7_LLM_panel.xlsx` (moved); `scripts/freeze_library_looks.py`; `tests/test_cl575_library_moved.py` (new); `research/R-CL575-library-retired.md`; `adaptive_apex/governance/id_registry.py`; `tests/test_one_register.py`; vault `05-build/open-items.md`; `MILESTONE_LEDGER.md` (this addendum).
