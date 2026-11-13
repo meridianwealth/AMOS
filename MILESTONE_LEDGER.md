@@ -99719,3 +99719,54 @@ LEFTOVERS: `tests/test_r24_proposal_legs.py` reads 45 against a pin of 2 and is 
 RULINGS: none asked by this addendum. Three of Hussain's are built on, each recorded in its own ledger note: the restructure directed (6f7f115b), CL-679 step 1 RULED (0d3eed58), CL-679 step 3 RULED (680102f8). None self-resolved. CL-679 stays OPEN for the unruled steps.
 
 FILES. `CLAUDE.md`, `CLAUDE_DETAIL.md` (new), `POINTERS.md` (new), `tools/claude_md_split.py`, `tools/claude_md_core.template.md` (moved from the drafts folder), `tools/hooks/prompt_pointers.py` (new), `.claude/settings.json`, `.claude/skills/where/SKILL.md` (new), `tests/test_f164_cutover.py` (new), `tests/test_claude_md_makes_no_stale_claims.py`, `tests/test_claude_md_rule_mapping.py`, `research/R-F164B-routing.md`, `research/F164-drafts/settings.json.proposed` (new), `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1182 — F110-LEARNED-GATE-CR007: CL-381 FIXED — the learned ledger publishes only a change that signed CR-007 describes and that the ledger reproduces. Lessons are no longer published as learning (session A4, worktree wt-A4; 2026-11-13)
+
+**The hand.** F110-LEARNED-GATE-CR007#2, row CL-381, dispatched 2026-11-12 from batch B-1 (Hussain: "approved and keep f85"). The ruling was already given: ledger addendum 886, Hussain, "yes", option (a). The cluster was re-tiered 3 to 2 on amos-assistant's word that re-tiering is engineering (11dfc151), on the basis that no `HC.` question reads the `learned` key, re-checked at build start.
+
+**Route (R4).** The claim: `adaptive_apex/reporting/l_emitter.py` `learned_gate` passed *"only with ALL of who ... what ... ev ... eff ... and rcp"* and tested only that the five strings were non-empty, while `_learned` offered every lesson receipt.
+- The record at step 5: on 2026-11-12 the live ledger published **39 rows, all decay-monitor lessons**, each ending "Not a retirement on this reading". The fault row measured 2 on 2026-10-23.
+- **A correction of my own, found at step 4.** The research note's section 2 said the fabric's SHADOW_PROMOTION rows were a recorded change. They are not. `scripts/run_prospecting.py` only prints a promotion, and on the fabric ledger **0 of the 23 promotions with a later tick entered the next tick's focus, and 17 still had the displaced patch there.** The step skipped was R4 step 4, who consumes the value. Logged through the door as CL-687.
+
+**Built (4e2606c7).**
+- **The gate.** `l_emitter.cr007_refusal` reads CR-007's five conditions as conditions: a named component and a named parameter with an old and a new value that differ; evidence with a window, a source and a count of at least one; a named effect; a receipt; and the change RE-DERIVED from the ledger rows the receipt names. With no ledger reader nothing passes. A published row carries CR-007's seven contract fields only.
+- **The candidates.** `_learned` offers `change` receipts only. Lesson receipts stay on the chain as evidence.
+- **The producer.** `scripts/receipt_events.py` `focus_set_changes` chains one change per allocator tick whose focus set differs from the previous tick's, with the old value written at the event. Ticks are grouped by the entry id's tick prefix, never by date: five live dates hold several ticks with different sets, and a date's union is a set no tick ever had.
+- **The cost.** `ledger_resolver` keeps an index per store and event and reads only appended bytes: 0.18 s cold and 0.01 s warm, against 3.6 s for a full scan of the 76 MB fabric ledger on every emit. `render_l` runs from three loops.
+- **The two ruled pins** changed in the same act, by function identity: `tests/test_receipts_chain.py` `test_invariant_4_receipts_precede_consequences` and `tests/test_l_emitter.py` `test_cr007_gate_is_a_mechanism_not_a_comment`.
+- `gate_report.NON_RECORD_SITES` declares the gate's temporary-ledger write.
+
+**What the mechanism does that the check does not require (R3).** The two pins would pass with a gate that trusts the receipt. The gate re-derives the change from the ledger at every emit, so a receipt whose rows are gone or disagree stops publishing.
+
+**Measured on a copy of the live stores (2026-11-12).** Before: 39 published, all lessons. After: **19 focus-set changes over 13 dates**, every one reproduced, chained in 0.3 s, and a second run chains none. The copy is not the live tree, so the live chain and its anchor were not touched.
+
+**Gate.** `scripts/mc_cl381_learned_gate.py`, pre-registered in its docstring before the first run: random fabric ledgers through the real producer, chain and gate, with truth from the generator. **GREEN on seeds 20261112, 381, 7 and the fresh 5113, 40 worlds each, I1 to I7**, recorded under the gate's own folder in `artifacts/`. True changes equal published changes on every seed.
+- `--plant-head` (the five-key gate offering lessons) fails I3.
+- `--plant-by-date` fails I1 or I2.
+- `--plant-no-reproduce` fails I4.
+- `--plant-stale-cache` fails I2.
+
+**Research (graded, read from the primary texts).** PeerReview (Haeberlen, Kouznetsov and Druschel, SOSP 2007, A) verifies by *"replaying their logs using the system's existing reference implementation"*. Crosby and Wallach (USENIX Security 2009, A): *"Auditing cannot be avoided"*. The source that argues the other way (May, Kurrent blog, B, sells an event store): a projection that reads outside its log makes *"rehydration ... indeterministic"*. That cost is real here and is accepted with a bound: the ledger read can only confirm or refuse a value stored at the event, so a lost row removes an entry and never adds one. `research/R-F110-learned-gate-cr007.md` sections 7 to 9.
+
+**Suite.**
+- **New:** `tests/test_cl381_learned_gate.py`, 16 tests. Ten plants failed on HEAD before the fix, including the live fault. All 16 pass after.
+- **Closure set:** test-select-4 over the changed paths plus the censuses that read `scripts/`, 321 files, on exports of base 55ba4ebc.
+  - before: 5,682 collected, 5,548 passed, 28 skipped, 106 failed;
+  - after: 5,698 collected, 5,564 passed, 28 skipped, 106 failed.
+- **The 106 are the same node ids on both sides, compared by name.** The exports carry no `.git` and no live stores. They were not diagnosed one by one.
+- **Not re-run after the sync onto e57bf3be:** the build landed on a later head than the exports. On that head the changed files' own tests and the census files were re-run in the worktree: 60 passed, and 134 of 135 passed. The one failure is `test_r24_proposal_legs`' note-count ratchet, which read 45 notes against its limit of 2 before this note was touched; this note now conforms.
+- **Fold:** `test_one_register`, `test_id_registry` and `test_fold_clusters_open_work`, 46 collected, 46 passed.
+
+LEFTOVERS: a fabric shadow promotion is ledgered and never applied — `CL-687`
+
+LEFTOVERS: the live ledger keeps publishing lessons until a release carrying 4e2606c7 is adopted — `LIMIT — the standing loops run a release, and adoption is Hussain's act under F109`
+
+LEFTOVERS: the learned key now depends on the fabric ledger as well as the chain, so a lost ledger row removes a published entry — `LIMIT — CR-007's fifth condition is present tense, and the direction is one-way by the gate's I2 and I4`
+
+LEFTOVERS: no health question reads published learned rows whose change cannot be reproduced — `LIMIT — the gate now refuses them at the emit, so the question would read an empty set, and section 6 of the note marks it optional`
+
+LEFTOVERS: failure_learning keeps its wider learned status word for the allocator and the judge — `LIMIT — addendum 886 says name it and do not merge it, and its fabric line is CL-687's`
+
+RULINGS: CL-381 was RULED in addendum 886 and is built as ruled. One self-resolved provisional, **R-CL381-1**: of the producers the ruling's break test named, none records an applied change, so the ONE producer admitted is the focus allocator's focus set, with its old value written from the previous tick at the event. It rests on the ruling's own clause, *"a producer that cannot name its old value cannot qualify"*. Researched and break-tested (the note's sections 7.8 and 8). IN FORCE, AWAITING PRESENTATION, sent to amos-assistant. Reverted by removing the change loop in `receipt_events._run`, after which the ledger reads empty.
+
+FILES: adaptive_apex/reporting/l_emitter.py; adaptive_apex/governance/gate_report.py; scripts/receipt_events.py; scripts/mc_cl381_learned_gate.py; tests/test_cl381_learned_gate.py; tests/test_l_emitter.py; tests/test_receipts_chain.py; research/R-F110-learned-gate-cr007.md; artifacts/mc_cl381_learned_gate/gate_seeds_20261112_381_7_5113.json (all 4e2606c7); tools/fold_clusters.py (11dfc151, the re-tier and CL-681's cluster line; 55ba4ebc, cluster F170); adaptive_apex/health/benchmark.py (55ba4ebc, CL-687's class); vault 05-build/open-items.md (91f1349c, the CL-687 row; fd30564d, CL-381's Status cell); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (e504e07a, the fold: CL_DISPOSITION "381" FOLDED_DONE, FOLDED_CL_IDS, the ratchet 78 to 79 with its pin moved to vault fd30564, MEASURED with tools/ratchet_pin.py); MILESTONE_LEDGER.md (this addendum).
