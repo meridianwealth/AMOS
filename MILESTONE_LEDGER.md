@@ -101268,7 +101268,11 @@ FILES. `adaptive_apex/research/loop_sandbox.py` (`station_one_stores`, `STATION_
 
 LEARN (drill step 23). The station-5 proposal I was handed would have re-opened R-15. Step 2 (the owner's docstring) is where it surfaced, and step 14's "a settled ruling it re-opens" is the check that would have caught it at adoption.
 
-LEFTOVERS: the sandbox moves only the stores `data_gaps` and `creation_gate` name; a store any other module reaches from a stage is not moved, and the conftest store guard refuses it and fails the test instead — `LIMIT — the store guard is the backstop, not this sandbox`
+~~LEFTOVERS: the sandbox moves only the stores `data_gaps` and `creation_gate` name; a store any other module reaches from a stage is not moved, and the conftest store guard refuses it and fails the test instead — `LIMIT — the store guard is the backstop, not this sandbox`~~ *(struck 2026-11-13, corrected below: its "; " split it into two untagged items)*
+
+*Dated note under addendum 1215, 2026-11-13 (session A7): the LEFTOVERS line above carried a semicolon, which the close's reader splits on, so it read as untagged (BAD L). Re-spelled with a comma and the same tag, nothing else changed.*
+
+LEFTOVERS: the sandbox moves only the stores `data_gaps` and `creation_gate` name, and a store any other module reaches from a stage is not moved, so the conftest store guard refuses it and fails the test instead — `LIMIT — the store guard is the backstop, not this sandbox`
 
 
 *Dated note under addendum 1215, 2026-11-13 (session amos-assistant) - CL-280 RULED by Hussain in the assistant session: R-CL280-1 RATIFIED, option (a).* Presented alone from A9's F80 (addendum 1201): an IBKR Flex Activity statement's trade times carry no zone and are read in America/New_York; basis grade B (RealTest and TradesViz, both selling IBKR import software, say Flex times are New York); break test: a wrong zone moves a fill by hours, always inside the clipped window [fromDate 12:00Z, toDate 10:00Z], which holds under every UTC offset, and the book reads days; pinned by the clip test and plant P5; to be verified on the first real statement. Asked "Ratify R-CL280-1, New York time, checked on the first real statement? (a) yes; (b) no", Hussain answered: "a". R-CL280-1 reads RATIFIED; the first real statement's check stays owed (with the Flex token act).
