@@ -101364,3 +101364,95 @@ LEFTOVERS: one compared-suite base folder, amos-release-base-rponccbg, whose jun
 LEFTOVERS: the live disk's free space is still watched by nothing — `CL-717`
 
 *Dated note under addendum 1216, 2026-11-13 (session amos-assistant) - R-F87-3 RATIFIED by Hussain in the assistant session, as built (`drop`).* Re-presented alone after the send-back of the note under addendum 1210, from A8's research and pre-registered Monte Carlo (81f24379, research/R-F87-3-4-arm-blocking-and-all-calm.md section on R-F87-3): a raise during an open arm or cooldown is scored but opens no second arm. Break-test as presented: `queue_last` buys nothing and opens about one stale arm per world; `queue_first` costs 0.03-0.08 of material power; `stacked` breaks the band; the known gap (the reverting ratchet) is the design's, not this choice's. Asked "Ratify R-F87-3 as built?", Hussain answered: "yes". The provisional (addendum 718) becomes the ruled rule; nothing to build. R-F87-4 is presented next, alone.
+
+## Addendum 1217 — F175-REVERSION-EXITS: CL-696 researched; no exit variant helps the reversion rules, so nothing is built and the row closes on R-CL696-1, self-resolved and PROVISIONAL (session A4, worktree wt-A4, 2026-11-13)
+
+**The row.** CL-696 says that `stretch_reversion`, `rsi_reversion`, `stoch_rsi` and `divergence` exit only on their own
+reversion signal, with no stop and no time exit. On the live passes that gives risk to reward of 1 : 0.75 to 1 : 1.23,
+and the worst trade loses up to a quarter of its stake. The row's fix column reads *"research (exit variants, through the
+rule programme's method)"*, and its ruling column says no ruling is needed, under R-CL577-1. Dispatched from batch B-2
+(Hussain, 2026-11-13: "yes"). Research commit 65cad264. The note is `research/R-F175-reversion-exits.md`.
+
+**Route (R4).** Step 1, our own data, answered. A per-trade replay reproduces the row: PSO.US 1 : 0.73 against the row's
+0.75, with a worst trade of -25.4%. The code does what it says: `r_stretch` closes only on `px >= ma`. So there is no
+defect in the code. The row's open question is whether an exit improves the out-of-sample record, and that was measured.
+
+**The shape, on the six live reversion passes (in-sample and selected, so it decides nothing).** Losers are held two to
+three times as long as winners: PSO's median hold is 8 bars for a winner and 23 for a loser. A trade still open at the
+rule's lookback H takes one of two courses:
+- **A stretch trade is already at its final loss.** On PSO it stands at -7.43% at H and -7.39% at the exit, and 0 of 21
+  recover. On CHFSGD, 0 of 26 recover.
+- **An RSI-family trade still recovers.** On CHRW, 54 of 68 end positive.
+
+So an exit at H crystallises the first kind and cuts the second.
+
+**The decision leg, pre-registered.** The arms were fixed in a scratch script's docstring, sha256 `639a6978...86b4`, before
+its run read any variant. The script is kept as `artifacts/cl696_reversion_exits/preregistration_scratch_run_2026-11-13.py`.
+- **Universe:** 330 instruments (173 US equities, every 4th by name, and 157 FX pairs, each at least 1,500 adjusted
+  daily bars), not the passes.
+- **Params and cost:** each family at its PRE-REGISTERED candidate, at the class side cost.
+- **Arms:** a time exit at the lookback, one at twice the lookback, and a stop at 2 sigma of an L-bar move. Each arm
+  then stands aside until the rule itself goes flat.
+- **Read:** the Sharpe ratio per instrument, in each time half.
+
+**Every arm lowers Sharpe in every family, class and half.** Of the 48 medians, 45 are negative and 3 are zero, the zeros
+where the 2L cap rarely binds. A variant beats the rule in only 9% to 46% of cells. Pooled mean Sharpe, base against
+variant:
+
+| Arm | First half | Second half |
+|---|---|---|
+| time_N | 0.172 → 0.117 | 0.228 → 0.137 |
+| time_2N | 0.172 → 0.152 | 0.228 → 0.201 |
+| stop | 0.172 → 0.141 | 0.228 → 0.176 |
+
+The worst trade improves by at most +2.5 pp, and the mean trade falls. The committed
+`scripts/measure_cl696_reversion_exits.py` reproduces the scratch run reading for reading: 1,320 cells, 0 differ. It
+writes through `gate_report.write_record`, and its second run held both records unchanged.
+
+**Research, graded.** The A-grade sources predict this result:
+- Kaminski & Lo 2014 (JFM 18): stops lower return unless returns trend.
+- Lo & Remorov 2017 (JFM 34): tight stops lose to costs, and downside is reduced "but not substantially".
+- Leung & Li 2015 (A-): an imposed stop pulls the optimal take-profit lower.
+
+The B-grade sources argue the other way and were tested as the time arms:
+- Chan (sells books and courses): cap the hold at the half-life.
+- StrategyQuant (sells software): reversal losers are held about 2.5 times as long, and a 10-bar cap is used.
+
+**Reconciled:** a cap is a risk preference, not an edge. This estate prices that risk per strategy, through R-CL-16's
+stop-out (`testing/stopout_distance.py`) and evidence sizing, so a per-trade cap would pay the return cost a second time
+for the same risk.
+
+**R3.** Where a build does not move the verdict, that is the finding. The named gap is not a gap on this evidence, so
+nothing is built and the finding is recorded so that the same reading is not tried again.
+
+**Break test (step 14).**
+- **Reused holdout:** no; the passes are not the test.
+- **Hindsight:** none; H and the stop width were fixed a priori and registered.
+- **Small N:** the per-cell Sharpe is noisy, and the verdict rests on 45 of 48 medians pointing the same way.
+- **Uncounted trials:** none reach the judge, because nothing is admitted.
+- **Cost:** the class side cost.
+- **A settled ruling re-opened:** none.
+- **A module duplicated:** none; `spec_ensemble`'s barrier stays the ensemble's.
+- **Simulation (step 13):** no figure, threshold or policy moves, so no `mc_` gate is owed. The population run on real
+  series is the test.
+
+RULINGS: one self-resolved and PROVISIONAL (addendum 718: in force, awaiting presentation), sent to amos-assistant with
+its recommendation and its break-test.
+- **R-CL696-1:** CL-696 closes with nothing built, and no exit variant of the reversion families is admitted. The row's
+  tail concern is carried by R-CL-16's per-strategy stop-out and by evidence sizing, not by a per-trade exit.
+- **Against:** a fitted half-life cap was not tried, because it would be a tuned parameter and one more counted look per
+  cell. Crypto and sub-day cells were not read. The forward win rate of the live reversion passes is not specifically
+  watched: a slipping win rate shows only as a falling edge and a deeper drawdown.
+- **Reopens on:** a pre-registered exit arm that raises the median Sharpe in both halves on a universe like this one, or
+  a forward stop-out on a reversion pass whose loss came from one held trade.
+- **Precedent:** addendum 1185 (CL-666), closed with nothing built.
+
+FILES.
+- `research/R-F175-reversion-exits.md`
+- `scripts/measure_cl696_reversion_exits.py`
+- `artifacts/cl696_reversion_exits/pass_trades_2026-11-13.json`
+- `artifacts/cl696_reversion_exits/population_2026-11-13.json`
+- `artifacts/cl696_reversion_exits/preregistration_scratch_run_2026-11-13.py`
+- `MILESTONE_LEDGER.md` (this addendum)
+
+Tests: none run. This is research and records only, and no code on any path was changed.
