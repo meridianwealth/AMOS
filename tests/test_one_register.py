@@ -1174,8 +1174,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "d3aac96517c207c1bd10888ede07542dc89cecbe"~~   # its pin, struck 2026-11-13 by the F84 / CL-287 fold below
 #: ~~UNFOLDED_CL_BASELINE = 80   # 2026-11-13 by the F84 / CL-287 fold (A7, ledger addendum 1192; left since the pin: CL-287; arrived: none) MEASURED with tools/ratchet_pin.py at vault d3aac96~~   # struck 2026-11-13 by the F35 / CL-703, CL-707 fold below
 #: ~~UNFOLDED_CL_VAULT = "d3aac96517c207c1bd10888ede07542dc89cecbe"~~   # its pin, struck 2026-11-13 by the F35 / CL-703, CL-707 fold below
-UNFOLDED_CL_BASELINE = 78   # 2026-11-13 by the F35 / CL-703, CL-707 fold (A9, ledger addenda 1189 and 1195; left since the pin: CL-703, CL-707; arrived: none) MEASURED with tools/ratchet_pin.py at vault d3aac96
-UNFOLDED_CL_VAULT = "d3aac96517c207c1bd10888ede07542dc89cecbe"
+#: ~~UNFOLDED_CL_BASELINE = 78   # 2026-11-13 by the F35 / CL-703, CL-707 fold (A9, ledger addenda 1189 and 1195; left since the pin: CL-703, CL-707; arrived: none) MEASURED with tools/ratchet_pin.py at vault d3aac96~~   # struck 2026-11-13 by the F150 / CL-708 fold below
+#: ~~UNFOLDED_CL_VAULT = "d3aac96517c207c1bd10888ede07542dc89cecbe"~~   # its pin, struck 2026-11-13 by the F150 / CL-708 fold below
+UNFOLDED_CL_BASELINE = 78   # 2026-11-13 by the F150 / CL-708 fold (A2, ledger addendum 1196; left since the pin d3aac96: CL-708; arrived: CL-711) MEASURED with tools/ratchet_pin.py at vault 8455e49
+UNFOLDED_CL_VAULT = "8455e4900831584b181af8c2b05179ea794b02b6"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2318,6 +2320,7 @@ FOLDED_CL_IDS = frozenset({
     "287",    # FOLDED_DONE - the quote sampler counts a sample by the session its quote belongs to, not by grade alone (F84, addendum 1192)
     "703",    # FOLDED_DONE - a ruling deferring a row's question to a named occasion is the record state DEFERRED, not asked, not handed (F35, addendum 1189)
     "707",    # FOLDED_DONE - the board's --waves and --status read the dispatcher's held set, a deferred cluster never shown ready (F35, addendum 1195)
+    "708",    # FOLDED_DONE - the write trap refuses one path under two names: a for over literal pairs, tuple and plain bindings (F150 / CL-708, A2, addendum 1196, b3ba5815)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

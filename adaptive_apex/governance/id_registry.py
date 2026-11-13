@@ -2685,6 +2685,9 @@ CL_DISPOSITION: dict = {
     # F35 (2026-11-13, A9, addendum 1195): CL-707 the board's views read the dispatcher's held set (cff33430;
     # vault 2fff213)
     "707": FOLDED_DONE,
+    # F150 (2026-11-13, A2, addendum 1196): CL-708 the write-before-read trap resolves the names the text
+    # DETERMINES, so a source and destination bound to one path under two names is refused (b3ba5815)
+    "708": FOLDED_DONE,
 }
 
 
