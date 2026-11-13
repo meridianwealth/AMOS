@@ -99984,8 +99984,8 @@ FILES. `adaptive_apex/governance/done_index.py`, `adaptive_apex/governance/commi
 
 **Research.** `research/R-CL386-harness-recorder.md`: route, differential (the harness; the three tests; the recorder's own default ruled out for the suite), gap, classification, pre-mortem, graded sources, reconciliation and the proof.
 
-LEFTOVERS: the 4.4 GB of planted rows already in the live paper log, append-only, so archiving, marking or keeping them is Hussain's — `FAULT CL-702`
-LEFTOVERS: the fault door reads a `.jsonl` owner path as `.json`, met while logging CL-702 — `FAULT CL-705`
+LEFTOVERS: the 4.4 GB of planted rows already in the live paper log, append-only, so archiving, marking or keeping them is Hussain's — ~~FAULT CL-702~~ `RULING CL-702`
+LEFTOVERS: the fault door reads a `.jsonl` owner path as `.json`, met while logging CL-702 — ~~FAULT CL-705~~ `CL-705`
 LEFTOVERS: `TradeRecorder`'s and `LiveBot`'s cwd-relative defaults (`artifacts/paper`, `artifacts/live`) remain, unreached by the suite and on production paths outside this row — `LIMIT - measured: every test that builds a PaperBot passes an explicit recorder (searched 2026-11-13)`
 
 RULINGS: none asked. R-CL378-1 (a fix deletes its exemption entries) is applied as ruled; the focused-set rule of ledger note 20690e1e governs the pre-landing tests.
