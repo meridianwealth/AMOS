@@ -1881,6 +1881,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the board's views and the dispatcher read different held sets for a
     # deferred cluster
     "CL-707": "K05",
+    # K00:design: the trap scanner's name-identity rule, no external protocol
+    # item names it
+    "CL-708": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
