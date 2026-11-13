@@ -138,7 +138,75 @@ def _fence_roots(scratch_dir: str):
     return [scratch_dir, tempfile.gettempdir()]
 
 
-def _init_worker(scratch_dir: str, cost_rt_bps: float, tag: str, run_on: str):
+#: The shortest series the re-judge hands the judge (`_one_cell_judged`'s
+#: "short" outcome). The dial seed (F38 / CL-135) applies the same floor, so
+#: it never measures a dial on a series no cell could be judged on.
+MIN_SERIES_BARS = 504
+
+
+def _seed_class_dials(lb, scratch_dir, cells, run_on) -> dict:
+    """F38 / CL-135 (research/R-CL135-rejudge-dial-race.md): measure every
+    class dial the cells will ask for in THIS process, before the pool
+    starts, and write them into the scratch store every worker reads.
+    Until this, the workers shared one empty scratch store and the judge
+    measured each class's dial on whichever worker's cell arrived first, so
+    scheduling chose the instrument the regime_lag door read.
+
+    The instrument for each dial is chosen from the UNIVERSE in sorted order,
+    never from the cells, so every cost point of the weekly curve, every
+    sample and every worker count judges against the same dials. The loop's
+    own statistic is used (`loop_sandbox.loop_dial_statistic`). The seed
+    runs inside the write fence, in its coordination mode as each cell does,
+    and a seed the fence refused anything seeds nothing, so every cell that
+    needs a dial is refused rather than judged (`DIAL_UNSEEDED`)."""
+    from adaptive_apex.research import loop_sandbox as sb
+    from adaptive_apex.research import write_fence
+    rule = ("first instrument of the class, in sorted universe order, with a "
+            f"cached series of >= {MIN_SERIES_BARS} bars and regime labels; "
+            "the loop's own statistic over the whole series")
+    if getattr(lb, "DIALS", None) is None:
+        return {"rule": rule, "dials": {}, "basis": {}, "unseeded": {},
+                "store": None, "fence": None,
+                "why": "the loop module binds no DIALS store; every cell needing a dial is refused"}
+    store = sb.scratch_path_for(lb, "DIALS", scratch_dir)
+    write_fence.arm(_fence_roots(str(scratch_dir)), coordination=True)
+    fence = None
+    try:
+        from adaptive_apex.data_vendors.market_data import get_bars
+        universe = _universe()
+
+        def load(sym, iv):
+            return get_bars(universe[sym], interval=iv, fetched_on=run_on, refresh=False)
+
+        seed = sb.measure_class_dials(cells, sorted(universe), load,
+                                      min_bars=MIN_SERIES_BARS)
+        store.parent.mkdir(parents=True, exist_ok=True)
+        from adaptive_apex.runtime import durable_replace as _dr
+        _dr.write_text(store, json.dumps(seed["dials"], indent=1), encoding="utf-8")
+        fence = write_fence.disarm()
+    finally:
+        if fence is None:
+            write_fence.disarm()
+    if not fence["hermetic"]:
+        return {"rule": rule, "dials": {}, "basis": seed["basis"], "unseeded": seed["unseeded"],
+                "store": str(store), "fence": {"hermetic": False,
+                                               "refused": fence["refused"][:20],
+                                               "unmediated": fence["unmediated"][:20]},
+                "why": "the seed wrote outside its scratch; nothing is seeded"}
+    return {"rule": rule, **seed, "store": str(store), "fence": {"hermetic": True}}
+
+
+def _worker_dials(store, dials) -> dict:
+    """F38 / CL-135: the dials a worker may judge with - the parent's seed
+    when the worker's store holds exactly it, and none otherwise. The worker
+    reads the store and never writes it."""
+    from adaptive_apex.research import loop_sandbox as _sb
+    held = dials is not None and _sb.read_class_dials(store) == dict(dials)
+    return dict(dials) if held else {}
+
+
+def _init_worker(scratch_dir: str, cost_rt_bps: float, tag: str, run_on: str,
+                 dials=None):
     # CL-233 (F22 third fold, 2026-10-16): the worker's start-up runs inside
     # the write fence too - importing the loop and rebinding its paths must
     # write nothing live either. A start-up the fence refused anything leaves
@@ -173,6 +241,10 @@ def _init_worker(scratch_dir: str, cost_rt_bps: float, tag: str, run_on: str):
                   tag=tag, run_on=run_on, pool_ids=set(), eff_map=dict(lb.EFFECTS),
                   pw=pw, live_pool=live_pool, data_root=data_root, scratch_dir=scratch_dir,
                   proven=bool(proof["proven"]))
+        # F38 / CL-135: the worker CHECKS the shared store holds exactly the
+        # dials the parent seeded, and never writes it. A worker given no
+        # dials, or whose store differs, judges no cell that needs one.
+        _W["dials"] = _worker_dials(lb.DIALS, dials)
     finally:
         init_fence = write_fence.disarm()
     _W["init_fence"] = init_fence
@@ -185,6 +257,12 @@ def _init_worker(scratch_dir: str, cost_rt_bps: float, tag: str, run_on: str):
 #: it is counted in neither `judged` nor `final_pass`, which are the only two
 #: keys the cost-sensitivity readers take.
 NOT_HERMETIC = "not_hermetic"
+
+#: F38 / CL-135: the tally key for a cell whose class dial was not seeded
+#: before the pool started. It is not judged: the judge would measure the dial
+#: on this cell's series, and which cell got there first would be scheduling.
+#: Counted in neither `judged` nor `final_pass`.
+DIAL_UNSEEDED = "dial_unseeded"
 
 
 def _one_cell(cell):
@@ -206,6 +284,11 @@ def _one_cell(cell):
                if not (_W.get("init_fence") or {}).get("hermetic", True) else
                "this worker could not show the live pool is out of its reach")
         return "errors", {"cell": list(cell), "error": f"ISOLATION NOT PROVEN: {why}; not judged"}
+    from adaptive_apex.research import loop_sandbox as _sb
+    if not _sb.dial_seeded(cell[0], cell[2], _W.get("dials") or {}):
+        return DIAL_UNSEEDED, {"cell": list(cell), "error": (
+            f"DIAL NOT SEEDED: class {_sb.dial_class_key(cell[0], cell[2])} has no dial "
+            "measured before the pool; not judged")}
     from adaptive_apex.research import write_fence
     write_fence.arm(_fence_roots(_W["scratch_dir"]), coordination=True)
     fence = None
@@ -238,7 +321,7 @@ def _one_cell_judged(cell):
         series = _W["get_bars"](spec, interval=iv, fetched_on=run_on, refresh=False)
     except Exception:
         return "no_data", None
-    if not series or len(series) < 504:
+    if not series or len(series) < MIN_SERIES_BARS:
         return "short", None
     labels = _W["labels"]([{"ts": d, "close": p} for d, p in series])
     if not labels:
@@ -405,12 +488,16 @@ def _rejudge_in(out_dir, cost_rt_bps, tag, limit, run_on, workers, sample_seed) 
             cells = cells[:limit]
     tally = {"cells": len(cells), "no_data": 0, "short": 0, "infeasible": 0,
              "toll": 0, "screen_absent": 0, "pilot_refused": 0, "pilot_killed": 0,
-             "judged_fail": 0, "final_pass": 0, "errors": 0, NOT_HERMETIC: 0}
+             "judged_fail": 0, "final_pass": 0, "errors": 0, DIAL_UNSEEDED: 0, NOT_HERMETIC: 0}
     passes = []
     t0 = time.time()
+    # F38 / CL-135: every class dial is measured HERE, once, before any worker
+    # exists; the workers only read it.
+    dial_seed = _seed_class_dials(lb, out_dir, cells, run_on)
     with open(out_dir / "rows.jsonl", "w", encoding="utf-8") as out, \
             Pool(workers, initializer=_init_worker,
-                 initargs=(str(out_dir), cost_rt_bps, tag, run_on)) as pool:
+                 initargs=(str(out_dir), cost_rt_bps, tag, run_on,
+                           dial_seed["dials"])) as pool:
         # CL-118 (2026-10-07): `imap`, not `imap_unordered` - the rows and the
         # `passes` list come back in the cells' sorted order whatever finishes
         # first, so two identical runs write the same file and can be diffed
@@ -434,6 +521,14 @@ def _rejudge_in(out_dir, cost_rt_bps, tag, limit, run_on, workers, sample_seed) 
                "sample_seed": sample_seed,
                "sampling": ("seeded random sample" if (limit and sample_seed is not None)
                             else "alphabetical head" if limit else "full population")}
+    # F38 / CL-135: which dial each class was judged against, on what series,
+    # and whether the store still held exactly the seed when the pool ended.
+    if dial_seed["store"] is not None:
+        from adaptive_apex.research import loop_sandbox as _sb
+        dial_seed["store_held_at_end"] = (
+            _sb.read_class_dials(dial_seed["store"]) == dial_seed["dials"])
+        dial_seed["store"] = pathlib.Path(dial_seed["store"]).relative_to(out_dir).as_posix()
+    summary["dials"] = dial_seed
     from adaptive_apex.research import pool_witness as pw
     summary["isolation"] = pw.combine_proofs(pw.read_proofs(out_dir))
     rows_text = (out_dir / "rows.jsonl").read_text(encoding="utf-8")

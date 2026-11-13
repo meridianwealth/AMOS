@@ -1,0 +1,218 @@
+{
+ "gate": "mc_cl135_dial_seed",
+ "run_on": "2026-11-13",
+ "R24": {
+  "red": [
+   "no-seed: workers share an empty store, so the schedule picks the dial (I2)",
+   "from-cells: the seed follows the cost point's cells (I3)",
+   "per-worker: each worker measures its own dial (I1)",
+   "no-refusal: an unseeded class is measured by a worker (I4)"
+  ],
+  "green": [
+   "measure_class_dials in the parent, dial_seeded and _worker_dials in the worker, as shipped in loop_sandbox.py and counterfactual_cost_rejudge.py"
+  ],
+  "same_path": "every world runs the same three schedules through the same real Pool and the same store-reading worker; a plant changes only the seed or the worker's refusal",
+  "seeds": {
+   "fixed": [
+    7,
+    11
+   ],
+   "fresh": "the ordinal of --run-on"
+  }
+ },
+ "seeds": [
+  7,
+  11,
+  739933
+ ],
+ "worlds_per_seed": 60,
+ "runs": [
+  {
+   "seed": 7,
+   "plant": null,
+   "worlds": 60,
+   "broke": {
+    "I1": 0,
+    "I2": 0,
+    "I3": 0,
+    "I4": 0
+   },
+   "green": true
+  },
+  {
+   "seed": 11,
+   "plant": null,
+   "worlds": 60,
+   "broke": {
+    "I1": 0,
+    "I2": 0,
+    "I3": 0,
+    "I4": 0
+   },
+   "green": true
+  },
+  {
+   "seed": 739933,
+   "plant": null,
+   "worlds": 60,
+   "broke": {
+    "I1": 0,
+    "I2": 0,
+    "I3": 0,
+    "I4": 0
+   },
+   "green": true
+  },
+  {
+   "seed": 7,
+   "plant": "no-seed",
+   "worlds": 60,
+   "broke": {
+    "I1": 54,
+    "I2": 60,
+    "I3": 53,
+    "I4": 60
+   },
+   "green": false
+  },
+  {
+   "seed": 11,
+   "plant": "no-seed",
+   "worlds": 60,
+   "broke": {
+    "I1": 52,
+    "I2": 59,
+    "I3": 52,
+    "I4": 60
+   },
+   "green": false
+  },
+  {
+   "seed": 739933,
+   "plant": "no-seed",
+   "worlds": 60,
+   "broke": {
+    "I1": 59,
+    "I2": 60,
+    "I3": 54,
+    "I4": 60
+   },
+   "green": false
+  },
+  {
+   "seed": 7,
+   "plant": "from-cells",
+   "worlds": 60,
+   "broke": {
+    "I1": 0,
+    "I2": 0,
+    "I3": 41,
+    "I4": 46
+   },
+   "green": false
+  },
+  {
+   "seed": 11,
+   "plant": "from-cells",
+   "worlds": 60,
+   "broke": {
+    "I1": 0,
+    "I2": 0,
+    "I3": 44,
+    "I4": 52
+   },
+   "green": false
+  },
+  {
+   "seed": 739933,
+   "plant": "from-cells",
+   "worlds": 60,
+   "broke": {
+    "I1": 0,
+    "I2": 0,
+    "I3": 43,
+    "I4": 49
+   },
+   "green": false
+  },
+  {
+   "seed": 7,
+   "plant": "per-worker",
+   "worlds": 60,
+   "broke": {
+    "I1": 60,
+    "I2": 60,
+    "I3": 53,
+    "I4": 60
+   },
+   "green": false
+  },
+  {
+   "seed": 11,
+   "plant": "per-worker",
+   "worlds": 60,
+   "broke": {
+    "I1": 60,
+    "I2": 60,
+    "I3": 52,
+    "I4": 60
+   },
+   "green": false
+  },
+  {
+   "seed": 739933,
+   "plant": "per-worker",
+   "worlds": 60,
+   "broke": {
+    "I1": 60,
+    "I2": 60,
+    "I3": 54,
+    "I4": 60
+   },
+   "green": false
+  },
+  {
+   "seed": 7,
+   "plant": "no-refusal",
+   "worlds": 60,
+   "broke": {
+    "I1": 4,
+    "I2": 7,
+    "I3": 4,
+    "I4": 12
+   },
+   "green": false
+  },
+  {
+   "seed": 11,
+   "plant": "no-refusal",
+   "worlds": 60,
+   "broke": {
+    "I1": 1,
+    "I2": 4,
+    "I3": 3,
+    "I4": 12
+   },
+   "green": false
+  },
+  {
+   "seed": 739933,
+   "plant": "no-refusal",
+   "worlds": 60,
+   "broke": {
+    "I1": 1,
+    "I2": 5,
+    "I3": 0,
+    "I4": 12
+   },
+   "green": false
+  }
+ ],
+ "verdict": "GREEN",
+ "plants_must_be_red": {
+  "no-seed": "RED",
+  "from-cells": "RED",
+  "per-worker": "RED",
+  "no-refusal": "RED"
+ }
+}
