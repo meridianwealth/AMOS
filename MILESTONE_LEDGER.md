@@ -100875,3 +100875,51 @@ RULINGS: none owed. CL-704 was RULED by Hussain in ledger addendum 1198 before t
 FILES: adaptive_apex/testing/evidence_sizing.py; adaptive_apex/testing/scheduler.py; adaptive_apex/health/stage_plants.py; tests/test_cl704_g62_single_look.py; tests/test_scheduler.py; tests/test_f101_sizer_fixed_fee.py; scripts/bt_cl704_real_path.py; research/R-CL666-reentrant-time-limit.md; MILESTONE_LEDGER.md (this addendum).
 
 *Dated note under addendum 1203, 2026-11-13 (session amos-assistant) - CL-246, the screen leg's two bars: SENT BACK for ONE balanced setting, by Hussain's direction in the assistant session.* Presented from A6's F76 measurement (research/R-CL246-CL247-breadth-ruling-words.md; scripts/mc_cl246_screen_leg.py; the ruled reading admits 100% of no-edge families; BHY@0.05 about 1% fakes and about 80% of half-edge real families missed; BHY@0.20 weekly 5.2% fakes and 62% missed), with amos-assistant's recommendation (0.20, once at week 8) stated as reasoned and the week-8 figure unchecked. He asked whether it was researched and break-tested (the measurement yes; the recommendation reasoned) and then said: "yes i shouldnt be choosing between two figures like that. we need to find a perfectly balanced numbers where we're taking a known and calculated risk which gets mitigated by other components that take over after". Routed to A6 (F76): measure each later gate's mitigation of an admitted fake (KC4/SPA, T1 paper, G6-2 as built for CL-704) as an end-to-end fake-to-live-slot rate per setting; cost a missed real family in the same units at half-edge realism; derive one setting (control level and marking point) minimising a pre-registered expected loss with its weights' basis stated; show the optimum's flatness; break-test on both seeds; return one recommendation. CL-246 stays open; admission rests on breadth alone meanwhile, as 1006 says.
+
+## Addendum 1206 — F79-VENUE-FILL-FIELDS: CL-277 and CL-713 FIXED. An IBKR fill's commission reaches T2's cost reader in the price's unit, and venue telemetry's fee in bps is computed in one unit (session A5, worktree wt-A5, 2026-11-13)
+
+**Handed.** F79-VENUE-FILL-FIELDS#1 was handed to A5 by the dispatcher at A5's F22 close submit on 2026-11-13 (batch B-1b, Hussain "yes"), with row CL-277. CL-278, the cluster's other row, was already FIXED inside the CL-228 fold (addendum 750). CL-713 was found by this build and logged through the door into this cluster. Note `research/R-CL277-ibkr-fill-commission.md`.
+
+**CL-277: the gap was wider than the row (bc732042, 5fc2f30e).**
+- **Measured on f9ac0f81:** both of T2's fill reads, `t2_live_run._await_fill` and the settlement re-read, call `get_order_status`. That method normalised the order with NO executions, so `fee` was None by construction. `sync_order` read each commission raw and never summed it.
+- **The unit trap the row did not name:** `realised_fill_cost` takes the fee in the PRICE's unit. IBKR prices an LSE line in pence and charges commission in pounds, and its trades row states no currency for `commission` (IB REST API 2.41.0). Derived from data, `data/health/ibkr_cost_previews.jsonl` (evidence@665340b25f04): the commission is stated in the listing currency. Price x quantity / the priced amount reads 99.7..99.8 on ISUS and SGLN and 1.001 on AMD.US. A raw pass-through would have priced every LSE fill 100x too cheap, a wrong number where there was a counted absence.
+- **The mechanism:**
+  - `live_ibkr_adapter._fill_fee` sums a TERMINAL stock order's execution commissions. The sum is kept as `fee_money` and put in the price's unit by `execution/cost_registry.PRICE_UNITS_PER_LISTING_UNIT` (new, beside `LISTING_CURRENCY`, with its R1 basis).
+  - `get_order_status` reads the trades once, with `days=7` (the spec's maximum), for a terminal fill only. An unfilled poll is still one read.
+  - Otherwise the fee is withheld with `fee_why`: not terminal (IBKR charges a minimum per ORDER), executions short of the fill, no commission number, not a stock, no executions, a failed read, or a listing with no declared unit.
+  - `t2_live_run._fill_block` carries the fee's provenance, and `exchange_rate_wire._row_cost`'s count names the adapter's reason.
+- **What the mechanism does that the check does not require:**
+  1. Every withheld fill says why, in the count T2's venue reading prints.
+  2. T2's IBKR FILL journal rows gain the venue's own completion time, from the same executions read.
+  3. One registry table serves both readers of a venue fill.
+
+**CL-713: the same trap in venue telemetry (door f4bbfd7 and 2dd392a8, build d682950f).** `venue_telemetry.normalise_ibkr` divided a commission in pounds by a notional in pence, so an LSE fill's `observed_cost_bps` read 100x too cheap. It was inert: no attributed IBKR fill has reached telemetry. `VenueFill` gains `price_units_per_money_unit`. It defaults to 1.0, where fee and price share a currency (Kraken). It is set from the registry table for a stock and is None otherwise, and `fee_bps` is then None.
+
+**Found by running: a red I caused, and how.** bc732042 turned `tests/test_cost_registry_conformance.py::test_t1b_cost_rates_outside_the_registry_match_the_frozen_inventory` red. The cost-rate scanner reads any name containing a cost stem with a literal default as a rate, and it read `FEE_TRADES_DAYS = 7`, a look-back in days. It was fixed in 5fc2f30e by a rename. The focused set missed it because the scanner walks files and imports nothing, so `test_select.direct` of my paths did not reach it. **Drill step 18's focused set does not reach a file-walking census.** The CL-713 build ran that test by hand and caught the same trap on its own field name before landing.
+
+**Evidence.**
+- **CL-277:** plant RED on f9ac0f81 for the stated reason (T2's fill block had no fee, counted "no fee"). With the fix it reads an explicit 390.6 bps, which is STRATEGY_HISTORY section 32's own 391 bps/side for GBP 3.00 on GBP 76.81. The twin (a Kraken-shaped fill) is unchanged.
+- **CL-713:** plant RED on 4a39fea2 (3.9 bps). The twins (Kraken, and a US stock at 1:1) are GREEN.
+
+**The folds.** CL-277: `CL_DISPOSITION` "277" FOLDED_DONE and `FOLDED_CL_IDS` gains it (493404d5). The ratchet went 76 to 75, MEASURED with `tools/ratchet_pin.py` at vault 3d629e3 on A4's 36f92422. CL-713: `CL_DISPOSITION` "713" FOLDED_DONE and `FOLDED_CL_IDS` gains it (9367d8aa). The ratchet went 73 to 72, MEASURED at vault 6e55984 on A4's f5568309. Each fold was re-measured on the head it landed on, after the F127, F87, F80 and F179 folds that came between.
+
+**THE TEST FILES EDITED.**
+- `tests/test_cl228_ibkr_fill_time.py`, by function identity (`test_the_normaliser_reads_ibkrs_documented_shapes`, `test_get_order_status_keeps_y01s_shape_and_gains_the_quantities`): two assertions that pinned CL-277's gap, struck in place. 24 collected before and after.
+- New: `tests/test_cl277_ibkr_fill_fee.py` (13 collected) and `tests/test_cl713_telemetry_fee_unit.py` (6 collected).
+
+SUITE. Focused, under the rule of ledger note 20690e1e:
+- **CL-277:** 517 collected, 516 passed, 1 failed. The failure is a peer's: `test_cl395_void_reach` names `scripts/measure_cl686_vintage_residue.py`, A2's file from F169.
+- **5fc2f30e:** 950 collected, 950 passed.
+- **CL-713:** 154 and 167 collected, all passed.
+
+The full gate is the close's.
+
+RULINGS: none owed by this build. The price-unit factors are derived from data, the look-back is the venue's own bound, and the cost formula is CL-276's.
+
+LEFTOVERS: A9's Flex backfill (`connectors/fill_backfill.py`) builds IBKR fills at the default scale of 1.0, and whether a Flex tradePrice is in pence, or ibCommission in the row's currency, is unmeasured — `LIMIT — taken by A9 on 2026-11-13 and carried in addendum 1201, no Flex statement has been read, so it is not yet a defect claim`
+
+LEFTOVERS: the listing-currency reading of an IBKR commission was measured on stocks on this GBP-base cash account only, so an IBKR fx fill stays without a fee and says why — `LIMIT — IBKR charges fx in USD (CL-330), and a non-stock or a new account needs its own what-if reading before a scale is declared`
+
+LEFTOVERS: the fee is the commission as of T2's last read of a terminal order, and a later IBKR revision of a commission is not re-read — `LIMIT — the settlement re-read is the latest read T2 makes, and no revision has been observed`
+
+FILES. `adaptive_apex/execution/live_ibkr_adapter.py`, `adaptive_apex/execution/cost_registry.py` (`PRICE_UNITS_PER_LISTING_UNIT`, new), `adaptive_apex/testing/exchange_rate_wire.py` (`_row_cost`), `scripts/t2_live_run.py` (`_fill_block`), `adaptive_apex/connectors/venue_telemetry.py`, `tests/test_cl228_ibkr_fill_time.py` (two functions), `tests/test_cl277_ibkr_fill_fee.py` (new), `tests/test_cl713_telemetry_fee_unit.py` (new), `research/R-CL277-ibkr-fill-commission.md` (new), `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (the folds), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-713's door lines). Vault: 3d629e3 (CL-277 cell), f4bbfd7 (CL-713 row), d98f5a8 (CL-713 cell).
