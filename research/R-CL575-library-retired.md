@@ -120,3 +120,35 @@ behind `macd` and `hull_ma`). They were found through the library's names, but t
 
 **Agreement:** the ruling, the code's own reading of CL-11 and the measured proof all say the looks must survive. They
 disagree only with the old failure mode, which is what changed.
+
+## Dated addition, 2026-11-13 — the move (R-CL575-1 clause iv; session A6, F141#3)
+
+**Route.** The claim: the move could lower CL-11's multiple-testing bar in silence. Addendum 1099 recorded the
+hazard: release r20261028-c10a975's reader *"returns an empty table on OSError"*. Step 5 (the store of what
+happened) answered it: `releases/current` is a junction onto r20261111-b88fad4 (adopted 2026-11-11 12:40), and that
+release's `family_scope.prior_library_looks` calls `library_retired.read_rows`, which raises `LibraryLooksLost` on
+a lost record. The release names the old JSON path only in the five runners that refuse by name and in a
+comment. The hazard that held the move is gone.
+
+**Differential.** (a) A running reader still opens the JSON: rejected by a grep of the release's
+`adaptive_apex/`, `scripts/` and `tools/`. (b) A reader at the working head fails, not skips: the workbook tests
+skip on `WORKBOOK.exists()`, and the one reader that would FAIL is `scripts/freeze_library_looks.py`, whose
+`--write` and `--prove` open the source (FileNotFoundError, measured on HEAD d931b7e7). That is the gap.
+
+**Gap.** The freezer was the last entry point that read the retired source, and it named no ruling. It failed
+on a missing path, or it would read the legend folder as a reference if repointed.
+
+**Classification.** No money, venue, universe or compliance act, and no new number in a decision path. The
+legend rule is lifted for this one move on Hussain's "yes" at the prod-55 terminal (addendum 1099).
+
+**Pre-mortem.** A month on, the likeliest failure is a new release cut from a tree whose `data/` lacks the
+frozen record. That fails closed by design: the F04 families are withheld with the reason on the record.
+
+**Own measurement.** On this tree, with both files moved: the F04 table hashes to the gate's pin (88f9b569); the
+gate reads GREEN with all five plants fired; 19 workbook tests newly skip (8 + 5 + 5 + 1, by reason
+"strategy scorecard workbook not present"), against addendum 1099's estimate of about 26.
+
+**Simulation leg.** None owed: no figure, threshold or policy moves. The gate re-ran on the moved tree.
+
+**Agreement:** the release (what runs), the ruling (what was ruled) and the gate (what was measured) agree that
+the move costs no look. Where they disagreed was the estimate of 26 skips; 19 were measured.

@@ -12,6 +12,13 @@ its old path. After the move the proof stands on its record under `artifacts/`.
 
     py -3.14 scripts/freeze_library_looks.py --write
     py -3.14 scripts/freeze_library_looks.py --prove 491956ca
+
+*Dated note, 2026-11-13 (F141 / CL-575, R-CL575-1 clause iv; session A6):* the
+specification file and the workbook moved into the legend folder once release
+r20261111-b88fad4, which reads the frozen record, was adopted. `main` now refuses
+by the ruling before it reads anything: the record was written once and proved
+on 2026-11-06, and the legend folder is not a reference. The functions stay
+importable, because the gate pins its digests with `table_digest`.
 """
 from __future__ import annotations
 
@@ -157,6 +164,8 @@ def prove(root: str, commit: str, out: str) -> int:
 
 
 def main(argv=None) -> int:
+    # CL-575 (R-CL575-1 clause iv): the source sits in the legend folder now.
+    lr.refuse("scripts/freeze_library_looks.py")
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--prove", metavar="BASE")
