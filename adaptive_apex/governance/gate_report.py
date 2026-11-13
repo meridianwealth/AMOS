@@ -1151,6 +1151,15 @@ NON_RECORD_SITES = {
         'json.dump(rep, fh, indent=1, sort_keys=True, default=str)':
             "the same --out report's body, written through the handle opened on the line above",
     },
+    # F137 release temp estates (2026-11-13, A3, CL-537): the gate's planted estate copy and live store
+    'scripts/mc_cl537_release_temp_estates.py': {
+        'd = Path(dest) / "data"; d.mkdir(parents=True); (d / "row.jsonl").write_text("c\\n")':
+            "the planted estate copy's one row, written by the gate's own child process inside the world's fake temp folder (a tempfile.mkdtemp folder that run removes in its finally); never a live store, never under artifacts/ (the record goes through write_record)",
+        'o = Path(dest) / ".git" / "objects" / "ab"; o.mkdir(parents=True); f = o / "cd"; f.write_text("x")':
+            "a planted read-only git object inside the same planted estate copy, in the world's own tempfile.mkdtemp folder; never a live store, never under artifacts/",
+        '(live / "data" / f"store{i}.jsonl").write_text("live\\n", encoding="utf-8")':
+            "the world's FAKE live store, planted inside its own tempfile.mkdtemp folder so the invariant I5 can check nothing behind a junction is lost; never the real live store, never under artifacts/",
+    },
     # F161 scratch root (2026-11-13, A4, CL-664): the gate's planted child and held file
     'scripts/mc_cl664_scratch_root.py': {
         'open(f, "w").write("x")':

@@ -1,0 +1,41 @@
+{
+ "R24": {
+  "green": [
+   "I1-I5 as built: 3 fixed seeds x 10 worlds, every world"
+  ],
+  "red": [
+   "--plant-no-scope: the caller makes the copy with no collected scope, as before CL-537 (I1)",
+   "--plant-no-owner: the copy made with no owner record, so a killed run's is never swept (I2)",
+   "--plant-sweep-live: a sweep that ignores its owner's liveness (I3)",
+   "--plant-follow-junctions: a removal that deletes THROUGH junctions and ignores the family boundary (I5 or I4)"
+  ],
+  "same_path": "the shipped tools/release.py _hermetic_release and estate_copies module, in real child processes over a fresh fake temp folder; only the copy and export legs are made small, and each plant changes one function",
+  "seeds": {
+   "fixed": [
+    20261113,
+    537,
+    11
+   ],
+   "fresh": "--seed, the run day"
+  }
+ },
+ "failing_worlds": [],
+ "invariants": {
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": true,
+  "I5": true
+ },
+ "killed_runs": 42,
+ "plant": null,
+ "runs": 158,
+ "seconds": 42.7,
+ "seeds": [
+  20261113,
+  537,
+  11,
+  1113
+ ],
+ "worlds": 10
+}

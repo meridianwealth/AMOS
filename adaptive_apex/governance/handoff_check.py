@@ -1611,13 +1611,16 @@ def attribute_fold_gates(rng: dict, gates: Iterable[str], on: str, repo: Path = 
         rt = _tools_module("release")
 
         def run_f(commit, gs):
-            where = rt._hermetic_release(commit, _dt.date.fromisoformat(on), with_artifacts=True)
-            SS.carry_history(repo, where, commit)
-            # F140 / CL-592 (c): the attribution's runs are written to the gate-verdict record (write-only)
-            rec = RG._record_writer(repo, where, commit, on, sys.executable, source="attribution")
-            with repo_watch.watched("fold_close_attribution", repo):
-                return RG.run_gates(where, {"gates": {g: ["(CL-441 attribution)"] for g in gs}},
-                                    python=sys.executable, on=on, on_result=rec)
+            from adaptive_apex.governance import estate_copies as EC
+            # F137 / CL-537: each attribution side's estate copy is removed when its gates end
+            with EC.collected():
+                where = rt._hermetic_release(commit, _dt.date.fromisoformat(on), with_artifacts=True)
+                SS.carry_history(repo, where, commit)
+                # F140 / CL-592 (c): the attribution's runs are written to the gate-verdict record (write-only)
+                rec = RG._record_writer(repo, where, commit, on, sys.executable, source="attribution")
+                with repo_watch.watched("fold_close_attribution", repo):
+                    return RG.run_gates(where, {"gates": {g: ["(CL-441 attribution)"] for g in gs}},
+                                        python=sys.executable, on=on, on_result=rec)
     plan = fold_pairs(rng, gates, index if index is not None else RG.gate_index(repo), repo)
     pairs: Dict[str, List[dict]] = {g: [] for g in gates}
     for c, gs in plan.items():
@@ -1691,11 +1694,15 @@ def run_fold_gates(rng: dict, selection: dict, on: str, repo: Path = REPO) -> Tu
             todo, reused = _gates_to_run(sel, commit, on, side, repo)
             ran: dict = {}
             if todo["gates"]:                               # all on record: not even an export
-                where = rt._hermetic_release(commit, _dt.date.fromisoformat(on), with_artifacts=True)
-                SS.carry_history(repo, where, commit)
-                guard, before = guards(commit, side)
-                ran = RG.run_gates(where, todo, python=sys.executable, on=on,
-                                   on_result=recorder(commit, side), guard=guard, before=before)
+                from adaptive_apex.governance import estate_copies as EC
+                # F137 / CL-537: each side's estate copy (about 2 GB, measured) is removed when its
+                # gates end, raised or not; a killed close's copy is swept by the next make
+                with EC.collected():
+                    where = rt._hermetic_release(commit, _dt.date.fromisoformat(on), with_artifacts=True)
+                    SS.carry_history(repo, where, commit)
+                    guard, before = guards(commit, side)
+                    ran = RG.run_gates(where, todo, python=sys.executable, on=on,
+                                       on_result=recorder(commit, side), guard=guard, before=before)
             out[side] = dict(sorted({**ran, **reused}.items()))
     return out["head"], out["base"]
 

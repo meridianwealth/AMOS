@@ -180,8 +180,13 @@ def _run(a, live: Path, on: dt.date, full: str) -> int:
     elif lp:
         rec = {"commit": full, "tree": P.tree_of(live, full), "note": "not built: lineage refused first"}
     else:
-        rec = build_record(live, full, on=on, python=a.python, workers=a.workers, keep=a.keep,
-                           sealed_timeout=a.sealed_timeout)
+        # F137 / CL-537: the gates' hermetic estate copy (about 2 GB, measured) lives exactly as long
+        # as the record is built, the attribution's reads of it included; kept only with --keep, and
+        # a killed promotion's copy is swept by the next make
+        from adaptive_apex.governance import estate_copies as EC
+        with EC.collected(keep=a.keep):
+            rec = build_record(live, full, on=on, python=a.python, workers=a.workers, keep=a.keep,
+                               sealed_timeout=a.sealed_timeout)
     from adaptive_apex.governance import handoff_check as HC
     try:
         open_faults = set(HC.open_fault_rows())

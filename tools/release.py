@@ -158,8 +158,11 @@ def gate(live: Path, release_root: Path, *, python: str, run_tests: bool,
     # session's unsaved row. A vault that exists but cannot be copied FAILS
     # the gate rather than falling back to the live working copy.
     from adaptive_apex.governance import vault_path as VP
+    from adaptive_apex.governance import estate_copies as EC
     try:
-        with VP.gate_environment() as genv:
+        # F137 / CL-537: every estate copy the body makes (the twin, the gates'
+        # export, the compared suite's base) is removed when the gate ends
+        with EC.collected(), VP.gate_environment() as genv:
             if genv is None:
                 return _gate_body(live, release_root, prev, prev_id, python=python, on=on,
                                   run_mc=run_mc, vault=None)
@@ -271,11 +274,11 @@ def _compared_suite(live: Path, release_root: Path, base_commit: str, *, python:
     """CL-370: the previous release's commit exported beside the candidate,
     its junctions onto the candidate's own data, and both suites run in this
     one call (`adaptive_apex/governance/suite_compare.py`)."""
-    import tempfile
     from adaptive_apex.governance import suite_compare as SC
     link = (LR.stamp(release_root) or {}).get("live_root") or str(live)
     on_d = on or dt.date.today()
-    base_dir = Path(tempfile.mkdtemp(prefix="amos-release-base-")) / "releases" / R.release_id_for(
+    from adaptive_apex.governance import estate_copies as EC
+    base_dir = EC.make(EC.BASE) / "releases" / R.release_id_for(
         subprocess.run(["git", "-C", str(live), "rev-parse", "--verify", f"{base_commit}^{{commit}}"],
                        capture_output=True, text=True, check=True, env=_git_env.scrubbed()).stdout.strip(), on_d)
     R.export(live, base_commit, base_dir, on=on_d, link_to=link)
@@ -355,10 +358,11 @@ def replay_against_current(live: Path, candidate: Path, *, python: str, on: dt.d
     if not (cur / "scripts" / "replay_decisions.py").exists():
         return {"status": "NONE", "note": f"current release {cur_id} predates the replay script",
                 "changed": {}, "unchanged": [], "unmeasured": []}
-    import tempfile
-    tmp = Path(tempfile.mkdtemp(prefix="amos-replay-"))
-    a = run_replay(cur, python=python, on=on, out=tmp / "current.json")
-    b = run_replay(candidate, python=python, on=on, out=tmp / "candidate.json")
+    from adaptive_apex.governance import estate_copies as EC
+    with EC.collected():                            # F137 / CL-537: the replay files are read, then removed
+        tmp = EC.make(EC.REPLAY)
+        a = run_replay(cur, python=python, on=on, out=tmp / "current.json")
+        b = run_replay(candidate, python=python, on=on, out=tmp / "candidate.json")
     if "error" in a or "error" in b:
         return {"status": "FAILED", "current": a.get("error"), "candidate": b.get("error"),
                 "changed": {}, "unchanged": [], "unmeasured": []}
@@ -546,33 +550,51 @@ def _hermetic_release(commit: str, on: dt.date, *, with_artifacts: bool = False)
     one pass each with no second writer on the live stores. `with_artifacts`
     (the release gate's simulation gates, 2026-10-20) copies `artifacts/` too,
     so a gate that rewrites its record in place rewrites the COPY's."""
-    import tempfile
     from adaptive_apex.health import benchmark as HB
     live = _live()
     full = subprocess.run(["git", "-C", str(live), "rev-parse", "--verify", f"{commit}^{{commit}}"],
                           capture_output=True, text=True, check=True).stdout.strip()
-    base = Path(tempfile.mkdtemp(prefix="amos-release-inventory-"))
-    copy = base / "estate_copy"
-    print(f"  estate copy -> {copy} ...", end="", flush=True)
-    t0 = time.monotonic()
-    HB.make_estate_copy(str(live), str(copy))
-    print(f" {time.monotonic() - t0:.0f} s")
-    if with_artifacts:
-        skipped = _copy_artifacts(live, copy)
-        print(f"  artifacts copied; skipped over the cap: {skipped or 'none'}")
-        carried, absent = _copy_declared(live, copy, commit=full)
-        print(f"  declared gate state carried: {len(carried)}; absent from live: {absent or 'none'}")
-    for rel in R.JUNCTIONS:                       # every junction target must exist in the copy
-        (copy / Path(rel)).mkdir(parents=True, exist_ok=True)
-    dest = base / "releases" / R.release_id_for(full, on)
-    print(f"  export {full[:12]} -> {dest} ...", end="", flush=True)
-    t0 = time.monotonic()
-    st = R.export(live, full, dest, on=on, link_to=copy)
-    print(f" {time.monotonic() - t0:.0f} s, {st['files']} files, {st['tree_check']}")
+    from adaptive_apex.governance import estate_copies as EC
+    # F137 / CL-537: an OWNED folder (owner recorded first), removed by the
+    # caller's `EC.collected()` scope, or swept once its owner is dead; a copy
+    # that fails half-made is removed here before the failure is raised
+    base = EC.make(EC.INVENTORY)
+    try:
+        copy = base / "estate_copy"
+        print(f"  estate copy -> {copy} ...", end="", flush=True)
+        t0 = time.monotonic()
+        HB.make_estate_copy(str(live), str(copy))
+        print(f" {time.monotonic() - t0:.0f} s")
+        if with_artifacts:
+            skipped = _copy_artifacts(live, copy)
+            print(f"  artifacts copied; skipped over the cap: {skipped or 'none'}")
+            carried, absent = _copy_declared(live, copy, commit=full)
+            print(f"  declared gate state carried: {len(carried)}; absent from live: {absent or 'none'}")
+        for rel in R.JUNCTIONS:                   # every junction target must exist in the copy
+            (copy / Path(rel)).mkdir(parents=True, exist_ok=True)
+        dest = base / "releases" / R.release_id_for(full, on)
+        print(f"  export {full[:12]} -> {dest} ...", end="", flush=True)
+        t0 = time.monotonic()
+        st = R.export(live, full, dest, on=on, link_to=copy)
+        print(f" {time.monotonic() - t0:.0f} s, {st['files']} files, {st['tree_check']}")
+    except BaseException:
+        why = EC.remove(base)
+        if why:
+            print(f"  half-made estate copy NOT removed: {why}", flush=True)
+        raise
     return dest
 
 
 def cmd_inventory(a) -> int:
+    """F137 / CL-537: a `--hermetic` run's estate copy is removed when the
+    inventory ends; the record and the raw logs are written under the LIVE
+    root, never inside the copy."""
+    from adaptive_apex.governance import estate_copies as EC
+    with EC.collected():
+        return _inventory(a)
+
+
+def _inventory(a) -> int:
     from adaptive_apex.governance import path_inventory as PI
     hermetic = bool(getattr(a, "hermetic", None))
     if hermetic:

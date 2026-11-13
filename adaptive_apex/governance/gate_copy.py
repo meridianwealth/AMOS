@@ -123,26 +123,16 @@ def _junction_target(p: str) -> Optional[str]:
 
 def remove_copy(base) -> Optional[str]:
     """Remove a base folder `_hermetic_release` made: every junction under it first (the link only), and
-    only when each points INSIDE the base; else nothing is deleted and the reason is returned."""
-    from adaptive_apex.governance import worktrees as WT
+    only when each points INSIDE the base; else nothing is deleted and the reason is returned.
+
+    F137 / CL-537: the one removal is `estate_copies.remove` (this is its strictest form: no sibling
+    targets, this prefix only), which also reports what it could not remove where `rmtree(...,
+    ignore_errors=True)` said nothing."""
+    from adaptive_apex.governance import estate_copies as EC
     base = Path(base)
     if not base.name.startswith(BASE_PREFIX) or not base.is_dir():
         return f"{base} is not a folder this tool made"
-    root = os.path.normcase(os.path.realpath(str(base)))
-    links = WT.links_in(base)
-    for link in links:
-        tgt = _junction_target(link)
-        if tgt is None or not os.path.normcase(tgt).startswith(root + os.sep):
-            return f"{link} points outside the copy ({tgt}); nothing removed"
-    for link in links:
-        try:
-            os.rmdir(link) if os.name == "nt" else os.unlink(link)
-        except OSError as exc:
-            return f"{link} would not unlink ({exc}); nothing more removed"
-    if WT.links_in(base):
-        return "a link survived the unlinking; nothing more removed"
-    shutil.rmtree(base, ignore_errors=True)
-    return None
+    return EC.remove(base, siblings=False, prefixes=(BASE_PREFIX,))
 
 
 def run(commit: str, gates: Sequence[str], *, on: Optional[str] = None, live=None,
