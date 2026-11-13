@@ -373,10 +373,15 @@ def _default_runner(argv: Sequence[str], cwd: str, timeout: int) -> dict:
     output pipe hung `subprocess.run(timeout=...)` for three days, because the
     timeout kills only the direct child and then waits on the pipe."""
     import tempfile
+    from adaptive_apex.governance import scratch
     # CL-358: a gate never inherits a repository-locating git variable
     env = git_env.scrubbed(PYTHONDONTWRITEBYTECODE="1", PYTHONIOENCODING="utf-8")
     t0 = time.monotonic()
-    with tempfile.TemporaryFile() as out:
+    # CL-664 (F161): the gate and every child it spawns make their scratch under
+    # ONE root this run owns, removed when the run ends, killed or not; a root
+    # whose runner died is swept by the next run (scratch.scoped_root)
+    with scratch.scoped_root(scratch.GATE_PREFIX) as root, tempfile.TemporaryFile() as out:
+        env = scratch.child_env(env, root)
         try:
             kw = ({"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt"
                   else {"start_new_session": True})

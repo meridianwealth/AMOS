@@ -180,6 +180,34 @@ from adaptive_apex.governance import git_env as _git_env  # noqa: E402
 for _k in [k for k in os.environ if k not in _git_env.scrubbed(os.environ)]:
     os.environ.pop(_k, None)
 
+# ============================================================================
+# CL-664 (F161, 2026-11-13) — THE SUITE'S SCRATCH HAS ONE OWNER.
+# Research note `research/R-F161-temp-scratch-litter.md`.
+#
+# THE GAP, NAMED (R3). 203 `mkdtemp` sites decided for themselves whether to
+# clean up, and those that cleaned with `rmtree(ignore_errors=True)` lost on
+# git's read-only object files without a word: 146,606 folders in the system
+# temp folder on 2026-11-13. What this does that no single test requires: at
+# import, the controller makes ONE short root under the system temp folder and
+# points this process and every child at it through tempfile's own selection
+# order (TMPDIR, TEMP, TMP), so every test's and every child's scratch lands
+# inside, whoever wrote the call. The controller removes the root at the end
+# (read-only files included); a root whose controller died is swept by the next
+# session. xdist workers and nested pytest runs inherit the root and never make
+# or remove one. pytest's own base stays where it was (PYTEST_DEBUG_TEMPROOT).
+from adaptive_apex.governance import scratch as _scratch  # noqa: E402
+
+_SCRATCH_ROOT = _scratch.enter_suite()
+
+
+def pytest_unconfigure(config):
+    if _SCRATCH_ROOT is not None:
+        left = _scratch.leave_suite(_SCRATCH_ROOT)
+        if left:
+            print(f"\nCL-664: the suite's scratch root kept {len(left)} path(s), "
+                  f"e.g. {left[0]}; the next session's sweep retries")
+
+
 _REPO_WATCH: dict = {}
 #: F139 / CL-554: the controller's per-test timing (`governance/test_durations.py`).
 #: Under xdist the reports reach the controller interleaved, summed by node id.

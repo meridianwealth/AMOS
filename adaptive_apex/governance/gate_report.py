@@ -1137,6 +1137,13 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # F161 scratch root (2026-11-13, A4, CL-664): the gate's planted child and held file
+    'scripts/mc_cl664_scratch_root.py': {
+        'open(f, "w").write("x")':
+            "a planted read-only object file written by the gate's own child process inside the run's scratch root, under the world's own tempfile.mkdtemp folder that run_world removes in its finally; never a live store, never under artifacts/ (the record goes through write_record)",
+        'f.write_text("x")':
+            "the held file that tests remove_tree's report (I5), inside the world's own tempfile.mkdtemp folder that run_world removes in its finally; never a live store, never under artifacts/",
+    },
     # F110 learned gate (2026-11-12, A4, CL-381): the gate's planted fabric ledger
     'scripts/mc_cl381_learned_gate.py': {
         'p.write_text(text, encoding="utf-8")':
