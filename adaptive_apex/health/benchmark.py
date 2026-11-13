@@ -1884,6 +1884,12 @@ FAULT_CLASS: Dict[str, str] = {
     # K00:design: the trap scanner's name-identity rule, no external protocol
     # item names it
     "CL-708": "K00:design",
+    # a fixed byte tail of a growing ledger drops rows inside the window it
+    # claims to measure
+    "CL-709": "K06",
+    # a third g3 writer outside judge.g3_persisted_fields: the hold route's
+    # prediction is written and never resolved
+    "CL-710": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

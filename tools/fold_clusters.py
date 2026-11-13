@@ -2027,6 +2027,24 @@ CLUSTERS = (
         tier=2,
         note="found by F162 / CL-666 (session A3, 2026-11-13) when asked what a crowded T1 costs; not on the money path until allocate is wired; the window length or the boundary constant is a new number in a decision path, so a ruling first DECLINED PROPOSALS at intake — F101-SIZER-OMITS-DEPLOYED-FLAT: F101 is which COST a fill carries in the sizer; this is how often the edge bound is ASKED, whatever the cost; F122-SIZE-BY-EVIDENCE-RULING: F122 is the ruling on the size shrink; the lower bound is reported beside it and gates eligibility at the allocator, a different use; F16-PAPER-AND-FORWARD-EVIDENCE: F16 is how the forward running score is computed; this is the stopping rule on the edge bound read from it.",
     ),
+    Cluster(
+        key="F179-FUNNEL-TAIL-WINDOW",
+        mechanism="a reader bounds a growing judgement ledger by a fixed byte tail, so the dated window it claims to measure is cut off as the store grows",
+        rows=("709",),
+        founded_on=("709",),
+        files=("adaptive_apex/health/creation_funnel.py",),
+        tier=2,
+        note="found by A4 replaying CL-494 (F127), 2026-11-13 DECLINED PROPOSALS at intake — F118-RELEASE-GATE-CLEARING: F118 clears release gates; it shares the file, not the mechanism; F127-HOLD-ROUTE-IN-PASS-READERS: F127 is which rows a reader counts (route); this is which rows a reader reaches at all (a byte tail), on every route; F129-TELEGRAM-ACTIVITY-FEED: F129 is the activity feed's delivery; it shares the file, not the mechanism.",
+    ),
+    Cluster(
+        key="F180-G3-WRITER-OUTSIDE-SHAPE",
+        mechanism="a judge writes its g3 prediction outside judge.g3_persisted_fields, so the resolution ledger cannot register or score it",
+        rows=("710",),
+        founded_on=("710",),
+        files=("adaptive_apex/research/hold_route.py", "adaptive_apex/research/judge.py", "adaptive_apex/testing/g3_resolution.py"),
+        tier=3,
+        note="found by A4 under R4 clause (a) building CL-495 (F127), 2026-11-13; registering hold predictions feeds creation_feedback's sizing input, so research first DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: F01 is the judge's validation set, not where a prediction is persisted; F02-GATES-THAT-CANNOT-FAIL: F02 is gates that cannot reject; this gate can, the prediction is simply never resolved; F05-SPAWN-ROUTE-AND-EDGE-MAP: F05 is the spawn route and edge map, not the g3 record.",
+    ),
 )
 
 
