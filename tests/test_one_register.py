@@ -1196,7 +1196,9 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "864624d31afe64335878290e730c360f30103e01"~~   # its pin, struck 2026-11-13 by the F38 / CL-135 fold below
 #: ~~UNFOLDED_CL_BASELINE = 71   # 2026-11-13 by the F38 / CL-135 fold (A2, ledger addendum 1214; left since the pin 864624d: CL-135; arrived: CL-716, logged by A8) MEASURED with tools/ratchet_pin.py at vault a0ad2b4~~   # struck 2026-11-13 by the F180 / CL-710 fold below
 #: ~~UNFOLDED_CL_VAULT = "a0ad2b4f41fb11d0c3a10c7169f634a757ca02e6"~~   # its pin, struck 2026-11-13 by the F180 / CL-710 fold below
-UNFOLDED_CL_BASELINE = 70   # 2026-11-13 by the F180 / CL-710 fold (A4, ledger addendum 1208; left since the pin a0ad2b4: CL-710; arrived: none) MEASURED with tools/ratchet_pin.py at vault 114ced2
+#: ~~UNFOLDED_CL_BASELINE = 70   # 2026-11-13 by the F180 / CL-710 fold (A4, ledger addendum 1208; left since the pin a0ad2b4: CL-710; arrived: none) MEASURED with tools/ratchet_pin.py at vault 114ced2~~   # struck 2026-11-13 by the F48 / CL-173 fold below
+#: ~~UNFOLDED_CL_VAULT = "114ced292061f46354a74c79de26dde534924b2f"~~   # its pin, struck 2026-11-13 by the F48 / CL-173 fold below
+UNFOLDED_CL_BASELINE = 69   # 2026-11-13 by the F48 / CL-173 fold (A8, ledger addendum 1212; left since the pin 114ced2: CL-173; arrived: none) MEASURED with tools/ratchet_pin.py at vault 114ced2
 UNFOLDED_CL_VAULT = "114ced292061f46354a74c79de26dde534924b2f"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -1740,6 +1742,7 @@ FOLDED_CL_IDS = frozenset({
     "466",    # FOLDED_DONE - item 11's PROVISIONAL label off every sized basis, citing R-CL466-1 (F122)
     "295",    # FOLDED_DONE - the occasion reads the labeller's own memory as well as the whole history (F87)
     "714",    # FOLDED_DONE - the raised row carries labeller_version (F87)
+    "173",    # FOLDED_DONE - a cited file the index deletes is refused as a deletion (F48)
     "277",    # FOLDED_DONE - an IBKR fill's commission read in the price's unit, or withheld with its reason (F79)
     "713",    # FOLDED_DONE - venue telemetry's fee in bps computed in one unit, or None (F79)
     "247",    # FOLDED_DONE - the coverage map carries a ruled vocabulary exclusion and re-asks when its premise fails (F76, addendum 1205)

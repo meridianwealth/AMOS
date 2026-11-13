@@ -2546,6 +2546,9 @@ CL_DISPOSITION: dict = {
     # else STALE_EVIDENCE; CL-714 the raised row carries labeller_version; D7 section 3.2 built (7c543daa; vault a5b3ec5)
     "295": FOLDED_DONE,
     "714": FOLDED_DONE,
+    # F48 (2026-11-13, A8, addendum 1212): CL-173 a cited file HEAD holds that the index lacks is a staged
+    # DELETION the plain commit would make, refused as that for every addendum, named or not (d496debe; vault a0ad2b4)
+    "173": FOLDED_DONE,
     # F79 (2026-11-13, A5): CL-277 a terminal IBKR stock fill's commission is read in the price's
     # unit on the read T2 makes, or withheld with its reason (bc732042, 5fc2f30e; vault 3d629e3)
     "277": FOLDED_DONE,
