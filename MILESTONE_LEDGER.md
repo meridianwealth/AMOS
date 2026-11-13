@@ -101109,3 +101109,50 @@ LEFTOVERS: foreign staged deletions are named by the stager, not refused, since 
 RULINGS: none asked. None is needed: a refusal class in a staging proof, no figure or threshold moved, within the delegation interval (note section 4).
 
 FILES. `adaptive_apex/governance/ledger_stage.py` (`EvidenceVerdict`, `evidence_not_in_commit`), `tools/stage_ledger.py` (`_report_evidence`, `_report_foreign_deletions` new, `main`, docstring), `scripts/mc_f48_cited_evidence.py` (`rule_head_skip` new, `world`, `KINDS`, `WEIGHT`, `R24`, `RULES`, `main`), `tests/test_f48_cited_evidence_unstaged.py` (five tests), all in d496debe; `research/R-CL173-stale-index-evidence.md` (new) and `artifacts/mc_f48_cited_evidence_cl173_2026-11-13.json` (new), with this addendum; vault `05-build/open-items.md` CL-173 at a0ad2b4f.
+
+## Addendum 1213 — F167-RESEARCH-CARRY: CL-682 FIXED — a hand's research is carried on the record, not in a session's scratchpad: a note is recorded on the hand only once committed, every progress reader lists the cluster's notes, and release and withdraw read them first (session A5, worktree wt-A5, 2026-11-13)
+
+*(Numbered 1213: 1210 and 1211 were taken by A7 and A9 between my appends and my commits. The vault cell 47da5e4 cited 1210 and is corrected by strike.)*
+
+**Handed.** F167-RESEARCH-CARRY#2 was handed to A5 by the dispatcher at A5's F79 close submit on 2026-11-13, from batch B-2 (Hussain, "yes", the dated note under addendum 1206), with row CL-682. It carries F165-RESEARCH-CARRY's row, which was withdrawn to this key. Note `research/R-F167-research-carry.md`.
+
+**What landed.** Build cdf959c0, vault cell 47da5e4.
+- **`adaptive_apex/health/fix_loop.py`:**
+  - `hand_event` takes `notes`. Each note must be a markdown file under `research/`, and the caller's `committed(path)` must prove it is committed, or nothing is written.
+  - `hand_research` lists every note recorded on the cluster's hand row. It reads every instance of the row, and every key withdrawn into the cluster (CL-343's `moved_to`, transitively), which is the F165 to F167 case.
+  - `hand_progress` carries that list, and `progress_block` prints it as "research on record", or as "NO RESEARCH NOTE ON RECORD". The session-start, pre-compact and `fix_loop.py show` blocks read it from there.
+  - `carry_refusal` says why a hand may not yet be released or withdrawn.
+- **`scripts/fix_loop.py`:** `progress` takes `--note PATH`, proven by `git cat-file -e HEAD:PATH` on the session's own tree.
+- **`tools/assignments.py`:** `release` and `withdraw` read the carry first. A working session's hand with no committed note on record is refused, unless `--no-note WHY` is given, and the WHY is written into the board row's reason. An assistant's placeholder hold carries nothing and passes.
+- **`adaptive_apex/governance/dispatcher.py`:** the research-only and order-hold start lines append `CARRY_WORDS`. `RESEARCH_ONLY` and `ORDER_HOLD` are byte for byte unchanged, because `start_lines` matches old hand rows on them.
+- **`FIX_DRILL.md`:** a dated addition states the rule.
+
+**The gap (R3).** Missing: a recorded, verifiable link from a hand to its COMMITTED research, shown to every successor, and checked at the doors that end a hand for someone else. Today, without it, research lives wherever the session put it, usually its scratchpad. Release and withdraw proceed blind, and the next holder's start hook shows only the step and the next act. CL-615 recorded the step; research was outside its scope. **What the mechanism does that the check does not require:** notes follow withdrawn keys; a note that is named but not committed is refused; every reader of a hand shows the notes, or says none is on record; and the research-only start line states the rule.
+
+**Measured (derived from data),** on the live board and `git log -- research/`, 2026-11-13. Of 109 re-hands from a working session, 73 had no note committed during the outgoing hand that named the cluster's F-number or one of its rows. It is a name match, so 73 is an upper bound. The method and its limit are in the note. The builder log held 37 rows in all.
+
+**Research, graded.** The figures were read from summaries; the direction of each finding is what decides.
+- Starmer et al., *NEJM* 2014 (I-PASS), A: a structured handoff that is required cut errors by about 23%.
+- Urbach et al., *NEJM* 2014, A, **argues the other way**: a mandated checklist changed nothing, likely because it was not really used. This shaped the door. It reads a committed note, not a self-attested tick, and its escape is a stated reason on the record.
+- Rigby et al., ICSE 2016, replicated by Nassif & Robillard (ICSME 2017), A: knowledge loss at turnover is fat-tailed. This is why the notes are carried across re-hands and re-keys.
+
+**Evidence.**
+- Plants: 15 RED on HEAD c39a55d3, for the stated reasons: no `notes` keyword, no `hand_research`, no `carry_refusal`, and no `--no-note` on the tool. The twins are GREEN: progress without a note, and a buildable hand's start line unchanged.
+- The verb was used for real: this hand's own progress row records `research/R-F167-research-carry.md`, committed in cdf959c0.
+
+**THE TEST FILES EDITED.** New: `tests/test_cl682_research_carry.py`, 19 collected. No existing test file was edited.
+
+SUITE.
+- Focused, under the rule of ledger note 20690e1e: 17 files, 545 collected, 545 passed.
+- Every test that reads `FIX_DRILL.md`: 11 files, 303 passed.
+- The full gate is the close's.
+
+**The fold.** `CL_DISPOSITION` "682" FOLDED_DONE, `FOLDED_CL_IDS` and the ratchet pin wait on A2's F38 claim of `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py`. They land under this addendum as a dated note.
+
+RULINGS: none owed by this build. The two constants are a path prefix and the assistant's board name. No figure moves in a decision path.
+
+LEFTOVERS: a `/clear` cannot be held up, because Claude Code's SessionEnd hook cannot block, so research that is uncommitted at a clear is still lost, and the rule and the successor's "NO RESEARCH NOTE ON RECORD" line carry it — `LIMIT — a blocking Stop-hook reminder would be a .claude settings write, which is Hussain's act`
+
+LEFTOVERS: a `--no-note` reason can become a ritual, as Urbach's checklist did — `LIMIT — not logged as a fault, the nightly could count no-note releases from the board's reasons if the count grows`
+
+FILES. `adaptive_apex/health/fix_loop.py` (`hand_event`, `hand_progress`, `progress_block`, and new `hand_research`, `carry_refusal`, `_committed_notes`, `_predecessors`, `NOTE_DIR`, `PLACEHOLDER_HOLDER`), `scripts/fix_loop.py`, `tools/assignments.py`, `adaptive_apex/governance/dispatcher.py` (`CARRY_WORDS`, `start_lines`), `FIX_DRILL.md` (a dated addition), `tests/test_cl682_research_carry.py` (new), `research/R-F167-research-carry.md` (new). Vault: `05-build/open-items.md`, the CL-682 Status cell, at 47da5e4.
