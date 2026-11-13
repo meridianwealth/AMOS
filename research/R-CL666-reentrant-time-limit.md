@@ -317,3 +317,66 @@ docstring. Two counted trials:
 **The constraint is not specific to re-entrants.** Every forward holder is
 asked the same re-asked bound. That is logged as its own fault through the
 door, not built here.
+
+## 7. CL-704 break-tested on the real path, all holders (2026-11-13, session A3)
+
+*Dated addition, 2026-11-13 (session A3, F178-G62-REPEATED-LOOK).* Section 6's
+trial modelled the shipped arm; this leg drives the shipped functions.
+Script: `scripts/bt_cl704_real_path.py`, run from the repo root, seeds 704 and
+20261113. Each seed has 4,000 fresh nulls per distribution, zero drag,
+H = 1,260 daily bars, and eligibility asked every bar from n = 2.
+
+**Leg 1, the real code against the MC arithmetic.** `_evidence_sizing` then
+`eligibility_from_evidence`, every bar to 300, six paths per seed: **0
+disagreements** with the vectorised `mean - Z_95 * sd / sqrt(n) > 0`. The MC's
+A0 is the code.
+
+**Leg 1 also found a second gap the MC did not model.** The MC gated A0 on the
+30-observation floor. The code does not:
+- `scheduler.py` `eligibility_from_evidence` refuses only `status ==
+  "NO_EVIDENCE"` and a non-positive `edge_lower_95`.
+- `evidence_sizing.py` `_evidence_sizing` writes `edge_lower_95` on an
+  `UNSIZED_BELOW_FLOOR` block ("below the ruled {floor}-observation floor ...
+  unsized, keeps earning at T1").
+- So a below-floor block with a positive bound is ELIGIBLE for a slot it is
+  sized zero for. Seen on 27 and 1 bars of the six sample paths.
+- Its one plant, `health/stage_plants.py:310`, carries `edge_lower_95: -0.2`,
+  so it never tests the positive case.
+
+**Leg 2, per-null false confirmation within 60 months, all holders (Wilson 95%):**
+
+| Arm | normal, seed 704 / 20261113 | t(3), seed 704 / 20261113 |
+|---|---|---|
+| A0 shipped (no floor gate) | 40.1% / 40.1% | 38.3% / 37.2% |
+| A0 with the floor (section 6's A0) | 22.0% / 21.6% | 20.9% / 20.3% |
+| of which within the first 29 bars | 27.3% / 28.1% | 25.5% / 25.0% |
+| A1 anytime-valid, PLUG-IN variance | 0.55% [≤0.83] / 0.47% [≤0.74] | 0.43% [≤0.68] / 0.40% [≤0.65] |
+| A2 one look at 1,260 | 2.9% / 2.2% | 2.1% / 2.5% |
+
+**What the break-test changes:**
+- **The defect is about twice section 6's figure** on the shipped path: 37
+  to 40% of fresh nulls, not 20 to 24%. Most of the excess is the
+  below-floor looks.
+- **A1 survives the two assumptions the MC made for it.** It holds with the
+  variance estimated rather than known, and under t(3) tails. Upper bound at
+  most 0.83%, against 0.025.
+- **A2 holds at about nominal**, as in section 6.
+- **The constraint is not specific to re-entrants.** The fresh-holder figures
+  above are the general case.
+
+**The seven, for the control:**
+- **Reused holdout:** none; the forward returns are new data.
+- **Hindsight labels:** none.
+- **Small N per cell:** 4,000 per arm, Wilson stated.
+- **Uncounted trials:** this is the third counted run on CL-704 (trials 1 and
+  2, then this break-test). It changes no criterion.
+- **Cost differences:** none; it operates on net returns already.
+- **A settled ruling it re-opens:** §43 G6-2's "pre-registered window". A2 is
+  §43's own control. A1 is a different control and departs from §43's letter,
+  so it is a §51 amendment, not an engineering choice.
+- **An existing module it duplicates:** A1's boundary is the parent's ABSENT
+  normal-mixture boundary (`mc_cl520_t1_reentry.py`, rho = 100, a priori).
+  It would be reused, not rebuilt.
+
+**Not on the money path:** `allocate` still has no production caller; the
+only caller is `health/stage_plants.py`.
