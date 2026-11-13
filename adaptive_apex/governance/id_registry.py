@@ -2742,6 +2742,10 @@ CL_DISPOSITION: dict = {
     # F27 (2026-11-13, A9, addendum 1211): CL-705 a Where cell's backticked path is read whole, so a .jsonl
     # store can be a row's owner; fold_clusters.row_modules reads through where_paths (daf9f84a; vault 87a8add)
     "705": FOLDED_DONE,
+    # F175 (2026-11-13, A4, addendum 1217): CL-696 researched, nothing built. No exit variant helps the
+    # reversion rules: time exits and a 2-sigma stop all lower Sharpe on 330 instruments. R-CL696-1 is
+    # PROVISIONAL (65cad264; vault 7b13511)
+    "696": FOLDED_DONE,
 }
 
 
