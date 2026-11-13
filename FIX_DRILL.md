@@ -231,3 +231,19 @@ It never re-runs a re-run. It stops once the owner submits again, or three days 
 
 1. **Every build begins with the `/build-method` skill**, and so does a build resumed after a compaction or a restart. The skill reads addendum 411 and this file's step table from the record at that moment (CL-635), so it is the method's one reading and no brief needs to carry it.
 2. **What a session needs from Hussain goes to amos-assistant, in the CL-167 shape**, never to him at the session's own terminal. Addendum 1134 sets what that covers: a ruling, a word, a spend, a `.claude` settings, skill or agent write. It also sets what stays his own typed act. This step amends nothing in the steps above. Step 6's parking and the blank-bracket HALT are unchanged; only the door the ask goes through is named.
+
+*Dated addition, 2026-11-13 (CL-706, session A10; RULED by Hussain, "RECOMMENDATION TAKEN", ledger 20690e1e):* **before landing, a build runs a FOCUSED set, not the closure set.** This amends step 18 and the set addendum 1079 owed, for the BUILDER only. The full closure set took hours on a busy machine and held landings back. The close is unchanged and stays the full gate.
+
+1. **Before landing, run only:**
+   - your own new and changed tests;
+   - your gate and its plants;
+   - `test_select.direct` of each changed path, meaning the tests one step from each file you changed.
+
+   One line, from your own tree, with your changed paths in place of `<paths>`:
+
+   `py -3.14 -m pytest $(py -3.14 -c "import sys; from adaptive_apex.governance import test_select as TS; print(' '.join(sorted(set(TS.direct(sys.argv[1:], TS.index_for('.'))) | {a for a in sys.argv[1:] if a.startswith('tests/')})))" <paths>) -q -p no:cacheprovider -n 12`
+2. **Run no full closure set and no separate before-run** before landing. Neither is owed any more.
+3. **The close is unchanged:** `handoff_check` check T runs the import closure, and it stays the full gate. A red the focused set missed is found there, and its cause is labelled there as before.
+4. **The hand-off reports the focused counts**, labelled "focused" (for example "focused: 412 collected, 412 passed"), never as a closure set.
+
+This rule changes only what a builder runs before landing. The `focused` verb in `tools/suite_time.py` and the baseline recorded once per commit are the rest of CL-706, still to be built; until they land, the line above is the way to run it.
