@@ -254,8 +254,15 @@ def fold(rows: List[dict]) -> State:
                 seq=prev.seq if prev else i)
             st.waiting.pop(k, None)
         elif v == "wait":
+            # CL-701: `alone` reserves (a wait row before CL-701 has none, so it
+            # reserves nothing until its claimant polls again); `seq` is the
+            # FIRST wait row of this episode, kept across re-waits: the queue
+            # order among waiting alone claims.
+            prev_w = st.waiting.get(k)
             st.waiting[k] = {"want": r.get("units", []),
-                             "holders": r.get("holders", [])}
+                             "holders": r.get("holders", []),
+                             "alone": bool(r.get("alone")),
+                             "seq": prev_w.get("seq", i) if prev_w else i}
         elif v in ("release", "yield"):
             st.active.pop(k, None)
             st.waiting.pop(k, None)
@@ -276,7 +283,19 @@ def decide(st: State, session: str, cluster: str, want: Iterable[str],
            alone: bool = False) -> Decision:
     """Pure. The union of what the session holds for `cluster` and `want` is
     granted when nothing else holds an overlapping unit; otherwise it WAITS on
-    the holders — unless one of them is itself waiting, when it YIELDS."""
+    the holders — unless one of them is itself waiting, when it YIELDS.
+
+    CL-701 (F91, 2026-11-13): a WAITING ALONE claim RESERVES. For a NEW
+    claimant (no active holding for this session and cluster), every claim
+    waiting with `alone` that began waiting before the claimant's own wait
+    (ledger order, `seq`) is in the way, so the claimant waits behind it rather
+    than being granted past it and starving it. An ACTIVE holder extending its
+    own claim is not new: it is what the alone claim waits on, and binding it
+    would deadlock the two. No cycle can pass through a reservation: only a
+    claimant holding nothing waits on one, and nothing waits on a key that
+    holds nothing. For the same reason an ALONE claimant holding nothing WAITS
+    where the deadlock rule would make it yield, since a yield records no place
+    and so reserves nothing (live claims ledger rows 2370-2376)."""
     k = (session, cluster)
     mine = st.active.get(k)
     union = sorted(set(mine.units if mine else ()) | set(want))
@@ -286,18 +305,33 @@ def decide(st: State, session: str, cluster: str, want: Iterable[str],
             continue
         if alone or h.alone or overlap(union, h.units):
             holders.append(list(hk))
-    if not holders:
+    reserved = []
+    if mine is None:
+        my_seq = st.waiting.get(k, {}).get("seq")
+        for wk, w in st.waiting.items():
+            if wk == k or wk in st.active or not w.get("alone"):
+                continue
+            if my_seq is not None and w.get("seq", -1) >= my_seq:
+                continue                       # it queued after this claimant
+            reserved.append(list(wk))
+    if not holders and not reserved:
         return Decision("claim", union, [], "granted")
     stuck = [h for h in holders if tuple(h) in st.waiting]
-    if stuck:
+    if stuck and not (alone and mine is None):
         return Decision(
             "yield", union, holders,
             "a holder in the way is itself waiting "
             f"({', '.join('/'.join(h) for h in stuck)}): waiting would close a "
             "cycle, so this request YIELDS — its holdings for the cluster are "
             "released; re-claim with the union declared once the holders finish")
-    return Decision("wait", union, holders,
-                    "held by " + ", ".join("/".join(h) for h in holders))
+    why = []
+    if holders:
+        why.append("held by " + ", ".join("/".join(h) for h in holders))
+    if reserved:
+        why.append("reserved by the waiting ALONE claim of "
+                   + ", ".join("/".join(h) for h in reserved)
+                   + " (CL-701: it is granted first once its holders release)")
+    return Decision("wait", union, holders + reserved, "; ".join(why))
 
 
 def claim(ledger: str, session: str, cluster: str, want: Iterable[str], *,
@@ -325,8 +359,11 @@ def claim(ledger: str, session: str, cluster: str, want: Iterable[str], *,
                 row["deferred"] = dict(sorted(deferred.items()))
         else:
             row["holders"] = d.holders
+        if d.verb == "wait":
+            row["alone"] = alone              # CL-701: a waiting alone claim reserves
         if d.verb == "wait" and st.waiting.get(k, {}).get("holders") == d.holders \
-                and st.waiting[k].get("want") == d.units:
+                and st.waiting[k].get("want") == d.units \
+                and st.waiting[k].get("alone") == alone:
             return d          # already recorded as waiting on exactly these
         if d.verb == "yield" and k not in st.active and k not in st.waiting:
             row["note"] = "held nothing; recorded so the yield is on the record"

@@ -150,8 +150,10 @@ def main(argv=None, repo: str = None, ledger: str = None, queue_ids=None, deferr
             for u in sorted(h.units):
                 print(f"      {u}")
         for (s, c), w in st.waiting.items():
-            print(f"  WAITING  {s:16s} {c:32s} on "
-                  + ", ".join("/".join(x) for x in w["holders"]))
+            print(f"  WAITING  {s:16s} {c:32s}"
+                  + (" [ALONE: reserves against every new claim, CL-701]"
+                     if w.get("alone") else "")
+                  + " on " + ", ".join("/".join(x) for x in w["holders"]))
         return 0
 
     if not a.session:
