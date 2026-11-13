@@ -1170,7 +1170,9 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "60ba40be347bcfdcd830ce085934ebd146e7651d"~~   # its pin, struck 2026-11-13 by the F122 / CL-466 fold below
 #: ~~UNFOLDED_CL_BASELINE = 80   # 2026-11-13 by the F122 / CL-466 fold (A8; left since the pin: CL-466; arrived: none) MEASURED with tools/ratchet_pin.py at vault 7ab4563~~
 #: ~~UNFOLDED_CL_VAULT = "7ab45638ade414036f39825b80a3194b99ccdccf"~~   # its pin, struck 2026-11-13 by the F162 / CL-666 fold below
-UNFOLDED_CL_BASELINE = 81   # 2026-11-13 by the F162 / CL-666 fold (A3, ledger addendum 1185; CL-666 left since the pin 7ab4563; arrived: CL-709, CL-710) MEASURED with tools/ratchet_pin.py at vault d3aac96
+#: ~~UNFOLDED_CL_BASELINE = 81   # 2026-11-13 by the F162 / CL-666 fold (A3, ledger addendum 1185; CL-666 left since the pin 7ab4563; arrived: CL-709, CL-710) MEASURED with tools/ratchet_pin.py at vault d3aac96~~   # struck 2026-11-13 by the F84 / CL-287 fold below
+#: ~~UNFOLDED_CL_VAULT = "d3aac96517c207c1bd10888ede07542dc89cecbe"~~   # its pin, struck 2026-11-13 by the F84 / CL-287 fold below
+UNFOLDED_CL_BASELINE = 80   # 2026-11-13 by the F84 / CL-287 fold (A7, ledger addendum 1192; left since the pin: CL-287; arrived: none) MEASURED with tools/ratchet_pin.py at vault d3aac96
 UNFOLDED_CL_VAULT = "d3aac96517c207c1bd10888ede07542dc89cecbe"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -2311,6 +2313,7 @@ FOLDED_CL_IDS = frozenset({
     "438",    # FOLDED_DONE - the in-block ledger note writer replaces the ledger by temp and rename, never in place, and reads the write back (F98 / CL-438, prod-49, 2026-10-29)
     "384",    # FOLDED_DONE - a dated note under the same addendum ruling the row wins over a RULINGS reading whose quote fell back to the block's first (F111 / CL-384, prod-07, addendum 1009, d9a74e43)
     "474",    # FOLDED_DONE - one accepted-RED list with its clauses, read by the close and the release gate; promotion refuses a grown accepted set without a new entry (F118 / CL-474, prod-07, addendum 1014, fe77e606)
+    "287",    # FOLDED_DONE - the quote sampler counts a sample by the session its quote belongs to, not by grade alone (F84, addendum 1192)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`

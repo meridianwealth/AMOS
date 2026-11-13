@@ -2676,6 +2676,9 @@ CL_DISPOSITION: dict = {
     "563": FOLDED_DONE,
     "564": FOLDED_DONE,
     "567": FOLDED_DONE,   # F118 (2026-11-06, prod-f7): check G attributes a gate absent at the fold's base
+    # F84 (2026-11-13, A7, addendum 1192): CL-287 the quote sampler counts a sample by the SESSION its quote
+    # belongs to, the venue calendar at the stamp minus the grade's delay (d931b7e7; vault 2fe53cba)
+    "287": FOLDED_DONE,
 }
 
 
