@@ -101047,3 +101047,65 @@ LEFTOVERS: none
 RULINGS: none asked and none needed. Which paths a register reader reads is engineering's call. No figure, window or floor moved.
 
 FILES: `adaptive_apex/governance/fault_intake.py` (`_PATH`), `tools/fold_clusters.py` (`row_modules`), `tests/test_cl705_where_path_extension.py` (new), `research/R-CL705-where-path-extension.md` (new) (all daf9f84a); `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md`: the CL-705 Status cell (87a8add).
+
+## Addendum 1212 — F48-CITED-EVIDENCE-UNSTAGED (session A8, worktree wt-A8): CL-173 FIXED, routed against its own reading. The stager's index IS the next plain commit, so a cited HEAD file the index lacks is a staged DELETION; it is now refused as that, for every addendum, named or not (2026-11-13)
+
+**The route (R4), step 4 answered: who consumes the value.** CL-173 reads the shared index as the wrong tree: *"Both are false where the basis is in HEAD"*. The consumer says otherwise.
+- `tools/stage_ledger.py` stages for a plain commit, and git commits the index (git-commit(1), A).
+- A cited file HEAD holds and the index lacks is therefore one that commit would DELETE. The refusal was right.
+- What was wrong was its class. The reason said *"its owner commits them first"* and the remedy offered `--allow-unstaged-evidence`.
+- **A NAMED peer's citation went to `allowed` and PASSED**, so the commit deleted the basis while recording it as merely uncommitted.
+
+`tools/safe_commit.py` `ledger_reasons` already judges HEAD's tree (5ddcc9b) and never met the defect. By R4 clause (a), the row against its consumer IS the finding.
+
+**The gap (R3).** No verdict class existed for "this commit would delete committed evidence".
+
+**Built (d496debe).**
+- `adaptive_apex/governance/ledger_stage.py` `evidence_not_in_commit`:
+  - such a citation goes to `EvidenceVerdict.deleted`, refused whoever wrote it and never excusable by naming;
+  - its remedy is `git reset -q -- <file>`, with HEAD unchanged;
+  - the docstring now says `index` is the tree the commit will have, and that the default fits only an index commit.
+- `tools/stage_ledger.py`:
+  - prints `WOULD DELETE COMMITTED EVIDENCE`;
+  - re-proves the class after the add;
+  - names every other staged deletion of a committed file the caller did not pass (`_report_foreign_deletions`, advice).
+
+**What it does that the check does not require.** The foreign-deletion line is the hazard the row records: twenty committed files a plain commit from that index would have deleted. The docstring also binds future callers to their own tree.
+
+**The row's own repair is NOT built.** "Skip what HEAD holds" is planted as `--plant-head-skip` in `scripts/mc_f48_cited_evidence.py` and is RED: 14 false passes at seed 20261008 and 12 at the fresh seed 739568. Every one is a commit that deletes evidence it cites.
+
+**Simulation.** The gate gains the kind `index_deleted`, weight 2 of 102, chosen a priori (R1). Its truth is REFUSE, always.
+
+| run | f48 errors | plants RED |
+|---|---|---|
+| HEAD f31478c2 (git archive), seed 20261008 | **5** false passes, all of them named-peer deletions | 6 of 6 |
+| d496debe, seed 20261008 | **0** | 6 of 6 |
+| d496debe, fresh seed 739568 | **0** | 6 of 6 |
+
+The recorded run with the live tree's real leg is `artifacts/mc_f48_cited_evidence_cl173_2026-11-13.json`: GREEN, no HEAD debt, nothing refused. It is a new file, because `artifacts/` is append-only and F48's own record stands.
+
+**Measured on this tree (derived from data, git, read-only).**
+- 843 of 843 first-parent ledger commits since 5ddcc9b carry `Commit-Route: safe_commit`.
+- 0 staged deletions in the shared tree and in wt-A1..A10.
+- So the live exposure since the route's adoption is zero. The build closes a reachable path: the stager, and the library default.
+
+**Drill steps not run, and why.**
+- `fix_loop.py prove`, contract and blind read (steps 11, 16, 18): CL-173 is a fold row with no fix-loop row (`fix_loop.py show CL-173` reads `held by None`). The plant and twin are run directly.
+- The note carries every section the prove would read: `research/R-CL173-stale-index-evidence.md`.
+
+**Tests (focused, CL-706).**
+- `test_select.direct` of the four changed paths: 6 files, 115 collected, 115 passed.
+- The stager's four files: 75 collected and 75 passed before; 80 collected and 80 passed after.
+- Five tests are new: plant `test_cl173_plant_a_named_peer_cannot_carry_a_cited_file_the_index_deletes`, and twin `test_cl173_twin_the_same_citation_with_a_whole_index_passes`.
+
+**Vault.** The CL-173 Status cell is FIXED at a0ad2b4f.
+
+**Fold.** CL-173's fold lands in a later commit: A2/F38 holds `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py`, and the fold turn is amos-assistant's to give.
+
+LEFTOVERS: the fold (CL_DISPOSITION 173, FOLDED_CL_IDS, the ratchet pin) waits on the fold turn — `CL-173`
+
+LEFTOVERS: foreign staged deletions are named by the stager, not refused, since no ruling gives it the whole index — `LIMIT — moves only if a ruling gives the stager the whole index`
+
+RULINGS: none asked. None is needed: a refusal class in a staging proof, no figure or threshold moved, within the delegation interval (note section 4).
+
+FILES. `adaptive_apex/governance/ledger_stage.py` (`EvidenceVerdict`, `evidence_not_in_commit`), `tools/stage_ledger.py` (`_report_evidence`, `_report_foreign_deletions` new, `main`, docstring), `scripts/mc_f48_cited_evidence.py` (`rule_head_skip` new, `world`, `KINDS`, `WEIGHT`, `R24`, `RULES`, `main`), `tests/test_f48_cited_evidence_unstaged.py` (five tests), all in d496debe; `research/R-CL173-stale-index-evidence.md` (new) and `artifacts/mc_f48_cited_evidence_cl173_2026-11-13.json` (new), with this addendum; vault `05-build/open-items.md` CL-173 at a0ad2b4f.
