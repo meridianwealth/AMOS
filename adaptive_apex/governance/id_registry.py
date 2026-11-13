@@ -2515,6 +2515,9 @@ CL_DISPOSITION: dict = {
     # (ea06b2b1; vault 483ab1c)
     "669": FOLDED_DONE,
     "670": FOLDED_DONE,
+    # F17 (2026-11-13, A6, addendum 1188): CL-671 a ruled convention version keeps the cell's scope
+    # (family_scope.cell_convention), so the creation judge and the forward derive one point (4b82fe69; vault 929560e)
+    "671": FOLDED_DONE,
     # F126 (2026-11-13, A8, addendum 1187): CL-489 J1-1 and J1-3 read an order EXECUTED while shut,
     # per order, a missing order id is class 3, J1-3 counts HOLIDAY as shut (R-CL489-1; acf329b0;
     # meridian-reference 6f1a8f6; vault cd32514)
