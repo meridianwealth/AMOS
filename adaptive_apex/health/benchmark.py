@@ -1873,6 +1873,9 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-n G6-2 bound: section 43's pre-registered window and
     # evidence_sizing's re-asked fixed-n interval disagree
     "CL-704": "K05",
+    # the door's path pattern matches json before jsonl and truncates the
+    # owner path (CL-702 met it)
+    "CL-705": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
