@@ -980,3 +980,119 @@ def quote_rth_summary_from_jsonl(path: str, **kw) -> QuoteSpreadSummary:
     _jr.tell(got)
     rows = list(got.rows)
     return quote_rth_summary(rows, **kw)
+
+# --------------------------------------------------------------------------
+# `F84` / `CL-287` (2026-11-13): the quote sampler's counting rule
+# --------------------------------------------------------------------------
+
+#: The version of the rule that decides which of the sampler's samples are
+#: COUNTED, carried on every summary row it writes so a reader can tell the
+#: rows apart. Rows without it were counted by the earlier rule: two-sided and
+#: graded realtime, whatever the session.
+QUOTE_COUNT_RULE = "CL-287 session-v2"
+
+#: How far a quote's own time lies behind its stamp, by (field-6509 grade,
+#: venue). Realtime is the quote of the stamp. DELAYED is known only where the
+#: venue's delay is on the record: IBKR's US equity feed, 15 minutes
+#: (`IBKR_US_DELAY_MINUTES`, its basis above). A delayed quote from any other
+#: venue has no time this module can place, and is not counted. No new figure:
+#: the one delay is the constant F81 already registered.
+QUOTE_GRADE_DELAY_MINUTES = {"R": {None: 0}, "D": {"ibkr": IBKR_US_DELAY_MINUTES}}
+
+
+@dataclass(frozen=True)
+class QuoteSessionRead:
+    """Where one quote sample's OWN time falls in its venue's session.
+
+    `in_session` is the counting rule's session half: the venue's calendar
+    (`runtime/session_calendar.py`, holidays and early closes included) is
+    tradeable at the stamp minus the grade's delay. `reason` says why not
+    when it is not, in words a reader of the record can act on.
+    """
+    symbol: str
+    grade: str
+    venue: Optional[str]
+    delay_minutes: Optional[int]
+    read_at: Optional[str]           # "YYYY-MM-DD HH:MM:SS" UTC, the quote's own time
+    state: Optional[str]             # the calendar's SessionState value there
+    in_session: bool
+    reason: str
+
+
+_CALENDAR = []
+
+
+def _default_calendar():
+    if not _CALENDAR:
+        from adaptive_apex.runtime.session_calendar import build_default_session_calendar
+        _CALENDAR.append(build_default_session_calendar())
+    return _CALENDAR[0]
+
+
+def quote_session(symbol: str, grade: str, stamp: str, *, calendar=None) -> QuoteSessionRead:
+    """The session half of the sampler's counting rule, for one sample.
+
+    `grade` is field 6509 as the venue sent it; only its FIRST letter is the
+    grade (the rest is the source). `stamp` is the sampler's own UTC stamp.
+    Determinism: a pure function of its arguments and the registered
+    calendar; no clock is read.
+
+    NOT COUNTED, each with its reason: a grade other than realtime or delayed
+    (frozen, snapshot, absent: the 2026-09-27 rule stands, such a quote has
+    no time); a symbol with no venue calendar (`bar_completeness.venue_for`
+    reads None: bare `CHFZAR`, bare `ISUS`); a delayed quote from a venue
+    with no delay on the record; and a quote whose own time the venue's
+    calendar reads CLOSED or HOLIDAY.
+    """
+    import datetime as _dt
+    from adaptive_apex.data_vendors.bar_completeness import venue_for
+    from adaptive_apex.runtime.session_calendar import SessionCalendarMisuse, is_tradeable
+    letter = str(grade or "")[:1]
+    venue = venue_for(symbol)
+
+    def out(delay=None, read_at=None, state=None, ok=False, why=""):
+        return QuoteSessionRead(symbol=symbol, grade=letter, venue=venue,
+                                delay_minutes=delay, read_at=read_at, state=state,
+                                in_session=ok, reason=why)
+
+    if letter not in QUOTE_GRADE_DELAY_MINUTES:
+        return out(why=(f"grade {letter or 'absent'!r} is neither realtime nor delayed: "
+                        f"the quote has no time to place in a session"))
+    if venue is None:
+        return out(why=(f"no venue calendar for {symbol!r} (bar_completeness.venue_for "
+                        f"reads None): its session cannot be read; sample it under a "
+                        f"suffixed symbol such as .FOREX, .US or .LSE"))
+    by_venue = QUOTE_GRADE_DELAY_MINUTES[letter]
+    delay = by_venue.get(venue, by_venue.get(None))
+    if delay is None:
+        return out(why=(f"no delay on the record for {GRADE_LETTER_NAMES.get(letter, letter)} "
+                        f"quotes at venue {venue!r}: the quote's own time is unknown"))
+    t = (_dt.datetime.strptime(stamp, "%Y-%m-%d %H:%M:%S").replace(tzinfo=_dt.timezone.utc)
+         - _dt.timedelta(minutes=delay))
+    read_at = t.strftime("%Y-%m-%d %H:%M:%S")
+    cal = calendar if calendar is not None else _default_calendar()
+    try:
+        state = cal.state_for(venue, t)
+    except SessionCalendarMisuse as exc:
+        return out(delay, read_at, None, False, f"venue {venue!r} has no registered calendar: {exc}")
+    sv = getattr(state, "value", str(state))
+    if not is_tradeable(state):
+        return out(delay, read_at, sv, False,
+                   f"venue {venue!r} reads {sv} at {read_at} UTC (stamp minus {delay} min)")
+    return out(delay, read_at, sv, True, "")
+
+
+GRADE_LETTER_NAMES = {"R": "realtime", "D": "delayed"}
+
+
+def quote_statistics(spreads: Sequence[float]) -> dict:
+    """median, p90 and min of counted spreads, NEAREST-RANK, rounded to 2 dp,
+    exactly as `quote_rth_summary` folds them, so the sampler's delayed
+    statistic and the reader's cannot disagree on the same samples. Empty in,
+    every statistic None out: no sample is never read as zero."""
+    xs = sorted(float(x) for x in spreads)
+    if not xs:
+        return {"median_spread_bps": None, "p90_spread_bps": None, "min_spread_bps": None}
+    return {"median_spread_bps": round(_nearest_rank(xs, 0.5), 2),
+            "p90_spread_bps": round(_nearest_rank(xs, 0.9), 2),
+            "min_spread_bps": round(xs[0], 2)}

@@ -202,12 +202,16 @@ def window_of(row: dict, *, min_samples: int = MIN_SAMPLES
     """One sampler row to a Window, or None if it is a probe.
 
     Reads `scripts/ibkr_quote_spread.py`'s row shape. Only samples the row
-    itself marked `counted` enter the statistics — that flag already means
-    two-sided AND venue-graded realtime, and this module does not re-derive
-    the venue's own grading.
+    itself marked `counted` AND `realtime` enter the statistics. ~~that flag
+    already means two-sided AND venue-graded realtime~~ *(corrected
+    2026-11-13, CL-287: since the sampler's count rule "CL-287 session-v2",
+    `counted` means two-sided and inside the venue's session, and a DELAYED
+    sample can be counted; this band is realtime-only, so it reads both
+    flags. On rows written before that rule the second flag changes
+    nothing.)* This module does not re-derive the venue's own grading.
     """
     series = list(row.get("series") or [])
-    counted = [s for s in series if s.get("counted")]
+    counted = [s for s in series if s.get("counted") and s.get("realtime")]
     if len(counted) < min_samples:
         return None
 

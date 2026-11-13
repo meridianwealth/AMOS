@@ -13,10 +13,12 @@ p90 and count to data/health/ibkr_quote_spreads.jsonl. A sample with no
 two-sided quote is recorded as such and never counted as a zero spread.
 
 WHAT IT REFUSES: an unauthenticated session; a symbol that does not
-resolve; sampling outside the window the caller states (the script
+resolve; sampling outside the window the caller states ~~(the script
 does not know market hours; the operator runs it during the session and
-the record carries the wall-clock stamp of each sample). It never
-places an order.
+the record carries the wall-clock stamp of each sample)~~ *(struck
+2026-11-13, CL-287: each sample now carries its venue's session state at
+the quote's own time, and only an in-session sample is counted; the
+script still samples whenever it is run)*. It never places an order.
 
 Usage:
   python scripts/ibkr_quote_spread.py --on 2026-09-23 --symbol AMD.US --symbol CHRW.US --samples 30 --interval-s 20
@@ -37,6 +39,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 
 from adaptive_apex.connectors.ibkr_adapter import normalize_quote   # noqa: E402
+from adaptive_apex.execution import spread_estimate as se          # noqa: E402
 from scripts.ibkr_cost_preview import PreviewRefused, _num, resolve_conid  # noqa: E402
 
 CFG = os.path.join(REPO, "config", "system.yaml")
@@ -52,7 +55,13 @@ TICKLE_EVERY_S = 60.0
 #: A trailing letter is the source (B book, b top-of-book), which does not bear on
 #: whether the quote is live.
 #:
-#: **ONLY `R` MAY BE COUNTED.** On 2026-09-27 a Sunday snapshot of CHF/ZAR returned
+#: ~~**ONLY `R` MAY BE COUNTED.**~~ *(Struck 2026-11-13, CL-287: the rule below
+#: keyed on GRADE when the defect it guards is SESSION. A sample is now counted when
+#: it is two-sided, graded realtime or delayed, and its venue's calendar is
+#: tradeable at the stamp minus the grade's delay — `spread_estimate.quote_session`.
+#: Frozen, snapshot and absent grades are still never counted; a realtime quote
+#: before the open no longer is; the realtime statistic stays realtime-only.)*
+#: On 2026-09-27 a Sunday snapshot of CHF/ZAR returned
 #: bid 19.38010 / ask 19.91930 identical across six samples with both sizes a
 #: placeholder `1M` — a closed-market indicative width of 274.4 bps against a
 #: Roll-15m figure of 3.58. It was discarded because a human noticed the repetition.
@@ -83,7 +92,7 @@ def grade_of(row: Dict[str, Any]) -> tuple:
 
 
 def sample_once(session, base: str, conid: str, symbol: str, timeout: int,
-                stamp: str) -> Dict[str, Any]:
+                stamp: str, calendar=None) -> Dict[str, Any]:
     r = session.get(f"{base}/v1/api/iserver/marketdata/snapshot",
                     params={"conids": conid, "fields": SNAPSHOT_FIELDS},
                     timeout=timeout)
@@ -102,13 +111,22 @@ def sample_once(session, base: str, conid: str, symbol: str, timeout: int,
     two_sided = bool(bid and ask and bid > 0 and ask > 0 and ask >= bid)
     grade, grade_name = grade_of(row)
     realtime = grade == REALTIME_GRADE
+    # **COUNTED when the quote's OWN time is inside its venue's session** (CL-287):
+    # two-sided, graded realtime or delayed, and the venue's calendar tradeable at
+    # the stamp minus the grade's delay. Every other sample is recorded in full,
+    # with the reason it was not counted.
+    sess = se.quote_session(symbol, grade, stamp, calendar=calendar)
+    counted = bool(two_sided and sess.in_session)
     return {"stamp": stamp, "bid": bid, "ask": ask, "last": last,
             "bid_size": row.get("88"), "ask_size": row.get("85"),
             "md_grade": grade, "md_grade_name": grade_name, "realtime": realtime,
             "spread_bps": (q["spread_bps"] if two_sided else None),
-            # **COUNTED only when the venue says the quote is live.** A delayed or
-            # frozen spread is recorded in full and kept out of the statistics.
-            "counted": bool(two_sided and realtime),
+            "counted": counted,
+            "count_reason": ("counted" if counted else
+                             "one-sided" if not two_sided else sess.reason),
+            "in_session": sess.in_session, "session_venue": sess.venue,
+            "session_delay_minutes": sess.delay_minutes,
+            "session_read_at": sess.read_at, "session_state": sess.state,
             "two_sided": two_sided, "raw": row}
 
 
@@ -123,6 +141,8 @@ def run(*, on: str, symbols: List[str], samples: int, interval_s: float, session
         raise PreviewRefused("samples must be at least 1")
     out = []
     conids = {s: resolve_conid(session, base, s, timeout, configured) for s in symbols}
+    from adaptive_apex.runtime.session_calendar import build_default_session_calendar
+    calendar = build_default_session_calendar()
     series: Dict[str, List[dict]] = {s: [] for s in symbols}
 
     # **THE RUN IS KEPT ALIVE AND A FAILURE KEEPS ITS DATA.** Both were learned on
@@ -147,7 +167,8 @@ def run(*, on: str, symbols: List[str], samples: int, interval_s: float, session
             stamp = time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(clock()))
             for s in symbols:
                 series[s].append(
-                    sample_once(session, base, conids[s][0], s, timeout, stamp))
+                    sample_once(session, base, conids[s][0], s, timeout, stamp,
+                                calendar=calendar))
             if i < samples - 1:
                 sleep(interval_s)
     except Exception as exc:
@@ -158,9 +179,29 @@ def run(*, on: str, symbols: List[str], samples: int, interval_s: float, session
         stop_reason = f"{type(exc).__name__}: {str(exc)[:200]}"
 
     for s in symbols:
-        sp = [x["spread_bps"] for x in series[s] if x.get("counted")]
+        # The REALTIME statistic stays realtime-only (its consumers — the G17
+        # band, the drift reader — read it as such); delayed counted samples get
+        # their own statistic, folded exactly as `quote_rth_summary` folds them.
+        sp = [x["spread_bps"] for x in series[s] if x.get("counted") and x.get("realtime")]
+        dl = [x["spread_bps"] for x in series[s]
+              if x.get("counted") and x.get("md_grade") == "D"]
+        dstat = se.quote_statistics(dl)
+        unknown = sorted({x["count_reason"] for x in series[s]
+                          if x.get("two_sided") and not x.get("counted")
+                          and x.get("session_state") is None
+                          and x.get("md_grade") in se.QUOTE_GRADE_DELAY_MINUTES})
         row = {"run_on": on, "symbol": s, "conid": conids[s][0], "conid_source": conids[s][1],
-               "samples": len(series[s]), "counted": len(sp),
+               "samples": len(series[s]),
+               "counted": sum(1 for x in series[s] if x.get("counted")),
+               "counted_realtime": len(sp), "counted_delayed": len(dl),
+               "count_rule": se.QUOTE_COUNT_RULE,
+               "excluded_outside_session": sum(
+                   1 for x in series[s] if x.get("two_sided") and not x.get("counted")
+                   and x.get("session_state") is not None),
+               "session_unknown": unknown,
+               "delayed_median_spread_bps": dstat["median_spread_bps"],
+               "delayed_p90_spread_bps": dstat["p90_spread_bps"],
+               "delayed_min_spread_bps": dstat["min_spread_bps"],
                "two_sided": sum(1 for x in series[s] if x.get("two_sided")),
                "realtime": sum(1 for x in series[s] if x.get("realtime")),
                "grades": sorted({x.get("md_grade_name", "?") for x in series[s]}),
@@ -174,13 +215,17 @@ def run(*, on: str, symbols: List[str], samples: int, interval_s: float, session
                "basis": "IBKR Client Portal API market-data snapshot, fields "
                         + SNAPSHOT_FIELDS + ", normalised by "
                         "connectors.ibkr_adapter.normalize_quote. A one-sided or "
-                        "empty quote is recorded and never counted as zero. **Only "
-                        "a sample the venue grades REALTIME (field 6509 starting "
-                        "R) is counted**; delayed, frozen and snapshot quotes are "
-                        "recorded in full and excluded from the statistics, "
-                        "because a closed-market indicative width read 274.4 bps "
-                        "on 2026-09-27 against a Roll-15m 3.58. An absent 6509 is "
-                        "NOT read as realtime."}
+                        "empty quote is recorded and never counted as zero. "
+                        "Counting rule " + se.QUOTE_COUNT_RULE + ": a sample is "
+                        "counted when two-sided, graded realtime or delayed "
+                        "(field 6509), and its venue's calendar is tradeable at "
+                        "the stamp minus the grade's delay (delayed: IBKR US 15 "
+                        "min, no other venue); frozen, snapshot and absent grades "
+                        "are never counted, because a closed-market indicative "
+                        "width read 274.4 bps on 2026-09-27 against a Roll-15m "
+                        "3.58. median/p90/min are REALTIME counted samples only; "
+                        "delayed_* are the delayed counted samples, nearest-rank, "
+                        "as spread_estimate.quote_rth_summary folds them."}
         out.append(row)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "a", encoding="utf-8") as fh:
