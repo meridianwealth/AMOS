@@ -1198,8 +1198,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "a0ad2b4f41fb11d0c3a10c7169f634a757ca02e6"~~   # its pin, struck 2026-11-13 by the F180 / CL-710 fold below
 #: ~~UNFOLDED_CL_BASELINE = 70   # 2026-11-13 by the F180 / CL-710 fold (A4, ledger addendum 1208; left since the pin a0ad2b4: CL-710; arrived: none) MEASURED with tools/ratchet_pin.py at vault 114ced2~~   # struck 2026-11-13 by the F48 / CL-173 fold below
 #: ~~UNFOLDED_CL_VAULT = "114ced292061f46354a74c79de26dde534924b2f"~~   # its pin, struck 2026-11-13 by the F48 / CL-173 fold below
-UNFOLDED_CL_BASELINE = 69   # 2026-11-13 by the F48 / CL-173 fold (A8, ledger addendum 1212; left since the pin 114ced2: CL-173; arrived: none) MEASURED with tools/ratchet_pin.py at vault 114ced2
-UNFOLDED_CL_VAULT = "114ced292061f46354a74c79de26dde534924b2f"
+#: ~~UNFOLDED_CL_BASELINE = 69   # 2026-11-13 by the F48 / CL-173 fold (A8, ledger addendum 1212; left since the pin 114ced2: CL-173; arrived: none) MEASURED with tools/ratchet_pin.py at vault 114ced2~~   # struck 2026-11-13 by the F27 / CL-705 fold below
+#: ~~UNFOLDED_CL_VAULT = "114ced292061f46354a74c79de26dde534924b2f"~~   # its pin, struck 2026-11-13 by the F27 / CL-705 fold below
+UNFOLDED_CL_BASELINE = 68   # 2026-11-13 by the F27 / CL-705 fold (A9, ledger addendum 1211; left since the pin 114ced2: CL-705; arrived: none) MEASURED with tools/ratchet_pin.py at vault 7d2aeaa
+UNFOLDED_CL_VAULT = "7d2aeaa5ecbd466665c0decbfe6f2e4b17a533a6"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1746,6 +1748,7 @@ FOLDED_CL_IDS = frozenset({
     "277",    # FOLDED_DONE - an IBKR fill's commission read in the price's unit, or withheld with its reason (F79)
     "713",    # FOLDED_DONE - venue telemetry's fee in bps computed in one unit, or None (F79)
     "247",    # FOLDED_DONE - the coverage map carries a ruled vocabulary exclusion and re-asks when its premise fails (F76, addendum 1205)
+    "705",    # FOLDED_DONE - a Where cell's backticked path is read whole, a .jsonl store can be an owner (F27, addendum 1211)
     "280",    # FOLDED_DONE - an IBKR capture hole is closed by a Flex statement over its window, fills held (F80, addendum 1201)
     "712",    # FOLDED_DONE - the venue book reads IBKR trade_time and B/S, refusing an unreadable fill by name (F80, addendum 1201)
     "704",    # FOLDED_DONE - the G6-2 bound taken once over a pre-registered 1,260-bar window, allocator refuses non-SIZED (F178, addendum 1203)

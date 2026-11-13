@@ -2729,6 +2729,9 @@ CL_DISPOSITION: dict = {
     # judge.g3_persisted_fields, so a later hold prediction registers and resolves over its
     # own denominator (a084825f; vault 48a0279)
     "710": FOLDED_DONE,
+    # F27 (2026-11-13, A9, addendum 1211): CL-705 a Where cell's backticked path is read whole, so a .jsonl
+    # store can be a row's owner; fold_clusters.row_modules reads through where_paths (daf9f84a; vault 87a8add)
+    "705": FOLDED_DONE,
 }
 
 
