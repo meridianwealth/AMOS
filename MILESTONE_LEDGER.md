@@ -100393,7 +100393,11 @@ Its twin is GREEN on HEAD and after the build. It checks the floor half of the r
 - Focused, by the rule at 20690e1e (own tests, gate, `test_select.direct` of the changed paths): 185 collected, 185 passed (1 deselected by the suite's own configuration).
 - The gate was not run, because it rewrites its committed record in place. Its RED is accepted.
 
-LEFTOVERS: the below-floor record still says it is kept "for the ruling on whether the shrink supersedes the count" — `LIMIT — tests/test_f101_sizer_fixed_fee.py holds it field for field against the pre-F101 source; the ruling is cited in evidence_sizing.py's dated note`
+~~LEFTOVERS: the below-floor record still says it is kept "for the ruling on whether the shrink supersedes the count" — `LIMIT — tests/test_f101_sizer_fixed_fee.py holds it field for field against the pre-F101 source; the ruling is cited in evidence_sizing.py's dated note`~~ *(struck 2026-11-13, corrected on the next line: its tag carried a semicolon, so the close split it into two untagged halves)*
+
+*Dated note, 2026-11-13 (session A8):* the struck LEFTOVERS line above is restated below with the same words and a comma in place of the semicolon, checked with handoff_check.leftovers_lines and _tagged before landing.
+
+LEFTOVERS: the below-floor record still says it is kept "for the ruling on whether the shrink supersedes the count" — `LIMIT — tests/test_f101_sizer_fixed_fee.py holds it field for field against the pre-F101 source, and the ruling is cited in evidence_sizing.py's dated note`
 
 LEFTOVERS: the gate rewrites its committed record in place when run — `LIMIT — carried from addendum 1008, now also in the gate's own docstring`
 
