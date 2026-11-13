@@ -99882,3 +99882,66 @@ FILES. `adaptive_apex/contracts/declared_gaps.py` (new), `adaptive_apex/executio
 
 LEFTOVERS:
 - none
+
+## Addendum 1184 — F21-GOVERNANCE-TOOLING: CL-360, CL-453 and CL-533 FIXED — a cited short hash is resolved among commits and an ambiguous one is named; the merge-forward holds the ledger's append lock through its rename; the commit route imports the tree it is about to land (session A5, worktree wt-A5; 2026-11-13)
+
+**Handed.** F21-GOVERNANCE-TOOLING#5 was dispatched to A5 on 2026-11-12 from batch B-1, rows CL-360, CL-453 and CL-533, tier 1 and ALONE. The research ran claim-free on Hussain's direction (relayed by amos-assistant) and was committed before the build as eaf69e5a: `research/R-F21-governance-tooling-ninth.md`. The ALONE claim was granted on 2026-11-12 and released on 2026-11-13 so five waiting sessions could land, because this session stopped on a usage limit soon after the grant and the claim sat idle overnight. It is re-taken only to land.
+
+**CL-360 — the row's headline was stale; its mechanism was live.**
+- The test side was fixed by F22 on 2026-10-23 (`tests/test_done_index.py` `_same_commit`), and the module never compared hashes as text.
+- What stayed live is the property the row names: a short hash is a prefix, and growth ages it. `_commit_touches` ran `git show <prefix>` with no type hint. Once ANY object, a blob or a tree, shared a cited prefix, git refused it and the named commit silently named nothing.
+- **The build.** `done_index.resolve_ref` resolves each citation once, among commits only (`^{commit}`), to its full id. Two commits sharing it read AMBIGUOUS and the verdict says so ("cite more characters (CL-360)"). One this repository never held reads ABSENT and is skipped, as the register's two cited vault commits are. `_commit_touches` passes the full id, never the prefix.
+- **Measured.** 20 of the register's 22 cited hashes resolve, 0 are ambiguous today, and the 2 misses are vault commits. The plants are real collisions found offline by pure hashing: two commits sharing `21a6f40`, and a blob sharing `22afc45` with a commit.
+
+**CL-453 — the merge-forward replaced the ledger outside the appenders' lock.**
+- Reproduced in a temporary repository, the live ledger untouched: an append made under `MILESTONE_LEDGER.md.lock` between `sync_worktree`'s final compare and its rename was LOST, while the result read `MERGED_UNION`. The window was a median of 2.9 ms on a 7.3 MB write.
+- **The build.** `commit_guard.sidecar_lock` takes the appenders' own lock (`locked_append._lock` on `<path>.lock`). `sync_worktree` holds it from the final compare through the rename for the ledger always, and for any file whose sidecar already exists, so no lock file is left beside an ordinary source. A lock not had in 60 s reads LOCKED and writes nothing. LOCKED falls into the route's existing unsynced record.
+
+**CL-533 — the route proved bytes and never imported what they feed.**
+- Reproduced: 0cd79a38's tree raised `TypeError: Cluster.__init__() got an unexpected keyword argument 'founded_on'` on `import tools.fold_clusters`, and its parent did not.
+- **The build.** `adaptive_apex/governance/landed_imports.py`, called from `tools/safe_commit.py` beside CL-678's check:
+  - It builds the would-be tree in a private index, as `land` does, and exports the code roots and `config/` by `git archive`.
+  - It imports every landed library module, and every library module whose import-time edges reach one, in an isolated interpreter.
+  - It compiles a landed unguarded script and never runs it.
+  - It refuses only a module that imports at HEAD and fails in the landed tree. One failing at HEAD too is printed as inherited.
+  - Past 120 s, or if it cannot run, it reads UNMEASURED and refuses nothing.
+  - `--allow-import-break PATH` names a deliberate break and records it in the message.
+- **On the incident**, through the shipped function: 0cd79a38 is REFUSED (8 modules, 7.1 s), naming `tools/fold_clusters.py` and `scripts/mc_cluster_status.py` with the exact `TypeError`. The repair 4481ef4f is CLEAN (7 modules, 6.8 s). This build's own landing is CLEAN (12 modules, 3.8 s).
+- **Replay.** Over 150 earlier commits, 80 of which carried Python, it refused 0 wrongly.
+
+**What the mechanisms do that the checks do not require:**
+- CL-360's resolver names the cause, and a verdict no longer depends on git's abbreviation length.
+- CL-453's lock covers every file whose writers use the sidecar, not only the ledger.
+- CL-533's check covers any generator's output and any definition change against its importers, not only `fold_clusters`, and names the module and the exception.
+
+**Found by running.**
+- The gate's first run died on `git archive ... exited 141`: `tarfile` stops at the end-of-archive marker while git is still writing padding. The 17 unit tests had passed. The export now drains the pipe before closing it.
+- A Windows text pipe wrote CRLF into a planted blob and moved its id. The plant helpers send bytes.
+
+**The build (98286774).** It also declares the new lock-file open in `gate_report.NON_RECORD_SITES`, which the route required on the first dry run.
+
+**Evidence.**
+- Gate `scripts/mc_f21_ninth_fold.py`, invariants I1 to I5 pre-registered in the research note §10.
+- **Healthy** on seeds 360, 453 and 533 and the fresh seed 20261113: GREEN, 3 of 3.
+- `--plant-no-hint` is RED on I4 only, `--plant-no-lock` on I3 only (in-window appends lost 4 of 4 a seed), and `--plant-landed-only` on I1/I5 only.
+- Records: the four mc_f21_ninth_fold files under the f21_ninth_fold_2026-11-13 folder in the artifacts directory.
+- Plants and twins: `tests/test_f21_ninth_fold.py`, 17 tests (CL-360: the blob-shared prefix plant and its twin; CL-453: the window-append plant and its twin; CL-533: the generated-keyword plant and the both-halves twin).
+
+**THE TEST FILES EDITED.** None existing. One new, `tests/test_f21_ninth_fold.py`, with 17 collected.
+
+SUITE.
+- Closure set, test-select-4.
+- **Before**, on the three existing changed paths: 3,061 collected, 3,059 passed, 1 skipped, 1 failed. The failure is `test_health_nightly_smoke::test_the_real_nightly_runs_clean_in_an_estate_copy`, a subprocess timeout (CL-597).
+- **After**, for the six changed paths: 186 of 844 files, 3,099 collected and 3,086 selected. The parallel run reached 94% with no failure, and was stopped at 12:20 after one worker had spent about 90 CPU-minutes on the done-index tests (CL-698 below). The rest was then run: `tests/test_done_index.py` and `tests/test_f21_ninth_fold.py` across 16 workers, 66 collected, 66 passed in 24 min 25 s.
+- The full run is the close's and the nightly promotion's (CL-554).
+
+LIMIT — the fix_loop verbs (take, diagnose, contract, prove, record) were not run: these are fault rows, not health work orders. The proof is the plants, the twins and the gate above.
+
+RULINGS: none owed by this build.
+
+LEFTOVERS: one done-index build takes about ten minutes, 600 s of 637 in `_tied_first_day`, and its tests rebuild it per test, so a closure run can stall on one worker — `CL-698`
+LEFTOVERS: the import check reads only what fails AT IMPORT; a failure only when a function is called is not seen — `LIMIT — the suite and the nightly promotion own call-time behaviour (ARCH-06 §28.D)`
+LEFTOVERS: a deleted module is not imported, so its importers are reached only through another landed module — `LIMIT — a deletion that breaks an unlanded importer is not refused; stated in the module's docstring`
+LEFTOVERS: a writer that takes neither lock (a plain editor save) can still race the merge-forward — `LIMIT — out of scope before this build too; the RACED compare still catches a change before the lock`
+
+FILES. `adaptive_apex/governance/done_index.py`, `adaptive_apex/governance/commit_guard.py`, `adaptive_apex/governance/landed_imports.py`, `tools/safe_commit.py`, `adaptive_apex/governance/gate_report.py`, `scripts/mc_f21_ninth_fold.py`, `tests/test_f21_ninth_fold.py`, `research/R-F21-governance-tooling-ninth.md`, the four gate records under the f21_ninth_fold_2026-11-13 artifacts folder, `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-698 through the door), `MILESTONE_LEDGER.md`; vault `05-build/open-items.md` (the CL-698 row, vault 70f20dd; its class and cluster lines ff5b16d7).
