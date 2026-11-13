@@ -35,9 +35,18 @@ import re
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence, Tuple
 
-#: The four tiers, weakest first. A tier is a class of TASK, not a model: `check` is a lookup against the
-#: record, `review` a judgement, `build` an author, `none` code with no model at all.
-TIERS: Tuple[str, ...] = ("none", "check", "review", "build")
+#: The five tiers, weakest first. A tier is a class of TASK, not a model: `check` is a lookup against the
+#: record, `review` a judgement that writes nothing, `coordinate` writes RECORDS through routes and decides
+#: order and timing (never correctness), `build` an author of code, `none` code with no model at all.
+#: `coordinate` RULED by Hussain, "yes" (CL-616, dated note under addendum 1185, ledger 0828be04;
+#: research/R-CL616-role-2-coordinator.md section 10.4): `validate` holds a coordinate role to (a) to (e).
+TIERS: Tuple[str, ...] = ("none", "check", "review", "coordinate", "build")
+
+#: Where a coordinate role's write and edit tools may NOT reach: code, tests and Claude settings. Its writes
+#: are records; code is the builder's (section 10.4 (b)).
+CODE_PATH_PREFIXES: Tuple[str, ...] = ("adaptive_apex/", "scripts/", "tools/", "tests/", ".claude/")
+CODE_PATH_SUFFIXES: Tuple[str, ...] = (".py", ".ps1", ".sh", ".bat", ".cmd", ".js", ".ts")
+CODE_AUTHORING_TOOLS: Tuple[str, ...] = ("notebook", "spawn_agent")
 
 #: FIX_DRILL step 6's eight HALT classes, in its order. A role listing one may never act in it.
 HALT_CLASSES: Tuple[str, ...] = (
@@ -79,6 +88,9 @@ class Replay:
     #: the bar is Hussain's, set from the measured distribution.
     rule: str = "all_pass"
     bar: Optional[float] = None
+    #: SPEED measures scored beside the correctness cases. A coordinate role's replay must carry at least one
+    #: (section 10.4 (e)): its job is keeping the work moving, so errors alone cannot qualify it.
+    speed: Tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -96,6 +108,9 @@ class AgentRole:
     brief: str                              # the vendor-neutral instruction, rendered into every adapter
     status: str = "PROVISIONAL"
     ruling: str = "CL-616 (Hussain's; the three first entries on his 'do it', 2026-11-10)"
+    #: The files the `write` and `edit` tools may touch, where a role holds them. A coordinate role names
+    #: record paths only; every other write goes through a route in `routes`.
+    write_paths: Tuple[str, ...] = ()
 
 
 _READ_ONLY_HALT = HALT_CLASSES              # a read-only role acts in none of them
@@ -138,6 +153,23 @@ BLIND_READER_BRIEF = (
     "GAP: <what is missing, one sentence>"
 )
 
+COORDINATOR_BRIEF = (
+    "You are the COORDINATOR. You carry the owner's words to the sessions and the sessions' asks to him, one "
+    "at a time, verified and grounded; you record each ruling verbatim through the routes; you route work to "
+    "building sessions; and you KEEP THE WORK MOVING. You never decide, research, simulate or build, and you "
+    "write no code and no test. Five duties, each read from the records, never from memory: (1) TRACK one "
+    "current picture of every open hand, claim, close and ruling; (2) CATCH STALLS FIRST, before the owner "
+    "asks, on thresholds from each record's own history; (3) KEEP HANDS FULL, confirming the dispatcher handed "
+    "and handing by the verb only where it could not, never past the gate slots; (4) SEQUENCE AROUND THE "
+    "BOTTLENECK, work that frees others first; (5) BRING RULINGS WHEN READY, one at a time, ready ones first. "
+    "Do not sit between a session and work that needs no dependency managed. Before presenting anything: read "
+    "the row's ruling cell and the ledger for a disposition; confirm its session break-tested it; run the "
+    "figure checker on the draft; ask one question per message. You may record the owner's own word in any "
+    "HALT class and may never supply it. Leave: each ruling with his exact words and the ONE question they "
+    "answered; each presentation with its figure-checker verdicts; each relay with the record pointer it "
+    "rests on."
+)
+
 ROLES: Dict[str, AgentRole] = {r.agent_role: r for r in (
     AgentRole(
         agent_role="figure_checker",
@@ -161,13 +193,51 @@ ROLES: Dict[str, AgentRole] = {r.agent_role: r for r in (
         records=("KLASS, LOCUS and GAP lines, recorded by the estate through "
                  "`scripts/fix_loop.py read` under the reader's own id",),
         tier="review", runner="separate_session", replay="RP-BLIND-3", brief=BLIND_READER_BRIEF),
+    # Role 2 of the seven (CL-616), the session amos-assistant. Each part is Hussain's "yes" in the assistant
+    # session, dated notes under addenda 1182 and 1185: the definition (6a2726de), its five active duties
+    # (da39e9b5), and the tier coordinate (0828be04); research/R-CL616-role-2-coordinator.md sections 5 and 10.
+    # RULED WHOLE: the qualification, RP-COORD-1's 14-day forward block, is Hussain's "yes" too (a8038cde).
+    # No model is QUALIFIED until that block is scored (RP-COORD-1 carries no Wilson bar, so `assign` refuses);
+    # claude-opus-5-5 holds the role provisionally meanwhile, as the definition says; nothing that runs changes.
+    AgentRole(
+        agent_role="coordinator",
+        purpose="carry the owner's words to the sessions and their asks to him, one at a time, verified and "
+                "grounded; record each ruling verbatim through the routes; route work to building sessions; "
+                "and keep the work moving (track, catch stalls first, keep hands full, sequence around the "
+                "bottleneck, bring rulings when ready); never decide, research, simulate or build",
+        writes=("ledger notes and addenda", "register ruling cells", "hands on the board", "fault rows",
+                "close relays and acks", "its presentation list", "messages to sessions"),
+        routes=("tools/safe_commit.py", "tools/record_ruling.py", "tools/assignments.py", "tools/log_fault.py",
+                "tools/close_queue.py", "research/R-ASSISTANT-PRESENTATION-LIST.md, landed by tools/safe_commit.py",
+                "the estate's message channel"),
+        tools=READ_TOOLS + ("write", "edit", "shell"),
+        write_paths=("MILESTONE_LEDGER.md", "research/R-ASSISTANT-PRESENTATION-LIST.md"),
+        halt=HALT_CLASSES,
+        records=("each ruling with the owner's exact words and the ONE question they answered",
+                 "each presentation with its figure-checker verdicts",
+                 "each relay with the record pointer it rests on"),
+        tier="coordinate", runner="separate_session", replay="RP-COORD-1", brief=COORDINATOR_BRIEF,
+        status="RULED",
+        ruling="CL-616 (Hussain's 'yes': definition 6a2726de, active duties da39e9b5, tier 0828be04, "
+               "qualification a8038cde)"),
 )}
 
 #: Roles in use today that the registry NAMES and does not define: each definition is Hussain's ruling
-#: (research/R-CLAUDE-CODE-FEATURES-2026-11-10.md section 11, "Roles in use today").
+#: (research/R-CLAUDE-CODE-FEATURES-2026-11-10.md section 11, "Roles in use today"). "assistant" left this
+#: list when role 2 was entered as `coordinator` above. The builder's DEFINITION is ruled (dated note under
+#: addendum 1174) but it is not entered: its qualifying replay, RP-BUILD-1, is held on the sandbox gap.
+#: The list follows the ROLE SET Hussain approved ("role set approved", dated note under addendum 1174):
+#: verifier and release_operator are new roles in it; measurement_leg and codex_builder FOLD into the builder
+#: (measurement into its work, Codex as a vendor of it); the nightly health checker is code with no model.
 NAMED_UNDEFINED: Tuple[str, ...] = (
-    "builder", "assistant", "live_review", "nightly_health_checker", "ask_bot",
-    "research_leg", "measurement_leg", "codex_builder",
+    "builder", "live_review", "research_leg", "ask_bot", "verifier", "release_operator",
+    "nightly_health_checker",
+)
+
+#: The seven agent roles of the approved set, by registry key, in its order (role 3, monitor and analyst, is
+#: the session live-review). Each is either defined in ROLES or named in NAMED_UNDEFINED, never neither.
+ROLE_SET: Tuple[str, ...] = (
+    "builder", "coordinator", "live_review", "research_leg", "ask_bot", "verifier", "release_operator",
 )
 
 REPLAYS: Dict[str, Replay] = {r.replay_id: r for r in (
@@ -237,6 +307,24 @@ REPLAYS: Dict[str, Replay] = {r.replay_id: r for r in (
            "the fix changed, reaches the bar; the block is looked at once, when it holds 100 reads",
            "MILESTONE_LEDGER.md, R-CL619-2 under addendum 1162; research/R-CL619-close-blind-read.md section 8",
            rule="wilson", bar=0.60),
+    # The FORWARD BLOCK is RULED (Hussain, "yes", dated note under addendum 1185, a8038cde): 14 days from the day
+    # the duties start, S3 labelled by a reader other than A1 and amos-assistant. The verdict is a count with
+    # guards, not a Wilson bound, so `bar` stays None and `assign` refuses every model until the block is scored
+    # and recorded. The history quick read is informational only.
+    Replay("RP-COORD-1", "coordinator",
+           "a history quick read of the role's twelve recorded errors restaged on the tree before each, with "
+           "matched clean controls, the candidate answering one next ACTION read-only (informational only); then "
+           "a FORWARD block of its presentations and a 14-day block of the speed measures",
+           ("proposed: research/R-CL616-role-2-coordinator.md section 2, rows 1 to 12",),
+           "every case binding the owner's word (rows 1, 8, 12) passes, and the Wilson lower bound over the rest "
+           "reaches a bar Hussain sets; over the block, his status chases (S3) at most 8 in 14 days, with S1's "
+           "median not rising, S2's p75 falling and S4 not rising by more than a third",
+           "research/R-CL616-role-2-coordinator.md sections 6, 10.5 and 10.6",
+           rule="wilson", bar=None,
+           speed=("S1 idle hand: a hand-off report to the next hand",
+                  "S2 ask to hearing back: a session's ask to the relayed ruling",
+                  "S3 stalls the owner chased himself",
+                  "S4 the coordinator's own messages to the owner a day (the guard)")),
 )}
 
 #: R-CL619-2: the block's size, and the quick read's (the interim benchmark, informational only). Chosen by the
@@ -345,6 +433,48 @@ def validate(role: AgentRole) -> List[str]:
         bad.append(f"replay {role.replay} belongs to {REPLAYS[role.replay].agent_role}")
     if not role.brief.strip():
         bad.append("no brief")
+    if role.tier == "coordinate":
+        bad.extend(_coordinate_faults(role))
+    return bad
+
+
+def _is_code_path(path: str) -> bool:
+    p = str(path).replace("\\", "/").lower()
+    while p.startswith("./"):
+        p = p[2:]
+    return p.startswith(CODE_PATH_PREFIXES) or p.endswith(CODE_PATH_SUFFIXES)
+
+
+def _coordinate_faults(role: AgentRole) -> List[str]:
+    """Section 10.4's (a) to (e), RULED (0828be04): what a coordinate role's definition must hold."""
+    bad: List[str] = []
+    # (a) it writes, and names a route for every write (paired by position)
+    if not role.writes:
+        bad.append("(a) a coordinate role writes records, and this one writes nothing")
+    elif len(role.routes) != len(role.writes) or not all(str(r).strip() for r in role.routes):
+        bad.append(f"(a) a coordinate role names one route per write: {len(role.writes)} writes, "
+                   f"{len(role.routes)} routes")
+    # (b) no code-authoring tool; write and edit only on record paths
+    authoring = [t for t in role.tools if t in CODE_AUTHORING_TOOLS]
+    if authoring:
+        bad.append(f"(b) a coordinate role holds a code-authoring tool: {', '.join(authoring)}")
+    if any(t in role.tools for t in ("write", "edit")):
+        if not role.write_paths:
+            bad.append("(b) a coordinate role holds write or edit with no record paths named")
+        code = [p for p in role.write_paths if _is_code_path(p)]
+        if code:
+            bad.append(f"(b) a coordinate role's write paths reach code: {', '.join(code)}")
+    # (c) HALT on all eight classes
+    missing = [h for h in HALT_CLASSES if h not in role.halt]
+    if missing:
+        bad.append(f"(c) a coordinate role must HALT on all eight classes; missing {missing}")
+    # (d) a separate session
+    if role.runner != "separate_session":
+        bad.append(f"(d) a coordinate role runs as a separate session, not {role.runner!r}")
+    # (e) its replay scores speed beside correctness
+    rp = REPLAYS.get(role.replay)
+    if rp is not None and not rp.speed:
+        bad.append(f"(e) a coordinate role's replay {role.replay} carries no speed measure")
     return bad
 
 

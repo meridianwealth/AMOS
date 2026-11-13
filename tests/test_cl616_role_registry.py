@@ -27,11 +27,91 @@ def _qual(role="blind_reader", model=EXACT, on="2026-11-10", passed=(True, True)
 # --- the registry's definitions -----------------------------------------------------------------
 
 def test_every_registered_role_is_sound_and_read_only():
+    # Every role is sound. Every role is read-only EXCEPT a coordinate one: Hussain ruled the coordinator a
+    # role that writes records through routes (CL-616, 0828be04), and its writes are held by
+    # `test_the_coordinator_*` below. No other tier may write.
     for r in AR.ROLES.values():
         assert AR.validate(r) == [], r.agent_role
-        assert r.writes == () and not set(r.tools) & set(AR.WRITE_TOOLS)
-        assert r.status == "PROVISIONAL"          # authority and tier are Hussain's (CL-616)
+        if r.tier != "coordinate":
+            assert r.writes == () and not set(r.tools) & set(AR.WRITE_TOOLS), r.agent_role
+        # authority and tier are Hussain's (CL-616); only role 2 is ruled whole (a8038cde)
+        assert r.status == ("RULED" if r.agent_role == "coordinator" else "PROVISIONAL"), r.agent_role
         assert set(r.halt) == set(AR.HALT_CLASSES)
+
+
+# --- the coordinate tier (CL-616 role 2, RULED 0828be04; section 10.4 (a) to (e)) -------------------------
+
+def _coord(**kw):
+    return dataclasses.replace(AR.ROLES["coordinator"], **kw)
+
+
+def test_the_coordinate_tier_sits_between_review_and_build():
+    assert AR.TIERS == ("none", "check", "review", "coordinate", "build")
+
+
+def test_the_coordinator_is_role_2_with_tier_coordinate_and_validates():
+    c = AR.ROLES["coordinator"]
+    assert c.tier == "coordinate" and c.runner == "separate_session"
+    assert AR.validate(c) == []
+    assert len(c.writes) == len(c.routes) == 7
+    assert "spawn_agent" not in c.tools and "notebook" not in c.tools and "web" not in c.tools
+    assert AR.REPLAYS[c.replay].bar is None          # RP-COORD-1 is proposed: it qualifies no one yet
+
+
+def test_the_coordinators_replay_qualifies_no_model_until_its_bar_is_ruled():
+    q = _qual("coordinator", model="claude-opus-5-5", passed=(True,) * 12)
+    with pytest.raises(AR.RoleRefused):
+        AR.assign("coordinator", "claude-opus-5-5", quals=(q,))
+
+
+@pytest.mark.parametrize("plant, needle", [
+    (dict(writes=(), routes=(), tools=AR.READ_TOOLS, write_paths=()), "(a)"),                      # writes nothing
+    (dict(routes=("tools/safe_commit.py",)), "(a)"),                                               # a write with no route
+    (dict(tools=AR.READ_TOOLS + ("write", "edit", "shell", "spawn_agent")), "(b)"),                # spawns builders
+    (dict(tools=AR.READ_TOOLS + ("write", "edit", "shell", "notebook")), "(b)"),
+    (dict(write_paths=()), "(b)"),                                                                 # write with no paths
+    (dict(write_paths=("MILESTONE_LEDGER.md", "adaptive_apex/governance/agent_roles.py")), "(b)"),  # reaches code
+    (dict(write_paths=("MILESTONE_LEDGER.md", "./.claude/settings.json")), "(b)"),                  # reaches settings
+    (dict(write_paths=("MILESTONE_LEDGER.md", "research/hand.py")), "(b)"),                         # a code suffix
+    (dict(halt=AR.HALT_CLASSES[:-1]), "(c)"),                                                      # one HALT class short
+    (dict(runner="in_session"), "(d)"),
+    (dict(replay="RP-BLIND-3"), "replay"),                                                         # not its own replay
+])
+def test_plant_a_coordinate_role_breaking_one_clause_is_invalid(plant, needle):
+    bad = AR.validate(_coord(**plant))
+    assert any(needle in b for b in bad), bad
+
+
+def test_plant_a_coordinate_replay_with_no_speed_measure_is_invalid(monkeypatch):
+    rp = AR.REPLAYS["RP-COORD-1"]
+    monkeypatch.setitem(AR.REPLAYS, "RP-COORD-1", dataclasses.replace(rp, speed=()))
+    assert any("(e)" in b for b in AR.validate(AR.ROLES["coordinator"]))
+
+
+def test_twin_the_clauses_bind_only_the_coordinate_tier():
+    # the same writing shape at tier review is refused by the existing read-only rule, never by (a) to (e)
+    as_review = _coord(tier="review")
+    assert not any(b.startswith("(") for b in AR.validate(as_review))
+    for r in AR.ROLES.values():
+        if r.tier != "coordinate":
+            assert not any(b.startswith("(") for b in AR.validate(r)), r.agent_role
+
+
+@pytest.mark.parametrize("key", AR.ROLE_SET)
+def test_each_of_the_seven_roles_is_defined_or_named_never_lost(key):
+    defined, named = key in AR.ROLES, key in AR.NAMED_UNDEFINED
+    assert defined != named, key
+    if defined:
+        assert AR.validate(AR.ROLES[key]) == []
+    else:
+        with pytest.raises(AR.RoleRefused, match="Hussain's ruling"):
+            AR.role(key)
+
+
+def test_the_role_set_is_seven_and_the_folded_names_are_gone():
+    assert len(AR.ROLE_SET) == 7
+    for folded in ("assistant", "measurement_leg", "codex_builder"):
+        assert folded not in AR.NAMED_UNDEFINED and folded not in AR.ROLES
 
 
 def test_plant_a_read_only_role_holding_a_write_tool_is_invalid():
