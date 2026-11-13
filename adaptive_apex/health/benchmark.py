@@ -1901,6 +1901,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-713": "K05",
     # F59 raised row drops labeller_version; scoring falls back to FILTERED-1
     "CL-714": "K06",
+    # class dial over the whole series vs the stale-share shadow over the dev
+    # window only
+    "CL-715": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
