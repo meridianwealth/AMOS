@@ -2722,6 +2722,10 @@ CL_DISPOSITION: dict = {
     # regime-lag dial in the parent before the pool, from the sorted universe; workers only read it
     # and refuse an unseeded class (afdd7693; vault f07adee)
     "135": FOLDED_DONE,
+    # F180 (2026-11-13, A4, addendum 1208): CL-710 the hold route writes g3 through
+    # judge.g3_persisted_fields, so a later hold prediction registers and resolves over its
+    # own denominator (a084825f; vault 48a0279)
+    "710": FOLDED_DONE,
 }
 
 
