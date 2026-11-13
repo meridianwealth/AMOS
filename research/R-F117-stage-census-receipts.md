@@ -153,3 +153,65 @@ the claim at build start must cover whichever it is.
    store in a fixture folder that stops filling; a table import into a closure
    that has lost its real reads), each with a healthy twin.
 7. Fold: the four consumers measured before and after on the live ledgers.
+
+## 5. Dated addition, 2026-11-13 — stations 4 to 6 and the build (amos-assistant: F21 landed, hold lifted)
+
+**Station 4.** Neither row reads YES in Needs-a-ruling; no ruling asked.
+
+**Station 5, the design, measured before choosing.**
+
+- *CL-414: the exclusion is ONE reading of "not a store", consumed by four
+  questions.* The tempting rule, "a file that leaves git is a live store, so
+  census it", is REFUTED by measurement: under the excluded folders it admits
+  3,552 vintage ledgers in `cache` (class E) and 16 pid files in `daemon`
+  (class R). The rule built is CL-404's own: a file in one of
+  `live_stores.FIXTURE_DIRS` that `live_stores.leaves_git` says is live. On
+  the live tree that is exactly one file, `data/receipts/chain.jsonl`. It
+  lives as two functions beside the constant, `census_walks(folder)` and
+  `census_excludes(rel)`, and all four consumers take them.
+- *What the build does NOT do, stated:* the chain lands in the tester's
+  SHARED bucket, and stage 3 grades OWN stores, so `H32.tester.stage3_filling`
+  still does not grade it per loop. A store several loops fill cannot be
+  attributed to one loop by a store-level census. The chain's 57 rows are
+  event-gated (lessons, fills, two executor runs, one drill), so stage 3's
+  history rule would read it as correctly quiet anyway. What the build adds
+  is the chain in store freshness (`HC.store_liveness`), row integrity and
+  store invariants, which is where "every writer stopped" and "a row is torn"
+  are seen.
+- *CL-419: naming versus reading.* A static "a path inside a collection
+  literal is a name" rule is not sound, because genuine readers iterate tuples
+  of paths. Measured: every module in today's three closures that names
+  stores of several loops is a genuine reader (the loop scripts,
+  `boundary_learning`, `g3_resolution`, `forward_edge_check`), and none of the
+  11 governance modules in the closures names a loop store. The rule built:
+  `NOT_LEARNING_PREFIXES`, the observer layers plus `adaptive_apex/governance/`,
+  whose modules name stores to govern them. Their names are listed under
+  `reads_observer`, never dropped. **Limit:** a classification table outside
+  these layers still reads as a read.
+
+**Station 6, plant first.** `tests/test_f117_stage_census.py`: two plants RED
+on HEAD (the chain outside all four censuses; a governance table counted as
+a learning read), two twins and a premise GREEN. After the fix: 5 of 5.
+
+**Measured on the live tree, before and after.** `discover_stores` gains
+`data/receipts/chain.jsonl` and loses nothing. `store_liveness`,
+`row_integrity` and `store_invariants` each gain exactly that one file.
+Today's learning reads are unchanged (no governance module in any closure
+names a loop store). The four functions together take 0.05 s.
+
+**Closure set** (`tools/suite_time.py select` over the four modules, 45
+files):
+- Before: 524 collected, 521 passed, 3 failed: the two plants, and
+  `test_cl134_salted_hash_seeds`, which names `scripts/mc_f21_ninth_fold.py:84`
+  (F21's, not this build's).
+- After: 524 collected, 522 passed, 2 failed: the same cl134 red, and
+  `test_health_nightly_smoke`, which timed out. Rerun alone it timed out
+  again after 866 s, against its 840 s limit. The changed functions cost
+  0.05 s, and the machine was at 62% CPU with 211 Python processes. Read as
+  load (ENV), not this build; the close's bisection will say.
+
+**Break test (addendum 411's seven).** Reused holdout, hindsight labels,
+small N, uncounted trials and cost differences do not apply. No settled ruling
+is re-opened: CL-404's classification is consumed, not changed. No module is
+duplicated: the live-store rule is `live_stores`', read through its own
+functions.

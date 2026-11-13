@@ -70,7 +70,7 @@ from typing import Dict, List, Optional, Tuple
 
 from .checkers.alive import PROVISIONAL_FLOOR
 from .ledger import CheckReceipt
-from .loop_stages import EXCLUDED_DATA_DIRS
+from .loop_stages import census_excludes, census_walks  # CL-414: the one exclusion
 from .row_integrity import row_stores
 
 STATE_BASENAME = "store_invariants.json"
@@ -98,11 +98,12 @@ def _snapshot_stores(root: str) -> List[str]:
         return out
     for folder in sorted(os.listdir(data)):
         base = os.path.join(data, folder)
-        if (folder in EXCLUDED_DATA_DIRS or folder == "health"
+        if (not census_walks(folder) or folder == "health"
                 or not os.path.isdir(base)):
             continue
         for name in sorted(os.listdir(base)):
-            if name.endswith(".json") and not _DATED.search(name):
+            if (name.endswith(".json") and not _DATED.search(name)
+                    and not census_excludes(f"data/{folder}/{name}")):
                 out.append(f"data/{folder}/{name}")
     return out
 

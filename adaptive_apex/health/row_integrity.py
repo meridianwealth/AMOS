@@ -51,7 +51,7 @@ import re
 from typing import Sequence, Dict, List, Optional, Tuple
 
 from .ledger import CheckReceipt
-from .loop_stages import EXCLUDED_DATA_DIRS
+from .loop_stages import census_excludes, census_walks  # CL-414: the one exclusion
 
 STATE_BASENAME = "row_integrity_state.json"
 REPEAT_FLOOR = 30
@@ -72,10 +72,10 @@ def row_stores(root: str = ".") -> List[str]:
         return out
     for folder in sorted(os.listdir(data)):
         base = os.path.join(data, folder)
-        if folder in EXCLUDED_DATA_DIRS or not os.path.isdir(base):
+        if not census_walks(folder) or not os.path.isdir(base):
             continue
         for name in sorted(os.listdir(base)):
-            if name.endswith(".jsonl"):
+            if name.endswith(".jsonl") and not census_excludes(f"data/{folder}/{name}"):
                 out.append(f"data/{folder}/{name}")
     return out
 

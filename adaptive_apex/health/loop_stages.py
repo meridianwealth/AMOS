@@ -106,6 +106,17 @@ LOOPS: Dict[str, dict] = {
 
 #: Modules whose reads are observation (a page, a checker), never learning.
 OBSERVER_PREFIXES = ("adaptive_apex/reporting/", "adaptive_apex/health/")
+#: CL-419 (F117, 2026-11-13): modules whose NAMING of a store is never a
+#: learning read — the observers, and the governance layer, whose guards,
+#: snapshots, censuses and classification tables name stores to govern them
+#: (`live_stores.GUARDED` names 46 loop stores, measured). Before this, one
+#: import of such a table made a loop read as learning from every store it
+#: tabulated, with no read behind it (CL-418 was the same event the other
+#: way). Their names are LISTED apart under `reads_observer`, never dropped.
+#: The stated limit: a table outside these layers still reads as a read; on
+#: 2026-11-13 every multi-loop store-naming module in the three closures was
+#: a genuine reader (research/R-F117-stage-census-receipts.md section 5).
+NOT_LEARNING_PREFIXES = OBSERVER_PREFIXES + ("adaptive_apex/governance/",)
 
 #: data/ subdirectories that are caches, fixtures or the checker's own —
 #: not ledgers any loop fills.
@@ -117,6 +128,35 @@ EXCLUDED_DATA_DIRS = frozenset({"cache", "markets", "backtests", "batches",
                                 "receipts", "specifications", "infra_validation",
                                 "calibration", "daemon", "plants"})
 STORE_SUFFIXES = (".jsonl", ".json", ".yaml")
+
+
+def census_walks(folder: str) -> bool:
+    """Is `data/<folder>` walked by the store censuses at all? Every folder
+    outside `EXCLUDED_DATA_DIRS` is; an excluded one only where it is one of
+    `live_stores.FIXTURE_DIRS`, which may hold a live store (CL-414)."""
+    if folder not in EXCLUDED_DATA_DIRS:
+        return True
+    from adaptive_apex.governance import live_stores as _live
+    return folder in _live.FIXTURE_DIRS
+
+
+def census_excludes(rel: str) -> bool:
+    """Is the data file `rel` (repo-relative, forward slashes) outside the
+    store censuses? CL-414 (F117, 2026-11-13): the exclusion read every file
+    in an excluded folder as "not a ledger any loop fills", and the receipt
+    chain is a live store in the `receipts` fixture folder (CL-404 classes it
+    D), so it was in none of the four censuses that import this exclusion
+    (this module, `store_liveness`, `row_integrity`, `store_invariants`). A
+    file in a FIXTURE folder that `live_stores` says leaves git is a live
+    store and is censused; everything else in an excluded folder stays out.
+    Deliberately not "anything that leaves git": the vintage ledgers under
+    `cache` (3,552 files, class E) and the daemon's pid files would flood the
+    census, and neither folder is a fixture folder (measured 2026-11-13)."""
+    parts = rel.replace("\\", "/").split("/")
+    if len(parts) < 3 or parts[0] != "data" or parts[1] not in EXCLUDED_DATA_DIRS:
+        return False
+    from adaptive_apex.governance import live_stores as _live
+    return not (parts[1] in _live.FIXTURE_DIRS and _live.leaves_git("/".join(parts)))
 
 #: R1 provenance convention: a row that says what it rested on.
 PROVENANCE_KEYS = frozenset({"basis", "fitted_from", "n_records", "evidence",
@@ -251,19 +291,21 @@ def path_literals(path: str) -> Tuple[Set[str], Set[str]]:
 
 def discover_stores(repo: str) -> Dict[str, List[str]]:
     """basename -> repo-relative paths of every ledger-like file under
-    data/, the excluded directories left out."""
+    data/, the excluded directories left out except their live stores
+    (`census_excludes`, CL-414)."""
     out: Dict[str, List[str]] = defaultdict(list)
     root = os.path.join(repo, "data")
     if not os.path.isdir(root):
         return {}
     for top in sorted(os.listdir(root)):
-        if top in EXCLUDED_DATA_DIRS or not os.path.isdir(os.path.join(root, top)):
+        if not census_walks(top) or not os.path.isdir(os.path.join(root, top)):
             continue
         for dirpath, _, files in os.walk(os.path.join(root, top)):
             for f in sorted(files):
                 if f.endswith(STORE_SUFFIXES):
                     rel = os.path.relpath(os.path.join(dirpath, f), repo).replace("\\", "/")
-                    out[f].append(rel)
+                    if not census_excludes(rel):
+                        out[f].append(rel)
     return dict(out)
 
 
@@ -345,7 +387,7 @@ def derive(repo: str) -> Dict[str, dict]:
                                f"under data/ — a derivation defect, not an empty loop")
         own, reads_learning, reads_observer, shared = {}, {}, {}, {}
         for rel, by in named.items():
-            learners = {f for f in by if not f.startswith(OBSERVER_PREFIXES)}
+            learners = {f for f in by if not f.startswith(NOT_LEARNING_PREFIXES)}
             o = owner_of(rel)
             if o == loop:
                 own[rel] = sorted(by)
@@ -616,7 +658,7 @@ def grade(repo: str, run_on: str, *, snapshot_path: Optional[str] = None,
 
         # ---- stage 4: self-learning
         learner_files = {f for by in d["own"].values() for f in by
-                         if not f.startswith(OBSERVER_PREFIXES)}
+                         if not f.startswith(NOT_LEARNING_PREFIXES)}
         prov = {rel: carries_provenance(latest_row(repo, rel)) for rel in d["own"]}
         prov_stores = sorted(r for r, ok in prov.items() if ok)
         prov_changed = [r for r in prov_stores if r in filled_now]

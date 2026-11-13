@@ -40,7 +40,7 @@ from typing import Dict, List, Optional, Tuple
 
 from .checkers.alive import PROVISIONAL_FLOOR, AliveBaselines
 from .ledger import CheckReceipt
-from .loop_stages import EXCLUDED_DATA_DIRS
+from .loop_stages import census_excludes, census_walks  # CL-414: the one exclusion
 
 QUESTION_ID = "HC.store_liveness"
 STAGE_PREFIX = "store:"
@@ -55,10 +55,12 @@ def stores(root: str = ".") -> Dict[str, List[str]]:
         return out
     for folder in sorted(os.listdir(data)):
         base = os.path.join(data, folder)
-        if folder in EXCLUDED_DATA_DIRS or not os.path.isdir(base):
+        if not census_walks(folder) or not os.path.isdir(base):
             continue
         for name in sorted(os.listdir(base)):
             if not name.endswith((".json", ".jsonl")):
+                continue
+            if census_excludes(f"data/{folder}/{name}"):
                 continue
             m = _DATED.match(name)
             key = f"{m.group('pre')}*{m.group('post')}" if m else name
