@@ -100566,3 +100566,45 @@ FILES. `scripts/measure_cutover.py` (new), `adaptive_apex/governance/gate_report
 LEFTOVERS: the first read itself, at 40 after-window builder sessions or on 2026-11-27, expected about 2026-11-18 — `CL-693`
 
 LEFTOVERS: the placebo-window ruling above, asked through amos-assistant — `RULING CL-693`
+
+## Addendum 1200 — F150 CL-708 FIXED and folded: the write-before-read trap is refused when the source and the destination are one path under two names (session A2, worktree wt-A2; 2026-11-13)
+
+**Asked for.** F150-SHARED-FILE-INTEGRITY#2, row CL-708, handed to A2 on 2026-11-13. The row was logged through the door the same day (vault 317baed7, class K00:design) after the vault register was emptied at 15:23.
+
+**The defect, with its file and quote (R4).** `adaptive_apex/governance/write_trap.py` keyed an open by its path expression as written (`_key`, an `ast.dump` of the path node). The statement that emptied the register, *"for src, dst in ((h, m), (wc, wc)): open(dst, 'wb').write(f(open(src, 'rb').read()))"*, passed with 0 traps, while the one-name inline form gave 1. F150's `shared_watch` copy (CL-621) recovered the register by a three-way merge. The module's own docstring declared aliases unaddressable by text reading. That stated limit explains why the trap missed this case. It does not show that the trap was right to pass it (R4 clause c).
+
+**The gap (R3).** What was missing: resolving names whose value the text DETERMINES. What the system did without it: compare paths as written, so two names for one file read as two files. Only the snapshot stood between such a call and a lost file.
+
+**Built (b3ba5815).**
+- `_environments` resolves determined names, and `scan_tree` reports a trap found under any resolution, the written form included. The names it resolves:
+  - one binding site in the whole source, bound to a pure path expression, chains included;
+  - tuple assignments;
+  - a `for` over a literal sequence of pairs, inline or named, resolved PER ELEMENT so a loop's names stay paired.
+- Calls count as pure only from a stated list of path builders, so `a = g(); b = g()` is never read as one file.
+- **Not read, stated in the docstring's dated correction:** names bound twice, function parameters, `zip` and comprehensions, mutated lists.
+
+**What the mechanism does that the check does not require (R3).** It resolves names in general, not only the incident's `for` loop:
+- aliases and alias chains, tuple assignments, named loop iterables, and two names bound to one constant;
+- the same for the `call` and `with` forms;
+- through every carrier the hook reads: heredoc, `-c`, here-string, Write, and Edit on the whole file after the edit.
+
+**Proof.**
+- **Replay** over 56,921 transcript calls: 7 refusals before, 8 after. The one new refusal is the incident itself (2026-11-13T15:24:11Z). There is no new false refusal.
+- **Gate** `scripts/mc_cl708_write_trap_alias.py`: GREEN on fixed seeds 20261113 and 20261114 and on fresh seeds 7 and 31337.
+  - `--plant-written` reads RED on I1 (2000 of 2000 missed).
+  - `--plant-unpaired` and `--plant-calls-pure` read RED on I2 (352 to 368 and 188 to 206 false refusals).
+- **CL-620's gate** `scripts/mc_f150_write_trap.py` is unchanged and GREEN, and its three plants are still RED.
+- **Plants:** `tests/test_cl708_write_trap_alias.py` has 7 plants, RED on 8ab86023, and 7 twins, GREEN before and after.
+- **Research note:** `research/R-CL708-write-trap-alias.md`. It holds the graded sources, the reconciliation and the break-test. All three legs agree, including on what stays out (parameters and calls).
+
+**Folded (58b9faa3).** CL_DISPOSITION gains "708" FOLDED_DONE, and FOLDED_CL_IDS gains it. The unfolded ratchet stays at 78, with its pin moved from vault d3aac96 to 8455e49, MEASURED with tools/ratchet_pin.py (left since the pin: CL-708; arrived: CL-711). The prior pin is struck in place. The vault Status cell (2dd8452) cited "ledger addendum 1196", the number allotted to A2 in addendum 1197's fold paragraph. 1197 landed first, and the append tool takes only max+1, so this block takes max+1 at write time on amos-assistant's routing: 1198 is A4's (already cited by its F127 cells) and 1199 went to A7 (db90309e), so it is 1200. The cell's 1196 is struck to 1200 in the vault. The fold commit's message and its two code comments (`id_registry.py` CL_DISPOSITION and `test_one_register.py` FOLDED_CL_IDS and the ratchet line) say "addendum 1196": that is this block, written before the renumber.
+
+**Suite.**
+- Build, focused (CL-706): `tests/test_cl620_write_trap.py` and `tests/test_cl708_write_trap_alias.py`, 23 collected, 23 passed.
+- Fold, focused: `tests/test_one_register.py`, `tests/test_id_registry.py`, `tests/test_fold_clusters_open_work.py` and `tests/test_cl708_write_trap_alias.py`, 60 collected, 60 passed.
+
+LEFTOVERS: the trap still passes one path reached through a name bound twice, a function parameter, zip or a comprehension, or a mutated list — `LIMIT — each is outside what the text determines, the gate's plants measure the false-refusal cost of reading them, and the 56,921-call replay holds no case of one`
+
+RULINGS: none asked.
+
+FILES. `adaptive_apex/governance/write_trap.py` (`_environments` new, `scan_tree`, the docstring's dated correction), `scripts/mc_cl708_write_trap_alias.py` (new), `tests/test_cl708_write_trap_alias.py` (new), `research/R-CL708-write-trap-alias.md` (new), `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION`), `tests/test_one_register.py` (`FOLDED_CL_IDS`, `UNFOLDED_CL_BASELINE`, `UNFOLDED_CL_VAULT`), `MILESTONE_LEDGER.md` (this addendum).
