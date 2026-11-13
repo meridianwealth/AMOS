@@ -100270,3 +100270,21 @@ LEFTOVERS: whether F67's open library fidelity rows still earn their build — `
 
 RULINGS: CL-575 built as R-CL575-1 was ruled (addendum 1089), with the move approved by Hussain at the prod-55 terminal, "yes" (addendum 1099). None self-resolved.
 FILES: `legend/library_retired_2026-11-13/section_e_library_2026-08-25.json` (moved); `legend/library_retired_2026-11-13/ARCHIVE_Strategy_Scorecard_v1.7_LLM_panel.xlsx` (moved); `scripts/freeze_library_looks.py`; `tests/test_cl575_library_moved.py` (new); `research/R-CL575-library-retired.md`; `adaptive_apex/governance/id_registry.py`; `tests/test_one_register.py`; vault `05-build/open-items.md`; `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1195 — F35-SITTING-RULING-ROUTE: CL-707 FIXED — the board's views read the dispatcher's held set, so a cluster DEFERRED to an occasion is never shown ready (session A9, worktree wt-A9, 2026-11-13)
+
+**The fault (CL-707, logged through the door as addendum 1189's leftover).** `tools/fold_clusters.py` `next_view`, the one computation `--waves`, `--status` and the dispatcher read (CL-645), built its build waves from `ruling_blocked` alone. With CL-221 recorded DEFERRED (vault f4021ae), `--waves` packed F71-PERMISSION-OWNERS-DISAGREE into a build wave and its research layer while `dispatcher.pick_next` and `tools/fold_claim.py` held it: two owners disagreeing (K05). The file was claimed by A3, then A2, through CL-703's build; A2 carried the row's door lines in af361c58.
+
+**The gap and the build (R3).** What was missing: one held set read by the board and the dispatcher alike. `fold_clusters.deferred_held` reads the dispatcher's own rule (`dispatcher.deferred_clusters` over `rulings.deferred_ids`); `next_view` leaves its clusters out of the build waves; `--waves` drops them from the research layer and prints them on a DEFERRED line, and `--status` prints the same line after RULING-BLOCKED. An unreadable deferral is said on the view, never swallowed. What it does beyond the check: the dispatcher's `waves_view` reads `next_view`, so all three readers of readiness now hold one set by construction.
+
+**Measured on this tree** 2026-11-13 after the fix: `tools/fold_clusters.py --waves` names F71 once, on the DEFERRED line (CL-221), and in no build wave or research row.
+
+**Proof.** `tests/test_cl707_deferred_board_view.py` (hermetic: cluster table, register and both ruling reads planted): plant `test_plant_a_deferred_cluster_is_not_in_the_build_waves` RED on d931b7e7 (F71 packed into a build wave), twin `test_twin_an_undeferred_cluster_stays_in_the_build_waves` GREEN; `test_both_views_print_it_deferred_never_ready` for `--waves` and `--status`. 4 collected, 4 passed. No gate of its own: no figure, threshold or policy moves; the held set is the dispatcher's, gated by `scripts/mc_cl703_deferred_to_occasion.py`.
+
+**Tests.** **Focused set** (ledger note 20690e1e; 13 files): 369 collected, 368 passed, 1 failed, OWN: `tests/test_f27_door_and_views.py::test_twin_status_and_waves_name_the_same_build_waves` compared `next_view` with `build_waves(set())` on the LIVE register, which since f4021ae holds F71. Its claim ("with nothing held, the views equal the bare waves") is unchanged; it now plants an empty deferral beside its empty queue, with a dated note in the test. That file before the edit: 43 collected, 42 passed, 1 failed; after: 43 collected, 43 passed.
+
+**Research.** `research/R-CL703-deferred-to-occasion.md`, section "CL-707 — the board's views": route, differential, gap, classification, pre-mortem, measurement and the Agreement line.
+
+RULINGS: none asked.
+
+FILES. `tools/fold_clusters.py` (`next_view`, `deferred_held` new, `main`), `tests/test_cl707_deferred_board_view.py` (new), `tests/test_f27_door_and_views.py` (`test_twin_status_and_waves_name_the_same_build_waves` only), `research/R-CL703-deferred-to-occasion.md` (one section appended), `MILESTONE_LEDGER.md` (this addendum).
