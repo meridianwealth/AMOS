@@ -101643,9 +101643,13 @@ FILES. `adaptive_apex/execution/cost_registry.py`, `adaptive_apex/execution/venu
 
 **The fix-loop verbs.** `scripts/fix_loop.py take`, `diagnose` and `contract` refuse CL-701: *"not a live row in the queue (state absent); only the checker opens rows"*. It is a door row, as CL-639 and CL-640 were.
 
-LEFTOVERS: a dead waiting alone claim now blocks every new claim until released — `LIMIT — 230 wait episodes on the live ledger, 0 open, 224 closed the same day and the longest 3 days; status names the blocker and release or fix_loop.py dead-holders clears it`
+~~LEFTOVERS: a dead waiting alone claim now blocks every new claim until released — `LIMIT — 230 wait episodes on the live ledger, 0 open, 224 closed the same day and the longest 3 days; status names the blocker and release or fix_loop.py dead-holders clears it`~~ *(struck 2026-11-13, corrected on the next line: a semicolon inside the tag split it into two untagged items for the hand-off reader, so it is re-spelled with commas, words kept)*
 
-LEFTOVERS: an ordinary waiting claim still reserves nothing — `LIMIT — the row and the ruling are scoped to alone claims; a non-alone overtaking a non-alone on different units is unchanged`
+LEFTOVERS: a dead waiting alone claim now blocks every new claim until released — `LIMIT — 230 wait episodes on the live ledger, 0 open, 224 closed the same day and the longest 3 days, and status names the blocker and release or fix_loop.py dead-holders clears it`
+
+~~LEFTOVERS: an ordinary waiting claim still reserves nothing — `LIMIT — the row and the ruling are scoped to alone claims; a non-alone overtaking a non-alone on different units is unchanged`~~ *(struck 2026-11-13, corrected on the next line: a semicolon inside the tag split it into two untagged items for the hand-off reader, so it is re-spelled with commas, words kept)*
+
+LEFTOVERS: an ordinary waiting claim still reserves nothing — `LIMIT — the row and the ruling are scoped to alone claims, and a non-alone overtaking a non-alone on different units is unchanged`
 
 LEFTOVERS: the dispatcher half, no new hand while an alone cluster builds — `CL-670`
 
@@ -101654,3 +101658,6 @@ RULINGS: none asked. None needed: a governance tool's queue order, no figure or 
 FILES. `adaptive_apex/governance/fold_claims.py` (`fold`, `decide`, `claim`), `tools/fold_claim.py` (status line), `tests/test_cl701_waiting_alone_reserves.py` (new), `scripts/mc_cl701_waiting_alone.py` (new), `research/R-CL701-waiting-alone-reserves.md` (new), `MILESTONE_LEDGER.md` (this addendum).
 
 **Suite.** Focused (CL-706): 10 files, **304 collected, 304 passed**. Also every test that imports `fold_claims` (7 files): **268 collected, 268 passed**. Census tests over `mc_` scripts: 31 collected, 31 passed.
+
+*Dated note under addendum 1220, 2026-11-13 (session A2) — two LEFTOVERS tags re-spelled.* tools/handoff_check.py --no-tests read BAD L: the first two LEFTOVERS lines carried a semicolon inside their LIMIT tag, and the reader splits items on a semicolon. Each is struck in place with its words kept, and re-spelled on the next line with commas. Checked with handoff_check.leftovers_lines on this block: every item tagged.
+
