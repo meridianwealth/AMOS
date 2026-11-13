@@ -337,6 +337,18 @@ SCREEN_LEG_FINDING = (
     "over 60, under its pre-registered 0.50, and was dropped")
 
 
+#: *Dated addition, 2026-11-13 (F76 / CL-246, session A6; ledger addendum 1006 ruled "measure,
+#: then decide"):* the measurement 1006 asks for, carried beside the finding so a reader of a
+#: verdict finds the table. It ADOPTS NOTHING: `SCREEN_LEVEL` and `screen_leg` are unchanged, and
+#: both bars (the fake rate and the catch rate) are Hussain's, set after he reads it.
+SCREEN_LEG_MEASURED = (
+    "measured at estate scale for addendum 1006 (scripts/mc_cl246_screen_leg.py, "
+    "artifacts/cl246_screen_leg_2026-11-13/, seeds 20261113 and 20261114): the ruled any-look "
+    "pass at 5% admits 0.998-1.000 of null families at about 198 looks a week; BHY at 0.05 "
+    "admits 0.003-0.012 and misses 0.01-0.04 of real families at the as-passed edge but "
+    "0.80-0.87 at half of it; no bar is adopted — both are Hussain's")
+
+
 def screen_leg(looks, *, family: str) -> ScreenLeg:
     """R2's first conjunct as RULED: at least one look whose own measured p
     clears the per-look 5%. A look with no measured p counts and never passes;
@@ -436,7 +448,8 @@ class AdmissionVerdict:
                            "survivors": list(self.screen.survivors),
                            "bhy_state": self.screen.bhy_state,
                            "reason": self.screen.reason,
-                           "finding": SCREEN_LEG_FINDING},
+                           "finding": SCREEN_LEG_FINDING,
+                           "measured": SCREEN_LEG_MEASURED},
                 "reason": self.reason}
 
 

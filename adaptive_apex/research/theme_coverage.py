@@ -40,6 +40,15 @@ WHAT THIS DOES THAT NEITHER ROW'S CHECK REQUIRES
   `vocabulary_act_owed`. The map never moves a theme into the vocabulary; that
   is a ruling (addendum 533 R1: "a closed vocabulary, versioned like the shape
   map").
+* *Dated addition, 2026-11-13 (F76 / CL-247, session A6; ruled in ledger
+  addendum 1005):* **an exclusion RULED on a stated premise is not asked
+  again while that premise holds.** `VOCABULARY_DECISIONS` carries each such
+  ruling, its premise and what reopens it; `vocabulary_act_owed` stays down
+  only while the premise is MEASURED to hold (`accounting_delisted`, read
+  from the fundamentals files), and comes back, naming the ruling, when it
+  fails or cannot be read. Addendum 1005 corrected R1's premise for the nine
+  accounting and size themes from "fundamentals the estate does not buy" to
+  the held panel being survivorship-biased and narrow.
 
 WHAT IT READS — every permission from its owner, never restated
 ================================================================
@@ -258,6 +267,67 @@ class Permissions:
     gate_prohibited: Tuple[str, ...] = ()
     unmapped_classes: Tuple[str, ...] = ()
     evidence: Mapping[str, str] = field(default_factory=dict)
+    #: CL-247: names on the point-in-time accounting panel the vendor marks
+    #: delisted; None = UNREAD (a name that does not say, or not measured).
+    accounting_delisted: Optional[int] = None
+
+
+# ---- ruled vocabulary decisions (CL-247) --------------------------------------
+@dataclass(frozen=True)
+class VocabularyDecision:
+    """An exclusion RULED on a stated premise, and the reading of that premise.
+
+    *Dated addition, 2026-11-13 (F76 / CL-247, session A6):* before this record
+    the map could not tell a theme nobody had ruled on from one ruled out, so it
+    asked for the vocabulary act on every run for good. A decision carries its
+    ruling, its premise and the condition that reopens it; the premise is READ
+    from what the estate holds, so the question comes back by itself when the
+    premise fails, and stays up while the premise is unread. The vocabulary
+    itself is never changed here: that stays a ruling (addendum 533 R1)."""
+    themes: Tuple[str, ...]
+    ruling: str
+    premise: str
+    reopens: str
+
+    def premise_holds(self, perm: "Permissions") -> Optional[bool]:
+        """True / False as measured; None when the premise is unread."""
+        if perm.accounting_delisted is None:
+            return None
+        return perm.accounting_delisted == 0
+
+    def reading(self, perm: "Permissions") -> Tuple[bool, str]:
+        """(still owed, the words the map carries)."""
+        held = self.premise_holds(perm)
+        if held is True:
+            return False, (f"ruled out ({self.ruling}): {self.premise}; "
+                           f"reopens when {self.reopens}")
+        if held is False:
+            return True, (f"the premise of {self.ruling} no longer holds: "
+                          f"{perm.accounting_delisted} delisted name(s) on the "
+                          f"point-in-time panel ({self.reopens})")
+        return True, (f"{self.ruling} rules it out on a premise this reading "
+                      "could not confirm: the panel's delisted count is unread")
+
+
+#: R1 — BASIS: **primary**, ledger addendum 1005 (Hussain, 2026-10-30, "yes",
+#: option A), whose themes, premise and route back in are carried word for word.
+VOCABULARY_DECISIONS: Tuple[VocabularyDecision, ...] = (
+    VocabularyDecision(
+        themes=("value", "quality", "profitability", "investment", "accruals",
+                "debt_issuance", "leverage", "profit_growth", "size"),
+        ruling="addendum 1005, CL-247, 2026-10-30",
+        premise="the fundamentals panel the estate holds is survivorship-biased "
+                "(current constituents only) and narrow",
+        reopens="a point-in-time panel carrying delisted names is held, a "
+                "purchase and a ruling of its own (option C)"),
+)
+
+
+def _decision_for(theme: str) -> Optional[VocabularyDecision]:
+    for d in VOCABULARY_DECISIONS:
+        if theme in d.themes:
+            return d
+    return None
 
 
 def instrument_types(signed_classes: Iterable[str],
@@ -350,6 +420,35 @@ def held_data(root: str = ".") -> Tuple[FrozenSet[str], int, Dict[str, str], int
     return frozenset(marks), width, ev, len(pit)
 
 
+def accounting_delisted(root: str = ".") -> Tuple[int, int]:
+    """(names the vendor marks delisted, names that do not say) over the
+    point-in-time accounting panel `held_data` counts — the premise of addendum
+    1005 read from the files themselves (`General.IsDelisted`). Measured
+    2026-11-13 on the live cache: 60 point-in-time files, all `False`."""
+    fdir = os.path.join(root, "data", "cache", "fundamentals")
+    try:
+        fnames = sorted(n for n in os.listdir(fdir) if n.endswith(".json"))
+    except OSError:
+        return 0, 0
+    gone = unread = 0
+    for n in fnames:
+        path = os.path.join(fdir, n)
+        if not _pit_accounting(path):
+            continue
+        try:
+            with open(path, encoding="utf-8") as fh:
+                doc = json.load(fh)
+        except (OSError, ValueError):
+            unread += 1
+            continue
+        flag = ((doc.get("fundamentals") or doc).get("General") or {}).get("IsDelisted")
+        if flag is True:
+            gone += 1
+        elif flag is not False:
+            unread += 1
+    return gone, unread
+
+
 def permissions_from(root: str = ".") -> Permissions:
     """Today's permissions, each from its owner."""
     from adaptive_apex.compliance.sharia import ShariaComplianceGate
@@ -362,10 +461,12 @@ def permissions_from(root: str = ".") -> Permissions:
     banned = tuple(sorted(ShariaComplianceGate.PROHIBITED_INSTRUMENT_TYPES))
     types, unmapped = instrument_types(signed, banned)
     data, width, ev, acc_width = held_data(root)
+    gone, unread = accounting_delisted(root)
     return Permissions(instruments=types, data=data, cross_section_width=width,
                        accounting_width=acc_width,
                        signed_classes=signed, gate_prohibited=banned,
-                       unmapped_classes=unmapped, evidence=ev)
+                       unmapped_classes=unmapped, evidence=ev,
+                       accounting_delisted=None if unread else gone)
 
 
 # ---- the derivation ---------------------------------------------------------
@@ -406,6 +507,8 @@ class ThemeCoverage:
     long_leg: Mapping[str, str]
     #: (family, why) for each family the plan runs here that the hunt pauses on the day asked (CL-662).
     families_paused: Tuple[Tuple[str, str], ...] = ()
+    #: CL-247: the ruled decision's reading for this theme, "" when none rules it.
+    vocabulary_decision: str = ""
 
     def as_dict(self) -> dict:
         return {"theme": self.theme, "in_vocabulary": self.in_vocabulary,
@@ -417,7 +520,8 @@ class ThemeCoverage:
                 "families_parked": list(self.families_parked),
                 "vocabulary_act_owed": self.vocabulary_act_owed,
                 "existence": self.existence, "long_leg": dict(self.long_leg),
-                "families_paused": [{"family": f, "why": w} for f, w in self.families_paused]}
+                "families_paused": [{"family": f, "why": w} for f, w in self.families_paused],
+                "vocabulary_decision": self.vocabulary_decision}
 
 
 def coverage(perm: Permissions, hunted_families: Sequence[str], plan=None,
@@ -462,16 +566,22 @@ def coverage(perm: Permissions, hunted_families: Sequence[str], plan=None,
             state = LIVE_PAUSED
         else:
             state = REACHABLE_NO_FAMILY
+        owed, decided = (not in_vocab and bool(reach)), ""
+        rule = _decision_for(theme) if not in_vocab else None
+        if rule is not None:
+            still, decided = rule.reading(perm)
+            owed = owed and still
         out[theme] = ThemeCoverage(
             theme=theme, in_vocabulary=in_vocab, state=state,
             reachable_routes=reach,
             blocked_routes={n: b for n, b in blocked.items() if b},
             families_live=live, families_withheld=withheld,
             families_parked=held,
-            vocabulary_act_owed=(not in_vocab and bool(reach)),
+            vocabulary_act_owed=owed,
             existence=req.existence,
             long_leg={r.name: r.long_leg for r in req.routes},
-            families_paused=paused_here)
+            families_paused=paused_here,
+            vocabulary_decision=decided)
     return out
 
 
@@ -514,6 +624,10 @@ def summary_lines(cov: Mapping[str, ThemeCoverage]) -> Tuple[str, ...]:
         if c.vocabulary_act_owed:
             tail += (f" — a VOCABULARY ACT IS OWED: route(s) "
                      f"{list(c.reachable_routes)} within today's permissions")
+            if c.vocabulary_decision:
+                tail += f" ({c.vocabulary_decision})"
+        elif c.vocabulary_decision:
+            tail += f" — {c.vocabulary_decision}"
         elif c.state in (UNREACHABLE, OUT_OF_MANDATE) and c.blocked_routes:
             first = next(iter(c.blocked_routes.items()))
             tail += f" — blocked: {first[0]}: {first[1][0]}"
