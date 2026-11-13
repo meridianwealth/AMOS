@@ -1,27 +1,4 @@
 {
  "measured": "CL-378, 2026-10-23, session adaptive-apex-oneclick-prod-18: the full suite at a77951a run in two sealed roots (tracked fixtures; a scrubbed copy of live data/ and artifacts/) under an audit hook recording every test-time write under data/ and artifacts/. Outside data/health (I02's), the .rwlock pair-lock sidecars and bytecode, 59 tests wrote a store, the same 59 on both roots, in three families, each a logged fault: CL-386 (41 tests, artifacts/paper_test/), CL-333 (14, data/cache/vintages/), CL-387 and CL-389 (data/loop_state/: 4 tests wrote the gate state on both roots; one more, order-dependent, the park store once in six runs, so these two entries name their FILES). An entry ALLOWS that test to write that store and nothing else; the list may only shrink (tests/test_suite_store_guard.py pins its size); an entry whose test no longer writes is stale and the sealed run names it. Research note research/R-CL378-sealed-suite.md.",
- "tests": {
-  "tests/test_cell_cost.py": {
-   "faults": [
-    "CL-387",
-    "CL-389"
-   ],
-   "scope": "file: every test in it drives the creation loop with its STATE folder unredirected; WHICH test writes depends on order (CL-389: once in six full runs), so the entry names the file, not a test",
-   "stores": [
-    "data/loop_state/bg_data_gate.json",
-    "data/loop_state/bg_parked.jsonl"
-   ]
-  },
-  "tests/test_sweep_stages.py": {
-   "faults": [
-    "CL-387",
-    "CL-389"
-   ],
-   "scope": "file: every test in it drives the creation loop with its STATE folder unredirected; WHICH test writes depends on order (CL-389: once in six full runs), so the entry names the file, not a test",
-   "stores": [
-    "data/loop_state/bg_data_gate.json",
-    "data/loop_state/bg_parked.jsonl"
-   ]
-  }
- }
+ "tests": {}
 }

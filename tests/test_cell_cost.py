@@ -26,7 +26,28 @@ def _loop_unregistered():
     spec = importlib.util.spec_from_file_location("loop_background", LOOP)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
+    if "data" in _SANDBOX:          # F166: the stage's stores, inside this test's scratch
+        from adaptive_apex.research.loop_sandbox import redirect_loop_paths
+        redirect_loop_paths(mod, _SANDBOX["data"])
     return mod
+
+
+_SANDBOX: dict = {}
+
+
+@pytest.fixture(autouse=True)
+def _stage_sandbox(tmp_path_factory):
+    """F166 (CL-387, CL-389): every test here that drives `prepare_instrument`
+    does so with the loop module's stores AND station 1's own stores moved into
+    a scratch of its own, and the gate's cached context dropped, so no test writes the
+    live `data/loop_state` and no earlier test decides where a later one writes."""
+    from adaptive_apex.research.loop_sandbox import station_one_stores
+    _SANDBOX["data"] = tmp_path_factory.mktemp("stage") / "data"   # never the test's own tmp_path
+    try:
+        with station_one_stores(_SANDBOX["data"]):
+            yield
+    finally:
+        _SANDBOX.clear()
 
 
 # ───────────────────────────────────────── the registry leg IS T2's oracle

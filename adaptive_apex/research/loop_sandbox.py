@@ -35,6 +35,7 @@ it on a fresh estate.
 from __future__ import annotations
 
 import os
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Dict, List, Tuple
 
@@ -110,6 +111,77 @@ def redirect_loop_paths(module, scratch, data_root=None
         setattr(module, name, target if isinstance(value, Path) else str(target))
         moved[name] = (str(current), str(target))
     return moved
+
+
+#: F166 (CL-387, CL-389): the modules whose OWN constants name the stores the
+#: creation gate (station 1) WRITES. `creation_gate` joins each to the root the
+#: loop passes, which is the loop's working directory ("."), never `REPO`, so
+#: `redirect_loop_paths` on the loop module cannot reach them. Inputs (config)
+#: are never moved: only a constant naming a path under "data" is.
+STATION_ONE_MODULES = ("adaptive_apex.research.data_gaps",
+                       "adaptive_apex.research.creation_gate")
+
+
+def _data_relative(value) -> "Path | None":
+    """A module constant that is a RELATIVE path whose first part is "data"."""
+    if not isinstance(value, str) or os.path.isabs(value):
+        return None
+    parts = Path(value).parts
+    return Path(*parts[1:]) if len(parts) >= 2 and parts[0] == "data" else None
+
+
+@contextmanager
+def station_one_stores(scratch):
+    """Move the creation gate's own stores into ``scratch`` (the stand-in for
+    the data folder, as in `redirect_loop_paths`) for the duration, and drop
+    its cached sweep context on entry and on exit.
+
+    THE GAP, NAMED BEFORE THE BUILD (R3; F166, CL-387 and CL-389, research
+    `research/R-F166-stage-sandbox.md`). A harness that redirects the loop
+    module still drove `prepare_instrument` into the LIVE park store: station
+    1 builds its ledger as ``os.path.join(root, data_gaps.PARK_STORE)`` with
+    ``root="."``, and it caches the whole context per (run date, root) in
+    ``creation_gate._CTX`` for the process, so a context built before the
+    harness redirected anything was reused inside it. Which test wrote the
+    park store then depended on which test ran first in that worker (CL-389:
+    once in six full runs).
+
+    WHAT THIS DOES THAT THE CHECK DOES NOT REQUIRE. The moved constants are
+    DERIVED from the modules' namespaces (every relative "data/..." string),
+    so a store either module names tomorrow moves too; the gap-state write no
+    row named moves with the park store; the context cache is cleared on exit
+    as well, so a context bound to a scratch never reaches the next caller;
+    and every binding is restored, because these modules are shared by the
+    whole process (unlike a harness's private copy of the loop).
+
+    Ruling R-15 holds: the loop is not edited. Yields {"module.NAME":
+    (before, after)}."""
+    import importlib
+    scratch = Path(scratch)
+    mods = [importlib.import_module(m) for m in STATION_ONE_MODULES]
+    gate = mods[-1]
+    saved: List[Tuple[object, str, object]] = []
+    moved: Dict[str, Tuple[str, str]] = {}
+    gate._CTX.clear()
+    try:
+        for m in mods:
+            short = m.__name__.rsplit(".", 1)[-1]
+            for name, value in list(vars(m).items()):
+                if name.startswith("_") or not name.isupper():
+                    continue
+                rel = _data_relative(value)
+                if rel is None:
+                    continue
+                target = scratch / rel
+                (target if not target.suffix else target.parent).mkdir(parents=True, exist_ok=True)
+                saved.append((m, name, value))
+                setattr(m, name, str(target))
+                moved[f"{short}.{name}"] = (value, str(target))
+        yield moved
+    finally:
+        for m, name, value in reversed(saved):
+            setattr(m, name, value)
+        gate._CTX.clear()
 
 
 def live_paths_left(module, data_root) -> List[str]:

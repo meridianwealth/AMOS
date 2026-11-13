@@ -282,7 +282,12 @@ def test_the_shipped_exemption_list_only_shrinks_and_every_entry_cites_its_fault
     #: 2026-11-12 (F96 / CL-483, A3): 57 -> 43, the 14 CL-333 entries deleted;
     #: their tests no longer write the repo's cache once a vintage ledger
     #: lives beside its file (measured: 14 passed, nothing written).
-    assert len(tests) <= 43
+    #: 2026-11-13 (F166 / CL-387, CL-389, A7): the last two entries, the FILES
+    #: tests/test_sweep_stages.py and tests/test_cell_cost.py, deleted; each
+    #: drives the loop's stages inside `loop_sandbox.station_one_stores` and its
+    #: tmp_path (measured: 36 passed, nothing written under data/). The list is
+    #: EMPTY: every test-time write under data/ or artifacts/ is now refused.
+    assert len(tests) <= 0
     for k, v in tests.items():
         assert v["stores"] and v["faults"], k
         assert all(f.startswith("CL-") for f in v["faults"]), k
