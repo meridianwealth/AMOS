@@ -180,6 +180,46 @@ ROUTES: Dict[str, Route] = {
 CREATION_ROUTES = tuple(r for r in ROUTES if r != HARNESS)
 
 
+#: F127 / CL-494: the routes whose judgement NOMINATES a premium the sweep
+#: found (CL-74's hold, CL-75's bucket verdict, each "nominated" in its own
+#: basis above) rather than hunting a rule. A pass by one is a nomination: it
+#: is never evidence that the timing hunt is producing, and a reader asking
+#: that question sets it apart and says so.
+NOMINATION_ROUTES = (HOLD_PREMIUM, BUCKET_VERDICT)
+
+#: What `pass_kind` answers. One owner, so no reader of the pass or failure
+#: ledgers draws the line for itself.
+HUNT, NOMINATION = "hunt", "nomination"
+
+
+def pass_kind(row: Mapping) -> str:
+    """Is a judged row (pass or failure ledger) the HUNT, a NOMINATION, or
+    the HARNESS?
+
+    A row with no `route` key, or a None route, predates `route-v1`
+    (2026-10-17): the sweep was then "the one door that was open" (its
+    basis, above), and neither nominating route had run (the hold route's
+    first judgement is 2026-10-29, and `premium_stage` stamps the route on
+    every row it writes). Such a row is read as the hunt and never assigned a
+    route name. A route the vocabulary does not list is read as the hunt
+    too, because only a NAMED nomination is set apart; that is not safe in
+    both directions (a misspelt nomination would count as hunt output), so a
+    reader counts such rows and prints them (`unlisted_route`). Pure.
+    """
+    route = row.get("route")
+    if route in NOMINATION_ROUTES:
+        return NOMINATION
+    if route == HARNESS:
+        return HARNESS
+    return HUNT
+
+
+def unlisted_route(row: Mapping) -> bool:
+    """True when a row carries a route name the vocabulary does not list."""
+    route = row.get("route")
+    return route is not None and route not in ROUTES
+
+
 class RouteRefused(Exception):
     """The door refuses this route. The message names the ruling."""
 

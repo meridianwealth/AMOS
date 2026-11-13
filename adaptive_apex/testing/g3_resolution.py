@@ -92,6 +92,18 @@ def paper_daily_returns(state_rows: Sequence[Mapping], strategy_id: str
     return bar_returns(state_rows, strategy_id)
 
 
+def registers(row: Mapping) -> bool:
+    """Does the ledger register this pass row's g3 prediction? A final pass
+    carrying a numeric `g3` (the shape `judge.g3_persisted_fields` defines).
+
+    F127 / CL-495: THE predicate, read by `build_ledger` and by
+    `health.milestone_score.read_prl_trail`, which counted every pass row as
+    due and so would have read NOT_MET for good once a hold-premium pass (no
+    `g3`) reached the horizon. One owner, so "due" can never name a strategy
+    this ledger cannot resolve."""
+    return bool(row.get("final_pass")) and _num(row.get("g3")) is not None
+
+
 def build_ledger(pass_rows: Sequence[Mapping], *, recorded_ids: set,
                  horizon: int = HORIZON_PERIODS) -> Tuple[PredictionLedger, dict]:
     """Register every final pass not already on the record."""
@@ -104,7 +116,7 @@ def build_ledger(pass_rows: Sequence[Mapping], *, recorded_ids: set,
         if sid in recorded_ids:
             report["already_recorded"] += 1
             continue
-        if _num(r.get("g3")) is None:
+        if not registers(r):            # final_pass held above: no g3
             report["no_g3"].append(sid)
             continue
         ledger.register(prediction_id=sid, instrument=str(r.get("instrument")),

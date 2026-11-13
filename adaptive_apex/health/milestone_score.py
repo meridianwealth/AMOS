@@ -315,17 +315,33 @@ def read_prl_trail(root: str, run_on: str, measure: str) -> Reading:
     for r in _jsonl(os.path.join(root, TELEMETRY_REL)):
         if r.get("shape") == "period" and str(r.get("period_end", "")) <= run_on:
             ends.setdefault(str(r.get("strategy_id")), set()).add(str(r.get("period_end")))
-    # Only a strategy with a creation pass row carries a g3 prediction
-    # (`g3_resolution.build_ledger` registers pass rows); a hand-admitted
-    # strategy such as a buy-and-hold baseline never will, and counting it
-    # as due would manufacture a permanent NOT_MET.
-    predicted = {str(r.get("strategy_id")) for r in
-                 _jsonl(os.path.join(root, PASSES_REL))
-                 if r.get("strategy_id") and str(r.get("run_on", "")) <= run_on}
+    # Only a strategy whose pass row the g3 ledger REGISTERS can be due: a
+    # hand-admitted baseline has no pass row, and (F127 / CL-495) a
+    # hold-premium pass has a row but no `g3`. Counting either as due would
+    # manufacture a permanent NOT_MET. The predicate is the ledger's own
+    # (`g3_resolution.registers`), never a second copy of it; what it leaves
+    # out with paper periods is named in the reading.
+    from adaptive_apex.testing.g3_resolution import registers
+    pass_rows = [r for r in _jsonl(os.path.join(root, PASSES_REL))
+                 if r.get("strategy_id") and str(r.get("run_on", "")) <= run_on]
+    predicted = {str(r.get("strategy_id")) for r in pass_rows if registers(r)}
+    left_out: Dict[str, str] = {}
+    for r in pass_rows:
+        sid = str(r.get("strategy_id"))
+        if sid not in predicted and sid in ends:
+            left_out[sid] = str(r.get("route") or "route unrecorded")
     counts = {k: len(v) for k, v in ends.items() if k in predicted}
     due = sorted(k for k, n in counts.items() if n >= HORIZON_PERIODS)
     replay_note = (f"replay half admissible: {len(resolved)} resolved, every one "
                    "registered before its run")
+    if left_out:
+        by_route: Dict[str, int] = {}
+        for rt in left_out.values():
+            by_route[rt] = by_route.get(rt, 0) + 1
+        replay_note += (f"; {len(left_out)} paper strategies with a pass row carry "
+                        "no registrable g3 prediction and are never counted as due ("
+                        + ", ".join(f"{k} {n}" for k, n in sorted(by_route.items()))
+                        + ")")
     if not due:
         lead = max(counts.items(), key=lambda kv: (kv[1], kv[0])) if counts else None
         dist = (f"furthest paper strategy {lead[0]} at {lead[1]} of "

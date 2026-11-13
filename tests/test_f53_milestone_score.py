@@ -142,7 +142,11 @@ def _prl(root, *, dirty=False, periods=10, resolved=False, with_pass=True):
     _w(root, M.PREDICTIONS_REL, [
         {"kind": "registered", "run_on": "2026-10-01"},
         {"kind": "resolved", "run_on": "2026-10-02", "registered_before_run": not dirty}])
-    _w(root, M.PASSES_REL, [{"strategy_id": "S-1", "run_on": "2026-08-01"}] if with_pass else [])
+    # F127 / CL-495 (2026-11-13): the pass row carries final_pass and g3, as
+    # every live creation pass row does; without them g3_resolution.build_ledger
+    # never registers it, and the reader now asks the ledger's own predicate.
+    _w(root, M.PASSES_REL, [{"strategy_id": "S-1", "run_on": "2026-08-01",
+                             "final_pass": True, "g3": 1.0}] if with_pass else [])
     _w(root, M.TELEMETRY_REL, [{"shape": "period", "strategy_id": "S-1",
                                 "period_end": f"2026-{7 + i // 28:02d}-{1 + i % 28:02d}"}
                                for i in range(periods)])

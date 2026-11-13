@@ -27,6 +27,11 @@ WHAT THIS MODULE DOES THAT NO CHECK REQUIRES
   Q26.P1), the watcher rule (`watcher.creation_starving`) and the emitter
   (`l_emitter._loops`) all call `measure_creation_funnel`. A second
   reader would be R-002's shape — two answers to one question.
+- It measures the HUNT (F127 / CL-494, 2026-11-13). Every figure above
+  reads hunt rows only; a premium NOMINATION (`creation_route.pass_kind`,
+  the hold and bucket-verdict routes) is set apart on both ledgers and
+  reported beside it, so a hold judgement can neither mask starvation nor
+  vanish from the page.
 
 PROVENANCE (R1)
 ===============
@@ -135,11 +140,33 @@ def measure_creation_funnel(root: str, today: str, *,
         # zero the chaos drill exists to catch.
         return None
 
+    # F127 / CL-494: the funnel's question is whether the HUNT is producing.
+    # A nomination (`creation_route.NOMINATION_ROUTES`: a hold or bucket
+    # verdict judging a premium the sweep found) is set apart on BOTH
+    # ledgers and reported beside the hunt, never counted as it: 34 hold
+    # passes on 2026-10-29 read FLOWING through a 27-day timing drought.
+    # Harness rows are neither.
+    from adaptive_apex.research import creation_route as _cr
+    unlisted = sum(1 for r in passes + fails if _cr.unlisted_route(r))
+    nom_passes = [r for r in passes if _cr.pass_kind(r) == _cr.NOMINATION]
+    nom_fails = [r for r in fails if _cr.pass_kind(r) == _cr.NOMINATION]
+    passes = [r for r in passes if _cr.pass_kind(r) == _cr.HUNT]
+    fails = [r for r in fails if _cr.pass_kind(r) == _cr.HUNT]
+    nom_p_win = [r for r in nom_passes if _in_window(_day(r), today, window_days)]
+    nom_judged = nom_p_win + [r for r in nom_fails
+                              if _in_window(_day(r), today, window_days)]
+    nom_days = sorted({_day(r) for r in nom_passes
+                       if _day(r) and _day(r) <= today})
+    last_nomination_on = nom_days[-1] if nom_days else None
+
     p_win = [r for r in passes if _in_window(_day(r), today, window_days)]
     f_win = [r for r in fails if _in_window(_day(r), today, window_days)]
     judged = len(p_win) + len(f_win)
 
-    pass_days = sorted({_day(r) for r in passes if _day(r)})
+    # F127 (2026-11-13): bounded to `today`. Unbounded, a replay of
+    # 2026-10-15 named 2026-10-29 as the last pass, a date after the day
+    # measured (measured by the CL-494 replay, research/R-F127 section 9).
+    pass_days = sorted({_day(r) for r in passes if _day(r) and _day(r) <= today})
     last_pass_on = pass_days[-1] if pass_days else None
     days_since = None
     if last_pass_on:
@@ -206,7 +233,14 @@ def measure_creation_funnel(root: str, today: str, *,
         statement = (f"creation funnel IDLE: {judged} judged in "
                      f"{window_days}d, below the {judged_floor} floor — "
                      f"not starving, not running ({since_txt})")
-    tail_parts = [t for t in (toll_txt, cause) if t]
+    nom_txt = ""
+    if nom_judged:
+        nom_txt = (f"nominations set apart, not the hunt: {len(nom_p_win)} "
+                   f"pass(es) / {len(nom_judged)} judged in {window_days}d "
+                   f"(routes {', '.join(_cr.NOMINATION_ROUTES)})")
+    unlisted_txt = (f"{unlisted} row(s) carry a route outside "
+                    f"{_cr.ROUTE_VERSION}, read as the hunt" if unlisted else "")
+    tail_parts = [t for t in (toll_txt, cause, nom_txt, unlisted_txt) if t]
     if tail_parts:
         statement += "; " + "; ".join(tail_parts)
 
@@ -226,6 +260,10 @@ def measure_creation_funnel(root: str, today: str, *,
         "top_outcomes": top_outcomes,
         "pass_rate_window_days": rate_window_days,
         "pass_rate": pass_rate,
+        "nomination_passes_in_window": len(nom_p_win),
+        "nomination_judged_in_window": len(nom_judged),
+        "last_nomination_on": last_nomination_on,
+        "unlisted_route_rows": unlisted,
         "statement": statement,
         "sources": [PASSES_REL, FAILURES_REL, PROGRESS_REL],
     }
