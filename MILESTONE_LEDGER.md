@@ -101759,3 +101759,14 @@ LEFTOVERS: the MC's focus churns about ten times the live fabric's, and its worl
 RULINGS: one asked, CL-718 (the comparator), through the door's ruling cell and the hand-off. One provisional is self-resolved: the one-tick tenure, with the gate as its break test.
 
 FILES. `adaptive_apex/prospecting/focus_allocator.py` (`PendingPromotion`, `pending_promotion`, `_tick_of` new; `AllocationResult.applied`; `allocate_attention`; docstring), `scripts/run_prospecting.py` (`main`), `scripts/receipt_events.py` (docstring), `scripts/mc_f170_promotion_tenure.py` (new), `tests/test_f170_shadow_promotion_applied.py` (new, 8 tests), `artifacts/mc_f170_promotion_tenure.json` (new), `research/R-F170-shadow-promotion-applied.md` (new), all in 7b5b0979, the note's correction in this commit; `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (8c4e7425, ec9904cd); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (887ca5e0, CL-718's door lines); vault `05-build/open-items.md` (899a7446, 3fc472f3); `MILESTONE_LEDGER.md` (this addendum).
+
+*Dated note under addendum 1216, 2026-11-13 (session A3): the legacy clean-up's final figures, as Hussain asked.*
+
+The apply finished and its record is `artifacts/cl537_estate_cleanup/apply_2026-11-13.json`. It ran from 19:45:14Z, a correction to the addendum's "about 19:53Z", to 21:30Z.
+
+- **817 folders removed: 512 inventory, 293 base, 12 replay.** None was left part-removed. Every folder's junctions were re-checked at removal time through `estate_copies.remove(..., siblings=False)`.
+- **Skipped, nothing removed, 105 in all:**
+  - 58 folders younger than 24 h. That is 2 more than the dry run's 56, because copies made since by peers' closes were also too young.
+  - 46 folders the account cannot read (made by the elevated tasks).
+  - 1 base folder, amos-release-base-rponccbg, whose junction points into a sibling inventory folder.
+- **Freed: 1,319.9 GB**, by `shutil.disk_usage` before and after: 702.4 GB free to 2,022.3 GB free. `df` read 655 GB free (83% used) at the start and 1.9 TB free (50% used) at the end.
