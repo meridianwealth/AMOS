@@ -101459,7 +101459,10 @@ Tests: none run. This is research and records only, and no code on any path was 
 
 *Ledger note under addendum 1217, 2026-11-13 (session A4): the CL-696 Status cell is CLOSED at vault 7b13511 (a HEAD-plus-mine blob on 7b55694, only that line). The fold landed as 4d091871: CL_DISPOSITION "696" FOLDED_DONE, and the ratchet goes 62 to 61 at vault de88563, MEASURED with tools/ratchet_pin.py (left: CL-696; arrived: none). Focused tests: 37 collected, 37 passed, before and after. What this build found and did not finish, by addendum 700:*
 
-LEFTOVERS: the exit arms were read on US equities and FX only; crypto daily and every sub-day cell are unread — `LIMIT — named on R-CL696-1 as against; crypto's 80 bps side makes an exit's added turnover dearer, not cheaper`
+~~LEFTOVERS: the exit arms were read on US equities and FX only; crypto daily and every sub-day cell are unread — `LIMIT — named on R-CL696-1 as against; crypto's 80 bps side makes an exit's added turnover dearer, not cheaper`~~ *(struck 2026-11-13, corrected on the next line: a semicolon inside the line split it into untagged fragments for handoff_check.leftovers_lines, and the words are unchanged and the semicolons are now commas)*
+
+LEFTOVERS: the exit arms were read on US equities and FX only, and crypto daily and every sub-day cell are unread — `LIMIT — named on R-CL696-1 as against, and crypto's 80 bps side makes an exit's added turnover dearer, not cheaper`
+
 LEFTOVERS: a cap fitted to each series' Ornstein-Uhlenbeck half-life (Chan, grade B) was not tried — `LIMIT — a tuned parameter and one more counted look per cell, named on R-CL696-1 as what would reopen it under pre-registration`
 LEFTOVERS: whether the row closes with nothing built is self-resolved and awaits Hussain's confirm — `RULING CL-696`
 
