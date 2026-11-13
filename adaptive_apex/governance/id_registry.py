@@ -2552,6 +2552,9 @@ CL_DISPOSITION: dict = {
     # F79 (2026-11-13, A5): CL-713 venue telemetry's fee in bps in one unit, or None where the
     # unit is not established (d682950f; vault d98f5a8)
     "713": FOLDED_DONE,
+    # F76 (2026-11-13, A6, addendum 1205): CL-247 the coverage map carries addendum 1005's ruled exclusion
+    # and re-asks only when its premise fails (50c73c6f; vault 6e559846). CL-246 is NOT folded: its bars wait
+    "247": FOLDED_DONE,
     # F80 (2026-11-13, A9, addendum 1201): CL-280 an IBKR Flex statement closes the capture hole its own period
     # covers, its fills held and its window recorded; CL-712 the venue book reads every held IBKR fill in the
     # venue's own form (586d0d8d; door a6ac2f38; vault b7733104, a35d754)
