@@ -1186,8 +1186,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "a5b3ec582d81bfb00150f589125efaf99e641341"~~   # its pin, struck 2026-11-13 by the F80 / CL-280, CL-712 fold below
 #: ~~UNFOLDED_CL_BASELINE = 74   # 2026-11-13 by the F80 / CL-280, CL-712 fold (A9, ledger addendum 1201; left since the pin: CL-280, CL-712; arrived: none) MEASURED with tools/ratchet_pin.py at vault a35d754~~   # struck 2026-11-13 by the F179 / CL-709 fold below
 #: ~~UNFOLDED_CL_VAULT = "a35d75486e1e4a87f73e381322d61aafe2ffb99c"~~   # its pin, struck 2026-11-13 by the F179 / CL-709 fold below
-UNFOLDED_CL_BASELINE = 73   # 2026-11-13 by the F179 / CL-709 fold (A4, ledger addendum 1204; left since the pin a35d754: CL-709; arrived: none) MEASURED with tools/ratchet_pin.py at vault 4138db1
-UNFOLDED_CL_VAULT = "4138db19ef3f82878c459d0b08f6856a358d2e22"
+#: ~~UNFOLDED_CL_BASELINE = 73   # 2026-11-13 by the F179 / CL-709 fold (A4, ledger addendum 1204; left since the pin a35d754: CL-709; arrived: none) MEASURED with tools/ratchet_pin.py at vault 4138db1~~   # struck 2026-11-13 by the F79 / CL-713 fold below
+#: ~~UNFOLDED_CL_VAULT = "4138db19ef3f82878c459d0b08f6856a358d2e22"~~   # its pin, struck 2026-11-13 by the F79 / CL-713 fold below
+UNFOLDED_CL_BASELINE = 72   # 2026-11-13 by the F79 / CL-713 fold (A5; left since the pin 4138db1: CL-713; arrived: none) MEASURED with tools/ratchet_pin.py at vault 6e55984
+UNFOLDED_CL_VAULT = "6e559846956091f41db80a2c657c3e77220523c7"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1731,6 +1733,7 @@ FOLDED_CL_IDS = frozenset({
     "295",    # FOLDED_DONE - the occasion reads the labeller's own memory as well as the whole history (F87)
     "714",    # FOLDED_DONE - the raised row carries labeller_version (F87)
     "277",    # FOLDED_DONE - an IBKR fill's commission read in the price's unit, or withheld with its reason (F79)
+    "713",    # FOLDED_DONE - venue telemetry's fee in bps computed in one unit, or None (F79)
     "280",    # FOLDED_DONE - an IBKR capture hole is closed by a Flex statement over its window, fills held (F80, addendum 1201)
     "712",    # FOLDED_DONE - the venue book reads IBKR trade_time and B/S, refusing an unreadable fill by name (F80, addendum 1201)
     "673",    # FOLDED_DONE (no register row) - a ruled re-run starts at the working-line tip (F140, addendum 1171)
