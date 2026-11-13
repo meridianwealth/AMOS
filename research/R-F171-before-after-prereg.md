@@ -188,3 +188,31 @@ old file; section 1's size rule exists to tell OLD from CORE AFTER the landing).
 holds **46** builder sessions by date (31 by size). The cost: the early half is two weeks against one,
 and the old file grew within it, so the placebo reads drift over a longer span, which makes MOVED
 harder to reach and is the conservative direction. Until it is ruled, the reader runs the rule as written.
+
+## 10. The placebo window, as ruled (dated 2026-11-13, appended; sections 1 to 9 unchanged)
+
+*Appended by session A7 (worktree wt-A7). RULED by Hussain, "recommendation taken", recorded by
+amos-assistant in the ledger note under addendum 1208 (commit b7c41abe): section 9's repair is taken.
+**No after-window outcome was read to write this section**: the reader was run with `--placebo-only`.*
+
+**What changed in the reader.** `PLACEBO_EARLY` is 2026-10-23 to 2026-11-05 (was 10-30 to 11-05).
+Inside that window alone a session is classed by DATE: it is a placebo session if it has at least
+one model call and every segment that made one began before the landing (2026-11-13T10:16:59Z).
+That last condition is chosen a priori here: a placebo-dated session that ran on into the core file
+is MIXED, and section 1 already keeps a MIXED session out of every window. Section 1's size rule is
+unchanged everywhere else, including the before window. Plants:
+`tests/test_f173_measure_cutover.py` `test_the_placebo_window_is_the_ruled_two_weeks` and
+`test_in_the_placebo_window_a_session_is_classed_by_DATE_not_by_size` (both RED on db90309e), with
+the twin `test_the_by_date_rule_holds_only_inside_the_placebo_window_and_only_before_the_landing`
+(GREEN on both).
+
+**Measured on this tree, 2026-11-13 (derived from data: the transcripts, `--placebo-only`):** the
+placebo window holds **46** builder sessions, the number section 9 predicted, and the before window
+still holds **66**. The placebo difference is now given for 12 of the 15 compared measures.
+
+**What the widening does NOT repair, which is the finding (R3: a build that does not move a verdict
+says so).** M1 (first close passed) and both M9 measures (claim to submit) have **1** placebo session
+each, because the close queue's submit, which they read, first landed 2026-11-06 (42cb5bba), the
+before window's first day. No early window can hold them, so at the first read M1 and M9 will say
+`NO PLACEBO` and their materiality leg stays unscorable. The reader already says this rather than
+reading a silent negative. Nothing further is asked: those two measures carry their interval alone.

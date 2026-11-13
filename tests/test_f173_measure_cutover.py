@@ -98,6 +98,35 @@ def test_clear_and_compaction_each_cut_a_segment_and_a_session_of_both_kinds_is_
     assert s2.kind == "MIXED" and M.window_of(s2) is None
 
 
+# ------------------------------- CL-693 RULED 2026-11-13: the placebo's early half, widened and by DATE
+
+def test_the_placebo_window_is_the_ruled_two_weeks():
+    """Hussain, "recommendation taken" (ledger note under addendum 1208): 2026-10-23 to 11-05."""
+    assert M.PLACEBO_EARLY == ("2026-10-23", "2026-11-05")
+
+
+def test_in_the_placebo_window_a_session_is_classed_by_DATE_not_by_size(tmp_path):
+    """RED plant: the old file was smaller then (first calls from 110,644), so section 1's size rule
+    called these UNCLASSIFIED and the window held 10 sessions, under section 5's 20."""
+    small = builder(tmp_path, "p1", "2026-10-25T09:00:00Z", 110_644)
+    assert small.kind == "UNCLASSIFIED"                       # the size rule itself is unchanged
+    assert M.window_of(small) == "placebo_early"
+    widened = builder(tmp_path, "p2", "2026-10-23T00:00:01Z", 130_000)
+    assert M.window_of(widened) == "placebo_early"            # inclusive, the new first day
+
+
+def test_the_by_date_rule_holds_only_inside_the_placebo_window_and_only_before_the_landing(tmp_path):
+    """GREEN twin: the same session shapes outside the window, and a placebo-dated session that ran
+    past the landing into the core file, are not placebo sessions."""
+    assert M.window_of(builder(tmp_path, "q1", "2026-10-31T09:00:00Z", 130_000)) == "placebo_early"
+    assert M.window_of(builder(tmp_path, "q2", "2026-10-22T23:59:59Z", 130_000)) is None
+    assert M.window_of(builder(tmp_path, "q3", "2026-11-08T09:00:00Z", 110_644)) is None   # before: size rules
+    crossed = builder(tmp_path, "q4", "2026-11-05T09:00:00Z", 130_000, extra=[
+        user("2026-11-13T11:00:00Z", "<command-name>/clear</command-name>"),
+        call("2026-11-13T11:01:00Z", 95_000)])
+    assert crossed.kind == "MIXED" and M.window_of(crossed) is None
+
+
 def test_a_builder_is_an_interactive_session_that_RAN_the_commit_or_claim_route(tmp_path):
     mention = M.read_session(write(tmp_path / "p" / "x.jsonl", [
         user("2026-11-10T09:00:00Z", "run tools/safe_commit.py and tools/fold_claim.py claim later"),

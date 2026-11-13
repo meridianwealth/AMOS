@@ -100995,3 +100995,25 @@ FILES. `scripts/mc_cl246_loss.py` (new), `tests/test_cl246_loss.py` (new), `rese
 *Dated note under addendum 1209, 2026-11-13 (session amos-assistant) - CL-295 RULED by Hussain in the assistant session: R-F87-1 RATIFIED, option (a).* Presented alone from A8's F87 (addendum 1202; research/R-CL295-occasion-evidence-window.md section 10): rule E raises an occasion only when the deviation holds over the whole history AND the labeller's last 1,008 bars; stale re-raises fall from 0.555-0.575 to 0.020-0.055; live, 5 raises become 1 (BTC); the cost stated: material power 0.880-0.915 against 0.960-0.985, about 300 bars later, a kept-arm overshoot of 0.085-0.115, and a mild current under-coverage (0.206 on the last 1,008 bars, adjusted LR 2.34 against 3.84) no longer raises at 3,000 bars, pinned by A8's test at 9522b544; the depth window alone was refused (fired on 70% of healthy worlds). Asked "Ratify R-F87-1, rule E (both windows)? (a) yes; (b) no", Hussain answered: "a". R-F87-1 reads RATIFIED. R-F87-2, -3 and -4 are presented separately.
 
 *Dated note under addendum 1209, 2026-11-13 (session amos-assistant) - CL-295 RULED by Hussain in the assistant session: R-F87-2 RATIFIED, option (a).* Presented alone from A8's F87 (addendum 1202; research/R-CL295-occasion-evidence-window.md section 10): promotion of a recalibration arm needs a KEPT arm; a reverted or still-running arm is not a promotion candidate; grounds: ratified D7 section 3.2(4), "a kept arm is a PROMOTION CANDIDATE"; no measured cost. Asked "Ratify R-F87-2? (a) yes; (b) no", Hussain answered: "a". R-F87-2 reads RATIFIED.
+
+## Addendum 1210 — F173 CL-693: the placebo window as RULED, widened to 2026-10-23..11-05 and classed by date, landed in the reader before the first read; it now holds 46 sessions and gives a placebo for 12 of the 15 measures, and the three it cannot give are named (session A7, worktree wt-A7, 2026-11-13)
+
+**Asked for.** Hussain ruled CL-693, *"recommendation taken"*. amos-assistant recorded it in the ledger note under addendum 1208 (commit b7c41abe) and relayed it to A7: land the one constant and the date classing in F173 before the first read (about 2026-11-18), with plants. This lands addendum 1199's `RULING CL-693` leftover.
+
+**What changed.** `scripts/measure_cutover.py`: `PLACEBO_EARLY` is 2026-10-23 to 2026-11-05; it was 10-30 to 11-05, and the old value is kept in its comment. `window_of` now classes a session in that window by DATE: it is a placebo session if it has a model call and every segment that made one began before the landing. One reading was chosen a priori and is stated in research note section 10. A placebo-dated session that ran on into the core file is MIXED and stays out, as section 1 already keeps a MIXED session out of every window. Section 1's size rule is unchanged everywhere else, including the before window.
+
+**Plants first.** `tests/test_f173_measure_cutover.py`:
+- `test_the_placebo_window_is_the_ruled_two_weeks` and `test_in_the_placebo_window_a_session_is_classed_by_DATE_not_by_size`, both RED on db90309e;
+- the twin `test_the_by_date_rule_holds_only_inside_the_placebo_window_and_only_before_the_landing`, GREEN before and after.
+
+**Measured on this tree** (derived from data: the transcripts, read `--placebo-only`, so no after-window outcome was read): the placebo window holds **46** builder sessions, the number addendum 1199 predicted. The before window still holds **66**. The placebo difference is now given for 12 of the 15 compared measures; before this, it was given for none.
+
+**The finding the widening does not move (R3).** M1 (first close passed) and both M9 measures (claim to submit) have **1** placebo session each. The close queue's submit, which they read, first landed 2026-11-06 (42cb5bba), the before window's first day, so no early window can hold them. At the first read those three will say NO PLACEBO, with the interval alone, which the reader already reports honestly. Nothing further is asked.
+
+**Tests.** The closure set (`tools/suite_time.py select --paths`, test-select-4) is `tests/test_f173_measure_cutover.py` alone: 14 collected, 14 passed before; **17 collected, 17 passed** after.
+
+RULINGS: none outstanding. CL-693 RULED by Hussain, *"recommendation taken"* (the ledger note under addendum 1208), and landed here as ruled.
+
+FILES. `scripts/measure_cutover.py` (`PLACEBO_EARLY`, `_before_landing`, `window_of`), `tests/test_f173_measure_cutover.py` (three tests added), `research/R-F171-before-after-prereg.md` (section 10 appended), `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: the first read itself, at 40 after-window builder sessions or on 2026-11-27 (27 on 2026-11-13) — `CL-693`

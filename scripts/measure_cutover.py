@@ -60,7 +60,10 @@ LANDING = "2026-11-13T10:16:59Z"
 HOOK_FIX = "2026-11-13T10:29:04Z"
 #: Section 1 and 3: the windows, by a session's start date (UTC), inclusive.
 BEFORE = ("2026-11-06", "2026-11-12")
-PLACEBO_EARLY = ("2026-10-30", "2026-11-05")
+#: Section 3's early placebo half. RULED 2026-11-13 by Hussain, "recommendation taken" (CL-693, the
+#: ledger note under addendum 1208; note section 10): widened from ("2026-10-30", "2026-11-05"), which
+#: held 10 builder sessions, and classed by DATE inside it (`window_of`).
+PLACEBO_EARLY = ("2026-10-23", "2026-11-05")
 #: Section 5: the first read.
 FIRST_READ_N = 40
 FIRST_READ_DATE = "2026-11-27"
@@ -393,13 +396,24 @@ def measures(s: Session, closes: Dict[str, Close], refusals: Dict[str, List[dict
     return v
 
 
+def _before_landing(s: Session) -> bool:
+    """At least one model call, and every segment that made one began before the landing (chosen a
+    priori with the CL-693 ruling: a placebo-dated session that ran on into the core file is MIXED
+    and stays out, as section 1 already keeps it out of every other window)."""
+    live = [g for g in s.segments if g.kind != "EMPTY"]
+    return bool(live) and all((g.start or "") < LANDING for g in live)
+
+
 def window_of(s: Session) -> Optional[str]:
     """Section 1 and 3: before, placebo_early, after, or None (MIXED, UNCLASSIFIED, or outside every window)."""
     d = (s.start or "")[:10]
     k = s.kind
     if k == "OLD" and BEFORE[0] <= d <= BEFORE[1]:
         return "before"
-    if k == "OLD" and PLACEBO_EARLY[0] <= d <= PLACEBO_EARLY[1]:
+    if PLACEBO_EARLY[0] <= d <= PLACEBO_EARLY[1] and _before_landing(s):
+        # CL-693, ruled 2026-11-13: in this window alone a session is classed by DATE. Every segment
+        # before the landing loaded some version of the old file; the size rule exists to tell OLD
+        # from CORE AFTER it, and the old file was smaller then (first calls from 110,644).
         return "placebo_early"
     if k == "CORE" and (s.start or "") >= LANDING:
         return "after"
