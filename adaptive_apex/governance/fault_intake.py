@@ -122,7 +122,14 @@ OWNER_TOKENS = frozenset({
 PROPOSER_MEASURED = {"top1": 0.60, "top3": 0.79, "n": 81, "holdout_n": 7,
                      "holdout_top1": 4, "holdout_top3": 5}
 
-_PATH = re.compile(r"`([^`]+\.(?:py|json|jsonl|yaml|csv|md))[^`]*`")
+#: A backticked path in a Where cell, read WHOLE. ~~The extension was an
+#: unanchored alternation (`py|json|jsonl|...`) followed by `[^`]*`, so
+#: `x.jsonl` read as `x.json` and `<name>.pyc.<id>` as `<name>.py`.~~ (struck
+#: 2026-11-13, CL-705: the extension now ends at a non-word character, so the
+#: longest extension is the only one that can match; `x.py::fn` and
+#: `x.md section 3` still read as `x.py` and `x.md`.) This is the ONE pattern:
+#: `tools/fold_clusters.py` `row_modules` reads through `where_paths`.
+_PATH = re.compile(r"`([^`]+\.(?:py|jsonl|json|yaml|csv|md))(?!\w)[^`]*`")
 _DATE = re.compile(r"\b20\d\d-\d\d-\d\d\b")
 _K00 = "K00"
 FAULT_ROW_PREFIX = "| **CL-"

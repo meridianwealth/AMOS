@@ -2180,7 +2180,7 @@ def row_modules(c: "Cluster", open_only: bool = False, index=None) -> set:
     register's own `Where` cells and unioned with the declared claim. A new
     fault row drags its modules in automatically; nobody has to remember.
     """
-    import re
+    from adaptive_apex.governance.fault_intake import where_paths
     idx = _index(index)            # CL-363: handed, else the view's one read
     by_local = {i.local: i for i in idx.issuances if i.prefix == "CL"}
     mods = set()
@@ -2194,8 +2194,10 @@ def row_modules(c: "Cluster", open_only: bool = False, index=None) -> set:
             where = i.cell("Where") or ""
         except Exception:          # a MISSHAPED row cannot be read at all
             continue
-        for m in re.findall(r"`([^`]+\.(?:py|json|jsonl|yaml|csv|md))[^`]*`",
-                            where):
+        # CL-705: the door's ONE path reader, not a copy of its pattern (the
+        # copy truncated `x.jsonl` to `x.json`, counting a file that does
+        # not exist as this cluster's contention)
+        for m in where_paths(where):
             name = m.split("/")[-1]
             if name in NOT_CONTENTION or m in NOT_CONTENTION:
                 continue
