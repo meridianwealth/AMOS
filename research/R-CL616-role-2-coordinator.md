@@ -173,3 +173,77 @@ Sources:
 [Sharma et al. 2024](https://proceedings.iclr.cc/paper_files/paper/2024/hash/0105f7972202c1d4fb817da9f21a9663-Abstract-Conference.html) ·
 [Yan, Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents) ·
 [Yan, Multi-Agents: What's Actually Working](https://cognition.com/blog/multi-agents-working)
+
+## 9. The checklist as hooks (Hussain via amos-assistant, 2026-11-12: "highest efficiency while maintaining agent discipline is the goal")
+
+**Not landed, not wired.** The code is in wt-A1, uncommitted, until amos-assistant says F21 has landed. Any
+`.claude` write is Hussain's typed act.
+
+### 9.1 The hook rows, re-read verbatim (code.claude.com/docs/en/hooks.md, fetched 2026-11-12; grade B, the vendor on its own product)
+
+- Stop: *"Runs when the main Claude Code agent has finished responding. Does not run if the stoppage occurred
+  due to a user interrupt."* Its input carries `stop_hook_active` and `last_assistant_message`.
+- *"Claude Code applies an 8-consecutive-continuation cap."*
+- `additionalContext` on Stop *"keeps the conversation going"*. So ANY Stop feedback costs a further turn.
+- Prompt hooks: *"Send the hook input and your prompt to a Claude model"*, single turn, default timeout 30 s.
+  Stop has no matcher, so a prompt hook would run a model on every turn end, and it cannot read the record.
+- MessageDisplay: *"display-only ... They can't block the message."*
+- **So no hook can hold a reply back.** A Stop hook acts AFTER Hussain has seen the reply. It corrects; it
+  does not prevent.
+
+### 9.2 Measured on the coordinator's own transcripts (derived from data: its four transcripts, 2026-10-15 to 2026-11-12)
+
+- **2,676 turn ends in 25 active days (107 a day).** Each is one Stop firing.
+- **A forced extra turn re-reads the session's context: median 556,178 tokens a call** (mostly cached), plus a
+  short reply. That is the cost of every block, true or false.
+- **Three rules were tried, and all three are counted:**
+
+| Rule | Flags | Reading |
+|---|---|---|
+| Count every question in the reply | 94 of 245 presentations | REJECTED. The presentation shape itself opens with a title question |
+| Questions after "Recommendation:" only | 7 of 2,676 | All 7 true, but it MISSED all three recorded incidents: none carried the marker |
+| The decision end: after the marker, else the last two paragraphs, echoes merged | 121 of 2,676 (4.5%; 4.8 a day) | ADOPTED. Catches all three incidents (2026-10-16, 2026-10-23, 2026-11-12) |
+
+- **False alarms of the adopted rule, hand-labelled by A1 (one reader, not blind):**
+  - 43 of 45 sampled flags true on the one-paragraph subset;
+  - 20 of 25 true on the flags the second paragraph adds;
+  - so about 10 false blocks in 25 days, or 0.4 a day, which is 0.4% of turn ends.
+- **Misses, on a seeded sample of 60 presentations:** 4. One had its second ask above the marker. Three bundled
+  two decisions in ONE sentence, which no text rule can see.
+- **The hook process takes 0.12 s** (median of 8 runs) and adds no tokens when silent.
+- **Bare "yes" exposure.** Of 213 bare affirmatives, 58 arrived after MORE THAN ONE reply had been shown since
+  his last message, because peer-triggered turns end in between. The prompt note fires on 37 of them (1.5 a
+  day). About 10 of 14 sampled were two genuinely different open asks.
+
+### 9.3 The design proposed
+
+| Check | Where | Verdict |
+|---|---|---|
+| One question per message | Stop, command hook, coordinator session only | **BUILD.** Blocks once, never twice in a row. Zero tokens when silent |
+| A bare "yes" after two open asks | UserPromptSubmit, same script | **BUILD.** One line of context (about 45 tokens), no extra turn |
+| Already ruled | Stop, REPORT-ONLY record | **EXPERIMENT.** A crude ledger lookup flagged 14 of 245 presentations and DID catch the CL-403 incident (2026-10-28), but most of the 14 are later parts of one ruling. Not labelled. It must not block yet |
+| Break-tested | none | **REJECT as a hook.** 62 of 245 presentations lack the word, and most are hands and routing questions, not provisionals. Presence only, as amos-assistant said |
+| Figure check | none yet | **EXPERIMENT, and a spend ruling.** A prompt hook cannot read the record. A command hook could run the figure checker outside the main context: USD 0.046 a draft measured on Haiku (RP-FIGURE-1), about 10 presentations a day. The reply is already on screen when it runs |
+| The three records | `tools/record_ruling.py`, not a hook | **ROUTE to a row.** A refusal belongs in the tool (R-F164B section 11.4). Not measured here |
+
+Built in wt-A1: `adaptive_apex/governance/coordinator_checks.py` (pure),
+`tools/hooks/coordinator_stop.py`, `tests/test_coordinator_checks.py` (10 collected, 10 passed; each plant
+has a twin).
+
+### 9.4 Break test of this design
+
+- **Reused holdout: BREAKS.** The rule was shaped on the same transcripts it is scored on. Fix: the hook runs
+  REPORT-ONLY for a week first, as the shell law did, and its flags are labelled before it may block.
+- **Hindsight labels: BREAKS, stated.** One reader, who knew the rule. The forward week needs amos-assistant
+  or Hussain to mark each flag right or wrong.
+- **Small N.** Three incidents. 70 labelled flags. The miss rate rests on 60 presentations.
+- **Uncounted trials:** three rules, all in the table above.
+- **Cost differences.** A block costs a full context re-read. At 0.4 false blocks a day that is about
+  220,000 wasted tokens a day at today's context size, against about 4.4 true catches a day.
+- **A behaviour it will change.** The coordinator often ends replies with a list of pending asks (one pair was
+  repeated in 9 sampled replies on 2026-10-29). Every such reply would be blocked. That is the rule working,
+  and it is the largest share of the 121.
+- **Settled rulings re-opened: none.** One-by-one presentation is already ruled.
+- **Duplicates: none.** `tools/capability_inventory.py --check coordinator` and `--check "stop hook"` find
+  nothing.
+- **Evasion.** The hook keys on the session's declared name. Under another name it is silent.
