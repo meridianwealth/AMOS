@@ -104,23 +104,21 @@ class IBKRBar:
 # read failed or held none of this order's executions.
 # ---------------------------------------------------------------------------
 
-#: Units of the venue's PRICE per unit of the money it charges commission in,
-#: per symbol as the order carries it. R1 — DERIVED FROM DATA, each from the
-#: account's own what-if rows in `data/health/ibkr_cost_previews.jsonl`
-#: (price x quantity / the venue's priced amount): ISUS 99.71..99.85 over five
-#: rows and SGLN 99.81 over one (pence: 100), AMD.US 1.001 over four (dollars:
-#: 1). STRATEGY_HISTORY §32 is the fill-side check: ISUS filled at 7681.00 on
-#: a GBP 76.81 trade. A symbol absent here has NO fee read (the reason says so).
-IBKR_PRICE_UNITS_PER_MONEY_UNIT = {
-    "ISUS": 100.0, "SGLN": 100.0, "SGLN.LSE": 100.0,
-    "AMD.US": 1.0,
-}
+#: ~~`IBKR_PRICE_UNITS_PER_MONEY_UNIT`, declared here (bc732042)~~ — moved the
+#: same day (CL-713) to `execution/cost_registry.PRICE_UNITS_PER_LISTING_UNIT`,
+#: beside `LISTING_CURRENCY`, so the read-only venue telemetry can read the one
+#: table without importing this order path. Its R1 basis travelled with it.
+#: Read at call time: a module-level import would add seven modules to this
+#: adapter's import closure.
+def _price_units_per_money_unit(symbol):
+    from adaptive_apex.execution.cost_registry import PRICE_UNITS_PER_LISTING_UNIT
+    return PRICE_UNITS_PER_LISTING_UNIT.get(("ibkr", str(symbol or "")))
 #: The security types whose commission currency was measured as the listing's.
 _FEE_SEC_TYPES = frozenset({"STK"})
 #: The trades read's look-back for a fee, in days: the spec's maximum ("up to
 #: a maximum of 7 days prior"), so a fill settled on a later day than it
 #: executed still finds its executions. Chosen a priori as the venue's bound.
-FEE_TRADES_DAYS = 7
+TRADES_LOOKBACK_DAYS = 7
 
 
 def _fill_fee(word: str, filled: float, symbol, execs: list, read: bool) -> dict:
@@ -153,10 +151,10 @@ def _fill_fee(word: str, filled: float, symbol, execs: list, read: bool) -> dict
         out["fee_why"] = f"the executions read cover {covered:g} of {filled:g} filled"
         return out
     out["fee_money"] = sum(nums)
-    scale = IBKR_PRICE_UNITS_PER_MONEY_UNIT.get(str(symbol or ""))
+    scale = _price_units_per_money_unit(symbol)
     if scale is None:
         out["fee_why"] = (f"the price unit of {symbol!r} against the money its commission is "
-                          "charged in is not declared (IBKR_PRICE_UNITS_PER_MONEY_UNIT)")
+                          "charged in is not declared (cost_registry.PRICE_UNITS_PER_LISTING_UNIT)")
         return out
     out["fee"] = out["fee_money"] * scale
     out["fee_price_units_per_money_unit"] = scale
@@ -661,7 +659,7 @@ class LiveIBKRAdapter(LiveAdapterBase):
             # yet done stays the one read above. A failed trades read leaves
             # the fee withheld with the venue's answer as its reason.
             if out["status"] in _TERMINAL_WORDS and out["filled_quantity"] > 0:
-                execs, exec_outcome = self.fill_executions(str(order_id), days=FEE_TRADES_DAYS)
+                execs, exec_outcome = self.fill_executions(str(order_id), days=TRADES_LOOKBACK_DAYS)
                 if exec_outcome == "found":
                     out = normalize_ibkr_order(str(order_id), row, execs)
                 else:

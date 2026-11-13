@@ -717,6 +717,23 @@ LISTING_CURRENCY = {
     "009150.KO": "KRW",
 }
 
+#: THE UNIT A VENUE PRICES EACH LISTING IN, against the money it charges
+#: commission in — `CL-277` / `CL-713` (F79, 2026-11-13). Units of PRICE per
+#: unit of the listing currency, per (venue, symbol as the order carries it).
+#: A fee in money divided by a notional in price units is wrong by exactly
+#: this factor (an LSE fill: 100x too cheap). Declared per listing, never
+#: parsed off the ticker; an absent listing has NO factor, and its reader
+#: withholds the fee with the reason. R1 — DERIVED FROM DATA, each from the
+#: account's own IBKR what-ifs in `data/health/ibkr_cost_previews.jsonl`
+#: (price x quantity / the venue's priced amount): ISUS 99.71..99.85 over
+#: five rows and SGLN 99.81 over one (pence: 100), AMD.US 1.001 over four
+#: (dollars: 1); STRATEGY_HISTORY §32's ISUS fill at 7681.00 on a GBP 76.81
+#: trade agrees. `research/R-CL277-ibkr-fill-commission.md` §3.
+PRICE_UNITS_PER_LISTING_UNIT = {
+    ("ibkr", "ISUS"): 100.0, ("ibkr", "SGLN"): 100.0, ("ibkr", "SGLN.LSE"): 100.0,
+    ("ibkr", "AMD.US"): 1.0,
+}
+
 
 def listing_currency_of(s) -> str:
     """The schedule's declared listing currency, else the instrument's row in
