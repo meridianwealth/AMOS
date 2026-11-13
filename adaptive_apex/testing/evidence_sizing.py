@@ -78,6 +78,19 @@ WHAT IT DOES THAT THE CHECK DOES NOT REQUIRE:
     WOULD read, so the ruling on whether the shrink supersedes the
     count is made on evidence — a loose end named in addendum 322.
 
+Dated note, 2026-11-13 (F122 / CL-466, session A8): RULED by Hussain,
+"yes", option (1), as R-CL466-1 in ledger addendum 1008 (2026-10-30).
+The measured growth trade is item 11's intent, so SHRINK1 stands as
+built, and the shrink does NOT supersede the 30-observation floor: a
+series below it stays UNSIZED_BELOW_FLOOR and its WOULD-read is a
+record, never a size. `RULED_BASIS` below replaces the PROVISIONAL
+label on every sized basis. The below-floor record's own words ("recorded
+for the ruling on whether the shrink supersedes the count") are left as
+they stand: `tests/test_f101_sizer_fixed_fee.py` holds the record field
+for field against the pre-F101 source, and the ruling now answers the
+question that record was kept for; `scripts/mc_size_by_evidence.py`'s RED is
+accepted on the same ruling (`governance/accepted_reds.py`).
+
 DETERMINISM: pure functions of the supplied series; no clock, no I/O.
 """
 
@@ -114,6 +127,12 @@ PROVENANCE = ("shrink = t^2/(1+t^2) (Baker & McHale 2013, frequentist "
               "ruled fraction 0.25 (MacLean-Thorp-Ziemba, Samuelson) "
               "stacked per Rising & Wyner 2012; 2x-Kelly bound (MacLean-"
               "Thorp-Ziemba); 30-observation floor ruled (addendum 99)")
+
+#: Item 11's standing, cited on every sized basis in place of the old
+#: PROVISIONAL label (R-CL466-1, ledger addendum 1008).
+RULED_BASIS = ("RULED (R-CL466-1, ledger addendum 1008): the shrink's "
+               "measured growth trade is item 11's intent, and the "
+               "30-observation floor stands beneath it")
 
 
 @dataclass(frozen=True)

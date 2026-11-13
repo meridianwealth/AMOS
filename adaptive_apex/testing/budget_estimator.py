@@ -44,6 +44,10 @@ not, sized or not — carries its `evidence` record and the 2x-Kelly
 `bound` statement, so the T2 status row shows evidence ACCUMULATING
 before a size exists. PROVISIONAL until the ruling on the growth trade
 the MC gate measured (addendum 322).
+*(Dated note, 2026-11-13, F122 / CL-466, session A8: the ruling is given,
+R-CL466-1 in ledger addendum 1008 — the trade is item 11's intent and the
+30 floor stands. The label is off; every sized basis cites
+`evidence_sizing.RULED_BASIS` instead.)*
 
 Dated note, 2026-10-13 (F68 / CL-209): THE FLOOR FROM THE REGISTRY
 ==================================================================
@@ -73,13 +77,7 @@ from typing import Optional, Sequence, Tuple
 
 from adaptive_apex.testing.dynamic_envelope import drawdown_multiplier
 from adaptive_apex.testing.evidence_sizing import (
-    NON_POSITIVE, SIZED, evidence_sizing)
-
-#: Item 11's label, verbatim on every sized basis until the ruling.
-PROVISIONAL = ("PROVISIONAL: item 11 (build order line 13) built and wired "
-               "2026-09-19 under the never-blocked ruling; the growth paid "
-               "for the shrink where evidence is strong is measured "
-               "(artifacts/mc_size_by_evidence.json) and awaits the ruling")
+    NON_POSITIVE, RULED_BASIS, SIZED, evidence_sizing)
 
 #: Flat per-side fee by venue, GBP — R1: ibkr GBP3/side is §32's
 #: documented interim (one real fill, flat commission dominating);
@@ -337,6 +335,6 @@ def estimate_budget(*, strategy_id: str, venue: str,
                f"min(capital, {CAPACITY_PARTICIPATION:.0%} ADV) "
                f"GBP{ceiling:,.0f}]; the book-level ES budget still "
                f"clamps at allocation (dynamic_envelope layer 1); {bound}; "
-               f"{PROVISIONAL}"
+               f"{RULED_BASIS}"
                + ("; " + "; ".join(gaps) if gaps else "")),
         evidence=ev, bound=bound)

@@ -72,6 +72,16 @@ NOT moved after any of them — addendum 322 has the per-cell tables):
     record — the ruling is whether that trade (growth paid where the
     edge is already clear, over-betting halved where it is marginal) is
     item 11's intent. Not a gate to be re-run green.
+
+Dated note, 2026-11-13 (F122 / CL-466, session A8): RULED by Hussain,
+"yes", option (1), as R-CL466-1 in ledger addendum 1008 (2026-10-30). The
+measured trade IS item 11's intent and the 30-observation floor stands
+beneath the shrink. This gate's RED is ACCEPTED on that ruling: arms A
+and B (ii)/(iii) measure the price of the ruled trade, and the release
+gate and the hand-off close read it through `adaptive_apex/governance/
+accepted_reds.py` (CL-474). The result above stays as measured. Run it
+pointed away from `artifacts/mc_size_by_evidence.json`: it rewrites that
+record in place (the LIMIT carried in addendum 1008).
 """
 from __future__ import annotations
 

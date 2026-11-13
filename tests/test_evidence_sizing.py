@@ -163,7 +163,7 @@ def test_the_budget_estimator_sizes_by_evidence_and_carries_it_on_every_branch()
     sized = _budget()
     assert sized.evidence["status"] == ev.SIZED and sized.recommended_gbp is not None
     assert "evidence shrink" in sized.basis and "2x-Kelly bound" in sized.basis
-    assert "PROVISIONAL" in sized.basis
+    assert ev.RULED_BASIS in sized.basis and "PROVISIONAL" not in sized.basis   # R-CL466-1
     assert sized.bound.startswith("2x-Kelly bound")
     es = ev.evidence_sizing(_trades(60))
     assert sized.sizing_fraction == pytest.approx(es.sized_fraction, abs=1e-4)
@@ -192,7 +192,7 @@ def test_the_envelope_engine_sizes_by_evidence_and_leaves_a_padded_twin_at_t1(tm
     by = {s.strategy_id: s for s in out.sizings}
     e = by["S-EVID"]
     assert 0 < e.shrink < 1 and e.t_squared > 0 and e.n_informative == 60
-    assert e.size_fraction > 0 and "evidence shrink" in e.reason and "PROVISIONAL" in e.reason
+    assert e.size_fraction > 0 and "evidence shrink" in e.reason and "R-CL466-1" in e.reason
     assert "2x-Kelly bound" in e.bound
     assert e.kelly_fraction == pytest.approx(ev.evidence_sizing(_trades(60)).sized_fraction, abs=1e-4)
     p = by["S-PAD"]

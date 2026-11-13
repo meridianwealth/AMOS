@@ -241,7 +241,7 @@ def compute_envelope(out_path, *, computed_on: str,
     # item 11 (line 13): lazy import — evidence_sizing reads this
     # module's ruled constants, so the dependency runs one way at load.
     from adaptive_apex.testing.evidence_sizing import (
-        NON_POSITIVE, SIZED, evidence_sizing)
+        NON_POSITIVE, RULED_BASIS, SIZED, evidence_sizing)
     sizings, slots = [], {}
     for c in strategies:
         es = evidence_sizing(list(c.get("forward_returns", ())))
@@ -264,7 +264,7 @@ def compute_envelope(out_path, *, computed_on: str,
             ("evidence is against (non-positive measured edge): size 0"
              if es.status == NON_POSITIVE else
              "quarter-Kelly x evidence shrink x Grossman-Zhou, vol-cap "
-             "downstream; PROVISIONAL (item 11, addendum 322)"),
+             "downstream; " + RULED_BASIS),
             round(es.shrink, 4), round(es.t_squared, 4), es.n_informative,
             es.bound_statement))
         if size > 0:

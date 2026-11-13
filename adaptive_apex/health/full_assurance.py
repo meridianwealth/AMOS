@@ -649,7 +649,7 @@ def run_full_assurance(run_on: str, root: str = ".",
         # bound statement; AMBER if the status is older than two days
         # (the tester loop is not running); else GREEN.
         from adaptive_apex.testing.evidence_sizing import (
-            SIZED as _EV_SIZED, TWO_KELLY_MULTIPLE as _EV_2X,
+            RULED_BASIS, SIZED as _EV_SIZED, TWO_KELLY_MULTIPLE as _EV_2X,
             one_line as _ev_line)
         from .capability import capability_receipt
         path = os.path.join(root, "data", "tester", "t2_status.json")
@@ -687,7 +687,7 @@ def run_full_assurance(run_on: str, root: str = ".",
         line = _ev_line([e for _, e, _ in recs])
         if broken:
             line += "; BOUND BROKEN on " + ", ".join(sorted(broken))
-        line += "; PROVISIONAL (item 11 ruling open, addendum 322)"
+        line += "; " + RULED_BASIS          # F122 / CL-466, ledger addendum 1008
         v9_lines["size_by_evidence"] = line
         outcome = ("RED" if broken else "AMBER" if (age is None or age > 2)
                    else "GREEN")
