@@ -246,3 +246,79 @@ disagreement is the ruling owner's by 1006, and it is carried to him, not resolv
 * The real share of arriving families is unknown, so the table is per arrival.
 * The KC4 pool leaves out the candidate's own grid, which raises both arms' power alike;
   the reported quantity is the move.
+
+## CL-246, second leg: one setting by expected loss (Hussain's direction, relayed 2026-11-13)
+
+*Dated addition, 2026-11-13, same session.* Hussain will not choose between two figures. The direction:
+derive one setting whose residual risk the later stages are measured to mitigate.
+`scripts/mc_cl246_loss.py`, pre-registered at `artifacts/cl246_screen_leg_2026-11-13/loss_preregistration.md`
+before any loss value was computed. The admission table had been read, and the prereg says so.
+
+**Route first (R4).** The direction rests on four later stages. Reading them found that two do not
+mitigate as assumed:
+* the T2 gate tests no returns (`adaptive_apex/testing/promotion_judge.py`: *"No returns anywhere (T-R11)."*);
+* G6-2 is not on the money path (`adaptive_apex/testing/scheduler.allocate` has one caller,
+  `adaptive_apex/health/stage_plants.py`, and R-CL666:381 says *"allocate still has no production caller"*).
+So the loss runs in two arms. A is the pipeline as built: the judge, then T1's stop-out (catches 0.398
+of losing dead edges in five years and retires 3.4-4.4% of real ones, R-CL199:87), then a T2 gate with no
+returns test. B is A followed by G6-2 (false confirm 0.0245 and power 0.40, R-CL666 §6 and lines 406-408).
+Every rate and weight, with its basis, is in the script's docstring.
+
+**Result (fixed seeds 20261113 and 20261114, 99 settings: 7 literal levels, 11 BHY, 11 BH, 3 marking schemes).**
+The pre-registered rule picks **BH at q 0.15, read weekly, in BOTH arms**. Flat band, within 10% of the
+least loss:
+* A: BH weekly at q 0.075 to 0.20;
+* B: BH weekly at q 0.10 to 0.30.
+
+The arg-mins at the 12 weight pairs:
+* A: BH weekly at 0.075, 0.10 and 0.15, and BHY weekly at 0.30, the stricter ones at w = 4 (drawdown-averse);
+* B: BH weekly at 0.15 at all 12.
+
+Fresh seed 7, reported and not used to choose: A picks BH 0.075 weekly and B picks BH 0.30 weekly. Both
+sit inside their fixed-seed flat band. Gate GREEN (I1-I3). Plant `--plant-no-downstream` turns I2 RED
+(A = B = 0.434), and `--plant-loose-first` turns I1 RED.
+
+At the chosen setting (both seeds):
+* null families admitted: 0.167-0.190;
+* fake confirmations reaching money per null arrival: **0.045 (A), 0.0011 (B)**;
+* hunt cells a fake holds: about 1,080 per null arrival (2.08 weeks after admission x 522 cells a week,
+  the day's 1,641 over 22 families);
+* real families missed at the HALF edge: 0.39-0.43 (f 0.05), 0.28-0.32 (f 0.10), 0.09-0.10 (f 0.25);
+* real families missed at the as-passed edge: 0.000-0.005.
+
+Against the ruled reading (literal@0.05, weekly): F is 0.261 (A) and 0.0064 (B), and the loss is 0.566
+(A) and 0.153 (B) against 0.280 and 0.099. Against strict BHY@0.05 weekly: loss 0.530 (A) and 0.212 (B),
+because it starves real families.
+
+At the arrival rate (1.878 a week, about 24 a quarter, 0.75 of them null by the central weight) that is
+about **0.8 fake confirmations a quarter reaching money as built (A)**, against 4.7 under the ruled
+reading. With G6-2 on the T2 path (B) it is **about 0.02 a quarter**, one in about twelve years.
+
+**Break-test (the seven items).**
+* **Reused holdout:** none is read.
+* **Hindsight labels:** the edge comes from winners, so the half edge is primary and the as-passed edge
+  is reported.
+* **Small N:** 600 families a world, two seeds plus a fresh one, and the answer is a band, not a point.
+* **Uncounted trials:** every look counts. P0 is an UPPER bound (it counts every live pass as a fake),
+  so F is overstated.
+* **Cost differences:** w = 1 rests on two measured magnitudes (the judge's cost ceiling of about 0.33
+  SR/yr against a half-edge slot's 0.28-0.45). At w = 4, arm A moves to BH 0.075 to 0.10. That is the
+  sensitivity Hussain should see.
+* **A settled ruling it re-opens:** the recommended control is BH, not BHY. CL-77's BHY ruling governs
+  the PHASE-END control over every look, a different use from the admission leg, and 1006 left the
+  admission leg to him. But BH's validity needs positively dependent statistics (BY 2001 Thm 1.2). Within
+  one family the looks are one rule on instruments correlated 0.10, which is plausible but not
+  established. `look_ledger`'s docstring finds PRDS broken ACROSS families (trend against stretch), not
+  within one. The nearest BHY setting in the flat band of arm A is BHY@0.30 weekly. The cost of staying
+  BHY is a loss 20% (A) and 30% (B) above the band's floor. This is stated, not hidden.
+* **An existing module it duplicates:** it reuses the screen-leg gate's worlds and the shipped
+  `look_ledger` (BH is already computed there as `bh_discoveries`).
+
+**Agreement:** code, ledger and measurement agree that a family-level control read weekly beats the
+ruled any-look reading on the loss in both arms. They disagree on whether the residual is mitigated.
+As built (A), the residual of about 0.8 fake confirmations a quarter is met only by T1's stop-out of
+LOSING strategies, and a break-even fake is never stopped. It is mitigated (B) only once G6-2 sits on
+the T2 path.
+
+**The recommendation rests on arm B.** The precondition is a separate row: wire G6-2's single look into
+the T2 promotion gate.
