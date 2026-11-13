@@ -2063,6 +2063,15 @@ CLUSTERS = (
         tier=2,
         note="found by A3 in F137 / CL-537 on 2026-11-13 DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: its mechanism is a loop's cost input; this is a disk capacity no rule reads; F104-NO-BACKUP: its mechanism is the backup copy itself; backup reads only its own destination, not the live disk; F116-RECEIPT-CHAIN-WATCH: its mechanism is the receipt chain's continuity; this is free space on the volume, which no receipt carries.",
     ),
+    Cluster(
+        key="F183-SHADOW-COMPARATOR-DEPLETION",
+        mechanism="the shadow challenge compares raw yield, which the attention index's depletion term deliberately discounts, so drained patches win promotions",
+        rows=("718",),
+        founded_on=("718",),
+        files=("adaptive_apex/prospecting/focus_allocator.py", "data/prospecting/shadow_preregistration.md"),
+        tier=3,
+        note="found by A8 building F170 (CL-687), 2026-11-13; HELD for Hussain's ruling: the comparator is pre-registered DECLINED PROPOSALS at intake — F170-SHADOW-PROMOTION-NOT-APPLIED: F170 is whether the allocator APPLIES a promotion; this is which quantity the challenge compares to decide one, a pre-registered criterion only a ruling may change.",
+    ),
 )
 
 

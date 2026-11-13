@@ -1911,6 +1911,9 @@ FAULT_CLASS: Dict[str, str] = {
     # protocol reference names (tests/test_protocol_lens.py pins its rows) and no
     # reference item names a disk watch; a mechanism never designed is K00:design
     "CL-717": "K00:design",
+    # the shadow challenge's raw-yield comparator disagrees with the index's
+    # depletion term (P-R5 vs P-R24)
+    "CL-718": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
