@@ -2009,6 +2009,15 @@ CLUSTERS = (
         tier=2,
         note="logged 2026-11-11 by session live-review from the capture review asked by Hussain; log only, nothing started DECLINED PROPOSALS at intake — F05-SPAWN-ROUTE-AND-EDGE-MAP: its mechanism is which creation routes reach spawn and the edge map's weight; this is the object a spawn creates; F06-TRIAL-REGISTRY-BLANK-SLOTS: its mechanism is blank trial-registry slots; F88-CREATION-E-FORM: its mechanism is the section-E form built before judging.",
     ),
+    Cluster(
+        key="F177-PAPER-TEST-LOG-RESIDUE",
+        mechanism="planted rows a fixed writer left in an append-only live log",
+        rows=("702",),
+        founded_on=("702",),
+        files=("adaptive_apex/scenarios/apex_harness_m11.py",),
+        tier=3,
+        note="split from F165 on 2026-11-13 by A7 (a handed cluster is finished; extras go to rows); held for Hussain's ruling DECLINED PROPOSALS at intake — F126-J1-ORDER-WHILE-SHUT: F126 is the J1 order-while-shut scenario; it shares only the harness module, not the stored residue; F165-M11-HARNESS-PAPER-TEST-LOG: F165 fixed the WRITER and is closing; the residue needs a governance ruling on an append-only file, so it is held apart; F23-TESTING-ENGINE-LOG: F23 is the testing engine's own decision log; this is residue in the paper log left by a writer already fixed.",
+    ),
 )
 
 

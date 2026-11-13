@@ -1853,6 +1853,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-696": "K00:measured",
     # no multi-instrument creation lane was ever designed or ruled
     "CL-697": "K00:design",
+    # planted scenario rows left in an append-only live log by a fixed writer
+    # (CL-386)
+    "CL-702": "K00:measured",
     # the done index has no cache across builds and its tests rebuild it per
     # test; one build costs about ten minutes
     "CL-698": "K00:design",
