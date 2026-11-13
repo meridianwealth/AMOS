@@ -1837,6 +1837,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a pinned commit's gate and the live replay records disagree on which
     # grader a record belongs to
     "CL-690": "K05",
+    # F164's unruled routing steps 2 and 4-8, and the prompt hook's cost on
+    # peer messages (a design gap, held for Hussain)
+    "CL-691": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

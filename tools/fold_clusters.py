@@ -1955,6 +1955,15 @@ CLUSTERS = (
         tier=3,
         note="found by A4 building F110 (CL-381), 2026-11-12: the research note's premise that promotions are changes was refuted on the ledger DECLINED PROPOSALS at intake — F156-DISCOVERED-BASIS-MISATTRIBUTED: F156 is which screening basis a catalogue-discovered approval carries; this is whether the focus allocator applies its own challenge result; they share only run_prospecting.py.",
     ),
+    Cluster(
+        key="F171-SESSION-ROUTING-REMAINDER",
+        mechanism="what reaches a session beyond the always-loaded core: an instruction-load record, path-scoped pointers, a landing skill, a Stop gate, hook trust and role checklists, and the prompt hook's own cost",
+        rows=("691",),
+        founded_on=("691",),
+        files=("tools/hooks/prompt_pointers.py", "adaptive_apex/governance/pointer_file.py"),
+        tier=3,
+        note="split from F164 on amos-assistant's routing call 2026-11-13 (a handed cluster is finished; extras go to rows); HELD for Hussain's hand: steps 2 and 4 to 8 of research/R-F164B-routing.md section 11.5 are unruled",
+    ),
 )
 
 
