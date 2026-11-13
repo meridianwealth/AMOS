@@ -126,14 +126,34 @@ def test_write_is_atomic_and_valid_json(charter):
 # ---------------- review-gap pins (fresh-context review, 2026-09-11) ----
 
 
-def test_cr007_gate_is_a_mechanism_not_a_comment(charter):
-    """Review gap 1: the evidence+effect+receipt bar must be enforced in
-    code. An entry missing its receipt is dropped; a complete one passes."""
-    complete = {"t": "2h", "crew": "Prove", "who": "x", "what": "y",
-                "ev": "12 fills", "eff": "sizing tightened", "rcp": "inp-1"}
+def test_cr007_gate_is_a_mechanism_not_a_comment(charter, tmp_path):
+    """Review gap 1, then CL-381 (ruled in addendum 886, option a; this pin
+    changes in the same act as the gate): CR-007's CONDITIONS are enforced
+    in code, not five non-empty keys. A complete change the ledger
+    reproduces passes; the same entry unreceipted, unchanged, or with no
+    ledger reader is dropped, and an observation in the old five-key shape
+    no longer passes at all."""
+    led = tmp_path / "led.jsonl"
+    led.write_text("\n".join(json.dumps({"entry_id": i, "patch_id": p})
+                             for i, p in (("o1", "A"), ("n1", "B"))) + "\n",
+                   encoding="utf-8")
+    resolve = l_emitter.ledger_resolver(str(tmp_path))
+    complete = {"t": "2h", "crew": "Prove", "who": "x", "param": "p",
+                "old": ["A"], "new": ["B"], "what": "y",
+                "window": "2026-09-01..2026-09-02", "n": 12,
+                "source": "fills", "ev": "12 fills",
+                "eff": "sizing tightened", "rcp": "inp-1",
+                "reproduce": {"store": "led.jsonl", "field": "patch_id",
+                              "old_ids": ["o1"], "new_ids": ["n1"]}}
+    published = {k: complete[k] for k in l_emitter.LEARNED_FIELDS}
     unreceipted = dict(complete, rcp="")
-    assert l_emitter.learned_gate([complete, unreceipted]) == [complete]
-    assert l_emitter.learned_gate([unreceipted]) == []
+    unchanged = dict(complete, new=["A"])
+    assert l_emitter.learned_gate([complete, unreceipted], resolve=resolve)         == [published]
+    assert l_emitter.learned_gate([unreceipted], resolve=resolve) == []
+    assert l_emitter.learned_gate([unchanged], resolve=resolve) == []
+    assert l_emitter.learned_gate([complete]) == []          # no ledger reader
+    five_keys = {k: complete[k] for k in ("who", "what", "ev", "eff", "rcp")}
+    assert l_emitter.learned_gate([five_keys], resolve=resolve) == []
 
 
 def test_last_incident_is_never_a_green_receipt(charter, tmp_path):

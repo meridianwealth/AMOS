@@ -797,53 +797,235 @@ def _tasks(root: Optional[str] = None) -> list:
     return out
 
 
-def learned_gate(candidates: list) -> list:
-    """CR-007 AS MECHANISM, not comment (review gap 1): an entry passes only
-    with ALL of who (the component), what (the change), ev (citable
-    evidence), eff (a named downstream effect) and rcp (a receipt id).
-    Anything less is a move, and moves are not emitted. Every future wiring
-    of a learning-event source MUST route through this gate."""
+#: CR-007's contract shape (contract 1.7.0): the only fields a published
+#: learned row carries. The gate checks more than it publishes.
+LEARNED_FIELDS = ("t", "crew", "who", "what", "ev", "eff", "rcp")
+
+
+def _text(v) -> str:
+    return str(v if v is not None else "").strip()
+
+
+def _value(v):
+    """A CR-007 value as a comparable sorted list of strings, or None when
+    no value is stated. A list is a value even when empty (an empty set is
+    a set); a blank string or None is not."""
+    if v is None:
+        return None
+    if isinstance(v, (list, tuple, set)):
+        return sorted({str(x) for x in v})
+    t = str(v).strip()
+    return [t] if t else None
+
+
+def cr007_refusal(e: dict, resolve=None):
+    """Why candidate `e` fails signed CR-007, or None when it passes.
+
+    CR-007: *"A learning event is emitted ONLY when all five are true: a
+    named component changed a parameter or a label; the evidence is citable
+    (window, n, source); a downstream effect is nameable; a receipt exists;
+    and the change is reproducible from the ledger."* (CL-381, ruled by
+    Hussain in ledger addendum 886, option a.)
+
+    Each condition is read as a condition, not as a key:
+      1. ``who`` names the component and ``param`` the parameter or label;
+         ``old`` and ``new`` both state a value and they DIFFER;
+      2. ``window`` and ``source`` are stated and ``n`` is an int >= 1;
+      3. ``eff`` names a downstream effect;
+      4. ``rcp`` names a receipt;
+      5. ``reproduce`` names a store, a field and the ledger rows of each
+         side, and ``resolve(store, ids)`` returns those rows, whose
+         ``field`` values ARE ``old`` and ``new``. The gate recomputes the
+         change from the ledger rather than trusting the receipt, so a
+         receipt whose rows are gone or disagree stops publishing.
+    No resolver means the ledger cannot be read, so nothing is reproducible
+    and nothing passes (fail closed). ``what`` and ``ev`` must be non-empty
+    because the page renders them (CR-007's display rule)."""
+    if not isinstance(e, dict):
+        return "not a candidate"
+    for k in ("who", "param", "what", "ev"):
+        if not _text(e.get(k)):
+            return f"no {k}"
+    old, new = _value(e.get("old")), _value(e.get("new"))
+    if old is None or new is None:
+        return "no old or no new value: nothing is shown to have changed"
+    if old == new:
+        return "old and new are the same: it moved, it did not change"
+    n = e.get("n")
+    if not _text(e.get("window")) or not _text(e.get("source")):
+        return "evidence not citable: no window or no source"
+    if type(n) is not int or n < 1:
+        return "evidence not citable: n is not a count of at least one"
+    if not _text(e.get("eff")):
+        return "no downstream effect named"
+    if not _text(e.get("rcp")):
+        return "no receipt"
+    rep = e.get("reproduce")
+    if not isinstance(rep, dict):
+        return "no ledger rows named to reproduce the change"
+    store, field = _text(rep.get("store")), _text(rep.get("field"))
+    old_ids, new_ids = rep.get("old_ids"), rep.get("new_ids")
+    if not store or not field or not isinstance(old_ids, list) \
+            or not isinstance(new_ids, list) or not new_ids:
+        return "reproduce names no store, field or rows"
+    if resolve is None:
+        return "no ledger reader: the change cannot be reproduced"
+    sides = []
+    for ids in (old_ids, new_ids):
+        rows = resolve(store, ids, rep.get("event")) if ids else []
+        if rows is None:
+            return "a named ledger row does not exist: cannot reproduce"
+        sides.append(sorted({str(r.get(field)) for r in rows}))
+    if sides[0] != old or sides[1] != new:
+        return "the ledger does not reproduce the recorded old and new values"
+    return None
+
+
+def learned_gate(candidates: list, resolve=None) -> list:
+    """CR-007 AS MECHANISM, not comment (review gap 1; CL-381): an entry
+    passes only when ALL of CR-007's conditions hold, read by
+    `cr007_refusal` as conditions, not five non-empty keys. Before CL-381
+    the gate checked that who, what, ev, eff and rcp were non-empty, and
+    it published 39 decay-monitor observations that each said "Not a
+    retirement". Anything less is a move, and moves are not emitted. Every
+    future wiring of a learning-event source MUST route through this gate.
+    A passing entry is published with CR-007's contract fields only
+    (`LEARNED_FIELDS`)."""
     out = []
     for e in candidates or []:
-        if all(str(e.get(k) or "").strip()
-               for k in ("who", "what", "ev", "eff", "rcp")):
-            out.append(e)
+        if cr007_refusal(e, resolve) is None:
+            out.append({k: e.get(k) for k in LEARNED_FIELDS})
     return out
 
 
+_ENTRY_ID = re.compile(r'"entry_id":\s*"([^"]*)"')
+
+#: The resolver's index, kept across emits: (store realpath, event literal)
+#: -> {"size": bytes indexed (whole lines only), "head": the first 4 KiB,
+#: "rows": {entry_id: row}}. An emit only reads the bytes appended since the
+#: last one, because `render_l` runs from three loops and a full scan of the
+#: fabric ledger costs ~3.6 s (measured 2026-11-12, 76 MB, 112,084 rows).
+#: A store that SHRANK or whose first 4 KiB changed is re-indexed from the
+#: start. Stated limit: a same-or-larger in-place rewrite that keeps the
+#: head is not seen here; the fabric ledger is append-only by its own
+#: writer, and an in-place rewrite of a store is the append-only and
+#: store-floor monitors' to catch, not this reader's.
+_RESOLVE_INDEX: dict = {}
+_HEAD = 4096
+
+
+def _index_for(path: str, event):
+    """The (path, event) index brought up to the file's current end, or None
+    when the store cannot be read."""
+    import io as _io
+    try:
+        size = os.path.getsize(path)
+        with open(path, "rb") as fh:
+            head = fh.read(_HEAD)
+    except OSError:
+        return None
+    key = (path, event)
+    ix = _RESOLVE_INDEX.get(key)
+    if ix is None or size < ix["size"] or head[:len(ix["head"])] != ix["head"]:
+        ix = {"size": 0, "head": b"", "rows": {}}
+        _RESOLVE_INDEX[key] = ix
+    if size > ix["size"]:
+        try:
+            with open(path, "rb") as fh:
+                fh.seek(ix["size"])
+                data = fh.read(size - ix["size"])
+        except OSError:
+            return None
+        whole = data[:data.rfind(b"\n") + 1]   # a torn tail waits for its \n
+        needle = f'"{event}"' if event else None
+        text = whole.decode("utf-8", errors="replace")
+        for line in _jsonl_rows.lines(_io.StringIO(text)):
+            if needle is not None and needle not in line:
+                continue
+            m = _ENTRY_ID.search(line)
+            if m is None:
+                continue
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(row, dict) and row.get("entry_id") is not None:
+                ix["rows"][str(row["entry_id"])] = row
+        ix["size"] += len(whole)
+        ix["head"] = head
+    return ix
+
+
+def ledger_resolver(root: str):
+    """`resolve(store, ids, event=None)` for the gate: the rows of `store`
+    (a path relative to `root`, never outside it) whose ``entry_id`` is in
+    `ids`, or None when any id is absent or the store cannot be read. When
+    the receipt names the reproducing rows' `event`, only lines carrying
+    that literal are indexed (744 of 112,084 for the fabric's
+    FOCUS_DECISION rows); either way the index is kept across emits and
+    only appended bytes are read (`_RESOLVE_INDEX`)."""
+    base = os.path.realpath(root)
+
+    def resolve(store, ids, event=None):
+        rel = str(store).replace("\\", "/")
+        if os.path.isabs(rel) or ".." in rel.split("/"):
+            return None
+        path = os.path.realpath(os.path.join(base, rel))
+        if not path.startswith(base + os.sep):
+            return None
+        ix = _index_for(path, str(event) if event else None)
+        if ix is None:
+            return None
+        want = sorted({str(i) for i in ids})
+        if any(i not in ix["rows"] for i in want):
+            return None
+        return [ix["rows"][i] for i in want]
+
+    return resolve
+
+
 def _learned(root: str = None) -> list:
-    """Candidates are lesson receipts from the MX-07 phase-A chain
-    (G-03A): only REAL lessons with a named response_route were chained,
-    so every candidate carries evidence (the lesson's cause), a named
-    downstream effect (its response_route) and a receipt id. The gate
-    still stands between them and the emit — this function offers, the
-    gate decides."""
+    """Candidates are CHANGE receipts on the MX-07 chain (CL-381, ruled in
+    addendum 886, option a): each names the component, the parameter or
+    label, its old and new values, the evidence (window, n, source), the
+    downstream effect and the ledger rows that reproduce it, all written by
+    `scripts/receipt_events.py` at the event. Lesson receipts stay on the
+    chain as evidence and are NOT offered: a lesson is an observation, and
+    the 39 published before CL-381 each said "Not a retirement". The gate
+    stands between the candidates and the emit, and reads the ledger to
+    reproduce each one. This function offers, the gate decides."""
     if root is None:
         return learned_gate([])
     path = receipts.chain_path(root)
     if not os.path.exists(path):
         return None      # store ABSENT -> key omitted (fixture + [SIM]);
                          # [] is reserved for a chain that EXISTS and
-                         # holds no qualifying lesson — the chaos drill
+                         # holds no qualifying change — the chaos drill
                          # holds the two apart (2026-09-16)
     if receipts.verify(path)["posture"] != receipts.VALID:
         return learned_gate([])
     rows, _ = receipts._read_rows(path)
     cands = []
     for r in rows:
-        if r.get("kind") != "lesson":
+        if r.get("kind") != "change":
             continue
-        ev = r.get("event", {})
+        ev = r.get("event") or {}
+        if not isinstance(ev, dict):
+            continue
         cands.append({"t": r.get("t"),
-                      "crew": "tester",
-                      "who": str(ev.get("source", "?")),
-                      "what": f"{ev.get('strategy_id', '?')}: "
-                              f"{ev.get('cause', '?')}",
-                      "ev": f"lesson {ev.get('lesson_id')} "
-                            "(data/forward/lessons.jsonl)",
-                      "eff": str(ev.get("response_route", "")),
-                      "rcp": receipts.receipt_id(r) + " (unsigned)"})
-    return learned_gate(cands)
+                      "crew": str(ev.get("crew", "")),
+                      "who": str(ev.get("component", "")),
+                      "param": ev.get("param"),
+                      "old": ev.get("old"), "new": ev.get("new"),
+                      "what": str(ev.get("what", "")),
+                      "window": ev.get("window"), "n": ev.get("n"),
+                      "source": ev.get("source"),
+                      "ev": (f"window {ev.get('window')}, n={ev.get('n')}, "
+                             f"source {ev.get('source')}"),
+                      "eff": str(ev.get("effect", "")),
+                      "rcp": receipts.receipt_id(r) + " (unsigned)",
+                      "reproduce": ev.get("reproduce")})
+    return learned_gate(cands, resolve=ledger_resolver(root))
 
 
 def _test_import_index(root: str) -> set:

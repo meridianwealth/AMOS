@@ -17,6 +17,17 @@ What gets a receipt, and why exactly these:
   - drills (data/health/adversarial_runs.jsonl), keyed run_id — G-05's
     drill files a receipt before its result counts (law: receipts
     precede consequences).
+  - changes (data/prospecting/fabric_ledger.jsonl), keyed change_id —
+    CR-007's learned ledger publishes only a CHANGE (CL-381, ruled in
+    addendum 886, option a): a named component changed a parameter or a
+    label, with its old and new values. The one producer whose record
+    carries both is the focus allocator's focus SET: when one tick's
+    FOCUS_DECISION patches differ from the previous tick's, that is a
+    change, its old value read from the previous tick's rows HERE, at
+    the event, never inferred at read time. A SHADOW_PROMOTION is not
+    one: measured on the live ledger, 0 of 23 promotions entered the
+    next tick's focus, so a promotion changed nothing
+    (research/R-F110-learned-gate-cr007.md).
 
 Timestamps are threaded from each event's own record — this script
 never reads the wall clock (estate determinism rule).
@@ -55,6 +66,101 @@ def _fill_day(f):
                              time.localtime(float(f.get("executed_at"))))
     except (TypeError, ValueError):
         return str(f.get("captured_on", "?"))
+
+
+#: The fabric ledger, relative to the root; the change receipt names it so
+#: the learned gate can reproduce the change from it.
+FABRIC_LEDGER = "data/prospecting/fabric_ledger.jsonl"
+FOCUS_COMPONENT = "prospecting.focus_allocator"
+FOCUS_EFFECT = ("the focus set is where the next-level looks go "
+                "(scripts/run_prospecting.py focus ranks, each look "
+                "authorised by the budget governor)")
+
+
+def _fabric_rows(path):
+    """FOCUS_DECISION and INDEX_VALUE rows only: the ledger is large, so a
+    line is parsed only when it names one of the two events."""
+    out = []
+    try:
+        with open(path, encoding="utf-8") as fh:
+            for line in _jsonl_rows.lines(fh):
+                if ('"FOCUS_DECISION"' not in line
+                        and '"INDEX_VALUE"' not in line):
+                    continue
+                try:
+                    row = json.loads(line)
+                except ValueError:
+                    continue
+                if isinstance(row, dict):
+                    out.append(row)
+    except OSError:
+        return []
+    return out
+
+
+def _tick_of(entry_id, marker):
+    """The allocator's tick id: entry ids are f"{tick}-focus-{patch}" and
+    f"{tick}-idx-{patch}" (`focus_allocator.allocate_attention`)."""
+    eid = str(entry_id or "")
+    return eid.split(marker, 1)[0] if marker in eid else None
+
+
+def focus_set_changes(rows) -> list:
+    """One CR-007 change event per allocator TICK whose focus set differs
+    from the previous tick's. A tick is the prefix of the FOCUS_DECISION
+    entry ids, never the date: five dates on the live ledger hold several
+    ticks (up to eleven) with different sets, and a date's union is a set
+    no tick ever had. Ticks are ordered by first appearance in the
+    append-only ledger. The old value is the previous tick's set, the new
+    value this tick's, and the reproducing rows are both ticks'
+    FOCUS_DECISION entry ids. The evidence is this tick's INDEX_VALUE rows
+    (the index the focus is the top-k of), its window the two ticks' dates.
+    A first tick has no old value and so is no change; an unchanged set is
+    no change."""
+    focus, day_of, index_n, order = {}, {}, {}, []
+    for r in rows:
+        day = str(r.get("occurred_at") or "")[:10]
+        if not day:
+            continue
+        if r.get("event") == "FOCUS_DECISION" and r.get("patch_id"):
+            tick = _tick_of(r.get("entry_id"), "-focus-")
+            if tick is None:
+                continue
+            if tick not in focus:
+                focus[tick] = {}
+                day_of[tick] = day
+                order.append(tick)
+            focus[tick][str(r["patch_id"])] = str(r.get("entry_id"))
+        elif r.get("event") == "INDEX_VALUE":
+            tick = _tick_of(r.get("entry_id"), "-idx-")
+            if tick is not None:
+                index_n[tick] = index_n.get(tick, 0) + 1
+    out = []
+    for prev, tick in zip(order, order[1:]):
+        old, new = sorted(focus[prev]), sorted(focus[tick])
+        if old == new:
+            continue
+        gone = [p for p in old if p not in focus[tick]]
+        came = [p for p in new if p not in focus[prev]]
+        out.append({
+            "change_id": f"focus:{tick}",
+            "day": day_of[tick],
+            "crew": "prospecting",
+            "component": FOCUS_COMPONENT,
+            "param": "focus set",
+            "old": old, "new": new,
+            "what": f"focus set (tick {tick}): " + " ".join(
+                [f"-{p}" for p in gone] + [f"+{p}" for p in came]),
+            "window": f"{day_of[prev]}..{day_of[tick]} (ticks {prev}..{tick})",
+            "n": index_n.get(tick, 0),
+            "source": f"{FABRIC_LEDGER} (INDEX_VALUE rows of tick {tick})",
+            "effect": FOCUS_EFFECT,
+            "reproduce": {"store": FABRIC_LEDGER, "field": "patch_id",
+                          "event": "FOCUS_DECISION",
+                          "old_ids": sorted(focus[prev].values()),
+                          "new_ids": sorted(focus[tick].values())},
+        })
+    return out
 
 
 def run(root: str) -> dict:
@@ -112,6 +218,14 @@ def _run(root: str) -> dict:
                        "mode": d.get("mode"),
                        "outcome": d.get("outcome")})
             chained += new
+
+    for c in focus_set_changes(_fabric_rows(os.path.join(root, FABRIC_LEDGER))):
+        if c["n"] < 1:
+            continue          # no index evidence that tick: not citable (CR-007)
+        _row, new = receipts.append_once(
+            path, t=c["day"], kind="change",
+            key="change_id", event=c)
+        chained += new
 
     final = receipts.verify(path)
     return {"chained": chained, "posture": final["posture"],

@@ -1137,6 +1137,11 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # F110 learned gate (2026-11-12, A4, CL-381): the gate's planted fabric ledger
+    'scripts/mc_cl381_learned_gate.py': {
+        'p.write_text(text, encoding="utf-8")':
+            "the gate's planted fabric ledger, under each world's own tempfile.mkdtemp root that run_world removes in its finally; never a live store, never under artifacts/ (the record goes through write_record)",
+    },
     # F149 RP-BUILD-1 (2026-11-12, A1, CL-616): the replay puts the fix's hidden tests into its own export
     'scripts/run_build_replay.py': {
         '(before / t).write_text(body, encoding="utf-8")':

@@ -92,22 +92,41 @@ def test_invariant_3_truncation_is_not_silently_valid(tmp_path):
 
 
 def test_invariant_4_receipts_precede_consequences(tmp_path, monkeypatch):
-    """A learned candidate without a chain receipt never emits: the gate
-    refuses a blank rcp, and _learned only offers rows read FROM the
-    chain — there is no other entrance."""
+    """A learned candidate without a chain receipt never emits: _learned
+    only offers rows read FROM the chain, and only CHANGE rows (CL-381,
+    ruled in addendum 886: this pin changes in the same act as the gate).
+    A lesson receipt is evidence on the chain, not a learning event."""
     from adaptive_apex.reporting import l_emitter
     root = str(tmp_path)
     # ABSENT chain -> None (key omitted, [SIM]); [] is reserved for a
-    # chain that exists with no qualifying lesson (chaos-drill ruling).
+    # chain that exists with no qualifying change (chaos-drill ruling).
     assert l_emitter._learned(root) is None
     path = receipts.chain_path(root)
     receipts.append(path, t="2026-09-16", kind="fill",
                     event={"fill_id": "F0"})
-    assert l_emitter._learned(root) == []      # exists, no lessons
+    assert l_emitter._learned(root) == []      # exists, no changes
     receipts.append(path, t="2026-09-16", kind="lesson",
                     event={"lesson_id": "L1", "source": "s",
                            "strategy_id": "X", "cause": "c",
                            "response_route": "retire"})
+    assert l_emitter._learned(root) == []      # a lesson is not a change
+    led = os.path.join(root, "data", "prospecting", "fabric_ledger.jsonl")
+    os.makedirs(os.path.dirname(led), exist_ok=True)
+    with open(led, "w", encoding="utf-8") as fh:
+        for eid, day, p in (("d1-A", "2026-09-15", "A"),
+                            ("d2-B", "2026-09-16", "B")):
+            fh.write(json.dumps({"entry_id": eid, "event": "FOCUS_DECISION",
+                                 "occurred_at": day, "patch_id": p}) + "\n")
+    receipts.append(path, t="2026-09-16", kind="change",
+                    event={"change_id": "focus:2026-09-16", "crew": "p",
+                           "component": "c", "param": "focus set",
+                           "old": ["A"], "new": ["B"], "what": "-A +B",
+                           "window": "2026-09-15..2026-09-16", "n": 2,
+                           "source": "fabric ledger", "effect": "looks",
+                           "reproduce": {
+                               "store": "data/prospecting/fabric_ledger.jsonl",
+                               "field": "patch_id", "old_ids": ["d1-A"],
+                               "new_ids": ["d2-B"]}})
     out = l_emitter._learned(root)
     assert len(out) == 1 and out[0]["rcp"].startswith("rcp:")
 

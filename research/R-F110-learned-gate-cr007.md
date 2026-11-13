@@ -163,3 +163,191 @@ question reads the `learned` key. Under the tier rule as amended in bc799c87
 (a priority, not a block), F110 then builds at once from section 6. The
 re-tier edits `CLUSTERS`, so claim it first. At this note's writing A3 held
 it for F96, and amos-assistant was carrying CL-681's cluster line.
+
+## 7. The build (session A4, 2026-11-12, after the re-tier at 11dfc151)
+
+### 7.1 Route — the premise section 2 got wrong
+
+**Claim (corrected):** section 2 read the fabric's SHADOW_PROMOTION rows as a
+recorded change that "qualifies as it stands". **That is false.** R4 step 4
+(who CONSUMES the value) was skipped. The allocator returns `promoted`, and
+`scripts/run_prospecting.py` only prints it: *"shadow promotion:
+{result.promoted} displaced {result.displaced}"*. The next tick's focus is
+top-k by the index again (`adaptive_apex/prospecting/focus_allocator.py`,
+*"Selects top-k as FOCUS"*). Step 5, the store: of the 23 promotions with a
+later tick, **0** have the promoted patch in the next tick's FOCUS_DECISION set,
+and **17** still have the displaced patch there. A promotion changes no
+parameter or label, so under CR-007 it is not a learning event. Section 2
+repeated the error it found in B2: it read a producer's own word ("promotion")
+instead of what the store records happening.
+
+**What does change:** the focus SET, the allocator's label on each patch (in or
+out of focus). It is the derived producer section 2 named.
+
+### 7.2 Differential
+
+- **(A, chosen) the gate is the gap.** It checks keys, not CR-007's conditions,
+  and `_learned` offers lessons. Evidence: 39 lessons published, every one
+  "Not a retirement on this reading".
+- **(B, rejected) the producer is the gap.** The ruling also orders a
+  change-row producer, but with a correct gate and no producer the ledger
+  would be `[]`, which CR-018 calls honest. The producer is the ruling's
+  design, not a second fault.
+- **(C, found during the build) a tick is not a date.** Five live dates hold
+  several allocator ticks (up to eleven) with different sets. Grouped by date,
+  a change reads as a union no tick ever had. The producer groups by tick
+  (the entry-id prefix), ordered by first appearance.
+
+### 7.3 Gap (R3)
+
+**Missing:** a mechanism that tests CR-007's five conditions, plus a producer
+of receipted change rows. **Today:** any five non-empty strings pass, and
+lesson observations are the only candidates.
+
+**What the mechanism does that the check does not require:** the gate
+RECOMPUTES each change from the ledger at emit time. It resolves the named
+rows and requires their values to BE the recorded old and new values. A
+receipt whose rows are gone, or that records a value the rows do not
+reproduce, stops publishing. The two pins would pass with a reproduction
+that trusts the receipt.
+
+### 7.4 Classification
+
+Not money, a venue order, the universe or compliance. No §51 or §46.3
+amendment. No append-only rewrite: the chain is only appended, and lesson
+receipts stay. No external send. **No new number in a decision path:** the
+learned key is a projection that decides nothing. The two pin changes are
+ruled (addendum 886: *"the gate and its two pins change together as one ruled
+act"*).
+
+### 7.5 Pre-mortem
+
+"It failed in a month": (i) the allocator's tick ids change form and the
+`-focus-` prefix split breaks, so the producer goes silent. That is visible as
+an empty ledger, never a false entry, because the gate fails closed. (ii) The
+fabric ledger is rewritten in place at the same size or larger with an
+unchanged head, and the resolver's index keeps a deleted row. That is the
+stated limit of `_RESOLVE_INDEX`, and the append-only and store-floor monitors
+own it. (iii) Someone adds a producer that writes `old` as a derived guess at
+read time. The gate cannot tell, which is why the producer writes `old` at the
+event and the gate reproduces it from rows.
+
+### 7.6 Measured on our stores (a copy of the live tree, 2026-11-12)
+
+The live chain and fabric ledger were copied to the scratchpad. The copy is not
+the live tree, so the chain's anchor is untouched (`receipts.anchor_dir` reads
+None).
+
+| | before (five-key gate) | after |
+|---|---|---|
+| published | 39 (all decay-monitor lessons) | **19** focus-set changes over 13 dates |
+| change receipts chained | 0 | 19 in 0.3 s; a second run chains 0 |
+| refused by the gate among the 19 | — | 0 (every one reproduced) |
+| emit cost | — | 3.6 s with a full regex scan; **0.18 s cold, 0.01 s warm** with the per-event append-only index |
+
+`render_l` runs from three loops (executor, tester, watcher), so the first
+form's 3.6 s on every emit was not acceptable. That is why the index was built.
+
+### 7.7 Simulation (pre-registered in the gate's docstring before its first run)
+
+`scripts/mc_cl381_learned_gate.py`: random fabric ledgers through the real
+producer, chain and gate. Truth comes from the generator, never from the code.
+GREEN on 3 fixed seeds × 40 worlds and fresh seed 5113 (I1–I7). Across the 160
+worlds: forgeries 52, shrinks 23, torn tails 34, multi-tick dates 142,
+no-index ticks 99, promotions 155, lessons 147. True changes equal published
+changes on every seed (363, 375, 390). Plants, each RED: `--plant-head` (I3),
+`--plant-by-date` (I1/I2), `--plant-no-reproduce` (I4), `--plant-stale-cache`
+(I2). Missed scenarios the research covered: none. Section 2's other producers
+(allocator plan, judge fade, convention re-validation) record no old value,
+and the ruling's own clause excludes them.
+
+### 7.8 Break test (step 14)
+
+Reused holdout, hindsight labels, small N per cell, uncounted trials, cost
+differences: n/a, because no statistic is fitted or selected. **A settled
+ruling it re-opens:** none. Option (a) is built as ruled, and the narrowing to
+one producer comes from the ruling's own clause, *"a producer that cannot name
+its old value cannot qualify"*. **An existing module it duplicates:**
+`adaptive_apex/reporting/failure_learning.py` keeps its wider `learned` status
+word. It is not merged (addendum 886: *"name, not merge"*), and its fabric
+line's reading of promotions as learning is CL-687's business. The
+health estate's H32.fabric.improving counts promotions as the index losing,
+which stays true.
+
+**Agreement:** the code, the vault and the stores agree on the gate. The stores
+disagreed with this note's own section 2 on promotions, and the stores govern.
+
+### 7.9 LEFTOVERS
+
+- The shadow promotion is never applied: logged through the door as
+  `FAULT CL-687` (cluster F170-SHADOW-PROMOTION-NOT-APPLIED, K07, held by
+  amos-assistant), vault 91f1349c.
+
+### 7.10 Suite (closure set, measured 2026-11-12 to 13)
+
+Selector test-select-4 over the seven changed paths (258 files for the three
+code paths), plus the census files that read `scripts/`: 321 files. Run on
+exports of base 55ba4ebc, which carry no `.git` and no live stores.
+
+- before: 5,682 collected, 5,548 passed, 28 skipped, 106 failed;
+- after: 5,698 collected, 5,564 passed, 28 skipped, 106 failed.
+
+The 106 failures are the same node ids on both sides (compared by name), so
+none is new and none is fixed. The 16 extra tests are
+`tests/test_cl381_learned_gate.py`. Found by the first run: the in-place writer
+census named the new gate's temporary-ledger write, now declared in
+`gate_report.NON_RECORD_SITES`.
+
+## 8. Research (drill step 8), added 2026-11-13 before landing
+
+Read from the primary texts; each quote was extracted from the paper or slides
+themselves on 2026-11-13.
+
+| Grade | Source | What it says | What it does to the build |
+|---|---|---|---|
+| A | Haeberlen, Kouznetsov and Druschel, "PeerReview: Practical Accountability for Distributed Systems", SOSP 2007 | *"it verifies the nodes' behaviors by replaying their logs using the system's existing reference implementation"*; it *"only requires that a correct node's actions are deterministic"* | The gate's fifth condition is this: the recorded change is re-derived from the ledger rows, not trusted from the receipt. The producer is deterministic (no clock, ticks ordered by the append-only ledger). |
+| A | Crosby and Wallach, "Efficient Data Structures for Tamper-Evident Logging", USENIX Security 2009 (the authors' talk slides) | *"Solution: Audit the logger. Only way to detect tampering"*; *"Auditing cannot be avoided"*; *"Every commitment must have a non-zero probability of being audited"*; of a hash chain, *"Auditing is linear time"* | A hash-chained receipt proves the receipt was not altered. It does not prove the receipt was true. So the check runs on every emit, for every change. Their cost point is why the first form (a full scan, 3.6 s) was replaced by an index over appended bytes. |
+| B | Julian May, "Counterexamples regarding consistency in event-sourced solutions (Part 1)", Kurrent blog, 2021. Kurrent sells KurrentDB, an event store | *"If used inside an event-handle of a state-projection, rehydration becomes indeterministic."* | **The source that argues the other way.** See below. |
+
+**The other way, taken seriously.** May's point applies to this build: `_learned`
+is a projection of the chain, and it now reads a second store (the fabric
+ledger) while projecting. So the `learned` key is no longer a function of the
+chain alone. Two emits over the same chain can differ if the ledger changed
+between them. That is a real cost. It is accepted because CR-007's fifth
+condition is written in the present tense, *"the change is reproducible from the
+ledger"*, and a receipt that outlives its evidence is exactly what CR-018 calls
+dishonest. It is bounded two ways. The old and new values are stored on the
+receipt at the event, which is the fix the event-sourcing literature itself
+recommends, so the ledger read can only CONFIRM or refuse and can never invent a
+value. And the direction of any difference is one-way: a lost row removes an
+entry and can never add one (I2, I4 and the shrink worlds of the gate).
+
+**Scenarios the research covers, checked against the gate.** Forking the log
+(Crosby and Wallach: roll back and add different events) is the forged-receipt
+and shrink worlds. Auditing every commitment is the every-emit check.
+Determinism (PeerReview) is I5 and I7. None is missed.
+
+## 9. Reconciliation (drill step 9)
+
+- **Code (what runs):** a five-key check, with lessons as the only candidates.
+- **Vault (what was ruled):** CR-007's five conditions, signed, and addendum
+  886's option (a): enforce the text and feed the change events in as receipted
+  change rows, with *"a producer that cannot name its old value cannot
+  qualify"*.
+- **Research (what is known):** a claim on a log is verified by re-deriving it
+  (A, A), and a projection that reads outside its log pays in determinism (B).
+
+**Where they disagree, and why.** Code against vault: an unbuilt intent. The
+gate was wired before any receipt existed, and it checked what it could.
+Vault against the stores: an overturned assumption inside the ruling's own
+break test, which named three producers from `failure_learning`'s status word.
+The stores show none of the three records an applied change, and a fourth
+(the focus set) does. The ruling's qualifying clause already decides this, so
+nothing is re-opened. Research against the build: the B source's cost is real
+and is stated above with its bound.
+
+**Agreement:** all three legs (the A sources, the measurement on the copied
+live stores in 7.6, and the simulation in 7.7) agree that a published change
+must be re-derived from the ledger and that 19 changes, not 39 lessons, is
+what the record supports. **They disagree** on purity of the projection (the B
+source), which is accepted with its one-way bound.
