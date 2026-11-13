@@ -83,6 +83,9 @@ DECLARED: Dict[str, str] = {
         "closes a lesson when the registry row it said was missing exists (evidence of a write, not of an edge)",
     "scripts/measure_cl279_before_after.py":
         "CL-279's one-off before/after record, written 2026-10-16; not a standing loop",
+    "scripts/measure_cl686_vintage_residue.py":
+        "F169 / CL-686's read-only research measurement (2026-11-13): counts cache-vintage anchors "
+        "per registry leg, prints one JSON document, writes nothing; not a standing loop",
     "scripts/replay_decisions.py":
         "the release gate's decision replay: compares two code versions on the same rows; sizes nothing",
 }
