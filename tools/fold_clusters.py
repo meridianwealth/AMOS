@@ -1499,7 +1499,7 @@ CLUSTERS = (
     Cluster(
         key="F114-STATED-GAPS-SHAPE",
         mechanism="a schedule's stated gaps declared as one string are split into characters by the estimate's tuple()",
-        rows=("399",),
+        rows=("399", "688"),
         founded_on=("399",),
         files=("adaptive_apex/execution/cost_registry.py", "tests/test_cost_registry_isus_measured.py"),
         tier=3,

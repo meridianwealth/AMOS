@@ -348,6 +348,12 @@ class ParameterSet:
                 f"{self.window_depth_bars} is below R-EST-5's floor of 250 "
                 "bars (Basel/FRTB-anchored), before taking the longest "
                 "indicator warm-up into account.")
+        # F114 / CL-688: a gap is a sentence, and one string is not a tuple of
+        # them — `adaptive_apex/contracts/declared_gaps.py`.
+        from adaptive_apex.contracts.declared_gaps import shape_refusal
+        why = shape_refusal(self, ("stated_gaps",))
+        if why:
+            raise ParameterSetMalformed(f"{self.instance_id}: {why}")
 
     @property
     def full_id(self) -> str:

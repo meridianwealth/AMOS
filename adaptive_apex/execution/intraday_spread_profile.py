@@ -189,6 +189,16 @@ class IntradaySpreadProfile:
     non_pricing_reasons: tuple = ()
     stated_gaps: tuple = ()
 
+    def __post_init__(self):
+        """F114 / CL-688: both declarations are tuples of sentences; a reason
+        written as one string would print one line per character in
+        `summary()` — `adaptive_apex/contracts/declared_gaps.py`."""
+        from adaptive_apex.contracts.declared_gaps import shape_refusal
+        fields = ("non_pricing_reasons", "stated_gaps")
+        why = shape_refusal(self, fields, fields)
+        if why:
+            raise IntradayProfileMisuse(f"{self.instrument_id}: {why}")
+
     @property
     def pricing_eligible(self) -> bool:
         return not self.non_pricing_reasons

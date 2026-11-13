@@ -189,6 +189,24 @@ class RegistryCostEstimate:
 
 # ------------------------------------------------------------------ schedules
 
+#: `F114` / `CL-399`: every `CostSchedule` field annotated `tuple`. Each is read
+#: by `tuple(...)` or `+` somewhere downstream, so a `str` in any of them is
+#: split into characters there; pinned to the class's own annotations by
+#: `tests/test_cost_schedule_gap_shape.py`.
+SCHEDULE_TUPLE_FIELDS = ("stated_gaps", "unmeasured_uncertainty",
+                         "impact_profile", "corrects")
+
+
+def schedule_shape_refusal(s) -> Optional[str]:
+    """Why `s`'s declarations are the wrong SHAPE, or None: every tuple-typed
+    field a tuple, every stated gap a sentence. The rule is
+    `adaptive_apex/contracts/declared_gaps.py`'s, shared with the parameter
+    store and the intraday spread profile (CL-688); this name is what
+    `CostSchedule.__post_init__` calls, so one plant can replace it."""
+    from adaptive_apex.contracts.declared_gaps import shape_refusal
+    return shape_refusal(s, SCHEDULE_TUPLE_FIELDS)
+
+
 @dataclass
 class CostSchedule:
     """One fee arrangement, valid over a date range, known from a date.
@@ -397,6 +415,18 @@ class CostSchedule:
     #: Left at 0.0 it changes nothing: every schedule that does not set it is
     #: byte-identical in behaviour.
     sell_transaction_tax_bps: float = 0.0
+
+    def __post_init__(self):
+        """`F114` / `CL-399` (2026-11-12): refuse a declaration's SHAPE at the
+        one place every schedule passes through — construction, which
+        `dataclasses.replace` also runs. The annotation `tuple` checks nothing
+        (PEP 557: *"none of the Data Class machinery examines the type
+        specified in the annotation"*), and ISUS@3's gaps were one string, so
+        every reader's `tuple()` made 1,025 characters of them. Read
+        `research/R-CL399-stated-gaps-shape.md`."""
+        why = schedule_shape_refusal(self)
+        if why:
+            raise CostRegistryMisuse(f"{self.instrument_id}@{self.version}: {why}")
 
     @property
     def needs_share_price(self) -> bool:
@@ -1755,22 +1785,32 @@ ISUS_MEASURED_BPS = 5.285
 #: below the crossover, which is GBP 1,892 at 5.285 bps.
 ISUS_MEASURED_MIN = 1.00
 
+#: `F114` / `CL-399` (2026-11-12): six sentences, one per declaration. Until
+#: then this was ONE string — adjacent literals in parentheses with no trailing
+#: comma — and every `tuple()` over it gave 1,025 characters, which T2's dial
+#: persisted for BH-ISUS-001. Joined by a space, these reproduce that string
+#: byte for byte (pinned by digest in `tests/test_cost_schedule_gap_shape.py`).
 _ISUS_MEASURED_STATED_GAPS = (
     "commission is MEASURED at grade A — IBKR's own what-if arithmetic on "
     "this account at eight sizes, BUY side. It is NOT a published rate. "
-    "FOUR gaps, each stated rather than priced: (1) the SELL side is "
+    "FOUR gaps, each stated rather than priced:",
+    "(1) the SELL side is "
     "UNMEASURED — every sell preview returned an em-dash because no position "
     "is held, so a sell is a short; 5.285 bps is buy-side only and is not "
-    "mirrored. (2) The venue returns a RANGE and a schedule carries one "
+    "mirrored.",
+    "(2) The venue returns a RANGE and a schedule carries one "
     "number: 5.285 is the LOWER bound's fit and a constant 0.06 GBP band "
-    "sits above it, unmodelled. (3) The floor is GBP 1.00 and is carried in "
+    "sits above it, unmodelled.",
+    "(3) The floor is GBP 1.00 and is carried in "
     "USD at 1.30, v2's own convention, so it is exact only at GBPUSD 1.30 — "
-    "inherited, not introduced. (4) Nothing above GBP 4,486 is measured: "
+    "inherited, not introduced.",
+    "(4) Nothing above GBP 4,486 is measured: "
     "qty 59 was refused for CASH ('Available settled cash converted to "
     "base: 4987.67 GBP'), never for size, so no cap was observed and none "
-    "is modelled. spread_bps 20 remains the UNVERIFIED placeholder it has "
+    "is modelled.",
+    "spread_bps 20 remains the UNVERIFIED placeholder it has "
     "always been — bid and ask both read null, so no spread is obtainable "
-    "from IBKR on this account (X23's ruling); EODHD is its only route."
+    "from IBKR on this account (X23's ruling); EODHD is its only route.",
 )
 
 

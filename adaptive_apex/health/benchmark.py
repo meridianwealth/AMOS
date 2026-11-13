@@ -1829,6 +1829,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-686": "K05",
     # a shadow promotion is recorded and nothing applies it
     "CL-687": "K07",
+    # CL-399's shape fault, on the parameter store and the intraday spread
+    # profile
+    "CL-688": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
