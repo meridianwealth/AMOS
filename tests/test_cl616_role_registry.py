@@ -344,3 +344,41 @@ def test_the_ruled_bar_is_060_and_no_measured_model_clears_it():
             AR.assign("blind_reader", m)
 
 
+
+
+# CL-690: the gate re-grades every record under the replay folder with the commit's OWN grader, and a close
+# runs a pinned commit's gate over live records newer than it. A record of a replay that commit's registry
+# does not know reads UNGRADED; a replay it DOES know but cannot grade is still a FAIL.
+def _gate_with(monkeypatch, tmp_path, records):
+    import importlib.util
+    import json as _json
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    spec = importlib.util.spec_from_file_location("mc_cl616_gate_for_test",
+                                                  os.path.join(root, "scripts", "mc_cl616_role_registry.py"))
+    gate = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gate)
+    for name, rec in records.items():
+        (tmp_path / name).write_text(_json.dumps(rec), encoding="utf-8")
+    monkeypatch.setattr(gate, "REPLAY_DIR", str(tmp_path))
+    monkeypatch.setattr(gate.AR, "QUALIFICATIONS", ())
+    return gate
+
+
+def _rec(replay_id, role="reviewer_at_submit"):
+    return {"agent_role": role, "replay_id": replay_id, "model_ids": ["claude-haiku-5-5"],
+            "cases": [{"case": "x", "reply": "nothing", "passed": False}]}
+
+
+def test_plant_cl690_a_record_of_a_replay_newer_than_this_commit_does_not_fail_the_gate(monkeypatch, tmp_path, capsys):
+    gate = _gate_with(monkeypatch, tmp_path, {"2026-12-01_future.json": _rec("RP-FUTURE-9")})
+    assert gate.main() == 0
+    out = capsys.readouterr().out
+    assert "UNGRADED" in out and "RP-FUTURE-9" in out
+
+
+def test_twin_cl690_a_replay_this_commit_registers_but_cannot_grade_still_fails(monkeypatch, tmp_path, capsys):
+    gate = _gate_with(monkeypatch, tmp_path, {"2026-12-01_known.json": _rec("RP-FUTURE-9")})
+    planted = AR.Replay("RP-FUTURE-9", "reviewer_at_submit", "w", ("x",), "p", "e")
+    monkeypatch.setitem(AR.REPLAYS, "RP-FUTURE-9", planted)
+    assert gate.main() == 1
+    assert "no grader" in capsys.readouterr().out

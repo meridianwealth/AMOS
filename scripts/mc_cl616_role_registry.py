@@ -77,8 +77,33 @@ def _refuses(fn) -> bool:
     return False
 
 
+#: CL-690: the (role, replay) pairs this gate can re-grade, each by its own grader below. A record whose replay
+#: this commit's registry does not know is NEWER than this commit's code (a close runs a pinned commit's gate
+#: over the live records) and reads UNGRADED; a replay the registry knows and this table lacks is a FAIL.
+GRADED = frozenset({
+    ("figure_checker", "RP-FIGURE-1"),
+    ("reviewer_at_submit", "RP-REVIEW-1"), ("reviewer_at_submit", "RP-REVIEW-2"),
+    ("reviewer_at_submit", "RP-REVIEW-3"),
+    ("blind_reader", "RP-BLIND-1"), ("blind_reader", "RP-BLIND-2"),
+})
+
+
+def r2_reading(rec: dict):
+    """("HOLDS" | "FAILS" | "UNGRADED", detail) for one stored replay record (CL-690)."""
+    rid, role = rec.get("replay_id"), rec.get("agent_role")
+    stored = [c["passed"] for c in rec["cases"]]
+    if rid not in AR.REPLAYS:
+        return "UNGRADED", (f"replay {rid} is not in this commit's registry: the record is newer than this "
+                            f"code, so this commit's gate does not judge it")
+    if (role, rid) not in GRADED:
+        return "FAILS", f"no grader for {role} on {rid}, a replay this commit registers"
+    return ("HOLDS" if regrade(rec) == stored else "FAILS"), f"stored {stored}"
+
+
 def regrade(rec: dict) -> list:
-    """The per-case grades the SHIPPED grader gives the stored replies."""
+    """The per-case grades the SHIPPED grader gives the stored replies. Only for a pair in GRADED."""
+    if (rec.get("agent_role"), rec.get("replay_id")) not in GRADED:
+        raise ValueError(f"no grader for {rec.get('agent_role')} on {rec.get('replay_id')} (CL-690)")
     sys.path.insert(0, os.path.join(REPO, "scripts"))
     import run_role_replay as RR
     out = []
@@ -176,8 +201,11 @@ def main(argv=None) -> int:
     for path, rec in recs.items():
         if "agent_role" not in rec:            # the drawn-cases record, not a replay
             continue
-        stored = [c["passed"] for c in rec["cases"]]
-        clause(f"R2 {path}", regrade(rec) == stored, f"stored {stored}")
+        word, detail = r2_reading(rec)
+        if word == "UNGRADED":
+            print(f"R2 {path}: UNGRADED — {detail}")
+            continue
+        clause(f"R2 {path}", word == "HOLDS", detail)
 
     print(f"{len(fails)} clause(s) fail" + (": " + ", ".join(fails) if fails else ""))
     return 0 if not fails else 1
