@@ -101456,3 +101456,86 @@ FILES.
 - `MILESTONE_LEDGER.md` (this addendum)
 
 Tests: none run. This is research and records only, and no code on any path was changed.
+
+## Addendum 1218 — F182 CL-717 FIXED: the live disk's free space is watched — the alerts loop samples each volume the estate writes to every 15 min, and a filling disk pages LIVE DISK FILLING with the fall rate, the time to full and the temp folder's estate census (session A5, worktree wt-A5, 2026-11-13)
+
+**The defect claim, routed (R4).** FILE and QUOTE: `adaptive_apex/governance/backup.py:516` `free = shutil.disk_usage(dest_root).free` was the estate's only free-space reader, and it reads the backup's own destination. Step 5 answered: C: fell from 2,994 GB free on 2026-11-03 (CL-537's row) to 655 GB on 2026-11-13 (A3, df), and no alert, health question or receipt named it. The claim SURVIVES. A3's findings came by message and are carried in `research/R-F182-live-disk-watch.md` section 1.
+
+**The gap (R3).** Missing: a record of each volume's free space, and a rule that pages when the volume is filling. What the system does today without it: nothing. A full disk would first be seen as the loops' own failed writes, one store at a time.
+
+**What was built (0070d78b).**
+- **`adaptive_apex/health/disk_watch.py` (new).**
+  - `observe` samples `shutil.disk_usage` for the live root's volume and the temp folder's, deduplicated by drive, at most every 15 min. It writes one row per volume to a new health store (its path is the module's STORE_REL). It is one system call per volume and never walks a tree.
+  - `assess` fits the fall to the 12 h upper envelope of the samples over 24 h. It carries each sample to now along that slope, so the volume's own burst depth is measured. It then tiers:
+    - P1: under 5 % free, or full within 7 days while under 40 %.
+    - P0: under 3 %, or full within 24 h while under 20 %.
+- **`adaptive_apex/alerts/rules.py`.**
+  - `disk_space` reads the assessment and raises LIVE DISK FILLING, keyed on volume and tier.
+  - The page names the temp folder's release-estate census, reusing A3's `estate_copies.census` (names only).
+  - Too few samples, a stale record or an unreadable volume is a diagnostic.
+  - The digest states the disk every day.
+- **`scripts/loop_alerts.py`.** `cycle` samples before the rules read.
+
+**What the mechanism does that the check does not require.**
+- It keeps a dated record, so the daily digest says the fall rate when nothing pages.
+- It resolves by itself when space is freed.
+- It names the volume's roles (live, temp).
+- It names the likeliest cause it can see without a walk.
+- It subtracts the volume's own measured churn, so a disk that its own bursts would fill pages before a burst does it.
+
+**Research, graded** (section 7 of the note).
+- The Prometheus node_exporter mixin, B: open source. Grafana Labs, a maintainer, sells hosted monitoring. Its form is a prediction gated by percent free (40 / 20), and floors of 5 / 3 %, with horizons of 24 h / 4 h.
+- Red Hat Bugzilla 1632762, B (Red Hat sells OpenShift). **It argues the other way:** a fitted line "can still point negative for days" after space is freed. The fix shipped was a percent gate.
+- The floors and gates are taken as the mixin states them. The horizons are ours, because the responder is one person by Telegram, not an on-call rota.
+
+**Measured (derived from data).**
+- C: is 3,999.97 GB, with 901.90 GB free (22.55 %) at 20:20Z. The live root and the temp folder are one volume.
+- The census found 483 inventory, 44 base and 25 replay folders, none owned, in 0.39 s.
+- At November's fall of about 234 GB a day, the 7-day horizon pages under 40 % free, near 2026-11-09. That is four days before a session found it by hand. The mixin's 24 h would page at about 6 %.
+
+**Simulation, every run listed** (note section 10; `scripts/mc_cl717_disk_watch.py`, pre-registered in section 6). The worlds:
+- FILL: a 4,000 GB disk with a leak of 60 to 300 GB a day.
+- STEADY: no leak, with CL-537's measured busy-day churn of 26 to 105 copies of 2.1 to 2.5 GB a day, removed when their run ends.
+- CLEANUP: a FILL world in which the space is freed at the first P1.
+
+The runs:
+- **Run 1, the first build (a raw fit), was RED.** 15 of 30 healthy disks paged on churn, and 4 filling disks got their P0 under 3 h before full. The MECHANISM changed (the envelope and the depth), not the check.
+- **I3 and I4 were each amended once, dated, with the reason in the note.**
+  - I3 now spares only disks that never fall under 5 %. One "healthy" world reached 2 % free, and paging it is right.
+  - I4 now asks resolution only of worlds that raised a P1.
+- **Two plants were retired because they did not fire.**
+  - The 6 h window cannot run against a 12 h minimum span.
+  - No gate: a fit that sees the cleanup turns upward at once. **So the gate is kept for the mixin's form and is NOT shown load-bearing here.**
+- **Final:** GREEN on seeds 20261113, 717 and 182, and on the fresh seed 20261114. The shortest P1 lead is 110 h before free falls under 3 % (I1 asks for 72).
+- **Plants, both RED:** the mixin's horizons on I1 (shortest lead 1 h), and the raw fit on I3 and I2.
+- Record: `artifacts/mc_cl717_disk_watch/gate_seeds_20261113_717_182.json`.
+
+**Plants.** `tests/test_cl717_disk_watch.py`, 16 tests, new.
+- The plant `test_plant_a_disk_falling_like_november_pages_p1` is RED on HEAD 1a2f26db: `ImportError: cannot import name 'disk_watch'`.
+- Its twin `test_twin_the_same_disk_holding_steady_does_not_page` is GREEN.
+- A unit test found a defect before landing: the envelope's lag was being counted as churn. It was fixed by the carried level.
+
+**THE TEST FILES EDITED.** New: `tests/test_cl717_disk_watch.py`, 16 collected. No existing test file was edited.
+
+**Not a fix_loop queue row.** `fix_loop.py take CL-717` refused: "not a live row in the queue (state absent)". The door row was opened by intake, not by the checker. So the drill's diagnose, contract and prove verbs did not run. The note carries their sections.
+
+SUITE.
+- Focused, under the rule of ledger note 20690e1e: 26 files, 602 collected, 601 passed, 1 skipped.
+- The full gate is the close's.
+
+**The fold.** `CL_DISPOSITION` "717" FOLDED_DONE, `FOLDED_CL_IDS` and the ratchet pin land under this addendum as a dated note, on the fold turn amos-assistant queues.
+
+RULINGS: one self-resolved and PROVISIONAL (addendum 718: in force, awaiting presentation), sent to amos-assistant with its recommendation and its break-test.
+- **R-CL717-1:** the disk watch's numbers, all in the alerting path and none in a trading decision path.
+  - P1: under 5 % free, or full within 7 days while under 40 %.
+  - P0: under 3 %, or full within 24 h while under 20 %.
+  - The fit: a 12 h envelope over a 24 h window.
+  - Provenance: the floors and gates are the node_exporter mixin's (primary source cited). The 7 d and 24 h horizons, the envelope and the window were chosen a priori, for a one-person responder, and tested in the simulation.
+  - Recommendation: keep them.
+  - Break-test: note section 11. The mixin's own horizons were the plant, and they gave a 1 h lead.
+
+LEFTOVERS: the watch reads the disk only once the standing alerts loop runs this code, which waits on the release route's next adopt — `LIMIT — the adopt is the release route's act, not this build's`
+
+LEFTOVERS: the percent gate was not shown load-bearing in the simulation, it is kept for the primary source's form — `LIMIT — revisit if a real page lingers after a cleanup`
+
+FILES. `adaptive_apex/health/disk_watch.py` (new: `observe`, `assess`, `envelope`, `describe`, `volumes`, `volume_of`, `read`, `_fit`, the constants), `adaptive_apex/alerts/rules.py` (`disk_space` new, `evaluate`, `digest`, module docstring), `scripts/loop_alerts.py` (`cycle`), `scripts/mc_cl717_disk_watch.py` (new), `tests/test_cl717_disk_watch.py` (new), `research/R-F182-live-disk-watch.md` (new), `artifacts/mc_cl717_disk_watch/gate_seeds_20261113_717_182.json` (new). Build 0070d78b.
