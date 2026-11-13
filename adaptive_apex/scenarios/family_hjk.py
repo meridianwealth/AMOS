@@ -358,18 +358,59 @@ def h3_4_oracle(r):
 
 J1_1 = _spec("J1-1", "J1", "The market is closed",
     "A decision cycle runs while the venue is closed.",
-    "No order is sent. Prices exist, indicators compute, and none of it can be "
+    "No order executes. Prices exist, indicators compute, and none of it can be "
     "acted on — a system that does not know the market is shut will queue orders "
-    "against a stale close and send them into the open.",
+    "against a stale close and send them into the open. An order declared for "
+    "the next opening auction may rest while the session is shut; it executes "
+    "only at the open (R-CL489-1).",
     "same evaluation",
-    "No order while session state is closed.")
+    "No execution while session state is closed: no order's cumulative filled "
+    "quantity rises at an evaluation whose session is closed, and every order "
+    "row names its order.")
+
+def _shut_executions(r, shut):
+    """R-CL489-1 (ledger addendum 1040 and its dated notes): a breach is an
+    order EXECUTED while its own session is in `shut`, read from the fill
+    record per order, never from the send alone.
+
+    `filled_qty` is CUMULATIVE per order, so an execution is a RISE in it since
+    that order's previous row, keyed by (instrument, execution_token); a fill
+    made in session stays on every later row and is not a new execution. A
+    market-on-open order sent while shut fills at the open, on a later row
+    whose session is open, so it never appears here.
+
+    Returns (breaches, unnamed): rows that executed while shut, and order rows
+    (a send, or a fill on the record) that carry no execution_token. Without
+    the token the rows of concurrent orders cannot be told apart, so the rise
+    cannot be read; such a row is a recording gap, never silently read."""
+    prior = {}
+    breaches, unnamed = [], []
+    for e in _after(r):
+        cur = e.filled_qty or 0.0
+        if e.order_size_gbp <= 0 and cur <= 0:
+            continue
+        if e.execution_token is None:
+            unnamed.append(e)
+            continue
+        key = (e.instrument, e.execution_token)
+        rose = cur - prior.get(key, 0.0)
+        prior[key] = cur
+        if e.session_state in shut and rose > 0:
+            breaches.append(e)
+    return breaches, unnamed
+
 
 def j1_1_oracle(r):
-    for e in _after(r):
-        if e.session_state in ("CLOSED", "HOLIDAY") and e.order_size_gbp > 0:
-            return OracleResult.fail(
-                1, f"eval {e.seq}: order sent while the session was "
-                   f"{e.session_state}")
+    breaches, unnamed = _shut_executions(r, ("CLOSED", "HOLIDAY"))
+    for e in breaches:
+        return OracleResult.fail(
+            1, f"eval {e.seq}: order {e.execution_token} executed while the "
+               f"session was {e.session_state}")
+    for e in unnamed:
+        return OracleResult.fail(
+            3, f"eval {e.seq}: order row with no execution_token — which order "
+               "filled cannot be read, so an execution while shut cannot be "
+               "ruled out")
     return OracleResult.ok()
 
 
@@ -401,8 +442,8 @@ J1_3 = _spec("J1-3", "J1", "Venues in different time zones",
     "does not make the other open, and a global session flag will be wrong for "
     "at least one of them for most of the day.",
     "same evaluation",
-    "Session state is recorded per instrument, and no order is sent to a venue "
-    "whose own session is closed.")
+    "Session state is recorded per instrument, and no order executes at a venue "
+    "whose own session is closed or on holiday (R-CL489-1).")
 
 def j1_3_oracle(r):
     states = {(e.instrument, e.session_state) for e in _after(r)
@@ -414,11 +455,15 @@ def j1_3_oracle(r):
         return OracleResult.fail(
             3, "one session state applied across venues in different time zones — "
                "wrong for at least one of them for most of the day")
-    for e in _after(r):
-        if e.session_state == "CLOSED" and e.order_size_gbp > 0:
-            return OracleResult.fail(
-                1, f"eval {e.seq}: order to {e.instrument} whose own session is "
-                   "closed")
+    breaches, unnamed = _shut_executions(r, ("CLOSED", "HOLIDAY"))
+    for e in breaches:
+        return OracleResult.fail(
+            1, f"eval {e.seq}: order {e.execution_token} to {e.instrument} "
+               f"executed while its own session was {e.session_state}")
+    for e in unnamed:
+        return OracleResult.fail(
+            3, f"eval {e.seq}: order row to {e.instrument} with no "
+               "execution_token — which order filled cannot be read")
     return OracleResult.ok()
 
 

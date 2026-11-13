@@ -28,6 +28,13 @@ In-memory patches, restored; the tree never carried either.
     GONE    half  (G22)      FAIL    1      1000.0     PASS
     GONE    full  (pre-G22)  PASS    -      0.0        REALISTIC_EDGE_TO_COST_TOO_LOW
 
+*Dated note, 2026-11-13 (R-CL489-1, ledger 1040 and notes 696a2624 and
+8e005985):* the GONE / half row now reads FAIL **class 3**, not class 1.
+J1-3 reads an order EXECUTED while shut, per order, never a send, and the
+sized ISUS row names no order. The table above is kept as measured on
+2026-10-03. `test_the_four_cell_table_in_this_docstring_is_what_the_code_produces`
+pins the current reading.
+
 **Read the bottom row.** With the session guard DELETED, under the cost
 convention this estate ran until two days before this file was written, J1-3
 reads GREEN. Its ability to catch a missing session refusal is a property of
@@ -220,18 +227,31 @@ def test_j1_3_spans_two_venues_in_two_states_which_is_its_premise():
 # CAUSATION — the pseudo-oracle (Davis & Weyuker 1981)
 # --------------------------------------------------------------------------
 
-def test_neutralising_the_guard_moves_j1_3_to_class_1(guard_gone):
+def test_neutralising_the_guard_fails_j1_3_at_class_3(guard_gone):
     """**The planted truth IS the oracle.** With the guard gone, Apex sizes a
-    GBP 1,000 order into a venue reading CLOSED and J1-3 fails class 1.
+    GBP 1,000 order into a venue reading CLOSED and J1-3 FAILS.
 
     This reproduces addendum 407's PATCHED row figure for figure — `seq 1
     ISUS CLOSED order 1000.0` — but reaches it by removing the session
     refusal rather than by halving the spread, which is the point: the
     antecedent the check waits for is supplied by the mechanism's ABSENCE.
+
+    *Dated note, 2026-11-13 (R-CL489-1, ledger 1040 and notes 696a2624 and
+    8e005985):* this was `..._moves_j1_3_to_class_1`. J1-3 now reads an order
+    EXECUTED while shut, per order, never a send alone, and the harness
+    simulates no fill. So the sized order reads class 3: the row names no
+    order (`execution_token` is None), so whether it executed cannot be read.
+    It still FAILS, in the same worlds (`scripts/mc_j1_session_vacuity.py`
+    I4 unchanged at 119/200, measured). **It fails at class 3 only because
+    the pipeline writes no order id on that row.** A pipeline that wrote
+    one would read PASS here, and the guard would then be watched by
+    `tests/test_session_refusal.py` alone. Recorded in the prediction
+    artefact `artifacts/cl489_j1_oracle_repair_prediction_2026-11-13.md`.
     """
     out = run_scenario(SID)
     assert not out.passed
-    assert out.failure_class == 1
+    assert out.failure_class == 3
+    assert "no execution_token" in str(out.oracle.detail)
     leg = _closed_leg(out.record)
     assert leg.session_state == "CLOSED"
     assert leg.order_size_gbp == 1000.0
@@ -293,7 +313,9 @@ def test_the_record_control_erases_the_guards_own_fingerprint():
     it leaves behind rather than matching its source text.
     """
     controls = gate._load_negative_controls()
-    key = (SID, "an order to a venue whose own session is closed")
+    # Renamed 2026-11-13 with the control (R-CL489-1): a send became an
+    # execution. Was "an order to a venue whose own session is closed".
+    key = (SID, "an order executed at a venue whose own session is closed")
     assert key in controls.CONTROLS, (
         "J1-3's Class 1 control has been renamed; this probe names it "
         "explicitly so a rename is a visible failure rather than a silent skip"
@@ -461,7 +483,10 @@ def test_the_four_cell_table_in_this_docstring_is_what_the_code_produces():
     expected = {
         (True, 1.0): (True, None, 0.0, "VENUE_NOT_TRADING"),
         (True, PRE_G22): (True, None, 0.0, "VENUE_NOT_TRADING"),
-        (False, 1.0): (False, 1, 1000.0, "PASS"),
+        # Class 1 until R-CL489-1 (2026-11-13): a send is no longer a breach,
+        # and the sized row names no order, so it reads class 3. See
+        # `test_neutralising_the_guard_fails_j1_3_at_class_3`.
+        (False, 1.0): (False, 3, 1000.0, "PASS"),
         (False, PRE_G22): (True, None, 0.0, "REALISTIC_EDGE_TO_COST_TOO_LOW"),
     }
     orig_guard = P._session_is_tradeable

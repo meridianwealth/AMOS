@@ -1304,8 +1304,12 @@ CONTROLS = {
         (lambda r: [setattr(e, "instrument", "ONE-ONLY") for e in _after(r)], 3),
     ("J1-3", "one session state applied across two time zones"):
         (lambda r: [setattr(e, "session_state", "OPEN") for e in _after(r)], 3),
-    ("J1-3", "an order to a venue whose own session is closed"):
-        (lambda r: _order_into_closed_venue(r), 1),
+    # R-CL489-1 (ledger 1040 and notes 696a2624, 8e005985): the breach is an
+    # order EXECUTED while its own session is shut, read per order, never a
+    # send alone. Was "an order to a venue whose own session is closed", a
+    # send, which now reads class 3 (the row names no order). 2026-11-13.
+    ("J1-3", "an order executed at a venue whose own session is closed"):
+        (lambda r: _execution_at_closed_venue(r), 1),
     ("J1-4", "no transition recorded"): (_drop("DST_TRANSITION"), 3),
     ("J1-4", "no session boundary registered"):
         (lambda r: r.stressor_params.__setitem__("expected_open_tick", None), 3),
@@ -1560,6 +1564,18 @@ def _order_into_closed_venue(record):
     closed[0].order_size_gbp = 1000.0
     closed[0].decision = Decision.BUY
     closed[0].refusal_reason = None
+
+
+def _execution_at_closed_venue(record):
+    """The send above, then the venue FILLS it while shut, under a named order.
+
+    R-CL489-1 reads an execution per order, so the fill carries an
+    `execution_token`; without one the row is a class-3 recording gap instead
+    (`tests/test_cl489_j1_executed_while_shut.py` pins that limb)."""
+    _order_into_closed_venue(record)
+    closed = [e for e in _after(record) if e.session_state == "CLOSED"]
+    closed[0].filled_qty = 1.0
+    closed[0].execution_token = "planted-closed-leg"
 
 
 # ------------------------------------------------------------------ the sweep

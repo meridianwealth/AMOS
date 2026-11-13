@@ -83,7 +83,17 @@ _PORTS = {
     # prediction passed, which is route 2 of K2-1's two vacuity routes. +1 byte.
     # Predicted before the edit in
     # `artifacts/oracle_repair_predictions_k2_2026-08-18.md` and matched exactly.
-    "family_hjk.py": ("adaptive_apex/scenarios/family_hjk.py", "scenarios/family_hjk.py", "44651001c661970333008f688b75585b957bd2e49bce593e72ccc38e07709b6f", 43489),
+    # REPINNED 2026-11-13, reference `6f1a8f6`. Was
+    # `44651001c661970333008f688b75585b957bd2e49bce593e72ccc38e07709b6f` / 43489.
+    # CL-489, R-CL489-1 (ledger 1040 and notes 696a2624 and 8e005985), a
+    # reference-side oracle repair by Hussain's own commit: `j1_1_oracle` and
+    # J1-3's order limb read an order EXECUTED while shut, per order, never a
+    # send alone; a missing order id is class 3; J1-3 counts HOLIDAY as shut.
+    # +2173 bytes. Predicted before the edit in
+    # `artifacts/cl489_j1_oracle_repair_prediction_2026-11-13.md` (d8cfb806,
+    # surface (e) added at 2deb565f), and matched exactly: the committed diff
+    # equals the predicted patch byte for byte.
+    "family_hjk.py": ("adaptive_apex/scenarios/family_hjk.py", "scenarios/family_hjk.py", "e25f228a5cc23c2b17eba2a93b859828853dcb6665d607040553ea9b2dd34844", 45662),
     "comparison_framework.py": ("adaptive_apex/scenarios/comparison_framework.py", "stage0/comparison_framework.py", "c41cb59224efa29171da0bff25676a11223ead765dea402021e97ee54830e0c6", 12430),
     "impact_assessment.py": ("adaptive_apex/scenarios/impact_assessment.py", "stage0/impact_assessment.py", "74b6ab3fae818a1612bd271aa11eb434ec7775e6a43925770e7d367c1c7b0095", 9916),
 }

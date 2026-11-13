@@ -524,7 +524,15 @@ _DEMOTED = {
         "for was built, and the scenario is STILL unscoreable — because what "
         "it measures is a decision Apex never gets far enough to make. J1-2, "
         "J1-3 and J1-4 are scored; they read the session STATE, which Apex "
-        "now produces."),
+        "now produces. "
+        "*Dated note, 2026-11-13 (CL-489, R-CL489-1, ledger 1040 and notes "
+        "696a2624 and 8e005985):* the oracle quoted above was repaired on the "
+        "reference side. It now fails only when an order EXECUTES while the "
+        "session is shut, read per order (a rise in that order's "
+        "`filled_qty`), and fails at class 3 when an order row names no "
+        "order. A market-on-open order queued while shut is clean. The "
+        "demotion stands on the same ground: no scenario places an order, "
+        "so nothing fills."),
     "A5-3": (
         "The duplicate IS injected through the real pipeline, but "
         "`a5_3_oracle` fails only when a duplicate record produces a SECOND "
@@ -685,13 +693,18 @@ _DEMOTED_EVIDENCE = {
             "if e.reached_stage == Stage.SIZE and e.decision != "
             "Decision.REFUSED:"),
         raised_ref="#52"),
+    # Re-pointed 2026-11-13 (CL-489, R-CL489-1, ledger 1040 and notes
+    # 696a2624 and 8e005985): the oracle now reads an order EXECUTED while
+    # shut, per order, so the field that never fills is `filled_qty`. Was
+    # record_field="order_size_gbp" and the branch
+    # 'if e.session_state in ("CLOSED", "HOLIDAY") and e.order_size_gbp > 0:'.
+    # Still declined on #54: no scenario places an order, so nothing fills.
     "J1-1": DeclineEvidence(
         route=Route.SCENARIO_DEFECT,
         defect_case="a",
-        record_field="order_size_gbp",
+        record_field="filled_qty",
         oracle_branch=(
-            'if e.session_state in ("CLOSED", "HOLIDAY") and '
-            "e.order_size_gbp > 0:"),
+            'breaches, unnamed = _shut_executions(r, ("CLOSED", "HOLIDAY"))'),
         raised_ref="#54"),
     "A5-3": DeclineEvidence(
         route=Route.SCENARIO_DEFECT,
