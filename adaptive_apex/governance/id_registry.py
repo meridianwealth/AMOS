@@ -2547,6 +2547,10 @@ CL_DISPOSITION: dict = {
     # mismatch), the fallback reads the ruled convention version, T1 holds a leg on a T0-pin drift or a moved
     # derivation, consumed aux inputs are recorded (10b4bb36; vault 3074e6b)
     "663": FOLDED_DONE,
+    # F110 (2026-11-13, A4, addendum 1182): CL-381 the learned ledger's gate enforces signed CR-007's five conditions
+    # and re-derives each change from the ledger rows its receipt names; lessons are no longer published and the
+    # focus allocator's focus-set changes are chained as change receipts (4e2606c7; vault fd30564)
+    "381": FOLDED_DONE,
     # F96 (2026-11-12, A3, addendum 1180): CL-483 a cache file's vintage ledger lives beside the FILE, so a temporary
     # cache carries its own ledgers and the subfolder stores stop sharing the loop series' (1a10eaf4; the residue is
     # CL-686); CL-333 the f43 resolver pin skips on its own series files, never the cache folder (1a10eaf4; vault 32b3bd8)
