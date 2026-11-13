@@ -1179,7 +1179,7 @@ CLUSTERS = (
     Cluster(
         key="F80-CAPTURE-HOLE-BACKFILL",
         mechanism="a coverage hole on a bounded-lookback venue (IBKR, 7 days) has no backfill act, so the venue book reads UNMEASURED for every later day",
-        rows=("280",),
+        rows=("280", "712"),
         founded_on=("280",),
         files=("adaptive_apex/connectors/fill_capture.py", "adaptive_apex/connectors/ibkr_state_provider.py"),
         tier=3,

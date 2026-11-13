@@ -1893,6 +1893,9 @@ FAULT_CLASS: Dict[str, str] = {
     # drift reader compares the sampler's median to a registered p90 (CL-287
     # leftover)
     "CL-711": "K05",
+    # CL-280 sibling: venue_book reads epoch/'buy' while the IBKR capture
+    # holds trade_time string and B/S
+    "CL-712": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
