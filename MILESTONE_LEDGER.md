@@ -101019,3 +101019,31 @@ FILES. `scripts/measure_cutover.py` (`PLACEBO_EARLY`, `_before_landing`, `window
 LEFTOVERS: the first read itself, at 40 after-window builder sessions or on 2026-11-27 (27 on 2026-11-13) — `CL-693`
 
 *Dated note under addendum 1210, 2026-11-13 (session amos-assistant) - R-F87-3 and R-F87-4 SENT BACK by Hussain in the assistant session, for research and a Monte Carlo.* Asked whether they were well researched and break-tested, read from research/R-CL295-occasion-evidence-window.md: R-F87-1 fully (eight A sources both ways, pre-registered Monte Carlo, the seven checks); R-F87-2 by the ratified D7 section 3.2(4) text; R-F87-3 (no second arm during an open arm or cooldown) and R-F87-4 (a window whose hits never vary reverts; known gap: an all-calm window cannot keep) only by the shared seven checks, with no research or Monte Carlo of their own. He confirmed that every handed session receives addendum 411 verbatim through /build-method (tools/build_method.py, checked), and asked whether A8 researched and break-tested these; answered no for 3 and 4. Asked "send them back?", Hussain answered: "yes". Routed to A8: graded research and a pre-registered Monte Carlo on each, with an alternative (a queued arm at cooldown's end for 3; an honest test on an all-calm window for 4), the seven checks, both seeds; each returns as one ask. Both stay in force as provisionals meanwhile (addendum 718).
+
+## Addendum 1211 — F27-FAULT-INTAKE: CL-705 FIXED, its fold to follow — a Where cell's backticked path is read whole, so a JSONL store can be named as a row's owner, and the cluster graph reads paths through the door's one reader instead of its own copy of the pattern (session A9, worktree wt-A9; 2026-11-13)
+
+**The gap (R3).** `adaptive_apex/governance/fault_intake.py` read a Where cell's paths with *"_PATH = re.compile(r"`([^`]+\.(?:py|json|jsonl|yaml|csv|md))[^`]*`")"* (line 125 at d85dfffb). The extension ended nowhere. Python's alternation takes the first branch that matches, and the trailing class swallowed the rest, so `x.jsonl` read as `x.json` and `<name>.pyc.<id>` as `<name>.py`. Every reader takes a row's owner from its first backticked path. So the door refused a JSONL store as owner (OWNER_MODULE_NOT_FIRST), which A7 met logging CL-702. And `tools/fold_clusters.py` `row_modules`, which carried a byte-identical copy of the pattern, counted a basename that does not exist as a cluster's contention. R4 clause (a): the pattern contradicts its own module's WHERE_NO_PATH message, which names `.jsonl` as a readable extension.
+
+**Differential.** (1) alternation order alone; (2) an unanchored extension. The register separates them: CL-289's `<name>.pyc.<id>` is misread too, and a reorder would not fix that. (2) is the gap.
+
+**The build** (daf9f84a):
+- `fault_intake._PATH` now ends the extension at a non-word character (`(?!\w)`), with `jsonl` listed before `json`. A path followed by ::fn or by a section number still reads as the .py or .md file before it. The old pattern is struck in the comment above it.
+- `fold_clusters.row_modules` reads through `fault_intake.where_paths`, so the door and the graph read paths by one rule.
+
+**What the mechanism does that the check does not require (R3).** It removes the second copy, so the two readers cannot drift apart again (a test pins it). It also refuses every longer-extension misread (`.pyc`, `.yamlx`), not only `.jsonl`.
+
+**Measured on our stores** (derived from data: vault `05-build/open-items.md`, 711 CL rows, old pattern against new, Where cell only, read-only). Seven rows read differently, four of them in the owner position: CL-459, CL-524, CL-566, CL-587, CL-612 and CL-709 named a `.jsonl` store read as `.json`, and CL-289 named a `.pyc` temp file read as the module `<name>.py`. Every other row reads identically. `PROPOSER_MEASURED` (top-1 0.60 over 81 rows) was measured with the old reader. These seven rows are its only possible movers, and it is a recorded figure, not a gate, so it is left as recorded.
+
+**Plants.** `tests/test_cl705_where_path_extension.py` (new, 7 collected). The 4 plants are RED on d85dfffb: the JSONL path read whole, a JSONL owner accepted, a longer extension not read as a shorter one, and the cluster graph counting the `.jsonl` basename. The 3 that pass on both commits: two twins (`.json`/`.py::fn`/`.md`/`.csv`/`.yaml` still read whole; a Python owner accepted and a wrong owner still refused), and the one-reader pin. After the fix, 7 passed.
+
+**Tests (focused, CL-706).** `test_select.direct` of the two changed paths plus the new file: 17 files, **452 passed, 0 failed** (one non-gating CL-335 warning naming CL-716, a peer's row). Before the build, `tests/test_fault_intake.py` had 50 collected and 50 passed; it is unchanged.
+
+**Route note.** `scripts/fix_loop.py take CL-705` refused (*"not a live row in the queue (state absent); only the checker opens rows"*), so the drill's sections are in the note without the tool's verbs. The first landing was REFUSED by the route because A3's CL-716 lines (d5a29f90) had landed in `tools/fold_clusters.py` after my base. I released my claim for A3's landing, synced, re-applied and landed on 83750609.
+
+**Fold.** It lands in a later commit, under a dated note to this addendum. `CL_DISPOSITION` in `adaptive_apex/governance/id_registry.py` is held by A2/F38-REJUDGE-DIAL-RACE, and my claim on it WAITS.
+
+LEFTOVERS: none
+
+RULINGS: none asked and none needed. Which paths a register reader reads is engineering's call. No figure, window or floor moved.
+
+FILES: `adaptive_apex/governance/fault_intake.py` (`_PATH`), `tools/fold_clusters.py` (`row_modules`), `tests/test_cl705_where_path_extension.py` (new), `research/R-CL705-where-path-extension.md` (new) (all daf9f84a); `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md`: the CL-705 Status cell (87a8add).
