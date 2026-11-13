@@ -155,3 +155,71 @@ is section 5's research limit again, not a new one.
 
 **Plants to add if A is ruled:** a door-only claim under a second cluster is granted; a fold-only claim followed by
 a build is granted; a build claim after a build claim is refused.
+
+## 10. Dated addition, 2026-11-13 — the ROUTE and the SWITCH (Hussain chose A; design for his ruling, nothing built)
+
+His words, through amos-assistant: *"yes. but if its refused. how wil the refusal route towards me? and can it be like
+a switch as well so if i need to automate it and let the clusters build without context clearing i should be able
+to"*.
+
+### 10.1 The route
+
+1. **The refusal text**, printed by `tools/fold_claim.py` and nothing written to the claims ledger: *"REFUSED
+   (one cluster per context, CL-692): <session> already built <cluster A> in this context window; report to
+   amos-assistant so Hussain clears this session"*.
+2. **One record row per refusal**, append-only, in a governance record of its own beside the claims ledger:
+   session, observed context id, cluster A, the refused cluster B, the time. It is written under the record's
+   lock, as one line.
+3. **amos-assistant relays it** and marks it relayed (an `ack` verb, on the pattern of `close_queue.py report --ack`).
+4. **The backstop is a P1 page.** A refusal unrelayed for `CLOSE_UNRELAYED_PAGE_S` (3,600 s) pages Hussain, through
+   a rule written on the pattern of `adaptive_apex/alerts/rules.py` `close_results`, with its words in
+   `adaptive_apex/alerts/wording.py`: who is waiting, on what, and that the act is his `/clear`.
+5. **The start hook** prints the session's own unrelayed refusal at its next start, so a session that resumes
+   without being cleared is told why it is still refused.
+
+**Break test: a refused session that never messages.** The record row exists without the message: the refusal is
+written BEFORE the text is printed, so a session that ignores it changes nothing. The page fires after an hour. Cost
+to him: one page read, and one `/clear` plus `/build-method`, the act the refusal exists to ask for.
+
+### 10.2 The switch
+
+- **One state, read from a record and not from a file a session edits:** the fold of an append-only flip record in
+  the governance data folder. Each flip row holds the new state (ON = refuse; OFF = record only, option C), the
+  authority token, who ran it, and the time.
+- **No valid flip means ON**, as he ruled.
+- **Flipped by one verb** (on the pattern of `tools/release.py adopt --by`): the token must be an `ADD-N`, a
+  `R-...-n` or an `RT-n` that the COMMITTED ledger records RULED or RATIFIED by Hussain, AND whose text names the
+  switch and the state, as `adopt_authority.resolve` requires a ruling to name the release. A name is not an
+  authority, and a refused session has no such ruling to cite.
+- **The reader re-checks every flip's authority when it reads**, not only when it is written. A row appended by
+  hand, without the verb or with a token that does not resolve, is IGNORED (the state stays as it was), and the
+  nightly names it. So editing the record cannot flip the switch either.
+- **OFF** records every second build claim as a refusal row would be recorded, marked "recorded, not refused". The
+  nightly lists every context that served more than one build. That is option C.
+
+**Break test:**
+
+| Case | Result |
+|---|---|
+| a flip with no ruling | the verb refuses; a hand-written row is ignored at read and named by the nightly |
+| a ruling that says "yes" without naming the switch | does not resolve, the same as an adopt token that does not name its release |
+| the switch read from a release versus the working tree | `fold_claim` is run from each session's own tree, so its code is the working line's, not a release's; the flip record lives under `data/`, which a release reaches through its junction, so both read one record. The nightly runs from the release, so its listing is live only once a release carrying the reader is adopted (stated, F109) |
+| a crash mid-flip | a flip is one line written under the record's lock; a torn last line does not parse and is ignored, so the state stays the previous one, and the nightly names the torn row |
+| a crash between the refusal row and the printed text | the row is already written; the session prints nothing, and the page still fires |
+
+### 10.3 What each costs him, in typed acts
+
+| State | Per cluster | Per refusal | Per flip |
+|---|---|---|---|
+| ON (refuse) | one `/clear` + `/build-method`, about 12 to 24 a day at the measured rate | one page to read; the replay suggests about one a day (5 in five days) | — |
+| OFF (record only) | none | none; the nightly lists them | — |
+| flipping either way | — | — | one sentence of ruling through amos-assistant, which the assistant records; the verb is then run by the assistant, not by him |
+
+### 10.4 Decisions for his ruling (before any build)
+
+1. The route as written (refusal record, assistant relay, page after an hour, start-hook line).
+2. The switch as written (default ON; flipped only by a resolving ruling naming the switch and the state; hand
+   edits ignored and named).
+3. Whether the verb that flips it may be run by amos-assistant on his recorded ruling, or only by him at his own
+   terminal. Recommended: by the assistant, since the authority is the ruling and not the hand that types it, as
+   for `adopt`.
