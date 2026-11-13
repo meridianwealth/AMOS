@@ -638,7 +638,7 @@ CLUSTERS = (
                   "conforms to `FAULT_LOG_HEADER` before it lands, and "
                   "assigning it to a cluster is unaided manual judgement — so "
                   "the path from a found fault to buildable work has no owner",
-        rows=("117", "159", "166", "363", "380", "402", "505", "641", "642", "645", "657"),
+        rows=("117", "159", "166", "363", "380", "402", "505", "641", "642", "645", "657", "705"),
         founded_on=("117",),
         files=("tools/fold_pending/L02_apply_fold.py",
                "tools/fold_pending/CL111_log_fault.py",
@@ -1724,7 +1724,7 @@ CLUSTERS = (
     Cluster(
         key="F140-CLOSE-COST",
         mechanism="what a hand-off close costs and holds: the session it ties up, the gates it selects, and how often it runs them",
-        rows=("572", "573", "591", "592", "599", "598", "600", "601", "602", "604", "606", "607", "608", "609", "610", "611", "617", "628", "673", "674", "675", "676", "677", "678", "689"),
+        rows=("572", "573", "591", "592", "599", "598", "600", "601", "602", "604", "606", "607", "608", "609", "610", "611", "617", "628", "673", "674", "675", "676", "677", "678", "689", "706"),
         founded_on=("572",),
         files=("tools/handoff_check.py", "adaptive_apex/governance/handoff_check.py", "adaptive_apex/governance/release_gates.py", "adaptive_apex/governance/gate_slots.py", "adaptive_apex/governance/gate_verdicts.py", "adaptive_apex/governance/close_queue.py", "tools/close_queue.py"),
         tier=2,

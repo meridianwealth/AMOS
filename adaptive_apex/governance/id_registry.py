@@ -2560,6 +2560,9 @@ CL_DISPOSITION: dict = {
     # CLAUDE_DETAIL.md and POINTERS.md, with a per-prompt pointer hook and the where skill (243d1fb3; vault 4dcaf51;
     # the unruled steps are CL-691)
     "679": FOLDED_DONE,
+    # F165 (2026-11-13, A7, addendum 1186): CL-386 the M11 harness records its planted paper trades into a folder
+    # of its own and the 41 exemptions that hid them are deleted (6a45c7a3; vault ab03c1f; the residue is CL-702)
+    "386": FOLDED_DONE,
     # F96 (2026-11-12, A3, addendum 1180): CL-483 a cache file's vintage ledger lives beside the FILE, so a temporary
     # cache carries its own ledgers and the subfolder stores stop sharing the loop series' (1a10eaf4; the residue is
     # CL-686); CL-333 the f43 resolver pin skips on its own series files, never the cache folder (1a10eaf4; vault 32b3bd8)
