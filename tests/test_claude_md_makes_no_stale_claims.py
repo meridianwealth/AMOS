@@ -138,8 +138,21 @@ NOT_A_PATH = {
 }
 
 
+#: F164 / CL-679 (ruled, ledger notes 0d3eed58 and 680102f8): CLAUDE.md was
+#: split into a short core, CLAUDE_DETAIL.md (its old core, verbatim) and
+#: POINTERS.md (its dated pointer tables and notes, verbatim). Every claim this
+#: test checks may sit in any of the three, so all three are read whenever they
+#: exist; before the split only CLAUDE.md exists and nothing changes.
+SPLIT_FILES = ("POINTERS.md", "CLAUDE_DETAIL.md")
+
+
 def _text() -> str:
-    return CLAUDE_MD.read_text(encoding="utf-8")
+    parts = [CLAUDE_MD.read_text(encoding="utf-8")]
+    for name in SPLIT_FILES:
+        p = REPO_ROOT / name
+        if p.exists():
+            parts.append(p.read_text(encoding="utf-8"))
+    return "\n".join(parts)
 
 
 # Bound before any monkeypatch, so the mutation check can build "real file plus

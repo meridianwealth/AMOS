@@ -17,16 +17,27 @@ import pytest
 from adaptive_apex.governance import claude_md_mapping as m
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
-OLD = (REPO / "CLAUDE.md").read_text(encoding="utf-8")
 MEASURE = REPO / "artifacts" / "f164_pointer_use_2026-11-12" / "measure.json"
+sys.path.insert(0, str(REPO / "tools"))
+import claude_md_split as split_tool  # noqa: E402
+
+#: Once the F164 cut-over has landed, the OLD text is the detail and pointer
+#: files rejoined (byte for byte the file that was split), and the core is the
+#: landed CLAUDE.md. Before it, the old text is CLAUDE.md and the core is built.
+LANDED = (REPO / "CLAUDE_DETAIL.md").exists()
+if LANDED:
+    OLD = split_tool.rejoin((REPO / "CLAUDE_DETAIL.md").read_text(encoding="utf-8"),
+                            (REPO / "POINTERS.md").read_text(encoding="utf-8"))
+else:
+    OLD = (REPO / "CLAUDE.md").read_text(encoding="utf-8")
 
 
 def _draft(tmp_path) -> str:
-    out = tmp_path / "core.md"
-    subprocess.run([sys.executable, str(REPO / "research" / "F164-drafts" / "build_core.py"),
-                    str(REPO / "CLAUDE.md"), str(MEASURE), str(out)],
-                   check=True, capture_output=True, text=True)
-    return out.read_text(encoding="utf-8")
+    if LANDED:
+        return (REPO / "CLAUDE.md").read_text(encoding="utf-8")
+    import json
+    return split_tool.core(OLD, json.loads(MEASURE.read_text(encoding="utf-8")),
+                           split_date="2026-11-12", source_commit="HEAD")
 
 
 def test_the_drafted_core_carries_every_rule(tmp_path):
@@ -82,16 +93,20 @@ def test_the_old_text_maps_to_itself():
 
 
 def test_the_split_rejoins_byte_for_byte(tmp_path):
+    """On the OLD text (CLAUDE.md before the cut-over; the rejoined split
+    files after it), written to a temporary file: never the live one."""
     d, p = tmp_path / "detail.md", tmp_path / "pointers.md"
+    src = tmp_path / "old_claude.md"
+    src.write_text(OLD, encoding="utf-8", newline="")
     tool = str(REPO / "tools" / "claude_md_split.py")
-    subprocess.run([sys.executable, tool, "split", "--src", str(REPO / "CLAUDE.md"),
+    subprocess.run([sys.executable, tool, "split", "--src", str(src),
                     "--detail", str(d), "--pointers", str(p)], check=True, capture_output=True)
-    r = subprocess.run([sys.executable, tool, "check", "--src", str(REPO / "CLAUDE.md"),
+    r = subprocess.run([sys.executable, tool, "check", "--src", str(src),
                         "--detail", str(d), "--pointers", str(p)], capture_output=True, text=True)
     assert r.returncode == 0 and r.stdout.startswith("PROVEN")
     # PLANT: one character of the pointer file lost.
     p.write_text(p.read_text(encoding="utf-8")[:-1], encoding="utf-8", newline="")
-    r = subprocess.run([sys.executable, tool, "check", "--src", str(REPO / "CLAUDE.md"),
+    r = subprocess.run([sys.executable, tool, "check", "--src", str(src),
                         "--detail", str(d), "--pointers", str(p)], capture_output=True, text=True)
     assert r.returncode == 1 and r.stdout.startswith("NOT PROVEN")
 

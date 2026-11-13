@@ -349,3 +349,43 @@ docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-
 docs.github.com/en/copilot/concepts/agents/cloud-agent/about-hooks · arxiv.org/abs/2602.11988 ·
 arxiv.org/abs/2507.11538 · code.claude.com/docs/en/hooks-guide. Not verified by the fork:
 Windsurf's old per-file limits and Copilot's full cloud-agent event subset.
+
+## 12. Steps 1 and 3 built (RULED by Hussain: ledger notes 0d3eed58 and 680102f8)
+
+- **The documented contract the hook relies on** (grade A, re-read 2026-11-12 from
+  `code.claude.com/docs/en/hooks.md` through a fetch tool, so treat the wording as needing a check
+  against the live page): UserPromptSubmit receives *"the `prompt` field"*; *"Plain text stdout:
+  Claude Code adds stdout it treats as plain text to Claude's context"*; output is *"capped at
+  10,000 characters"*; the default timeout on this event is 30 seconds; a hook that fails for any
+  other reason than exit 2 is a *"Non-blocking error ... The action goes ahead"*, and one that
+  times out is cancelled and *"The prompt still reaches Claude without that context."*
+- **`tools/hooks/prompt_pointers.py`**: the top pointer row and its corrections, plus one note
+  matched on its own words, capped at 8,000 characters; nothing on a prompt under three words, a
+  missing pointer file, no match or any error, and exit 0 always. Measured on three sample prompts:
+  2,247 and 2,610 characters, and nothing for "yes" (amos-assistant measured 2,900-7,900 at two rows).
+- **The hook fires and injects in a real run (proved before any cut-over):** a `claude -p` run in a
+  scratch project with the proposed settings registered a wrapper that wrote a marker and ran the
+  real hook. The marker read FIRED with the event and OUT 2611, and the model's answer began
+  "The pointer says `KillSwitch.check` in `adaptive_apex/runtime/kill_switch.py` ...". **The
+  stream-json output does not report UserPromptSubmit hooks** (it reports SessionStart's), so their
+  absence there is not evidence the hook did not fire; the marker is.
+- **The cut-over** (`tools/claude_md_split.py cutover`): one-time; it refuses, writing nothing,
+  unless the split rejoins byte for byte, the mapping guard carries every rule, and the start hook
+  reads every old standing rule from the core. Rehearsed in the worktree: core 31,806 characters;
+  `CLAUDE_DETAIL.md` 22,862; `POINTERS.md` 162,814; their rejoin equals the committed CLAUDE.md
+  after git's line-ending normalisation (`core.autocrlf` is on here).
+- **What the rehearsal caught, fixed in the core and never in a check (R3):** three tests pin
+  content IN CLAUDE.md, and the first core lacked it: the inventory rule's reason ("four" things,
+  SVC-024; `tests/test_capability_inventory.py`), the benchmark and freeze-board pointers
+  (`tests/test_health_spec_true_up.py`), and the section order the start hook's own test reads
+  (standing rules, then Earned state; `tests/test_session_start_hook.py`). One line of the core
+  read as a test count to the stale-claims checker ("break-test (addendum 718)") and was reworded.
+  Every one is now carried by the core as the test asks. The only change to a CHECK is coverage:
+  `tests/test_claude_md_makes_no_stale_claims.py` reads `POINTERS.md` and `CLAUDE_DETAIL.md` as
+  well, so every claim moved by the split stays checked.
+- **The `.claude` change is Hussain's typed act:** the auto-mode classifier refused this
+  session's edit of `.claude/settings.json` as self-modification, ruling or not, so by addendum
+  1134 the proposed file (`research/F164-drafts/settings.json.proposed`: one UserPromptSubmit
+  entry and one allow rule, 17 lines added and 1 changed) and the skill
+  (`research/F164-drafts/where.SKILL.md`) are applied by his command. The cut-over lands only with
+  them, as condition (a) requires.

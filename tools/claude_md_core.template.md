@@ -11,6 +11,8 @@ one is in `POINTERS.md`, verbatim and append-only; ask it with
 `py -3.14 tools/where.py <words or a path>`, or the `where` skill. A row is
 always served with the later notes that correct it.
 
+*Dated note, {{SPLIT_DATE}} (F164 / CL-679 step 1, RULED by Hussain, ledger note 0d3eed58: "yes. for accuracy as long as it was the same it is a win because our token usage would be 7x less per session call"):* this file was SPLIT, not rewritten. The text this file carried until then is kept WHOLE in two files: everything before its first dated pointer table is `CLAUDE_DETAIL.md`, and everything from that table on is `POINTERS.md`. Concatenated, they equal this file at commit {{SOURCE_COMMIT}} byte for byte (sha256 {{SOURCE_DIGEST}}), proven by `tools/claude_md_split.py check` and pinned by `tests/test_f164_cutover.py`. The 2026-08-05 note's "This was the last wholesale rewrite" stands in `CLAUDE_DETAIL.md`; this split is a governed exception to it, by his ruling. Every rule of the old text is carried below, checked by `tests/test_claude_md_rule_mapping.py`.
+
 **This file is append-only.** Correct it by striking the wrong text, leaving it
 struck, and appending a dated note saying what was checked and how (S6).
 `tests/test_claude_md_makes_no_stale_claims.py` reads this file AND
@@ -33,7 +35,7 @@ old text is carried here.
   its build MD is DERIVED via `tools/gen_health_build_md.py`, never hand-edited.
   The goal contract is RATIFIED at v5 (addendum 262).
 
-## S — Standing rules
+## Standing rules
 
 - **S1** Never regress a passing test. Breaking one stops the milestone — fix or
   revert before continuing. Never ship a known regression "to fix later."
@@ -44,8 +46,10 @@ old text is carried here.
 - **S3** CHECK WHAT EXISTS BEFORE YOU BUILD. Run `tools/capability_inventory.py`
   with `--check <term>` first, every time. It scans `adaptive_apex/`, `scripts/`
   and `tools/`: a library module says a capability exists; a script says how it
-  is INVOKED, with what inputs, and what it writes.
-- **S4** Before claiming anything is MISSING or NOT RUNNING: the inventory with
+  is INVOKED, with what inputs, and what it writes. Why: on 2026-08-25 one
+  session built four things that already existed, among them a regime
+  estimator twelve days after SVC-024 had shipped one.
+- **S4 Before claiming anything is MISSING or NOT RUNNING:** the inventory with
   `--check`, then Glob across `adaptive_apex/`, `scripts/` and the data dirs by
   newest mtime. An absence claim without the search on record is not ready to be
   said.
@@ -53,14 +57,14 @@ old text is carried here.
   `PlaceholderEstimator` says of itself *"not fitted, not calibrated, not an
   HMM"* — that module is where the implementation goes, not something to route
   around. The inventory flags these.
-- **S6** `artifacts/`, `MILESTONE_LEDGER.md`, `STRATEGY_HISTORY.md`, this file,
-  `CLAUDE_DETAIL.md` and `POINTERS.md` are append-only. Correct in place, never
+- **S6** `artifacts/`, `MILESTONE_LEDGER.md`, `STRATEGY_HISTORY.md` and this file are
+  append-only, and so are `CLAUDE_DETAIL.md` and `POINTERS.md`. Correct in place, never
   rewrite wholesale: strike the wrong text, leave it struck, append a dated note
   saying what was checked and how. **Mark retractions unambiguously** — strike
   them, or wrap them in a dated parenthetical; a retraction that merely quotes
   the wrong claim reads as the claim itself.
 - **S7** Never touch `legend/`. Archived, verified dead, not a reference.
-- **S8** Determinism: never read the wall clock inside a decision path — thread
+- **S8 Determinism:** never read the wall clock inside a decision path — thread
   it as a parameter. Never introduce unseeded randomness.
 - **S9** No strategy work that outruns its own evidence.
 - **S10** Governance decisions aren't yours. Where the plan flags something as an
@@ -94,7 +98,7 @@ old text is carried here.
 - **S16-S17** are the two standing-rule extensions above, carried as ruled. A
   worktree of this repository is made, synced, moved and removed ONLY with
   `tools/worktree.py`.
-- **S18** ONE SESSION, ONE TREE (ARCH-06 §28.F): commit and claim only from the
+- **S18 ONE SESSION, ONE TREE (ARCH-06 §28.F):** commit and claim only from the
   tree your hand records; `tools/safe_commit.py` and `tools/fold_claim.py`
   refuse any other.
 {{CL244}}
@@ -110,6 +114,9 @@ old text is carried here.
 {{R2}}
 {{R3}}
 {{R4}}
+{{COST}}
+**Every correction to the Cost section after its 2026-08-05 rewrite is a dated note in `POINTERS.md`** (the fx crosses' v2 and v3, ISUS v2 and v3, the US equities, XRP-USD, the F12 and CL-504 registrations, the restated-past rule). Read `adaptive_apex/execution/cost_registry.py`, never this file's figures: a break-test once copied superseded figures from here and raised a false alarm.
+
 ## W — How work proceeds
 
 - **W1** One milestone at a time. Stop and report after each. The full protocol
@@ -133,8 +140,8 @@ old text is carried here.
   PROVISIONALS, STILL OPEN IN THIS CLUSTER and SUITE, each `none` when empty. A
   build is not done until that report is sent and the cluster board shows it
   done. Every ask of Hussain goes to amos-assistant, never to his terminal
-  (addendum 1134); a self-resolved provisional goes to it with its
-  recommendation and break-test (addendum 718).
+  (addendum 1134); by addendum 718 a self-resolved provisional goes to it with its
+  recommendation and its break-test.
 - **W7** To close a cluster, last, `py -3.14 tools/close_queue.py submit
   <cluster> --session <name>`; it returns at once, and the assistant relays the
   result.
@@ -149,9 +156,6 @@ old text is carried here.
   specified. Opus 5: M4, M6, M9, M11, M13, M14 — architectural judgment or gate
   scoring. Switch at milestone boundaries only.
 
-{{COST}}
-**Every correction to the Cost section after its 2026-08-05 rewrite is a dated note in `POINTERS.md`** (the fx crosses' v2 and v3, ISUS v2 and v3, the US equities, XRP-USD, the F12 and CL-504 registrations, the restated-past rule). Read `adaptive_apex/execution/cost_registry.py`, never this file's figures: a break-test once copied superseded figures from here and raised a false alarm.
-
 ## I — Index: where things live
 
 The map below is carried verbatim. Every other pointer is in `POINTERS.md`;
@@ -160,4 +164,12 @@ are the pointers sessions use most (measured, `research/R-F164-pointer-use.md`
 section 8), one line each; the full row is one lookup away.
 
 {{MAP}}
+
+Rows a test pins in this file (kept whole in `POINTERS.md`):
+
+- Would the health checker catch the NEXT fault of each kind the fault log names? → `scripts/run_health_benchmark.py` over `adaptive_apex/health/benchmark.py`
+- Is anything FROZEN right now, and why? → `adaptive_apex/health/freeze_board.py`
+
+The pointers sessions use most (measured):
+
 {{INDEX}}
