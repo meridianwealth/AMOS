@@ -101539,3 +101539,69 @@ LEFTOVERS: the watch reads the disk only once the standing alerts loop runs this
 LEFTOVERS: the percent gate was not shown load-bearing in the simulation, it is kept for the primary source's form — `LIMIT — revisit if a real page lingers after a cleanup`
 
 FILES. `adaptive_apex/health/disk_watch.py` (new: `observe`, `assess`, `envelope`, `describe`, `volumes`, `volume_of`, `read`, `_fit`, the constants), `adaptive_apex/alerts/rules.py` (`disk_space` new, `evaluate`, `digest`, module docstring), `scripts/loop_alerts.py` (`cycle`), `scripts/mc_cl717_disk_watch.py` (new), `tests/test_cl717_disk_watch.py` (new), `research/R-F182-live-disk-watch.md` (new), `artifacts/mc_cl717_disk_watch/gate_seeds_20261113_717_182.json` (new). Build 0070d78b.
+
+## Addendum 1219 — F85-US-REALTIME-ENTITLEMENT: CL-711 FIXED — a cost schedule DECLARES which sample statistic its spread is, and the drift reader compares like with like (session A7, worktree wt-A7, 2026-11-13)
+
+**The fault (CL-711).** `adaptive_apex/execution/venue_fee_measure.py` `drift_vs_registry` read *"measured = float(r["median_spread_bps"])"* against *"registered = sched_obj.spread_bps"*. The registered US points (`cost_registry.US_EQUITY_QUOTE_SPREADS_V2`, AMD.US 9.14 and CHRW.US 16.11) are the sample's p90 (`US_EQUITY_QUOTE_STATISTIC = "p90"`, F81 / CL-281), and no schedule said which statistic its point was.
+
+**Measured before building, and two corrections to my own research of the same day** (both struck in place in the note):
+- The planned plant (median 7.31 and p90 9.14 against 9.14) read EQUAL on HEAD, not DRIFT. Median/p90 is 0.80, inside the reader's 25% tolerance.
+- The defect runs both ways. It reads a FALSE DRIFT when a day's median falls below 0.75 of its p90, and it MISSES a DRIFT when the p90 moves and the median does not.
+- The fx points are not all medians. CHFZAR's 1.309 is *"the pooled mean of the three window means"*, and only CHFSGD's synthetic legs are medians. Exactly one constant on record names a sample statistic.
+
+**The gap and the build (R3).** What was missing: a declaration on the schedule of which sample statistic its spread is.
+- `adaptive_apex/execution/cost_registry.py`:
+  - `CostSchedule.spread_statistic` is one of `SPREAD_STATISTICS = ("median", "p90")`, each the name of a field the samplers write, or "" for UNDECLARED. Any other value is refused at construction.
+  - The US v2 builder declares `US_EQUITY_QUOTE_STATISTIC`. Every other schedule stays UNDECLARED, never guessed.
+  - `price()` never reads the field, so no lookup and no figure moves.
+- `adaptive_apex/execution/venue_fee_measure.py`:
+  - `drift_vs_registry` reads `<statistic>_spread_bps` for a declared schedule. A row without it is NOT_COMPARABLE, and no substitute is read.
+  - An undeclared schedule keeps the median read, and its verdict carries `statistic: "UNDECLARED"` and says so.
+  - `latest_measurements` carries `p90_spread_bps`, and `_drift_text` names NOT_COMPARABLE rows.
+  - The Kraken sampler's p90 is nearest-rank.
+- `scripts/ibkr_quote_spread.py`: the realtime p90 is nearest-rank, the registered convention (`quote_rth_summary`). It was `sorted(sp)[int(0.9*(n-1))]`. This closes the third LEFTOVER of addendum 1192, whose LIMIT rested on "no reader consumes the sampler's realtime p90", a premise this build ends.
+
+What the mechanism does that the check does not require:
+- any schedule can declare and is then read like for like;
+- a declared statistic the row cannot supply is refused rather than substituted;
+- the undeclared assumption is visible on the nightly line;
+- both sides of a p90 comparison share one quantile definition (Hyndman and Fan 1996, A).
+
+**Measured on the stores** (live `data/health`, read only):
+- `latest_measurements` gives 20 rows, and every verdict is identical between HEAD cb75de43 and this build, both run from clean copies. The build is inert today: no US realtime sample exists (F85 / CL-286).
+- The two p90 conventions differ on 4 of the 6 stored realtime rows, all CHFZAR: 1.484 vs 1.622 at n=3, 1.425 vs 1.733 at n=12. Stored rows are not rewritten.
+- On the 2026-09-30 US fixture the two conventions coincide at 9.14.
+
+**Proof.**
+- Plants in `tests/test_cl711_spread_statistic.py`, RED on cb75de43:
+  - `test_plant_red_a_p90_point_is_read_against_the_samples_p90_not_its_median` read DRIFT;
+  - `test_plant_red_a_p90_that_moved_is_DRIFT_though_the_median_did_not` read EQUAL.
+- The twin `test_twin_green_an_undeclared_point_keeps_the_median_read_and_says_so` holds its EQUAL there.
+- 12 tests in the file, 12 passed.
+- Gate `scripts/mc_cl711_spread_statistic.py --run-on 2026-11-13` (R24 in the script, n = 3000, seeds 7, 11 and 739933): **GREEN**, and the plant is RED on every seed.
+  - Both arms go through the shipped `drift_vs_registry`. The plant differs by AMD v2's `spread_statistic = ""`.
+  - At n >= 17 the shipped reader is wrong 0.038 to 0.040 of the time, against 0.502 to 0.508 for the median read.
+  - By scenario (seed 739933), shipped against plant: healthy 0.037 vs 0.664, wider 0.024 vs 0.732, tail 0.060 vs 0.651, narrower 0.032 vs 0.000.
+  - The criterion was fixed in the script before it ran. The record is `artifacts/mc_cl711_spread_statistic/mc_cl711_2026-11-13.json`.
+- Build commit feb4119f.
+
+**Tests.** **Focused** (ledger note 20690e1e): the new test file, `test_select.direct` of each changed path, and the test files that walk `scripts/` for a new gate. 79 files, 1276 collected, 1275 passed, 1 skipped, 0 failed. No test was edited or deleted.
+
+**Research.** `research/R-F85-drift-statistic.md`:
+- route (step 3 answered: the provenance and its scope);
+- differential (an undeclared statistic, against a US-only lookup, rejected because it remembers one table);
+- gap and classification (not parked: no new number, no figure moves);
+- pre-mortem;
+- graded sources: Hyndman and Fan 1996, A; Huber 1981 and Rousseeuw and Croux 1993, A, as the sources arguing the other way (the median is the better detector), answered by the prescribed act and measured in the gate; F81's gate, D;
+- reconciliation (an unbuilt intent: F81 recorded the statistic in a constant, not on the schedule);
+- measurement, simulation, the seven-item break-test, and the agreement.
+
+LEFTOVERS: every undeclared spread point is still read as a median, labelled UNDECLARED, and a future p90 point registered outside the US v2 builder inherits that — `RULING CL-711`
+LEFTOVERS: CHFZAR's point is a mean of window means, read against a one-run median, close on the record (1.226 vs 1.309, EQUAL) but not the same statistic — `LIMIT — measured: EQUAL on every stored row, declaring that statistic needs a multi-window reader that does not exist`
+
+RULINGS: R-CL711-1, SELF-RESOLVED PROVISIONAL, to amos-assistant for Hussain's confirm. **An UNDECLARED schedule keeps the median read, labelled, rather than being refused as NOT_COMPARABLE.**
+- Options: (a) keep the median read, labelled, as built; (b) refuse every undeclared comparison.
+- Recommendation: (a). Option (b) would silence Kraken BTC-USD's and CHFZAR's nightly spread verdicts. It would also change behaviour pinned by `tests/test_venue_fee_measure.py` and `tests/test_venue_fee_drift_join.py`, which R3 forbids in the same act as a build.
+- Break-test: on the live store, (a) leaves all 20 verdicts unchanged, while (b) would turn 4 spread verdicts into NOT_COMPARABLE, among them EURUSD's existing DRIFT.
+
+FILES. `adaptive_apex/execution/cost_registry.py`, `adaptive_apex/execution/venue_fee_measure.py`, `scripts/ibkr_quote_spread.py`, `scripts/mc_cl711_spread_statistic.py` (new), `tests/test_cl711_spread_statistic.py` (new), `artifacts/mc_cl711_spread_statistic/mc_cl711_2026-11-13.json` (new), `research/R-F85-drift-statistic.md`, `MILESTONE_LEDGER.md` (this addendum). Numbered 1219: A4 landed 1217 while this was being committed, and A2 and A5 hold 1218 uncommitted. The vault cell 7b55694 names 1217 and is corrected by strike.
