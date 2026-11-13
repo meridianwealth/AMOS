@@ -2518,6 +2518,14 @@ CL_DISPOSITION: dict = {
     # F17 (2026-11-13, A6, addendum 1188): CL-671 a ruled convention version keeps the cell's scope
     # (family_scope.cell_convention), so the creation judge and the forward derive one point (4b82fe69; vault 929560e)
     "671": FOLDED_DONE,
+    # F117 (2026-11-13, A2, addendum 1191): CL-414 the store censuses read a live store in a fixture folder
+    # (loop_stages.census_walks / census_excludes, all four censuses); CL-419 a governance table is not a learning
+    # read (NOT_LEARNING_PREFIXES) (2562ac3b; vault 68515575, a1117b9a)
+    "414": FOLDED_DONE,
+    "419": FOLDED_DONE,
+    # F169 (2026-11-13, A2, addendum 1191; R-CL686-1 RULED): CL-686 the residue rows are listed once in
+    # config/vintage_residue.jsonl and read by no one through read_vintages (8ed902d0; vault a1117b9a)
+    "686": FOLDED_DONE,
     # F126 (2026-11-13, A8, addendum 1187): CL-489 J1-1 and J1-3 read an order EXECUTED while shut,
     # per order, a missing order id is class 3, J1-3 counts HOLIDAY as shut (R-CL489-1; acf329b0;
     # meridian-reference 6f1a8f6; vault cd32514)

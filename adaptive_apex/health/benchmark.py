@@ -1878,6 +1878,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-705": "K00:design",
     # the builder ran the close's full selection before landing
     "CL-706": "K00:design",
+    # the board's views and the dispatcher read different held sets for a
+    # deferred cluster
+    "CL-707": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
