@@ -120,3 +120,38 @@ two do not conflict: under the launcher every claim is a context's first.
   a returned red is granted; the assistant's role is granted.
 - A replay gate over the transcript store reproduces section 3's counts.
 - The start hook's text is unchanged.
+
+## 9. Dated addition, 2026-11-13 — door and fold claims, measured (amos-assistant's question)
+
+**Question:** was any second claim in the six cases a fault-door line and not a build? If so, the rule would refuse
+logging a fault, which must never happen.
+
+**Measured** (the same transcripts, each claim's `--file` and `--fn` units read):
+- In all six contexts the SECOND cluster's claims held code units. None was door-only, so each was a real second
+  build.
+- But bookkeeping-only claims do occur, and the plain rule would mishandle both kinds found:
+  - prod-8a's context 1d4cd2c1: its FIRST claim, on F10, held only `id_registry.py` and `test_one_register.py`.
+    That is the fold of a cluster built in an earlier context. Its F144 build then followed. The plain rule counts
+    F10 as the context's cluster and refuses F144, which is a FALSE refusal.
+  - This session: a door claim for CL-692's lines under F172 (`benchmark.py`, `fold_clusters.py` and this note).
+    The plain rule would refuse it, which is refusing the fault door.
+
+**Correction to section 3:** 1d4cd2c1 was one build, not two. **5 of 60 engineering build contexts (8%)** started a
+second build without a clear, not 6.
+
+**The rule, amended:** only a BUILD claim counts and only a BUILD claim is refused. A claim is a build claim when it
+holds at least one unit outside the record set. The record set is:
+- the fold's shared files (`fold_clusters.SHARED_WRITES`: the id registry, the one-register test, the cluster table);
+- the benchmark's `FAULT_CLASS`;
+- the ledger;
+- research notes.
+
+A claim of record units alone (a door line, a fold, an addendum, a note) is never counted as the context's cluster
+and never refused, under any cluster. A fault can always be logged, and a fold can always be finished in a fresh
+context before the next build.
+
+**What that opens, stated:** a session could write a research note for a second cluster in the old context. That
+is section 5's research limit again, not a new one.
+
+**Plants to add if A is ruled:** a door-only claim under a second cluster is granted; a fold-only claim followed by
+a build is granted; a build claim after a build claim is refused.
