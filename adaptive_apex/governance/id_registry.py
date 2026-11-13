@@ -2549,6 +2549,11 @@ CL_DISPOSITION: dict = {
     # F79 (2026-11-13, A5): CL-277 a terminal IBKR stock fill's commission is read in the price's
     # unit on the read T2 makes, or withheld with its reason (bc732042, 5fc2f30e; vault 3d629e3)
     "277": FOLDED_DONE,
+    # F80 (2026-11-13, A9, addendum 1201): CL-280 an IBKR Flex statement closes the capture hole its own period
+    # covers, its fills held and its window recorded; CL-712 the venue book reads every held IBKR fill in the
+    # venue's own form (586d0d8d; door a6ac2f38; vault b7733104, a35d754)
+    "280": FOLDED_DONE,
+    "712": FOLDED_DONE,
     # F140 (2026-11-12, A10, addendum 1171): CL-673 a ruled re-run starts at the working-line tip; CL-674 a red's
     # probe window ends at the pinned head, so ENV means green at the pin; CL-675 submit pins the working-line tip
     # (86a323c8, bd47bcf2; vault da3800f, 7cd42b9)
