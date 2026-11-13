@@ -387,10 +387,14 @@ def fill_to_telemetry_row(fill: VenueFill, *, telemetry_id: str,
 
 
 def hold_unattributed(path, fills: Sequence[VenueFill], *,
-                      captured_on: str) -> int:
+                      captured_on: str,
+                      extra: Optional[Mapping[str, Mapping]] = None) -> int:
     """Unattributed fills into the holding file — evidence, not telemetry.
 
-    Idempotent by (venue, fill_id).
+    Idempotent by (venue, fill_id). `extra` (F80 / CL-280) maps a fill_id to
+    fields the venue stated beside the fill and VenueFill does not carry (a
+    statement's `quote_ccy`, its `source`, its `time_basis`); they are added
+    to that row and never override a field above.
     """
     p = Path(path)
     seen = set()
@@ -404,7 +408,7 @@ def hold_unattributed(path, fills: Sequence[VenueFill], *,
         for fill in fills:
             if fill.strategy_id or (fill.venue, fill.fill_id) in seen:
                 continue
-            fh.write(json.dumps({
+            row = {
                 "venue": fill.venue, "fill_id": fill.fill_id,
                 "symbol": fill.symbol, "side": fill.side,
                 "executed_at": fill.executed_at, "quantity": fill.quantity,
@@ -414,7 +418,10 @@ def hold_unattributed(path, fills: Sequence[VenueFill], *,
                 "status": ("HELD: no strategy attribution — order tagging "
                            "arrives with the deployment spec; a guessed "
                            "attribution would be manufactured evidence"),
-            }, ensure_ascii=False) + "\n")
+            }
+            for k, v in dict((extra or {}).get(fill.fill_id) or {}).items():
+                row.setdefault(k, v)
+            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
             fh.flush()  # F98 / CL-336: one write call per record
             written += 1
     return written

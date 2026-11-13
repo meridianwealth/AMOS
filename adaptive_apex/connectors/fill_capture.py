@@ -56,6 +56,15 @@ run reads `VOIDED` and so covers nothing, which opens R-F72-3's hole over the
 hours the venue never served. A run with no matching evidence is never voided
 by inference (R4 clause b): `tools/capture_voids.py` lists it UNMATCHED.
 
+BACKFILLS (F80 / CL-280)
+------------------------
+A hole was permanent until 2026-11-13. A record the VENUE states over a window
+it names (an IBKR Flex Activity statement with its Trades section) now closes
+the part of a hole that window covers: `connectors/fill_backfill.py` parses
+the statement, holds its fills through the capture's own writer and appends
+one row to `fill_capture_backfills.jsonl` beside the runs; `coverage_for`
+takes those windows off the holes. A backfill never moves the watermark.
+
 DETERMINISM: `captured_on` and `captured_at` are threaded in by the caller;
 nothing here reads a clock. The capture's fetchers are injected so every
 rule is testable without a venue.
@@ -186,9 +195,17 @@ def _parse(iso: str) -> datetime:
 
 # ----------------------------------------------------------------- coverage
 
+def read_backfills(runs_path) -> list:
+    """The backfill record beside the runs (F80 / CL-280)."""
+    from adaptive_apex.connectors.fill_backfill import backfills_path
+    return read_rows(backfills_path(runs_path))
+
+
 def coverage_for(venue: str, runs: Sequence[Mapping], fills: Sequence[Mapping],
-                 *, lookback_days: Optional[int] = "default") -> Coverage:
-    """The venue's watermark and its holes, from its OWN run records.
+                 *, lookback_days: Optional[int] = "default",
+                 backfills: Sequence[Mapping] = ()) -> Coverage:
+    """The venue's watermark and its holes, from its OWN run records, less
+    every window a backfill of the venue covers (F80 / CL-280).
 
     `lookback_days="default"` reads `LOOKBACK_DAYS[venue]`; pass None for an
     unbounded venue or an int to override (tests)."""
@@ -213,6 +230,9 @@ def coverage_for(venue: str, runs: Sequence[Mapping], fills: Sequence[Mapping],
             if cur - prev > bound:
                 holes.append((_iso(prev), _iso(cur - bound)))
             prev = cur
+    if backfills and holes:
+        from adaptive_apex.connectors.fill_backfill import subtract
+        holes = list(subtract(venue, holes, backfills))
     floor = max((str(r.get("captured_on", "")) for r in fills
                  if str(r.get("venue", "")).lower() == venue), default="") or None
     if oks:

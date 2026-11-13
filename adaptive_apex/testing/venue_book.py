@@ -65,7 +65,8 @@ from dataclasses import dataclass, asdict
 from datetime import datetime, timezone
 from typing import Mapping, Optional, Sequence
 
-from adaptive_apex.connectors.fill_capture import coverage_for, read_runs
+from adaptive_apex.connectors.fill_capture import (
+    HOLE_OPEN_START, coverage_for, read_backfills, read_runs)
 from adaptive_apex.runtime.capital_state import CapitalState
 from adaptive_apex.testing.capital_framework import (
     CapitalFrameworkBlank, limits_for)
@@ -112,14 +113,43 @@ def _rows(path: pathlib.Path) -> list:
     return out
 
 
-def _day(executed_at) -> Optional[str]:
-    """`executed_at` is the venue's own epoch seconds (the capture's form)."""
+def _instant(executed_at) -> Optional[float]:
+    """A held fill's instant as epoch seconds, in every form the capture
+    holds, or None when it is none of them (F80 / CL-712).
+
+    The capture holds each venue's OWN form: Kraken's epoch seconds, IBKR's
+    `trade_time` `YYYYMMDD-HH:MM:SS` (UTC, the Web API's string beside
+    `trade_time_r`), and an ISO-8601 UTC instant is read too. Until
+    2026-11-13 this reader assumed epoch seconds and otherwise took the first
+    ten characters, so every IBKR fill read day `YYYYMMDD-H` and fell out of
+    the book without a word."""
     try:
-        return datetime.fromtimestamp(float(executed_at), tz=timezone.utc
-                                      ).date().isoformat()
-    except (TypeError, ValueError, OverflowError, OSError):
-        s = str(executed_at or "")
-        return s[:10] if len(s) >= 10 else None
+        return float(executed_at)
+    except (TypeError, ValueError):
+        pass
+    s = str(executed_at or "").strip()
+    for fmt in ("%Y%m%d-%H:%M:%S", "%Y-%m-%dT%H:%M:%SZ", "%Y-%m-%dT%H:%M:%S"):
+        try:
+            return datetime.strptime(s, fmt).replace(tzinfo=timezone.utc).timestamp()
+        except ValueError:
+            continue
+    return None
+
+
+def _day(executed_at) -> Optional[str]:
+    """The UTC day of a held fill, or None when its time is unreadable."""
+    t = _instant(executed_at)
+    if t is None:
+        return None
+    try:
+        return datetime.fromtimestamp(t, tz=timezone.utc).date().isoformat()
+    except (OverflowError, OSError, ValueError):
+        return None
+
+
+#: A held fill's side, in each venue's own word (Kraken `buy`/`sell`, IBKR
+#: `B`/`S`, a Flex statement's `BUY`/`SELL`). Anything else refuses (CL-712).
+_SIDE = {"buy": 1.0, "b": 1.0, "sell": -1.0, "s": -1.0}
 
 
 _QUOTES = ("GBP", "USD", "EUR", "CHF", "JPY", "USDT", "USDC")
@@ -162,12 +192,15 @@ def read_book(venue: str, as_of: str, *, fills: Optional[Sequence[dict]] = None,
               marks: Optional[Mapping[str, float]] = None,
               fx_to_gbp: Optional[Mapping[str, float]] = None,
               framework_path=None,
-              runs: Optional[Sequence[dict]] = None) -> BookReading:
+              runs: Optional[Sequence[dict]] = None,
+              backfills: Optional[Sequence[dict]] = None) -> BookReading:
     """The venue's book drawdown on `as_of`, or the reason there is none.
 
-    `fills` and `runs` are the stores, injectable; with neither supplied the
-    live stores are read. With `fills` supplied and `runs` not, coverage falls
-    back to the fills' own `captured_on` (the floor), as before F72."""
+    `fills`, `runs` and `backfills` are the stores, injectable; with none
+    supplied the live stores are read. With `fills` supplied and `runs` not,
+    coverage falls back to the fills' own `captured_on` (the floor), as before
+    F72. `backfills` (F80 / CL-280) are venue-stated windows that close the
+    part of a hole they cover (`connectors/fill_backfill.py`)."""
     cov = None
 
     def none(why: str, n: int = 0, cover: Optional[str] = None) -> BookReading:
@@ -189,7 +222,9 @@ def read_book(venue: str, as_of: str, *, fills: Optional[Sequence[dict]] = None,
     if runs is None:
         # F72 / CL-530: the voids applied, so a refuted OK run covers nothing
         runs = read_runs(RUNS) if fills is None else []
-    cov = coverage_for(venue, runs, allf)
+    if backfills is None:
+        backfills = read_backfills(RUNS) if fills is None else []
+    cov = coverage_for(venue, runs, allf, backfills=backfills)
     cover = cov.covered_on
     if not cov.covers(as_of):
         if cov.source == "none":
@@ -205,14 +240,28 @@ def read_book(venue: str, as_of: str, *, fills: Optional[Sequence[dict]] = None,
     grant = lim.effective_from
     hole = cov.hole_since(grant)
     if hole is not None and hole[0][:10] <= as_of:
+        how = ("before the venue's first run reached"
+               if hole[0] == HOLE_OPEN_START else
+               "two runs further apart than the venue's lookback")
         return none(f"the {venue} fill capture has a HOLE from {hole[0]} to {hole[1]}: "
-                    "two runs further apart than the venue's lookback, so fills "
-                    "executed inside it may exist that no store holds and no "
-                    "later run can recover (R-F72-3)", len(allf), cover)
-    post = [r for r in allf if (_day(r.get("executed_at")) or "") >= grant
-            and (_day(r.get("executed_at")) or "") <= as_of]
-    post.sort(key=lambda r: (float(r.get("executed_at") or 0),
-                             str(r.get("fill_id"))))
+                    f"{how}, so fills executed inside it may exist that no store "
+                    "holds and no later run can recover (R-F72-3); a venue "
+                    "statement over the window closes it (tools/ibkr_backfill.py, "
+                    "F80 / CL-280)", len(allf), cover)
+    # F80 / CL-712: a fill whose time or side cannot be read refuses the
+    # reading by name; it never falls out of the book
+    untimed = [str(r.get("fill_id")) for r in allf if _day(r.get("executed_at")) is None]
+    if untimed:
+        return none(f"held fill(s) whose time is unreadable ({', '.join(untimed)}): "
+                    "the book cannot say whether they fall after the grant",
+                    len(allf), cover)
+    post = [r for r in allf if grant <= _day(r.get("executed_at")) <= as_of]
+    unsided = [str(r.get("fill_id")) for r in post
+               if str(r.get("side", "")).lower() not in _SIDE]
+    if unsided:
+        return none(f"held fill(s) whose side is unreadable ({', '.join(unsided)}): "
+                    "a fill is never signed by default", len(post), cover)
+    post.sort(key=lambda r: (_instant(r.get("executed_at")), str(r.get("fill_id"))))
     fx = {"GBP": 1.0, **dict(fx_to_gbp or {})}
     unrated = sorted({_quote(r) for r in post} - set(fx))
     if unrated:
@@ -220,7 +269,7 @@ def read_book(venue: str, as_of: str, *, fills: Optional[Sequence[dict]] = None,
                     "the bankroll is GBP and currencies are never mixed",
                     len(post), cover)
     cs = CapitalState()
-    cash, pos, last_px = 0.0, {}, {}
+    cash, pos, last_px, sym_ccy = 0.0, {}, {}, {}
     cs.observe(equity=lim.capital_gbp, computed_at=grant)
     for r in post:
         sym = str(r.get("symbol"))
@@ -228,7 +277,8 @@ def read_book(venue: str, as_of: str, *, fills: Optional[Sequence[dict]] = None,
         q = float(r.get("quantity") or 0.0)
         px = float(r.get("price") or 0.0) * rate
         fee = float(r.get("fee") or 0.0) * rate
-        sign = 1.0 if str(r.get("side", "")).lower() == "buy" else -1.0
+        sign = _SIDE[str(r.get("side", "")).lower()]
+        sym_ccy[sym] = _quote(r)          # CL-712: the mark takes the fill's currency
         pos[sym] = pos.get(sym, 0.0) + sign * q
         cash += -sign * q * px - fee
         last_px[sym] = px
@@ -240,7 +290,7 @@ def read_book(venue: str, as_of: str, *, fills: Optional[Sequence[dict]] = None,
         return none(f"open at {as_of} with no mark supplied: {sorted(missing)}",
                     len(post), cover)
     eq = lim.capital_gbp + cash + sum(
-        pos[s] * float(marks[s]) * fx[_quote({"symbol": s})] for s in open_syms)
+        pos[s] * float(marks[s]) * fx[sym_ccy[s]] for s in open_syms)
     cs.observe(equity=max(eq, 0.0), computed_at=as_of)
     dd = cs.drawdown()
     return BookReading(

@@ -1,0 +1,67 @@
+{
+ "fixed": {
+  "green": {
+   "I1": 0,
+   "I2": 0
+  },
+  "plants_red": {
+   "P1": true,
+   "P2": true,
+   "P3": true,
+   "P4": true,
+   "P5": true
+  },
+  "readings": 1149,
+  "worlds": 40,
+  "hole_fills": 803,
+  "max_plant_err_pp": {
+   "P1": 11.201,
+   "P2": 31.756,
+   "P3": 31.756,
+   "P4": 100.0,
+   "P5": 0.0
+  },
+  "plant_counts": {
+   "P1": 1092,
+   "P2": 1149,
+   "P3": 1103,
+   "P4": 1149,
+   "P5": 1149
+  },
+  "GREEN": true,
+  "PASS": true
+ },
+ "fresh": {
+  "green": {
+   "I1": 0,
+   "I2": 0
+  },
+  "plants_red": {
+   "P1": true,
+   "P2": true,
+   "P3": true,
+   "P4": true,
+   "P5": true
+  },
+  "readings": 630,
+  "worlds": 20,
+  "hole_fills": 336,
+  "max_plant_err_pp": {
+   "P1": 14.629,
+   "P2": 30.614,
+   "P3": 30.614,
+   "P4": 100.0,
+   "P5": 0.0
+  },
+  "plant_counts": {
+   "P1": 595,
+   "P2": 630,
+   "P3": 624,
+   "P4": 630,
+   "P5": 630
+  },
+  "GREEN": true,
+  "PASS": true
+ },
+ "fresh_seed": 20261113
+}
