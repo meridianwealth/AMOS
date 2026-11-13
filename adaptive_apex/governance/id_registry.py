@@ -2542,6 +2542,10 @@ CL_DISPOSITION: dict = {
     # F122 (2026-11-13, A8): CL-466 the PROVISIONAL label is off every sized basis, citing R-CL466-1
     # (ruled in addendum 1008); no mechanism changed (92ad88bb; vault 482b52a)
     "466": FOLDED_DONE,
+    # F87 (2026-11-13, A8): CL-295 the occasion must also hold on the labeller's own last depth bars,
+    # else STALE_EVIDENCE; CL-714 the raised row carries labeller_version; D7 section 3.2 built (7c543daa; vault a5b3ec5)
+    "295": FOLDED_DONE,
+    "714": FOLDED_DONE,
     # F79 (2026-11-13, A5): CL-277 a terminal IBKR stock fill's commission is read in the price's
     # unit on the read T2 makes, or withheld with its reason (bc732042, 5fc2f30e; vault 3d629e3)
     "277": FOLDED_DONE,

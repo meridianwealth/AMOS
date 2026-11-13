@@ -1180,8 +1180,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "8455e4900831584b181af8c2b05179ea794b02b6"~~   # its pin, struck 2026-11-13 by the F127 / CL-494 + CL-495 fold below
 #: ~~UNFOLDED_CL_BASELINE = 76   # 2026-11-13 by the F127 / CL-494 + CL-495 fold (A4, ledger addendum 1198; left since the pin 8455e49: CL-494, CL-495; arrived: none) MEASURED with tools/ratchet_pin.py at vault 3d629e3~~   # struck 2026-11-13 by the F79 / CL-277 fold below
 #: ~~UNFOLDED_CL_VAULT = "3d629e312af25a681761c7f6276bf610436df1d2"~~   # its pin, struck 2026-11-13 by the F79 / CL-277 fold below
-UNFOLDED_CL_BASELINE = 75   # 2026-11-13 by the F79 / CL-277 fold (A5; left since the pin 3d629e3: CL-277; arrived: none) MEASURED with tools/ratchet_pin.py at vault 3d629e3
-UNFOLDED_CL_VAULT = "3d629e312af25a681761c7f6276bf610436df1d2"
+#: ~~UNFOLDED_CL_BASELINE = 75   # 2026-11-13 by the F79 / CL-277 fold (A5; left since the pin 3d629e3: CL-277; arrived: none) MEASURED with tools/ratchet_pin.py at vault 3d629e3~~   # struck 2026-11-13 by the F87 / CL-295 + CL-714 fold below
+#: ~~UNFOLDED_CL_VAULT = "3d629e312af25a681761c7f6276bf610436df1d2"~~   # its pin, struck 2026-11-13 by the F87 / CL-295 + CL-714 fold below
+UNFOLDED_CL_BASELINE = 76   # 2026-11-13 by the F87 / CL-295 + CL-714 fold (A8; left since the pin 3d629e3: CL-295; arrived: CL-712, CL-713, and CL-714 logged and folded in this act) MEASURED with tools/ratchet_pin.py at vault a5b3ec5
+UNFOLDED_CL_VAULT = "a5b3ec582d81bfb00150f589125efaf99e641341"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1722,6 +1724,8 @@ FOLDED_CL_IDS = frozenset({
     "700",    # FOLDED_DONE (no register row) - the averaged-trading gate runs under t0_parity.hermetic_aux (F22, addendum 1194)
     "489",    # FOLDED_DONE (no register row) - J1-1 and J1-3 read an order EXECUTED while shut, per order (F126, addendum 1187)
     "466",    # FOLDED_DONE - item 11's PROVISIONAL label off every sized basis, citing R-CL466-1 (F122)
+    "295",    # FOLDED_DONE - the occasion reads the labeller's own memory as well as the whole history (F87)
+    "714",    # FOLDED_DONE - the raised row carries labeller_version (F87)
     "277",    # FOLDED_DONE - an IBKR fill's commission read in the price's unit, or withheld with its reason (F79)
     "673",    # FOLDED_DONE (no register row) - a ruled re-run starts at the working-line tip (F140, addendum 1171)
     "674",    # FOLDED_DONE (no register row) - a red's probe window ends at the pinned head (F140, addendum 1171)
