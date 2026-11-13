@@ -116,3 +116,26 @@ reads J1-3's class 3 under a removed guard as a measurement of the guard.
 - Any reference commit that is not byte-identical to the patch.
 - The Apex-side follow-on: the decline evidence (A7's file), the control and probe re-plants, and the plants named in
   1040 (iv). Those are the build's own, made after the sync.
+
+---
+
+## Dated addition, 2026-11-13, same day, still BEFORE the reference commit: SURFACE (e), THE GATES
+
+The four surfaces above are pytest and the reference validator. A gate runs at a close and at the nightly promotion,
+not in pytest, so the closure run could not see one. Reading `tests/test_j1_anti_vacuity_probe.py` named one that
+reads J1-3: `scripts/mc_j1_session_vacuity.py`.
+
+*Measured* with the drafted oracle applied to the worktree's port, and restored afterwards (checked with `cmp`), at the
+gate's defaults (200 worlds, seed 20261003):
+
+| Run | Before | With the drafted oracle |
+|---|---|---|
+| the gate | GREEN: I1, I2 and I3 OK; I4 119/200 = 0.5950 | **GREEN, identical**: I1, I2 and I3 OK; I4 119/200 = 0.5950 |
+| plant: scenario unconditional | RED (exit 1) | RED (exit 1) |
+| plant: record control sees the guard | RED (exit 1) | RED (exit 1) |
+
+**PREDICTED: the gate does not move.** I4 counts worlds where J1-3's verdict MOVES when the guard is removed. It still
+moves, from PASS to a class-3 FAIL instead of a class-1 FAIL, in the same 119 worlds. I2 compares each control's verdict
+with the guard live and with it gone, and that identity holds whatever class the control returns. This is the
+consequence section's finding seen from the gate: the guard's absence is still DETECTED at the scenario layer, at
+class 3 rather than class 1.
