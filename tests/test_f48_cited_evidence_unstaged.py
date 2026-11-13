@@ -215,3 +215,67 @@ def test_the_stager_prints_a_paste_line_for_a_named_peer(repo, monkeypatch, caps
     out = capsys.readouterr().out
     assert ("paste: Travels WITHOUT its cited files, named by the committer: "
             "addendum 501 (scripts/mc_peer.py).") in out
+
+
+# ---- F48 / CL-173: a committed file the INDEX deletes -----------------------
+# The fault row (CL-173) read the shared index as the wrong tree. Routed (R4
+# step 4, who consumes the verdict): the stager's index IS the next plain
+# commit, so a cited HEAD file the index lacks is a staged DELETION the
+# commit would make — refusing is right, the reason and the remedy were not.
+# The commit route (`tools/safe_commit.py`) judges HEAD's tree plus its paths
+# and never meets it. research/R-CL173-stale-index-evidence.md.
+
+def test_cl173_plant_a_named_peer_cannot_carry_a_cited_file_the_index_deletes(repo):
+    """RED plant: a peer's addendum, NAMED, cites a committed file the index
+    has a staged deletion of. Before CL-173 it went to `allowed`, so the
+    commit passed and DELETED the evidence while recording it as travelling
+    without its basis."""
+    _git(repo, "rm", "--cached", "-q", "scripts/old.py")
+    wt = HEAD_LEDGER + _add(501, "Re-reads `scripts/old.py`.")
+    v = _judge(repo, wt, allow=(501,))
+    assert not v.ok
+    assert [c.rel for c in v.deleted] == ["scripts/old.py"]
+    assert v.allowed == () and v.refused == ()
+    assert any("DELETE" in r and "git reset -q --" in r for r in v.reasons)
+    assert not any("--allow-unstaged-evidence" in r for r in v.reasons)
+
+
+def test_cl173_twin_the_same_citation_with_a_whole_index_passes(repo):
+    """GREEN twin: the same path, the same named peer, a healthy index."""
+    wt = HEAD_LEDGER + _add(501, "Re-reads `scripts/old.py`.")
+    v = _judge(repo, wt, allow=(501,))
+    assert v.ok and v.deleted == () and v.refused == ()
+
+
+def test_cl173_my_own_deleted_citation_is_refused_with_the_restore_remedy(repo):
+    _git(repo, "rm", "--cached", "-q", "scripts/old.py")
+    v = _judge(repo, HEAD_LEDGER + _add(501, "`scripts/old.py`"), mine=(501,))
+    assert not v.ok and [c.mine for c in v.deleted] == [True]
+    assert not any("pass them as paths" in r for r in v.reasons)
+
+
+def test_cl173_the_commit_routes_tree_cannot_be_refused_by_a_stale_index(repo):
+    """`safe_commit.ledger_reasons` passes HEAD's tree as `index`: a stale
+    shared index never decides it (the route's commit is HEAD + its paths)."""
+    _git(repo, "rm", "--cached", "-q", "scripts/old.py")
+    tree = _git(repo, "ls-tree", "-r", "--name-only", "HEAD").split()
+    v = _judge(repo, HEAD_LEDGER + _add(501, "`scripts/old.py`"),
+               mine=(501,), index=tree)
+    assert v.ok and v.deleted == ()
+
+
+def test_cl173_the_stager_names_the_deletion_and_every_uncited_one(repo, monkeypatch, capsys):
+    _put(repo, "scripts/other.py")
+    _git(repo, "add", "scripts/other.py")
+    _git(repo, "commit", "-q", "-m", "other")
+    _git(repo, "rm", "--cached", "-q", "scripts/old.py", "scripts/other.py")
+    _put(repo, "MILESTONE_LEDGER.md", HEAD_LEDGER + _add(501, "`scripts/old.py`"))
+    mod = _stager(monkeypatch, repo)
+    assert mod.main(["--mine", "501"]) == 1
+    out = capsys.readouterr().out
+    assert "WOULD DELETE COMMITTED EVIDENCE: 1" in out
+    assert "yours addendum 501: scripts/old.py" in out
+    assert "STAGED DELETIONS YOU DID NOT PASS: 2" in out
+    assert "scripts/other.py" in out
+    staged = _git(repo, "diff", "--cached", "--name-status").split()
+    assert "MILESTONE_LEDGER.md" not in staged

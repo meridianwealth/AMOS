@@ -38,6 +38,17 @@ with `--allow-unstaged-evidence N` once its owner says so, and the stager
 prints a line saying so for the commit message. It also names, as advice,
 the files HEAD's ledger ALREADY cites that no commit holds. The re-proof
 after the add judges the real index.
+
+F48 / CL-173: this tool's index IS the next plain commit, so a cited file
+HEAD holds and the index lacks is a staged DELETION the commit would make. It
+is refused as that — `WOULD DELETE COMMITTED EVIDENCE` — with the restore
+(`git reset -q -- <file>`, HEAD unchanged) as its remedy, whoever wrote the
+addendum; `--allow-unstaged-evidence` cannot excuse it. Every OTHER staged
+deletion of a committed file that you did not pass as a path is named too
+(`STAGED DELETIONS YOU DID NOT PASS`, advice): on 2026-10-09 a stale shared
+index held twenty, and any plain commit from it would have deleted them all.
+The commit route, `tools/safe_commit.py`, commits HEAD plus its own paths and
+never meets either.
 """
 
 from __future__ import annotations
@@ -113,6 +124,14 @@ def _where(n: int) -> str:
 
 def _report_evidence(e) -> None:
     """F48 / CL-148: what the commit would carry without its files."""
+    deleted = getattr(e, "deleted", ())
+    if deleted:
+        print(f"  WOULD DELETE COMMITTED EVIDENCE: {len(deleted)} (CL-173 — "
+              f"HEAD holds it, the index has a staged deletion; restore with "
+              f"git reset -q -- <file>, HEAD unchanged)")
+        for c in deleted:
+            print(f"      {'yours' if c.mine else 'peer '} {_where(c.number)}: "
+                  f"{c.rel}")
     print(f"  CITED EVIDENCE NOT IN THIS COMMIT: {len(e.refused)} refused, "
           f"{len(e.allowed)} named as travelling without it")
     for c in e.refused:
@@ -140,6 +159,29 @@ def _report_evidence(e) -> None:
             print(f"      {_where(n)}: {', '.join(sorted(rels))}")
     for r in e.reasons:
         print(f"  REFUSED: {r}")
+
+
+def _report_foreign_deletions(paths) -> None:
+    """F48 / CL-173: every staged deletion of a committed file the caller
+    did not pass. Advice, not a refusal: the stager proves the LEDGER, and a
+    deletion a peer staged on purpose is theirs to commit — but a plain
+    commit from this index carries it, so it is named before that commit."""
+    out = subprocess.run(["git", "diff", "--cached", "--name-only",
+                          "--diff-filter=D", "-z"], cwd=REPO_ROOT,
+                         capture_output=True)
+    if out.returncode != 0:
+        print("  STAGED DELETIONS: git could not list them — read "
+              "git diff --cached --diff-filter=D before committing")
+        return
+    given = {Path(p).as_posix().removeprefix("./") for p in paths}
+    gone = [p for p in out.stdout.decode("utf-8", "replace").split("\0")
+            if p and p not in given]
+    if gone:
+        print(f"  STAGED DELETIONS YOU DID NOT PASS: {len(gone)} — a plain "
+              f"commit from this index DELETES each (restore one with "
+              f"git reset -q -- <file>):")
+        for p in gone:
+            print(f"      {p}")
 
 
 def main(argv=None) -> int:
@@ -174,6 +216,7 @@ def main(argv=None) -> int:
     print(f"LEDGER STAGE PROOF over HEAD — {'OK' if ok else 'REFUSED'}")
     _report(v)
     _report_evidence(e)
+    _report_foreign_deletions(args.paths)
     if not ok:
         print("Nothing staged.")
         return 1
@@ -190,7 +233,8 @@ def main(argv=None) -> int:
     if (not again.ok or again.travelling != v.travelling
             or again.travelling_notes != v.travelling_notes
             or again.mine_notes != v.mine_notes
-            or not e_again.ok or e_again.allowed != e.allowed):
+            or not e_again.ok or e_again.allowed != e.allowed
+            or e_again.deleted != e.deleted):
         print("STAGED BLOB DIFFERS from what was proved — another session "
               "wrote between the proof and the add, or a path did not "
               "stage. Re-proved:")

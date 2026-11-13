@@ -503,6 +503,10 @@ class EvidenceVerdict:
     judged: bool = True               # False: git could not answer
     reasons: Tuple[str, ...] = field(default=())
     recited: Tuple[Cited, ...] = field(default=())  # HEAD already owes these
+    #: F48 / CL-173: cited files HEAD HOLDS that the judged tree does not —
+    #: the commit would DELETE them (a staged deletion in the index). Refused
+    #: for mine and peers alike; naming cannot excuse one.
+    deleted: Tuple[Cited, ...] = field(default=())
 
 
 def _cited_tokens(text: str) -> Tuple[str, ...]:
@@ -585,7 +589,18 @@ def evidence_not_in_commit(head_text: str, wt_text: str, root,
     holds (read from git when None); `also_staged` the explicit paths the
     caller is about to stage with the ledger. A file is IN THE COMMIT when
     it is in either. `allow`: another session's addenda the caller names
-    as travelling without their files, by number."""
+    as travelling without their files, by number.
+
+    F48 / CL-173: `index` is the TREE THE COMMIT WILL HAVE, less the paths
+    being staged. Left None it is the shared index, which is right only for
+    a caller whose commit IS the index (`tools/stage_ledger.py`, then a plain
+    commit); a caller that commits HEAD plus its own paths passes HEAD's tree
+    (`tools/safe_commit.py` `ledger_reasons`), so a stale shared index cannot
+    decide its verdict. A cited file HEAD holds and that tree lacks is NOT
+    unstaged evidence: the commit would DELETE it. It goes to `deleted`,
+    refused whoever wrote the addendum, with the restore as its remedy —
+    never `--allow-unstaged-evidence`, which would record a committed basis
+    as missing."""
     from pathlib import Path
 
     from adaptive_apex.governance.citation_check import _git_lines
@@ -637,7 +652,7 @@ def evidence_not_in_commit(head_text: str, wt_text: str, root,
     # hostage to an orphan nobody live can commit (found 2026-10-08 on the
     # live tree: addendum 653 cites F43's never-committed module by name, as
     # the module it does NOT duplicate). It stays named, as debt.
-    refused, allowed, reread = [], [], []
+    refused, allowed, reread, deleted = [], [], [], []
     seen = set()
     for number, tok, rel in carried:
         # one entry per (addendum, file): a path and its bare basename name
@@ -646,7 +661,9 @@ def evidence_not_in_commit(head_text: str, wt_text: str, root,
             continue
         seen.add((number, rel))
         c = Cited(number, tok, rel, number in mine_set)
-        if rel in owed:
+        if rel in in_head:
+            deleted.append(c)
+        elif rel in owed:
             reread.append(c)
         elif not c.mine and number in allow_set:
             allowed.append(c)
@@ -654,6 +671,16 @@ def evidence_not_in_commit(head_text: str, wt_text: str, root,
             refused.append(c)
 
     reasons = []
+    if deleted:
+        nums = sorted({c.number for c in deleted})
+        files = sorted({c.rel for c in deleted})
+        reasons.append(
+            f"this commit would DELETE {len(files)} committed file(s) that "
+            f"addend{'um' if len(nums) == 1 else 'a'} {nums} cite — HEAD holds "
+            f"them and the index does not (a staged deletion; a stale index "
+            f"is the usual cause). Restore the index entries, HEAD unchanged: "
+            f"git reset -q -- {' '.join(files)} — then stage again. Naming "
+            f"the addendum does not apply: its basis IS committed")
     own = [c for c in refused if c.mine]
     peer = [c for c in refused if not c.mine]
     if own:
@@ -673,7 +700,8 @@ def evidence_not_in_commit(head_text: str, wt_text: str, root,
             f"commit then carries the claim without its basis, and says so)")
     return EvidenceVerdict(ok=not reasons, refused=tuple(refused),
                            allowed=tuple(allowed), head_debt=debt,
-                           reasons=tuple(reasons), recited=tuple(reread))
+                           reasons=tuple(reasons), recited=tuple(reread),
+                           deleted=tuple(deleted))
 
 
 def snapshot_citations(head_text: str, wt_text: str, root,

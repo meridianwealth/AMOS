@@ -27,6 +27,16 @@ Six rules read the IDENTICAL world through `ledger_stage`:
                            hostage (addendum 653, the day it was built) -> RED
     --plant-mine-only      judges only the caller's own text: lets a
                            peer's addendum travel without its files     -> RED
+    --plant-head-skip      F48 / CL-173's OWN proposed repair: skip any
+                           cited file HEAD holds. The stager's index IS
+                           the next commit, so a cited HEAD file the
+                           index has a staged deletion of would be
+                           DELETED while the check passed            -> RED
+
+CL-173 (2026-11-13) added the kind `index_deleted`: a file HEAD holds, on
+disk, whose index entry is a staged deletion. Its truth is REFUSE whoever
+wrote the addendum and whether or not it is named: naming says the basis is
+not yet committed, and here it is committed and about to be removed.
 
 Run twice and diff: the record carries no path, pid or clock.
 
@@ -56,17 +66,18 @@ R24 = {
             "--plant-path-states: refuse path_states UNTRACKED only -> RED (code-root and non-.py files pass)",
             "--plant-head-tree: in HEAD's tree or refused -> RED (files staged with the ledger refused)",
             "--plant-no-orphan-exemption: re-citing HEAD's debt refused -> RED (a correct commit held hostage)",
-            "--plant-mine-only: only the caller's text judged -> RED (a peer's addendum travels without its files)"],
+            "--plant-mine-only: only the caller's text judged -> RED (a peer's addendum travels without its files)",
+            "--plant-head-skip: CL-173's proposed repair, skip what HEAD holds -> RED (a cited file the index deletes passes)"],
     "green": ["the unplanted run: evidence_not_in_commit refuses exactly the constructed truth, 0 errors over every world; exit 0"],
     "same_path": "every rule reads the identical generated git repository, HEAD ledger and working-tree ledger through ledger_stage",
-    "seeds": {"fixed": [20261008], "fresh": "--seed <run day> on demand"},
+    "seeds": {"fixed": [20261008], "fresh": "--seed <run day> on demand (CL-173: 739568 = 2026-11-13's ordinal)"},
 }
 
 #: kind -> (where the file lives, does the citation's absence REFUSE?)
 KINDS = ("committed", "staged", "passed", "untracked_code", "untracked_bare",
          "untracked_evidence", "untracked_note", "untracked_py_evidence",
          "ignored", "missing",
-         "outside", "orphan")
+         "outside", "orphan", "index_deleted")
 OFFENDING = {"untracked_code", "untracked_bare", "untracked_evidence",
              "untracked_note", "untracked_py_evidence"}
 #: chosen a priori so each rule's failure mode has worlds to show itself in
@@ -74,7 +85,9 @@ OFFENDING = {"untracked_code", "untracked_bare", "untracked_evidence",
 WEIGHT = {"committed": 10, "staged": 10, "passed": 10, "untracked_code": 2,
           "untracked_bare": 2, "untracked_evidence": 2, "untracked_note": 2,
           "untracked_py_evidence": 2,
-          "ignored": 6, "missing": 6, "outside": 4, "orphan": 10}
+          "ignored": 6, "missing": 6, "outside": 4, "orphan": 10,
+          # CL-173, chosen a priori (R1): as rare as one offending kind
+          "index_deleted": 2}
 SEAMS = "\nRULINGS: none.\nFILES: as cited.\n"
 
 
@@ -103,6 +116,7 @@ def world(rng: random.Random, base: Path, i: int):
     _put(root, ".gitignore")
     (root / ".gitignore").write_bytes(b"data/\n")
     _put(root, "scripts/base.py")
+    _put(root, "scripts/kept.py")                # CL-173: index_deleted's file
     orphan = f"scripts/orphan_{i}.py"
     head = "# Ledger\n" + _add(100, "`scripts/base.py`")
     has_orphan = rng.random() < 0.5
@@ -164,6 +178,9 @@ def world(rng: random.Random, base: Path, i: int):
                 _put(root, tok)
             elif kind == "missing":
                 tok = f"zipline/finance/c_{tag}.py"
+            elif kind == "index_deleted":
+                tok = "scripts/kept.py"
+                _git(root, "rm", "--cached", "-q", "--ignore-unmatch", tok)
             elif kind == "outside":
                 _put(base, f"o_{tag}.py")
                 tok = f"../o_{tag}.py"
@@ -172,6 +189,8 @@ def world(rng: random.Random, base: Path, i: int):
             body.append(f"`{tok}`")
             cites.append((n, own, named, kind))
             if kind in OFFENDING and (own or not named):
+                truth = True
+            if kind == "index_deleted":          # CL-173: never excusable
                 truth = True
         wt += _add(n, " ".join(body))
     # a note inside the OLD block 100, sometimes the caller's
@@ -237,10 +256,20 @@ def rule_mine_only(root, head, wt, mine, under, allow, staged, _cites):
     return any(c.mine for c in v.refused)
 
 
+def rule_head_skip(root, head, wt, mine, under, allow, staged, _cites):
+    """CL-173's proposed repair: a cited file HEAD holds is in the commit"""
+    tree = cc._git_lines(root, "ls-tree", "-r", "--name-only", "HEAD") or []
+    index = cc._git_lines(root, "ls-files", "--cached") or []
+    v = ls.evidence_not_in_commit(head, wt, root, mine, under, allow,
+                                  also_staged=staged,
+                                  index=sorted(set(tree) | set(index)))
+    return not v.ok
+
+
 RULES = {"f48": rule_f48, "pre-f48": rule_pre_f48,
          "path-states": rule_path_states, "head-tree": rule_head_tree,
          "no-orphan-exemption": rule_no_orphan_exemption,
-         "mine-only": rule_mine_only}
+         "mine-only": rule_mine_only, "head-skip": rule_head_skip}
 
 
 def run(seed: int, n_worlds: int) -> dict:
@@ -287,7 +316,8 @@ def main(argv=None) -> int:
     ap.add_argument("--worlds", type=int, default=200)
     ap.add_argument("--out", default=str(REPO / "artifacts" / "mc_f48_cited_evidence.json"))
     ap.add_argument("--no-real", action="store_true")
-    for p in ("pre-f48", "path-states", "head-tree", "no-orphan-exemption", "mine-only"):
+    for p in ("pre-f48", "path-states", "head-tree", "no-orphan-exemption", "mine-only",
+              "head-skip"):
         ap.add_argument(f"--plant-{p}", action="store_true")
     args = ap.parse_args(argv)
     rec = run(args.seed, args.worlds)
