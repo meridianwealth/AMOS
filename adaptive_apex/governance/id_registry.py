@@ -2535,6 +2535,11 @@ CL_DISPOSITION: dict = {
     "538": FOLDED_DONE,
     # F138 (2026-11-12, A9, same addendum): CL-680 no runner re-tags or strips a strategy id (6d6e2841; vault 784c0f1)
     "680": FOLDED_DONE,
+    # F114 (2026-11-13, A9, ledger addendum 1183): CL-399 ISUS's measured gaps are six sentences and a
+    # schedule refuses one string of them; CL-688 the parameter set and the intraday profile refuse it too
+    # (e57bf3be; vault 15a4d72)
+    "399": FOLDED_DONE,
+    "688": FOLDED_DONE,
     # F160 (2026-11-12, A10, ledger addendum of this date): CL-681 a build-order hold is worded as one, never as a
     # ruling hold (d81ca782; vault 4a71807)
     "681": FOLDED_DONE,
