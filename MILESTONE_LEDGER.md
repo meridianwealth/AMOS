@@ -101158,3 +101158,62 @@ LEFTOVERS: a `--no-note` reason can become a ritual, as Urbach's checklist did �
 FILES. `adaptive_apex/health/fix_loop.py` (`hand_event`, `hand_progress`, `progress_block`, and new `hand_research`, `carry_refusal`, `_committed_notes`, `_predecessors`, `NOTE_DIR`, `PLACEHOLDER_HOLDER`), `scripts/fix_loop.py`, `tools/assignments.py`, `adaptive_apex/governance/dispatcher.py` (`CARRY_WORDS`, `start_lines`), `FIX_DRILL.md` (a dated addition), `tests/test_cl682_research_carry.py` (new), `research/R-F167-research-carry.md` (new). Vault: `05-build/open-items.md`, the CL-682 Status cell, at 47da5e4.
 
 *Dated note under addendum 1213, 2026-11-13 (session amos-assistant) - CL-537 (F137): Hussain DIRECTS removal of the leftover release-estate copies in the system Temp folder.* A3 measured about 19:30Z: 558 amos-release-inventory-* folders, 543 holding a full estate_copy (about 2.1-2.5 GB each, about 1.2 TB together), 337 amos-release-base-*, 25 amos-replay-*; arriving at 16-105 a day; C: 661 GB free at 83% (2,994 GB on 11-03), so full in about 3-7 days, which would stop every loop's writes. Cause: five callers of tools/release.py _hermetic_release never remove the copy they make. amos-assistant verified df and the counts, and sampled the 60 oldest inventory folders: no junction points outside its folder. Asked to remove those more than 24 h old with no live owner, junction-first, leaving elevated/unreadable folders alone, he asked what happened in one line, then said: "okay do it". A3 removes them with a dry-run listing kept as a record, re-checking each junction at removal and skipping any that points outside its folder; A3 also builds the owner-record and end-of-run removal so new copies do not accumulate.
+
+## Addendum 1214 — F38 CL-135 FIXED and folded: the counterfactual re-judge measures every class regime-lag dial before the pool, so no worker's scheduling chooses it (session A2, worktree wt-A2; 2026-11-13)
+
+**Asked for.** F38-REJUDGE-DIAL-RACE#1, row CL-135, handed to A2 on 2026-11-13 (batch B-1b, Hussain's "yes"). The row was logged by the F31 fold of CL-118 on 2026-10-07 as latent.
+
+**The defect, with its file and quote (R4).** `scripts/counterfactual_cost_rejudge.py` runs the loop's judge in a `multiprocessing.Pool`, and every worker's `redirect_loop_paths` points the loop's `DIALS` at one scratch file. `scripts/loop_background.py` `_class_dial_measure`: *"The class's regime-lag dial: measured once, counted (R-CL-19)"*, on the class's *"first instrument in the background sweep"*. A pool has no sweep order, so the instrument was whichever worker's cell reached `judge_survivor` first. The read-modify-write was also unguarded, so a later worker's write could replace an earlier one inside one run. Step 2 answered: the docstrings are silent on a pool. Clause (b) applies, so the claim survives. R-CL-19's scope stops at one process.
+
+**The gap (R3).** What was missing: any rule, in a harness that runs the judge in a pool, for which series a learned class dial is measured on, and any record of it. What the system did without it: scheduling chose the dial, and no summary named it.
+
+**Built (afdd7693).**
+- `adaptive_apex/research/loop_sandbox.py`:
+  - `dial_class_key` is the loop's two key lines, pinned by a test that reads the loop's source.
+  - `loop_dial_statistic` is the loop's statistic, pinned by a parity test against `_class_dial_measure` on a redirected loop: same median, transitions and unresolved.
+  - `measure_class_dials` measures each needed key on the first instrument of its class, in sorted universe order, that serves at least `min_bars` bars with regime labels; an unreadable class is left UNSEEDED, never guessed.
+  - Also `dial_seeded`, `scratch_path_for`, `read_class_dials`, and `install_class_dials`, which serves per-worker stores and refuses a live one.
+- `scripts/counterfactual_cost_rejudge.py`:
+  - `_seed_class_dials` runs in the parent before the pool, inside the write fence, and writes the scratch store.
+  - `_worker_dials`: a worker reads the store and never writes it.
+  - `_one_cell` refuses a cell whose class was not seeded (`DIAL_UNSEEDED`, counted in neither judged nor passed).
+  - The summary's `dials` records each key's basis (instrument, bars, span, transitions, unresolved, passed over) and `store_held_at_end`.
+  - `MIN_SERIES_BARS` names the existing 504. The loop is not edited (R-15).
+
+**What the mechanism does that the check does not require (R3).**
+- The instrument comes from the UNIVERSE, not the cells, so every cost point of one weekly curve judges against the same dials.
+- Every dial's provenance is on the record.
+- An unseeded class is refused rather than measured.
+- The same helper serves the per-worker shape, which `scripts/mc_cost_wiring_proposal.py` has.
+
+**Proof.**
+- **Own measurement** (a scratch copy of the live cache; today's population at cost 0: 5,231 cells, 1,114 crypto instrument-intervals): the dial is **0.0 on all 1,114**, so the race moved no verdict. The shipped seed on real series seeds 5 keys, all 0.0, fence hermetic, in 9.9 s. Reversed and cut to one cost point, it picks the same instrument.
+- **Gate** `scripts/mc_cl135_dial_seed.py` (R24; seeds 7, 11 and fresh 739933; 60 worlds each; a real Pool at one worker forward, one reversed and four with jitter; dials that differ by instrument):
+  - the shipped arm breaks no invariant;
+  - no-seed, from-cells, per-worker and no-refusal are all RED;
+  - the no-seed arm also breaks I1 inside one run, which is the lost update.
+  - Record `artifacts/mc_cl135_dial_seed.json`.
+- **Plants:** `tests/test_cl135_dial_seed.py`, 11 tests. The race plant is RED on 36f92422 with `[3.0, 3.0] == [5.0, 5.0]`; the twin is GREEN before and after.
+- **Research note:** `research/R-CL135-rejudge-dial-race.md`, with the graded sources (Lu et al. ASPLOS 2008; Lamb and Zacchiroli 2022; Sandve et al. 2013; and, arguing the other way, the National Academies 2019 report and our own CL-03 measurement). The three legs agree. Where they part (no fix is needed while every dial is 0.0), the A sources decide: the invariance is an accident of a statistic that cannot fail.
+
+**A test edited (S2, by function identity).** `tests/test_counterfactual_fence.py` `worker` fixture: the hand-built worker state gains `"dials": {"24-7": 0.0}`, the field a real worker now carries. No assertion changed. 8 collected before and after.
+
+**Found beside it, logged by the door, owned by A2.** **CL-715** (F01-JUDGE-VALIDATION-SET, K05; repo lines 9ac2f477, vault f07adee). The class dial is measured over the whole series, holdout included. The stale-share shadow on the same estimator reads the development window only, because *"a reading of them over the holdout would put held-out prices into a gate-1 record"*. That is clause (a). It is latent: 0.0 on both windows on all 1,114 candidates.
+
+**Also landed this session, on amos-assistant's routing (c39a55d3).** A fix to F169's own build: 30315369's `scripts/measure_cl686_vintage_residue.py` read the tester registry raw, which turned `tests/test_cl395_void_reach.py` red (found by A5). It is now DECLARED as a read-only observer in `adaptive_apex/governance/registry_reader_census.py`. Focused: 17 collected, 17 passed.
+
+**Folded (this addendum's commit).** CL_DISPOSITION gains "135" FOLDED_DONE, and FOLDED_CL_IDS gains it. The unfolded ratchet stays at 71, with its pin moved from vault 864624d to a0ad2b4, MEASURED with tools/ratchet_pin.py (left since the pin: CL-135; arrived: CL-716, A8's door row). The prior pin, A3's, is struck in place. The vault Status cell (f07adee) cited "ledger addendum 1207". 1206 (A5) and 1208 (A4) landed first, and the append tool takes only max+1, so this block is 1214 (1209 to 1214 went to peers between my read and my landing). The cell's 1207 is struck to 1214 in the vault.
+
+**Suite.**
+- Build, focused (CL-706): 29 files, **755 collected, 755 passed**.
+- Fold, focused: `test_one_register`, `test_id_registry`, `test_fold_clusters_open_work`, `test_health_benchmark` and `test_cl135_dial_seed`, **185 collected, 185 passed**.
+
+LEFTOVERS: the class dial reads the holdout while the stale-share shadow reads the dev window only — `CL-715 — logged by the door into F01-JUDGE-VALIDATION-SET, owned by A2`
+
+LEFTOVERS: scripts/mc_cost_wiring_proposal.py still measures a dial per worker — `LIMIT — a dated research gate of 2026-10-08 that nothing schedules, every dial it could measure is 0.0 today, and loop_sandbox.install_class_dials is the seam for it if it is ever re-run`
+
+LEFTOVERS: the seeded dial's instrument follows the universe the run reads, so discovery can move it between weekly runs — `LIMIT — fixed within one run and every cost point of it, and named on each summary's dials basis`
+
+RULINGS: none asked. None needed: the loop and its statistic are unchanged, no figure or threshold moved, and the harness's verdicts are never counted.
+
+FILES. `adaptive_apex/research/loop_sandbox.py`, `scripts/counterfactual_cost_rejudge.py`, `scripts/mc_cl135_dial_seed.py` (new), `artifacts/mc_cl135_dial_seed.json` (new), `tests/test_cl135_dial_seed.py` (new), `tests/test_counterfactual_fence.py` (`worker`), `research/R-CL135-rejudge-dial-race.md` (new) (all afdd7693); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (9ac2f477, the door's lines for CL-715); `adaptive_apex/governance/registry_reader_census.py` (c39a55d3); `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (the fold's data lines); `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md`: the CL-135 Status cell and the CL-715 row (f07adee), and the cell's number struck to 1214.

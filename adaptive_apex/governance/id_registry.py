@@ -2718,6 +2718,10 @@ CL_DISPOSITION: dict = {
     # whole (creation_funnel._ledger_rows); the byte tail bounds only the count-bounded cells read
     # (472fafc7; vault 4138db1)
     "709": FOLDED_DONE,
+    # F38 (2026-11-13, A2, addendum 1214): CL-135 the counterfactual re-judge seeds every class
+    # regime-lag dial in the parent before the pool, from the sorted universe; workers only read it
+    # and refuse an unseeded class (afdd7693; vault f07adee)
+    "135": FOLDED_DONE,
 }
 
 
