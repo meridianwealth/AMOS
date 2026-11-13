@@ -2054,6 +2054,15 @@ CLUSTERS = (
         tier=3,
         note="Logged by A3 at amos-assistant's request (2026-11-13) after F178 / CL-704 closed; raised by A6. Needs a ruling on WHERE G6-2 gates before any build. DECLINED PROPOSALS at intake — F101-SIZER-OMITS-DEPLOYED-FLAT: that mechanism is the sizer's fee basis; this is no reader of the edge bound; F122-SIZE-BY-EVIDENCE-RULING: that mechanism is the sizer label and its ruling (item 11); this is no reader of the edge bound; F16-PAPER-AND-FORWARD-EVIDENCE: that mechanism is the forward series itself (oversampling, quiet vs stuck); this is a consumer missing downstream of it; F178-G62-REPEATED-LOOK: that mechanism is how the bound is computed (repeated look), now fixed; this is that no decision reads the bound.",
     ),
+    Cluster(
+        key="F182-LIVE-DISK-UNWATCHED",
+        mechanism="nothing reads the live disk's free space, so its filling is told to nobody",
+        rows=("717",),
+        founded_on=("717",),
+        files=("adaptive_apex/alerts/rules.py",),
+        tier=2,
+        note="found by A3 in F137 / CL-537 on 2026-11-13 DECLINED PROPOSALS at intake — F10-LOOP-COST-INPUT: its mechanism is a loop's cost input; this is a disk capacity no rule reads; F104-NO-BACKUP: its mechanism is the backup copy itself; backup reads only its own destination, not the live disk; F116-RECEIPT-CHAIN-WATCH: its mechanism is the receipt chain's continuity; this is free space on the volume, which no receipt carries.",
+    ),
 )
 
 

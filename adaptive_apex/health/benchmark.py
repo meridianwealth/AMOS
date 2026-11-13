@@ -1906,6 +1906,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-715": "K05",
     # G6-2's single-look bound built (CL-704) but no production path reads it
     "CL-716": "K03",
+    # no watch on the live disk's free space; found by A3 in F137
+    "CL-717": "K17",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
