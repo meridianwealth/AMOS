@@ -100170,3 +100170,46 @@ FILES. `adaptive_apex/health/loop_stages.py`, `adaptive_apex/health/store_livene
 
 Evidence: the live stores this addendum cites (the receipt chain, the vintage ledgers) are held at evidence@c0acf1f2e17b.
 Numbering: this addendum was drafted as 1186, then 1189; 1186 is A7's, 1187 A8's, 1188 A6's, 1189 A9's and 1190 A4's. The vault cells that cited the earlier numbers are corrected by strike (a1117b9a, 90fb5e1a).
+
+## Addendum 1190 — F161-TEMP-SCRATCH-LITTER: CL-664 FIXED — a gate run's and a suite run's scratch goes with the run, and a removal no longer fails silently on git's read-only files (session A4, worktree wt-A4; 2026-11-13)
+
+**The hand.** F161-TEMP-SCRATCH-LITTER#1, row CL-664, dispatched 2026-11-13 at A4's F110 close submit. It was built on amos-assistant's word that the research-only hold was F21's ALONE claim, now ended, and that the tier order is a priority, not a block (bc799c88).
+
+**Route (R4).** The claim: about 120,000 scratch folders, with `conftest.py` named as the owner (*"no suite-scoped temp root"*).
+- **The store, 2026-11-13:** **146,606 folders** in this account's system temp folder. `mc-hc-` 44,696, `mc-s28f-wt-` 28,406, `mc-git-promotion-` 14,261, `wt_test_` 6,897, then about 25 smaller prefixes. 2,947 to 17,326 new folders a day over the last ten days.
+- **The finding the row did not have (step 5):** the callers that DID remove their scratch, with `shutil.rmtree(..., ignore_errors=True)`, leaked anyway. Every surviving file read in the `mc-s28f-wt-`, `mc-git-promotion-`, `mc-cl594-`, `wt_test_` and `shl_` folders was a read-only `.git/objects` file. Python's `shutil` docs: *"If ignore_errors is true, errors resulting from failed removals will be ignored"*.
+- **And the row's owner reading was overturned:** the largest prefixes are GATES, made at every hour (only 16% to 19% between 00:00 and 04:00) by closes, promotions and release builds through `release_gates.run_gates`, which no conftest reaches. A suite-only root would have left about 100,000 of the 146,606.
+
+**Built (c60a0de9).**
+- **`adaptive_apex/governance/scratch.py`.** `remove_tree` is the stdlib's documented read-only recipe, and it RETURNS what it could not remove. Owned roots carry an owner record (pid and create time). `sweep` removes a root only when `loop_record.process_alive` reads its owner as definitely dead; an unknown reading removes nothing.
+- **`release_gates._default_runner`.** Every gate run makes one owned root, hands it to the gate and all its children through `tempfile`'s own TMPDIR, TEMP and TMP order, and removes it when the run ends, killed or not. A root whose runner died is swept by the next run.
+- **`conftest.py`.** The same for a pytest session and its children. xdist workers and nested runs inherit the root and never make or remove one. pytest's own base stays where it was (`PYTEST_DEBUG_TEMPROOT`), so its retention of the last three runs is unchanged.
+- **`tools/scratch_sweep.py`** reports the backlog by prefix. Its `--apply` needs a named prefix and an age, and is not run (see LEFTOVERS).
+
+**What the mechanism does that the check does not require (R3).** The row asks that folders stop accumulating. The build puts every gate child and every suite child under one root its run owns, whatever the caller does. So none of the 203 `mkdtemp` sites needed an edit, a site written tomorrow is covered, and a crashed run's root is collected by the next.
+
+**Gate.** `scripts/mc_cl664_scratch_root.py`, pre-registered in the research note's section 6 before its first run. It drives the SHIPPED runner over real child processes in a fresh fake temp folder per world. **GREEN on seeds 20261113, 664, 7 and the fresh 1113, 12 worlds each, I1 to I5**, with no world erroring; the record is under the gate's own folder in `artifacts/`.
+- `--plant-ignore-errors` fails I4 or I1.
+- `--plant-no-env` fails I1.
+- `--plant-sweep-live` fails I2.
+- `--plant-no-sweep` fails I3.
+
+**Research (graded, read from the primary pages).** Python's `shutil` and `tempfile` docs and pytest's temporary-directory docs (A). The source that argues the other way is the same `tempfile` page, A: setting the `tempdir` global *"is discouraged"*, and a caller should pass `dir=`. The gate runner follows that advice (only the child's environment changes). The suite does change the default, once, before any test runs, and one test pins it. `research/R-F161-temp-scratch-litter.md` sections 1 to 11.
+
+**Tests (focused, under the rule of ledger 20690e1e).** This fold's tests, its gate and plants, and the tests one import step from each changed file: **411 collected, 411 passed.**
+- **New:** `tests/test_cl664_scratch_root.py`, 13 tests. The runner and suite plants failed before the wiring; all 13 pass after.
+- **The whole-suite closure (because `conftest.py` changed) is the close's.** A full before/after run was started and stopped when the rule came in.
+
+LEFTOVERS: the 146,606 folders already in the temp folder are not removed — `LIMIT — deleting data this build did not make is the operator's act, and tools/scratch_sweep.py --apply waits on Hussain's word`
+
+LEFTOVERS: a gate run by hand from a shell, outside release_gates and outside pytest, still leaks into the system temp folder — `LIMIT — the two doors cover every scheduled and closing run, and the sweep tool reports the rest by prefix`
+
+LEFTOVERS: about 10% of the existing folders were made by elevated tasks and cannot be read or removed by an ordinary session — `LIMIT — a root an elevated runner makes is removed by that elevated runner, and the backlog's elevated part needs an elevated sweep`
+
+LEFTOVERS: vault_path._rmtree and scripts/mc_cl244_release_model.py carry the same read-only recipe in private — `LIMIT — outside this diff, they work, and moving them onto scratch.remove_tree changes no behaviour`
+
+**Fold (91d3b78f).** CL_DISPOSITION "664" FOLDED_DONE and FOLDED_CL_IDS. The unfolded ratchet moves 84 to 85 with its pin moved to vault 482b52a, MEASURED with tools/ratchet_pin.py (since the old pin a1117b9: CL-664 left, CL-707 and CL-708 arrived). This was fifth in amos-assistant's fold order, after A2.
+
+RULINGS: none outstanding. One act is raised for Hussain, not ruled here: whether to run `tools/scratch_sweep.py --apply` on the existing backlog, and with which prefixes and age. Recommendation: the harness prefixes the report names, older than 24 hours.
+
+FILES: adaptive_apex/governance/scratch.py; adaptive_apex/governance/release_gates.py; adaptive_apex/governance/gate_report.py; conftest.py; tools/scratch_sweep.py; scripts/mc_cl664_scratch_root.py; tests/test_cl664_scratch_root.py; research/R-F161-temp-scratch-litter.md; artifacts/mc_cl664_scratch_root/gate_seeds_20261113_664_7_1113.json (all c60a0de9); vault 05-build/open-items.md (849b5fce, CL-664's Status cell; aa6838ca, its addendum number struck from 1188 to 1190, since 1188 is A6's); adaptive_apex/governance/id_registry.py and tests/test_one_register.py (91d3b78f, the fold); MILESTONE_LEDGER.md (this addendum).
