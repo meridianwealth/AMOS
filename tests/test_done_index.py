@@ -49,9 +49,16 @@ def ledger():
     return ledger_text()
 
 
-@pytest.fixture()
-def verdicts(ledger):
-    return build_done_index(ledger=ledger)
+@pytest.fixture(scope="module")
+def verdicts():
+    """The live index, built ONCE per module per worker (F22 / CL-698).
+
+    It was function-scoped, so each of the eight tests taking it rebuilt the
+    whole index; at about ten minutes a build, a worker that drew them ran
+    for over an hour (measured 2026-11-12/13, research/R-F22-cl698-cl700.md
+    Part B). The verdicts are frozen dataclasses in a tuple and no test taking
+    this fixture patches anything, so sharing one build changes no assertion."""
+    return build_done_index(ledger=ledger_text())
 
 
 # --------------------------------------------------------------------------

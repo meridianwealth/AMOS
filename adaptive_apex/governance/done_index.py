@@ -334,8 +334,16 @@ def _blamed_commits(rel: str, rev: str) -> frozenset:
     return _BLAME_CACHE[key]
 
 
+#: F22 / CL-698: a commit's full id, read once per index (1,227 uncached
+#: `rev-parse` calls took 95 s of the measured build).
+_FULL_CACHE: dict = {}
+
+
 def _survives(commit: str, rel: str, rev: str) -> bool:
-    full = _git("rev-parse", "--verify", "--quiet", f"{commit}^{{commit}}")
+    if commit not in _FULL_CACHE:
+        _FULL_CACHE[commit] = _git("rev-parse", "--verify", "--quiet",
+                                   f"{commit}^{{commit}}")
+    full = _FULL_CACHE[commit]
     return bool(full) and full in _blamed_commits(rel, rev)
 
 
@@ -451,9 +459,7 @@ def _touched_since_detail(rel: str, date: str, rev: str = "HEAD") -> tuple:
     2026-10-03, code first committed in `948fce9` on 2026-10-05) is repaired
     by naming that commit in the row, which the named-commit path verifies.
     """
-    out = _git("log", rev, f"--since={date}T00:00:00", "--reverse",
-               "--format=%h %cs", "--", rel)
-    rows = [ln.split() for ln in out.splitlines() if ln.strip()]
+    rows = [(h, d) for h, d, _ in _commits_since(rel, date, rev)]
     if not rows:
         return None, (), None
     first_day = rows[0][1]
@@ -495,10 +501,88 @@ def _held_at(rev: str) -> frozenset:
 
 
 def _never_held(rel: str, rev: str) -> bool:
-    """True when no commit reachable from `rev` has ever touched `rel`."""
+    """True when no commit reachable from `rev` has ever touched `rel`.
+    F22 / CL-698: answered from the one history read (`_path_log`), which
+    lists a deletion's path too (`--no-renames`)."""
     if rel in _held_at(rev):
         return False
-    return not _git("log", "-1", "--format=%h", rev, "--", rel)
+    log = _path_log(rev)
+    if log is None:                                    # pragma: no cover
+        return not _git("log", "-1", "--format=%h", rev, "--", rel)
+    return rel not in log
+
+
+#: **F22 / CL-698 (2026-11-13): ONE READING OF HISTORY PER GRADED REVISION,
+#: NOT ONE PER FILE PER ROW.** Every BUILT row asked git, per named file,
+#: `git log <rev> --since=<date> -- <file>`: measured on the live register at
+#: wt-A5 (research/R-F22-cl698-cl700.md, Part B), 2,057 such calls took
+#: 733 s of a 1,121 s build, and 463 `log -1` calls for `_never_held` 43 s
+#: more. Each is a subprocess walking the same history. The history is now
+#: read ONCE per revision (`--name-only --no-renames`, so a rename or a
+#: deletion lists the path it left as well as the one it reached;
+#: `--diff-merges=combined`, so a merge lists a path only where it differs
+#: from EVERY parent, which is when git's default path walk shows it) and
+#: indexed by path, newest first in git's own walk order. A question about
+#: (file, date) is answered by filtering that list on the committer time,
+#: against local midnight of `date`, which is how git reads
+#: `--since=<date>T00:00:00`.
+#:
+#: **Proved equal, not argued:** every (file, date) question one full build
+#: of the live register asks was answered both ways and compared, along with
+#: every `_never_held` question (research note, Part B, B6). **The stated
+#: limit:** the equality is measured on this repository's history (2,645
+#: commits, one merge). git's `--since` walk can stop early at a commit whose
+#: date is out of order; the filter cannot, and where they would differ the
+#: filter's answer is the one the docstrings above describe ("on or after").
+_PATH_LOG_CACHE: dict = {}
+
+
+def _path_log(rev: str) -> Optional[dict]:
+    """{path: [(short, day, committer epoch), ...]}, newest first, for every
+    commit reachable from `rev`; None if git could not be read."""
+    if rev not in _PATH_LOG_CACHE:
+        out = _git("log", rev, "--no-renames", "--diff-merges=combined",
+                   "--name-only", "--format=\x01%h %cs %ct")
+        if not out:
+            return None
+        log: dict = {}
+        for block in out.split("\x01"):
+            lines = [ln.strip() for ln in block.splitlines() if ln.strip()]
+            if not lines:
+                continue
+            head = lines[0].split()
+            if len(head) != 3:
+                continue
+            entry = (head[0], head[1], int(head[2]))
+            for path in dict.fromkeys(lines[1:]):
+                log.setdefault(path, []).append(entry)
+        _PATH_LOG_CACHE[rev] = log
+    return _PATH_LOG_CACHE[rev]
+
+
+def _local_midnight(date: str) -> Optional[int]:
+    """The epoch of local midnight starting `date` (YYYY-MM-DD), as git reads
+    `--since=<date>T00:00:00`; None for anything else."""
+    import time
+    try:
+        return int(time.mktime(time.strptime(date, "%Y-%m-%d")))
+    except (ValueError, OverflowError):
+        return None
+
+
+def _commits_since(rel: str, date: str, rev: str) -> list:
+    """[(short, day, committer epoch), ...] OLDEST FIRST: the commits reachable
+    from `rev` touching `rel` on or after local midnight of `date` — what
+    `git log <rev> --since=<date>T00:00:00 --reverse -- <rel>` lists."""
+    log = _path_log(rev)
+    cut = _local_midnight(date)
+    if log is None or cut is None:
+        out = _git("log", rev, f"--since={date}T00:00:00", "--reverse",
+                   "--format=%h %cs %ct", "--", rel)
+        return [(r[0], r[1], int(r[2])) for r in
+                (ln.split() for ln in out.splitlines() if ln.strip())
+                if len(r) == 3]
+    return [e for e in reversed(log.get(rel, ())) if e[2] >= cut]
 
 
 def _subject(commit: str) -> str:
@@ -561,9 +645,7 @@ def _tied_first_day(files: tuple, date: str, rev: str, tokens: tuple,
     """
     best = None
     for rel in files:
-        out = _git("log", rev, f"--since={date}T00:00:00", "--reverse",
-                   "--format=%h %cs %ct", "--", rel)
-        rows = [ln.split() for ln in out.splitlines() if ln.strip()]
+        rows = _commits_since(rel, date, rev)
         if not rows:
             continue
         first_day = rows[0][1]
@@ -584,6 +666,8 @@ def _clear_caches() -> None:
     _TREE_CACHE.clear()
     _SUBJECT_CACHE.clear()
     _REF_CACHE.clear()
+    _PATH_LOG_CACHE.clear()
+    _FULL_CACHE.clear()
 
 
 def _dirty() -> set:
