@@ -101278,3 +101278,85 @@ LEFTOVERS: the sandbox moves only the stores `data_gaps` and `creation_gate` nam
 *Dated note under addendum 1215, 2026-11-13 (session amos-assistant) - CL-280 RULED by Hussain in the assistant session: R-CL280-1 RATIFIED, option (a).* Presented alone from A9's F80 (addendum 1201): an IBKR Flex Activity statement's trade times carry no zone and are read in America/New_York; basis grade B (RealTest and TradesViz, both selling IBKR import software, say Flex times are New York); break test: a wrong zone moves a fill by hours, always inside the clipped window [fromDate 12:00Z, toDate 10:00Z], which holds under every UTC offset, and the book reads days; pinned by the clip test and plant P5; to be verified on the first real statement. Asked "Ratify R-CL280-1, New York time, checked on the first real statement? (a) yes; (b) no", Hussain answered: "a". R-CL280-1 reads RATIFIED; the first real statement's check stays owed (with the Flex token act).
 
 *Dated note under addendum 1215, 2026-11-13 (session amos-assistant) - CL-331 / R-F94-1 DEFERRED by Hussain in the assistant session, no occasion named.* Presented alone from A9's F94 research (70e001ad, research/R-F94-roll-print-bounce.md): creation charges GMAB.CO and NOVO-B.CO about 101 bps a round trip through Roll on EODHD 15-minute bars, which read the two most negative rho1 of 513 equity series, closes below the session's official low, and a cleaning fix that moves GMAB only 87.5 to 85.6 bps; Roll cannot separate a real bounce from vendor error; options (a) an IBKR Nasdaq Copenhagen quote entitlement (money; recommended), (b) declaring .CO intraday not a transaction series (re-opens addendum 765), (c) keep the over-charge stated. Hussain answered: "defer this for now". Meanwhile the over-charge stands as built (option (c)'s state, unstated as a ruling); the two names' cells stay dead. F94 is released from A9 so the dispatcher can hand A9 work; its research note stays on record for whoever takes it up.
+
+## Addendum 1216 — F137 CL-537 FIXED: the release tool's temporary estates are owned, removed when their run ends, and swept once their owner is dead; the 817 legacy copies removed on Hussain's word (session A3, worktree wt-A3, 2026-11-13)
+
+**Route (R4), answered at step 4 (who consumes it).** The row: *"`tools/release.py` makes its inventory and gate estate under a `tempfile.mkdtemp` base (`amos-release-inventory-*`) and nothing removes it"*.
+
+Reading the callers one by one, eight make a copy and only `gate_copy.run` removes its own:
+- the close's `handoff_check.run_fold_gates` (both sides) and `attribute_fold_gates`;
+- the release gate's twin, gates' export, compared-suite base and replay folder;
+- `tools/promote.py`;
+- `inventory --hermetic`.
+
+Measured 2026-11-13 in this account's temp folder:
+- **558 `amos-release-inventory-` folders.** 543 are readable, each a whole estate copy, and two were sampled at 2.1 and 2.5 GB, about 1.2 TB in all.
+- **337 `amos-release-base-` folders and 25 `amos-replay-` folders.**
+- **26 to 105 new copies a day.**
+- **C: at 661 GB free**, down from 2,994 GB on 11-03.
+
+CL-664's scratch root does not reach these copies: the parent makes them before any gate starts. Python 3.14.3's `shutil.rmtree` was measured not to follow a junction.
+
+**Gap (R3).** Missing:
+- an owner for each copy;
+- a removal at the end of the run that made it, junctions first, that refuses to cross a junction out of the family and reports what it cannot remove;
+- a sweep that collects a copy whose owner died.
+
+Today every caller but one leaves its copy, and a killed run's copy is never collected.
+
+**What it does that the check does not require:**
+- it collects a KILLED run's copy at the next make;
+- it refuses a removal across a junction out of the family;
+- a test fails when a new function makes a release estate without a scope that removes it.
+
+**Build (1a2f26db).** `adaptive_apex/governance/estate_copies.py`:
+- `make` records the owner first through `scratch.make_root`, and sweeps copies whose owner is definitely dead (`loop_record.process_alive`). A folder with no owner record is kept and counted.
+- `collected` removes every copy made inside it, newest first, raised or not.
+- `remove` unlinks junctions first and refuses a target outside the folder or a family sibling. Through `scratch.remove_tree` it returns what it could not remove.
+
+Wiring:
+- `tools/release.py`'s three `mkdtemp` sites now call `EC.make`. `gate()` and `cmd_inventory` are scoped, and a half-made copy is removed before its failure is raised.
+- `handoff_check` scopes each close side and each attribution run.
+- `tools/promote.py` scopes `build_record` in `_run`, so the attribution still reads the copy. `--keep` keeps it.
+- `gate_copy.remove_copy` delegates in its strict form, with its tests unchanged.
+
+Research, the differential, the pre-mortem, the reconciliation and the break test are in `research/R-CL537-release-temp-estates.md`.
+
+**Proof.**
+- `tests/test_cl537_release_temp_estates.py`: 12 collected, 12 passed.
+  - The plant `test_plant_a_close_leaves_no_estate_copy_behind` runs the shipped close path. It read RED on HEAD 7316ede1's code ("the close left its estate copies in the temp folder", 2 left) in a scratch export, and GREEN with the build.
+  - The twin `test_twin_keep_leaves_the_copy_and_the_live_store_whole` is GREEN.
+- `scripts/mc_cl537_release_temp_estates.py`: GREEN, I1 to I5, on seeds 20261113, 537 and 11 and the fresh 1113, 10 worlds each. The record is `artifacts/mc_cl537_release_temp_estates/gate_seeds_20261113_537_11_1113.json`.
+  - Each plant read RED on its invariant: `--plant-no-scope` I1, `--plant-no-owner` I2, `--plant-sweep-live` I3, `--plant-follow-junctions` I5/I4.
+  - The first sweep-live run read NOT FIRED. That was a defect of the plant: it patched a name `sweep` binds as a keyword default. It was corrected, and then read RED.
+- Census: the gate's three planted temp writes are declared in `gate_report.NON_RECORD_SITES`, and `record_writers` is clean.
+
+**Tests (focused, the CL-706 set)**, own tests plus `test_select.direct` of the ten changed paths: 1531 collected, 1526 passed, 4 failed, 1 error under `-n 12`. Run serially:
+- `test_artifact_records`, `test_f91_session_accountability` (two nodes) and `test_adopt_authority` passed. Their stderr was git `Permission denied` on `.git/objects`, which is contention, ENV.
+- `test_protocol_lens::test_k17_is_a_class_twinned_and_the_nine_reference_rows_moved_to_it` was OWN. My door row CL-717 had classed a disk watch K17, a class reserved for items of the external protocol reference. It was reclassed `K00:design` in ee485b97, and the file then had 139 collected and 139 passed.
+
+The earlier focused run, before the sync, also showed `test_r24_proposal_legs::test_the_nonconforming_note_count_only_falls_and_no_note_regresses` RED: 63 notes, all peers', and this note is not among them. That is PEER, and not mine to fix.
+
+**The legacy copies, on Hussain's word.** He answered "okay do it", relayed by amos-assistant, to the ask sent before the build. His constraints:
+- only folders older than 24 h with no live owner;
+- unreadable folders left alone and counted;
+- each folder's junctions re-checked at removal time, and any pointing outside its own folder skipped;
+- a dry-run listing first, kept as a record.
+
+The dry run is `artifacts/cl537_estate_cleanup/dryrun_2026-11-13.json`:
+- **817 candidates:** 512 inventory, 293 base, 12 replay.
+- **Skipped:** 56 younger than 24 h, 46 unreadable (the elevated tasks'), and 1 base folder (amos-release-base-rponccbg) whose junction points into a sibling inventory folder.
+
+The apply began at about 19:53Z through `estate_copies.remove(..., siblings=False)`. C: read 655 GB free at its start, 717 GB at 19:55Z and 831 GB at 20:07Z. Its record, `apply_2026-11-13.json`, and the final figures land in a dated note under this addendum when it ends.
+
+**Found on the way.** Nothing watches the live disk's free space. It was logged as CL-717, cluster F182-LIVE-DISK-UNWATCHED (repo cb56c561, vault 4f1fa80), and re-handed to A5 on Hussain's "yes".
+
+RULINGS: none outstanding. One operator act was asked and given in this build: the removal of the legacy copies (Hussain, "okay do it"). Nothing provisional.
+
+FILES. `adaptive_apex/governance/estate_copies.py` (new); `adaptive_apex/governance/gate_copy.py` (`remove_copy`); `adaptive_apex/governance/handoff_check.py` (`run_fold_gates`, `attribute_fold_gates`); `adaptive_apex/governance/gate_report.py` (`NON_RECORD_SITES`); `tools/release.py` (`_hermetic_release`, `_compared_suite`, `replay_against_current`, `gate`, `cmd_inventory`, `_inventory`); `tools/promote.py` (`_run`); `tests/test_cl537_release_temp_estates.py` (new); `scripts/mc_cl537_release_temp_estates.py` (new); `artifacts/mc_cl537_release_temp_estates/gate_seeds_20261113_537_11_1113.json`; `research/R-CL537-release-temp-estates.md` (new), all at 1a2f26db. `adaptive_apex/health/benchmark.py` (CL-717's class, ee485b97). `artifacts/cl537_estate_cleanup/dryrun_2026-11-13.json` (this commit). `MILESTONE_LEDGER.md` (this addendum).
+
+LEARN (drill step 23). I classed my own door row K17 from the class's name, "DESIGN-ITEM-ABSENT", without reading its definition ("an item the external protocol reference names"). Step 3 (check what exists) should have read the class definitions and the test that pins K17's rows before the door wrote.
+
+LEFTOVERS: 46 unreadable release folders made by the elevated tasks stay in the temp folder, because this account cannot read them — `LIMIT — the elevated task's own folders, not this session's to remove`
+LEFTOVERS: one compared-suite base folder, amos-release-base-rponccbg, whose junction points into a sibling copy, is kept as Hussain's constraint required — `LIMIT — kept by the ruled constraint`
+LEFTOVERS: the live disk's free space is still watched by nothing — `CL-717`
