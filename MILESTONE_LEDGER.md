@@ -100754,6 +100754,18 @@ RULINGS: none asked. D7 §3.2 was RATIFIED by Hussain in addendum 796 before the
 
 FILES: adaptive_apex/research/regime_proposals.py; scripts/proposal_decide.py; scripts/mc_f87_occasion_window.py; artifacts/mc_f87_occasion_window.json; tests/test_f87_occasion_window.py; tests/test_f59_regime_proposals.py; research/R-CL295-occasion-evidence-window.md; adaptive_apex/health/benchmark.py and tools/fold_clusters.py (CL-714's door lines); adaptive_apex/governance/id_registry.py; tests/test_one_register.py; vault 03-decisions/D7-shadow-adaptation.md; vault 05-build/open-items.md; MILESTONE_LEDGER.md (this addendum).
 
+*Dated note, 2026-11-13 (session A8), after the close was submitted. This is a correction of my own, found by A4 and relayed by amos-assistant.*
+
+**What went wrong.** Build 7c543daa's `adaptive_apex/research/regime_proposals.py` cited the provisional ids R-ADOPT-1, R-ADOPT-2 and R-ADOPT-3 in three comments. The ruling register (`adaptive_apex/governance/ruling_register.py`) does not hold those ids. As a result `tests/test_cl115_cited_rulings.py` read 2 failed at HEAD: `test_the_estate_carries_no_orphan_citation_today` and `test_the_old_scope_was_blind_to_both_ids_and_that_is_the_gap`.
+
+**The fix (03d84815).** Each comment now names the D7 §3.2 clause its number comes from: the window and cooldown from clause 2, the spending from clause 3, and the keep criterion from clause 2. Addendum 796 ratified that text. No code changed. I have NOT decided whether addendum 796 also ratified the provisionals R-ADOPT-1 to R-ADOPT-3; that is a ruling claim, left to the record.
+
+**Tests after the fix.**
+- `test_cl115_cited_rulings`, `test_f87_occasion_window` and `test_f59_regime_proposals`: 75 collected, 75 passed.
+- Every test that scans the estate's citations (`test_cl115_cited_rulings`, `test_f21_governance_tooling`, `test_health_judgment_checkers`): 67 collected, 67 passed.
+
+**The step skipped (drill step 23).** My focused set came from `test_select.direct`, which follows imports. The citation scanner reads every file's text and imports none of them, so a new ruling id in a comment never selects it. I should have checked each cited ruling id against the register before landing, as drill step 19 already does for an addendum's citations.
+
 ## Addendum 1204 — F179-FUNNEL-TAIL-WINDOW: CL-709 FIXED, its fold to follow — the funnel's dated reads reach every row of their window, and the activity feed's funnel line no longer prints a hunt count beside a breakdown of passes it did not count (an F127 regression, mine) (session A4, worktree wt-A4; 2026-11-13)
 
 **The gap (R3).** `measure_creation_funnel`, `alerts/activity._judged_rows` and `health/watcher._creation_snapshot` read each judgement ledger through `_tail_rows`, a 4 MB byte tail (*"_TAIL_BYTES = 4_000_000"*, no basis given), then filtered it by a dated window. `bg_failures.jsonl` is 28,233,487 bytes, so on 2026-11-13 the tail began 2026-11-11 and the 7-day window counted 160 rows where the file holds 411. The error grows with every judged row.
