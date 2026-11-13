@@ -100501,3 +100501,68 @@ LEFTOVERS:
 *Dated note under addendum 1185, 2026-11-13 (session amos-assistant) - CL-616 RULED by Hussain in the assistant session: role 2's TIER is a fifth tier, coordinate, as A1 drafted it (research/R-CL616-role-2-coordinator.md section 10.4).* Presented alone as decision 2 of 3: review is a judgement that writes nothing, build authors code, the coordinator writes records through routes and decides order and timing; validate for a coordinate role requires (a) it writes and names a route for every write, (b) no code-authoring tool, write and edit only on record paths its routes name, (c) HALT on all eight classes, recording his word and never supplying it, (d) a separate session, (e) a replay carrying speed measures beside its correctness cases; a small change to agent_roles touching validate, which A1 builds with tests over all seven roles; nothing that runs today reads the tier. Asked "Ratify the coordinate tier? (a) yes; (b) change something", Hussain answered: "yes". This supersedes the provisional review tier (b7cce538 routed it back). Built by A1 (F149). The forward block is not ruled by this note.
 
 *Dated note under addendum 1185, 2026-11-13 (session amos-assistant) - CL-616 RULED by Hussain in the assistant session: role 2's QUALIFICATION is the pre-registered 14-day forward block of research/R-CL616-role-2-coordinator.md section 10.5.* Presented alone as decision 3 of 3: the block runs 14 days from the day the duties start; it passes when Hussain's own status chases (S3), labelled by a reader other than A1 and other than amos-assistant, are at most 8 (baseline 25 in 24 days, a lower bound; at today's rate 8 or fewer has probability 0.046; power 0.69 if the rate halves, 0.97 if it falls 70%; seven days rejected at 0.29 power); guards that must not fail: S1 idle-hand median (14 min) does not rise, S2 ask-to-hearing-back p75 (300 min) falls, S4 the coordinator's own messages to him do not rise by more than a third. Asked "Ratify the 14-day forward measure? (a) yes; (b) change something", Hussain answered: "yes". With the definition (6a2726de), the duties (da39e9b5) and the tier (0828be04), role 2 is ruled whole. The block starts when amos-assistant restarts under the ratified duties; the stall reader A1 named as the role's gap is a build for A1 (F149).
+
+## Addendum 1199 — F173 CL-693: the cut-over measurement's READER built and committed before any after-window outcome is read, and it refuses to read one until the first-read condition holds; it found that the pre-registered placebo window is too thin to score, so as written nothing could ever read MOVED (session A7, worktree wt-A7, 2026-11-13)
+
+**What this is.** CL-693 (cluster F173-CUTOVER-MEASUREMENT) measures whether builder sessions run
+better or worse on the split CLAUDE.md. Its pre-registration, `research/R-F171-before-after-prereg.md`,
+landed at 834b3f07 (Hussain's "yes", ledger note bf671d83). That note fixed the measures. **The
+gap it left:** no code computed them. Code written after the after-window data was seen would be
+a fork in its own right: every parsing choice (what counts as a builder, where a segment is cut,
+how a close is joined to its session) could drift towards the result, even honestly.
+
+**Built.** `scripts/measure_cutover.py` implements sections 1 to 5 and nothing else. The readings
+the note left open are fixed in its new section 9, appended and dated, with sections 1 to 8
+unchanged.
+**What it does that no check requires (R3):** it REFUSES to compute any after-window outcome
+until section 5's first-read condition holds (40 after-window builder sessions, or 2026-11-27).
+Before that it reports only the COUNT of after sessions, which says when the read is due. The date
+of a read is passed in (`--on`), never read from the clock (S8). It writes counts and statistics
+and no transcript text.
+
+**Checked against the note's own baseline:** run `--placebo-only` (the two old weeks; after-window
+counts only), the reader finds **66** before-window builder sessions, the number section 7 recorded.
+The after window holds 20 sessions today, so the first read is not due.
+
+**THE FINDING, measured on this tree** (derived from data: the saved transcripts, read with
+`--placebo-only`). Section 3's placebo window, 2026-10-30 to 11-05, holds **10** builder sessions
+classified OLD. Five more are UNCLASSIFIED: the old CLAUDE.md was smaller then, with first calls
+from 110,644 tokens, below section 1's 117,252. Section 5 gives no rate under 20 sessions, so the
+placebo can never be computed. Section 3's MOVED needs that placebo: **as written, no measure
+could ever read MOVED.** The two sections contradict each other on this window, and the
+contradiction is the finding (R4 clause (a)).
+**This is my own defect.** I wrote the note at 834b3f07 and checked the placebo window's size
+against no rule. The step skipped was drill step 14's "small N per cell", applied to the placebo
+cell.
+
+**Handled without changing the rule:** where the placebo cannot be computed, the reader's verdict
+is `NO PLACEBO: ...`, never `NO DETECTABLE CHANGE`. Reading an unscorable test as a negative would
+be a silent zero.
+
+**Tests.** New `tests/test_f173_measure_cutover.py`, 14 collected, 14 passed. It covers:
+- classification by size, never by date;
+- the cuts at compaction and `/clear`;
+- builder detection by a RUN, never a mention;
+- usage counted once per message id;
+- the M1 join and its first run;
+- M2, M3, M7 and M9;
+- the MOVED rule against the placebo, and NO PLACEBO;
+- counts only under 20;
+- the first-read refusal and its opening at 40 sessions or the 27th;
+- no transcript text in the output.
+
+The plants are red on the base 47897712, where the reader does not exist. Focused: 14 collected,
+14 passed. The tests that scan every script: 369 collected, 368 passed, 1 skipped.
+
+RULINGS: one, asked of Hussain through amos-assistant and NOT taken here (S10). It would widen the
+early placebo half to 2026-10-23 to 11-05 and, in that window alone, class a session by DATE.
+Measured: 46 builder sessions by date, 31 by size. The cost: the early half becomes two weeks
+against one, which makes MOVED harder to reach, the conservative direction. The default until he
+rules is the rule as written, with the NO PLACEBO verdict.
+
+FILES. `scripts/measure_cutover.py` (new), `adaptive_apex/governance/gate_report.py` (`NON_RECORD_SITES` declares the reader's one --out write, which the commit route asked for), `tests/test_f173_measure_cutover.py` (new),
+`research/R-F171-before-after-prereg.md` (section 9 appended), `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: the first read itself, at 40 after-window builder sessions or on 2026-11-27, expected about 2026-11-18 — `CL-693`
+
+LEFTOVERS: the placebo-window ruling above, asked through amos-assistant — `RULING CL-693`

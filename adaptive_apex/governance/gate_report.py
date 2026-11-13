@@ -1137,6 +1137,13 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # F173 cut-over reader (2026-11-13, A7, CL-693): not a gate; its one write is the caller's --out report
+    'scripts/measure_cutover.py': {
+        'with open(a.out, "w", encoding="utf-8") as fh:':
+            "the measurement's own report of counts and statistics, written to the path the caller passes as --out (a scratch file); not a gate record, never a live store, never under artifacts/",
+        'json.dump(rep, fh, indent=1, sort_keys=True, default=str)':
+            "the same --out report's body, written through the handle opened on the line above",
+    },
     # F161 scratch root (2026-11-13, A4, CL-664): the gate's planted child and held file
     'scripts/mc_cl664_scratch_root.py': {
         'open(f, "w").write("x")':

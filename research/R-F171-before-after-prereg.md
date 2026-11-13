@@ -130,3 +130,61 @@ quartiles; the simulation (section 5) says a sample of 40 detects only changes o
 more with useful power. They disagree with the question's hope in one respect: an observational
 before-and-after on this estate cannot attribute a change to the split, so the note says what a
 causal test would cost and need.
+
+## 9. The reader, and one defect it found in section 3 (dated 2026-11-13, appended; sections 1 to 8 unchanged)
+
+*Appended by session A7 (worktree wt-A7) while building the reader, `scripts/measure_cutover.py`,
+tested by `tests/test_f173_measure_cutover.py`. **No after-window outcome was read to write this
+section or that script**: the reader was run only with `--placebo-only`, which reads the two old
+weeks and gives a count of after sessions and nothing they did.*
+
+**Why the reader is committed now.** Section 1 to 6 fix the measures; the code that computes them
+is the other half of the fork. Every parsing choice below is fixed before the after data is read,
+and the reader REFUSES to compute any after-window outcome until section 5's first-read condition
+holds (40 after-window builder sessions, or 2026-11-27). The date of a read is passed in (`--on`),
+never read from the clock.
+
+**The readings the note left open, chosen a priori here:**
+
+- A session is ONE top-level transcript file; `subagents/` files are not read. Its start is its
+  first record's timestamp. Builder = entrypoint `cli` AND a Bash or PowerShell tool call that RAN
+  `tools/safe_commit.py` or `tools/fold_claim.py claim` (a mention in a prompt or a hook does not count).
+- Cuts: the file's start, every `compact_boundary` record, every user record carrying the `/clear`
+  command. A segment with no model call after its cut is EMPTY and ignored. A session with any
+  UNCLASSIFIED segment is UNCLASSIFIED (excluded); one with both OLD and CORE is MIXED.
+- Usage: one count per message id, the last record of it. The session's model is its first call's.
+- M1: a close is joined to a session by the job id its own submit run printed, else by the close
+  record's submit row with the same cluster and `--session` name within ten minutes. A re-run
+  (`rerun_of`) is not a close of its own. "First run" = the job's first `finished` row; a DIED
+  first run is not a pass.
+- M2's build-method step counts the `build-method` skill called OR typed as a slash command.
+- M3 joins the shell law's rows by `session_id`. M7: an injection is the hook's fixed heading in an
+  attachment record; its artefacts are those `scripts/measure_pointer_use.py`'s `artefacts_of`
+  reads from the injected text; "used" = the artefact's path in the input of any of the next 15
+  tool calls.
+- M9: from the first `fold_claim.py claim` run to the first `close_queue.py submit` run.
+- The smallest detectable change reported beside a NO DETECTABLE CHANGE is (1.96 + 0.84) times the
+  difference's standard error (80% power, 5% two-sided, normal approximation; chosen a priori).
+
+**Checked against section 7:** the reader finds **66** before-window builder sessions, the number
+section 7 recorded.
+
+**THE DEFECT, measured on this tree (derived from data: the transcripts, read `--placebo-only`):**
+section 3's placebo window, 2026-10-30 to 11-05, holds **10** builder sessions classified OLD. Five
+more are UNCLASSIFIED because the old CLAUDE.md was smaller then (first calls from 110,644 tokens,
+below section 1's 117,252). Section 5 gives no rate under 20 sessions, so **the placebo can never
+be computed, and section 3's MOVED needs it: as written, no measure could ever read MOVED.** Section
+3 and section 5 contradict each other on this window; the contradiction is the finding.
+
+**What the reader does about it, without changing the rule:** where the placebo cannot be computed
+it says so. Its verdict is `NO PLACEBO: interval excludes zero, materiality unscorable` (or `NO PLACEBO:
+interval includes zero`), and never `NO DETECTABLE CHANGE`, which would turn an unscorable test into
+a silent negative.
+
+**What would repair it is a change to a ruled design and is asked, not made** (S10; the ask goes to
+amos-assistant with this note): widen the early placebo half to **2026-10-23 to 11-05**, and in
+that window alone class a session by DATE (any segment before the landing loaded some version of the
+old file; section 1's size rule exists to tell OLD from CORE AFTER the landing). Measured: that window
+holds **46** builder sessions by date (31 by size). The cost: the early half is two weeks against one,
+and the old file grew within it, so the placebo reads drift over a longer span, which makes MOVED
+harder to reach and is the conservative direction. Until it is ruled, the reader runs the rule as written.
