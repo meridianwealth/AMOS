@@ -254,7 +254,8 @@ def judge_hold(dev: Sequence[float], held: Sequence[float], *,
     from adaptive_apex.research.creation_score import compute
     from adaptive_apex.research.deflated_sharpe import minimum_track_record_length
     from adaptive_apex.research.drawdown_limit import calculate
-    from adaptive_apex.research.judge import (G5Annotation, g3_predicted_retention,
+    from adaptive_apex.research.judge import (G5Annotation, g3_persisted_fields,
+                                              g3_predicted_retention,
                                               g4_correlation_to_book,
                                               g4_persisted_fields, judge)
     from adaptive_apex.research.monte_carlo import path_risk
@@ -319,7 +320,14 @@ def judge_hold(dev: Sequence[float], held: Sequence[float], *,
         "g1_doors": {d.name: d.state.value for d in g1.doors},
         "g1_door_reasons": {d.name: d.reason for d in g1.doors if d.reason},
         "g2_creation_score": g2.deflated_sharpe, "g2_sharpe": g2.sharpe,
-        "g3_predicted_retention": g3.predicted_retention,
+        # F180 / CL-710 (2026-11-13): the g3 record in the one shape
+        # `judge.g3_persisted_fields` defines - the ratio as `g3`, BOTH its
+        # inputs and the reason. This row wrote ~~"g3_predicted_retention":
+        # g3.predicted_retention~~, a key no resolution reader sees and with
+        # no denominator, so every hold prediction was written and never
+        # checked (34 rows of 2026-10-29 keep that form; they are not re-read
+        # under it).
+        **g3_persisted_fields(g3),
         # F02 / CL-396 (2026-10-26): the whole g4 record, in the one shape
         # `judge.g4_persisted_fields` defines; this row carried two of its
         # fields, so its unmeasured members were invisible here too.

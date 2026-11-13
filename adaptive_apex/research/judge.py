@@ -269,7 +269,17 @@ def g3_persisted_fields(g3: G3Record) -> dict:
     from a near-zero denominator — g3 guards in_sample <= 0, not in_sample
     NEAR zero. R1: a number whose basis is not beside it cannot be checked
     at the moment it is used. ONE place defines the persisted shape so the
-    two writers (loop_background, calibration_run) cannot drift."""
+    two writers (loop_background, calibration_run) cannot drift.
+
+    [Dated correction, 2026-11-13, F180 / CL-710: the pass-row writers are
+    `scripts/loop_background.py` (the sweep) and `research/hold_route.judge_hold`
+    (the premium stage), which wrote `g3_predicted_retention` outside this
+    shape until CL-710 - so `g3_resolution.registers`, which reads `g3`, never
+    saw a hold prediction. `scripts/calibration_run.py` writes a REPORT store
+    (`data/calibration/judge_calibration.jsonl`, never registered) and uses
+    this shape for the two inputs only, keeping the ratio under
+    `g3_predicted_retention`, the key its readers (`scorecard_writer`,
+    `mc_learning_loop_decision`) take.]"""
     return {"g3": g3.predicted_retention,
             "g3_in_sample": g3.in_sample_score,
             "g3_out_of_sample": g3.out_of_sample_score,
