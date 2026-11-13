@@ -232,6 +232,17 @@ def _build(cell):
 
 
 def invariants(run_on: str, cache_dir: str, seed: int) -> dict:
+    """I1-I7 over the real cells. F22 / CL-700: run under
+    `t0_parity.hermetic_aux`. The judged station (`_build`) registers no aux
+    input, so I2's and I3's forward legs must read none either; without the
+    seam they read the live panel of whatever tree the gate sits in, and an
+    aux-fed cell (vrp_timing) went RED in every close's estate copy while
+    reading GREEN in a bare worktree."""
+    with t0.hermetic_aux():
+        return _invariants(run_on, cache_dir, seed)
+
+
+def _invariants(run_on: str, cache_dir: str, seed: int) -> dict:
     cells, skipped, reg = _cells(run_on, cache_dir)
     rng = random.Random(seed)
     rec = {"cells": len(cells), "skipped": skipped, "failed": [], "notes": {}}

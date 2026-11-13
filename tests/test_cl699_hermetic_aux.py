@@ -1,0 +1,212 @@
+"""F22 / CL-699 and CL-700: a gate that declares itself hermetic must not read
+the LIVE aux producers through `t0_parity`'s aux root.
+
+Since CL-486 the forward leg (`averaged_position.station_positions`,
+`t0_parity.run_parity`) registers a rule's aux inputs from `t0_parity.AUX_ROOT`
+(None = the tree the rules live in) before it recomputes, while a gate's own
+judged leg registers none. Beside a live cross-asset panel the two legs of an
+aux-fed cell (vrp_timing) then read two different VIX series and the gate goes
+RED; in a bare worktree, with no panel, it reads GREEN. The verdict measured
+the store the gate sat beside, not the code.
+
+The estate condition is planted HERMETICALLY: a temp root carrying
+`data/loop_state/cross_asset_panel.json` built from the TRACKED frozen panel
+(`artifacts/cross_asset_panel.json`, 2011-01-04 to 2026-08-21) through the
+panel's own `document` writer, so `live_vix` reads it as it reads the live one.
+
+Each gate has a RED plant (the seam removed: `t0_parity.hermetic_aux` replaced
+by a context that leaves the planted root in place) and a GREEN twin (same
+root, the seam as shipped). Measured on HEAD da37a9b2 before the fix
+(research/R-F22-cl698-cl700.md A2): the CL-584 gate, worlds 0-12 of
+seed 584 beside the planted root, I4 bad 1 of 13 (world 12, vrp_timing); the
+F102 gate on one synthetic vrp_timing cell, failed I2 and I3.
+"""
+from __future__ import annotations
+
+import contextlib
+import datetime
+import json
+import math
+import os
+import pathlib
+import random
+import re
+
+import pytest
+
+import scripts.run_specifications as rs
+from adaptive_apex.research import family_scope as fs
+from adaptive_apex.runtime import cross_asset_panel as cap
+from adaptive_apex.testing import t0_parity as t0
+
+REPO = pathlib.Path(__file__).resolve().parent.parent
+
+
+def _estate_root(tmp_path) -> str:
+    """A root that carries a contract-valid cross-asset panel, as the live
+    tree and every estate copy of it do."""
+    rows = cap.frozen_history()
+    doc = cap.document(rows, built_through=max(rows),
+                       sources={"planted": "F22 / CL-699 test"})
+    d = tmp_path / "estate" / "data" / "loop_state"
+    d.mkdir(parents=True)
+    (d / "cross_asset_panel.json").write_text(json.dumps(doc), encoding="utf-8")
+    return str(tmp_path / "estate")
+
+
+@pytest.fixture(autouse=True)
+def _aux_store_restored(monkeypatch):
+    """`run_specifications.register_aux` writes into the process-wide aux
+    store and nothing removes it: a plant's forward that registers the planted
+    VIX would leave it for every later judge in the worker (measured: the
+    CL-700 plant read GREEN when the CL-699 plant ran first). Each test starts
+    from an unread store and leaves the original in place."""
+    monkeypatch.setattr(rs, "_AUX", {})
+    monkeypatch.setattr(rs, "_AUX_STAMP", ())
+    rs._VRP_CACHE.clear()
+    yield
+    rs._VRP_CACHE.clear()
+
+
+@contextlib.contextmanager
+def _no_seam():
+    """The plant: the gate's seam does nothing, so the root set outside it
+    (the planted estate root) is what the forward reads."""
+    yield None
+
+
+# ------------------------------------------------------------- the seam itself
+
+def test_hermetic_aux_reads_no_input_and_restores_the_root(tmp_path, monkeypatch):
+    root = _estate_root(tmp_path)
+    monkeypatch.setattr(t0, "AUX_ROOT", root)
+    point = dict(rs.GRIDS["vrp_timing"][1])
+    # beside the planted panel the forward reads a VIX series ...
+    assert any(x.rows for x in t0._inputs("vrp_timing", point))
+    with t0.hermetic_aux() as empty:
+        assert t0.AUX_ROOT == empty and os.path.isdir(empty)
+        assert os.listdir(empty) == []
+        # ... inside the seam it reads none, which is what the gate's judge read
+        assert not any(x.rows for x in t0._inputs("vrp_timing", point))
+    assert t0.AUX_ROOT == root
+    assert not os.path.exists(empty)          # no temp litter (CL-664)
+
+
+def test_hermetic_aux_restores_the_root_when_the_body_raises(tmp_path, monkeypatch):
+    monkeypatch.setattr(t0, "AUX_ROOT", "sentinel-root")
+    with pytest.raises(RuntimeError):
+        with t0.hermetic_aux():
+            raise RuntimeError("boom")
+    assert t0.AUX_ROOT == "sentinel-root"
+
+
+# --------------------------------------------- CL-699: mc_cl584_one_point_station
+
+WORLD = 12   # seed 584's world 12 draws vrp_timing (A3's probe, F142 close)
+
+
+def _cl584(tmp_path, monkeypatch, seam):
+    import scripts.mc_cl584_one_point_station as g
+    monkeypatch.setattr(t0, "AUX_ROOT", _estate_root(tmp_path))
+    if not seam:
+        monkeypatch.setattr(t0, "hermetic_aux", _no_seam)
+    return g.evaluate(WORLD + 1, 584, only=[WORLD])
+
+
+def test_cl699_twin_one_point_gate_is_green_beside_a_live_panel(tmp_path, monkeypatch):
+    r = _cl584(tmp_path, monkeypatch, seam=True)
+    # the world must be one that reads an aux input, or the twin proves nothing
+    assert r["families"] == {WORLD: "vrp_timing"}
+    assert "vrp_timing" in fs.AUX_FED_FAMILIES
+    assert r["bad"]["I4"] == 0 and r["green"], r
+
+
+def test_cl699_plant_without_the_seam_the_live_panel_turns_i4_red(tmp_path, monkeypatch):
+    r = _cl584(tmp_path, monkeypatch, seam=False)
+    assert r["families"] == {WORLD: "vrp_timing"}
+    assert r["bad"]["I4"] == 1 and not r["green"], r
+
+
+# --------------------------------------------- CL-700: mc_f102_averaged_trading
+
+def _syn_series(seed=700, n=1100):
+    rng = random.Random(seed)
+    px, s, d0 = 100.0, [], datetime.date(2012, 1, 2)
+    for i in range(n):
+        px *= math.exp(0.0003 + rng.gauss(0.0, 0.015))
+        s.append(((d0 + datetime.timedelta(days=i)).isoformat(), px))
+    return s
+
+
+def _f102(tmp_path, monkeypatch, seam):
+    import scripts.mc_f102_averaged_trading as g
+    s = _syn_series()
+    grid, cand = rs.GRIDS["vrp_timing"]
+    cell = ("SYN", "vrp_timing", s, {d: "x" for d, _ in s}, 0.0011,
+            [dict(p) for p in grid], cand)
+    reg = {"SYN": {"round_trip": 0.0011, "venue_id": "ibkr", "state": "REGISTERED"}}
+    monkeypatch.setattr(g, "_cells", lambda run_on, cache_dir: ([cell], [], reg))
+    monkeypatch.setattr(t0, "AUX_ROOT", _estate_root(tmp_path))
+    if not seam:
+        monkeypatch.setattr(t0, "hermetic_aux", _no_seam)
+    empty = tmp_path / "cache"
+    empty.mkdir()
+    return g.invariants("2026-11-13", str(empty), 102)
+
+
+def test_cl700_twin_averaged_trading_gate_is_green_beside_a_live_panel(tmp_path, monkeypatch):
+    r = _f102(tmp_path, monkeypatch, seam=True)
+    assert r["cells"] == 1 and r["failed"] == [], r["failed"]
+
+
+def test_cl700_plant_without_the_seam_the_live_panel_turns_i2_i3_red(tmp_path, monkeypatch):
+    r = _f102(tmp_path, monkeypatch, seam=False)
+    assert {"I2", "I3"} <= set(r["failed"]), r["failed"]
+
+
+# ------------------------------------------------------------- the census
+
+#: Gates that reach the forward leg but can only ever draw PRICE families, so
+#: no aux input is registered for any cell they build. Each reason was read
+#: in the gate's own source on 2026-11-13 (research/R-F22-cl698-cl700.md
+#: A3). A gate that starts drawing from the full grid must leave this
+#: list and pin the root.
+PRICE_ONLY = {
+    "mc_cl412_carried_decisions": "no rs.GRIDS / rs.SINGLE draw",
+    "mc_cl482_forward_trusted_prefix": "draws from its own FAMILIES tuple, price families only",
+    "mc_cl490_whole_window": "reads mc_cl482's worlds, so its FAMILIES tuple",
+    "mc_cl521_judge_late_fill": "fixed family ma_cross",
+    "mc_cl521_per_bar_writes": "no rs.GRIDS / rs.SINGLE draw",
+    "mc_cl523_twin_delay": "no rs.GRIDS / rs.SINGLE draw",
+    "mc_cl534_queued_carry": "no rs.GRIDS / rs.SINGLE draw",
+    "mc_f16_holder_restatement": "draws from its own FAMILIES tuple, price families only",
+    "mc_f57_proxy_fidelity": "no rs.GRIDS / rs.SINGLE draw",
+    "mc_f95_paper_fx_notional": "no rs.GRIDS / rs.SINGLE draw",
+    "mc_pending_expiry": "no rs.GRIDS / rs.SINGLE draw",
+    "mc_t0_parity_lesson_identity": "no rs.GRIDS / rs.SINGLE draw",
+}
+
+_FORWARD = re.compile(r"station_positions|run_parity|_rule_signals|with_inputs"
+                      r"|forward_input_block|step_paper")
+_PINS = re.compile(r"hermetic_aux|AUX_ROOT")
+
+
+def test_every_forward_reaching_gate_pins_the_aux_root_or_is_declared_price_only():
+    unpinned = []
+    for p in sorted((REPO / "scripts").glob("mc_*.py")):
+        text = p.read_text(encoding="utf-8")
+        if not _FORWARD.search(text) or _PINS.search(text):
+            continue
+        if p.stem in PRICE_ONLY:
+            assert not any(f in text for f in fs.AUX_FED_FAMILIES), (
+                f"{p.stem} is declared price-only but names an aux-fed family")
+            continue
+        unpinned.append(p.stem)
+    assert unpinned == [], (
+        "these gates reach the forward leg without t0_parity.hermetic_aux and are "
+        f"not declared price-only: {unpinned}")
+
+
+def test_the_price_only_declarations_name_real_gates():
+    missing = [k for k in PRICE_ONLY if not (REPO / "scripts" / f"{k}.py").exists()]
+    assert missing == []

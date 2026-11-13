@@ -45,6 +45,7 @@ import scripts.run_specifications as rs                      # noqa: E402
 from adaptive_apex.research import spec_ensemble as se       # noqa: E402
 from adaptive_apex.research import station_doors as sd       # noqa: E402
 from adaptive_apex.testing import averaged_position as ap    # noqa: E402
+from adaptive_apex.testing import t0_parity as t0            # noqa: E402
 
 COSTS = (0.0, 0.0002, 0.0011, 0.004, 0.016)
 
@@ -68,16 +69,30 @@ def _runs(family, series, params):
         return False
 
 
-def evaluate(worlds: int, seed: int) -> dict:
+def evaluate(worlds: int, seed: int, only=None) -> dict:
+    """Every clause over worlds 0..worlds-1 of `seed` (or only the indices in
+    `only`, a test seam). F22 / CL-699: run under `t0_parity.hermetic_aux`, so
+    I4's forward reads the aux inputs the judged station read (none) and not
+    the live panel of whatever tree the gate sits in; `families` records each
+    world's drawn family, so a reader can see which worlds were aux-fed."""
+    with t0.hermetic_aux():
+        return _evaluate(worlds, seed, only)
+
+
+def _evaluate(worlds: int, seed: int, only) -> dict:
     fams = sorted(rs.GRIDS)
     multi = [f for f in fams if len(rs.GRIDS[f][0]) > 1 and f in rs.SINGLE]
     bad = {c: 0 for c in ("I1", "I2", "I3", "I4", "I5", "I6")}
     seen = {c: 0 for c in bad}
     skipped = 0
+    families = {}
     for k in range(worlds):
         s, cost, rng = _world(seed, k)
         labels = {d: "x" for d, _ in s}
         fam = rng.choice(multi)
+        if only is not None and k not in only:
+            continue
+        families[k] = fam
         grid = [dict(p) for p in rs.GRIDS[fam][0]]
         point = dict(rs.GRIDS[fam][1])
         fn = rs.SINGLE[fam]
@@ -141,7 +156,7 @@ def evaluate(worlds: int, seed: int) -> dict:
                      warmup=rs.WARMUP, registered=rs.GRIDS["nr7_close"][0])
         except Exception:
             bad["I6"] += 1
-    return {"bad": bad, "seen": seen, "skipped": skipped,
+    return {"bad": bad, "seen": seen, "skipped": skipped, "families": families,
             "green": all(v == 0 for v in bad.values()) and all(seen[c] > 0 for c in seen)}
 
 

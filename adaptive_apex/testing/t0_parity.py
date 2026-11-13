@@ -34,8 +34,10 @@ decision; identical data produces identical records.
 
 from __future__ import annotations
 
+import contextlib
 import json
 import pathlib
+import tempfile
 from typing import Mapping, Optional, Sequence
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
@@ -276,6 +278,37 @@ def _aux_root() -> str:
         return AUX_ROOT
     import scripts.run_specifications as rs
     return str(rs.REPO)
+
+
+@contextlib.contextmanager
+def hermetic_aux():
+    """F22 / CL-699, CL-700: the forward reads NO aux input for the duration —
+    `AUX_ROOT` is a fresh, empty directory, restored on exit (the directory is
+    removed with it, raise or not).
+
+    **For a gate whose judged leg registers no aux input.** The forward
+    registers a rule's inputs from `AUX_ROOT` before it recomputes; a gate's
+    own judge (`station_doors.build` on its series) registers none. Beside the
+    live tree, or any estate copy of it, the two legs of an aux-fed cell then
+    read two different series, and the gate's verdict measures the store it
+    sits beside rather than the code (measured: research/R-F22-cl698-cl700.md
+    A2). Under this seam both legs read the same `run_specifications`
+    aux store, so the gate reads the same in a bare worktree and in a close's
+    estate copy.
+
+    **Not for the forward itself.** The daily runners read the live root on
+    purpose (CL-486: the forward reads what the judge registered). A gate that
+    wants an aux-fed cell exercised against real inputs registers them on BOTH
+    legs instead; this seam is the declared-hermetic case only. Yields the
+    empty root."""
+    global AUX_ROOT
+    saved = AUX_ROOT
+    with tempfile.TemporaryDirectory(prefix="aux_hermetic_") as empty:
+        AUX_ROOT = empty
+        try:
+            yield empty
+        finally:
+            AUX_ROOT = saved
 
 
 def _inputs(family: str, params: Mapping):
