@@ -89,12 +89,19 @@ class VenueFill:
     client_order_ref: Optional[str] = None
     #: The signal timestamp recovered from the tag, compact form.
     signal_at_compact: Optional[str] = None
+    #: CL-713 (2026-11-13): units of `price` (so of `notional`) per unit of the
+    #: money `fee` is stated in. 1.0 where the venue states both in one
+    #: currency (Kraken: `fee` and `cost` are both the quote currency). None
+    #: where it is not established, and `fee_bps` is then None — never the
+    #: fee divided by a notional in another unit (an IBKR LSE fill: pounds
+    #: over pence, 100x too cheap).
+    price_units_per_money_unit: Optional[float] = 1.0
 
     @property
     def fee_bps(self) -> Optional[float]:
-        if self.fee is None or not self.notional:
+        if self.fee is None or not self.notional or self.price_units_per_money_unit is None:
             return None
-        return 10_000.0 * self.fee / self.notional
+        return 10_000.0 * self.fee * self.price_units_per_money_unit / self.notional
 
 
 # ------------------------------------------------------------------ fetchers
@@ -210,11 +217,22 @@ def normalise_kraken(trades: Mapping) -> tuple:
 
 
 def normalise_ibkr(trades: Sequence[Mapping]) -> tuple:
-    """IBKR's trades list into VenueFills. Commission absent -> None, not 0."""
+    """IBKR's trades list into VenueFills. Commission absent -> None, not 0.
+
+    CL-713: `fee` is the commission as the venue states it, in the LISTING
+    currency; `price` is in the venue's price unit (pence on an LSE line). The
+    scale between them comes from `execution/cost_registry.
+    PRICE_UNITS_PER_LISTING_UNIT` for a stock (`sec_type` STK: the listing-
+    currency reading was measured on stocks only, CL-277); otherwise None, so
+    `fee_bps` is None. Read at call time: this module imports no order path,
+    and the registry at module level would grow its closure."""
+    from adaptive_apex.execution.cost_registry import PRICE_UNITS_PER_LISTING_UNIT
     fills = []
     for t in trades:
         qty = _f(t.get("size"))
         px = _f(t.get("price"))
+        scale = (PRICE_UNITS_PER_LISTING_UNIT.get(("ibkr", str(t.get("symbol", ""))))
+                 if str(t.get("sec_type") or "").upper() == "STK" else None)
         fills.append(VenueFill(
             venue="ibkr", fill_id=str(t.get("execution_id", "")),
             symbol=str(t.get("symbol", "")),
@@ -224,7 +242,8 @@ def normalise_ibkr(trades: Sequence[Mapping]) -> tuple:
             notional=(qty * px) if qty and px else None,
             fee=_f(t.get("commission")),
             client_order_ref=(str(t["order_ref"]) if t.get("order_ref")
-                              else None)))
+                              else None),
+            price_units_per_money_unit=scale))
     return tuple(fills)
 
 
