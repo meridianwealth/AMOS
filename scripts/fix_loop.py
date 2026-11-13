@@ -8,7 +8,7 @@
     python scripts/fix_loop.py prove    ROW --plant TESTNODE --twin TESTNODE --note research/R-....md
     python scripts/fix_loop.py record   ROW --commit SHA [--addendum N]
     python scripts/fix_loop.py read     ROW --reader ID --perspective consumer|store|ruling --klass K.. --locus PATH --gap TEXT
-    python scripts/fix_loop.py progress CLUSTER --step N --next TEXT [--file P ...] [--commit SHA ...] [--evidence TEXT]
+    python scripts/fix_loop.py progress CLUSTER --step N --next TEXT [--file P ...] [--commit SHA ...] [--evidence TEXT] [--note research/R-....md ...]
     python scripts/fix_loop.py show     [CLUSTER]           # where this session's open hands are (or one cluster's)
     python scripts/fix_loop.py dead-holders                 # claims whose session the registry shows not running
 
@@ -75,6 +75,8 @@ def main(argv=None) -> int:
     pg = sub.add_parser("progress"); pg.add_argument("cluster"); pg.add_argument("--step", type=int, required=True)
     pg.add_argument("--next", required=True); pg.add_argument("--file", action="append", default=[])
     pg.add_argument("--commit", action="append", default=[]); pg.add_argument("--evidence")
+    pg.add_argument("--note", action="append", default=[],
+                    help="F167 / CL-682: a research note under research/, COMMITTED at this tree's HEAD")
     pg.add_argument("--session", default=os.environ.get("AMOS_SESSION"))
     sh = sub.add_parser("show"); sh.add_argument("cluster", nargs="?")
     sh.add_argument("--session", default=os.environ.get("AMOS_SESSION"))
@@ -141,6 +143,16 @@ def main(argv=None) -> int:
     return 0
 
 
+def _committed_at_head(path: str) -> bool:
+    """F167 / CL-682: is `path` in the commit this tree's HEAD names? A note in
+    the working copy or a scratchpad is not, and a successor cannot read it."""
+    import subprocess
+    from adaptive_apex.governance import git_env as GE
+    r = subprocess.run(["git", "cat-file", "-e", f"HEAD:{path}"], cwd=str(REPO),
+                       env=GE.scrubbed(), capture_output=True)
+    return r.returncode == 0
+
+
 def _spine(a, today: str, at: str) -> int:
     """F148 / CL-615: the hand-progress verbs, on the LIVE tree's stores."""
     from adaptive_apex.governance import assignments as AS
@@ -169,7 +181,8 @@ def _spine(a, today: str, at: str) -> int:
     try:
         e = fl.hand_event(health, board, cluster=a.cluster, session=a.session, verb="progressed",
                           on=today, at=at, step=a.step, next=a.next, files=a.file,
-                          commits=a.commit, evidence=a.evidence)
+                          commits=a.commit, evidence=a.evidence, notes=a.note,
+                          committed=_committed_at_head)
     except ValueError as exc:
         print(f"REFUSED: {exc}"); return 2
     try:                                    # the status line's cache; the record is already written

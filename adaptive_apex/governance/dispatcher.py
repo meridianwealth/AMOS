@@ -74,6 +74,11 @@ RESEARCH_ONLY = "RESEARCH ONLY to station 3 (ruling-blocked)"
 ORDER_HOLD = "RESEARCH ONLY to station 3 (held by the build order, not by a ruling)"
 
 
+#: F167 / CL-682: research a held hand does is lost at a clear if it lives in the session's scratchpad
+CARRY_WORDS = ("commit the research note under research/ as you go and record it with "
+               "`scripts/fix_loop.py progress --note`; a scratchpad does not survive a clear")
+
+
 def hold_words(pick) -> str:
     """The research-only words for `pick`: a ruling hold or a build-order hold (CL-681)."""
     return ORDER_HOLD if getattr(pick, "hold", "ruling") == "order" else RESEARCH_ONLY
@@ -490,7 +495,7 @@ def start_lines(events: Iterable[dict], session: Optional[str],
         word = f' (Hussain, {b.on}: "{b.quote}")' if b else ""
         out.append(f"YOUR NEXT CLUSTER: {row['cluster']}, rows {', '.join(row.get('rows') or []) or 'none open'}"
                    f", dispatched {row.get('on')} {DISPATCH_TAG} {bid}{word}"
-                   + next((f"; {w}" for w in (ORDER_HOLD, RESEARCH_ONLY) if w in why), "")
+                   + next((f"; {w}; {CARRY_WORDS}" for w in (ORDER_HOLD, RESEARCH_ONLY) if w in why), "")
                    + f"; tree {row.get('tree') or 'NOT RECORDED'}. It begins with the /build-method skill; "
                      "the claim taken at build start decides any wait, and research runs while it waits.")
     return out

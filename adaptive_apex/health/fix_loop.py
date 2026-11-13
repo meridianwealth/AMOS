@@ -738,8 +738,11 @@ def hand_event(health_root: str, board_events, *, cluster: str, session: str, ve
     """Append one agent event on a board hand's row: refused unless the board
     reads `cluster` OPEN and held by `session`. `progressed` carries `step`
     (a FIX_DRILL step) and `next` (the next act, one line), optionally
-    `files`, `commits` and `evidence`. `on` and `at` are the caller's clock,
-    read once at the edge (Standing rules: determinism)."""
+    `files`, `commits` and `evidence`, and `notes` — research notes under
+    `research/`, each proven COMMITTED by the caller's `committed(path)`
+    predicate (F167 / CL-682: research a successor cannot read is not carried).
+    `on` and `at` are the caller's clock, read once at the edge (Standing
+    rules: determinism)."""
     if verb not in HAND_VERBS:
         raise ValueError(f"a hand row's verbs are {HAND_VERBS}; {verb!r} is not one of them")
     cur, _hist = _board_current(board_events, cluster)
@@ -763,6 +766,8 @@ def hand_event(health_root: str, board_events, *, cluster: str, session: str, ve
                 e[k] = [str(x) for x in fields[k]]
         if fields.get("evidence"):
             e["evidence"] = str(fields["evidence"])
+        if fields.get("notes"):
+            e["notes"] = _committed_notes(fields["notes"], fields.get("committed"))
     _cp, ap = loop_paths(health_root)
     os.makedirs(os.path.dirname(ap), exist_ok=True)
     append_line(ap, json.dumps(e, sort_keys=True))
@@ -784,7 +789,89 @@ def hand_progress(agent_events, board_events, cluster: str) -> dict:
     prev = next((by_inst[i][-1] for i in range(n - 1, 0, -1) if by_inst.get(i)), None)
     return {"key": cur.key if cur else f"{cluster}#0", "session": cur.session if cur else None,
             "state": cur.state if cur else "ABSENT", "latest": (by_inst.get(n) or [None])[-1],
-            "previous": prev, "count": len(by_inst.get(n) or [])}
+            "previous": prev, "count": len(by_inst.get(n) or []),
+            "research": hand_research(agent_events, board_events, cluster)}
+
+
+# --------------------------------------------------------------------------
+# F167 / CL-682: the hand's RESEARCH, carried on the record
+# --------------------------------------------------------------------------
+#
+# Research a session did lived in its private scratchpad: on 2026-11-12 four
+# sessions held theirs there while research-only, and of 109 re-hands from a
+# working session 73 had no note committed during the outgoing hand that named
+# the cluster or its rows (research/R-F167-research-carry.md, measured). The
+# record now carries the COMMITTED notes a hand recorded (`hand_event` with
+# `notes`), every reader of a hand's progress shows them — across instances
+# and across keys withdrawn into this one — and the two doors that end a hand
+# for someone else (`tools/assignments.py` release and withdraw) read
+# `carry_refusal` first.
+
+NOTE_DIR = "research/"
+#: the board name whose holds are placeholders, never research (dispatcher.BATCH_WRITER's value)
+PLACEHOLDER_HOLDER = "amos-assistant"
+
+
+def _committed_notes(notes, committed) -> List[str]:
+    out: List[str] = []
+    for n in notes:
+        p = str(n).replace("\\", "/").strip()
+        if not p.startswith(NOTE_DIR) or not p.endswith(".md") or ".." in p.split("/"):
+            raise ValueError(f"a research note is a markdown file under {NOTE_DIR}, "
+                             f"repo-relative; {n!r} is not one")
+        if committed is None:
+            raise ValueError("a note must be proven committed: pass the committed(path) check")
+        if not committed(p):
+            raise ValueError(f"{p} is not committed: commit it first, or a successor cannot read it "
+                             "(CL-682)")
+        if p not in out:
+            out.append(p)
+    return out
+
+
+def _predecessors(board_events, cluster: str) -> List[str]:
+    """`cluster` and every key withdrawn into it, transitively (CL-343's
+    `moved_to`), oldest first, each once."""
+    from adaptive_apex.governance import assignments as AS
+    state = AS.fold(board_events)
+    seen, todo = [cluster], [cluster]
+    while todo:
+        tgt = todo.pop()
+        for k, hist in sorted(state.items()):
+            if k not in seen and any(a.moved_to == tgt for a in hist):
+                seen.append(k)
+                todo.append(k)
+    return list(reversed(seen))
+
+
+def hand_research(agent_events, board_events, cluster: str) -> List[dict]:
+    """Every committed note recorded on `cluster`'s hand row, in any instance,
+    or on a key withdrawn into it: one entry per note path, the first record of
+    it, as {note, cluster, session, on, inst}."""
+    rows = {hand_row(k): k for k in _predecessors(board_events, cluster)}
+    out: Dict[str, dict] = {}
+    for e in agent_events:
+        if e.get("row") in rows and e.get("who") == "agent":
+            for n in e.get("notes") or []:
+                out.setdefault(n, {"note": n, "cluster": rows[e["row"]], "session": e.get("session"),
+                                   "on": e.get("on"), "inst": e.get("inst")})
+    return list(out.values())
+
+
+def carry_refusal(agent_events, board_events, cluster: str) -> Optional[str]:
+    """Why a hand may not be released or withdrawn yet, or None. Refused only
+    when a WORKING session holds the OPEN hand and no committed note is on
+    record for the cluster: an assistant's placeholder hold, or no open hand,
+    carries nothing. The escape is a stated reason (`--no-note WHY`), recorded."""
+    cur, _hist = _board_current(board_events, cluster)
+    if cur is None or cur.state != "OPEN" or cur.session == PLACEHOLDER_HOLDER:
+        return None
+    if hand_research(agent_events, board_events, cluster):
+        return None
+    return (f"{cluster} is held by {cur.session} and no research note is on record for it "
+            f"(CL-682): have the session commit its note under {NOTE_DIR} and record it with "
+            f"`scripts/fix_loop.py progress {cluster} --step N --next TEXT --note PATH`, or pass "
+            f"--no-note WHY saying why there is nothing to carry")
 
 
 def open_hand_progress(health_root: str, board_events, session: str) -> List[dict]:
@@ -822,6 +909,14 @@ def progress_block(views: List[dict], budget: int = PROGRESS_BUDGET) -> str:
         if v.get("previous") and not v.get("latest"):
             lines.append("  the previous hand stopped here:")
             lines += _one(v["previous"])
+        if "research" in v:                 # F167 / CL-682
+            if v["research"]:
+                lines.append("  research on record (committed; read before researching again): "
+                             + ", ".join(f"{r['note']} ({r['session']}, {r['on']})" for r in v["research"]))
+            else:
+                lines.append("  NO RESEARCH NOTE ON RECORD for this cluster (CL-682): commit research "
+                             "under research/ as you go and record it with fix_loop.py progress --note "
+                             "PATH; a scratchpad is lost at a clear")
     text = "\n".join(lines)
     if len(text) > budget:
         tail = "\n... (cut at the hook's budget; read the builder log for the rest)"

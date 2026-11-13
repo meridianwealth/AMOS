@@ -5,7 +5,7 @@ r"""Hand a cluster to a session, record its report, read the scoreboard (F91).
     py -3.14 tools/assignments.py status [CLUSTER]
     py -3.14 tools/assignments.py scoreboard
     py -3.14 tools/assignments.py orphans    # reports recorded under a key the close can never find (CL-452)
-    py -3.14 tools/assignments.py release F10-... --by amos-assistant --why "re-handed to S2"   # a deliberate re-hand
+    py -3.14 tools/assignments.py release F10-... --by amos-assistant --why "re-handed to S2" [--no-note WHY]   # a deliberate re-hand
     py -3.14 tools/assignments.py ruled F91-SESSION-ACCOUNTABILITY --row CL-314 --addendum 792 --by amos-assistant [--on 2026-10-19]
     py -3.14 tools/assignments.py withdraw F99-OLD-KEY --to F100-NEW-KEY --by S --why "key collides with test plants"   # CL-343
     py -3.14 tools/assignments.py move F35-OLD --row CL-384 --to F111-NEW --by S --why "addendum 873, option a"   # CL-388
@@ -33,6 +33,12 @@ assignment holds it, after a ruling re-clusters the row. The board must
 already place the row in the successor: the board owns membership, and the
 move only records where the accountability went. Hand the successor as
 usual; the nightly names a moved open row it does not hold (MOVED_UNHELD).
+
+`release` and `withdraw` end a hand for someone else, so they read the
+research carry first (F167 / CL-682, `fix_loop.carry_refusal`): a hand a
+working session holds with no COMMITTED research note on record is refused,
+unless `--no-note WHY` says why there is nothing to carry, and the WHY is
+written into the board row's reason.
 
 The date is read once, here at the edge, unless `--on` gives it.
 """
@@ -91,6 +97,24 @@ def _line() -> dict:
     return P.read_line(live, live)
 
 
+def _carry_reading(cluster: str):
+    """(builder-log rows, board rows) as the live stores hold them now."""
+    import os
+    from adaptive_apex.governance import live_root as LR
+    from adaptive_apex.health import fix_loop as fl
+    health = os.path.join(str(LR.live_root(REPO)), "data", "health")
+    return fl._rows(fl.loop_paths(health)[1]), AS._rows(AS.ledger_path())
+
+
+def _carry_gate(cluster: str, no_note: str):
+    """F167 / CL-682: None to proceed (with the reason suffix), or the refusal."""
+    from adaptive_apex.health import fix_loop as fl
+    if (no_note or "").strip():
+        return None, f"; no research note (CL-682): {no_note.strip()}"
+    agent, board = _carry_reading(cluster)
+    return fl.carry_refusal(agent, board, cluster), ""
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -125,6 +149,8 @@ def main(argv=None) -> int:
     rl = sub.add_parser("release")
     rl.add_argument("cluster"); rl.add_argument("--by", required=True)
     rl.add_argument("--why", required=True); rl.add_argument("--on")
+    rl.add_argument("--no-note", dest="no_note", default="",
+                    help="F167 / CL-682: why the hand has no research note to carry")
     ru = sub.add_parser("ruled")
     ru.add_argument("cluster"); ru.add_argument("--row", required=True)
     ru.add_argument("--addendum", required=True); ru.add_argument("--by", required=True)
@@ -133,6 +159,8 @@ def main(argv=None) -> int:
     w.add_argument("cluster"); w.add_argument("--to", required=True)
     w.add_argument("--by", required=True); w.add_argument("--why", required=True)
     w.add_argument("--on")
+    w.add_argument("--no-note", dest="no_note", default="",
+                   help="F167 / CL-682: why the hand has no research note to carry")
     mv = sub.add_parser("move", help="move ONE row's accountability to another cluster (CL-388)")
     mv.add_argument("cluster"); mv.add_argument("--row", required=True)
     mv.add_argument("--to", required=True); mv.add_argument("--by", required=True)
@@ -179,11 +207,17 @@ def main(argv=None) -> int:
             print(f"REPORT RECORDED {a.cluster} from {a.session} ({on})"
                   + (f" for its hand of {a.for_hand}" if a.for_hand else ""))
         elif a.cmd == "release":
+            refused, suffix = _carry_gate(a.cluster, a.no_note)
+            if refused:
+                raise AS.AssignmentRefused(refused)
             AS.close(a.cluster, by=a.by, on=on, verdict={"passed": False,
-                     "missing": ["released unverified, deliberately"]}, why=a.why)
+                     "missing": ["released unverified, deliberately"]}, why=a.why + suffix)
             print(f"RELEASED {a.cluster} unverified ({a.why}); it may now be handed again")
         elif a.cmd == "withdraw":
-            row = AS.withdraw(a.cluster, moved_to=a.to, by=a.by, on=on, why=a.why)
+            refused, suffix = _carry_gate(a.cluster, a.no_note)
+            if refused:
+                raise AS.AssignmentRefused(refused)
+            row = AS.withdraw(a.cluster, moved_to=a.to, by=a.by, on=on, why=a.why + suffix)
             print(f"WITHDRAWN {a.cluster} -> {a.to} ({on}); rows {row['rows'] or 'none'}. "
                   f"Hand {a.to} now: the nightly names any open row of {a.cluster} that "
                   f"{a.to} does not hold (WITHDRAWN_UNHELD)")
