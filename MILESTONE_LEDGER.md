@@ -100265,7 +100265,9 @@ FILES. `adaptive_apex/execution/spread_estimate.py`, `adaptive_apex/execution/qu
 
 **Learn.** The fold queue: amos-assistant asked me to release the fold units after my fold had already landed, because the message was read after the commit. A fold taken inside a build's own claim jumps the queue the assistant runs. Next time I claim fold units only when the assistant says it is my turn.
 
-LEFTOVERS: five dead scripts under `legacy/one_shot_scripts/` still name the old JSON path; they are outside every census and run nowhere — `LIMIT — the legacy folder is archived code, left as it stands`
+~~LEFTOVERS: five dead scripts under `legacy/one_shot_scripts/` still name the old JSON path; they are outside every census and run nowhere — `LIMIT — the legacy folder is archived code, left as it stands`~~ *(struck 2026-11-13, corrected below: a semicolon split the tag)*
+
+LEFTOVERS: five dead scripts under `legacy/one_shot_scripts/` still name the old JSON path, outside every census and run nowhere — `LIMIT — the legacy folder is archived code, left as it stands`
 LEFTOVERS: whether F67's open library fidelity rows still earn their build — `RULING CL-575`
 
 RULINGS: CL-575 built as R-CL575-1 was ruled (addendum 1089), with the move approved by Hussain at the prod-55 terminal, "yes" (addendum 1099). None self-resolved.
