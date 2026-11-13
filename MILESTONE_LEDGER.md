@@ -101605,3 +101605,52 @@ RULINGS: R-CL711-1, SELF-RESOLVED PROVISIONAL, to amos-assistant for Hussain's c
 - Break-test: on the live store, (a) leaves all 20 verdicts unchanged, while (b) would turn 4 spread verdicts into NOT_COMPARABLE, among them EURUSD's existing DRIFT.
 
 FILES. `adaptive_apex/execution/cost_registry.py`, `adaptive_apex/execution/venue_fee_measure.py`, `scripts/ibkr_quote_spread.py`, `scripts/mc_cl711_spread_statistic.py` (new), `tests/test_cl711_spread_statistic.py` (new), `artifacts/mc_cl711_spread_statistic/mc_cl711_2026-11-13.json` (new), `research/R-F85-drift-statistic.md`, `MILESTONE_LEDGER.md` (this addendum). Numbered 1219: A4 landed 1217 while this was being committed, and A2 and A5 hold 1218 uncommitted. The vault cell 7b55694 names 1217 and is corrected by strike.
+
+## Addendum 1220 — F91 CL-701 FIXED: a WAITING ALONE claim now reserves its place, so a new claimant waits behind it instead of being granted ahead of it, and a holder extending its own claim still finishes (session A2, worktree wt-A2; 2026-11-13)
+
+**Asked for.** F91-SESSION-ACCOUNTABILITY, row CL-701. A10 logged it and sent the design; amos-assistant handed it to A2 on Hussain's "yes" (vault 7a41a143, repo 64e3ae8c). The note is `research/R-CL701-waiting-alone-reserves.md`.
+
+**The defect, with its file and quote (R4).** `adaptive_apex/governance/fold_claims.py` `decide` built its holders from active claims only: *"for hk, h in st.active.items(): ... if alone or h.alone or overlap(union, h.units)"*. A WAITING claim lives in `st.waiting`, so it was never a holder. Step 1 (our own cached data) answered, read-only, from the live claims ledger:
+- 21 claims were granted to a NEW claimant while A5's F21-GOVERNANCE-TOOLING alone claim was waiting (rows 2088 to 2281, 2026-11-12 and 2026-11-13). They include the instructed release-and-re-claims of A9, A6 and A10 (rows 2278 to 2281).
+- The same alone claim YIELDED three times (rows 2370, 2371, 2376). A yield records no place in the queue.
+
+**The gap (R3).** What was missing: a place in the queue for an ALONE claim that is waiting. What the system did without it: it granted every new claimant that did not overlap an active holder. An alone claim was granted only if the estate happened to be empty when it polled, and it yielded, losing its record of waiting, whenever a holder in its way was extending.
+
+**Built (24c2fdb5).**
+- `fold_claims.decide`: for a NEW claimant (no active holding for its session and cluster), every claim WAITING with `alone` that queued before the claimant's own wait is in the way. The claimant WAITS behind it, and the reason names the reservation.
+- An ACTIVE holder extending its own claim is not new, so it is not bound. This is the lock-conversion rule (Gray and Reuter 1993): binding it would deadlock it against the alone claim waiting on it.
+- An ALONE claimant holding nothing now WAITS where the deadlock rule made it yield. Nothing waits on a key that holds nothing, so no cycle can pass through it (Coffman et al. 1971). The yield for a holder that extends is unchanged.
+- `fold_claims.fold`: a wait row carries `alone`, and `seq` (its first wait row, kept across re-waits) orders waiting alone claims among themselves.
+- `fold_claims.claim`: a wait row records `alone`. An old wait row with no `alone` is rewritten on its claimant's next poll.
+- `tools/fold_claim.py status` marks a waiting alone claim `[ALONE: reserves against every new claim, CL-701]`.
+
+**What the mechanism does that the check does not require (R3).**
+- It orders waiting alone claims among themselves by `seq`, so two of them never reserve against each other once the holder leaves. A plain reservation would create that deadlock.
+- It keeps the alone claimant's place through what used to be a yield.
+- It puts the reservation on the record (the wait row's `alone`), not only in one process's memory.
+
+**Proof.**
+- **Plants:** `tests/test_cl701_waiting_alone_reserves.py`, 11 tests. Six were RED on HEAD 0d9c6f43, among them the incident plant (release and re-claim was GRANTED). Five twins were GREEN before and after: an extending holder is granted; an alone claim with no waiters is granted; an ordinary wait reserves nothing; the deadlock yield still bites for an extending holder; a released waiting alone claim ends its reservation.
+- **Gate:** `scripts/mc_cl701_waiting_alone.py` (R24; W1 to W4 pre-registered in its docstring; plant = HEAD's `decide`, same claim, release and fold path).
+  - Fixed seeds 701 and 702, 400 worlds each: 0 stalled, 0 overtakes, 0 unsafe pairs. The paired alone-wait drop is 2.92 ticks (se 0.14, 749 worlds).
+  - Fresh seed 739933: 0, 0 and 0, drop 3.06 (se 0.19).
+  - The plant reads RED on W2: 3,814 and 2,003 overtakes.
+  - Reported, not gated: in worlds where one task in five is alone, a non-alone task waits about 1.7 ticks longer (3.44 to 5.20). On the live mix, 9 of 1,496 claim rows are alone.
+- **Research:** Courtois, Heymans and Parnas 1971: the second readers-writers solution, where a waiting writer bars new readers. Its first solution and Hoare 1974 argue the other way: writer priority can starve readers, which is the cost reported above. Also Gray and Reuter 1993 (FIFO lock queue; conversions served first) and Coffman et al. 1971. All are grade A.
+- **Agreement:** code, vault and research agree that a waiting alone claim must hold a place and that an extending holder must not be bound. They disagree on cost, which is carried as a limit.
+
+**Correction to the design as sent.** A10 expected a new claimant to YIELD on meeting a waiting alone claim. In the code, the yield test runs over ACTIVE holders that are themselves waiting, and a reservation is not one, so the new claimant WAITS. The yield that did bite was the alone claimant's own, and that is the one changed.
+
+**The fix-loop verbs.** `scripts/fix_loop.py take`, `diagnose` and `contract` refuse CL-701: *"not a live row in the queue (state absent); only the checker opens rows"*. It is a door row, as CL-639 and CL-640 were.
+
+LEFTOVERS: a dead waiting alone claim now blocks every new claim until released — `LIMIT — 230 wait episodes on the live ledger, 0 open, 224 closed the same day and the longest 3 days; status names the blocker and release or fix_loop.py dead-holders clears it`
+
+LEFTOVERS: an ordinary waiting claim still reserves nothing — `LIMIT — the row and the ruling are scoped to alone claims; a non-alone overtaking a non-alone on different units is unchanged`
+
+LEFTOVERS: the dispatcher half, no new hand while an alone cluster builds — `CL-670`
+
+RULINGS: none asked. None needed: a governance tool's queue order, no figure or threshold in a decision path, and the design is the one Hussain said yes to, with the one correction stated above.
+
+FILES. `adaptive_apex/governance/fold_claims.py` (`fold`, `decide`, `claim`), `tools/fold_claim.py` (status line), `tests/test_cl701_waiting_alone_reserves.py` (new), `scripts/mc_cl701_waiting_alone.py` (new), `research/R-CL701-waiting-alone-reserves.md` (new), `MILESTONE_LEDGER.md` (this addendum).
+
+**Suite.** Focused (CL-706): 10 files, **304 collected, 304 passed**. Also every test that imports `fold_claims` (7 files): **268 collected, 268 passed**. Census tests over `mc_` scripts: 31 collected, 31 passed.
