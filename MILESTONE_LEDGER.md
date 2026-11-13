@@ -100287,6 +100287,8 @@ FILES: `legend/library_retired_2026-11-13/section_e_library_2026-08-25.json` (mo
 
 **Research.** `research/R-CL703-deferred-to-occasion.md`, section "CL-707 — the board's views": route, differential, gap, classification, pre-mortem, measurement and the Agreement line.
 
+LEFTOVERS: none
+
 RULINGS: none asked.
 
 FILES. `tools/fold_clusters.py` (`next_view`, `deferred_held` new, `main`), `tests/test_cl707_deferred_board_view.py` (new), `tests/test_f27_door_and_views.py` (`test_twin_status_and_waves_name_the_same_build_waves` only), `research/R-CL703-deferred-to-occasion.md` (one section appended), `MILESTONE_LEDGER.md` (this addendum).
