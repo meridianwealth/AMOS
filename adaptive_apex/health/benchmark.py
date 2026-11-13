@@ -1907,7 +1907,10 @@ FAULT_CLASS: Dict[str, str] = {
     # G6-2's single-look bound built (CL-704) but no production path reads it
     "CL-716": "K03",
     # no watch on the live disk's free space; found by A3 in F137
-    "CL-717": "K17",
+    # ~~"CL-717": "K17",~~ corrected 2026-11-13 by A3: K17 is an item the EXTERNAL
+    # protocol reference names (tests/test_protocol_lens.py pins its rows) and no
+    # reference item names a disk watch; a mechanism never designed is K00:design
+    "CL-717": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
