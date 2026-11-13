@@ -100400,3 +100400,94 @@ LEFTOVERS: the gate rewrites its committed record in place when run — `LIMIT �
 RULINGS: none owed. CL-466 was RULED by Hussain in addendum 1008 (R-CL466-1, option 1) before the build. No provisional was self-resolved.
 
 FILES: adaptive_apex/testing/evidence_sizing.py; adaptive_apex/testing/budget_estimator.py; adaptive_apex/testing/dynamic_envelope.py; adaptive_apex/health/full_assurance.py; scripts/mc_size_by_evidence.py; tests/test_cl466_label_off.py; tests/test_evidence_sizing.py; adaptive_apex/governance/id_registry.py; tests/test_one_register.py; vault 05-build/open-items.md; MILESTONE_LEDGER.md (this addendum).
+
+## Addendum 1185 — F162 CL-666 CLOSED BY RULING, nothing built: a re-entrant gets no time limit and no cap, because the pre-registered run found no horizon that spares real edges, and the constraint a crowded T1 actually imposes is false confirmation at G6-2, which is every holder's and is logged as CL-704 (2026-11-13, session A3, worktree wt-A3)
+
+**The row.** CL-666: a CL-520 T1 re-entrant has no exit horizon. The note under addendum 1148,
+item (4), ruled that a time limit "is owed its own pre-registered run before it is built". F162 was
+dispatched as research only, to station 3; the claim at build start granted without a wait.
+
+**Station 1, re-verified on the live stores, read-only. LIVE, and RESTATED in one respect.**
+- **Rows re-entry could admit: 59, not 16 to 17.** The count uses `rejudge_bound.targets`' own
+  tests over `data/loop_state/bg_failures.jsonl` first rows: 53 ibkr, 6 kraken, every one failed
+  first on the A_PRIORI bound.
+- **They accrue about 20 a day** (18, 22, 19 on 2026-11-11 to -13, by `record.t_start`) until a
+  venue's delay figure lands.
+- **No re-entrant exists:** `bg_t1_reentry.jsonl` is absent. The T1 book is 49.
+- **The live store these counts were read from** is snapshotted as
+  `evidence@665340b25f04:data/loop_state/bg_failures.jsonl` (CL-167).
+
+**Station 3.** Undetectable by the health estate: `health/monitors.py` `c33` reads only a
+re-entrant's authority, and nothing reads T1 dwell. So the cluster is **re-tiered 3 → 2**
+(engineering), done in this fold in `tools/fold_clusters.py`.
+
+**The premise, a contradiction between two owners (R4 clause a).** The ruling said "reaches T2".
+The shipped T1→T2 gate asks no edge question: `promotion_judge.py` says "No returns anywhere
+(T-R11)". The 504-bar candidate in `research/R-CL520-t1-reentry.md` §4(c) was computed for an
+edge test. Put to Hussain as ask 1, and **RULED (1)** (ledger note d11fdeb3): the clock stops on
+forward edge evidence, ARCH-06 §43 G6-2.
+
+**The horizon run.** `scripts/mc_cl666_reentrant_horizon.py` was pre-registered and imports
+`scripts/mc_cl520_t1_reentry.py` unchanged; commit 05e89054, record
+`artifacts/mc_cl666_reentrant_horizon/trial1_2026-11-13.json`. Plants and twin were GREEN on all
+three seeds. Its findings:
+- **No horizon of 252 to 1,008 bars keeps 80% of the real edges that would ever confirm.** 504
+  bars keeps 34 to 44%.
+- **Only 29 to 36% of real re-entrants confirm within five years at all.**
+- **Bailey & López de Prado's minimum track record length (grade A)** gives 2,085 to 5,337 daily
+  bars, 8 to 21 years, for these edges.
+
+**Asks 2 and 3 were sent back, the premise unchecked.** Paper trading declares no capacity limit,
+and the 4.9-slot bar was CL-520's own C3. That bar is withdrawn as a criterion. The constraint was
+re-derived instead:
+- **Compute and data are not binding**, measured: the T1 paper run takes a median 11.0 s per
+  hourly cycle for 49 strategies, and telemetry grows about 5 KB per strategy per day.
+- **False confirmation at G6-2 is binding.** `evidence_sizing._evidence_sizing`'s `edge_lower_95`
+  is a fixed 1.96 interval, re-asked by `scheduler.allocate` as n grows. §43 says the bound is
+  taken "over a pre-registered window". `allocate` has no production caller yet.
+
+**The G6-2 run.** `scripts/mc_cl666_g62_false_confirmation.py`, pre-registered; commit 27b309fe.
+- **Trial 1** (10 reps) is **RED** on small N per cell and is kept.
+- **Trial 2** (40 reps, adding §43's single-look arm, pre-registered before its run) is **GREEN**.
+  The single-look control held: 510 of 20,000 hits.
+- **The shipped bound** confirms 12.3 to 15.9% of nulls within five years, and 20.1 to 24.0% at
+  zero drag, against 2.5%.
+- **The anytime-valid bound** holds 0 to 0.74%, and keeps 11 to 17% of real confirmations against
+  the shipped bound's 61 to 70%.
+- **One look at 1,260 bars** keeps 36 to 45% of real confirmations, at about nominal error.
+- **The defect is every holder's,** so it is logged through the door as **CL-704**: new cluster
+  F178-G62-REPEATED-LOOK, tier 2, owned by A3, a ruling first. Vault 36a279a8, repo 20d0fb3c,
+  landed after A9's CL-703.
+
+**The ruling, and the fold.** Hussain, relayed by amos-assistant, on the control ask: **"1"**. No
+time limit and no cap for re-entrants; the G6-2 control is decided once, for every holder, under
+CL-704. With ask 1 (d11fdeb3), CL-666 is ruled whole.
+- `CL_DISPOSITION` "666" is FOLDED_DONE, closed by ruling with nothing built, as CL-89 was closed.
+- `FOLDED_CL_IDS` gains "666".
+- The unfolded ratchet is re-pinned by measurement with `tools/ratchet_pin.py` at vault d3aac96,
+  after the sync onto 34058ba4 (the fold was released at 15:48 for six waiting folds and rebuilt
+  on their head): 80 to 81 (CL-666 left; CL-709 and CL-710 arrived).
+- The vault row carries the station-1 dated note and `~~OPEN~~ CLOSED 2026-11-13 (addendum
+  1185)`, at vault e87f70ed.
+
+**A correction of my own (FIX_DRILL step 23).** S2 asks for collected and passed BEFORE a test file
+is edited, and I edited `tests/test_one_register.py` before taking them. I recovered the before
+count by collecting HEAD's copy of the file: 19 tests, the same 19 after. **The step skipped was
+S2's before-record.**
+
+**Tests (focused, under the ruling of ledger note 20690e1e).**
+- The focused set, every test file one import step from the changed files, minus
+  `tests/test_done_index.py`: 1,362 collected, 1,360 passed, 1 skipped, 1 failed. The failure was
+  `test_stop_hook_rearm.py::test_the_project_allow_rules_are_exactly_the_six_ruled_in_1133`. It
+  reproduced alone with this tree's `.claude` untouched, so it is not this fold's, and A7's 3bc6de92
+  fixed it at HEAD.
+- `tests/test_done_index.py` alone, across 16 workers: 49 collected, 49 passed.
+- After the rebuild on 34058ba4: see the commit message.
+- `tools/fold_clusters.py --check`: OK.
+
+RULINGS: none outstanding. CL-666 is RULED whole: ask 1 "(1)" (ledger note d11fdeb3), and the control ask "1", relayed by amos-assistant 2026-11-13. CL-704's ruling (the §43 window length, or an anytime-valid boundary constant) is owed under F178 and goes to Hussain as one break-tested ask, after CL-686, by amos-assistant's order. No provisional.
+
+FILES. `research/R-CL666-reentrant-time-limit.md` (new), `scripts/mc_cl666_reentrant_horizon.py` (new), `scripts/mc_cl666_g62_false_confirmation.py` (new), `artifacts/mc_cl666_reentrant_horizon/trial1_2026-11-13.json`, `artifacts/mc_cl666_reentrant_horizon/g62_trial1_2026-11-13.json` and `artifacts/mc_cl666_reentrant_horizon/g62_trial2_2026-11-13.json` (new; 05e89054, 27b309fe), `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (the door's CL-704 lines, 20d0fb3c), `adaptive_apex/governance/id_registry.py`, `tests/test_one_register.py` and `tools/fold_clusters.py` (the fold and the re-tier), `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- none

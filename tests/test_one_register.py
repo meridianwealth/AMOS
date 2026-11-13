@@ -1168,8 +1168,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "60ba40be347bcfdcd830ce085934ebd146e7651d"~~   # its pin, struck 2026-11-13 by the F22 / CL-698 + CL-699 + CL-700 fold below
 #: ~~UNFOLDED_CL_BASELINE = 81   # 2026-11-13 by the F22 / CL-698 + CL-699 + CL-700 fold (A5, ledger addendum 1194; left since the pin: CL-698, CL-699, CL-700; arrived: none) MEASURED with tools/ratchet_pin.py at vault 60ba40b~~   # struck 2026-11-13 by the F122 / CL-466 fold below
 #: ~~UNFOLDED_CL_VAULT = "60ba40be347bcfdcd830ce085934ebd146e7651d"~~   # its pin, struck 2026-11-13 by the F122 / CL-466 fold below
-UNFOLDED_CL_BASELINE = 80   # 2026-11-13 by the F122 / CL-466 fold (A8; left since the pin: CL-466; arrived: none) MEASURED with tools/ratchet_pin.py at vault 7ab4563
-UNFOLDED_CL_VAULT = "7ab45638ade414036f39825b80a3194b99ccdccf"
+#: ~~UNFOLDED_CL_BASELINE = 80   # 2026-11-13 by the F122 / CL-466 fold (A8; left since the pin: CL-466; arrived: none) MEASURED with tools/ratchet_pin.py at vault 7ab4563~~
+#: ~~UNFOLDED_CL_VAULT = "7ab45638ade414036f39825b80a3194b99ccdccf"~~   # its pin, struck 2026-11-13 by the F162 / CL-666 fold below
+UNFOLDED_CL_BASELINE = 81   # 2026-11-13 by the F162 / CL-666 fold (A3, ledger addendum 1185; CL-666 left since the pin 7ab4563; arrived: CL-709, CL-710) MEASURED with tools/ratchet_pin.py at vault d3aac96
+UNFOLDED_CL_VAULT = "d3aac96517c207c1bd10888ede07542dc89cecbe"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1721,6 +1723,7 @@ FOLDED_CL_IDS = frozenset({
     "680",    # FOLDED_DONE (no register row) - no runner re-tags or strips a strategy id (F138, ledger addendum of this date)
     "399",    # FOLDED_DONE (no register row) - a schedule's stated gaps are sentences, refused as one string (F114, ledger addendum 1183)
     "688",    # FOLDED_DONE (no register row) - the parameter set and the intraday profile refuse one string of gaps (F114, ledger addendum 1183)
+    "666",    # FOLDED_DONE (no register row) - closed by ruling, nothing built: no time limit and no cap for re-entrants; G6-2 control under CL-704 (F162, ledger addendum 1185)
     "681",    # FOLDED_DONE (no register row) - a build-order hold is worded as one, never as a ruling hold (F160)
     "544",    # FOLDED_DONE (no register row) - a hard stop's NUL tail no longer stops a loop's reader (F98, addenda 1159 and 1179)
     "672",    # FOLDED_DONE (no register row) - a guarded line reader keeps the row glued onto NUL residue (F98, addendum 1179)

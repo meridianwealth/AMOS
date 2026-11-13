@@ -2567,6 +2567,10 @@ CL_DISPOSITION: dict = {
     # (e57bf3be; vault 15a4d72)
     "399": FOLDED_DONE,
     "688": FOLDED_DONE,
+    # F162 (2026-11-13, A3, ledger addendum 1185): CL-666 CLOSED BY RULING, nothing built - no time limit and no
+    # cap for re-entrants; the G6-2 control is decided once, for every holder, under CL-704 (05e89054, 27b309fe;
+    # vault e87f70e)
+    "666": FOLDED_DONE,
     # F160 (2026-11-12, A10, ledger addendum of this date): CL-681 a build-order hold is worded as one, never as a
     # ruling hold (d81ca782; vault 4a71807)
     "681": FOLDED_DONE,

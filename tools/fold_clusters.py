@@ -1916,8 +1916,8 @@ CLUSTERS = (
         rows=("666",),
         founded_on=("666",),
         files=("adaptive_apex/testing/reentry.py", "adaptive_apex/testing/forward_judge.py", "scripts/mc_cl520_t1_reentry.py"),
-        tier=3,
-        note="logged by A6 under the leftovers rule (addendum 700) from F153 / CL-520; held for Hussain's hand DECLINED PROPOSALS at intake — F118-RELEASE-GATE-CLEARING: its mechanism is the release and promotion gate's clearing of red gates, not a forward-paper exit horizon for a strategy; F50-PASS-CANNOT-BE-REVOKED: its mechanism is revoking a creation PASS by forward monitoring; a re-entrant is a FAILED cell with no pass to revoke, and the gap is a pre-registered exit horizon.",
+        tier=2,
+        note="re-tiered 3 -> 2 on 2026-11-13 (session A3, at the F162 fold; re-tiering is engineering): undetectable by the health estate, which station 3's a-priori rule reads as tier 2 (research/R-CL666-reentrant-time-limit.md station 3: health/monitors.py c33 reads only a re-entrant's authority; nothing reads T1 dwell or the T1 book's size). logged by A6 under the leftovers rule (addendum 700) from F153 / CL-520; held for Hussain's hand DECLINED PROPOSALS at intake — F118-RELEASE-GATE-CLEARING: its mechanism is the release and promotion gate's clearing of red gates, not a forward-paper exit horizon for a strategy; F50-PASS-CANNOT-BE-REVOKED: its mechanism is revoking a creation PASS by forward monitoring; a re-entrant is a FAILED cell with no pass to revoke, and the gap is a pre-registered exit horizon.",
     ),
     Cluster(
         key="F164-CLAUDE-MD-RESTRUCTURE",
