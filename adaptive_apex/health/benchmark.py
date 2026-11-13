@@ -1853,6 +1853,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-696": "K00:measured",
     # no multi-instrument creation lane was ever designed or ruled
     "CL-697": "K00:design",
+    # the done index has no cache across builds and its tests rebuild it per
+    # test; one build costs about ten minutes
+    "CL-698": "K00:design",
     # a declared-hermetic gate reads live aux producers through the forward
     # replay's default root
     "CL-699": "K05",
