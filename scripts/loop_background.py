@@ -2176,7 +2176,10 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
             held_out_batch_id=batch_id, regime_label=held_label))
         pool_ids.add(batch_id)
 
-    _conv = _fc_record.convention(family, rs.GRIDS, _conventions())
+    # CL-671 (F17): the version in force WITH this cell's scope, never a ruled
+    # version read without it
+    from adaptive_apex.research import family_scope as fs
+    _conv = fs.cell_convention(rs, family, inst_key, interval, _conventions())
     grid = list(_conv.grid)
     resolved = {t.trial_id for t in read(POOL) if t.is_resolved}
     # CL-476 (R-CL476-1): the plan every return below is priced at; `_fpath`
@@ -3614,8 +3617,9 @@ def cross_rule_pool(*, run_on: str, sym: str, interval: str, data_date: str,
                 continue
             params = scope.params if fam in fs.F04_FAMILIES else None
         try:
-            cand = (fs.scoped_candidate(rs, fam, params) if fam in fs.F04_FAMILIES
-                    else _fc_record.convention(fam, rs.GRIDS, _conventions()).candidate)
+            # CL-671 (F17): the version in force with the cell's scope, for
+            # every rule (the scoped book alone ignored a ruled version)
+            cand = fs.cell_convention(rs, fam, sym, interval, _conventions()).candidate
         except Exception as exc:                        # noqa: BLE001
             unseen.append((fam, f"no candidate: {type(exc).__name__}: {str(exc)[:120]}"))
             continue
@@ -3797,7 +3801,9 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
             except Exception as exc:
                 log(f"  prediction register failed for {cell}: "
                     f"{type(exc).__name__}: {exc}")
-        candidate = _fc_record.convention(family, rs.GRIDS, _conventions()).candidate
+        # CL-671 (F17): the version in force with the cell's scope
+        from adaptive_apex.research import family_scope as fs
+        candidate = fs.cell_convention(rs, family, sym, hunt_iv, _conventions()).candidate
         net = rs.single_returns({sym: series}, family, candidate,
                                 cost)
         dated = [(series[i][0], net[i - rs.WARMUP])

@@ -327,7 +327,9 @@ def test_the_loop_registers_after_the_budget_check_and_before_the_first_computat
     # dated 2026-11-04 (F17 / CL-50, addendum 1078): the cell's candidate is now read
     # through the convention record. The anchor's spelling followed it; the order this
     # test holds did not move and is asserted unchanged below.
-    i_cand = src.index("candidate = _fc_record.convention(family, rs.GRIDS, _conventions()).candidate")
+    # dated 2026-11-13 (F17 / CL-671): the candidate is read with the cell's scope
+    # (`fs.cell_convention`). The anchor's spelling followed it again; the order did not move.
+    i_cand = src.index("candidate = fs.cell_convention(rs, family, sym, hunt_iv, _conventions()).candidate")
     assert i_run < i_reg < i_cand
     assert src.index("_PRED_SEAM = cp.CellPredictionSeam(") < i_run
     assert "judged=row)" in src and "_PRED_SEAM.sweep_summary(" in src

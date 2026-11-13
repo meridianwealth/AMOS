@@ -109,21 +109,36 @@ def read_versions(repo) -> dict:
     return load_versions(p.read_text(encoding="utf-8")) if p.exists() else {}
 
 
-def convention(family: str, grids: Mapping, versions: Optional[Mapping] = None) -> Convention:
+def convention(family: str, grids: Mapping, versions: Optional[Mapping] = None,
+               over: Optional[Mapping] = None) -> Convention:
     """The convention the next spawn of `family` carries.
 
     `grids` is `run_specifications.GRIDS`, the one copy of the book, passed so that
-    this library imports no script. `versions` is `read_versions`, empty today."""
+    this library imports no script. `versions` is `read_versions`, empty today.
+
+    `over` is a CELL's scope (`family_scope.cell_params`), merged into the candidate
+    and every grid point of whichever convention is in force. CL-671 (F17): before
+    this a ruled version replaced the book wholesale and the scope, which reached
+    only the book, was dropped, so a scoped family's v2 would have been judged on
+    the library's baked instrument. Use `family_scope.cell_convention` for a cell;
+    without `over` the result is exactly what it always was."""
     entries = (versions or {}).get(family)
     if entries:
         e = entries[-1]
-        return Convention(family, int(e["version"]), dict(e["candidate"]),
+        conv = Convention(family, int(e["version"]), dict(e["candidate"]),
                           tuple(dict(g) for g in e["grid"]),
                           f"ruled {e['ruling']}", str(e["effective"]))
-    if family not in grids:
-        raise FamilyConventionMisuse(f"{family}: no convention, in the book or the record")
-    grid, candidate = grids[family]
-    return Convention(family, 1, dict(candidate), tuple(grid), "book: run_specifications.GRIDS")
+    else:
+        if family not in grids:
+            raise FamilyConventionMisuse(f"{family}: no convention, in the book or the record")
+        grid, candidate = grids[family]
+        conv = Convention(family, 1, dict(candidate), tuple(grid),
+                          "book: run_specifications.GRIDS")
+    if not over:
+        return conv
+    return Convention(family, conv.version, {**conv.candidate, **dict(over)},
+                      tuple({**dict(g), **dict(over)} for g in conv.grid),
+                      conv.source, conv.effective)
 
 
 # -------------------------------------------------------------------- the rule

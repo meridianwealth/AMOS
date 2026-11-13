@@ -508,6 +508,30 @@ def scoped_candidate(rs, family: str, params: Optional[Mapping]) -> dict:
     return {**cand, **dict(params)} if params else cand
 
 
+def cell_convention(rs, family: str, sym: str, interval: str,
+                    versions: Optional[Mapping] = None):
+    """The convention the cell (sym, interval) is JUDGED on: the version in force
+    for `family` with the cell's scope (`cell_params`) merged into its candidate
+    and every grid point. CL-671 (F17, 2026-11-12).
+
+    The one creation-side answer read by every cell path in the loop (the judge's
+    sweep grid, the cell's candidate, the cross-rule pool), and the same point the
+    forward derives (`averaged_position.derived_params`), so intake's comparison
+    holds at every version and not only at version 1. The book is read from the
+    pristine copy where one exists, so a scope `apply_grid` left on `rs.GRIDS`
+    for another cell cannot reach this one. Composes the two owners and copies
+    neither: `cell_params` for the scope, `family_convention.convention` for the
+    version."""
+    from adaptive_apex.research import family_convention as fc
+    if family in _PRISTINE:
+        book = {family: _PRISTINE[family]}
+    elif family in rs.GRIDS:
+        book = {family: rs.GRIDS[family]}
+    else:
+        book = {}
+    return fc.convention(family, book, versions, over=cell_params(family, sym, interval))
+
+
 def scoped_grid(rs, family: str, params: Optional[Mapping]) -> List[dict]:
     """The grid `apply_grid` WOULD set for `family` on a cell, read without
     setting it — R-F08-2 limit (i) reads the earlier looks' effective breadth
