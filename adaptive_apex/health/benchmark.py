@@ -1876,6 +1876,8 @@ FAULT_CLASS: Dict[str, str] = {
     # the door's path pattern matches json before jsonl and truncates the
     # owner path (CL-702 met it)
     "CL-705": "K00:design",
+    # the builder ran the close's full selection before landing
+    "CL-706": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
