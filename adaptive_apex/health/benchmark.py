@@ -1862,6 +1862,8 @@ FAULT_CLASS: Dict[str, str] = {
     # a gate's judged station and its forward replay read the aux inputs from
     # different roots
     "CL-700": "K05",
+    # a waiting claim has no precedence over a fresh one
+    "CL-701": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
