@@ -36,6 +36,21 @@ statement or one `with`. `open(p, "w").write(build())`, where `build` reads
 text (it occurs 902 times in the transcripts), and neither can an alias
 (`q = p`). The backstop for those is the watcher (`shared_watch`, CL-621),
 which snapshots the shared records on every change. Pure: no clock, no I/O.
+
+*Dated correction, 2026-11-13 (F150 / CL-708, session A2):* "neither can an
+alias (`q = p`)" was too wide. It joined two kinds the text tells apart.
+`build()` reading `p` elsewhere is still unaddressable. But a name whose value
+the text DETERMINES can be resolved: a name with one binding site in the whole
+source, bound to a pure path expression, or the target of a `for` over a
+literal sequence of pairs, resolved per element. On 2026-11-13 at 15:23 the
+vault register was emptied by `for src, dst in ((h, m), (wc, wc)):
+open(dst, "wb").write(f(open(src, "rb").read()))`, which this module passed
+until then. Those names are now resolved (`_environments`), and a trap is one
+found under any resolution. Still NOT read: a name bound more than once, a
+function's parameters (`def f(s, d)` called as `f(p, p)`), pairs built by a
+call (`zip`, a comprehension), and a list mutated after it was written. Replay
+over 56,921 transcript calls gives one new refusal, the incident itself, and
+no new false refusal (`research/R-CL708-write-trap-alias.md`).
 """
 from __future__ import annotations
 
@@ -83,8 +98,202 @@ def _name(func: ast.AST) -> str:
     return ""
 
 
-def _key(node: ast.AST) -> str:
-    return ast.dump(_unwrap(node), annotate_fields=False, include_attributes=False)
+def _key(node: ast.AST, env: Optional[dict] = None) -> str:
+    node = _unwrap(node)
+    if env:
+        node = _unwrap(_substitute(node, env))
+    return ast.dump(node, annotate_fields=False, include_attributes=False)
+
+
+# ------------------------------------------------------------------ names (CL-708)
+# Two names bound to ONE path are one file. On 2026-11-13 at 15:23 the vault
+# register was emptied by
+#     for src, dst in ((h, m), (wc, wc)):
+#         open(dst, "wb").write(f(open(src, "rb").read()))
+# which the path-as-written key read as two files (`dst`, `src`). A name is
+# resolved only where the text DETERMINES its value: it has exactly one binding
+# site in the whole source, and that site is either `name = <pure expr>` /
+# `a, b = <pure>, <pure>`, or the target of a `for` over a literal sequence of
+# literal tuples (resolved PER ELEMENT, so `src` and `dst` stay paired: the
+# element (h, m) is two files, the element (wc, wc) is one). A pure expression
+# is built of names, constants, attributes, subscripts, operators, f-strings
+# and the path builders below; it calls nothing else, so `a = f(); b = f()`
+# never makes `a` and `b` one file. Anything else stays unresolved, and the
+# path is compared as written, exactly as before.
+
+#: Calls a pure path expression may contain: each returns the same path for
+#: the same arguments. Chosen a priori from the path builders the transcripts
+#: show (`research/R-CL708-write-trap-alias.md`).
+_PURE_CALLS = frozenset({
+    "Path", "pathlib.Path", "PurePath", "pathlib.PurePath", "str", "os.fspath",
+    "os.path.join", "os.path.abspath", "os.path.normpath", "os.path.realpath",
+    "os.path.expanduser", "os.path.expandvars",
+})
+#: The most loop environments read per source (the product over nested literal
+#: loops). Beyond it each loop is read alone. Chosen a priori: the incident had
+#: one loop of two elements.
+_MAX_ENVS = 256
+_MAX_DEPTH = 8          # q = p, p = r, ... resolved this many steps at most
+#: Methods that change a container in place: a list of pairs built and then
+#: appended to is not the literal it was assigned. Paths and strings are
+#: immutable, so `src.read_text()` leaves `src` resolvable.
+_MUTATORS = frozenset({"append", "extend", "insert", "pop", "remove", "clear", "update",
+                       "setdefault", "add", "discard", "sort", "reverse", "popitem",
+                       "__setitem__", "__delitem__"})
+
+
+def _pure(node: ast.AST) -> bool:
+    for n in ast.walk(node):
+        if isinstance(n, ast.Call):
+            if _name(n.func) not in _PURE_CALLS:
+                return False
+        elif isinstance(n, (ast.Lambda, ast.NamedExpr, ast.Await, ast.Yield, ast.YieldFrom,
+                            ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp,
+                            ast.Starred)):
+            return False
+    return True
+
+
+def _bindings(tree: ast.AST) -> Tuple[dict, set]:
+    """(name -> number of binding sites, names whose attributes or items are
+    assigned). Every way Python binds a name is counted, so a name rebound
+    anywhere is never resolved."""
+    count: dict = {}
+    mutated: set = set()
+
+    def bump(n: str) -> None:
+        count[n] = count.get(n, 0) + 1
+
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name) and isinstance(node.ctx, (ast.Store, ast.Del)):
+            bump(node.id)
+        elif isinstance(node, ast.arg):
+            bump(node.arg)
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            bump(node.name)
+        elif isinstance(node, ast.alias):
+            bump((node.asname or node.name).split(".")[0])
+        elif isinstance(node, ast.ExceptHandler) and node.name:
+            bump(node.name)
+        elif isinstance(node, (ast.Global, ast.Nonlocal)):
+            for n in node.names:
+                bump(n)
+                bump(n)                      # bound from outside: never resolved
+        elif type(node).__name__ in ("MatchAs", "MatchStar") and getattr(node, "name", None):
+            bump(node.name)
+        elif type(node).__name__ == "MatchMapping" and getattr(node, "rest", None):
+            bump(node.rest)
+        elif isinstance(node, (ast.Attribute, ast.Subscript)) and isinstance(
+                node.ctx, (ast.Store, ast.Del)):
+            base = node.value
+            while isinstance(base, (ast.Attribute, ast.Subscript)):
+                base = base.value
+            if isinstance(base, ast.Name):
+                mutated.add(base.id)
+        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+            base = node.func.value           # p.append(...), d.update(...): not a fixed value
+            while isinstance(base, (ast.Attribute, ast.Subscript)):
+                base = base.value
+            if isinstance(base, ast.Name) and node.func.attr in _MUTATORS:
+                mutated.add(base.id)
+    return count, mutated
+
+
+def _fixed(node: ast.AST, once: set) -> bool:
+    """A pure expression every name of which is bound at most once and never
+    mutated (a name bound nowhere in the source is a fixed input)."""
+    return _pure(node) and all(n.id in once for n in ast.walk(node) if isinstance(n, ast.Name))
+
+
+def _seq(node: ast.AST) -> Optional[list]:
+    return list(node.elts) if isinstance(node, (ast.Tuple, ast.List, ast.Set)) else None
+
+
+def _environments(tree: ast.AST) -> List[dict]:
+    """Every assignment of determined values to names the text allows: one
+    dict per combination of literal-loop elements, each carrying the fixed
+    single assignments. Always at least one (possibly empty) environment."""
+    count, mutated = _bindings(tree)
+    unbound_or_once = {n for n, c in count.items() if c == 1 and n not in mutated}
+    # names never bound in the source and never mutated are fixed inputs too
+    every = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}
+    once = unbound_or_once | {n for n in every if n not in count and n not in mutated}
+
+    fixed: dict = {}
+    loops: List[List[dict]] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign) and len(node.targets) == 1:
+            t, v = node.targets[0], node.value
+            if isinstance(t, ast.Name) and t.id in unbound_or_once and _fixed(v, once):
+                fixed[t.id] = v
+            elif isinstance(t, (ast.Tuple, ast.List)) and _seq(v) is not None:
+                vs = _seq(v)
+                if len(vs) == len(t.elts):
+                    for tn, vn in zip(t.elts, vs):
+                        if (isinstance(tn, ast.Name) and tn.id in unbound_or_once
+                                and _fixed(vn, once)):
+                            fixed[tn.id] = vn
+        elif isinstance(node, ast.AnnAssign) and node.value is not None:
+            if (isinstance(node.target, ast.Name) and node.target.id in unbound_or_once
+                    and _fixed(node.value, once)):
+                fixed[node.target.id] = node.value
+    for node in ast.walk(tree):
+        if not isinstance(node, (ast.For, ast.AsyncFor)):
+            continue
+        it = node.iter
+        if isinstance(it, ast.Name) and it.id in fixed:
+            it = fixed[it.id]                # pairs = (...); for a, b in pairs:
+        elems = _seq(it)
+        if not elems:
+            continue
+        t = node.target
+        names = ([t] if isinstance(t, ast.Name) else
+                 list(t.elts) if isinstance(t, (ast.Tuple, ast.List)) else [])
+        if not names or not all(isinstance(n, ast.Name) and n.id in unbound_or_once
+                                for n in names):
+            continue
+        choices: List[dict] = []
+        for e in elems:
+            if isinstance(t, ast.Name):
+                if _fixed(e, once):
+                    choices.append({t.id: e})
+                continue
+            parts = _seq(e)
+            if parts is None or len(parts) != len(names):
+                continue
+            choices.append({n.id: p for n, p in zip(names, parts) if _fixed(p, once)})
+        if choices:
+            loops.append(choices)
+    envs: List[dict] = [dict(fixed)]
+    total = 1
+    for c in loops:
+        total *= len(c)
+    if total <= _MAX_ENVS:
+        for c in loops:
+            envs = [{**e, **ch} for e in envs for ch in c]
+    else:
+        envs = [dict(fixed)] + [{**fixed, **ch} for c in loops for ch in c]
+    return envs
+
+
+class _Sub(ast.NodeTransformer):
+    def __init__(self, env: dict):
+        self.env = env
+
+    def visit_Name(self, node: ast.Name) -> ast.AST:
+        v = self.env.get(node.id)
+        return v if v is not None and isinstance(node.ctx, ast.Load) else node
+
+
+def _substitute(node: ast.AST, env: dict) -> ast.AST:
+    import copy
+    cur = copy.deepcopy(node)
+    for _ in range(_MAX_DEPTH):
+        before = ast.dump(cur)
+        cur = _Sub(env).visit(copy.deepcopy(cur))
+        if ast.dump(cur) == before:
+            break
+    return cur
 
 
 def _mode(call: ast.Call, pos: int) -> Optional[str]:
@@ -102,20 +311,22 @@ def _mode(call: ast.Call, pos: int) -> Optional[str]:
     return None
 
 
-def _opened(call: ast.AST) -> Optional[Tuple[str, Optional[str], ast.AST]]:
+def _opened(call: ast.AST, env: Optional[dict] = None
+            ) -> Optional[Tuple[str, Optional[str], ast.AST]]:
     """(path key, mode, path node) when `call` opens a file: `open(X, m)`,
-    `io.open`/`codecs.open(X, m)`, or `X.open(m)` on a Path."""
+    `io.open`/`codecs.open(X, m)`, or `X.open(m)` on a Path. The key is read
+    under `env` (CL-708): names the text determines are replaced by their value."""
     if not isinstance(call, ast.Call):
         return None
     n = _name(call.func)
     if n in ("open", "io.open", "codecs.open", "builtins.open") and call.args:
-        return _key(call.args[0]), _mode(call, 1), call.args[0]
+        return _key(call.args[0], env), _mode(call, 1), call.args[0]
     if isinstance(call.func, ast.Attribute) and call.func.attr == "open" and n not in (
             "os.open", "gzip.open", "bz2.open", "lzma.open", "tarfile.open", "zipfile.open"):
         recv = call.func.value
         if isinstance(recv, ast.Name) and recv.id in ("os", "io", "codecs", "builtins"):
             return None
-        return _key(recv), _mode(call, 0), recv
+        return _key(recv, env), _mode(call, 0), recv
     return None
 
 
@@ -125,16 +336,17 @@ def _truncates(mode: Optional[str]) -> bool:
     return mode is not None and "w" in mode
 
 
-def _reads(tree: ast.AST, key: str) -> bool:
+def _reads(tree: ast.AST, key: str, env: Optional[dict] = None) -> bool:
     """Whether `tree` reads the file named by `key`: an open of it that does
-    not truncate, or `.read_text()` / `.read_bytes()` on it."""
+    not truncate, or `.read_text()` / `.read_bytes()` on it, both read under
+    the same `env` as `key`."""
     for node in ast.walk(tree):
-        o = _opened(node)
+        o = _opened(node, env)
         if o is not None and o[0] == key and not _truncates(o[1]):
             return True
         if (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
                 and node.func.attr in ("read_text", "read_bytes")
-                and _key(node.func.value) == key):
+                and _key(node.func.value, env) == key):
             return True
     return False
 
@@ -145,6 +357,15 @@ def _line_of(src: str, n: int) -> str:
 
 
 def scan_tree(tree: ast.AST, src: str, source: str) -> List[Trap]:
+    """Every strict trap in a syntax tree. A write and a read name one file
+    when their path expressions are equal as written, OR equal once the names
+    the text determines are resolved (CL-708, `_environments`): a trap is one
+    found under ANY environment, the written form being the empty one."""
+    envs = _environments(tree)
+
+    def any_env(test: Callable[[Optional[dict]], bool]) -> bool:
+        return test(None) or any(test(e) for e in envs if e)
+
     out: List[Trap] = []
     for node in ast.walk(tree):
         # open(X, "w").write(... reads X ...)
@@ -154,7 +375,7 @@ def scan_tree(tree: ast.AST, src: str, source: str) -> List[Trap]:
             if o is not None and _truncates(o[1]):
                 args = ast.Module(body=[ast.Expr(a) for a in node.args]
                                   + [ast.Expr(k.value) for k in node.keywords], type_ignores=[])
-                if _reads(args, o[0]):
+                if any_env(lambda e: _reads(args, _opened(node.func.value, e)[0], e)):
                     out.append(Trap("call", ast.unparse(o[2])[:80], node.lineno, source,
                                     _line_of(src, node.lineno)))
         # with open(X, "w") ...: (reads X in another item or the body)
@@ -166,7 +387,8 @@ def scan_tree(tree: ast.AST, src: str, source: str) -> List[Trap]:
                 others = [it.context_expr for j, it in enumerate(node.items) if j != k]
                 scope = ast.Module(body=[ast.Expr(e) for e in others] + list(node.body),
                                    type_ignores=[])
-                if _reads(scope, o[0]):
+                ce = item.context_expr
+                if any_env(lambda e: _reads(scope, _opened(ce, e)[0], e)):
                     out.append(Trap("with", ast.unparse(o[2])[:80], node.lineno, source,
                                     _line_of(src, node.lineno)))
     return out
