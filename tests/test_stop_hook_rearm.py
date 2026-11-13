@@ -157,10 +157,15 @@ RULED_ALLOW = ["Bash(py -3.14 tools/fold_clusters.py --status)",
                "Bash(py -3.14 tools/close_queue.py status:*)",
                "Bash(py -3.14 tools/fold_claim.py status:*)",
                "Bash(py -3.14 tools/capability_inventory.py --check:*)",
-               "Bash(py -3.14 tools/agent_law.py:*)"]
+               "Bash(py -3.14 tools/agent_law.py:*)",
+               # F164 / CL-679 step 3, RULED by Hussain (ledger notes 0d3eed58 and 680102f8): the lookup
+               # the where skill renders, typed into .claude/settings.json by him (landed in 243d1fb3).
+               "Bash(py -3.14 tools/where.py:*)"]
 
 
-def test_the_project_allow_rules_are_exactly_the_six_ruled_in_1133():
+def test_the_project_allow_rules_are_exactly_the_ruled_seven():
+    """Renamed 2026-11-13 from test_the_project_allow_rules_are_exactly_the_six_ruled_in_1133: the six of
+    addendum 1133 and the seventh of F164's ruling (ledger notes 0d3eed58, 680102f8)."""
     d = json.loads((Path(__file__).resolve().parents[1] / ".claude" / "settings.json").read_text(encoding="utf-8"))
     allow = d.get("permissions", {}).get("allow", [])
     assert allow == RULED_ALLOW
