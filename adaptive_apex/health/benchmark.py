@@ -1867,6 +1867,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-700": "K05",
     # a waiting claim has no precedence over a fresh one
     "CL-701": "K00:design",
+    # a deferring ruling's register cell reads RULED while its own addendum
+    # defers the question to an occasion
+    "CL-703": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
