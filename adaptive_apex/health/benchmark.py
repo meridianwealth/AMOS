@@ -1844,6 +1844,15 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-692": "K00:design",
     # a live change every session loads is unmeasured on real work
     "CL-693": "K00:design",
+    # HOLD-* instruments in the T2 book match no schedule in the cost registry
+    "CL-694": "K14",
+    # no core-plus-overlay sizing form was ever designed or ruled
+    "CL-695": "K00:design",
+    # a measured payoff property of the mean-reversion rules, not a defect in
+    # a record
+    "CL-696": "K00:measured",
+    # no multi-instrument creation lane was ever designed or ruled
+    "CL-697": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

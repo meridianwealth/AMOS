@@ -1625,7 +1625,7 @@ CLUSTERS = (
     Cluster(
         key="F128-UNPRICED-T2-REGISTRATIONS",
         mechanism="creation strategies held at T2 stand on instruments with no registered cost schedule; the unblock is a dated registration per instrument, which puts a new number in T2's decision path, so each waits on Hussain's ruling",
-        rows=("504",),
+        rows=("504", "694"),
         founded_on=("504",),
         files=("adaptive_apex/execution/cost_registry.py",),
         tier=2,
@@ -1981,6 +1981,33 @@ CLUSTERS = (
         files=("research/R-F171-before-after-prereg.md",),
         tier=2,
         note="Hussain 2026-11-13: 'yes' to the before-and-after measurement on real builds with the measures fixed first (ledger note bf671d83). Split from F171 so the measurement is not held by CL-691's unruled steps. DECLINED PROPOSALS at intake — F164-CLAUDE-MD-RESTRUCTURE: F164's mechanism is what the orientation file carries and how pointers are served; this measures how builder sessions perform on it, from transcripts and the close queue, and changes no file F164 owns; F171-SESSION-ROUTING-REMAINDER: F171 holds the unruled landing steps 2 and 4 to 8, which wait on his ruling; this is the measurement he ruled 'yes' to, and joining it would block it on the steps.",
+    ),
+    Cluster(
+        key="F174-SWING-OVERLAY-SIZING",
+        mechanism="`testing/capital_framework.py` sizes each timing strategy alone as full notional long or flat; no form puts a swing signal over a held core",
+        rows=("695",),
+        founded_on=("695",),
+        files=("adaptive_apex/testing/capital_framework.py", "adaptive_apex/research/spawn.py"),
+        tier=3,
+        note="logged 2026-11-11 by session live-review from the capture review asked by Hussain; log only, nothing started DECLINED PROPOSALS at intake — F05-SPAWN-ROUTE-AND-EDGE-MAP: its mechanism is which creation routes reach spawn and the edge map weight; this is how the book sizes strategies once they exist; F06-TRIAL-REGISTRY-BLANK-SLOTS: its mechanism is blank trial-registry slots, not position sizing; F14-VENDOR-FETCH-AND-TIME: its mechanism is vendor fetch memory and data time; it shares capital_framework.py only through CL-416's clock join, not sizing form.",
+    ),
+    Cluster(
+        key="F175-REVERSION-EXITS",
+        mechanism="`scripts/run_specifications.py` mean-reversion rules close only on their own reversion signal; no stop or time exit exists as a variant",
+        rows=("696",),
+        founded_on=("696",),
+        files=("scripts/run_specifications.py", "adaptive_apex/research/rule_library.py"),
+        tier=3,
+        note="logged 2026-11-11 by session live-review from the capture review asked by Hussain; log only, nothing started DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: its mechanism is the judge's validation set, not a rule's exit; F142-RULE-BREADTH: its mechanism is admitting several researched rules per family and horizon; this is the exit logic inside rules already admitted; F147-NR7-SINGLE-VARIANT: its mechanism is the ensemble raising on a one-point grid.",
+    ),
+    Cluster(
+        key="F176-MULTI-INSTRUMENT-LANE",
+        mechanism="`research/spawn.py` and the creation cell are one rule on one instrument; no object runs a rule across many instruments, the breadth route MinTRL names",
+        rows=("697",),
+        founded_on=("697",),
+        files=("adaptive_apex/research/spawn.py", "scripts/loop_background.py", "adaptive_apex/research/sufficiency_attribution.py"),
+        tier=2,
+        note="logged 2026-11-11 by session live-review from the capture review asked by Hussain; log only, nothing started DECLINED PROPOSALS at intake — F05-SPAWN-ROUTE-AND-EDGE-MAP: its mechanism is which creation routes reach spawn and the edge map's weight; this is the object a spawn creates; F06-TRIAL-REGISTRY-BLANK-SLOTS: its mechanism is blank trial-registry slots; F88-CREATION-E-FORM: its mechanism is the section-E form built before judging.",
     ),
 )
 
