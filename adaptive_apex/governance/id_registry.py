@@ -2539,6 +2539,9 @@ CL_DISPOSITION: dict = {
     # per order, a missing order id is class 3, J1-3 counts HOLIDAY as shut (R-CL489-1; acf329b0;
     # meridian-reference 6f1a8f6; vault cd32514)
     "489": FOLDED_DONE,
+    # F122 (2026-11-13, A8): CL-466 the PROVISIONAL label is off every sized basis, citing R-CL466-1
+    # (ruled in addendum 1008); no mechanism changed (92ad88bb; vault 482b52a)
+    "466": FOLDED_DONE,
     # F140 (2026-11-12, A10, addendum 1171): CL-673 a ruled re-run starts at the working-line tip; CL-674 a red's
     # probe window ends at the pinned head, so ENV means green at the pin; CL-675 submit pins the working-line tip
     # (86a323c8, bd47bcf2; vault da3800f, 7cd42b9)

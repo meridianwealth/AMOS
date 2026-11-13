@@ -1166,8 +1166,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "482b52a1e084c7312c8cc684e21e9b5f3abcbfbc"~~   # its pin, struck 2026-11-13 by the F141 / CL-575 fold below
 #: ~~UNFOLDED_CL_BASELINE = 84   # 2026-11-13 by the F141 / CL-575 fold (A6, ledger addendum 1193; left since the pin: CL-575; arrived: none) MEASURED with tools/ratchet_pin.py at vault 60ba40b~~   # struck 2026-11-13 by the F22 fold below
 #: ~~UNFOLDED_CL_VAULT = "60ba40be347bcfdcd830ce085934ebd146e7651d"~~   # its pin, struck 2026-11-13 by the F22 / CL-698 + CL-699 + CL-700 fold below
-UNFOLDED_CL_BASELINE = 81   # 2026-11-13 by the F22 / CL-698 + CL-699 + CL-700 fold (A5, ledger addendum 1194; left since the pin: CL-698, CL-699, CL-700; arrived: none) MEASURED with tools/ratchet_pin.py at vault 60ba40b
-UNFOLDED_CL_VAULT = "60ba40be347bcfdcd830ce085934ebd146e7651d"
+#: ~~UNFOLDED_CL_BASELINE = 81   # 2026-11-13 by the F22 / CL-698 + CL-699 + CL-700 fold (A5, ledger addendum 1194; left since the pin: CL-698, CL-699, CL-700; arrived: none) MEASURED with tools/ratchet_pin.py at vault 60ba40b~~   # struck 2026-11-13 by the F122 / CL-466 fold below
+#: ~~UNFOLDED_CL_VAULT = "60ba40be347bcfdcd830ce085934ebd146e7651d"~~   # its pin, struck 2026-11-13 by the F122 / CL-466 fold below
+UNFOLDED_CL_BASELINE = 80   # 2026-11-13 by the F122 / CL-466 fold (A8; left since the pin: CL-466; arrived: none) MEASURED with tools/ratchet_pin.py at vault 7ab4563
+UNFOLDED_CL_VAULT = "7ab45638ade414036f39825b80a3194b99ccdccf"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1707,6 +1709,7 @@ FOLDED_CL_IDS = frozenset({
     "699",    # FOLDED_DONE (no register row) - the one-point-station gate runs under t0_parity.hermetic_aux (F22, addendum 1194)
     "700",    # FOLDED_DONE (no register row) - the averaged-trading gate runs under t0_parity.hermetic_aux (F22, addendum 1194)
     "489",    # FOLDED_DONE (no register row) - J1-1 and J1-3 read an order EXECUTED while shut, per order (F126, addendum 1187)
+    "466",    # FOLDED_DONE - item 11's PROVISIONAL label off every sized basis, citing R-CL466-1 (F122)
     "673",    # FOLDED_DONE (no register row) - a ruled re-run starts at the working-line tip (F140, addendum 1171)
     "674",    # FOLDED_DONE (no register row) - a red's probe window ends at the pinned head (F140, addendum 1171)
     "675",    # FOLDED_DONE (no register row) - submit pins the working-line tip (F140, addendum 1171)
