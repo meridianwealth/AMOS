@@ -70,7 +70,7 @@ R24 = {
             "--plant-head-skip: CL-173's proposed repair, skip what HEAD holds -> RED (a cited file the index deletes passes)"],
     "green": ["the unplanted run: evidence_not_in_commit refuses exactly the constructed truth, 0 errors over every world; exit 0"],
     "same_path": "every rule reads the identical generated git repository, HEAD ledger and working-tree ledger through ledger_stage",
-    "seeds": {"fixed": [20261008], "fresh": "--seed <run day> on demand (CL-173: 739568 = 2026-11-13's ordinal)"},
+    "seeds": {"fixed": [20261008], "fresh": "--seed <run day> on demand (CL-173: 739933 = 2026-11-13's ordinal, GREEN; 739568, first mislabelled as it, is 2025-11-13's and also GREEN)"},
 }
 
 #: kind -> (where the file lives, does the citation's absence REFUSE?)

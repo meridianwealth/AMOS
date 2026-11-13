@@ -170,7 +170,10 @@ false), and the reconciled picture is D2.
 |---|---|---|---|---|
 | fixed seed 20261008, 200 worlds | HEAD f31478c2 (git archive) | **5 false passes** — RED | 6 of 6 | 14 |
 | fixed seed 20261008, 200 worlds | this build | **0** — GREEN | 6 of 6 | 14 |
-| fresh seed 739568 (2026-11-13's ordinal), 200 worlds | this build | **0** — GREEN | 6 of 6 | 12 |
+| ~~fresh seed 739568 (2026-11-13's ordinal)~~ seed 739568 (an unused seed; it is 2025-11-13's ordinal, see the correction below), 200 worlds | this build | **0** — GREEN | 6 of 6 | 12 |
+| fresh seed 739933 (2026-11-13's ordinal, checked with `datetime.date.toordinal`), 200 worlds | this build | **0** — GREEN | 6 of 6 | 11 |
+
+*Dated correction, 2026-11-13 (session A8):* the seed first run as "fresh" was labelled 2026-11-13's ordinal and is not: 739568 is 2025-11-13's. 2026-11-13's is 739933, the seed F87's gate used. 739568 was still unused before its run, so its result stands as a third seed. The true day-ordinal seed was run afterwards: GREEN, head-skip 11 false passes. Found while reading F87's gate, which derives the seed in code; this gate takes it by hand. Checked with `py -3.14 -c "import datetime; print(datetime.date(2026,11,13).toordinal())"`.
 
 HEAD's 5 false passes are all named-peer citations of an index-deleted
 file: the `allowed` path. The new kind also moves the old plants'
