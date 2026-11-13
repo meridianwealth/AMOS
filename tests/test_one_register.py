@@ -1160,8 +1160,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "aa6838ca0fb50fbe88b99cbc637bb28f4c082cb5"~~   # its pin, struck 2026-11-13 by the F17 / CL-671 fold below
 #: ~~UNFOLDED_CL_BASELINE = 87   # 2026-11-13 by the F17 / CL-671 fold (A6, ledger addendum 1188; left since the pin: CL-671; arrived: none) MEASURED with tools/ratchet_pin.py at vault aa6838c~~   #
 #: ~~UNFOLDED_CL_VAULT = "aa6838ca0fb50fbe88b99cbc637bb28f4c082cb5"~~   # its pin, struck 2026-11-13 by the F117 / CL-414 + CL-419 and F169 / CL-686 fold below
-UNFOLDED_CL_BASELINE = 84   # 2026-11-13 by the F117 / CL-414 + CL-419 and F169 / CL-686 fold (A2, ledger addendum 1191; left since the pin: CL-414, CL-419, CL-686; arrived: none) MEASURED with tools/ratchet_pin.py at vault a1117b9
-UNFOLDED_CL_VAULT = "a1117b9a1658df81e3572b2672b89ed465664925"
+#: ~~UNFOLDED_CL_BASELINE = 84   # 2026-11-13 by the F117 / CL-414 + CL-419 and F169 / CL-686 fold (A2, ledger addendum 1191; left since the pin: CL-414, CL-419, CL-686; arrived: none) MEASURED with tools/ratchet_pin.py at vault a1117b9~~   # struck 2026-11-13 by the F161 / CL-664 fold below
+#: ~~UNFOLDED_CL_VAULT = "a1117b9a1658df81e3572b2672b89ed465664925"~~   # its pin, struck 2026-11-13 by the F161 / CL-664 fold below
+UNFOLDED_CL_BASELINE = 85   # 2026-11-13 by the F161 / CL-664 fold (A4, ledger addendum 1190; CL-664 left since the pin a1117b9; arrived: CL-707, CL-708) MEASURED with tools/ratchet_pin.py at vault 482b52a
+UNFOLDED_CL_VAULT = "482b52a1e084c7312c8cc684e21e9b5f3abcbfbc"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1711,6 +1713,7 @@ FOLDED_CL_IDS = frozenset({
     "681",    # FOLDED_DONE (no register row) - a build-order hold is worded as one, never as a ruling hold (F160)
     "544",    # FOLDED_DONE (no register row) - a hard stop's NUL tail no longer stops a loop's reader (F98, addenda 1159 and 1179)
     "672",    # FOLDED_DONE (no register row) - a guarded line reader keeps the row glued onto NUL residue (F98, addendum 1179)
+    "664",    # FOLDED_DONE (no register row) - a gate run's and a suite run's scratch goes with the run (F161, addendum 1190)
     "381",    # FOLDED_DONE (no register row) - the learned gate enforces CR-007's conditions and re-derives each change (F110, addendum 1182)
     "679",    # FOLDED_DONE (no register row) - CLAUDE.md split into a short core with a per-prompt pointer hook (F164, addendum 1181)
     "386",    # FOLDED_DONE (no register row) - the M11 harness no longer appends planted trades to the live paper log (F165, addendum 1186)

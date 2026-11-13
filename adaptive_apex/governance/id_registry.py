@@ -2567,6 +2567,10 @@ CL_DISPOSITION: dict = {
     # mismatch), the fallback reads the ruled convention version, T1 holds a leg on a T0-pin drift or a moved
     # derivation, consumed aux inputs are recorded (10b4bb36; vault 3074e6b)
     "663": FOLDED_DONE,
+    # F161 (2026-11-13, A4, addendum 1190): CL-664 a gate run's and a suite run's scratch goes with the run: one
+    # owned root per gate run (release_gates) and per pytest session (conftest), removed with the run by a removal
+    # that clears git's read-only files and reports what it left (c60a0de9; vault 849b5fce, aa6838ca)
+    "664": FOLDED_DONE,
     # F110 (2026-11-13, A4, addendum 1182): CL-381 the learned ledger's gate enforces signed CR-007's five conditions
     # and re-derives each change from the ledger rows its receipt names; lessons are no longer published and the
     # focus allocator's focus-set changes are chained as change receipts (4e2606c7; vault fd30564)
