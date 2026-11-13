@@ -1840,6 +1840,8 @@ FAULT_CLASS: Dict[str, str] = {
     # F164's unruled routing steps 2 and 4-8, and the prompt hook's cost on
     # peer messages (a design gap, held for Hussain)
     "CL-691": "K00:design",
+    # no tool refuses a second cluster in one context window
+    "CL-692": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

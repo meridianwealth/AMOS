@@ -1,0 +1,122 @@
+# R-CLEAR-PER-CLUSTER — one cluster per context window: how to enforce the clear
+
+Session A10, worktree wt-A10, 2026-11-13. Research and design only. **Nothing is built until Hussain rules.**
+His words, through amos-assistant: *"sessions can take more than one cluster but not in the same context window.
+so we should still be clearing context after every cluster is built and submitted"*, then *"we have to enforce
+clear. see how we can do it"*.
+
+## 1. What a clear is, measured and sourced
+
+| Fact | Source | Grade |
+|---|---|---|
+| `SessionStart` fires with `source` one of `startup`, `resume`, `clear`, `compact`, `fork`; `SessionEnd` has `reason` `clear` | hooks reference, code.claude.com/docs/en/hooks, fetched 2026-11-13 through a summarising fetch, so the wording is to be re-read on the raw page before it is quoted in code | B (the vendor's own documentation of its product) |
+| The docs do NOT say whether `/clear` changes `session_id` | same page: silent | — |
+| **`/clear` changes the session id, and the process registry follows it** | measured on this machine: pid 93208 started 2026-11-11 14:04 UTC as session a2f1b0d5 (its transcript's first line is 14:04:06), and the same pid's registry file `~/.claude/sessions/93208.json` now reads `sessionId` effb29fd, a context that began with `/clear` on 2026-11-12 | D |
+| **Compaction keeps the session id** | measured: 7 transcripts since 2026-11-09 hold a compaction marker and continue in the same file, this session's among them | D |
+| `--resume` reuses the id; `--fork-session` is the documented way to get a new one on resume | CLI reference, same fetch | B |
+| No hook, flag or tool can type `/clear` | hooks and CLI reference: silent | — |
+| No environment variable carries the local session id | same pages: silent (`CLAUDE_ENV_FILE` exists for SessionStart hooks, and not in a PowerShell hook) | — |
+
+**So the session id IS the context window.** It is new at startup and at `/clear`, and unchanged by compaction and
+resume. A tool already reads it without any hook: `adaptive_apex/governance/session_identity.py` `observed` walks
+the caller's process ancestry to the registry file, whose entry carries `sessionId`. The commit route's
+`Session-Observed` trailer is written from the same reading.
+
+**Against the sketch's hook store.** A SessionStart hook writing (name, session_id, source, time) is not needed. The
+registry file answers "which context is calling" at the moment of the act, and a hook store would be a second copy
+that a failed or edited hook leaves stale (the hooks sit in a file a session can edit, R-LAW-3).
+
+## 2. The rule proposed
+
+**A context may claim for build one cluster only.** At `tools/fold_claim.py claim`, the tool reads the caller's
+observed session id and writes it on the claim row (`context`). A claim on cluster B is REFUSED when an earlier
+claim row carries the same `context` and another cluster A. The refusal names A and the act: report to
+amos-assistant, so Hussain clears this session.
+
+- The claims ledger stores neither a context id nor a time today (2,265 rows, read 2026-11-13), so the rule starts
+  at its own build. Rows without `context` are ignored.
+- It needs no clock and no hand time. The board's hand rows carry a date and no time (measured for CL-668).
+- The tool refuses; the hook only presents. That follows A7's finding, as amos-assistant relayed it, that hooks route and detect and tools refuse.
+
+**Exemptions the break test forced (section 4):**
+1. **A red that came back.** A cluster whose newest close reads NOT CLOSED may be claimed in any context of its
+   owner. Otherwise a session on its next cluster could not fix the red the dispatcher just returned to it.
+2. **A caller with no observed session** (Hussain's own terminal) is not refused, as on every other route.
+3. **A session whose board role is not engineering** (amos-assistant) is not refused: it holds many clusters as a
+   placeholder and builds none.
+
+## 3. Replay on the transcript store (2026-11-09 to 2026-11-13)
+
+Method: every transcript under the estate's project folders touched since 2026-11-09 (302 files, 41 project
+folders), read for `fold_claim.py claim <cluster>` in a shell call, grouped by transcript file (one file is one
+session id).
+
+- **61 contexts claimed for build.**
+- **7 claimed more than one cluster in one context:**
+  - amos-assistant: five clusters in one context;
+  - prod-8a: twice (F10 then F144; F145 then F146);
+  - prod-6c: F148 then F140;
+  - A1: F119 then F159;
+  - A6: F141 then F17;
+  - A10: F160 then F140, this session, on a relayed "fix it asap".
+- **So 6 of 60 engineering build contexts (10%) started a second cluster without a clear.** The rule would have
+  refused each. These are the cases it exists for.
+- **False refusals: 1 of 61, the assistant's,** removed by exemption 3. Not measured: whether any second claim was
+  a fault-door line logged into another cluster and not a build. The claim would have to be read by hand.
+- **Not seen by the rule:** research on a second cluster, which claims nothing (section 5).
+
+## 4. Break test
+
+| Case | Reading | Verdict |
+|---|---|---|
+| compaction | the id is unchanged, so a compacted context is still one context | holds (D) |
+| resume after a crash | `--resume` keeps the id: the same cluster continues, a new one is refused, and the old context is loaded, so that is right | holds (B, not measured here) |
+| a re-hand of the same cluster | the key is the cluster, so it is the same cluster | holds |
+| a cluster handed to a brand-new session | no earlier row carries its id | holds |
+| a red returns to an owner now on its next cluster | REFUSED by the plain rule; this is what forced exemption 1 | fixed by exemption 1 |
+| research-only hands | no claim, so no refusal and no detection | LIMIT (section 5) |
+| the assistant's placeholder session | refused by the plain rule (1 of 61) | fixed by exemption 3 |
+| worktrees | the registry is per process, not per tree | holds |
+| declaring another name | the key is the OBSERVED id from the process tree, not the declared name | holds |
+| a tool run outside the session's process tree (a detached child) | reads as unobserved and is not refused | LIMIT: detected, not prevented, as 28.F(iii) is |
+| a session editing the tool | one account runs everything | LIMIT, the same as every route |
+| urgent work Hussain directs into a busy context | refused until he clears | his decision 2 below |
+
+## 5. What it does not enforce
+
+- **"Built AND submitted."** The rule fires at the next cluster's first claim. It does not force the submit.
+- **Research in the old context.** A session can read and write notes for cluster B after building A, and nothing
+  refuses it. A detection is cheap if wanted: the nightly can name every session id whose commits serve two
+  clusters, once the commit trailer carries the id.
+- **The wait itself.** A session cannot type `/clear`. Under enforcement a refused session stops and waits for him.
+
+## 6. Cost in typed acts, and the launcher
+
+Measured rate: 61 build contexts over five days, about 12 a day.
+
+| Option | What Hussain types | What it stops |
+|---|---|---|
+| **A. Enforce at the claim** (section 2) | one `/clear` (plus `/build-method`) per cluster, about 12 to 24 typed acts a day, each at a moment a session is already waiting for him | a second cluster in one context: 6 of 60 in the replay |
+| **B. A fresh process per cluster** (`research/R-HANDSOFF-LAUNCHER.md`) | none per cluster | the same, by construction: a new process is a new context |
+| **C. Detect only** (the nightly names contexts serving two clusters) | none | nothing; it reports |
+
+`research/R-HANDSOFF-LAUNCHER.md` section 7 recommends its variant A first and defers the headless variant until a
+replay and a message test exist. **The launcher is the real answer to "enforce clear"**, because it removes the
+typed act that enforcement otherwise multiplies. **Option A is the small build that holds until then**, and the
+two do not conflict: under the launcher every claim is a context's first.
+
+## 7. Decisions that are Hussain's
+
+1. **A, B or C.** Recommended: A now, B as its replacement once the launcher's own tests exist.
+2. **Urgent work in a busy context.** Under A, either he always clears first, or the assistant may record a
+   one-time waiver row on the board quoting his word. Recommended: no waiver. One clear is cheap, and a waiver is
+   the loophole the six cases went through.
+3. **Whether the three exemptions stand as written** (a returned red; his own terminal; a non-engineering role).
+
+## 8. If A is ruled, the build
+
+- `fold_claim` writes `context` on each claim row and refuses a second cluster.
+- Plants: a second cluster in one context is refused; the same after a compaction is refused; a new id is granted;
+  a returned red is granted; the assistant's role is granted.
+- A replay gate over the transcript store reproduces section 3's counts.
+- The start hook's text is unchanged.

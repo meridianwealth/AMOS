@@ -1964,6 +1964,15 @@ CLUSTERS = (
         tier=3,
         note="split from F164 on amos-assistant's routing call 2026-11-13 (a handed cluster is finished; extras go to rows); HELD for Hussain's hand: steps 2 and 4 to 8 of research/R-F164B-routing.md section 11.5 are unruled",
     ),
+    Cluster(
+        key="F172-CLEAR-PER-CLUSTER",
+        mechanism="one cluster per context window is asked for in words and enforced by nothing: no tool reads the calling context's id",
+        rows=("692",),
+        founded_on=("692",),
+        files=("tools/fold_claim.py", "adaptive_apex/governance/fold_claims.py"),
+        tier=2,
+        note="Hussain 2026-11-13 via amos-assistant: 'we have to enforce clear. see how we can do it'. Design, replay and break test in research/R-CLEAR-PER-CLUSTER.md; three decisions are his (enforce at the claim, the launcher, or detect only; a waiver for urgent work; the exemptions). Nothing is built until he rules. DECLINED PROPOSALS at intake — F119-S28-RELEASE-FLOW: F119 binds a session to one TREE and refuses foreign acts; a context window is not a tree, and the same session in the same tree may hold many contexts; F160-LIVE-DISPATCHER: F160 decides WHICH cluster a session is handed and when; this decides whether a context may start a second one, at the claim; F160's close is also queued and a ruling-blocked row would hold it open; F91-SESSION-ACCOUNTABILITY: F91 holds a session to account for the rows and reports of a cluster it was handed; it has no mechanism about context windows.",
+    ),
 )
 
 
