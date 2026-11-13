@@ -184,6 +184,7 @@ def kraken_public_spread(*, instruments: Sequence[str], run_on: str, samples: in
                                  "two_sided": two})
         if k < samples - 1:
             sleep(interval_s)
+    from adaptive_apex.execution.spread_estimate import _nearest_rank as _se_nearest_rank
     out = []
     for inst, pair in zip(instruments, pairs):
         sp = [x["spread_bps"] for x in series[inst] if x["spread_bps"] is not None]
@@ -191,7 +192,8 @@ def kraken_public_spread(*, instruments: Sequence[str], run_on: str, samples: in
                     "source": "public Ticker", "measured": bool(sp), "samples": len(series[inst]),
                     "two_sided": len(sp),
                     "median_spread_bps": (round(statistics.median(sp), 3) if sp else None),
-                    "p90_spread_bps": (round(sorted(sp)[int(0.9 * (len(sp) - 1))], 3) if sp else None),
+                    # F85 / CL-711: nearest-rank, the registry's p90 convention
+                    "p90_spread_bps": (round(_se_nearest_rank(sorted(sp), 0.9), 3) if sp else None),
                     "min_spread_bps": (round(min(sp), 3) if sp else None),
                     "series": series[inst],
                     "basis": "Kraken public Ticker bid/ask, no credentials; a one-sided or "
@@ -254,8 +256,10 @@ def latest_measurements(root: str = HEALTH_DATA_DIR) -> List[dict]:
         keep(("ibkr", r["symbol"], "spread"), {
             "run_on": r["run_on"], "venue": "ibkr", "instrument": r["symbol"],
             "source": "quote sample", "measured": r.get("median_spread_bps") is not None,
-            "median_spread_bps": r.get("median_spread_bps"), "two_sided": r.get("two_sided"),
-            "samples": r.get("samples")})
+            "median_spread_bps": r.get("median_spread_bps"),
+            # F85 / CL-711: the statistic a p90-declared schedule is read at
+            "p90_spread_bps": r.get("p90_spread_bps"),
+            "two_sided": r.get("two_sided"), "samples": r.get("samples")})
     return list(latest.values())
 
 
@@ -518,18 +522,35 @@ def drift_vs_registry(rows: Sequence[dict], *, on: str,
                 out.append(verdict)
                 continue
             sched_obj = reg.row_for(est)
-            measured = float(r["median_spread_bps"])
+            sched = f"{sched_obj.schedule_id}@{sched_obj.version}"
             registered = sched_obj.spread_bps
+            # F85 / CL-711: read the statistic the schedule DECLARES; an
+            # undeclared schedule keeps the median read and the verdict says
+            # so. A declared statistic the row does not carry is refused,
+            # never substituted (the median is not a p90).
+            declared = getattr(sched_obj, "spread_statistic", "") or ""
+            stat = declared or "median"
+            verdict.update(kind="spread", registered_bps=registered, schedule=sched,
+                           statistic=declared or "UNDECLARED")
+            raw = r.get(f"{stat}_spread_bps")
+            if raw is None:
+                verdict.update(status="NOT_COMPARABLE", detail=(
+                    f"{sched} declares its spread the sample's {stat}; this row carries "
+                    f"no {stat}_spread_bps, and no other statistic is read in its place"))
+                out.append(verdict)
+                continue
+            measured = float(raw)
             tol = SPREAD_TOLERANCE_REL * max(registered, 1e-9)
             equal = abs(measured - registered) <= tol or (registered == 0 and measured <= 1.0)
-            sched = f"{sched_obj.schedule_id}@{sched_obj.version}"
-            verdict.update(kind="spread", measured_bps=round(measured, 3),
-                           registered_bps=registered, schedule=sched,
+            what = (f"quote-sampled {stat} spread" if declared else
+                    "quote-sampled median spread (the schedule's statistic is UNDECLARED, "
+                    "read as the median)")
+            verdict.update(measured_bps=round(measured, 3),
                            status="EQUAL" if equal else "DRIFT",
-                           detail=(f"quote-sampled median spread {measured:.3f} bps vs registered "
+                           detail=(f"{what} {measured:.3f} bps vs registered "
                                    f"{registered} on {sched} (known by {known})" + ("" if equal else
-                                   " — the act: a new dated version with the measured spread "
-                                   "(spread_spread from the sample's p90-min)")))
+                                   f" — the act: a new dated version with the measured {stat} "
+                                   "spread (spread_spread from the sample's p90-min)")))
             out.append(verdict)
             continue
         out.append(_fee_verdict(r, verdict, reg=reg, inst=inst, venue=venue, acct=acct,
@@ -581,4 +602,8 @@ def _drift_text(verdicts: Sequence[dict]) -> str:
                for v in verdicts if v["status"] == "SKIPPED"]
     if skipped:
         parts.append("SKIPPED: " + "; ".join(skipped[:6]))
+    nc = [f"{v['venue']}/{v['instrument']} (needs the {v.get('statistic')})"
+          for v in verdicts if v["status"] == "NOT_COMPARABLE"]
+    if nc:
+        parts.append("NOT_COMPARABLE: " + ", ".join(nc[:6]))
     return "; ".join(parts) + "; the registry changes by a dated commit, never here"

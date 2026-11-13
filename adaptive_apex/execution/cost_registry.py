@@ -196,6 +196,12 @@ class RegistryCostEstimate:
 SCHEDULE_TUPLE_FIELDS = ("stated_gaps", "unmeasured_uncertainty",
                          "impact_profile", "corrects")
 
+#: `F85` / `CL-711`: the spread statistics a schedule may DECLARE. Each is a
+#: field the quote samplers write as `<name>_spread_bps`
+#: (`scripts/ibkr_quote_spread.py`, `venue_fee_measure.kraken_public_spread`),
+#: so a declared statistic is one the drift reader can read like for like.
+SPREAD_STATISTICS = ("median", "p90")
+
 
 def schedule_shape_refusal(s) -> Optional[str]:
     """Why `s`'s declarations are the wrong SHAPE, or None: every tuple-typed
@@ -416,6 +422,27 @@ class CostSchedule:
     #: byte-identical in behaviour.
     sell_transaction_tax_bps: float = 0.0
 
+    #: WHICH SAMPLE STATISTIC `spread_bps` IS, declared by the schedule -
+    #: `F85` / `CL-711` (2026-11-13, `research/R-F85-drift-statistic.md`).
+    #:
+    #: **THE GAP THIS CLOSES:** the registry holds spread points of different
+    #: kinds (the US quote points are the sample's p90, `US_EQUITY_QUOTE_
+    #: STATISTIC`; CHFZAR's 1.309 is a mean of window means; the Roll rows are
+    #: one-sided bounds; the Kraken rows fold the spread into the taker fee),
+    #: and no row said which. `venue_fee_measure.drift_vs_registry` therefore
+    #: read the sampler's MEDIAN against all of them: a p90 point read a false
+    #: DRIFT whenever a day's median fell below 0.75 of its p90, and MISSED a
+    #: p90 that moved while the median did not.
+    #:
+    #: One of `SPREAD_STATISTICS`, the name of the sampler's own field
+    #: (`<statistic>_spread_bps`); the reader compares like with like and calls
+    #: a row that lacks it NOT_COMPARABLE. Empty means UNDECLARED and is never
+    #: guessed: declaring "median" where a row's own basis does not say so
+    #: would itself be a claim. An undeclared row keeps the reader's median
+    #: comparison and its verdict says the statistic is UNDECLARED. Left empty
+    #: it changes no figure and no lookup.
+    spread_statistic: str = ""
+
     def __post_init__(self):
         """`F114` / `CL-399` (2026-11-12): refuse a declaration's SHAPE at the
         one place every schedule passes through — construction, which
@@ -427,6 +454,11 @@ class CostSchedule:
         why = schedule_shape_refusal(self)
         if why:
             raise CostRegistryMisuse(f"{self.instrument_id}@{self.version}: {why}")
+        if self.spread_statistic and self.spread_statistic not in SPREAD_STATISTICS:
+            raise CostRegistryMisuse(
+                f"{self.instrument_id}@{self.version}: spread_statistic "
+                f"{self.spread_statistic!r} is not one of {SPREAD_STATISTICS} "
+                "(F85 / CL-711: the name of a statistic the quote sampler writes)")
 
     @property
     def needs_share_price(self) -> bool:
@@ -2274,7 +2306,11 @@ def us_equity_ibkr_tiered(instrument_id: str, spread_bps: float,
                           #: BOUND rather than a measurement names `spread_cost`
                           #: unmeasured; the default is the 2026-09-22 rows' set.
                           unmeasured: tuple = ("slippage", "market_impact"),
-                          base_gaps: Optional[tuple] = None) -> CostSchedule:
+                          base_gaps: Optional[tuple] = None,
+                          #: `F85` / `CL-711`: which sample statistic the
+                          #: point is; "" (UNDECLARED) on every row whose
+                          #: point is not a sample statistic.
+                          spread_statistic: str = "") -> CostSchedule:
     """One US-listed equity's interim IBKR tiered schedule — see the
     block comment above for componentization and provenance. Registered
     per instrument (the registry applies no class default) so each
@@ -2324,6 +2360,7 @@ def us_equity_ibkr_tiered(instrument_id: str, spread_bps: float,
         sell_regulatory_per_share_usd=FINRA_TAF_PER_SHARE_USD,
         sell_regulatory_cap_usd=FINRA_TAF_CAP_USD,
         spread_floor_tick_usd=spread_floor_tick_usd,
+        spread_statistic=spread_statistic,
     )
 
 
@@ -2421,7 +2458,8 @@ def us_equity_ibkr_tiered_v2(instrument_id: str, spread_bps: float,
         effective_to=None,
         recorded_at=US_EQUITY_QUOTE_RECORDED,
         spread_floor_tick_usd=US_TICK_USD,
-        extra_gaps=_US_EQUITY_QUOTE_GAPS + (f"BASIS: {basis}.",))
+        extra_gaps=_US_EQUITY_QUOTE_GAPS + (f"BASIS: {basis}.",),
+        spread_statistic=US_EQUITY_QUOTE_STATISTIC)
 
 
 # ------------------------------------------------ `F12` / addendum 767, option (D)

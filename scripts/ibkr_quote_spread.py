@@ -209,7 +209,10 @@ def run(*, on: str, symbols: List[str], samples: int, interval_s: float, session
                "stopped_after_samples": stopped_after,
                "stop_reason": stop_reason,
                "median_spread_bps": (round(statistics.median(sp), 3) if sp else None),
-               "p90_spread_bps": (round(sorted(sp)[int(0.9 * (len(sp) - 1))], 3) if sp else None),
+               # F85 / CL-711: NEAREST-RANK, the convention the registered US p90 was
+               # read at (spread_estimate.quote_rth_summary), now that the drift
+               # reader compares this field with it; was sorted(sp)[int(0.9*(n-1))].
+               "p90_spread_bps": (round(se._nearest_rank(sorted(sp), 0.9), 3) if sp else None),
                "min_spread_bps": (round(min(sp), 3) if sp else None),
                "series": series[s],
                "basis": "IBKR Client Portal API market-data snapshot, fields "

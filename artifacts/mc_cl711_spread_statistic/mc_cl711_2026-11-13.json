@@ -1,0 +1,117 @@
+{
+ "R24": {
+  "green": [
+   "venue_fee_measure.drift_vs_registry on the default registry, AMD.US v2 declaring p90, as shipped"
+  ],
+  "red": [
+   "the median read: AMD.US v2 with spread_statistic '' (undeclared), as before CL-711"
+  ],
+  "same_path": "both arms call drift_vs_registry with the same rows; the plant's registry differs by one field of one schedule, set with dataclasses.replace",
+  "seeds": {
+   "fixed": [
+    7,
+    11
+   ],
+   "fresh": "the ordinal of --run-on"
+  }
+ },
+ "n": 3000,
+ "per_seed": {
+  "11": {
+   "by_scenario_n_ge_17": {
+    "H": {
+     "green": 0.0467,
+     "red": 0.6815
+    },
+    "N": {
+     "green": 0.0359,
+     "red": 0.0
+    },
+    "S": {
+     "green": 0.0102,
+     "red": 0.6951
+    },
+    "T": {
+     "green": 0.0648,
+     "red": 0.6457
+    }
+   },
+   "green_wrong": 0.0923,
+   "green_wrong_n_ge_17": 0.0393,
+   "red_wrong": 0.4923,
+   "red_wrong_n_ge_17": 0.5015
+  },
+  "7": {
+   "by_scenario_n_ge_17": {
+    "H": {
+     "green": 0.0362,
+     "red": 0.6876
+    },
+    "N": {
+     "green": 0.0403,
+     "red": 0.0
+    },
+    "S": {
+     "green": 0.0162,
+     "red": 0.6842
+    },
+    "T": {
+     "green": 0.0679,
+     "red": 0.6276
+    }
+   },
+   "green_wrong": 0.0833,
+   "green_wrong_n_ge_17": 0.04,
+   "red_wrong": 0.4843,
+   "red_wrong_n_ge_17": 0.5081
+  },
+  "739933": {
+   "by_scenario_n_ge_17": {
+    "H": {
+     "green": 0.0365,
+     "red": 0.6641
+    },
+    "N": {
+     "green": 0.0319,
+     "red": 0.0
+    },
+    "S": {
+     "green": 0.0243,
+     "red": 0.7323
+    },
+    "T": {
+     "green": 0.06,
+     "red": 0.651
+    }
+   },
+   "green_wrong": 0.084,
+   "green_wrong_n_ge_17": 0.0377,
+   "red_wrong": 0.4817,
+   "red_wrong_n_ge_17": 0.502
+  }
+ },
+ "plant_red": true,
+ "registered_bps": 9.14,
+ "run_on": "2026-11-13",
+ "seeds": [
+  7,
+  11,
+  739933
+ ],
+ "tolerance_rel": 0.25,
+ "truth_p90": {
+  "0.17/H": 9.141,
+  "0.17/N": 5.485,
+  "0.17/S": 14.626,
+  "0.17/T": 17.418,
+  "0.3/H": 9.142,
+  "0.3/N": 5.485,
+  "0.3/S": 14.627,
+  "0.3/T": 15.636,
+  "0.45/H": 9.143,
+  "0.45/N": 5.486,
+  "0.45/S": 14.628,
+  "0.45/T": 14.222
+ },
+ "verdict": "GREEN"
+}
