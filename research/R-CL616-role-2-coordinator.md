@@ -277,7 +277,20 @@ attention, the gate slots) from queuing. **Shaped by B:** count the coordinator'
 | Rows freed by a finished row | `tools/register_order.py --freed` | Nothing |
 | Rulings waiting on Hussain | `tools/rulings_tickets.py`, `adaptive_apex/alerts/rulings.py` | Nothing |
 | A claim held by a dead session | `adaptive_apex/governance/build_progress.py` `dead_holders` | Nothing |
-| **A hand that has gone SILENT, or a close running past its usual time** | **none found** (`stall`, `idle`: no reader of an open hand's last progress, last commit or close age) | **THE GAP.** Today Hussain notices. A stall reader over the board, the builder progress log, the close queue and the route's commits is the build this role needs |
+| **A hand that has gone SILENT, or a close running past its usual time** | ~~**none found** (`stall`, `idle`: no reader of an open hand's last progress, last commit or close age)~~ | **THE GAP.** Today Hussain notices. A stall reader over the board, the builder progress log, the close queue and the route's commits is the build this role needs |
+
+*Dated correction, 2026-11-13 (session A1, at the build of the stall reader).* "none found" was WRONG.
+- **What exists:** `adaptive_apex/health/assignment_health.py` reads STALL nightly: "an OPEN assignment with no
+  PROGRESS for N run days or more", with `STALL_DAYS = 3` (R-F91-1, derived from data).
+- **How it was missed:** `capability_inventory.py --check stall` lists governance and connector modules first,
+  and the health module was not read.
+- **The gap is narrower than stated:**
+  - the nightly resolves days, so a hand silent since this morning is invisible to it until the third night;
+  - it reads no close-queue age, and no session that holds hands but is no longer running.
+- **What was built for that gap:** `adaptive_apex/governance/stall_reader.py`, which reads in hours with the
+  same p90 rule. It does not replace the nightly.
+- **The drill step skipped:** step 3, CHECK WHAT EXISTS. The search was run, but its result was not read to
+  the end.
 
 ### 10.3 The active duties, an extension of section 5 (draft for Hussain)
 
