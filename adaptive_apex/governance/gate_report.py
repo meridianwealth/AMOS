@@ -1137,6 +1137,13 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # F149 RP-COORD-1 (2026-11-13, A1, CL-616): the S3 labeller's input, written to the caller's --out
+    'tools/coord_speed.py': {
+        'with open(a.out, "w", encoding="utf-8") as fh:':
+            "the S3 candidates for the independent labeller (id, time, message text), written to the path the caller passes as --out (a hand-off file); not a gate record, never a live store, never under artifacts/",
+        'json.dump(C.candidates(C.window(E, a.day0, C.BLOCK_DAYS)), fh, indent=1)':
+            "the same --out candidates' body, written through the handle opened on the line above",
+    },
     # F173 cut-over reader (2026-11-13, A7, CL-693): not a gate; its one write is the caller's --out report
     'scripts/measure_cutover.py': {
         'with open(a.out, "w", encoding="utf-8") as fh:':

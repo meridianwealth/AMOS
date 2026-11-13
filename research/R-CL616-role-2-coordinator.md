@@ -337,6 +337,18 @@ messages in, 1,369 sends out, 1,197 of Hussain's messages; regex-matched, labell
 | S3 stalls Hussain had to chase himself | **25 in 24 days, about 1.0 a day** | 32 matched; hand-labelled by A1, 25 genuine (for example "why is f22 taking so long?", "which sessions are idle"). A lower bound |
 | S4 the coordinator's own traffic to Hussain | the guard measure: messages to him per day | Not baselined yet. It keeps S3 from being met by flooding him |
 
+*Dated note, 2026-11-13 (session A1, at the build of the block scorer `adaptive_apex/governance/coord_speed.py`).
+Nothing ruled moves; two facts are recorded.*
+- **The window.** The table's figures were computed on the four transcripts WHOLE, from 2026-10-15T15:53Z to
+  the moment of measurement, 2026-11-13T11:06Z. "2026-10-15 to 2026-11-12" above is the label, not the window:
+  cut at 2026-11-13T00:00Z, S1 reads n=85 and median 8.6. The scorer pins the window that reproduces the
+  figures exactly (S1 n=86, median 14.0; S2 n=333, p75 300.4; S3 32 candidates).
+- **S4's baseline, measured:** 91.8 of the coordinator's replies a day (2,706 turns ending in text over 29.46
+  days), counted by the same rule the block uses. The guard's limit is a third above that, 122.4 a day.
+- **S3's labeller** is the free A-session at day 14, handed the candidates blind to the hypothesis
+  (amos-assistant, 2026-11-13, accepting A1's proposal). **Day 0** is amos-assistant's restart, which it will
+  send.
+
 **Pre-registered here, before any forward data:**
 - **The block:** 14 days from the day the duties start.
 - **Passes when:** Hussain's own status chases (S3, labelled by someone other than A1) are at most **8**.
