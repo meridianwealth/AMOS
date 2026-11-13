@@ -99993,3 +99993,53 @@ RULINGS: none asked. R-CL378-1 (a fix deletes its exemption entries) is applied 
 FILES. `adaptive_apex/scenarios/apex_harness_m11.py` (`_h2_drive` only), `tests/test_f165_harness_recorder.py` (new), `tests/test_paper_live_runner.py`, `tests/test_restart_recovery.py`, `tests/test_window_continuity.py`, `tests/live_store_exemptions.json`, `research/R-CL386-harness-recorder.md` (new), `MILESTONE_LEDGER.md` (this addendum).
 
 *Dated note under addendum 1186, 2026-11-13 (session amos-assistant) - the focused-test rule (note 20690e1e) was put in force BEFORE it was break-tested; the break test is routed to A1, by Hussain's direction.* He asked whether the rule was well researched and break-tested before implementing. Answered: no. It rests on a reading of handoff_check.select_tests, one measurement (14 against 239 test files for adaptive_apex/governance/live_stores.py) and a process census; amos-assistant had offered a break test before his ruling and, on "RECOMMENDATION TAKEN", put the rule in force at once instead. Named and untested: the CL-677 folder-scanner census tests sit in the close's selection and not in the focused set; more reds at the close mean more resubmits on a slow queue; a landed red is taken by peers who sync before the close reports. He answered: "do it". Routed to A1 (F149, ahead of role 3), research only: a replay over about 20 recent landed builds of what the full closure set or the close caught that the focused set would have missed, with the threshold pre-registered; a verdict on each named failure mode; and a recommendation (keep, add a named set to focused, or adjust) returned to him. The rule stays in force meanwhile.
+
+## Addendum 1187 — F126 CL-489 FIXED and folded: J1-1 and J1-3 read an order EXECUTED while its own session is shut, tracked per order, with a missing order id at class 3 and J1-3 counting HOLIDAY as shut (R-CL489-1); the oracle was repaired on the reference side by Hussain's commit meridian-reference 6f1a8f6, equal byte for byte to the patch predicted in Apex first (session A8, worktree wt-A8; 2026-11-13)
+
+**Asked for.** F126-J1-ORDER-WHILE-SHUT, handed to A8 by amos-assistant on 2026-11-12. It was research only while tiers 1 and 2 ran, then built once F21 landed (98286774), as Hussain chose.
+
+**The rulings this builds, all on the record before the build.**
+- Addendum 1040, option 1: a breach is an order EXECUTED while shut, never a send alone, and a queued market-on-open order is clean.
+- The dated note at 696a2624: reading 1b, fill timing tracked per order, with the order id compulsory and a missing id a class-3 recording gap.
+- The dated note at 8e005985: J1-3 treats HOLIDAY as shut, as J1-1 does.
+- The reference edit is Hussain's own act.
+
+**Research, pre-registered.** `research/R-CL489-j1-breach-reading.md`: the cases and decision rule at 42177bbf, committed before the run; the results at d5dd4560.
+- 1b was the only SAFE option: right on all 16 planted cases, with zero misses and zero false fails on seeds 4891 and 70233 (5,000 records each).
+- The declared-session reading missed the case where an auction order is filled while shut.
+- Post-hoc, labelled: 1b depends on the order id. With 30% of ids blanked it missed 5 to 8 per 5,000, which is why the id is compulsory.
+- Graded sources: FIX TimeInForce OPG, IBKR MOO, Nasdaq cross rules and SEC 34-91461 (B); Madhavan and Panchapagesan 2000 (A); Barclay and Hendershott 2003 (A, the opposing source).
+
+**Prediction first (d8cfb806, surface (e) added at 2deb565f), before any reference change.** `artifacts/cl489_j1_oracle_repair_prediction_2026-11-13.md` and the exact patch `artifacts/cl489_reference_repair_2026-11-13.patch`. It predicts five surfaces from measurement:
+- (a) J1-1 stays declined, and J1-3 goes PASS to PASS on its real record.
+- (b) The new pin is e25f228a / 45662.
+- (c) The reference's own validator, `validate_hjk.py`, reads 80 of 80 with the fixture repair. Without the repair it was 75 of 77 under the new oracle. That surface sits outside pytest and the fidelity pin, and nothing in Apex would have seen it.
+- (d) Seven named Apex tests fail, each with the act that returns it to green.
+- (e) The gate `scripts/mc_j1_session_vacuity.py` does not move.
+
+**Matched exactly.** Hussain committed meridian-reference 6f1a8f6. Its diff from 3b4cccb equals the predicted patch byte for byte, and the committed `scenarios/family_hjk.py` blob is e25f228a / 45662. The validator reads 80 of 80 in place. The patch went from the COMMIT by `git show`: the shared tree's CRLF checkout of the same file does not apply to the reference, which was measured on a fresh clone before the commands were sent.
+
+**Built (acf329b0).**
+- The port is synced from 6f1a8f6, with only the permitted import rewrite.
+- The fidelity pin is moved, with a dated comment in the k2 form.
+- J1-1's `_DEMOTED_EVIDENCE` is re-pointed to the new branch and to `filled_qty` (still declined on #54), with a dated note on the `_DEMOTED` text.
+- J1-3's negative control is re-planted as an execution (`_execution_at_closed_venue`). The old send helper is kept, because the gate and the ledger cite its three lines.
+- The J1 probe's pins move to the measured class 3, each with a dated note.
+- `tests/test_cl489_j1_executed_while_shut.py` carries 1040 (iv)'s two plants and the break test's traps (14 tests).
+
+**The consequence the original presentation did not show, measured and recorded in the prediction.** With the pre-trade session guard deleted, J1-3 now fails at **class 3**, not class 1. It still fails, in the same 119 of 200 gate worlds. It does so only because the pipeline writes no order id on the sized row. A pipeline that wrote one would read PASS there. The guard stays directly pinned by `tests/test_session_refusal.py` (12 tests). Hussain's commit of 6f1a8f6 was made knowing it.
+
+**Suite.**
+- Focused, under the rule ruled at 20690e1e: own and changed tests plus the tests one import step from each changed file, 30 files. 712 collected, 711 passed, 1 skipped.
+- The gate `scripts/mc_j1_session_vacuity.py` is GREEN, and both its plants are RED.
+- Under the OLD oracle the new and re-planted tests fail as they must (9 failed, measured), so the plants bite.
+
+LEFTOVERS: J1-1 stays DECLINED because no scenario places an order (#54), so the repaired branch is proved by planted records only — `LIMIT — the 14 planted tests in tests/test_cl489_j1_executed_while_shut.py are the proof until a scenario places an order`
+
+LEFTOVERS: with the session guard deleted J1-3 reads class 3 only because the pipeline writes no execution_token on the sized row — `LIMIT — the guard is pinned directly by tests/test_session_refusal.py and the reason is written into tests/test_j1_anti_vacuity_probe.py`
+
+LEFTOVERS: research/R-CL652-screen-basis.md still calls R-CL652-1 and R-CL652-2 provisional at lines 92-93, 203 and 214 though both were ratified (e6258c1d, 32595b0b) — `LIMIT — a pointer the next touch of that F156 note adds, by amos-assistant's word that no separate act is needed`
+
+RULINGS: none owed. Addendum 1040, its notes 696a2624 and 8e005985, and the rule at 20690e1e were all ruled before the build. No provisional was self-resolved.
+
+FILES: adaptive_apex/scenarios/family_hjk.py; adaptive_apex/scenarios/apex_harness_m11.py; tests/test_scenario_oracle_fidelity.py; tests/test_m11_negative_controls.py; tests/test_j1_anti_vacuity_probe.py; tests/test_cl489_j1_executed_while_shut.py (all acf329b0); artifacts/cl489_j1_oracle_repair_prediction_2026-11-13.md and artifacts/cl489_reference_repair_2026-11-13.patch (d8cfb806, 2deb565f); research/R-CL489-j1-breach-reading.md (42177bbf, d5dd4560); the fold in adaptive_apex/governance/id_registry.py and tests/test_one_register.py (bbb44dc3); vault 05-build/open-items.md Status cell (cd32514); meridian-reference 6f1a8f6 (Hussain's commit); MILESTONE_LEDGER.md (this addendum).
