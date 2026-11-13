@@ -223,3 +223,95 @@ to him: one page read, and one `/clear` plus `/build-method`, the act the refusa
 3. Whether the verb that flips it may be run by amos-assistant on his recorded ruling, or only by him at his own
    terminal. Recommended: by the assistant, since the authority is the ruling and not the hand that types it, as
    for `adopt`.
+
+## 11. Dated addition, 2026-11-13 — waking amos-assistant on a SUBMIT and on a REFUSAL, and what a wake costs
+
+Hussain, through amos-assistant: *"do we need hooks for this as well so once close is submitted the hook calls for you
+to make extra sure we are getting the message. i dont wanna leave it to chance and waste time"* and *"can we do proper
+research and break test it? and also does the close results watcher cost us tokens?"*
+
+### 11.1 Does it need a hook?
+
+**No new hook.** A hook runs inside the session that owns it.
+- The estate's own re-arm hook (`tools/hooks/close_rearm.py`) quotes the hooks reference: an `asyncRewake` hook
+  that exits 2 *"wakes Claude immediately even when the session is idle"*. That is the session running the hook.
+- So a hook in a BUILDER session cannot wake the assistant. It could only write something the assistant's side
+  reads, and the submit already writes exactly that: `tools/close_queue.py submit` appends its `submitted` row to the
+  close record before it prints anything.
+- So the source is the record, and the question is who READS it and how fast:
+  - the assistant's existing `wait` (re-armed by `close_rearm.py` on start, compact and Stop), or
+  - the alerts daemon, a standing loop under `scripts/daemon_manager.py` with its own P0 down-alarm, which no
+    session's health can stop.
+
+### 11.2 Does the watcher cost tokens?
+
+**Waiting costs nothing.** The waiter is an operating-system process blocked on the record. No model runs while it
+waits.
+
+**Each exit costs a full assistant turn,** measured on the assistant's newest transcript (9f5827d9, read 2026-11-13):
+- **a median of 23 API calls per wake turn** (p90 33), over 7 wake-like turns, a small sample;
+- a **median context of 295,417 tokens per call** over the last 400 calls (A1 measured 556,178 earlier), almost all
+  of it served from cache;
+- a **median output of 500 tokens per call**;
+- 1 of 466 call gaps was over an hour, so the 1-hour cache almost never expires mid-day. A gap that does expire
+  rewrites the whole context at the cache-write rate.
+
+**Prices** (Anthropic list prices per million tokens, from the Claude API skill's model table, cached 2026-11-03; not
+fetched live):
+- Opus 5.5: $4 input, $20 output, $0.20 cache read.
+- Fable 5.2: $8 input, $40 output, $0.20 cache read.
+- A 1-hour cache write is 2x the input price.
+
+Which model the assistant runs is not measured here. Whether these sessions are billed per token or against a plan's
+usage limit is not recorded in the estate. On a plan, the figures below are a share of the limit, not dollars.
+
+**Per wake, Opus 5.5, at the 295k median:**
+- 23 calls x 295k cached x $0.20/M = $1.36;
+- writes of about 3k new tokens a call at $8/M = $0.55;
+- output 23 x 500 x $20/M = $0.23;
+- **total about $2.1 a wake**, or about $3.3 at A1's 556k. At Fable 5.2, about $2.9 (295k).
+
+**Per day:**
+
+| Wake source | Wakes a day (measured on the close record, 2026-11-10 to 12) | Cost a day, Opus 5.5 at 295k |
+|---|---|---|
+| finished closes (today) | about 20 | about $42 |
+| + every submit | +18 to 38 | +$38 to $80 |
+| + refusals (section 3's rate) | +about 1 | +$2 |
+
+### 11.3 The options
+
+| Option | Wakes a day | Cost | Latency to Hussain | Notes |
+|---|---|---|---|---|
+| sketch: watch also exits on every submit and refusal | 40 to 60 | about $84 to $124 | seconds plus a relay turn | doubles the assistant's spend to deliver a sentence that needs no judgment |
+| (a) batch: one wake per N minutes carrying everything new | at most 60/N an active hour | saves each wake's fixed calls, not per-item work | up to N minutes | trades his waiting for tokens |
+| (b) coalesce: wait about 2 minutes after a first event for others | bursts become one | small: bursts are a minority of days | about +2 minutes | cheap to add to any option |
+| (c) clear the assistant's context more often | unchanged | per-call cost scales with context; 295k down to 100k cuts the cached-read part about 3x | unchanged | the biggest lever on EVERY wake; free |
+| **(d) submits straight to his phone from the alerts layer** | **0 for submits** | **no tokens** | the alert queue's own cadence | *"<session> submitted <cluster>: clear it"*; the assistant still wakes on refusals and on finished closes, as today |
+
+**Recommended:**
+- **(d) for submits.** The only content is "this session is done, clear it", which needs no model.
+- **The existing watch for finished closes and refusals.** About 21 wakes a day, unchanged from today plus one.
+- **(c) as standing practice for the assistant.**
+- **(b) inside the alert rule** for bursts.
+
+That puts the clear request in front of him without leaving it to the builder, and without paying a model to relay
+it.
+
+### 11.4 Break test
+
+| Case | (d) for submits | the watch for refusals and finished closes |
+|---|---|---|
+| the assistant's session is down | unaffected: the alerts daemon sends | no wake; the refusal's and the finished close's own P1 pages fire after an hour from the alerts daemon |
+| the assistant's context compacts mid-wake | unaffected | `close_rearm` re-arms on compact; the `noticed` row was written before the report printed, and `report` keeps it until acked, so a lost turn is recovered from the record, and the hour's page backstops |
+| a burst of five submits | five rows; (b) coalesces them into one message within its window, inside the queue's send budget (fewer than 10 sends in 10 minutes, `alerts/queue.py`) | one waiter exits on the first and its report carries every unnoticed close |
+| the watch's lock held by a dead process | — | the lock is a file lock held by the waiter's open handle; the operating system releases it when the process dies (Windows `msvcrt` locking, B), and CL-632's session-gone exit releases it when the session ends. To be planted in the build, not assumed |
+| duplicate wakes | the alert key is the submit's job id, so it is sent once | one waiter by the lock; one `noticed` row per close |
+| the page fires while the assistant is relaying | — | `close_results` pages a close only while it is unreported an hour after finishing, so a relay that has not acked can draw one duplicate page. Fix in the build: the assistant acks when it STARTS relaying |
+
+### 11.5 Decisions for Hussain
+
+1. Submits to his phone from the alerts layer (d), instead of waking the assistant. Recommended.
+2. The refusal wakes the assistant through the existing watch, with the hour's page as backstop. Recommended.
+3. Whether the assistant's context should be cleared on a standing rule, to cut every wake's cost (c). Its own
+   decision; recommended.
