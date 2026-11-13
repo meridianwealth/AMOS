@@ -1890,6 +1890,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a third g3 writer outside judge.g3_persisted_fields: the hold route's
     # prediction is written and never resolved
     "CL-710": "K05",
+    # drift reader compares the sampler's median to a registered p90 (CL-287
+    # leftover)
+    "CL-711": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
