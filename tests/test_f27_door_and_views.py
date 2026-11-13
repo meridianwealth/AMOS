@@ -299,7 +299,12 @@ def test_plant_status_packs_no_ruling_blocked_cluster(monkeypatch, capsys):
 
 def test_twin_status_and_waves_name_the_same_build_waves(monkeypatch, capsys):
     import fold_clusters as FC
+    from adaptive_apex.alerts import rulings as RL
     monkeypatch.setattr(FC, "ruling_queue_ids", lambda: set())
+    # Dated note 2026-11-13 (CL-707, session A9): next_view also holds a cluster DEFERRED to an occasion by
+    # his ruling, so "nothing held" now plants an empty deferral as well as an empty queue. The claim is
+    # unchanged; without this the twin read the live register, which since vault f4021ae holds F71.
+    monkeypatch.setattr(RL, "deferred_ids", lambda *a, **k: set())
     B, blocked, err = FC.next_view()
     assert blocked == {} and err is None
     assert [[c.key for c in w] for w in B] == \

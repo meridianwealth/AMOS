@@ -166,3 +166,35 @@ so the writer's explicit DEFERRED form is the state, and the lexicon is only the
 - No machine reader of an occasion's arrival; the watch lists it for the assistant.
 - `scripts/fix_loop.py take 703` refused: *"703 is not a live row in the queue (state absent); only the checker
   opens rows"* — the nightly checker has not yet opened the row.
+
+## CL-707 — the board's views (added 2026-11-13, session A9, once A3 and A2 released tools/fold_clusters.py)
+
+**Route.** `tools/fold_clusters.py` `next_view`, the ONE computation `--waves`, `--status` and the dispatcher read
+(CL-645), built its waves from `ruling_blocked` alone, so with CL-221 recorded DEFERRED (vault f4021ae) `--waves`
+still packed F71-PERMISSION-OWNERS-DISAGREE into a build wave and listed it in the research layer, while
+`dispatcher.pick_next` and `tools/fold_claim.py` held it. Step 4 answered (who consumes it): the two views and the
+dispatcher read different held sets, clause (a).
+
+**Differential.** (1) The views read the wrong set: they never read `rulings.deferred_ids`. (2) The dispatcher's
+rule differs from what the views should show: rejected, the board must show what will be handed, so the views
+read the dispatcher's own `deferred_clusters`, never a copy.
+
+**Gap.** Missing: one held set read by the board and the dispatcher alike. Built: `fold_clusters.deferred_held`
+(the dispatcher's rule, read once per view); `next_view` leaves its clusters out of the build waves (so the
+dispatcher's `waves_view`, which reads `next_view`, and both views agree); `--waves` drops them from the research
+layer and prints them on a DEFERRED line, and `--status` prints the same line after RULING-BLOCKED. Beyond the
+check: an unreadable deferral is said on the view, never swallowed.
+
+**Classification.** Not parked: a view of an existing rule, no new number, no ruling.
+
+**Pre-mortem.** A third view of readiness is added later and reads `ruling_blocked` directly: CL-645's one
+computation is the guard, and `next_view` now carries the deferral inside it.
+
+**Reconciliation and measurement.** Measured on this tree 2026-11-13 after the fix: `--waves` names F71 once, on
+the DEFERRED line (CL-221), and in no build wave or research row. **Simulation:** none of its own; no figure,
+threshold or policy moves. The held set is `dispatcher.deferred_clusters`, gated by
+`scripts/mc_cl703_deferred_to_occasion.py` (its `dispatcher_skip_removed` and `mixed_cluster_held` plants).
+
+**Agreement:** the code (the dispatcher's set), the record (CL-221 DEFERRED) and the view now name the same one
+cluster; plant `tests/test_cl707_deferred_board_view.py::test_plant_a_deferred_cluster_is_not_in_the_build_waves`
+RED on d931b7e7, twin GREEN.

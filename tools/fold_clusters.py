@@ -2599,7 +2599,25 @@ def next_view(live: set = None):
     except Exception as exc:                           # said by the caller, never swallowed
         qids, err = set(), exc
     blocked = ruling_blocked(qids, live)
-    return build_waves(set(blocked)), blocked, err
+    # CL-707: a cluster his ruling holds to a named occasion is not READY either; it is left out of the
+    # build waves exactly as the dispatcher and the claim route hold it (CL-703), so no view names it next
+    try:
+        deferred = deferred_held(live)
+    except Exception as exc:                           # said by the caller, never swallowed
+        deferred, err = {}, err or exc
+    return build_waves(set(blocked) | set(deferred)), blocked, err
+
+
+def deferred_held(live: set = None) -> dict:
+    """CL-707: cluster key -> its open rows, for every live cluster whose EVERY open row his ruling holds to
+    a named later occasion (`rulings.deferred_ids`). The dispatcher's own rule (`dispatcher.deferred_clusters`),
+    read here so the board and the dispatcher cannot hold different sets. Neither researched nor built."""
+    from adaptive_apex.alerts import rulings as RL
+    from adaptive_apex.governance.dispatcher import deferred_clusters
+    with one_read():
+        live = open_rows() if live is None else live
+        finished = done_keys()
+    return deferred_clusters([c for c in CLUSTERS if c.key not in finished], live, RL.deferred_ids(), open_in)
 
 
 def research_layer(blocked: dict) -> list:
@@ -2922,6 +2940,18 @@ def main(argv=None) -> int:
         if not rblocked:
             print("  (none)")
         print()
+        try:                                           # CL-707
+            sdeferred = deferred_held(live_now)
+        except Exception as exc:                       # said, never swallowed
+            sdeferred = {}
+            print(f"!! THE DEFERRED RULINGS ARE UNREADABLE ({exc})")
+        print("DEFERRED to an occasion by his ruling — neither researched nor built until he takes it up "
+              "again (tools/rulings_tickets.py lists each occasion):")
+        for k in sorted(sdeferred):
+            print(f"  {k:32s} {', '.join(sdeferred[k])}{owner_label(k)}")
+        if not sdeferred:
+            print("  (none)")
+        print()
         print("WAITING ON THE OWNER — open rows of live clusters that the "
               "rulings sitting holds:")
         # CL-159: this read a cluster's NOTE for the words "BLOCKED ON A
@@ -3166,7 +3196,12 @@ def main(argv=None) -> int:
             print(f"!! THE RULINGS SITTING IS UNREADABLE ({sitting_err}) — "
                   "readiness is UNVERIFIED;\n!! every cluster is shown as "
                   "ready. Do not take a claim on this reading.\n")
-        R = research_layer(blocked)
+        try:                                           # CL-707: held to an occasion, not researched
+            deferred = deferred_held(live_now)
+        except Exception as exc:                       # said, never swallowed
+            deferred = {}
+            print(f"!! THE DEFERRED RULINGS ARE UNREADABLE ({exc}) — a deferred cluster may show as ready.\n")
+        R = [x for x in research_layer(blocked) if x[0].key not in deferred]
         rrows = sum(len(open_in(c, live_now)) for c, _, _ in R)
         print(f"RESEARCH LAYER  —  {len(R)} cluster(s), {rrows} open fault "
               f"row(s), no claims")
@@ -3201,6 +3236,12 @@ def main(argv=None) -> int:
         print(f"{len(B)} build wave(s) over {sum(len(w) for w in B)} ready "
               f"cluster(s); {len(blocked)} ruling-blocked cluster(s) research "
               "to station 3.")
+        print(f"\nDEFERRED to an occasion by his ruling — {len(deferred)} cluster(s), neither researched nor "
+              "built until he takes it up again (tools/rulings_tickets.py lists each occasion):")
+        for k in sorted(deferred):
+            print(f"    {k:32s} {', '.join(deferred[k])}")
+        if not deferred:
+            print("    (none)")
         print("""
 THE HUB COLUMN IS A FORECAST (`HUB_CLAIMS`). The truth is the claim taken at
 build start — `py -3.14 tools/fold_claim.py claim CLUSTER --session ID ...` —
