@@ -5,8 +5,9 @@ experiment's V2 arm, 18/20, and not V1, 13/20; research/R-F164B-routing.md).
 
 WHAT IT PRINTS: the TOP pointer row from `POINTERS.md` for the prompt's words,
 VERBATIM, with every later dated note that corrects it (a row is never served
-without its corrections: `adaptive_apex/governance/pointer_file.py`), and at
-most one dated note matched on its own words. Plain stdout is added to the
+without its corrections: `adaptive_apex/governance/pointer_file.py`). A dated
+note matched only on its own words is NOT attached here (measured live on
+2026-11-13: none of three was relevant); `tools/where.py` still returns it. Plain stdout is added to the
 session's context by Claude Code. Capped at `CAP` characters, under the
 documented 10,000-character hook output cap.
 
@@ -26,6 +27,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 CAP = 8000
 #: A prompt this short ("yes", "go on") carries no question to look up.
 MIN_WORDS = 3
+#: The least share of the prompt's words that must occur in the row's QUESTION.
+#: Derived from data (research/R-F164B-routing.md section 13): the lowest share
+#: among the correct top answers to the forty pre-registered questions was 0.2
+#: (median 0.6), while two long peer messages that drew irrelevant rows read
+#: 0.02 and 0.07. A raw-score floor cannot do this: a noisy hand-off scored 46
+#: and a correct answer 3.
+MIN_SHARE = 0.2
 
 
 def text_for(prompt: str, pointers_text: str) -> str:
@@ -35,10 +43,16 @@ def text_for(prompt: str, pointers_text: str) -> str:
     if len(prompt.split()) < MIN_WORDS:
         return ""
     hits = pf.search(pointers_text, prompt, limit=1)
-    notes = pf.search_notes(pointers_text, prompt, carried=hits, limit=1)
-    if not hits and not notes:
+    if not hits:
         return ""
-    body = pf.render(hits, source="POINTERS.md", notes=notes)
+    # A long message (a hand-off, a peer's report) shares a few words with
+    # many rows and is not a lookup: serve a row only when the prompt is
+    # ABOUT the row's question.
+    words = set(pf._words(prompt))
+    share = len(words & set(pf._words(hits[0].row.question))) / max(1, len(words))
+    if share < MIN_SHARE:
+        return ""
+    body = pf.render(hits, source="POINTERS.md")
     head = ("POINTER THAT MAY GOVERN THIS PROMPT (from POINTERS.md, by tools/hooks/prompt_pointers.py; "
             "more with tools/where.py):\n")
     out = head + body

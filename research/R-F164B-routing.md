@@ -389,3 +389,23 @@ Windsurf's old per-file limits and Copilot's full cloud-agent event subset.
   entry and one allow rule, 17 lines added and 1 changed) and the skill
   (`research/F164-drafts/where.SKILL.md`) are applied by his command. The cut-over lands only with
   them, as condition (a) requires.
+
+## 13. The prompt hook's first live day: noise on peer messages, measured and fixed (2026-11-13)
+
+- **Observed live by amos-assistant, in its own session:** the hook fired on three cross-session
+  messages. One row of three was clearly relevant (scores 59, 49 and 11), and all three carried
+  the same unrelated dated note (`POINTERS.md` line 1080), about 3,400 characters each time. A7
+  saw the same on two messages.
+- **Measured on this tree:** a raw score cannot separate them (a hand-off report scored 46; a
+  correct answer to a pre-registered question scored as low as 3). The share of the prompt's words
+  that occur in the row's QUESTION does: across the 32 correct top answers to the forty
+  pre-registered questions (R-F164 section 12a) the lowest share is 0.2 and the median 0.6; the
+  two long peer messages read 0.02 and 0.07.
+- **Fix, in `tools/hooks/prompt_pointers.py` only:** a row is served only at a share of 0.2 or
+  more (derived from data: the lowest correct value), and a dated note matched only on its own
+  words is no longer attached by the hook (`tools/where.py` still returns it). After the fix the
+  hook answers the same 32 of 40 questions at top 1, and the hand-off plant draws nothing.
+- **Limits:** the floor is fitted on 32 questions and four messages; a short peer message that
+  shares words with a row's question (share 0.25 on a one-line confirmation) is still served.
+  Whether the hook should skip cross-session messages altogether stays a question of fault
+  CL-691, to be measured there.

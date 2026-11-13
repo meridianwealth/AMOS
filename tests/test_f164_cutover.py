@@ -127,3 +127,29 @@ def test_the_prompt_hook_runs_as_a_process(tmp_path):
                        capture_output=True, text=True, encoding="utf-8",
                        env={**__import__("os").environ, "CLAUDE_PROJECT_DIR": str(root)})
     assert r.returncode == 0 and "kill_switch.py" in r.stdout
+
+
+HANDOFF = ("HAND-OFF, steps 1 and 3 LANDED, ledger addendum 1181. Claim released. LANDED: the core is "
+           "now structured, the hook is wired in settings, the skill is in place, all files confirmed in "
+           "the live tree. FOR HUSSAIN - RULINGS: the remaining steps are unruled. STILL OPEN: the close "
+           "cannot pass while the row is open, the start hook has no line naming the lookup. SUITE: full "
+           "suite collected and passed, two failures predate this build, both notes conform. " * 2)
+
+
+def test_a_long_peer_message_draws_no_pointer(tmp_path):
+    """PLANT (measured live 2026-11-13: three peer messages each drew a row
+    and an unrelated dated note): a hand-off report is not a lookup."""
+    root = _root(tmp_path)
+    assert _cut(root) == 0
+    text = (root / "POINTERS.md").read_text(encoding="utf-8")
+    assert pp.text_for(HANDOFF, text) == ""
+
+
+def test_a_real_question_is_still_served_and_carries_no_standalone_note(tmp_path):
+    """TWIN: a pointer question is served its row; no note is attached on its
+    own words (a correction of the row itself still rides with it)."""
+    root = _root(tmp_path)
+    assert _cut(root) == 0
+    text = (root / "POINTERS.md").read_text(encoding="utf-8")
+    out = pp.text_for("how do I log a new defect I found", text)
+    assert "tools/log_fault.py" in out and "matched on its own words" not in out
