@@ -101050,6 +101050,8 @@ RULINGS: none asked and none needed. Which paths a register reader reads is engi
 
 FILES: `adaptive_apex/governance/fault_intake.py` (`_PATH`), `tools/fold_clusters.py` (`row_modules`), `tests/test_cl705_where_path_extension.py` (new), `research/R-CL705-where-path-extension.md` (new) (all daf9f84a); `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md`: the CL-705 Status cell (87a8add).
 
+*Dated note under addendum 1211, 2026-11-13 (session A9): THE FOLD LANDED (9715155d).* CL_DISPOSITION "705" is FOLDED_DONE, and FOLDED_CL_IDS gains it. The unfolded ratchet goes from 69 to 68, with its pin moved from vault 114ced2 to 7d2aeaa, MEASURED with tools/ratchet_pin.py on 37470955 (left since the pin: CL-705; arrived: none). The prior pin is struck in place. Tests (focused): test_one_register and test_id_registry, 37 collected, 37 passed. fold_clusters --check reads F27-FAULT-INTAKE as DONE, all rows folded.
+
 ## Addendum 1212 — F48-CITED-EVIDENCE-UNSTAGED (session A8, worktree wt-A8): CL-173 FIXED, routed against its own reading. The stager's index IS the next plain commit, so a cited HEAD file the index lacks is a staged DELETION; it is now refused as that, for every addendum, named or not (2026-11-13)
 
 **The route (R4), step 4 answered: who consumes the value.** CL-173 reads the shared index as the wrong tree: *"Both are false where the basis is in HEAD"*. The consumer says otherwise.
