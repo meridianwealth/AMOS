@@ -1870,6 +1870,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a deferring ruling's register cell reads RULED while its own addendum
     # defers the question to an occasion
     "CL-703": "K05",
+    # CL-n G6-2 bound: section 43's pre-registered window and
+    # evidence_sizing's re-asked fixed-n interval disagree
+    "CL-704": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

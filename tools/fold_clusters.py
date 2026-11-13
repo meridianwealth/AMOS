@@ -2018,6 +2018,15 @@ CLUSTERS = (
         tier=3,
         note="split from F165 on 2026-11-13 by A7 (a handed cluster is finished; extras go to rows); held for Hussain's ruling DECLINED PROPOSALS at intake — F126-J1-ORDER-WHILE-SHUT: F126 is the J1 order-while-shut scenario; it shares only the harness module, not the stored residue; F165-M11-HARNESS-PAPER-TEST-LOG: F165 fixed the WRITER and is closing; the residue needs a governance ruling on an append-only file, so it is held apart; F23-TESTING-ENGINE-LOG: F23 is the testing engine's own decision log; this is residue in the paper log left by a writer already fixed.",
     ),
+    Cluster(
+        key="F178-G62-REPEATED-LOOK",
+        mechanism="the forward edge bound G6-2 is a fixed-sample interval asked repeatedly on a growing series, where the architecture pre-registers one window",
+        rows=("704",),
+        founded_on=("704",),
+        files=("adaptive_apex/testing/evidence_sizing.py", "adaptive_apex/testing/scheduler.py"),
+        tier=2,
+        note="found by F162 / CL-666 (session A3, 2026-11-13) when asked what a crowded T1 costs; not on the money path until allocate is wired; the window length or the boundary constant is a new number in a decision path, so a ruling first DECLINED PROPOSALS at intake — F101-SIZER-OMITS-DEPLOYED-FLAT: F101 is which COST a fill carries in the sizer; this is how often the edge bound is ASKED, whatever the cost; F122-SIZE-BY-EVIDENCE-RULING: F122 is the ruling on the size shrink; the lower bound is reported beside it and gates eligibility at the allocator, a different use; F16-PAPER-AND-FORWARD-EVIDENCE: F16 is how the forward running score is computed; this is the stopping rule on the edge bound read from it.",
+    ),
 )
 
 
