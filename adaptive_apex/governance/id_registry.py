@@ -2679,6 +2679,12 @@ CL_DISPOSITION: dict = {
     # F84 (2026-11-13, A7, addendum 1192): CL-287 the quote sampler counts a sample by the SESSION its quote
     # belongs to, the venue calendar at the stamp minus the grade's delay (d931b7e7; vault 2fe53cba)
     "287": FOLDED_DONE,
+    # F35 (2026-11-13, A9, addendum 1189): CL-703 a ruling that holds a row's question to a named occasion is the
+    # record state DEFERRED, not asked and not handed; CL-221 recorded so (aeebc572; vault f4021ae, 2fff213)
+    "703": FOLDED_DONE,
+    # F35 (2026-11-13, A9, addendum 1195): CL-707 the board's views read the dispatcher's held set (cff33430;
+    # vault 2fff213)
+    "707": FOLDED_DONE,
 }
 
 
