@@ -1842,6 +1842,8 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-691": "K00:design",
     # no tool refuses a second cluster in one context window
     "CL-692": "K00:design",
+    # a live change every session loads is unmeasured on real work
+    "CL-693": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

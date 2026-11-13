@@ -1973,6 +1973,15 @@ CLUSTERS = (
         tier=2,
         note="Hussain 2026-11-13 via amos-assistant: 'we have to enforce clear. see how we can do it'. Design, replay and break test in research/R-CLEAR-PER-CLUSTER.md; three decisions are his (enforce at the claim, the launcher, or detect only; a waiver for urgent work; the exemptions). Nothing is built until he rules. DECLINED PROPOSALS at intake — F119-S28-RELEASE-FLOW: F119 binds a session to one TREE and refuses foreign acts; a context window is not a tree, and the same session in the same tree may hold many contexts; F160-LIVE-DISPATCHER: F160 decides WHICH cluster a session is handed and when; this decides whether a context may start a second one, at the claim; F160's close is also queued and a ruling-blocked row would hold it open; F91-SESSION-ACCOUNTABILITY: F91 holds a session to account for the rows and reports of a cluster it was handed; it has no mechanism about context windows.",
     ),
+    Cluster(
+        key="F173-CUTOVER-MEASUREMENT",
+        mechanism="a pre-registered before-and-after measurement of builder sessions on the old CLAUDE.md against the new core, from records already kept",
+        rows=("693",),
+        founded_on=("693",),
+        files=("research/R-F171-before-after-prereg.md",),
+        tier=2,
+        note="Hussain 2026-11-13: 'yes' to the before-and-after measurement on real builds with the measures fixed first (ledger note bf671d83). Split from F171 so the measurement is not held by CL-691's unruled steps. DECLINED PROPOSALS at intake — F164-CLAUDE-MD-RESTRUCTURE: F164's mechanism is what the orientation file carries and how pointers are served; this measures how builder sessions perform on it, from transcripts and the close queue, and changes no file F164 owns; F171-SESSION-ROUTING-REMAINDER: F171 holds the unruled landing steps 2 and 4 to 8, which wait on his ruling; this is the measurement he ruled 'yes' to, and joining it would block it on the steps.",
+    ),
 )
 
 
