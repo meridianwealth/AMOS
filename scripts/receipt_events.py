@@ -28,6 +28,13 @@ What gets a receipt, and why exactly these:
     one: measured on the live ledger, 0 of 23 promotions entered the
     next tick's focus, so a promotion changed nothing
     (research/R-F110-learned-gate-cr007.md).
+    *Dated note, 2026-11-13 (F170 / CL-687, session A8):* from this date
+    the allocator APPLIES a promotion at the next allocating tick, so an
+    applied promotion is a focus-set change and is chained here like any
+    other, its FOCUS_DECISION reason naming the promotion. The
+    SHADOW_PROMOTION row itself is still not a change: it records the
+    challenge's verdict, and the change is the next tick's focus
+    (research/R-F170-shadow-promotion-applied.md).
 
 Timestamps are threaded from each event's own record — this script
 never reads the wall clock (estate determinism rule).

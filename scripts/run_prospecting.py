@@ -369,6 +369,11 @@ def main() -> int:
                 rotation_seed=sum(ord(c) for c in tick))
             save_frontier(result.frontier, OUT / "frontier.json")
             print("focus:", list(result.focus))
+            if result.applied:
+                # F170 / CL-687: the allocator applied the last allocating
+                # tick's promotion from the ledger; the FOCUS_DECISION row
+                # is the record, this line only reports it.
+                print(f"shadow promotion applied: {result.applied}")
             if result.promoted:
                 print(f"shadow promotion: {result.promoted} displaced "
                       f"{result.displaced}")

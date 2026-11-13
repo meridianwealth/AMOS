@@ -1,0 +1,415 @@
+{
+ "R24": {
+  "green": [
+   "one_tick (the build): applied share 1.0 on every kind, mirror equals the shipped allocator on every shipped-path tick, captured hits >= none's - 2% on healthy"
+  ],
+  "red": [
+   "none: the pre-fix allocator; the next focus is the index's alone -> applied share below 1.0 on every kind is RED (live: 0 of 23)"
+  ],
+  "same_path": "every policy reads the identical world draws (sentinel anomalies and creation hits are pre-drawn per patch per tick)",
+  "seeds": {
+   "fixed": [
+    7,
+    11
+   ],
+   "fresh": "the run day's ordinal (date.toordinal())"
+  }
+ },
+ "constants": {
+  "ATTEMPTS": 1,
+  "K": 8,
+  "MATERIAL": 0.05,
+  "NO_LOSS": 0.02,
+  "N_RICH": 3,
+  "P": 30,
+  "PRIOR_TRIALS": 1500,
+  "RICH_H": 0.85,
+  "T": 90
+ },
+ "gate": "mc_f170_promotion_tenure",
+ "result": "GREEN",
+ "run_on": "2026-11-13",
+ "seeds": [
+  7,
+  11,
+  739933
+ ],
+ "shipped_path": {
+  "mismatches": 0,
+  "ticks": 3240
+ },
+ "summary": {
+  "crowded|11|mvt_hold": {
+   "applied_share": 0.971,
+   "churn_per_tick": 1.669,
+   "depleted_share": 0.069,
+   "hits_over_oracle": 0.7971,
+   "promotions": 105,
+   "worlds": 60
+  },
+  "crowded|11|none": {
+   "applied_share": 0.084,
+   "churn_per_tick": 1.584,
+   "depleted_share": 0.0,
+   "hits_over_oracle": 0.7728,
+   "promotions": 1334,
+   "worlds": 60
+  },
+  "crowded|11|one_tick": {
+   "applied_share": 1.0,
+   "churn_per_tick": 1.825,
+   "depleted_share": 0.011,
+   "hits_over_oracle": 0.7742,
+   "promotions": 1131,
+   "worlds": 60
+  },
+  "crowded|11|rechallenge_hold": {
+   "applied_share": 0.996,
+   "churn_per_tick": 1.711,
+   "depleted_share": 0.029,
+   "hits_over_oracle": 0.7798,
+   "promotions": 728,
+   "worlds": 60
+  },
+  "crowded|739933|mvt_hold": {
+   "applied_share": 0.944,
+   "churn_per_tick": 1.719,
+   "depleted_share": 0.055,
+   "hits_over_oracle": 0.8091,
+   "promotions": 126,
+   "worlds": 60
+  },
+  "crowded|739933|none": {
+   "applied_share": 0.057,
+   "churn_per_tick": 1.62,
+   "depleted_share": 0.0,
+   "hits_over_oracle": 0.787,
+   "promotions": 1418,
+   "worlds": 60
+  },
+  "crowded|739933|one_tick": {
+   "applied_share": 1.0,
+   "churn_per_tick": 1.866,
+   "depleted_share": 0.011,
+   "hits_over_oracle": 0.7887,
+   "promotions": 1216,
+   "worlds": 60
+  },
+  "crowded|739933|rechallenge_hold": {
+   "applied_share": 0.913,
+   "churn_per_tick": 1.77,
+   "depleted_share": 0.038,
+   "hits_over_oracle": 0.7932,
+   "promotions": 931,
+   "worlds": 60
+  },
+  "crowded|7|mvt_hold": {
+   "applied_share": 0.923,
+   "churn_per_tick": 1.768,
+   "depleted_share": 0.07,
+   "hits_over_oracle": 0.7917,
+   "promotions": 143,
+   "worlds": 60
+  },
+  "crowded|7|none": {
+   "applied_share": 0.066,
+   "churn_per_tick": 1.681,
+   "depleted_share": 0.0,
+   "hits_over_oracle": 0.7704,
+   "promotions": 1556,
+   "worlds": 60
+  },
+  "crowded|7|one_tick": {
+   "applied_share": 1.0,
+   "churn_per_tick": 1.965,
+   "depleted_share": 0.013,
+   "hits_over_oracle": 0.7742,
+   "promotions": 1323,
+   "worlds": 60
+  },
+  "crowded|7|rechallenge_hold": {
+   "applied_share": 0.992,
+   "churn_per_tick": 1.822,
+   "depleted_share": 0.029,
+   "hits_over_oracle": 0.7803,
+   "promotions": 837,
+   "worlds": 60
+  },
+  "depleted|11|mvt_hold": {
+   "applied_share": 0.981,
+   "churn_per_tick": 1.442,
+   "depleted_share": 0.065,
+   "hits_over_oracle": 0.789,
+   "promotions": 157,
+   "worlds": 60
+  },
+  "depleted|11|none": {
+   "applied_share": 0.042,
+   "churn_per_tick": 1.305,
+   "depleted_share": 0.0,
+   "hits_over_oracle": 0.759,
+   "promotions": 1747,
+   "worlds": 60
+  },
+  "depleted|11|one_tick": {
+   "applied_share": 1.0,
+   "churn_per_tick": 1.614,
+   "depleted_share": 0.013,
+   "hits_over_oracle": 0.7652,
+   "promotions": 1391,
+   "worlds": 60
+  },
+  "depleted|11|rechallenge_hold": {
+   "applied_share": 0.983,
+   "churn_per_tick": 1.481,
+   "depleted_share": 0.037,
+   "hits_over_oracle": 0.777,
+   "promotions": 695,
+   "worlds": 60
+  },
+  "depleted|739933|mvt_hold": {
+   "applied_share": 0.992,
+   "churn_per_tick": 1.524,
+   "depleted_share": 0.06,
+   "hits_over_oracle": 0.7935,
+   "promotions": 128,
+   "worlds": 60
+  },
+  "depleted|739933|none": {
+   "applied_share": 0.052,
+   "churn_per_tick": 1.343,
+   "depleted_share": 0.0,
+   "hits_over_oracle": 0.7648,
+   "promotions": 1543,
+   "worlds": 60
+  },
+  "depleted|739933|one_tick": {
+   "applied_share": 1.0,
+   "churn_per_tick": 1.641,
+   "depleted_share": 0.014,
+   "hits_over_oracle": 0.7692,
+   "promotions": 1338,
+   "worlds": 60
+  },
+  "depleted|739933|rechallenge_hold": {
+   "applied_share": 0.935,
+   "churn_per_tick": 1.507,
+   "depleted_share": 0.038,
+   "hits_over_oracle": 0.7792,
+   "promotions": 661,
+   "worlds": 60
+  },
+  "depleted|7|mvt_hold": {
+   "applied_share": 0.986,
+   "churn_per_tick": 1.699,
+   "depleted_share": 0.063,
+   "hits_over_oracle": 0.7898,
+   "promotions": 143,
+   "worlds": 60
+  },
+  "depleted|7|none": {
+   "applied_share": 0.063,
+   "churn_per_tick": 1.514,
+   "depleted_share": 0.0,
+   "hits_over_oracle": 0.7647,
+   "promotions": 1724,
+   "worlds": 60
+  },
+  "depleted|7|one_tick": {
+   "applied_share": 1.0,
+   "churn_per_tick": 1.846,
+   "depleted_share": 0.015,
+   "hits_over_oracle": 0.7704,
+   "promotions": 1438,
+   "worlds": 60
+  },
+  "depleted|7|rechallenge_hold": {
+   "applied_share": 0.941,
+   "churn_per_tick": 1.706,
+   "depleted_share": 0.041,
+   "hits_over_oracle": 0.7813,
+   "promotions": 862,
+   "worlds": 60
+  },
+  "healthy|11|mvt_hold": {
+   "applied_share": 0.947,
+   "churn_per_tick": 1.862,
+   "depleted_share": 0.07,
+   "hits_over_oracle": 0.8455,
+   "promotions": 132,
+   "worlds": 60
+  },
+  "healthy|11|none": {
+   "applied_share": 0.071,
+   "churn_per_tick": 1.722,
+   "depleted_share": 0.0,
+   "hits_over_oracle": 0.8217,
+   "promotions": 1581,
+   "worlds": 60
+  },
+  "healthy|11|one_tick": {
+   "applied_share": 1.0,
+   "churn_per_tick": 1.999,
+   "depleted_share": 0.012,
+   "hits_over_oracle": 0.8235,
+   "promotions": 1284,
+   "worlds": 60
+  },
+  "healthy|11|rechallenge_hold": {
+   "applied_share": 0.973,
+   "churn_per_tick": 1.875,
+   "depleted_share": 0.025,
+   "hits_over_oracle": 0.8324,
+   "promotions": 749,
+   "worlds": 60
+  },
+  "healthy|739933|mvt_hold": {
+   "applied_share": 0.933,
+   "churn_per_tick": 1.807,
+   "depleted_share": 0.067,
+   "hits_over_oracle": 0.8502,
+   "promotions": 120,
+   "worlds": 60
+  },
+  "healthy|739933|none": {
+   "applied_share": 0.059,
+   "churn_per_tick": 1.687,
+   "depleted_share": 0.0,
+   "hits_over_oracle": 0.8214,
+   "promotions": 1491,
+   "worlds": 60
+  },
+  "healthy|739933|one_tick": {
+   "applied_share": 1.0,
+   "churn_per_tick": 1.935,
+   "depleted_share": 0.01,
+   "hits_over_oracle": 0.8242,
+   "promotions": 1219,
+   "worlds": 60
+  },
+  "healthy|739933|rechallenge_hold": {
+   "applied_share": 0.977,
+   "churn_per_tick": 1.842,
+   "depleted_share": 0.02,
+   "hits_over_oracle": 0.834,
+   "promotions": 770,
+   "worlds": 60
+  },
+  "healthy|7|mvt_hold": {
+   "applied_share": 0.943,
+   "churn_per_tick": 1.954,
+   "depleted_share": 0.053,
+   "hits_over_oracle": 0.8474,
+   "promotions": 140,
+   "worlds": 60
+  },
+  "healthy|7|none": {
+   "applied_share": 0.081,
+   "churn_per_tick": 1.841,
+   "depleted_share": 0.0,
+   "hits_over_oracle": 0.8166,
+   "promotions": 1373,
+   "worlds": 60
+  },
+  "healthy|7|one_tick": {
+   "applied_share": 1.0,
+   "churn_per_tick": 2.09,
+   "depleted_share": 0.009,
+   "hits_over_oracle": 0.8205,
+   "promotions": 1176,
+   "worlds": 60
+  },
+  "healthy|7|rechallenge_hold": {
+   "applied_share": 0.996,
+   "churn_per_tick": 1.989,
+   "depleted_share": 0.02,
+   "hits_over_oracle": 0.8304,
+   "promotions": 785,
+   "worlds": 60
+  }
+ },
+ "verdict": {
+  "crowded|11": {
+   "build_applies_all": true,
+   "build_no_loss": true,
+   "plant_none_red": true,
+   "tenure_material": {
+    "mvt_hold": 0.0229,
+    "rechallenge_hold": 0.0056
+   }
+  },
+  "crowded|7": {
+   "build_applies_all": true,
+   "build_no_loss": true,
+   "plant_none_red": true,
+   "tenure_material": {
+    "mvt_hold": 0.0175,
+    "rechallenge_hold": 0.0061
+   }
+  },
+  "crowded|739933": {
+   "build_applies_all": true,
+   "build_no_loss": true,
+   "plant_none_red": true,
+   "tenure_material": {
+    "mvt_hold": 0.0204,
+    "rechallenge_hold": 0.0045
+   }
+  },
+  "depleted|11": {
+   "build_applies_all": true,
+   "build_no_loss": true,
+   "plant_none_red": true,
+   "tenure_material": {
+    "mvt_hold": 0.0238,
+    "rechallenge_hold": 0.0118
+   }
+  },
+  "depleted|7": {
+   "build_applies_all": true,
+   "build_no_loss": true,
+   "plant_none_red": true,
+   "tenure_material": {
+    "mvt_hold": 0.0194,
+    "rechallenge_hold": 0.0109
+   }
+  },
+  "depleted|739933": {
+   "build_applies_all": true,
+   "build_no_loss": true,
+   "plant_none_red": true,
+   "tenure_material": {
+    "mvt_hold": 0.0243,
+    "rechallenge_hold": 0.01
+   }
+  },
+  "healthy|11": {
+   "build_applies_all": true,
+   "build_no_loss": true,
+   "plant_none_red": true,
+   "tenure_material": {
+    "mvt_hold": 0.022,
+    "rechallenge_hold": 0.0089
+   }
+  },
+  "healthy|7": {
+   "build_applies_all": true,
+   "build_no_loss": true,
+   "plant_none_red": true,
+   "tenure_material": {
+    "mvt_hold": 0.0269,
+    "rechallenge_hold": 0.0099
+   }
+  },
+  "healthy|739933": {
+   "build_applies_all": true,
+   "build_no_loss": true,
+   "plant_none_red": true,
+   "tenure_material": {
+    "mvt_hold": 0.026,
+    "rechallenge_hold": 0.0098
+   }
+  }
+ },
+ "worlds_per_kind": 60
+}
