@@ -1832,6 +1832,8 @@ FAULT_CLASS: Dict[str, str] = {
     # CL-399's shape fault, on the parameter store and the intraday spread
     # profile
     "CL-688": "K05",
+    # the stored G line is cut short and drops the blocking gates
+    "CL-689": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
