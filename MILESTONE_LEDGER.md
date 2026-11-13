@@ -101457,6 +101457,12 @@ FILES.
 
 Tests: none run. This is research and records only, and no code on any path was changed.
 
+*Ledger note under addendum 1217, 2026-11-13 (session A4): the CL-696 Status cell is CLOSED at vault 7b13511 (a HEAD-plus-mine blob on 7b55694, only that line). The fold landed as 4d091871: CL_DISPOSITION "696" FOLDED_DONE, and the ratchet goes 62 to 61 at vault de88563, MEASURED with tools/ratchet_pin.py (left: CL-696; arrived: none). Focused tests: 37 collected, 37 passed, before and after. What this build found and did not finish, by addendum 700:*
+
+LEFTOVERS: the exit arms were read on US equities and FX only; crypto daily and every sub-day cell are unread — `LIMIT — named on R-CL696-1 as against; crypto's 80 bps side makes an exit's added turnover dearer, not cheaper`
+LEFTOVERS: a cap fitted to each series' Ornstein-Uhlenbeck half-life (Chan, grade B) was not tried — `LIMIT — a tuned parameter and one more counted look per cell, named on R-CL696-1 as what would reopen it under pre-registration`
+LEFTOVERS: whether the row closes with nothing built is self-resolved and awaits Hussain's confirm — `RULING CL-696`
+
 ## Addendum 1218 — F182 CL-717 FIXED: the live disk's free space is watched — the alerts loop samples each volume the estate writes to every 15 min, and a filling disk pages LIVE DISK FILLING with the fall rate, the time to full and the temp folder's estate census (session A5, worktree wt-A5, 2026-11-13)
 
 **The defect claim, routed (R4).** FILE and QUOTE: `adaptive_apex/governance/backup.py:516` `free = shutil.disk_usage(dest_root).free` was the estate's only free-space reader, and it reads the backup's own destination. Step 5 answered: C: fell from 2,994 GB free on 2026-11-03 (CL-537's row) to 655 GB on 2026-11-13 (A3, df), and no alert, health question or receipt named it. The claim SURVIVES. A3's findings came by message and are carried in `research/R-F182-live-disk-watch.md` section 1.
