@@ -1853,6 +1853,12 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-696": "K00:measured",
     # no multi-instrument creation lane was ever designed or ruled
     "CL-697": "K00:design",
+    # a declared-hermetic gate reads live aux producers through the forward
+    # replay's default root
+    "CL-699": "K05",
+    # a gate's judged station and its forward replay read the aux inputs from
+    # different roots
+    "CL-700": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
