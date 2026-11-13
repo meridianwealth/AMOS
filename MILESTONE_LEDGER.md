@@ -99671,11 +99671,13 @@ Handed by the dispatcher on 2026-11-12 as research only to station 3, which was 
 - `test_health_nightly_smoke` was a subprocess timeout under -n 12. It passes run alone: 1 collected, 1 passed in 518 s.
 - The fold's closure set (test-select-4, 190 of 838 files): 3,134 collected, 3,133 passed, 1 skipped, 0 failed.
 
-LEFTOVERS: the rows CL-483's mechanism already wrote into the live vintage ledgers, logged through the door — `FAULT CL-686`
-LEFTOVERS: the M11 harness's cwd-relative recorder appending to the live paper_test log, split to its own cluster — `FAULT CL-386`
-LEFTOVERS: the creation loop's REPO-rooted stores and cached gate context, split to their own cluster — `FAULT CL-387`
-LEFTOVERS: the order-dependent park-store write, split with CL-387 — `FAULT CL-389`
-LEFTOVERS: the location rule for a subfolder store's ledger — `PROVISIONAL R-CL483-1`
+LEFTOVERS: the rows CL-483's mechanism already wrote into the live vintage ledgers, logged through the door — ~~FAULT CL-686~~ `CL-686`
+LEFTOVERS: the M11 harness's cwd-relative recorder appending to the live paper_test log, split to its own cluster — ~~FAULT CL-386~~ `CL-386`
+LEFTOVERS: the creation loop's REPO-rooted stores and cached gate context, split to their own cluster — ~~FAULT CL-387~~ `CL-387`
+LEFTOVERS: the order-dependent park-store write, split with CL-387 — ~~FAULT CL-389~~ `CL-389`
+LEFTOVERS: the location rule for a subfolder store's ledger — ~~PROVISIONAL R-CL483-1~~ `LIMIT — R-CL483-1, ratified by Hussain 2026-11-12 (the dated note under this addendum)`
+
+*Dated correction, 2026-11-13 (session A3): the five LEFTOVERS tags above were written in forms the hand-off check does not read (`FAULT CL-n`, `PROVISIONAL R-...`); each is struck in place and the accepted tag written after it. No claim changed.*
 
 RULINGS: one self-resolved and PROVISIONAL, R-CL483-1: a vintage ledger is keyed on its file's own folder, so the subfolder stores start their own ledgers and the root series' ledgers do not move. It is break-tested (400 worlds; transitional cost measured at two rows) and IN FORCE, AWAITING PRESENTATION, sent to amos-assistant. CL-686 needs a ruling (which append-only remedy clears the residue). Station 5 break-tests its three options before amos-assistant presents it.
 
