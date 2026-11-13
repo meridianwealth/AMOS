@@ -1154,7 +1154,9 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "f45acc370e785775f6c60020e253ab303dc97f42"~~   # its pin, struck 2026-11-13 by the F21 fold below
 #: ~~UNFOLDED_CL_BASELINE = 85   # 2026-11-13 by the F21 / CL-360 + CL-453 + CL-533 fold (A5, ledger addendum 1184; CL-360, CL-453 and CL-533 left since the pin f45acc3; arrived: CL-698, CL-699, CL-700, CL-701) MEASURED with tools/ratchet_pin.py at vault 02e6d7b~~   # struck 2026-11-13 by the F165 / CL-386 fold below
 #: ~~UNFOLDED_CL_VAULT = "02e6d7b38276c5038d59583d14b0c6660fb16d24"~~   # its pin, struck 2026-11-13 by the F165 / CL-386 fold below
-UNFOLDED_CL_BASELINE = 89   # 2026-11-13 by the F165 / CL-386 fold (A7, ledger addendum 1186; CL-386 left since the pin 02e6d7b; arrived: CL-702, CL-703, CL-704, CL-705, CL-706) MEASURED with tools/ratchet_pin.py at vault aa6838c
+#: ~~UNFOLDED_CL_BASELINE = 89   # 2026-11-13 by the F165 / CL-386 fold (A7, ledger addendum 1186; CL-386 left since the pin 02e6d7b; arrived: CL-702, CL-703, CL-704, CL-705, CL-706) MEASURED with tools/ratchet_pin.py at vault aa6838c~~   # struck 2026-11-13 by the F126 / CL-489 fold below
+#: ~~UNFOLDED_CL_VAULT = "aa6838ca0fb50fbe88b99cbc637bb28f4c082cb5"~~   # its pin, struck 2026-11-13 by the F126 / CL-489 fold below
+UNFOLDED_CL_BASELINE = 88   # 2026-11-13 by the F126 / CL-489 fold (A8, ledger addendum 1187; left since the pin: CL-489; arrived: none) MEASURED with tools/ratchet_pin.py at vault aa6838c
 UNFOLDED_CL_VAULT = "aa6838ca0fb50fbe88b99cbc637bb28f4c082cb5"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
@@ -1686,6 +1688,7 @@ FOLDED_CL_IDS = frozenset({
     "668",    # FOLDED_DONE (no register row) - a close belongs to one board hand, never matched by cluster key (F160, addendum 1168)
     "669",    # FOLDED_DONE (no register row) - the dispatcher's pick honours the ruled tier gate (F160, addendum 1169)
     "670",    # FOLDED_DONE (no register row) - nothing else is built while an ALONE cluster builds (F160, addendum 1169)
+    "489",    # FOLDED_DONE (no register row) - J1-1 and J1-3 read an order EXECUTED while shut, per order (F126, addendum 1187)
     "673",    # FOLDED_DONE (no register row) - a ruled re-run starts at the working-line tip (F140, addendum 1171)
     "674",    # FOLDED_DONE (no register row) - a red's probe window ends at the pinned head (F140, addendum 1171)
     "675",    # FOLDED_DONE (no register row) - submit pins the working-line tip (F140, addendum 1171)

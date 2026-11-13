@@ -2515,6 +2515,10 @@ CL_DISPOSITION: dict = {
     # (ea06b2b1; vault 483ab1c)
     "669": FOLDED_DONE,
     "670": FOLDED_DONE,
+    # F126 (2026-11-13, A8, addendum 1187): CL-489 J1-1 and J1-3 read an order EXECUTED while shut,
+    # per order, a missing order id is class 3, J1-3 counts HOLIDAY as shut (R-CL489-1; acf329b0;
+    # meridian-reference 6f1a8f6; vault cd32514)
+    "489": FOLDED_DONE,
     # F140 (2026-11-12, A10, addendum 1171): CL-673 a ruled re-run starts at the working-line tip; CL-674 a red's
     # probe window ends at the pinned head, so ENV means green at the pin; CL-675 submit pins the working-line tip
     # (86a323c8, bd47bcf2; vault da3800f, 7cd42b9)
