@@ -1242,7 +1242,7 @@ CLUSTERS = (
     Cluster(
         key="F87-OCCASION-STALE-EVIDENCE",
         mechanism="`adaptive_apex/research/regime_proposals.py`'s occasion and restoring value are computed over the whole labelled history, while the labeller they judge has a bounded memory; evidence older than the labeller's depth describes a labeller state that no longer exists",
-        rows=("295",),
+        rows=("295", "714"),
         founded_on=("295",),
         files=("adaptive_apex/research/regime_proposals.py", "scripts/mc_f59_regime_proposals.py"),
         tier=3,

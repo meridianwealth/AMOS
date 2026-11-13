@@ -1899,6 +1899,8 @@ FAULT_CLASS: Dict[str, str] = {
     # the fee's money and the notional's price unit, two owners of one fill's
     # unit, divided as one
     "CL-713": "K05",
+    # F59 raised row drops labeller_version; scoring falls back to FILTERED-1
+    "CL-714": "K06",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
