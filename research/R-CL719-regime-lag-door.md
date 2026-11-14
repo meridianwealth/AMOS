@@ -99,3 +99,88 @@ exposed to is a different defect from a door that cannot fail.
 - Side by side: CL-04, the regime-exit monitor (AUC 0.846 / 0.753, no
   consumer), as a candidate consumer or detector.
 - And CL-715: whatever statistic survives is measured on the dev window only.
+
+## Step 2 — research at the breaks
+
+### B3 first, because it decides what a door should measure: the exposure path (answered from the code, R4 steps 2 and 4)
+
+The regime-lag door has one designed consumer, the **nested regime test**:
+- `adaptive_apex/research/regime_weight_test.py` gives position = signal x
+  w(regime), and `LagMeasurement.door_passes` is its precondition. It reports
+  *"The station had zero callers"*, and its wire is registered as a row blocked
+  on F19.
+- Phase 4 authorises the default (volatility-scaled) case only. The
+  regime-conditioned challenger is refused.
+- The edge-map regime weights ride on judged rows and birth records, and are
+  *"Still not acted on"* (`adaptive_apex/research/spawn.py`).
+- T1 paper trading records `regime_at_decision="unlabelled-T1"`.
+- The hold route says *"vacuous: no regime label is consumed"*.
+
+So **today no deployed decision acts on a filtered regime label**, and a late
+label reaches no position. The door gates every judged strategy for a harm
+with no path to it. That is a third break, separate from B1 and B2.
+
+CL-04 is the other side of the same picture. The regime-exit monitor
+(`runtime/regime_exit.py`, AUC 0.846 on RISK_ON_TREND n=1,830 and 0.753 on
+RISK_OFF_TREND n=733) is a measured detector with no decision consumer either.
+Its consumer is the unruled half of the 2026-08-19 sizing ruling (Hussain's),
+and its loop does not run (CL-123).
+
+### Sources, graded and re-read on 2026-11-14 (abstracts and citing reviews where the full text was not retrieved; marked)
+
+| # | Source | Grade | Finding | Break | Use |
+|---|---|---|---|---|---|
+| 1 | Lorden, "Procedures for reacting to a change in distribution", Ann. Math. Stat. 42(6) 1897-1908, 1971; Moustakides, Ann. Stat. 14, 1986 (min-max optimality of CUSUM) | A (read through citing papers) | the quality of a detector is its DELAY PER CHANGE (worst-case expected delay), traded against a stated false-alarm rate (ARL to false alarm). Neither is a share of time | B2, B1 | measure lag per regime entry, not as a share of all regime bars; set any bound against a stated false-alarm rate on a NULL |
+| 2 | Shewhart / SPC control limits (Montgomery, *Introduction to Statistical Quality Control*, standard text) | A | an alarm limit is set from the IN-CONTROL distribution at a chosen false-alarm rate, never above the reachable range | B1 | a bound is a quantile of a stated null, so it is reachable by construction |
+| 3 | Murphy, "What is a good forecast?", Weather and Forecasting 8(2) 281-293, 1993 | A (abstract and verification literature; full text not retrieved) | goodness has three types: consistency, quality and VALUE, and value is specific to a user's decision | B2, B3 | a label's lateness has value or harm only relative to its consumer's horizon (the hold) and only where a consumer exists |
+| 4 | Nystrup, Madsen & Lindström, "Dynamic portfolio optimization across hidden market regimes", Quantitative Finance 18(1) 83-95, 2018 | A | the regime-based allocation is tested with an explicit one-day implementation delay and transaction costs | B2 | the field states delay in the consumer's own decision units |
+| 5 | Romero-Brufau et al., early-warning-score metrics, Critical Care 2015 (PMC4535737); Chromik et al., ICU alarm review, Front. Digit. Health 2022 | A | AUROC alone is not useful before deployment. Report the alert burden (alerts per day per 100 patients) and titrate the threshold against it. Alarm systems without positive predictive value produce fatigue | B1 | a bound is judged by what it would flag on the real population, before deployment, which is exactly the shadow's purpose |
+| 6 | Kaplan & Meier, JASA 53, 1958 | A | a time-to-event distribution with censored observations is estimated by counting the censored as at risk, never by dropping them | B2 | "never caught" regimes are CENSORED delays (at least the regime's length). The median door drops them (CL-03: 16-29% never caught), and that is part of why it reads 0.0 |
+| 7 | Kerr, "HARKing", PSPR 2, 1998; Nosek et al., PNAS 115(11), 2018 | A | ARGUES THE OTHER WAY: a criterion set after seeing the results is accommodation passed off as prediction | B1 | re-setting 0.25 to a quantile of the 798 observed rows would make the door reject a chosen share BY CONSTRUCTION. A new bound must come from a null or a consequence, fixed before its own shadow record |
+| 8 | Ang & Timmermann, "Regime changes and financial markets", Annual Review of Financial Economics 4, 2012 | A | ARGUES THE OTHER WAY: regimes are inferred with an unavoidable lag, and filtered probabilities move only after the change | B2 | any real-time labeller is late. A door that rejected lateness as such would reject every regime consumer, so the question is lateness RELATIVE to the hold, never lateness itself |
+
+No B or C source is used.
+
+### The pattern across fields, at each break
+
+- **B1, the bound:** every field that sets alarm thresholds sets them against
+  a stated null at a stated false-alarm rate (1, 2) and checks the burden on
+  the real population before arming (5). The 0.25 was a priori with neither.
+  Source 7 forbids the shortcut of fitting it to the record.
+- **B2, the statistic:** detection is scored per change, in the consumer's
+  units (1, 3, 4), with misses counted as censored rather than dropped (6). The
+  stale share is a share of all regime bars, which dilutes per-entry delay, so
+  it fails the first two of those. The median door fails the third.
+- **B3, exposure:** value is the consumer's (3). Where no consumer acts, the
+  honest record is the hold route's: declared vacuous, with the reason.
+
+## Step 3 — the refined options (to be simulated in step 4; nothing built)
+
+- **O0, status quo.** Median door gating (always passes); stale share in
+  shadow at 0.25 (never rejects).
+- **O1, a stale share against a null.** Keep the statistic and set the bound
+  per series from regime-free surrogates of that series (shuffled returns
+  through the same labellers), rejecting above their p95. Fixes B1 only.
+- **O2, delay per entry against the hold.** For each regime entry, the bars
+  until the filter catches it, with a miss censored at the regime's length
+  (Kaplan-Meier). Reject when the censored p75 delay is at least a stated
+  fraction of the cell's median hold. This repairs the door's ORIGINAL form
+  (lag < hold, `door_passes`) with a statistic that can fail. Fixes B2. The
+  fraction is an a-priori number, so it is Hussain's ruling (R1 basis written
+  with it), and it goes to shadow first, as 623 did.
+- **O3, consumer-scoped.** O2 (or O1) is evaluated only where a regime
+  consumer acts: the nested test's challenger, or any later regime-conditioned
+  sizing (CL-04's consumer). Everywhere else the door is recorded vacuous with
+  its reason, as the hold route already does. Fixes B3.
+- **CL-715, inside every option.** The measurement is the CELL's own, on its
+  dev window (as `stale_share_shadow_for` already is: *"a new measurement, not
+  a new config, so no trial is registered"*). The class dial and its holdout
+  read retire with the median door. If the median door is kept (O0), CL-715's
+  dev-window fix (R-CL715) applies instead.
+
+**Step 4, pre-registered before it runs:** synthetic worlds with a known
+regime path. Strategies are deployed by the filtered label, with a known
+harm: the return lost on bars the label was stale, as a share of the hold.
+Compare O0 to O3 on false rejection of unharmed strategies and rejection of
+harmed ones, at a fixed and a fresh seed, plants RED, and check that no
+scenario from sources 1-8 is missed.
