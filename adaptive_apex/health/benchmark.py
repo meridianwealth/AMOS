@@ -1914,6 +1914,9 @@ FAULT_CLASS: Dict[str, str] = {
     # the shadow challenge's raw-yield comparator disagrees with the index's
     # depletion term (P-R5 vs P-R24)
     "CL-718": "K05",
+    # a gate door that cannot fail: the ruled replacement statistic never
+    # crosses its bound on the record
+    "CL-719": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
