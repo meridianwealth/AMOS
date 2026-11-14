@@ -184,3 +184,76 @@ harm: the return lost on bars the label was stale, as a share of the hold.
 Compare O0 to O3 on false rejection of unharmed strategies and rejection of
 harmed ones, at a fixed and a fresh seed, plants RED, and check that no
 scenario from sources 1-8 is missed.
+
+## Dated correction, 2026-11-14 (session A2): B2 restated, O2 withdrawn, and the sharper break found
+
+**What was checked.** Before writing step 4, I read the estate's own earlier
+study, which R4 step 6 should have reached first (the step skipped, for the
+record).
+
+**What it says.** `research/R-I50-door-rulings.md` section 4, with
+`scripts/mc_regime_lag_statistic.py` (seed 20261005, 1,620 worlds), found
+that *"No lag quantile compared to the hold discriminates: the hold is the
+wrong comparator. A missed 250-bar regime against a 5-bar hold is a huge lag
+and a small damage"*. The stale share was chosen because it tracked the damage.
+
+**What it corrects.**
+- Step 1's B2 ("blind to the hold") rests on stale bars per entry divided by
+  the hold, which is a lag-against-hold reading of exactly that kind. ~~It
+  breaks in another: it is blind to the hold.~~ That claim is WITHDRAWN as a
+  break of the statistic. The 21.7% and 4.2% figures stand as measurements,
+  not as harm.
+- ~~O2, delay per entry against the hold~~ is WITHDRAWN: R-I50 already
+  simulated its family and it does not discriminate.
+
+**The sharper break, measured.** R-I50's damage oracle is, by construction,
+close to the stale share itself (the share of held bars on a stale label), so
+that study could not test the statistic's TRUTH. In production the truth is
+`smoothed_labels`, which uses the same `features_at` as the filter and differs
+only in the volatility threshold (whole series against trailing). On worlds
+with a KNOWN regime path (`measure_cl719_stale_share.py` TRUTH leg, 40 seeds,
+2,000 bars, persistence 0.995, volatility ratio 3):
+
+| truth | median stale share | max | worlds at or above 0.25 |
+|---|---|---|---|
+| smoothed labels (what the door uses) | 0.055 | 0.179 | 0 of 40 |
+| the true regime path | 0.142 | 0.327 | 6 of 40 |
+
+The true stale share exceeds the proxy in 37 of 40 worlds. **The door's truth
+shares the filter's features, so it agrees with the filter far more often
+than the regimes do. The statistic understates real staleness by a factor of
+about 2.6, and that is why 0.25 is never reached on the record.** B1 (the
+bound above the reachable range) is therefore largely a CONSEQUENCE of this
+break, not a separate one.
+
+**Sources for the new break (graded):** Kim, "Dynamic linear models with
+Markov-switching", Journal of Econometrics 60, 1994 (the two-sided smoother
+for a regime model, an independent hindsight estimate) is grade A. Hamilton,
+Econometrica 57, 1989 is grade A. A truth built from a model of the regimes,
+not from the filter's own features, is the field's standard. Arguing the
+other way: Ang & Timmermann 2012 (source 8). Any hindsight truth is itself
+estimated, so a model-based smoother has its own error, and that has to be
+measured on synthetic paths before it is trusted.
+
+**The options, revised:**
+- **O0, status quo.** Unchanged.
+- **O1, a stale share against a null.** Unchanged, but it inherits the
+  proxy's understatement.
+- **O2', a stale share against an independent truth.** The filtered labels
+  are measured against a hindsight labeller that does NOT share the filter's
+  features: a two-state Markov-switching smoother (Kim 1994) fitted on the dev
+  window. Fixes the new break. Its own error is measured on known paths before
+  use.
+- **O2'', a calibrated proxy.** Keep the smoothed truth and correct the stale
+  share by its measured understatement on known paths. Cheaper, but it
+  depends on the synthetic worlds resembling ours. Weaker, and listed so the
+  simulation can say so.
+- **O3, consumer-scoped.** Unchanged: whichever statistic survives is
+  evaluated only where a regime consumer acts (B3).
+- **CL-715** stays inside every option (the cell's own dev window).
+
+**Step 4 (not yet run) now compares** O0, O1, O2', O2'' and each under O3. The
+oracle is the stale share against the TRUE path on known-regime worlds, a
+truth no candidate sees. Measured are: hit rate on worlds harmed beyond a
+stated level, quiet rate on regime-free and unharmed worlds, and false
+rejection of strategies that consume no label.

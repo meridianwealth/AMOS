@@ -78,6 +78,48 @@ def _series(rng, n, regimes: bool):
     return out
 
 
+def _series_with_truth(rng, n):
+    """As `_series(regimes=True)`, also returning the TRUE state per bar."""
+    px, out, states, state = 100.0, [], [], 0
+    for i in range(n):
+        if rng.random() > 0.995:
+            state = 1 - state
+        px *= math.exp(rng.gauss(0.0, 0.01 * (3.0 if state else 1.0)))
+        out.append({"ts": f"t{i:06d}", "close": px})
+        states.append(state)
+    return out, states
+
+
+def truth_vs_proxy(seeds: int, bars: int):
+    """TRUTH leg: the stale share against the KNOWN regime path, beside the
+    stale share against the smoothed labels the door uses as truth. A true
+    high-volatility bar takes the smoothed label's direction where that label
+    is volatile, else VOLATILE_ADVANCE, so only the VOLATILITY regime's
+    timing differs between the two truths."""
+    proxy, true = [], []
+    for s in range(seeds):
+        w, states = _series_with_truth(random.Random(7290 + s), bars)
+        f, sm = filtered_labels(w), smoothed_labels(w)
+        tl = {}
+        for row, st in zip(w, states):
+            ts = row["ts"]
+            if ts not in sm:
+                continue
+            if st == 0:
+                tl[ts] = ("LOW_VOLATILITY_RANGE", "SMOOTHED")
+            else:
+                lab = sm[ts][0]
+                tl[ts] = (lab if lab != "LOW_VOLATILITY_RANGE" else "VOLATILE_ADVANCE", "SMOOTHED")
+        mp, mt = measure_lag(f, sm), measure_lag(f, tl)
+        proxy.append(mp.stale_bars / mp.regime_bars)
+        true.append(mt.stale_bars / mt.regime_bars)
+    print(f"TRUTH stale share vs SMOOTHED labels: median {statistics.median(proxy):.3f}  max {max(proxy):.3f}")
+    print(f"TRUTH stale share vs the TRUE path:   median {statistics.median(true):.3f}  max {max(true):.3f}")
+    print(f"  true > proxy in {sum(t > p for t, p in zip(true, proxy))} of {len(true)} worlds; "
+          f"true >= 0.25 in {sum(t >= .25 for t in true)}")
+    return proxy, true
+
+
 def null_vs_regimes(seeds: int, bars: int):
     res = {}
     for regimes in (False, True):
@@ -107,6 +149,7 @@ def main(argv=None) -> int:
     if a.failures.exists():
         live(a.failures)
     null_vs_regimes(a.seeds, a.bars)
+    truth_vs_proxy(a.seeds, a.bars)
     return 0
 
 
