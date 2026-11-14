@@ -96,7 +96,7 @@ def truth_vs_proxy(seeds: int, bars: int):
     high-volatility bar takes the smoothed label's direction where that label
     is volatile, else VOLATILE_ADVANCE, so only the VOLATILITY regime's
     timing differs between the two truths."""
-    proxy, true = [], []
+    proxy, true, centred = [], [], []
     for s in range(seeds):
         w, states = _series_with_truth(random.Random(7290 + s), bars)
         f, sm = filtered_labels(w), smoothed_labels(w)
@@ -113,11 +113,58 @@ def truth_vs_proxy(seeds: int, bars: int):
         mp, mt = measure_lag(f, sm), measure_lag(f, tl)
         proxy.append(mp.stale_bars / mp.regime_bars)
         true.append(mt.stale_bars / mt.regime_bars)
+        mc = measure_lag(f, centred_labels(w))
+        centred.append(mc.stale_bars / mc.regime_bars)
     print(f"TRUTH stale share vs SMOOTHED labels: median {statistics.median(proxy):.3f}  max {max(proxy):.3f}")
     print(f"TRUTH stale share vs the TRUE path:   median {statistics.median(true):.3f}  max {max(true):.3f}")
+    print(f"TRUTH stale share vs CENTRED labels:  median {statistics.median(centred):.3f}  max {max(centred):.3f}")
     print(f"  true > proxy in {sum(t > p for t, p in zip(true, proxy))} of {len(true)} worlds; "
-          f"true >= 0.25 in {sum(t >= .25 for t in true)}")
+          f"true >= 0.25 in {sum(t >= .25 for t in true)}; centred >= 0.25 in {sum(c >= .25 for c in centred)}")
+    print(f"  rank correlation with the TRUE stale share: proxy {_spearman(proxy, true):.3f}, "
+          f"centred {_spearman(centred, true):.3f}; mean |centred - true| "
+          f"{sum(abs(c - t) for c, t in zip(centred, true)) / len(true):.3f}, "
+          f"mean |proxy - true| {sum(abs(p - t) for p, t in zip(proxy, true)) / len(true):.3f}")
     return proxy, true
+
+
+def _spearman(a, b):
+    def ranks(x):
+        o = sorted(range(len(x)), key=lambda i: x[i])
+        r = [0.0] * len(x)
+        for k, i in enumerate(o):
+            r[i] = float(k)
+        return r
+    ra, rb = ranks(a), ranks(b)
+    ma, mb = sum(ra) / len(ra), sum(rb) / len(rb)
+    num = sum((x - ma) * (y - mb) for x, y in zip(ra, rb))
+    den = math.sqrt(sum((x - ma) ** 2 for x in ra) * sum((y - mb) ** 2 for y in rb))
+    return num / den if den else float("nan")
+
+
+CENTRED_HALF = 10       # half of the estimator's own LOOKBACK (20): the same span, centred
+
+
+def centred_labels(window, *, vol_quantile: float = 0.70):
+    """A hindsight truth that does not share the filter's TRAILING lag: the
+    volatility of the 2*CENTRED_HALF returns centred on each bar, against the
+    whole-series quantile at the estimator's own 0.70, with the direction of
+    the centred return. Marked SMOOTHED (it reads the future, so it is a
+    target only)."""
+    closes = [r["close"] for r in window]
+    rets = [math.log(closes[i] / closes[i - 1]) for i in range(1, len(closes))]
+    feats = {}
+    for i in range(CENTRED_HALF + 1, len(closes) - CENTRED_HALF):
+        seg = rets[i - CENTRED_HALF - 1:i + CENTRED_HALF - 1]
+        m = sum(seg) / len(seg)
+        feats[i] = (math.sqrt(sum((x - m) ** 2 for x in seg) / (len(seg) - 1)), sum(seg))
+    vols = sorted(v for v, _ in feats.values())
+    thr = vols[min(len(vols) - 1, int(vol_quantile * len(vols)))]
+    out = {}
+    for i, (v, r) in feats.items():
+        state = ("LOW_VOLATILITY_RANGE" if v <= thr else
+                 "VOLATILE_DRAWDOWN" if r < 0 else "VOLATILE_ADVANCE")
+        out[window[i]["ts"]] = (state, "SMOOTHED")
+    return out
 
 
 def null_vs_regimes(seeds: int, bars: int):
