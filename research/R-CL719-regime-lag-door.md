@@ -257,3 +257,97 @@ oracle is the stale share against the TRUE path on known-regime worlds, a
 truth no candidate sees. Measured are: hit rate on worlds harmed beyond a
 stated level, quiet rate on regime-free and unharmed worlds, and false
 rejection of strategies that consume no label.
+
+## Step 4 — the pre-registered simulation, and what it found
+
+`scripts/mc_cl719_regime_lag_door.py` was committed before its gate run
+(8cfc6c35), with clauses M1-M4 and R24 in its docstring. Run size: 400 worlds
+per seed. Calibration: c = 4.036 (seed 9999, 100 regime worlds, used by O2cal
+only). The table gives hit rate on harmed worlds and false-fail rate on
+not-harmed worlds.
+
+| option | seed 7191 (21 harmed) | seed 7192 (16) | fresh 20261114 (30) |
+|---|---|---|---|
+| O0 status quo | 0.000 / 0.000 | 0.000 / 0.000 | 0.000 / 0.000 |
+| O1 | 0.381 / 0.256 | 0.438 / 0.224 | 0.400 / 0.316 |
+| O1 +O3 | 0.381 / 0.098 | 0.438 / 0.091 | 0.400 / 0.162 |
+| O2c | 0.048 / 0.084 | 0.125 / 0.062 | 0.100 / 0.089 |
+| O2c +O3 | 0.048 / 0.034 | 0.125 / 0.031 | 0.100 / 0.049 |
+| O2cal | 0.095 / 0.116 | 0.125 / 0.112 | 0.200 / 0.165 |
+| O2cal +O3 | 0.095 / 0.042 | 0.125 / 0.047 | 0.200 / 0.095 |
+
+- **M1 holds:** the status quo hits none of the harmed worlds. The defect is
+  reproduced, and it is the RED plant.
+- **M2: NO option is admissible on any seed.** R-I50's bar is hit >= 0.80 with
+  false-fail <= 0.20, and the best, O1 +O3, reaches about 0.40 at 0.09-0.16.
+- **M3 holds:** every unscoped option rejects 6-30% of strategies that consume
+  no label; every scoped one rejects none.
+- **M4: the seeds agree** (none admissible).
+
+**Scenario coverage against the research.**
+- Per-change delay against a null (1, 2) is O1 and O2c.
+- The consumer's horizon and exposure (3) is O3.
+- Censored misses (6) are inside `measure_lag`'s stale bars.
+- Fitting the bound to the record (7) is excluded by construction: O2cal's
+  ratio comes from a separate seed.
+- Unavoidable lag (8) is why the oracle is a share at a harm level, not lag
+  itself.
+- Not covered: a model-based truth (Kim 1994), because statsmodels is a
+  test-side oracle only (R-EST-9) and is not installed here. A LIMIT.
+
+**What step 4 says (R3: a build that does not move the verdict is the
+finding).**
+1. **None of the series-only statistics this note found can gate
+   regime-label lateness to R-I50's standard.** In production the door sees
+   only the series and labellers built on the filter's own features. On
+   worlds where the truth is known, the closest the door gets is O1 at about
+   0.40 of the harm. The gap is larger than any choice of statistic or bound
+   among these.
+2. **Scoping (O3) is the one change that helps every option and costs
+   nothing:** it removes all rejections of strategies that cannot be harmed.
+   Today that is every strategy (B3).
+3. **O2c's rank correlation (0.664) did not become power.** Its regime-free
+   null also inflates, so the null's max is too high a bar. A
+   different null quantile is an untried refinement. It is recorded and NOT
+   run, so that it does not become an uncounted trial.
+
+## Break test (of what is recommended)
+
+- **Reused holdout:** none. The calibration is a separate seed, and the gate
+  seeds were fixed before the run.
+- **Hindsight labels:** the oracle is the known path, which no candidate sees.
+- **Small N per cell:** 16-30 harmed worlds per seed. The hit rates carry se
+  0.09-0.12, so 0.40 against 0.80 is about four standard errors short.
+- **Uncounted trials:** a 20-world smoke run, then the registered run. Two.
+- **Cost differences:** none.
+- **A settled ruling it re-opens:** addendum 623 (the stale share at 0.25),
+  which is the point of the re-open, and the §43 gate-1 door list if the door
+  is retired or scoped. That is Hussain's.
+- **An existing module it duplicates:** none. It uses `regime_lag`,
+  `regime_estimator`, `door_passes` and `regime_fit`'s ratified
+  specification (not run).
+
+**Agreement:** the code (no consumer acts on a label), the vault (623 ruled
+the stale share pending its shadow, and the shadow says nothing) and the
+research all agree that a lateness door matters only where a consumer acts,
+and must be scored per change against a null. They DISAGREE on whether a
+series-only door can be good enough. R-I50 found the stale share
+discriminates against its own oracle. This note finds that oracle nearly
+circular, and against a known truth no series-only option reaches the bar.
+
+## The ask (one, to Hussain via amos-assistant)
+
+- **(A), recommended.** Scope the regime-lag door to strategies that consume a
+  regime label (O3). It is recorded vacuous, with its reason, everywhere else,
+  which is today every judged strategy, exactly as the hold route already
+  records it.
+  - Retire the class dial with the median (CL-715 resolved by retirement).
+  - Keep the stale share as a shadow on the cell's own dev window.
+  - Make a regime-consuming decision (the nested test's challenger, CL-04's
+    sizing consumer) carry its own lateness check against its own forward
+    paper P&L before it is wired, because the series alone cannot detect the
+    harm (measured).
+- **(B)** Arm O1 +O3 as the gate (hit about 0.40, false-fail 0.09-0.16): a
+  weak detector, admitted below R-I50's bar.
+- **(C)** Keep the status quo (an inert door) with CL-715's dev-window fix
+  (R-CL715).
