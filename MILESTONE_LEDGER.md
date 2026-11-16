@@ -103663,3 +103663,30 @@ RULINGS: none outstanding for CL-683, which is built as R-CL683-1 was ruled. PRO
 CL-684 stays open in F168 for its build.
 
 FILES. `adaptive_apex/governance/trading_constraint.py`, `adaptive_apex/governance/dispatcher.py`, `scripts/loop_alerts.py`, `scripts/mc_cl683_trading_constraint.py`, `artifacts/mc_cl683_trading_constraint.json`, `tests/test_cl683_trading_constraint.py` (0b24ff89); `research/R-CL683-trading-constraint.md` (87eb0bba); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1264 — F15 / CL-744 FIXED: a bucket verdict below its 750-bar domain is no longer a look. The stage records the wait and reads the bucket once it enters the domain; the live pool's two below-domain spends each take one successor look (session A10, worktree wt-A10; 2026-11-16)
+
+**Handed** by amos-assistant, 2026-11-16, after A10 logged the row through the door during the F115 research (vault dccf4dc, repo b5081add). The note is `research/R-F15-cl744-domain-wait.md`, with Route, Differential, Gap, Classification, Pre-mortem, graded sources (one against), Reconciliation, the own measurement, Break-test and an Agreement line.
+
+**The gap (R3), with its file and quote (R4).** `adaptive_apex/research/premium_stage.py` `sweep_end` registered the bucket's screen before reading it and then skipped it for the rest of the cut, *"if sid in self._ids:"*. But `adaptive_apex/research/bucket_verdict.py` `read`, below `MIN_BARS`, returns UNMEASURED and *"nominates nothing"*, with no verdict statistic. **What the system did without the mechanism:** the first sweep after a cut spent the bucket's one look whatever its length. On the live cut both groups of ebkt-001 were spent on 2026-10-29 at 674 (crypto) and 648 (equity) development bars, nothing has been written to `data/loop_state/bg_bucket_verdicts.jsonl` since, and the bucket-verdict route that 533 R4 opened could nominate nothing until a re-cut. The routing returned silence at every step, so the claim survived (R4 (b)).
+
+**Built (7d1d5097).**
+- `sweep_end` reads the domain BEFORE it registers. Below it, a `domain_wait` row is recorded with the bars, the domain and the members, `trial_id` null, and no trial is registered. The first sweep in the domain registers and reads once per cut, as before.
+- `_look_id` gives a screen spent below the domain before this fix ONE successor look, the screen id plus `-INDOMAIN`. The spent trial stays in the pool and in every count that reads it, which is conservative. An UNMEASURED reading for any other reason stays a spent look.
+- Constants `DOMAIN_WAIT`, `_BELOW_DOMAIN_MARK` and `SUCCESSOR_SUFFIX`. No number moved: the domain is the existing `MIN_BARS` (750), and the look stays one per cut.
+
+**What it does that the check does not require.** The bucket record now says that a bucket is waiting and how far it is from the domain, where before it went silent. The only reader of the record (`adaptive_apex/research/judgement_record.py`) reads `basket_judged` rows only, so the new rows reach no decision.
+
+**Evidence.**
+- `tests/test_f15_premium_bucket_route.py`: 22 collected before, 27 after (5 added, none changed). The plant `test_cl744_plant_a_bucket_below_the_domain_is_read_once_it_enters_it` was RED on b5081add (the in-domain sweep read nothing) and is GREEN after. The twin `test_cl744_twin_an_in_domain_bucket_is_still_read_once_per_cut` is GREEN on both. Also added: no trial below the domain, the legacy spend taking exactly one successor, and an in-domain UNMEASURED staying spent.
+- Measured on the live stores (derived from data): the two UNMEASURED rows of 2026-10-29 (evidence@3bf6c6c9846f:data/loop_state/bg_bucket_verdicts.jsonl). `scripts/measure_cl401_basket_conventions.py` on the same cut, with the loop's data gate of 2026-11-16, finds 852 equity and 890 crypto common development bars on the members' cache files. The stage also restricts to the labeller's dates, so the live groups are near or in the domain.
+- No simulation is owed: no figure, threshold or policy value moves.
+
+**Suite (focused, by the 2026-11-16 FIX_DRILL rule, `tools/suite_time.py focused --run`, loop census added).** 8 test files for 2 changed paths: focused: 125 collected, 125 passed.
+
+LEFTOVERS: the live groups take their in-domain look at the first sweep after the standing loop runs this code, which is the next release adoption — `LIMIT — adoption is Hussain's (CL-244)`
+LEFTOVERS: whether the stage's labeller-date restriction leaves the live groups at or above 750 is unmeasured until that sweep — `LIMIT — the first live domain_wait or verdict row is its reading`
+
+RULINGS: none owed by CL-744. The register row says `eng | no`; no number in a decision path moved.
+
+FILES: adaptive_apex/research/premium_stage.py (`DOMAIN_WAIT`, `_BELOW_DOMAIN_MARK`, `SUCCESSOR_SUFFIX`, `PremiumStage.__init__`, `_look_id`, `sweep_end`); tests/test_f15_premium_bucket_route.py (five CL-744 tests); research/R-F15-cl744-domain-wait.md; MILESTONE_LEDGER.md (this addendum).
