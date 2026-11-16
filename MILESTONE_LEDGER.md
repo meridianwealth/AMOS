@@ -102876,3 +102876,45 @@ LEFTOVERS: whether the weekly mark falls on the ISO Monday is self-resolved and 
 LEFTOVERS: the loss measured a 13-week horizon, and the leg reads all of a family's looks to date, so once p-values exist a long-hunted family has more looks than were measured. Scoping the looks to a phase is a design question the ruling did not answer — `LIMIT — named in research/R-CL246-build-leg.md, inert until register row L09 lands calibrated p-values`
 
 LEFTOVERS: A6's whole-file claim on research/R-CL246-CL247-breadth-ruling-words.md outlived F76's previous hand — `LIMIT — A6's claim, released by A6 or the board`
+
+## Addendum 1246 — F98 / CL-732 FIXED: the store-read census is green again. Three row readers the standing loops reach read each line through `jsonl_rows.lines`, so a row a restarted writer appended onto a hard stop's NUL run is read, not refused or dropped (session A2, worktree wt-A2, 2026-11-16)
+
+**Asked for.** F98-IN-PLACE-STORE-WRITES, row CL-732, logged through the door by A10 (vault cd65560, door lines 49249c3f) and inherited by A2, PRIORITY before any other hand (amos-assistant, 2026-11-16). The note is `research/R-CL732-loop-readers-through-lines.md`.
+
+**Route (R4).** It answered at step 2, the failing thing's own pin: `tests/test_cl544_nul_tail_readers.py` `test_no_standing_loop_reads_a_row_store_unguarded`, *"Every per-line `json.loads` any member of LOOPS reaches survives a bad line or is declared"*, and the census's rule that a `try` alone is not guarded (CL-672). Step 3 placed each site: `dispatcher.read_rows` came with F160 (2c408339) and `pending_promotion` with F170 (7b5b0979), both after CL-672's census pin.
+
+**The gap (R3).** What was missing: the NUL-run split on readers in the loops' reach. What the system did without it, on a line holding `fragment NUL... row`:
+- `dispatcher.read_rows` raised DispatchRefused, because `strip("\x00")` removes only end runs. The dispatcher stopped on crash residue.
+- `focus_allocator.pending_promotion` skipped the line in a bare `try` at both parses. A SHADOW_PROMOTION glued onto residue was lost, and a new tick's FOCUS_DECISION glued onto it left a superseded promotion in force.
+- The census test was red on every close's T leg.
+
+**A fourth site, found after the sync and not in the row.** `adaptive_apex/health/nightly_task.py` `_rows` (d81aee7e) entered the loops' reach through `alerts/rules.py` `nightly_task_failing`, which A6 landed at a993a441 (CL-726 part 2, addendum 1242) after A10 measured the row. A dropped run row there hides a failed night or pages a missing one. It is the same gap with the same fix, unclaimed, so the claim was extended to that one function and it is fixed here.
+
+**Built (d702ec8c).** Each of the three readers iterates `jsonl_rows.lines`, A10's `clear_rule._read` form (3077a2e2), and opens with `errors="replace"`. A line with no NUL is unchanged, and each reader keeps its own policy for garbage: the dispatcher still refuses, naming the line; the allocator and the nightly still skip it.
+
+**What the mechanism does that the check does not require (R3).** A `DECLARED_SITES` entry per site would turn the census green. Instead, each reader KEEPS the glued row and resyncs after the run, and the plants pin that by behaviour.
+
+**Measured on the live stores (derived from data).** None of the three carries residue today, so the defect was latent:
+- the dispatch batches record: 6 lines;
+- the fabric ledger: 118,155 lines, 80 MB;
+- the nightly task results: 20 lines.
+
+Old and new readers return identical results on all three. On the fabric ledger, the promotion read 2026-11-16, crypto/global/lookthrough-admitted displacing equity/DE/unclassified, both ways. The cost is about +12 ms per 80 MB ledger read, once per allocation.
+
+**Proof.**
+- **Plants:** `tests/test_cl732_loop_readers_through_lines.py`, 9 tests. On 266a429c code the 4 plants are RED and the 5 twins GREEN. Built, 9 of 9 pass.
+- **The census:** `tests/test_cl544_nul_tail_readers.py`, 14 of 14, its census test green.
+- **No Monte Carlo:** no figure, threshold or policy moves.
+- **Break-test:** no statistic, so no holdout, labels, N or trial count is at issue. It re-opens no ruling (it applies CL-672's), and it duplicates nothing: it calls `jsonl_rows.lines`.
+
+**Suite.** Focused (`tools/suite_time.py focused --scanners`, 49 files): **947 collected, 947 passed**.
+
+**Learn (step 23).** This is the third reader in a week to enter the loops' reach after the census pin (F160, F170, CL-726). Each time, the builder's focused set did not run the census. The drill's one-line focused command takes no scanners; `tools/suite_time.py focused --scanners` does, and it caught this one. Reported to amos-assistant as a recommendation, not built here: it is CL-706's surface.
+
+LEFTOVERS: the CL-732 fold turn (CL_DISPOSITION and FOLDED_CL_IDS, the vault Status cell, the ratchet pin) — `CL-732`
+
+LEFTOVERS: the drill's focused one-liner omits the folder scanners that caught this row's fourth site — `LIMIT — CL-706's surface (A9, F140), reported to amos-assistant`
+
+RULINGS: none owed. Engineering, under the settled CL-672 rule.
+
+FILES. `adaptive_apex/governance/dispatcher.py`, `adaptive_apex/prospecting/focus_allocator.py`, `adaptive_apex/health/nightly_task.py`, `tests/test_cl732_loop_readers_through_lines.py`, `research/R-CL732-loop-readers-through-lines.md`, `MILESTONE_LEDGER.md` (this addendum).
