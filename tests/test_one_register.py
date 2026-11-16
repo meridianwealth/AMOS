@@ -1256,8 +1256,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "b9dfa62ce57249f8bad02e8d33627d42a1b971e2"~~   # its pin, struck 2026-11-16 by the F112 / CL-385 fold below
 #: ~~UNFOLDED_CL_BASELINE = 47   # 2026-11-16 by the F112 / CL-385 fold (A2, ledger addenda 1257 and 1258; left since the pin b9dfa62: CL-385; arrived: CL-738) MEASURED with tools/ratchet_pin.py at vault d8e9a0d~~   # struck 2026-11-16 by the F190 / CL-728 fold below
 #: ~~UNFOLDED_CL_VAULT = "d8e9a0ddd0d51a1ae1fd1429a428097e40577478"~~   # its pin, struck 2026-11-16 by the F190 / CL-728 fold below
-UNFOLDED_CL_BASELINE = 46   # 2026-11-16 by the F190 / CL-728 fold (A10, ledger addendum 1259; left since the pin d8e9a0d: CL-728; arrived: none) MEASURED with tools/ratchet_pin.py at vault 1feb772
-UNFOLDED_CL_VAULT = "1feb772398dff46e3da4c220a9dd87a64d5c222c"
+#: ~~UNFOLDED_CL_BASELINE = 46   # 2026-11-16 by the F190 / CL-728 fold (A10, ledger addendum 1259; left since the pin d8e9a0d: CL-728; arrived: none) MEASURED with tools/ratchet_pin.py at vault 1feb772~~   # struck 2026-11-16 by the F184 / CL-722 fold below
+#: ~~UNFOLDED_CL_VAULT = "1feb772398dff46e3da4c220a9dd87a64d5c222c"~~   # its pin, struck 2026-11-16 by the F184 / CL-722 fold below
+UNFOLDED_CL_BASELINE = 45   # 2026-11-16 by the F184 / CL-722 fold (A6, ledger addendum 1260; left since the pin 1feb772: CL-722; arrived: none) MEASURED with tools/ratchet_pin.py at vault abf23d4
+UNFOLDED_CL_VAULT = "abf23d47e2802ca8671a42b06109c30a2946eede"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1812,6 +1814,7 @@ FOLDED_CL_IDS = frozenset({
     "719",    # FOLDED_DONE - the regime-lag door scoped to regime-label consumers (F01, addendum 1223, 9e5049c7)
     "715",    # FOLDED_DONE - by retirement: the judge reads no class dial (F01, addendum 1223, 9e5049c7)
     "721",    # FOLDED_DONE - the point-in-time replay recorded inside the judge, record-only by ruling (F01, addendum 1231, be63db59)
+    "722",    # FOLDED_DONE - T1 forward expectation EB_HC recorded, stop-out as a shadow (F184, addendum 1260, 939e178c)
     "724",    # FOLDED_DONE - the re-judge's class-dial seed and its refusal retired (F38, addendum 1237, f9f3313c)
     "732",    # FOLDED_DONE - three standing-loop row readers read through jsonl_rows.lines (F98, addendum 1246, d702ec8c)
     "582",    # FOLDED_DONE - the F49 gate's I1 graded per seed, pooled over its eight worlds (F49, addendum 1245, 496c862f)
