@@ -103024,3 +103024,55 @@ RULINGS: none owed. The `--scanners` off-by-default provisional of addendum 1222
 FILES: tools/suite_time.py (`LOOP_CENSUS`, `loop_reach_files`, `focused`, `run_focused`); tests/test_cl706_loop_census_trigger.py; tests/test_cl706_focused_verb.py (`test_plant_focused_is_the_ruled_one_liner`, `test_twin_select_still_gives_the_closure_set`, `test_scanners_add_the_folder_scanners_and_say_which`); FIX_DRILL.md; research/R-CL706-scanners-or-loop-census.md.
 
 *Dated note, 2026-11-16 (session amos-assistant) - CL-718 RULED.* CL-718 RULED by Hussain, *"adopt d"*: R-CL718-1's alternative, adopting option d now. The shadow challenge's comparator becomes d, the class-shrunk posterior pass rate (the posterior probability, Efron-Morris shrinkage toward the class, that a patch's hits convert to judged passes), replacing the pre-registered raw-yield comparator (a). Option (b), depletion-adjusted yield, is dropped (inert: 0 of 97). From A8's four-step research under F183 (research/R-F183-shadow-comparator.md, f98b5b4d; scripts/mc_f183_shadow_comparator.py and its artifact): live, (a) made 26 promotions in 97 challenges, 20 crypto, median index rank 37 of 43, the surrogate paradox (crypto hit yield 0.882 against 2 judged passes in 5,054 attempts; equity 0.606 with 28 in 9,666); in the confounded world like live, precision a 0.29-0.31, b 0.28-0.30, d 0.89-0.90; in the aligned twin a 0.99, d 0.84-0.87, so d breaks the pre-registered 0.02 no-loss rule there and the gate read RED (the rule was not moved). Recommended was d in shadow beside (a); asked shadow first or adopt now, after being told that our live data already shows the confounded world, that adoption is a phase re-ruling counted as a KC4 trial and accepts a 0.12-0.15 precision loss if the class mapping turns aligned, and that with a one-tick tenure no comparator moves outcome value by 0.01 today, Hussain answered: "adopt d". Counted as one KC4 trial; the aligned-world loss is the stated risk, read from the live record each phase. Built under F183-SHADOW-COMPARATOR-DEPLETION (in batch B-3d) by its next holder. CL-729 (the attention index on the same surrogate) remains to be researched.
+
+## Addendum 1249 — F176 / CL-697: per-fold refit BUILT as ruled. The sample-size door reads the walk-forward WITH per-fold refit plus the holdout, as one look (session A3, worktree wt-A3; 2026-11-16)
+
+**The ruling built.** Hussain ruled CL-697 *"yes with two conditions"* (ledger note f5c169cc, under addendum 1231):
+
+> the creation judge's sample-size door is judged on walk-forward WITH per-fold refit (purge and embargo at least the maximum holding period) plus the holdout, as one look
+
+This act builds that reading. Commit 8e499361. The note is `research/R-CL697-sample-size-and-basket.md`, dated addition of 2026-11-16, "THE BUILD".
+
+**The gap (R3).** `judge_survivor` passed `observations=len(held), min_track_record=mintrl`: the holdout alone. Nothing re-fit on `walk_forward.plan`'s folds (CL-721).
+
+**Built.**
+- **`adaptive_apex/research/fold_refit.py` (`refit_reading`).** It re-asks the pipeline's development-fitted steps on each fold's TRAINING dates only:
+  - window feasibility;
+  - the R6 cost band;
+  - the toll gate;
+  - the screen;
+  - the station's 0.95 merge.
+
+  A fold its training span does not select reads no bars. Purge and embargo are both `max_hold_bars`: the longest unchanged non-zero run of any grid member over the development span.
+- **The wiring.** `run_cell_pipeline` hands `judge_survivor` its selector (`fold_select`), and g1's door reads the refit reading. The holdout-only reading stays on the row as `sample_reading.holdout_only`, gating nothing.
+- **One copy of each statistic.** The toll gate's and the screen's statistics moved to `fold_refit.capture_per_trip` and `fold_refit.screen`, pinned bit-equal to the struck inline code.
+
+**What it does that the check does not require (R3).** Every fold re-asks the live pipeline's own selection, not a modelled argmax. The row carries both readings, the fold-by-fold selection and the purge basis, so a later reader can recompute the door.
+
+**Reconciliation at build time.** The research MC modelled selection as the argmax of 8 variants in every judged cell. The live judge reads the STATION, so no variant is chosen by its returns. Its selection is the toll gate and the screen over the WHOLE development span, which contains the folds. That outer selection was not in the ruling's simulation, so a gate was run on the shipped path.
+
+**Gate `scripts/mc_cl697_fold_refit.py`** (pre-registered, sha256 8807386c…f8fb2; record `artifacts/mc_cl697_fold_refit.json`, sha1 21cf0ec1c8a2). 6,000 null and 1,500 edge worlds per seed; 1,597 to 1,673 null cells reach the judge.
+
+| Run | H null FP | WFR null FP | 99% band | H power | WFR power |
+|---|---|---|---|---|---|
+| fixed seed 20261116 | 0.025 | 0.028 | 0.037 to 0.064 | 0.069 | 0.102 |
+| fresh seed 20261117 | 0.036 | 0.040 | 0.036 to 0.064 | 0.064 | 0.112 |
+| `--plant-peek-fold` | — | 0.068 (RED, as planted) | 0.037 to 0.064 | — | — |
+
+- **The pre-registered verdict is RED on both unplanted seeds, on the LOW side, and it stands as recorded.** Today's holdout-only door is itself below 0.05 on these worlds, and the two-sided band flags it. The band was the wrong shape for the one-sided question it was built to answer (a leak). Per R3 the check is not edited in the act that read it.
+- **WFR minus H** on null false pass is +0.003 and +0.004, inside one standard error. The leak is not there, and the plant shows the gate can see one.
+- **WFN (no refit)** is +0.016 and +0.015 over H. It is reported, not graded, and it is why the refit matters.
+
+**Suite.**
+- `tests/test_cl697_fold_refit.py`: 14 collected, 14 passed. On 1379b675 every node fails to import the module, and with the module added the two wiring pins are RED.
+- Focused (`tools/suite_time.py focused --scanners`, 123 files): 2,344 collected, 2,341 passed, 1 skipped, 2 failed. Both failures are `tests/test_cl115_cited_rulings.py`, red at HEAD without this change. They name A10's `scripts/mc_f45_root_and_struck.py` (52770769), which cites R-CC-1, absent from the register. That is a PEER failure, not touched here.
+
+LEFTOVERS: BHY at q 0.05 over each weekly judged batch (ruled, not yet built; needs a provisional pass until the week's batch closes) — `CL-697 — still to build in this hand`
+
+LEFTOVERS: the basket lane at 4, after condition (b)'s net Sharpe on the cost registry and under condition (a)'s stated rule — `CL-697 — still to build in this hand`
+
+LEFTOVERS: test_cl115_cited_rulings red at HEAD on A10's scripts/mc_f45_root_and_struck.py citing R-CC-1 — `ROUTED — reported to amos-assistant for A10 (F45)`
+
+RULINGS: none owed. PROVISIONAL, for Hussain through amos-assistant: the shipped-path gate's pre-registered two-sided band reads RED on its LOW side. I recommend that the gate's next version grade a leak one-sided, as WFR minus H, with the plant as its RED. Break-test: on these runs WFR minus H is +0.003 and +0.004, and the plant gives +0.043. A drop-not-zero fold is also chosen a priori (basis in fold_refit's docstring).
+
+FILES: adaptive_apex/research/fold_refit.py; scripts/loop_background.py (`judge_survivor`, `run_cell_pipeline`); scripts/mc_cl697_fold_refit.py; artifacts/mc_cl697_fold_refit.json; tests/test_cl697_fold_refit.py; research/R-CL697-sample-size-and-basket.md.
