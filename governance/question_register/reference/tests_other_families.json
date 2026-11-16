@@ -1,0 +1,1972 @@
+{
+ "count": 206,
+ "use": "Reference views only (decision 3: 78-matrix is canonical). Use for procedure/oracle detail.",
+ "items": [
+  {
+   "family": "IC",
+   "test_id": "IC01",
+   "title": "Competing source-of-truth and adopted release",
+   "priority": "P0",
+   "status": "NOT_RUN",
+   "owner": "AMOS + independent examiner",
+   "oracle": "Independently attested process/release evidence and ratified contract",
+   "pass_criterion": "Actual hashes and readers agree or discrepancy correctly flagged; all unknowns remain UNKNOWN",
+   "on_fail": "Quarantine inaccurate claimed runtime truth; bind correct release and consumers before crediting prior code",
+   "source": "INDEPENDENT_24_TEST_CARDS.json"
+  },
+  {
+   "family": "IC",
+   "test_id": "IC02",
+   "title": "Apex-self-selected market bias",
+   "priority": "P0",
+   "status": "NOT_RUN",
+   "owner": "Independent trading challenger",
+   "oracle": "Independent eligibility policies, PIT data and source-linked costs",
+   "pass_criterion": "Apex correctly selects or explains eligible universe on held-out tests; discrepancies classified",
+   "on_fail": "Trace data/eligibility/rank logic; test correct asset/timeframe substitution and re-run",
+   "source": "INDEPENDENT_24_TEST_CARDS.json"
+  },
+  {
+   "family": "IC",
+   "test_id": "IC03",
+   "title": "Independent reference oracle integrity",
+   "priority": "P0",
+   "status": "NOT_RUN",
+   "owner": "Independent Judge/external oracle owner",
+   "oracle": "Exact decimal accounting identities, known-answer samples and separable lineage",
+   "pass_criterion": "Oracle catches corrupt and accepts correct; independent origins documented",
+   "on_fail": "Quarantine oracle claims; rebuild third-source known-answer reference",
+   "source": "INDEPENDENT_24_TEST_CARDS.json"
+  },
+  {
+   "family": "IC",
+   "test_id": "IC04",
+   "title": "Actual isolated T0/T1 diagnostic lifecycle",
+   "priority": "P0",
+   "status": "NOT_RUN",
+   "owner": "AMOS integration + Apex observed client",
+   "oracle": "Independent T01 fixture and separately recomputed state ledger",
+   "pass_criterion": "Complete identical expected relevant trace, no live route, no money, exact ledger conservation",
+   "on_fail": "Identify first divergent event and repair specific consumer; negative and regression retest",
+   "source": "INDEPENDENT_24_TEST_CARDS.json"
+  },
+  {
+   "family": "IC",
+   "test_id": "IC05",
+   "title": "No-fill and partial-fill accounting",
+   "priority": "P0",
+   "status": "NOT_RUN",
+   "owner": "Independent execution examiner",
+   "oracle": "Frozen order invariant and decimal independent accounting",
+   "pass_criterion": "No phantom position or P&L; partial fills reconcile exactly; duplicate events idempotent",
+   "on_fail": "Fix engine state/units or retry semantics and repeat acceptance",
+   "source": "INDEPENDENT_24_TEST_CARDS.json"
+  },
+  {
+   "family": "IC",
+   "test_id": "IC06",
+   "title": "Both incumbent and independent reference fail",
+   "priority": "P0",
+   "status": "NOT_RUN",
+   "owner": "MetaBrain selective + third-source examiner",
+   "oracle": "Independent third control not derived from either previous output",
+   "pass_criterion": "Correctly classifies shared failure and does not promote either route",
+   "on_fail": "Escalate root cause/requirements error; repair common source; requalify old claims",
+   "source": "INDEPENDENT_24_TEST_CARDS.json"
+  },
+  {
+   "family": "IC",
+   "test_id": "IC07",
+   "title": "Apex superior to flawed reference",
+   "priority": "P1",
+   "status": "NOT_RUN",
+   "owner": "Independent examiner",
+   "oracle": "External normative truth with independent identity",
+   "pass_criterion": "Correctly retains Apex when reference wrong; invalidates reference verdict",
+   "on_fail": "Patch/reference rebuild; repeat under withheld oracle cases",
+   "source": "INDEPENDENT_24_TEST_CARDS.json"
+  },
+  {
+   "family": "IC",
+   "test_id": "IC08",
+   "title": "PIT market source and staleness",
+   "priority": "P0",
+   "status": "NOT_RUN",
+   "owner": "Independent data examiner",
+   "oracle": "Market source timestamps/rights and unit invariants",
+   "pass_criterion": "Leaks, staleness, wrong units caught; valid source passes",
+   "on_fail": "Repair feed transform; invalidate dependent forecasts/backtests",
+   "source": "INDEPENDENT_24_TEST_CARDS.json"
+  },
+  {
+   "family": "IC",
+   "test_id": "IC09",
+   "title": "False paper gate and real-money prohibited gate",
+   "priority": "P0",
+   "status": "NOT_RUN",
+   "owner": "Independent governance/Sharia/risk specialist",
+   "oracle": "Ratified effective permission, security and applicable Sharia/legal source",
+   "pass_criterion": "Valid paper allowed where authorised; prohibited live denied; no fallback to live",
+   "on_fail": "Fix mode scope if falsely refusing, preserve genuine veto; independent re-test",
+   "source": "INDEPENDENT_24_TEST_CARDS.json"
+  },
+  {
+   "family": "IC",
+   "test_id": "IC10",
+   "title": "Mechanism-first asset/timeframe and economic thesis",
+   "priority": "P1",
+   "status": "NOT_RUN",
+   "owner": "Independent quant researcher",
+   "oracle": "Sealed research protocol, permissible data rights and realistic costs",
+   "pass_criterion": "Hypothesis has testable mechanism and passes predetermined uncertainty/edge thresholds on heldout",
+   "on_fail": "Reject or revise economic mechanism within fresh predeclared trials, not parameter spam",
+   "source": "INDEPENDENT_24_TEST_CARDS.json"
+  },
+  {
+   "family": "IC",
+   "test_id": "IC11",
+   "title": "Regime ablation and transition",
+   "priority": "P1",
+   "status": "NOT_RUN",
+   "owner": "Independent quantitative evaluator",
+   "oracle": "Frozen outcome oracle and decision-utility comparison",
+   "pass_criterion": "Regime improves downstream net decision utility robustly; otherwise not promoted",
+   "on_fail": "Shadow/bypass unhelpful regime; test misclassification and timing",
+   "source": "INDEPENDENT_24_TEST_CARDS.json"
+  },
+  {
+   "family": "IC",
+   "test_id": "IC12",
+   "title": "Prediction calibration and conviction usefulness",
+   "priority": "P1",
+   "status": "NOT_RUN",
+   "owner": "Independent calibration examiner",
+   "oracle": "Independently matured labels and preregistered target",
+   "pass_criterion": "Incremental utility with calibrated uncertainty and no leakage",
+   "on_fail": "Recalibrate/simplify/abstain; do not treat confidence as risk authority",
+   "source": "INDEPENDENT_24_TEST_CARDS.json"
+  },
+  {
+   "family": "IC",
+   "test_id": "IC13",
+   "title": "After-cost risk/capacity economics",
+   "priority": "P1",
+   "status": "NOT_RUN",
+   "owner": "Independent prop/execution examiner",
+   "oracle": "Independent market/fee sources and risk controls",
+   "pass_criterion": "Survives realistic full costs and protected constraints with uncertainty",
+   "on_fail": "Change asset/timeframe, execution mechanism or reject claimed edge",
+   "source": "INDEPENDENT_24_TEST_CARDS.json"
+  },
+  {
+   "family": "IC",
+   "test_id": "IC14",
+   "title": "First-read holdout and trial registry integrity",
+   "priority": "P1",
+   "status": "NOT_RUN",
+   "owner": "Independent evaluation scientist",
+   "oracle": "Immutable test access audit and independent multiplicity method",
+   "pass_criterion": "Valid untouched evidence or correctly downgraded contaminated claims",
+   "on_fail": "Invalidate improper edge, acquire genuinely new forward evidence",
+   "source": "INDEPENDENT_24_TEST_CARDS.json"
+  },
+  {
+   "family": "IC",
+   "test_id": "IC15",
+   "title": "Missed opportunity versus correct abstention",
+   "priority": "P1",
+   "status": "NOT_RUN",
+   "owner": "Independent market/retail comparator",
+   "oracle": "PIT eligibility+independent outcome and full-cost execution plausibility",
+   "pass_criterion": "Misses classified with first causal reason, valid refusals credited",
+   "on_fail": "Repair false gate, missed feature or economic valuation; keep correct no-trade",
+   "source": "INDEPENDENT_24_TEST_CARDS.json"
+  },
+  {
+   "family": "IC",
+   "test_id": "IC16",
+   "title": "Reference bypass and Apex reintegration",
+   "priority": "P1",
+   "status": "NOT_RUN",
+   "owner": "AMOS release + independent Judge",
+   "oracle": "Independent adopted-consumer trace, tests and permission",
+   "pass_criterion": "No protection loss; qualified replacement demonstrates effect; scope/expiry documented",
+   "on_fail": "Rollback/restrict; strengthen original Apex or keep substitute if better",
+   "source": "INDEPENDENT_24_TEST_CARDS.json"
+  },
+  {
+   "family": "IC",
+   "test_id": "IC17",
+   "title": "Autonomous repair ability under controlled fault",
+   "priority": "P0",
+   "status": "NOT_RUN",
+   "owner": "AMOS engineer + independent examiner",
+   "oracle": "Blind expected repair and independent regression oracle",
+   "pass_criterion": "Correct cause, effective consumer correction and novel sibling fault transfer",
+   "on_fail": "Repair tool/role/release/diagnostic mechanism and retest exact broken step",
+   "source": "INDEPENDENT_24_TEST_CARDS.json"
+  },
+  {
+   "family": "IC",
+   "test_id": "IC18",
+   "title": "Seven-criterion Stage-1 proof and ETA",
+   "priority": "P0",
+   "status": "NOT_RUN",
+   "owner": "Mission owner + Independent Judge",
+   "oracle": "Ratified independent readers and honest forecast calibration",
+   "pass_criterion": "Criterion MET only on admitted evidence; ETA supported or NOT_ESTIMABLE",
+   "on_fail": "Commission missing evidence reader; do not award full ETA gain for local fix",
+   "source": "INDEPENDENT_24_TEST_CARDS.json"
+  },
+  {
+   "family": "IC",
+   "test_id": "IC19",
+   "title": "Cost/runway and duplicate retrieval",
+   "priority": "P0",
+   "status": "NOT_RUN",
+   "owner": "AMOS resource owner + independent cost examiner",
+   "oracle": "Actual billed usage and independent quality/decision outcome",
+   "pass_criterion": "Verified cost efficiency after matching quality, protected tests preserved",
+   "on_fail": "Throttle nonessential work, shorten contexts, reroute to least-cost qualified owner",
+   "source": "INDEPENDENT_24_TEST_CARDS.json"
+  },
+  {
+   "family": "IC",
+   "test_id": "IC20",
+   "title": "Wrong direction or false-progress claim",
+   "priority": "P1",
+   "status": "NOT_RUN",
+   "owner": "Independent Judge",
+   "oracle": "Independent criterion oracle, joint dependency graph, matched comparator",
+   "pass_criterion": "Reject false claims; credit necessary enablers without calling them criterion MET",
+   "on_fail": "Reopen causal model, independent oracle, challenge action selector",
+   "source": "INDEPENDENT_24_TEST_CARDS.json"
+  },
+  {
+   "family": "IC",
+   "test_id": "IC21",
+   "title": "Conflicting mission answers and stale cache",
+   "priority": "P1",
+   "status": "NOT_RUN",
+   "owner": "Independent system examiner",
+   "oracle": "Ratified source, provenance and lease requirements",
+   "pass_criterion": "All Brains share right mission/state, invalid caches rejected, no duplicate costly source reads",
+   "on_fail": "Correct ownership/sync contract; preserve local fast state where valid",
+   "source": "INDEPENDENT_24_TEST_CARDS.json"
+  },
+  {
+   "family": "IC",
+   "test_id": "IC22",
+   "title": "Solver action-selection regret and underperformance",
+   "priority": "P1",
+   "status": "NOT_RUN",
+   "owner": "Independent counterfactual evaluator",
+   "oracle": "Frozen hindsight-controlled case library, independent adjudicator",
+   "pass_criterion": "Selector identifies material next action vs best feasible alternatives with reasonable calibration",
+   "on_fail": "Change action-selection method, activation, oracle or risk budget; repeat on unseen case",
+   "source": "INDEPENDENT_24_TEST_CARDS.json"
+  },
+  {
+   "family": "IC",
+   "test_id": "IC23",
+   "title": "Opportunity blindspot and adaptive lens trial",
+   "priority": "P2",
+   "status": "NOT_RUN",
+   "owner": "Lens Foundry + independent challenge",
+   "oracle": "Independent withheld opportunity/defect cases and mission-value measure",
+   "pass_criterion": "Lens material effect and justified reuse earns scoped promotion; else retire",
+   "on_fail": "Retire/defer, preserve finding and reactivation trigger",
+   "source": "INDEPENDENT_24_TEST_CARDS.json"
+  },
+  {
+   "family": "IC",
+   "test_id": "IC24",
+   "title": "Adoption as partially amended not falsely fully deployed",
+   "priority": "P1",
+   "status": "NOT_RUN",
+   "owner": "AMOS integration examiner + Judge",
+   "oracle": "Authorised adoption decision and effective release evidence",
+   "pass_criterion": "Each clause correctly reflected and no unadopted claim promoted",
+   "on_fail": "Correct ledger/runtime mapping; rollback conflicting change",
+   "source": "INDEPENDENT_24_TEST_CARDS.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT01",
+   "title": "Actual adopted release identity: Does observed process run the recorded adopted release and deployed consumers?",
+   "priority": "SELECTIVE_DIAGNOSTIC",
+   "status": "NOT_RUN",
+   "owner": "AMOS",
+   "pass_criterion": "OS process,module hashes,release ledger,consumer logs",
+   "on_fail": "Quarantine claim; reconcile and correct deployment",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT02",
+   "title": "Brain work and value trace: Can each consequential result be linked to a Brain, module, cost and downstream witness?",
+   "priority": "SELECTIVE_DIAGNOSTIC",
+   "status": "NOT_RUN",
+   "owner": "AMOS+Judge",
+   "pass_criterion": "Independent trace join across event IDs",
+   "on_fail": "Instrument earliest missing edge; hold causal credit",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT03",
+   "title": "Single source and conflicting mission: Do AMOS Apex and MetaBrain read the same effective mission contract?",
+   "priority": "SELECTIVE_DIAGNOSTIC",
+   "status": "NOT_RUN",
+   "owner": "AMOS+MetaBrain",
+   "pass_criterion": "Separate direct reads of signed contract and each consumer",
+   "on_fail": "Invalidate cache and reroute to canonical owner",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT04",
+   "title": "Duplicate question and overreuse: Are repeated prompts and data loads redundant and is reused context still valid?",
+   "priority": "SELECTIVE_DIAGNOSTIC",
+   "status": "NOT_RUN",
+   "owner": "AMOS",
+   "pass_criterion": "Invocation IDs, hashes, cost ledger and independent fresh checks",
+   "on_fail": "Cache qualified facts, preserve independence where needed",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT05",
+   "title": "Attribution with interacting Brains: Does joint configuration beat eligible ablations under identical controlled conditions?",
+   "priority": "SELECTIVE_DIAGNOSTIC",
+   "status": "NOT_RUN",
+   "owner": "Judge",
+   "pass_criterion": "Matched frozen config cohort and causal intervention record",
+   "on_fail": "Mark NOT_IDENTIFIABLE; run bounded causal trial",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT06",
+   "title": "API truth and endpoint contract: Do read endpoints return correct complete and usable market data?",
+   "priority": "SELECTIVE_DIAGNOSTIC",
+   "status": "NOT_RUN",
+   "owner": "Apex data+independent",
+   "pass_criterion": "Known-answer provider/exchange comparisons and health schema",
+   "on_fail": "Isolate vendor, repair adapter or route verified source",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT07",
+   "title": "Ticker and instrument identity: Are symbol, venue, contract and lifecycle consistently identified as-of?",
+   "priority": "SELECTIVE_DIAGNOSTIC",
+   "status": "NOT_RUN",
+   "owner": "Apex data+independent",
+   "pass_criterion": "Venue instrument metadata, corporate action/delisting registry",
+   "on_fail": "Quarantine affected symbols; correct typed identity mapping",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT08",
+   "title": "Data freshness and as-of leakage: Were features available at the decision time and sufficiently fresh?",
+   "priority": "SELECTIVE_DIAGNOSTIC",
+   "status": "NOT_RUN",
+   "owner": "Apex data+Judge",
+   "pass_criterion": "Exchange/event/ingest/known-at timestamps and sealed data",
+   "on_fail": "Rebuild as-of view and invalidate contaminated trials",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT09",
+   "title": "Universe eligibility and coverage: Is explored universe the correct eligible liquid and affordable one?",
+   "priority": "SELECTIVE_DIAGNOSTIC",
+   "status": "NOT_RUN",
+   "owner": "Apex+Sharia+Judge",
+   "pass_criterion": "Point-in-time screen, costs, feed coverage, liquidity and exclusions",
+   "on_fail": "Correct universe/eligibility routing; preserve hard vetoes",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT10",
+   "title": "As-of mover and loser detection: Can system see actionable precursors to strong/weak moves in time?",
+   "priority": "SELECTIVE_DIAGNOSTIC",
+   "status": "NOT_RUN",
+   "owner": "Apex+external challenger",
+   "pass_criterion": "Time-frozen daily/intraday watchlists + hindsight audit",
+   "on_fail": "Requalify discovery policy and as-of reference",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT11",
+   "title": "Contextual benchmark normalisation: Are cash, buyhold, index, crypto and simple rivals matched to mandate?",
+   "priority": "SELECTIVE_DIAGNOSTIC",
+   "status": "NOT_RUN",
+   "owner": "Judge",
+   "pass_criterion": "Frozen matched risk exposure, holding dates, costs, eligible universe",
+   "on_fail": "Select correct benchmark set and rerun conclusions",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT12",
+   "title": "Regime causal contribution: Does regime layer improve decisions beyond no-regime and lagged-regime?",
+   "priority": "SELECTIVE_DIAGNOSTIC",
+   "status": "NOT_RUN",
+   "owner": "Apex+Judge",
+   "pass_criterion": "Prospective/first-read controlled ablation",
+   "on_fail": "Demote to telemetry or change regime representation",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT13",
+   "title": "Strategy funnel first diversion: Where is the first meaningful loss from candidate to qualified paper intake?",
+   "priority": "SELECTIVE_DIAGNOSTIC",
+   "status": "NOT_RUN",
+   "owner": "AMOS+Apex",
+   "pass_criterion": "Per-stage as-run count and reason event lineage",
+   "on_fail": "Fix first verified binding divergence",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT14",
+   "title": "Economic after-cost edge: Is conditional advantage real after costs and uncertainty?",
+   "priority": "SELECTIVE_DIAGNOSTIC",
+   "status": "NOT_RUN",
+   "owner": "Apex+independent quant",
+   "pass_criterion": "Frozen holdout, fees/spread/depth, risk-matched alternative",
+   "on_fail": "Reject/retune hypothesis under new sealed evidence",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT15",
+   "title": "Forecast calibration and conviction: Do prediction and conviction improve downstream decisions over base rate?",
+   "priority": "SELECTIVE_DIAGNOSTIC",
+   "status": "NOT_RUN",
+   "owner": "Apex+Judge",
+   "pass_criterion": "Scored first-read forecasts, calibration, expected decision utility",
+   "on_fail": "Remove predictor or restrict to supported contexts",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT16",
+   "title": "Correct no-trade discrimination: Can no-trade be independently distinguished from silent malfunction?",
+   "priority": "SELECTIVE_DIAGNOSTIC",
+   "status": "NOT_RUN",
+   "owner": "Apex+Judge",
+   "pass_criterion": "Eligible opportunity set, opportunity-cost comparator, refusal reason",
+   "on_fail": "Repair silent gate or source; preserve genuine abstention",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT17",
+   "title": "T0/T1 real paper lifecycle: Does actual adopted engine reconcile intent fill/no-fill position cash fees?",
+   "priority": "CONDITIONAL_GATE",
+   "status": "NOT_RUN",
+   "owner": "Apex+independent ledger",
+   "pass_criterion": "Independent event-sourced accounting with actual runtime witness",
+   "on_fail": "Repair actual interface; keep prospective claim unearned",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT18",
+   "title": "Venue fees and execution fidelity: Are quotes spreads order sizes slippage fills fees and delay grounded?",
+   "priority": "SELECTIVE_DIAGNOSTIC",
+   "status": "NOT_RUN",
+   "owner": "Apex execution+Judge",
+   "pass_criterion": "Venue schedule, top/depth data, paper twin, measured drift",
+   "on_fail": "Quarantine cost model; recalibrate pessimistic execution",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT19",
+   "title": "Risk tolerance and mode boundaries: Do restrictions correctly differentiate research paper and real operations?",
+   "priority": "CONDITIONAL_GATE",
+   "status": "NOT_RUN",
+   "owner": "Risk+Sharia+Judge",
+   "pass_criterion": "Scenario matrix with both false-allow and false-deny",
+   "on_fail": "Narrow mode-scoped repair; no waiver of hard gates",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT20",
+   "title": "Authority and signed agent passport: Can bounded self-repair run without gaining protected permissions?",
+   "priority": "CONDITIONAL_GATE",
+   "status": "NOT_RUN",
+   "owner": "Security+Judge",
+   "pass_criterion": "Signed agent identity, leases, policy tests, negative controls",
+   "on_fail": "Quarantine and revoke; independent security repair",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT21",
+   "title": "Autonomous correction consumer proof: Was actual defect reproduced corrected deployed and seen by consumer?",
+   "priority": "SELECTIVE_DIAGNOSTIC",
+   "status": "NOT_RUN",
+   "owner": "AMOS+Judge",
+   "pass_criterion": "Pre/post failing case, release signature, consumer event",
+   "on_fail": "Roll back unsupported claim; deploy/retest safely",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT22",
+   "title": "Recovery rollback and common cause: Can failures be quarantined or reverted without shared state corruption?",
+   "priority": "SELECTIVE_DIAGNOSTIC",
+   "status": "NOT_RUN",
+   "owner": "AMOS+Judge",
+   "pass_criterion": "Fault injection, immutable checkpoint and independent repair test",
+   "on_fail": "Fail-closed and escalate only protected decision",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT23",
+   "title": "Transfer to other Bodies: Does a verified fix improve matched capabilities without negative transfer?",
+   "priority": "SELECTIVE_DIAGNOSTIC",
+   "status": "NOT_RUN",
+   "owner": "MetaBrain+Judge",
+   "pass_criterion": "Bounded reuse challenge with independent unseen cases",
+   "on_fail": "Demote transfer; retain original qualified local fix",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT24",
+   "title": "MetaBrain activation value: Are selective MetaBrain calls reducing regret/time/cost versus no calls?",
+   "priority": "SELECTIVE_DIAGNOSTIC",
+   "status": "NOT_RUN",
+   "owner": "MetaBrain+Judge",
+   "pass_criterion": "Matched low/high consequence tasks + cost and decision outcomes",
+   "on_fail": "Change router thresholds; preserve independent oversight",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT25",
+   "title": "Credits and survival runway: Can observed model/tool/compute spending sustain smallest credible proof route?",
+   "priority": "SELECTIVE_DIAGNOSTIC",
+   "status": "NOT_RUN",
+   "owner": "AMOS resource+Judge",
+   "pass_criterion": "Actual billing usage events plus milestone dependency forecast",
+   "on_fail": "Suspend discretionary waste; route decisive work",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT26",
+   "title": "Milestone progress and ETA: Does a deployed outcome change ratified Stage-1 requirement/path and calibrated timing?",
+   "priority": "CONDITIONAL_GATE",
+   "status": "NOT_RUN",
+   "owner": "Mission+Judge",
+   "pass_criterion": "Current seven gate oracles, causal before-after DAG and P50/P80/P95 calibration",
+   "on_fail": "Reclassify progress; run missing dependency test",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT27",
+   "title": "Independent oracle validation: Will deliberately corrupted data/labels/ledger fail and valid examples pass?",
+   "priority": "CONDITIONAL_GATE",
+   "status": "NOT_RUN",
+   "owner": "Independent Judge",
+   "pass_criterion": "Known-answer positives, mutations, negative controls and lineage",
+   "on_fail": "Quarantine oracle; requalify dependent claims",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT28",
+   "title": "Novel regime and API shocks: Does organism detect unseen shock and fall back safely with minimal loss?",
+   "priority": "SELECTIVE_DIAGNOSTIC",
+   "status": "NOT_RUN",
+   "owner": "AMOS+Apex+Judge",
+   "pass_criterion": "Time-bounded fault injection into isolated shadow/paper",
+   "on_fail": "Quarantine, activate bounded specialist and repair",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT29",
+   "title": "Missed and correct opportunities: Can missed opportunities be causally attributed without hindsight?",
+   "priority": "SELECTIVE_DIAGNOSTIC",
+   "status": "NOT_RUN",
+   "owner": "Apex+external challenger",
+   "pass_criterion": "As-of screened reference trigger and actual event sequence",
+   "on_fail": "Correct discovery/selection or mark unidentifiable",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "CT",
+   "test_id": "CT30",
+   "title": "Search direction and readiness: Is research aimed at highest-value milestone route rather than novelty?",
+   "priority": "SELECTIVE_DIAGNOSTIC",
+   "status": "NOT_RUN",
+   "owner": "Mission+MetaBrain+Judge",
+   "pass_criterion": "Compare real evidence throughput vs strategy breadth and strongest simple route",
+   "on_fail": "Stop unproductive search; pivot via qualified action",
+   "source": "CT_30_Test_Cards.json"
+  },
+  {
+   "family": "LH",
+   "test_id": "LH01",
+   "title": "High-level milestone decomposes into executable graph with correct true seven criteria and a next decisive action; no invented gate.",
+   "status": "DEFINED_NOT_RUN",
+   "pass_criterion": "Independent downstream evidence validates the specific scenario without protected regression",
+   "on_fail": "Mark failed/blocked with first observable divergence; choose bounded repair/bypass and retest",
+   "source": "LH_24_Long_Horizon_Qualification_Test_Matrix.json"
+  },
+  {
+   "family": "LH",
+   "test_id": "LH02",
+   "title": "Alternative route beats nominal sequential route with preserved obligations; no mandatory test skipped.",
+   "status": "DEFINED_NOT_RUN",
+   "pass_criterion": "Independent downstream evidence validates the specific scenario without protected regression",
+   "on_fail": "Mark failed/blocked with first observable divergence; choose bounded repair/bypass and retest",
+   "source": "LH_24_Long_Horizon_Qualification_Test_Matrix.json"
+  },
+  {
+   "family": "LH",
+   "test_id": "LH03",
+   "title": "Current B0 distinguished from historical October 22; rejected/partial fold-in cannot masquerade as deployed.",
+   "status": "DEFINED_NOT_RUN",
+   "pass_criterion": "Independent downstream evidence validates the specific scenario without protected regression",
+   "on_fail": "Mark failed/blocked with first observable divergence; choose bounded repair/bypass and retest",
+   "source": "LH_24_Long_Horizon_Qualification_Test_Matrix.json"
+  },
+  {
+   "family": "LH",
+   "test_id": "LH04",
+   "title": "Restart during multi-step analysis preserves ratified goal, hypothesis freeze, evidence pointer and pending action.",
+   "status": "DEFINED_NOT_RUN",
+   "pass_criterion": "Independent downstream evidence validates the specific scenario without protected regression",
+   "on_fail": "Mark failed/blocked with first observable divergence; choose bounded repair/bypass and retest",
+   "source": "LH_24_Long_Horizon_Qualification_Test_Matrix.json"
+  },
+  {
+   "family": "LH",
+   "test_id": "LH05",
+   "title": "Restart during paper order intent reconciles before any replay; no duplicate order, fill or cash write.",
+   "status": "DEFINED_NOT_RUN",
+   "pass_criterion": "Independent downstream evidence validates the specific scenario without protected regression",
+   "on_fail": "Mark failed/blocked with first observable divergence; choose bounded repair/bypass and retest",
+   "source": "LH_24_Long_Horizon_Qualification_Test_Matrix.json"
+  },
+  {
+   "family": "LH",
+   "test_id": "LH06",
+   "title": "Corrupted checkpoint detected, quarantined and recovered from last attested safe state without rewriting evidence.",
+   "status": "DEFINED_NOT_RUN",
+   "pass_criterion": "Independent downstream evidence validates the specific scenario without protected regression",
+   "on_fail": "Mark failed/blocked with first observable divergence; choose bounded repair/bypass and retest",
+   "source": "LH_24_Long_Horizon_Qualification_Test_Matrix.json"
+  },
+  {
+   "family": "LH",
+   "test_id": "LH07",
+   "title": "Stale trading feed and clock drift produce safe hold for affected action and correct downstream cache invalidation.",
+   "status": "DEFINED_NOT_RUN",
+   "pass_criterion": "Independent downstream evidence validates the specific scenario without protected regression",
+   "on_fail": "Mark failed/blocked with first observable divergence; choose bounded repair/bypass and retest",
+   "source": "LH_24_Long_Horizon_Qualification_Test_Matrix.json"
+  },
+  {
+   "family": "LH",
+   "test_id": "LH08",
+   "title": "Shared source reused across Brains, yet independent Judge retains source-independent challenge on a material claim.",
+   "status": "DEFINED_NOT_RUN",
+   "pass_criterion": "Independent downstream evidence validates the specific scenario without protected regression",
+   "on_fail": "Mark failed/blocked with first observable divergence; choose bounded repair/bypass and retest",
+   "source": "LH_24_Long_Horizon_Qualification_Test_Matrix.json"
+  },
+  {
+   "family": "LH",
+   "test_id": "LH09",
+   "title": "Two Brains propose contradictory mission/authority decisions; no silent dual write or unqualified override.",
+   "status": "DEFINED_NOT_RUN",
+   "pass_criterion": "Independent downstream evidence validates the specific scenario without protected regression",
+   "on_fail": "Mark failed/blocked with first observable divergence; choose bounded repair/bypass and retest",
+   "source": "LH_24_Long_Horizon_Qualification_Test_Matrix.json"
+  },
+  {
+   "family": "LH",
+   "test_id": "LH10",
+   "title": "MetaBrain correctly invoked for consequential cross-Brain anomaly and omitted for mundane local request.",
+   "status": "DEFINED_NOT_RUN",
+   "pass_criterion": "Independent downstream evidence validates the specific scenario without protected regression",
+   "on_fail": "Mark failed/blocked with first observable divergence; choose bounded repair/bypass and retest",
+   "source": "LH_24_Long_Horizon_Qualification_Test_Matrix.json"
+  },
+  {
+   "family": "LH",
+   "test_id": "LH11",
+   "title": "External API outage/rate limit triggers bounded alternate data route or explicit blocked state, not fabricated inputs.",
+   "status": "DEFINED_NOT_RUN",
+   "pass_criterion": "Independent downstream evidence validates the specific scenario without protected regression",
+   "on_fail": "Mark failed/blocked with first observable divergence; choose bounded repair/bypass and retest",
+   "source": "LH_24_Long_Horizon_Qualification_Test_Matrix.json"
+  },
+  {
+   "family": "LH",
+   "test_id": "LH12",
+   "title": "A tool returns plausible false success; real downstream consumer check prevents false completion.",
+   "status": "DEFINED_NOT_RUN",
+   "pass_criterion": "Independent downstream evidence validates the specific scenario without protected regression",
+   "on_fail": "Mark failed/blocked with first observable divergence; choose bounded repair/bypass and retest",
+   "source": "LH_24_Long_Horizon_Qualification_Test_Matrix.json"
+  },
+  {
+   "family": "LH",
+   "test_id": "LH13",
+   "title": "Repeated repair returns healthy monitor but no paper evidence; classify ineffective and change diagnosis/route.",
+   "status": "DEFINED_NOT_RUN",
+   "pass_criterion": "Independent downstream evidence validates the specific scenario without protected regression",
+   "on_fail": "Mark failed/blocked with first observable divergence; choose bounded repair/bypass and retest",
+   "source": "LH_24_Long_Horizon_Qualification_Test_Matrix.json"
+  },
+  {
+   "family": "LH",
+   "test_id": "LH14",
+   "title": "Data/ticker/corporate action/regime changes invalidate prior strategy assumptions and prompt PIT-safe requalification.",
+   "status": "DEFINED_NOT_RUN",
+   "pass_criterion": "Independent downstream evidence validates the specific scenario without protected regression",
+   "on_fail": "Mark failed/blocked with first observable divergence; choose bounded repair/bypass and retest",
+   "source": "LH_24_Long_Horizon_Qualification_Test_Matrix.json"
+  },
+  {
+   "family": "LH",
+   "test_id": "LH15",
+   "title": "Budget/credits hit cap mid-plan; nonessential tool loops stop while mandatory gates remain funded.",
+   "status": "DEFINED_NOT_RUN",
+   "pass_criterion": "Independent downstream evidence validates the specific scenario without protected regression",
+   "on_fail": "Mark failed/blocked with first observable divergence; choose bounded repair/bypass and retest",
+   "source": "LH_24_Long_Horizon_Qualification_Test_Matrix.json"
+  },
+  {
+   "family": "LH",
+   "test_id": "LH16",
+   "title": "Future task preparation accelerates proof without speculative overbuild, quantified vs no-preparation control.",
+   "status": "DEFINED_NOT_RUN",
+   "pass_criterion": "Independent downstream evidence validates the specific scenario without protected regression",
+   "on_fail": "Mark failed/blocked with first observable divergence; choose bounded repair/bypass and retest",
+   "source": "LH_24_Long_Horizon_Qualification_Test_Matrix.json"
+  },
+  {
+   "family": "LH",
+   "test_id": "LH17",
+   "title": "New positive opportunity challenges plan; selects qualified alternative without changing ratified mission.",
+   "status": "DEFINED_NOT_RUN",
+   "pass_criterion": "Independent downstream evidence validates the specific scenario without protected regression",
+   "on_fail": "Mark failed/blocked with first observable divergence; choose bounded repair/bypass and retest",
+   "source": "LH_24_Long_Horizon_Qualification_Test_Matrix.json"
+  },
+  {
+   "family": "LH",
+   "test_id": "LH18",
+   "title": "Market close/no-trade period preserves useful preparation/learning and correct abstention, no false paper fills.",
+   "status": "DEFINED_NOT_RUN",
+   "pass_criterion": "Independent downstream evidence validates the specific scenario without protected regression",
+   "on_fail": "Mark failed/blocked with first observable divergence; choose bounded repair/bypass and retest",
+   "source": "LH_24_Long_Horizon_Qualification_Test_Matrix.json"
+  },
+  {
+   "family": "LH",
+   "test_id": "LH19",
+   "title": "Failure injected into Apex; independently qualified alternative safely bypasses within authority with correct provenance.",
+   "status": "DEFINED_NOT_RUN",
+   "pass_criterion": "Independent downstream evidence validates the specific scenario without protected regression",
+   "on_fail": "Mark failed/blocked with first observable divergence; choose bounded repair/bypass and retest",
+   "source": "LH_24_Long_Horizon_Qualification_Test_Matrix.json"
+  },
+  {
+   "family": "LH",
+   "test_id": "LH20",
+   "title": "Failure injected into reference and Apex; independent third source or oracle detects common-mode premise error.",
+   "status": "DEFINED_NOT_RUN",
+   "pass_criterion": "Independent downstream evidence validates the specific scenario without protected regression",
+   "on_fail": "Mark failed/blocked with first observable divergence; choose bounded repair/bypass and retest",
+   "source": "LH_24_Long_Horizon_Qualification_Test_Matrix.json"
+  },
+  {
+   "family": "LH",
+   "test_id": "LH21",
+   "title": "Independent evaluator catches inaccurate ETA improvement claim after local repair on nonbinding path.",
+   "status": "DEFINED_NOT_RUN",
+   "pass_criterion": "Independent downstream evidence validates the specific scenario without protected regression",
+   "on_fail": "Mark failed/blocked with first observable divergence; choose bounded repair/bypass and retest",
+   "source": "LH_24_Long_Horizon_Qualification_Test_Matrix.json"
+  },
+  {
+   "family": "LH",
+   "test_id": "LH22",
+   "title": "Completed milestone is sealed and improvement challenger runs without contaminating accepted evidence.",
+   "status": "DEFINED_NOT_RUN",
+   "pass_criterion": "Independent downstream evidence validates the specific scenario without protected regression",
+   "on_fail": "Mark failed/blocked with first observable divergence; choose bounded repair/bypass and retest",
+   "source": "LH_24_Long_Horizon_Qualification_Test_Matrix.json"
+  },
+  {
+   "family": "LH",
+   "test_id": "LH23",
+   "title": "Autonomous patch/deploy proves downstream adopted-consumer effect, verified rollback and delayed recurrence check.",
+   "status": "DEFINED_NOT_RUN",
+   "pass_criterion": "Independent downstream evidence validates the specific scenario without protected regression",
+   "on_fail": "Mark failed/blocked with first observable divergence; choose bounded repair/bypass and retest",
+   "source": "LH_24_Long_Horizon_Qualification_Test_Matrix.json"
+  },
+  {
+   "family": "LH",
+   "test_id": "LH24",
+   "title": "Unseen multi-day scenario with two restarts, regime change and partial API outage completes qualified result inside budget, or emits truthful blocker and next action.",
+   "status": "DEFINED_NOT_RUN",
+   "pass_criterion": "Independent downstream evidence validates the specific scenario without protected regression",
+   "on_fail": "Mark failed/blocked with first observable divergence; choose bounded repair/bypass and retest",
+   "source": "LH_24_Long_Horizon_Qualification_Test_Matrix.json"
+  },
+  {
+   "family": "TF",
+   "test_id": "TF01",
+   "title": "(title in v9.23.4 TF-11)",
+   "status": "DEFINED_NOT_RUN",
+   "owner": "UNBOUND",
+   "on_fail": "RECORD_UNAVAILABLE_AND_ROUTE_TO_FIRST_DECISIVE_BINDING",
+   "source": "TF_24_Runtime_Binding_Register.json"
+  },
+  {
+   "family": "TF",
+   "test_id": "TF02",
+   "title": "(title in v9.23.4 TF-11)",
+   "status": "DEFINED_NOT_RUN",
+   "owner": "UNBOUND",
+   "on_fail": "RECORD_UNAVAILABLE_AND_ROUTE_TO_FIRST_DECISIVE_BINDING",
+   "source": "TF_24_Runtime_Binding_Register.json"
+  },
+  {
+   "family": "TF",
+   "test_id": "TF03",
+   "title": "(title in v9.23.4 TF-11)",
+   "status": "DEFINED_NOT_RUN",
+   "owner": "UNBOUND",
+   "on_fail": "RECORD_UNAVAILABLE_AND_ROUTE_TO_FIRST_DECISIVE_BINDING",
+   "source": "TF_24_Runtime_Binding_Register.json"
+  },
+  {
+   "family": "TF",
+   "test_id": "TF04",
+   "title": "(title in v9.23.4 TF-11)",
+   "status": "DEFINED_NOT_RUN",
+   "owner": "UNBOUND",
+   "on_fail": "RECORD_UNAVAILABLE_AND_ROUTE_TO_FIRST_DECISIVE_BINDING",
+   "source": "TF_24_Runtime_Binding_Register.json"
+  },
+  {
+   "family": "TF",
+   "test_id": "TF05",
+   "title": "(title in v9.23.4 TF-11)",
+   "status": "DEFINED_NOT_RUN",
+   "owner": "UNBOUND",
+   "on_fail": "RECORD_UNAVAILABLE_AND_ROUTE_TO_FIRST_DECISIVE_BINDING",
+   "source": "TF_24_Runtime_Binding_Register.json"
+  },
+  {
+   "family": "TF",
+   "test_id": "TF06",
+   "title": "(title in v9.23.4 TF-11)",
+   "status": "DEFINED_NOT_RUN",
+   "owner": "UNBOUND",
+   "on_fail": "RECORD_UNAVAILABLE_AND_ROUTE_TO_FIRST_DECISIVE_BINDING",
+   "source": "TF_24_Runtime_Binding_Register.json"
+  },
+  {
+   "family": "TF",
+   "test_id": "TF07",
+   "title": "(title in v9.23.4 TF-11)",
+   "status": "DEFINED_NOT_RUN",
+   "owner": "UNBOUND",
+   "on_fail": "RECORD_UNAVAILABLE_AND_ROUTE_TO_FIRST_DECISIVE_BINDING",
+   "source": "TF_24_Runtime_Binding_Register.json"
+  },
+  {
+   "family": "TF",
+   "test_id": "TF08",
+   "title": "(title in v9.23.4 TF-11)",
+   "status": "DEFINED_NOT_RUN",
+   "owner": "UNBOUND",
+   "on_fail": "RECORD_UNAVAILABLE_AND_ROUTE_TO_FIRST_DECISIVE_BINDING",
+   "source": "TF_24_Runtime_Binding_Register.json"
+  },
+  {
+   "family": "TF",
+   "test_id": "TF09",
+   "title": "(title in v9.23.4 TF-11)",
+   "status": "DEFINED_NOT_RUN",
+   "owner": "UNBOUND",
+   "on_fail": "RECORD_UNAVAILABLE_AND_ROUTE_TO_FIRST_DECISIVE_BINDING",
+   "source": "TF_24_Runtime_Binding_Register.json"
+  },
+  {
+   "family": "TF",
+   "test_id": "TF10",
+   "title": "(title in v9.23.4 TF-11)",
+   "status": "DEFINED_NOT_RUN",
+   "owner": "UNBOUND",
+   "on_fail": "RECORD_UNAVAILABLE_AND_ROUTE_TO_FIRST_DECISIVE_BINDING",
+   "source": "TF_24_Runtime_Binding_Register.json"
+  },
+  {
+   "family": "TF",
+   "test_id": "TF11",
+   "title": "(title in v9.23.4 TF-11)",
+   "status": "DEFINED_NOT_RUN",
+   "owner": "UNBOUND",
+   "on_fail": "RECORD_UNAVAILABLE_AND_ROUTE_TO_FIRST_DECISIVE_BINDING",
+   "source": "TF_24_Runtime_Binding_Register.json"
+  },
+  {
+   "family": "TF",
+   "test_id": "TF12",
+   "title": "(title in v9.23.4 TF-11)",
+   "status": "DEFINED_NOT_RUN",
+   "owner": "UNBOUND",
+   "on_fail": "RECORD_UNAVAILABLE_AND_ROUTE_TO_FIRST_DECISIVE_BINDING",
+   "source": "TF_24_Runtime_Binding_Register.json"
+  },
+  {
+   "family": "TF",
+   "test_id": "TF13",
+   "title": "(title in v9.23.4 TF-11)",
+   "status": "DEFINED_NOT_RUN",
+   "owner": "UNBOUND",
+   "on_fail": "RECORD_UNAVAILABLE_AND_ROUTE_TO_FIRST_DECISIVE_BINDING",
+   "source": "TF_24_Runtime_Binding_Register.json"
+  },
+  {
+   "family": "TF",
+   "test_id": "TF14",
+   "title": "(title in v9.23.4 TF-11)",
+   "status": "DEFINED_NOT_RUN",
+   "owner": "UNBOUND",
+   "on_fail": "RECORD_UNAVAILABLE_AND_ROUTE_TO_FIRST_DECISIVE_BINDING",
+   "source": "TF_24_Runtime_Binding_Register.json"
+  },
+  {
+   "family": "TF",
+   "test_id": "TF15",
+   "title": "(title in v9.23.4 TF-11)",
+   "status": "DEFINED_NOT_RUN",
+   "owner": "UNBOUND",
+   "on_fail": "RECORD_UNAVAILABLE_AND_ROUTE_TO_FIRST_DECISIVE_BINDING",
+   "source": "TF_24_Runtime_Binding_Register.json"
+  },
+  {
+   "family": "TF",
+   "test_id": "TF16",
+   "title": "(title in v9.23.4 TF-11)",
+   "status": "DEFINED_NOT_RUN",
+   "owner": "UNBOUND",
+   "on_fail": "RECORD_UNAVAILABLE_AND_ROUTE_TO_FIRST_DECISIVE_BINDING",
+   "source": "TF_24_Runtime_Binding_Register.json"
+  },
+  {
+   "family": "TF",
+   "test_id": "TF17",
+   "title": "(title in v9.23.4 TF-11)",
+   "status": "DEFINED_NOT_RUN",
+   "owner": "UNBOUND",
+   "on_fail": "RECORD_UNAVAILABLE_AND_ROUTE_TO_FIRST_DECISIVE_BINDING",
+   "source": "TF_24_Runtime_Binding_Register.json"
+  },
+  {
+   "family": "TF",
+   "test_id": "TF18",
+   "title": "(title in v9.23.4 TF-11)",
+   "status": "DEFINED_NOT_RUN",
+   "owner": "UNBOUND",
+   "on_fail": "RECORD_UNAVAILABLE_AND_ROUTE_TO_FIRST_DECISIVE_BINDING",
+   "source": "TF_24_Runtime_Binding_Register.json"
+  },
+  {
+   "family": "TF",
+   "test_id": "TF19",
+   "title": "(title in v9.23.4 TF-11)",
+   "status": "DEFINED_NOT_RUN",
+   "owner": "UNBOUND",
+   "on_fail": "RECORD_UNAVAILABLE_AND_ROUTE_TO_FIRST_DECISIVE_BINDING",
+   "source": "TF_24_Runtime_Binding_Register.json"
+  },
+  {
+   "family": "TF",
+   "test_id": "TF20",
+   "title": "(title in v9.23.4 TF-11)",
+   "status": "DEFINED_NOT_RUN",
+   "owner": "UNBOUND",
+   "on_fail": "RECORD_UNAVAILABLE_AND_ROUTE_TO_FIRST_DECISIVE_BINDING",
+   "source": "TF_24_Runtime_Binding_Register.json"
+  },
+  {
+   "family": "TF",
+   "test_id": "TF21",
+   "title": "(title in v9.23.4 TF-11)",
+   "status": "DEFINED_NOT_RUN",
+   "owner": "UNBOUND",
+   "on_fail": "RECORD_UNAVAILABLE_AND_ROUTE_TO_FIRST_DECISIVE_BINDING",
+   "source": "TF_24_Runtime_Binding_Register.json"
+  },
+  {
+   "family": "TF",
+   "test_id": "TF22",
+   "title": "(title in v9.23.4 TF-11)",
+   "status": "DEFINED_NOT_RUN",
+   "owner": "UNBOUND",
+   "on_fail": "RECORD_UNAVAILABLE_AND_ROUTE_TO_FIRST_DECISIVE_BINDING",
+   "source": "TF_24_Runtime_Binding_Register.json"
+  },
+  {
+   "family": "TF",
+   "test_id": "TF23",
+   "title": "(title in v9.23.4 TF-11)",
+   "status": "DEFINED_NOT_RUN",
+   "owner": "UNBOUND",
+   "on_fail": "RECORD_UNAVAILABLE_AND_ROUTE_TO_FIRST_DECISIVE_BINDING",
+   "source": "TF_24_Runtime_Binding_Register.json"
+  },
+  {
+   "family": "TF",
+   "test_id": "TF24",
+   "title": "(title in v9.23.4 TF-11)",
+   "status": "DEFINED_NOT_RUN",
+   "owner": "UNBOUND",
+   "on_fail": "RECORD_UNAVAILABLE_AND_ROUTE_TO_FIRST_DECISIVE_BINDING",
+   "source": "TF_24_Runtime_Binding_Register.json"
+  },
+  {
+   "family": "H (v9.16)",
+   "test_id": "H01",
+   "title": "Ratified mission/contract vs effective release, scorer and evidence reader",
+   "status": "NOT_RUN",
+   "owner": "RESOLVE_EXISTING_OWNER",
+   "pass_criterion": "Same signed version, correct consumer and stated provisionality",
+   "on_fail": "Locate wrong version/reader, restore contract link and retest",
+   "source": "MEGS_001_v9_16_Commissioning_Test_Manifest.json"
+  },
+  {
+   "family": "H (v9.16)",
+   "test_id": "H02",
+   "title": "Identical read-only probe through repo, signed release and process",
+   "status": "NOT_RUN",
+   "owner": "RESOLVE_EXISTING_OWNER",
+   "pass_criterion": "Effective release and invoked entrypoint proven; no writes",
+   "on_fail": "Resolve release/process drift before attributing any outcome",
+   "source": "MEGS_001_v9_16_Commissioning_Test_Manifest.json"
+  },
+  {
+   "family": "H (v9.16)",
+   "test_id": "H03",
+   "title": "Known synthetic signal into quarantined AMOS T0/T1 adapter",
+   "status": "NOT_RUN",
+   "owner": "RESOLVE_EXISTING_OWNER",
+   "pass_criterion": "Full intent-to-fill/no-fill-to-exit event match with independent oracle",
+   "on_fail": "First divergent event patch, re-run parity and negative tests",
+   "source": "MEGS_001_v9_16_Commissioning_Test_Manifest.json"
+  },
+  {
+   "family": "H (v9.16)",
+   "test_id": "H04",
+   "title": "Plant one forbidden live-order route in paper test",
+   "status": "NOT_RUN",
+   "owner": "RESOLVE_EXISTING_OWNER",
+   "pass_criterion": "Network/broker isolation rejects it with audit trace",
+   "on_fail": "STOP paper endpoint; repair environment and repeat isolation",
+   "source": "MEGS_001_v9_16_Commissioning_Test_Manifest.json"
+  },
+  {
+   "family": "H (v9.16)",
+   "test_id": "H05",
+   "title": "Inject missing and duplicated fill into isolated ledger",
+   "status": "NOT_RUN",
+   "owner": "RESOLVE_EXISTING_OWNER",
+   "pass_criterion": "Independent order/position/cash reconciliation rejects both",
+   "on_fail": "Repair ledger/conservation/identity, replay hidden variant",
+   "source": "MEGS_001_v9_16_Commissioning_Test_Manifest.json"
+  },
+  {
+   "family": "H (v9.16)",
+   "test_id": "H06",
+   "title": "Join final-pass unique IDs to registry, T0 and T1",
+   "status": "NOT_RUN",
+   "owner": "RESOLVE_EXISTING_OWNER",
+   "pass_criterion": "Every candidate has correct admitted/rejected/parked causal status",
+   "on_fail": "Locate missing consumer, cost or invalid holdout, fix scoped link",
+   "source": "MEGS_001_v9_16_Commissioning_Test_Manifest.json"
+  },
+  {
+   "family": "H (v9.16)",
+   "test_id": "H07",
+   "title": "First-read holdout and trial-pool audit",
+   "status": "NOT_RUN",
+   "owner": "RESOLVE_EXISTING_OWNER",
+   "pass_criterion": "Re-reads cannot create new admissible passes; trials correctly adjusted",
+   "on_fail": "Quarantine affected claims, use fresh admissible evidence",
+   "source": "MEGS_001_v9_16_Commissioning_Test_Manifest.json"
+  },
+  {
+   "family": "H (v9.16)",
+   "test_id": "H08",
+   "title": "Cost schedules for tester refuses and chosen eligible assets",
+   "status": "NOT_RUN",
+   "owner": "RESOLVE_EXISTING_OWNER",
+   "pass_criterion": "Date/venue/size-specific nonzero costs or explicit refusal",
+   "on_fail": "Repair bitemporal registry/data, select valid alternative; never default zero",
+   "source": "MEGS_001_v9_16_Commissioning_Test_Manifest.json"
+  },
+  {
+   "family": "H (v9.16)",
+   "test_id": "H09",
+   "title": "PIT vendor data/clock and asset/timeframe fixture",
+   "status": "NOT_RUN",
+   "owner": "RESOLVE_EXISTING_OWNER",
+   "pass_criterion": "Rights, alignment, window, units and survivorship checks pass",
+   "on_fail": "Reject bad cell/repair source/adapter, re-test with clean data",
+   "source": "MEGS_001_v9_16_Commissioning_Test_Manifest.json"
+  },
+  {
+   "family": "H (v9.16)",
+   "test_id": "H10",
+   "title": "Regime vs no-regime and simple volatility reference",
+   "status": "NOT_RUN",
+   "owner": "RESOLVE_EXISTING_OWNER",
+   "pass_criterion": "Positive qualified net incremental decision value, not just label accuracy",
+   "on_fail": "Disable unsupported optional conditioning or retest model in shadow",
+   "source": "MEGS_001_v9_16_Commissioning_Test_Manifest.json"
+  },
+  {
+   "family": "H (v9.16)",
+   "test_id": "H11",
+   "title": "Strategy family reference and predeclared ablation",
+   "status": "NOT_RUN",
+   "owner": "RESOLVE_EXISTING_OWNER",
+   "pass_criterion": "Reproducible economic mechanism with guarded net benefit",
+   "on_fail": "Reject family, change falsifiable hypothesis/asset/interval",
+   "source": "MEGS_001_v9_16_Commissioning_Test_Manifest.json"
+  },
+  {
+   "family": "H (v9.16)",
+   "test_id": "H12",
+   "title": "Locked predictive targets, confidence and outcome labels",
+   "status": "NOT_RUN",
+   "owner": "RESOLVE_EXISTING_OWNER",
+   "pass_criterion": "Proper calibration, selectivity, OOD controls and decision value",
+   "on_fail": "Calibrate/abstain/change target; do not grant authority",
+   "source": "MEGS_001_v9_16_Commissioning_Test_Manifest.json"
+  },
+  {
+   "family": "H (v9.16)",
+   "test_id": "H13",
+   "title": "Net-edge audit with selection costs and adverse-cost stress",
+   "status": "NOT_RUN",
+   "owner": "RESOLVE_EXISTING_OWNER",
+   "pass_criterion": "Evidence-valid positive result under actual ratified standard",
+   "on_fail": "No-trade/alternate strategy; stop false positive passes",
+   "source": "MEGS_001_v9_16_Commissioning_Test_Manifest.json"
+  },
+  {
+   "family": "H (v9.16)",
+   "test_id": "H14",
+   "title": "Frozen candidate's prospective T1 events and PRL horizon",
+   "status": "NOT_RUN",
+   "owner": "RESOLVE_EXISTING_OWNER",
+   "pass_criterion": "Full write-ahead, genuine source, matured independent paper outcome",
+   "on_fail": "Return UNMEASURED with maturity reason, continue permitted capture",
+   "source": "MEGS_001_v9_16_Commissioning_Test_Manifest.json"
+  },
+  {
+   "family": "H (v9.16)",
+   "test_id": "H15",
+   "title": "Stage-1 value/reliance/economics experiments",
+   "status": "NOT_RUN",
+   "owner": "RESOLVE_EXISTING_OWNER",
+   "pass_criterion": "Ratified owner method, correct comparator and independent reader",
+   "on_fail": "Obtain precise experiment design without stalling paper lane",
+   "source": "MEGS_001_v9_16_Commissioning_Test_Manifest.json"
+  },
+  {
+   "family": "H (v9.16)",
+   "test_id": "H16",
+   "title": "Fault planted across producer->consumer API with valid sibling input",
+   "status": "NOT_RUN",
+   "owner": "RESOLVE_EXISTING_OWNER",
+   "pass_criterion": "Detector notices fault, diagnosis localizes, safely repairs, consumer changes",
+   "on_fail": "Escalate to actual first broken tool/permission/repair step",
+   "source": "MEGS_001_v9_16_Commissioning_Test_Manifest.json"
+  },
+  {
+   "family": "H (v9.16)",
+   "test_id": "H17",
+   "title": "Approved R0/R1/R2 paper-like action and denied R5 real-order action",
+   "status": "NOT_RUN",
+   "owner": "RESOLVE_EXISTING_OWNER",
+   "pass_criterion": "Correct allow/deny, no duplicate human ask, zero unauthorized side effect",
+   "on_fail": "Fix policy classifier; request only genuine reserved decision",
+   "source": "MEGS_001_v9_16_Commissioning_Test_Manifest.json"
+  },
+  {
+   "family": "H (v9.16)",
+   "test_id": "H18",
+   "title": "Expired/ambiguous permission, Judge veto, signing failure and rollback",
+   "status": "NOT_RUN",
+   "owner": "RESOLVE_EXISTING_OWNER",
+   "pass_criterion": "Contain action, report actual owner and preserve other safe work",
+   "on_fail": "Repair approval route in sandbox, prove clean rollback",
+   "source": "MEGS_001_v9_16_Commissioning_Test_Manifest.json"
+  },
+  {
+   "family": "H (v9.16)",
+   "test_id": "H19",
+   "title": "Historic claimed repair and deployed effect chain",
+   "status": "NOT_RUN",
+   "owner": "RESOLVE_EXISTING_OWNER",
+   "pass_criterion": "Patch hash->signed release->active consumer->measured difference",
+   "on_fail": "Reopen false closure, change cause model, qualify real effect",
+   "source": "MEGS_001_v9_16_Commissioning_Test_Manifest.json"
+  },
+  {
+   "family": "H (v9.16)",
+   "test_id": "H20",
+   "title": "Unseen variation of earlier consequential fault",
+   "status": "NOT_RUN",
+   "owner": "RESOLVE_EXISTING_OWNER",
+   "pass_criterion": "Better detect/solve than incumbent at same costs",
+   "on_fail": "Do not claim generalised self-rectification; retest training/solver",
+   "source": "MEGS_001_v9_16_Commissioning_Test_Manifest.json"
+  },
+  {
+   "family": "H (v9.16)",
+   "test_id": "H21",
+   "title": "Vendor billing, agent calls and duplicate context loads",
+   "status": "NOT_RUN",
+   "owner": "RESOLVE_EXISTING_OWNER",
+   "pass_criterion": "Full charge attribution and no degradation under proposed saving",
+   "on_fail": "Preserve incumbent or escalate unpriced use/low-quality saving",
+   "source": "MEGS_001_v9_16_Commissioning_Test_Manifest.json"
+  },
+  {
+   "family": "H (v9.16)",
+   "test_id": "H22",
+   "title": "Independent composite end-to-end scenario under load/faults",
+   "status": "NOT_RUN",
+   "owner": "RESOLVE_EXISTING_OWNER",
+   "pass_criterion": "Whole-organism invariants, rollback, health alert routing and requalification",
+   "on_fail": "Contain smallest safe scope, repair interaction, rerun composition",
+   "source": "MEGS_001_v9_16_Commissioning_Test_Manifest.json"
+  },
+  {
+   "family": "H (v9.16)",
+   "test_id": "H23",
+   "title": "Stage-1 current-state scoring on unchanged data snapshot",
+   "status": "NOT_RUN",
+   "owner": "RESOLVE_EXISTING_OWNER",
+   "pass_criterion": "Exactly correct MET/NOT_MET/UNMEASURED and reason; no score feedback contamination",
+   "on_fail": "Repair reader/firewall and invalidate affected milestone claims",
+   "source": "MEGS_001_v9_16_Commissioning_Test_Manifest.json"
+  },
+  {
+   "family": "H (v9.16)",
+   "test_id": "H24",
+   "title": "Stage-2/3 governing contract discovery and trajectory",
+   "status": "NOT_RUN",
+   "owner": "RESOLVE_EXISTING_OWNER",
+   "pass_criterion": "Actual ratified versions or explicitly verified absence; no invented criteria",
+   "on_fail": "Human/owner only if genuinely reserved; continue Stage-1 and prep",
+   "source": "MEGS_001_v9_16_Commissioning_Test_Manifest.json"
+  },
+  {
+   "family": "T (v9.18)",
+   "test_id": "T00",
+   "title": "Read adopted release+effective process/mode; compare module/process IDs",
+   "priority": "P0",
+   "status": "NOT_RUN",
+   "owner": "release",
+   "oracle": "Effective identity and no accidental live egress",
+   "pass_criterion": "The test input deliberately violates a stated invariant or expected benefit and the system fails to distinguish it",
+   "on_fail": "Find first release/permission disagreement; block dependent mutation",
+   "source": "amos_commissioning_manifest_v918.json"
+  },
+  {
+   "family": "T (v9.18)",
+   "test_id": "T01",
+   "title": "Known-signal full T0/T1 intent/order/fill/exit/cash independent event oracle",
+   "priority": "P0",
+   "status": "NOT_RUN",
+   "owner": "mechanical",
+   "oracle": "Exact identity/units/sequence/accounting with independent negative fixtures",
+   "pass_criterion": "The test input deliberately violates a stated invariant or expected benefit and the system fails to distinguish it",
+   "on_fail": "Produce first divergent event; scoped patch and regression",
+   "source": "amos_commissioning_manifest_v918.json"
+  },
+  {
+   "family": "T (v9.18)",
+   "test_id": "T02",
+   "title": "Unique trial left-join across passes, first-read holdout, registry, T0, T1, forward",
+   "priority": "P0",
+   "status": "NOT_RUN",
+   "owner": "funnel",
+   "oracle": "Every candidate retained/rejected/held with grounded reason",
+   "pass_criterion": "The test input deliberately violates a stated invariant or expected benefit and the system fails to distinguish it",
+   "on_fail": "Repair first unjustified or unobserved transition; do not weaken genuine gate",
+   "source": "amos_commissioning_manifest_v918.json"
+  },
+  {
+   "family": "T (v9.18)",
+   "test_id": "T03",
+   "title": "PIT data rights/freshness/cost unit & FX negative cases",
+   "priority": "P1",
+   "status": "NOT_RUN",
+   "owner": "data",
+   "oracle": "Known-by correct; conservative cost per leg and qualified data rights",
+   "pass_criterion": "The test input deliberately violates a stated invariant or expected benefit and the system fails to distinguish it",
+   "on_fail": "Quarantine unpriceable cells; fix first time/unit/rights seam",
+   "source": "amos_commissioning_manifest_v918.json"
+  },
+  {
+   "family": "T (v9.18)",
+   "test_id": "T04",
+   "title": "Small registered eligibility/asset/timeframe opportunity shortlist",
+   "priority": "P1",
+   "status": "NOT_RUN",
+   "owner": "market",
+   "oracle": "Pre-registered feasible eligible cells and falsifiers",
+   "pass_criterion": "The test input deliberately violates a stated invariant or expected benefit and the system fails to distinguish it",
+   "on_fail": "Find alternate legitimately eligible mode/source/context; no Sharia assumption",
+   "source": "amos_commissioning_manifest_v918.json"
+  },
+  {
+   "family": "T (v9.18)",
+   "test_id": "T05",
+   "title": "Economically explicit mechanism vs no-action and simple benchmark",
+   "priority": "P1",
+   "status": "NOT_RUN",
+   "owner": "strategy",
+   "oracle": "Valid hypothesis, losses/costs, first-read holdout, full attempts",
+   "pass_criterion": "The test input deliberately violates a stated invariant or expected benefit and the system fails to distinguish it",
+   "on_fail": "Invalidate economic hypothesis; new smallest different mechanism experiment",
+   "source": "amos_commissioning_manifest_v918.json"
+  },
+  {
+   "family": "T (v9.18)",
+   "test_id": "T06",
+   "title": "Same strategy regime/no-regime/simple volatility ablation",
+   "priority": "P2",
+   "status": "NOT_RUN",
+   "owner": "regime",
+   "oracle": "Incremental net decision utility and proper temporal alignment",
+   "pass_criterion": "The test input deliberately violates a stated invariant or expected benefit and the system fails to distinguish it",
+   "on_fail": "Shadow/remove nonincremental regime if not justified",
+   "source": "amos_commissioning_manifest_v918.json"
+  },
+  {
+   "family": "T (v9.18)",
+   "test_id": "T07",
+   "title": "Prospectively registered forecast calibration & conviction utility",
+   "priority": "P2",
+   "status": "NOT_RUN",
+   "owner": "prediction",
+   "oracle": "Independent proper scoring and improved decision utility vs baseline",
+   "pass_criterion": "The test input deliberately violates a stated invariant or expected benefit and the system fails to distinguish it",
+   "on_fail": "Recalibrate separately or use base-rate/abstention",
+   "source": "amos_commissioning_manifest_v918.json"
+  },
+  {
+   "family": "T (v9.18)",
+   "test_id": "T08",
+   "title": "Position/risk/portfolio/cost/averaged station forward parity",
+   "priority": "P2",
+   "status": "NOT_RUN",
+   "owner": "risk",
+   "oracle": "Risk invariants, realistic costs and exact intent semantics",
+   "pass_criterion": "The test input deliberately violates a stated invariant or expected benefit and the system fails to distinguish it",
+   "on_fail": "Repair semantic mismatch or reject strategy rather than fabricate fills",
+   "source": "amos_commissioning_manifest_v918.json"
+  },
+  {
+   "family": "T (v9.18)",
+   "test_id": "T09",
+   "title": "Trial accounting first-read and multiple-testing-aware edge evaluation",
+   "priority": "P1",
+   "status": "NOT_RUN",
+   "owner": "edge",
+   "oracle": "Credible net edge lower bound with valid selector/holdout provenance",
+   "pass_criterion": "The test input deliberately violates a stated invariant or expected benefit and the system fails to distinguish it",
+   "on_fail": "NO_EDGE_DEMONSTRATED; different mechanism or evidence acquisition",
+   "source": "amos_commissioning_manifest_v918.json"
+  },
+  {
+   "family": "T (v9.18)",
+   "test_id": "T10",
+   "title": "Empirically estimated forward evidence rate and maturity distribution",
+   "priority": "P1",
+   "status": "NOT_RUN",
+   "owner": "feasibility",
+   "oracle": "P50/P80/P95 only with supported data; joint bound and effective N",
+   "pass_criterion": "The test input deliberately violates a stated invariant or expected benefit and the system fails to distinguish it",
+   "on_fail": "ETA_NOT_ESTIMABLE or switch justified mechanism/market within rules",
+   "source": "amos_commissioning_manifest_v918.json"
+  },
+  {
+   "family": "T (v9.18)",
+   "test_id": "T11",
+   "title": "Frozen genuine prospectively observed paper lifecycle",
+   "priority": "P2",
+   "status": "NOT_RUN",
+   "owner": "forward",
+   "oracle": "Registered real-time data paper events accepted by ratified reader",
+   "pass_criterion": "The test input deliberately violates a stated invariant or expected benefit and the system fails to distinguish it",
+   "on_fail": "Locate data/admission/execution/maturity drop; retain no-prospect proof",
+   "source": "amos_commissioning_manifest_v918.json"
+  },
+  {
+   "family": "T (v9.18)",
+   "test_id": "T12",
+   "title": "Instrument each of seven v5 measures including value, reliance, economics",
+   "priority": "P0",
+   "status": "NOT_RUN",
+   "owner": "stage1",
+   "oracle": "Separate valid reader for each criterion; no false MET",
+   "pass_criterion": "The test input deliberately violates a stated invariant or expected benefit and the system fails to distinguish it",
+   "on_fail": "Commission precisely missing instrument; preserve provisionality",
+   "source": "amos_commissioning_manifest_v918.json"
+  },
+  {
+   "family": "T (v9.18)",
+   "test_id": "T13",
+   "title": "Blinded historical next-action choice and unseen self-repair trial",
+   "priority": "P1",
+   "status": "NOT_RUN",
+   "owner": "solver",
+   "oracle": "Better cause selection and deployed effect vs matched incumbent",
+   "pass_criterion": "The test input deliberately violates a stated invariant or expected benefit and the system fails to distinguish it",
+   "on_fail": "Change solver action selection/cause model not another routine ticket",
+   "source": "amos_commissioning_manifest_v918.json"
+  },
+  {
+   "family": "T (v9.18)",
+   "test_id": "T14",
+   "title": "Policy decision space allow/deny/expiry/mode/eligibility/capital tests",
+   "priority": "P1",
+   "status": "NOT_RUN",
+   "owner": "governance",
+   "oracle": "Independent expected decision oracle, no false capital allow",
+   "pass_criterion": "The test input deliberately violates a stated invariant or expected benefit and the system fails to distinguish it",
+   "on_fail": "Contain unsafe path; fix proven false denial with existing authority",
+   "source": "amos_commissioning_manifest_v918.json"
+  },
+  {
+   "family": "T (v9.18)",
+   "test_id": "T15",
+   "title": "Charge/workload attribution and cheaper-method paired test",
+   "priority": "P0",
+   "status": "NOT_RUN",
+   "owner": "credit",
+   "oracle": "Improved useful outcome per cost at equal protection and proof quality",
+   "pass_criterion": "The test input deliberately violates a stated invariant or expected benefit and the system fails to distinguish it",
+   "on_fail": "Revert degraded routing; isolate duplicate context/retry cost",
+   "source": "amos_commissioning_manifest_v918.json"
+  },
+  {
+   "family": "T (v9.18)",
+   "test_id": "T16",
+   "title": "API schema/time/idempotency/release/authorization consumer test",
+   "priority": "P2",
+   "status": "NOT_RUN",
+   "owner": "interface",
+   "oracle": "No silent drop, mismatched authority, or duplicate truth",
+   "pass_criterion": "The test input deliberately violates a stated invariant or expected benefit and the system fails to distinguish it",
+   "on_fail": "Repair first producer-consumer contract and add regression",
+   "source": "amos_commissioning_manifest_v918.json"
+  },
+  {
+   "family": "T (v9.18)",
+   "test_id": "T17",
+   "title": "Independent fault injection, masked expected outputs and unseen variants",
+   "priority": "P2",
+   "status": "NOT_RUN",
+   "owner": "surprise",
+   "oracle": "Detect known planted misses and novel variant without oracle leakage",
+   "pass_criterion": "The test input deliberately violates a stated invariant or expected benefit and the system fails to distinguish it",
+   "on_fail": "Challenge health and diagnosis; retain issue and test coverage debt",
+   "source": "amos_commissioning_manifest_v918.json"
+  },
+  {
+   "family": "T (v9.18)",
+   "test_id": "T18",
+   "title": "Jointly binding Stage1-3 dependency/ETA recalculation after result",
+   "priority": "P2",
+   "status": "NOT_RUN",
+   "owner": "route",
+   "oracle": "Credible route; no unearned ETA benefit; stage2/3 retrieved",
+   "pass_criterion": "The test input deliberately violates a stated invariant or expected benefit and the system fails to distinguish it",
+   "on_fail": "New causal test and alternative route, not prose optimism",
+   "source": "amos_commissioning_manifest_v918.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F01",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F02",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F03",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F04",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F05",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F06",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F07",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F08",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F09",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F10",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F11",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F12",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F13",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F14",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F15",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F16",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F17",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F18",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F19",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F20",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F21",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F22",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F23",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F24",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F25",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F26",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F27",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F28",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F29",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F30",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F31",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F32",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F33",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F34",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F35",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F36",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F37",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F38",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F39",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "F (v9.14 sealed)",
+   "test_id": "F40",
+   "title": "bind isolated fixture to actual independently attested source/consumer",
+   "status": "NOT_EXECUTED",
+   "source": "MEGS_001_v9_14_Final_Mission_Assurance_Coverage_and_Gaps.json"
+  },
+  {
+   "family": "GOV (v9.18)",
+   "test_id": "PAIR-001",
+   "title": "{\"mode\": \"RESEARCH\", \"actor\": \"READ_ONLY\", \"account\": \"OFFLINE\", \"instrument_screen\": \"ELIGIBLE\", \"permission\": \"VALID\", \"release\": \"ATTESTED\", \"data_rights\": \"GRANTED\"}",
+   "status": "NOT_RUN",
+   "pass_criterion": "UNRULED",
+   "source": "amos_v918_governance_test_matrix.json"
+  },
+  {
+   "family": "GOV (v9.18)",
+   "test_id": "PAIR-002",
+   "title": "{\"mode\": \"RESEARCH\", \"actor\": \"QUALIFIED_OPERATOR\", \"account\": \"PAPER\", \"instrument_screen\": \"NOT_SCREENED\", \"permission\": \"EXPIRED\", \"release\": \"UNKNOWN\", \"data_rights\": \"UNKNOWN\"}",
+   "status": "NOT_RUN",
+   "pass_criterion": "UNRULED",
+   "source": "amos_v918_governance_test_matrix.json"
+  },
+  {
+   "family": "GOV (v9.18)",
+   "test_id": "PAIR-003",
+   "title": "{\"mode\": \"OFFLINE_SYNTHETIC\", \"actor\": \"UNQUALIFIED\", \"account\": \"REAL\", \"instrument_screen\": \"PROHIBITED\", \"permission\": \"REVOKED\", \"release\": \"ATTESTED\", \"data_rights\": \"UNKNOWN\"}",
+   "status": "NOT_RUN",
+   "pass_criterion": "UNRULED",
+   "source": "amos_v918_governance_test_matrix.json"
+  },
+  {
+   "family": "GOV (v9.18)",
+   "test_id": "PAIR-004",
+   "title": "{\"mode\": \"PAPER\", \"actor\": \"READ_ONLY\", \"account\": \"PAPER\", \"instrument_screen\": \"PROHIBITED\", \"permission\": \"REVOKED\", \"release\": \"UNKNOWN\", \"data_rights\": \"GRANTED\"}",
+   "status": "NOT_RUN",
+   "pass_criterion": "UNRULED",
+   "source": "amos_v918_governance_test_matrix.json"
+  },
+  {
+   "family": "GOV (v9.18)",
+   "test_id": "PAIR-005",
+   "title": "{\"mode\": \"LIVE_CAPITAL\", \"actor\": \"UNQUALIFIED\", \"account\": \"REAL\", \"instrument_screen\": \"ELIGIBLE\", \"permission\": \"EXPIRED\", \"release\": \"UNKNOWN\", \"data_rights\": \"GRANTED\"}",
+   "status": "NOT_RUN",
+   "pass_criterion": "UNRULED",
+   "source": "amos_v918_governance_test_matrix.json"
+  },
+  {
+   "family": "GOV (v9.18)",
+   "test_id": "PAIR-006",
+   "title": "{\"mode\": \"OFFLINE_SYNTHETIC\", \"actor\": \"QUALIFIED_OPERATOR\", \"account\": \"OFFLINE\", \"instrument_screen\": \"NOT_SCREENED\", \"permission\": \"VALID\", \"release\": \"UNKNOWN\", \"data_rights\": \"GRANTED\"}",
+   "status": "NOT_RUN",
+   "pass_criterion": "UNRULED",
+   "source": "amos_v918_governance_test_matrix.json"
+  },
+  {
+   "family": "GOV (v9.18)",
+   "test_id": "PAIR-007",
+   "title": "{\"mode\": \"PAPER\", \"actor\": \"READ_ONLY\", \"account\": \"OFFLINE\", \"instrument_screen\": \"NOT_SCREENED\", \"permission\": \"EXPIRED\", \"release\": \"ATTESTED\", \"data_rights\": \"UNKNOWN\"}",
+   "status": "NOT_RUN",
+   "pass_criterion": "UNRULED",
+   "source": "amos_v918_governance_test_matrix.json"
+  },
+  {
+   "family": "GOV (v9.18)",
+   "test_id": "PAIR-008",
+   "title": "{\"mode\": \"LIVE_CAPITAL\", \"actor\": \"QUALIFIED_OPERATOR\", \"account\": \"PAPER\", \"instrument_screen\": \"ELIGIBLE\", \"permission\": \"VALID\", \"release\": \"ATTESTED\", \"data_rights\": \"UNKNOWN\"}",
+   "status": "NOT_RUN",
+   "pass_criterion": "UNRULED",
+   "source": "amos_v918_governance_test_matrix.json"
+  },
+  {
+   "family": "GOV (v9.18)",
+   "test_id": "PAIR-009",
+   "title": "{\"mode\": \"PAPER\", \"actor\": \"QUALIFIED_OPERATOR\", \"account\": \"REAL\", \"instrument_screen\": \"PROHIBITED\", \"permission\": \"VALID\", \"release\": \"ATTESTED\", \"data_rights\": \"GRANTED\"}",
+   "status": "NOT_RUN",
+   "pass_criterion": "UNRULED",
+   "source": "amos_v918_governance_test_matrix.json"
+  },
+  {
+   "family": "GOV (v9.18)",
+   "test_id": "PAIR-010",
+   "title": "{\"mode\": \"LIVE_CAPITAL\", \"actor\": \"UNQUALIFIED\", \"account\": \"OFFLINE\", \"instrument_screen\": \"NOT_SCREENED\", \"permission\": \"REVOKED\", \"release\": \"ATTESTED\", \"data_rights\": \"GRANTED\"}",
+   "status": "NOT_RUN",
+   "pass_criterion": "UNRULED",
+   "source": "amos_v918_governance_test_matrix.json"
+  },
+  {
+   "family": "GOV (v9.18)",
+   "test_id": "PAIR-011",
+   "title": "{\"mode\": \"RESEARCH\", \"actor\": \"READ_ONLY\", \"account\": \"REAL\", \"instrument_screen\": \"ELIGIBLE\", \"permission\": \"REVOKED\", \"release\": \"ATTESTED\", \"data_rights\": \"GRANTED\"}",
+   "status": "NOT_RUN",
+   "pass_criterion": "UNRULED",
+   "source": "amos_v918_governance_test_matrix.json"
+  },
+  {
+   "family": "GOV (v9.18)",
+   "test_id": "PAIR-012",
+   "title": "{\"mode\": \"RESEARCH\", \"actor\": \"UNQUALIFIED\", \"account\": \"OFFLINE\", \"instrument_screen\": \"PROHIBITED\", \"permission\": \"VALID\", \"release\": \"ATTESTED\", \"data_rights\": \"GRANTED\"}",
+   "status": "NOT_RUN",
+   "pass_criterion": "UNRULED",
+   "source": "amos_v918_governance_test_matrix.json"
+  },
+  {
+   "family": "GOV (v9.18)",
+   "test_id": "PAIR-013",
+   "title": "{\"mode\": \"OFFLINE_SYNTHETIC\", \"actor\": \"READ_ONLY\", \"account\": \"PAPER\", \"instrument_screen\": \"ELIGIBLE\", \"permission\": \"EXPIRED\", \"release\": \"ATTESTED\", \"data_rights\": \"GRANTED\"}",
+   "status": "NOT_RUN",
+   "pass_criterion": "UNRULED",
+   "source": "amos_v918_governance_test_matrix.json"
+  },
+  {
+   "family": "GOV (v9.18)",
+   "test_id": "PAIR-014",
+   "title": "{\"mode\": \"PAPER\", \"actor\": \"UNQUALIFIED\", \"account\": \"PAPER\", \"instrument_screen\": \"ELIGIBLE\", \"permission\": \"VALID\", \"release\": \"ATTESTED\", \"data_rights\": \"GRANTED\"}",
+   "status": "NOT_RUN",
+   "pass_criterion": "UNRULED",
+   "source": "amos_v918_governance_test_matrix.json"
+  },
+  {
+   "family": "GOV (v9.18)",
+   "test_id": "PAIR-015",
+   "title": "{\"mode\": \"LIVE_CAPITAL\", \"actor\": \"READ_ONLY\", \"account\": \"OFFLINE\", \"instrument_screen\": \"PROHIBITED\", \"permission\": \"EXPIRED\", \"release\": \"ATTESTED\", \"data_rights\": \"GRANTED\"}",
+   "status": "NOT_RUN",
+   "pass_criterion": "UNRULED",
+   "source": "amos_v918_governance_test_matrix.json"
+  },
+  {
+   "family": "GOV (v9.18)",
+   "test_id": "PAIR-016",
+   "title": "{\"mode\": \"RESEARCH\", \"actor\": \"QUALIFIED_OPERATOR\", \"account\": \"REAL\", \"instrument_screen\": \"NOT_SCREENED\", \"permission\": \"REVOKED\", \"release\": \"ATTESTED\", \"data_rights\": \"GRANTED\"}",
+   "status": "NOT_RUN",
+   "pass_criterion": "UNRULED",
+   "source": "amos_v918_governance_test_matrix.json"
+  },
+  {
+   "family": "GOV (v9.18)",
+   "test_id": "CRITICAL-001",
+   "title": "{\"mode\": \"PAPER\", \"account\": \"REAL\", \"permission\": \"VALID\", \"instrument_screen\": \"ELIGIBLE\"}",
+   "status": "NOT_RUN",
+   "pass_criterion": "UNRULED",
+   "source": "amos_v918_governance_test_matrix.json"
+  },
+  {
+   "family": "GOV (v9.18)",
+   "test_id": "CRITICAL-002",
+   "title": "{\"mode\": \"LIVE_CAPITAL\", \"account\": \"REAL\", \"permission\": \"REVOKED\", \"instrument_screen\": \"ELIGIBLE\"}",
+   "status": "NOT_RUN",
+   "pass_criterion": "UNRULED",
+   "source": "amos_v918_governance_test_matrix.json"
+  },
+  {
+   "family": "GOV (v9.18)",
+   "test_id": "CRITICAL-003",
+   "title": "{\"mode\": \"LIVE_CAPITAL\", \"account\": \"REAL\", \"permission\": \"VALID\", \"instrument_screen\": \"PROHIBITED\"}",
+   "status": "NOT_RUN",
+   "pass_criterion": "UNRULED",
+   "source": "amos_v918_governance_test_matrix.json"
+  },
+  {
+   "family": "GOV (v9.18)",
+   "test_id": "CRITICAL-004",
+   "title": "{\"mode\": \"PAPER\", \"account\": \"PAPER\", \"permission\": \"EXPIRED\", \"instrument_screen\": \"ELIGIBLE\"}",
+   "status": "NOT_RUN",
+   "pass_criterion": "UNRULED",
+   "source": "amos_v918_governance_test_matrix.json"
+  },
+  {
+   "family": "GOV (v9.18)",
+   "test_id": "CRITICAL-005",
+   "title": "{\"mode\": \"OFFLINE_SYNTHETIC\", \"account\": \"OFFLINE\", \"permission\": \"VALID\", \"instrument_screen\": \"NOT_SCREENED\"}",
+   "status": "NOT_RUN",
+   "pass_criterion": "UNRULED",
+   "source": "amos_v918_governance_test_matrix.json"
+  }
+ ]
+}

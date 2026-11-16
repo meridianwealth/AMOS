@@ -1,0 +1,88 @@
+{
+ "element": "OPP-01",
+ "count": 8,
+ "items": [
+  {
+   "id": "PV-318",
+   "part": 1,
+   "concept": "Opportunity",
+   "type": "Rule",
+   "element": "OPP-01",
+   "statement": "Hunt in the cheapest currently permitted observable executable asset×venue×horizon×regime slice; don't assume current symbols/venues are optimal or buy new feeds first; prefer existing licensed events; verify venue-local truth for microstructure hypotheses; include top gainers and rapid movers as discovery candidates using point-in-time eligibility and arrival time. Track eligible universe → received → admitted → regime-excluded → decisions → NO_TRADE → rejected intents with one bounded independent reference sample (not market-wide surveillance); a post-hoc move is not proof it was tradable.",
+   "latest_version": "V5.8",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-504",
+   "part": 1,
+   "concept": "Opportunity",
+   "type": "Definition",
+   "element": "OPP-01",
+   "statement": "Short-to-swing mechanism families with initial observable, disconfirming comparator and paper challenger: intraday continuation; liquidity-shock mean reversion; order-flow imbalance; volatility/regime transitions; relative strength/dispersion (factor-neutral); scheduled/event response (publication delay); structural/session behaviour (placebo dates); the reported Kraken ~160 bps hypothesis (gross→remaining→reachable→net, no hindsight winner). Use the currently available Sharia-eligible/low-cost prequalified set first; validate actual eligibility before promotion; keep one low-cost independent sentinel.",
+   "latest_version": "V5.6",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-505",
+   "part": 1,
+   "concept": "Opportunity",
+   "type": "Rule",
+   "element": "OPP-01",
+   "statement": "Discovery graph with counts at every transition: event universe → valid data → eligible scanner event → feature → predicted move → strategy → TRADE/NO_TRADE → obtainable bid/ask after latency → fill/non-fill → exit → net result. A missed-opportunity claim needs as-of eligibility, an observable pre-move feature, a timely feasible decision, realistic fill and risk-adjusted net counterfactual; hindsight-only moves are reported separately and never credited as missed edge.",
+   "latest_version": "V5.6",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-610",
+   "part": 1,
+   "concept": "Opportunity",
+   "type": "Definition",
+   "element": "OPP-01",
+   "statement": "Market-event contract: instrument & contract type, venue, session/time zone, entitlement, source and receipt timestamps, bid/ask/trade/depth where material, rights, latency, regime, causal mechanism, future observable outcome, signal expiry, full fee & execution assumptions. Candidate domains: order flow/liquidity, shock mean-reversion, momentum, regime transitions, cross-sectional dispersion, event response, lead/lag/cross-venue dislocation, structural/session effects, decay/crowding/anomalous residuals — none intrinsically profitable; one focused route + one cheap sentinel.",
+   "latest_version": "V5.5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1212",
+   "part": 1,
+   "concept": "Opportunity",
+   "type": "Procedure",
+   "element": "OPP-01",
+   "statement": "Small-envelope Opportunity Hunter: read-only inventory first, then a narrow probe envelope of 1–few feasible instrument × venue × timeframe × regime × strategy-family contexts (no world-wide tick crawl; market choice is a hypothesis — e.g. Malaysia only if cheap screening + access/rights/mandate checks justify). Progression: context → cheap cross-market scout → eligibility/access → mechanism/net potential → micro-falsifier → rank by expected net value per qualified proof time → deep qualification → prospective observation → ACT/WAIT/NO_TRADE → review misses; keep a low-cost independent sentinel.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1214",
+   "part": 1,
+   "concept": "Opportunity",
+   "type": "Output contract",
+   "element": "OPP-01",
+   "statement": "OpportunityPassport: discovery & known-at times, context tuple, eligibility, mechanism/null, signal level P0–P4 (P4 accelerates attention, not risk or authority), expected net-edge distribution, uncertainty, timing/decay, lifetime, cost/capacity, readiness, best alternative, precursor, research budget, shadow decision, outcome, missed-class, witness, re-entry trigger. Miss taxonomy: discovery, data blindness, pattern, prediction, selection, timing, execution, false reject, preparedness, correct abstention.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1411",
+   "part": 1,
+   "concept": "Opportunity",
+   "type": "Rule",
+   "element": "OPP-01",
+   "statement": "Pattern/participant/venue intelligence: PatternHypothesis separates real PIT sequences from hindsight examples (provenance, mechanism, participant incentives, false-pattern rate, regime, expiry, net route); market ecology of institutions, whales, market makers, professional, retail, passive, HFT (intent may stay UNKNOWN); Apex is not mandated to do HFT or colocation without a qualified edge; VenuePassport compares spreads, depth, fees, fill semantics, order types, sessions, timestamps.",
+   "latest_version": "R4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2010",
+   "part": 2,
+   "concept": "No trade is not automatically a fault",
+   "type": "Rule",
+   "element": "OPP-01",
+   "statement": "Zero accepted paper observations can be correct (no qualified opportunity, cost-aware abstention, no net edge, market closed, risk budget, hard stop) or a fault (wrong/delayed data or entitlement, false soft denial, disconnected intent, fill/ledger error). Never force a transaction to meet a sample target. Measure opportunity regret only against contemporaneously knowable, eligible, executable alternatives. If the chain works but no qualified opportunity exists, declare NO_EDGE or INSUFFICIENT_FREQUENCY — not an engineering defect. A no-edge finding is valid only for the tested universe, period, venue, instrument, horizon and costs.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-1112 (0.36), PV-620 (0.33)",
+   "latest_version": "EXEC-017",
+   "build_if_adopted": "None (reference/decision rule)"
+  }
+ ]
+}

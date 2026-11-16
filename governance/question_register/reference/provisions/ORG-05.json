@@ -1,0 +1,330 @@
+{
+ "element": "ORG-05",
+ "count": 32,
+ "items": [
+  {
+   "id": "PV-040",
+   "part": 1,
+   "concept": "Element specification",
+   "type": "Definition",
+   "element": "ORG-05",
+   "statement": "Address path: Organism → signed Mission/North Star → milestone/criterion → Brain → Strand → Substrand → Capability → Component → Algorithm/rule/schema → Parameter/connection → Deployed consumer → Observed evidence → Economic/milestone effect. Logical graph only — not folders, agents or approval stages; cross-cutting links have one canonical writer; incompatible definitions are CONFLICT.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-041",
+   "part": 1,
+   "concept": "Element specification",
+   "type": "Output contract",
+   "element": "ORG-05",
+   "statement": "Deep Element Record: four separate status axes — SPECIFICATION, IMPLEMENTATION, CONNECTION, OPERATION — plus 12 blocks: identity/authority, mechanism, problem/benefit, tiered parameters, state machine, connectivity, dependencies/resources, tests/falsification, observed result, action branches, learning/expiry, complete effect. Not-applicable blocks need a justified NOT_APPLICABLE.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-042",
+   "part": 1,
+   "concept": "Element specification",
+   "type": "Rule",
+   "element": "ORG-05",
+   "statement": "Completeness: active/mandatory elements need each block independently evidenced or explicitly unresolved with next source, owner, mode, consequence. Dormant elements may be complete as proposed contracts while deployment facts stay NOT_IMPLEMENTED/UNKNOWN. No full inventory pass is a prerequisite for permitted paper observation; do not populate unrelated dormant elements before they matter.",
+   "latest_version": "V6.2.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-046",
+   "part": 1,
+   "concept": "Element specification",
+   "type": "Rule",
+   "element": "ORG-05",
+   "statement": "Every element has an explicit state-transition table {from_mode, trigger+source, prerequisite evidence, authority, action, downstream consumer, latest-safe-start, safety bound, expiry, fallback, rollback, success/failure oracle}. An unknown trigger is investigated; it does not justify a new activation framework.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-047",
+   "part": 1,
+   "concept": "Element specification",
+   "type": "Procedure",
+   "element": "ORG-05",
+   "statement": "Action branches for every element/stage: PASS → next material dependency; FAIL → first causal break and minimum fix or route switch; UNKNOWN → one cheapest direct probe; CONFLICT → source resolution; NOT_NEEDED → dormant/defer; HARMFUL → safe isolation/rollback/simplify.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-072",
+   "part": 1,
+   "concept": "Activation & escalation",
+   "type": "Rule",
+   "element": "ORG-05",
+   "statement": "Unused capability: record a minimal discoverable design contract at rest; do not activate, populate every field or qualify an irrelevant dormant Brain to satisfy handbook completeness.",
+   "latest_version": "V6.2.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-160",
+   "part": 1,
+   "concept": "Element specification",
+   "type": "Rule",
+   "element": "ORG-05",
+   "statement": "Specification depth by tier: PRIMARY_CURRENT elements need sourced definition, actual primary parameters and reader (or exact unknown path), mode, owner, runtime connections or explicit unconnected status, minimum proof and if-then response; SECONDARY_OPTIMISATION needs tested range, dependency and incumbent but no activation before primary validity; TERTIARY_DORMANT needs mechanism, interface, activation/permission, cheapest shadow test and decommission condition.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-203",
+   "part": 1,
+   "concept": "Element specification",
+   "type": "Definition",
+   "element": "ORG-05",
+   "statement": "Diagnostic address: Mission → milestone criterion → Organism/Brain → Strand → Substrand → Component → Interface/event/parameter → deployed producer/consumer → claim/evidence → outcome. Start at a real leaf target; widen up/sideways only on actual dependency or contradiction; cross-cutting hard floors are adjudicated separately.",
+   "latest_version": "V6.0",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-321",
+   "part": 1,
+   "concept": "Component choice",
+   "type": "Procedure",
+   "element": "ORG-05",
+   "statement": "For each material component (not every file) compare KEEP/NO_CHANGE, REUSE, SIMPLIFY/DELETE, RECONFIGURE/REPAIR, strongest simple/specialist, contextual hybrid, then CREATE if justified. Complexity or original maths ≠ superiority: a new model must name the prediction/decision failure it fixes, its assumptions and cost, and beat simpler alternatives on matched future evidence. Full cost includes data/licence, compute, engineering, backtest latency, paper time, tests, human attention, fees/spread/slippage/impact, miss rate, sample maturity, tail risk and delayed proof. No invented ROI/Sharpe/proof-time or vendor rank.",
+   "latest_version": "V5.8",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-401",
+   "part": 1,
+   "concept": "Decision method",
+   "type": "Procedure",
+   "element": "ORG-05",
+   "statement": "Route menu for any material action (V5.7): A NO_CHANGE/REUSE; B REMOVE/SIMPLIFY/DEACTIVATE optional work (duplicate tests, manual holds, premature live-capital checks in paper, redundant components, excess variants) — never relabel protected controls as optional; C RECONFIGURE/REPAIR/ADAPT earliest defect via existing paths; D PARALLEL/ALTERNATIVE/HYBRID route (earlier paper path, other mechanism/asset/venue/horizon, specialist); E CREATE only after showing A–D cannot deliver at superior full cost and speed; F NO_TRADE/WAIT/DEFER/ESCALATE. Choose the best whole-milestone route, not the best local number.",
+   "latest_version": "V5.7",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-612",
+   "part": 1,
+   "concept": "Component choice",
+   "type": "Definition",
+   "element": "ORG-05",
+   "statement": "Capability audit states: EXISTS_RUNNING, PRESENT_NOT_PROVEN_RUNNING, MISSING_CONFIRMED, MISUSED, HARMFUL, DUPLICATE, DORMANT, UNKNOWN across scanners, receivers, eligibility, feature store, regime, maths, scorers, strategy library, backtest/walk-forward, paper session, orders, exits, ledger, reconciliation, Judge, fault and learning. Default REUSE; a missing standalone module is not a gap if another component performs the function.",
+   "latest_version": "V5.5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-617",
+   "part": 1,
+   "concept": "Component choice",
+   "type": "Rule",
+   "element": "ORG-05",
+   "statement": "Retain only the minimum sufficient active configuration for the best justified outcome; a component can be advanced yet harmful (latency, false holds, leakage, coordination). Safety-critical components are never removed without approved equivalence and independent adverse tests; retirement is evidence-based and does not auto-shut connected dependencies.",
+   "latest_version": "V5.5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-911",
+   "part": 1,
+   "concept": "Internal superiority",
+   "type": "Rule",
+   "element": "ORG-05",
+   "statement": "Earned superiority by owner: Apex — trading; AMOS — capability delivery; MetaBrain — mission allocation; integration — incremental full-cost advantage over strong specialist/hybrid. Compare incumbent vs simple baseline vs two causally different challengers (+ specialist/hybrid, safe ablation). Metrics: discovery-to-proof time, proof-to-deployment time, cost per qualified mechanism, replacement latency, retained net value, milestone time saved, recurrence, false-blocker cost, negative transfer, capacity, durability.",
+   "latest_version": "V5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-912",
+   "part": 1,
+   "concept": "Activation & escalation",
+   "type": "Definition",
+   "element": "ORG-05",
+   "statement": "Component switch states: ACTIVE, WARM_READY, SHADOW, DORMANT, QUARANTINED, RETIRED_ARCHIVED; prefer reversible deactivation over deletion unless safety and economics warrant retirement; if simpler/no-action wins, it becomes champion. Commercial customer-to-cash routes are a separate opportunity, not a substitute for current Apex proof.",
+   "latest_version": "V5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1014",
+   "part": 1,
+   "concept": "Internal superiority",
+   "type": "Procedure",
+   "element": "ORG-05",
+   "statement": "Coherence test: compare complete outcome episodes under (a) live Apex incumbent, (b) simplest sufficient/NO_ACTION, (c) specialist/hybrid, (d) proposed integration, (e) safe ablation/dormant-bypass; integration earns an edge only with persistent positive incremental value vs the strongest feasible comparator.",
+   "latest_version": "V4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1019",
+   "part": 1,
+   "concept": "Component choice",
+   "type": "Definition",
+   "element": "ORG-05",
+   "statement": "Remedy options (V4): NO_CHANGE, REUSE, CORRECT_QUESTION/GOAL, FIX_CONFIG, REPAIR_CODE, REPAIR_DATA, BYPASS/DEACTIVATE_OPTIONAL, USE_EXISTING_ADAPTER, EXTERNAL_TOOL/BUY/PARTNER, HYBRID, TARGETED_BUILD, WAIT, NO_ACTION, PROPOSE_PIVOT. Cheapest independent falsifier first when causes compete; if a repeated repair fails its predicted consumer effect, reopen the causal theory rather than reapply the patch.",
+   "latest_version": "V4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1229",
+   "part": 1,
+   "concept": "Commissioning",
+   "type": "Definition",
+   "element": "ORG-05",
+   "statement": "R6.22 commissioning capability classes: QUALIFIED_NECESSARY, PRESENT_UNPROVEN, MISSING, MISCONFIGURED, UNUSED_BUT_POTENTIALLY_USEFUL, BLOCKING_OR_NEGATIVE_VALUE, DUPLICATE, OUT_OF_SCOPE, UNAVAILABLE_TO_VERIFY, EXPIRED; test isolated critical pairs, high-risk triples and one real end-to-end episode (exhaustive combinatorics not required); compare capability present vs bypassed. Never hold the first useful economic experiment hostage to a comprehensive inventory.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1230",
+   "part": 1,
+   "concept": "Activation & escalation",
+   "type": "Rule",
+   "element": "ORG-05",
+   "statement": "Switch-state discipline: each state (ACTIVE, WARM_READY, SHADOW, DORMANT, QUARANTINED, RETIRED_ARCHIVED; REACTIVATE_PENDING_REQUALIFICATION is a transition) carries version, owner, allowed callers, authority, data access, budget, dependencies, retained evidence, eligibility, requalification rule, rollback, expiry/activation trigger. A proven blocker is first bypassed/silenced/rate-limited/reconfigured/shadowed if protections hold; quarantine unsafe components independent of economics; turning off an agent must not strand orders, orphan state writers or destroy evidence; periodically test just-in-time reactivation; OFF never erases prior findings.",
+   "latest_version": "V1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1409",
+   "part": 1,
+   "concept": "Activation & escalation",
+   "type": "Definition",
+   "element": "ORG-05",
+   "statement": "R4 activation states: ACTIVE, ACCELERATED, NORMAL, THROTTLED, SHADOW, WARM, DORMANT, DEACTIVATED, QUARANTINED, RETIRED (inactive with transferable legacy capsule, not deleted); no self-promotion; evidence from one Body/context doesn't auto-transfer.",
+   "latest_version": "R4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1516",
+   "part": 1,
+   "concept": "Problem solving",
+   "type": "Rule",
+   "element": "ORG-05",
+   "statement": "Least complex causally sufficient solution (not superficially simplest, not most sophisticated): complexity justified only by demonstrated material gain after full cost; arbitration record keeps semantics, consequence, reversibility, urgency, evidence, simple/specialist/hybrid routes, lifecycle cost, latency, ETA, uncertainty, floors, regret, rollback. Route types SIMPLE_DIRECT, SIMPLE_DETERMINISTIC, … each with a qualification question. Practical simplicity is a super-edge only if it demonstrably improves outcomes. Metrics: SimpleRouteWinRate, ComplexityAvoidanceNetValue, TimeToCausalSufficiency, RequirementLossRate, CriticalOmissionEscapeRate, ParameterMisinterpretationRate, RuleConflictDetectionRecall, FalseHold/FalseAllow, ShadowRemedyCoverage, TimeToDecisionReadyPacket, HumanReinvestigation.",
+   "latest_version": "R3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1542",
+   "part": 1,
+   "concept": "Element specification",
+   "type": "Output contract",
+   "element": "ORG-05",
+   "statement": "Populated Element Specification Ledger (proposed in chat): per material element — identity & location (Mission → Brain → strand → substrand → component), definition, parameters (types, units, actual values, ranges, sources), activation (activate / increase / reduce / suspend / retire conditions), implementation (code location, release, config, consumer), connectivity, testing (claim, minimum test, comparator, oracle, acceptance), Judge, failures (modes, fallback, recovery, rollback), economic contribution, disposition (REUSE, ADAPT, AMEND, ENHANCE, SIMPLIFY, SHADOW, DEFER, RETIRE, NO_CHANGE). Unused elements discoverable but not prerequisites for Apex paper trading; populate milestone-critical and economic elements first.",
+   "latest_version": "USER-CHAT",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2014",
+   "part": 2,
+   "concept": "Orthogonal priority & tier axes",
+   "type": "Definition",
+   "element": "ORG-05",
+   "statement": "Priority is multi-axis, not one label: obligation/urgency (P0…), contextual frontier tier (Tier 1 Foundation/Safety, Tier 2 Operational Frontier, Tier 3 Frontier-Leading, Tier 4 Category-Creating — each earned against comparators and renewed), and a D/C/W portfolio ring (not a tier or authority class). Never conflate them, e.g. a P1 task is not Tier 3, and active software is not Stage-1 MET. P0 tasks share time only where independent and resourced; mandatory protected checks are never deferred by categorisation.",
+   "relation": "Related PV-1409",
+   "nearest": "PV-1409 (0.55), PV-411 (0.38)",
+   "latest_version": "EXEC-016",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2027",
+   "part": 2,
+   "concept": "Decision-connected context; comparators not authority",
+   "type": "Principle",
+   "element": "ORG-05",
+   "statement": "Context must change a named consumer and support a reversible authorised action; no universal platform/Foundry replica, graph database or enterprise-scale context where deterministic joins suffice. Competitor and industry mechanisms are comparators, not borrowed authority. A schema working in two Bodies is not transfer-qualified until the second Body's outcome improves after full cost.",
+   "relation": "New in Part 2",
+   "nearest": "PV-1534 (0.26), PV-1405 (0.21)",
+   "latest_version": "EXEC-018",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2051",
+   "part": 2,
+   "concept": "Order-of-effects credit",
+   "type": "Rule",
+   "element": "ORG-05",
+   "statement": "Credit effects by order — e.g. a correct timestamp/identity adapter improves point-in-time validity (1st), scorer admissibility and false-denial accuracy (2nd), future transfer (3rd) — but only demonstrated effects earn credit. If a graph engine, ML or new event platform cannot beat simple qualified joins or a cheaper existing route, do not build it.",
+   "relation": "New in Part 2",
+   "nearest": "PV-411 (0.29), PV-610 (0.25)",
+   "latest_version": "EXEC-018",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2056",
+   "part": 2,
+   "concept": "Capability ladder before building",
+   "type": "Rule",
+   "element": "ORG-05",
+   "statement": "Before building, run NO_CHANGE → REROUTE/REUSE → RECONNECT/RECONFIGURE → SIMPLIFY/DELETE → SPECIALIST SUBSTITUTE → RECOMBINE/HYBRID → BUILD/BUY/PARTNER according to the actual first failure and full cost (not as a fixed order if facts point elsewhere). Classify every claimed mechanism C1 EXISTS → C2 CONNECTED → C3 RUNNING → C4 CORRECT → C5 CONSEQUENTIAL → C6 VALUABLE; decide REUSE / RECONNECT / RELEASE-ADOPT / FIX FIRST DIVERGENCE / THROTTLE-DORMANT-RETIRE accordingly.",
+   "relation": "New in Part 2",
+   "nearest": "PV-1206 (0.22), PV-120 (0.22)",
+   "latest_version": "EXEC-016",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2082",
+   "part": 2,
+   "concept": "Minimum sufficient active configuration",
+   "type": "Rule",
+   "element": "ORG-05",
+   "statement": "AMOS compiles a versioned, evidence-linked, context-specific mission-to-milestone route and minimum sufficient active configuration: activate only the qualified capabilities required for the present task, risk envelope and milestone, keep independent assurance, and preserve the full capability library (why each exists, what it does, what qualifies it, when to activate, dependencies). Continuously challenge necessity via removal/merger/replacement/conditional tests selected by positive whole-mission value after full cost. Do not dismantle the operating path before knowing what is necessary: simplify the proven path under controlled comparison. Distinct safeguards for different protected risks are not redundant just because they reject the same trade — reduce duplicated work, never silently collapse distinct obligations.",
+   "relation": "Restates PV-617; adds timing (simplify the proven path)",
+   "nearest": "PV-617 (0.49), PV-1506 (0.39)",
+   "latest_version": "AMOS-1.2 chat",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-3009",
+   "part": 3,
+   "concept": "Positive capability states & alternative-route factory",
+   "element": "ORG-05",
+   "statement": "Capability states: PRESENT_AND_EFFECTIVE (changes outcome vs comparator), PRESENT_BUT_INEFFECTIVE, ABSENT, MISWIRED (emitted, unconsumed), UNKNOWN. Route factory triggers: (a) two verified interventions fail on the same accepted output; (b) no candidate survives net-cost evaluation; (c) evidence rate incompatible with horizon; (d) comparative inferiority; (e) context/cost change makes route infeasible. Generate alternatives by changing the minimum dimension (provider, asset within eligibility, timeframe, mechanism, reactive vs predictive, features, intent, risk/entry/exit, proof instrument, model route, wiring, manual decision, no-trade). Over-governance: replay suppressed candidates in isolated shadow with blinded outcomes; a high rejection count is not evidence of overgovernance.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-613"
+  },
+  {
+   "id": "PV-3017",
+   "part": 3,
+   "concept": "Capability passport for every 'intelligence'",
+   "element": "ORG-05",
+   "statement": "Each claimed intelligence (Mission/ETA, Epistemic, Data, Regime, Strategy/Edge, Prediction, Conviction, Execution, Risk, Health/Anticipation, Causal Challenger, Learning, Security, Governance, Compute, Cross-Body, Compounding) needs a Capability Passport: construct, decision improved, marginal value, context, oracle and adverse cases, data needs, latency/compute budget, observed result vs simple and strongest comparator, decay conditions, ablation test, owner, authority, promotion/demotion threshold, last qualified date; no observed decision effect = CANDIDATE/SHADOW. Benchmark mechanisms, not brand personas.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2075"
+  },
+  {
+   "id": "PV-3052",
+   "part": 3,
+   "concept": "Relative superiority ≠ milestone adequacy (six-case table)",
+   "element": "ORG-05",
+   "statement": "The incumbent is the presumptive champion for comparison, not presumptively sufficient. Keep separate verdicts INCUMBENT_RELATIVE_RANK, INCUMBENT_ABSOLUTE_ADEQUACY, MILESTONE_FEASIBILITY, CHALLENGER_NET_VALUE, REQUIRED_AUTHORITY, EVIDENCE_QUALITY, NEXT_BEST_MOVE. Cases: A incumbent adequate, no challenger wins → retain, stop redesign; B incumbent best but inadequate → issue INCUMBENT_BEST_BUT_INADEQUATE, find the first missing success producer, test smallest fix/route/hybrid/wait — no passive stagnation; C fit locally but whole path fails → test interactions; D challenger superior on paper only → retain until Judge + release authority; E all inadequate → NO_QUALIFIED_ROUTE_YET, unknown-mechanism discovery; F legitimate external limit → HOLD/WAIT/NO-TRADE with useful parallel work. No dialling architecture, models, agents, thresholds, compute or governance up or down for its own sake; 'retain unchanged' can be right. No permanent champion status.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2055"
+  },
+  {
+   "id": "PV-3071",
+   "part": 3,
+   "concept": "Challenger set A–J and shared-enabler priority",
+   "element": "ORG-05",
+   "statement": "The incumbent is champion; every MEGS proposal is a versioned challenger: (A) no change, (B) targeted repair, (C) remove/simplify, (D) rewrite locally, (E) adjust only a legitimately soft gate, (F) reroute evidence/experiment, (G) different market/strategy/regime route, (H) hybrid, (I) defer/observe, (J) new mechanism from open-world search. Same objective, oracle, PIT information and conditions; Pareto vector, not 'more advanced'. A high-value shared enabler may outrank a visible blocker when it accelerates several proof routes or improves future diagnosis; never select actions for ETA gain obtained by lowering evidence quality or suppressing contrary findings.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2079"
+  },
+  {
+   "id": "PV-3088",
+   "part": 3,
+   "concept": "FIT / BLOCK / MOVE",
+   "element": "ORG-05",
+   "statement": "Maintain three determinations together at activation and after any material change: FIT — is the whole organism and each necessary component fit for the ratified purpose (specified, designed, implemented, wired, released, invoked, consumed, operated, measured; design adequate vs alternatives); BLOCK — which conditions constrain or threaten the milestone now (binding, jointly binding, forecast, unverified, disproven, local) and where is the first causal break; MOVE — the next best set of authorised actions incl. fixes, alternative routes, evidence, human decisions, watch or wait. A strong ranking on a wrong objective or stale state is unfit; a complete document is not a fit organism.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-402"
+  },
+  {
+   "id": "PV-3098",
+   "part": 3,
+   "concept": "Alternative dependency route moves",
+   "element": "ORG-05",
+   "statement": "Per exit condition search for: substitution (different qualified mechanism/source/model/test/instrument proving the same fact); elimination (remove optional, duplicate, shadow-only, unconsumed or disproved steps while keeping required evidence and authority); parallelism; earlier preparation of decisions, permissions, data and maturation clocks; reordering to bring forward the highest-value discriminating test or irreversible dependency; simplification; stronger hybrid (tested interactions); abandonment/redirect with NO_EDGE/NO_ROUTE proof. Also test whether milestones or evidence criteria are unclear or inconsistent — material changes go to the competent authority, never autonomous rewrite.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2031"
+  }
+ ]
+}

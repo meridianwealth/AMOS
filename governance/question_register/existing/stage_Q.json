@@ -16,7 +16,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "O04 Governance / authority / approvals",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Actual CI/canary/rollback and security permission environments",
+   "part2_variants_merged": 1
   },
   {
    "id": "CQ-Q02",
@@ -64,7 +67,10 @@
    },
    "answer_depends_on": "market time / sample",
    "lens": "—",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Q18 | What future failure would invalidate current chosen route soonest?",
+   "part2_variants_merged": 3
   },
   {
    "id": "CQ-Q05",
@@ -80,7 +86,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "—",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "What capability remains SAFE AND USEFUL?",
+   "part2_variants_merged": 3
   },
   {
    "id": "CQ-Q06",

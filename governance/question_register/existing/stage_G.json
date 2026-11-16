@@ -16,7 +16,10 @@
    },
    "answer_depends_on": "market time / sample",
    "lens": "T01 Edge hypothesis / economic mechanism",
-   "related_lf": "LF02"
+   "related_lf": "LF02",
+   "part2_extension": null,
+   "part2_variant_example": "Is the economic mechanism real, statistically credible, context-fit, repeatable and executable?",
+   "part2_variants_merged": 2
   },
   {
    "id": "CQ-G02",
@@ -48,7 +51,10 @@
    },
    "answer_depends_on": "market time / sample",
    "lens": "T06 Prediction / calibration / conviction",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Does confidence predict better conditional economic outcomes?",
+   "part2_variants_merged": 1
   },
   {
    "id": "CQ-G04",
@@ -96,7 +102,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "—",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Q17 | What happens on NO_EDGE after the next 10 attempts?",
+   "part2_variants_merged": 3
   },
   {
    "id": "CQ-G07",

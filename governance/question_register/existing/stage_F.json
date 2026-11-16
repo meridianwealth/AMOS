@@ -48,7 +48,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "T05 Regime",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Under which market conditions should it work?",
+   "part2_variants_merged": 1
   },
   {
    "id": "CQ-F04",

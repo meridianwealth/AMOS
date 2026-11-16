@@ -1,7 +1,7 @@
 {
  "meta": {
   "register": "Apex question register",
-  "version": "2026-11-16",
+  "version": "2026-11-16c",
   "target_milestone": "M5.stage1_exit (goal contract v5)",
   "status": "DOCUMENTARY — nothing here has been run against Apex",
   "id_rules": "LF = new lens families; CQ- = Part 1/2 canonical questions; RQ3- = Part 3 questions; Q/L/V22 = 78-test matrix. Estate IDs (F01–F102, T0–T3, K01–K18, KC1–KC5) are canonical and must not be reused.",
@@ -264,7 +264,7 @@
     "S1-3",
     "S1-6"
    ],
-   "question_count": 9,
+   "question_count": 13,
    "file": "families/LF09.json"
   },
   {
@@ -302,7 +302,7 @@
    "criteria_moved": [
     "S1-3"
    ],
-   "question_count": 8,
+   "question_count": 10,
    "file": "families/LF12.json"
   },
   {
@@ -336,7 +336,7 @@
    "criteria_moved": [
     "S1-2"
    ],
-   "question_count": 8,
+   "question_count": 14,
    "file": "families/LF15.json"
   },
   {
@@ -356,7 +356,7 @@
    "criteria_moved": [
     "S1-3"
    ],
-   "question_count": 7,
+   "question_count": 15,
    "file": "families/LF17.json"
   },
   {
@@ -378,8 +378,53 @@
    "state": "ACTIVE",
    "trigger": "After every review cycle.",
    "criteria_moved": [],
-   "question_count": 7,
+   "question_count": 9,
    "file": "families/LF19.json"
+  },
+  {
+   "id": "LF20",
+   "name": "Prediction, calibration & conviction",
+   "state": "ACTIVE",
+   "trigger": "Monthly; before conviction is allowed to change size or admission; after any model change.",
+   "criteria_moved": [
+    "S1-4",
+    "S1-1"
+   ],
+   "question_count": 9,
+   "file": "families/LF20.json"
+  },
+  {
+   "id": "LF21",
+   "name": "Live monitoring, alerting & decay detection",
+   "state": "ACTIVE",
+   "trigger": "Weekly; after any alert storm or silence; when a strategy underperforms its expectation.",
+   "criteria_moved": [
+    "S1-2",
+    "S1-3"
+   ],
+   "question_count": 9,
+   "file": "families/LF21.json"
+  },
+  {
+   "id": "LF22",
+   "name": "Tax, legal & regulatory position (UK)",
+   "state": "DORMANT",
+   "trigger": "Fires before any capital deployment, account change, instrument-type change, or Stage-2 planning.",
+   "criteria_moved": [],
+   "question_count": 8,
+   "file": "families/LF22.json"
+  },
+  {
+   "id": "LF23",
+   "name": "Operator behaviour, discipline & adherence",
+   "state": "ACTIVE",
+   "trigger": "Monthly; after any manual override or pause.",
+   "criteria_moved": [
+    "S1-5",
+    "S1-1"
+   ],
+   "question_count": 8,
+   "file": "families/LF23.json"
   }
  ],
  "existing_groups": [
@@ -592,223 +637,618 @@
    "lens": "T01 Edge hypothesis / economic mechanism",
    "existing_questions": 16,
    "new_questions": 5,
-   "covering_family": "LF02"
+   "covering_family": "LF02",
+   "pattern": "\\bedge\\b|mechanism|alpha|anomal|why .* work",
+   "total_questions": 23,
+   "families": {
+    "stage_G": 7,
+    "LF06": 2,
+    "stage_L": 2,
+    "stage_O": 2,
+    "LF02": 1,
+    "LF05": 1
+   },
+   "dedicated_family": "LF02 + stage_G"
   },
   {
    "lens": "T02 Data quality, PIT, survivorship",
    "existing_questions": 1,
    "new_questions": 1,
-   "covering_family": "LF01"
+   "covering_family": "LF01",
+   "pattern": "point.in.time|\\bPIT\\b|survivor|data quality|look.?ahead|bitemporal|as.of|delist|first.published|revis|timestamp|corporate action|split|stale",
+   "total_questions": 27,
+   "families": {
+    "LF01": 6,
+    "stage_L": 4,
+    "LF17": 3,
+    "stage_D": 3,
+    "LF07": 1,
+    "LF20": 1
+   },
+   "dedicated_family": "LF01"
   },
   {
    "lens": "T03 Universe & instrument selection",
    "existing_questions": 18,
    "new_questions": 15,
-   "covering_family": null
+   "covering_family": null,
+   "pattern": "universe|instrument|asset select|eligib",
+   "total_questions": 39,
+   "families": {
+    "part3": 7,
+    "stage_E": 5,
+    "LF12": 4,
+    "LF05": 3,
+    "LF22": 3,
+    "stage_H": 3
+   },
+   "dedicated_family": "stage_E"
   },
   {
    "lens": "T04 Timeframe / holding period / signal decay",
    "existing_questions": 15,
    "new_questions": 7,
-   "covering_family": null
+   "covering_family": null,
+   "pattern": "timeframe|holding period|decay|half.life|horizon",
+   "total_questions": 25,
+   "families": {
+    "stage_H": 4,
+    "LF05": 3,
+    "stage_G": 3,
+    "LF02": 1,
+    "LF03": 1,
+    "LF04": 1
+   },
+   "dedicated_family": "stage_H"
   },
   {
    "lens": "T05 Regime",
    "existing_questions": 9,
    "new_questions": 4,
-   "covering_family": null
+   "covering_family": null,
+   "pattern": "regime",
+   "total_questions": 14,
+   "families": {
+    "stage_F": 4,
+    "stage_G": 2,
+    "LF02": 1,
+    "LF03": 1,
+    "LF07": 1,
+    "LF18": 1
+   },
+   "dedicated_family": "stage_F"
   },
   {
    "lens": "T06 Prediction / calibration / conviction",
    "existing_questions": 5,
    "new_questions": 5,
-   "covering_family": null
+   "covering_family": null,
+   "pattern": "calibrat|conviction|brier|proper scor|prediction|forecast|probabilit",
+   "total_questions": 22,
+   "families": {
+    "LF20": 7,
+    "LF08": 2,
+    "stage_G": 2,
+    "LF04": 1,
+    "LF05": 1,
+    "LF07": 1
+   },
+   "dedicated_family": "LF20"
   },
   {
    "lens": "T07 Position sizing / Kelly / leverage",
    "existing_questions": 6,
    "new_questions": 7,
-   "covering_family": "LF08"
+   "covering_family": "LF08",
+   "pattern": "siz(e|ing)|kelly|leverage|volatility target",
+   "total_questions": 14,
+   "families": {
+    "LF02": 2,
+    "LF08": 2,
+    "part3": 2,
+    "stage_G": 2,
+    "LF09": 1,
+    "LF12": 1
+   },
+   "dedicated_family": "LF08"
   },
   {
    "lens": "T08 Execution, fills, slippage, latency",
    "existing_questions": 22,
    "new_questions": 8,
-   "covering_family": "LF09"
+   "covering_family": "LF09",
+   "pattern": "slippage|fill|latency|execution|order type|market impact",
+   "total_questions": 31,
+   "families": {
+    "stage_I": 8,
+    "LF09": 5,
+    "part3": 4,
+    "stage_J": 3,
+    "stage_N": 2,
+    "LF01": 1
+   },
+   "dedicated_family": "LF09 + stage_I"
   },
   {
    "lens": "T09 Costs, fees, FX, financing/swap",
    "existing_questions": 32,
    "new_questions": 18,
-   "covering_family": null
+   "covering_family": null,
+   "pattern": "\\bcost|fee|spread|commission|swap|financing|\\bFX\\b",
+   "total_questions": 57,
+   "families": {
+    "stage_I": 7,
+    "LF09": 4,
+    "stage_G": 4,
+    "LF12": 3,
+    "LF21": 3,
+    "part3": 3
+   },
+   "dedicated_family": "stage_I/J"
   },
   {
    "lens": "T10 Capacity / liquidity",
    "existing_questions": 10,
    "new_questions": 9,
-   "covering_family": null
+   "covering_family": null,
+   "pattern": "capacity|liquidity|ADV|depth",
+   "total_questions": 20,
+   "families": {
+    "stage_I": 3,
+    "LF05": 2,
+    "LF16": 2,
+    "stage_G": 2,
+    "stage_K": 2,
+    "LF01": 1
+   },
+   "dedicated_family": "stage_I"
   },
   {
    "lens": "T11 Risk: drawdown, tail, stops",
    "existing_questions": 6,
    "new_questions": 6,
-   "covering_family": "LF08"
+   "covering_family": "LF08",
+   "pattern": "drawdown|tail|stop.?loss|VaR|expected shortfall|ruin",
+   "total_questions": 13,
+   "families": {
+    "LF08": 2,
+    "LF03": 1,
+    "LF04": 1,
+    "LF06": 1,
+    "LF17": 1,
+    "LF21": 1
+   },
+   "dedicated_family": "LF08 + stage_K"
   },
   {
    "lens": "T12 Portfolio: correlation, diversification, allocation",
    "existing_questions": 2,
    "new_questions": 7,
-   "covering_family": "LF04"
+   "covering_family": "LF04",
+   "pattern": "correlat|diversif|allocation|portfolio|common (factor|exposure)|same bet|correlat",
+   "total_questions": 12,
+   "families": {
+    "LF04": 6,
+    "LF05": 2,
+    "LF08": 1,
+    "LF20": 1,
+    "stage_J": 1,
+    "stage_K": 1
+   },
+   "dedicated_family": "LF04"
   },
   {
    "lens": "T13 Overfitting / multiple testing / holdout",
    "existing_questions": 4,
    "new_questions": 2,
-   "covering_family": "LF06"
+   "covering_family": "LF06",
+   "pattern": "overfit|multiple test|holdout|deflated|DSR|data.snoop|SPA|trial|re-?read|holdout|luck",
+   "total_questions": 10,
+   "families": {
+    "LF06": 3,
+    "part3": 3,
+    "stage_G": 2,
+    "stage_D": 1,
+    "stage_L": 1
+   },
+   "dedicated_family": "LF06"
   },
   {
    "lens": "T14 Sample size / statistical power",
    "existing_questions": 5,
    "new_questions": 1,
-   "covering_family": "LF05"
+   "covering_family": "LF05",
+   "pattern": "sample size|effective n|\\bpower\\b|significan|effective sample|power|effective n|sample|independent (trade|observation|decision)",
+   "total_questions": 18,
+   "families": {
+    "LF05": 3,
+    "LF09": 3,
+    "part3": 3,
+    "LF02": 1,
+    "LF04": 1,
+    "LF06": 1
+   },
+   "dedicated_family": "LF05"
   },
   {
    "lens": "T15 Walk-forward / OOS / paper-to-live parity",
    "existing_questions": 4,
    "new_questions": 2,
-   "covering_family": "LF09"
+   "covering_family": "LF09",
+   "pattern": "walk.forward|out.of.sample|parity|forward|walk.forward|paper.to.live|research.*paper|T0/T1|in-sample|degrad.*(paper|walk)|research.*(T0|paper)",
+   "total_questions": 11,
+   "families": {
+    "LF09": 4,
+    "part3": 4,
+    "LF04": 1,
+    "LF06": 1,
+    "stage_F": 1
+   },
+   "dedicated_family": "LF09"
   },
   {
    "lens": "T16 Live monitoring / strategy decay / kill criteria",
    "existing_questions": 6,
    "new_questions": 7,
-   "covering_family": null
+   "covering_family": null,
+   "pattern": "kill|retire|decay|degrad|monitor|monitor|decay|degrad|kill|halt",
+   "total_questions": 17,
+   "families": {
+    "LF03": 3,
+    "LF02": 2,
+    "LF08": 2,
+    "LF21": 2,
+    "stage_G": 2,
+    "LF06": 1
+   },
+   "dedicated_family": "LF21"
   },
   {
    "lens": "T17 Strategy lifecycle & rotation",
    "existing_questions": 2,
    "new_questions": 6,
-   "covering_family": "LF03"
+   "covering_family": "LF03",
+   "pattern": "lifecycle|rotation|retire|promote|demot|lifecycle|retire|promot|probation|slot",
+   "total_questions": 12,
+   "families": {
+    "LF03": 5,
+    "stage_H": 2,
+    "stage_O": 2,
+    "LF02": 1,
+    "LF19": 1,
+    "stage_I": 1
+   },
+   "dedicated_family": "LF03"
   },
   {
    "lens": "T18 Benchmarks / no-trade baseline",
    "existing_questions": 14,
    "new_questions": 4,
-   "covering_family": "LF07"
+   "covering_family": "LF07",
+   "pattern": "baseline|benchmark|no.trade|buy.and.hold|comparator",
+   "total_questions": 19,
+   "families": {
+    "LF07": 3,
+    "stage_E": 2,
+    "stage_H": 2,
+    "stage_I": 2,
+    "stage_J": 2,
+    "stage_R": 2
+   },
+   "dedicated_family": "LF07"
   },
   {
    "lens": "T19 Broker / venue / counterparty / outages",
    "existing_questions": 12,
    "new_questions": 9,
-   "covering_family": null
+   "covering_family": null,
+   "pattern": "broker|venue|counterparty|outage|IBKR|exchange",
+   "total_questions": 23,
+   "families": {
+    "LF15": 4,
+    "part3": 3,
+    "LF09": 2,
+    "LF16": 2,
+    "stage_E": 2,
+    "stage_I": 2
+   },
+   "dedicated_family": "stage_I/Q"
   },
   {
    "lens": "T20 Sharia compliance",
    "existing_questions": 4,
    "new_questions": 4,
-   "covering_family": "LF12"
+   "covering_family": "LF12",
+   "pattern": "sharia|halal|shariah|riba|gharar|permissib|screen|purification|cleansing|ruling",
+   "total_questions": 15,
+   "families": {
+    "LF12": 8,
+    "part3": 2,
+    "LF05": 1,
+    "LF07": 1,
+    "LF16": 1,
+    "stage_E": 1
+   },
+   "dedicated_family": "LF12"
   },
   {
    "lens": "T21 Tax, legal, regulatory (UK)",
    "existing_questions": 8,
    "new_questions": 2,
-   "covering_family": null
+   "covering_family": null,
+   "pattern": "\\btax|regulat|legal|FCA|HMRC|ISA",
+   "total_questions": 17,
+   "families": {
+    "LF22": 7,
+    "stage_D": 3,
+    "LF16": 2,
+    "stage_K": 2,
+    "stage_A": 1,
+    "stage_I": 1
+   },
+   "dedicated_family": "LF22"
   },
   {
    "lens": "T22 Capital plan / scaling / funding stages",
    "existing_questions": 8,
    "new_questions": 8,
-   "covering_family": null
+   "covering_family": null,
+   "pattern": "capital|scal(e|ing)|100k|funding|allocation of capital",
+   "total_questions": 16,
+   "families": {
+    "LF16": 3,
+    "LF03": 2,
+    "part3": 2,
+    "stage_J": 2,
+    "stage_K": 2,
+    "LF04": 1
+   },
+   "dedicated_family": "LF16 + stage_J"
   },
   {
    "lens": "T23 Behavioural / operator override / human factors",
    "existing_questions": 13,
    "new_questions": 4,
-   "covering_family": null
+   "covering_family": null,
+   "pattern": "override|operator|human|behavio|discretion",
+   "total_questions": 22,
+   "families": {
+    "LF23": 5,
+    "part3": 2,
+    "stage_O": 2,
+    "stage_P": 2,
+    "LF02": 1,
+    "LF07": 1
+   },
+   "dedicated_family": "LF23"
   },
   {
    "lens": "T24 Market microstructure / events / calendars",
    "existing_questions": 0,
    "new_questions": 4,
-   "covering_family": "LF17"
+   "covering_family": "LF17",
+   "pattern": "microstructure|calendar|earnings|news|event risk|holiday|event|session boundar|gap",
+   "total_questions": 36,
+   "families": {
+    "LF17": 7,
+    "part3": 5,
+    "LF08": 3,
+    "stage_E": 3,
+    "stage_M": 3,
+    "LF09": 2
+   },
+   "dedicated_family": "LF17"
   },
   {
    "lens": "T25 Alternative / sentiment data",
    "existing_questions": 0,
    "new_questions": 1,
-   "covering_family": "LF17"
+   "covering_family": "LF17",
+   "pattern": "sentiment|alternative data|alt.data|sentiment|news|social|search trend|positioning data|COT",
+   "total_questions": 10,
+   "families": {
+    "LF17": 10
+   },
+   "dedicated_family": "LF17"
   },
   {
    "lens": "O01 Organism: architecture / three Brains",
    "existing_questions": 8,
    "new_questions": 4,
-   "covering_family": null
+   "covering_family": null,
+   "pattern": "brain|organism|architecture",
+   "total_questions": 12,
+   "families": {
+    "LF18": 4,
+    "part3": 3,
+    "stage_P": 3,
+    "stage_O": 1,
+    "stage_R": 1
+   },
+   "dedicated_family": "LF18 + stage_R"
   },
   {
    "lens": "O02 Self-repair / health / work orders",
    "existing_questions": 13,
    "new_questions": 2,
-   "covering_family": null
+   "covering_family": null,
+   "pattern": "self.repair|health|work order|repair",
+   "total_questions": 15,
+   "families": {
+    "part3": 7,
+    "stage_M": 3,
+    "LF18": 2,
+    "stage_O": 2,
+    "stage_Q": 1
+   },
+   "dedicated_family": "stage_M"
   },
   {
    "lens": "O03 Learning loop / memory / lesson reuse",
    "existing_questions": 11,
    "new_questions": 1,
-   "covering_family": null
+   "covering_family": null,
+   "pattern": "learning|lesson|memory|transfer",
+   "total_questions": 13,
+   "families": {
+    "part3": 3,
+    "stage_O": 2,
+    "LF03": 1,
+    "LF19": 1,
+    "stage_C": 1,
+    "stage_J": 1
+   },
+   "dedicated_family": "stage_M + LF19"
   },
   {
    "lens": "O04 Governance / authority / approvals",
    "existing_questions": 24,
    "new_questions": 3,
-   "covering_family": null
+   "covering_family": null,
+   "pattern": "governance|authority|approv|permission",
+   "total_questions": 27,
+   "families": {
+    "part3": 8,
+    "stage_A": 4,
+    "stage_O": 3,
+    "LF13": 2,
+    "stage_C": 2,
+    "stage_K": 2
+   },
+   "dedicated_family": "stage_A/P"
   },
   {
    "lens": "O05 Compute / credits / cost of intelligence",
    "existing_questions": 9,
    "new_questions": 5,
-   "covering_family": null
+   "covering_family": null,
+   "pattern": "credit|token|compute",
+   "total_questions": 14,
+   "families": {
+    "part3": 4,
+    "stage_N": 3,
+    "LF04": 1,
+    "LF06": 1,
+    "LF10": 1,
+    "LF11": 1
+   },
+   "dedicated_family": "stage_N"
   },
   {
    "lens": "O06 Release / deployment truth",
    "existing_questions": 22,
    "new_questions": 1,
-   "covering_family": null
+   "covering_family": null,
+   "pattern": "release|deploy|adopted",
+   "total_questions": 25,
+   "families": {
+    "part3": 9,
+    "stage_M": 4,
+    "stage_C": 3,
+    "LF15": 2,
+    "stage_H": 2,
+    "LF17": 1
+   },
+   "dedicated_family": "stage_C"
   },
   {
    "lens": "O07 Security / secrets / access",
    "existing_questions": 2,
    "new_questions": 2,
-   "covering_family": "LF15"
+   "covering_family": "LF15",
+   "pattern": "security|secret|credential|access control|credential|broker key|who .* place an order|audit record|tamper|scoped to paper",
+   "total_questions": 11,
+   "families": {
+    "LF15": 9,
+    "stage_I": 1,
+    "stage_K": 1
+   },
+   "dedicated_family": "LF15 + stage_K"
   },
   {
    "lens": "O08 Resilience: backup, DR, restart",
    "existing_questions": 6,
    "new_questions": 4,
-   "covering_family": "LF15"
+   "covering_family": "LF15",
+   "pattern": "backup|disaster|restart|recover|continuity|restore|restart|outage|backup",
+   "total_questions": 13,
+   "families": {
+    "LF15": 4,
+    "stage_Q": 4,
+    "LF08": 2,
+    "LF13": 1,
+    "stage_C": 1,
+    "stage_K": 1
+   },
+   "dedicated_family": "LF15 + stage_Q"
   },
   {
    "lens": "I01 Apex↔Trading interface: who decides, handoffs",
    "existing_questions": 13,
    "new_questions": 1,
-   "covering_family": null
+   "covering_family": null,
+   "pattern": "interface|handoff|contract between|consumer",
+   "total_questions": 14,
+   "families": {
+    "stage_O": 3,
+    "part3": 2,
+    "stage_C": 2,
+    "stage_M": 2,
+    "LF18": 1,
+    "stage_H": 1
+   },
+   "dedicated_family": "LF18 + stage_O"
   },
   {
    "lens": "I02 Brain contribution to P&L attribution",
    "existing_questions": 4,
    "new_questions": 0,
-   "covering_family": "LF18"
+   "covering_family": "LF18",
+   "pattern": "contribution|attribution|ablat|layer|switched off|organism .*trad|intelligence layer",
+   "total_questions": 15,
+   "families": {
+    "LF18": 5,
+    "stage_J": 2,
+    "LF02": 1,
+    "LF07": 1,
+    "part3": 1,
+    "stage_F": 1
+   },
+   "dedicated_family": "LF18"
   },
   {
    "lens": "M01 Milestone / Stage-1 / ETA",
    "existing_questions": 25,
    "new_questions": 8,
-   "covering_family": null
+   "covering_family": null,
+   "pattern": "milestone|stage.?1|\\bETA\\b",
+   "total_questions": 33,
+   "families": {
+    "part3": 13,
+    "stage_B": 6,
+    "LF16": 3,
+    "LF11": 2,
+    "stage_N": 2,
+    "LF02": 1
+   },
+   "dedicated_family": "stage_B + LF11"
   },
   {
    "lens": "M02 User value / reliance / economics",
    "existing_questions": 1,
    "new_questions": 3,
-   "covering_family": "LF11"
+   "covering_family": "LF11",
+   "pattern": "reliance|continuation economics|value proposition|user value|reliance|value to you|full cost",
+   "total_questions": 10,
+   "families": {
+    "LF11": 4,
+    "part3": 1,
+    "stage_E": 1,
+    "stage_G": 1,
+    "stage_N": 1,
+    "stage_O": 1
+   },
+   "dedicated_family": "LF11"
   }
  ],
  "decisions": {
@@ -831,5 +1271,97 @@
   "live-review-agent": "The existing live-review session. Answers read-only; never files items.",
   "claude-chat": "Independent auditor every few releases; maintains the register via PR.",
   "human": "Approves builds, register PRs and PRE-FIRE decisions."
- }
+ },
+ "reference": [
+  {
+   "name": "provisions",
+   "file": "reference/provisions_index.json",
+   "count": 932,
+   "note": "Index by element code; open only the element file you need."
+  },
+  {
+   "name": "parameters",
+   "file": "reference/parameters.json",
+   "count": 207
+  },
+  {
+   "name": "unknowns_conflicts",
+   "file": "reference/unknowns_conflicts.json",
+   "count": 171
+  },
+  {
+   "name": "estate_checks",
+   "file": "reference/estate_checks.json",
+   "count": 416
+  },
+  {
+   "name": "route_actions",
+   "file": "reference/route_actions.json",
+   "count": 117
+  },
+  {
+   "name": "implementation_items",
+   "file": "reference/implementation_items.json",
+   "count": 251
+  },
+  {
+   "name": "stage1_criteria_p2",
+   "file": "reference/stage1_criteria_p2.json",
+   "count": 7
+  },
+  {
+   "name": "baseline_facts",
+   "file": "reference/baseline_facts.json",
+   "count": 73
+  },
+  {
+   "name": "tests_other_families",
+   "file": "reference/tests_other_families.json",
+   "count": 206
+  },
+  {
+   "name": "open_issues",
+   "file": "reference/open_issues.json",
+   "count": 33
+  },
+  {
+   "name": "glossary",
+   "file": "reference/glossary.json",
+   "count": 79
+  },
+  {
+   "name": "crosswalks",
+   "file": "reference/crosswalks.json",
+   "count": null
+  }
+ ],
+ "reference_rule": "Do not load reference files by default. Open one only when a question needs requirements (provisions), an unknown value (parameters), an expected result (estate_checks), a next step (route_actions), a build candidate (implementation_items) or the 22-Oct baseline (baseline_facts). Search by element code or keyword.",
+ "open_decisions": [
+  {
+   "id": "IS-03",
+   "area": "Vocabulary conflict",
+   "finding": "Overlapping vocabularies: 4 answer-state sets, 8 action/disposition sets, 6 closure ladders, 7 economic-evidence ladders, 3 Judge verdict sets, 3 search-depth schemes, 3 component-state sets."
+  },
+  {
+   "id": "IS-08",
+   "area": "Capital ladder conflict",
+   "finding": "R4: $10k → 25k → 50k → 100k → 250k → $500k (illustrative). Source PDF v1.2: $10k → $100k ladder (postponed). Neither is ratified."
+  },
+  {
+   "id": "IS-13",
+   "area": "Self-referential risk",
+   "finding": "The documents mostly regulate the examiner and the handbook itself (anti-self-blocker, admission, demotion). Adopting all of them would contradict their own rule."
+  },
+  {
+   "id": "IS-20",
+   "area": "Canonical conflicts (from Part 2’s own registers)",
+   "finding": "Unresolved, per Part 2: MetaBrain inside AMOS (v4.1) vs one overarching MetaBrain; historical Stage-1 v5/§41/42/46/D7 vs current ratification; P0–P5 priority vs Tier 1–4 qualification; AMOS v4.1 cash-flow goal vs protected mission wording; paper-only/Sharia scope per R0/R1/R2/L1 mode. See P2_Unknown"
+  },
+  {
+   "id": "IS-25",
+   "area": "Self-referential risk (as IS-13)",
+   "finding": "Much of Part 2 regulates the SFD controller itself. PV-2029 requires SFD to beat a simpler reference or be demoted, which is consistent with V6.2.1 anti-self-blocker."
+  }
+ ],
+ "lens_policy": "Every lens must have a dedicated family and >=10 questions; lens_coverage.py flags any lens below this."
 }

@@ -1,0 +1,56 @@
+{
+ "element": "DATA-01",
+ "count": 5,
+ "items": [
+  {
+   "id": "PV-1502",
+   "part": 1,
+   "concept": "Schemas",
+   "type": "Definition",
+   "element": "DATA-01",
+   "statement": "R4 schema bundle (Draft 2020-12, candidate interfaces — not present in Part 1): failure_lesson, control_qualification, shadow_admission, architecture_adoption, capital_tranche, contextual_competence, milestone_sufficiency, prospective_regret, execution_venue, test_receipt, next_consequential_action, implementation_outcome. Common envelope: record_id, schema_version, source_refs, created_at, known_at, context_id, owner, status, qualification_state, authority_ref, evidence_refs, expiry, last_validated_at, supersedes, reopen_trigger, content_hash, reason_for_change; one canonical writer per record class.",
+   "latest_version": "R4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1511",
+   "part": 1,
+   "concept": "Organism topology",
+   "type": "Definition",
+   "element": "DATA-01",
+   "statement": "Six minimum canonical packets: AnchorSnapshot; IntelligenceClaim (OBSERVED, VERIFIED, DERIVED, INFERRED, HYPOTHESIS, PROPOSAL, DISPUTED, UNKNOWN); IssueFinding; SolutionRoute; ActionEligibilityLease; OutcomeRecord. Schema changes versioned and qualified; unknown schema versions never guessed.",
+   "latest_version": "R3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2035",
+   "part": 2,
+   "concept": "Case record is transport, not ledger",
+   "type": "Rule",
+   "element": "DATA-01",
+   "statement": "The case schema is a transport/validation contract, not a second authoritative ledger; it must not infer witness truth from a syntactically valid evidence_uri. A case carries source version/time/mode, criterion binding, symptom and missingness, competing hypotheses, test/oracle provenance, candidate actions including no-action, adopted-process evidence, independent result, stage effect and learning. Schema validation is necessary, never sufficient.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-1026 (0.4), PV-1028 (0.37)",
+   "latest_version": "EXEC-016",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-3130",
+   "part": 3,
+   "concept": "Minimum evidence objects",
+   "element": "DATA-01",
+   "statement": "Field contracts (minimum content, not new files): ObservedStateSnapshot (as_of, release, goal contract, authority epoch, source manifest, processes/models, entitlements, freshness, outputs, missing sources, conflicts, taint, owner, readback receipt); DesignRuntimeTrace (mechanism, intent, expected behaviour, alternative design, code/release IDs, producer and consumer events, action or abstention, outcome, first failing edge, fidelity, accuracy, oracle, verdict); CausalBlockerCase; ParallelRepairPacket; TrajectoryReceipt (checkpoint, immutable original prediction, verified actual, decision regret, causal variance, new critical cut, running tasks, next actions, ETA or UNCALIBRATED, evidence maturity, risks, Judge ID). Append-only or content-fingerprinted; the milestone oracle, Judge and sealed tests must never be self-modifiable by the evaluated system.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1103"
+  },
+  {
+   "id": "PV-3299",
+   "part": 3,
+   "concept": "Source-once canonical facts, QuestionID routing and cross-brain tests",
+   "element": "DATA-01",
+   "statement": "Per fact: authoritative writer/store, reader, time semantics, known-at timestamp, version/hash, entitlements, permissions, allowed recipients, expiry; Apex data not automatically exposed in full to AMOS/MetaBrain — share minimum derived observation or pointer under access policy; share immutable receipts, not regenerated interpretations; local fast trading state plus separate AMOS analytical cache, each with expiry/invalidation/reconciliation/provenance; challengers read original evidence under distinct permission. QuestionID: normalised question, action/criterion, deadline, source/time/version, answer, quality/expiry, holder, cost, independence requirement; valid answer reused without a new model call; expired → read-only refresh; cross-brain contradiction → MetaBrain with both sources; high-consequence arbitration → MetaBrain; local specialist question stays local; measure duplicate frequency, reuse accuracy, false reuse, stale incidents, prompt size, latency, cost per useful decision; never deduplicate a required independent test into the answer being tested. Cross-brain tests: identical frozen mission question to all three; stale Apex value → local safe-stop/refresh and AMOS staleness notice; stale AMOS score not used as fresh by MetaBrain; contradictory authority claims → one reserved authority honoured; repeated question → cached reuse with ≤1 fresh acquisition; independent oracle stays independent; MetaBrain suspended → bounded local degradation without two sovereign truths; corrupted cache pointers → read-only quarantine. Component dispositions: RETAIN, REPAIR, ADAPT, ENHANCE, SIMPLIFY, SHADOW-CHALLENGE, REPLACE, DEFER with trigger, RETIRE, ISOLATE.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2004"
+  }
+ ]
+}

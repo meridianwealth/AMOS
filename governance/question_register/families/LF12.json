@@ -51,6 +51,16 @@
   },
   {
    "id": "LF12.08",
+   "role": "Probe (open)",
+   "text": "Which instruments changed Sharia status in the last year, and when did the system learn of it?"
+  },
+  {
+   "id": "LF12.09",
+   "role": "Probe (open)",
+   "text": "Is the purification or cleansing treatment of any income defined?"
+  },
+  {
+   "id": "LF12.10",
    "role": "Double-down (converge)",
    "text": "Run a simple test set of known-permissible and known-impermissible instruments and mechanics through the screen; record misclassifications."
   }

@@ -1,0 +1,299 @@
+{
+ "element": "TEST-02",
+ "count": 32,
+ "items": [
+  {
+   "id": "PV-090",
+   "part": 1,
+   "concept": "Minimum evidence",
+   "type": "Rule",
+   "element": "TEST-02",
+   "statement": "Minimum evidence is claim-based (no universal N, Sharpe floor or 'four-week PASS'): definition/permission → one verified signed source + reader; code → source + matching build; runtime connection → one real producer→consumer trace + failure probe; regime → known-at positive/negative/transition replay; opportunity discovery → eligible-event denominator incl. missed/filtered + sentinel; prediction → frozen forecast before outcome + null + simple comparator; paper execution → real-feed decision + fill/partial/non-fill + cost/cash reconciliation; repeatable net edge → predeclared new outcomes after cost + capacity/decay + baseline; diagnostic improvement → matched case vs incumbent examiner; preventive learning → later genuinely different case; live net cash → separate permission + external settlement.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-091",
+   "part": 1,
+   "concept": "Minimum evidence",
+   "type": "Procedure",
+   "element": "TEST-02",
+   "statement": "Statistical sample plan: define estimand, independence unit, effect size, error tolerances from materiality/signed thresholds, trials tried, sequential protocol (predefined error spending), regime heterogeneity, autocorrelation and effective N (illustrative n_eff ≈ n / (1 + 2·Σρ_k); use block bootstrap where appropriate). If power cannot be reached in the horizon: NOT_YET_ESTIMABLE, continue locked observation or switch to a faster horizon. Clustered trades are not independent merely because numerous.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-092",
+   "part": 1,
+   "concept": "Minimum evidence",
+   "type": "Rule",
+   "element": "TEST-02",
+   "statement": "Value of information for optional tests = expected improvement in correct next decision and milestone outcome − full test/latency/opportunity cost; reject when not positive or not credible. Where no signed statistical threshold exists, any threshold is an explicitly proposed research rule, never ratified Judge acceptance.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-135",
+   "part": 1,
+   "concept": "Edge & execution",
+   "type": "Rule",
+   "element": "TEST-02",
+   "statement": "False-discovery controls: preregister context and comparator, capture all attempted variants, as-of testing, at least one new unobserved future evaluation; challenge parameter cliffs, regime selectivity, time sync, source independence, full costs. Keep NO_TRADE if no eligible net advantage. Champion + simplest adequate comparator + one materially different challenger only while new evidence could change the action; reversible versioned promotion via existing owner; track decay, capacity, regime limits; never infer a global pinnacle from one regime.",
+   "latest_version": "V6.0",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-805",
+   "part": 1,
+   "concept": "Edge & execution",
+   "type": "Rule",
+   "element": "TEST-02",
+   "statement": "Tradable-edge claim requires: PIT eligibility/rights; registered mechanism with trial-count/selection-bias audit; OOS and prospective decision evidence; realistic spread/fees/slippage/impact/funding/borrow; liquidity & capacity; regime/decay bounds; operational compute & maintenance cost; benchmark and NO_TRADE comparators; independent outcome reconciliation and risk survival. Deflated Sharpe/PBO are conditional diagnostics, never sole oracle or auto-pass threshold.",
+   "latest_version": "V5.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-3196",
+   "part": 3,
+   "concept": "Startup qualification workload on known 22-Oct defects",
+   "element": "TEST-02",
+   "statement": "Independently reconstruct, without assuming they persist: three missing §42 instruments; 4/30 paper evidence; creation funnel starvation; first-read/duplicate holdout ambiguity; judge-vs-forward averaged-position mismatch; release HEAD-vs-adopted lag; health planted misses and RED authority mismatch; human-first findings; learning/alert outputs lacking decision consumers. Each gets a present-tense status RESOLVED / PERSISTS / REGRESSED / DIFFERENT_CAUSE / UNKNOWN linked to current receipts, plus why the original mechanism didn't catch it sooner. Also test one hidden dependency not in the seed list, one valid control that must not be weakened, one erroneous gate to challenge, and one missed human insight on an unseen analogue. Qualification never self-awarded; a clean dashboard, filled document, passing seeded examples or a large new fault register does not qualify.",
+   "relation": "OVERLAPS",
+   "nearest": "PV-2066"
+  },
+  {
+   "id": "PV-3218",
+   "part": 3,
+   "concept": "Progress axes and P0–P6 claim grades; under-crediting rejected",
+   "element": "TEST-02",
+   "statement": "Independent axes LOCAL_CORRECTNESS, NECESSARY_ENABLER, ACCEPTED_OUTCOME, CRITERION_CLOSURE, CAUSAL_PATH_IMPROVEMENT, PROSPECTIVE_REPEATABILITY, NET_RESOURCE_VALUE, PROTECTED_FLOORS, ETA_EVIDENCE_QUALITY (VERIFIED/REJECTED/UNKNOWN/NOT_APPLICABLE); combined claim never stronger than any required axis. Grades P0_ACTIVITY, P1_LOCAL_VERIFIED, P2_DEPLOYED_NECESSARY_ENABLER, P3_ADMISSIBLE_POSITIVE_OUTCOME, P4_CAUSAL_MILESTONE_CONTRIBUTION, P5_REPLICATED_CONTEXT_TRANSFER, P6_COMPARATOR_SUPERIOR_COMPOUNDING (scoped claim categories, not authority or exit state). Verified blocker removal: independent reproduction, root cause vs alternatives, frozen counterfactual, scoped fix, adopted release + consumer witness, negatives/regression/rollback, durable recheck, and separate proof it moved a binding constraint — else REPAIR_VERIFIED_NO_MILESTONE_LIFT, not SOLVED_FOR_MISSION; quiet monitor → check sentinel/negative-control observability first. Judge also rejects under-crediting (real accepted observation, working missing connection, superior documented no-trade, repaired high-consequence safety weakness, lower-bound feasibility increase, validated cheap high-information experiment), bounded by verified effect.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-100"
+  },
+  {
+   "id": "PV-3223",
+   "part": 3,
+   "concept": "Self-deception red team and oracle qualification",
+   "element": "TEST-02",
+   "statement": "Planted negatives: green health with missing paper outputs; monitor suppressing reds; open-order reduction from purged logs; rising rows without unique observations; synthetic trades labelled prospective; repeated holdout to improve pass; backtest improving after dropping costs; scorecard flipping NOT_MET→UNMEASURED; stale recall gate presented fresh; same-model Judge and Builder appearing independent; wrong UTC cutoffs; inherited release label with wrong process; paper/live network routes confused; false permission denial; redrawn P80; 'credit saving' from dropping necessary tests; survival capital depleted while local metrics rise; true improvement withheld until MET. The measurement oracle passes known-answer, arithmetic invariant, source independence and corruption/revocation tests before grading others; a failed oracle disables affected claims only; check Judge/data common-model lineage.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1017"
+  },
+  {
+   "id": "PV-3225",
+   "part": 3,
+   "concept": "Snapshot/progress edge acceptance A–L",
+   "element": "TEST-02",
+   "statement": "A baseline file integrity; B live read-only refresh with source/time/mode/data-rights proof; C correct seven-state classification incl. UNMEASURED vs NOT_MET; D matched-pair and non-comparable cases; E known-answer trend/accounting test; F false-progress negatives and a legitimate undercredit positive; G observed adopted consumer effect for a consequential repair; H no capital/Sharia/security breach, clean rollback; I 24-hour bounded assessment with ETA or NOT_ESTIMABLE; J credit-efficient monitoring vs richer report; K weekly/fortnightly replication with drift alert; L Judge approval with scope/expiry. Offline comparator validates structure only — cannot certify Windows deployment, edge, Sharia or capital authority. Failure → NOT_QUALIFIED for that claim with first divergent cause, owner, test, recheck. New versions cannot discard the 22-Oct baseline or erase failed predictions. Objective: raise chance of surviving to and qualifying for the milestone at shortest credible time — not maximising snapshots, ticket counts or vocabulary.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2034"
+  },
+  {
+   "id": "PV-3234",
+   "part": 3,
+   "concept": "Tolerance Passport and per-claim confidence (no single conviction number)",
+   "element": "TEST-02",
+   "statement": "Every material threshold: protected/adjustable class, definition/units, ratified source, context, baseline and uncertainty, horizon/expiry, warning and stop thresholds, change envelope, fitness evidence, owner, oracle, version, last recalibration, rollback, trigger. Categories: (a) identity, conservation, authority, time ordering, Sharia/legal/security, signed release — no arbitrary tolerance; (b) tick/lot/currency rounding — instrument-defined; (c) latency/freshness — signal-decay and SLO-tested; (d) statistical edge/calibration — preregistered power and familywise control; (e) costs/risk — actual venue/contract costs, tested tails; (f) operational SLO/recovery — calibrated leading indicators; (g) spend/attention — empirical value per cost. MISSING_PASSPORT = unqualified adaptive gate, not adjustable to pass. Per-claim confidence record (proposition, comparator, data, independence, sample, oracle, calibration, lower bound, deployment proof, contribution, authority, expiry, limitations); unknown ≠ false; absence of fault ≠ proof of capability.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1530"
+  },
+  {
+   "id": "PV-3236",
+   "part": 3,
+   "concept": "Mission-claim gate & gap router tools; Mission Convergence Receipt; no-silent-completion ladder",
+   "element": "TEST-02",
+   "statement": "amos_v919_mission_claim_gate.py audits structural admissibility of claims, validates artifact hashes, rejects conflations (wrong/missing artifacts, same-origin witness, synthetic paper labelled forward, no exit act, expired evidence, unverified adapter, unjustified frontier claim); amos_v919_gap_router.py turns the v9.18 test manifest into a prioritised first-action packet keeping every test NOT_RUN; neither can exceed STRUCTURALLY_ELIGIBLE_PENDING_INDEPENDENT_ADJUDICATION without external attestation. Mission Convergence Receipt per consequential event (sources, objective, seven states, M/E/F, unknowns, gaps, comparison, next action + second workstream, oracle/stop, cost cap, remedy, authority, verdict, consumer effect, ETA confidence, credit budget, rollback, recheck); output NO_MILESTONE_LIFT rather than narrative credit. Ladder: DOCUMENT_INTEGRATED ≠ RUN_ADAPTER_BOUND ≠ SAFE_TEST_READY ≠ M_PASS ≠ E_PASS ≠ F_PASS ≠ Stage-1 exit ≠ Stage-2/3; environment change invalidates scoped qualifications.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2028"
+  },
+  {
+   "id": "PV-3249",
+   "part": 3,
+   "concept": "Commissioning claim states and readiness gates C0–C11",
+   "element": "TEST-02",
+   "statement": "States: SPECIFIED, ADAPTER_BOUND, SAFE_TEST_READY, MECHANICALLY_QUALIFIED, ECONOMICALLY_QUALIFIED, FORWARD_EVIDENCE_IN_PROGRESS, INDEPENDENTLY_PROVEN, MILESTONE_CONTRIBUTION_VERIFIED, EXPIRED/REQUALIFICATION_DUE, NOT_RUN, PROTECTED_STOP, INCONCLUSIVE; evidence and authority states separate; no automatic upward conversion; a full-master fold-in, offline self-test, health verdict or code commit is not operational closure. Gates: C0 estate accessible and effective policy verified; C1 contract + readers mapped; C2 isolated signed adapter bound, network/account kill proved; C3 frozen fixture/oracle qualified with negatives; C4 known-signal M against adopted runtime; C5 economic tests preregistered; C6 candidate admitted or falsified with next alternative; C7 prospective paper initiated safely; C8 Stage criterion instruments/PRL/recall/learning/credits/governance measured; C9 consequential repair and withheld action-choice variant proven; C10 independent receipt, ETA uncertainty, Stage-1 status; C11 Stage-2/3 retrieved. READY_FOR_COMMISSIONING = C0–C3 passed; C0 can't be inferred from a package written outside the estate.",
+   "relation": "OVERLAPS",
+   "nearest": "PV-603"
+  },
+  {
+   "id": "PV-3262",
+   "part": 3,
+   "concept": "Tolerance classes (hard/statistical/temporal/economic) and dynamic recertification",
+   "element": "TEST-02",
+   "statement": "Hard (fixed by ratified source, not adjustable for speed): zero unauthorised orders, permission identity, provenance/time, no first-holdout re-read promotion, signed release, Sharia/legal/risk bounds, Stage-1 paper floor of 30 independent eligible observations and the separate recall/precision gate; drafts/provisional measures aren't automatically binding. Statistical: estimand, target, sample unit, autocorrelation/cluster adjustment, interval, minimum practical effect, sequential stopping and multiple-trial correction before inspection; M14 sample and scenario gates read from the ratified reader, no rounding away shortfalls; insufficient data → UNMEASURED/INSUFFICIENT_POWER. Temporal: freshness, decision validity, ETA confidence and consumer delay from strategy half-life, data delay and SLO budgets; no universal 5%/10%/fixed-hour targets; hard gates have no grace period. Economic: bitemporal cost per instrument/venue/size/date, no default zero; tracking tolerance from measured cost error and edge sensitivity before prospective test. New regime/source/model/instrument/platform/release/policy/strategy/cost assumption invalidates affected leases — requalify smallest scope; missing → TOLERANCE_NOT_QUALIFIED.",
+   "relation": "EXTENDS",
+   "nearest": "PV-091"
+  },
+  {
+   "id": "PV-3265",
+   "part": 3,
+   "concept": "Proof gates P0–P6 (document → Stage-1 closure)",
+   "element": "TEST-02",
+   "statement": "P0 document-level (v9.15 retained, specific cards, no conflicting permission, gaps marked — not live proof); P1 safe commissioning (release, policies, isolation, oracle, reader, rollback; absent tools escalated); P2 mechanical proof (H03–H05 → MECHANICS_QUALIFIED for scoped mode); P3 economic candidate proof (E1–E7 survivor, or scoped no-edge + next bounded experiment = diagnostic progress, not trading-capable); P4 prospective paper proof (synthetic can't satisfy; 30-count alone not economic proof); P5 autonomous consequential correction + withheld variant; P6 Stage-1 closure (seven MET + reserved declaration). Losing hybrid components are rolled back keeping reusable evidence; if neither route succeeds, stay with safest incumbent, run highest-value alternative, report calibrated inadequacy; no SOLVING_QUALIFIED/EDGE_QUALIFIED/STAGE1_COMPLETE without receipts. (Distinct from 0L.9 P0–P6 and 0H P0–P6 grades — label collision.)",
+   "relation": "EXTENDS",
+   "nearest": "PV-2014"
+  },
+  {
+   "id": "PV-3290",
+   "part": 3,
+   "concept": "Four evidence layers, mission safety case and 12-test mission acceptance battery",
+   "element": "TEST-02",
+   "statement": "Layers never collapse: (I) contract/design; (II) verified local test; (III) adopted end-to-end runtime and consumer observation; (IV) accepted real prospective economic and milestone outcome; Judge record per claim (claim_id, scope, context, sources, oracle, mode, comparator, result, uncertainty, adverse test, owner, expiry, falsifier); J0–J5 grades per claim and MET/NOT_MET/UNMEASURED separate. Safety case per high-consequence capability: CLAIM → ARGUMENT/MECHANISM → EVIDENCE → COUNTEREVIDENCE → FAILURE_ENVELOPE → MITIGATION → CONTINGENCY → OPERATIONAL_LIMIT → REVIEW_TRIGGER, incl. fault-injection/recovery for data, code, connector, model, strategy, authority, release and Judge failures; unverified Judge/oracle is itself material. Battery: deployed release by runtime witness; seven criteria reconstructed; diagnostic paper lifecycle with negatives/rollback; economic tests incl. no-edge rejection; historical failure causally fixed via adopted consumer; unseen related defect detected/repaired/verified; protected no-action selected; adverse approval states rejected and escalation witnessed; no repeat of ineffective repair without information gain; health and milestone updated without false MET; cost attribution and cheaper/no-worse test; recovery and contamination confinement. Full self-rectification claim fails until all applicable tests pass in the claimed environment.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2005"
+  },
+  {
+   "id": "PV-3292",
+   "part": 3,
+   "concept": "Dynamic threshold derivation and explicit do-not-do list",
+   "element": "TEST-02",
+   "statement": "Non-hard thresholds from documented baseline_window, stratification, sample/effective n, method, uncertainty, FP/FN cost, latest_safe_response, freshness horizon, warning, stop, review expiry, narrowest valid context; absolute invariants (order conservation, signed authority, provenance, Sharia FAIL, forbidden action, identity, release hash, no unauthorised broker call) zero deviation; rounding by venue/canonical precision. Latency examples non-normative: warn when probability of missing next event exceeds a preregistered false-alarm budget conditional on opportunities; unknown/regime-changed distribution → UNKNOWN_WITH_PROBE, no fictional 5-minute or 95%; edge thresholds from ratified Judge, never from the sealed labels being judged; unassessable quality → EFFICIENCY_UNKNOWN. Don't: raise trade frequency to please dashboards; weaken hard gates; suppress warnings on last failed attempt; retry ambiguous broker actions without reconciliation; repeat multi-agent analyses where a deterministic oracle suffices; overfit holdouts or hide rejected routes; treat missing observations as negative edge evidence; retry endlessly after the separating test failed to change hypotheses.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1206"
+  },
+  {
+   "id": "PV-3306",
+   "part": 3,
+   "concept": "False-positive/false-negative challenge cases for progress claims",
+   "element": "TEST-02",
+   "statement": "Deliberately: close health tickets without consumer effect; raise paper counters without cash/position reconciliation; change regime labels after the fact; relax a validity gate; increase strategies on reused holdout; cut credit by skipping critical tests; award ETA gain with a jointly binding criterion remaining; suppress valid enabling progress because Stage-1 is unmet; improve returns only through unmatched market exposure; claim full adoption from a copied document; pass a claim with a self-issued Judge signature — the checker and Judge must reject false claims and credit true enablers, then require an executable next step; check stale evidence, baseline drift, multiple comparisons, source dependence.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2068"
+  },
+  {
+   "id": "PV-3315",
+   "part": 3,
+   "concept": "GatePassport and variance hierarchy V0–V6",
+   "element": "TEST-02",
+   "statement": "Two risk surfaces: isolated paper (no capital exposure but model/data cost, privacy/IP, false evidence, latency, operational risk) vs real capital (adds position loss, venue, Sharia/legal, conduct); permission model enforces boundary under stale config and broker reconnect; paper allows broader research parameter exploration but not contaminated tests, falsified transactions, live attempts or unpermitted instruments; keep capital ceiling and Sharia-SCREENED status until the right authority changes them. GatePassport: rule ID/version/source, hazard, stage/mode, implementer/consumer, oracle, alternatives KEEP/REFINE_SCOPE/CORRECT_IMPLEMENTATION/ADAPTER/QUALIFIED_SHADOW_CHALLENGE/CONSOLIDATE_DUPLICATE/DEFER/RETIRE_IF_AUTHORISED, observed false-allow/deny on labelled samples, admitted opportunity, adverse outcome, P80 proof effect, cost/latency, authority, requalification/rollback; no 'dial risk down/intelligence up'; shadow verdicts inherit no permission. V0 zero tolerance (authority escape, Sharia prohibition, live/paper boundary, order/position identity, provenance substitution, contamination, data rights, capital escalation); V1 tick/lot/fee rounding; V2 time/freshness/latency from signal half-life and arrival distributions; V3 statistical from preregistered estimand/power/dependence/multiplicity; V4 economic risk bands from net-of-cost lower bounds, drawdown, stress, capacity; V5 health/recovery from incident impact, lead time, RTO/RPO, false-alarm burden; V6 model/compute spend and retry budgets from marginal decision value and runway; each adaptive threshold needs owner, baseline, method, units, range, sampling minimum, uncertainty, hard floor, warn/stop, reset, version, expiry, challenger, rollback; else UNQUALIFIED_TOLERANCE + bounded nonlive calibration. Paper may run multiple preregistered risk settings; only qualified settings transfer. Governance matrix incl. emergency/recovery; trace paper research denied by live-only G4/G5 rules.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1530"
+  },
+  {
+   "id": "PV-3316",
+   "part": 3,
+   "concept": "Mission Progress Oracle; two progress axes; stagnation red flag",
+   "element": "TEST-02",
+   "statement": "Independent read/grade procedure under existing Judge/evidence owners: freeze B_before, intended outcome, mechanism, alternatives, comparator, expected delta, negative controls, horizon, cost, bounds, dependencies, signature; record matched B_after or NOT_DIRECTLY_COMPARABLE with bridge; implementer can't score own success. Axis A component gain: ACTIVITY, LOCAL_CORRECTNESS, ADOPTED_ENABLER, ACCEPTED_OUTCOME, CAUSAL_MILESTONE_GAIN, REPLICATED_VALUE, SCOPED_FRONTIER_SUPERIORITY; axis B criterion state MET/NOT_MET/UNMEASURED with no weighted compensation; lowering detector coverage, removing readers, deleting tickets or changing denominators can't produce gain; a necessary deployed adapter earns enabler credit at 0/7 MET. ETA changes require evidence that a necessary dependency or critical overlapping path changed; effective observation rate = unique eligible events × admission × execution × maturation × admissibility with clustering; preserve frozen forecasts for regret; survival probability from runway and collection horizon. Compounding: matched historical and withheld future problems, adjusted for mix/regime/difficulty; may be monotonic, intermittent or negative; jittered delayed rechecks; retire negative transfer. Stagnation red flag: green health with absent paper proof, repairs without results, stalled evidence, adverse forecast errors, rising cost per valid result, persistent false-deny, misaligned Apex/AMOS answers; repeated abstention must be explained and one counter-hypothesis tested; Judge may say NO_VERIFIED_PROGRESS or UNDECIDABLE.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2005"
+  },
+  {
+   "id": "PV-3330",
+   "part": 3,
+   "concept": "4-of-30 throughput waterfall and challenge of the 30 rule",
+   "element": "TEST-02",
+   "statement": "Waterfall: eligible market/instrument-time → valid data → tradable strategy at right regime → signal → qualifying intent → paper engine scheduled → pessimistic fill at realistic size → closed outcome → cost-valid reconciliation → independent admissible observation → scored receipt; per link observed/missed events, reason, gaps, uncertainty, counterfactual regained events. Units not interchangeable: trades_this_step, fills, round trips, order events, independent pooled n; validate family–venue pooling/correlation, silence reasons, parked cells, station vs 0/1, cost refusals; extrapolate maturity range from real rates or report not estimable. Challenge 30: adopted T-R3 claim/estimand, power, type-I/II, independence, repeated looks, effect size; compare fixed n with prospectively registered group-sequential/sequential designs, effective breadth, justified hierarchical pooling, preserving type-I control and user-approved rule changes; no retrospective lowering, replay substitution, manufactured fills or correlated counting. Causes to test: few signals, unqualified candidates, data/cost faults, forward deployment mismatch, correct gates, observation duration, faulty accounting, interaction; genuine scarcity → redirect discovery.",
+   "relation": "EXTENDS",
+   "nearest": "PV-091"
+  },
+  {
+   "id": "PV-3331",
+   "part": 3,
+   "concept": "Creation starvation funnel and Judge/holdout/proposal integrity",
+   "element": "TEST-02",
+   "statement": "Unique-cell replay-safe funnel: universe → data permitted/readable → spawn feasible → pilot → screen → each g1 door → g2/SPA → first holdout read → distinct final pass → registry intake → T0 parity → T1 valid observation. Shadow challenger gates vs incumbent on sealed fixtures with known-invalid and plausibly valid candidates; compare false passes/denials, net OOS utility, proof production, cost; question search space, assets, regimes, features, multiplicity, thresholds, horizons, vendor faults, sparsity, complexity; never make a broken strategy pass by lowering evidence. Integrity: pre-registration before data, first holdout verdict of record, full trial pool, frozen spec hashes, reproducible Judge; test cannot-fail gates, wrong units, return/FX conversions, missing/zero cost, shadow validators built but never reached, override/revoke semantics, order race, settlement; re-read cells can't gain a pass; verify D7 adaptation records by class and horizon and that proposal scoring is invoked and consumed; proposals can't self-appoint Judges or change protected rules.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-071"
+  },
+  {
+   "id": "PV-3360",
+   "part": 3,
+   "concept": "Three-dimension snapshot, adoption statuses and CT01–CT30 test families",
+   "element": "TEST-02",
+   "statement": "Snapshot dimensions: (i) mission gate status and freshness; (ii) Brain contribution vector per owner/combination (work, cost, causal outcome, protected wins, blockers, confidence); (iii) trading-market qualification vector (API coverage, universe, mover-detection truth, funnel yields, edge evidence, paper ledger quality, economic/risk comparisons); each with provenance hash, release, as-of, oracle, changes since B0. Adoption statuses NOT_ASSESSED, RETAINED_UNCHANGED, ADOPTED, PARTIAL, ADAPTED, ENHANCED, SHADOW, DEFERRED, REJECTED, RETIRED, ROLLED_BACK; only ACTUAL_ADOPTED_RELEASE+CONSUMER_WITNESS earns operational credit; prompt import ≠ deployment. CT01–CT30 (machine-readable matrix) cover release identity, responsibility tracing, shared state, duplicate questions, coalition interactions, data APIs, tickers/corporate actions, stale as-of, eligible universe, hindsight-free movers/losers, benchmark comparability, regime value, candidate funnel, after-cost edge, calibration, abstention, paper lifecycle, venue/fee drift, risk policy, protected authority, repair/rollback, cross-component transfer, MetaBrain efficiency, runway, ETA veracity, oracle integrity, novel shocks, missed-opportunity attribution, search direction, future milestone readiness; none asserted run; TESTS_PASSED_OFFLINE ≠ TRADING_CAPABLE or PROOF_OF_EDGE; don't block an earlier safe paper fixture on irrelevant tests.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1408"
+  },
+  {
+   "id": "PV-3374",
+   "part": 3,
+   "concept": "False-positive/false-negative challenge scenarios; metric classes; opportunity-audit classes (IC-10)",
+   "element": "TEST-02",
+   "statement": "Inject: incorrect reference price; corrupted shared data; reused-holdout pass; unadopted candidate release; valid paper signal rejected by live-only gate; forbidden real endpoint allowed; trade counter without ledger; no-fill mistaken for execution failure; favourable backtest with negative after-cost expectancy; more accurate regime classifier with worse decisions; miscalibrated high conviction; missed valid simple strategy; hindsight-chosen asset; healthy dashboard without evidence; progress metric up with binding criterion unchanged; credit down by skipping validation; faulty reference; Apex better than reference; both fail; false missed opportunity under correct abstention; strategy pass that can't mature before runway exhaustion; keep negative learning evidence. Metric classes EXPERIMENT_RUN, LOCAL_CORRECTNESS, ADOPTED_ENABLER, ACCEPTED_OUTCOME, CAUSAL_MILESTONE_GAIN, REPEATABLE_TRANSFER, SCOPED_FRONTIER_QUALIFIED. Missed opportunity must be observable then, eligible, executably plausible after contemporaneous cost/risk/constraints and distinguished from hindsight: UNOBSERVED, UNRECOGNISED, MISVALUED, FALSE_BLOCKED, MISTIMED, UNEXECUTED, UNRECONCILED, JUSTIFIABLY_DECLINED.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2030"
+  },
+  {
+   "id": "PV-3381",
+   "part": 3,
+   "concept": "Balanced panel-quality measures, regret challenge and percentile/ComparatorPassport",
+   "element": "TEST-02",
+   "statement": "Measures (no composite PASS): true failure detection and false-alarm/over-fix; opportunity coverage and value-weighted recall vs an independently established eligible reference set; missed value interval and false-action downside; correct action/abstention under PIT; first-cause localisation and repair accuracy; incremental accepted paper/Stage-1 evidence; time to decisive test/deployment and critical-path impact; transfer; cost/latency/runway; protected failures and false permission/refusal; label denominators and coverage; no reference set → OPPORTUNITY_RECALL_NOT_ESTIMABLE. False positive (crediting activity, spurious edge, invalid paper, local repairs) and false negative (under-crediting enablers, missing reconciled observations, ignoring simpler strategy or faster route) both tested. Regret at frozen historical points vs specialist, hybrid, no-action; prospective sealed cases before superiority claims. Percentile: preregistered metric and target (e.g. top 1% aspiration) only with a representative peer distribution and lower-confidence bound; else PERCENTILE_UNESTABLISHED plus dominance/non-inferiority on feasible panel; 18 or 30 lenses can't qualify without external outcomes. ComparatorPassport: task class, ground truth, regime, eligible assets/timeframes, rights, frozen source/time, comparators, prior case exposure, cost, latency, risk, paper/live limits, opportunity miss rate, causal evidence production, persistence, uncertainty, expiry; FRONTIER_CANDIDATE ≠ authority or exit. Positive search at each impasse: one transparent strategy, different eligible asset/timeframe, simpler no-regime model, cost-aware horizon, stronger data source, independent executor, different ratified proof route, safer/cheaper stack.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2030"
+  },
+  {
+   "id": "PV-3399",
+   "part": 3,
+   "concept": "Paper yield decomposition and six alternatives to the n=30 floor",
+   "element": "TEST-02",
+   "statement": "'We need more trades' is not a root cause. qualified observations/time = eligible opportunities × valid signals/opportunity × admitted strategies/signal × scheduled paper exposure × execution/fill eligibility × successfully logged and reconciled events × independence/quality adjustment — each traced through the same frozen spec, release, instrument, venue, dates, cost basis; check trades_this_step matches the scored metric; separate natural low signal frequency from missing scheduling, blocked intake, cost refusals, unit seams, old releases, unimplemented averaged-position forward execution, invalid pooling. The floor of 30 is a rule, not a law of nature: challenge its estimand, dispersion, correlation, power, false-pass rate, multiplicity, loss tolerance; compare (a) keep n=30 with better throughput, (b) preregistered valid pooling of comparable independent streams, (c) preregistered sequential confidence sequences/alpha-controlled testing, (d) a different equally decision-relevant validated precision estimand, (e) broader permissible opportunity universe, (f) staged claims where early evidence earns only limited rights, not Stage-1 exit; any change approved before new evidence is inspected, versioned, benchmarked for false-pass/false-fail, challenged, never retrospectively manufacturing an exit; simulation/replay can't replace paper without an authorised contract change. Output: stage yields, minimum credible observation ETA per route, independent statistical review, hold/approve/retire.",
+   "relation": "EXTENDS",
+   "nearest": "PV-091"
+  },
+  {
+   "id": "PV-3400",
+   "part": 3,
+   "concept": "Creation-funnel, Judge/holdout and health probes (Gold std §8.2–8.4)",
+   "element": "TEST-02",
+   "statement": "Creation: transition-by-transition qualified yields, opportunity-adjusted rates, cost, time; distinguish lack of profitable mechanisms from overrestrictive/broken screening; probe sample_sufficiency, kc1_risk_gate, kc3_fragility, data eligibility, pilot unit correctness, cost assumptions, search targeting, shape mapping, hypothesis diversity, staged filters, actual judge invocation; replay saved negative controls and distinct frozen candidates — never consume held-out cells to diagnose; plant 'reject all' and 'pass all' cases; relaxation needs a prospective error-and-risk study. Judge/holdout: reconcile 23 pass rows, 17 distinct, 14 admitted, 15-row registry incl. baseline; trace each missing/duplicate through decision, hold, refusal, effective-trial ledger; first-read verdict, later-read upgrades, KC4 all trials, frozen spec vs forward signals; contaminated → quarantine, fresh prospective evidence; confirm pass revocation works. Health: every material claim and K01–K18 fault class — detector exists, reachable, can fail, fixture planted, verdict authorised to act, freeze board/consumer responds, recovery observable; noticed-but-no-protection-change isn't caught; false green and false RED, missed external discoveries, shadow-only checks, unexercised protocols, unwatched schemas, built-not-called; collapse duplicate detectors; route high-confidence critical failures to earned authority; never silently promote a weak RED.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2080"
+  },
+  {
+   "id": "PV-3404",
+   "part": 3,
+   "concept": "Risk-adaptive assurance tiers, checker challenge and 'conclusive for a bounded claim'",
+   "element": "TEST-02",
+   "statement": "Routine/reversible: direct evidence + one discriminating check + replayable receipt, sampled second review; material cross-component/ETA: second independent method/data path with disagreement handling; critical safety/capital/reserved authority/evidence integrity/contract change/irreversible/contradictory: third independent adjudication + human/specialist authority. Challenge the checker: positive/negative controls, planted faults, blind holdouts, metamorphic properties, perturbation, boundaries, fault injection, test-of-tests; record sensitivity, specificity, undetected critical classes, false hold/deny costs, coverage gaps separately; aggregated 'green share' never sufficient; never rerun protected holdouts to test the tester. Conclusive for a bounded claim only when scope/time/source/uncertainty explicit, material rivals tested or contained, mechanism invoked in deployed path, contradictions adjudicated, and a fresh independent challenge can't overturn the decision within tolerances.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2033"
+  },
+  {
+   "id": "PV-3414",
+   "part": 3,
+   "concept": "v4 safe-first operator checklist (nineteen receipts)",
+   "element": "TEST-02",
+   "statement": "Owner accepts wording with signed versions; contract/rulings/releases reconciled at as_of; capability/owner inventory without duplicates; seven proof contracts each with producer, oracle, owner, expected time, validation, ambiguity state; runtime/consumer paths witnessed or labelled missing; all material inputs in the causal map; current/joint/future cuts and ETA bounds; paper-event and creation waterfalls reconciled with unique IDs, units, first-holdout rule; early human packets delivered with latest-safe dates; blind combined-fault challenger suite vs incumbent and simplest baseline; open-world test generating a previously unspecified relevant question unaided; test factory producing fresh challenges not derivable by parameter substitution from Q01–Q26; ≥1 MetaDiagnosticFailure improved through unseen transfer; ≥1 intervention with adopted invocation and witnessed effect; ≥1 human-discovered omission generalised and proven on an unseen case; stagnation/failed-prediction triggers cause unprompted escalation; floors preserved, rollback tested; duplicate low-value process retired or justified; only then OPERATIONALLY_QUALIFIED.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2013"
+  },
+  {
+   "id": "PV-3434",
+   "part": 3,
+   "concept": "Final package assurance: verified items, schema defect and eighteen unresolved runtime dependencies R01–R18",
+   "element": "TEST-02",
+   "statement": "Verified (29 Oct): v9.22 Markdown is an exact substring of v9.23 with 0D ahead; catalogue 78 unique IDs (Q01–Q32, V22-01–V22-30, L01–L16) all NOT_RUN; bundle restores omitted commissioning references; schema defect amos_v921_commissioning.py plan KeyError 'decision_to_change' on L01–L16 → amos_v923_unified_test_router.py writes a separate normalised matrix (original unchanged; all 78 process with zero schema-invalid results); offline checkers rerun (v9.21 commissioner, v9.22 checker, v9.23 lens gate, T01 fixture) — reference-only; master rendered at 326 pages; SHA256SUMS for accidental-change detection, not signatures/authority. Unresolved (owner → evidence): R01 estate path/process/signed release (AMOS/operator → process↔release↔consumer trace); R02 current ratified North Star/Mission/Stage-1 and exact Stage-2/3 contracts (mission governance/reserved owner → contract hashes, authority chain); R03 three-Brain topology/mandates/authority (AMOS, Apex, MetaBrain → cross-Body traces, conflict/misuse tests); R04 read-only input access, rights, time semantics, qualified market sources; R05 isolated T0/T1 adapter and writable fixture; R06 independent paper accounting and fill/cost rules (Apex/Judge); R07 credible tradable mechanism (Apex/quant examiner); R08 prospective paper reader, maturity, sample rate; R09 seven Stage-1 producers and readings; R10 paper vs real capital authority, Sharia/legal/data permissions; R11 autonomous repair edit/test/deploy/rollback; R12 real billing and cause of accelerated credit consumption; R13 adoption states per clause/component; R14 cross-body question reuse and fresh evidence leases (Q02/Q03/L11); R15 independent B0, matched comparator, credible ETA; R16 repeated successful problem-solving and economic improvement; R17 contextual top-percentile/frontier evidence; R18 unknown unknowns and opportunity-blindness detection effectiveness. If some are already qualified in the incumbent, retain and document rather than rebuild. Disposition: READY_FOR_CONTROLLED_FOLD_IN; deployment NOT_ATTESTED/TESTS_NOT_RUN; mission/edge/ETA NOT_ESTABLISHED.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2001"
+  },
+  {
+   "id": "PV-3437",
+   "part": 3,
+   "concept": "Closure-claim table: minimum evidence vs never-substitute",
+   "element": "TEST-02",
+   "statement": "Document received: package hash/extraction (≠ adopted capability). Component adopted: approved source/config delta, signed release, running consumer (≠ commit/file copy). Local fault fixed: reproduced cause, tested patch, consumer effect, no protected regression, delayed recheck (≠ alert disappearance/ticket closure). Necessary enabler gained: previously absent mechanism now operates, externally witnessed (≠ milestone exit). Mechanical paper works: adopted isolated T0/T1 trace + independent ledger and negatives (≠ offline fixture PASS). Economic edge: frozen causal strategy, unbiased evidence, realistic costs, strong comparator, uncertainty (≠ backtest selection/synthetic trades). Qualifying prospective paper: preregistered genuine observation IDs, reconciliation, matured accepted reader (≠ counters/replay). Stage-1 exit: seven independently MET + reserved declaration. ETA reduced: matched B0/Bt, causal dependencies, uncertainty, joint criteria, comparator (≠ claimed faster repair). Repeated solver capability: novel held-out repairs with deployed results, cost, decay monitor (≠ one planted fault). Frontier/top-percentile: representative cohort, strong comparator, repeated held-out prospective outcomes, scoped validity/expiry (≠ large design or lens count). Go/no-go: READY_TO_FOLD_IN; ADOPTED_PARTIAL/ADOPTED_FULL_SPEC; COMMISSIONING (≥1 real test with exact input/entrypoint, permission, oracle, owner); CAPABILITY_QUALIFIED; MISSION_CONTRIBUTION_QUALIFIED; MILESTONE_EXITED. Missing implementation item → MISSING_BINDING with field, owner, access request or smallest adapter test; not a defect requiring another 300-page refold.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2006"
+  },
+  {
+   "id": "PV-3443",
+   "part": 3,
+   "concept": "EXISTING ESTATE RULE: milestone scorer states and reason classes",
+   "element": "TEST-02",
+   "statement": "Source adaptive_apex/health/milestone_score.py (docstring F53/CL-154) and scripts/score_milestone.py (do not run — writes history). MET = declared criterion satisfied on admissible evidence; NOT_MET = evaluated on admissible evidence and failed; UNMEASURED = anything else with reason class NO_INSTRUMENT, NO_RECORD, BELOW_FLOOR, AWAITING_HORIZON, NO_OCCASION, STALE, POSTDATES_RUN, READER_ERROR; 'UNMEASURED never converts to NOT_MET and never counts' (R4 clause c); no 'N of 7' tally by design — milestone line reads 'exit evidence COMPLETE or INCOMPLETE'; reading shelf life 90 days (SHELF_LIFE_DAYS, a priori, self-resolved provisional R-F53-2); criteria for measures 2, 3, 7 are R-F53-3 self-resolved PROVISIONAL until Hussain confirms; measure 4's criterion is milestone 14's own; measures 1, 5, 6 have NO criterion (ARCH-06 §42 makes success criteria the owner's pre-registration and none exists); the score never declares exit — that is Hussain's act; honest limit: history store is shadow, read by no decision path; nightly receipt HC.milestone.stage_exit is shadow. Evidence modes: SIMULATION, REPLAY, SHADOW, PAPER, MICRO_LIVE, CONTROLLED, SCALED; at least one MET must rest on PAPER or better.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2005"
+  },
+  {
+   "id": "PV-3445",
+   "part": 3,
+   "concept": "EXISTING ESTATE RULE: evidence rules R1–R4, evidence grades, G6-2 definition, pre-registration, costs, determinism, Sharia, governance, counting",
+   "element": "TEST-02",
+   "statement": "R1 provenance — every figure carries a basis (primary source, derived-from-named-data, or a priori with reasons); never blank. R2 — close when evidence complete; dated disposition; check for existing disposition before raising a ruling. R3 — build the gap, not the check; a build that doesn't move the verdict is the finding; never change the check to accommodate the build. R4 — route before declaring broken: (1) own cached data, (2) failing thing's docstring, (3) provenance and scope, (4) who consumes the value, (5) store of what actually happened, (6) ledger, (7) external research; (a) a contradiction between two owners IS the finding; (b) silence is not an explanation; (c) a declared gap explains the ABSENCE of a measurement, NEVER the VALUE ('interim, UNMEASURED' bounds no error; fx-cross figures were ~5× too wide); defect claims need file and quote. Grades: A peer-reviewed/replicated; B practitioner-measured; C hedge/blend (rare); D estate's own simulation/measurement; E a priori/declared prior — not ordinal (D not better than E). G6-2: lower 95% bound on realised NET Sharpe after registry-resolved costs > 0 over a pre-registered window; a no-edge system passes at exactly 5% at every horizon; window and G6-4 count pre-registered, never adjusted; capital scale doesn't shorten the window; breadth (effective independent streams capped by correlation) is the only legitimate lever; G6-1 retention a floor, not edge. Pre-registration: §E before data; first holdout read is verdict; re-reads not added to effective trials; holdout note reports real read count; KC4 deflates against configurations actually swept. Costs per leg via bitemporal registry; corrected measurement = restated past (addendum 677), fee change = change; never double one leg for a round trip (CL-207). Determinism: no wall clock in decision paths; no unseeded randomness; 'today' questions pass a date. Sharia 'screened' never 'compliant'. Blank ruling bracket = HALT; HALT classes (venue orders) not an engineer's; ratification needs Hussain's verbatim formulation (ambiguous one-liners are questions about the record). Counts mislead: report tests collected AND passed; rows over-count (K08); scorer prints no tally.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-316"
+  }
+ ]
+}

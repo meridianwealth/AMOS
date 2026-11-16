@@ -1,0 +1,56 @@
+{
+ "id": "LF22",
+ "name": "Tax, legal & regulatory position (UK)",
+ "lens": "Constraint — legal",
+ "state": "DORMANT",
+ "why": "Structure choices (personal vs company account, ISA/SIPP eligibility, CFD vs cash instruments, record-keeping) can make Stage-2 returns very different or force rework. Questions only — answers need professional advice.",
+ "prerequisite": "Professional advice (outside the system).",
+ "trigger": "Fires before any capital deployment, account change, instrument-type change, or Stage-2 planning.",
+ "criteria_moved": [],
+ "expected_answer": "Inventory of structures and instruments with review flags; record-keeping completeness check.",
+ "acceptance_check": "Record-keeping check only inside the system; legal and tax conclusions come from a qualified adviser.",
+ "stop_rule": "Stop once every item has a review flag and an owner.",
+ "spawns_toward": "LF16 Stage-2, LF12 Sharia, LF09 costs.",
+ "questions": [
+  {
+   "id": "LF22.01",
+   "role": "Seed (open)",
+   "text": "Which of our current choices would change the after-tax outcome or the legal position once real money is involved?"
+  },
+  {
+   "id": "LF22.02",
+   "role": "Alternate framing",
+   "text": "If HMRC or a regulator asked for our trading records tomorrow, could we produce them?"
+  },
+  {
+   "id": "LF22.03",
+   "role": "Alternate framing",
+   "text": "Which instrument or account type are we using because it was convenient, not because it is best after tax?"
+  },
+  {
+   "id": "LF22.04",
+   "role": "Probe (open)",
+   "text": "Is trading activity personal, through a company, or another structure, and what follows for tax?"
+  },
+  {
+   "id": "LF22.05",
+   "role": "Probe (open)",
+   "text": "Do instrument types (CFDs, spread bets, ETFs, futures) differ in tax treatment that changes net edge?"
+  },
+  {
+   "id": "LF22.06",
+   "role": "Probe (open)",
+   "text": "Are complete trade, cost and FX records kept to the standard a tax return needs?"
+  },
+  {
+   "id": "LF22.07",
+   "role": "Probe (open)",
+   "text": "Does any planned activity need authorisation or reporting?"
+  },
+  {
+   "id": "LF22.08",
+   "role": "Double-down (converge)",
+   "text": "List instrument types, account structures and record-keeping in use; mark each for review with a qualified adviser before Stage-2."
+  }
+ ]
+}

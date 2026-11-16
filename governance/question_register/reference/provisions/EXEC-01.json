@@ -1,0 +1,290 @@
+{
+ "element": "EXEC-01",
+ "count": 29,
+ "items": [
+  {
+   "id": "PV-020",
+   "part": 1,
+   "concept": "Paper evidence",
+   "type": "Rule",
+   "element": "EXEC-01",
+   "statement": "Paper first with correct mode isolation: live-capital qualification is not required to begin controlled, legitimate real-market paper research. Never describe paper fills as exchange fills or paper returns as settled cash. Do not delay legitimate paper observation for unrelated specification inventory; independent valid work continues in parallel.",
+   "latest_version": "V6.2.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-021",
+   "part": 1,
+   "concept": "Paper evidence",
+   "type": "Rule",
+   "element": "EXEC-01",
+   "statement": "A technical paper-route PASS is not an economic PASS; positive economic edge is a separate prospective claim. Closure of a paper-route fault = paper event reaches intended consumer, realistic net ledger accepted, no live-order side effect, milestone map updated; prevention needs a later comparable admission that no longer hits the false hold.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-071",
+   "part": 1,
+   "concept": "Activation & escalation",
+   "type": "Procedure",
+   "element": "EXEC-01",
+   "statement": "Shadow protocol: duplicate qualified observations into a strictly non-authoritative challenger; version incumbent and challenger; freeze pre-event features, costs and sample rules; compare matched decisions including NO_ACTION; keep null/negative results; promote only via the existing Judge and authority, else expire. No live side effects or unapproved governance amendments during shadow.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-313",
+   "part": 1,
+   "concept": "Runway",
+   "type": "Definition",
+   "element": "EXEC-01",
+   "statement": "First economic gap map: market universe → eligible data event → feature known-at → mechanism/forecast → regime permission → trade/NO_TRADE → arrival-time executable entry → paper intent → broker-paper or conservatively modelled fill/non-fill → exit → total costs → positions/cash ledger → independent net assessment → prospective repeatability → milestone evidence. Mark the first causal break and any concurrently binding obligations.",
+   "latest_version": "V5.8",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-322",
+   "part": 1,
+   "concept": "Paper evidence",
+   "type": "Rule",
+   "element": "EXEC-01",
+   "statement": "A strategy may enter paper discovery before proven profit if real-order isolation and minimum research evidence are intact; passing paper discovery is not permission for live capital. Protected research freedoms: least burdensome lawful/Sharia prefilter, data rights, security, evidence and paper/live isolation for non-capital experiments; extreme hypothetical risk may be explored with a live-equivalent constrained replay and no live orders.",
+   "latest_version": "V5.8",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-406",
+   "part": 1,
+   "concept": "Paper evidence",
+   "type": "Rule",
+   "element": "EXEC-01",
+   "statement": "Minimum paper-research safeguards: legally usable real feed; trustworthy event/decision timestamps; named strategy with forecast/holding horizon; frozen pre-outcome signal/NO_TRADE record; hard isolation from real orders and capital; identifiable broker-paper or explicitly modelled shadow fill/non-fill; realistic bid/ask, fees, delay, liquidity and non-fill; reconciled paper ledger; independent way to tell paper observation from proven edge. NOT required before paper start: every live-capital limit, production scale, commercial architecture, exhaustive venue universe, six-month observation or every advanced Sharia transaction review (bounded research-stage screening suffices; legal, data-rights, security, isolation, evidence and reserved-authority floors remain).",
+   "latest_version": "V5.7",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-407",
+   "part": 1,
+   "concept": "Evidence discipline",
+   "type": "Definition",
+   "element": "EXEC-01",
+   "statement": "Five separate candidate claims: (1) data and paper pipeline works; (2) signal predicts on unseen events; (3) entry/exit and fill assumptions leave positive net expectancy; (4) repeated useful independent observations persist vs NO_TRADE/simple/current/specialist; (5) later real cash actually authorised and externally reconciled. Never claim a 'winning' strategy from synthetic prices, look-ahead, gross returns or perfect fills.",
+   "latest_version": "V5.7",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-507",
+   "part": 1,
+   "concept": "Paper evidence",
+   "type": "Rule",
+   "element": "EXEC-01",
+   "statement": "Research-paper admission requires: (1) lawful future venue data with time provenance, no look-ahead; (2) predeclared candidate with strategy ID/horizon/exit/NO_TRADE; (3) verified broker-PAPER or non-executing SHADOW path physically unable to send real orders; (4) defensible cost/fill assumptions with order/position reconciliation; (5) scoped risk/eligibility and an independent evidence receipt. It does NOT require a profitable backtest, Sharpe floor, six-month sample or live-capital screening; milestone acceptance may need more.",
+   "latest_version": "V5.6",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-508",
+   "part": 1,
+   "concept": "Paper evidence",
+   "type": "Definition",
+   "element": "EXEC-01",
+   "statement": "Paper modes: IBKR paper (TWS/Web API paper account; broker simulates fills from top-of-book, does not execute/settle; unsupported order-type/partial-fill distinctions; unsubscribed quotes may be delayed — treat fills as third-party simulated evidence); Kraken spot real-feed shadow (WebSocket v2 ticker/trade/L2 book with checksum/ohlc; record local receive and exchange times and sequence; precommitted non-executing intents; modelled fills never asserted as venue acks; conservative non-fills when queue inference is weak). Other venues only if a measured limitation justifies switching.",
+   "latest_version": "V5.6",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-509",
+   "part": 1,
+   "concept": "Paper evidence",
+   "type": "Procedure",
+   "element": "EXEC-01",
+   "statement": "One prospective round trip: feed integrity/time check → regime/signal → expected move & invalidation → decision incl. NO_TRADE → intent timestamp → ask (buy)/bid (sell) at actual arrival → broker-paper fill or conservative non-fill/partial → exit trigger & executable quote → ledger P&L/fees/positions/cash → independent Judge & counterfactual markout. Failed and rejected intents stay in the denominator; use the actual maker/taker tier.",
+   "latest_version": "V5.6",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-514",
+   "part": 1,
+   "concept": "Evidence discipline",
+   "type": "Definition",
+   "element": "EXEC-01",
+   "statement": "Layered verdict per asset×venue×timeframe×regime×strategy×route: PIPELINE_VERIFIED → PREDICTION_SUPPORTED → EXTRACTION_SUPPORTED → REPEATABILITY_SUPPORTED → REAL_CASH_VERIFIED (never reachable via paper alone). No fixed N trades, 4 weeks, Sharpe ≥ 1.5 or cost multiple unless the signed acceptance source supplies it. A 1-day paper run proves the pipeline only; one week of 15m observations is informative, not competence.",
+   "latest_version": "V5.6",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-615",
+   "part": 1,
+   "concept": "Paper evidence",
+   "type": "Procedure",
+   "element": "EXEC-01",
+   "statement": "Prospective paper on real markets: new timestamped quotes/trades with as-of availability; freeze strategy, parameters, horizon, comparator, oracle before outcomes; record every eligible event and trade/no-trade/invalid/awaiting state; paper-only intents with no real credentials or egress, all order timestamps; broker paper acks recorded as external paper, shadow fills labelled MODELLED with conservative non-fill/queue/latency uncertainty and no outcome-chosen fills; independent reconciliation to position, cash, MTM, P&L; plumbing test runs in parallel and never counts as edge.",
+   "latest_version": "V5.5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-624",
+   "part": 1,
+   "concept": "Worked cases",
+   "type": "Procedure",
+   "element": "EXEC-01",
+   "statement": "Worked case — no paper trading reported: find release, latest candidate, paper/shadow endpoint, signed criterion; ask whether any worker emits a timestamped decision to a PAPER/NON_EXECUTING_SHADOW consumer on new venue data. YES → inspect ledger, REUSE. NO/no route → isolate egress, smallest existing adapter, one decision + NO_TRADE + ledger test. NO/optional Sharpe gate → check paper applicability, shadow the hold. NO/no data → lawful alternative feed, slower horizon, venue or wait. NO/generator fails → inspect first failing function before a new factory. Slow backtests → one profiler on the binding job; no engine rewrite without proof.",
+   "latest_version": "V5.5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-713",
+   "part": 1,
+   "concept": "Worked cases",
+   "type": "Procedure",
+   "element": "EXEC-01",
+   "statement": "Anti-self-blocker example: legacy rule 'no paper run until backtest beats a fixed Sharpe' → source check (effective research contract or only proposal?) → counterfactual (isolated paper-only route gathers missing evidence?) → SHADOW/RECONFIGURE the optional hold where authority permits, keeping live gates → test one timestamped signal + NO_TRADE + intent + fill label + fees/positions/cash reconciliation + independent receipt (no profit claim needed) → measure whether the evidence clock started earlier; if the rule wasn't in the adopted runtime, NOT_APPLICABLE, no manufactured fault.",
+   "latest_version": "V5.4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1011",
+   "part": 1,
+   "concept": "Runway",
+   "type": "Definition",
+   "element": "EXEC-01",
+   "statement": "Trading/economic causal spine: eligible instrument/venue/timeframe → licensed PIT data → regime (or justified no-regime baseline) → mechanism → trial/validation/holdout → prospective forecast/rank → risk/NO_TRADE & sizing → permitted paper order → ack/fill/cancel/reject → positions/fees/cash → full costs → external reconciliation → independent verdict → milestone effect. Explicitly test gross vs net, timestamps, impact, fill realism, capacity, fees/FX, slippage, leverage/shorting eligibility, selection multiplicity, false conviction, regime overfit and correct abstention.",
+   "latest_version": "V4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1408",
+   "part": 1,
+   "concept": "Activation & escalation",
+   "type": "Rule",
+   "element": "EXEC-01",
+   "statement": "Shadow is not free: costs include compute/tokens/licences/data, attention, IP/data exposure, corrupted shared state, fidelity errors/false greens/leakage, accidental crossover to real orders, proliferation/lock-in, missed short-lived proof windows. ShadowAdmissionDecision ADMIT / NARROW / DEFER / REJECT / STOP with IsolationProof, NoProdWrites, Expiry, Budget/TokenCap, DataRights, decision changed if pass/fail, smallest test, comparator, oracle, milestone effect, reversion, owner. Admit only if information/option value > full cost and opportunity loss; 'prepare everything now' is rejected.",
+   "latest_version": "R4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1521",
+   "part": 1,
+   "concept": "Shadow fabric",
+   "type": "Definition",
+   "element": "EXEC-01",
+   "statement": "Shadow Fabric cell purposes: Mirror (production-equivalent parity), Challenger, Adversarial (stale/corrupt data, latency spikes, false oracles, authority traps, partitions, human unavailability), Counterfactual (labelled model-based replay), Prospective (locked snapshots before outcomes). Shadows are structurally unable to place live orders or write protected truth; shadow fidelity itself is tested; restricted shadow-of-shadow only with independent evaluator; infinite shadow chains prohibited.",
+   "latest_version": "R3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2067",
+   "part": 2,
+   "concept": "Four research-to-capital modes",
+   "type": "Definition",
+   "element": "EXEC-01",
+   "statement": "R0 RESEARCH_SANDBOX: lawful offline research and observations (crypto, listed shares, indexes/ETFs, FX, metals, commodities as rights permit); no trading egress or money claims. R1 ISOLATED_PAPER: no-egress cash-constrained simulator or broker-paper with mode evidence, no live credentials, quote/fee/FX/size/partial/no-fill, wrong-mode negative test; a permissive paper balance is not deployable capital. R2 GENUINE_STAGE1_PAPER: exact ratified Stage-1 instrument/mode eligibility, live-time as-of observations, frozen strategy and paper semantics, independent reconciliation and effective N; never waive a ratified Sharia/eligibility requirement. L1: independently approved funded operation. Apply hard gates at their real point of need, not to the wrong mode.",
+   "relation": "Extends PV-507 (R0/R1/R2/L1 modes)",
+   "nearest": "PV-507 (0.49), PV-508 (0.38)",
+   "latest_version": "EXEC-013",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2088",
+   "part": 2,
+   "concept": "Trading/time-pressure decision loop",
+   "type": "Procedure",
+   "element": "EXEC-01",
+   "statement": "Time-pressure contract within existing templates: rapid triage with three immediate questions (what capability remains safe and useful; what is lost if nothing is done before the critical window; what is the shortest qualified response); one event-driven decision loop with no extra Brain; a temporary independent rapid-response cell is allowed, not a new organ. If no qualified latest-safe-start exists, label UNKNOWN and first test what would establish it.",
+   "relation": "New in Part 2",
+   "nearest": "PV-1116 (0.3), PV-1114 (0.3)",
+   "latest_version": "EXEC-003",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-3007",
+   "part": 3,
+   "concept": "Trading-test ladder L0–L10",
+   "element": "EXEC-01",
+   "statement": "L0 reproducible known-signal lifecycle in isolated synthetic replay through research, T0 and T1 adapters (treat amos_t01_reference_oracle.py / amos_t01_expected_events.json as untrusted until independently regenerated); L1 historical funnel and event identity with 7-way rejection classification; L2 data/API admissibility incl. perturbation (late bar, gap, swapped symbol, stale FX); L3 universe/asset/timeframe selector incl. formal infeasibility proof if no combination can yield 30 independent observations in a credible period; L4 regime competence judged by incremental net decision value with ablations; L5 strategy family via MechanismPassport (who pays and why); L6 predictive vs reactive targets with calibration and negative controls; L7 conviction separated from probability/confidence/authority; L8 historical/economic edge with locked trials and full costs — if none survives stop promoting; L9 prospective paper with every eligible/suppressed signal recorded; L10 whole-organism recomputation of seven criteria.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1006"
+  },
+  {
+   "id": "PV-3029",
+   "part": 3,
+   "concept": "T01 worked mechanical fixture",
+   "element": "EXEC-01",
+   "statement": "Illustrative disposable fixture: six bars closing [100,100,102,103,99,98]; enter one long unit after a close >101 when flat, exit after a close <100, fill at next open (t3=103, t5=98); spread 0.10, fee 0.10 per leg, no FX; oracle expects entry 103.05, exit 97.95, net −5.30 (a losing trade is intentionally correct). Plus no-fill, partial-fill, stale order, gap, duplicate-order, no-trade and invalid-permission fixtures. PASS M1 = oracle reproduces frozen arithmetic; PASS M2 = every integrated boundary matches; INVALID if the strategy never triggers. Branch: M1 fail → fix oracle; research fail → indicator/warm-up/bar-close; T0 → spec and time/price semantics; T1 → routing, cost schedule, authority, position vector, refusal code, F102 ensemble semantics; exit/reconciliation → accounting/identity/maturity. Never count T01 toward Stage-1 n.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-625"
+  },
+  {
+   "id": "PV-3131",
+   "part": 3,
+   "concept": "First implementation cycle & first economic proof",
+   "element": "EXEC-01",
+   "statement": "T0 truth reconstruction; concurrent lanes (runtime/release diff; scorer consumers and §42; regime/edge/intent/backtest/conviction/paper; health-to-repair replay; governance/rulings/release packets; Stage-2/3 mapping; Judge test freeze). T+10m/T+1h are verification checkpoints, not delivery promises. First cutover: small reversible patches in the candidate branch; merging ≠ deploying; prove process/consumer readback. First learning demonstration vs previous release on sealed cases incl. an unseen variant — revert rather than add architecture if unsuccessful. First economic proof traces market observation → regime → edge hypothesis → intent → prediction/conviction → no-trade or decision → paper/forward witness → cost and outcome → Judge → milestone evidence; a no-trade from no qualified edge is a correct finding but not Stage-1 trading evidence.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1228"
+  },
+  {
+   "id": "PV-3226",
+   "part": 3,
+   "concept": "Three proof chains M/E/F, absolute adequacy vs relative superiority",
+   "element": "EXEC-01",
+   "statement": "M = mechanically accurate independently reconciled isolated transaction (input → known-by → decision → policy → intent → simulator ack → partial/full/no fill → position/cash/fees → exit → journal → external reconciliation, with negative/isolation cases); E = credible net-positive economic mechanism surviving PIT data, all attempted trials, no-action comparators, realistic costs/capacity, calibration, risk and lower-bound uncertainty; F = genuine prospective paper performance with independent event/accounting proof and acceptance by the ratified paper reader. M cannot prove E; M+E cannot prove F; M+E+F cannot replace other Stage-1 conditions. Graph North Star → mission → milestone → criterion → evidence producer → consumer → authorised action, edges UNVERIFIED until witnessed. Absolute adequacy (can any route satisfy the milestone?) and relative superiority (which is best?) are separate tests. Primary target: maximise credible probability of the ratified milestone and reduce calibrated P80 time-to-qualified-evidence after full costs, subject to protections; positive capability creation matters as much as defect removal.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1204"
+  },
+  {
+   "id": "PV-3229",
+   "part": 3,
+   "concept": "Trading tests A–D (mechanical, conservation, economic, forward)",
+   "element": "EXEC-01",
+   "statement": "A (T00/T01/T16) frozen bars with predetermined entry/hold/partial/no-fill/duplicate/exit; independent oracle run before exposing outcomes; only the signed adopted strategy→gate→intent→paper simulator→fills→position/cash→evidence path in isolated mode; recompute position, cash, fees, FX, equity from raw fills; check ID uniqueness, known-by, no fill without order, no egress, flat close, consumer receipt; mismatch → FIRST_DIVERGENCE(source, function, release, event_id, expected, actual, causes, one minimal patch, negative regression); pass → M only. B (T02–T04) trace unique candidates hypothesis → registered trial → first-read holdout → Judge/gates → registry → T0 → T1 → evidence; no raw-row denominators; justified rejection → keep gate; false deny → repair in scope with positive and forbidden negative reruns; disappearance → repair first seam; no valid candidate → mechanism search, not loosening. C (T05–T10) small preregistered set of distinct economic hypotheses with mechanism, counterparties, entry/exit/abstain, horizon, capacity, cost, risk, regime boundary, estimand, disconfirmation before labels; frozen partitions and all trials; compare no-trade, simplest rule, incumbent, challenger; ablate regime/prediction/conviction/adaptation; proper scoring and decision utility; net of costs, tails, multiple testing, effective size; nonviable → retire with negative results, pick a materially different mechanism by information value. D (T10–T12) freeze strategy, parameters, gates, mode, account, rights, timestamps, reconciliation, horizon, acceptance, error budget; isolated paper only; reconcile raw order/fill/position/cash; evidence capacity is an empirical conditional pipeline, not multiplied aggregate probabilities; F_NOT_PROVEN/ETA_NOT_ESTIMABLE until reliable rates; commission all seven Stage-1 readers in parallel.",
+   "relation": "EXTENDS",
+   "nearest": "PV-615"
+  },
+  {
+   "id": "PV-3244",
+   "part": 3,
+   "concept": "Independent mechanical reconciliation identities and oracle admissibility",
+   "element": "EXEC-01",
+   "statement": "position_t = position_{t-1} + signed_fill_qty; cash_t = cash_{t-1} − signed_fill_qty × price × multiplier − leg fee − external FX charges (consistent currencies); equity_t = cash_t + MTM(position_t, t) with documented FX/margin. Assert quantity/price/lot/tick conventions, unique order/fill keys, no transitions before known-by, no fill for rejected orders, no execution in prohibited mode, entry/exit consistency, correct no-fill; per-instrument rounding, no epsilon validates an unmatched fill; check raw events, not AMOS summaries; margin/short/corporate actions need a qualified instrument model or UNSUPPORTED. Event-level fields compared: event_id, strategy_spec_hash, instrument, timestamp_utc, known_by, release, mode, signal, conviction, rule, policy result, order_id, client_order_id, order/fill qty, fill_px, fee, currency, position, cash, mark_px, realised/unrealised pnl, rejection/no_fill_reason, source_hash. Oracle PASS needs (1) independent origin with common-source detection, (2) frozen criterion before result, (3) verifiable primary events, (4) correct release and mode, (5) effective protection, (6) full negatives, (7) qualified oracle, (8) Judge conclusion, (9) expiry; a source derived from the same wrong counter isn't independent even if another agent wrote it. Synthetic pass = MECHANICAL_TEST_ONLY, never one of the 30.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2070"
+  },
+  {
+   "id": "PV-3256",
+   "part": 3,
+   "concept": "Known-signal failure routing and prospective paper commissioning",
+   "element": "EXEC-01",
+   "statement": "No signal from known fixture → PIT data, asset/interval mapping, features, spec; intent but no order → permission scope, gate version, route, contract; sent no ack → adapter/simulated venue (never real broker as workaround); fill but broken P&L → independent recompute; all pass but no genuine trading → economic cards, not milestone completion; after fixes rerun reference, negatives, regression, one hidden variant. Prospective: freeze spec, targets, risk envelope, endpoint/account type, instruments, registry costs, fill model, intervals, clock/freshness, gates, maturity schedule before observations; no hindsight re-dating; record every decision incl. no-action and rejections; no cherry-picking; test the actual qualifying family+venue pool against the ratified 30 floor with the real T-R rules and reader; verify the 63-period PRL horizon against the ratified/provisional contract; minimums are floors, not proof of edge or independence.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-131"
+  },
+  {
+   "id": "PV-3285",
+   "part": 3,
+   "concept": "First incident 'no meaningful paper trading' probe sequence P0–P11",
+   "element": "EXEC-01",
+   "statement": "Trigger: criterion 3 below floor or lacking real prospective evidence; trades_this_step, synthetic T01 fills, test flags and historical small live probes are diagnostic only. P0 freeze data, spec hash, cost schedule, reference trace; P1 T01 oracle and negative fixture in sandbox; P2 valid synthetic signal through research, T0, T1 sandbox adapters without broker credentials; P3 compare event key, clock, candidate ID, gate decision, position, fee, exit, cash; P4 no signal → data/feature warmup/clock/strategy condition; P5 rejected → exact class and first gate, sealed counterfactual; P6 accepted no order → intake, serializer, route, lease, consumer; P7 order no fill → spread, liquidity, fill model, limit, venue, expiry, session; P8 filled no exit → state machine, OCO, duplicate, position/fee conservation; P9 complete synthetic cycle → freeze prospective criteria, real market-data adequacy tests (not MET); P10 no qualified strategy → asset/timeframe/regime/hypothesis/cost; P11 qualified candidates → register prediction before outcomes, observe T1 maturity, no forcing. Economic investigation independent of mechanics: per instrument class Sharia screen, venue rules, data, history, known-by, opportunity rate, costs, sessions/gaps, regime stability, evidence horizon; transparent H1 reference control + buy/hold/no-trade + strongest family. Mechanically capable but no edge = 'mechanically capable, economically unqualified'. Earliest useful result: signed diagnostic lifecycle + independent economic suitability finding; failed P-step must yield changed-file/adapter proposal, test and owner.",
+   "relation": "EXTENDS",
+   "nearest": "PV-615"
+  },
+  {
+   "id": "PV-3314",
+   "part": 3,
+   "concept": "First trading diagnostic adapters and audit-specific branches",
+   "element": "EXEC-01",
+   "statement": "T01 runs the same frozen input through a separate reference and actual testing/t0_parity.py / testing/t1_paper.py via a validated adapter; command, schema, mapping, owner UNBOUND until attested; one missing-bar case and one forbidden order attempt included. Oracle asserts idempotent client-order key, permitted quantity/precision, simulator-convention fills, remaining quantity, position conservation, realised/unrealised cash and P&L, per-leg registry costs, terminal flat or deliberate open mark, replay-equivalence, release identity, unbroken write-ahead lineage; no arbitrary ±1% tolerance. Branches: wrong reference → qualify oracle first; AMOS T0 wrong → strategy/data/time/warm-up/spec, first differential bar; no T1 order → gating/adapter/intake/authority/eligibility; order no fill → marketable/depth logic, don't force fills; wrong ledger → reconciliation repair; full pass → MECHANICAL_PASS_ONLY. Negatives: duplicate fill, omitted fee, bad tick, broker endpoint leakage. Audit-specific: station ensemble average vs forward grid-point (research/spec_ensemble.py / testing/forward_holds.py); 15/23 passes from re-read cells; bg_failures KC3/KC1/sufficiency with reconstructed counterfactual risk; T0 410 parity records vs unique spec/period events; 22 trades_this_step counters vs orders/positions/cash; deployed T1 vs paper-only script outputs; missing IBKR fill capture and US quote rights as scoped feasibility dependencies.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1307"
+  },
+  {
+   "id": "PV-3368",
+   "part": 3,
+   "concept": "Stage-1 immediate priority triad; NO_TRADE_JUSTIFIED vs ECONOMIC_ABILITY_UNESTABLISHED; action lock",
+   "element": "EXEC-01",
+   "statement": "(i) one mechanical isolated reconciled entry/exit or no-fill lifecycle via the adopted T0/T1 entrypoint or a precisely diagnosed missing link; (ii) an independent finding on whether an admissible asset/timeframe/mechanism can plausibly produce edge after full cost/risk; (iii) a pathway to genuine preregistered accepted prospective paper evidence plus the other six requirements. Legitimate lack of signal = NO_TRADE_JUSTIFIED, not execution FAIL; persistent unjustified nonactivity = ECONOMIC_ABILITY_UNESTABLISHED → opportunity challenge. Compact external stakeholder-proof receipt distinguishing working mechanics, qualified economic hypothesis and genuine forward observation. Action lock: what_milestone_result, why_now, independent_source, comparator, predicted_effect, falsifier, credit_budget, required_authority, actual_owner, stop_rule, next_branch; 'investigate further' is never terminal.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-814"
+  }
+ ]
+}

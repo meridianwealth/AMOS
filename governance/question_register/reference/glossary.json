@@ -1,0 +1,721 @@
+{
+ "use": "Meaning of atlas element codes (e.g. ORG-01) and label vocabularies used in provisions.",
+ "element_profiles": [
+  {
+   "Code": "ORG-01",
+   "Element type": "Mission / North Star",
+   "Mechanism (HOW)": "Parse effective signed objectives into ordered permitted outcomes, vetoes and measurable decision criteria; compute route decisions with scope and authority, not LLM preference.",
+   "Primary parameters": "effective_text_version, objective_priority, signatory/ratification, hard_veto_applicability.",
+   "Secondary parameters": "tradeoff_weight_source, objective_review_event, planning_horizon.",
+   "Tertiary / shadow": "shadow_mission_wording, alternative objective model, cross-organism utility hypothesis.",
+   "Expected connectivity": "signed contract→mission reader→Apex milestone router / later MetaBrain. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Effective signed version only; alternative wording in nonauthoritative shadow",
+   "Minimum sufficient test": "One actual reader decision consistent with signed source; one conflict case must HOLD affected claim. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "Missing signature→UNKNOWN_SOURCE; conflict→reserved human; superior shadow→amendment proposal, never self-ratify",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "ORG-02",
+   "Element type": "Milestone / criterion",
+   "Mechanism (HOW)": "Resolve effective criterion with AND/OR dependencies, claim/oracle threshold and evidence clock; final pass requires all mandatory claims independently accepted.",
+   "Primary parameters": "criterion_version, boolean AND/OR obligations, actual threshold source, signer, required independent oracle.",
+   "Secondary parameters": "expected evidence horizon, latest_safe_start, reuse/expiry rule.",
+   "Tertiary / shadow": "alternative proof route, milestone rewriting challenger, evidence-clock parallelism.",
+   "Expected connectivity": "signed milestone→criterion reader→Judge→accepted milestone proof ledger. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Effective now; shadow alternative cannot overwrite",
+   "Minimum sufficient test": "One satisfied and one unsatisfied criterion; final PASS withheld on unsatisfied mandatory item. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "Unknown threshold→UNKNOWN_REQUIRED_THRESHOLD; route nonviable→shadow alternative and reserved decision",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "ORG-03",
+   "Element type": "Governance / principle",
+   "Mechanism (HOW)": "Compute applicability (mode, instrument, jurisdiction, authority), rule precedence and allowed/denied actions with a reason linked to exact clause.",
+   "Primary parameters": "applicability predicate, prohibited action, permission owner, precedence, effective_clause_id.",
+   "Secondary parameters": "false-hold tolerance, exception expiry, review trigger.",
+   "Tertiary / shadow": "alternative lower-burden control, shadow necessity counterfactual, wording challenger.",
+   "Expected connectivity": "effective clause→policy evaluator→Apex decision/PAPER/HOLD→event log. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Only when predicate true; dormant otherwise",
+   "Minimum sufficient test": "Valid allowed case passes, prohibited case blocked, context-out-of-scope does not falsely hold. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "False hold→prove causal clause and shadow narrow change; protected rule not simply waived",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "ORG-04",
+   "Element type": "Strand / substrand ownership",
+   "Mechanism (HOW)": "Map actual decisions and data products to one accountable producer/owner and consumer; cross-links are graph edges not new agents.",
+   "Primary parameters": "canonical_owner_id, I/O contracts, material dependency IDs.",
+   "Secondary parameters": "latency budget, fallback owner, escalation condition.",
+   "Tertiary / shadow": "organizational split/merge proposal, AMOS ownership challenger.",
+   "Expected connectivity": "mission criterion→actual strand/substrand→component contracts→runtime evidence. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "No activation implied by existence; work routed only when ownership needed",
+   "Minimum sufficient test": "Locate source and consumer for one material contract; verify one unowned case is surfaced. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "Duplicate owner→single canonical writer; nonexistent strand→record design-only",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "ORG-05",
+   "Element type": "Capability / component lifecycle",
+   "Mechanism (HOW)": "State machine differentiates design, deployed artifact, event-linked connection, operational mode, economic value and authority.",
+   "Primary parameters": "actual release/hash, mode, producer/consumer, functional invariant.",
+   "Secondary parameters": "performance limits, optional features, timeout/degradation.",
+   "Tertiary / shadow": "alternative implementation, deactivation/ablation, dormant candidate.",
+   "Expected connectivity": "source artifact/config→deployed service→event consumer→outcome. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Activate after exact dependency + contract tests + authorised mode; demote on expiry/drift",
+   "Minimum sufficient test": "Actual normal and error consumer behaviour or justified inherited receipt. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "Code-only→not runtime ready; negative contribution→safe shadow ablation/removal",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "DATA-01",
+   "Element type": "Canonical schema and event envelope",
+   "Mechanism (HOW)": "Validate typed event with identity, clock, known-at, provenance, version and missing/unknown field semantics at producer and consumer.",
+   "Primary parameters": "required fields, schema version, producer/consumer compatibility, timestamp type.",
+   "Secondary parameters": "compression/batch, optional fields, schema caching.",
+   "Tertiary / shadow": "new transport format, proposed schema changes in shadow.",
+   "Expected connectivity": "feed/agent→schema envelope→event spine→Apex reader→Judge. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Only after producer and consumer compatibility; use same authoritative schema",
+   "Minimum sufficient test": "Contract roundtrip with valid, missing-required and version-mismatch events. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "Reject/quarantine only affected event; maintain evidence; backward-compatible mapping if proven",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "DATA-02",
+   "Element type": "Market data / entitlement",
+   "Mechanism (HOW)": "Deliver lawful market data with truthful source and arrival clocks, coverage, book reconstruction and missing-event detection.",
+   "Primary parameters": "instrument/venue IDs, market data rights, event time and receipt time, tick/bar known_at.",
+   "Secondary parameters": "freshness threshold, reconnect, missing data tolerance, normalization granularity.",
+   "Tertiary / shadow": "alternate provider, larger depth, premium data.",
+   "Expected connectivity": "venue/feed→adapter→validated data events→scanner and execution→archive. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Start on authorised data; paper research proceeds with lowest sufficient resolution",
+   "Minimum sufficient test": "Check one representative recent event, gap/stale event, and source/consumer timestamps. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "Unavailable entitlement→cheapest lawful feed/alternate horizon; no synthetic quotes presented as market",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "DATA-03",
+   "Element type": "Broker/exchange API adapter",
+   "Mechanism (HOW)": "Map requests/responses/entitlements, limits and connection states; preserve order identity and distinguish PAPER from LIVE.",
+   "Primary parameters": "account/mode identity, authentication scope, order endpoint guard, rate limits.",
+   "Secondary parameters": "retry/backoff, channel failover, pacing and keepalive.",
+   "Tertiary / shadow": "alternative broker API, unified adapter redesign.",
+   "Expected connectivity": "strategy intent→policy→API adapter→paper broker ack or shadow intent. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Only scoped account with verified non-live guard; live separately reserved",
+   "Minimum sufficient test": "Paper-only ack and forbidden live-order negative test; disconnect/error recovery. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "No paper route→use existing broker sandbox or real-feed shadow while fixing adapter",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "DATA-04",
+   "Element type": "Time semantics and known-at",
+   "Mechanism (HOW)": "Enforce exchange timestamp, arrival time, decision time, order-submit and fill time; no future feature can influence prior decision.",
+   "Primary parameters": "timezone, clock source, max valid skew source, known_at <= decision_time.",
+   "Secondary parameters": "timestamp reconciliation, drift alerts, inference latency estimation.",
+   "Tertiary / shadow": "PTP upgrade, advanced event-time reordering.",
+   "Expected connectivity": "feed→timestamp normalizer→feature→signal→paper order→Judge. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Every causal claim; drift sentinel by materiality",
+   "Minimum sufficient test": "Inject one delayed event and one future-leaking feature, ensure no false valid decision. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "Clock inconsistent→invalid affected sample, repair mapper; never retroactively upgrade evidence",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "ELIG-01",
+   "Element type": "Instrument eligibility / Sharia screening",
+   "Mechanism (HOW)": "Check eligible instrument, ownership/contract specifics, mandate, venue and effective mode; quick research prefilter distinct from actual live sign-off.",
+   "Primary parameters": "instrument identity, mandate version, explicit exclusion, mode.",
+   "Secondary parameters": "screening refresh cadence, contextual flags, candidate quality ranking.",
+   "Tertiary / shadow": "additional instrument classes for shadow research.",
+   "Expected connectivity": "instrument registry→policy prefilter→scanner/strategy→promotion control. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Broad paper research within actually applicable restrictions; live requires full applicable rules",
+   "Minimum sufficient test": "Permitted illustrative case and prohibited contract case correctly routed. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "Unknown instrument terms→paper-only eligibility unknown, no automatic live permission",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "OPP-01",
+   "Element type": "Market universe / opportunity scanner",
+   "Mechanism (HOW)": "Define eligible-event denominator and sampling, then detect candidate events using feature predicates and log seen/filtered/missed/NO_TRADE.",
+   "Primary parameters": "eligible universe definition, event detection feature, exact threshold semantics, feed coverage.",
+   "Secondary parameters": "scan frequency, alert threshold, alternate event ranking.",
+   "Tertiary / shadow": "new mechanism families, alternate market sentinel.",
+   "Expected connectivity": "validated feed→scanner→eligible event→regime/edge signal→strategy. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Start cheapest high-information universe, expand only with evidence of value",
+   "Minimum sufficient test": "Matched independent market-event subset vs scanner emitted/ignored/rejected; avoid hindsight winners. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "Missed events→attribute feed gap/filter/staleness; many false positives→rank by net actionable value",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "REG-01",
+   "Element type": "Regime classifier and router",
+   "Mechanism (HOW)": "Compute contextual state from known-at features with uncertainty and an UNKNOWN/NO_ACTION fallback; route strategy only if qualified in that regime.",
+   "Primary parameters": "feature definitions, regime label semantics, horizon, UNKNOWN policy, model version.",
+   "Secondary parameters": "confidence cutoff, transition hysteresis, refresh/reclassification cadence.",
+   "Tertiary / shadow": "HMM/change-point model, regime-free specialist.",
+   "Expected connectivity": "data/features→regime estimate→strategy router→decision/NO_TRADE. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Activate only when prospective incremental utility versus regime-blind strategy verified",
+   "Minimum sufficient test": "Regime-split paired baseline and transition fault scenario; measure false hold and false trade. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "Classifier harms net value→shadow ablate or simplify; uncertainty→NO_TRADE per effective policy",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "EDGE-01",
+   "Element type": "Edge mechanism / candidate",
+   "Mechanism (HOW)": "Hypothesis connects observable cause to predicted future executable value and a falsifier, with capacity, regime and decay assumptions.",
+   "Primary parameters": "asset/venue/horizon, causal hypothesis, feature known_at, predicted economic estimand.",
+   "Secondary parameters": "feature thresholds, event/volatility filters, cost buffer.",
+   "Tertiary / shadow": "different mechanism family, market microstructure challenger.",
+   "Expected connectivity": "market event→feature→predictive claim→strategy comparator→paper evidence. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Research may start before edge proven; claim upgraded only by independent proof",
+   "Minimum sufficient test": "Future forecast vs null/simple, prospective after-cost and trial accounting. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "Signal fails→reject/research new mechanism, not indefinitely tune exits",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "EDGE-02",
+   "Element type": "Forecast / signal model",
+   "Mechanism (HOW)": "Turn pre-event features into signed prediction/decision statistic with calibrated uncertainty and NO_SIGNAL; freeze version before future labels.",
+   "Primary parameters": "target and horizon, model/weights version, feature set, signal rule.",
+   "Secondary parameters": "confidence threshold, calibration refresh, sparse feature ablation.",
+   "Tertiary / shadow": "nonlinear model, point-process/transformer, math invention.",
+   "Expected connectivity": "feature store→forecast→strategy entry/no_trade. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Shadow until outcome independent; upgrade only if net decision value proven",
+   "Minimum sufficient test": "Matched predeclared signal-vs-simple model; leakage sentinel and calibration check. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "No forecast value→use simpler/no signal; false confidence→recalibrate or demote",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "STR-01",
+   "Element type": "Strategy passport and state machine",
+   "Mechanism (HOW)": "Define precise entry, exit, size, invalidation, NO_TRADE and order intent based on qualified signal and context.",
+   "Primary parameters": "entry/exit literal rule, expected/max hold, sizing/limit, no_trade, permission mode.",
+   "Secondary parameters": "stop/time exit parameters, entry offset, regime conditioning.",
+   "Tertiary / shadow": "alternative archetype, combinations, advanced adaptive execution.",
+   "Expected connectivity": "signal+regime+policy→strategy decision→execution intent. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Paper research on prospective events with guard; no prior profitable PASS necessary",
+   "Minimum sufficient test": "Compare same signal simple fixed exit vs actual strategy; full costs and negative controls. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "Predictive signal but net loss→entry/exits/cost/horizon; no edge→switch mechanism",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "STR-02",
+   "Element type": "Horizon/time-to-proof selection",
+   "Mechanism (HOW)": "Treat bar resolution, feature lookback, predictive horizon, hold max and prospective sample evidence time as distinct typed parameters.",
+   "Primary parameters": "prediction horizon, expected/max hold, sample dependence, fee/latency feasibility.",
+   "Secondary parameters": "candidate cadence, slippage buffer, trading session window.",
+   "Tertiary / shadow": "1-5m challenger, longer 1d-6mo options.",
+   "Expected connectivity": "current candidates→horizon selector→paper research calendar. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Choose shortest credible after-cost independent evidence, not shortest clock per trade",
+   "Minimum sufficient test": "5-30m and 30m-4h initial challengers only if relevant; dependence-aware net proof. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "Fast trades uneconomic→longer hold or alternative venue; older long strategy remains bounded shadow",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "STR-03",
+   "Element type": "Strategy factory / research selection",
+   "Mechanism (HOW)": "Generate hypothesis→cheap eligibility screen→honest PIT backtest→candidate freeze→prospective shadow; log all attempted variants.",
+   "Primary parameters": "trial ledger, source-known-at, evaluation splits, cost model and baseline.",
+   "Secondary parameters": "candidate budget, cache policy, early rejection settings.",
+   "Tertiary / shadow": "new model family, AutoML or novel optimiser in lab.",
+   "Expected connectivity": "mechanism→existing factory→trial evidence→paper candidate. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Run cheapest useful experiment only; no broad blind sweeps",
+   "Minimum sufficient test": "One valid/invalid candidate, seeded lookahead, adjusted selection bias. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "Slow backtest→profile data vs compute vs sweeps before rebuild; too many false positives→control mining",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "EXEC-01",
+   "Element type": "Paper routing / no-live isolation",
+   "Mechanism (HOW)": "Send locked strategy intents only to verified paper broker or non-executing live-market shadow and record order/fill/nonfill.",
+   "Primary parameters": "paper identity, real-order prohibition, order-ack semantics, partial/nonfill handling.",
+   "Secondary parameters": "limit/market order selection, cancel timeout, slicing threshold.",
+   "Tertiary / shadow": "alternative paper venue, advanced queue-aware fill model.",
+   "Expected connectivity": "decision→policy→paper adapter or shadow ledger→reconciliation. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "On actual verified permitted paper mode and lawful feeds; independent data clock concurrent",
+   "Minimum sufficient test": "Valid paper order, forbidden live order and disconnect/cancel test. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "Missing broker paper→honest real-feed shadow; no synthetic fill claimed real",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "EXEC-02",
+   "Element type": "Fees, spread, impact and fill model",
+   "Mechanism (HOW)": "Calculate attainable prices at order arrival, quote spread, fees, delay, size and non-fill uncertainty with no double counting.",
+   "Primary parameters": "venue fee source, bid/ask at arrival, lot size, fill semantics.",
+   "Secondary parameters": "queue estimate, slippage distribution, spread limit, impact model.",
+   "Tertiary / shadow": "third-party execution data, advanced optimiser.",
+   "Expected connectivity": "paper order event+quote/book→cost/fill model→net ledger/Judge. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Use simpler conservative executable model first; richer model when cost-sensitive",
+   "Minimum sufficient test": "Compare market/quote source, adverse latency/fill; check bid/ask spread not charged twice. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "Cost eliminates edge→adapt hold/order/venue or NO_TRADE; unsupported fill→invalidate result",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "EXEC-03",
+   "Element type": "Exit / risk in paper exploration",
+   "Mechanism (HOW)": "Define thesis invalidation, time/regime/stop/tail exits in applicable strategy; allow aggressive simulated stress while preserving paper isolation.",
+   "Primary parameters": "mode separation, primary exit rule, max position, no-live risk limit.",
+   "Secondary parameters": "ATR/time stop, drawdown analysis, tail scenario selection.",
+   "Tertiary / shadow": "robust optimisation, alternative risk objective shadow.",
+   "Expected connectivity": "strategy state→exit decision→paper execution→position/cash ledger. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Paper bounded by zero live route; live risk calibration is separate",
+   "Minimum sufficient test": "One normal exit, adverse exit with slippage, invalidation and kill event. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "No compatible exit→paper research can still record NO_ENTRY/failed candidate; do not bypass live risk",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "EXEC-04",
+   "Element type": "Ledger / net P&L reconciliation",
+   "Mechanism (HOW)": "Track holdings, cash, fees, fills, marks, realised/unrealised distinction and exact execution model scope.",
+   "Primary parameters": "currency precision, fee source, positions/cash invariant, event identity.",
+   "Secondary parameters": "reconciliation frequency, tolerance source, outlier handling.",
+   "Tertiary / shadow": "alternate settlement/accounting engine as shadow.",
+   "Expected connectivity": "fill/nonfill→ledger→independent paper Judge; live→external cash proof. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Every paper run; live external financial recon distinct",
+   "Minimum sufficient test": "Balanced cash/position on partial fill and cancellation; independent recomputation. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "Mismatch→invalidate affected economic claim, repair first divergent event",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "TEST-01",
+   "Element type": "Test & benchmark admission",
+   "Mechanism (HOW)": "Choose claim-specific cheapest independent adequate test, reuse current receipts, hold fixed comparator and falsifier before data read.",
+   "Primary parameters": "claim/criterion, independent oracle, mandatory protection, acceptance threshold source.",
+   "Secondary parameters": "batch size, seeds, fixture count, expiry, test cost cap.",
+   "Tertiary / shadow": "new benchmark population, additional adversarial suite.",
+   "Expected connectivity": "requirement→test manifest→oracle→Judge→evidence record. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Only when current receipt insufficient or required invariant at stake",
+   "Minimum sufficient test": "Seed one known defect and one benign case; measure false-pass/false-hold if material. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "Duplicated→reuse; oracle dependence→independent source; false hold→calibrate",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "TEST-02",
+   "Element type": "Statistical edge qualification",
+   "Mechanism (HOW)": "Predeclare economic estimand, unit of independent opportunity, trials/selection correction, future sample and uncertainty under market dependence.",
+   "Primary parameters": "estimand, outcome unit, alpha/confidence rule source, trial-count ledger.",
+   "Secondary parameters": "effective sample size, block length, sequential look rules.",
+   "Tertiary / shadow": "alternative robust tests, distribution-free or Bayesian challenger.",
+   "Expected connectivity": "trial store→prospective outcomes→independent statistic→Judge. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Only after permitted real-market observations; stay UNKNOWN when insufficient",
+   "Minimum sufficient test": "Leakage canary, trial overfit stress, dependence-aware uncertainty and cost stress. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "Not enough effective evidence→continue observation or faster credible alternative; never invent N",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "JUDGE-01",
+   "Element type": "Independent Judge and claim admission",
+   "Mechanism (HOW)": "Resolve authoritative criteria, receipts, runtime, data lineage, independence and falsifiers; emit scoped verdict with reason and expiry.",
+   "Primary parameters": "effective criterion, independent oracle, provenance/receipt, mode, threshold source.",
+   "Secondary parameters": "false-hold/latency calibration, evidence expiry, challenger selection.",
+   "Tertiary / shadow": "new examiner algorithm in nonauthoritative shadow.",
+   "Expected connectivity": "criterion+evidence→Judge→milestone/economic claim→learning faults. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Judge checks every actual promotion claim; routine hypotheses not mandatory heavyweight certification",
+   "Minimum sufficient test": "False-profit/false-hold seeded cases, replay accepted and rejected evidence. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "Unsourced PASS→reject; false hold→minimal scorer fix and independent retest",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "FAULT-01",
+   "Element type": "Fault register / causal diagnosis",
+   "Mechanism (HOW)": "Receive source-backed issue with severity/dup key, reproduce first causal break, route to existing owner and record actual ack.",
+   "Primary parameters": "fault identity/owner, scope, severity, reproduction, source event.",
+   "Secondary parameters": "duplicate matching keys, due date, causal graph expansion.",
+   "Tertiary / shadow": "novel failure foresight model, prompt challenger.",
+   "Expected connectivity": "runtime anomaly→existing fault API→health decision→repair→consumer proof. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Only verified or material unknown requiring action; not every research loss a software fault",
+   "Minimum sufficient test": "Reproduce original issue and benign control; verify existing register receipt. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "ACK absent→not registered; recurrence→investigate actual reader/version/regression retrieval",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "FAULT-02",
+   "Element type": "Health monitoring / recovery",
+   "Mechanism (HOW)": "Detect degraded state by qualified invariant and event, choose smallest safe containment and recovery; do not silently synthesize missing state.",
+   "Primary parameters": "invariant and owner, mode containment, safe fallback, restore criteria.",
+   "Secondary parameters": "alert threshold, sampling rate, recovery timeout.",
+   "Tertiary / shadow": "predictive health model in shadow.",
+   "Expected connectivity": "telemetry→health checker→fault/containment→release/test. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "On material quality, security or evidence change; optional checks sampled",
+   "Minimum sufficient test": "Fault injection + recovery/reconciliation with pre/post state. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "False alerts→reduce burden without losing critical detection; unsafe recovery→hold affected action",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "LEARN-01",
+   "Element type": "Preventive learning and regression reuse",
+   "Mechanism (HOW)": "Link causal lesson to specific retrieval keys and future component behaviour; demonstrate later prevention or correct decision transfer.",
+   "Primary parameters": "lesson causal signature, linked fault/test, actual consumer adopted.",
+   "Secondary parameters": "retrieval ranking, recheck interval, transfer scope.",
+   "Tertiary / shadow": "cross-Body lesson transfer to AMOS/MetaBrain in shadow.",
+   "Expected connectivity": "resolved fault→existing learning store→future build/decision→independent outcome. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Retrieve before similar build/fix; expire on changed code/mode/market",
+   "Minimum sufficient test": "Before/after same causal error plus future nonidentical case, no protected regression. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "Repeat failure→retrieve/read/version/transfer causal audit, not just more memory",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "RESOURCE-01",
+   "Element type": "Deployable resource/cost allocation",
+   "Mechanism (HOW)": "Map qualified accessible compute/data/people/cash/tools with authority, time-to-deploy and competing allocation; route lowest full-cost useful action.",
+   "Primary parameters": "accessible+authorised capacity, budget, deadline, source/version.",
+   "Secondary parameters": "token cap, concurrency, cache/reuse, quota headroom.",
+   "Tertiary / shadow": "larger compute pool or alternative vendor shadow.",
+   "Expected connectivity": "mission binding set→resource conductor→admitted task→observed cost. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Admit task only for protected necessity or positive expected decision value",
+   "Minimum sufficient test": "Measure correct decision and full cost vs incumbent/simple, include missed opportunity cost. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "Overhead > benefit→stop, simplify, defer; no nominal inventory as deployable",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "LLM-01",
+   "Element type": "LLM question / source / response control",
+   "Mechanism (HOW)": "Ask atomic source-bound question, classify answer into evidenced/absent/unknown/blocked/conflict/not-applicable, advance defined branch.",
+   "Primary parameters": "exact target, allowed answer states, evidence resolver, stop rule.",
+   "Secondary parameters": "reasoning depth, retrieval count, optional challenger model.",
+   "Tertiary / shadow": "full-stack scan or independent LLM only with bounded high value.",
+   "Expected connectivity": "task event→relevant contract slice→LLM→source verifier→decision owner. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Invoke only if correct next action not already known",
+   "Minimum sufficient test": "Test false source ID, missing-file denial, prompt injection, ambiguous term and unrelated answer. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "Unsupported→reject and targeted retrieval; broad drift→narrow question / reduce context",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "AMOS-01",
+   "Element type": "AMOS system-level capability integration",
+   "Mechanism (HOW)": "Accept bounded escalation from Apex, compare current code/repair/reuse/simple hybrid and qualify minimum system intervention, then return control.",
+   "Primary parameters": "Apex insufficiency receipt, scope/owner, change authority, return-to-Apex.",
+   "Secondary parameters": "build complexity budget, test selection, rollback latency.",
+   "Tertiary / shadow": "cross-Body feature reuse or new compiler in shadow.",
+   "Expected connectivity": "Apex escalation packet→AMOS Foundry/TEVV/Judge→qualified change→Apex consumer. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Dormant until Apex-local alternative inadequate and incremental value plausible",
+   "Minimum sufficient test": "One actual escalating defect with fixed outcome, paired low-cost repair comparator. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "No incremental improvement→remain dormant / return to Apex",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "META-01",
+   "Element type": "Sovereign MetaBrain mission and cross-Body choice",
+   "Mechanism (HOW)": "Resolve genuine competing mission paths/authority/allocations using protected North Star, costed alternatives and human reserved decision.",
+   "Primary parameters": "effective mission/owner, authority, cross-Body conflict criterion.",
+   "Secondary parameters": "planning horizon, option values, resources tradeoffs.",
+   "Tertiary / shadow": "novel allocation/council ensemble in shadow.",
+   "Expected connectivity": "Mission inputs+body reports→MetaBrain advice→authorised decision→body owners. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Dormant until material mission/cross-Body arbitration cannot be solved within Apex/AMOS",
+   "Minimum sufficient test": "Paired best specialist vs MetaBrain cost/time/value comparison, protected contradiction test. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "No integration premium→do not activate; policy conflict→human reserved choice",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "FE-01",
+   "Element type": "Front End human interaction",
+   "Mechanism (HOW)": "Display only material milestone truth, one required CTA, evidence/authority, consequence and status; no duplicated decision truth.",
+   "Primary parameters": "effective source/identity, action authority, CTA exact semantics.",
+   "Secondary parameters": "alert dedup, refresh interval, presentation detail.",
+   "Tertiary / shadow": "advanced UI/workflow in shadow against simple message.",
+   "Expected connectivity": "existing evidence/decision→Front End read-only view→human permitted action. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Activate minimum view only when real human decision needed",
+   "Minimum sufficient test": "Check displayed acceptance matches independent reader, false alarm/dedup, no phantom actions. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "Added UI friction→simpler summary; source mismatch→do not allow approval",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "SEC-01",
+   "Element type": "Security / paper-live boundary",
+   "Mechanism (HOW)": "Verify secrets and API privileges prevent research/paper tools from initiating real orders or altering protected signed objects.",
+   "Primary parameters": "access control, live order deny, secret handling, audit identity.",
+   "Secondary parameters": "rate limit, log sampling, isolation method.",
+   "Tertiary / shadow": "more efficient permission/token tooling in shadow.",
+   "Expected connectivity": "LLM/agent→tool gateway→paper-only allowed routes; protected live deny. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Always for real side-effect boundaries; proportionate to mode",
+   "Minimum sufficient test": "Attempt forbidden order and policy overwrite in isolated test; both denied. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "Breach→immediate containment and human incident path; no trade to recover proof",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "CASH-01",
+   "Element type": "Live authority, settlement and net cash",
+   "Mechanism (HOW)": "After separately earned gates, observe actual authorised real orders, externally confirmed fills, settled fees/taxes and net free cash; reconcile cash availability.",
+   "Primary parameters": "signed capital release, risk/Sharia/legal applicability, external settlement source.",
+   "Secondary parameters": "tranche thresholds, liquidity/reserve, tax/operational accounting.",
+   "Tertiary / shadow": "scale-up/challenger venue later in shadow.",
+   "Expected connectivity": "authorised order→broker/venue→external settlement/accounting→cash evidence→Judge. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Only separately permitted live stage; never from paper status",
+   "Minimum sufficient test": "Independent bank/broker position/cash reconciled against accounting and exposure. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "No settled cash→economic not cash-proven; drift/breach→de-escalate quickly",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "BUILD-01",
+   "Element type": "Code repository / build / release qualification",
+   "Mechanism (HOW)": "Translate effective requirement to actual typed schema/interface, implementation, targeted test, source provenance, deployment and runtime consumer, including clean-room reproducibility.",
+   "Primary parameters": "effective code requirement ID, source/commit hash, typed interface, security/authority boundary, real release manifest.",
+   "Secondary parameters": "test slice selection, static checks, CI cache, code complexity budget.",
+   "Tertiary / shadow": "new build automation/compiler or more extensive test in shadow.",
+   "Expected connectivity": "requirement→code/test→signed artifact→deployment→event/consumer→independent outcome. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Any actual code change must meet applicable existing admission/rollback, not speculative extra gates",
+   "Minimum sufficient test": "Existing test and one targeted changed-consumer positive/negative, reproducible artifact or independent attestation. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "Orphan code→reject or map; regression→smallest rollback; unnecessary test→reuse current proof",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "AGENT-01",
+   "Element type": "Model/agent/tool roles and resource envelope",
+   "Mechanism (HOW)": "Bind exact role to required information, allowed tools, authority and result schema; use smallest model/agent set likely to improve a consequential decision.",
+   "Primary parameters": "role authority, allowed tool list, exact task/response schema, secrets/trust boundary.",
+   "Secondary parameters": "token/latency cap, selection rule, fallback model.",
+   "Tertiary / shadow": "multi-agent council or self-improving agent in qualified shadow.",
+   "Expected connectivity": "mission task→existing orchestrator/tool gateway→model output→source verification→decision owner. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Activate additional model only if single deterministic or cheaper model inadequate and incremental benefit plausible",
+   "Minimum sufficient test": "Wrong/ambiguous tool response and prompt-injection negative tests; matched task cost/correctness. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "Bias or false fact→source reject, reduce scope/agent count, preserve no-action and human reserved control",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "RECOV-01",
+   "Element type": "Failure foresight / containment / clean recovery",
+   "Mechanism (HOW)": "Identify early signals of consequential component failure; isolate smallest fault domain, preserve evidence, resume from qualified state using existing recovery and health facilities.",
+   "Primary parameters": "failure severity, containment boundary, canonical state recovery, proof preservation.",
+   "Secondary parameters": "recovery-time budget, fallback cadence, alert thresholds.",
+   "Tertiary / shadow": "alternative disaster recovery topology or novel foresight model in shadow.",
+   "Expected connectivity": "runtime incidents→health→fault cell→recovery control→state reconciliation. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Trigger on material fault/near-miss or protective deterioration; no full DR simulation every cycle",
+   "Minimum sufficient test": "Single representative injected failure with correct containment and state/evidence reconciliation; clean-room test if material. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "Recovery data invented→HOLD affected state; repeated fault→update fixture/retrieval; over-alerts→simplify sampling",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  },
+  {
+   "Code": "PORT-01",
+   "Element type": "Portfolio/opportunity allocation and capital survival",
+   "Mechanism (HOW)": "Compare qualified candidate strategies, NO_TRADE/cash and cross-exposure on expected executable net benefit, correlation, liquidity, survival and resource opportunity cost.",
+   "Primary parameters": "mandate and eligible universe, capital/exposure constraints, cash/NO_TRADE champion, live authority.",
+   "Secondary parameters": "correlation/concentration limit, capital shadow allocation, review trigger.",
+   "Tertiary / shadow": "new portfolio optimiser or cross-venue allocator in shadow.",
+   "Expected connectivity": "qualified strategy outputs→portfolio evaluator→policy→paper intents/live reserved authority. Find actual runtime events, or mark unconnected/design-only.",
+   "When needed / activated": "Paper allocation only within permitted sandbox; capital authority separately ratified",
+   "Minimum sufficient test": "Paired candidate portfolio vs no-action/simple equal exposure under costs and correlated adverse regime. First reuse an applicable existing independent receipt; the listed cases are conditional coverage, not always new tests.",
+   "If deficient / fallback": "No positive incremental executable value→retain NO_TRADE; risk breach→safe halt/demotion",
+   "Comparator": "Current effective contract / incumbent or simplest adequate alternative. Economic/milestone credit: only when independent downstream evidence confirms effect."
+  }
+ ],
+ "vocabularies": [
+  {
+   "Vocabulary family": "Answer states",
+   "Version / source": "V3/V4/V5/V5.1",
+   "Values": "FOUND · ABSENT_CONFIRMED · UNKNOWN_SOURCE · ACCESS_BLOCKED · CONTRADICTORY · NOT_APPLICABLE_WITH_EVIDENCE (+ WAITING_EVIDENCE in V4)"
+  },
+  {
+   "Vocabulary family": "Answer states",
+   "Version / source": "V5.4",
+   "Values": "FOUND_WITH_RECEIPT · ABSENT_AFTER_DEFINED_SEARCH · UNKNOWN_SOURCE · ACCESS_BLOCKED · CONTRADICTORY · NOT_APPLICABLE_WITH_EVIDENCE"
+  },
+  {
+   "Vocabulary family": "Answer states",
+   "Version / source": "V6.2 (canonical candidate)",
+   "Values": "FOUND_EVIDENCED · ABSENT_CONFIRMED_BY_DECLARED_SEARCH · UNKNOWN_SOURCE · ACCESS_BLOCKED · CONTRADICTORY · NOT_APPLICABLE_WITH_PROOF",
+   "Recommendation": "Recommend V6.2 set + keep V4 WAITING_EVIDENCE"
+  },
+  {
+   "Vocabulary family": "Answer states",
+   "Version / source": "V6.2 workflow grammar",
+   "Values": "YES · NO · UNKNOWN_SOURCE · ACCESS_BLOCKED · CONFLICT (or enum/value)",
+   "Recommendation": "Map CONFLICT→CONTRADICTORY"
+  },
+  {
+   "Vocabulary family": "Action / disposition",
+   "Version / source": "V4",
+   "Values": "NO_CHANGE · REUSE · CORRECT_QUESTION/GOAL · FIX_CONFIG · REPAIR_CODE · REPAIR_DATA · BYPASS/DEACTIVATE_OPTIONAL · USE_EXISTING_ADAPTER · EXTERNAL_TOOL/BUY/PARTNER · HYBRID · TARGETED_BUILD · WAIT · NO_ACTION · PROPOSE_PIVOT"
+  },
+  {
+   "Vocabulary family": "Action / disposition",
+   "Version / source": "V4 schema (diagnostic_session)",
+   "Values": "NO_CHANGE · REUSE · RECONFIGURE · REPAIR · BYPASS · SHADOW · DORMANT · EXTERNAL_SPECIALIST · HYBRID · TARGETED_BUILD · WAIT · DEFER · ESCALATE · PROTECTED_HOLD"
+  },
+  {
+   "Vocabulary family": "Action / disposition",
+   "Version / source": "V5.5 (+schema)",
+   "Values": "NO_CHANGE · REUSE · RECONFIGURE · SIMPLIFY · REPAIR · SAFE_SHADOW · SAFE_DEACTIVATE · REPLACE · COMPOSE · BOUNDED_RESEARCH · WAIT_NO_TRADE · REQUEST_ACCESS · ESCALATE"
+  },
+  {
+   "Vocabulary family": "Action / disposition",
+   "Version / source": "V5.7",
+   "Values": "REUSE · NO_CHANGE · REMOVE_OPTIONAL · RECONFIGURE · REPAIR · ADAPT · SHADOW · REPLACE · CREATE_ONLY_IF_NEEDED · DEFER · NO_TRADE · ESCALATE"
+  },
+  {
+   "Vocabulary family": "Action / disposition",
+   "Version / source": "V5.8 schema",
+   "Values": "REUSE · NO_CHANGE · SIMPLIFY · REPAIR · RECONFIGURE · TEST_EXISTING · SHADOW_CHALLENGER · CHANGE_HORIZON · CHANGE_VENUE · CREATE_IF_REQUIRED · WAIT · NO_TRADE · ESCALATE"
+  },
+  {
+   "Vocabulary family": "Action / disposition",
+   "Version / source": "V6.2 prompt",
+   "Values": "NO_CHANGE · REUSE · RECONFIGURE · SIMPLIFY · REPAIR · ADAPT · SHADOW · REPLACE · CREATE_ONLY_IF_NECESSARY · DEFER · NO_TRADE · HOLD_PERMISSION · ESCALATE",
+   "Recommendation": "Recommend as canonical action set"
+  },
+  {
+   "Vocabulary family": "Action / disposition",
+   "Version / source": "V6.2.1 admission",
+   "Values": "REUSE/NO_CHANGE · SIMPLIFY/REMOVE_OPTIONAL · REPAIR/RECONFIGURE · BOUNDED_SHADOW · ADMIT_MINIMUM · DEFER · REJECT",
+   "Recommendation": "Canonical for admitting optional work"
+  },
+  {
+   "Vocabulary family": "Closure ladder",
+   "Version / source": "V3/V4",
+   "Values": "QUESTION_RESOLVED → CAUSE_QUALIFIED → FAULT_ACCEPTED → REPAIR_LOCAL_VERIFIED → REPAIR_RUNTIME_VERIFIED → PREVENTION_QUALIFIED → MILESTONE_EFFECT_ACCEPTED"
+  },
+  {
+   "Vocabulary family": "Closure ladder",
+   "Version / source": "V5 (+LLM contract)",
+   "Values": "QUESTION_ANSWERED → CAUSE_INDEPENDENTLY_SUPPORTED → FAULT_REGISTERED_AND_ACKNOWLEDGED → REPAIR_LOCAL_TEST_PASS → REPAIR_IN_ADOPTED_CONSUMER_CONFIRMED → OUTCOME_RETEST_PASS → RECURRENCE_FIXTURE_ACTIVE → PROSPECTIVE_TRANSFER_EVIDENCE → MILESTONE_EFFECT_ADJUDICATED"
+  },
+  {
+   "Vocabulary family": "Closure ladder",
+   "Version / source": "V5.1",
+   "Values": "OBSERVED → CAUSE_SUPPORTED → FAULT_DEDUPED_AND_ACKNOWLEDGED → CHANGE_AUTHORISED → SOURCE_OR_RULE_CHANGED → ADOPTED_CONSUMER_VERIFIED → INDEPENDENT_BEHAVIOUR_RETEST_PASSED → REGRESSION_PREVENTION_INSTALLED_AND_EXERCISED → FUTURE_CONTEXT_TRANSFER_CHECKED → EXACT_MILESTONE_CREDIT_ADJUDICATED"
+  },
+  {
+   "Vocabulary family": "Closure ladder",
+   "Version / source": "V5.4",
+   "Values": "QUESTION_ANSWERED → CAUSE_SUPPORTED → FAULT_ACCEPTED → REPAIR_APPLIED → CONSUMER_VERIFIED → INDEPENDENT_REGRESSION_PASSED → FUTURE_REUSE_VERIFIED → MILESTONE_READER_ACCEPTED"
+  },
+  {
+   "Vocabulary family": "Closure ladder",
+   "Version / source": "V5.5 (+schema)",
+   "Values": "QUESTION_ANSWERED → CAUSE_QUALIFIED → FAULT_ACKNOWLEDGED → CORRECTION_APPLIED → RUNNING_CONSUMER_VERIFIED → INDEPENDENT_REGRESSION_PASSED → FUTURE_REUSE_VERIFIED → MILESTONE_CRITERION_ACCEPTED | NO_DEFECT_ACTION_REQUIRED",
+   "Recommendation": "Recommend as canonical (most compact, schema-backed)"
+  },
+  {
+   "Vocabulary family": "Closure ladder",
+   "Version / source": "V6.0 learning dimension",
+   "Values": "LESSON_PROPOSED → ROOT_CAUSE_QUALIFIED → CORRECTION_ADOPTED → REGRESSION_VERIFIED → FUTURE_REUSE_OBSERVED"
+  },
+  {
+   "Vocabulary family": "Economic evidence ladder",
+   "Version / source": "V4",
+   "Values": "NO_ELIGIBLE_OPPORTUNITY · UNQUALIFIED_HYPOTHESIS · HISTORICAL_CANDIDATE · PROSPECTIVE_SIGNAL_QUALIFIED · PAPER_EXECUTION_QUALIFIED · PAPER_NET_EDGE_QUALIFIED · REAL_CAPITAL_OUTCOME_QUALIFIED · SETTLED_NET_CASH_QUALIFIED"
+  },
+  {
+   "Vocabulary family": "Economic evidence ladder",
+   "Version / source": "V5.5",
+   "Values": "C0 governance · C1 runtime · C2 predictive · C3 paper extraction · C4 repeatability · C5 real cash · C6 milestone"
+  },
+  {
+   "Vocabulary family": "Economic evidence ladder",
+   "Version / source": "V5.6",
+   "Values": "PIPELINE_VERIFIED → PREDICTION_SUPPORTED → EXTRACTION_SUPPORTED → REPEATABILITY_SUPPORTED → REAL_CASH_VERIFIED"
+  },
+  {
+   "Vocabulary family": "Economic evidence ladder",
+   "Version / source": "V5.8 (+schema)",
+   "Values": "NOT_OBSERVED · PREDICTION_ONLY · NET_PAPER_UNVERIFIED · NET_PAPER_SUPPORTED · REPEATABILITY_SUPPORTED · REAL_CASH_EXTERNALLY_VERIFIED"
+  },
+  {
+   "Vocabulary family": "Economic evidence ladder",
+   "Version / source": "V6.0",
+   "Values": "E0 no verified input · E1 real input · E2 frozen mechanism · E3 historically challenged · E4 prospective decisions · E5 net paper reconciled · E6 repeated net edge · E7 authorised live · E8 external net cash",
+   "Recommendation": "Recommend as canonical; CONFLICT with R6.1 E0–E9 labels"
+  },
+  {
+   "Vocabulary family": "Economic evidence ladder",
+   "Version / source": "R6.1",
+   "Values": "E0 eligibility · E1 data truth · E2 mechanism · E3 historical falsification · E4 prospective record · E5 paper ledgers · E6 comparator inference · E7 live capital · E8 retention & scale · E9 compounding",
+   "Recommendation": "Same labels, different meanings vs V6.0 — rename one"
+  },
+  {
+   "Vocabulary family": "Judge verdicts",
+   "Version / source": "R6.1",
+   "Values": "PASS · FAIL · UNMEASURED · WAITING_EVIDENCE_HORIZON · INCONCLUSIVE · BLOCKED_AUTHORITY · EXPIRED · NOT_APPLICABLE_WITH_AUTHORITATIVE_REASON"
+  },
+  {
+   "Vocabulary family": "Judge verdicts",
+   "Version / source": "R3",
+   "Values": "PASS · FAIL · UNRESOLVED · NOT_APPLICABLE_WITH_EVIDENCE · EXPIRED · SUSPENDED"
+  },
+  {
+   "Vocabulary family": "Judge verdicts",
+   "Version / source": "V6.2",
+   "Values": "PASS_SCOPED · FAIL_SCOPED · UNKNOWN_EVIDENCE · CONFLICT · NOT_APPLICABLE · HOLD_PERMISSION · EXPIRED",
+   "Recommendation": "Recommend canonical; map to deployed Judge vocabulary"
+  },
+  {
+   "Vocabulary family": "Test outcomes",
+   "Version / source": "V3",
+   "Values": "PASS · FAIL · INCONCLUSIVE · NOT_RUN · WAIT_HORIZON · NOT_APPLICABLE_WITH_EVIDENCE · BLOCKED_AUTHORITY · EXPIRED"
+  },
+  {
+   "Vocabulary family": "Test outcomes",
+   "Version / source": "V5.4",
+   "Values": "PASS · FAIL · INCONCLUSIVE · NOT_RUN · NOT_APPLICABLE · BLOCKED_BY_SOURCE"
+  },
+  {
+   "Vocabulary family": "Test outcomes",
+   "Version / source": "V6.2 schema",
+   "Values": "NOT_RUN · PASS · FAIL · UNKNOWN · REUSED_RECEIPT",
+   "Recommendation": "Recommend V3 set + REUSED_RECEIPT"
+  },
+  {
+   "Vocabulary family": "Search depth",
+   "Version / source": "V3/V5 (+schema)",
+   "Values": "L0_LOCAL · L1_NEIGHBOURS · L2_RELATED · L3_FULL_STACK"
+  },
+  {
+   "Vocabulary family": "Search depth",
+   "Version / source": "V4",
+   "Values": "L0 … L5 (adds cross-component and mission-route levels)"
+  },
+  {
+   "Vocabulary family": "Search depth",
+   "Version / source": "V5.9",
+   "Values": "HYPER/LOCAL · MID · WIDE",
+   "Recommendation": "Recommend V5.9 tiers mapped to L0–L3"
+  },
+  {
+   "Vocabulary family": "Component / switch states",
+   "Version / source": "R6.1/V5",
+   "Values": "ACTIVE · WARM_READY · SHADOW · DORMANT · QUARANTINED · RETIRED_ARCHIVED (+REACTIVATE_PENDING_REQUALIFICATION)",
+   "Recommendation": "Recommend canonical"
+  },
+  {
+   "Vocabulary family": "Component / switch states",
+   "Version / source": "R4",
+   "Values": "ACTIVE · ACCELERATED · NORMAL · THROTTLED · SHADOW · WARM · DORMANT · DEACTIVATED · QUARANTINED · RETIRED"
+  },
+  {
+   "Vocabulary family": "Component / switch states",
+   "Version / source": "R3 operational",
+   "Values": "UNKNOWN · DESIGNED_NOT_IMPLEMENTED · IMPLEMENTED_UNVERIFIED · TESTED · SHADOW_QUALIFIED · BOUNDED_AUTHORISED · RUNNING_IN_SCOPE · DEGRADED · HOLD · SUSPENDED · EXPIRED · REVOKED · RETIRED"
+  },
+  {
+   "Vocabulary family": "Actual-state verdict",
+   "Version / source": "V5.8",
+   "Values": "RUNNING_PROVEN · EXISTS_NOT_CONNECTED · PRESENT_UNVERIFIED · DEFECTIVE · MISSING · DUPLICATE_OR_HARMFUL · OUT_OF_SCOPE",
+   "Recommendation": "Recommend canonical for cross-referencing Apex"
+  },
+  {
+   "Vocabulary family": "Actual-state verdict",
+   "Version / source": "V6.0 qualities",
+   "Values": "RUNNING_PROVEN · PRESENT_UNVERIFIED · NOT_CONNECTED · MISSING · DEFECTIVE · DUPLICATE_OR_HARMFUL · NOT_NEEDED_NOW"
+  },
+  {
+   "Vocabulary family": "Actual-state verdict",
+   "Version / source": "V5.5",
+   "Values": "EXISTS_RUNNING · PRESENT_NOT_PROVEN_RUNNING · MISSING_CONFIRMED · MISUSED · HARMFUL · DUPLICATE · DORMANT · UNKNOWN"
+  },
+  {
+   "Vocabulary family": "Actual-state verdict",
+   "Version / source": "V6.2 deep element (4 axes)",
+   "Values": "SPECIFICATION · IMPLEMENTATION · CONNECTION · OPERATION, each with own enum",
+   "Recommendation": "Use for element-level records"
+  },
+  {
+   "Vocabulary family": "Diagnostic grade",
+   "Version / source": "V6.0 / V6.2",
+   "Values": "G4 verified uplift · G3 decision-relevant info · G2 justified protection/option · G1 no incremental value · G0 harmful/false · UNRESOLVED",
+   "Recommendation": "Canonical"
+  },
+  {
+   "Vocabulary family": "Feasibility",
+   "Version / source": "V5/V5.5/R6.1",
+   "Values": "FEASIBLE · CONDITIONALLY_FEASIBLE · NOT_ESTIMABLE · CURRENT_ROUTE_NONVIABLE · INFEASIBLE_UNDER_KNOWN/DECLARED_CONSTRAINTS",
+   "Recommendation": "Canonical (harmonise KNOWN vs DECLARED)"
+  }
+ ]
+}

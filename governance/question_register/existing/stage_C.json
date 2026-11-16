@@ -16,7 +16,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "O06 Release / deployment truth",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "What is the current actual adopted code, process hash, venue, connected data/API, Sharia/authority state, approved paper scope, current billing/runway and all seven ratified Stage-1 scorer versions?",
+   "part2_variants_merged": 7
   },
   {
    "id": "CQ-C02",
@@ -32,7 +35,10 @@
    },
    "answer_depends_on": "owner decision",
    "lens": "O04 Governance / authority / approvals",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": "Part 2 (EXEC-010) extends the closure ladder with three more rungs: independent must-fail/benign tests, improved precommitted decision vs real alternative, and continuous observation/reversibility within authority.",
+   "part2_variant_example": "Is it in the actual signed governing source? If not: proposed/unknown.",
+   "part2_variants_merged": 8
   },
   {
    "id": "CQ-C03",
@@ -80,7 +86,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "T11 Risk: drawdown, tail, stops",
-   "related_lf": "LF08"
+   "related_lf": "LF08",
+   "part2_extension": null,
+   "part2_variant_example": "Q07 | Is the historically reported ensemble-average→point order mismatch present in the CURRENT adopted release?",
+   "part2_variants_merged": 3
   },
   {
    "id": "CQ-C06",
@@ -96,7 +105,10 @@
    },
    "answer_depends_on": "owner decision",
    "lens": "T05 Regime",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Actual soft/hard parameter inventory, champion/fallback and units",
+   "part2_variants_merged": 1
   },
   {
    "id": "CQ-C07",

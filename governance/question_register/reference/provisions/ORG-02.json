@@ -1,0 +1,595 @@
+{
+ "element": "ORG-02",
+ "count": 60,
+ "items": [
+  {
+   "id": "PV-110",
+   "part": 1,
+   "concept": "Runway",
+   "type": "Procedure",
+   "element": "ORG-02",
+   "statement": "13-stage runway R0–R12 (V6.1 base, V6.2 branches): R0 signed scope & runtime; R1 feasibility; R2 system map (top-down proof→owner→consumer, bottom-up code→event→outcome); R3 long-strategy failure diagnosis; R4 market discovery + sentinel; R5 horizon (5–30m, 30m–4h research candidates); R6 strategy/maths (simple vs incumbent vs one challenger); R7 real-market paper; R8 economic repeatability; R9 Judge & milestone; R10 health/learning; R11 real settled cash (separate live qualification); R12 AMOS/MetaBrain/FE dormant unless earned. Not 13 serial tasks — the prospective data clock runs alongside fact-finding.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-111",
+   "part": 1,
+   "concept": "Runway",
+   "type": "Rule",
+   "element": "ORG-02",
+   "statement": "Every selected action names its direct criterion/economic edge, the full jointly binding set (other AND obligations), critical evidence clocks, alternate route and full cost. Local speed-ups that cannot change a binding proof or credible economic prospect earn no milestone credit; P80/P95 only when calibrated, otherwise NOT_ESTIMABLE.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-142",
+   "part": 1,
+   "concept": "Runtime binding",
+   "type": "Procedure",
+   "element": "ORG-02",
+   "statement": "Local priority: (1) start authorised point-in-time market observation and paper intent while retrieving milestone requirements; (2) separate signals/strategies/fills/accounting/paper vs cash using the available candidate and feed; (3) pick one high-value fault/gap with a decision-changing test (or a validated negative) while preserving other binding obligations; (4) measure complete-milestone effect vs baseline or NOT_ESTIMABLE, retain only effective interventions; (5) escalate to AMOS/MetaBrain only on witnessed insufficiency. A source-evidenced NO_CHANGE ends that branch until its version/condition changes; a later loss may reopen it without overwriting history.",
+   "latest_version": "V6.0",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-210",
+   "part": 1,
+   "concept": "Commissioning",
+   "type": "Procedure",
+   "element": "ORG-02",
+   "statement": "Day-one six-step commissioning (one bounded demonstration, not six gates): S1 BASELINE reality receipt; S2 BINDING SET proof graph (ETA_NOT_ESTIMABLE if uncalibrated); S3 ECONOMIC CLOCK — easiest eligible asset×venue×horizon, compare long vs credible shorter candidate, seal future decisions, paper intents and costs; S4 CAUSE/CHALLENGE — signal vs strategy vs execution attribution against simple same-signal, null and one different challenger; S5 CORRECT/LEARN via existing owners; S6 EARN VALUE — compare old vs amended route, grade G0–G4, retain/demote/revert. S1, S2 and authorised S3 start concurrently; evidence maturation cannot be compressed by more LLM calls.",
+   "latest_version": "V6.0",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-311",
+   "part": 1,
+   "concept": "Two routes",
+   "type": "Principle",
+   "element": "ORG-02",
+   "statement": "Two parallel routes: Route A — complete milestone (all jointly necessary unmet obligations, owners, readers, non-compressible windows, incl. non-economic faults); Route B — immediate economic acceleration (begin the cheapest legitimate real-market prospective observation as soon as permitted, whether or not edge is the largest blocker). Neither route may block the other without a demonstrated necessary dependency.",
+   "latest_version": "V5.8",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-400",
+   "part": 1,
+   "concept": "Single obligation",
+   "type": "Principle",
+   "element": "ORG-02",
+   "statement": "Protected objective: every Apex/AMOS/MetaBrain decision should raise the likelihood and cut the qualified time and full cost of completing the whole current milestone, preserve successor milestones and develop repeatable net-executable edge with independently verified real-market paper evidence. Don't presume the current implementation or a proposed amendment is correct; actively look for what can be removed, reused, simplified, deferred, run concurrently or replaced. A temporary local delay is justified only if it prevents invalid credit, protects a hard boundary or improves overall time-to-acceptance — never hidden as 'faster'.",
+   "latest_version": "V5.7",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-402",
+   "part": 1,
+   "concept": "Runway",
+   "type": "Rule",
+   "element": "ORG-02",
+   "statement": "Construct the minimum AND/OR dependency graph from existing sources: all jointly binding unmet criteria, producer/consumer/evidence owners, non-compressible evidence windows, earliest safe starts, resources and alternate routes. Distinguish the first causal break of the observed stop from other parallel critical-path obligations — don't fixate on one defect when an unstarted evidence clock controls acceptance. Historical states and handbook assertions are search leads only.",
+   "latest_version": "V5.7",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-411",
+   "part": 1,
+   "concept": "Priority order",
+   "type": "Procedure",
+   "element": "ORG-02",
+   "statement": "Conditional ranked action order: P0 adoption — preserve signed sources, fix the observed false-success evidence/schema weakness in its current owner, replace stacked prompts with one controller, confirm the reader rejects fabricated PASS; P0 Apex — attest release and milestone once, find binding criteria and practical blockers (long-horizon paper holds, feed readiness, test cost, paper routing), start an earlier paper evidence clock; P1 — compare incumbent/simplified/alternative for the first critical issue, run only the discriminating test; P1 on defects — existing fault/health/learning, check the fix didn't become a new hold; P2 — low-cost sentinel and adjacent challengers while value lasts; P3 — deferred: broad AMOS/MetaBrain/FE activation, refactoring, all-asset expansion, HFT tooling, live-capital review. Ranks change with evidence.",
+   "latest_version": "V5.7",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-602",
+   "part": 1,
+   "concept": "Workstreams",
+   "type": "Definition",
+   "element": "ORG-02",
+   "statement": "Five parallel workstreams, activated only when material: contract/proof; economic discovery; paper execution; system correction; resource/runway.",
+   "latest_version": "V5.5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-604",
+   "part": 1,
+   "concept": "Mission & milestone",
+   "type": "Rule",
+   "element": "ORG-02",
+   "statement": "Historical M0 and MEGS-001 M5.stage1_exit are not assumed equivalent; the historical Stage-1 seven families (value proposition, prospective evidence, repeatable paper outcomes, recall, user reliance, continuation economics, adaptation) must not be copied as active gates without signed proof.",
+   "latest_version": "V5.5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-606",
+   "part": 1,
+   "concept": "Runway",
+   "type": "Output contract",
+   "element": "ORG-02",
+   "statement": "Per mandatory obligation record: criterion_id, version, provenance, verdict, expiry; mechanism and producer/consumer path (present/missing/unknown); cheapest proof, oracle, falsifier; evidence clock & latest-safe-start; dependencies, parallel opportunities, owner, authority; cost & duration from real observations; alternatives, rollback; successor reuse/negative transfer. Store pointers only; use critical-path AND/OR reality, not a rigid L0→L6 waterfall.",
+   "latest_version": "V5.5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-607",
+   "part": 1,
+   "concept": "Runway",
+   "type": "Output contract",
+   "element": "ORG-02",
+   "statement": "Five first connected receipts — produce once, refresh by event: (1) Reality (signed sources, adopted runtime, data & paper permissions); (2) Capability/harm map (necessary, functioning, missing, misused, duplicated, dormant, harmful); (3) Milestone verdict per binding criterion; (4) Economic route — one real-feed→paper→ledger→Judge trace incl. NO_TRADE and adverse cases; (5) Ranked runway. No full inventory rerun when hash, contracts and evidence are unchanged.",
+   "latest_version": "V5.5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-618",
+   "part": 1,
+   "concept": "Priority order",
+   "type": "Rule",
+   "element": "ORG-02",
+   "statement": "Prioritise by strongest combination of: unlocking a binding AND/OR proof path, earliest valid future clock, prospective net economic information, validated reduction in total time/cost, survival of protected floors, reversibility, evidence independence, cross-milestone reuse, resource availability; compare NO_ACTION and simpler workaround. The fastest path is not the one with most protections removed — it is the shortest accepted and surviving route; keep a cheap discovery sentinel.",
+   "latest_version": "V5.5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-621",
+   "part": 1,
+   "concept": "Activation & escalation",
+   "type": "Rule",
+   "element": "ORG-02",
+   "statement": "Successor milestones: backcast obligations and cheapest reusable proof from current work, preserve lead times and alternative routes, prepare future live requirements in shadow at their latest safe start; no automatic promotion by a local PASS.",
+   "latest_version": "V5.5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-704",
+   "part": 1,
+   "concept": "Priority order",
+   "type": "Procedure",
+   "element": "ORG-02",
+   "statement": "V5.4 priority without invented probabilities: (1) non-compensable boundary (no unauthorised real trades, unlawful conduct, security compromise, material Sharia breach, falsified evidence, loss of human sovereignty) — not full live validation of every paper hypothesis; (2) next true milestone acceptance via first causal break in jointly mandatory criteria; (3) economic opportunity — start prospective observation as soon as lawful feed, isolation and timestamps exist; (4) least full-cost corrective move; (5) bounded resilience/opportunity sentinel.",
+   "latest_version": "V5.4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-806",
+   "part": 1,
+   "concept": "Runway",
+   "type": "Definition",
+   "element": "ORG-02",
+   "statement": "G0–G6 diagnostic index (adapted from L0–L6, not a serial veto): G0 North Star/Mission/milestone/validity/resources/authority; G1 data/API/permissions/PIT/freshness/time sync; G2 opportunity/mechanism/regime/cost-capacity; G3 research/model/selection/testing/strategy factory/NO_TRADE; G4 paper/shadow execution, fill/ledger, Judge, evidence clocks; G5 governance, hard floors, ownership, duplicated/false controls, safe change; G6 preventive and unknown-outside-build probes, recovery, health, learning. Use the first failing causal dependency; gates may be jointly mandatory and parallel. Don't conflate missing evidence, no edge yet, infeasible route and mis-specified milestone.",
+   "latest_version": "V5.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-809",
+   "part": 1,
+   "concept": "Priority order",
+   "type": "Procedure",
+   "element": "ORG-02",
+   "statement": "Lexicographic next-action selection: (1) protected safety/authority containment; (2) mandatory signed milestone proof and non-compressible clocks; (3) first causal break and dependent bottleneck incl. next milestones; (4) expected proof/time/cost/uncertainty reduction, comparator, rollback, option value; (5) bounded unknown sentinel/learning. ETA-days-recovered ÷ effort × reversibility is only a descriptive heuristic for comparable qualified options; unsupported 'days recovered' = NOT_ESTIMABLE; examine near-critical alternative routes, not one static critical path.",
+   "latest_version": "V5.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-903",
+   "part": 1,
+   "concept": "Runway",
+   "type": "Output contract",
+   "element": "ORG-02",
+   "statement": "V5 five receipts: (1) current truth; (2) full-stack capability/harm map marked PROVEN / PRESENT_UNPROVEN / DORMANT / MISSING / CONFLICTING / NEGATIVE_VALUE / NOT_INSPECTED with locators; (3) milestone truth & runway; (4) one representative complete episode (eligible observation → PIT mechanism → forecast/NO_TRADE → risk → paper order/fill/fee/position/cash → reconciliation → Judge → learning); (5) ranked closure plan. Bootstrap from signed authority if no fault/criterion is known.",
+   "latest_version": "V5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1001",
+   "part": 1,
+   "concept": "Claims about estate",
+   "type": "Claim (unverified)",
+   "element": "ORG-02",
+   "statement": "Historical search seeds (22 Oct 2026, not current verdicts): milestone status 0 MET / 6 UNMEASURED / 1 NOT_MET; paper sample 4/30; historical failing precision; release divergence; disputed M5.stage1_exit vs M0/M1 label to be resolved from signed instruments.",
+   "latest_version": "V4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1009",
+   "part": 1,
+   "concept": "Mission & milestone",
+   "type": "Rule",
+   "element": "ORG-02",
+   "statement": "Milestone record: ID/version/effective time/signer, mandatory predicates, oracle independence, admissible data/environment, sample/horizon, proof status & invalidators, human declaration, successor dependencies. MILESTONE_ACCEPTED only when every predicate is independently accepted, protected floors pass, no invalidator is open and any reserved declaration is made. Verdict vocabulary PASS / FAIL / UNMEASURED / WAITING / NOT_APPLICABLE_WITH_EVIDENCE / CONFLICTED / EXPIRED — no weighted synthetic scoring; don't assume M4–M10 thresholds exist without signed definitions.",
+   "latest_version": "V4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1107",
+   "part": 1,
+   "concept": "Runway",
+   "type": "Definition",
+   "element": "ORG-02",
+   "statement": "Four views on first access: INTENDED (signed purpose/requirements), ACTUAL (deployed code/data/permissions), DEMONSTRATED (externally corroborated behaviour), NECESSARY_NEXT (smallest sufficient capability/resource/evidence set). A currently passing capability may have failed historically; a new undocumented fault can outweigh all known entries.",
+   "latest_version": "V3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1113",
+   "part": 1,
+   "concept": "Mission & milestone",
+   "type": "Definition",
+   "element": "ORG-02",
+   "statement": "Milestone ladder (as described, unsigned): M0 organism capability/function/gap proof; M1 controlled real-capital readiness and initial economic proof; M2 repeatable scalable compounding; M3 frontier validation; M4+ strategic/cross-Body capability under the actual later roadmap. Historical Stage-1 seven categories: value proposition, prospective evidence, repeatable paper, precision/value-weighted recall, user reliance, continuation economics, scored adaptation — thresholds/adoption not to be invented. Keep work overlapping, qualification sequential.",
+   "latest_version": "V3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1115",
+   "part": 1,
+   "concept": "Priority order",
+   "type": "Rule",
+   "element": "ORG-02",
+   "statement": "V3 prioritisation factors after hard floors (no invented weights, no compensable score): necessity to minimum signed proof; critical dependency/first broken edge; evidence maturity bottleneck; information gain; economic opportunity & omission regret; total cost; reversibility & blast radius; reuse across milestones; forecast quality & alternatives; independent comparator. WIDE/MID/HYPERFOCUS routing applies to both trading search and fault diagnosis; frontier status is narrow and expiring.",
+   "latest_version": "V3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1201",
+   "part": 1,
+   "concept": "Definitions",
+   "type": "Definition",
+   "element": "ORG-02",
+   "statement": "Mission contribution = independently attributable counterfactual improvement in an authorised milestone or protected North-Star objective vs best feasible alternative (documents, modules, offline tests, diagnoses earn no automatic credit). Conclusive proof = scope-specific examination meeting a predeclared acceptance rule with admissible evidence and independent oracle, limitations preserved. Fitness delta = independently supported effect of a version change in context incl. negative changes — a new hash without witnessed downstream effect is only an implementation delta.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1204",
+   "part": 1,
+   "concept": "Runway",
+   "type": "Definition",
+   "element": "ORG-02",
+   "statement": "Governing outcome spine (bidirectional): RATIFIED NORTH STAR → AUTHORISED MISSION → EFFECTIVE MILESTONE/ORACLE → NECESSARY EVIDENCE → CAPABILITY/ASSET/VENUE → DEPLOYED PRODUCER → CONSUMER/DECISION/ACTION → INDEPENDENT OUTCOME → JUDGE VERDICT → MILESTONE CREDIT → LEARNING/VIABILITY UPDATE. For every missing event ask expected-but-absent and observed-but-unjustified; reuse existing Canonical Economic State, evidence spine, requirement IDs, runtime graph and Recorder; external broker/custodian is authoritative for settled cash.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1210",
+   "part": 1,
+   "concept": "Mission & milestone",
+   "type": "Output contract",
+   "element": "ORG-02",
+   "statement": "MissionFeasibilityRecord: mission & North Star versions, milestone contract hash, mandatory criteria & verdicts, AND/OR graph, true critical cut, bindings, eligible options, missing capabilities, acquisition/build/buy/partner/adapter routes, permissions, proof horizon & latest-safe-start, resource/capital/compute/human runway, costs, correlated risks, conditional routes, lower-bound completion time, calibrated P50/P80/P95 or NOT_ESTIMABLE, scenario assumptions, WAIT counterfactual, interventions, authority, expiry, owner, Judge receipt. Options: CONTINUE, INTENSIFY, ADAPT, REROUTE, PAUSE, REQUEST_AUTHORISED_PIVOT, RECOMMEND_STOP (redirection is human-reserved). Separate capability sufficiency, path feasibility, forecast confidence, decision conviction and authority; don't shorten fixed evidence waits by renaming them engineering tasks; measure progress by accepted criteria, not task counts.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1225",
+   "part": 1,
+   "concept": "Priority order",
+   "type": "Procedure",
+   "element": "ORG-02",
+   "statement": "R6.1 ten work priorities (parallel where independent): T1 effective contract & oracle; T2 runtime & capability truth (B0); T3 per-criterion independent truth matrix; T4 first binding economic/system dependency; T5 complete Mission feasibility; T6 first complete paper path incl. NO_TRADE & adverse partial fill; T7 three-way economic tournament; T8 Judge/protection/false-hold challenge; T9 preventive learning on the most consequential avoidable delay; T10 resource reallocation and three highest-value next steps. Don't wait for M0 architectural perfection before permitted prospective capture.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1227",
+   "part": 1,
+   "concept": "Claims about estate",
+   "type": "Claim (unverified)",
+   "element": "ORG-02",
+   "statement": "R6.1 explicit unresolved gaps (G001–G054): effective live milestone contract and seven readers; adopted release & owner graph; licensed venues & eligible tuple; PIT real feed; actual fees/liquidity/fill fidelity; no-trade/outcome registry; mature prospective observations; deployed independent Judge; Sharia/legal live-route ruling; risk appetite & trading authority; cash/runway; source-to-code completeness vs historical chats; commercial cash contribution.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1301",
+   "part": 1,
+   "concept": "Runway",
+   "type": "Procedure",
+   "element": "ORG-02",
+   "statement": "Gap-closure selection order: NO_CHANGE / reuse / isolate wrong premise first; then compare configure, repair, bypass, (de)activate, adapter, established external tool, buy/licence/partner, targeted build, hybrid on time-to-accepted-proof, cost, security/sovereignty/rights, reversibility, transfer and option value. An expensive capability that fails forward tracing to a witnessed outcome is not automatically an enabler.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1303",
+   "part": 1,
+   "concept": "Commissioning",
+   "type": "Procedure",
+   "element": "ORG-02",
+   "statement": "Minimal immediate connected execution order (R6.27): (1) discover without disturbing Apex; (2) five receipts + simplest safe prospective collection in parallel; (3) smallest binding gap set incl. self-inflicted blockers, with deletion/no-change challenger; (4) one narrow paper episode with independent falsification vs champion, two challengers and NO_TRADE; (5) one preventive learning/repair and one task-permission correctness case; (6) recompute the runway regardless of local success; nonviable route → precise alternative or reserved decision. The best answer to an already-satisfied requirement is NO_CHANGE with an evidence link.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1310",
+   "part": 1,
+   "concept": "Claims about estate",
+   "type": "Procedure",
+   "element": "ORG-02",
+   "statement": "13-day historical-to-current audit (2026-10-22 → 2026-11-04): reconstruct each of the seven historical criteria from release records, readers, CI/Judge receipts, diffs, incidents, paper data, outcomes, costs → CURRENT_PASS / CURRENT_FAIL / CURRENT_UNMEASURED / WAITING_VALID_HORIZON / NOT_APPLICABLE_WITH_SIGNED_… ; collect the 13-day delta and actual billed spend.",
+   "latest_version": "R5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1414",
+   "part": 1,
+   "concept": "Priority order",
+   "type": "Rule",
+   "element": "ORG-02",
+   "statement": "Current-stage emphasis (R4): reconcile adopted estate → one complete paper signal-to-ledger route → eligible edge hypotheses → PIT/independent testing → prospective paper proof & correct abstention → repair causal defects → close ratified M0/Stage-1 obligations → separately prepare M1 risk/legal/Sharia/capital authority. $10k bounds what is justified now (capacity-aware upgrade hooks at latest-safe-start, not an institutional stack today); cheap eligibility prefilter defers heavy due diligence for unpromising candidates; no live route bypasses final authority or Sharia checks.",
+   "latest_version": "R4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1501",
+   "part": 1,
+   "concept": "Mission & milestone",
+   "type": "Output contract",
+   "element": "ORG-02",
+   "statement": "MilestoneSufficiencyRecord / MilestoneClosureContract: each signed obligation with oracle, admissible source, context/expiry, implemented runtime, evidence status, cost, dependencies, authority; protected obligations conjunctive (never averaged). NOT CLOSED if any critical obligation is absent, unqualified, disputed, expired, shadow-only where real proof is required, dependent on unapproved authority or contradicted by reality. Readiness is a vector (capability, technical environment, evidence/economic, authority, semantics, data/time, reconciliation, execution/recovery, human control, oracle independence, robustness) — not one score. If insufficient compute the Next Best Consequential Action.",
+   "latest_version": "R4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1503",
+   "part": 1,
+   "concept": "Priority order",
+   "type": "Procedure",
+   "element": "ORG-02",
+   "statement": "R4 bounded work packages (a graph, not a ceremony): WP0 B0 attestation (first); WP1 known-signal paper mechanics ∥ WP2 edge hypothesis tournament; WP3 credit anti-stall & context; WP4 failure-transform pilot (look-ahead or optimistic fills) once WP1 binding known; WP5 capital-ladder candidate (signed proposed tranche passport, not authority) before the M1 decision; WP6 conditional external adoption; WP7 whole-organism test after paths function.",
+   "latest_version": "R4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1509",
+   "part": 1,
+   "concept": "Mission & milestone",
+   "type": "Rule",
+   "element": "ORG-02",
+   "statement": "Cross-version milestone semantics (R3): use the later reconciled roadmap — M0 Apex/AMOS whole-system capability proof; M1 controlled real-capital readiness & initial economic proof; M2 repeatable compounding; M3 formal validation & trading-frontier strengthening; M4+ organism-level strategic/adaptive/transfer intelligence. Legacy labels (e.g. 'M0 Constitutional Foundation') and AMOS v4.1 clauses are preserved lineage; discrepancies go to a Conflict/Precedence Register.",
+   "latest_version": "R3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1526",
+   "part": 1,
+   "concept": "Runway",
+   "type": "Definition",
+   "element": "ORG-02",
+   "statement": "Causal milestone ETA & impediment graph (milestones, obligations, capabilities, tests, data, oracles, authority, resources, venues, dependencies, expiry, routes); impediments typed hard blocker / soft blocker / non-blocking …; two trajectory clocks (capability/proof and decaying opportunity) with ETA ranges incl. confidence/meta-confidence.",
+   "latest_version": "R3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1528",
+   "part": 1,
+   "concept": "Mission & milestone",
+   "type": "Definition",
+   "element": "ORG-02",
+   "statement": "M0 Minimum Viable Organism profile: one eligible instrument class & limited universe, one primary data source, one decision timeframe, a transparent H1 strategy; PIT rights-checked data & trusted timestamps; one decision IR with fixed legal/Sharia/risk controls and a no-trade path; one sandbox Apex route (no live permission) with realistic fills/costs; exact forecast→intent→order→fill→position→fees→P&L reconciliation; MetaBrain observer/advisory only; independent Judge with seeded failures; H2/H3 shadow incl. NO_ACTION comparator; minimal read-only Front End; end-to-end learning; standing-start reconstruction & one failure drill; documented limits and M1 precursors (capital blocked). Evidence package: capability passport, design→code→runtime conformance, locked H1 test, costs/no look-ahead, H2/H3 footprints, no-action competence, …; default route: synchronise existing Apex/AMOS rather than rebuild.",
+   "latest_version": "R3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2005",
+   "part": 2,
+   "concept": "Milestone scoring & B0 definition",
+   "type": "Definition",
+   "element": "ORG-02",
+   "statement": "Score ratified milestones only as MET / NOT_MET / UNMEASURED with reason classes; never present an expired result as current. B0 = signed, as-of truth of the actual adopted runtime; it stays NOT_ATTESTED until independently witnessed.",
+   "relation": "Related PV-1003",
+   "nearest": "PV-1003 (0.45), PV-1001 (0.42)",
+   "latest_version": "MEGS-001 SF",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2006",
+   "part": 2,
+   "concept": "Stage-1 seven-path proof contract",
+   "type": "Rule",
+   "element": "ORG-02",
+   "statement": "Stage-1 is seven independently binding, AND-required proof paths; no single local fix, strategy pass, implementation, paper P&L, commit or test count implies exit. For each ratified criterion bind: actual source, exact ratified threshold/meaning, producer, event mode and origin, independent comparator/oracle, actual consumer, allowed intervention, maturity clock, true effective sample, owner, proof state, next disconfirming test, expiry and stage-exit declaration. An invalid/benign test pair must show correct real scoring. Stage exit is reserved for the Principal; live capital needs separate permission.",
+   "relation": "Extends PV-604 (per-criterion binding; depends on IS-07)",
+   "nearest": "PV-604 (0.52), PV-1113 (0.39)",
+   "latest_version": "EXEC-013",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2013",
+   "part": 2,
+   "concept": "Commissioning: first observable receipts",
+   "type": "Procedure",
+   "element": "ORG-02",
+   "statement": "On activation, the first 0–2 h checkpoint: attest B0 and the governing contract; read the side-effect-free API/account/cost/consumer map; keep the 22-Oct historical reference unchanged; verify credit and human runway; start independent prospective capture in authorised isolation. The minimum sufficient MissionTrajectoryReceipt shows current process/B0, criteria 1–7 and readers, first causal divergence or parity, an after-cost hypothesis or no-edge outcome, a tested intervention, the source-to-consumer effect, remaining critical cuts and ETA status.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-090 (0.31), PV-1206 (0.29)",
+   "latest_version": "EXEC-018",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2066",
+   "part": 2,
+   "concept": "Historical estate findings (22 Oct 2026)",
+   "type": "Reference",
+   "element": "ORG-02",
+   "statement": "HISTORICAL, not current: on the 22-Oct survey Stage-1 was 0/7 MET (six UNMEASURED, one NOT_MET); 23 research final passes; largest qualifying paper pool 4/30; research-ensemble vs forward point-position mismatch; five absent cost schedules; a materially lagged adopted release; earlier small Kraken probes but no validated repeated net-cash result; historical £10k/£3,000 values not to be adopted. P0 historical issues: real source/current contract and release, missing §42 instruments, repeatable-paper/PRL effective N, §46 independent recall, trial-selection integrity, the averaged-ensemble→forward discrete-position mismatch, missing cost records.",
+   "relation": "New in Part 2",
+   "nearest": "PV-1025 (0.15), PV-1206 (0.15)",
+   "latest_version": "EXEC-013",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-3001",
+   "part": 3,
+   "concept": "Mission-to-output invariant & ten outputs",
+   "element": "ORG-02",
+   "statement": "Every action has one deliverable traceable to (i) a ratified Stage-1 criterion, (ii) verified progress to a required capability/evidence, (iii) removal of a material risk on that path, (iv) lower total time/cost to qualified completion, or (v) a falsifiable infeasibility finding with a superior alternative; else defer/monitor/reject. Ten mandatory outputs O1 as-operated estate map … O10 Judge verdict per claim; a missing O is OPEN, never a pass. Progress before exit is an evidence vector, never a composite % complete.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-618"
+  },
+  {
+   "id": "PV-3005",
+   "part": 3,
+   "concept": "Criterion-specific Stage-1 acceptance",
+   "element": "ORG-02",
+   "statement": "#1 value proposition: pre-registered comparison and independent impact; #2 complete PRL: prediction-before-run record + lifecycle audit; #3 repeatable paper: independent prospective T1 observations at the ratified floor (30, not negotiable); #4 precision/value-weighted recall: ratified oracle on mature samples; #5 user reliance: authorised willingness-to-rely/adoption instrument, never simulated opinion; #6 continuation economics: full ongoing engineering/compute/vendor/data/ops/governance cost plus realistic value; #7 adaptation: class coverage and independently scored proposals without unauthorised live adaptation. None may be swapped or waived.",
+   "relation": "OVERLAPS",
+   "nearest": "PV-604"
+  },
+  {
+   "id": "PV-3051",
+   "part": 3,
+   "concept": "Cycle verdicts",
+   "element": "ORG-02",
+   "statement": "Each consequential cycle ends with one descriptive verdict: NOT_MECHANICALLY_CAPABLE, MECHANICALLY_CAPABLE_NO_QUALIFIED_EDGE, EDGE_PLAUSIBLE_NOT_PAPER_QUALIFIED, PAPER_ROUTE_ACTIVE_EVIDENCE_IMMATURE, PAPER_EVIDENCE_QUALIFIED_BUT_OTHER_STAGE1_GATES_OPEN, STAGE1_EVIDENCE_COMPLETE_PENDING_HUMAN_EXIT, UNDETERMINED_WITH_NEXT_DISCRIMINATING_TEST — with records, rival causes, next action and falsifier; these do not replace MET/NOT_MET/UNMEASURED. First proof-of-trading-intelligence objective: credible data + right asset/timeframe + falsifiable regime/strategy + calibrated prediction/conviction + correct signal/execution semantics.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2005"
+  },
+  {
+   "id": "PV-3059",
+   "part": 3,
+   "concept": "Success graph and failure-and-opportunity graph",
+   "element": "ORG-02",
+   "statement": "Keep two linked graphs over existing records (not a new service): success graph (exit → accepted evidence → positive result → causal generator → strategies → regime/edge → prediction/conviction → execution → learning → data/tools/authority), traversed backward, forward and laterally; failure-and-opportunity graph (shortfall → outcomes → causes → discriminating tests → actions → predicted effect → observed result → updated belief), including absent success mechanisms and cases where the incumbent is adequate. Edges OBSERVED/HYPOTHESISED/TESTED/FALSIFIED/UNVERIFIED/SUPERSEDED; graph completeness is not a performance metric.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1526"
+  },
+  {
+   "id": "PV-3067",
+   "part": 3,
+   "concept": "Two necessary questions: negative constraint and positive achievement",
+   "element": "ORG-02",
+   "statement": "AMOS must answer both, never substituting one for the other: (negative) what prevents, delays, invalidates or threatens a milestone requirement and which authorised intervention changes that; (positive) what causal mechanisms and sufficient combinations would generate accepted success, do they exist and work here, and is there a superior simpler/faster/safer route. A healthy, well-governed, blocker-free system can still lack edge, evidence throughput, user value, adoption or continuation economics. Report presence of success mechanisms and binding constraints separately — no single readiness score.",
+   "relation": "EXTENDS",
+   "nearest": "PV-310"
+  },
+  {
+   "id": "PV-3068",
+   "part": 3,
+   "concept": "SuccessMechanismRecord & coverage certificate",
+   "element": "ORG-02",
+   "statement": "Per mandatory exit criterion a linked SuccessMechanismRecord (lineage, criterion, intended outcome, context, causal theory and falsifiers, jointly sufficient bundles, producer/consumer/runtime witness, competing routes, expected effects and horizon, costs, confidence and conviction separately, failure envelope, Judge oracle, owner/lease, next experiment, expiry, verdict) with separate verdicts CORRECTNESS, RUNTIME_FIDELITY, POSITIVE_EFFECT, SUFFICIENCY, ECONOMIC_VIABILITY, AUTHORITY, EVIDENCE_MATURITY. Reconcile backward (exit → mechanism → capabilities → prerequisites) and forward (deployed abilities → attainable outcomes) graphs, keeping MISSING, CONTRADICTORY, UNMEASURED, UNAVAILABLE, NEEDS_AUTHORITY, WAITING_FOR_EVIDENCE, PRESENT_BUT_INEFFECTIVE distinct. A coverage certificate shows every mandatory criterion has a viable or explicitly unqualified proof-generating path and a measurement path; absence of a path is not a software bug.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1210"
+  },
+  {
+   "id": "PV-3070",
+   "part": 3,
+   "concept": "Stage-2/3 are destination hypotheses",
+   "element": "ORG-02",
+   "statement": "Retrieve actual Stage-2/3 contracts and reconcile whether 'Stage-2/Stage-3' map to milestones, capability phases or capital modes; until verified, prepare reusable mechanisms only in shadow, invent no thresholds, assert no readiness, and keep Stage-1-first resource priority unless evidence shows a different schedule raises total authorised outcome probability.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2003"
+  },
+  {
+   "id": "PV-3113",
+   "part": 3,
+   "concept": "Stage-1 E1–E7 earliest determinations & no false fast path",
+   "element": "ORG-02",
+   "statement": "E1 principal value (NO_INSTRUMENT): is there a ratified §42 matched comparison — prepare preregistration now without retrospective wins; E2 PRL (AWAITING_HORIZON): registered-vs-resolved count, unique unit, remaining forward horizon; E3 repeatable paper (4/30): current distinct eligible family+venue N, real paper order semantics, intake losses, generation rate — fix funnel and parity while testing alternative assets/strategies; E4 recall (NOT_MET 8 Aug): preserve the old failure and prepare a new approved test, no post-hoc thresholds; E5 reliance (NO_INSTRUMENT): lawful instrument and user decision path in parallel; E6 continuation economics: full-cost ledger now; E7 adaptation: one (or ratified minimum) scored admissible proposal per D7 class. No false fast path: replay-only promotion, holdout re-reading, no-cost paper trades, relaxed recall, invented user value, post-hoc benchmarks, unauthorised live orders cannot satisfy Stage-1; genuine horizon is elapsed time, not an engineering task.",
+   "relation": "EXTENDS",
+   "nearest": "PV-604"
+  },
+  {
+   "id": "PV-3114",
+   "part": 3,
+   "concept": "Signed Stage Map & conditional future-stage readiness",
+   "element": "ORG-02",
+   "statement": "Priority zero: a signed current Stage Map (source ID, stage label, milestone ID, owner, ratification state, entry/exit criterion, negative clauses, risk/capital envelope, allowed Body route, Sharia/security constraints, evidence requirements, earliest observation horizon, predecessor/successor obligations); if Stage-2/3 don't map cleanly to M2.100k/M3.living_book or successors → STAGE_MAPPING_UNVERIFIED and seek the narrow ruling. Meanwhile run conditional readiness in shadow (edge robustness; real execution correctness; capital/risk adequacy with G4/G5/G6 non-compensable; cross-regime meta-learning; multi-user/commercial portability only if mandated; production resilience and governance scaling; measurement, trust and continuity), each tracked NEEDED_NOW / PREPARE_IN_SHADOW / READY_NOT_ACTIVATED / DEFER / RETIRE with latest-safe-start, lead time, reuse and Stage-1 opportunity cost; stage entry is never declared because Stage-1 code is better.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1414"
+  },
+  {
+   "id": "PV-3135",
+   "part": 3,
+   "concept": "Witnessed-chain invariant & concurrent lanes A–F",
+   "element": "ORG-02",
+   "statement": "Every mandatory criterion needs a witnessed chain: ratified outcome → evidence/oracle → producer and dependencies → adopted release and authority → invocation → valid output → real consumer → accepted evidence → authorised adjudication; the chain is false at the first unwitnessed transition. Illustrative initial lanes on existing owners: A destination and exit compiler; B runtime/connections/deployment reality; C trading effectiveness and evidence yield; D independent challenge and systemic failure; E qualified remedies, decisions and resource routing; F temporal proof and learning — adaptive in number; the Judge never certifies its own work; new events trigger versioned revalidation rather than overwriting conclusions.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1010"
+  },
+  {
+   "id": "PV-3155",
+   "part": 3,
+   "concept": "Mission Convergence Actuation Contract (MCAC) & ExitProofContract",
+   "element": "ORG-02",
+   "statement": "Working diagnosis to test: substantial machinery may exist without a proven closed chain from required result → deployed mechanism → discrepancy → investigation → authorised action → deployed effect → accepted evidence → reusable learning; repeated human questions AMOS could have generated are themselves evidence for a meta-diagnostic. Solution = one thin MCAC bound to existing owners (not a Brain, governance estate, 100-domain questionnaire, self-awarded Judge, live permission or unbounded agent). Per criterion an ExitProofContract: criterion_id, ratified_text, version, owner, authority, mandatory_logic, success/failure oracle, baseline/comparator, admissible evidence, independence and sample rule, producer, deployed release, expected event, consumer, first eligible date, earliest maturity, state, reason if unmeasured, dependencies, rulings, falsifier, expiry. Link statuses: DECLARED, IMPLEMENTED, INCLUDED_IN_RELEASE, RUNNING_OR_TRIGGERED, INPUT_VALID, INVOKED, OUTPUT_VALID, CONSUMED, EFFECT_OBSERVED, INDEPENDENTLY_QUALIFIED, MISSING, UNKNOWN, INTENTIONALLY_DORMANT; intentionally dormant is not a defect unless the milestone needs it.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1009"
+  },
+  {
+   "id": "PV-3167",
+   "part": 3,
+   "concept": "Mission executability challenge",
+   "element": "ORG-02",
+   "statement": "For each criterion challenge clarity, necessity, sufficiency, attainability in the authorised environment, scientific validity of the oracle/sample rule, actual evidence producer, and ambiguity of human authority — without autonomously altering the destination. Exactly one operative exit interpretation at a time (competitors only in shadow with provenance); an undefined threshold never behaves as pass, fail or zero; a requirement judged unnecessary is challenged and ratified under Anchor Refinement/Architecture Change authority, never deleted to ease exit; if evidence can only mature later, pre-stage other paths and publish the real lower bound.",
+   "relation": "EXTENDS",
+   "nearest": "PV-605"
+  },
+  {
+   "id": "PV-3263",
+   "part": 3,
+   "concept": "Stage-1 seven reads S1-1…S1-7 and evidence-of-effect ledger",
+   "element": "ORG-02",
+   "statement": "S1-1 value proposition: owner-approved estate-assisted vs current process/no-action/simple baseline experiment; S1-2 PRL: every prediction registered before run + ≥1 eligible matured paper horizon; S1-3 repeatable paper: eligible reconciled family+venue pool passes ratified floor and full gate; S1-4 precision/value-weighted recall: resolve failed E2-3/E2-4 and effective N; S1-5 reliance: owner-approved reliance/adoption test after sufficient evidence; S1-6 economics: programme net improvement less compute, delivery, complexity, governance, opportunity costs; S1-7 adaptation: each ratified D7 class has independently scored attributable proposal record. Per measure: version, readers, baseline, desired outcome, state, reason, production mechanism, earliest observation, period, cost, causes, planned test, owner, comparator, dependency graph, bounds, next action, contribution, verdict; joined schedule for jointly binding conditions, not summed ETAs; Stage-1 probability/ETA UNKNOWN without validated method and denominators. Evidence-of-effect ledger per action (target, falsifier, expected effect, baseline, deadline, procedure, constraints, cost, read, confidence, signed source, consumer, result, verdict, recheck); benefit discounted for weak attribution, remaining joint constraints or undeployed fix; no credit for drafts.",
+   "relation": "EXTENDS",
+   "nearest": "PV-604"
+  },
+  {
+   "id": "PV-3278",
+   "part": 3,
+   "concept": "Mission-to-Outcome Necessity Graph algorithm (seven steps)",
+   "element": "ORG-02",
+   "statement": "Nodes: North Star, seven readers, Stage-2/3 readers or UNKNOWN, positive mechanisms, data and opportunities, strategy/prediction/conviction/order/evidence paths, models, APIs, permissions, releases, consumers, oracles, horizons, dependencies, resources, human decisions, outcomes; edges AND, OR, enables, inhibits, requires_authority, produces_evidence, consumes, can_fail, alternative_to with provenance and runtime witness; via existing MetaCartography/health owners. (1) backward-chain criterion to reader and minimum observation; (2) observation to producer/instrument/data/decision/strategy/participant/release; (3) forward-trace live outputs; (4) classify missing edges: no mechanism, broken implementation, missing permission, protected hold, no opportunity, immature evidence, insufficient quantity, excessive cost/latency, unknown; (5) minimum cut sets and jointly binding requirements; (6) conditional ETA intervals and costs (UNKNOWN denominators); (7) smallest parallel action portfolio. Acceptance: each criterion has a reachable producer or a MISSING_POSITIVE_CAPABILITY case; closed ticket counts never prove a cut removed; rebuild only touched subgraphs.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2078"
+  },
+  {
+   "id": "PV-3323",
+   "part": 3,
+   "concept": "Milestone Executability Contract and necessity/sufficiency challenges (MEGS v3)",
+   "element": "ORG-02",
+   "statement": "Versioned chain North Star ↔ Mission ↔ next milestone ↔ success oracles ↔ evidence ↔ producing mechanisms ↔ deployed Body/resources ↔ outcomes, traced both ways; ambiguous destinations challenged through the Anchor Refinement Contract (CLARIFY/REFINE/DECOMPOSE/ADAPT aren't permission to change protected Mission/North Star); threshold/timing amendments need ratification, prospective tests, old/new semantics comparison and an anti-goalpost audit. MEC fields: authoritative ID/wording; why it advances Mission; mandatory/optional conditions and logical composition (AND, qualified OR, thresholds); admissible evidence type/quality/maturity; preregistered comparator/no-action/simple baseline; acceptable false-pass/false-fail bounds; unit and independence assumptions; evidence generator and reader; FAIL condition; first measurement date; owner/authority; human dependencies; release/API/data/risk dependencies; earliest feasible completion range and blockers; unresolved ambiguities; requalification/expiry; unmeasurable criteria still need a planned mechanism and owner. Necessity: would excluding it invalidate the milestone, does it apply now, is there a simpler equivalent proof, is it an inherited preference. Sufficiency: complete witnessed proof path per criterion, no missing prerequisite, residual unknown-dependency risk recorded; an architectural statement of completeness is not proof.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1210"
+  },
+  {
+   "id": "PV-3325",
+   "part": 3,
+   "concept": "One typed temporal dependency/causal hypergraph with eight traversal perspectives",
+   "element": "ORG-02",
+   "statement": "Derived from canonical records; hyperedges for AND, OR branches for qualified alternatives; shared inputs, feedback loops, contention, maturation, authorisation; diagram/function names are asserted links, not witnessed connections. Node categories: North Star, Mission, milestone, criterion, oracle, baseline, obligation, hard control, soft rule, code/config, release, process, agent, skill, API, entitlement, data source, asset, universe, venue, regime, model, feature, strategy, economic edge, cost, order intent, fill, evidence stream, Judge, holdout, experiment, capital/risk, health check, learning asset, action, user/adoption, human decision, outcome. Edges: REQUIRES, PRODUCES, ENABLES, CONSUMES, CALLS, DEPLOYS, RUNS, EVIDENCES, GATES, BLOCKS, CONTRADICTS, SHARES_COMMON_CAUSE, SUBSTITUTES_FOR, PRECEDES, APPLIES_TO, EXPIRES, LEARNED_FROM, VALIDATED_BY, CAUSED_BY (causal level mandatory), AUTHORISED_BY, OWNED_BY. Traversals: forward, reverse, lateral/common-mode, counterfactual omission/replacement, temporal/latest-safe-start, start-from-any-node, outside-in comparator and customer reliance, adversarial contradiction — one model at varying depth, not eight engines. Reconciliation examples: required producer never invoked = missing link; running component with no contribution = pruning challenge; contradictory owners = disputed claim; failures sharing a source = common cause; ensemble judged but forwarded as 0/1 = semantic mismatch; green health with missing evidence = escalation gap.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-405"
+  },
+  {
+   "id": "PV-3384",
+   "part": 3,
+   "concept": "Two bidirectional graphs (success graph and failure-and-opportunity graph) with edge states and coverage certificate",
+   "element": "ORG-02",
+   "statement": "Success graph: exit → accepted evidence → measurable positive result → causal generator → strategies/decisions → regime/edge/market → prediction/conviction → qualified execution → learning → data/tools/authority/resources; traversed backward from proof obligations, forward from deployed capabilities, laterally for substitutions/synergies/joint dependencies/shorter routes. Failure-and-opportunity graph: shortfall or missed opportunity → affected outcomes → candidate causes/interactions → discriminating tests → corrective/alternative actions → predicted effect/horizon → observed result → updated belief, incl. absent positive mechanisms and cases where the incumbent is adequate. Linked view over source-of-truth objects, not a new governance service; edge states OBSERVED, HYPOTHESISED, TESTED, FALSIFIED, UNVERIFIED, SUPERSEDED; graph completeness is not a performance metric. Reconcile backward and forward graphs keeping MISSING, CONTRADICTORY, UNMEASURED, UNAVAILABLE, NEEDS_AUTHORITY, WAITING_FOR_EVIDENCE, PRESENT_BUT_INEFFECTIVE distinct; coverage certificate shows each criterion has ≥1 viable or explicitly unqualified positive proof path and an independent measurement path; absence of a viable path ≠ software bug; trace any material change both directions to all affected outcomes.",
+   "relation": "DUP_WITHIN_P3:PV-3059",
+   "nearest": "PV-1526"
+  },
+  {
+   "id": "PV-3401",
+   "part": 3,
+   "concept": "Instrumentation-first for measures 1/5/6; release/cost/authority traps",
+   "element": "ORG-02",
+   "statement": "Measures 1, 5, 6: blocker is first a missing owner-preregistered criterion and instrument, not negative performance — resolve testable questions, ethics and comparators before data collection, in parallel with technical work; measure 2 verify paper horizons, not creation replay; measure 4 challenge E2-3/E2-4, scenario dependence, ground-truth completeness and the dated verdict without retroactive editing; measure 7 ensure proposals mature into pre-specified scored records. Unadopted fixes have no production effect; test release gates for real safety detection vs disproportionate false holds on the same immutable artefacts; full costs and FX via the time-aware registry not a stale table; venue execution, credential use, live probes, capital permission and Sharia certification are separate reserved matters — prepare packets, never fire orders or arm probes.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1003"
+  },
+  {
+   "id": "PV-3436",
+   "part": 3,
+   "concept": "Binding implementation directive: SuccessDependencyGraph, three-Brain duties, ten-step cycle",
+   "element": "ORG-02",
+   "statement": "SuccessDependencyGraph per active milestone: exact ratified exit claim; producer and reader; code/process/release/consumer; data/time/cost/market dependencies; permission and hard gates; competing explanations and alternatives; admitted evidence; independently verifiable positive mechanism; jointly binding dependencies; full cost and time-to-next-valid-outcome; actions, owner, verification; unmeasured/unavailable ≠ zero/failure. Duties: AMOS System Brain — health, forensics, code/build, compute/credit, governance tooling, integrations, safe remediation; Apex Trading Brain — market/asset/timeframe, data/PIT, regime, hypotheses/strategy, prediction/conviction, risk/size, paper execution, economic outcomes; MetaBrain — selective arbitration for cross-domain conflict, critical trajectory, resource redistribution, repeated unknown failures, protected exceptions; not in the routine trading hot path; same question from three Brains resolves to one owner and reusable answer unless independent validation required; measure latency/credits vs a simpler routing baseline. Cycle: OBSERVE → TRIAGE → DIVERGE → DISCRIMINATE → CONVERGE → EXECUTE → INDEPENDENTLY VERIFY → MEASURE MILESTONE EFFECT → LEARN → RECHECK (more than 18 lenses only when a demonstrated gap earns a bounded trial; delayed/jittered recurrence tests; deferred issues stay in health loop).",
+   "relation": "EXTENDS",
+   "nearest": "PV-2004"
+  }
+ ]
+}

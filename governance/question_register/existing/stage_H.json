@@ -32,7 +32,10 @@
    },
    "answer_depends_on": "market time / sample",
    "lens": "T01 Edge hypothesis / economic mechanism",
-   "related_lf": "LF02"
+   "related_lf": "LF02",
+   "part2_extension": "Part 2 (EXEC-006) adds the \"why no independent executable edge\" triage (edge_evidence_triage.py).",
+   "part2_variant_example": "WHY NO INDEPENDENT EXECUTABLE EDGE?",
+   "part2_variants_merged": 4
   },
   {
    "id": "CQ-H03",
@@ -80,7 +83,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "T03 Universe & instrument selection",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Is AMOS missing a superior route?",
+   "part2_variants_merged": 7
   },
   {
    "id": "CQ-H06",
@@ -144,7 +150,10 @@
    },
    "answer_depends_on": "owner decision",
    "lens": "T03 Universe & instrument selection",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Q05 | Which market/asset/horizon provides lowest-friction, sufficiently frequent positive expected opportunities and valid data?",
+   "part2_variants_merged": 3
   },
   {
    "id": "CQ-H10",

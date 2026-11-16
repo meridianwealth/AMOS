@@ -16,7 +16,10 @@
    },
    "answer_depends_on": "owner decision",
    "lens": "I02 Brain contribution to P&L attribution",
-   "related_lf": "LF18"
+   "related_lf": "LF18",
+   "part2_extension": null,
+   "part2_variant_example": "Commercial alternate path verified demand/contribution and switching costs",
+   "part2_variants_merged": 1
   }
  ]
 }

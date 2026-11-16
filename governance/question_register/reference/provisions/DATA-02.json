@@ -1,0 +1,47 @@
+{
+ "element": "DATA-02",
+ "count": 4,
+ "items": [
+  {
+   "id": "PV-512",
+   "part": 1,
+   "concept": "Vendor efficiency",
+   "type": "Procedure",
+   "element": "DATA-02",
+   "statement": "Vendor scoring per candidate & horizon: PIT coverage, depth/history, exchange timestamps, latency/gaps, streaming limits, API/order semantics, paper availability/fill fidelity, fee tiers/spread, depth/capacity, sessions/outages, rights, monthly & per-decision cost, complexity, fallback. Incumbent first, one challenger only for a measured constraint, identical as-of windows; prefer free public streams for exploration where lawful; no new feed/venue just because a document names it.",
+   "latest_version": "V5.6",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1213",
+   "part": 1,
+   "concept": "Data",
+   "type": "Definition",
+   "element": "DATA-02",
+   "statement": "Five data depths: D5_DISCOVER_SOURCE → D4_CONTEXT_RELEVANT → D3_PIT/QUALITY/LEGAL_ADMISSIBLE → D2_INCREMENTAL_DECISION_VALUE_TESTED → D1_MINIMUM_ACTIVE_CONSUMPTION. Provenance, rights and integrity are admission floors; low-trust data may enter investigation, never authoritative execution; sentiment/geopolitics/news only with known-at and proven incremental value (ablation) or as an event-risk filter.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2064",
+   "part": 2,
+   "concept": "First-party data as earned edge",
+   "type": "Rule",
+   "element": "DATA-02",
+   "statement": "Build the outcome/decision dataset as views over existing canonical event/ledger stores — no new truth writer by default; never insert retrospective knowledge into decision-time fields. First-party data is an edge only if a policy using it improves later prospective decisions versus a matched policy without it, after full cost and without leakage. Measure decision-cohort coverage, eligible and no-occasion denominators, known-at completeness, label maturity, fill/non-fill capture, source/oracle independence, cost error, missingness by regime and negative-label quality. At each economic/proof failure, name the decision that cannot be made and the data field/oracle needed.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-615 (0.35), PV-090 (0.32)",
+   "latest_version": "EXEC-014",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-3355",
+   "part": 3,
+   "concept": "Universe Coverage and Truth Register; semantic data tests",
+   "element": "DATA-02",
+   "statement": "Per instrument/venue/timeframe: ticker aliases/renames, corporate actions/token migrations, delistings, survivorship, regulatory and Sharia eligibility as-of, calendar/session, timezone/DST, open/closed, contract specs, lot and minimum increments, fees, spread/depth, endpoints, rate limits, pagination, retries, checksum, first/last timestamp, gaps, stale bars/quotes, revision history, volume, borrow/leverage/derivative constraints, rights, latency, capacity. Cross-check raw records against a second vendor/venue preserving differences (never average away); compare exchange, ingest, known-at and decision times. Tests: stale cache, wrong-symbol crossover, missing bar, DST, split/dividend adjustment, delisted and halted symbols, USD/GBP/crypto quote conventions, unsupported order types, missing venue fee, bid/ask vs last-price fills; absent schedules ≠ zero. Coverage audit: eligible instrument-time coverage, verified API success, missingness by regime/venue/time, median/P95 staleness and latency, false absent-opportunity vs correct exclusion, observation frequency, cost per usable point; HTTP 200 is availability only. Dataset lineage record: source_id, rights, acquisition time, event time, known-at, adjustment/units, quality, flags, venue/timezone, fingerprint, freshness lease, consumer, transformation lineage; perturb timestamps, scaling, splits, FX, stale quotes; quarantine invalid derived readings, never fabricate ticks.",
+   "relation": "OVERLAPS",
+   "nearest": "PV-512"
+  }
+ ]
+}

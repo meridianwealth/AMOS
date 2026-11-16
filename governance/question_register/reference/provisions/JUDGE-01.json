@@ -1,0 +1,557 @@
+{
+ "element": "JUDGE-01",
+ "count": 55,
+ "items": [
+  {
+   "id": "PV-039",
+   "part": 1,
+   "concept": "Definitions",
+   "type": "Principle",
+   "element": "JUDGE-01",
+   "statement": "Four separations prevent false assurance: Defined/known ≠ Implemented/connected/running ≠ Economically qualified ≠ Authorised/settled. Economic, milestone, learning, Judge and capital claims are additional independent axes.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-058",
+   "part": 1,
+   "concept": "LLM control",
+   "type": "Rule",
+   "element": "JUDGE-01",
+   "statement": "Completeness refusals: FOUND needs non-empty evidence; ABSENT lists searched scope; PASS references a run and oracle; refuse milestone acceptance while any applicable criterion is unknown; refuse repeatable edge without prospective independent after-cost evidence; refuse cash claims without external settlement and separate live authority; refuse LESSON_PROVEN without later non-identical consumer evidence.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-060",
+   "part": 1,
+   "concept": "Evidence discipline",
+   "type": "Rule",
+   "element": "JUDGE-01",
+   "statement": "Mandatory rebuttals: 'strategy weak' → test raw signal vs simple extraction at actual cost; 'paper profits exist' → independent ledger, realistic arrival prices, fills/non-fills, fees, trial denominator; 'regime model intelligent' → paired regime-blind comparator; 'more tests = more certainty' → check shared oracle and incremental info cost; 'handbook says LIVE READY' → signed capital release + Judge receipt; 'no faults registered' → compare eligible events vs observed decisions; 'one LLM agreed with another' → trace independent origin; 'we fixed it' → deployed consumer change + later recurrence observation.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-100",
+   "part": 1,
+   "concept": "Judge",
+   "type": "Principle",
+   "element": "JUDGE-01",
+   "statement": "The independent Judge owns acceptance, not the hypothesis-producing LLM. Verdicts are scoped to claim + context + release + criterion version + time. Map the actual Judge implementation, parameters, scorer and signing chain — do not instantiate a second Judge.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-101",
+   "part": 1,
+   "concept": "Judge",
+   "type": "Output contract",
+   "element": "JUDGE-01",
+   "statement": "Minimum Judge input: claim id/type, criterion id/version, reader authority, producer release, data provenance & known_at, method & comparator versions, trials/selection, fill & cost semantics, uncertainty, mode/permissions, positive/negative controls, receipts & hashes, expiry, conflicts, dependency acceptance, oracle identity.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-102",
+   "part": 1,
+   "concept": "Judge",
+   "type": "Procedure",
+   "element": "JUDGE-01",
+   "statement": "Judge logic: reject if criterion not effective/conflicting, mode mismatch, evidence missing/stale/dependent or prior obligation unresolved; resolve receipts to real sources (a receipt ID string is never proof); apply sourced thresholds only (else UNKNOWN_REQUIRED_THRESHOLD); compute statistics incl. selection bias, capacity, decay, null and stronger alternative; run positive/negative/adversarial controls; emit PASS_SCOPED / FAIL_SCOPED / UNKNOWN_EVIDENCE / CONFLICT / NOT_APPLICABLE / HOLD_PERMISSION / EXPIRED with cause, next action, missing evidence, expiry, rollback; feed verified false pass/hold to existing fault/learning owners.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-103",
+   "part": 1,
+   "concept": "Judge",
+   "type": "Definition",
+   "element": "JUDGE-01",
+   "statement": "Judge parameter tiers — primary: acceptance source & threshold, oracle independence, time/provenance, capital-mode authority, cost/fill truth, false-allow protection; secondary: calibration, false-hold, latency, sample adequacy, challenger selection, recheck frequency; tertiary: experimental Judge algorithms in shadow. Actual values unknown until read from the deployed Judge.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-206",
+   "part": 1,
+   "concept": "Evidence discipline",
+   "type": "Definition",
+   "element": "JUDGE-01",
+   "statement": "Evidence firewall — separate dimensions, no composite score: Capability (DESIGN_PROPOSED → STATICALLY_PRESENT → LOCAL_TESTED → DEPLOYED_CONSUMER_ATTESTED → INDEPENDENT_OUTCOME_VALIDATED); Economic E0–E8 (E0 no verified market input; E1 real market input qualified; E2 frozen falsifiable mechanism; E3 historically challenged; E4 prospective decisions recorded; E5 net paper reconciled; E6 repeated net edge independently supported; E7 separately authorised live execution; E8 external net cash reconciled); Authority (RESEARCH_ONLY, SHADOW_PAPER_ONLY, LIVE_PERMISSION_GRANTED, REVOKED/HOLD — never inferred from economics); Learning (PROPOSED → ROOT_CAUSE_QUALIFIED → CORRECTION_ADOPTED → REGRESSION_VERIFIED → FUTURE_REUSE_OBSERVED); Milestone (CRITERIA_UNKNOWN, OPEN, CRITERION_ACCEPTED, COMPLETE_MILESTONE_ACCEPTED). Economic profitability cannot substitute for a non-economic criterion.",
+   "latest_version": "V6.0",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-324",
+   "part": 1,
+   "concept": "Evidence discipline",
+   "type": "Rule",
+   "element": "JUDGE-01",
+   "statement": "Semantic guards: NET_PAPER_SUPPORTED / REPEATABILITY_SUPPORTED need prospective venue events, precommitted decisions, realistic fills/non-fills, cost reconciliation, an independent examiner and receipt resolution; REAL_CASH_EXTERNALLY_VERIFIED also needs separate live authority and external settlement; MILESTONE_ACCEPTED needs signed criteria and independent acceptance of all mandatory obligations. JSON shape never authenticates a receipt.",
+   "latest_version": "V6.0",
+   "build_if_adopted": "Code"
+  },
+  {
+   "id": "PV-412",
+   "part": 1,
+   "concept": "Claims about estate",
+   "type": "Claim (unverified)",
+   "element": "JUDGE-01",
+   "statement": "Previously observed (V5.7 P0): a false-success weakness in the evidence/schema reader — the current independent reader may accept a fabricated PASS. Status: to be verified and fixed in its current owner.",
+   "latest_version": "V5.7",
+   "build_if_adopted": "Code"
+  },
+  {
+   "id": "PV-517",
+   "part": 1,
+   "concept": "Claims about estate",
+   "type": "Claim (unverified)",
+   "element": "JUDGE-01",
+   "statement": "Known defect: the V5.5 mission-to-cash session JSON schema structurally accepts contradictory claims (paper_net_edge=PROVEN or milestone=ACCEPTED) without adequate independent source conditions. Until the actual evidence reader is checked, such claims are rejected at claim verification and reported UNVERIFIED; fix the existing schema/reader when authorised, without a new proof store.",
+   "latest_version": "V5.6",
+   "build_if_adopted": "Code"
+  },
+  {
+   "id": "PV-603",
+   "part": 1,
+   "concept": "Evidence discipline",
+   "type": "Definition",
+   "element": "JUDGE-01",
+   "statement": "Claim classes C0–C6 (never collapse): C0 governance truth; C1 runtime functioning; C2 predictive opportunity; C3 paper extraction; C4 repeatability/competence; C5 real-cash capability; C6 milestone acceptance — each with its minimum independent basis and what it is NOT evidence for. The signed criterion decides which must close now; C5 is not a precondition to C3 and cannot be granted by handbook text.",
+   "latest_version": "V5.5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-801",
+   "part": 1,
+   "concept": "Evidence discipline",
+   "type": "Prohibition",
+   "element": "JUDGE-01",
+   "statement": "Forbidden shortcuts: no blocker removed because a text amendment exists; no printed source claim is current truth; no missing value is a NO; no unanswered question has a favourable default; no deadline is an observed ETA; no backtest is prospective edge; no paper result is realised profit; no passed test is deployment; no deployed patch proves prevention or economic advantage.",
+   "latest_version": "V5.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-900",
+   "part": 1,
+   "concept": "Closure semantics",
+   "type": "Definition",
+   "element": "JUDGE-01",
+   "statement": "'100% closure' has two non-interchangeable meanings: COMPLETE_SCOPE_ACCOUNTING (every mandatory requirement, dependency and issue has verified status, owner, next proof and uncertainty — obligations may stay OPEN) vs QUALIFIED_ACCEPTED_CLOSURE (every AND condition / valid OR route independently proven under effective rules with reserved approvals; no mandatory UNKNOWN/FAIL/WAITING/conflict). Never implies no undiscovered defects, guaranteed success/profit or permanent non-recurrence.",
+   "latest_version": "V5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-901",
+   "part": 1,
+   "concept": "Evidence discipline",
+   "type": "Definition",
+   "element": "JUDGE-01",
+   "statement": "Three distinct proof families: (1) functioning, correctly governed capability; (2) prospective, risk-bounded executable economic advantage vs best feasible comparator after all costs; (3) exact milestone acceptance plus continuing Mission/North-Star feasibility. A backtest, paper profit, merge, green dashboard or technical qualification cannot inherit another family's verdict.",
+   "latest_version": "V5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-915",
+   "part": 1,
+   "concept": "Prohibitions",
+   "type": "Prohibition",
+   "element": "JUDGE-01",
+   "statement": "Never declare complete when: signed source absent; threshold inferred; runtime binding unobserved; test not run; oracle correlated; future result immature; paper shown as live; registry ID invented; merge treated as deployment; patch treated as economic success; fixture absent but learning 'proven'; required evidence still open.",
+   "latest_version": "V5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1003",
+   "part": 1,
+   "concept": "Evidence discipline",
+   "type": "Definition",
+   "element": "JUDGE-01",
+   "statement": "Immutable class ladder (distinct claims, not guaranteed transitions): SOURCE_PRESERVED → SPECIFIED → IMPLEMENTED → OFFLINE_TESTED → DEPLOYED → RUNNING_OBSERVED → FUNCTIONALLY_QUALIFIED → DECISION_EFFECTIVE → ECONOMICALLY_QUALIFIED → MILESTONE_ACCEPTED → AUTHORISED_FOR_ACTION. Technical readiness never expands capital permission.",
+   "latest_version": "V4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1017",
+   "part": 1,
+   "concept": "Judge",
+   "type": "Definition",
+   "element": "JUDGE-01",
+   "statement": "Judge test-of-tests seeds: future-leaked profitable strategy; duplicated/missing partial fill; wrong milestone source; holdout contamination; agents sharing corrupt data; false-hold of legitimate low-risk paper; false-allow of forbidden authority; correct NO_TRADE; underestimated costs; synthetic repeats posing as independent evidence; wrong model-generated fault attribution; deployed release ≠ tested code. Track false PASS/HOLD, common-mode errors, latency, detection value, cost. An LLM Judge isn't independent just because it uses a different prompt; lacking an oracle marks only the affected verdict unqualified.",
+   "latest_version": "V4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1025",
+   "part": 1,
+   "concept": "Judge",
+   "type": "Definition",
+   "element": "JUDGE-01",
+   "statement": "Claim-gated closure gates G0–G14 (applicable only to the claim/action made, not 15 global checks): G0 destination, G1 source, G2 runtime, G3 parameter, G4 data, G5 economy, G6 Judge, G7 fault, G8 learning, G9 cohesion, G10 milestone, G11 runway, G12 authority, G13 recovery, G14 next action — each with exact PASS basis; a scoped PASS cannot be projected to other scopes.",
+   "latest_version": "V4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1103",
+   "part": 1,
+   "concept": "Evidence discipline",
+   "type": "Rule",
+   "element": "JUDGE-01",
+   "statement": "Deterministic evidence-checking (beyond schema): resolve every cited path/line/commit and compare content; resolve event IDs and release digests; verify hashes; reject FOUND / CONFIRMED_FAULT / RUNTIME_VERIFIED / LEARNING_QUALIFIED / MILESTONE_ACCEPTED without evidence refs and a real oracle; reject ABSENT_CONFIRMED if the search missed loaded code, compiled artifacts, dynamic config, external services or the production consumer; reject TEST_PASS without actual execution in the claimed mode; reject fabricated certainty, leakage, silently resolved conflicts, false independence, unapproved authority; keep an append-only mismatch/correction receipt.",
+   "latest_version": "V3",
+   "build_if_adopted": "Code"
+  },
+  {
+   "id": "PV-1111",
+   "part": 1,
+   "concept": "Judge",
+   "type": "Definition",
+   "element": "JUDGE-01",
+   "statement": "Adversarial cases (select by relevance, not a 20-test ceremony): time leak/selected-backtest false profit; duplicated/missing partial fills; paper counter vs eligible observation; false protected allow; false non-hard hold; shared corrupted data agreed by agents; stale/ambiguous release; mixed unit/clock; capability that worsens ETA; wrong milestone/goalpost; fake settled-cash profit; compounding inflated by reused/synthetic samples; blind retrospective missed opportunity vs hindsight; repeated ineffective repair; local success with infeasible route.",
+   "latest_version": "V3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1119",
+   "part": 1,
+   "concept": "Judge",
+   "type": "Definition",
+   "element": "JUDGE-01",
+   "statement": "Post-adoption claim gates (apply only to the claim/action): G-AUTH, G-EVID, G-PIT, G-PAPER, G-JUDGE, G-LEARN, G-MILESTONE, G-PERMISSION (no technical/paper qualification grants live power), G-RESOURCE, G-DEPLOY, G-COMPOSE — each with mandatory condition and 'if missing' response (hold only the affected action/claim).",
+   "latest_version": "V3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1202",
+   "part": 1,
+   "concept": "Definitions",
+   "type": "Definition",
+   "element": "JUDGE-01",
+   "statement": "Confidence = calibrated trust in a claim/forecast; Conviction = evidence-conditioned relative preference for a decision vs alternatives; neither equals authority. Feasibility = credible achievable path given known resources/constraints; Acceptance = actual signed criterion and verdict; Compounding = demonstrable retained benefit improving later cycles (negative compounding: contamination, rework, lock-in, hidden costs, repeated errors). Shortest qualified route minimises time and full cost to an accepted outcome — not raw speed, shortest holding period, fewest tests or lowest tokens.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1206",
+   "part": 1,
+   "concept": "Judge",
+   "type": "Output contract",
+   "element": "JUDGE-01",
+   "statement": "Claim-to-Proof Protocol (C2P) — freeze a ClaimProofPassport before examining a result: ClaimID, normative source hash, type, scope, horizon, acceptance rule/units/threshold/version, authority owner, null & alternatives, comparator set, known-at policy, producer release hash, consumer ID, feature & cost definitions, evidence reader, oracle identity & independence, min sample/effective N/horizon, selection/multiplicity method, survival floors, negative controls, falsifiers, cost/time budget, reconciliation method, expiry, version, rollback, receipts, Judge status, remaining gap, next decisive action.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1207",
+   "part": 1,
+   "concept": "Judge",
+   "type": "Definition",
+   "element": "JUDGE-01",
+   "statement": "Claim types with accepted evidence and forbidden shortcuts: capability specification (prose ≠ implementation); functional implementation (offline PASS ≠ live capability); decision quality (accurate forecast ≠ better decision); prospective paper economics (backtest/P&L chart ≠ edge); live profit/cash (simulated ≠ settled); milestone (partial gates/green dashboard ≠ closure); mission viability (local milestone ≠ guaranteed North Star); compounding (activity ≠ exponential intelligence); frontier/super-edge (eloquence/novel architecture ≠ rank). R6.1 Judge verdicts: PASS, FAIL, UNMEASURED, WAITING_EVIDENCE_HORIZON, INCONCLUSIVE, BLOCKED_AUTHORITY, EXPIRED, NOT_APPLICABLE_WITH_AUTHORITATIVE_REASON — map to the contract's vocabulary without losing distinctions; PASS narrows/expires on material change; UNMEASURED ≠ FAIL.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1218",
+   "part": 1,
+   "concept": "Judge",
+   "type": "Definition",
+   "element": "JUDGE-01",
+   "statement": "Judge is non-sovereign: cannot mint authority, own market/cash truth, amend a milestone, approve its own promotion or infer independence from models sharing sources. Stages J1 schema/identity/unit → J2 deterministic invariants → J3 causal/comparator decision value → J4 adversarial/common-mode → J5 independent prospective/external claim, chosen by consequence. Judge tournament J-C0 existing, J-C1 reduced-burden, J-C2 deep adversarial, optional J-C3 specialist, evaluated by a separate reviewer on false-PASS/HOLD, defect detection, causal-break correctness, cost/latency; no universal completeness claim from a tiny planted set.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1224",
+   "part": 1,
+   "concept": "Judge",
+   "type": "Definition",
+   "element": "JUDGE-01",
+   "statement": "Anti-false-confidence adversarial episodes A01–A15+: future-leaked profit; duplicate/missing paper fill; shared corrupt source with agent agreement; valid paper falsely blocked; eligible opportunity outside envelope missed; wrong initial question; recurring failure after nominal repair; false milestone acceptance without signed criterion; premature/late escalation; local success with infeasible mission; costs wipe out gross alpha; regime shift/evidence expiry; wrong unit/parameter/precedence; contaminated oracle; integration degrades outcomes.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1603",
+   "part": 1,
+   "concept": "Judge",
+   "type": "Definition",
+   "element": "JUDGE-01",
+   "statement": "End-to-end qualification boundaries with oracle, failure examples and disposition: human intent → Front End; Front End → MetaBrain; MetaBrain → Apex; Apex decision → Protected Execution Kernel; PEK → venue/simulator; external outcome → ledger; ledger → learning; learning → new candidate; candidate → Judge → deployment; all components → Mission (local optimisation degrading the milestone → replan/ablate/rollback).",
+   "latest_version": "R3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1605",
+   "part": 1,
+   "concept": "Judge",
+   "type": "Rule",
+   "element": "JUDGE-01",
+   "statement": "Audit method: review constitutional intent → milestone semantics → mandates → architecture/state ownership → data → model/edge → decisions → policy/authority → execution/reconciliation → risk/recovery → outcome → learning → front-end comprehension → cross-Body transfer → whole-organism results → future carry-forward; for each path compare three independently maintained references (normative requirement, actual implementation/runtime, external evidence) — if any is absent the claim is open.",
+   "latest_version": "R3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2002",
+   "part": 2,
+   "concept": "Gates & no-false-claims",
+   "type": "Rule",
+   "element": "JUDGE-01",
+   "statement": "Nothing follows from adherence, a tool PASS or a historical paper sample: no capital/live promotion, guaranteed edge, Stage-1 completion, percentile or calibrated ETA. Gate order: G0 current B0 and governing authority independently attested before claiming present-state progress; then pre-registered hypotheses with a genuine after-cost mechanism tested against the strongest feasible simple and no-trade alternatives, without trial/holdout leakage.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-615 (0.31), PV-021 (0.3)",
+   "latest_version": "EXEC-006",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2007",
+   "part": 2,
+   "concept": "Oracle validation & separation of origin",
+   "type": "Rule",
+   "element": "JUDGE-01",
+   "statement": "Do not presuppose one fault. Validate every independent oracle on positive, negative, benign, boundary and deliberately corrupted-oracle cases. No single person or model may be the sole origin of the hypothesis, injected fault, scoring oracle, claimed proof and approval. Map prior case sets by fingerprint for deduplication; do not demand them all as serial gates.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-021 (0.41), PV-1111 (0.36)",
+   "latest_version": "MDC-001",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2017",
+   "part": 2,
+   "concept": "Prospective blind challenge",
+   "type": "Rule",
+   "element": "JUDGE-01",
+   "statement": "Prospective paper: freeze strategy, parameters, source version, signal and exit; write the prediction before the future observation; include zero-trade, no-fill and partial fills; keep an independent cash/position ledger and the exact Stage-1 consumer. The Judge itself must pass independent known-answer, blind and prospective tests; no agent may both originate and certify its own economic truth. Run cheap historical point-in-time screens against precommitted simple baselines before expensive qualification.",
+   "relation": "Related (check)",
+   "nearest": "PV-1530 (0.47), PV-091 (0.39)",
+   "latest_version": "AMOS-1.2 chat",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2026",
+   "part": 2,
+   "concept": "First decisive runtime result",
+   "type": "Rule",
+   "element": "JUDGE-01",
+   "statement": "The first decisive runtime result is an authorised, isolated known-answer chain — strategy → T0/T1 → paper event → independent ledger → scorer consumer (or the exact first causal break) — plus a separate real-market after-cost hypothesis and honest seven-criterion proof/maturity paths. The Judge must observe a chosen change producing (or failing to produce) its preregistered consumer effect.",
+   "relation": "New in Part 2",
+   "nearest": "PV-1225 (0.24), PV-310 (0.23)",
+   "latest_version": "EXEC-011",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2034",
+   "part": 2,
+   "concept": "Superiority claim bar & non-compensating metrics",
+   "type": "Rule",
+   "element": "JUDGE-01",
+   "statement": "Claim super-edge/superiority only on substantial prospective, scope-matched superiority over the frozen incumbent and strongest reference/hybrid, recurring on unseen cases, surviving adverse and benign controls, worth its full cost, with expiry. Use a non-compensating vector: fault recall by stratum, false alarms per benign exposure, time to first discriminating test, first-divergence correctness, intervention regret, consumer-effect rate, recovery, transfer. Protect the denominator and task mix so easy planted faults cannot hide a catastrophic miss.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-1228 (0.35), PV-090 (0.34)",
+   "latest_version": "EXEC-008",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2037",
+   "part": 2,
+   "concept": "Evaluator = admission check + independent Judge",
+   "type": "Definition",
+   "element": "JUDGE-01",
+   "statement": "Evaluation has two parts: a deterministic admission check that finds missing required evidence and refuses false promotion (it does not certify truth), and an independent measurement oracle/Judge that reruns receipts and may reject candidate and incumbent. 'Best' only within a declared comparator, time, sample, resources and market.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-101 (0.36), PV-1206 (0.33)",
+   "latest_version": "EXEC-008",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2043",
+   "part": 2,
+   "concept": "Hypothesis-space reset",
+   "type": "Procedure",
+   "element": "JUDGE-01",
+   "statement": "When all known alternatives fail: freeze unsupported claims; preserve the qualified incumbent and immutable events; open a bounded HYPOTHESIS_SPACE_EXHAUSTED case; challenge observer/source, ratified objective, economic mechanism, adopted consumer, oracle/Judge and selected route with independently originated rival hypotheses and a benign control; run the cheapest discriminator. Trigger also when repeated repairs do not change outcome, all agents share a wrong source, a healthy system yields zero opportunities contrary to independent expectation, or a positive surprise contradicts the mechanism. The challenger has a time/compute cap and cannot override authority.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-1515 (0.38), PV-317 (0.31)",
+   "latest_version": "EXEC-014",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2061",
+   "part": 2,
+   "concept": "Adoption grades D0–D5 & claim ladder",
+   "type": "Definition",
+   "element": "JUDGE-01",
+   "statement": "Documentary adoption grades: D0 documentary/schema only; D1 signed adoption/precedence with independent assessment commissioned; D2 current B0 attested; D3…D4 consumer/qualification; D5 milestone effect (accepted criterion evidence, observed critical-cut change, calibrated ETA). Claim ladder: UNATTESTED → HISTORICALLY_OBSERVED → IMPLEMENTED_ISOLATED → RUNNING_CONSUMER_ATTESTED → INDEPENDENTLY_QUALIFIED_IN_SCOPE → PROSPECTIVE_ECONOMIC_EFFECT → ACCEPTED_STAGE1_EVIDENCE → (human stage exit) → (separately permitted) REPEATED_NET_CASH_PROOF. Never infer a later grade from an earlier one; tests can move a component down.",
+   "relation": "New in Part 2",
+   "nearest": "PV-814 (0.26), PV-1201 (0.26)",
+   "latest_version": "EXEC-019",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2080",
+   "part": 2,
+   "concept": "Judge route certificate & Master Examiner",
+   "type": "Rule",
+   "element": "JUDGE-01",
+   "statement": "For each material current claim the Judge must be able to request the exact source/expected event, replay it, generate a contrary or missing-data scenario, and observe correct refusal, abstention, correction or intervention. Diagnostic reliability needs both correct detection of unseen broken links and correct non-detection of benign ones. Route certificate requires proof reachability for every necessary criterion (producer, permissible source, real consumer, independent oracle, resource, maturity). The Master Examiner periodically injects evaluator mistakes (fabricated signed release, false green, false no-trade, missing route, false ETA speedup, hidden cheaper alternative, missed valid opportunity, contaminated source) to test the Judge. Verdicts are bounded to context, assumptions, comparator set, expiry and falsifiers — never global optimality, milestone closure, capital approval or mission change.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-1526 (0.3), PV-100 (0.28)",
+   "latest_version": "EXEC-019",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-3004",
+   "part": 3,
+   "concept": "Evidence list & Judge grades J0–J5",
+   "element": "JUDGE-01",
+   "statement": "Evidence to gather (a)–(l): ratified criterion version; PIT primary observation and mode; pre-run hypothesis/prediction/costs/horizon/comparator; code/config/strategy/data/feature/model hashes; immutable events incl. failures and no-trade; full order/fill/position/fee/FX/exit/reconciliation; dependence clusters and effective n; negative controls/holdouts; code→release→consumer traces; human/Sharia ruling IDs; outcome with interval; independent remeasurement. Grades per claim and context: J0 UNOBSERVED, J1 DESIGNED, J2 ISOLATED_PROVEN, J3 INTEGRATED_PROVEN, J4 PROSPECTIVE_OBSERVED, J5 INDEPENDENTLY_QUALIFIED; unjustified jump J1→J5 is a fail; each grade records reviewer, hashes, test version, date, horizon, falsifier, expiry. Statistical rules: time-ordered OOS splits before labels; per-leg costs; effective n; Brier/log loss; lower bounds; multiple testing; separate NO_SIGNAL / SIGNAL_BLOCKED / FILL_NOT_OBSERVED / NOT_MATURED / NEGATIVE_NET_EDGE / NO_TRUSTWORTHY_DATA.",
+   "relation": "EXTENDS",
+   "nearest": "PV-802"
+  },
+  {
+   "id": "PV-3011",
+   "part": 3,
+   "concept": "Standing challenger (event-ready, not always-on)",
+   "element": "JUDGE-01",
+   "statement": "Triggers: Stage-1 condition failing/unmeasured beyond schedule; test false pass; negative edge; two ineffective repairs; regime failure; missing consumer; confidence–conviction mismatch; credit escalation; release divergence; unsound definition; outside comparator. Champion and challenger get the same information cut and utility; incumbent superiority does not prove sufficiency; complexity cannot win by rhetoric. Agents: signed passport, tool/file allowlist, call/credit caps, horizon, clean context, no secrets/capital authority, output schema, stop conditions, removal test; generation, code authoring and verdict separated.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2053"
+  },
+  {
+   "id": "PV-3020",
+   "part": 3,
+   "concept": "Adversarial catalogue A01–A40",
+   "element": "JUDGE-01",
+   "statement": "Extends Part 1 A01–A15 to forty seeded cases, e.g. A01 no signal but healthy service; A03 T0 pass, T1 ignores; A06 stale feed accepted; A10 fees charged one leg only; A11 unknown FX/spread treated as zero; A15 good no-trade flagged as malfunction; A16 correct protected gate labelled false block; A18 HEAD fix absent from adopted release; A20 closure before consumer proof; A22 synthetic fills counted in Stage-1; A23 reliance from simulation; A25 guessed Stage-2/3 criteria; A26 retries inflate credits; A29 1000 tickets 'fixed', no solution; A33 one of two binding criteria repaired → false ETA; A34 arbitrary trades to meet n; A36 external strategy invalid under AMOS costs/eligibility; A39 adequate catalogue but wrong asset/timeframe for evidence rate; A40 calibrated policy relaxes a ratified floor. Each needs raw trace, expected class, detector output, containment, next path, credits, owner; run only the touched high-risk subset after changes.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1224"
+  },
+  {
+   "id": "PV-3022",
+   "part": 3,
+   "concept": "Evidence/Probability/Confidence/Conviction/Authority vector",
+   "element": "JUDGE-01",
+   "statement": "Publish a five-part vector per major claim, never one self-score; display NOT_CALIBRATED without observed calibration. Declaration as of baseline: design substantially specified; as-operated evidence dated and incomplete; T01 fixture does not prove AMOS integration; profitable paper strategy, solving transfer and milestone uplift unverified. Solve-and-prove mechanism qualifies only after one repeated historical failure resolved, one new unseen failure resolved, one correct 'do not fix' verdict, and downstream improvement on a binding path.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1228"
+  },
+  {
+   "id": "PV-3024",
+   "part": 3,
+   "concept": "Ten separate verdicts, never inferred",
+   "element": "JUDGE-01",
+   "statement": "Keep ten separately signed verdicts (PASS/FAIL/HOLD/UNKNOWN), none inferred from another: objective/acceptance correctness; intended design; code/config fidelity; adopted runtime identity and connectivity; mechanical trading competence; economic validity/edge; admissible prospective paper; Stage-1 value and other exit evidence; independent problem-solving and learning; resource efficiency. Per tested node also five verdicts: REFERENCE_CORRECT, INTEGRATED_CORRECT, ECONOMICALLY_QUALIFIED, EVIDENCE_ADMISSIBLE, AUTHORISED_FOR_ROUTE — local correctness or authority never stands in for edge. Current adjudication: OPERATIONAL_SOLVING_UNPROVEN, STAGE1_EVIDENCE_INCOMPLETE.",
+   "relation": "OVERLAPS",
+   "nearest": "PV-1529"
+  },
+  {
+   "id": "PV-3028",
+   "part": 3,
+   "concept": "Claim evidence tiers M0–M6",
+   "element": "JUDGE-01",
+   "statement": "M0 design reasoning; M1 independent deterministic fixture; M2 integrated isolated runtime; M3 matched PIT historical/walk-forward; M4 prospective shadow with fixed hypotheses; M5 prospective admissible paper with costs, maturity and independent reconciliation; M6 separately authorised live/canary. A higher M level does not pass a Stage-1 gate by itself; estate A/B/C/D/E provenance grades keep their own meaning. (Fourth claim ladder in the corpus alongside J0–J5, claim ladder and E0–E8 — vocabulary decision.)",
+   "relation": "EXTENDS",
+   "nearest": "PV-1208"
+  },
+  {
+   "id": "PV-3033",
+   "part": 3,
+   "concept": "Challenger metrics",
+   "element": "JUDGE-01",
+   "statement": "Challenger first-views raw evidence without the champion's explanation where anchoring matters, must seek unknown causal families when all explanations fail (design, data, microstructure, temporal semantics, identities, API responses, gate interaction, release contradictions, stale memory, compute saturation, mistaken milestone definitions). Promotion needs reproducible improvement on the same bottleneck plus non-regression. If all fail: UNRESOLVED_WITH_NEXT_DISCRIMINATING_TEST. Track challenger hit rate, correct rejections, false escalations, regret and net credits/time saved.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2023"
+  },
+  {
+   "id": "PV-3039",
+   "part": 3,
+   "concept": "Qualification vector & solve-capability grades",
+   "element": "JUDGE-01",
+   "statement": "Eighteen independent gates (objective_valid, state_fidelity, test_oracle_independence, mechanical_signal_route, economics_and_edge, regime_incremental_value, strategy_intent_parity, prediction_calibration, conviction_calibration, paper_evidence_admissibility, seven_stage1_exit_paths, health_to_actuate, historical_error_learning, novel_failure_generalisation, incumbent_challenger_comparison, compute_efficiency, authority_protection, stage2_3_definitions_verified), never averaged. Grades: MECHANICALLY_QUALIFIED, ECONOMIC_DISCOVERY_QUALIFIED, SOLVING_QUALIFIED, MILESTONE_CONTRIBUTING, STAGE1_EXIT_ELIGIBLE. Initial grade: NO VALID NUMERIC CONVICTION OF SUCCESS. Failure conditions include false-green health, fake paper count, toy fixture called edge, holdout re-read, gate relaxation without approval, wrong runtime, missing source treated as PASS.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1224"
+  },
+  {
+   "id": "PV-3047",
+   "part": 3,
+   "concept": "EvidenceValidityEnvelope",
+   "element": "JUDGE-01",
+   "statement": "One envelope per claim: criterion ID; decision identity and preregistration; source/known_by/timeframe; strategy and release hashes; asset/venue/Sharia basis; registered trial population; holdout first-read status; cost/FX/slippage basis; distinct independent observations and maturity; counterfactual comparator; PIT replay validity; risk/authority; adverse regime; uncertainty; signed Judge verdict. Count completed independent admissible observations per ratified pooling/T-R rules, never signal files, loop rows or trades_this_step increments; preserve the 63-period g3 horizon where ratified.",
+   "relation": "EXTENDS",
+   "nearest": "PV-101"
+  },
+  {
+   "id": "PV-3055",
+   "part": 3,
+   "concept": "Controller falsification cases (0R.8)",
+   "element": "JUDGE-01",
+   "statement": "Strong-but-inadequate incumbent; unnecessary sophistication (reject); necessary sophistication (promote in verified scope); tight soft governance; necessary hard governance; compute opportunity cost (stop the test); healthy but no edge; joint bottleneck; release illusion; causal overclaim on bundled repairs; stagnating champion (expose lower-bound ETA and missing capability); unknown future mechanism. Passing the controller certifies neither stage exit nor tradable edge.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2011"
+  },
+  {
+   "id": "PV-3063",
+   "part": 3,
+   "concept": "Outcome families A–I for benchmarking interventions",
+   "element": "JUDGE-01",
+   "statement": "Freeze Judge methodology before evaluating changes; compare incumbent, simple alternative, strongest feasible challenger/hybrid and no-action under the same oracle, data and cost model; else CAUSAL_EFFECT_UNCERTAIN. Measure separately: (A) diagnosis quality and unseen detection; (B) action selection, false block, unsafe action; (C) deployed solution and independent effect; (D) accepted Stage-1 evidence by criterion; (E) economic value after full cost; (F) verified route and calibrated ETA; (G) resilience/containment/recovery; (H) learning transfer and human-first recurrence; (I) compute/maintenance/governance/opportunity cost. Luck or a favourable regime does not validate a mechanism; no 'top percentile' claim without a comparator population.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2069"
+  },
+  {
+   "id": "PV-3082",
+   "part": 3,
+   "concept": "Forecast challenge (five separations)",
+   "element": "JUDGE-01",
+   "statement": "For each potential failure keep an alternative explanation and a discriminating test; separate (1) forecast reliability, (2) mechanism credibility, (3) intervention efficacy, (4) downside asymmetry, (5) authority. An accurate alarm does not imply a given repair works; never score prevention successful by hindsight when the event may not have happened; compare to holdout, analogue, incumbent telemetry, baseline or shadow counterfactual; track timeliness, misses, unnecessary interventions and regret.",
+   "relation": "EXTENDS",
+   "nearest": "PV-037"
+  },
+  {
+   "id": "PV-3099",
+   "part": 3,
+   "concept": "Benchmark ladder & attribution methods",
+   "element": "JUDGE-01",
+   "statement": "Preregister hypothesis, old route, cohort, regime, baseline, expected effects, failure criteria and windows; Judge picks a proportionate method: deterministic replay for wiring/logic, fault injection for health, shadow A/B or staggered rollout, ablation for compound effects, sealed holdouts/walk-forward for strategy, prospective paper for real edge, independent cost/time accounting for progress. Benchmark ladder: (1) frozen deployed incumbent, (2) simplest adequate transparent baseline, (3) strongest feasible alternative/hybrid, (4) context-specific prospective shadow comparator, (5) continuing challenger after promotion; champion status expires on regime/data/model/operational/evidence change. Bundled changes → BUNDLE_EFFECT_ONLY.",
+   "relation": "EXTENDS",
+   "nearest": "PV-135"
+  },
+  {
+   "id": "PV-3107",
+   "part": 3,
+   "concept": "CausalImpactPacket (WHAT/WHY/HOW/WHEN…)",
+   "element": "JUDGE-01",
+   "statement": "Minimum irreducible record per material correction: WHAT defect and milestone; WHY the mechanism should repair it; HOW (code/config/consumer, preconditions, authorised path, rollback); WHEN observations mature (earliest/latest safe); WHAT OUTCOME (range and failure criterion); AGAINST WHAT (frozen incumbent, no-change, simple, strongest feasible); HOW CERTAIN (evidence, calibrated confidence, separate conviction, alternatives); HOW VERIFIED (Judge + signed runtime receipt); WHAT CHANGED NEXT (milestone effect, next binding cut, learning test). Effect verdicts: CAUSE_SUPPORTED/REFUTED/UNIDENTIFIED, DESIGN_VALIDITY, DEPLOYMENT_FIDELITY, LOCAL_EFFECT, MILESTONE_INCREMENT, LEARNING_TRANSFER; a correctly avoided trade can be a good decision needing counterfactual evidence.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2002"
+  },
+  {
+   "id": "PV-3111",
+   "part": 3,
+   "concept": "Three simultaneous verdicts per stage; PERCENTILE_UNMEASURED",
+   "element": "JUDGE-01",
+   "statement": "For the current and each provisionally mapped future stage: (1) coverage — COVERED, UNMAPPED, AMBIGUOUS, CONTESTED, NOT_REQUIRED_IN_CONTEXT; (2) sufficiency — SUFFICIENT_VERIFIED, INSUFFICIENT_PROVEN, UNVERIFIED, WAITING_REAL_EVIDENCE, BLOCKED_BY_AUTHORITY, INVALID_OBJECTIVE_OR_ORACLE, NO_QUALIFIED_EDGE; (3) outcome and conviction (evidence strength, calibrated confidence, conviction, downside, opportunity cost, expected and observed ETA, counter-thesis, expiry) — never averaged. Seek top-decile comparator-relative performance only where a preregistered reference population exists; otherwise PERCENTILE_UNMEASURED, never an invented 90th/95th/99th percentile; comparators include live incumbent, simpler controller, strongest external method, best hybrid.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2069"
+  },
+  {
+   "id": "PV-3132",
+   "part": 3,
+   "concept": "Six causal verdicts per intervention",
+   "element": "JUDGE-01",
+   "statement": "(1) cause correctness SUPPORTED/REFUTED/UNIDENTIFIED/MIXED; (2) design and logical correctness with positive/negative/boundary tests; (3) implementation fidelity producer → event → consumer → decision → effect in the adopted runtime; (4) local effect in direction and window; (5) incremental mission effect after costs and interactions; (6) learning and transfer to a distinct future case. A PASS never implies the next; local effect without mission effect = NO_DEMONSTRATED_MILESTONE_EFFECT; unidentified causality = CORRELATIONAL_ONLY. Packet states PROPOSED → PRE-REGISTERED → AUTHORISED → TESTED → DEPLOYED_AND_CONSUMED → LOCAL_EFFECT_VERIFIED → MILESTONE_EFFECT_VERIFIED → TRANSFER_VERIFIED with FAILED/INCONCLUSIVE/WAITING_HORIZON/ROLLED_BACK/WITHDRAWN.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-303"
+  },
+  {
+   "id": "PV-3143",
+   "part": 3,
+   "concept": "Source hierarchy & never-collapsed states",
+   "element": "JUDGE-01",
+   "statement": "Evidence precedence: (1) ratified mission/milestone truth (dated goal contract, ARCH-06, reserved-authority rulings, applicable release manifest) — no LLM interpretation supersedes it; (2) observed operational truth (adopted release and process identities, authoritative data/API/venue receipts, signed orders/decisions, independent measurements, consumers, outcomes); (3) reproducible secondary diagnosis (code inspection, read-only snapshots, isolated tests with seed/version/window/denominator); (4) design proposals and historical notes (MEGS drafts are hypotheses; historical figures are a dated baseline). States never collapsed: MET, NOT_MET, UNMEASURED (with reason), CONTESTED, STALE, NOT_APPLICABLE, WAITING_FOR_EVIDENCE, NO_EDGE, BLOCKED_BY_AUTHORITY, UNKNOWN, INTENTIONALLY_DORMANT; a blank record does not prove no events; negative claims need verified coverage; every statistic states unit, dedup rule, population, time, release, provenance.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2005"
+  }
+ ]
+}

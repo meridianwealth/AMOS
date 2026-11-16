@@ -51,6 +51,36 @@
   },
   {
    "id": "LF15.08",
+   "role": "Probe (open)",
+   "text": "Are broker API keys scoped to paper only, and how is that verified?"
+  },
+  {
+   "id": "LF15.09",
+   "role": "Probe (open)",
+   "text": "Who or what can change a gate, threshold or release without leaving an audit record?"
+  },
+  {
+   "id": "LF15.10",
+   "role": "Probe (open)",
+   "text": "Are secrets ever written to logs, prompts or agent transcripts?"
+  },
+  {
+   "id": "LF15.11",
+   "role": "Probe (open)",
+   "text": "When was access to the estate, broker and data accounts last reviewed, and who still has it?"
+  },
+  {
+   "id": "LF15.12",
+   "role": "Probe (open)",
+   "text": "Could an agent session leak credentials through a prompt, log or committed file, and what would catch it?"
+  },
+  {
+   "id": "LF15.13",
+   "role": "Probe (open)",
+   "text": "Is there tamper evidence on the evidence stores and the release record?"
+  },
+  {
+   "id": "LF15.14",
    "role": "Double-down (converge)",
    "text": "Inventory secrets, access paths and backups; run one restore and one cold restart; measure lost data and time."
   }

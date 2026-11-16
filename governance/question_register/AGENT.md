@@ -35,6 +35,52 @@ Answer each question against **both** the adopted release (the signed release in
 
 Highest-value finding: FIXED_IN_WORKING_COPY_NOT_RELEASED. Progress that exists but isn't live is not counted toward Stage-1. List these first in `proposals/<release>.md` as release candidates.
 
+## Reference material (open only when needed)
+`index.json → reference` lists the supporting files. Don't load them by default. Open one only when a question needs it, and search by element code or keyword:
+- `reference/provisions_index.json` → `reference/provisions/<ELEMENT>.json`: the 932 requirements from Parts 1–3, i.e. what a correct answer must satisfy.
+- `reference/parameters.json`: 207 unknown thresholds and owners, each a precise question with a file to read.
+- `reference/unknowns_conflicts.json`: 171 open facts and conflicts.
+- `reference/estate_checks.json`: 416 expected results and negative controls.
+- `reference/route_actions.json`: 117 next steps after a FAIL or INCONCLUSIVE.
+- `reference/implementation_items.json`: 251 build candidates. Use these only for needs-build proposals.
+- `reference/baseline_facts.json`: the 73 facts from the 22-Oct baseline. Compare current answers against them.
+- `reference/tests_other_families.json`: 206 reference tests. The 78-test matrix stays canonical.
+
+Existing questions may carry a `part2_extension` field, which is improved wording or an added condition. Where it is present, use it.
+
+## Gap-triggered questions: you are empowered to ask them
+When an answer exposes a gap that no register question covers, don't just note it. Ask and answer the new question in the same run:
+1. **Search first.** Look for an existing question across `families/`, `existing/` and `reference/provisions/`. If one covers the gap, use it and don't create a duplicate.
+2. **If none covers it,** create `NEW-<release>-<n>` and ask it. The record must include:
+   - `question_text`;
+   - `parent_question_id`, the question that exposed the gap;
+   - `lens`;
+   - `proposed_family`;
+   - `gap_not_covered_because`, saying what you searched;
+   - `depth`, from 1 to 3.
+
+   Answer it with the same evidence rules as any other question.
+3. **Questions can come from any angle.** They aren't limited to the parent's family. Follow the gap into whichever lens it points to, including lenses no question has touched.
+4. **Limits:**
+   - up to 10 NEW questions per run;
+   - depth of at most 3;
+   - each NEW question must name the decision or Stage-1 criterion it could change.
+
+   Close a thread that hasn't changed a decision within two levels. These count toward the run budget.
+5. **Getting into the register:**
+   - Every NEW question goes into the register PR with a proposed family.
+   - Approved ones become permanent IDs.
+   - Ones that never change a decision are retired (LF19).
+   - A cluster of NEW questions in one lens with no family means proposing a new LF family.
+
+`follow_ups` inside a record are suggestions for later. NEW questions are asked and answered now. Use NEW when the gap could change a decision in this release.
+
+## Lens coverage
+At the end of each run, run `py -3.14 governance/question_register/tools/lens_coverage.py`. The policy is that every lens has a dedicated family and at least 10 questions; the tool exits 1 if any lens falls below. Report the five lenses with the fewest questions, plus any lens below policy, in `STATUS.md` under "Register health". Propose questions for those lenses first (LF19, via the register PR).
+
+## Open decisions
+`index.json → open_decisions` lists the fold-in issues only Hussain can decide: IS-03, IS-08, IS-13, IS-20 and IS-25. List any that are still open under "Decisions needed" in `STATUS.md` on every run, until they are recorded as rulings.
+
 ## Target
 M5.stage1_exit (goal contract v5). There are seven criteria, S1-1 to S1-7, and all must be MET together. Stage-2 is look-ahead only (LF16) and never blocks Stage-1.
 

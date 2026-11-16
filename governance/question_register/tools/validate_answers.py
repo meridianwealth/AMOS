@@ -54,6 +54,12 @@ def core_checks(r):
         errs.append(f"register_status {r.get('register_status')} requires open_item_ref")
     if r.get("register_status") == "FIXED_IN_WORKING_COPY_NOT_RELEASED" and r.get("scope") != "BOTH":
         errs.append("FIXED_IN_WORKING_COPY_NOT_RELEASED requires scope BOTH")
+    if str(r.get("question_id", "")).startswith("NEW-"):
+        for k in ("question_text", "parent_question_id", "lens", "gap_not_covered_because", "depth"):
+            if not r.get(k):
+                errs.append(f"NEW question missing {k}")
+        if isinstance(r.get("depth"), int) and r["depth"] > 3:
+            errs.append("NEW question depth > 3 (rabbit-hole guard)")
     return errs
 
 

@@ -16,7 +16,10 @@
    },
    "answer_depends_on": "market time / sample",
    "lens": "T04 Timeframe / holding period / signal decay",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Actual broker/feed access, rights, clock accuracy and economics",
+   "part2_variants_merged": 1
   },
   {
    "id": "CQ-D02",
@@ -32,7 +35,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "T08 Execution, fills, slippage, latency",
-   "related_lf": "LF09"
+   "related_lf": "LF09",
+   "part2_extension": null,
+   "part2_variant_example": "Q14 Which potential dataset rights/retention/privacy restrictions apply?",
+   "part2_variants_merged": 1
   },
   {
    "id": "CQ-D03",
@@ -80,7 +86,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "T07 Position sizing / Kelly / leverage",
-   "related_lf": "LF08"
+   "related_lf": "LF08",
+   "part2_extension": null,
+   "part2_variant_example": "Insufficient data or observation time?",
+   "part2_variants_merged": 1
   },
   {
    "id": "CQ-D06",

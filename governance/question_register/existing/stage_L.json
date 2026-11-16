@@ -16,7 +16,10 @@
    },
    "answer_depends_on": "owner decision",
    "lens": "T06 Prediction / calibration / conviction",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Is the independent reference oracle bitemporally/venue-correct, are its sources independent, and can it detect its own errors? What is the qualified economic scope of LIRT or its successor?",
+   "part2_variants_merged": 5
   },
   {
    "id": "CQ-L02",
@@ -48,7 +51,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "T23 Behavioural / operator override / human factors",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Do not hold a cheap qualified repair pending an unrelated high-cost meta review, unless a protected requirement makes the review mandatory. Background analysis cannot interfere with critical observation windows.",
+   "part2_variants_merged": 1
   },
   {
    "id": "CQ-L04",
@@ -80,7 +86,10 @@
    },
    "answer_depends_on": "market time / sample",
    "lens": "T09 Costs, fees, FX, financing/swap",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "How much useful new information does the next test provide per full cost?",
+   "part2_variants_merged": 1
   },
   {
    "id": "CQ-L06",
@@ -96,7 +105,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "—",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Q15 Which withheld valid cases and independent evaluators exist for model/cross-Brain contests?",
+   "part2_variants_merged": 1
   },
   {
    "id": "CQ-L07",

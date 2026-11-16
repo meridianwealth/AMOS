@@ -16,7 +16,10 @@
    },
    "answer_depends_on": "market time / sample",
    "lens": "T04 Timeframe / holding period / signal decay",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "How much human/compute attention was spent?",
+   "part2_variants_merged": 2
   },
   {
    "id": "CQ-N02",
@@ -48,7 +51,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "T06 Prediction / calibration / conviction",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Missing ETA progress can be a real positive question rather than a fault: does evidence wait dominate; are we choosing a fundamentally slow family/venue/market; would an alternative permitted sampling route earn enough independent effective observations earlier without changing the standard?",
+   "part2_variants_merged": 3
   },
   {
    "id": "CQ-N04",

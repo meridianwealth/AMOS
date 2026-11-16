@@ -1,0 +1,36 @@
+{
+ "element": "REG-01",
+ "count": 3,
+ "items": [
+  {
+   "id": "PV-138",
+   "part": 1,
+   "concept": "Edge & execution",
+   "type": "Procedure",
+   "element": "REG-01",
+   "statement": "Regime false-hold test: paired regime-aware vs regime-blind decisions on identical prospectively known-at events, costs, risk constraints and horizon; measure correct NO_TRADE, false HOLD, false entry, after-cost net, added latency and data cost. A better blind baseline bounds the regime's qualified context — it does not invalidate every regime; separate implementation repair from model comparison.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1118",
+   "part": 1,
+   "concept": "Worked cases",
+   "type": "Procedure",
+   "element": "REG-01",
+   "statement": "Worked diagnostics (V3): unexpected UNKNOWN-regime NO_TRADE (locate producer and branch; test one legitimate abstention and one falsely withheld paper test; historical missed profit ≠ justified ex-ante trade); paper counter grows but milestone proof doesn't (count distinct qualifying events linked to fill/position/fee/cash, raw counters ≠ trades); fix merged but not running (find first mismatch patch → build → release → service → event; don't rewrite a fix when rollout is the problem); out-of-build fault (handoff without interrupting the build); whole route stalled (find first missing acceptable proof and first dependency that can't produce it).",
+   "latest_version": "V3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1539",
+   "part": 1,
+   "concept": "Worked cases",
+   "type": "Procedure",
+   "element": "REG-01",
+   "statement": "Full stack vs local fault (V2): unexplained NO_TRADE → start at the actual rejection code and effective parameter, then upstream regime classification and forecast timestamp, then risk/eligibility authority; widen into data freshness, execution and milestone proof only if inconsistent or unresolved.",
+   "latest_version": "V2",
+   "build_if_adopted": "None (reference/decision rule)"
+  }
+ ]
+}

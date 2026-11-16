@@ -16,7 +16,10 @@
    },
    "answer_depends_on": "owner decision",
    "lens": "M01 Milestone / Stage-1 / ETA",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Q01 | Which signed Stage-1 contract/version and exact seven predicates are CURRENTLY effective?",
+   "part2_variants_merged": 3
   },
   {
    "id": "CQ-B02",
@@ -64,7 +67,10 @@
    },
    "answer_depends_on": "owner decision",
    "lens": "T04 Timeframe / holding period / signal decay",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": "Part 2 adds preservation of the prospective paper-observation clock across releases.",
+   "part2_variant_example": "Q3 Exact seven current Stage-1 definitions, instruments, owners, sample/maturity and independent readers?",
+   "part2_variants_merged": 4
   },
   {
    "id": "CQ-B05",
@@ -80,7 +86,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "—",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": "Part 2 (EXEC-019) adds the reverse proof path per criterion: criterion → independent reader → admissible evidence → real actor/consumer → qualified data.",
+   "part2_variant_example": "What outcome and exact signed permission is in force? 2. What external reality and future observation clock exist? 3. What is currently the binding evidence/economic dependency and first broken link? 4. What we already have but are not using? 5. Which current scope constraints are hard, soft, false ",
+   "part2_variants_merged": 12
   },
   {
    "id": "CQ-B06",
@@ -96,7 +105,10 @@
    },
    "answer_depends_on": "owner decision",
    "lens": "—",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Did that change the next accepted evidence or economic value?",
+   "part2_variants_merged": 4
   },
   {
    "id": "CQ-B07",

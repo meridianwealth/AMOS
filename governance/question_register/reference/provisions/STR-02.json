@@ -1,0 +1,148 @@
+{
+ "element": "STR-02",
+ "count": 15,
+ "items": [
+  {
+   "id": "PV-134",
+   "part": 1,
+   "concept": "Edge & execution",
+   "type": "Rule",
+   "element": "STR-02",
+   "statement": "Horizon competition: pick the horizon that reaches useful independent after-cost evidence earliest at acceptable full cost — not the one with most trades. Starting hypothesis may compare 5–30m and 30m–4h with a 1–5m shadow challenger while 24h–months strategies stay under bounded observation; overlapping observations are not independent trials.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-320",
+   "part": 1,
+   "concept": "Horizon",
+   "type": "Rule",
+   "element": "STR-02",
+   "statement": "Record separately: data-bar resolution, forecast horizon, holding horizon and evidence-collection time. Candidate ladder: 5–30m and 30m–4h first wave; 1–5m conditional challenger only with strong clocks, quote/depth and fill evidence; 4–24h, 24–48h, 3–7d, 1–2w in parallel when efficient; existing 1–6-month strategies selectively in shadow. Start from the mechanism with best plausible net edge, capacity and earliest reliable observation; don't replace useful 24h/weekly strategies just to get more trades. A quick paper run proves wiring, not durable profitability.",
+   "latest_version": "V5.8",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-500",
+   "part": 1,
+   "concept": "Long-horizon diagnosis",
+   "type": "Procedure",
+   "element": "STR-02",
+   "statement": "Controlling V5.6 question: are longer-horizon strategies delayed because the signal is weak, the policy fails to extract it, costs/fills erase it, the data/paper route is inadequate, the evidence clock is naturally long, or a redundant gate blocks paper? Show the first evidenced failure, pick the fastest defensible shorter-horizon challenger and start its prospective clock once paper isolation and minimal integrity permit. Don't presume long strategies are bad or shorter ones earn more; historical positive Sharpe is not a prerequisite for a research-only paper stream.",
+   "latest_version": "V5.6",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-502",
+   "part": 1,
+   "concept": "Horizon",
+   "type": "Parameter",
+   "element": "STR-02",
+   "statement": "Provisional horizon ladder (selection guide, not activation): seconds–<1m CONDITIONAL_SHADOW; 1–5m BOUNDED_CHALLENGER; 5–30m FIRST_WAVE; 30m–4h FIRST_WAVE; 4–24h FIRST_OR_SECOND_WAVE; 24–48h SECOND_WAVE; 3–7d PARALLEL; 1–2wk RETAIN_AND_TEST; 1–2mo SHADOW_WITH_EVIDENCE_CLOCK (score earlier via predeclared intermediate markouts); 3–6mo SELECTIVE_DORMANT/SHADOW. A longer horizon can win on risk-adjusted net economics; don't force scalping.",
+   "latest_version": "V5.6",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-503",
+   "part": 1,
+   "concept": "Horizon",
+   "type": "Rule",
+   "element": "STR-02",
+   "statement": "Why lower horizons may lose: fixed fee/spread is a larger share of a short forecast; timestamp errors matter more; maker fills select adversely; more trades raise variance and fees; the opportunity can vanish before computation. Choose the shortest economically credible horizon, record horizon_rejected_due_to_cost_or_latency.",
+   "latest_version": "V5.6",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-518",
+   "part": 1,
+   "concept": "Precedence & status",
+   "type": "Principle",
+   "element": "STR-02",
+   "statement": "Ratified milestones are not rewritten by a shorter-strategy idea; a horizon that improves qualified time-to-evidence and net edge is promoted through the existing evidence/authority route, otherwise record why and redirect. Preserve reusable records so the same question isn't re-asked until data, code, regime, consumer, oracle or expiry changes.",
+   "latest_version": "V5.6",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1519",
+   "part": 1,
+   "concept": "Edge & execution",
+   "type": "Definition",
+   "element": "STR-02",
+   "statement": "Cross-timeframe capability universe (micro → day → swing → position → allocation) without requiring all active; qualification tuple (asset_class, instrument, venue, timeframe, regime, strategy_version, execution_version, cost_profile, risk_envelope) — a context shift invalidates one tuple, not unrelated ones. Market-ecology lenses (retail/noise, large holder, institutional, market maker, HFT/arb, stat-arb, passive/rebalance, dealer/options, crypto liquidation/funding, cross-venue) are context challengers only. Return, drawdown, CVaR, survival, custody, liquidity, concentration, Sharia, legal and security are non-compensating gates; confidence never changes capital permission.",
+   "latest_version": "R3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-3042",
+   "part": 3,
+   "concept": "Selection experiments: asset, timeframe, regime, strategy, prediction",
+   "element": "STR-02",
+   "statement": "As-of selection table per eligible instrument (Sharia scope, venue/session, permissions, cleaned history, survivorship, quotes/spread/fees/FX, liquidity/size, opportunity frequency, mechanism) — compare a small representative set, widen only if non-discriminating; popularity or past rise is not edge. Timeframe (1h/4h/daily are hypotheses) needs a timeframe-preserving falsification and neighbour test; count effective independent observations. Regime: prefer no-regime unless it improves net outcomes after complexity/latency. Strategy: simplest H1 with recorded environments where it should LOSE; freeze intent before holdouts. Prediction: separate confidence, conviction, probability, evidence and authority fields; a calibrated predictor is not automatically a positive-value decision.",
+   "relation": "EXTENDS",
+   "nearest": "PV-501"
+  },
+  {
+   "id": "PV-3313",
+   "part": 3,
+   "concept": "Strategy count, asset-class decision card, edge status ladder",
+   "element": "STR-02",
+   "statement": "No predefined number of strategies — one suffices if criterion met on the correct family+venue pool with valid unit/sample/economic proof; multiple uncorrelated strategies shorten evidence only where pooling/independence rules allow; artificial duplication prohibited. Asset-class card (only eligible/accessible spot crypto, equities/ETFs, other admissible markets): screening scope/mode, PIT/corporate actions, spread/fee/slippage/capacity, hours/event rate, simulator fidelity, opportunity frequency by regime, tails/liquidity, data/access fees, signal horizon, qualification horizon; compare NET_EXPECTED_DECISION_UTILITY, PROOF_FEASIBILITY, FULL_COST, PROTECTED_RISK, IMPLEMENTATION_EFFORT, REVERSIBILITY, LEARNING_TRANSFER on same units; no automatic preference for crypto (24/7) or equities (familiarity); research-only instruments never promoted. Timeframes: small set of intervals each with a falsifiable mechanism; record conditional edge by regime not just aggregate Sharpe; rerun only on untouched/prospective data. Edge statuses MECHANISM_HYPOTHESIS → HISTORICALLY_SUPPORTED → PROSPECTIVELY_SUPPORTED → EXECUTABLE_NET_EDGE → CAPITAL_ELIGIBLE (separate reserved gates); don't replace §43 G6-2 realised net Sharpe lower-95% criterion; G6-2 concerns scaling, not pulled forward or waived for Stage-1. Prediction targets sign/return/magnitude/drawdown/fill probability; conviction derived from calibrated incremental utility, uncertainty and risk, thresholded for act/abstain under the paper envelope.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2045"
+  },
+  {
+   "id": "PV-3346",
+   "part": 3,
+   "concept": "Market passport, eligible-route ordering, universe-size ladder and historical-winner coverage diagnostic",
+   "element": "STR-02",
+   "statement": "Never preselect equities/crypto/FX/ETFs or tickers by popularity or past returns; evaluate eligible spot, unleveraged, fully funded routes first; derivative, margin, financing, short, swap/rollover routes not treated as eligible because paper is risk-free; FX: deliverable spot vs leveraged rolling retail; crypto: spot custody/venue vs leveraged products; equities: corporate actions, hours, settlement, liquidity, index membership; Sharia uncertainty may be explored only in labelled isolated research. Market passport: symbol and aliases, class, venue, quote currency, calendar, rights, PIT constituents/delistings, history, gap rate, API uptime, staleness, spread/fees/slippage, increments/minimums, depth, capacity, event risk, tails, correlations, sector/concentration, regime exposure, signal frequency, evidence rate, expected independent sample, cost per useful observation, route, risk/compliance status, data cost, reversibility; missing = UNKNOWN. Universe ladder 1/2/3/5/10/20/50/100/300 as experimental coverage levels: start with the smallest qualified liquid eligible set that can produce decisive evidence; add only when marginal discovery, regime coverage, diversification, evidence speed or net value exceeds data/API/compute/false-discovery/latency/capacity cost; grouped instruments and parent/child mechanism hypotheses, not one strategy per ticker/parameter; adaptive stop/expand with preregistered thresholds. Biggest movers only as coverage diagnostic reconstructed at decision time with realistic bid/ask, delay, volume: recall of feasible opportunities, false positives, late discovery, correct abstention, regret vs feasible choices, incl. assets never surfaced by Apex; no hindsight/survivorship.",
+   "relation": "EXTENDS",
+   "nearest": "PV-512"
+  },
+  {
+   "id": "PV-3347",
+   "part": 3,
+   "concept": "Qualified edge definition, competing mechanisms, matched benchmarks and research ladder",
+   "element": "STR-02",
+   "statement": "Edge: falsifiable mechanism with positive lower-bound net executable utility vs feasible comparator across relevant regimes after spread, fees, slippage, latency, impact, capacity, risk and full research/operation cost, with PIT evidence, multiplicity correction, independent holdout, prospective calibration; profit in a rising market isn't skill. Measure expected return, tails, drawdown, time underwater, exposure, turnover, hit rate/payoff asymmetry, conditional performance, capacity, cash opportunity cost, uncertainty; don't reward unrealistic leverage, hidden shorts or lookahead. Hypotheses (not recommendations): buy-and-hold/passive, cash/no-trade, time-series and cross-sectional momentum, trend/breakout, mean reversion, volatility/regime conditional, MA and price/volume triggers, lawful event-conditioned patterns, portfolio/rotation, existing Apex mechanisms; each with causal story, failure regime, horizon, signal availability, feasibility, sample needs, cost sensitivity, falsifier; matched benchmarks per asset class (broad equity index only for equities, spot crypto benchmarks for crypto). Regime axes: trend, realised/implied vol, liquidity/spread, dispersion, correlations, breadth, session/calendar, macro/event, tail/stress, structure; observable vs delayed vs forecast vs ex-post labels; no statistically meaningless cells. Conviction bypassed if it doesn't improve abstention/sizing. Ladder: qualify data → small mechanism falsification → medium orthogonal holdout → large robustness/cost/latency/capacity → preregistered shadow → isolated genuine paper → independent ledger → Stage-1 evidence; leapfrog to qualified simpler mechanism but never skip evidence obligations; fixed budgets and elimination rules.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2045"
+  },
+  {
+   "id": "PV-3357",
+   "part": 3,
+   "concept": "Concentric search, edge disaggregation and 15 missed-opportunity classes",
+   "element": "STR-02",
+   "statement": "Before scanning another 20,000 variants identify plausible economics under eligibility and data; search concentrically: working mechanisms → adjacent strategies/timeframes/venues → wider only when information value > cost; initial diagnostic portfolio: one transparent long-only trend/breakout, one different mechanism if supported (mean reversion/event-driven), and no-action (not a mandated count). Edge flags: edge_found, edge_executable, edge_statistically_supported, edge_persistent, edge_attributable_to_added_intelligence, edge_capacity_sufficient. Regime label without incremental outcome = context telemetry, not a trade gate; test breadth, sector leadership, relative momentum; buying the day's strongest or holding an index doesn't win in all regimes. Missed-opportunity classes: NOT_OBSERVED, DATA_NOT_AVAILABLE, INELIGIBLE, NO_VALID_PRECURSOR, SENSED_NOT_CLASSIFIED, CLASSIFIED_NOT_SELECTED, SELECTED_VETOED_LEGITIMATELY, FALSE_POLICY_VETO, SIGNAL_TOO_LATE, ORDER_NOT_ROUTED, ORDER_NOT_FILLED, COST_ERASED, MODEL_ERROR, GOOD_ABSTENTION, UNKNOWN — replay using only decision-time information; future winners alone don't prove past actionable misses.",
+   "relation": "OVERLAPS",
+   "nearest": "PV-804"
+  },
+  {
+   "id": "PV-3370",
+   "part": 3,
+   "concept": "Independent universe freezing and mechanism-first comparison sheet",
+   "element": "STR-02",
+   "statement": "Apex may propose assets, but the initial universe and comparator set are independently frozen by a qualified reference against eligibility, venue, rights, PIT coverage, timestamps, corporate actions, missingness, spread, depth, costs, capacity, borrow/short limits, fill model, settlement, Sharia scope, risk mode, opportunity frequency, latency; crypto/equity/ETF/cash-equivalent are candidate families, never defaults; one small diverse set justified by measurability and decision value with frozen inclusion/exclusion reasons; expansion needs information value > cost and selection-bias burden. Sheet per parent family: economic_mechanism, counterparty_or_supply_of_edge, why_it_can_persist, eligible universe, horizons, fees+spread+slippage+funding+impact+FX+latency, data/PIT, expected opportunities, entry, exit, abstention, risk_tail, capacity, selection_trials, falsifier, no_trade_baseline, simple_comparator, strongest_feasible_comparator, admissible_evidence_route, cost_budget. Challenger picks materially different families (conditional trend/momentum, temporary mean reversion/liquidity, eligible cross-asset relationships) + no-trade + buy-and-hold; parent/child parameter/asset/timeframe/execution variants are experiments, not new strategies; start with one credible mechanism. Protocol: select before sealed results, freeze explanation and failure conditions, PIT train/dev/first-read holdout with immutable trial log, cost/capacity/tail tests, dependence-aware uncertainty, multiplicity, calibration; on failure distinguish bad data, wrong timeframe, absent edge, overfit, invalid fills, wrong policy rejection, stale strategy release, low opportunity rate; after bounded search both find nothing → EDGE_NOT_ESTABLISHED, keep negatives, rank a distinct route and NO_ACTION.",
+   "relation": "EXTENDS",
+   "nearest": "PV-805"
+  },
+  {
+   "id": "PV-3380",
+   "part": 3,
+   "concept": "Opportunity Blindness Observatory: ten-class missed-value chain and Opportunity Candidate Passport",
+   "element": "STR-02",
+   "statement": "Classes: UNOBSERVED (coverage/rights/universe/time), UNRECOGNISED, MISUNDERSTOOD (regime/horizon/mechanism/counterparty/source), MISVALUED (cost/risk/edge/conviction), FALSE_BLOCKED, MISTIMED (latency/decay), UNEXECUTED (adapter/size/order), UNRECONCILED (event not credited), UNATTRIBUTED (user/investor/business value missing), JUSTIFIABLY_DECLINED (legitimate, never penalised). Passport: immutable ID, as-of discovery time, known-at, source availability/rights, asset/venue/timeframe, regime state and uncertainty, mechanism, action feasible under authority then, realistic spread/fee/slippage/impact/latency/operational cost, capacity, risk scenario and net benefit interval, no-action and simple reference, expiry/decay, falsifier, why AMOS/Apex did or didn't consider it, lineage, later outcome; unpermitted trades can't count as missed profit; no feeding later outcomes backward. Sources: (A) first-view independent human/specialist or external comparator on the same PIT data/rights; (B) bounded alternative universe/regime/mechanism/timeframe search with predeclared budget and held-out labels; (C) anomalous live events, false abstentions, repeated no-trade windows, positive surprises — no unrestricted hindsight chart mining. Blindness test: freeze inputs, mode, envelope, costs, risk, cutoff; each submits action/abstention, confidence, thesis, expected impact before outcomes; grade eligibility and after-cost plausibility; report value-weighted misses and cost of false detections/trades with uncertainty by asset/timeframe/regime; distinguish edge missing from the environment vs edge the organism failed to find. Branch per class to one owner, test, budget, evidence, stop condition.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1200"
+  },
+  {
+   "id": "PV-3427",
+   "part": 3,
+   "concept": "USER DIRECTION (AMOS 1.3 chat): don't stop at the milestone; double down on trading; keep Sharia proportionate during paper research",
+   "element": "STR-02",
+   "statement": "User (Hussain) instructed: even if meeting what's needed for milestones, don't stop — always strive further, better, faster; fold everything into one master and review what's missing; specifically on trading — analytics, algorithmic, and risk tolerance which is specifically non-leveraged; 'let's not make Sharia too complicated, too restrictive… that can come in later… because it's paper trading we can do a very simple test and then get it authorised before we actually deploy funds… don't want unnecessary blockers'; double/triple down on trading: historical asset performance, regime position, finding edge, realistic biggest movers; whether to focus on one, two, three or multiple assets across forex, equities, crypto, and how many (top 1/2/3/5/10/50/100/300). Assistant's incorporation (v9.23.4 TF-00–TF-07, carried into v9.23.5) kept the distinction: isolated authorised paper research not delayed by funded-capital requirements, but simulation doesn't make prohibited activity permissible or constitute Sharia approval for funds; asset class, tickers, instrument count, mechanism, regime, risk thresholds left as empirical questions to be answered from verified data, not assumed.",
+   "relation": "EXTENDS",
+   "nearest": "PV-700"
+  }
+ ]
+}

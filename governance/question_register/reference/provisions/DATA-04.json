@@ -1,0 +1,99 @@
+{
+ "element": "DATA-04",
+ "count": 10,
+ "items": [
+  {
+   "id": "PV-2009",
+   "part": 2,
+   "concept": "Source-to-outcome waterfall & bitemporal record",
+   "type": "Procedure",
+   "element": "DATA-04",
+   "statement": "Locate the first causal divergence along source → identity → feature → decision → order → fill → ledger → scorer. For each arrow record producer, consumer, deployed hash, schema version, origin, four times (event_at, received_at, known_at, recorded_at), identity key, before/after quantity, eligible denominator, rejected/stale/unknown counts, latency, mode/authority, expected vs observed, independent oracle, cost and receipt. Use append-only, uniquely identified, content-hashed records. No fabricated reference value, synthetic acknowledgement or default 'healthy' status when data is absent.",
+   "relation": "Related PV-615",
+   "nearest": "PV-615 (0.51), PV-510 (0.41)",
+   "latest_version": "EXEC-018",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-3214",
+   "part": 3,
+   "concept": "Immutable 22-Oct reference baseline handling",
+   "element": "DATA-04",
+   "statement": "Baseline id AMOS-2026-10-22-AUDIT-BASELINE-LOCKED-v1; AMOS_2026_10_22_Immutable_Reference_Baseline.json is an extract of the read-only CONTEXT-systems-testing-engineer.md audit; freeze the JSON SHA-256 at commissioning; corrections only as separate dated signed addenda; source audit hash inside the JSON; raw runtime-store hashes UNAVAILABLE, not invented; the audit is not attestation of the current estate. Invariants: never overwrite or reinterpret historical observations as runtime facts; lineage includes time, mode, release, instrument, venue, family, operator, file hash, data rights, independence; future snapshots never inherit baseline numbers or fill UNKNOWN with zero; first census is a new snapshot compared to the baseline; keep report_timestamp, underlying_measurement_timestamp, market_event_timestamp, decision_as_of, availability_timestamp distinct.",
+   "relation": "OVERLAPS",
+   "nearest": "PV-1310"
+  },
+  {
+   "id": "PV-3215",
+   "part": 3,
+   "concept": "MissionRealitySnapshot contract and metric definition discipline",
+   "element": "DATA-04",
+   "statement": "Append-only read model (AMOS_Future_Snapshot_Template_v920.json) with snapshot_id and UTC cutoff, ratified objective/criterion hashes, adopted release and process identity, mode, data rights, oracle/Judge identities, coverage and evidence hashes, seven Stage-1 state/reason/as-of/readers, M/E/F proof states, capability qualification, causal and positive-path deficiencies, binding/jointly binding dependencies, qualified interventions, source and credit costs, protected breach and false-allow/false-deny evidence, ETA assumptions — references/hashes, not a second event ledger; never a dashboard substitute. Every metric defines numerator, denominator, unit, population, window, admissibility, independence, source, calculation version, threshold/tolerance, sampling, missingness, maturity, uncertainty, baseline, comparator; changed unit/window/mode/population → NOT_DIRECTLY_COMPARABLE with matched remeasurement or bridge, both series preserved. Cumulative row growth ≠ throughput; pass row with holdout re-read ≠ independent discovery; trades_this_step ≠ reconciled trade; fewer open tickets may mean weakened monitoring. Never aggregate the seven exit conditions into a compensatory progress percentage; distinguish true zero, unknown, unmeasured, not observable, not applicable, inconclusive, failed, stale.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2021"
+  },
+  {
+   "id": "PV-3277",
+   "part": 3,
+   "concept": "As-operated truth receipt and snapshot data model",
+   "element": "DATA-04",
+   "statement": "Solver never begins writes because the file is loaded; first mission is an as-operated truth receipt and read-only authority/tool inventory. Sources incl. data/health/funnel_history.jsonl (plus earlier list), only after verifying existence, read semantics, schema and lawful access; never execute an unknown script as a read check. Snapshot record: source_id, path_or_query, captured_at, event_at, known_by, source_version, schema_hash, artifact_sha256, mode, authority, owner, required_consumer, observed_consumer, freshness_policy, outcome_verdict, contradiction, explicit_unknown; absent path → MISSING_SOURCE + owner-finding investigation; source vs active process/environment/dependency/model/agent/config/release fingerprint mismatch = deployment-truth defect (not proof every changed feature is harmful).",
+   "relation": "EXTENDS",
+   "nearest": "PV-2015"
+  },
+  {
+   "id": "PV-3305",
+   "part": 3,
+   "concept": "B0 pre-intervention baseline and Candidate Adoption Ledger",
+   "element": "DATA-04",
+   "statement": "22-Oct audit = historical evidence H, not the gold standard for future improvement. At first authorised connection capture attested B0 of the adopted estate (goals, authority, release, data, readers, risk/cost schema, consumers, T0/T1, paper performance source, health outcome, billing); freeze before any remedy; append-only corrections. Candidate Adoption Ledger per proposal/component: UNCHANGED, PROPOSED, PARTIALLY_ADOPTED, ADAPTED, AMENDED, SHADOW_ONLY, REJECTED, ROLLED_BACK, DEPLOYED_UNVERIFIED, DEPLOYED_QUALIFIED with hashes, authority, time, consumer, attributable effect — never call the whole document adopted when only a procedure/script was copied. Bt receipts compare matched B0/last Bt, absolute ratified standards N, strong comparator C, historical recurrences H; state what did not improve and what remains jointly binding.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2013"
+  },
+  {
+   "id": "PV-3309",
+   "part": 3,
+   "concept": "Three anchors H / B0 / N-C and snapshot contents",
+   "element": "DATA-04",
+   "statement": "H-2026-10-22 frozen forensic record (not a numeric benchmark nor live attestation; preserve underlying observation dates such as 8-Aug precision/recall). B0 attested snapshot of effective code/processes, actors, policy versions, data rights, clocks, risk/cost registries, event/position/cash ledgers, universe, strategy states, seven readers, T0/T1 adapter qualification, billed usage, evidence maturity, with raw hashes, absences and contradictions; may be poor or unmeasurable — don't manufacture a dashboard. N/C normative and competitive anchors: v5 criteria and §42 preregistrations, legal/Sharia/security/mode rules, independent accounting, PIT tests, no-action, buy-and-hold, simple strategies, incumbent, best hybrid, dated third-party approaches; strongest comparator is task-relative (no generic claim that crypto, equities, buy-and-hold or an LLM is superior). Compare B_t to B0 on matched populations and to N/C for absolute adequacy and relative superiority. Snapshot contents incl. as_of/known_by, per-criterion state/reason/proof/expiry, M/E/F, evidence rate and effective sample, risk/cost/latency/credit with denominators, uncovered mechanisms, AND/OR graph, interventions incl. negatives, ETA class, alternatives, owner, next action; missing = UNKNOWN/UNMEASURED/STALE/UNAVAILABLE/NOT_APPLICABLE never zero; every change gets matched before/after receipt stating what did not change; reviews use incremental hashes, never reread 300 pages.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2041"
+  },
+  {
+   "id": "PV-3320",
+   "part": 3,
+   "concept": "Dated record schemas: Issue/Opportunity Receipt, Experiment Card, Action/Repair Receipt, Progress Receipt",
+   "element": "DATA-04",
+   "statement": "Issue/Opportunity: ID, as_of/known_by, criterion, symptom or opportunity, source and reproducer, expected-without-intervention, hypotheses SUPPORTED/REFUTED/OPEN, confounders, primary vs challenger action, expected benefit, resource lease, authority, fallback, owner, latest useful execution, result/proof hash, effect on each jointly binding dependency, false-progress controls, retry/retire decision, next review. Experiment Card: hypothesis/falsifier, estimand, source/version/PIT window, rights, instrument/venue/timeframe/regime, frozen code/spec/model/params, seed, trial family and first-read status, selection rule, baselines, oracle, adapter, mode, budget/time cap, preregistered pass/fail/inconclusive limits, negative controls, variance passport, guardrails, safety stop, accepted reader, uncertainty, maturation, branch action, evidence location, signatures; no advertised superiority before preregistration. Action/Repair: before-state hash, mechanism, changes, test output, signed release and consumer witness, adverse results, downstream delta and non-delta, attribution grade, cost and missed alternative, criterion change, ETA update or NO_QUALIFIED_ETA_CHANGE, Judge outcome, expiry, rollback, transfer, next action. Progress: B0 vs B_t matched, seven states, M/E/F, paper cash/position reconciliation, observation rate, action regret, owners, forecast or NOT_ESTIMABLE, runway/cost, compliance boundary, false-positive and undercredit check, next three actions by marginal qualified benefit after cost.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1015"
+  },
+  {
+   "id": "PV-3386",
+   "part": 3,
+   "concept": "Standardised evidence objects (minimum content)",
+   "element": "DATA-04",
+   "statement": "ObservedStateSnapshot: as_of, release_id, goal_contract_id, authority_epoch, source_manifest, processes_and_models, data_entitlements, state_freshness, observed_outputs, known_missing_sources, conflicts, taint_state, accountable_owner, independent_readback_receipt. DesignRuntimeTrace: mechanism_id, ratified_intent, expected behaviour, alternative_design, code_config_id, deployed_release_id, producer/consumer events, action_or_abstention, outcome, evidence, failure_first_edge, implementation_fidelity, accuracy, oracle, verdict. CausalBlockerCase: criterion, failure, economic consequence, competing hypotheses, discriminating test, falsifiers, root cause or unknown, first broken boundary, fix or wait, owner, materiality, critical cut, time to next decision, residual unknowns, judge receipt. ParallelRepairPacket: canonical_id, change_set, affected release/consumer, prereqs, cost, conflict_set, authority_class, integrity_rules, expected effect, oracle, rollback, expiry, actor, execution state, adopted release witness, measured effect, changed stage proof, transfer test. TrajectoryReceipt: checkpoint, immutable original prediction, verified actual, decision regret, causal variance, new critical cut, concurrent tasks, next actions, ETA distribution or UNCALIBRATED, maturity, risks, judge ID. Append-only or content-fingerprinted in existing storage; separated from mutable training inputs; oracle, Judge and sealed tests never self-modifiable by the evaluated system.",
+   "relation": "DUP_WITHIN_P3:PV-3130",
+   "nearest": "PV-1103"
+  },
+  {
+   "id": "PV-3403",
+   "part": 3,
+   "concept": "Ten canonical minimal logical records and work-item states ('DONE' forbidden)",
+   "element": "DATA-04",
+   "statement": "Map into existing goal, ledger, fault, evidence, test, learning, decision stores; new schema only if inventory shows a genuine gap. MilestoneExitBaseline (contract version, release/asset identity, seven states + reason, proof gaps, authority, baseline ETA, provenance, timestamp); ClaimAssurance (claim, scope, source hash, owner, checks A/B/(C), negative control, state, as-of/expiry, conflicts); BlockerCausalRecord (symptom vs root hypothesis, graph links, verified impact, alternatives, unknowns, common mode, omission cost, class, status); QuestionTestContract (question, falsifier, test, oracle, admissible data, contamination risk, decision value, cost, stop rule, fingerprint); GateNecessityReview (gate ID, origin/ratification, protected failure, false-pass/false-deny, effectiveness, latency/cost, keep/tune/shadow/retire); RoutePortfolioDecision (incumbent, simple, external/hybrid, prepare/wait/no-action, hard-gate outcomes, ETA uplift ranges, costs, risk, approval, rollback); MilestoneTrajectoryRecord (horizon, P50/P80/P95 or uncalibrated, critical path, probability gradient, proof throughput, deviation, action); ChangeEffectReceipt (frozen before/after, deployed release, tests, reconciled effect, side effects, reviewer, outcome quality); LearningReuseRecord (lesson, artefact, next decision using it, benefit/regression, expiry/transfer); ExitEvidencePack (criterion proofs, prerequisites, challenge, uncertainty, protected-gate decisions, human declaration). Work-item states NOT_STARTED, INVESTIGATING, BLOCKED, PROVISIONAL, QUALIFIED_FOR_ACTION, EXECUTED_UNVERIFIED, EFFECT_VERIFIED, RETIRED, REOPENED; closure without outcome link = implementation closure, not blocker resolution.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2019"
+  },
+  {
+   "id": "PV-3424",
+   "part": 3,
+   "concept": "Small typed case envelope and MilestoneTrajectoryCheckpoint contract (MEGS v9)",
+   "element": "DATA-04",
+   "statement": "Case envelope: case_id, as_of, milestone_id (M5.stage1_exit), criterion_ids, release_id, authority_snapshot, expected_event, observed_event, observation_state MEASURED|UNMEASURED|CONTESTED|STALE, primary_evidence_refs, rival_causal_hypotheses, discriminating_test, test_falsifier, critical_cut_role BINDING|JOINT|FUTURE|NONCRITICAL|UNKNOWN, selected_route TEST|ACT|PREPARE|ASK_AUTHORITY|WAIT_FOR_EVIDENCE|WATCH|NO_ACTION|NO_EDGE, route_owner, earliest_safe_start, latest_useful_decision, expected_measurable_effect, actual_effect_receipt, independent_judge_ref, next_action, next_check, human_missed_intelligence_ref, learning_transfer_ref; no agent invents its own approval or changes the authority snapshot; one small shared envelope preferred to many registries/daemons. Trajectory checkpoint: milestone/criteria, baseline_asof_utc, observed position, contract version, deployed release, authority snapshot, evidence refs, time_horizon (PT10M/PT1H/PT4H/P1D/P3D/contextual), forecast created/target times, expected events and ranges with owners, expected milestone effect or NO_IMMEDIATE_EFFECT, rival hypotheses, critical_path_role, next_ten_actions, actual_at_deadline, variance_class ON_TRACK|AHEAD|BEHIND|REGRESSED|UNMEASURED|CONTESTED, variance cause, route_decision, next checkpoint, independent verification, learning reuse. Anti-gaming: append-only forecasts; provenance and freshness; compare to a simple baseline forecast (unchanged throughput or no action); measure missed forecasts and false urgency; report frequency or revised ETA isn't progress; optimistic/central/pessimistic bounds when supported; re-challenge estimates when the critical cut shifts.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1114"
+  }
+ ]
+}

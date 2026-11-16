@@ -16,7 +16,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "T08 Execution, fills, slippage, latency",
-   "related_lf": "LF09"
+   "related_lf": "LF09",
+   "part2_extension": null,
+   "part2_variant_example": "Current isolated and R2 legitimate paper producer/trade/order consumers",
+   "part2_variants_merged": 1
   },
   {
    "id": "CQ-I02",
@@ -32,7 +35,10 @@
    },
    "answer_depends_on": "owner decision",
    "lens": "T09 Costs, fees, FX, financing/swap",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Q04 | Which apparent compliance/Sharia blockers are research-only policy overreach, not ratified Stage1 obligations?",
+   "part2_variants_merged": 4
   },
   {
    "id": "CQ-I03",
@@ -48,7 +54,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "O07 Security / secrets / access",
-   "related_lf": "LF15"
+   "related_lf": "LF15",
+   "part2_extension": null,
+   "part2_variant_example": "Q03 | What are our available research-only vs real prospective paper vs live rights and environmental isolation?",
+   "part2_variants_merged": 3
   },
   {
    "id": "CQ-I04",
@@ -80,7 +89,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "T08 Execution, fills, slippage, latency",
-   "related_lf": "LF09"
+   "related_lf": "LF09",
+   "part2_extension": null,
+   "part2_variant_example": "Is the advantage positive after all realistic costs?",
+   "part2_variants_merged": 1
   },
   {
    "id": "CQ-I06",
@@ -112,7 +124,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "T08 Execution, fills, slippage, latency",
-   "related_lf": "LF09"
+   "related_lf": "LF09",
+   "part2_extension": null,
+   "part2_variant_example": "Q17 Is there a model of paper-to-broker shortfall calibrated to actual size/venue?",
+   "part2_variants_merged": 1
   },
   {
    "id": "CQ-I08",
@@ -128,7 +143,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "T07 Position sizing / Kelly / leverage",
-   "related_lf": "LF08"
+   "related_lf": "LF08",
+   "part2_extension": null,
+   "part2_variant_example": "Can Apex actually capture it at the intended size and timing?",
+   "part2_variants_merged": 1
   },
   {
    "id": "CQ-I09",
@@ -144,7 +162,10 @@
    },
    "answer_depends_on": "market time / sample",
    "lens": "T01 Edge hypothesis / economic mechanism",
-   "related_lf": "LF02"
+   "related_lf": "LF02",
+   "part2_extension": null,
+   "part2_variant_example": "Is the actual adopted T0/T1 mechanical route complete, independently reconciled and correctly scored? Can any credible mechanism generate after-cost qualified opportunities? What true positive rate and effective independent sample accrual is achievable in eligible venues without contamination?",
+   "part2_variants_merged": 1
   },
   {
    "id": "CQ-I10",
@@ -160,7 +181,10 @@
    },
    "answer_depends_on": "market time / sample",
    "lens": "T04 Timeframe / holding period / signal decay",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Can profitability become nearly locked?",
+   "part2_variants_merged": 2
   },
   {
    "id": "CQ-I11",
@@ -176,7 +200,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "—",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Are we accidentally manufacturing paper events or duplicate samples?",
+   "part2_variants_merged": 1
   }
  ]
 }

@@ -1,0 +1,371 @@
+{
+ "count": 73,
+ "use": "22-Oct baseline — compare current answers against these",
+ "items": [
+  {
+   "id": "EF3-001",
+   "fact": "22-Oct baseline facts (v9.13): 23 final-pass rows of which 17 distinct current-format; 15 tester registry strategies; trades_this_step summed 22 with unit unresolved; health nightly CORRECT and GROUNDED failing; many work orders without demonstrated correction; adopted release 148 commits behind HEAD; some milestone/health observations shadow-only; user confirmed no meaningful independent paper trading or demonstrated asset/regime/strategy/prediction/conviction/edge capability; historic GBP10 live probes (restricted experiment, not Stage-1); cluster 'tier' from tools/fold_clusters.py ≠ T0/T1/T2; reported 7→4-day credit depletion; T1 30-observation floor; G6-2 net Sharpe lower 95% bound > 0 (ratified, registered window).",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-002",
+   "fact": "Estate locators (v9.13): data/loop_state/bg_predictions|bg_progress|bg_passes|bg_failures|bg_parked.jsonl, data/trials/kc4_pool.jsonl, data/tester/registry.jsonl, t0_frozen.jsonl, t0_parity.jsonl, t1_state.jsonl, t2_status.json, proxy_fidelity.jsonl, data/forward/, regime_loop_calls.jsonl, data/backtests/<sid>/post_test.jsonl, data/health/findings.jsonl, work_orders.jsonl, closure_chain.jsonl, harness_ledger.jsonl, funnel_history.jsonl, full_assurance_report.txt, data/alerts/outbox.jsonl, MILESTONE_LEDGER.md; tools: scripts/check_claim.py, tools/capability_inventory.py, tools/fold_clusters.py --status, tools/register.py, tools/data_gaps.py --as-of, tools/id_namespace.py --check (read-only forms only).",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-003",
+   "fact": "Additional 22-Oct facts (v9.13): Stage-1 = 'Early Proof of Value', goal contract v5; 150 open health orders (148 DIAGNOSED); user reports several fold waves and >1,000 health/blocker fixes with no meaningful trading progress; 9 of 23 final-pass rows unmapped into tester registry; F102/CL-348 averaged-position station ensemble vs single 0/1 grid (forward hold); g3 horizon historically 63 periods for one path; compute/billing records not in the audit.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-004",
+   "fact": "More estate locators (v9.13 §0Q.4): adaptive_apex/health/milestone_score.py; scripts/daemon_manager.py; config/instrument_universe.yaml; data/prospecting/; research/data_gate.py; scripts/regime_loop.py; scripts/cross_asset_loop.py; data/conviction_register.json; Strategy-Intake-Feasibility-Checklist.md §E; research/spawn.py; shape_family_map.py; family_mechanism.py; creation_route.py; research/judge.py; research/holdout*.py; data/forward/processed.jsonl; testing/forward_holds.py; testing/t1_paper.py; data/tester/telemetry.jsonl; research/spec_ensemble.py; station_doors.py; execution/cost_registry.py; data/tester/proxy_fidelity.jsonl; artifacts/health_benchmark/history.jsonl; data/runs/runs.jsonl; bg_regime_proposals.jsonl; bg_proposals.jsonl.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-005",
+   "fact": "More 22-Oct facts (v9.13 §0S.11): precision/recall NOT_MET came from an earlier 8 August test; creation had 0 final judged passes in the then-recent 7-day window; registry held 15 rows of which 14 creation strategies; milestone scorer shadow-only; historically poor fault-injection performance in health; KC1/KC3 sample-sufficiency gates exist; MEGS Section F has 25 search families and 75 seed questions (Part 1 retained these).",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-006",
+   "fact": "v9.13 notes v9.9/v9.7 origins: 0T was introduced in v9.9 and 0X in v9.7 (cumulative master); the 22-Oct baseline recorded a failed recall gate, absent §42 instruments, shadow-only milestone consumption and a lagged release as investigative seeds.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-007",
+   "fact": "Milestone identifiers (bears on IS-07): Stage-1 = M5.stage1_exit ('Early Proof of Value', goal contract v5, ratified per the survey); the survey also names M2.100k, M3.living_book and M4.multi_user as future milestone identifiers, but their ratification, meaning, exit criteria and mapping to 'Stage-2'/'Stage-3' are unverified — v9.13 treats Stage-2/3 as planning placeholders and forbids merging stage numbers with M2/M3.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-008",
+   "fact": "Per-measure 22-Oct readings: 1 value proposition UNMEASURED/NO_INSTRUMENT; 2 PRL UNMEASURED/AWAITING_HORIZON (63-period g3 horizon); 3 repeatable paper UNMEASURED/BELOW_FLOOR (n=4 of 30); 4 precision/value-weighted recall NOT_MET (8 Aug gate); 5 reliance UNMEASURED/NO_INSTRUMENT; 6 continuation economics UNMEASURED/NO_INSTRUMENT; 7 adaptation UNMEASURED/AWAITING_HORIZON (no scored D7 class); creation funnel 0 recent final passes in 27 judged cases; last saved milestone score run_on 2026-10-22; locator data/forward/g3_resolutions.jsonl.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-009",
+   "fact": "Additional historical facts (v9.13 §0B.7): 8 of 50 spec components had no implementing module and 'deployment scheduler' readings conflicted; KC3 fragility and sample-sufficiency were frequent rejecting doors; fault clusters F01/F02/F03/F10 (Judge/gates) and F21/F25 (governance); historical g1 prediction skill record; amos_testing_loop_v3.yaml testing config; G4/G5/G6 capital gates referenced as non-compensable; ratification instrument labels MEGS-001 'VERSION 9.4' in v9.13 (stale label).",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-010",
+   "fact": "Historical specifics (v9.13 I/X): E4 recall gate artifacts/gate/m14_gate_run_2026-08-08.json failed per-scenario floors E2-3/E2-4 with effective N 35 < 80 (criterion requires ≥300 labelled positives); E2 replay half largely resolved, paper g3 horizon not matured; E7 one D7 class scored, the other Stage-1 class unscored, provisional rule R-F53-3; M1.first_real_fill achieved by two £10 probes (not Stage-1, not repeatable edge); 15 of 23 pass rows came from re-read cells (prior analysis); creation 0 final passes in 7 days over 27 judged, doors fragility, sample sufficiency, KC1; adopted release r20261017-556c49d; health planted-fault benchmark stale, effective RED 0, four RED downgraded; no live event journal on surveyed route, fill-capture hole; five refused cost schedules, unit-seam refusals, IBKR capture gap, spread-entitlement bounds; scorer interpretation of criteria 2/3/7 provisional pending operator ratification; t2_status venue budget ≠ IBKR account balance; Cluster.tier (tools/fold_clusters.py) = Tier 1 on money path/constraint, Tier 2 frees another cluster or undetectable; source context file CONTEXT-systems-testing-engineer.md; AMOS is Sharia-screened, not certified (G1-CERT).",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-011",
+   "fact": "Locators added (v9.13 X/A–D): scripts/run_full_assurance.py; holdout_discipline.py; data/forward/lessons; freeze board (health); vault §41–42; ledger rulings; the survey labels the milestone scorer a writer (don't run in diagnostics).",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-012",
+   "fact": "v9.13 F-section labels itself 'proposed mandatory operational baseline for MEGS-001 v7.1', G-section 'v8.0' — sections carry stale internal version labels inside the v9.13 master (version provenance noise).",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-013",
+   "fact": "D7 is recorded as provisional and §42 protocols unruled as of the 22-Oct audit baseline (Q10).",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-014",
+   "fact": "22-Oct baseline (v5, ratified 11 Sep 2026): seven criteria — (1) value proposition UNMEASURED/NO_INSTRUMENT; (2) evidence/PRL UNMEASURED/AWAITING_HORIZON; (3) repeatable paper UNMEASURED/BELOW_FLOOR, largest family/venue pool 4 of 30; (4) precision/value-weighted recall NOT_MET/FAILED on the 8-Aug gate (two scenario floors < 60%, effective N 35 < 80); (5) user reliance UNMEASURED/NO_INSTRUMENT; (6) continuation economics UNMEASURED/NO_INSTRUMENT; (7) scored adaptation proposals UNMEASURED/AWAITING_HORIZON (21 Oct) → 0 MET, 6 UNMEASURED, 1 NOT_MET. Criteria 2/3/7 measurement-detail notes self-resolved provisional; owner-retained Stage-1 exit declaration separate from scorer; Stage-2/3 exit contracts unverified.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-015",
+   "fact": "Other 22-Oct indicators: 372,895 cumulative creation event rows (not experiments); 23 final-pass rows (17 distinct current-format, some holdout re-reads); 150 open health work orders, 148 DIAGNOSED; adopted release 148 commits behind HEAD; paper counters semantically ambiguous; user reports no meaningful paper trading → independently_reconciled_prospective_trades UNKNOWN; no baseline for billed credits, balance, effective sample or ETA; 7→4-day credit exhaustion user-reported (≈1.75× pace only if balances/load equivalent).",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-016",
+   "fact": "Unresolved at v9.19 release: actual Windows adopted estate/process; current strategy/paper adapter and network/account isolation; local policy/owner; independent data/edge evidence; prospective paper ledger; billing export; fresh Judge; ratified Stage-2/3 definitions.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-017",
+   "fact": "Tool lineage named: amos_v918_readonly_preflight.py, amos_v919_mission_claim_gate.py, amos_v919_gap_router.py, v9.18 test manifest (T00–T18), AMOS_Future_Snapshot_Template_v920.json; master referenced as ~285 pages.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-018",
+   "fact": "22-Oct baseline extras: trades_this_step summed to 22 events (lifecycle unverified); 15 tester registry strategies — 10 HOLDING_AT_T1, 5 REFUSED (5 on absent cost schedules); fault-injection benchmark stale and weak; some milestone readings shadow-only; 185 self-detected vs 88 externally discovered faults; recent failed Judge doors KC3 fragility, sample sufficiency, KC1; EURUSD spread drift; SGLN cost schedule absent; loop G1 prediction skill negative vs pool baseline; historical estate root C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-019",
+   "fact": "Package artefacts named: amos_commissioning_manifest_v918.json; amos_read_only_preflight.py; amos_t01_reference_oracle.py; amos_t01_expected_events.json; 0K.12 H01–H24 test cards; 0K.13 P0–P6 proof; 0K.15 convergence receipt.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-020",
+   "fact": "Gate ladder G1–G6 (Sharia/G1-CERT, security/release, Stage-1 experiment, micro-live, capital, scaling) and local action ladders R0–R5 (0L) and A0–A5 (0M.12) coexist — three more labelled ladders (vocabulary collision, cf. IS-19). Group A / Group B Sharia screen distinction: Group B research-only.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-021",
+   "fact": "Master length cited as 248+ pages (0K.9) and 285 pages (0H.4) in different sections.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-022",
+   "fact": "Architecture docs named: MILESTONE_LEDGER.md; 01-architecture/S43-governance-gates.md; 01-architecture/S41-milestones-and-exit-criteria.md; S42 protocols; data/health/funnel_history.jsonl.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-023",
+   "fact": "Audit-source SHA-256 of the 22-Oct audit recorded in the runbook: 25c268b2bd0c2ef46c344e0b180a8ed9d6c76fa24057d52c42afc55e870805a3; the baseline JSON's own digest is pinned in MEGS_001_v9_20_Static_Integration_And_Baseline_Audit.json.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-024",
+   "fact": "Runbook tools: amos_v920_snapshot_reality.py (--selftest; baseline vs fresh snapshot → DELTA.json) and amos_v920_progress_series.py (chronological series → TREND.json; flags loss of MET evidence and changed contract versions; doesn't compute ETA gains from ticket counts). v9.21 had 32 test cards (NOT_RUN).",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-025",
+   "fact": "Runbook frozen reference notes: PRL horizon is 63 periods; precision/recall gate evidence dated 8 Aug (not a fresh October retest); 22 trades_this_step counter events; reconciled paper count UNKNOWN; cost, true edge, effective N and Stage-1 P80 ETA UNKNOWN/NOT_ESTIMABLE.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-026",
+   "fact": "Estate-specific data points (v9.21): missing November BTC data segment; data_gap_state and data_gate stores; spawn and family_mechanism strategy-generation surfaces; T0 had 410 parity records; IBKR fill capture missing; US quote rights an open dependency; G6-2 = realised net Sharpe lower-95% bound criterion in §43 (scaling); M2/M3/M4 ratification status unknown; master length cited as 292 pages and ~300 pages.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-027",
+   "fact": "Lens-set conflict: v9.21 defines 12 lenses; v9.22 defines 18 role contracts; both say lenses are methods, not agents.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-028",
+   "fact": "v3 audit facts: tester registry 15 rows = 14 passes + ISUS baseline; 23 saved final-pass rows vs 17 distinct current-format passes (don't claim nine strategies missing without reconciling IDs/formats); seven-day audit window had no final pass; prominent failures KC3 fragility, sample sufficiency, KC1 comparator; health audit: CORRECT and GROUNDED checks failing, effective RED 0 with four downgraded, stale planted-fault benchmark; newer build adoption blocked by release gate; Learning Flywheel failure classes K07, K12, K13.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-029",
+   "fact": "Survey read-only boundaries restated: do not run scorer/loops/writer scripts, restarts, gateway logins, orders, holdout judges or credential reads by default.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-030",
+   "fact": "v9.23.x lineage: v9.23.1 Mission Command edition; v9.23.2 IC section (independent qualification); v9.23.3 CT addendum dated 29/30 Oct 2026 with 24 qualification cards and CT01–CT30 matrix; v9.23.4 Trading Frontier TF-00–TF-12; v9.23.5 LH-00–LH-11. Inventory counts cited: 78 tests; 18 lenses; master 300+ pages; '20,000 strategy variants' cited as scanning scale to avoid.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-031",
+   "fact": "AMOS has an M0/M1 milestone map distinct from Stage-1 nomenclature; reconciliation required (cf. Part-2 M5.stage1_exit, M2.100k etc.).",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-032",
+   "fact": "IC cards all have 'Actual bound owner: UNASSIGNED' — no runtime ownership exists for any qualification test.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-033",
+   "fact": "Stage-1 v5 table detail (v3 .md): criterion 2 furthest cited paper g3 horizon 31/63 periods; criterion 4 failed E2-3/E2-4 per-scenario floors with effective N 35 < 80 on 8 Aug; criterion 7: regime/volatility/signal-decay classes had proposals not yet scored, one universe/eligibility class scored; saved score exit_evidence_complete=false; criteria 2/3/7 provisionally self-resolved; 1/5/6 lacked owner preregistration; negative clause excludes simulated/replay-only exit, waiver of recall gates, missing §42 baseline, missing adaptation record; only the authorised human declares exit.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-034",
+   "fact": "Gold-standard leads (22-Oct): creation funnel had no recent final passes; re-read holdouts influenced pass rows; 23 pass rows → 17 distinct current-format passes; 14 creation passes in a 15-row testing registry incl. one baseline; 10 HOLDING_AT_T1, 5 refused; release lagged HEAD by 148 commits; health benchmarks stale; certain RED findings did not attain protective authority; a full order-event journal did not yet exist. Cluster tiers: Tier 1 money path or binding constraint; Tier 2 frees another cluster or covers a fault invisible to health; Tier 3 other — default input, not proof of highest ETA gain. Other thresholds named: n=80, 63 periods, 90 days.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-035",
+   "fact": "Destination named across v7/v9.0/v9.2 headers: ratified Stage-1 exit (Early Proof of Value, M5.stage1_exit); v7.0 and v9.0 dated 27 Oct 2026; v9.2 'ready for authorised adoption'; v9.12 'user-directed for adoption, formal ratification not verified'.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-036",
+   "fact": "Prohibited-in-read-only command list (v9.21 runbook): scripts/loop_*, scripts/score_milestone.py, tools/done_index.py --emit, register_order.py --write, mc_* commands; module paths adaptive_apex/testing/t0_parity.py and adaptive_apex/testing/t1_paper.py.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-037",
+   "fact": "Health fault classes K01–K18 referenced (Gold std); 'two separately mentioned mitigation approaches were not identifiable in the supplied record'; baseline file contained superseded tier ambiguity resolved by its opening authoritative note.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-038",
+   "fact": "Lineage: Gold Standard v1 (AMEX_APEX_AMOS_Milestone_Exit_Gold_Standard.md) and v2 (_v2.md, causal/multidirectional revision) → MEGS v3 → v4 (open-world triggers, blind-test factory, live-path proof); chat-derived requirements listed (exhaustive but efficient questioning; multi-directional reasoning; runtime activation; known/unknown blockers; questioning the design; asset/regime/edge/conviction/APIs/cost/latency; fastest credible ETA; continuous discovery; why prior reviews failed; learning from human questions and repeated folds; early clarification; tangible value after adoption).",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-039",
+   "fact": "v9.22 package files: MEGS_001_v9_22_Controlling_Section_0E.md; MEGS_001_v9_22_Combined_62_Test_Matrix.json (32 prior + 30 new cards, all NOT_RUN); amos_v922_mission_reality_checker.py (subcommands --self-test, matrix, snapshot, question, credit — structural/false-claim reference only, not a Judge). Test-matrix lineage: v9.21 32 cards → v9.22 62 → v9.23 combined 78.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-040",
+   "fact": "v9.23.5 delivery facts (chat): 377-page integrated Word master; 24 new long-horizon qualification cases; 33 offline checker self-tests passed; Word accessibility/page checks passed; package integrity passed; actual long-horizon runtime tests not run. v9.23.4 trading section confirmed embedded in v9.23.5; START_HERE_v9235.md and CONTROLLING_TRADING_FRONTIER_AND_CONTINUOUS_EXCEEDANCE.md delivered.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-041",
+   "fact": "MEGS v4 residual uncertainties not resolvable from sources: live system version; current work-order/cluster states; latest milestone score; ownership of runtime event consumers; statistical adequacy of n=30; exact cause of paper starvation; creation-funnel quality; deployment permission; gateway/entitlement; ratification of provisional criteria; human decisions and alert delivery since 22 Oct; whether MetaBrain learning code is invoked today.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-042",
+   "fact": "Lineage headers: v9.13 (0N controlling, 30-category completeness audit), v9.8 (0V anticipatory precursor detection, 0W issue portfolio/health routing, 0X organism fitness/next-best-action, 0Y route alternatives/open-world superior path, 0Z adoption/question adequacy/cadence, 0C causal-change prediction), v9.10 (0R incumbent-first adequacy, 0S implementation contract), v9.4 (0Z governs count/interval conflicts), all dated 27–28 Oct 2026, 'user-directed for adoption; formal ratification unverified'.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-043",
+   "fact": "v9.23.6 delivery (chat): 387-page Word master; 48 additional qualification cases; 30 Brain-capability ownership records and challenger register; 12-question highest-value decision register; offline checker self-tests 29/29; Word rendering/accessibility and package integrity passed; live AMOS/Apex qualification unverified; covers PIT opportunity discovery, 1-to-300 asset comparison, real execution costs, mechanism-level testing, backtest overfitting, probabilistic regime transitions, non-leveraged portfolio sizing, correlated stress losses, no-trade reasons and re-entry triggers, counterfactual missed opportunity, seeded tests of evaluators, recovery, long-horizon continuation, post-milestone champion–challenger. NOTE: no v9.23.6 master file is present in the Part-3 archive — only the chat references it (IS-18 missing artefact).",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-044",
+   "fact": "Cluster census 2026-10-22: 100 clusters — 13 tier 1, 51 tier 2, 36 tier 3. Tier 1: F01-JUDGE-VALIDATION-SET, F02-GATES-THAT-CANNOT-FAIL, F03-DATA-GATE-GATES-NOTHING, F04-SHAPE-MAP-COVERAGE, F08-HUNT-BY-SHAPE, F10-LOOP-COST-INPUT, F16-PAPER-AND-FORWARD-EVIDENCE, F21-GOVERNANCE-TOOLING, F25-GOV-CITED-RULINGS, F27-FAULT-INTAKE, F73-KILL-SWITCH-MISSING-DEFAULT, F91-SESSION-ACCOUNTABILITY, F97-SCORECARD-TRUNCATED. Tier 2 (51): F05-SPAWN-ROUTE-AND-EDGE-MAP, F06-TRIAL-REGISTRY-BLANK-SLOTS, F07-HUNT-ALLOCATOR-LEARNER, F09-LOOP-RECORD-UNTIMED, F12-ENSEMBLE-STATION, F13-BREADTH-AND-THEME, F14-VENDOR-FETCH-AND-TIME, F15-PREMIUM-AND-BUCKET-ROUTE, F17-CREATION-FEEDBACK-CIRCUIT, F19-LOOP-MAIN-REFACTOR, F20-HEALTH-ESTATE, F22-HARNESS-HYGIENE, F23-TESTING-ENGINE-LOG, F26-ORDER-RACE-CLASSIFIER, F28-LIVE-PATH-RESIDUE, F29-RESTATED-CACHES, F33-CROSS-ASSET-PANEL-OWNERS, F34-LIVENESS-SCOPE, F35-SITTING-RULING-ROUTE, F43-TRUSTED-PREFIX-UNENFORCED, F44-LEDGER-CORRECTION-MERGED, F46-REGISTER-SHAPE-UNWATCHED, F47-HELD-BOOK-SERIES-KEY, F50-PASS-CANNOT-BE-REVOKED, F52-EXECUTOR-ACCESS-DENIED, F53-MILESTONE-UNSCORED, F54-OPPORTUNITY-STAGE-MOVED, F55-WORK-ORDER-DUPLICATES-REGROW, F56-DONE-CREDITED-TO-ANY-COMMIT, F57-ISUS-RESEARCH-PROXY, F58-TRACKED-LIVE-STORES, F59-D7-CLASS-UNPROPOSED, F60-REGIME-WINDOW-UNBOUNDED, F62-BOUNDARY-OWNER-CALLERS, F63-EXECUTION-LATENCY-UNMEASURED, F64-RCL16-RETURN-UNITS, F66-ARTIFACT-RECORDS-UNGUARDED, F68-FORWARD-COST-BASIS, F69-GHOST-MATCH-UNANCHORED, F70-DATA-GAP-OPEN-ITEMS, F72-FILL-CAPTURE-UNSCHEDULED, F77-BREADTH-RECORD-UNSCHEDULED, F78-ASK-TIER-RATCHET, F81-US-EQUITY-SPREAD-POINT, F86-WORK-ORDER-RETIREMENT, F88-CREATION-E-FORM, F93-FX-CONVERSION-UNCHARGED, F95-PAPER-FX-NOTIONAL-FREE, F98-IN-PLACE-STORE-WRITES, F100-VAULT-READERS-UNPINNED, F102-FORWARD-AVERAGED-TRADING.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-045",
+   "fact": "22-Oct audit provenance: written from a read-only survey of C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod ('R:') and vault ~/Documents/AMOS-vault/ ('V:'); nothing writing was run; JSONL parsed with throwaway read-only scripts; UNVERIFIED where not found. Provenance tags (CLAUDE.md rule R1): [data: file], [record: file/addendum], [a priori], [mine]. Purpose: give a systems testing engineer the milestone and seven measures, estate map, existing instruments/stores (CLAUDE.md: run tools/capability_inventory.py --check before building), traps (unmeasurable, stale, older running code), evidence rules; two estate habits: every question states what answer would FAIL it ('a gate that passes because nothing happened'; V:06-reference/strategy-run-order.md 'Three traps') and absence of a measurement is never a value (R4 clause c). Read order if short: §2, §6, §5.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-046",
+   "fact": "Lineage headers: v9.11 .md ('prior 172-page final master'); v5.1 consolidated hybrid (A1–A10, B1–B6; 27 Oct); v5.2 Addendum D (time-bound trajectory, 10m/1h/4h/24h/72h); v8 controlling scope rule (12 investigations, 25 families, 75 questions as defaults); v9.9 (0T positive success, neutral champion). Master page counts quoted across files: 172, 248+, 285, 292, ~300, 326, 377, 387.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-047",
+   "fact": "Goal contract: R:data/health/goal_contract.json is a JSON list of 5 versions; last = v5 dated 2026-09-11, ratified_by 'Hussain (in session, 2026-09-11; ledger addendum 262)', provisional false; text 'CURRENT MILESTONE: Stage-1 exit (Early Proof of Value), the stage the estate is in (s40)'; line M5.stage1_exit; ARCH-06 §41 (V:01-architecture/S41-milestones-and-exit-criteria.md) lists the mandatory exit evidence incl. amendment v1.4 scored adaptation-proposal record per D7.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-048",
+   "fact": "Seven done-measures verbatim: (1) principal value proposition supported (s41); (2) complete evidence and PRL trail (s41; s25 prediction-before-run); (3) repeatable paper outcome (s41); (4) precision and value-weighted recall gates passed (s41; s5 proof measures); (5) user reliance or adoption signal (s41; s42 willingness-to-rely, tested only after evidence); (6) continuation economics credible (s41); (7) scored adaptation-proposal record for the testable classes (s41 v1.4 / D7). Negative clause verbatim: 'NOT exited by assertion: not on simulation/replay evidence alone (s27 modes), not with recall gates waived, not without the baseline comparison s42 pre-registers, not with the adaptation record missing'. Contract line firewalled: true (scorer must not feed back into what it measures).",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-049",
+   "fact": "Other v5 contract lines: priorities P1.constraints (false-pass share within cap, zero mandate incidents, evidence parameters untouched), P2.matured_alpha (matured net Sharpe lower bound, G6-2, on a control chart), P3.cost; M1.first_real_fill COMPLETED (GBP 10 live-proven twice, addenda 163–193; probe record R:data/tester/probe_gbp10_result.json 2026-09-03); M2.100k, M3.living_book, M4.multi_user future milestones drafted, M2 ratified: false; transitions T1.paper_to_live and T2.single_to_multi 'in progress'; M3/M4 text not read (UNVERIFIED).",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-050",
+   "fact": "Newest saved score (run_on 2026-10-22; milestone_scores.jsonl 14 rows since 2026-10-09; unchanged last 6 days; contract_version 5, criteria_version 1, exit_evidence_complete false): (1) UNMEASURED/NO_INSTRUMENT — no §42 comparison record; (2) UNMEASURED/AWAITING_HORIZON, mode REPLAY — 20,783 replay predictions resolved, all registered before run; paper half awaits first g3 horizon — furthest paper strategy S-BG-0238 at 31 of 63 periods; criterion: 0 unregistered resolved creation predictions and ≥1 paper strategy past the 63-period horizon resolved (sources bg_predictions.jsonl, tester/telemetry.jsonl, forward/g3_resolutions.jsonl); (3) UNMEASURED/BELOW_FLOOR, mode PAPER — largest pooled paper n 4 of 30 (stretch_reversion|ibkr); criterion family+venue pool n≥30 (T-R3, pooled per T-R12) holding a strategy promoted past T1 by the full gate (T-R7); source t2_status.json; (4) NOT_MET/FAILED, mode SIMULATION, as_of 2026-08-08 — 'PER-SCENARIO FLOOR: 2 scenario(s) below 60% — §46.5 — E2-3, E2-4; effective N 35.0 < 80 — §46.2 (planning ICC 0.4)'; source artifacts/gate/m14_gate_run_2026-08-08.json; criterion §46 gate verdict passed against ≥300-labelled-positive ground truth (V:05-build/milestone-plan.md M14 line 951); (5) UNMEASURED/NO_INSTRUMENT — §42 orders reliance tested only after evidence; (6) UNMEASURED/NO_INSTRUMENT — no programme-level improvement vs implementation/complexity/governance cost record; (7) UNMEASURED/AWAITING_HORIZON, mode SHADOW, as_of 2026-10-21 — 'Regime thresholds, volatility-conditioned sizing, signal decay': 4 raised, none scored; 'Universe and eligibility responses': 1 scored; criterion ≥1 scored proposal in each D7 Stage-1 class; sources bg_regime_proposals.jsonl, bg_proposals.jsonl. Derived: measure 4 evidence would turn STALE around 2026-11-06 under 90-day shelf life (UNVERIFIED whether reader applies it — read read_stage1_gate, milestone_score.py line 410). Prior ledger verdict addendum 288 '0 of 7 met' cited only 'chat evidence'.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-051",
+   "fact": "Governance: ARCH-06 v1.6 governs ('where code and architecture disagree, the code changes; where architecture is silent, existing behaviour stands'); sections V:01-architecture/S01..S51. AMOS is Sharia-SCREENED, not Sharia-compliant; 'compliant' not asserted outside engineering until G1-CERT (adaptive_apex/compliance/g1_cert.py); Sharia decisions ratified only by dated ledger entry, never a vault note. MILESTONE_LEDGER.md append-only (last read addendum 845, line ~88489); STRATEGY_HISTORY.md; legend/ archived never touched; meridian-reference/ never edited or imported. Gates (V:01-architecture/S43-governance-gates.md): G1 Sharia methodology/scope (redefined 2026-07-30 as a per-instrument screening record), G1-CERT claim-triggered, G2 security/data/evidence/clean release, G3 Stage-1 experiment and reporting, G4 micro-live/controlled, G5 capital or external exposure (non-zero capital), G6 scale increase (confers A4) with G6-1 capital retention (necessary, not edge), G6-2 realised edge, G6-3 live readiness, G6-4 adaptation calibration.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-052",
+   "fact": "Twelve standing loops (scripts/daemon_manager.py LOOPS; registration is the alarm — alerts/rules.py daemons_down raises P0 on missing pid): creation scripts/loop_background.py continuous; tester scripts/loop_tester.py 3600s; fabric scripts/loop_fabric.py 3600s (prospecting: universe snapshots, targeting table, frontier, fabric ledger, return router); cost_sensitivity weekly; venue_fees daily (COST DRIFT); executor scripts/loop_executor.py 5s (SIGNED run-room commands); alerts 60s (Telegram, delivery only); regime scripts/regime_loop.py; cross_asset scripts/cross_asset_loop.py; fill_capture scripts/capture_venue_telemetry.py 3600s; kappa_collector scripts/measure_kraken_kappa.py daily (public Kraken tape); probe_weekly scripts/weekly_probe.py (preflight + validate-only; live round trip only if data/governance/probe_authorisation.json armed by a person). Nightly runner scripts/run_full_assurance.py not in LOOPS (scheduling UNVERIFIED; CLAUDE.md: elevated task 'AMOS Loop Manager' runs ensure).",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-053",
+   "fact": "Pipeline (V:06-reference/strategy-run-order.md, R:amos_testing_loop_v3.yaml): 0 Specify — Strategy Intake Feasibility Checklist §E (trigger, exit, horizon, warm-up, sizing, benchmark, candidate, sweep) written before data; candidate pre-registered as classic/cited parameterisation, never the grid's best. 1 Universe/prospecting — config/instrument_universe.yaml (hand file, senior) + data/prospecting/ machine files (instrument_universe_discovered.yaml, universe_u-YYYY-MM-DD.json); fail-closed screens (addendum 229); Sharia screening adaptive_apex/compliance/crypto_screening.py (Group A spot-route, Group B research-only). 2 Spawn — research/spawn.py, shape_family_map.py, creation_route.py (routes OPEN/SHUT/UNRULED), family_mechanism.py; strategies S-BG-<n>. 3 Data gate — research/data_gate.py, creation_gate.py, gate_authority.py, config/data_gate_checks.yaml (a check gates only with evidence, else records); parked cells data/loop_state/bg_parked.jsonl, open items bg_data_gap_state.json, tools/data_gaps.py. 4 Pilot (research/pilot_test.py) and screen (screening_stage.py, screen_core.py, edge_screen.py). 5 Judge (research/judge.py; 'five gates in fixed order, one score, one verdict'): g1 robustness_gate with eight doors sample_sufficiency (MinTRL), parameter_plateau, regime_lag, drawdown_envelope, cost_speed_limit, kc1_risk_gate, kc2_return_floor, kc3_fragility; KC1 net return per max drawdown ≥1.25× buy-and-hold (tie fails); KC2 net return ≥50% of comparator; KC3 remove the largest drawdown-avoidance episode and KC1 must still hold; KC4 multiple-comparisons haircut via Hansen's SPA (research/hansen_spa.py) and cross_rule_door.py; KC5 cross-asset majority (Phase 2; gating UNVERIFIED); g2 creation score = deflated Sharpe ratio (deflated_sharpe.py, creation_score.py) — the only scoring gate; g3 predicted OOS/IS retention recorded not gated (threshold unruled); g4 tail correlation to held book recorded; g5 historical fade annotation. Holdout discipline (holdout.py, holdout_reservation.py, holdout_discipline.py; addendum 642: first read is verdict of record, later reads can never grant a pass): as of 2026-10-08, 902 of 3,200 distinct cells judged more than once (up to 20 times); 15 of 23 final-pass rows from re-read cells. Station (addendum 843, 2026-10-20): judge judges ONE averaged position of merged ensemble (spec_ensemble.py, station_doors.py); station pass HELD at forward intake 'WAITS ON AVERAGED TRADING' (testing/forward_holds.py) because forward trades one grid point as 0/1 (CL-348 → R-F102-forward-averaged-trading.md, pre-registered only). 6 Registration — bg_passes.jsonl → data/tester/registry.jsonl; t0_frozen.jsonl freezes params/spec hash; trials write-ahead to data/trials/kc4_pool.jsonl; holdout batches holdout_reservations.jsonl.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-054",
+   "fact": "Tester ladder (adaptive_apex/testing/, amos_testing_loop_v3.yaml + overlay v4): T0 shadow/parity — signals match frozen spec bar for bar, 'earns nothing — parity is a correctness check, not a track record' (t0_parity.py, t0_parity.jsonl); T1 paper — pessimistic fills (cross spread, taker fees, partial fills vs visible depth; T-R1), first stage earning forward evidence at paper exchange rate 0.5 of live (T-R8) (t1_paper.py, t1_state.jsonl, telemetry.jsonl); T1 exit needs trade count within expectation, paper shortfall inside the cost dial and T-R3 precision target (30-observation floor); T2 live pilot at measurement size (smallest venue-permitted, modelled impact <10% of cost dial, T-R4), paper twin in parallel, shortfall = live − twin (t2_live_gate.py, promotion_judge.py, evidence_sizing.py, t2_status.json); real-money gate in front; spec (2026-08-28) says ladder runs 'to T1 only' until the Sharia authority is appointed (current status UNVERIFIED); T3 sized live not reached. Live path: run_live_loop.py, runtime/live_bot.py, live_lifecycle.py; order journal write-ahead runtime/order_event_log.py → data/live/order_events.jsonl; venue_errors.py; submit_resolution.py; account_sync.py; venue_guard.py (dead-man switch); account_lock.py (data/live/locks/live-kraken.lock); kill switch runtime/kill_switch.py, data/kill_switch.json {\"enabled\": true} (missing global file reads STOPPED; written false halts; CL-230/268); short fill live_lifecycle.on_entry_short (R-F28-1). Venues: Kraken (crypto), IBKR (equities, FX, metals; CASH account, GBP base). Cost: execution/cost_registry.py bitemporal — 'no default, no nearest match, no silent zero'; unregistered instrument raises CostScheduleAbsent; CLAUDE.md cost figures dated/superseded.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-055",
+   "fact": "Paper book (2026-10-22): 15 registry strategies = 14 creation passes + BH-ISUS-001 (buy-and-hold baseline on ISUS, reading UNVERIFIED); T2 status 10 HOLDING_AT_T1, 5 REFUSED — 'cost dial ABSENT: no cost schedule' for 009150.KO, DPLM.LSE, MCK.US, PSO.US, ABBN.SW (S-BG-10385, 12567, 14325, 15164, 8878); three holding rows 'cost at the DEPLOYED size UNMEASURED' (ISUS no cached daily series; S-BG-7900/7903 series REFUSED — one-day 10× move (unit seam) on 2025-05-02); IBKR venue book UNMEASURED — fill capture HOLE from epoch to 2026-10-13 (R-F72-3, CL-280); limits capital_gbp 10000, loss_limit 0.3, hard_stop_gbp 3000 (effective_from 2026-10-09).",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-056",
+   "fact": "Health estate: spec R:amos_health_checker_v10.yaml (v7–v9 superseded); build doc derived (tools/gen_health_build_md.py); nightly run_full_assurance.py → data/health/full_assurance_report.txt ('GRADED FROM:' line); eight domains graded in words (ruling H19): CORRECT, ALIVE, GROUNDED, PRODUCTIVE, ARCHITECTURE, DOUBLE_LOOP, HARMONY, CAPABILITY — 2026-10-22: CORRECT failing, ALIVE watch, GROUNDED failing, PRODUCTIVE watch, ARCHITECTURE watch, DOUBLE_LOOP watch, HARMONY fine, CAPABILITY watch; green shares reporting only (Harness 21.6%, Judge gates 1–5 50.0%, Feed verification 42.9%, Data gate 60.0%). harness_ledger.jsonl 30,595 rows; findings.jsonl 891; work_orders.jsonl; closure_chain.jsonl 816. Shadow vs alarm: questions SHADOW unless the DETECTOR GATE (health/detector_changes.py) adopts them with evidence; authority gate (health/authority_gate.py): RED acts only from a suite that earned it (H12) — 'effective RED 0; RED downgraded to AMBER 4'; freeze board (data/health/freeze_board.json, health/freeze_board.py) is the one reader the three loops call; empty board is the ruled state while no suite holds RED_TRIGGER. Faults CL-nn logged only via tools/log_fault.py; classes K01 GATE-CANNOT-REJECT, K02 CONSTANT-FIELD, K03 BUILT-NOT-CALLED, K04 STALE-INPUT, K05 TWO-OWNERS-DISAGREE, K06 RECORD-CANNOT-REPLAY, K07 WRITTEN-NEVER-READ, K08 OVERCOUNTED-SERIES, K09 RULED-NOT-BUILT, K10 TORN-RECORD, K11 TIME-NOT-THE-DATAS, K12 REPEAT-FAILURE-NO-MEMORY, K13 DAEMON-RUNS-OLD-CODE, K14 JOIN-KEY-ORPHAN, K15 CONSERVATION-GAP, K16 SLOT-NEVER-FILLED, K17 DESIGN-ITEM-ABSENT, K18 STAGES-IN-ONE-FUNCTION (K00 not plantable) in health/benchmark.py CLASSES; benchmark scripts/run_health_benchmark.py plants a fresh fault per class in a copy and runs the REAL nightly, grading MISSED/NOTICED/INDISCRIMINATE/SHADOW/CAUGHT; newest row ~2026-10-04 (head ece0ecc, seed 20261004; artifacts/health_benchmark/history.jsonl 25 rows); last two rows caught 0 of 1 and 1 of 2 → ~18 days stale. Alerts (adaptive_apex/alerts/): delivery only (P0/P1/P2, channel, repeat, ack, mute), Telegram only by ruling; outbox 518 rows; ASK tier lets Hussain query from phone (alerts/ask.py, read-only Claude run); ask_rung.json rung COMMANDS ('plant(s) GREEN in the window: dialogue.buried — tier stands down until a full clean window').",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-057",
+   "fact": "Release model (CL-244; addenda 717, 786–789, 835): loops run from frozen non-git export C:/dev/AdaptiveApex/releases/<id> with data/ and artifacts/ junctioned to the live tree; releases.json current = r20261017-556c49d adopted by Hussain 2026-10-19 ('R-CL244-10 go now, 2026-10-18'); releases/ also holds r20261017-3ced892, r20261020-0f2d6e1, r20261020-2cda514; commit 556c49d dated 2026-10-17 18:07; HEAD 9141f0d is 148 commits later (git rev-list --count, 2026-10-22); r20261020-0f2d6e1 built NOT adopted — suite gate FAIL on 9 environmental failures; MC-gate clause FAIL, 48 failures, 18 own-verdict REDs unresolved; decision queued for Hussain; rows carry a release field (t1_state rows 'r20261017-556c49d'); working tree dirty with concurrent sessions' work.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-058",
+   "fact": "Creation output: bg_progress.jsonl 372,895 rows — gate 138,058; no data 103,411; toll gate 84,637; infeasible window ex ante 15,555; vendor-blocked 15,121; judged 5,930; pilot 5,271; screen 4,178; seeded 539; holdout discipline 195; judged: FAILED 5,892, PASSED FINAL PASS 23, PASSED 14 (meaning UNVERIFIED), CANNOT_EVALUATE 1; screen: absent 4,178; pilot: killed 3,618; pilot: refused 1,653. bg_passes.jsonl 23 rows (2026-08-28 to 2026-10-02; newest S-BG-18767); funnel monitor (funnel_history.jsonl, health/creation_funnel.py): last pass 2026-10-02, 0 passes in 7 days, 27 judged, STARVING, failing doors kc3_fragility 26, sample_sufficiency 25, kc1_risk_gate 24; toll gate killed 1% of last 3,000 cells. bg_failures.jsonl 5,488 rows. Highest strategy id S-BG-20313; total spawned unknown (ids not dense). kc4_pool.jsonl 172,247 event rows (not distinct trials). bg_parked.jsonl 72,570 rows; addendum 695: 4,654 parked cells, 119 MORE_HISTORY cells on 35 instruments. Cell predictions: registered 20,890, resolved 20,832, open 58; skill vs pool — stage +0.376 (n=20,638), kc4 +0.193 (n=2,533), g1 −0.015 (n=2,533). 15 of 23 passes from re-read cells (as of 2026-10-08); whether forward fed only first-read passes UNVERIFIED.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-059",
+   "fact": "Registry/paper: 14 of 23 passes reached the tester; why 9 did not UNVERIFIED (check data/forward/processed.jsonl, intake code, forward_holds.py, settled_parks.jsonl); t0_parity.jsonl 410 rows; T1 pooled n toward 30 per strategy [4, 4, 2, 2, 1, 1, 0]; summing trades_this_step over t1_state.jsonl (13,538 rows, 15 strategies, 2026-09-01→2026-10-22) = 22 (closed trades vs fills UNVERIFIED), 0–2 per strategy; earlier: CLAUDE.md 2026-09-23 'six trades in twenty-two days'; ledger ~2026-10-05 '13 trades in total, across 10 days, ever; most recent 2026-10-02' and '21.4 trades a strategy-year against a 30-observation floor is about 1.4 years per verdict'; CLAUDE.md: 'the binding constraint is not cost at all — the paper book produced six trades in twenty-two days'. Evidence sizing 2026-10-22: 1 NO_EVIDENCE, 2 SIZED, 7 UNSIZED_BELOW_FLOOR; every bet ≤0.124× full Kelly (provisional). proxy_fidelity.jsonl 22 rows (shadow).",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-060",
+   "fact": "Live: M1 done — two GBP 10 BTC round trips (2026-09-03: buy 0.00016725 BTC at 59,789.4, sell 59,842.6, net round trip 151.2 bps vs model 160.0); weekly probe rows 2026-10-17 and 2026-10-20 UNARMED, VALIDATED_NOT_SUBMITTED; no non-probe live orders; data/live/order_events.jsonl does NOT exist (execution_delay.json as_of 2026-10-12: journal exists false, rows 0; both venues WAITS_ON_EXECUTION) → any live fill/delay/shortfall/refusal question is UNMEASURED; kill switch enabled true (not fired); live_state.json FLAT on BTC-USD saved ~2026-05; IBKR cash account GBP 4,987.67 (2026-10-20) — distinct from T2 per-venue limit GBP 10,000; AutoFX 'one small real US buy' queued (addendum 844), not done.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-061",
+   "fact": "Store schemas (2026-10-22): bg_progress (cell, outcome; newer rows t, run_id, seq, refusal, tier, family, data_as_of, strategy_id, batch_id — only 94,872 rows carry t); bg_passes (batch_id, strategy_id, family, instrument, run_on, g1_state, g1_doors{8}, kc1_ratio, kc1_benchmark_met, kc4_spa_p, kc4_pass, g2_creation_score, g3, judgement, final_pass, effective_trials, holdout_note, screening_note); bg_failures (+ g1_door_values, g1_retired_door_values, regime_lag_shadow, kc4_cross_rule(_note), g2_role, g3 IS/OOS/reason, interval); bg_predictions 42,029 rows; bg_parked 72,570; bg_proposals 95 and bg_regime_proposals 6; registry 15 (2026-10-03 write); t0_frozen 15; t0_parity 410; t1_state 13,538 (strategy_id, held, hold_px, equity, last_date, pending, trades_this_step, bars_this_step, bar_equity, release); telemetry 27,241 (19 MB; running_score, cusum_state, dials_vs_f28, capacity_signal, counterparty_act, learning); t2_status per strategy (budget, cost, deployment, n_fills, sesoi, state, why) + framework; strategy_metrics.json 2026-10-17; proxy_fidelity 22; data/forward/lessons.jsonl 1,225 and lesson_resolutions.jsonl 633; fill_capture_runs.jsonl 334; data/backtests/<sid>/post_test.jsonl in 136 folders (append-only, read last row); order_events.jsonl ABSENT; harness_ledger 30,595; findings 891; closure_chain 816; funnel_history one row/day; milestone_scores 14; alerts outbox 518; data/runs/runs.jsonl 6; data/prospecting/* incl. fabric_ledger.jsonl 80,905 rows; regime_loop_calls.jsonl 173,022 (declared_regime, information_set, labeller_version, as_of_bar, release); also data/conviction_register.json, research/R-*.md, artifacts/mc_*/. Question → store map: milestone distance → milestone_scores last row; funnel starvation → funnel_history, bg_failures doors, bg_passes; learning from predictions → CELL PREDICTIONS, LOOP LEARNING STAGES (data/health/loop_stages.json); paper n → t2_status n_fills, t1_state, t1_n_toward_30_floor; cost known → t2_status cost block, cost_registry, COST DRIFT/FIDELITY; next K-fault catch → benchmark history, DETECTOR GATE, PROTOCOL LENS; frozen → freeze_board.json; waits on Hussain → tools/register.py --owner Hussain, rulings_tickets.py, R-ASSISTANT-PRESENTATION-LIST.md; running code → releases.json and rows' release fields.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-062",
+   "fact": "'Tier' ambiguity in the audit body (superseded by Hussain's 2026-10-22 confirmation in the header — cluster tiers): register Tier column (V:05-build/open-items.md Seq table, 257 rows, 199 DONE, 58 live; Tier 1 85/14 live, Tier 2 119/29, Tier 3 53/15; live owners engineering 46, Hussain 7, research 2, external 1, other 2); fault-fold station definition 1 = money path/constraint, 2 = frees a register row or undetectable by health, 3 = else (V:05-build/fault-build-order.md line 44); Hussain ruling 2026-10-06 'yes so we do tier 1 and 2 first then tier 3s' (fold_clusters.py lines 1391–1392, BUILD_ORDERS.md line 18; TIER_GATE = {3: (1, 2)}); reconciliation note: companion doc read Hussain 2026-09-24 Tier 1 = multipliers, Tier 2 = on current milestone path (14/30/15 rows). Auditor found nothing saying tier 1/2 fixes are expected to move the milestone; the register says the binding constraint is paper-trade volume, which no engineering tier row directly changes. 'Two mitigation approaches' not found in ledger through addendum 845 (only possible candidates F12 station, addendum 843, and F102 averaged-position forward, pre-registered 2026-10-22, nothing built).",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-063",
+   "fact": "Live register rows touching the milestone: evidence volume/sizing — Z01 M14-EVID ('not one strategy has the observations', blocked on observations not code), Z02 M14-E24 (E2-4 fails; 'more fills — NOT live trading'), Y03 M14-E23 (E2-3 fails on one 80bp spread across time buckets), G10 CP-PAPER-SIG (paper step size-blind, after Z01), Z3 M14-BREADTH-RESTATED; creation judge integrity — L53 CR-DATA-GATE, L01 CR-PILOT-TRADE-UNIT, L02 CR-PIT-REPLAY, L03 CR-BOUNDARY-OWNER, L04 CR-BARCLOSE-OWNER, L09 CR-SCREEN-CORE, L22 CR-HUNT-BY-SHAPE, L28 CR-SELECTION-SHADOW ('Four overfitting validators are built, tested and reached by nothing on the judge's path'), L32 CR-HOLDOUT-DISCIPLINE; health — I59 HC-ZERO-TOLERANCE-RAIS ('The estate raised 76 REDs and froze nothing; 4 of 8 checkers can never earn the authority to freeze'), I60/I61, I50 HC-GATE-CALIBRATION (blocked on rulings), I30 HC-PERSIST-ASK, I57, I32, I52; cost/data — G24 CP-PROBE, G23 CP-RELOOK, G35, G36 HC-DQ-SLO-WIRE, G38 CP-PREVIEW-PENCE, G39 CP-PRICEABLE-SPAN, G40 CP-UNIVERSE-TWO-SOURCE, D9 HC-DQ-BTC-NOV2025 (BTC archive missing all of November 2025), D10, L58 CR-DATA-ACTS, X17 CP-KRAKEN-TIER (Hussain to park USD 20,000 as plain fiat); live plumbing — H2 CP-VENUE-IDENTITY, L19, L23; governance — X01 GOV-Q6 (ETH screening, Sharia authority), X08 GOV-Q5, X09 GOV-G3, X10 GOV-G4, X11 GOV-G5, X12 GOV-Q2 ('Four scenarios cannot score because Apex places no orders; one needs a real fill'), X14 GOV-Q7. Many 'OPEN — ~~BUILT~~' with leftovers (unverified against code).",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-064",
+   "fact": "Cannot currently measure: measures 1/5/6; live fills/delay/shortfall/refusals (journal absent); IBKR venue book (fill-capture hole, CL-280); cost at deployed size for ISUS, two unit-seam series, five unscheduled instruments; US spreads (no US real-time entitlement, CL-286, Hussain's decision — delayed quotes and bounds, F81/F82); G6-2 net Sharpe lower bound — BH-ISUS-001 T2 budget 'measured 0.000592 (lower 95% bound −0.001674)' on n=30, no G6-2 pre-registration found; MinTRL attribution (research/sufficiency_attribution.py NEVER/SHORT/SUFFICIENT; output location unknown); checker benchmark ~18 days stale; PROTOCOL LENS: PRESENT 0, FAILING 6 (P2.1, P3.1, P4.2, P4.3, P5.1, P6.1 tied to AMBER plants HC.plants.power, HC.plants.leak, HC.plants.doors, cost.drift), UNEXERCISED 14, ABSENT 0, RULED-ABSENT 3, NOT-GRADEABLE 2; COMPONENT IMPLEMENTATION (F17) 8 of 50 spec components have no module; 10 ABSENT requirements: prospecting.node.family_conditional_presence_screen, resource_governor, rulings P-R12, P-R2, P-R21, P-R31, P-R32, testing.node.deployment_scheduler, T-R10, T-R17 (conflicts with 'Deployment scheduler 100.0%' green share — unreconciled).",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-065",
+   "fact": "Health report 2026-10-22: CORRECT and GROUNDED failing; 44 mechanical findings; 150 open work orders (DIAGNOSED 148, REMEDIATION_DETERMINED 2; 84 awaiting root cause via governance_G, 39 via owner_page_R, 17 via owner_page_D, 8 via claude_code_C); discovery ratio 0.678 (185 self-detected vs 88 externally discovered — 'a human found the external ones first'); cost drift ibkr/EURUSD.FOREX spread 0.089 vs 1.4 DRIFT, ibkr/SGLN.LSE ABSENT; data have-vs-need of 4,991 (instrument, interval) rows: SATISFIED 3,783, SHORT 240, INTERVAL_UNREADABLE 960, HAVE_UNREADABLE 8; adaptive proposals raised 1, last sweep failing door kc3_fragility on 23 of 23 judged.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-066",
+   "fact": "Waiting on Hussain (R-ASSISTANT-PRESENTATION-LIST.md as of 2026-10-21; ledger is record): release adoption and R-CL244-12; provisionals R-F12-B1, B3, B4, R-F12-1..3 (station; what gates while forward can't trade an average position); R-F74-5, R-F74-4b; CL-351; standing backlog R-F18-1/2, R-F23-1, R-F28-1, R-F46-1/2, R-F50-1..3, R-F53-1..3, R-F56-1, R-F02-1..6, R-F57-2..4, R-F68-1, CL-76 (a)–(e); 2026-10-15 triage L41/R-F57-1 (score ISUS on ISUS.LSE, HALT class 7), ADD-678 (R-CL-16 time leg), ADD-709 (G10 ahead of Z01); IBKR AutoFX test (addendum 844). CLAUDE.md rule: a researched, break-tested provisional 'stands as built and the row is DONE' (IN FORCE, AWAITING PRESENTATION, never RATIFIED) until accepted; treat R-F53-3 as provisional.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-067",
+   "fact": "Doc-vs-code conflicts: CLAUDE.md 3-row cost table vs cost_registry.py (use code); spec 'ladder runs to T1 only until authority appointed' vs t2_status computing T2 budgets/venue book/loss limits (real-money gate and ledger decide; unverified); 'Deployment scheduler 100%' vs ABSENT testing.node.deployment_scheduler; funnel STARVING consistent with last pass 2026-10-02; release lag (HEAD ≠ running).",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-068",
+   "fact": "Glossary-level definitions: Station = averaged-position ensemble judged since addendum 843; parked cell/data gap; scorecard = tester registry; paper twin; cost dial / F28 dials = declared cost budget per trade; T-R3 = precision rule with 30-observation floor; g3 horizon = 63 periods; PRL = prediction/record/log (s25 prediction before run); D7 adaptation proposals scored and never applied (A4 gate); shadow = recorded but read by no decision path; work-order fix classes C/D/G/I/R (I = input only Hussain can give; D/R operator page acts; C/G Claude Code); release = frozen non-git export (CL-244); probe = GBP 10 round trip; amos-assistant = Hussain's single assistant session presenting provisionals; F12 ENSEMBLE-STATION = register row L80 CR-ENSEMBLE-STATION; toll gate = cheap early cost screen (62%+ of bg_progress cells end at toll gate or gate).",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-069",
+   "fact": "Audit's own unverified list: 'two mitigation approaches' (not found); exact meaning of 'tier 1 and tier 2 fixes' (three senses — later confirmed by Hussain as cluster tiers); total strategies spawned; why 9 of 23 passes aren't in the tester registry; whether T2 may place orders; unit of trades_this_step; MinTRL attribution output location; nightly scheduling; whether KC5 gates. Reconciliation: 23 pass rows = 17 distinct current-format passes + 6 legacy duplicates without interval field (e.g. AMD.US rows 2026-08-28..31).",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-070",
+   "fact": "Mission Command rationale: multiple historically appended sections describe themselves as 'controlling' and the 78 reference tests remained NOT_RUN — Mission Command (v9.23.1) resolves decision-priority ambiguity only; status DOCUMENT_AMENDED / LIVE_NOT_ATTESTED / 78_TESTS_NOT_RUN. v9.23.2 build: v9.23.1 tail byte-exact in Markdown; Word paragraphs and 26 original tables intact; IC-01–IC-14 + 24 cards inserted; zero IC tests run live. Package lineage (v9.23.3 SHA256SUMS): canonical masters v9.23.1/v9.23.2/v9.23; Controlling_Section_0D; 78_TEST_RUNTIME_BINDING_REGISTER.json; ADOPTION_DECISION_LEDGER_TEMPLATE; FIRST_24H_MISSION_RECEIPT_TEMPLATE; IC_FIRST_RUN_BINDINGS_TEMPLATE; INDEPENDENT_24_TEST_CARDS (.md/.json); CT_30_Test_Cards (.md/.json); CT_TO_IC_REUSE_CROSSWALK.json; amos_v9233_contribution_checker.py; CT intervention/adoption/B0 templates; INTEGRATION_AND_REALITY_STATUS.json; baselines (AMOS_2026_10_22_Immutable_Reference_Baseline.json sha f704822782cb…, AMOS_Future_Snapshot_Template_v920.json, v9.22 Credit Budget Passport / Question Envelope / Current B0 Attestation templates); tools (verify_final_bundle.py, amos_v922_mission_reality_checker.py, amos_v923_lens_opportunity_gate.py, amos_mission_assurance_gate.py, amos_v923_unified_test_router.py, amos_v919_mission_claim_gate.py, amos_independent_qualification.py, amos_v921_commissioning.py, amos_v920_snapshot_reality.py); tests/oracles (Combined_78 matrix, normalised copy, structural validation, legacy planner compatibility receipt, First_Binding_Action_Plan, amos_t01_reference_oracle.py, amos_t01_expected_events.json, INDEPENDENT_COMPARISON_EXAMPLE); audits incl. CONTEXT-systems-testing-engineer.md sha 25c268b2…, V9232_INTEGRATION_READINESS_AUDIT, MEGS_001_v9_23_Readiness_And_Preservation_Audit, Word_Render_Layout_Review. Many of these JSON artefacts are referenced but must be checked for presence in the Part-3 archive (struct-section pass).",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-071",
+   "fact": "v9.21 provenance: newly added specs (not AMOS facts) — one-sovereign-three-actor integration and duplicate-question test; twelve virtual lenses; 32 structured bounded test cards with null adapters; candidate asset/timeframe/strategy/regime/prediction/conviction and paper-mode risk qualification; three benchmark anchors H/B0/N-C; read-only inventory and unsupported-claim checker. Not proven: adopted Windows process/hash/release and coherent mandate; executable T0/T1 adapter; any end-to-end AMOS paper transaction or economic edge; latest instruments, screening approvals, price/depth, fees, live permissions, capital or Sharia rulings; prospective paper; accepted Stage-1 measurements; Stage-2/3 criteria; calibrated ETA; account-level billed cost; autonomous repair/deployment, transfer learning or frontier superiority. A 32-test plan with 32 NOT_RUN states is a to-do, not evidence.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-072",
+   "fact": "v9.14 package: Final Master (.docx/.md/.txt), Final_Mission_Assurance_Coverage_and_Gaps.json, amos_mission_assurance_gate.py (offline; must report missing evidence on the empty dossier template), amos_mission_assurance_dossier_template.json, Initial_Operational_Gap_Report.json (blank template example only), amos_t01_reference_oracle.py and amos_t01_expected_events.json; adoption order nine steps incl. Actuation Readiness Matrix, seven Stage-1 Criterion Cards, F01–F40 fault injection (esp. F18–F21 for tool, rollback, approval failure paths). User-supplied long-horizon references (AI21, NHIMG, JumpCloud, Voxel51 glossaries) are conceptual pointers, not benchmarks or certificates.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  },
+  {
+   "id": "EF3-073",
+   "fact": "START_HERE_v9234 ten-step order restates: TF01–TF24 DEFINED_NOT_RUN; universe ladder 1/2/3/5/10/20/50/100/300 as marginal-value experiments only; research-only instruments and simulated profits never become Sharia/legal/live authorisation; non-leveraged ≠ risk-free; mandatory gates before relevant action, not all tests serially.",
+   "status": "HISTORICAL 2026-10-22 — not a live reading"
+  }
+ ]
+}

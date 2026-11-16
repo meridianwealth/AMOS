@@ -32,7 +32,10 @@
    },
    "answer_depends_on": "market time / sample",
    "lens": "I01 Apex↔Trading interface: who decides, handoffs",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": "Part 2 (AMOS-1.2 chat, EXEC-019) adds timing and depth: continuous counterfactual simplification from now (not only after the milestone) and a minimum active configuration proven necessary and sufficient.",
+   "part2_variant_example": "Q13 | Does any extra model/data/agent call change a consequential decision after all cost?",
+   "part2_variants_merged": 16
   },
   {
    "id": "CQ-O03",
@@ -48,7 +51,10 @@
    },
    "answer_depends_on": "owner decision",
    "lens": "T01 Edge hypothesis / economic mechanism",
-   "related_lf": "LF02"
+   "related_lf": "LF02",
+   "part2_extension": null,
+   "part2_variant_example": "What is the shortest qualified response?",
+   "part2_variants_merged": 2
   },
   {
    "id": "CQ-O04",

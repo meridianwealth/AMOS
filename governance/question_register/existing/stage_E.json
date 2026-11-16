@@ -32,7 +32,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "T03 Universe & instrument selection",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Q6 Exact Sharia/legal/research/paper/funded scopes for each intended asset?",
+   "part2_variants_merged": 2
   },
   {
    "id": "CQ-E03",
@@ -64,7 +67,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "T03 Universe & instrument selection",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Current qualified strategies, opportunities and normal no-trade denominators",
+   "part2_variants_merged": 1
   },
   {
    "id": "CQ-E05",

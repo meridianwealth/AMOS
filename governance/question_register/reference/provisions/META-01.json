@@ -1,0 +1,229 @@
+{
+ "element": "META-01",
+ "count": 24,
+ "items": [
+  {
+   "id": "PV-1117",
+   "part": 1,
+   "concept": "Organism scope",
+   "type": "Rule",
+   "element": "META-01",
+   "statement": "Cross-domain inheritance without activation: online-first commercial portfolios, customer-to-cash Commercial Operating Body, per-Body Sharia/legal governance, opportunity/consequence graphs, Learning & Capability Intelligence Engine (LCIE) under dormant MetaBrain, offline learning delivery, certification safeguards, compute/capital allocation — design existence ≠ permission to activate or displace Apex's critical path; public/open exposure closed by default until ratified; North Star fixed unless governed change.",
+   "latest_version": "V3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1312",
+   "part": 1,
+   "concept": "Organism scope",
+   "type": "Definition",
+   "element": "META-01",
+   "statement": "R4 covered architecture: protected constitutional/mission governance; AMOS System Brain; Apex Trading Brain; one MetaBrain for cross-system orchestration/conflict; independent Judge; Foundry; governed Front End; qualified future Bodies. Immediate economic route: credible net-executable edge and reconciled paper mechanics before claiming autonomy, then separately qualify a small live tranche (USD 10,000 proposed) and scale conditionally (USD 500,000 target) — neither a balance nor a permission.",
+   "latest_version": "R4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1506",
+   "part": 1,
+   "concept": "Organism scope",
+   "type": "Principle",
+   "element": "META-01",
+   "statement": "AMOS as an Adaptive Mission Intelligence Organism: increase justified probability of the North Star and Mission via independently qualified milestones and measurable outcomes — not complexity, trade count, agent count or eloquence. Doctrine: overlapping work, sequential earned qualification; full eligible arsenal, minimum sufficient active configuration. A better decision ≠ proven economic contribution; a profitable outcome ≠ competence; a brilliant explanation ≠ truth; a qualified capability ≠ authority.",
+   "latest_version": "R3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1510",
+   "part": 1,
+   "concept": "Organism topology",
+   "type": "Definition",
+   "element": "META-01",
+   "statement": "Primary control/evidence path: Mission/Policy → MetaBrain prioritisation → Apex local decision → protected eligibility/kernel → execution or NO_ACTION → external outcome → independent reconciliation → canonical state → attribution/learning → MetaBrain/Front End presentation; crossovers not double control. Every boundary specifies trust direction, state owner, schema, freshness, provenance, rights, latency, idempotency, authority, containment, observability, backup and removal criteria.",
+   "latest_version": "R3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2004",
+   "part": 2,
+   "concept": "Three-Brain boundary",
+   "type": "Rule",
+   "element": "META-01",
+   "statement": "Three Brains only: Apex local Trading Brain, AMOS local System Brain and one selectively invoked overarching MetaBrain; no fourth Brain, executive or truth store. MetaBrain acts only when a cross-owner interaction changes a material decision (multiple Bodies, costly strategic data rights, source conflicts). No model panel, Judge or human on routine qualified no-trade/order decisions; decline escalation when the answer is already qualified, has no external side effect, is time-critical with sufficient local policy, or coordination costs more than its information value. Keep the Judge off routine hot paths. Compare selective MetaBrain against no MetaBrain and the simplest A-only path.",
+   "relation": "Extends PV-204 (adds MetaBrain invocation/decline rules)",
+   "nearest": "PV-204 (0.43), PV-1603 (0.37)",
+   "latest_version": "EXEC-019",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-3187",
+   "part": 3,
+   "concept": "Fold into the same standard; no second scoreboard",
+   "element": "META-01",
+   "statement": "Fold Addendum D into MEGS-001 and existing owners; no second scoreboard or new governance council; check capability inventory and release wiring before coding; build only the smallest missing contract/caller/consumer/receipt via existing gates; coverage maps, checkpoints and forecasts count only when invoked and outcome-verified in the deployed release. Final rule: VERIFY NOW → FREEZE +10m/+1h → LOCATE SOURCE → FALSIFY → ACT/ESCALATE → COMPARE AT DEADLINE → EXPLAIN VARIANCE → REPLAN TEN AHEAD → VERIFY EFFECT → RETAIN LEARNING. Never infer success from silence: prove whether nothing should have happened.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-310"
+  },
+  {
+   "id": "PV-3188",
+   "part": 3,
+   "concept": "Current-State Sufficiency Verdict (CSSV)",
+   "element": "META-01",
+   "statement": "At first activation and after material release, mission change, stagnation, missed checkpoint or human-first discovery: verdict SUFFICIENT_AND_QUALIFIED / SUFFICIENT_BUT_UNPROVEN / INSUFFICIENT / CONTESTED / UNDETERMINABLE, against the ratified milestone and adopted live release. Six answers: destination (observable exit conditions, negative clauses, comparators, reserved decisions, ambiguities); minimum sufficient route (least complex capabilities/data/APIs/venues/instruments/strategies/regime/conviction/costs/horizons/controls/humans/resources); present truth (specified → implemented → deployed → invoked → connected → functioning → consumed → qualified → mission-effective, witness each transition); surplus or wrong choices (components/rules/gates/tests/jobs/governance steps not justifying overhead; absent capabilities); constraints per unsatisfied criterion (confirmed blocker, joint cut, near-critical, missing evidence, unclear ruling, no-edge, observation time, diagnostic uncertainty); decision (act now, evidence to obtain, reserved decision to request, earliest timeline under incumbent/simplest/strongest routes). Not complete because fields are populated — an independent reviewer reproduces decisive witnesses; inability to form a CSSV is itself an observability failure.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-605"
+  },
+  {
+   "id": "PV-3198",
+   "part": 3,
+   "concept": "Three explicit distinctions: DESIGN_COMPLETE, RUNTIME_QUALIFIED, MILESTONE_EFFECTIVE",
+   "element": "META-01",
+   "statement": "Integrate CSSV, historical recovery, governance challenge and operator verdict through existing Mission Orchestrator, Milestone Intelligence, MetaBrain, Capability Registry, Evidence Spine, Judge, Health MRI, Learning Flywheel, Run Room, governance ledger and release control; no second milestone authority, shadow truth store, unrestricted repair agent or self-approved Judge. Keep DESIGN_COMPLETE (spec coherent), RUNTIME_QUALIFIED (adopted release fires the right chain), MILESTONE_EFFECTIVE (qualifying evidence improves or a non-compressible constraint is proven) distinct; Stage-1 exit declaration stays reserved to the operator under the goal contract. Accepted output where conclusive diagnosis isn't possible: explicit bounded uncertainty with the next falsifiable test and deadline.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1010"
+  },
+  {
+   "id": "PV-3203",
+   "part": 3,
+   "concept": "Numbers are defaults, not ceilings or quotas (G1)",
+   "element": "META-01",
+   "statement": "The 12 investigations, 25 families, 75 questions, next-ten, 10m/1h/4h/24h/72h checkpoints and 72-hour recovery are initial defaults/prompts/horizons — not ceilings, quotas, pass criteria or reasons to keep searching; AMOS may expand, contract, merge, reorder, retire or regenerate them on expected mission benefit within protected constraints; never create questions to satisfy a count. The seven Stage-1 outcomes are different: mandatory ratified exit contract, not dynamically waivable. Preserve prospective records; never mask a missed target by relabelling or clock reset.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-506"
+  },
+  {
+   "id": "PV-3213",
+   "part": 3,
+   "concept": "Three outcome states DESIGN_ADOPTED / OPERATIONALLY_QUALIFIED / MILESTONE_EXITED",
+   "element": "META-01",
+   "statement": "Never confused (cf. DESIGN_COMPLETE/RUNTIME_QUALIFIED/MILESTONE_EFFECTIVE in E12). If not converging, determine whether the deficiency is diagnosis, path, implementation, evidence, market opportunity, authority or unavoidable maturity clock. Counts of questions/families/actions/agents/experiments/hours may change; hard constraints, evidence standards and milestone truth may not be silently compromised. Report must cause actual routing and decision consumption (not another shadow file/chat); missing authority to halt orders doesn't excuse failing to report stagnation.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2003"
+  },
+  {
+   "id": "PV-3235",
+   "part": 3,
+   "concept": "Frontier edge as a measured expiring lease",
+   "element": "META-01",
+   "statement": "FRONTIER_QUALIFIED(scope, release, date, comparator, context) requires: exact behaviour and prohibited actions; full identity; qualified measurement oracle; comparator set (incumbent, simple, strongest feasible, best hybrid); frozen prospective and withheld adversarial tasks incl. no-edge and protected stops; demonstrated action-choice improvement and repeated witnessed causal repair; measured M/E/F or other milestone lift incl. cost/latency/risk/common-mode; ablation showing marginal benefit of complexity; no hard-floor regression; replication and calibrated uncertainty; monitoring, limitation envelope, expiry, requalification/revocation; separate human authority state — else CLAIM_UNQUALIFIED. If a simpler method wins, the edge is choosing it correctly and cheaply; if both incumbent and hybrid fail, test a fundamentally different route on limited budget.",
+   "relation": "EXTENDS",
+   "nearest": "PV-907"
+  },
+  {
+   "id": "PV-3294",
+   "part": 3,
+   "concept": "Acceptance tiers and prohibition on future empty fold-ins",
+   "element": "META-01",
+   "statement": "Tiers: document acceptance (every claim has procedure, oracle, owner, negative case, continuation — static checks certify coverage only); runtime acceptance (authentic receipts + 0M.15 battery); repeated solving acceptance (blinded historical and unseen cases, consumer correction, non-action, transfer); trading acceptance (real-data strategy and true prospective paper under Stage-1); milestone acceptance (seven criteria + sovereign exit); no lower grade narrated as higher. Do not create another super-intelligence heading to answer a repeated operational failure: first run the minimum test disproving one hypothesis, patch the cause or prove a new mechanism, witness the result, then admit a specific improved rule; keep one versioned master with fixtures and receipts; later enhancements are narrow change packets justified by observed shortfalls; claiming all future problems solved is itself a failed finding.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-704"
+  },
+  {
+   "id": "PV-3308",
+   "part": 3,
+   "concept": "COMMISSIONING_READY vs COMMISSIONED vs MISSION_QUALIFIED; minimal adoption path",
+   "element": "META-01",
+   "statement": "READY = procedure and bindings exist; COMMISSIONED = runtime completed the test (valid or negative); MISSION_QUALIFIED = downstream economic/milestone evidence meets ratified criterion; never interchangeable; offline checker never self-issues Judge verdicts or touches brokers. Minimal adoption: keep v9.21 as baseline, v9.22 as proposed control; test the incumbent with read-only B0, 32 prior cards and new adversarial cards; apply the smallest independently superior repair/adapter/routing change; run three-Brain data/sovereign tests; one known-signal T0/T1 test and one small economic comparison in parallel; credit attribution and valid readers; only then more lenses/models/strategies/topology changes when results show improvement; live trading authority remains NONE unless separately granted. One qualified improvement's evidence chain: historical source and B0 → hypothesis + challenger → preregistered falsifier/cost → isolated execution → deployed release/consumer → independent result/accounting → criterion or enabler delta → full credit → surviving constraints and honest ETA → unseen transfer → next action.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2026"
+  },
+  {
+   "id": "PV-3322",
+   "part": 3,
+   "concept": "Frontier designation and lifecycle placement; first-action order (v9.22)",
+   "element": "META-01",
+   "statement": "Each function KEPT, FIXED, ADAPTED, SHADOW-CHALLENGED, SIMPLIFIED, DEFERRED or RETIRED via existing owners; a 'frontier super-intelligent edge' claim needs version, date, consequence, task distribution, strongest comparator incl. best hybrid, oracle qualification, prospective repeats, calibration and misclassification costs, resource/risk constraints, ablation, monitoring, expiry, rollback; a complex organisation with poor credit economics and no paper evidence must not be called frontier, and a cheap 'basic' system with stronger qualified progress must win. First: attested T0 read-only estate and cross-brain authority/shared-question map; bind M proof T00/T01/T16; safe diagnostic trade or first missing interface. Concurrent: small economic tests; candidate-flow/holdout integrity; all seven Stage-1 paths; billed credit attribution and brakes; false-green/repeated-fix action-regret challenge; governance decision-space on paper vs live. Defer: rearchitecture, permanent specialist fleets, mass scanning, another large fold-in, capital expansion. Closing invariant: each action states changed and unchanged reality, causal evidence, milestone effect or enabler value, cost, risk, uncertainty, alternative foregone, next action; overclaiming and under-crediting are both errors; nothing is SOLVED_FOR_MISSION by ticket closure, FRONTIER by architecture, or PAPER_PROVEN by counters.",
+   "relation": "EXTENDS",
+   "nearest": "PV-030"
+  },
+  {
+   "id": "PV-3343",
+   "part": 3,
+   "concept": "Milestone as minimum, not ceiling; continuous exceedance",
+   "element": "META-01",
+   "statement": "Milestone completion is a minimum acceptance threshold: verify without changing the oracle, freeze qualifying evidence, continue a bounded parallel challenger portfolio (faster, better, broader, robust, transferable, capital-efficient) in shadow without contaminating evidence or expanding authority; continue only while marginal value exceeds full cost and risk, else hold/retire with reactivation trigger; no new features ≠ optimal. Progress vector: seven gate statuses, M, E, F, opportunity discovery and abstention quality, regime robustness, net return/risk, evidence throughput, time-to-proof, bottleneck reduction, credit and capital runway, repair effectiveness, data freshness/coverage, floor compliance, future-stage transfer — separately with negatives and uncertainty. After a true pass: seal evidence, separately budgeted challenger (may be simpler); positive exceedance P1–P4 and negative warning W1–W4 with verified trigger, replication, bounded amplification, rollback; ask what better opportunity, market, mechanism, architecture or allocation was overlooked; Stage-2/3 need actual ratified gates. Promotion: preregistered decision, baseline, incremental metric, floors, cost, lower bound, drift/expiry, rollback; unseen comparable cases; repeated backtests ≠ independent replicates; strongest alternative may be NO_ACTION.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2063"
+  },
+  {
+   "id": "PV-3351",
+   "part": 3,
+   "concept": "External mechanism transfer (NASA, F1, America's Cup, WRC, aviation/HRO, robotics, HPC)",
+   "element": "META-01",
+   "statement": "Borrow mechanisms, not prestige: NASA configuration control, independent hazard/failure investigation, HIL verification, contingency rehearsal, requirements-to-verification, versioned as-run configuration, discrepancy/corrective-action trace; F1 telemetry, bounded precomputed scenario library, live model-mismatch detection, pre-staged responses, concise pit-wall decisions, complete pit-stop handoff rehearsals with independent release authority; America's Cup sensor fusion and simulated-vs-actual calibration; WRC preflight reconnaissance, stage-specific hazards, rehearsed recovery; aviation/HRO checklists for irreversible actions, near-miss learning, bounded authority, deference to expertise; robotics digital twins/HIL/fault isolation; HPC scheduling and checkpoint/restart. For each: actual AMOS bottleneck, incumbent, candidate mechanism, cost, bounded shadow test, independent oracle, expected effect, falsifier, retirement; no permanent agent/committee per analogy; reject transfer that adds cost, latency or false confidence. (CT-08 cites public sources: NASA SE Handbook; NPR 8621.1; Mercedes F1 strategy/simulation pages; F1 pit-stop article; America's Cup innovation page; FIA rally safety; AHRQ high-reliability primer.)",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2058"
+  },
+  {
+   "id": "PV-3366",
+   "part": 3,
+   "concept": "Benchmark the command policy itself; omission list; one-page receipt; first-class capability",
+   "element": "META-01",
+   "statement": "Compare incumbent, simpler baseline, this command policy/hybrid, strong external mechanism and NO_ACTION on frozen context with held-out cases incl. incorrect mission answers, contradictory states, false-green, false-negative opportunities, false gate rejects, missed tails, counterfeit fills, contaminated selection, expensive unproductive reasoning; the amendment is rolled back if it slows validated progress, adds computation/approval delay, reduces detection, causes false improvements or protected regressions. Don't automatically: run all 78 tests before an isolated diagnostic paper fixture; activate 18 lenses at once; re-ingest the 300+ page master per agent; duplicate canonical truths across three Brains; build another sovereign component; optimise work-order count; mass-generate unpreregistered strategies; relax hard gates; reuse first-read holdouts; declare success from reference self-tests; treat missing technical capability as evidence of missing edge; the 78 tests are an inventory, not serial launch blockers. One-page receipt: milestone target, independent current state, distance and jointly binding conditions, probability/ETA grade, momentum (verified only), top intervention and prediction, result vs frozen prediction and no-action, credited effect class, credits/survival, next decisive test/owner/authority. First-class capability: in several distinct unseen consequential situations, choose the right experiment/repair, execute within scope, produce a real adopted effect, recognise errors, and improve accepted results or path feasibility after full cost. Final governing question: what did we change in the real adopted organism that makes the milestone more likely sooner at sustainable cost, and what observation would prove us wrong?",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2084"
+  },
+  {
+   "id": "PV-3376",
+   "part": 3,
+   "concept": "Hard anti-shortcut boundaries and separable commissioning claims (IC-12)",
+   "element": "META-01",
+   "statement": "Forbidden: Apex's untested asset choice as the only tested universe; Apex/MetaBrain self-judging; blind trust in a clean-room oracle; synthetic profits as real paper; paper routed to live broker; relaxing Sharia/legal/security/capital/evidence gates for trade count; repeated contaminated holdouts; invented costs/timestamps; production changes without permissions; promising a profitable strategy; declaring the hybrid superior from one M test; frontier/percentile claims without comparator set, repeated prospective evidence and expiry; silently replacing the mission with a proxy; running all 18 lenses or 78 tests continually; hiding unclosed findings; promoting local repairs to milestone improvement; denying real enabler credit. Claims: DOCUMENT_READY; B0_ATTESTED; M_CAPABLE; E_QUALIFIED; F_QUALIFIED; REPAIR_QUALIFIED (corrected consumer, negative regression, novel transfer); STAGE1_EXIT; FRONTIER_QUALIFIED (representative comparator superiority, persistent unseen results, full-cost benefit, dated scope, requalification) — none inferred from documentation, fixtures or missing tests. First-pass acceptance (eight items): hash-checked package; read-only estate/authority map or UNAVAILABLE; ≥1 qualified known-answer oracle; actual T01 or precise missing adapter; frozen independent economic hypothesis with data/cost/risk comparator; seven readers recorded; credits/runway or missing meter; three executable interventions with source, authority, judge, cost. Terminal standard: successful fold-in = verified adopted change; commission = witnessed capability; intervention = demonstrated movement on the milestone path; Stage-1 exit = ratified seven-condition decision; mission precedes the reputation of Apex, AMOS, MetaBrain, the hybrid or any document.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2006"
+  },
+  {
+   "id": "PV-3393",
+   "part": 3,
+   "concept": "MEGS-001 v1.0 Gold Standard: mandate, constitutional rule and decision hierarchy",
+   "element": "META-01",
+   "statement": "Mandate: shortest evidence-qualified authorised ETA to exit the ratified milestone, preserving constitutional, legal, Sharia, security, capital-survival, evidence-integrity and reserved-human-authority floors; design proposal, not ruling/implementation/certification. Constitutional rule: don't believe a claim because it is documented, coded, green, deployed, repeated or AI-asserted — trace to observable mechanism, invocation, authoritative inputs, discriminating test, verified result, consequential decision; equally don't add friction to demonstrate caution; seek the fastest qualified route, not the most checks. Governs method; canonical systems (goal contract, ARCH-06, ledger, cost registry, health findings, qualification evidence, risk limits, human decisions) keep their records/authority; no new sovereign Brain, duplicate fault register, parallel scorer or unofficial authority. Decision order: (1) hard boundaries; (2) ratified North Star/Mission/milestone; (3) versioned definitions and preregistered criteria; (4) PIT reality and independently checked evidence; (5) best permissible comparator and alternatives; (6) minimum sufficient qualified action; (7) post-action reconciliation and learning. Required outcomes: defended present reality, ranked causal blocker graph, route portfolio, calibrated P50/P80/P95 ETA with bounds (or bounds when calibration inadequate), executable permitted work, verified protected improvements, complete exit-evidence packet and authorised exit decision.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1013"
+  },
+  {
+   "id": "PV-3394",
+   "part": 3,
+   "concept": "Twelve non-negotiable principles (v1.0)",
+   "element": "META-01",
+   "statement": "(1) Exit, not activity; (2) challenge from first principles below hard boundaries, change only via evidence-backed versioned approval and rollback; (3) no false certainty — VERIFIED, DISPROVED, PROVISIONAL, CONTESTED, UNMEASURED, STALE, INACCESSIBLE, UNKNOWN with reason, scope, as-of, expiry; missing ≠ zero/pass/fail; (4) adversarial verification — two checks on the same source/bug aren't independent; third check for safety-critical/irreversible/contradictory/high-impact; (5) end-to-end truth specified → implemented → wired → invoked → executed → externally observed → reconciled → used → improved outcome; (6) no ritual governance — each check needs failure mode, detection, owner, trigger, escalation, benefit, cost; (7) calibrated courage — compare ACT, TEST, PREPARE, WATCH, WAIT, NO_ACTION incl. omission risk; waiting isn't automatically safer; (8) reality over architecture — simpler/external may win; dormant capabilities not prerequisites; (9) temporal fidelity — don't attribute HEAD behaviour to an older release; (10) useful questions only (falsifier, decision changed, cheapest discriminator, deduplicate); (11) learning must pay rent (versioned test, fixture, lesson, routing change, reduced proof time; monitor reuse); (12) bounded completeness — audit the whole coverage map, deepen by consequence/uncertainty/centrality/decision value; generate and retire questions as evidence changes.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1114"
+  },
+  {
+   "id": "PV-3405",
+   "part": 3,
+   "concept": "Standard adoption acceptance (eight steps), ten seeded counterexamples and adoption success criterion",
+   "element": "META-01",
+   "statement": "(1) Map and authorise owners (MetaBrain routing, evidence/qualification, Judge, hard-gate owners, reserved human authority); ratify version/applicability/change control; crosswalk ARCH-06 and ledger rather than replace. (2) Inventory and wire via tools/capability_inventory.py --check with call/consumer/release evidence, not name matching. (3) Ten seeded counterexamples: unmeasured metric declared passing; stale deployed release; disconnected gate green; false RED; repeated holdout promotion; silently missing fee/FX; absent API permission; duplicate pass rows; invalid pooled observations; unsupported human-authority claim. (4) Blind challenge of a known historical blocker by separate auditor and challenger from raw records. (5) Bounded shadow comparison: incumbent remediation queue vs MEGS selection on precommitted outcomes and floors. (6) Real closure needs deployed invocation, end-to-end outcome, learning reuse. (7) No authority to change orders, capital, live tests, Sharia rulings, exit. (8) Retire redundancy. Success: within an evaluation window uncover significant missed causes or remove proven low-value friction; better qualified progress per cost/time than incumbent; no higher false-pass or unacceptable risk; ≥1 reused improvement accelerating a later decision — else revise or retire the framework. Not an exit: architecture completion, simulations alone, more strategies, code coverage, full fault register, more paper events without qualifying sampling basis, favourable ETA. Standing challenge: what would a competent adversarial auditor show tomorrow that reverses today's answer; shortest safe test; faster route we'd have preferred; what was learned so the next milestone takes less proof time.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2028"
+  },
+  {
+   "id": "PV-3406",
+   "part": 3,
+   "concept": "MEGS v4 decision sheet: ten core non-negotiables",
+   "element": "META-01",
+   "statement": "Replace 'health checks + governance reviews + work-order completion ⇒ progress' with a verifiable convergence obligation integrated with MetaBrain/Mission Control, Mission/Anchor intelligence, MetaCartography, Edge Frontier Router, Judge, Evidence Spine, Organism Health MRI, Learning Intelligence Flywheel, Superagent Runtime, Body and release authorities; new components only after a documented gap. (1) Never substitute activity, gross passes, green health % or ETA for qualifying evidence; (2) missing measurement = UNMEASURED(reason), distinct from NOT_MET, CONTESTED, STALE, UNKNOWN, PROVEN; (3) never assume design, decomposition, gate, model, threshold, universe, asset, API, trader route, learning loop or standard is correct because it exists; (4) challenge every non-hard constraint, preserve hard floors; (5) backwards, forwards, sideways, counterfactual and temporal reasoning from any node over one reconciled model; (6) smallest sufficient intervention, fastest information-rich test, parallel independent work, legitimate horizons, opportunity cost of not acting; (7) deployed invocation, consumption, qualified effect, independent challenge, learning reuse before credit; (8) open-world event-driven discovery — taxonomy a seed, never a ceiling; a consequential human question initiates a Missed Intelligence Assessment; (9) NO_EDGE, NO_TRADE, WAIT_FOR_EVIDENCE, NO_ACTION, UNMEASURED, NO_VALID_ROUTE are truthful decisions; (10) human Stage-1 exit declaration reserved; no new authority. Adoption fails if it only adds questions, records, meetings or code — must beat a documented incumbent baseline.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1000"
+  },
+  {
+   "id": "PV-3420",
+   "part": 3,
+   "concept": "MEGS v4 one-sentence mandate and 'no finite checklist' rule",
+   "element": "META-01",
+   "statement": "Mandate: from independently verified present reality, the MetaBrain autonomously determines what is necessary and sufficient for the next ratified milestone, discovers and tests known and unknown constraints, finds the shortest authorised, evidence-qualified, risk- and cost-aware path, obtains necessary human decisions at the latest useful time or earlier, implements permitted remedies through existing owners, independently verifies deployed effects, and measurably improves its future discovery and action from every consequential human or machine correction. Named domains, the twenty strengthened areas, 26 blind fixtures and examples are starting coverage, never coded as a closed list; show where it cannot know or observe. 'Folded in', 'BUILT', 'DONE', 'HEALTHY', 'passed' and 'deployed' are different claims; success only when invoked in production-relevant workflows with consumed outputs and improved outcomes; no promise of finding every unknown or knowing the mathematically shortest ETA.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2046"
+  },
+  {
+   "id": "PV-3425",
+   "part": 3,
+   "concept": "v9.23 final handoff package: precedence, folder structure, first tests and negative claims",
+   "element": "META-01",
+   "statement": "State DOCUMENT_PACKAGE_VERIFIED / LIVE_ESTATE_NOT_ATTESTED / ADOPTION_NOT_YET_ESTABLISHED (29 Oct 2026). Defects found: the v9.23 archive omitted operational dependencies (B0, reference oracle, commissioning runner, credit/question envelopes, historical baseline, source audit) — consolidated here; v9.21 commissioning planner couldn't process the 16 added L tests (schema expected decision_to_change and adapter) → unmodified source matrix + normalised compatibility copy with tested adapter; never reclassify tests as passed because a compatibility checker accepts structure. Precedence: ratified external sources > v9.23 full master (0D governs lens/opportunity; equal-rank conflicts preserved and escalated) > handoff directive > original 78-test matrix (normalised copy can't change assertions/oracle/status) > 22-Oct audit H (B0 current; N/C comparators). Folders 00_START, 01_CANONICAL_MASTER, 02_ADOPTION_AND_RUNBOOK, 03_TESTS_AND_ORACLES (78 tests, normalised copy, binding plan, validator outputs, T01 fixture), 04_BASELINES_AND_TEMPLATES (H, B0 template, future snapshot, question and credit passports), 05_REFERENCE_TOOLS (offline checkers, schema router — not a live Judge), 06_SOURCE_AND_AUDITS. Safe offline checks: amos_v923_unified_test_router.py --self-test / plan; amos_v921_commissioning.py --self-test / inventory (file presence ≠ running-release attestation); amos_v922_mission_reality_checker.py --self-test; amos_v923_lens_opportunity_gate.py --selftest; amos_t01_reference_oracle.py selftest. First real tests: Q01–Q06 (release, three-Brain coherence, evidence reuse, T0/T1, independent accounting), Q21 (seven paths), Q24/Q28 (credit/survival), Q25 (paper authority), Q26 (next action); economic Q10–Q20 in parallel. Negative claims: checker PASS ≠ adopted AMOS passed; tickets ≠ Stage-1 progress; fixture/backtest ≠ prospective paper; October readings not current; no automatic human approval for already-authorised isolated noncapital work; no capital/Sharia/constitutional authority; no extra lens without marginal value; don't disable independent assurance to save credits. Conclusion READY_FOR_CONTROLLED_FOLD_IN, not DEPLOYED/TRADING_QUALIFIED/STAGE1_MET/FRONTIER_QUALIFIED.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2001"
+  }
+ ]
+}

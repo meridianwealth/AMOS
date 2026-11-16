@@ -57,6 +57,26 @@
   },
   {
    "id": "LF09.09",
+   "role": "Probe (open)",
+   "text": "How large is the drop from in-sample to walk-forward to paper for each strategy?"
+  },
+  {
+   "id": "LF09.10",
+   "role": "Probe (open)",
+   "text": "Are walk-forward windows chosen before seeing results?"
+  },
+  {
+   "id": "LF09.11",
+   "role": "Probe (open)",
+   "text": "Is any walk-forward or out-of-sample window reused after results were seen?"
+  },
+  {
+   "id": "LF09.12",
+   "role": "Probe (open)",
+   "text": "For each strategy, what share of the backtest edge survives into T0 and T1 paper?"
+  },
+  {
+   "id": "LF09.13",
    "role": "Double-down (converge)",
    "text": "Re-price a sample of paper fills against recorded bid/ask, spreads and realistic latency; measure the slippage gap per instrument and session."
   }

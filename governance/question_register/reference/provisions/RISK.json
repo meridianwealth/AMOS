@@ -1,0 +1,16 @@
+{
+ "element": "RISK",
+ "count": 1,
+ "items": [
+  {
+   "id": "PV-1412",
+   "part": 1,
+   "concept": "Behavioural risk",
+   "type": "Definition",
+   "element": "RISK",
+   "statement": "Trader-psychology risks as observable behaviour: post-loss chasing, post-win risk increase, overconfidence/calibration drift, FOMO, overtrading, premature exit, sunk-cost research, cherry-picking, crowd narrative, false conviction, unnecessary abstention, automation bias, alert fatigue — test with forward evidence and policy held fixed.",
+   "latest_version": "R4",
+   "build_if_adopted": "None (reference/decision rule)"
+  }
+ ]
+}

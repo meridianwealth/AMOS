@@ -1,0 +1,24 @@
+{
+ "element": "EXEC-04",
+ "count": 2,
+ "items": [
+  {
+   "id": "PV-3030",
+   "part": 3,
+   "concept": "Event conservation & paper accounting (T02/T03)",
+   "element": "EXEC-04",
+   "statement": "T02: one causal_trace_id through data version → regime/feature → intent → raw signal → conviction → eligibility/soft gates → authorisation → order intent → router → paper order/fill/no-fill → position → exit → reconciler → PRL → milestone consumer; legacy gaps joined by timestamp/spec-hash/sequence with explicit ambiguity; ORPHAN_EVENT (no consumer receipt) and UNOBSERVED_BOUNDARY (silent despite trigger). T03: report raw events, signals, order intents, orders, simulated fills, closed positions, independent qualifying observations and matured observations as separate counts; never call one count another.",
+   "relation": "EXTENDS",
+   "nearest": "PV-513"
+  },
+  {
+   "id": "PV-3158",
+   "part": 3,
+   "concept": "Event waterfall per asset×venue×regime×timeframe×family",
+   "element": "EXEC-04",
+   "statement": "Reconcile with consistent IDs: eligible opportunities → as-of data gate → hypothesis candidates → pilot/screen → first-holdout Judge verdict → frozen registered strategy → T0 parity → T1 paper signals → eligible paper order intents → pessimistic fills → independent closed observations → matured g3/Stage-1 evidence → accepted proof; at each transition distinct eligible, passed, refused, dropped, stale, N/A, missing, elapsed time and reason, segmented by release, family, instrument, regime, venue, cost data. Branches: low signal rate → universe/asset/regime/search/calibration/soft gates; many signals few fills → frozen-spec vs forward semantics (averaged ensemble vs single grid), routing, sizing, depth, spread, fees, FX, schedules; fills but few observations → closure definition, independence, grouping, joins, maturity, scorer consumers; intrinsically slow → prospective breadth or alternate authorised design, never manufactured independence; no net edge → NO_EDGE and reformulate search.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1011"
+  }
+ ]
+}

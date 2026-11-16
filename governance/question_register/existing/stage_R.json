@@ -16,7 +16,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "T09 Costs, fees, FX, financing/swap",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Does complexity improve after-cost decisions?",
+   "part2_variants_merged": 6
   },
   {
    "id": "CQ-R02",
@@ -32,7 +35,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "—",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Q18 Which pending future frontier options have a genuine value/date trigger?",
+   "part2_variants_merged": 1
   },
   {
    "id": "CQ-R03",

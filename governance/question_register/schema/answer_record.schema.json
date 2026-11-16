@@ -273,6 +273,36 @@
     "null"
    ],
    "description": "What differs between adopted release and working copy for this question"
+  },
+  "question_text": {
+   "type": "string",
+   "minLength": 15,
+   "description": "Required for NEW- questions: the question as asked"
+  },
+  "parent_question_id": {
+   "type": "string",
+   "description": "Question whose answer exposed the gap"
+  },
+  "lens": {
+   "type": "string",
+   "description": "Lens from index.json lens_coverage"
+  },
+  "proposed_family": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Family the NEW question should join (LF/stage) or NEW_FAMILY"
+  },
+  "gap_not_covered_because": {
+   "type": "string",
+   "minLength": 15,
+   "description": "Why no existing question covers this (what was searched)"
+  },
+  "depth": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 3
   }
  },
  "allOf": [
@@ -340,6 +370,27 @@
       "const": "BOTH"
      }
     }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "question_id": {
+      "pattern": "^NEW-"
+     }
+    },
+    "required": [
+     "question_id"
+    ]
+   },
+   "then": {
+    "required": [
+     "question_text",
+     "parent_question_id",
+     "lens",
+     "gap_not_covered_because",
+     "depth"
+    ]
    }
   }
  ]

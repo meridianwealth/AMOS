@@ -1,0 +1,485 @@
+{
+ "element": "RESOURCE-01",
+ "count": 50,
+ "items": [
+  {
+   "id": "PV-034",
+   "part": 1,
+   "concept": "Definitions",
+   "type": "Definition",
+   "element": "RESOURCE-01",
+   "statement": "Efficient = minimum complete cost and time per correct, independently verified consequential outcome within protected floors (few tokens alone ≠ efficient). Optimal = best within a specified feasible comparison set, horizon and objective — never global.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-120",
+   "part": 1,
+   "concept": "Performance & efficiency",
+   "type": "Output contract",
+   "element": "RESOURCE-01",
+   "statement": "Decision Consequence Record per material diagnosis: decision that would change, prior/next action, criteria affected, alternatives, expected direction & uncertainty, measured time/compute/tokens/human/cash cost, oracle, protected risk, recheck. No grade from self-assessed reasoning quality.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-121",
+   "part": 1,
+   "concept": "Performance & efficiency",
+   "type": "Definition",
+   "element": "RESOURCE-01",
+   "statement": "Diagnostic grades: G4 independently demonstrated net milestone/economic improvement; G3 independent evidence changed a consequential next action; G2 qualified protective/information value; G1 redundant; G0 wrong/avoidable false PASS or false HOLD, cost or harm; UNKNOWN until evidence matures.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-122",
+   "part": 1,
+   "concept": "Performance & efficiency",
+   "type": "Rule",
+   "element": "RESOURCE-01",
+   "statement": "Efficiency metrics (only with valid denominators): tokens per correct decision, decision latency, qualified test reuse, false-hold time, cost per accepted proof, correct NO_TRADE, missed eligible opportunity, repeat-fault rate, time to paper outcomes, milestone acceptance progress.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-207",
+   "part": 1,
+   "concept": "Performance & efficiency",
+   "type": "Rule",
+   "element": "RESOURCE-01",
+   "statement": "Grade ex ante and ex post separately: before acting freeze TARGET, decision needing info, known evidence, action and strongest alternative, permission, expected direction, cheapest test, full cost, stop and falsifier. Never grade by question/test counts, tokens saved, strategies produced, gross P&L, look-ahead accuracy or lucky profit. Each receipt reports local effect, complete-milestone effect (or NOT_ESTIMABLE), after-cost prospective edge effect (or NOT_OBSERVED), full cost, reuse and drift trigger.",
+   "latest_version": "V6.0",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-300",
+   "part": 1,
+   "concept": "Efficiency",
+   "type": "Principle",
+   "element": "RESOURCE-01",
+   "statement": "Efficiency is a measurable decision-and-execution advantage — not short answers, fast guesses, cheap models, more questions answered or token reduction in isolation. The handbook, agents and prompts compete with NO_CHANGE, current Apex practice and a simpler method; if they don't improve outcomes at acceptable full cost, simplify, deactivate or revert. A short answer without sufficient proof is not efficient.",
+   "latest_version": "V5.9",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-513",
+   "part": 1,
+   "concept": "Vendor efficiency",
+   "type": "Procedure",
+   "element": "RESOURCE-01",
+   "statement": "Pipeline latency profile: market timestamp → first data receipt → feature → regime → signal → risk/eligibility → intent → paper ack/arrival → exit → ledger/Judge; p50/p95/tail only where material; measure lost move in bps, data and compute cost, unnecessary tests and human holds. Cache immutable data/features if profiling proves waste; dedupe trials without erasing selection accounting; stop sweeps with no information gain.",
+   "latest_version": "V5.6",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1024",
+   "part": 1,
+   "concept": "Performance & efficiency",
+   "type": "Definition",
+   "element": "RESOURCE-01",
+   "statement": "Action classes for outcome accounting: PRODUCE, ENABLE_NECESSARY, DISCRIMINATE, PROTECT, WAIT, NO_ACTION, DEFER. If a safe direct action can produce valid evidence, don't convene another committee; when no alternative has positive value, WAIT/NO_ACTION is correct.",
+   "latest_version": "V4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1222",
+   "part": 1,
+   "concept": "Performance & efficiency",
+   "type": "Rule",
+   "element": "RESOURCE-01",
+   "statement": "Optional-work economics: weigh expected necessary benefit, proof-time delta, decision effect, information value, reuse/option value and risk reduction against build + run + human + compute + data + governance + coordination + maintenance + switching + opportunity cost (incl. negative compounding). MORE_SPEND ≠ MORE_VALUE; LOWEST_SPEND ≠ OPTIMAL; RAW_FASTEST ≠ SHORTEST_QUALIFIED. External agents/plugins sandboxed, least privilege, no inherited capital/secret/policy rights; retire a catalyst when continuing cost exceeds value.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1415",
+   "part": 1,
+   "concept": "Runway",
+   "type": "Definition",
+   "element": "RESOURCE-01",
+   "statement": "Five clocks: Capability, Opportunity, Evidence-Maturity, Credit/Cash-Runway, Recovery/Survival. Each task records obligation, dependency, earliest & latest-safe start, maturity time, opportunity expiry, time-to-proof, critical-path position, cost, reuse, rollback, authority, comparator, ETA & probability effect, decision expiry. AND/OR graph permits parallelism, backfill, alternate sequence, leapfrog and narrower equivalent proofs — sequence can change, obligations and minimum evidence cannot; a shadow delaying the paper route without gain → DEFER; start long-lead M1 prep (custody/security) at latest-safe-start.",
+   "latest_version": "R4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1500",
+   "part": 1,
+   "concept": "Anti-stall",
+   "type": "Procedure",
+   "element": "RESOURCE-01",
+   "statement": "Anti-stall receipts: a task is productive only if it yields QUALIFIED_PROGRESS, NECESSARY_ENABLER, DECISION_CHANGING_INFORMATION, JUSTIFIED_WAIT, RISK_AVOIDED_WITH_PROOF or an explicit UNKNOWN with the next discriminating attempt. On non-productive recurrence: FREEZE_REPEAT → RECONSTRUCT_TRUE_TARGET → FIND_FIRST_CAUSAL_DIVERGENCE → REMOVE/REPLACE/SIMPLIFY → SMALLEST_QUALIFIED_ACTION → VERIFY_DOWNSTREAM → CAPTURE_LEARNING (a two-repeat warning is a calibratable trigger, not a hard stop).",
+   "latest_version": "R4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1525",
+   "part": 1,
+   "concept": "Knowledge & efficiency",
+   "type": "Rule",
+   "element": "RESOURCE-01",
+   "statement": "One knowledge fabric, three horizons (short-term working context with expiry/handoff; medium; long-term). DELTA_FIRST communication (decision, change, evidential status, blocker, next action, impact) with deep analysis on demand; a Reasoning Admission Gate chooses reasoning depth by consequence.",
+   "latest_version": "R3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1527",
+   "part": 1,
+   "concept": "Acceleration",
+   "type": "Rule",
+   "element": "RESOURCE-01",
+   "statement": "Catapult & Brake: Catapult is a qualified, bounded acceleration mode of existing governance (remove unnecessary work, alternate routes, prequalify future dependencies, run concurrently) — never a permit bypass; Brake counters negative compounding. Precommit freshness: immediately before consequential action reread minimum authoritative live state, matching mission/policy/authority versions, market/reconciliation freshness, exposure and execution envelope.",
+   "latest_version": "R3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1604",
+   "part": 1,
+   "concept": "Performance & efficiency",
+   "type": "Definition",
+   "element": "RESOURCE-01",
+   "statement": "Universal performance scorecards — separate, non-compensable dimensions each with context, comparator, uncertainty, expiry: prediction/edge (calibration, discrimination, mechanism quality, net expectancy, CI, decay, crowding, capture, no-action appropriateness); execution/capital (fill realism, effective spread, slippage, impact, reliability, reconciled P&L/free cash, drawdown/tail/survival, capacity, efficiency); decision/solution (framing, root cause, original solutions, earliest valid proof, regret, decision vs outcome quality, human rescue); system cohesion; and further dimensions.",
+   "latest_version": "R3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2019",
+   "part": 2,
+   "concept": "Causal critical path & honest ETA",
+   "type": "Rule",
+   "element": "RESOURCE-01",
+   "statement": "Model the seven criteria as a resource-constrained AND/OR precedence and evidence-maturity graph; the earliest honest exit is bounded by the latest required evidence path, including reviewer/authority wait and true independent N. Before exit, label forecast ETA change and observed intermediate acceleration separately. After an intervention, record the changed consumer and event rate, the new bottleneck, cost/time and an independent before/after comparator. A fix to a non-binding path is a local or necessary-enabler outcome, not ETA saved. Forecast P50/P80/P95 only with calibrated evidence; otherwise SCENARIO_BOUNDED or NOT_ESTIMABLE.",
+   "relation": "Extends PV-1210",
+   "nearest": "PV-1210 (0.53), PV-111 (0.35)",
+   "latest_version": "EXEC-012",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2032",
+   "part": 2,
+   "concept": "Bounded branches & escalation",
+   "type": "Rule",
+   "element": "RESOURCE-01",
+   "statement": "Every branch has an owner, cost/time limit, expected discriminating observation, re-entry trigger and protected-floor check. Escalate (H0–H4) only on a fresh evidence-changing hypothesis, a consequential unresolved uncertainty, or a falsifier that affects the next decision. Cost of delay includes missed market/proof windows, not only model spend.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-1226 (0.38), PV-900 (0.33)",
+   "latest_version": "EXEC-002",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2046",
+   "part": 2,
+   "concept": "Apex-first, parallel, keep clocks running",
+   "type": "Principle",
+   "element": "RESOURCE-01",
+   "statement": "Apex's deterministic economic candidate and actual paper path come first. Parallelise independently safe work; never postpone genuine prospective evidence clocks behind comprehensive design reviews; continue unaffected qualified lanes when one fails. The useful unit is accepted milestone evidence, a verified necessary mechanism or a discriminating decision — not a prompt, ticket, experiment or commit. Maximise verified, survival-qualified milestone completion per unit of capital, time, compute, data, attention and risk.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-1210 (0.44), PV-111 (0.32)",
+   "latest_version": "EXEC-010",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2069",
+   "part": 2,
+   "concept": "Material action admission",
+   "type": "Rule",
+   "element": "RESOURCE-01",
+   "statement": "Admit an action only if it is material, bounded and better than no-action/simpler/current frontier on expected post-cost milestone or economic value, downside, time, reuse and opportunity cost. Before model calls, agent swarms, data buys, experiments or engineering, compare expected value with full cost, affected bottleneck, next-best alternative, wait, information value and expiry; if not justified, use a deterministic method, defer or stop (protected checks are not savings). No blanket 70/20/10 allocation, global 'fastest ETA' or arbitrary 'best' label. Measure independently correct changed decisions and accepted proof per unit of compute/credit/hour.",
+   "relation": "New in Part 2",
+   "nearest": "PV-310 (0.29), PV-1222 (0.26)",
+   "latest_version": "EXEC-013",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2084",
+   "part": 2,
+   "concept": "Verified momentum & trajectory control",
+   "type": "Rule",
+   "element": "RESOURCE-01",
+   "statement": "Track target (signed milestone, seven closure conditions), distance (what remains, not a global percentage), ETA P50/P80/P95 where defensible else UNKNOWN, momentum (evidence movement vs frozen forecast) and critical path. Every consequential improvement must raise justified expected net value, improve evidence/probability of the milestone, reduce material risk, or cut full cost/time. The Judge distinguishes local improvement, downstream improvement, replicated compounding, milestone acceleration and real economic value, and rejects unsupported 'exponential' or ETA claims. Run three operating speeds (hot path, medium, slow research); the medium path may recommend NO_CHANGE; never wait for research deliberation before a legitimate action.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-1506 (0.33), PV-1202 (0.27)",
+   "latest_version": "AMOS-1.2 chat",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-3012",
+   "part": 3,
+   "concept": "Credit efficiency C0–C3",
+   "element": "RESOURCE-01",
+   "statement": "C0 prove the cost: attribute a comparable earlier 7-day vs recent 7-day window by job/model/tokens/cache/retries/duplicates/context/background/GPU/human, normalised for price and workload, before diagnosing the 7→4-day credit depletion as inefficiency. C1 remove waste first: replace re-ingesting the 200+ page master with a signed short MissionActionPayload (contract ID, state, evidence refs, assumptions, authority, alternatives, oracle, decision, expiry); fingerprint repeated calls; reuse cached decisions within freshness; deterministic scripts for counting/hashing/maths. C2 temporary analysis budget from actual credits with reserves for security, Judge and alerts; no invented amount. C3 promote an efficiency change only if shadow-matched quality is non-inferior incl. a hard causal case.",
+   "relation": "EXTENDS",
+   "nearest": "PV-603"
+  },
+  {
+   "id": "PV-3014",
+   "part": 3,
+   "concept": "Priority, cadence & intervention modes",
+   "element": "RESOURCE-01",
+   "statement": "Priority: protected hard failures → jointly binding paths and first missing capability → marginal accepted-evidence uplift per full cost incl. negative value of delay; necessity test before activating any model/agent/data/subsystem. Cadence: ON_EVENT, ON_DECISION, ON_EVIDENCE_MATURITY, PER_RUN, DAILY_OR_COST_ADJUSTED, WEEKLY_OR_AFTER_CRITICAL_CHANGE; scheduling is a decision, not an unconditional expense. Never claim 'fastest route' without listing incumbent, minimal repair, simpler comparator and hybrid. Modes: ACCELERATE, NORMAL, THROTTLE, WAIT/HOLD, NO_ACTION/WATCH, SAFE_STOP; a mode confers no authority.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2072"
+  },
+  {
+   "id": "PV-3035",
+   "part": 3,
+   "concept": "Credit recovery tests C01–C03 & compute controls",
+   "element": "RESOURCE-01",
+   "statement": "C01 spend per useful outcome on matched 7–14-day windows (credits per decision changed, per valid test, per repaired boundary, per admissible observation; zero denominator → NO_POSITIVE_YIELD). C02 duplicate/retry and context-amplification fingerprinting (repeated full-history reads, master-document injection, agents duplicating first-pass work, circular retry after permission denial) while preserving needed independent first views. C03 causal cost ablation in shadow: compact packets, local indexed retrieval, deterministic validators, caching, tiered routing, event-driven tests, capped challenger, batching, early stop — admit only if quality non-inferior. Failure branches: NO_COST_TELEMETRY (add minimum request-ID correlation, not a metrics stack), REPEATED_WORK_UNCHANGED_INPUT, UNBOUNDED_AGENT_FANOUT, CACHE_INCORRECT_OR_STALE, MODEL_DOWNGRADE_HARMS_QUALITY, BURN_RISE_HAS_VALID_PAYOFF, CREDIT_LIMIT_THREATENS_EVIDENCE_PATH (THROTTLE non-critical). No hard-coded model ratios.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2036"
+  },
+  {
+   "id": "PV-3036",
+   "part": 3,
+   "concept": "Dependency solver, Pareto portfolio & feasibility proof",
+   "element": "RESOURCE-01",
+   "statement": "One DAG/hypergraph with edges necessary, sufficient_given, blocks, enables, alternative, shared_dependency, jointly_binding, causal_hypothesis, proven_effect. For each action record ten attributes (proof path changed, effect and mechanism, cause confidence/falsifier, latest safe start, success probability, full cost, reversibility/authority, shared impact, opportunity cost, independence) — never one uncalibrated scalar; choose a Pareto-efficient portfolio under capacity. T14 feasibility proof per criterion (instrument availability, lead times, event rate, effective independence, fixed n, g3 horizon historically 63 periods, user experiment time, human decisions) → joint critical path; if unreachable, ETA_INFEASIBLE_UNDER_CURRENT_ASSUMPTIONS with earliest bound and alternative. No arbitrary caps (ten actions, one model).",
+   "relation": "EXTENDS",
+   "nearest": "PV-1415"
+  },
+  {
+   "id": "PV-3069",
+   "part": 3,
+   "concept": "Per-route production capacity for the seven Stage-1 routes",
+   "element": "RESOURCE-01",
+   "statement": "For each Stage-1 proof route (value proposition vs estate-free process/no-action/simple baseline; preregistered prediction and matured paper trail; repeatable qualifying paper; precision and value-weighted recall with independent labels; user reliance via authorised experiment; continuation economics incl. complexity, operating and governance cost; scored adaptation proposals across classes) estimate: maximum currently valid production rate; minimum admissible samples and unavoidable horizon; credible lower bound on remaining time with uncertainty; dependencies and double-counting; legitimate alternatives without moving goalposts; opportunity cost of delay. If no route can satisfy a measure: INSUFFICIENT_POSITIVE_CAPABILITY or INSUFFICIENT_EVIDENCE_ROUTE and a parallel alternative or human decision.",
+   "relation": "OVERLAPS",
+   "nearest": "PV-604"
+  },
+  {
+   "id": "PV-3079",
+   "part": 3,
+   "concept": "Time-to-consequence, response lead time & latest-safe-start",
+   "element": "RESOURCE-01",
+   "statement": "For each material precursor estimate a time-to-consequence range and a separate response lead-time range (diagnosis, evidence, authority, build/qualification, deploy, recovery, evidence maturation); latest-safe-start = earliest credible impact − conservative lead time − uncertainty reserve, or an ordinal urgency plus the data needed to calibrate. An approaching latest-safe-start is itself a trigger even when health is GREEN. Protect irreversible windows: prospective paper horizon, market sessions, experiment enrolment, data entitlements, expiring permissions, release slots, investor/client decision windows, stage-proof deadlines.",
+   "relation": "OVERLAPS",
+   "nearest": "PV-1415"
+  },
+  {
+   "id": "PV-3085",
+   "part": 3,
+   "concept": "Multidimensional issue priority & displacement",
+   "element": "RESOURCE-01",
+   "statement": "Never rank by ticket count, recency, alarming wording, ease of repair or current-route membership. Assess (a) binding effect on each criterion/cut; (b) protected-floor risk; (c) evidence quality; (d) time to intervention and proof; (e) alternative routes; (f) information value; (g) full costs; (h) interaction/shared cause; (i) irreversible loss and future impact; (j) compounding benefit. Priority classes IMMEDIATE_PROTECT, CRITICAL_PATH_NOW, PARALLEL_HIGH_VALUE, INVESTIGATE_FOR_DECISION, SCHEDULED, WATCH, QUALIFIED_RETIREMENT — revisable both ways and never a substitute for the full vector. One repair may resolve linked findings but each child needs its own outcome evidence. Forecast displacement: what becomes the next biggest risk or opportunity after the correction?",
+   "relation": "EXTENDS",
+   "nearest": "PV-618"
+  },
+  {
+   "id": "PV-3091",
+   "part": 3,
+   "concept": "Minimal constraining cuts & action ranking",
+   "element": "RESOURCE-01",
+   "statement": "Build a proof graph with AND/OR routes, evidence horizons and non-compensable gates; identify minimal constraining cuts; every action names the cut it releases and the cut remaining after. Task sources: failed fitness dimensions, confirmed and candidate blockers, missing expected events, unmeasured criteria, human-first discoveries, untested routes, forecast misses, future bottlenecks, known unknowns. Questions are optional intermediates — act if evidence supports a safe authorised fix. Rank by joint ETA reduction, hypothesis probability, evidence independence, speed to first result, risk/reversibility/authority, full costs, cost of inaction and false blocking, cross-blocker reuse, benefit vs incumbent/simplest/hybrid, interactions. Dispatch non-conflicting actions concurrently with leases and write-exclusivity; WAIT/NO_ACTION only with a specific dependency and re-entry trigger.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-618"
+  },
+  {
+   "id": "PV-3108",
+   "part": 3,
+   "concept": "Event-driven progress receipts (no hourly mandate)",
+   "element": "RESOURCE-01",
+   "statement": "Supersedes v9.3's hourly cadence: emit a MissionProgressReceipt on material events, due decisions, evidence maturity, forecast expiry, recurrence, chosen checkpoints or watchdog-detected abnormal absence; 10-minute/hour/day examples are optional starting points. Each receipt compares previously predicted with observed state. Status: MILESTONE_EFFECT_VERIFIED, LOCAL_EFFECT_ONLY, INFORMATION_GAIN, PROTECTION_VERIFIED, JUSTIFIED_WAIT, NO_VERIFIED_PROGRESS, REGRESSED, UNMEASURED. Correct abstention or genuine maturation is not stagnation; more tasks/reports/questions/forecast edits are not progress; repeated non-progress forces a route challenge, never deadline laundering. Each action encodes depends_on, can_run_parallel_with, interference_risk, authority, source_epoch, earliest_start, latest_safe_start, predicted_effect, falsifier, verification_event, fallback.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2033"
+  },
+  {
+   "id": "PV-3136",
+   "part": 3,
+   "concept": "Dependency-aware scheduling rules (six)",
+   "element": "RESOURCE-01",
+   "statement": "Per task: id, owner/passport, prerequisites, authority, expected effect, proof method, epochs, read/write resources, conflict set, information value, cost, duration, latest-safe-start, fallback, expiry, rollback. Rules: (1) start all independent ready authorised material actions within compute/people/quota/risk budgets; (2) parallelise different critical cuts and later-cut preparation (complete §42 protocols while paper matures; proceed on unrelated work while a human decision is pending); (3) serialise only real dependencies (same ledger, shared deployment, overlapping holdout, inconsistent epochs, irreversible action, exclusive credentials, protected gate) using locks, idempotency keys and append-only records — never double-submit orders; (4) escalate priority by verified critical impact — a Tier 1 label is a clue, not causal proof; (5) stop or redirect low-value work; (6) continuously refill the ready frontier (one, five, twenty tasks — no ceiling). Parallelism grants no authority.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1415"
+  },
+  {
+   "id": "PV-3139",
+   "part": 3,
+   "concept": "Precommitted checkpoints & honest ETA",
+   "element": "RESOURCE-01",
+   "statement": "Maintain a precommitted expected state per task and milestone at the earliest useful checkpoint (default T0, +10 min, +1 h, +4 h, +24 h, +72 h — only for outcomes observable on that horizon; change cadence before observing and log why). Separate engineering time, exclusive-resource/authority waits, market-session clocks, prospective maturation, adjudication and deployment time. Compare expected, actual, freshness, difference, why, critical-cut effect, next action, expiry; a miss triggers explanation, reallocation, retry only with new evidence, or escalation — never reset the prediction; report a worsening ETA honestly; ETA is a range or UNKNOWN.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2019"
+  },
+  {
+   "id": "PV-3178",
+   "part": 3,
+   "concept": "Four things never conflated & checkpoint miss classes",
+   "element": "RESOURCE-01",
+   "statement": "Destination (ratified milestone, exit evidence, authority, negative clauses); actual position (adopted release, envelope, measured activity, corroborated evidence, decisions, missing measurements — never inferred from the last report; else CURRENT_STATE_UNVERIFIED); expected checkpoint position (prospective, time-stamped, frozen forecast); verified movement (frozen forecast vs actual primary evidence plus causal contribution — tasks, tests and questions are indicators, not progress). Illustrative checkpoints: T0 baseline freeze; T+10 min first-pass gap view (attempted SLO, not completeness); T+1 h causal split of the first constraint; T+4 h safe tests and one independent review; T+24 h results classified IMPROVED/NO_CHANGE/REGRESSED/UNMEASURED; T+72 h deployed-effect receipts where possible. Missed observation classes: NO_EVENT, NO_ACCESS, NO_OWNER, DATA_STALE, MISDIAGNOSIS, INSUFFICIENT_TIME, each with next test/owner/deadline; never just move the deadline. Use UTC source timestamps and market-local clocks; record each checkpoint's start and deadline.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2084"
+  },
+  {
+   "id": "PV-3181",
+   "part": 3,
+   "concept": "Two mandatory forecasts & separate calibration families",
+   "element": "RESOURCE-01",
+   "statement": "Progress forecast (minutes/hours: a specific decision-useful discovery, packet, test, deployment witness or cause elimination by next checkpoint — observable event, not '30% done') and milestone exit forecast (earliest and plausible range from eligibility, gate dependencies, maturity, approvals, alternative routes, release latency, critical-cut interactions; else 'ETA range unavailable' plus cheapest missing information; no false probability of success). Calibrate separately: read-only audit, engineering/connector repair, authority decision, market-observation maturation, independent qualification; never apply a 10-minute engineering SLO to statistical maturation. Compare with naïve baselines; penalise unjustified optimism, repeated rollovers, and forecasts improving while exit distance doesn't. Path-to-target distance = required unresolved evidence and dependencies, not percentages. A checkpoint is a promise only if monitoring is configured and the deployed release emits a receipt; an unconsumed alarm is not a checkpoint.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2019"
+  },
+  {
+   "id": "PV-3205",
+   "part": 3,
+   "concept": "Priority vector and independent breadth/depth",
+   "element": "RESOURCE-01",
+   "statement": "Interval-valued priority vector, not a fabricated scalar: milestone effect and earliest exit, probability issue is real, information value, severity of unprotected loss, time sensitivity/edge decay, reversibility, evidence freshness/independence, total cost, dependency overlap, reuse benefit, protected-risk consequences; Pareto comparison after imposing protected floors. Start narrow: confirmed direct break in a proof path, known missing consumer, safe read-only discriminating inspection, or imminent authority request. Expand: outcome contradicts a 'correct' component, fix fails in runtime, shared unexplained residue across domains, repeated misforecasts, blind plants escape, humans repeatedly find missed causes, ontology can't represent a mechanism. Stop/narrow: route ruled out, can't change a material decision, horizon incompressible, better alternative, cost > benefit. Breadth and depth vary independently; don't run every family/tool/benchmark every cycle.",
+   "relation": "OVERLAPS",
+   "nearest": "PV-618"
+  },
+  {
+   "id": "PV-3206",
+   "part": 3,
+   "concept": "Adaptive checkpoint horizons by task class",
+   "element": "RESOURCE-01",
+   "statement": "Nominal +10m/+1h/+4h/+24h/+72h are baseline SLOs, not constraints or competence evidence; scheduler picks horizon by class: critical/security/live protection → event-driven (stop/quarantine/notification receipt consumed); read-only broken-link check → minutes; small logic defect → earliest test/build/deploy window (same sealed fixture fails incumbent, passes challenger, rollback evidence); regime/edge qualification → statistically justified horizon (no forced evidence-rate forecast); human ruling/API entitlement → decision-specific latest-safe date; learning qualification → time to unseen independent cases. Each checkpoint logs precommitted expected state/time, actual, discrepancy, cause, causal confidence, hazards, remaining cut, forecast interval, next action, next checkpoint. Earliest credible ETA ≥ non-compressible evidence/authority horizon; else ETA_UNCALIBRATED with next calibration action.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-506"
+  },
+  {
+   "id": "PV-3216",
+   "part": 3,
+   "concept": "24-hour first assessment clock and honest ETA outputs",
+   "element": "RESOURCE-01",
+   "statement": "At T0 record attested FOLD_IN_ACTIVATED (code/contract/config hashes, scopes, modes, permissions). Planning targets (not deadlines): T0+0–2h verify release, authority, readers, clocks, known-signal isolation, credit usage path, anomalies; T0+2–8h bind T00/T01/T16 adapters or find first missing interface, qualify oracles, safe negative controls, start concurrent data/asset/strategy/economic and Stage-1 instrument work; T0+8–24h first independent MissionRealitySnapshot, baseline comparison, M/E/F states, next safe actions, per-criterion evidence feasibility, credit runway, new ETA where justified. ETA at T0+24h is exactly one of CALIBRATED (conditional P50/P80/P95 with reliability history), SCENARIO_BOUNDED (low/base/high, not claimed quantiles), NOT_ESTIMABLE (missing inputs, next test, owner, checkpoint); always give time-to-next-decisive-evidence and earliest safe action; probability never auto-filled from agent optimism; never a 24-hour milestone deadline; runtime access unavailable → UNAVAILABLE + authority request + parallel permitted work.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2019"
+  },
+  {
+   "id": "PV-3219",
+   "part": 3,
+   "concept": "Causal delta pre-registration and ETA_REDUCED conditions",
+   "element": "RESOURCE-01",
+   "statement": "Freeze before execution: outcome hypothesis, criterion, mechanism, matched comparator/no-action, sample, oracle version, intended and protected effects, expected spend/time, time-to-proof, falsifiers, dependency graph; after, measure as-treated consumer, raw numerator/denominator, effect interval, selection/regime changes, common-origin and negative controls; no randomisation → matched windows/DiD/replay/ablation labelled lower-grade. ETA is per-criterion remaining proof tasks + dependency/shared-risk graph + run rates + maturity + effective independence + resource availability + opportunity hazards; Monte Carlo only with qualified inputs. ETA_REDUCED requires comparable before/after information sets, whole-milestone distribution improved beyond noise, evidence or causally verified enabler, no worsened floors, Judge acceptance; never from faster nonbinding tasks; attribute interactions net of correlation. Paper: estimate from unique eligible opportunity dates, independent effective N by clusters, admission/exec/reconciliation rates and the exact 30 floor; don't extrapolate one 4/30 snapshot; PROOF_RATE_UNKNOWN while unqualified; separate ETA_TO_FIRST_VALID_PAPER, ETA_TO_ECONOMIC_DECISION, ETA_TO_ALL_STAGE1_CONDITIONS; score saved locked forecasts (coverage, width, bias, missed-window, proper scoring rules).",
+   "relation": "EXTENDS",
+   "nearest": "PV-1206"
+  },
+  {
+   "id": "PV-3220",
+   "part": 3,
+   "concept": "Survival runway and per-call intelligence accounting",
+   "element": "RESOURCE-01",
+   "statement": "Keep money runway, billing credits, engineering labour, operator wait, market windows, compute and protected trading capital distinct. runway_days = remaining_usable_credits / observed_qualified_spend_per_day only if grounded, else UNKNOWN. Log each model call with case_id, context capsule hash, purpose, model version, input/output tokens, billed cost, retry, source read, evidence delta, decision changed, outcome. Test duplicate full-master reads, idle loops, recursive document rewrites, duplicated Judges, long chains; compare cheaper routing/caching/batching/deterministic methods on paired same-task quality and missed-critical-error rates; restore higher capability if cheaper misses consequential problems. Per-workstream reversible budgets with marginal information-value stop; protect hard-gate testing and earliest critical proof path; optimise probability of milestone closure before resource exhaustion; if no feasible path, one high-information discriminator, preserve evidence, request only the reserved resource decision; challenger triggered by shocks/drift/repeated failure, not permanent.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2022"
+  },
+  {
+   "id": "PV-3252",
+   "part": 3,
+   "concept": "Action-selector record fields, stop/defer rules and challenger outcomes",
+   "element": "RESOURCE-01",
+   "statement": "Per candidate: target_milestone_condition, suspected_mechanism, source_artifact, command_or_test, qualified_actor, input_hash, independent_oracle, permissible_mode, expected_result, falsifier, fail_unknown_branch, dependency, earliest_start, latest_safe_start, resource_credit_cost, downstream_consumer, rollback, judge, next_recheck; exclude actions with no oracle or executable step unless creating it; compare DO_NOTHING, SIMPLE_FIX, INCUMBENT, HYBRID, BEST_FEASIBLE_CHALLENGER; a complex model can't outrank a simple wiring fix without causal proof; no approval-by-approval waterfall. Stop: speculative variants when unique valid trials are absent; full-master rereads when a capsule suffices; broad refolds when a targeted repair is testable; patches after two no-effect interventions; models/features with no ablation benefit; tests/agents consuming credits without decision evidence — never stop screening, Judge, security, PIT hygiene or capital authority. Challenger must use independent raw events, a separate oracle, simpler baseline and adversarial negative (not a second narrator on the same scores); triggers: flat progress despite repairs, unreconciled events, self-certified green, high spend without evidence, paper starvation, held-out worse than predicted, positive alternative; outcomes INCUMBENT_WINS, TARGETED_FIX_WINS, HYBRID_WINS, ALTERNATIVE_WINS, NO_EDGE_YET, INSUFFICIENT_EVIDENCE.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2079"
+  },
+  {
+   "id": "PV-3261",
+   "part": 3,
+   "concept": "Credit-efficiency recovery metrics",
+   "element": "RESOURCE-01",
+   "statement": "Billing/source audit: vendor billing time series, effective pricing, per-model tokens incl. cached, tool calls, retries, agent attempts, context digests, ingest paths, idle scheduling, simulation counts, attributed mission_question → decision → calls → evidence/act → outcome; unattributable → UNATTRIBUTED_COST; normalise currency and period before comparing ~7 vs 4 days. Controls: incremental reads and content-addressed summaries (not rereading the 248+ page master), deterministic fingerprints/schemas, deduplicate questions/tests, cache with expiry, smaller models for low-consequence classification only after blind comparison, event-driven challenger, backpressure before adding agents. Metrics: credits_per_independently_useful_test, credits_per_verified_corrective_effect, cost_per_valid_forward_observation, repeat_context_fraction, duplicate_work_fraction, unattributed_cost, P80 time_to_first_safe_test; reject cheap routes that lower accuracy or hide faults; no blanket cap may censor a required safety challenge.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2022"
+  },
+  {
+   "id": "PV-3274",
+   "part": 3,
+   "concept": "Latest-safe-start formula and governance latency/autonomy metrics",
+   "element": "RESOURCE-01",
+   "statement": "start_by = required_maturity_or_gate_date − credible test and evidence duration − independent qualification duration − recovery buffer (measured or explicitly conditional); event-based start; no redundant concurrent agents at negative marginal value. Metrics: time_from_finding_to_safe_first_test; time_from_qualification_to_permitted_action; fraction_correctly_auto_routed; unnecessary_approval_requests; duplicated_approval_requests; elapsed_time_blocked_by_actual_reserved_authority; time from valid approval to action; false-auto-approve; false-reject; protected_veto_miss; adopted_release_vs_HEAD_mismatch_age; qualified_paper_intents_and_reconciled_lifecycles; credit_per_material_information_gain; credit_per_verified_milestone_effect; zero budget for safety-critical false-auto-approve; zero denominator → NO_VERIFIED_YIELD. Under reduced runway prioritise T01, trace-to-paper, edge qualification, Stage-1 instruments, bounded historic failure sample over new architecture prose.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2088"
+  },
+  {
+   "id": "PV-3286",
+   "part": 3,
+   "concept": "Mission-control priority vector and six parallel work portfolios A–F",
+   "element": "RESOURCE-01",
+   "statement": "Priority vector (not one opaque number): positive capability and jointly binding path impact, severity/integrity, causal certainty and information value, time-to-proof, time-to-failure/latest-safe-intervention, net economic consequence incl. non-action, deployability, resource cost, comparative alternative, reuse/compounding, falsifiability; imminent protected safety first. Portfolios: (A) as-operated/release/actuation evidence; (B) T01 signal-to-paper path; (C) data/asset/regime/strategy/edge; (D) failed repairs and health blind spots; (E) user value and other Stage-1 instruments; (F) credit attribution/routing; preserve independent first views and holdouts. Compute attribution fields request_id, task, question, model/API, context hash, cached fraction, tokens, retries, human attention, price, accepted result, incremental decision value; one factual snapshot per material change; short signed context packets; hard-stop calls when information gain < cost.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1222"
+  },
+  {
+   "id": "PV-3304",
+   "part": 3,
+   "concept": "Enforced compute budget hierarchy, cost-brake tests and CostBudgetPassport",
+   "element": "RESOURCE-01",
+   "statement": "Hierarchy: (i) deterministic read-only extraction/schema checks; (ii) small qualified model + cached capsule; (iii) strong model only when marginal information value justifies; (iv) independent challenger on material uncertainty/false progress/safety; (v) broad multi-lens divergence only when needed; each job has token/credit/time ceiling, retry limit, unique decision key, cache manifest, bounded context slice, expiry, escalation condition; new jobs must show decision effect > cost + opportunity cost; necessary independent verification protected. Cost-brake tests: identical QuestionID with unchanged source → cached answer at no extra reasoning; forced blind replication → separate budget with stated reason; expired source → refresh source only; two agents on equivalent analysis → merge under one owner/packet; retry storm → backpressure then quarantine; runaway call → terminate at envelope with partial receipt; cost down but quality/outcomes down → no efficiency credit; cost down at matched quality → credit. Separate allowances for critical safety tests and opportunistic research; runway threat → suspend low-value tasks, recompute route. Usage thresholds derived from invoices, protected workload, uncertainty, intervention time and reserve, stored in a CostBudgetPassport; no invented static thresholds. Track spend cross-joined to QuestionID/TestID/RepairID/CriterionID; cause UNATTRIBUTED until billing data exists.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1309"
+  },
+  {
+   "id": "PV-3317",
+   "part": 3,
+   "concept": "ResourceLease and stable master as rarely-read reference",
+   "element": "RESOURCE-01",
+   "statement": "Before any material model call, ingest, multi-agent task, backtest or report attach a ResourceLease: one decision/test, expected information/criterion gain, input hashes, model routing, context byte/token budget, compute budget, max retries, owner, deadline, abort condition, minimal receipt; master read via hashed clause-level retrieval; never resend 292 pages; deterministic local programs for counting/reconciliation. Metrics: cost per independently valid decisive result, cost per verified causal milestone benefit, credit runway to next necessary evidence, chance of surviving to Stage-1 under current spend; frozen high-value prospective capture never silently stopped to save tokens.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2022"
+  },
+  {
+   "id": "PV-3328",
+   "part": 3,
+   "concept": "Critical cuts and earliest-ready ETA formula; fast escalation rule",
+   "element": "RESOURCE-01",
+   "statement": "A fault is a blocker only if removal changes earliest exit, closes a critical-cut member, lowers probability of an exit-preventing hazard, enables a necessary step — else no near-term effect; recognise joint blockers; don't rank by register tier, alert count or ease. Earliest ready date per route = max(technical prerequisites, data/evidence horizons, authority availability, qualified deployment, independent adjudication) incl. dependencies/contention, across all mandatory criteria and correlations; compare eligible OR routes with costs, risk, survival floors, external waits, contingency; no invented P50/P80/P95. Intervention vector: probability uplift, lower-bound ETA improvement, proof velocity, labour/cash cost, information value, reversibility, tail impact, false-pass protection, human burden, reuse, option value, confidence/sensitivity; preserve incumbent, simplest, fastest evidence, lowest risk, lowest cost, adjacent, inversion/elimination, wildcard, wait alternatives; cheap tests first. Fast escalation: each unknown/approval/proof dependency carries discovered_at, owner, latest_safe_decision_at, criticality, parallel work, automated reminder/escalation, expiry; decide now if a complete packet exists rather than waiting for the next meeting; 24h initial forecast (48h only if needed), refresh daily and on events. Momentum ≠ activity volume; record stalled/oscillating/worsening trajectories.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1210"
+  },
+  {
+   "id": "PV-3337",
+   "part": 3,
+   "concept": "Adaptive route graph with ACT/TEST/PREPARE/WATCH/WAIT/NO_ACTION/PIVOT",
+   "element": "RESOURCE-01",
+   "statement": "One versioned graph from attested reality to acceptance with critical/jointly binding dependencies, alternatives, uncertainty, capacity, earliest/latest safe start, readiness lead time, risk, information value; plan ~ten material steps only where the problem supports it; near-term executable, distant branches as cheap options/shadow/dormant with triggers. On each result compare ACT, TEST, PREPARE, WATCH, WAIT, NO_ACTION, PIVOT incl. omitted-opportunity cost; freeze North Star and oracles; route leapfrogging allowed when evidence obligations stay covered; a qualified simple strategy may beat an elaborate hybrid. FutureArchitectureDemandMap, ArchitectureReadinessQueue and Temporal Necessity & Lifecycle Map are views of existing owners, not three writable plans; far-horizon capabilities state need probability, needed-by/last-safe-start, verification lead time, cheaper incumbent, mode, promotion evidence, retirement condition.",
+   "relation": "OVERLAPS",
+   "nearest": "PV-1114"
+  },
+  {
+   "id": "PV-3341",
+   "part": 3,
+   "concept": "BudgetAndSurvivalPassport and survival infeasibility",
+   "element": "RESOURCE-01",
+   "statement": "Per material run: purpose, expected information/mission value, reusable inputs, cheapest qualified route, model/tool, token/API/compute ceiling, total-cost risk, protected reserve, interruption/rollback cost, stop threshold; batch acquisition only where one test answers several questions without confounding; delta updates; no recursive auto-analysis without admitted reason and bounded depth; automatic throttle/defer/retire of nonessential operations as runway risk rises; safety/authority checks never waived. Survival-infeasible when lower-bound credible resource requirement exceeds deployable runway → don't disguise with optimistic ETA; trigger smaller proof, better route, justified resource request, pivot or hold; false healthy check with no paper outcomes, repeated ineffective repairs or disproportionate spend triggers a different lens/route. Record predicted vs actual cost/time, cause, consumer effect, critical-path consequence; distinguish fixed overhead, variable workload, external billing, future commitments.",
+   "relation": "EXTENDS",
+   "nearest": "PV-302"
+  },
+  {
+   "id": "PV-3350",
+   "part": 3,
+   "concept": "RUNWAY_CRITICAL trigger and nomenclature reconciliation (Stage-1 vs M0/M1)",
+   "element": "RESOURCE-01",
+   "statement": "At connection distinguish Stage-1 from any M0/M1 nomenclature (the 22-Oct record's stage is Stage-1 Early Proof of Value with seven measures — don't silently equate it to the AMOS M0/M1 milestone map without source-backed reconciliation). Event-sourced dependency graph of remaining jointly binding requirements; component improvements shorten ETA only if the whole remaining path improves. RUNWAY_CRITICAL when deployable credits/time are below the lower-bound smallest credible proof route → stop nonessential exploration, preserve state, present least-cost lawful alternative or reserved decision; fewer tokens/agents ≠ lower cost without verified useful outcomes per full cost. Snapshot per change: adopted | amended | partially_adopted | rejected | not_deployed.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1001"
+  },
+  {
+   "id": "PV-3361",
+   "part": 3,
+   "concept": "Mission Command job classes PRODUCE/ENABLE/DISCRIMINATE/PROTECT/DEFER-REJECT and action receipt",
+   "element": "RESOURCE-01",
+   "statement": "Governing chain: North Star/Mission → ratified milestone → required proof → smallest positive outcome-producing route → next decisive experiment/action → adopted-runtime effect → refreshed path; each step states what changes on success, disconfirmer, cost, displacement, why now. Exactly one primary class per discretionary job: PRODUCE (accepted evidence for a milestone condition), ENABLE (necessary witnessed capability/instrument for PRODUCE), DISCRIMINATE (decision-changing uncertainty at justified cost), PROTECT (hard risk/security/legal/Sharia/evidence/recovery/survival obligation), DEFER/REJECT (no necessity — kept in health register with trigger/expiry). No credit for proposed documents, schema checkers, lens invocations, strategy counts, ticket closures, repeated reports, green dashboards or consumer-less simulations; necessary-enabler credit allowed without overstating ETA effect. Action receipt: objective_claim, milestone_criterion, as_of, running_release, why_now, intervention_type, alternative_and_no_action, exact_entrypoint, input_hash, independent_oracle, predicted_effect_and_falsifier, approved_mode, credits_and_full_cost, actual_result, downstream_consumer_witness, causal_evidence_grade, joint_constraints_after, ETA_effect_or_not_estimable, survival_runway_effect, next_action, expiry, judge_verdict; missing fields → INCOMPLETE_RECEIPT.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1024"
+  },
+  {
+   "id": "PV-3375",
+   "part": 3,
+   "concept": "SurvivalPassport and next-action candidate freeze",
+   "element": "RESOURCE-01",
+   "statement": "Freeze candidate set and predicted consequences before experiments (incumbent, simple reference, qualified hybrid, stronger challenger, NO_ACTION); compare marginal probability of admissible closure before resource exhaustion, time-to-next-real-proof, full-path dependencies, FP/FN risk, reversibility, information value, reuse, full cost; a paper-capable simulator with zero credible strategies is not a shorter Stage-1 ETA. SurvivalPassport: billed credits and spend trend, lane budgets, cash/runway source, unavoidable assurance cost, latest safe start for necessary work, minimum credible proof programme, emergency spending triggers; auto-suspend only discretionary exploration. After material system/strategy/policy changes reset affected qualification leases rather than rewriting historical proof.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1415"
+  },
+  {
+   "id": "PV-3402",
+   "part": 3,
+   "concept": "Decision-cycle cadence, reconsideration triggers, ETA method and twelve trajectory states",
+   "element": "RESOURCE-01",
+   "statement": "At activation: validate contract, live release, data/instrument inventory, stage states, blockers, owner/authority map, exit evidence, baseline ETA; freeze forecast assumptions. Each cycle: ingest only changed facts, closed questions, anomalies, decaying evidence; update causal graph, blocker portfolio, proof forecasts; identify critical-path blocker and concurrent streams; assign minimum sufficient test/action with owner, budget, latest-safe time, stop/rollback, receipt; independent challenge proportional to stakes; verify qualified outcome change, revise P50/P80/P95, log forecast error; reuse lessons, retire redundant work. Immediate reconsideration: zero progress despite completed fixes; anomalies; evidence aging; failed negative control; new blocker after closure; 2+ source conflict; persistent slippage; changing venue/data permissions; deteriorating risk envelope; superior low-complexity route; changed authority. ETA: per done-measure earliest evidence availability, maturation, dependency readiness, throughput, review/authority time, release availability, proof/rollback contingency; correlated Monte Carlo or bounded scenarios; never sum parallel jobs; UNCALIBRATED wide bounds otherwise; record critical chain, sensitivity, latest-safe-start, counterfactual routes, forecast error. States: ALIGNED_ADVANCE, ACCELERATING_ADVANCE, SLOW_ADVANCE, APPARENT_PROGRESS, MISALIGNED_ADVANCE, STALLED, OSCILLATING, REGRESSING, OVEREXTENDED, OVERSHOOTING, UNDERUTILISED, UNKNOWN; ticket closure alone = APPARENT_PROGRESS.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2019"
+  }
+ ]
+}

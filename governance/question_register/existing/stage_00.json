@@ -16,7 +16,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "T08 Execution, fills, slippage, latency",
-   "related_lf": "LF09"
+   "related_lf": "LF09",
+   "part2_extension": null,
+   "part2_variant_example": "The system must answer at every material checkpoint: What is the CURRENT verifiable reality?",
+   "part2_variants_merged": 4
   }
  ]
 }

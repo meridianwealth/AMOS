@@ -16,7 +16,10 @@
    },
    "answer_depends_on": "owner decision",
    "lens": "—",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Current live and paper cash accounting, capital and signed risk limits",
+   "part2_variants_merged": 1
   },
   {
    "id": "CQ-K02",
@@ -32,7 +35,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "T10 Capacity / liquidity",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Is the risk acceptable, with realistic exits and capital requirements?",
+   "part2_variants_merged": 1
   },
   {
    "id": "CQ-K03",
@@ -64,7 +70,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "T16 Live monitoring / strategy decay / kill criteria",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Qualified test coverage of malicious instructions and agent tool boundaries",
+   "part2_variants_merged": 1
   },
   {
    "id": "CQ-K05",

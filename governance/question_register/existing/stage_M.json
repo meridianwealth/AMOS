@@ -32,7 +32,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "O02 Self-repair / health / work orders",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Q11 | Does the health checker actually detect and change the consumer where it says it does?",
+   "part2_variants_merged": 3
   },
   {
    "id": "CQ-M03",
@@ -48,7 +51,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "O06 Release / deployment truth",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Q11 Which current health fixes reached the production consumer and moved a jointly binding criterion?",
+   "part2_variants_merged": 1
   },
   {
    "id": "CQ-M04",
@@ -128,7 +134,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "O02 Self-repair / health / work orders",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Current runtime auto-repair agent/daemon and its qualified scope",
+   "part2_variants_merged": 1
   },
   {
    "id": "CQ-M09",

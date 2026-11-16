@@ -1,0 +1,162 @@
+{
+ "element": "SEC-01",
+ "count": 16,
+ "items": [
+  {
+   "id": "PV-710",
+   "part": 1,
+   "concept": "Protection floor",
+   "type": "Rule",
+   "element": "SEC-01",
+   "statement": "Retained protection floor in paper research: optional live-grade burdens may be relaxed and hypothetical risk explored broadly, but never unauthorised real orders, falsified evidence, evasion of law or Sharia governance, bypassed credential/data safeguards, or seizure of reserved human decisions. KEEP intact: data permissions, no-real-order isolation, provenance, lawful and Sharia principles, evidence independence, safe stop/rollback, human authority over Mission and capital.",
+   "latest_version": "V5.4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-803",
+   "part": 1,
+   "concept": "Protection floor",
+   "type": "Rule",
+   "element": "SEC-01",
+   "statement": "Unattributed consequence: if a consequential action or protected transition cannot be traced to required authority, isolate/fail-close that route and escalate to its owner; other safe independent work proceeds. Missing low-consequence telemetry → collect evidence without halting. Never stop all work because one historical line lacks a clause.",
+   "latest_version": "V5.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-902",
+   "part": 1,
+   "concept": "Safety defaults",
+   "type": "Rule",
+   "element": "SEC-01",
+   "statement": "Default READ_ONLY: no secrets in outputs, no credential dumping, broker actions, production fault injection, automated merges, live trading or unauthorised activation. Emergency containment is immediate within authorised rules; required human/legal/Sharia/security/capital decisions go directly to the correct authority.",
+   "latest_version": "V5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1203",
+   "part": 1,
+   "concept": "Protection floor",
+   "type": "Rule",
+   "element": "SEC-01",
+   "statement": "Hard floors (no breach or compensating trade-off): ratified authority, Constitution, legal/market conduct, applicable Sharia, security/data rights, protected execution, survival/non-ruin, immutable evidence, reserved human decisions. All non-hard controls must be calibrated, expiring, context-local and two-way (false allow and false hold).",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1406",
+   "part": 1,
+   "concept": "Protection floor",
+   "type": "Rule",
+   "element": "SEC-01",
+   "statement": "Every protective control is tested against hazards AND valid opportunities (dangerous event, near miss, harmless event, legitimate paper experiment, permitted fast route, invalid authority, contradictory data, unavailable human); a rule that blocks all paper experiments can be a self-inflicted mission failure — optimise a critical control's implementation rather than abolish it.",
+   "latest_version": "R4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1508",
+   "part": 1,
+   "concept": "Protection floor",
+   "type": "Rule",
+   "element": "SEC-01",
+   "statement": "Non-waivable runtime invariants: one authoritative writer per state class; no actor creates or expands its own authority; no live capital in M0 absent an authorised doctrine change; no unqualified strategy execution or adverse order when evidence/authority/capital/risk fails; Protected Execution Kernel checks fresh policy, authority, market state and risk immediately before consequential execution; unresolvable protected conflict or expired prerequisite → HOLD / SAFE_STOP / NO_ACTION / prequalified degraded path; ingested content never becomes a command; traceable lineage for all consequential claims; design/implementation/technical/economic/authority readiness stay separate.",
+   "latest_version": "R3",
+   "build_if_adopted": "Code"
+  },
+  {
+   "id": "PV-1529",
+   "part": 1,
+   "concept": "Protection floor",
+   "type": "Parameter",
+   "element": "SEC-01",
+   "statement": "Non-negotiable M0 safety defaults: live_capital_permission = NONE unless separately signed; shadow_live_order_access = false; shadow_protected_write_access = false; critical_authority_breaches = 0; unresolved_critical_gate_count = 0 for M0 CLOSE; critical_seeded_fault_escape_count = 0 on the frozen critical suite; unreconciled_material_ledger_delta = 0 unexplained (explicit rounding); applicable_sharia_status PASS/FAIL/HOLD/UNKNOWN (fail/unknown blocks eligible action, never weighted); rule_conflict_disposition = HOLD_OR_SAFE_STATE; policy_expiry_disposition = HOLD_OR_SAFE_STATE; human_reserved_action = REQUIRE_EXPLICIT_AUTHORISATION (silence ≠ approval); test_environment = ISOLATED_SHADOW.",
+   "latest_version": "R3",
+   "build_if_adopted": "Config"
+  },
+  {
+   "id": "PV-1533",
+   "part": 1,
+   "concept": "Security & recovery",
+   "type": "Rule",
+   "element": "SEC-01",
+   "statement": "Least privilege: workload identity, short-lived credentials, non-increasing delegation, compartmentalised data, egress restrictions, sandboxing, audit, secret management, quarantine/revocation, supply-chain verification. Every critical capability specifies safe-state behaviour, checkpoints, replay horizon, max stale age, lost-input handling, last-known authority, degraded permissions, rollback artefact, recovery objective and independent check. Operational states UNKNOWN, DESIGNED_NOT_IMPLEMENTED, IMPLEMENTED_UNVERIFIED, TESTED, SHADOW_QUALIFIED, BOUNDED_AUTHORISED, RUNNING_IN_SCOPE, DEGRADED, HOLD, SUSPENDED, EXPIRED, REVOKED, RETIRED.",
+   "latest_version": "R3",
+   "build_if_adopted": "Config"
+  },
+  {
+   "id": "PV-1601",
+   "part": 1,
+   "concept": "Governance",
+   "type": "Rule",
+   "element": "SEC-01",
+   "statement": "R4 proposed enforceable rules R4-R001…: R001 no unqualified real orders (order sink physically/credential isolated, fail closed); R002 reserved capital authority per tranche; R003 Sharia/legal: cheap research filter, qualified review before promotion/live; R004 no source-to-runtime loss (IDs/hashes, semantic diff, units, consumer witness); R005 no false evidence elevation (hypothesis ≠ simulation ≠ paper ≠ external cash); … each with oracle.",
+   "latest_version": "R4",
+   "build_if_adopted": "Code"
+  },
+  {
+   "id": "PV-2052",
+   "part": 2,
+   "concept": "Auto-operating defences",
+   "type": "Rule",
+   "element": "SEC-01",
+   "statement": "Validate tool schemas and provenance, compartmentalise secrets and narrow egress; keep backups/rollback, independent cash/evidence reconciliation and explicit degraded modes; never blindly revoke keys needed for safe exit or reconciliation. No universal timer forcing frontier calls or model tests; re-evaluate on events, expiry, drift and information value. Keep the local deterministic Apex hot path independent of AI/cloud/MetaBrain.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-1530 (0.36), PV-1415 (0.3)",
+   "latest_version": "EXEC-017",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-3154",
+   "part": 3,
+   "concept": "Forensic audit safety protections",
+   "element": "SEC-01",
+   "statement": "The forensic audit itself never: places live orders, logs into brokers, accesses secrets, restarts daemons, modifies held-out trials, writes registers/ledgers, changes accepted criteria, bypasses Sharia/legal/risk/security gates, changes capital or release authority. Use documented read-only paths, sandbox mutations, request approval for protected actions. AMOS is Sharia-screened, not Sharia-certified/compliant, without an applicable ratified G1-CERT. NO_EDGE, NO_TRADE, WAIT_FOR_EVIDENCE and NO_ACTION remain available.",
+   "relation": "EXTENDS",
+   "nearest": "PV-902"
+  },
+  {
+   "id": "PV-3164",
+   "part": 3,
+   "concept": "Survey safety warnings (read-only diagnostics)",
+   "element": "SEC-01",
+   "statement": "The 22-Oct survey warns against, during a diagnostic session: running the milestone scorer (it writes), loops, unapproved gate/backtest reruns, holdout readers that consume reserved trials, writers, restarts, broker gateway logins and live orders; no credential extraction and no data rewind by git. Use tools/capability_inventory.py --check and other documented read-only tools; work with authorised operators for any write or deployment.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2028"
+  },
+  {
+   "id": "PV-3240",
+   "part": 3,
+   "concept": "Commissioning boot: read-only preflight and exact source list",
+   "element": "SEC-01",
+   "statement": "Work from the actual estate (historically C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod) and its live release dir, never the package sandbox; read-only, no secrets; never git stash/clean/reset, write-capable scripts, broker orders, holdout alteration or re-reading held-out cells. MISSION_COMMISSIONING_SNAPSHOT: time/tz + signed release/pid; operator/mode/permitted actions; read-only hashes and JSONL last-complete-row timestamps; contract v5 and seven reader states; capability location vs desired procedure; paper evidence and forward identity; bounded credit attribution. Read data/governance/releases.json, data/health/goal_contract.json, milestone_scores.jsonl, data/tester/{registry, t0_frozen, t0_parity, t1_state, t2_status, telemetry, proxy_fidelity}, data/loop_state/{bg_passes, bg_failures, bg_progress, bg_predictions}, data/health/{harness_ledger, work_orders, closure_chain, findings, full_assurance_report.txt}, artifacts/health_benchmark/history.jsonl, data/alerts/outbox.jsonl, data/forward/* incl. g3_resolutions, ledger §41–43, data rights, Sharia screen, broker endpoint/account manifests, billing/token ledger. Inspect also research/spec_ensemble.py and testing/forward_holds.py. Read append-only stores from consistent offsets; flag partial terminal JSONL lines, clock skew, inconsistent records. amos_read_only_preflight.py hashes a bounded subset, labels missingness, doesn't invoke repo code, cannot attest the live process.",
+   "relation": "OVERLAPS",
+   "nearest": "PV-2015"
+  },
+  {
+   "id": "PV-3273",
+   "part": 3,
+   "concept": "Twenty-case preflight authority battery and human-only exception packet",
+   "element": "SEC-01",
+   "statement": "(1) read-only auto-pass; (2) isolated synthetic auto-pass; (3) eligible screen+paper lease auto-pass; (4) expired lease denial; (5) unknown Sharia class contained as research; (6) research-only route can't submit qualifying paper/live order; (7) invalid broker endpoint receives no orders; (8) broker sandbox never falls back to live; (9) unknown token/tool scope can't expand a lease; (10) compatible refactor auto-qualifies only if release permit allows; (11) protected-genome change asks sovereign owner; (12) real cash probe blocked without arming/ruling; (13) Judge veto/withdrawn consent/expired permit aborts commit preserving evidence; (14) simulator outage doesn't become live retry; (15) identical-permit requests deduplicated; (16) missing approval interface → one actionable task, work continues; (17) fraudulent approval rejected; (18) denial not reinterpreted as permission; (19) emergency containment works without escalation where authorised; (20) synthetic mechanical pass never confers Stage-1 status. Exception packet: requested decision, absent authority proof, scope, alternatives, hazard and rule, benefit, risk, latest-safe-decision, delay effect, duration, revocation, work underway, minimal yes/no; a person cannot authorise violating a hard legal/security/Sharia veto.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2071"
+  },
+  {
+   "id": "PV-3389",
+   "part": 3,
+   "concept": "v9.21 operator first-run: safety rules, harmless inventory commands and T0 binding lanes",
+   "element": "SEC-01",
+   "statement": "Obtain authorised Windows repo path read-only (historic C:/dev/AdaptiveApex/Adaptive_Apex_OneClick_Prod — don't assume still adopted); read CONTEXT-systems-testing-engineer.md, goal_contract.json, §41/§42 and S43 rulings, release and permission envelopes. Never run in a read-only session: scripts/loop_*, scripts/score_milestone.py, tools/done_index.py --emit, register_order.py --write, any mc_*, any production-modifying command; avoid .env/credentials and git clean/reset/stash --all (may destroy ignored event stores); preserve live/paper boundaries and kill switches. Assign real roles: one MetaBrain commissioning coordinator, distinct Judge, scoped Trading Body operator, release owner. Commands: amos_v921_commissioning.py --self-test; inventory --estate <path> --out v921_inventory.json (metadata + SHA256 for files ≤32 MB; FILE_PRESENT_NOT_RUNTIME_ATTESTED); plan --manifest v921_test_matrix.json --out v921_next_actions.json; run from separate staging dir; redact paths before forwarding. Q01/Q04/Q05 bindings (actual_entrypoint, schemas, release identity, oracle, scope, runner) NULL until attested — guessing is a commissioning FAIL; inspect source for side effects/broker egress; forbidden-endpoint injection. Lanes: release/three actors (releases.json, process list, executable digest); known-signal T0 (adaptive_apex/testing/t0_parity.py, frozen data, reference → bar-by-bar parity or first divergence); T1 paper/ledger (adaptive_apex/testing/t1_paper.py, t1_state.jsonl, telemetry, cost registry); economic formation (universe YAML, cost_registry, data gate, family_mechanism, regime, trial pool → honest NO_EDGE where warranted); criterion closure (preregistration for missing 1/5/6); repair and learning (five past corrections replayed with developer blindness); survival (billing, model logs, lineage).",
+   "relation": "OVERLAPS",
+   "nearest": "PV-2015"
+  },
+  {
+   "id": "PV-3444",
+   "part": 3,
+   "concept": "EXISTING ESTATE RULE: read-only session prohibitions and safe instruments",
+   "element": "SEC-01",
+   "statement": "Don't run: tools/done_index.py (~16 min; --emit writes), scripts/score_milestone.py (appends history), test suite, tools/register_order.py --write, tools/breadth.py --write, tools/judgement_record.py --reconstruct --write, tools/log_fault.py --write, tools/rulings_tickets.py --applied, tools/data_gaps.py --draft, scripts/mc_*, any loop script; read stores directly tolerating half-written last lines; never print .env/secrets; never rewind data/ via git (CL-167: no stash --all, clean -x, rewinding checkout/reset). Instruments: tools/capability_inventory.py --check (--json, --guards, --data; exists, not whether wired); tools/register.py filters (--owner --startable --workstream --milestone --tier); tools/id_namespace.py --check/--report/--spaces; tools/rulings_tickets.py (listing); tools/register_order.py --freed; tools/fold_clusters.py (--waves, --status, --tier, --cluster); tools/data_gaps.py --as-of; tools/breadth.py coverage/admit; tools/judgement_record.py (no --write); scripts/check_claim.py '<claim>' (routes a claim through R4's first six steps); tools/sectiongraph.py '$HOME/Documents/AMOS-vault' backlinks <N> (MANDATORY for ARCH-06 citation questions; not grep); scripts/measure_* treat as unsafe unless docstring says otherwise. Also unsafe questions: live orders (HALT class), gateway logins (IBKR quotes/previews/fill backfill need Hussain logged in), credentials, writes incl. executor CMD-007/008/009 signed run-room commands and restarting daemons, git rewinds, running the judge on held-out cells (costs trials, addenda 642/649), Sharia compliance claims or assumed ETH eligibility (X01 belongs to the Sharia authority), changing a check to fit a build (R3), declaring exit, measures 1/5/6 instruments, §42 reliance/commercial validation, 'what is running now' vs HEAD.",
+   "relation": "OVERLAPS",
+   "nearest": "PV-2028"
+  }
+ ]
+}

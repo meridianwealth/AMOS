@@ -16,7 +16,10 @@
    },
    "answer_depends_on": "owner decision",
    "lens": "—",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "6/current successor and preserved source hash?",
+   "part2_variants_merged": 2
   },
   {
    "id": "CQ-A02",
@@ -32,7 +35,10 @@
    },
    "answer_depends_on": "owner decision",
    "lens": "O04 Governance / authority / approvals",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Current source conflicts and human authority to adjudicate",
+   "part2_variants_merged": 1
   },
   {
    "id": "CQ-A03",
@@ -48,7 +54,10 @@
    },
    "answer_depends_on": "market time / sample",
    "lens": "T04 Timeframe / holding period / signal decay",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "What can be green while outcome is bad",
+   "part2_variants_merged": 2
   },
   {
    "id": "CQ-A04",
@@ -64,7 +73,10 @@
    },
    "answer_depends_on": "live system read",
    "lens": "T03 Universe & instrument selection",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": "Part 2 (EXEC-009) adds a concrete first-pass cash-feasibility check at actual funded capital (reference script first_pass_cashflow_feasibility.py).",
+   "part2_variant_example": "Q15 | Is first-pass operating cash feasibility plausible at actual fully funded capital?",
+   "part2_variants_merged": 4
   },
   {
    "id": "CQ-A05",
@@ -112,7 +124,10 @@
    },
    "answer_depends_on": "owner decision",
    "lens": "O04 Governance / authority / approvals",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Q19 | Who is empowered to sign which repair, paper step, instrument decision or funded order?",
+   "part2_variants_merged": 4
   },
   {
    "id": "CQ-A08",
@@ -128,7 +143,10 @@
    },
    "answer_depends_on": "owner decision",
    "lens": "T23 Behavioural / operator override / human factors",
-   "related_lf": null
+   "related_lf": null,
+   "part2_extension": null,
+   "part2_variant_example": "Q16 Which human approval is genuinely necessary and which can be leased for R0/R1/R2?",
+   "part2_variants_merged": 2
   }
  ]
 }

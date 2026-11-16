@@ -1,0 +1,38 @@
+{
+ "element": "PORT-01",
+ "count": 3,
+ "items": [
+  {
+   "id": "PV-1211",
+   "part": 1,
+   "concept": "Opportunity",
+   "type": "Definition",
+   "element": "PORT-01",
+   "statement": "Three opportunity portfolios under one resource governor: P-A Apex tradable opportunities (active primary); P-B organism/milestone opportunities (cheapest modifications improving mandatory proof — engineering ≠ trading edge); P-C commercial cash generation (latent separate Body: one problem, one paying segment, one offer, one acquisition/delivery path; concierge first; cannot displace Apex's binding proof without an authorised allocation decision). Never combine projected sales and simulated returns into fictitious settled cash.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1410",
+   "part": 1,
+   "concept": "Capital allocation",
+   "type": "Output contract",
+   "element": "PORT-01",
+   "statement": "Investment Opportunity-Cost Passport: compare no trade/lawful cash reserve, available eligible sukuk, Sharia-screened passive equity, S&P 500 total-return/inflation reference (context only) and active Apex trading, matched on currency, dates, reinvestment, volatility, tails, liquidity, tax, capacity, fees, custody. Opportunity loss decomposed: exAnteFeasibleSelectionRegret, avoidableExecutionShortfall, dataDiscoveryBlindness, unnecessaryDelay, implementationRouteWaste, capacityOpportunityLoss, rationalAbstention, hindsightOnlyUnknown.",
+   "latest_version": "R4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2045",
+   "part": 2,
+   "concept": "No universal fixed trading rules",
+   "type": "Rule",
+   "element": "PORT-01",
+   "statement": "Reject universal fixed rules (1–2% risk per trade, minimum 1:2 or 1:3 R/R, fixed stops, 'never average down', 'high volume ensures exit', mandatory higher-timeframe alignment, automatic downsizing after every win). Derive calibrated trade/strategy/portfolio limits from capital, gap/tail loss, correlation, liquidity, edge, leverage restrictions and authority; stop distance is one sizing input. Thresholds come from the actual venue and survival mandate, never from a specification. Adopt as-is: drawdown-recovery asymmetry, cash as a qualified position, slippage/fee drag, gap risk, simplicity. Choose no trade when the next risk unit is dominated; exit when remaining lower-bound net value is below an approved alternative; never trade for activity or sample quotas.",
+   "relation": "New in Part 2",
+   "nearest": "PV-1530 (0.21), PV-041 (0.19)",
+   "latest_version": "ATP-031-050",
+   "build_if_adopted": "None (reference/decision rule)"
+  }
+ ]
+}

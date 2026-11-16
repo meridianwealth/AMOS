@@ -44,6 +44,16 @@
   },
   {
    "id": "LF19.07",
+   "role": "Probe (open)",
+   "text": "Which lessons from the learning loop have been reused successfully on a new case, and which were relearned?"
+  },
+  {
+   "id": "LF19.08",
+   "role": "Probe (open)",
+   "text": "Which questions were answered differently by two runs, and why?"
+  },
+  {
+   "id": "LF19.09",
    "role": "Double-down (converge)",
    "text": "Score each question by decisions changed and days saved; retire non-performers; generate new questions for the emptiest lenses."
   }

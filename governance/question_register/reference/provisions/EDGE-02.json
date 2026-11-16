@@ -1,0 +1,35 @@
+{
+ "element": "EDGE-02",
+ "count": 3,
+ "items": [
+  {
+   "id": "PV-1305",
+   "part": 1,
+   "concept": "Maths & algorithms",
+   "type": "Output contract",
+   "element": "EDGE-02",
+   "statement": "AlgorithmPassport per material equation/model: id, intended decision, typed as-of inputs, legal modes, formula/reference implementation, assumptions, output/horizon/units, precision & rounding, estimator & dependencies, uncertainty, benchmark/challenger, falsifier, deterministic fixtures, metamorphic/property checks, holdout discipline, cost, code hash, consumer, independent examiner, drift/expiry, rollback.",
+   "latest_version": "R5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1306",
+   "part": 1,
+   "concept": "Maths & algorithms",
+   "type": "Parameter",
+   "element": "EDGE-02",
+   "statement": "Reference formulas: E[net/trade] = p_win·mean_gross_win − (1−p_win)·mean_gross_loss − E[all_costs] (incl. no-fill, partials, fees, spread, slippage, FX, tax, impact; don't double-count embedded costs); Brier = mean((p_i − y_i)²) on predeclared binary targets with known-at probabilities (also log loss; per-regime calibration; serial correlation reduces effective N; sharpness without calibration ≠ competence); incremental decision value = E[utility(selected)] − E[utility(best eligible feasible alternative)] after full cost — never overriding hard gates; value of information only where expected decision improvement > total cost/delay, else bounded reversible pilots. Milestone completion time = longest necessary AND-dependency chain incl. shared resources and correlated rework.",
+   "latest_version": "R5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-3122",
+   "part": 3,
+   "concept": "Intelligence hierarchy (tested separately)",
+   "element": "EDGE-02",
+   "statement": "A correct execution trace does not show a regime model is accurate, an edge is real or conviction calibrated. Test independently: sensing accuracy → regime classification/change-point quality → mechanism/edge validity → forecast discrimination and calibration → confidence and conviction calibration → decision quality incl. abstention → order/execution semantics → evidence and net outcomes → learn-to-learn/transfer. Each consequential inference carries predecision timestamp, target, units, horizon, regime, uncertainty, missing-information flag, outcome, baseline, calibration and recorded usage, routed through a typed consumer contract. Too few prospective cases → INSUFFICIENT_CALIBRATION_DATA. Attribute poor outcomes to sensing, model, economics, intent, implementation, execution loss or market randomness.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1304"
+  }
+ ]
+}

@@ -1,0 +1,241 @@
+{
+ "count": 33,
+ "use": "Fold-in issues. OPEN items must surface in STATUS.md \"Decisions needed\" until resolved.",
+ "items": [
+  {
+   "id": "IS-01",
+   "area": "Structure",
+   "finding": "Part 1 is one handbook in 20 versions (R3 → R4 → R5 → R6.1 → V1 → V2 → V3 → V4 → V5 → V5.1 → V5.4 → V5.5 → V5.6 → V5.7 → V5.8 → V5.9 → V6.0 → V6.2 → V6.2.1, plus a user chat). The masters repeat earlier masters word for word: 414k words in total, 119k unique (71% duplication).",
+   "recommendation": "Fold in only canonical items (Provisions, Questions_Canonical, Element_Profiles); treat masters as archive.",
+   "status": "RESOLVED (register built)"
+  },
+  {
+   "id": "IS-02",
+   "area": "Controlling layer",
+   "finding": "Current controlling text is V6.2.1 (anti-self-blocker) over the V6.2 standard, atlas and workflow. V6.0, V5.9 and V5.8 are retrieved as references. Everything older is historical.",
+   "recommendation": "Treat Source status 'Current (V6.x)' as the default fold-in candidates; others only where they add something V6 lacks.",
+   "status": "INFO"
+  },
+  {
+   "id": "IS-03",
+   "area": "Vocabulary conflict",
+   "finding": "Overlapping vocabularies: 4 answer-state sets, 8 action/disposition sets, 6 closure ladders, 7 economic-evidence ladders, 3 Judge verdict sets, 3 search-depth schemes, 3 component-state sets.",
+   "recommendation": "Choose one canonical set per family (recommendations in Vocabularies) before folding in, mapped to whatever vocabulary Apex already uses.",
+   "status": "OPEN — decision needed (Hussain)"
+  },
+  {
+   "id": "IS-04",
+   "area": "Label collision",
+   "finding": "V6.0 E0–E8 and R6.1 E0–E9 use the same labels with different meanings (e.g. E3 = 'historically challenged' vs 'historical falsification'; E8 = 'external net cash' vs 'retention & scale').",
+   "recommendation": "Rename one ladder (suggest keep V6.0, rename R6.1 to R-E0…R-E9) or drop R6.1's.",
+   "status": "RESOLVED by decision 2 (labels)"
+  },
+  {
+   "id": "IS-05",
+   "area": "Schema defect (tested)",
+   "finding": "The V5.5 mission-to-cash schema accepts 5 contradictory success claims; the V5.8 schema accepts placeholder receipts. See Schema_Tests.",
+   "recommendation": "If either schema (or its equivalent) is live in the Apex evidence reader, this is a real false-PASS risk. AMOS should check which schema the estate actually uses.",
+   "status": "OPEN — verify in estate (schema now enforced by register validator)"
+  },
+  {
+   "id": "IS-06",
+   "area": "Unverified estate claims",
+   "finding": "Historical claims needing estate verification: 22 Oct 2026 milestone status 0 MET / 6 UNMEASURED / 1 NOT_MET; 4/30 paper sample; release divergence; slow backtests and no paper trading (PDF, 7 Nov); IBKR/Kraken venues; first failing layer L2–L3; ~160 bps Kraken observation; reader accepting fabricated PASS. See Provisions with status 'Unverified claim / gap'.",
+   "recommendation": "Send to the AMOS assistant first: they change which provisions are D0 vs D2.",
+   "status": "OPEN — verify in estate (live-review)"
+  },
+  {
+   "id": "IS-07",
+   "area": "Milestone semantics",
+   "finding": "The current milestone contract is unresolved: M0 vs MEGS-001 M5.stage1_exit (seven criteria). R3 also references a legacy 'M0 Constitutional Foundation' label. The M1–M4 ladder is described but not signed.",
+   "recommendation": "Provide the signed current milestone and criteria. Without them, every 'milestone effect' column stays NOT_ESTIMABLE.",
+   "status": "RESOLVED by decision 1 (M5.stage1_exit)"
+  },
+  {
+   "id": "IS-08",
+   "area": "Capital ladder conflict",
+   "finding": "R4: $10k → 25k → 50k → 100k → 250k → $500k (illustrative). Source PDF v1.2: $10k → $100k ladder (postponed). Neither is ratified.",
+   "recommendation": "Fold in as an unratified reference only; capital authority stays reserved for you.",
+   "status": "OPEN — decision needed (Hussain)"
+  },
+  {
+   "id": "IS-09",
+   "area": "Missing artefacts",
+   "finding": "Referenced but not in Part 1: V6.1 package and CONTROLLING_STANDARD_V6_1.md; V5.3 handbook; V5.2; source PDFs v1.0 (SHA cb3dec51…) and v1.2; catalogs (148 targets, 105 seeds, 50 atomics, 54 gaps, 16 probes, AUDIT_CATALOG.json, SOURCE_COVERAGE_CROSSWALK.json); atomic_answer.schema.json; TYPE_SPECIFICATION_ATLAS.json; R4 schema bundle (12 schemas); V3 schemas; audit_report.schema.json; AMOS v4.1 master; apex_qualification.py (28 offline tests); prompts/ folder.",
+   "recommendation": "Check whether Parts 2–3 contain them; otherwise confirm they are not needed.",
+   "status": "RESOLVED by decision 4 (proceed without; known gap)"
+  },
+  {
+   "id": "IS-10",
+   "area": "Build vs reference",
+   "finding": "Of 392 provisions, 381 need no build (decision rules and references). 11 would need code or config if adopted: PV-140, PV-211, PV-324, PV-412, PV-517, PV-1103, PV-1508, PV-1529, PV-1530, PV-1533, PV-1601.",
+   "recommendation": "These form the gated build register (Tier 4), not built until materiality is proven.",
+   "status": "GATED — build proposals only"
+  },
+  {
+   "id": "IS-11",
+   "area": "Numbers & thresholds",
+   "finding": "All numeric values in the pack (cost bps, horizon ladder, sample sizes, Sharpe floors, capital rungs) are unratified. The pack itself rejects universal thresholds.",
+   "recommendation": "Fold in as labelled assumptions or proposed research rules only.",
+   "status": "INFO"
+  },
+  {
+   "id": "IS-12",
+   "area": "Questions",
+   "finding": "606 raw questions → 132 canonical. 240 come from the V4 bank (qualified, source-bound); the rest are mixed. Each canonical question is written in qualified form.",
+   "recommendation": "Use Questions_Canonical as the AMOS question list; Question_Trace keeps every original wording.",
+   "status": "INFO"
+  },
+  {
+   "id": "IS-13",
+   "area": "Self-referential risk",
+   "finding": "The documents mostly regulate the examiner and the handbook itself (anti-self-blocker, admission, demotion). Adopting all of them would contradict their own rule.",
+   "recommendation": "Fold in by default only V6.2.1's admission rule, the canonical vocabularies and the question set; everything else is selected by materiality.",
+   "status": "OPEN — decision needed (Hussain)"
+  },
+  {
+   "id": "IS-14",
+   "area": "Structure",
+   "finding": "Part 2 is the SFD/MEGS lineage: MEGS-001 → MDC-001 → MDA-002 → FFI-001 → SFD-EXEC-001…019 (22 Oct–3 Nov 2026), plus trading-principles dispositions (ATP) and the AMOS-1.2 chat (latest; proposes amendments to EXEC-019). Each version embeds all earlier ones byte-for-byte: 2,428 files → 340 unique (86% duplicate files); 2.94M words → ~267k words of distinct content.",
+   "recommendation": "Fold in only canonical items (P2_Provisions, P2_Questions_New/CQ_Updates, the six register tables). Treat masters and inheritance folders as archive.",
+   "status": "RESOLVED (register built)"
+  },
+  {
+   "id": "IS-15",
+   "area": "Controlling layer",
+   "finding": "Latest controlling text is SFD-EXEC-019 (Judge-verified route, self-knowledge, minimum active configuration), with AMOS-1.2 chat proposals on top (conviction-to-cash, continuous simplification, compounding momentum, edge mastery). All are self-declared DOCUMENTARY_ADOPTION_CANDIDATE / NOT_RATIFIED / NOT_DEPLOYED.",
+   "recommendation": "Use “Latest version” to prefer EXEC-019/AMOS-1.2 wording; earlier versions only where they add something.",
+   "status": "INFO"
+  },
+  {
+   "id": "IS-16",
+   "area": "Milestone semantics (narrows IS-07)",
+   "finding": "Part 2 names the seven Stage-1 (v5) criteria S1-1…S1-7 (value proposition, PRL trail, repeatable paper, precision/recall, reliance, continuation economics, adaptation proposals) with historical 22-Oct states: 0/7 MET (six UNMEASURED, S1-4 NOT_MET). It does not contain the signed current contract, thresholds or readers.",
+   "recommendation": "Confirm whether Stage-1 v5 (seven criteria) is the current milestone, and supply the signed version. See P2_Stage1_Criteria.",
+   "status": "RESOLVED by decision 1"
+  },
+  {
+   "id": "IS-17",
+   "area": "Schema + claim-gate defect (tested)",
+   "finding": "10 Part 2 schemas accept positive claims with null evidence (e.g. B0 7/7 MET, B0 all VERIFIED, route verdict QUALIFIED, closure PASS_ACTUAL_CONSUMER, every clause ADOPT). The packaged claim gate catches null evidence but accepts “TBD” placeholders for an INDEPENDENTLY_ATTESTED 7/7-MET B0 and an OPERATIONALLY_QUALIFIED adoption. Same class as IS-05.",
+   "recommendation": "If Apex/AMOS reads any of these schemas or the gate, there is a real false-PASS risk. AMOS should check which validators the estate actually uses. Fix (if adopted): positive states require resolvable, independently witnessed refs, not just non-empty strings.",
+   "status": "OPEN — verify in estate (register validator rejects TBD; estate gate unverified)"
+  },
+  {
+   "id": "IS-18",
+   "area": "Missing artefacts (extends IS-09)",
+   "finding": "None of the Part 1 IS-09 items are in Part 2. Part 2 adds three of its own, referenced but not attached as raw originals: the signed v9.23.6 integrated master (MEGS_001_v9_23_FINAL_FOLDIN_Master.txt), the AMOS v4.1 master spec, and SCOPE-FE-001 v0.4.",
+   "recommendation": "Check Part 3; otherwise ask the document custodian for byte-original exports.",
+   "status": "RESOLVED by decision 4"
+  },
+  {
+   "id": "IS-19",
+   "area": "Label collision with this register",
+   "finding": "Part 2 uses D0–D5 for documentary adoption grades and Tier 1–4 for frontier tier. This register uses D0–D5 for dispositions and Fold tier 1–4. Part 2 also adds: C1–C6 capability reality, H0–H4 criticality, R0/R1/R2/L1 modes, P0–P5 priority, A/B/C/D routes and a claim ladder.",
+   "recommendation": "Rename this register’s labels to FD0–FD5 and F1–F4 before fold-in (recommended), or rename Part 2’s.",
+   "status": "RESOLVED by decision 2"
+  },
+  {
+   "id": "IS-20",
+   "area": "Canonical conflicts (from Part 2’s own registers)",
+   "finding": "Unresolved, per Part 2: MetaBrain inside AMOS (v4.1) vs one overarching MetaBrain; historical Stage-1 v5/§41/42/46/D7 vs current ratification; P0–P5 priority vs Tier 1–4 qualification; AMOS v4.1 cash-flow goal vs protected mission wording; paper-only/Sharia scope per R0/R1/R2/L1 mode. See P2_Unknowns_Conflicts (Kind = Conflict).",
+   "recommendation": "These are governance decisions. Only the signed Constitution can settle them; the register just lists them.",
+   "status": "OPEN — decision needed (Hussain)"
+  },
+  {
+   "id": "IS-21",
+   "area": "Build vs reference",
+   "finding": "Of 90 Part 2 provisions, 87 need no build. 3 would need build if adopted: PV-2028 (wire offline reference tools to real read-only exports), PV-2036 (local model serving + retrieval), PV-2070 (canonical cash-flow ledger entries). The 207-parameter catalog has every current value UNKNOWN.",
+   "recommendation": "Add to the gated build register (Tier 4). Do not build until materiality is proven.",
+   "status": "GATED — build proposals only"
+  },
+  {
+   "id": "IS-22",
+   "area": "Historical claims needing AMOS",
+   "finding": "Part 2 adds historical estate claims: 23 research passes; paper pool 4/30; ensemble-average → forward point-position mismatch; five absent cost schedules; lagged adopted release; small Kraken probes; IBKR/Kraken accounts UNKNOWN; £10k/£3,000 values (not to adopt); historical file locators (PV-2015).",
+   "recommendation": "Send to AMOS with Part 1 IS-06: they decide D0 vs D2.",
+   "status": "OPEN — verify in estate (live-review)"
+  },
+  {
+   "id": "IS-23",
+   "area": "Simulated content",
+   "finding": "The fifteen-judge board (EXEC-010/011: J01–J15, W00–W12, T01–T40, U01–U32) is SIMULATED design input, not a real independent verdict.",
+   "recommendation": "Use as a test/unknown checklist only. Never cite it as review evidence.",
+   "status": "INFO"
+  },
+  {
+   "id": "IS-24",
+   "area": "Questions",
+   "finding": "218 raw Part 2 questions/unknowns: 194 reinforce 63 existing canonical questions, 15 new canonical questions (CQ-B10, G10, J08, L10, M10, N08, O08–O10, O12, P07, Q07, Q08, R03, R04), 9 fragments marked NOISE. 6 existing CQs get an explicit Part 2 extension (P2_CQ_Updates).",
+   "recommendation": "Add the 15 new CQs to the AMOS question list.",
+   "status": "INFO"
+  },
+  {
+   "id": "IS-25",
+   "area": "Self-referential risk (as IS-13)",
+   "finding": "Much of Part 2 regulates the SFD controller itself. PV-2029 requires SFD to beat a simpler reference or be demoted, which is consistent with V6.2.1 anti-self-blocker.",
+   "recommendation": "Fold in by default only: PV-2041 B0 intake, PV-2010/2011 (no-trade and decision-complete outcomes), PV-2029 kill test, PV-2006 seven-path contract (pending IS-16), and the register tables as the AMOS checklist. Everything else by materiality.",
+   "status": "OPEN — decision needed (Hussain)"
+  },
+  {
+   "id": "IS-07 (update)",
+   "area": "Milestone identity",
+   "finding": "Part 3 CONTEXT audit: Stage-1 = M5.stage1_exit under goal contract v5 (ratified 2026-09-11, addendum 262). M1.first_real_fill completed. M2.100k, M3.living_book, M4.multi_user drafted; M2 ratified:false. AMOS M0/M1 map in MEGS is a separate numbering.",
+   "recommendation": "Treat M5.stage1_exit/contract v5 as the target milestone; record MEGS M0/M1 as internal phases only.",
+   "status": "UPDATE — see base issue"
+  },
+  {
+   "id": "IS-18 (update)",
+   "area": "Missing artefacts",
+   "finding": "Confirmed absent from all 521 Part 3 files: v9.23.6 integrated master (incl. 48 cases, 30-capability and 12-question registers), AMOS v4.1 master spec, SCOPE-FE-001 v0.4.",
+   "recommendation": "Request byte-original exports from the custodian.",
+   "status": "UPDATE — see base issue"
+  },
+  {
+   "id": "IS-19 (update)",
+   "area": "Label collisions",
+   "finding": "Part 3 adds 14 colliding label families (see P3_Label_Collisions). Two are high-risk because they reuse live estate IDs: F01–F40 vs estate F01–F102 clusters; T00–T18 vs tester T0–T3.",
+   "recommendation": "Rename on fold-in (SF-, CT18-, FD-, FT- prefixes). Estate IDs stay canonical.",
+   "status": "UPDATE — see base issue"
+  },
+  {
+   "id": "IS-21 (update)",
+   "area": "Gated builds",
+   "finding": "Part 3 adds candidate builds: bind 20 reference scripts to real read-only exports (adapter binding records); 27 P0 bindings in the 78-test plan; LH restart receipts; CT intervention receipts; SFR risk-edge metric. All reference-only; none proven material.",
+   "recommendation": "Add to gated build register at Tier 4 until materiality shown.",
+   "status": "UPDATE — see base issue"
+  },
+  {
+   "id": "IS-26",
+   "renamed_from": "IS-22 (new) in P3_Issues (collided with Part 2 IS-22–25)",
+   "area": "Packaging defects",
+   "finding": "v9.23.3 checker cannot run from its own package (templates misplaced); v9.20 snapshot tool depends on a template outside its folder; v9.23.5 nests v9.23.4 → v9.23.3 → v9.23.2 recursively (heavy duplication).",
+   "recommendation": "Fix only if the tools are adopted.",
+   "status": "INFO (packaging; fix only if tools adopted)"
+  },
+  {
+   "id": "IS-27",
+   "renamed_from": "IS-23 (new) in P3_Issues (collided with Part 2 IS-22–25)",
+   "area": "Templated gap findings",
+   "finding": "The 66 \"OPEN\" findings in the v9.14 gap report are generated by a checker from an empty template (5 codes), not observed defects.",
+   "recommendation": "Do not count them as 66 estate issues; carry as 5 evidence gaps.",
+   "status": "INFO (gap report is templated)"
+  },
+  {
+   "id": "IS-28",
+   "renamed_from": "IS-24 (new) in P3_Issues (collided with Part 2 IS-22–25)",
+   "area": "Test-family overlap",
+   "finding": "284 defined tests across 9 families overlap heavily (IC crosswalk maps all 24 IC cards onto the 78-matrix; v9.19 crosswalk maps 40 concerns onto T00–T18). No test has ever run.",
+   "recommendation": "Fold the 78-matrix as the single canonical test set; keep others as crosswalked views.",
+   "status": "RESOLVED by decision 3 (78-matrix)"
+  },
+  {
+   "id": "IS-29",
+   "renamed_from": "IS-25 (new) in P3_Issues (collided with Part 2 IS-22–25)",
+   "area": "Estate fact reconfirmed",
+   "finding": "Offline check of the immutable 22-Oct baseline: Stage-1 0/7 MET (6 UNMEASURED, S1-4 NOT_MET from 8-Aug gate); 148 commits ahead of adopted release; 150 open health WOs (148 diagnosed); largest paper pool 4/30; ETA NOT_ESTIMABLE.",
+   "recommendation": "Use as the B0 reference point for cross-referencing current state.",
+   "status": "INFO (baseline reconfirmed)"
+  }
+ ]
+}

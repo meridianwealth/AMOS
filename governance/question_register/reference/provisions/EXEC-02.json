@@ -1,0 +1,129 @@
+{
+ "element": "EXEC-02",
+ "count": 13,
+ "items": [
+  {
+   "id": "PV-132",
+   "part": 1,
+   "concept": "Edge & execution",
+   "type": "Rule",
+   "element": "EXEC-02",
+   "statement": "Trading maths: NetExecutableValue(π) = expected attainable exit value − attainable entry cost − legitimate fees/impact/borrow/funding − adverse tail & opportunity costs. Ask-entry/bid-exit already include the spread — never subtract it twice. Long round trip: qty × (exit_bid − entry_ask) − incremental fees/impact. Reference price must reflect when Apex could actually decide and reach the venue, not the event timestamp or midpoint. A touched limit is not a fill; record missed trades, partials and adverse selection; label broker-simulated vs exchange-derived shadow fills differently.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-137",
+   "part": 1,
+   "concept": "Edge & execution",
+   "type": "Procedure",
+   "element": "EXEC-02",
+   "statement": "If prediction is useful but costs exceed margin → change horizon, venue or execution method via bounded matched shadow; if prediction is not useful → reject the hypothesis and move to the next eligible mechanism; if evidence unknown → continue locked prospective sample, never invent fills; if NO_TRADE is best → no forced paper order.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-306",
+   "part": 1,
+   "concept": "Edge & execution",
+   "type": "Rule",
+   "element": "EXEC-02",
+   "statement": "Optimise the end-to-end economic path: eligible event → feed/known-at → scanner → prediction → strategy/NO_TRADE → arrival quote → paper order → fill/non-fill → exit → net reconciliation → repeatability. Find the first stage losing net opportunity, not the slowest computation; don't invent strategies when the signal predicts but execution loses edge, and don't optimise fills when the signal has no predictive value.",
+   "latest_version": "V5.9",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-315",
+   "part": 1,
+   "concept": "Edge & execution",
+   "type": "Rule",
+   "element": "EXEC-02",
+   "statement": "Evidence denominator includes non-fills, partial fills, exit delays and cancelled intents. Record opportunity observed → predicted gross move → move remaining at entry → net obtainable outcome → net paper ledger; use actual venue fee tier and measured quote/latency distributions. Positive mid-price changes are never tradable profits.",
+   "latest_version": "V5.8",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-316",
+   "part": 1,
+   "concept": "Parameters (historical)",
+   "type": "Parameter",
+   "element": "EXEC-02",
+   "statement": "Historical cost figures are UNVERIFIED labelled assumptions, not active prices: illustrative ~160 bps Kraken round trip (semantics unclear, must be reproduced); provisional ~120 bps round-trip and ~180 bps stress. Preserve as labels until actual route evidence supersedes them.",
+   "latest_version": "V5.8",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-510",
+   "part": 1,
+   "concept": "Paper evidence",
+   "type": "Rule",
+   "element": "EXEC-02",
+   "statement": "Execution-quality tests only if relevant: decision-delay distributions; spread at intent and arrival; depth by size; trade-through/queue conservatism; partial/non-fill; rejects; paper vs replayed slippage; impact/capacity at real size; tiered fees; normal vs adverse spreads; NO_TRADE/false-hold opportunity cost. Sub-minute models need much stronger quote/timing evidence than 24h models.",
+   "latest_version": "V5.6",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-3193",
+   "part": 3,
+   "concept": "Witnessed economic and evidence-production waterfall",
+   "element": "EXEC-02",
+   "statement": "Per strategy/venue: authorised instrument/venue → PIT data/API rights/freshness/units → regime state and uncertainty → edge hypothesis and mechanism → pre-registered strategy and prediction → conviction distinct from authority → Judge/first-read holdout and comparator → net fee/spread/FX/slippage/capacity/latency feasibility → candidate intake and T0 parity → paper intent/fill/closed independent observation → maturation/pooling/precision → scorer consumption → eligible exit evidence → reserved declaration. At each step: expected opportunity count, eligible count, rejected/parked/unmeasured count, exact rule/reason, true independent effective sample, process/release identity, source, opportunity cost. For 4/30: first verify closed-trade vs fill accounting, family/venue pooling, signal frequency, deployment and eligibility; then compare 30 with a prospectively designed admissible alternative (power, effect size, correlation, optional stopping, selection bias, valid holdout); no retrospective pass-line adjustment — the question is whether a stronger design legitimately reduces time, not relaxing the standard. Larger paper counts ≠ statistical independence or executable profit.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1200"
+  },
+  {
+   "id": "PV-3245",
+   "part": 3,
+   "concept": "Economic inference and evidence feasibility formula",
+   "element": "EXEC-02",
+   "statement": "Pre-register estimand and mechanism; compare net return and downside with no-trade, buy-and-hold where apt, best simple strategy; account for all trials, first-read holdout, friction/rebalance costs, selection bias, serial dependence, multiple assets/timeframes, lookahead; report estimate, lower bound, effective independent N, regime stability, adverse conditions, paper opportunity rate; keep DO_NOT_TRADE as a comparator. Qualified event rate = eligible-opportunity rate × rule-admission × completion × evidence acceptance, adjusted for regime occupancy and dependence, uncertainty propagated with wait-time tails; use linked event-level transitions, not correlated marginals; no observed completed paper rate → ETA_NOT_ESTIMABLE and start legitimate forward capture.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1210"
+  },
+  {
+   "id": "PV-3255",
+   "part": 3,
+   "concept": "Economic experiment cards E1–E8",
+   "element": "EXEC-02",
+   "statement": "E1 universe/data fit (PIT rights, bar integrity, independent outcomes, executable cost, opportunity frequency; oracle raw vendor records + bitemporal cost registry). E2 market/regime utility (no-regime/simple-volatility baseline on same partitions; net risk-adjusted decision utility not classifier accuracy; fail → simplify/disable optional regime conditioning, keep regime-aware abstention). E3 strategy mechanism (readable small reference, ordinary and adversarial periods, ablation; no thousands of unmotivated variants). E4 prediction/conviction (Brier/log loss, reliability bins, skill vs simple base rates, selective performance, abstention, drift; calibration separate from conviction and authority). E5 evidence integrity/multiple tries (unique trials vs event rows, first-read only, immutable reservations not final_pass field; never success on a second read). E6 candidate conservation to T1 (classify genuine reject/expired/unpriced/unrouted/unconsumed/duplicate/unverifiable; challenge five cost refusals, 23 vs 15). E7 net tradable edge (pessimistic executable costs, trial deflation, capacity tails; fail → abstain or different mechanism, not weaker gate). E8 prospective paper & Stage-1 (each of seven readers MET + reserved exit act). Comparator policy: always no-action, simple baseline, incumbent; register hypotheses, stopping rules, independence assumptions, comparator versions, utility, falsifiers before outcomes; nothing authorises real-money tests.",
+   "relation": "EXTENDS",
+   "nearest": "PV-506"
+  },
+  {
+   "id": "PV-3302",
+   "part": 3,
+   "concept": "Economic-intelligence evaluation ladder A/R/S/P/K/X/E/F with end-to-end verdicts",
+   "element": "EXEC-02",
+   "statement": "Specify trading objective before scanning (eligible universe/venues, Sharia mode, currencies, hours, rights, connectivity); per candidate mechanism preregister causal thesis, negative controls, data/known-by, instruments, horizon, entry/exit/abstain, opportunity frequency, signals, risk rule, costs incl. conservative scenario, failure regimes, calibration need, expiry, comparator, statistical budget, no-edge falsifier; record all generation attempts and selections. A market/asset: bounded eligible set by decision value (no crypto-vs-equity ideology), entitlement, corporate actions, sessions, survivorship; REJECT_UNFIT for incompatible data/permissions; high-potential low-data options in shadow; sparse → prefer viable event rate, don't expand indiscriminately. R regime: time-stamp when observable, detection delay, transitions, imbalance; forward replay with delayed inputs, shocks, invalidated sensors; keep only if lower-bound incremental decision value after latency/compute/false refusals is positive. S strategy: one transparent baseline + few mechanism-distinct hypotheses; state whose behaviour supplies the opportunity and what falsifies persistence; vs no-trade, risk-matched buy-and-hold, best simple challenger. P prediction/conviction: perfect predictor of an economically irrelevant target isn't capability; conviction is evidence-bound decision suitability, not permission/edge/size; no live capital from confidence. K risk envelopes: RESEARCH_EXPLORATION, CONTROLLED_PAPER, PROSPECTIVE_QUALIFYING_PAPER, LIVE_CAPITAL; research may sweep broad grids labelled nonqualifying; explore threshold→trade rate/false allow-deny/net value/drawdown/evidence rate/cost curves; pick smallest constraint preserving protection; no post-hoc relaxation to reach 30. X execution/cost: lock version, clock, signal, sizing, exit; research/T0/T1 parity; oracle not borrowed from the engine; a T1 counter is not a trade receipt. E edge: reproducible contextual causal/structural advantage with positive expected net decision value vs best feasible comparator over specified scope; if buy-and-hold/no-trade wins, the complex model loses the route; none survive → NO_EDGE_ESTABLISHED_IN_TESTED_SCOPE. F evidence feasibility: net-positive but too infrequent can't be a Stage-1 route. Verdicts: MECHANICAL_FAIL, MECHANICAL_PASS/ECONOMIC_UNKNOWN, ECONOMIC_FAIL, ECONOMIC_PASS/FORWARD_UNMATURED, FORWARD_FAIL, FORWARD_QUALIFIED, VALID_ABSTENTION — each stating affected and unaffected systems.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2045"
+  },
+  {
+   "id": "PV-3329",
+   "part": 3,
+   "concept": "Closed trading-path interrogation table (v3)",
+   "element": "EXEC-02",
+   "statement": "Universe/eligibility (what never enters search; route/date Sharia screening; hours, holidays, suspensions, corporate actions); regime (predictive, calibrated, PIT, horizon-suited; transition lag, drift, cross-asset consistency, abstention; regime-agnostic challenger); hypothesis/edge (repeatable mechanism, falsifier, fit vs net executable value, capacity, decay, novelty; permit NO_EDGE); discovery/allocation (known, adjacent, anomaly zones; unique opportunities, missed classes, diversity, premature pruning, search cost); features/conviction (distinct, calibrated, linked to authorised action; latency/features not default edge); data/API (entitlement, PIT rights, bitemporal dates, liveness, timezone, units, decimal scaling, caching, completeness, fallback, lineage; alternatives only vs measured gaps); cost/liquidity/capacity (dated venue schedule, both legs, spread, FX, financing, slippage, depth, partials, taxes, deployed size; missing ≠ zero); Judge/holdouts (doors able to fail, first read, all trials); paper/forward representation (frozen ensemble position/size matches forward engine; no phantom orders; open vs closed trades vs fills vs independent evidence); execution/latency (decision→intent→submit→ack→fill→reconcile vs opportunity half-life; no live test without authority); risk/resilience (capital vs authorised ceiling, broker balances vs config limits, tails, gaps, circuit breakers, cash opportunity cost); prospective proof (net Sharpe lower bound when applicable; Stage-1 paper vs G6-2); outcome/comparator (buy-and-hold, no-trade, simplest, cost-matched, human/hybrid; fair normalisation). Stage-1 exit, G6-2 realised-edge expansion and real-money authority are different decision contracts; G6-2 = lower 95% bound of pre-registered realised net Sharpe > 0 after registered costs, not replaceable by another metric.",
+   "relation": "EXTENDS",
+   "nearest": "PV-512"
+  },
+  {
+   "id": "PV-3340",
+   "part": 3,
+   "concept": "Market-time continuity and four concurrent trading work streams",
+   "element": "EXEC-02",
+   "statement": "Research loop must survive opens/closes, weekends, outages, corporate actions, provider changes, symbol migrations/delistings, rolling regimes, volatility, partial/no fills, delayed costs, study expiry; strategy conclusions expire on defined regime/data/microstructure/corporate-action/eligibility/cost/time change; stale winners can't become buy signals; no-trade periods yield observations, reconciliation, shadow comparisons or preparation, not fabricated trades. Streams: (A) isolated known-signal mechanics and reconciliation; (B) economic hypothesis and universe discovery incl. cash/no-action, matched buy-and-hold, passive index, trend, mean reversion, regime/prediction ablations; (C) seven Stage-1 paths; (D) credit survival and Brain attribution. Universe ladder 1, 2, 3, 5, 10, 20, 50, 100, 300 and timeframe variations are challenger experiments, not required enumeration. After a pass freeze champion evidence and continue bounded isolated superiority search; preserve non-leveraged fully funded routing preference; keep Sharia/legal route gate before funding without making paper diagnostics wait for funded clearance; simulation never makes prohibited instruments permissible.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2039"
+  },
+  {
+   "id": "PV-3345",
+   "part": 3,
+   "concept": "Trading as end-to-end economic system: per-arrow measurement",
+   "element": "EXEC-02",
+   "statement": "Chain: eligible market/venue → API/source/ticker identity → PIT normalised data → universe selection → actionable opportunity → regime/horizon → explicit mechanism → signal/prediction/conviction/abstention → route-specific legality/Sharia and risk → isolated paper order → fill/no-fill → position/cash/fees/slippage → realised outcome → matched benchmarks → independent prospective evidence → milestone/learning. Per arrow: source, owner, schema, as-of/known-at, consumer, throughput, expected vs observed, latency P50/P95, stale/missing/error rate, first divergence, correction, rollback, oracle, effect on seven gates; HTTP success, registered strategy, green health or trade counter ≠ valid economic trade; first causal divergence sets repair priority; qualify both Apex and its reference, and if both fail challenge shared assumptions.",
+   "relation": "OVERLAPS",
+   "nearest": "PV-2009"
+  }
+ ]
+}

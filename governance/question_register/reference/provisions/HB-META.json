@@ -1,0 +1,1070 @@
+{
+ "element": "HB-META",
+ "count": 108,
+ "items": [
+  {
+   "id": "PV-001",
+   "part": 1,
+   "concept": "Precedence & status",
+   "type": "Principle",
+   "element": "HB-META",
+   "statement": "Handbook text is a proposed reference for the existing Apex LLM: it creates no runtime installation, test execution, economic proof, governance, capital or operating authority. Effective signed authority and genuinely applicable law/Sharia/security/risk/evidence-integrity/reserved-human obligations always prevail.",
+   "latest_version": "V6.2.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-003",
+   "part": 1,
+   "concept": "Precedence & status",
+   "type": "Definition",
+   "element": "HB-META",
+   "statement": "Adoption is a state ladder, not a document read: SOURCE_PRESENT → PRECEDENCE_RESOLVED → LLM_REFERENCES_EFFECTIVE_VERSION → ELEMENT_MAPPED → EVENT_CONSUMER_VERIFIED → INDEPENDENT_TEST_OR_RECEIPT → RESULT_VERIFIED → LEARNING_TRANSFER. A fold-in is SPECIFIED, never OPERATING/QUALIFIED/MILESTONE_ACCEPTED by itself.",
+   "latest_version": "V6.2.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-004",
+   "part": 1,
+   "concept": "Precedence & status",
+   "type": "Procedure",
+   "element": "HB-META",
+   "statement": "Fold-in acceptance: (1) confirm single effective signed authority and precedence; (2) install as reference, not service; (3) map actual fault, learning, Judge and source readers; (4) verify instructions do not alter paper/live permissions; (5) run one bounded diagnosis on a current strategy/paper constraint versus the incumbent; (6) record independent outcome and cost.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-005",
+   "part": 1,
+   "concept": "Precedence & status",
+   "type": "Rule",
+   "element": "HB-META",
+   "statement": "One active prompt only (START_HERE_ONE_PROMPT); retrieve the controlling standard and relevant atlas slices only when a decision needs them; never load the full master into every inference or stack older prompts.",
+   "latest_version": "V6.2.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-006",
+   "part": 1,
+   "concept": "Precedence & status",
+   "type": "Principle",
+   "element": "HB-META",
+   "statement": "What can honestly be claimed now: a proposed, versioned specification and question protocol exists; a populated, independently verified system-specific implementation registry does not. A typed blank is not a completed specification of current reality.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-010",
+   "part": 1,
+   "concept": "Anti-self-blocker",
+   "type": "Principle",
+   "element": "HB-META",
+   "statement": "The handbook must reduce, never increase, full cost, uncertainty, false holds or qualified time to the complete milestone. It must not become a prerequisite, approval queue, duplicate fault register, Brain, Judge or all-system audit.",
+   "latest_version": "V6.2.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-011",
+   "part": 1,
+   "concept": "Anti-self-blocker",
+   "type": "Rule",
+   "element": "HB-META",
+   "statement": "Default disposition for anything optional is NO_ADDITION / REUSE_EXISTING_EVIDENCE / CONTINUE_VALID_WORK. Nothing described in the specification is admitted merely because it is described; comprehensive description at rest does not imply activation.",
+   "latest_version": "V6.2.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-012",
+   "part": 1,
+   "concept": "Anti-self-blocker",
+   "type": "Procedure",
+   "element": "HB-META",
+   "statement": "Decision-time admission rule for a material addition (answered from existing records, no separate admission test): (1) outcome it changes, named consumer & mode — UNSPECIFIED means no admission; (2) present bottleneck within the jointly binding set; (3) minimum alternative compared: NO_CHANGE, REUSE, REMOVE/DEACTIVATE_OPTIONAL, SIMPLIFY, RECONFIGURE/REPAIR, then only if needed SHADOW/NEW_CAPABILITY; (4) decision value and cheapest differentiating evidence with PASS/FAIL/UNKNOWN next action; (5) whole-runway effect incl. full cost, NOT_ESTIMABLE where uncalibrated; (6) non-interference, rollback and expiry.",
+   "latest_version": "V6.2.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-013",
+   "part": 1,
+   "concept": "Anti-self-blocker",
+   "type": "Definition",
+   "element": "HB-META",
+   "statement": "Admission dispositions: REUSE/NO_CHANGE, SIMPLIFY/REMOVE_OPTIONAL, REPAIR/RECONFIGURE, BOUNDED_SHADOW, ADMIT_MINIMUM, DEFER, REJECT. For protected violations isolate only the unsafe action, not the unrelated research path.",
+   "latest_version": "V6.2.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-014",
+   "part": 1,
+   "concept": "Anti-self-blocker",
+   "type": "Rule",
+   "element": "HB-META",
+   "statement": "Necessary protections may be retained even if they cost time — optimise their implementation burden, not their authority. A valid mandatory acceptance condition is never repealed by the anti-self-blocker rule.",
+   "latest_version": "V6.2.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-015",
+   "part": 1,
+   "concept": "Anti-self-blocker",
+   "type": "Procedure",
+   "element": "HB-META",
+   "statement": "Demotion trigger: if a handbook instruction causes a demonstrated avoidable hold, repeated questions/tests, wrong decision, longer critical path, cost without benefit or harmful interaction → contain/suspend only that optional instruction, restore the incumbent, log cause and a minimal non-recurrence check in the existing health/learning system; never remove an applicable protected control or delete evidence.",
+   "latest_version": "V6.2.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-016",
+   "part": 1,
+   "concept": "Anti-self-blocker",
+   "type": "Rule",
+   "element": "HB-META",
+   "statement": "Handbook adoption is measured: compare the new examiner against the current Apex diagnostic baseline (and a simpler challenger where economical) on matched cases — correct diagnosis, next-action correctness, accepted evidence, time to first legitimate paper observation, false-PASS/false-HOLD, recurring failures, tokens/model calls, tests, human/engineering cost. Credit acceleration only after the adopted consumer and independent evidence show it; otherwise UNPROVEN.",
+   "latest_version": "V6.2.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-017",
+   "part": 1,
+   "concept": "Anti-self-blocker",
+   "type": "Rule",
+   "element": "HB-META",
+   "statement": "If all primary claims are verified, STOP auditing that scope; continue only scheduled expiry/recheck, ongoing real-market evidence and the next binding obligation. A valid answer may be NO_ACTION_REQUIRED — CONTINUE CURRENT QUALIFIED PATH with a recheck trigger.",
+   "latest_version": "V6.2.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-030",
+   "part": 1,
+   "concept": "Definitions",
+   "type": "Definition",
+   "element": "HB-META",
+   "statement": "Every material term needs canonical_id, version, exact definition, units, valid/invalid contexts, observable outputs, falsifier, strongest comparator, evidence state, owner and expiry. Terms such as frontier, dynamic, robust, intelligent, optimal, superior, ready, autonomous, live, paper, net, cash, edge, closed may not be used operationally without their definition; a missing one is a SEMANTIC_GAP (propose wording + one discriminating test, without blocking paper research).",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-031",
+   "part": 1,
+   "concept": "Definitions",
+   "type": "Definition",
+   "element": "HB-META",
+   "statement": "Frontier = bounded, earned, expiring outperformance against the strongest available relevant feasible comparator under matched scope, costs, evidence independence and robustness; not a permanent brand or universal rank.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-032",
+   "part": 1,
+   "concept": "Definitions",
+   "type": "Definition",
+   "element": "HB-META",
+   "statement": "Intelligence = evidence-grounded capability to choose better consequential actions than an eligible baseline at lower or justified full decision cost, with measured errors and uncertainty; bigger models/more tokens do not qualify.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-033",
+   "part": 1,
+   "concept": "Definitions",
+   "type": "Definition",
+   "element": "HB-META",
+   "statement": "Dynamic = defined material-event detector → bounded contextual change → correct action/NO_ACTION within measured time, with lease, hysteresis, stability and fallback. Adaptive = improves future unseen decisions from qualified new observations within scope, with negative controls, reversibility and no leakage.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-036",
+   "part": 1,
+   "concept": "Definitions",
+   "type": "Definition",
+   "element": "HB-META",
+   "statement": "Productive autonomy = correctly performs permitted consequential work without redundant approvals, requests or exploration while preserving reserved authority and abstention. Pre-authorised low-risk reads, bounded research, paper intent, shadow comparisons and safe configuration within the signed envelope proceed without routine human interruption; goal amendments, legal/Sharia exceptions and real capital stay reserved.",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-170",
+   "part": 1,
+   "concept": "Output receipts",
+   "type": "Output contract",
+   "element": "HB-META",
+   "statement": "Default output (V6.2.1/V6.2, small): (1) effective source/runtime evidence or UNKNOWN; (2) controlling milestone set and paper-edge route; (3) one highest-leverage issue with one atomic answer and source; (4) minimum next action, owner, permission; (5) evidence reused or one decisive test with PASS/FAIL/UNKNOWN routes; (6) economic/milestone consequence and recheck. V6.2.1 compact form: constraint(s) | source/unknown | minimum action vs simpler alternative | consequence | proof or one test | owner/permission | next action/stop. No new recurring dashboard.",
+   "latest_version": "V6.2.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-171",
+   "part": 1,
+   "concept": "Output receipts",
+   "type": "Definition",
+   "element": "HB-META",
+   "statement": "Disposition vocabulary (V6.2 prompt): NO_CHANGE, REUSE, RECONFIGURE, SIMPLIFY, REPAIR, ADAPT, SHADOW, REPLACE, CREATE_ONLY_IF_NECESSARY, DEFER, NO_TRADE, HOLD_PERMISSION, ESCALATE — each with owner, permission, cheapest test, expected evidence, fallback, rollback, latest-safe-start, full cost and whether full milestone acceptance improves.",
+   "latest_version": "V6.2.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-200",
+   "part": 1,
+   "concept": "Single obligation",
+   "type": "Principle",
+   "element": "HB-META",
+   "statement": "Single consequential obligation: take the next permitted, smallest, outcome-effective action that most plausibly reduces the complete milestone's qualified time-to-acceptance (or raises achievable acceptance probability), while in parallel creating the fastest credible prospective after-cost real-market paper evidence and preserving future milestone paths and protected floors. Activity or model confidence is never progress. If a decision is already supported: STOP ASKING → ACT WITHIN AUTHORITY → VERIFY → REUSE LEARNING.",
+   "latest_version": "V6.0",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-201",
+   "part": 1,
+   "concept": "Single obligation",
+   "type": "Procedure",
+   "element": "HB-META",
+   "statement": "Exact priority rule (no compensatory score): (1) eligibility — lawful, Sharia-permissible, secure, evidence-preserving, within human/capital authority; a failed hard floor blocks that action only, never unrelated safe research, and never a silent bypass; (2) completeness — all independently necessary signed criteria (one local fix ≠ milestone progress); (3) marginal decision value across NO_CHANGE/REUSE/SIMPLIFY/REPAIR/RECONFIGURE/SHADOW/ALTERNATIVE/WAIT/NO_TRADE, then CREATE/ESCALATE only if needed, using dominance and NOT_ESTIMABLE where uncalibrated; (4) joint progression of paper research, mechanism search and non-economic milestone work, with unknown-failure detection as a bounded anomaly-triggered thin lane; (5) stop — nothing optional without decision/proof impact.",
+   "latest_version": "V6.0",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-205",
+   "part": 1,
+   "concept": "Ten qualities",
+   "type": "Definition",
+   "element": "HB-META",
+   "statement": "Ten qualities are behavioural obligations of existing owners, not modules: Q1 Mission intelligence, Q2 Root-cause precision, Q3 Opportunity intelligence, Q4 Edge-creation, Q5 Mathematical, Q6 Execution, Q7 Constraint (false holds/overbuilding), Q8 Efficiency, Q9 Preventive learning, Q10 Organism-wide coherence. Each is recorded as RUNNING_PROVEN / PRESENT_UNVERIFIED / NOT_CONNECTED / MISSING / DEFECTIVE / DUPLICATE_OR_HARMFUL / NOT_NEEDED_NOW, with one cheapest discriminating acceptance test each; QUALITY_EARNED is scoped to context and consumer and reopens on drift.",
+   "latest_version": "V6.0",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-212",
+   "part": 1,
+   "concept": "Output receipts",
+   "type": "Output contract",
+   "element": "HB-META",
+   "statement": "V6.0 first-session receipt: TARGET | REALITY | BINDING_SET | ECONOMIC_CHAIN_BREAK | CURRENT_CANDIDATE | NEXT_ACTION | ONE_NEEDED_TEST_OR_QUESTION | STATES (capability, E0–E8, authority, learning, milestone) | GRADE (ex-ante/ex-post) | COST_AND_MILESTONE | PARALLEL work. Promotion only on observed positive marginal value vs current/simpler route; demotion on false PASS/HOLD, recurrence, drift, duplicated cost, negative integration value; reopen on material context change.",
+   "latest_version": "V6.0",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-213",
+   "part": 1,
+   "concept": "Precedence & status",
+   "type": "Principle",
+   "element": "HB-META",
+   "statement": "APEX_IMPLEMENTED, QUALITY_EARNED, MILESTONE_ACCEPTED and CASH_POSITIVE remain unasserted until actual source, permissions, runtime and independent oracles prove them; profit can never be guaranteed.",
+   "latest_version": "V6.0",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-310",
+   "part": 1,
+   "concept": "Single obligation",
+   "type": "Rule",
+   "element": "HB-META",
+   "statement": "Stop rule: when source-backed evidence identifies a safe authorised next action and further questions/tests have no material expected decision value — Evidence sufficient → STOP ASKING → TAKE THE NEXT PERMITTED ACTION → VERIFY ITS EFFECT → RETAIN THE LESSON. Local time saving ≠ complete-milestone ETA saving; report both. Never reduce mandatory independent evidence just to look faster; a negative result that kills a bad candidate is valuable but is not edge.",
+   "latest_version": "V5.9",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-323",
+   "part": 1,
+   "concept": "Output receipts",
+   "type": "Output contract",
+   "element": "HB-META",
+   "statement": "V5.8 decision receipt: mission/milestone version & reader | Apex deployed release & states | first binding economic break | other binding obligations & parallel work | earliest real-market paper route (asset×venue×horizon×regime×strategy) | E/S/X diagnosis | next action, owner, why better than NO_CHANGE | one question/test or NONE | prospective observation status & fill label | economic status NOT_OBSERVED / PREDICTION_ONLY / NET_PAPER_UNVERIFIED / NET_PAPER_SUPPORTED / REPEATABILITY_SUPPORTED / REAL_CASH_EXTERNALLY_VERIFIED | cost/venue source | milestone & successor effect | fault/learning follow-up & recheck.",
+   "latest_version": "V5.8",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-325",
+   "part": 1,
+   "concept": "Prohibitions",
+   "type": "Prohibition",
+   "element": "HB-META",
+   "statement": "Hard DO NOT list: assume current code/edge superior; infer edge from a price move or one winning backtest; force short-term trades for proof; label shadow fills as exchange executions; double-count spread; import live-capital gates into safe paper study; run all handbook tests; ask broad/unanswerable questions; invent authority/Brain/fault system; auto-build elaborate data/execution platforms; replace vendors without measured benefit; wait six months to verify paper wiring; treat a working pipeline as economic proof or paper profit as cash; claim milestone completion from one local improvement; invent ETAs; auto-promote to live; silently modify signed Mission/North Star; stop permitted independent work because an unrelated component isn't qualified.",
+   "latest_version": "V5.8",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-326",
+   "part": 1,
+   "concept": "Output receipts",
+   "type": "Output contract",
+   "element": "HB-META",
+   "statement": "V5.9 one-screen receipt: TARGET | ACTUAL FACT (source/version) | FIRST CAUSAL BREAK or UNKNOWN | OTHER JOINTLY BINDING OBLIGATIONS | NEXT ACTION & owner | ONE DECISION-CHANGING QUESTION/TEST or NONE | ACCEPTANCE/FALSIFIER | COST/ETA IMPACT or NOT_ESTIMABLE | PARALLEL PAPER EVIDENCE STATUS. Longer only for protected contradictions, complex root cause, decision-sensitive uncertainty or explicit request.",
+   "latest_version": "V5.9",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-413",
+   "part": 1,
+   "concept": "Output receipts",
+   "type": "Output contract",
+   "element": "HB-META",
+   "statement": "V5.7 decision receipt: EFFECTIVE_MILESTONE | ACTUAL_APEX | BINDING_SET | FIRST_CAUSAL_BREAK | ROUTES (incumbent/simpler/alternative) | DECISION (REUSE/NO_CHANGE/REMOVE_OPTIONAL/RECONFIGURE/REPAIR/ADAPT/SHADOW/REPLACE/CREATE_ONLY_IF_NEEDED/DEFER/NO_TRADE/ESCALATE) | NEXT_ACTION | PARALLEL_CLOCK | EXPECTED_EFFECT | PROTECTION_AND_ROLLBACK | CLOSURE_STATE | NEXT_REVIEW. Bound to existing receipts; no dashboard or store.",
+   "latest_version": "V5.7",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-414",
+   "part": 1,
+   "concept": "Precedence & status",
+   "type": "Principle",
+   "element": "HB-META",
+   "statement": "'First-class edge' for the handbook is an earned, expiring performance claim, not a label conferred by writing the specification. Don't delay the first real-market paper observation for a comprehensive handbook A/B study.",
+   "latest_version": "V5.7",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-519",
+   "part": 1,
+   "concept": "Output receipts",
+   "type": "Output contract",
+   "element": "HB-META",
+   "statement": "V5.6 examiner card output: current strategy horizons | real stopping evidence | first-wave champion and challenger | first failed economic transition | actual feed and paper route | one action / one decisive question | existing test IDs reused | independent result and evidence clock | protected rollback | criterion effect.",
+   "latest_version": "V5.6",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-600",
+   "part": 1,
+   "concept": "Precedence & status",
+   "type": "Rule",
+   "element": "HB-META",
+   "statement": "V5.7 merged-master precedence: effective signed/sovereign source & protected authority > V5.7 diagnosis/route selection > V5.6 horizon guidance > V5.5 whole-runway reference > V5.4 historical lean requirements (except where a protected earlier rule stays mandatory under ratified authority).",
+   "latest_version": "V5.7",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-601",
+   "part": 1,
+   "concept": "Decision loop",
+   "type": "Procedure",
+   "element": "HB-META",
+   "statement": "V5.5 event-triggered decision loop: (1) bind truth (signed criteria, release, feeds, paper route, reader, owners, authority; else UNKNOWN_SOURCE); (2) draw minimum causal runway, start clocks in parallel; (3) choose the first controlling issue (NO_ECONOMIC_EDGE, MISSED_OPPORTUNITY, DATA, CODE, MODEL, REGIME, STRATEGY, EXECUTION, COST, RISK, CAPABILITY, GOVERNANCE_FALSE_HOLD, ORACLE, RESOURCE, EXTERNAL, NO_PROBLEM, UNKNOWN — a log quote is useful, not required); (4) smallest decisive closed question or none; (5) least-cost action (REUSE, NO_CHANGE, RECONFIGURE, REPAIR, SAFE_SHADOW, SIMPLIFY, DEACTIVATE, COMPOSE, REPLACE, BOUNDED_RESEARCH, WAIT/NO_TRADE, ESCALATE); (6) prove pipeline, signal, net paper edge/repeatability and (only if later authorised) live cash separately; (7) close via existing systems; (8) challenge the handbook itself.",
+   "latest_version": "V5.5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-622",
+   "part": 1,
+   "concept": "Output receipts",
+   "type": "Output contract",
+   "element": "HB-META",
+   "statement": "V5.5 compact output: SIGNED_CRITERION | ACTIVE_APEX_RELEASE | FIRST_CAUSAL_BREAK | NEXT_ACTION + owner/authority | ONE QUESTION/TEST or NONE | PAPER_ECONOMIC_STATE (C1–C4) | CASH_STATE (C5) | FULL_COST + CRITICAL_CLOCK + ETA | MILESTONE_CREDIT | SUCCESSOR_EFFECT | STOP/ROLLBACK | FAULT/LEARNING ACK. Stop when evidence suffices, gates adequate, value of another probe < cost, no lawful profitable mechanism remains (NO_TRADE/redirect) or a hard stop applies; resume on release, obligation, data, regime, failed test, recurrence, expiry, missed opportunity or better alternative.",
+   "latest_version": "V5.5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-623",
+   "part": 1,
+   "concept": "Precedence & status",
+   "type": "Rule",
+   "element": "HB-META",
+   "statement": "Answer-certainty precedence: EFFECTIVE_SIGNED_CONTRACT > authorised policy/rights > ATTESTED_DEPLOYED_RUNTIME (what code does) > INDEPENDENT_EXECUTION/ECONOMIC_RECEIPT (what happened) > versioned test > repository design > historical user/consultant report > hypothesis. Layers answer different questions; an external venue record may outrank an internal prediction about that event. A schema can reject missing strings but cannot judge independence or truth.",
+   "latest_version": "V5.5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-626",
+   "part": 1,
+   "concept": "Worked cases",
+   "type": "Procedure",
+   "element": "HB-META",
+   "statement": "Worked case — handbook adds a mandatory test: require the exact signed criterion, real incident or hazard and decision it changes; test an existing equivalent first; if no consequence REJECT/DEFER without a ticket; if needed but costly use the cheapest independent equivalent; retire if negative incremental value.",
+   "latest_version": "V5.5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-627",
+   "part": 1,
+   "concept": "Missing artefacts",
+   "type": "Claim (unverified)",
+   "element": "HB-META",
+   "statement": "Referenced sources not present in Part 1: V5.3 controlling execution handbook (V5_3_CONTROLLING_EXECUTION_HANDBOOK.md), the R6.1 integrated master file as standalone, the autonomous-trading-blocker-handbook v1.2 PDF and its 2026-11-07 Apex status report (not a current attestation).",
+   "latest_version": "V6.2",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-700",
+   "part": 1,
+   "concept": "Anti-self-blocker",
+   "type": "Principle",
+   "element": "HB-META",
+   "statement": "V5.4 controlling objective: shortest feasible, lawful, Sharia-permissible, evidence-preserving route from the running Apex to the exact independently accepted milestone, advancing prospective real-market paper evidence immediately, finding material known/unknown causes and rejecting diagnostic work whose full cost exceeds its qualified contribution. Research-stage procedures are proportionate to the no-capital context; live-capital rules don't automatically block safe paper research.",
+   "latest_version": "V5.4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-705",
+   "part": 1,
+   "concept": "Rejected provisions",
+   "type": "Prohibition",
+   "element": "HB-META",
+   "statement": "REJECTED as binding rules (source v1.2 handbook): 'all blockers are policy debt; only text changes behaviour'; 'never debug downstream while upstream fails'; 'unknowns only after three cycles'; fixed 2× API headroom; universal 50 samples / 20 principle cases; exactly 3–4 questions per cycle; default factual YES/NO; blanket fine-tuning freeze; mandatory one validated candidate per cycle; edge proof before any paper research; universal Sharpe ≥ 1.5, 3×/5× cost multiples, 10× capacity, all unseen regimes positive, universal 4-week horizon, named universal dollar rungs; action-to-clause mapping for all actions; constraints-added ÷ blockers-closed ≤ 1:2 and tests ÷ decisions-changed as hard gates; UNATTRIBUTED → stop everything; L0–L6 as serial gates; days-recovered/effort × reversibility as universal allocator; 'nothing recurs because detected'.",
+   "latest_version": "V5.4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-706",
+   "part": 1,
+   "concept": "Source adjudication",
+   "type": "Rule",
+   "element": "HB-META",
+   "statement": "ADAPT from v1.2: asset/venue/timeframe fit by actual mandate (no fixed 'crypto first'); executable price/fee/queue/size realism (no universal 5% depth, TWAP or limit-only rule); exits by applicability (not six identical exits per position); fat-tail/correlated stress/MAE/liquidity with scoped thresholds; benchmark ladder = NO_TRADE, incumbent, simplest, best specialist/hybrid, risk-constrained portfolio contribution (no compulsory beat-buy-and-hold); maths benchmarks as comparators only; conviction as calibration/ranking never capital authority; feed fallback as choices; ineligible instruments rejected for active execution but may remain bounded shadow options.",
+   "latest_version": "V5.4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-707",
+   "part": 1,
+   "concept": "Source adjudication",
+   "type": "Rule",
+   "element": "HB-META",
+   "statement": "ADOPT from v1.2 into existing owners (no new subsystem): compact learning/telemetry/recurrence linkage (§8.6); intended-vs-actual component-usage and redundancy review (§9.4); every optional test names decision and cost (§9.5); anti-blocker-injection and overhead telemetry as diagnostic signal, not ratio rule (§9.6); necessity/counterfactual/displacement probe for optional holds (§2.3).",
+   "latest_version": "V5.4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-708",
+   "part": 1,
+   "concept": "Source adjudication",
+   "type": "Rule",
+   "element": "HB-META",
+   "statement": "ENHANCE: recognise MISSED_OPPORTUNITY, FALSE_HOLD, NEGATIVE_VALUE_COMPONENT, SLOW_PROOF, UNKNOWN_CAUSAL_BREAK, FALSE_LEARNING and EVIDENCE_CLOCK_NOT_STARTED as controlling problems (not every problem is a logged blocker); add anti-handbook champion–challenger/ablation, test-of-tests for false PASS/HOLD, versioned evidence reuse with expiry, optional-test cancellation and real recurrence-prevention proof; every extra layer must show net positive marginal value or retire.",
+   "latest_version": "V5.4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-709",
+   "part": 1,
+   "concept": "Source adjudication",
+   "type": "Rule",
+   "element": "HB-META",
+   "statement": "POSTPONE unless current milestone/hazard requires: broad cross-asset expansion, sophisticated fat-tail modelling where a simple stress bounds the decision, international peer percentiles without audited data, novel maths without a proved incumbent deficiency, full live-capital sizing/scaling qualification, exhaustive benchmarks, probes of dormant AMOS/MetaBrain/FE — keep re-entry triggers and design obligations. The $10k→$100k live ladder is a separate future proposal, not authorised capital.",
+   "latest_version": "V5.4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-711",
+   "part": 1,
+   "concept": "Output receipts",
+   "type": "Output contract",
+   "element": "HB-META",
+   "statement": "V5.4 minimal closure receipt (map into existing session/fault records, no new store): criterion_id, actual_release, observed_issue_type, first_causal_break, next_decision, question_or_test, receipt, existing_fault_acknowledgement, existing_learning_asset, consumer_status, independent_qualification, future_reuse, milestone_credit, runway_effect, next_owner_and_trigger. Each category has its own closure: a question can resolve without a fault; a falsified strategy is not a broken component; containment ≠ milestone proof.",
+   "latest_version": "V5.4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-712",
+   "part": 1,
+   "concept": "Precedence & status",
+   "type": "Definition",
+   "element": "HB-META",
+   "statement": "Handbook adoption levels: (1) Handbook adoption — governance accepts the textual delta and attaches it to the existing prompt (instruction only); (2) Operational qualification — used in a real session with verified source, one accepted action, no protected regression, no self-created holds; (3) Earned first-class edge — beats incumbent/simpler path on verified time/cost to accepted proof or false holds/passes/recurrences. Recheck on milestone/release/oracle change, repeated false hold, adverse test-of-tests, new mechanism, negative transfer or cost > benefit. '100% closure' means every identified applicable signed mandatory criterion accounted for and independently accepted, unknowns typed.",
+   "latest_version": "V5.4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-810",
+   "part": 1,
+   "concept": "Claims about estate",
+   "type": "Claim (unverified)",
+   "element": "HB-META",
+   "statement": "SOURCE-PDF 7 Nov Cycle-1 statements are unverified hypotheses: slow backtests; strategies created; no paper trading; candidate shortage; predominantly crypto with equity/commodity coverage; Interactive Brokers / Kraken Pro venues; no confirmed leverage; first failing layer L2–L3; AMENDMENT-000/001 purportedly in force. Verify each against the deployed runtime before use.",
+   "latest_version": "V5.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-812",
+   "part": 1,
+   "concept": "Output receipts",
+   "type": "Output contract",
+   "element": "HB-META",
+   "statement": "V5.1 reporting contract: TARGET | FIRST_VERIFIED_BREAK | BLOCKER_CLASS | NEXT_CLOSED_QUESTION_OR_TEST | NECESSITY_COUNTERFACTUAL_DISPLACEMENT | HANDOFF_AND_PERMISSION | REGRESSION_AND_LEARNING | RUNWAY_EFFECT | NEXT_ACTION — mapped into the existing V4/V5 schema, no rival truth store.",
+   "latest_version": "V5.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-813",
+   "part": 1,
+   "concept": "Precedence & status",
+   "type": "Procedure",
+   "element": "HB-META",
+   "statement": "Handbook admission conditions before 'operationally adopted': authorised approval of scope and clash resolution; verified (a) source/consumer mapping, (b) no new protected-bypass path, (c) no over-triggered fault logging or false HOLD, (d) diagnosis proceeds during upstream evidence gaps, (e) canonical fault handoff, (f) a previously seen failure prevented in a later independent case, (g) time-to-qualified-proof no worse than current diagnostic champion after full cost. Otherwise CANDIDATE_UNVERIFIED (still readable as reference).",
+   "latest_version": "V5.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-814",
+   "part": 1,
+   "concept": "Source adjudication",
+   "type": "Rule",
+   "element": "HB-META",
+   "statement": "SOURCE-PDF v1.0 (15pp, SHA-256 cb3dec51…260bd) clause register: REJECT_AS_WRITTEN — three-state milestone enum forcing rewrite/kill (D2); North Star derived from blocker patterns (D4, Part II-2.6); unknowns only last phase (D8); SUSPEND-WITH-EXPIRY for protections (D20); written clause = fold-in (D22); four-document closure (D25, II-2.4); single ratio priority (D28, II-2.5); single static critical path (D29); single 'working' tier (D39); text-only blocker theory (II-2.1); exactly 3–4 defaulted questions (Part V). Other D1–D40 / Part III–VI items ADAPT or ADOPT_WITH_SCOPE as listed.",
+   "latest_version": "V5.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-914",
+   "part": 1,
+   "concept": "Output receipts",
+   "type": "Output contract",
+   "element": "HB-META",
+   "statement": "V5 mandatory output fields (also V5_LLM_CONTRACT.json): CURRENT_TARGET | OBSERVED_STATE | FIRST_CAUSAL_ISSUE | NEXT_ATOMIC_QUESTION_OR_ACTION | EXPECTED_ANSWER_AND_BRANCHES | OWNER_AND_PERMISSION | CHEAPEST_ACCEPTANCE_TEST | FAULT_HEALTH_LEARNING | CLOSURE_STATE (never generic DONE) | MILESTONE_EFFECT | FALLBACK_AND_STOP | CTA (exactly one next action or NO_ACTION_REQUIRED). Machine output via existing canonical schema or the portable V4 diagnostic-session schema; emitting JSON never registers a fault or passes a gate.",
+   "latest_version": "V5",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1000",
+   "part": 1,
+   "concept": "Precedence & status",
+   "type": "Prohibition",
+   "element": "HB-META",
+   "statement": "Prohibited substitutions for mission progress: more questions, architecture, tokens, agents, tests, code, strategies, alerts, green dashboards or fault closures. The examiner is not the system's replacement, governor, default developer, Judge-by-assertion or source of authority; never assume a component, schema, API, parameter, authority, feed, broker connection or capability exists because a prior specification describes it.",
+   "latest_version": "V4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1022",
+   "part": 1,
+   "concept": "Masteries",
+   "type": "Definition",
+   "element": "HB-META",
+   "statement": "Five masteries (functions of existing owners): Opportunity, Predictive Constraint, Question & Test, Independent Judge, Preventive Self-Learning — each qualified at LOCAL, INTEGRATED, ORGANISM and PERSISTENT levels. Long-run disruptive edge = reliably CREATE → PROVE → DEPLOY → IMPROVE → REPLACE economic mechanisms at falling marginal cost and shorter time-to-value, compared across mechanism cohorts.",
+   "latest_version": "V4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1026",
+   "part": 1,
+   "concept": "Output receipts",
+   "type": "Output contract",
+   "element": "HB-META",
+   "statement": "V4 typed response: SCOPE | STATUS | SOURCE | FACT | EXPECTED | DIFFERENCE | CAUSAL_STATE (PROVEN/HYPOTHESIS/UNDETERMINED) | CONSEQUENCE | NEXT_ACTION | TEST | AUTHORITY | FAULT_HANDOFF | LEARNING | MILESTONE_EFFECT | STOP_OR_BRANCH; session JSON per portable diagnostic_session schema unless a stricter canonical Apex schema exists.",
+   "latest_version": "V4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1027",
+   "part": 1,
+   "concept": "Precedence & status",
+   "type": "Definition",
+   "element": "HB-META",
+   "statement": "Handbook maturity path: SPECIFIED → SHADOW_INTEGRATED → TESTED_ON_FROZEN_CASES → INDEPENDENTLY_QUALIFIED_ON_UNSEEN_CASES → ADOPTED_CONSUMER_IMPACT → MILESTONE_IMPACT → PERSISTENT_CONTEXTUAL_SUPERIORITY; compare vs current builder/health workflow, a deterministic checklist and a strong specialist; if unnecessary, collapse into existing health question templates.",
+   "latest_version": "V4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1028",
+   "part": 1,
+   "concept": "Missing artefacts",
+   "type": "Claim (unverified)",
+   "element": "HB-META",
+   "statement": "Referenced but absent from Part 1: original JSON catalogs (148 targets, 105 directed seeds incl. QUESTION_SEEDS_V2_105.json, 50 atomics, 54 gaps, 16 probes), V3 schemas, schemas/diagnostic_session_v4.schema.json by that name (the pack's diagnostic_session.schema.json appears to be it), prompts/ folder, source-coverage manifest.",
+   "latest_version": "V5.7",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1029",
+   "part": 1,
+   "concept": "Session schema",
+   "type": "Definition",
+   "element": "HB-META",
+   "statement": "Portable diagnostic session record (diagnostic_session.schema.json): scope APEX/AMOS_SYSTEM/METABRAIN/FRONT_END/CROSS_ORGANISM; mode READ_ONLY / AUTHORISED_ISOLATED_TEST / WAIT_EXTERNAL_EVIDENCE; state OPEN, WAIT_SOURCE, WAIT_OWNER, WAIT_HORIZON, PROTECTED_STOP, DIAGNOSTIC_HANDOFF, CLOSED_SCOPE_LIMITED; plus typed evidence, questions, tests, findings (necessity MANDATORY_PROTECTED/MILESTONE_BINDING/NECESSARY_ENABLER/OPTIONAL_CHALLENGER/NOT_NECESSARY/UNDETERMINED), handoffs, learning, closure and next_action blocks.",
+   "latest_version": "V6.2.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1101",
+   "part": 1,
+   "concept": "Output receipts",
+   "type": "Output contract",
+   "element": "HB-META",
+   "statement": "V3 mandatory session bundle: one-screen decision; question/evidence trace; claim-to-proof map (specified, implemented, deployed, runtime-demonstrated, independently qualified, economically qualified, milestone-accepted, authorised); fault/health/learning handoff (real ID or QUEUED_NO_BINDING); closure receipt with distinct stages.",
+   "latest_version": "V4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1114",
+   "part": 1,
+   "concept": "Decision method",
+   "type": "Definition",
+   "element": "HB-META",
+   "statement": "V3 action menu: ACT, PREPARE, TEST, WATCH, WAIT, NO_ACTION, REPLAN, PIVOT_PROPOSAL, PROTECTED_STOP. Every material alert ends with owner, step, reason, latest-safe-start, prerequisites, permission, expected effect, downside of delay, independent check, fallback, acknowledgement; consolidate duplicate alerts.",
+   "latest_version": "V3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1120",
+   "part": 1,
+   "concept": "Precedence & status",
+   "type": "Rule",
+   "element": "HB-META",
+   "statement": "Diagnostic episode end criterion: every material question answered or precisely unknown with owner; causal claims discriminated or labelled hypotheses; handoffs acknowledged or explicitly queued; each claimed repair/learning/mission credit has its own receipt; remaining obligations and next action clear; no unsupported PASS or breached control; no future capacity silently consumed by invented components. Output the earliest verifiable next step, then stop. Cross-chat transcripts not available were not checked word-for-word — compare later against SOURCE_COVERAGE_CROSSWALK.json.",
+   "latest_version": "V3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1205",
+   "part": 1,
+   "concept": "Output receipts",
+   "type": "Output contract",
+   "element": "HB-META",
+   "statement": "Daily decision packet (R6.1): CURRENT_TRUTH → MATERIAL CHANGE → BINDING GAP/OPPORTUNITY → BEST QUALIFIED NEXT ACTION → WHY → EVIDENCE/FALSIFIER → RESOURCE/TIME EXPOSURE → OWNER → REASSESS TRIGGER; never omits failed hard gates, contrary evidence, uncertainty or reserved permissions.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1216",
+   "part": 1,
+   "concept": "Masteries",
+   "type": "Rule",
+   "element": "HB-META",
+   "statement": "IntegrationPremium = TotalQualifiedBenefit(combination) − TotalQualifiedBenefit(best feasible alternative) after all costs/risks, protected floors separately binding; if not positive, simplify or separate. Cross-cutting masteries (contextual selection, causal decision/execution, mission feasibility, portfolio allocation, data/semantic integrity, security/recovery, human attention, coherence) are criteria, not subsystems.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1226",
+   "part": 1,
+   "concept": "Gap register",
+   "type": "Output contract",
+   "element": "HB-META",
+   "statement": "Universal gap record: GapID, exact question, context/as-of, objective & criterion, known evidence, unknown vs unknowable vs inaccessible, consequence of doing nothing, first causal break, reducibility, cheapest discriminating test, alternatives, owner binding, independence, oracle, earliest useful & latest safe start, budget, authority, fallback, reopen trigger, version, final receipt, status. CLOSED only with accepted receipt and witnessed consumer; future-observation gaps stay WAITING; unknowable states are bounded and monitored; an unprofitable hypothesis is not a defect; keep duplicate links and past false closures. Priorities P0 protected/mandatory, P1 amplifier/next binding dependency, P2 low-cost option/future scope.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1228",
+   "part": 1,
+   "concept": "Internal superiority",
+   "type": "Definition",
+   "element": "HB-META",
+   "statement": "Disruption = renewable economic-mechanism production: find demand/opportunity → create/select mechanism → prove → safely deploy → measure retained contribution → improve/replace before decay → transfer reusable assets so the next cycle costs less time and money at equal or better quality. Per-context superiority record: CLAIM, SCOPE, C0, C1, C2, C3, strongest external/hybrid, FULL_COST, TTFV, OUTCOME, RISK, CONFIDENCE, EVIDENCE, PERSISTENCE, INVALIDATOR. Mechanism-production metrics vector: time to first valid economic proof; proof→deployment time; time to first settled cash; cost per qualified mechanism; P(cycle yields qualified edge); survival/false pass/hold; repeatability/capacity; replacement time; reusable asset uplift; evidence needed per claim — never a single composite score; no industry-disruption claim without persistent market results.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1504",
+   "part": 1,
+   "concept": "Output receipts",
+   "type": "Output contract",
+   "element": "HB-META",
+   "statement": "R4 daily delta-first receipt: mission/milestone state; exposure & live authority; running path & first failed step; today's qualified patterns; edge candidate & falsifier; yesterday's feasible missed opportunity vs hindsight-only; venue/execution economics; cost/credit runway & opportunity clock; new failure lesson & cheapest guardrail; detected self-created blockers. Without connected data say NOT_AVAILABLE — never invent trades, balances or outcomes; Front End shows source age, UNKNOWN and contradictions.",
+   "latest_version": "R4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1505",
+   "part": 1,
+   "concept": "Precedence & status",
+   "type": "Definition",
+   "element": "HB-META",
+   "statement": "Package truth-status labels: CANDIDATE_PACKAGE_ASSEMBLED (sources intact, schemas validate, unique test IDs, references resolve, non-loss crosswalk) → READY_FOR_CONTROLLED_ADOPTION (reconciled with governing authority and estate interfaces, independent sign-off) → IMPLEMENTED / SHADOW / … only with evidence. Residual reality gaps stay open until runtime: actual capital & mandate, live authority, ratification of $10k/$500k, data/fees/venue rights, outside options, M0 vs Stage-1 closure semantics, broker-paper path, live hashes, credit burn, prospective strategy results.",
+   "latest_version": "R4",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1513",
+   "part": 1,
+   "concept": "Decision lifecycle",
+   "type": "Definition",
+   "element": "HB-META",
+   "statement": "Decision-to-learning state machine terminal outcomes: QUALIFIED_ADVANCE, QUALIFIED_NO_ACTION, SHADOW_CONTINUE, ALTERNATE_ROUTE, HOLD, SAFE_STOP, EXPLICIT_UNKNOWN_WITH_REENTRY. Finding lifecycle: DETECTED → TRIAGED → HYPOTHESIS_TESTED → SOLUTION_SELECTED → BUILT_IN_LAB → SHADOW_CHALLENGED → INDEPENDENTLY_ADJUDICATED → AUTHORISED_IF_NEEDED → DEPLOYED_OR_PARKED → OUTCOME_RECONCILED → LEARNED/CLOSED. Stages may pipeline or compress; protected obligations cannot be removed.",
+   "latest_version": "R3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1515",
+   "part": 1,
+   "concept": "Problem solving",
+   "type": "Rule",
+   "element": "HB-META",
+   "statement": "Every material issue must produce the best admissible solution, the earliest discriminating experiment, or an evidenced impossibility/unknown with re-entry trigger — a problem list without next action fails. Choose reasoning tools deliberately (first principles, common sense, inversion, causal graphs, counterfactuals, analogy, opportunity cost, Pareto, backcasting, game trees, red teaming, DoE, operator judgement). RealWorldSolutionCase library records problem, environment, actors/incentives, mechanism, chosen/rejected routes, measures, outcome, near misses, transfer conditions, rights.",
+   "latest_version": "R3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1517",
+   "part": 1,
+   "concept": "Change control",
+   "type": "Rule",
+   "element": "HB-META",
+   "statement": "Default Fold-In, Preservation and Parameter/Rule Integrity Gate (R3 §10.3): fold new material into existing canonical owners without silent loss, semantic weakening, unit/parameter misinterpretation or precedence change; M0 should first qualify one real protected fold-in route with planted parameter/meaning/omission defects, a read-only shadow remedy and a human able to decide from the evidence packet.",
+   "latest_version": "R3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1524",
+   "part": 1,
+   "concept": "Masteries",
+   "type": "Definition",
+   "element": "HB-META",
+   "statement": "Mastery evidence classes: LOCAL_MASTERY, INTEGRATION_MASTERY, ORGANISM_MASTERY. Dependency-aware scheduler separates parallelisable work from work sharing a scarce resource, truth source, approval, oracle or failure domain (negative-compounding brakes). Self-surpassing frontier protocol: frozen champion is the main benchmark with simplest route and strongest external/hybrid as anti-insularity checks.",
+   "latest_version": "R3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1534",
+   "part": 1,
+   "concept": "External standards",
+   "type": "Rule",
+   "element": "HB-META",
+   "statement": "External standards are comparator mechanisms, not substitutes (consider ISO/IEC 42001:2023 and other referenced frameworks after gap/relevance/effort analysis); IP/data-rights/freedom-to-operate, privacy, consent and retention assessed before ingesting external mechanisms, models, prompts or datasets.",
+   "latest_version": "R3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1537",
+   "part": 1,
+   "concept": "Precedence & status",
+   "type": "Rule",
+   "element": "HB-META",
+   "statement": "Normative interpretation: 'SHALL' is a design obligation subject to activation scope and executable qualification — words alone don't implement it; required unresolved decisions (e.g. authority, mandate, capital, milestone semantics) cannot be inferred from architectural text and must be explicitly decided before adoption or milestone close. Primary historical source: AMOS_v4.1_FINAL_QUALIFICATION_LOCKED_ADOPTION_CANDIDATE_Master_Specification.md (18 Sep 2026; candidate, not adopted) — not in Part 1.",
+   "latest_version": "R3",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1540",
+   "part": 1,
+   "concept": "Catalogs",
+   "type": "Definition",
+   "element": "HB-META",
+   "statement": "V1 AUDIT_CATALOG.json composition: 20 root requirements, 54 historical/current-state verification questions, 16 conditional R6.1 checks, 28 legacy R4 test definitions, 10 integration tests, 20 adversarial scenarios — not 148 mandatory executions; duplicates resolve to one. V1 outputs: schema/audit_report.schema.json (not in Part 1).",
+   "latest_version": "V1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1541",
+   "part": 1,
+   "concept": "User requirements",
+   "type": "Claim (unverified)",
+   "element": "HB-META",
+   "statement": "User's stated requirements (chat with GPT about V6.1): define everything precisely (frontier, intelligence, dynamic, efficiency …) leaving nothing to chance; full runway end-to-end incl. what happens if it works / doesn't, whether an issue is organism/Apex/AMOS, Judge parameters, minimum data and minimum tests; per element: definition AND how, parameters split primary/secondary/tertiary(shadow), what activation means, connections, implementation, testing; an LLM adoption & questioning framework resistant to hallucination and bias; a complete system-specific closure specification. GPT's response: V6.1 defines what must be specified but not populated per-element specs; proposed a Populated Element Specification Ledger as a required output of the existing LLM examination (not a new system) — leading to V6.2.",
+   "latest_version": "USER-CHAT",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2001",
+   "part": 2,
+   "concept": "Package status & limits",
+   "type": "Principle",
+   "element": "HB-META",
+   "statement": "Every SFD/MEGS package is a proposed controlled-adoption delta, not ratified canonical source, a deployment, runtime evidence or a grant of authority. No package observed a live system, broker, paper result, Stage-1 pass, after-cost edge, calibrated ETA or autonomous repair. Validators check schema and claim shape only, never that a witness exists or is independent. Missing raw originals (v9.23.6 master, AMOS v4.1, SCOPE-FE-001 v0.4) are acknowledged as missing, never represented as preserved.",
+   "relation": "New in Part 2",
+   "nearest": "PV-1537 (0.27), PV-1201 (0.18)",
+   "latest_version": "EXEC-019",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2025",
+   "part": 2,
+   "concept": "Clause-level adoption dispositions",
+   "type": "Procedure",
+   "element": "HB-META",
+   "statement": "Record each clause as ADOPT / AMEND / SHADOW / REJECT / BLOCK (or PRESERVE/ENHANCE/MERGE/DORMANT/RETIRE) with source hash, owner, adopted entrypoint, consumer, oracle, authority, negative case, time/cost cap, rollback and expected milestone consequence; for each adopted clause list the real function/CLI or build/adapter work. Run three reconciliation passes: full preservation; source-to-code/outcome trace; contradiction/duplication/unknown-unknown. A simulated board or approval in chat is not signed authority.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-1206 (0.38), PV-101 (0.32)",
+   "latest_version": "EXEC-014",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2029",
+   "part": 2,
+   "concept": "Anti-self-deception kill test",
+   "type": "Test",
+   "element": "HB-META",
+   "statement": "Start from the hypothesis that the whole SFD design may be wrong. Run the qualified minimal reference + deterministic diagnostic + existing simple scheduler against SFD's next decisions in read-only/shadow. SFD fails if it uses more resources without improved decisions, consumer change, admissible evidence or fault detection, or if it adds delay, false permissions, false holds or contamination. If SFD loses, demote it locally and use the winning safe route; do not add more agents.",
+   "relation": "New in Part 2",
+   "nearest": "PV-1007 (0.25), PV-307 (0.24)",
+   "latest_version": "FFI-001",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2059",
+   "part": 2,
+   "concept": "Fold-in cohesion & non-duplication",
+   "type": "Rule",
+   "element": "HB-META",
+   "statement": "Fold in with cohesion: one owner per requirement, no duplicated controls or truth stores, inherited schemas/annexes authoritative only as far as signed source and adoption justify; byte-preserve archives; each delta readable standalone with status, dispositions, authority/activation, proof-gap register, priority, an example packet, schemas for new contracts, acceptance cases with negatives, and checksum manifests. Before adoption, reconcile with the full signed v9.23.6 master, the current ratified Stage-1 contract and existing implementation.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-800 (0.33), PV-001 (0.33)",
+   "latest_version": "EXEC-018",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2077",
+   "part": 2,
+   "concept": "Fifteen-reviewer board (simulated)",
+   "type": "Reference",
+   "element": "HB-META",
+   "statement": "EXEC-010/011 integrate fifteen SIMULATED specialist reviewer findings (J01 mission systems engineer … J15) into work packages W00–W12, tests T01–T40 and unknowns U01–U32. This is a design input, not an independent real board verdict. Collective view: full operating expense may outstrip realistic cash contribution; the most important first demonstration is one current qualified strategy run source → economics → real T0/T1 → Stage-1 reader, including no-trade and negative-fill cases. Details are in the Implementation_Items, Estate_Checks and Unknowns tables.",
+   "relation": "New in Part 2",
+   "nearest": "PV-1206 (0.14), PV-092 (0.12)",
+   "latest_version": "EXEC-012",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2081",
+   "part": 2,
+   "concept": "Self-knowledge: three claims never conflated",
+   "type": "Principle",
+   "element": "HB-META",
+   "statement": "Keep three claims separate, each with independent evidence: (1) knows what exists (adopted runtime, inputs, consumers, rights; UNKNOWN/CONFLICTED marked); (2) knows what to do next (evidence-backed route, alternatives, constraints, clocks); (3) can actually do it and improve results (leased authority, valid executor, real invocation and consumer, independent before/after, no protected regression, truthful change in accepted evidence/ETA).",
+   "relation": "New in Part 2",
+   "nearest": "PV-1201 (0.3), PV-402 (0.29)",
+   "latest_version": "EXEC-019",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-3018",
+   "part": 3,
+   "concept": "Progress decision tree",
+   "element": "HB-META",
+   "statement": "Ordered tree: adopted release/criterion/records known? → T01 oracle self-test → integrated research/T0/T1 equivalence → data/cost/asset/timeframe fit → valid intents → gated intents reach paper → net executable edge credible (NO: kill/demote, no forced trades; UNKNOWN: gather minimum inputs with ETA) → enough mature independent observations → all seven MET → Judge bundle and sovereign ratification → retrieve Stage-2/3. After two verified ineffective corrections in one failure family, activate H1/H2 challenger; if no profitable eligible strategy, declare no-qualified-edge for the tested context and use no-trade.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1112"
+  },
+  {
+   "id": "PV-3023",
+   "part": 3,
+   "concept": "Fold-in coverage contract C01–C30 & COMP-01–20",
+   "element": "HB-META",
+   "statement": "A fold-in is adoptable only if each of C01–C30 (mission … principles/technology) has procedure, owner, evidence route, pass/fail/unknown + tolerance, adversarial test, fail consequence, consumer witness, cost/monitor trigger and trace to milestone; tests COMP-01–20 (e.g. COMP-05 no synthetic-to-prospective mixing; COMP-13 incumbent can win yet be inadequate; COMP-16 the document stays a challenger until released; COMP-17 unknown unknowns never declared all found; COMP-19 no requirement to install unnecessary architecture). Machine-readable checklist: coverage_id, spec_section, live_owner, observed_implementation, test, first_witness, gap, disposition, next_action, expiry. Final rule: neither blocker minimisation nor maximal architecture — the shortest credible, safe, compliant, evidentially valid route; every mechanism earns existence by falsifiable improvement.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1302"
+  },
+  {
+   "id": "PV-3041",
+   "part": 3,
+   "concept": "Eight questions per mechanism",
+   "element": "HB-META",
+   "statement": "Before any technical recommendation, from primary evidence: (1) what positive outcome must it cause at this milestone? (2) how does it work in the adopted release, not HEAD? (3) what inputs, oracle and outputs prove it? (4) what would falsify adequacy? (5) does the result reach the next consumer with the same meaning and timing? (6) does it improve the whole route after full cost? (7) if absent/wrong, what is the least-cost discriminating experiment? (8) how is recurrence detected without a human asking again?",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2012"
+  },
+  {
+   "id": "PV-3053",
+   "part": 3,
+   "concept": "Universal adequacy test (10 questions)",
+   "element": "HB-META",
+   "statement": "For each capability/change: (1) which ratified outcome? (2) what observable behaviour in what context? (3) correct, timely, effective and consumed in the adopted release? (4) what positive mechanism generates success, not just a health PASS? (5) capacity, maturation horizon, remaining time? (6) which incumbent/no-action/simpler/repair/stronger/hybrid routes are feasible? (7) improves the jointly binding whole path or one metric? (8) what falsifies the benefit? (9) who authorises and how is it rolled back? (10) what should be left untouched? Apply proportionately across mission, markets, regime, strategy, holdout, prediction/conviction, Sharia/risk, execution, data/APIs, Judge, health, governance, compute, release, memory, security, forecasts.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-705"
+  },
+  {
+   "id": "PV-3056",
+   "part": 3,
+   "concept": "Consequential Problem-Solving & Mission Achievement Edge (CPME)",
+   "element": "HB-META",
+   "statement": "CPME = measurable ability to (a) discover true necessary conditions of milestone success; (b) reconstruct what the organism can and cannot do; (c) detect present, latent, emerging failure and missing success capacity; (d) establish causes and superior alternatives; (e) implement permitted action safely and in parallel; (f) prove downstream effect vs incumbent; (g) retain learning so later distinct problems are solved faster. A question, ticket, contract, commit or dashboard reading does not demonstrate it; it may be context-specific, expiring and inferior to the incumbent. UNKNOWN, NO_EDGE, NEEDS_AUTHORITY, WAIT_FOR_VALID_EVIDENCE, REJECT_CHALLENGER and NO_ACTION are valid outcomes when owned and dated.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1515"
+  },
+  {
+   "id": "PV-3065",
+   "part": 3,
+   "concept": "Four adoption states & hard stop rule",
+   "element": "HB-META",
+   "statement": "Adoption states: DESIGN_ACCEPTED_BY_AUTHORISED_OWNER → IMPLEMENTATION_MAPPED_AND_TESTED → DEPLOYED_AND_ATTESTED → INDEPENDENTLY_EFFECTIVE_IN_SCOPE, each signed and dated, never inferred from a download, chat or green unit suite. First adoption run outputs eight receipt types (truth/uncertainty, seven success-path sufficiency, constraint map, incumbent/challenger/no-action, portfolio and backlog, effect/learning, trajectory, human decisions). Hard stop: no further major architecture rewrite — run read-only reconciliation, reuse the incumbent's best mechanisms, fix the smallest broken interfaces, verify one complete solve-and-prove cycle, then scale only what wins.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1500"
+  },
+  {
+   "id": "PV-3066",
+   "part": 3,
+   "concept": "Completion-claim discipline",
+   "element": "HB-META",
+   "statement": "DOCUMENT_COVERAGE_RECONCILED may be asserted only for sources actually checked against the edition; it never means LIVE_RUNTIME_COMPLETE, ALL_UNKNOWN_UNKNOWN_DISCOVERED, STAGE1_MET, STAGE2_MET, STAGE3_MET or GUARANTEED_SHORTEST_ETA.",
+   "relation": "EXTENDS",
+   "nearest": "PV-407"
+  },
+  {
+   "id": "PV-3103",
+   "part": 3,
+   "concept": "Adoption ladder (six states)",
+   "element": "HB-META",
+   "statement": "DESIGN_INSTRUCTED (user requested the text; not a ledger signature) → FORMALLY_RATIFIED (signed in the governing estate) → IMPLEMENTED (code/config/jobs/readers/consumers pass static checks) → DEPLOYED_ACTIVE (signed release, process, events, consumer traces) → MISSION_EFFECTIVE (prospective independent improvement vs frozen comparator) → STAGE_EXITED (all ratified conditions + human declaration); each else NOT_VERIFIED. Design adoption ≠ operational adoption; a merged PR, agent acknowledgement or green dashboard is neither. Final exit conditions kept separate: REQUIREMENT_COVERAGE_RECONCILED, IMPLEMENTATION_FIDELITY_VERIFIED, INDEPENDENT_EFFECT_QUALIFIED, RATIFIED_STAGE_EXIT — no earlier state implies a later one.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2061"
+  },
+  {
+   "id": "PV-3105",
+   "part": 3,
+   "concept": "Coverage families QF01–QF25",
+   "element": "HB-META",
+   "statement": "Document-level coverage matrix, each family with a falsifiable target: QF01 North Star/mission; QF02 milestone and acceptance oracle; QF03 necessity/dependency architecture; QF04 mission planning and allocation; QF05 markets/asset/venue universe; QF06 regime/world model; QF07 economic edge; QF08 strategy discovery; QF09 data rights and PIT fidelity; QF10 API/model routing; QF11 models, prediction, confidence, conviction; QF12 Judge, gates, logic, holdouts; QF13 costs, liquidity, capacity, capital economics; QF14 timing, latency, extraction; QF15 paper/forward/live and maturation; QF16 Trading Body and execution safety; QF17 release/config/activation; QF18 health detection and assurance; QF19 learning/memory/discovery; QF20 governance, legal, Sharia, authority; QF21 security, resilience, evidence integrity; QF22 user value, adoption, programme economics; QF23 time, queues, throughput; QF24 comparators and simpler routes; QF25 interactions, residuals, unknown unknowns. Strategy intent, backtest integrity and regime/edge-to-execution parity are cross-cutting and non-optional. A family is document-covered only until a runtime witness exists; NOT_RELEVANT_IN_CONTEXT needs a reason and re-entry trigger, else COVERAGE_GAP.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-131"
+  },
+  {
+   "id": "PV-3117",
+   "part": 3,
+   "concept": "Acceptance states 0–5 and gap decisions",
+   "element": "HB-META",
+   "statement": "State 0 specification complete (all a document can reach); 1 authority adopted (ratified version, purpose, precedence, owners, scope, Stage-2/3 gaps named); 2 runtime traced (each gap decided REUSE / CONNECT / FIX_LOGIC / RECONFIGURE / RELEASE / RETEST / REPLACE / BUILD_MINIMUM / WAIT); 3 operationally qualified (seven blind challenge families pass via actual consumers); 4 causally effective (beats incumbent and strongest alternatives after full cost, correct no-action decisions, learning transfer); 5 stage exit evidenced (all ratified criteria + human ruling; Stages 2/3 need their own). Fail closed on false proof but not on all opportunity; no recurring failure may be closed as 'document updated'. Parallel ladder in §0B.14: DESIGN_ACCEPTED → IMPLEMENTATION_INTEGRATED → DEPLOYED_WITNESSED → BEHAVIOUR_QUALIFIED → MILESTONE_CONTRIBUTION_VERIFIED → STAGE_EXIT; unresolved dependency → NOT_YET_SUFFICIENT with missing item, fastest route and owner.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2006"
+  },
+  {
+   "id": "PV-3118",
+   "part": 3,
+   "concept": "Mandatory unresolved inputs (as written)",
+   "element": "HB-META",
+   "statement": "Six inputs that prose cannot create and must be obtained or adjudicated: (1) live estate access and a reproducible point-in-time snapshot of the adopted release and runtime/evidence/health/authority records; (2) owner-ratified Stage-1 §42 oracles for principal value, reliance and continuation economics, plus confirmation of provisional criteria; (3) independently confirmed stage/goal mapping and ratified Stage-2/3 exit requirements; (4) evidence of real qualified economic edge and admissible prospective samples, with the constraints under which they can mature; (5) authority and ability to build, test, promote and observe corrections, with real owners for alerts, packets, releases and Judge; (6) a defensible comparator population and preregistered thresholds before any percentile or total-sufficiency claim.",
+   "relation": "EXTENDS",
+   "nearest": "PV-604"
+  },
+  {
+   "id": "PV-3138",
+   "part": 3,
+   "concept": "Capability claims: purpose, correctness, runtime, economics, learning",
+   "element": "HB-META",
+   "statement": "For every milestone-relevant component (asset, venue, regime detector, edge model, strategy, conviction, prediction, decision rule, backtest, data/API, cost model, latency, simulator, live bridge, Judge, health checker, governance restriction, learner, release, human process) establish separable claims: purpose and necessity (would removing it harm the shortest exit? is a simpler alternative sufficient?); correctness (observable, PIT, regime-specific, falsifiable); runtime (deployed, triggered, valid inputs, consumers, measured outputs; is a green checker independent of what it grades?); economics and constraints (net-of-cost, net-of-delay value; protective vs over-rejecting gate); learning (does feedback update a used policy or only get logged?). Missing instrument → UNMEASURED and implement or escalate the minimum measurement. Never infer success from a capability's name.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2081"
+  },
+  {
+   "id": "PV-3142",
+   "part": 3,
+   "concept": "Adaptive scope with mandatory boundaries",
+   "element": "HB-META",
+   "statement": "The 12 initial investigations, 25 families, 75 seed questions, next-ten actions, checkpoints and historical blind scenarios are defaults/regression seeds — neither quantities nor maximums; AMOS adjusts number, order, depth, breadth, timing and route by necessity, information value, dependencies, urgency, cost and protected risk, and may act without a question when evidence already determines an authorised action. Mandatory boundaries remain: ratified destination and exit criteria, evidence integrity, no retrospective threshold manipulation, protected floors, warranted release/Judge approval; ratified numeric thresholds stay binding until amended. Conversely, lack of milestone movement is not automatically a software fault — insufficient edge, non-compressible observation time and reserved authority may be legitimate; establish which.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-605"
+  },
+  {
+   "id": "PV-3153",
+   "part": 3,
+   "concept": "Three closure tests & minimum fold-in deliverable",
+   "element": "HB-META",
+   "statement": "Closure requires (1) specification/design validity (false objective, circular metric, invalid oracle, economically incapable strategy or unjustified threshold fails even with correct code); (2) operational activation in the adopted release with consumed outputs and permission; (3) realised mission outcome and later unprompted discovery on unseen contexts. Minimum deliverable to call a fold-in done: signed design-to-code mapping, adopted-release proof of each mandatory trigger, a consumed acknowledged case, one independent material blind discovery, one tested action or legitimate wait, a witnessed downstream effect, preserved forecast-vs-actual record and verified learning transfer — else UNQUALIFIED. Anti-recursion: when detection fails, repair the first incorrect boundary; don't create another auditor, checker, framework or question library; don't produce v7 because v6 exists.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1201"
+  },
+  {
+   "id": "PV-3172",
+   "part": 3,
+   "concept": "Twelve fixed invariants per criterion",
+   "element": "HB-META",
+   "statement": "Minimum (never maximum) invariants per mandatory criterion: destination; necessity; reality (declared/coded/released/triggered/invoked/consumed/effective); inputs; opportunity (strongest evidence-producing market/asset/strategy/regime/route, or no qualified edge); logic (can gates reject bad cases and avoid false blocks); testing (independent first-read/prospective design on deployed semantics); throughput (where events stop progressing); causality and criticality; autonomy (why wasn't this found without a person); time and opportunity cost; effect and learning. Answers SUPPORTED/DISPROVEN/UNKNOWN/NOT_APPLICABLE_WITH_REASON/CONTESTED; UNKNOWN names the next evidence, owner and deadline; a ticked box without evidence and runtime path has no probative value.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1600"
+  },
+  {
+   "id": "PV-3184",
+   "part": 3,
+   "concept": "Continuous operation triggers, cadence and monitor liveness",
+   "element": "HB-META",
+   "statement": "Triggers: new mission/criterion/release/ruling; missing expected event; checkpoint deadlines; health finding with mission consequence; opportunity loss, regime shift, data/cost drift; human-first correction; missed prediction; repeated ineffective repair; unexplained stagnation. Cadence: cheap receipt reconciliation at 10-minute checkpoints where justified; one-hour causal/queue review; heavier tests event-driven by information value. Independent liveness for the checkpoint monitor, watching for absence of its own receipts. Integrate with existing scorer, planner, evidence spine, health, run room, Judge, alerting, Learning Flywheel, release pipeline — specify caller, source read, typed result, consumer and consumption receipt; NO_DECISION_CONSUMER is a live defect; a monitor absent from the adopted release must report NOT_ACTIVATED from an independent source (a document cannot self-certify activation). Automatic modifications only inside preauthorised architecture/deployment envelopes with independent qualification and rollback.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2033"
+  },
+  {
+   "id": "PV-3199",
+   "part": 3,
+   "concept": "Question determinations and response verbs",
+   "element": "HB-META",
+   "statement": "Per question record expected behaviour, actual as-of behaviour, source + release, freshness, falsifier, critical-path relevance, next action/owner/authority/latest-safe time, forecast, witnessed effect, learned transfer. Answer without qualified witness = UNKNOWN. States VERIFIED, DISPROVEN, CONTESTED, UNMEASURED, NOT_APPLICABLE_WITH_REASON, AWAITING_ADMISSIBLE_EVIDENCE. Each verified negative chooses ACT / TEST / EVIDENCE_ACQUIRE / ESCALATE / WATCH / WAIT / NO_ACTION with owner and review trigger. Closure CLOSED_FOR_NOW only with independently checked evidence, release/context, named falsifier, no material contradiction and a recheck condition; reopens on changed state.",
+   "relation": "OVERLAPS",
+   "nearest": "PV-1114"
+  },
+  {
+   "id": "PV-3201",
+   "part": 3,
+   "concept": "25 question families QF01–QF25 with 75 seed questions",
+   "element": "HB-META",
+   "statement": "QF labels are question families, distinct from fault clusters F01–F102; 75 seed questions are a start, not a target; each family gets a first-pass relevance determination against the seven exit paths; record inaccessible sources explicitly. Families with where-to-look and falsification checks: QF01 North Star (ARCH-06, anchors; Anchor Refinement Contract, no silent destination shift); QF02 milestone oracle (goal_contract.json, milestone_score.py; absent-record fixture must give UNMEASURED/NOT_MET, never false MET); QF03 necessity/dependency (capability inventory; inject absent consumer); QF04 planning/routing (Mission Orchestrator; work chosen for milestone effect, not tier/ease/volume); QF05 universe (instrument_universe.yaml; shadow alternative universe incl. no-trade); QF06 regime (regime_loop_calls.jsonl, cross_asset; no-regime baseline, no future labelling); QF07 mechanism/edge (post_test.jsonl; EDGE/NO_EDGE/UNKNOWN); QF08 discovery (bg_progress/failures/passes/parked; starvation cause: hypotheses, data, gates, cost, allocation, interaction); QF09 data/PIT (data_gate, bg_parked; replay defective timestamp/unit); QF10 APIs (schema-change and stale-response tests); QF11 models/conviction (separate confidence, evidence strength, probability, conviction; calibration/ablation); QF12 Judge/holdouts (judge.py, g1 doors; judged object = forward-traded object; justify 30-observation and non-hard thresholds); QF13 costs (cost_registry.py; unknown cost ≠ zero; double charges); QF14 latency (edge lifetime, max decision-to-fill latency); QF15 paper/forward (t0_parity, t1_state, t2_status, g3; reconcile raw event IDs); QF16 execution safety (order journal, kill switch, reconciliation; NO_LIVE_AUTHORITY); QF17 release (releases.json, hashes, pids; safe marker trace); QF18 health (full_assurance_report, harness_ledger, freeze board); QF19 learning (blind analogues; learning debt); QF20 governance/Sharia (counterfactual replay, decision timeline audit); QF21 security/integrity (exactly-once/at-most-once recovery, sandbox injection); QF22 user value/economics (§42 protocol, full-cost ledger); QF23 time/queues (waiting, duplicated reviews, false serial dependencies); QF24 comparators/simpler routes (fair shadow A/B); QF25 interactions/residuals/unknown unknowns.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2015"
+  },
+  {
+   "id": "PV-3204",
+   "part": 3,
+   "concept": "Ten-step mission-first open-world loop with stopping conditions",
+   "element": "HB-META",
+   "statement": "Anchor (verify ratified North Star, mission, milestone, exclusions, evidence modes, envelopes, exit declarer, anti-goals; UNRESOLVED_AUTHORITY preserved while permitted work continues) → reconstruct reality (no DESIGNED/BUILT/TESTED label substitutes for runtime witness) → reverse-compile completion from every ratified criterion → compare expectation with observation (incl. absent events) → discover hypotheses (incl. unrepresented families, interactions, no-edge) → marginal investigation value → critical constraints (joint blockers; present-binding, future-binding, safety-critical, noncritical; separate clocks) → choose and execute (reuse, reconnect, minimal repair; parallel; early packets; no-action legitimate) → verify actual effect → learn and regenerate. Stopping: resolved; invalidated; qualified wait with monitored trigger; proven noncritical with revisit trigger; superseded; or exploration value below full cost. UNKNOWN stays visible.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-325"
+  },
+  {
+   "id": "PV-3217",
+   "part": 3,
+   "concept": "Cadence: event receipts, 24h pulse then 36h, weekly/fortnightly/monthly reviews",
+   "element": "HB-META",
+   "statement": "Immutable event receipts on consequential release, first paper test, anomaly, rule violation, accepted observation, cost change, unexpected causal result, forecast miss; compact 24-hour pulse for first seven days; 36-hour pulse only if information value is materially better; weekly independent progress/critical-path review; fortnightly challenger/strategy/learning/comparator review; monthly mission-survival, evidence validity, governance and external-comparator review. Changes (KEEP_24H/MOVE_TO_36H/EVENT_ONLY/ESCALATE) need a pre-registered matched pilot on detection lead time, missed change, wrong next action, output per credit, false-alarm cost, with reason, review date, rollback. Daily pulse never re-ingests all 285 pages — read content-addressed cited clauses and deltas.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2086"
+  },
+  {
+   "id": "PV-3296",
+   "part": 3,
+   "concept": "Runbook cadence table and progress verdict table",
+   "element": "HB-META",
+   "statement": "Cadence: event-driven (release, trade outcome, risk, missing output, oracle failure, cost spike, surprise); 24h for first 7 days; optional 36h after controlled comparison with 24h and event-only; weekly scorecard/M/E/F/calibration; fortnightly held-out challenger/learning/regime with next-action regret, false positive and undercredit; monthly survival/runway, governance, strategy, lead times, worst-case tail, external benchmarks; retain the cheapest policy with sufficiently early detection. Verdicts: LOCAL_ONLY; VERIFIED_ENABLER; ADMISSIBLE_POSITIVE_OUTCOME; CRITERION_CLOSURE_CANDIDATE; MILESTONE_PATH_IMPROVEMENT_CANDIDATE; FALSE_PROGRESS_OR_UNQUALIFIED (ticket count up, monitor loses sensitivity); INCONCLUSIVE; MECHANICAL_PASS_ECONOMIC_INSUFFICIENCY; KNOWLEDGE_GAIN_NOT_REGRESSION (formerly UNKNOWN now measured but failing); UNDERCREDIT_CORRECTION; SURVIVAL_WARNING; reject ETA gains from nonbinding work, optimism or uncalibrated rates.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2033"
+  },
+  {
+   "id": "PV-3327",
+   "part": 3,
+   "concept": "Complete-but-expandable investigation taxonomy (v3, ~45 families)",
+   "element": "HB-META",
+   "statement": "Coverage map, not a quota: objectives/anti-goals; North Star/Mission coherence; milestone wording/oracle; necessity/sufficiency; legal/Sharia/authority; universe and eligibility; regime accuracy; market ecology/microstructure; edge mechanism; strategy generation breadth; challenge/negative controls; evidence/selection bias; data licences; provider/API quality; schema/units/time; entitlements/identity; liquidity/venue; costs/FX/tax; sizing/capacity; execution/latency; order lifecycle/reconciliation; risk/tails; paper representativeness; observation independence; trial/holdout integrity; statistical power; Judge/oracle calibration; ensemble semantics; return/forecast calibration; scaling; release/CI/environment; runtime health/detectors; missing consumers; learning/memory transfer; user reliance; commercial economics; human decisions/queueing; resource allocation; architecture sufficiency/complexity; cybersecurity; reliability/recovery; reporting/alert delivery; behavioural incentives/Goodhart; common-mode cross-Body dependencies; competing external opportunities; future blockers/change hazards; each with owner, detector or explicit gap, challenge path; unrepresented mechanisms enter via a minimal category-addition test.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1605"
+  },
+  {
+   "id": "PV-3336",
+   "part": 3,
+   "concept": "Long-horizon capability definition and LongHorizonMissionContract",
+   "element": "HB-META",
+   "statement": "Qualified only when an adopted system carries an authorised objective through multiple decisions, tool interactions, interruptions, evidence updates, market changes and completion checks preserving identity, goal, constraints, state, causal evidence and justified next actions; may finish by a different route but never silently change the required result; static planning/memory quizzes, long plans, large contexts, token use, subtask counts or uninterrupted runs are not evidence. Optimise survival-qualified probability of completing the ratified milestone within time and loaded resources; report outcomes, cost/delay, calibration, self-correction and beyond-milestone improvement separately; continue bounded challenger research after success. Contract: mission_id, mission_version, milestone_contract_id, seven criterion IDs, acceptance oracle, governance version, authority_envelope_id, capital_envelope_id, current_B0_id (not the historical record), release/config hashes, data known_at/expiry, resources and budget, completion evidence, alternative routes. MissionActionPayload: task_id, parent/alternative path, mechanism and falsifier, expected change, exact consumer, owner (AMOS System Brain or Apex Trading Brain), verifier, authority class, read/write scope, idempotency key, preregistered test/comparator, PIT inputs, freshness, forecast duration and information value, spend ceiling, decision deadline, evidence destination, rollback checkpoint, recovery_passport_id, status, blockers; agent 'success' without consumer acceptance ≠ complete. States PROPOSED → ADMITTED → QUALIFIED_READY → RUNNING → EVIDENCE_PENDING → VERIFIED_OUTCOME | DISPROVED | PARTIAL | BLOCKED | EXPIRED | ROLLED_BACK | RETIRED, plus HOLD_SAFE; deployment and proof are separate events; partial success keeps obligations.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2009"
+  },
+  {
+   "id": "PV-3382",
+   "part": 3,
+   "concept": "State-dependent activation triggers, ModeDecision and adaptive tolerance",
+   "element": "HB-META",
+   "statement": "Triggers: unexpected absence of qualified paper output vs credible opportunity forecast; comparator finds an actionable miss; strategy underperforms risk/cost-matched simple benchmark prospectively; wrong-direction mission action; three materially ineffective repairs; stale/contradictory cross-Brain information; data/regime shift; anomalous credit burn or falling accepted evidence per credit; failed oracle; first unrepresented hazard — each with as-of evidence and consequence; illustrative counts don't replace calibrated thresholds. Modes MONITOR, WIDE, FOCUSED, HYPERFOCUS, RECOVERY; mode changes need a ModeDecision (why, threshold/variance, evidence window, cost ceiling, scope, stop condition, expected decision, next reevaluation); check lens expansion adds decision value, not duplicate questions. Nonprotected triggers calibrated against actual base rates, sessions, maturation, detection horizon, with predeclared escalation-vs-miss trade-off; no universal 20% or fixed-hour threshold; protected policies exact; insufficient reference → UNQUALIFIED_THRESHOLD with conservative observation.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-092"
+  },
+  {
+   "id": "PV-3396",
+   "part": 3,
+   "concept": "26-domain adversarial question map with compulsory nine-way blocker partition",
+   "element": "HB-META",
+   "statement": "Domains: 01 purpose/alignment (optimising a proxy?); 02 milestone contract (ratified/provisional/missing/contradictory; impossible conditions; who can change); 03 truth/provenance (raw records vs reports; independent reproduction); 04 runtime/release (what runs; HEAD-only fixes; does the adoption gate over-reject or miss defects); 05 API/dependency (calls made, accepted, semantically correct; negative cases); 06 data universe/rights; 07 data semantics (bar-close, timezones, aliases, quote currency, splits, gaps, survivorship, units, bitemporal costs; anomaly vs data seam); 08 opportunities/regimes (absent eligible high-opportunity zones; breadth vs quality); 09 creation/screening (where candidates die; gates rejecting known-good fixtures; learning from rejections); 10 Judge/statistics/holdout (crafted negatives; effective trial count; holdout consumed once); 11 evidence production (independent qualifying observations per week and why); 12 sample sizes/thresholds (who chose n=30, n=80, 63 periods, 90 days, for what error model; sequential alternatives); 13 execution/venue truth (same signal, averaged position, venue, sizing, costs); 14 health/detectability (benchmark current?); 15 governance/friction (harm prevented, false-denial rate; shadow, narrow, fast-path, retire); 16 risk/survival (avoidable inaction increasing risk); 17 learning/calibration; 18 architecture/complexity (remove, merge, buy, defer); 19 resource economics (marginal cost per admitted experiment and qualified exit unit; queueing, serialisation); 20 operators/reserved decisions (supposed human blockers that are missing evidence or ambiguous presentation); 21 counterfactual/external frontier; 22 trajectory/ETA; 23 anomalies/unknown unknowns (what would an outsider inspect first); 24 user/commercial proof (reliance vs compliance or novelty); 25 security/IP/resilience; 26 contextual frontier/future readiness. Partition for every blocker: (a) not real, (b) mismeasured, (c) caused elsewhere, (d) unnecessary policy, (e) wrong sequencing, (f) solvable by cheaper mechanism, (g) unsafe to remove, (h) waiting for natural horizon, (i) missing decision authority — test before concluding 'engineering fix'.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1302"
+  },
+  {
+   "id": "PV-3416",
+   "part": 3,
+   "concept": "Four supplied long-horizon core characteristics made executable (LH-01)",
+   "element": "HB-META",
+   "statement": "Task Decomposition (versioned outcomes, prerequisite/alternative graphs, smallest action units, oracles, owner, authority, cost, deadline, stop, rollback; branching, parallel paths, conditional skips, backfill — falsified by a blinded executor following a packet to a witnessed outcome or returning the first failed dependency); State & Goal Persistence (objective, milestone, release, authority, original problem, sources, frozen hypotheses, expected vs observed, done/undone, open decisions, expiry, runway, next action across restarts and operator/model changes; rehydrate from qualified checkpoints and compare to live truth); Error Recovery (detect failures, drift, stale evidence, tool errors, partial writes, duplicates, downstream divergence; contain, diagnose independently, repair/rollback, idempotent replay, recovered consumer effect + recurrence recheck); Extended Tool & System Coordination (APIs, repos, brokers/paper engines, stores, files, model calls, tasks, three Brains; one authoritative owner per state; rights-aware shared evidence; delegated local autonomy; conditional MetaBrain). Necessary but not sufficient: also need correct economic decisions, trustworthy reality, uncertainty-aware re-planning, opportunity discovery, attribution, qualified autonomy, independent evidence, resource survival.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2004"
+  },
+  {
+   "id": "PV-3423",
+   "part": 3,
+   "concept": "Twenty historical gap seeds (v4 §15)",
+   "element": "HB-META",
+   "statement": "(1) proof of learning from human questions; (2) missed-escalation audit explaining why the human didn't hear about stagnation; (3) milestone executability before build (oracles, owner preregistration, reliance/economics, latest useful decision time); (4) necessity/sufficiency and anti-goalpost; (5) witnessed deployment and consumer receipts; (6) actual critical-cut and joint-blocker modelling; (7) end-to-end market mechanism validity; (8) information and human decision logistics — pre-prepared packets and latest-safe clocks to prevent avoidable ten-day queues for short fixes; (9) blind unknown-unknown coverage; (10) meta-diagnostic self-qualification vs incumbent health/governance; (11) dynamic contingent question trees, no 26-domain or 27-question cap; (12) resource/search/complexity opportunity cost incl. MetaBrain's own analysis being too slow/expensive/broad/overcontrolled; (13) distinguish Stage-1 from G6 and authority; (14) external/customer and commercial validation not from engineering telemetry; (15) unbiased before/after attribution; (16) release-robust, scope-sensitive memory; (17) failure-to-diagnose detection as an observed operating failure with budget/escalation/audit; (18) time-to-evidence bounds rather than false precision; (19) one causal model, multiple starting perspectives (no combinatorial 'API-to-Mission' engines); (20) one integration and accountability surface.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1603"
+  },
+  {
+   "id": "PV-3428",
+   "part": 3,
+   "concept": "USER REQUIREMENT: long-horizon capability with four core characteristics (+ fifth: long-horizon decision quality)",
+   "element": "HB-META",
+   "statement": "User supplied: task decomposition; state and goal persistence (retain intent/context/memory across reboots and changing states without drift); error recovery (detect intermediate failures, roll back or adapt, prevent compounding); extended tool and system coordination (APIs, codebases, multi-step pipelines) — 'we also need long horizon capabilities'. Assistant added a fifth: long-horizon decision quality (detect changing evidence, abandon failing routes, discover superior ones while preserving milestone obligations); integrated into the three-Brain system, not a fourth Brain. Worked example: Apex identifies a hypothesis, AMOS repairs a data connector, system restarts overnight → restore mission/hypothesis/evidence/authority, reconstruct which actions completed vs attempted, check market data and execution state before resuming, avoid duplicate paper orders/corrupted accounting, determine whether the repaired connector improved trading capability, reassess strategy/route, select next action without a human restarting routine problem-solving; a restart is restoration of correct productive mission execution, not just a process coming back. Next decisive test: execute a consequential trading or repair objective, survive an interruption, recover and continue toward the same milestone without unnecessary cost, duplication or human micromanagement.",
+   "relation": "EXTENDS",
+   "nearest": "PV-500"
+  }
+ ]
+}

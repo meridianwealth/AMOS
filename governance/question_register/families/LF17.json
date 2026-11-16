@@ -46,6 +46,46 @@
   },
   {
    "id": "LF17.07",
+   "role": "Probe (open)",
+   "text": "Which sentiment or alternative data sources exist that are point-in-time and affordable?"
+  },
+  {
+   "id": "LF17.08",
+   "role": "Probe (open)",
+   "text": "Would sentiment add information that price and volume do not already carry?"
+  },
+  {
+   "id": "LF17.09",
+   "role": "Probe (open)",
+   "text": "Which news or social sources would give information before price reacts, and can they be stored point-in-time?"
+  },
+  {
+   "id": "LF17.10",
+   "role": "Probe (open)",
+   "text": "Would positioning data (COT, fund flows) explain any of our losing periods?"
+  },
+  {
+   "id": "LF17.11",
+   "role": "Probe (open)",
+   "text": "What is the cheapest experiment that would show whether sentiment adds value net of its cost?"
+  },
+  {
+   "id": "LF17.12",
+   "role": "Probe (open)",
+   "text": "If sentiment data arrived tomorrow, which strategy family would test it first, and against what baseline?"
+  },
+  {
+   "id": "LF17.13",
+   "role": "Probe (open)",
+   "text": "How would we stop sentiment data introducing look-ahead or survivorship bias?"
+  },
+  {
+   "id": "LF17.14",
+   "role": "Probe (open)",
+   "text": "Which alternative datasets (search trends, macro-surprise indices, positioning, on-chain) fit our universe and holding period, and which would duplicate what price already tells us?"
+  },
+  {
+   "id": "LF17.15",
    "role": "Double-down (converge)",
    "text": "Tag historical trades with event/session proximity; measure P&L and slippage difference; estimate value of an event filter before buying data."
   }

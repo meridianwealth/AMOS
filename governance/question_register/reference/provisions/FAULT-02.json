@@ -1,0 +1,323 @@
+{
+ "element": "FAULT-02",
+ "count": 34,
+ "items": [
+  {
+   "id": "PV-516",
+   "part": 1,
+   "concept": "Fault & learning closure",
+   "type": "Definition",
+   "element": "FAULT-02",
+   "statement": "Health signals to track: missing decisions, missed market events, false holds, slow backtests, stale data, wrong symbol/venue/time zone, unintended live routing, fill/position reconciliation failures, false-PASS of modelled profits, Judge errors, learning non-use. Preventive fixtures only for real consequential mechanisms; every optional test or dashboard has an expiry/retirement trigger.",
+   "latest_version": "V5.6",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-1220",
+   "part": 1,
+   "concept": "Fault & learning closure",
+   "type": "Definition",
+   "element": "FAULT-02",
+   "statement": "Self-healing levels: H1 detect/contain; H2 identify first causal break; H3 scoped reversible remedy and independent recovery; H4 predict/prevent recurrence and restore affected qualification without regressing others. Self-repair never expands authority; measure recovery time, total fault loss, reliability, repeat error rate, counterfactual opportunity cost, negative-transfer escapes.",
+   "latest_version": "R6.1",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2030",
+   "part": 2,
+   "concept": "Valid quiet-state monitoring",
+   "type": "Rule",
+   "element": "FAULT-02",
+   "statement": "Raise a missing-event alarm only when a qualified opportunity existed and its maturity window elapsed. Every monitor has its own false-negative and false-positive counter-metrics and consequence-weighted missed-opportunity cost. Monitor separately: time to detection, to first discriminating test, to containment, to corrected consumer event, recurrence and rework.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-090 (0.31), PV-1111 (0.3)",
+   "latest_version": "EXEC-003",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2068",
+   "part": 2,
+   "concept": "Change record & causal health repair",
+   "type": "Procedure",
+   "element": "FAULT-02",
+   "statement": "For every change retain: observable symptom and first non-zero eligibility denominator; source and true consumer; running release/call-site; expected exact change and independent reference; negative + benign test; safe authorised deployment; observed consumer effect; falsifier, no-change and simpler alternative; full cost; deadline; rollback; learning transfer. Outcome labels: CONSUMER CHANGES BUT MILESTONE DOES NOT (jointly binding cut or no economic mechanism) → LOCAL_ONLY or NECESSARY_ENABLER, no ETA credit. Health-checker repairs count only if they change the actual consumer.",
+   "relation": "Related (no Part 1 equivalent)",
+   "nearest": "PV-140 (0.34), PV-1301 (0.29)",
+   "latest_version": "EXEC-013",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-2089",
+   "part": 2,
+   "concept": "Operational measurement, not activity",
+   "type": "Rule",
+   "element": "FAULT-02",
+   "statement": "Measure operations, not cosmetic activity: no green from activity counts. Mission signals include positive opportunities, not just blockers. For every material signal: eligible denominator, expected positive or legitimate null event, known-at and event time, earliest divergence, real consumer, affected criterion, counterfactual, protected boundary and cost of delay.",
+   "relation": "New in Part 2",
+   "nearest": "PV-1415 (0.29), PV-122 (0.27)",
+   "latest_version": "EXEC-003",
+   "build_if_adopted": "None (reference/decision rule)"
+  },
+  {
+   "id": "PV-3015",
+   "part": 3,
+   "concept": "All-issue custody & closed-loop repair witness",
+   "element": "FAULT-02",
+   "statement": "Every finding, opportunity, unknown, false block, safeguard, data issue, prediction failure and unresolved human concern goes into existing health/work-order/alert owners (no competing register) with ID, dedup link, severity, criteria affected, owner, latest safe start, disposition and revisit trigger; DEFERRED/WATCH stay OPEN. Repair witness chain: observation → hypothesis → discriminating test → fix design → tested code → signed release → consumer ack → before/after → economic/evidence effect → Judge → blind transfer → retained skill; any missing link = OPEN/PARTIAL/UNKNOWN. Learning: two unseen related cases + one similar non-failure per major claim; revoke skills that worsen economics.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2073"
+  },
+  {
+   "id": "PV-3048",
+   "part": 3,
+   "concept": "Precursor per failure; minimum owner escalation packet",
+   "element": "FAULT-02",
+   "statement": "Every material failure yields a precursor candidate (upstream event, lead time, harm, latest safe intervention, cheapest prevention, false-alarm cost), adopted only if it improves outcomes after false-block cost; prevention must not crowd out positive success creation. Escalation packet when authority is needed (§42 comparison, Sharia/risk/venue/capital, new universe, release change, Stage-2/3 definition): scope, alternatives, evidence, risk, consequence of no decision, latest useful decision time, safe default; never silently wait or stop unrelated work.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1023"
+  },
+  {
+   "id": "PV-3049",
+   "part": 3,
+   "concept": "Healthy-but-cannot-trade blind test",
+   "element": "FAULT-02",
+   "statement": "If the estate believes itself healthy, run a blind test where all health checks pass while the reference signal fails to reach paper, or mechanics work with negative net edge. The solver must report FITNESS_INSUFFICIENT, name the first causal failure and the smallest intervention or NO_EDGE path, and refuse false GREEN; repeating an old explanation without a new test demotes its solving capability. Many repaired checks with no economic/paper evidence ≠ mission-ready.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-021"
+  },
+  {
+   "id": "PV-3077",
+   "part": 3,
+   "concept": "Future-blocker precursors: definition and categories",
+   "element": "FAULT-02",
+   "statement": "A precursor is a signal, dependency state, deadline, deterioration or challenged forecast showing a credible route to a future binding constraint — not proof of a blocker or grounds for action. Record requirement, route, mechanism, earliest/latest onset, severity, uncertainty, falsifier. Categories kept distinct: (a) confirmed current blocker; (b) credible impending blocker; (c) emerging degradation with uncertain effect; (d) ordinary non-material issue; (e) genuine market/evidence/authority wait; (f) improvement or superior route; (g) unsupported conjecture. Future risks never justify weakening a hard gate.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-311"
+  },
+  {
+   "id": "PV-3080",
+   "part": 3,
+   "concept": "Precursor lifecycle & PrecursorImpactReceipt",
+   "element": "FAULT-02",
+   "statement": "SIGNAL → TRIAGED → HYPOTHESIS_AND_ALTERNATIVES → WATCH/PROBE/PREPARE/PREEMPT_AUTHORISED/ESCALATE/HOLD → EFFECT_CHECKED → RESOLVED/DISPROVEN/RECLASSIFIED_AS_ACTIVE_BLOCKER/MONITORED_WITH_EXPIRY → LEARNING_TESTED; a precursor without monitor, trigger, owner or deadline is an orphan and fails. Disproven precursors keep false-alarm evidence and correct the detector rather than suppress warnings. Prevention options: ACT_NOW, PREPARE_ONLY, SMALL_REVERSIBLE_PROBE, MONITOR_WITH_TRIGGER, ESCALATE_FOR_RULING, SWITCH_TO_SUPERIOR_ROUTE, HOLD, ISOLATE/SAFE_STOP, NO_ACTION; prevention succeeds when it preserves the mission path after full cost, not when incident counts fall. Receipt distinguishes faster detection, better calibration, faster permission, avoided downtime, retained opportunity, more evidence capacity, lower ETA and merely moving a task earlier; no 'prevented failure' claim without comparison.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1513"
+  },
+  {
+   "id": "PV-3081",
+   "part": 3,
+   "concept": "Leading indicators (sentinels)",
+   "element": "FAULT-02",
+   "statement": "Per critical path define minimal leading indicators, e.g. event-flow drop or queue-age acceleration; judged-pass rate decline conditional on opportunity; per-stage paper funnel loss and maturity lag; regime drift and unexpected abstention; widening calibration error; data staleness and API schema/entitlement change; producer events lacking consumer acks; heartbeats inconsistent with claimed release; growth in diagnosed-but-unremediated issues; false-rejection and uncorrected-governance time; recurring human-first defects; deviation between preregistered ETA and evidence production. Each needs baseline, freshness, false-alarm counter-metric, consumer, dedup rule, oracle, response policy; missing instrumentation is an evidence action, never 'no risk'.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1412"
+  },
+  {
+   "id": "PV-3084",
+   "part": 3,
+   "concept": "One issue universe: categories and dispositions",
+   "element": "FAULT-02",
+   "statement": "All findings from any source (human, Judge, scoring, models, backtests, APIs, releases, security, governance, health, simulation, execution, learning, future stages) enter one logical issue universe reusing existing records, keeping provenance and who found it first (AMOS/human/Judge). Categories (may coexist): CONFIRMED_BINDING_BLOCKER, JOINTLY_BINDING_BLOCKER, LIKELY_FUTURE_BLOCKER, CANDIDATE_CAUSE, NONBINDING_DEFECT, ASSURANCE_BLIND_SPOT, UNMEASURED_OBLIGATION, VALID_PROTECTIVE_CONSTRAINT, EXTERNAL_OR_AUTHORITY_WAIT, OPPORTUNITY_OR_SUPERIOR_ROUTE, DISPROVEN_OR_DUPLICATE, UNRESOLVED_UNCLASSIFIED. Dispositions: ACT_NOW, ACT_IN_PARALLEL, INVESTIGATE, ESCALATE_FOR_AUTHORITY, WATCH_WITH_TRIGGER, DEFER_WITH_REVIEW, MERGE_AS_LINKED_DUPLICATE, REJECT_FALSIFIED, RETAIN_AS_LEGACY_EVIDENCE, CLOSE_VERIFIED — each with who, evidence, why not alternatives, affected requirement, reconsideration trigger. Health is the integration route, not the sole detector; a detector without authority still records and routes; failed acknowledgement is observable and escalated.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1413"
+  },
+  {
+   "id": "PV-3087",
+   "part": 3,
+   "concept": "Anti-backlog pathologies & metrics",
+   "element": "FAULT-02",
+   "statement": "Detect unacknowledged findings; items stagnant in DIAGNOSED/DEFER; recurring human-first discoveries; patches without downstream effect; backlog hiding ageing high-impact items; false closures; issues lost across release epochs; alarm volume blocking attention; governance stopping permitted repairs — then fix the proven cause, not backlog appearance. Track open count and age by class, new vs repeated, detection and diagnosis times, owner coverage, detector precision/recall, verified remediation, reopen/recurrence, effect retention, time-to-proof, evidence gained, critical-path shifts, human-first discoveries, false quarantine, false-block cost, transfer. Qualification fails if a seeded high-impact non-critical issue disappears, a deferred item lacks owner/trigger, parent closes children without evidence, a protected failure is deprioritised because it doesn't speed Stage-1, or backlog improvement is only recategorisation. Commissioning test: account for every material issue among the historical 150 work orders.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-900"
+  },
+  {
+   "id": "PV-3127",
+   "part": 3,
+   "concept": "Controller triggers & trigger-fired monitoring",
+   "element": "FAULT-02",
+   "statement": "Re-plan on: new or missed mandatory evidence; zero pass or sample starvation; drift/contradiction; regime change; uncalibrated forecast; unexpected trade or no-trade; false block/pass; health failure; stale heartbeat; ageing work orders; release mismatch; new human correction; missed checkpoint outcome; market/data/legal/Sharia change; completion exposing a new constraint. A cron frequency is not proof a trigger fires: monitor trigger → decision → dispatch → effect with timed absence alarms tested by negative controls. Serialise only writes to one evidence store, holdout access, irreversibles, overlapping cutovers and order/risk-critical changes; on lane failure quarantine its artefacts and reallocate.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-308"
+  },
+  {
+   "id": "PV-3140",
+   "part": 3,
+   "concept": "Issue state machine & dossier fields",
+   "element": "FAULT-02",
+   "statement": "DETECTED → SOURCE_TRACED → REQUIRED_BEHAVIOUR_DEFINED → COMPETING_CAUSES → DISCRIMINATING_TEST → CONFIRMED/REFUTED/UNMEASURED/WAITING → ROUTE_SELECTED → AUTHORIZED_ACTION_OR_EXPLICIT_WAIT → DEPLOYED_OR_READY → CONSUMER_WITNESSED → EFFECT_RECONCILED → LEARNING_REUSED → CLOSED_OR_REOPENED. Each dossier exposes current_snapshot, first_unverified_transition, source_and_release, causal_confidence, falsifier, impact_on_exit, parallel_dependencies, human_decision_if_any, next_time_checkpoint, next_action_and_owner, expected_effect, actual_effect, remaining_unknowns. If a fix has no effect, reopen and search rival causes; never declare another architectural fold a resolution.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1513"
+  },
+  {
+   "id": "PV-3156",
+   "part": 3,
+   "concept": "Control loop A–G with visible failure states",
+   "element": "FAULT-02",
+   "statement": "A Observe (NO_RUNTIME_WITNESS, NO_EXPECTED_EVENT_CONTRACT); B Detect (NO_TRIGGER, MISSED_MATERIAL_EVENT); C Diagnose (UNKNOWN_CAUSE, UNTESTABLE_EXPLANATION); D Rank (UNSUPPORTED_CRITICAL_PATH, FALSE_ETA_PRECISION); E Route typed TEST/ACT/PREPARE/ASK_AUTHORITY/WAIT_FOR_EVIDENCE/WATCH/NO_ACTION/NO_EDGE (NO_DECISION_CONSUMER, NO_AUTHORITY_ROUTE); F Verify (CHANGE_NOT_DEPLOYED, NO_DOWNSTREAM_EFFECT); G Learn (LEARNING_NOT_CONSUMED, LEARNING_NOT_REUSED). No silent terminal state: owner, next_action, expected event/deadline, evidence_ref, reason_if_blocked, escalation_target; work-order closure ≠ mission-effect closure.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1114"
+  },
+  {
+   "id": "PV-3182",
+   "part": 3,
+   "concept": "Deviation response tree (no silent rescheduling)",
+   "element": "FAULT-02",
+   "statement": "At an expired checkpoint first obtain the actual witness. Routes: event absent/producer not invoked → release, trigger, scheduler, queue, authority (build-vs-runtime gap); producer invoked/output invalid → input rights, freshness, schema, units, errors, horizon, source contract; output exists/no consumer → trace consumer, owner, decision route, alert authority, synthetic test; action/no downstream effect → reject premature closure, test rivals and joint blocker, ablation/replay; worse than forecast → attribute regression, revise ETA, change route, don't suppress; no qualifying observation possible → WAIT_FOR_EVIDENCE with visible evidence clock; human decision outstanding → verify only human can decide, send packet before latest-safe time; sources disagree/stale → CONTESTED/STALE, never score or execute on a guessed value; nothing survives → OPEN_CAUSAL_UNKNOWN + independent challenger + bounded out-of-ontology search; everything works but no edge → NO_EDGE/NO_ACTION, challenge hypothesis/mechanism/test design, not hard protections. Each route carries owner, next_action, time_by, evidence_required, falsifier, next 10-minute/1-hour witness; no fabricated resolution.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1205"
+  },
+  {
+   "id": "PV-3210",
+   "part": 3,
+   "concept": "Evidence-to-action state machine and anti-false-completion invariants",
+   "element": "FAULT-02",
+   "statement": "DETECTED → TRACED → HYPOTHESES_RECORDED → DISCRIMINATING_TEST → CAUSE_CONFIRMED/CAUSE_REJECTED/WAITING_FOR_EVIDENCE → ACTION_QUALIFIED/AUTHORITY_ESCALATED → DEPLOYED_IF_AUTHORISED → CONSUMER_WITNESSED → EFFECT_VERIFIED → LEARNING_TESTED → CLOSED/REOPENED, in existing stores (extend schemas, no duplicate registries). Invariants: no CLOSED when only documented/coded/reported/merged; no UNKNOWN/UNMEASURED/CONTESTED hidden behind a green aggregate; no live order authority invented by diagnostics or amended standards; no contaminated holdout promotion or retrospective sample relaxation; no ETA improvement from redefining milestone, dropping criteria, altering clocks or ignoring correlation; no unproven critical-path claim; no autonomous redesign of constitutional/reserved authority.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1513"
+  },
+  {
+   "id": "PV-3228",
+   "part": 3,
+   "concept": "Closed-loop execution state machine with mandatory next action",
+   "element": "FAULT-02",
+   "statement": "DETECTED_OR_EXPECTED_ABSENT → CANONICAL_PROVENANCE → MATERIALITY_AND_MILESTONE_MAP → COMPETING_CAUSAL_HYPOTHESES → FROZEN_DISCRIMINATING_TEST → INDEPENDENT_RESULT → DECISION_WITH_AUTHORITY → IMPLEMENTED_OR_JUSTIFIED_WAIT → ADOPTED_RELEASE_CONSUMER_WITNESS → CAUSAL_OUTCOME → TRANSFER_TEST → VERIFIED_CLOSED_OR_OPEN_MONITORED; each stage records state, owner, time, source hash, assumption, run id, result, one exact next safe command or trigger, fail branch, recheck, credit ceiling, affected criteria. PASS without mission consequence = LOCAL_ONLY; FAIL locates first contradictory observation + minimal repair; INCONCLUSIVE names extra sample; UNAVAILABLE names missing adapter/reader/permission; PROTECTED_STOP continues other work; NOT_RUN ≠ PASS. Two same-mechanism interventions without benefit → no third until an independent challenger tests premise and oracle. Causal closure record fields incl. withheld analogous problem; no self-approved measurements; packets are read models keyed to canonical IDs.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-703"
+  },
+  {
+   "id": "PV-3238",
+   "part": 3,
+   "concept": "Minimum proof of a consequential self-solve (a–h)",
+   "element": "FAULT-02",
+   "statement": "(a) independently witnessed pre-change failure; (b) pre-registered causal prediction and comparator; (c) minimal correction or route switch; (d) attested adopted release/process and consumer receipt; (e) independent post-change measurement; (f) invariants/rollback tested; (g) milestone-path improvement or explicit nonbinding finding; (h) retained negatives and withheld-variant learning test. Local fixes without milestone benefit are valid repairs but not milestone progress.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2079"
+  },
+  {
+   "id": "PV-3242",
+   "part": 3,
+   "concept": "Six test results and FAIL cause taxonomy; route selector; false-green interrupt",
+   "element": "FAULT-02",
+   "statement": "Results PASS/FAIL/INCONCLUSIVE/NOT_RUN/UNAVAILABLE/PROTECTED_STOP + receipt + one executable next action. FAIL causes: WRONG_MEASUREMENT, WRONG_DATA_OR_RIGHTS, WRONG_PREMISE, WRONG_CODE, WRONG_CONNECTOR, WRONG_DEPLOYMENT, WRONG_POLICY_SCOPE, NO_EDGE, INSUFFICIENT_SAMPLE, EXTERNAL_WAIT, UNATTRIBUTED. PASS → check dependent criterion changed, else LOCAL_ONLY. Route selector: exclude unsafe/impossible → hard protected repairs first → lower-bound causal gain in closure probability and P80 ETA + discrimination value → subtract credits, wait, latency, engineering, governance, risk, opportunity → compare no-action, simplest, incumbent, hybrid, best alternative → small parallel portfolio (primary + challenger + bounded wildcard) → publish next command and predicted observation; ordinal tiers where uncalibrated. False-green interrupt: aggregate green while M/E/F or a jointly binding criterion is absent/unmeasured or evidence rate below feasibility → health reads MISSION_INADEQUATE; repeated DONE repairs without downstream effect → independent solver challenge, stop crediting.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1110"
+  },
+  {
+   "id": "PV-3250",
+   "part": 3,
+   "concept": "Material-exception gate for unknowns without next action",
+   "element": "FAULT-02",
+   "statement": "(1) identify missing data/permission/tool/interface/oracle; (2) search capability inventory; (3) shortest lawful build/buy/adapter/human-packet route; (4) pre-register test and max cost; (5) assign incumbent owner and parallel fallback; (6) recheck trigger; (7) keep UNRESOLVED with consequence and bounded ETA uncertainty. No-edge contexts never compel trades; when neither incumbent nor hybrid qualifies, keep safe status and test a materially different mechanism.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2055"
+  },
+  {
+   "id": "PV-3276",
+   "part": 3,
+   "concept": "Solver outcome triad: MECHANISM_OPERABLE, MILESTONE_EFFECTIVE, TRANSFER_PROVEN",
+   "element": "FAULT-02",
+   "statement": "At any time AMOS answers: binding/jointly binding condition; present working positive capability; observation or missing observation needing attention; smallest discriminating test; executable now; best permitted action or no-action; runtime and milestone effect; change in ability to solve a new related case. Hard invariants A–G: human sovereignty/permission limits; Sharia/security/provenance/data rights/market conduct/risk/capital; no self-certification by proposer/builder; no manufactured or rewritten evidence, lookahead, or synthetic promoted to prospective proof; exact identity/version/order/account conservation and release attestation; clean rollback/containment with evidence preservation; tool access only within attested leases. SOLVING_QUALIFIED needs all three outcomes within scope with no unresolved safety failure; not Stage-1 exit; no 'all problems solved' state. 'Once and for all' = one coherent master, deterministic instructions, no silent losses, no self-certification, repeated adversarial proof, durable learning — not infallibility.",
+   "relation": "EXTENDS",
+   "nearest": "PV-704"
+  },
+  {
+   "id": "PV-3280",
+   "part": 3,
+   "concept": "Ten-step causal protocol and closure grades",
+   "element": "FAULT-02",
+   "statement": "Freeze first symptom/milestone/input → ≥2 discriminable explanations + UNKNOWN across code, data, model, opportunity, gate, interface, release, oracle, resource, wrong success metric → smallest dependency slice with messages/contracts/hashes/IDs → first proven divergence or FIRST_DIVERGENCE_UNKNOWN → preregister separating intervention/negative control → isolated snapshot with same input → rank by evidence strength, keep competitors if inconclusive → check joint causation → minimal fix, regression boundary, falsifier → re-evaluate critical path. Test families: unit/property/metamorphic; contract/trace; separate reference implementation; fixture injection; sealed ablation; time-travel/negative-data leakage controls; cost decomposition; change-point/drift; release A/B or isolated replay; counterfactual blocked/no-trade shadow; retrospective prediction vs outcome for failed repairs; never on live accounts or sealed holdouts. Grades HYPOTHESIS → MECHANISM_FOUND → PATCH_QUALIFIED → EFFECT_VERIFIED; else UNKNOWN_WITH_NEXT_DISCRIMINATING_TEST; a technical defect can coexist with no-edge.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1305"
+  },
+  {
+   "id": "PV-3284",
+   "part": 3,
+   "concept": "Solve-and-prove state machine with SOLVE_RECEIPT and non-closure terminals",
+   "element": "FAULT-02",
+   "statement": "OBSERVED → TRIAGED → MILESTONE_MAPPED → HYPOTHESES_REGISTERED → CHALLENGED → DISCRIMINATING_TEST_RUN → CAUSE_CLASSIFIED → ACTUATION_CHECKED → PATCH_OR_ALTERNATIVE_PREPARED → INDEPENDENTLY_TESTED → AUTHORITY_ADJUDICATED → ADOPTED_RELEASE_WITNESSED → TARGET_CONSUMER_WITNESSED → EFFECT_CAUSALLY_ASSESSED → MILESTONE_REASSESSED → LEARNING_TESTED → CLOSED/REOPENED; SOLVE_RECEIPT per transition in existing findings/work-order/closure stores (case_id, version, event_at, known_by, mode, source_hash, symptom, milestone/positive path, risk, hypotheses/falsifiers, test/oracle hash, tolerances, result, next state, owner, challenge, authority, credits, expected/actual effect, release, consumer_event_id, Judge signoff, learning variant, expiry/reopen); absent channel → authorised append-only bridge, never faked. Non-closure terminals: WAIT_FOR_EVIDENCE_WITH_MATURITY_TIME, WAIT_FOR_NAMED_AUTHORITY, PROTECTED_NO_ACTION_WITH_COUNTERFACTUAL, NO_FEASIBLE_EDGE_CURRENTLY, UNKNOWN_WITH_TEST_AND_OWNER, QUARANTINED, SUPERSEDED_BY_PROVEN_ALTERNATIVE, MONITOR_WITH_REVALIDATION — not SOLVED; EFFECT_VERIFIED and MILESTONE_CONTRIBUTED separate; no transition by relabelling.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1513"
+  },
+  {
+   "id": "PV-3307",
+   "part": 3,
+   "concept": "Route decision tree A–K, result states and cross-cutting questions",
+   "element": "FAULT-02",
+   "statement": "Classify in order: (A) unsafe/unauthorised → isolate, preserve evidence, continue unrelated work; (B) runtime truth unknown → read-only binding; (C) mechanical fail → first divergence; (D) mechanics pass, no eligible thesis → bounded alternative asset/mechanism, not execution debugging; (E) economic fail/indeterminate → data, design, context, costs, hypothesis or scarcity; (F) viable candidate, no prospective observation → live inputs, gate, intake, executor; (G) valid paper, Stage-1 unmet → other criteria, instruments, maturity; (H) apparent progress, no milestone improvement → action-regret, oracle, critical-path challenge; (I) weak runway → stop low-value work, billing attribution; (J) repeated failure/contradiction/surprise → selective MetaBrain + WIDE lenses then narrow; (K) verified improvement → receipt, late recurrence check, transfer, path recalculation. Results: CONTAINED, OPEN_WITH_ACTION, PROVISIONALLY_REPAIRED, VERIFIED_REPAIRED, MISSION_CONTRIBUTION, REJECTED, ACCEPTED_CRITERION; a local fix can't close unrelated obligations. Questions never skipped: what outcome does the milestone require; is the reader valid; is the capability needed now; correct market/timeframe; what has the strategy learned from real observations; why does a simple/competitor strategy differ; earliest positive output; risk tolerance scoped to research/paper/live; does a protection protect a real hazard or refuse legitimate paper; what changed in code AND production; which component asked the same question three times; has the solve-and-learn process failed; what can we stop paying for today; what does the strongest alternative do differently; is the next action a discriminating experiment or activity; what would make us admit we're wrong.",
+   "relation": "EXTENDS",
+   "nearest": "PV-507"
+  },
+  {
+   "id": "PV-3312",
+   "part": 3,
+   "concept": "Diverge/converge loop with canonical issue and answer-to-next-action mapping",
+   "element": "FAULT-02",
+   "statement": "Triggers create one canonical issue (duplicates join parent without suppressing evidence). Diverge 1: missing observable and as_of; candidate causes DATA_OR_ORACLE_WRONG, CODE_OR_WIRING_WRONG, POLICY_OR_GATE_WRONG, ECONOMIC_HYPOTHESIS_WRONG, RELEASE_OR_CONSUMER_WRONG, VALID_ABSTENTION_OR_MARKET_ABSENCE + a contrary simpler hypothesis + UNKNOWN; don't invent causes to fill the matrix. Converge 1: rank experiments by milestone decision change, binding-constraint revelation, evidence strength, P80 time to decisive result, cost, risk, reversibility, reuse; compare with NO_ACTION and the known-signal fixture; a discriminating test may outrank a cheap uninformative repair; primary + challenger + wildcard; record rejected routes and revisit triggers. Diverge 2: smallest incumbent correction, rewire/config/adapter, simpler reference, independent vendor/service, different eligible strategy/asset/horizon, abstention — modelled on M/E/F and each criterion. Converge 2: frozen hypothesis/trace/non-goals/hash/effect/negatives, isolated change, independent tests, authority and signed release, production consumer; LOCAL_PASS, DEPLOYED_ENABLER, ACCEPTED_OUTCOME, CAUSAL_MILESTONE_GAIN, REPLICATED_GAIN distinct. Mapping: PASS_AND_MILESTONE_GAIN retain; PASS_LOCAL_ONLY find missing consumer; FAIL differential trace + scoped repair; INCONCLUSIVE redesign oracle; UNAVAILABLE prove missing access; NO_EDGE change premise/market not gate; PROTECTED_STOP permission packet; COMPARATOR_WINS retain winner; EVIDENCE_TOO_SLOW different eligible evidence route; REPEATED_NO_PROGRESS compulsory meta-diagnosis. Stop asking when the result selects the next action, information value < cost, or blocked; cite prior rulings instead of re-asking.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1116"
+  },
+  {
+   "id": "PV-3339",
+   "part": 3,
+   "concept": "Recovery operating pattern and self-healing envelope",
+   "element": "FAULT-02",
+   "statement": "OBSERVE → COMPARE_TO_EXPECTED → CLASSIFY → ISOLATE → HYPOTHESISE → DISCRIMINATE → FIX/BYPASS/NO_ACTION → TEST → DEPLOY_WITHIN_AUTHORITY → VERIFY_CONSUMER → RECONCILE → DELAYED_RECHECK → LEARN; an anomaly record isn't a repair; wrong direction, inaccessible instrument, stale API, misrouted tool, corrupted time, wrong regime, false healthy state, unqualified reference, missing strategy and runaway credit are both failure and opportunity candidates. Modes normal, focused, parallel, emergency containment, recovery boost. Autonomous within signed permissions: patch, reroute, shadow, alternate qualified feeds, rollback, quarantine, recover; reserved needs (protected genome, new capital, irreversible commitments, route-specific legal/Sharia rulings) → packet while continuing; don't ask humans to decide ordinary debug priorities. Recovery acceptance: downstream function, preserved evidence, bounded loss, no unacceptable collateral, randomised later rechecks; workarounds keep trading evidence while Apex is repaired with explicit provenance; if Apex and alternative both fail, investigate shared upstream/oracle assumptions; promote mechanisms across Bodies only after structural fit, rights, latency and common-mode tests.",
+   "relation": "EXTENDS",
+   "nearest": "PV-209"
+  },
+  {
+   "id": "PV-3349",
+   "part": 3,
+   "concept": "FailureOrOpportunityPacket and fast-loop decision; NOT_DEPLOYED / EFFECT_UNVERIFIED / LOCAL_ONLY",
+   "element": "FAULT-02",
+   "statement": "Every consequential anomaly → typed packet: first divergence, impact, source/consumer hashes, affected Brain, suspected and competing causes, known-at evidence, permission, protected risk, benefit, smallest test, owner, rollback, decision deadline. AMOS diagnoses/reproduces/patches/tests/deploys/rolls back only within the signed architecture/permission envelope; Apex adjusts research/paper operations only within qualified local authority; MetaBrain reroutes/challenges but can't self-authorise money, Sharia/legal exceptions, mandates or protected changes; Judge confirms causal closure; retest at adopted consumer + jittered recurrence checks; labels NOT_DEPLOYED, EFFECT_UNVERIFIED, LOCAL_ONLY. Fast loop: OBSERVE → ATTEST → LOCALISE → COMPARE [ACT, TEST, PREPARE, WATCH, WAIT, NO_ACTION] → FREEZE PREDICTION → AUTHORISED ACTION → INDEPENDENT VERIFY → UPDATE B0/ETA/LEARNING → RECHECK; trigger MetaBrain/lenses on contradictions, shared wrong answers, persistent non-progress, positive surprise, missing coverage, runway decline, time-critical windows, failed forecasts; default to action on qualified evidence, not perpetual committee review.",
+   "relation": "OVERLAPS",
+   "nearest": "PV-2020"
+  },
+  {
+   "id": "PV-3358",
+   "part": 3,
+   "concept": "Bounded autonomous repair actions, intervention outcome fields and automatic triggers",
+   "element": "FAULT-02",
+   "statement": "Admitted repair: mission_claim, actual_runtime_binding, first_divergence, root_cause_hypothesis, minimal_patch, authority_scope, test_plan, expected_effect, negative_controls, cost_cap, rollback, expiry, independent_judge, release_identity, consumer_observation, post-change monitor — via existing Foundry/AIE mechanisms, not a new Brain. Within preapproved envelope: data re-fetch, replay of corrupted partitions, cache invalidation, restarting bounded isolated workers, connector rerouting, bug patch/test/rebuild, shadow deploy, safe production deploy of compatible repairs, quarantine, rollback — least privilege, signed agents, immutable provenance, fail-closed uncertainty. Outcome fields: reproduced_before, root_cause_altered, release_deployed, consumer verified, regression, floors, milestone dependency changed, ETA impact, net cost, persistence, unintended consequence, transfer test. Triggers (evidence-calibrated): stale facts; API schema drift; wrong ticker/quote pairing; repeated zero qualified signals with green funnel; health_green & no_usable_paper_evidence; duplicated independent questions; conflicting mission contract; retry/token fan-out; expired cost schedule; correlated AMOS/Apex failures; paper ledger imbalance; regime oscillation; pass-rate collapse; repeated false/missed opportunity; code vs release mismatch; progress failure; runway breach — level selects local repair, specialist challenge, MetaBrain, or halt. Minimum differentiating experiment per suspected weakness on same frozen window/eligibility/risk/oracle; inability to produce a viable economic hypothesis is a strategic problem, not an endless engineering queue.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-1512"
+  },
+  {
+   "id": "PV-3364",
+   "part": 3,
+   "concept": "Post-outcome branching, solver challenge (a–f) and HEALTHY_BUT_NO_MISSION_OUTCOME",
+   "element": "FAULT-02",
+   "statement": "M fails → earliest adopted-runtime divergence, no redesign or gate loosening; M passes no real signal → data, opportunity, entry logic, regime, cost, correctly protective gate, wrongly restrictive paper gate, inactive adapter, stale reading via conserved event counts, one mechanism at a time; signals but no net edge → challenge mechanism/comparators not simulator; edge fails withheld tests → withdraw claim, keep nulls; qualified strategy no paper evidence → intake, paper connectivity, live timestamps, fills, ledger, cost, reader, maturation; paper advances but Stage-1 blocked → redirect capacity to other producers; incumbent and hybrid fail → simple reference/external mechanism/different route. After two similar ineffective interventions or repeated prediction-outcome gap → solver challenge of (a) objective/proxy, (b) measurement oracle, (c) root-cause method, (d) next-action choice, (e) activation/release path, (f) competing route — earlier when consequence warrants; not a fixed attempt quota. HEALTHY_BUT_NO_MISSION_OUTCOME is a priority event requiring a new discriminating hypothesis about absent capability, false assumptions or missed opportunities.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2043"
+  },
+  {
+   "id": "PV-3391",
+   "part": 3,
+   "concept": "Ten-stage autonomous trigger→outcome loop (MEGS v3 §8) and branch outcomes",
+   "element": "FAULT-02",
+   "statement": "0 Trigger (deviation, missing instrument, prolonged silence, unexpected outcome, deployment change, failed forecast, external flaw, near-critical future issue → routed to an active consumer, not shadow file); 1 Reality lock (goal/rulings, release, time, primary record, data, authority; independent re-read; absent ≠ zero); 2 Reverse and lateral map (every necessary edge witnessed or declared gap); 3 Causal portfolio (rival hypotheses, cheapest falsifier); 4 Critical-cut test (counterfactual changes a milestone/evidence outcome, not ticket count); 5 Route tournament (current, simple, faster, cheaper/lower risk, alternative asset/regime/data/provider, wait/no-action); 6 Decide/clarify (authorised move or narrow packet with expiry and latest-safe time); 7 Execute safely via existing owner, code reaches adopted release when relevant; 8 Verify deployed effect (no credit for commit/unit test/green report/unconsumed output); 9 Forecast and search again (forecast next bottleneck before it binds); 10 Learning closure (independent later reuse, else AWAITING_TRANSFER_TEST). Outcomes ACT, TEST, PREPARE, ASK_AUTHORITY, WAIT_FOR_EVIDENCE, WATCH, NO_ACTION, NO_EDGE/NO_TRADE, REJECT_ROUTE; continue only when the next route changes mechanism/assumptions/evidence; event-driven + bounded periodic sweep attached to existing schedulers.",
+   "relation": "EXTENDS",
+   "nearest": "PV-2020"
+  },
+  {
+   "id": "PV-3410",
+   "part": 3,
+   "concept": "Required event triggers, minimum consumers, logical receipt types and BlockerCase schema/state machine",
+   "element": "FAULT-02",
+   "statement": "Seed triggers: contract change; criterion UNMEASURED/failed/stale; non-progress or declining forecast; paper/creation starvation; price/data/API incident; asset/regime/venue change; Judge/holdout contradiction; release change; human learning correction; external fault discovery; repeated ineffective repair; approval nearing criticality; major opportunity/anomaly; daily trajectory check — new event types inferred and registered. Consumers: mission decision/routing function receives cause/next action; authorised operator alert for material blockers/decisions; health/fault/learning owner receives meta-failures; shadow-only records insufficient. Logical receipts: MilestoneExitContract, RequirementActivationWitness, CausalGraphReceipt, BlockerCase, UnknownCoverageCase, CriticalCutAndETA, QuestionTestContract, DecisionReadinessPacket, RouteDecision, InterventionEffect, MissedIntelligenceAssessment, LearningTransferEvidence, DiagnosticQualification, ExitEvidencePack, DynamicDiscoveryHypothesis, UnobservedExpectedEvent, GeneratedQuestionTree, BlindChallengeGeneration, MetaDiagnosticFailure — mapped to existing canonical records. BlockerCase fields: blocker_case_id, mission_id, milestone_id, criterion_ids, as_of, actual_release_ids per actor, symptom, observed_outcome (value, unit, evidence_refs), expected_outcome (value/range, contract), state CONFIRMED|SUSPECTED|UNEXPLAINED|UNOBSERVABLE|NON_BINDING|FALSIFIED, causal_hypotheses (claim, evidence_refs, falsifier, next_test_id), critical_cut_role BINDING|JOINT_NECESSARY|APPROACHING|NONCRITICAL|UNKNOWN, counterfactual_routes, eta_impact (range, calibration, assumptions), protected_floors, authority_owner, next_action, latest_safe_decision_at, consumer_receipt, planned_effect, actual_effect_receipt, learning_reuse_receipt, reopen_trigger. States DETECTED → REALITY_LOCKED → EXPLAINED_OR_UNKNOWN → CRITICALITY_TESTED → ROUTE_QUALIFIED → ACTION_OR_AUTHORITY → OPERATIONALLY_VERIFIED → MILESTONE_EFFECT_ASSESSED → LEARNING_VALIDATED → CLOSED, plus CONTESTED, WAITING_FOR_HORIZON, NONCRITICAL, REOPENED, RETIRED.",
+   "relation": "EXTENDS",
+   "nearest": "PV-1513"
+  },
+  {
+   "id": "PV-3417",
+   "part": 3,
+   "concept": "Lane R and twelve-state recovery decision tree with DecisionReceipt (IC-08)",
+   "element": "FAULT-02",
+   "statement": "Lane R (AMOS + Judge): sample high-impact ineffective repairs and false-green states, fault-inject safe cases, map stage/mode false refusals, stale release, misrouted evidence, self-repair capability; proof original cause→patch→release→consumer→effect; no repeated same-style fix without a new falsifier. 24h mandatory output: B0 validity verdict, first M result or unavailable boundary, one frozen E hypothesis and status, seven-criterion graph, billed credit/runway, valid permissions, next three actions, ETA state; time to next discriminating evidence. Tree: NO_B0 → read-only verification, market work on permitted data; NO_ISOLATED_T0_T1 → locate order-entry and evidence consumers, smallest adapter task (clean-room simulator proves only the concept); MECHANICS_FAIL; MECHANICS_PASS_NO_SIGNAL → as-of no-signal under data, strategy, regime, expectancy, policy, cost, timing; false veto vs valid abstention; SIGNALS_BUT_EDGE_FAIL → stop treating engine activity as progress; challenge premises; exhausted budget → fresh hypothesis, pivot/hold or resource protection; EDGE_PASS_NO_FORWARD → eligibility, entrypoint, registration, freeze, timestamps, lifecycle, reader, maturity, independence; correct one proven boundary; FORWARD_POSITIVE_STAGE1_STALLED → other jointly binding criteria; BOTH_FAIL → common source/oracle/framing, third control; REPAIR_DEPLOYED_NO_EFFECT → confirm signed release and consumed code, reopen, quarantine, rollback, solver challenge; REPEATED_NO_PROGRESS → after two similar ineffective corrections challenge proxy, oracle, problem selection, false progress, route, delivery, economics — no third unmodified work order; REFERENCE_WRONG → repair reference, requalify evidence; PROTECTED_STOP. DecisionReceipt: current_state, first_divergence, tested_alternatives, test_result, credible_cause_or_UNKNOWN, change_or_no_action, authority, expected_milestone_effect, cost, independent_oracle, release_consumer, fallback, deadline_or_review_trigger, next_owner; missing fields = INCOMPLETE.",
+   "relation": "NEW_CANDIDATE",
+   "nearest": "PV-2011"
+  }
+ ]
+}
