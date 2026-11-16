@@ -419,3 +419,30 @@ route. Everything below was written and committed BEFORE any run of E1 to E4.
 - **Measure:** per class, the cost break-even in bps per unit traded, against the
   registry's class side cost.
 - **PASS:** a variant clears section 6's four clauses.
+
+### 13.6 E1 result (run after 13.2 was committed in caaa1408)
+
+Record: `artifacts/mc_cl725_e1/run_20261116.json`. Script: `scripts/mc_cl725_e1_dislocation_fit.py`.
+
+**FAIL in both worlds, as pre-registered.** In each world's historical sweep, DISLOCATION holds:
+- 6 to 9 bars in the 60 % fit share, and 7 to 9 in the 40 % share;
+- 11 to 16 bars in the test share.
+
+That is far under `regime_exit`'s fit floor of 200 and E1's n_test of 100. The fit refuses it in every run, so no AUC exists to read.
+
+**Consequence:**
+- DISLOCATION stays at its base rate, BY EVIDENCE. Candidate (d) is retired for that state.
+- More history is the only route. Each world carries about 20-29 DISLOCATION bars since 2021, so the floor is years away at this rate.
+
+**Found beside it, for CL-725:** at the pre-registered 60/40 split, RISK_ON_TREND IS fitted in both worlds.
+
+| world | AUC | 95 % interval | n_test | shuffled plant |
+|---|---|---|---|---|
+| PANEL-I1 | 0.670 | 0.610-0.732 | 309 | 0.461 |
+| PANEL-I2 | 0.699 | 0.635-0.760 | 307 | 0.482 |
+
+At 40/60 the fit share has 165-166 RISK_ON bars and is refused. That is the state the live loop is stuck in, because its share is pinned at 2023-07-28.
+
+RISK_OFF_TREND fits in all four runs, with AUC 0.70-0.79 and every lower bound ≥ 0.63.
+
+**So CL-725's refit route would gain a real model for the calm state, and none for the crisis state.**

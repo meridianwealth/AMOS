@@ -1,0 +1,188 @@
+{
+ "R24": {
+  "green": [
+   "the per-state AUC on the held-out part, with its bootstrap interval"
+  ],
+  "red": [
+   "covariates shuffled among the test rows: AUC near 0.5"
+  ],
+  "same_path": "regime_exit.observations, fit, ExitMonitor.assess, auc \u2014 the module's own code",
+  "seeds": {
+   "fixed": [
+    20261116
+   ]
+  }
+ },
+ "runs": [
+  {
+   "dislocation_pass": false,
+   "fit_end": "2024-08-23",
+   "n_fit_by_state": {
+    "HIGH_VOLATILITY_DISLOCATION": 9,
+    "RISK_OFF_TREND": 395,
+    "RISK_ON_TREND": 374
+   },
+   "n_obs": 1298,
+   "refused": {
+    "HIGH_VOLATILITY_DISLOCATION": "9 observations against a floor of 200; base rate 1.000 recorded instead"
+   },
+   "split": 0.6,
+   "states": {
+    "HIGH_VOLATILITY_DISLOCATION": {
+     "basis": "BASE_RATE",
+     "n_ends": 11,
+     "n_test": 11
+    },
+    "RISK_OFF_TREND": {
+     "auc": 0.7008700870087009,
+     "auc_shuffled_plant": 0.506050605060506,
+     "basis": "MODEL",
+     "ci95": [
+      0.6295072115384616,
+      0.7722441542666262
+     ],
+     "n_ends": 99,
+     "n_test": 200
+    },
+    "RISK_ON_TREND": {
+     "auc": 0.6702320522117476,
+     "auc_shuffled_plant": 0.4612490935460479,
+     "basis": "MODEL",
+     "ci95": [
+      0.6097849767926494,
+      0.7315324766150887
+     ],
+     "n_ends": 112,
+     "n_test": 309
+    }
+   },
+   "world": "PANEL-I1"
+  },
+  {
+   "dislocation_pass": false,
+   "fit_end": "2023-08-14",
+   "n_fit_by_state": {
+    "HIGH_VOLATILITY_DISLOCATION": 7,
+    "RISK_OFF_TREND": 347,
+    "RISK_ON_TREND": 165
+   },
+   "n_obs": 1298,
+   "refused": {
+    "HIGH_VOLATILITY_DISLOCATION": "7 observations against a floor of 200; base rate 1.000 recorded instead",
+    "RISK_ON_TREND": "165 observations against a floor of 200; base rate 0.327 recorded instead"
+   },
+   "split": 0.4,
+   "states": {
+    "HIGH_VOLATILITY_DISLOCATION": {
+     "basis": "BASE_RATE",
+     "n_ends": 13,
+     "n_test": 13
+    },
+    "RISK_OFF_TREND": {
+     "auc": 0.7272191673212883,
+     "auc_shuffled_plant": 0.48324168630531555,
+     "basis": "MODEL",
+     "ci95": [
+      0.662328365979046,
+      0.7880523199062927
+     ],
+     "n_ends": 114,
+     "n_test": 248
+    },
+    "RISK_ON_TREND": {
+     "basis": "BASE_RATE",
+     "n_ends": 125,
+     "n_test": 518
+    }
+   },
+   "world": "PANEL-I1"
+  },
+  {
+   "dislocation_pass": false,
+   "fit_end": "2024-08-27",
+   "n_fit_by_state": {
+    "HIGH_VOLATILITY_DISLOCATION": 9,
+    "RISK_OFF_TREND": 395,
+    "RISK_ON_TREND": 376
+   },
+   "n_obs": 1301,
+   "refused": {
+    "HIGH_VOLATILITY_DISLOCATION": "9 observations against a floor of 200; base rate 1.000 recorded instead"
+   },
+   "split": 0.6,
+   "states": {
+    "HIGH_VOLATILITY_DISLOCATION": {
+     "basis": "BASE_RATE",
+     "n_ends": 8,
+     "n_test": 13
+    },
+    "RISK_OFF_TREND": {
+     "auc": 0.7666336633663366,
+     "auc_shuffled_plant": 0.532970297029703,
+     "basis": "MODEL",
+     "ci95": [
+      0.702110712863401,
+      0.8297029702970297
+     ],
+     "n_ends": 101,
+     "n_test": 201
+    },
+    "RISK_ON_TREND": {
+     "auc": 0.6994000922934933,
+     "auc_shuffled_plant": 0.4815413013382557,
+     "basis": "MODEL",
+     "ci95": [
+      0.6352355072463768,
+      0.7603896103896104
+     ],
+     "n_ends": 110,
+     "n_test": 307
+    }
+   },
+   "world": "PANEL-I2"
+  },
+  {
+   "dislocation_pass": false,
+   "fit_end": "2023-08-15",
+   "n_fit_by_state": {
+    "HIGH_VOLATILITY_DISLOCATION": 6,
+    "RISK_OFF_TREND": 348,
+    "RISK_ON_TREND": 166
+   },
+   "n_obs": 1301,
+   "refused": {
+    "HIGH_VOLATILITY_DISLOCATION": "6 observations against a floor of 200; base rate 1.000 recorded instead",
+    "RISK_ON_TREND": "166 observations against a floor of 200; base rate 0.331 recorded instead"
+   },
+   "split": 0.4,
+   "states": {
+    "HIGH_VOLATILITY_DISLOCATION": {
+     "basis": "BASE_RATE",
+     "n_ends": 11,
+     "n_test": 16
+    },
+    "RISK_OFF_TREND": {
+     "auc": 0.7916312520431513,
+     "auc_shuffled_plant": 0.5365805818895064,
+     "basis": "MODEL",
+     "ci95": [
+      0.7366727941176471,
+      0.844435736677116
+     ],
+     "n_ends": 115,
+     "n_test": 248
+    },
+    "RISK_ON_TREND": {
+     "basis": "BASE_RATE",
+     "n_ends": 124,
+     "n_test": 517
+    }
+   },
+   "world": "PANEL-I2"
+  }
+ ],
+ "verdict": {
+  "PANEL-I1": false,
+  "PANEL-I2": false
+ }
+}
