@@ -1254,8 +1254,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "4be0d190dd1143078446860164df6d9021d1a734"~~   # its pin, struck 2026-11-16 by the F112 / CL-734 fold below
 #: ~~UNFOLDED_CL_BASELINE = 47   # 2026-11-16 by the F112 / CL-734 fold (A2, ledger addendum 1256; left since the pin 4be0d19: CL-734; arrived: none) MEASURED with tools/ratchet_pin.py at vault b9dfa62~~   # struck 2026-11-16 by the F112 / CL-385 fold below
 #: ~~UNFOLDED_CL_VAULT = "b9dfa62ce57249f8bad02e8d33627d42a1b971e2"~~   # its pin, struck 2026-11-16 by the F112 / CL-385 fold below
-UNFOLDED_CL_BASELINE = 47   # 2026-11-16 by the F112 / CL-385 fold (A2, ledger addenda 1257 and 1258; left since the pin b9dfa62: CL-385; arrived: CL-738) MEASURED with tools/ratchet_pin.py at vault d8e9a0d
-UNFOLDED_CL_VAULT = "d8e9a0ddd0d51a1ae1fd1429a428097e40577478"
+#: ~~UNFOLDED_CL_BASELINE = 47   # 2026-11-16 by the F112 / CL-385 fold (A2, ledger addenda 1257 and 1258; left since the pin b9dfa62: CL-385; arrived: CL-738) MEASURED with tools/ratchet_pin.py at vault d8e9a0d~~   # struck 2026-11-16 by the F190 / CL-728 fold below
+#: ~~UNFOLDED_CL_VAULT = "d8e9a0ddd0d51a1ae1fd1429a428097e40577478"~~   # its pin, struck 2026-11-16 by the F190 / CL-728 fold below
+UNFOLDED_CL_BASELINE = 46   # 2026-11-16 by the F190 / CL-728 fold (A10, ledger addendum 1259; left since the pin d8e9a0d: CL-728; arrived: none) MEASURED with tools/ratchet_pin.py at vault 1feb772
+UNFOLDED_CL_VAULT = "1feb772398dff46e3da4c220a9dd87a64d5c222c"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1839,6 +1841,7 @@ FOLDED_CL_IDS = frozenset({
     "626",    # FOLDED_DONE - mc_f57 CURRENCY-BLIND structural line (RULED) (F118, addenda 1250 and 1255)
     "735",    # FOLDED_DONE - mc_f93 I8 reads the gap text (provisional) (F118, addenda 1250 and 1255)
     "692",    # FOLDED_DONE - one cluster per context window, enforced at the claim, routed to Hussain, under his switch (F172, addendum 1241)
+    "728",    # FOLDED_DONE - the ask run budget is read as the stop trigger, its overshoot recorded per answer (F190, addendum 1259, 93c26677)
     "397",    # FOLDED_DONE - a bare name also names a file at the repository root, judged by git (F45, addendum 1247, 52770769)
     "581",    # FOLDED_DONE - a struck citation is retracted, named and never refused (F45, addendum 1247, 52770769)
     "673",    # FOLDED_DONE (no register row) - a ruled re-run starts at the working-line tip (F140, addendum 1171)
