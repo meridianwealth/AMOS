@@ -446,3 +446,53 @@ At 40/60 the fit share has 165-166 RISK_ON bars and is refused. That is the stat
 RISK_OFF_TREND fits in all four runs, with AUC 0.70-0.79 and every lower bound ≥ 0.63.
 
 **So CL-725's refit route would gain a real model for the calm state, and none for the crisis state.**
+
+### 13.7 E2, E3 and E4 results (run after the script was committed in daa92572)
+
+- **Record:** `artifacts/mc_cl04_e2_e4/run_20261116.json` (sha1 93332a10).
+- **Script:** `scripts/mc_cl04_e2_e4.py`. Its docstring states, before the run, the implementation choices sections 13.3 to 13.5 left open.
+- **Held book:** 13 strategies, none skipped.
+- **Labels:** 1,756 bars, 2019-11-18 to 2026-11-12.
+
+**E2 FAILS** (persistence-penalised labels).
+- λ was chosen on the estimation half at 0.25, from the a priori grid. Estimation Calmar of c1 by λ: 0 → 1.174, 0.25 → 1.210, 0.5 → 1.167, 1 → 1.142, 2 → 1.193, 4 → 1.198, 8 → 1.005.
+- GREEN: λ = 0 reproduces the raw argmax exactly, and c1 on raw labels reads 1.951 held-out, section 10's 1.952 to rounding.
+- Held-out switches fall from 107 (raw) to 75 (penalised).
+
+| held-out book | CAGR % | max DD % | Calmar |
+|---|---|---|---|
+| NONE | 24.01 | -9.58 | 2.508 |
+| c1, raw labels | 18.69 | -9.58 | 1.951 |
+| c1, penalised | 18.92 | -8.67 | 2.182 |
+| exposure-matched constant (0.908) | 21.64 | -8.73 | 2.480 |
+
+- c1 on the penalised labels is below its exposure-matched constant and beats only 34 % of 200 placebo draws. Both PASS clauses fail.
+- In the lag sweep, Calmar raw → penalised reads L0 1.95 → 2.18, L1 2.20 → 2.25, L3 2.14 → 2.11, L5 2.24 → 2.31, L10 2.30 → 2.51. LATER labels do no worse, and mostly better. That is section 10's finding again: the tiers' timing carries no value on this book.
+
+**E3: the cut costs the rebound. It is significant over all episodes, but most of it is the book's drift.**
+- Over 27 DISLOCATION episodes, holding at 1.0 for the 20 bars after an episode beat lingering at 0.547 in 24 of them. Mean +1.09 pts, median +0.98 pts, exact two-sided sign test p < 0.0001.
+- Grade E, beside it and deciding nothing:
+  - The PANEL-I2 era alone (from 2021-07-22): 8 of 10 episodes, mean +0.68 pts, p 0.11.
+  - Unconditional control, not pre-registered: the same comparison on every fifth bar's 20-bar window (349 windows) gives mean +0.79 pts, positive in 63 %.
+- So a cut always forgoes the long book's drift. After a crisis label it forgoes somewhat more, and more reliably: 89 % of windows against 63 %.
+- Read with Daniel & Moskowitz (2016): a crisis cut that lingers pays for it. That counts AGAINST c1's DISLOCATION tier, not for it.
+
+**E4 FAILS, every variant.** These are inverse vol with a dead band of 0.05, 0.10 or 0.20, and on downside vol.
+
+| variant | CAGR % | max DD % | Calmar | matched | DD −20 %? | Calmar ≥ matched? |
+|---|---|---|---|---|---|---|
+| (b) | 18.86 | -8.79 | 2.145 | 2.479 | no | no |
+| band 0.05 | 18.52 | -8.62 | 2.149 | 2.474 | no | no |
+| band 0.10 | 18.39 | -8.10 | 2.270 | 2.467 | no | no |
+| band 0.20 | 17.60 | -7.74 | 2.275 | 2.451 | no | no |
+| downside | 20.33 | -9.34 | 2.177 | 2.480 | no | no |
+
+- The break-even is not a cost question. On equities the variants LOSE gross return before any cost: the summed daily return falls by 1.70 to 3.01 against NONE.
+- So no break-even bps exists where they add turnover: (b) −1,320, downside −520 per unit traded. The banded variants trade LESS than NONE, which leaves their break-even undefined.
+- The registry's side costs are 5.51 bps (equity) and 6.2 bps (fx). They are not what fails.
+
+**What follows for R-CL04-1.**
+- All four experiments have now reported. E1 retired (d) for DISLOCATION, and E2 to E4 each fail as pre-registered.
+- Nothing here supports moving off option A. The evidence points the same way as section 10: on this held book, regime tiers and inverse vol buy less drawdown than holding less at a constant, and a lingering crisis cut pays for the rebound.
+- **The recommendation stays A**, and the re-ask is answered on the record.
+- The shadow record keeps running. The second trigger, 2 live DISLOCATION episodes, stands.
