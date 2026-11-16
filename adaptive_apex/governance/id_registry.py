@@ -2816,6 +2816,9 @@ CL_DISPOSITION: dict = {
     # F112 (2026-11-16, A2, addenda 1257 and 1258): CL-385 built as R-CL385-1 ruled: the PEP 668 marker on the loop
     # interpreter (28037857) and a per-lock offline release environment the loops launch on (113f9cf7; vault d8e9a0d)
     "385": FOLDED_DONE,
+    # F15 (2026-11-16, A10, addendum 1264): CL-744 a bucket verdict below its 750-bar domain is no look: a domain_wait
+    # row, no trial; read once in the domain; a legacy below-domain spend takes one -INDOMAIN look (7d1d5097; vault 34c00ff)
+    "744": FOLDED_DONE,
 }
 
 

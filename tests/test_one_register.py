@@ -1258,8 +1258,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "d8e9a0ddd0d51a1ae1fd1429a428097e40577478"~~   # its pin, struck 2026-11-16 by the F190 / CL-728 fold below
 #: ~~UNFOLDED_CL_BASELINE = 46   # 2026-11-16 by the F190 / CL-728 fold (A10, ledger addendum 1259; left since the pin d8e9a0d: CL-728; arrived: none) MEASURED with tools/ratchet_pin.py at vault 1feb772~~   # struck 2026-11-16 by the F184 / CL-722 fold below
 #: ~~UNFOLDED_CL_VAULT = "1feb772398dff46e3da4c220a9dd87a64d5c222c"~~   # its pin, struck 2026-11-16 by the F184 / CL-722 fold below
-UNFOLDED_CL_BASELINE = 45   # 2026-11-16 by the F184 / CL-722 fold (A6, ledger addendum 1260; left since the pin 1feb772: CL-722; arrived: none) MEASURED with tools/ratchet_pin.py at vault abf23d4
-UNFOLDED_CL_VAULT = "abf23d47e2802ca8671a42b06109c30a2946eede"
+#: ~~UNFOLDED_CL_BASELINE = 45   # 2026-11-16 by the F184 / CL-722 fold (A6, ledger addendum 1260; left since the pin 1feb772: CL-722; arrived: none) MEASURED with tools/ratchet_pin.py at vault abf23d4~~   # struck 2026-11-16 by the F15 / CL-744 fold below
+#: ~~UNFOLDED_CL_VAULT = "abf23d47e2802ca8671a42b06109c30a2946eede"~~   # its pin, struck 2026-11-16 by the F15 / CL-744 fold below
+UNFOLDED_CL_BASELINE = 56   # 2026-11-16 by the F15 / CL-744 fold (A10, ledger addendum 1264; left since the pin abf23d4: none net, CL-744 logged and folded inside the window; arrived: CL-739, CL-740, CL-741, CL-742, CL-743, CL-745 to CL-750, other sessions' rows) MEASURED with tools/ratchet_pin.py at vault 34c00ff
+UNFOLDED_CL_VAULT = "34c00fffe5a7ccf07f90c83e9489c7a0103166a9"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -2463,6 +2465,7 @@ FOLDED_CL_IDS = frozenset({
     "703",    # FOLDED_DONE - a ruling deferring a row's question to a named occasion is the record state DEFERRED, not asked, not handed (F35, addendum 1189)
     "707",    # FOLDED_DONE - the board's --waves and --status read the dispatcher's held set, a deferred cluster never shown ready (F35, addendum 1195)
     "708",    # FOLDED_DONE - the write trap refuses one path under two names: a for over literal pairs, tuple and plain bindings (F150 / CL-708, A2, addendum 1196, b3ba5815)
+    "744",    # FOLDED_DONE - a bucket verdict below its 750-bar domain is no look: the wait is recorded and the bucket read once in the domain (F15, addendum 1264, 7d1d5097)
 })
 
 #: ~~FOLDED_CL_BASELINE = 26~~ — SUPERSEDED 2026-10-06 by `FOLDED_CL_IDS`
