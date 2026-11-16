@@ -141,6 +141,48 @@ CL-722's, already ruled.
   `holdout.reserve_dated`, `averaged_position.derived_params` and
   `jsonl_rows.lines`.
 
+## The owed simulation, run (CL-721 "a": decide only once a simulation shows it should)
+
+The gate is `scripts/mc_cl721_replay_gate.py`, pre-registered and committed
+before its counted run (b5fd4a1d), with R24, G1-G4 and the plant.
+
+**Trials, all counted here.**
+- Smoke 1 (24 worlds, seed 1) found the first truth classes, sign-based,
+  nearly empty: the engine moves the LEVEL of these families' edges, not
+  their sign.
+- The pre-registration was then amended, before any counted run, and its
+  docstring says so: the classes became above and below B, the oracle path
+  went to 30,000 bars, and phi 0.1 was added. B, 0.80 and one half did not
+  move.
+- Smoke 2 (28 worlds, seed 1) was for timing only.
+- Then the counted run: 240 worlds each on seeds 7211 and 7212, and fresh
+  seed 20261116.
+
+| | 7211 | 7212 | fresh 20261116 |
+|---|---|---|---|
+| G1: BELOW-bar judge passes the gate refuses (needs >= 0.5) | 0.500 (se 0.069, n 52) | **0.462** (se 0.062, n 65) | 0.528 (se 0.083, n 36) |
+| G2: ABOVE-bar judge passes the gate keeps (needs >= 0.80) | 0.857 (se 0.032) | 0.807 (se 0.042) | 0.868 (se 0.031) |
+| G3: null pass rate, judge then gate | 0.229 then 0.200 | 0.286 then 0.257 | 0.086 then 0.086 |
+| plant (the replay reads the backtest's figure) | RED | RED | RED |
+
+**G1 sits exactly at its bar and fails it on one seed, so G4 fails.** The
+pre-registered standard is not met.
+
+Where the gate does work is on the case it was built for. On REVERT phi 0.1,
+the backtest convention most overstates the edge (oracle 0.13-0.29 against
+the judge's 0.5), and the gate refuses 20-29 of 33-34 judge passes on every
+seed. It costs 13-19% of the genuinely above-bar passes (G2).
+
+**A limit that bites:** the oracle is ONE long path per process, and its
+value moves by seed (TREND mu 0.0008 reads 0.37, -0.12 and 0.63). So the
+above/below class of a whole process can flip between seeds, which blurs G1.
+
+**Reading.** The simulation does not show the gate SHOULD decide to the
+pre-registered standard. By CL-721's ruling the replay therefore stays
+record-only. A7's own route (§5.3) remains the honest next evidence: the gate
+earns its way in shadow once enough creation passes carry the `paper_replay`
+block on REAL series. That record now accrues on every judgement.
+
 **Agreement:** the code (an engine and a reservation built and unused), the
 vault (CL-721 and R-L02-1/2 ruled) and the research (A7's) agree on
 record-first. They disagreed on WHICH object to replay. The code's F12 ruling
