@@ -426,6 +426,19 @@ def one_cycle(on: str, recorded_at: Optional[str] = None) -> dict:
         except Exception as exc:                               # noqa: BLE001
             row["holder_restatement"] = {"error": f"{type(exc).__name__}: "
                                                   f"{str(exc)[:200]}"}
+    # F11 / CL-04 (2026-11-16, R-CL04-1 RULED A): the regime-sizing candidates,
+    # SHADOW. Beside each strategy's T1 paper return, what the frozen tiers and
+    # inverse vol WOULD have made, written to `data/tester/regime_sizing_shadow.jsonl`
+    # (`adaptive_apex/testing/regime_sizing_shadow.py`); decides nothing. It is
+    # CL-719's lateness check on forward P&L and counts the re-ask trigger.
+    # Guarded: the shadow never breaks the cycle.
+    with _timed(timing, "regime_sizing_shadow"):
+        try:
+            from adaptive_apex.testing.regime_sizing_shadow import measure as _rs_measure
+            row["regime_sizing_shadow"] = _rs_measure(str(REPO), on)
+        except Exception as exc:                               # noqa: BLE001
+            row["regime_sizing_shadow"] = {"error": f"{type(exc).__name__}: "
+                                                    f"{str(exc)[:200]}"}
     # F14: stamped before the row is written, so a stamp failure can be
     # carried ON the row rather than discovered nowhere.
     if recorded_at:
