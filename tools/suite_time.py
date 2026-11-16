@@ -52,26 +52,51 @@ def changed_since(base: str, head: str) -> list:
 FOCUSED_LABEL = "focused"
 
 
-def focused(paths, root=REPO, *, scanners: bool = False) -> dict:
-    """The builder's set (CL-706): each changed test, `test_select.direct` of every changed path, and with
-    `scanners` the tests that scan a changed file's folder. Paths that do not exist (a deletion) are still
-    read for the tests that name them."""
+#: F140 / CL-706 follow-up (RULED by Hussain, "okay approve as recommended", ledger 24e394f9): the tests that
+#: read EVERYTHING a standing loop reaches. They are added whenever a changed path is in some loop's reach,
+#: because no import edge and no folder scan selects them for the file that slips a reader into the loops
+#: (research/R-CL706-scanners-or-loop-census.md: --scanners selected test_cl544 for none of three slips).
+LOOP_CENSUS = ("tests/test_cl544_nul_tail_readers.py", "tests/test_f98_store_writes.py",
+               "tests/test_cl731_loop_reach.py")
+
+
+def loop_reach_files(root=REPO) -> set:
+    """Every repo file any standing loop reaches, by the census's own walker (about a minute)."""
+    from adaptive_apex.governance import store_write_census as SWC
+    out: set = set()
+    for _name, script in SWC.loop_scripts(Path(root)).items():
+        files, _ = SWC.loop_reach(script, Path(root))
+        out |= set(files)
+    return out
+
+
+def focused(paths, root=REPO, *, scanners: bool = False, reach=None) -> dict:
+    """The builder's set (CL-706): each changed test, `test_select.direct` of every changed path, the loop
+    census (`LOOP_CENSUS`) when a changed path is in a standing loop's reach, and with `scanners` the tests
+    that scan a changed file's folder. Paths that do not exist (a deletion) are still read for the tests that
+    name them. `reach` is the loops' reach; None measures it."""
     paths = [str(p).replace("\\", "/") for p in paths]
     tests = set(TS.direct(paths, TS.index_for(str(root))))
     tests |= {p for p in paths if p.startswith("tests/") and p.endswith(".py") and (Path(root) / p).is_file()}
+    reach = loop_reach_files(root) if reach is None else set(reach)
+    in_reach = sorted(p for p in paths if p in reach)
+    if in_reach:
+        tests |= {t for t in LOOP_CENSUS if (Path(root) / t).is_file()}
     scan = []
     if scanners:
         from adaptive_apex.governance import test_scanners as TSC
         scan = sorted(set(TSC.scanners(paths, str(root))) - tests)
         tests |= set(scan)
     return {"label": FOCUSED_LABEL, "version": TS.VERSION, "changed": sorted(paths),
-            "tests": sorted(tests), "scanners": scan}
+            "tests": sorted(tests), "scanners": scan, "loop_census": in_reach}
 
 
 def run_focused(paths, *, scanners: bool, run: bool, n: int) -> int:
     r = focused(paths, scanners=scanners)
     print(f"{r['label']} ({r['version']} direct{', with scanners' if scanners else ''}): "
           f"{len(r['tests'])} test file(s) for {len(r['changed'])} changed path(s)")
+    if r["loop_census"]:
+        print(f"  loop census added (CL-706, 24e394f9): {', '.join(r['loop_census'])} in a standing loop's reach")
     if not run:
         for t in r["tests"]:
             print("  " + t)

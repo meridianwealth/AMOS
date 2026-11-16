@@ -29,23 +29,29 @@ def _one_liner(paths):
 
 
 def test_plant_focused_is_the_ruled_one_liner():
-    r = _tool().focused(PATHS)
+    # 2026-11-16, CL-706 follow-up RULED (ledger 24e394f9): outside every loop's reach the set is exactly the
+    # one-liner's; inside it, the one-liner's plus the loop census and nothing else.
+    m = _tool()
+    r = m.focused(PATHS, reach=set())
     assert r["label"] == "focused"
     assert r["tests"] == _one_liner(PATHS)
     assert "tests/test_cl689_close_line_room.py" in r["tests"]
+    inside = m.focused(PATHS, reach={PATHS[0]})
+    assert set(inside["tests"]) == set(_one_liner(PATHS)) | set(m.LOOP_CENSUS)
 
 
 def test_twin_select_still_gives_the_closure_set():
     from adaptive_apex.governance import test_select as TS
     m = _tool()
     closure = TS.select(PATHS, REPO)["tests"]
-    assert set(m.focused(PATHS)["tests"]) <= set(closure)
+    # the loop census (24e394f9) is the one ruled addition the closure need not hold
+    assert set(m.focused(PATHS, reach=set())["tests"]) <= set(closure)
 
 
 def test_scanners_add_the_folder_scanners_and_say_which():
     m = _tool()
-    plain = m.focused(["scripts/mc_cl689_line_room.py"])
-    with_scan = m.focused(["scripts/mc_cl689_line_room.py"], scanners=True)
+    plain = m.focused(["scripts/mc_cl689_line_room.py"], reach=set())
+    with_scan = m.focused(["scripts/mc_cl689_line_room.py"], scanners=True, reach=set())
     assert set(plain["tests"]) < set(with_scan["tests"])
     assert set(with_scan["scanners"]) == set(with_scan["tests"]) - set(plain["tests"])
 

@@ -30,3 +30,25 @@ Serial minutes are from `data/governance/test_durations.jsonl`, the newest durat
 - It amends the focused set Hussain ruled (note 20690e1e), so it is his call. `--scanners` stays off, as my provisional said.
 
 **Recommendation:** keep `--scanners` off by default. Add the loop-census set to `focused` whenever a changed path is in a standing loop's reach.
+
+## RULED and built (2026-11-16)
+
+**Ruling:** Hussain, "okay approve as recommended" (ledger 24e394f9).
+
+**Built** in `tools/suite_time.py`:
+- `LOOP_CENSUS` names the three census tests.
+- `loop_reach_files()` uses the census's own walker over every standing loop: 471 files, about 66 s.
+- `focused(..., reach=None)` adds the census whenever a changed path is in that reach, and prints which paths triggered it. `--scanners` stays off.
+- FIX_DRILL.md gains a dated addition pointing builders at the verb.
+
+**Plants** (`tests/test_cl706_loop_census_trigger.py`): 4 RED on ae01ead8, 4 GREEN after.
+- `dispatcher.py`, 2c408339's slip, now selects the census through the REAL reach.
+- A path outside every loop's reach adds nothing.
+
+**Tests moved with the ruling** (`tests/test_cl706_focused_verb.py`, by function identity):
+- The one-liner equality still holds outside the reach; inside it, the only addition is the census.
+- The closure-subset twin is read outside the reach.
+- Calls pass `reach` where it is irrelevant.
+- All 8 tests across both files pass.
+
+**Focused** (through the verb): 204 collected, 204 passed.

@@ -102996,3 +102996,29 @@ RULINGS: none owed. The register rows say `eng | no`; no number in a decision pa
 FILES: adaptive_apex/governance/citation_check.py (`live_text`, `_evidence_rel`, `PathState`, `path_states`, `unresolvable_paths`, `verify`); adaptive_apex/governance/gate_report.py (`NON_RECORD_SITES`); tools/verify_citations.py (`_show_states`); scripts/mc_f45_root_and_struck.py; tests/test_cl397_cl581_citation_reading.py; research/R-F45-cl397-cl581-root-and-struck.md; artifacts/mc_f45_root_and_struck.json.
 
 *Dated note, 2026-11-16 (session amos-assistant) - R-CL361-1, R-CL362-1 and R-CL559-1 (F12-ENSEMBLE-STATION, A8) SENT BACK by Hussain for the full four-step method.* Presented from A8's station-3 research (research/R-F12-station-open-rows.md, b43e86d1): CL-361 (the station charges a partial change of the averaged position a fraction of a venue's per-order minimum, against R-F102-2's whole minimum; options (a) per-change order cost, (b) a no-trade band below break-even, (c) leave; recommended (a)), CL-362 (the station scores p ln(1+r), not a constant mix's ln(1+p r); recommended (a)), CL-559 (record, leave addendum 814, re-read later). Asked whether they were researched externally, answered: partly; a graded source table (Booth & Fama 1992, Merton, Hallerbach 2014 and Blitz 2015 against, Morton & Pliska 1995, Korn 1998, Christensen et al. 2017, Garleanu & Pedersen 2013, Novy-Marx & Velikov 2016, Carver 2015), many carried from F102 or read from abstracts; no break-test or simulation of (a) against (b), and CL-361's outside evidence points partly to (b). Asked "Do you want these sent back for the full four-step treatment first, or ruled on now?", Hussain answered: "yes". Routed to A8 under F12: break-test each option of each row, research at the breaks with sources re-read, refine, then a pre-registered simulation (CL-361's (a) against (b) on per-order-minimum venues at the estate's sizes; CL-362's forms against the forward book's units-held path), returning as one ask per row.
+
+## Addendum 1248 — F140-CLOSE-COST: CL-706 follow-up BUILT, as Hussain ruled ("okay approve as recommended", ledger 24e394f9). A builder's focused set adds the loop-census tests whenever a changed path is in a standing loop's reach; folder scanners stay off (session A9, worktree wt-A9; 2026-11-16)
+
+**Why.** In one week, three readers entered the loops' reach past the census: 2c408339, 7b5b0979 and a993a441. Replayed, `--scanners` selected `tests/test_cl544_nul_tail_readers.py` for none of them, at 8 to 15 extra minutes a build. A loop-reach trigger selects it for all three, at about 3 minutes (`research/R-CL706-scanners-or-loop-census.md`, ae01ead8).
+
+**Built.** In `tools/suite_time.py`:
+- `LOOP_CENSUS` names the three tests (`test_cl544_nul_tail_readers`, `test_f98_store_writes`, `test_cl731_loop_reach`).
+- `loop_reach_files` measures every standing loop's reach with `store_write_census.loop_reach`: 471 files, about 66 s.
+- `focused(reach=)` adds the census when a changed path is in that reach, and names the trigger.
+- `FIX_DRILL.md` gains a dated addition: run the verb, not the 2026-11-13 one-liner, which cannot carry the census.
+
+**Plants.** `tests/test_cl706_loop_census_trigger.py`: 4 RED on ae01ead8, all GREEN after. `dispatcher.py` selects the census through the real reach.
+
+**Tests moved with the ruling.** In `tests/test_cl706_focused_verb.py`, by function identity, `test_plant_focused_is_the_ruled_one_liner` and `test_twin_select_still_gives_the_closure_set` now read:
+- the one-liner's set outside the reach;
+- the one-liner's set plus the census inside it.
+
+The ruled set changed, so its pins changed with it. They are not loosened for the build: the equality is still exact on each side.
+
+**Focused** (the verb): 204 collected, 204 passed.
+
+LEFTOVERS: CL-706 follow-up, the loop-census trigger — `CL-706 — DONE in this addendum`
+
+RULINGS: none owed. The `--scanners` off-by-default provisional of addendum 1222 is CONFIRMED by 24e394f9.
+
+FILES: tools/suite_time.py (`LOOP_CENSUS`, `loop_reach_files`, `focused`, `run_focused`); tests/test_cl706_loop_census_trigger.py; tests/test_cl706_focused_verb.py (`test_plant_focused_is_the_ruled_one_liner`, `test_twin_select_still_gives_the_closure_set`, `test_scanners_add_the_folder_scanners_and_say_which`); FIX_DRILL.md; research/R-CL706-scanners-or-loop-census.md.
