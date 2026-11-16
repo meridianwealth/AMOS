@@ -202,6 +202,17 @@ ACCUMULATORS = ("done", "pool_ids", "n_next", "cells_run", "_run_by_arm",
                 "_deferred_by_arm", "_quota_pending", "_quota_spent")
 
 
+def _stable(o: Any) -> str:
+    """`json.dumps`'s fallback in `_repr` (F118 / CL-551, session A7, 2026-11-16).
+    ~~`str`~~ rendered a function as `<function f at 0x...>`, and the address
+    differs between the two versions' processes for no behavioural reason; a
+    callable is named by its qualified name (the two versions load under two
+    harness module names, so the module is scaffolding), and nothing else changes."""
+    if callable(o) and hasattr(o, "__qualname__"):
+        return f"<callable {o.__qualname__}>"   # the module name is the harness's (lb_before/after)
+    return str(o)
+
+
 def _repr(value: Any) -> str:
     """A stable, comparable rendering of a call argument.
 
@@ -214,17 +225,17 @@ def _repr(value: Any) -> str:
     if isinstance(value, pathlib.Path):
         return f"<path {value.name}>"
     if isinstance(value, (list, tuple)) and len(value) > 8:
-        blob = json.dumps(value, default=str, sort_keys=True)
+        blob = json.dumps(value, default=_stable, sort_keys=True)
         return (f"<{type(value).__name__} n={len(value)} "
                 f"sha={hashlib.sha256(blob.encode()).hexdigest()[:16]}>")
     if isinstance(value, dict) and len(value) > 8:
-        blob = json.dumps(value, default=str, sort_keys=True)
+        blob = json.dumps(value, default=_stable, sort_keys=True)
         return (f"<dict n={len(value)} "
                 f"sha={hashlib.sha256(blob.encode()).hexdigest()[:16]}>")
     if isinstance(value, (set, frozenset)):
         return f"<set {sorted(map(str, value))!r}>"
     try:
-        return json.dumps(value, default=str, sort_keys=True)
+        return json.dumps(value, default=_stable, sort_keys=True)
     except (TypeError, ValueError):
         return f"<{type(value).__name__}>"
 
@@ -269,8 +280,11 @@ PLANTS: Dict[str, Tuple[str, str, str]] = {
         'pass'),
     "reorder-cells": (
         "iterates EFFECTS in sorted order instead of declared order",
-        "for eff_name, family in EFFECTS:",
-        "for eff_name, family in sorted(EFFECTS):"),
+        # F118 / CL-551 (A7, 2026-11-16): ~~"for eff_name, family in EFFECTS:"~~,
+        # re-anchored: the cell loop now iterates `_effects`, EFFECTS in the
+        # arm's order (spawn_priors.order_effects); sorting it is the same plant.
+        "for eff_name, family in _effects:",
+        "for eff_name, family in sorted(_effects):"),
     # RE-AIMED AT THE REAL RESIDUAL RISK, 2026-10-07, once the carrier
     # existed. `InstrumentCell` is a `NamedTuple`, so a stage CANNOT rebind
     # one of its fields — that hazard is closed by construction and a plant
@@ -581,6 +595,18 @@ def drive(mod: Any, root: pathlib.Path, seed: int,
     calls: List[str] = []
     state: Dict[str, Any] = {}
 
+    # F118 / CL-551 (session A7, 2026-11-16): EVERY module-level path the loop
+    # derived from its own REPO at import is re-pointed into the world, not a
+    # hand list. The hand list below missed RESERVATIONS (the holdout
+    # reservations ledger, added after it), so both arms wrote outside their
+    # world. Those named below are kept and stated; this covers the next one.
+    _old_repo = pathlib.Path(getattr(mod, "REPO", root))
+    for _name, _val in list(vars(mod).items()):
+        if isinstance(_val, pathlib.PurePath) and _name.isupper() and _val != _old_repo:
+            try:
+                setattr(mod, _name, root / pathlib.Path(_val).relative_to(_old_repo))
+            except ValueError:
+                pass
     mod.REPO = root
     st = root / "data" / "loop_state"
     mod.STATE = st
@@ -700,6 +726,37 @@ def drive(mod: Any, root: pathlib.Path, seed: int,
     _trace_arm()
     fence: Dict[str, Any] = {}
     reads: List[str] = []
+    # F118 / CL-551, CL-612 (session A7, 2026-11-16): the sweep start runs the aux
+    # feed producers and the venue reference refresh (`loop_background.main`,
+    # F14 / CL-10, CL-214, CL-552). Both reach the vendor and the estate, outside
+    # this world, so both arms read and wrote different bytes on one code and
+    # the gate read RED on I2, I3 and I5. They are pinned here, identically for
+    # both versions, as RECORDED calls: a version that stops calling them, or
+    # calls them with another day, still differs in the trace. The orchestration
+    # clock passed to the aux refresh is not recorded (it is a clock read).
+    from adaptive_apex.data_vendors import aux_feeds as _af
+    from adaptive_apex.data_vendors import kraken_reference as _kref
+    _pinned = (_af.refresh_due, _kref.refresh_due)
+
+    def _aux_refresh(root_, now, **k):
+        calls.append("aux_feeds.refresh_due(<world>)")
+        return []
+
+    def _ref_refresh(root_, run_on):
+        calls.append(f"kraken_reference.refresh_due(<world>,{_repr(run_on)})")
+        return {"due": False}
+
+    _af.refresh_due, _kref.refresh_due = _aux_refresh, _ref_refresh
+    # F118 / CL-551: a temporary folder the loop makes (pit_replay's) lands
+    # inside the world, named from a sequence seeded identically for both
+    # versions, so neither its place nor its name differs between them.
+    import random as _random
+    import tempfile as _tempfile
+    _tmp_saved = (_tempfile.tempdir, _tempfile._name_sequence)
+    (root / "tmp").mkdir(exist_ok=True)
+    _seq = _tempfile._RandomNameSequence()
+    _seq._rng, _seq._rng_pid = _random.Random(seed), os.getpid()
+    _tempfile.tempdir, _tempfile._name_sequence = str(root / "tmp"), _seq
     try:
         mod.main()
     except SystemExit:
@@ -716,6 +773,8 @@ def drive(mod: Any, root: pathlib.Path, seed: int,
         # would be the opposite: it would let a changed failure path pass.
         calls.append(f"RAISED {type(exc).__name__}: {str(exc)[:160]}")
     finally:
+        _af.refresh_due, _kref.refresh_due = _pinned
+        _tempfile.tempdir, _tempfile._name_sequence = _tmp_saved
         reads = _trace_disarm()
         fence = write_fence.disarm()
         os.chdir(cwd)
@@ -750,6 +809,10 @@ def drive(mod: Any, root: pathlib.Path, seed: int,
             # BERT reports the difference; a hash reports only that there is
             # one, and a gate nobody can diagnose gets its tolerance widened.
             bodies[rel] = blob.decode("utf-8", "replace").splitlines()
+    # F118 / CL-551: the world's root now reaches logged calls (a store-absent
+    # message names its path), so calls take the same root-only normalisation
+    # as outputs, and nothing else.
+    calls[:] = [_normalise(c.encode("utf-8"), root).decode("utf-8") for c in calls]
     hermetic = {"refused": sorted({p for _, p in fence.get("refused", [])}),
                 "unmediated": list(fence.get("unmediated", [])),
                 "estate_reads": [r for r in reads if r not in tracked],
@@ -956,8 +1019,12 @@ def compare(before: Dict[str, Any], after: Dict[str, Any]) -> List[str]:
         why.append(f"I2 CALLS: {len(b)} calls before, {len(a)} after")
     for i, (x, y) in enumerate(zip(b, a)):
         if x != y:
-            why.append(f"I2 CALLS: call {i} differs\n"
-                       f"      before: {x[:220]}\n       after: {y[:220]}")
+            # F118 / CL-551: shown from just before the first differing
+            # character, so a difference past the head of a long call is named
+            k = next((j for j, (u, v) in enumerate(zip(x, y)) if u != v), min(len(x), len(y)))
+            s = max(0, k - 60)
+            why.append(f"I2 CALLS: call {i} differs at character {k}\n"
+                       f"      before: ...{x[s:s + 220]}\n       after: ...{y[s:s + 220]}")
             break
     for key in sorted(set(before["state"]) | set(after["state"])):
         if before["state"].get(key) != after["state"].get(key):

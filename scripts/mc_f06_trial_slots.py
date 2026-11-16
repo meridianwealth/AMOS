@@ -382,8 +382,16 @@ def e_real_loop(seed: int, plant: bool = False) -> dict:
             out.setdefault("pool", []).append(ra)
         elif rel.endswith(("bg_failures.jsonl", "bg_passes.jsonl")):
             ra = _rows(a)
-            if _rows(b) != [{k: v for k, v in r.items() if k not in JUDGED_KEYS}
-                            for r in ra]:
+            # F118 / CL-612 (session A7, 2026-11-16): BOTH sides stripped, as the
+            # pool branch above already does and for its reason. Once F06 landed,
+            # HEAD's loop writes the two keys too, so stripping the AFTER side
+            # alone read them as a difference on one code (measured: the ONLY
+            # differing keys were cluster_id and clustering_method). Every other
+            # field is still compared exactly; the keys' own consistency is read
+            # from the AFTER rows below.
+            nokeys = lambda rows: [{k: v for k, v in r.items() if k not in JUDGED_KEYS}
+                                   for r in rows]
+            if nokeys(_rows(b)) != nokeys(ra):
                 diffs.append(f"{rel}: judged rows differ beyond the two keys")
             out.setdefault("judged", []).extend(ra)
         elif b != a:
