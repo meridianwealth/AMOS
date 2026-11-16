@@ -101778,3 +101778,53 @@ The apply finished and its record is `artifacts/cl537_estate_cleanup/apply_2026-
 *Dated note under addendum 1221, 2026-11-14 (session amos-assistant) - CL-03 RE-OPENED by Hussain in the assistant session, on its own re-open condition, with CL-715 folded in; routed to A2 under Hussain's four-step method (note above, CL-718).* Asked whether the regime estimator affects the creation loop, answered: yes through the regime cells (data gate) and proposals, but gate 1's regime-lag door is inert. Read for him: addendum 623 ruled the stale share at 0.25, in shadow first ("adopt it."), re-opening "the shadow record showing the bound rejects nearly everything or nothing"; addendum 661 built it (`regime_lag_shadow`, gates False; the median door untouched). The shadow record, counted this session from data/loop_state/bg_failures.jsonl (the only store found carrying the field, so passes are not in the count): 776 judged rows 2026-10-07..11-13, 0 would_reject, stale share min 0.007, median 0.081, p90 0.124, max 0.170. So it rejects NOTHING, and the median door rejects nothing: no live protection against a late regime label. CL-04 (the regime-exit monitor, AUC 0.846 / 0.753, no consumer) noted alongside. Recommended: re-open CL-03, research it under the four-step method (break-test the 0.25 bound and the stale-share statistic, research at the breaks, refine, then simulate), with CL-715 (the class dial measured over the holdout, A2's F01 research, 4105391c) folded in. Asked "Hand the CL-03 re-open to A2, with CL-715 folded in?", Hussain answered: "yes". The shadow and the median door stay as they are meanwhile; CL-715's build waits on this research.
 
 *Dated note under addendum 1221, 2026-11-16 (session amos-assistant) - two hung close runs KILLED by PID on Hussain's word.* Read for him: no close had finished since 2026-11-13T22:30Z; the two slots held F96-20261113T161729Z-97 (A3, pid 89212, started 11-13T21:51Z) and F114-20261113T161731Z-98 (A9, pid 80392, started 11-13T22:33Z), both at head 40a568f0, each with empty output and ONE pytest-xdist worker at about 40 h of CPU (145,707 s and 143,336 s) while its seven siblings sat near idle: the same test is presumably looping in both; 34 closes queued behind them. Asked "Kill both now?", Hussain answered: "yes". Killed at about 09:31Z with taskkill /PID /T /F on 89212 and 80392 (each the handoff_check process, with its pytest and eight workers); never by image. The runner re-started both at once as run 2 at the same head, so the looping test is expected to recur; routed to A9 (F140, close-queue speed) to identify it from run 2 and give the close a per-test timeout.
+
+## Addendum 1222 — F140-CLOSE-COST: CL-720 FIXED (two clocks spun the close runner forever; F96 and F114 held their slots about 40 h) with a per-test deadline for every close, CL-689 FIXED (the close queue's record keeps the gates that blocked a close), and CL-706's `focused` verb BUILT (session A9, worktree wt-A9; 2026-11-16)
+
+**The hand.** F140-CLOSE-COST#6, handed from A10 to A9 on Hussain's "yes", 2026-11-13. CL-720 was asked by amos-assistant on Hussain's word ("urgent for F140"): name the looping test, and give the close a per-test timeout. It was logged through the door into F140 (vault 2a168476).
+
+**CL-720, the claim with its file and quote (R4).** No close finished after 11-13 22:30Z. F96 run 1 and F114 run 1 each had one xdist worker at about 40 h of CPU and empty output, with 34 closes queued. A9's own focused run of 11-13 20:12Z, 12 files, had worker pid 94640 at about 61 h with no children. The 12 files were rerun under a 300 s faulthandler deadline: 302 passed, then the worker crashed while running `tests/test_cl611_rerun.py::test_the_runner_queues_and_runs_the_rerun_once_the_causes_clear`, with the stack in `tools/close_queue.py` `run_runner`'s loop.
+
+**The cause.** In `run_runner.reruns`, `now = clock()` judged the close eligible, then `row = CQ.rerun(path, j, head=head, t=_now())` re-judged it at the WALL clock. The test froze `clock` at FIN + 60 s, with FIN 2026-11-10T00:00Z and `poll=0`. From 2026-11-13T00:00Z, FIN plus `RERUN_WINDOW_S` of 72 h:
+- every re-run was refused and the refusal was caught;
+- the throttle on the frozen clock skipped every later check;
+- `waiting` stayed True, and the runner spun.
+It passed when built (c413fb5b, 11-10) and became a time bomb three days later. In production `clock=time.time`, so the two clocks agreed there.
+
+**Built.**
+- **(a)** `reruns` passes `t=_iso(now)`, the clock that found the close eligible (S8). The plant `test_plant_the_runner_reads_one_clock_whatever_the_wall_clock_says` sets the wall clock past the window and counts loop passes. It is RED on 9ce76848 in 0.6 s and green after.
+- **(b)** `adaptive_apex/governance/test_deadline.py`, with the hook in `adaptive_apex/governance/pytest_plugins/amos_test_deadline.py`, loaded by `handoff_check.run_pytest` with `-p amos_test_deadline`. Only that folder goes onto the child's PYTHONPATH, appended so it shadows nothing.
+  - Each test arms `faulthandler.dump_traceback_later(3600, exit=True)`. A hung test dumps its stack and ends its worker; xdist names it FAILED, and the run goes on.
+  - **PROVISIONAL, for Hussain: `DEADLINE_S = 3600`,** chosen a priori at about 4.5 times the slowest single test MEASURED, 795.6 s over 2,691 session rows (`tools/suite_time.py slow`). Replaying those rows, 0 recorded tests are cut. `AMOS_TEST_DEADLINE_S` overrides it, and 0 disables it.
+  - The plant runs a never-returning test through the close's own `run_pytest`: it ends in seconds and names the test. The twin passes.
+  - The first wiring loaded the plugin by its package name, and 10 tests that run a close in a temporary repository died at start-up. The focused set caught this before landing, and the hook was moved to its own folder.
+- The note is `research/R-CL720-two-clocks-and-test-deadline.md`.
+
+**What it does that the check does not require (R3):** any future hang in any close is named, with its stack, and bounded at an hour, whatever its cause; and the runner obeys its injected clock on every call.
+
+**CL-689 (note `research/R-CL689-close-line-room.md`).**
+- **The quote:** `keep = [ln.strip()[:LINE_ROOM] ...` with `LINE_ROOM = 900`, and G writes `the FOLD'S OWN regression: ...` last.
+- **Measured on `data/governance/close_queue.jsonl`** (evidence@1fd30fa3e44e:data/governance/close_queue.jsonl, taken 2026-11-16; the record is append-only, so the 166 lines read on 2026-11-13 are its earlier rows): 9 of 166 stored lines were cut, and in all 7 of the 7 cut G lines the blocking clause was lost (whole lines 1,417 to 3,762 characters).
+- **Built: `close_queue.fit_line`.** A line is kept whole up to 8,000 characters, chosen a priori at about twice the measured longest. Past that it keeps the head, the marker `[... N characters more in the output file ...]` and the last 2,500 characters. The old constant is struck in place.
+- **Gate `scripts/mc_cl689_line_room.py`** (real `read_fold_gates` lines, 400 worlds a seed, on seeds 7, 11 and 739933): built, 0 errors in 1,200 worlds; `--plant-900`, 395 to 400 errors a seed, RED; `--plant-no-tail`, 294 to 301, RED. Record `artifacts/mc_cl689_line_room.json`, sha1 8eafd4f3fe23 on a rerun.
+
+**CL-706, part 1: `tools/suite_time.py focused`.** It prints and runs the ruled builder set (ledger note under addendum 1184), labelled `focused`. The plant pins it equal to FIX_DRILL.md's one-liner. `--scanners` adds the CL-677 folder scanners; it is off by default, because the ruled set does not name them.
+
+**CL-676.** A reader inventory was appended to `research/R-CL676-close-does-the-fold.md`. It splits every reader of the fold records into readers by IMPORT and readers by TEXT, AST or history. Under D2, about eight call sites and two gates move; under D1, none move. Not decided.
+
+**Suite.** Focused (`suite_time.py focused --scanners`, 91 files, under the deadline) on 9ce76848 plus this build:
+- first run: 1,758 collected, 1,747 passed and 11 failed. 10 were the start-up deaths above, fixed. 1 was `tests/test_volume_spike_exposure.py::test_no_in_tree_caller_normalises_the_position_before_handing_it_back`, naming A4's committed `scripts/measure_cl696_reversion_exits.py` (65cad264): red at HEAD, a PEER's, and not touched here.
+- after the fix, the six affected files: 160 collected, 159 passed, and the same one peer red.
+- New tests: `tests/test_close_test_deadline.py` (4), `tests/test_cl689_close_line_room.py` (4), `tests/test_cl706_focused_verb.py` (4) and one plant in `tests/test_cl611_rerun.py`. All are green; plants RED on 9ce76848.
+
+LEFTOVERS: G still writes its blocking gates last; the record keeps them now — `CL-689 — the reorder in handoff_check.read_fold_gates, a later step in this hand`
+
+LEFTOVERS: CL-706's per-commit baseline record and the measure of how often a closure run caught a red the focused set misses — `CL-706 — still to build in this hand`
+
+LEFTOVERS: CL-676 owes graded sources, a pre-registered simulation and four plants before D1 or D2 goes to Hussain — `CL-676 — still to research in this hand`
+
+LEFTOVERS: test_volume_spike_exposure is red at HEAD on A4's scripts/measure_cl696_reversion_exits.py — `ROUTED — reported to amos-assistant for A4 (F175)`
+
+RULINGS: none owed. PROVISIONAL for Hussain, through amos-assistant: the 3,600 s per-test deadline (basis above). PROVISIONAL: `focused --scanners` is off by default. My recommendation is to use it when a build adds a `scripts/mc_*.py`.
+
+FILES: tools/close_queue.py (`run_runner`, `_iso`); tests/test_cl611_rerun.py; adaptive_apex/governance/test_deadline.py; adaptive_apex/governance/pytest_plugins/__init__.py; adaptive_apex/governance/pytest_plugins/amos_test_deadline.py; adaptive_apex/governance/handoff_check.py (`run_pytest`); tests/test_close_test_deadline.py; research/R-CL720-two-clocks-and-test-deadline.md; adaptive_apex/governance/close_queue.py (`fit_line`, `read_outcome`); tests/test_cl689_close_line_room.py; scripts/mc_cl689_line_room.py; artifacts/mc_cl689_line_room.json; research/R-CL689-close-line-room.md; tools/suite_time.py; tests/test_cl706_focused_verb.py; research/R-CL676-close-does-the-fold.md; adaptive_apex/health/benchmark.py and tools/fold_clusters.py (the door's CL-720 lines).

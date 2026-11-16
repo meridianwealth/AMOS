@@ -104,3 +104,26 @@ def test_a_pending_rerun_alone_starts_a_runner(tmp_path, monkeypatch):
     got = []
     monkeypatch.setattr(TCQ, "launch", lambda home, script: got.append(script))
     assert TCQ.ensure_runner(tmp_path) is True and len(got) == 1
+
+
+def test_plant_the_runner_reads_one_clock_whatever_the_wall_clock_says(tmp_path, monkeypatch):
+    """F140 (session A9, 2026-11-16): the runner's injected `clock` decided eligibility, but the re-run it
+    queued was re-checked at the WALL clock (`_now()`). From 2026-11-13, three days after this module's FIN,
+    every re-run was refused as outside the window while the frozen clock still called it pending, and with
+    poll=0 the runner spun forever. That was the 40-hour close workers of F96 and F114. The wall clock is set
+    past the window here, and the loop's passes are counted, so a regression fails instead of hanging."""
+    monkeypatch.setattr(TCQ, "_now", lambda: "2026-12-31T00:00:00Z")
+    passes = []
+
+    def sleep(_s):
+        passes.append(1)
+        if len(passes) > 200:
+            raise AssertionError("the runner is still looping after 200 passes: two clocks disagree")
+    monkeypatch.setattr(TCQ.time, "sleep", sleep)
+    p = tmp_path / CQ.RECORD_REL
+    _job(p)
+    code = "print('HANDOFF CHECK F1: PASS'); print('CLOSED F1-X (s, d); the nightly re-verifies it')"
+    assert TCQ.run_runner(tmp_path, poll=0, argv_for=lambda j: [sys.executable, "-c", code], watch_code=False,
+                          cleared=lambda j: "h1", clock=lambda: T0 + 60) == 0
+    new = [j for j in CQ.fold(CQ.read(p)).values() if j.rerun_of == "F1-a-1"]
+    assert len(new) == 1 and new[0].submitted.startswith("2026-11-10")

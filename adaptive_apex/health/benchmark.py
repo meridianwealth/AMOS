@@ -1917,6 +1917,9 @@ FAULT_CLASS: Dict[str, str] = {
     # a gate door that cannot fail: the ruled replacement statistic never
     # crosses its bound on the record
     "CL-719": "K05",
+    # runner queues a re-run at the wall clock after judging it at the
+    # injected clock; frozen test clock spun forever
+    "CL-720": "K11",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

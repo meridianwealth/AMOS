@@ -60,3 +60,22 @@ folded-id set are the literal plus every fold file, merged at import.
 | ratchet measured, not assumed | measured at the vault's HEAD inside the apply | measured at read (decision 2) |
 
 Nothing is built until decisions 1 and 2, or 1 and 3, are taken.
+
+## Reader inventory (session A9, 2026-11-13, measured on this tree at a678d1dd)
+
+Added under the hand A10 passed to A9. It is the inventory Hussain asked for before D1 or D2 goes back to him. It was found by a whole-word grep over `adaptive_apex/`, `tools/`, `scripts/` and `tests/`, then each hit was read for HOW it reads. **The split that matters for D2 is the reading method.** A reader that IMPORTS the merged dict sees fold files for free. A reader that parses the file's TEXT or AST, or reads it through `git show <sha>:path`, does NOT, and each of those must be moved by D2's build.
+
+| Symbol | Readers by IMPORT (D2-transparent) | Readers by TEXT / AST / `git show` (D2 must change) |
+|---|---|---|
+| `CL_DISPOSITION` | `tools/id_namespace.py`, `adaptive_apex/health/order_retirement.py`, `adaptive_apex/governance/handoff_check.py` (check R), `adaptive_apex/governance/fault_intake.py`, `tools/fold_clusters.py`, `tests/test_one_register.py`, `tests/test_cl437_append_record_claims.py`, `tests/test_cl658_live_dispatcher.py` | `tools/ratchet_pin.py` (regex over `git show HEAD:...id_registry.py`, `^CL_DISPOSITION: dict = \{`); `tools/fold_pending/*_apply_fold.py` (three writers, by text) |
+| `FOLDED_CL_IDS` | `tests/test_one_register.py` (exact equality) | `tools/fold_pending/F70_cl285_apply_fold.py` (writer) |
+| `UNFOLDED_CL_BASELINE` / `UNFOLDED_CL_VAULT` | `adaptive_apex/governance/id_registry.py`, `tests/test_fault_intake.py`, `tests/test_health_benchmark.py`, `tests/test_one_register.py` | `tools/ratchet_pin.py` (reads and REWRITES `tests/test_one_register.py` as text), `tools/fold_pending/F63_apply_fold.py` |
+| `FAULT_CLASS` | `adaptive_apex/health/benchmark.py` and its many importers (`scripts/run_health_benchmark.py`, `scripts/rescore_fault_log.py`, `tools/blind_read.py`, ...) | `adaptive_apex/governance/fault_order.py` (AST of `git show HEAD:...benchmark.py`), `adaptive_apex/governance/fault_intake.py` (strips lines from the source text), `tools/log_fault.py` (writes the line), `scripts/mc_fault_intake.py` and `adaptive_apex/governance/gate_report.py` (copy the file whole into an estate) |
+| cluster rows in `tools/fold_clusters.py` | `adaptive_apex/governance/assignments.py`, `scripts/mc_cl307_ruling_record.py`, `scripts/mc_cl313_ruling_anchor.py`, `scripts/mc_f139_selector_reach.py` (load the file as a module) | `scripts/mc_cl505_mechanism_reading.py` (AST of `git show <sha>:tools/fold_clusters.py`, a HISTORICAL reader), `adaptive_apex/governance/fault_intake.py` (`_cluster_rows` over the text), `tools/log_fault.py` (writer) |
+
+**What this changes in the decision:**
+1. **Under D2, eight text, AST or history readers move with the build.** `ratchet_pin`, `fault_order`, `fault_intake`'s two text paths, `log_fault`'s two writers, `mc_cl505`'s history reader, and the estate copiers, which must copy the fold-file folder as well. Two of them are gates (`mc_fault_intake`, `mc_cl505`), so their records move: a census rerun (memory: gate edits rerun the census).
+2. **A historical reader can never see a fold file that did not exist at its sha.** That is correct: the fold did not exist then either. But a reader that merges at a sha must merge the folder at the SAME sha, never the working tree's.
+3. **Under D1, none of these move.** The close writes the same literals the builders write today. D1's cost is the commit identity (decision 3), plus the lock-serialised apply.
+
+This does not decide D1 or D2. It sizes D2's build at about eight call sites plus two gates, against D1's one governance change. It goes to Hussain with the graded sources, the simulation and the plants, which are still owed (see the hand's progress).

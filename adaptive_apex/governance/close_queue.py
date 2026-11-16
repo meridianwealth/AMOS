@@ -56,8 +56,17 @@ MAX_ATTEMPTS = 3
 QUEUED, RUNNING, DONE, CANCELED = "QUEUED", "RUNNING", "DONE", "CANCELED"
 CLOSED, NOT_CLOSED, ALREADY, REFUSED, DIED = "CLOSED", "NOT_CLOSED", "ALREADY", "REFUSED", "DIED"
 ACTIVE = (QUEUED, RUNNING)
-#: At most this many characters of one failing check are kept on the record; the output file has the rest.
-LINE_ROOM = 900
+#: ~~At most this many characters of one failing check are kept on the record; the output file has the rest.~~
+#: ~~LINE_ROOM = 900~~
+#: *(struck 2026-11-13, F140 / CL-689, session A9: at 900, 7 of the 7 cut G lines on the live record lost the
+#: blocking gates, which G writes last; research/R-CL689-close-line-room.md.)* At most this many characters of one
+#: failing check are kept on the record. Chosen a priori at about twice the longest line the record's 166 failing
+#: lines MEASURED (3,762 characters, F102-20261106T192504Z-4), so no line seen so far is cut. A longer line keeps
+#: its head and its last `LINE_TAIL` characters, where G's blocking clause sits, and says how much it dropped.
+LINE_ROOM = 8000
+#: The end of a cut line that is kept. Chosen a priori: room for about eight blocking gates with their run notes
+#: (the replay's longest blocking clause is in the note).
+LINE_TAIL = 2500
 #: The one wording of how a cluster is closed: the session-start hook, the hand-out and a hand-run close all print
 #: this, so a new session is told by default and no copy can drift (Hussain, 2026-11-06, "put the routing in now").
 ROUTE_LINE = ("TO CLOSE A CLUSTER: last, after the addendum and the hand-off report, run "
@@ -256,10 +265,20 @@ _VERDICTS: Tuple[Tuple[str, str], ...] = ((r"^CLOSED ", CLOSED), (r"^NOT CLOSED"
                                           (r"^ALREADY ", ALREADY), (r"^REFUSED", REFUSED))
 
 
+def fit_line(line: str, room: int = LINE_ROOM, tail: int = LINE_TAIL) -> str:
+    """One failing check's line as the record keeps it (CL-689): whole when it fits `room`; otherwise its
+    head, a marker naming how many characters the output file still holds, and its last `tail` characters.
+    Never cut silently, and never cut away the end, where G names the gates that blocked the close."""
+    if len(line) <= room:
+        return line
+    head = room - tail
+    return f"{line[:head]} [... {len(line) - room} characters more in the output file ...] {line[-tail:]}"
+
+
 def read_outcome(text: str) -> Tuple[str, List[str]]:
     """(outcome, the lines a reader acts on) from a close's own output. The header and every failing
     check; DIED when the close printed no verdict, whatever its exit code said."""
-    keep = [ln.strip()[:LINE_ROOM] for ln in text.splitlines()
+    keep = [fit_line(ln.strip()) for ln in text.splitlines()
             if ln.startswith("HANDOFF CHECK ") or ln.startswith("  BAD ") or re.match(r"^(NOT CLOSED|REFUSED)", ln)]
     for rx, word in _VERDICTS:
         if re.search(rx, text, re.M):

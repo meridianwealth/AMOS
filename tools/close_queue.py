@@ -52,6 +52,11 @@ RUNNER_LOOP = "close_queue_runner"
 WAIT_POLL_S = 60.0
 
 
+def _iso(epoch: float) -> str:
+    """An epoch as the record's time form (`_now`'s), so a passed clock can stand for the wall one."""
+    return _dt.datetime.fromtimestamp(epoch, _dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def _now() -> str:
     return _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -374,7 +379,9 @@ def run_runner(live: Path | None = None, poll: float = POLL_S, argv_for=None, wa
             try:
                 head = (cleared or cleared_head)(j)
                 if head:
-                    row = CQ.rerun(path, j, head=head, t=_now())
+                    # F140 (A9, 2026-11-16): the same clock that found it eligible, never the wall clock (S8);
+                    # two clocks spun the runner forever once a frozen test clock fell out of the window
+                    row = CQ.rerun(path, j, head=head, t=_iso(now))
                     print(f"runner: {j.id}'s causes cleared at {head[:10]}; queued its ruled re-run {row['id']}")
             except Exception as exc:                            # noqa: BLE001 - a re-run never stops the runner
                 print(f"runner: {j.id}'s re-run check did not complete ({type(exc).__name__}: {exc})")

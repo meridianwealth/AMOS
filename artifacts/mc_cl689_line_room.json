@@ -1,0 +1,35 @@
+{
+ "R24": {
+  "green": [
+   "built: fit_line keeps every blocking gate name in every world whose blocking clause fits LINE_TAIL; exit 0"
+  ],
+  "red": [
+   "--plant-900: the record before CL-689 cuts at 900 -> RED (blocking gates lost on long G lines)",
+   "--plant-no-tail: the room raised, the tail not kept -> RED (worlds past LINE_ROOM lose the blocks)"
+  ],
+  "same_path": "every rule reads the identical line from the real read_fold_gates",
+  "seeds": {
+   "fixed": [
+    7,
+    11
+   ],
+   "fresh": "the run day's ordinal (2026-11-13 -> 739933)"
+  }
+ },
+ "constants": {
+  "LINE_ROOM": 8000,
+  "LINE_TAIL": 2500,
+  "MAX_BLOCKS": 12,
+  "MAX_NAMED": 160
+ },
+ "errors": {
+  "900": 400,
+  "built": 0,
+  "no-tail": 294
+ },
+ "longest_line": 30311,
+ "most_blocks_in_a_kept_tail": 12,
+ "seed": 7,
+ "worlds": 400,
+ "worlds_past_room": 294
+}

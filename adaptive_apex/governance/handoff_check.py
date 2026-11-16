@@ -325,15 +325,18 @@ def run_pytest(tests: Sequence[str], repo: Path = REPO,
         # F155 / CL-648: the conftest says which lane it ran and what that lane
         # deselected, into this run's own file (never an outer runner's)
         lane_file = Path(lane_dir) / "lane.json"
+        # F140 (session A9, 2026-11-16): every test runs under `test_deadline`'s per-test limit, so a
+        # test that never returns is named and ends its worker instead of holding a close slot for days
+        from adaptive_apex.governance import test_deadline as TDL
         r = subprocess.run([sys.executable, "-m", "pytest", "-v", "-rfE", "-p", "no:cacheprovider",
-                            *(par or []), *tests], cwd=str(repo), capture_output=True, text=True,
+                            *TDL.PLUGIN_ARGS, *(par or []), *tests], cwd=str(repo), capture_output=True, text=True,
                            # CL-358: never a repository-locating git variable,
                            # inherited or given (the run is in a live worktree)
                            encoding="utf-8", errors="replace",
                            # F140 / CL-628: pytest drops a short-summary line's "- <reason>" when
                            # the node id alone fills the terminal; piped it is 80 columns wide,
                            # so a long node id lost CL-617's reason. Wide enough for any node id.
-                           env=_child_env(env, lane_file))
+                           env=TDL.with_plugin_path(_child_env(env, lane_file)))
         lane_report = _read_lane_report(lane_file)
 
     def real(nid: str) -> str:
