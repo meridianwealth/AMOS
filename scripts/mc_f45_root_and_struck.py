@@ -121,7 +121,7 @@ def world(rng: random.Random, base: Path, i: int):
         cites.append((tok, kind, refused))
         parts.append(f"`{tok}`" if live else f"~~`{tok}`~~ re-spelled")
         if rng.random() < 1 / 3:
-            parts.append("it accepted `~~R-CC-1 RATIFIED` once;")
+            parts.append("it accepted `~~a lone strike pair` once;")
     _git(root, "add", "--", *add)
     text = "## Addendum 999 - planted\n" + " ".join(parts)
     return root, text, cites
@@ -224,7 +224,7 @@ def main(argv=None) -> int:
     if rule == "fixed" and args.seed == 20261116 and not args.no_real:
         from adaptive_apex.governance.gate_report import write_record
         out = write_record(text, "artifacts/mc_f45_root_and_struck.json")
-        print(f"record: {out.relative_to(REPO).as_posix()}")
+        print(f"record: {out.as_posix()}")   # the record, or the scratch run write_record kept it in
     return 1 if bad else 0
 
 
