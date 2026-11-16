@@ -177,6 +177,9 @@ WORKERS = 4
 # mc_f100_vault_readers STRUCK the same day: its 1467.5 s was the run that aborted at collection and tested
 # nothing, so that was no measurement of the gate. Repaired, it reached state S3 of its states and was stopped at
 # 14000 s under load, so its real runtime is unmeasured (CL-562's row) and it keeps the default, reading TIMEOUT.
+# mc_f100_vault_readers BUDGETED 2026-11-16 (F118 / CL-562, session A7): run to the end on HEAD 990db074 with no
+# limit, GREEN (7 of 7 invariants, 3 of 3 plants red), 2409.8 s. Not on a quiet machine: one sealed lane, two other
+# gates and peers' sessions ran beside it, so this is generous rather than solo, like the 2026-11-04 entries.
 #: the first measurement day; each entry now carries its own date
 GATE_BUDGETS_MEASURED_ON = "2026-10-28"
 #: CL-423 (C): the multiple of the recorded measurement each budget is
@@ -205,6 +208,7 @@ GATE_BUDGETS_S = {
     "scripts/mc_cl410_series_clock.py": 13122,      # measured 4374 s, recorded 2026-10-28
     "scripts/mc_cl415_sibling_identity.py": 6341,   # measured 2113.5 s, recorded 2026-10-29
     "scripts/mc_executor.py": 3349,                 # measured 1116.1 s, recorded 2026-10-28
+    "scripts/mc_f100_vault_readers.py": 7230,      # measured 2409.8 s, recorded 2026-11-16
     "scripts/mc_f102_averaged_trading.py": 13005,   # measured 4334.8 s, recorded 2026-10-28
     "scripts/mc_f109_adopt_authority.py": 4112,     # measured 1370.5 s, recorded 2026-11-04
     "scripts/mc_f12_station.py": 9427,              # measured 3142.1 s, recorded 2026-10-28
