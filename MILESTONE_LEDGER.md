@@ -102411,3 +102411,5 @@ LEFTOVERS: scratch.make_root reaches the alerts and executor loops through alert
 RULINGS: none owed.
 
 FILES: adaptive_apex/governance/dispatcher.py (`_tools_module`, `read_world`); tests/test_cl731_loop_reach.py; research/R-CL731-loop-reach.md.
+
+*Dated note, 2026-11-16 (session amos-assistant) - CL-04 DEFERRED by Hussain.* CL-04 DEFERRED by Hussain, *"yes"*, to an occasion: two live DISLOCATION episodes forward, or new evidence (R-CL04-1 option A's re-ask trigger). Asked: "Defer CL-04 until two live crisis episodes or new evidence?", after the plain reminder that R-CL04-1 (A) keeps the regime-sizing multipliers at 1.0 / 1.0 / 1.0 with the candidates shadow-recorded (adaptive_apex/testing/regime_sizing_shadow.py, af5823d2) and that E1-E4 have reported and leave A standing (addendum 1228). The row is neither asked nor handed until that occasion; the shadow record and its episode counter stand. This frees F11-REGIME-MODULES-UNREACHED (A5) to close once CL-725's own conditions hold.
