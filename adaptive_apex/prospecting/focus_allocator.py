@@ -128,17 +128,24 @@ def pending_promotion(ledger_path) -> Optional[PendingPromotion]:
     the record). None when that tick promoted nothing or there is no tick.
 
     Streams the file and parses only the two events it needs: the live
-    ledger is tens of MB and is read once per allocation."""
+    ledger is tens of MB and is read once per allocation.
+
+    Lines go through `jsonl_rows.lines` (F98 / CL-732, CL-544 / CL-672): a
+    row a restarted writer appended onto a hard stop's NUL run is read, not
+    skipped with the fragment. A line with no NUL is unchanged, so the stream
+    costs nothing on an undamaged ledger."""
     import json
     from pathlib import Path
+
+    from adaptive_apex.governance import jsonl_rows as _jsonl_rows
 
     p = Path(ledger_path)
     if not p.exists():
         return None
     last_tick: Optional[str] = None
     promo: Optional[PendingPromotion] = None
-    with p.open(encoding="utf-8") as fh:
-        for line in fh:
+    with p.open(encoding="utf-8", errors="replace") as fh:
+        for line in _jsonl_rows.lines(fh, str(p)):
             if "FOCUS_DECISION" in line:
                 try:
                     row = json.loads(line)

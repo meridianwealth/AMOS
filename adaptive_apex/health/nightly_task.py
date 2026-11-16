@@ -131,11 +131,16 @@ def probe(task: str = TASK, runner: Optional[Callable[[List[str]], str]] = None)
 
 
 def _rows(path: str) -> List[dict]:
+    """The watcher's run rows. Lines go through `jsonl_rows.lines` (F98 /
+    CL-732, CL-544 / CL-672): a run row appended onto a hard stop's NUL run is
+    read, so `alerts/rules.py` `nightly_task_failing` neither misses a failed
+    night nor pages a missing one for it. A line with no NUL is unchanged."""
+    from adaptive_apex.governance import jsonl_rows as _jsonl_rows
     if not os.path.exists(path):
         return []
     out = []
-    with open(path, encoding="utf-8") as fh:
-        for line in fh:
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        for line in _jsonl_rows.lines(fh, str(path)):
             line = line.strip()
             if line:
                 try:

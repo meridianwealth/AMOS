@@ -107,19 +107,26 @@ def batch_path(root=None) -> Path:
 
 
 def read_rows(path) -> List[dict]:
+    """Every row of a dispatcher record. Each line goes through
+    `jsonl_rows.lines` (F98 / CL-732, CL-544 / CL-672): a hard stop's NUL run
+    is split off, so the row a restarted writer appended straight onto it is
+    read and the fragment the stop cut is dropped. A line with no NUL is
+    unchanged, and garbage on it still refuses, named by its line number."""
+    from adaptive_apex.governance import jsonl_rows as _jsonl_rows
     p = Path(path)
     if not p.exists():
         return []
     out = []
-    with open(p, encoding="utf-8") as fh:
-        for i, line in enumerate(fh):
-            line = line.strip().strip("\x00")
-            if not line:
-                continue
-            try:
-                out.append(json.loads(line))
-            except ValueError as exc:     # a torn row is named, never skipped silently
-                raise DispatchRefused(f"{p}: row {i + 1} is not JSON ({exc})") from exc
+    with open(p, encoding="utf-8", errors="replace") as fh:
+        for i, raw in enumerate(fh):
+            for line in _jsonl_rows.lines([raw], str(p)):
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    out.append(json.loads(line))
+                except ValueError as exc:     # a torn row is named, never skipped silently
+                    raise DispatchRefused(f"{p}: row {i + 1} is not JSON ({exc})") from exc
     return out
 
 
