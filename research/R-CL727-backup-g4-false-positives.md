@@ -50,3 +50,35 @@ range's history.
    value. Record the commit in the refusal.
 2. A one-off reviewed override push. It unblocks once, and the next false positive blocks again.
 3. Widen `PLACEHOLDER` or the name rules. This weakens recall against a real leak, and is not recommended.
+
+## Build (2026-11-16, after the ruling)
+
+**RULED by Hussain, "1"** (ledger note e0247061): the acknowledged-findings list. Built under the build method.
+
+- **What it does.** `backup.scan_range` locates every G4 hit by commit, path and new-file line (from the hunk
+  headers). It carries the value only as its sha256. `backup.ACKNOWLEDGED` lists the two routed findings, each with
+  its ruling, date and reason. `validate_acknowledged` refuses an entry that is not exact (an abbreviated commit, a
+  non-digest hash) or that lacks its ruling, date or reason. G4 skips a hit only on an exact five-field match. The
+  refusal names the commits, and the run row's push entry carries `acknowledged` (commit, path, line, kind; no
+  value, no hash).
+- **What it does that the check does not require (R3).** The list is pinned against history: each entry is the one
+  hit its commit adds. A re-run of the scanner over the WHOLE branch history loses exactly the two entries. Both
+  sources are respelled, so no future commit re-adds them. The stamp label's runtime value is unchanged, pinned by
+  its hash.
+- **Plants first.** `tests/test_cl727_g4_acknowledged.py` read 15 of 15 RED on HEAD, then 15 passed after the build.
+  - A new hit still refuses.
+  - The same text in another commit still refuses.
+  - Any one field off still refuses (line, path, kind, hash).
+  - TWIN: the exact listed hit is skipped.
+- **Simulation.** `scripts/mc_cl727_g4_acknowledged.py`, seeds 20261116 and 727, fresh 739936: GREEN, 13 of 13. The
+  record is `artifacts/mc_cl727_g4_acknowledged/run_2026-11-16.json`.
+  - 2,002 unlisted hits refuse, and 983 re-planted listed texts refuse.
+  - A matcher by path and kind only, and one by value hash only, each turn I2 RED.
+  - The real history has 5 hits, 3 after the list (the 3 are already on the remote).
+- **The real outgoing range** (1,583 commits) has 2 hits, both acknowledged, and none new, so G4 passes.
+- **Focused tests.** `test_backup`, `test_cl616_role_registry` and `test_cl727_g4_acknowledged`: 111 collected, 111
+  passed. `test_backup.py` (edited at one line, the plant respelled) read 29 of 29 before and after.
+  `scripts/mc_cl368_nightly_backup.py` is GREEN, 7 of 7, at `--trials 400`; that touches only its retention leg.
+- **A disclosure.** While reading `tests/test_backup.py` to respell it, a masking `sed` did not match and printed the
+  test plant's value in this session's local tool output. The value is the ruled, synthetic false positive, not a
+  credential, and it was not written anywhere else.

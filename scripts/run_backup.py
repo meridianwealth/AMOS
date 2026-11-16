@@ -120,6 +120,9 @@ def main(argv=None) -> int:
     for t in (ts if a.push else []):
         g, err = guards[t.name]
         entry = {"target": t.name, "ref": t.ref}
+        if g is not None and g.acknowledged:
+            # CL-727: the reviewed G4 findings this run skipped, by commit, path, line and kind (no value)
+            entry["acknowledged"] = list(g.acknowledged)
         if err:
             entry.update(attempted=False, pushed=False, error=err)
         elif not g.ok:

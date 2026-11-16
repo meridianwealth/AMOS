@@ -75,7 +75,7 @@ import time
 from dataclasses import asdict, dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Dict, Iterable, List, NamedTuple, Optional, Sequence, Tuple
 
 from adaptive_apex.governance import git_env
 
@@ -157,6 +157,9 @@ class GuardResult:
     @property
     def ok(self) -> bool:
         return not self.findings
+
+    #: CL-727: the G4 hits skipped by `ACKNOWLEDGED`, as {commit, path, line, kind}; never a value or hash.
+    acknowledged: List[dict] = field(default_factory=list)
 
     @property
     def secret(self) -> bool:
@@ -245,6 +248,116 @@ def scan_added_lines(text: str) -> List[Tuple[str, Optional[str]]]:
     return hits
 
 
+# ------------------------------------------------------------------ G4 acknowledged findings (CL-727)
+class BackupMisuse(Exception):
+    """A declaration that would let G4 skip a finding without its ruling."""
+
+
+class Hit(NamedTuple):
+    """One G4 match, located exactly. `line` is the line in the commit's new file (None for an added
+    `.env` path). The value is carried only as its sha256: it is never printed or recorded."""
+    commit: str
+    path: Optional[str]
+    line: Optional[int]
+    kind: str
+    value_sha256: str
+
+
+class Acknowledged(NamedTuple):
+    """A REVIEWED G4 finding that no longer refuses, ruled CL-727 (Hussain, "1", ledger note e0247061).
+    It matches only the exact (commit, path, line, kind, value sha256): the same text in another commit,
+    on another line or under another rule is a new finding and still refuses."""
+    commit: str
+    path: Optional[str]
+    line: Optional[int]
+    kind: str
+    value_sha256: str
+    ruled: str
+    ruling: str
+    reason: str
+
+
+#: THE LIST. Each entry is the one hit its commit adds, pinned against history by
+#: tests/test_cl727_g4_acknowledged.py. Add an entry only with its own dated ruling.
+ACKNOWLEDGED: Tuple[Acknowledged, ...] = (
+    Acknowledged("76dbb59a39d4be4378a3e9aa3d9e72ddec3e9a29", "tests/test_backup.py", 127, "assignment",
+                 "5f442e8db78e3e0b40cb154ab562dbe92115021596507dbbc8d17fec388921e4",
+                 "2026-11-16", "CL-727, Hussain '1', ledger note e0247061",
+                 "G4's own test plant: a fake value inside a synthetic patch string in "
+                 "test_a_placeholder_value_is_not_a_secret_and_a_long_literal_is; respelled forward"),
+    Acknowledged("84fdda0e9e1d6421e56052977b294a02761862e1", "adaptive_apex/governance/role_adapters.py", 34, "assignment",
+                 "8a95994d858c0bc8d474119cd909f229761cee996bbb22467aadd53561bc39d2", "2026-11-16", "CL-727, Hussain '1', ledger note e0247061",
+                 "STAMP_KEY, the generated-file marker label the renderer writes and checks; "
+                 "not a credential; respelled forward with the same runtime value"),
+)
+
+_HEX40 = re.compile(r"[0-9a-f]{40}")
+_HEX64 = re.compile(r"[0-9a-f]{64}")
+_HUNK = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@")
+_COMMIT_MARK = "\x01commit "
+
+
+def validate_acknowledged(entries: Sequence[Acknowledged]) -> None:
+    """Refuse an entry that is not exact or carries no dated ruling and reason."""
+    for a in entries:
+        if not _HEX40.fullmatch(a.commit or ""):
+            raise BackupMisuse(f"acknowledged entry for {a.path}: the commit must be a full 40-hex id")
+        if not _HEX64.fullmatch(a.value_sha256 or ""):
+            raise BackupMisuse(f"acknowledged entry for {a.path}: value_sha256 must be a sha256 hex digest")
+        if a.kind not in SECRET_RULES and a.kind != "env_file":
+            raise BackupMisuse(f"acknowledged entry for {a.path}: unknown kind {a.kind!r}")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", a.ruled or ""):
+            raise BackupMisuse(f"acknowledged entry for {a.path}: `ruled` must be a date")
+        if not (a.ruling or "").strip() or not (a.reason or "").strip():
+            raise BackupMisuse(f"acknowledged entry for {a.path}: the ruling and the reason are required")
+
+
+def acknowledged_by(hit: Hit, entries: Sequence[Acknowledged]) -> Optional[Acknowledged]:
+    for a in entries:
+        if (a.commit, a.path, a.line, a.kind, a.value_sha256) == tuple(hit):
+            return a
+    return None
+
+
+def scan_patch_hits(text: str) -> List[Hit]:
+    """Every G4 hit in `git log -p -U0 --format=<_COMMIT_MARK>%H` output, located by commit, path and
+    new-file line. The same rules and placeholder test as `scan_added_lines`; never the value."""
+    hits: List[Hit] = []
+    commit, path, ln = "", None, 0
+    for line in text.splitlines():
+        if line.startswith(_COMMIT_MARK):
+            commit, path, ln = line[len(_COMMIT_MARK):].strip(), None, 0
+            continue
+        if line.startswith("+++ "):
+            path = line[6:] if line.startswith("+++ b/") else None
+            if path and ENV_NAME.search(path):
+                hits.append(Hit(commit, path, None, "env_file", hashlib.sha256(path.encode()).hexdigest()))
+            continue
+        m = _HUNK.match(line)
+        if m:
+            ln = int(m.group(1))
+            continue
+        if not line.startswith("+") or line.startswith("+++"):
+            continue
+        for kind, rx in SECRET_RULES.items():
+            mm = rx.search(line)
+            if not mm:
+                continue
+            val = mm.group(1) if mm.groups() else mm.group(0)
+            if kind == "assignment" and PLACEHOLDER.search(val):
+                continue
+            hits.append(Hit(commit, path, ln, kind, hashlib.sha256(val.encode("utf-8")).hexdigest()))
+        ln += 1
+    return hits
+
+
+def scan_range(repo: str, rng: Sequence[str]) -> List[Hit]:
+    """The G4 hits of the outgoing range `rng` (rev-list arguments), one per matching added line."""
+    patch = _git(repo, "log", "-p", "--no-color", "--no-textconv", "--no-ext-diff",
+                 "--format=" + _COMMIT_MARK + "%H", "-U0", *rng, timeout=1800).stdout
+    return scan_patch_hits(patch)
+
+
 def _identities(repo: str, rev_args: Sequence[str]) -> List[Tuple[str, str]]:
     r = _git(repo, "log", "--format=%H%x09%ae%x09%ce", *rev_args, "--")
     out = []
@@ -266,18 +379,30 @@ def _deleted(repo: str, a: str, b: str) -> int:
 
 
 def _range_findings(repo: str, rng: Sequence[str], lh: str, rh: Optional[str], delete_fraction: float,
-                    extra_identities: Iterable[str]) -> List[Finding]:
+                    extra_identities: Iterable[str],
+                    acknowledged: Sequence[Acknowledged] = (),
+                    acked_out: Optional[List[dict]] = None) -> List[Finding]:
     """G4 and G5(a)-(c) over the outgoing range `rng` (rev-list arguments).
-    `rh` is the remote head when this repository knows it, else None."""
+    `rh` is the remote head when this repository knows it, else None.
+    CL-727: a G4 hit whose exact (commit, path, line, kind, value sha256) is in `acknowledged` is skipped
+    and appended to `acked_out` as {commit, path, line, kind}; every other hit refuses, and the finding
+    names its commits."""
     f: List[Finding] = []
     # G4
-    patch = _git(repo, "log", "-p", "--no-color", "--no-textconv", "--no-ext-diff", "--format=", "-U0",
-                 *rng, timeout=1800).stdout
-    hits = scan_added_lines(patch)
-    if hits:
-        kinds = sorted({k for k, _ in hits})
-        paths = sorted({p for _, p in hits if p})[:5]
-        f.append(Finding("G4", f"secret pattern added in the outgoing range: {kinds} in {paths}"))
+    validate_acknowledged(acknowledged)
+    new_hits = []
+    for h in scan_range(repo, rng):
+        if acknowledged_by(h, acknowledged) is not None:
+            if acked_out is not None:
+                acked_out.append({"commit": h.commit, "path": h.path, "line": h.line, "kind": h.kind})
+        else:
+            new_hits.append(h)
+    if new_hits:
+        kinds = sorted({h.kind for h in new_hits})
+        paths = sorted({h.path for h in new_hits if h.path})[:5]
+        commits = sorted({h.commit[:10] for h in new_hits})[:5]
+        f.append(Finding("G4", f"secret pattern added in the outgoing range: {kinds} in {paths} "
+                               f"at commits {commits}"))
     # G5(a) net, (b) per commit
     if rh:
         total = _file_count(repo, rh)
@@ -305,15 +430,17 @@ def _range_findings(repo: str, rng: Sequence[str], lh: str, rh: Optional[str], d
 
 
 def guard_range(repo: str, old: str, new: str, *, delete_fraction: float = DELETE_FRACTION,
-                extra_identities: Iterable[str] = ()) -> List[Finding]:
+                extra_identities: Iterable[str] = (),
+                acknowledged: Sequence[Acknowledged] = ACKNOWLEDGED) -> List[Finding]:
     """The content rules alone (G4, G5(a)-(c)) for the range `old..new`, as if
     `old` were the remote head: what the replay over real history asks."""
-    return _range_findings(repo, [new, "--not", old], new, old, delete_fraction, extra_identities)
+    return _range_findings(repo, [new, "--not", old], new, old, delete_fraction, extra_identities,
+                           acknowledged)
 
 
 def guard(repo: str, target: Target, rh: Optional[str], *, allowed: Sequence[Target],
           extra_identities: Iterable[str] = (), delete_fraction: float = DELETE_FRACTION,
-          fsck: bool = True) -> GuardResult:
+          fsck: bool = True, acknowledged: Sequence[Acknowledged] = ACKNOWLEDGED) -> GuardResult:
     """Every finding that refuses a push of `target` from `repo` when the remote
     head is `rh` (read by `remote_head`). Empty findings = the push may run."""
     lh_r = _git(repo, "rev-parse", "--verify", "-q", target.ref + "^{commit}")
@@ -345,7 +472,8 @@ def guard(repo: str, target: Target, rh: Optional[str], *, allowed: Sequence[Tar
     res.outgoing = len([x for x in _git(repo, "rev-list", *rng).stdout.split() if x])
     if lh == rh:
         return res
-    f.extend(_range_findings(repo, rng, lh, rh if rh_known else None, delete_fraction, extra_identities))
+    f.extend(_range_findings(repo, rng, lh, rh if rh_known else None, delete_fraction, extra_identities,
+                             acknowledged, res.acknowledged))
     # G5(d)
     cfg = _git(repo, "config", "--local", "--list").stdout
     if re.search(r"(?m)^core\.worktree=", cfg):

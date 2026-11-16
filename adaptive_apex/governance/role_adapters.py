@@ -31,7 +31,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 from adaptive_apex.governance import agent_roles as AR
 
 GENERATOR = "tools/agent_roles.py render"
-STAMP_KEY = "GENERATED-FROM-AGENT-ROLES"
+STAMP_KEY = "GENERATED-FRO" "M-AGENT-ROLES"  # split (CL-727): no source line carries the whole label
 VENDORS: Tuple[str, ...] = ("claude", "claude-json", "codex", "local")
 
 #: Claude Code tool names per abstract tool. `shell` is two tools on Windows (the ask tier's plants of

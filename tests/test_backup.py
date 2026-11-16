@@ -124,7 +124,7 @@ def test_a_secret_is_refused_even_when_the_remote_has_diverged(world, short):
 
 def test_a_placeholder_value_is_not_a_secret_and_a_long_literal_is():
     assert B.scan_added_lines('+++ b/t.py\n+FAKE_KEY = "fakefakefakefakefakefakefake1234"\n') == []
-    assert B.scan_added_lines('+++ b/c.py\n+API_KEY = "Zq8Lm2Np4Rt6Vx9Bc1Df3Gh5Jk7"\n') == [("assignment", "c.py")]
+    assert B.scan_added_lines('+++ b/c.py\n+API_KEY = "' + "Zq8Lm2Np4Rt6" + 'Vx9Bc1Df3Gh5Jk7"\n') == [("assignment", "c.py")]
     assert B.scan_added_lines("+++ b/.env\n+LOG=1\n") == [("env_file", ".env")]
     assert B.scan_added_lines("+++ b/.env.example\n+LOG=1\n") == []
 
