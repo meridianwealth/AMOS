@@ -102808,3 +102808,21 @@ LEFTOVERS:
 *Dated note, 2026-11-16 (session A6), under addendum 1242:* its two LEFTOVERS lines are struck in place and re-tagged `LIMIT — ...`, because the form `LIMIT:` reads as untagged to the close's LEFTOVERS reader (`handoff_check` `_TRAILING_TAG`; its pre-check failed L). The words are unchanged. Tests: none run, a ledger correction only.
 
 *Dated note, 2026-11-16 (session amos-assistant) - CL-565 RULED.* CL-565 RULED by Hussain, *"1"*: a section 46.3 repair of mc_cl404's clause H1, which reads "no cited receipt missing after the next sync" instead of at the instant after a rewind. From A7's station-3 research under F118 (research/R-F118-station3-2026-11-16.md, 5c8dcf5b): H1 is RED on every run while the receipt chain works as ruled (R-CL404-2, addendum 927), because git rewinds the chain on a world's last step and H1 reads it before the next append heals it. Break-test as presented: the committed records give the H arm 24/300 and 28/300 dangling at the end, 0 after the next sync, 0 lost for good; R stays 174, T 299, U 300, so the arms still separate; both H1 plants (no-anchor, auto-accept) still fire 20 of 20 under the new reading; option (2), an accepted-RED entry, would also accept a real H1 regression because the list accepts by clause; cost of (1), a reader between a rewind and the next append, at most about one tester cycle (3600 s default), sees a cited receipt missing, recorded descriptively. Addendum 927 reserved exactly this repair. Explained in plain terms. Built by A7 under F118 as its own section 46.3 act, never in the same act as another build (R3).
+
+## Addendum 1243 — F11 own red FIXED: `scripts/mc_cl04_regime_sizing.py` runs its held-book replay under `t0_parity.hermetic_aux`, so the CL-699 census no longer names it (session A5, worktree wt-A5, 2026-11-16)
+
+**The red.** Found by A2 and relayed by amos-assistant on 2026-11-16. `tests/test_cl699_hermetic_aux.py::test_every_forward_reaching_gate_pins_the_aux_root_or_is_declared_price_only` failed on c0e96c9a, saying: "these gates reach the forward leg without t0_parity.hermetic_aux and are not declared price-only: ['mc_cl04_regime_sizing']". It was 1 failed, 7 passed. The gate is F11's own (research/R-CL04-regime-sizing-multipliers.md).
+
+**The gap (R3).** `held_book()` replays every held strategy through `position_path` or `M._rule_signals`, and both read `t0_parity.AUX_ROOT`. Without the seam, an aux-fed family in the held book would read the aux store of whichever tree the gate sits in. The verdict would then measure that store, not the code (the CL-700 failure, research/R-F22-cl698-cl700.md A2).
+
+**The build (428ed792).** `held_book()` now wraps the replay, renamed `_held_book()`, in `t0_parity.hermetic_aux()`.
+- The gate is NOT declared price-only, because its book is read from the live registry.
+- A price-only declaration would hold only while the registry stays price-only. The seam holds for any book. That is what the mechanism does that the check does not require.
+
+**Measured on this tree (live registry and metrics store).** The pinned and unpinned books are identical today: 13 held, 0 skipped, and no aux-fed family among them. The gate's figures do not move.
+
+**Tests.** The node was RED on c0e96c9a and is GREEN on 428ed792, 8/8 in the file. The focused set has 121 collected and 121 passed: the census and hermetic gate tests test_cl255_census_reach, test_cl303_census_keys, test_cl390_census_key, test_cl699_hermetic_aux, test_commit_guard and test_f66b_scratch_and_sites. `tools/suite_time.py focused` maps the script to 0 direct test files, so the census tests were chosen by hand.
+
+RULINGS: none asked. This is the seam's own declared use, and a price-only declaration was considered and rejected for the reason given above.
+
+FILES. `scripts/mc_cl04_regime_sizing.py` (428ed792); `MILESTONE_LEDGER.md` (this addendum).
