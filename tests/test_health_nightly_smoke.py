@@ -17,7 +17,7 @@ from the mechanical checkers. The live estate is never touched; the copy is
 removed.
 
 Cost: one estate copy (~5 s) and one nightly (~50 s measured 2026-10-03). Deliberate;
-the subprocess carries its own 14-minute timeout.
+the subprocess carries its own ~~14-minute~~ timeout, NIGHTLY_BUDGET_S (CL-597).
 """
 
 from __future__ import annotations
@@ -36,6 +36,13 @@ from adaptive_apex.health import benchmark as bm
 REPO = Path(__file__).resolve().parents[1]
 NIGHTLY = REPO / "scripts" / "run_health_checker.py"
 
+
+
+#: The nightly's budget inside this test (F118 / CL-597, session A7, 2026-11-16). Derived from data
+#: by addendum 984's rule, 3x a solo run: this test measured 368 s solo on 2026-11-16 (other
+#: sessions' work running), so 1,105 s. ~~840 s~~ was under the 914-915 s the nightly took under
+#: promotion load (CL-399's run, e57bf3be, base and built alike), so it timed out on unchanged code.
+NIGHTLY_BUDGET_S = 1105
 
 def _remove(path: str) -> None:
     def retry(func, target, _exc):
@@ -62,7 +69,7 @@ def test_the_real_nightly_runs_clean_in_an_estate_copy():
                                PYTHONDONTWRITEBYTECODE="1")
         r = subprocess.run([sys.executable, str(NIGHTLY), "--run-on", run_on, "--seed", "7"],
                            cwd=work, env=env, capture_output=True, text=True,
-                           encoding="utf-8", errors="replace", timeout=840)
+                           encoding="utf-8", errors="replace", timeout=NIGHTLY_BUDGET_S)
         assert r.returncode == 0, f"the nightly did not run cleanly:\n{r.stderr[-1500:]}"
         ledger = os.path.join(work, "data", "health", "harness_ledger.jsonl")
         tonight = [json.loads(l) for l in open(ledger, encoding="utf-8") if l.strip()]
