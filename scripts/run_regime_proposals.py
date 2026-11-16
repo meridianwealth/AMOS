@@ -21,8 +21,10 @@ session A4: that loader opens `artifacts/crypto_group_a_prices_raw.csv`, which
 ends 2026-08-25 and which nothing rewrites, so no proposal could ever be
 scored.)* THE SERIES COME THROUGH THE RULED DATA LAYER (addendum 132):
 `regime_proposals.load_series`, `market_data.get_bars` at `1d` with R-TB-4's
-trusted prefix, the creation loop's own pair. `regime_loop.seed_history`
-still seeds from the frozen file; that is its own row, not this one.
+trusted prefix, the creation loop's own pair. ~~`regime_loop.seed_history`
+still seeds from the frozen file; that is its own row, not this one.~~
+*(Struck the same day, CL-739: `regime_loop.seed_history` now reads through
+the same `load_series`, so the loop and the sweep stand on one series again.)*
 
 ONE SWEEP PER RUN DAY. A run day already carrying a campaign row is not swept
 again (`regime_proposals.sweep_once`); the creation loop calls the same entry.

@@ -247,18 +247,12 @@ def chi2_1_critical(alpha: float = COVERAGE_ALPHA) -> float:
 # ------------------------------------------------------------- the record
 
 def _jsonl(path) -> List[dict]:
-    p = Path(path)
-    if not p.exists():
-        return []
-    out = []
-    for line in p.read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        try:
-            out.append(json.loads(line))
-        except json.JSONDecodeError:
-            continue
-    return out
+    """The record's rows. F32 / CL-739: through `governance.jsonl_rows`, the
+    estate's guarded reader (CL-544), because the live regime loop now imports
+    this module and a hard stop's NUL tail must not stop it. `strict=False`
+    keeps the old rule: a line that is not JSON is skipped, and now named."""
+    from adaptive_apex.governance import jsonl_rows as _JR
+    return _JR.rows(Path(path), strict=False)
 
 
 def _append(path, row: Mapping) -> None:
@@ -947,7 +941,8 @@ def vendor_symbol(instrument: str) -> str:
 
 
 def load_series(instruments: Sequence[str], *, fetched_on: str,
-                get_bars=None, trusted_reading=None) -> dict:
+                get_bars=None, trusted_reading=None,
+                refresh: bool = False) -> dict:
     """The sweep's series, through the ruled data layer, trusted prefix only.
 
     Returns `{"series": {instrument: [{"ts", "close"}, ...]}, "missing":
@@ -956,6 +951,9 @@ def load_series(instruments: Sequence[str], *, fetched_on: str,
     `get_bars` and `trusted_reading` are injectable so the tests and the
     gate run offline; the defaults are `market_data.get_bars` and
     `trusted_series.trusted_reading`, the creation loop's own pair.
+    `refresh` is passed to the data layer only when True (CL-739: the live
+    regime loop asks for its dollar leg once a UTC day when it is stale);
+    the sweep never sets it.
     """
     if get_bars is None:
         from adaptive_apex.data_vendors.market_data import get_bars
@@ -966,7 +964,8 @@ def load_series(instruments: Sequence[str], *, fetched_on: str,
         sym = vendor_symbol(inst)
         try:
             raw = get_bars({"symbol": sym, "source": "eodhd"},
-                           interval=SERIES_INTERVAL, fetched_on=fetched_on)
+                           interval=SERIES_INTERVAL, fetched_on=fetched_on,
+                           **({"refresh": True} if refresh else {}))
         except Exception as exc:                            # noqa: BLE001
             missing.append(inst)
             readings[inst] = {"symbol": sym, "state": "READ_FAILED",

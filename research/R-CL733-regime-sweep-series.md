@@ -171,3 +171,23 @@ is a forming bar the frozen file should never have held).
 * **CL-740** (logged through the door into F53, K09, held by amos-assistant): the S1-7 reader (`health/milestone_score.py`) still counts `n_scored` on the
   no-change head; Rule A's reader is its own build (ledger 03c8f3b0).
 * **LIMIT, the scheduling wire:** `scripts/loop_background.py::main` is held by A3 (F176) at 2026-11-16 ~21:00Z; the one guarded call to `regime_proposals.sweep_once` lands in a later commit of this cluster, and the close waits for it.
+
+## Dated addition, 2026-11-16 (same session): CL-739 built in this cluster
+
+CL-739 (logged above as a leftover) is in F32 and A4's hand, so it is built here.
+**Gap:** `scripts/regime_loop.py` `seed_history` and its per-poll dollar leg read
+`run_specifications.load_prices()`; a restart labelled over an 80+ day hole and the
+deflated twins were refused for a dollar series frozen at 2026-08-21. **Built:**
+`read_daily` / `deflator_series` route both through `regime_proposals.load_series`
+(the CL-733 reader), so the loop and the sweep stand on one series; the dollar leg
+(`UUP.US`) is re-read once per UTC day and refetched only when its newest bar is
+older than yesterday (orchestration, not a decision input); a failed read never
+discards a good leg. **Measured on the live cache:** a restart now seeds all ten
+pairs to 2026-11-15 (gap 1 day, was about 83). `UUP.US` is not in `data/cache/`
+yet, so the loop's first read fetches it once from EODHD. Plant
+`tests/test_cl739_regime_loop_seed.py::test_plant_the_seed_no_longer_opens_the_retired_price_files`
+is RED on HEAD (two `load_prices()` calls), its twin GREEN. No figure, threshold
+or policy moved here (the 5-day deflator age is CL-558's, unchanged), so no
+simulation leg is owed for this row; the cluster's is `scripts/mc_cl733_regime_scorable.py`.
+The code reaches the running loop only through a release (CL-244); nothing here
+restarts it.

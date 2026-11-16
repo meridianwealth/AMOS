@@ -117,6 +117,42 @@ DEFLATOR = "UUP"
 #: Before this, `artifacts/asset_class_proxies.csv`, which nothing produces, froze UUP at 2026-08-21, so
 #: every tick was divided by one constant and half the call record was a scaled copy read as deflated.
 DEFLATOR_MAX_AGE_DAYS = 5
+#: F32 / CL-739: the dollar leg's vendor code at the ruled data layer (addendum 132).
+DEFLATOR_SYMBOL = "UUP.US"
+
+
+def read_daily(instruments, fetched_on: str, *, loader=None, refresh: bool = False) -> dict:
+    """F32 / CL-739: the loop's EOD series through the ruled data layer.
+
+    ~~The seed read `run_specifications.load_prices()`~~ - artifacts price
+    files written once (crypto to 2026-08-25, UUP to 2026-08-21) that addendum
+    132 retired and nothing rewrites, so every restart stitched an 80+ day hole.
+    This is `regime_proposals.load_series`, the SAME reader the regime-proposal
+    sweep uses (CL-733): `market_data.get_bars` at 1d with R-TB-4's trusted
+    prefix, so the loop's labels and the sweep's scoring stand on one series.
+    `loader` is injectable for the tests.
+    """
+    if loader is None:
+        from adaptive_apex.research.regime_proposals import load_series as loader
+    return loader(list(instruments), fetched_on=fetched_on, refresh=refresh)
+
+
+def deflator_series(fetched_on: str, *, loader=None, refresh: bool = False) -> dict:
+    """The dollar leg as {iso_date: close}; {} when it cannot be read (the twins
+    are then refused by `deflator_reading`, CL-558, never computed on a guess)."""
+    got = read_daily([DEFLATOR_SYMBOL], fetched_on, loader=loader, refresh=refresh)
+    return {r["ts"]: r["close"] for r in got["series"].get(DEFLATOR_SYMBOL, [])}
+
+
+def deflator_due(usd: dict, today: str) -> bool:
+    """Ask the vendor for a fresher dollar leg? Only when its newest bar is older than
+    yesterday. ORCHESTRATION (when to fetch), never a decision input; the caller asks
+    at most once per UTC day."""
+    if not usd:
+        return True
+    from datetime import timedelta
+    yday = (datetime.fromisoformat(str(today)[:10]) - timedelta(days=1)).date().isoformat()
+    return max(usd) < yday
 
 
 def deflator_reading(usd: dict, today: str) -> tuple:
@@ -154,7 +190,7 @@ def seed_gap_days(seed_last_bar: str, as_of: date) -> int:
     return (as_of - date.fromisoformat(seed_last_bar)).days
 
 
-def seed_history():
+def seed_history(fetched_on: str, *, loader=None):
     """Prime each instrument, RAW and DOLLAR-DEFLATED.
 
     **A USD-QUOTED PRICE IS A RATE BETWEEN TWO ASSETS.** `BTC-USD` moves when
@@ -174,9 +210,10 @@ def seed_history():
     away. UUP is also a FUND tracking a dollar basket, not the dollar itself:
     it carries an expense ratio and its own tracking error.
     """
-    import scripts.run_specifications as R
-    prices = R.load_prices()
-    usd = prices.get(DEFLATOR) or {}
+    got = read_daily(list(PAIRS.values()) + [DEFLATOR_SYMBOL], fetched_on, loader=loader)
+    prices = {s: {r["ts"]: r["close"] for r in rows}
+              for s, rows in got["series"].items()}
+    usd = prices.get(DEFLATOR_SYMBOL) or {}
     usd_days = sorted(usd)
 
     def dollar_at(d):
@@ -216,7 +253,9 @@ def poll():
 
 
 def main() -> int:
-    hist = seed_history()
+    # CL-739: the seed's fetch date is read once, here at the edge.
+    _seed_on = datetime.now(timezone.utc).date().isoformat()
+    hist = seed_history(_seed_on)
     if not hist:
         print("no seed history; nothing to label")
         return 1
@@ -236,6 +275,8 @@ def main() -> int:
               f"seed_gap_days", flush=True)
 
     pending: dict = {}          # sym -> (utc_date, [ticks])
+    # CL-739: the dollar leg, read through the data layer once per UTC day.
+    _usd, _usd_read_on = deflator_series(_seed_on), _seed_on
     refused_deflator_bar, refused_said = None, False
     last_state: dict = {}
     polls = 0
@@ -257,8 +298,11 @@ def main() -> int:
         # Deflated twins get the same live tick, divided by the last dollar
         # close. The dollar leg is EOD-only, so intraday it is by definition
         # stale — stated, not hidden.
-        import scripts.run_specifications as _R
-        _usd = _R.load_prices().get(DEFLATOR) or {}
+        if today != _usd_read_on:
+            _usd_read_on = today
+            _fresh_usd = deflator_series(today, refresh=deflator_due(_usd, today))
+            if _fresh_usd:          # a failed read never discards a good leg
+                _usd = _fresh_usd
         _last_bar, _age, _fresh = deflator_reading(_usd, today)
         if _fresh:
             _last_usd = _usd[_last_bar]
