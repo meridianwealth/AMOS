@@ -103291,3 +103291,38 @@ RULINGS: none asked; one instruction carried out as given. The id-reuse finding 
 FILES. `governance/question_register/` (84 files in ab2fe349, listed above), `MILESTONE_LEDGER.md` (this addendum).
 
 *Dated note, 2026-11-16 (session amos-assistant) - S1-6's monthly running cost STATED by Hussain.* For S1-6's ratified section 42 instrument (continuation economics, dated note "S1-6's section 42 instrument ... RATIFIED", 3aba9aa8), the cost side's monthly figure was asked of him, and he answered: *"monthly cost we only pay for eodhd which is 100 GBP a month"*. Recorded: the full monthly running cost is GBP 100, the EODHD data subscription, primary source his statement of 2026-11-16; no other subscription, IBKR market-data add-on or account fee, and no hosting cost is paid (the estate runs on his own machine, counted at 0 as he states it); his hours stay at rate 0 as ruled. Per-trade broker fees are not part of this figure: they are already charged trade by trade through adaptive_apex/execution/cost_registry.py. The figure is his to restate when a subscription changes, and S1-6's reader takes it as a dated input, never a constant. Told with it: at the GBP 25 pilot S1-6 reads NOT_MET (the improvement in pounds is tiny against GBP 100 a month); break-even needs a monthly improvement over the better comparator above GBP 100 on the deployed capital, which sets the capital the system must earn on before it pays for itself.
+
+## Addendum 1255 — F118-RELEASE-GATE-CLEARING, part 7: CL-551, CL-562, CL-596 and CL-597 FIXED; CL-612 narrowed to one scope question; CL-631's writer located; CL-587 reproduced (session A7, worktree wt-A7)
+
+**Follows addendum 1250** (part 6). Each row is eng, with no ruling. Each act landed as its own commit.
+
+**Built.**
+- **CL-596** (bd26702e): `tests/test_import_closure.py` subtracts what a bare child of its own environment loads before any loop is imported. That set is measured each run, never a hand list. In the sealed lane, the lane's sitecustomize loads the store guard, the write fence and the pool witness in every child, and `sealed_suite.guard_source` states that limit itself. Outside the lane the bare child loads nothing first-party, so nothing is excused there. Plant: a sitecustomize loading the write fence by path turns HEAD's test RED on every loop, and the repaired test passes. 8 collected before and after, 8 passed. Note `research/R-CL596-import-closure-lane-baseline.md`.
+- **CL-597** (990db074): the nightly smoke test runs its subprocess under `NIGHTLY_BUDGET_S` = 1105 s. Derived from data by addendum 984's rule: 3x its 368 s solo run, measured today. The old 840 s was under the 914-915 s the nightly took under promotion load.
+- **CL-551** (cc1d7a1f): `scripts/mc_loop_stage_noop.py` is GREEN again, a no-op on 246 calls and 36 ledgers, I5 HOLDS, and 6 of 6 plants caught. The row named one leak, and four were found, each a newer loop change the harness had not followed:
+  - the sweep-start producers (pinned as recorded calls);
+  - a new module path constant (now every upper-case module Path under REPO is re-pointed into the world);
+  - `pit_replay`'s temp folders (`tempfile` now points inside the world, with a seeded name sequence);
+  - the world root and function addresses in logged calls (root-only normalisation; callables named by qualified name).
+  The reorder plant is re-anchored on the moved loop. Note `research/R-CL551-612-noop-world-isolation.md`.
+- **CL-562**, runtime half (6de01f41): `mc_f100_vault_readers` ran to the end, GREEN (7 of 7, 3 of 3 plants), in 2409.8 s with other work beside it. Its budget is 7230 s by addendum 984's rule. The budget test's pinned count goes from 21 to 22, by its own dated trail.
+
+**Carried set.** `config/promotion_carried.json` drops test_import_closure, test_health_nightly_smoke, mc_loop_stage_noop and mc_f100_vault_readers: 38 entries become 34.
+
+**CL-612, narrowed, not fixed.** With the shared harness fixed, `mc_f06_trial_slots`' E twin strips F06's two keys on both sides, as its pool branch already does, and its unintended differences are none. One check stays RED, `judged_consistent`: the loop now also writes a hold-route judged row (`HOLD-FLAT3-USD.CC-1d`, effective_trials 14) carrying neither `cluster_id` nor `clustering_method`, and `adaptive_apex/research/hold_route.py` never mentions clustering. R4 clause (a): whether F06's every-judged-row rule covers hold judgements is a disagreement between two owners. It goes to amos-assistant as a question.
+
+**CL-631, researched (67f0b7ee).** The `_ohlcv` writer is `aux_feeds.produce_own_volume`, at each creation sweep start since 2c2c6f8e (2026-10-19). AMD_US_ohlcv.csv was rewritten at 01:12Z today, a minute after `sweep_start`. So the CL-259 premise that nothing refreshes `_ohlcv` files no longer holds; that is information for its owner. J8 passes in the live tree today, and the failing bytes are gone, so its cause is not located (R4 clause (b)). Note `research/R-CL631-ohlcv-writer-located.md`.
+
+**CL-587, reproduced, not built.** A sealed live lane at bd26702e ran the four tests: 185 collected, 181 passed, 4 failed, with the row's four messages. test_a now also names `/build-method` and two command lines as missing paths, beside `legend/` and the vault path.
+
+**Suite (focused).** CL-596: 8/8. CL-597: 1/1 (the measurement). CL-551 and CL-612: 36/36. CL-562: 8/8. Promotion tests: 137/137.
+
+LEFTOVERS: CL-612's hold-route judged rows carry no F06 keys (scope question to F06's owner) — `CL-612`
+LEFTOVERS: CL-587's four live-lane tests, reproduced in a sealed live lane — `CL-587`
+LEFTOVERS: CL-631's J8 cause not located (the bytes are gone) — `CL-631`
+LEFTOVERS: CL-550 and CL-627, git exit 128 in gate scratch repositories (the Defender-exclusion experiment needs an admin act) — `CL-550`
+LEFTOVERS: CL-627, the same act as CL-550 — `CL-627`
+LEFTOVERS: CL-469's J5 load question, held by amos-assistant since addendum 1080 — `RULING CL-469`
+
+RULINGS: none owed. Each row's cell reads eng, no.
+FILES: tests/test_import_closure.py; tests/test_health_nightly_smoke.py; scripts/mc_loop_stage_noop.py; scripts/mc_f06_trial_slots.py; adaptive_apex/governance/release_gates.py; tests/test_release_gate_budgets.py; config/promotion_carried.json; research/R-CL596-import-closure-lane-baseline.md; research/R-CL551-612-noop-world-isolation.md; research/R-CL631-ohlcv-writer-located.md; MILESTONE_LEDGER.md (this addendum).
