@@ -102530,3 +102530,47 @@ RULINGS: none owed. CL-724 carries out CL-719 option (A) (ledger 37c72257), a se
 FILES. `scripts/counterfactual_cost_rejudge.py` (`_seed_class_dials`, `_worker_dials`, `DIAL_UNSEEDED`, `_init_worker`, `_one_cell`, `_rejudge_in`), `adaptive_apex/research/loop_sandbox.py` (the dials section), `scripts/mc_cl135_dial_seed.py` (deleted), `tests/test_cl135_dial_seed.py` (deleted), `tests/test_cl724_rejudge_dial_retired.py` (new), `tests/test_counterfactual_fence.py` (`worker`), `tests/test_cl699_hermetic_aux.py` (`PRICE_ONLY`), `research/R-CL724-retire-rejudge-dial-seed.md` (new), all f9f3313c; `MILESTONE_LEDGER.md` (this addendum).
 
 *Dated note, 2026-11-16 (session amos-assistant) - S1-1's third comparator (the current process) DROPPED by Hussain.* Asked whether he keeps a record of his own trading decisions, explained as the trades he makes by hand outside the system, which S1-1's draft would compare the paper book against if a log existed, Hussain answered: "no drop it". S1-1 (ratified in the note above, 334496a8) is therefore measured against two comparators only: no-action (cash) and equal-weight buy-and-hold of the same instruments; the threshold reads the lower 95% bound of net excess return over the better of the two.
+
+## Addendum 1238 — F34 / CL-723 FIXED: HC.store_liveness reads a record of stores retired on purpose, in force only once the stopping code is live (session A5, worktree wt-A5, 2026-11-16)
+
+**The gap (R3).** `HC.store_liveness` judged every unwired store against the cadence it learned while the store was written. It had no way to be told that a commit had stopped a writer on purpose. Such a store was named stalled every night, with nothing on the record to say the stop was meant. The row named the two stores CL-719 stopped (`bg_regime_lag_live.json` and `bg_regime_dials.json`). The route found a third instance, already alarming: the in-tree `data/health/append_only_snapshots.json` has been a one-time migration seed since F58 / CL-167 (5e303035) moved the append-only baseline out of the tree. Every `HC.store_liveness` receipt from 2026-10-14 to 2026-11-12 named it stalled (`data/health/harness_ledger.jsonl`, live, read-only; evidence@3bf6c6c9846f:data/health/harness_ledger.jsonl). The question is in shadow, so it was never raised.
+
+**Built (6f7d0575).**
+- `store_liveness.RETIRED` is a git-tracked record. Each row names a store, the commit that stopped its writer, and the basis for doing so.
+- `in_force_from` returns the day of the first ADOPTED release whose commit carries the retiring one. Git is asked of `live_root()`, and any failure reads as pending.
+- Pending: the store is judged as before, so a real stall between the commit and its adoption is still seen.
+- In force: the store is not judged and not learned from. It is counted in `inputs_note`.
+- A retired store written on a LATER day than its retirement took force is named AMBER. The record and the disk then disagree (R4 clause (a)).
+- What it does that the check does not require: it names each retirement's basis, takes effect only when the code does, contradicts itself when the writer has not stopped, and keeps retired stores in the count.
+
+**Not reused: `governance/live_stores.retire`.** That register means a store is GONE on purpose, and `note_seen` runs `d["retired"].pop(rel, None)` for every D/E store on disk each night. A store kept on disk would be un-retired the same night. Extending it would have changed what `lost` means.
+
+**Measured (derived from data: the live tree, read-only, this tree's code; the `alive_*` state hashes were identical before and after).**
+- 5e303035 is in force from 2026-10-19.
+- 9e5049c7 is pending: the current release, r20261111-b88fad4, does not carry it.
+- Stores late: 40 before, 39 after. The one removed is `append_only_snapshots.json`.
+- `bg_regime_lag_live.json` has 39 rewrites and a learned limit of 2.13 d. It would have been named about two days after the adoption.
+- The other 39 late stores include `alive_baselines.json` itself, 3.5 d old: the nightly has not completed since 2026-11-12. That is CL-726, already logged and routed, and not re-logged here.
+
+**Plants.** `tests/test_cl723_store_retirement.py`, 10 tests.
+- On HEAD 051f5e7e's module: 9 failed and 1 passed, the twin `test_the_same_store_not_retired_is_still_named_stalled`.
+- On the fix: 10 passed.
+- The RED plant is `test_a_retired_store_in_force_is_not_named_stalled_and_is_counted`.
+
+**Note:** `research/R-CL723-store-retirement.md`. It holds the route, the differential (G1 a retirement record; G2 delete the store; G3 let the baseline relearn), the graded sources with one arguing the other way (the Joint Commission's Sentinel Event Alert 50, on silenced alarms), the reconciliation, the break test and the limits.
+- A sync onto 334496a8 brought A2's CL-724 (f9f3313c), which retired the re-judge's dial seed. The `bg_regime_dials.json` row's reason was corrected to match, and a dated note in the research note records it.
+
+**Register.** CL-723 Status cell FIXED (vault 4ba959d).
+
+**THE TEST FILES EDITED.** `tests/test_cl723_store_retirement.py`, new: 0 collected before, 10 after, 10 passed.
+
+SUITE. Focused, on the synced head 334496a8 plus the build: 78 collected, 78 passed. Also run: `tests/test_f98_store_writes.py`, `test_cl351_cache_pair_journal.py`, `test_health_loop_stages.py`, `test_f117_stage_census.py` and `test_cl123_regime_loop_lifecycle.py`: 120 collected, 119 passed, 1 failed. The failure is `test_no_standing_loop_rewrites_a_store_in_place` on `governance/scratch.py:99 make_root`. It fails identically on HEAD's module, so it is PEER, the reach already recorded in addendum 1234. The full gate is the close's.
+
+LEFTOVERS:
+- The fold of CL-723 waits: the claim on `id_registry.py` and `tests/test_one_register.py` is held by A4 / F173-CUTOVER-MEASUREMENT. It follows as a note under this addendum — `CL-723`
+- `bg_regime_lag_live.json` and `bg_regime_dials.json` are pending until a release carrying 9e5049c7 is adopted (Hussain's adopt). Until then they are judged, as they should be — `LIMIT — a retirement is in force only from its adoption`
+- A future build that stops a writer must add its `RETIRED` row. Nothing forces it, and the AMBER is the prompt — `LIMIT — the record is kept by hand`
+
+RULINGS: none owed. The row is class `eng`, and a health-checker upgrade needs no ruling (Hussain, 2026-10-05).
+
+FILES. `adaptive_apex/health/store_liveness.py`, `tests/test_cl723_store_retirement.py` and `research/R-CL723-store-retirement.md` (6f7d0575); vault `05-build/open-items.md` (4ba959d); `MILESTONE_LEDGER.md` (this addendum).
