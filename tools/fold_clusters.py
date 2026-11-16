@@ -2081,6 +2081,15 @@ CLUSTERS = (
         tier=2,
         note="R-L02-3 sent back by Hussain (ledger 4635c462) for extensive research and ONE proposed strategy, his mean-across-backtests hypothesis tested fairly; four-step method (note under 1221). Research by A7. DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: its mechanism is which data the creation judge validates on (CL-721 wires the replay there, record-only); this fault is downstream, which figure the FORWARD judge expects, and its fix is in forward_judge; F02-GATES-THAT-CANNOT-FAIL: its mechanism is a gate that cannot come out the other way; the forward stop-out can fail, it is fed an expectation from the wrong engine; F118-RELEASE-GATE-CLEARING: its mechanism is the release gate's clearing of failing gates before adoption; this is the expectation T1 judges a strategy against, not a release act.",
     ),
+    Cluster(
+        key="F190-ASK-BUDGET-NOT-A-CEILING",
+        mechanism="the ask tier's per-run budget is enforced by the CLI after the crossing turn, and the plant guarding it counts any cost at or above the cap as a cut",
+        rows=("728",),
+        founded_on=("728",),
+        files=("adaptive_apex/alerts/ask_plants.py", "adaptive_apex/alerts/ask.py"),
+        tier=3,
+        note="found in F149 role 5 research; no figure changes without a ruling (RUN_BUDGET_USD is a priori) DECLINED PROPOSALS at intake — F118-RELEASE-GATE-CLEARING: release gate clearing; shares ask.py only by file; F145-ALERT-TESTS-LIVE-PLANTS: tests triggering live plants; this is what a plant passes; F58-TRACKED-LIVE-STORES: git rewinding live stores; this is a gate criterion.",
+    ),
 )
 
 

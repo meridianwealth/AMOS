@@ -1937,6 +1937,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-726": "K07",
     # backup G4 refusal recorded daily, raised RED, owned and read by nobody
     "CL-727": "K07",
+    # ask budget plant passes any run whose cost reaches the cap, so an
+    # overshoot can never read GREEN
+    "CL-728": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
