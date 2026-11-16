@@ -1,0 +1,306 @@
+# R-CL697 — the sample-size door's readings, batch control, and the basket size (F176 / CL-697)
+
+Session A3, worktree wt-A3, 2026-11-16. RESEARCH ONLY to station 3: the row is
+ruling-blocked (its own cell: *"a new creation object ... changes what a
+strategy is, so its scope and its trial counting are Hussain's"*). The ask this
+answers is ledger note 96784e20 (Hussain, "yes"): *"break-test the door's
+readings (holdout only; walk-forward plus holdout with refit; batch control as
+BH and as deflated Sharpe) ... then a pre-registered simulation on planted
+worlds (edges plus null) measuring false-pass rate, true-pass rate and batch
+FDR; CL-697's basket size is set from its result, the rho values his. Returns
+as one ask; nothing changes in the judge meanwhile."* Nothing was built in the
+judge. The simulation is `scripts/mc_cl697_sample_size_basket.py`, and its
+artifact is `artifacts/mc_cl697_sample_size_basket.json` (fixed seed 20261116).
+
+## 1. Route (R4)
+
+The claim is CL-697's own, in `05-build/open-items.md` (vault):
+*"Creation spawns every timing rule on ONE instrument, so a daily rule has about
+2,250 bars and fails the sample-sufficiency door"*.
+
+- **Step 1, our cached data.** live-review's analytic (answers
+  `r20261111-b88fad4`, LF05.07 correction) measured the inputs: holdout median
+  2,016 daily bars (`bg_failures.jsonl`, 157 daily rows), 8,064 dated rows,
+  walk-forward 5,040 OOS bars (`walk_forward.plan`), and 613 cells judged in 7
+  days (`funnel_history.jsonl`).
+- **Step 2, the door's own docstring.** `robustness_gate.py`, around line 452,
+  reads `passed=observations >= min_track_record` with
+  `observations=len(held)`. `sufficiency_attribution.py` says *"MinTRL is
+  reached by years or by breadth, never by more bars of the same span"*.
+- **Step 4, the consumer.** The g1 verdict is decisive (since addendum 621, g2
+  gates nothing).
+
+Step 2 answered: the door is correct as written. The claim survives as a
+**design gap**, not a defect: there is one reading (holdout only) and no lane
+for breadth.
+
+## 2. Differential
+
+1. **G-a, the gap is the instrument count.** A basket lane alone fixes it.
+2. **G-b, the gap is the reading.** The door reads 2,016 of 7,056 honest
+   out-of-sample bars. Walk-forward with refit alone fixes it.
+3. **G-c, the gap is the missing batch control.** The door is uncontrolled
+   across ~613 weekly judgements, so its passes are mostly false.
+
+**What separates them:** the planted-world false-pass rate and batch FDR per
+reading, and the basket size needed under each. That is the simulation.
+**Result:** all three hold, and they interact.
+- G-c is the largest. Today's door has a batch FDR of 0.55 at pi 0.10.
+- G-b decides how much of G-a is needed.
+- G-a is set once G-b and G-c are chosen.
+
+## 3. Gap
+
+What is missing: a reading of the sample-size door that uses the honest
+out-of-sample span; a false-discovery control over each batch of judged cells;
+and a lane that runs one rule over a basket.
+
+What the system does today in their absence:
+- It judges each cell alone at a per-cell 5%, on the holdout only.
+- In planted worlds, about 41% of real Sharpe-0.5 edges pass on one instrument.
+- 55% (pi 0.10) to 87% (pi 0.02) of the passes in a batch are false.
+
+## 4. Classification
+
+STOP for the sitting. The work touches a §51 or ruled door (R-CL-15's MinTRL
+door), a new creation object (the basket), and a NEW NUMBER in a decision path
+(the basket size and the FDR level). Nothing is built. It returns as one ask.
+
+## 5. Pre-mortem — "the recommendation was adopted and failed in a month: why?"
+
+- **The basket was chosen after the fact.** The loop picked which B instruments
+  after seeing returns: an uncounted trial dimension (break-test 4).
+- **Per-member fixed costs.** With a flat per-order fee (IBKR, the cost
+  section), B members at 1/B notional each cost about B times the fixed fee.
+  The net Sharpe fell below the gross Sharpe the simulation measured
+  (break-test 5).
+- **Real rho was higher than 0.1-0.2.** Same-family timing rules on
+  co-moving names correlate more, and the basket size grows as 1/(1-B·rho·…).
+  At rho 0.3+ the answer is not in this table.
+- **Edges decay.** Every planted edge is constant. A walk-forward that pools
+  early folds credits an edge that has since gone.
+- **Refit was claimed but not done.** A per-fold refit that leaks the test fold
+  is the planted `--plant-leak-fold`: a null false pass of 0.16-0.18.
+
+## 6. Research, graded (A peer-reviewed and replicated · B practitioner, self-published, seller named · C anecdote · E pre-register)
+
+| Source | Grade | What it supports | Read this session? |
+|---|---|---|---|
+| Bailey & López de Prado (2012), *J. Risk*, "The Sharpe ratio efficient frontier": MinTRL, PSR | A | The door's statistic and the PSR p-value used for every reading | Quoted via `sufficiency_attribution.py` and `deflated_sharpe.py` (estate carries the quotes); not re-read |
+| Bailey & López de Prado (2014), *JPM*, "The deflated Sharpe ratio" | A | The DSR control arm: `expected_max_sharpe` | Via `deflated_sharpe.py`; not re-read |
+| Benjamini & Hochberg (1995), *JRSS-B* | A | BH step-up controls FDR at m0/m·q under independence | Procedure as `look_ledger.step_up` carries it; not re-read |
+| Benjamini & Yekutieli (2001), *Ann. Stat.* 29(4), Thm 1.2 and 1.3 | A | BH holds under PRDS. BHY (q/c(m)) holds under any dependence | Quoted in `look_ledger.py` (Thm 1.3) |
+| Harvey & Liu (2015), *JPM*, "Backtesting" | A (JPM, refereed) | The estate's route to BHY for strategy multiplicity | Quoted in `look_ledger.py` |
+| Merton (1980), *JFE*: precision of the mean depends on span, not frequency | A | Breadth or years, never more bars, which is why the basket is the lane | Quoted via `sufficiency_attribution.py` |
+| Grinold (1989), *JPM*, "The fundamental law of active management": breadth | A | The basket's Sharpe grows as sqrt(B/(1+(B-1)rho)) | **Cited, not quoted**: it shapes the lane's name, not a number (as `sufficiency_attribution` already says) |
+| **Argues the other way, 1:** López de Prado (2018), *Advances in Financial ML*, ch. 11-12: walk-forward is a single path, easily overfit; CPCV preferred | B (book; the author sells courses and fund management) | Against WFR as THE reading. WFR is one path, so its pass rate is one draw | Not re-read; `walk_forward.py`'s own docstring carries the CPCV point |
+| **Argues the other way, 2:** Harvey & Liu, "False (and missed) discoveries in financial economics" (2020, *J. Finance*): strict multiplicity control trades away too much power; weigh missed discoveries too | A | Against BHY or Bonferroni as the default: the missed edges are a cost | Not re-read. **Shapes the ask** (BH against BHY is a power-for-guarantee trade, and the trade is Hussain's) |
+
+Decide on A: BH/BHY's guarantees, and MinTRL/PSR. Let B shape: walk-forward is
+one path, so the pass rate is a point estimate. Lean on nothing C.
+
+## 7. Reconciliation (code · vault · research)
+
+- **Code** (what runs): the holdout-only door, per cell at 95%. The
+  walk-forward is planned (`walk_forward.plan`) and refits nothing (CL-721,
+  answers LF05.07). `look_ledger.step_up` exists and is used only for
+  screen-phase looks.
+- **Vault and ledger** (what was ruled):
+  - R-CL-15: MinTRL at 95% is gate 1's first door.
+  - The ruling under addendum 481: the look ledger takes **BHY**. PRDS is not
+    established, because rules on one instrument take opposite positions. BH is
+    a reading only.
+  - Today's note under 1231: the replay gate is record-only.
+  - CL-697's cell: the basket's scope and trial counting are Hussain's.
+- **Research** (what is known): BH controls FDR under PRDS, and BHY under any
+  dependence. MinTRL counts span; breadth multiplies the Sharpe.
+
+**Where they disagree, and why:**
+- **(i) No batch control.** The code applies no batch control to judged cells,
+  while the 481 ruling controls the screen's looks. That is an **unbuilt
+  intent**: the judged batch is a multiplicity family the ruling's reasoning
+  covers and its scope did not name.
+- **(ii) The analytic's framing.** It priced batch control as "Bonferroni, BH's
+  worst case". The simulation shows BH needs 2-4 instruments where Bonferroni
+  needs 4-7, so the analytic's framing overstated the basket. Its own numbers
+  are right (§9 D5). That is an **assumption since refined**, not overturned.
+- **(iii) DSR.** The DSR as a batch control (the ask named it) has zero power
+  here. Its trial-SR variance, taken from the batch, includes the true edges'
+  dispersion. So the more real edges a batch has, the higher the bar: at pi 0.10
+  WFR/DSR passes none at any B. That is a literature control **applied outside
+  its construction** (DSR deflates the selection of ONE winner from N trials; it
+  is not an FDR procedure).
+
+## 8. Own measurement
+
+Derived from data: the inputs are live-review's measured figures above, on the
+stores named there (`bg_failures.jsonl`, `funnel_history.jsonl`,
+`holdout.HOLDOUT_FRACTION`, `walk_forward.plan`).
+
+Null tail calibration, measured this session on 20,000 null cells per config:
+
+| Reading | P(p < 1e-3), rho 0.1 B=1 | P(p < 1e-3), rho 0.1 B=4 | P(p < 0.05) |
+|---|---|---|---|
+| H | 0.0007 | 0.00075 | 0.049-0.050 |
+| WFR | 0.0011 | 0.0008 | 0.050-0.051 |
+| WFN | 0.0039 | 0.0040 | 0.126-0.130 |
+
+The PSR p-values are calibrated deep into the tail for H and WFR, which BH needs.
+
+## 9. Simulation leg — `scripts/mc_cl697_sample_size_basket.py`
+
+**Pre-registration.** The worlds, readings, controls, measures and decision rule
+D1-D5 are in the script's docstring.
+
+The construction was corrected **twice before the result was read**, and the
+decision rule was not changed either time:
+- **Run 1 (smoke).** Batches drawn with replacement from a 300-cell null pool
+  duplicated extreme nulls and defeated BH (FDR up to 0.14). Batches are now
+  drawn without replacement.
+- **Run 2.** 200 overlapping draws of 600 from 1,500 nulls share one pool's
+  tail, and their naive se (~0.003) flagged 0.055-0.078 as breaches. The null
+  pool is now 6,000, and the se is taken on the disjoint batches the pool
+  supports.
+- **Run 3, then an arm added.** BHY was added after run 3, because break-test
+  item 6 found the 481 ruling. It reuses `look_ledger.step_up`, and BH's numbers
+  are byte-identical through it.
+
+Final script sha256 2a6ed9c3…cbf7 (dc236676…6860 before the artifact write was routed through `gate_report.write_record`; results byte-identical).
+
+**Model (all a priori, stated in the docstring):**
+- 8,064 daily bars: dev 6,048, holdout 2,016, and 5 refit folds of 1,008.
+- 8 variants at within-family correlation 0.73.
+- A t(5) common factor and t(4+B) idiosyncratic noise.
+- Batch m = 613; pi in {0.02, 0.10}.
+- 400 edge cells per config, 6,000 null cells per (rho, B), 200 batches.
+
+**R24.**
+- RED plants: `--plant-leak-fold` (null false pass 0.16-0.18) and
+  `--plant-bh-off` (FDR 0.55-0.87).
+- GREEN: fixed seed 20261116 and fresh seed 20261117.
+
+The final-script plant and fresh-seed runs are recorded in §11.
+
+**Results, fixed seed** (true pass at s = 0.5, B = 1, rho 0.1, pi 0.10; max FDR
+over all configs):
+
+| Reading / control | true pass | batch FDR | max FDR | D1/D2 |
+|---|---|---|---|---|
+| H / RAW (**today**) | 0.406 | **0.545** | 0.873 | FDR fails |
+| H / BH | 0.012 | 0.104 | 0.185 | admissible by se; no power |
+| H / BHY | 0.003 | 0.003 | 0.070 | admissible; no power |
+| WFR / RAW | 0.837 | 0.357 | 0.753 | FDR fails |
+| **WFR / BH** | **0.406** | 0.058 | 0.115 | admissible (D4 winner) |
+| **WFR / BHY** | 0.156 | 0.024 | **0.033** | admissible |
+| WFR / BONF | 0.137 | 0.027 | 0.091 | admissible |
+| WFR / DSR | 0.003 | 0 | 0 | admissible; no power |
+| WFN (no refit) | null false pass **0.121-0.137** | — | — | **D1 fails: inadmissible** |
+
+**D3, the basket** (the smallest B with true pass ≥ 0.80 at s 0.5 / 0.75 / 1.0;
+pi 0.02 and 0.10, fixed seed):
+
+| Pair | rho 0.1 | rho 0.2 |
+|---|---|---|
+| WFR / BH | 3 / 2 / 1 (pi .02), 2 / 1 / 1 (pi .10) | 4 / 1 / 1, 3 / 1 / 1 |
+| WFR / BHY | 4 / 2 / 1, 4 / 2 / 1 | 7 / 2 / 1, 4 / 2 / 1 |
+| WFR / BONF | 4 / 2 / 1, 4 / 2 / 1 | 7 / 2 / 1, 7 / 2 / 1 |
+| H / any control | none ≤ 10 at s 0.5 | none ≤ 10 at s 0.5 |
+
+On the fresh seed (pre-BHY run, same construction), the BH and BONF baskets
+agree within one member: WFR/BH is 3/3 at rho 0.1 and 4/3 at rho 0.2.
+
+**D5, the analytic, scored:** held.
+
+| Quantity | live-review predicted | Simulated |
+|---|---|---|
+| H/RAW power, s = 0.5, B = 1 | 0.41 | 0.406 |
+| WFR + holdout power, no batch control | 0.84 | 0.837 |
+| WFR + holdout power, Bonferroni | 0.13 | 0.137 |
+| Bonferroni basket, s = 0.5 | 4 at rho 0.1, 7 at rho 0.2 | 4 and 7, exact |
+
+**Scenario coverage against the research:** not covered here are edge decay or
+regime change (constant edges flatter every arm), CPCV's multiple paths (LdP),
+and cost. All three are named in the ask, not modelled.
+
+## 10. Break-test before adopting (the seven items)
+
+1. **Reused holdout.**
+   - WFR reads the same holdout as today, once per judgement. A re-judge of the
+     same cell re-reads it, so each re-judge must enter the batch family (m),
+     as `look_ledger` counts unscored looks. Not fixed here; it is a condition
+     of the ask.
+2. **Hindsight labels.** None: the truth is planted.
+3. **Small N per cell.**
+   - At pi 0.02 a batch carries 12 real edges, so per-batch FDR at low power is
+     0-or-1 noisy.
+   - The se is taken on the disjoint batches (~10), and the FDR figures below
+     0.80 power carry wide error. BH and BHY's guarantees are theorems, given
+     the calibrated nulls of §8.
+4. **Uncounted trials.**
+   - The basket must be fixed BEFORE returns are seen, by a stated rule.
+     Otherwise every candidate basket is a trial and must be counted in m.
+   - Without that, the basket lane re-opens the selection defect it is meant
+     to close.
+5. **Cost differences.**
+   - The simulation is gross. A B-member basket pays B per-order fixed fees at
+     1/B notional each (the cost registry, as the Cost section describes; the
+     ISUS flat fee).
+   - The net basket Sharpe must be measured on `cost_registry` before any size
+     is adopted. **Not done; named in the ask.**
+6. **A settled ruling it re-opens.**
+   - (a) R-CL-15: MinTRL at 95% on the holdout. Changing the reading to WFR is
+     a change to a ruled door, so it is Hussain's.
+   - (b) Under 481: BHY for multiplicity. Recommending BH would depart from it,
+     so the ask offers both, with BHY as the consistent default.
+   - (c) Today's replay-gate ruling (record-only) is not touched.
+7. **An existing module it duplicates.**
+   - It extends `mc_gate_power_ceiling`, which covers H, one cell and no batch.
+   - It extends `mc_discrimination`, whose P arm pools K = 8 at rho 0.3 with no
+     batch FDR.
+   - It reuses `deflated_sharpe` and `look_ledger.step_up`; nothing is
+     re-implemented.
+   - The breadth arithmetic agrees with `sufficiency_attribution`'s
+     M = m²(1-rho)/(1-m²rho).
+
+## 11. Triangulation
+
+**Agreement:** the three legs agree on four points.
+1. The holdout-only reading cannot carry a Sharpe-0.5 edge under any honest
+   batch control at any B ≤ 10. Legs: analytic, simulation, and Merton/MinTRL.
+2. A walk-forward without per-fold refit is anti-conservative: 2.4-2.7 times
+   the nominal false pass. Legs: simulation, and the estate's CL-721 record.
+3. Bonferroni needs 4 instruments at rho 0.1 and 7 at rho 0.2. Legs: analytic
+   and simulation, exact.
+4. Today's uncontrolled door passes mostly false edges at plausible priors:
+   FDR 0.55-0.87.
+
+**Disagreement:**
+- **(i) The analytic's "basket 4-7"** is Bonferroni's. BH needs 2-4, and BHY
+  (the ruled procedure) needs 4, or 7 at rho 0.2 with pi 0.02.
+- **(ii) DSR as a batch control**, which the ask names, has no power. It is not
+  an FDR procedure.
+- **(iii) This omits the judge's other doors** (KC4, cost, drawdown). The
+  FDR 0.55 is for the sample-size door alone, not the judge's end-to-end FDR.
+
+Final-script runs (sha dc236676…6860): see the dated addition below.
+
+## 12. The one ask (to amos-assistant, for Hussain)
+
+**Recommendation:**
+- **Read** the door on walk-forward WITH per-fold refit plus the holdout (never
+  without refit).
+- **Control** each weekly judged batch with **BHY at q 0.05**, consistent with
+  his 481 ruling.
+- **Set** CL-697's basket at **4 instruments** at rho 0.1 and 0.2 (pi 0.10),
+  noting 7 at rho 0.2 if real edges are as rare as 2%.
+- **Two conditions:**
+  - (a) the basket is fixed by a stated rule before returns are seen;
+  - (b) its net Sharpe is measured on the cost registry before a size is
+    adopted.
+- **The alternative** is BH: a basket of 3 at rho 0.1 and 4 at rho 0.2, at the
+  cost of the PRDS assumption the 481 ruling declined.
+
+Per-fold refit (item 2, superseding part of 1222) is a build that follows.
+Nothing changes in the judge until he rules.
+
+*Dated addition, 2026-11-16 (session A3), the final-script runs (sha256 dc236676...6860; re-run as 2a6ed9c3...cbf7 after the write route, fixed seed GREEN, same figures):* `--plant-leak-fold` RED, 101 breaches (exit 1). `--plant-bh-off` RED, 168 breaches (exit 1). Fixed seed 20261116 GREEN (exit 0). Fresh seed 20261117 GREEN (exit 0). On the fresh seed the minimum basket at s 0.5 for WFR/BHY is 3 at rho 0.1 and 4 at rho 0.2 (pi 0.10), and 4 and 7 at pi 0.02 (true pass 0.835 at B=4 rho 0.1; 0.844 at B=7 rho 0.2). Batch FDR stays at or below 0.018 throughout. WFR/BH is 3 and 3; WFR/BONF is 5 and 7. **Seeds agree within one member: the recommended basket of 4 holds at pi 0.10 on both seeds, and at rho 0.1 with pi 0.02.** The fresh-seed artifact was written to the scratchpad and not committed; the fixed-seed artifact is the record.
