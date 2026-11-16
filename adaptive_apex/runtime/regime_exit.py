@@ -93,7 +93,7 @@ count from a fixed zero start, so one input gives one answer.
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Mapping, Optional, Sequence
 
 from adaptive_apex.runtime.parameter_store import ParameterSet, ParameterStore
@@ -336,6 +336,98 @@ def fit(observations: Sequence[Mapping], *, fit_input_span_end: str,
                "horizons would need a fit per horizon.",
                "Logistic on standardised covariates, not a survival model: "
                "it answers P(ends within horizon), not a full hazard curve."]))
+
+
+def needs_refit(parameter_set: ParameterSet, counts: Mapping[str, int]) -> list:
+    """The states a set answers with NO MODEL for lack of observations, and
+    which now have `MIN_OBSERVATIONS` in `counts` (CL-725).
+
+    Only a COUNT refusal reopens. A state refused for its minority share at a
+    count already at the floor is a state with nothing to separate, and more
+    bars of the same are not a reason to fit it again; a state the set never
+    saw is treated as count-refused at zero. So the route is bounded: each
+    state is refitted at most once for crossing the floor.
+    """
+    per_state = parameter_set.parameters["per_state"]
+    return sorted(
+        s for s, n in counts.items()
+        if n >= MIN_OBSERVATIONS
+        and "weights" not in per_state.get(s, {})
+        and per_state.get(s, {}).get("n", 0) < MIN_OBSERVATIONS)
+
+
+def refit_states(previous: ParameterSet, observations: Sequence[Mapping],
+                 states: Sequence[str], *, fit_input_span_end: str,
+                 recorded_at: str, effective_from: str, decided_by: str = "",
+                 decision_basis: str = "") -> tuple:
+    """**THE REFIT ROUTE (CL-725).** A NEW parameter set that fits `states`
+    on every observation at or before `fit_input_span_end` and CARRIES every
+    other state's entry from `previous` unchanged. Returns
+    `(previous closed at effective_from, the new set)`.
+
+    Why per state and carried, not a whole refit: the monitor is one model
+    PER STATE already, standardised per state, so fitting one state touches
+    nothing of another's. A state that was fitted keeps the model whose
+    forward record is running; only the state that had none gains one.
+
+    Bitemporal, as `regime_parameters` supersedes a fit: `previous` is
+    closed with `effective_to`, never edited or removed, and the new set
+    names it in `supersedes`. Nothing already answered is re-answered — a
+    call resolves to the set in effect on its own date.
+
+    Refuses a set that would answer before its data ended, or before the
+    set it replaces began.
+    """
+    if not states:
+        raise ExitMonitorError("refit_states needs at least one state")
+    if fit_input_span_end >= effective_from:
+        raise ExitMonitorError(
+            f"fit_input_span_end {fit_input_span_end} is not before "
+            f"effective_from {effective_from}: the set would answer a call "
+            "with data the call cannot have seen")
+    if effective_from <= previous.effective_from:
+        raise ExitMonitorError(
+            f"effective_from {effective_from} does not follow the replaced "
+            f"set's {previous.effective_from}")
+    fresh = fit([o for o in observations if o["state"] in set(states)],
+                fit_input_span_end=fit_input_span_end, recorded_at=recorded_at,
+                effective_from=effective_from, decided_by=decided_by,
+                decision_basis=decision_basis)
+    per_state = dict(previous.parameters["per_state"])
+    refused = dict(previous.parameters["refused"])
+    for s in states:
+        entry = fresh.parameters["per_state"].get(s)
+        if entry is None:
+            raise ExitMonitorError(
+                f"{s} has no observation at or before {fit_input_span_end}")
+        per_state[s] = dict(entry, fitted_through=fit_input_span_end)
+        refused.pop(s, None)
+        if s in fresh.parameters["refused"]:
+            refused[s] = fresh.parameters["refused"][s]
+    refitted = dict(previous.parameters.get("refitted", {}))
+    refitted.update({s: fit_input_span_end for s in states})
+    new = ParameterSet(
+        family=FAMILY, instance_id=f"{FAMILY}@{fit_input_span_end}",
+        model_version=MODEL_VERSION, recorded_at=recorded_at,
+        fit_input_span_end=fit_input_span_end, effective_from=effective_from,
+        effective_from_decided_by=decided_by,
+        effective_from_decision_basis=decision_basis,
+        window_depth_bars=fresh.window_depth_bars, rng_seed=0,
+        parameters={"per_state": per_state,
+                    "horizon_bars": previous.parameters["horizon_bars"],
+                    "covariates": list(COVARIATES), "refused": refused,
+                    "refitted": refitted},
+        stated_gaps=tuple(
+            [f"{s}: NO MODEL — {why}" for s, why in sorted(refused.items())]
+            + [f"{s}: refitted through {d} by the CL-725 route"
+               for s, d in sorted(refitted.items())]
+            + [f"carried unchanged from {previous.instance_id}: every state "
+               f"not in {sorted(states)}"]
+            + [g for g in previous.stated_gaps if "NO MODEL" not in g
+               and "CL-725 route" not in g
+               and not g.startswith("carried unchanged")]),
+        supersedes=previous.full_id)
+    return replace(previous, effective_to=effective_from), new
 
 
 class ExitMonitor:

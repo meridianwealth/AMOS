@@ -209,8 +209,20 @@ WINDOW = 300
 #: than starting a differently-cut one.
 FRAGILITY_FIT_SHARE = 0.4
 
+#: The first day the CL-725 refit route may put a refitted set into effect.
+#: R1 — BASIS: a fact, not a tuning: the day the route was built
+#: (2026-11-16, session A5). The newest call on the log when it was built is
+#: dated 2026-11-12, so no recorded bar is answered by a set that did not
+#: exist when the bar was recorded. A refit is never back-dated to the day a
+#: count crossed the floor: RISK_ON_TREND crossed it with its outcome known
+#: on 2023-12-11, and the sweep rows from then on are already on the log
+#: with the pinned set's base rate. Back-dating would make the parameter
+#: store say one set governed those calls while the record says another.
+REFIT_ROUTE_FROM = "2026-11-16"
 
-def fragility_models(calls, panel_by_ts, *, fit_through=None):
+
+def fragility_models(calls, panel_by_ts, *, fit_through=None,
+                     route_from=REFIT_ROUTE_FROM):
     """Fit the monitor, the aligned monitor and the climatology on the first
     `FRAGILITY_FIT_SHARE` of `calls` ([{"as_of_bar", "declared_regime",
     "margin"}], oldest first). Returns None, with the reason, where the fit
@@ -220,7 +232,11 @@ def fragility_models(calls, panel_by_ts, *, fit_through=None):
     `fit_through` PINS the share (F33): it is taken over the calls dated on or
     before that day only, so a sweep that grows as the panel advances does not
     move the monitor's fit forward over calls it has already scored. None
-    keeps the share over every call, as before."""
+    keeps the share over every call, as before.
+
+    CL-725: the pinned set is the FIRST of a chain. `refit_route` then adds
+    a dated set wherever a state it refused for lack of observations reaches
+    the floor, on bars from `route_from`; the models carry both chains."""
     series = [(c["as_of_bar"], c["declared_regime"]) for c in calls]
     margins = {c["as_of_bar"]: float(c.get("margin", 0.0)) for c in calls}
     basis = series if fit_through is None else \
@@ -248,9 +264,94 @@ def fragility_models(calls, panel_by_ts, *, fit_through=None):
                                     recorded_at=recorded_at, effective_from=eff,
                                     horizon_bars=RX.HORIZON_BARS, **decided))
     clim = RF.HorizonClimatology(cst)
-    return {"monitor": RX.ExitMonitor(mon), "aligned": RX.ExitMonitor(amon),
-            "climatology": clim, "candidate": RF.AlignedForecaster(clim),
-            "effective_from": eff, "fit_end": fit_end}, ""
+    models = {"monitor_sets": list(mon), "aligned_sets": list(amon),
+              "climatology": clim, "candidate": RF.AlignedForecaster(clim),
+              "effective_from": eff, "fit_end": fit_end, "refits": [],
+              "refit_checked_through": None}
+    _monitors(models)
+    return refit_route(models, calls, panel_by_ts, route_from=route_from)[0], ""
+
+
+def _monitors(models) -> None:
+    """(Re)build the two monitors from their parameter-set chains."""
+    models["monitor"] = RX.ExitMonitor(ParameterStore(models["monitor_sets"]))
+    models["aligned"] = RX.ExitMonitor(ParameterStore(models["aligned_sets"]))
+
+
+def refit_route(models, calls, panel_by_ts, *, route_from=REFIT_ROUTE_FROM):
+    """**THE REFIT ROUTE (CL-725).** Walk the bars of `calls` dated on or
+    after `route_from` that this route has not yet checked; at each bar j,
+    count every observation whose five-bar outcome had arrived by bar j-1,
+    and where a state the current set answers with a BASE RATE for lack of
+    observations now has `RX.MIN_OBSERVATIONS`, register a NEW set fitted
+    through bar j-1 and effective from bar j (`RX.refit_states`). Returns
+    `(models, [refit events])`; `models` is a new dict, the input untouched.
+
+    WHAT IT CHANGES, AND WHAT IT LEAVES PINNED. F33's pin stands: the first
+    set is still fitted on the share through `HISTORY_THROUGH`, and a growing
+    sweep never moves it. The route adds sets AFTER it, each dated, each
+    closing the one before with `effective_to`, so every call already
+    recorded resolves to the set it was answered by and nothing is rescored.
+    A state that already had a model keeps it, carried unchanged.
+
+    ONE PATH FOR THE SWEEP AND THE POLL. The startup sweep runs this over
+    every bar; the poll runs it again with each new call appended, and it
+    checks only the bars after `refit_checked_through`. The same calls give
+    the same chain either way, so a restart does not change which set
+    answered a bar.
+
+    Before the route existed the monitor was fitted once and never again:
+    RISK_ON_TREND had 149 observations in the pinned share and was answered
+    at its base rate on every live call, while the record held 694.
+    """
+    if models is None:
+        return None, []
+    series = [(c["as_of_bar"], c["declared_regime"]) for c in calls]
+    margins = {c["as_of_bar"]: float(c.get("margin", 0.0)) for c in calls}
+    checked = models["refit_checked_through"]
+    todo = [j for j in range(1, len(series))
+            if series[j][0] >= route_from
+            and (checked is None or series[j][0] > checked)]
+    if not todo:
+        return models, []
+    H = RX.HORIZON_BARS
+    at = {ts: k for k, (ts, _) in enumerate(series)}
+    obs = RX.observations(series, panel_by_ts, margins=margins)
+    out = dict(models, monitor_sets=list(models["monitor_sets"]),
+               aligned_sets=list(models["aligned_sets"]),
+               refits=list(models["refits"]))
+    events = []
+    for j in todo:
+        known = [o for o in obs if at[o["ts"]] + H <= j - 1]
+        counts = {}
+        for o in known:
+            counts[o["state"]] = counts.get(o["state"], 0) + 1
+        states = RX.needs_refit(out["monitor_sets"][-1], counts)
+        if states:
+            fit_end, eff = series[j - 1][0], series[j][0]
+            decided = {
+                "decided_by": "cross_asset_loop (CL-725 refit route)",
+                "decision_basis": (
+                    f"{', '.join(states)} reached {RX.MIN_OBSERVATIONS} "
+                    f"observations with outcomes arrived by {fit_end}; "
+                    "fitted on every one of them, effective from the next "
+                    "bar, the other states carried")}
+            for key, rows in (("monitor_sets", known),
+                              ("aligned_sets", RX.aligned(known))):
+                closed, new = RX.refit_states(
+                    out[key][-1], rows, states, fit_input_span_end=fit_end,
+                    recorded_at=fit_end, effective_from=eff, **decided)
+                out[key][-1:] = [closed, new]
+            event = {"states": states, "fit_end": fit_end,
+                     "effective_from": eff,
+                     "counts": {s: counts[s] for s in states},
+                     "instance_id": out["monitor_sets"][-1].instance_id}
+            events.append(event)
+            out["refits"].append(event)
+    out["refit_checked_through"] = series[todo[-1]][0]
+    if events:
+        _monitors(out)
+    return out, events
 
 
 def fragility_fields(models, *, ts: str, state: str, margin: float, age: int,
@@ -318,6 +419,7 @@ def score_recorded_calls(rows, definition=None, version=None) -> dict:
     bars = sorted(by_bar)
     H = RX.HORIZON_BARS
     p, ends, fc, clim, actual = [], [], {}, {}, {}
+    by_state = {}
     for i, b in enumerate(bars[:-H] if len(bars) > H else []):
         r = by_bar[b]
         if "fragility" not in r:
@@ -328,6 +430,9 @@ def score_recorded_calls(rows, definition=None, version=None) -> dict:
                 and r["fragility"]["basis"] == "MODEL":
             p.append(r["fragility"]["p_exit_within_5"])
             ends.append(any(x != st for x in later))
+            ps, es = by_state.setdefault(st, ([], []))
+            ps.append(p[-1])
+            es.append(ends[-1])
         fc[b] = RF.Forecast(distribution=r["forecast_5"]["candidate"],
                             from_state=st, horizon_bars=H, basis="RECORDED")
         clim[b] = RF.Forecast(distribution=r["forecast_5"]["climatology"],
@@ -335,6 +440,10 @@ def score_recorded_calls(rows, definition=None, version=None) -> dict:
         actual[b] = later[-1]
     return {"n_scored": len(actual), "monitor_auc": RX.auc(p, ends),
             "monitor_n": len(p),
+            # CL-725: per state, so a state the refit route gave a model is
+            # read on its own forward record, not inside a pooled figure.
+            "monitor_by_state": {s: {"auc": RX.auc(ps, es), "n": len(ps)}
+                                 for s, (ps, es) in sorted(by_state.items())},
             "candidate": RF.score_probabilistic(
                 fc, actual, references={"climatology": clim}) if actual else
             {"n": 0}}
@@ -592,6 +701,10 @@ def main(argv=None) -> int:
     else:
         print(f"  fragility recorder: fitted to {models['fit_end']}, "
               f"recording from {models['effective_from']}")
+        for ev in models["refits"]:
+            print(f"  fragility refit (CL-725): {ev['states']} fitted to "
+                  f"{ev['fit_end']}, effective {ev['effective_from']}")
+    calls = list(sweep)
     # CL-123: the restart guard. `age` must still advance across EVERY sweep
     # row — it is the run length of the declared regime and a model input —
     # so the skip happens at the WRITE, never in the walk.
@@ -691,6 +804,14 @@ def main(argv=None) -> int:
             "phase": "live", "panel_definition": DEFINITION,
             "estimator_version": ESTIMATOR_VERSION,
         }
+        # CL-725: the refit route checks the new bar BEFORE it is answered,
+        # on the same terms as the sweep, so a restart reproduces the chain.
+        calls.append(rec)
+        panel_by_ts = {r["ts"]: r for r in panel}
+        models, refits = refit_route(models, calls, panel_by_ts)
+        for ev in refits:
+            print(f"  fragility refit (CL-725): {ev['states']} fitted to "
+                  f"{ev['fit_end']}, effective {ev['effective_from']}")
         rec.update(fragility_fields(
             models, ts=w[-1]["ts"], state=top, margin=margin, age=age,
             row=w[-1], prior=w[-1 - RX.HORIZON_BARS]))
