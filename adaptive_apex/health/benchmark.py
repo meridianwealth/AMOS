@@ -1995,6 +1995,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-749": "K17",
     # claim refusal reads a stale worktree register, names no sync
     "CL-750": "K05",
+    # dispatcher re-offers finished research on blocked clusters; never offers
+    # buildable clusters outside the batch
+    "CL-751": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
