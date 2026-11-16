@@ -103552,3 +103552,23 @@ RULINGS: none asked in this addendum. Two PROVISIONALS go to Hussain through amo
 FILES. `adaptive_apex/research/forward_expectation.py` (new), `adaptive_apex/testing/forward_judge.py` (`run_cycle`, `write_verdicts`, `THRESHOLDS_IN_FORCE`), `tests/test_cl722_forward_expectation.py` (new) and `research/R-CL722-eb-hc-build.md` (new), all 939e178c; `MILESTONE_LEDGER.md` (this addendum).
 
 **Suite.** Focused: **219 collected, 219 passed**. That is 165 from `tools/suite_time.py focused` over the three changed paths, plus the 54 loop-census tests (`test_cl544_nul_tail_readers`, `test_f98_store_writes`, `test_cl731_loop_reach`), run by hand because this worktree's `suite_time.py` predates their trigger and `forward_judge` is in the tester loop's reach.
+
+## Addendum 1261 — F118-RELEASE-GATE-CLEARING, part 8: CL-469 and CL-612 FIXED as ruled; the CL-550/CL-627 Defender experiment NOT REPRODUCED (session A7, worktree wt-A7)
+
+**Follows addendum 1255** (part 7). Three rulings were given today through amos-assistant, and each is cited, not
+restated.
+
+**Built.**
+- **CL-469** (5d4ffcda), RULED "yes for 469" (ledger note ab0249f8 under addendum 1258). `release_gates.SOLO_GATES` declares `scripts/mc_cl351_cache_pair_journal.py`. `run_gates` runs each solo gate after every other gate of its batch has finished, one at a time, marked `scheduled: SOLO`. The release build and the promotion both reach it through `gate_release`. The gate records `j5_reading` on every run (ratio, the 10x bar, busy share), and the reading gates nothing. Measured: GREEN 7 of 7, ratio 17.17 at busy share 0.132. `tests/test_cl469_solo_j5.py`: 4 passed (the plant overlaps, the twin does not); focused 314/314. Note `research/R-CL469-j5-read-solo.md`.
+- **CL-612** (82633012, then ba6d307e), RULED "yes" to option (b) (ledger note e0f96f52 under addendum 1256) and "yes" to the follow-on (a). `mc_f06_trial_slots` reads F06's cluster keys (`judged_verdict`) and regime label (`label_verdict`) on non-hold rows only. Hold-route rows are excluded BY NAME, listed and counted in the gate's own line, and any other unkeyed or unlabelled row stays RED. CL-738 gives hold rows both slots and removes both exclusions. The gate is GREEN: 16 checks, 8 plant checks, seeds 7 and 11. `tests/test_cl612_f06_hold_rows.py`: 3 collected before, 5 after, 5 passed. mc_f06 leaves the carried set (34 to 33).
+
+**CL-550 / CL-627: the experiment.** Pre-registered at 700c7c9e before any run. One run (9d9af16b): 16 workers per arm at the same time, inside and outside Hussain's Defender-excluded folder, each worker in its own repository. 7,216 git commands per arm, 0 failures in each, Fisher p = 1.0, busy share about 0.17. **NOT REPRODUCED**, so the experiment separates no hypothesis. The run's cleanup left its 32 scratch repositories, a defect fixed in the script. The folder was removed before I removed them, and none remain. The engineering proposal stands: a git failure inside a gate's own scratch repository exits `HARNESS_ERROR_RC`.
+
+LEFTOVERS: CL-550's cause not located; the harness-error exit for git-scratch gates is not yet built — `CL-550`
+LEFTOVERS: CL-627, the same act as CL-550 — `CL-627`
+LEFTOVERS: CL-587's four live-lane tests, reproduced, not built — `CL-587`
+LEFTOVERS: CL-631's J8 cause not located — `CL-631`
+LEFTOVERS: cross-session load beside a solo gate is recorded, not prevented — `LIMIT — SOLO_GATES orders the gate's own batch only`
+
+RULINGS: CL-469 RULED by Hussain, "yes for 469" (ledger ab0249f8), built; CL-612 RULED by Hussain, "yes" (b) (ledger e0f96f52) and "yes" to the follow-on (a), built; the Defender exclusion approved by Hussain (ledger af510042), used and reported. None self-resolved.
+FILES: adaptive_apex/governance/release_gates.py; scripts/mc_cl351_cache_pair_journal.py; scripts/mc_f06_trial_slots.py; config/promotion_carried.json; tests/test_cl469_solo_j5.py; tests/test_cl612_f06_hold_rows.py; research/R-CL469-j5-read-solo.md; research/R-CL551-612-noop-world-isolation.md; research/R-CL550-627-defender-prereg.md; research/measure_cl550_defender.py; MILESTONE_LEDGER.md (this addendum).
