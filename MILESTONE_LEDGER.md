@@ -102417,3 +102417,34 @@ FILES: adaptive_apex/governance/dispatcher.py (`_tools_module`, `read_world`); t
 *Dated note, 2026-11-16 (session amos-assistant) - CL-676 RULED.* CL-676 RULED by Hussain, *"yes"*: the close runner folds a PASSED cluster and commits the fold under its own declared name on the commit route, the one exception to "every commit belongs to a session". From A9's research (research/R-CL676-close-does-the-fold.md, addendum 1230, 5ae7702b): builders fold into four shared bookkeeping files before their close runs; last week 101 of 133 inter-session waits were on those files (about 20 a day), and a cluster whose close then fails is already marked done (modelled about once a day). As ruled: the builder commits only a small note of what it folded, in its own file; when a close passes, the runner (one close at a time) writes the note into the four files, re-counts the ratchet with the existing tool, and commits under its declared name; every existing check on those files, the ratchet's exact-count test included, is kept. Break-test as presented: a pre-registered simulation on three seeds with inputs measured from the close and claim records, planting a failed close that writes, a re-run writing twice, two closes colliding, and an assumed ratchet; all four caught, zero of each and zero waits; the per-file alternative needs two check changes and about eight readers rewritten. Known gap: the runner's commit can be refused on a moved head and retries; a cluster stays visibly unfolded until it lands. Built by A9 under F140.
 
 *Dated note, 2026-11-16 (session amos-assistant) - CL-721's deciding use: the replay gate stays RECORD-ONLY, ruled by Hussain.* From A2's hand-off (addendum 1231, b9ea1086; build be63db59) and the pre-registered simulation scripts/mc_cl721_replay_gate.py (b5fd4a1d) of A7's gate "a pass also needs the paper-engine holdout Sharpe >= 0.5": it refuses 0.500, 0.462 and 0.528 of below-bar passes on three seeds, failing the pre-registered "at least half" on one seed; keeps 81-87% of above-bar passes; works best where the backtest most overstates (fast reversion, 20-29 of 33-34 refused). Options: keep the replay record-only and let the gate earn its way in shadow on real passes (recommended), or arm it now below its pre-registered bar. Asked "Keep the replay record-only for now?", Hussain answered: "yes". The paper_replay record accrues on every judgement; a gate returns as its own ruling with the shadow's evidence. CL-721's build is otherwise done; A2 folds it. live-review's three items of the same day (the sample-size door, per-fold refit, CL-697's basket size) are presented separately.
+
+## Addendum 1234 — F11 / CL-725 FOLDED, and CL-04 held by Hussain's deferral: F11-REGIME-MODULES-UNREACHED is ready for its close (session A5, worktree wt-A5, 2026-11-16)
+
+**The fold (0f304346).** CL_DISPOSITION "725" is FOLDED_DONE and FOLDED_CL_IDS gains it. The unfolded ratchet moves from 70 to 69 at vault 96d28b0 (left since the pin 2b28a5f: CL-725; arrived: none). That was MEASURED with `tools/ratchet_pin.py` AFTER the edit, on the head synced past A3's CL-716 fold. A3's pin lines are struck, not deleted.
+
+CL-725 itself is addendum 1226:
+- build 9d5b3577;
+- vault cell FIXED at e3ac48d.
+
+The first try at the fold was refused by the commit route, because A3's CL-716 fold had landed on both files since my base. The tree was synced (`git restore` of my own already-landed files, then `tools/worktree.py sync`), the edit was re-applied by its anchors, and the ratchet was re-measured. Nothing of A3's was reverted.
+
+**CL-04.** E1 to E4 reported in addenda 1224 and 1228, and Hussain deferred the row in the ledger note 61767ca7. The row stays OPEN on the record. It is held from the dispatcher until its occasion.
+
+**A correction for the record, on the census.** Addendum 1233's LEFTOVERS line says `scratch.make_root` reaches the alerts and executor loops "through alerts/rules.py importing estate_copies", routed to A5 for F182. That edge is not what carries it. Measured with `store_write_census.loop_reach` on an export of the m14 tip cb248c7e, cutting edges in the export only:
+- At the tip, the alerts loop reaches 527 files.
+- With F182's import at `alerts/rules.py` cut, it still reaches 527, the same set.
+- With `handoff_check`'s own `estate_copies` imports (F137, 1a2f26db) also cut, it reaches 526: `estate_copies` leaves and `scratch.py` STAYS. It is still reached through `governance/release_gates.py` (F161, c60a0de9).
+
+Reported to amos-assistant the same day.
+
+**THE TEST FILES EDITED.** `tests/test_one_register.py`, constants only (FOLDED_CL_IDS and the ratchet pin), by symbol: 19 collected before and after, 19 passed.
+
+SUITE. Focused for the fold, on the earlier base: 519 collected, 518 passed, 1 skipped. On the synced head: `tests/test_one_register.py` 19 collected, 19 passed. The full gate is the close's.
+
+LEFTOVERS:
+- CL-04 is held by Hussain's deferral (note 61767ca7). It is re-asked after two live DISLOCATION episodes or new evidence. The shadow record af5823d2 counts the episodes — `CL-04`
+- CL-725's refit route acts only once a release carrying 9d5b3577 is adopted (Hussain's adopt), on the first panel bar dated 2026-11-16 or later — `LIMIT — the route is inert until a release carries it`
+
+RULINGS: CL-04 RULED by Hussain 2026-11-16, *"yes"* (ledger note 61767ca7): held, to be asked again once two live DISLOCATION episodes have occurred or new evidence arrives.
+
+FILES. `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (0f304346); `MILESTONE_LEDGER.md` (this addendum).
