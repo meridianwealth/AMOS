@@ -102616,3 +102616,98 @@ LEFTOVERS: whether CL-693 closes on its first read is self-resolved and awaits H
 LEFTOVERS: M1, whether sessions on the core close better first time, has 3 closes at the read because the close queue had not yet run the after sessions' closes — `LIMIT — named on R-CL693-1 as against`
 
 LEFTOVERS: the pointer hook's injections were followed by a use of the named artefact 12 times in 73, and whether the other rows were useless or merely already known is unread — `LIMIT — named on R-CL693-1 as against, a question for the hook's owner and not this row`
+
+## Addendum 1240 — F191 / CL-730 FIXED: one hand per session is enforced where every hand is written. `assignments.hand` refuses a hand to a session that still holds one, the door's draft says so, and the nightly names any session holding more than one (session A3, worktree wt-A3; 2026-11-16)
+
+**Dispatch and rule.** F191 was dispatched to A3 from batch B-3b (Hussain,
+2026-11-16: *"yes"*). The rule built is Hussain's, not this session's: one
+cluster per context (CL-692 / R-CL667-1, ledger 1e4cc20b). No new number and no
+new rule. `scripts/fix_loop.py take CL-730` refused (*"not a live row in the
+queue ... only the checker opens rows"*): CL-730 is a door row, not a checker
+row. The drill's artefacts are in the note instead,
+`research/R-CL730-one-hand-per-session.md`.
+
+**The gap (R3).** Only `dispatcher.freedom` read the rule. `assignments.hand`,
+the one writer of hands, refused only a cluster held by ANOTHER session and a
+rung-2 session. The CLI (`tools/assignments.py hand`), the fault door
+(`tools/log_fault.py`, `assign_to`) and `ruling_record.assign` each wrote a
+second hand to a busy session silently. Nothing named a session holding two.
+**What the mechanism does that the check does not require:** it reads the
+dispatcher's own per-hand reading, so the two cannot disagree. It fails closed
+when the close queue is unreadable. It refuses before the dispatcher adds a
+worktree. The door's `--draft` names a busy owner before anything is written.
+The nightly names hands written before the check or around it.
+
+**Built (0d9e3b85).**
+- `dispatcher.busy_hands` is lifted out of `freedom` (the same reading, now one
+  function with three readers). `dispatcher.extra_hands` is new. `Reading`
+  carries the queue it read (`jobs`). `dispatch` re-checks before the worktree
+  act.
+- `assignments.hand` refuses under the board's lock, with the words `ONE HAND PER
+  SESSION`. There is no override: release the other hand or submit its close.
+  `assignments.close_jobs`, `busy_hands` and `one_hand_words` are new.
+- `owner_check` returns `OWNER_BUSY` for the door's draft.
+- `HC.governance.assignments` gains `EXTRA_HANDS`, one finding per session
+  holding more than one busy hand, keyed by session.
+
+**Measured on the live stores** (derived from data: the board, 341 hand rows,
+87 OPEN; the close queue, 608 rows; read about 16:00Z):
+- A1 to A9 hold one busy hand each. **A10 holds five**: F155#2, F160#2,
+  F172#1, F45#2 and F49#2. Nine retired prod-* names hold 2 to 6 each.
+- Replayed with the queue folded to each hand's moment, the rule would have
+  refused 224 of 304 non-dispatcher hands and 2 of 37 dispatcher hands. Both
+  dispatcher cases are explained. One was made at 12:22Z on 2026-11-12 by
+  pre-CL-668 code (the fix landed at 12:52Z, 555209a5). The other carries a
+  date only, so the day-end cutoff reads a later red close.
+- A first replay folded today's outcomes into past hands (21 of 37). That
+  hindsight is counted here and was fixed.
+
+**Simulation** (`scripts/mc_cl730_one_hand.py`, pre-registered in its
+docstring; the R24 plant is `busy_hands -> []`, the HEAD writer):
+- **W1 reads RED as pre-registered** and is recorded RED. Shipped 746 against the
+  plant's 7,470 (seeds 730 and 731, 100 worlds each). On fresh seed 90731,
+  shipped 402 against 3,056.
+- The decomposition, added after run 1 and reported rather than gated: every
+  shipped violation holds a hand whose close came back red. The hand route makes
+  **0**, against the plant's 5,730 and 2,286.
+- This is the ruled CL-667 design: the next hand comes at the submit, before the
+  verdict. Per R3 it is the finding. The residual belongs to the red-close route,
+  the nightly now names it, and the owner acts on the red (CL-667 H6).
+- W2 has **0** false refusals, so the writer never refused a session `freedom`
+  reads as free. W3 fires.
+
+**Tests.** `tests/test_cl730_one_hand_per_session.py` has 11 nodes. On
+977f2f47 code the 7 plant nodes are RED and the 4 twins GREEN (run from a
+`git archive` copy). Built, 11/11 pass. Two existing test files changed by
+function identity (S2: 192 nodes before, 192 after):
+- `tests/test_cl667_dispatch_on_submit.py`: the harness (`_reader`,
+  `_board_act`, `_WORKER`) now carries the reading's queue to the writer.
+  `_hand_unchecked` is new and writes a pre-CL-730 second hand for the H3
+  worlds. `test_h3_plant_a_dispatch_that_skips_the_freedom_read_hands_it_anyway`
+  keeps its name and its assertion INVERTS: the blind dispatch now hands nothing
+  and says why. The gap that plant pinned, that freedom was the only guard, is
+  the gap this build closes.
+- `tests/test_f91_session_accountability.py::test_the_scoreboard_counts_per_session`:
+  F2-B is handed before F1-A's reopen, which gives the same final board. Its
+  assertions are unchanged.
+
+**Suite.** Focused (CL-706), 24 files, on 3aba9aa8 after `tools/worktree.py
+sync` (A9's 9d98ae2e9 had moved `dispatcher.py`): **703 collected, 703
+passed**. Before the sync: 23 files, 698 collected, 698 passed.
+
+**Not built, and why.** The register row also named the stall reader. Its
+types carry no per-hand close placement, and a third copy of `closes_of` there
+would duplicate the one reading (break-test item 7). The nightly and
+`tools/dispatch.py next` (NOT FREE, naming the busy hands) already read it.
+
+**For the coordinator.** A10's five busy hands and the nine retired names'
+hands are the release the 2026-11-16 note describes. That act is amos-assistant's,
+not this build's. From tonight the nightly names each one as EXTRA_HANDS.
+
+LEFTOVERS: A10 holds five busy hands and nine retired prod-* names hold 2 to 6 each, which the nightly now names as EXTRA_HANDS — `LIMIT — releasing them is the coordinator's act, recorded here for amos-assistant`
+
+LEFTOVERS: a red close can still leave a freed session holding two busy hands, by the ruled hand-at-submit design — `LIMIT — named nightly as EXTRA_HANDS, and the owner acts on the red (CL-667 H6)`
+
+RULINGS: none asked. Built under Hussain's ruled rule, one cluster per context (CL-692 / R-CL667-1, ledger 1e4cc20b).
+
+FILES. `adaptive_apex/governance/assignments.py`, `adaptive_apex/governance/dispatcher.py`, `adaptive_apex/health/assignment_health.py`, `tests/test_cl730_one_hand_per_session.py` (new), `tests/test_cl667_dispatch_on_submit.py`, `tests/test_f91_session_accountability.py`, `scripts/mc_cl730_one_hand.py` (new) and `research/R-CL730-one-hand-per-session.md` (new), all 0d9e3b85; `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md`: row CL-730 Status cell FIXED (102f84f7).
