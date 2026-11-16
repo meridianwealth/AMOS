@@ -35,11 +35,11 @@ def worker(tmp_path, monkeypatch):
     scratch, live = tmp_path / "scratch", tmp_path / "live"
     scratch.mkdir(); live.mkdir()
     monkeypatch.setattr(cf, "_fence_roots", lambda s: [str(scratch)])
-    # F38 / CL-135: a real worker carries the parent's seeded dials, and a
-    # cell whose class dial is not among them is refused before the fence.
+    # ~~F38 / CL-135: a real worker carries the parent's seeded dials~~ (F38 /
+    # CL-724, 2026-11-16: the seed and its refusal are retired; a worker
+    # carries no dials).
     monkeypatch.setattr(cf, "_W", {"proven": True, "scratch_dir": str(scratch), "pw": _PW(),
-                                   "lb": None, "data_root": str(live), "live_pool": "",
-                                   "dials": {"24-7": 0.0}})
+                                   "lb": None, "data_root": str(live), "live_pool": ""})
     yield scratch, live
     assert not write_fence.armed()
 

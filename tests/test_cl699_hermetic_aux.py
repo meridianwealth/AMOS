@@ -176,6 +176,8 @@ PRICE_ONLY = {
     "mc_cl482_forward_trusted_prefix": "draws from its own FAMILIES tuple, price families only",
     "mc_cl490_whole_window": "reads mc_cl482's worlds, so its FAMILIES tuple",
     "mc_cl521_judge_late_fill": "fixed family ma_cross",
+    # F01 / CL-721 (session A2, 2026-11-16, found by the F38 / CL-724 build):
+    "mc_cl721_replay_gate": "its PROCESSES tuple, ts_momentum and stretch_reversion only",
     "mc_cl521_per_bar_writes": "no rs.GRIDS / rs.SINGLE draw",
     "mc_cl523_twin_delay": "no rs.GRIDS / rs.SINGLE draw",
     "mc_cl534_queued_carry": "no rs.GRIDS / rs.SINGLE draw",
