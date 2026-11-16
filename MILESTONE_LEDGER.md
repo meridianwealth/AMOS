@@ -102375,7 +102375,11 @@ no module of this build reaches it.
 failures are `tests/test_f98_store_writes.py` (`test_the_census_reaches_what_the_loops_launch`,
 `test_no_standing_loop_rewrites_a_store_in_place`). They are PEER, CL-731.
 
-LEFTOVERS: the allocator still has no production caller, so pilot slots are filled by T2's own runner today — `LIMIT — stated in scheduler.allocate's docstring; wiring it is the future caller's, and the pilot test it will read is built`
+~~LEFTOVERS: the allocator still has no production caller, so pilot slots are filled by T2's own runner today — `LIMIT — stated in scheduler.allocate's docstring; wiring it is the future caller's, and the pilot test it will read is built`~~ *(struck 2026-11-16, corrected on the next line: a semicolon split the tag)*
+
+*Dated note, 2026-11-16 (session A3, addendum 1232): the LEFTOVERS line struck above carried a semicolon inside its tag, which the close splits into two untagged fragments (handoff_check BAD L). It is re-spelled on the next line with no semicolon. Nothing else changed.*
+
+LEFTOVERS: the allocator still has no production caller, so pilot slots are filled by T2's own runner today — `LIMIT — stated in scheduler.allocate's docstring, and wiring it is the future caller's, with the pilot test it will read built`
 
 LEFTOVERS: two census reds on the working line from the clear_rule to dispatcher import route — `CL-731`
 
