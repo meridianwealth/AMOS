@@ -341,3 +341,16 @@ Nothing changes in the judge until he rules.
   - the basket lane under conditions (a) and (b).
 
   Both are the next steps in F176.
+
+*Dated addition, 2026-11-16 (session A3), THE BUILD of the ruled batch control (f5c169cc: "each weekly judged batch is controlled with BHY at q 0.05").*
+
+- **Gap (R3).** A pass went to `bg_passes.jsonl` at judgement, and about twenty readers act on that store (paper intake, the holdout discipline, reports). Nothing controlled false discoveries across a week's judgements.
+- **Built: `adaptive_apex/research/batch_control.py`.**
+  - A final pass is written to `bg_pending.jsonl`.
+  - Every judged row carries `door_p` = 1 - PSR(SR, 0) on the series the door read. p <= 0.05 is exactly MinTRL <= n, pinned by a test.
+  - At each `main()` pass, before any judging, `close_due` closes every ISO week before `run_on`'s that still holds a pending pass. It runs `look_ledger.phase_end_control` (BHY, q 0.05) over ALL of that week's judged rows, pending and failed; a row without a p counts in m at p = 1.
+  - Discoveries are PROMOTED to `bg_passes.jsonl`, and the F10 / CL-06 registration need moves here, to promotion. The rest are REFUSED to `bg_failures.jsonl` with `final_pass` False. Each week's record goes to `bg_batch_control.jsonl`, with the BH reading beside it.
+  - `_prior_cell_reads` and `_prior_cell_rows` count an open pending pass as a pass (643 (1): no re-read) and a resolved one once.
+  - A row dated into a closed week joins the next week to close.
+- **Why plumbing and not a new figure.** The procedure, its level and its family are ruled. The FDR was simulated in §9 through the same `look_ledger.step_up` this calls (WFR/BHY batch FDR at most 0.033).
+- **What it costs, stated:** a pass waits up to a week (until the first loop pass of the next ISO week) before any reader sees it.

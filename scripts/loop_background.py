@@ -726,6 +726,10 @@ PRED_RECORD = STATE / "bg_predictions.jsonl"
 #: no record of what killed them. Same defect shape as "a measurement
 #: got lost" (commit b0bfc7f); append-only like every evidence file.
 FAILURES = STATE / "bg_failures.jsonl"
+#: F176 / CL-697 (RULED f5c169cc): passes waiting for their ISO week's BHY batch
+#: control, and the record of each closed week (`batch_control`).
+PENDING = STATE / "bg_pending.jsonl"
+BATCH_CONTROL = STATE / "bg_batch_control.jsonl"
 DIALS = STATE / "bg_regime_dials.json"
 SEED = 20260830
 MIN_TRADES = 30
@@ -1936,13 +1940,17 @@ def _prior_cell_reads():
     global _PRIOR_READS, _PRIOR_READS_AT
     try:
         sizes = tuple(f.stat().st_size if f.exists() else -1
-                      for f in (PASSES, FAILURES))
+                      for f in (PASSES, FAILURES, PENDING))
     except OSError:
         return _PRIOR_READS
     if sizes == _PRIOR_READS_AT and _PRIOR_READS_AT:
         return _PRIOR_READS
     counts = {}
-    for f in (PASSES, FAILURES):
+    # F176 / CL-697: unresolved PENDING passes are judgements too (643 (1)
+    # reads them as a pass until their week's batch control resolves them);
+    # a resolved one is counted once, in the store it was resolved to.
+    _resolved = set()
+    for f in (PASSES, FAILURES, PENDING):
         if not f.exists():
             continue
         try:
@@ -1954,6 +1962,10 @@ def _prior_cell_reads():
                         r = json.loads(line)
                     except ValueError:
                         continue
+                    if f is PENDING and r.get("batch_id") in _resolved:
+                        continue
+                    if (r.get("batch_control") or {}).get("decision"):
+                        _resolved.add(r.get("batch_id"))
                     key = (r.get("instrument"), r.get("family"),
                            r.get("interval"))
                     counts[key] = counts.get(key, 0) + 1
@@ -1995,13 +2007,17 @@ def _prior_cell_rows():
     global _PRIOR_ROWS, _PRIOR_ROWS_AT
     try:
         sizes = tuple(f.stat().st_size if f.exists() else -1
-                      for f in (PASSES, FAILURES))
+                      for f in (PASSES, FAILURES, PENDING))
     except OSError:
         return _PRIOR_ROWS
     if sizes == _PRIOR_ROWS_AT and _PRIOR_ROWS_AT:
         return _PRIOR_ROWS
     rows: "dict" = {}
-    for f in (PASSES, FAILURES):
+    # F176 / CL-697: unresolved PENDING passes are judgements too (643 (1)
+    # reads them as a pass until their week's batch control resolves them);
+    # a resolved one is counted once, in the store it was resolved to.
+    _resolved = set()
+    for f in (PASSES, FAILURES, PENDING):
         if not f.exists():
             continue
         try:
@@ -2013,6 +2029,10 @@ def _prior_cell_rows():
                         r = json.loads(line)
                     except ValueError:
                         continue
+                    if f is PENDING and r.get("batch_id") in _resolved:
+                        continue
+                    if (r.get("batch_control") or {}).get("decision"):
+                        _resolved.add(r.get("batch_id"))
                     key = (r.get("instrument"), r.get("family"),
                            r.get("interval"))
                     slim = {k: r.get(k) for k in _DISCIPLINE_FIELDS
@@ -2531,6 +2551,19 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         "observations": len(held), "min_track_record": mintrl,
         "passed": (None if mintrl is None
                    else (len(held) >= mintrl)), "gates": False}
+    # F176 / CL-697 (RULED f5c169cc): the door's one-sided p on the series it
+    # read, for the weekly BHY batch control (`batch_control.close_due`).
+    from adaptive_apex.research import batch_control as _bc
+    _door_series = (_wr if _sample_reading.get("reading")
+                    != "holdout_only" else held)
+    if len(_door_series) > 2:
+        _skd, _kud = moments(_door_series)
+        _door_p = _bc.door_p(sharpe=sharpe(_door_series),
+                             observations=len(_door_series),
+                             skewness=_skd, kurtosis=_kud)
+    else:
+        _door_p = None
+    _sample_reading["door_p"] = _door_p
 
     g1 = assemble(
         observations=_door_obs, min_track_record=_door_mintrl,
@@ -2835,6 +2868,7 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         # F176 / CL-697: what the sample-size door read, and the holdout-only
         # reading beside it (gates nothing)
         "sample_reading": _sample_reading,
+        "door_p": _door_p,
         "kc1_ratio": kc.kc1_ratio,
         "kc1_benchmark_met": kc.kc1_benchmark_met,
         "kc4_spa_p": spa.p_consistent, "kc4_pass": kc4,
@@ -3229,6 +3263,62 @@ def main() -> None:
         _PRED_SEAM = None
         log(f"cell predictions UNAVAILABLE ({type(exc).__name__}: {exc}); "
             "this sweep runs UNPREDICTED, as before line 8")
+    # F176 / CL-697 (RULED f5c169cc): close every earlier ISO week's judged
+    # batch under BHY at q 0.05 BEFORE this pass judges anything; promoted
+    # passes reach PASSES only here. Fail-safe: a close that cannot run
+    # leaves its passes PENDING (read as passes by the holdout discipline),
+    # never promoted, and says so.
+    try:
+        from adaptive_apex.research import batch_control as _bc
+        from adaptive_apex.research import cell_cost as _ccm
+
+        def _rows(p):
+            if not p.exists():
+                return []
+            out = []
+            for _l in _jsonl_rows.lines(
+                    p.read_text(encoding="utf-8").splitlines()):
+                if _l.strip():
+                    try:
+                        out.append(json.loads(_l))
+                    except ValueError:
+                        pass
+            return out
+        _due = _bc.close_due(run_on=run_on, pending=_rows(PENDING),
+                             passes=_rows(PASSES), failures=_rows(FAILURES),
+                             controls=_rows(BATCH_CONTROL))
+        for _wc in _due.closes:
+            STATE.mkdir(parents=True, exist_ok=True)
+            # one record per open and per write (F98 / CL-336: a kill
+            # mid-close leaves whole rows; the unresolved rest re-close)
+            for _store, _r in ([(PASSES, _r) for _r in _wc.promoted]
+                               + [(FAILURES, _r) for _r in _wc.refused]):
+                with _store.open("a", encoding="utf-8") as fh:
+                    fh.write(json.dumps(_r, ensure_ascii=False) + "\n")
+            for _r in _wc.promoted:
+                # F10 / CL-06's registration need, on the PROMOTED pass
+                _need = _ccm.registration_need(
+                    run_on=run_on, instrument=_r.get("instrument"),
+                    interval=_r.get("interval"),
+                    strategy_id=_r.get("strategy_id"),
+                    family=_r.get("family"),
+                    source=_r.get("batch_cost_source"),
+                    basis=_r.get("batch_cost_basis"))
+                if _need is not None:
+                    with (STATE / _ccm.REGISTRATION_NEEDS_BASENAME).open(
+                            "a", encoding="utf-8") as fh:
+                        fh.write(json.dumps(_need, ensure_ascii=False) + "\n")
+            with BATCH_CONTROL.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(_wc.record(closed_on=run_on),
+                                    ensure_ascii=False) + "\n")
+            log(f"batch control {_wc.week}: {_wc.control.summary()}; "
+                f"{len(_wc.promoted)} promoted, {len(_wc.refused)} refused")
+        if _due.late:
+            log(f"batch control: {len(_due.late)} pending pass(es) dated into "
+                "a closed week wait for the next week to close")
+    except Exception as exc:                            # noqa: BLE001
+        log(f"batch control UNAVAILABLE ({type(exc).__name__}: {exc}); "
+            "pending passes stay PENDING, none promoted")
     idx = {c: 0 for c in classes}
     cells_run = 0
 
@@ -4341,29 +4431,26 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                          + "\n")
         if final:
             STATE.mkdir(parents=True, exist_ok=True)
-            with PASSES.open("a", encoding="utf-8") as fh:
+            # F176 / CL-697 (RULED f5c169cc): a pass waits for its week's BHY
+            # batch control. ~~`with PASSES.open("a", ...)`~~ — struck: the
+            # closer in `main` promotes it to PASSES or refuses it to
+            # FAILURES once the week has closed (`batch_control.close_due`).
+            # the cost route F10 / CL-06's registration need reads, carried on
+            # the pending row so the need is written at PROMOTION
+            row["batch_cost_source"] = cost_source
+            row["batch_cost_basis"] = cost_basis
+            with PENDING.open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps(row, ensure_ascii=False)
                          + "\n")
-            # F10 / CL-06: a pass the order edge cannot price names its own
-            # unblock NOW — a dated registration for this instrument — rather
-            # than being refused weeks later at T2 with no record asking for
-            # the act (5 of 15 T2 rows on 2026-10-12). One row per pass; the
-            # reader `cell_cost.open_registration_needs` folds them per
-            # INSTRUMENT and drops any the registry has priced since.
-            _need = _ccm.registration_need(
-                run_on=use_run_on, instrument=sym, interval=hunt_iv,
-                strategy_id=strategy.strategy_id, family=family,
-                source=cost_source, basis=cost_basis)
-            if _need is not None:
-                with (STATE / _ccm.REGISTRATION_NEEDS_BASENAME).open(
-                        "a", encoding="utf-8") as fh:
-                    fh.write(json.dumps(_need, ensure_ascii=False) + "\n")
-                log(f"  [{sym}] PASS IS NOT PRICEABLE AT T2 — registration "
-                    f"need recorded ({_ccm.REGISTRATION_NEEDS_BASENAME})")
+            # ~~F10 / CL-06: the registration need written here, at
+            # judgement~~ — moved, same call, to the batch closer in `main`
+            # (F176 / CL-697): a pass the week's BHY refuses must leave no
+            # registration need behind. The need still precedes T2.
             # NEVER STOP THE LOOP (operator, 2026-08-30): the
             # pass is on the file for the monitor; continue.
             log(f"\n*** FINAL PASS: {strategy.strategy_id} "
-                f"({family} on {sym}) — recorded, continuing ***")
+                f"({family} on {sym}) — PENDING its week's BHY batch "
+                f"control, continuing ***")
     _cg.refresh_gaps(run_on)      # F03: one item per missing input, refreshed
     return n_next, cells_run
 
