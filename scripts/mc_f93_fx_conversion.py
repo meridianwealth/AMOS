@@ -341,6 +341,18 @@ def _joined(gaps):
     return tuple(out)
 
 
+def gap_text(gaps) -> str:
+    """The gaps' TEXT: `_joined`'s sentences joined by one space.
+
+    *Dated note, 2026-11-16 (F118 / CL-735, session A7; a self-resolved section 46.3 gate repair under
+    R-F118-1, addendum 939, PROVISIONAL; prediction committed first, af1ff659):* ~~I8 compared the
+    `_joined` tuples~~. Those matched only the 1,025-character shape. CL-399's fix (e57bf3be) split the
+    same text into six sentences, and I8 read RED with no gap's content changed. Amendment 1's words:
+    the leftover is read as the sentence it always was, and ANY other gap change still reads RED. The
+    comparison stays exact on every character, so only a re-split at a space reads as equal."""
+    return " ".join(_joined(gaps))
+
+
 def i8():
     """Every row, both sides, four sizes, known by the day before the record:
     the built registry's total and gaps equal the pre-fold registry's. The one
@@ -375,7 +387,7 @@ def i8():
                         return False
                     if a.total_bps != b.total_bps:
                         return False
-                    if _joined(a.stated_gaps) != _joined(b.stated_gaps):
+                    if gap_text(a.stated_gaps) != gap_text(b.stated_gaps):
                         return False
     return True
 

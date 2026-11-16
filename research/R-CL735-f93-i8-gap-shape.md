@@ -79,3 +79,11 @@ are re-run inside the gate. The result is appended below, after the run.
 **Agreement:** the pre-registration, the measurement and CL-399's record agree that no gap's content changed. They
 disagree with the gate's code, which is the one thing this repair changes. Kerr argues against post-hoc criteria,
 and the answer is that this reading was pre-registered first.
+
+## Result (written after the runs, 2026-11-16)
+
+Measured after the change: `scripts/mc_f93_fx_conversion.py --seed 20261026` and `--seed 20261116` both read
+**GREEN: invariants 11 of 11 GREEN; plants RAN 11, RED 11**, with the decision adopting D_AUTO, as the record builds.
+The decision on seed 20261026 is identical to the pre-change run. `tests/test_cl735_f93_i8_gap_shape.py`: a
+one-character text plant reads as a change, and the sentence and character splits read as unchanged. Every
+prediction held. The gate leaves `config/promotion_carried.json`.
