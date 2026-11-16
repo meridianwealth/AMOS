@@ -451,3 +451,4 @@ The pointers sessions use most (measured):
 - Which clock is a daily file on, in which period, and how are two series joined by date without pairing returns a day apart? → `adaptive_apex/series/series_clock.py`
 - Which commit is fit to run, and how does a session in its own worktree land? → `adaptive_apex/governance/promotion.py`
 
+2026-11-16 — Release review / question register / Stage-1 status → use the question-register skill (governance/question_register/AGENT.md).
