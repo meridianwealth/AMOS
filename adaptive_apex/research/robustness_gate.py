@@ -144,6 +144,26 @@ GATE_ONE_DOORS: tuple = (
     "sample_sufficiency", "parameter_plateau", "regime_lag",
     "cost_speed_limit", "kc1_risk_gate", "kc2_return_floor", "kc3_fragility")
 
+#: CL-719 (F01; the CL-03 re-open with CL-715 folded in, ruled option (A) by
+#: Hussain, "recommendation taken", ledger 37c72257). The regime_lag door is
+#: scoped to strategies that CONSUME a regime label. For one that consumes none,
+#: a late label cannot reach its position, so the door is recorded PASSED with
+#: no value and no threshold, on this branch, with the caller's reason, exactly
+#: as the hold route already recorded it. Research: research/R-CL719-regime-lag-door.md
+#: (no series-only statistic reached R-I50's bar; no judged strategy reads a label).
+NO_REGIME_CONSUMER = "no_regime_consumer"
+
+
+class _ConsumerUnstated:
+    """`assemble`'s default for `regime_consumer`: the caller did not state it,
+    so the door reads exactly as it did before CL-719 (median lag vs hold)."""
+
+    def __repr__(self) -> str:                      # pragma: no cover
+        return "CONSUMER_UNSTATED"
+
+
+CONSUMER_UNSTATED = _ConsumerUnstated()
+
 #: Doors retired by ruling: still COMPUTED and recorded, never gating. The
 #: value is the ruling that retired it and the register entry that re-raises
 #: it, so a reader of a retired record can follow it to both.
@@ -360,6 +380,13 @@ def assemble(*,
              median_hold_bars: Optional[float],
              lag_door_passed: Optional[bool] = None,
              lag_reason: str = "",
+             #: CL-719 (ruled option (A), ledger 37c72257): WHICH decision of
+             #: this strategy consumes a regime label. None = none does, so
+             #: the door is recorded VACUOUS (`NO_REGIME_CONSUMER`) with
+             #: `lag_reason`, which is then required. A name = the door is
+             #: judged as before, for that consumer. Left unstated, the door
+             #: reads exactly as before CL-719, so no caller changes silently.
+             regime_consumer=CONSUMER_UNSTATED,
              resampled_p95_drawdown: Optional[float],
              drawdown_limit: Optional[float],
              drawdown_reason: str = "",
@@ -441,7 +468,19 @@ def assemble(*,
     # 3 — regime lag. The comparison itself lives in LagMeasurement; the
     # caller passes its outcome so this module does not re-decide the
     # more-misses-than-catches rule.
-    if lag_door_passed is None and (median_lag_bars is None
+    # CL-719: a strategy that consumes no regime label is recorded vacuous.
+    _consumer = (None if regime_consumer is CONSUMER_UNSTATED
+                 else regime_consumer)
+    if regime_consumer is None:
+        if not (lag_reason or "").strip():
+            raise ValueError(
+                "regime_consumer=None records the regime_lag door VACUOUS, and a "
+                "vacuous door needs its reason (lag_reason): a pass with nothing "
+                "said is the silence addendum 94 forbids")
+        doors.append(_door("regime_lag", passed=True, value=None,
+                           threshold=None, reason=lag_reason,
+                           branch=NO_REGIME_CONSUMER, scale="bars"))
+    elif lag_door_passed is None and (median_lag_bars is None
                                     or median_hold_bars is None):
         doors.append(_door("regime_lag", passed=None, value=median_lag_bars,
                            threshold=median_hold_bars,
@@ -458,10 +497,13 @@ def assemble(*,
         supplied = lag_door_passed is not None
         outcome = (lag_door_passed if supplied
                    else median_lag_bars < median_hold_bars)
+        _why = (lag_reason or
+                f"median lag {median_lag_bars} vs hold {median_hold_bars}")
+        if _consumer:
+            _why = f"{_why} (regime consumer: {_consumer})"
         doors.append(_door("regime_lag", passed=outcome,
                            value=median_lag_bars, threshold=median_hold_bars,
-                           reason=lag_reason or
-                           f"median lag {median_lag_bars} vs hold {median_hold_bars}",
+                           reason=_why,
                            comparison=None if supplied else "<",
                            branch="caller_outcome" if supplied else "median_lag",
                            scale="bars"))

@@ -1785,6 +1785,20 @@ def mark(cell, outcome, *, tier=None, family=None, judged=None,
 
 LIVE_LAG = STATE / "bg_regime_lag_live.json"
 
+#: CL-719 (F01, ruled option (A) by Hussain, ledger 37c72257): the reason the
+#: judge records on its vacuous regime_lag door. It names the one place the
+#: creation loop DOES read a filtered label, so the scope is stated honestly.
+#: Measured in research/R-CL719-regime-lag-door.md (dated correction of
+#: 2026-11-16).
+REGIME_LAG_SCOPE_REASON = (
+    "vacuous: this strategy consumes no regime label, so a late label cannot "
+    "reach its position (CL-719, ruled option (A)). The creation loop's pilot "
+    "(pilot_test) does count FILTERED labels and kills a window spanning fewer "
+    "than two; a late label can move that count (10 of 96 two-state synthetic "
+    "windows read one label), a selection check outside this door. The "
+    "stale-share shadow below is recorded on the cell's own dev window"
+)
+
 #: F02 / CL-03 (addendum 623): one stale-share shadow reading per
 #: (instrument, interval, last dev bar). Keyed on the dev window's END so a
 #: `--continuous` sweep that has rolled forward measures again, and a second
@@ -1828,7 +1842,14 @@ def stale_share_shadow_for(inst_key, interval, dev_series):
 def class_dial(cls, series, run_on, pool_ids):
     """The dial, then the C9 comparison: the live regime lag (the tester's
     period rows, `dials_vs_f28.regime_lag`) against it — recorded beside
-    the dials, a declared absence until the live twin writes one."""
+    the dials, a declared absence until the live twin writes one.
+
+    **RETIRED 2026-11-16 (CL-719, ruled option (A); CL-715 resolved by
+    retirement).** `judge_survivor` no longer calls this: the door it fed is
+    scoped to regime consumers and none is judged. Kept defined, unchanged,
+    because the counterfactual harness's seed is pinned to its measurement
+    (`loop_sandbox.loop_dial_statistic`) and the dial store it wrote is the
+    record of what the door once read. Nothing in the loop calls it."""
     dial = _class_dial_measure(cls, series, run_on, pool_ids)
     try:
         live = json.loads(LIVE_LAG.read_text(encoding="utf-8")) \
@@ -2434,19 +2455,21 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
             exposure=_sd.exposure_for_kc(_sb, len(closes)), closes=closes,
             cost=cost)
 
-    cls = "24-7" if inst_key.endswith(".CC") else \
-          "24-5" if inst_key.endswith(".FOREX") else "session"
-    dial = class_dial(cls if interval == "1d" else
-                      f"{cls}@{interval}", series, run_on, pool_ids)
+    # CL-719 (ruled option (A), ledger 37c72257): no family judged here reads a
+    # regime label, so the regime_lag door is recorded vacuous with its reason,
+    # and the class dial is no longer measured or read here (CL-715: it read
+    # the holdout). ~~`dial = class_dial(cls ..., series, run_on, pool_ids)`~~
+    # struck; `class_dial` stays defined, retired, for the record it wrote.
     lag_shadow = stale_share_shadow_for(inst_key, interval,
                                         series[:dev_end_i])
 
     g1 = assemble(
         observations=len(held), min_track_record=mintrl,
         mintrl_reason=why, plateau_passed=plateau_ok,
-        plateau_reason=plateau_why, median_lag_bars=dial,
+        plateau_reason=plateau_why, median_lag_bars=None,
         median_hold_bars=(_sd.median_hold(_sb, _dev_raw) if _sb is not None
-                          else median(episodes)), lag_reason="",
+                          else median(episodes)),
+        regime_consumer=None, lag_reason=REGIME_LAG_SCOPE_REASON,
         resampled_p95_drawdown=p95, drawdown_limit=dd_lim,
         drawdown_reason=dd_why, cost_sr_per_year=cost_sr,
         family_cost_ceiling=ceiling,

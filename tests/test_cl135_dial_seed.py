@@ -226,10 +226,13 @@ def test_twin_one_instrument_per_class_judges_the_same_dial_in_either_order(esta
 # ---------------------------------------------------------------- the loop
 
 def test_the_class_key_is_the_loops_own_two_lines():
-    assert ('cls = "24-7" if inst_key.endswith(".CC") else \\\n'
-            '          "24-5" if inst_key.endswith(".FOREX") else "session"') in LOOP_SRC
-    assert ('dial = class_dial(cls if interval == "1d" else\n'
-            '                      f"{cls}@{interval}", series, run_on, pool_ids)') in LOOP_SRC.replace("\r\n", "\n")
+    """CL-719 (ruled option (A), ledger 37c72257) RETIRED the class dial from the
+    judge: `judge_survivor` no longer computes the key or calls `class_dial`, so
+    the loop has no key lines left to pin. ~~the loop's two key lines are in its
+    source~~ struck 2026-11-16. What stays pinned is the helper's mapping, which
+    the harness still seeds with until its own retirement row lands."""
+    assert not [ln for ln in LOOP_SRC.splitlines() if ln.strip().startswith("dial = class_dial(")]
+    assert "regime_consumer=None, lag_reason=REGIME_LAG_SCOPE_REASON" in LOOP_SRC
     assert [sb.dial_class_key(*c) for c in (("X.CC", "1d"), ("X.CC", "4h"), ("Y.FOREX", "1d"),
                                             ("SPY", "1d"), ("SPY", "15m"))] == \
         ["24-7", "24-7@4h", "24-5", "session", "session@15m"]

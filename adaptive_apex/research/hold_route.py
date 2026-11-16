@@ -289,7 +289,10 @@ def judge_hold(dev: Sequence[float], held: Sequence[float], *,
         observations=len(held), min_track_record=mintrl, mintrl_reason=mintrl_reason,
         plateau_passed=True,
         plateau_reason="vacuous: zero parameters, nothing to be fragile in (2026-08-28 ruling)",
-        median_lag_bars=0.0, median_hold_bars=float(len(dev)),
+        # CL-719: stated as no regime consumer, where the vacuity was faked as a
+        # 0.0 lag. ~~median_lag_bars=0.0~~ struck.
+        median_lag_bars=None, median_hold_bars=float(len(dev)),
+        regime_consumer=None,
         lag_reason="vacuous: no regime label is consumed",
         resampled_p95_drawdown=p95, drawdown_limit=dd_limit, drawdown_reason=dd_reason,
         cost_sr_per_year=cost_sr, family_cost_ceiling=ceiling,

@@ -351,3 +351,59 @@ circular, and against a known truth no series-only option reaches the bar.
   weak detector, admitted below R-I50's bar.
 - **(C)** Keep the status quo (an inert door) with CL-715's dev-window fix
   (R-CL715).
+
+## Dated correction to the B3 audit, 2026-11-16 (session A2; found by amos-assistant)
+
+**What was wrong.** Step 2's B3 says *"today no deployed decision acts on a
+filtered regime label"*. That missed one consumer:
+- `adaptive_apex/research/pilot_test.py` KILLS a candidate whose pilot window
+  *"spanned fewer than two distinct regime labels"*. The check is
+  `if len(states) < 2`, and it counts FILTERED labels.
+- It is called from `scripts/loop_background.py` with `regime_labels=plabels`.
+
+It is a creation decision on the label, not a position. The B3 claim holds
+for positions only. The fabric and tester loops read no regime label
+(amos-assistant's grep, 2026-11-16).
+
+**Can a late label change the pilot's count? Yes, measured.** In the PILOT
+leg of `scripts/measure_cl719_stale_share.py`: 200 known-regime windows of 120
+bars, before a split at 70% of the series.
+- Of the 96 windows that truly span both volatility states, 10 read fewer
+  than two filtered labels. That is a kill that lateness (or a miss) can cause.
+- Of the 104 windows that truly span one state, 62 read two or more labels.
+  The filtered count also splits a volatile state by direction and flips on
+  noise.
+
+So the count is a noisy proxy for regime diversity in both directions. On the
+live pool (`data/trials/kc4_pool.jsonl`, read-only), 648 pilots were killed on
+the label rule, and 625 of them were also killed on the trade count. **23 turned
+on the label rule alone.**
+
+**What follows.** Option (A)'s vacuous reason must state the pilot's use, and
+it does (`loop_background.REGIME_LAG_SCOPE_REASON`). Whether the pilot's
+label rule should change is a separate question, not this door. It is
+recorded here as a finding and not acted on.
+
+## Built (option (A), ruled by Hussain "recommendation taken", ledger 37c72257)
+
+- `robustness_gate.assemble` gains `regime_consumer`:
+  - `None` records the door PASSED, with no value and no threshold, on
+    branch `no_regime_consumer`, with a required reason;
+  - a name keeps the comparison and names the consumer;
+  - left unstated (`CONSUMER_UNSTATED`), the door reads exactly as before, so
+    the calibration and measurement scripts are unchanged.
+- `judge_survivor` states `regime_consumer=None` with
+  `REGIME_LAG_SCOPE_REASON` and no longer calls `class_dial`. CL-715 is
+  resolved by retirement: the holdout-reading dial is neither measured nor
+  read by the judge.
+- The stale-share shadow stays on `series[:dev_end_i]`.
+- The hold route states `regime_consumer=None`, where it used to fake the
+  vacuity with a 0.0 lag.
+- Plants: `tests/test_cl719_regime_lag_scope.py`.
+
+**A consequence, stated.** `bg_regime_dials.json` and
+`bg_regime_lag_live.json` stop being rewritten by the judge.
+`HC.store_liveness` learns each store's cadence and has no way to be told a
+store was retired on purpose, so it will name them as stopped once their
+deadlines pass. That is the checker telling the truth, and the missing
+retirement is logged as its own row.

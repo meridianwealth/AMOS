@@ -167,6 +167,33 @@ def centred_labels(window, *, vol_quantile: float = 0.70):
     return out
 
 
+def pilot_leg(seeds: int, bars: int, window: int = 120):
+    """PILOT leg (2026-11-16): `pilot_test` kills a candidate whose pilot window
+    spans fewer than two DISTINCT filtered labels. On known-regime worlds, how
+    often does the filtered count read < 2 while the TRUE window spans both
+    volatility states (a kill lateness can cause), and the reverse? Windows
+    are the `window` bars before a split at 70% of the series, as the pilot's
+    "block immediately before held-out start"."""
+    lost = gained = both_true = 0
+    total = 0
+    for s in range(seeds):
+        for k in range(10):
+            w, states = _series_with_truth(random.Random(7390 + 100 * s + k), bars)
+            f = filtered_labels(w)
+            end = int(0.7 * len(w))
+            seg = range(end - window, end)
+            fl = {f[w[i]["ts"]][0] for i in seg if w[i]["ts"] in f}
+            f_vol = {("LOW" if x == "LOW_VOLATILITY_RANGE" else "VOL") for x in fl}
+            t_vol = {states[i] for i in seg}
+            total += 1
+            both_true += len(t_vol) == 2
+            lost += len(fl) < 2 and len(t_vol) == 2
+            gained += len(fl) >= 2 and len(t_vol) < 2
+    print(f"PILOT {total} windows of {window} bars: true window spans both volatility states in {both_true}; "
+          f"filtered count < 2 while true spans 2: {lost}; filtered >= 2 while true spans 1: {gained}")
+    return lost, gained, total
+
+
 def null_vs_regimes(seeds: int, bars: int):
     res = {}
     for regimes in (False, True):
@@ -197,6 +224,7 @@ def main(argv=None) -> int:
         live(a.failures)
     null_vs_regimes(a.seeds, a.bars)
     truth_vs_proxy(a.seeds, a.bars)
+    pilot_leg(a.seeds, a.bars)
     return 0
 
 
