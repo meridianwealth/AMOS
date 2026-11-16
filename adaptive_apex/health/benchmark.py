@@ -1949,6 +1949,9 @@ FAULT_CLASS: Dict[str, str] = {
     # loop import closure reaches handoff_check via clear_rule -> dispatcher
     # (CL-601's mechanism, second route)
     "CL-731": "K00:design",
+    # three row readers added after the CL-672 census pin, not through
+    # jsonl_rows.lines
+    "CL-732": "K03",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

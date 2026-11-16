@@ -1359,7 +1359,7 @@ CLUSTERS = (
     Cluster(
         key="F98-IN-PLACE-STORE-WRITES",
         mechanism="standing loops rewrite stores in place (truncate then write) while the daemon manager restarts them with a forced tree kill, so a restart, crash or power loss mid-write leaves a torn store",
-        rows=("336", "351", "438", "544", "672"),
+        rows=("336", "351", "438", "544", "672", "732"),
         founded_on=("336",),
         files=("adaptive_apex/runtime/durable_replace.py", "scripts/daemon_manager.py"),
         tier=2,
