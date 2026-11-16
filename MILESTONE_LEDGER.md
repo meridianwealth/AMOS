@@ -102049,3 +102049,55 @@ FILES.
 
 Tests (focused): test_backup, test_cl616_role_registry and test_cl727_g4_acknowledged, 111 collected, 111 passed;
 test_backup.py 29 of 29 before and after.
+
+## Addendum 1226 — F11 / CL-725 FIXED: the decay monitor's refit route. A state the pinned fit refused for lack of observations gains a dated, superseding parameter set once the record holds the floor, from the build day on; nothing recorded is back-dated or rescored (session A5, worktree wt-A5, 2026-11-16)
+
+**The go-ahead, carried.** amos-assistant, 2026-11-16 ~12:20Z: F33's fit pin is engineering's to change, not a ruling (addendum 638's RULINGS line reads none; the pin is R1, derived from data). So no ruling was owed and none is asked.
+
+The research is `research/R-CL725-exit-refit-route.md` (Route, Differential, Gap, Classification, Pre-mortem, graded sources, Reconciliation, own measurement, simulation leg, break test, Agreement), beside `research/R-CL04-regime-sizing-multipliers.md` section 13.6 (E1).
+
+**The gap (R3).** Missing: any route by which a state the pinned fit refused for lack of observations gains a model once the record holds enough of them. What the system did without it: `scripts/cross_asset_loop.py` fitted the decay monitor once, on the share pinned through `HISTORY_THROUGH`, and never again. RISK_ON_TREND had 149 observations there, so every RISK_ON call was recorded at the 2021-23 base rate 0.342, while the log came to hold 694.
+
+**What was built (9d5b3577).**
+- **`adaptive_apex/runtime/regime_exit.py`.**
+  - `needs_refit` names the states a set answers with no model for lack of observations that now have 200. Only a COUNT refusal reopens, so the route is bounded at once per state.
+  - `refit_states` fits those states on every observation at or before its span end. It CARRIES every other state's entry unchanged, closes the replaced set with `effective_to`, and names it in `supersedes`, following `regime_parameters.py`. It refuses a set that would answer before its data ended, or before the set it replaces began.
+- **`scripts/cross_asset_loop.py`.**
+  - `refit_route` walks the bars from `REFIT_ROUTE_FROM` on. At bar j it counts the observations whose five-bar outcome had arrived by bar j-1, and refits through j-1, effective from j. It does this for the monitor and the aligned monitor in one act.
+  - The startup sweep and every poll bar run the same path, so a restart reproduces the chain.
+  - `score_recorded_calls` now also reports `monitor_by_state`.
+- **`REFIT_ROUTE_FROM` = 2026-11-16.** R1: a fact, the build day. The newest call on the log is dated 2026-11-12. The route is never back-dated to the crossing day (RISK_ON: 2023-12-11), because the log already records the pinned set's answer for those bars.
+
+**What the mechanism does that the check does not require.**
+- It carries fitted states unchanged, so RISK_OFF's forward record is unbroken.
+- It refits the aligned monitor too.
+- It has one path for the sweep and the poll.
+- It is bounded.
+- It scores each state apart.
+
+**Measured on the live stores** (derived from data: the call log's 1,330 PANEL-I2 / CROSS-2 calls and `cross_asset_panel_i2.json`, 3,980 rows, newest 2026-11-12):
+- Arrived outcomes per state: RISK_ON 694, RISK_OFF 609, DISLOCATION 22.
+- With the shipped route day there is no refit yet, and nothing recorded is touched.
+- Counterfactual, with the route from 2026-11-04: one refit, RISK_ON on 691 observations. Its vix weight is +0.962, the sign of the module docstring's +1.30σ.
+- DISLOCATION stays refused, by E1's evidence.
+- The forward score as recorded: monitor AUC 0.801 over 261 MODEL calls, every one RISK_OFF.
+
+**Plants.** `tests/test_cl725_exit_refit_route.py`, 11 tests, new. Its world is dated so that bar 1300 is the shipped `REFIT_ROUTE_FROM`.
+- The plant `test_a_refused_state_gains_a_model_once_it_crosses_the_floor` is RED on HEAD 053c3934 for its behaviour (*"assert 'BASE_RATE' == 'MODEL'"*). It was run in a `git archive` export.
+- The twin `test_the_twin_a_state_under_the_floor_stays_at_its_base_rate` is GREEN.
+
+**Still open, stated.**
+- The route acts on the first panel bar dated on or after 2026-11-16, and only once a release built from a commit containing 9d5b3577 is adopted.
+- The loop has taken no bar since 2026-11-12. That stall was offered for the door on 2026-11-16 and is not logged by this build.
+- E2 to E4 (CL-04 note 13.3 to 13.5) are next under F11.
+
+**THE TEST FILES EDITED.** New: `tests/test_cl725_exit_refit_route.py`, 11 collected. No existing test file was edited.
+
+SUITE.
+- Focused, under the rule of ledger note 20690e1e: 155 collected, 155 passed.
+- The census, decline, loop-stage, store-class and inventory tests: 156 passed.
+- The full gate is the close's.
+
+RULINGS: none owed and none self-resolved. The F33 pin was answered as engineering's by amos-assistant, from addendum 638.
+
+FILES. `adaptive_apex/runtime/regime_exit.py`, `scripts/cross_asset_loop.py`, `tests/test_cl725_exit_refit_route.py`, `research/R-CL725-exit-refit-route.md` (all 9d5b3577); `MILESTONE_LEDGER.md` (this addendum).
