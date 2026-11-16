@@ -1932,6 +1932,11 @@ FAULT_CLASS: Dict[str, str] = {
     # a recorder fitted once on a pinned window with no refit route: states
     # under the fit floor stay at a base rate forever
     "CL-725": "K00:design",
+    # nightly task result recorded by the watcher, read only by the nightly
+    # that is failing
+    "CL-726": "K07",
+    # backup G4 refusal recorded daily, raised RED, owned and read by nobody
+    "CL-727": "K07",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

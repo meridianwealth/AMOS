@@ -1404,7 +1404,7 @@ CLUSTERS = (
     Cluster(
         key="F104-NO-BACKUP",
         mechanism="nothing copies the estate off its one disk: the repo branch, the vault and the evidence branch are hundreds of commits ahead of their remotes and the live stores, releases and evidence snapshots exist on C: only",
-        rows=("368", "472"),
+        rows=("368", "472", "727"),
         founded_on=("368",),
         files=("adaptive_apex/governance/live_stores.py", "adaptive_apex/governance/evidence_snapshot.py"),
         tier=1,
@@ -1553,7 +1553,7 @@ CLUSTERS = (
     Cluster(
         key="F120-NIGHTLY-OVER-ITS-LIMIT",
         mechanism="the nightly health run is longer than the time limit of the scheduled task that starts it, and nothing reads the task's own result",
-        rows=("434",),
+        rows=("434", "726"),
         founded_on=("434",),
         files=("scripts/run_health_checker.py",),
         tier=2,
