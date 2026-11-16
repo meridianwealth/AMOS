@@ -351,7 +351,7 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
               held: Dict[str, str], known: Iterable[str],
               tiers: Optional[Dict[str, int]] = None, alone: Iterable[str] = (),
               building: Iterable[str] = (), gate: Optional[Dict[int, Sequence[int]]] = None,
-              deferred: Optional[Dict[str, List[str]]] = None) -> Pick:
+              deferred: Optional[Dict[str, List[str]]] = None, trading=None) -> Pick:
     """Pure. The first cluster of `batch` in build-wave order that is on the
     board, not finished, not OPEN to any session (`held`: key -> session) and
     READY. When no batch cluster is ready, the first ruling-blocked one is
@@ -372,7 +372,13 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
     DEFERRED (CL-703): a cluster in `deferred` (key -> its rows, `deferred_clusters`) is one whose every open
     row he ruled while holding its question to a named later occasion. It is skipped, for build AND for
     research: research-only is the hand for a question waiting on him NOW, and this one he stood down
-    (R-CL221-1 (iv), addendum 1060). It comes back when the record changes, never on a reading of ours."""
+    (R-CL221-1 (iv), addendum 1060). It comes back when the record changes, never on a reading of ours.
+
+    TRADING ORDER (F168 / CL-683, R-CL683-1, ledger note under addendum 1251): `trading` is
+    `trading_constraint.order_for`'s reading, or None while no weekly record exists, when the order above stands
+    unchanged (the ruling's part 4). Given, it sorts AHEAD of the tier and wave order, for build and for research
+    alike: clusters on today's CONSTRAINT first, then, while the pipeline share of hands is under the floor,
+    trading-pipeline clusters before estate ones. A priority, not a block: it never holds a cluster back."""
     if batch is None:
         return Pick(None, why="no approved batch stands: the dispatcher hands nothing outside one")
     finished, known = set(finished), set(known)
@@ -407,9 +413,16 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
     # building but tier 1 and 2 should be delegated first". Every approved tier-1/2 cluster free to hand goes before
     # any gated tier; once none is left to hand, the gated tier is handed for BUILD at once, whatever is in flight.
     # It supersedes the block of 2026-10-06 as built for CL-669 and its two refinements of the same day.
+    def first(key_):                                # CL-683: () when no weekly record exists
+        return trading.key(key_) if trading is not None else ()
+
     def order(item):
         (wave_i, pos), key_ = item
-        return (1 if tiers.get(key_, 0) in gate else 0, wave_i, pos)
+        return first(key_) + (1 if tiers.get(key_, 0) in gate else 0, wave_i, pos)
+
+    def trading_why(key_):
+        w = trading.why(key_) if trading is not None else ""
+        return f"; {w}" if w else ""
 
     for (wave, _), key in sorted(ready, key=order):
         if alone_building:
@@ -420,12 +433,12 @@ def pick_next(batch: Optional[Batch], waves: Sequence[Sequence[str]], *,
                     why=f"the first approved cluster in build order (wave {wave})"
                         + ("" if tiers.get(key, 0) not in gate or lower else
                            f"; no tier-1/2 cluster is left to hand, so tier {tiers.get(key)} is handed to build "
-                           "(Hussain 2026-11-12: a priority, not a block)"))
+                           "(Hussain 2026-11-12: a priority, not a block)") + trading_why(key))
     if research:
-        key = research[0]
+        key = min(enumerate(research), key=lambda t: first(t[1]) + (t[0],))[1]
         return Pick(key, research_only=True, blocked_by=list(blocked[key]), skipped=skipped,
                     why=f"no approved cluster is ready; {RESEARCH_ONLY} by "
-                        f"{', '.join(blocked[key])}")
+                        f"{', '.join(blocked[key])}" + trading_why(key))
     if held_back:
         key = min((rank[k], k) for k in held_back)[1]
         return Pick(key, research_only=True, hold="order", blocked_by=list(held_back[key]), skipped=skipped,
@@ -545,6 +558,10 @@ class Reading:
     #: F191 / CL-730: the close queue `free` was read from (`close_queue.fold`'s), so the hand's own one-hand
     #: check reads the same queue. None: `dispatch` reads it again, under the same hand lock.
     jobs: Optional[dict] = None
+    #: F168 / CL-683: `trading_constraint.order_for`'s reading `pick` was made with, None while no weekly record
+    #: exists (or it could not be read, then named in `unread`); `trading_note` says which.
+    trading: Optional[object] = None
+    trading_note: str = ""
 
 
 def waves_view(fc, live_rows=None):
@@ -623,13 +640,24 @@ def read_world(session: str, *, live=None, assign_root=None) -> Reading:
             unread.append(f"the deferred rulings ({type(exc).__name__}: {exc}): a deferred cluster may be handed")
     held = {k: h[-1].session for k, h in state.items() if h and h[-1].state == "OPEN"}
     table = {c.key: c for c in fc.CLUSTERS}
+    # F168 / CL-683 (R-CL683-1): the constraint and the floor, read from the weekly trading record; none yet, the
+    # present order stands (its part 4), and an unreadable record is named and leaves the order as it was
+    trading, trading_note = None, ""
+    try:
+        from adaptive_apex.governance import trading_constraint as TCN
+        trading = TCN.order_for(TCN.read_record(live), {k: c.files for k, c in table.items()}, events)
+        trading_note = (trading.line() if trading is not None else
+                        "TRADING CONSTRAINT: no weekly record yet, so the present order stands (R-CL683-1, part 4)")
+    except Exception as exc:          # noqa: BLE001 - named in `unread`; the order is then the present one
+        trading = None
+        unread.append(f"the weekly trading record ({type(exc).__name__}: {exc}): the present order stands")
     # CL-669 / CL-670: the tier gate and ALONE, which `--waves` prints, are ALWAYS given here
     pick = pick_next(batch, waves, blocked=blocked, finished=finished, held=held, known=table,
                      tiers={k: c.tier for k, c in table.items()},
                      alone={k for k, c in table.items() if c.alone},
                      building=building(state, jobs), gate=dict(getattr(fc, "TIER_GATE", {3: (1, 2)})),
-                     deferred=deferred)
-    out = Reading(session, free, why, batch, pick, unread=unread)
+                     deferred=deferred, trading=trading)
+    out = Reading(session, free, why, batch, pick, unread=unread, trading=trading, trading_note=trading_note)
     if pick.cluster:
         c = table[pick.cluster]
         out.rows = [f"CL-{r}" for r in fc.open_in(c, live_rows)]
@@ -812,6 +840,8 @@ def render(r: Reading) -> List[str]:
     else:
         out.append(f'BATCH {r.batch.batch_id} ({r.batch.on}, {len(r.batch.clusters)} cluster(s)): '
                    f'Hussain: "{r.batch.quote}"')
+    if r.trading_note:
+        out.append(r.trading_note)
     for k, why in r.pick.skipped:
         out.append(f"  skipped {k}: {why}")
     if r.pick.cluster:

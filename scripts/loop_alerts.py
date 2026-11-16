@@ -253,6 +253,17 @@ def cycle(root: str, *, now: float, day: str, hour: int, sender, configured: boo
                 ob.append(root, {**base, "kind": "failed", "result": str(res.get("error") or "send failed")[:200]})
                 summary["digest"] = "failed"
 
+    # F168 / CL-683 (R-CL683-1, ledger note under addendum 1251): on a Monday the headline's counts for the ISO
+    # week just ended are appended ONCE to the weekly trading record, which the dispatcher reads the constraint
+    # and the floor from (`governance/trading_constraint`). Any day but Monday it is a no-op; a failure is named
+    # in the summary and never holds a send
+    from adaptive_apex.governance import trading_constraint
+    try:
+        rec = trading_constraint.record_week(root, day=day)
+        summary["trading_record"] = rec["week"] if rec else "unchanged"
+    except Exception as exc:                                # noqa: BLE001 - named, never silent
+        summary["trading_record"] = f"UNREAD ({type(exc).__name__}: {str(exc)[:80]})"
+
     # the activity section (F129, R-CL514-1): the digest's second message, because the
     # digest alone already reaches most of Telegram's limit and a cut would lose its tail.
     # Its own row, so a failed section retries without re-sending the digest.

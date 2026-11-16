@@ -1,0 +1,240 @@
+{
+ "gate": "mc_cl683_trading_constraint",
+ "seeds": [
+  7,
+  11,
+  683
+ ],
+ "lambdas": [
+  2,
+  4,
+  6,
+  10
+ ],
+ "weeks": 26,
+ "series": 400,
+ "hands": 120,
+ "false_max": 0.1,
+ "floor": 0.6,
+ "p_pipeline": 0.532967032967033,
+ "results": {
+  "7": {
+   "A": {
+    "2": {
+     "false": {
+      "week-on-week": 0.28369565217391307,
+      "non-strict-4": 0.07228260869565217,
+      "shipped": 0.0035869565217391303
+     },
+     "caught_true_decline": {
+      "week-on-week": 0.4375,
+      "non-strict-4": 0.22,
+      "shipped": 0.0175
+     }
+    },
+    "4": {
+     "false": {
+      "week-on-week": 0.4092391304347826,
+      "non-strict-4": 0.08282608695652174,
+      "shipped": 0.01358695652173913
+     },
+     "caught_true_decline": {
+      "week-on-week": 0.5025,
+      "non-strict-4": 0.2325,
+      "shipped": 0.05
+     }
+    },
+    "6": {
+     "false": {
+      "week-on-week": 0.43630434782608696,
+      "non-strict-4": 0.06923913043478261,
+      "shipped": 0.017934782608695653
+     },
+     "caught_true_decline": {
+      "week-on-week": 0.5375,
+      "non-strict-4": 0.23,
+      "shipped": 0.0775
+     }
+    },
+    "10": {
+     "false": {
+      "week-on-week": 0.45554347826086955,
+      "non-strict-4": 0.06989130434782609,
+      "shipped": 0.023695652173913045
+     },
+     "caught_true_decline": {
+      "week-on-week": 0.5725,
+      "non-strict-4": 0.2675,
+      "shipped": 0.115
+     }
+    }
+   },
+   "B": {
+    "shipped": {
+     "true_share": 0.6,
+     "constraint_hit": 1.0,
+     "ready_had_pipeline": 0.9833333333333333
+    },
+    "no-order": {
+     "true_share": 0.058333333333333334,
+     "constraint_hit": 0.05405405405405406,
+     "ready_had_pipeline": 1.0
+    },
+    "tag-chosen": {
+     "true_share": 0.06666666666666667,
+     "constraint_hit": 0.020833333333333332,
+     "ready_had_pipeline": 0.95
+    }
+   }
+  },
+  "11": {
+   "A": {
+    "2": {
+     "false": {
+      "week-on-week": 0.27804347826086956,
+      "non-strict-4": 0.06315217391304348,
+      "shipped": 0.0025
+     },
+     "caught_true_decline": {
+      "week-on-week": 0.4225,
+      "non-strict-4": 0.2325,
+      "shipped": 0.01
+     }
+    },
+    "4": {
+     "false": {
+      "week-on-week": 0.4092391304347826,
+      "non-strict-4": 0.08293478260869565,
+      "shipped": 0.016195652173913045
+     },
+     "caught_true_decline": {
+      "week-on-week": 0.5175,
+      "non-strict-4": 0.2375,
+      "shipped": 0.06
+     }
+    },
+    "6": {
+     "false": {
+      "week-on-week": 0.4359782608695652,
+      "non-strict-4": 0.07706521739130434,
+      "shipped": 0.01891304347826087
+     },
+     "caught_true_decline": {
+      "week-on-week": 0.545,
+      "non-strict-4": 0.2425,
+      "shipped": 0.075
+     }
+    },
+    "10": {
+     "false": {
+      "week-on-week": 0.4584782608695652,
+      "non-strict-4": 0.06815217391304348,
+      "shipped": 0.024891304347826087
+     },
+     "caught_true_decline": {
+      "week-on-week": 0.5975,
+      "non-strict-4": 0.275,
+      "shipped": 0.1375
+     }
+    }
+   },
+   "B": {
+    "shipped": {
+     "true_share": 0.7166666666666667,
+     "constraint_hit": 1.0,
+     "ready_had_pipeline": 0.9916666666666667
+    },
+    "no-order": {
+     "true_share": 0.2,
+     "constraint_hit": 0.14634146341463414,
+     "ready_had_pipeline": 0.975
+    },
+    "tag-chosen": {
+     "true_share": 0.08333333333333333,
+     "constraint_hit": 0.08333333333333333,
+     "ready_had_pipeline": 0.9666666666666667
+    }
+   }
+  },
+  "683": {
+   "A": {
+    "2": {
+     "false": {
+      "week-on-week": 0.28054347826086956,
+      "non-strict-4": 0.06913043478260869,
+      "shipped": 0.0026086956521739132
+     },
+     "caught_true_decline": {
+      "week-on-week": 0.44,
+      "non-strict-4": 0.22,
+      "shipped": 0.015
+     }
+    },
+    "4": {
+     "false": {
+      "week-on-week": 0.41391304347826086,
+      "non-strict-4": 0.08228260869565217,
+      "shipped": 0.014891304347826087
+     },
+     "caught_true_decline": {
+      "week-on-week": 0.4775,
+      "non-strict-4": 0.24,
+      "shipped": 0.045
+     }
+    },
+    "6": {
+     "false": {
+      "week-on-week": 0.4425,
+      "non-strict-4": 0.07163043478260869,
+      "shipped": 0.017391304347826087
+     },
+     "caught_true_decline": {
+      "week-on-week": 0.545,
+      "non-strict-4": 0.2775,
+      "shipped": 0.0975
+     }
+    },
+    "10": {
+     "false": {
+      "week-on-week": 0.45619565217391306,
+      "non-strict-4": 0.07173913043478261,
+      "shipped": 0.02423913043478261
+     },
+     "caught_true_decline": {
+      "week-on-week": 0.585,
+      "non-strict-4": 0.29,
+      "shipped": 0.1875
+     }
+    }
+   },
+   "B": {
+    "shipped": {
+     "true_share": 0.7916666666666666,
+     "constraint_hit": 1.0,
+     "ready_had_pipeline": 0.9916666666666667
+    },
+    "no-order": {
+     "true_share": 0.1,
+     "constraint_hit": 0.08695652173913043,
+     "ready_had_pipeline": 0.9583333333333334
+    },
+    "tag-chosen": {
+     "true_share": 0.14166666666666666,
+     "constraint_hit": 0.044444444444444446,
+     "ready_had_pipeline": 0.9833333333333333
+    }
+   }
+  }
+ },
+ "fails": [],
+ "verdict": "GREEN",
+ "R24": {
+  "red": [
+   "week-on-week: any fall names a constraint; on flat Poisson noise it fires on about 40% of weeks",
+   "no-order: pick_next without the trading order; the pipeline share stays at the board's own mix",
+   "tag-chosen: the class is a builder's label; the labelled share meets the floor while the true (path-derived) share does not (Goodhart; Kerr 1975)"
+  ],
+  "green": "strict four-week falling; constraint clusters first; floor 60% on the derived class",
+  "decision": "adopt iff A: shipped false alarms <= FALSE_MAX and below week-on-week at every lambda; B: constraint handed whenever ready, shipped true share >= FLOOR, both plants below FLOOR"
+ }
+}
