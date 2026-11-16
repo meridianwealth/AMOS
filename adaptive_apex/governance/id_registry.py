@@ -2773,6 +2773,9 @@ CL_DISPOSITION: dict = {
     # sessions: first-call prompt 38% smaller, cached tokens per call about a third lower, no behavioural
     # measure moved detectably. Nothing built. R-CL693-1 PROVISIONAL (R-F171 section 11; vault 8613642)
     "693": FOLDED_DONE,
+    # F76 (2026-11-16, A4, addendum 1244): CL-246 the breadth screen leg reads BH at q 0.15 over the
+    # family's looks, read weekly, as ruled (note under addendum 1232); the literal 5% is reported (ed6aa38e; vault 8a35287)
+    "246": FOLDED_DONE,
 }
 
 
