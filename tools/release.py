@@ -51,6 +51,15 @@ THE ACTS, and what each proves.
              root stands down from then on (`scripts/daemon_manager.py`).
   rollback   current and previous swap. Same mechanism, one word.
 
+THE RELEASE'S OWN ENVIRONMENT (F112 / CL-385, R-CL385-1 part B, RULED
+f86869d0). `build` clones the exported lock's closure OFFLINE from `--python`
+into `<releases>/_env/<lock digest>` (`adaptive_apex/governance/release_env.py`)
+and names it on the stamp; the gate runs on its interpreter, and the manager
+launches the loops on it, refusing if it is absent. `adopt` and `verify`
+re-hash every file it cloned. `--shared-interpreter` builds none, said out
+loud and recorded. The scheduled task is untouched: it starts the manager on
+the shared interpreter, and the manager starts the loops on the release's.
+
 WHAT THIS DOES NOT DO. It never touches the scheduled task ("AMOS Loop
 Manager"): pointing it at `releases/current/scripts/daemon_manager.py` is the
 CUTOVER, an operator act taken only after Hussain has the before/after
@@ -419,6 +428,43 @@ def _env_during_gate(dest: Path, python: str, g: dict) -> dict:
     return out
 
 
+def _release_environment(live: Path, dest: Path, a) -> str:
+    """F112 / CL-385 (R-CL385-1 part B, RULED f86869d0): the release's own
+    environment, the exported lock's closure cloned offline from `--python`
+    into `<releases>/_env/<lock digest>` (reused when one verifies), named on
+    the stamp. The gate, the replay and the environment record all run on
+    ITS interpreter, which is the one the manager will launch the loops on.
+    `--shared-interpreter` names the old way out loud and records it."""
+    from adaptive_apex.governance import environment as E
+    from adaptive_apex.governance import release_env as RE
+    if getattr(a, "shared_interpreter", False):
+        R.update_stamp(dest, **{RE.STAMP_KEY: None, "release_env_said": "--shared-interpreter"})
+        print("  release environment: NONE (--shared-interpreter, recorded on the stamp)")
+        return a.python
+    lockp = dest / E.LOCK_NAME
+    rd = LR.releases_dir(live)
+    root = RE.env_root_for(rd, RE.lock_digest(lockp))
+    try:
+        man = RE.build(a.python, lockp, root)
+    except RE.EnvironmentRefused as exc:
+        raise SystemExit(f"  release environment REFUSED: {exc}")
+    entry = RE.stamp_entry(rd, root, man)
+    R.update_stamp(dest, **{RE.STAMP_KEY: entry})
+    print(f"  release environment: {entry['root']} ({entry['file_count']} files, "
+          f"{entry['hashed']} hashed, {entry['bytes'] // 1_000_000} MB; lock {entry['lock_digest'][:12]})")
+    return str(RE.env_python(root))
+
+
+def _release_env_reading(rel: Path):
+    """(the stamp's environment entry or None, its verify reading or None)."""
+    from adaptive_apex.governance import release_env as RE
+    st = LR.stamp(rel) or {}
+    entry = st.get(RE.STAMP_KEY)
+    if not entry:
+        return None, None
+    return entry, RE.verify(rel.resolve().parent / entry["root"])
+
+
 def cmd_build(a) -> int:
     live = _live()
     on = dt.date.fromisoformat(a.on) if a.on else dt.date.today()
@@ -448,13 +494,14 @@ def cmd_build(a) -> int:
     # F108 (CL-379): the environment the gate is about to measure, recorded
     # BEFORE it runs, and read again after: a gate measured while the
     # interpreter or a locked package moved is not a gate of either one
-    env_before = R.record_environment(dest, a.python)
+    py = _release_environment(live, dest, a)
+    env_before = R.record_environment(dest, py)
     print(f"  environment: {_env_line(env_before)}")
-    g = gate(live, dest, python=a.python, run_tests=not a.no_suite, on=on,
+    g = gate(live, dest, python=py, run_tests=not a.no_suite, on=on,
              run_mc=not getattr(a, "no_mc_gates", False))
-    g["replay"] = replay_against_current(live, dest, python=a.python, on=on,
+    g["replay"] = replay_against_current(live, dest, python=py, on=on,
                                          run=not getattr(a, "no_replay", False))
-    g["environment"] = _env_during_gate(dest, a.python, g)
+    g["environment"] = _env_during_gate(dest, py, g)
     R.update_stamp(dest, gate=g, promotion=promotion)
     # F109 (CL-367) compensation 2: the verdict is recorded in the LIVE state
     # the moment the stamp's last field is written, as the stamp's digest on
@@ -479,16 +526,21 @@ def cmd_build(a) -> int:
               f"needs args {len(m.get('needs_args', []))}; ungated modules {len(m.get('ungated', []))}")
     if a.inventory:
         return cmd_inventory(argparse.Namespace(release=str(dest), hermetic=None, budget=a.budget, loops=None,
-                                                out=None, python=a.python, no_vendor_key=False))
+                                                out=None, python=py, no_vendor_key=False))
     return 0 if g["status"] in ("PASS", "UNRUN") else 1
 
 
 def cmd_verify(a) -> int:
-    v = R.verify(_resolve(a.release))
-    print(("VERIFIED " if v.ok else "REFUSED ") + (v.stamp or {}).get("release_id", a.release))
+    rel = _resolve(a.release)
+    v = R.verify(rel)
+    entry, rer = _release_env_reading(rel)
+    ok = v.ok and (rer is None or rer.status == "OK")
+    print(("VERIFIED " if ok else "REFUSED ") + (v.stamp or {}).get("release_id", a.release))
     for r in v.reasons:
         print("  -", r)
-    return 0 if v.ok else 1
+    if rer is not None:
+        print(f"  release environment {entry['root']}: {rer.status} — {rer.summary()}")
+    return 0 if ok else 1
 
 
 #: The gate estate copies `artifacts/` whole except files above this size
@@ -707,6 +759,16 @@ def cmd_adopt(a) -> int:
     er = R.environment_reading(rel)
     env_bad = _env_refuses(er)
     print(f"  environment: {er.status} — {er.summary()}")
+    # F112 / CL-385 part B: the release's own environment, every hashed file
+    # re-read against what the build cloned — an edit inside an installed
+    # file at an unchanged version is refused here, where F108 cannot see it
+    entry, rer = _release_env_reading(rel)
+    if entry is None:
+        print("  release environment: none on the stamp (the loops run on the shared interpreter)")
+    else:
+        print(f"  release environment: {rer.status} — {rer.summary()}")
+        if rer.status != "OK":
+            env_bad = "; ".join(x for x in (env_bad, f"release environment {rer.status}: {rer.summary()}") if x)
     if env_bad and not a.interim:
         raise SystemExit(f"{st.get('release_id')}: environment reads {er.status} "
                          f"({env_bad}); adopt it only with --interim, which names the act "
@@ -807,6 +869,8 @@ def main(argv=None) -> int:
     b.add_argument("--unpromoted", action="store_true",
                    help="export a commit the live-ready line did not promote (ARCH-06 §28.A); recorded on the stamp")
     b.add_argument("--budget", type=float, default=180.0); b.add_argument("--python", default=sys.executable)
+    b.add_argument("--shared-interpreter", action="store_true",
+                   help="build no release environment; the loops run on the shared interpreter (recorded)")
     b.set_defaults(fn=cmd_build)
     v = sub.add_parser("verify"); v.add_argument("release"); v.set_defaults(fn=cmd_verify)
     i = sub.add_parser("inventory"); i.add_argument("release", nargs="?")

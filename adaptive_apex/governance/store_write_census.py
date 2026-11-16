@@ -573,6 +573,12 @@ DECLARED_SITES: Dict[Tuple[str, str, str], Tuple[str, str]] = {
      'write_column',
      'path.write_bytes(body)'):
         ('NOT_RUN', "rewrites the vault register's Order column on a session's --write; no loop calls it"),
+    ('adaptive_apex/governance/release_env.py',
+     'build',
+     'dst.write_bytes(data)'):
+        ('NOT_RUN', "F112 / CL-385: clones a release environment into its own .building folder, renamed into "
+                    "place only once it verifies; called only by tools/release.py build, a person's or "
+                    "session's command; the loops reach the module for launch_python, never build"),
 }
 
 

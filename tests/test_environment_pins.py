@@ -326,7 +326,10 @@ def test_twin_cl385c_the_written_marker_reads_marked_and_pip_shows_its_message(t
     p = E.write_marker(tmp_path)
     assert p == tmp_path / E.MARKER_NAME
     assert E.marker_reading(tmp_path).status == E.MARKED
+    import importlib.util
     import subprocess
+    if importlib.util.find_spec("pip") is None:
+        pytest.skip("no pip in this interpreter: a release environment (F112 part B) carries no installer")
     # pip's own parser, in a child (pip is the interpreter's tool, not a
     # declared dependency of the estate's code)
     code = ("import sys; from pip._internal.exceptions import ExternallyManagedEnvironment as X; "

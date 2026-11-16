@@ -287,6 +287,57 @@ All four fail on 51fb4ebf, since the functions do not exist there.
 **Not covered.** A second interpreter on PATH (`Programs\Python\Python313`) is not the loops' interpreter and is not
 marked. The bypasses stay, as measured and named.
 
+## 14. Part B built (2026-11-16, R-CL385-1 RULED "yes", f86869d0): the release's own environment
+
+**Built.**
+- **`adaptive_apex/governance/release_env.py`.**
+  - `build` clones the lock's closure from the source interpreter's RECORD files into `venv --without-pip`. It
+    builds in a `.building` sibling, checks the clone with F108's `lock_reading` (it must read HELD), and only then
+    renames it into place.
+  - `verify` re-hashes every hashed file against the environment's own `ENVIRONMENT.json`, naming each file MOVED or
+    MISSING.
+  - `lock_digest` keys the environment folder (`<releases>/_env/<digest>`), so releases on one lock share one folder.
+  - `launch_python` gives the stamp's environment interpreter, a REFUSAL if that interpreter is absent, or the
+    shared interpreter (said so) for a stamp naming none.
+- **`tools/release.py`.**
+  - `build` makes the environment, names it on the stamp, and runs the gate, the replay and the F108 record on ITS
+    interpreter.
+  - `adopt` and `verify` re-hash it. A moved environment refuses a plain adopt; `--interim` names the act.
+  - `--shared-interpreter` is the named, recorded way out.
+- **`scripts/daemon_manager.py`.**
+  - `start` launches on `_launch_python()`. A release with an absent environment is REFUSED; it never falls back.
+  - `_managed_pids` now includes every descendant of a managed pid (psutil, with a CIM parent-map fallback).
+- **`adaptive_apex/governance/store_write_census.py`** declares `build`'s write as NOT_RUN: only `tools/release.py
+  build` calls it.
+
+**Measured: the venv launcher (this machine, 2026-11-16).** A Windows venv's `python.exe` is a redirector. It starts
+the BASE `python.exe` as a child with the same command line, and terminating the redirector kills the child (a job
+object). Before this build, the manager's ghost walker read that child as a LOOP no PID file owns, and `ensure` would
+have killed every loop it had just started. The plant
+`test_plant_cl385b_a_loop_launched_through_a_venv_is_never_its_own_ghost` is RED against 28037857's manager and
+GREEN after.
+
+**Measured: real scale.** `release_env.build` on the estate's lock (32 pins):
+- build 11.1 s: 10,035 files, 6,343 hashed, 321 MB;
+- `verify` 0.8 s; a second build reuses it in 0.6 s;
+- the import smoke in it: 777 ok, failing only the 4 pre-existing modules.
+
+`tests/test_environment_pins.py` and `tests/test_release_env.py`, run INSIDE the environment: 54 collected, 53
+passed, 1 skipped. The skip is the marker twin, which needs pip, and a release environment carries no installer.
+
+**Mechanism vs check (R3).** The plants need a refused launch, a MOVED file and a non-ghost child. The mechanism also:
+- gates the release on the interpreter its loops will run on;
+- shares one environment across releases on one lock and keeps the old one for rollback;
+- closes F108's stated blind spot, an edit inside an installed file at an unchanged version.
+
+**Limits, stated.**
+- The base interpreter (stdlib, DLLs) stays shared, and F108's interpreter digest detects an update to it.
+- With no pip in the environment, `suite_compare.fingerprint` reads packages as None on both sides (same
+  interpreter), which still compares equal. F108's stamp record carries the package list.
+- The manager does not re-hash the environment at each `start`. Adopt and `verify` do.
+- No release has been built or adopted yet: the loops move onto an environment only when Hussain adopts a release
+  built after this, and the scheduled task is unchanged.
+
 ## Appendix A — the measurement script, verbatim (run as `py -3.14 measure_cl385_isolation.py --out <scratch dir>`)
 
 ```python

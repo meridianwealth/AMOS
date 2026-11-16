@@ -307,6 +307,29 @@ def _current_release():
         return None
 
 
+def _launch(shared: str = None):
+    """F112 / CL-385 (R-CL385-1 part B): the interpreter the loops are
+    launched on. Inside a release whose stamp names a release environment,
+    that environment's interpreter, or a refusal when it is absent: never
+    the shared interpreter in its place. A stamp naming none, and the
+    working tree, launch on `PY` as before.
+    `adaptive_apex/governance/release_env.py` `launch_python`."""
+    if not _release_id():
+        return None
+    from adaptive_apex.governance import release_env as _RE
+    return _RE.launch_python(ROOT, shared or PY)
+
+
+def _launch_python():
+    ln = _launch()
+    return PY if ln is None else ln.python
+
+
+def _launch_refusal() -> str:
+    ln = _launch()
+    return "" if ln is None else ln.reason
+
+
 def _stand_down(action: str):
     """CL-244 (addendum 717, ruling 1): once the live tree names a CURRENT
     release, only the manager INSIDE that release may start, restart or
@@ -531,6 +554,9 @@ def start(name: str, quiet: bool = False) -> str:
     logpath = os.path.join(ROOT, log)
     os.makedirs(os.path.dirname(logpath), exist_ok=True)
     release = _release_id()
+    py = _launch_python()
+    if py is None:
+        return f"{name}: REFUSED — {_launch_refusal()}"
     env = dict(os.environ)
     if release:
         # a release is FROZEN: the interpreter must not write `__pycache__`
@@ -541,7 +567,7 @@ def start(name: str, quiet: bool = False) -> str:
     fh = open(logpath, "a", encoding="utf-8")
     try:
         proc = subprocess.Popen(
-            [PY] + [os.path.join(ROOT, argv[0])] + argv[1:],
+            [py] + [os.path.join(ROOT, argv[0])] + argv[1:],
             cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT,
             stdin=subprocess.DEVNULL, env=env,
             creationflags=(subprocess.CREATE_NO_WINDOW
@@ -673,7 +699,55 @@ def _managed_pids() -> set:
         r = _read_pid(nm)
         if r and _alive(r):
             managed.add(r["pid"])
-    return managed
+    return managed | _descendants(managed)
+
+
+def _descendants(pids: set) -> set:
+    """F112 / CL-385: every process below a managed pid. A loop launched on a
+    release environment's interpreter is TWO processes on Windows: the venv's
+    redirector (the recorded pid) and the base interpreter it starts, with
+    the same command line, ended with it by a job object (measured,
+    research/R-CL385-release-interpreter-isolation.md section 14). Without
+    this the child reads as a LOOP no PID file owns, a ghost, and `ensure`
+    would kill every loop it had just started."""
+    if not pids:
+        return set()
+    try:
+        import psutil
+    except ImportError:
+        return _descendants_cim(pids)
+    out = set()
+    for pid in pids:
+        try:
+            out |= {c.pid for c in psutil.Process(pid).children(recursive=True)}
+        except Exception:
+            continue
+    return out
+
+
+def _descendants_cim(pids: set) -> set:
+    """The psutil-less fallback: the parent map read through CIM."""
+    if os.name != "nt":
+        return set()
+    try:
+        out = subprocess.run(
+            ["powershell", "-NoProfile", "-Command",
+             "Get-CimInstance Win32_Process | ForEach-Object { \"$($_.ProcessId)`t$($_.ParentProcessId)\" }"],
+            capture_output=True, text=True, timeout=15)
+    except Exception:
+        return set()
+    kids = {}
+    for line in out.stdout.splitlines():
+        a, _, b2 = line.partition("\t")
+        if a.strip().isdigit() and b2.strip().isdigit():
+            kids.setdefault(int(b2), set()).add(int(a))
+    seen, todo = set(), list(pids)
+    while todo:
+        for k in kids.get(todo.pop(), ()):
+            if k not in seen and k not in pids:
+                seen.add(k)
+                todo.append(k)
+    return seen
 
 
 def _ghosts() -> list:

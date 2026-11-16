@@ -144,3 +144,30 @@ def test_without_psutil_a_relative_ghost_is_unresolved_and_never_killed(tree, mo
     assert dm._unmanaged() == [absolute.pid]
     assert (rel.pid, "tester") in [(p, l) for p, l, _w in dm._unresolved()]
     assert row_case.pid not in dm._unmanaged()
+
+
+def test_plant_cl385b_a_loop_launched_through_a_venv_is_never_its_own_ghost(tree):
+    """F112 / CL-385 part B: the manager launches a release's loops on the
+    release environment's interpreter. On Windows that interpreter is a venv
+    REDIRECTOR that starts the base interpreter as a child with the same
+    command line (measured, research/R-CL385-release-interpreter-isolation.md
+    section 14). The child is a LOOP no PID file owns; on 28037857 it read as
+    a ghost, and `ensure` would kill every loop it had just started."""
+    base, loops, spawn = tree
+    root = base / "root"
+    venv = base / "venv"
+    subprocess.run([sys.executable, "-m", "venv", "--without-pip", str(venv)], check=True,
+                   capture_output=True, timeout=300)
+    vpy = venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    dm = _dm(root, {"tester": loops["tester"]})
+    dm.PY = str(vpy)
+    try:
+        dm.start("tester")
+        _settle()
+        rec = dm._read_pid("tester")
+        assert dm._alive(rec)
+        assert dm._unmanaged() == [], "the venv's child was read as a ghost"
+        assert dm.clear_unmanaged() == []
+        assert dm._alive(dm._read_pid("tester")), "the loop was killed as its own ghost"
+    finally:
+        dm.stop("tester")

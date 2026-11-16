@@ -103401,7 +103401,7 @@ FILES. `adaptive_apex/governance/environment.py`, `requirements.txt`, `requireme
 - **Plants:** RED `test_plant_cl385c_an_interpreter_with_no_marker_reads_unmarked` and `test_plant_cl385c_a_marker_with_other_text_reads_stale`. GREEN twin `test_twin_cl385c_the_written_marker_reads_marked_and_pip_shows_its_message`: pip's own `ExternallyManagedEnvironment.from_config`, run in a child process, returns the message and every route and bypass in it. Also `test_a_virtual_environment_is_never_asked_for_the_marker`. All four fail on 51fb4ebf.
 - **On a throwaway interpreter copy,** real pip printed the estate message.
 - **No Monte Carlo:** no figure moves.
-- **Break-test:** no statistic, so no holdout, labels, N or trial count is at issue. It re-opens no ruling: it applies R-CL385-1. It duplicates nothing: it extends `environment.py`.
+- **Break-test:** no statistic, so no holdout, labels, N or trial count is at issue. It re-opens no ruling: it applies R-CL385-1. It duplicates nothing: it extends ~~environment.py~~ `adaptive_apex/governance/environment.py` *(dated correction 2026-11-16, A2, in the part B addendum: the bare file name did not resolve for tests/test_addendum_citations_are_quote_verified.py; the path is now given whole)*.
 
 **Suite.**
 - `tests/test_environment_pins.py`: 34 collected and passed before, 38 collected and passed after.
@@ -103414,3 +103414,67 @@ LEFTOVERS: R-CL385-1 part B, the per-lock offline-cloned release environment, ru
 RULINGS: none owed. Part C is ruled (R-CL385-1, f86869d0) and is not re-asked.
 
 FILES. `adaptive_apex/governance/environment.py`, `tools/environment.py`, `tests/test_environment_pins.py`, `research/R-CL385-release-interpreter-isolation.md`, `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1258 — F112 / CL-385 part B BUILT as R-CL385-1 ruled: a release carries its own environment, the lock's closure cloned offline and verified file by file. The gate runs on it, the manager launches the loops on it and refuses if it is absent, and adopt refuses one whose files moved (session A2, worktree wt-A2, 2026-11-16)
+
+**Asked for.** R-CL385-1, RULED by Hussain, *"yes"* (ledger note under addendum 1252, f86869d0): C+B, CL-734 first. CL-734 is addendum 1256 and part C is addendum 1257. This is part B. The note is `research/R-CL385-release-interpreter-isolation.md`, section 14.
+
+**The gap (R3).** A release was one commit, proven byte for byte, run on the shared interpreter every session's pip writes. F108 saw a change; nothing made the release's packages its own.
+
+**Built.**
+- **`adaptive_apex/governance/release_env.py`.**
+  - `build`: an offline clone of the lock's closure from the source interpreter's RECORD files into `venv --without-pip`. It is built in a `.building` sibling, must read HELD under F108's `lock_reading`, and only then is renamed into place. It is keyed by `lock_digest` under the releases folder's `_env`.
+  - `verify` re-hashes every file and names each MOVED or MISSING.
+  - `launch_python` gives the stamp's environment interpreter, a refusal when that is absent, or the shared one, said so, for a stamp naming none.
+- **`tools/release.py`.**
+  - `build` makes the environment, names it on the stamp, and runs the gate, the replay and the F108 record on its interpreter.
+  - `adopt` and `verify` re-hash it. A moved environment refuses a plain adopt; `--interim` names the act.
+  - `--shared-interpreter` is the named, recorded way out.
+- **`scripts/daemon_manager.py`.**
+  - `start` launches on `_launch_python()` and REFUSES a release whose environment is absent, never falling back.
+  - `_managed_pids` includes every descendant of a managed pid.
+- **`adaptive_apex/governance/store_write_census.py`:** `release_env.build`'s write is declared NOT_RUN (only the release tool calls it).
+
+**Found while building, and closed in this build: the venv redirector.** On Windows a venv's `python.exe` starts the base interpreter as a CHILD with the same command line (measured; terminating the redirector kills the child). The manager's ghost walker would have read that child as an unowned loop, so `ensure` would have killed every loop it had just started. `_descendants` closes it, and the plant `test_plant_cl385b_a_loop_launched_through_a_venv_is_never_its_own_ghost` is RED against 28037857's manager and GREEN after.
+
+**What the mechanism does that the check does not require (R3).**
+- It gates a release on the interpreter its loops will run on.
+- It shares one environment across releases on one lock and keeps the old one for rollback.
+- It closes F108's stated blind spot, an edit inside an installed file at an unchanged version.
+
+**Measured (derived from data).** `release_env.build` on the estate's lock, 32 pins:
+- build 11.1 s: 10,035 files, 6,343 hashed, 321 MB;
+- verify 0.8 s; reuse 0.6 s;
+- the import smoke inside it: 777 ok, failing only the 4 pre-existing modules.
+
+The environment and release tests run INSIDE it read 54 collected, 53 passed and 1 skipped. The skip is the marker twin, which needs pip, and a release environment carries no installer.
+
+**Proof.**
+- **Plants:**
+  - `tests/test_release_env.py` (new, 16): a planted edit inside an installed file reads MOVED and names it, and the twin verifies; a stamp naming an absent environment is refused, and the twin launches on it; the manager's `start` refuses and writes no PID file; plus pins the source cannot supply, reuse, the lock digest, and the build wiring and `--shared-interpreter`.
+  - `tests/test_f69_ghost_identity.py`: the redirector plant.
+- **No Monte Carlo:** no figure, threshold or policy value moves.
+- **Break-test:** no statistic, so no holdout, labels, N or trial count is at issue. It re-opens no ruling: it applies R-CL385-1, leaves the scheduled task untouched (CL-244), and keeps R-F108-2's refusal. It duplicates nothing: it reuses `adaptive_apex/governance/environment.py` and extends the release tool.
+
+**Suite.**
+- `test_release_env` 0 to 16 collected, 16 passed.
+- `test_f69_ghost_identity` 5 to 6 collected, 6 passed.
+- `test_environment_pins` 38 collected, 38 passed (the twin now skips only where pip is absent).
+- Focused (`tools/suite_time.py focused --scanners`, 75 files for 6 changed paths): 1,350 collected, 1,348 passed and 2 failed before the fixes below. Both are now green, re-run alone:
+  - the store-write census, 35 collected, 35 passed;
+  - the newest-addendum citation test, which read addendum 1257's bare file name. That is corrected in place by strike and dated note.
+
+**Not yet live.** No release has been built or adopted on this. The loops move onto an environment only at Hussain's next adoption of a release built after this commit. The scheduled task is unchanged.
+
+**Limits.**
+- The base interpreter (stdlib, DLLs) stays shared; F108's interpreter digest detects an update to it.
+- `suite_compare.fingerprint` reads packages as None inside an environment with no pip, on both sides alike.
+- The manager does not re-hash at each start; adopt and verify do.
+
+LEFTOVERS: no release yet built on part B, and the loops move only at the next adoption, which is Hussain's act — `LIMIT — adoption is Hussain's (CL-244)`
+
+LEFTOVERS: the CL-385 fold turn (CL_DISPOSITION and FOLDED_CL_IDS, the vault Status cell, the ratchet pin) — `CL-385`
+
+RULINGS: none owed. Part B is ruled (R-CL385-1, f86869d0) and is not re-asked.
+
+FILES. `adaptive_apex/governance/release_env.py`, `tools/release.py`, `scripts/daemon_manager.py`, `adaptive_apex/governance/store_write_census.py`, `tests/test_release_env.py`, `tests/test_f69_ghost_identity.py`, `tests/test_environment_pins.py`, `research/R-CL385-release-interpreter-isolation.md`, `MILESTONE_LEDGER.md` (this addendum, and the dated correction struck into addendum 1257).
