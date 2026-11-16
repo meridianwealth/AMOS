@@ -103159,3 +103159,36 @@ LEFTOVERS: the basket lane at 4, after condition (b)'s net Sharpe on the cost re
 RULINGS: none owed. PROVISIONAL, for Hussain through amos-assistant: the closer runs at the first loop pass after a week ends, and a row dated into a closed week joins the next close. Both are engineering choices; the basis is in batch_control's docstring.
 
 FILES: adaptive_apex/research/batch_control.py; scripts/loop_background.py (`judge_survivor`, `run_cell_pipeline`, `main`, `_prior_cell_reads`, `_prior_cell_rows`, `PENDING`, `BATCH_CONTROL`); tests/test_cl697_batch_control.py; research/R-CL697-sample-size-and-basket.md.
+
+## Addendum 1252 — F128 / CL-694 BUILT as R-CL694-1 ruled: the 32 hold-route instruments T2 refused now carry dated cost schedules, so T2 can price them, and S1-3 counts only what the creation hunt found (R-F53-3 (b)), so the newly priced holds cannot carry the 30-strategy measure on untested returns (session A4, worktree wt-A4; 2026-11-16)
+
+**Ruling.** CL-694 RULED by Hussain, *"yes"* (R-CL694-1, the ledger note "CL-694 RULED" under addendum 1250, 82a29f34). It covers all 32, the 7 IDENTIFIED names at the bound with the point stated, and FAST.US at 19.72. It stands on R-CL504-1 (addendum 1044). R-F53-3 (b) was RULED by Hussain the same day (the ledger note "R-F53-3 RULED (b)"): *"buy and hold shouldnt count as 30 strategy threshold was for system finding edge through our gates and testings 30 times"*. The assistant's hand asked for both in this build or a paired row; both are here. Research: `research/R-CL694-hold-route-registrations.md` (dc1cb645, with build sections 10 and 11).
+
+**Built (d6118f40).**
+- `adaptive_apex/execution/cost_registry.py`: `CL694_ROLL_BOUNDS`, `CL694_MIN_USD`, `CL694_SCHEDULES`, wired into `build_default_registry` as 32 first versions effective 2026-11-16. Each spread point is the one-sided 99% Roll-15m bound of the name's own 15m closes over 2025-11-16..2026-11-16 (derived from data). The windows are frozen as `tests/fixtures/<STEM>_15m_roll_window.csv`, plus FAST.US's 2021-22 window, and `research/R-CL694-derive.py --fixture` reprints each byte for byte. Fee legs and taxes come from `NON_US_EQUITY_TIERED` and the US constants, never re-typed. USD minimums are rounded up: AUD 3.39, EUR 1.38, KRW 2.90, HKD 2.33, CAD 0.71.
+- Two forms the CL-504 builder refused are new. `cl694_non_us_ibkr_interim` carries a row's per-trade LEVIES on the tax fields each side (HK: stamp 10 + levies 0.85). `cl694_toronto_ibkr_interim` is IBKR's per-share form at CAD 0.008, entered as the CAD figure because T2's `_price_of` passes the CAD close. That makes the USD commission exact on a CAD price and an over-charge on a USD one. The USD 0.71 minimum binds at every size T2 sizes today. The CL-504 rows and builder are untouched.
+- `adaptive_apex/health/milestone_score.py` `read_repeatable_paper`: `_admissible_for_repeatable` admits a member only with a non-nomination creation pass carrying a g3 prediction. It reads `creation_route.NOMINATION_ROUTES` and `g3_resolution.registers`, their existing owners. A pool holding an excluded member is re-counted from its counted members' own fills. The criterion now names R-F53-3 (b) as RULED, no longer provisional.
+
+**What the mechanism does that the check does not require (R3):** the levy path registers any table row with per-trade levies, not only 1308.HK. The S1-3 rule is applied per member, so a hunted strategy in a hold-heavy pool still counts, and the holds' fills cannot inflate its pool.
+
+**Measured on the live stores, 2026-11-16.** S1-3 on the new code reads UNMEASURED BELOW_FLOOR: the largest counted pool is n 7 of 30 (stretch_reversion|ibkr), and 35 members are excluded (hold-premium 34, no creation pass 1). The T2 dial resolves for all 32. The rate dial runs from 11.1 (LIN.US) to 81.5 bps (005930.KO) at USD 5,000. A minimum-bound per-share fee sits in its `at_notional` flat term, beside F93's 3.0 bps conversion round trip.
+
+**A correction of my own research figures.** The US round trips in research section 3 were about 0.21 bps low: the scratch script priced the sale as side "SELL", which never reaches SEC Section 31 and FINRA TAF. Found by the build's own pin, and corrected in research section 10. The ruled spread points are unchanged. The drill step skipped was 13's "on the shipped path": the hand price went through a scratch call, not the T2 consumer's `SELL_TO_CLOSE`.
+
+**Tests.**
+- `tests/test_cost_registry_cl694.py` and `tests/test_cl694_s13_excludes_nominations.py` are new. On dc1cb645 the plants are RED (168 and 5 nodes), and the twins that need no row are green. Built, 212 of 212 pass.
+- Nine registry census tests are extended by dated notes for the 32 new rows; no census rule changed. They are `test_cost_registry_conformance`, `_isus_measured`, `_us_equity`, `_f12_registered`, `_cl504`, `test_cost_surface`, `test_f81_us_equity_spread_point`, `test_venue_fee_adapters` and `test_cost_band_registration`.
+- `tests/test_f53_milestone_score.py`: 23 collected before and after. Its two floor tests now plant a hunted pass for their member, because their subject is the floor and admissibility is pinned in the new file.
+- Focused (`tools/suite_time.py focused --scanners`, 93 files): **1,844 collected, 1,844 passed**.
+
+**The register.** CL-694's Status cell is FIXED at vault 0ac8f17, a HEAD-plus-mine blob on 7fad5c9 touching only that line.
+
+RULINGS: none outstanding and none self-resolved. R-CL694-1 and R-F53-3 (b) are as ruled. The Toronto unit choice (the CAD figure for a CAD price) is the arithmetic of the ruled fee table and the dial's caller, and puts no new number in a decision path.
+
+FILES. `adaptive_apex/execution/cost_registry.py`, `adaptive_apex/health/milestone_score.py`, `research/R-CL694-derive.py`, `research/R-CL694-hold-route-registrations.md`, `tests/test_cost_registry_cl694.py` (new), `tests/test_cl694_s13_excludes_nominations.py` (new), `tests/fixtures/*_15m_roll_window*.csv` (33 new), the nine census tests named above, `tests/test_f53_milestone_score.py`, vault `05-build/open-items.md` (CL-694 Status cell, 0ac8f17), `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS: the CL-694 fold (CL_DISPOSITION "694", FOLDED_CL_IDS, the ratchet pin at vault 0ac8f17) waits on A10's claim of id_registry.py CL_DISPOSITION (F45), and lands as a dated note under this addendum — `CL-694`
+
+LEFTOVERS: every one of the 32 spread points is a bound, not a measurement, and one regular-hours quote sample per venue closes it, behind the gateway login deferred 2026-09-23 — `LIMIT — the gateway login, deferred 2026-09-23`
+
+LEFTOVERS: hold pass rows carry no f28 block, so T2's cost margin reads a gap for every hold — `CL-503`
