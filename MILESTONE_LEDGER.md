@@ -101918,3 +101918,70 @@ FILES. `adaptive_apex/research/robustness_gate.py`, `adaptive_apex/research/hold
 *Dated note, 2026-11-16 (session amos-assistant) - R-CL04-1 RULED by Hussain in the assistant session: option A, no regime-sizing multipliers yet.* From A5's research (research/R-CL04-regime-sizing-multipliers.md; pre-registration 97b1499c, results 3c759173; gate scripts/mc_cl04_regime_sizing.py, record 3c01eeab; A5's note under 1222 at f2b0a0e5). Held-out 2023-03 to 2026-10, 13-strategy equal-weight book: none CAGR 24.0%, max drawdown -9.58%; the derived tiers 1 / 0.755 / 0.547 CAGR 18.7% with drawdown unchanged, below a constant cut of the same average size and beating only 14% of 200 placebo label rotations; delaying labels improves them (the late crisis label cuts into the rebound); inverse volatility cap 1 drawdown -8.79% against a 20% bar; every scheme failed the pre-registered rule. The 2026-08-19 ruling (R-RGM-1, "constant risk, variable size") is not re-opened: its clause "ACTIVATION WAITS ON A SCORED DETECTOR" is unmet. Options: A, multipliers 1.0 / 1.0 / 1.0, the candidates shadow-recorded beside each held strategy's forward paper P&L (CL-719's lateness check), re-asked after 2 dislocation episodes forward or when E1-E4 report (fit the fragility monitor for DISLOCATION; a persistence-penalised label; the rebound test; inverse vol with a dead band or downside vol); B, 1.0 / 0.755 / 0.547; C, de-risk-only inverse volatility per instrument, equities and ETFs. Explained to him in plain terms on the way. Hussain answered: "A". Owner of the shadow record: A5 (CL-725, F11-REGIME-MODULES-UNREACHED, carries the monitor's refit gap).
 
 *Dated note, 2026-11-16 (session amos-assistant) - CL-727 RULED.* CL-727 RULED by Hussain, *"1"*: the acknowledged-findings list. From A4's routing (F104-NO-BACKUP): the off-site repo push has been refused on G4 every day since 2026-10-29 by two FALSE POSITIVES, both kind `assignment`: tests/test_backup.py:127 at 76dbb59a39 (G4's own test plant, a fake value in a synthetic patch string) and adaptive_apex/governance/role_adapters.py:34 at 84fdda0e9e (`STAMP_KEY`, a generated-file marker label, not a credential); no credential found in the committed history (1,583 outgoing commits re-scanned with backup.SECRET_RULES; no value printed; .env and secrets/ not read). The defect: G4 rescans the whole unpushed range, so one false positive refuses for ever and nothing can acknowledge a reviewed finding; runs.jsonl does keep kind and path in `refusals` (the row's premise was partly wrong, R4 clause a). Options: (1) G4 skips a finding only when its exact (commit, path, line, kind, sha256 of the matched value) is listed with a dated ruling and a reason, a new hit or the same text in another commit still refuses; both sources respelled forward (the plant built at runtime by concatenation; STAMP_KEY's literal split, same runtime value); the record keeps the commit; (2) a one-off override push; (3) widen PLACEHOLDER or the name rules. Recommended (1). Built by A4 under F104 with the build method; the two listed findings are the ones above, acknowledged by this ruling.
+
+## Addendum 1224 — F11 / CL-04 after R-CL04-1 (option A): the regime-sizing candidates are shadow-recorded beside each strategy's forward paper P&L, and the re-ask trigger is counted. E1 finds DISLOCATION unfittable by evidence; E2 to E4 are pre-registered (session A5, worktree wt-A5, 2026-11-16)
+
+**The ruling, carried.** Hussain ruled R-CL04-1 option A in the assistant session (dated note under addendum 1222):
+- NO regime-sizing multipliers yet; they stay 1.0 / 1.0 / 1.0.
+- The candidates are shadow-recorded beside each held strategy's forward paper P&L, as CL-719's lateness check requires.
+- The question is re-asked after 2 dislocation episodes, or when E1 to E4 report.
+
+The research is `research/R-CL04-regime-sizing-multipliers.md`, sections 0 to 13.6:
+- the pre-registrations, 97b1499c and caaa1408, each committed before its runs;
+- the results, 3c759173 and b6005efa.
+
+**The gap (R3).** Missing: a forward record of what the candidates would have done, and a count of the re-ask trigger. What the system does without it: option A could only be revisited by another backtest, which is the very evidence the ruling declined to act on. And no record counted dislocation episodes.
+
+**What was built (af5823d2).**
+- **`adaptive_apex/testing/regime_sizing_shadow.py` (new).** Each tester cycle, for each live strategy and each forward T1 bar, it appends one row to the tester store `regime_sizing_shadow.jsonl`. The row holds:
+  - the paper's own net daily return;
+  - the regime label as of the previous bar, with that call's own `as_of_bar` and phase;
+  - the two frozen candidates and their shadow returns: c1 tiers 1.0 / 0.755 / 0.547, derived from data in note section 10, and inverse vol with cap 1 (RiskMetrics EWMA 0.94, σ* through the first T1 bar);
+  - the class side cost on a multiplier change while held.
+- `dislocation_episodes` counts maximal runs of live DISLOCATION calls; 2 is the re-ask trigger.
+- `lateness_summary` is CL-719's check: cumulative return and max drawdown of paper against each shadow, and the c1-minus-paper return over the 20 bars after each episode. It is written into the cycle row.
+- Nothing reads the store to decide.
+- **`scripts/loop_tester.py` `one_cycle`** calls it, guarded, beside `proxy_fidelity`.
+
+**What the mechanism does that the check does not require.**
+- It records the label's own bar and phase, so lateness is readable per row, not only in aggregate.
+- It carries inverse vol beside the tiers, the only candidate with A-grade support.
+- It counts the trigger, so the re-ask is a reading, not a memory.
+
+**Measured on the live stores** (a dry run, nothing written): 47 live strategies, 662 backfill rows, 2.0 s. There is no live DISLOCATION episode yet, so the trigger stands at 0.
+
+**E1 (pre-registered 13.2; record `artifacts/mc_cl725_e1/run_20261116.json`): DISLOCATION FAILS in both panel worlds.**
+- It holds 6 to 9 fit bars and 11 to 16 test bars, against the monitor's floor of 200.
+- So it stays at its base rate by evidence, and candidate (d) is retired for that state.
+- Beside it, for CL-725: at a 60/40 split RISK_ON_TREND IS fitted in both worlds:
+
+  | world | AUC | 95 % interval | shuffled plant |
+  |---|---|---|---|
+  | PANEL-I1 | 0.670 | 0.610-0.732 | 0.461 |
+  | PANEL-I2 | 0.699 | 0.635-0.760 | 0.482 |
+
+  A refit route would gain a real model for the calm state, and none for the crisis state.
+
+**E2 to E4 are pre-registered** (note 13.3 to 13.5) and **not run**:
+- E2: a persistence-penalised label;
+- E3: the rebound test;
+- E4: inverse vol with a dead band, and on downside vol.
+
+**Plants.** `tests/test_cl04_regime_sizing_shadow.py`, 8 tests, new.
+- The plant `test_plant_a_dislocation_bar_is_recorded_at_the_frozen_tier` is RED on HEAD b6005efa: no module.
+- Its twin `test_twin_risk_on_is_recorded_at_one_and_equals_the_paper` is GREEN.
+
+**THE TEST FILES EDITED.** New: `tests/test_cl04_regime_sizing_shadow.py`, 8 collected. No existing test file was edited.
+
+SUITE.
+- Focused, under the rule of ledger note 20690e1e: 20 files, 432 collected, 432 passed.
+- The census, loop-stage, decline and store-class tests: 166 passed.
+- The full gate is the close's.
+
+RULINGS: CL-04 RULED by Hussain, *"A"* (R-CL04-1, option A: no regime-sizing multipliers yet, the candidates shadow-recorded, re-asked after 2 dislocation episodes or when E1 to E4 report), landed here as ruled. No new ruling is raised.
+
+LEFTOVERS: CL-725's refit route for the decay monitor is not built here — E1 shows it would gain a RISK_ON model, and it changes the pinned fit F33 chose, so its design goes to amos-assistant first — `CL-725`
+
+LEFTOVERS: E2, E3 and E4 are pre-registered and not run — `LIMIT — each is its own run against note 13.3 to 13.5, owed before the re-ask`
+
+FILES. `adaptive_apex/testing/regime_sizing_shadow.py` (new), `scripts/loop_tester.py` (`one_cycle`), `tests/test_cl04_regime_sizing_shadow.py` (new), `scripts/mc_cl725_e1_dislocation_fit.py` (new), `artifacts/mc_cl725_e1/run_20261116.json` (new), `research/R-CL04-regime-sizing-multipliers.md` (sections 13 to 13.6). Build af5823d2.
