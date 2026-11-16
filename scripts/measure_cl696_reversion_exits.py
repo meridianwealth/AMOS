@@ -73,10 +73,13 @@ def _point_live(root: pathlib.Path) -> None:
 
 
 def base_path(series, family, params):
+    # The rule's own position object goes back to it unchanged: a rule may carry
+    # state on it (volume_spike's countdown), and normalising it would drop that
+    # (tests/test_volume_spike_exposure.py). Only the record is 0/1.
     fn, pos, out = rs.SINGLE[family], 0, [0] * len(series)
     for i in range(rs.WARMUP, len(series)):
-        pos = 1 if fn(series, i, params, pos) else 0
-        out[i] = pos
+        pos = fn(series, i, params, pos)
+        out[i] = 1 if pos else 0
     return out
 
 
