@@ -1920,6 +1920,8 @@ FAULT_CLASS: Dict[str, str] = {
     # runner queues a re-run at the wall clock after judging it at the
     # injected clock; frozen test clock spun forever
     "CL-720": "K11",
+    # walk_forward and pit_replay built and tested, called by no judgement
+    "CL-721": "K03",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
