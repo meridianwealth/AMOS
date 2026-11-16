@@ -1925,6 +1925,10 @@ FAULT_CLASS: Dict[str, str] = {
     # creation judge's figure vs paper engine's figure as the forward
     # expectation
     "CL-722": "K05",
+    # a liveness receipt that cannot carry a ruled retirement
+    "CL-723": "K10",
+    # a harness guarding an input its judge no longer reads
+    "CL-724": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

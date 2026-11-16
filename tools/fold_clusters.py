@@ -774,7 +774,7 @@ CLUSTERS = (
     Cluster(
         key="F34-LIVENESS-SCOPE",
         mechanism="`adaptive_apex/health/store_liveness.py` `stores()` walks `data/` only, so every store under `artifacts/` (both regime loops' call stores among them) is outside the liveness census",
-        rows=("131", "194"),
+        rows=("131", "194", "723"),
         founded_on=("131",),
         files=("adaptive_apex/health/store_liveness.py",),
         tier=2,
@@ -810,7 +810,7 @@ CLUSTERS = (
     Cluster(
         key="F38-REJUDGE-DIAL-RACE",
         mechanism="`scripts/counterfactual_cost_rejudge.py`: the parallel workers share one learned dial store, so a class's dial is measured on the first instrument to arrive; the harness-side repair is to measure each class's dial in the parent, in sorted order, before the pool starts (the loop is not edited)",
-        rows=("135",),
+        rows=("135", "724"),
         founded_on=("135",),
         files=("scripts/counterfactual_cost_rejudge.py",),
         tier=3,
