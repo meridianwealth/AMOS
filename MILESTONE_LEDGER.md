@@ -103198,3 +103198,42 @@ LEFTOVERS: hold pass rows carry no f28 block, so T2's cost margin reads a gap fo
 *Dated note, 2026-11-16 (session amos-assistant) - CL-385 RULED.* CL-385 RULED by Hussain, *"yes"*: R-CL385-1, option C+B as recommended in A2's research under F112 (research/R-CL385-release-interpreter-isolation.md, 718c17a5), CL-734 first. (C) NOW: the PEP 668 EXTERNALLY-MANAGED marker on the base interpreter (PEP 668 and the PyPA spec, grade A, verified in pip 26.0.1's code and by A2's E2 to E10 on a throwaway copy), carrying an estate message that names the route (build a release; use a venv for tests) and the bypasses (the named override flag and env var, --target, --prefix); reversible by deleting the one file. (B) THE BUILD: a per-lock environment cloned OFFLINE from the locked closure's RECORD files at release build, keyed by the lock digest (measured 11.2 s, about 321 MB, every hashed file verified, a numeric fingerprint bit-identical); the gate runs inside it, its digest is on the stamp, the manager launches the loops on the stamp's environment interpreter and refuses if it is absent, never falling back to the base; adopt refuses an environment whose RECORD hashes moved. The scheduled task's action is unchanged and R-CL244-10 is not re-opened; the loops move onto the environment at his next adoption. Told with it: incidence is rare (six installs in about nine months, none since F108); the marker stops the ordinary act, not intent; the private environment is the protection; frozen packages lag security fixes, so an upgrade is a named act (new lock, new environment, new release, his adoption); CL-734 (tzdata undeclared and unpinned) lands first and needs no ruling. Build: A2 under F112.
 
 *Dated note, 2026-11-16 (session amos-assistant) - R-F53-3 for S1-2 RATIFIED as built.* R-F53-3's measure-2 criterion RATIFIED by Hussain, *"yes"*: S1-2 (complete evidence and PRL trail) stays a TRAIL criterion, as adaptive_apex/health/milestone_score.py read_prl_trail builds it: MET when 0 resolved creation predictions lack a prior registration (section 25) and every paper strategy past the 63-period g3 horizon carries a resolution row, at least one; right or wrong. Accuracy is NOT added to S1-2: it is judged by S1-3 (repeatable paper outcome, R-F53-3 (b), ruled earlier today) and S1-4 (precision and recall, milestone 14's criterion), which the resolution rows feed. Break-test told with it: an accuracy bar inside S1-2 would carry no basis (no measured figure; R1) and on the one or two strategies due by about 2026-12-01 any bar would be decided by luck, and it would judge what S1-4 judges; the known gap, S1-2 can read MET on one strategy's resolution in December, says only that the record-keeping works, and stage exit still needs all seven. From live-review's question register (proposals r20261111-b88fad4, section B5, LF11). Owed by engineering, no ruling: read_prl_trail's docstring and criterion text strike "R-F53-3 (provisional)" for measure 2 and cite this note.
+
+## Addendum 1253 — F168 / CL-685 BUILT as ruled: the weekly trading headline opens the Telegram activity message on Mondays, five counts for the ISO week just ended (session A5, worktree wt-A5, 2026-11-16)
+
+**Ruling.** R-CL685-1, RULED by Hussain ("yes"), ledger note under addendum 1250 (e44a4864). The wording follows his direction under addendum 1251 (b8fb8f98): *"by design we refuse the opinion that the market doesnt have edge"*. The research is `research/R-F168-trading-first.md` (3519cbfc, corrected in d5efdabe).
+
+**The gap (R3).** The estate reported activity, closes and alerts, and no number said whether trading was moving. The §43 G6-2 count cannot move before a leg reaches 1,260 forward bars (CL-704), so a headline built on it alone would read 0 for about five years.
+
+**Built (11fe83fb).**
+- `adaptive_apex/reporting/trading_headline.py` reads five counts for the ISO week that ended before the digest day:
+  - timing strategies created, holds counted apart;
+  - timing legs in paper, and how many traded;
+  - paper trades, timing and hold apart;
+  - legs past the 30-bar floor, and how many show an early lower-95 above zero, labelled NOT G6-2;
+  - G6-2 met, n of N.
+- How it reads:
+  - Trades are the MAX per (strategy, last_date) step, because a replay re-writes a step with 0.
+  - Forward bars come from `forward_exposure.bar_path`.
+  - Everything is as of the week's Sunday.
+  - A missing store reads ABSENT, never zero.
+  - A creation zero reads "edge not yet found where or when the search looked".
+- Where it shows: `scripts/loop_alerts.py` opens the activity message (the digest's second message, the sender the ruling names) with `head_lines` on Mondays only.
+- It sits OUTSIDE `activity.section` on purpose. That section's gate, `scripts/mc_f129_activity_feed.py` I3, holds the same line set on every day, and putting the headline inside it turned that gate red. The check was not changed to fit the build (R3).
+- `adaptive_apex/alerts/content.py` carries the dated rule-3 amendment for these counts only.
+
+**What it does that the check does not require.** It measures each stage apart, so R-CL683-1 can name the constraint from these weekly figures. It also carries the G6-2 count every week, so the lagging figure is never dropped for not moving.
+
+**Live, 2026-W46:** 0 timing created; 14 legs in paper, 5 traded; 6 timing and 0 hold trades; 13 of 49 legs past the floor, 1 early; G6-2 met 0 of 49.
+
+**Station-1 finding.** The live `activity._t1` line sums trades over its window. It agrees with the max-per-step reader (6 and 6), so the 13x under-count is a trap for a last-row reader, not a live defect.
+
+**Proof.**
+- `tests/test_cl685_trading_headline.py`, 9 nodes (6 plants, 1 twin, the cadence, the sender wiring): RED on b8fb8f98, where the module is absent; 9 of 9 green on 11fe83fb.
+- `scripts/mc_cl685_trading_headline.py` GREEN on seeds 7, 11 and 685, and on fresh seed 739933. The shipped reader matched truth on 60 of 60 worlds per seed. The plants last-row, no-asof and pooled each missed truth on 93 to 100% of worlds.
+- `mc_f129_activity_feed` GREEN, unchanged.
+- Focused set (the closure selector's 11 files plus the 45 that scan the changed files): 1017 collected, 1017 passed, before and after the gate's final edit.
+
+RULINGS: none outstanding for CL-685, built as R-CL685-1 was ruled. CL-683 (R-CL683-1, ruled) and CL-684 (R-CL684-1, ruled) stay open in F168 for their builds.
+
+FILES. `adaptive_apex/reporting/trading_headline.py`, `scripts/loop_alerts.py`, `adaptive_apex/alerts/content.py`, `scripts/mc_cl685_trading_headline.py`, `artifacts/mc_cl685_trading_headline.json`, `tests/test_cl685_trading_headline.py` (11fe83fb); `MILESTONE_LEDGER.md` (this addendum).
