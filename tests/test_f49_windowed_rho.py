@@ -286,3 +286,41 @@ def test_the_gate_artifact_is_green_with_every_plant_red():
     doc = json.loads(art.read_text(encoding="utf-8"))
     assert doc["verdict"] == "GREEN" and doc["plants_run"] == doc["plants_red"] > 0
     assert not doc["green_failures"] and not doc["plants_not_red"]
+
+
+# ------------------------------------------------ CL-582: I1 graded per seed
+
+def _seed_counts(day: str, make_name: str) -> list:
+    import mc_f49_windowed_rho as G  # noqa: PLC0415
+    make = {"ship": G.derive_shipped, "day": G.derive_same_day, "stale": G.derive_stale}[make_name]
+    s = G._seed_of(day)
+    out = []
+    for k, variant in enumerate(G.VARIANTS):
+        w = G.world(s * 1000 + k, **G.VARIANTS[variant])
+        out.append(G.discrimination_counts(w, G.i1_rows(w), make))
+    return out
+
+
+def test_i1_is_green_pooled_on_the_run_day_a_single_world_read_red():
+    """CL-582's PLANT, the fault itself: 2026-11-06's fresh seed has one world
+    (2084593852001, `idio_const`) where the windowed input ties the same-day
+    ratio, which the per-world I1 read as RED on a healthy input. Graded as
+    the gate now grades it — pooled over the seed's eight worlds — it is GREEN,
+    and the tie is still on the record as `worlds_behind`."""
+    import mc_f49_windowed_rho as G  # noqa: PLC0415
+    counts = _seed_counts("2026-11-06", "ship")
+    idio = counts[list(G.VARIANTS).index("idio_const")]
+    assert idio["hits"] <= idio["same_day_hits"]          # the world that read red
+    i1 = G.inv_discrimination(counts)
+    assert i1["ok"] and i1["worlds_behind"] >= 1
+    assert i1["hits"] > i1["same_day_hits"]
+
+
+def test_i1_pooled_still_reads_the_same_day_ratio_and_a_stale_input_red():
+    """CL-582's GREEN twin on the same path and seed: pooling must not make
+    I1 blind. The same-day ratio (P1, red by identity) and the shipped
+    statistic read STALE_ROWS rows late (P8, a statistic that cannot see the
+    current state) both fail the pooled invariant."""
+    import mc_f49_windowed_rho as G  # noqa: PLC0415
+    assert not G.inv_discrimination(_seed_counts("2026-11-06", "day"))["ok"]
+    assert not G.inv_discrimination(_seed_counts("2026-11-06", "stale"))["ok"]

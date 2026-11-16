@@ -3,11 +3,25 @@
  "green_failures": [],
  "per_seed_form": [
   {
+   "I1": {
+    "comoving_days": 3044,
+    "hits": 1123,
+    "ok": true,
+    "same_day_hits": 659,
+    "worlds_behind": 0
+   },
    "I2": {
     "fire": 32,
     "ok": true,
     "ratio_of_sums_fire": 57,
     "shock_days": 58
+   },
+   "P1": {
+    "comoving_days": 3044,
+    "hits": 659,
+    "ok": false,
+    "same_day_hits": 659,
+    "worlds_behind": 8
    },
    "P2": {
     "fire": 57,
@@ -15,14 +29,35 @@
     "ratio_of_sums_fire": 57,
     "shock_days": 58
    },
+   "P8": {
+    "comoving_days": 3044,
+    "hits": 242,
+    "ok": false,
+    "same_day_hits": 659,
+    "worlds_behind": 8
+   },
    "seed": 7
   },
   {
+   "I1": {
+    "comoving_days": 2425,
+    "hits": 946,
+    "ok": true,
+    "same_day_hits": 527,
+    "worlds_behind": 0
+   },
    "I2": {
     "fire": 50,
     "ok": true,
     "ratio_of_sums_fire": 72,
     "shock_days": 78
+   },
+   "P1": {
+    "comoving_days": 2425,
+    "hits": 527,
+    "ok": false,
+    "same_day_hits": 527,
+    "worlds_behind": 8
    },
    "P2": {
     "fire": 72,
@@ -30,32 +65,62 @@
     "ratio_of_sums_fire": 72,
     "shock_days": 78
    },
+   "P8": {
+    "comoving_days": 2425,
+    "hits": 159,
+    "ok": false,
+    "same_day_hits": 527,
+    "worlds_behind": 8
+   },
    "seed": 11
   },
   {
-   "I2": {
-    "fire": 28,
+   "I1": {
+    "comoving_days": 2818,
+    "hits": 1053,
     "ok": true,
-    "ratio_of_sums_fire": 50,
-    "shock_days": 57
+    "same_day_hits": 617,
+    "worlds_behind": 0
+   },
+   "I2": {
+    "fire": 52,
+    "ok": true,
+    "ratio_of_sums_fire": 83,
+    "shock_days": 86
+   },
+   "P1": {
+    "comoving_days": 2818,
+    "hits": 617,
+    "ok": false,
+    "same_day_hits": 617,
+    "worlds_behind": 8
    },
    "P2": {
-    "fire": 50,
+    "fire": 83,
     "ok": false,
-    "ratio_of_sums_fire": 50,
-    "shock_days": 57
+    "ratio_of_sums_fire": 83,
+    "shock_days": 86
    },
-   "seed": 3233728240
+   "P8": {
+    "comoving_days": 2818,
+    "hits": 263,
+    "ok": false,
+    "same_day_hits": 617,
+    "worlds_behind": 8
+   },
+   "seed": 2940233119
   }
  ],
  "per_world": [
   {
+   "I1_recorded": {
+    "comoving_days": 318,
+    "hits": 106,
+    "power": 0.333,
+    "same_day": 0.204,
+    "same_day_hits": 65
+   },
    "healthy": {
-    "I1": {
-     "ok": true,
-     "power": 0.333,
-     "same_day": 0.204
-    },
     "I3": {
      "ok": true,
      "refused": false
@@ -80,7 +145,6 @@
     }
    },
    "plant_red": {
-    "P1": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -91,12 +155,14 @@
    "variant": "base"
   },
   {
+   "I1_recorded": {
+    "comoving_days": 661,
+    "hits": 216,
+    "power": 0.327,
+    "same_day": 0.21,
+    "same_day_hits": 139
+   },
    "healthy": {
-    "I1": {
-     "ok": true,
-     "power": 0.327,
-     "same_day": 0.21
-    },
     "I3": {
      "ok": true,
      "refused": false
@@ -121,7 +187,6 @@
     }
    },
    "plant_red": {
-    "P1": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -132,12 +197,14 @@
    "variant": "idio_const"
   },
   {
+   "I1_recorded": {
+    "comoving_days": 511,
+    "hits": 200,
+    "power": 0.391,
+    "same_day": 0.245,
+    "same_day_hits": 125
+   },
    "healthy": {
-    "I1": {
-     "ok": true,
-     "power": 0.391,
-     "same_day": 0.245
-    },
     "I3": {
      "ok": true,
      "refused": false
@@ -162,7 +229,6 @@
     }
    },
    "plant_red": {
-    "P1": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -173,12 +239,14 @@
    "variant": "shock6"
   },
   {
+   "I1_recorded": {
+    "comoving_days": 315,
+    "hits": 43,
+    "power": 0.137,
+    "same_day": 0.079,
+    "same_day_hits": 25
+   },
    "healthy": {
-    "I1": {
-     "ok": true,
-     "power": 0.137,
-     "same_day": 0.079
-    },
     "I3": {
      "ok": true,
      "refused": false
@@ -203,7 +271,6 @@
     }
    },
    "plant_red": {
-    "P1": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -214,12 +281,14 @@
    "variant": "narrow_gap"
   },
   {
+   "I1_recorded": {
+    "comoving_days": 282,
+    "hits": 116,
+    "power": 0.411,
+    "same_day": 0.27,
+    "same_day_hits": 76
+   },
    "healthy": {
-    "I1": {
-     "ok": true,
-     "power": 0.411,
-     "same_day": 0.27
-    },
     "I3": {
      "ok": true,
      "refused": false
@@ -244,7 +313,6 @@
     }
    },
    "plant_red": {
-    "P1": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -255,12 +323,14 @@
    "variant": "short_states"
   },
   {
+   "I1_recorded": {
+    "comoving_days": 237,
+    "hits": 90,
+    "power": 0.38,
+    "same_day": 0.211,
+    "same_day_hits": 50
+   },
    "healthy": {
-    "I1": {
-     "ok": true,
-     "power": 0.38,
-     "same_day": 0.211
-    },
     "I3": {
      "ok": true,
      "refused": false
@@ -285,7 +355,6 @@
     }
    },
    "plant_red": {
-    "P1": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -296,12 +365,14 @@
    "variant": "thin"
   },
   {
+   "I1_recorded": {
+    "comoving_days": 362,
+    "hits": 162,
+    "power": 0.448,
+    "same_day": 0.268,
+    "same_day_hits": 97
+   },
    "healthy": {
-    "I1": {
-     "ok": true,
-     "power": 0.448,
-     "same_day": 0.268
-    },
     "I3": {
      "ok": true,
      "refused": false
@@ -326,7 +397,6 @@
     }
    },
    "plant_red": {
-    "P1": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -337,12 +407,14 @@
    "variant": "dispersion_days"
   },
   {
+   "I1_recorded": {
+    "comoving_days": 358,
+    "hits": 190,
+    "power": 0.531,
+    "same_day": 0.229,
+    "same_day_hits": 82
+   },
    "healthy": {
-    "I1": {
-     "ok": true,
-     "power": 0.531,
-     "same_day": 0.229
-    },
     "I3": {
      "ok": true,
      "refused": false
@@ -367,7 +439,6 @@
     }
    },
    "plant_red": {
-    "P1": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -378,12 +449,14 @@
    "variant": "no_shocks"
   },
   {
+   "I1_recorded": {
+    "comoving_days": 280,
+    "hits": 139,
+    "power": 0.496,
+    "same_day": 0.268,
+    "same_day_hits": 75
+   },
    "healthy": {
-    "I1": {
-     "ok": true,
-     "power": 0.496,
-     "same_day": 0.268
-    },
     "I3": {
      "ok": true,
      "refused": false
@@ -408,7 +481,6 @@
     }
    },
    "plant_red": {
-    "P1": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -419,12 +491,14 @@
    "variant": "base"
   },
   {
+   "I1_recorded": {
+    "comoving_days": 337,
+    "hits": 103,
+    "power": 0.306,
+    "same_day": 0.169,
+    "same_day_hits": 57
+   },
    "healthy": {
-    "I1": {
-     "ok": true,
-     "power": 0.306,
-     "same_day": 0.169
-    },
     "I3": {
      "ok": true,
      "refused": false
@@ -449,7 +523,6 @@
     }
    },
    "plant_red": {
-    "P1": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -460,12 +533,14 @@
    "variant": "idio_const"
   },
   {
+   "I1_recorded": {
+    "comoving_days": 340,
+    "hits": 120,
+    "power": 0.353,
+    "same_day": 0.232,
+    "same_day_hits": 79
+   },
    "healthy": {
-    "I1": {
-     "ok": true,
-     "power": 0.353,
-     "same_day": 0.232
-    },
     "I3": {
      "ok": true,
      "refused": false
@@ -490,7 +565,6 @@
     }
    },
    "plant_red": {
-    "P1": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -501,12 +575,14 @@
    "variant": "shock6"
   },
   {
+   "I1_recorded": {
+    "comoving_days": 317,
+    "hits": 42,
+    "power": 0.132,
+    "same_day": 0.088,
+    "same_day_hits": 28
+   },
    "healthy": {
-    "I1": {
-     "ok": true,
-     "power": 0.132,
-     "same_day": 0.088
-    },
     "I3": {
      "ok": true,
      "refused": false
@@ -531,7 +607,6 @@
     }
    },
    "plant_red": {
-    "P1": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -542,12 +617,14 @@
    "variant": "narrow_gap"
   },
   {
+   "I1_recorded": {
+    "comoving_days": 276,
+    "hits": 131,
+    "power": 0.475,
+    "same_day": 0.214,
+    "same_day_hits": 59
+   },
    "healthy": {
-    "I1": {
-     "ok": true,
-     "power": 0.475,
-     "same_day": 0.214
-    },
     "I3": {
      "ok": true,
      "refused": false
@@ -572,7 +649,6 @@
     }
    },
    "plant_red": {
-    "P1": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -583,12 +659,14 @@
    "variant": "short_states"
   },
   {
+   "I1_recorded": {
+    "comoving_days": 343,
+    "hits": 152,
+    "power": 0.443,
+    "same_day": 0.274,
+    "same_day_hits": 94
+   },
    "healthy": {
-    "I1": {
-     "ok": true,
-     "power": 0.443,
-     "same_day": 0.274
-    },
     "I3": {
      "ok": true,
      "refused": false
@@ -613,7 +691,6 @@
     }
    },
    "plant_red": {
-    "P1": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -624,12 +701,14 @@
    "variant": "thin"
   },
   {
+   "I1_recorded": {
+    "comoving_days": 363,
+    "hits": 169,
+    "power": 0.466,
+    "same_day": 0.242,
+    "same_day_hits": 88
+   },
    "healthy": {
-    "I1": {
-     "ok": true,
-     "power": 0.466,
-     "same_day": 0.242
-    },
     "I3": {
      "ok": true,
      "refused": false
@@ -654,7 +733,6 @@
     }
    },
    "plant_red": {
-    "P1": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -665,12 +743,14 @@
    "variant": "dispersion_days"
   },
   {
+   "I1_recorded": {
+    "comoving_days": 169,
+    "hits": 90,
+    "power": 0.533,
+    "same_day": 0.278,
+    "same_day_hits": 47
+   },
    "healthy": {
-    "I1": {
-     "ok": true,
-     "power": 0.533,
-     "same_day": 0.278
-    },
     "I3": {
      "ok": true,
      "refused": false
@@ -695,7 +775,6 @@
     }
    },
    "plant_red": {
-    "P1": true,
     "P3": true,
     "P4": true,
     "P5": true,
@@ -706,12 +785,14 @@
    "variant": "no_shocks"
   },
   {
+   "I1_recorded": {
+    "comoving_days": 360,
+    "hits": 170,
+    "power": 0.472,
+    "same_day": 0.228,
+    "same_day_hits": 82
+   },
    "healthy": {
-    "I1": {
-     "ok": true,
-     "power": 0.424,
-     "same_day": 0.246
-    },
     "I3": {
      "ok": true,
      "refused": false
@@ -736,23 +817,24 @@
     }
    },
    "plant_red": {
-    "P1": true,
     "P3": true,
     "P4": true,
     "P5": true,
     "P6": true,
     "P7": true
    },
-   "seed": 3233728240000,
+   "seed": 2940233119000,
    "variant": "base"
   },
   {
+   "I1_recorded": {
+    "comoving_days": 476,
+    "hits": 173,
+    "power": 0.363,
+    "same_day": 0.225,
+    "same_day_hits": 107
+   },
    "healthy": {
-    "I1": {
-     "ok": true,
-     "power": 0.255,
-     "same_day": 0.18
-    },
     "I3": {
      "ok": true,
      "refused": false
@@ -777,23 +859,24 @@
     }
    },
    "plant_red": {
-    "P1": true,
     "P3": true,
     "P4": true,
     "P5": true,
     "P6": true,
     "P7": true
    },
-   "seed": 3233728240001,
+   "seed": 2940233119001,
    "variant": "idio_const"
   },
   {
+   "I1_recorded": {
+    "comoving_days": 335,
+    "hits": 138,
+    "power": 0.412,
+    "same_day": 0.227,
+    "same_day_hits": 76
+   },
    "healthy": {
-    "I1": {
-     "ok": true,
-     "power": 0.531,
-     "same_day": 0.275
-    },
     "I3": {
      "ok": true,
      "refused": false
@@ -818,23 +901,24 @@
     }
    },
    "plant_red": {
-    "P1": true,
     "P3": true,
     "P4": true,
     "P5": true,
     "P6": true,
     "P7": true
    },
-   "seed": 3233728240002,
+   "seed": 2940233119002,
    "variant": "shock6"
   },
   {
+   "I1_recorded": {
+    "comoving_days": 367,
+    "hits": 59,
+    "power": 0.161,
+    "same_day": 0.114,
+    "same_day_hits": 42
+   },
    "healthy": {
-    "I1": {
-     "ok": true,
-     "power": 0.134,
-     "same_day": 0.107
-    },
     "I3": {
      "ok": true,
      "refused": false
@@ -859,23 +943,24 @@
     }
    },
    "plant_red": {
-    "P1": true,
     "P3": true,
     "P4": true,
     "P5": true,
     "P6": true,
     "P7": true
    },
-   "seed": 3233728240003,
+   "seed": 2940233119003,
    "variant": "narrow_gap"
   },
   {
+   "I1_recorded": {
+    "comoving_days": 170,
+    "hits": 48,
+    "power": 0.282,
+    "same_day": 0.212,
+    "same_day_hits": 36
+   },
    "healthy": {
-    "I1": {
-     "ok": true,
-     "power": 0.271,
-     "same_day": 0.214
-    },
     "I3": {
      "ok": true,
      "refused": false
@@ -900,23 +985,24 @@
     }
    },
    "plant_red": {
-    "P1": true,
     "P3": true,
     "P4": true,
     "P5": true,
     "P6": true,
     "P7": true
    },
-   "seed": 3233728240004,
+   "seed": 2940233119004,
    "variant": "short_states"
   },
   {
+   "I1_recorded": {
+    "comoving_days": 308,
+    "hits": 123,
+    "power": 0.399,
+    "same_day": 0.234,
+    "same_day_hits": 72
+   },
    "healthy": {
-    "I1": {
-     "ok": true,
-     "power": 0.475,
-     "same_day": 0.283
-    },
     "I3": {
      "ok": true,
      "refused": false
@@ -941,23 +1027,24 @@
     }
    },
    "plant_red": {
-    "P1": true,
     "P3": true,
     "P4": true,
     "P5": true,
     "P6": true,
     "P7": true
    },
-   "seed": 3233728240005,
+   "seed": 2940233119005,
    "variant": "thin"
   },
   {
+   "I1_recorded": {
+    "comoving_days": 314,
+    "hits": 116,
+    "power": 0.369,
+    "same_day": 0.242,
+    "same_day_hits": 76
+   },
    "healthy": {
-    "I1": {
-     "ok": true,
-     "power": 0.476,
-     "same_day": 0.223
-    },
     "I3": {
      "ok": true,
      "refused": false
@@ -982,23 +1069,24 @@
     }
    },
    "plant_red": {
-    "P1": true,
     "P3": true,
     "P4": true,
     "P5": true,
     "P6": true,
     "P7": true
    },
-   "seed": 3233728240006,
+   "seed": 2940233119006,
    "variant": "dispersion_days"
   },
   {
+   "I1_recorded": {
+    "comoving_days": 488,
+    "hits": 226,
+    "power": 0.463,
+    "same_day": 0.258,
+    "same_day_hits": 126
+   },
    "healthy": {
-    "I1": {
-     "ok": true,
-     "power": 0.54,
-     "same_day": 0.214
-    },
     "I3": {
      "ok": true,
      "refused": false
@@ -1023,29 +1111,28 @@
     }
    },
    "plant_red": {
-    "P1": true,
     "P3": true,
     "P4": true,
     "P5": true,
     "P6": true,
     "P7": true
    },
-   "seed": 3233728240007,
+   "seed": 2940233119007,
    "variant": "no_shocks"
   }
  ],
  "plants_not_red": [],
- "plants_red": 147,
- "plants_run": 147,
+ "plants_red": 129,
+ "plants_run": 129,
  "real_data_record": {
   "PANEL-I1": {
    "flips_held_out": {
-    "blips": 58,
+    "blips": 63,
     "dislocation": 42,
-    "dislocation_share": 0.0175,
-    "total": 169
+    "dislocation_share": 0.0172,
+    "total": 181
    },
-   "held_out_rows": 1603,
+   "held_out_rows": 1630,
    "named_events": {
     "2011-08-08": {
      "first_four_days": [
@@ -1111,16 +1198,16 @@
      "lag_to_half": 0
     }
    },
-   "rho_proxy_lag1_held_out": 0.122
+   "rho_proxy_lag1_held_out": 0.123
   },
   "PANEL-I2": {
    "flips_held_out": {
-    "blips": 44,
+    "blips": 49,
     "dislocation": 18,
-    "dislocation_share": 0.0175,
-    "total": 146
+    "dislocation_share": 0.0172,
+    "total": 158
    },
-   "held_out_rows": 1603,
+   "held_out_rows": 1630,
    "named_events": {
     "2011-08-08": {
      "first_four_days": [
@@ -1188,10 +1275,10 @@
    },
    "rho_proxy_lag1_held_out": 0.893
   },
-  "built_through": "2026-10-07",
+  "built_through": "2026-11-13",
   "fit_span_end": "2020-05-13",
-  "i1_rows": 3958,
-  "i2_rows": 3954,
+  "i1_rows": 3985,
+  "i2_rows": 3981,
   "recorded_calls": {
    "bars_compared": 1303,
    "declared_regime_changed_under_i2": 18,
@@ -1223,7 +1310,7 @@
    7,
    11
   ],
-  "fresh_from": "2026-10-08"
+  "fresh_from": "2026-11-16"
  },
  "verdict": "GREEN",
  "worlds": 24

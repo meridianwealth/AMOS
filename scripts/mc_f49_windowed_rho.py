@@ -22,7 +22,9 @@ planted and the healthy input alike.
                       the first half fire (Basseville & Nikiforov's criterion:
                       power at a fixed false-alarm rate), the shipped statistic
                       is above it on MORE co-moving days in the second half
-                      than the same-day ratio.
+                      than the same-day ratio — POOLED over a seed's eight
+                      worlds, as I2 is. Each world's counts are RECORDED in the
+                      artifact, not graded (CL-582).
   I2 FORM             at the CONSUMER'S threshold — the 0.80 quantile over the
                       fit half, which is where `cross_asset_regime.fit` puts
                       `rho_high` — and POOLED over a seed's eight worlds, it
@@ -55,6 +57,14 @@ TWO OF THIS GATE'S OWN FIRST INVARIANTS WERE FALSE, found by running it:
   * I5 first asked only that earlier values not move on append; a centred
     window that drops its last two days passes that by construction (P5 was
     not RED in 24 of 24 worlds). Point-in-time also means today is emittable.
+  * I1 was graded per WORLD (CL-582, found by a fresh seed: 2026-11-06's world
+    2084593852001, `idio_const`). Across 302 run-day seeds the shipped input
+    beats the same-day ratio in every variant at the median, but a single world
+    (~14 co-moving spells in its test half) loses on 30 of 2,416 worlds, and 30
+    of 302 run days carried at least one: a gate reading red one day in ten on
+    a healthy input. Restated pooled per seed (0 of 300 red), and given a
+    plant that is not red by identity: P8, the input read 40 rows stale.
+    `research/R-CL582-f49-i1-per-world.md` carries the sweep.
 
 The selection evidence itself (14 candidates, the fit-span forecast table, the
 pre-registered rule) is `research/R-F49-windowed-rho.md`; this gate does not
@@ -83,13 +93,14 @@ ARTIFACT = REPO / "artifacts" / "mc_f49_windowed_rho.json"
 
 R24 = {
     "red": [
-        "P1 the same-day ratio (window 1): I1 (no more power than itself at a fixed false-alarm rate) -> RED",
+        "P1 the same-day ratio (window 1): I1 pooled per seed (no more power than itself at a fixed false-alarm rate) -> RED",
         "P2 a ratio of sums over the same window: I2 (fires on at least as many single-day shocks) -> RED",
         "P3 an I2 document carrying the ratio of sums under the I2 identity: I3 -> RED",
         "P4 a warm-up averaged over fewer days: I4 -> RED",
         "P5 a centred window (reads two days ahead): I5 -> RED",
         "P6 a restart guard keyed on PANEL-I1: I6 (the I2 sweep skips every I1 bar) -> RED",
         "P7 an I2 path pinned to the module default: I7 (a redirected I1 writes the real folder) -> RED",
+        "P8 the shipped statistic read STALE_ROWS rows late: I1 pooled per seed (power falls to about the false-alarm rate) -> RED",
     ],
     "green": ["the shipped derive_i2 / validate / sync_i2 / loop path, every invariant, in every world; exit 0"],
     "same_path": "P.derive_i2 / P.validate / P.i2_path_for / L.load_panel / L.recorded_bars, "
@@ -100,6 +111,11 @@ R24 = {
 #: Calm-state false-alarm rate the thresholds are fixed at. R1 — chosen a
 #: priori: the conventional 5% size; the comparison is power AT a fixed size.
 FALSE_ALARM = 0.05
+#: P8's lag. R1 — chosen a priori: longer than a mean co-moving spell (~25
+#: days, `world`'s p_HL), so a stale read cannot see the current state; then
+#: derived from data, CL-582's sweep: pooled-per-seed I1 RED on 102 of 102
+#: seeds at 40 rows (97 of 102 at 10, 102 of 102 at 20).
+STALE_ROWS = 40
 T_DAYS = 3000
 N_NAMES = 120
 
@@ -232,10 +248,35 @@ def derive_centred(rows, window=P.RHO_WINDOW):
 
 # ------------------------------------------------------------ the invariants
 
-def inv_discrimination(w, rows, make) -> dict:
+def derive_stale(rows, lag=STALE_ROWS):
+    """P8: the shipped statistic, read `lag` rows late."""
+    ship = derive_shipped(rows)
+    days = sorted(ship)
+    return {days[i]: ship[days[i - lag]] for i in range(lag, len(days))}
+
+
+def discrimination_counts(w, rows, make) -> dict:
+    """One world's contribution to I1: co-moving days in the second half above
+    the fixed-false-alarm threshold, for the statistic under test and for the
+    same-day ratio. Recorded per world; graded only pooled (CL-582)."""
     p_ship, _ = power_and_shock_fire(make(rows), w)
     p_day, _ = power_and_shock_fire(derive_same_day(rows), w)
-    return {"ok": p_ship > p_day, "power": round(p_ship, 3), "same_day": round(p_day, 3)}
+    half = len(w["state"]) // 2
+    n = sum(w["state"][half:])
+    return {"hits": round(p_ship * n), "same_day_hits": round(p_day * n), "comoving_days": n,
+            "power": round(p_ship, 3), "same_day": round(p_day, 3)}
+
+
+def inv_discrimination(counts: list) -> dict:
+    """I1 over a seed's worlds, pooled: more co-moving days above the threshold
+    than the same-day ratio. Vacuous (and said) with no co-moving day."""
+    hits = sum(c["hits"] for c in counts)
+    day = sum(c["same_day_hits"] for c in counts)
+    n = sum(c["comoving_days"] for c in counts)
+    if not n:
+        return {"ok": True, "vacuous": "no co-moving days in this seed's worlds"}
+    return {"ok": hits > day, "hits": hits, "same_day_hits": day, "comoving_days": n,
+            "worlds_behind": sum(c["hits"] <= c["same_day_hits"] for c in counts)}
 
 
 def form_counts(w, rows, make) -> dict:
@@ -322,7 +363,6 @@ def run_world(seed, variant, tmp) -> dict:
     w = world(seed, **VARIANTS[variant])
     rows = i1_rows(w)
     healthy = {
-        "I1": inv_discrimination(w, rows, derive_shipped),
         "I3": inv_derivation(rows),
         "I4": inv_warmup(rows),
         "I5": inv_point_in_time(rows),
@@ -330,7 +370,6 @@ def run_world(seed, variant, tmp) -> dict:
         "I7": inv_redirect(tmp),
     }
     plants = {
-        "P1": inv_discrimination(w, rows, derive_same_day),
         "P3": inv_derivation(rows, plant_ros=True, w=w),
         "P4": inv_warmup(rows, derive_partial_warmup),
         "P5": inv_point_in_time(rows, derive_centred),
@@ -345,7 +384,12 @@ def run_world(seed, variant, tmp) -> dict:
         if v.get("vacuous"):
             continue
         red[k] = v["refused"] if k == "P3" else not v["ok"]
+    # I1 and its plants P1 / P8 are graded per SEED, pooled (CL-582); a
+    # world carries only its counts.
     return {"variant": variant, "healthy": healthy, "plant_red": red, "plants": plants,
+            "discrimination": {"I1": discrimination_counts(w, rows, derive_shipped),
+                               "P1": discrimination_counts(w, rows, derive_same_day),
+                               "P8": discrimination_counts(w, rows, derive_stale)},
             "form": form_counts(w, rows, derive_shipped),
             "form_plant": form_counts(w, rows, lambda r: ratio_of_sums(w))}
 
@@ -442,14 +486,17 @@ def main(argv=None) -> int:
     with tempfile.TemporaryDirectory() as td:
         tmp = pathlib.Path(td)
         for s in seeds:
-            form, form_plant = [], []
+            form, form_plant, disc = [], [], {"I1": [], "P1": [], "P8": []}
             for k, variant in enumerate(VARIANTS):
                 ws = s * 1000 + k
                 r = run_world(ws, variant, tmp)
                 form.append(r["form"])
                 form_plant.append(r["form_plant"])
+                for key in disc:
+                    disc[key].append(r["discrimination"][key])
                 worlds.append({"seed": ws, "variant": variant, "healthy": r["healthy"],
-                               "plant_red": r["plant_red"]})
+                               "plant_red": r["plant_red"],
+                               "I1_recorded": r["discrimination"]["I1"]})
                 green_fail += [f"{ws}/{variant}:{k2}" for k2, v in r["healthy"].items()
                                if not v["ok"]]
                 plant_miss += [f"{ws}/{variant}:{k2}" for k2, v in r["plant_red"].items()
@@ -457,7 +504,18 @@ def main(argv=None) -> int:
                 plants_run += len(r["plant_red"])
             # I2 and P2 are graded per SEED, pooled over its eight worlds.
             i2, p2 = inv_form(form), inv_form(form_plant)
-            seed_rows.append({"seed": s, "I2": i2, "P2": p2})
+            # I1 and its plants likewise (CL-582).
+            i1 = inv_discrimination(disc["I1"])
+            p1, p8 = inv_discrimination(disc["P1"]), inv_discrimination(disc["P8"])
+            seed_rows.append({"seed": s, "I1": i1, "P1": p1, "P8": p8, "I2": i2, "P2": p2})
+            if not i1["ok"]:
+                green_fail.append(f"seed {s}:I1")
+            for name, pv in (("P1", p1), ("P8", p8)):
+                if pv.get("vacuous"):
+                    continue
+                plants_run += 1
+                if pv["ok"]:
+                    plant_miss.append(f"seed {s}:{name}")
             if not i2["ok"]:
                 green_fail.append(f"seed {s}:I2")
             if not p2.get("vacuous"):

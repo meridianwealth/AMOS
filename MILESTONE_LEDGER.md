@@ -102918,3 +102918,45 @@ LEFTOVERS: the drill's focused one-liner omits the folder scanners that caught t
 RULINGS: none owed. Engineering, under the settled CL-672 rule.
 
 FILES. `adaptive_apex/governance/dispatcher.py`, `adaptive_apex/prospecting/focus_allocator.py`, `adaptive_apex/health/nightly_task.py`, `tests/test_cl732_loop_readers_through_lines.py`, `research/R-CL732-loop-readers-through-lines.md`, `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1245 — F49 / CL-582 FIXED: the F49 gate's I1 is graded per seed, pooled over its eight worlds, as its I2 already was; a stale-input plant shows the pooled invariant can still fail (session A6, worktree wt-A6, 2026-11-16)
+
+**THE GAP (R3), named before the change.** `scripts/mc_f49_windowed_rho.py` graded I1 per world. Measured over 302 run-day seeds (`research/R-CL582-f49-i1-per-world.md`):
+- the shipped five-row input beats the same-day ratio at the median in every variant (smallest `narrow_gap`, +0.062; the row's suspect `idio_const` +0.108);
+- a single world (about 14 co-moving spells in its test half) ties or loses on 30 of 2,416 worlds;
+- so 30 of 302 run days wrote a RED artifact on a healthy input.
+
+The row's 2026-11-06 world, `2084593852001/idio_const`, reproduces on HEAD code as a tie (margin 0) under a strict `>`. **The row's second reading, that the windowed input lacks power when idiosyncratic volatility is constant, is refuted:** no variant's median margin is at or below zero. `cross_asset_panel.derive_i2` and the window are untouched.
+
+**BUILT.**
+- I1 is graded per seed, pooled over the seed's eight worlds: `discrimination_counts` per world, `inv_discrimination(counts)` per seed, the same shape as `inv_form` for I2. Measured on the same 300 fresh seeds: 0 RED.
+- Each world's counts stay in the artifact (`I1_recorded`), with `worlds_behind` per seed.
+- A plant that is not red by identity: P8, the shipped statistic read `STALE_ROWS` = 40 rows late. R1: chosen a priori as longer than a mean co-moving spell, then derived from data, RED on 102 of 102 seeds (97 of 102 at 10 rows). It is a plant, not a decision path.
+- P1 is graded per seed like I1.
+- The gate's docstring records this as its third invariant found false.
+- `research/R-F49-windowed-rho.md` gains a dated note: its "8 of 8 worlds" was three seeds.
+
+**What the mechanism does that the check does not require:** it keeps every world's counts on the record and proves, with P8, that pooling did not blind the invariant. A grading change alone would turn the test green and do neither.
+
+**Gate**, run on copies of the three live cross-asset stores, fresh seed 2026-11-16:
+- GREEN, 24 worlds, 129 of 129 plant runs RED, byte-identical on re-run.
+- Plant count 147 → 129: P1 per seed (24 → 3), P8 + 3.
+- Real-data record on the grown panel (3,985 rows, built through 2026-11-13): held-out dislocation flips 42 → 18; recorded calls 18 of 1,303 changed. Both as before.
+
+**Numbering:** 1245, because A4's d1229b5b names addendum 1244 in its message while this landed; no 1244 heading was on disk in any tree when checked; A4's 1244 then landed in 69e66677, ahead of this one.
+
+RULINGS: none asked. One self-resolved PROVISIONAL, relayed to amos-assistant with its break test (addendum 718): the I1 grading unit is changed from per world to per seed. This is not §46.3, since the gate is not a registered scenario. It follows the gate's own I2 precedent, and no number in a decision path moves.
+
+LIMITS: pooling would miss a future loss confined to ONE variant that the other seven outweigh. That is pre-registered as E1, a per-variant many-seed audit when `derive_i2` changes; it is not built.
+
+Tests (focused):
+- plant `test_i1_is_green_pooled_on_the_run_day_a_single_world_read_red`, twin `test_i1_pooled_still_reads_the_same_day_ratio_and_a_stale_input_red`;
+- `test_f49_windowed_rho.py` 16 → 18 collected;
+- `test_select.direct` set 46 collected, 46 passed;
+- with the record censuses (`test_artifact_records`, `test_cl255_census_reach`, `test_cl591_cl592_close_cost`) 109 collected, 109 passed.
+
+FILES. `scripts/mc_f49_windowed_rho.py`, `tests/test_f49_windowed_rho.py`, `artifacts/mc_f49_windowed_rho.json`, `research/R-CL582-f49-i1-per-world.md`, `research/R-F49-windowed-rho.md`, `MILESTONE_LEDGER.md` (this addendum).
+
+LEFTOVERS:
+- `LIMIT — a loss confined to one world variant can hide in the pooled I1, pre-registered as E1 in research/R-CL582-f49-i1-per-world.md`
+- `LIMIT — a test reading a tracked artifact that a date-seeded run rewrites in place is date-dependent estate-wide, offered to amos-assistant as a candidate fault`

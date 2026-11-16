@@ -197,3 +197,14 @@ the simulation (MR-5 over RS-5, RS-21 and EWMA 0.94 on delay and power in 8
 of 8 worlds) both choose a five-row mean of ratios. The decision rests on
 those two legs, and the literature's surviving objection (Forbes-Rigobon) is
 carried as E3, not answered.
+
+*Dated note, 2026-11-16 (CL-582, session A6; append, not a rewrite):* §5's
+"8 of 8 worlds" figures were measured on THREE seeds and read as "every world".
+One of them was re-measured over 302 run-day seeds: MR-5 against the same-day
+ratio, power at a fixed 5% false-alarm rate (the gate's I1). MR-5 has the
+higher power in 2,386 of 2,416 worlds, and every variant's median margin is
+positive (`narrow_gap` smallest, +0.062). It ties or loses in 30 worlds, 18 of
+them `narrow_gap`. The choice of MR-5 stands. The per-world claim does not,
+and the gate's I1 is now graded pooled per seed, as its I2 already was. The
+comparisons against RS-5, RS-21 and EWMA 0.94 were NOT re-measured here. Read
+`research/R-CL582-f49-i1-per-world.md`.
