@@ -1215,7 +1215,7 @@ CLUSTERS = (
     Cluster(
         key="F85-US-REALTIME-ENTITLEMENT",
         mechanism="the IBKR account carries no US realtime market-data entitlement, so no US quote can ever be COUNTED by the sampler and every quote-measured US figure stands on delayed data",
-        rows=("286", "711"),
+        rows=("286", "711", "741"),
         founded_on=("286",),
         files=("scripts/ibkr_quote_spread.py", "adaptive_apex/execution/spread_estimate.py"),
         tier=3,
@@ -1976,7 +1976,7 @@ CLUSTERS = (
     Cluster(
         key="F173-CUTOVER-MEASUREMENT",
         mechanism="a pre-registered before-and-after measurement of builder sessions on the old CLAUDE.md against the new core, from records already kept",
-        rows=("693",),
+        rows=("693", "743"),
         founded_on=("693",),
         files=("research/R-F171-before-after-prereg.md",),
         tier=2,
@@ -2057,7 +2057,7 @@ CLUSTERS = (
     Cluster(
         key="F182-LIVE-DISK-UNWATCHED",
         mechanism="nothing reads the live disk's free space, so its filling is told to nobody",
-        rows=("717",),
+        rows=("717", "742"),
         founded_on=("717",),
         files=("adaptive_apex/alerts/rules.py",),
         tier=2,

@@ -1971,6 +1971,14 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-739": "K04",
     # S1-7 Rule A ruled 2026-11-16, reader not built
     "CL-740": "K09",
+    # provisional break-tested on the build, not the choice: undeclared
+    # schedule fallback
+    "CL-741": "K05",
+    # provisional adopted after its own pre-registered check was amended
+    # post-result: disk watch
+    "CL-742": "K01",
+    # provisional closure on an underpowered first read: cut-over measurement
+    "CL-743": "K12",
     # the bucket verdict has only ever read UNMEASURED and under this cut
     # cannot read anything else
     "CL-744": "K01",
