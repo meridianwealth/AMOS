@@ -1224,8 +1224,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "79f7fb8d6cf03b3b51ea00b25e1703e0e722a02b"~~   # its pin, struck 2026-11-16 by the F181 / CL-716 fold below
 #: ~~UNFOLDED_CL_BASELINE = 70   # 2026-11-16 by the F181 / CL-716 fold (A3, ledger addendum 1232; left since the pin 79f7fb8: CL-716; arrived: CL-731) MEASURED with tools/ratchet_pin.py at vault 2b28a5f~~   # struck 2026-11-16 by the F11 / CL-725 fold below
 #: ~~UNFOLDED_CL_VAULT = "2b28a5f807b494303fb3bfa783aa8a2d1363fdca"~~   # its pin, struck 2026-11-16 by the F11 / CL-725 fold below
-UNFOLDED_CL_BASELINE = 69   # 2026-11-16 by the F11 / CL-725 fold (A5, ledger addendum 1234; left since the pin 2b28a5f: CL-725; arrived: none) MEASURED with tools/ratchet_pin.py at vault 96d28b0
-UNFOLDED_CL_VAULT = "96d28b0b840f671b7f8dc3feecbd8c4ad44969ba"
+#: ~~UNFOLDED_CL_BASELINE = 69   # 2026-11-16 by the F11 / CL-725 fold (A5, ledger addendum 1234; left since the pin 2b28a5f: CL-725; arrived: none) MEASURED with tools/ratchet_pin.py at vault 96d28b0~~   # struck 2026-11-16 by the F01 / CL-721 fold below
+#: ~~UNFOLDED_CL_VAULT = "96d28b0b840f671b7f8dc3feecbd8c4ad44969ba"~~   # its pin, struck 2026-11-16 by the F01 / CL-721 fold below
+UNFOLDED_CL_BASELINE = 68   # 2026-11-16 by the F01 / CL-721 fold (A2, ledger addendum 1231; left since the pin 96d28b0: CL-721; arrived: none) MEASURED with tools/ratchet_pin.py at vault ae98734
+UNFOLDED_CL_VAULT = "ae9873471c4624542178c0a7411fa01b13152879"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1779,6 +1781,7 @@ FOLDED_CL_IDS = frozenset({
     "701",    # FOLDED_DONE - a waiting ALONE claim reserves its place, a new claimant waits behind it (F91, addendum 1220, 24c2fdb5)
     "719",    # FOLDED_DONE - the regime-lag door scoped to regime-label consumers (F01, addendum 1223, 9e5049c7)
     "715",    # FOLDED_DONE - by retirement: the judge reads no class dial (F01, addendum 1223, 9e5049c7)
+    "721",    # FOLDED_DONE - the point-in-time replay recorded inside the judge, record-only by ruling (F01, addendum 1231, be63db59)
     "277",    # FOLDED_DONE - an IBKR fill's commission read in the price's unit, or withheld with its reason (F79)
     "713",    # FOLDED_DONE - venue telemetry's fee in bps computed in one unit, or None (F79)
     "247",    # FOLDED_DONE - the coverage map carries a ruled vocabulary exclusion and re-asks when its premise fails (F76, addendum 1205)

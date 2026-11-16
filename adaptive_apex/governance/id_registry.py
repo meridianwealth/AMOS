@@ -2564,6 +2564,7 @@ CL_DISPOSITION: dict = {
     "701": FOLDED_DONE,   # F91: a waiting ALONE claim reserves its place; a new claimant waits behind it (24c2fdb5, addendum 1220; vault de88563)
     "719": FOLDED_DONE,   # F01: the regime-lag door scoped to regime-label consumers, vacuous with its reason elsewhere (9e5049c7, addendum 1223; vault 79f7fb8)
     "715": FOLDED_DONE,   # F01: by retirement, the judge no longer reads the class dial that read the holdout (9e5049c7, addendum 1223; vault 79f7fb8)
+    "721": FOLDED_DONE,   # F01: the point-in-time replay recorded inside the judge on the judged object, reservation at first visit; record-only by ruling (be63db59, addendum 1231; vault ae98734)
     # F79 (2026-11-13, A5): CL-713 venue telemetry's fee in bps in one unit, or None where the
     # unit is not established (d682950f; vault d98f5a8)
     "713": FOLDED_DONE,
