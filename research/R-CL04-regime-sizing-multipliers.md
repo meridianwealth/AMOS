@@ -331,3 +331,91 @@ scheme; the placebo and lateness results; the A sources L2, L3, L4 and L7.
 - **Monitor live basis.** RISK_ON_TREND's live fragility is BASE_RATE on every call, while the
   2026-10-07 re-measure fitted RISK_ON (AUC 0.699) and could not fit RISK_OFF. The live fit is
   the reverse.
+
+## 13. After the ruling: R-CL04-1 RULED A (2026-11-16)
+
+Hussain ruled option A, in the ledger note under addendum 1222 by amos-assistant. The
+multipliers stay 1.0 / 1.0 / 1.0. Two things follow:
+- the candidates are shadow-recorded beside each held strategy's forward paper P&L;
+- the question is re-asked after 2 dislocation episodes, or when E1 to E4 report.
+
+Both the shadow record and E1 sit with A5 under F11. E1 is tied to CL-725's missing refit
+route. Everything below was written and committed BEFORE any run of E1 to E4.
+
+### 13.1 The shadow record (design, before the build)
+
+- **Store:** `data/tester/regime_sizing_shadow.jsonl`. It is written by the tester cycle, in
+  SHADOW: guarded like `proxy_fidelity`, it never breaks the cycle, and nothing reads it to
+  decide.
+- **Row:** one per (strategy, forward bar), appended once.
+- **The two candidates, frozen:**
+  - (c1) tiers 1.0 / 0.755 / 0.547, keyed on the newest regime call dated at or before the
+    previous bar;
+  - (b) inverse volatility, cap 1: `min(1, σ*/σ̂)`. σ̂ is the RiskMetrics EWMA (λ 0.94) of
+    the instrument's adjusted returns through the previous bar. σ* is that instrument's
+    median EWMA vol over its series through the strategy's ADMISSION date, so it is fixed
+    and never looks forward.
+- **Shadow return:** m_prev × the paper's own daily return. This is the T1 equity ratio, net
+  of the paper's own costs. On top of that, a change of multiplier while held pays
+  |Δm| × the class side cost.
+- **Approximation, stated:** scaling the net paper return also scales the paper's own entry
+  and exit cost. That holds to first order and is named on every row's basis.
+- **Each row also carries:**
+  - the label's own `as_of_bar`, so lateness can be read;
+  - whether the label came from a live call or the historical sweep;
+  - the DISLOCATION episode count to date: maximal runs of consecutive DISLOCATION live
+    calls. That count is the re-ask trigger, 2.
+- **The lateness check (CL-719):**
+  - `lateness_summary` reads the store per strategy and for the book: cumulative paper
+    return against each shadow, the max drawdown of each, and the shadow-minus-paper return
+    over the 20 bars after each DISLOCATION episode ends.
+  - It is written into the cycle row and decides nothing.
+
+### 13.2 E1 — can the decay monitor be fitted for DISLOCATION? (pre-registered)
+
+- **Data:** the record's PANEL-I1 historical sweep calls with PANEL-I1 covariates
+  (`cross_asset_panel.json`), plus the PANEL-I2 sweep with its own panel. These are two
+  worlds, each fitted and scored separately; they are never pooled, because they are two
+  definitions.
+- **Fit and score:** `regime_exit.fit` on the first 60 % of each world's bars by calendar,
+  scored on the last 40 %. The labels come from `regime_exit.observations` (horizon 5).
+- **Measure:** the per-state AUC on the test part, with a bootstrap 95 % interval (2,000
+  resamples, seed 20261116). Also n_test and n_ends.
+- **PASS for DISLOCATION in a world:** the fit is not refused (n ≥ 200 and minority ≥ the
+  module floor), n_test ≥ 100, and the lower 95 % bound of the AUC is above 0.55.
+- **Controls:**
+  - RED plant: covariates shuffled among the test rows, which must read near 0.5.
+  - Second fit: 40/60 instead of 60/40, reported beside the first, never chosen between.
+- **What follows:**
+  - PASS in either world: CL-725's refit route has a state worth fitting, and (d) can be
+    simulated on DISLOCATION.
+  - FAIL in both: DISLOCATION stays at the base rate by evidence, and (d) is retired for
+    that state.
+
+### 13.3 E2 — a persistence-penalised label (pre-registered; not run today)
+
+- **Method:** a penalised relabelling of the declared sequence, in the jump-model form of
+  Shu, Yu & Mulvey 2024. A switch costs λ, and λ is fitted on the ESTIMATION half by
+  validation Calmar of the c1 tiers.
+- **Comparison:** against the raw labels, on section 6's held-out half, lag sweep and
+  placebo.
+- **PASS:** c1 on the penalised labels beats its exposure-matched constant AND 95 % of
+  placebo draws.
+
+### 13.4 E3 — the rebound test (pre-registered; not run today)
+
+- **Data:** over all sweep and live calls.
+- **Method:** for each DISLOCATION episode (a maximal run, of at least 1 bar), compare the
+  book's equal-weight paper return over the 20 bars after the episode ends: held at 1.0
+  against cut at c1's 0.547 for those bars.
+- **Reported:** the mean, and a sign test over episodes. **The test asks whether a cut
+  that lingers past a crisis label costs the rebound** (Daniel & Moskowitz 2016).
+
+### 13.5 E4 — inverse volatility with a dead band, and on downside vol (pre-registered; not run today)
+
+- **Variants:** (b) changed only when the target multiplier moves by more than a band in
+  {0.05, 0.10, 0.20}, and (b) on downside semivariance (Wang & Yan 2021).
+- **Data:** section 6's held-out half and mechanics.
+- **Measure:** per class, the cost break-even in bps per unit traded, against the
+  registry's class side cost.
+- **PASS:** a variant clears section 6's four clauses.
