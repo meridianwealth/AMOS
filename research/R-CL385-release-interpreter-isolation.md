@@ -250,6 +250,43 @@ dependency is one cited line.
 
 **Agreement:** all three legs agree. There is no disagreement to resolve.
 
+## 13. Part C built (2026-11-16, R-CL385-1 RULED "yes", f86869d0): the PEP 668 marker
+
+**Built.** In `adaptive_apex/governance/environment.py`:
+- `MARKER_NAME`, `MARKER_LINES` and `marker_text`: the estate message, naming the route (lock, commit, release
+  build), the alternative (a venv) and all four measured bypasses;
+- `marker_reading`: MARKED, STALE, UNMARKED, or VENV (exempt by the spec, never read as a missing barrier);
+- `stdlib_of`: asks the TARGET interpreter, the way pip asks it;
+- `write_marker`: a crash-safe replace.
+
+`tools/environment.py` gains `mark [--write]`, and `check` prints the marker without failing on it.
+
+**Applied to the live loop interpreter** with `py -3.14 tools/environment.py mark --write`: it read UNMARKED before and
+MARKED after. Then:
+- `pip install --dry-run --no-index requests` refuses with `externally-managed-environment` and the estate message;
+- `pip freeze --all` still reads 195 lines (`suite_compare.py` uses it, and it is unaffected);
+- `tools/environment.py check`: LOCK HELD, RELEASE r20261111-b88fad4 SAME, MARKER MARKED.
+
+The marker sits outside everything F108's snapshot hashes, so the interpreter digest does not move. It is undone by
+deleting one file.
+
+**Mechanism vs check (R3).** The plant needs only UNMARKED read. The mechanism also:
+- carries the route in pip's own refusal, so the session that hits it learns the right act at the moment it is needed;
+- tells a stale marker apart from the estate's own;
+- exempts venvs, so B's environments are not read as a missing barrier.
+
+**Plants**, in `tests/test_environment_pins.py`:
+- RED: `test_plant_cl385c_an_interpreter_with_no_marker_reads_unmarked` and
+  `test_plant_cl385c_a_marker_with_other_text_reads_stale`;
+- GREEN twin: `test_twin_cl385c_the_written_marker_reads_marked_and_pip_shows_its_message`, whose message is
+  parsed by pip's own `ExternallyManagedEnvironment.from_config` in a child process;
+- `test_a_virtual_environment_is_never_asked_for_the_marker`.
+
+All four fail on 51fb4ebf, since the functions do not exist there.
+
+**Not covered.** A second interpreter on PATH (`Programs\Python\Python313`) is not the loops' interpreter and is not
+marked. The bypasses stay, as measured and named.
+
 ## Appendix A — the measurement script, verbatim (run as `py -3.14 measure_cl385_isolation.py --out <scratch dir>`)
 
 ```python

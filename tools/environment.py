@@ -5,6 +5,7 @@ that pins them, and whether either has moved. F108 (CL-379).
     py -3.14 tools/environment.py lock     [--python EXE] [--write]
     py -3.14 tools/environment.py check    [--python EXE] [--release ID|PATH]
     py -3.14 tools/environment.py census
+    py -3.14 tools/environment.py mark     [--python EXE] [--write]
 
   snapshot  the target interpreter's own account of itself: version, sites,
             every distribution in path order, shadowed copies.
@@ -18,9 +19,15 @@ that pins them, and whether either has moved. F108 (CL-379).
             Exit 0 only when both hold.
   census    third-party imports no requirements file declares, and declared
             names nothing imports.
+  mark      the PEP 668 marker (CL-385, R-CL385-1 part C): reads MARKED,
+            STALE, UNMARKED or VENV for the target interpreter; `--write`
+            writes the estate's marker into its stdlib directory, so pip
+            refuses an install there and says why. Reversible by deleting
+            the one file. `check` reports the marker too, and never fails on it.
 
 `--python` defaults to the interpreter the release's own manager records
-(the scheduled task's), else this one. Reads only; installs nothing.
+(the scheduled task's), else this one. Reads only and installs nothing,
+except `lock --write` and `mark --write`, which each write one file.
 """
 from __future__ import annotations
 
@@ -102,6 +109,12 @@ def cmd_check(a) -> int:
         rr = E.compare(st.get("environment"), E.stamp_record(s), lock=lock)
         print(f"RELEASE {rid} {rr.status}: {rr.summary()}")
         rr_ok = rr.status == E.SAME
+    try:
+        stdlib, venv = E.stdlib_of(_python(a))
+        mr = E.marker_reading(stdlib, in_venv=venv)
+        print(f"MARKER {mr.status}: {mr.path or 'a virtual environment (exempt)'}")
+    except E.EnvironmentUnreadable as e:
+        print(f"MARKER UNREADABLE: {e}")
     return 0 if lr.status == E.HELD and rr_ok else 1
 
 
@@ -115,17 +128,30 @@ def cmd_census(a) -> int:
     return 0 if not c.undeclared else 1
 
 
+def cmd_mark(a) -> int:
+    stdlib, venv = E.stdlib_of(_python(a))
+    mr = E.marker_reading(stdlib, in_venv=venv)
+    if not a.write or mr.status in (E.MARKED, E.VENV):
+        print(f"MARKER {mr.status}: {mr.path or 'a virtual environment (exempt)'}")
+        return 0 if mr.status in (E.MARKED, E.VENV) else 1
+    p = E.write_marker(stdlib)
+    now = E.marker_reading(stdlib).status
+    print(f"wrote {p} (was {mr.status}); reads {now}")
+    return 0 if now == E.MARKED else 1
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name, fn in (("snapshot", cmd_snapshot), ("lock", cmd_lock), ("check", cmd_check),
-                     ("census", cmd_census)):
+                     ("census", cmd_census), ("mark", cmd_mark)):
         p = sub.add_parser(name)
         p.set_defaults(fn=fn)
         if name != "census":
             p.add_argument("--python")
     sub.choices["snapshot"].add_argument("--json", action="store_true")
     sub.choices["lock"].add_argument("--write", action="store_true")
+    sub.choices["mark"].add_argument("--write", action="store_true")
     sub.choices["check"].add_argument("--release")
     a = ap.parse_args(argv)
     return a.fn(a)

@@ -310,3 +310,43 @@ def test_twin_cl734_the_same_tree_with_tzdata_declared_reads_clean(tmp_path):
     c = E.declaration_census(root, planted(), roots=("adaptive_apex",))
     assert c.undeclared == {}, c
     assert "tzdata" not in c.unused
+
+
+# ------------------------------------------------------------------ CL-385 part C: the PEP 668 marker
+def test_plant_cl385c_an_interpreter_with_no_marker_reads_unmarked(tmp_path):
+    """R-CL385-1 (C) RED plant: a stdlib folder with no EXTERNALLY-MANAGED
+    file is an interpreter any `pip install` writes, and reads UNMARKED."""
+    assert E.marker_reading(tmp_path).status == E.UNMARKED
+
+
+def test_twin_cl385c_the_written_marker_reads_marked_and_pip_shows_its_message(tmp_path):
+    """GREEN twin: the written marker reads MARKED, and pip's OWN parser
+    (the code that refuses the install) returns the estate's message, which
+    names the route and every measured bypass."""
+    p = E.write_marker(tmp_path)
+    assert p == tmp_path / E.MARKER_NAME
+    assert E.marker_reading(tmp_path).status == E.MARKED
+    import subprocess
+    # pip's own parser, in a child (pip is the interpreter's tool, not a
+    # declared dependency of the estate's code)
+    code = ("import sys; from pip._internal.exceptions import ExternallyManagedEnvironment as X; "
+            "print(X.from_config(sys.argv[1]).context)")
+    r = subprocess.run([sys.executable, "-c", code, str(p)], capture_output=True, text=True,
+                       encoding="utf-8", timeout=120)
+    assert r.returncode == 0, r.stderr
+    msg = r.stdout
+    for must in ("tools/release.py build", "lock --write", "-m venv", "--break-system-packages",
+                 "PIP_BREAK_SYSTEM_PACKAGES", "--target", "--prefix", "CL-385"):
+        assert must in msg, must
+
+
+def test_plant_cl385c_a_marker_with_other_text_reads_stale(tmp_path):
+    (tmp_path / E.MARKER_NAME).write_text("[externally-managed]\nError=something else\n", encoding="utf-8")
+    assert E.marker_reading(tmp_path).status == E.STALE
+
+
+def test_a_virtual_environment_is_never_asked_for_the_marker(tmp_path):
+    """The spec exempts a venv (pip's own `running_under_virtualenv`): a venv
+    target reads VENV, never UNMARKED, so B's release environments are not
+    read as a missing barrier."""
+    assert E.marker_reading(tmp_path, in_venv=True).status == E.VENV

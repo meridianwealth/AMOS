@@ -103369,3 +103369,48 @@ RULINGS: none owed for CL-734 (engineering: a declaration and a pin of the runni
 FILES. `adaptive_apex/governance/environment.py`, `requirements.txt`, `requirements.lock`, `tests/test_environment_pins.py`, `research/R-CL385-release-interpreter-isolation.md`, `MILESTONE_LEDGER.md` (this addendum).
 
 *Dated note, 2026-11-16 (session amos-assistant) - CL-612 RULED.* CL-612 RULED by Hussain, *"yes"*: option (b) NOW, with option (a) as a FOLLOW-UP build, from A7's research (research/R-CL551-612-noop-world-isolation.md, section CL-612; part-7 hand-off, addendum 1255). (b): scripts/mc_f06_trial_slots.py's judged_consistent check reads F06's cluster_id and clustering_method on the held-out creation search's judged rows only; hold-route judged rows are EXCLUDED BY NAME, listed and counted in the gate's output, never silently skipped; any other judged row without the keys stays RED. Hold rows keep their own deflation, adaptive_apex/research/hold_route.py judge_hold's g2 against the whole programme's pool count (pool_deflation, F17 / CL-07; Bailey and Lopez de Prado 2014, grade A), checked by amos-assistant in the code before presenting. (a), the follow-up: hold-route judged rows carry F06's cluster keys too, so one deflation bookkeeping covers every judged row, and (b)'s exclusion is removed when they do; logged as its own row. Told with it, in plain terms and after his question whether the number of ideas tried should matter at all ("strategy isn't as simple as flipping a coin ... like solving a jigsaw puzzle"): the markdown counts distinct guesses checked against the SAME data (effective trials, near-identical variants clustered), not time or difficulty; a piece confirmed on data the search never saw (holdout, forward paper, G6-2) is judged without the count; the markdown governs only entry to paper; he has ruled the method twice (CL-246, CL-697). Known gap: the two markdowns are not shown equally strict, bounded meanwhile because hold strategies do not count toward S1-3 (R-F53-3 (b)) and cannot scale past the GBP 25 pilot without G6-2. Build: A7 under F118.
+
+## Addendum 1257 — F112 / CL-385 part C BUILT as R-CL385-1 ruled: the loops' interpreter carries the PEP 668 marker, so a session's ordinary `pip install`, `--user` install or uninstall into it is refused, and pip's own refusal names the route and every measured bypass (session A2, worktree wt-A2, 2026-11-16)
+
+**Asked for.** R-CL385-1, RULED by Hussain, *"yes"* (ledger note under addendum 1252, f86869d0): C+B with CL-734 first. CL-734 is done (addendum 1256, fold ca4654b9). This is part C. The note is `research/R-CL385-release-interpreter-isolation.md`: section 4.2 has the measurement and section 13 the build.
+
+**The gap (R3).** Nothing stood between a session's `pip install` and the site folder the standing loops import from. F108 saw the change at the next adopt or night, after the loops had run on it.
+
+**Built.**
+- `adaptive_apex/governance/environment.py`:
+  - `MARKER_NAME` and `marker_text`: the estate's message, built from `MARKER_LINES`;
+  - `marker_reading`: MARKED, STALE, UNMARKED, or VENV (exempt by the spec);
+  - `stdlib_of`: asks the target interpreter, as pip does;
+  - `write_marker`: a crash-safe replace.
+- `tools/environment.py`: `mark` reads the marker and, with `--write`, writes it; `check` now prints the marker and never fails on it.
+
+**Applied (the ruled act).** `py -3.14 tools/environment.py mark --write` on the loop interpreter (pythoncore-3.14-64): UNMARKED before, MARKED after.
+- A base `pip install` now refuses with `externally-managed-environment` and the estate message.
+- `pip freeze --all` is unaffected (195 lines; the suite comparison reads it).
+- `check` reads LOCK HELD, RELEASE r20261111-b88fad4 SAME, MARKER MARKED. The marker sits outside everything F108 hashes.
+- **Reversible by deleting the one file.**
+
+**What the mechanism does that the check does not require (R3).**
+- It puts the route into pip's own refusal, so the session that hits it is told the right act at that moment.
+- It tells a foreign or older marker (STALE) from the estate's own.
+- It exempts venvs, so part B's release environments never read as a missing barrier.
+
+**Not prevented, measured and named in the message:** `--break-system-packages`, `PIP_BREAK_SYSTEM_PACKAGES=1`, `--target`, `--prefix`. Each is a deliberate act, and F108 still reports what it changes. The second interpreter on PATH (Python313) is not the loops' interpreter and is not marked.
+
+**Proof.**
+- **Plants:** RED `test_plant_cl385c_an_interpreter_with_no_marker_reads_unmarked` and `test_plant_cl385c_a_marker_with_other_text_reads_stale`. GREEN twin `test_twin_cl385c_the_written_marker_reads_marked_and_pip_shows_its_message`: pip's own `ExternallyManagedEnvironment.from_config`, run in a child process, returns the message and every route and bypass in it. Also `test_a_virtual_environment_is_never_asked_for_the_marker`. All four fail on 51fb4ebf.
+- **On a throwaway interpreter copy,** real pip printed the estate message.
+- **No Monte Carlo:** no figure moves.
+- **Break-test:** no statistic, so no holdout, labels, N or trial count is at issue. It re-opens no ruling: it applies R-CL385-1. It duplicates nothing: it extends `environment.py`.
+
+**Suite.**
+- `tests/test_environment_pins.py`: 34 collected and passed before, 38 collected and passed after.
+- Focused (`tools/suite_time.py focused --scanners`, 40 files for 3 changed paths): **767 collected, 767 passed**.
+
+**For every session (to be relayed):** a base-interpreter `pip install` now refuses by design. Use a venv for a test tool, or change `requirements.txt` and build a release.
+
+LEFTOVERS: R-CL385-1 part B, the per-lock offline-cloned release environment, ruled and next in this cluster — `CL-385`
+
+RULINGS: none owed. Part C is ruled (R-CL385-1, f86869d0) and is not re-asked.
+
+FILES. `adaptive_apex/governance/environment.py`, `tools/environment.py`, `tests/test_environment_pins.py`, `research/R-CL385-release-interpreter-isolation.md`, `MILESTONE_LEDGER.md` (this addendum).

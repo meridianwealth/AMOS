@@ -639,3 +639,74 @@ def declaration_census(root, snap: dict, *, roots: Sequence[str] = CENSUS_ROOTS)
 #: Declared distributions no `import` names because they load as plugins:
 #: pytest-xdist is reached by `-n` (tools/release.py SUITE_ARGV). A priori.
 PLUGINS = frozenset({"pytest-xdist"})
+
+
+# --------------------------------------------------------------- the marker (CL-385, R-CL385-1 part C)
+#: PEP 668 / the PyPA "Externally Managed Environments" spec: a file of this
+#: name in the interpreter's stdlib directory makes pip refuse to install,
+#: upgrade or uninstall into the base environment AND its user site, unless
+#: the act is named. Measured on a throwaway copy of the loop interpreter with
+#: pip 26.0.1 (research/R-CL385-release-interpreter-isolation.md section 4.2,
+#: E1 to E10). It is a GUARD against the ordinary act, not a lock: the four
+#: bypasses below install anyway, and the message names each, so taking one is
+#: a choice made knowingly. F108 still detects what any of them changes.
+MARKER_NAME = "EXTERNALLY-MANAGED"
+MARKED, STALE, UNMARKED, VENV = "MARKED", "STALE", "UNMARKED", "VENV"
+MARKER_LINES = (
+    "AMOS: this interpreter runs the standing loops. Do not install, upgrade or remove packages",
+    "here (CL-385, R-CL385-1, ruled by Hussain, ledger f86869d0).",
+    "To change what the loops run on: edit requirements.txt, run",
+    "`py -3.14 tools/environment.py lock --write`, commit, and build a release with",
+    "`py -3.14 tools/release.py build`.",
+    "For a test or a tool of your own: `py -3.14 -m venv <dir>` and install into that.",
+    "Not prevented, and each is a deliberate act that F108 reports at the next adopt or night:",
+    "--break-system-packages, PIP_BREAK_SYSTEM_PACKAGES=1, --target, --prefix.",
+)
+
+
+def marker_text() -> str:
+    """The marker file's text: pip reads the `Error` key of the
+    `[externally-managed]` section (configparser; continuation lines indented)."""
+    return "[externally-managed]\nError=" + "\n  ".join(MARKER_LINES) + "\n"
+
+
+@dataclass
+class MarkerReading:
+    status: str
+    path: Optional[Path] = None
+
+
+def marker_reading(stdlib, *, in_venv: bool = False) -> MarkerReading:
+    """MARKED (the file holds exactly `marker_text()`), STALE (a marker with
+    other text: someone else's, or an older estate message), UNMARKED (no
+    file: any pip writes this interpreter) or VENV (a virtual environment,
+    which the spec exempts; never read as a missing barrier)."""
+    if in_venv:
+        return MarkerReading(VENV)
+    p = Path(stdlib) / MARKER_NAME
+    try:
+        text = p.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return MarkerReading(UNMARKED, p)
+    return MarkerReading(MARKED if text.replace("\r\n", "\n") == marker_text() else STALE, p)
+
+
+def stdlib_of(python: str) -> Tuple[Path, bool]:
+    """(the stdlib directory pip looks in, whether it is a venv), asked of
+    the TARGET interpreter itself, the way pip asks it."""
+    code = ("import json,sys,sysconfig;print(json.dumps([sysconfig.get_path('stdlib'),"
+            "sys.prefix!=sys.base_prefix]))")
+    r = subprocess.run([python, "-I", "-c", code], capture_output=True, text=True, timeout=60)
+    if r.returncode:
+        raise EnvironmentUnreadable(r.stderr.strip()[-300:])
+    s, v = json.loads(r.stdout)
+    return Path(s), bool(v)
+
+
+def write_marker(stdlib) -> Path:
+    """Write the marker into `stdlib` (crash-safe replace). Reversible by
+    deleting the one file."""
+    from adaptive_apex.runtime.durable_replace import write_texts
+    p = Path(stdlib) / MARKER_NAME
+    write_texts([(str(p), marker_text())], newline="\n")
+    return p
