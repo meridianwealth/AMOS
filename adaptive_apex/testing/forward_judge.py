@@ -625,6 +625,21 @@ def run_cycle(repo, *, on: str,
     passes = creation_rows_at(repo)
     profiles, _ = profiles_from_passes(passes)
     created = creation_limits(passes)
+    # F184 / CL-722 (R-L02-3 (a), RULED by Hussain, ledger 4464ddc7): T1's
+    # EXPECTATION of each pass, EB_HC, from its creation row, under the prior
+    # fitted on every judged cell carrying a replay. RECORDED, with an EB_HC
+    # stop-out reading beside the frozen one as a SHADOW: no verdict reads
+    # either while STOPOUT_BASIS is "frozen" (`research/forward_expectation.py`).
+    from adaptive_apex.research import forward_expectation as _fx
+    try:
+        _prior = _fx.fit_prior(list(_fx.cells(_fx.judged_rows(repo)).values()))
+    except Exception as exc:                        # noqa: BLE001 - a record never stops the judge
+        _prior, _prior_err = None, f"{type(exc).__name__}: {exc}"[:300]
+    else:
+        _prior_err = None
+    _creation_row: Dict[str, Mapping] = {}
+    for r in passes:
+        _creation_row.setdefault(str(r.get("strategy_id")), r)
     lessons, closed = _lessons_by_strategy(
         _jsonl(repo / "data" / "forward" / "lessons.jsonl"),
         _jsonl(repo / "data" / "forward" / "lesson_resolutions.jsonl"))
@@ -639,7 +654,9 @@ def run_cycle(repo, *, on: str,
 
     out = {"on": on, "judge": JUDGE_VERSION, "strategies": {},
            "events_written": [], "counts": {},
-           "void": _view.void_record()}
+           "void": _view.void_record(),
+           "expectation_prior": (_prior.record() if _prior is not None
+                                 else {"error": _prior_err})}
     new_events: List[Mapping] = []
     for row in registry:
         sid = row["strategy_id"]
@@ -674,6 +691,17 @@ def run_cycle(repo, *, on: str,
         rec["stopout"] = {k: so.get(k) for k in (
             "status", "limit", "room", "dd_now", "limit_source", "policy",
             "refit", "needs_edge", "refusal_edge") if so.get(k) is not None}
+        if _prior is None:
+            rec["expectation"] = {"state": "error", "eb_hc": None, "reason": _prior_err}
+        else:
+            try:
+                _exp = _fx.expectation(_creation_row.get(sid), _prior)
+                rec["expectation"] = _exp
+                rec["stopout_eb_hc"] = _fx.eb_stopout(_creation_row.get(sid), _exp,
+                                                      dd_now=so.get("dd_now"))
+            except Exception as exc:                # noqa: BLE001
+                rec["expectation"] = {"state": "error", "eb_hc": None,
+                                      "reason": f"{type(exc).__name__}: {exc}"[:300]}
         out["strategies"][sid] = rec
         for e in j.events:
             if e["event_id"] not in seen:
@@ -754,6 +782,12 @@ THRESHOLDS_IN_FORCE = {
     "t_r14": "forward_edge_check: anytime-valid upper bound below the "
              "registered-cost BREAK-EVEN (not the CL-65 SESOI) -> ABSENT; "
              "alpha 0.05 one-sided",
+    # F184 / CL-722 (R-L02-3 (a), ledger 4464ddc7): recorded, gates nothing
+    "expectation": ("EB_HC (research/forward_expectation.py): the engine-"
+                    "converted mean of all tests, credibility-shrunk toward a "
+                    "prior on every judged cell; RECORDED with an EB_HC stop-out "
+                    "SHADOW, no verdict reads either while the stop-out basis "
+                    "is 'frozen'"),
     "judge": JUDGE_VERSION,
 }
 
@@ -813,7 +847,10 @@ def write_verdicts(path, records: Mapping[str, Mapping],
                       channels_fired=rec["channels_fired"],
                       evidence={"asked": rec["asked"],
                                 "edge_check": rec.get("edge_check"),
-                                "stopout": rec.get("stopout")},
+                                "stopout": rec.get("stopout"),
+                                # F184 / CL-722: recorded, read by no verdict
+                                "expectation": rec.get("expectation"),
+                                "stopout_eb_hc": rec.get("stopout_eb_hc")},
                       thresholds_in_force=THRESHOLDS_IN_FORCE,
                       batch_id=batch_id, reason=rec["reason"],
                       supersedes=supersedes)
