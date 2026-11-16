@@ -2573,6 +2573,9 @@ CL_DISPOSITION: dict = {
     # F178 (2026-11-13, A3, addendum 1203): CL-704 the G6-2 bound is taken once over the pre-registered
     # 1,260-bar window and the allocator refuses any holder not SIZED (RULED addendum 1198; e184463c; vault 864624d)
     "704": FOLDED_DONE,
+    # F181 (2026-11-16, A3, addendum 1232): CL-716 G6-2 gates SCALE, the ramp and any T2 order above the pilot
+    # refuse until it is met; pilot slots read the floor only (RULED, note under addendum 1231; 78942a67; vault 2b28a5f)
+    "716": FOLDED_DONE,
     # F80 (2026-11-13, A9, addendum 1201): CL-280 an IBKR Flex statement closes the capture hole its own period
     # covers, its fills held and its window recorded; CL-712 the venue book reads every held IBKR fill in the
     # venue's own form (586d0d8d; door a6ac2f38; vault b7733104, a35d754)

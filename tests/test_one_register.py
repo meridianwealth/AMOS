@@ -1220,8 +1220,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "de885632c28e6a3828e32b788a381b653e6c7145"~~   # its pin, struck 2026-11-16 by the F104 / CL-727 fold below
 #: ~~UNFOLDED_CL_BASELINE = 70   # 2026-11-16 by the F104 / CL-727 fold (A4, ledger addendum 1225; left since the pin de88563: CL-727, logged and folded inside the window; arrived: CL-719 to CL-726 and CL-728) MEASURED with tools/ratchet_pin.py at vault e2da9a7~~   # struck 2026-11-16 by the F01 / CL-719 and CL-715 fold below
 #: ~~UNFOLDED_CL_VAULT = "e2da9a7d248b34d90dd48553ad808eecf322b728"~~   # its pin, struck 2026-11-16 by the F01 / CL-719 and CL-715 fold below
-UNFOLDED_CL_BASELINE = 70   # 2026-11-16 by the F01 / CL-719 and CL-715 fold (A2, ledger addendum 1223; left since the pin e2da9a7: CL-715, CL-719; arrived: CL-729, CL-730) MEASURED with tools/ratchet_pin.py at vault 79f7fb8
-UNFOLDED_CL_VAULT = "79f7fb8d6cf03b3b51ea00b25e1703e0e722a02b"
+#: ~~UNFOLDED_CL_BASELINE = 70   # 2026-11-16 by the F01 / CL-719 and CL-715 fold (A2, ledger addendum 1223; left since the pin e2da9a7: CL-715, CL-719; arrived: CL-729, CL-730) MEASURED with tools/ratchet_pin.py at vault 79f7fb8~~
+#: ~~UNFOLDED_CL_VAULT = "79f7fb8d6cf03b3b51ea00b25e1703e0e722a02b"~~   # its pin, struck 2026-11-16 by the F181 / CL-716 fold below
+UNFOLDED_CL_BASELINE = 70   # 2026-11-16 by the F181 / CL-716 fold (A3, ledger addendum 1232; left since the pin 79f7fb8: CL-716; arrived: CL-731) MEASURED with tools/ratchet_pin.py at vault 2b28a5f
+UNFOLDED_CL_VAULT = "2b28a5f807b494303fb3bfa783aa8a2d1363fdca"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1782,6 +1784,7 @@ FOLDED_CL_IDS = frozenset({
     "280",    # FOLDED_DONE - an IBKR capture hole is closed by a Flex statement over its window, fills held (F80, addendum 1201)
     "712",    # FOLDED_DONE - the venue book reads IBKR trade_time and B/S, refusing an unreadable fill by name (F80, addendum 1201)
     "704",    # FOLDED_DONE - the G6-2 bound taken once over a pre-registered 1,260-bar window, allocator refuses non-SIZED (F178, addendum 1203)
+    "716",    # FOLDED_DONE - G6-2 gates scale: the ramp and any T2 order above the pilot refuse until it is met (F181, addendum 1232)
     "673",    # FOLDED_DONE (no register row) - a ruled re-run starts at the working-line tip (F140, addendum 1171)
     "674",    # FOLDED_DONE (no register row) - a red's probe window ends at the pinned head (F140, addendum 1171)
     "675",    # FOLDED_DONE (no register row) - submit pins the working-line tip (F140, addendum 1171)
