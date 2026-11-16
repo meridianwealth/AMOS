@@ -104,8 +104,14 @@ def test_existing_schedules_are_unchanged_by_the_new_fields():
     btc = reg.resolve(instrument_id="BTC-USD", venue_id="kraken", account_class="retail_spot",
                       side="BUY", size_usd=1000.0, as_of_timestamp=ON)
     assert btc.commission.bps == 80.0
+    # Dated 2026-11-16 (F128 / CL-694, R-CL694-1): the four Toronto rows are
+    # the first non-US rows priced per share (IBKR's CAD 0.008 a share), so
+    # they need a share price exactly as the USEQ_ rows do. Declared by name.
+    toronto = {f"EQ_{s}_TO_IBKR_TIERED_INTERIM_UNMEASURED" for s in ("DOL", "IMO", "STN", "TIH")}
     assert not any(s.needs_share_price for s in reg.schedules
-                   if not s.schedule_id.startswith("USEQ_"))
+                   if not s.schedule_id.startswith("USEQ_") and s.schedule_id not in toronto)
+    assert {s.schedule_id for s in reg.schedules if s.schedule_id in toronto
+            and s.needs_share_price} == toronto
 
 
 def test_the_dial_reads_the_per_share_part_as_rate_and_the_minimum_as_size():

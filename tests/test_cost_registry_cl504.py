@@ -190,8 +190,11 @@ def test_uk_sdrt_lands_on_the_buy_only():
 
 def test_no_other_registered_row_sets_the_new_field():
     """Default 0.0, so every earlier schedule prices exactly as before."""
+    # Dated 2026-11-16 (F128 / CL-694, R-CL694-1): two hold-route rows set it
+    # from the table's own conditionals: 005930.KO (Korea STT, 20) and 1308.HK
+    # (stamp 10 plus levies 0.85, each side). Pinned in test_cost_registry_cl694.py.
     for s in build_default_registry().schedules:
-        if s.instrument_id != "009150.KO":
+        if s.instrument_id not in ("009150.KO", "005930.KO", "1308.HK"):
             assert s.sell_transaction_tax_bps == 0.0, s.schedule_id
 
 

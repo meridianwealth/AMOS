@@ -370,14 +370,44 @@ def tr3_floor() -> int:
     return 30
 
 
+def _admissible_for_repeatable(pass_row: Optional[dict]) -> Optional[str]:
+    """R-F53-3 (b): None when this member counts toward measure 3, else why
+    not. A member counts only when the creation HUNT found it: a creation pass
+    row whose route is not a nomination (`creation_route.NOMINATION_ROUTES`)
+    and which carries a g3 prediction (`g3_resolution.registers`, the one owner
+    of that predicate)."""
+    from adaptive_apex.research.creation_route import NOMINATION_ROUTES
+    from adaptive_apex.testing.g3_resolution import registers
+    if pass_row is None:
+        return "no creation pass"
+    route = str(pass_row.get("route") or "")
+    if route in NOMINATION_ROUTES:
+        return route
+    if not registers(pass_row):
+        return "no g3 prediction"
+    return None
+
+
 def read_repeatable_paper(root: str, run_on: str, measure: str) -> Reading:
-    """R-F53-3 (provisional): a family+venue pool at or above T-R3's floor
-    (pooled per T-R12) holding a strategy promoted past T1 by the full gate
-    (T-R7). Below the floor the gate cannot evaluate — UNMEASURED."""
+    """A family+venue pool at or above T-R3's floor (pooled per T-R12) holding
+    a strategy promoted past T1 by the full gate (T-R7). Below the floor the
+    gate cannot evaluate — UNMEASURED.
+
+    ~~R-F53-3 (provisional)~~ *(struck 2026-11-16, F128 / CL-694, session A4:)*
+    **R-F53-3 (b), RULED by Hussain 2026-11-16** (ledger note "R-F53-3 RULED
+    (b)"): *"buy and hold shouldnt count as 30 strategy threshold was for
+    system finding edge through our gates and testings 30 times"*. Only members
+    the creation hunt found count (`_admissible_for_repeatable`). A pool that
+    holds any excluded member is re-counted from its admissible members' own
+    fills, because T2's `pooled_n` includes the excluded members' fills. Built
+    with CL-694, which prices the 32 hold-route strategies and so would have
+    carried the buy_and_hold pool past the floor on no tested returns."""
     floor = tr3_floor()
-    crit = (f"R-F53-3 (provisional): a family+venue pool with pooled paper n >= "
-            f"{floor} (T-R3, pooled per T-R12) holding a strategy promoted past "
-            "T1 by the full gate (T-R7)")
+    crit = (f"R-F53-3 (b), RULED 2026-11-16: a family+venue pool with pooled "
+            f"paper n >= {floor} (T-R3, pooled per T-R12) holding a strategy "
+            "promoted past T1 by the full gate (T-R7), counting only members "
+            "the creation hunt found (a non-nomination creation pass carrying "
+            "a g3 prediction)")
     path = os.path.join(root, T2_STATUS_REL)
     if not os.path.exists(path):
         return Reading(measure, UNMEASURED, "NO_RECORD", None, None,
@@ -387,37 +417,58 @@ def read_repeatable_paper(root: str, run_on: str, measure: str) -> Reading:
     as_of = str(t2.get("as_of", ""))
     if not as_of or as_of > run_on:
         return Reading(measure, UNMEASURED, "POSTDATES_RUN", None, as_of or None,
-                       (T2_STATUS_REL,), crit, f"the T2 status is a snapshot "
-                       f"dated {as_of or 'undated'}; it cannot say what was true "
-                       f"on {run_on}")
-    pools: Dict[str, int] = {}
+                       (T2_STATUS_REL, PASSES_REL), crit, f"the T2 status is a "
+                       f"snapshot dated {as_of or 'undated'}; it cannot say what "
+                       f"was true on {run_on}")
+    pass_of: Dict[str, dict] = {}
+    for r in _jsonl(os.path.join(root, PASSES_REL)):
+        if r.get("strategy_id") and str(r.get("run_on", "")) <= run_on:
+            pass_of[str(r["strategy_id"])] = r
+    pooled: Dict[str, int] = {}
+    own: Dict[str, int] = {}
+    mixed: set = set()
     promoted: Dict[str, List[str]] = {}
+    excluded: Dict[str, int] = {}
     for sid, s in (t2.get("status") or {}).items():
         pool = s.get("pool") or {}
         key = "|".join(map(str, pool.get("pool_key") or [])) or f"(own) {sid}"
+        why = _admissible_for_repeatable(pass_of.get(str(sid)))
+        if why is not None:
+            excluded[why] = excluded.get(why, 0) + 1
+            mixed.add(key)
+            continue
         n = int(pool.get("pooled_n") or s.get("n_fills") or 0)
-        pools[key] = max(pools.get(key, 0), n)
+        pooled[key] = max(pooled.get(key, 0), n)
+        own[key] = own.get(key, 0) + int(s.get("n_fills") or 0)
         if s.get("state") in PROMOTED_STATES:
             promoted.setdefault(key, []).append(sid)
+    pools = {k: (own[k] if k in mixed else n) for k, n in pooled.items()}
+    left_out = (f"; {sum(excluded.values())} excluded by R-F53-3 (b) ("
+                + ", ".join(f"{k}: {v}" for k, v in sorted(excluded.items()))
+                + ")") if excluded else ""
+    sources = (T2_STATUS_REL, PASSES_REL)
     if not pools:
-        return Reading(measure, UNMEASURED, "NO_RECORD", "PAPER", as_of,
-                       (T2_STATUS_REL,), crit, "no strategy in the paper book")
+        return Reading(measure, UNMEASURED, "BELOW_FLOOR" if excluded else "NO_RECORD",
+                       "PAPER", as_of, sources, crit,
+                       "no counted strategy in the paper book" + left_out)
     at_floor = sorted(k for k, n in pools.items() if n >= floor)
     lead = max(pools.items(), key=lambda kv: (kv[1], kv[0]))
     if not at_floor:
         return Reading(measure, UNMEASURED, "BELOW_FLOOR", "PAPER", as_of,
-                       (T2_STATUS_REL,), crit, f"largest pooled paper n is "
-                       f"{lead[1]} of {floor} ({lead[0]}); below the floor the "
-                       "gate cannot evaluate")
+                       sources, crit, f"largest pooled paper n is "
+                       f"{lead[1]} of {floor} ({lead[0]}"
+                       + (", re-counted from its counted members' own fills"
+                          if lead[0] in mixed else "")
+                       + f"); below the floor the gate cannot evaluate{left_out}")
     won = sorted(k for k in at_floor if promoted.get(k))
     if won:
-        return Reading(measure, MET, "MET", "PAPER", as_of, (T2_STATUS_REL,),
+        return Reading(measure, MET, "MET", "PAPER", as_of, sources,
                        crit, f"pool {won[0]} at n {pools[won[0]]} holds "
-                       f"{', '.join(promoted[won[0]])} past T1")
-    return Reading(measure, NOT_MET, "FAILED", "PAPER", as_of, (T2_STATUS_REL,),
+                       f"{', '.join(promoted[won[0]])} past T1{left_out}")
+    return Reading(measure, NOT_MET, "FAILED", "PAPER", as_of, sources,
                    crit, f"{len(at_floor)} pool(s) at the floor "
                    f"({', '.join(at_floor[:4])}) and no strategy in them passed "
-                   "the full gate")
+                   f"the full gate{left_out}")
 
 
 _GATE_DATE = re.compile(r"m14_gate_run_(\d{4}-\d{2}-\d{2})\.json$")

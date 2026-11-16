@@ -747,6 +747,11 @@ LISTING_CURRENCY = {
     # listing's own currency (MCK and the Pearson ADR trade in USD on NYSE).
     "MCK.US": "USD", "PSO.US": "USD", "ABBN.SW": "CHF", "DPLM.LSE": "GBP",
     "009150.KO": "KRW",
+    # `CL-694` (2026-11-16): the 22 US-listed R-CL694-1 rows (the ten non-US
+    # rows declare their currency on the schedule itself).
+    **{f"{s}.US": "USD" for s in (
+        "AAPL ADI AVGO AZO CAH CAT COR COST CTAS DE EXPD FAST GWW LIN LRCX "
+        "MSFT ORLY RSG SCCO TJX TT WM").split()},
 }
 
 #: THE UNIT A VENUE PRICES EACH LISTING IN, against the money it charges
@@ -3077,6 +3082,247 @@ CL504_SCHEDULES = (
 )
 
 
+# ---------------------------------------------- `F128` / `CL-694` (2026-11-16)
+# THE 32 HOLD-ROUTE INSTRUMENTS T2 REFUSED, registered as R-CL694-1 ruled
+# (Hussain, "yes", 2026-11-16; ledger note "CL-694 RULED", addendum 1250), on
+# R-CL504-1's footing (addendum 1044). Research and derivation:
+# `research/R-CL694-hold-route-registrations.md`, `research/R-CL694-derive.py`.
+#
+# PROVENANCE (R1), in the same breath as each figure:
+#   * spread point: DERIVED FROM DATA, the one-sided 99% Roll-15m upper bound
+#     (`spread_estimate.roll_upper_bound_bps`) of the name's own 15-minute
+#     closes over CL694_ROLL_WINDOW, frozen as `tests/fixtures/
+#     <STEM>_15m_roll_window.csv`. Two classes R-CL504-1 did not meet, ruled:
+#     the 7 IDENTIFIED names are charged the BOUND, not the raw point, which is
+#     stated on the row; FAST.US's window reads CONTRADICTED (z +2.08, "bound"
+#     4.98, shrunk by momentum, the measured failure case of R-CL504 section 4)
+#     and is charged 19.72, the largest 15m bound of its five year-stepped
+#     windows (CHOSEN A PRIORI, ruled), the 2021-11-16..2022-11-16 window frozen
+#     as `FAST_US_15m_roll_window_2022.csv`.
+#   * band: DERIVED FROM DATA, the sample sd of the bound over five
+#     year-stepped windows (COR.US: four).
+#   * fee legs and taxes: `NON_US_EQUITY_TIERED` and the US constants, never
+#     re-typed (R-002).
+#   * USD minimums: the listing minimum converted and ROUNDED UP: AUD 5.00 at
+#     the cached AUDUSD 0.67787 (2026-11-15); EUR 1.25 at the cached EURUSD
+#     1.10216 (2026-11-14); KRW 4,000 at KRW 1,400 (CHOSEN A PRIORI, CL-504's);
+#     HKD 18 at HKD 7.75 (CHOSEN A PRIORI, the strong edge of the HKMA's
+#     7.75-7.85 band; no HKDUSD cache exists); CAD 1.00 at the cached CADUSD
+#     0.7006 (2026-11-16).
+CL694_REGISTERED = date(2026, 11, 16)
+CL694_ROLL_WINDOW = ("2025-11-16", "2026-11-16")      # end exclusive
+FAST_US_REGISTERED_BPS = 19.72
+#: (instrument_id, charged point, band, raw Roll or None, closes, z, verdict).
+CL694_ROLL_BOUNDS = (
+    ("005930.KO", 49.52, 13.03, None, 6003, -1.5, "UNIDENTIFIED"),
+    ("1308.HK", 36.87, 6.17, 29.53, 5342, -4.16, "IDENTIFIED"),
+    ("AAPL.US", 13.07, 5.18, None, 6458, 0.14, "UNIDENTIFIED"),
+    ("ADI.US", 27.47, 9.6, 18.85, 6458, -2.07, "IDENTIFIED"),
+    ("AI.PA", 13.0, 1.14, None, 8846, -1.55, "UNIDENTIFIED"),
+    ("ASML.AS", 20.75, 6.37, None, 8847, -1.11, "UNIDENTIFIED"),
+    ("AVGO.US", 28.6, 10.21, None, 6476, -0.66, "UNIDENTIFIED"),
+    ("AZO.US", 19.39, 3.63, None, 6459, -0.6, "UNIDENTIFIED"),
+    ("BHP.AU", 11.34, 3.46, None, 6023, 0.63, "UNIDENTIFIED"),
+    ("CAH.US", 26.7, 9.26, None, 6459, -1.34, "UNIDENTIFIED"),
+    ("CAT.US", 29.14, 6.47, None, 6476, -0.82, "UNIDENTIFIED"),
+    ("COR.US", 21.26, 4.77, None, 6459, 0.5, "UNIDENTIFIED"),
+    ("COST.US", 11.61, 4.68, None, 6458, -0.25, "UNIDENTIFIED"),
+    ("CTAS.US", 15.72, 12.72, None, 6458, -0.05, "UNIDENTIFIED"),
+    ("DE.US", 11.87, 6.3, None, 6459, 1.01, "UNIDENTIFIED"),
+    ("DOL.TO", 18.06, 3.18, 12.18, 6486, -1.94, "IDENTIFIED"),
+    ("EXPD.US", 18.85, 2.37, None, 6476, 1.14, "UNIDENTIFIED"),
+    ("FAST.US", FAST_US_REGISTERED_BPS, 5.68, None, 6476, 2.08, "CONTRADICTED"),
+    ("GWW.US", 16.52, 4.75, None, 6407, -1.3, "UNIDENTIFIED"),
+    ("IMO.TO", 22.13, 2.87, 14.83, 6468, -1.9, "IDENTIFIED"),
+    ("LIN.US", 10.64, 2.98, None, 6458, -0.51, "UNIDENTIFIED"),
+    ("LRCX.US", 51.15, 19.16, 35.11, 6458, -2.07, "IDENTIFIED"),
+    ("MSFT.US", 12.52, 3.73, None, 6476, 1.03, "UNIDENTIFIED"),
+    ("ORLY.US", 14.81, 7.27, None, 6478, 0.12, "UNIDENTIFIED"),
+    ("PME.AU", 44.8, 12.42, 29.22, 6035, -1.72, "IDENTIFIED"),
+    ("RSG.US", 13.65, 1.8, None, 6461, -0.43, "UNIDENTIFIED"),
+    ("SCCO.US", 26.66, 3.59, None, 6478, 0.61, "UNIDENTIFIED"),
+    ("STN.TO", 25.86, 4.73, 18.12, 6352, -2.24, "IDENTIFIED"),
+    ("TIH.TO", 24.16, 5.31, None, 6022, -0.74, "UNIDENTIFIED"),
+    ("TJX.US", 12.55, 3.64, None, 6459, -0.75, "UNIDENTIFIED"),
+    ("TT.US", 14.86, 6.47, None, 6434, 0.56, "UNIDENTIFIED"),
+    ("WM.US", 13.24, 2.37, None, 6435, -0.22, "UNIDENTIFIED"),
+)
+CL694_MIN_USD = {"AU": 3.39, "PA": 1.38, "AS": 1.38, "KO": 2.90, "HK": 2.33,
+                 "TO": 0.71}
+
+_CL694_COMMON_GAPS = (
+    "Interim, unmeasured schedule — no IBKR fill and no quote record exists "
+    "for this instrument. Registered by R-CL694-1 (a hold-route pass T2 "
+    "refused for want of a schedule). The fee leg is IBKR's published tier as "
+    "this module already carries it; verify before any order.",
+    "THE SPREAD POINT IS A ONE-SIDED 99% UPPER BOUND, NOT A MEASUREMENT: Roll "
+    f"(1984) on the estate's own 15-minute closes over {CL694_ROLL_WINDOW[0]}.."
+    f"{CL694_ROLL_WINDOW[1]}, the largest spread the window does not reject. "
+    "On a liquid large cap it likely overstates the quoted spread several-fold "
+    "(the conservative direction). What closes it: ONE regular-hours quote "
+    "sample through scripts/ibkr_quote_spread.py, behind the gateway login "
+    "deferred 2026-09-23.",
+    CL504_COVERAGE_GAP,
+    "A HOLD PASS ROW CARRIES NO f28 BLOCK, so T2's cost margin for this "
+    "strategy reads a gap, not a zero (CL-503's reach).",
+    "Exchange and clearing pass-through fees, slippage, market impact and "
+    "custody are not modelled (0.0, not measured at zero).",
+)
+
+
+def _cl694_bound(inst: str) -> tuple:
+    return next(r for r in CL694_ROLL_BOUNDS if r[0] == inst)
+
+
+def _cl694_basis(inst: str) -> str:
+    _i, point, _band, raw, n, z, verdict = _cl694_bound(inst)
+    if verdict == "CONTRADICTED":
+        return (f"BASIS: FAST.US's window ({n:,} closes) reads CONTRADICTED, z "
+                f"{z:+.2f}: lag-1 covariance significantly POSITIVE, so its "
+                "plain bound 4.98 bps is shrunk by momentum and is not a bound. "
+                f"Charged {point} bps, the largest 15m bound of its five "
+                "year-stepped windows (2021-11-16..2022-11-16; the others read "
+                "9.15, 12.65, 15.53), chosen a priori and ruled (R-CL694-1).")
+    head = (f"BASIS: Roll-15m one-sided 99% upper bound {point} bps, window "
+            f"{CL694_ROLL_WINDOW[0]}..{CL694_ROLL_WINDOW[1]}, {n:,} closes, "
+            f"{verdict} z {z:+.2f}")
+    if verdict == "IDENTIFIED":
+        head += (f"; the window IDENTIFIES Roll, raw Roll {raw} bps, and the "
+                 "BOUND is charged as ruled (R-CL694-1), the form whose "
+                 "coverage was measured")
+    return head + "; band the sample sd of the bound over five year-stepped windows."
+
+
+def cl694_us_ibkr_interim(inst: str) -> CostSchedule:
+    """A US-listed hold-route name of R-CL694-1: the US builder's fee leg, the
+    bound for a point, a live one-tick floor."""
+    _i, point, band, _raw, _n, _z, _v = _cl694_bound(inst)
+    return us_equity_ibkr_tiered(
+        inst, point, band, version="1",
+        effective_from=CL694_REGISTERED, recorded_at=CL694_REGISTERED,
+        spread_floor_tick_usd=US_TICK_USD,
+        unmeasured=("spread_cost", "slippage", "market_impact"),
+        base_gaps=_CL694_COMMON_GAPS,
+        extra_gaps=(_cl694_basis(inst),))
+
+
+def _cl694_schedule(inst: str, exchange: str, extra_gaps: tuple, **fee) -> CostSchedule:
+    _i, point, band, _raw, _n, _z, _v = _cl694_bound(inst)
+    fees = NON_US_EQUITY_TIERED[exchange]
+    return CostSchedule(
+        schedule_id=f"EQ_{inst.split('.')[0]}_{exchange}_IBKR_TIERED_INTERIM_UNMEASURED",
+        version="1",
+        venue="ibkr",
+        account_class="retail_spot",
+        instrument_id=inst,
+        liquidity_role="taker",
+        effective_from=CL694_REGISTERED,
+        effective_to=None,
+        recorded_at=CL694_REGISTERED,
+        commission_flat_usd=0.0,
+        spread_bps=point,
+        spread_spread_bps=band,
+        slippage_bps=0.0,
+        slippage_spread_bps=0.0,
+        impact_coefficient=0.0,
+        fx_conversion_bps=0.0,
+        custody_annual_bps=0.0,
+        typical_hold_days=0.0,
+        stated_gaps=_CL694_COMMON_GAPS + (
+            _cl694_basis(inst),
+            f"FEE LEG: {fees.source}. The {fees.currency} {fees.min_local:,g} "
+            f"per-order minimum is carried as USD {CL694_MIN_USD[exchange]:.2f}, "
+            "a FLOOR, converted and rounded up (see the block comment); it "
+            "moves with the exchange rate and is exact only on the derivation "
+            "day.") + tuple(extra_gaps),
+        unmeasured_uncertainty=("spread_cost", "slippage", "market_impact"),
+        asset_class="equity",
+        commission_min_usd=CL694_MIN_USD[exchange],
+        listing_currency=fees.currency,
+        **fee,
+    )
+
+
+def cl694_non_us_ibkr_interim(inst: str, exchange: str,
+                              extra_gaps: tuple = ()) -> CostSchedule:
+    """A non-US name on the notional-with-minimum form (`G37`). Unlike the
+    CL-504 builder it carries a row's per-trade LEVIES (HK): a levy is a pure
+    rate with no minimum, so it is charged beside the jurisdiction's taxes on
+    each side (`transaction_tax_bps` on the buy, `sell_transaction_tax_bps` on
+    the sale) and prices exactly. A per-share rate or a maximum still refuses
+    here; Toronto has its own builder."""
+    fees = NON_US_EQUITY_TIERED[exchange]
+    if fees.per_share_local or fees.max_frac:
+        raise CostRegistryMisuse(
+            f"{inst}: {exchange} carries a per-share rate or a maximum, which "
+            "the notional-with-minimum form does not read; see "
+            "cl694_toronto_ibkr_interim")
+    buy_tax = sum(b for _n, b, side, _c in fees.conditional if side in ("BUY", "BOTH"))
+    sell_tax = sum(b for _n, b, side, _c in fees.conditional if side in ("SELL", "BOTH"))
+    levy_gap = ()
+    if fees.levies_bps_side:
+        levy_gap = (
+            f"LEVIES {fees.levies_bps_side:g} bps a side (the table's per-trade "
+            "exchange and regulator levies) are charged on each side through "
+            "the tax fields, beside the jurisdiction's tax: a levy is a rate "
+            "with no minimum, so the sum prices exactly.",)
+    return _cl694_schedule(
+        inst, exchange, levy_gap + tuple(extra_gaps),
+        commission_bps=fees.rate_bps,
+        transaction_tax_bps=buy_tax + fees.levies_bps_side,
+        sell_transaction_tax_bps=sell_tax + fees.levies_bps_side)
+
+
+def cl694_toronto_ibkr_interim(inst: str) -> CostSchedule:
+    """A Toronto name: IBKR's per-share form (CAD 0.008 a share, minimum CAD
+    1.00, maximum 0.5% of value) through the per-share adapter.
+
+    THE UNIT, deliberately: the adapter reads shares = size_usd / share price,
+    and the T2 dial's caller (`scripts/t2_live_run._price_of`) hands it the
+    listing's own CAD close. Shares are then short by CADUSD, and a per-share
+    rate of USD (0.008 x CADUSD) on them is exactly 0.008 per CAD-priced share,
+    so the rate is entered as the CAD figure and the USD commission is exact on
+    a CAD price. Handed a USD price instead, it over-charges by USDCAD (about
+    1.43x), the conservative direction. The USD 0.71 minimum binds below about
+    USD 19,500 of a CAD 220 share, i.e. at every size T2 sizes today (ceiling
+    GBP 10,000)."""
+    fees = NON_US_EQUITY_TIERED["TO"]
+    return _cl694_schedule(
+        inst, "TO",
+        ("FEE FORM: per share, the rate entered as the CAD figure because the "
+         "dial passes the CAD close (see the builder's docstring); exact on a "
+         "CAD price, over-charging by USDCAD on a USD one.",),
+        commission_bps=0.0,
+        transaction_tax_bps=0.0,
+        commission_per_share_usd=fees.per_share_local,
+        commission_max_frac=fees.max_frac)
+
+
+def _cl694_builder(inst: str):
+    ex = inst.split(".")[1]
+    extra = {
+        "005930.KO": ("KOREA STT + RURAL SPECIAL TAX 20 bps is charged on the "
+                      "SELL: Samsung Electronics common stock is not an ETF, the "
+                      "table's condition. Whether a foreign holder is exempt was "
+                      "not established; the conservative inclusion stands.",),
+        "1308.HK": ("HONG KONG STAMP DUTY 10 bps is charged on BOTH sides: SITC "
+                    "International is a share, not an ETF, the table's "
+                    "condition.",),
+        "AI.PA": ("FRENCH FTT 40 bps is charged on the BUY: Air Liquide is a "
+                  "French issuer above EUR 1bn market capitalisation, the "
+                  "table's condition.",),
+    }.get(inst, ())
+    if ex == "US":
+        return lambda: cl694_us_ibkr_interim(inst)
+    if ex == "TO":
+        return lambda: cl694_toronto_ibkr_interim(inst)
+    return lambda: cl694_non_us_ibkr_interim(inst, ex, extra)
+
+
+#: The R-CL694-1 rows in registration order. (instrument_id, builder).
+CL694_SCHEDULES = tuple((r[0], _cl694_builder(r[0])) for r in CL694_ROLL_BOUNDS)
+
+
 #: MEASUREMENT TOLERANCES (2026-09-22, addendum 327) — how close a
 #: venue's measured figure must be to a registered one to read EQUAL in
 #: the daily drift check (execution/venue_fee_measure.py). They live HERE
@@ -3514,6 +3760,9 @@ def build_default_registry() -> CostRegistry:
         reg.register(build())
     # `F128` / `CL-504` (2026-11-04, R-CL504-1): five first versions, no step.
     for _inst, build in CL504_SCHEDULES:
+        reg.register(build())
+    # `F128` / `CL-694` (2026-11-16, R-CL694-1): 32 first versions, no step.
+    for _inst, build in CL694_SCHEDULES:
         reg.register(build())
     # `R-COST-CORRECTIONS` (2026-10-09): each CORRECTION step restated over its
     # old range, recorded when the correction was. Point-in-time lookups

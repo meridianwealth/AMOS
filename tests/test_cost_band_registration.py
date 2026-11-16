@@ -245,7 +245,8 @@ def test_every_other_schedule_is_still_unresolved():
     # Twenty-nine as of 2026-11-04: MCK.US, PSO.US, ABBN.SW, DPLM.LSE, 009150.KO v1
     # (F128 / CL-504, R-CL504-1, ledger addendum 1044) - five first versions, each
     # spread point a one-sided 99% bound, so all five join the unresolved set below.
-    assert len(reg.schedules) == 29
+    # 29 -> 61 on 2026-11-16 (F128 / CL-694, R-CL694-1): 32 first versions.
+    assert len(reg.schedules) == 61
     assert sorted(resolved) == ["BTC-USD@2", "XRP-USD@1"], resolved
     # 13 -> 14 on 2026-10-05: ISUS v3 (G37, addendum 573) is registered
     # and its spread is still the UNVERIFIED 20bps placeholder, so it joins
@@ -262,7 +263,8 @@ def test_every_other_schedule_is_still_unresolved():
     # 19 -> 22 on 2026-10-19: the three fx v3 rows (F82 / CL-300 (2026-10-19, ledger addendum of this date)) inherit v2's
     # unmeasured spread band, slippage and impact, so they join exactly as v2 did.
     # 22 -> 27 on 2026-11-04: the five first versions of R-CL504-1 (F128 / CL-504).
-    assert len(unresolved) == 27
+    # 27 -> 59 on 2026-11-16: the 32 first versions of R-CL694-1 (F128 / CL-694).
+    assert len(unresolved) == 59
     assert "MXNZAR.FOREX@2" in unresolved, (
         "G16 measured its spread, not its band")
     assert "CHFZAR.FOREX@2" in unresolved, (

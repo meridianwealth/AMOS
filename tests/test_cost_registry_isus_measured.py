@@ -185,7 +185,11 @@ def test_every_other_schedule_keeps_the_form_it_had():
     assert on_new == ["ISUS@ibkrv3", "CHFSGD.FOREX@ibkrv3",
                       "CHFZAR.FOREX@ibkrv3", "MXNZAR.FOREX@ibkrv3",
                       "EURUSD.FOREX@ibkrv1", "XAUUSD.FOREX@ibkrv1",
-                      "ABBN.SW@ibkrv1", "DPLM.LSE@ibkrv1", "009150.KO@ibkrv1"], (
+                      "ABBN.SW@ibkrv1", "DPLM.LSE@ibkrv1", "009150.KO@ibkrv1",
+                      # F128 / CL-694 (2026-11-16, R-CL694-1): the six non-US,
+                      # non-Toronto hold-route rows, each declaring its minimum.
+                      "005930.KO@ibkrv1", "1308.HK@ibkrv1", "AI.PA@ibkrv1",
+                      "ASML.AS@ibkrv1", "BHP.AU@ibkrv1", "PME.AU@ibkrv1"], (
         f"new form carries {on_new}")
     assert len(forms.get(NOTIONAL_FORM, [])) >= 8
     assert len(forms.get(PER_SHARE_FORM, [])) >= 4

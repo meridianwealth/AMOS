@@ -538,7 +538,12 @@ def test_t6_production_registry_has_kraken_and_isus_schedules():
     # 009150.KO v1 (F128 / CL-504, R-CL504-1, ledger addendum 1044) - five FIRST
     # versions, each interim, UNMEASURED and PROVISIONAL, each spread point a
     # one-sided 99% bound; pins in tests/test_cost_registry_cl504.py.
-    assert len(schedules) == 29
+    # Sixty-one as of 2026-11-16: the 32 hold-route instruments of R-CL694-1
+    # (F128 / CL-694, ruled ledger addendum 1250) - 32 FIRST versions, each
+    # interim, UNMEASURED, each spread point a one-sided 99% bound (FAST.US the
+    # largest of five windows); pins in tests/test_cost_registry_cl694.py.
+    assert len(schedules) == 61
+    from adaptive_apex.execution import cost_registry as cr
     versioned = {(s.schedule_id, s.version) for s in schedules}
     assert versioned == {
         ("USEQ_SPY_IBKR_TIERED_INTERIM_UNMEASURED", "1"),
@@ -582,7 +587,7 @@ def test_t6_production_registry_has_kraken_and_isus_schedules():
         ("EQ_ABBN_SW_IBKR_TIERED_INTERIM_UNMEASURED", "1"),
         ("EQ_DPLM_LSE_IBKR_TIERED_INTERIM_UNMEASURED", "1"),
         ("EQ_009150_KO_IBKR_TIERED_INTERIM_UNMEASURED", "1"),
-    }
+    } | {(b().schedule_id, b().version) for _i, b in cr.CL694_SCHEDULES}   # F128 / CL-694 (2026-11-16): the 32 first versions of R-CL694-1.
 
 
 def test_the_two_kraken_schedules_do_not_overlap():

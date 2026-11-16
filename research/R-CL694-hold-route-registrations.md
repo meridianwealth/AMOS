@@ -156,3 +156,68 @@ registered (a blank bracket halts).
 - `RULING — R-CL694-1: the 32 schedules, IDENTIFIED-at-bound and FAST.US at 19.72 (§8)`
 - `LIMIT — the TO per-share form and the HK levies need builder support at build (§2)`
 - `LIMIT — hold pass rows carry no f28 block, so T2's cost margin reads a gap for every hold (CL-503's reach)`
+
+## 10. Dated correction, 2026-11-16 (same session, at build)
+
+The US round trips in section 3 are **about 0.21 bps too low**. The scratch pricing script
+priced the sale with side `"SELL"`, and `CostSchedule.price()` charges the US sell-side
+regulatory leg (SEC Section 31, 0.206 bps, and FINRA TAF) only on `"SELL_TO_CLOSE"`. Found when
+`tests/test_cost_registry_cl694.py` priced the registered rows: AAPL.US 14.86, not 14.65;
+LIN.US 12.37, not 12.16. Non-US rows are unaffected: their sell-side tax keys on "not BUY".
+Toronto and Hong Kong were priced by hand and are unaffected. The spread points, the ruled
+figures, are unchanged. Also not in section 3: F93 charges every non-GBP listing a
+3.0 bps conversion round trip, carried in the dial's `at_notional`, not in its rate.
+
+## 11. The build (2026-11-16, session A4, after R-CL694-1 and R-F53-3 (b))
+
+**Ruled.** R-CL694-1, Hussain "yes" (ledger note "CL-694 RULED", addendum 1250, 82a29f34):
+all 32, the IDENTIFIED names at the bound with the point stated, and FAST.US at 19.72.
+R-F53-3 (b), Hussain (ledger note "R-F53-3 RULED (b)"): S1-3 counts only members the creation
+hunt found. The assistant's hand asked for both in this build or a paired row; both are here.
+
+**Built.**
+- `cost_registry`: `CL694_ROLL_BOUNDS` (the section 3 figures), `CL694_MIN_USD`, three builders.
+  The US builder is the existing one. `cl694_non_us_ibkr_interim` is the CL-504 form plus a
+  row's LEVIES, charged on the tax fields each side (HK). `cl694_toronto_ibkr_interim` is the
+  per-share form, with the rate entered as the CAD figure because the dial passes the CAD close.
+  32 first versions, effective 2026-11-16. The window fixtures are committed under
+  `tests/fixtures/`, plus FAST.US's 2022 window. The CL-504 builder and rows are untouched.
+- `milestone_score.read_repeatable_paper`: `_admissible_for_repeatable` uses
+  `creation_route.NOMINATION_ROUTES` and `g3_resolution.registers`, its two existing owners. A
+  pool holding an excluded member is re-counted from its counted members' own fills.
+
+**What the mechanism does that the check does not require (R3).** The HK levy path is general:
+any table row with per-trade levies now registers, rather than raising. The S1-3 rule is applied
+per MEMBER, not per family, so a hunted strategy in a hold-heavy pool still counts, and its pool
+is not inflated by the holds' fills. The plants only needed the hold pool kept below MET.
+
+**Reconciliation.** Code, vault and research agree on the method (R-CL504-1). One disagreement,
+explained: the US hand figures were 0.21 bps low, a script error (section 10), not a registry
+error. The CL-504 builder refused TO and HK. That was an unbuilt intent (the fee table carried
+both forms since F82), not a stale document.
+
+**Break-test, the seven items.** Reused holdout: none, no figure is fitted. Hindsight labels:
+the windows end on the registration day, and no future close is used. Small N per cell:
+5,342 to 8,847 closes a window. Uncounted trials: FAST.US's alternate window is one choice,
+ruled and stated on the row. Cost differences: this IS the cost leg, and the bound
+overstates, the conservative direction. A settled ruling it re-opens: none (R-CL504-1
+extended by its own ruling; R-F53-3's provisional reading superseded by (b)). An existing
+module it duplicates: none; it reuses the US builder, the fee table, `roll_upper_bound_bps`,
+`registers` and `NOMINATION_ROUTES`.
+
+**Measured on the live stores, 2026-11-16.** S1-3 on the new code reads UNMEASURED
+BELOW_FLOOR: the largest counted pool is n 7 of 30 (stretch_reversion|ibkr), and 35 members
+are excluded (hold-premium 34, no creation pass 1). The T2 dial resolves for all 32 (pinned).
+
+**Agreement:** the three legs agree that the bound is the honest point where Roll is
+unidentified. They DISAGREE on the megacaps: F81's quote record (AMD p90 9.14) and the
+microstructure literature put a liquid large cap's quoted spread well below these bounds
+(10.6 to 29). The registry charges the bound as ruled, says so on every row, and one quote
+sample closes it.
+
+**Tests.** `tests/test_cost_registry_cl694.py` and `tests/test_cl694_s13_excludes_nominations.py`:
+plants RED on dc1cb645 (168 registry and 5 S1-3 failing; twins green), and 212 of 212 green
+built. Nine registry census tests extended by dated notes (32 new rows; the census logic is
+unchanged). `tests/test_f53_milestone_score.py`: 23 collected before and after, two floor
+tests given a hunted pass row. Focused (`tools/suite_time.py focused --scanners`, 93 files):
+1,844 collected, 1,844 passed.

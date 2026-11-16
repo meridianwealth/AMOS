@@ -107,8 +107,19 @@ def test_the_live_estate_reads_one_measured_fail_and_six_unmeasured():
     assert not ms.exit_evidence_complete
 
 
+def _hunted(root, *sids):
+    """Dated 2026-11-16 (F128 / CL-694, R-F53-3 (b) RULED): measure 3 now counts
+    only members the creation hunt found, so the floor tests plant a hunted
+    creation pass carrying a g3 for each member. Their subject (the floor and
+    the promotion) is unchanged; admissibility is pinned in
+    tests/test_cl694_s13_excludes_nominations.py."""
+    _w(root, M.PASSES_REL, [{"strategy_id": s, "run_on": RUN_ON, "route": "hunt",
+                             "final_pass": True, "g3": 0.8} for s in sids])
+
+
 def test_below_the_tr3_floor_is_unmeasured_never_not_met(tmp_path):
     root = _estate(tmp_path)
+    _hunted(root, "S-1")
     _wj(root, M.T2_STATUS_REL, {"as_of": RUN_ON, "status": {
         "S-1": {"state": "HOLDING_AT_T1", "pool": {"pool_key": ["f", "v"], "pooled_n": 4}}}})
     r = _reading(M.score(root, RUN_ON), "repeatable paper outcome")
@@ -127,6 +138,7 @@ def test_the_floor_is_the_gates_own_floor():
 
 def test_at_the_floor_without_a_promotion_is_a_measured_fail_and_with_one_is_met(tmp_path):
     root = _estate(tmp_path)
+    _hunted(root, "S-1")
     status = {"S-1": {"state": "HOLDING_AT_T1", "pool": {"pool_key": ["f", "v"], "pooled_n": 31}}}
     _wj(root, M.T2_STATUS_REL, {"as_of": RUN_ON, "status": status})
     assert _reading(M.score(root, RUN_ON), "repeatable paper outcome").state == "NOT_MET"

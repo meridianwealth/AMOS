@@ -51,8 +51,23 @@ def main(argv=None) -> int:
     ap.add_argument("--cache", required=True)
     ap.add_argument("--end", required=True)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--fixture", help="print one name's registered window as "
+                    "fixture CSV on stdout (redirect it to tests/fixtures/"
+                    "<STEM>_15m_roll_window.csv); --tag 2022 prints FAST.US's "
+                    "2021-11-16..2022-11-16 window, its registered point")
+    ap.add_argument("--tag", default="")
     a = ap.parse_args(argv)
     end = date.fromisoformat(a.end)
+    if a.fixture:
+        rows = list(_rows(Path(a.cache) / f"{a.fixture.replace('.', '_')}_15m.csv"))
+        s, e = end.replace(year=end.year - 1), end
+        if a.tag == "2022":
+            s, e = end.replace(year=end.year - 5), end.replace(year=end.year - 4)
+        print("date,value")
+        for d, v in rows:
+            if s.isoformat() <= d[:10] < e.isoformat() and v > 0:
+                print(f"{d},{v}")
+        return 0
     out = []
     for inst in NAMES:
         p = Path(a.cache) / f"{inst.replace('.', '_')}_15m.csv"
