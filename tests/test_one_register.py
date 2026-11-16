@@ -1260,8 +1260,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "1feb772398dff46e3da4c220a9dd87a64d5c222c"~~   # its pin, struck 2026-11-16 by the F184 / CL-722 fold below
 #: ~~UNFOLDED_CL_BASELINE = 45   # 2026-11-16 by the F184 / CL-722 fold (A6, ledger addendum 1260; left since the pin 1feb772: CL-722; arrived: none) MEASURED with tools/ratchet_pin.py at vault abf23d4~~   # struck 2026-11-16 by the F15 / CL-744 fold below
 #: ~~UNFOLDED_CL_VAULT = "abf23d47e2802ca8671a42b06109c30a2946eede"~~   # its pin, struck 2026-11-16 by the F15 / CL-744 fold below
-UNFOLDED_CL_BASELINE = 56   # 2026-11-16 by the F15 / CL-744 fold (A10, ledger addendum 1264; left since the pin abf23d4: none net, CL-744 logged and folded inside the window; arrived: CL-739, CL-740, CL-741, CL-742, CL-743, CL-745 to CL-750, other sessions' rows) MEASURED with tools/ratchet_pin.py at vault 34c00ff
-UNFOLDED_CL_VAULT = "34c00fffe5a7ccf07f90c83e9489c7a0103166a9"
+#: ~~UNFOLDED_CL_BASELINE = 56   # 2026-11-16 by the F15 / CL-744 fold (A10, ledger addendum 1264; left since the pin abf23d4: none net, CL-744 logged and folded inside the window; arrived: CL-739, CL-740, CL-741, CL-742, CL-743, CL-745 to CL-750, other sessions' rows) MEASURED with tools/ratchet_pin.py at vault 34c00ff~~   # struck 2026-11-16 by the F32 / CL-733, CL-739 fold below
+#: ~~UNFOLDED_CL_VAULT = "34c00fffe5a7ccf07f90c83e9489c7a0103166a9"~~   # its pin, struck 2026-11-16 by the F32 / CL-733, CL-739 fold below
+UNFOLDED_CL_BASELINE = 56   # 2026-11-16 by the F32 / CL-733, CL-739 fold (A4, ledger addendum 1265; left since the pin 34c00ff: CL-733, CL-739; arrived: CL-751, CL-752) MEASURED with tools/ratchet_pin.py at vault ef1744f
+UNFOLDED_CL_VAULT = "ef1744fe8102802ae5b1414e39fc0b4776929b7b"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1870,6 +1872,8 @@ FOLDED_CL_IDS = frozenset({
     "385",    # FOLDED_DONE - the PEP 668 marker and a per-lock offline release environment, as R-CL385-1 ruled (F112, addenda 1257 and 1258)
     "734",    # FOLDED_DONE - tzdata declared and locked; the census sees zoneinfo -> tzdata (F112, addendum 1256, 51fb4ebf)
     "694",    # FOLDED_DONE - the 32 hold-route instruments registered as R-CL694-1 ruled; S1-3 counts only hunted members (F128, addendum 1252, d6118f40)
+    "733",    # FOLDED_DONE - the regime-proposal sweep reads the ruled data layer, defers an uncovered window, and runs once a run day (F32, addendum 1265, 36fc351c)
+    "739",    # FOLDED_DONE - the live regime loop seeds through the sweep's own reader (F32, addendum 1265, 7078e727)
     "680",    # FOLDED_DONE (no register row) - no runner re-tags or strips a strategy id (F138, ledger addendum of this date)
     "399",    # FOLDED_DONE (no register row) - a schedule's stated gaps are sentences, refused as one string (F114, ledger addendum 1183)
     "688",    # FOLDED_DONE (no register row) - the parameter set and the intraday profile refuse one string of gaps (F114, ledger addendum 1183)

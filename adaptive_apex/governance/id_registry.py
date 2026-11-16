@@ -2810,6 +2810,12 @@ CL_DISPOSITION: dict = {
     # F128 (2026-11-16, A4, addendum 1252): CL-694 the 32 hold-route instruments carry dated cost schedules as
     # R-CL694-1 ruled; S1-3 counts only hunted members, R-F53-3 (b) (d6118f40; vault 0ac8f17)
     "694": FOLDED_DONE,
+    # F32 (2026-11-16, A4, addendum 1265): CL-733 the regime-proposal sweep reads market_data 1d with the trusted
+    # prefix, defers an uncovered window (R-CL733-1 PROVISIONAL), and is swept once a run day (36fc351c, 456cf8d9; vault ef1744f)
+    "733": FOLDED_DONE,
+    # F32 (2026-11-16, A4, addendum 1265): CL-739 regime_loop seeds history and its UUP leg through the sweep's own
+    # reader, regime_proposals.load_series (7078e727; vault ef1744f)
+    "739": FOLDED_DONE,
     # F112 (2026-11-16, A2, addendum 1256): CL-734 tzdata declared and locked; the census sees zoneinfo -> tzdata
     # through environment.IMPLIED_DISTS (51fb4ebf; vault b9dfa62)
     "734": FOLDED_DONE,
