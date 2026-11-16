@@ -1971,6 +1971,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-739": "K04",
     # S1-7 Rule A ruled 2026-11-16, reader not built
     "CL-740": "K09",
+    # the bucket verdict has only ever read UNMEASURED and under this cut
+    # cannot read anything else
+    "CL-744": "K01",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

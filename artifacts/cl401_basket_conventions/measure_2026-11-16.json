@@ -1,0 +1,140 @@
+{
+  "cut_version": "ebkt-2026-10-01",
+  "data_gate_run_on": "2026-11-16",
+  "groups": {
+    "ebkt-001:crypto": {
+      "BH": {
+        "log_growth_ann": 0.04274698084826573,
+        "sharpe_ann": 0.41562890307828965,
+        "vol_ann": 0.7057926822243156
+      },
+      "D1": {
+        "cost_total": 0.15735699938909875,
+        "log_growth_ann": 0.018478238930290724,
+        "sharpe_ann": 0.38589508216220025,
+        "vol_ann": 0.7139142601862895
+      },
+      "J": {
+        "log_growth_ann": -0.11918339933433987,
+        "sharpe_ann": 0.19088771157923598,
+        "vol_ann": 0.7100757106228925
+      },
+      "M21": {
+        "cost_total": 0.0492246063589006,
+        "log_growth_ann": 0.05047063175109005,
+        "sharpe_ann": 0.4307755380037473,
+        "vol_ann": 0.7149639644865319
+      },
+      "common_dates": 1188,
+      "dev_bars": 890,
+      "dev_first": "2023-08-16",
+      "dev_last": "2026-01-21",
+      "dropped": {},
+      "max_member_weight_BH_at_dev_end": 0.1170846980373099,
+      "n_members": 41,
+      "refused_by_data_gate": [
+        "ALLO-USD.CC",
+        "ANKR-USD.CC",
+        "ARPA-USD.CC",
+        "AUDIO-USD.CC",
+        "AVA-USD.CC",
+        "AXS-USD.CC",
+        "BABY-USD.CC",
+        "BAND-USD.CC",
+        "BAT-USD.CC",
+        "BIO-USD.CC",
+        "BNT-USD.CC",
+        "BTT-USD.CC",
+        "CELR-USD.CC",
+        "CHR-USD.CC",
+        "CHZ-USD.CC",
+        "COTI-USD.CC",
+        "CTSI-USD.CC",
+        "CVC-USD.CC",
+        "CVX-USD.CC",
+        "DCR-USD.CC",
+        "DENT-USD.CC",
+        "DOGE-USD.CC",
+        "EDU-USD.CC",
+        "ENJ-USD.CC",
+        "GALA-USD.CC",
+        "ICP-USD.CC",
+        "JASMY-USD.CC",
+        "JUP-USD.CC",
+        "LDO-USD.CC",
+        "MANA-USD.CC",
+        "ONE-USD.CC",
+        "RENDER-USD.CC",
+        "RUNE-USD.CC",
+        "SAND-USD.CC",
+        "SC-USD.CC",
+        "STX-USD.CC",
+        "SUI-USD.CC",
+        "TAO-USD.CC",
+        "UNI-USD.CC",
+        "VTHO-USD.CC",
+        "WBTC-USD.CC",
+        "WLD-USD.CC",
+        "ZAMA-USD.CC"
+      ],
+      "side_cost": 0.008,
+      "tracking_error_vs_J_ann": {
+        "BH": 0.11254941787176966,
+        "D1": 0.01546185112040135,
+        "M21": 0.03278770367111926
+      }
+    },
+    "ebkt-001:equity": {
+      "BH": {
+        "log_growth_ann": 0.14209511884626685,
+        "sharpe_ann": 0.9235083928161182,
+        "vol_ann": 0.16940273763729752
+      },
+      "D1": {
+        "cost_total": 0.006631569257537711,
+        "log_growth_ann": 0.14395751387467126,
+        "sharpe_ann": 0.9285340520642938,
+        "vol_ann": 0.17072812560536418
+      },
+      "J": {
+        "log_growth_ann": 0.10670251062590348,
+        "sharpe_ann": 0.7102929577636866,
+        "vol_ann": 0.17071593466136542
+      },
+      "M21": {
+        "cost_total": 0.002351139125363072,
+        "log_growth_ann": 0.14104203778148727,
+        "sharpe_ann": 0.914642100313046,
+        "vol_ann": 0.1700015128484765
+      },
+      "common_dates": 1137,
+      "dev_bars": 852,
+      "dev_first": "2022-01-10",
+      "dev_last": "2025-09-10",
+      "dropped": {},
+      "max_member_weight_BH_at_dev_end": 0.05754886475983831,
+      "n_members": 70,
+      "refused_by_data_gate": [
+        "CANE.US",
+        "CORN.US",
+        "CPER.US",
+        "EEM.US",
+        "EFA.US",
+        "GSG.US",
+        "QQQ.US",
+        "SPY.US",
+        "UNG.US",
+        "USO.US",
+        "VNQ.US",
+        "WEAT.US"
+      ],
+      "side_cost": 0.000551,
+      "tracking_error_vs_J_ann": {
+        "BH": 0.025361343331971403,
+        "D1": 0.002015698266284329,
+        "M21": 0.004987040057136695
+      }
+    }
+  },
+  "rebalance_bars": 21
+}
