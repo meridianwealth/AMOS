@@ -30,13 +30,46 @@ judged — a week for a daily store. Until then a stall in it is not seen, and
 the receipt counts how many stores are in that state.
 
 New rule: AMBER only (build-order ruling R-12, self-resolved 2026-10-02).
+
+RETIRED ON PURPOSE (CL-723, F34, 2026-11-16, session A5; research note
+`research/R-CL723-store-retirement.md`). THE GAP, NAMED: a store whose writer
+a commit stopped ON PURPOSE was judged against the cadence it learned while
+it was written, so it read as stalled forever, with nothing on the record to
+say the stop was meant. Measured on the live estate the day it was built: the
+in-tree `data/health/append_only_snapshots.json` (a one-time migration seed
+since CL-167 moved the live copy out of tree) was named stalled in every
+receipt from 2026-10-14 to 2026-11-12 (data/health/harness_ledger.jsonl,
+read-only, in shadow, so never raised), and CL-719 had just stopped
+`bg_regime_lag_live.json`, which carried a learned 2.1-day limit. One
+standing alarm makes the receipt read the same on the night a real store
+stops — the alarm-fatigue failure the check exists to avoid.
+
+`RETIRED` is the record: one row per store, naming the commit that stopped
+its writer and the ruling or build that did it. It is in git, so a
+retirement is reviewed like the code that caused it. A row is IN FORCE only
+from the first adopted release whose commit contains `by` — before that the
+loops still run the old code and the store is judged as before, so a real
+stall in the gap is still seen. Once in force the store is not judged and not
+learned from, and is COUNTED in the receipt, never dropped silently. A
+retired store written on a later day than its retirement took force is
+named AMBER: the record says the writer stopped, the disk says it did not
+(R4 clause (a)). Where no release record can be read, a retirement is
+pending and the store is judged — the receipt says so.
+
+WHAT IT DOES THAT THE CHECK DOES NOT REQUIRE. The check needed two stores
+quiet. This names each retirement's basis, takes effect only when the code
+does, contradicts itself when the writer has not in fact stopped, and keeps
+the retired stores in the count.
 """
 
 from __future__ import annotations
 
 import os
 import re
-from typing import Dict, List, Optional, Tuple
+import subprocess
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from typing import Callable, Dict, List, Optional, Tuple
 
 from .checkers.alive import PROVISIONAL_FLOOR, AliveBaselines
 from .ledger import CheckReceipt
@@ -45,6 +78,71 @@ from .loop_stages import census_excludes, census_walks  # CL-414: the one exclus
 QUESTION_ID = "HC.store_liveness"
 STAGE_PREFIX = "store:"
 _DATED = re.compile(r"^(?P<pre>.*?)\d{4}-\d{2}-\d{2}(?P<post>.*)$")
+
+
+@dataclass(frozen=True)
+class Retirement:
+    """A store whose writer was stopped on purpose. `by` is the commit that
+    stopped it; `basis` names the ruling or build that did; `reason` says
+    why the store is kept on disk rather than removed."""
+    by: str
+    basis: str
+    reason: str
+
+
+#: CL-723: repo-relative store path (as `stores` keys it, without the
+#: `store:` prefix) -> its retirement. Every row names a commit git knows and
+#: a basis on the record (`tests/test_cl723_store_retirement.py` checks both).
+RETIRED: Dict[str, Retirement] = {
+    "data/loop_state/bg_regime_lag_live.json": Retirement(
+        by="9e5049c7",
+        basis="CL-719, ruled option (A) by Hussain, ledger 37c72257",
+        reason="judge_survivor no longer calls class_dial, the store's only "
+               "writer; the file is kept as the record of what the retired "
+               "regime_lag door once read"),
+    "data/loop_state/bg_regime_dials.json": Retirement(
+        by="9e5049c7",
+        basis="CL-719, ruled option (A) by Hussain, ledger 37c72257; CL-715 "
+              "resolved by retirement",
+        reason="_class_dial_measure, the only writer, is reached only through "
+               "the retired class_dial; kept as the record of the class dials "
+               "the retired door read (CL-724, f9f3313c, retired the "
+               "re-judge's seed, which was its last reader)"),
+    "data/health/append_only_snapshots.json": Retirement(
+        by="5e303035",
+        basis="F58 / CL-167, ruled 2026-10-12: the append-only monitor's "
+              "baseline moved out of the tree",
+        reason="AppendOnlyMonitor writes <git common dir>/amos-live-stores/"
+               "<tree>/append_only; the in-tree file is read once, as the "
+               "migration seed, and never written again"),
+}
+
+
+def _git_ok(live: str, *args: str) -> bool:
+    from adaptive_apex.governance.git_env import scrubbed
+    try:
+        return subprocess.run(["git", "-C", live, *args], env=scrubbed(),
+                              capture_output=True, timeout=30).returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
+def in_force_from(by: str, live: Optional[str] = None) -> Optional[str]:
+    """The day (ISO) of the first adopted release whose commit contains
+    `by`, or None: no release record, no such adoption yet, or git cannot
+    say. None keeps the store judged, never silenced."""
+    from adaptive_apex.governance import live_root as LR
+    try:
+        live = str(live or LR.live_root())
+        history = LR.release_state(live).get("history", [])
+    except Exception:                                   # noqa: BLE001
+        return None
+    for h in sorted((h for h in history if h.get("act") == "adopt"),
+                    key=lambda h: h.get("on", "")):
+        commit = h.get("commit")
+        if commit and _git_ok(live, "merge-base", "--is-ancestor", by, commit):
+            return h.get("on")
+    return None
 
 
 def stores(root: str = ".") -> Dict[str, List[str]]:
@@ -82,16 +180,27 @@ def _wired(root: str) -> set:
 
 def store_liveness_receipt(run_on: str, now: float, root: str = ".",
                            health_root: Optional[str] = None,
-                           read_only: bool = False, shadow: bool = False
+                           read_only: bool = False, shadow: bool = False,
+                           retired: Optional[Dict[str, Retirement]] = None,
+                           in_force: Optional[Callable[[str], Optional[str]]] = None,
                            ) -> Tuple[CheckReceipt, List[dict]]:
     """``shadow``: the detector gate has not adopted this question (see
     `detector_changes.py`). It still looks and still learns, and what would
-    have been an alarm is reported as a measurement, not raised."""
+    have been an alarm is reported as a measurement, not raised.
+
+    ``retired`` (default `RETIRED`) and ``in_force`` (default
+    `in_force_from`, a commit -> the day its retirement took force) are the
+    CL-723 record and its clock; a test passes its own."""
     health_root = health_root or os.path.join(root, "data", "health")
     alive = AliveBaselines(root=health_root, read_only=read_only)
     wired = _wired(root)
+    retired = RETIRED if retired is None else retired
+    in_force = in_force or in_force_from
+    forced: Dict[str, Optional[str]] = {}
     late: List[dict] = []
+    rewritten: List[dict] = []
     judged = unmeasured = looked = 0
+    held = pending = 0
     for stage, files in sorted(stores(root).items()):
         if stage in wired:
             continue
@@ -100,6 +209,21 @@ def store_liveness_receipt(run_on: str, now: float, root: str = ".",
         except OSError:
             continue
         looked += 1
+        rel = stage[len(STAGE_PREFIX):]
+        r = retired.get(rel)
+        if r is not None:
+            if r.by not in forced:
+                forced[r.by] = in_force(r.by)
+            since = forced[r.by]
+            if since is not None:
+                held += 1
+                written_on = datetime.fromtimestamp(
+                    newest, tz=timezone.utc).date().isoformat()
+                if written_on > since:
+                    rewritten.append({"store": rel, "written_on": written_on,
+                                      "since": since, "by": r.by})
+                continue
+            pending += 1
         age = (now - newest) / 86400.0
         alive.observe(stage, age, now, on=run_on, persist=False)
         deadline = alive.deadline(stage)
@@ -112,14 +236,24 @@ def store_liveness_receipt(run_on: str, now: float, root: str = ".",
                          "deadline": deadline,
                          "rewrites": len(alive.samples.get(stage, []))})
     alive.flush()
-    if late:
-        shown = "; ".join(
-            f"{s['store']}: {s['age']:.1f}d since it was last written, against "
-            f"a limit of {s['deadline']:.1f}d from its own {s['rewrites']} "
-            "rewrites" for s in late[:6])
-        more = f" (+{len(late) - 6} more)" if len(late) > 6 else ""
-        outcome, detail = "AMBER", (
-            f"{len(late)} store(s) have stopped being rewritten: {shown}{more}")
+    contradicted = "; ".join(
+        f"{s['store']}: retired by {s['by']} (in force {s['since']}) and "
+        f"written on {s['written_on']} — its writer has not stopped"
+        for s in rewritten)
+    if late or rewritten:
+        parts = []
+        if late:
+            shown = "; ".join(
+                f"{s['store']}: {s['age']:.1f}d since it was last written, "
+                f"against a limit of {s['deadline']:.1f}d from its own "
+                f"{s['rewrites']} rewrites" for s in late[:6])
+            more = f" (+{len(late) - 6} more)" if len(late) > 6 else ""
+            parts.append(f"{len(late)} store(s) have stopped being "
+                         f"rewritten: {shown}{more}")
+        if rewritten:
+            parts.append(f"{len(rewritten)} retired store(s) still written: "
+                         f"{contradicted}")
+        outcome, detail = "AMBER", " | ".join(parts)
     elif looked == 0:
         outcome, detail = "SKIPPED", "UNMEASURED — no store found under data/"
     elif judged == 0:
@@ -141,5 +275,10 @@ def store_liveness_receipt(run_on: str, now: float, root: str = ".",
         component_label="Harness itself", question_id=QUESTION_ID,
         outcome=outcome, seed=None,
         inputs_note=f"{looked} stores under data/ no component is wired to"
+                    + (f"; {held} retired on record, not judged" if held else "")
+                    + (f"; {pending} retired on record but not yet in force "
+                       "(no adopted release carries the retiring commit), "
+                       "judged" if pending else "")
                     + ("; shadow" if shadow else ""),
-        detail=detail), late
+        detail=detail), late + [dict(s, retired_but_written=True)
+                                for s in rewritten]
