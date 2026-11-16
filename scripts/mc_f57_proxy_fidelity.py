@@ -36,6 +36,18 @@ drift of 0.5%/yr is a twentieth of the measured ISUS gap and ten times the
 synthetic twins' float noise; a score gap of 0.05 is a thirtieth of one
 standard error of a 28-bar score (1.6, measured 2026-10-09).
 
+*Dated note, 2026-11-16 (F118 / CL-626, session A7; a section 46.3 repair
+RULED by Hussain, "recommended", ledger e2a0024c):* ~~the 0.05 score line also
+judged CURRENCY-BLIND~~. CURRENCY-BLIND checks an IDENTITY (the twin "must
+agree to the digit"), so it now alarms on a gap above TOL_IDENTITY = 1e-9,
+chosen a priori: over 10^4 times the twin's largest float noise seen
+(2.86e-14) and under 10^-5 times the smallest plant gap seen (9.77e-4), over
+638 seeds (`research/R-F118-station3-2026-11-16.md` section 3). Under the 0.05
+line the plant was quiet on 47 of those 638 seeds (7.4%; seed 20261110 at
+0.04972), so a fresh-seed run failed on unchanged code about one night in 14.
+This is the COLLAPSED-LIVE precedent applied to its sibling arm. TOL_SCORE
+stays 0.05 for every other use; it is now used by no arm.
+
 `--decision` is NOT a plant arm: it is the evidence for ruling R-F57-1, read
 from the real cache (ISUS.LSE adjusted, SPY.US, SPUS.US, HLAL.US, GBPUSD):
 over block-bootstrapped forward windows, how far each candidate series'
@@ -91,6 +103,7 @@ ARMS = ("DIVERGENT-INDEX", "CURRENCY-BLIND", "DIVIDEND-BLIND", "STALE-ROUTE",
         "COLLAPSED-LIVE")
 TOL_FIT = 0.005
 TOL_SCORE = 0.05
+TOL_IDENTITY = 1e-9        # CURRENCY-BLIND's structural line (CL-626, see the docstring)
 N_DAYS = 1500
 ADMIT_AT = 1440            # 60 forward bars after admission
 ROUTE = {"symbol": "ROUTE.LSE", "field": "adjusted_close", "currency": "GBX",
@@ -173,7 +186,7 @@ def run(seed):
         sh = r["shadows"]
         gap = abs(sh["research_object_account_ccy"]["score"]
                   - sh["trade_route"]["score"])
-        add("CURRENCY-BLIND", world, gap > TOL_SCORE, {"gap": round(gap, 6)})
+        add("CURRENCY-BLIND", world, gap > TOL_IDENTITY, {"gap": gap})
 
     # DIVIDEND-BLIND
     for world, own in (("plant", _price_only(route_same)),
