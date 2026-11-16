@@ -292,8 +292,8 @@ Each states its default and its basis. **None is resolved here (S10).**
 - Recommended: run the file's OWN earned-authority route **per function**
   (Parasuraman-Sheridan-Wickens), not widen the HALT list's wording. Graduate to
   "act and inform after" only those sub-classes where:
-  - (i) he has ruled at least 20 times (the file's own rate-activation count for
-    a class);
+  - (i) ~~he has ruled at least 20 times (the file's own rate-activation count for
+    a class);~~ *(struck 2026-11-16, see the dated note at the end: the bar is 30)*
   - (ii) none was overturned or redirected;
   - (iii) the act is reversible inside the repo.
 - On today's register, (i) and (ii) hold for **none** of the HALT classes taken
@@ -324,3 +324,20 @@ Each states its default and its basis. **None is resolved here (S10).**
     for positions.
   - Whether any live reader counts trades that way is **not yet searched**. Station
     1 of the build owes that search (S4).
+
+---
+
+*Dated note, 2026-11-16 (session A5; R-CL684-1 RULED by Hussain, "yes", ledger note under addendum 1250, 393c3618; vault cell f00b903e; relayed by amos-assistant):* **the ruled count bar is 30 decisions, not the 20 drafted in section 5.** The 20 was this note's error. It came from the rate-activation clause of the alternative `config/delegation_interval.yaml` REJECTED (`overturn.rejected_alternative`, ">= 20 decisions"). The file's own governing text is `overturn.on_resolution.recorded_as`: skill *"reads UNMEASURED below 30 decisions"*. At 20, a class could graduate while its own record still read UNMEASURED.
+
+What the R4 routing would have caught: step 3, the provenance and ITS SCOPE. The figure was taken from a clause that does not govern.
+
+Everything else in R-CL684-1 stands as drafted:
+- graduation per function;
+- none overturned or redirected;
+- reversible inside the repo;
+- the shadow precondition;
+- a random 1-in-5 audit;
+- the first overturn returns the class;
+- money, venue, compliance and external sends never graduate.
+
+**Section 1's finding is unchanged, and the higher bar strengthens it:** with no class at 30 or more rulings and no overturn, nothing graduates on today's record. Build order unchanged: CL-685, CL-683, then CL-684.
