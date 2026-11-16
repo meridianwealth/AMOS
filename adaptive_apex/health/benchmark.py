@@ -1954,6 +1954,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-732": "K03",
     # regime sweep reads a frozen crypto price file nothing refreshes
     "CL-733": "K04",
+    # a NUL byte committed into the ledger; the commit route does not refuse
+    # it
+    "CL-736": "K10",
     # mc_f93 I8 re-join handles one shape of the ISUS gap fix only (F118, A7)
     "CL-735": "K05",
 }

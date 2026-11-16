@@ -2099,6 +2099,15 @@ CLUSTERS = (
         tier=2,
         note="Hussain 2026-11-16 'yes' to logging the fix after the extra hands were released into B-3; built by the next free session from B-3. DECLINED PROPOSALS at intake — F160-LIVE-DISPATCHER: its mechanism is the dispatcher choosing and handing the next approved cluster, which already checks the session is free; this defect is in the OTHER routes (assignments.hand directly, the door's inherit and assign_to) that skip that check, and joining would put a second open row on A10, F160's holder; F167-RESEARCH-CARRY: its mechanism is carrying a hand's research note across release and withdraw; this is a cap on how many hands a session may hold, not what a hand carries; F21-GOVERNANCE-TOOLING: its mechanism is the governance tools' readings of the record; this is a refusal in the hand route; F27-FAULT-INTAKE: its mechanism is the door's row shape, id issue and cluster proposal; this is the one-hand rule across every route that hands work, the door being one of three; F35-SITTING-RULING-ROUTE: its mechanism is how a ruling reaches the sitting; this concerns who holds work, not rulings; F91-SESSION-ACCOUNTABILITY: its mechanism is recording ownership and verifying hand-offs; this enforces a ruled cap on holdings, and joining would put a second open row on A2, the holder of F91's close, which is the very defect.",
     ),
+    Cluster(
+        key="F192-LEDGER-NUL-BYTE",
+        mechanism="the commit route accepts a raw NUL (or other control byte) in a text record such as the ledger, which turns line tools' reads of the record binary and silently partial",
+        rows=("736",),
+        founded_on=("736",),
+        files=("adaptive_apex/governance/commit_guard.py", "adaptive_apex/governance/ledger_stage.py"),
+        tier=2,
+        note="Reported by A9 2026-11-16; the byte is in addendum 1241 (A10, 3077a2e2). Guard first; the byte's removal is Hussain's to rule. DECLINED PROPOSALS at intake — F140-CLOSE-COST: its mechanism is the close's cost and queue; this is the commit route accepting a control byte in a text record; F21-GOVERNANCE-TOOLING: its mechanism is done_index and the fold tools reading BUILT claims from prose; this is a byte-level guard on what the commit route lands; F36-STAGE-REPORT-NOTES: its mechanism is the stage report's notes; this is the ledger's raw bytes on the commit route.",
+    ),
 )
 
 
