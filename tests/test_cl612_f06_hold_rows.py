@@ -1,0 +1,43 @@
+"""F118 / CL-612: mc_f06's judged-row check excludes hold-route rows BY NAME, lists them, and stays RED
+for any other judged row without F06's cluster keys.
+
+RULED by Hussain, "yes", option (b) (ledger note e0f96f52 under addendum 1256). Hold rows carrying the
+keys is the follow-up, CL-738; when it lands, the exclusion is removed.
+
+RED plant: a creation-search judged row without the keys still reads inconsistent and is named.
+GREEN twin: the same keyed row beside a hold-route row reads consistent, and the hold row is listed.
+"""
+from __future__ import annotations
+
+import os
+import sys
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "scripts"))
+
+import mc_f06_trial_slots as gate  # noqa: E402
+
+BATCH = {"BG-S-BG-0002": "ONC:BG-S-BG-0002:2/3"}
+KEYED = {"batch_id": "BG-S-BG-0002", "clustering_method": "ONC",
+         "cluster_id": "ONC:BG-S-BG-0002:2/3", "effective_trials": 4}
+HOLD = {"batch_id": "HOLD-FLAT3-USD.CC-1d", "clustering_method": None, "cluster_id": None,
+        "effective_trials": 14}
+
+
+def test_a_search_row_without_the_keys_stays_red_and_is_named():
+    unkeyed = dict(KEYED, batch_id="BG-S-BG-0009", clustering_method=None, cluster_id=None)
+    v = gate.judged_verdict([KEYED, unkeyed, HOLD], BATCH)
+    assert v["judged_consistent"] is False
+    assert v["judged_unkeyed"] == ["BG-S-BG-0009"]
+
+
+def test_a_hold_row_is_excluded_by_name_and_listed_never_silent():
+    v = gate.judged_verdict([KEYED, HOLD], BATCH)
+    assert v["judged_consistent"] is True
+    assert v["hold_rows_excluded"] == ["HOLD-FLAT3-USD.CC-1d"]
+    assert v["judged_rows"] == 1
+
+
+def test_only_hold_rows_is_not_a_pass():
+    assert gate.judged_verdict([HOLD], BATCH)["judged_consistent"] is False

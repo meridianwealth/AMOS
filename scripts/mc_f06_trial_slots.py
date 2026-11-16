@@ -353,6 +353,32 @@ def _rows(lines):
     return [json.loads(x) for x in lines if x.strip()]
 
 
+def judged_verdict(judged, batch_cluster) -> dict:
+    """F06's keys on the judged rows, read on held-out creation-search rows only.
+
+    *Dated note, 2026-11-16 (F118 / CL-612, session A7; RULED by Hussain, "yes", option (b), ledger note
+    e0f96f52 under addendum 1256):* ~~every judged row~~. The loop also judges hold-route rows (a buy-and-hold
+    of one instrument, batch ids starting `judgement_record.HOLD_PREFIX`), and these carry no F06 cluster
+    keys. They are EXCLUDED BY NAME, never skipped silently: each run lists and counts them. Any OTHER judged
+    row without the keys still reads inconsistent. Hold rows carrying F06's keys is the follow-up build,
+    CL-738 (F06-TRIAL-REGISTRY-BLANK-SLOTS); when it lands, this exclusion is removed.
+    """
+    from adaptive_apex.research.judgement_record import HOLD_PREFIX
+    hold = [j for j in judged if str(j.get("batch_id", "")).startswith(HOLD_PREFIX)]
+    rest = [j for j in judged if not str(j.get("batch_id", "")).startswith(HOLD_PREFIX)]
+
+    def keyed(j):
+        cid = j.get("cluster_id")
+        return (j.get("clustering_method") in ("ONC", "hierarchical", "NOMINAL")
+                and cid is not None and cid == batch_cluster.get(j.get("batch_id"))
+                and j.get("effective_trials", 0) >= max(tr.parse_cluster_id(cid)[3], 2))
+
+    return {"judged_rows": len(rest),
+            "judged_consistent": bool(rest) and all(keyed(j) for j in rest),
+            "judged_unkeyed": sorted(str(j.get("batch_id")) for j in rest if not keyed(j)),
+            "hold_rows_excluded": sorted(str(j.get("batch_id")) for j in hold)}
+
+
 def e_real_loop(seed: int, plant: bool = False) -> dict:
     src_a = (REPO / "scripts" / "loop_background.py").read_text(encoding="utf-8")
     if plant:
@@ -419,13 +445,7 @@ def e_real_loop(seed: int, plant: bool = False) -> dict:
         len(ids) == tr.parse_cluster_id(next(iter(ids)))[3] for ids in by_scope.values())
     batch_cluster = {r["trial_id"]: r["cluster_id"] for r in res
                      if r["trial_type"] == "held-out batch"}
-    judged = out.get("judged", [])
-    out["judged_rows"] = len(judged)
-    out["judged_consistent"] = bool(judged) and all(
-        j.get("clustering_method") in ("ONC", "hierarchical", "NOMINAL")
-        and j.get("cluster_id") == batch_cluster.get(j["batch_id"])
-        and j["effective_trials"] >= max(tr.parse_cluster_id(j["cluster_id"])[3], 2)
-        for j in judged)
+    out.update(judged_verdict(out.get("judged", []), batch_cluster))
     out.pop("pool", None)
     out.pop("judged", None)
     return out
@@ -494,7 +514,11 @@ def verdict(res: dict) -> tuple:
                    f"trials; clusters on {e['resolved_judge_trials'] - e['unclustered']}/"
                    f"{e['resolved_judge_trials']} resolved judge trials; scopes consistent "
                    f"{e['scopes_consistent']}; {e['judged_rows']} judged row(s) consistent "
-                   f"{e['judged_consistent']}",
+                   f"{e['judged_consistent']}"
+                   + (f" (not keyed: {e['judged_unkeyed']})" if e['judged_unkeyed'] else "")
+                   + (f"; {len(e['hold_rows_excluded'])} hold-route judged row(s) NOT checked for F06's "
+                      f"cluster keys, by ruling CL-612, until CL-738 gives them the keys: "
+                      f"{e['hold_rows_excluded']}" if e['hold_rows_excluded'] else ""),
                    e["label_targets"] > 0 and e["labelled"] == e["label_targets"]
                    and e["resolved_judge_trials"] > 0 and e["unclustered"] == 0
                    and e["scopes_consistent"] and e["judged_consistent"]))

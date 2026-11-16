@@ -86,3 +86,19 @@ that closes this part. `scripts/mc_f06_trial_slots.py`: 15 of 16 checks ok, with
 **Agreement:** the gate's own output, the register and the research agree that the RED was harness leakage. They
 disagree on the count (one leak named, four found). On mc_f06, the measurement disagrees with the row's premise
 that the shared harness was the whole cause: one real scope question remains.
+
+## CL-612 option (b), built (2026-11-16, after the ruling)
+
+RULED by Hussain, "yes", option (b) now and option (a) as the follow-up CL-738 (ledger note e0f96f52 under addendum
+1256). `judged_verdict` reads F06's `cluster_id` and `clustering_method` on the held-out creation search's judged
+rows only. Hold-route rows (batch ids starting `judgement_record.HOLD_PREFIX`) are excluded BY NAME, listed and
+counted in the gate's line. Any other judged row without the keys stays RED and is named
+(`tests/test_cl612_f06_hold_rows.py`: a plant row reads RED and named; the twin reads GREEN with the hold row listed;
+hold rows alone are not a pass).
+
+Measured after the build, seeds 7 and 11: "2 judged row(s) consistent True; 2 hold-route judged row(s) NOT checked
+for F06's cluster keys, by ruling CL-612, until CL-738 gives them the keys". **The same E check still reads RED on a
+second instance of the same scope question, which the ruling did not cover:** `regime_label`, F06's other slot, is
+blank on 18 of 70 registered trials, and all 18 are hold-route (16 `HOLD-SCREEN-`, 2 `HOLD-FLAT3-USD.CC-1d`,
+route hold-premium). They are not excluded here, because the ruling names the judged rows' cluster keys only (S10).
+The question goes to amos-assistant. CL-612 stays OPEN, and mc_f06 stays carried under it.
