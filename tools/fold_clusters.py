@@ -2090,6 +2090,15 @@ CLUSTERS = (
         tier=3,
         note="found in F149 role 5 research; no figure changes without a ruling (RUN_BUDGET_USD is a priori) DECLINED PROPOSALS at intake — F118-RELEASE-GATE-CLEARING: release gate clearing; shares ask.py only by file; F145-ALERT-TESTS-LIVE-PLANTS: tests triggering live plants; this is what a plant passes; F58-TRACKED-LIVE-STORES: git rewinding live stores; this is a gate criterion.",
     ),
+    Cluster(
+        key="F191-ONE-HAND-PER-SESSION",
+        mechanism="a session may hold only one open hand (CL-692 / R-CL667-1): every route that hands work (assignments.hand, the fault door's inherit and assign_to, the dispatcher) refuses a second open hand for a session with no submitted close, and the nightly names any session holding more than one",
+        rows=("730",),
+        founded_on=("730",),
+        files=("adaptive_apex/governance/assignments.py", "adaptive_apex/governance/fault_intake.py", "adaptive_apex/governance/dispatcher.py"),
+        tier=2,
+        note="Hussain 2026-11-16 'yes' to logging the fix after the extra hands were released into B-3; built by the next free session from B-3. DECLINED PROPOSALS at intake — F160-LIVE-DISPATCHER: its mechanism is the dispatcher choosing and handing the next approved cluster, which already checks the session is free; this defect is in the OTHER routes (assignments.hand directly, the door's inherit and assign_to) that skip that check, and joining would put a second open row on A10, F160's holder; F167-RESEARCH-CARRY: its mechanism is carrying a hand's research note across release and withdraw; this is a cap on how many hands a session may hold, not what a hand carries; F21-GOVERNANCE-TOOLING: its mechanism is the governance tools' readings of the record; this is a refusal in the hand route; F27-FAULT-INTAKE: its mechanism is the door's row shape, id issue and cluster proposal; this is the one-hand rule across every route that hands work, the door being one of three; F35-SITTING-RULING-ROUTE: its mechanism is how a ruling reaches the sitting; this concerns who holds work, not rulings; F91-SESSION-ACCOUNTABILITY: its mechanism is recording ownership and verifying hand-offs; this enforces a ruled cap on holdings, and joining would put a second open row on A2, the holder of F91's close, which is the very defect.",
+    ),
 )
 
 
