@@ -2758,6 +2758,10 @@ CL_DISPOSITION: dict = {
     # F11 (2026-11-16, A5, addendum 1234): CL-725 the decay monitor's refit route: a state refused for lack
     # of observations gains a dated superseding set once the record holds 200 (9d5b3577; vault e3ac48d)
     "725": FOLDED_DONE,
+    # F173 (2026-11-16, A4, addendum 1239): CL-693 the cut-over's pre-registered first read, at 42 after
+    # sessions: first-call prompt 38% smaller, cached tokens per call about a third lower, no behavioural
+    # measure moved detectably. Nothing built. R-CL693-1 PROVISIONAL (R-F171 section 11; vault 8613642)
+    "693": FOLDED_DONE,
 }
 
 

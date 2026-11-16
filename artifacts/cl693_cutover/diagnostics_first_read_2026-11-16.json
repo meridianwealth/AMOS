@@ -1,0 +1,68 @@
+{
+ "d2_build_method_never": {
+  "after": {
+   "never_invoked": 2,
+   "sessions": 44
+  },
+  "before_post_skill": {
+   "never_invoked": 1,
+   "sessions": 43
+  },
+  "before_pre_skill": {
+   "never_invoked": 21,
+   "sessions": 23
+  }
+ },
+ "not_preregistered": true,
+ "read_at": "2026-11-16T15:34:42Z",
+ "windows": {
+  "after": {
+   "d1_active_last_2h": 11,
+   "d1_active_last_6h": 18,
+   "d1_cache_read_per_model_call_median": 193720,
+   "d1_hours_median": 1.24,
+   "d1_hours_quartiles": [
+    0.6,
+    1.24,
+    7.8
+   ],
+   "d3_compactions_mean": 0,
+   "d3_segments_mean": 1,
+   "d3_sessions_with_a_compaction": 0,
+   "n": 44,
+   "tool_calls_median": 142.5
+  },
+  "before": {
+   "d1_active_last_2h": 1,
+   "d1_active_last_6h": 2,
+   "d1_cache_read_per_model_call_median": 295000,
+   "d1_hours_median": 10.85,
+   "d1_hours_quartiles": [
+    2.56,
+    10.85,
+    23.58
+   ],
+   "d3_compactions_mean": 0.06,
+   "d3_segments_mean": 1.06,
+   "d3_sessions_with_a_compaction": 3,
+   "n": 66,
+   "tool_calls_median": 180.5
+  },
+  "placebo_early": {
+   "d1_active_last_2h": 0,
+   "d1_active_last_6h": 0,
+   "d1_cache_read_per_model_call_median": 305761,
+   "d1_hours_median": 29.53,
+   "d1_hours_quartiles": [
+    5.11,
+    29.53,
+    75.61
+   ],
+   "d3_compactions_mean": 2.3,
+   "d3_segments_mean": 3.04,
+   "d3_sessions_with_a_compaction": 42,
+   "n": 46,
+   "tool_calls_median": 320.5
+  }
+ }
+}

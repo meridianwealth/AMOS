@@ -216,3 +216,138 @@ each, because the close queue's submit, which they read, first landed 2026-11-06
 before window's first day. No early window can hold them, so at the first read M1 and M9 will say
 `NO PLACEBO` and their materiality leg stays unscorable. The reader already says this rather than
 reading a silent negative. Nothing further is asked: those two measures carry their interval alone.
+
+## 11. The first read (dated 2026-11-16, appended; sections 1 to 10 unchanged)
+
+*Appended by session A4 (worktree wt-A4), which took F173 from the pool after A7 released it. The
+reader is `scripts/measure_cutover.py` exactly as A7 committed it (unchanged between b9ea1086 and
+6d096d6d). It was run once with `--on 2026-11-16` at 15:34Z, and the condition of section 5 held:
+**42 after-window builder sessions against 40**. Its whole output is
+`artifacts/cl693_cutover/first_read_2026-11-16.json`. Nothing in sections 1 to 10 was changed to
+read it.*
+
+**Who the sessions were.** Before: 66 builder sessions. Placebo: 46. After: 42. Every after session
+ran on Opus and began after the hook fix (14353a35), so the "other model" and "before the fix" cuts
+hold no after sessions, and the Opus and pooled tables are the same comparison less two
+before-window sessions on another model. Pooled figures are given below. The Opus-only table
+differs in one verdict, and that difference is named.
+
+### 11.1 The pre-registered verdicts (pooled, as section 3 reads them)
+
+Values are per builder session, before against after. The interval is the 95% bootstrap interval of
+the difference (seed 171, 2,000 resamples). "Placebo" is the same difference between the two old
+halves. "Detectable" is the smallest change this sample could have seen (section 9).
+
+| Measure | Before | After | Difference, 95% interval | Placebo | Verdict |
+|---|---|---|---|---|---|
+| M4 first-call prompt, tokens | 134,190 | 83,340 | -50,850 (-53,290 to -48,480) | +14,876 | **MOVED** |
+| M4 cache-creation tokens | 1,280,000 | 401,000 | -879,000 (-1,275,000 to -533,000) | -241,000 | **MOVED** |
+| M4 cache-read tokens | 79.3 M | 39.6 M | -39.7 M (-72.8 M to -10.6 M) | -53.7 M | no detectable change (Opus only: MOVED, -36.0 M against a placebo of -35.6 M) |
+| M4 output tokens | 166,000 | 106,000 | -60,000 (-102,000 to -21,000) | -192,000 | no detectable change |
+| M4 uncached input tokens | 470 | 336 | -134 (-277 to +3) | -1,307 | no detectable change |
+| M2 never ran the build-method skill | 33% | 5% | -29 pts (-42 to -15) | -67 pts | no detectable change |
+| M2 never ran `handoff_check.py` | 36% | 24% | -13 pts (-30 to +5) | +34 pts | no detectable change (detectable: 25 pts) |
+| M2 never ran `log_fault.py` | 30% | 38% | +8 pts (-11 to +26) | +13 pts | no detectable change (detectable: 27 pts) |
+| M2 never ran `record_ruling.py` | 83% | 88% | +5 pts (-8 to +18) | +9 pts | no detectable change (detectable: 19 pts) |
+| M3 shell-law REFUSE rows | 0.015 | 0.024 | +0.009 (-0.045 to +0.071) | +0.015 | no detectable change |
+| M3 shell-law REPORT rows | 0 | 0 | 0 | -0.02 | no detectable change |
+| M5 compactions | 0.06 | 0 | -0.06 (-0.14 to 0) | -2.24 | no detectable change |
+| M9 minutes, claim to close submit | 413 (n 53) | 207 (n 27) | -206 (-496 to +137) | none | NO PLACEBO, the interval includes zero |
+| M9 tool calls, claim to close submit | 130 | 109 | -22 (-45 to +4) | none | NO PLACEBO, the interval includes zero |
+| M1 close passed first time | 24.1 of 43 | 1 of 3 | — | — | counts only (under 20) |
+
+Fourteen comparisons are made. Two read MOVED pooled and three on Opus alone, all of them token
+measures. Section 3 says a single MOVED is "one of nine, not corrected". Two or three MOVED in one
+family, where the first-call prompt moves with an interval 25 times narrower than its distance from
+zero, is not a chance reading. Whether each one is attributable to the split is a different question,
+and section 11.2 answers it.
+
+**Described, not compared (M6 to M8).** After the split, 42 sessions ran `tools/where.py` 27 times and
+the `where` skill never. Before, 66 sessions ran it 29 times. The hook injected a pointer 73 times,
+109,774 characters in all (about 27,000 tokens at four characters a token, an estimate), roughly 650
+tokens per session. **M7: 12 of the 73 injections (16%) were followed, within 15 tool calls, by a use
+of an artefact the injected row names.** The other 84% were not acted on. The close queue's M8 shows
+no red close for an after session: only 3 of their closes had run at the read.
+
+### 11.2 Routing what the table shows (R4), POST-HOC and labelled so
+
+Three things in the table needed routing before it could be reported. **None of what follows was
+pre-registered, and none of it changes a verdict above.** The script is
+`artifacts/cl693_cutover/diagnostics_first_read_2026-11-16.py` and its output is beside it. It was
+run at writing time, when 44 after sessions qualified because builders were still arriving, and the
+figures in this section are its figures over those 44.
+
+- **D1. The after sessions are YOUNGER, so per-session totals are censored (step 5, the store).**
+  Median duration from first to last record is 1.24 hours after, against 10.85 hours before
+  (quartiles 0.60 to 7.80, against 2.56 to 23.58). Eleven after sessions were active within two
+  hours of the read, against one before. The read came three days into the after window and is
+  compared against a finished week. So M4's per-session totals, and M9, are read on sessions that
+  have not finished. **The cache-creation MOVED cannot be attributed to the split alone.** The measure
+  a session's age does not move is tokens per model call. Its median cache-read per call is **193,720
+  after against 295,000 before (-34%)**. That agrees with the first-call prompt (-38%), which is
+  measured on the first call and cannot be censored.
+- **D2. The M2 build-method change is the skill's arrival, not the split (step 3, provenance).** The
+  skill landed at 625a62d3, 2026-11-11T11:19:21Z, inside the before window. Before-window sessions
+  that started before it never ran it in 21 of 23 cases. Those that started after it never ran it in
+  1 of 43. After the split, 2 of 44 never ran it. The placebo's -67 points is the same arrival seen
+  from the other side: the skill did not exist in the placebo's early half. **For this measure the
+  placebo reads an introduction, not noise.** The pre-registered rule still says no detectable
+  change, and that is the right answer for the wrong reason. Recorded, not repaired (R3: nothing about
+  the check changes in the act of reading it).
+- **D3. Placebo sessions were a different SHAPE (step 5).** They average 3.04 segments and 2.3
+  compactions, 42 of 46 compacted at least once, and they last a median 29.5 hours. Before-window
+  sessions average 1.06 segments and 0.06 compactions. The early weeks ran long, multi-day sessions
+  through many clears; later weeks start a fresh one. For every per-session measure the placebo
+  therefore reads a change in how sessions were used, which inflates it. As section 9 predicted,
+  that makes MOVED harder to reach (the conservative direction). It is why cache-read reads no
+  detectable change pooled while it falls by half.
+
+### 11.3 What the first read says, in one paragraph
+
+**The split did what it was built to do on tokens.** A session's first call is 38% smaller (134,190
+to 83,340 tokens, below the 96,000 that section 7 estimated from file sizes), and every later call
+carries about a third fewer cached tokens (median 295,000 to 193,720 per call). That is a per-call
+saving of roughly 100,000 tokens, smaller than the "7x less" of the F164 ruling's grounds, which
+counted CLAUDE.md alone and not the rest of what loads. **On how sessions work, nothing large
+changed in either direction.** The three tool steps most often skipped (`handoff_check.py`,
+`log_fault.py`, `record_ruling.py`) are skipped about as often: each interval includes zero, and none
+moved by more than 13 points. The build-method skill's drop belongs to the skill's arrival (D2). No after session compacted. Shell-law
+refusals are as rare as before. A change smaller than about 19 to 27 points in a skip rate is
+invisible to this sample. **What this cannot say** is that the split CAUSED either finding: the
+confounds of section 4 all stand, and only section 6's same-build replay can say it.
+
+### 11.4 Self-resolved, PROVISIONAL (addendum 718: in force, awaiting presentation)
+
+- **R-CL693-1: CL-693 closes on this first read. No second read is scheduled.** A second look at the
+  same after window, for example on 2026-11-27, would be a second test of one question. The only
+  thing it would repair is D1's censoring, and that touches per-session totals whose per-call form
+  already agrees with the uncensored first-call measure. **Against:** M1 has 3 closes, because the
+  close queue had not run the after sessions' closes at the read, so whether sessions on the core
+  CLOSE better is unread. The behavioural measures can see large changes only. M7's 16% says the
+  pointer hook mostly injects rows that are not then used, and this read does not say whether those
+  rows were useless or merely already known. **What reopens it:** a fault whose route names a rule
+  now carried only in `CLAUDE_DETAIL.md` or `POINTERS.md` and not in the core, or Hussain
+  commissioning section 6.
+
+### 11.5 Break test of this read (drill step 14)
+
+- **Reused holdout:** the after window was read once. The diagnostics re-read it, labelled as such,
+  and no verdict was re-scored.
+- **Hindsight labels:** D1 to D3 were chosen after the table was seen, and they are kept apart from
+  it and called post-hoc wherever they appear.
+- **Small N per cell:** 42 after sessions. Section 5's power figures stand, and M1 gives counts only.
+- **Uncounted trials:** 14 pre-registered comparisons and 3 post-hoc diagnostics, all named here.
+- **Cost differences:** not applicable.
+- **A settled ruling it re-opens:** none. F164's split stands, and this read gives no ground to revert it.
+- **An existing module it duplicates:** none. The reader is A7's, unchanged, and the diagnostic
+  imports it rather than re-parsing anything.
+
+**Agreement:**
+
+- **Where the legs agree:** the pre-registration (A-grade method, Nosek et al. 2018), the uncensored
+  measure (first-call prompt) and the per-call diagnostic agree that the saving is real and is about
+  a third per call.
+- **Where they disagree:** the per-session totals overstate the saving, because after sessions are
+  younger (D1). For M2's build-method step, the placebo leg reads the skill's arrival rather than
+  noise (D2), so the rule's materiality test cannot score that measure. Both are named, and neither
+  was repaired in the same act.
