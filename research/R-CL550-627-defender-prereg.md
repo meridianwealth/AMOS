@@ -35,3 +35,19 @@ under the system temp folder.
   and that is reported as the result, never as support for any of them.
 - One run only. Running again to obtain a result is not allowed; a second run would be a new, separately
   pre-registered experiment.
+
+## Result (the one run, 2026-11-16, after the pre-registration at 700c7c9e)
+
+`research/measure_cl550_defender.py`, 3 min 46 s: IN 7,216 commands with 0 permission failures and 0 other failures;
+OUT 7,216 commands with 0 and 0. Fisher p = 1.0, busy share 0.167 at the start and 0.173 at the end. **Verdict by the
+pre-registered rule: NOT REPRODUCED.** Neither arm failed, so the experiment does not separate (a), (b) or (c), and
+it is no support for any of them. What it does show: at about 17% machine load, with no shared repository,
+neither folder produced the failure in 14,432 commands. CL-550's and CL-627's failures were seen under promotion and
+close load, which was far higher. No second run is made (pre-registered). The exclusion can be removed. The
+proposal that stands without a located cause is the station-3 note's engineering one: every gate driving git in its
+own scratch repository exits `HARNESS_ERROR_RC` on a git failure there, so a close reads HARNESS, not RED.
+
+*Dated note, the same day:* the run's `shutil.rmtree(..., ignore_errors=True)` left all 32 scratch repositories
+behind (git's read-only object files, 35 MB in the excluded folder). The folder was removed (by Hussain) before I
+removed them, and `%TEMP%` held none when checked. The script now removes them with a chmod-on-error handler, and
+writes its record through `gate_report.write_record`. Neither change touches the result.
