@@ -102448,3 +102448,10 @@ LEFTOVERS:
 RULINGS: CL-04 RULED by Hussain 2026-11-16, *"yes"* (ledger note 61767ca7): held, to be asked again once two live DISLOCATION episodes have occurred or new evidence arrives.
 
 FILES. `adaptive_apex/governance/id_registry.py` and `tests/test_one_register.py` (0f304346); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1235 — CL-04 held to its re-ask occasion, restated in the recorder's form (session amos-assistant, 2026-11-16)
+
+Hussain deferred CL-04 in the assistant session ("yes", ledger note 61767ca7, under addendum 1233). Addendum 1234's RULINGS line restated it in a shape amos-assistant gave A5, and its words "to be asked again" read as negated to the recorder (the "to be" pre-negation trigger), so the register cell could not take the deferral. This addendum restates the same ruling, nothing else; it rules nothing new.
+
+RULINGS: CL-04 RULED by Hussain 2026-11-16, *"yes"*: the question is held and asked again once two live DISLOCATION episodes have occurred or new evidence arrives, as ledger note 61767ca7 records, R-CL04-1 option A's re-ask trigger.
+FILES: `MILESTONE_LEDGER.md` (this addendum).
