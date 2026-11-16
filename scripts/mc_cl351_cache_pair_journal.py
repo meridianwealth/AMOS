@@ -43,6 +43,12 @@ INVARIANTS (fixed before the first run):
   J6 DOOR: the mixed pair raises CachePairMismatch; the twin returns data.
   J7 CENSUS: live 0 findings and 0 stale; the pre-fold commit at least 15.
 
+*Dated note, 2026-11-16 (F118 / CL-469, session A7; RULED by Hussain, "yes for 469", ledger note ab0249f8 under
+addendum 1258):* J5's 10x bar is unchanged and is READ SOLO: the release and promotion gates run this gate on its
+own, never beside other gates of their batch (`release_gates.SOLO_GATES`). Every run also records `j5_reading`:
+the ratio of shared to build publishes and the machine's busy share over the SHARED arm. That reading GATES
+NOTHING; addendum 1015 measured 13.18x solo and 7.57x under 64 burners. J1-J4, J6 and J7 hold in any condition.
+
 DETERMINISM: the journal arm has no randomness; CONTEND and SHARED are timed
 runs, recorded, never compared for identity. `--seed` reorders the journal
 points (a fresh seed must give the same verdicts in any order).
@@ -147,12 +153,36 @@ def arm_census():
             "prefold_examples": sorted({f"{s['file']}::{s['fn']}" for s in old["findings"]})[:12]}
 
 
+def j5_reading(shared: dict, build: dict, busy_share) -> dict:
+    """The loaded reading (CL-469 (3)): recorded on every run, deciding nothing."""
+    return {"ratio": round(shared["publishes"] / max(1, build["publishes"]), 2), "bar": 10,
+            "busy_share": busy_share, "gates": "nothing: J5 is read solo (CL-469, ledger ab0249f8)"}
+
+
+def _busy_share_start():
+    try:
+        import psutil
+        psutil.cpu_percent(interval=None)
+        return psutil
+    except Exception:                                   # noqa: BLE001 - a reading, never a stop
+        return None
+
+
+def _busy_share_end(ps):
+    try:
+        return round(ps.cpu_percent(interval=None) / 100.0, 3) if ps is not None else None
+    except Exception:                                   # noqa: BLE001
+        return None
+
+
 def run(seeds, secs=15.0):
     d = tempfile.mkdtemp(prefix="cl351-gate-")
     res = {"journal": {str(s): arm_journal(d, s) for s in seeds}}
     res["contend_build"] = K.arm_contend_journal(d, secs, "defer")
     res["contend_plant"] = K.arm_contend_journal(d, secs, "in_place")
+    _ps = _busy_share_start()
     res["shared"] = arm_shared(d, secs)
+    res["j5_reading"] = j5_reading(res["shared"], res["contend_build"], _busy_share_end(_ps))
     res["door"] = K.arm_door(tempfile.mkdtemp(prefix="cl351-door-"))
     res["census"] = arm_census()
     shutil.rmtree(d, ignore_errors=True)

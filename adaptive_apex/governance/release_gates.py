@@ -198,6 +198,14 @@ BUDGETED_PER_RUN = 2
 #: seconds between attempts to take a free slot (chosen a priori: the shortest
 #: budgeted gate ran about 14 minutes, so a 2 s poll adds nothing material)
 SLOT_POLL_S = 2.0
+#: F118 / CL-469 (RULED by Hussain, "yes for 469", ledger note ab0249f8 under addendum 1258): gates whose
+#: verdict is READ SOLO. `run_gates` runs each after every other gate of its batch has finished, one at a time,
+#: so nothing of the release's or the promotion's own batch runs beside it. Peers' sessions are outside this
+#: rule (the gate records the machine's busy share each run). Basis: addendum 1015, J5 at 13.18x solo and 7.57x
+#: under 64 burners against its 10x bar.
+SOLO_GATES = {
+    "scripts/mc_cl351_cache_pair_journal.py": "J5's 10x shared-publish bar is read solo (CL-469)",
+}
 GATE_BUDGETS_S = {
     "scripts/mc_adopt_under_cooldown.py": 8219,     # measured 2739.4 s, recorded 2026-10-28
     "scripts/mc_cl172_retire_option.py": 10996,     # measured 3665.2 s, recorded 2026-10-28
@@ -521,6 +529,10 @@ def run_gates(release_root: Path, selection: dict, *, python: str, on: str,
         tell(g, res)
         return g, res
 
+    # F118 / CL-469: a SOLO gate never runs beside another gate of this batch; it waits
+    # for the pools below to finish, then the solo gates run one at a time
+    solo = [t for t in todo if t[0] in SOLO_GATES]
+    todo = [t for t in todo if t[0] not in SOLO_GATES]
     budgeted = [t for t in todo if t[0] in GATE_BUDGETS_S]
     plain = [t for t in todo if t[0] not in GATE_BUDGETS_S]
     workers = max(1, workers)
@@ -538,6 +550,9 @@ def run_gates(release_root: Path, selection: dict, *, python: str, on: str,
         with ThreadPoolExecutor(max_workers=n) as ex:
             for g, res in ex.map(one, todo):
                 results[g] = res
+    for t_ in solo:
+        g, res = one(t_)
+        results[g] = {**res, "scheduled": "SOLO"}
     return dict(sorted(results.items()))
 
 
