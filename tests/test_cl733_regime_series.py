@@ -229,3 +229,22 @@ def test_the_campaign_row_carries_what_was_read(tmp_path):
                         loader=lambda i, fetched_on: got)
     assert out["campaign"]["series_read"]["BTC-USD"]["state"] == "READ_FAILED"
     assert out["campaign"]["awaiting_bars_now"] == []
+
+
+def test_the_creation_loop_sweeps_regime_proposals_at_sweep_end():
+    """CL-195: the sweep is scheduled. `loop_background.main` calls
+    `sweep_once` after the shadow-proposal seam, inside a guard, on the
+    regime loop's own universe."""
+    import ast
+    src = (REPO / "scripts" / "loop_background.py").read_text(encoding="utf-8")
+    main = next(n for n in ast.parse(src).body
+                if isinstance(n, ast.FunctionDef) and n.name == "main")
+    body = ast.get_source_segment(src, main)
+    i_shadow = body.index("ShadowProposalSeam(")
+    i_regime = body.index("_rpx.sweep_once(")
+    assert i_shadow < i_regime
+    guard = [n for n in ast.walk(main) if isinstance(n, ast.Try)
+             and "sweep_once" in ast.get_source_segment(src, n)
+             and "ShadowProposalSeam" not in ast.get_source_segment(src, n)]
+    assert guard and guard[0].handlers, "the sweep is guarded: a failure never stops the loop"
+    assert "scripts.regime_loop import PAIRS" in ast.get_source_segment(src, guard[0])

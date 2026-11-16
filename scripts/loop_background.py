@@ -3438,6 +3438,25 @@ def main() -> None:
             f"resolved now {_sc['resolved_now']}, totals {_sc['totals']}")
     except Exception as exc:
         log(f"shadow proposals sweep-end record failed: {type(exc).__name__}: {exc}")
+    # F32 / CL-195, CL-733: D7's REGIME-threshold class, the second Stage-1
+    # adaptation class, swept once per run day (`sweep_once` refuses a day the
+    # record already holds, so `--continuous` does not repeat it). Its series
+    # are the regime loop's own universe through the ruled data layer. Applies
+    # nothing (authority A1). Guarded: a failure is a log line, never a stopped sweep.
+    try:
+        from adaptive_apex.research import regime_proposals as _rpx
+        from scripts.regime_loop import PAIRS as _RL_PAIRS
+        _rp = _rpx.sweep_once(REPO / _rpx.RECORD_REL, run_on=run_on,
+                              instruments=sorted(set(_RL_PAIRS.values())))
+        if _rp["skipped"]:
+            log(f"regime proposals: {_rp['why']} ({_rp['run_on']})")
+        else:
+            _rc = _rp["campaign"]
+            log(f"regime proposals: raised now {_rc['raised_now']}, resolved now "
+                f"{_rc['resolved_now']}, awaiting bars {_rc.get('awaiting_bars_now')}, "
+                f"series missing {_rp['missing']}, totals {_rc['totals']}")
+    except Exception as exc:
+        log(f"regime proposals sweep-end record failed: {type(exc).__name__}: {exc}")
     # `F43 CR-TRUSTED-PREFIX` (fault `CL-142`): what R-TB-4 actually did this
     # sweep, folded. The line says what the rule could not REACH as a count
     # per state, never as a silence — a sweep in which the rule reached
