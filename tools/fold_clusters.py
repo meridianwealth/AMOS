@@ -2072,6 +2072,15 @@ CLUSTERS = (
         tier=3,
         note="found by A8 building F170 (CL-687), 2026-11-13; HELD for Hussain's ruling: the comparator is pre-registered DECLINED PROPOSALS at intake — F170-SHADOW-PROMOTION-NOT-APPLIED: F170 is whether the allocator APPLIES a promotion; this is which quantity the challenge compares to decide one, a pre-registered criterion only a ruling may change.",
     ),
+    Cluster(
+        key="F184-FORWARD-EXPECTATION-BASIS",
+        mechanism="which backtest figure (judge same-bar, paper-engine replay, walk-forward, full-history, or a combination) sets a pass's creation bar and T1's forward expectation and stop-out",
+        rows=("722",),
+        founded_on=("722",),
+        files=("adaptive_apex/testing/forward_judge.py", "scripts/loop_background.py", "adaptive_apex/research/pit_replay.py"),
+        tier=2,
+        note="R-L02-3 sent back by Hussain (ledger 4635c462) for extensive research and ONE proposed strategy, his mean-across-backtests hypothesis tested fairly; four-step method (note under 1221). Research by A7. DECLINED PROPOSALS at intake — F01-JUDGE-VALIDATION-SET: its mechanism is which data the creation judge validates on (CL-721 wires the replay there, record-only); this fault is downstream, which figure the FORWARD judge expects, and its fix is in forward_judge; F02-GATES-THAT-CANNOT-FAIL: its mechanism is a gate that cannot come out the other way; the forward stop-out can fail, it is fed an expectation from the wrong engine; F118-RELEASE-GATE-CLEARING: its mechanism is the release gate's clearing of failing gates before adoption; this is the expectation T1 judges a strategy against, not a release act.",
+    ),
 )
 
 
