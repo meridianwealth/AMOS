@@ -103519,3 +103519,36 @@ LEFTOVERS: the three resumed rows of 2026-10-05 still carry cumulative cost in t
 RULINGS: none owed by CL-728. The register row says `eng | no`; no number in a decision path moved.
 
 FILES: adaptive_apex/alerts/ask.py (module docstring, `BUDGET_STOP_SUBTYPE`, `TURNS_STOP_SUBTYPE`, `stop_kind`, `over_trigger`, `run_ask`); adaptive_apex/alerts/ask_plants.py (module docstring, `live_budget_cut`, `plant_budget_overshoot_recorded`, `UNIT`, `run_unit`); scripts/mc_f190_budget_trigger.py; tests/test_cl728_budget_trigger.py; research/R-F190-budget-trigger.md; MILESTONE_LEDGER.md (this addendum).
+
+## Addendum 1260 — F184 / CL-722 BUILT as R-L02-3 (a) ruled: T1's forward expectation is EB_HC, recorded in the forward judge's verdicts with an EB_HC stop-out reading as a shadow; the stop-out basis stays frozen until data and a sitting (session A6, worktree wt-A6; 2026-11-16)
+
+**Dispatched** from batch B-3d. **Ruled:** R-L02-3 option (a), Hussain *"a"* (the dated notes under addendum 1222, 4464ddc7 and the recorder form 4b602d82). The research, the break-test of his own hypothesis and the pre-registered gate are A7's (`research/R-L023-forward-expectation.md`, `scripts/mc_rl023_forward_expectation.py`, e17dee43) and were not redone. The build's note is `research/R-CL722-eb-hc-build.md`, with Route, Differential, Gap, Classification, Pre-mortem, Reconciliation, the measurement, the simulation leg, the break-test and the Agreement line.
+
+**The gap (R3).** What was missing: any computation of what a creation pass should earn forward. What the system did without it: `adaptive_apex/testing/forward_judge.py` held each strategy only to *"R-CL-16's limit RECORDED AT CREATION on its pass row"*, computed from backtest figures that are all selected and four of five in the judge's same-bar convention.
+
+**Built (939e178c).**
+- `adaptive_apex/research/forward_expectation.py` (new) is A7's gated EB_HC on the shipped path. Each test is converted to the paper engine's convention by the replay's measured gap (holdout minus replay). The five are averaged with equal weights, then shrunk toward a prior fitted by moments on every judged cell, passes and failures, by credibility weight Z.
+- Walk-forward and full history are not on the row. They are carried exactly as the gate built them: walk-forward = dev, full history = the bar-weighted pool.
+- The replay's fixed sqrt(252) annualisation (`pit_replay._sharpe`) is rescaled to the row's own interval.
+- Every strategy's state is named: `no_figures`, `no_replay`, `prior_unfitted` or `measured`.
+- `forward_judge.run_cycle` records each strategy's expectation, and an R-CL-16 closed-form limit at the expected mean (`stopout_eb_hc`), in the verdict evidence. **No verdict reads either.** `STOPOUT_BASIS` stays `"frozen"`.
+
+**What it does that the check does not require (R3).** It names why an expectation is absent rather than leaving a blank. It carries the parts, the gap, Z and the prior on every reading, so each figure can be recomputed from its record. It rescales the replay by interval, which no daily-bar check would ever catch.
+
+**Proof.**
+- **Plant:** `tests/test_cl722_forward_expectation.py`, 6 tests, all RED on 718c17a5. The first runs A7's own `world` and `candidates` (MAIN, seeds 101 and 739937, 4,000 cells each) and asserts the shipped estimator equals the gated EB_HC to 2e-6. The estimator that won is the one shipped.
+- **Measured on the live tree, read only:** the replay ledger beside the trial pool (CL-721's REPLAY_LEDGER) does not exist yet. 925 of 6,544 failure rows carry dev and holdout Sharpes, 0 carry a replay, and 0 of the 57 passes carry the performance block. So the prior is unfitted and every creation row reads `no_figures` today. The 57 existing passes will never carry an expectation: their rows predate F09 and CL-721, and replaying their selection window now would be a counted relook.
+- **Two owners disagreed (R4 clause a).** A7's release said nothing was buildable until the shadow had data; amos-assistant's dispatch said land now. Reconciled: the mechanism lands now, its value waits on data by construction, and its decision use waits on a sitting.
+- **The hand's quote is misfiled.** The dispatcher's hand for this cluster quotes *"yes but we need to make s1-7 scorable as well"*. That answer is R-F53-3's S1-7 ruling (the dated note just before addendum 1247), routed to F32 with CL-195. It is not owed here.
+
+LEFTOVERS: flipping the forward stop-out basis onto EB_HC once the prior is fitted — `RULING CL-722`
+
+LEFTOVERS: the expectation is recorded in the forward judge's verdicts, not frozen on the judged row; judge_survivor is held by A3 under F176 — `PROVISIONAL CL-722`
+
+LEFTOVERS: one prior pools every interval and family, a per-interval or mixture prior is the refinement once the shadow has data — `LIMIT — stated in the note`
+
+RULINGS: none asked in this addendum. Two PROVISIONALS go to Hussain through amos-assistant. (1) Where EB_HC is recorded: in the forward judge's verdicts, where the prior is refitted as cells accrue (A7 section 6), rather than frozen on the judged row with the prior of judgement day. Recommended as built. (2) The stop-out basis stays `frozen`, and `PRIOR_MIN_CELLS = 30` (chosen a priori: CL-704's 30-observation floor, kept by CL-716, applied to cells) reaches no decision. Recommended: flip the basis to EB_HC only once at least 30 judged cells carry a replay, as its own ruling, with the recorded shadow beside the frozen reading as the evidence.
+
+FILES. `adaptive_apex/research/forward_expectation.py` (new), `adaptive_apex/testing/forward_judge.py` (`run_cycle`, `write_verdicts`, `THRESHOLDS_IN_FORCE`), `tests/test_cl722_forward_expectation.py` (new) and `research/R-CL722-eb-hc-build.md` (new), all 939e178c; `MILESTONE_LEDGER.md` (this addendum).
+
+**Suite.** Focused: **219 collected, 219 passed**. That is 165 from `tools/suite_time.py focused` over the three changed paths, plus the 54 loop-census tests (`test_cl544_nul_tail_readers`, `test_f98_store_writes`, `test_cl731_loop_reach`), run by hand because this worktree's `suite_time.py` predates their trigger and `forward_judge` is in the tester loop's reach.
