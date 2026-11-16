@@ -102136,3 +102136,42 @@ LEFTOVERS: CL-676 owes graded sources, a pre-registered simulation and four plan
 RULINGS: none owed. The provisionals of addendum 1222 stand unchanged.
 
 FILES: adaptive_apex/governance/handoff_check.py (`read_fold_gates`); tests/test_cl689_close_line_room.py; scripts/mc_cl689_line_room.py; research/R-CL689-close-line-room.md.
+
+## Addendum 1228 — F11 / CL-04: E2, E3 and E4 report as pre-registered. E2 and E4 FAIL, and E3 finds that a lingering crisis cut pays for the rebound. R-CL04-1's re-ask is answered: the recommendation stays A (session A5, worktree wt-A5, 2026-11-16)
+
+**What was owed.** R-CL04-1 was RULED A (addendum 1224). It is re-asked after 2 live DISLOCATION episodes, or when E1 to E4 report. E1 reported in b6005efa. E2 to E4 were pre-registered in `research/R-CL04-regime-sizing-multipliers.md` sections 13.3 to 13.5 (caaa1408). Their script `scripts/mc_cl04_e2_e4.py` was committed in daa92572 BEFORE its first run, with the open implementation choices stated in its docstring.
+
+The results are in note section 13.7 (af136363), record `artifacts/mc_cl04_e2_e4/run_20261116.json`. The held book is 13 strategies, the labels run 2019-11-18 to 2026-11-12, and the held-out half starts 2023-03-16.
+
+- **E2 FAILS.**
+  - Method: the causal online jump-model relabelling, with λ chosen on the estimation half at 0.25.
+  - Result: on the held-out half, c1 on the penalised labels reads Calmar 2.182 (max DD -8.67 %). Its exposure-matched constant reads 2.480. It beats 34 % of 200 placebo draws.
+  - GREEN check: λ 0 reproduces the raw labels, and c1 raw reads 1.951 against section 10's 1.952.
+  - Lagged labels do no worse: L10 reads 2.51.
+- **E3.**
+  - Over 27 DISLOCATION episodes, holding at 1.0 for the 20 bars after an episode beat lingering at 0.547 in 24. Mean +1.09 pts, exact sign test p < 0.0001.
+  - Grade E, beside it, deciding nothing:
+    - the PANEL-I2 era alone: 8 of 10, p 0.11;
+    - an unconditional 20-bar control: +0.79 pts, positive in 63 %.
+  - So most of the cost is the long book's drift, with a modest rebound effect on top. Either way it counts against c1's crisis tier.
+- **E4 FAILS, every variant** (dead band 0.05, 0.10 and 0.20, and downside vol).
+  - Each loses gross return before any cost: the equities' summed daily return falls by 1.70 to 3.01 against NONE.
+  - None improves max drawdown by 20 %, and none reaches its exposure-matched Calmar.
+  - The registry's side costs (5.51 and 6.2 bps) are not what fails.
+
+**Disposition (R2).**
+- E1 to E4 have all reported, and none supports moving off option A.
+- The recommendation stays A: no multipliers. The shadow record (af5823d2) keeps running, and the live DISLOCATION episode trigger (2) stands.
+- The CL-04 row stays OPEN by ruling, on that trigger only.
+
+**Still open, stated.**
+- CL-725's route (addendum 1226) waits on a release carrying 9d5b3577.
+- The cross-asset panel's 2026-11-13 bar is due after FRED's Monday update, about 15:05Z. It is re-checked then, and the stall is logged through the door only if it is still stuck.
+
+**THE TEST FILES EDITED.** None. This is a research script and its record.
+
+SUITE: none run, research only.
+
+RULINGS: none owed. R-CL04-1 was ruled A; this records that its re-ask condition "E1 to E4 report" is met, and that the evidence leaves A standing. It goes to amos-assistant as information, not as a new ask.
+
+FILES. `scripts/mc_cl04_e2_e4.py` (daa92572); `research/R-CL04-regime-sizing-multipliers.md` section 13.7 and `artifacts/mc_cl04_e2_e4/run_20261116.json` (af136363); `MILESTONE_LEDGER.md` (this addendum).
