@@ -1929,6 +1929,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-723": "K10",
     # a harness guarding an input its judge no longer reads
     "CL-724": "K05",
+    # a recorder fitted once on a pinned window with no refit route: states
+    # under the fit floor stay at a base rate forever
+    "CL-725": "K00:design",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off
