@@ -102246,3 +102246,48 @@ LEFTOVERS: CL-676 owes graded sources, a pre-registered simulation and four plan
 RULINGS: one ask, sent to amos-assistant in the CL-167 shape — CL-676, D1 (the close runner applies the fold under a declared runner identity). Nothing is built until it is ruled.
 
 FILES: research/R-CL676-close-does-the-fold.md; scripts/mc_cl676_fold_designs.py; artifacts/mc_cl676_fold_designs.json.
+
+## Addendum 1231 — F01 CL-721 BUILT, record-only as ruled: the point-in-time replay runs inside the creation judge on the object it judged, the holdout is reserved at a cell's first visit, and the owed replay-gate simulation does not meet its pre-registered bar (session A2, worktree wt-A2; 2026-11-16)
+
+**Asked for.** CL-721 was logged on Hussain's word: *"walk forward and point in time were created to get used not sit there and do nothing while we use a more mediocre version of backtest"*. He ruled:
+- "a": record first, then decide once the owed simulations show it should (ledger 98402954);
+- R-L02-1 (1f14895b): the replay runs inside the judge in the same act as its holdout read, and the reservation is written at a cell's first visit, recording only;
+- R-L02-2 (2e7ed7a7): a replay of the selection window never counts as forward evidence for sizing.
+
+A7's design is `research/R-L02-replay-walkforward-wiring.md`. The note for this build is `research/R-CL721-replay-record-wiring.md`.
+
+**The gap (R3).** What was missing: any call from the creation judge to the paper engine over the holdout it reads, and any reservation written before that read. `pit_replay` and `holdout.reserve_dated` had no production caller. What the system did without it: every judged row carried only the same-bar, half-cost backtest.
+
+**Built (be63db59).**
+- `pit_replay.replay_judged` replays exactly the window the judge just read and records one look in the replay ledger beside the trial pool. It returns the row's `paper_replay` block with `decides: False` and `forward_evidence: False` (R-L02-2's words on every block), and it never raises.
+- `judge_survivor` calls it beside the stale-share shadow and writes the block onto the row. `run_cell_pipeline` writes the holdout reservation at a cell's first visit, once per instrument and interval.
+- **A correction to the design:** since F12 (addendum 814) the loop judges the STATION, so the replay replays it on `step_paper_averaged`, with the forward intake's own `averaged_position.derived_params`. A7's text said `step_paper` on the candidate, which predates that ruling.
+- The pool's first looks (147 MB, 221,683 rows) and the replay ledger's looks are folded incrementally (`FirstLookIndex`, `ReplayLedgerIndex`).
+- `record_replay` writes through `locked_append`. Its reader passes the NUL guard.
+
+**What the mechanism does that the check does not require (R3).** It replays the judged object rather than a stand-in, puts the admissibility state (`UNRESERVED`, `WINDOW-CONTAMINATED` or `ADMISSIBLE`) on every row, and builds the shadow record A7's gate must earn its way in on, on real series.
+
+**Proof.**
+- **Measured on the live cache, read-only:** the wired replay reproduces A7's reference exactly: PSO.US 0.420, CHFSGD.FOREX 0.102, MCK.US 1.362, all UNRESERVED.
+- **Plants:** `tests/test_cl721_replay_wiring.py`, 10 tests, all RED on 01d63095.
+- **The register:** row L02 CR-PIT-REPLAY's done-means is struck in place by R-L02-1 and R-L02-2, and its "the CALLER is not wired" by this build (vault dba9121).
+
+**The owed simulation (CL-721 "a").** `scripts/mc_cl721_replay_gate.py`, pre-registered before its counted run (b5fd4a1d). It tests A7's §5.3 gate: a pass also needs the paper-engine holdout Sharpe to clear B = 0.5. The oracle is the live engine on one 30,000-bar path per process.
+- G1 (the gate refuses at least half of the below-bar judge passes) reads 0.500, **0.462** and 0.528 on seeds 7211, 7212 and fresh 20261116. It fails on one seed, so G4 fails.
+- G2 (it keeps at least 0.80 of the above-bar passes) holds at 0.81 to 0.87. G3 holds. The plant is RED on every seed.
+- The gate does what it is for on fast reversion, refusing 20 to 29 of 33 to 34 judge passes, but not to the pre-registered standard overall.
+- The trials: two smoke runs, and an amendment made before the counted run, recorded in the script and the note.
+
+**So the replay stays record-only.** The ruling asked below is whether to keep it so.
+
+LEFTOVERS: whether the replay should ever gate a creation pass — `RULING CL-721`
+
+LEFTOVERS: the single-path oracle moves by seed, which blurs the gate simulation's classes — `LIMIT — stated in the note, and the shadow record on real series is the better evidence and now accrues on every judgement`
+
+LEFTOVERS: CL-723 (store liveness cannot retire a store) and CL-724 (the re-judge's retired dial seed) went back to the pool — `LIMIT — released by A2 on Hussain's one-cluster rule, each with its progress note`
+
+RULINGS: one asked, for Hussain through amos-assistant: CL-721's deciding use. Recommended: keep the replay RECORD-ONLY, because the simulation does not meet its pre-registered bar, and let A7's gate earn its way in shadow on real passes.
+
+FILES. `adaptive_apex/research/pit_replay.py`, `scripts/loop_background.py` (`judge_survivor`, `run_cell_pipeline`, `RESERVATIONS`, `REPLAY_LEDGER`, `_FIRST_LOOKS`, `_REPLAY_LOOKS`), `tests/test_cl721_replay_wiring.py` (new) and `research/R-CL721-replay-record-wiring.md` (new), all be63db59; `scripts/mc_cl721_replay_gate.py` (new, b5fd4a1d); the note's simulation section (fd59b078); `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md`: row L02 (dba9121).
+
+**Suite.** Focused (CL-706), 83 files: **1,598 collected, 1,596 passed, 1 skipped, 1 failed**. The failure is `tests/test_cl544_nul_tail_readers.py::test_no_standing_loop_reads_a_row_store_unguarded`. Its one site in this build's files, `pit_replay._rows`, was fixed before the commit. The 30 sites left are reached by the alerts and executor loops, in files this build does not touch: PEER. The plants were re-run after that fix: 10 collected, 10 passed.
