@@ -571,9 +571,56 @@ class Census:
     unmapped: List[str]                            # imported modules no distribution is known to provide
 
 
+#: Standard-library module -> the distribution it loads as DATA, never by an
+#: `import` the census could see (CL-734). `zoneinfo`: "If no system time zone
+#: data is available, the library will fall back to using the first-party
+#: tzdata package available on PyPI" (the zoneinfo module's own documentation,
+#: primary source); Windows ships no system database, so on this estate's
+#: platform tzdata IS the time-zone rules every session open, cutoff and DST
+#: boundary is computed from. A use of the module requires the distribution
+#: declared, and so locked. A new entry needs the module's own documentation
+#: cited beside it.
+IMPLIED_DISTS = {"zoneinfo": "tzdata"}
+
+
+def implied_uses(root, roots: Sequence[str] = CENSUS_ROOTS) -> Dict[str, Set[str]]:
+    """{stdlib module in IMPLIED_DISTS: files importing it} under the code
+    roots — the uses `imported_modules` skips as standard library."""
+    root = Path(root)
+    out: Dict[str, Set[str]] = {}
+    for r in roots:
+        for dp, dn, fn in os.walk(root / r):
+            dn[:] = [d for d in dn if d != "__pycache__"]
+            for f in fn:
+                if not f.endswith(".py"):
+                    continue
+                p = Path(dp) / f
+                try:
+                    tree = ast.parse(p.read_text(encoding="utf-8"))
+                except (SyntaxError, UnicodeDecodeError, OSError):
+                    continue
+                for n in ast.walk(tree):
+                    if isinstance(n, ast.Import):
+                        mods = [a.name for a in n.names]
+                    elif isinstance(n, ast.ImportFrom) and n.level == 0 and n.module:
+                        mods = [n.module]
+                    else:
+                        continue
+                    for m in mods:
+                        t = m.split(".")[0]
+                        if t in IMPLIED_DISTS:
+                            out.setdefault(t, set()).add(p.relative_to(root).as_posix())
+    return out
+
+
 def declaration_census(root, snap: dict, *, roots: Sequence[str] = CENSUS_ROOTS) -> Census:
     imp = imported_modules(root, roots)
     md_ = module_dists(snap)
+    # CL-734: a stdlib module that loads a distribution as data counts as
+    # importing that distribution
+    for mod, files in implied_uses(root, roots).items():
+        imp.setdefault(mod, set()).update(files)
+        md_[mod] = {IMPLIED_DISTS[mod]}
     decl = {d for names in declared(root).values() for d in names}
     undeclared: Dict[str, List[str]] = {}
     unmapped: List[str] = []

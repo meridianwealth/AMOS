@@ -51,3 +51,14 @@ scipy
 scikit-learn
 matplotlib
 openpyxl
+
+
+# ── Time-zone rules (F112 / CL-734; added 2026-11-16) ────────────────────────
+# tzdata is loaded as DATA by the standard library's zoneinfo, never imported:
+# Windows has no system time-zone database, so this distribution IS the rules
+# that session opens, cutoffs and DST boundaries are computed from (zoneinfo
+# in adaptive_apex/runtime/session_calendar.py, execution/order_session.py,
+# execution/spread_estimate.py and 17 other files). Undeclared, it sat outside
+# the lock: an update moved those instants and never refused an adopt. The
+# census sees it through environment.IMPLIED_DISTS.
+tzdata

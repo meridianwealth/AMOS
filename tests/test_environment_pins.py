@@ -281,3 +281,32 @@ def test_the_live_interpreter_is_read_by_itself_and_deterministically():
     assert a["distributions_digest"] == b["distributions_digest"]
     assert a["interpreter"]["version"] == ".".join(map(str, sys.version_info[:3]))
     assert "numpy" in a["distributions"]
+
+
+# ------------------------------------------------------------------ CL-734: a dependency loaded as DATA
+def _tree(tmp_path, reqs):
+    (tmp_path / "adaptive_apex").mkdir()
+    (tmp_path / "adaptive_apex" / "clock.py").write_text(
+        "from zoneinfo import ZoneInfo\nNY = ZoneInfo('America/New_York')\n", encoding="utf-8")
+    (tmp_path / "requirements.txt").write_text("\n".join(reqs) + "\n", encoding="utf-8")
+    return tmp_path
+
+
+def test_plant_cl734_a_stdlib_module_that_loads_an_undeclared_distribution_is_undeclared(tmp_path):
+    """CL-734 RED plant: `zoneinfo` reads the `tzdata` distribution as data
+    on a platform with no system time-zone database (Windows), so no
+    `import tzdata` exists for the census to see. A tree using zoneinfo with
+    tzdata undeclared must read UNDECLARED, naming the file."""
+    root = _tree(tmp_path, ["numpy"])
+    c = E.declaration_census(root, planted(), roots=("adaptive_apex",))
+    assert "zoneinfo" in c.undeclared, c
+    assert c.undeclared["zoneinfo"] == ["adaptive_apex/clock.py"]
+
+
+def test_twin_cl734_the_same_tree_with_tzdata_declared_reads_clean(tmp_path):
+    """CL-734 GREEN twin: the same tree, tzdata declared, nothing undeclared,
+    and tzdata counts as used (never reported as declared-and-unused)."""
+    root = _tree(tmp_path, ["numpy", "tzdata"])
+    c = E.declaration_census(root, planted(), roots=("adaptive_apex",))
+    assert c.undeclared == {}, c
+    assert "tzdata" not in c.unused

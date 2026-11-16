@@ -6,7 +6,7 @@
 # no archive hash (adaptive_apex/governance/environment.py states the gap).
 # interpreter: cpython 3.14.3
 # interpreter-digest: 37f33a7cd7ed206246307f52f68a3a8392e3a85285d93cd3743b75269602e4ab
-# roots: hmmlearn, matplotlib, numpy, openpyxl, psutil, pytest, pytest-xdist, pyyaml, requests, scikit-learn, scipy, statsmodels
+# roots: hmmlearn, matplotlib, numpy, openpyxl, psutil, pytest, pytest-xdist, pyyaml, requests, scikit-learn, scipy, statsmodels, tzdata
 # declared, NOT installed: hmmlearn, statsmodels
 # required by an installed root, NOT installed: none
 certifi==2026.2.25
@@ -39,4 +39,5 @@ scikit-learn==1.8.0
 scipy==1.17.1
 six==1.17.0
 threadpoolctl==3.6.0
+tzdata==2025.3
 urllib3==2.6.3
