@@ -1242,8 +1242,10 @@ from adaptive_apex.governance.id_registry import CL_DISPOSITION   # noqa: E402
 #: ~~UNFOLDED_CL_VAULT = "a328cafe3f3b1981b7a42f5e40d909d5f30044dc"~~   # its pin, struck 2026-11-16 by the F76 / CL-246 fold below
 #: ~~UNFOLDED_CL_BASELINE = 62   # 2026-11-16 by the F76 / CL-246 fold (A4, ledger addendum 1244; left since the pin a328caf: CL-246; arrived: CL-732) MEASURED with tools/ratchet_pin.py at vault 8a35287~~   # struck 2026-11-16 by the F98 / CL-732 fold below
 #: ~~UNFOLDED_CL_VAULT = "8a35287e5aa3456e3660015f6a53f1bca45761c5"~~   # its pin, struck 2026-11-16 by the F98 / CL-732 fold below
-UNFOLDED_CL_BASELINE = 61   # 2026-11-16 by the F98 / CL-732 fold (A2, ledger addendum 1246; left since the pin 8a35287: CL-732; arrived: none) MEASURED with tools/ratchet_pin.py at vault d3a3a2e
-UNFOLDED_CL_VAULT = "d3a3a2eb6508a5c3bb1a7ffcb54a30fdc2e1093a"
+#: ~~UNFOLDED_CL_BASELINE = 61   # 2026-11-16 by the F98 / CL-732 fold (A2, ledger addendum 1246; left since the pin 8a35287: CL-732; arrived: none) MEASURED with tools/ratchet_pin.py at vault d3a3a2e~~   # struck 2026-11-16 by the F49 / CL-582 fold below
+#: ~~UNFOLDED_CL_VAULT = "d3a3a2eb6508a5c3bb1a7ffcb54a30fdc2e1093a"~~   # its pin, struck 2026-11-16 by the F49 / CL-582 fold below
+UNFOLDED_CL_BASELINE = 61   # 2026-11-16 by the F49 / CL-582 fold (A6, ledger addendum 1245; left since the pin d3a3a2e: CL-582; arrived: CL-733) MEASURED with tools/ratchet_pin.py at vault 79ce2eb
+UNFOLDED_CL_VAULT = "79ce2ebdd1b230f53ec9529f99d1ffa150404986"
 #: CL-266 (session prod-f77, addendum 730). MEASURED, not reasoned: the vault at
 #: 0e0adcf plus CL-266's Status cell, HEAD 724987f's dispositions plus "266",
 #: `build_index()` twice, identical: 266 active / 51 without at HEAD, 266 / 50 with mine.
@@ -1800,6 +1802,7 @@ FOLDED_CL_IDS = frozenset({
     "721",    # FOLDED_DONE - the point-in-time replay recorded inside the judge, record-only by ruling (F01, addendum 1231, be63db59)
     "724",    # FOLDED_DONE - the re-judge's class-dial seed and its refusal retired (F38, addendum 1237, f9f3313c)
     "732",    # FOLDED_DONE - three standing-loop row readers read through jsonl_rows.lines (F98, addendum 1246, d702ec8c)
+    "582",    # FOLDED_DONE - the F49 gate's I1 graded per seed, pooled over its eight worlds (F49, addendum 1245, 496c862f)
     "723",    # FOLDED_DONE - HC.store_liveness reads a record of stores retired on purpose (F34, addendum 1238, 6f7d0575)
     "277",    # FOLDED_DONE - an IBKR fill's commission read in the price's unit, or withheld with its reason (F79)
     "713",    # FOLDED_DONE - venue telemetry's fee in bps computed in one unit, or None (F79)
