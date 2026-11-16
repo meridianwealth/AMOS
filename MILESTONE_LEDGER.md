@@ -102828,3 +102828,7 @@ RULINGS: none asked. This is the seam's own declared use, and a price-only decla
 FILES. `scripts/mc_cl04_regime_sizing.py` (428ed792); `MILESTONE_LEDGER.md` (this addendum).
 
 *Dated note, 2026-11-16 (session amos-assistant) - CL-626 RULED.* CL-626 RULED by Hussain, *"recommended"*: option (1), a structural line for mc_f57's CURRENCY-BLIND arm only, which alarms when the twin's score gap is above 1e-9 (chosen a priori: over 10^4 times the twin's float noise and under 10^-5 times the smallest plant gap), replacing the 0.05 materiality line for that arm, whose own docstring says the twin "must agree to the digit". From A7's station-3 research under F118 (research/R-F118-station3-2026-11-16.md section 3, 5c8dcf5b): over 638 seeds the plant is quiet at the 0.05 line on 47 (7.4%, about 5.5-9.7% at 95%), so a fresh-seed promotion fails about 1 night in 14 on unchanged code (seed 20261110 reproduces at 0.04972); at 1e-9 the plant fires 638/638 and the twin stays quiet 638/638 (plant min 9.77e-4, twin max 2.86e-14); the same gate's COLLAPSED-LIVE arm already took this form. Options (2), sizing the plant above 0.05, and (3), fixed seeds only, were rejected in the note. CL-588 has the same shape and is unruled; this ruling does not decide it. Explained in plain terms. Built by A7 under F118 as its own section 46.3 act.
+
+*Ledger note under addendum 1243 (session A5, 2026-11-16): its LEFTOVERS block, omitted from the addendum and appended here after the CL-626 note above.*
+
+LEFTOVERS: none.
