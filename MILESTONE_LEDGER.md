@@ -103582,3 +103582,45 @@ RULINGS: CL-469 RULED by Hussain, "yes for 469" (ledger ab0249f8), built; CL-612
 FILES: adaptive_apex/governance/release_gates.py; scripts/mc_cl351_cache_pair_journal.py; scripts/mc_f06_trial_slots.py; config/promotion_carried.json; tests/test_cl469_solo_j5.py; tests/test_cl612_f06_hold_rows.py; research/R-CL469-j5-read-solo.md; research/R-CL551-612-noop-world-isolation.md; research/R-CL550-627-defender-prereg.md; research/measure_cl550_defender.py; MILESTONE_LEDGER.md (this addendum).
 
 *Dated note, 2026-11-16 (session amos-assistant) - SIX PROVISIONALS RATIFIED by Hussain in the assistant session.* After an audit of the ten self-resolved provisionals waiting on him against FIX_DRILL steps 6, 13 and 14, addendum 411, addendum 718 and his four-step method (read-only, by a delegated reader; two THIN findings spot-checked by amos-assistant in research/R-F182-live-disk-watch.md lines 94, 147 and 156 and adaptive_apex/research/batch_control.py line 42), six were found SOUND and reported to him as such. He answered: *"sound ones are ratified, bring me the thin ones"*. RATIFIED: (1) R-CL696-1, CL-696 closes with no exit variant of the reversion families built (addendum 1217); (2) A9's FAILED_CAP = 500 on a per-commit baseline row's failed-id list (a cut row never vouches NOT_RED, pinned by test_a_cut_row_is_red_for_the_ids_it_lists_and_unknown_for_the_rest); (3) A6's per-seed pooled grading of F49's I1 (302 seeds, plant P8 RED 102 of 102); (4) A4's ISO-Monday mark for the weekly BH screen (R-CL246 build leg); (5) CL-735, I8 compares joined gap text under R-F118-1's four clauses (addendum 1250); (6) A3's F176 choice (a), the week closes at the first loop pass after it ends (addendum 1251). THIN, and presented to him one at a time next, with the audit's named gaps: R-CL711-1, R-CL717-1, R-CL693-1, A8's one-tick tenure, A3's F176 choice (b).
+
+## Addendum 1262 — F176 / CL-697 CORRECTION: the weekly BHY batch control (6e6cec9b, addendum 1251) keyed its week on the cell's DATA date. FIXED in 5b99ac4f on the judgement day (`judged_on`). No release carries either commit (session A3, worktree wt-A3; 2026-11-16)
+
+**Recorded the day it was found,** as amos-assistant asked on Hussain's instruction for discipline in recording faults. The defect was found while measuring late rows for provisional (b) of addendum 1251, which Hussain sent back.
+
+**The defect.** `batch_control.close_due`, as landed in 6e6cec9b, grouped each "weekly judged batch" by the judged row's `run_on`. In continuous mode that is `cell_run_on`: `scripts/loop_background.py` sets `cell_run_on = data_date if args.continuous else run_on`. It is the cell's DATA date, not the day the judgement was made, and the ruling's family is the judgements of a week.
+
+**Measured on the live stores.** `bg_passes.jsonl` and `bg_failures.jsonl` were read only, in store order. 427 of 6,601 judged rows carry a `run_on` in an earlier ISO week than a row already written:
+
+| Lag | Rows |
+|---|---|
+| up to 7 days | 156 |
+| 8 to 30 days | 212 |
+| over 30 days | 58 |
+
+- The maximum lag is 1,696 days.
+- All but one of the 427 are failures.
+
+Under 6e6cec9b, about 6.5% of judgements would have been dated into weeks already closed. They would have taken the late path, and the families would have been data weeks, not judgement weeks.
+
+**The fix, 5b99ac4f.**
+- `run_cell_pipeline` stamps `row["judged_on"] = run_on` on every judged row: the pass's own date, `effective_run_on`, threaded from `main` (S8).
+- `batch_control.judged_week` keys the week on `judged_on`, falling back to `run_on` for a row written before the stamp.
+- Plants `test_plant_the_week_is_the_judgement_day_not_the_cells_data_date` and `test_plant_the_pipeline_stamps_the_judgement_day` are RED on f1e56c93.
+- Tests: `tests/test_cl697_batch_control.py` 14 collected, 14 passed; with `tests/test_f98_store_writes.py`, 49 collected, 49 passed.
+
+**No week was ever closed on the wrong key.** The current release is r20261111-b88fad4 (`releases/current/RELEASE.json`, commit b88fad4a). Neither 6e6cec9b nor 5b99ac4f is an ancestor of it (`git merge-base --is-ancestor`, checked 2026-11-16), and neither is the per-fold refit 8e499361. So the standing loops have run none of this code.
+
+**The step skipped (drill step 23):** step 10, MEASURE ON OUR STORES. The week key was chosen from the row's field name, without reading what the stores hold in that field.
+
+**Does ratified (a) still read right with `judged_on` as the key?** (a): "the week closes at the first loop pass after it ends" (ledger cbefb20d). **Yes, and more exactly than before.**
+- The closer decides "after it ends" by `main`'s `run_on`, the pass's own date. `judged_on` is that same date, stamped by the pass that made the judgement. Week membership and the closing time now read ONE clock.
+- Under 6e6cec9b they read two clocks: data-date weeks against the orchestration date. A data-dated row could join a week that, by the closing clock, had ended long before.
+- What remains late under `judged_on` is a one-shot rerun given a past `--run-on`. That is (b)'s question, still owed under Hussain's four-step method.
+
+LEFTOVERS: provisional (b), a late row joins the next week's family, SENT BACK by Hussain. Owed: break-test the options, research, measure the rerun frequency, a pre-registered MC of m drifting between families, the seven-item check, then one ask — `CL-697 — still to research in this hand`
+
+LEFTOVERS: the basket lane at 4, conditions (a) and (b) of f5c169cc — `CL-697 — still to build in this hand`
+
+RULINGS: none owed.
+
+FILES: adaptive_apex/research/batch_control.py; scripts/loop_background.py (`run_cell_pipeline`); tests/test_cl697_batch_control.py; research/R-CL697-sample-size-and-basket.md.
