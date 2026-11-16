@@ -1967,6 +1967,10 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-734": "K05",
     # two deflation bookkeepings for judged rows, hold route without F06 keys
     "CL-738": "K05",
+    # regime_loop seeds from the retired artifacts price files (addendum 132)
+    "CL-739": "K04",
+    # S1-7 Rule A ruled 2026-11-16, reader not built
+    "CL-740": "K09",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

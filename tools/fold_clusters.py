@@ -752,7 +752,7 @@ CLUSTERS = (
                   "the daemon manager, so the estate's current-regime answer "
                   "is a month old and the decay monitor's recorder (CL-04) "
                   "records nothing",
-        rows=("123", "195", "733"),
+        rows=("123", "195", "733", "739"),
         founded_on=("123",),
         files=("scripts/regime_loop.py", "scripts/cross_asset_loop.py"),
         tier=3,
@@ -945,7 +945,7 @@ CLUSTERS = (
     Cluster(
         key="F53-MILESTONE-UNSCORED",
         mechanism="`data/health/goal_contract.json` + `health/checkers/double_loop.py` — the milestone's done-measures are validated as a template and never scored",
-        rows=("154",),
+        rows=("154", "740"),
         founded_on=("154",),
         files=("adaptive_apex/health/checkers/double_loop.py", "data/health/goal_contract.json"),
         tier=2,
