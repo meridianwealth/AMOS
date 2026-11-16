@@ -1,0 +1,73 @@
+{
+ "R24": {
+  "green": [
+   "D1 and D2b as designed: every violation count 0 and builder fold waits 0, every world; exit 0"
+  ],
+  "red": [
+   "--plant-ungated: D1 applies on any finish -> NOT CLOSED writes > 0",
+   "--plant-replay: D1 not idempotent -> double writes > 0 after DIED re-runs",
+   "--plant-nolock: D1 without the lock -> lost updates > 0 when finishes coincide",
+   "--plant-assumed: D1 pin never re-measured -> ratchet slack > 0"
+  ],
+  "same_path": "every design and plant reads the identical event stream of each world",
+  "seeds": {
+   "fixed": [
+    7,
+    11
+   ],
+   "fresh": "the run day's ordinal (2026-11-16 -> 739936)"
+  }
+ },
+ "d0_not_closed_writes_per_day": 1.06,
+ "d0_waits_per_day": 3.33,
+ "d2a_slack_rows_mean": 17.18,
+ "inputs": {
+  "COMPACT_EVERY_MIN": 1440,
+  "DAYS": 7,
+  "FOLDS_PER_DAY": 14,
+  "HOLD_MIN": [
+   10,
+   40
+  ],
+  "P_OUTCOME": {
+   "CLOSED": 0.47674418604651164,
+   "DIED": 0.10465116279069768,
+   "NOT_CLOSED": 0.4186046511627907
+  },
+  "TOGETHER_MIN": 2
+ },
+ "k1_ok": true,
+ "plant": null,
+ "seed": 7,
+ "totals": {
+  "D0": {
+   "builder_waits": 4662,
+   "double_writes": 0,
+   "lost_updates": 0,
+   "not_closed_writes": 1483,
+   "ratchet_slack_row_days": 0.0
+  },
+  "D1": {
+   "builder_waits": 0,
+   "double_writes": 0,
+   "lost_updates": 0,
+   "not_closed_writes": 0,
+   "ratchet_slack_row_days": 0.0
+  },
+  "D2a": {
+   "builder_waits": 0,
+   "double_writes": 0,
+   "lost_updates": 0,
+   "not_closed_writes": 0,
+   "ratchet_slack_row_days": 24047.56900000002
+  },
+  "D2b": {
+   "builder_waits": 0,
+   "double_writes": 0,
+   "lost_updates": 0,
+   "not_closed_writes": 0,
+   "ratchet_slack_row_days": 0.0
+  }
+ },
+ "worlds": 200
+}

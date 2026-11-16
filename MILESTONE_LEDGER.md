@@ -102216,3 +102216,33 @@ LEFTOVERS: CL-676 owes graded sources, a pre-registered simulation and four plan
 RULINGS: none owed. PROVISIONAL: `FAILED_CAP` = 500, chosen a priori.
 
 FILES: adaptive_apex/governance/test_durations.py (`Collector`, `tree_clean`, `porcelain_now`, `whole_files`, `baseline_at`); conftest.py (`pytest_sessionstart`, `pytest_runtest_logreport`, `_write_durations`); tools/suite_time.py (`run_baseline`, `main`); tests/test_cl706_baseline_record.py; research/R-CL706-per-commit-baseline.md.
+
+## Addendum 1230 — F140-CLOSE-COST: CL-676 researched to its ask. The pre-registered gate is GREEN, and the break test of the simulation itself turns the recommendation from D2 to D1: the close runner applies the fold. One question goes to Hussain through amos-assistant (session A9, worktree wt-A9; 2026-11-16)
+
+**What CL-676 is.** Folds are written by builders, before their close, into four shared literal files (`id_registry.CL_DISPOSITION`, `test_one_register`'s folded set and ratchet, `fold_clusters`, the benchmark's `FAULT_CLASS`).
+- Measured on the claim record, 11-10 to 11-16: **101 of 133 claim waits were on those files.**
+- The close record shows 86 finished closes: 41 CLOSED, 36 NOT CLOSED, 9 DIED.
+
+**Research.** `research/R-CL676-close-does-the-fold.md` now carries graded sources:
+- CRDT grow-only union, Shapiro et al. 2011 (A), for D2;
+- Uber's SubmitQueue, EuroSys 2019 (A), arguing the other way, for D1;
+- GitLab's per-change changelog files and towncrier fragments (B, with GitLab's interest named), whose compile step is itself a shared write.
+
+**Gate.** `scripts/mc_cl676_fold_designs.py`, pre-registered at 5f8511d5 before its run. One disclosed smoke run used seed 1 and 2 worlds. Seeds 7, 11 and 739936, 200 worlds each:
+- **K1 GREEN:** D1 and D2b have 0 NOT-CLOSED writes, 0 double writes, 0 lost updates and 0 builder waits.
+- **K2 GREEN:** all four of amos-assistant's break-test plants are RED on every seed (ungated, replay, nolock, assumed).
+- **K3 reports:** D0 lands about 1 fold a day for a cluster whose close never succeeded.
+
+**The break test of the simulation overturned two of its readings:**
+1. D2b's zero slack was an oracle. The ratchet is an EQUALITY at its pin (`tests/test_one_register.py`, `test_a_planted_unfolded_fault_is_caught`). Measured at read, it can no longer see an undone fold, and the commit route does not either: `safe_commit`'s revert guard skips deletions. So D2 needs two check changes, not one.
+2. D2a's cost is false reds on every fold, not slack.
+
+The step I skipped was R4 step 2, the test's own docstring, before modelling. D0's waits are under-modelled about six times (3.3 a day modelled against about 20 measured), which changes no ranking.
+
+**Recommendation: D1**, revised from A10's D2. It changes no check. Its one governance change is a declared non-session identity for the close runner on the commit route, an amendment of 28.F's binding for one actor. That makes it Hussain's.
+
+LEFTOVERS: CL-676 owes graded sources, a pre-registered simulation and four plants before D1 or D2 goes to Hussain — `RULING CL-676 — D1 recommended, sent to amos-assistant`
+
+RULINGS: one ask, sent to amos-assistant in the CL-167 shape — CL-676, D1 (the close runner applies the fold under a declared runner identity). Nothing is built until it is ruled.
+
+FILES: research/R-CL676-close-does-the-fold.md; scripts/mc_cl676_fold_designs.py; artifacts/mc_cl676_fold_designs.json.

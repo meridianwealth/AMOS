@@ -99,3 +99,52 @@ Committed BEFORE its gate run.
 - The inputs are measured on the live record: close outcomes (41/36/9 of 86) and about 14 submissions a day. Claim waits on the fold files, 11-10 to 11-16, were 101 of 133.
 - The criteria K1 to K3 and the four plants are in its docstring.
 - One smoke run, seed 1 and 2 worlds, written to the scratchpad, was made before this commit, only to prove the script runs. No gate seed was run.
+
+## Results of the pre-registered run (session A9, 2026-11-16; record `artifacts/mc_cl676_fold_designs.json`, seed 7)
+
+Seeds 7, 11 and the fresh 739936, 200 worlds of 7 days each:
+- **K1 holds on every seed.** D1 and D2b, as modelled: 0 NOT-CLOSED writes, 0 double writes, 0 lost updates, 0 builder waits on the fold files. Exit 0.
+- **K2 holds.** All four plants are RED on every seed: ungated, replay, nolock, assumed.
+- **K3, reported:**
+
+| Seed | D0 modelled builder waits a day | D0 folds landed for clusters whose close never succeeded within the week, a day | D2a mean ratchet slack, rows |
+|---|---|---|---|
+| 7 | 3.33 | 1.06 | 17.2 |
+| 11 | 3.29 | 1.07 | 17.2 |
+| 739936 | 3.42 | 1.02 | 17.3 |
+
+## Break test of this simulation itself (the assumptions the test made)
+
+**1. D2b's zero slack is an ORACLE.** The sim sets the pin equal to the truth for D2b. Read on this tree, the ratchet is two tests:
+- `test_the_unfolded_fault_set_may_only_shrink` (count at the pin <= `UNFOLDED_CL_BASELINE`);
+- `test_a_planted_unfolded_fault_is_caught`, which asserts `len(undeclared) == UNFOLDED_CL_BASELINE + 1`. That is EQUALITY: the literal is held tight at the pin.
+
+"Measured at read" makes both tautological. What they protect, *"a fault was logged or a fold was undone"* (the test's own message), is then lost for an undone fold. The commit route does NOT cover it: `safe_commit`'s revert guard reads only lines added since the session's base, and a deletion skips `commit_guard.revert_evidence` (`adaptive_apex/governance/safe_commit.py`, the `"delete"` source). **So D2b is honest only with a new check: no fold file is ever deleted, read by the close from git, `diff --diff-filter=D base..head` over the fold folder.** That is a second check change, and it is not modelled here.
+
+**2. D2a's cost is FALSE REDS, not slack.** K3's "slack" reading assumed only the may-only-shrink half. Under the equality half, every fold file that lands reds the planted-fault test until someone moves the literal. That brings back exactly the shared write and the wait D2 exists to remove, as A10's note foresaw. The K3 slack figure is struck as a reading of D2a's cost. It stands only as the room a may-only-shrink check alone would leave. **This is a correction of my own reading. The step skipped was R4 step 2, the failing thing's own docstring, read before modelling.**
+
+**3. D0's waits are under-modelled.** The model gives about 3.3 waits a day. The record gives about 20 a day (101 waits on fold files over the five active days, 11-10 to 11-16). Claims are held for whole builds, not only for the fold act, so HOLD_MIN (chosen a priori) is far too short. This understates D0's cost and changes no ranking: D1 and D2 both remove the waits entirely.
+
+**4. Not affected:** the four plants and K1 for D1. D1 keeps the literals and both ratchet tests exactly as they are. The runner measures the pin with the tool that exists (`tools/ratchet_pin.py`) inside its serial apply.
+
+## Reconciliation and the decision (revised)
+
+- **Code:** the ratchet is an equality at a pin, so every fold moves it.
+- **Vault and ledger:** the 28.F refusals bind every commit to a session.
+- **Research:**
+  - CRDT union (A) favours D2;
+  - Uber's serial queue (A) favours D1;
+  - per-file fragments (B) work, but their compile step (B) is a shared write again.
+
+**Agreement:** both D1 and D2 remove the builders' waits and the NOT-CLOSED folds. **Disagreement, now decided by the break test:** D2 needs two CHECK changes, the ratchet measured at read and a new no-deleted-fold check at the close, plus about eight text, AST or history readers moved and two gate records rerun. D1 changes no check. It needs one governance change: a declared non-session identity for the close runner on the commit route (28.F).
+
+**Recommendation, revised from A10's: D1.** D2 stays the alternative, with its two check changes named.
+
+Ask drafted for amos-assistant, one question: *the close runner, under its lock, applies a CLOSED cluster's committed disposition to the fold files, re-measures the ratchet pin, and commits under a declared runner identity on the commit route, the one change to 28.F's refusals; yes or no?*
+
+Break test of the proposal (the seven items):
+- **Reused holdout, hindsight labels, uncounted trials:** none. This is one pre-registered trial, and the correction above is a reading, not a re-run.
+- **Small N:** the close-outcome mix rests on 86 finished closes.
+- **Cost:** the runner's apply adds seconds per CLOSED close.
+- **A settled ruling it re-opens:** 28.F's session binding is AMENDED for one named actor. That is why it is Hussain's.
+- **A module it duplicates:** none. It reuses `ratchet_pin` and `fold_clusters`.
