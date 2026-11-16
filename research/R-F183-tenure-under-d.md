@@ -128,3 +128,87 @@ patch below the mean true v), promotions, and churn.
 - (iii) **Sensitivity, reported and not deciding:** the qualifying set at MATERIAL 0.01, 0.02,
   0.03 and 0.05.
 - **Seeds:** 7, 11 and 739936 (2026-11-16's ordinal).
+
+## 7. Results: one_tick stands, and the tenure is the small lever
+
+The run: 2026-11-16, after the pre-registration landed (a7c21e28). 40 worlds per kind per seed.
+Record: `artifacts/mc_f183_tenure_under_d.json`.
+
+- **The plant is RED** on every cell: `none` has an applied share of 0.001–0.05.
+- **No holding policy qualifies, at any materiality from 0.01 to 0.05.** Every policy fails the
+  both-indices requirement.
+
+**Gain over one_tick in VoO, three seeds:**
+
+| policy | shipped index (hit\|24): mixed | mixed_break | confounded | fh\|300: mixed | mixed_break | confounded | aligned |
+|---|---|---|---|---|---|---|---|
+| rechallenge | +0.024 to +0.038 | +0.014 to +0.029 | +0.030 to +0.045 | −0.000 to +0.004 | −0.003 to +0.000 | +0.000 to +0.003 | −0.001 to 0.000 |
+| mvt | **+0.048 to +0.061** | +0.034 to +0.048 | +0.080 to +0.108 | −0.003 to −0.001 | −0.007 to −0.001 | +0.003 | −0.009 to −0.004 |
+| exposure | +0.022 to +0.046 | +0.013 to +0.031 | +0.036 to +0.054 | −0.002 to +0.003 | −0.002 to −0.001 | +0.001 to +0.003 | −0.002 |
+
+**What it says.**
+1. **Under CL-729's fh|300, the tenure does not matter.**
+   - Every policy is within ±0.009 of one_tick in every world, and so is `none`. In seed 7 mixed,
+     `none` scores 0.790 and one_tick 0.790.
+   - d promotes rarely there: about 100 promotions per 3,600 ticks (0.03 a tick).
+   - The index already ranks the costly rung, so a challenger seldom wins and holding it adds nothing.
+2. **Under the shipped index, holding helps, because it compensates for the index.**
+   - `mvt` gains +0.048 to +0.061 in mixed and +0.08 to +0.11 in confounded.
+   - It misses MATERIAL only on its worst mixed seed (0.048), and fails `mixed_break` at the
+     0.04 level.
+   - That gain is the shipped index's defect (CL-729) leaking through the tenure. Holding a
+     d-chosen patch keeps a costly-rung choice in a focus the index fills by mining depth.
+3. **The model's churn is far above live.** Under the shipped index the model churns 5.9 slots a
+   tick; live churns about 0.2 (R-F170 L1). Under fh|300 the model churns about 1.25. Holding
+   reduces churn, so the shipped-index gains are inflated by a churn the live fabric does not
+   have (LIMIT L1).
+4. **The F170 shape is reproduced under d.** A8's raw-yield `mvt_hold` gained +0.018 to +0.027.
+   Under d with the shipped index it gains more, and under the index CL-729 recommends it gains
+   nothing.
+
+## 8. Break test (seven items), on keeping one_tick
+
+1. **Reused holdout.** One_tick consults the shadow once per promotion. The holding policies
+   consult it every tick (rechallenge) or every block (exposure). U1 counts against them, and
+   they buy nothing under fh|300.
+2. **Hindsight labels.** None. Every decision reads rows written before its tick.
+3. **Small N per cell.** 40 worlds × 90 ticks per cell. Under fh|300, 74–103 promotions per cell
+   in mixed (seed 7): few, which is the finding, not a defect.
+4. **Uncounted trials.** One execution-only smoke (§6) and one pre-registered run. No constant
+   moved. Keeping one_tick changes nothing live and is no new trial.
+5. **Cost differences.** None.
+6. **A settled ruling it re-opens.** None. CL-718's d and the shadow pre-registration are
+   untouched, and the PROVISIONAL becomes ruled only if he says so.
+7. **An existing module it duplicates.** None. The sim imports the CL-729 worlds and d's
+   posterior and copies neither.
+
+**LIMITs.**
+- **L1.** Model churn is above live (5.9 and 1.25 against 0.2).
+- **L2.** One phase (T = 90).
+- **L3.** Charnov's primary was not read (U4 is a restatement).
+- **L4.** `mixed_break` breaks the costly rung only. A break visible at rung 1 is not modelled.
+
+## 9. Triangulation and the one ask
+
+**Agreement.**
+- The sources rule out exposure-without-learning AND hold-without-re-check (U2, U3, U5, U6).
+- The sim agrees with the U1 side for the index CL-729 recommends: under fh|300 no tenure moves
+  the focus's value.
+
+**Disagreement.**
+- The sources favour a block hold (U5, U6). The sim says the block hold buys nothing once the
+  index is right, and buys up to +0.06 only while the index is wrong.
+- The reconciliation: the sources' argument is about learning the challenger, and under fh|300
+  the INDEX does that learning, because it ranks on the same rung as d.
+
+**The ask (one, through amos-assistant): R-F183-T-1.**
+- **Recommended: ratify one_tick as built.** No holding policy qualifies at any materiality from
+  0.01 to 0.05, under d, with breakpoints.
+- **It is bound to CL-729.**
+  - If R-CL729-1 adopts fh|300 (or post|300), the tenure is immaterial: within ±0.009, with
+    `none` ≈ one_tick.
+  - If CL-729 stays at the status quo, `mvt` gains +0.05–0.06 under the shipped index, which is
+    at materiality on two of three mixed seeds. That gain is the index's defect showing through,
+    and it is inflated by the model's churn (L1). The fix for it is CL-729, not a tenure.
+- **The alternative: `mvt` hold** (hold while the posterior pass mean ≥ the pooled pass rate).
+  Worth considering only if CL-729 is declined. It is class-confounded by construction (§2).
