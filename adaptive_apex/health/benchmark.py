@@ -1959,6 +1959,9 @@ FAULT_CLASS: Dict[str, str] = {
     "CL-736": "K10",
     # mc_f93 I8 re-join handles one shape of the ISUS gap fix only (F118, A7)
     "CL-735": "K05",
+    # shared ledger working copy stale after a landing whose sync conflicted;
+    # nothing re-syncs
+    "CL-737": "K04",
     # the lock says the closure is complete; the code depends on tzdata
     # outside it (two owners of one fact disagree)
     "CL-734": "K05",

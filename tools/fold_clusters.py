@@ -1544,7 +1544,7 @@ CLUSTERS = (
     Cluster(
         key="F119-S28-RELEASE-FLOW",
         mechanism="ARCH-06 section 28 v1.7 integration and release flow: the live-ready line and its promotion gate, the session-to-tree binding and the route refusals naming 28.F, the one worktree tool, and the nightly readers that detect what one account cannot prevent",
-        rows=("426", "427", "428", "429", "580", "594", "605", "643", "649"),
+        rows=("426", "427", "428", "429", "580", "594", "605", "643", "649", "737"),
         founded_on=("426", "427", "428", "429"),
         files=("adaptive_apex/governance/promotion.py", "tools/promote.py", "tools/release.py", "adaptive_apex/governance/session_binding.py", "tools/assignments.py", "tools/safe_commit.py", "tools/fold_claim.py", "adaptive_apex/governance/live_root.py", "adaptive_apex/governance/worktrees.py", "tools/worktree.py", "adaptive_apex/health/release_promotion.py"),
         tier=1,
