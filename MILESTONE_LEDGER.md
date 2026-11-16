@@ -102175,3 +102175,44 @@ SUITE: none run, research only.
 RULINGS: none owed. R-CL04-1 was ruled A; this records that its re-ask condition "E1 to E4 report" is met, and that the evidence leaves A standing. It goes to amos-assistant as information, not as a new ask.
 
 FILES. `scripts/mc_cl04_e2_e4.py` (daa92572); `research/R-CL04-regime-sizing-multipliers.md` section 13.7 and `artifacts/mc_cl04_e2_e4/run_20261116.json` (af136363); `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1229 — F140-CLOSE-COST: CL-706 part 3 BUILT. Every pytest session now records which tests failed and whether its tree WAS its commit; `suite_time.py baseline` reads "red at the commit I built on?" as k of n clean runs, without running anything (session A9, worktree wt-A9; 2026-11-16)
+
+**The ruling.** Ledger note under addendum 1184, "WHAT A BUILD OWES BEFORE LANDING", its (3): *"the builder's before-run is replaced by one recorded baseline per commit, read by every session building on it"*. Research: `research/R-CL706-per-commit-baseline.md`, with a graded source table and Luo et al. 2014 arguing the other way.
+
+**The gap (R3).** `data/governance/test_durations.jsonl` (evidence@0b7e55636ac9:data/governance/test_durations.jsonl) already gets a row from every controller session: 2,740 rows over 480 commits, and 44 commits in the last three days had a run of 200 tests or more. But the rows kept time only, and nothing said whether the tree was the commit. So a builder who saw a red could learn whether it was red at its base only by running the test again elsewhere.
+- **G1:** no outcome was recorded.
+- **G2:** a dirty run was indistinguishable from its commit.
+- **G3:** a partial run would vouch for tests it never ran.
+
+**Built.**
+- `adaptive_apex/governance/test_durations.py`:
+  - `Collector.add(failed=)`;
+  - the row gains `failed` (at most `FAILED_CAP` = 500, chosen a priori, with `failed_n` and `failed_cut`), `clean` and `whole_files`;
+  - pure readers `tree_clean` (the junctions `data/` and `artifacts/` and lock files are ignored, and git's silence is never clean), `whole_files` (node ids, `-k`, `-m`, `--deselect` and `--lf` are partial) and `baseline_at`.
+  - `baseline_at` reports RED k of n, NOT_RED, UNKNOWN or UNRECORDED.
+- `conftest.py`: `pytest_sessionstart`, `pytest_runtest_logreport` and `_write_durations` feed it.
+- `tools/suite_time.py baseline [--commit SHA] NODE... [--run]`. `--run` runs whole files, and only in a clean tree at that commit, so the run becomes the baseline for every later reader.
+- It never changes a verdict: the close does not read it, and only an exact-node fault row excuses a red (R-F91-7).
+
+**What it does that the check does not require:** every controller session on every commit contributes, and a flaky test shows as k of n rather than as a red.
+
+**Plants.** `tests/test_cl706_baseline_record.py`, 13 tests: 11 plants RED on b6c9dcfd, and all 13 green after. Live: a run from this dirty tree wrote `clean: False` on b6c9dcfd (G2 on the real hook). The rows from before this build read UNRECORDED.
+
+**Classification.** Engineering. There is no decision path, and `FAILED_CAP` bounds a display record. No `mc_` gate is owed.
+
+**CL-706's second LEFTOVER** (addendum 1222), how often the closure set caught a red the focused set misses, is answered by A1's `research/R-FOCUSED-RULE-breaktest.md` (2115398e): 4 of 68, 5.9%, decision KEEP. It is cited here, not measured again.
+
+**Tests.**
+- Focused, plus every test naming conftest or test_durations, plus the F98 census: 139 collected, 137 passed, 2 failed.
+- The 2 failures, `tests/test_f98_store_writes.py::test_no_standing_loop_rewrites_a_store_in_place` and `::test_the_census_reaches_what_the_loops_launch`, are RED on HEAD's bytes with this build swapped out (33 passed, 2 failed). The census reads the alerts and executor loops as reaching `handoff_check`, `release` and `sealed_suite`. That is a PEER red, routed to amos-assistant.
+
+LEFTOVERS: CL-706's per-commit baseline record and the measure of how often a closure run caught a red the focused set misses — `CL-706 — DONE in this addendum, the measure cited from A1 2115398e`
+
+LEFTOVERS: test_f98_store_writes census red at HEAD, loops reaching handoff_check and release — `ROUTED — reported to amos-assistant`
+
+LEFTOVERS: CL-676 owes graded sources, a pre-registered simulation and four plants before D1 or D2 goes to Hussain — `CL-676 — still to research in this hand`
+
+RULINGS: none owed. PROVISIONAL: `FAILED_CAP` = 500, chosen a priori.
+
+FILES: adaptive_apex/governance/test_durations.py (`Collector`, `tree_clean`, `porcelain_now`, `whole_files`, `baseline_at`); conftest.py (`pytest_sessionstart`, `pytest_runtest_logreport`, `_write_durations`); tools/suite_time.py (`run_baseline`, `main`); tests/test_cl706_baseline_record.py; research/R-CL706-per-commit-baseline.md.

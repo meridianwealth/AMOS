@@ -220,13 +220,15 @@ def pytest_sessionstart(session):
     from adaptive_apex.governance import repo_watch, test_durations
     _REPO_WATCH.update(repo_watch.start("pytest"))
     _DURATIONS.update(collector=test_durations.Collector(), t0=time.time(),
-                      workers=session.config.getoption("numprocesses", None))
+                      workers=session.config.getoption("numprocesses", None),
+                      config=session.config)     # CL-706 part 3: read for `whole_files` at the finish
 
 
 def pytest_runtest_logreport(report):
     c = _DURATIONS.get("collector")
     if c is not None:
-        c.add(report.nodeid, report.duration)
+        # CL-706 part 3: the outcome too, so the row is a baseline of its commit
+        c.add(report.nodeid, report.duration, failed=report.failed)
 
 
 def _write_durations() -> None:
@@ -236,10 +238,19 @@ def _write_durations() -> None:
         return
     from adaptive_apex.governance import test_durations
     now = time.time()
+    cfg = _DURATIONS.get("config")
+    try:                     # CL-706 part 3: was the run whole files, and was the tree its commit?
+        whole = test_durations.whole_files(
+            cfg.args, keyword=cfg.getoption("keyword", None), markexpr=cfg.getoption("markexpr", None),
+            deselect=cfg.getoption("deselect", None), lf=bool(cfg.getoption("lf", False)))
+    except Exception:                                   # noqa: BLE001
+        whole = None
     test_durations.write(c.row(t=now, wall_s=now - _DURATIONS["t0"],
                                commit=test_durations.head_commit(),
                                workers=_DURATIONS.get("workers"),
-                               lane=os.environ.get("AMOS_SUITE_LANE")))
+                               lane=os.environ.get("AMOS_SUITE_LANE"),
+                               clean=test_durations.tree_clean(test_durations.porcelain_now()),
+                               whole_files=whole))
 
 
 def pytest_sessionfinish(session, exitstatus):
