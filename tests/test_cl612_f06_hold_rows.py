@@ -41,3 +41,20 @@ def test_a_hold_row_is_excluded_by_name_and_listed_never_silent():
 
 def test_only_hold_rows_is_not_a_pass():
     assert gate.judged_verdict([HOLD], BATCH)["judged_consistent"] is False
+
+
+def test_a_non_hold_registration_without_a_label_stays_red():
+    """RED plant (the follow-on, option (a)): the label count still misses a non-hold registration."""
+    v = gate.label_verdict([{"trial_id": "S-BG-0001", "regime_label": "trend|lowvol"},
+                            {"trial_id": "S-BG-0009", "regime_label": None},
+                            {"trial_id": "HOLD-SCREEN-X", "regime_label": None}])
+    assert v["labelled"] == 1 and v["label_targets"] == 2
+
+
+def test_a_hold_registration_without_a_label_is_excluded_by_name_and_listed():
+    """GREEN twin: hold registrations are listed, not counted."""
+    v = gate.label_verdict([{"trial_id": "S-BG-0001", "regime_label": "trend|lowvol"},
+                            {"trial_id": "HOLD-SCREEN-X", "regime_label": None},
+                            {"trial_id": "HOLD-FLAT3-USD.CC-1d", "regime_label": None}])
+    assert v["labelled"] == v["label_targets"] == 1
+    assert v["hold_registrations_excluded"] == ["HOLD-FLAT3-USD.CC-1d", "HOLD-SCREEN-X"]

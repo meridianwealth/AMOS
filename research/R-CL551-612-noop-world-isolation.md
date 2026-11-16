@@ -102,3 +102,12 @@ second instance of the same scope question, which the ruling did not cover:** `r
 blank on 18 of 70 registered trials, and all 18 are hold-route (16 `HOLD-SCREEN-`, 2 `HOLD-FLAT3-USD.CC-1d`,
 route hold-premium). They are not excluded here, because the ruling names the judged rows' cluster keys only (S10).
 The question goes to amos-assistant. CL-612 stays OPEN, and mc_f06 stays carried under it.
+
+## CL-612 follow-on, option (a), built: CL-612 FIXED (2026-11-16)
+
+RULED by Hussain, "yes" (via amos-assistant, ledger note under the newest addendum). `label_verdict` excludes hold-route
+registrations from F06's regime-label count by name, and lists and counts them the same way as the cluster keys. A
+non-hold registration without a label stays RED. Measured: `scripts/mc_f06_trial_slots.py` reads **GREEN: 16 checks,
+8 plant checks ran, seeds [7, 11]**. Labels are on 52 of 52 non-hold registrations, and 18 hold-route registrations
+are listed as not checked until CL-738. `tests/test_cl612_f06_hold_rows.py`: 3 collected before, 5 collected after,
+5 passed. CL-738 gives hold rows both slots and removes both exclusions.

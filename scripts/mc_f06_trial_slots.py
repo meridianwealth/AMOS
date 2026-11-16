@@ -353,6 +353,25 @@ def _rows(lines):
     return [json.loads(x) for x in lines if x.strip()]
 
 
+def _is_hold(ident) -> bool:
+    from adaptive_apex.research.judgement_record import HOLD_PREFIX
+    return str(ident or "").startswith(HOLD_PREFIX)
+
+
+def label_verdict(regs) -> dict:
+    """F06's regime_label on registered trials, read on non-hold registrations only.
+
+    *Dated note, 2026-11-16 (F118 / CL-612 follow-on, session A7; RULED by Hussain, "yes", option (a),
+    via amos-assistant, ledger note under the newest addendum):* hold-route registrations (trial ids starting
+    `judgement_record.HOLD_PREFIX`) carry no regime label; they are EXCLUDED BY NAME, listed and counted, the
+    same as the judged rows' cluster keys (`judged_verdict`). A non-hold registration without a label stays
+    RED. CL-738 gives hold rows both slots and removes both exclusions."""
+    rest = [r for r in regs if not _is_hold(r.get("trial_id"))]
+    return {"labelled": sum(1 for r in rest if r.get("regime_label")), "label_targets": len(rest),
+            "hold_registrations_excluded": sorted(str(r.get("trial_id")) for r in regs
+                                                  if _is_hold(r.get("trial_id")))}
+
+
 def judged_verdict(judged, batch_cluster) -> dict:
     """F06's keys on the judged rows, read on held-out creation-search rows only.
 
@@ -426,8 +445,8 @@ def e_real_loop(seed: int, plant: bool = False) -> dict:
     # The AFTER pool, read back: filled, parseable, consistent per batch.
     regs = [r for p in out.get("pool", []) for r in p
             if r["event"] == "REGISTERED" and r["trial_type"] in LABELLED_TYPES]
-    out["labelled"] = sum(1 for r in regs if r["regime_label"])
-    out["label_targets"] = len(regs)
+    out.update(label_verdict(regs))
+    regs = [r for r in regs if not _is_hold(r.get("trial_id"))]
     for r in regs:
         if r["regime_label"]:
             tr.parse_regime_label(r["regime_label"])
@@ -516,6 +535,9 @@ def verdict(res: dict) -> tuple:
                    f"{e['scopes_consistent']}; {e['judged_rows']} judged row(s) consistent "
                    f"{e['judged_consistent']}"
                    + (f" (not keyed: {e['judged_unkeyed']})" if e['judged_unkeyed'] else "")
+                   + (f"; {len(e['hold_registrations_excluded'])} hold-route registration(s) NOT checked for "
+                      f"F06's regime label, by ruling CL-612, until CL-738 gives them one: "
+                      f"{e['hold_registrations_excluded']}" if e['hold_registrations_excluded'] else "")
                    + (f"; {len(e['hold_rows_excluded'])} hold-route judged row(s) NOT checked for F06's "
                       f"cluster keys, by ruling CL-612, until CL-738 gives them the keys: "
                       f"{e['hold_rows_excluded']}" if e['hold_rows_excluded'] else ""),
