@@ -1137,6 +1137,13 @@ MIGRATED_F66B = (
 #: and `mc_f77_breadth_schedule.py` - were fixed in this fold with their owners' word. Two sites with IDENTICAL text
 #: share one declaration - a stated limit of the text key (research note §7).
 NON_RECORD_SITES = {
+    # F45 root and struck citations (2026-11-16, A10, CL-397 / CL-581): the gate's planted worlds
+    'scripts/mc_f45_root_and_struck.py': {
+        'f.write_bytes(b"x = 1\\n")':
+            "a planted cited file inside one world's own git repository, under the run's tempfile.TemporaryDirectory that the with-block removes; never a live store, never under artifacts/ (the record goes through write_record)",
+        '(root / ".gitignore").write_bytes(b"*.local.py\\n")':
+            "the planted world's .gitignore, in the same tempfile.TemporaryDirectory world; never a live store, never under artifacts/",
+    },
     # F149 RP-COORD-1 (2026-11-13, A1, CL-616): the S3 labeller's input, written to the caller's --out
     'tools/coord_speed.py': {
         'with open(a.out, "w", encoding="utf-8") as fh:':

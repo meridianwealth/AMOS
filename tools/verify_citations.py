@@ -58,7 +58,7 @@ from adaptive_apex.governance.citation_check import (           # noqa: E402
 def _show_states(addendum) -> None:
     """F45 / CL-145: say WHY each non-code span resolves or does not."""
     for ps in path_states(addendum.text):
-        if ps.state == "CODE":
+        if ps.state == "CODE" and not ps.struck:
             continue
         why = {
             "EVIDENCE": "tracked, outside the code roots",
@@ -68,6 +68,8 @@ def _show_states(addendum) -> None:
             "MISSING": "no such file in this repo",
             "UNJUDGED": "on disk, but git could not judge it",
         }.get(ps.state, ps.state)
+        if ps.struck:                  # F45 / CL-581: retracted, named, never refused
+            why = f"STRUCK - retracted, not judged; it names: {why}"
         print(f"      {ps.state:9s} {ps.token}  ({why})")
 
 

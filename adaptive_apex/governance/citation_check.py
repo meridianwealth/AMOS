@@ -139,6 +139,15 @@ CODE_ROOTS = ("adaptive_apex", "scripts", "tools", "tests")
 QUOTED = re.compile(r'\*"(.+?)"\*' r'|"([^"\n]{12,400})"', re.DOTALL)
 BACKTICKED = re.compile(r"`([^`\n]{12,400})`")
 
+#: F45 / CL-581: what a STRIKE is, read as GFM defines it — *"a matching pair
+#: of one or two tildes"*, *"Three or more tildes do not create a
+#: strikethrough"*, and *"a new paragraph will cause strikethrough parsing to
+#: cease"* — with the ledger's two-tilde form only. Code spans are masked
+#: first: GFM gives *"Code span backticks ... higher precedence than any other
+#: inline constructs"*, and addendum 919 carries a lone `~~` inside one.
+_CODE_SPAN = re.compile(r"`[^`\n]*`")
+_STRIKE = re.compile(r"(?<!~)~~(?!~)(?:(?!\n[ \t]*\n).)+?(?<!~)~~(?!~)", re.S)
+
 #: Below this, a "quote" is a token and matching it proves nothing — every
 #: short identifier appears somewhere. Chosen a priori at 12 characters and
 #: recorded as such (R1): it is not derived from data, and the negative
@@ -214,6 +223,28 @@ def struck_headings(text: str) -> tuple:
     return tuple((n + 1, int(m.group(1)), int(m.group(2)))
                  for n, line in enumerate(text.splitlines())
                  for m in [STRUCK_NUMBER.match(line)] if m)
+
+
+def live_text(text: str) -> str:
+    """`text` with every STRUCK span blanked: same length, same newlines.
+
+    F45 / CL-581. The ledger's correction rule (S6) keeps a wrong citation
+    struck in place, and the stager refuses a correction that does not
+    (`ledger_stage`: *"strike the HEAD words"*). A reader that took struck
+    words as a claim made those two owners disagree by design: a corrected
+    citation stayed refused for as long as its addendum was the newest, and
+    the only way through was to un-backtick the struck token (bf112f0d,
+    addendum 1100). Struck text is retracted, which is how `done_index` and
+    `alerts/rulings.py` already read it; this reads it the same way, by GFM's
+    definition of a strike rather than a looser pattern.
+    """
+    masked = _CODE_SPAN.sub(lambda m: m.group(0).replace("~", "\0"), text)
+    out = list(text)
+    for m in _STRIKE.finditer(masked):
+        for i in range(m.start(), m.end()):
+            if out[i] != "\n":
+                out[i] = " "
+    return "".join(out)
 
 
 _BASENAMES: Optional[dict] = None
@@ -314,16 +345,26 @@ UNJUDGED = "UNJUDGED"      # on disk, but git could not say whether it is ignore
 RESOLVING = frozenset({CODE, EVIDENCE, UNTRACKED})
 
 
+
 @dataclass(frozen=True)
 class PathState:
     token: str
     state: str
     rel: Optional[str]         # the repo-relative file, where one was found
     candidates: tuple = ()     # AMBIGUOUS: every code file with the name
+    #: F45 / CL-581: cited ONLY inside struck text. Retracted, so never
+    #: refused; `state` still says what the struck token names.
+    struck: bool = False
 
     @property
     def resolves(self) -> bool:
         return self.state in RESOLVING
+
+    @property
+    def refused(self) -> bool:
+        """A citation naming no file a clone can carry. A struck span is not
+        a citation, so it is never refused."""
+        return not self.resolves and not self.struck
 
 
 def _git_lines(root: Path, *args: str, stdin: str = "") -> Optional[list]:
@@ -360,9 +401,18 @@ def _evidence_rel(tok: str, root: Path) -> Optional[str]:
     `artifacts/` is a junction (every clean close worktree since CL-599, and
     every release) a tracked, present file read MISSING. Presence is then
     asked of the file itself, through any link, which is what a clone of the
-    tree carries."""
+    tree carries.
+
+    F45 / CL-397: a slash-less token is a file at the repository ROOT, or
+    nothing. It was always None, so a tracked root file (`conftest.py`, the
+    throwaway scripts) read MISSING when cited by its bare name — 5 live
+    citations measured 2026-11-16. A bare name cannot escape the root, and a
+    code-root file of the same name is `path_states`' AMBIGUOUS, not this
+    function's choice."""
     if "/" not in tok:
-        return None
+        if tok in ("", ".", "..") or "\\" in tok or ":" in tok:
+            return None
+        return tok if os.path.isfile(os.path.join(str(root), tok)) else None
     base = os.path.normcase(os.path.normpath(os.path.abspath(str(root))))
     full = os.path.normpath(os.path.join(base, tok))
     if os.path.normcase(full) == base or not os.path.normcase(full).startswith(base + os.sep):
@@ -397,24 +447,37 @@ def path_states(text: str, repo_root: Optional[Path] = None) -> tuple:
     0 ignored and 0 untracked, so the IGNORED rule refuses no citation that
     passed before.
 
-    A bare basename resolves only among the code roots, as before: an
-    evidence file is cited by its repo-relative path, which is how every
-    rulings sitting already cites its script.
+    A bare basename resolves among the code roots, as before: an evidence
+    file is cited by its repo-relative path, which is how every rulings
+    sitting already cites its script. ~~"A bare basename resolves only among
+    the code roots"~~ *(struck 2026-11-16, F45 / CL-397: a bare name also
+    names a file at the repository root, judged like any evidence; a root
+    file sharing a code basename is AMBIGUOUS — measured, none does today.)*
+
+    *F45 / CL-581, 2026-11-16:* a token cited ONLY inside struck text
+    (`live_text`) carries `struck=True` beside its file state — named, so a
+    reader sees the retraction, and never refused. A token struck once and
+    cited live elsewhere is judged as any citation.
     """
     root = repo_root or REPO_ROOT
     out = []
     pending = []                       # (index, rel) awaiting the ignore check
+    live = set(CODE_PATH.findall(live_text(text)))
     for tok in dict.fromkeys(CODE_PATH.findall(text)):
         rel = resolve_code_path(tok, root)
         if rel is not None:
+            if "/" not in tok and _evidence_rel(tok, root) is not None:
+                out.append(PathState(tok, AMBIGUOUS, None, (rel, tok)))
+                continue
             out.append(PathState(tok, CODE, rel))
             pending.append((len(out) - 1, rel))
             continue
         if "/" not in tok:
             hits = tuple(_basename_map(root).get(tok, []))
-            state = AMBIGUOUS if len(hits) > 1 else MISSING
-            out.append(PathState(tok, state, None, hits if len(hits) > 1 else ()))
-            continue
+            if len(hits) > 1:
+                at_root = (tok,) if _evidence_rel(tok, root) is not None else ()
+                out.append(PathState(tok, AMBIGUOUS, None, hits + at_root))
+                continue
         rel = _evidence_rel(tok, root)
         if rel is None:
             out.append(PathState(tok, MISSING, None))
@@ -436,7 +499,8 @@ def path_states(text: str, repo_root: Optional[Path] = None) -> tuple:
                 out[i] = PathState(ps.token, IGNORED, rel)
             elif rel not in tracked and ps.state == EVIDENCE:
                 out[i] = PathState(ps.token, UNTRACKED, rel)
-    return tuple(out)
+    return tuple(PathState(ps.token, ps.state, ps.rel, ps.candidates, True)
+                 if ps.token not in live else ps for ps in out)
 
 
 def unresolvable_paths(text: str, repo_root: Optional[Path] = None) -> tuple:
@@ -453,7 +517,7 @@ def unresolvable_paths(text: str, repo_root: Optional[Path] = None) -> tuple:
     files. `path_states` says which of those each span is.
     """
     return tuple(ps.token for ps in path_states(text, repo_root)
-                 if not ps.resolves)
+                 if ps.refused)
 
 
 def _quotes(text: str) -> tuple:
@@ -487,9 +551,13 @@ def _appears_in(quote: str, path: Path) -> bool:
 
 
 def verify(addendum: Addendum, repo_root: Optional[Path] = None) -> Verdict:
+    """F45 / CL-581: read on `live_text` — a struck path or a struck quote is
+    retracted and is no basis for VERIFIED. Measured 2026-11-16 over every
+    addendum in the live ledger: no verdict moves."""
     root = repo_root or REPO_ROOT
-    paths = _code_paths(addendum.text, root)
-    quotes = _quotes(addendum.text)
+    text = live_text(addendum.text)
+    paths = _code_paths(text, root)
+    quotes = _quotes(text)
     if not paths:
         return Verdict(addendum.number, "EXEMPT", (), (), len(quotes))
     hits = []
