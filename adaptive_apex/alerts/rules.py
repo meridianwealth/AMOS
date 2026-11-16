@@ -310,6 +310,70 @@ def tester_station_failing(root: str, *, n: int = STATION_FAILING_N
     return out, []
 
 
+#: CL-726 RULED by Hussain, "yes" (ledger note e7e288b4, 2026-11-16, "CL-726 RULED"):
+#: the nightly's page fires after ONE failed or missing night, not R-F97-1's run of 3.
+#: A once-a-day task loses a full day of health readings per failed night; replayed
+#: on the live record, 1 pages on 2026-11-13 where 3 paged on 11-15.
+NIGHTLY_FAILING_N = 1
+
+
+def nightly_task_failing(root: str, *, day: Optional[str] = None, n: int = NIGHTLY_FAILING_N
+                         ) -> Tuple[List[Candidate], List[str]]:
+    """F120 / CL-726 (session A6, 2026-11-16): a P1 when the health nightly fails
+    or goes missing, read from the WATCHER's record
+    (`data/health/nightly_task/task_results.jsonl`, `health/nightly_task.py`
+    `record`), so it pages whether or not the nightly could run. Before this,
+    only the next nightly read that record, and 2026-11-13 to 11-16 (one cut at
+    the limit, then three 0x1 exits at cmd's redirect) paged nothing.
+
+    FAILED: the task ended non-zero on each of its newest `n` recorded runs
+    (NIGHTLY_FAILING_N, ruled). The key names the run's first night, so one run
+    is one alert. MISSING: given the data `day`, no run is recorded on that day
+    or the day before it: a night passed with nothing recorded (the task did not
+    start, or the watcher did not see it end). A calendar day, not a tuned number:
+    a run recorded yesterday or today is the newest a healthy estate can owe. The
+    key names the newest recorded run, so one gap is one alert."""
+    import datetime as _dtm
+    from adaptive_apex.health import nightly_task as NT
+    p = os.path.join(root, NT.STORE_REL)
+    rel = NT.STORE_REL.replace(os.sep, "/")
+    if not os.path.exists(p):
+        return [], [f"nightly task record absent: {p}"]
+    rows = NT._rows(p)
+    out: List[Candidate] = []
+    run = 0
+    for r in reversed(rows):
+        if (int(r.get("last_result") or 0) & 0xFFFFFFFF) == NT.OK:
+            break
+        run += 1
+    if run >= n:
+        onset, newest = rows[len(rows) - run], rows[-1]
+        out.append(Candidate(
+            P1, f"nightly_task:{onset.get('last_run')}", NT.TASK, "HEALTH NIGHTLY NOT COMPLETING",
+            (f"the health nightly ended non-zero on each of its newest {run} recorded run(s) "
+             f"(since {onset.get('last_run')})",
+             f"newest: {newest.get('last_run')} {newest.get('result')}",
+             "every Stage-1 health reading comes from the nightly; none is being made",
+             f"the watcher's record: {rel}"), rel, NT.COMPONENT[0]))
+    if day:
+        try:
+            today = _dtm.date.fromisoformat(str(day)[:10])
+        except ValueError:
+            return out, [f"nightly task: data day unreadable: {day!r}"]
+        newest = rows[-1] if rows else None
+        seen = NT._day(newest.get("last_run")) if newest else None
+        if seen is None or seen < today - _dtm.timedelta(days=1):
+            out.append(Candidate(
+                P1, f"nightly_task:missing-after:{newest.get('last_run') if newest else 'none'}", NT.TASK,
+                "HEALTH NIGHTLY MISSING",
+                (f"no run of the health nightly is recorded on {today} or the day before; "
+                 f"the newest recorded is {newest.get('last_run') if newest else 'none'}",
+                 "the task did not start, or the watcher did not see it end",
+                 "every Stage-1 health reading comes from the nightly; none is being made",
+                 f"the watcher's record: {rel}"), rel, NT.COMPONENT[0]))
+    return out, []
+
+
 def input_tasks(root: str) -> Tuple[List[Candidate], List[str]]:
     """Fix-class-I tasks via the SAME projection the run room uses."""
     try:
@@ -916,7 +980,7 @@ def evaluate(root: str = ".", *, now: float, day: str,
     bad = any(c.key.startswith("kill_switch_unreadable:") for c in ks_cands)
     _KS_BAD_POLLS[key] = (_KS_BAD_POLLS.get(key, 0) + 1) if bad else 0
     for c, d in ((ks_cands, ks_diags), stuck_entry(root, now=now), daemons_down(daemon_alive),
-                 money_path_orders(root), tester_station_failing(root),
+                 money_path_orders(root), tester_station_failing(root), nightly_task_failing(root, day=day),
                  input_tasks(root), t2_verdicts(root),
                  cost_drift(root, day=day), cost_registration_needs(root, day=day),
                  cost_fidelity(root),

@@ -102773,3 +102773,29 @@ RULINGS: none owed. All five decisions were ruled by Hussain (dba4b93c). R-CL667
 FILES: adaptive_apex/governance/clear_rule.py (`_read`, this commit; the rest bd42c7ad); tests/test_cl692_clear_rule.py (two tests, this commit); tools/clear_rule.py; tools/fold_claim.py; adaptive_apex/governance/fold_claims.py (`claim`); tools/close_queue.py (`cmd_submit`, `_submit_context`); adaptive_apex/alerts/rules.py (`clear_rule`, `SETTLE_S`, `evaluate`); adaptive_apex/alerts/wording.py; tools/hooks/session_start.py (`dispatch_lines`); scripts/mc_cl692_clear_rule.py; tests/test_cl692_clear_rule.py; research/R-CLEAR-PER-CLUSTER.md; artifacts/mc_cl692_clear_rule/gate_2026-11-13.json (all bd42c7ad); vault 05-build/open-items.md (fdd7e8e, the CL-692 Status cell); MILESTONE_LEDGER.md (this addendum).
 
 LEFTOVERS: the read census still names dispatcher.py read_rows and focus_allocator.py pending_promotion, so test_cl544_nul_tail_readers stays red — `LIMIT — F160 and F170 sites, reported to amos-assistant for routing, not this cluster's`
+
+## Addendum 1242 — F120 / CL-726 FIXED: the health nightly ends itself at its own limit, and a failed or missing night pages (session A6, worktree wt-A6, 2026-11-16)
+
+**THE GAP (R3), named before the build.** The health nightly had not completed since 2026-11-12, and nothing paged. Cause, measured 2026-11-16 (`research/R-CL726-nightly-orphan-and-silence.md`): the 11-13 run hung in an eight-worker pytest pool (nightly step 6za, `handoff_check.run_pytest`, no timeout). The scheduler cut cmd.exe at PT3H, and python PID 94400 survived holding `data/health/runner.log`, so cmd's `>>` redirect failed and the task exited 0x1 on 11-14, 11-15 and 11-16 before python started (Restart Manager named the holder, created 11-13 02:30:01). The watcher recorded every result, but only the next nightly read the record. Hussain ended the orphaned tree (relayed by amos-assistant). Both PIDs were gone and runner.log appended when checked by this session.
+
+**BUILT.**
+- Part 1, `f568f4be`: `health/nightly_task.py` `arm_bound`, armed by `scripts/run_health_checker.py` before step 1. At the task's own limit, read from the scheduler (PT3H = 10,800 s, CL-434 (A), no new number), it prints the receipt it reached, ends every descendant by the estate's `taskkill /PID n /T /F` idiom and exits `EXIT_AT_LIMIT` 3 ("ENDED ITSELF AT ITS LIMIT (0x3)"). A subprocess timeout alone leaves grandchildren alive (measured, the note's E-1). It complements A9's per-test 3,600 s deadline (`4016f166`), which bounds one test, not the run.
+- Part 2, this commit: `alerts/rules.py` `nightly_task_failing(root, day=day)` in `evaluate`, P1, read from the WATCHER's record, so it pages even when the nightly cannot start. It fires on a FAILED night (any non-zero recorded run, keyed on the run's first night) and on a MISSING night (no run recorded on the data day or the day before, keyed on the newest recorded run), with N = `NIGHTLY_FAILING_N` = 1. `alerts/wording.py` `_nightly` gives the phone wording for both.
+
+**What the mechanism does that the check does not require:** the bound ends the whole TREE at the scheduler's own limit, so no survivor outlives a night, and names where it ended; the page fires on a night that never started, not only on one that ended badly.
+
+**Replayed on the live record (2026-11-16):** one P1, "ended non-zero on each of its newest 4 recorded run(s) (since 2026-11-13T02:30:01)". It is true, and its cause is handled. It stands until a run records 0x0; no suppression was built (R3).
+
+**Claim note:** the claim was extended to `rules.py::tester_station_failing` because the stager attributes the blank line after it to that function; the function is unchanged (a pure insertion after it). Numbered 1242 because A10's 3077a2e2 took 1241 while this landed.
+
+RULINGS: CL-726 RULED by Hussain, "yes" (ledger note e7e288b4 under addendum 1240): N = 1 failed or missing night, not R-F97-1's 3 (A6's provisional, relayed by amos-assistant). Built as ruled. None outstanding.
+
+LIMITS: the test that hung on 11-13 is not identified (A9's deadline names any future one). A task whose limit cannot be read runs unbounded, as before. A dead watcher records nothing; the MISSING arm then pages, but cannot say why. The close queue's F98 run marked RUNNING since 11-13 is the same unbounded-run class outside the nightly; it was told to amos-assistant and is not this row's.
+
+Tests: part 1 focused 310 collected, 310 passed. Part 2 focused (`test_select.direct` of rules.py and wording.py, plus the new file) 619 collected, 618 passed, 1 skipped. The plants are `test_plant_a_hung_pool_is_ended_whole` (a real hung grandchild ended), `test_plant_four_failed_nights_page_once_at_p1` and `test_plant_a_missing_night_pages`, each with GREEN twins.
+
+FILES. `adaptive_apex/alerts/rules.py`, `adaptive_apex/alerts/wording.py`, `tests/test_cl726_nightly_bound_and_page.py`, `MILESTONE_LEDGER.md` (this addendum); part 1 in `f568f4be`; research `c035b9f8`, `f568f4be`.
+
+LEFTOVERS:
+- LIMIT: the test that hung the 2026-11-13 nightly is not identified, and A9's per-test deadline names any future one
+- LIMIT: a scheduled task whose limit cannot be read runs the nightly unbounded, as before

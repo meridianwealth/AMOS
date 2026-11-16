@@ -18,6 +18,7 @@ from pathlib import Path
 
 import pytest
 
+from adaptive_apex.alerts import rules as R
 from adaptive_apex.health import nightly_task as NT
 
 
@@ -36,6 +37,76 @@ def _store(root: Path, rows) -> str:
 #: the live record's shape, 2026-11-12 to 11-16
 LIVE = [_row("2026-11-12", 0), _row("2026-11-13", NT.TERMINATED),
         _row("2026-11-14", 1), _row("2026-11-15", 1), _row("2026-11-16", 1)]
+
+
+def test_plant_four_failed_nights_page_once_at_p1(tmp_path):
+    cands, diags = R.nightly_task_failing(_store(tmp_path, LIVE))
+    assert diags == []
+    assert len(cands) == 1
+    c = cands[0]
+    assert c.tier == R.P1
+    assert c.key == "nightly_task:2026-11-13T02:30:01"      # the run's first night
+    assert "4 recorded run(s)" in c.lines[0]
+    assert "non-zero result 0x1" in c.lines[1]
+
+
+def test_twin_a_completing_night_pages_nothing(tmp_path):
+    assert R.nightly_task_failing(_store(tmp_path, LIVE + [_row("2026-11-17", 0)]))[0] == []
+
+
+def test_ruled_n_is_one_and_pages_on_the_first_failed_night(tmp_path):
+    # CL-726 RULED (ledger note e7e288b4): N = 1; replayed, the live record pages on 11-13
+    assert R.NIGHTLY_FAILING_N == 1
+    assert R.nightly_task_failing(_store(tmp_path / "a", LIVE[:1]))[0] == []
+    c = R.nightly_task_failing(_store(tmp_path / "b", LIVE[:2]))[0]
+    assert [x.key for x in c] == ["nightly_task:2026-11-13T02:30:01"]
+
+
+def test_twin_a_run_shorter_than_an_explicit_n_pages_nothing(tmp_path):
+    assert R.nightly_task_failing(_store(tmp_path, LIVE[:3]), n=3)[0] == []
+    assert len(R.nightly_task_failing(_store(tmp_path, LIVE[:4]), n=3)[0]) == 1
+
+
+def test_plant_a_missing_night_pages(tmp_path):
+    """The task never started (or the watcher never saw it end): the newest recorded
+    run is two days before the data day, and every recorded run was healthy."""
+    cands, _ = R.nightly_task_failing(_store(tmp_path, [_row("2026-11-12", 0)]), day="2026-11-14")
+    assert [c.key for c in cands] == ["nightly_task:missing-after:2026-11-12T02:30:01"]
+    assert cands[0].tier == R.P1 and "HEALTH NIGHTLY MISSING" == cands[0].title
+
+
+@pytest.mark.parametrize("day", ["2026-11-12", "2026-11-13"])
+def test_twin_last_nights_run_recorded_is_not_missing(tmp_path, day):
+    assert R.nightly_task_failing(_store(tmp_path, [_row("2026-11-12", 0)]), day=day)[0] == []
+
+
+def test_an_empty_record_on_a_known_day_is_missing(tmp_path):
+    cands, _ = R.nightly_task_failing(_store(tmp_path, []), day="2026-11-14")
+    assert [c.key for c in cands] == ["nightly_task:missing-after:none"]
+
+
+@pytest.mark.parametrize("key", ["nightly_task:2026-11-13T02:30:01", "nightly_task:missing-after:none"])
+def test_both_pages_are_worded_for_the_phone(key):
+    from adaptive_apex.alerts import wording as W
+    what, means, act = W.plain(R.Candidate(R.P1, key, "t", "T", ("x",), "s", 50))
+    assert "not yet put in plain words" not in what
+    assert ("did not run" in what) == ("missing" in key)
+
+
+def test_the_key_holds_across_the_run(tmp_path):
+    k1 = R.nightly_task_failing(_store(tmp_path / "a", LIVE[:4]))[0][0].key
+    k2 = R.nightly_task_failing(_store(tmp_path / "b", LIVE))[0][0].key
+    assert k1 == k2
+
+
+def test_an_absent_record_is_a_diagnostic_never_silence(tmp_path):
+    cands, diags = R.nightly_task_failing(str(tmp_path))
+    assert cands == [] and diags and "absent" in diags[0]
+
+
+def test_the_page_is_polled_by_evaluate():
+    import inspect
+    assert "nightly_task_failing(root, day=day)" in inspect.getsource(R.evaluate)
 
 
 @pytest.mark.parametrize("limit,secs", [("PT3H", 10800.0), ("PT1H30M", 5400.0), ("P3D", 259200.0),

@@ -214,6 +214,15 @@ def _clear_recorded(c):
             "Yours: nothing. This is the list you asked for while the switch is OFF.")
 
 
+def _nightly(c):
+    """F120 / CL-726: the health nightly's scheduled task keeps ending without completing."""
+    missing = "missing-after:" in c.key
+    return (("The nightly health check did not run last night, or its end was not seen."
+             if missing else "The nightly health check did not complete last night."),
+            "No health readings are being made, so a fault elsewhere would go unseen until it runs again.",
+            ASK_SESSION)
+
+
 WORDED: Dict[str, Callable] = {
     "clear_submit:": _clear_submit, "clear_refused:": _clear_refused, "clear_switch:": _clear_switch,
     "clear_recorded:": _clear_recorded,
@@ -224,7 +233,7 @@ WORDED: Dict[str, Callable] = {
     "shared_file:": _shared_file,
     "receipt_chain:": _chain, "assignment:": _assignment,
     "convention_proposal:": _convention, "close_result:": _close_result,
-    "ibkr:": _ibkr,
+    "ibkr:": _ibkr, "nightly_task:": _nightly,
 }
 
 
