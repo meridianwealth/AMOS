@@ -110,25 +110,32 @@ def refusal_words(session: str, built: str, cluster: str) -> str:
 
 # ------------------------------------------------------------------ the records
 def _read(path) -> Tuple[List[dict], List[int]]:
-    """(rows, the 1-based numbers of lines that are not JSON objects)."""
+    """(rows, the 1-based numbers of lines that are not JSON objects).
+
+    Each line goes through `jsonl_rows.lines` (CL-544 / CL-672): a hard stop's
+    NUL run is split off, so a row the restarted writer appended straight onto
+    the run is kept and the fragment the stop cut is dropped. A line with no
+    NUL is unchanged, and a whole line of garbage is still named by number."""
+    from adaptive_apex.governance import jsonl_rows as _jsonl_rows
     p = Path(path)
     if not p.exists():
         return [], []
     rows, torn = [], []
-    with open(p, encoding="utf-8") as fh:
-        for i, line in enumerate(fh, 1):
-            s = line.strip().strip("\x00")
-            if not s:
-                continue
-            try:
-                o = json.loads(s)
-            except ValueError:
-                torn.append(i)
-                continue
-            if isinstance(o, dict):
-                rows.append(o)
-            else:
-                torn.append(i)
+    with open(p, encoding="utf-8", errors="replace") as fh:
+        for i, raw in enumerate(fh, 1):
+            for line in _jsonl_rows.lines([raw], str(p)):
+                s = line.strip()
+                if not s:
+                    continue
+                try:
+                    o = json.loads(s)
+                except ValueError:
+                    torn.append(i)
+                    continue
+                if isinstance(o, dict):
+                    rows.append(o)
+                else:
+                    torn.append(i)
     return rows, torn
 
 

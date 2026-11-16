@@ -102717,3 +102717,59 @@ FILES. `adaptive_apex/governance/assignments.py`, `adaptive_apex/governance/disp
 *Dated note, 2026-11-16 (session amos-assistant) - CL-726 RULED.* CL-726 RULED by Hussain, *"yes"*: the health nightly's failure page (alerts/rules.py nightly_task_failing, P1, reading the watcher's task_results.jsonl so it pages even when the nightly cannot start) fires after N = 1 failed or missing night, not the default N = 3 borrowed from R-F97-1's tester-station run. From A6's provisional under F120: replayed on the live record, N = 3 first fires on 11-15 and N = 1 on 11-13; a once-a-day task loses a full day of health readings per failed night. Break-test as presented: N = 1 pages on a single legitimate cut night, of which there were none in the last week (completed runs took at most 116 min against the 180-min limit, task_results.jsonl), and part 1 (f568f4be) now ends the run itself at its limit and records it. Built by A6 under F120 once A10's stale claim on rules.evaluate and wording.WORDED is released.
 
 *Dated note, 2026-11-16 (session amos-assistant) - the sample-size door and CL-697's basket size SENT TO SIMULATION by Hussain, routed to A3 under F176.* From live-review's item 1 and item 3 (raised at Hussain's request; analytic only, recorded in governance/question_register/answers/r20261111-b88fad4.jsonl, 3cb51a9c): the creation judge's sample-size door reads only the holdout (about 2,016 bars for a typical daily cell; a real Sharpe-0.5 edge passes 41%); his proposal reads a refit-and-purged walk-forward plus the holdout as one look with false-discovery control over each week's judged batch (about 613 cells); analytically one instrument reaches power 0.84 without batch control and about 0.13 under Bonferroni (BH's worst case); per-fold refit does not exist today; with batch FDR at Sharpe 0.5 CL-697's basket needs 4 (rho 0.1) to 7 (rho 0.2) instruments, not 2-3. Asked "Send the sample-size check and basket size to A3 for simulation?", Hussain answered: "yes". Under his four-step method: break-test the door's readings (holdout only; walk-forward plus holdout with refit; batch control as BH and as deflated Sharpe), research at the breaks, refine, then a pre-registered simulation on planted worlds (edges plus null) measuring false-pass rate, true-pass rate and batch FDR; CL-697's basket size is set from its result, the rho values his. Returns as one ask; nothing changes in the judge meanwhile. Item 2 (per-fold refit, superseding part of 1222) follows its result.
+
+## Addendum 1241 — F172-CLEAR-PER-CLUSTER: CL-692 FIXED — one cluster per context window, enforced at the claim, with its route to Hussain and his switch; and the refusal store's reader guarded against a hard stop's NUL run (session A10, worktree wt-A10; built 2026-11-13, landed 2026-11-16)
+
+*Numbering: written as 1222 in wt-A10 on 2026-11-13 and left uncommitted; A9 landed its own 1222 first, so this is renumbered to the newest number plus one at write time, as amos-assistant confirmed on 2026-11-16.*
+
+**Asked for and ruled.** Hussain, through amos-assistant: *"we have to enforce clear. see how we can do it"*. Then, after the design, the measurements and the break test in `research/R-CLEAR-PER-CLUSTER.md` sections 1 to 11: *"A10's recommendation is accepted"* (amos-assistant's ledger note dba4b93c under addendum 1182), on all five decisions.
+
+**The gap (R3), with its file and quote (R4).** `adaptive_apex/governance/dispatcher.py` `NEXT_STEP` reads *"/clear, then /build-method"*: words only. `tools/fold_claim.py` read no context, and the claims ledger recorded none. **Measured:** 5 of 60 engineering build contexts since 2026-11-09 (8%) started a second build without a clear (section 9 corrects the first count of 6).
+
+**Built (bd42c7ad), pre-registered C1 to C7 in section 12.**
+- **The rule.** `tools/fold_claim.py` reads the caller's OBSERVED session id. The session id IS the context window, measured: `/clear` changes it, compaction keeps it. It writes the id as `context` on the claim row (`fold_claims.claim`) and asks `adaptive_apex/governance/clear_rule.py` `decide`.
+  - A second BUILD claim in one context is refused, with exit code 4.
+  - A record-only claim (a fault-door line, a fold, an addendum, a note) is never counted and never refused.
+  - Exempt: a returned red, an unobserved caller, and the assistant role.
+- **The route.** The refusal row is written BEFORE its words, which name the act ("report to amos-assistant so Hussain clears this session").
+  - `tools/clear_rule.py ack` marks it relayed.
+  - `alerts/rules.py` `clear_rule` pages P1 `clear_refused` after an hour unrelayed.
+  - The start hook prints a session's own unrelayed refusal.
+- **The switch.** It is the fold of an append-only flip record, ON unless a flip is authorised by `adopt_authority.resolve` against the COMMITTED ledger, bound by the name `CLEAR-SWITCH-<ON|OFF>` that the ruling's addendum must carry.
+  - The authority is re-checked on every read, so a hand-written row is ignored and paged P1 `clear_switch`.
+  - `tools/clear_rule.py flip` refuses any Claude Code session but amos-assistant.
+  - OFF records a second build and refuses nothing (P2 `clear_recorded`, in the digest).
+- **The submit to his phone (decision 3).** `tools/close_queue.py submit` writes a `context` row beside its `submitted` row. `clear_rule` pages P1 `clear_submit` once the submit is `SETTLE_S` (120 s) old, while the session's live registry entry still carries that context, so the clear itself resolves it. The assistant is not woken.
+- **Every new alert key** has its WORDED entry in `alerts/wording.py`.
+
+**Deviations from section 12, dated in the note.**
+- C6's context is its own row, not a field of the submit row, because A9 held `adaptive_apex/governance/close_queue.py` for F140. The queue module is untouched.
+- The replay gate's I3 was amended on its first run. The assistant's real claims in the window were one build plus record-only claims, so the role exemption had no real case, and a labelled synthetic assistant context now carries I3.
+
+**Evidence.**
+- `scripts/mc_cl692_clear_rule.py` replays `decide` over the transcript store from 2026-11-09 to 2026-11-13 10:00Z: GREEN, with 5 engineering contexts refused, 0 record-only claims refused, 0 assistant claims refused, and the fold-first context granted. Plants: `--plant-count-record-claims` RED on I1, I2 and I4; `--plant-no-role` RED on I3. The record is `artifacts/mc_cl692_clear_rule/gate_2026-11-13.json`.
+- `tests/test_cl692_clear_rule.py`: 31 passed, with plants RED and twins GREEN for each clause, including section 9's three record-only cases.
+
+**Suite (focused, by the 2026-11-13 FIX_DRILL rule, 3b1e0c61).**
+- New file: 31 passed.
+- The tests directly tied to the changed paths: 38 files, each passing when run alone, except `tests/test_cl611_rerun.py`.
+- After the rebase onto e5d4cdc9: `test_cl692`, `test_cl701`, `test_cl717`, `test_cl667`, `test_cl639_cl640` and `test_stop_hook_rearm` 157 passed; `test_alerts` 30 passed.
+- Before the rebase, the 39 folder-scanning tests (CL-677's selector): 625 passed.
+
+**The red bd42c7ad left, fixed in this commit (CL-544 / CL-672).** `tests/test_cl544_nul_tail_readers.py::test_no_standing_loop_reads_a_row_store_unguarded` named `adaptive_apex/governance/clear_rule.py:124 _read json.loads(s)`. The `json.loads` sat inside a `try`, but not inside a loop over `jsonl_rows.lines`, which CL-672 requires. The census docstring says why: *"A `try` alone survives a bad line, but it skips the row a restarted loop appended straight onto a NUL run along with the residue."* `_read` now passes each raw line through `jsonl_rows.lines`, and keeps raw line numbers for a whole line of garbage.
+- Plant: `test_cl544_plant_a_row_appended_onto_a_nul_run_is_read_not_dropped`, with a torn fragment, a 64-byte NUL run, then a row. RED before the fix (`['r1'] == ['r1', 'r2']`), GREEN after. A NUL run at the start of a line alone was not red, because the old `strip(" ")` already handled it.
+- Twin: `test_cl544_twin_garbage_with_no_nul_is_still_named_torn`, GREEN before and after.
+- `tests/test_cl692_clear_rule.py`: 31 collected before and 33 after (plant and twin added by function), 33 passed.
+- The read census on f3bf4999 plus this fix no longer names `clear_rule.py`. It still names three sites, none of them F172's: `adaptive_apex/governance/dispatcher.py:120 read_rows` (F160's 2c408339, my own; F160 was released 2026-11-16 under one cluster per session) and `adaptive_apex/prospecting/focus_allocator.py:144` and `:154 pending_promotion` (F170, 7b5b0979). So the census test stays red until those are fixed. Both were reported to amos-assistant for routing.
+
+LEFTOVERS: `tests/test_cl611_rerun.py::test_the_runner_queues_and_runs_the_rerun_once_the_causes_clear` hangs in `durable_replace.open_shared` at HEAD and at commits before CL-673 and CL-672, measured by a faulthandler dump and clean exports — `LIMIT — environmental on this machine since 2026-11-13, not this build; reported to amos-assistant for routing, and the close will read it`
+
+LEFTOVERS: the rule reads a claim's context only when it goes to the live ledger, so a caller passing its own ledger (a test) is ruled only if it passes `clear` — `LIMIT — every live claim goes through the live ledger, stated in fold_claim.main's docstring`
+
+LEFTOVERS: research written for a second cluster in an old context is not refused — `LIMIT — research claims nothing, as section 5 states`
+
+RULINGS: none owed. All five decisions were ruled by Hussain (dba4b93c). R-CL667-1, which the earlier F160 addenda called provisional, is RATIFIED (amos-assistant's ledger note 1e4cc20b).
+
+FILES: adaptive_apex/governance/clear_rule.py (`_read`, this commit; the rest bd42c7ad); tests/test_cl692_clear_rule.py (two tests, this commit); tools/clear_rule.py; tools/fold_claim.py; adaptive_apex/governance/fold_claims.py (`claim`); tools/close_queue.py (`cmd_submit`, `_submit_context`); adaptive_apex/alerts/rules.py (`clear_rule`, `SETTLE_S`, `evaluate`); adaptive_apex/alerts/wording.py; tools/hooks/session_start.py (`dispatch_lines`); scripts/mc_cl692_clear_rule.py; tests/test_cl692_clear_rule.py; research/R-CLEAR-PER-CLUSTER.md; artifacts/mc_cl692_clear_rule/gate_2026-11-13.json (all bd42c7ad); vault 05-build/open-items.md (fdd7e8e, the CL-692 Status cell); MILESTONE_LEDGER.md (this addendum).
+
+LEFTOVERS: the read census still names dispatcher.py read_rows and focus_allocator.py pending_promotion, so test_cl544_nul_tail_readers stays red — `LIMIT — F160 and F170 sites, reported to amos-assistant for routing, not this cluster's`

@@ -269,3 +269,27 @@ def test_c6_the_submit_tool_writes_the_context_row_after_the_queue_row():
     src = (REPO / "tools" / "close_queue.py").read_text(encoding="utf-8")
     i_sub, i_ctx = src.index("row = CQ.submit("), src.index('{"event": "context", "id": row["id"]')
     assert i_sub < i_ctx and "context=_submit_context" not in src
+
+
+def test_cl544_plant_a_row_appended_onto_a_nul_run_is_read_not_dropped(tmp_path):
+    """CL-544 / CL-672 plant: a hard stop leaves a NUL run, and the restarted
+    loop appends its next refusal straight onto it. `_read` must keep that row
+    (through `jsonl_rows.lines`); a bare `try` drops the whole line with it."""
+    p = tmp_path / "refusals.jsonl"
+    good = {"event": "refused", "id": "r1", "session": "A1"}
+    after = {"event": "refused", "id": "r2", "session": "A2"}
+    # the hard stop cut a write mid-row and zero-filled; the restart appended onto the run
+    p.write_bytes((json.dumps(good) + "\n").encode() + b'{"event": "ref' + b"\x00" * 64
+                  + (json.dumps(after) + "\n").encode())
+    rows, torn = CR._read(p)
+    assert [r["id"] for r in rows] == ["r1", "r2"]
+    assert torn == []
+
+
+def test_cl544_twin_garbage_with_no_nul_is_still_named_torn(tmp_path):
+    """The twin: a whole line of garbage, no NUL, is not crash residue and is
+    still named by its line number, as before."""
+    p = tmp_path / "refusals.jsonl"
+    p.write_text(json.dumps({"event": "refused", "id": "r1"}) + "\n{torn\n", encoding="utf-8")
+    rows, torn = CR._read(p)
+    assert [r["id"] for r in rows] == ["r1"] and torn == [2]
