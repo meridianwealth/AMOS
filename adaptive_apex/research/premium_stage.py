@@ -104,6 +104,16 @@ HOLD_INTERVAL = "1d"
 MIN_BUCKET_MEMBERS = 3
 #: R-F15-3 (self-resolved, provisional).
 CUT_BY_CLASS = True
+#: CL-744 (F15, 2026-11-16): a bucket record row for a sweep whose
+#: development window is below `bucket_verdict.MIN_BARS`. It is not a
+#: verdict and carries no trial id: no look was taken.
+DOMAIN_WAIT = "domain_wait"
+#: The words `bucket_verdict.read` puts in a below-domain reason, which the
+#: stage resolved into the pool before CL-744 (`f"bucket verdict
+#: {verdict}; {reason}"`). Only such a resolution is a spend without a look.
+_BELOW_DOMAIN_MARK = "below the verdict's domain of"
+#: The suffix of the ONE successor look a below-domain spend may take.
+SUCCESSOR_SUFFIX = "-INDOMAIN"
 _SCREEN_FORM = re.compile(r"hold-screen dev_sr=(-?[0-9.eE+-]+|nan) psr=(-?[0-9.eE+-]+|nan) nominate=(True|False)")
 
 
@@ -154,7 +164,17 @@ class PremiumStage:
         #: The pool's ids, read ONCE (the pool holds tens of thousands of rows
         #: and the loop observes hundreds of instruments a sweep); every id
         #: this stage registers is added as it is written.
-        self._ids = {t.trial_id for t in self._pool_rows()}
+        _rows = list(self._pool_rows())
+        self._ids = {t.trial_id for t in _rows}
+        #: CL-744: bucket screens resolved UNMEASURED BELOW the domain before
+        #: the fix (the live pool's two of 2026-10-29). They were registered
+        #: but read no statistic, so each may take ONE successor look.
+        self._spent_below_domain = {
+            t.trial_id for t in _rows
+            if t.trial_id.startswith("BUCKET-SCREEN-")
+            and _BELOW_DOMAIN_MARK in (t.result_summary or "")
+            and (t.result_summary or "").startswith(
+                f"bucket verdict {bv.UNMEASURED};")}
         self._dated: Dict[str, List[Tuple[str, float]]] = {}
         self._cost: Dict[str, float] = {}
         #: F10 / CL-503: (cost source, cost basis) per symbol, as the loop
@@ -448,6 +468,22 @@ class PremiumStage:
                      f"— registration need recorded ({self.needs.name})")
 
     # ------------------------------------------------------------ per sweep
+    def _look_id(self, base: str) -> Optional[str]:
+        """CL-744: the id a bucket's ONE in-domain look registers under, or
+        None where that look was already taken.
+
+        `base` unregistered -> `base`. `base` spent by a below-domain
+        resolution before CL-744 (no statistic read) -> `base` +
+        SUCCESSOR_SUFFIX, once; the spent trial stays in the pool and in
+        every count that reads it (conservative, never deleted). Any other
+        registered `base` was a look -> None."""
+        if base not in self._ids:
+            return base
+        succ = base + SUCCESSOR_SUFFIX
+        if base in self._spent_below_domain and succ not in self._ids:
+            return succ
+        return None
+
     def groups(self) -> Dict[Tuple[str, str], List[str]]:
         out: Dict[Tuple[str, str], List[str]] = {}
         for sym in sorted(self._dated):
@@ -472,9 +508,27 @@ class PremiumStage:
             from adaptive_apex.research.holdout import boundary_for_dated
             dev_n = boundary_for_dated(dated).index
             R = np.array([[maps[m][d] for d in dates] for m in members])
-            sid = (f"BUCKET-SCREEN-{bucket}-{cls}-{self.cut_version}-"
-                   f"{HOLD_INTERVAL}").upper()
-            if sid in self._ids:
+            base = (f"BUCKET-SCREEN-{bucket}-{cls}-{self.cut_version}-"
+                    f"{HOLD_INTERVAL}").upper()
+            sid = self._look_id(base)
+            if sid is None:
+                continue                          # looked in the domain: once per cut
+            if dev_n < bv.MIN_BARS:
+                # CL-744: below the declared domain the verdict returns no
+                # statistic and nominates nothing, so it is NOT a look and
+                # spends no id. The wait is recorded, and the bucket is read
+                # (once, registered first) at the first sweep in the domain.
+                rec = {"kind": DOMAIN_WAIT, "run_on": self.run_on,
+                       "bucket": bucket, "asset_class": cls,
+                       "cut_version": self.cut_version, "trial_id": None,
+                       "verdict": bv.UNMEASURED, "n_members": len(members),
+                       "dev_bars": dev_n, "domain_bars": bv.MIN_BARS,
+                       "reason": (f"{dev_n} development bars is below the "
+                                  f"verdict's domain of {bv.MIN_BARS}: no look "
+                                  "is taken and no trial registered (CL-744)"),
+                       "stage": VERSION}
+                self._append(self.bucket_record, rec)
+                rows.append(rec)
                 continue
             register(self.pool, Trial(
                 trial_id=sid, date=self.run_on, trial_type=TrialType.EPISODE,

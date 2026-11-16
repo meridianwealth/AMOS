@@ -271,3 +271,78 @@ def test_the_loop_calls_the_stage_and_the_quota_member():
     assert "_PREMIUM.observe(" in src and "_PREMIUM.sweep_end()" in src
     assert "_QUOTA_MEMBER.get(_qkey, sym) == sym" in src
     assert "choose_quota_member" in src
+
+
+# ------------------------------------------------------------ CL-744
+def _bucket_sweep(tmp_path, n):
+    """One sweep of three crypto members of n bars each over the SAME pool."""
+    members = ["A-USD.CC", "B-USD.CC", "C-USD.CC"]
+    st = _stage(tmp_path, bucket_of={m: "ebkt-001" for m in members})
+    for i, m in enumerate(members):
+        s = _series(10 + i, n=n, sr=1.2)
+        st.observe(sym=m, interval="1d", series=s, labels={d: "x" for d, _ in s},
+                   cost=0.001)
+    return st, st.sweep_end()
+
+
+def test_cl744_plant_a_bucket_below_the_domain_is_read_once_it_enters_it(tmp_path):
+    """RED on HEAD: a sweep below the 750-bar domain spent the bucket's one
+    screen for the cut, so the later in-domain sweep read nothing."""
+    _, first = _bucket_sweep(tmp_path, n=900)                 # dev ~674 bars
+    assert all(r["verdict"] == bv.UNMEASURED for r in first)
+    _, second = _bucket_sweep(tmp_path, n=1200)               # dev ~899 bars
+    verdicts = [r for r in second if r["kind"] == "verdict"]
+    assert len(verdicts) == 1 and verdicts[0]["verdict"] != bv.UNMEASURED
+    assert verdicts[0]["dev_bars"] >= bv.MIN_BARS
+
+
+def test_cl744_twin_an_in_domain_bucket_is_still_read_once_per_cut(tmp_path):
+    """GREEN on HEAD and after: a look IN the domain stays once per cut."""
+    _, first = _bucket_sweep(tmp_path, n=1200)
+    assert [r["verdict"] != bv.UNMEASURED for r in first if r["kind"] == "verdict"] == [True]
+    _, second = _bucket_sweep(tmp_path, n=1600)
+    assert [r for r in second if r["kind"] == "verdict"] == []
+
+
+def test_cl744_a_below_domain_sweep_registers_no_trial_and_records_the_wait(tmp_path):
+    _, rows = _bucket_sweep(tmp_path, n=900)
+    assert [r["kind"] for r in rows] == ["domain_wait"]
+    assert rows[0]["trial_id"] is None and rows[0]["dev_bars"] < bv.MIN_BARS
+    pool = tmp_path / "pool.jsonl"
+    ids = {t.trial_id for t in read(pool)} if pool.exists() else set()
+    assert not any(i.startswith("BUCKET-SCREEN-") for i in ids)
+
+
+def test_cl744_a_legacy_below_domain_spend_gets_one_successor_look(tmp_path):
+    """The live pool's shape of 2026-10-29: the screen id registered and
+    resolved UNMEASURED below the domain. The in-domain look takes the
+    successor id once; the legacy trial stays counted."""
+    from adaptive_apex.research.trial_registry import Trial, TrialType, register, resolve
+    sid = "BUCKET-SCREEN-EBKT-001-CRYPTO-EBKT-TEST-1D"
+    pool = tmp_path / "pool.jsonl"
+    register(pool, Trial(trial_id=sid, date="2026-10-29", trial_type=TrialType.EPISODE,
+                         instrument_bar_size="ebkt-001:crypto 1d",
+                         basis="the live pool shape of 2026-10-29, a screen spent below the domain"))
+    resolve(pool, sid, date="2026-10-29", result_summary=(
+        "bucket verdict UNMEASURED; 674 bars is below the verdict's domain of "
+        "750: a single-name bucket is not told apart there"))
+    _, rows = _bucket_sweep(tmp_path, n=1200)
+    v = [r for r in rows if r["kind"] == "verdict"]
+    assert len(v) == 1 and v[0]["trial_id"] == sid + "-INDOMAIN"
+    assert {t.trial_id for t in read(pool)} >= {sid, sid + "-INDOMAIN"}
+    _, again = _bucket_sweep(tmp_path, n=1600)
+    assert [r for r in again if r["kind"] == "verdict"] == []
+
+
+def test_cl744_an_in_domain_unmeasured_reading_is_a_spent_look(tmp_path):
+    """Only a reading BELOW the domain is not a look; any other resolved
+    screen keeps the id spent."""
+    from adaptive_apex.research.trial_registry import Trial, TrialType, register, resolve
+    sid = "BUCKET-SCREEN-EBKT-001-CRYPTO-EBKT-TEST-1D"
+    pool = tmp_path / "pool.jsonl"
+    register(pool, Trial(trial_id=sid, date="2026-10-29", trial_type=TrialType.EPISODE,
+                         instrument_bar_size="ebkt-001:crypto 1d",
+                         basis="the live pool shape of 2026-10-29, a screen spent below the domain"))
+    resolve(pool, sid, date="2026-10-29", result_summary="bucket verdict NO_EDGE; x")
+    _, rows = _bucket_sweep(tmp_path, n=1200)
+    assert [r for r in rows if r["kind"] == "verdict"] == []
