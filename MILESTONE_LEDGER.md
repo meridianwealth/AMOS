@@ -102455,3 +102455,30 @@ Hussain deferred CL-04 in the assistant session ("yes", ledger note 61767ca7, un
 
 RULINGS: CL-04 RULED by Hussain 2026-11-16, *"yes"*: the question is held and asked again once two live DISLOCATION episodes have occurred or new evidence arrives, as ledger note 61767ca7 records, R-CL04-1 option A's re-ask trigger.
 FILES: `MILESTONE_LEDGER.md` (this addendum).
+
+## Addendum 1236 — F140-CLOSE-COST: CL-731 route 2 FIXED. No standing loop reaches the close machinery any more, measured with the census's own `loop_reach`; the F98 census is GREEN (session A9, worktree wt-A9; 2026-11-16)
+
+**The aim** (amos-assistant, who made A9 the one owner): no standing loop reaches the close machinery, measured with `store_write_census.loop_reach` before and after.
+
+**Before:** the alerts and executor loops each reached 527 files, at A5's cb248c7e. **After addendum 1233:** 470. The one path left was `scripts/loop_alerts.py` -> `alerts/rules.py` `disk_space` (0070d78b) -> `estate_copies` -> `scratch.make_root`. `disk_space` only reads the temp census.
+
+**Built.**
+- `adaptive_apex/governance/scratch_owner.py` (the owner record, read-only), re-exported by `scratch`.
+- `adaptive_apex/governance/estate_census.py` (the family prefixes and census, read-only), re-exported by `estate_copies`.
+- `alerts/rules.disk_space` reads `estate_census`.
+
+**After:** 470 files each, and no close file is reached.
+
+**Plants.** `tests/test_cl731_loop_reach.py`: the loop plant was RED on 9d98ae2e and is GREEN now. The twin shows the same census from both modules.
+
+**Tests.** Focused over the seven changed paths (31 files) plus the F98 census: 804 collected, 802 passed, 1 skipped, 1 failed.
+- The failure was `tests/test_cl717_disk_watch.py::test_the_page_names_the_temp_census`, stubbing the old `estate_copies.census` seam. It was repointed to `estate_census`, an import line edited by function identity, with what it asserts unchanged. That file is now 16 passed.
+- `tests/test_f98_store_writes.py` is GREEN.
+
+Research: `research/R-CL731-loop-reach.md`, section "Route 2".
+
+LEFTOVERS: scratch.make_root reaches the alerts and executor loops through alerts/rules.py importing estate_copies — `CL-731 — DONE in this addendum, no longer routed to A5`
+
+RULINGS: none owed.
+
+FILES: adaptive_apex/governance/scratch_owner.py; adaptive_apex/governance/estate_census.py; adaptive_apex/governance/scratch.py (`owner`, `OWNER_FILE`); adaptive_apex/governance/estate_copies.py (`census`, `_family`, the prefixes); adaptive_apex/alerts/rules.py (`disk_space`); tests/test_cl731_loop_reach.py; tests/test_cl717_disk_watch.py (`test_the_page_names_the_temp_census`); research/R-CL731-loop-reach.md.

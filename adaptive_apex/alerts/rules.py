@@ -819,7 +819,8 @@ def disk_space(root: str, *, now: float) -> Tuple[List[Candidate], List[str]]:
         lines = [DW.describe(r), f"{r['tier']} because {r['reason']}"]
         if "temp" in (r.get("roles") or []):
             try:
-                from adaptive_apex.governance import estate_copies as EC
+                # CL-731: the read-only census, not estate_copies (the close's maker of estate copies)
+                from adaptive_apex.governance import estate_census as EC
                 cen = EC.census()
                 n = sum(c["folders"] for c in cen.values())
                 if n:

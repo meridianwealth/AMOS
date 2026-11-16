@@ -123,7 +123,8 @@ def test_observe_records_an_unreadable_volume(tmp_path):
 
 
 def test_the_page_names_the_temp_census(tmp_path, monkeypatch):
-    from adaptive_apex.governance import estate_copies as EC
+    # CL-731 (2026-11-16): the page reads the read-only census module, which estate_copies re-exports
+    from adaptive_apex.governance import estate_census as EC
     monkeypatch.setattr(EC, "census", lambda base=None: {
         EC.INVENTORY: {"folders": 483, "owned": 0, "unreadable": 15},
         EC.BASE: {"folders": 0, "owned": 0, "unreadable": 0}})

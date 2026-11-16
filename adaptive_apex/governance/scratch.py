@@ -42,8 +42,8 @@ ENV_KEYS = ("TMPDIR", "TEMP", "TMP")
 #: path limit (a deep `--basetemp` has made git tests fail "Filename too long").
 GATE_PREFIX = "ag-"
 SUITE_PREFIX = "as-"
-#: The owner record inside each root.
-OWNER_FILE = ".scratch-owner.json"
+#: The owner record inside each root; F140 / CL-731: named and read in `scratch_owner`, re-exported here.
+from adaptive_apex.governance.scratch_owner import OWNER_FILE, owner  # noqa: E402,F401
 #: Set in a pytest session's environment: a process that inherits it is a
 #: worker or a nested run of that session and neither makes nor removes a root.
 ENV_SUITE = "AMOS_SUITE_SCRATCH"
@@ -100,14 +100,6 @@ def make_root(prefix: str, base=None) -> Path:
         json.dumps({"pid": pid, "create_time": _create_time(pid), "made": time.time()}),
         encoding="utf-8")
     return root
-
-
-def owner(root) -> Optional[dict]:
-    try:
-        rec = json.loads((Path(root) / OWNER_FILE).read_text(encoding="utf-8"))
-        return rec if isinstance(rec, dict) else None
-    except (OSError, ValueError):
-        return None
 
 
 def _alive(rec: Mapping) -> Optional[bool]:

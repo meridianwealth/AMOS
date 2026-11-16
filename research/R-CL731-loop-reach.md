@@ -54,3 +54,27 @@ No external source moves this. It is the estate's own CL-601 rule, applied again
 - It is not CL-731's chain, so it is routed to amos-assistant and not touched here.
 
 **Agreement:** the walker, the census and CL-601's docstring agree on the close's reach. **Disagreement:** none.
+
+## Route 2, 2026-11-16, same day (session A9): the census at the loop, before and after
+
+amos-assistant made A9 the one owner of CL-731. The aim is that no standing loop reaches the close machinery, measured with `store_write_census.loop_reach`.
+
+**Before** (A5's census at cb248c7e): the alerts and executor loops each reached 527 files. Among them were `handoff_check`, through the dispatcher, `assignment_health` and `red_cause_probe`, plus `estate_copies` and `scratch`.
+
+**After route 1** (9d98ae2e): 470 files each. The only close files left were `estate_copies` and `scratch`, by one path: `scripts/loop_alerts.py` -> `alerts/rules.py` (`disk_space`, A5 F182 / CL-717, 0070d78b) -> `estate_copies` -> `scratch`. Traced shortest-path on the census's own import edges.
+
+**Gap.** `disk_space` only READS the temp-folder census. But the census lived in `estate_copies`, the close's maker of estate copies, which imports `scratch` and so `make_root`'s in-place owner write.
+
+**Built.**
+- `governance/scratch_owner.py` holds `OWNER_FILE` and `owner`, read-only. `scratch` re-exports both.
+- `governance/estate_census.py` holds the family prefixes, `family` and `census`, read-only. `estate_copies` re-exports them (`_family` is now `family`).
+- `rules.disk_space` imports `estate_census`.
+- No behaviour moved: the twin asserts the same census from both modules on a planted temp folder.
+
+**After route 2:** alerts and executor each reach 470 files, and **no close file** (handoff_check, release_gates, red_cause_probe, estate_copies, scratch, sealed_suite, release).
+
+**Plants:**
+- `test_plant_no_standing_loop_reaches_the_close_machinery` was RED on 9d98ae2e and is GREEN now.
+- `test_twin_the_read_only_census_reads_what_the_estate_census_read` is GREEN.
+
+**Tests.** Focused over the seven changed paths (31 files) plus `test_f98_store_writes`: 804 collected, 802 passed, 1 skipped, 1 failed. The failure was `test_cl717_disk_watch.py::test_the_page_names_the_temp_census`, which stubbed `estate_copies.census`, the old seam. Its stub now targets `estate_census` (one import line, edited by function identity); what it asserts is unchanged. That file is now 16 passed. **Both F98 census tests are GREEN.**

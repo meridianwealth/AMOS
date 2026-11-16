@@ -56,19 +56,11 @@ from typing import Callable, Dict, Iterator, List, Mapping, Optional
 
 from adaptive_apex.governance import scratch
 
-#: `_hermetic_release`'s base: an estate copy plus a commit export linked to it.
-INVENTORY = "amos-release-inventory-"
-#: `_compared_suite`'s base: the previous release's commit, linked to the twin's copy.
-BASE = "amos-release-base-"
-#: `replay_against_current`'s two replay files.
-REPLAY = "amos-replay-"
-#: `tools/promote.py`'s candidate export for the replay (linked to the live tree; promote unlinks it).
-PROMOTE_REPLAY = "amos-promote-replay-"
-PREFIXES = (INVENTORY, BASE, REPLAY, PROMOTE_REPLAY)
-
-
-def _family(name: str) -> Optional[str]:
-    return next((p for p in PREFIXES if name.startswith(p)), None)
+# F140 / CL-731 (2026-11-16): the family's names and its read-only census live in `estate_census`, which the
+# alerts loop reads without carrying this maker into its closure. Re-exported here unchanged.
+from adaptive_apex.governance.estate_census import (BASE, INVENTORY, PREFIXES,  # noqa: E402,F401
+                                                    PROMOTE_REPLAY, REPLAY, census)
+from adaptive_apex.governance.estate_census import family as _family  # noqa: E402
 
 
 def _junction_target(p: str) -> Optional[str]:
@@ -198,31 +190,6 @@ def sweep(base=None, *, alive: Callable[[Mapping], Optional[bool]] = _alive) -> 
             out["live"].append(e.path)
         else:
             out["unknown"].append(e.path)
-    return out
-
-
-def census(base=None) -> Dict[str, Dict[str, int]]:
-    """{prefix: {"folders", "owned", "unreadable"}}: what of this family sits in
-    the temp folder now. Reads names and owner records only, never sizes (a
-    size scan over the backlog ran past 300 s, the row's own measurement)."""
-    base = Path(base) if base is not None else Path(tempfile.gettempdir())
-    out = {p: {"folders": 0, "owned": 0, "unreadable": 0} for p in PREFIXES}
-    try:
-        it = list(os.scandir(base))
-    except OSError:
-        return out
-    for e in it:
-        p = _family(e.name)
-        if not p or not e.is_dir(follow_symlinks=False):
-            continue
-        out[p]["folders"] += 1
-        try:
-            os.listdir(e.path)
-        except OSError:
-            out[p]["unreadable"] += 1
-            continue
-        if scratch.owner(e.path) is not None:
-            out[p]["owned"] += 1
     return out
 
 
