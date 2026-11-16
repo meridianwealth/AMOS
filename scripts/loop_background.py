@@ -700,9 +700,20 @@ from adaptive_apex.strategy_testing.kill_criteria import (    # noqa: E402
 from adaptive_apex.research import spec_ensemble as _se       # noqa: E402
 from adaptive_apex.research import station_doors as _sd       # noqa: E402
 from adaptive_apex.research.holdout import boundary_for_dated
+from adaptive_apex.research import pit_replay as _pit   # CL-721
+
+#: CL-721: the pool's first looks and the replay ledger's looks, each folded
+#: incrementally for the life of the process (the pool is ~147 MB).
+_FIRST_LOOKS = _pit.FirstLookIndex()
+_REPLAY_LOOKS = _pit.ReplayLedgerIndex()
 from adaptive_apex.governance import jsonl_rows as _jsonl_rows  # CL-672
 
 POOL = REPO / "data" / "trials" / "kc4_pool.jsonl"
+#: CL-721 (R-L02-1, RATIFIED 1f14895b): the holdout reservations, written at a
+#: cell's first visit, and the point-in-time replay ledger the judge records
+#: one look into. Both beside the pool, as their modules place them.
+RESERVATIONS = REPO / "data" / "trials" / "holdout_reservations.jsonl"
+REPLAY_LEDGER = REPO / "data" / "trials" / "pit_replays.jsonl"
 STATE = REPO / "data" / "loop_state"
 PROGRESS = STATE / "bg_progress.jsonl"
 PASSES = STATE / "bg_passes.jsonl"
@@ -2462,6 +2473,19 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
     # struck; `class_dial` stays defined, retired, for the record it wrote.
     lag_shadow = stale_share_shadow_for(inst_key, interval,
                                         series[:dev_end_i])
+    # CL-721 (R-L02-1, RATIFIED by Hussain, 1f14895b): the point-in-time
+    # replay, in the same act as the holdout read just above, on the same
+    # bars, through the live paper engine. RECORDED ONLY: `_paper_replay` is
+    # written onto the row and read by no verdict here (CL-721 "a": decide only
+    # once the owed simulations show it should). Never forward evidence
+    # (R-L02-2). The judged object is replayed: the station when one was judged.
+    _paper_replay = _pit.replay_judged(
+        sid=sid, family=family, instrument=inst_key, bar_size=interval,
+        series=series, dev_end_i=dev_end_i, params=candidate,
+        candidate_basis="pre-registered", cost_side=cost / 2.0, labels=labels,
+        pool_path=POOL, reservation_path=RESERVATIONS, ledger_path=REPLAY_LEDGER,
+        run_on=run_on, first_looks=_FIRST_LOOKS, looks=_REPLAY_LOOKS,
+        station_record=(_sb.station.record() if _sb is not None else None))
 
     g1 = assemble(
         observations=len(held), min_track_record=mintrl,
@@ -2761,6 +2785,8 @@ def judge_survivor(sid, family, inst_key, series, labels, cost, trips,
         # F02 / CL-03 (addendum 623): the stale-share door in SHADOW — what
         # it WOULD reject; `gates` is False and nothing below reads it.
         "regime_lag_shadow": lag_shadow,
+        # CL-721: the replay's record, never a verdict input (R-L02-1, R-L02-2)
+        "paper_replay": _paper_replay,
         "kc1_ratio": kc.kc1_ratio,
         "kc1_benchmark_met": kc.kc1_benchmark_met,
         "kc4_spa_p": spa.p_consistent, "kc4_pass": kc4,
@@ -3833,6 +3859,19 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
                  for i in range(rs.WARMUP, len(series))]
         dated = [(d, r) for d, r in dated if d in labels]
         dev_n = boundary_for_dated(dated).index
+        # CL-721 (R-L02-1, RATIFIED 1f14895b): the holdout RESERVATION at the
+        # cell's first visit, before its first holdout read, RECORDING only.
+        # Once per (instrument, interval): an existing reservation is never
+        # re-written, and a failure is logged, never the cell's end.
+        from adaptive_apex.research.holdout import reserve_dated
+        from adaptive_apex.research.holdout_reservation import lookup as _res_lookup
+        if _res_lookup(str(RESERVATIONS), sym, hunt_iv) is None:
+            try:
+                reserve_dated(str(RESERVATIONS), dated, instrument=sym,
+                              bar_size=hunt_iv, reserved_on=cell_run_on)
+            except Exception as exc:              # noqa: BLE001 - a record only
+                log(f"  holdout reservation not written for {sym} {hunt_iv}: "
+                    f"{type(exc).__name__}: {exc}"[:300])
         # positions ONCE per cell: turnover and per-trip capture
         # are MEASURED on this instrument at this interval, not
         # read from a global constant (addendum 162's toll rule)

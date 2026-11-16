@@ -100,7 +100,7 @@ from typing import Mapping, Optional, Sequence
 
 from adaptive_apex.research.holdout_reservation import Reservation
 from adaptive_apex.research.pilot_test import round_trips
-from adaptive_apex.testing.t1_paper import step_paper
+from adaptive_apex.testing.t1_paper import step_paper, step_paper_averaged
 
 #: The level the permutation p is REPORTED against — KC4's ruled level, cited.
 PERMUTATION_LEVEL = 0.05
@@ -252,9 +252,14 @@ def replay_window(*, strategy_id: str, family: str, instrument: str, candidate: 
     state = store / f"replay_state_{strategy_id}.jsonl"
     tele = store / f"replay_telemetry_{strategy_id}.jsonl"
     start_after = series[warm + dev_n - 1][0]
-    r = step_paper(state, tele, strategy_id=f"REPLAY-{strategy_id}", family=family,
-                   instrument=instrument, params=dict(candidate), series=series,
-                   cost_side=cost_side, start_after=start_after)
+    # CL-721: the creation judge judges the STATION (F12, addendum 814), so a
+    # station is replayed on the averaged engine, the one T1 trades it on; a
+    # point keeps `step_paper` exactly as before.
+    from adaptive_apex.testing.averaged_position import is_station
+    engine = step_paper_averaged if is_station(candidate) else step_paper
+    r = engine(state, tele, strategy_id=f"REPLAY-{strategy_id}", family=family,
+               instrument=instrument, params=dict(candidate), series=series,
+               cost_side=cost_side, start_after=start_after)
     eq = [p["equity"] for p in r["equity_points"]]
     rets = [eq[i] / eq[i - 1] - 1 for i in range(1, len(eq))]
     win_pos = list(positions[dev_n:])
@@ -298,7 +303,10 @@ def _rows(path):
     if not p.exists():
         return []
     out = []
-    for line in p.read_text(encoding="utf-8").splitlines():
+    # CL-721: a standing loop reaches this reader now, so its lines pass the
+    # estate's NUL-residue guard first (F98 / CL-672, `jsonl_rows.lines`).
+    from adaptive_apex.governance import jsonl_rows as _jr
+    for line in _jr.lines(p.read_text(encoding="utf-8").splitlines(), str(p)):
         if line.strip():
             try:
                 out.append(json.loads(line))
@@ -308,12 +316,17 @@ def _rows(path):
 
 
 def record_replay(path, result: ReplayResult, *, replay_on: str, timing: Optional[Mapping] = None,
-                  relook: bool = False) -> dict:
+                  relook: bool = False, known: Optional[dict] = None) -> dict:
     """One look per window per strategy, append-only. A second look needs
     `relook=True` and is written as the counted look it is (addendum 380)."""
     key = (result.strategy_id, result.window_start, result.window_end)
-    prior = [r for r in _rows(path)
-             if (r.get("strategy_id"), r.get("window_start"), r.get("window_end")) == key]
+    if known is not None:
+        # CL-721: a caller holding the ledger's index (`ReplayLedgerIndex`) is
+        # not made to re-read the whole ledger for every judged cell.
+        prior = [None] * int(known.get(key, 0))
+    else:
+        prior = [r for r in _rows(path)
+                 if (r.get("strategy_id"), r.get("window_start"), r.get("window_end")) == key]
     if prior and not relook:
         raise ReplayRefused(
             f"{result.strategy_id} has already been replayed on {result.window_start}..{result.window_end} "
@@ -331,6 +344,210 @@ def record_replay(path, result: ReplayResult, *, replay_on: str, timing: Optiona
         "kind": "pit_replay",
     }
     os.makedirs(os.path.dirname(str(path)) or ".", exist_ok=True)
-    with open(path, "a", encoding="utf-8") as fh:
-        fh.write(json.dumps(row, sort_keys=True, default=str) + "\n")
+    # CL-721: written by a standing loop now, so through the estate's one
+    # whole-row append under its lock (F98), never a bare open("a").
+    from adaptive_apex.governance.locked_append import append_line
+    append_line(path, json.dumps(row, sort_keys=True, default=str))
+    if known is not None:
+        known[key] = int(known.get(key, 0)) + 1
     return row
+
+
+# --------------------------------------------------------------------------
+# CL-721 (F01): the replay inside the creation judge, RECORD ONLY
+# --------------------------------------------------------------------------
+#
+# RULED by Hussain: CL-721 "a" (ledger 98402954), record first and decide only
+# once the owed simulations show it should; R-L02-1 (1f14895b), the replay runs
+# INSIDE the judge in the same act as its holdout read, and the reservation at
+# a cell's first visit; R-L02-2 (2e7ed7a7), a replay of the window a strategy
+# was selected on NEVER counts as forward evidence for sizing, even ADMISSIBLE.
+# Design: research/R-L02-replay-walkforward-wiring.md (A7); build note
+# research/R-CL721-replay-record-wiring.md.
+
+#: R-L02-2, written on every block so no reader can take the figure as sizing
+#: evidence: the replayed window is the one the judge selected the strategy on.
+NOT_FORWARD_EVIDENCE = (
+    "R-L02-2 (RATIFIED by Hussain, 2026-11-16): a replay of the window the "
+    "strategy was selected on never counts as forward evidence for sizing, "
+    "even when ADMISSIBLE; sizing evidence stays the forward paper record")
+
+
+class _AppendFold:
+    """Folds an append-only JSON-lines store INCREMENTALLY: each read takes
+    only the bytes appended since the last one (the trial pool is ~147 MB and
+    a standing loop judges thousands of cells). Lines go through the estate's
+    NUL-residue guard (`jsonl_rows.lines`, F98 / CL-672). A store that shrank
+    (rewound or replaced) is folded again from its start."""
+
+    def __init__(self):
+        self.path, self.offset = None, 0
+        self._reset()
+
+    def _reset(self):
+        raise NotImplementedError
+
+    def _fold(self, row: Mapping) -> None:
+        raise NotImplementedError
+
+    def refresh(self, path) -> None:
+        from adaptive_apex.governance import jsonl_rows as _jr
+        p = os.fspath(path)
+        if p != self.path:
+            self.path, self.offset = p, 0
+            self._reset()
+        if not os.path.exists(p):
+            return
+        size = os.path.getsize(p)
+        if size < self.offset:
+            self.offset = 0
+            self._reset()
+        if size == self.offset:
+            return
+        with open(p, "rb") as fh:
+            fh.seek(self.offset)
+            chunk = fh.read(size - self.offset)
+        end = chunk.rfind(b"\n")
+        if end < 0:
+            return                      # a row still being written: next read
+        for raw in _jr.lines(chunk[:end + 1].splitlines()):
+            raw = raw.strip()
+            if not raw:
+                continue
+            try:
+                row = json.loads(raw)
+            except ValueError:
+                continue
+            if isinstance(row, dict):
+                self._fold(row)
+        self.offset += end + 1
+
+
+class FirstLookIndex(_AppendFold):
+    """`first_look` over the pool, folded incrementally: (instrument, family)
+    -> the earliest (date, trial_id) of a REGISTERED trial. Same rule as
+    `first_look`, which stays the one definition for a list of rows."""
+
+    def _reset(self):
+        self.best = {}
+
+    def _fold(self, r):
+        if r.get("event") != "REGISTERED":
+            return
+        ibs = str(r.get("instrument_bar_size") or "")
+        k = (ibs.split(" ")[0], r.get("family"))
+        d = r.get("date") or ""
+        cur = self.best.get(k)
+        if cur is None or d < cur[0]:
+            self.best[k] = (d, r.get("trial_id"))
+
+    def first_look(self, path, *, instrument: str, family: str):
+        self.refresh(path)
+        return self.best.get((instrument, family), (None, None))
+
+
+class ReplayLedgerIndex(_AppendFold):
+    """(strategy_id, window_start, window_end) -> looks on record, so
+    `record_replay`'s one-look rule is kept without re-reading the ledger."""
+
+    def _reset(self):
+        self.looks = {}
+
+    def _fold(self, r):
+        k = (r.get("strategy_id"), r.get("window_start"), r.get("window_end"))
+        self.looks[k] = self.looks.get(k, 0) + 1
+
+
+def judged_positions(family: str, params: Mapping, series: Sequence) -> list:
+    """The judged object's position at every series bar from WARMUP: the
+    station's p-bar on the averaged engine's own definition (`position_path`),
+    or the point's 0/1 walk of `run_specifications.SINGLE` (L01)."""
+    import scripts.run_specifications as rs
+    from adaptive_apex.testing.averaged_position import is_station, position_path
+    warm = rs.WARMUP
+    if is_station(params):
+        path = position_path(family, params, series)
+        return [float(path.get(series[i][0], 0.0)) for i in range(warm, len(series))]
+    fn, pos, out = rs.SINGLE[family], 0, []
+    for i in range(warm, len(series)):
+        pos = fn(series, i, dict(params), pos)
+        out.append(pos)
+    return out
+
+
+def replay_judged(*, sid: str, family: str, instrument: str, bar_size: str,
+                  series: Sequence, dev_end_i: int, params: Mapping,
+                  candidate_basis: str, cost_side: float, labels: Mapping,
+                  pool_path, reservation_path, ledger_path, run_on: str,
+                  first_looks: Optional[FirstLookIndex] = None,
+                  looks: Optional[ReplayLedgerIndex] = None,
+                  station_record: Optional[Mapping] = None) -> dict:
+    """The replay the creation judge runs in its own act (R-L02-1): the paper
+    engine over exactly the holdout it just read, one look recorded in the
+    replay ledger, and the block for the judged row. RECORDS ONLY: nothing in
+    the block is read by a verdict, and `forward_evidence` is always False
+    (R-L02-2). Never raises: a refusal or a failure is the block's state.
+
+    `dev_end_i` is the judge's own: the series index one past the last
+    development bar, so the holdout is `series[dev_end_i:]`.
+
+    `station_record` is the judge's station (`sb.station.record()`): when given,
+    the replayed params are the ones the forward stage would trade, derived by
+    the intake's own `averaged_position.derived_params` (scope and convention
+    version included), and `params` is ignored."""
+    import scripts.run_specifications as rs
+    from adaptive_apex.research.holdout_reservation import lookup
+    from adaptive_apex.testing.averaged_position import derived_params, is_station
+    block = {"decides": False, "forward_evidence": False,
+             "forward_evidence_reason": NOT_FORWARD_EVIDENCE,
+             "engine": "averaged" if (station_record is not None or is_station(params)) else "point",
+             "candidate_basis": candidate_basis}
+    try:
+        if station_record is not None:
+            params = derived_params({"family": family, "instrument": instrument,
+                                     "interval": bar_size, "judged_object": dict(station_record)},
+                                    on=run_on)
+        if candidate_basis not in CANDIDATE_BASES:
+            raise ReplayRefused(f"candidate_basis {candidate_basis!r} is not one of {CANDIDATE_BASES}")
+        dev_n = int(dev_end_i) - rs.WARMUP
+        res = lookup(os.fspath(reservation_path), instrument, bar_size)
+        fl = first_looks or FirstLookIndex()
+        look_on, look_id = fl.first_look(pool_path, instrument=instrument, family=family)
+        adm = admissibility(res, first_look_on=look_on, first_look_id=look_id)
+        import tempfile
+        with tempfile.TemporaryDirectory(prefix="pit_replay_") as td:
+            result = replay_window(
+                strategy_id=sid, family=family, instrument=instrument, candidate=dict(params),
+                candidate_basis=candidate_basis, series=series, dev_n=dev_n,
+                cost_side=cost_side, positions=judged_positions(family, params, series),
+                regime_labels=labels, admissibility=adm, replay_store_dir=td)
+        idx = looks
+        if idx is not None:
+            idx.refresh(ledger_path)
+        known = idx.looks if idx is not None else None
+        key = (result.strategy_id, result.window_start, result.window_end)
+        prior = (known.get(key, 0) if known is not None else
+                 sum(1 for r in _rows(ledger_path)
+                     if (r.get("strategy_id"), r.get("window_start"), r.get("window_end")) == key))
+        block.update(
+            window_start=result.window_start, window_end=result.window_end,
+            window_bars=result.window_bars, paper_trades=result.paper_trades,
+            paper_sharpe=result.paper_sharpe, paper_net_return=result.paper_net_return,
+            round_trips_completed=result.round_trips_completed,
+            regimes_spanned=result.regimes_spanned, admissibility=adm.state,
+            admissibility_reason=adm.reason, reserved_on=adm.reserved_on,
+            first_look_on=adm.first_look_on)
+        if prior:
+            block.update(state="already_replayed", looks_on_record=prior,
+                         reason="one look per window: this window is already on the replay "
+                                "ledger, and a second look is a counted relook, never a re-run")
+            return block
+        row = record_replay(ledger_path, result, replay_on=run_on, known=known)
+        block.update(state="replayed", look_number=row["look_number"])
+        return block
+    except ReplayRefused as exc:
+        block.update(state="refused", reason=str(exc)[:400])
+        return block
+    except Exception as exc:                        # noqa: BLE001 - a record never stops a judgement
+        block.update(state="error", reason=f"{type(exc).__name__}: {exc}"[:400])
+        return block
