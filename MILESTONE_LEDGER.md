@@ -102388,3 +102388,26 @@ RULINGS: none asked. CL-716 RULED by Hussain, *"recommendation taken"* (the note
 FILES. `adaptive_apex/testing/t2_live_gate.py`, `adaptive_apex/testing/scheduler.py`, `scripts/t2_live_run.py`, `tests/test_cl716_g62_gates_scale.py` (new), `tests/test_t2_live_gate.py`, `tests/test_scheduler.py` and `research/R-CL716-g62-money-path.md` (section 9), all 78942a67; `scripts/mc_cl716_g62_money_path.py` (61fa17a6, a9b49373); `adaptive_apex/health/benchmark.py` and `tools/fold_clusters.py` (CL-731, 3d902686); `MILESTONE_LEDGER.md` (this addendum). Vault `05-build/open-items.md`: row CL-731 (68606c05).
 
 *Dated note, 2026-11-16 (session amos-assistant) - CL-246 RULED.* CL-246 RULED by Hussain, *"yes"*: the breadth screen leg's admission reading is BH (Benjamini-Hochberg) at q 0.15, read weekly. This is the bar addendum 1006 reserved to his reading of the measured table, now given. From A6's research (research/R-CL246-CL247-breadth-ruling-words.md, with its dated arm-B correction under 1209, fb4d2ebe): on the estate's own scale the ruled literal 5% reading, weekly, admits every null family in its first week (about 24.4 fakes a quarter, about 4,700-6,250 hunt cells displaced per fake, KC4 power on a real candidate 0.527 to 0.378 as-passed and 0.187 to 0.095 at half edge); strict readings near 1% fakes miss 0.80-0.86 of real families at half edge; the pre-registered loss picks BH q 0.15 weekly in both arms (flat band A 0.075-0.20, B 0.10-0.30). Under CL-716's ruling (3) above, about 0.8 fake confirmations a quarter reach only the GBP 25 pilot inside the GBP 1,000 envelope, and about 0.02 a quarter reach scaled capital, behind G6-2. Stated with it: BH, not CL-77's BHY (which governs the phase-end control, a different use), rests on positive dependence within a family, plausible not established; the nearest BHY in band is 0.30 weekly at a 20-30% higher loss; at drawdown weight w = 4 arm A moves to BH 0.075-0.10. Explained to him in plain terms (a family is one rule across many instruments; the screen is its first admission check). Hussain answered: "yes". Built under F76-BREADTH-RULING-WORDS (in batch B-3b) in breadth_admission.screen_leg with a plant and a twin.
+
+## Addendum 1233 — F140-CLOSE-COST: CL-731 FIXED. The dispatcher loads `tools/` modules itself instead of through `handoff_check`, so the alerts and executor loops no longer reach the close (session A9, worktree wt-A9; 2026-11-16)
+
+**The chain** (logged by A3, research `research/R-CL731-loop-reach.md`):
+1. `alerts/rules.py` imports `clear_rule`;
+2. `clear_rule.red_returned` lazily imports `dispatcher`;
+3. `dispatcher.read_world` lazily imported `handoff_check`, only for `_tools_module("fold_clusters")`.
+
+That put `release_gates` and 28 `scripts/mc_` gates into the loops' closure, and turned `tests/test_f98_store_writes.py` red on the working line.
+
+**Built.** `adaptive_apex/governance/dispatcher.py` gains `_tools_module`. It uses the same module key `_hc_<name>`, so a process holds one copy, and `read_world` uses it.
+
+**Plants.** `tests/test_cl731_loop_reach.py`: 2 plants RED before the fix and a twin green. All 3 pass after.
+
+**Tests.** Focused, plus the F98 census: 184 collected, 183 passed, 1 failed.
+- `test_the_census_reaches_what_the_loops_launch` is GREEN.
+- The one red left is `test_no_standing_loop_rewrites_a_store_in_place`, on `adaptive_apex/governance/scratch.py:99 make_root`. It is reached by a different route: `alerts/rules.py:822` imports `estate_copies` (0070d78b, A5 F182 / CL-717). That is a PEER red, routed to amos-assistant.
+
+LEFTOVERS: scratch.make_root reaches the alerts and executor loops through alerts/rules.py importing estate_copies — `ROUTED — reported to amos-assistant for A5 (F182)`
+
+RULINGS: none owed.
+
+FILES: adaptive_apex/governance/dispatcher.py (`_tools_module`, `read_world`); tests/test_cl731_loop_reach.py; research/R-CL731-loop-reach.md.

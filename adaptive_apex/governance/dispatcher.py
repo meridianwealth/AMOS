@@ -534,16 +534,39 @@ def waves_view(fc, live_rows=None):
     return fc.build_waves(set(blocked)), blocked, err
 
 
+def _tools_module(name: str):
+    """`tools/<name>.py`, loaded once under the SAME module key `handoff_check._tools_module` uses (`_hc_<name>`),
+    so a process that loads it both ways holds one copy. F140 / CL-731 (2026-11-16, session A9): `read_world`
+    borrowed handoff_check's loader, and that lazy import put the close (`release_gates`, 28 `mc_` gates) into
+    the alerts and executor loops' closure through `clear_rule.red_returned` (CL-601's mechanism, second route)."""
+    import importlib.util
+    import sys
+    path = REPO / "tools" / f"{name}.py"
+    key = f"_hc_{name}"
+    if key in sys.modules:
+        return sys.modules[key]
+    spec = importlib.util.spec_from_file_location(key, path)
+    mod = importlib.util.module_from_spec(spec)
+    if str(REPO) not in sys.path:
+        sys.path.insert(0, str(REPO))
+    sys.modules[key] = mod          # before exec: a dataclass looks its own module up (handoff_check's note)
+    try:
+        spec.loader.exec_module(mod)
+    except BaseException:
+        sys.modules.pop(key, None)
+        raise
+    return mod
+
+
 def read_world(session: str, *, live=None, assign_root=None) -> Reading:
     """Everything `next` needs, read once, from the live records: the batch,
     the board, the close queue, the claims, the waves and the sitting."""
     from adaptive_apex.governance import assignments as AS
     from adaptive_apex.governance import close_queue as CQ
     from adaptive_apex.governance import fold_claims as FC
-    from adaptive_apex.governance import handoff_check as H
     from adaptive_apex.governance import live_root as LR
     live = Path(live) if live is not None else Path(LR.live_root(REPO))
-    fc = H._tools_module("fold_clusters")
+    fc = _tools_module("fold_clusters")      # CL-731: not handoff_check's, which put the close in the loops' reach
     unread: List[str] = []
     events = AS._rows(AS.ledger_path(assign_root))
     state = AS.fold(events)
