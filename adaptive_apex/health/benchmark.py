@@ -1965,6 +1965,8 @@ FAULT_CLASS: Dict[str, str] = {
     # the lock says the closure is complete; the code depends on tzdata
     # outside it (two owners of one fact disagree)
     "CL-734": "K05",
+    # two deflation bookkeepings for judged rows, hold route without F06 keys
+    "CL-738": "K05",
 }
 
 #: What the LOGGED instances touched, per class. A planter must stay off

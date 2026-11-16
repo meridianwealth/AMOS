@@ -214,7 +214,7 @@ CLUSTERS = (
         mechanism="`research/trial_registry.py` — two declared slots that no "
                   "writer has ever filled: `Trial.regime_label` (the spec's "
                   "own join point, left blank) and `Trial.cluster_id`",
-        rows=("55", "78", "200"),
+        rows=("55", "78", "200", "738"),
         founded_on=("55", "78"),
         files=("adaptive_apex/research/trial_registry.py",
                "adaptive_apex/reporting/scorecard_writer.py"),
