@@ -170,3 +170,28 @@ def test_the_prior_readers_count_an_open_pending_pass_and_a_resolved_one_once(
     assert rows[("I1", "trend", "1d")][0]["final_pass"] is True
     assert rows[("I2", "trend", "1d")] == [{"run_on": MON,
                                             "final_pass": False}]
+
+
+def test_plant_the_week_is_the_judgement_day_not_the_cells_data_date():
+    """Measured on the stores: in continuous mode a row's `run_on` is the
+    cell's DATA date, so 427 of 6,601 rows fell into earlier weeks. Two
+    judgements made the same week on data dated years apart are ONE family."""
+    a = dict(_row(1, 1e-9, run_on="2022-10-14 02:00"), judged_on=MON)
+    b = dict(_row(2, 0.5, run_on="2025-04-23", final=False), judged_on=MON)
+    wc = bc.close_due(run_on=NEXT, pending=[a], passes=[], failures=[b],
+                      controls=[]).closes[0]
+    assert wc.week == bc.week_of(MON) and wc.control.m == 2
+
+
+def test_plant_the_pipeline_stamps_the_judgement_day():
+    src = (REPO / "scripts" / "loop_background.py").read_text(encoding="utf-8")
+    j = src.index("def run_cell_pipeline(")
+    pipe = src[j:src.index("\ndef ", j + 10)]
+    stamp = pipe.index('row["judged_on"] = run_on')
+    assert stamp < pipe.index("if not final:")
+
+
+def test_a_row_written_before_the_stamp_keys_on_its_run_on():
+    assert bc.judged_week({"run_on": MON}) == bc.week_of(MON)
+    assert bc.judged_week({"run_on": "2020-01-01", "judged_on": MON}) == \
+        bc.week_of(MON)

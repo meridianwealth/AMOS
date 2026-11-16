@@ -4421,6 +4421,12 @@ def run_cell_pipeline(cell_ctx: "InstrumentCell", *, args, run_on: str,
         # shares with its frozen record and its KC4 row, so a fold by route
         # (`creation_route.fold_judged`) reads a field and never prose.
         row["route"] = strategy.route
+        # F176 / CL-697: the day this judgement was MADE (the pass's own
+        # `run_on`, threaded from `main`), which keys its ISO week's BHY
+        # batch. A row's `run_on` is the cell's DATA date in continuous mode
+        # (`cell_run_on`), which measured 427 of 6,601 rows into an earlier
+        # week than one already written (lag up to 1,696 days).
+        row["judged_on"] = run_on
         mark(cell, f"judged: {row['judgement']}"
                    + (" FINAL PASS" if final else ""),
              tier=tier, family=family, judged=row)

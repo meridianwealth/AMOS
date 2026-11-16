@@ -354,3 +354,17 @@ Nothing changes in the judge until he rules.
   - A row dated into a closed week joins the next week to close.
 - **Why plumbing and not a new figure.** The procedure, its level and its family are ruled. The FDR was simulated in §9 through the same `look_ledger.step_up` this calls (WFR/BHY batch FDR at most 0.033).
 - **What it costs, stated:** a pass waits up to a week (until the first loop pass of the next ISO week) before any reader sees it.
+
+*Dated correction, 2026-11-16 (session A3), to the batch-control build above: its week key was the cell's DATA date. Found while measuring the late rows for provisional (b), which Hussain sent back (amos-assistant, same day).*
+
+- **Measured on the stores.** Read from `bg_passes.jsonl` and `bg_failures.jsonl` in the live tree, read-only, in store order. 427 of 6,601 judged rows carry a `run_on` in an earlier ISO week than a row already written:
+  - 156 lag 7 days or less, 212 lag 8 to 30, 58 lag more than 30, and the maximum is 1,696;
+  - all but one are failures.
+- **Cause.** In continuous mode a row's `run_on` is `cell_run_on`, the cell's DATA date (values like `2022-10-14 02:00`). It is not the day the judgement was made, which is the pass's own `run_on` (`effective_run_on`, the orchestration carve-out, threaded as a parameter).
+- **Effect.** As built in 6e6cec9b, the closer grouped "weekly judged batches" by data date, and about 6.5% of rows would have arrived late into closed weeks.
+- **Skipped step (drill step 23):** step 10, measure on our stores, was not run for the batch key before building.
+- **Fixed.**
+  - `run_cell_pipeline` stamps `row["judged_on"] = run_on` on every judged row.
+  - `batch_control.judged_week` keys on `judged_on`, falling back to `run_on` for rows written before the stamp.
+  - Plants: `test_plant_the_week_is_the_judgement_day_not_the_cells_data_date` and `test_plant_the_pipeline_stamps_the_judgement_day`, RED on f1e56c93.
+- **What it means for (b).** With the key on the judgement day, a late row can only come from a one-shot rerun with a past `--run-on` flag. The frequency question (b) asked is now about reruns, and it is measured as part of (b)'s research, not here.

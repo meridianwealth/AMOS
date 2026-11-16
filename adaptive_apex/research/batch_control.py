@@ -21,6 +21,9 @@ THE MECHANISM
   `PENDING_BASENAME`, not to the passes store. Every judged row carries
   `door_p`, the sample-size door's one-sided p = 1 - PSR(SR, 0) on the series
   the door read (`door_p`).
+* **The week key** is `judged_on`, the date the judgement was made (the
+  pass's own `run_on`); a row's own `run_on` is the cell's DATA date in
+  continuous mode (`judged_week`).
 * **The closer.** Once `run_on` is in a later ISO week, `close_due` closes
   every earlier week that holds a pending row, over ALL of that week's judged
   rows: pending and failed alike, each one a test of the same family. It uses
@@ -90,6 +93,14 @@ def door_p(*, sharpe: float, observations: int, skewness: float,
     if psr is None or math.isnan(psr):
         return None
     return min(1.0, max(0.0, 1.0 - float(psr)))
+
+
+def judged_week(row: Mapping) -> str:
+    """The ISO week a row was JUDGED in: `judged_on` (the pass's own date,
+    stamped since this build), else `run_on` for a row written before it.
+    `run_on` alone is the cell's DATA date in continuous mode and is not the
+    batch's key (measured: 427 of 6,601 rows dated into an earlier week)."""
+    return week_of(row.get("judged_on") or row["run_on"])
 
 
 def resolved_ids(rows: Iterable[Mapping]) -> set:
@@ -179,7 +190,7 @@ def close_due(*, run_on: str, pending: Sequence[Mapping],
     by_week: dict = {}
     late = []
     for r in open_rows:
-        w = week_of(r["run_on"])
+        w = judged_week(r)
         if w in closed_weeks:
             late.append(r)
         elif w < now:
@@ -189,12 +200,13 @@ def close_due(*, run_on: str, pending: Sequence[Mapping],
         # a late row joins the earliest week now closing: tested once, in a
         # family it was judged beside, never left open and never dropped
         first = min(by_week)
-        by_week[first] = by_week[first] + [dict(r, batch_late_from=week_of(
-            r["run_on"])) for r in late]
+        by_week[first] = by_week[first] + [dict(r, batch_late_from=judged_week(
+            r)) for r in late]
         late = []
     for w in sorted(by_week):
         judged = [f for f in failures
-                  if f.get("run_on") and week_of(f["run_on"]) == w
+                  if (f.get("judged_on") or f.get("run_on"))
+                  and judged_week(f) == w
                   and not (f.get("batch_control") or {}).get("decision")]
         closes.append(close_week(w, by_week[w], judged))
     return Due(tuple(closes), tuple(late))
