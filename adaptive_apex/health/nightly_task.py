@@ -36,12 +36,27 @@ does not exist; ERROR when the scheduler cannot be asked. Born in SHADOW
 WHAT IT DOES NOT DO. It does not see a run the scheduler never started (the
 next-run time is printed, not graded), and it cannot say how long a completed
 run took: the scheduler records the start only.
+
+THE BOUND (F120 / CL-726, session A6, 2026-11-16; research
+`research/R-CL726-nightly-orphan-and-silence.md`). The sentence above that
+the child "finished" held only while every run finished. On 2026-11-13 a
+suite the nightly ran hung, the scheduler cut cmd.exe at PT3H, and the python
+child and its eight-worker pool lived on for three days holding
+`runner.log`; every later night died at cmd's `>>` redirect with 0x1 before
+python started. `arm_bound` now ends the nightly ITSELF at the task's own
+limit, read from the scheduler (no new number): it says which receipt it had
+reached, ends every descendant by the estate's tree-kill idiom
+(`taskkill /PID n /T /F`, as `scripts/daemon_manager.py` `_kill`), because a
+timeout kills only a direct child (measured, the note's E-1), and exits
+`EXIT_AT_LIMIT`. The page that the recorded result had none of is
+`alerts/rules.py` `nightly_task_failing`, read from this module's store.
 """
 from __future__ import annotations
 
 import datetime as _dt
 import json
 import os
+import re
 import subprocess
 from typing import Callable, Dict, List, Optional, Tuple
 
@@ -67,6 +82,11 @@ NAMES: Dict[int, str] = {
     TERMINATED: "TERMINATED AT THE LIMIT (0x41306)",
     0x800710E0: "REFUSED, an instance was already running (0x800710E0)",
 }
+#: CL-726: the exit code of a nightly that ended itself at its limit. An exit
+#: code, read by nobody's threshold; 3 because 1 and 2 are python's own
+#: (an uncaught error, a usage error) and the scheduler's codes are 0x4130x.
+EXIT_AT_LIMIT = 3
+NAMES[EXIT_AT_LIMIT] = "ENDED ITSELF AT ITS LIMIT (0x3)"
 
 _PS = ("$t = Get-ScheduledTask -TaskName '{task}' -ErrorAction Stop; "
        "$i = $t | Get-ScheduledTaskInfo; "
@@ -214,3 +234,81 @@ def watcher_record(live: str, observed_at: str, *,
         return record((probe_f or probe)(), os.path.join(live, STORE_REL), observed_at)
     except Exception:
         return False
+
+
+# --------------------------------------------------------------------------
+# CL-726: the nightly's own bound, at the task's own limit.
+# --------------------------------------------------------------------------
+
+_DURATION = re.compile(r"^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$")
+
+
+def limit_seconds(limit: Optional[str]) -> Optional[float]:
+    """The scheduler's ExecutionTimeLimit (ISO-8601, e.g. "PT3H", "P3D") in
+    seconds, or None when it sets no limit ("", "PT0S", or unreadable)."""
+    m = _DURATION.match(str(limit or "").strip())
+    if not m or not any(m.groups()):
+        return None
+    d, h, mi, s = (int(x or 0) for x in m.groups())
+    total = float(((d * 24 + h) * 60 + mi) * 60 + s)
+    return total or None
+
+
+def end_descendants(pid: Optional[int] = None,
+                    runner: Optional[Callable[[List[str]], object]] = None) -> List[int]:
+    """End every process under `pid` (default: this one), each direct child by
+    `taskkill /PID n /T /F`, the estate's idiom, which takes its whole subtree.
+    Returns the child pids it was asked to end. Never raises."""
+    try:
+        import psutil
+        kids = [c.pid for c in psutil.Process(pid or os.getpid()).children(recursive=False)]
+    except Exception:
+        return []
+    run = runner or (lambda argv: subprocess.run(argv, capture_output=True))
+    for k in kids:
+        try:
+            run(["taskkill", "/PID", str(k), "/T", "/F"])
+        except Exception:
+            pass
+    return kids
+
+
+def bound_line(limit: str, reached: str) -> str:
+    return (f"NIGHTLY ENDED AT ITS OWN LIMIT (CL-726): the task's limit {limit} was reached "
+            f"{reached}; its process tree was ended and it exits {EXIT_AT_LIMIT}, so no "
+            "survivor holds runner.log for the next night")
+
+
+def arm_bound(info: Optional[dict], reached_f: Callable[[], str], *,
+              out: Optional[Callable[[str], None]] = None,
+              kill_f: Optional[Callable[[], object]] = None,
+              exit_f: Optional[Callable[[int], None]] = None,
+              timer_f: Optional[Callable[[float, Callable[[], None]], object]] = None):
+    """Arm the nightly's own end at the task's limit (from `probe()`'s `info`).
+    Returns the started timer, or None when the task sets no limit (the run is
+    then unbounded, as before: a stated limit of this mechanism). On firing it
+    prints `bound_line`, ends the descendants and exits EXIT_AT_LIMIT. The
+    seams are for the tests; the defaults are the real acts."""
+    secs = limit_seconds((info or {}).get("limit"))
+    if secs is None:
+        return None
+
+    def _say(line: str) -> None:
+        print(line, flush=True)
+
+    def _fire() -> None:
+        try:
+            reached = reached_f()
+        except Exception as exc:                        # the bound must still fire
+            reached = f"(step unreadable: {type(exc).__name__})"
+        (out or _say)(bound_line(str(info.get("limit")), reached))
+        (kill_f or end_descendants)()
+        (exit_f or os._exit)(EXIT_AT_LIMIT)
+
+    if timer_f is not None:
+        return timer_f(secs, _fire)
+    import threading
+    t = threading.Timer(secs, _fire)
+    t.daemon = True
+    t.start()
+    return t

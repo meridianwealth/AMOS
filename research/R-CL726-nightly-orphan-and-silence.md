@@ -222,3 +222,24 @@ on the measurement.
   started the same afternoon. It is the same `run_pytest` with no bound, outside
   the nightly, so it is outside this row; amos-assistant is told in the hand-off
   as a possible peer row.
+
+## Dated note, 2026-11-16, same session: A9's per-test deadline landed while this was built
+
+`4016f166` (F140 / CL-720, session A9) added `governance/test_deadline.py`: every
+test run through `handoff_check.run_pytest` arms `faulthandler.dump_traceback_later(3600 s,
+exit=True)`, so a test that never returns is NAMED and ends its own worker. The
+nightly's step 6za goes through the same `run_pytest`, so this is research
+source 4's in-process bound, now built. It does not duplicate this build, and the
+reasons are checked against its own docstring:
+
+- it bounds ONE TEST at 3,600 s. The nightly's bound is the task's PT3H for the
+  WHOLE run. Two hung tests in 6za, or one plus a slow heavy Sunday, still reach the
+  scheduler's limit, and the scheduler still kills cmd.exe only, leaving the
+  same survivor. `arm_bound` is the backstop that ends the tree and exits.
+- it says nothing when the nightly cannot START (the 0x1 nights). The page reads
+  the watcher's record and fires either way.
+- its naming of the hung test closes this note's clause (b) limit for future
+  hangs; the 11-13 test stays unidentified.
+
+**Agreement (amended):** the two bounds are complementary layers. The test-level one
+names the culprit, and the run-level one guarantees that no survivor outlives the night.

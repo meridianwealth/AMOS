@@ -286,6 +286,20 @@ def main() -> int:
     board = HaltBoard()
     receipts = []
 
+    # 0. F120 / CL-726 (2026-11-16): the nightly ends ITSELF at its task's own
+    # limit, read from the scheduler (no new number). On 2026-11-13 a suite it
+    # ran hung; the scheduler cut cmd.exe only, and this process and its pool
+    # held runner.log for three days, so every later night died at cmd's
+    # redirect. The bound names the receipt it had reached, ends the whole
+    # tree and exits. research/R-CL726-nightly-orphan-and-silence.md.
+    from adaptive_apex.health import nightly_task as _NT
+    try:
+        _NT.arm_bound(_NT.probe(), lambda: (f"after receipt {receipts[-1].question_id} "
+                                            f"({len(receipts)} so far)") if receipts
+                      else "before the first receipt")
+    except Exception as exc:                 # unbounded, as before; said, never fatal
+        print(f"CL-726 bound NOT armed: {type(exc).__name__}: {str(exc)[:200]}", flush=True)
+
     # 1. self-test first: authority rests on tonight's measured recall.
     # I02 HC-BOUNDARY (2026-10-02): the drills run in a TEMPORARY root. They
     # were handed the live health root, so `drill_alive` recorded its twenty
