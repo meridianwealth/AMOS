@@ -58,6 +58,23 @@ null pilot-years without moving any real edge's scale decision. That holds by
 construction, because a real edge that fails G6-2 never scales under O3 either, so
 O3v costs only its pilot measurement after the window. That cost is reported, not
 gated.
+
+TRIAL 1 (run 2026-11-16 at 61fa17a6, record artifacts/cl716/mc_cl716_2026-11-16.json)
+STANDS AS RED. K1 held (0 disagreements) and K3 held (O0 scales every null). K2
+failed: the zero-drag null cells read 0.0208 to 0.0257, with Wilson upper bounds
+0.0256 to 0.0311. The criterion was mis-specified, not the option. A test whose size
+is exactly the nominal 0.025 has its point estimate at 0.025, so its upper bound
+exceeds 0.025 at any finite N. No G6-2 arm could meet K2, including the ruled
+single look itself.
+
+TRIAL 2, PRE-REGISTERED 2026-11-16 after trial 1 and before its own run. It is a
+NEW, COUNTED trial, not an amendment. Run with `--trial 2`.
+* K2 is replaced by K2', CL-666's CONTROL form: at zero drag, both tails, every
+  seed, O3's null-to-scale Wilson LOWER bound is <= 0.025 (no evidence the size
+  exceeds the nominal). And O3's scale decision equals O1/O2's in every cell, path
+  for path (one rule, one look).
+* Unchanged: the world, N, the seeds, K1, K3, K4, K5 and RECOMMEND (with K2' read
+  for K2).
 """
 
 from __future__ import annotations
@@ -149,11 +166,14 @@ def pilot_pnl(r, start, end):
 def run(seed):
     rng = np.random.default_rng([seed, 716])
     cells = []
+    same = True
     for tail in ("normal", "t3"):
         for kind, srs, n in (("null", NULL_SR, N_NULL), ("real", REAL_SR, N_REAL)):
             for sr in srs:
                 r = draw(rng, n, tail, sr)
-                for arm, (scales, sbar, ps, pe) in arms(r).items():
+                ar = arms(r)
+                same = same and bool(np.array_equal(ar["O3"][0], ar["O1/O2"][0]))
+                for arm, (scales, sbar, ps, pe) in ar.items():
                     k = int(scales.sum())
                     p, lo, hi = wilson(k, n)
                     pnl, yrs = pilot_pnl(r, ps, pe)
@@ -168,13 +188,18 @@ def run(seed):
                         "pilot_pnl_gbp_p05": float(np.percentile(pnl, 5)),
                         "pilot_years_mean": float(yrs.mean()),
                     })
-    return {"seed": seed, "cells": cells}
+    return {"seed": seed, "cells": cells, "same_scale_decision": same}
 
 
-def verdict(rows, disagreements):
+def verdict(rows, disagreements, trial=1):
     k1 = disagreements == 0
-    k2 = all(c["scale_hi"] <= 0.025 for row in rows for c in row["cells"]
-             if c["arm"] == "O3" and c["kind"] == "null" and c["sr"] == 0.0)
+    nulls0 = [c for row in rows for c in row["cells"]
+              if c["arm"] == "O3" and c["kind"] == "null" and c["sr"] == 0.0]
+    if trial == 1:
+        k2 = all(c["scale_hi"] <= 0.025 for c in nulls0)
+    else:
+        k2 = (all(c["scale_lo"] <= 0.025 for c in nulls0)
+              and all(row.get("same_scale_decision", False) for row in rows))
     k3 = all(c["scale_hi"] > 0.025 for row in rows for c in row["cells"]
              if c["arm"] == "O0" and c["kind"] == "null")
     return {"K1": k1, "K2": k2, "K3_plant_red": k3, "recommend_O3": k1 and k2 and k3}
@@ -184,6 +209,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, nargs="*", default=[716, 1203, 20261116])
     ap.add_argument("--out", default="")
+    ap.add_argument("--trial", type=int, choices=(1, 2), default=1)
     a = ap.parse_args(argv)
     dis = leg_a(np.random.default_rng([a.seeds[0], 1]))
     print(f"leg A: built-path disagreements = {dis}")
@@ -198,7 +224,8 @@ def main(argv=None):
                   f"at {sb if sb is None else int(sb)}  money {c['with_money_share']:.3f} "
                   f"from {fm if fm is None else int(fm)}  pilot GBP med {c['pilot_pnl_gbp_median']:+.2f} "
                   f"p05 {c['pilot_pnl_gbp_p05']:+.2f}  yrs {c['pilot_years_mean']:.2f}")
-    v = verdict(rows, dis)
+    v = verdict(rows, dis, trial=a.trial)
+    v["trial"] = a.trial
     print(json.dumps(v))
     if a.out:
         from adaptive_apex.governance.gate_report import write_record
