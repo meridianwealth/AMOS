@@ -103547,7 +103547,9 @@ FILES: adaptive_apex/alerts/ask.py (module docstring, `BUDGET_STOP_SUBTYPE`, `TU
 
 LEFTOVERS: flipping the forward stop-out basis onto EB_HC once the prior is fitted — `RULING CL-722`
 
-LEFTOVERS: the expectation is recorded in the forward judge's verdicts, not frozen on the judged row; judge_survivor is held by A3 under F176 — `PROVISIONAL CL-722`
+~~LEFTOVERS: the expectation is recorded in the forward judge's verdicts, not frozen on the judged row; judge_survivor is held by A3 under F176 — PROVISIONAL CL-722~~ *(struck 2026-11-16 by A6: the semicolon split the line for the close's reader, restated on the next line)*
+
+LEFTOVERS: the expectation is recorded in the forward judge's verdicts and not frozen on the judged row, because judge_survivor is held by A3 under F176 — `PROVISIONAL CL-722`
 
 LEFTOVERS: one prior pools every interval and family, a per-interval or mixture prior is the refinement once the shadow has data — `LIMIT — stated in the note`
 
