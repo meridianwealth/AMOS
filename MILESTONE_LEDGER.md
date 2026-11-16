@@ -103690,3 +103690,64 @@ LEFTOVERS: whether the stage's labeller-date restriction leaves the live groups 
 RULINGS: none owed by CL-744. The register row says `eng | no`; no number in a decision path moved.
 
 FILES: adaptive_apex/research/premium_stage.py (`DOMAIN_WAIT`, `_BELOW_DOMAIN_MARK`, `SUCCESSOR_SUFFIX`, `PremiumStage.__init__`, `_look_id`, `sweep_end`); tests/test_f15_premium_bucket_route.py (five CL-744 tests); research/R-F15-cl744-domain-wait.md; MILESTONE_LEDGER.md (this addendum).
+
+## Addendum 1265 — F32 / CL-733, CL-739 and CL-195: the regime-proposal sweep is SCORABLE and SCHEDULED, and the live regime loop seeds from the same series. S1-7's data half is built; its reader (Rule A) is CL-740 (session A4, worktree wt-A4, 2026-11-16)
+
+Dispatched in batch B-3d (Hussain, 2026-11-16: "yes but we need to make s1-7 scorable as well"; ledger note 03c8f3b0). Research: `research/R-CL733-regime-sweep-series.md`.
+
+**THE GAP (R3).** The sweep priced its universe through `run_specifications.load_prices()`, which opens `artifacts/crypto_group_a_prices_raw.csv`: written once, ending 2026-08-25, rewritten by nothing, and retired by addendum 132 ("No loop code opens a price file directly any more"). Every proposal therefore had zero bars after it. At its horizon tick `resolve_due` wrote it `resolved` INCONCLUSIVE for good. The sweep had also run only once (CL-195), and the live regime loop seeded from the same file (CL-739).
+
+**BUILT.**
+- **36fc351c (CL-733).**
+  - `regime_proposals.load_series` reads `market_data.get_bars` at 1d with R-TB-4's trusted prefix, the creation loop's own pair.
+  - A due proposal is offered to the A4 gate once (unchanged, pinned by `test_f59_regime_proposals.py`).
+  - A window the series does not yet cover is DEFERRED (`awaiting_bars`) instead of burned. The scored window is still the first H bars after `last_labelled`, whenever it resolves.
+  - `sweep_once` runs one sweep per run day. The campaign row carries `series_read` per instrument.
+- **7078e727 (CL-739).**
+  - `regime_loop.seed_history` and its UUP dollar leg read through the same `load_series`. The leg is re-read once per UTC day and refetched only when older than yesterday.
+  - `regime_proposals._jsonl` reads through `governance.jsonl_rows`, because the loop's import put it in reach. The CL-544 census caught that.
+- **456cf8d9 (CL-195).** `loop_background.main` calls `sweep_once` at sweep end, guarded, after the shadow-proposal seam. A3 released `main` for this.
+- **Door rows.** CL-739 and CL-740 at vault f088dfb, repo 2932057c.
+
+**MEASURED (live stores, 2026-11-16).**
+- The frozen file equals the cache on 35,058 of 35,059 shared bars. The exception is ETH-USD 2026-08-25, 2.7% off: a forming bar, R-TB-4's fault.
+- 10 of 10 pairs read OK through the new path, trusted to 2026-11-15, with the forming 11-16 bar excluded on BTC and ETH.
+- On a scratch copy of the live record, run_on 2026-12-11 resolves the XLM and XRP proposals over 82 bars. Under the old loader they had zero bars.
+- BTC and ATOM wait at 2027-02-12 (86 and 82 of 126 bars) rather than burn.
+- A loop restart now seeds to 2026-11-15, a 1-day gap where it was about 83 days. `UUP.US` is not cached yet; the loop's first read fetches it once.
+
+**SIMULATED.** `scripts/mc_cl733_regime_scorable.py` runs HEAD's seam against the fix's on the same worlds: 40 proposals, horizons 21/63, a 2% outage, p_late 0 to 0.5 (chosen a priori).
+- HEAD burns 1-3 / 4-6 / 9-12 / 20-24 of 40 at p_late 0 / 0.1 / 0.3 / 0.5. The fix burns 0 and scores all 40 within 2 sweeps of the horizon.
+- Plant `--plant-frozen`: 0 scored under both policies.
+- GREEN on seeds 20261116, 20261117 and 99.
+
+**PLANTS.** In `tests/test_cl733_regime_series.py` and `tests/test_cl739_regime_loop_seed.py`, RED on HEAD and GREEN after: the short-window burn, the absent series, the frozen series, and the seed opening the retired files. Twins GREEN on both.
+
+RULINGS:
+- **R-CL733-1 PROVISIONAL, self-resolved.** A due proposal whose window the series does not cover is deferred, not resolved INCONCLUSIVE.
+  - Recommendation: keep it.
+  - Break-test: it chooses no bars, the window is fixed, the gate offer is unchanged, and `refused_by_gate` still counts proposals.
+  - Under Rule A a deferred proposal reads unresolved, which is the truth.
+  - Stated limit: an instrument whose series stops for good stays open, visible on every sweep's `awaiting_bars` row and `series_read`.
+  - For Hussain via amos-assistant.
+
+LEFTOVERS:
+- CL-740: the S1-7 reader still counts `n_scored` on the no-change head, not Rule A. It is in F53, held by amos-assistant.
+
+FILES.
+- `adaptive_apex/research/regime_proposals.py`
+- `scripts/run_regime_proposals.py`
+- `scripts/regime_loop.py`
+- `scripts/loop_background.py`
+- `scripts/mc_cl733_regime_scorable.py`
+- `tests/test_cl733_regime_series.py`
+- `tests/test_cl739_regime_loop_seed.py`
+- `research/R-CL733-regime-sweep-series.md`
+- `adaptive_apex/health/benchmark.py`
+- `tools/fold_clusters.py`
+- `MILESTONE_LEDGER.md` (this addendum)
+
+Tests (focused, `tools/suite_time.py focused`):
+- CL-733: 856 collected, 856 passed.
+- CL-739: 269 collected, 269 passed.
+- CL-195: 1667 collected, 1666 passed, 1 skipped.
