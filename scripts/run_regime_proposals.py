@@ -14,9 +14,18 @@ two drift apart. The deflated siblings the loop also labels are left out:
 `BTC-USD/USD-DEFLATED` is a derived series, and a proposal about a
 parameter is about the parameter, not about one of its inputs.
 
-THE SERIES ARE THE LOOP'S OWN TOO, through
+~~THE SERIES ARE THE LOOP'S OWN TOO, through
 `scripts/run_specifications.load_prices()` — the same loader
-`regime_loop.seed_history` seeds from.
+`regime_loop.seed_history` seeds from.~~ *(Struck 2026-11-16, F32 / CL-733,
+session A4: that loader opens `artifacts/crypto_group_a_prices_raw.csv`, which
+ends 2026-08-25 and which nothing rewrites, so no proposal could ever be
+scored.)* THE SERIES COME THROUGH THE RULED DATA LAYER (addendum 132):
+`regime_proposals.load_series`, `market_data.get_bars` at `1d` with R-TB-4's
+trusted prefix, the creation loop's own pair. `regime_loop.seed_history`
+still seeds from the frozen file; that is its own row, not this one.
+
+ONE SWEEP PER RUN DAY. A run day already carrying a campaign row is not swept
+again (`regime_proposals.sweep_once`); the creation loop calls the same entry.
 
 DETERMINISM. `--run-on` is required in anything scheduled; it defaults to
 the machine's today ONLY for an interactive run and the value used is
@@ -47,17 +56,14 @@ def universe():
     return sorted(set(PAIRS.values()))
 
 
-def series_for(instruments):
-    import scripts.run_specifications as R
-    prices = R.load_prices()
-    out, missing = {}, []
-    for sym in instruments:
-        p = prices.get(sym)
-        if not p:
-            missing.append(sym)
-            continue
-        out[sym] = [{"ts": d, "close": v} for d, v in sorted(p.items())]
-    return out, missing
+def series_for(instruments, run_on):
+    """F32 / CL-733: the ruled data layer, trusted prefix only."""
+    got = RP.load_series(instruments, fetched_on=run_on)
+    for inst, rd in RP.series_read(got).items():
+        print(f"  series {inst:<9} {rd.get('state', '?'):<12} last trusted "
+              f"{rd.get('last_trusted')}"
+              + (f"  ({rd['why']})" if rd.get("why") else ""))
+    return got
 
 
 def main() -> int:
@@ -73,7 +79,8 @@ def main() -> int:
         print(f"  no --run-on given; using this machine's today {run_on} "
               "(an interactive run only)")
     instruments = universe()
-    series, missing = series_for(instruments)
+    got = series_for(instruments, run_on)
+    series, missing = got["series"], got["missing"]
     print(f"REGIME-THRESHOLD PROPOSALS — run_on {run_on}")
     print(f"  class: {RP.D7_CLASS_VERBATIM}")
     print(f"  live {RP.LIVE_PARAMETER} = {RP.live_default('vol_quantile'):g}, "
@@ -100,9 +107,14 @@ def main() -> int:
         print(f"  {g['seen']['statement']}")
         return 0
 
-    seam = RP.RegimeProposalSeam(REPO / RP.RECORD_REL, run_on=run_on,
-                                 tick_ordinal=RP.tick_of(run_on))
-    camp = seam.step(series_by_instrument=series)
+    out = RP.sweep_once(REPO / RP.RECORD_REL, run_on=run_on,
+                        instruments=instruments,
+                        loader=lambda _i, fetched_on: got)
+    if out["skipped"]:
+        print(f"  NOT SWEPT: {out['why']} ({out['run_on']})")
+        return 0
+    camp = out["campaign"]
+    print(f"  awaiting bars: {camp.get('awaiting_bars_now')}")
     print(f"  raised now:   {camp['raised_now']}")
     print(f"  resolved now: {camp['resolved_now']}")
     print(f"  totals: {json.dumps(camp['totals'])}")

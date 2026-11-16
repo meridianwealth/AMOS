@@ -905,6 +905,139 @@ def generate(*, series_by_instrument: Mapping[str, Sequence[Mapping]],
                                    "with no parameter in this estate")}}
 
 
+# ------------------------------------------------- the series (F32 / CL-733)
+#
+# THE GAP, NAMED BEFORE THE BUILD (R3). The sweep priced its universe through
+# `scripts/run_specifications.load_prices()`, which opens
+# `artifacts/crypto_group_a_prices_raw.csv`: a file written once on
+# 2026-08-25 that nothing rewrites. Addendum 132 (operator, 2026-08-28) had
+# already retired price files on disk - "No loop code opens a price file
+# directly any more" - and named `data_vendors/market_data.py` the one door;
+# this reader never moved. In its absence every proposal sat after the file's
+# last bar, so at its horizon `_score` found zero bars and the proposal was
+# resolved INCONCLUSIVE for good: S1-7 could never read MET whatever its rule.
+#
+# WHAT THIS DOES THAT THE CHECK DOES NOT REQUIRE. "Scorable" needs only bars
+# after the proposal. This also (i) applies R-TB-4 through
+# `series/trusted_series.trusted_reading`, the creation loop's own consumer
+# rule, so a bar still forming at the fetch is never scored as an outcome -
+# MEASURED 2026-11-16: the frozen file's ETH-USD 2026-08-25 close is 2.7% off
+# the vendor's closed bar, the forming-bar fault exactly; (ii) records per
+# instrument what was read, its newest trusted bar and what was excluded, so
+# a stale cache is visible on the sweep's own row; and (iii) defers rather
+# than burns a due proposal whose window the series does not yet cover
+# (`window_short`, R-CL733-1 provisional).
+#
+# IT FETCHES ONLY ON A MISS. Keeping the cache current is the tester's
+# `testing/bar_refresh.py` and the creation loop's job, and the vendor memory
+# they share governs every ask; a second refresher here would duplicate both.
+# MEASURED 2026-11-16: all ten Group A dailies in `data/cache/` were fetched
+# that day and end 2026-11-15 or 2026-11-16.
+
+#: The regime loop's instruments are EODHD crypto composites (market_data's
+#: own docstring: "crypto composites (``BTC-USD.CC``)").
+SERIES_INTERVAL = "1d"
+
+
+def vendor_symbol(instrument: str) -> str:
+    """`BTC-USD` -> `BTC-USD.CC`; a symbol already carrying an exchange
+    suffix is returned as it is."""
+    s = str(instrument)
+    return s if "." in s else f"{s}.CC"
+
+
+def load_series(instruments: Sequence[str], *, fetched_on: str,
+                get_bars=None, trusted_reading=None) -> dict:
+    """The sweep's series, through the ruled data layer, trusted prefix only.
+
+    Returns `{"series": {instrument: [{"ts", "close"}, ...]}, "missing":
+    [instrument, ...], "readings": {instrument: {...}}}`. A failed read is a
+    MISSING instrument with its reason recorded, never a stopped sweep.
+    `get_bars` and `trusted_reading` are injectable so the tests and the
+    gate run offline; the defaults are `market_data.get_bars` and
+    `trusted_series.trusted_reading`, the creation loop's own pair.
+    """
+    if get_bars is None:
+        from adaptive_apex.data_vendors.market_data import get_bars
+    if trusted_reading is None:
+        from adaptive_apex.series.trusted_series import trusted_reading
+    series, missing, readings = {}, [], {}
+    for inst in instruments:
+        sym = vendor_symbol(inst)
+        try:
+            raw = get_bars({"symbol": sym, "source": "eodhd"},
+                           interval=SERIES_INTERVAL, fetched_on=fetched_on)
+        except Exception as exc:                            # noqa: BLE001
+            missing.append(inst)
+            readings[inst] = {"symbol": sym, "state": "READ_FAILED",
+                              "why": f"{type(exc).__name__}: {str(exc)[:160]}"}
+            continue
+        tr = trusted_reading(raw, sym, SERIES_INTERVAL)
+        kept = list(tr.kept)
+        if not kept:
+            missing.append(inst)
+            readings[inst] = dict(tr.as_dict(), why="no trusted bar")
+            continue
+        series[inst] = [{"ts": str(d)[:10], "close": float(v)} for d, v in kept]
+        readings[inst] = dict(tr.as_dict(), last_trusted=series[inst][-1]["ts"])
+    return {"series": series, "missing": missing, "readings": readings}
+
+
+def window_short(scores: Mapping[str, Mapping]) -> Optional[dict]:
+    """The first head whose horizon window the series does not cover, or
+    None. An absent series and a window with fewer bars than the horizon are
+    both data gaps; any other INCONCLUSIVE is an outcome and is resolved."""
+    for head in ("no_change", "if_applied"):
+        s = scores.get(head) or {}
+        if s.get("class") != INCONCLUSIVE:
+            continue
+        hb, ba = s.get("horizon_bars"), s.get("bars_after_proposal")
+        if hb is None and "absent" in str(s.get("why", "")):
+            return {"head": head, "bars_after_proposal": 0, "why": s.get("why")}
+        if hb is not None and ba is not None and int(ba) < int(hb):
+            return {"head": head, "bars_after_proposal": int(ba), "why": s.get("why")}
+    return None
+
+
+def series_read(got: Mapping) -> dict:
+    """The compact per-instrument record of a `load_series` result."""
+    out = {}
+    for inst, rd in (got.get("readings") or {}).items():
+        out[inst] = {k: rd.get(k) for k in ("symbol", "state", "last_trusted",
+                                            "bars_in", "bars_excluded", "why")
+                     if rd.get(k) is not None}
+    return out
+
+
+def swept_on(record_path, run_on: str) -> bool:
+    """Has a sweep already written its campaign row for `run_on`?"""
+    day = str(run_on)[:10]
+    return any(r.get("kind") == "campaign" and str(r.get("run_on", ""))[:10] == day
+               for r in _jsonl(record_path))
+
+
+def sweep_once(record_path, *, run_on: str, instruments: Sequence[str],
+               loader=None) -> dict:
+    """One sweep per run day - the scheduled entry (F32 / CL-195, CL-733).
+
+    The creation loop calls this at every sweep end; in `--continuous` that
+    is many times a day and the proposal's own unit is the DAY (`tick_of`),
+    so a second call on a swept day does nothing and says so. The record
+    itself is the guard, so a manual run and the loop cannot both sweep a
+    day either. `loader` defaults to `load_series`.
+    """
+    if swept_on(record_path, run_on):
+        return {"skipped": True, "run_on": str(run_on)[:10],
+                "why": "a campaign row for this run day is already recorded"}
+    got = (loader or load_series)(list(instruments), fetched_on=str(run_on)[:10])
+    seam = RegimeProposalSeam(record_path, run_on=run_on,
+                              tick_ordinal=tick_of(run_on))
+    seam.series_read = series_read(got)
+    camp = seam.step(series_by_instrument=got["series"])
+    return {"skipped": False, "run_on": seam.run_on, "campaign": camp,
+            "missing": got["missing"], "readings": got["readings"]}
+
+
 # ------------------------------------------------------------------- seam
 
 class RegimeProposalSeam:
@@ -1053,14 +1186,44 @@ class RegimeProposalSeam:
         labelled bar**, so no bar the forecast was fitted on is scored.
         """
         out = []
+        self.awaiting = []
+        offered_ids = {o.get("proposal_id") for o in self.rows
+                       if o.get("kind") == "offered"}
         for pid in self.open_ids():
             r = self.raised()[pid]
             if self.tick < int(r["horizon_tick"]):
                 continue
-            offered = self._offer(pid, r)
-            self._write(offered)
+            # The A4 offer is made ONCE, on the first sweep at or past the
+            # horizon tick, whether or not the window is covered yet: D7 §5's
+            # containment evidence is about application at the horizon, not
+            # about scoring. A deferred proposal is never offered twice, so
+            # `refused_by_gate` counts proposals, not sweeps (CL-733).
+            if pid not in offered_ids:
+                self._write(self._offer(pid, r))
+                offered_ids.add(pid)
             series = series_by_instrument.get(r.get("instrument"))
             scores = self._score(r, series)
+            # F32 / CL-733 (PROVISIONAL R-CL733-1): a due proposal whose
+            # horizon window the series does not yet cover is NOT resolved.
+            # Until 2026-11-16 it was resolved INCONCLUSIVE, permanently, so
+            # a sweep that ran before the morning cache refresh, or on a
+            # stale file, spent the claim on a data gap rather than on the
+            # forecast. It stays open, and this sweep says so by name.
+            short = window_short(scores)
+            if short:
+                self.awaiting.append(self._write({
+                    "kind": "awaiting_bars", "proposal_id": pid,
+                    "instrument": r.get("instrument"),
+                    "parameter": r["parameter"], "tick": self.tick,
+                    "horizon_tick": r["horizon_tick"],
+                    "horizon_bars": r.get("horizon_bars"),
+                    "bars_after_proposal": short.get("bars_after_proposal"),
+                    "why": short.get("why"),
+                    "rule": ("R-CL733-1 (provisional): a window the series "
+                             "does not cover is a data gap, not an outcome; "
+                             "the proposal resolves on the first sweep whose "
+                             "series covers it")}))
+                continue
             out.append(self._write({
                 "kind": "resolved", "proposal_id": pid,
                 "instrument": r.get("instrument"), "parameter": r["parameter"],
@@ -1246,6 +1409,11 @@ class RegimeProposalSeam:
                             "resolved_now": [r["proposal_id"] for r in resolved],
                             "raised_now": [r["proposal_id"] for r in raised],
                             "arms_decided_now": [r["proposal_id"] for r in decided],
+                            # CL-733: due, but the series does not cover the window yet.
+                            "awaiting_bars_now": [r["proposal_id"] for r in
+                                                  getattr(self, "awaiting", [])],
+                            # CL-733: what each instrument's series was, as read.
+                            "series_read": getattr(self, "series_read", None),
                             "arms": rep["arms"],
                             "totals": rep["totals"], "skill": rep["skill"],
                             "classes": rep["classes"]})
