@@ -102834,3 +102834,45 @@ FILES. `scripts/mc_cl04_regime_sizing.py` (428ed792); `MILESTONE_LEDGER.md` (thi
 LEFTOVERS: none.
 
 *Dated note, 2026-11-16 (session amos-assistant) - CL-697 RULED.* CL-697 RULED by Hussain, *"yes with two conditions"*: the creation judge's sample-size door is judged on walk-forward WITH per-fold refit (purge and embargo at least the maximum holding period) plus the holdout, as one look; each weekly judged batch is controlled with BHY at q 0.05 (the procedure he ruled for screen looks under addendum 481, positive dependence not being established); and CL-697's multi-instrument basket is set at 4 instruments. Conditions: (a) the basket is fixed by a stated rule before any returns are seen, otherwise each candidate basket is an extra counted trial; (b) the basket's net Sharpe after per-member fixed fees is measured on the cost registry before 4 is adopted, the simulation being gross. From A3's research and pre-registered MC (research/R-CL697-sample-size-and-basket.md; scripts/mc_cl697_sample_size_basket.py and its artifact, 64353fa1; plants leak-fold and bh-off RED; seeds 20261116 and 20261117 GREEN), on planted worlds of 8,064 daily bars, a batch of 613 cells, rho 0.1 and 0.2 as he set them, real-edge share 0.02 and 0.10: today's holdout-only door passes 41% of real Sharpe-0.5 edges while 55-87% of a week's passes are false; walk-forward without refit passes 12-14% of nulls; with refit plus holdout under BHY one instrument passes 16% of real edges, a basket of 4 reaches 80% power at rho 0.1 and 0.2 (pi 0.10), 7 at rho 0.2 with pi 0.02, FDR at most 0.03; holdout only reaches 80% with no basket up to 10. The alternative, BH with baskets of 3 and 4, was declined. Per-fold refit (live-review's item 2, superseding the record-first part of addendum 1222 for the walk-forward) follows as a build. Built by A3 under F176.
+
+## Addendum 1244 — F76 / CL-246 BUILT as ruled: the breadth screen leg reads BH at q 0.15 over the family's looks, read weekly; the literal any-look 5% and BHY are reported beside it; no live verdict moves today, because no screen look carries a p-value (session A4, worktree wt-A4, 2026-11-16)
+
+**Ruling.** CL-246 RULED by Hussain, *"yes"*: BH at q 0.15, read weekly (the dated note under addendum 1232). It comes from A6's measurement and pre-registered loss (`research/R-CL246-CL247-breadth-ruling-words.md`, addendum 1209 and its dated arm-B correction). It is built here as ruled and nothing is re-asked (R2). The cluster was dispatched from batch B-3c (Hussain, 2026-11-16: "yes").
+
+**Built (ed6aa38e).** `adaptive_apex/research/breadth_admission.py`:
+- `SCREEN_FDR_Q = 0.15`, with its basis carried beside it (R1: RULED; the figure derived from data by `scripts/mc_cl246_loss.py`).
+- `screen_leg(looks, *, family, as_of=None)` reads BH (`look_ledger.step_up`, c = 1) over the family's looks.
+- `week_mark(as_of)` is the ISO Monday of `as_of`'s own week. With `as_of` given, the leg reads only looks dated before that mark, so `tools/breadth.py admit` gives one answer on every day of a week.
+- `look_date` reads the date in a CL-113 screen id. A look whose id carries no date counts at p = 1 and is never the discovery.
+- The literal any-look 5% (the reading ruled until now) is reported as `literal_state`, and BHY as before. Neither decides.
+- `tools/breadth.py admit` passes its `--as-of`. A replay or bench (`rule_bench.r2_breadth`, `measure_cl517_breadth`, `mc_f13_breadth`) passes none and reads every look, as its docstring says.
+
+**What the mechanism does that the check does not require (R3):** the weekly mark. The ruled figures measured a reading taken at each week's end. Reading more often is more looks at accumulating data, and those figures did not measure that (Armitage, McPherson & Rowe 1969, grade A).
+
+**Side finding, fixed in the same file.** `AdmissionVerdict.as_dict` wrote `"measured"` twice, and `SCREEN_LEG_MEASURED` overwrote the count. Nothing read the key (grep across adaptive_apex, scripts, tools and tests). The text is now under `"measurement"`, pinned by `test_plant_the_verdict_keeps_the_measured_count`.
+
+**Measured on this tree's live store, 2026-11-16.** The KC4 trial pool (the live store of screen looks, read through `trial_registry.read`) holds 15,432 screen looks, and 0 carry a p-value. Every family reads UNMEASURED before and after this build, so **no live admission verdict moves today**. The ruled reading governs once CL-76's calibrated p arrives (register row L09's open part).
+
+**Tests.** `tests/test_cl246_ruled_screen_leg.py` is new, with 9 nodes.
+- On 0d9e3b85 the 5 plant nodes are RED. Two twins are also RED there, because they call the new `week_mark` and `SCREEN_FDR_Q`. With the build, 9 of 9 pass.
+- The twin `test_twin_the_shipped_reading_is_the_measured_one` asserts that the shipped leg agrees with the gate's vectorised BH (`mc_cl246_screen_leg.fdr_pass`) at q 0.15 on 80 random p-vectors. That is the simulation leg on the shipped path: no figure moved beyond the ruling.
+- `tests/test_f13_breadth_and_theme.py::test_the_screen_leg_is_the_ruled_reading_and_bhy_is_reported_beside_it` was changed by function identity. The lucky family now reads NOT_PASSED, and its literal reading is still asserted PASSED, as reported. The file has 38 tests before and 38 after.
+- Focused (`test_select.direct` of the changed paths plus the new file): **194 collected, 194 passed**.
+
+**The fold (d1229b5b).** CL-246's Status cell is FIXED at vault 8a35287, a HEAD-plus-mine blob on c832bf1 touching only that line. `CL_DISPOSITION` "246" is FOLDED_DONE, and `FOLDED_CL_IDS` gains it. The unfolded ratchet stays at 62, with its pin moved from vault a328caf to 8a35287 (left: CL-246; arrived: CL-732, a peer's door row). The prior pin lines are struck.
+- `tools/ratchet_pin.py` read 63 at 8a35287 against HEAD's dispositions, before my fold. With the fold applied, the plant `test_a_planted_unfolded_fault_is_caught` reads 62.
+- `tools/fold_clusters.py --check` is OK.
+- `tests/test_one_register.py` and `tests/test_id_registry.py`: 37 collected and 37 passed before and after.
+
+**Research.** `research/R-CL246-build-leg.md` (new). It is the companion of A6's note, which carries the route, differential, gap, classification, pre-mortem, own measurement, break-test and agreement. A6's file is still claimed WHOLE by A6 from F76's previous hand, so the build leg sits in its own file.
+
+RULINGS: one self-resolved, PROVISIONAL (addendum 718: in force, awaiting presentation).
+- **R-CL246-1:** the weekly mark falls on the ISO 8601 Monday, chosen a priori. It sets which day the mark falls on, not how strict the bar is: the measured scheme read once at each week's end, whatever the anchor. It is not a new number in a decision path. Break-test: a reading on any day of a week gives one answer (`test_twin_every_day_of_one_week_reads_the_same`), and the plant shows a look from the current week waiting for the next mark. Recommendation: confirm.
+
+FILES. `adaptive_apex/research/breadth_admission.py`, `tools/breadth.py`, `tests/test_cl246_ruled_screen_leg.py` (new), `tests/test_f13_breadth_and_theme.py`, `research/R-CL246-build-leg.md` (new), `adaptive_apex/governance/id_registry.py` (`CL_DISPOSITION`), `tests/test_one_register.py` (`FOLDED_CL_IDS`, the pin), vault `05-build/open-items.md` (CL-246 Status cell, 8a35287), `MILESTONE_LEDGER.md` (this addendum). Build commit ed6aa38e, fold commit d1229b5b.
+
+LEFTOVERS: whether the weekly mark falls on the ISO Monday is self-resolved and awaits Hussain's confirm — `RULING CL-246`
+
+LEFTOVERS: the loss measured a 13-week horizon, and the leg reads all of a family's looks to date, so once p-values exist a long-hunted family has more looks than were measured. Scoping the looks to a phase is a design question the ruling did not answer — `LIMIT — named in research/R-CL246-build-leg.md, inert until register row L09 lands calibrated p-values`
+
+LEFTOVERS: A6's whole-file claim on research/R-CL246-CL247-breadth-ruling-words.md outlived F76's previous hand — `LIMIT — A6's claim, released by A6 or the board`
