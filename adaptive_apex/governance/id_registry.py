@@ -2809,6 +2809,9 @@ CL_DISPOSITION: dict = {
     # F112 (2026-11-16, A2, addendum 1256): CL-734 tzdata declared and locked; the census sees zoneinfo -> tzdata
     # through environment.IMPLIED_DISTS (51fb4ebf; vault b9dfa62)
     "734": FOLDED_DONE,
+    # F112 (2026-11-16, A2, addenda 1257 and 1258): CL-385 built as R-CL385-1 ruled: the PEP 668 marker on the loop
+    # interpreter (28037857) and a per-lock offline release environment the loops launch on (113f9cf7; vault d8e9a0d)
+    "385": FOLDED_DONE,
 }
 
 
