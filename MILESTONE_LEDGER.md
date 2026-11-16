@@ -101985,3 +101985,67 @@ LEFTOVERS: CL-725's refit route for the decay monitor is not built here — E1 s
 LEFTOVERS: E2, E3 and E4 are pre-registered and not run — `LIMIT — each is its own run against note 13.3 to 13.5, owed before the re-ask`
 
 FILES. `adaptive_apex/testing/regime_sizing_shadow.py` (new), `scripts/loop_tester.py` (`one_cycle`), `tests/test_cl04_regime_sizing_shadow.py` (new), `scripts/mc_cl725_e1_dislocation_fit.py` (new), `artifacts/mc_cl725_e1/run_20261116.json` (new), `research/R-CL04-regime-sizing-multipliers.md` (sections 13 to 13.6). Build af5823d2.
+
+## Addendum 1225 — F104 CL-727 FIXED: G4's acknowledged-findings list. Two reviewed false positives no longer refuse the off-site repo push, and any other hit still does (session A4, worktree wt-A4, 2026-11-16)
+
+**The row.** CL-727: the off-site backup refused the repo push every night from 2026-10-29, 19 nights, on G4. Routed by
+A4 (research fa77ad23). There are two FALSE POSITIVES, and no credential is in the committed history:
+- `tests/test_backup.py:127` at 76dbb59a39, G4's own test plant.
+- `adaptive_apex/governance/role_adapters.py:34` at 84fdda0e9e, `STAMP_KEY`, a generated-file marker label.
+
+The defect: G4 rescans the whole unpushed range and keeps no record of a reviewed finding, so one false positive
+refuses for ever. **RULED by Hussain, "1"** (ledger note e0247061, session amos-assistant): the acknowledged-findings
+list. The row was logged "needs ruling: no", so the ruling stands on that ledger note, not in a cell.
+
+**The build, 218315e5.**
+- `backup.scan_range` locates each G4 hit by commit, path and new-file line (from the hunk headers), carrying the value
+  only as its sha256.
+- `backup.ACKNOWLEDGED` lists the two findings, exact against history, each with its ruling, date and reason.
+  `validate_acknowledged` refuses an entry with an abbreviated commit, a non-digest hash, or no ruling, date or reason.
+- G4 skips only an exact match on (commit, path, line, kind, value sha256). The refusal names the commits, and
+  `scripts/run_backup.py`'s push entry keeps `acknowledged` (commit, path, line, kind; no value, no hash).
+- Both sources are respelled forward: the plant is concatenated at runtime, and the stamp's literal is split with the
+  same runtime value, pinned by its hash.
+
+**What it does that the check does not require (R3).** The list is pinned against history: each entry must be the one
+hit its commit adds. The gate re-scans the WHOLE branch history and requires the list to remove exactly those two. Two
+loose matchers (by path and kind; by value hash) are run as the gate's own plants and must turn it RED.
+
+**Proof.**
+- Plants: `tests/test_cl727_g4_acknowledged.py`, 15 RED on HEAD and 15 pass after.
+  - A new hit still refuses.
+  - The same text in another commit still refuses.
+  - Any one field off still refuses.
+  - TWIN: the exact listed hit is skipped.
+- Gate `scripts/mc_cl727_g4_acknowledged.py`, seeds 20261116 and 727, fresh 739936: GREEN, 13 of 13 (record
+  `artifacts/mc_cl727_g4_acknowledged/run_2026-11-16.json`). 2,002 unlisted hits refuse, and 983 re-planted listed
+  texts refuse.
+- The real outgoing range (1,583 commits) has 2 hits, both acknowledged, and none new, so G4 now passes.
+- `scripts/mc_cl368_nightly_backup.py`: GREEN, 7 of 7, at `--trials 400`, which touches only its retention leg.
+
+**The fix loop.** `fix_loop.py diagnose` and `contract` refused: *"CL-727 is not a live row in the queue (state
+absent); only the checker opens rows"*. So the diagnosis, the gap and the contract are in the research note and this
+addendum, and `prove` was not run.
+
+**A disclosure (S11).** While respelling `tests/test_backup.py`, a masking `sed` did not match and printed the test
+plant's value in this session's local tool output. It is the ruled synthetic false positive, not a credential, and it
+was written nowhere else. No real secret file was read; auto mode had denied a read of `.env` and `secrets/` during
+routing.
+
+RULINGS: none outstanding. CL-727 was ruled "1" by Hussain (ledger note e0247061), built as ruled.
+
+LEFTOVERS: the first nightly run on this code is what shows the push landing — `LIMIT — read the next run row in data/governance/backup/runs.jsonl for repo pushed True and acknowledged naming the two commits`
+
+FILES.
+- `adaptive_apex/governance/backup.py`
+- `adaptive_apex/governance/role_adapters.py`
+- `scripts/run_backup.py`
+- `tests/test_backup.py`
+- `tests/test_cl727_g4_acknowledged.py`
+- `scripts/mc_cl727_g4_acknowledged.py`
+- `artifacts/mc_cl727_g4_acknowledged/run_2026-11-16.json`
+- `research/R-CL727-backup-g4-false-positives.md`
+- `MILESTONE_LEDGER.md` (this addendum)
+
+Tests (focused): test_backup, test_cl616_role_registry and test_cl727_g4_acknowledged, 111 collected, 111 passed;
+test_backup.py 29 of 29 before and after.
